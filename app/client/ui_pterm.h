@@ -17,7 +17,7 @@
 #include "ui_mesh_interface.h"
 
 class UIViewClass;
-class ButtonGadgetClass;
+class UIMeshBttnClass;
 class UIPTMisClass;
 class UIPTNewClass;
 class UIPTPplClass;
@@ -43,7 +43,7 @@ public:
 	UIPTMisClass *MissionsPage;							// +0xB0 (the missions page)	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	UIPTNewClass *NewsPage;							// +0xB4 (the news page)	// NAME 3 agree qwen+sonnet; was Unknown0B4
 	UIPTPplClass *PeoplePage;							// +0xB8 (the people page)	// NAME 3 agree qwen+sonnet; was Unknown0B8
-	ButtonGadgetClass *Buttons[MAX_BUTTONS];			// +0xBC (the constructor fills 1..4: 'TLI10A.BUTTON00'..'02', 'TLI10A.EXIT')	// NAME 3 agree qwen+sonnet; was Unknown0BC
+	UIMeshBttnClass *Buttons[MAX_BUTTONS];			// +0xBC (the constructor fills 1..4: 'TLI10A.BUTTON00'..'02', 'TLI10A.EXIT')	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	MeshAnimationClass *OpenAnimation;						// +0xD0 (the 'icl01a' animation while open)	// NAME 3 agree qwen+sonnet; was Unknown0D0
 	bool ExitPressed;									// +0xD4 (exit pressed)	// NAME 3 agree qwen+sonnet; was Unknown0D4
 };

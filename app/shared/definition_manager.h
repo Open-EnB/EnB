@@ -100,7 +100,7 @@ public:
 
 
 	virtual T *Create_Definition(const std::string &name) = 0;	// NAME 5 thunk probable; was Create: override of the slot the rows name (0x410F91)
-	virtual void Destroy(T *definition)								// NAME 2: what it does
+	virtual void Delete_Definition(T *definition)								// NAME 2 [definition 2] : what it does
 	{
 		G_ASSERT(false);
 	}
@@ -211,7 +211,7 @@ public:
 		DefinitionRefCount<T> *drc = (*it).second;
 		FAIL_IF(drc->RefCount) return;
 		if (drc->Definition) {
-			Destroy(drc->Definition);
+			Delete_Definition(drc->Definition);
 			drc->Definition = 0;
 		}
 		delete drc;

@@ -17,16 +17,16 @@
 
 #include "target_find.h"
 
-class TargetSelectClass : public TargetFindClass  // NAME 5: thunk order A, binary.md 5.11
+class TargetSelectClass : public TargetFindClass  // NAME 5 thunk confirmed
 {
 public:
 	TargetSelectClass(SpaceClientClass *client);								// 0x7C6120
 	virtual ~TargetSelectClass();										// +0x00 0x7C6160 (deleting), 0x7C6190
-	private: virtual ClientObjectClass *Select(ClientObjectClass *co); public:		// +0x04 0x7C62B0: sends REQUEST_TARGET when co isn't the target already  // NAME 5: thunk order confirmed, binary.md 5.11
+	private: virtual ClientObjectClass *Select(ClientObjectClass *co); public:		// +0x04 0x7C62B0: sends REQUEST_TARGET when co isn't the target already  // NAME 5 thunk confirmed [co 1]
 
 	void Clear_Target();											// 0x7C61B0 (ui_mfd.cpp's 0x5BC5E0)  // NAME 2: what it does
 	ClientObjectClass *Get_Target();								// 0x7C61D0  // NAME 2: what it does
-	ClientObjectClass *Select_Next_Target();						// 0x7C61F0  // NAME 3 agree qwen+sonnet: what it does
+	ClientObjectClass *Next_Target();						// 0x7C61F0  // NAME 5 thunk probable; was Select_Next_Target
 	ClientObjectClass *Select_Prev_Target();						// 0x7C6220  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Select_Next_Target_Filtered();				// 0x7C6250  // NAME 2: what it does
 	ClientObjectClass *Select_Prev_Target_Filtered();				// 0x7C6280  // NAME 2: what it does

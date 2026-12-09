@@ -27,12 +27,12 @@ struct Unknown_DirLockStruct
 
 // the base of DirLockRequestPacketClass, DirLockResponseSectorPacketClass, DirLockResponseGlobalPacketClass,
 // DirLockReleasePacketClass: vtable 0xB0A290, constructors 0x8816D0 / 0x8817C0 (inlined in the derived ones)
-class DirLockPacketClass : public VirtualPacketClass  // NAME 2 d24: by convention from its derived classes' Print texts 'DirLock...'
+class DirLockBasePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was DirLockPacketClass
 {
 public:
-	DirLockPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x8816D0
-	DirLockPacketClass(PacketClass *raw);	// 0x8817C0
-	virtual ~DirLockPacketClass();	// +0x00 0x881880 / 0x881790
+	DirLockBasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);  // NAME 2 builder [a 1, name 2, b 1, c 1, d 1]: 0x8816D0
+	DirLockBasePacketClass(PacketClass *raw);  // NAME 2 builder [raw 1]: 0x8817C0
+	virtual ~DirLockBasePacketClass();  // NAME 2 builder: +0x00 0x881880 / 0x881790
 	virtual PacketClass *Encode() = 0;	// +0x04 _purecall  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client) = 0;	// +0x08 _purecall
 	virtual int Get_Data_Size();	// +0x0C 0x881910
@@ -47,26 +47,26 @@ public:
 };
 
 // opcode 223 (0x00DF, ?): vtable 0xB0A2C4, constructor 0x881A30, 0x30 bytes
-class DirLockRequestPacketClass : public DirLockPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockRequest'
+class DirLockRequestPacketClass : public DirLockBasePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockRequest'
 {
 public:
 	DirLockRequestPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x881930	// NAME 3 agree qwen+sonnet
 	DirLockRequestPacketClass(PacketClass *raw);	// 0x881A30
 	virtual ~DirLockRequestPacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x881B30  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x881B30  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8693C0 (clientstub.cpp l.416)
 	virtual int Get_Data_Size();	// +0x0C 0x881C10
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x881C30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 };
 
 // opcode 225 (0x00E1, ?): vtable 0xB0A2F8, constructor 0x881D60, 0x38 bytes
-class DirLockResponseSectorPacketClass : public DirLockPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockResponseSector'
+class DirLockResponseSectorPacketClass : public DirLockBasePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockResponseSector'
 {
 public:
 	DirLockResponseSectorPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x881C60	// NAME 3 agree qwen+sonnet
 	DirLockResponseSectorPacketClass(PacketClass *raw);	// 0x881D60
 	virtual ~DirLockResponseSectorPacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x881E80  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x881E80  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869420 (clientstub.cpp l.422)
 	virtual int Get_Data_Size();	// +0x0C 0x881F70
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x881F90  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -75,13 +75,13 @@ public:
 };
 
 // opcode 224 (0x00E0, ?): vtable 0xB0A32C, constructor 0x8820D0, 0x38 bytes
-class DirLockResponseGlobalPacketClass : public DirLockPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockResponseGlobal'
+class DirLockResponseGlobalPacketClass : public DirLockBasePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockResponseGlobal'
 {
 public:
 	DirLockResponseGlobalPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int y, int d);	// 0x881FC0	// NAME 3 agree qwen+sonnet
 	DirLockResponseGlobalPacketClass(PacketClass *raw);	// 0x8820D0
 	virtual ~DirLockResponseGlobalPacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x8821F0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8821F0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8693F0 (clientstub.cpp l.419)
 	virtual int Get_Data_Size();	// +0x0C 0x882300
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x882320  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -91,13 +91,13 @@ public:
 };
 
 // opcode 226 (0x00E2, ?): vtable 0xB0A360, constructor 0x882450, 0x30 bytes
-class DirLockReleasePacketClass : public DirLockPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockRelease'
+class DirLockReleasePacketClass : public DirLockBasePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockRelease'
 {
 public:
 	DirLockReleasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x882350	// NAME 3 agree qwen+sonnet
 	DirLockReleasePacketClass(PacketClass *raw);	// 0x882450
 	virtual ~DirLockReleasePacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x882550  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x882550  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869450 (clientstub.cpp l.425)
 	virtual int Get_Data_Size();	// +0x0C 0x882630
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x882650  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

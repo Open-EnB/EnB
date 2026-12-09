@@ -71,7 +71,7 @@ template<class T> DeltaArray<T>::DeltaArray(const char *name, int count, const T
 				G_ASSERT(item);
 				break;
 			}
-			Add(item);
+			Add_Child(item);
 		} while (++i < count);
 	}
 }

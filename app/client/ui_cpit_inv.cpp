@@ -89,7 +89,7 @@ void CockpitInventoryInterface::Deactivate()
 	if (Unknown0E0) {
 		Unknown_585840();
 	}
-	Mesh->Unknown_5B92B0();
+	Mesh->Remove();
 	InventoryInterface::Deactivate();
 }
 
@@ -100,8 +100,8 @@ void CockpitInventoryInterface::One_Time()
 	Mesh = new UIMeshClass("PSI09A", 1);
 	RefCountPtr<RenderObjClass> robj = Create_Peek(Mesh->Peek_Object());
 	FAIL_IF(!robj) return;
-	Create_Slots(robj.Peek(), "PSI09A.s%02d", 8);
-	Unknown0D8 = new ButtonGadgetClass(Mesh, "X_SPECIALS", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+	Create_Buttons(robj.Peek(), "PSI09A.s%02d", 8);
+	Unknown0D8 = new UIMeshBttnClass(Mesh, "X_SPECIALS", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	GadgetClass::Set_Tooltip(Unknown0D8, "UI_CPIT", "X_SPECIALS");
 	Unknown64.Unknown_6870E0(Unknown0D8, 9, View, 1, 0);
 	Slider = new GadgetInvSlider(this, NULL);
@@ -132,7 +132,7 @@ void CockpitInventoryInterface::Update_Render()
 	Mesh->Process();
 	if (Unknown0E1) {
 		if (Mesh->Unknown_5BA320(0, !Unknown0E0)) {
-			Slider->Unknown_66FD80(false);
+			Slider->Refresh(false);
 			Unknown0E1 = false;
 		}
 	}

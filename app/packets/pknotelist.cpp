@@ -9,7 +9,7 @@ NoteListPacketClass::NoteListPacketClass()
 
 NoteListPacketClass::NoteListPacketClass(PacketClass *raw)
 {
-	while (raw->Data.Get_Size() - raw->Data.Get_Pos() >= sizeof(NoteListEntryStruct)) {
+	while (raw->Data.Get_Size() - raw->Data.Get_Position() >= sizeof(NoteListEntryStruct)) {
 		NoteListEntryStruct note;
 		raw->Get_Data(&note.Unknown00);
 		raw->Get_Data(&note.Unknown04);

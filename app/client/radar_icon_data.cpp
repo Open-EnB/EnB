@@ -81,13 +81,13 @@ bool RadarIconDataClass::Remove_From_Scene()
 }
 
 // @0x7BC2B0
-RefCountPtr<RenderObjClass> RadarIconDataClass::Get_Render_Obj()
+RefCountPtr<RenderObjClass> RadarIconDataClass::Get_RObj()
 {
 	return(NULL);
 }
 
 // @0x7BC2E0
-SceneClass *RadarIconDataClass::Get_Scene()
+SceneClass *RadarIconDataClass::Peek_Scene()
 {
 	FAIL_IF(!IconRObj) return(NULL);
 	return(IconRObj->Peek_Scene());

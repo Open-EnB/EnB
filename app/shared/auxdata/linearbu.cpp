@@ -91,9 +91,9 @@ int LinearBuffer::Read(void *buf, int len)
 	return count;
 }
 
-int LinearBuffer::Read(int pos, void *buf, int len)
+int LinearBuffer::Read_At(int pos, void *buf, int len)  // NAME 5 thunk probable [pos 2, buf 1, len 2]
 {
-	if (Seek(pos) == -1) {
+	if (Set_Position(pos) == -1) {
 		return -1;
 	}
 	return Read(buf, len);
@@ -158,22 +158,22 @@ int LinearBuffer::Write(const void *buf, int len)
 	return len;
 }
 
-int LinearBuffer::Write(int pos, const void *buf, int len)
+int LinearBuffer::Write_At(int pos, const void *buf, int len)  // NAME 5 thunk probable [pos 2, buf 1, len 2]
 {
-	if (Seek(pos) == -1) {
+	if (Set_Position(pos) == -1) {
 		return -1;
 	}
 	return Write(buf, len);
 }
 
-int LinearBuffer::Write_String(const char *string)
+int LinearBuffer::Write_Str(const char *string)  // NAME 5 thunk probable [string 1]
 {
 	return Write(string, strlen(string) + 1);
 }
 
 int LinearBuffer::Append(const void *buf, int len)
 {
-	if (Seek(Size) == -1) {
+	if (Set_Position(Size) == -1) {
 		return -1;
 	}
 	return Write(buf, len);
@@ -181,7 +181,7 @@ int LinearBuffer::Append(const void *buf, int len)
 
 int LinearBuffer::Seek_Relative(int offset)
 {
-	return Seek(Pos + offset);
+	return Set_Position(Pos + offset);
 }
 
 
@@ -194,7 +194,7 @@ int LinearBuffer::Seek_Relative(int offset)
 
 
 
-int LinearBuffer::Truncate(int len)
+int LinearBuffer::Trim(int len)  // NAME 5 thunk probable [len 2]
 {
 	if (len < 0) {
 		G_ASSERT(len >= 0);
@@ -207,7 +207,7 @@ int LinearBuffer::Truncate(int len)
 	return Pos;
 }
 
-int LinearBuffer::Get_Pos() const
+int LinearBuffer::Get_Position() const
 {
 	return Pos;
 }
@@ -217,7 +217,7 @@ int LinearBuffer::Get_Pos() const
 
 
 
-int LinearBuffer::Seek(int pos)
+int LinearBuffer::Set_Position(int pos)  // NAME 5 thunk probable [pos 2]
 {
 	if (pos < 0) {
 		G_ASSERT(pos >= 0);
@@ -227,9 +227,9 @@ int LinearBuffer::Seek(int pos)
 	return pos;
 }
 
-int LinearBuffer::Skip(int offset)
+int LinearBuffer::Advance(int offset)  // NAME 5 thunk probable [offset 2]
 {
-	Seek(Pos + offset);
+	Set_Position(Pos + offset);
 	return Pos;
 }
 
@@ -339,7 +339,7 @@ int LinearBuffer::Get_Free() const
 **	Reconstruction notes
 **
 **	client.exe 0x4AAB60-0x4AB588: LinearBuffer (D24), 22 functions, asserts on the client's
-**	lines 22-310 (D25). Seek (line 223) and Read (line 75) are inlined where the client inlines them,
+**	lines 22-310 (D25). Set_Position (line 223) and Read (line 75) are inlined where the client inlines them,
 **	Grow (line 242) in Write, although each is defined after its callers. The forms the bytes
 **	decide: GrowBy is assigned in the constructors' bodies (stored after the members set to 0), the
 **	uncopied case first in the second constructor, Read_String's work inside `if (end <= Size)`,

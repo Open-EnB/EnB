@@ -183,24 +183,24 @@ RenderObjClass *RenderStateTrackerClass::Clone_Render_Object()
 
 
 // 0x460440
-void RenderStateTrackerClass::Activate_Render_State(RenderStateClass *state, int depth)
+void RenderStateTrackerClass::Activate_Render_State(RenderStateClass *State, int depth)
 {
 	if (depth < 0) {
 		return;
 	}
-	G_ASSERT(state->Get_Render_State_List() == &RenderStateList);
-	state->Set_Render_State(this);
-	if (state->LinkID == -1) {
+	G_ASSERT(State->Get_Render_State_List() == &RenderStateList);
+	State->Set_Render_State(this);
+	if (State->LinkID == -1) {
 		return;
 	}
-	RenderStateClass *link = state->Link;
+	RenderStateClass *link = State->Link;  // NAME 2 builder
 	if (link == NULL) {
-		state->Unknown_458010();
-		state = state->Link;
-		if (state == NULL) {
+		State->Unknown_458010();
+		State = State->Link;
+		if (State == NULL) {
 			return;
 		}
-		Activate_Render_State(state, depth - 1);
+		Activate_Render_State(State, depth - 1);
 	} else {
 		Activate_Render_State(link, depth - 1);
 	}
@@ -282,15 +282,15 @@ void RenderStateTrackerClass::Unknown_4605E0(int render_state_id, float seconds)
 
 
 // 0x460710
-void RenderStateTrackerClass::Deactivate_Render_State(RenderStateClass *state, int depth)
+void RenderStateTrackerClass::Deactivate_Render_State(RenderStateClass *State, int depth)
 {
 	if (depth < 0) {
 		return;
 	}
-	G_ASSERT(state->Get_Render_State_List() == &RenderStateList);
-	state->Reset_Render_State(this);
-	if (state->Link != NULL) {
-		Deactivate_Render_State(state->Link, depth);
+	G_ASSERT(State->Get_Render_State_List() == &RenderStateList);
+	State->Reset_Render_State(this);
+	if (State->Link != NULL) {
+		Deactivate_Render_State(State->Link, depth);
 	}
 }
 
@@ -467,7 +467,7 @@ void RenderStateTrackerClass::Validate_Transform(void) const
 				CullingObject->Set_Cull_Box(Get_Bounding_Box());
 			}
 			if (UnknownC8 != NULL) {
-				UnknownC8->Update_Projection();
+				UnknownC8->Load_Projection_Def();
 			}
 		}
 	}

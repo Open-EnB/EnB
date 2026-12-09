@@ -70,7 +70,7 @@ SBaseViewChannelStruct::~SBaseViewChannelStruct()
 inline SimpleSceneClass *StarbaseViewClass::Unknown_5C() { return(Unknown70.Peek()); }	// 0x69B070 (inline: the client emits it with the vtable's inline slots, after 0x69B050)
 // 0x69AD30
 StarbaseViewClass::StarbaseViewClass(ClientTaskClass *task, int arg) :
-	Unknown65B810ViewClass(task, 4),
+	UIClientViewClass(task, 4),
 	Unknown50(-1),
 	Unknown54(-1),
 	Unknown58(-1),
@@ -241,7 +241,7 @@ void StarbaseViewClass::Shutdown()
 }
 
 // 0x69C5A0
-void StarbaseViewClass::Unknown_18(bool arg)
+void StarbaseViewClass::On_Focus(bool arg)  // NAME 5 thunk confirmed [arg 1]
 {
 	if (arg) {
 		Unknown54 = 0;
@@ -1050,7 +1050,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 6:
 			if (!Analyze) {
-				Analyze = Create_NEW(new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h)
+				Analyze = Create_NEW(new AnalyzeDismantleInterface(this, *Unknown7C));	// (ui_analyze.h)
 				Analyze->One_Time();
 				Unknown_6B4940(Analyze.Peek());
 				Analyze->Activate();

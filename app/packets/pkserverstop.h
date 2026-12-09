@@ -19,12 +19,12 @@
 #include "pk.h"
 
 // opcode 61 (0x003D, ?): vtable 0xB0BBD0, constructor 0x8A64C0, 0xC bytes
-class ServerStopPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ServerStopPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ServerStopPacketClass();	// 0x8A6430
 	ServerStopPacketClass(PacketClass *raw);	// 0x8A64C0
-	virtual PacketClass *Encode();	// +0x04 0x8A6500  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A6500  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x867E90 (clientstub.cpp l.77)
 	virtual int Get_Data_Size();	// +0x0C 0x8A6590
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A65B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

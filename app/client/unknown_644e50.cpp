@@ -150,7 +150,7 @@ UIStarbaseSymbolChatOptionStruct::UIStarbaseSymbolChatOptionStruct() :
 UIStarbaseSymbolChatOptionStruct::~UIStarbaseSymbolChatOptionStruct()
 {
 	if (Window) {
-		Window->Remove_All(false);
+		Window->Remove_All_Objects(false);
 		Window = NULL;
 	}
 	if (Text) {
@@ -175,7 +175,7 @@ StarbaseActionInterface::StarbaseActionInterface(SpaceClientClass *sclient) :  /
 	InterfaceSortScopeClass scope(this);
 	Unknown_BE67BC->Load("fc_symbolchat.ini");
 	Window = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_WINDOW", 3));
-	Window->Set_Level(8);
+	Window->Set_Sort_Level(8);
 	Section = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_SECTION", 1));
 	Window->Add_Object(Section.Peek(), 0);
 	Gadget = new DynamicWindowGadgetClass(Window.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
@@ -189,7 +189,7 @@ StarbaseActionInterface::~StarbaseActionInterface()  // NAME 5 thunk confirmed
 {
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
-		Window->Remove_From_Scene();
+		Window->Remove_Scene();
 	}
 	Remove_Options();
 
@@ -206,11 +206,11 @@ StarbaseActionInterface::~StarbaseActionInterface()  // NAME 5 thunk confirmed
 		Gadget = NULL;
 	}
 	if (Section) {
-		Section->Remove_All(false);
+		Section->Remove_All_Objects(false);
 		Section = NULL;
 	}
 	if (Window) {
-		Window->Remove_All(false);
+		Window->Remove_All_Objects(false);
 		Window = NULL;
 	}
 	Unknown_BE67BC->Unload("fc_symbolchat.ini");
@@ -275,7 +275,7 @@ void StarbaseActionInterface::Remove_Options()
 	}
 	Options.clear();
 	if (Section) {
-		Section->Remove_All(false);
+		Section->Remove_All_Objects(false);
 	}
 }
 
@@ -290,7 +290,7 @@ void StarbaseActionInterface::Activate()
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
-		Window->Add_To_Scene(View->Unknown_50());
+		Window->Add_Scene(View->Unknown_50());
 		InterfaceMemberClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
@@ -301,7 +301,7 @@ void StarbaseActionInterface::Deactivate()
 {
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
-		Window->Remove_From_Scene();
+		Window->Remove_Scene();
 	}
 }
 

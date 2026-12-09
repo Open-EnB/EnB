@@ -432,9 +432,9 @@ BufferedConnectionClass::BufferedConnectionClass(ConnectionClass *connection) :
 
 bool ForwardingConnectionClass::Send_Packet(PacketClass *packet) { return(Connection->Send_Packet(packet)); }
 bool ForwardingConnectionClass::Send_Packet(VirtualPacketClass *packet) { return(Connection->Send_Packet(packet)); }
-unsigned int ForwardingConnectionClass::Get_Address() { if (Connection != 0) return(Connection->Get_Address()); return(0); }
+unsigned int ForwardingConnectionClass::Get_Remote_IP() { if (Connection != 0) return(Connection->Get_Remote_IP()); return(0); }
 void ForwardingConnectionClass::Set_Unknown04(bool on) { if (Connection != 0) Connection->Set_Unknown04(on); }
-bool ForwardingConnectionClass::Get_Unknown04() { if (Connection != 0) return(Connection->Get_Unknown04()); return(false); }
+bool ForwardingConnectionClass::Get_Channel_Routing() { if (Connection != 0) return(Connection->Get_Channel_Routing()); return(false); }
 bool ForwardingConnectionClass::Connect(bool wait) { if (Connection != 0) return(Connection->Connect(wait)); return(false); }
 bool ForwardingConnectionClass::Is_Connected() { if (Connection != 0) return(Connection->Is_Connected()); return(false); }
 bool ForwardingConnectionClass::Close() { if (Connection != 0) return(Connection->Close()); return(true); }
@@ -530,7 +530,7 @@ void ConnectionManagerClass::Set_Name(const char *name)
 	Name = nstrdup(name);
 }
 
-void ConnectionManagerClass::Set_Listener(ConnectionSourceClass *listener)
+void ConnectionManagerClass::Set_Source(ConnectionSourceClass *listener)  // NAME 5 thunk probable [listener 2]
 {
 	if (Listener != 0) {
 		if (Listener->Is_Listening()) {
@@ -721,7 +721,7 @@ bool ConnectionManagerClass::Set_Unknown05(ConnectionClass *connection, bool on)
 }
 
 
-bool ConnectionManagerClass::Remove_Connection(ConnectionClass *connection)
+bool ConnectionManagerClass::Detach_Connection(ConnectionClass *connection)  // NAME 5 thunk probable [connection 2]
 {
 	FAIL_IF(!connection) return(false);
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
@@ -756,7 +756,7 @@ bool ConnectionManagerClass::Add_Unwrapped(BufferedConnectionClass *connection)
 
 
 
-bool ConnectionManagerClass::Destroy_Connection(ConnectionClass *connection)
+bool ConnectionManagerClass::Close_Connection(ConnectionClass *connection)  // NAME 5 thunk probable [connection 2]
 {
 	FAIL_IF(!connection) return(false);
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
@@ -773,7 +773,7 @@ bool ConnectionManagerClass::Destroy_Connection(ConnectionClass *connection)
 	return(false);
 }
 
-bool ConnectionManagerClass::Destroy_All()
+bool ConnectionManagerClass::Destroy_All_Connections()
 {
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
 		it->Connection->Close();
@@ -807,7 +807,7 @@ bool ConnectionManagerClass::Remove_Dead_Connections(std::list<ConnectionClass *
 	return(true);
 }
 
-bool ConnectionManagerClass::Is_Managed(ConnectionClass *connection)	// NAME 2 [connection 2]
+bool ConnectionManagerClass::Is_Member(ConnectionClass *connection)	// NAME 2 [connection 2]
 {
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {	// NAME 2 builder
 		if (it->Connection == connection) {
@@ -905,7 +905,7 @@ ConnectionManagerClass *Create_Connection_Manager(const char *server_type)
 	ConnectionManagerClass *manager = new ConnectionManagerClass;
 
 	G_ASSERT(manager);
-	manager->Set_Listener(listener);
+	manager->Set_Source(listener);
 	if (server_type != 0) {
 		manager->Set_Name(server_type);
 	} else {
@@ -1070,7 +1070,7 @@ bool StreamConnectionClass::Message_Ready()
 		Ring.Unread(got);
 		return(false);
 	}
-	if (bytes > Ring.Get_Used()) {
+	if (bytes > Ring.Get_Bytes_Used()) {
 		Ring.Unread(got);
 		return(false);
 	}
@@ -1081,7 +1081,7 @@ bool StreamConnectionClass::Message_Ready()
 
 VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 {
-	if (Ring.Get_Free() > 0x80) {
+	if (Ring.Get_Free_Space() > 0x80) {
 		Fill();
 	}
 	int got = Ring.Read(&Header, sizeof(Header));
@@ -1094,7 +1094,7 @@ VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 		Close();
 		return(0);
 	}
-	if (readbytes > Ring.Get_Used()) {
+	if (readbytes > Ring.Get_Bytes_Used()) {
 		Ring.Unread(sizeof(Header));
 		return(0);
 	}
@@ -1128,7 +1128,7 @@ VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 
 void StreamConnectionClass::Fill()
 {
-	int len = Ring.Get_Free();
+	int len = Ring.Get_Free_Space();  // NAME 2 builder
 	if (len >= 0x1000) {
 		len = 0x1000;
 	}

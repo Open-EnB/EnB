@@ -78,7 +78,7 @@ public:
 	Vector3 BetweenFogColor;							// +0x9C ([Between] FogColorR / G / B)  // NAME 3 agree qwen+sonnet: its keys'
 	float BetweenFogNearRange;								// +0xA8 ([Between] FogNearRange)  // NAME 3 agree qwen+sonnet; was BetweenFogNear: its key's
 	float BetweenFogFarRange;								// +0xAC ([Between] FogFarRange)  // NAME 3 agree qwen+sonnet; was BetweenFogFar: its key's
-	RoomClass **TempRoomPtrs;							// +0xB0  // NAME 2 builder: the asserts'
+	RoomClass **TempRoomPtrs;							// +0xB0  // NAME 5 assert: influence.cpp l.217
 	int RoomCount;										// +0xB4 (the model's bones)  // NAME 3 agree qwen+sonnet: what it holds
 };
 

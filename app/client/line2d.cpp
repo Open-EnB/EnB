@@ -6,7 +6,7 @@
 
 // @0x6DF890
 Line2DClass::Line2DClass(const Vector4 &color, const Vector2 &from, const Vector2 &to, float width) :
-	Unknown6E1AB0Class(color, Vector2(0, 0), Vector2(0.1f, 0.1f))
+	Rectangle2DClass(color, Vector2(0, 0), Vector2(0.1f, 0.1f))
 {
 	Set(from, to, width);
 }
@@ -60,7 +60,7 @@ void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)
 **	of it; the object links after interface_static_sort_list.obj (its guard 0x6DF820, its COMDATs to 0x6DF880)
 **	and before linebox.obj (0x6DFD80), and holds Line2DClass's code and the inlines line2d.h emitted).
 **
-**	0x6DF960 (Unknown6E1AB0Class::Class_ID) and 0x6DFA10 (its destructor) are the base's inlines, kept from
+**	0x6DF960 (Rectangle2DClass::Class_ID) and 0x6DFA10 (its destructor) are the base's inlines, kept from
 **	this object because it links before the base's own; 0x6DF980 / 0x6DF9B0 are line2d.h's asserting
 **	setters, 0x6DF9E0 the scalar deleting destructor, 0x6DFA30 the destructor, 0x6DFD60 / 0x6DFD70 the
 **	compiler's adjustor thunks for the second and third tables.

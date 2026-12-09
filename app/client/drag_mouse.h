@@ -23,9 +23,9 @@ public:
 	bool Update_Drag(float x, float y);					// 0x685060 (State 2 once past Threshold; the mouse hidden while dragging)  // NAME 2: what it does; NAME 1 [x, y]: as Update's
 	void Release();								// 0x685190 (smouse.cpp: let go, +0x0C while State is set)	// NAME 3 agree qwen+sonnet; was Unknown_685190
 
-	LoginUnknown18Class *Mouse;							// +0x04  // NAME 3 agree qwen+sonnet: the G_ASSERT's
+	LoginUnknown18Class *Mouse;							// +0x04  // NAME 5 assert: drag_mouse.cpp l.45
 	Vector2 StartPosition;									// +0x08 (the mouse's position at Begin; constructor 0x684F20)  // NAME 3 agree qwen+sonnet; was Position: what it holds
-	int State;											// +0x10 (0 inactive, 1 pressed, 2 dragging, 3 dropped)  // NAME 3 agree qwen+sonnet: the asserts'
+	int State;											// +0x10 (0 inactive, 1 pressed, 2 dragging, 3 dropped)  // NAME 5 assert: drag_mouse.cpp l.58
 };
 
 #endif // DRAG_MOUSE_H

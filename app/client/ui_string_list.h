@@ -57,7 +57,7 @@ public:
 	void Update_Scroll_Bar();							// (inline: Add, Unknown_58)  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_649090();								// 0x649090: Update_Scroll_Bar out of line, uncalled  // NAME 1 neutral
 
-	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 3 agree qwen+sonnet: the assert's
+	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 5 assert: ui_string_list.cpp l.242
 	std::vector<UIStringListItemStruct *> Shown;		// +0x94 (the items on the lines)  // NAME 3 agree qwen+sonnet: neutral
 	std::vector<UIStringListLineStruct *> Lines;		// +0xA4 (one per 'DESC%02d' bone)  // NAME 3 agree qwen+sonnet: neutral
 	int TopIndex;										// +0xB4 (the scroll bar's first row)  // NAME 3 agree qwen+sonnet: neutral

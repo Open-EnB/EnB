@@ -64,8 +64,8 @@ public:
 	GClass();																			// 0x4A1880
 	GClass(const GClass &that);															// 0x4A1B40 (the SignalMap a new one)  // NAME 1 [that]: neutral
 	virtual ~GClass();																	// 0x4A1BD0
-	virtual const char *Get_Name() { return(NULL); }									// +0x0C 0x4A1A10 (+0x14 copies it)  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Initialize();															// +0x10 0x4A1800 (+0x04's node into the list 0x4A17B0 walks)  // NAME 5: thunk order probable, binary.md 5.11
+	virtual const char *Get_Name() { return(NULL); }									// +0x0C 0x4A1A10 (+0x14 copies it)  // NAME 5 thunk probable
+	virtual void Initialize();															// +0x10 0x4A1800 (+0x04's node into the list 0x4A17B0 walks)  // NAME 5 thunk probable
 	virtual bool Unknown_14(int unknown1, int unknown2, char *buffer, int size);		// +0x14 0x4A1D80 (+0x0C into buffer)  // NAME 1 [unknown1, unknown2, buffer, size]: neutral
 	virtual void Unknown_18();															// +0x18 0x4A2010 (once into the dirty list, flag 1)
 	virtual int Unknown_1C() { return(0); }												// +0x1C 0x4A1A30

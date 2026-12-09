@@ -49,8 +49,8 @@ public:
 	std::string Unknown00;																				// +0x00  // NAME 1: neutral
 	std::string Name;																					// +0x10 (filled with NameValues)  // NAME 2: the client's 'NameValues', 'name_and_description'
 	std::string Description;																			// +0x20 (filled with DescriptionValues)  // NAME 3 agree qwen+sonnet: the client's 'DescriptionValues', 'name_and_description'
-	std::vector<float> NameValues;																		// +0x30  // NAME 3 agree qwen+sonnet: the client's G_ASSERT
-	std::vector<float> DescriptionValues;																// +0x40  // NAME 3 agree qwen+sonnet: the client's G_ASSERT
+	std::vector<float> NameValues;																		// +0x30  // NAME 5 assert: effect_description.cpp l.347
+	std::vector<float> DescriptionValues;																// +0x40  // NAME 5 assert: effect_description.cpp l.348
 };
 
 // An effect's flags (0x83DB40 tests them as bit fields; sent as their 4 bytes)

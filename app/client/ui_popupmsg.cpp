@@ -112,7 +112,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 			RefCountPtr<RenderObjClass> robj = Create_Get(Model->Get_Sub_Object_By_Name(Unknown_B846BC[i]));
 			Unknown_496AE0(robj.Peek(), 0);
 			Unknown_496110(robj.Peek(), 0.85f, 0.85f, 0.85f);
-			Buttons[i] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+			Buttons[i] = new UIMeshBttnClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 		}
 	}

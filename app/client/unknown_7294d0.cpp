@@ -18,7 +18,7 @@
 LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale);	// NAME 1 [client, base_asset, scale]: what 0x7294D0 passes
 
 // 0x7294D0 (cdecl): a lego for a base asset; kind 3 is kind 2's
-RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, int value, ClientClass *client, float scale)
+RefCountPtr<LegoClass> Unknown_7294D0(const LegoBoneNameClass &id, int kind, int value, ClientClass *client, float scale)  // NAME 1 neutral
 {
 	switch (kind) {
 		case 0:

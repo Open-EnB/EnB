@@ -25,7 +25,7 @@ public:
 	int Get_Slot();										// 0x685610 (FAIL_IF '!SlotRender' l.210)  // NAME 2 builder: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
 
 	SpaceClientClass *Client;									// +0x14  // NAME 3 agree qwen+sonnet: neutral (D10)
-	SlotDataRenderClass *SlotRender;					// +0x18 (referenced)  // NAME 2 builder: the FAIL_IFs'
+	SlotDataRenderClass *SlotRender;					// +0x18 (referenced)  // NAME 5 assert: drag_slot_data.cpp l.64
 	int Unknown1C;										// +0x1C (1, 2, 3: how much is moved; ui_inv.cpp's)  // NAME 1: neutral (D10)
 	bool Unknown20;										// +0x20 (ui_inv.cpp's 0x5A0EB0: all)  // NAME 1: neutral (D10)
 

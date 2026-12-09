@@ -6,7 +6,7 @@
 **
 **	The quantity selector (inv_transaction.cpp makes one for a stack): a bar at the pointer from 0 to a maximum,
 **	the number typed or picked with the pointer, shown in GD_SELECT_FONT; a click or Enter takes it, the second
-**	button or Esc takes 0. Over gadget.h's RectangleGadgetClass (its rectangle reused in pixels from the
+**	button or Esc takes 0. Over gadget.h's Gadget2DClass (its rectangle reused in pixels from the
 **	screen's centre). Table 0xAFADD4 (29 slots: +0x2C, +0x30 and +0x40 its own), constructor 0x66CC00, 0x6C bytes.
 */
 
@@ -24,7 +24,7 @@ class StringEditClass;
 class Rectangle3DClass;
 class FontSys;
 
-class SelectionGadgetClass : public RectangleGadgetClass  // NAME 5 thunk confirmed; was SelectGadgetClass: 5 of 5 slots land, chance 1.1e-09 (FS 2026-12-04)
+class SelectionGadgetClass : public Gadget2DClass  // NAME 5 thunk confirmed; was SelectGadgetClass: 5 of 5 slots land, chance 1.1e-09 (FS 2026-12-04)
 {
 public:
 	SelectionGadgetClass(UIViewClass *view, int max);		// 0x66CC00 (the base's 0, 0, 1, 1, 0x1FF; the edit, the four rectangles and the text made)  // NAME 5 thunk confirmed [max 1, view 2]

@@ -23,7 +23,7 @@ class OBBoxClass;
 class Vector3;
 struct CastResultStruct;
 
-class ENBSceneClass : public ProjectionSceneClass  // NAME 5: thunk order A, binary.md 5.11
+class ENBSceneClass : public ProjectionSceneClass  // NAME 5 thunk confirmed
 {
 public:
 	ENBSceneClass(void);												// 0x75ECF0
@@ -32,7 +32,7 @@ public:
 	virtual void	Add_Render_Object(RenderObjClass * obj);				// +0x0C 0x75F180
 	virtual void	Remove_Render_Object(RenderObjClass * obj);			// +0x10 0x75F440
 	virtual void	Remove_All_Render_Objects(void);							// +0x60 0x75F560
-	virtual void	Apply_Projectors(CameraClass * camera);				// +0x68 0x75F8B0 (ProjectionSceneClass's, then the land's projectors)
+	virtual void	Apply_Projectors(CameraClass & camera);				// +0x68 0x75F8B0 (ProjectionSceneClass's, then the land's projectors)  // NAME 5 thunk confirmed [camera 2]
 
 	void Unknown_75F690(const Vector3 &sun, const Vector3 &camera);		// 0x75F690 (mainview.cpp's Update, space mode)  // NAME 1 [sun, camera]: what Update passes
 	void Unknown_75F700(const Vector3 &color);								// 0x75F700 (mainview.cpp's Update, planet mode)  // NAME 3 agree qwen+sonnet [color]: what Update passes

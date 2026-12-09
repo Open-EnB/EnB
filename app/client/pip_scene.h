@@ -27,7 +27,7 @@ class CameraClass;
 class RenderObjClass;
 class UIViewClass;
 
-class PIPSceneClass  // NAME 5: thunk order A, binary.md 5.11
+class PIPSceneClass  // NAME 5 thunk confirmed
 {
 public:
 	PIPSceneClass(SpaceClientClass *client);						// 0x7BA9C0  // NAME 3 agree qwen+sonnet [client]: what it stores
@@ -35,7 +35,7 @@ public:
 
 	bool Unknown_7BACD0(const RefCountPtr<RenderObjClass> &vp, bool arg);	// 0x7BACD0 (FAIL_IF '!vp')  // NAME 2 [vp]: the FAIL_IF's  // NAME 1 [arg]: neutral (true: the 'tl' / 'br' bones, false: the bounding box)
 	bool Add_To_View(UIViewClass *view, int arg1, int arg2);	// 0x7BB080 (FAIL_IF '!view'; UIViewClass::Add_PIP_Scene's poly budget, sort level)	// NAME 5 thunk probable [view 2, arg1 1, arg2 1]; was Unknown_7BB080
-	bool Hide();								// 0x7BB110 (true: it was in a view)  // NAME 5: thunk order probable, binary.md 5.11
+	bool Hide();								// 0x7BB110 (true: it was in a view)  // NAME 5 thunk probable
 
 	SpaceClientClass *Peek_Client() { return(Unknown04); }		// (inline: gd_pip_scene.cpp's FAIL_IF '!PIPScene->Peek_Client()' l.148)  // NAME 2 builder: the FAIL_IF's
 	Vector2 &Rect_Min() { return *(Vector2 *)&Rect.Left; }	// Rect's corners as Vector2s (0x692EF0, 0x7BACD0)  // NAME 3 agree qwen+sonnet: neutral

@@ -18,13 +18,13 @@
 #include "pk.h"
 
 // opcode 230 (0x00E6, ?): vtable 0xB093C8, constructor 0x863940, 0x38 bytes
-class GlobalContainerRequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GlobalContainerRequestPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GlobalContainerRequestPacketClass(__int64 unknown18, const char *string, __int64 unknown28, int unknown30, VirtualPacketClass *packet);	// 0x863720 (Data: the packet's Build, header and payload)  // NAME 5 thunk confirmed [unknown18 1, string 2, unknown28 1, unknown30 1, packet 2]
 	GlobalContainerRequestPacketClass(PacketClass *raw);	// 0x863940
 	virtual ~GlobalContainerRequestPacketClass();	// +0x00 0x8638B0 / 0x863880
-	virtual PacketClass *Encode();	// +0x04 0x863A50  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x863A50  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869360 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x863B80
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x863BB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -40,13 +40,13 @@ public:
 };
 
 // opcode 231 (0x00E7, ?): vtable 0xB093FC, constructor 0x863DC0, 0x38 bytes
-class GlobalContainerResponsePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GlobalContainerResponsePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GlobalContainerResponsePacketClass(__int64 unknown18, const char *string, __int64 unknown28, int unknown30, VirtualPacketClass *packet);	// 0x863BE0 (Data: the packet's Build, header and payload)  // NAME 5 thunk confirmed [unknown18 1, string 2, unknown28 1, unknown30 1, packet 2]
 	GlobalContainerResponsePacketClass(PacketClass *raw);	// 0x863DC0
 	virtual ~GlobalContainerResponsePacketClass();	// +0x00 0x863D70 / 0x863D40
-	virtual PacketClass *Encode();	// +0x04 0x863ED0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x863ED0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869390 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x864000
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x864030  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

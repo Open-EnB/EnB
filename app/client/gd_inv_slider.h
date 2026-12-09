@@ -25,10 +25,10 @@ public:
 	void Unknown_66A4E0(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x66A4E0 (FAIL_IF '!event' l.127: the signal's callback)  // NAME 3 agree qwen+sonnet [event, slot_data 1 neutral]: the FAIL_IF's / as ui_slot_data.cpp's
 	bool Is_Attached() { return(SliderObject.Peek() != NULL); }	// (inline: the FAIL_IFs '!Is_Attached()')  // NAME 2 builder: the FAIL_IFs'
 
-	InventoryInterface *Inventory;								// +0x128 (FAIL_IF '!Inventory')  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<SlotDataClass> SlotData;				// +0x12C (the inventory's +0x98 through Create_Peek 0x66A530; FAIL_IF '!SlotData')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
-	int SlotsPerNotch;									// +0x130 (FAIL_IF 'SlotsPerNotch <= 0')  // NAME 2 builder: the FAIL_IF's
-	int VisibleNotches;									// +0x134 (FAIL_IF 'VisibleNotches <= 0')  // NAME 2 builder: the FAIL_IF's
+	InventoryInterface *Inventory;								// +0x128 (FAIL_IF '!Inventory')  // NAME 5 assert: gd_inv_slider.cpp l.34
+	RefCountPtr<SlotDataClass> SlotData;				// +0x12C (the inventory's +0x98 through Create_Peek 0x66A530; FAIL_IF '!SlotData')  // NAME 5 assert: gd_inv_slider.cpp l.37
+	int SlotsPerNotch;									// +0x130 (FAIL_IF 'SlotsPerNotch <= 0')  // NAME 5 assert: gd_inv_slider.cpp l.109
+	int VisibleNotches;									// +0x134 (FAIL_IF 'VisibleNotches <= 0')  // NAME 5 assert: gd_inv_slider.cpp l.110
 	int LastCount;											// +0x138 (the inventory's count last seen)  // NAME 3 agree qwen+sonnet; was Count: what it holds
 };
 

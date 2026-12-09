@@ -1,23 +1,23 @@
 // Earth & Beyond client (reconstruction): a model gadget with modes (PROVISIONAL file, D137). Notes at the end of the file.
 #include "unknown_66b770.h"
 
-Unknown_66B770Class::Unknown_66B770Class(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags) :
+RenderObjButtonClass::RenderObjButtonClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags) :  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1, flags 1]
 	RenderObjGadgetClass(robj, layer, mask),
 	Unknown60(flags)
 {
 }
 
-Unknown_66B770Class::Unknown_66B770Class(RenderObjClass *robj, unsigned int mask, unsigned int flags) :
+RenderObjButtonClass::RenderObjButtonClass(RenderObjClass *robj, unsigned int mask, unsigned int flags) :  // NAME 5 thunk confirmed [robj 1, mask 1, flags 1]
 	RenderObjGadgetClass(robj, mask),
 	Unknown60(flags)
 {
 }
 
-Unknown_66B770Class::~Unknown_66B770Class()
+RenderObjButtonClass::~RenderObjButtonClass()  // NAME 5 thunk confirmed
 {
 }
 
-void Unknown_66B770Class::Enable(bool on)
+void RenderObjButtonClass::Enable(bool on)
 {
 	if (on) {
 		if ((Unknown60 & 4) == 4) {
@@ -40,7 +40,7 @@ void Unknown_66B770Class::Enable(bool on)
 }
 
 // 0x66B910
-bool Unknown_66B770Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
+bool RenderObjButtonClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (!Is_Enabled()) {
 		return(false);

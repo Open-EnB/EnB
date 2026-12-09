@@ -30,10 +30,10 @@ DeltaGroupMember::DeltaGroupMember(const char *name) :
 	Formation("Formation"),
 	Position("Position", -1)
 {
-	Add(&Name);
-	Add(&GameID);
-	Add(&Formation);
-	Add(&Position);
+	Add_Child(&Name);
+	Add_Child(&GameID);
+	Add_Child(&Formation);
+	Add_Child(&Position);
 }
 
 // Player.GroupInfo (0x7548D0)
@@ -52,17 +52,17 @@ DeltaGroupContainer::DeltaGroupContainer(const char *name) :  // NAME 5 thunk A 
 	Position("Position", -1),
 	Members("Members", 5)
 {
-	Add(&IsGroupLeader);
-	Add(&LookingForGroup);
-	Add(&AllowGroupInvite);
-	Add(&ShowNonCombatActivities);
-	Add(&ForceAutoSplit);
-	Add(&RestrictedLootingRights);
-	Add(&AutoReleaseLootingRestrictions);
-	Add(&FormationName);
-	Add(&Formation);
-	Add(&Position);
-	Add(&Members);
+	Add_Child(&IsGroupLeader);
+	Add_Child(&LookingForGroup);
+	Add_Child(&AllowGroupInvite);
+	Add_Child(&ShowNonCombatActivities);
+	Add_Child(&ForceAutoSplit);
+	Add_Child(&RestrictedLootingRights);
+	Add_Child(&AutoReleaseLootingRestrictions);
+	Add_Child(&FormationName);
+	Add_Child(&Formation);
+	Add_Child(&Position);
+	Add_Child(&Members);
 }
 
 #endif //__AUX_GROUP_H  // PLACEMENT: provisional (D137): D307, no path string pins it

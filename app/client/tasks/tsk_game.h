@@ -42,17 +42,17 @@ public:
 	virtual bool Accept_Focus();						// +0x28 0x7665A0
 	virtual bool Yield_Focus();							// +0x2C 0x7665F0
 	virtual void Run();									// +0x30 0x766630 ('ClientTask::Run')
-	virtual int Get_Run_Interval();							// +0x34 0x7671E0	// NAME 3 agree qwen+sonnet; was Get_Interval
+	virtual int Get_Interval();							// +0x34 0x7671E0	// NAME 5 thunk confirmed; was Get_Run_Interval
 	virtual void Render();								// +0x3C 0x766F10
 	virtual bool Shutdown();							// +0x40 0x766F80
 	virtual bool Should_Delete() { return true; }	// +0x44 0x766170	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	bool Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address);	// 0x766350 (the assert 'kernel && ticket')  // NAME 1 neutral [Init 1, login_key 1, address 1, kernel 2, ticket 2]: what they are
 	void Join();										// 0x7667F0 (MODE_JOIN)  // NAME 3 agree qwen+sonnet: what it does
-	void Connect_Master();								// 0x7668E0 ('Connecting to master server....')  // NAME 3 agree qwen+sonnet: what it does
+	void Connect_To_Master();								// 0x7668E0 ('Connecting to master server....')  // NAME 5 thunk probable; was Connect_Master
 	void Wait_For_Redirect();							// 0x7669F0 (MODE_WAIT_FOR_REDIRECT)  // NAME 3 agree qwen+sonnet: what it does
-	void Redirect(unsigned long ip, unsigned short port);	// 0x766AB0 (the redirect packet's handler calls it)  // NAME 3 agree qwen+sonnet: what it does
-	void Sector();										// 0x766BD0 (MODE_SECTOR)  // NAME 3 agree qwen+sonnet: what it does
+	void Redirect_To(unsigned long ip, unsigned short port);	// 0x766AB0 (the redirect packet's handler calls it)  // NAME 5 thunk probable [ip 1, port 2] ; was Redirect
+	void Process_Sector();										// 0x766BD0 (MODE_SECTOR)  // NAME 5 thunk probable; was Sector
 	void Leave_Sector();								// 0x767030 (inlined in Sector)  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Mode(int mode);							// 0x7670A0 (the assert 'RedirectCount <= 50')  // NAME 3 agree qwen+sonnet: what it does
 

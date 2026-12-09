@@ -9,7 +9,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 
 class GadgetSlider;				// gd_slider.h's slider (+0xB0)
-class ButtonGadgetClass;		// gd_uimesh.h's buttons (+0xBC, +0xCC)
+class UIMeshBttnClass;		// gd_uimesh.h's buttons (+0xBC, +0xCC)
 class FontSys;					// fontmanager.h's text objects (+0xF4)
 class StarbaseViewClass;			// sbaseview.cpp's starbase view (+0xAC)
 
@@ -48,16 +48,16 @@ public:
 
 	StarbaseViewClass *StarbaseView;							// +0x0AC (the constructor's view)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	GadgetSlider *Unknown0B0;							// +0x0B0 (the list's slider: its +0xD4 the first row)
-	RefCountPtr<UIInvRobjStripClass> Unknown0B4;			// +0x0B4 'TSM03A.E%02d'
-	RefCountPtr<UIInvRobjStripClass> ResultStrip;			// +0x0B8 'TSM03A.RESULT'	// NAME 3 agree qwen+sonnet; was Unknown0B8
-	ButtonGadgetClass *Unknown0BC[4];					// +0x0BC (+0xC0..+0xC8: slot +0x54's buttons 'exit', 'go', 'r_stack')
-	ButtonGadgetClass *RowButtons[10];					// +0x0CC the rows' buttons ('desc%02d')	// NAME 3 agree qwen+sonnet; was Unknown0CC
+	RefCountPtr<RObjInventoryInterface> Unknown0B4;  // NAME 1 neutral: +0x0B4 'TSM03A.E%02d'
+	RefCountPtr<RObjInventoryInterface> ResultStrip;			// +0x0B8 'TSM03A.RESULT'	// NAME 3 agree qwen+sonnet; was Unknown0B8
+	UIMeshBttnClass *Unknown0BC[4];  // NAME 1 neutral: +0x0BC (+0xC0..+0xC8: slot +0x54's buttons 'exit', 'go', 'r_stack')
+	UIMeshBttnClass *RowButtons[10];					// +0x0CC the rows' buttons ('desc%02d')	// NAME 3 agree qwen+sonnet; was Unknown0CC
 	RefCountPtr<FontSys> Unknown0F4[10];				// +0x0F4 the rows' texts
 	const char *Unknown11C[500];						// +0x11C the list's names
 	bool Unknown8EC[500];								// +0x8EC
 	int FirstRow;									// +0xAE0 the first row shown	// NAME 3 agree qwen+sonnet; was Unknown0AE0
 	int EntryCount;									// +0xAE4 the entries in the list	// NAME 3 agree qwen+sonnet; was Unknown0AE4
-	int State;											// +0xAE8 (UI_CLOSED when shut)  // NAME 2 builder: the assert's
+	int State;											// +0xAE8 (UI_CLOSED when shut)  // NAME 5 assert: ui_refinery.cpp l.94
 	AuxDataClass *TargetAuxData;					// +0xAEC: the target item's aux data	// NAME 3 agree qwen+sonnet; was Unknown0AEC
 	int Unknown0AF0;									// +0xAF0: what is pending (1 an item id, 2 a refresh, 3 an attempt)
 	float Unknown0AF4;									// +0xAF4 (counted down by slot +0x60)

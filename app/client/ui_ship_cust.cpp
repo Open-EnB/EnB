@@ -224,7 +224,7 @@ void StarbaseShipCustomizeInterface::Update_Render()
 		bool changed = NameGadget->Dirty;
 		NameGadget->Dirty = false;
 		if (changed) {
-			_snprintf(Desc.Ship_Name, 0x1A, "%s", NameGadget->Get_Text());
+			_snprintf(Desc.Ship_Name, 0x1A, "%s", NameGadget->Get_String());
 			Update_Name_Color();
 			NameGadget->Dirty = true;
 			Unknown_61F180();
@@ -412,11 +412,11 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown_61AD30("NAME_buy_ship04", false);
 
-			char *text = NameGadget->Get_Text();
+			char *text = NameGadget->Get_String();  // NAME 2 builder
 			if (text != NULL && strlen(text) != 0) {
-				NameGadget->Set_Text(text, 0);
+				NameGadget->Set_String(text, 0);
 			} else {
-				NameGadget->Set_Text(NULL, 0);
+				NameGadget->Set_String(NULL, 0);
 			}
 			NameGadget->Activate(true);
 			delete text;
@@ -773,7 +773,7 @@ void StarbaseShipCustomizeInterface::Unknown_61ADA0(int id, const char *name, co
 {
 	RenderObjClass *sub = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(name);
 	Unknown_496AE0(sub, 0);
-	GadgetClass *button = new ButtonGadgetClass(sub, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
+	GadgetClass *button = new UIMeshBttnClass(sub, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	StarbaseShipCustGadgetStruct entry;
 	entry.Gadget = button;
 	entry.Name = name;
@@ -1331,7 +1331,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 				if (style != NULL && style->SoundEnabled) {
 					style->Set_Hidden(1);
 				}
-				NameGadget->Set_Text(Desc.Ship_Name, 0);
+				NameGadget->Set_String(Desc.Ship_Name, 0);
 			}
 			break;
 	}
@@ -2150,7 +2150,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 	client->Send_Packet(&StarbaseReqPacketClass(id, 11, 0));
 }
 
-// NOT EXACT: register-only (residue 5: the first style loop's esi / edi swapped; the environment map's client read through Unknown65B810ViewClass::Get_Client() spends the one unit after the second copy that sends its ShipCustPartClass::operator= 0x619320 out of line, as D6's removed dead read did; IB 2026-12-04)
+// NOT EXACT: register-only (residue 5: the first style loop's esi / edi swapped; the environment map's client read through UIClientViewClass::Get_Client() spends the one unit after the second copy that sends its ShipCustPartClass::operator= 0x619320 out of line, as D6's removed dead read did; IB 2026-12-04)
 // @0x61F250
 void StarbaseShipCustomizeInterface::Start_Recustomize(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int hull, int wing, int profession, int engine)
 {

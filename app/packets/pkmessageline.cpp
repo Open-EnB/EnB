@@ -61,7 +61,7 @@ int MessageLinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk
 	string[sizeof(string) - 1] = 0;
 	strncpy(type, Ephemeral_Type, sizeof(type));
 	type[sizeof(type) - 1] = 0;
-	return(sprintf(buffer, "%s {String=%s Ephemeral_Type=%s TimeMS=%d Display_Priority=%d}", Get_Name(), string, type, TimeMS, Display_Priority));
+	return(sprintf(buffer, "%s {String=%s Ephemeral_Type=%s TimeMS=%d Display_Priority=%d}", Get_Debug_Name(), string, type, TimeMS, Display_Priority));
 }
 
 ClearMessageLinePacketClass::ClearMessageLinePacketClass()

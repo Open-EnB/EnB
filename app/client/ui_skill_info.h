@@ -33,7 +33,7 @@ public:
 
 	SlotDataGadget *UnknownB0;															// +0xB0 (the gadget shown)  // NAME 1: neutral (D10)
 	RefCountPtr<SkillRenderClass> SkillRender;												// +0xB4 (its +0x38: 1 while shown here)  // NAME 3 agree qwen+sonnet: the FAIL_IFs'
-	SkillDataClass *SkillData;																// +0xB8  // NAME 3 agree qwen+sonnet: the FAIL_IFs'
+	SkillDataClass *SkillData;																// +0xB8  // NAME 5 assert: ui_skill_info.cpp l.82
 	std::vector<UISkillInfoAbilityClass *> UnknownBC;										// +0xBC (one per ability shown; Unknown_68's keys)  // NAME 1: neutral (D10)
 };
 

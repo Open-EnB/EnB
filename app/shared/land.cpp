@@ -260,7 +260,7 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 	while (i--) {
 		Patches[i] = new LandPatchClass(this);
 	}
-	Build_Index_Buffers(PatchVerts);
+	Generate_Index_Buffers(PatchVerts);
 	for (unsigned int x = 0; x < (unsigned int)GridWidth; x++) {
 		for (unsigned int y = 0; y < (unsigned int)GridWidth; y++) {
 			Patches[y * GridWidth + x]->Init(PatchVerts, x * PatchSize, y * PatchSize, detail_u, detail_v);
@@ -616,7 +616,7 @@ bool LandClass::Save_Sea_Mask(const char *filename)	// NAME 2 builder [filename 
 **	fill the patch records that Render draws (both functional; drawcheck frame 900 the original's draws).
 **	The zone loader (mainview 0x5137F0) reads land_%04d.dcb with Load_Decorations 0x4795D0 and builds
 **	from it, or makes the decorations from decoration.ini without one; Save_Decorations 0x479A50 writes
-**	it and Load_Prototype_Names 0x478970 reads an ini section's names (nothing calls either; the reader inlines the second). The same
+**	it and Load_Prototypes 0x478970 reads an ini section's names (nothing calls either; the reader inlines the second). The same
 **	as an ini ([Prototypes], [DECO%d] DecID, M, Scale): the reader 0x478B50 and the writer 0x4791D0
 **	(not exact, marked; nothing calls either).
 **

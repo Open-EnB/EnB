@@ -33,7 +33,7 @@ static CordMgr *TheCordMgr;	// NAME 3 agree qwen+sonnet; was TheMgr: what it hol
 // The pump task and the CordMgr, once (0x82C660; inlined in the constructors)
 void Init_CordMgr()	// NAME 3 agree qwen+sonnet; was Init_Mgr: what it does
 {
-	CordMgrTask::Init();
+	CordMgrTask::Get_Instance();
 	TheCordMgr = CordMgrTask::Mgr;
 }
 
@@ -199,7 +199,7 @@ bool UDPConnectionClass::Get_Stats(float *out_rate, float *in_rate, float *round
 }
 
 
-unsigned int UDPConnectionClass::Get_Address()
+unsigned int UDPConnectionClass::Get_Remote_IP()  // NAME 2 builder
 {
 	if (Con) {
 		return(Con->Ip_);
@@ -211,9 +211,9 @@ unsigned int UDPConnectionClass::Get_Address()
 bool UDPConnectionClass::Connect(bool wait)
 {
 	if (!wait) {
-		return(Try_Connect());
+		return(Connect_Nonblocking());
 	}
-	while (!Try_Connect()) {
+	while (!Connect_Nonblocking()) {
 		Mgr->Wait(0, 1000);
 	}
 	if (Con->Is_Closed() == true) {
@@ -225,7 +225,7 @@ bool UDPConnectionClass::Connect(bool wait)
 }
 
 
-bool UDPConnectionClass::Try_Connect()
+bool UDPConnectionClass::Connect_Nonblocking()
 {
 	if (Pending == 0) {
 		if (Con == 0) {
@@ -349,7 +349,7 @@ bool UDPConnectionClass::Close()
 
 
 
-static inline bool Get_Channel_Pointer(Dictionary<UDPChannelKeyClass, UDPChannelClass> &d, UDPChannelKeyClass &k, UDPChannelClass **p)	// NAME 3 agree qwen+sonnet; was Find_Ptr: getPointer through one more inline layer (Send_Data's last lookup: inline budget)
+static inline bool Get_Channel_Pointer(Dictionary<UDPChannelKeyClass, UDPChannelClass> &d, UDPChannelKeyClass &k, UDPChannelClass **p)	// NAME 3 agree qwen+sonnet [d 1, k 1, p 1] ; was Find_Ptr: getPointer through one more inline layer (Send's last lookup: inline budget)
 {
 	return(d.getPointer(k, p));
 }
@@ -357,7 +357,7 @@ static inline bool Get_Channel_Pointer(Dictionary<UDPChannelKeyClass, UDPChannel
 
 // Exact: the last lookup goes through Get_Channel_Pointer (getValue there leaves keyHash out of line, getPointer direct
 // inlines operator == too: inline budget); CordCon::write takes (channel, len, data, priority) in the client
-bool UDPConnectionClass::Send_Data(int len, int channel, int priority, bool reliable, bool close)
+bool UDPConnectionClass::Send(int len, int channel, int priority, bool reliable, bool close)  // NAME 5 thunk probable [len 2, channel 2, priority 2, reliable 2, close 2]
 {
 	if (Con == 0) {
 		return(false);
@@ -374,7 +374,7 @@ bool UDPConnectionClass::Send_Data(int len, int channel, int priority, bool reli
 	}
 	UDPChannelClass chan;
 	chan.Channel = Default;
-	if (!Get_Unknown04()) {
+	if (!Get_Channel_Routing()) {
 		channel = -4;
 	}
 	Lock.lock();
@@ -489,7 +489,7 @@ bool UDPConnectionClass::Send_Packet(PacketClass *packet)
 	FAIL_IF(packet->Header.Size > UDP_DATABUFFER_SIZE) return(false);
 	*(PacketHeaderClass *)Buffer = packet->Header;
 	memcpy(Buffer + sizeof(PacketHeaderClass), packet->Data.Buffer, packet->Header.Size - sizeof(PacketHeaderClass));
-	return(Send_Data(packet->Header.Size, packet->Channel, packet->Priority, packet->Reliable, packet->Close_Channel));
+	return(Send(packet->Header.Size, packet->Channel, packet->Priority, packet->Reliable, packet->Close_Channel));
 }
 
 // (spacing kept: the next assert is on the client's line 514)
@@ -517,7 +517,7 @@ bool UDPConnectionClass::Send_Packet(VirtualPacketClass *source)
 	}
 	*(PacketHeaderClass *)Buffer = packet->Header;
 	memcpy(Buffer + sizeof(PacketHeaderClass), packet->Data.Buffer, packet->Header.Size - sizeof(PacketHeaderClass));
-	bool ok = Send_Data(packet->Header.Size, source->Get_Channel(), source->Get_Priority(), source->Is_Reliable(),
+	bool ok = Send(packet->Header.Size, source->Get_Channel(), source->Get_Priority(), source->Is_Reliable(),  // NAME 1 neutral
 		source->Is_Final());
 	delete packet;
 	return(ok);
@@ -577,7 +577,7 @@ bool CordMgrTask::Should_Delete()
 	return(false);
 }
 
-CordMgrTask *CordMgrTask::Init()
+CordMgrTask *CordMgrTask::Get_Instance()
 {
 	if (Task == 0) {
 		Task = new CordMgrTask;
@@ -588,11 +588,11 @@ CordMgrTask *CordMgrTask::Init()
 
 CordMgr *CordMgrTask::Get_Mgr()
 {
-	Init();
+	Get_Instance();
 	return(Mgr);
 }
 
-void CordMgrTask::Shutdown_Task()
+void CordMgrTask::Shutdown_Instance()
 {
 	if (Task) {
 		delete Task;
@@ -605,7 +605,7 @@ void CordMgrTask::Run()
 	Mgr->Pump();
 }
 
-int CordMgrTask::Get_Run_Interval()
+int CordMgrTask::Get_Interval()
 {
 	return(100);
 }
@@ -807,25 +807,25 @@ ConnectionClass *UDPListenerClass::Accept()
 **	  0x82E6A0-0x82EBB0 (shrink, remove, expand: exact, from libs\wwonline\wlib\dictionary.h, D73).
 **	* Exact: Get_Address, Connect, Is_Connected, Is_Dead, Close, the key's operator ==,
 **	  Is_Fixed_Channel, Send_Packet, Send_Packet, Receive_Packet, the task's destructor, Delete_On_Remove,
-**	  Get_Mgr, Shutdown_Task, Run (with its profile sample) and Get_Run_Interval; since CordMgr has its
+**	  Get_Mgr, Shutdown_Instance, Run (with its profile sample) and Get_Interval; since CordMgr has its
 **	  key pair (0x95C bytes, step 8's tail): the constructors by name and by address (their members
 **	  in the initialiser list, a dead ntohs(Port) each), the task's constructor and Init,
 **	  UDPConnectionManager's and the listener's constructors; the destructor (Close through
 **	  the base class), Get_Stats (its locals declared at the top: declared in the block they take
-**	  the dead parameters' slots) and Try_Connect (CordMgr::Connect returns the session id).
-**	  The constructor over a CordCon is exact with inline accessors (FX3). Send_Data is exact (UDP, 2026-11-02:
+**	  the dead parameters' slots) and Connect_Nonblocking (CordMgr::Connect returns the session id).
+**	  The constructor over a CordCon is exact with inline accessors (FX3). Send is exact (UDP, 2026-11-02:
 **	  its last lookup through the one-layer Get_Channel_Pointer; CordCon::write's argument order, see below).
-**	* Send_Data (NW1, 2026-11-01): one UDPChannelClass for the channel (getValue fills it, add copies
+**	* Send (NW1, 2026-11-01): one UDPChannelClass for the channel (getValue fills it, add copies
 **	  it), `channel >= 0` tested first, key.Reliable read for the open mode (an if, not ?:) and the
 **	  drop test, the two close lookups written out (no loop): getPointer goes out of line (0x82E800,
 **	  exact) at the first two. The client calls CordCon::write 0x850C70 as (channel, len, data,
 **	  priority): its body compares the second argument with 0xC800; cordcon.h declares (channel,
 **	  data, len, priority). Forms in docs/data/attempts.csv (0x82D420).
 **	* The checks of the CordCon's state compare with true (`cmp bl, 1`): `closed == true`, except in
-**	  Send_Data and Receive_Packet.
+**	  Send and Receive_Packet.
 **	* Pending (+0x7C) holds the session id CordMgr::Connect started (the client's 0x859440 and
 **	  0x8595B0 search by it), not a pointer.
-**	* Send_Data's channel argument: 0 (or the flag at +0x04 off: -4) the default channel; -2 .. -15
+**	* Send's channel argument: 0 (or the flag at +0x04 off: -4) the default channel; -2 .. -15
 **	  a fixed channel opened on first use (mode 3; -4 at priority 0x80, -5 at -127); >= 0 a hashed
 **	  channel per (channel, reliable), opened on first use (mode 3 reliable, 4 sequenced) and closed
 **	  after the send when close is set. The `rand() % 101 >= 0` test always sends (a drop

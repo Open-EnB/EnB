@@ -136,7 +136,7 @@ void PxCallbackAccurate::Loose_Exit(PxObject *object)
 		Deactivate(object, overlap.Inside);
 	}
 	if (overlap.Inside) {
-		Exit(object);
+		On_Exit(object);
 	}
 	Overlaps.erase(it);
 }
@@ -145,7 +145,7 @@ void PxCallbackAccurate::Loose_Exit(PxObject *object)
 void PxCallbackAccurate::Activate(PxObject *object, bool inside)
 {
 	if (Active.empty()) {
-		PxProcessList::Get_Current()->Add(this);
+		PxProcessList::Get_Instance()->Insert(this);
 	}
 	PxAccurateActiveStruct active;
 	active.Object = object;
@@ -171,7 +171,7 @@ void PxCallbackAccurate::Deactivate(PxObject *object, bool &inside)
 	inside = it->Inside;
 	Active.erase(it);
 	if (Active.empty()) {
-		PxProcessList::Get_Current()->Remove(this);
+		PxProcessList::Get_Instance()->Remove(this);
 	}
 }
 
@@ -185,7 +185,7 @@ void PxCallbackAccurate::Process()
 			if (inside) {
 				On_Enter(object);
 			} else {
-				Exit(object);
+				On_Exit(object);
 			}
 			it->Inside = inside;
 		}
@@ -199,7 +199,7 @@ void PxCallbackAccurate::On_Enter(PxObject *object)
 }
 
 // 0x44F3A0
-void PxCallbackAccurate::Exit(PxObject *object)
+void PxCallbackAccurate::On_Exit(PxObject *object)  // NAME 5 thunk probable [object 1]
 {
 	Callback(Object->Owner, object->Owner, PX_EVENT_EXIT);
 }
@@ -213,7 +213,7 @@ PxAccurateBoxCallback::PxAccurateBoxCallback(PxObject *object, PxCallbackFunctio
 {
 	Box = new PxAccurateBox(object, this);
 	Box->Set_Test(1);
-	Box->Set_Mask(1);
+	Box->Set_Interest(1);
 	Update();
 }
 
@@ -257,13 +257,13 @@ PxAccurateBoxCallback::~PxAccurateBoxCallback()
 }
 
 // 0x44FE50
-void PxAccurateBoxCallback::Add_To_List(PxList *list)
+void PxAccurateBoxCallback::Insert(PxList *list)  // NAME 3 agree qwen+sonnet [list 2]
 {
 	list->Insert(Box);
 }
 
 // 0x44FE70
-void PxAccurateBoxCallback::Remove_From_List(PxList *list)
+void PxAccurateBoxCallback::Remove(PxList *list)  // NAME 3 agree qwen+sonnet [list 2]
 {
 	list->Remove(Box);
 }
@@ -304,10 +304,10 @@ PxAccurateSphereCallback::PxAccurateSphereCallback(PxObject *object, PxCallbackF
 {
 	InnerBox = new PxAccurateBox(object, this);
 	InnerBox->Set_Test(3);
-	InnerBox->Set_Mask(3);
+	InnerBox->Set_Interest(3);
 	OuterBox = new PxAccurateBox(object, this);
 	OuterBox->Set_Test(5);
-	OuterBox->Set_Mask(5);
+	OuterBox->Set_Interest(5);
 	Update();
 }
 
@@ -341,14 +341,14 @@ PxAccurateSphereCallback::~PxAccurateSphereCallback()
 }
 
 // 0x450820
-void PxAccurateSphereCallback::Add_To_List(PxList *list)
+void PxAccurateSphereCallback::Insert(PxList *list)  // NAME 3 agree qwen+sonnet [list 2]
 {
 	list->Insert(OuterBox);
 	list->Insert(InnerBox);
 }
 
 // 0x450860
-void PxAccurateSphereCallback::Remove_From_List(PxList *list)
+void PxAccurateSphereCallback::Remove(PxList *list)  // NAME 3 agree qwen+sonnet [list 2]
 {
 	list->Remove(InnerBox);
 	list->Remove(OuterBox);
@@ -407,7 +407,7 @@ bool PxAccurateSphereCallback::Test(PxObject *object)
 ** (only loose: the object is in Active and Process tests it each frame) or 2 (tight: no test needed) and Flag (Enter
 ** reported). Tight_Enter takes it out of Active and reports Enter once; Loose_Enter puts it in Active unless tight;
 ** Tight_Exit puts it back in Active; Loose_Exit takes it out, reports Exit if it was in and forgets it. Activate /
-** Deactivate keep Active sorted and add / remove the node to / from PxProcessList::Get_Current() as it fills and
+** Deactivate keep Active sorted and add / remove the node to / from PxProcessList::Get_Instance() as it fills and
 ** empties. Overlap 0x44E470, Tight_Enter .. Deactivate and the hash_map's Overlaps have no caller (client.py refs):
 ** only PxAccurateBox::On_Enter / On_Exit (vtable 0xAE7B44) reach this code (On_Exit: Overlap's exit half). The template
 ** instances 0x450B40-0x451B60 come from these functions (vector insert / erase / _Insert_n / _Ufill / _Ucopy,

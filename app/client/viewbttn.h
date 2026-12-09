@@ -37,7 +37,7 @@ public:
 	float CellHeight;									// +0x10 (1/32: a cell's height)	// NAME 3 agree qwen+sonnet; was Unknown10
 };
 
-class ViewButton : public RectangleGadgetClass  // NAME 5 thunk confirmed; was ViewButtonClass: 3 of 3 slots land, chance 7.2e-08 (FS 2026-12-04)
+class ViewButton : public Gadget2DClass  // NAME 5 thunk confirmed; was ViewButtonClass: 3 of 3 slots land, chance 7.2e-08 (FS 2026-12-04)
 {
 public:
 	ViewButton(int x, int y, int width, int height, MainViewClass *view);	// 0x6B56A0 (mask 0xFF)  // NAME 3 agree qwen+sonnet [x 1 neutral, y 1 neutral, width 1 neutral, height 1 neutral, view 1 neutral]: what the cockpit passes (0, 0, 640, 480)

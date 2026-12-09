@@ -39,25 +39,25 @@ public:
 	virtual void Clear_Flags(unsigned int flags);
 	virtual void Set_Alignment(unsigned int flags);
 	virtual void Invalidate();
-	virtual bool Is_Dirty();
+	virtual bool Is_Modified();  // NAME 2 builder
 	virtual Vector2 Get_Min_Size() const;
 	virtual bool Has_Flags(unsigned int flags);
 	virtual void Layout(const Vector2 &position, const Vector2 &size);							// (FAIL_IF 'height <= 0')
-	virtual Vector2 Get_Size();
-	virtual void Get_Bounds(AABoxClass &box);
+	virtual Vector2 Get_Current_Size();  // NAME 2 builder
+	virtual void Get_Bounding_Box(AABoxClass &box);  // NAME 2 builder [box 2]
 	virtual void Set_Parent(DynamicWindowContainerClass *parent);
 	virtual void Clear_Parent();
 	virtual DynamicWindowContainerClass *Get_Container();
-	virtual void Add_To_Scene(SceneClass *scene);
-	virtual void Remove_From_Scene();
+	virtual void Add_Scene(SceneClass *scene);  // NAME 2 builder [scene 2]
+	virtual void Remove_Scene();  // NAME 2 builder
 	virtual SceneClass *Peek_Scene() const;
-	virtual void Set_Level(int level);
-	virtual int Get_Level();
+	virtual void Set_Sort_Level(int level);  // NAME 2 builder [level 2]
+	virtual int Get_Sort_Level();  // NAME 2 builder
 	virtual void Set_Position(const Vector2 &position);
 
-	virtual void Child_Changed(DynamicWindowElement &child);								// +0x08 +0x00 0x51BDE0
-	virtual void Remove_All_Children(bool recursive);											// +0x08 +0x04 0x51BE00 (G_ASSERT(0))
-	virtual bool Remove_Child(const RefCountPtr<DynamicWindowElement> &child);			// +0x08 +0x08 0x51BE30 (G_ASSERT(0))
+	virtual void On_Child_Modified(DynamicWindowElement &child);								// +0x08 +0x00 0x51BDE0  // NAME 5 thunk probable [child 2] ; was Child_Changed
+	virtual void Remove_All(bool recursive);											// +0x08 +0x04 0x51BE00 (G_ASSERT(0))  // NAME 5 thunk probable [recursive 2] ; was Remove_All_Children
+	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child);  // NAME 2 builder [child 2]: +0x08 +0x08 0x51BE30 (G_ASSERT(0))
 
 protected:
 	void Refresh();																				// 0x51BE60 (re-split at the laid-out width, then tell the parent)  // NAME 1 [Refresh]

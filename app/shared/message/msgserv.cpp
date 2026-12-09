@@ -58,7 +58,7 @@ bool MessageServerClass::Shutdown()
 }
 
 // 0x8B22A0
-int MessageServerClass::Get_Run_Interval()
+int MessageServerClass::Get_Interval()
 {
 	return 200;
 }
@@ -84,7 +84,7 @@ void MessageServerClass::Describe(void *table)
 **	Delete_On_Remove and the deleting destructor the vtable 0xB0C418 emits after it, the destructor
 **	(WSACleanup), 0x8B2230 (WinMain's call after new: the assert, Unknown_4BCCB0's listen on the first
 **	free port of 9999-10009 (TCPMgr::addListener(0, ...): every interface, the client's choice), then
-**	the server goes to 0xBE55D0), Shutdown, Get_Run_Interval (200), Run (profiled; the server's pump
+**	the server goes to 0xBE55D0), Shutdown, Get_Interval (200), Run (profiled; the server's pump
 **	0x4BCD30) and Describe (KVEncoderBaseClass::Add 0x4B4A70 of 'TaskType'). 0x8B2390 after them (a
 **	guarded atexit of an empty destructor, 0xC416FC) is a header static's: not rebuilt.
 **

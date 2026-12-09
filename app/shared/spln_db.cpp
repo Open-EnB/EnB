@@ -67,7 +67,7 @@ SplineDatabaseClass::~SplineDatabaseClass(void)
 	Free_Key_Names();
 }
 
-bool SplineDatabaseClass::Load(const char *database_filename)
+bool SplineDatabaseClass::Open_Database(const char *database_filename)  // NAME 5 thunk probable [database_filename 2]
 {
 	clock();
 	if (Filename != NULL) {
@@ -568,7 +568,7 @@ bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass *
 
 
 
-bool SplineDatabaseClass::Evaluate_Curve(const char *spline_name, SplineFloatArrayClass &values, int resolution)
+bool SplineDatabaseClass::Evaluate_Curve(const char *spline_name, LerpClass &values, int resolution)  // NAME 2 builder [spline_name 2, values 2, resolution 2]
 {
 	float value;
 	SplineEntryClass *entry = Find(spline_name);
@@ -960,7 +960,7 @@ bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *desc
 
 
 
-bool SplineDatabaseClass::Delete(const char *spline_name)
+bool SplineDatabaseClass::Delete_Spline(const char *spline_name)  // NAME 5 thunk probable [spline_name 2]
 {
 	G_ASSERT(spline_name);
 	HashNodeClass<SplineEntryClass *> *node = Entries.Find(Get_Key(spline_name));
@@ -973,11 +973,11 @@ bool SplineDatabaseClass::Delete(const char *spline_name)
 		strcpy(name, entry->Name);
 		strcat(name, "_R");
 		char *suffix = &name[strlen(name) - 1];
-		Delete(name);
+		Delete_Spline(name);
 		*suffix = 'G';
-		Delete(name);
+		Delete_Spline(name);
 		*suffix = 'B';
-		Delete(name);
+		Delete_Spline(name);
 	}
 	if (entry != NULL) {
 		delete entry;
@@ -1077,7 +1077,7 @@ bool SplineDatabaseClass::Check_Mailslot(void)
 				count--;
 			}
 			if (reload) {
-				return Reload();
+				return Refresh_Database();
 			}
 		}
 	}
@@ -1656,7 +1656,7 @@ bool SplineDatabaseClass::Resolve(void)
 
 
 
-bool SplineDatabaseClass::Reload(void)
+bool SplineDatabaseClass::Refresh_Database(void)
 {
 	char *&database_filename = Filename;
 	G_ASSERT(database_filename);
@@ -1681,7 +1681,7 @@ bool SplineDatabaseClass::Reload(void)
 // @0x487B20
 bool SplineDatabaseClass::Save_Chunks(ChunkSaveClass &csave)
 {
-	if (!Save_Header(csave)) {
+	if (!Save_File_Header(csave)) {
 		return false;
 	}
 	if (!Save_Key_Names(csave)) {
@@ -1711,7 +1711,7 @@ inline bool SplineDatabaseClass::Save_Key_Names(ChunkSaveClass &csave)
 
 
 
-bool SplineDatabaseClass::Save_Header(ChunkSaveClass &csave)
+bool SplineDatabaseClass::Save_File_Header(ChunkSaveClass &csave)  // NAME 5 thunk probable [csave 2]
 {
 	SplineFileHeaderStruct header;
 	header.Version = 0x100;
@@ -3249,11 +3249,11 @@ inline GenericNode::GenericNode(void) : NextNode(0), PrevNode(0) {}
 **
 **	  0x4845F0 SplineDatabaseClass             0x4867B0-0x486970 the key names
 **	  0x484810 ~SplineDatabaseClass            0x4869C0 / 0x486A40 Get_First_Name / Get_Next_Name
-**	  0x484AB0 Load                            0x486AD0 Update (the mailslot)
+**	  0x484AB0 Open_Database                            0x486AD0 Update (the mailslot)
 **	  0x485110 Get_Type (400)                  0x486BB0 Find (1223), 0x486C40 / 0x486C90 Find
 **	  0x485380 Get_Curve (478)                 0x486CE0 Get_Curve, 0x486D30 Get_Keys, 0x486D80 Get_Entries
 **	  0x485440 Get_Color_Curves (NE)           0x487190 Clear_Entries, 0x487360 Free_Key_Names
-**	  0x487660 Resolve (NE)                    0x4873E0 Get_Key, 0x487900 Reload (1662)
+**	  0x487660 Resolve (NE)                    0x4873E0 Get_Key, 0x487900 Refresh_Database (1662)
 **	  0x488500 Load_Chunks                     0x4887F0 Load_Header, 0x488870 Load_Entry (NE)
 **	  0x488DC0 Load_Hermite                    0x488F20 Read_String
 **	  0x489050 SplineEntryClass (2795)         0x489590 ~SplineEntryClass
@@ -3262,12 +3262,12 @@ inline GenericNode::GenericNode(void) : NextNode(0), PrevNode(0) {}
 **	  Create_Hermite (662, 713), 0x485E80 / 0x486040 Create_Linear_Color / Create_Hermite_Color (782,
 **	  832), 0x487400 Create_Color (1523).
 **
-**	  The save side: Save 0x484D00, Save_Chunks 0x487B20, Save_Header 0x487E70, Save_Entry 0x487F00,
+**	  The save side: Save 0x484D00, Save_Chunks 0x487B20, Save_File_Header 0x487E70, Save_Entry 0x487F00,
 **	  Save_Curve 0x4881F0, Save_Hermite 0x4883A0, Write_String 0x488FB0. Two inline layers without a
 **	  client copy decide the inlining: Save_Key_Names (Save_Chunks small enough for Save to inline) and
 **	  Save_Entry_Data (Save_Entry small enough for Save_Chunks to inline; Save still calls it).
 **
-**	  Create_Blend 0x486200 (896), Delete 0x4864F0 (965); the packing code: Get_Size 0x486E10
+**	  Create_Blend 0x486200 (896), Delete_Spline 0x4864F0 (965); the packing code: Get_Size 0x486E10
 **	  (1333) and 0x4895E0 (2959), Pack 0x486EF0 (1356) and 0x489660 (3074), Unpack 0x486F60 (1409) and
 **	  0x489830 (3099-3226), the entry's second constructor 0x489480.
 **

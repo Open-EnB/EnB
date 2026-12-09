@@ -103,7 +103,7 @@ void OptionAccountInterface::Unknown_5C8B90()
 	if (Mode == 1) {
 		RefCountPtr<FontSys> title = TheFontManager->Unknown_6D2700("title_opt05a", InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		title->Change_Text("Screen Resolution Info", 0);
-		ManagedFontClass *font = TheFontManager->Find(InterfaceMesh.Peek());	// NAME 3 agree qwen+sonnet: neutral (D10)
+		FontGroup *font = TheFontManager->Find(InterfaceMesh.Peek());	// NAME 3 agree qwen+sonnet: neutral (D10)
 		font->Unknown_6D0A70("WRAP_message_opt05a", "Please exit the game and run EBConfig.exe to reconfigure the resolution settings for the game.");
 	}
 }

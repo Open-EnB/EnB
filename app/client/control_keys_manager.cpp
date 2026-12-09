@@ -65,7 +65,7 @@ bool ControlKeysManager::Create(SpaceClientClass *client)
 
 	std::hash_map<unsigned int, ControlKeysManager>::iterator manager_it = _Instances.find((unsigned int)client);
 	FAIL_IF(manager_it != _Instances.end()) return false;
-	ControlKeysManager &manager = _Instances[(unsigned int)client]; manager.Init(client);
+	ControlKeysManager &manager = _Instances[(unsigned int)client]; manager.Initialize(client);  // NAME 2 builder
 	return true;
 }
 
@@ -152,7 +152,7 @@ ControlKeysManager::ControlKeysManager() :
 
 
 
-void ControlKeysManager::Init(SpaceClientClass *sclient)
+void ControlKeysManager::Initialize(SpaceClientClass *sclient)  // NAME 5 thunk probable [sclient 2]
 {
 	if (!_NumKeyDefs) {
 		G_ASSERT(_DefaultPSW.empty());
@@ -289,7 +289,7 @@ int ControlKeysManager::Remove_Keys_From_List(ControlKeyListClass *keylist, cons
 	return count;
 }
 
-void ControlKeysManager::Save()
+void ControlKeysManager::Save_User_Keys()
 {
 	Save_Keys_To_Ini(&UserKeys, PlayerIdString);
 	Build_User_Keys_Map();
@@ -305,7 +305,7 @@ void ControlKeysManager::Save()
 
 
 
-void ControlKeysManager::Restore_Keys()
+void ControlKeysManager::Restore_User_Keys()
 {
 	Copy_Keys(&UserKeys, RestoreKeys);
 }

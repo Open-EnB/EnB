@@ -42,7 +42,7 @@ class EnvironmentMapManagerClass	// NAME 5 thunk confirmed; was EnvMapManagerCla
 {
 public:
 	EnvironmentMapManagerClass() : Unknown10(2) {}	// NAME 1 neutral
-	void Load(const char *env_map_ini_filename);		// 0x760360: 'envmaps.ini'  // NAME 2 [env_map_ini_filename 2]: what it does
+	void Init(const char *env_map_ini_filename);		// 0x760360: 'envmaps.ini'  // NAME 5 thunk probable [env_map_ini_filename 2]; was Load
 	void Unknown_760770(int base_asset, bool a);		// 0x760770: the reflection textures from BACK-%i  // NAME 1 neutral [base_asset 1, a 1]: sclient.cpp's
 
 	std::vector<Unknown67D360Class> BaseGridTextures;	// +0x00 (the assert's name)

@@ -23,14 +23,14 @@ struct LandUnknown466BE0CellStruct
 // NAME 1: unknown; the object Unknown_466E70 makes (0x90 bytes, vtable 0xAE8974, ctor 0x466BE0): the land's displacement-mapped
 // variant, on only for a Matrox adapter (vendor 0x102B) with pixel shader 1.3 and the registry's DisplacementMappingEnabled
 // (Software\Westwood Studios\Earth and Beyond\Render\DMap, 0x468120); Update_Patches and Render use it while its +0x11 is set
-class DisplacementMapLandClass  // NAME 5: thunk order A, binary.md 5.11
+class DisplacementMapLandClass  // NAME 5 thunk confirmed
 {
 public:
-	protected: friend void Unknown_466E70(HeightMapClass *field, float detail_u, float detail_v); friend void Unknown_466F10(void); DisplacementMapLandClass(HeightMapClass *field, float detail_u, float detail_v);  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual ~DisplacementMapLandClass(void); public:  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: friend void Unknown_466E70(HeightMapClass *field, float detail_u, float detail_v); friend void Unknown_466F10(void); DisplacementMapLandClass(HeightMapClass *field, float detail_u, float detail_v);  // NAME 5 thunk confirmed [field 2, detail_u 2, detail_v 2]
+	virtual ~DisplacementMapLandClass(void); public:  // NAME 5 thunk confirmed
 	void							Unknown_466F40(CameraClass &camera, int lod, const Matrix4 &scale);	// NAME 1: unknown; empty
 	void							Render(RenderInfoClass &rinfo);	// NAME 3 agree qwen+sonnet; was Unknown_466F60: unknown; called first by Render 0x474B30
-	void							Create_Displacement_Map(void);	// NAME 2: CreateTexture into +0x30 (0x4676D0; inlined in the ctor)
+	void							Create_DMap(void);  // NAME 5 thunk probable; was Create_Displacement_Map
 	void							Create_Height_Texture(void);	// NAME 3 agree qwen+sonnet: D3DXCreateTexture into +0x34 (0x467710; inlined in the ctor)
 	void							Release_Displacement_Map(void);	// NAME 2: (0x467750; inlined in the dtor)
 	void							Release_Height_Texture(void);	// NAME 2: (0x467780; inlined in the dtor)

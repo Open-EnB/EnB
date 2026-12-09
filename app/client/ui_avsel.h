@@ -61,7 +61,7 @@ enum BuddyReferralResult	// NAME 2 builder
 class AvatarSelectionInterface : public InterfaceMemberClass	// NAME 2 builder: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>)
 {
 public:
-	AvatarSelectionInterface(UIViewClass *view, LayerClass &layer);	// 0x55C650 (charview.cpp's 0x679160, step 2)  // NAME 1 [view, layer]: neutral  // NAME 5: thunk order probable, binary.md 5.11
+	AvatarSelectionInterface(UIViewClass *view, LayerClass &layer);	// 0x55C650 (charview.cpp's 0x679160, step 2)  // NAME 5 thunk probable [view 1, layer 1]
 	virtual ~AvatarSelectionInterface();				// 0x55CCC0 (0x55CC90 the deleting one)
 	virtual void Update_Render();							// +0x60 0x55CEA0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x55D060 (the events: the buttons 1-17, the referral dialog's)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
@@ -73,9 +73,9 @@ public:
 	void Update_Highlight();								// 0x55E070 ('Avatar_Highlight', every frame)	// NAME 3 agree qwen+sonnet; was Unknown_55E070
 	void Set_Slot_Text(int text, const char *string, bool selected);	// 0x55E2E0 (FAIL_IF '!textptr', line 769)  // NAME 2 builder [text 1 neutral, string 1 neutral, selected 2]; was Unknown_55E2E0
 	void Update_Avatars(bool active);					// 0x55E370 (G_ASSERT 'chars', line 782: the five slots' avatars and names)  // NAME 2 builder [active 2]; was Unknown_55E370
-	void Update_Selection();								// 0x55E8E0	// NAME 5 thunk probable; was Unknown_55E8E0
-	void Enable_Buttons();								// 0x55ED20 (the buttons lit)	// NAME 5 thunk probable; was Unknown_55ED20
-	void Disable_Buttons();								// 0x55EF90 (the buttons dimmed)	// NAME 5 thunk probable; was Unknown_55EF90
+	protected: void Update_Selection(); public:								// 0x55E8E0	// NAME 5 thunk probable; was Unknown_55E8E0
+	protected: void Enable_Buttons(); public:								// 0x55ED20 (the buttons lit)	// NAME 5 thunk probable; was Unknown_55ED20
+	protected: void Disable_Buttons(); public:								// 0x55EF90 (the buttons dimmed)	// NAME 5 thunk probable; was Unknown_55EF90
 	void Update_Character_Info();						// 0x55F140 (the selected character's texts)  // NAME 2 builder; was Unknown_55F140
 	void Start_Exit_Animation();						// 0x55F680  // NAME 2 builder; was Unknown_55F680
 	void On_Button_Flash(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55F6D0 (the FlashingGadgetEvent callback: 'Login_Mouse_Over_Buttons')  // NAME 2 builder [event 2, sender 2]; was Unknown_55F6D0
@@ -108,7 +108,7 @@ public:
 	bool Unknown0FD;									// +0xFD
 	int HighlightedSlot;										// +0x100	// NAME 3 agree qwen+sonnet; was Unknown100
 	LayerClass *Layer;									// +0x104 (the constructor's)  // NAME 3 agree qwen+sonnet: what it holds
-	RefCountPtr<RenderObjClass> BuddyReferralUI;		// +0x108 (G_ASSERT 'BuddyReferralUI')  // NAME 2 builder: the assert's
+	RefCountPtr<RenderObjClass> BuddyReferralUI;		// +0x108 (G_ASSERT 'BuddyReferralUI')  // NAME 5 assert: ui_avsel.cpp l.1160
 	GadgetClass *ReferralButtons[NUM_REFERRAL_BUTTONS];	// +0x10C (Unknown_B7B960's buttons)	// NAME 3 agree qwen+sonnet; was Unknown10C
 	FontSysEditGadget *ReferralEditBox;						// +0x114	// NAME 3 agree qwen+sonnet; was Unknown114
 	GadgetClass *ReferralButton;							// +0x118 ('click_me')	// NAME 3 agree qwen+sonnet; was Unknown118

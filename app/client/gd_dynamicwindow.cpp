@@ -8,7 +8,7 @@
 #include "..\shared\ro_funcs.h"
 
 DynamicWindowGadgetClass::DynamicWindowGadgetClass(const RefCountPtr<DynamicWindowRenderObjectClass> &object, unsigned int mask, unsigned int flags, bool highlight) :
-	ButtonGadgetClass(NULL, mask, flags),
+	UIMeshBttnClass(NULL, mask, flags),
 	DynamicObject(),
 	Highlight(highlight)
 {
@@ -16,7 +16,7 @@ DynamicWindowGadgetClass::DynamicWindowGadgetClass(const RefCountPtr<DynamicWind
 }
 
 DynamicWindowGadgetClass::DynamicWindowGadgetClass(DynamicWindowRenderObjectClass *object, unsigned int mask, unsigned int flags, bool highlight) :
-	ButtonGadgetClass(NULL, mask, flags),
+	UIMeshBttnClass(NULL, mask, flags),
 	DynamicObject(),
 	Highlight(highlight)
 {
@@ -69,7 +69,7 @@ bool DynamicWindowGadgetClass::Is_Over(float x, float y)
 	}
 	bool inside = false;
 	AABoxClass box;
-	DynamicObject->Get_Bounds(box);
+	DynamicObject->Get_Bounding_Box(box);
 	x = x * 640.0f - 320.0f;
 	y = 240.0f - y * 480.0f;
 	if (x >= box.Center.X - box.Extent.X && x <= box.Extent.X + box.Center.X &&

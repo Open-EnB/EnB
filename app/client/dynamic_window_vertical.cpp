@@ -24,7 +24,7 @@ VerticalDynamicWindow::VerticalDynamicWindow(unsigned int flags) :
 
 VerticalDynamicWindow::~VerticalDynamicWindow()
 {
-	Remove_All_Children(false);
+	Remove_All(false);
 	Elements.clear();
 }
 
@@ -53,7 +53,7 @@ void VerticalDynamicWindow::Insert_Element(const RefCountPtr<DynamicWindowElemen
 	if ((unsigned int)index < Elements.size()) {
 		RefCountPtr<DynamicWindowElement> &old_element = Elements[index];
 		if (old_element) {
-			old_element->Remove_From_Scene();
+			old_element->Remove_Scene();
 			old_element->Clear_Parent();
 		}
 	}
@@ -62,9 +62,9 @@ void VerticalDynamicWindow::Insert_Element(const RefCountPtr<DynamicWindowElemen
 	}
 	Elements[index] = element;
 	if (Scene != NULL) {
-		element->Add_To_Scene(Scene);
+		element->Add_Scene(Scene);
 	}
-	element->Set_Level(Level);
+	element->Set_Sort_Level(Level);
 	element->Set_Parent(this);
 	Invalidate();
 }
@@ -114,11 +114,11 @@ void VerticalDynamicWindow::Invalidate()
 	Dirty = true;
 	ContentDirty = true;
 	if (Parent != NULL) {
-		Parent->Child_Changed(*this);
+		Parent->On_Child_Modified(*this);
 	}
 }
 
-bool VerticalDynamicWindow::Is_Dirty()
+bool VerticalDynamicWindow::Is_Modified()
 {
 	return Dirty;
 }
@@ -126,7 +126,7 @@ bool VerticalDynamicWindow::Is_Dirty()
 Vector2 VerticalDynamicWindow::Get_Min_Size() const
 {
 	if (ContentDirty) {
-		((VerticalDynamicWindow *)this)->Update_Content_Size();
+		((VerticalDynamicWindow *)this)->Calc_Content_Size();
 	}
 	float x = max(MinSize.X, ContentSize.X);
 	float y = max(MinSize.Y, ContentSize.Y);
@@ -192,12 +192,12 @@ void VerticalDynamicWindow::Layout(const Vector2 &position, const Vector2 &size)
 	}
 }
 
-Vector2 VerticalDynamicWindow::Get_Size()
+Vector2 VerticalDynamicWindow::Get_Current_Size()
 {
 	return Size;
 }
 
-void VerticalDynamicWindow::Get_Bounds(AABoxClass &box)
+void VerticalDynamicWindow::Get_Bounding_Box(AABoxClass &box)  // NAME 5 thunk probable [box 2]
 {
 	Vector2 position = Position + LayoutPosition;
 	box.Extent.X = Size.X * 0.5f;
@@ -246,21 +246,21 @@ DynamicWindowContainerClass *VerticalDynamicWindow::Get_Container()
 	return this;
 }
 
-void VerticalDynamicWindow::Add_To_Scene(SceneClass *scene)
+void VerticalDynamicWindow::Add_Scene(SceneClass *scene)  // NAME 5 thunk probable [scene 2]
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (it != NULL) {
-			(*it)->Remove_From_Scene();
-			(*it)->Add_To_Scene(scene);
+			(*it)->Remove_Scene();
+			(*it)->Add_Scene(scene);
 		}
 	}
 }
 
-void VerticalDynamicWindow::Remove_From_Scene()
+void VerticalDynamicWindow::Remove_Scene()
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (it != NULL) {
-			(*it)->Remove_From_Scene();
+			(*it)->Remove_Scene();
 		}
 	}
 }
@@ -270,17 +270,17 @@ SceneClass *VerticalDynamicWindow::Peek_Scene() const
 	return Scene;
 }
 
-void VerticalDynamicWindow::Set_Level(int level)
+void VerticalDynamicWindow::Set_Sort_Level(int level)  // NAME 5 thunk probable [level 2]
 {
 	Level = level;
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (it != NULL) {
-			(*it)->Set_Level(level);
+			(*it)->Set_Sort_Level(level);
 		}
 	}
 }
 
-int VerticalDynamicWindow::Get_Level()
+int VerticalDynamicWindow::Get_Sort_Level()
 {
 	return Level;
 }
@@ -295,7 +295,7 @@ void VerticalDynamicWindow::Set_Position(const Vector2 &position)
 	}
 }
 
-void VerticalDynamicWindow::Child_Changed(DynamicWindowElement &child)
+void VerticalDynamicWindow::On_Child_Modified(DynamicWindowElement &child)  // NAME 5 thunk probable [child 2]
 {
 	FillXCount = 0;
 	FillYCount = 0;
@@ -319,17 +319,17 @@ void VerticalDynamicWindow::Child_Changed(DynamicWindowElement &child)
 	Invalidate();
 }
 
-void VerticalDynamicWindow::Remove_All_Children(bool recursive)
+void VerticalDynamicWindow::Remove_All(bool recursive)  // NAME 5 thunk probable [recursive 2]
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (it != NULL) {
 			if (recursive) {
 				DynamicWindowContainerClass *container = (*it)->Get_Container();
 				if (container != NULL) {
-					container->Remove_All_Children(recursive);
+					container->Remove_All(recursive);
 				}
 			}
-			(*it)->Remove_From_Scene();
+			(*it)->Remove_Scene();
 			(*it)->Clear_Parent();
 		}
 	}
@@ -337,20 +337,20 @@ void VerticalDynamicWindow::Remove_All_Children(bool recursive)
 	Invalidate();
 }
 
-bool VerticalDynamicWindow::Remove_Child(const RefCountPtr<DynamicWindowElement> &child)
+bool VerticalDynamicWindow::Remove(const RefCountPtr<DynamicWindowElement> &child)  // NAME 5 thunk probable [child 2]
 {
 	std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = std::find(Elements.begin(), Elements.end(), child);
 	if (it == Elements.end()) {
 		return false;
 	}
-	child->Remove_From_Scene();
+	child->Remove_Scene();
 	child->Clear_Parent();
 	Invalidate();
 	*it = NULL;
 	return true;
 }
 // 0x51F850
-void VerticalDynamicWindow::Update_Content_Size()
+void VerticalDynamicWindow::Calc_Content_Size()
 {
 	ContentSize.X = 0.0f;
 	ContentSize.Y = 0.0f;
@@ -377,7 +377,7 @@ void VerticalDynamicWindow::Update_Content_Size()
 **	'!element' on line 52), Add_Element 0x51EEE0, the slots 0x51EF20-0x51F5B0 (FAIL_IF 'excess_size.X < 0'
 **	on 163, G_ASSERT '!Parent' on 229, FAIL_IF '!parent' on 230, FAIL_IF '!Parent' on 239), the container
 **	slots 0x51F600 / 0x51F6D0 / 0x51F7C0 and Update_Content_Size 0x51F850. The client's loops test the
-**	iterator itself in Add_To_Scene / Remove_From_Scene / Set_Level / Set_Position / Remove_All_Children
-**	('if (it)'), the element in Child_Changed, Layout and Update_Content_Size. dynamic_window_horizontal.cpp
+**	iterator itself in Add_To_Scene / Remove_From_Scene / Set_Level / Set_Position / Remove_All
+**	('if (it)'), the element in On_Child_Modified, Layout and Update_Content_Size. dynamic_window_horizontal.cpp
 **	is the same file with X and Y exchanged, except that the row's five loops above test the element.
 */

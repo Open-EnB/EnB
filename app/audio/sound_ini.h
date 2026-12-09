@@ -8,10 +8,10 @@
 
 class FileClass;
 
-class SoundINIClass : public INIClass		// NAME 3 agree qwen+sonnet: an INIClass with its own vtable 0xAE7500 (destructor only)
+class VectorINIClass : public INIClass  // NAME 5 thunk confirmed; was SoundINIClass
 {
 public:
-	SoundINIClass(FileClass &file) : INIClass(file) {}	// NAME 2 builder [file, SoundINIClass 2 builder]: INIClass's
+	VectorINIClass(FileClass &file) : INIClass(file) {}	// NAME 2 builder [file, VectorINIClass 2 builder]: INIClass's
 };
 
 #endif // SOUND_INI_H

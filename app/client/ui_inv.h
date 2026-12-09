@@ -98,18 +98,18 @@ public:
 // The strips made from a model's sub-objects named by a format ('TSM01A.E%02d' and the index, count of them): two classes,
 // alike but for the model's type. Their tables differ from InventoryInterface's only at +0x00 and +0x54.
 // 0x59EA30: tables 0xAF2414 / 0xAF2408 / 0xAF23FC, destructor 0x59ECD0, deleting 0x59ECA0; no caller
-class UIInvMeshStripClass : public UIInvStripClass	// NAME 1 neutral: the strip over a UIMeshClass, after UIInvRobjStripClass
+class MeshInventoryInterface : public UIInvStripClass  // NAME 5 thunk confirmed; was UIInvMeshStripClass
 {
 public:
-	UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind);	// 0x59EA30  // NAME 1 [client 1, model 1, count 2, format 2, kind 2]: the class's name
+	MeshInventoryInterface(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind);	// 0x59EA30  // NAME 1 [client 1, model 1, count 2, format 2, kind 2]: the class's name
 };
 
 // 0x59EDC0: tables 0xAF2644 / 0xAF2638 / 0xAF262C, destructor 0x59EF70, deleting 0x59EF40; the manufacture, analyze,
 // refinery, jobs and player trade windows' slot +0x54
-class UIInvRobjStripClass : public UIInvStripClass	// NAME 3 agree qwen+sonnet: neutral (D10)
+class RObjInventoryInterface : public UIInvStripClass  // NAME 5 thunk confirmed; was UIInvRobjStripClass
 {
 public:
-	UIInvRobjStripClass(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind);	// 0x59EDC0 (6 'TSM01A.E%02d' 12, 1 'TSM01A.RESULT' 13, 1 'TSM01A.OVER' 14, 6 'TRADE00A.C%02d' 15, 1 'JNEWS00.C00' 18)  // NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+	RObjInventoryInterface(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind);	// 0x59EDC0 (6 'TSM01A.E%02d' 12, 1 'TSM01A.RESULT' 13, 1 'TSM01A.OVER' 14, 6 'TRADE00A.C%02d' 15, 1 'JNEWS00.C00' 18)  // NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
 };
 
 #endif // UI_INV_H

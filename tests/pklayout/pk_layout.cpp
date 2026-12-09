@@ -204,7 +204,7 @@ LY_SIZE(SetBBoxPacketClass, 0x1C)	// opcode 43 (pksetzband.h)
 LY_OFF(SetBBoxPacketClass, XMin, 0xC)	// client
 LY_OFF(SetBBoxPacketClass, XMax, 0x14)	// client
 LY_SIZE(ActionPacketClass, 0x1C)	// opcode 44 (pkaction.h)
-LY_SIZE(Action2PacketClass, 0x28)	// opcode 45 (pkaction.h)
+LY_SIZE(ActionStringPacketClass, 0x28)	// opcode 45 (pkaction.h)
 LY_SIZE(OptionPacketClass, 0x18)	// opcode 46 (pkoption.h)
 LY_SIZE(InitRenderStatePacketClass, 0x1C)	// opcode 47 (pkinitrenderstate.h)
 LY_OFF(InitRenderStatePacketClass, GameID, 0xC)	// client
@@ -373,7 +373,7 @@ LY_OFF(StarbaseTowPacketClass, StarbaseID3, 0x14)	// client
 LY_OFF(StarbaseTowPacketClass, TowCost1, 0x18)	// client
 LY_OFF(StarbaseTowPacketClass, TowCost2, 0x1C)	// client
 LY_OFF(StarbaseTowPacketClass, TowCost3, 0x20)	// client
-LY_SIZE(SkillStringRqPacketClass, 0x14)	// opcode 81 (pkskillstringrq.h)
+LY_SIZE(RequestInfoPacketClass, 0x14)	// opcode 81 (pkskillstringrq.h)
 LY_SIZE(LoungeNPCPacketClass, 0x40)	// opcode 82 (pkloungenpc.h)
 LY_OFF(LoungeNPCPacketClass, Style, 0xC)	// header
 LY_OFF(LoungeNPCPacketClass, Rooms, 0x10)	// header
@@ -514,7 +514,7 @@ LY_OFF(GlobalSetReferrerPacketClass, Unknown1C, 0x1C)	// header
 LY_SIZE(GlobalSetReferrerResponsePacketClass, 0x10)	// opcode 120 (pkglobalsetreferrer.h)
 LY_OFF(GlobalSetReferrerResponsePacketClass, Result, 0xC)	// client
 LY_OFF(GlobalSetReferrerResponsePacketClass, Unknown0E, 0xE)	// header
-LY_SIZE(ManufactureItemCatagoryPacketClass, 0x14)	// opcode 121 (pkmanufactureitemcatagorypacket.h)
+LY_SIZE(ManufactureSetModePacketClass, 0x14)	// opcode 121 (pkmanufactureitemcatagorypacket.h)
 LY_SIZE(ManufactureSetItemCategoryPacketClass, 0x14)	// opcode 122 (pkmanufactureitemcatagorypacket.h)
 LY_SIZE(ManufactureSetItemIDPacketClass, 0x14)	// opcode 123 (pkmanufactureitemcatagorypacket.h)
 LY_SIZE(RefinerySetItemIDPacketClass, 0x14)	// opcode 124 (pkmanufactureitemcatagorypacket.h)
@@ -572,8 +572,8 @@ LY_SIZE(IncapacitanceDetailsRequestPacket, 0x10)	// opcode 141 (pkincapacitancer
 LY_SIZE(IncapacitanceDistressBeaconPacket, 0x14)	// opcode 142 (pkincapacitancerequest.h)
 LY_OFF(IncapacitanceDistressBeaconPacket, GameID, 0xC)	// header
 LY_OFF(IncapacitanceDistressBeaconPacket, On, 0x10)	// header
-LY_SIZE(Packet_008FClass, 0x10)	// opcode 143 (pkincapacitancerequest.h)
-LY_OFF(Packet_008FClass, GameID, 0xC)	// client
+LY_SIZE(IncapacitanceRequestRescuePacket, 0x10)	// opcode 143 (pkincapacitancerequest.h)
+LY_OFF(IncapacitanceRequestRescuePacket, GameID, 0xC)	// client
 LY_SIZE(IncapacitanceDetailsPacket, 0x198)	// opcode 144 (pkincapacitancerequest.h)
 LY_OFF(IncapacitanceDetailsPacket, Unknown0C, 0xC)	// header
 LY_OFF(IncapacitanceDetailsPacket, Desc, 0x1C)	// header
@@ -609,7 +609,7 @@ LY_OFF(GalaxyMapPacketClass, Type, 0xC)	// header
 LY_OFF(GalaxyMapPacketClass, Data, 0x10)	// header
 LY_OFF(GalaxyMapPacketClass, Size, 0x14)	// header
 LY_OFF(GalaxyMapPacketClass, Channel, 0x18)	// header
-LY_SIZE(GalaxyMapRequestPacketClass, 0x20)	// opcode 152 (pkgalaxymap.h)
+LY_SIZE(GalaxyMapInitPacketClass, 0x20)	// opcode 152 (pkgalaxymap.h)
 LY_SIZE(NavigationPacketClass, 0x24)	// opcode 153 (pknavdelete.h)
 LY_OFF(NavigationPacketClass, GameID, 0xC)	// header
 LY_OFF(NavigationPacketClass, Signature, 0x10)	// header
@@ -747,9 +747,9 @@ LY_OFF(NameDecalPacketClass, GameID, 0xC)	// client
 LY_OFF(NameDecalPacketClass, Name, 0x10)	// client
 LY_OFF(NameDecalPacketClass, ColorRGB, 0x30)	// client
 LY_OFF(NameDecalPacketClass, Unknown3C, 0x3C)	// client
-LY_SIZE(Packet_00B3Class, 0x20)	// opcode 179 (pkunknown_867010.h)
-LY_OFF(Packet_00B3Class, Name, 0xC)	// client
-LY_OFF(Packet_00B3Class, Unknown1C, 0x1C)	// client
+LY_SIZE(GlobalShipNamePacketClass, 0x20)	// opcode 179 (pkunknown_867010.h)
+LY_OFF(GlobalShipNamePacketClass, Name, 0xC)	// client
+LY_OFF(GlobalShipNamePacketClass, Unknown1C, 0x1C)	// client
 LY_SIZE(SubPartsPacket, 0x24)	// opcode 180 (pk_sub_parts.h)
 LY_OFF(SubPartsPacket, GameID, 0xC)	// header
 LY_OFF(SubPartsPacket, Channel, 0x10)	// header
@@ -772,7 +772,7 @@ LY_OFF(NoteContentPacketClass, Unknown54, 0x54)	// header
 LY_SIZE(LogoffRequestPacketClass, 0x10)	// opcode 185 (pklogoff.h)
 LY_OFF(LogoffRequestPacketClass, PlayerID, 0xC)	// client
 LY_SIZE(LogoffConfirmationPacketClass, 0xC)	// opcode 186 (pklogoff.h)
-LY_SIZE(Packet_00BBClass, 0xC)	// opcode 187 (pklogoff.h)
+LY_SIZE(LogoffEndConnectionPacketClass, 0xC)	// opcode 187 (pklogoff.h)
 LY_SIZE(CTARequestPacketClass, 0x18)	// opcode 188 (pkcta_request.h)
 LY_OFF(CTARequestPacketClass, AvatarID, 0xC)	// client
 LY_OFF(CTARequestPacketClass, TargetID, 0x10)	// client

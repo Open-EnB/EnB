@@ -12,9 +12,9 @@
 // with blocks of 4 + 1024 x 0x78 bytes).
 DEFINE_AUTO_POOL(CordChannel, 1024)
 
-// Reset's body, inlined into the constructor as the client does (Reset itself is kept out of line below, where
-// the CordCon constructor and openc call it; the destructor inlines Reset() itself).
-static inline void Reset_Channel(CordChannel *c)	// device (D302): inline-helper, holds 0x84DFC0 (written out 81, as Reset() 100: VC6 then folds the new vectors' clear(); the pointer parameter hides that; attempts.py show 0x84DFC0)  // NAME 2 builder [c 2]: Reset's body
+// reset's body, inlined into the constructor as the client does (reset itself is kept out of line below, where
+// the CordCon constructor and openc call it; the destructor inlines reset() itself).
+static inline void Reset_Channel(CordChannel *c)	// device (D302): inline-helper, holds 0x84DFC0 (written out 81, as reset() 100: VC6 then folds the new vectors' clear(); the pointer parameter hides that; attempts.py show 0x84DFC0)  // NAME 2 builder [c 2]: reset's body
 {
 	c->Mode = CordChannel::MODE_UNUSED;
 	c->IsClosed = true;
@@ -87,20 +87,20 @@ void CordChannel::Copy(const CordChannel &other)
 	Index = from.Index;
 }
 
-// 0x84E570: Reset only, as the client (the records' buffers are not freed: CordMessage's
+// 0x84E570: reset only, as the client (the records' buffers are not freed: CordMessage's
 // destructor leaves them; Free 0x85BEC0 is called where a record is dropped). Out of line, as
 // ~CordCon 0x84F8C0 calls it.
 
 CordChannel::~CordChannel()
 {
-	Reset();
+	reset();
 }
 
 
 // 0x84E770: out of line in CordCon's constructor and openc, as the client calls it (CordChannel's
-// constructor inlines Reset_Channel, the destructor Reset).
+// constructor inlines Reset_Channel, the destructor reset).
 
-void CordChannel::Reset()
+void CordChannel::reset()
 {
 	Mode = MODE_UNUSED;
 	IsClosed = true;
@@ -131,7 +131,7 @@ void CordChannel::Reset()
 **  - the template instantiations this code needs (vector<CordMessage> 0x84E8A0-0x84EDB0, LinkedList's
 **    destructor 0x84EDF0, ArrayList<uint32>, std::copy / fill / copy_backward, CordMessage's
 **    operator= 0x84F150, LinkedList::add 0x84F220, ArrayList::get / add 0x84F440 / 0x84F480) sit between
-**    Reset 0x84E770 and CordCon's constructor 0x84F640: VC6 emits a translation unit's instantiations after
+**    reset 0x84E770 and CordCon's constructor 0x84F640: VC6 emits a translation unit's instantiations after
 **    its own functions (one cordcon.obj put them after CordCon's code, 0x855D20 in the all trial), so the
 **    client's object ends at 0x84F640;
 **  - the name sorts between bandwidthaccounting and cordcon in the client's folder order (binary.md §5.6).

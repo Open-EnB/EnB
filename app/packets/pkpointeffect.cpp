@@ -154,7 +154,7 @@ int PointEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk
 }
 
 
-ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup) :
+ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup) :  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_game_id 2, duration 2, effect_desc_id 2, target_offset 2, unknown34 1, unknown36 1, outside_target_radius 2, scale 2, hsv_shift 2, speedup 2]
 	EffectID(effect_id),
 	TimeStamp(time_stamp.Get()),
 	SourceGameID(source_game_id),
@@ -291,7 +291,7 @@ int ObjectToObjectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAM
 }
 
 
-ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, float scale, const Vector3 &hsv_shift, float speedup) :
+ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, float scale, const Vector3 &hsv_shift, float speedup) :  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_game_id 2, duration 2, effect_desc_id 2, target_offset 2, unknown34 1, unknown36 1, scale 2, hsv_shift 2, speedup 2]
 	EffectID(effect_id),
 	TimeStamp(time_stamp.Get()),
 	SourceGameID(source_game_id),
@@ -362,7 +362,7 @@ int ObjectToEffectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAM
 }
 
 
-ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, const Vector3 &target_point, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift, float speedup) :
+ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, const Vector3 &target_point, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift, float speedup) :  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_point 2, duration 2, effect_desc_id 2, scale 2, hsv_shift 2, speedup 2]
 	EffectID(effect_id),
 	TimeStamp(time_stamp.Get()),
 	SourceGameID(source_game_id),
@@ -424,7 +424,7 @@ int ObjectToPointEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME
 }
 
 
-ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, short duration_linked_effect_desc_id, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup) :
+ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, int target_game_id, short duration_linked_effect_desc_id, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup) :  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_game_id 2, duration_linked_effect_desc_id 2, effect_desc_id 2, target_offset 2, unknown34 1, unknown36 1, outside_target_radius 2, scale 2, hsv_shift 2, speedup 2]
 	EffectID(effect_id),
 	TimeStamp(time_stamp.Get()),
 	SourceGameID(source_game_id),

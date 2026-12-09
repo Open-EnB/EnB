@@ -25,8 +25,8 @@ inline DeltaLegoClass::DeltaLegoClass(const char *name) :	// NAME 2 net7 [name 2
 	Scale("Scale", 1.0f),
 	Attachments("Attachments", 18)
 {
-	Add(&Scale);
-	Add(&Attachments);
+	Add_Child(&Scale);
+	Add_Child(&Attachments);
 }
 
 #endif //__AUX_LEGO_H  // PLACEMENT: provisional (D137): D307, no path string pins it

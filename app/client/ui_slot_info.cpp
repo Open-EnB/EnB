@@ -150,7 +150,7 @@ bool SlotInfoInterface::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool
 	Set_Position(position);
 	Vector2 half(0.0f, 0.0f);
 	if (MainWindow) {
-		half = MainWindow->Get_Size();
+		half = MainWindow->Get_Current_Size();
 		half.X *= 0.5f;
 		half.Y *= 0.5f;
 	}

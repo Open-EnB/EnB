@@ -20,7 +20,7 @@ ExprLexerMatchList::ExprLexerMatchList(const char *tokens) :
 {
 	Begin = new ExprLexerMatchNodeStruct;
 	G_ASSERT(Begin);
-	Add(tokens);
+	Add_Tokens(tokens);
 }
 
 
@@ -33,7 +33,7 @@ ExprLexerMatchList::~ExprLexerMatchList()
 
 
 // @0x4C6160
-void ExprLexerMatchList::Add(const char *tokens)
+void ExprLexerMatchList::Add_Tokens(const char *tokens)  // NAME 5 thunk probable [tokens 2]
 {
 	FAIL_IF(!tokens) return;
 

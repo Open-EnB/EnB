@@ -39,10 +39,10 @@ inline HarvestableAuxDataClass::HarvestableAuxDataClass(int unknown) :  // NAME 
 	PercentFull("PercentFull", 1.0f),
 	TechLevel("TechLevel", -1)
 {
-	Add(&Name);
-	Add(&HarvestableResources);
-	Add(&PercentFull);
-	Add(&TechLevel);
+	Add_Child(&Name);
+	Add_Child(&HarvestableResources);
+	Add_Child(&PercentFull);
+	Add_Child(&TechLevel);
 	DeltaContainer::Initialize();
 }
 

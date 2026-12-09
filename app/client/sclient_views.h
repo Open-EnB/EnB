@@ -194,20 +194,20 @@ public:
 
 // view.cpp's view (0x14 bytes; constructor 0x6B4480, destructor 0x6B45D0): UIViewClass's base, as far as uiview.cpp
 // calls it
-class CharacterViewClass; class StarbaseViewClass; class Movie3DViewClass; class Unknown65B810ViewClass;	// what slots +0x20 / +0x28 / +0x30 / +0x34 return
+class CharacterViewClass; class StarbaseViewClass; class Movie3DViewClass; class UIClientViewClass;	// what slots +0x20 / +0x28 / +0x30 / +0x34 return
 class ViewClass			// NAME 2 d24: class-from-file (D24) for view.cpp
 {
 public:
 	ViewClass();										// 0x6B4480 (table 0xAFDFA4)
 	virtual ~ViewClass();								// +0x00 0x6B45D0 (G_ASSERT '!InterfaceObjects.Head()'; deleting 0x6B45A0)
-	virtual void Init() = 0;						// +0x04  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Init_Interface() {}						// +0x08 0x6B4540  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Init() = 0;						// +0x04  // NAME 5 thunk confirmed
+	virtual void Init_Interface() {}						// +0x08 0x6B4540  // NAME 5 thunk confirmed
 	virtual int Render(bool on) = 0;				// +0x0C
-	virtual void Shutdown();							// +0x10 0x6B46F0 (every interface object's +0x7C with 0, 0; G_ASSERT '!node')  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Process();							// +0x14 0x6B4860 (every interface object's +0x64, or +0x60 under a sort object when its +0x7C is set)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_18(bool arg) {}					// +0x18 0x514CF0 (bool: the overrides 0x67A210 / 0x69C5A0 read a byte)  // NAME 1 [arg]: neutral
+	virtual void Shutdown();							// +0x10 0x6B46F0 (every interface object's +0x7C with 0, 0; G_ASSERT '!node')  // NAME 5 thunk confirmed
+	virtual void Process();							// +0x14 0x6B4860 (every interface object's +0x64, or +0x60 under a sort object when its +0x7C is set)  // NAME 5 thunk confirmed
+	virtual void On_Focus(bool arg) {}					// +0x18 0x514CF0 (bool: the overrides 0x67A210 / 0x69C5A0 read a byte)  // NAME 5 thunk confirmed [arg 1] ; was Unknown_18
 	virtual UIViewClass *Unknown_1C() { return(NULL); }	// +0x1C 0x6B4560 (UIViewClass's 0x50B720 returns the view)
-	virtual Unknown65B810ViewClass *Unknown_20() { return(NULL); }	// +0x20 0x514D10 (Unknown65B810ViewClass's 0x50B7E0 returns the view)  // NAME 1 neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed)
+	virtual UIClientViewClass *Unknown_20() { return(NULL); }	// +0x20 0x514D10 (UIClientViewClass's 0x50B7E0 returns the view)  // NAME 1 neutral: the view as an UIClientViewClass, or 0 (a cast slot; its class unnamed)
 	virtual UIViewClass *As_Main_View() { return(NULL); }	// +0x24 0x514D30 (the main view's 0x50B800 returns the view)  // NAME 2 builder: ui_cpit.cpp's G_ASSERT 'View->As_Main_View()'
 	virtual CharacterViewClass *Unknown_28() { return(NULL); }	// +0x28 0x50B680 (charview.h's 0x6787E0 returns the character view)  // NAME 1 neutral: the character view or 0
 	virtual UIViewClass *Unknown_2C() { return(NULL); }	// +0x2C 0x50B6A0 (MenuViewClass's 0x514D90 returns the view)
@@ -236,14 +236,14 @@ class UIViewClass : public ViewClass	// NAME 5: the client's profile label 'UIVi
 public:
 	UIViewClass(ClientTaskClass *task, int arg);			// 0x65A6C0 (table 0xAF97E4; the task to +0x14, arg to +0x18; 0x514CC0's view passes 1, 0x65B810 inlines it with 0)  // NAME 1 [task, arg]: what the callers pass
 	virtual ~UIViewClass();								// +0x00 0x65A760 (Shutdown deletes through it; the main view's destructor calls it)
-	virtual void Init();							// +0x04 0x65A820 (Init calls it after construction: the scenes, the cameras, the interface)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Init_Interface() {}						// +0x08 0x65A710 (Init: the main view's, +0x1358's)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Render(bool on);					// +0x0C 0x65B330 (the base's: UIViewClass::Render) Process_Packets passes true to the loading view (the main view's renders and returns a WW3DErrorType)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Shutdown();							// +0x10 0x65B4A0 Shutdown (the main view's 0x50C2F0 calls this one, past 0x65B810's 0x65B8B0)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Process();							// +0x14 0x65B470 SpaceClientClass::Do_Frame: the current view's, after Process_AI  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Init();							// +0x04 0x65A820 (Init calls it after construction: the scenes, the cameras, the interface)  // NAME 5 thunk confirmed
+	virtual void Init_Interface() {}						// +0x08 0x65A710 (Init: the main view's, +0x1358's)  // NAME 5 thunk confirmed
+	virtual int Render(bool on);					// +0x0C 0x65B330 (the base's: UIViewClass::Render) Process_Packets passes true to the loading view (the main view's renders and returns a WW3DErrorType)  // NAME 5 thunk confirmed [on 1]
+	virtual void Shutdown();							// +0x10 0x65B4A0 Shutdown (the main view's 0x50C2F0 calls this one, past 0x65B810's 0x65B8B0)  // NAME 5 thunk confirmed
+	virtual void Process();							// +0x14 0x65B470 SpaceClientClass::Do_Frame: the current view's, after Process_AI  // NAME 5 thunk confirmed
 	virtual UIViewClass *Unknown_1C() { return(this); }	// +0x1C 0x50B720
 	virtual void Unknown_40();							// +0x40 0x65AB10 (the cameras by the view's kind +0x18, then the view plane 0x65B570)
-	virtual LoginUnknown18Class *Unknown_44() { return(NULL); }	// +0x44 0x514D50 (Unknown65B810ViewClass's 0x65B8D0: the client's software mouse)  // NAME 1 neutral: the client's software mouse, 0 here
+	virtual LoginUnknown18Class *Unknown_44() { return(NULL); }	// +0x44 0x514D50 (UIClientViewClass's 0x65B8D0: the client's software mouse)  // NAME 1 neutral: the client's software mouse, 0 here
 	virtual SimpleSceneClass *Unknown_48() { return(Unknown24); }	// +0x48 0x50B740 (CLIENT_DAMAGE 100 hands its result to Add_Effect's scene)  // NAME 1 neutral: the +0x24 scene, as +0x3C
 	virtual CameraClass *Unknown_4C() { return(Unknown28); }	// +0x4C 0x50B760  // NAME 1 neutral: the +0x28 camera
 	virtual SimpleSceneClass *Unknown_50() { return(Unknown1C); }	// +0x50 0x50B780 (the main view's 0x50BA60 holds its result in a RefCountPtr)  // NAME 1 neutral: the +0x1C scene
@@ -277,12 +277,12 @@ public:
 // (0x50B360, 0x691570, 0x7EEF90 and 0x69AD30 call 0x65B810); its destructor is implicit: the main view's object holds
 // its out-of-line copy 0x50B930 (jmp 0x65A760, called by 0x50B360's unwind and by 0x65B880, this class's deleting
 // destructor), and the main view's destructor 0x50B950 inlines it
-class Unknown65B810ViewClass : public UIViewClass	// NAME 1: neutral (D10)
+class UIClientViewClass : public UIViewClass  // NAME 5 thunk confirmed; was Unknown65B810ViewClass
 {
 public:
-	Unknown65B810ViewClass(ClientTaskClass *task, int arg);	// 0x65B810 (the base with 0; the task's Client (+0x78) to +0x4C; arg unused)  // NAME 1 [task, arg]: what the main view passes
+	UIClientViewClass(ClientTaskClass *task, int arg);	// 0x65B810 (the base with 0; the task's Client (+0x78) to +0x4C; arg unused)  // NAME 1 [task, arg, UIClientViewClass 2]: what the main view passes
 	virtual void Shutdown();							// +0x10 0x65B8B0 (+0x4C cleared, then the base's 0x65B4A0)
-	virtual Unknown65B810ViewClass *Unknown_20() { return(this); }	// +0x20 0x50B7E0  // NAME 1 neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed)
+	virtual UIClientViewClass *Unknown_20() { return(this); }	// +0x20 0x50B7E0  // NAME 1 neutral: the view as an UIClientViewClass, or 0 (a cast slot; its class unnamed)
 	virtual LoginUnknown18Class *Unknown_44();			// +0x44 0x65B8D0 (+0x4C's +0x1274, the software mouse; 0 without one)  // NAME 1 neutral: the client's software mouse
 
 	SpaceClientClass *Get_Client() { return(Client); }			// (inline: the main view's 0x514010 G_ASSERT 'Get_Client()->Get_Mode() == newmode')  // NAME 2 builder: the assert's
@@ -300,12 +300,12 @@ public:
 
 // The 0x50-byte view at SpaceClientClass +0x1358 (SpaceClientClass::Init; constructor 0x514CC0, table 0xAED114): its functions follow
 // mainview.cpp's, with no static initializer of their own before them, so they are kept at mainview.cpp's end
-class MenuViewClass : public UIViewClass  // NAME 5: thunk order A, binary.md 5.11
+class MenuViewClass : public UIViewClass  // NAME 5 thunk confirmed
 {
 public:
 	MenuViewClass(ClientTaskClass *task);		// 0x514CC0 (the base with 1)  // NAME 1 [task]: what SpaceClientClass::Init passes
 	virtual ~MenuViewClass();					// +0x00 0x514DE0 (deleting 0x514DB0)
-	virtual void Init_Interface();							// +0x08 0x514E70 (its interface object, on through +0x54, to 0x6B4940)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Init_Interface();							// +0x08 0x514E70 (its interface object, on through +0x54, to 0x6B4940)  // NAME 5 thunk confirmed
 	virtual UIViewClass *Unknown_2C() { return(this); }	// +0x2C 0x514D90
 
 	MenuInterfaceClass *Unknown4C;						// +0x4C (0x514E70 makes it; the destructor releases it)
@@ -420,13 +420,13 @@ class BuffInterface;
 // ui_ptrade.cpp's player trade interface: the main view's +0x1E4 (0x50C690 makes it, then its slot +0x7C with the view) and the starbase view's +0x1A4 (TRADE 31; 0x69B5E0)
 // (over the base 0x5BB320 with a 'TRADE00A' mesh, 'fa_trade00a.ini'; tables 0xAF64CC / 0xAF64C0 / 0xAF64B4; destructor 0x5E1D80;
 // laid out from the constructor and the set-up 0x5E1FA0, PT1 2026-11-05; interim placement in sclient.h, D137)
-class UIInvRobjStripClass;	// ui_inv.h's strip of slots (+0xAC, +0xB0)
-class AvatarPipClass;		// avatar_pip.cpp's (+0xCC, +0xD0: 0x3C bytes each)
+class RObjInventoryInterface;	// ui_inv.h's strip of slots (+0xAC, +0xB0)
+class AvatarPIPClass;		// avatar_pip.cpp's (+0xCC, +0xD0: 0x3C bytes each)
 
 // The credits entry the trade window holds at +0xB4: ui_stringentry.cpp's text entry (0xD0 bytes, constructor 0x649890, 'TRADE01A')
 #include "ui_stringentry.h"
 
-class PlayerTradeInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class PlayerTradeInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed
 {
 public:
 	PlayerTradeInterface(SpaceClientClass *client);			// 0x5E1BE0 (0xE8 bytes; the main view's 0x50C690 and the starbase view's 0x69B5E0)  // NAME 1 [client]: what both pass
@@ -440,18 +440,18 @@ public:
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5E2F00 (0x50C690: the view, 0; passed on to the inventories and, with false, the credits entry)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5E3210(const char *name, bool visible, const char *text);	// 0x5E3210 (FAIL_IF '!font', line 392: the style of that name on the mesh, its text, shown or hidden; inlined into 0x5E3340)  // NAME 1 [name, visible, text]: neutral
 	void Unknown_5E3340();								// 0x5E3340 (the credits texts: 'CREDITS_TRADE00', 'CRED1_TRADE00', 'CRED2_TRADE00')
-	void Enable_Buttons(bool on);						// 0x5E3750: the four buttons' slot +0x40, the two inventories activated or deactivated	// NAME 5 thunk probable [on 1]; was Unknown_5E3750
+	protected: void Enable_Buttons(bool on); public:						// 0x5E3750: the four buttons' slot +0x40, the two inventories activated or deactivated	// NAME 5 thunk probable [on 1]; was Unknown_5E3750
 	void Unknown_5E37F0();								// 0x5E37F0 (request 0x17 when the avatar's 'Inventory.PlayerTrade' or 'TradeMoney' is above 1, else 0x5E3340 once the other's 'TradeMoney' is)
 	void Unknown_5E39F0();								// 0x5E39F0 (the credits entry closed: request 0x18 with the amount, or 'Insufficient credits.')
 	void Unknown_5E3C90();								// 0x5E3C90 ('RECIPIENT_NAME_TRADE00' empty: the other's full name)
 
-	RefCountPtr<UIInvRobjStripClass> Unknown0AC;				// +0xAC 'TRADE00A.C%02d' 15, the player's items (the destructor releases it twice over: NULL, then as a member)
-	RefCountPtr<UIInvRobjStripClass> Unknown0B0;				// +0xB0 'TRADE00A.X%02d' 16, the other's items
+	RefCountPtr<RObjInventoryInterface> Unknown0AC;  // NAME 1 neutral: +0xAC 'TRADE00A.C%02d' 15, the player's items (the destructor releases it twice over: NULL, then as a member)
+	RefCountPtr<RObjInventoryInterface> Unknown0B0;  // NAME 1 neutral: +0xB0 'TRADE00A.X%02d' 16, the other's items
 	RefCountPtr<StringEntryInterface> CreditsEntry;		// +0xB4 the credits entry	// NAME 3 agree qwen+sonnet; was Unknown0B4
 	int Unknown0B8;										// +0xB8 (the constructor clears it with +0xBC..+0xC8)
 	GadgetClass *Buttons[4];							// +0xBC the buttons ('UI_PTRADE' 'CANCEL', 'CANCEL', 'CONFIRM', 'CREDITS')	// NAME 3 agree qwen+sonnet; was Unknown0BC
-	AvatarPipClass *PlayerPIP;							// +0xCC  // NAME 2 builder: the asserts' (line 145)
-	AvatarPipClass *OtherPIP;							// +0xD0  // NAME 2 builder: the asserts' (line 146)
+	AvatarPIPClass *PlayerPIP;							// +0xCC  // NAME 2 builder: the asserts' (line 145)
+	AvatarPIPClass *OtherPIP;							// +0xD0  // NAME 2 builder: the asserts' (line 146)
 	int State;											// +0xD4: UI_OPEN (2) or UI_CLOSED (0): slot +0x5C acts when it is UI_OPEN  // NAME 2 builder: the destructor's G_ASSERT 'State == UI_CLOSED' (line 82)
 	float CloseTimer;									// +0xD8 (slot +0x60 counts it down in seconds; at 0 slot +0x5C)	// NAME 3 agree qwen+sonnet; was Unknown0D8
 	bool PDAWasOpen;									// +0xDC	// NAME 3 agree qwen+sonnet; was Unknown0DC
@@ -512,23 +512,23 @@ class MainViewUnknown1E0Class : public InterfaceMemberClass	// NAME 1: neutral (
 
 
 // mainview.cpp's view (constructor 0x50B360, 0x1EC bytes): SpaceClientClass's Add_Object / Remove_Object tell it
-class MainViewClass : public Unknown65B810ViewClass	// NAME 2 d24: class-from-file (D24) for mainview.cpp
+class MainViewClass : public UIClientViewClass	// NAME 2 d24: class-from-file (D24) for mainview.cpp
 {
 public:
 	MainViewClass(ClientTaskClass *ctask);				// 0x50B360 (G_ASSERT 'ctask', l.176)  // NAME 2 [ctask]: the assert's
 	virtual ~MainViewClass();							// +0x00 0x50B950 (deleting 0x50B900)
-	virtual void Init();							// +0x04 0x50BA60 (the scenes, the dazzle layers, the radar, the orbitals, the lights, the stars)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Init_Interface();							// +0x08 0x50C690 (settings.ini, the interface)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Render(bool on);					// +0x0C 0x50CAE0 (the per-frame render: Render_Initializing / Gas_Giant / IsPlanet / Space_Mode)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Shutdown();							// +0x10 0x50C2F0 (Shutdown: the counterpart of +0x04)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Process();							// +0x14 0x5129D0 (0x512400, then the base's 0x65B470)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_18(bool arg);					// +0x18 0x514930 (hands it to the radar)  // NAME 1 [arg]: neutral
+	virtual void Init();							// +0x04 0x50BA60 (the scenes, the dazzle layers, the radar, the orbitals, the lights, the stars)  // NAME 5 thunk confirmed
+	virtual void Init_Interface();							// +0x08 0x50C690 (settings.ini, the interface)  // NAME 5 thunk confirmed
+	virtual int Render(bool on);					// +0x0C 0x50CAE0 (the per-frame render: Render_Initializing / Gas_Giant / IsPlanet / Space_Mode)  // NAME 5 thunk confirmed [on 1]
+	virtual void Shutdown();							// +0x10 0x50C2F0 (Shutdown: the counterpart of +0x04)  // NAME 5 thunk confirmed
+	virtual void Process();							// +0x14 0x5129D0 (0x512400, then the base's 0x65B470)  // NAME 5 thunk confirmed
+	virtual void On_Focus(bool arg);					// +0x18 0x514930 (hands it to the radar)  // NAME 5 thunk confirmed [arg 1] ; was Unknown_18
 	virtual UIViewClass *As_Main_View() { return(this); }	// +0x24 0x50B800  // NAME 2 builder: ui_cpit.cpp's G_ASSERT
 	virtual ClientObjectClass *Get_Target_Object();			// +0x5C 0x5136D0 (the scanner's +0x88; SpaceClientClass 0x744E70's FAIL_IF '!target' on its result)	// NAME 5 thunk probable; was Unknown_5C
 	virtual ClientObjectClass *Unknown_60(float x, float y, bool skip_avatar, int arg4);	// +0x60 0x512BB0 (the object under a screen point; arg4 unused) (asserts 'cam_dist_idx < InfoCount', 'cos_occluder_size > 0.0f')  // NAME 1 [x, y, skip_avatar, arg4]: what the body does with them
 	virtual SimpleSceneClass *Unknown_64();			// +0x64 0x514430 (Scene; SpaceClientClass 0x7456B0 calls its slot +0x24, SceneClass::Set_Fog_Enable)
 	virtual SimpleSceneClass *Unknown_68() { return(Unknown110); }	// +0x68 0x50B820
-	virtual SimpleSceneClass *Unknown_6C() { return(StarScene); }	// +0x6C 0x50B840
+	virtual SimpleSceneClass *Get_Stars() { return(StarScene); }	// +0x6C 0x50B840  // NAME 5 thunk probable; was Unknown_6C
 	virtual SimpleSceneClass *Unknown_70() { return(Unknown118); }	// +0x70 0x50B860
 	virtual SimpleSceneClass *Unknown_74() { return(Unknown11C); }	// +0x74 0x50B880
 	virtual SimpleSceneClass *Unknown_78() { return(BridgeScene); }	// +0x78 0x50B8A0
@@ -538,16 +538,16 @@ public:
 	virtual void Remove_Object(ClientObjectClass *object);	// +0x84 0x514390 SpaceClientClass::Remove_Object  // NAME 2: its caller's
 
 	float Unknown_50CC10();								// 0x50CC10 (the visibility checks; returns PredictiveLODOptimizerClass's total cost)
-	void Get_Orbital_Clip_Planes(float *znear, float *zfar);	// 0x50CCF0 (FAIL_IF '!znear' l.447, '!zfar' l.448: the clip planes from the FOV and the orbitals)	// NAME 5 thunk probable [znear 2, zfar 2]; was Unknown_50CCF0
+	protected: void Get_Orbital_Clip_Planes(float *znear, float *zfar); public:	// 0x50CCF0 (FAIL_IF '!znear' l.447, '!zfar' l.448: the clip planes from the FOV and the orbitals)	// NAME 5 thunk probable [znear 2, zfar 2]; was Unknown_50CCF0
 	void Unknown_50CE00(float znear, float zfar);		// 0x50CE00 (renders +0x11C)  // NAME 2 [znear, zfar]: Set_Clip_Planes's
 	void Unknown_50CF70();								// 0x50CF70 (0x510D40 with +0x16C)
 	void Render_Backdrop();								// 0x50D060 (renders +0x110)	// NAME 3 agree qwen+sonnet; was Unknown_50D060
-	void Render_Stars();								// 0x50D1E0 (renders +0x114 when +0x130 is set)	// NAME 5 thunk probable; was Unknown_50D1E0
-	void Render_Main_Scene(float znear, float zfar);		// 0x50D310 (renders the +0x10C scene)	// NAME 5 thunk probable [znear 2, zfar 2]; was Unknown_50D310
-	protected: void Render_Dazzles(float znear, float zfar); public:		// 0x50D430 (renders the dazzle layer)  // NAME 2 [znear, zfar]: Set_Clip_Planes's  // NAME 5: thunk order probable, binary.md 5.11
+	protected: void Render_Stars(); public:								// 0x50D1E0 (renders +0x114 when +0x130 is set)	// NAME 5 thunk probable; was Unknown_50D1E0
+	protected: void Render_Main_Scene(float znear, float zfar); public:		// 0x50D310 (renders the +0x10C scene)	// NAME 5 thunk probable [znear 2, zfar 2]; was Unknown_50D310
+	protected: void Render_Dazzles(float znear, float zfar); public:		// 0x50D430 (renders the dazzle layer)  // NAME 5 thunk probable [znear 2, zfar 2]: Set_Clip_Planes's
 	void Render_Overlays();								// 0x50D520 (the 2-D overlays, 'PB=%d SB=%d LB=%d LOD=%d')	// NAME 3 agree qwen+sonnet; was Unknown_50D520
 	void Unknown_510440();								// 0x510440 (0x50D520 with the options' +0x05: the profile text)
-	void Unknown_5103F0(int index);						// 0x5103F0 (the profile iterator into child index unless it is -1; no caller found)  // NAME 1 [index]: Enter_Child's
+	void Profile_Child(int index);						// 0x5103F0 (the profile iterator into child index unless it is -1; no caller found)  // NAME 5 thunk probable [index 2] ; was Unknown_5103F0
 	void Profile_Enter_Parent();								// 0x510420 (the profile iterator to its parent; no caller found)	// NAME 3 agree qwen+sonnet; was Unknown_510420
 	WW3DErrorType Render_Initializing();				// 0x50DA00  // NAME 2: its profile label 'MainView::Render_Initializing'
 	WW3DErrorType Render_Gas_Giant_Mode(float znear, float zfar);	// 0x50DB20  // NAME 2: its profile label
@@ -592,7 +592,7 @@ public:
 	void On_View_Mode_Changed(int oldmode, int newmode);		// 0x514010 (SpaceClientClass 0x745F30: the view mode before and after)  // NAME 3 agree qwen+sonnet [newmode 2 builder, oldmode 2 builder]; was Unknown_514010: its G_ASSERT's / newmode's counterpart
 	void Unknown_512B10(int x, int y, float *fx, float *fy);	// 0x512B10 (a screen point clamped to the device and divided by its size; inlined in 0x512BB0)  // NAME 1 [x, y, fx, fy]: neutral
 	void Unknown_514480(); void Reload_Graphics_Options();			// 0x514480 (the Graphics_* options into +0x50..+0x64, the flags +0x68 / +0x69; Doppler_Enabled); 0x5146A0 (calls 0x514480, sets flags, calls 0x5146D0)	// NAME 3 agree qwen+sonnet; was Unknown_5146A0
-	void Update_Settings();								// 0x5146D0 (Gamma and the budgets from the options or the defaults; WW3D::Set_Gamma, Set_Texture_Reduction)  // NAME 5: thunk order probable, binary.md 5.11
+	void Update_Settings();								// 0x5146D0 (Gamma and the budgets from the options or the defaults; WW3D::Set_Gamma, Set_Texture_Reduction)  // NAME 5 thunk probable
 	int Unknown_514400();								// 0x514400 (the cockpit's +0xDC)
 	void Unknown_514450();								// 0x514450 (sets the land's +0x136)
 	void Set_Render_Stars(bool onoff) { RenderStars = onoff; }	// (inline, no client address: 0x7456B0 sets +0x130 through it; inlined into Process_AI 0x744260 it gives the client's eax / edx there)  // NAME 2 builder [onoff 2]
@@ -649,18 +649,18 @@ public:
 
 // loadingview.cpp's view (constructor 0x691570, 0x6C bytes)
 class GalaxyMapLineRObj;	// the 0xFC-byte render object of the loading view's +0x64 (constructor 0x7B3E30; galaxy_map_robj.h)
-class LoadingViewClass : public Unknown65B810ViewClass	// NAME 2 d24: class-from-file (D24) for loadingview.cpp
+class LoadingViewClass : public UIClientViewClass	// NAME 2 d24: class-from-file (D24) for loadingview.cpp
 {
 public:
 	LoadingViewClass(ClientTaskClass *ctask);			// 0x691570 (G_ASSERT 'ctask', l.52; table 0xAFCF7C)  // NAME 2 [ctask]: the assert's
 	virtual ~LoadingViewClass();						// +0x00 0x691680 (deleting 0x691650)
-	virtual void Init();							// +0x04 0x691770 (the base's, then both scenes' fog off)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Render(bool on);					// +0x0C 0x692420 (the loading screen, 'Loading_Text_map_load00')  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Shutdown();							// +0x10 0x6917A0 (UIViewClass's 0x65B4A0, then +0x58..+0x64 released)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Init();							// +0x04 0x691770 (the base's, then both scenes' fog off)  // NAME 5 thunk confirmed
+	virtual int Render(bool on);					// +0x0C 0x692420 (the loading screen, 'Loading_Text_map_load00')  // NAME 5 thunk confirmed [on 1]
+	virtual void Shutdown();							// +0x10 0x6917A0 (UIViewClass's 0x65B4A0, then +0x58..+0x64 released)  // NAME 5 thunk confirmed
 	virtual LoadingViewClass *Unknown_5C() { return(this); }	// +0x5C 0x691630
 	void Unknown_691830(const std::string &source_sector, const std::string &source_system, const std::string &name, const std::string &system);	// 0x691830 (cpacket.cpp: SERVER_HANDOFF 58)  // NAME 1 [source_sector, source_system, name, system]: the packet's fields
-	void Stop_Loading();								// 0x692330 (cpacket.cpp: START 5)  // NAME 5: thunk order probable, binary.md 5.11
-	void Unknown_692160();								// 0x692160 (SpaceClientClass 0x74BA30, 0x7992F0: 0x691830 with four empty strings)
+	void Stop_Loading();								// 0x692330 (cpacket.cpp: START 5)  // NAME 5 thunk probable
+	void Start_Loading();								// 0x692160 (SpaceClientClass 0x74BA30, 0x7992F0: 0x691830 with four empty strings)  // NAME 5 thunk probable; was Unknown_692160
 
 	int Unknown50;										// +0x50
 	int Unknown54;										// +0x54

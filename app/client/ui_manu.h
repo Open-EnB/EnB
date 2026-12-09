@@ -124,17 +124,17 @@ public:
 	bool Unknown_All_Levels_Checked();					// (inline in 0x5B67C0) every tech level filter checked  // NAME 1: neutral (D10)
 	void Set_Tech_Level_Filter(int tech_level, bool on, int source);	// 0x5B67C0: a tech level filter set (FAIL_IF l.1746, G_ASSERT 'source != USER_INPUT' l.1755)  // NAME 3 agree qwen+sonnet [tech_level 2 builder, source 3 agree, on 1 neutral]; was Unknown_5B67C0: the asserts' / neutral
 	void Unknown_5B6A80(bool on, int source);			// 0x5B6A80: every tech level filter set (G_ASSERT l.1808)  // NAME 3 agree qwen+sonnet [source, on 1 neutral]: the assert's / neutral
-	void Update_Filter_Buttons();								// 0x5B6CA0: the rows enabled at level 3 when nothing is pending	// NAME 3 agree qwen+sonnet; was Unknown_5B6CA0
+	void Enable_Filter_Buttons();								// 0x5B6CA0: the rows enabled at level 3 when nothing is pending  // NAME 5 thunk probable; was Update_Filter_Buttons
 	void Unknown_5B6D30();								// 0x5B6D30: the filter request warning (FAIL_IFs '!Client' l.1834, '!Client->As_Space_Client()' l.1835)  // NAME 1 neutral
 	void Update_Category_Icons() { Update_Category_Icon(0); Update_Category_Icon(1); Update_Category_Icon(2); }	// (inline in 0x5B4680) the three columns' icons  // NAME 2 builder: what it does
 	StarbaseViewClass *StarbaseView;							// +0x0AC (the constructor's view)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	GadgetSlider *ListSlider;						// +0x0B0 (the list's slider: its +0xD4 the first row)	// NAME 3 agree qwen+sonnet; was Unknown0B0
-	RefCountPtr<UIInvRobjStripClass> Unknown0B4;				// +0x0B4 'TSM01A.E%02d' (slots +0x58 / +0x5C / +0x7C passed on)
-	RefCountPtr<UIInvRobjStripClass> ResultStrip;				// +0x0B8 'TSM01A.RESULT'	// NAME 3 agree qwen+sonnet; was Unknown0B8
-	RefCountPtr<UIInvRobjStripClass> OverStrip;				// +0x0BC 'TSM01A.OVER'	// NAME 3 agree qwen+sonnet; was Unknown0BC
+	RefCountPtr<RObjInventoryInterface> Unknown0B4;  // NAME 1 neutral: +0x0B4 'TSM01A.E%02d' (slots +0x58 / +0x5C / +0x7C passed on)
+	RefCountPtr<RObjInventoryInterface> ResultStrip;				// +0x0B8 'TSM01A.RESULT'	// NAME 3 agree qwen+sonnet; was Unknown0B8
+	RefCountPtr<RObjInventoryInterface> OverStrip;				// +0x0BC 'TSM01A.OVER'	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	CategoryColumnClass *CategoryColumns[3];				// +0x0C0 (the destructor deletes them)	// NAME 3 agree qwen+sonnet; was Unknown0C0
-	ButtonGadgetClass *Unknown0CC[7];							// +0x0CC (+0xD0..+0xE4: slot +0x54's buttons 'exit', the category columns 'item00' / 'cat00' / 'sub00', 'recent00', 'go')
-	ButtonGadgetClass *RowButtons[10];						// +0x0E8 the rows' buttons ('desc%02d')	// NAME 3 agree qwen+sonnet; was Unknown0E8
+	UIMeshBttnClass *Unknown0CC[7];  // NAME 1 neutral: +0x0CC (+0xD0..+0xE4: slot +0x54's buttons 'exit', the category columns 'item00' / 'cat00' / 'sub00', 'recent00', 'go')
+	UIMeshBttnClass *RowButtons[10];						// +0x0E8 the rows' buttons ('desc%02d')	// NAME 3 agree qwen+sonnet; was Unknown0E8
 	RefCountPtr<RenderObjClass> ColumnIcons[3];			// +0x110	// NAME 3 agree qwen+sonnet; was Unknown110
 	UIManuRowStruct TechLevelFilters[10];						// +0x11C the list's rows	// NAME 3 agree qwen+sonnet; was Unknown11C
 	RefCountPtr<FontSys> RowNameTexts[10];			// +0x16C the rows' first texts	// NAME 3 agree qwen+sonnet; was Unknown16C
@@ -145,7 +145,7 @@ public:
 	int FirstRow;									// +0xB90 the first row shown	// NAME 3 agree qwen+sonnet; was Unknown0B90
 	int ListCount;									// +0xB94 the entries in the list	// NAME 3 agree qwen+sonnet; was Unknown0B94
 	int CurrentLevel;									// +0xB98 the current level (-1 for none; 3 the items)	// NAME 3 agree qwen+sonnet; was Unknown0B98
-	int State;											// +0xB9C (UI_CLOSED when shut)  // NAME 3 agree qwen+sonnet: the assert's
+	int State;											// +0xB9C (UI_CLOSED when shut)  // NAME 5 assert: ui_manu.cpp l.138
 	AuxDataClass *TargetAuxData;					// +0xBA0: the target item's aux data	// NAME 3 agree qwen+sonnet; was Unknown0BA0
 	int Unknown0BA4;									// +0xBA4 (1 while an item id is pending)
 	float Unknown0BA8;									// +0xBA8 (0x5B3A70: 1.0f)

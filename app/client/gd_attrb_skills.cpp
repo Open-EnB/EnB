@@ -50,7 +50,7 @@ extern const int TooltipWidth;	// 0xB0804C: 40, the tooltip's width (read as an 
 
 // 0x662DC0
 AttributeSkillsGadget::AttributeSkillsGadget() :
-	ButtonGadgetClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3),
+	UIMeshBttnClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3),
 	Unknown6C(-1),
 	Unknown88(-1),
 	Unknown104(0),
@@ -174,7 +174,7 @@ void AttributeSkillsGadget::Unknown_A4(bool arg)
 		return;
 	}
 	SkillLevelAvailabilityStruct *info = &(*SkillData).Skills.Get_Availability(Unknown6C);  // NAME 2 builder: what it holds
-	Unknown104 = data.Skills.Get_Level(Unknown6C);
+	Unknown104 = data.Skills.Level(Unknown6C);
 	MaxLevels = data.Skills.Get_Max_Skill_Levels(Unknown6C);
 	Unknown10C = info->I04 == 0;
 	if (info->I00 != 4) {
@@ -273,7 +273,7 @@ int AttributeSkillsGadget::Unknown_663DF0(AttributeSkillsInterface *ui, int skil
 					count++;
 					SkillRenderClass *skill_render = Unknown_6A7380(gadget);
 					if (skill_render) {
-						skill_render->Unknown_6A72E0(ability->Unknown10, true);
+						skill_render->Set_Ability_Index(ability->Unknown10, true);
 					} else {
 
 
@@ -393,7 +393,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 			gadget->Unknown_670C90(ability->Get_18() <= (unsigned int)Unknown104);
 		}
 	}
-	Unknown_66B770Class::Enable(true);
+	RenderObjButtonClass::Enable(true);
 	return(Unknown110);
 }
 
@@ -401,7 +401,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 void AttributeSkillsGadget::Hide()
 {
 	if (Is_Enabled()) {
-		Unknown_66B770Class::Enable(false);
+		RenderObjButtonClass::Enable(false);
 		int lp = 0;
 		for (std::vector<SlotDataGadget *>::iterator it = SlotGadgets.begin(); it != SlotGadgets.end(); it++) {
 			SlotDataGadget *gadget = *it;
@@ -477,7 +477,7 @@ void AttributeSkillsGadget::Unknown_664C60()
 			_snprintf(buffer, 256, "Unavailable %s\n\n", Unknown110 ? "Activated Skill" : "Passive Skill");
 		}
 		text = buffer;
-		SplitStringClass split(SkillNamesDatabase::Get_Skill_Description(Unknown6C), (float)TooltipWidth, 0);
+		SplitStringClass split(SkillNamesDatabase::Get_Description(Unknown6C), (float)TooltipWidth, 0);  // NAME 2 builder
 		for (unsigned int lp = 0; lp < split.Count(); lp++) {
 			text += split.Get(lp);
 			text += "\n";
@@ -486,7 +486,7 @@ void AttributeSkillsGadget::Unknown_664C60()
 	} else {
 		text = SkillNamesDatabase::Unknown_8182A0(Unknown6C, Unknown88 + 1);
 	}
-	Set_Unknown14(text.c_str());
+	Set_ToolTip(text.c_str());
 }
 
 // The client's 40 (0xB0804C, .rdata just after a hash table's primes; only 0x664D5B reads it, fild): defined after its use so

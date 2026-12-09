@@ -29,7 +29,7 @@ int Build_Pixel(DSurface *surface, int red, int green, int blue)
 	return(pixel);
 }
 static inline void Build_Colors(HtmlGifImageClass *image) { for (int i = 0; i < 256; i++) image->Colors[i] = Build_Pixel(image->Surf, image->Palette[i * 3], image->Palette[i * 3 + 1], image->Palette[i * 3 + 2]); } // NAME 2 [Build_Colors, image, i]: palette conversion loop; reload the current surface for each pixel
-HtmlGifImageClass::HtmlGifImageClass(char *name, int bits) : HtmlImageClass(name, bits)
+HtmlGifImageClass::HtmlGifImageClass(char *name, int bits) : ImageLoader(name, bits)  // NAME 3 agree qwen+sonnet [name 2, bits 2]
 {
 }
 

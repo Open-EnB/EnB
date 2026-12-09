@@ -88,7 +88,7 @@ public:
 	void Unknown_6F1C40();								// 0x6F1C40 (the curve's keys: with room between the changes, each point held and then left over TimeToChange)
 
 	unsigned ChangeTime;								// +0xE4  // NAME 2 builder: the constructor's FAIL_IF 'ChangeTime < 100'
-	unsigned TimeToChange;								// +0xE8  // NAME 3 agree qwen+sonnet: the constructor's FAIL_IF 'TimeToChange < 100'
+	unsigned TimeToChange;								// +0xE8  // NAME 5 assert: eff_seek.cpp l.312
 	float MaxErrorDist;									// +0xEC  // NAME 2 builder: the constructor's FAIL_IF 'MaxErrorDist < 0.0f'
 	LinearCurve3DClass Curve;							// +0xF0 (as the spline effect's)  // NAME 2: what it is
 };

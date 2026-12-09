@@ -17,7 +17,7 @@
 #include <vector>
 
 // A personality's data (0x1030 bytes, vtable 0xB04A40), loaded from personalities\PersonalityNN.ini
-class PersonalityClass  // NAME 5: thunk order B, binary.md 5.11
+class PersonalityClass  // NAME 5 thunk confirmed
 {
 public:
 	struct MoodStruct		// 8 bytes, destructor 0x78F970  // NAME 2: the INI section 'MOOD-%d'
@@ -36,17 +36,17 @@ public:
 	PersonalityClass();	// 0x78F700
 	~PersonalityClass();							// 0x78F850
 	virtual void Unknown_78F9F0();					// +0x00 0x78F9F0: frees the name, moods and body animations  // NAME 1: neutral (D10)
-	virtual bool Load(const char *filename);		// +0x04 0x78FCB0  // NAME 2: what it does
+	virtual bool Load_Data(const char *filename);		// +0x04 0x78FCB0  // NAME 5 thunk probable [filename 2] ; was Load
 	virtual int Get_Gender() { return(Gender); }				// +0x08 0x78F730  // NAME 2: what it returns
-	virtual const char *Get_Name() const { return(Name); }			// +0x0C 0x78F750  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual const char *Get_Label() const { return(Text.Label); }			// +0x10 0x78F770  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual const char *Get_Description() { return(Text.Desc); }			// +0x14 0x78F790	// NAME 5 thunk probable; was Get_Desc
-	virtual int Get_Speech_Delay() const { return(SpeechDelay); }	// +0x18 0x78F7B0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
-	protected: virtual int Get_Blink_Delay() { return(BlinkDelay); } friend class AvatarClass; public:		// +0x1C 0x78F7D0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Get_Fidget_Delay() const { return(FidgetDelay); }	// +0x20 0x78F7F0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Get_Mood_Count() { return(4); }				// +0x24 0x78F810  // NAME 3 agree qwen+sonnet: what it returns
-	virtual int Get_Mood_Number(const char *name);				// +0x28 0x78FBB0 (-1: none)  // NAME 2: what it returns
-	virtual int Get_BAnim_Count() { return(BAnimCount); }		// +0x2C 0x78F830  // NAME 2: what it returns
+	virtual const char *Get_Name() const { return(Name); }			// +0x0C 0x78F750  // NAME 5 thunk confirmed
+	virtual const char *Get_Label() const { return(Text.Label); }			// +0x10 0x78F770  // NAME 5 thunk confirmed
+	virtual const char *Get_Description() const { return(Text.Desc); }			// +0x14 0x78F790	// NAME 5 thunk probable; was Get_Desc
+	virtual int Get_Speech_Delay() const { return(SpeechDelay); }	// +0x18 0x78F7B0  // NAME 5 thunk confirmed
+	protected: virtual int Get_Blink_Delay() { return(BlinkDelay); } friend class AvatarClass; public:		// +0x1C 0x78F7D0  // NAME 5 thunk confirmed
+	virtual int Get_Fidget_Delay() const { return(FidgetDelay); }	// +0x20 0x78F7F0  // NAME 5 thunk confirmed
+	virtual int Get_Num_Moods() { return(4); }				// +0x24 0x78F810  // NAME 5 thunk probable; was Get_Mood_Count
+	virtual int Get_Mood(const char *name);				// +0x28 0x78FBB0 (-1: none)  // NAME 5 thunk probable [name 2] ; was Get_Mood_Number
+	virtual int Get_Num_Body_Anims() { return(BAnimCount); }		// +0x2C 0x78F830  // NAME 5 thunk probable; was Get_BAnim_Count
 	virtual BAnimStruct *Find_BAnim(const char *tag);			// +0x30 0x78FC20  // NAME 2: what it does
 	void Unknown_7901C0();							// 0x7901C0: sort and index the body animations  // NAME 1: neutral (D10)
 

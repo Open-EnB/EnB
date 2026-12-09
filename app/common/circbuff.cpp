@@ -177,13 +177,13 @@ int CircularBufferClass::Write(void *buffer, int len)
 }
 
 
-int CircularBufferClass::Get_Free() const
+int CircularBufferClass::Get_Free_Space() const
 {
 	return(BufferSize - BytesUsed);
 }
 
 
-int CircularBufferClass::Get_Used() const
+int CircularBufferClass::Get_Bytes_Used() const
 {
 	return(BytesUsed);
 }
@@ -191,7 +191,7 @@ int CircularBufferClass::Get_Used() const
 
 bool CircularBufferClass::Unread(int len)
 {
-	if (len > Get_Free()) {
+	if (len > Get_Free_Space()) {
 		return(false);
 	}
 	if (len) {
@@ -236,7 +236,7 @@ int CircularBufferClass::Get_Contiguous_Free() const
 
 
 // 0x830FD0
-char *CircularBufferClass::Peek(int offset, int *len)
+char *CircularBufferClass::Get_Pointer(int offset, int *len)  // NAME 5 thunk probable [offset 2, len 2]
 {
 	if (offset >= BytesUsed) {
 		*len = 0;
@@ -266,7 +266,7 @@ bool CircularBufferClass::Is_Valid() const
 
 
 // 0x8310D0
-void CircularBufferClass::Dump(const char *title, int row)
+void CircularBufferClass::Debug_Dump(const char *title, int row)  // NAME 5 thunk probable [title 2, row 2]
 {
 	HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
 	COORD pos;

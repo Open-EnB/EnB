@@ -32,22 +32,22 @@ class SimpleSceneClass;
 class LightClass;
 class AvatarClass;
 
-class AvatarPipClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\avatar_pip.cpp
+class AvatarPIPClass  // NAME 5 thunk confirmed; was AvatarPipClass
 {
 public:
-	AvatarPipClass();									// 0x7E31B0	// NAME 3 agree qwen+sonnet
-	~AvatarPipClass();									// 0x7E3410
+	AvatarPIPClass();									// 0x7E31B0	// NAME 3 agree qwen+sonnet
+	~AvatarPIPClass();  // NAME 2 builder: 0x7E3410
 
-	void Unknown_7E35D0();								// 0x7E35D0 (the model off, then everything released; 0x7E36B0 inlines it)
-	bool Initialize(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg);	// 0x7E36B0 (FAIL_IF '!vp', '!sclient', '!Client->CurrentView', '!PIPView': the scene, the camera)  // NAME 3 agree qwen+sonnet [sclient 2 builder, vp 2 builder, arg 1 neutral]; was Unknown_7E36B0: the FAIL_IFs' / neutral
+	void Clear();								// 0x7E35D0 (the model off, then everything released; 0x7E36B0 inlines it)  // NAME 5 thunk probable; was Unknown_7E35D0
+	bool Init(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg);	// 0x7E36B0 (FAIL_IF '!vp', '!sclient', '!Client->CurrentView', '!PIPView': the scene, the camera)  // NAME 5 thunk probable [sclient 2 builder, vp 2 builder, arg 1 neutral]; was Initialize
 	bool Update_Avatar(const char *name, unsigned id, AvatarClass *avatar);	// 0x7E3A20 (FAIL_IF '!Client', '!aux', '!npc_id' 'PIPAvatarID': the avatar of id, or the given one)  // NAME 3 agree qwen+sonnet [name 1 neutral, id 1 neutral, avatar 3 agree]; was Unknown_7E3A20: what it does with them
-	void Unknown_7E4350();								// 0x7E4350 (the model off: the light and the carrier out of the scene, the scene out of PIPView's sort list)
+	void Remove_Avatar();								// 0x7E4350 (the model off: the light and the carrier out of the scene, the scene out of PIPView's sort list)  // NAME 5 thunk probable; was Unknown_7E4350
 	void Set_Avatar(const RefCountPtr<AvatarClass> &avatar);	// 0x7E43E0 (the avatar as the model)  // NAME 3 agree qwen+sonnet [avatar 3 agree]; was Unknown_7E43E0: what it holds
 	void Set_Model(const RefCountPtr<RenderObjClass> &model);	// 0x7E4520 (the model onto the carrier, the scene into PIPView's sort list at the vp's sort level + 1)  // NAME 3 agree qwen+sonnet [model 3 agree]; was Unknown_7E4520: what it holds
 	void Update_Camera(bool force);					// 0x7E4740 (the camera's viewport and view plane from the vp's position and size, unless unchanged)  // NAME 3 agree qwen+sonnet [force 3 agree]; was Unknown_7E4740: what it does
 
 	SpaceClientClass *Client;									// +0x00 (0x7E36B0's FAIL_IF '!Client->CurrentView')  // NAME 2 builder: the FAIL_IF's
-	UIViewClass *PIPView;								// +0x04 (the current view's slot +0x20)  // NAME 2 builder: the FAIL_IF's
+	UIViewClass *PIPView;								// +0x04 (the current view's slot +0x20)  // NAME 5 assert: avatar_pip.cpp l.163
 	RefCountPtr<CameraClass> Camera;					// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 	RefCountPtr<SimpleSceneClass> Scene;				// +0x0C  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 	RefCountPtr<RenderObjClass> Viewport;				// +0x10 the vp (0x7E36B0)	// NAME 3 agree qwen+sonnet; was Unknown010

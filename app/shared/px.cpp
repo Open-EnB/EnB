@@ -219,7 +219,7 @@ void PxBox::Set_Test(int test)
 // 0x44BC10
 // Delegates to the inlined Set_Test_Mask: the client reads Test before testing List, and the
 // else branch's Test = Test stores nothing (the client stores Mask only).
-void PxBox::Set_Mask(int mask)
+void PxBox::Set_Interest(int mask)  // NAME 5 thunk probable [mask 2]
 {
 	Set_Test_Mask(Test, mask);
 }

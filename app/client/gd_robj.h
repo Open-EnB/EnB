@@ -26,19 +26,19 @@
 class RenderObjClass;
 class FontSys;
 
-class RenderObjGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [RenderObjGadgetClass]: class-from-file (D24) for app\Client\gd_robj.cpp
+class RenderObjGadgetClass : public GadgetClass  // NAME 5 thunk confirmed: class-from-file (D24) for app\Client\gd_robj.cpp
 {
 public:
 	RenderObjGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask);	// 0x66BDF0  // NAME 1 [robj, layer, mask]: what it does with them
 	RenderObjGadgetClass(RenderObjClass *robj, unsigned int mask);			// 0x66BEC0 (an empty layer)  // NAME 1 [robj, mask]: what it does with them
-	protected: virtual ~RenderObjGadgetClass(); public:											// +0x00 0x66BF60 (deleting 0x66BE90)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual ~RenderObjGadgetClass(); public:											// +0x00 0x66BF60 (deleting 0x66BE90)  // NAME 5 thunk confirmed
 	virtual RenderObjGadgetClass *As_RObjGadget() { return(this); }	// +0x08 0x51AD20 (itself)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66C530 (the model and its position, while bit 3)
 	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x66C5B0 (the layer replaced, the model moved with it)
-	virtual bool Is_Over(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Over(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)  // NAME 5 thunk confirmed [x 1, y 1]
 	virtual void Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface);	// +0x54 0x66C660 (slot +0x74, then the base's)  // NAME 1 neutral [manager 1, iface 1]
 	virtual void Unknown_58(GadgetListManager *manager);			// +0x58 0x66C690 (slot +0x78, then the base's)  // NAME 1 neutral [manager 1]
-	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)  // NAME 5 thunk probable [box 2]
 	virtual void Add_Layer();											// +0x74 0x66C5F0 (the model into the layer's scene)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
 	virtual void Remove_Layer();											// +0x78 0x66C630 (the flash stopped, the model out of its scene)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 	virtual void Unknown_7C(int arg) {}									// +0x7C 0x51AD40 (ui_scut.cpp's 0x611BD0 passes the shortcut bar the gadget goes onto)  // NAME 1 [arg]: neutral
@@ -58,8 +58,8 @@ public:
 	void Set_Opacity(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)	// NAME 5 thunk probable [opacity 3 agree]; was Unknown_66C2A0
 	void Unknown_66C2D0();												// 0x66C2D0 (the highlight on: slot +0x9C, the style's 0x6CE910)
 	void Unknown_66C360();												// 0x66C360 (the highlight off: slot +0xA0)
-	TextureClass *Peek_Texture();												// 0x66C4A0 (ro_funcs.cpp's 0x4960C0 on the model, index 0)  // NAME 5: thunk order probable, binary.md 5.11
-	const Matrix3D &Get_Transform() const;									// 0x66C6C0 (the model's transform, or a static identity)  // NAME 5: thunk order probable, binary.md 5.11
+	TextureClass *Peek_Texture();												// 0x66C4A0 (ro_funcs.cpp's 0x4960C0 on the model, index 0)  // NAME 5 thunk probable
+	const Matrix3D &Get_Transform() const;									// 0x66C6C0 (the model's transform, or a static identity)  // NAME 5 thunk probable
 
 	RenderObjClass *RObj;												// +0x30 (G_ASSERT 'RObj' l.250)  // NAME 2 builder: the assert's
 	FontSys *Unknown34;											// +0x34 (slot +0x98; hidden and highlighted with the model)

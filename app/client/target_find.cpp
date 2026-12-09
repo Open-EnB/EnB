@@ -191,7 +191,7 @@ ClientObjectClass *TargetFindClass::Select_Group_Member(unsigned idx)
 }
 
 // @0x7C44B0
-ClientObjectClass *TargetFindClass::Select_Player()
+ClientObjectClass *TargetFindClass::Select_Self_Avatar()
 {
 	Filter = Client->Is_In_Group() ? TARGET_FIND_GROUP : TARGET_FIND_AVATAR;
 	return(Select(Client->Get_Avatar()));

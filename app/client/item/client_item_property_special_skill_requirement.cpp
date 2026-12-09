@@ -94,7 +94,7 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 	const DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, "RPGInfo.Skills");	// NAME 2 builder
 	FAIL_IF(!skills_aux_data) return(false);
 
-	int skill_index = SkillNamesDatabase::Find_Skill(Skill.c_str());
+	int skill_index = SkillNamesDatabase::Get_Index(Skill.c_str());  // NAME 2 builder
 	FAIL_IF(skill_index < 0) return(false);
 	FAIL_IF(skill_index >= (int)skills_aux_data->Get_Size()) return(false);
 	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Items[skill_index];	// NAME 2 builder

@@ -356,7 +356,7 @@ void GuildInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown
 		Top = top;
 		Update_Slots();
 	}
-	Slider->Unknown_66FD80(false);
+	Slider->Refresh(false);
 }
 
 // 0x81ABA0
@@ -514,7 +514,7 @@ void GuildInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Upda
 			if (on) {
 				GadgetClass::Set_Tooltip(Buttons[i], "UI_GUILD", ButtonTooltips[i]);
 			} else {
-				Buttons[i]->Set_Unknown14(NULL);
+				Buttons[i]->Set_ToolTip(NULL);
 			}
 		}
 	}

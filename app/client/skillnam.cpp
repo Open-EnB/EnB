@@ -50,7 +50,7 @@ public:
 	bool Selectable;						// +0x10  // NAME 3 agree qwen+sonnet: its 'Selectable'
 	int Max[NUM_CHAR_TEMPLATES];		// +0x14  // NAME 5: the assert 'max < 0'
 	std::string Trainers[NUM_CHAR_TEMPLATES];		// +0x38  // NAME 3 agree qwen+sonnet: its section's 'Trainer'
-	std::vector<unsigned long> Ranges;			// +0xC8  // NAME 5: the assert 'idx >= Ranges.size()'
+	std::vector<int> Ranges;			// +0xC8  // NAME 5: the assert 'idx >= Ranges.size()'
 	std::vector<std::string> Descriptions;			// +0xD8  // NAME 3 agree qwen+sonnet: its 'Desc_N'
 };
 
@@ -155,7 +155,7 @@ void SkillNamesDatabase::Unload()
 }
 
 // 0x817070
-void SkillNamesDatabase::Unknown_817070(const char *ini_name, const char *ex_ini_name)
+void SkillNamesDatabase::Init(const char *ini_name, const char *ex_ini_name)  // NAME 5 thunk probable [ini_name 2, ex_ini_name 2]
 {
 	std::string bug("Bug: Report Me");
 	INIClass ini;
@@ -320,7 +320,7 @@ const char *SkillNamesDatabase::Unknown_818200(int index)
 }
 
 // 0x818250
-const char *SkillNamesDatabase::Get_Skill_Description(int index)
+const char *SkillNamesDatabase::Get_Description(int index)  // NAME 5 thunk probable [index 2]
 {
 	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
 	return(_AllSkills[index]->Description);
@@ -340,7 +340,7 @@ int SkillNamesDatabase::Get_Skill_Range(int index, unsigned int idx)
 }
 
 // 0x8183E0
-const char *SkillNamesDatabase::Unknown_8183E0(int index)
+const char *SkillNamesDatabase::Get_Icon_Name(int index)  // NAME 5 thunk probable [index 2]
 {
 
 	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
@@ -350,7 +350,7 @@ const char *SkillNamesDatabase::Unknown_8183E0(int index)
 // 0x818430
 TextureClass *SkillNamesDatabase::Get_Skill_Icon(int index)
 {
-	const char *icon = Unknown_8183E0(index);
+	const char *icon = Get_Icon_Name(index);  // NAME 2 builder
 	if (icon && *icon) {
 		TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(icon, MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
 		if (texture) {
@@ -361,7 +361,7 @@ TextureClass *SkillNamesDatabase::Get_Skill_Icon(int index)
 }
 
 // 0x8184D0
-const char *SkillNamesDatabase::Get_Category(int index)
+const char *SkillNamesDatabase::Get_Type(int index)  // NAME 5 thunk probable [index 2]
 {
 
 
@@ -371,7 +371,7 @@ const char *SkillNamesDatabase::Get_Category(int index)
 }
 
 // 0x818520
-int SkillNamesDatabase::Find_Skill(const char *name)
+int SkillNamesDatabase::Get_Index(const char *name)  // NAME 5 thunk probable [name 2]
 {
 	for (unsigned int i = 0; i < _AllSkills.size(); i++) {
 		if (!stricmp(name, _AllSkills[i]->Name)) {

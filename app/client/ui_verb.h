@@ -20,7 +20,7 @@ class ClientObjectClass;
 
 // A verb's button (0x6C bytes, table 0xAF954C; constructor 0x659980): enabled while the verb's low word is 0; the
 // Loot verb's flashes once
-class UIVerbButtonClass : public ButtonGadgetClass	// NAME 1: neutral (D10)
+class UIVerbButtonClass : public UIMeshBttnClass	// NAME 1: neutral (D10)
 {
 public:
 	UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer);	// 0x659980  // NAME 1 [verb, robj, layer]: what it does with them
@@ -36,7 +36,7 @@ public:
 
 // The verb window (0xE0 bytes, tables 0xAF94A4 / 0xAF9498 / 0xAF948C / 0xAF9478; constructor 0x6580B0, destructor 0x658280;
 // 0x60D8D0 makes it): the buttons of the watched target's verbs, as the verb manager reports them
-class VerbInterface : public InterfaceMemberClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
+class VerbInterface : public InterfaceMemberClass, public ObjectWatchClass  // NAME 5 thunk confirmed
 {
 public:
 	VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg);	// 0x6580B0  // NAME 1 [view, layer, mesh, arg]: what it does with them
@@ -53,8 +53,8 @@ public:
 	void Update_Verbs(const std::set<VerbEnum> &adds, const std::set<VerbEnum> &drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 5 thunk probable [adds 2, drops 2]; was Unknown_659010 taking pointers: VERB_UPDATE's fields, both const references (chance 0.021)
 	ClientObjectClass *Get_Object() { return(Object); }	// NAME 2 builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type
 	UIVerbButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 3 agree qwen+sonnet: what it does
-	void Add_Verb_Button(VerbEnum verb);						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable; was Add_Verb
-	void Update_Verb(VerbEnum verb);					// 0x659710 (G_ASSERT 'vb')  // NAME 2: what it does
+	protected: void Add_Verb_Button(VerbEnum verb); public:						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable [verb 2] ; was Add_Verb
+	void Refresh_Verb(VerbEnum verb);					// 0x659710 (G_ASSERT 'vb')  // NAME 5 thunk probable [verb 2] ; was Update_Verb
 	void Clear_Buttons();								// 0x659870  // NAME 3 agree qwen+sonnet: what it does
 
 	UIMeshClass *Mesh;							// +0x9C (the 0x60D8D0's +0x188)  // NAME 3 agree qwen+sonnet; was InterfaceMesh: ui_group.cpp's

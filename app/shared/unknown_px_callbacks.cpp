@@ -28,13 +28,13 @@ PxCallback *PxBoxCallback::Clone(PxObject *object) const
 }
 
 // 0x451FE0
-void PxBoxCallback::Add_To_List(PxList *list)
+void PxBoxCallback::Insert(PxList *list)  // NAME 5 thunk probable [list 2]
 {
 	list->Insert(this);
 }
 
 // 0x452000
-void PxBoxCallback::Remove_From_List(PxList *list)
+void PxBoxCallback::Remove(PxList *list)  // NAME 5 thunk probable [list 2]
 {
 	list->Remove(this);
 }

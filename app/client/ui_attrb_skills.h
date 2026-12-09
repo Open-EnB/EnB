@@ -14,7 +14,7 @@ class AttributeSkillsGadget;	// gd_attrb_skills.cpp's gadget (UnknownC4's elemen
 
 // The attributes tab (0x124 bytes, tables 0xAEF4FC / 0xAEF4F0 / 0xAEF4E4; 0x5738B0 makes it, the first of the character
 // info window's tabs): the strings of 'fa_att.ini', two sliders, two panels and a layer
-class AttributeSkillsInterface : public SkillsInterface  // NAME 5: thunk order A, binary.md 5.11
+class AttributeSkillsInterface : public SkillsInterface  // NAME 5 thunk confirmed
 {
 public:
 	AttributeSkillsInterface(SpaceClientClass *client);				// 0x549640 (0x124 bytes; deleting 0x549800)  // NAME 3 agree qwen+sonnet [client]: as BioInterface's
@@ -40,7 +40,7 @@ public:
 	void Unknown_54B400();								// 0x54B400 (no caller out of line: the avatar's class index and the selected skill to the panel +0xFC; inlined by 0x54A480 / 0x54A640 / 0x54A860)
 	void Unknown_54B370();								// 0x54B370 (FAIL_IF '!gadget' l.577: the gadgets from the last, +0xF0 of them, +0xF8 counting the set ones; inlined by 0x54A200 / 0x54B140)
 
-	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xBC (the mesh, Init's 'TSI12B': its fonts and its interface list entry)  // NAME 2 builder: Init's FAIL_IF '!InterfaceMesh' (l.121)
+	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xBC (the mesh, Init's 'TSI12B': its fonts and its interface list entry)  // NAME 5 assert: ui_attrb_skills.cpp l.121
 	RefCountPtr<AttributesInterface> UnknownC0;			// +0xC0 (ui_attrb.h's: the constructor news one; ui_starbase.cpp 0x638390 calls its 0x5473B0)  // NAME 2 builder
 	std::vector<AttributeSkillsGadget *> UnknownC4;		// +0xC4 (its allocator byte, then +0xC8 first / +0xCC last / +0xD0 end)
 	GadgetSlider *UnknownD4;							// +0xD4

@@ -42,7 +42,7 @@ float Unknown_B93AEC = 1.5f;			// 0xB93AEC
 
 // 0x6F2820
 ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
-	UnknownB02C90Class(this),
+	ClientLegoClass(this),
 	MultiFixedPoolDecalSystemClass(3, (const uint32 *)Unknown_B93ACC),
 	Client(client),
 	Unknown8C(0),
@@ -175,7 +175,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 	BaseAsset = base_asset;
 	Scale = scale;
 	if (UnknownB4) {
-		UnknownB4->Init(base_asset, Create_Peek(RenderObject));
+		UnknownB4->Set_Render_Object(base_asset, Create_Peek(RenderObject));
 	}
 	if (RenderObject) {
 		RenderObject->Add_Ref();
@@ -384,7 +384,7 @@ void ClientObjectClass::Unknown_20()
 		emote->Unknown_7E6860();
 	}
 	if (UnknownB4) {
-		UnknownB4->Unknown_1C();
+		UnknownB4->Process();
 	}
 	Matrix3D tm = Unknown_28(true);
 	if (Client->AvatarID == GameID) {
@@ -863,7 +863,7 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown
 {
 	if (AuxData) {
-		((DeltaItem *)AuxData)->Unknown_20();
+		((DeltaItem *)AuxData)->Clear_Changed();
 	}
 }
 
@@ -1042,7 +1042,7 @@ bool ClientObjectClass::Is_Targetable()
 }
 
 // 0x6F5A10
-bool ClientObjectClass::Is_Ship()
+bool ClientObjectClass::Is_Ship() const
 {
 	if (Type >= OBJECT_TYPE_NPC && Type <= OBJECT_TYPE_PC) {
 		return(true);
@@ -1189,7 +1189,7 @@ bool ClientObjectClass::Is_Organic()
 }
 
 // 0x6F5ED0
-bool ClientObjectClass::Is_In_PVP()
+bool ClientObjectClass::Is_In_PVP() const
 {
 	const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(AuxData, "IsInPVP");	// NAME 1 neutral [t 1]: the found field
 
@@ -2248,7 +2248,7 @@ void ClientObjectClass::Unknown_6FED30()
 
 
 // 0x6FED80
-Matrix3D ClientObjectClass::Unknown_6FED80(const LegoIdentifierClass &lego)
+Matrix3D ClientObjectClass::Unknown_6FED80(const LegoBoneNameClass &lego)  // NAME 1 neutral
 {
 	if (UnknownB4) {
 		return(UnknownB4->Get_Lego_Transform(lego));
@@ -2274,7 +2274,7 @@ void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
 void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 {
 	if (UnknownB4) {
-		for (std::vector<LegoIdentifierClass>::reverse_iterator it = UnknownB8.rbegin(); it != UnknownB8.rend(); it++) {
+		for (std::vector<LegoBoneNameClass>::reverse_iterator it = UnknownB8.rbegin(); it != UnknownB8.rend(); it++) {  // NAME 1 neutral
 
 			UnknownB4->Remove(*it);
 		}
@@ -2285,7 +2285,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 	unsigned count = packet->Get_Count();
 	for (unsigned i = 0; i < count; i++) {
 		const SubPartStruct &part = packet->Get(i);
-		LegoIdentifierClass id(part.Name);
+		LegoBoneNameClass id(part.Name);  // NAME 1 neutral
 		UnknownB8.push_back(id);
 		if (UnknownB4 && client) {
 			RefCountPtr<LegoClass> lego = Unknown_7294D0(id, 1, part.Value, client, 1.0f); UnknownB4->Add(lego);
@@ -2657,7 +2657,7 @@ template DeltaStatsContainer *safe_cast<DeltaStatsContainer>(DeltaItem *);	// th
 **	members not yet written; members without asserts (0x6FF4B0-0x700400, 0x6FF7A0) sit where room was.
 **
 **	The constructor (T17's reading of 0x6F2820, for whoever rebuilds it): ClientObjectClass is
-**	'UnknownB02C90Class (client.h, +0x00, 0x4C bytes, constructed with the object itself), then
+**	'ClientLegoClass (client.h, +0x00, 0x4C bytes, constructed with the object itself), then
 **	MultiFixedPoolDecalSystemClass (+0x4C, 0x14 bytes, ww3d2's decalsys.h; constructed (3, the pool sizes at
 **	0xB93ACC); its vtable in the object 0xB006F4: 0x709E90, ww3d2's 0x981A40 / 0x981BB0 / 0x981CC0 and
 **	Generate_Decal_Id 0x6F2C90)'. Then in order: the node at +0x60 (vtable 0xB00764, GenericNode; +0x6C the

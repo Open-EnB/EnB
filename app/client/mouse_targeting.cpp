@@ -81,7 +81,7 @@ void MouseTargeting::Test(RadarIconDataClass *rdata, const Vector3 &pos, float s
 			priority = 1;
 			distance = distance2;
 		}
-		RefCountPtr<RenderObjClass> robj = rdata->Get_Render_Obj();
+		RefCountPtr<RenderObjClass> robj = rdata->Get_RObj();  // NAME 2 builder
 		IntersectionResultClass result;
 		if (robj && (distance2 <= size * size)) {
 			IntersectionClass intersection;

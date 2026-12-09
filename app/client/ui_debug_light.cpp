@@ -200,7 +200,7 @@ void DebugLightInterface::Update_Sliders()
 	bool changed = false;
 	int i;
 	for (i = 0; i < 4; i++) {
-		Slider[i]->Unknown_66FD80();
+		Slider[i]->Refresh();
 		if (Slider[i]->Value != SliderValue[i]) {
 			changed = true;
 		}

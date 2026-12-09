@@ -65,7 +65,7 @@ struct RegistrationCardPrefixStruct  // NAME 1 [RegistrationCardPrefixStruct]: t
 // The buttons' map value (0x18 bytes: 0x5F2B20 fills it, 0x5F3470 / 0x5F1A10 pick by the group +0x12)
 struct RegistrationButtonStruct  // NAME 1 [RegistrationButtonStruct]: neutral (D10)
 {
-	ButtonGadgetClass *Gadget;	// +0x00
+	UIMeshBttnClass *Gadget;  // NAME 2 builder: +0x00
 	int Id;						// +0x04: the button's id (0x5F2B20 stores its first argument; 0x5FBD30 compares the selected radio's with the ids)  // NAME 1 [Id]: what 0x5F2B20 stores
 	const char *Name;			// +0x08: the sub-object's name  // NAME 1 [Name]: 0x5F2B20's
 	const char *Style;			// +0x0C: the font style dimmed with it (0x5F2990)  // NAME 1 [Style]: 0x6D25D0's argument
@@ -169,7 +169,7 @@ public:
 	std::vector<RegistrationUnknown568Struct> Unknown568;	// +0x568
 	std::vector<RegistrationUnknown578Struct> Unknown578;	// +0x578 (0x5F9C90)
 	std::vector<RegistrationUnknown578Struct> Unknown588;	// +0x588: what 0x7D3570 returns, sorted by +0x48 (0x5FA5F0)
-	std::vector<int> Unknown598;	// +0x598: the payment types offered (0x5F9EB0)
+	std::vector<PaymentTypeEnum> Unknown598;  // NAME 1 neutral: +0x598: the payment types offered (0x5F9EB0)
 	std::vector<RegistrationUnknown5A8Struct> Unknown5A8;	// +0x5A8 (0x5F9A90)
 
 	void Unknown_5F1660();
@@ -201,8 +201,8 @@ public:
 	bool Unknown_5F8EA0(int month, int day, int year);  // 0x5F8EA0 (a date check: false before 1900)  // NAME 1 [month, day, year]: 0x5F9460 passes 2, 29, the year box's year
 	bool Unknown_5F8F60(const char *text);  // NAME 1 [text]: neutral
 	void Unknown_5F9460();
-	void Fill_Country_Combo();	// NAME 5 thunk probable; was Unknown_5F9700
-	void Fill_Year_Combo(int from, int to);	// NAME 5 thunk probable [from 1, to 1]; was Unknown_5F98C0
+	private: void Fill_Country_Combo(); public:	// NAME 5 thunk probable; was Unknown_5F9700
+	private: void Fill_Year_Combo(int from, int to); public:	// NAME 5 thunk probable [from 1, to 1]; was Unknown_5F98C0
 	void Unknown_5F9A90();
 	void Unknown_5F9C90();
 	void Unknown_5F9EB0();
@@ -214,8 +214,8 @@ public:
 	void Unknown_5FAFF0(const char *text);
 	void Unknown_5FB030();
 	void Unknown_5FB0C0();
-	std::string Unknown_5FB330(std::string str);  // 0x5FB330 (0x5FA900 calls it with ecx = this)
-	std::string Strip_Spaces(std::string str);	// NAME 5 thunk probable; was Unknown_5FB540
+	std::string Strip_Dashes(std::string str);  // 0x5FB330 (0x5FA900 calls it with ecx = this)  // NAME 5 thunk probable [str 1] ; was Unknown_5FB330
+	private: std::string Strip_Spaces(std::string str); public:	// NAME 5 thunk probable [str 1] ; was Unknown_5FB540
 	bool Unknown_5FB750(const char *test);
 	void Unknown_5FB890();
 	void Unknown_5FBD30();

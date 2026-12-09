@@ -9,38 +9,38 @@
 #include <list>
 #include <vector>
 
-class Event;		// NAME 2: what Subject::Send_Event hands each Listener (never dereferenced in event.cpp)
-class Subject;		// NAME 2: the client's asserts "Is_Subject(s)", "Data->Subjects"
-class Listener;	// NAME 2: the client's asserts "Is_Listener(l)", "Data->Listeners"
+class Event;		// NAME 2: what EventSubjectClass::Send_Event hands each EventListenerClass (never dereferenced in event.cpp)
+class EventSubjectClass;		// NAME 2: the client's asserts "Is_Subject(s)", "Data->Subjects"
+class EventListenerClass;	// NAME 2: the client's asserts "Is_Listener(l)", "Data->Listeners"
 
-struct EventListenerData;	// NAME 2: the heap block behind Listener::Data (assert "Data->Subjects.size() != 0")
-struct EventSubjectData;	// NAME 2: the heap block behind Subject::Data (assert "Data->Listeners")
+struct EventListenerData;	// NAME 2: the heap block behind EventListenerClass::Data (assert "Data->Subjects.size() != 0")
+struct EventSubjectData;	// NAME 2: the heap block behind EventSubjectClass::Data (assert "Data->Listeners")
 
-// Receives a Subject's events; remembers the Subjects it is registered with (vtable 0xAEC630)
-class Listener	// NAME 2: the client's assert "Is_Listener(l)"
+// Receives a EventSubjectClass's events; remembers the Subjects it is registered with (vtable 0xAEC630)
+class EventListenerClass  // NAME 5 thunk confirmed; was Listener
 {
 public:
-	Listener();												// 0x4E81B0
-	virtual ~Listener();									// 0x4E8370
+	EventListenerClass();  // NAME 2 builder: 0x4E81B0
+	virtual ~EventListenerClass();  // NAME 2 builder: 0x4E8370
 	virtual void On_Event(Event *event) = 0;		// NAME 3 agree qwen+sonnet: what Send_Event calls (vtable slot 1, pure)
-	virtual void Remove_Subject(Subject *s);		// 0x4E8590  // NAME 3 agree qwen+sonnet: what it does (slot 2, called from ~Subject)
+	virtual void Remove_Subject(EventSubjectClass *s);		// 0x4E8590  // NAME 3 agree qwen+sonnet [s 1] : what it does (slot 2, called from ~EventSubjectClass)
 
-	bool Is_Subject(Subject *s) const;				// 0x4E8520
+	bool Is_Subject(EventSubjectClass *s) const;  // NAME 2 builder [s 1]: 0x4E8520
 	void Remove_All_Subjects();						// 0x4E84B0  // NAME 2: what it does
 
 	EventListenerData *Data;
 };
 
 // Sends events to its Listeners; safe against Listeners leaving during Send_Event (vtable 0xAEC640)
-class Subject	// NAME 2: the client's assert "Is_Subject(s)"
+class EventSubjectClass  // NAME 5 thunk confirmed; was Subject
 {
 public:
-	Subject();												// 0x4E8730
-	virtual ~Subject();									// 0x4E8830
+	EventSubjectClass();  // NAME 2 builder: 0x4E8730
+	virtual ~EventSubjectClass();  // NAME 2 builder: 0x4E8830
 
-	void Add_Listener(Listener *l);					// 0x4E89D0  // NAME 3 agree qwen+sonnet: what it does
-	void Remove_Listener(Listener *l);				// 0x4E8BA0  // NAME 3 agree qwen+sonnet: what it does
-	bool Is_Listener(Listener *l) const;			// 0x4E8DD0
+	void Add_Listener(EventListenerClass *l);					// 0x4E89D0  // NAME 3 agree qwen+sonnet [l 1] : what it does
+	void Remove_Listener(EventListenerClass *l);				// 0x4E8BA0  // NAME 3 agree qwen+sonnet [l 1] : what it does
+	bool Is_Listener(EventListenerClass *l) const;  // NAME 2 builder [l 1]: 0x4E8DD0
 	void Send_Event(Event *event);					// 0x4E8E40  // NAME 2: what it does
 
 	EventSubjectData *Data;

@@ -105,9 +105,9 @@ bool GalaxyMapPIPClass::Unknown_08()
 }
 
 // @0x53F800
-bool GalaxyMapPIPClass::Unknown_0C(bool on)
+bool GalaxyMapPIPClass::Activate(bool on)  // NAME 5 thunk probable [on 1]
 {
-	if (!MapPIPClass::Unknown_0C(on)) {
+	if (!MapPIPClass::Activate(on)) {
 		return(false);
 	}
 	if (on) {

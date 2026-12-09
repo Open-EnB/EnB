@@ -178,7 +178,7 @@ public:
 // NAME 2: the decorations (decoration.ini, the zone's land_%04d.dcb; mainview's loader 0x5137F0 reads the .dcb and builds
 // them, or makes them from decoration.ini when there is none): the prototype names of an ini section (0x478970, nothing
 // calls it), the .dcb's reader 0x4795D0 and writer 0x479A50 (nothing calls it)
-	void							Load_Prototype_Names(std::vector<std::string> &names, INIClass &ini, const char *section);
+	void							Load_Prototypes(std::vector<std::string> &names, INIClass &ini, const char *section);  // NAME 5 thunk probable [names 2, ini 2, section 2] ; was Load_Prototype_Names
 	void							Load_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
 // NAME 2: the same as an ini ([Prototypes] NUM_PROTOS, PROTO%d; [DECO%d] DecID, M (the matrix, column by column), Scale):
 // the reader 0x478B50 and the writer 0x4791D0 (nothing calls either)
@@ -197,10 +197,10 @@ protected:
 // NAME 2: after what they do (0x46C730, 0x46CAE0 (not rebuilt), 0x46D410, 0x46D6B0, 0x46D8B0, 0x46D880)
 	void							Prepare_Lighting(void);
 	void							Compute_Lighting(void);
-	void							Build_Index_Buffers(int size);	// NAME 3 agree qwen+sonnet: the strip and edge index buffers of each level for patches of size vertices a side (0x478240)
+	void							Generate_Index_Buffers(int size);  // NAME 5 thunk probable; was Build_Index_Buffers
 	void							Apply_Colors(void);		// NAME 2: the lit rectangle times the colour map, plus +0x1214 when there is one (0x46D410)
 	void							Upload_Lightmap(Vector2i &min, Vector2i &max);
-	void							Swap_Lightmaps(void);
+	void							Swap_Textures(void);  // NAME 5 thunk probable; was Swap_Lightmaps
 // NAME 2: limits the patches' levels outwards from the camera's patch, one level per patch (0x46AA40, called by Update_Patches 0x46B3C0)
 	void							Limit_Levels(int x, int y);
 // NAME 2: the height map's horizon tables (+0x1E4..+0x1F8, the normals +0x1FC) in a .pld beside the .pgm (0x46EB60, 0x46ECF0), computed from the ini (0x46E670, not rebuilt)
@@ -219,7 +219,7 @@ protected:
 	void							Compute_Sky_Light(unsigned char *red, unsigned char *green, unsigned char *blue, unsigned char *horizons, unsigned char normal, const Vector3 &color);	// NAME 3 agree qwen+sonnet; was Unknown_472F80
 // NAME 2: the index of the table normal nearest n (0x46F0A0) and the colour map's colour of a grid vertex (0x470EF0): both inlined
 // by their callers (0x46F120, 0x470F80); the out-of-line copies are unreferenced
-	unsigned char					Nearest_Normal(const Vector3 &n);
+	unsigned char					Quantize_Normal(const Vector3 &n);  // NAME 5 thunk probable [n 1] ; was Nearest_Normal
 	void							Get_Vertex_Color(unsigned int x, unsigned int y, Vector3 &color);
 // NAME 1: unknown; one height-field row each into Unknown_473290's buffers, with VScale / Spacing (0x4733C0: 4 bytes a vertex, 0x473780 and 0x473BC0: 3)
 	void							Unknown_4733C0(int row, float ratio, unsigned short *out);
@@ -237,7 +237,7 @@ protected:
 // NAME 2: members after what the ctor 0x468E90, the dtor 0x46A480 and Load_Assets 0x4691D0 do with them; UnknownXX: use not known
 	int							LightmapSwapCount;						// +0x8C, counts the lightmap swaps (0x46D8B0)	// NAME 3 agree qwen+sonnet; was LightmapSerial
 	HeightMapClass *		Field;									// +0x90, HeightMapClass::Load; never set by the ctor
-	IndexBufferClass *		IndexBuffers[MAX_LOD_LEVELS];			// NAME 3 agree qwen+sonnet; was StripBuffers: a level's triangle strip over a patch (Build_Index_Buffers 0x478240)
+	IndexBufferClass *		IndexBuffers[MAX_LOD_LEVELS];			// NAME 3 agree qwen+sonnet; was StripBuffers: a level's triangle strip over a patch (Generate_Index_Buffers 0x478240)
 	int							StripCounts[MAX_LOD_LEVELS];			// NAME 2: its index count less 2
 	IndexBufferClass *		EdgeIndexBuffers[MAX_LOD_LEVELS];			// NAME 3 agree qwen+sonnet; was EdgeBuffers: a level's edge fans, four sides (none at level 0)
 	int							EdgeCounts[MAX_LOD_LEVELS];			// NAME 2: their index count: LandPatchClass::Draw draws a quarter (one side) per bit

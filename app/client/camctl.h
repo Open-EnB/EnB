@@ -17,7 +17,7 @@ public:
 
 // The camera control gadget (0x68 bytes, table 0xAF98C4): a rectangle whose band between the outer and the inner rectangle
 // pushes the camera; nothing in the client constructs it
-class CamCtlGadgetClass : public RectangleGadgetClass	// NAME 2 d24: class-from-file (D24) for app\Client\camctl.cpp
+class CamCtlGadgetClass : public Gadget2DClass	// NAME 2 d24: class-from-file (D24) for app\Client\camctl.cpp
 {
 public:
 	CamCtlGadgetClass(CamCtlControlClass *control, const Rect &outer, const Rect &inner);	// 0x65B930 (the asserts' outer / inner)  // NAME 2 builder [outer, inner]: the asserts'; NAME 1 [control]: what it holds

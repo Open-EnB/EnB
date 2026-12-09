@@ -286,7 +286,7 @@ void SlotDataInterface::Deactivate()
 	SlotInfo->Deactivate();
 	SlotDrag->Cancel();
 	SelectedSlot = -1;
-	Unknown_C8();
+	Highlight_Selected();
 	InterfaceMemberClass::Deactivate();
 }
 
@@ -587,7 +587,7 @@ void SlotDataInterface::Unknown_B0()
 		int slot = SlotData->Unknown_6A7A00(UnknownA8 + i);
 		Unknown_B4(slot, i);
 	}
-	Unknown_C8();
+	Highlight_Selected();
 }
 
 // 0x62EDC0
@@ -653,12 +653,12 @@ void SlotDataInterface::Set_Buttons_Enabled(bool arg)
 	for (int i = 0; i < count; i++) {
 		SlotDataGadget *gadget = Buttons[i];
 		FAIL_IF(!gadget) continue;
-		gadget->Unknown_A8(arg);
+		gadget->Update_Render(arg);
 	}
 }
 
 // 0x62EEA0
-void SlotDataInterface::Unknown_BC()
+void SlotDataInterface::Remove_Buttons()
 {
 	int count = Buttons.size();
 	for (int i = 0; i < count; i++) {
@@ -752,7 +752,7 @@ SlotDataGadget *SlotDataInterface::Unknown_AC(RenderObjClass *robj, const int *s
 
 
 // 0x62F190
-bool SlotDataInterface::Create_Slots(RenderObjClass *robj, const char *format, int count)
+bool SlotDataInterface::Create_Buttons(RenderObjClass *robj, const char *format, int count)
 {
 	for (int i = 0; i < count; i++) {
 		char name[32];
@@ -769,7 +769,7 @@ bool SlotDataInterface::Create_Slots(RenderObjClass *robj, const char *format, i
 // 0x62F260
 bool SlotDataInterface::Unknown_C0(RefCountPtr<RenderObjClass> &robj, const char *format, int count)
 {
-	return(Create_Slots(robj.Peek(), format, count));
+	return(Create_Buttons(robj.Peek(), format, count));
 }
 
 
@@ -782,7 +782,7 @@ SlotDataGadget *SlotDataInterface::Get_Button(unsigned int idx)
 }
 
 // 0x62F300
-void SlotDataInterface::Unknown_C8()
+void SlotDataInterface::Highlight_Selected()
 {
 	if (SelectedHilight->Peek_Scene()) {
 		SelectedHilight->Remove();
@@ -817,10 +817,10 @@ void SlotDataInterface::Unknown_C8()
 
 
 // 0x62F4D0
-void SlotDataInterface::Unknown_62F4D0(RefCountPtr<RenderObjClass> &frame, int id)
+void SlotDataInterface::Unknown_62F4D0(RefCountPtr<RenderObjClass> &robj, int id)  // NAME 1 neutral
 {
-	FAIL_IF(!frame) return;
-	Unknown64.Unknown_6870E0(new UIBackGadget(frame), id, View, true, false);
+	FAIL_IF(!robj) return;
+	Unknown64.Unknown_6870E0(new UIBackGadget(robj), id, View, true, false);
 }
 
 // 0x62F5B0

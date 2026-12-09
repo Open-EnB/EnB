@@ -25,7 +25,7 @@ public:
 	MasterJoinPacketClass(const CharacterTicketClass &ticket);	// 0x8974C0  // NAME 3 agree qwen+sonnet [ticket 2]
 	MasterJoinPacketClass(PacketClass *raw);	// 0x897590
 	virtual ~MasterJoinPacketClass();	// +0x00 0x897560 / 0x897650
-	virtual PacketClass *Encode();	// +0x04 0x8976C0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8976C0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8683A0 (clientstub.cpp l.158)
 	virtual int Get_Data_Size();	// +0x0C 0x897780
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8977A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

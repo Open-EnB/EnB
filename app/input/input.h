@@ -75,7 +75,7 @@ public:
 };
 
 // The keyboard handler's base (vtable 0xAE7190, 4 bytes)
-class KeyboardHandlerClass  // NAME 5: thunk order A, binary.md 5.11; NAME 1 [KeyboardHandlerClass]: neutral (D10)
+class KeyboardHandlerClass  // NAME 5 thunk confirmed [KeyboardHandlerClass 1]: neutral (D10)
 {
 public:
 	KeyboardHandlerClass(KeyQueueClass *queue) { Queue = queue; }
@@ -100,18 +100,18 @@ public:
 };
 
 // The mouse handler's base (vtable 0xAE71A8, 4 bytes)
-class MouseHandlerClass  // NAME 5: thunk order A, binary.md 5.11; NAME 1 [MouseHandlerClass]: neutral (D10)
+class MouseHandlerClass  // NAME 5 thunk confirmed [MouseHandlerClass 1]: neutral (D10)
 {
 public:
 	MouseHandlerClass(KeyQueueClass *queue) { Queue = queue; }
 	virtual ~MouseHandlerClass() {}														// 0x42F220 (scalar deleting)
 	virtual void Unknown_04() = 0;	// NAME 1 [Unknown_04]: neutral (D10)
 	virtual void Unknown_08() = 0;	// NAME 1 [Unknown_08]: neutral (D10)
-	virtual void Get_Pixel_Position(int *x, int *y) = 0;	// +0x0C: in the client area  // NAME 1 [Get_Pixel_Position, x, y]: what 0x431900 does
+	virtual void Get_Pixel_Pos(int *x, int *y) = 0;	// +0x0C: in the client area  // NAME 1 [Get_Pixel_Pos, x, y]: what 0x431900 does
 	virtual void Get_Position(float *x, float *y) = 0;		// +0x10: 0..1 of the window  // NAME 1 [Get_Position, x, y]: what 0x42ECF0's callers do with it
 	virtual void Set_Pixel_Position(int x, int y) = 0;		// +0x14  // NAME 1 [Set_Pixel_Position, x, y]: what 0x431C30 does
-	virtual void Set_Position(float x, float y) = 0;		// +0x18: 0x42ED80 centres it (0.5, 0.5)  // NAME 1 [Set_Position, x, y]: what 0x42ED80 does with it
-	virtual void Update() = 0;								// +0x1C: 0x42EDB0, once a frame  // NAME 1 [Update]: what its callers do with it
+	virtual void Set_Pos(float x, float y) = 0;		// +0x18: 0x42ED80 centres it (0.5, 0.5)  // NAME 1 [Set_Pos, x, y]: what 0x42ED80 does with it
+	virtual void Confine_Mouse() = 0;								// +0x1C: 0x42EDB0, once a frame  // NAME 1 [Confine_Mouse]: what its callers do with it
 
 	static KeyQueueClass *Queue;	// 0xBDAAC8  // NAME 2: what it holds
 };
@@ -123,12 +123,12 @@ public:
 	NullMouseHandlerClass(KeyQueueClass *queue) : MouseHandlerClass(queue) {}
 	virtual void Unknown_04() {}													// 0x42F090
 	virtual void Unknown_08() {}													// 0x42F0B0
-	virtual void Get_Pixel_Position(int *x, int *y) {}							// 0x42F0D0
+	virtual void Get_Pixel_Pos(int *x, int *y) {}  // NAME 2 builder [x 1, y 1]: 0x42F0D0
 	virtual void Get_Position(float *x, float *y) {}								// 0x42F0F0
 	virtual void Set_Pixel_Position(int x, int y) {}								// 0x42F110
-	virtual void Set_Position(float x, float y) {}									// 0x42F130
+	virtual void Set_Pos(float x, float y) {}  // NAME 2 builder [x 1, y 1]: 0x42F130
 	virtual void Unknown_20() {}													// 0x42F150 (slot +0x20, its own)  // NAME 1 [Unknown_20]: neutral (D10)
-	virtual void Update() {}														// 0x42F170
+	virtual void Confine_Mouse() {}  // NAME 2 builder: 0x42F170
 };
 
 // What DIRECTX_JOYSTICK makes (1 byte, no virtuals; deleted with operator delete alone)

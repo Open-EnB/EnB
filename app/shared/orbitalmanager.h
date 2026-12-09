@@ -19,7 +19,7 @@ class INIClass;
 class Curve1DClass;
 class RenderObjClass;
 class MainViewOrbitalCallbackClass;
-class OrbitalObject;
+class OrbitalObjectClass;
 
 // the sector's orbitals (planets, suns): their objects in the orbital scene, the sun and sky light they give, the
 // sector's light rig from light_sector%04d.ini (the main view's +0x140, 0x1D4 bytes; constructor 0x4F3250)
@@ -44,7 +44,7 @@ public:
 	const Vector3 &Unknown_4F51A0(int index);			// 0x4F51A0 ([PICKER])  // NAME 1 [index]: neutral
 	void Unknown_4F51C0(int index, const Vector3 &value);	// 0x4F51C0  // NAME 1 [index, value]: neutral
 
-	std::vector<OrbitalObject *> Orbitals;				// +0x00  // NAME 1: neutral (D10)
+	std::vector<OrbitalObjectClass *> Orbitals;				// +0x00  // NAME 1: neutral (D10)
 	ClientClass *Client;								// +0x10  // NAME 3 agree qwen+sonnet: what the constructor gets
 	Vector3 Unknown14;									// +0x14 (Update: the sun's colour, the land's LightColor)
 	Vector3 Unknown20;									// +0x20 (Update: the sun's direction, the land's SunDirection)
@@ -63,7 +63,7 @@ public:
 	Vector3 UnknownD8[5];								// +0xD8 ([LIGHTS] KEY, RKEY, CAMERA, RCAMERA: X, Y, Z)
 	Vector3 Unknown114[5];								// +0x114 ([PICKER] PK, PRK, PC, PRC, PA: X, Y, Z)
 	Vector2 QMCSamples[16];								// +0x150 (QMC samples over the sun's sphere)	// NAME 3 agree qwen+sonnet; was Unknown150
-	MainViewOrbitalCallbackClass *ViewInterface;		// +0x1D0  // NAME 2: the client's assert 'ViewInterface'
+	MainViewOrbitalCallbackClass *ViewInterface;		// +0x1D0  // NAME 5 assert: orbitalmanager.cpp l.294
 };
 
 #endif

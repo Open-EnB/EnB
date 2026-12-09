@@ -80,7 +80,7 @@ bool GadgetListManager::Has_Gadgets(InterfaceMemberClass *iface)
 
 void GadgetListManager::Add_Gadget(GadgetClass *gadget)
 {
-	GadgetListType *list = Get_Gadget_List(gadget, true);
+	GadgetListType *list = Get_Gadget_Group(gadget, true);  // NAME 2 builder
 	FAIL_IF(!list) return;
 	GadgetListType::iterator it;
 	for (it = list->begin(); it != list->end(); ++it) {
@@ -95,7 +95,7 @@ void GadgetListManager::Add_Gadget(GadgetClass *gadget)
 
 void GadgetListManager::Remove_Gadget(GadgetClass *gadget)
 {
-	GadgetListType *list = Get_Gadget_List(gadget, false);
+	GadgetListType *list = Get_Gadget_Group(gadget, false);  // NAME 2 builder
 	FAIL_IF(!list) return;
 	GadgetsUnderPointer.clear();
 	int size = list->size();
@@ -113,7 +113,7 @@ void GadgetListManager::Remove_Gadget(GadgetClass *gadget)
 
 
 
-GadgetClass *GadgetListManager::Find_Gadget_By_Name(const char *name)
+GadgetClass *GadgetListManager::Find_Gadget(const char *name)
 {
 	FAIL_IF(!name) return(NULL);
 	GadgetListIteratorClass it(this);
@@ -164,7 +164,7 @@ void GadgetListManager::Add_Group_List(GadgetListType *list)
 
 
 
-GadgetListType *GadgetListManager::Get_Gadget_List(GadgetClass *gadget, bool add)
+GadgetListType *GadgetListManager::Get_Gadget_Group(GadgetClass *gadget, bool add)
 {
 	FAIL_IF(!gadget) return(NULL);
 	GadgetListType *list;

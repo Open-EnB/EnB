@@ -46,7 +46,7 @@ class TriggerEmotePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+
 public:
 	TriggerEmotePacketClass(int game_id, int emote);	// 0x886000	// NAME 3 agree qwen+sonnet
 	TriggerEmotePacketClass(PacketClass *raw);	// 0x8860A0
-	virtual PacketClass *Encode();	// +0x04 0x886140  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x886140  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868C40 (clientstub.cpp l.296)
 	virtual int Get_Data_Size();	// +0x0C 0x886210
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x886230  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -62,7 +62,7 @@ class NotifyEmotePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+s
 public:
 	NotifyEmotePacketClass(int game_id, int emote);	// 0x886270	// NAME 3 agree qwen+sonnet
 	NotifyEmotePacketClass(PacketClass *raw);	// 0x886380
-	virtual PacketClass *Encode();	// +0x04 0x886420  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x886420  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A8E0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8864F0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x886510  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

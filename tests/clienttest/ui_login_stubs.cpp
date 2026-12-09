@@ -11,7 +11,7 @@ static FontManagerClass *Empty_Font_Manager()
 	void *memory = operator new(sizeof(FontManagerClass));
 	memset(memory, 0, sizeof(FontManagerClass));
 	FontManagerClass *manager = (FontManagerClass *)memory;
-	new (&manager->Fonts) std::hash_map<RenderObjClass *, ManagedFontClass *>;
+	new (&manager->Fonts) std::hash_map<RenderObjClass *, FontGroup *>;
 	return manager;
 }
 

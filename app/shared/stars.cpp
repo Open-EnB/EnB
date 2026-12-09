@@ -169,10 +169,10 @@ StarFieldClass::StarFieldClass(unsigned int budget) :
 
 StarFieldClass::~StarFieldClass(void)
 {
-	Free_Layers();
+	Reset();
 }
 
-void StarFieldClass::Free_Layers(void)
+void StarFieldClass::Reset(void)
 {
 	TotalPolys = 0;
 	for (std::vector<StarClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {  // NAME 2 builder [i 2]
@@ -184,7 +184,7 @@ void StarFieldClass::Free_Layers(void)
 // 0x4829E0
 void StarFieldClass::Init(int system)
 {
-	Free_Layers();
+	Reset();
 
 	INIClass ini;
 	ini.Load("stars.ini");
@@ -272,7 +272,7 @@ float StarFieldClass::Get_Cost(void) const
 **
 **	  0x481A20 StarClass::StarClass     0x4826E0 StarFieldClass::StarFieldClass
 **	  0x481A50 StarClass::~StarClass    0x482790 StarFieldClass::~StarFieldClass
-**	  0x481B70 StarClass::Render             0x482920 StarFieldClass::Free_Layers
+**	  0x481B70 StarClass::Render             0x482920 StarFieldClass::Reset
 **	  0x481DB0 StarClass::Load               0x4829E0 StarFieldClass::Init
 **	                                              0x482D80 StarFieldClass::Render
 **	                                              0x482E00 / 0x482E20 Get_Num_Polys / Get_Cost

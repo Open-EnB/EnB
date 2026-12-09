@@ -54,8 +54,8 @@ public:
 };
 
 // @0x50A850
-CockpitCameraGadgetClass::CockpitCameraGadgetClass(int x, int y, int width, int height, ClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
-	RectangleGadgetClass(x, y, width, height, 0x1080),
+CameraTurnGadget::CameraTurnGadget(int x, int y, int width, int height, ClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
+	Gadget2DClass(x, y, width, height, 0x1080),
 	Client(client),
 	Unknown44(true),
 	LastX(0),
@@ -64,9 +64,9 @@ CockpitCameraGadgetClass::CockpitCameraGadgetClass(int x, int y, int width, int 
 }
 
 // @0x50AB30
-bool CockpitCameraGadgetClass::Is_Over(float x, float y)
+bool CameraTurnGadget::Is_Over(float x, float y)
 {
-	if (RectangleGadgetClass::Is_Over(x, y)) {
+	if (Gadget2DClass::Is_Over(x, y)) {
 		if (!Unknown44) return(true);
 		if (!Unknown_42EC60(0x12, 0) && (Unknown_42EC60(0x10, 0) || Unknown_42EC60(0x11, 0))) return(true);	// VK_MENU; VK_SHIFT, VK_CONTROL
 	}
@@ -117,7 +117,7 @@ bool CockpitCameraGadgetClass::Is_Over(float x, float y)
 
 // The Shift arm's own tail copy keeps its +0x28 store apart from the Ctrl arm's (VC6 merges only the identical code after it, as the client's jmp to 0x50B0A8); the release block's camera pointer as a local gives its eax / edx vtable loads
 // @0x50ABC0
-bool CockpitCameraGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
+bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (!Unknown_42EE90() || !((SpaceClientClass *)Client)->Unknown_74B5E0()) return(false);
 	bool alt = Unknown_42EC60(0x12, 0);					// VK_MENU

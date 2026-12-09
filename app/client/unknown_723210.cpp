@@ -322,7 +322,7 @@ bool UnknownB02C68Class::Execute(SpaceClientClass *client)
 // 0x723210-0x7245C0 above in this order, the inline packet destructors 0x7232B0 / 0x7242C0 (out of line for the
 // unwind), the std::list / std::vector / heap instances 0x7246D0-0x724E70, the <string> ctype guard 0x724EE0 and the
 // two heap instances the compiler emits after it (_Push_heap 0x724F10, _Adjust_heap 0x724F90); client.cpp's
-// UnknownB02C90Class follows at 0x725050. No string, assert or RTTI in the range names the file.
+// ClientLegoClass follows at 0x725050. No string, assert or RTTI in the range names the file.
 // Forms the bytes fixed: the action constructors zero Time and their own field through initialiser lists (the
 // vtable store comes last); rand() results the packet takes are locals (the id is loaded after the call); the move
 // action's rand() % 12 - 1 against -1, 0, 1; the attack action tests the target first; the swap action keeps

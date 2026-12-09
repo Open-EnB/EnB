@@ -32,9 +32,9 @@ static float interpolated_output[9] = { 0.0f, 0.0f, 1.0f, 2.0f, 10.0f, 11.0f, 17
 
 
 
-void LookupTableManagerClass::Init(const std::string &filename)
+void LookupTableClass::Initialize(const std::string &filename)  // NAME 5 thunk probable [filename 2]
 {
-	_LookupTables = LookupTableSetClass::Load(filename);
+	_LookupTables = LookupTableSetClass::Create(filename);
 	FAIL_IF(!_LookupTables) return;
 
 	RefCountPtr<LookupTableClass> floor = Get_Table("TestFloor");
@@ -60,7 +60,7 @@ void LookupTableManagerClass::Init(const std::string &filename)
 	}
 }
 
-void LookupTableManagerClass::Shutdown()
+void LookupTableClass::Shutdown()
 {
 	_LookupTables = 0;
 }
@@ -69,21 +69,21 @@ LookupTableClass::~LookupTableClass() {}  // NAME 2 [~LookupTableClass]: dtor or
 
 
 
-float LookupTableManagerClass::Lookup(const std::string &name, float index)
+float LookupTableClass::Lookup(const std::string &name, float index)  // NAME 5 thunk probable [name 2]
 {
 	FAIL_IF(!_LookupTables) return 0;
 	return _LookupTables->Lookup(name, index);
 }
 
 
-RefCountPtr<LookupTableClass> LookupTableManagerClass::Get_Table(const std::string &name)
+RefCountPtr<LookupTableClass> LookupTableClass::Get_Table(const std::string &name)  // NAME 5 thunk confirmed [name 2]
 {
 	FAIL_IF(!_LookupTables) return 0;
-	return _LookupTables->Get(name);
+	return _LookupTables->Get_Table(name);
 }
 
 
-RefCountPtr<LookupTableSetClass> LookupTableSetClass::Load(const std::string &filename)
+RefCountPtr<LookupTableSetClass> LookupTableSetClass::Create(const std::string &filename)  // NAME 5 thunk probable [filename 2]
 {
 	INIClass ini;
 	FAIL_IF(!ini.Load(filename.c_str())) return 0;
@@ -126,7 +126,7 @@ float LookupTableSetClass::Lookup(const std::string &name, float index)
 
 
 
-RefCountPtr<LookupTableClass> LookupTableSetClass::Get(const std::string &name)
+RefCountPtr<LookupTableClass> LookupTableSetClass::Get_Table(const std::string &name)  // NAME 5 thunk probable [name 2]
 {
 	std::hash_map<std::string, RefCountPtr<LookupTableClass> >::iterator find = Tables.find(name.c_str());
 	FAIL_IF(find == Tables.end()) return 0;
@@ -137,7 +137,7 @@ RefCountPtr<LookupTableClass> LookupTableSetClass::Get(const std::string &name)
 
 
 // Type=continuous: Values=v0,v1,...; Lookup(i) is Values[(int)i] (vtable 0xAEC788, 0x18 bytes)
-class ContinuousLookupTable : public LookupTableClass  // NAME 5: thunk order A, binary.md 5.11
+class ContinuousLookupTable : public LookupTableClass  // NAME 5 thunk confirmed
 {
 public:
 	static RefCountPtr<LookupTableClass> Create(const std::string &values)	// 0x4ED660  // NAME 2 [values 2]: what it does
@@ -268,7 +268,7 @@ protected:
 };
 
 // Type=floor: the sample at or below the index (vtable 0xAEC7A8)
-class FloorLookupTable : public SampledLookupTableClass  // NAME 5: thunk order A, binary.md 5.11
+class FloorLookupTable : public SampledLookupTableClass  // NAME 5 thunk confirmed
 {
 public:
 	FloorLookupTable(INISection *section) : SampledLookupTableClass(section) {}  // NAME 2 builder [section 2]
@@ -289,7 +289,7 @@ public:
 };
 
 // Type=ceiling: the sample at or above the index (vtable 0xAEC7C8)
-class CeilingLookupTable : public SampledLookupTableClass  // NAME 5: thunk order A, binary.md 5.11
+class CeilingLookupTable : public SampledLookupTableClass  // NAME 5 thunk confirmed
 {
 public:
 	CeilingLookupTable(INISection *section) : SampledLookupTableClass(section) {}  // NAME 2 builder [section 2]
@@ -310,7 +310,7 @@ public:
 };
 
 // Type=closest: the sample nearest to the index (vtable 0xAEC7D8)
-class ClosestValueLookupTable : public SampledLookupTableClass  // NAME 5: thunk order A, binary.md 5.11
+class ClosestValueLookupTable : public SampledLookupTableClass  // NAME 5 thunk confirmed
 {
 public:
 	ClosestValueLookupTable(INISection *section) : SampledLookupTableClass(section) {}  // NAME 2 builder [section 2]

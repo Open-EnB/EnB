@@ -69,7 +69,7 @@ public:
 ** rs_proj_sup.cpp derives its casters from it (0x45D9E0 makes one, 0x20 bytes here); the receivers (0x45DC80)
 ** share its RefCountClass + MultiListObjectClass start
 */
-class ProjectionSourceClass : public RefCountClass, public MultiListObjectClass  // NAME 5: thunk order A, binary.md 5.11
+class ProjectionSourceClass : public RefCountClass, public MultiListObjectClass  // NAME 5 thunk confirmed
 {
 public:
 	// rs_proj_sup.cpp's casters make these (inline; the destructor's out-of-line copy 0x45E200)
@@ -82,7 +82,7 @@ public:
 
 	void							Set_Projection(TexProjectClass * projection);	// 0x493D30  // NAME 3 agree qwen+sonnet: Projection's setter
 	void							Create_Projection(void);								// 0x493D80  // NAME 2: what it does
-	void							Update_Projection(void);								// 0x493FE0  // NAME 3 agree qwen+sonnet: recomputes the ortho projection
+	void							Load_Projection_Def(void);								// 0x493FE0  // NAME 5 thunk probable; was Update_Projection
 
 	bool							Unknown10;					// +0x10  // NAME 1: neutral (D10)
 	bool							UseBlob;						// +0x11 the blob texture instead of a rendered shadow  // NAME 2: its use
@@ -95,7 +95,7 @@ public:
 ** ProjectionTargetClass: an object projectors land on (rs_proj_sup.cpp's 0x45DC80 derives from it: its CullObject
 ** at +0x10 points back at it through +0x2C); Apply_Projectors calls these three slots
 */
-class ProjectionTargetClass : public RefCountClass, public MultiListObjectClass  // NAME 5: thunk order A, binary.md 5.11
+class ProjectionTargetClass : public RefCountClass, public MultiListObjectClass  // NAME 5 thunk probable
 {
 public:
 	ProjectionTargetClass(CullableClass * cull_obj,int unknown14);		// inline, below (the client's assert: proj_man.h line 207)  // NAME 2 [cull_obj]: CullObject's; NAME 1 [unknown14]: neutral
@@ -124,7 +124,7 @@ typedef TypedGridCullSystemClass<ProjectorReceiverCullClass>		ReceiverGridCullSy
 /*
 ** ProjectionManagerClass
 */
-class ProjectionManagerClass  // NAME 5: thunk order A, binary.md 5.11
+class ProjectionManagerClass  // NAME 5 thunk confirmed
 {
 public:
 	ProjectionManagerClass(void);
@@ -149,13 +149,13 @@ public:
 	void							Add_Dynamic_Texture_Projector(TexProjectClass * newprojector);	// 0x492840  // NAME 3 agree qwen+sonnet: Renegade's
 	void							Remove_Dynamic_Texture_Projector(TexProjectClass * projector);	// 0x492900  // NAME 3 agree qwen+sonnet: Renegade's
 	void							Remove_Texture_Projector(TexProjectClass * projector);			// 0x4929C0  // NAME 5 thunk confirmed [projector 1 neutral]; was Remove_Projector
-	void							Remove_All_Texture_Projectors(void);			// 0x492AD0  // NAME 2: what it does
+	void							Remove_All(void);			// 0x492AD0  // NAME 5 thunk probable; was Remove_All_Texture_Projectors
 	bool							Contains(TexProjectClass * projector);			// 0x492C00  // NAME 2: Renegade's
 	TexProjListIterator			Get_Static_Projector_Iterator(void) { return TexProjListIterator(&StaticProjectorList); }	// NAME 2 builder: Renegade's PhysicsSceneClass iterators (pscene.cpp), inline: ENBSceneClass::Apply_Projectors 0x75F8B0 inlines them
 	void							Apply_Projectors(CameraClass & camera,ProjectorReceiverListClass & dynamic_receivers,ProjectorReceiverListClass & static_receivers,
 									ReceiverAABTreeCullSystemClass * static_objs,ReceiverGridCullSystemClass * dynamic_objs);	// 0x492C70 (profile label pscene::Apply_Projectors)
 	TexProjListIterator			Get_Dynamic_Projector_Iterator(void) { return TexProjListIterator(&DynamicProjectorList); }	// NAME 2 builder: Renegade's PhysicsSceneClass iterators, as the static one (pscene.cpp), inline: ENBSceneClass::Apply_Projectors 0x75F8B0 inlines them
-	StaticShadowTexMgrClass *	Get_Static_Shadow_Tex_Mgr(void);				// 0x493260  // NAME 3 agree qwen+sonnet: StaticShadowTexMgr's getter
+	StaticShadowTexMgrClass *	Get_Static_Shadow_Texture_Manager(void);				// 0x493260  // NAME 5 thunk probable; was Get_Static_Shadow_Tex_Mgr
 	void							Generate_Static_Shadow_Projectors(RefMultiListClass<ProjectionSourceClass> & list);	// 0x493340  // NAME 2: Renegade's
 	void							Generate_Static_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir);	// 0x493620  // NAME 3 agree qwen+sonnet; was Setup_Static_Directional_Shadow: Renegade's
 	void							Get_Shadow_Light_Direction(Vector3 * set_vector);	// 0x493CB0  // NAME 2: set_vector; the sun (mainview passes minus its direction)
@@ -213,12 +213,12 @@ inline ProjectionTargetClass::ProjectionTargetClass(CullableClass * cull_obj,int
 ** ShadowTexProjectClass: the dynamic projector Create_Projection makes (0x144 bytes, vtables 0xAEA764 / 0xAEA758
 ** / 0xAEA754): it renders its caster's model before each use
 */
-class ShadowTexProjectClass : public TexProjectClass  // NAME 5: thunk order A, binary.md 5.11
+class ShadowTexProjectClass : public TexProjectClass  // NAME 5 thunk confirmed
 {
 public:
 	ShadowTexProjectClass(ProjectionSourceClass * owner);	// 0x494100
 	// the destructor (0x494180, a jump to TexProjectClass's) is the compiler's
-	private: virtual void			Pre_Render_Update(const Matrix3D & camera); public:	// 0x4941A0  // NAME 5: thunk order confirmed, binary.md 5.11
+	private: virtual void			Pre_Render_Update(const Matrix3D & camera); public:	// 0x4941A0  // NAME 5 thunk confirmed [camera 2]
 	virtual void *			Get_Projection_Object_ID(void) const;			// 0x494410
 
 	ProjectionSourceClass *	Owner;							// +0x13C  // NAME 3 agree qwen+sonnet: what it points at

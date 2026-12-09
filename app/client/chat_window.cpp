@@ -28,7 +28,7 @@ ChatWindowClass::ChatWindowClass(GadgetSlider *owner, int unknown, int index) :
 
 ChatWindowClass::~ChatWindowClass()
 {
-	Clear_Fonts();
+	Free_Fonts();
 	Scene = NULL;
 	Slider = NULL;
 }
@@ -260,7 +260,7 @@ void ChatWindowClass::Init_Font()
 	Set_Font(Font);
 }
 
-void ChatWindowClass::Clear_Fonts()
+void ChatWindowClass::Free_Fonts()
 {
 	for (std::vector< RefCountPtr<ChatWindowFont> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 2 builder
 		const RefCountPtr<ChatWindowFont> &font_ptr = *it;  // NAME 2 builder
@@ -528,7 +528,7 @@ void ChatWindowClass::Unknown_680670()
 }
 void ChatWindowClass::Unknown_6806C0()
 {
-	Clear_Fonts();
+	Free_Fonts();
 	Init_Font();
 	Resize_Fonts(MaxLines);
 	Set_Rect(Rect);
@@ -649,5 +649,5 @@ void ChatWindowClass::Unknown_680C30(int arg)
 /*
 **	Reconstruction notes (client.exe, the object 0x67DC80-0x68128F; vtable 0xAFBEF0).
 **	The client's __FILE__ 0xB8DAC8 and its first literals: 'Chat_Line_' 0xB8DAAC (the constructor), '!font_ptr' 0xB8DABC.
-**	The FAIL_IF on line 293 is Clear_Fonts's (the destructor inlines it; its own copy is 0x67F680).
+**	The FAIL_IF on line 293 is Free_Fonts's (the destructor inlines it; its own copy is 0x67F680).
 */

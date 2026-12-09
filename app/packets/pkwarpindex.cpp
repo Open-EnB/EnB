@@ -28,7 +28,7 @@ PacketClass *WarpPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(155, Get_Data_Size());
 	raw->Add_Data(&PlayerID, sizeof(PlayerID));
-	List->Add(raw);
+	List->Encode(raw);
 	return(raw);
 }
 

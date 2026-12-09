@@ -46,7 +46,7 @@ void PersonalityClass::Unknown_78F9F0()
 }
 
 // 0x78FBB0
-int PersonalityClass::Get_Mood_Number(const char *name)
+int PersonalityClass::Get_Mood(const char *name)  // NAME 5 thunk probable [name 2]
 {
 	for (int i = 0; i < 4; i++) {
 		if (_stricmp(name, Moods[i].MoodName) == 0) {
@@ -71,7 +71,7 @@ PersonalityClass::BAnimStruct *PersonalityClass::Find_BAnim(const char *tag)
 
 static int __cdecl Unknown_790190(const void *a, const void *b);
 // 0x78FCB0 (the index loop is Load's own: its count kept in edx and &Count in ecx across the First store, 0x78FFD2, where 0x7901C0 indexes through the entry, 0x79020E)
-bool PersonalityClass::Load(const char *filename)
+bool PersonalityClass::Load_Data(const char *filename)  // NAME 5 thunk probable [filename 2]
 {
 	INIClass ini(filename);
 	char header[64];
@@ -114,10 +114,10 @@ bool PersonalityClass::Load(const char *filename)
 		BAnims[i].Tag = nstrdup(tag);
 		BAnims[i].AnimNumber = (ini.Get_Int(section, "AnimNumber", 0) < 0xFF) ? ini.Get_Int(section, "AnimNumber", 0) : 0xFF;
 	}
-	qsort(BAnims, Get_BAnim_Count(), sizeof(BAnimStruct), Unknown_790190);
+	qsort(BAnims, Get_Num_Body_Anims(), sizeof(BAnimStruct), Unknown_790190);
 	memset(Index, 0, sizeof(Index));
 	BAnimStruct *banim = BAnims;
-	for (int j = 0; j < Get_BAnim_Count(); j++, banim++) {
+	for (int j = 0; j < Get_Num_Body_Anims(); j++, banim++) {  // NAME 1 neutral
 		int c = tolower(*banim->Tag); IndexEntryStruct *index = &Index[c]; int n = index->Count;
 		if (n == 0) {
 			Index[c].First = j;
@@ -140,10 +140,10 @@ static int __cdecl Unknown_790190(const void *a, const void *b)	// NAME 1: neutr
 // 0x7901C0
 void PersonalityClass::Unknown_7901C0()
 {
-	qsort(BAnims, Get_BAnim_Count(), sizeof(BAnimStruct), Unknown_790190);
+	qsort(BAnims, Get_Num_Body_Anims(), sizeof(BAnimStruct), Unknown_790190);
 	memset(Index, 0, sizeof(Index));
 	BAnimStruct *banim = BAnims;
-	for (int i = 0; i < Get_BAnim_Count(); i++, banim++) {
+	for (int i = 0; i < Get_Num_Body_Anims(); i++, banim++) {  // NAME 1 neutral
 		IndexEntryStruct *index = &Index[tolower(*banim->Tag)];
 		if (index->Count == 0) {
 			index->First = i;
@@ -185,7 +185,7 @@ PersonalityClass *PersonalityEntry::Get_Data()
 		} else {
 			Data->Unknown_78F9F0();
 		}
-		if (!Data->Load(Filename) && !Data->Load("personalities\\Personality00.ini")) {
+		if (!Data->Load_Data(Filename) && !Data->Load_Data("personalities\\Personality00.ini")) {
 			delete Data;
 			Data = NULL;
 		}

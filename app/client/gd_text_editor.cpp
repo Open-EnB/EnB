@@ -26,7 +26,7 @@
 #include "gadget.h"
 // @0x671300
 Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags) :
-	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
+	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
@@ -36,7 +36,7 @@ Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, co
 }
 // @0x671410
 Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, int scroll_x, int scroll_y, int flags) :
-	ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
+	UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
@@ -57,17 +57,17 @@ bool Unknown_671300Class::Action(KernelEventClass *event, float x, float y, unsi
 {
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			Unknown_66B770Class::Action(event, x, y, mask);
+			RenderObjButtonClass::Action(event, x, y, mask);
 			Unknown64 = true;
 			return true;
 		}
 		if (mask & (LEFTHELD | RIGHTHELD)) {
-			Unknown_66B770Class::Action(event, x, y, mask);
+			RenderObjButtonClass::Action(event, x, y, mask);
 			Unknown65 = true;
 			return true;
 		}
 		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-			Unknown_66B770Class::Action(event, x, y, mask);
+			RenderObjButtonClass::Action(event, x, y, mask);
 			MiddleButtonHeld = true;
 			return true;
 		}
@@ -277,8 +277,8 @@ bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigne
 		GadgetClass::Action(event, x, y, mask);
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		Unknown_6732F0(x, y);
-		Lines.size();		// device (D302): dead-read x1, holds 0x672120 (Take_Focus's inlined 0x672A60 out of line as in the client; Has_Focus() for the focus tests or Set_First_Text(false) in Take_Focus do not stand for it, D10)
-		Take_Focus();
+		Lines.size();		// device (D302): dead-read x1, holds 0x672120 (Activate's inlined 0x672A60 out of line as in the client; Has_Focus() for the focus tests or Set_First_Text(false) in Activate do not stand for it, D10)
+		Activate();
 		return true;
 	}
 	return false;
@@ -366,10 +366,10 @@ void TextEditorGadget::Unknown_672A60()
 }
 
 // @0x672AD0
-void TextEditorGadget::Update()
+void TextEditorGadget::Update() const
 {
 	if (Slider) {
-		Slider->Unknown_66FD80(false);
+		Slider->Refresh(false);
 	}
 }
 
@@ -518,7 +518,7 @@ bool TextEditorGadget::Cursor_End()
 }
 
 // @0x673150
-void TextEditorGadget::Take_Focus()
+void TextEditorGadget::Activate()
 {
 	if (LeftStuckOn != this && LeftStuckOn == NULL) {
 		if ((Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
@@ -555,7 +555,7 @@ bool TextEditorGadget::Unknown_6732A0()
 {
 	if (LeftStuckOn != this) {
 		Unknown_BE5F34 = 1;
-		Delete();
+		Clear_Sticky();
 		Sticky_Acquire();
 		Unknown_A8 = Unknown_42EE00(true);
 		return true;

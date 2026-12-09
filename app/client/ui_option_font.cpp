@@ -304,7 +304,7 @@ void OptionFontInterface::Update_Render()
 void OptionFontInterface::Unknown_9C()
 {
 	for (int i = 0; i < OPTION_FONT_SLIDERS; i++) {
-		Sliders[i]->Unknown_66FD80(true);
+		Sliders[i]->Refresh(true);
 	}
 	Update_Slider(0, false);
 }

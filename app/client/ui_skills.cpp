@@ -196,7 +196,7 @@ void SkillsInterface::Use_Ability(SlotDataGadget *gadget)
 	SkillAbilityDataPeekClass abilities = data->SkillAbilities;
 	int ability = skill_render->Ability;
 	if (ability != -1) {
-		if (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Is_Incapacitated()) {
+		if (!abilities.Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Is_Incapacitated()) {
 			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 		} else {
 			Get_Client()->Send_Packet(&SkillAbilityPacketClass(Get_Client()->Get_Avatar_ID(), 0, ability));
@@ -275,7 +275,7 @@ void SkillsInterface::On_Drop(SlotDataGadget *gadget)
 
 
 					FAIL_IF(!new_render) return;
-					new_render->Unknown_6A72E0(ability, true);
+					new_render->Set_Ability_Index(ability, true);
 					new_render->Set_Slot(slot);
 					ShortcutUI->Save_Current();
 				}
@@ -289,7 +289,7 @@ bool SkillsInterface::Unknown_9C(int slot, bool arg)  // NAME 1 neutral
 {
 	const SkillAbilitiesStruct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
 	if (abilities.NumActivatable) {
-		unsigned int level = Get_Skill_Data()->Skills.Get_Level(slot);
+		unsigned int level = Get_Skill_Data()->Skills.Level(slot);  // NAME 2 builder
 		for (std::vector<Unknown815320Struct *>::const_iterator it = abilities.Abilities.begin(); it != abilities.Abilities.end(); it++) {
 			if ((*it)->Unknown1C && (*it)->Unknown18 <= level) {
 				return(true);

@@ -47,11 +47,11 @@ public:
 	virtual Vector3 Get_Current_Velocity(unsigned int time);	// 0x714AB0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
 	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time);	// 0x714B00  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
 
-	PositionalStateClass *PositionState;				// +0x04  // NAME 2 builder: the client's assert 'PositionState'
+	PositionalStateClass *PositionState;				// +0x04  // NAME 5 assert: postate.cpp l.53
 };
 
 // Type 1, CONSTANT_POSITIONAL_UPDATE 64's state (vtable 0xB02728, 0x40 bytes): a fixed transform
-class ConstantPositionalStateClass : public PositionalStateClass  // NAME 5: thunk order A, binary.md 5.11
+class ConstantPositionalStateClass : public PositionalStateClass  // NAME 5 thunk confirmed
 {
 public:
 	ConstantPositionalStateClass(ConstantPositionalUpdatePacketClass *packet);	// 0x714B50  // NAME 1 [packet]: what the handler passes
@@ -68,11 +68,11 @@ public:
 };
 
 // The base of the states that keep an extrap.cpp object (vtable 0xB027A0, 8 bytes): every slot asks it
-class UnknownB027A0Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
+class TreePositionalStateClass : public PositionalStateClass  // NAME 5 thunk confirmed; was UnknownB027A0Class
 {
 public:
-	UnknownB027A0Class();						// 0x715620 (inlined in the derived constructors)
-	virtual ~UnknownB027A0Class();				// 0x715670 (inlined in the derived destructors)
+	TreePositionalStateClass();  // NAME 2 builder: 0x715620 (inlined in the derived constructors)
+	virtual ~TreePositionalStateClass();  // NAME 2 builder: 0x715670 (inlined in the derived destructors)
 
 	virtual Matrix3D Get_Current_Transform(unsigned int time);		// +0x08 0x7156F0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x715800  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
@@ -86,17 +86,17 @@ public:
 };
 
 // Type 3, SIMPLE_POSITIONAL_UPDATE 8's state (vtable 0xB027DC, 8 bytes)
-class SimplePositionalStateClass : public UnknownB027A0Class	// NAME 3 agree qwen+sonnet; was Unknown715AB0Class: neutral (D10)
+class ItemPositionalStateClass : public TreePositionalStateClass  // NAME 5 thunk confirmed; was SimplePositionalStateClass
 {
 public:
-	SimplePositionalStateClass(SimplePositionalUpdatePacketClass *packet);	// 0x715AB0  // NAME 1 [packet]: what the handler passes
-	void Unknown_715C20(SimplePositionalUpdatePacketClass *packet);	// 0x715C20  // NAME 1 [packet]: what the handler passes
+	ItemPositionalStateClass(SimplePositionalUpdatePacketClass *packet);	// 0x715AB0  // NAME 1 [packet, ItemPositionalStateClass 2]: what the handler passes
+	void Update(SimplePositionalUpdatePacketClass *packet);	// 0x715C20  // NAME 5 thunk probable [packet]; was Unknown_715C20
 
 	virtual int Get_Type() { return(SIMPLE); }		// +0x04 0x715B50  // NAME 5 assert: the base's
 };
 
 // Type 5, PLANET_POSITIONAL_UPDATE 63's state (vtable 0xB02818, 0x0C bytes)
-class PlanetPositionalStateClass : public UnknownB027A0Class  // NAME 5: thunk order A, binary.md 5.11
+class PlanetPositionalStateClass : public TreePositionalStateClass  // NAME 5 thunk confirmed
 {
 public:
 	PlanetPositionalStateClass(PlanetPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x715CF0  // NAME 1 [packet, client]: what the handler passes
@@ -108,7 +108,7 @@ public:
 };
 
 // Type 11, COMPONENT_POSITIONAL_UPDATE 70's state (vtable 0xB028F0, 0x10 bytes)
-class ComponentPositionalStateClass : public UnknownB027A0Class	// NAME 3 agree qwen+sonnet; was Unknown717EF0Class: neutral (D10)
+class ComponentPositionalStateClass : public TreePositionalStateClass	// NAME 3 agree qwen+sonnet; was Unknown717EF0Class: neutral (D10)
 {
 public:
 	ComponentPositionalStateClass(ComponentPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x717EF0  // NAME 1 [packet, client]: what the handler passes
@@ -156,7 +156,7 @@ inline void UnknownLerpStruct::Change(unsigned int time, unsigned int value)
 
 // Type 8, ADVANCED_POSITIONAL_UPDATE 62's state for the other objects (vtable 0xB02854, 0x1C bytes);
 // FORMATION_POSITIONAL_UPDATE 65 makes it too
-class ShipPositionalStateClass : public UnknownB027A0Class  // NAME 5: thunk order A, binary.md 5.11
+class ShipPositionalStateClass : public TreePositionalStateClass  // NAME 5 thunk confirmed
 {
 public:
 	ShipPositionalStateClass(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x715EF0  // NAME 5 thunk confirmed [time 2 builder, packet 1 neutral]: the unsigned time: the constructor is on the thunk order only so (bucket 4134 between 4132 and 4138; int gives 8121); what the handler passes
@@ -266,8 +266,8 @@ public:
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x7195E0 (zero)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
 	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time);		// +0x14 0x719610 (zero)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
 
-	RenderObjClass *RenderObject;	// +0x04  // NAME 2 builder: the client's assert 'RenderObject'
-	int BoneIndex;					// +0x08 (-1 without a bone)  // NAME 3 agree qwen+sonnet: the client's assert 'BoneIndex > 0'
+	RenderObjClass *RenderObject;	// +0x04  // NAME 5 assert: postate.cpp l.1422
+	int BoneIndex;					// +0x08 (-1 without a bone)  // NAME 5 assert: postate.cpp l.1426
 };
 
 // Type 9, a position and orientation relative to another object's state (vtable 0xB02764, 0x34 bytes;

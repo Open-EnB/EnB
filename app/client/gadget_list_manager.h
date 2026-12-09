@@ -40,16 +40,16 @@ public:
 	~GadgetListManager();											// 0x661430 (G_ASSERT 'GroupLists.empty()')  // NAME 1 neutral
 
 	bool Has_Gadgets(InterfaceMemberClass *iface);							// 0x661610 (gadget.cpp's input: the interface's list to the front of the groups)  // NAME 3 agree qwen+sonnet [iface 3 agree]; was Unknown_661610: neutral
-	void Add_Gadget(GadgetClass *gadget);							// 0x661700 (FAIL_IF '!list', '(*it) == gadget': put in, by +0x0C)  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_661700: the FAIL_IF's
-	void Remove_Gadget(GadgetClass *gadget);							// 0x6617E0 (FAIL_IF '!list', G_ASSERT 'size != list->size()': taken out)  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_6617E0: neutral
-	GadgetClass *Find_Gadget_By_Name(const char *name);						// 0x661940 (FAIL_IF '!name': by the gadget's +0x24; cpacket.cpp)  // NAME 3 agree qwen+sonnet [name 2 builder]; was Unknown_661940: the FAIL_IF's
+	void Add_Gadget(GadgetClass *gadget);							// 0x661700 (FAIL_IF '!list', '(*it) == gadget': put in, by +0x0C)  // NAME 5 thunk probable [gadget 3 agree]; was Unknown_661700
+	void Remove_Gadget(GadgetClass *gadget);							// 0x6617E0 (FAIL_IF '!list', G_ASSERT 'size != list->size()': taken out)  // NAME 5 thunk probable [gadget 3 agree]; was Unknown_6617E0
+	GadgetClass *Find_Gadget(const char *name);						// 0x661940 (FAIL_IF '!name': by the gadget's +0x24; cpacket.cpp)  // NAME 5 thunk probable [name 2 builder]; was Find_Gadget_By_Name
 	GadgetClass *Unknown_661AA0(bool shown, bool flag);					// 0x661AA0 (FAIL_IF '!gadget': the first of +0x3C under the pointer)  // NAME 1 neutral [shown 1, flag 1]
 	void Add_Group_List(GadgetListType *list);							// 0x661B40 (a list into GroupLists, after the first)  // NAME 3 agree qwen+sonnet [list 1 neutral]; was Unknown_661B40: neutral
-	GadgetListType *Get_Gadget_List(GadgetClass *gadget, bool add);		// 0x661BB0 (FAIL_IF '!gadget', G_ASSERT 'add': the gadget's list)  // NAME 3 agree qwen+sonnet [add 2 builder, gadget 3 agree]; was Unknown_661BB0: the asserts'
+	GadgetListType *Get_Gadget_Group(GadgetClass *gadget, bool add);		// 0x661BB0 (FAIL_IF '!gadget', G_ASSERT 'add': the gadget's list)  // NAME 5 thunk probable [add 2 builder, gadget 3 agree]; was Get_Gadget_List
 	std::list<GadgetListType *>::iterator Unknown_661CE0();				// 0x661CE0 (GroupLists.begin())  // NAME 1 neutral
 	std::list<GadgetListType *>::iterator Unknown_661D00();				// 0x661D00 (GroupLists.end())  // NAME 1 neutral
 
-	std::list<GadgetListType *> GroupLists;								// +0x00 (G_ASSERT 'GroupLists.empty()')  // NAME 2 builder: the assert's
+	std::list<GadgetListType *> GroupLists;								// +0x00 (G_ASSERT 'GroupLists.empty()')  // NAME 5 assert: gadget_list_manager.cpp l.55
 	std::hash_map<InterfaceMemberClass *, GadgetListType> Unknown0C;				// +0x0C (by the gadgets' interface, +0x08; 100 buckets)  // NAME 2 builder
 	GadgetListType Unknown24;											// +0x24 (the first sort group's)
 	GadgetListType Unknown30;											// +0x30 (the last sort group's)
@@ -67,7 +67,7 @@ public:
 	GadgetListIteratorClass &operator ++();								// 0x661E10 (FAIL_IF '!Manager')
 	GadgetClass *Get();													// 0x661E80 (FAIL_IF '!Manager')  // NAME 1: neutral (D10)
 
-	GadgetListManager *Manager;									// +0x00 (the FAIL_IFs' '!Manager')  // NAME 3 agree qwen+sonnet: the FAIL_IFs'
+	GadgetListManager *Manager;									// +0x00 (the FAIL_IFs' '!Manager')  // NAME 5 assert: gadget_list_manager.cpp l.217
 	std::list<GadgetListType *>::iterator ListIt;						// +0x04  // NAME 3 agree qwen+sonnet: neutral (D10)
 	GadgetListType::iterator GadgetIt;									// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10)
 };

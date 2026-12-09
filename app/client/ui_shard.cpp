@@ -106,19 +106,19 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	for (i = 0; i < 10; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B8901C[i]);
 		Unknown_496AE0(sub, 0);
-		Buttons[i] = new ButtonGadgetClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[i] = new UIMeshBttnClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 1);
 		sub->Release_Ref();
 	}
 	for (i = 0; i < 2; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Arrow_Names[i]);
 		Unknown_496AE0(sub, 0);
-		Arrows[i] = new ButtonGadgetClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Arrows[i] = new UIMeshBttnClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Arrows[i], i + 13, View, 1, 1);
 		sub->Release_Ref();
 	}
 	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
-	NameGadget->Set_Text(Default_Name_Text, 0);
+	NameGadget->Set_String(Default_Name_Text, 0);
 	NameGadget->Unknown_28(&layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
 	KeyList.Add(KernelEventClass(0x1B), (void *)12);
@@ -177,7 +177,7 @@ void ShardInterface::Update_Render()
 			}
 		}
 		if (!Buttons[8]->Is_Enabled()) {
-			if (NameGadget->Get_Text_Length() != 0 && strcmp(NameGadget->Get_Text(), Default_Name_Text) != 0) {
+			if (NameGadget->Get_Text_Length() != 0 && strcmp(NameGadget->Get_String(), Default_Name_Text) != 0) {
 				NameSet = true;
 				Unknown_617660(true);
 				Enable_Buttons();
@@ -187,7 +187,7 @@ void ShardInterface::Update_Render()
 	Unknown_616A10();
 	if (NameGadget) {
 		if (NameGadget->Active) {
-			NameGadget->Set_Text(Unknown_4BE9D0(NameGadget->Get_Text()).c_str(), 0);
+			NameGadget->Set_String(Unknown_4BE9D0(NameGadget->Get_String()).c_str(), 0);
 		}
 		NameGadget->Update();
 	}
@@ -204,7 +204,7 @@ bool ShardInterface::Process_Input(int key)
 	switch (key) {
 		case 8:
 			NameGadget->Activate(true);
-			NameGadget->Set_Text(NULL, 0);
+			NameGadget->Set_String(NULL, 0);
 			NameSet = false;
 			Unknown_617660(false);
 			Enable_Buttons();
@@ -300,7 +300,7 @@ void ShardInterface::Unknown_616A10()
 	}
 	if (LoginTask->Unknown0020 != 0) {
 		if (LoginTask->Unknown0020 != 1) {
-			NameGadget->Set_Text(Default_Name_Text, 0);
+			NameGadget->Set_String(Default_Name_Text, 0);
 			Unknown_617660(false);
 			NameSet = false;
 			switch (LoginTask->Error) {

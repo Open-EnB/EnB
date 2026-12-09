@@ -56,15 +56,15 @@ public:
 	virtual bool Is_Dead();											// +0x20 0x826790
 	virtual bool Unknown_30(int option, int *data);					// +0x30 0x826D00: 0 / 1 get, 2 / 3 set the send / receive delay
 
-	void Release_Pipes();													// 0x826870: leaves both pipes	// NAME 5 thunk probable; was Release
-	void Set_Send_Delay(int delay);									// 0x826C60  // NAME 2: what it does
-	void Set_Recv_Delay(int delay);									// 0x826CB0  // NAME 2: what it does
+	private: void Release_Pipes(); public:													// 0x826870: leaves both pipes	// NAME 5 thunk probable; was Release
+	void Set_Send_Latency(int delay);									// 0x826C60  // NAME 5 thunk probable [delay 2] ; was Set_Send_Delay
+	void Set_Incoming_Delay(int delay);									// 0x826CB0  // NAME 5 thunk probable [delay 2] ; was Set_Recv_Delay
 	void Clear_Pipe(MemoryPipeClass *pipe);					// 0x8267E0: frees its messages (no caller)  // NAME 2: what it does
-	static void Create_Pair(MemoryConnectionClass *&c1, MemoryConnectionClass *&c2);	// 0x826A50  // NAME 3 agree qwen+sonnet: what it does
+	static void Create(MemoryConnectionClass *&c1, MemoryConnectionClass *&c2);	// 0x826A50  // NAME 5 thunk probable [c1 1, c2 1] ; was Create_Pair
 
 	MemoryPipeClass *SendPipe;	// +0x08 (S: the asserts)
 	MemoryPipeClass *RecvPipe;	// +0x0C (S: the asserts)
-	int Unknown10;				// +0x10 (not set: Create_Pair's new is 0x14 bytes)
+	int Unknown10;  // NAME 1 neutral: +0x10 (not set: Create's new is 0x14 bytes)
 };
 
 // What a memory listener offers the factory (vtable 0xB08834: one slot)

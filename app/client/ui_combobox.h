@@ -11,23 +11,23 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "gd_uimesh.h"	// UIMeshGadgetClass: the text gadget's base
 
-class ButtonGadgetClass;		// gd_uimesh.h's button
+class UIMeshBttnClass;		// gd_uimesh.h's button
 class FontSys;					// fontmanager.h
 class GadgetSlider;				// gd_slider.h's slider
 class HAnimClass;				// hanim.h
 class HAnimComboClass;			// hanim.h
 class LayerClass;				// layer.h
 class ComboboxInterface;
-class UIComboBoxTextClass;
+class ComboboxTextGadget;
 
 // The text gadget (0x7C bytes, table 0xAF097C): a line of text on a bone of the box's mesh. The box's text field
 // and each row of its list.
-class UIComboBoxTextClass : public UIMeshGadgetClass	// NAME 1: neutral (D10): what the box makes of it
+class ComboboxTextGadget : public UIMeshGadgetClass  // NAME 5 thunk confirmed; was UIComboBoxTextClass
 {
 public:
-	UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width);	// 0x578120  // NAME 1 [mesh, bone, layer, width]: the members they set
-	UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, int width);	// 0x578210 (an empty layer)  // NAME 1 [mesh, bone, width]: the members they set
-	virtual ~UIComboBoxTextClass();						// +0x00 0x5782B0 (deleting 0x5781E0)
+	ComboboxTextGadget(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width);	// 0x578120  // NAME 1 [mesh, bone, layer, width, ComboboxTextGadget 2]: the members they set
+	ComboboxTextGadget(UIMeshClass *mesh, const char *bone, int width);	// 0x578210 (an empty layer)  // NAME 1 [mesh, bone, width, ComboboxTextGadget 2]: the members they set
+	virtual ~ComboboxTextGadget();  // NAME 2 builder: +0x00 0x5782B0 (deleting 0x5781E0)
 	virtual bool Is_Over(float x, float y);			// +0x30 0x578490 (the pointer within Width of the bone, 0.9 of the text's height above and below: Hover and the text's highlight)  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Init();										// 0x578350 (the text 'Combobox_Default' onto the bone)  // NAME 2: describes what it does
@@ -81,7 +81,7 @@ public:
 	// (the text field is set inline at four sites: 0x57AC70, 0x57AD50)
 
 	UIMeshClass *Mesh;									// +0x84 ('Combo00', or the style's)  // NAME 2: its type and use
-	int AttachBone;										// +0x88 (the model's bone the mesh sits on: G_ASSERT 'AttachBone' l.310)  // NAME 2 builder: the assert's
+	int AttachBone;										// +0x88 (the model's bone the mesh sits on: G_ASSERT 'AttachBone' l.310)  // NAME 5 assert: ui_combobox.cpp l.239
 	RenderObjClass *Model;								// +0x8C (the owner's model)  // NAME 3 agree qwen+sonnet: what the constructors are given
 	std::string Style;									// +0x90 ('Combo01': the mesh's and the animations' name; empty: 'Combo00')  // NAME 3 agree qwen+sonnet: neutral
 	HAnimComboClass *Anim;								// +0xA0 (the two animations: 0 the width, 1 the drop-down's rows)  // NAME 2: its type and use
@@ -96,14 +96,14 @@ public:
 	int ToggleKey;										// +0xC4 (to the owner when the drop-down opens and when it has closed)  // NAME 2: when the owner gets it
 	int State;											// +0xC8 (the drop-down: 0 up, 1 opening, 2 closing, 3 down)  // NAME 2: what Update_Drop_Down switches on
 	float RowsShown;									// +0xCC (the rows shown: the drop-down animation's frame)  // NAME 2: what Update_Drop_Down animates
-	ButtonGadgetClass *ArrowButton;							// +0xD0 (the arrow button, 'ARROWBOX00': key 1)  // NAME 3 agree qwen+sonnet; was Arrow: its sub-object's name
-	UIComboBoxTextClass *TextField;						// +0xD4 (the text field, 'TEXTFIELD00': key 1)  // NAME 3 agree qwen+sonnet: its bone's name
+	UIMeshBttnClass *ArrowButton;							// +0xD0 (the arrow button, 'ARROWBOX00': key 1)  // NAME 3 agree qwen+sonnet; was Arrow: its sub-object's name
+	ComboboxTextGadget *TextField;						// +0xD4 (the text field, 'TEXTFIELD00': key 1)  // NAME 3 agree qwen+sonnet: its bone's name
 	GadgetSlider *Slider;								// +0xD8 (the list's scroll bar: key 2)  // NAME 2: its type
 	unsigned int TopItem;								// +0xDC (the item in the first row)  // NAME 2: what Update_Rows reads
 	int Selected;										// +0xE0  // NAME 2: what Select / Select_By_Text set
 	int Get_Selected() { return(Selected); }			// 0x5FFFE0 (out of line in ui_registration 0x5FBD30: mov eax, [ecx + 0xE0])  // NAME 2: what it returns
 	std::vector<std::string> Items;						// +0xE4  // NAME 3 agree qwen+sonnet: what the rows show
-	std::vector<UIComboBoxTextClass *> Rows;			// +0xF4 (MaxRows of them, 'TBONE_%02d': keys 3..)  // NAME 2: what they are
+	std::vector<ComboboxTextGadget *> Rows;			// +0xF4 (MaxRows of them, 'TBONE_%02d': keys 3..)  // NAME 2: what they are
 	std::string Label;									// +0x104 (Set_Label; not empty: the text field is left alone)  // NAME 3 agree qwen+sonnet: what Set_Label shows
 	bool ArrowHidden;									// +0x114 (Hide_Arrow; slot +0x60 then closes on a click elsewhere)  // NAME 2: what Hide_Arrow sets
 };

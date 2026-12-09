@@ -124,7 +124,7 @@ AttributesInterface::~AttributesInterface()
 {
 	if (Active) {
 		InterfaceMesh->Remove();
-		AvatarPip->Unknown_7E4350();
+		AvatarPip->Remove_Avatar();
 		InterfaceMemberClass::Deactivate();
 	}
 	if (Experience) {
@@ -146,11 +146,11 @@ void AttributesInterface::One_Time()
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12A"));
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
-	Experience = new ExperienceBarsClass(InterfaceMesh.Peek(), this);
+	Experience = new ExperienceDisplayClass(InterfaceMesh.Peek(), this);
 	if (Experience) {
 		Experience->Unknown_08(Client->Get_Avatar());
 	}
-	AvatarPip = new AvatarPipClass;
+	AvatarPip = new AvatarPIPClass;
 	Unknown90 = Create_Peek(TheFontManager->Get_Style("CHARACTER_NAME_ATT", InterfaceMesh.Peek()));
 	LevelFont = Create_Peek(TheFontManager->Get_Style("CHARACTER_LEVEL_ATT", InterfaceMesh.Peek()));
 	ClassNameFont = Create_Peek(TheFontManager->Get_Style("CHARACTER_CLASS_NAME_ATT", InterfaceMesh.Peek()));
@@ -185,7 +185,7 @@ void AttributesInterface::Deactivate()
 {
 	if (Active) {
 		InterfaceMesh->Remove();
-		AvatarPip->Unknown_7E4350();
+		AvatarPip->Remove_Avatar();
 		InterfaceMemberClass::Deactivate();
 	}
 }
@@ -203,7 +203,7 @@ void AttributesInterface::Update_Render()
 {
 	if (UnknownAC) {
 		UnknownAC = false;
-		AvatarPip->Initialize(Client->As_Space_Client(), Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), true);
+		AvatarPip->Init(Client->As_Space_Client(), Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), true);
 		Unknown_5473B0();
 	} else if (!Client->As_Space_Client()->Is_In_Space()) {
 		Unknown_5473B0();

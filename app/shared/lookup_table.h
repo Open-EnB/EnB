@@ -38,6 +38,11 @@ public:
 	protected: virtual ~LookupTableClass(); public: virtual float Lookup(float index) const = 0;													// slot 2  // NAME 2 [~LookupTableClass, Lookup, index]: what it does (the self-test's floor->Lookup(index))
 
 	static RefCountPtr<LookupTableClass> Create(const std::string &type, INISection *section);	// 0x4ED390: by the section's Type  // NAME 2: what it does
+	// The loaded tables (lookup_table.cpp's _LookupTables, 0xBE566C) and their access: statics of this class (thunk order, D290)
+	static void Initialize(const std::string &filename);										// 0x4EC260: loads, then runs the self-test  // NAME 5 thunk probable [filename 2] ; was Init
+	static void Shutdown();														// 0x4EC6B0  // NAME 5 thunk confirmed; was LookupTableManagerClass::Shutdown
+	static float Lookup(const std::string &name, float index);						// 0x4EC710  // NAME 5 thunk confirmed [name 2] ; was LookupTableManagerClass::Lookup
+	static RefCountPtr<LookupTableClass> Get_Table(const std::string &name);		// 0x4EC760  // NAME 5 thunk confirmed [name 2] ; was LookupTableManagerClass::Get_Table
 };
 
 // The tables of one ini file by section name (vtable 0xAEC77C, 0x20 bytes)
@@ -48,21 +53,11 @@ public:
 	protected: virtual ~LookupTableSetClass();																// 0x4ECE50
 
 	public: float Lookup(const std::string &name, float index);									// 0x4ED0B0  // NAME 2: what it does
-	RefCountPtr<LookupTableClass> Get(const std::string &name);							// 0x4ED220  // NAME 2: what it does
+	RefCountPtr<LookupTableClass> Get_Table(const std::string &name);							// 0x4ED220  // NAME 5 thunk probable [name 2] ; was Get
 
-	static RefCountPtr<LookupTableSetClass> Load(const std::string &filename);		// 0x4EC7D0  // NAME 2: what it does
+	static RefCountPtr<LookupTableSetClass> Create(const std::string &filename);		// 0x4EC7D0  // NAME 5 thunk probable [filename 2] ; was Load
 
 	std::hash_map<std::string, RefCountPtr<LookupTableClass> > Tables;					// +0x08
-};
-
-// The loaded tables (lookup_table.cpp's _LookupTables, 0xBE566C) and their access
-class LookupTableManagerClass  // NAME 3 agree qwen+sonnet: what it does
-{
-public:
-	static void Init(const std::string &filename);											// 0x4EC260: loads, then runs the self-test  // NAME 2: what it does
-	static void Shutdown();																			// 0x4EC6B0  // NAME 3 agree qwen+sonnet: what it does
-	static float Lookup(const std::string &name, float index);							// 0x4EC710  // NAME 2: what it does
-	static RefCountPtr<LookupTableClass> Get_Table(const std::string &name);			// 0x4EC760  // NAME 3 agree qwen+sonnet: what it does
 };
 
 #endif //__LOOKUP_TABLE_H

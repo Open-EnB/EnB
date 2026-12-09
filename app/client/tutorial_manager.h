@@ -54,8 +54,8 @@ public:
 	~TutorialManagerClass();															// 0x6ACD10
 
 	static void Set_Instance(TutorialManagerClass *manager);					// 0x6ACF30 (0xBE66C8)  // NAME 3 agree qwen+sonnet: describes what it does
-	void Start_Step(const char *name);												// 0x6ACF50  // NAME 3 agree qwen+sonnet: describes what it does
-	void Stop_Step();																		// 0x6AD080  // NAME 3 agree qwen+sonnet: describes what it does
+	void Set_Tutorial(const char *name);												// 0x6ACF50  // NAME 5 thunk probable [name 2] ; was Start_Step
+	void Stop_Tutorial();																		// 0x6AD080  // NAME 5 thunk probable; was Stop_Step
 	void Set_Completed(const char *name);											// 0x6AD0A0  // NAME 2: describes what it does
 	bool Is_Completed(const char *name);											// 0x6AD120  // NAME 3 agree qwen+sonnet: describes what it does
 	bool Was_Just_Finished(const char *name);										// 0x6AD1A0  // NAME 2: describes what it does

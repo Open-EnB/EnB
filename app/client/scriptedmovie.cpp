@@ -233,7 +233,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 		DecalMaterialManager = sclient->Unknown1334;
 	} else {
 		Unknown140 = new EnvironmentMapManagerClass;
-		Unknown140->Load("envmaps.ini");
+		Unknown140->Init("envmaps.ini");
 		DecalMaterialManager = new DecalLibraryClass;
 		DecalMaterialManager->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	}
@@ -290,7 +290,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 
 
 		G_ASSERT(mesh);
-		mesh->Unknown_5B92B0();
+		mesh->Remove();
 		if ((*itor).Unknown08 < 0) {
 			ClientObjectClass *obj = client->Find_Object((*itor).Unknown08);
 			G_ASSERT(obj);
@@ -474,7 +474,7 @@ int ScriptedMovieViewClass::Render(bool on)
 		DazzleRenderObjClass::Set_Current_Dazzle_Layer(BackgroundDazzleLayer);
 		float znear, zfar;
 		Get_Orbital_Clip_Planes(&znear, &zfar);
-		Unknown_801AE0(znear, zfar);
+		Render_Orbitals(znear, zfar);
 		Unknown_801C40(znear, zfar);
 	}
 	PredictiveLODOptimizerClass::Clear();
@@ -619,7 +619,7 @@ void ScriptedMovieViewClass::Unknown_8019A0()
 
 
 // 0x801AE0: the orbital scene at depth 0.95..1 between the given clip planes, then the camera's back
-void ScriptedMovieViewClass::Unknown_801AE0(float znear, float zfar)
+void ScriptedMovieViewClass::Render_Orbitals(float znear, float zfar)  // NAME 5 thunk probable [znear 2, zfar 2]
 {
 	G_ASSERT(OrbitalScene);
 	G_ASSERT(ScriptedCamera);
@@ -761,8 +761,8 @@ void ScriptedMovieViewClass::Process()
 	Unknown_802AD0(frame_time);
 	Unknown_7FF3D0();
 	float time = frame_time * 0.001f;
-	Unknown_8022C0(time);
-	Unknown_802330(time);
+	Update_Ambient_Light(time);
+	Update_Fog(time);
 	if (OrbitalManager) {
 		OrbitalManager->Update(ScriptedCamera, time * (1.0f / 3600.0f), true);
 	}
@@ -827,7 +827,7 @@ void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Ve
 
 
 // 0x8022C0: the ambient light's fade one step on
-void ScriptedMovieViewClass::Unknown_8022C0(float time)
+void ScriptedMovieViewClass::Update_Ambient_Light(float time)  // NAME 5 thunk probable [time 2]
 {
 	FAIL_IF(ScriptedScene == NULL) {return;}
 	Unknown88.Unknown_80A5A0(time);
@@ -850,7 +850,7 @@ void ScriptedMovieViewClass::Unknown_8022C0(float time)
 
 
 // 0x802330: the fog colour's fade one step on
-void ScriptedMovieViewClass::Unknown_802330(float time)
+void ScriptedMovieViewClass::Update_Fog(float time)  // NAME 5 thunk probable [time 2]
 {
 	FAIL_IF(ScriptedScene == NULL) {return;}
 	UnknownAC.Unknown_80A5A0(time);
@@ -872,7 +872,7 @@ void ScriptedMovieViewClass::Unknown_802330(float time)
 
 
 // 0x8023A0
-void ScriptedMovieViewClass::Unknown_18(bool on)
+void ScriptedMovieViewClass::On_Focus(bool on)  // NAME 5 thunk confirmed [on 1]
 {
 	G_ASSERT(ClientInterface);
 	if (on) {
@@ -1368,7 +1368,7 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 	if (params->Unknown_7FFD30("SET_LIGHT_AMBIENT_COLOR")) return(Set_Light_Ambient_Color(params));
 	if (params->Unknown_7FFD30("SET_LIGHT_SPECULAR_COLOR")) return(Set_Light_Specular_Color(params));
 	if (params->Unknown_7FFD30("SET_LIGHT_DIFFUSE_COLOR")) return(Set_Light_Diffuse_Color(params));
-	if (params->Unknown_7FFD30("SET_CAMERA_VIEW_PLANE")) return(Set_Camera_View_Plane(params));
+	if (params->Unknown_7FFD30("SET_CAMERA_VIEW_PLANE")) return(Set_Camera_Viewplane(params));
 	if (params->Unknown_7FFD30("SHAKE_CAMERA")) return(Shake_Camera(params));
 	if (params->Unknown_7FFD30("SET_SCREEN_FADE_COLOR")) return(Set_Screen_Fade_Color(params));
 	if (params->Unknown_7FFD30("SET_SCREEN_FADE_OPACITY")) return(Set_Screen_Fade_Opacity(params));
@@ -1499,7 +1499,7 @@ bool ScriptedMovieViewClass::Destroy_Object(ScriptedMovieLineClass *params)
 
 
 			G_ASSERT(mesh);
-			mesh->Unknown_5B92B0();
+			mesh->Remove();
 			delete mesh;
 			Objects.erase(itor);
 			return(true);
@@ -1904,7 +1904,7 @@ bool ScriptedMovieViewClass::Attach_To_Bone(ScriptedMovieLineClass *params)
 
 	G_ASSERT(child);
 	G_ASSERT(parent);
-	child->Unknown_5B92B0();
+	child->Remove();
 	param = params->Unknown_7FFDC0();
 
 
@@ -2312,7 +2312,7 @@ bool ScriptedMovieViewClass::End_Movie()
 
 
 // 0x806AF0
-bool ScriptedMovieViewClass::Set_Camera_View_Plane(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Camera_Viewplane(ScriptedMovieLineClass *params)  // NAME 5 thunk probable [params 2]
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Camera_View_Plane: Need x view plane value") {return(false);}

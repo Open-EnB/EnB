@@ -79,7 +79,7 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 
 // @0x5435D0
-UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, LayerClass &layer) :
+AnalyzeDismantleInterface::AnalyzeDismantleInterface(StarbaseViewClass *view, LayerClass &layer) :
 	MeshInterfaceClass(new UIMeshClass("TSM02A", true), (UIViewClass *)view, layer),
 	Unknown0AC(layer),
 	Unknown0D0(view),
@@ -111,7 +111,7 @@ UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, LayerClass &layer) :
 
 
 // @0x5437C0
-UIAnalyzeClass::~UIAnalyzeClass()
+AnalyzeDismantleInterface::~AnalyzeDismantleInterface()  // NAME 2 builder
 {
 	G_ASSERT(State == UI_CLOSED);
 	for (int i = 0; i < 3; i++) {
@@ -125,12 +125,12 @@ UIAnalyzeClass::~UIAnalyzeClass()
 
 // 0x5439F0: the 1-based button table 0xB79660 ([0] 'not used', matching client .data) gives Unknown_B79660[id] and the client's loop-init order
 // @0x5439F0
-void UIAnalyzeClass::One_Time()
+void AnalyzeDismantleInterface::One_Time()
 {
 	for (int id = 1; id < 7; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B79660[id]));
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Unknown0AC, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[id] = new UIMeshBttnClass(robj.Peek(), Unknown0AC, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id]);
 	}
@@ -138,13 +138,13 @@ void UIAnalyzeClass::One_Time()
 	GadgetClass::Set_Tooltip(Buttons[6], "UI_ANALYZE", "ICON_INV");
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0D4 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
+	Unknown0D4 = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
 	Unknown0D4->One_Time();
 	Unknown0D4->Change_View(View, 0);
-	ResultStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
+	ResultStrip = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
 	ResultStrip->One_Time();
 	ResultStrip->Change_View(View, 0);
-	OverStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
+	OverStrip = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
 	OverStrip->One_Time();
 	OverStrip->Change_View(View, 0);
 	char name[64];
@@ -163,7 +163,7 @@ void UIAnalyzeClass::One_Time()
 // (the player id through client.h's Get_Player_ID(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x544020
-void UIAnalyzeClass::Change_View(UIViewClass *view, bool arg)
+void AnalyzeDismantleInterface::Change_View(UIViewClass *view, bool arg)
 {
 	InterfaceMemberClass::Change_View(view, arg);
 	if (Unknown0D4) {
@@ -178,11 +178,11 @@ void UIAnalyzeClass::Change_View(UIViewClass *view, bool arg)
 }
 
 // @0x544090
-void UIAnalyzeClass::Activate()
+void AnalyzeDismantleInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 2));
+	Client->Send_Packet(&ManufactureSetModePacketClass(sclient->Get_Player_ID(), 2));
 	if (State == UI_CLOSED) {
 		State = UI_OPEN;
 		Unknown118 = sclient->PDAWindow->Open_Window(false);
@@ -206,14 +206,14 @@ void UIAnalyzeClass::Activate()
 }
 
 // @0x544270
-void UIAnalyzeClass::Deactivate()
+void AnalyzeDismantleInterface::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
 		Unknown_545D30();
 
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 0));
+		Client->Send_Packet(&ManufactureSetModePacketClass(sclient->Get_Player_ID(), 0));
 		Unknown0D0->Unknown_69DC60();
 		Unknown0D4->Deactivate();
 		ResultStrip->Deactivate();
@@ -313,7 +313,7 @@ void UIAnalyzeClass::Deactivate()
 
 // 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); the three set finds through auxdata.h's Find_Valid (the names temporaries, the Casts 0x5468D0 / 0x546920 out of line), the values through Get_Value() and the packet's player id through ClientClass::Get_Player_ID() (the client reads +0x1138 of Client itself, no As_Space_Client); the last find (Find and the open Is_Changed: the client inlines its Cast and calls the name's destructor, which the changed find inlines) in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
 // @0x5443F0
-void UIAnalyzeClass::Update_Render()
+void AnalyzeDismantleInterface::Update_Render()
 {
 	Update_Changed_Texts();
 	if (Unknown114 != 0.0f) {
@@ -401,7 +401,7 @@ void UIAnalyzeClass::Update_Render()
 }
 
 // @0x544BB0
-bool UIAnalyzeClass::Process_Input(int key)
+bool AnalyzeDismantleInterface::Process_Input(int key)
 {
 	if (!IsAnalyzing) {
 		switch (key) {
@@ -477,7 +477,7 @@ bool UIAnalyzeClass::Process_Input(int key)
 
 
 // @0x544C50
-void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
+void AnalyzeDismantleInterface::Unknown_544C50(int index, bool show, const char *text)  // NAME 1 neutral
 {
 	int i = index; const char *name = Unknown_B7967C[i]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// the index local (as ui_manu.cpp's 0x5B1AF0): the same code out of line, its inline copies in 0x5443F0 load the name first as the client's
 	FAIL_IF(!font) return;
@@ -487,7 +487,7 @@ void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 
 // 0x544D80: all three finds through auxdata.h's Find_Valid: NegotiatedCost / Critical out of line, the Success find inline with its Cast out of line, copies 1-2's FAIL_IF releases out of line, copy 3's inline. The cost and all three values through Get_Value() (as 0x545190's four): the success read's inline accessor spends the call the dead Peek_Mesh_Object() after the critical value stood for (DV1, run 2026-12-04; F4 e5 measured that accessor with the dead read still in place)
 // @0x544D80
-void UIAnalyzeClass::Unknown_544D80()
+void AnalyzeDismantleInterface::Unknown_544D80()  // NAME 1 neutral
 {
 	MoneyType cost;	// NAME 2 builder
 	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
@@ -514,7 +514,7 @@ void UIAnalyzeClass::Unknown_544D80()
 
 // 0x545190: the four finds through auxdata.h's Find_Changed, the values through Get_Value() (out of line as the client's); the cases in the client's body order (its jump table)
 // @0x545190
-void UIAnalyzeClass::Update_Changed_Texts()
+void AnalyzeDismantleInterface::Update_Changed_Texts()
 {
 	MoneyType cost;	// NAME 2 builder
 	const DeltaMoney *negotiated = Find_Changed<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
@@ -567,7 +567,7 @@ void UIAnalyzeClass::Update_Changed_Texts()
 
 // 0x545610: Find_Valid on both finds (the names temporaries), early !validity return, hoisted go = NULL, bool analyze = (mode && mode->Get_Value() == 2), the values through Get_Value(); the six hides are 0x546000 (inline here) and the early exit is the class's inline Disable_Go(): with them both Casts (0x5468D0 / 0x546920) go out of line as the client's, no dead read (F4 p7: the hides written out or the exit written out lose it)
 // @0x545610
-void UIAnalyzeClass::Unknown_545610()
+void AnalyzeDismantleInterface::Unknown_545610()  // NAME 1 neutral
 {
 	Buttons[6]->Enable(true);
 	Buttons[1]->Enable(true);
@@ -612,7 +612,7 @@ void UIAnalyzeClass::Unknown_545610()
 
 // 0x5458B0: the 'Mode' find through Find_Valid and Get_Value(): out of line (0x546630) as the client's
 // @0x5458B0
-void UIAnalyzeClass::Start_Analysis()
+void AnalyzeDismantleInterface::Start_Analysis()
 {
 	IsAnalyzing = true;
 	Unknown114 = Unknown_AEF0EC;
@@ -641,7 +641,7 @@ void UIAnalyzeClass::Start_Analysis()
 }
 
 // @0x545D30
-void UIAnalyzeClass::Unknown_545D30()
+void AnalyzeDismantleInterface::Unknown_545D30()
 {
 	int player = Client->As_Space_Client()->Get_Player_ID();	// NAME 2 builder: the player's id for the packet (through client.h's accessor, as the file's other packets; with the direct read Deactivate's inline copy of this function expands 0x546000 too, F4 p6)
 	Client->Send_Packet(&ManufactureActionPacketClass(player, 0));
@@ -655,7 +655,7 @@ void UIAnalyzeClass::Unknown_545D30()
 
 // 0x545E40: both finds through Find_Valid (out of line as the client's 0x546780 / 0x5467F0), the values through Get_Value(), the three icons through the class's inline Update_Category_Icons
 // @0x545E40
-void UIAnalyzeClass::Unknown_545E40()
+void AnalyzeDismantleInterface::Unknown_545E40()  // NAME 1 neutral
 {
 	const DeltaTemplate<UnknownB0122CEnum> *current = Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(TargetAuxData, "CurrentItemCategory");  // NAME 2 builder
 	if (current) {
@@ -681,7 +681,7 @@ void UIAnalyzeClass::Unknown_545E40()
 
 
 // @0x546000
-void UIAnalyzeClass::Hide_Categories()
+void AnalyzeDismantleInterface::Hide_Categories()
 {
 	Buttons[2]->Unknown_8C(true);
 	Buttons[3]->Unknown_8C(true);
@@ -694,7 +694,7 @@ void UIAnalyzeClass::Hide_Categories()
 
 // 0x546090: auxdata.h's Find_Valid (the name a temporary): the client's Cast out of line inside the inlined find
 // @0x546090
-void UIAnalyzeClass::Show_Failure_Message()
+void AnalyzeDismantleInterface::Show_Failure_Message()
 {
 	const DeltaString *failure = Find_Valid<DeltaString>(TargetAuxData, "FailureMessage");	// NAME 2 builder: the FailureMessage field
 	if (failure) {
@@ -712,7 +712,7 @@ void UIAnalyzeClass::Show_Failure_Message()
 }
 
 // @0x5461C0
-void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
+void AnalyzeDismantleInterface::Unknown_5461C0(int level, int a, int b, int c)  // NAME 1 neutral
 {
 	char name[64];
 	char file[64];
@@ -757,7 +757,7 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 // validity functions 0x544D80-0x5458B0 written (exact); the functions now in the client's order.
 // The 'Validity' / 'Mode' fields are ManufacturingLabAuxData's own types (aux_roots.h; per-class globals 0xC41640 /
 // 0xC41634, VM1: ui_manu.cpp shares the Cast 0x5468D0). 0x545D30 and 0x545610 call 0x546000 for the six hides (inline there, as the client's); slot +0x5C calls 0x545D30
-// (inline: its packet is the slot's first), whose 0x546000 stays out of line there as the client's: no pragma (F4 p7). UIAnalyzeClass is laid out from the constructor. The client calls the finds of
+// (inline: its packet is the slot's first), whose 0x546000 stays out of line there as the client's: no pragma (F4 p7). AnalyzeDismantleInterface is laid out from the constructor. The client calls the finds of
 // 'CurrentItemCategory' / 'PrimaryCategories' out of line (0x546780 / 0x5467F0, Find over aux_roots.h's
 // own types: ui_manu.cpp's 0x5B4680 calls the same copies, so it uses the same types) and inlines the 'FailureMessage'
 // find but not its Cast: the inline budget of the whole file, not reproduced with only these functions (auto_inline(off)

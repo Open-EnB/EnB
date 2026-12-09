@@ -131,11 +131,11 @@ bool TCPConnectionClass::Connect(bool wait)
 		Key_Exchange(wait, 0);
 		return(true);
 	}
-	return(Try_Connect());
+	return(Connect_Nonblocking());
 }
 
 // Each success returns from inside its own if-block (the client keeps the three `Handle = 0; return(true);` apart).
-bool TCPConnectionClass::Try_Connect()
+bool TCPConnectionClass::Connect_Nonblocking()
 {
 	if (Handle == 0) {
 		if (Con == 0) {
@@ -386,7 +386,7 @@ bool TCPConnectionClass::Close()
 	return(true);
 }
 
-unsigned int TCPConnectionClass::Get_Address()
+unsigned int TCPConnectionClass::Get_Remote_IP()  // NAME 2 builder
 {
 	if (Con == 0) {
 		return(0);
@@ -893,7 +893,7 @@ ConnectionClass *TCPListenerClass::Get_Completed_Connection()
 **	* The client's functions, in order: the static initialiser 0x828A10 (TCPManager, 0xBE9180) and
 **	  the set's destructor 0x828B10, Set_Blocking 0x828C40 (no caller), the constructor by host name 0x828C80 (assert line 74),
 **	  the scalar destructor 0x828DB0, the constructor by address 0x828DE0, the destructor
-**	  0x828EC0, Connect 0x828F90 (assert 'Con == 0', line 119), Try_Connect 0x8290A0, the RSA key
+**	  0x828EC0, Connect 0x828F90 (assert 'Con == 0', line 119), Connect_Nonblocking 0x8290A0, the RSA key
 **	  exchange 0x829180 (assert 'TCP', line 358; 'CONNECT RSA EXCH FAILED: %d : %d'),
 **	  Is_Connected 0x829930, Close 0x829960, Get_Address 0x8299D0, Close_Connection 0x829A10,
 **	  Transport_Write 0x829A30 (line 440), Transport_Read 0x829BC0 (line 518), the constructor over an

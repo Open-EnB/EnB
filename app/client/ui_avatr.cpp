@@ -19,7 +19,7 @@
 class SignalMap;
 class AABoxClass;
 // gadget.cpp's gadget, gd_robj.h's model gadget (slot +0x08's answer), the buttons (gd_uimesh.h's
-// ButtonGadgetClass) and the pulls' gadget (unknown_671300.h's Unknown_671300Class)
+// UIMeshBttnClass) and the pulls' gadget (unknown_671300.h's Unknown_671300Class)
 #include "gadget.h"
 #include "gd_robj.h"
 #include "gd_uimesh.h"
@@ -461,7 +461,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 
 
-// (the parts' buttons, 0x675240: gd_uimesh.h's ButtonGadgetClass)
+// (the parts' buttons, 0x675240: gd_uimesh.h's UIMeshBttnClass)
 
 
 
@@ -535,19 +535,19 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	for (i = 0; i < 16; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Buttons[i] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[i] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 19; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Buttons[i + 16] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[i + 16] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 16], i + 18, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Buttons[i + 35] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[i + 35] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 35], i + 38, View, 1, 0);
 	}
 	{

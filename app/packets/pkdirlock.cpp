@@ -3,14 +3,14 @@
 #include "..\..\wwlib\nstrdup.h"
 #include <stdio.h>
 #include "..\shared\auth_product.h"
-DirLockPacketClass::DirLockPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : Unknown0C(a), Unknown10(0), Unknown18(b), Unknown20(c), Unknown28(d)
+DirLockBasePacketClass::DirLockBasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : Unknown0C(a), Unknown10(0), Unknown18(b), Unknown20(c), Unknown28(d)  // NAME 2 builder [a 1, name 2, b 1, c 1, d 1]
 {
 	if (name != 0) {
 		Unknown10 = nstrdup(name);
 	}
 }
 
-DirLockPacketClass::DirLockPacketClass(PacketClass *raw)
+DirLockBasePacketClass::DirLockBasePacketClass(PacketClass *raw)  // NAME 2 builder [raw 1]
 {
 	raw->Get_Data(&Unknown0C);
 	Unknown10 = raw->Get_String();
@@ -19,13 +19,13 @@ DirLockPacketClass::DirLockPacketClass(PacketClass *raw)
 	raw->Get_Data(&Unknown28);
 }
 
-DirLockPacketClass::~DirLockPacketClass()
+DirLockBasePacketClass::~DirLockBasePacketClass()  // NAME 2 builder
 {
 	delete [] Unknown10;
 	Unknown10 = 0;
 }
 
-void DirLockPacketClass::Unknown_28(PacketClass *raw)
+void DirLockBasePacketClass::Unknown_28(PacketClass *raw)  // NAME 1 neutral [raw 1]
 {
 	raw->Add_Data(Unknown0C);
 	raw->Add_String(Unknown10);
@@ -34,16 +34,16 @@ void DirLockPacketClass::Unknown_28(PacketClass *raw)
 	raw->Add_Data(Unknown28);
 }
 
-int DirLockPacketClass::Get_Data_Size()
+int DirLockBasePacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(PacketClass::Get_Size(Unknown10) + sizeof(Unknown0C) + sizeof(Unknown18) + sizeof(Unknown20) + sizeof(Unknown28));
 }
 
-DirLockRequestPacketClass::DirLockRequestPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockPacketClass(a, name, b, c, d)
+DirLockRequestPacketClass::DirLockRequestPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockBasePacketClass(a, name, b, c, d)  // NAME 3 agree qwen+sonnet [a 1, name 2, b 1, c 1, d 1]
 {
 }
 
-DirLockRequestPacketClass::DirLockRequestPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
+DirLockRequestPacketClass::DirLockRequestPacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
 {
 }
 
@@ -54,13 +54,13 @@ DirLockRequestPacketClass::~DirLockRequestPacketClass()
 PacketClass *DirLockRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(223, Get_Data_Size());
-	DirLockPacketClass::Unknown_28(raw);
+	DirLockBasePacketClass::Unknown_28(raw);
 	return(raw);
 }
 
 int DirLockRequestPacketClass::Get_Data_Size()
 {
-	return(DirLockPacketClass::Get_Data_Size());
+	return(DirLockBasePacketClass::Get_Data_Size());
 }
 
 int DirLockRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
@@ -68,12 +68,12 @@ int DirLockRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 th
 	return(sprintf(buffer, "%s", "DirLockRequest"));
 }
 
-DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockPacketClass(a, name, b, c, d)
+DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockBasePacketClass(a, name, b, c, d)  // NAME 3 agree qwen+sonnet [x 1, a 1, name 2, b 1, c 1, d 1]
 {
 	Unknown30 = x;
 }
 
-DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
+DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
 {
 	raw->Get_Data(&Unknown30);
 }
@@ -85,14 +85,14 @@ DirLockResponseSectorPacketClass::~DirLockResponseSectorPacketClass()
 PacketClass *DirLockResponseSectorPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(225, Get_Data_Size());
-	DirLockPacketClass::Unknown_28(raw);
+	DirLockBasePacketClass::Unknown_28(raw);
 	raw->Add_Data(Unknown30);
 	return(raw);
 }
 
 int DirLockResponseSectorPacketClass::Get_Data_Size()
 {
-	return(DirLockPacketClass::Get_Data_Size() + sizeof(Unknown30));
+	return(DirLockBasePacketClass::Get_Data_Size() + sizeof(Unknown30));
 }
 
 int DirLockResponseSectorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
@@ -100,11 +100,11 @@ int DirLockResponseSectorPacketClass::Get_Debug_String(char *buffer, int)  // NA
 	return(sprintf(buffer, "%s", "DirLockResponseSector"));
 }
 
-DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int y, int d) : DirLockPacketClass(a, name, b, c, d), Unknown30(x), Unknown34(y)
+DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int y, int d) : DirLockBasePacketClass(a, name, b, c, d), Unknown30(x), Unknown34(y)  // NAME 3 agree qwen+sonnet [x 1, a 1, name 2, b 1, c 1, y 1, d 1]
 {
 }
 
-DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
+DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
 {
 	raw->Get_Data(&Unknown30);
 	raw->Get_Data(&Unknown34);
@@ -117,7 +117,7 @@ DirLockResponseGlobalPacketClass::~DirLockResponseGlobalPacketClass()
 PacketClass *DirLockResponseGlobalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(224, Get_Data_Size());
-	DirLockPacketClass::Unknown_28(raw);
+	DirLockBasePacketClass::Unknown_28(raw);
 	raw->Add_Data(Unknown30);
 	raw->Add_Data(Unknown34);
 	return(raw);
@@ -125,7 +125,7 @@ PacketClass *DirLockResponseGlobalPacketClass::Encode()
 
 int DirLockResponseGlobalPacketClass::Get_Data_Size()
 {
-	return(DirLockPacketClass::Get_Data_Size() + sizeof(Unknown30) + sizeof(Unknown34));
+	return(DirLockBasePacketClass::Get_Data_Size() + sizeof(Unknown30) + sizeof(Unknown34));
 }
 
 int DirLockResponseGlobalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
@@ -133,11 +133,11 @@ int DirLockResponseGlobalPacketClass::Get_Debug_String(char *buffer, int)  // NA
 	return(sprintf(buffer, "%s", "DirLockResponseGlobal"));
 }
 
-DirLockReleasePacketClass::DirLockReleasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockPacketClass(a, name, b, c, d)
+DirLockReleasePacketClass::DirLockReleasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockBasePacketClass(a, name, b, c, d)  // NAME 3 agree qwen+sonnet [a 1, name 2, b 1, c 1, d 1]
 {
 }
 
-DirLockReleasePacketClass::DirLockReleasePacketClass(PacketClass *raw) : DirLockPacketClass(raw)
+DirLockReleasePacketClass::DirLockReleasePacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
 {
 }
 
@@ -148,13 +148,13 @@ DirLockReleasePacketClass::~DirLockReleasePacketClass()
 PacketClass *DirLockReleasePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(226, Get_Data_Size());
-	DirLockPacketClass::Unknown_28(raw);
+	DirLockBasePacketClass::Unknown_28(raw);
 	return(raw);
 }
 
 int DirLockReleasePacketClass::Get_Data_Size()
 {
-	return(DirLockPacketClass::Get_Data_Size());
+	return(DirLockBasePacketClass::Get_Data_Size());
 }
 
 int DirLockReleasePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print

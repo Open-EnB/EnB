@@ -52,7 +52,7 @@ class UIBackGadget : public UIMeshGadgetClass	// NAME 2 builder: MovableUIBackGa
 public:
 	UIBackGadget(UIMeshClass *mesh, const char *name);	// 0x6741A0 (nothing calls it)  // NAME 1 [mesh, name]: the base's
 	UIBackGadget(const RefCountPtr<RenderObjClass> &model);	// 0x674260 (0x60 bytes)  // NAME 1 [model]: what the windows pass
-	protected: virtual ~UIBackGadget(); public:										// 0x6742F0 (deleting 0x674230; out of line next to the constructor: ui_ptrade.cpp's credits button 0x5E4040 calls it)  // NAME 5: thunk order probable, binary.md 5.11
+	virtual ~UIBackGadget();										// 0x6742F0 (deleting 0x674230; out of line next to the constructor: ui_ptrade.cpp's credits button 0x5E4040 calls it)  // NAME 5 thunk confirmed: public virtual destructor (??1UIBackGadget@@UAE)
 };
 
 // The gadget that drags its target with the pointer (RTTI 'MovableUIBackGadget'; 0xA4 bytes, table 0xAFB6B8)
@@ -61,7 +61,7 @@ class MovableUIBackGadget : public UIBackGadget	// NAME 5: the client's RTTI .?A
 public:
 	MovableUIBackGadget(const RefCountPtr<RenderObjClass> &model, const Vector3 &offset);	// 0x674310 (the target: the model itself)  // NAME 1 [model, offset]: what it does with them
 	MovableUIBackGadget(const RefCountPtr<RenderObjClass> &model, const RefCountPtr<Unknown_AFB794Class> &target);	// 0x674740  // NAME 1 [model, target]: what it does with them
-	protected: virtual ~MovableUIBackGadget();						// +0x00 0x674860 (deleting 0x674710)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual ~MovableUIBackGadget();						// +0x00 0x674860 (deleting 0x674710)  // NAME 5 thunk confirmed
 	public: virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6748F0	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 
 	RefCountPtr<Unknown_AFB794Class> Unknown60;			// +0x60 (the target)

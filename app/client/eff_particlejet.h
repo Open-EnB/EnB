@@ -31,10 +31,10 @@ public:
 	virtual void Unknown_1C();							// +0x1C 0x6ED4F0 (the emitter aimed, its speed from the distance; FAIL_IF l.140)
 	virtual void Unknown_20();							// +0x20 0x6ED650 (the emitter out of the scene; FAIL_IF l.161)
 
-	ParticleEmitterClass *Emitter;						// +0xE0  // NAME 3 agree qwen+sonnet: the client's FAIL_IF '!Emitter'
+	ParticleEmitterClass *Emitter;						// +0xE0  // NAME 5 assert: eff_particlejet.cpp l.18
 	float MaxLifetime;										// +0xE4 (the emitter's at the start, seconds)  // NAME 3 agree qwen+sonnet; was Lifetime: ParticleEmitterClass::Get_Lifetime's
 	float MinLifetime;									// +0xE8 (-1: a third of Lifetime)  // NAME 3 agree qwen+sonnet: effect.ini's 'MinLifetime'
-	float ForwardVelocity;								// +0xEC (the emitter's start velocity's X)  // NAME 2 builder: the client's FAIL_IF 'ForwardVelocity < 0.01f'
+	float ForwardVelocity;								// +0xEC (the emitter's start velocity's X)  // NAME 5 assert: eff_particlejet.cpp l.37
 };
 
 #endif // EFF_PARTICLEJET_H

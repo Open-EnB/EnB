@@ -37,13 +37,13 @@ class DynamicWindowElement;
 class DynamicWindowContainerClass  // NAME 1: from the asserts' 'child' / 'parent' (0x516CA0, 0x51CD50)
 {
 public:
-	virtual void Child_Changed(DynamicWindowElement &child) = 0;							// +0x00 (0x516CA0: 'Contents.Peek() == &child')  // NAME 1 [Child_Changed, child]: the assert's 'child'
-	virtual void Remove_All_Children(bool recursive) = 0;										// +0x04 (0x516CF0)  // NAME 1 [Remove_All_Children, recursive]: what 0x516CF0 does
-	virtual bool Remove_Child(const RefCountPtr<DynamicWindowElement> &child) = 0;		// +0x08 (0x516D70: FAIL_IF '!child')  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'child'
+	virtual void On_Child_Modified(DynamicWindowElement &child) = 0;							// +0x00 (0x516CA0: 'Contents.Peek() == &child')  // NAME 5 thunk probable [child 1]; was Child_Changed
+	virtual void Remove_All(bool recursive) = 0;										// +0x04 (0x516CF0)  // NAME 5 thunk probable [recursive 1]; was Remove_All_Children
+	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child) = 0;		// +0x08 (0x516D70: FAIL_IF '!child')  // NAME 5 thunk probable [child 2] ; was Remove_Child
 };
 
 // A piece of a window (abstract: 22 slots; the render-object elements add +0x58 / +0x5C)
-class DynamicWindowElement : public RefCountClass  // NAME 5: thunk order A, binary.md 5.11
+class DynamicWindowElement : public RefCountClass  // NAME 5 thunk confirmed
 {
 public:
 	virtual ~DynamicWindowElement() {}														// +0x04
@@ -52,20 +52,20 @@ public:
 	virtual void Clear_Flags(unsigned int flags) = 0;											// +0x10  // NAME 1 [Clear_Flags, flags]: clears bits of +0x3C
 	virtual void Set_Alignment(unsigned int flags) = 0;											// +0x14  // NAME 1 [Set_Alignment, flags]: replaces bits 0xF0 of +0x3C (0x516E00 reads 0x10-0x80 as alignment)
 	virtual void Invalidate() = 0;																// +0x18  // NAME 1 [Invalidate]: sets the dirty flag and tells the parent
-	virtual bool Is_Dirty() = 0;																// +0x1C  // NAME 1 [Is_Dirty]
+	virtual bool Is_Modified() = 0;																// +0x1C  // NAME 5 thunk probable; was Is_Dirty
 	virtual Vector2 Get_Min_Size() const = 0;															// +0x20  // NAME 1 [Get_Min_Size]: what 0x517C50 lays out with
 	virtual bool Has_Flags(unsigned int flags) = 0;												// +0x24  // NAME 1 [Has_Flags, flags]
 	virtual void Layout(const Vector2 &position, const Vector2 &size) = 0;						// +0x28  // NAME 1 [Layout, position, size]
-	virtual Vector2 Get_Size() = 0;																// +0x2C  // NAME 1 [Get_Size]
-	virtual void Get_Bounds(AABoxClass &box) = 0;												// +0x30 (0x51CCB0)  // NAME 1 [Get_Bounds, box]: the render object's position less the offsets, half the size as the extent
+	virtual Vector2 Get_Current_Size() = 0;																// +0x2C  // NAME 5 thunk probable; was Get_Size
+	virtual void Get_Bounding_Box(AABoxClass &box) = 0;												// +0x30 (0x51CCB0)  // NAME 5 thunk probable [box 2] ; was Get_Bounds
 	virtual void Set_Parent(DynamicWindowContainerClass *parent) = 0;							// +0x34 (0x51CD50: G_ASSERT '!Parent', FAIL_IF '!parent')  // NAME 1 [Set_Parent, parent]: the asserts'
 	virtual void Clear_Parent() = 0;															// +0x38 (0x51CDD0)  // NAME 1 [Clear_Parent]
 	virtual DynamicWindowContainerClass *Get_Container() = 0;									// +0x3C  // NAME 1 [Get_Container]
-	virtual void Add_To_Scene(SceneClass *scene) = 0;											// +0x40  // NAME 1 [Add_To_Scene, scene]: compares with the render object's Peek_Scene
-	virtual void Remove_From_Scene() = 0;														// +0x44  // NAME 1 [Remove_From_Scene]
+	virtual void Add_Scene(SceneClass *scene) = 0;											// +0x40  // NAME 5 thunk probable [scene 2] ; was Add_To_Scene
+	virtual void Remove_Scene() = 0;														// +0x44  // NAME 5 thunk probable; was Remove_From_Scene
 	virtual SceneClass *Peek_Scene() const = 0;														// +0x48 (0x51CEC0: the render object's)  // NAME 1 [Peek_Scene]: RenderObjClass's
-	virtual void Set_Level(int level) = 0;														// +0x4C  // NAME 1 [Set_Level, level]: the background passes one less to its contents
-	virtual int Get_Level() = 0;																// +0x50  // NAME 1 [Get_Level]
+	virtual void Set_Sort_Level(int level) = 0;														// +0x4C  // NAME 5 thunk probable [level 2] ; was Set_Level
+	virtual int Get_Sort_Level() = 0;																// +0x50  // NAME 5 thunk probable; was Get_Level
 	virtual void Set_Position(const Vector2 &position) = 0;										// +0x54  // NAME 1 [Set_Position, position]
 };
 
@@ -81,20 +81,20 @@ public:
 	virtual void Clear_Flags(unsigned int flags);												// +0x10 0x51CAB0
 	virtual void Set_Alignment(unsigned int flags);												// +0x14 0x51CAE0
 	virtual void Invalidate();																	// +0x18 0x51CB20
-	virtual bool Is_Dirty();																	// +0x1C 0x51CB50
+	virtual bool Is_Modified();																	// +0x1C 0x51CB50  // NAME 5 thunk probable; was Is_Dirty
 	virtual Vector2 Get_Min_Size() const;																// +0x20 0x51CB70
 	virtual bool Has_Flags(unsigned int flags);													// +0x24 0x51CBE0
 	virtual void Layout(const Vector2 &position, const Vector2 &size);							// +0x28 0x51CC10
-	virtual Vector2 Get_Size();																	// +0x2C 0x51CC80
-	virtual void Get_Bounds(AABoxClass &box);													// +0x30 0x51CCB0 (FAIL_IF '!RenderObject')
+	virtual Vector2 Get_Current_Size();																	// +0x2C 0x51CC80  // NAME 5 thunk probable; was Get_Size
+	virtual void Get_Bounding_Box(AABoxClass &box);													// +0x30 0x51CCB0 (FAIL_IF '!RenderObject')  // NAME 5 thunk probable [box 2] ; was Get_Bounds
 	virtual void Set_Parent(DynamicWindowContainerClass *parent);								// +0x34 0x51CD50
 	virtual void Clear_Parent();																// +0x38 0x51CDD0
 	virtual DynamicWindowContainerClass *Get_Container();										// +0x3C 0x51CE20
-	virtual void Add_To_Scene(SceneClass *scene);												// +0x40 0x51CE40
-	virtual void Remove_From_Scene();															// +0x44 0x51CE90
+	virtual void Add_Scene(SceneClass *scene);												// +0x40 0x51CE40  // NAME 5 thunk probable [scene 2] ; was Add_To_Scene
+	virtual void Remove_Scene();															// +0x44 0x51CE90  // NAME 5 thunk probable; was Remove_From_Scene
 	virtual SceneClass *Peek_Scene() const;															// +0x48 0x51CEC0
-	virtual void Set_Level(int level);															// +0x4C 0x51CEE0
-	virtual int Get_Level();																	// +0x50 0x51CF10
+	virtual void Set_Sort_Level(int level);															// +0x4C 0x51CEE0  // NAME 5 thunk probable [level 2] ; was Set_Level
+	virtual int Get_Sort_Level();																	// +0x50 0x51CF10  // NAME 5 thunk probable; was Get_Level
 	virtual void Set_Position(const Vector2 &position);											// +0x54 0x51CF30
 	virtual void Set_Render_Object(const RefCountPtr<RenderObjClass> &robj);					// +0x58 0x51CFD0  // NAME 1 [Set_Render_Object, robj]
 	virtual Vector2 Fit_Size(const Vector2 &position, const Vector2 &size);						// +0x5C 0x51D160  // NAME 1 [Fit_Size, position, size]: Layout asks it where the content goes

@@ -150,7 +150,7 @@ void NavListLineDrawClass::Update(int index)
 		Clear();
 		return;
 	}
-	Vector3 start = sdata->Get_Position();
+	Vector3 start = sdata->Get_Icon_Position();  // NAME 2 builder
 	std::vector<RefCountPtr<Unknown_466920Class> >::iterator line = Lines.begin();
 	int lines_drawn = 0;
 	for (std::vector<unsigned long>::iterator id = object_list.begin(); id != object_list.end(); id++, line++) {
@@ -188,7 +188,7 @@ void NavListLineDrawClass::Update(int index)
 			Clear();
 			return;
 		}
-		Vector3 end = data->Get_Position();
+		Vector3 end = data->Get_Icon_Position();  // NAME 2 builder
 		if (draw) {
 			if (lines_drawn == CurLine) {
 				Unknown20 += WW3D::Get_Frame_Time() * 0.002f;

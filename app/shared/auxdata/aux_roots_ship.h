@@ -43,7 +43,7 @@
 #include "aux_roots_lego.h"	// Attachment's constructor (T<int> members) before Stats's
 
 // vtable 0xB00AB0 (e.g. Ship.BaseStats)
-// NAME 5: thunk order A, binary.md 5.11; before the rename NAME 4: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
+  // NAME 5 thunk confirmed: before the rename NAME 4: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
 class DeltaStatsContainer : public DeltaContainer
 {
 public:
@@ -84,21 +84,21 @@ inline DeltaStatsContainer::DeltaStatsContainer(const char *name) :
 	ResistChemical("ResistChemical"),
 	ResistPsionic("ResistPsionic")
 {
-	Add(&Defense);
-	Add(&MissileDefense);
-	Add(&Speed);
-	Add(&WarpSpeed);
-	Add(&WarpPowerLevel);
-	Add(&TurnRate);
-	Add(&ScanRange);
-	Add(&Visibility);
-	Add(&ResistImpact);
-	Add(&ResistExplosive);
-	Add(&ResistPlasma);
-	Add(&ResistEnergy);
-	Add(&ResistEMP);
-	Add(&ResistChemical);
-	Add(&ResistPsionic);
+	Add_Child(&Defense);
+	Add_Child(&MissileDefense);
+	Add_Child(&Speed);
+	Add_Child(&WarpSpeed);
+	Add_Child(&WarpPowerLevel);
+	Add_Child(&TurnRate);
+	Add_Child(&ScanRange);
+	Add_Child(&Visibility);
+	Add_Child(&ResistImpact);
+	Add_Child(&ResistExplosive);
+	Add_Child(&ResistPlasma);
+	Add_Child(&ResistEnergy);
+	Add_Child(&ResistEMP);
+	Add_Child(&ResistChemical);
+	Add_Child(&ResistPsionic);
 }
 
 #include "aux_lego.h"
@@ -112,10 +112,10 @@ class ShipAuxDataClass : public AuxDataClass
 {
 public:
 	ShipAuxDataClass(int unknown);  // NAME 5 thunk A [unknown 2]
-	void Add(DeltaItem *child) { DeltaContainer::Add(child); }  // NAME 2 builder [child 2]
-	void Add(int narrow, DeltaItem *child)	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
+	void Add_Child(DeltaItem *child) { DeltaContainer::Add_Child(child); }  // NAME 2 builder [child 2]
+	void Add_Child(int narrow, DeltaItem *child)	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
 	{
-		DeltaContainer::Add(child); child->DeltaItem::As_Delta();	// device (D302): dead-read x1, holds 0x6F66E0 (Ship inlines four narrow Adds, Name-Rank, and calls the rest, D272)
+		DeltaContainer::Add_Child(child); child->DeltaItem::As_Item();	// device (D302): dead-read x1, holds 0x6F66E0 (Ship inlines four narrow Adds, Name-Rank, and calls the rest, D272)
 		if (narrow == 1) {
 			child->EncoderMask = 0xCF;
 		}
@@ -249,64 +249,64 @@ inline ShipAuxDataClass::ShipAuxDataClass(int unknown) :  // NAME 5 thunk A [unk
 	InterruptProgress("InterruptProgress"),
 	FactionIdentifier("FactionIdentifier", "")
 {
-	Add(0, &Name);
-	Add(1, &Owner);
-	Add(1, &Title);
-	Add(1, &Rank);
-	Add(1, &EnergyPercent);
-	Add(1, &MaxEnergyPower);
-	Add(1, &ShieldPercent);
-	Add(1, &MaxShieldPower);
-	Add(1, &HullPoints);
-	Add(1, &MaxHullPoints);
-	Add(1, &MaxTiltRate);
-	Add(1, &MaxTurnRate);
-	Add(1, &MaxTiltAngle);
-	Add(1, &MaxSpeed);
-	Add(1, &MinSpeed);
-	Add(1, &Acceleration);
-	Add(1, &LockSpeed);
-	Add(1, &LockOrient);
-	Add(0, &AutoLevel);
-	Add(1, &IsCloaked);
-	Add(1, &IsCountermeasureActive);
-	Add(1, &IsIncapacitated);
-	Add(1, &IsOrganic);
-	Add(1, &IsInPVP);
-	Add(1, &IsAutoFollowing);
-	Add(1, &IsRescueBeaconActive);
-	Add(1, &CombatLevel);
-	Add(1, &TargetGameID);
-	Add(1, &TargetThreat);
-	Add(1, &TargetThreatSound);
-	Add(1, &TargetThreatLevel);
-	Add(1, &PrivateWarpState);
-	Add(1, &GlobalWarpState);
-	Add(1, &WarpAvailable);
-	Add(1, &WarpTriggerTime);
-	Add(1, &Shake);
-	Add(1, &Inventory);
-	Add(0, &VisibleQuadrantDamagePercent);
-	Add(0, &DamageSpot);
-	Add(0, &DamageLine);
-	Add(0, &DamageBlotch);
-	Add(1, &Legos);
-	Add(1, &BuffArray);
-	Add(1, &TradeMoney);
-	Add(1, &BaseStats);
-	Add(1, &CurrentStats);
-	Add(1, &EngineThrustState);
-	Add(1, &EngineTrailType);
-	Add(1, &GuildName);
-	Add(1, &GuildRank);
-	Add(1, &GuildRankName);
-	Add(1, &SameGuildTagColor);
-	Add(1, &OtherGuildTagColor);
-	Add(1, &InterruptibleAbilityName);
-	Add(1, &InterruptState);
-	Add(1, &InterruptibleActivationTime);
-	Add(1, &InterruptProgress);
-	Add(1, &FactionIdentifier);
+	Add_Child(0, &Name);
+	Add_Child(1, &Owner);
+	Add_Child(1, &Title);
+	Add_Child(1, &Rank);
+	Add_Child(1, &EnergyPercent);
+	Add_Child(1, &MaxEnergyPower);
+	Add_Child(1, &ShieldPercent);
+	Add_Child(1, &MaxShieldPower);
+	Add_Child(1, &HullPoints);
+	Add_Child(1, &MaxHullPoints);
+	Add_Child(1, &MaxTiltRate);
+	Add_Child(1, &MaxTurnRate);
+	Add_Child(1, &MaxTiltAngle);
+	Add_Child(1, &MaxSpeed);
+	Add_Child(1, &MinSpeed);
+	Add_Child(1, &Acceleration);
+	Add_Child(1, &LockSpeed);
+	Add_Child(1, &LockOrient);
+	Add_Child(0, &AutoLevel);
+	Add_Child(1, &IsCloaked);
+	Add_Child(1, &IsCountermeasureActive);
+	Add_Child(1, &IsIncapacitated);
+	Add_Child(1, &IsOrganic);
+	Add_Child(1, &IsInPVP);
+	Add_Child(1, &IsAutoFollowing);
+	Add_Child(1, &IsRescueBeaconActive);
+	Add_Child(1, &CombatLevel);
+	Add_Child(1, &TargetGameID);
+	Add_Child(1, &TargetThreat);
+	Add_Child(1, &TargetThreatSound);
+	Add_Child(1, &TargetThreatLevel);
+	Add_Child(1, &PrivateWarpState);
+	Add_Child(1, &GlobalWarpState);
+	Add_Child(1, &WarpAvailable);
+	Add_Child(1, &WarpTriggerTime);
+	Add_Child(1, &Shake);
+	Add_Child(1, &Inventory);
+	Add_Child(0, &VisibleQuadrantDamagePercent);
+	Add_Child(0, &DamageSpot);
+	Add_Child(0, &DamageLine);
+	Add_Child(0, &DamageBlotch);
+	Add_Child(1, &Legos);
+	Add_Child(1, &BuffArray);
+	Add_Child(1, &TradeMoney);
+	Add_Child(1, &BaseStats);
+	Add_Child(1, &CurrentStats);
+	Add_Child(1, &EngineThrustState);
+	Add_Child(1, &EngineTrailType);
+	Add_Child(1, &GuildName);
+	Add_Child(1, &GuildRank);
+	Add_Child(1, &GuildRankName);
+	Add_Child(1, &SameGuildTagColor);
+	Add_Child(1, &OtherGuildTagColor);
+	Add_Child(1, &InterruptibleAbilityName);
+	Add_Child(1, &InterruptState);
+	Add_Child(1, &InterruptibleActivationTime);
+	Add_Child(1, &InterruptProgress);
+	Add_Child(1, &FactionIdentifier);
 	DeltaContainer::Initialize();
 }
 

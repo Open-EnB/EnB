@@ -24,7 +24,7 @@ GalaxyMapClient::GalaxyMapClient() :
 // 0x7A49A0
 GalaxyMapClient::~GalaxyMapClient()
 {
-	BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Galaxymap_Show_All");
+	OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Galaxymap_Show_All");  // NAME 2 builder
 	if (option) option->Set_Value(ShowAll);
 }
 // 0x7A4B10
@@ -80,9 +80,9 @@ void GalaxyMapClient::Load_Ini()
 
 
 // 0x7A4C50
-void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer)
+void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *client, LinearBuffer &buffer)  // NAME 1 neutral
 {
-	FAIL_IF(!sclient) return;
+	FAIL_IF(!client) return;
 
 	int channel = 0;
 	buffer.Read(&channel, 4);
@@ -95,7 +95,7 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &bu
 	string = buffer.Read_String();
 	StarbaseName = string;
 	delete string;
-	Read(&buffer);
+	Read_Data(&buffer);
 
 	int count = MaxDataObjects;
 	BitSet bits(count);
@@ -109,7 +109,7 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &bu
 	int size = bits.NumBytes;
 	request.Write(&size, 4);
 	request.Write(bits.Buffer, size);
-	sclient->Send_Packet(&GalaxyMapRequestPacketClass(GALAXY_MAP_REQUEST_DATA, request, channel, ShowAll));
+	client->Send_Packet(&GalaxyMapInitPacketClass(GALAXY_MAP_REQUEST_DATA, request, channel, ShowAll));
 	Version = 1;
 	RequestCount++;
 }
@@ -182,7 +182,7 @@ void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 		ExploredBits = NULL;
 	}
 	ExploredBits = new BitSet(data = buffer.Get_Buffer(), buffer.Get_Size());
-	buffer.Skip(buffer.Get_Size());
+	buffer.Advance(buffer.Get_Size());
 
 
 
@@ -225,7 +225,7 @@ bool GalaxyMapClient::Toggle_Show_All(SpaceClientClass *client)
 	ShowAll = !ShowAll;
 	LinearBuffer request(0x400, 0x400);
 	int channel = client->Get_Player_ID();	// NAME 1: neutral (D10)
-	client->Send_Packet(&GalaxyMapRequestPacketClass(GALAXY_MAP_REQUEST_SHOW_ALL, request, channel, ShowAll));
+	client->Send_Packet(&GalaxyMapInitPacketClass(GALAXY_MAP_REQUEST_SHOW_ALL, request, channel, ShowAll));
 	return(ShowAll);
 }
 
@@ -236,7 +236,7 @@ bool GalaxyMapClient::Toggle_Show_All(SpaceClientClass *client)
 **	0x7A4970, the destructor, Load_Ini, the packet handlers cpacket.cpp's GalaxyMapPacketClass::
 **	Process_Packet 0x73AC60 calls (types 2-9, 11), the explored-sector test 0x7A5400, the two
 **	position scalers and the PIP's Show All toggle 0x7A5540. The object also holds
-**	GalaxyMapRequestPacketClass's implicit destructor 0x7A4FA0 (a jmp to the base's 0x871180) and
+**	GalaxyMapInitPacketClass's implicit destructor 0x7A4FA0 (a jmp to the base's 0x871180) and
 **	RefCountPtr<System / Sector / Gate>'s destructors 0x7A5670 / 0x7A56A0 / 0x7A56D0 (the unwind
 **	funclets' and galaxy_map.cpp's callers). The asserts sit on the client's lines 85-224.
 **	GalaxyShift is a Vector2: with two floats the constructor's stores come out of order. The

@@ -101,12 +101,12 @@ void OptionControlKeysInterface::One_Time()
 			sprintf(bttn_name, "Prime_Key%02d", lp);
 			sprintf(name, "PRIME_KEY%02d_tsi31a", lp);
 			Primary[lp] = Add_Button(lp + 15, bttn_name, name);
-			((Unknown_66B770Class *)Primary[lp])->Unknown60 |= 5;
+			((RenderObjButtonClass *)Primary[lp])->Unknown60 |= 5;
 			HardCodedKey[lp] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh.Peek()));
 			sprintf(bttn_name, "Alt_Key%02d", lp);
 			sprintf(name, "ALT_KEY%02d_tsi31a", lp);
 			Secondary[lp] = Add_Button(lp + 26, bttn_name, name);
-			((Unknown_66B770Class *)Secondary[lp])->Unknown60 |= 5;
+			((RenderObjButtonClass *)Secondary[lp])->Unknown60 |= 5;
 		}
 		Slider = Add_Slider(13, false);
 		Slider->Attach(InterfaceMesh, false, 0);
@@ -215,12 +215,12 @@ bool OptionControlKeysInterface::Process_Input(int key)
 	}
 	switch (key) {
 		case 1:
-			key_manager->Restore_Keys();
+			key_manager->Restore_User_Keys();
 			Close();
 
 			return(true);
 		case 2:
-			key_manager->Restore_Keys();
+			key_manager->Restore_User_Keys();
 			Close();
 
 			if (!Mode) {
@@ -228,7 +228,7 @@ bool OptionControlKeysInterface::Process_Input(int key)
 			}
 			return(true);
 		case 3:
-			key_manager->Save();
+			key_manager->Save_User_Keys();
 			Close();
 
 			if (!Mode) {

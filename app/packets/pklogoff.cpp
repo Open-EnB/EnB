@@ -92,33 +92,33 @@ int LogoffConfirmationPacketClass::Get_Debug_String(char *buffer, int len)  // N
 
 
 /*
-** Packet_00BBClass (opcode 187)
+** LogoffEndConnectionPacketClass (opcode 187)
 */
-Packet_00BBClass::Packet_00BBClass()
+LogoffEndConnectionPacketClass::LogoffEndConnectionPacketClass()  // NAME 2 builder
 {
 }
 
-Packet_00BBClass::Packet_00BBClass(PacketClass *)
+LogoffEndConnectionPacketClass::LogoffEndConnectionPacketClass(PacketClass *)  // NAME 2 builder
 {
 }
 
-PacketClass *Packet_00BBClass::Encode()
+PacketClass *LogoffEndConnectionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(187, Get_Data_Size());
 	return(raw);
 }
 
-int Packet_00BBClass::Get_Data_Size()
+int LogoffEndConnectionPacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(0);
 }
 
-int Packet_00BBClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
+int LogoffEndConnectionPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Logoff Confirmation"));
 }
 
-bool Packet_00BBClass::Is_Final()
+bool LogoffEndConnectionPacketClass::Is_Final()
 {
 	return(true);
 }

@@ -26,10 +26,10 @@ public:
 		Assets("Assets"),
 		Data("Data", "")
 	{
-		Add(&BoneName);
-		Add(&Type);
-		Add(&Assets);
-		Add(&Data);
+		Add_Child(&BoneName);
+		Add_Child(&Type);
+		Add_Child(&Assets);
+		Add_Child(&Data);
 	}
 
 	DeltaString BoneName;	// +0x9C  // NAME 5 string: the aux tree's field name

@@ -8,8 +8,8 @@
 #include "..\..\wwlib\ref_ptr.h"
 
 class RenderObjClass;
-class AvatarPipClass;		// avatar_pip.h's (+0xA8)
-class ExperienceBarsClass;	// ui_experience.h's experience bars (+0x8C)
+class AvatarPIPClass;		// avatar_pip.h's (+0xA8)
+class ExperienceDisplayClass;	// ui_experience.h's experience bars (+0x8C)
 class FontSys;
 template<class T> class DeltaTemplate; class DeltaContainer; class MoneyType;
 
@@ -36,19 +36,19 @@ public:
 	void Update_XP_Debt(bool all);						// 0x547FD0 ('XP Debt: %d')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547FD0: neutral
 	RefCountPtr<RenderObjClass> TabMesh;				// +0x84 (the tab's mesh: the constructor's)	// NAME 3 agree qwen+sonnet; was Unknown84
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x88 ('TSI12A')  // NAME 3 agree qwen+sonnet: as pdaint.h's
-	ExperienceBarsClass *Experience;						// +0x8C (0x58C450, 0x28 bytes)  // NAME 3 agree qwen+sonnet: as pdaint.h's
+	ExperienceDisplayClass *Experience;						// +0x8C (0x58C450, 0x28 bytes)  // NAME 3 agree qwen+sonnet: as pdaint.h's
 	RefCountPtr<FontSys> Unknown90;						// +0x90 'CHARACTER_NAME_ATT'
 	RefCountPtr<FontSys> LevelFont;						// +0x94 'CHARACTER_LEVEL_ATT'	// NAME 3 agree qwen+sonnet; was Unknown94
 	RefCountPtr<FontSys> ClassNameFont;						// +0x98 'CHARACTER_CLASS_NAME_ATT'	// NAME 3 agree qwen+sonnet; was Unknown98
 	RefCountPtr<FontSys> RankFont;						// +0x9C 'CHARACTER_RANK_ATT'	// NAME 3 agree qwen+sonnet; was Unknown9C
 	RefCountPtr<FontSys> CreditsFont;						// +0xA0 'CHARACTER_CREDITS_ATT'	// NAME 3 agree qwen+sonnet; was UnknownA0
 	RefCountPtr<FontSys> UnknownA4;						// +0xA4 'EXP_DEBT_ATT'
-	AvatarPipClass *AvatarPip;							// +0xA8 (0x3C bytes; the 'PICTURE' sub-object)  // NAME 3 agree qwen+sonnet: its class's
+	AvatarPIPClass *AvatarPip;							// +0xA8 (0x3C bytes; the 'PICTURE' sub-object)  // NAME 3 agree qwen+sonnet: its class's
 	bool UnknownAC;										// +0xAC (true from Unknown_58 until Unknown_60 sets the picture up)
 };
 
-class ButtonGadgetClass;	// gd_uimesh.h's (+0xB4, +0xB8)
-class ManagedFontClass;		// fontmanager.h's (+0xBC)
+class UIMeshBttnClass;	// gd_uimesh.h's (+0xB4, +0xB8)
+class FontGroup;		// fontmanager.h's (+0xBC)
 class FontSys;				// fontmanager.h's (+0xC0..+0xD8)
 
 // The skill panel (0xDC bytes, tables 0xAEF3B0 / 0xAEF3A4 / 0xAEF398; ui_attrb_skills.cpp's 0x549AA0 makes it and
@@ -66,9 +66,9 @@ public:
 
 	int UnknownAC;										// +0xAC (the skill SkillPacketClass carries)
 	int UnknownB0;										// +0xB0
-	ButtonGadgetClass *UpgradeButton;						// +0xB4 'UPGRADE' (gadget 2)	// NAME 3 agree qwen+sonnet; was UnknownB4
-	ButtonGadgetClass *ExitButton;						// +0xB8 'EXIT' (gadget 1)	// NAME 3 agree qwen+sonnet; was UnknownB8
-	ManagedFontClass *UnknownBC;						// +0xBC (the mesh's font)
+	UIMeshBttnClass *UpgradeButton;						// +0xB4 'UPGRADE' (gadget 2)	// NAME 3 agree qwen+sonnet; was UnknownB4
+	UIMeshBttnClass *ExitButton;						// +0xB8 'EXIT' (gadget 1)	// NAME 3 agree qwen+sonnet; was UnknownB8
+	FontGroup *UnknownBC;  // NAME 1 neutral: +0xBC (the mesh's font)
 	RefCountPtr<FontSys> UnknownC0;						// +0xC0 'LVL_ATT'
 	RefCountPtr<FontSys> UnknownC4;						// +0xC4 'NOT_ACQUIRED_ATT'
 	RefCountPtr<FontSys> UnknownC8;						// +0xC8 'NEXT_LVL_ATT'

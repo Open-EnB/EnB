@@ -23,7 +23,7 @@
 class UIScutBarClass;
 
 // A gadget over the whole screen, sorted last (0x40 bytes, table 0xAFAB64)
-class ScreenGadget : public RectangleGadgetClass  // NAME 5 thunk confirmed; was FullScreenGadgetClass: 3 of 3 slots land, chance 5.0e-7 over 560 (NS 2026-12-04)
+class ScreenGadget : public Gadget2DClass  // NAME 5 thunk confirmed; was FullScreenGadgetClass: 3 of 3 slots land, chance 5.0e-7 over 560 (NS 2026-12-04)
 {
 public:
 	ScreenGadget(int arg);										// 0x66C8F0 (0, 0, 640, 480 and the argument to the base 0x660D30, then Set_Last_Sort_Group)  // NAME 5 thunk confirmed [arg 2]

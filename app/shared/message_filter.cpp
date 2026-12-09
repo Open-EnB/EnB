@@ -11,18 +11,18 @@
 // (message_server.cpp) calls its constructor 0x4BDFE0 and destructor 0x4BE060 instead of inlining them
 
 // 0x4BDFE0
-MessageFilterClass::MessageFilterClass() :
+Subscription::Subscription() :  // NAME 2 builder
 	Type(0)
 {
 }
 
 // 0x4BE060
-MessageFilterClass::~MessageFilterClass()
+Subscription::~Subscription()  // NAME 2 builder
 {
 }
 
 // 0x4BE0F0
-bit8 MessageFilterClass::Write(FILE *out, char *section)
+bit8 Subscription::Write(FILE *out, char *section)  // NAME 3 agree qwen+sonnet [out 2, section 2]
 {
 	fprintf(out, "[%s]%s", section, "\r\n");
 	fprintf(out, "Name = %s%s", Name.get(), "\r\n");
@@ -35,7 +35,7 @@ bit8 MessageFilterClass::Write(FILE *out, char *section)
 }
 
 // 0x4BE1E0
-bit8 MessageFilterClass::Read(ConfigFile &config, char *section)
+bit8 Subscription::Read(ConfigFile &config, char *section)  // NAME 3 agree qwen+sonnet [config 2, section 2]
 {
 	if (!config.getString("Name", Name, section)) {
 		return FALSE;
@@ -60,7 +60,7 @@ bit8 MessageFilterClass::Read(ConfigFile &config, char *section)
 
 
 
-bit8 MessageFilterClass::Passes(MessageRecordClass *message)
+bit8 Subscription::Passes(MessageRecordClass *message)  // NAME 3 agree qwen+sonnet [message 2]
 {
 	bit8 pass = TRUE;
 
@@ -121,7 +121,7 @@ bit8 MessageFilterClass::Passes(MessageRecordClass *message)
 }
 
 // 0x4BE6C0
-void MessageFilterClass::Format_Text(Wstring &text)
+void Subscription::Format_Text(Wstring &text)
 {
 	char buffer[128]; // NAME 2 builder
 	sprintf(buffer, "S%s`%d`%s`%s`%s", Name.get(), Type,
@@ -132,7 +132,7 @@ void MessageFilterClass::Format_Text(Wstring &text)
 }
 
 // 0x4BE7A0
-bit8 MessageFilterClass::Parse(Wstring &text)
+bit8 Subscription::Parse(Wstring &text)  // NAME 3 agree qwen+sonnet [text 2]
 {
 	Wstring type;
 

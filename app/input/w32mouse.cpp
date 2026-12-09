@@ -258,7 +258,7 @@ int Unknown_4316A0(unsigned int message, int wparam)
 	return result;
 }
 
-void Win32MouseHandlerClass::Get_Pixel_Position(int *x, int *y)
+void Win32MouseHandlerClass::Get_Pixel_Pos(int *x, int *y)  // NAME 5 thunk probable [x 1, y 1]
 {
 	POINT point;
 	GetCursorPos(&point);
@@ -283,12 +283,12 @@ void Win32MouseHandlerClass::Get_Position(float *x, float *y)
 }
 
 // one Set_Pixel_Position after both clamps: VC6 threads moved = true into a copy of the call per y branch
-void Win32MouseHandlerClass::Update()
+void Win32MouseHandlerClass::Confine_Mouse()
 {
 	RECT rect;
 	GetClientRect(Main_Window, &rect);
 	int x, y;
-	Get_Pixel_Position(&x, &y);
+	Get_Pixel_Pos(&x, &y);
 	bool moved = x < rect.left;
 	if (moved) {
 		x = rect.left;
@@ -310,7 +310,7 @@ void Win32MouseHandlerClass::Update()
 	}
 }
 
-void Win32MouseHandlerClass::Set_Position(float x, float y)
+void Win32MouseHandlerClass::Set_Pos(float x, float y)  // NAME 5 thunk probable [x 1, y 1]
 {
 	RECT rect;
 	GetClientRect(Main_Window, &rect);
@@ -337,7 +337,7 @@ void Win32MouseHandlerClass::Set_Pixel_Position(int x, int y)
 **	handlers' registration 0x430F50 / 0x4310E0, the message handlers 0x431270 / 0x4312A0 /
 **	0x431490 (no reference in the client), WM_ACTIVATEAPP 0x4312C0, WM_MOVE 0x431470, the button
 **	event 0x4314C0 and the button / wheel messages 0x4316A0, the pixel and 0..1 positions 0x431900 /
-**	0x431950 / 0x431B70 / 0x431C30, and Update 0x431AA0. 0x431A80 is
+**	0x431950 / 0x431B70 / 0x431C30, and Confine_Mouse 0x431AA0. 0x431A80 is
 **	MouseHandlerClass's destructor out of line (input.h). The next object starts at 0x431CA0 (the main
 **	window).
 **	Forms that matched: Get_Position clamps through WWMath::Clamp (the client's fld / fcom / fld

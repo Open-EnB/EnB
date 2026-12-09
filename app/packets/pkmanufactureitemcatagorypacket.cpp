@@ -2,17 +2,17 @@
 #include "pkmanufactureitemcatagorypacket.h"
 #include <stdio.h>
 
-ManufactureItemCatagoryPacketClass::ManufactureItemCatagoryPacketClass(int player, int mode) : player(player), Mode(mode)
+ManufactureSetModePacketClass::ManufactureSetModePacketClass(int player, int mode) : player(player), Mode(mode)  // NAME 2 builder [player 2, mode 2]
 {
 }
 
-ManufactureItemCatagoryPacketClass::ManufactureItemCatagoryPacketClass(PacketClass *raw) : player(0), Mode(0)
+ManufactureSetModePacketClass::ManufactureSetModePacketClass(PacketClass *raw) : player(0), Mode(0)  // NAME 2 builder [raw 1]
 {
 	raw->Get_Data(&player);
 	raw->Get_Data(&Mode);
 }
 
-PacketClass *ManufactureItemCatagoryPacketClass::Encode()
+PacketClass *ManufactureSetModePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(121, Get_Data_Size());
 	raw->Add_Data(player);
@@ -20,12 +20,12 @@ PacketClass *ManufactureItemCatagoryPacketClass::Encode()
 	return(raw);
 }
 
-int ManufactureItemCatagoryPacketClass::Get_Data_Size()
+int ManufactureSetModePacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(sizeof(player) + sizeof(Mode));
 }
 
-int ManufactureItemCatagoryPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
+int ManufactureSetModePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char mode[128];
 	return(sprintf(buffer, "Manufacture Item Category request {player=%d} Mode = %s", player, Value_To_String(mode, sizeof(mode) - 1, (UnknownB013ECEnum)Mode)));

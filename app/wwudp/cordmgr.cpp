@@ -37,7 +37,7 @@ CordMgr::CordMgr() :
 	Unknown0C(0),
 	MaxPerSocket_(0)
 {
-	Init();
+	Initialize();
 }
 
 // 0x856D80 (no caller): the constructor's, then a listening socket on ip:port.
@@ -47,13 +47,13 @@ CordMgr::CordMgr(unsigned int ip, unsigned short port) :  // NAME 2 builder [Cor
 	Unknown0C(0),
 	MaxPerSocket_(0)
 {
-	Init();
+	Initialize();
 	Listen(ip, port);
 }
 
 
 // 0x8570C0 (no caller; in the client after the constructors)
-void CordMgr::Init()
+void CordMgr::Initialize()
 {
 	SecureRandomClass random;	// NAME 2 builder
 	Unknown04 = random.Randval();

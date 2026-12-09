@@ -50,14 +50,14 @@ public:
 	PxBox(void *owner, const PxBox &src);					// 0x44B930 (copies Self / Test / Mask)  // NAME 2 [owner, src]: as above
 	virtual ~PxBox();										// 0x44BA20 (deleting 0x44B8C0)
 
-	protected: friend class PxList; friend struct PxBoxAccess; virtual void On_Enter(PxBox *b);						// 0x44BAF0 'PxBox::On_Enter'  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void On_Exit(PxBox *b); public:							// 0x44BB20 'PxBox::On_Exit'  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: friend class PxList; friend struct PxBoxAccess; virtual void On_Enter(PxBox *b);						// 0x44BAF0 'PxBox::On_Enter'  // NAME 5 thunk confirmed [b 1]
+	virtual void On_Exit(PxBox *b); public:							// 0x44BB20 'PxBox::On_Exit'  // NAME 5 thunk confirmed [b 1]
 
 	void Get_Corners(Vector3 *low, Vector3 *high) const;			// 0x44BA70 (FAIL_IF '!(low && high)' l.180)  // NAME 5 thunk confirmed [low 2, high 2]; was Get_Bounds: ?Get_Corners@PxBox@@QBEXPAVVector3@@0@Z lands (1 of 81 forms, 0.020 expected), the census name misses under all 81
 	void Remove();											// 0x44BB50 (FAIL_IF '!List' l.200)  // NAME 2: what it does
 	void Set_Self(int self);								// 0x44BB90  // NAME 2 builder: the dump's "Self"
 	void Set_Test(int test);								// 0x44BBD0  // NAME 3 agree qwen+sonnet: the dump's "Test"
-	void Set_Mask(int mask);								// 0x44BC10  // NAME 3 agree qwen+sonnet: the dump's "Mask"
+	void Set_Interest(int mask);								// 0x44BC10  // NAME 5 thunk probable [mask 2] ; was Set_Mask
 	void Set_Test_Mask(int test, int mask);					// 0x44BC50  // NAME 2 builder: as above
 	void Set_Corners(const Vector3 &low, const Vector3 &high);	// 0x44BC90 (FAIL_IFs l.244 / 245 / 252)  // NAME 2 builder: PxList::Set_Corners
 

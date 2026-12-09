@@ -100,21 +100,21 @@ void SpaceTalkTreeInterface::One_Time()
 {
 	TalkTreeInterface::One_Time();
 	FAIL_IF(AvatarPIP) return;
-	AvatarPIP = new AvatarPipClass;
+	AvatarPIP = new AvatarPIPClass;
 }
 
 // 0x64F4F0
 void SpaceTalkTreeInterface::Deactivate()
 {
 	TalkTreeInterface::Deactivate();
-	AvatarPIP->Unknown_7E4350();
+	AvatarPIP->Remove_Avatar();
 }
 
 // 0x64F520
 void SpaceTalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 	if (!Active) {
-		AvatarPIP->Initialize(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
+		AvatarPIP->Init(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
 	}
 	TalkTreeInterface::Process_Packet(packet);
 }

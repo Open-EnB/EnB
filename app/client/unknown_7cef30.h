@@ -48,6 +48,12 @@ struct RegistrationUnknown5A8Struct  // NAME 1 [RegistrationUnknown5A8Struct]: n
 	std::string Unknown04;		// +0x04: the text  // NAME 1 neutral
 };
 
+enum PaymentTypeEnum {  // NAME 2 builder: the 'payment-type' ids (ui_registration.cpp's PaymentTypeNames[2], [3], [5]); the vectors holding them are not vector<int> in the client (their members 0x603E90-0x60BF10 are off the order as int)
+	PAYMENT_CREDIT_CARD = 2,  // NAME 2 builder
+	PAYMENT_GAMETIME = 3,  // NAME 2 builder
+	PAYMENT_CHECK = 5  // NAME 2 builder
+};
+
 // The 0x5C-byte entries of the interface's vector +0x578 (0x5F9C90 shows the ones whose id list holds +0x38C)
 struct RegistrationUnknown578Struct  // NAME 1 [RegistrationUnknown578Struct]: neutral (D10)
 {
@@ -59,7 +65,7 @@ struct RegistrationUnknown578Struct  // NAME 1 [RegistrationUnknown578Struct]: n
 	std::string Unknown34;		// +0x34
 	int Unknown44;				// +0x44
 	int Unknown48;				// +0x48: the sort key (0x60BCF0)
-	std::vector<int> PaymentTypes;	// +0x4C: the ids it applies to	// NAME 3 agree qwen+sonnet; was Unknown4C
+	std::vector<PaymentTypeEnum> PaymentTypes;	// +0x4C: the ids it applies to	// NAME 3 agree qwen+sonnet; was Unknown4C
 
 	// 0x60BCF0 (std::sort's in 0x5FA5F0, by value: it destroys its copy)
 	bool operator<(RegistrationUnknown578Struct other) const { return Unknown48 < other.Unknown48; }

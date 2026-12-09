@@ -20,8 +20,8 @@
 #include "sclient.h"
 #include <string>
 
-class ButtonGadgetClass;	// gd_uimesh.h's (+0xC0)
-class ManagedFontClass;		// fontmanager.h's (+0xC4)
+class UIMeshBttnClass;	// gd_uimesh.h's (+0xC0)
+class FontGroup;		// fontmanager.h's (+0xC4)
 
 class FactionPanelInterface : public MeshInterfaceClass  // NAME 5 thunk C: binary.md 5.11
 {
@@ -35,8 +35,8 @@ public:
 
 	std::string UnknownAC;								// +0xAC (only made and freed here)  // NAME 1: neutral (D10)
 	int UnknownBC;										// +0xBC (0)  // NAME 1: neutral (D10)
-	ButtonGadgetClass *ExitButton;						// +0xC0 ('EXIT01', gadget 1)  // NAME 3 agree qwen+sonnet: its model 'EXIT01'
-	ManagedFontClass *WrapGroup;						// +0xC4 (G_ASSERT 'WrapGroup')
+	UIMeshBttnClass *ExitButton;						// +0xC0 ('EXIT01', gadget 1)  // NAME 3 agree qwen+sonnet: its model 'EXIT01'
+	FontGroup *WrapGroup;  // NAME 2 builder: +0xC4 (G_ASSERT 'WrapGroup')
 };
 
 #endif

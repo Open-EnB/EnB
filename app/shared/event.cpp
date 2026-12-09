@@ -4,14 +4,14 @@
 #include "active_iterators.h"
 #include <algorithm>
 
-struct EventListenerData	// NAME 3 agree qwen+sonnet; was ListenerData: the heap block behind Listener::Data (assert "Data->Subjects.size() != 0")
+struct EventListenerData	// NAME 3 agree qwen+sonnet; was ListenerData: the heap block behind EventListenerClass::Data (assert "Data->Subjects.size() != 0")
 {
-	std::list<Subject *> Subjects;
+	std::list<EventSubjectClass *> Subjects;  // NAME 2 builder
 };
 
-struct EventSubjectData	// NAME 3 agree qwen+sonnet; was SubjectData: the heap block behind Subject::Data (assert "find_result == Data->Listeners.end()")
+struct EventSubjectData	// NAME 3 agree qwen+sonnet; was SubjectData: the heap block behind EventSubjectClass::Data (assert "find_result == Data->Listeners.end()")
 {
-	std::list<Listener *> Listeners;
+	std::list<EventListenerClass *> Listeners;  // NAME 2 builder
 };
 
 
@@ -19,7 +19,7 @@ struct EventSubjectData	// NAME 3 agree qwen+sonnet; was SubjectData: the heap b
 
 
 
-Listener::Listener() :
+EventListenerClass::EventListenerClass() :  // NAME 2 builder
 	Data(0)
 {
 	Data = new EventListenerData;
@@ -28,7 +28,7 @@ Listener::Listener() :
 }
 
 
-Listener::~Listener()
+EventListenerClass::~EventListenerClass()  // NAME 2 builder
 {
 
 	FAIL_IF(!Data) {
@@ -45,13 +45,13 @@ Listener::~Listener()
 
 
 
-void Listener::Remove_All_Subjects()
+void EventListenerClass::Remove_All_Subjects()
 {
 
 	FAIL_IF(!Data) {
 		return;
 	}
-	std::list<Subject *>::iterator it = Data->Subjects.begin();
+	std::list<EventSubjectClass *>::iterator it = Data->Subjects.begin();  // NAME 1 neutral
 	while (it != Data->Subjects.end()) {
 		(*it++)->Remove_Listener(this);
 	}
@@ -60,7 +60,7 @@ void Listener::Remove_All_Subjects()
 
 
 
-bool Listener::Is_Subject(Subject *s) const
+bool EventListenerClass::Is_Subject(EventSubjectClass *s) const  // NAME 2 builder [s 1]
 {
 
 	FAIL_IF(!Data) {
@@ -72,7 +72,7 @@ bool Listener::Is_Subject(Subject *s) const
 
 
 
-void Listener::Remove_Subject(Subject *s)
+void EventListenerClass::Remove_Subject(EventSubjectClass *s)  // NAME 3 agree qwen+sonnet [s 1]
 {
 
 	FAIL_IF(!Data || !s) {
@@ -84,7 +84,7 @@ void Listener::Remove_Subject(Subject *s)
 	Data->Subjects.remove(s);
 }
 
-static ActiveIteratorsClass<std::list<Listener *> > ActiveIterators;	// NAME 3 agree qwen+sonnet: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~Subject
+static ActiveIteratorsClass<std::list<EventListenerClass *> > ActiveIterators;	// NAME 3 agree qwen+sonnet: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~EventSubjectClass
 
 
 
@@ -99,7 +99,7 @@ static ActiveIteratorsClass<std::list<Listener *> > ActiveIterators;	// NAME 3 a
 
 
 
-Subject::Subject() :
+EventSubjectClass::EventSubjectClass() :  // NAME 2 builder
 	Data(0)
 {
 	Data = new EventSubjectData;
@@ -108,14 +108,14 @@ Subject::Subject() :
 }
 
 
-Subject::~Subject()
+EventSubjectClass::~EventSubjectClass()  // NAME 2 builder
 {
 
 	FAIL_IF(!Data) {
 		return;
 	}
-	std::list<Listener *> &listeners = Data->Listeners;
-	for (std::list<Listener *>::iterator it = listeners.begin(); it != listeners.end(); ++it) {
+	std::list<EventListenerClass *> &listeners = Data->Listeners;  // NAME 2 builder
+	for (std::list<EventListenerClass *>::iterator it = listeners.begin(); it != listeners.end(); ++it) {  // NAME 1 neutral
 		ActiveIterators.Erasing(it);
 
 
@@ -136,7 +136,7 @@ Subject::~Subject()
 	Data = NULL;
 }
 
-void Subject::Add_Listener(Listener *l)
+void EventSubjectClass::Add_Listener(EventListenerClass *l)  // NAME 3 agree qwen+sonnet [l 1]
 {
 	FAIL_IF(!Data || !l) {
 		return;
@@ -156,7 +156,7 @@ void Subject::Add_Listener(Listener *l)
 
 
 
-void Subject::Remove_Listener(Listener *l)
+void EventSubjectClass::Remove_Listener(EventListenerClass *l)  // NAME 3 agree qwen+sonnet [l 1]
 {
 	FAIL_IF(!Data || !l) {
 		return;
@@ -172,7 +172,7 @@ void Subject::Remove_Listener(Listener *l)
 
 
 
-	std::list<Listener *>::iterator find_result = std::find(Data->Listeners.begin(), Data->Listeners.end(), l);
+	std::list<EventListenerClass *>::iterator find_result = std::find(Data->Listeners.begin(), Data->Listeners.end(), l);  // NAME 2 builder
 	FAIL_IF(find_result == Data->Listeners.end()) {
 		return;
 	}
@@ -184,7 +184,7 @@ void Subject::Remove_Listener(Listener *l)
 	Data->Listeners.erase(find_result);
 }
 
-bool Subject::Is_Listener(Listener *l) const
+bool EventSubjectClass::Is_Listener(EventListenerClass *l) const  // NAME 2 builder [l 1]
 {
 	FAIL_IF(!Data || !l) {
 		return false;
@@ -196,13 +196,13 @@ bool Subject::Is_Listener(Listener *l) const
 
 
 
-void Subject::Send_Event(Event *event)
+void EventSubjectClass::Send_Event(Event *event)  // NAME 2 builder [event 2]
 {
 	FAIL_IF(!Data) {
 		return;
 	}
-	for (std::list<Listener *>::iterator it = Data->Listeners.begin(); it != Data->Listeners.end(); ) {
-		Listener *l = *it;
+	for (std::list<EventListenerClass *>::iterator it = Data->Listeners.begin(); it != Data->Listeners.end(); ) {  // NAME 1 neutral
+		EventListenerClass *l = *it;  // NAME 1 neutral
 		++it;
 		ActiveIterators.Push(&it);
 		l->On_Event(event);
@@ -218,12 +218,12 @@ void Subject::Send_Event(Event *event)
 **	Reconstruction notes
 **
 **	client.exe 0x4E81B0-0x4E8E40, with its template helpers following to 0x4E9110 (g_assert.cpp follows).
-**	Listener (vtable 0xAEC630: scalar deleting destructor, On_Event (pure), Remove_Subject) 0x4E81B0-0x4E8590,
+**	EventListenerClass (vtable 0xAEC630: scalar deleting destructor, On_Event (pure), Remove_Subject) 0x4E81B0-0x4E8590,
 **	the static ActiveIterators (0xBE5610, constructed by $E3 / destroyed by 0x4E8700 after Remove_Subject) and
-**	Subject (vtable 0xAEC640: scalar deleting destructor) 0x4E8730-0x4E8E40. Asserts on the client's lines
+**	EventSubjectClass (vtable 0xAEC640: scalar deleting destructor) 0x4E8730-0x4E8E40. Asserts on the client's lines
 **	27, 34, 37, 51, 66, 78, 81, 107, 114, 141, 144, 147, 161, 164, 167, 176, 189, 201 (D25).
 **
-**	Forms the client's code needs: ~Subject takes a reference to Data->Listeners for the notify loop and clear()
+**	Forms the client's code needs: ~EventSubjectClass takes a reference to Data->Listeners for the notify loop and clear()
 **	(the single erase 0x4E8F90 stays out of line); ActiveIterators is callback_manager.cpp's template;
 **	Remove_Listener uses list::remove(this) (erase 0x4E8FE0 and iterator++ 0x4E8F70 out of line) and an
 **	inlined std::find; Send_Event's pop is the template's (its setne / test al, al).

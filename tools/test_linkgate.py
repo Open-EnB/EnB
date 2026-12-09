@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(HERE, 'vc6'))
 import linkgate  # noqa: E402
 import wt  # noqa: E402
 
-KNOWN = ['?Unknown_82ECB0@@YA?AVMatrix3D@@ABVVector3@@0@Z', '?Handle_Input@MovieClientClass@@QAEXUKernelEventClass@@@Z']
+KNOWN = ['?Unknown_82ECB0@@YA?AVMatrix3D@@ABVVector3@@0@Z', '?Handle_Input@ScriptedMovieClientClass@@QAEXUKernelEventClass@@@Z']
 
 
 def summary(unresolved=(), exe=True, link_errors=(), cl_errors=()):

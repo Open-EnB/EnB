@@ -174,13 +174,13 @@ CharTemplateClass *CharTemplateClass::Get_Template(int index)
 }
 
 // @0x830000
-CharTemplateClass *CharTemplateClass::Get_First()
+CharTemplateClass *CharTemplateClass::First()
 {
 	return(Get_Template(0));
 }
 
 // @0x830040
-CharTemplateClass *CharTemplateClass::Get_Next() const
+CharTemplateClass *CharTemplateClass::Next() const
 {
 	unsigned int next = Index + 1;
 	if (next >= Templates.size()) {

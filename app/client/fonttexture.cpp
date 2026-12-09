@@ -126,7 +126,7 @@ bool Unknown_6D8B90Class::Unknown_6D8DC0(RefCountPtr<Font32Bit> *font, const cha
 		Unknown_BE67C8 = new SurfaceClass(fw, fh, WW3D_FORMAT_A4R4G4B4);
 	}
 	Unknown_BE67C8->Clear();
-	(*font)->Print_To_Surface(str, Unknown_BE67C8);
+	(*font)->Print_String(str, Unknown_BE67C8);
 	SurfaceClass *surface = Texture->Get_Surface_Level(0);
 	SurfaceClass::SurfaceDescription tdesc;
 	surface->Get_Description(tdesc);

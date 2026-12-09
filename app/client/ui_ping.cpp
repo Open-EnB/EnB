@@ -47,7 +47,7 @@ PingInterface::PingInterface(SpaceClientClass *client) :	// NAME 2 builder: the 
 	}
 	Unknown_BE67BC->Load("fc_ping.ini");
 	Window = Create_NEW(new DynamicWindowClass("DIALOG_BOX_WINDOW", 3));
-	Window->Set_Level(3);
+	Window->Set_Sort_Level(3);
 	Info = Create_NEW(new DynamicWindowClass("DIALOG_BOX_INFO", 1));
 	Window->Add_Object(Info.Peek(), 0);
 	Unknown098 = Create_NEW(new DynamicWindowClass("DIALOG_BOX_INFO", 4));
@@ -75,15 +75,15 @@ PingInterface::~PingInterface()
 		Header = NULL;
 	}
 	if (Info) {
-		Info->Remove_All(false);
+		Info->Remove_All_Objects(false);
 		Info = NULL;
 	}
 	if (Unknown098) {
-		Unknown098->Remove_All(false);
+		Unknown098->Remove_All_Objects(false);
 		Unknown098 = NULL;
 	}
 	if (Window) {
-		Window->Remove_All(false);
+		Window->Remove_All_Objects(false);
 		Window = NULL;
 	}
 	Unknown_BE67BC->Unload("fc_ping.ini");
@@ -98,7 +98,7 @@ void PingInterface::One_Time()
 	RefCountPtr<RenderObjClass> color = Create_Get(Mesh->Get_Sub_Object_By_Name("color"));
 	if (color) {
 		Unknown_496AE0(color.Peek(), 0);
-		Button = new ButtonGadgetClass(color.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Button = new UIMeshBttnClass(color.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Button, 1, View, 1, 0);
 		Button->Unknown2C_0A = true;
 		GadgetClass::Set_Tooltip(Button, "UI_PING", "PING");
@@ -141,7 +141,7 @@ void PingInterface::Deactivate()
 {
 	if (Active) {
 		if (Shown) {
-			Window->Remove_From_Scene();
+			Window->Remove_Scene();
 			Shown = false;
 		}
 		InterfaceMemberClass::Deactivate();
@@ -166,13 +166,13 @@ bool PingInterface::Process_Input(int key)
 		case 1:
 			if (Shown) {
 				Shown = false;
-				Window->Remove_From_Scene();
+				Window->Remove_Scene();
 				Unknown_5D85B0();
 				return(false);
 			}
 			Shown = true;
 			Window->Set_Center(Vector2(-320.0f, 180.0f));
-			Window->Add_To_Scene(Scene);
+			Window->Add_Scene(Scene);
 			Unknown_5D85B0();
 			break;
 	}

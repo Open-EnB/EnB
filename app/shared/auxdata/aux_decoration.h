@@ -40,9 +40,9 @@ inline DecoAuxDataClass::DecoAuxDataClass(int unknown) :  // NAME 5 thunk A [unk
 	AppearsInRadar("AppearsInRadar"),
 	RadarRange("RadarRange")
 {
-	Add(&Name);
-	Add(&AppearsInRadar);
-	Add(&RadarRange);
+	Add_Child(&Name);
+	Add_Child(&AppearsInRadar);
+	Add_Child(&RadarRange);
 	DeltaContainer::Initialize();
 }
 

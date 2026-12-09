@@ -3,34 +3,34 @@
 #include <stdio.h>
 
 // @0x867010
-Packet_00B3Class::Packet_00B3Class(const char *name) : Name(name), Unknown1C(0)
+GlobalShipNamePacketClass::GlobalShipNamePacketClass(const char *name) : Name(name), Unknown1C(0)
 {
 }
 
-Packet_00B3Class::~Packet_00B3Class()	// NAME 1: neutral (D10)
+GlobalShipNamePacketClass::~GlobalShipNamePacketClass()	// NAME 1: neutral (D10)
 {
 }
 
-Packet_00B3Class::Packet_00B3Class(PacketClass *raw) : Unknown1C(0)
+GlobalShipNamePacketClass::GlobalShipNamePacketClass(PacketClass *raw) : Unknown1C(0)  // NAME 2 d24 [raw 1]
 {
 	char *string = raw->Get_String();
 	Name = string;
 	delete [] string;
 }
 
-PacketClass *Packet_00B3Class::Encode()
+PacketClass *GlobalShipNamePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(179, Get_Data_Size());
 	raw->Add_String(Name.c_str());
 	return(raw);
 }
 
-int Packet_00B3Class::Get_Data_Size()
+int GlobalShipNamePacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(Name.length() + 1);
 }
 
-int Packet_00B3Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
+int GlobalShipNamePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Name=%s}", "ShipName_Validate", Name.c_str()));
 }

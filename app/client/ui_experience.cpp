@@ -51,11 +51,11 @@ public:
 };
 
 // One bar (0x6C bytes, table 0xAF15EC): the mesh's sub-object of that name, its texture scrolled to the value
-class UIExperienceBarClass : public UIMeshGadgetClass	// NAME 2: its sub-objects are the mesh's '*_bar'
+class ExperienceGaugeClass : public UIMeshGadgetClass  // NAME 5 thunk confirmed; was UIExperienceBarClass
 {
 public:
-	UIExperienceBarClass(RenderObjClass *mesh, const char *name);	// 0x58BFE0  // NAME 1 [mesh, name]: what 0x58C450 passes
-	virtual ~UIExperienceBarClass();					// +0x00 0x58C280 (deleting 0x58C250)
+	ExperienceGaugeClass(RenderObjClass *mesh, const char *name);	// 0x58BFE0  // NAME 1 [mesh, name, ExperienceGaugeClass 2]: what 0x58C450 passes
+	virtual ~ExperienceGaugeClass();  // NAME 2 builder: +0x00 0x58C280 (deleting 0x58C250)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { if (!indicator) return(NULL); return(RenderObjGadgetClass::Unknown_24(position, frame, indicator)); }	// +0x24 0x58C1F0  // NAME 1 [position, frame, indicator]: the base's
 	void Set_Value(float value);						// 0x58C300 (the offset 0.46 * value, when it differs)  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Value_Clamped(float value);				// 0x58C390 (clamped to 0..1)  // NAME 2: what it does
@@ -71,7 +71,7 @@ public:
 
 
 // @0x58BFE0
-UIExperienceBarClass::UIExperienceBarClass(RenderObjClass *mesh, const char *name) :
+ExperienceGaugeClass::ExperienceGaugeClass(RenderObjClass *mesh, const char *name) :  // NAME 2 builder
 	UIMeshGadgetClass(NULL, 0),
 	Exists(false)
 {
@@ -91,14 +91,14 @@ UIExperienceBarClass::UIExperienceBarClass(RenderObjClass *mesh, const char *nam
 }
 
 // @0x58C280
-UIExperienceBarClass::~UIExperienceBarClass()
+ExperienceGaugeClass::~ExperienceGaugeClass()  // NAME 2 builder
 {
 	delete Controller.Gauge;
 	Controller.Gauge = NULL;
 }
 
 // @0x58C300
-void UIExperienceBarClass::Set_Value(float value)
+void ExperienceGaugeClass::Set_Value(float value)  // NAME 2 builder [value 1]
 {
 
 
@@ -111,7 +111,7 @@ void UIExperienceBarClass::Set_Value(float value)
 }
 
 // @0x58C390
-void UIExperienceBarClass::Set_Value_Clamped(float value)
+void ExperienceGaugeClass::Set_Value_Clamped(float value)  // NAME 2 builder [value 1]
 {
 
 
@@ -134,23 +134,23 @@ void UIExperienceBarClass::Set_Value_Clamped(float value)
 
 
 // @0x58C450  (Parent through the plain base first; the bars' flag and the parent's view and gadgets through their inline accessors: GenericNode() goes out of line as the client's)
-ExperienceBarsClass::ExperienceBarsClass(RenderObjClass *mesh, InterfaceMemberClass *parent) :  // NAME 2 builder
+ExperienceDisplayClass::ExperienceDisplayClass(RenderObjClass *mesh, InterfaceMemberClass *parent) :  // NAME 2 builder
 	UnknownExperienceParentClass(parent),
 	CombatBar(NULL),
 	TradeBar(NULL),
 	ExploreBar(NULL)
 {
-	CombatBar = new UIExperienceBarClass(mesh, "combat_bar");
+	CombatBar = new ExperienceGaugeClass(mesh, "combat_bar");
 	GadgetClass::Set_Tooltip(CombatBar, "UI_EXPERIENCE", "COMBAT");
 	if (CombatBar->Does_Exist()) {
 		Parent->Get_Unknown64().Unknown_6870E0(CombatBar, 0, Parent->Get_View(), true, true);
 	}
-	TradeBar = new UIExperienceBarClass(mesh, "trade_bar");
+	TradeBar = new ExperienceGaugeClass(mesh, "trade_bar");
 	GadgetClass::Set_Tooltip(TradeBar, "UI_EXPERIENCE", "TRADE");
 	if (TradeBar->Does_Exist()) {
 		Parent->Get_Unknown64().Unknown_6870E0(TradeBar, 0, Parent->Get_View(), true, true);
 	}
-	ExploreBar = new UIExperienceBarClass(mesh, "explore_bar");
+	ExploreBar = new ExperienceGaugeClass(mesh, "explore_bar");
 	GadgetClass::Set_Tooltip(ExploreBar, "UI_EXPERIENCE", "EXPLORE");
 	if (ExploreBar->Does_Exist()) {
 		Parent->Get_Unknown64().Unknown_6870E0(ExploreBar, 0, Parent->Get_View(), true, true);
@@ -158,7 +158,7 @@ ExperienceBarsClass::ExperienceBarsClass(RenderObjClass *mesh, InterfaceMemberCl
 }
 
 // @0x58C6E0
-ExperienceBarsClass::~ExperienceBarsClass()
+ExperienceDisplayClass::~ExperienceDisplayClass()  // NAME 2 builder
 {
 	GadgetClass::Destroy(CombatBar);
 	GadgetClass::Destroy(TradeBar);
@@ -166,7 +166,7 @@ ExperienceBarsClass::~ExperienceBarsClass()
 }
 
 // @0x58C7B0
-void ExperienceBarsClass::Unknown_58C7B0()
+void ExperienceDisplayClass::Unknown_58C7B0()  // NAME 1 neutral
 {
 	if (CombatBar->Does_Exist()) CombatBar->Set_Value_Clamped(0.0f);
 	if (TradeBar->Does_Exist()) TradeBar->Set_Value_Clamped(0.0f);
@@ -174,20 +174,20 @@ void ExperienceBarsClass::Unknown_58C7B0()
 }
 
 // @0x58C8E0
-void ExperienceBarsClass::Unknown_Watch_0C()
+void ExperienceDisplayClass::Unknown_Watch_0C()  // NAME 1 neutral
 {
 	Unknown_58C7B0();
 }
 
 // @0x58CA10
-void ExperienceBarsClass::Unknown_08(ClientObjectClass *object)
+void ExperienceDisplayClass::Unknown_08(ClientObjectClass *object)  // NAME 1 neutral
 {
 	Unknown_58C7B0();
 	ObjectWatchClass::Unknown_08(object);
 }
 
 // @0x58CB50  (the three bars alike: the set find of the bar's field in one call, its value through Get_Value(), the bar's flag through Does_Exist(); the client's first find out of line and the three Casts are VC6's cuts of that one form)
-void ExperienceBarsClass::Unknown_10()
+void ExperienceDisplayClass::Unknown_10()  // NAME 1 neutral
 {
 	if (!Object) return;
 
@@ -202,26 +202,26 @@ void ExperienceBarsClass::Unknown_10()
 		float value = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the bar's value
 		CombatBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
-		CombatBar->Set_Unknown14(text);
+		CombatBar->Set_ToolTip(text);
 	}
 	if (TradeBar->Does_Exist()) {
 		const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "RPGInfo.TradeExp");	// NAME 2 builder
 		float value = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the bar's value
 		TradeBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
-		TradeBar->Set_Unknown14(text);
+		TradeBar->Set_ToolTip(text);
 	}
 	if (ExploreBar->Does_Exist()) {
 		const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "RPGInfo.ExploreExp");	// NAME 2 builder
 		float value = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the bar's value
 		ExploreBar->Set_Value(value);
 		_snprintf(text, sizeof(text), "Progress: %1.2f%%", value * 100.0f);
-		ExploreBar->Set_Unknown14(text);
+		ExploreBar->Set_ToolTip(text);
 	}
 }
 
 // @0x58CF60
-void ExperienceBarsClass::Remove_Bars()
+void ExperienceDisplayClass::Remove_Bars()
 {
 	if (CombatBar->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(CombatBar);
 	if (TradeBar->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(TradeBar);

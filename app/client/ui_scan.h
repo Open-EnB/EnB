@@ -39,7 +39,7 @@ public:
 	bool Unknown18;										// +0x18 (0x60F1A0: set with the time +0x20, cleared when the delay has passed)
 	DurationClass Unknown20;							// +0x20 (0x60F1A0: the client clock +0x10BC when the state changed)
 	int InterruptState;										// +0x28 (0x60F1A0: the interrupt state shown, 1 to 5)	// NAME 3 agree qwen+sonnet; was Unknown28
-	Unknown59E2C0Class *ProgressDisplay;						// +0x2C (0x60E6A0's)	// NAME 3 agree qwen+sonnet; was Unknown2C
+	InterruptDisplayClass *ProgressDisplay;						// +0x2C (0x60E6A0's)	// NAME 3 agree qwen+sonnet; was Unknown2C
 	RefCountPtr<RenderObjClass> Unknown30;				// +0x30 (the destructor's 0x4740B0)
 	int Unknown34;										// +0x34
 };
@@ -63,7 +63,7 @@ public:
 	void Unknown_60E540(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level);	// 0x60E540 (the main view's 0x513630)  // NAME 1 [target, assessment, sound, level]: what the main view's 0x512400 passes (TargetThreat, TargetThreatSound, TargetThreatLevel)
 	void Unknown_60ED60(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level);	// 0x60ED60 (the threat onto +0x1A0)  // NAME 1 [target, assessment, sound, level]: 0x60E540's
 	void Unknown_60E6A0(ClientObjectClass *object);		// 0x60E6A0 (0x60F1A0 when the target's InterruptState turns 1: the threat's +0x2C made)  // NAME 2 [object]: what 0x60F1A0 passes
-	void On_Relationship_Change(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object);	// 0x60ED10: the target's relationship changed	// NAME 5 thunk probable [event 2, object 2]; was Unknown_60ED10
+	private: void On_Relationship_Change(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object); public:	// 0x60ED10: the target's relationship changed	// NAME 5 thunk probable [event 2, object 2]; was Unknown_60ED10
 	void Unknown_60EFE0(ClientObjectClass *object);		// 0x60EFE0 (0x60E580's new target)  // NAME 2 [object]: what 0x60E580 passes
 	void Unknown_60F1A0(bool arg);						// 0x60F1A0 (0x60E480 passes 0, 0x60E580 1)  // NAME 1 [arg]: neutral
 	void Create_Mesh();									// (inline in 0x60D8D0: G_ASSERT '!UIMesh' l.270)  // NAME 2: what it does

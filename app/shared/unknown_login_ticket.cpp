@@ -54,7 +54,7 @@ bool CharacterTicketClass::Write(LinearBuffer *buffer)
 	int net;	// NAME 2 builder: network-order int buffer
 	__int64 net64;	// NAME 2 builder: network-order __int64 buffer
 
-	buffer->Get_Pos();
+	buffer->Get_Position();
 	net = htonl(Unknown04);
 	buffer->Write(&net, 4);
 	net = htonl(Unknown08);
@@ -76,7 +76,7 @@ bool CharacterTicketClass::Write(LinearBuffer *buffer)
 	net = htonl(Unknown2C);
 	buffer->Write(&net, 4);
 	if (TicketDigestClass() == Digest) {
-		buffer->Get_Pos();
+		buffer->Get_Position();
 	}
 	buffer->Write(&Digest, sizeof(Digest));
 	return(true);
@@ -87,7 +87,7 @@ bool CharacterTicketClass::Read(LinearBuffer *buffer)
 {
 	int net;	// NAME 2 builder: network-order int buffer
 
-	buffer->Get_Pos();
+	buffer->Get_Position();
 	buffer->Read(&net, 4);
 	Unknown04 = ntohl(net);
 	buffer->Read(&Unknown08, 4);
@@ -108,7 +108,7 @@ bool CharacterTicketClass::Read(LinearBuffer *buffer)
 	Unknown28 = ntohl(Unknown28);
 	buffer->Read(&Unknown2C, 4);
 	Unknown2C = ntohl(Unknown2C);
-	buffer->Get_Pos();
+	buffer->Get_Position();
 	TicketDigestClass zero;	// NAME 2 builder: zeroed digest for comparison
 	buffer->Read(&Digest, sizeof(Digest));
 	if (Digest == zero) {
@@ -128,6 +128,6 @@ int CharacterTicketClass::Get_Encoded_Size()
 /*
 **	Reconstruction notes
 **
-**	Write's and Read's unused Get_Pos calls are the client's (a debug output's argument left behind,
+**	Write's and Read's unused Get_Position calls are the client's (a debug output's argument left behind,
 **	presumably).
 */

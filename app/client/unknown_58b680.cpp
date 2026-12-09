@@ -31,7 +31,7 @@
 
 
 // 0x58B680
-UIMountHullClass::UIMountHullClass(SpaceClientClass *client, const LayerClass &layer, RenderObjClass *model, int kind) :
+EquiptInterface::EquiptInterface(SpaceClientClass *client, const LayerClass &layer, RenderObjClass *model, int kind) :  // NAME 2 builder
 	MountEquipInterface(client, layer.Camera, kind, 0),
 	Layer(layer),
 	Model(model)
@@ -41,14 +41,14 @@ UIMountHullClass::UIMountHullClass(SpaceClientClass *client, const LayerClass &l
 }
 
 // 0x58B820
-void UIMountHullClass::One_Time()
+void EquiptInterface::One_Time()
 {
 	Unknown_58B850();
 	MountEquipInterface::One_Time();
 }
 
 // 0x58B850
-void UIMountHullClass::Unknown_58B850()
+void EquiptInterface::Unknown_58B850()  // NAME 1 neutral
 {
 	Vector3 tl = Model->Get_Bone_Transform("vp_tl").Get_Translation();
 	Vector3 br = Model->Get_Bone_Transform("vp_br").Get_Translation();
@@ -60,7 +60,7 @@ void UIMountHullClass::Unknown_58B850()
 }
 
 // 0x58B9B0
-UIMountHullClass::~UIMountHullClass()  // NAME 2 builder: destructor
+EquiptInterface::~EquiptInterface()  // NAME 2 builder: destructor
 {
 	if (Proxy) {
 		Proxy->Release_Ref();
@@ -69,7 +69,7 @@ UIMountHullClass::~UIMountHullClass()  // NAME 2 builder: destructor
 }
 
 // 0x58BA70
-void UIMountHullClass::Update_Render()
+void EquiptInterface::Update_Render()
 {
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
@@ -88,7 +88,7 @@ void UIMountHullClass::Update_Render()
 }
 
 // 0x58BB10
-void UIMountHullClass::Activate()
+void EquiptInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	MountEquipInterface::Activate();
@@ -100,7 +100,7 @@ void UIMountHullClass::Activate()
 }
 
 // 0x58BBB0
-void UIMountHullClass::Deactivate()
+void EquiptInterface::Deactivate()
 {
 	MountEquipInterface::Deactivate();
 	if (Proxy->Peek_Scene()) {
@@ -109,7 +109,7 @@ void UIMountHullClass::Deactivate()
 }
 
 // 0x58BBF0
-void UIMountHullClass::Toggle()
+void EquiptInterface::Toggle()  // NAME 2 builder
 {
 	MountEquipInterface::Toggle();
 	if (Shown) {

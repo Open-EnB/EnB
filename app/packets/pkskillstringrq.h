@@ -19,11 +19,11 @@
 #include "pk.h"
 
 // opcode 81 (0x0051, SKILL_STRING_RQ): vtable 0xB0B7D8, constructor 0x8A25B0, 0x14 bytes
-class SkillStringRqPacketClass : public VirtualPacketClass  // NAME 2: Net-7's opcode name SKILL_STRING_RQ (the Net-7 opcode table; no structure check)
+class RequestInfoPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was SkillStringRqPacketClass
 {
 public:
-	SkillStringRqPacketClass(int player_id, int request);	// 0x8A2530
-	SkillStringRqPacketClass(PacketClass *raw);	// 0x8A25B0
+	RequestInfoPacketClass(int player_id, int request);  // NAME 2 builder [player_id 2, request 2]: 0x8A2530
+	RequestInfoPacketClass(PacketClass *raw);  // NAME 2 builder [raw 1]: 0x8A25B0
 	virtual PacketClass *Encode();	// +0x04 0x8A2650  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x867FE0 (clientstub.cpp l.98)
 	virtual int Get_Data_Size();	// +0x0C 0x8A2720

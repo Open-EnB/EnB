@@ -65,12 +65,12 @@ public:
 };
 
 // opcode 174 (0x00AE, ?): vtable 0xB0A7C4, constructor 0x889940, 0x28 bytes
-class GroupServerRequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerRequestPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GroupServerRequestPacketClass(int unknown0c, int unknown10, __int64 unknown18, __int64 unknown20);	// 0x889870
 	GroupServerRequestPacketClass(PacketClass *raw);	// 0x889940
-	virtual PacketClass *Encode();	// +0x04 0x889A10  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x889A10  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868E80 (clientstub.cpp l.332)
 	virtual int Get_Data_Size();	// +0x0C 0x889AF0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x889B10  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -82,12 +82,12 @@ public:
 };
 
 // opcode 175 (0x00AF, ?): vtable 0xB0A7F4, constructor 0x889BE0, 0x14 bytes
-class GroupServerResponsePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerResponsePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GroupServerResponsePacketClass(int unknown0_c, int unknown10);	// 0x889B40
 	GroupServerResponsePacketClass(PacketClass *raw);	// 0x889BE0
-	virtual PacketClass *Encode();	// +0x04 0x889C80  // NAME 5: thunk order probable, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x889C80  // NAME 5 thunk probable
 	virtual bool Process_Packet(void *client);	// +0x08 0x868EB0 (clientstub.cpp l.335)
 	virtual int Get_Data_Size();	// +0x0C 0x889D50
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x889D70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -97,12 +97,12 @@ public:
 };
 
 // opcode 176 (0x00B0, ?): vtable 0xB0A824, constructor 0x889F30, 0x40 bytes
-class GroupServerCreatePacketClass : public GroupServerBasePacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerCreatePacketClass : public GroupServerBasePacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GroupServerCreatePacketClass(__int64 unknown10);	// 0x889DA0
 	GroupServerCreatePacketClass(PacketClass *raw);	// 0x889F30
-	virtual PacketClass *Encode();	// +0x04 0x88A2F0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x88A2F0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868EE0 (clientstub.cpp l.338)
 	virtual int Get_Data_Size();	// +0x0C 0x88A4B0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88A530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -118,12 +118,12 @@ public:
 };
 
 // opcode 177 (0x00B1, ?): vtable 0xB0A854, constructor 0x88ABC0, 0x40 bytes
-class GroupServerUpdatePacketClass : public GroupServerBasePacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GroupServerUpdatePacketClass : public GroupServerBasePacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GroupServerUpdatePacketClass(__int64 unknown10, int unknown38);	// 0x88A9A0
 	GroupServerUpdatePacketClass(PacketClass *raw);	// 0x88ABC0
-	virtual PacketClass *Encode();	// +0x04 0x88AD40  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x88AD40  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868F10 (clientstub.cpp l.341)
 	virtual int Get_Data_Size();	// +0x0C 0x88AE50
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88AE70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

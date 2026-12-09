@@ -24,7 +24,7 @@ public:
 	DialogPacketClass(int type, char *text);	// 0x881300
 	DialogPacketClass(PacketClass *raw);	// 0x881410
 	virtual ~DialogPacketClass();	// +0x00 0x8813E0 / 0x8814E0
-	virtual PacketClass *Encode();	// +0x04 0x881520  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x881520  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x736DA0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x881600
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x881620  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

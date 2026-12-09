@@ -470,7 +470,7 @@ void MountEquipInterface::Build_Mount_Points()
 	CameraDistance = tm.Get_Translation().Length();
 	Model->Release_Ref();
 	Model = 0;
-	Unknown_BC();
+	Remove_Buttons();
 	for (j = 0; j < count; j++) {
 		UIMountPointStruct *p = &Points[j]; if (p->Button != 0) Unknown_AC(p->Bttn, 0);
 	}
@@ -506,7 +506,7 @@ void MountEquipInterface::Clear()
 		}
 	}
 	if (Model) Model->Release_Ref();
-	Unknown_BC();
+	Remove_Buttons();
 	Built = false;
 	CameraDistance = -1.0f;
 }

@@ -429,16 +429,16 @@ void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, Dec
 	}
 	int count = decals.size();
 	for (i = 0; i < count; i++) {
-		unsigned int slot = decals[i].Unknown00;
-		FAIL_IF(slot >= MAX_NUM_DECAL_SLOTS) {	/*@L433*/
-			slot = MAX_NUM_DECAL_SLOTS - 1;
+		unsigned int slot_id = decals[i].Unknown00;  // NAME 2 builder
+		FAIL_IF(slot_id >= MAX_NUM_DECAL_SLOTS) {	/*@L433*/
+			slot_id = MAX_NUM_DECAL_SLOTS - 1;
 		}
-		slots[slot] = decals[i];
-		slots[slot].Unknown00 = slot;
-		slots[slot].Unknown08.X = WWMath::Clamp(slots[slot].Unknown08.X);
-		slots[slot].Unknown08.Y = WWMath::Clamp(slots[slot].Unknown08.Y);
-		slots[slot].Unknown08.Z = WWMath::Clamp(slots[slot].Unknown08.Z);
-		slots[slot].Unknown08.W = WWMath::Clamp(slots[slot].Unknown08.W);
+		slots[slot_id] = decals[i];
+		slots[slot_id].Unknown00 = slot_id;
+		slots[slot_id].Unknown08.X = WWMath::Clamp(slots[slot_id].Unknown08.X);
+		slots[slot_id].Unknown08.Y = WWMath::Clamp(slots[slot_id].Unknown08.Y);
+		slots[slot_id].Unknown08.Z = WWMath::Clamp(slots[slot_id].Unknown08.Z);
+		slots[slot_id].Unknown08.W = WWMath::Clamp(slots[slot_id].Unknown08.W);
 	}
 	Unknown_80EAF0(model, slots, decal_ini);
 }
@@ -914,7 +914,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 		return(0);
 	}
 	int effect_id = client->Next_Local_ID();
-	TrackingUnaryEffectClass *effect = new TrackingUnaryEffectClass(client, effect_id, client->CurrentTime, (unsigned)-1, 0);
+	SoundEffectClass *effect = new SoundEffectClass(client, effect_id, client->CurrentTime, (unsigned)-1, 0);  // NAME 2 builder
 	effect->Set_Source_Object_ID(object_id);
 	effect->Flags |= 0x100;	// the unary end's GoAwayWhenSourceDoes
 	effect->Unknown_6E73F0(sound, false, -1.0f, 0, 0);

@@ -2,13 +2,13 @@
 #include "client.h"
 #include "..\shared\auth_product.h"
 // 0x725050
-UnknownB02C90Class::UnknownB02C90Class(ClientObjectClass *owner) :
+ClientLegoClass::ClientLegoClass(ClientObjectClass *owner) :
 	Owner(owner), Root(owner), Unknown1C(true)
 {
 }
 
 // 0x7250F0
-UnknownB02C90Class::~UnknownB02C90Class()
+ClientLegoClass::~ClientLegoClass()  // NAME 2 builder
 {
 }
 
@@ -21,24 +21,24 @@ UnknownB02C90Class::~UnknownB02C90Class()
 #include "rendobj.h"
 
 // 0x725120
-void UnknownB02C90Class::Unknown_08()
+void ClientLegoClass::Unknown_08()  // NAME 1 neutral
 {
 	for (int i = 0; i < Buffer.Count; i++) {
 		BufferStruct::ElementStruct *e = Buffer.Get(i);
-		UnknownB02C90Class *child = e->Child;
+		ClientLegoClass *child = e->Child;  // NAME 2 builder
 		if (child) {
 			child->Unknown_08();
-			Unknown_10(child, i, 0);
+			Detach_Child(child, i, 0);
 			Owner->Client->Remove_Object(child->Owner->Get_Game_ID());
 			delete child;
 		} else if (e->Unknown3C) {
-			e->Unknown3C->Unknown_10(this, -1, -1);
+			e->Unknown3C->Detach_Child(this, -1, -1);
 		}
 	}
 }
 
 // 0x7251C0 (the fallback element's fields set again after its constructor, the matrix last: the client's store order)
-void UnknownB02C90Class::Unknown_04(int base_asset)
+void ClientLegoClass::Unknown_04(int base_asset)  // NAME 1 neutral
 {
 	static INIClass ini;
 	if (!ini.Is_Loaded()) {
@@ -91,7 +91,7 @@ void UnknownB02C90Class::Unknown_04(int base_asset)
 }
 
 // 0x725610
-bool UnknownB02C90Class::Unknown_0C(UnknownB02C90Class *child, int slot, int child_slot)
+bool ClientLegoClass::Attach_Child(ClientLegoClass *child, int slot, int child_slot)  // NAME 5 thunk probable; was Unknown_0C
 {
 	if (child) {
 		BufferStruct::ElementStruct *e = Buffer.Get(slot);
@@ -107,7 +107,7 @@ bool UnknownB02C90Class::Unknown_0C(UnknownB02C90Class *child, int slot, int chi
 				model->Add_Sub_Object_To_Bone(child_model, (b == NULL) ? -1 : b->Bone);
 			}
 			Matrix3D::Multiply(e->Transform, Unknown1C, &child->Unknown1C);
-			child->Unknown_14(this, slot, child_slot);
+			child->On_Attach(this, slot, child_slot);
 			if (child->Owner->Type != 29) {
 				float radius = child->Unknown_725C60(Vector3(0, 0, 0), child->Buffer.Radius);
 				child->Owner->Set_Radius(radius);
@@ -123,7 +123,7 @@ bool UnknownB02C90Class::Unknown_0C(UnknownB02C90Class *child, int slot, int chi
 }
 
 // 0x7257F0
-bool UnknownB02C90Class::Unknown_10(UnknownB02C90Class *child, int slot, int child_slot)
+bool ClientLegoClass::Detach_Child(ClientLegoClass *child, int slot, int child_slot)  // NAME 5 thunk probable; was Unknown_10
 {
 	if (child) {
 		if (slot == -1) {
@@ -148,7 +148,7 @@ bool UnknownB02C90Class::Unknown_10(UnknownB02C90Class *child, int slot, int chi
 			ce->Unknown3C = NULL;
 			child->Root = child->Owner;
 			child->Unknown1C.Make_Identity();
-			child->Unknown_18(this, slot, child_slot);
+			child->On_Detach(this, slot, child_slot);
 			if (child->Owner->Type != 29) {
 				float radius = child->Unknown_725C60(Vector3(0, 0, 0), child->Buffer.Radius);
 				child->Owner->Set_Radius(radius);
@@ -164,7 +164,7 @@ bool UnknownB02C90Class::Unknown_10(UnknownB02C90Class *child, int slot, int chi
 }
 
 // 0x725A90
-int UnknownB02C90Class::Get_Bone(int slot)
+int ClientLegoClass::Get_Bone(int slot)
 {
 	BufferStruct::ElementStruct *e = Buffer.Get(slot);
 	if (e == NULL) {
@@ -174,7 +174,7 @@ int UnknownB02C90Class::Get_Bone(int slot)
 }
 
 // 0x725AD0
-Matrix3D UnknownB02C90Class::Get_World_Transform()
+Matrix3D ClientLegoClass::Get_World_Transform()
 {
 	Matrix3D result(true);
 	Matrix3D::Multiply(Root->Unknown_28(true), Unknown1C, &result);
@@ -182,7 +182,7 @@ Matrix3D UnknownB02C90Class::Get_World_Transform()
 }
 
 // 0x725BF0
-void UnknownB02C90Class::Unknown_725BF0()
+void ClientLegoClass::Unknown_725BF0()  // NAME 1 neutral
 {
 	if (Owner->Type != 29) {
 		float radius = Unknown_725C60(Vector3(0, 0, 0), Buffer.Radius);
@@ -191,7 +191,7 @@ void UnknownB02C90Class::Unknown_725BF0()
 }
 
 // 0x725C60
-float UnknownB02C90Class::Unknown_725C60(const Vector3 &center, float radius)
+float ClientLegoClass::Unknown_725C60(const Vector3 &center, float radius)  // NAME 1 neutral
 {
 	for (int i = 0; i < Buffer.Count; i++) {
 		BufferStruct::ElementStruct *e = Buffer.Get(i);
@@ -211,7 +211,7 @@ float UnknownB02C90Class::Unknown_725C60(const Vector3 &center, float radius)
 }
 
 // (inline in 0x725E70, twice: room for one more element)
-static inline void Unknown_Grow(UnknownB02C90Class::BufferStruct *buffer)	// NAME 3 agree qwen+sonnet [buffer]: what 0x725E70 passes
+static inline void Unknown_Grow(ClientLegoClass::BufferStruct *buffer)	// NAME 3 agree qwen+sonnet [buffer, Unknown_Grow 3]: what 0x725E70 passes
 {
 	int count = buffer->Count + 1;
 	if (count >= buffer->Unknown04) {
@@ -219,10 +219,10 @@ static inline void Unknown_Grow(UnknownB02C90Class::BufferStruct *buffer)	// NAM
 		if (size < 10) {
 			size = 10;
 		}
-		UnknownB02C90Class::BufferStruct::ElementStruct *data = (UnknownB02C90Class::BufferStruct::ElementStruct *)new char[size * sizeof(UnknownB02C90Class::BufferStruct::ElementStruct)];
-		memset(data, 0, size * sizeof(UnknownB02C90Class::BufferStruct::ElementStruct));
+		ClientLegoClass::BufferStruct::ElementStruct *data = (ClientLegoClass::BufferStruct::ElementStruct *)new char[size * sizeof(ClientLegoClass::BufferStruct::ElementStruct)];  // NAME 1 neutral
+		memset(data, 0, size * sizeof(ClientLegoClass::BufferStruct::ElementStruct));
 		if (buffer->Data) {
-			memcpy(data, buffer->Data, buffer->Count * sizeof(UnknownB02C90Class::BufferStruct::ElementStruct));
+			memcpy(data, buffer->Data, buffer->Count * sizeof(ClientLegoClass::BufferStruct::ElementStruct));
 		}
 		delete buffer->Data;
 		buffer->Data = data;
@@ -231,7 +231,7 @@ static inline void Unknown_Grow(UnknownB02C90Class::BufferStruct *buffer)	// NAM
 }
 
 // 0x725E70
-bool UnknownB02C90Class::BufferStruct::Insert(const ElementStruct &element, int index)
+bool ClientLegoClass::BufferStruct::Insert(const ElementStruct &element, int index)  // NAME 2 builder
 {
 	if (index > Count) {
 		index = Count;
@@ -256,7 +256,7 @@ bool UnknownB02C90Class::BufferStruct::Insert(const ElementStruct &element, int 
 /*
 **	Notes
 **
-**	Client 0x725050-0x7260F0, an object of its own by the CRT initialiser table (SG, run 2026-11-18): UnknownB02C90Class's
+**	Client 0x725050-0x7260F0, an object of its own by the CRT initialiser table (SG, run 2026-11-18): ClientLegoClass's
 **	members (co.h; the attachment slots of a client object: constructor 0x725050, destructor 0x7250F0, 0x725120,
 **	0x7251C0 with its function-local INIClass and atexit stub 0x7255F0, 0x725610, 0x7257F0, 0x725A90, 0x725AD0, 0x725BF0, 0x725C60, 0x725E70), then <string>'s
 **	guarded initialiser 0x7260D0 (entry 573), before client.cpp's object (ClientClass's constructor 0x726100, its own

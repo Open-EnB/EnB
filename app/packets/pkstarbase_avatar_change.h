@@ -45,7 +45,7 @@ class StarbaseAvatarUpdatePacketClass : public VirtualPacketClass  // NAME 5 thu
 public:
 	StarbaseAvatarUpdatePacketClass(int avatar_id, float orient, Vector3 *position, int action_flag, int room);	// 0x8A3950  // NAME 1 [avatar_id, orient, position, action_flag, room]: the fields'
 	StarbaseAvatarUpdatePacketClass(PacketClass *raw);	// 0x8A3A40
-	virtual PacketClass *Encode();	// +0x04 0x8A3B30  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A3B30  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A9F0 (cpacket.cpp, register-only residue)
 	virtual int Get_Data_Size();	// +0x0C 0x8A3C50
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A3C70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -61,12 +61,12 @@ public:
 };
 
 // opcode 159 (0x009F, STARBASE_ROOM_CHANGE): vtable 0xB0B958, constructor 0x8A3D60, 0x18 bytes
-class StarbaseAvatarRoomChangePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class StarbaseAvatarRoomChangePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	StarbaseAvatarRoomChangePacketClass(int avatar_id, int new_room, int old_room);	// 0x8A3CE0
 	StarbaseAvatarRoomChangePacketClass(PacketClass *raw);	// 0x8A3D60
-	virtual PacketClass *Encode();	// +0x04 0x8A3E20  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A3E20  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868B80 (clientstub.cpp l.284)
 	virtual int Get_Data_Size();	// +0x0C 0x8A3F00
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A3F20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -82,7 +82,7 @@ class StarbaseAvatarRoomUpdatePacketClass : public VirtualPacketClass  // NAME 5
 public:
 	StarbaseAvatarRoomUpdatePacketClass(int avatar_id, int new_room, int old_room);	// 0x8A3F60
 	StarbaseAvatarRoomUpdatePacketClass(PacketClass *raw);	// 0x8A4020
-	virtual PacketClass *Encode();	// +0x04 0x8A40E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A40E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73AB50 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A41C0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A41E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

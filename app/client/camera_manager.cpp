@@ -95,13 +95,13 @@ CameraManagerClass::~CameraManagerClass()
 
 
 // 0x7992F0
-void CameraManagerClass::Unknown_7992F0()
+void CameraManagerClass::Do_Dock()
 {
 	if (Client->As_Space_Client() && Client->As_Space_Client()->Is_Incapacitated()) {
 		return;
 	}
 	if (Client->LoadingView) {
-		Client->LoadingView->Unknown_692160();
+		Client->LoadingView->Start_Loading();
 	}
 	int id = Client->DockTargetID;
 	FAIL_IF(id == -1) {return;}
@@ -117,7 +117,7 @@ void CameraManagerClass::Unknown_7993E0()
 		return;
 	}
 	if (Client->LoadingView) {
-		Client->LoadingView->Unknown_692160();
+		Client->LoadingView->Start_Loading();
 	}
 	int id = Client->Unknown13BC;
 	FAIL_IF(id == -1) {return;}
@@ -134,7 +134,7 @@ void CameraManagerClass::Unknown_7994D0()
 }
 
 // 0x799590
-void CameraManagerClass::Unknown_799590()
+void CameraManagerClass::Do_Takeoff()
 {
 	Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 27, Client->AvatarID, 0));
 }
@@ -332,16 +332,16 @@ void CameraManagerClass::Unknown_799E40()
 					Controllers[6]->Set_Flag(0);
 				} else {
 					Unknown_799DA0(&new_state, 0);
-					Unknown_7992F0();
+					Do_Dock();
 				}
 			}
 		} else {
 			Unknown_799DA0(&new_state, 0);
-			Unknown_7992F0();
+			Do_Dock();
 		}
 	} else if (Unknown_79B330(11)) {
 		Unknown_799DA0(&new_state, 0);
-		Unknown_7992F0();
+		Do_Dock();
 	} else if (Unknown_79B330(12)) {
 		if (Unknown_799DA0(&new_state, 6)) {
 			Controllers[6]->Set_Flag(1);
@@ -374,11 +374,11 @@ void CameraManagerClass::Unknown_799E40()
 	} else if (Unknown_79B330(17)) {
 		if (State != 0 && !Unknown_799DA0(&new_state, 9)) {
 			Unknown_799DA0(&new_state, 0);
-			Unknown_799590();
+			Do_Takeoff();
 		}
 	} else if (Unknown_79B330(18)) {
 		Unknown_799DA0(&new_state, 0);
-		Unknown_799590();
+		Do_Takeoff();
 	} else if (Unknown_79B330(19)) {
 		Unknown_799DA0(&new_state, 1);
 	} else if (Unknown_79B330(22)) {

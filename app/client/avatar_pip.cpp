@@ -22,16 +22,16 @@
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auth_product.h"
 // 0x7E3A20's avatar set-up (as 0x7E43E0, through a named conversion; expanded only there)
-static inline void Unknown_Set_Avatar(AvatarPipClass *pip, const RefCountPtr<AvatarClass> &avatar)	// NAME 1 neutral [avatar 3 agree]: neutral (D10)
+static inline void Unknown_Set_Avatar(AvatarPIPClass *pip, const RefCountPtr<AvatarClass> &avatar)	// NAME 1 neutral [avatar 3 agree, pip 2]: neutral (D10)
 {
-	pip->Unknown_7E4350();
+	pip->Remove_Avatar();
 	pip->Avatar = avatar;
 	RefCountPtr<RenderObjClass> model(avatar);	// NAME 3 agree qwen+sonnet
 	pip->Set_Model(model);
 }
 
 // @0x7E31B0
-AvatarPipClass::AvatarPipClass() :
+AvatarPIPClass::AvatarPIPClass() :
 	Client(NULL),
 	CloseUp(false)
 {
@@ -47,15 +47,15 @@ AvatarPipClass::AvatarPipClass() :
 }
 
 // @0x7E3410
-AvatarPipClass::~AvatarPipClass()
+AvatarPIPClass::~AvatarPIPClass()  // NAME 2 builder
 {
-	Unknown_7E4350();
+	Remove_Avatar();
 }
 
 // @0x7E35D0
-void AvatarPipClass::Unknown_7E35D0()
+void AvatarPIPClass::Clear()
 {
-	Unknown_7E4350();
+	Remove_Avatar();
 	Client = NULL;
 	Viewport = NULL;
 	Scene = NULL;
@@ -149,9 +149,9 @@ void AvatarPipClass::Unknown_7E35D0()
 
 
 // @0x7E36B0
-bool AvatarPipClass::Initialize(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg)
+bool AvatarPIPClass::Init(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg)
 {
-	Unknown_7E35D0();
+	Clear();
 	FAIL_IF(!vp) return(false);
 	FAIL_IF(!sclient) return(false);
 	Client = sclient;
@@ -197,7 +197,7 @@ bool AvatarPipClass::Initialize(SpaceClientClass *sclient, const RefCountPtr<Ren
 // @0x7E3A20
 // 0x7E3A20 (exact: the camera position by const reference, the delta from it; the clip distance's sum carries a (float)
 // cast, one more instruction before VC6's scheduler, which then pushes &lm before the last translation store as the client)
-bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *avatar)
+bool AvatarPIPClass::Update_Avatar(const char *name, unsigned id, AvatarClass *avatar)
 {
 	bool changed = false;
 	if (!Viewport) return(false);
@@ -270,7 +270,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 }
 
 // @0x7E4350
-void AvatarPipClass::Unknown_7E4350()
+void AvatarPIPClass::Remove_Avatar()
 {
 	if (Model) {
 		Light->Remove();
@@ -283,17 +283,17 @@ void AvatarPipClass::Unknown_7E4350()
 }
 
 // @0x7E43E0
-void AvatarPipClass::Set_Avatar(const RefCountPtr<AvatarClass> &avatar)
+void AvatarPIPClass::Set_Avatar(const RefCountPtr<AvatarClass> &avatar)
 {
-	Unknown_7E4350();
+	Remove_Avatar();
 	Avatar = avatar;
 	Set_Model(RefCountPtr<RenderObjClass>(avatar));
 }
 
 // @0x7E4520
 
-void AvatarPipClass::Set_Model(const RefCountPtr<RenderObjClass> &model) {
-	Unknown_7E4350(); if (model) { Model = model;
+void AvatarPIPClass::Set_Model(const RefCountPtr<RenderObjClass> &model) {
+	Remove_Avatar(); if (model) { Model = model;
 		Carrier->Set_Proxied_Object(Model.Peek());
 		Carrier->Set_Transform(Matrix3D(true));
 		Carrier->Add(Scene.Peek()); int polys;
@@ -307,7 +307,7 @@ void AvatarPipClass::Set_Model(const RefCountPtr<RenderObjClass> &model) {
 }
 
 // @0x7E4740
-void AvatarPipClass::Update_Camera(bool force)
+void AvatarPIPClass::Update_Camera(bool force)
 {
 	Vector3 pos = Viewport->Get_Position();
 	const AABoxClass &box = Viewport->Get_Bounding_Box();

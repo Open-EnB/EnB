@@ -7,14 +7,14 @@
 
 
 CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int flags) :
-	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
+	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
 	Checked(false)
 {
 	Update_Texture();
 }
 
 CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, unsigned int flags) :
-	ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
+	UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
 	Checked(false)
 {
 	Update_Texture();
@@ -27,7 +27,7 @@ CheckGadgetClass::~CheckGadgetClass()
 bool CheckGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (Is_Enabled() && (mask & (LEFTPRESS | RIGHTPRESS)) != 0) {
-		ButtonGadgetClass::Action(event, x, y, mask);
+		UIMeshBttnClass::Action(event, x, y, mask);
 		Checked = !Checked;
 		Update_Texture();
 		return(true);
@@ -59,5 +59,5 @@ void CheckGadgetClass::Update_Texture() {
 **	object, whose last pieces are the deque iterator constructor 0x7E7E00 (called only by emote_data's 0x7E6650) and the
 **	guarded std::ctype<unsigned short>::id initialiser 0x7E7E40 (guard 0xC416FC) that ends every object including
 **	<string>; 0x7E81B0 (tables 0xB07744 / 0xB07730) opens the next object. The scalar deleting destructor 0x7E7EF0 sits
-**	between the two constructors. Table 0xB075E4 (41 slots): ButtonGadgetClass's with +0x00 and +0x2C its own.
+**	between the two constructors. Table 0xB075E4 (41 slots): UIMeshBttnClass's with +0x00 and +0x2C its own.
 */

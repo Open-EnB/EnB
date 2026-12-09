@@ -49,7 +49,7 @@ struct UDPChannelClass		// NAME 1: describes what it is
 // The connection (0xD0 bytes; constructors 0x82C680 by name, 0x82C980 by address, 0x82CBF0 over
 // an accepted CordCon).
 class CritSec;
-class UDPConnectionClass : public ConnectionClass  // NAME 5: thunk order A, binary.md 5.11
+class UDPConnectionClass : public ConnectionClass  // NAME 5 thunk confirmed
 {
 public:
 	UDPConnectionClass(const char *host, unsigned short port, bool encrypt);	// 0x82C680
@@ -60,16 +60,16 @@ public:
 	virtual bool Send_Packet(VirtualPacketClass *source);						// +0x08 0x82DA20  // NAME 5 thunk confirmed [source 2]
 	virtual bool Send_Packet(PacketClass *packet);					// +0x04 0x82D980  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual VirtualPacketClass *Receive_Packet();										// +0x0C 0x82DB30  // NAME 5 thunk confirmed; was Receive
-	virtual unsigned int Get_Address();									// +0x10 0x82D190: the CordCon's address
+	virtual unsigned int Get_Remote_IP();  // NAME 2 builder: +0x10 0x82D190: the CordCon's address
 	virtual bool Connect(bool wait);									// +0x14 0x82D1B0
 	virtual bool Is_Connected();										// +0x18 0x82D320
 	virtual bool Close();											// +0x1C 0x82D3B0  // NAME 5 thunk confirmed; was Disconnect
 	virtual bool Is_Dead();												// +0x20 0x82D390
 	virtual bool Get_Stats(float *out_rate, float *in_rate, float *round_trip, float *window, float *in_flight, float *quality, int *idle);	// +0x2C 0x82D060
 
-	bool Try_Connect();													// 0x82D240: one step of the handshake  // NAME 2: what it does
+	bool Connect_Nonblocking();													// 0x82D240: one step of the handshake  // NAME 5 thunk probable; was Try_Connect
 	// The send core: Buffer's message (len bytes) on the channel channel names (0x82D420).
-	bool Send_Data(int len, int channel, int priority, bool reliable, bool close);	// NAME 2: what it does
+	bool Send(int len, int channel, int priority, bool reliable, bool close);  // NAME 5 thunk probable [len 2, channel 2, priority 2, reliable 2, close 2] ; was Send_Data
 	void Open_Fixed_Channel(int channel);								// 0x82D8C0 (channel -2 .. -15)  // NAME 3 agree qwen+sonnet: what it does
 	bool Is_Fixed_Channel(unsigned int channel);						// 0x82D940: the default or one of the 16  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_82DCB0();											// 0x82DCB0: no caller (Name = "unknown")  // NAME 1 [Unknown_82DCB0]: no caller, no string
@@ -119,18 +119,18 @@ public:
 };
 
 // The task that pumps the CordMgr (12 bytes, vtable 0xB0889C; constructor 0x82DCE0).
-class CordMgrTask : public KernelTaskClass  // NAME 5: thunk order A, binary.md 5.11
+class CordMgrTask : public KernelTaskClass  // NAME 5 thunk confirmed
 {
 public:
-	private: CordMgrTask();					// 0x82DCE0: makes the CordMgr  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual ~CordMgrTask(); public:		// +0x04 0x82DD70 / 0x82DDA0: deletes it  // NAME 5: thunk order confirmed, binary.md 5.11
+	private: CordMgrTask();					// 0x82DCE0: makes the CordMgr  // NAME 5 thunk confirmed
+	virtual ~CordMgrTask(); public:		// +0x04 0x82DD70 / 0x82DDA0: deletes it  // NAME 5 thunk confirmed
 	virtual void Run();					// +0x30 0x82DF90 ('CordMgr::Run')
-	virtual int Get_Run_Interval();			// +0x34 0x82E020 (100 ms)	// NAME 3 agree qwen+sonnet; was Get_Interval
+	virtual int Get_Interval();			// +0x34 0x82E020 (100 ms)	// NAME 5 thunk confirmed; was Get_Run_Interval
 	virtual bool Should_Delete();	// +0x44 0x82DE30 (false)	// NAME 5 thunk confirmed; was Delete_On_Remove
 
-	static CordMgrTask *Init();	// 0x82DE50: the task (added to the kernel) and the CordMgr, once  // NAME 2: what it does
+	static CordMgrTask *Get_Instance();	// 0x82DE50: the task (added to the kernel) and the CordMgr, once  // NAME 5 thunk probable; was Init
 	static CordMgr *Get_Mgr();			// 0x82DF40  // NAME 3 agree qwen+sonnet: what it returns
-	static void Shutdown_Task();		// 0x82DF60: deletes the task  // NAME 2: what it does
+	static void Shutdown_Instance();		// 0x82DF60: deletes the task  // NAME 5 thunk probable; was Shutdown_Task
 
 	static CordMgrTask *Task;		// 0xBF16C4  // NAME 2: what it holds
 	static CordMgr *Mgr;				// 0xBF16C0  // NAME 2: what it holds

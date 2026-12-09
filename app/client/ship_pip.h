@@ -32,14 +32,14 @@ class LightClass;
 class RenderObjClass;
 class LoginUnknown18Class;
 
-class ShipPIPClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11
+class ShipPIPClass : public GadgetClass  // NAME 5 thunk confirmed
 {
 public:
 	ShipPIPClass(int type);												// 0x80B2E0 (0 or 1, else G_ASSERT 'false'; ui_avatr.cpp passes 1)  // NAME 3 agree qwen+sonnet [type]: neutral
 	virtual ~ShipPIPClass();											// +0x00 0x80B520 (deleting 0x80B4F0; slot +0x80 inline)
 	// +0x04 GadgetClass's 0x65EF90; +0x08..+0x28 GadgetClass's inline defaults
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x80D5E0 (the drags: turn, pan, zoom; the software mouse's cursor)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
-	virtual bool Is_Over(float x, float y);							// +0x30 0x80D540 (the pointer over the picture: +0xA4 / +0xA8 from x * 640, y * 480)  // NAME 1 [x, y]: GadgetClass's  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Over(float x, float y);							// +0x30 0x80D540 (the pointer over the picture: +0xA4 / +0xA8 from x * 640, y * 480)  // NAME 5 thunk confirmed [x 1, y 1]: GadgetClass's
 	// +0x34 GadgetClass's 0x65F500; +0x38 / +0x3C defaults; +0x40 GadgetClass's 0x65F640; +0x44..+0x70 GadgetClass's
 	virtual void Unknown_74(int race);									// +0x74 0x80BAB0 (the two lights for the type, coloured by race: ui_avatr.cpp passes its race)  // NAME 3 agree qwen+sonnet [race]: what ui_avatr.cpp passes (its +0x108)
 	virtual void Unknown_78();											// +0x78 0x80CE10 (the frame: the float parent turns, the camera orbits / zooms / pans by +0xB8..+0xC8)
@@ -59,7 +59,7 @@ public:
 	LoginUnknown18Class *Unknown_80E7D0();								// 0x80E7D0 (the software mouse: PIPView's task's +0x18, or slot +0x30's +0x4C's +0x1274)
 
 	int Type;															// +0x30 (the constructor's: 0 or 1)  // NAME 3 agree qwen+sonnet: neutral (D10)
-	UIViewClass *PIPView;												// +0x34 (0x80C220: the view's slot +0x1C)  // NAME 2 builder: the FAIL_IF's
+	UIViewClass *PIPView;												// +0x34 (0x80C220: the view's slot +0x1C)  // NAME 5 assert: ship_pip.cpp l.253
 	RefCountPtr<CameraClass> Camera;									// +0x38 (0x80C220; slot +0x90 sets its transform)  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 	RefCountPtr<SimpleSceneClass> Scene;								// +0x3C (0x80C220; PIPView's 0x65B7A0 / 0x65B7E0)  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 	float Width;													// +0x40 the width (0x80C540; slot +0x30)	// NAME 3 agree qwen+sonnet; was Unknown040
@@ -93,7 +93,7 @@ public:
 	void Set_Zoom_Speed(float speed) { ZoomSpeed = speed; }				// NAME 2 builder [speed 2]: the member it sets
 	float PanX;													// +0xCC the pan x (0x80E020)	// NAME 3 agree qwen+sonnet; was Unknown0CC
 	float PanY;													// +0xD0 the pan y (0x80E020)	// NAME 3 agree qwen+sonnet; was Unknown0D0
-	RefCountPtr<RenderObjClass> FloatParent;							// +0xD4 'BONE_HOV01A' (0x80C220's G_ASSERT; the model on its bone 'NewShipScale')  // NAME 3 agree qwen+sonnet: the assert's
+	RefCountPtr<RenderObjClass> FloatParent;							// +0xD4 'BONE_HOV01A' (0x80C220's G_ASSERT; the model on its bone 'NewShipScale')  // NAME 5 assert: ship_pip.cpp l.267
 	RefCountPtr<RenderObjClass> Unknown0D8;								// +0xD8 (only released: 0x80C180, 0x80C220, the destructor; its type is not known)
 	bool Unknown0DC;													// +0xDC (slots +0x88 / +0x8C, type 1: the near view)
 	void Set_Near_View(bool on) { Unknown0DC = on; }					// (ui_avatr.cpp's 0x556B20 and ui_avatar_cust.cpp's 0x54DFE0 store through an inline setter: eax for the store)  // NAME 3 agree qwen+sonnet; was Set_Unknown0DC: neutral (D10): the member it sets; [on]: neutral

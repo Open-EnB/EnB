@@ -10,7 +10,7 @@
 
 class FontSys;					// fontmanager.h's (not included here: ui_chat_panel.cpp declares its own)
 class FontSysCursor;			// fontsys_cursor.h's
-class ButtonGadgetClass;		// gd_uimesh.h's
+class UIMeshBttnClass;		// gd_uimesh.h's
 class ChatWindowClass;			// chat_window.h's
 class ChatHistoryManager;		// unknown_67d430.h's: the chat panel's ring of chat lines (+0x13C)
 class ChatGadgetClass;		// chatgadg.cpp's text entry (0x80 bytes, constructor 0x65BFD0): the chat panel's +0x140
@@ -49,7 +49,7 @@ public:
 	virtual void Deactivate();							// +0x5C 0x570210 (deactivated)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Update_Render();							// +0x60 0x570340 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x570390 (the keys 1-6 and the sliders 8 on)  // NAME 2 d24 [key 3 agree]: override of the NAME 5 virtual
-	virtual void Add_Keys(ControlKeysManager *manager);	// +0x70 0x570510 (FAIL_IF '!manager' l.331)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	virtual void Install_Control_Keys(ControlKeysManager *manager);	// +0x70 0x570510 (FAIL_IF '!manager' l.331)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x5708F0 (FAIL_IF '!manager' l.343)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x570260 (onto the view: the windows into its scene)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual bool Load_Interface_Mesh(const char *name, const char *ini);	// +0x98 0x56F9F0 (G_ASSERT 'false' l.163: the model's parts)	// NAME 5 thunk confirmed [name 1, ini 1]; was Unknown_98
@@ -60,10 +60,10 @@ public:
 	virtual void Unknown_B0();							// +0xB0 0x570FF0 (the ring's newest line shown)
 	virtual void Set_Destination_Text(const char *text);			// +0xB4 0x571170 (FAIL_IF '!DestBttnText' l.425: 0x565C40's 'To %s:')  // NAME 5 thunk [text 3 agree]: neutral / thunk order probable, binary.md 5.11
 	virtual bool Unknown_B8(const char *command);					// +0xB8 0x5711C0 (0x5638E0 hands the chat text on: each window's Handle_Chat_Command)  // NAME 1 neutral [command 2]: Handle_Chat_Command's
-	virtual void Scroll_Up(int lines, unsigned int index);	// +0xBC 0x571860 (scrolled by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_BC
-	virtual void Scroll_Down(int lines, unsigned int index);	// +0xC0 0x5718B0 (scrolled back by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_C0
-	virtual void Page_Up(int pages, unsigned int index);	// +0xC4 0x571900 (scrolled by pages: the window's +0x48 lines)	// NAME 5 thunk probable [pages 1, index 1]; was Create_Slots
-	virtual void Page_Down(int pages, unsigned int index);	// +0xC8 0x571950 (scrolled back by pages)	// NAME 5 thunk probable [pages 1, index 1]; was Unknown_C8
+	protected: virtual void Scroll_Up(int lines, unsigned int index); public:	// +0xBC 0x571860 (scrolled by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_BC
+	protected: virtual void Scroll_Down(int lines, unsigned int index); public:	// +0xC0 0x5718B0 (scrolled back by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_C0
+	protected: virtual void Page_Up(int pages, unsigned int index); public:	// +0xC4 0x571900 (scrolled by pages: the window's +0x48 lines)	// NAME 5 thunk probable [pages 1, index 1]; was Create_Slots
+	protected: virtual void Page_Down(int pages, unsigned int index); public:	// +0xC8 0x571950 (scrolled back by pages)	// NAME 5 thunk probable [pages 1, index 1]; was Unknown_C8
 	virtual void Unknown_CC();							// +0xCC 0x570E40 (the viewport, the windows redrawn)
 
 	ChatGadgetClass *Unknown_570F20();				// 0x570F20 (0x63A100): the text entry while it has the focus
@@ -78,15 +78,15 @@ public:
 
 	void Unknown_571A70(ChatViewportStruct *vp);		// 0x571A70 (FAIL_IF '!vp' l.625: the rectangle from the bones)  // NAME 2 builder [vp]: the FAIL_IF's
 
-	ChatHistoryManager *ChatHistory;					// +0xA0  // NAME 3 agree qwen+sonnet: the assert's '!ChatHistory'
+	ChatHistoryManager *ChatHistory;					// +0xA0  // NAME 5 assert: ui_chat_window.cpp l.406
 	ChatGadgetClass *EntryGadget;						// +0xA4 (the text entry; the gadget 7)	// NAME 3 agree qwen+sonnet; was UnknownA4
-	std::vector<ChatWinStruct *> ChatWindows;			// +0xA8  // NAME 3 agree qwen+sonnet: the assert's '!ChatWindows.empty()'
+	std::vector<ChatWinStruct *> ChatWindows;			// +0xA8  // NAME 5 assert: ui_chat_window.cpp l.173
 	RefCountPtr<FontSys> UnknownB8;						// +0xB8 ('Chat_Line': the entry's text)
 	ChatViewportStruct Viewport;						// +0xBC ('chat_vp_tl', 'chat_vp_br')  // NAME 3 agree qwen+sonnet: neutral
 	RefCountPtr<RenderObjClass> TextBox;				// +0xD4 ('TEXTBOX')	// NAME 3 agree qwen+sonnet; was UnknownD4
 	RefCountPtr<FontSysCursor> EntryCursor;				// +0xD8 (the entry's cursor, 0x685680)	// NAME 3 agree qwen+sonnet; was UnknownD8
-	ButtonGadgetClass *DestButton;						// +0xDC ('DEST_BOX', the gadget 1)	// NAME 3 agree qwen+sonnet; was UnknownDC
-	RefCountPtr<FontSys> DestBttnText;					// +0xE0 ('Chat_Dest_Bttn')  // NAME 2 builder: the assert's '!DestBttnText'
+	UIMeshBttnClass *DestButton;						// +0xDC ('DEST_BOX', the gadget 1)	// NAME 3 agree qwen+sonnet; was UnknownDC
+	RefCountPtr<FontSys> DestBttnText;					// +0xE0 ('Chat_Dest_Bttn')  // NAME 5 assert: ui_chat_window.cpp l.425
 	bool IsHidden;										// +0xE4 (0x571210 flips it: the frame hidden)	// NAME 3 agree qwen+sonnet; was UnknownE4
 };
 

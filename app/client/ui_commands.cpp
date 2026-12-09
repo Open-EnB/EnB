@@ -217,7 +217,7 @@ void CommandsInterface::Process_Selection(int row)	// NAME 5 thunk confirmed; wa
 {
 	Selected = Top + row;
 	if ((unsigned int)Selected < Commands.size()) {
-		ManagedFontClass *font = TheFontManager->Find(InterfaceMesh.Peek());	// NAME 1: neutral (D10)
+		FontGroup *font = TheFontManager->Find(InterfaceMesh.Peek());	// NAME 1: neutral (D10)
 		if (font != NULL) {
 			font->Unknown_6D0A70("WRAP_DESC_TSI29A", Commands[Selected].Desc.c_str());
 		}

@@ -47,7 +47,7 @@ struct StarbaseShipCustGadgetStruct	// NAME 1: neutral (D10)
 class StarbaseShipCustomizeInterface : public MeshInterfaceClass, public Unknown620D20Class	// NAME 2 builder: the client's RTTI (0xB89BB0, among this file's strings: SignalBaseClass::MemberCallback<GadgetClass,StarbaseShipCustomizeInterface,...>, the FlashingGadgetEvent handler's)
 {
 public:
-	StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer);	// 0x6181B0 ('BUY_SHIP01'; sbaseview.cpp's 0x69F8F0)  // NAME 1 [view, layer]: as ui_avatar_cust.cpp's  // NAME 5: thunk order probable, binary.md 5.11
+	StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer);	// 0x6181B0 ('BUY_SHIP01'; sbaseview.cpp's 0x69F8F0)  // NAME 5 thunk probable [view 1, layer 1]: as ui_avatar_cust.cpp's
 	virtual ~StarbaseShipCustomizeInterface();			// 0x6186A0 (the deleting one 0x618540)
 	virtual void One_Time();							// +0x54 0x618CA0 (after construction: the description from the avatar, the preview, the decal library, page 0)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Update_Render();							// 0x6193A0 (every frame, then MeshInterfaceClass's 0x5BB660)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
@@ -69,7 +69,7 @@ public:
 	int Unknown_61BC50(short group);					// 0x61BC50 (the selected id of a group: as 0x625930)  // NAME 3 agree qwen+sonnet [group]: neutral
 	void Unknown_61BD80(int page);						// 0x61BD80 (a page's model, fonts and buttons: as ui_shipcust.cpp's 0x625A60)  // NAME 3 agree qwen+sonnet [page]: neutral
 	void Unknown_61BCE0(short group);					// 0x61BCE0 (a group's buttons unselected: as 0x6259C0)  // NAME 3 agree qwen+sonnet [group]: neutral
-	void Update_Button_States();								// 0x61D260 (the page's buttons from the description: as ui_shipcust.cpp's 0x6277A0)	// NAME 5 thunk probable; was Unknown_61D260
+	protected: void Update_Button_States(); public:								// 0x61D260 (the page's buttons from the description: as ui_shipcust.cpp's 0x6277A0)	// NAME 5 thunk probable; was Unknown_61D260
 	float *Unknown_61D180();							// 0x61D180 (the colour's palette position: as ui_shipcust.cpp's 0x627110)
 	Vector3 *Unknown_61D1C0();							// 0x61D1C0 (the colour: as 0x627160)
 	bool *Unknown_61D200();								// 0x61D200 (the setting's matte flag: as 0x6271A0)
@@ -80,7 +80,7 @@ public:
 	int *Unknown_61E8B0();								// 0x61E8B0 (the client's 0x74C960 for its avatar)  // NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed
 	void Unknown_61E8E0(bool any);						// 0x61E8E0 (the credits and cost texts: as ui_avatar_cust.cpp's 0x551520)  // NAME 3 agree qwen+sonnet [any]: as ui_avatar_cust.cpp's
 	void Unknown_61EF60();								// 0x61EF60 (the confirmation box: as ui_avatar_cust.cpp's 0x551900)
-	void Process_Confirmation();								// 0x61F0E0								// 0x61E8B0 (the client's 0x74C960 for its avatar)	// NAME 5 thunk probable; was Unknown_61F0E0
+	protected: void Process_Confirmation(); public:								// 0x61F0E0								// 0x61E8B0 (the client's 0x74C960 for its avatar)	// NAME 5 thunk probable; was Unknown_61F0E0
 	void Unknown_61F180();								// 0x61F180 (after the model changes)
 	void Unknown_61F690();								// 0x61F690 (RECUSTOMIZE_SHIP_DONE with the description)
 	void Unknown_61F1D0();								// 0x61F1D0 (STARBASE_REQUEST, action 11: as ui_avatar_cust.cpp's 0x551C80)
@@ -106,7 +106,7 @@ public:
 	std::map<int, StarbaseShipCustGadgetStruct> Gadgets;		// +0x2EC (as ui_shipcust.cpp's +0x238)  // NAME 3 agree qwen+sonnet: as ui_shipcust.h's
 	bool FontsLoaded;									// +0x2FC (the page's fonts loaded, as ui_shipcust.cpp's +0x248)	// NAME 3 agree qwen+sonnet; was Unknown2FC
 	UIAvatrPullClass *Unknown300;						// +0x300 the colour palette and its pull (as ui_shipcust.cpp's +0x24C)
-	RefCountPtr<TextureClass> ColorSliderTexture;		// +0x304  // NAME 2 builder: 0x61B760's G_ASSERT (l.1108)
+	RefCountPtr<TextureClass> ColorSliderTexture;		// +0x304  // NAME 5 assert: ui_ship_cust.cpp l.1108
 	FontSysEditGadget *NameGadget;						// +0x308 (the ship's name: 'NAME_buy_ship04')  // NAME 3 agree qwen+sonnet: as ui_shipcust.h's
 	int Unknown30C;										// +0x30C the part
 	int Unknown310;										// +0x310 the part's setting

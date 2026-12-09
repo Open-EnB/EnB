@@ -153,7 +153,7 @@ bool Unknown_5FAE70() { return false; }
 bool Unknown_5FAD50() { return false; }
 void Fail_If_Report(const char *expr, const char *, int line) { fprintf(Out, "fail_if %s (line %d)\n", expr, line); }
 // client_lego_impl.cpp's bone maps (tsk_smovie.cpp calls them; declared as far as these stand-ins need)
-void ClientLegoImplClass::Init_Bone_Maps(const std::string &ini) { fprintf(Out, "load assets %s\n", ini.c_str()); }
+void ClientLegoImplClass::Initialize(const std::string &ini) { fprintf(Out, "load assets %s\n", ini.c_str()); }
 void ClientLegoImplClass::Shutdown_Bone_Maps(void) { fprintf(Out, "free assets\n"); }
 
 static LoginTaskClass *Login;
@@ -197,12 +197,12 @@ LoginTaskClass::LoginTaskClass(int mode) : Ticket(0)
 	Login = this;
 	fprintf(Out, "login task mode %d\n", mode);
 }
-int LoginTaskClass::Get_Run_Interval() { return 0; }
+int LoginTaskClass::Get_Interval() { return 0; }
 // the rest of tsk_login.h's virtuals (not reached here)
 LoginTaskClass::~LoginTaskClass() {}
 bool LoginTaskClass::Yield_Focus() { return true; }
 void LoginTaskClass::Run() {}
-void LoginTaskClass::Pre_Run() {}
+void LoginTaskClass::Process_Input() {}
 void LoginTaskClass::Render() {}
 void LoginTaskClass::Unknown_48(AvatarDescriptionClass *, ShipCustomizationDesc *, int, bool) {}
 bool LoginTaskClass::Unknown_4C() { return false; }
@@ -219,11 +219,11 @@ void LoginTaskClass::Create_Character_View() {}
 // mclient.cpp's client: each script plays for 2 runs. A link-level stand-in, not mclient.h's class: it replaces mclient.obj
 // (whose ClientClass base pulls the client) with its own members, so the real header cannot declare it.
 static int Clients_Made;
-class MovieClientClass
+class ScriptedMovieClientClass  // NAME 5 thunk confirmed; was MovieClientClass
 {
 public:
-	MovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel);
-	~MovieClientClass();
+	ScriptedMovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel);
+	~ScriptedMovieClientClass();
 	virtual void Unknown_00();
 	virtual void Unknown_04();
 	virtual void Unknown_08();
@@ -243,18 +243,18 @@ public:
 	char Unknown[0x1178 - 4 - 16];
 };
 
-MovieClientClass::MovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel) :
+ScriptedMovieClientClass::ScriptedMovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel) :
 	Number(++Clients_Made), Runs(0), Unfocused(0), Loaded(false)
 {
 	fprintf(Out, "client %d made (task %s, kernel %s)\n", Number, task != NULL ? "ok" : "null", kernel == KernelClass::Get_Instance() ? "ok" : "other");
 }
-MovieClientClass::~MovieClientClass() { fprintf(Out, "client %d deleted\n", Number); }
-void MovieClientClass::Unknown_00() {}
-void MovieClientClass::Unknown_04() {}
-void MovieClientClass::Unknown_08() {}
-void MovieClientClass::Unknown_0C() {}
-void MovieClientClass::Process_Messages() {}
-void MovieClientClass::Unknown_14(bool focused)
+ScriptedMovieClientClass::~ScriptedMovieClientClass() { fprintf(Out, "client %d deleted\n", Number); }
+void ScriptedMovieClientClass::Unknown_00() {}
+void ScriptedMovieClientClass::Unknown_04() {}
+void ScriptedMovieClientClass::Unknown_08() {}
+void ScriptedMovieClientClass::Unknown_0C() {}
+void ScriptedMovieClientClass::Process_Messages() {}
+void ScriptedMovieClientClass::Unknown_14(bool focused)
 {
 	if (!focused) {
 		Unfocused++;				// the task's Run in the background (while the intro plays)
@@ -265,14 +265,14 @@ void MovieClientClass::Unknown_14(bool focused)
 	}
 	fprintf(Out, "client %d run %d (focused)\n", Number, Runs);
 }
-void MovieClientClass::Load_Movie(const char *filename)
+void ScriptedMovieClientClass::Load_Movie(const char *filename)
 {
 	Loaded = true;
 	fprintf(Out, "client %d loads %s (%s background runs before)\n", Number, filename, Unfocused > 0 ? "some" : "no");
 }
-void MovieClientClass::Handle_Input(KernelEventClass event) { fprintf(Out, "client %d key 0x%X\n", Number, event.Key); }
-void MovieClientClass::Render() { fprintf(Out, "client %d render\n", Number); }
-bool MovieClientClass::Is_Done() { return Runs >= 2; }
+void ScriptedMovieClientClass::Handle_Input(KernelEventClass event) { fprintf(Out, "client %d key 0x%X\n", Number, event.Key); }
+void ScriptedMovieClientClass::Render() { fprintf(Out, "client %d render\n", Number); }
+bool ScriptedMovieClientClass::Is_Done() { return Runs >= 2; }
 
 // ------------------------------------------------------------------------- the test
 
@@ -335,13 +335,13 @@ int Tasks_Test(FILE *out, const char *bik)
 	kernel->Add_Task(movie);
 	fprintf(Out, "set focus movie: %d\n", (int)kernel->Set_Focus(movie));
 	ScriptedMovieTaskClass *smovie = new ScriptedMovieTaskClass("moviescript", 1);
-	bool ok = smovie->Init(kernel);
+	bool ok = smovie->Initialize(kernel);
 	fprintf(Out, "smovie init: %d, clients %d\n", (int)ok, (int)smovie->Clients.size());
 	kernel->Add_Task(smovie);
 	MainMenuTaskClass *menu = new MainMenuTaskClass;
 	kernel->Add_Task(menu);
 	fprintf(Out, "focus %s\n", Focus_Name(kernel, movie, smovie, menu));
-	fprintf(Out, "movie interval %d\n", movie->Get_Run_Interval());
+	fprintf(Out, "movie interval %d\n", movie->Get_Interval());
 
 	// the movie plays: the focused task's Render advances it (the smovie's clients run unfocused)
 	int cycles = 0;

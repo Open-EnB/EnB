@@ -19,7 +19,7 @@ PxProcessNode::~PxProcessNode()
 }
 
 // 0x4559B0
-void PxProcessNode::Remove()
+void PxProcessNode::Unlink()
 {
 	Prev->Next = Next; Next->Prev = Prev; Prev = NULL; Next = NULL;
 }
@@ -38,13 +38,13 @@ PxProcessList::PxProcessList()
 PxProcessList::~PxProcessList()
 {
 	FAIL_IF(Root.Next != &Root) {
-		while (Root.Next != &Root) Root.Next->Remove();
+		while (Root.Next != &Root) Root.Next->Unlink();
 	}
 	Root.Prev = NULL; Root.Next = NULL;
 }
 
 // 0x455B70
-void PxProcessList::Add(PxProcessNode *node)
+void PxProcessList::Insert(PxProcessNode *node)  // NAME 5 thunk probable [node 2]
 {
 	FAIL_IF(!node) return;
 	FAIL_IF(node->Next || node->Prev) return;
@@ -60,14 +60,14 @@ void PxProcessList::Remove(PxProcessNode *node)
 
 	FAIL_IF(!node) return;
 	FAIL_IF(node->Next == 0 || node->Prev == 0) return;
-	node->Remove();
+	node->Unlink();
 }
 
 // 0x455C80
 void PxProcessList::Remove_All()
 {
 	while (Root.Next != &Root) {
-		Root.Next->Remove();
+		Root.Next->Unlink();
 	}
 }
 
@@ -80,7 +80,7 @@ void PxProcessList::Process()
 }
 
 // 0x455CF0
-PxProcessList *PxProcessList::Get_Current()
+PxProcessList *PxProcessList::Get_Instance()
 {
 	return(Stack.back());
 }
@@ -114,7 +114,7 @@ PxProcessStack::PxProcessStack(const std::allocator<PxProcessList *> &alloc) : s
 ** Use in the retail client: ClientClass's constructor 0x726100 makes the list and its destructor deletes it;
 ** SpaceClientClass::Init 0x741180, Shutdown 0x741BB0 and Do_Frame 0x742B60 push it at their start and pop it at their end
 ** (sclient.cpp calls them as PxProcessList::Push / Pop). px_callback_accurate.cpp's callbacks
-** (0x44E470-0x44F6E0, 0x452AF0, 0x452B40) add and remove themselves on Get_Current(). Process 0x455CC0 and
+** (0x44E470-0x44F6E0, 0x452AF0, 0x452B40) add and remove themselves on Get_Instance(). Process 0x455CC0 and
 ** Remove_All 0x455C80 have no call, jump or pointer reference (their thunks 0x40B52D / 0x410EF1 included): the nodes
 ** are kept but never processed.
 */

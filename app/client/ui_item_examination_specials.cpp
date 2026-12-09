@@ -6,7 +6,7 @@
 #include <algorithm>
 
 UIItemExaminationSpecialsClass::UIItemExaminationSpecialsClass(GadgetCollectionInterface *listener) :
-	DynamicWindowBackgroundClass("ITEM_EXAMINATION_SPECIALS", 6),
+	BackgroundDynamicWindow("ITEM_EXAMINATION_SPECIALS", 6),
 	Listener(listener)
 {
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
@@ -19,7 +19,7 @@ UIItemExaminationSpecialsClass::UIItemExaminationSpecialsClass(GadgetCollectionI
 
 UIItemExaminationSpecialsClass::~UIItemExaminationSpecialsClass()
 {
-	List->Remove_All_Children(true);
+	List->Remove_All(true);
 	Set_Contents(NULL);
 	Specials.clear();
 	List = NULL;
@@ -42,7 +42,7 @@ void UIItemExaminationSpecialsClass::Rebuild()
 
 void UIItemExaminationSpecialsClass::Clear()
 {
-	List->Remove_All_Children(true);
+	List->Remove_All(true);
 	Specials.clear();
 }
 
@@ -67,7 +67,7 @@ UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCoun
 	std::string tooltip = special->Get_Tooltip();
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
-		Gadget->Set_Unknown14(tooltip.c_str());
+		Gadget->Set_ToolTip(tooltip.c_str());
 		Gadget->Unknown2C_06 = false;
 		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -2);
 	}
@@ -80,7 +80,7 @@ UIItemExaminationSpecialRowClass::~UIItemExaminationSpecialRowClass()
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
-	Remove_All_Children(true);
+	Remove_All(true);
 }
 
 /*

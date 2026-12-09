@@ -6,7 +6,7 @@
 
 
 ScreenGadget::ScreenGadget(int arg) :  // NAME 5 thunk confirmed
-	RectangleGadgetClass(0, 0, 640, 480, arg)
+	Gadget2DClass(0, 0, 640, 480, arg)
 {
 	Set_Last_Sort_Group(true);
 }

@@ -11,7 +11,7 @@
 // @0x65B930
 // The rectangles are TRect<float> (each built in a 16-byte temporary and copied whole, 0x65BA41); Inside is cleared after the inner one (its store before the inner copy, 0x65BAAE)
 CamCtlGadgetClass::CamCtlGadgetClass(CamCtlControlClass *control, const Rect &outer, const Rect &inner) :
-	RectangleGadgetClass(outer.X, outer.Y, outer.Width, outer.Height, 0x80),
+	Gadget2DClass(outer.X, outer.Y, outer.Width, outer.Height, 0x80),
 	Control(control),
 	Inside(false),
 	OuterRect(0.0f, 0.0f, 0.0f, 0.0f),
@@ -85,8 +85,8 @@ bool CamCtlGadgetClass::Clicked_On(KernelEventClass *event, float x, float y, un
 ** Reconstruction notes
 ** - The object: 0x65B930-0x65BDD4 (__FILE__ 'e:\build\beta\G\app\Client\camctl.cpp', the constructor's four
 **   asserts on lines 30-33), after uiview.cpp's (to 0x65B920) and before chatgadg.cpp's, which opens with its
-**   PermStringInit initialiser 0x65BE50. Its table 0xAF98C4 overrides RectangleGadgetClass's slots +0x00, +0x34
-**   and +0x50; the rest are GadgetClass's and RectangleGadgetClass's. 0x65BBC0 (RectangleGadgetClass's implicit
+**   PermStringInit initialiser 0x65BE50. Its table 0xAF98C4 overrides Gadget2DClass's slots +0x00, +0x34
+**   and +0x50; the rest are GadgetClass's and Gadget2DClass's. 0x65BBC0 (Gadget2DClass's implicit
 **   destructor, the constructor's unwind) and 0x65BBE0 (this class's) are each a jmp to ~GadgetClass: the class
 **   declares no destructor (a declared empty one stores the table first: 11 bytes).
 ** - Nothing in the client constructs it (no caller of 0x65B930 or of its thunk): a gadget left in.

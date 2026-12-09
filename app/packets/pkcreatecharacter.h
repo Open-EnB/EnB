@@ -26,7 +26,7 @@ public:
 	CreateCharacterPacketClass(PacketClass *raw);	// 0x85C5F0	// NAME 3 agree qwen+sonnet
 	virtual ~CreateCharacterPacketClass();	// +0x00 0x85C7D0 / 0x85CF80
 	CreateCharacterPacketClass(int unknown0C, int unknown10, const char *name, __int64 unknown60, const AvatarDescriptionClass *desc, const ShipCustomizationDesc &ship, bool unknown14);	// 0x85C800	// NAME 1 neutral [unknown0C 1, unknown10 1, name 2, unknown60 1, desc 2, ship 2, unknown14 1]
-	virtual PacketClass *Encode();	// +0x04 0x85D000  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x85D000  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868040 (clientstub.cpp l.104)
 	virtual int Get_Data_Size();	// +0x0C 0x85D110
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85D140  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

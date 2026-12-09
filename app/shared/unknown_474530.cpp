@@ -348,7 +348,7 @@ void Unknown_477E20(std::vector<Vector3> verts)
 }
 
 // The strips run forward and back on alternate rows (an int flag); the edge buffers' fans per side
-void LandClass::Build_Index_Buffers(int size)	// NAME 2 builder [size 2]
+void LandClass::Generate_Index_Buffers(int size)	// NAME 2 builder [size 2]
 {
 	int level = MAX_LOD_LEVELS - 1;	// NAME 2 builder
 	do {
@@ -450,7 +450,7 @@ struct LandDecorationRecordStruct
 	float							Scale;
 };
 
-void LandClass::Load_Prototype_Names(std::vector<std::string> &names, INIClass &ini, const char *section)
+void LandClass::Load_Prototypes(std::vector<std::string> &names, INIClass &ini, const char *section)  // NAME 5 thunk probable [names 2, ini 2, section 2]
 {
 	int count = ini.Get_Int(section, "NUM_PROTOS", 0);
 	for (int i = 0; i < count; i++) {
@@ -462,7 +462,7 @@ void LandClass::Load_Prototype_Names(std::vector<std::string> &names, INIClass &
 	}
 }
 
-// 0x478B50: Load_Prototype_Names 0x478970, which nothing calls in the client, is inlined here (the level that
+// 0x478B50: Load_Prototypes 0x478970, which nothing calls in the client, is inlined here (the level that
 // leaves the string's assign and the names' insert out of line); the two early returns give the client's frame
 // (the ini below the section counter, D252)
 void LandClass::Load_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename)
@@ -471,7 +471,7 @@ void LandClass::Load_Decorations_Ini(std::vector<std::string> &names, std::vecto
 	char section[256];
 	ini.Load(filename);
 	if (!ini.Is_Loaded()) return;
-	Load_Prototype_Names(names, ini, "Prototypes");
+	Load_Prototypes(names, ini, "Prototypes");
 	unsigned int proto_count = names.size();
 	if (proto_count == 0) return;
 	int n = 0;
@@ -646,7 +646,7 @@ struct DecorationVertexStruct	// NAME 3 agree qwen+sonnet; was LandDecorationVer
 
 // 0x479D00. The names pushed as names.push_back(name) (the string built by the implicit conversion: the client re-leas
 // the temporary for insert) and the decoration added as insert(end(), 1, x), the insert 0x47D930 the client calls (one
-// layer less: the decorations' destructor inlines its _Destroy as the client's). Read from the client: Load_Prototype_Names 0x478970 inlined, the prototype count in a local, a counted loop, the
+// layer less: the decorations' destructor inlines its _Destroy as the client's). Read from the client: Load_Prototypes 0x478970 inlined, the prototype count in a local, a counted loop, the
 // transform as an identity Matrix3D turned by Rotate_Z (c + 0, 0 - s, s + 0, c - 0 sign for sign) and copied, the sea
 // test through the accessors (docs/attempts/479D00/l20_decode.txt, attempts.csv 0x479D00)
 void LandClass::Generate_Decorations(int set)
@@ -662,7 +662,7 @@ void LandClass::Generate_Decorations(int set)
 	float min_scale = ini.Get_Float(section, "MIN_SCALE", 1.0f);
 	float max_scale = ini.Get_Float(section, "MAX_SCALE", 2.0f);
 	std::vector<std::string> names;
-	Load_Prototype_Names(names, ini, section);
+	Load_Prototypes(names, ini, section);
 	int proto_count = names.size();
 	if (proto_count <= 0) {
 		return;

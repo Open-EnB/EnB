@@ -65,7 +65,7 @@ void MeshInterfaceClass::Deactivate()
 {
 	InterfaceSortScopeClass sort(this);
 
-	InterfaceMesh->Unknown_5B92B0();
+	InterfaceMesh->Remove();
 	InterfaceMemberClass::Deactivate();
 }
 

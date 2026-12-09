@@ -83,11 +83,11 @@ class CharacterViewClass : public UIViewClass	// NAME 1 [CharacterViewClass]: th
 public:
 	CharacterViewClass(LoginTaskClass *task, int mode);	// 0x678450 (Create_Character_View 0x769D60 passes its Step)  // NAME 2 [mode]: the FAIL_IF's 'mode'
 	// +0x00 the implicit destructor 0x678970 (it stores no vtable; deleting 0x678820)
-	virtual void Init();							// +0x04 0x678B70 (the constructor calls it: the scenes, cameras, music, env maps)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Init_Interface();							// +0x08 0x679160: the mode's screen  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Render(bool on);					// +0x0C 0x679930 (LoginTaskClass::Render passes true): the frame  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Shutdown();							// +0x10 0x679510 Shutdown (LoginTaskClass::Delete_Character_View)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_18(bool on);					// +0x18 0x67A210 (the screen's +0x58 when on, +0x5C when not)  // NAME 1 [on]: what it selects
+	virtual void Init();							// +0x04 0x678B70 (the constructor calls it: the scenes, cameras, music, env maps)  // NAME 5 thunk confirmed
+	virtual void Init_Interface();							// +0x08 0x679160: the mode's screen  // NAME 5 thunk confirmed
+	virtual int Render(bool on);					// +0x0C 0x679930 (LoginTaskClass::Render passes true): the frame  // NAME 5 thunk confirmed [on 1]
+	virtual void Shutdown();							// +0x10 0x679510 Shutdown (LoginTaskClass::Delete_Character_View)  // NAME 5 thunk confirmed
+	virtual void On_Focus(bool on);					// +0x18 0x67A210 (the screen's +0x58 when on, +0x5C when not)  // NAME 5 thunk confirmed [on 1] ; was Unknown_18
 	virtual CharacterViewClass *Unknown_28() { return(this); }		// +0x28 0x6787E0 (the screens' views give the character view)  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual int Unknown_5C() { return(0); }				// +0x5C 0x678800
 
@@ -102,7 +102,7 @@ public:
 	void Set_Unknown1CD(bool on) { Unknown1CC[1] = on; }	// (ui_avatr.cpp's 0x554E80 sets +0x1CD through it: the client's eax)  // NAME 1 [Set_Unknown1CD, on]: neutral (D10)
 	LayerClass *Get_Layer() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 3 agree qwen+sonnet; was Get_Unknown070: neutral (D10)
 	EnvironmentMapManagerClass *Peek_Environment_Map_Manager() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370, charview.cpp's 0x67A440 and avatar cache read +0x3A4 through it)  // NAME 2 builder: what it returns, as SpaceClientClass's
-	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
+	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 5 thunk probable [desc 1]
 	void Set_Ship_Desc(const ShipCustomizationDesc &desc) { ShipDesc = desc; }	// (ui_avsel.cpp's 0x55D060 copies +0x244 through it: the copy one inline level deep, 0x55D8A0 out of line)  // NAME 3 agree qwen+sonnet [desc 2]; was Set_Unknown244: what it stores
 
 	void Unknown_67A250();								// 0x67A250 (every +0x1CC set: 0x67A9B0)
@@ -127,7 +127,7 @@ public:
 	void Unknown_67B090();								// 0x67B090 (the narrator's walk; inlined in the frame)
 	void Unknown_67B120();								// 0x67B120 (the narrator's idle; inlined in the frame)
 	void Play_Music(const char *name);				// 0x67B1A0 (the music: the old one stopped, name looped)	// NAME 5 thunk probable [name 1]; was Unknown_67B1A0
-	void Stop_Music();								// 0x67B220 (the music stopped)	// NAME 5 thunk probable; was Unknown_67B220
+	protected: void Stop_Music(); public:								// 0x67B220 (the music stopped)	// NAME 5 thunk probable; was Unknown_67B220
 	void Unknown_67B320();								// 0x67B320 (the two avatars of +0x1A4 off the platform and released)
 	void Unknown_67B390(int race, int profession);		// 0x67B390 (the cached male and female avatars of +0x3B8 onto the platform)  // NAME 1 [race, profession]: the cache's indices
 	void Unknown_67B750();								// 0x67B750 (the lights of +0x3A8 released)
@@ -140,7 +140,7 @@ public:
 	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380 (+0x4B0)  // NAME 1 [in, index]: neutral
 	void Unknown_67B270();								// 0x67B270 ('Are you sure you want to quit?')
 	bool Unknown_67B2B0();								// 0x67B2B0 (the quit box answered: yes kills the kernel, no returns true)
-	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'NarratorRObj': the narrator made, walking on)  // NAME 5: thunk order probable, binary.md 5.11
+	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'NarratorRObj': the narrator made, walking on)  // NAME 5 thunk probable
 	void Unknown_67B4F0(bool on);						// 0x67B4F0 (the model of type 4's 'platform' shown, or hidden)  // NAME 1 [on]: what it selects
 	void Unknown_67C440(int index, bool now);			// 0x67C440 (+0x4D4 the colour index of 0xBE6018's three; with now, +0x4C8 too)  // NAME 1 [index, now]: what they select
 	void Stop_Speech();								// 0x67C7B0 (the dialog stopped, the queue +0x4E0 emptied)	// NAME 5 thunk probable; was Unknown_67C7B0
@@ -154,7 +154,7 @@ public:
 	void Unknown_67C4C0(const Vector3 &color, bool now);	// 0x67C4C0 (no caller: +0x4D4 set to the colour; with now, +0x4C8 too)  // NAME 1 [color, now]: as 0x67C440's
 	void Unknown_Inline_Platform();					// (inline in the frame 0x679930: the platform turned by +0x1A0)  // NAME 1: neutral (D10)
 	void Queue_Speech(std::string name);				// 0x67C920 (ui_avsel / ui_avatr screens: a dialog queued on +0x4E0; an empty name is dropped)	// NAME 5 thunk probable [name 1]; was Unknown_67C920
-	void Unknown_67CBD0();								// 0x67CBD0 (the frame, first: the next queued dialog when none plays)
+	void Process_Speech();								// 0x67CBD0 (the frame, first: the next queued dialog when none plays)  // NAME 5 thunk probable; was Unknown_67CBD0
 	void Unknown_67CD40();								// 0x67CD40 (no caller: the queue +0x4E0 emptied, as 0x67C7B0 without the dialog stop)
 	// 0x67CEF0: the deque's pop_front, out of line (Shutdown)
 

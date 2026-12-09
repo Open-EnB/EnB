@@ -25,7 +25,7 @@ struct ChatWinSplitResizeStruct	// NAME 1: neutral (D10)
 
 // The split chat window (0x120 bytes; constructor 0x571F00, table 0xAF052C: slots +0x00 0x572010, +0x54 0x5723B0,
 // +0x58 0x572DE0, +0x5C 0x572E00, +0x60 0x572E20, +0x68 0x572EE0, +0xA8 0x573220)
-class ChatWindowSplitInterface : public ChatWindowInterface  // NAME 5: thunk order A, binary.md 5.11
+class ChatWindowSplitInterface : public ChatWindowInterface  // NAME 5 thunk confirmed
 {
 public:
 	ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit, int kind);	// 0x571F00 (0x56C180: the panel's +0x13C, +0x140 and the kind 0..2)  // NAME 1 neutral [client 1, history 1, edit 1, kind 1]: what 0x56C180 passes
@@ -40,7 +40,7 @@ public:
 	void Unknown_5732A0(unsigned int size, unsigned int split);	// 0x5732A0 (FAIL_IF '!AnimCombo' l.331: the two values clamped, the animations' frames set)  // NAME 1 [size, split]: the options they are saved as
 
 	int Kind;										// +0xE8 (the kind: 0 'ChatWinSplit_None', 1 'ChatWinSplit_Vert', 2 'ChatWinSplit_Horz')	// NAME 3 agree qwen+sonnet; was UnknownE8
-	HAnimComboClass *UnknownEC;							// +0xEC (the frame's animation combo: the two resize animations)
+	HAnimComboClass *AnimCombo;							// +0xEC (the frame's animation combo: the two resize animations)  // NAME 5 assert: ui_chat_window_split.cpp l.331; was UnknownEC
 	ChatWinSplitResizeStruct SizeHandle;					// +0xF0 (the size: saved as the option '<prefix>Size')	// NAME 3 agree qwen+sonnet; was UnknownF0
 	ChatWinSplitResizeStruct SplitHandle;				// +0x104 (the split: saved as the option '<prefix>Split')	// NAME 3 agree qwen+sonnet; was Unknown104
 	bool IsHorizontal;									// +0x118 (the kind is 2)	// NAME 3 agree qwen+sonnet; was Unknown118

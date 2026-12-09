@@ -14,14 +14,14 @@ public:
 	DataNode<GClassRelationNode *> Targets;			// +0x20 (the relations' Secondary nodes)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
-class GClassRelationTableClass	// NAME 1: neutral (D10): table 0xAEAB78
+class IDManagerClass  // NAME 5 thunk confirmed; was GClassRelationTableClass
 {
 public:
-	GClassRelationTableClass() { NextId = 1; }		// 0x4A26E0 (in the body: the client stores it after the table)
-	virtual ~GClassRelationTableClass() {}			// 0x4A27B0
+	IDManagerClass() { NextId = 1; }  // NAME 2 builder: 0x4A26E0 (in the body: the client stores it after the table)
+	virtual ~IDManagerClass() {}  // NAME 2 builder: 0x4A27B0
 
 	int Add();										// 0x4A2890 (a new entry; its number)  // NAME 3 agree qwen+sonnet: neutral (D10)
-	void Remove(int id);							// 0x4A2A40 (the entry's relations deleted)  // NAME 1 [id]: neutral; NAME 1: neutral (D10)
+	void Remove_ID(int id);							// 0x4A2A40 (the entry's relations deleted)  // NAME 5 thunk probable [id]; was Remove
 	GClassRelationEntryClass *Find(int id);			// 0x4A2B90  // NAME 3 agree qwen+sonnet: neutral (D10)
 	void Set(int from, int to, int value);			// 0x4A2BD0 (0: the relation deleted)  // NAME 1 [from, to, value]: neutral; NAME 1: neutral (D10)
 	int Get(int from, int to);						// 0x4A2EF0  // NAME 1 [from, to]: neutral; NAME 1: neutral (D10)
@@ -30,17 +30,17 @@ public:
 	int NextId;										// +0x20  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
-static GClassRelationTableClass _Relations;			// 0xBE3A40  // NAME 1: neutral (D10)
-GClassRelationTableClass *Unknown_B72F54 = &_Relations;	// 0xB72F54  // NAME 1: neutral (D10): its address
+static IDManagerClass _Relations;			// 0xBE3A40  // NAME 1: neutral (D10)
+IDManagerClass *Unknown_B72F54 = &_Relations;	// 0xB72F54  // NAME 1: neutral (D10): its address
 
-int GClassRelationTableClass::Add()
+int IDManagerClass::Add()
 {
 	GClassRelationEntryClass *entry = new GClassRelationEntryClass(NextId);
 	Entries.Add_Head(entry);
 	return(NextId++);
 }
 
-void GClassRelationTableClass::Remove(int id)
+void IDManagerClass::Remove_ID(int id)  // NAME 2 builder
 {
 	GClassRelationEntryClass *entry = Find(id);
 	if (entry != NULL) {
@@ -59,7 +59,7 @@ void GClassRelationTableClass::Remove(int id)
 	}
 }
 
-GClassRelationEntryClass *GClassRelationTableClass::Find(int id)
+GClassRelationEntryClass *IDManagerClass::Find(int id)  // NAME 2 builder [id 1]
 {
 	if (Entries.First()->Is_Valid()) {
 		for (GClassRelationEntryClass *entry = Entries.First(); entry != NULL; entry = (GClassRelationEntryClass *)entry->Next()) {
@@ -71,7 +71,7 @@ GClassRelationEntryClass *GClassRelationTableClass::Find(int id)
 	return(NULL);
 }
 
-void GClassRelationTableClass::Set(int from, int to, int value)
+void IDManagerClass::Set(int from, int to, int value)
 {
 	GClassRelationEntryClass *source = Find(from);
 	if (source == NULL) {
@@ -100,7 +100,7 @@ void GClassRelationTableClass::Set(int from, int to, int value)
 	}
 }
 
-int GClassRelationTableClass::Get(int from, int to)
+int IDManagerClass::Get(int from, int to)
 {
 	GClassRelationEntryClass *source = Find(from);
 	if (source != NULL) {

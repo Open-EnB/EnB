@@ -26,7 +26,7 @@ PxCallback *Unknown_452140(int type, PxObject *object, PxCallbackFunction callba
 				box = box_callback;
 			}
 			box->Set_Test(5);
-			box->Set_Mask(5);
+			box->Set_Interest(5);
 			return(result);
 		}
 		case PX_CALLBACK_CONSERVATIVE:
@@ -45,7 +45,7 @@ PxCallback *Unknown_452140(int type, PxObject *object, PxCallbackFunction callba
 				box = box_callback;
 			}
 			box->Set_Test(3);
-			box->Set_Mask(3);
+			box->Set_Interest(3);
 			return(result);
 		}
 		case PX_CALLBACK_ACCURATE:
@@ -75,7 +75,7 @@ PxCallback *Unknown_452460(int type, PxObject *object, PxCallbackFunction callba
 				box = box_callback;
 			}
 			box->Set_Test(5);
-			box->Set_Mask(5);
+			box->Set_Interest(5);
 			return(result);
 		}
 		case PX_CALLBACK_CONSERVATIVE:
@@ -92,7 +92,7 @@ PxCallback *Unknown_452460(int type, PxObject *object, PxCallbackFunction callba
 				box = box_callback;
 			}
 			box->Set_Test(3);
-			box->Set_Mask(3);
+			box->Set_Interest(3);
 			return(result);
 		}
 		case PX_CALLBACK_ACCURATE:

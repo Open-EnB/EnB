@@ -653,7 +653,7 @@ void ShipCustomizeInterface::Update_Render()
 		bool changed = NameGadget->Dirty;
 		NameGadget->Dirty = false;
 		if (changed) {
-			_snprintf(Desc.Ship_Name, 0x1A, "%s", NameGadget->Get_Text());
+			_snprintf(Desc.Ship_Name, 0x1A, "%s", NameGadget->Get_String());
 			Update_Name_Color();
 			NameGadget->Dirty = true;
 		}
@@ -838,8 +838,8 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown_624AE0("NAME_fa_ship04", false);
 
-			char *text = NameGadget->Get_Text();
-			if (text != NULL && strlen(text) != 0) { NameGadget->Set_Text(text, 0); } else { NameGadget->Set_Text(NULL, 0); }
+			char *text = NameGadget->Get_String();  // NAME 2 builder
+			if (text != NULL && strlen(text) != 0) { NameGadget->Set_String(text, 0); } else { NameGadget->Set_String(NULL, 0); }
 			NameGadget->Activate(true);
 			delete text; break;
 		}
@@ -1288,7 +1288,7 @@ void ShipCustomizeInterface::Unknown_624B50(int id, const char *name, const char
 {
 	RenderObjClass *sub = CharacterView->ViewRObjs[0]->Get_Sub_Object_By_Name(name);
 	Unknown_496AE0(sub, 0);
-	GadgetClass *button = new ButtonGadgetClass(sub, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
+	GadgetClass *button = new UIMeshBttnClass(sub, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	ShipCustGadgetStruct entry;
 	entry.Gadget = button;
 	entry.Name = name;
@@ -1799,7 +1799,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_624B50(0x31, "PAN", NULL, 0, 0);
 			Unknown_624B50(0x32, "TURN", NULL, 0, 0);
 			Unknown_6257A0(2);
-			Unknown_627FA0();
+			Init_Decal_Gadgets();
 			Unknown260 = WWMath::Clamp_Int(Unknown264, 0, DecalLibrary->TextureArray.size() - 9);
 
 
@@ -1846,7 +1846,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}
-				NameGadget->Set_Text(Desc.Ship_Name, 0);
+				NameGadget->Set_String(Desc.Ship_Name, 0);
 			}
 			Unknown64.Unknown_6870E0(NameGadget, 0x36, View, 1, 0);
 			Unknown_625440();
@@ -2080,7 +2080,7 @@ void ShipCustomizeInterface::Unknown_6277A0()
 
 
 // @0x627FA0
-void ShipCustomizeInterface::Unknown_627FA0()
+void ShipCustomizeInterface::Init_Decal_Gadgets()
 {
 	char name[0x14];
 	Unknown_624B50(0x1D, "D00", "NONE_fa_ship03", 0, 2);

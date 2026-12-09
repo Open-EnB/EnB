@@ -76,7 +76,7 @@ DialogBoxInterface::DialogBoxInterface(UIViewClass *view, LayerClass &layer) :  
 	Type[0] = 0;
 	Unknown_BE67BC->Load("fc_dialogbox.ini");
 	Window = new DynamicWindowClass("DIALOG_BOX_WINDOW", 3);
-	Window->Set_Level(3);
+	Window->Set_Sort_Level(3);
 	Unknown_497240(Window->Get_Render_Object().Peek(), false);
 	Info = new DynamicWindowClass("DIALOG_BOX_INFO", 2);
 	Unknown_497240(Info->Get_Render_Object().Peek(), false);
@@ -98,12 +98,12 @@ DialogBoxInterface::~DialogBoxInterface()  // NAME 5 thunk confirmed
 		Gadget = NULL;
 	}
 	if (Info) {
-		Info->Remove_All(false);
+		Info->Remove_All_Objects(false);
 		Info->Release_Ref();
 		Info = NULL;
 	}
 	if (Window) {
-		Window->Remove_All(false);
+		Window->Remove_All_Objects(false);
 		Window->Release_Ref();
 		Window = NULL;
 	}
@@ -174,7 +174,7 @@ void DialogBoxInterface::Unknown_588340()  // NAME 1 neutral
 	for (i = 0; i < OptionCount; i++) {
 		if (Options[i]) {
 			Window->Remove_Object(Options[i], -1);
-			Options[i]->Remove_All(false);
+			Options[i]->Remove_All_Objects(false);
 			Options[i]->Release_Ref();
 			Options[i] = NULL;
 		}
@@ -190,7 +190,7 @@ void DialogBoxInterface::Unknown_588340()  // NAME 1 neutral
 		Keys[i].Key = 0;
 	}
 	if (Info) {
-		Info->Remove_All(false);
+		Info->Remove_All_Objects(false);
 	}
 	for (i = 0; i < 16; i++) {
 		if (Headers[i]) {
@@ -217,7 +217,7 @@ void DialogBoxInterface::Activate()
 		} else {
 			Window->Set_Center(Vector2(0.0f, 0.0f));
 		}
-		Window->Add_To_Scene(Layer.Peek_Scene());
+		Window->Add_Scene(Layer.Peek_Scene());
 		for (int i = 0; i < OptionCount; i++) {
 			if (Keys[i].Key) {
 				KeyList.Add(Keys[i], (void *)(i + 1));
@@ -243,7 +243,7 @@ void DialogBoxInterface::Deactivate()
 				KeyList.Remove(Keys[i]);
 			}
 		}
-		Window->Remove_From_Scene();
+		Window->Remove_Scene();
 		HideOnKey = false;
 		if (!Queue.empty()) {
 			ViewUnknown34MessageStruct *message = Queue.front();
@@ -265,7 +265,7 @@ void DialogBoxInterface::Update_Browser()
 		if (BrowserDelay) {
 			if (--BrowserDelay == 0) {
 				AABoxClass box;
-				Info->Get_Bounds(box);
+				Info->Get_Bounding_Box(box);
 				Vector3 center = box.Center;
 				Vector3 extent = box.Extent;
 				Matrix3D tm(true);

@@ -34,16 +34,16 @@ DeltaItemContainer::DeltaItemContainer(const char *name) :  // NAME 5 thunk A [n
 	InstanceEquipEffectInfo("InstanceEquipEffectInfo", ""),
 	BuilderName("BuilderName", "")
 {
-	Add(&ItemTemplateID);
-	Add(&StackCount);
-	Add(&Price);
-	Add(&AveCost);
-	Add(&Structure);
-	Add(&Quality);
-	Add(&InstanceInfo);
-	Add(&InstanceActivatedEffectInfo);
-	Add(&InstanceEquipEffectInfo);
-	Add(&BuilderName);
+	Add_Child(&ItemTemplateID);
+	Add_Child(&StackCount);
+	Add_Child(&Price);
+	Add_Child(&AveCost);
+	Add_Child(&Structure);
+	Add_Child(&Quality);
+	Add_Child(&InstanceInfo);
+	Add_Child(&InstanceActivatedEffectInfo);
+	Add_Child(&InstanceEquipEffectInfo);
+	Add_Child(&BuilderName);
 }
 
 // Ship.Inventory.Equipped.N.Effects
@@ -54,10 +54,10 @@ inline DeltaItemEffectContainer::DeltaItemEffectContainer(const char *name) :  /
 	Targets("Targets"),
 	Validity("Validity", GAME_ACTION_VALIDITY_OTHER)
 {
-	Add(&Range);
-	Add(&Usage);
-	Add(&Targets);
-	Add(&Validity);
+	Add_Child(&Range);
+	Add_Child(&Usage);
+	Add_Child(&Targets);
+	Add_Child(&Validity);
 }
 
 // Ship.Inventory.Equipped.N
@@ -68,10 +68,10 @@ inline DeltaEquipItemClass::DeltaEquipItemClass(const char *name) :	// NAME 2 ne
 	ItemState("ItemState"),
 	Effects("Effects")
 {
-	Add(&ReadyTime);
-	Add(&TargetRange);
-	Add(&ItemState);
-	Add(&Effects);
+	Add_Child(&ReadyTime);
+	Add_Child(&TargetRange);
+	Add_Child(&ItemState);
+	Add_Child(&Effects);
 }
 
 #endif //__AUX_ITEM_H  // PLACEMENT: provisional (D137): D307, no path string pins it

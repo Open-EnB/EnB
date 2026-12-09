@@ -35,13 +35,13 @@ public:
 	virtual bool Send_Packet(VirtualPacketClass *packet) = 0;				// +0x08 (Build, then +0x04)  // NAME 5 thunk confirmed [packet 2]
 	virtual bool Send_Packet(PacketClass *packet) = 0;			// +0x04  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual VirtualPacketClass *Receive_Packet() = 0;								// +0x0C: the next whole message as a packet, or NULL  // NAME 5 thunk confirmed; was Receive
-	virtual unsigned int Get_Address() { return(0); }				// +0x10 0x726AF0 (UDP: the CordCon's address)  // NAME 2: what UDP's returns
+	virtual unsigned int Get_Remote_IP() { return(0); }				// +0x10 0x726AF0 (UDP: the CordCon's address)  // NAME 5 thunk probable; was Get_Address
 	virtual bool Connect(bool wait) { return(true); }				// +0x14 0x726B10  // NAME 2: what UDP's does
 	virtual bool Is_Connected() { return(true); }					// +0x18 0x726B30  // NAME 2: what UDP's does
 	virtual bool Close() { return(true); }						// +0x1C 0x726B50  // NAME 5 thunk confirmed; was Disconnect
 	virtual bool Is_Dead() { return(false); }						// +0x20 0x726B70: closed, nothing left to read  // NAME 2: what the stream's does
 	virtual void Set_Unknown04(bool on) { Unknown04 = on; }			// +0x24 0x726B90
-	virtual bool Get_Unknown04() { return(Unknown04); }				// +0x28 0x726BB0 (UDP: false sends on fixed channel -4)
+	virtual bool Get_Channel_Routing() { return(Unknown04); }				// +0x28 0x726BB0 (UDP: false sends on fixed channel -4)  // NAME 5 thunk probable; was Get_Unknown04
 	virtual bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g) { return(false); }	// +0x2C 0x726BD0  // NAME 2: what UDP's does
 	virtual bool Unknown_30(int option, int *data) { return(false); }	// +0x30 0x726BF0 (memconn's: an option get / set)
 
@@ -57,13 +57,13 @@ public:
 	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x821CF0  // NAME 5 thunk confirmed [packet 2]
 	virtual bool Send_Packet(PacketClass *packet);				// +0x04 0x821CD0  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual VirtualPacketClass *Receive_Packet();									// +0x0C 0x821BB0: the packet's connection is the wrapper  // NAME 5 thunk confirmed; was Receive
-	virtual unsigned int Get_Address();								// +0x10 0x821D10
+	virtual unsigned int Get_Remote_IP();								// +0x10 0x821D10  // NAME 5 thunk probable; was Get_Address
 	virtual bool Connect(bool wait);								// +0x14 0x821D80
 	virtual bool Is_Connected();									// +0x18 0x821DB0
 	virtual bool Close();										// +0x1C 0x821DD0  // NAME 5 thunk confirmed; was Disconnect
 	virtual bool Is_Dead();											// +0x20 0x821DF0
 	virtual void Set_Unknown04(bool on);							// +0x24 0x821D30
-	virtual bool Get_Unknown04();									// +0x28 0x821D60
+	virtual bool Get_Channel_Routing();									// +0x28 0x821D60  // NAME 5 thunk probable; was Get_Unknown04
 	virtual bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// +0x2C 0x821BE0
 	virtual bool Unknown_30(int option, int *data);					// +0x30 0x821E10
 
@@ -102,7 +102,7 @@ public:
 // The peek connection (vtable 0xB0854C, 0x10 bytes; connect.cpp): the manager's wrapper round each
 // connection (Add_Connection 0x822CC0). +0x34 gives the next message without taking it (the
 // manager's Peek_Packet 0x8223D0 and Mark 0x8225C0 call it; Receive_Packet 0x822490 then takes it with +0x0C)
-class BufferedConnectionClass : public ForwardingConnectionClass  // NAME 5: thunk order A, binary.md 5.11
+class BufferedConnectionClass : public ForwardingConnectionClass  // NAME 5 thunk confirmed
 {
 public:
 	BufferedConnectionClass(ConnectionClass *connection);				// 0x821C30
@@ -111,7 +111,7 @@ public:
 	virtual bool Is_Dead();											// +0x20 0x822040
 	virtual VirtualPacketClass *Peek_Packet();									// +0x34 0x821FB0  // NAME 5 thunk probable; was Peek
 
-	VirtualPacketClass *Last_Packet;	// +0x0C (the assert l.470 names it)  // NAME 2 builder
+	VirtualPacketClass *Last_Packet;	// +0x0C (the assert l.470 names it)  // NAME 5 assert: connect.cpp l.470
 };
 
 // The do-nothing connection (vtable 0xB02D3C, emitted in client.cpp, 0x08 bytes): what the client
@@ -125,7 +125,7 @@ public:
 };
 
 // The manager's listener (+0x24; the destructor 0x8220E0 stops it, 0x822200 asks its port)
-class ConnectionSourceClass  // NAME 5: thunk order A, binary.md 5.11
+class ConnectionSourceClass  // NAME 5 thunk confirmed
 {
 public:
 	virtual ~ConnectionSourceClass() {}							// +0x00
@@ -180,15 +180,15 @@ public:
 
 	unsigned short Get_Port();										// 0x822200: the listener's  // NAME 2: what it does
 	void Set_Name(const char *name);								// 0x822220  // NAME 3 agree qwen+sonnet: what it does
-	void Set_Listener(ConnectionSourceClass *listener);			// 0x822290 (inlined in the destructor with 0)  // NAME 3 agree qwen+sonnet: what it does
+	void Set_Source(ConnectionSourceClass *listener);			// 0x822290 (inlined in the destructor with 0)  // NAME 5 thunk probable [listener 2] ; was Set_Listener
 	void Accept_Connections(std::list<ConnectionClass *> *accepted);		// 0x822300: adds the listener's new connections	// NAME 5 thunk probable; was Accept_New
 	bool Set_Unknown05(ConnectionClass *connection, bool on);		// 0x822660: returns the old value
-	bool Remove_Connection(ConnectionClass *connection);			// 0x8226D0  // NAME 2: what it does
+	bool Detach_Connection(ConnectionClass *connection);			// 0x8226D0  // NAME 5 thunk probable [connection 2] ; was Remove_Connection
 	bool Add_Unwrapped(BufferedConnectionClass *connection);			// 0x822790: adds it as it is (no caller)  // NAME 2: what it does
-	bool Destroy_Connection(ConnectionClass *connection);			// 0x822A00: removes, disconnects and deletes it  // NAME 2: what it does
-	bool Destroy_All();											// 0x822AD0 (inlined in the destructor)  // NAME 2: what it does
+	bool Close_Connection(ConnectionClass *connection);			// 0x822A00: removes, disconnects and deletes it  // NAME 5 thunk probable [connection 2] ; was Destroy_Connection
+	bool Destroy_All_Connections();											// 0x822AD0 (inlined in the destructor)  // NAME 5 thunk probable; was Destroy_All
 	bool Remove_Dead_Connections(std::list<ConnectionClass *> *removed);		// 0x822B50: deletes the dead connections (not flagged +0x05)	// NAME 5 thunk probable; was Remove_Dead
-	bool Is_Managed(ConnectionClass *connection);					// 0x822C80  // NAME 2 [connection 2]: what it does
+	bool Is_Member(ConnectionClass *connection);					// 0x822C80  // NAME 5 thunk probable [connection 2]; was Is_Managed
 	bool Add_Connection(ConnectionClass *connection);				// 0x822CC0: wraps it (peek, and logging or statistics)  // NAME 3 agree qwen+sonnet: what it does
 
 	std::vector<ConnectionEntryClass> Connections;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds

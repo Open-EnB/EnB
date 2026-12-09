@@ -26,7 +26,7 @@ void Unknown_442650()							// NAME 1 [Unknown_442650]: 0x442650, surfacetypes.c
 	memset(SoundWalking, 0, sizeof(SoundWalking));
 
 	file_auto_ptr file(_TheFileFactory, "footsteps.ini");
-	INIClass *ini = new SoundINIClass(*file);
+	INIClass *ini = new VectorINIClass(*file);  // NAME 2 builder
 	int surfacetype = 0;
 
 

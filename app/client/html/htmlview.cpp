@@ -149,12 +149,12 @@ bool HTMLViewer::Add_Data(char *name, char *mimetype, char *data, int length, bo
 {
 	if (name != NULL && mimetype != NULL && data != NULL && length != 0) {
 		HtmlLinkStruct *link;
-		if (!Find_Link(name, &link)) {
+		if (!Find_Link_By_Name(name, &link)) {
 			HtmlLinkStruct entry;
 			strcpy(entry.MimeType, mimetype);
 			strcpy(entry.Name, name);
 			Links.addTail(entry);
-			if (!Find_Link(name, &link))
+			if (!Find_Link_By_Name(name, &link))
 				G_ASSERT(0);
 		}
 		if (link->Data.length() != 0)
@@ -890,7 +890,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 						block->Set_Attribute("LinkColorref", buffer);
 					} else if (strcmp(key.get(), "background") == 0) {
 						block->Set_Attribute("BackgroundName", value.get());
-						HtmlImageClass *image;
+						ImageLoader *image;  // NAME 2 builder
 						if (Find_Image(value.get(), &image)) {
 							sprintf(buffer, "%p", image);
 							block->Set_Attribute("BackgroundPointer", buffer);
@@ -902,7 +902,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 						Images.add(image, Images.length());
 						Loader->Open(value.get());
 						HtmlLinkStruct *data;
-						if (Find_Link(value.get(), &data)) {
+						if (Find_Link_By_Name(value.get(), &data)) {
 							if (data->Data.length() > 0) {
 								char *bytes;
 								data->Data.getPointer(&bytes, 0);
@@ -968,13 +968,13 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				while (true) { if ((pos = tag.getToken(pos, " =\t\r\n", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;
 					key.toLower();
 					if (strcmp(key.get(), "src") == 0) {
-						HtmlImageClass *image;
+						ImageLoader *image;  // NAME 2 builder
 						if (!Find_Image(value.get(), &image)) {
 							image = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);
 							Images.addTail(image);
 							Loader->Open(value.get());
 							HtmlLinkStruct *data;
-							if (Find_Link(value.get(), &data)) {
+							if (Find_Link_By_Name(value.get(), &data)) {
 								if (data->Data.length() > 0) {
 									char *bytes;
 									data->Data.getPointer(&bytes, 0);
@@ -1285,7 +1285,7 @@ bool HTMLViewer::Draw_Block(HtmlBlockClass *block, int x, int y, int width, int 
 	if (!IntersectRect(&draw, &clip, &bounds))
 		return false;
 
-	HtmlImageClass *image = NULL;
+	ImageLoader *image = NULL;  // NAME 2 builder
 	char *pointer = block->Get_Attribute("BackgroundPointer");
 	if (pointer != NULL)
 		sscanf(pointer, "%p", &image);
@@ -1448,7 +1448,7 @@ bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx
 	} else if (strcmp(type, "Image") == 0) {
 		char *url = item->Attributes.Get("URL");
 		for (int i = 0; i < Images.length(); i++) {
-			HtmlImageClass *image;
+			ImageLoader *image;  // NAME 2 builder
 			Images.get(image, i);
 			if (strcmp(image->Get_Name(), url) == 0) {
 				image->Draw(Surf, item->X - offx, item->Y - offy, clipx, clipy, clipw, cliph);
@@ -1510,7 +1510,7 @@ char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 	return NULL;
 }
 
-bool HTMLViewer::Find_Link(char *name, HtmlLinkStruct **link)
+bool HTMLViewer::Find_Link_By_Name(char *name, HtmlLinkStruct **link)  // NAME 5 thunk probable [name 2, link 2]
 {
 	for (int i = 0; i < Links.length(); i++) {
 		Links.getPointer(link, i);
@@ -1521,10 +1521,10 @@ bool HTMLViewer::Find_Link(char *name, HtmlLinkStruct **link)
 	return false;
 }
 
-bool HTMLViewer::Find_Image(char *name, HtmlImageClass **image)
+bool HTMLViewer::Find_Image(char *name, ImageLoader **image)  // NAME 2 builder [name 2, image 2]
 {
 	for (int i = 0; i < Images.length(); i++) {
-		HtmlImageClass *entry;
+		ImageLoader *entry;  // NAME 2 builder
 		Images.get(entry, i);
 		if (strcmp(entry->Get_Name(), name) == 0) {
 			*image = entry;
@@ -1568,19 +1568,19 @@ void HTMLViewer::Draw_Bevel(int x, int y, int width, int height, int clipx, int 
 	}
 
 	for (int i = 0; i < thickness; i++) {
-		Draw_Line(x + i - 1, y + i, x + width - 1 - i - 1, y + i, clipx, clipy, clipw, cliph, light, 0x7F);
-		Draw_Line(x + i, y + height - 1 - i, x + width - 1 - i, y + height - 1 - i, clipx, clipy, clipw, cliph, dark, 0x7F);
-		Draw_Line(x + i, y + i, x + i, y + height - 1 - i, clipx, clipy, clipw, cliph, light, 0x7F);
-		Draw_Line(x + width - 1 - i, y + i - 1, x + width - 1 - i, y + height - 1 - i - 1, clipx, clipy, clipw, cliph, dark, 0x7F);
+		Render_Line(x + i - 1, y + i, x + width - 1 - i - 1, y + i, clipx, clipy, clipw, cliph, light, 0x7F);
+		Render_Line(x + i, y + height - 1 - i, x + width - 1 - i, y + height - 1 - i, clipx, clipy, clipw, cliph, dark, 0x7F);
+		Render_Line(x + i, y + i, x + i, y + height - 1 - i, clipx, clipy, clipw, cliph, light, 0x7F);
+		Render_Line(x + width - 1 - i, y + i - 1, x + width - 1 - i, y + height - 1 - i - 1, clipx, clipy, clipw, cliph, dark, 0x7F);
 	}
 }
 
-void HTMLViewer::Draw_Line(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha)
+void HTMLViewer::Render_Line(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha)  // NAME 5 thunk probable [x1 1, y1 1, x2 1, y2 1, clipx 2, clipy 2, clipw 2, cliph 2, color 2, alpha 2]
 {
 	if (Surf->Bytes_Per_Pixel() == 4) {
 		Draw_Line_32(x1, y1, x2, y2, clipx, clipy, clipw, cliph, color, alpha);
 	} else if (Surf->Bytes_Per_Pixel() == 3) {
-		Draw_Line_24(x1, y1, x2, y2, clipx, clipy, clipw, cliph, color, alpha);
+		Render_Line_24(x1, y1, x2, y2, clipx, clipy, clipw, cliph, color, alpha);
 	} else if (Surf->Bytes_Per_Pixel() == 2) {
 		Draw_Line_16(x1, y1, x2, y2, clipx, clipy, clipw, cliph, color, alpha);
 	}
@@ -1682,7 +1682,7 @@ void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int cli
 
 
 #pragma auto_inline(off)	// device (D302): auto-inline, holds 0x7777C0
-void HTMLViewer::Draw_Line_24(int, int, int, int, int, int, int, int, int, int)
+void HTMLViewer::Render_Line_24(int, int, int, int, int, int, int, int, int, int)
 {
 }
 #pragma auto_inline(on)	// device (D302): auto-inline, holds 0x7777C0
@@ -1841,9 +1841,9 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN,
 **	  body, hr, ul, li, img); <td> lays its cell out in a child block by recursing, and </td> returns the
 **	  characters used. Its assert (body background with no link of that name) on line 926. Get_Value
-**	  0x7784D0 exact: defined after Draw_Line_24, its token return the explicit else (VC6 inlines it
+**	  0x7784D0 exact: defined after Render_Line_24, its token return the explicit else (VC6 inlines it
 **	  otherwise, also when it is defined last; BD3, was an auto_inline(off) bracket). Not yet: the client keeps ArrayList<HtmlItemStruct *>::add 0x778CF0 (the
-**	  table's item) and growVector copies (0x778EB0 int, 0x778F80 HtmlBlockClass *, 0x779050 HtmlImageClass *,
+**	  table's item) and growVector copies (0x778EB0 int, 0x778F80 HtmlBlockClass *, 0x779050 ImageLoader *,
 **	  0x779120 HtmlItemStruct *, by their callers) out of line: an inline budget (explain.py).
 **	  PT2 (2026-11-19, the client's bytes): every loop is top-tested with one call (while (true) with the
 **	  tests as breaks: the six attribute loops, the '>' search, the tag loop); Get_Colorref is a macro on

@@ -109,7 +109,7 @@ TradeInterface::TradeInterface(SpaceClientClass *client) : InventoryInterface(cl
 // @0x6507C0
 TradeInterface::~TradeInterface()
 {
-	SlotDataInterface::Unknown_BC();
+	SlotDataInterface::Remove_Buttons();
 	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_ce02a.ini");
 	Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
@@ -151,7 +151,7 @@ void TradeInterface::One_Time()
 	TheFontManager->Add(InterfaceMesh.Peek());
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	SlotDataGadget *first;
-	if (Create_Slots(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;
+	if (Create_Buttons(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;  // NAME 1 neutral
 		int i;
 		for (i = 0; i < 5; i++) {
 			SlotDataGadget *bttn = Buttons[i];
@@ -170,7 +170,7 @@ void TradeInterface::One_Time()
 			RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(name);
 			FAIL_IF(!robj) continue;
 			Unknown_496AE0(robj, false);
-			ProxyGadgetClass *proxy = HighlightProxies[i] = new ProxyGadgetClass(robj, LayerClass(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE);	// NAME 2 builder
+			GadgetProxyClass *proxy = HighlightProxies[i] = new GadgetProxyClass(robj, LayerClass(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE);	// NAME 2 builder
 
 			robj->Release_Ref();
 			proxy->Set_Target(bttn);
@@ -198,7 +198,7 @@ void TradeInterface::One_Time()
 			RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(Unknown_B8BE98[i]);
 			FAIL_IF(!robj) continue;
 			Unknown_496AE0(robj, false);
-			ButtonGadgetClass *button = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);	// NAME 2 builder
+			UIMeshBttnClass *button = new UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);	// NAME 2 builder
 			Unknown0D4[i] = button;
 			button->Set_Sort_Order(id);
 			robj->Release_Ref(); Unknown64.Unknown_6870E0(button, i + 6, View, 1, 0);
@@ -222,7 +222,7 @@ void TradeInterface::One_Time()
 		if (tutorial) {
 			tutorial->Set_Hidden(true);
 		}
-		ButtonGadgetClass *sort = Unknown0D4[11]; if (sort) { bool by_name = OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name"); FontSys *text = sort->Unknown34; if (by_name) { text->Change_Text("Price sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_PRICE"); } else { text->Change_Text("Name sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_NAME"); } }	// the sort set-up of 0x653A80 in place: the client copy loads the font after Get_Bool and shares the Set_Tooltip tail, unlike 0x653A80 (F2, measured)
+		UIMeshBttnClass *sort = Unknown0D4[11]; if (sort) { bool by_name = OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name"); FontSys *text = sort->Unknown34; if (by_name) { text->Change_Text("Price sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_PRICE"); } else { text->Change_Text("Name sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_NAME"); } }  // NAME 2 builder [sort 2, by_name 2, text 2]: the sort set-up of 0x653A80 in place: the client copy loads the font after Get_Bool and shares the Set_Tooltip tail, unlike 0x653A80 (F2, measured)
 	} else {
 		InterfaceMesh.Clear();
 		InterfaceMesh = NULL;
@@ -290,7 +290,7 @@ void TradeInterface::Update_Render()
 			} else {
 				InventoryInterface *window = cargo.Peek();  // NAME 2 builder
 				window->SelectedSlot = -1;
-				window->Unknown_C8();
+				window->Highlight_Selected();
 			}
 			if (count > 1) can_sell_stack = true;
 		}
@@ -492,7 +492,7 @@ void TradeInterface::Unknown_D0()
 }
 
 // @0x651DB0
-void TradeInterface::Unknown_C8()
+void TradeInterface::Highlight_Selected()
 {
 	if ((unsigned int)HighlightedSlot < 5) HighlightProxies[HighlightedSlot]->Set_Texture(StandardBttnTexture.Peek());
 	int slot = SelectedSlot;
@@ -621,7 +621,7 @@ void TradeInterface::Select_Category(int index)
 	}
 	Update_Category_Buttons();
 	SelectedSlot = -1;
-	Unknown_C8();
+	Highlight_Selected();
 	HighlightedSlot = -1;
 	Unknown_653450();
 }
@@ -631,7 +631,7 @@ void TradeInterface::Show_Buy_Back()
 {
 	if (SelectedCategory != -3) {
 		SelectedSlot = -1;
-		Unknown_C8();
+		Highlight_Selected();
 		HighlightedSlot = -1;
 	}
 	SelectedCategory = -3;
@@ -670,7 +670,7 @@ void TradeInterface::Update_Category_Buttons()
 		} else if (i >= CategoryCount) {
 			enable = false;
 		}
-		ButtonGadgetClass *bttn = Unknown0D4[i];
+		UIMeshBttnClass *bttn = Unknown0D4[i];  // NAME 2 builder
 		FAIL_IF(!bttn) continue;
 		bttn->Enable(enable);
 
@@ -951,19 +951,19 @@ void TradeInterface::Unknown_B0()
 		for (int i = 0; i < count; i++) {
 			Unknown_B4(Get_Shown(i + UnknownA8), i);
 		}
-		Unknown_C8();
+		Highlight_Selected();
 	}
 }
 
 // @0x6539A0
 void TradeInterface::Toggle_Sort()
 {
-	BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Trade_Sort_By_Name");
+	OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Trade_Sort_By_Name");  // NAME 2 builder
 	option->Value = !option->Value;
 	Update_Sort_Button();
 	if (SelectedCategory == -3) {
 		SelectedSlot = -1;
-		Unknown_C8();
+		Highlight_Selected();
 		HighlightedSlot = -1;
 		Show_Buy_Back();
 	} else {
@@ -974,7 +974,7 @@ void TradeInterface::Toggle_Sort()
 // @0x653A80
 void TradeInterface::Update_Sort_Button()
 {
-	ButtonGadgetClass *sort = Unknown0D4[11];
+	UIMeshBttnClass *sort = Unknown0D4[11];  // NAME 2 builder
 	if (sort) {
 		if (OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name")) {
 			sort->Unknown34->Change_Text("Price sort", 0);

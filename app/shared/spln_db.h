@@ -43,7 +43,7 @@ class FileClass;
 class ChunkLoadClass;
 class ChunkSaveClass;
 struct SplineFileHeaderStruct; struct SplineEntryHeaderStruct;
-class SplineFloatArrayClass;
+class LerpClass;
 class SplineColorArrayClass;
 
 // NAME 2: the four parameters an entry carries from the file (+0x10, copied as one)
@@ -101,12 +101,12 @@ public:
 	SplineDatabaseClass(const char *database_filename);
 	~SplineDatabaseClass(void);
 
-// NAME 2: loads a .wsd through the file factory (0x484AB0)
-	bool						Load(const char *database_filename);
+// loads a .wsd through the file factory (0x484AB0)
+	bool						Open_Database(const char *database_filename);  // NAME 5 thunk probable [database_filename 2] ; was Load
 // NAME 2: writes the database to database_filename, or Filename (0x484D00)
 	bool						Save(const char *database_filename);
 // NAME 2: loads Filename again (0x487900, assert 'database_filename'; the mailslot's reload)
-	bool						Reload(void);	// NAME 3 agree qwen+sonnet
+	bool						Refresh_Database(void);  // NAME 5 thunk probable; was Reload
 	bool						Has_Splines(void) const		{ return HasSplines; }
 	int						Get_Count(void)				{ return Entries.Num_Records(); }
 
@@ -123,7 +123,7 @@ public:
 									Curve1DClass **b);	// NAME 3 agree qwen+sonnet
 // NAME 2: an entry's curve sampled at resolution evenly spaced times in [0, 1) (0x485620), and the
 // colour curves name_R, _G, _B the same way (0x485790); asserts 'resolution >= 0'
-	bool						Evaluate_Curve(const char *spline_name, SplineFloatArrayClass &values, int resolution);
+	bool						Evaluate_Curve(const char *spline_name, LerpClass &values, int resolution);  // NAME 2 builder [spline_name 2, values 2, resolution 2]
 	bool						Evaluate_Color(const char *base_name, SplineColorArrayClass &colors, int resolution);
 // NAME 2: new entries for an editor: a linear (0x485990) or Catmull-Rom (0x485C10) curve, the three
 // hidden name_R/_G/_B curves and their colour entry (0x485E80, 0x486040, asserts 'base_name'), a colour
@@ -135,7 +135,7 @@ public:
 	bool						Create_Color(const char *name, const char *description, unsigned int red_key, unsigned int green_key, unsigned int blue_key);
 // NAME 2: a blend entry over two others (0x486200, asserts 'spline_name', 'alpha_clr', 'beta_clr'); deletes an entry and a colour's components (0x4864F0)
 	bool						Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve);	// NAME 3 agree qwen+sonnet
-	bool						Delete(const char *spline_name);
+	bool						Delete_Spline(const char *spline_name);  // NAME 5 thunk probable [spline_name 2] ; was Delete
 // NAME 2: the key names (chunk 0x808): add 0x4867B0, find 0x4868A0, get 0x486930, remove 0x486970
 	int						Add_Key_Name(const char *name);	// NAME 3 agree qwen+sonnet
 	int						Find_Key_Name(const char *name);
@@ -169,7 +169,7 @@ protected:
 	void						Free_Key_Names(void);
 // NAME 2: the save side (0x487B20, 0x487E70, 0x487F00, 0x4881F0, 0x4883A0, 0x488FB0): chunk 0x800, 0x808, one 0x811 per entry
 	bool						Save_Chunks(ChunkSaveClass &csave);
-	bool						Save_Header(ChunkSaveClass &csave); bool Save_Key_Names(ChunkSaveClass &csave);	// NAME 3 agree qwen+sonnet: neutral, what it writes (the key names' chunk 0x808; inline in Save_Chunks, no client copy)
+	bool						Save_File_Header(ChunkSaveClass &csave); bool Save_Key_Names(ChunkSaveClass &csave);  // NAME 5 thunk probable [Save_Key_Names 5 thunk probable, csave 2, csave 2] ; was Save_Header
 	static bool				Save_Entry(ChunkSaveClass &csave, SplineEntryClass *entry); static bool Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header);	// NAME 3 agree qwen+sonnet: neutral (an entry's header, name, description and curve inside chunk 0x811; inline in Save_Entry, no client copy)
 	static bool				Save_Curve(ChunkSaveClass &csave, SplineEntryClass *entry);
 	static bool				Save_Hermite(ChunkSaveClass &csave, SplineEntryClass *entry);

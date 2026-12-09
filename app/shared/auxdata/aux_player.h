@@ -47,24 +47,24 @@ PlayerAuxDataClass::PlayerAuxDataClass() :	// NAME 2 d24: the class's (its decla
 	ClientSendUITriggers("ClientSendUITriggers"),
 	GroupInfo("GroupInfo")
 {
-	Add(&Money);
-	Add(&XPDebt);
-	Add(&SecureInventory);
-	Add(&VendorInventory);
-	Add(&RewardInventory);
-	Add(&OverflowInventory);
-	Add(&RPGInfo);
-	Add(&CommunityEventFlags);
-	Add(&MusicID);
-	Add(&Missions);
-	Add(&Reputation);
-	Add(&PIPAvatarID);
-	Add(&RegistrationStarbase);
-	Add(&RegistrationStarbaseSector);
-	Add(&SectorName);
-	Add(&SectorNum);
-	Add(&ClientSendUITriggers);
-	Add(&GroupInfo);
+	Add_Child(&Money);
+	Add_Child(&XPDebt);
+	Add_Child(&SecureInventory);
+	Add_Child(&VendorInventory);
+	Add_Child(&RewardInventory);
+	Add_Child(&OverflowInventory);
+	Add_Child(&RPGInfo);
+	Add_Child(&CommunityEventFlags);
+	Add_Child(&MusicID);
+	Add_Child(&Missions);
+	Add_Child(&Reputation);
+	Add_Child(&PIPAvatarID);
+	Add_Child(&RegistrationStarbase);
+	Add_Child(&RegistrationStarbaseSector);
+	Add_Child(&SectorName);
+	Add_Child(&SectorNum);
+	Add_Child(&ClientSendUITriggers);
+	Add_Child(&GroupInfo);
 	Initialize();
 }
 

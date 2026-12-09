@@ -55,7 +55,7 @@ void StringEntryInterface::One_Time()
 	for (int i = 0; i < 4; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name(Unknown_B8BA54[i]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[i] = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[i] = new UIMeshBttnClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 		Buttons[i]->Set_Sort_Order(-1001);
 		GadgetClass::Set_Tooltip(Buttons[i], "UI_STRINGENTRY", Unknown_B8BA54[i]);
@@ -68,7 +68,7 @@ void StringEntryInterface::One_Time()
 	} else {
 		Entry = new FontSysEditGadget(this, MaxLength, "VALUE_BUTTON01", model.Peek(), Unknown_B08CAC, 0);
 	}
-	Entry->Set_Text("", 0);
+	Entry->Set_String("", 0);
 	Unknown64.Unknown_6870E0(Entry, 6, View, 1, 0);
 	GadgetClass *back = new MovableUIBackGadget(Create_Peek(InterfaceMesh->Peek_Mesh_Object()), Vector3(0.0f, 0.0f, 0.0f));	// NAME 1: neutral (D10)
 	Unknown64.Unknown_6870E0(back, 7, View, 1, 0);
@@ -86,7 +86,7 @@ void StringEntryInterface::Activate()
 		}
 		MeshInterfaceClass::Activate();
 		Entry->Activate(true);
-		Entry->Set_Text("", 0);
+		Entry->Set_String("", 0);
 		Unknown0CC = true;
 	}
 }
@@ -110,7 +110,7 @@ void StringEntryInterface::Update_Render()
 {
 	if (Entry) {
 		if (ConvertText) {
-			Entry->Set_Text(Unknown_4BE9D0(Entry->Get_Text()).c_str(), 0);
+			Entry->Set_String(Unknown_4BE9D0(Entry->Get_String()).c_str(), 0);
 		}
 		Entry->Dirty = true;
 		Entry->Update();
@@ -139,7 +139,7 @@ bool StringEntryInterface::Process_Input(int key)
 		case 4:
 			SoundLibrary::Play_2D_Sound("message_1.wav", 2);
 			Entry->Activate(true);
-			Entry->Set_Text("", 0);
+			Entry->Set_String("", 0);
 			Unknown0CC = true;
 			return(true);
 	}
@@ -156,7 +156,7 @@ int StringEntryInterface::Unknown_64A220()
 const char *StringEntryInterface::Unknown_64A240()
 {
 	if (Entry) {
-		return(Entry->Get_Text());
+		return(Entry->Get_String());
 	}
 	return(NULL);
 }
@@ -174,7 +174,7 @@ void StringEntryInterface::Unknown_64A270(const char *text)  // NAME 1 neutral
 void StringEntryInterface::Unknown_64A2B0(const char *text)  // NAME 1 neutral
 {
 	if (Entry) {
-		Entry->Set_Text(text, 0);
+		Entry->Set_String(text, 0);
 	}
 }
 
@@ -186,5 +186,5 @@ void StringEntryInterface::Unknown_64A2B0(const char *text)  // NAME 1 neutral
 ** 0x64A330 follows. No __FILE__ or assert string: the name is the tooltips' section (NAME 2, interim, D137); the class
 ** keeps the name its first user gave it (StringEntryInterface) until the coordinator renames it (D24 would give
 ** StringEntryInterface).
-** 0x649FE0: Get_Text's copy is never deleted (the client leaks it too).
+** 0x649FE0: Get_String's copy is never deleted (the client leaks it too).
 */

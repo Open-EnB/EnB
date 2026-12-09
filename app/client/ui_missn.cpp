@@ -130,7 +130,7 @@ void MissionInterface::One_Time()
 	for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
 		char name[32];
 		sprintf(name, "HIGHLIGHT%02d", i);
-		ButtonGadgetClass *highlight = new ButtonGadgetClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
+		UIMeshBttnClass *highlight = new UIMeshBttnClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 		UnknownD8[i + 1] = highlight;
 		Unknown64.Unknown_6870E0(highlight, i + 1, View, 1, 0);
 		Unknown_5BB4F0(highlight);
@@ -153,7 +153,7 @@ void MissionInterface::One_Time()
 
 	RenderObjClass *forfeit = DescriptionPanel->Get_Sub_Object_By_Name("FORFEIT");
 	FAIL_IF(!forfeit) return;
-	ButtonGadgetClass *button = new ButtonGadgetClass(forfeit, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);	// NAME 2 builder
+	UIMeshBttnClass *button = new UIMeshBttnClass(forfeit, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);	// NAME 2 builder
 	UnknownD8[4] = button;
 	Unknown64.Unknown_6870E0(button, 4, View, 1, 0);
 	Unknown_5BB4F0(button);
@@ -402,12 +402,12 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 	FAIL_IF(!mission_num_font) return;
 	char title_name[64];
 	sprintf(title_name, "WRAP_Title%02d_TSI22A", cur_mission_idx);
-	ManagedFontClass *title_grp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
+	FontGroup *title_grp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());  // NAME 2 builder
 
 	FAIL_IF(!title_grp) return;
 	char desc_name[64];
 	sprintf(desc_name, "WRAP_DESC%02d_TSI22A", cur_mission_idx);
-	ManagedFontClass *textgrp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
+	FontGroup *textgrp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());  // NAME 2 builder
 
 	FAIL_IF(!textgrp) return;
 
@@ -583,7 +583,7 @@ void MissionInterface::Select_Mission(int new_mission)
 		text += step;
 		text += "\n";
 	}
-	ManagedFontClass *grp = TheFontManager->Find(DescriptionPanel);
+	FontGroup *grp = TheFontManager->Find(DescriptionPanel);  // NAME 2 builder
 	if (grp) {
 		Unknown_Strip_Tags(text);
 		grp->Unknown_6D0A70("WRAP_DESC_DETAIL_TSI22A", text.c_str());

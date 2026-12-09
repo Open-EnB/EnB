@@ -140,7 +140,7 @@ void Unknown68C5A0Class::Clear()
 	Usable = true;
 }
 static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
-static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
+inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 
 
@@ -468,7 +468,7 @@ bool InvItemRenderClass::Unknown_68DA20(bool force)
 }
 
 // 0x68DC20
-Unknown68DC20Class::Unknown68DC20Class() :
+InvEquipRenderClass::InvEquipRenderClass() :  // NAME 2 builder
 	InventoryRenderClass(false),
 	RangeGauge(0),
 	Unknown70(0),
@@ -479,7 +479,7 @@ Unknown68DC20Class::Unknown68DC20Class() :
 }
 
 // 0x68DCC0
-bool Unknown68DC20Class::Init(SlotDataClass *sd, RenderObjClass *robj)
+bool InvEquipRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)  // NAME 2 d24 [sd 1, robj 2]
 {
 	if (!InventoryRenderClass::Init(sd, robj)) {
 		return(false);
@@ -551,7 +551,7 @@ bool Unknown68DC20Class::Init(SlotDataClass *sd, RenderObjClass *robj)
 }
 
 // 0x68E120
-Unknown68DC20Class::~Unknown68DC20Class()
+InvEquipRenderClass::~InvEquipRenderClass()  // NAME 2 builder
 {
 	delete RangeGauge;
 	RangeGauge = 0;
@@ -578,7 +578,7 @@ Unknown68DC20Class::~Unknown68DC20Class()
 }
 
 // 0x68E340
-void Unknown68DC20Class::Unknown_3C()  // NAME 1 neutral: sets FirstUpdate
+void InvEquipRenderClass::Unknown_3C()  // NAME 1 neutral: sets FirstUpdate
 {
 	FirstUpdate = true;
 }
@@ -630,7 +630,7 @@ void Unknown68DC20Class::Unknown_3C()  // NAME 1 neutral: sets FirstUpdate
 
 // NOT EXACT: 0x68E360, masked residue 2 rows (was 15): the sounds are if / else calls (the client pushes each literal in its branch) and the gauge mode is set on every path of the switch (one shared xor eax, eax); left, register only: at the weapons' test ours loads state's low byte for 0x36 and the dword again for 0x800, the client loads the dword once (mov eax, [state]; test al, 0x36; and eax, 0x800)
 // 0x68E360
-void Unknown68DC20Class::Update_Render(bool force)
+void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 {
 	static ZeroDurationClass _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
 	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, wrong, sound]: neutral
@@ -1013,7 +1013,7 @@ void InventoryRenderClass::Unknown_68EB10(ItemTemplateClass *item)
 
 // NOT EXACT: 0x68F510, 22 rows: the client multiplies by -3600000 and adds; it calls max_size and _Eos in the last append
 // 0x68F510
-const char *Unknown68DC20Class::Unknown_28(std::string *string)
+const char *InvEquipRenderClass::Unknown_28(std::string *string)  // NAME 1 neutral [string 1]
 {
 	static ZeroDurationClass _Zero;	// 0xBE65B8  // NAME 1: neutral (D10)
 	FAIL_IF(!string) return(0);

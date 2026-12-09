@@ -24,35 +24,35 @@ class GadgetSlider : public RenderObjGadgetClass	// NAME 5: the client's RTTI .?
 {
 public:
 	GadgetSlider(bool arg, LayerClass *layer = NULL);	// 0x66DFC0
-	protected: virtual ~GadgetSlider();							// +0x00 0x66E1D0 (deleting 0x66E1A0)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual ~GadgetSlider();							// +0x00 0x66E1D0 (deleting 0x66E1A0)  // NAME 5 thunk confirmed
 	public: virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66F8E0
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66F330	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
-	virtual bool Is_Over(float x, float y);			// +0x30 0x66EF00  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Enable(bool on);					// +0x40 0x66EDE0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Over(float x, float y);			// +0x30 0x66EF00  // NAME 5 thunk confirmed [x 1, y 1]
+	virtual void Enable(bool on);					// +0x40 0x66EDE0  // NAME 5 thunk confirmed [on 1]
 	virtual void Add_Layer();							// +0x74 0x66F850  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
 	virtual void Remove_Layer();							// +0x78 0x66F8A0  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 	virtual void Unknown_8C(bool on);					// +0x8C 0x66EE20
-	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66FC70  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66FC70  // NAME 5 thunk probable [val 1, arg2 1]
 
 	void Unknown_66E3A0();								// 0x66E3A0
 	void Attach(const RefCountPtr<RenderObjClass> &object, bool is_horizontal, int bone_idx);	// 0x66E460	// NAME 5 thunk probable; was Unknown_66E460
 	void Set_Range(float total, float page, bool a);	// 0x66FA90 (ui_class.cpp's 0x576360: the skills' count, 8, 1)	// NAME 5 thunk probable [total 1, page 1, a 1]; was Unknown_66FA90
-	bool Unknown_66FD80(bool force = false);			// 0x66FD80 (the bars laid out from the two bones; FAIL_IF '!SliderObject')
+	bool Refresh(bool force = false);			// 0x66FD80 (the bars laid out from the two bones; FAIL_IF '!SliderObject')  // NAME 5 thunk probable [force 2] ; was Unknown_66FD80
 	void Unknown_670230(const AABoxClass &box, bool force);	// 0x670230 (the wheel box set, then 0x66FD80)  // NAME 1 [box, force]: neutral
 	bool Flash_Min_Arrow();								// 0x6702A0 (the flash on the up arrow)	// NAME 5 thunk probable; was Unknown_6702A0
 	bool Flash_Max_Arrow();								// 0x6702D0 (the flash on the down arrow)	// NAME 5 thunk probable; was Unknown_6702D0
-	void Unknown_670300();								// 0x670300 (the thumb animated and placed; FAIL_IF '!Thumb')
+	void Position_Thumb();								// 0x670300 (the thumb animated and placed; FAIL_IF '!Thumb')  // NAME 5 thunk probable; was Unknown_670300
 	float Get_Thumb_Frame();								// 0x6705A0  // NAME 2 builder; was Unknown_6705A0: thumb animation frame, clamped at zero
 	void Unknown_670440();								// 0x670440 (the value from the dragged thumb)
 
-	RefCountPtr<RenderObjClass> SliderObject;			// +0x60  // NAME 2 [SliderObject]: FAIL_IF '!SliderObject'
-	RefCountPtr<RenderObjClass> MinArrow;				// +0x64  // NAME 2 [MinArrow]: FAIL_IF '!MinArrow'
-	RefCountPtr<RenderObjClass> MaxArrow;				// +0x68  // NAME 2 [MaxArrow]: FAIL_IF '!MaxArrow'
-	RefCountPtr<RenderObjClass> Thumb;					// +0x6C  // NAME 3 agree qwen+sonnet: FAIL_IF '!Thumb'
-	RefCountPtr<RenderObjClass> WheelRegion;			// +0x70  // NAME 3 agree qwen+sonnet: FAIL_IF '!WheelRegion'
-	RefCountPtr<HAnimClass> ThumbAnim;					// +0x74  // NAME 2 [ThumbAnim]: FAIL_IF '!ThumbAnim'
-	int MinBoneIdx;										// +0x78  // NAME 2 [MinBoneIdx]: G_ASSERT 'MinBoneIdx'
-	int MaxBoneIdx;										// +0x7C  // NAME 2 [MaxBoneIdx]: G_ASSERT 'MaxBoneIdx'
+	RefCountPtr<RenderObjClass> SliderObject;			// +0x60  // NAME 5 assert: gd_slider.cpp l.733
+	RefCountPtr<RenderObjClass> MinArrow;				// +0x64  // NAME 5 assert: gd_slider.cpp l.179
+	RefCountPtr<RenderObjClass> MaxArrow;				// +0x68  // NAME 5 assert: gd_slider.cpp l.178
+	RefCountPtr<RenderObjClass> Thumb;					// +0x6C  // NAME 5 assert: gd_slider.cpp l.177
+	RefCountPtr<RenderObjClass> WheelRegion;			// +0x70  // NAME 5 assert: gd_slider.cpp l.180
+	RefCountPtr<HAnimClass> ThumbAnim;					// +0x74  // NAME 5 assert: gd_slider.cpp l.176
+	int MinBoneIdx;										// +0x78  // NAME 5 assert: gd_slider.cpp l.149
+	int MaxBoneIdx;										// +0x7C  // NAME 5 assert: gd_slider.cpp l.153
 	float ArrowSize;									// +0x80	// NAME 3 agree qwen+sonnet; was Unknown80
 	bool IsHorizontal;									// +0x84
 	Vector3 MinBonePos;									// +0x88
@@ -81,7 +81,7 @@ public:
 	float DragOffset;									// +0xF8	// NAME 3 agree qwen+sonnet; was UnknownF8
 	unsigned int UnknownFC;								// +0xFC (the next repeat's ticks: 0x66F330)
 	unsigned int LastMoveTicks;							// +0x100 (the ticks at the last move: 0x66EF00)	// NAME 3 agree qwen+sonnet; was Unknown100
-	RefCountPtr<RenderObjClass> PressedObject;			// +0x104  // NAME 2 [PressedObject]: FAIL_IF 'PressedObject'
+	RefCountPtr<RenderObjClass> PressedObject;			// +0x104  // NAME 5 assert: gd_slider.cpp l.436
 	bool Unknown108;									// +0x108
 	bool Unknown109;									// +0x109
 	AABoxClass WheelBox;								// +0x10C (the wheel box while +0x109: 0x670230, 0x66EF00)	// NAME 3 agree qwen+sonnet; was Unknown10C

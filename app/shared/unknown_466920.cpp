@@ -50,6 +50,6 @@ void Unknown_466920Class::Render(RenderInfoClass &rinfo)
 **	  (neither called: written out of line here, Clone inlines the copy), Clone, Render, the two adjustor thunks
 **	  of the deleting destructor (tables at +0x08 / +0x10), then the inline Class_ID / Get_Sort_Level /
 **	  Set_Sort_Level COMDATs 0x466B80-0x466BC0.
-**	- Users: StarmapPIPLineClass (starmap_pip_support.h, 0x7C3AC0) and nav_list_line_draw.cpp's line (0x7B99C0).
+**	- Users: StarmapIndicatorLineClass (starmap_pip_support.h, 0x7C3AC0) and nav_list_line_draw.cpp's line (0x7B99C0).
 **	- PLACEMENT: provisional (D137): file name and directory unknown (app/shared beside its land neighbours).
 */

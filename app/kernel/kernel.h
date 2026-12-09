@@ -4,8 +4,8 @@
 **	Original location: e:\build\beta\G\app\kernel\kernel.h (name assumed from kernel.cpp)
 **
 **	The task kernel (docs/kernel-map.md 2, 3): KernelClass (one instance, 0xBDADBC) runs a list
-**	of tasks; the focused one (Current_Task) gets Pre_Run, Run and Render, the others Run, each
-**	every Get_Run_Interval() ms (kernel.cpp). The members are in the client's layout, the virtuals in
+**	of tasks; the focused one (Current_Task) gets Process_Input, Run and Render, the others Run, each
+**	every Get_Interval() ms (kernel.cpp). The members are in the client's layout, the virtuals in
 **	its slot order (the task base's vtable 0xAE7614, 18 slots; the kernel's 0xAE766C, 6).
 */
 
@@ -51,7 +51,7 @@ struct KernelEventClass		// NAME 1: describes what it holds; the input code's na
 // The task base class (constructor 0x443050, destructor 0x4430A0). No string names it; the tasks
 // call themselves ClientTask, LoginTask, MenuTask and LoginTaskClass.
 class LoginTaskClass; class ClientTaskClass; class ScriptedMovieTaskClass;	// the app's tasks (what slots +0x08 / +0x0C / +0x18 return)
-class KernelTaskClass  // NAME 5: thunk order A, binary.md 5.11
+class KernelTaskClass  // NAME 5 thunk confirmed
 {
 public:
 	KernelTaskClass();										// 0x443050
@@ -68,8 +68,8 @@ public:
 	virtual bool Accept_Focus();						// +0x28 0x4440A0  // NAME 3 agree qwen+sonnet: 'LoginTask: accepting focus.'
 	virtual bool Yield_Focus();							// +0x2C 0x4440C0  // NAME 2: 'LoginTask: yielding focus.'
 	virtual void Run();									// +0x30 0x4440E0 ('Current_Task->Run()', 'ClientTask::Run')
-	virtual int Get_Run_Interval() = 0;						// +0x34: ms between runs  // NAME 3 agree qwen+sonnet; was Get_Interval: Run_One_Cycle's use
-	virtual void Pre_Run();								// +0x38 0x444100: the focused task, before Run  // NAME 3 agree qwen+sonnet: Run_One_Cycle's order
+	virtual int Get_Interval() = 0;						// +0x34: ms between runs  // NAME 5 thunk confirmed; was Get_Run_Interval: Run_One_Cycle's use
+	virtual void Process_Input();								// +0x38 0x444100: the focused task, before Run  // NAME 5 thunk confirmed; was Pre_Run
 	virtual void Render();								// +0x3C 0x444120 ('Current_Task->Render()')
 	virtual bool Shutdown();							// +0x40 0x444140 ('Pending_Delete->Shutdown()')
 	virtual bool Should_Delete() = 0;				// +0x44: the kernel deletes the task	// NAME 5 thunk confirmed; was Delete_On_Remove: override of the slot the rows name (0x40132F, 0x406BCC, 0x4099E4); Remove_Task's use

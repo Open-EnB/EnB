@@ -3,14 +3,14 @@
 #include "ini.h"
 #include <stdio.h>
 
-SplineFloatArrayClass::SplineFloatArrayClass(int size)
+LerpClass::LerpClass(int size)  // NAME 2 builder [size 2]
 {
 	Size = size;
 	Last = size - 1;
 	Data = new float[size];
 }
 
-SplineFloatArrayClass::~SplineFloatArrayClass(void)
+LerpClass::~LerpClass(void)
 {
 	if (Data != NULL) {
 		delete [] Data;
@@ -24,7 +24,7 @@ SplineFloatArrayClass::~SplineFloatArrayClass(void)
 
 
 
-void SplineFloatArrayClass::Resize(unsigned int size, float value)
+void LerpClass::Resize(unsigned int size, float value)  // NAME 3 agree qwen+sonnet [size 2, value 1]
 {
 	G_ASSERT(size > 0);
 	if (Data != NULL) {
@@ -38,7 +38,7 @@ void SplineFloatArrayClass::Resize(unsigned int size, float value)
 	}
 }
 
-void SplineFloatArrayClass::Load(INIClass &ini, const char *section, const char *prefix)
+void LerpClass::Load(INIClass &ini, const char *section, const char *prefix)  // NAME 2 builder [ini 2, section 2, prefix 2]
 {
 	char entry[256];
 
@@ -59,7 +59,7 @@ void SplineFloatArrayClass::Load(INIClass &ini, const char *section, const char 
 }
 
 
-void SplineFloatArrayClass::Read(INIClass &ini, const char *section, const char *prefix)	// NAME 1 neutral [ini 2, section 2, prefix 2]
+void LerpClass::Read(INIClass &ini, const char *section, const char *prefix)	// NAME 1 neutral [ini 2, section 2, prefix 2]
 {
 	char entry[256];	// NAME 2 builder
 
@@ -73,7 +73,7 @@ void SplineFloatArrayClass::Read(INIClass &ini, const char *section, const char 
 	}
 }
 
-void SplineFloatArrayClass::Save(INIClass &ini, const char *section, const char *prefix)
+void LerpClass::Save(INIClass &ini, const char *section, const char *prefix)  // NAME 2 builder [ini 2, section 2, prefix 2]
 {
 	char entry[256];
 
@@ -86,7 +86,7 @@ void SplineFloatArrayClass::Save(INIClass &ini, const char *section, const char 
 	}
 }
 
-SplineFloatArrayClass *SplineFloatArrayClass::Create(INIClass &ini, const char *section, const char *prefix)
+LerpClass *LerpClass::Create(INIClass &ini, const char *section, const char *prefix)  // NAME 2 builder [ini 2, section 2, prefix 2]
 {
 	char entry[256];
 
@@ -95,7 +95,7 @@ SplineFloatArrayClass *SplineFloatArrayClass::Create(INIClass &ini, const char *
 	if (size <= 0) {
 		return NULL;
 	}
-	SplineFloatArrayClass *array = new SplineFloatArrayClass;
+	LerpClass *array = new LerpClass;  // NAME 2 builder
 	array->Size = size;
 	array->Read(ini, section, prefix);
 	return array;
@@ -103,7 +103,7 @@ SplineFloatArrayClass *SplineFloatArrayClass::Create(INIClass &ini, const char *
 
 float SplineFloatArrayOffsetClass::Get_Value(float t)
 {
-	return SplineFloatArrayClass::Get_Value(t + Offset);
+	return LerpClass::Get_Value(t + Offset);
 }
 
 void SplineColorArrayClass::Load(INIClass &ini, const char *section, const char *prefix)

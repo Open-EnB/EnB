@@ -76,7 +76,7 @@ void Unknown_7C3220Class::Set_Object(ClientObjectClass *co)
 		if (ObjectID) {
 			StarmapDataClass *sdata = Get_Starmap_Data(co, false);
 			if (sdata) {
-				Text->Set_Position(sdata->Get_Position());
+				Text->Set_Position(sdata->Get_Icon_Position());
 			} else {
 				ObjectID = 0;
 				Text->Remove();
@@ -96,7 +96,7 @@ void Unknown_7C3220Class::Unknown_7C3A90(int left, int top, int right, int botto
 }
 
 
-StarmapPIPLineClass::StarmapPIPLineClass() :
+StarmapIndicatorLineClass::StarmapIndicatorLineClass() :  // NAME 2 builder
 	Unknown_466920Class(Vector3(0.0f, 0.0f, 0.0f), Vector3(1.0f, 1.0f, 1.0f), 2.0f, 0.8f, 0.8f, 0.8f, 0.8f),
 	Unknown10C(0.0f, 0.0f),
 	Unknown114(1.0f)
@@ -104,7 +104,7 @@ StarmapPIPLineClass::StarmapPIPLineClass() :
 }
 
 
-StarmapPIPLineClass::~StarmapPIPLineClass()
+StarmapIndicatorLineClass::~StarmapIndicatorLineClass()  // NAME 2 builder
 {
 
 
@@ -151,13 +151,13 @@ StarmapPIPLineClass::~StarmapPIPLineClass()
 	G_ASSERT(!Peek_Scene());
 }
 
-void StarmapPIPLineClass::Unknown_7C3C60(const Vector2 &arg1, float arg2)
+void StarmapIndicatorLineClass::Unknown_7C3C60(const Vector2 &arg1, float arg2)  // NAME 1 neutral
 {
 	Unknown10C = arg1;
 	Unknown114 = arg2;
 }
 
-void StarmapPIPLineClass::Set_Range(float total_range, float arg1, float arg2, bool arg3)
+void StarmapIndicatorLineClass::Set_Range(float total_range, float arg1, float arg2, bool arg3)
 {
 	FAIL_IF(!total_range) return;
 	float a = arg1 / total_range;

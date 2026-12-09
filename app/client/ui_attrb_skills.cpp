@@ -145,7 +145,7 @@ void AttributeSkillsInterface::One_Time()
 
 
 	G_ASSERT(robj);
-	MinimizeButton = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 5);
+	MinimizeButton = new UIMeshBttnClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 5);
 	Unknown64.Unknown_6870E0(MinimizeButton, 0x1388, View, 1, 0);
 	GadgetClass::Set_Tooltip(MinimizeButton, "UI_ATTRB_SKILLS", "MINIMIZE");
 
@@ -153,7 +153,7 @@ void AttributeSkillsInterface::One_Time()
 
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PLUS_00"));
 	G_ASSERT(robj);
-	MaximizeButton = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 5);
+	MaximizeButton = new UIMeshBttnClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 5);
 	Unknown64.Unknown_6870E0(MaximizeButton, 0x1389, View, 1, 0);
 	GadgetClass::Set_Tooltip(MaximizeButton, "UI_ATTRB_SKILLS", "MAXIMIZE");
 
@@ -494,7 +494,7 @@ void AttributeSkillsInterface::Unknown_54B050()
 		GadgetClass::Destroy(gadget);
 	}
 	UnknownC4.erase(UnknownC4.begin(), UnknownC4.end());
-	Unknown_BC();
+	Remove_Buttons();
 }
 
 

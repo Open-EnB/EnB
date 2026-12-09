@@ -31,7 +31,7 @@ ClientObjectClass *TargetSelectClass::Get_Target()
 }
 
 // @0x7C61F0
-ClientObjectClass *TargetSelectClass::Select_Next_Target()
+ClientObjectClass *TargetSelectClass::Next_Target()
 {
 	return(Select_Next_Unfiltered(Get_Target()));
 }

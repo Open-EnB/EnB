@@ -34,7 +34,7 @@ public:
 	virtual ~NavigationListClass();						// +0x00 0x846360 (0x8466F0)
 	virtual void Clear();								// +0x04 0x846870  // NAME 3 agree qwen+sonnet: what it does
 
-	void Add(PacketClass *raw);						// 0x846730: a 2-byte count, then the ids  // NAME 2: what it does
+	void Encode(PacketClass *raw);						// 0x846730: a 2-byte count, then the ids  // NAME 5 thunk probable [raw 1] ; was Add
 	int Get_Data_Size();								// 0x8467B0  // NAME 2: what it returns
 	unsigned long Get_Current();						// 0x8467F0 (-1 past the end)  // NAME 2: what it returns
 	bool Is_Last();										// 0x846830  // NAME 2: what it returns

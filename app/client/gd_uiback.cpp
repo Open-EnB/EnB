@@ -19,18 +19,18 @@ bool ThrustButtonClass::Action(KernelEventClass *event, float x, float y, unsign
 {
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			ButtonGadgetClass::Action(event, x, y, mask);
+			UIMeshBttnClass::Action(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 2) Unknown64 = true;
 			return(true);
 		}
 		if (mask & (LEFTHELD | RIGHTHELD)) {
-			ButtonGadgetClass::Action(event, x, y, mask);
+			UIMeshBttnClass::Action(event, x, y, mask);
 			if (Unknown80 == 1) Unknown84 += WW3D::Get_Frame_Time() * 0.001f;
 			return(true);
 		}
 		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-			ButtonGadgetClass::Action(event, x, y, mask);
+			UIMeshBttnClass::Action(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 1) MiddleButtonHeld = true;
 			return(true);

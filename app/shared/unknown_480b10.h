@@ -20,7 +20,7 @@
 #include "light.h"
 
 class INIClass;
-class SplineFloatArrayClass;
+class LerpClass;
 class SplineColorArrayClass;
 
 // NAME 1: a LightClass driven by splines (descriptive, D10; no RTTI names it)
@@ -35,10 +35,10 @@ public:
 
 protected:
 	SplineColorArrayClass *	ColorSpline;		// +0xE8 '%s\COLOR'
-	SplineFloatArrayClass *	AmbientSpline;		// +0xEC '%s\AMBIENT'
-	SplineFloatArrayClass *	DiffuseSpline;		// +0xF0 '%s\DIFFUSE'
-	SplineFloatArrayClass *	SpecularSpline;		// +0xF4 '%s\SPECULAR'
-	SplineFloatArrayClass *	IntensitySpline;	// +0xF8 '%s\INTENSITY'
+	LerpClass *	AmbientSpline;  // NAME 2 builder: +0xEC '%s\AMBIENT'
+	LerpClass *	DiffuseSpline;  // NAME 2 builder: +0xF0 '%s\DIFFUSE'
+	LerpClass *	SpecularSpline;  // NAME 2 builder: +0xF4 '%s\SPECULAR'
+	LerpClass *	IntensitySpline;  // NAME 2 builder: +0xF8 '%s\INTENSITY'
 };
 
 #endif //__UNKNOWN_480B10_H

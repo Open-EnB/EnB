@@ -121,15 +121,15 @@ public:
 	InterfaceMemberClass *Find_Interface(RenderObjClass *robj);	// 0x6DC5F0 (sets LastInterface)  // NAME 3 agree qwen+sonnet [robj 2]: neutral
 
 	RefCountPtr<InterfaceRenderClass> CurrentInterface;		// +0x04  // NAME 3 agree qwen+sonnet: the asserts'
-	RefCountPtr<InterfaceRenderClass> FrontInterface;		// +0x08  // NAME 3 agree qwen+sonnet: the asserts'
+	RefCountPtr<InterfaceRenderClass> FrontInterface;		// +0x08  // NAME 5 assert: interface_static_sort_list.cpp l.288
 	RefCountPtr<InterfaceRenderClass> BackInterface;		// +0x0C  // NAME 3 agree qwen+sonnet: neutral (FrontInterface's opposite)
-	std::vector<RefCountPtr<InterfaceRenderClass> > InterfaceVector;	// +0x10  // NAME 2: the asserts'
-	InterfaceMapType InterfaceMap;							// +0x20  // NAME 3 agree qwen+sonnet: the asserts'
-	RenderObjMapType RenderObjMap;							// +0x38  // NAME 3 agree qwen+sonnet: the asserts'
+	std::vector<RefCountPtr<InterfaceRenderClass> > InterfaceVector;	// +0x10  // NAME 5 assert: interface_static_sort_list.cpp l.206
+	InterfaceMapType InterfaceMap;							// +0x20  // NAME 5 assert: interface_static_sort_list.cpp l.210
+	RenderObjMapType RenderObjMap;							// +0x38  // NAME 5 assert: interface_static_sort_list.cpp l.211
 	RenderObjClass *LastRenderObj;							// +0x50 (Find_Interface's last top container)  // NAME 3 agree qwen+sonnet: neutral
-	RefCountPtr<InterfaceRenderClass> LastInterface;		// +0x54  // NAME 2: the asserts'
+	RefCountPtr<InterfaceRenderClass> LastInterface;		// +0x54  // NAME 5 assert: interface_static_sort_list.cpp l.237
 	PIPSceneMapType PIPScenes;								// +0x58  // NAME 2: the asserts'
-	float PIPPolyBudget;									// +0x70  // NAME 2: the asserts'
+	float PIPPolyBudget;									// +0x70  // NAME 5 assert: interface_static_sort_list.cpp l.214
 };
 
 #endif

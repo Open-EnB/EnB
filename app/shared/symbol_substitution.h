@@ -21,15 +21,15 @@
 #include <string>
 #include <hash_map.h>
 
-class SymbolTableClass  // NAME 5: thunk order A, binary.md 5.11
+class SymbolTableClass  // NAME 5 thunk confirmed
 {
 public:
 	SymbolTableClass();														// 0x4FCBD0
 	~SymbolTableClass();														// 0x4FCE00
 
 	void Add_Symbol(const std::string &name, const std::string &value);			// 0x4FD000  // NAME 2: describes what it does
-	const std::string &Get_Symbol(const std::string &name) const;					// 0x4FD190  // NAME 3 agree qwen+sonnet: describes what it does
-	void Clear();																		// 0x4FD330 (no caller)  // NAME 3 agree qwen+sonnet: describes what it does
+	const std::string &Get_Value(const std::string &name) const;					// 0x4FD190  // NAME 5 thunk probable [name 2] ; was Get_Symbol
+	void Clear_Table();																		// 0x4FD330 (no caller)  // NAME 5 thunk probable; was Clear
 
 private:
 	std::hash_map<std::string, std::string> Symbols;								// +0x00, 0x18 bytes  // NAME 3 agree qwen+sonnet: describes what it holds

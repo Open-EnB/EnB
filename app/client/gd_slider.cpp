@@ -196,7 +196,7 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 
 	SliderObject = object;
 	Change_Render_Obj(Thumb.Peek());
-	Unknown_66FD80(true);
+	Refresh(true);
 }
 
 #include <math.h>
@@ -623,7 +623,7 @@ void GadgetSlider::Set_Value(float val, bool arg2)
 			Get_Signal_Map().emit(this, GadgetSliderEvent(UnknownD8));
 		}
 		Value = val;
-		Unknown_670300();
+		Position_Thumb();
 	}
 }
 
@@ -728,7 +728,7 @@ void GadgetSlider::Set_Value(float val, bool arg2)
 
 
 // @0x66FD80
-bool GadgetSlider::Unknown_66FD80(bool force)
+bool GadgetSlider::Refresh(bool force)  // NAME 5 thunk probable [force 2]
 {
 	FAIL_IF(!SliderObject) return(false);
 
@@ -782,7 +782,7 @@ void GadgetSlider::Unknown_670230(const AABoxClass &box, bool force)
 {
 	Unknown109 = true;
 	WheelBox = box;
-	Unknown_66FD80(force);
+	Refresh(force);
 }
 
 // @0x6702A0
@@ -849,7 +849,7 @@ bool GadgetSlider::Flash_Max_Arrow()
 
 
 // @0x670300
-void GadgetSlider::Unknown_670300()
+void GadgetSlider::Position_Thumb()
 {
 	FAIL_IF(!Thumb) return;
 

@@ -139,7 +139,7 @@ TutorialManagerClass::TutorialManagerClass() : Steps(100), CurrentStep(0), Curre
 		Read_Completed_File(false);
 
 }
-// The hash_map iterator declared before the loop and assigned from begin() keeps it in registers as the client (0x5A7E80, 0x5A8100, 0x677410, 0x6ACD10) (one padding line below removed for Start_Step's __LINE__)
+// The hash_map iterator declared before the loop and assigned from begin() keeps it in registers as the client (0x5A7E80, 0x5A8100, 0x677410, 0x6ACD10) (one padding line below removed for Set_Tutorial's __LINE__)
 TutorialManagerClass::~TutorialManagerClass()
 {
 	std::hash_map<std::string, TutorialStepStruct *>::iterator i;
@@ -183,7 +183,7 @@ void TutorialManagerClass::Set_Instance(TutorialManagerClass *manager)
 
 
 
-void TutorialManagerClass::Start_Step(const char *name)
+void TutorialManagerClass::Set_Tutorial(const char *name)  // NAME 5 thunk probable [name 2]
 {
 	std::hash_map<std::string, TutorialStepStruct *>::const_iterator i = Steps.find(std::string(name));
 	if (i == Steps.end()) {
@@ -195,7 +195,7 @@ void TutorialManagerClass::Start_Step(const char *name)
 	CurrentLine = 0;
 }
 
-void TutorialManagerClass::Stop_Step()
+void TutorialManagerClass::Stop_Tutorial()
 {
 	CurrentStep = 0;
 	CurrentLine = 0;
@@ -363,7 +363,7 @@ bool TutorialManagerClass::Read_Completed_File(bool ignore)
 // 0x6AD7B0: the destructor's loop form (iterator declared before it) and the step stored under an implicit key string
 void TutorialManagerClass::Reload()
 {
-	Stop_Step();
+	Stop_Tutorial();
 	std::hash_map<std::string, TutorialStepStruct *>::iterator i;
 	for (i = Steps.begin(); i != Steps.end(); ++i) {
 		delete (*i).second;
@@ -434,14 +434,14 @@ void TutorialManagerClass::Reload()
 **	TutorialLineStruct's ctor/dtor 0x6AC180 / 0x6AC1C0, TutorialStepStruct's ctor 0x6AC200,
 **	destructor 0x6AC280, Add_Line 0x6AC340 and Get_Line 0x6AC5C0 (both without a
 **	caller, inlined where used), the manager's constructor 0x6AC600 (the table built as Steps(100)), the
-**	destructor 0x6ACD10, Set_Instance 0x6ACF30 (0xBE66C8), Start_Step 0x6ACF50, Stop_Step 0x6AD080,
+**	destructor 0x6ACD10, Set_Instance 0x6ACF30 (0xBE66C8), Set_Tutorial 0x6ACF50, Stop_Tutorial 0x6AD080,
 **	Set_Completed 0x6AD0A0, Is_Completed 0x6AD120, Was_Just_Finished 0x6AD1A0, Find 0x6AD230 (no caller;
 **	identical bytes to buff_database.cpp's 0x677660), Get_Next_Line 0x6AD350, Write_Completed_File 0x6AD3E0
 **	and Read_Completed_File 0x6AD4B0 (tutorial.dat through wnd_file.cpp's StandardFileClass), Reload
 **	0x6AD7B0 (no caller). The loaders read sections TUTORIAL-0, TUTORIAL-1, ... until one is missing, and
 **	in each the entries Speech0/Text0, Speech1/Text1, ... until a Speech%d is missing; the reports sit on
-**	the client's lines 94 / 114 (constructor), 190 (Start_Step) and 382 / 402 (Reload) (D25). Forms as
+**	the client's lines 94 / 114 (constructor), 190 (Set_Tutorial) and 382 / 402 (Reload) (D25). Forms as
 **	in buff_database.cpp: the indices outside their loops, incremented after an inner block; the
-**	duplicate test first. Callers: 0x526DE0 (new, Set_Instance, delete), 0x783B50 / 0x784C90 (Start_Step,
-**	Get_Next_Line, Stop_Step), 31 callers each of Set_Completed and Is_Completed.
+**	duplicate test first. Callers: 0x526DE0 (new, Set_Instance, delete), 0x783B50 / 0x784C90 (Set_Tutorial,
+**	Get_Next_Line, Stop_Tutorial), 31 callers each of Set_Completed and Is_Completed.
 */

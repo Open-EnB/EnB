@@ -41,7 +41,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new LogoffConfirmationPacketClass(raw);
 			break;
 		case 187:
-			packet = new Packet_00BBClass(raw);
+			packet = new LogoffEndConnectionPacketClass(raw);
 			break;
 		case 4:
 			packet = new CreatePacketClass(raw);
@@ -182,7 +182,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new ActionPacketClass(raw);
 			break;
 		case 45:
-			packet = new Action2PacketClass(raw);
+			packet = new ActionStringPacketClass(raw);
 			break;
 		case 46:
 			packet = new OptionPacketClass(raw);
@@ -359,7 +359,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new StarbaseTowPacketClass(raw);
 			break;
 		case 81:
-			packet = new SkillStringRqPacketClass(raw);
+			packet = new RequestInfoPacketClass(raw);
 			break;
 		case 82:
 			packet = new LoungeNPCPacketClass(raw);
@@ -458,7 +458,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new SoundCommandPacketClass(raw);
 			break;
 		case 121:
-			packet = new ManufactureItemCatagoryPacketClass(raw);
+			packet = new ManufactureSetModePacketClass(raw);
 			break;
 		case 122:
 			packet = new ManufactureSetItemCategoryPacketClass(raw);
@@ -515,7 +515,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new IncapacitanceDistressBeaconPacket(raw);
 			break;
 		case 143:
-			packet = new Packet_008FClass(raw);
+			packet = new IncapacitanceRequestRescuePacket(raw);
 			break;
 		case 144:
 			packet = new IncapacitanceDetailsPacket(raw);
@@ -548,7 +548,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new GalaxyMapPacketClass(raw);
 			break;
 		case 152:
-			packet = new GalaxyMapRequestPacketClass(raw);
+			packet = new GalaxyMapInitPacketClass(raw);
 			break;
 		case 153:
 			packet = new NavigationPacketClass(raw);
@@ -578,7 +578,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new NameDecalPacketClass(raw);
 			break;
 		case 179:
-			packet = new Packet_00B3Class(raw);
+			packet = new GlobalShipNamePacketClass(raw);
 			break;
 		case 180:
 			packet = new SubPartsPacket(raw);
@@ -1125,7 +1125,7 @@ void PacketClass::Add_Data(const float &value)
 
 void PacketClass::Add_String(const char *string)
 {
-	Data.Write_String(string);
+	Data.Write_Str(string);
 }
 
 

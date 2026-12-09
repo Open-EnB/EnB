@@ -51,12 +51,12 @@ void KVEncoderClass::Add_Child(int mask, const char *name, DeltaInterfaceClass *
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if ((even || odd) && (child != NULL)) {
-		Push_Prefix(name);
-		Push_Flags();
-		Set_Flags(Get_Flags() & mask);
+		Push_Prefix_String(name);
+		Flags_Push();
+		Flags_Set(Flags_Get() & mask);
 		child->Add_Pairs(this);
-		Pop_Flags();
-		Pop_Prefix();
+		Flags_Pop();
+		Prefix_Pop();
 	}
 }
 
@@ -104,23 +104,23 @@ void KVFilterEncoderClass::Add_Matrix3D_Frame(int mask, const char *name, Matrix
 // @0x4B1CC0
 void KVEncoderClass::Add_Vector3_Elements(int mask, const char *name, Vector3 *value)
 {
-	Push_Prefix(name);
+	Push_Prefix_String(name);
 	Add_Pointer(mask, "X", &value->X);
 	Add_Pointer(mask, "Y", &value->Y);
 	Add_Pointer(mask, "Z", &value->Z);
-	Pop_Prefix();
+	Prefix_Pop();
 }
 
 // @0x4B1D40
 void KVEncoderClass::Add_Matrix3D_Elements(int mask, const char *name, Matrix3D *value)
 {
-	Push_Prefix(name);
+	Push_Prefix_String(name);
 	for (int column = 0; column < 4; column++) {
 		for (int row = 0; row < 3; row++) {
 			Add_Pointer(mask, MatrixElementKeys[column * 3 + row], &(*value)[row][column]);
 		}
 	}
-	Pop_Prefix();
+	Prefix_Pop();
 }
 
 // @0x4B1DC0
@@ -130,11 +130,11 @@ void KVEncoderClass::Add_Accel_Elements(int mask, const char *name, AccelClass *
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		Push_Prefix(name);
+		Push_Prefix_String(name);
 		Add_Pointer(mask, "Target", &value->Target);
 		Add_Pointer(mask, "Accel", &value->Accel);
 		Add_Pointer(mask, "Current", &value->Current);
-		Pop_Prefix();
+		Prefix_Pop();
 	}
 }
 
@@ -145,11 +145,11 @@ void KVEncoderClass::Add_Vector3_Elements_Frame(int mask, const char *name, Vect
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		Push_Prefix(name);
+		Push_Prefix_String(name);
 		List->Add(new KVPairTemplateClass<float>(Make_Key("X"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].X, value[Frame_Toggle].X), even, odd));
 		List->Add(new KVPairTemplateClass<float>(Make_Key("Y"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].Y, value[Frame_Toggle].Y), even, odd));
 		List->Add(new KVPairTemplateClass<float>(Make_Key("Z"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].Z, value[Frame_Toggle].Z), even, odd));
-		Pop_Prefix();
+		Prefix_Pop();
 	}
 }
 
@@ -160,14 +160,14 @@ void KVEncoderClass::Add_Matrix3D_Elements_Frame(int mask, const char *name, Mat
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		Push_Prefix(name);
+		Push_Prefix_String(name);
 		for (int column = 0; column < 4; column++) {
 			for (int row = 0; row < 3; row++) {
 				const char *key = MatrixElementKeys[column * 3 + row];
 				List->Add(new KVPairTemplateClass<float>(Make_Key(key), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1][row][column], value[Frame_Toggle][row][column]), even, odd));
 			}
 		}
-		Pop_Prefix();
+		Prefix_Pop();
 	}
 }
 

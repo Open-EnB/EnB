@@ -49,12 +49,12 @@ class TargetFindClass	// NAME 2 d24: class-from-file (D24) for target_find.cpp
 public:
 	TargetFindClass(SpaceClientClass *client);								// 0x7C3F10
 	virtual ~TargetFindClass();										// +0x00 0x7C3F60 (deleting), 0x7C3F90
-	protected: virtual ClientObjectClass *Select(ClientObjectClass *co) { return(co); } public:		// +0x04 0x7C3F40: returns co; the derived class overrides it  // NAME 1 [Select, co]: neutral by what callers hand it  // NAME 5: thunk order probable, binary.md 5.11
+	protected: virtual ClientObjectClass *Select(ClientObjectClass *co) { return(co); } public:		// +0x04 0x7C3F40: returns co; the derived class overrides it  // NAME 5 thunk probable [Select 1, co 1]: neutral by what callers hand it
 
 	ClientObjectClass *Select_Next_Unfiltered(ClientObjectClass *co);			// 0x7C3FB0 (no filter)  // NAME 3 agree qwen+sonnet; was Select_Next: what it does
 	ClientObjectClass *Find_Next(ClientObjectClass *co);			// 0x7C3FF0: the object after co, or the nearest  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Select_Prev_Unfiltered(ClientObjectClass *co);			// 0x7C40E0 (no filter)  // NAME 3 agree qwen+sonnet; was Select_Prev: what it does
-	ClientObjectClass *FindPrev(ClientObjectClass *co);			// 0x7C4120: the object before co, or the farthest  // NAME 5: thunk order probable, binary.md 5.11
+	ClientObjectClass *FindPrev(ClientObjectClass *co);			// 0x7C4120: the object before co, or the farthest  // NAME 5 thunk probable [co 1]
 	ClientObjectClass *Select_Next_Filtered(ClientObjectClass *co);	// 0x7C4210 (the filter as it stands)  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Select_Prev_Filtered(ClientObjectClass *co);	// 0x7C4240 (the filter as it stands)  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Select_Nearest_Avatar();						// 0x7C4270 (the second nearest avatar: the nearest is the player)  // NAME 2: what it does
@@ -64,7 +64,7 @@ public:
 	ClientObjectClass *Select_Nearest_Navigation();					// 0x7C4340  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Select_Nearest_Neutral();					// 0x7C4370  // NAME 2: what it does
 	ClientObjectClass *Select_Group_Member(unsigned idx);			// 0x7C43A0 (0x5946D0, 0x59DB10)  // NAME 2 builder [idx]: the FAIL_IF's  // NAME 2: what it does
-	ClientObjectClass *Select_Player();								// 0x7C44B0: the player; the group's, or the avatars', filter  // NAME 2: what it does
+	ClientObjectClass *Select_Self_Avatar();								// 0x7C44B0: the player; the group's, or the avatars', filter  // NAME 5 thunk probable; was Select_Player
 	ClientObjectClass *Select_Object(ClientObjectClass *co);	// 0x7C44F0: co; further cycling stays among its kind  // NAME 3 agree qwen+sonnet; was Select_And_Set_Filter: what it does
 
 protected:

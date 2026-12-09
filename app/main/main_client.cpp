@@ -557,7 +557,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			file_auto_ptr script(_TheFileFactory, "moviescript1.txt");	// NAME 3 agree qwen+sonnet: its text
 			if (script->Is_Available()) {
 				ScriptedMovieTaskClass *scripted = new ScriptedMovieTaskClass("moviescript", 1);	// NAME 3 agree qwen+sonnet: its class
-				scripted->Init(kernel);
+				scripted->Initialize(kernel);
 				kernel->Add_Task(scripted);
 			}
 		}
@@ -673,7 +673,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	Unknown_509EB0();
 	Unregister_Thread_ID(GetCurrentThreadId(), "Main Thread");
 	ArgvClass::Free();
-	CordMgrTask::Shutdown_Task();
+	CordMgrTask::Shutdown_Instance();
 	CoUninitialize();
 	return 0;
 }

@@ -201,7 +201,7 @@ void OptionSliderInterface::Unknown_5CF6C0()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Unknown_B836EC[Page]) {
-		BoolOptionStruct *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+		OptionBoolClass *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (option) {
 			CheckBox->Set_Checked(option->Get_Value());
 		}
@@ -212,7 +212,7 @@ void OptionSliderInterface::Unknown_5CF6C0()
 	for (int i = 0; i < 5; i++) {
 		if (Unknown_B836F8[Page][i]) {
 			Sliders[i]->Set_Range(100.0f, 1.0f, true);
-			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			OptionFloatClass *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
 				Sliders[i]->Set_Value(option->Get_Value(), false);
 			}
@@ -226,14 +226,14 @@ void OptionSliderInterface::Unknown_5CF7E0()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Unknown_B836EC[Page]) {
-		BoolOptionStruct *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+		OptionBoolClass *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (option) {
 			option->Set_Value(CheckBox->Checked);
 		}
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Unknown_B836F8[Page][i]) {
-			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			OptionFloatClass *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
 				option->Set_Value(Sliders[i]->Get_Value());
 			}
@@ -248,7 +248,7 @@ void OptionSliderInterface::Apply_Sound_Options(bool restore)
 		OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		for (int i = 0; i < 5; i++) {
 			if (Unknown_B836F8[Page][i]) {
-				FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+				OptionFloatClass *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (option) {
 					if (restore) {
 						option->Set_Value(SavedValues[i]);

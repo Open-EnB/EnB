@@ -24,13 +24,13 @@
 #include "g_assert.h"
 class INIClass;
 // NAME 1: a float array of a set size (0x10 bytes: +0x00 the vtable, +0x04 the values, +0x08 their count, +0x0C the last index)
-class SplineFloatArrayClass
+class LerpClass  // NAME 5 thunk confirmed; was SplineFloatArrayClass
 {
 public:
 // NAME 2 [ctors, ~, Load, Save]: what they do; the ints are inline (unknown_480b10.cpp 0x480B10 news one: +0x04, +0x08 zeroed)
-							SplineFloatArrayClass(void) : Data(NULL), Size(0) {}
-							SplineFloatArrayClass(int size);	// 0x4837B0 (spline.cpp: Size = size, Last = size - 1, new float[size])
-	virtual					~SplineFloatArrayClass(void);	// +0x00 0x4837F0 (spline.cpp; scalar deleting 0x4815E0)
+							LerpClass(void) : Data(NULL), Size(0) {}  // NAME 2 builder
+							LerpClass(int size);  // NAME 2 builder [size 2]: 0x4837B0 (spline.cpp: Size = size, Last = size - 1, new float[size])
+	virtual					~LerpClass(void);	// +0x00 0x4837F0 (spline.cpp; scalar deleting 0x4815E0)
 // NAME 2: after what it does (0x483820: deletes the values, news size of them set to value)
 	void						Resize(unsigned int size, float value);	// NAME 3 agree qwen+sonnet
 	void						Load(INIClass &ini, const char *section, const char *prefix);	// 0x4838B0 (spline.cpp: assert 'Size >= 2')
@@ -41,7 +41,7 @@ public:
 	int							Find_Index(float &t);	// 0x4818C0 (spline.inl: the point before t; t becomes the fraction)
 // NAME 1 [Read, Create]: what they do (0x483A20 has no caller: Load 0x4838B0 and Create 0x483BB0 inline it; Create has none)
 	void						Read(INIClass &ini, const char *section, const char *prefix);	// 0x483A20 (spline.cpp: assert 'Size >= 2' line 67)
-	static SplineFloatArrayClass *	Create(INIClass &ini, const char *section, const char *prefix);	// 0x483BB0 (spline.cpp: NULL when '%sC' is not above 0)
+	static LerpClass *	Create(INIClass &ini, const char *section, const char *prefix);  // NAME 2 builder [ini 2, section 2, prefix 2]: 0x483BB0 (spline.cpp: NULL when '%sC' is not above 0)
 
 	void						Set(int index, float value)
 	{
@@ -58,7 +58,7 @@ public:
 
 
 // NAME 1: a float array read at t plus a phase (0x483CF0 adds the float at +0x10 to t; the class is ours, no caller, no vtable)
-class SplineFloatArrayOffsetClass : public SplineFloatArrayClass	// NAME 3 agree qwen+sonnet
+class SplineFloatArrayOffsetClass : public LerpClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	float						Get_Value(float t);	// 0x483CF0 (spline.cpp)
@@ -189,9 +189,9 @@ public:
 	Vector3						Get_Value(float t);	// inlined in 0x4811A0 (spline.inl)
 	static SplineColorArrayClass *	Create(INIClass &ini, const char *section);	// 0x4842E0 (spline.cpp: 'XC', then X, Y, Z)
 // NAME 1: members after their offsets (0x485790, 0x480B10); +0x00 the vtable 0xAE9FB8
-	SplineFloatArrayClass	Red;	// NAME 3 agree qwen+sonnet
-	SplineFloatArrayClass	Green;
-	SplineFloatArrayClass	Blue;
+	LerpClass	Red;	// NAME 3 agree qwen+sonnet
+	LerpClass	Green;  // NAME 2 builder
+	LerpClass	Blue;  // NAME 2 builder
 	int						Size;
 	int						Last;
 };

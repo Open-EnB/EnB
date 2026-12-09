@@ -21,20 +21,20 @@
 #include "expr_math_lexer.h"
 
 // 0x3C bytes, vtable 0xAEBADC.
-class ExprLexerImpl : public ExprLexer  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [ExprLexerImpl]: class-from-file (D24)
+class ExprLexerImpl : public ExprLexer  // NAME 5 thunk confirmed: class-from-file (D24)
 {
 public:
 	ExprLexerImpl();										// 0x4C4980
 	virtual ~ExprLexerImpl();								// 0x4C4B40
 
-	virtual ExprLexerToken Get_Token() const;						// 0x4C4F60  // NAME 5: thunk order probable, binary.md 5.11
+	virtual ExprLexerToken Get_Token() const;						// 0x4C4F60  // NAME 5 thunk probable
 	virtual bool Has_Token() const;									// 0x4C50F0	// NAME 5 thunk probable
-	virtual bool Is_Error();									// 0x4C5110	// NAME 5 thunk probable; was Has_Error
+	virtual bool Is_Error() const;									// 0x4C5110	// NAME 5 thunk probable; was Has_Error
 	virtual void Next();										// 0x4C5150
 	virtual void Set_Source(const char *source);				// 0x4C5410
 	virtual void Reset();										// 0x4C5530
 
-	void Add_Matcher(int type, ExprLexerMatch *m);		// 0x4C4CF0  // NAME 3 agree qwen+sonnet: 'm' from the assert; the lexer deletes it
+	void Add_Match(int type, ExprLexerMatch *m);		// 0x4C4CF0  // NAME 5 thunk probable [type 2, m 1] ; was Add_Matcher
 
 protected:
 	std::vector<std::pair<int, ExprLexerMatch *> > m_matchers;	// +4  // NAME 3 agree qwen+sonnet: m_ as the asserts' m

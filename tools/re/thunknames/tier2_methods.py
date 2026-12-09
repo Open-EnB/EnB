@@ -91,12 +91,13 @@ def class_methods(st):
     return out
 
 
-def all_tried(names=None, top=0):
+def all_tried(names=None, top=0, tag=''):
     """{slot's current name: [every method candidate in proposals/, in file order]}; with `top`, only the
-    first `top` candidates each file gives the slot (the single-slot rule's list: every round adds `top`)."""
+    first `top` candidates each file gives the slot (the single-slot rule's list: every round adds `top`); with
+    `tag`, only that round's files."""
     import glob
     out = collections.defaultdict(list)
-    for f in sorted(glob.glob(os.path.join(paths.PROPOSALS, '**', '*.tsv'), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(paths.PROPOSALS, tag, '**', '*.tsv'), recursive=True)):
         seen = collections.Counter()
         for line in open(f):
             p = line.rstrip('\n').split('\t')
@@ -230,6 +231,9 @@ def cmd_score(a):
     jobs = {j['name']: j for j in json.load(open(os.path.join(wdir, 'jobs.json')))}
     cands = all_tried(set(jobs))        # every round's candidates: all of them were tried, all of them count
     first = all_tried(set(jobs), a.top)  # the single-slot rule's shorter list
+    # single-slot hits come from this round's own candidates; an earlier round's were judged in that round (they
+    # count as tried, and a near one among them makes the slot ambiguous)
+    own = all_tried(set(jobs), a.top, a.tag)
     slot_of = {st.names[i]: i for i in range(st.n) if st.names[i] in cands and i not in st.onset and st.window(i)}
     salt = permnull.salts(a.perm, a.seed)
     rows, null_single, n_single = [], 0.0, 0
@@ -244,6 +248,8 @@ def cmd_score(a):
                 if nlo <= bk(v) <= nhi:
                     near[nm][m] = v
                     break
+            if m not in own[nm]:
+                continue
             h = np.zeros(len(salt), dtype=bool)
             for v in tier2_eval.variants(renamed(nm, m + permnull.MARK)):
                 b = permnull.buckets(v, salt)
@@ -253,7 +259,7 @@ def cmd_score(a):
         ch = len(first[nm]) * forms * prob(nlo, nhi)
         if ch <= a.single:
             null_single += float((nullhits == 1).mean())
-            if len(near[nm]) == 1:
+            if len(near[nm]) == 1 and next(iter(near[nm])) in own[nm]:
                 n_single += 1
                 (m, v), = near[nm].items()
                 rows.append([f'0x{st.table[i][0]:X}', v, 't2-lmethod', f'{nm} -> {m}; chance {ch:.2g} {a.tag}'])
@@ -293,6 +299,12 @@ def cmd_score(a):
                 rows.append([f'0x{st.table[i][0]:X}', v, 't2-lvmethod',
                              f'override group {g} -> {best[1]}; chance {math.exp(best[0]):.2g} {a.tag}'])
     rows = [r for r in rows if not (r[2] == 't2-lmethod' and r[0] in taken)]
+    # a round whose single-slot hits do not beat the null is at chance: none of them is evidence (n2m2-n2m4,
+    # withdrawn from the state 2026-12-08)
+    refused = 0
+    if null_single >= sum(r[2] == 't2-lmethod' for r in rows):
+        refused = sum(r[2] == 't2-lmethod' for r in rows)
+        rows = [r for r in rows if r[2] != 't2-lmethod']
     out = os.path.join(wdir, 'guesses.tsv')
     with open(out, 'w', newline='') as f:
         w = csv.writer(f, delimiter='\t', lineterminator='\n')
@@ -303,6 +315,8 @@ def cmd_score(a):
     print(f'override groups accepted: {n_group} ({sum(r[2] == "t2-lvmethod" for r in rows)} slots, confirmed grade)')
     print(f'single-slot hits: {singles} (probable grade); the salted null expects {null_single:.1f} false among '
           f'slots judged the same way: about {100 * min(1.0, null_single / max(1, n_single)):.0f} % of them')
+    if refused:
+        print(f'single-slot hits refused: {refused} (the null expects as many false)')
     print(f'guesses: {out}')
     for r in rows[:a.show]:
         print('  ' + r[2] + '  ' + r[1] + '   (' + r[3].split(';')[0] + ')')

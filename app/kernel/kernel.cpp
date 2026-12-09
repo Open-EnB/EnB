@@ -275,7 +275,7 @@ bool KernelClass::Process_Messages_And_Input()
 }
 
 // 0x443820: sleeps until the first task is due, then runs every task that is: the focused one's
-// Pre_Run, Run and (when rendering and the device is fine) Render, the others' Run; a task removed
+// Process_Input, Run and (when rendering and the device is fine) Render, the others' Run; a task removed
 // while running is shut down and deleted after its Run.
 bool KernelClass::Run_One_Cycle()
 {
@@ -290,7 +290,7 @@ bool KernelClass::Run_One_Cycle()
 	for (; Iterator != Tasks.end(); ++Iterator) {
 		Running_Task = *Iterator;
 		unsigned int last = Running_Task->Last_Run;
-		int wait = Running_Task->Get_Run_Interval() + (int)(last - now);
+		int wait = Running_Task->Get_Interval() + (int)(last - now);  // NAME 2 builder
 		if (sleep >= wait) {
 			sleep = wait;
 		}
@@ -303,11 +303,11 @@ bool KernelClass::Run_One_Cycle()
 	for (Iterator = Tasks.begin(); Iterator != Tasks.end();) {
 		Running_Task = *Iterator;
 		unsigned int last = Running_Task->Last_Run;
-		if ((int)(Running_Task->Get_Run_Interval() + last) <= (int)now) {
+		if ((int)(Running_Task->Get_Interval() + last) <= (int)now) {
 			KernelTaskClass *task = Running_Task;
 			task->Last_Run = now;
 			if (Running_Task == Current_Task) {
-				Running_Task->Pre_Run();
+				Running_Task->Process_Input();
 				if (Running_Task != NULL) {
 					{
 						WWPROFILE("Current_Task->Run()");
@@ -543,6 +543,6 @@ int KernelTaskClass::Unknown_24() { return 0; }		// 0x444080
 bool KernelTaskClass::Accept_Focus() { return false; }	// 0x4440A0
 bool KernelTaskClass::Yield_Focus() { return true; }		// 0x4440C0
 void KernelTaskClass::Run() {}						// 0x4440E0
-void KernelTaskClass::Pre_Run() {}					// 0x444100
+void KernelTaskClass::Process_Input() {}					// 0x444100
 void KernelTaskClass::Render() {}						// 0x444120
 bool KernelTaskClass::Shutdown() { return true; }		// 0x444140

@@ -58,10 +58,10 @@ void PxWrapper::Create_Boxes()
 	LooseBox = new PxPollCallback(Object, _Collision_Callback, Vector3(0.0f, 0.0f, 0.0f));
 	LooseBox->Set_Self(5);
 	LooseBox->Set_Test(0x1D);
-	LooseBox->Set_Mask(0x15);
+	LooseBox->Set_Interest(0x15);
 	CallbackBox = new PxBoxOwnerList(Object);
 	CallbackBox->Set_Test(5);
-	CallbackBox->Set_Mask(5);
+	CallbackBox->Set_Interest(5);
 }
 
 
@@ -123,7 +123,7 @@ PxWrapper::~PxWrapper()
 }
 
 // 0x456660
-void PxWrapper::Add_To_List(PxList *list)
+void PxWrapper::Insert(PxList *list)  // NAME 5 thunk probable [list 2]
 {
 	FAIL_IF(!list) return;
 
@@ -136,7 +136,7 @@ void PxWrapper::Add_To_List(PxList *list)
 		list->Insert(CallbackBox);
 	}
 	for (std::vector<PxCallback *>::iterator it = Callbacks.begin(); it != Callbacks.end(); it++) {
-		(*it)->Add_To_List(list);
+		(*it)->Insert(list);
 	}
 }
 
@@ -158,7 +158,7 @@ void PxWrapper::Remove()
 		List->Remove(CallbackBox);
 	}
 	for (std::vector<PxCallback *>::iterator it = Callbacks.begin(); it != Callbacks.end(); it++) {
-		(*it)->Remove_From_List(List);
+		(*it)->Remove(List);
 	}
 	List = NULL;
 }
@@ -180,7 +180,7 @@ void PxWrapper::Unknown_456840(bool value)
 	if (Unknown0C != value) {
 		Unknown0C = value;
 		LooseBox->Set_Self(LooseBox->Self ^ 8);
-		LooseBox->Set_Mask(LooseBox->Mask ^ 8);
+		LooseBox->Set_Interest(LooseBox->Mask ^ 8);
 	}
 }
 
@@ -318,7 +318,7 @@ void PxWrapper::Add_Callback(PxCallback *callback)
 {
 	Callbacks.push_back(callback);
 	if (List) {
-		callback->Add_To_List(List);
+		callback->Insert(List);
 	}
 }
 
@@ -330,7 +330,7 @@ bool PxWrapper::Unknown_4575E0(void *callback)
 		return(false);
 	}
 	if (List) {
-		((PxCallback *)callback)->Remove_From_List(List);
+		((PxCallback *)callback)->Remove(List);
 	}
 	Callbacks.erase(it);
 	return(true);

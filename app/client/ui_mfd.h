@@ -36,7 +36,7 @@ struct UIMFDValueStruct	// NAME 1: neutral (D10)
 
 // The multi-function display (0x188 bytes, tables 0xAF3544 / 0xAF3538 / 0xAF352C / 0xAF3518; constructor 0x5BB720, destructor
 // 0x5BC2E0; 'fc_mfd.ini'): watches the target object through its second base; slot +0x90 is pure (0xAF35D4 _purecall)
-class MFDInterface : public InterfaceMemberClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
+class MFDInterface : public InterfaceMemberClass, public ObjectWatchClass  // NAME 5 thunk confirmed
 {
 public:
 	// One of the two value lines (0x48 bytes, the constructor's loop)
@@ -90,7 +90,7 @@ public:
 	int Unknown9C;										// +0x9C (the constructor's last argument: 1 lets 0x5BC5E0's shifted key reach the starmap)
 	RenderObjClass *RObj;								// +0xA0  // NAME 5: the client's assert
 	LayerClass Layer;									// +0xA4
-	UIPowerClass *UnknownC8;					// +0xC8 (0x28 bytes: 0x5DBFC0 in 0x5BBF70; the destructor deletes it)
+	PowerDisplayClass *UnknownC8;  // NAME 1 neutral: +0xC8 (0x28 bytes: 0x5DBFC0 in 0x5BBF70; the destructor deletes it)
 	std::vector<UIMFDItemClass *> Items;				// +0xCC (its allocator; +0xD0 / +0xD4 / +0xD8 the pointers)  // NAME 3 agree qwen+sonnet: what it holds
 	bool UnknownDC;										// +0xDC (0x5BC940: the current item shown once again)
 	int CurrentItemIndex;										// +0xE0 (the index into Items)  // NAME 3 agree qwen+sonnet; was Current: what it holds

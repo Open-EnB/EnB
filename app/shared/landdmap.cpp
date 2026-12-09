@@ -91,7 +91,7 @@ DisplacementMapLandClass::DisplacementMapLandClass(HeightMapClass *field, float 
 	Check_Hardware();
 	Unknown0C = 1;
 	if (Enabled) {
-		Create_Displacement_Map();
+		Create_DMap();
 		Create_Height_Texture();
 		Unknown_4677B0(HeightMap);
 		Unknown_467910();
@@ -227,7 +227,7 @@ void DisplacementMapLandClass::Render(RenderInfoClass &rinfo)
 	DX8Wrapper::_Get_D3D_Device8()->SetTransform(D3DTS_WORLD, &world);
 }
 
-void DisplacementMapLandClass::Create_Displacement_Map(void)
+void DisplacementMapLandClass::Create_DMap(void)
 {
 	DX8CALL(CreateTexture(DisplacementMapSize, DisplacementMapSize, 0, 0, (D3DFORMAT)0x102B0001, D3DPOOL_DEFAULT, &DisplacementTexture));
 }

@@ -6,7 +6,7 @@
 
 #include "ui_chat_panel_base.h"
 
-class AvatarPipClass;
+class AvatarPIPClass;
 class AvatarClass;
 
 // The window (0xA8 bytes, tables 0xAF4F74 / 0xAF4F68 / 0xAF4F5C; no slots of its own): ChatPanelUIBase with an
@@ -23,7 +23,7 @@ public:
 	virtual void Update_Render();							// +0x60 0x5D4660 (the PIP shows the avatar)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 
 	RefCountPtr<AvatarClass> Avatar;		// +0xA0 (the avatar 'Megan' Unknown_54 makes)  // NAME 3 agree qwen+sonnet: what it holds
-	AvatarPipClass *Pip;								// +0xA4 (its picture-in-picture over the model's 'Avatar')  // NAME 2: what it holds
+	AvatarPIPClass *Pip;								// +0xA4 (its picture-in-picture over the model's 'Avatar')  // NAME 2: what it holds
 };
 
 #endif // UI_PETITION_AVATAR_PIP_H

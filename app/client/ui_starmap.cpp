@@ -82,7 +82,7 @@ static const char *Unknown_B9F8B8[] = { "EXIT", "SECTOR_BTTN", "RESIZE_BTTN", "Q
 inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterface> &window, const Vector3 &position)  // NAME 2 builder [window 2, position 2]
 {
 	window->Set_Position(Vector2(0.0f, 0.0f));
-	Vector2 size = window->MainWindow->Get_Size();
+	Vector2 size = window->MainWindow->Get_Current_Size();  // NAME 2 builder
 	window->Set_Position(Vector2(position.X, size.Y * 0.5f + position.Y + 10.0f));
 	window->Change_View(View, true);
 }
@@ -137,9 +137,9 @@ StarmapInterface::~StarmapInterface()
 	Unknown_BE67BC->Unload("fa_tsi26a.ini");
 	delete StarmapPip;
 	StarmapPip = NULL;
-	FloatOptionStruct *min = OptionManagerClass::Instance->Find_Float("Starmap_MinFrame");
-	FloatOptionStruct *max = OptionManagerClass::Instance->Find_Float("Starmap_MaxFrame");
-	BoolOptionStruct *maximized = OptionManagerClass::Instance->Find_Bool("Starmap_Maximized");
+	OptionFloatClass *min = OptionManagerClass::Instance->Find_Float("Starmap_MinFrame");  // NAME 2 builder
+	OptionFloatClass *max = OptionManagerClass::Instance->Find_Float("Starmap_MaxFrame");  // NAME 2 builder
+	OptionBoolClass *maximized = OptionManagerClass::Instance->Find_Bool("Starmap_Maximized");  // NAME 2 builder
 	if (min) {
 		min->Set_Value(MinFrame);
 	}
@@ -149,7 +149,7 @@ StarmapInterface::~StarmapInterface()
 	if (maximized) {
 		maximized->Set_Value(Maximized);
 	}
-	OptionManagerClass::Instance->Save();
+	OptionManagerClass::Instance->Save_Options();
 	delete GalaxyMapPip;
 	GalaxyMapPip = NULL;
 }
@@ -243,7 +243,7 @@ void StarmapInterface::One_Time()
 	for (int i = 0; i < 7; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(Unknown_B9F8B8[i]);
 		Unknown_496AE0(robj, false);
-		ButtonGadgetClass *button = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);	// NAME 2 builder
+		UIMeshBttnClass *button = new UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);	// NAME 2 builder
 		Buttons[i] = button;
 		GadgetClass::Set_Tooltip(button, "UI_STARMAP", Unknown_B9F8B8[i]);
 		robj->Release_Ref();
@@ -275,7 +275,7 @@ void StarmapInterface::One_Time()
 }
 
 // @0x7C7B40
-void StarmapInterface::Add_Keys(ControlKeysManager *manager)
+void StarmapInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 
 
@@ -328,7 +328,7 @@ void StarmapInterface::Activate()
 			opacity = 0.8f;
 		}
 		Unknown_496240(Viewport.Peek(), opacity);
-		CurrentPip->Unknown_0C(true);
+		CurrentPip->Activate(true);
 	}
 	ResizeUp->Set_Hidden(Maximized);
 	ResizeDown->Set_Hidden(!Maximized);
@@ -778,7 +778,7 @@ void StarmapInterface::Unknown_7C94C0(bool on)
 		}
 		Unknown_496240(Viewport.Peek(), opacity);
 	}
-	CurrentPip->Unknown_0C(on);
+	CurrentPip->Activate(on);
 }
 
 /*

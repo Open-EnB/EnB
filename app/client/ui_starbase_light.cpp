@@ -166,7 +166,7 @@
 // 0xAF8610; no caller of the constructor in the client: a debug panel). Its texts are 'near_light02a',
 // 'far_light02a', 'Int_light02a', 'Fill_light02a' and 'GO_light02a' in the 'fa_light02a.ini' model (0x646360).
 // Declared as far as this file's functions use it (interim placement in this file, D137).
-class StarbaseLightInterface : public ChatPanelUIBase  // NAME 5: thunk order A, binary.md 5.11
+class StarbaseLightInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed
 {
 public:
 	StarbaseLightInterface(SpaceClientClass *client);				// 0x646170  // NAME 3 agree qwen+sonnet [client]: the base's
@@ -422,7 +422,7 @@ void StarbaseLightInterface::Unknown_646F70(bool force)
 	int i;
 	for (i = 0; i < 4; i++) {
 		if (Slider[i]->Is_Enabled()) {
-			Slider[i]->Unknown_66FD80();
+			Slider[i]->Refresh();
 			if (Slider[i]->Value != SliderValue[i]) {
 				changed = true;
 			}

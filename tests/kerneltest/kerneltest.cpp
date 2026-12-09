@@ -5,7 +5,7 @@
 //     kerneltest OUT.txt
 //
 // Cases: intervals and the sleep (the earliest due task), focus (Add_Task, Set_Focus, a task that
-// refuses to yield, Next_Focus round the list), Pre_Run / Run / Render for the focused task only,
+// refuses to yield, Next_Focus round the list), Process_Input / Run / Render for the focused task only,
 // Remove_Task of the running task (Pending_Delete: Shutdown and delete after its Run), Remove_Task
 // of another, Handle_Key (Esc, 0x6A), Shutdown, the asserts (a second kernel, adding twice).
 #include <stdio.h>
@@ -84,8 +84,8 @@ public:
 			Kernel->Remove_Task(Remove_Other);
 		}
 	}
-	virtual int Get_Run_Interval() { return Interval; }
-	virtual void Pre_Run() { fprintf(Out, "%s pre-run\n", Name); }
+	virtual int Get_Interval() { return Interval; }
+	virtual void Process_Input() { fprintf(Out, "%s pre-run\n", Name); }
 	virtual void Render() { fprintf(Out, "%s render\n", Name); }
 	virtual bool Shutdown() { fprintf(Out, "%s shutdown\n", Name); return true; }
 	virtual bool Should_Delete() { return Owned; }

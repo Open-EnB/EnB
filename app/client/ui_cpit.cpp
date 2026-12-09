@@ -293,7 +293,7 @@ void CockpitInterface::One_Time()
 	ViewButton->Set_Last_Sort_Group(true);
 	ViewButton->Set_Sort_Order(1000);
 	Unknown_5BB4F0(ViewButton);
-	GadgetClass *gadget = new CockpitCameraGadgetClass(0, 0, 640, 480, Client);
+	GadgetClass *gadget = new CameraTurnGadget(0, 0, 640, 480, Client);  // NAME 2 builder
 	gadget->Set_Last_Sort_Group(true);
 	gadget->Unknown_65FFC0(-1, ViewButton);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
@@ -307,7 +307,7 @@ void CockpitInterface::One_Time()
 	Scan = new ScannerInterface(View->As_Main_View(), &Layer);
 	Scan->One_Time();
 	View->Unknown_6B4940(Scan);
-	Unknown0D0 = new UIPowerClass(InterfaceMesh->Peek_Object(), &Layer, this, -1);
+	Unknown0D0 = new PowerDisplayClass(InterfaceMesh->Peek_Object(), &Layer, this, -1);
 	UnknownDC = new ShortcutInterface(view, &Layer);
 	UnknownDC->Set_Parent(this);
 	UnknownDC->One_Time();
@@ -318,7 +318,7 @@ void CockpitInterface::One_Time()
 
 	RenderObjClass *object = InterfaceMesh->Get_Sub_Object_By_Name("WARP");
 	RenderObjClass *uv = InterfaceMesh->Get_Sub_Object_By_Name("WARP_BAR");
-	WarpButton = new WarpButtonClass(object, uv, Layer);
+	WarpButton = new WarpGadgetClass(object, uv, Layer);
 	Unknown64.Unknown_6870E0(WarpButton, 1, View, 1, 0);
 	GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP");
 	Unknown_5BB4F0(WarpButton);
@@ -418,9 +418,9 @@ CockpitInterface::~CockpitInterface()
 	Unknown0D0 = NULL;
 	GadgetClass::Destroy(ViewButton);
 	ViewButton = NULL;
-	BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Cpit_ThrottleClickLocks");
+	OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Cpit_ThrottleClickLocks");  // NAME 2 builder
 	if (option) option->Set_Value(Unknown13C);
-	OptionManagerClass::Instance->Save();
+	OptionManagerClass::Instance->Save_Options();
 	Unknown16C = NULL;
 	Unknown170 = NULL;
 	Unknown174 = NULL;
@@ -470,7 +470,7 @@ void CockpitInterface::Deactivate()
 }
 
 // 0x57F240
-void CockpitInterface::Add_Keys(ControlKeysManager *manager)
+void CockpitInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 
 
@@ -1106,7 +1106,7 @@ void CockpitInterface::Update_Render()
 				case 0:
 					Unknown13F = true;
 					Client->As_Space_Client()->Unknown13C1 = true;
-					Client->Send_Packet(&Packet_008FClass(Client->Get_Avatar_ID()));
+					Client->Send_Packet(&IncapacitanceRequestRescuePacket(Client->Get_Avatar_ID()));
 					break;
 				case 1:
 					Unknown140 = !Unknown140;
@@ -1186,7 +1186,7 @@ void CockpitInterface::Unknown_581E60()
 
 
 	FAIL_IF(!current_target) return;
-	Client->Send_Packet(&SkillStringRqPacketClass(Client->Get_Player_ID(), 0));
+	Client->Send_Packet(&RequestInfoPacketClass(Client->Get_Player_ID(), 0));
 }
 // 0x581F90
 void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)

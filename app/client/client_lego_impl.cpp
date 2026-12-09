@@ -64,7 +64,7 @@ LegoClass::~LegoClass(void)  // NAME 5 rtti: a destructor, its class LegoClass
 {
 }
 
-void ClientLegoImplClass::Init_Bone_Maps(const std::string &filename)
+void ClientLegoImplClass::Initialize(const std::string &filename)  // NAME 5 thunk probable [filename 2]
 {
 	FAIL_IF(_CBASSET_INI) {
 		delete _CBASSET_INI;
@@ -84,7 +84,7 @@ void ClientLegoImplClass::Shutdown_Bone_Maps(void)
 	_CBASSET_INI = NULL;
 }
 
-RefCountPtr<LegoClass> ClientLegoImplClass::Create(const LegoIdentifierClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object)
+RefCountPtr<LegoClass> ClientLegoImplClass::Create(const LegoBoneNameClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object)  // NAME 3 agree qwen+sonnet [id 1, unknown 1, asset_id 2, render_object 2]
 {
 	FAIL_IF(asset_id < 0) return NULL;
 
@@ -92,11 +92,11 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Create(const LegoIdentifierClass &id
 	FAIL_IF(!lego) {
 		return NULL;
 	}
-	lego->Init(asset_id, render_object);
+	lego->Set_Render_Object(asset_id, render_object);
 	return lego;
 }
 
-ClientLegoImplClass::ClientLegoImplClass(const LegoIdentifierClass &id, int unknown) :
+ClientLegoImplClass::ClientLegoImplClass(const LegoBoneNameClass &id, int unknown) :  // NAME 2 builder [id 1]
 	Identifier(id),
 	Unknown50(unknown),
 	AssetId(-1),
@@ -125,7 +125,7 @@ ClientLegoImplClass::~ClientLegoImplClass(void)
 	Parent = NULL;
 }
 
-const LegoIdentifierClass &ClientLegoImplClass::Get_Identifier(void) const
+const LegoBoneNameClass &ClientLegoImplClass::Get_Bone_Name(void) const  // NAME 5 thunk probable; was Get_Identifier
 {
 	return Identifier;
 }
@@ -154,14 +154,14 @@ void ClientLegoImplClass::Unknown_18(bool)
 {
 }
 
-void ClientLegoImplClass::Unknown_1C(void)
+void ClientLegoImplClass::Process(void)
 {
 	for (std::hash_map<std::string, LegoChildStruct>::iterator it = Children.begin(); it != Children.end(); ++it) {
-		(*it).second.Child->Unknown_1C();
+		(*it).second.Child->Process();
 	}
 }
 
-void ClientLegoImplClass::Init(int asset_id, const RefCountPtr<RenderObjClass> &render_object)
+void ClientLegoImplClass::Set_Render_Object(int asset_id, const RefCountPtr<RenderObjClass> &render_object)  // NAME 5 thunk probable [asset_id 2, render_object 2]
 {
 	BoneMap = Get_Bone_Map(asset_id);
 	AssetId = asset_id;
@@ -186,11 +186,11 @@ void ClientLegoImplClass::Init(int asset_id, const RefCountPtr<RenderObjClass> &
 	}
 	Update_Radius();
 	if (Parent) {
-		Parent->Child_Moved(Get_Identifier());
+		Parent->On_Child_Transform_Changed(Get_Bone_Name());
 	}
 }
 
-RefCountPtr<RenderObjClass> ClientLegoImplClass::Get_Render_Object(void) const
+RefCountPtr<RenderObjClass> ClientLegoImplClass::Peek_Render_Object(void) const
 {
 	return RenderObject;
 }
@@ -249,7 +249,7 @@ RefCountPtr<RenderObjClass> ClientLegoImplClass::Get_Render_Object(void) const
 
 
 
-RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoIdentifierClass &id) const
+RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoBoneNameClass &id) const  // NAME 2 builder [id 1]
 {
 	if (id.Is_Empty()) {
 		return NULL;
@@ -272,7 +272,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoIdentifierClass &id) 
 	}
 	const std::vector<RefCountPtr<LegoClass> > &legos = (*orphan_find).second->Legos;
 	for (std::vector<RefCountPtr<LegoClass> >::const_iterator lego = legos.begin(); lego != legos.end(); ++lego) {
-		const LegoIdentifierClass &lego_id = (*lego)->Get_Identifier();
+		const LegoBoneNameClass &lego_id = (*lego)->Get_Bone_Name();  // NAME 2 builder
 		if (lego_id == id) {
 			return *lego;
 		}
@@ -308,7 +308,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoIdentifierClass &id) 
 
 
 // Exact with the knob's bone index through Get_Bone_Index() (the inline call after the last Get_Transform return keeps its Matrix3D's ??_H call): the test is two named bools and their || in a third (the client's sete pair); attempts.py show 0x72B000
-Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoIdentifierClass &id) const
+Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoBoneNameClass &id) const  // NAME 2 builder [id 1]
 {
 	if (id.Is_Empty()) {
 		FAIL_IF(!RenderObject) return Matrix3D::Identity;
@@ -363,7 +363,7 @@ Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoIdentifierClass &id) 
 // Exact with two dead iterator comparisons (D130, marked): own code the client's source had that emits nothing; without them the last branch calls data's operator= and destructor; attempts.py show 0x72B7F0
 void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 {
-	LegoSplitStruct split(Identifier, lego->Get_Identifier());
+	LegoSplitStruct split(Identifier, lego->Get_Bone_Name());  // NAME 2 builder
 	FAIL_IF(split.Is_Invalid()) return;
 	std::hash_map<std::string, LegoChildStruct>::iterator child_find = Children.find(split.Name);
 	if (split.State == 0) {
@@ -475,7 +475,7 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 
 
 
-RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoIdentifierClass &id)
+RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id)  // NAME 2 builder [id 1]
 {
 	LegoSplitStruct split(Identifier, id);
 	FAIL_IF(split.Is_Invalid()) return NULL;
@@ -510,7 +510,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoIdentifierClass &id
 	RefCountPtr<LegoOrphanDataClass> data = (*orphan_find).second;
 	std::vector<RefCountPtr<LegoClass> > &legos = data->Legos;
 	for (std::vector<RefCountPtr<LegoClass> >::iterator it = legos.begin(); it != legos.end(); ++it) {
-		RefCountPtr<LegoClass> lego = *it; const LegoIdentifierClass &lego_id = lego->Get_Identifier();
+		RefCountPtr<LegoClass> lego = *it; const LegoBoneNameClass &lego_id = lego->Get_Bone_Name();  // NAME 2 builder [lego 2, lego_id 2]
 		if (lego_id == id) {
 			legos.erase(it);
 			if (legos.size() == 0) Orphans.erase(orphan_find);
@@ -614,7 +614,7 @@ void ClientLegoImplClass::Clear_Parent(void)
 void ClientLegoImplClass::On_Radius_Changed(void)
 {
 	if (Parent) {
-		Parent->Child_Changed(Get_Identifier());
+		Parent->On_Child_Radius_Changed(Get_Bone_Name());
 	}
 }
 
@@ -677,7 +677,7 @@ void ClientLegoImplClass::Update_Radius(void)
 
 
 // 0x72CE40
-void ClientLegoImplClass::Child_Moved(const LegoIdentifierClass &id)
+void ClientLegoImplClass::On_Child_Transform_Changed(const LegoBoneNameClass &id)  // NAME 5 thunk probable [id 1]; was Child_Moved
 {
 	LegoSplitStruct split(Identifier, id);
 	FAIL_IF(split.Is_Invalid()) return;
@@ -698,7 +698,7 @@ void ClientLegoImplClass::Child_Moved(const LegoIdentifierClass &id)
 	RenderObject->Control_Bone(bone, child->Get_Transform());
 }
 
-void ClientLegoImplClass::Child_Changed(const LegoIdentifierClass &)
+void ClientLegoImplClass::On_Child_Radius_Changed(const LegoBoneNameClass &)  // NAME 5 thunk probable; was Child_Changed
 {
 	Update_Radius();
 }
@@ -717,7 +717,7 @@ void ClientLegoImplClass::Attach_Child(const RefCountPtr<LegoClass> &child, cons
 	int bone = knob->Get_Bone_Index();	// NAME 2 builder
 	render_object->Capture_Bone(bone);
 	render_object->Control_Bone(bone, child->Get_Transform());
-	RefCountPtr<RenderObjClass> child_object = child->Get_Render_Object();
+	RefCountPtr<RenderObjClass> child_object = child->Peek_Render_Object();  // NAME 2 builder
 	if (child_object) {
 		render_object->Add_Sub_Object_To_Bone(child_object.Peek(), knob->BoneName.c_str());
 		child->Set_Parent(this);
@@ -747,7 +747,7 @@ void ClientLegoImplClass::Detach_Child(const RefCountPtr<LegoClass> &child, cons
 	if (render_object) {
 		int bone_index = knob->Get_Bone_Index();	// NAME 2 builder
 		render_object->Release_Bone(bone_index);
-		render_object->Remove_Sub_Object(child.Peek()->Get_Render_Object().Peek());
+		render_object->Remove_Sub_Object(child.Peek()->Peek_Render_Object().Peek());
 		child->Clear_Parent();
 	}
 }
@@ -845,7 +845,7 @@ LegoKnobClass::~LegoKnobClass(void)
 **	Init / Shutdown, Create, the constructor and destructor, the small virtuals, Detach_All, the
 **	parent links, Get_Bone_Map, the bone map's constructor, destructor and Find_Knob, the knob's
 **	constructor, Init, Update_Radius. MessageCount but not byte-exact yet (attempts.csv):
-**	Find, Get_Lego_Transform, Add, Remove, Child_Moved, Attach and Detach.
+**	Find, Get_Lego_Transform, Add, Remove, On_Child_Transform_Changed, Attach and Detach.
 **	Get_Bone_Map is exact with a const_iterator for its find (H12's lever). The knob's constructor 0x72DE40 and the bone map's Find_Knob 0x72DDA0
 **	follow the window, exact. Not here: lego_identifier.cpp's split 0x844ED0 / 0x8451A0.
 **	* The bone map's constructor 0x72D5F0 is exact or 2 rows off (order) with the same source,

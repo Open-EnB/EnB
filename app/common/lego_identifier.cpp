@@ -26,7 +26,7 @@
 #include "..\shared\unknown_4fac20.h"
 
 // The name of an empty identifier (its initialiser 0x8436D0 opens the object, its destructor 0x843790)
-std::string LegoIdentifierClass::EmptyName("");	// 0xBF3598  // NAME 3 agree qwen+sonnet: what it holds
+std::string LegoBoneNameClass::EmptyName("");	// 0xBF3598  // NAME 3 agree qwen+sonnet: what it holds
 
 // Between the bone names
 static char *Separator = "/";		// 0xBAECD4  // NAME 2: what it holds
@@ -76,43 +76,43 @@ bool Lego_Type_From_Name(const char *name, int *type)
 	return(false);
 }
 
-LegoIdentifierClass::LegoIdentifierClass()
+LegoBoneNameClass::LegoBoneNameClass()  // NAME 2 builder
 {
 }
 
 // 0x843970
-LegoIdentifierClass::LegoIdentifierClass(const std::string &name)
+LegoBoneNameClass::LegoBoneNameClass(const std::string &name)  // NAME 2 builder [name 2]
 {
 	Set_Name(name);
 }
 
-LegoIdentifierClass::LegoIdentifierClass(const LegoIdentifierClass &src) :
+LegoBoneNameClass::LegoBoneNameClass(const LegoBoneNameClass &src) :  // NAME 2 builder [src 2]
 	BoneNameChain(src.BoneNameChain)
 {
 }
 
-LegoIdentifierClass::~LegoIdentifierClass()
+LegoBoneNameClass::~LegoBoneNameClass()  // NAME 2 builder
 {
 }
 
-bool LegoIdentifierClass::Is_Empty() const
+bool LegoBoneNameClass::Is_Empty() const
 {
 	return(BoneNameChain.empty());
 }
 // 0x843E80: exact with LegoSplitStruct's constructor in the file (WE6)
-LegoIdentifierClass &LegoIdentifierClass::operator=(const LegoIdentifierClass &src)
+LegoBoneNameClass &LegoBoneNameClass::operator=(const LegoBoneNameClass &src)  // NAME 2 builder [src 2]
 {
 	BoneNameChain = src.BoneNameChain;
 	return(*this);
 }
 // 0x844120: exact with LegoSplitStruct's constructor in the file (WE6)
-LegoIdentifierClass &LegoIdentifierClass::operator=(const std::string &name)
+LegoBoneNameClass &LegoBoneNameClass::operator=(const std::string &name)  // NAME 2 builder [name 2]
 {
 	BoneNameChain.clear();
 	Set_Name(name);
 	return(*this);
 }
-bool LegoIdentifierClass::operator==(const LegoIdentifierClass &src) const
+bool LegoBoneNameClass::operator==(const LegoBoneNameClass &src) const  // NAME 2 builder [src 2]
 {
 	return(BoneNameChain == src.BoneNameChain);
 }
@@ -120,18 +120,18 @@ bool LegoIdentifierClass::operator==(const LegoIdentifierClass &src) const
 
 
 
-int LegoIdentifierClass::Get_Count() const
+int LegoBoneNameClass::Get_Count() const
 {
 	return(BoneNameChain.size());
 }
 
-std::string LegoIdentifierClass::Get_Root() const
+std::string LegoBoneNameClass::Get_Root() const
 {
 	return(!BoneNameChain.empty() ? BoneNameChain[0] : EmptyName);
 }
 
 // 0x8444C0: exact since LegoSplitStruct's constructor follows in the file (npos from memory: the file state, WE6)
-std::string LegoIdentifierClass::Pop_Root()
+std::string LegoBoneNameClass::Pop_Root()
 {
 	FAIL_IF(!BoneNameChain.size()) {
 		return(EmptyName);
@@ -141,19 +141,19 @@ std::string LegoIdentifierClass::Pop_Root()
 	return(root);
 }
 
-void LegoIdentifierClass::Add(const std::string &bone)
+void LegoBoneNameClass::Push_Back(const std::string &bone)  // NAME 5 thunk probable [bone 2]; was Add
 {
 	BoneNameChain.push_back(bone);
 }
 
 
 // 0x8448A0. The client copies over the chain's end without growing it (kept: it is the client's code).
-void LegoIdentifierClass::Add(const LegoIdentifierClass &src)
+void LegoBoneNameClass::Add(const LegoBoneNameClass &src)  // NAME 3 agree qwen+sonnet [src 2]
 {
 	std::copy(src.BoneNameChain.begin(), src.BoneNameChain.end(), BoneNameChain.end());
 }
 
-std::string LegoIdentifierClass::Get_Name() const
+std::string LegoBoneNameClass::Get_Name() const
 {
 	if (BoneNameChain.empty()) {
 		return(EmptyName);
@@ -168,7 +168,7 @@ std::string LegoIdentifierClass::Get_Name() const
 }
 
 
-void LegoIdentifierClass::Set_Name(const std::string &name)
+void LegoBoneNameClass::Set_Name(const std::string &name)  // NAME 3 agree qwen+sonnet [name 2]
 {
 
 	FAIL_IF(
@@ -180,11 +180,11 @@ void LegoIdentifierClass::Set_Name(const std::string &name)
 }
 
 // 0x844ED0
-LegoSplitStruct::LegoSplitStruct(const LegoIdentifierClass &base, const LegoIdentifierClass &id) :
+LegoSplitStruct::LegoSplitStruct(const LegoBoneNameClass &base, const LegoBoneNameClass &id) :  // NAME 2 builder [base 2, id 1]
 	State(2)
 {
-	LegoIdentifierClass b(base);
-	LegoIdentifierClass i(id);
+	LegoBoneNameClass b(base);  // NAME 1 neutral
+	LegoBoneNameClass i(id);  // NAME 1 neutral
 	while (b.Get_Count() && i.Get_Count()) {
 		std::string b_root = b.Pop_Root();
 		std::string i_root = i.Pop_Root();
@@ -192,7 +192,7 @@ LegoSplitStruct::LegoSplitStruct(const LegoIdentifierClass &base, const LegoIden
 			State = 2;
 			return;
 		}
-		Base.Add(b_root);
+		Base.Push_Back(b_root);
 	}
 	if (b.Get_Count()) {
 		State = 2;

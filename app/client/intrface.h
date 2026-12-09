@@ -68,7 +68,7 @@ public:
 	virtual void Unknown_64() {}															// 0x5156B0 (the views' slot +0x14 otherwise)
 	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 3 agree qwen+sonnet [ini]: what 0x745080 passes
-	virtual void Add_Keys(ControlKeysManager *manager) {}							// 0x515710	// NAME 3 agree qwen+sonnet; was Unknown_70
+	virtual void Install_Control_Keys(ControlKeysManager *manager) {}							// 0x515710  // NAME 5 thunk probable [manager 2] ; was Add_Keys
 	virtual void Remove_Control_Keys(ControlKeysManager *manager) {}							// 0x515730	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 	virtual bool Unknown_78(GlobalErrorPacketClass *packet) { return(false); }									// 0x515750 ( tsk_login.h's screens: the global error packet)  // NAME 1 [packet 2]: LoginTaskClass::Handle_Global_Error 0x76B000, the only caller, passes its packet
 	virtual void Change_View(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)

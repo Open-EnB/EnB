@@ -239,7 +239,7 @@ void UIMeshClass::Unknown_5B9290(SimpleSceneClass *scene)
 	InterfaceMesh->Add(scene);
 }
 
-void UIMeshClass::Unknown_5B92B0()
+void UIMeshClass::Remove()
 {
 	InterfaceMesh->Remove();
 }

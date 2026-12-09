@@ -34,7 +34,7 @@
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 
-// gadget.cpp's gadget, gd_slider.cpp's slider, the buttons (gd_uimesh.h's ButtonGadgetClass) and the
+// gadget.cpp's gadget, gd_slider.cpp's slider, the buttons (gd_uimesh.h's UIMeshBttnClass) and the
 // check buttons (unknown_7e7e00.h's CheckGadgetClass)
 #include "gadget.h"
 #include "gd_slider.h"
@@ -162,7 +162,7 @@ ManufacturingInterface::~ManufacturingInterface()
 
 
 
-// (the button gadgets slot +0x54 makes, 0x675240 / 0x675170: gd_uimesh.h's ButtonGadgetClass)
+// (the button gadgets slot +0x54 makes, 0x675240 / 0x675170: gd_uimesh.h's UIMeshBttnClass)
 
 
 
@@ -294,11 +294,11 @@ template<class C> inline const C *Find_Set_Target_Field(AuxDataClass *root, cons
 // 0x5AFFC0
 void ManufacturingInterface::One_Time()
 {
-	for (int id = 1; id < 7; id++) { ButtonGadgetClass *&button = Unknown0CC[id];
+	for (int id = 1; id < 7; id++) { UIMeshBttnClass *&button = Unknown0CC[id];  // NAME 1 neutral [id 1, button 2]
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B81850[id - 1]));
 		if (robj) {
 			Unknown_496AE0(robj.Peek(), 0);
-			button = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			button = new UIMeshBttnClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(button, id, View, 1, 0);
 			Unknown_5BB4F0(button);
 		}
@@ -314,7 +314,7 @@ void ManufacturingInterface::One_Time()
 
 	for (int row = 0; row < 10; row++) {
 		char name[64]; sprintf(name, "desc%02d", row);
-		RowButtons[row] = new ButtonGadgetClass(InterfaceMesh, name, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		RowButtons[row] = new UIMeshBttnClass(InterfaceMesh, name, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(RowButtons[row], row + 8, View, 1, 0);
 		Unknown_5BB4F0(RowButtons[row]);
 	}
@@ -336,10 +336,10 @@ void ManufacturingInterface::One_Time()
 	ListSlider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(ListSlider, 0x35, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0B4 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
+	Unknown0B4 = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
 	Unknown0B4->One_Time();
 	Unknown0B4->Change_View(View, 0);
-	ResultStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.RESULT", 13));
+	ResultStrip = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.RESULT", 13));
 	char buffer[64];
 	for (int k = 0; k < 3; k++) {
 		CategoryColumns[k] = new CategoryColumnClass(k);
@@ -348,7 +348,7 @@ void ManufacturingInterface::One_Time()
 			RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(buffer));
 			if (robj) {
 				Unknown_496AE0(robj.Peek(), 0);
-				CategoryColumns[k]->Buttons[i] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+				CategoryColumns[k]->Buttons[i] = new UIMeshBttnClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 				CategoryColumns[k]->Buttons[i]->Set_Sort_Order(-1);
 				Unknown64.Unknown_6870E0(CategoryColumns[k]->Buttons[i], Unknown_B818A8[k] + i, View, 1, 1);
 				Unknown_5BB4F0(CategoryColumns[k]->Buttons[i]);
@@ -364,7 +364,7 @@ void ManufacturingInterface::One_Time()
 	}
 	ResultStrip->One_Time();
 	ResultStrip->Change_View(View, 0);
-	OverStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.OVER", 14));
+	OverStrip = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.OVER", 14));
 	OverStrip->One_Time();
 	OverStrip->Change_View(View, 0);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
@@ -402,7 +402,7 @@ void ManufacturingInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1
 void ManufacturingInterface::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureSetModePacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -454,7 +454,7 @@ void ManufacturingInterface::Deactivate()
 	Unknown0BAE = false;
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Player_ID(), 0));
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureSetModePacketClass(sclient->Get_Player_ID(), 0));
 	Unknown0B4->Deactivate();
 	ResultStrip->Deactivate();
 	OverStrip->Deactivate();
@@ -537,7 +537,7 @@ slider:
 	if (now.Time > NextFilterTime.Time && FilterRequestCount > 0) {
 		NextFilterTime = DurationClass(Unknown_BE5C20 * 1000 + now.Time);
 		if (--FilterRequestCount < MaxFilterRequests) {
-			Update_Filter_Buttons();
+			Enable_Filter_Buttons();
 		}
 	}
 }
@@ -663,12 +663,12 @@ void ManufacturingInterface::Unknown_5B1C20(int level)  // NAME 1 neutral
 	}
 	if (CurrentLevel != level) {
 		CurrentLevel = level;
-		Update_Filter_Buttons();
+		Enable_Filter_Buttons();
 		Unknown_5B2BD0(true);
 		Update_Slots();
 	} else {
 		CurrentLevel = 3;
-		Update_Filter_Buttons();
+		Enable_Filter_Buttons();
 		CategoryColumns[level]->Set_Visible(false);
 		for (int i = 0; i < 10; i++) {
 			RowNameTexts[i]->Unknown4E4 = true;
@@ -726,7 +726,7 @@ void ManufacturingInterface::Unknown_5B2060(int index)  // NAME 1 neutral
 				Unknown0B80[i] = -1;
 			}
 			CurrentLevel++;
-			Update_Filter_Buttons();
+			Enable_Filter_Buttons();
 			if (CurrentLevel == 3) {
 				Unknown_5B2FE0();
 			}
@@ -816,7 +816,7 @@ void ManufacturingInterface::Update_Buttons()
 void ManufacturingInterface::Unknown_5B2820()
 {
 	CurrentLevel = -1;
-	Update_Filter_Buttons();
+	Enable_Filter_Buttons();
 
 
 	Clear_All_Picks();
@@ -950,7 +950,7 @@ void ManufacturingInterface::Unknown_5B2FE0()
 			int player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
 			Clear_List();
 			Unknown0BAD = false;
-			Update_Filter_Buttons();
+			Enable_Filter_Buttons();
 		}
 	}
 }
@@ -987,7 +987,7 @@ void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 	Scroll_To_Pick();
 	CurrentLevel = 3;
 	Update_Slots();
-	Update_Filter_Buttons();
+	Enable_Filter_Buttons();
 }
 
 // 0x5B3580
@@ -1013,7 +1013,7 @@ void ManufacturingInterface::Show_Previous_Attempts(bool all)
 	if (list) {
 		Unknown_5B3260(list);
 	}
-	Update_Filter_Buttons();
+	Enable_Filter_Buttons();
 	if (all) {
 		Clear_All_Picks();
 
@@ -1147,7 +1147,7 @@ void ManufacturingInterface::Unknown_5B3E00()
 		Update_Category_Icon(0);
 	}
 	CurrentLevel = 1;
-	Update_Filter_Buttons();
+	Enable_Filter_Buttons();
 	{
 		int pick = -1;	// NAME 2 builder: the selected index at this level
 		found = 0;
@@ -1169,7 +1169,7 @@ void ManufacturingInterface::Unknown_5B3E00()
 		Update_Category_Icon(1);
 	}
 	CurrentLevel = 2;
-	Update_Filter_Buttons();
+	Enable_Filter_Buttons();
 	{
 		int pick = -1;	// NAME 2 builder: the selected index at this level
 		found = 0;
@@ -1191,7 +1191,7 @@ void ManufacturingInterface::Unknown_5B3E00()
 		Update_Category_Icon(2);
 	}
 	CurrentLevel = 3;
-	Update_Filter_Buttons();
+	Enable_Filter_Buttons();
 	Unknown_5B2FE0();
 }
 
@@ -1761,7 +1761,7 @@ void ManufacturingInterface::Set_Tech_Level_Filter(int tech_level, bool on, int 
 		((ClientClass *)Client)->Send_Packet(&packet);
 		FilterRequestCount++; if (FilterRequestCount > MaxFilterRequests) {
 			Unknown_5B6D30();
-			Update_Filter_Buttons(); } } if (!on) {
+			Enable_Filter_Buttons(); } } if (!on) {
 		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(false);
 	} else {
 		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(Unknown_All_Levels_Checked());
@@ -1799,7 +1799,7 @@ void ManufacturingInterface::Unknown_5B6A80(bool on, int source)  // NAME 1 neut
 		FilterRequestCount++;
 		if (FilterRequestCount > MaxFilterRequests) {
 			Unknown_5B6D30();
-			Update_Filter_Buttons();
+			Enable_Filter_Buttons();
 		}
 	}
 	if (TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Checked != on) {
@@ -1814,7 +1814,7 @@ void ManufacturingInterface::Unknown_5B6A80(bool on, int source)  // NAME 1 neut
 }
 
 // 0x5B6CA0
-void ManufacturingInterface::Update_Filter_Buttons()
+void ManufacturingInterface::Enable_Filter_Buttons()
 {
 	bool on = (!Unknown0BAD && CurrentLevel == 3 && FilterRequestCount <= MaxFilterRequests) ? true : false;
 	for (int i = 0; i < 10; i++) {

@@ -51,11 +51,11 @@ public:
 	std::string AnimYName;																		// +0x40 (AnimY)  // NAME 3 agree qwen+sonnet: the key's
 };
 
-class DynamicWindowBackgroundClass : public DynamicWindowRenderObjectClass, public DynamicWindowContainerClass  // NAME 3 agree qwen+sonnet: class from file (D24)
+class BackgroundDynamicWindow : public DynamicWindowRenderObjectClass, public DynamicWindowContainerClass  // NAME 5 thunk confirmed; was DynamicWindowBackgroundClass
 {
 public:
-	DynamicWindowBackgroundClass(const std::string &name, unsigned int flags);					// 0x516250  // NAME 3 agree qwen+sonnet [name 1 neutral, flags 1 neutral]: the dynawin.ini section, the base's flags
-	virtual ~DynamicWindowBackgroundClass();													// +0x04 0x516680 (deleting 0x516650)
+	BackgroundDynamicWindow(const std::string &name, unsigned int flags);					// 0x516250  // NAME 3 agree qwen+sonnet [name 1 neutral, flags 1 neutral]: the dynawin.ini section, the base's flags
+	virtual ~BackgroundDynamicWindow();  // NAME 2 builder: +0x04 0x516680 (deleting 0x516650)
 
 	void Set_Contents(const RefCountPtr<DynamicWindowElement> &contents);					// 0x516810  // NAME 1 [Set_Contents, contents]: 'Contents'
 
@@ -63,15 +63,15 @@ public:
 	virtual Vector2 Get_Min_Size() const;																// +0x20 0x516A00
 	virtual void Layout(const Vector2 &position, const Vector2 &size);							// +0x28 0x516AE0
 	virtual DynamicWindowContainerClass *Get_Container();										// +0x3C 0x516BB0
-	virtual void Add_To_Scene(SceneClass *scene);												// +0x40 0x516BD0
-	virtual void Remove_From_Scene();															// +0x44 0x516C00
-	virtual void Set_Level(int level);															// +0x4C 0x516C30
+	virtual void Add_Scene(SceneClass *scene);  // NAME 2 builder [scene 2]: +0x40 0x516BD0
+	virtual void Remove_Scene();  // NAME 2 builder: +0x44 0x516C00
+	virtual void Set_Sort_Level(int level);  // NAME 2 builder [level 2]: +0x4C 0x516C30
 	virtual void Set_Position(const Vector2 &position);											// +0x54 0x516C70
 	virtual Vector2 Fit_Size(const Vector2 &position, const Vector2 &size);						// +0x5C 0x516E00
 
-	virtual void Child_Changed(DynamicWindowElement &child);								// +0x4C +0x00 0x516CA0
-	virtual void Remove_All_Children(bool recursive);											// +0x4C +0x04 0x516CF0
-	virtual bool Remove_Child(const RefCountPtr<DynamicWindowElement> &child);			// +0x4C +0x08 0x516D70
+	virtual void On_Child_Modified(DynamicWindowElement &child);								// +0x4C +0x00 0x516CA0  // NAME 5 thunk probable; was Child_Changed
+	virtual void Remove_All(bool recursive);											// +0x4C +0x04 0x516CF0  // NAME 5 thunk probable; was Remove_All_Children
+	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child);  // NAME 2 builder [child 2]: +0x4C +0x08 0x516D70
 
 protected:
 	RefCountPtr<DynamicWindowElement> Contents;											// +0x50 (G_ASSERT 'Contents.Peek() == &child')

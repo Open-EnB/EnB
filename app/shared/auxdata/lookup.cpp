@@ -7,7 +7,7 @@
 
 // Fills a DeltaLookup from a tree (vtable 0xAEB318; a local of the constructor): every field in
 // visiting order, so a field's index is its position in the walk, and each by its name below the
-// root (AuxDataName::Get_Rest of its FullName). The name is a guess (D10).
+// root (AuxDataName::Rest of its FullName). The name is a guess (D10).
 class LookupBuilderClass : public DeltaVisitorClass  // NAME 2: describes what it does
 {
 public:
@@ -32,13 +32,13 @@ DeltaLookup::DeltaLookup(DeltaContainer *owner)
 void LookupBuilderClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	Lookup->Entries.push_back(delta);
-	(*Map)[delta->FullName.Get_Rest().Get_String()] = delta;
+	(*Map)[delta->FullName.Rest().Get_String()] = delta;
 }
 
 void LookupBuilderClass::Visit(DeltaContainer *delta)
 {
 	Lookup->Entries.push_back(delta);
-	(*Map)[delta->FullName.Get_Rest().Get_String()] = delta;
+	(*Map)[delta->FullName.Rest().Get_String()] = delta;
 	Visit_Children(delta);
 }
 

@@ -24,13 +24,13 @@ class MeshGeometryClass;
 // vtable 0xAE796C, 42 slots; 0x24 bytes. The slots defined here are the client's inline ones (after Update_Avoidance,
 // in vtable order). Slot names are neutral except +0x34 / +0x40, which share ClientObjectClass's names: one function
 // overrides both in type 24's base (0x70DD40 through the thunk 0x70E2C0, 0x70DDE0 through 0x70E2D0).
-class DynamicObjectClass  // NAME 5: thunk order A, binary.md 5.11; its Get_Name text is 'Unnamed ProximityObject' (0x44B310)
+class DynamicObjectClass  // NAME 5 thunk confirmed: its Get_Name text is 'Unnamed ProximityObject' (0x44B310)
 {
 public:
 	DynamicObjectClass();											// 0x44AC70
 	DynamicObjectClass(const DynamicObjectClass &src);							// 0x44ADA0
 	virtual ~DynamicObjectClass();									// +0x00 0x44AE70 (scalar deleting 0x44AD10)
-	virtual DynamicObjectClass *Unknown_Dyn04() { return(this); }	// +0x04 0x44B1F0
+	virtual DynamicObjectClass *As_Dynamic_Object() { return(this); }	// +0x04 0x44B1F0  // NAME 5 thunk probable; was Unknown_Dyn04
 	virtual int Unknown_Dyn08() { return(0); }			// +0x08 0x44B210
 	virtual int Unknown_Dyn0C() { return(0); }			// +0x0C 0x44B230
 	virtual int Unknown_Dyn10() { return(0); }			// +0x10 0x44B250
@@ -41,7 +41,7 @@ public:
 	virtual bool Unknown_Dyn24(int a) { return(false); }	// +0x24 0x44B2B0  // NAME 1 [a]: neutral
 	virtual bool Unknown_Dyn28(int a, int b) { return(false); }	// +0x28 0x44B2D0  // NAME 1 [a, b]: neutral
 	virtual bool Unknown_Dyn2C() { return(false); }		// +0x2C 0x44B2F0
-	virtual const char *Get_Name() { return("Unnamed ProximityObject"); }	// +0x30 0x44B310  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual const char *Get_Name() { return("Unnamed ProximityObject"); }	// +0x30 0x44B310  // NAME 5 thunk confirmed
 	virtual Vector3 Unknown_24() = 0;					// +0x34 (named after ClientObjectClass's slot +0x24, see above)
 	virtual Vector3 Unknown_Dyn38() { return(Vector3(1.0f, 0.0f, 0.0f)); }	// +0x38 0x44B330
 	virtual Matrix3D Unknown_Dyn3C() { return(Matrix3D(Unknown_24())); }	// +0x3C 0x44B360 (the identity at slot +0x34's position)
@@ -78,8 +78,8 @@ public:
 	bool Unknown_44AFD0();								// 0x44AFD0 (PxWrapper +0x0D; fp_tt.cpp's 0x449EA0 calls it)
 	bool Unknown_44AFF0();								// 0x44AFF0 (PxWrapper +0x0C)
 	bool Unknown_44B010();								// 0x44B010 (PxWrapper +0x0E)
-	void Unknown_44B030(bool value);					// 0x44B030 (PxWrapper 0x456890, +0x0D)  // NAME 3 agree qwen+sonnet [value]: as PxWrapper's
-	void Unknown_44B050(bool value);					// 0x44B050 (PxWrapper 0x456840, +0x0C)  // NAME 3 agree qwen+sonnet [value]: as PxWrapper's
+	void Set_Avoidance(bool value);					// 0x44B030 (PxWrapper 0x456890, +0x0D)  // NAME 5 thunk probable [value]; was Unknown_44B030
+	void Set_Collision(bool value);					// 0x44B050 (PxWrapper 0x456840, +0x0C)  // NAME 5 thunk probable [value 1] ; was Unknown_44B050
 	void Unknown_44B070(bool value);					// 0x44B070 (PxWrapper 0x4567D0, +0x0E)  // NAME 3 agree qwen+sonnet [value]: as PxWrapper's
 	void Update_Proximity();							// 0x44B090 'DynamicObjectClass::Update_Proximity'
 	void Update_Avoidance(const Vector3 &low, const Vector3 &high);	// 0x44B150 'DynamicObjectClass::Update_Avoidance'  // NAME 1 [low, high]: PxWrapper 0x456900's FAIL_IFs

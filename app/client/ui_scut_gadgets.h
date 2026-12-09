@@ -29,7 +29,7 @@ struct ShortcutDataStruct	// NAME 2: what it holds
 
 // The gadgets on the shortcut bars and their saving in shortcut.ini (0x48 bytes, table 0xAF75DC, abstract: ui_slot_scut.cpp's
 // 0x630490 derives from it). Slots +0x0C, +0x10, +0x14 are the base's _purecall (0x9CCD10).
-class ShortcutGadgetsInterface  // NAME 5: thunk order A, binary.md 5.11
+class ShortcutGadgetsInterface  // NAME 5 thunk confirmed
 {
 public:
 	enum {
@@ -44,7 +44,7 @@ public:
 	virtual void Clear_UI();							// +0x08 0x613D70 (no direct caller)  // NAME 2: what it does
 	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot) = 0;	// +0x0C (0x614360: makes the gadget)	// NAME 5 thunk probable [slot 2]; was Unknown_0C: override of the slot the rows name (0x4129B8)
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key) = 0;	// +0x10 (0x614FB0: the gadget's %d_Key)  // NAME 2 [gadget, key]: what it fills
-	virtual RenderObjGadgetClass *Unknown_14(const char *key) = 0;	// +0x14 (0x614040: the gadget of a %d_Key)  // NAME 2 [key]: what it is given
+	virtual RenderObjGadgetClass *Create_Gadget_From_Key(const char *key) = 0;	// +0x14 (0x614040: the gadget of a %d_Key)  // NAME 2 [key, Create_Gadget_From_Key 2]: what it is given
 	virtual int Unknown_18() { return(0); }				// +0x18 0x6139D0 (0x614360: the bar for a new gadget)
 
 	int Get_State();									// 0x613F50 (the G_ASSERT's)  // NAME 2 builder: the FAIL_IF's
@@ -61,8 +61,8 @@ public:
 	void Save_Current();								// 0x6152C0  // NAME 2: what it does
 	void Init_Name(ClientClass *client);				// 0x6153B0 (FAIL_IF '!client' l.434; no direct caller)  // NAME 2: what it does; NAME 2 builder [client]: the FAIL_IF's
 
-	RefCountPtr<ShortcutInterface> ShortcutUI;				// +0x04 (FAIL_IF '!ShortcutUI' l.187)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
-	std::vector<RenderObjGadgetClass *> ShortcutGadgets;		// +0x08 (FAIL_IF '(unsigned)scut >= ShortcutGadgets.size()' l.235)  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<ShortcutInterface> ShortcutUI;				// +0x04 (FAIL_IF '!ShortcutUI' l.187)  // NAME 5 assert: ui_scut_gadgets.cpp l.187
+	std::vector<RenderObjGadgetClass *> ShortcutGadgets;		// +0x08 (FAIL_IF '(unsigned)scut >= ShortcutGadgets.size()' l.235)  // NAME 5 assert: ui_scut_gadgets.cpp l.235
 	std::string Section;								// +0x18: <the player's id>_<name>  // NAME 2: what it is in shortcut.ini
 	std::string Name;									// +0x28 (shortcut.ini's 'Name')  // NAME 2: the entry's
 	std::list<ShortcutDataStruct> SavedShortcuts;				// +0x38  // NAME 3 agree qwen+sonnet; was Saved: what it holds

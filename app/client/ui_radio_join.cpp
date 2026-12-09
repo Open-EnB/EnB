@@ -48,7 +48,7 @@ void RadioSelectInterface::One_Time()
 			Buttons[i] = Add_Button(i + 1, Unknown_B85AB0[i], NULL);
 		}
 		Entry = new FontSysEditGadget(this, 4, "TEXTFIELD_Cht03", Interface_Mesh(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
-		Entry->Set_Text("", 0);
+		Entry->Set_String("", 0);
 		Unknown64.Unknown_6870E0(Entry, 6, View, 1, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 		Unknown_5EB140();
@@ -65,7 +65,7 @@ void RadioSelectInterface::Activate()
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
 		Entry->Activate(true);
-		Entry->Set_Text("", 0);
+		Entry->Set_String("", 0);
 		EntryFocused = true;
 	}
 }
@@ -107,7 +107,7 @@ bool RadioSelectInterface::Process_Input(int button_id)
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			if (Entry) {
 				Entry->Activate(true);
-				Entry->Set_Text("", 0);
+				Entry->Set_String("", 0);
 				EntryFocused = true;
 			}
 			return(true);
@@ -144,7 +144,7 @@ void RadioSelectInterface::Unknown_5EB140()  // NAME 1 neutral
 {
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
 	RefCountPtr<FontSys> wrap = Create_Peek(TheFontManager->Get_Style("WRAP_TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 3 agree qwen+sonnet: neutral (D10)
+	FontGroup *font = TheFontManager->Find(Interface_Mesh());	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (State) {
 		case 0:
 			Set_Font_Text(title, "Join Private Channel");
@@ -175,10 +175,10 @@ void RadioSelectInterface::Unknown_5EB2F0()  // NAME 1 neutral
 	}
 	int id = Client->Get_Player_ID();	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
-	packet.Unknown24 = std::string(Entry->Get_Text());
+	packet.Unknown24 = std::string(Entry->Get_String());
 	packet.Unknown34 = std::string("");
 	Client->Send_Packet(&packet);
-	chat->Unknown_5680B0(std::string(Entry->Get_Text()));
+	chat->Unknown_5680B0(std::string(Entry->Get_String()));
 	chat->Set_Request_Pending(true);
 }
 
@@ -187,5 +187,5 @@ void RadioSelectInterface::Unknown_5EB2F0()  // NAME 1 neutral
 **	Object 0x5EAB40-0x5EB7BF: the constructor 0x5EAB40 opens it, after ui_radio_main.cpp's adjustor thunks
 **	(0x5EAB20 / 0x5EAB30); this window's adjustor thunks 0x5EB7A0 / 0x5EB7B0 close it and ui_refinery.cpp's
 **	PermStringInit initialiser 0x5EB7C0 follows. ui_chat_panel.cpp's 0x566AF0 makes it (states 0, 1) as its
-**	RadioSelectInterface (this header). Entry->Get_Text() returns a copy the client never deletes (twice in 0x5EB2F0).
+**	RadioSelectInterface (this header). Entry->Get_String() returns a copy the client never deletes (twice in 0x5EB2F0).
 */

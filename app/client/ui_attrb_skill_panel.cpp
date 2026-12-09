@@ -108,9 +108,9 @@ SkillInfoPanelInterface::~SkillInfoPanelInterface()  // NAME 5 thunk confirmed
 // @0x548610
 void SkillInfoPanelInterface::One_Time()
 {
-	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+	ExitButton = new UIMeshBttnClass(InterfaceMesh, "EXIT", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);
-	UpgradeButton = new ButtonGadgetClass(InterfaceMesh, "UPGRADE", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+	UpgradeButton = new UIMeshBttnClass(InterfaceMesh, "UPGRADE", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Unknown64.Unknown_6870E0(UpgradeButton, 2, View, 1, 0);
 	UnknownBC = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 	UnknownC0 = Create_Peek(TheFontManager->Get_Style("LVL_ATT", InterfaceMesh->Peek_Mesh_Object()));
@@ -144,7 +144,7 @@ bool SkillInfoPanelInterface::Process_Input(int key)
 	return(false);
 }
 
-// FontSys as 0x548D60 sets a style's colour (+0x494, its copy +0x4A4: ManagedFontClass::Set_Style_Color's stores), inline
+// FontSys as 0x548D60 sets a style's colour (+0x494, its copy +0x4A4: FontGroup::Set_Style_Color's stores), inline
 class AttrbFontSys : public FontSys	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
@@ -158,10 +158,10 @@ void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, in
 {
 	UnknownAC = skill;
 	SkillLevelAvailabilityStruct *info = &list->Skills.Get_Availability(skill);  // NAME 2 builder: what it holds
-	int level = list->Skills.Get_Level(UnknownAC);  // NAME 2 builder: what it holds
+	int level = list->Skills.Level(UnknownAC);  // NAME 2 builder: what it holds
 	int max = list->Skills.Get_Quest_Only_Levels(UnknownAC);  // NAME 2 builder: what it holds
 	bool maxed = (info->I00 == 3 || level >= max);  // NAME 2 builder: what it holds
-	const char *category = SkillNamesDatabase::Get_Category(UnknownAC);
+	const char *category = SkillNamesDatabase::Get_Type(UnknownAC);  // NAME 2 builder
 	const char *name = SkillNamesDatabase::Unknown_818200(UnknownAC);
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_ATT", InterfaceMesh->Peek_Mesh_Object()));
 	char buffer[0x40];
@@ -182,7 +182,7 @@ void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, in
 		title->Change_Text(buffer, 0);
 		((AttrbFontSys *)title.Peek())->Set_Color(0.0f, 1.0f, 1.0f);
 	}
-	UnknownBC->Unknown_6D0A70("WRAP_SKILL_DESC_ATT", SkillNamesDatabase::Get_Skill_Description(UnknownAC));
+	UnknownBC->Unknown_6D0A70("WRAP_SKILL_DESC_ATT", SkillNamesDatabase::Get_Description(UnknownAC));
 	const char *detail;
 	if (level) {
 		UnknownC0->Set_Hidden(false);

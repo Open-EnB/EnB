@@ -461,7 +461,7 @@ SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderOb
 						break;
 					case 1:
 					case 11:
-						render = new Unknown68DC20Class;
+						render = new InvEquipRenderClass;
 						break;
 				}
 			} else if (skill) {

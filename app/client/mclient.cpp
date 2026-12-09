@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): app\client\mclient.cpp, the movie client (MovieClientClass, 0x7EC3E0-0x7ED140):
+// Earth & Beyond client (reconstruction): app\client\mclient.cpp, the movie client (ScriptedMovieClientClass, 0x7EC3E0-0x7ED140):
 // the ClientClass tsk_smovie.cpp's task plays a movie script with. The assert sits on the client's line. Notes at the
 // end of the file.
 #include <windows.h>
@@ -27,11 +27,11 @@
 class MovieClientCallbackClass : public ScriptedMovieInterfaceClass	// NAME 3 agree qwen+sonnet: after SClientMovieCallbackClass
 {
 public:
-	MovieClientCallbackClass(MovieClientClass *client) { Client = client; }
+	MovieClientCallbackClass(ScriptedMovieClientClass *client) { Client = client; }  // NAME 2 builder [client 2]
 	virtual ClientClass *Unknown_00() { return(Client); }			// +0x00 0x7ECD60
 	virtual void Unknown_04(CameraClass *camera) { Client->Set_Camera(camera); }	// +0x04 0x7ECD80
 
-	MovieClientClass *Client;									// +0x04  // NAME 2: what it holds
+	ScriptedMovieClientClass *Client;									// +0x04  // NAME 2: what it holds
 };
 
 
@@ -66,7 +66,7 @@ public:
 
 
 // 0x7EC3E0
-MovieClientClass::MovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel) :
+ScriptedMovieClientClass::ScriptedMovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel) :
 	View(NULL),
 	Task(task),
 	Unknown1158(0),
@@ -95,7 +95,7 @@ MovieClientClass::MovieClientClass(ScriptedMovieTaskClass *task, KernelClass *ke
 }
 
 // 0x7EC570
-MovieClientClass::~MovieClientClass()
+ScriptedMovieClientClass::~ScriptedMovieClientClass()  // NAME 2 builder
 {
 	if (View) {
 		View->Shutdown();
@@ -121,18 +121,18 @@ MovieClientClass::~MovieClientClass()
 }
 
 // 0x7EC780
-void MovieClientClass::Init()
+void ScriptedMovieClientClass::Init()  // NAME 2 builder
 {
 }
 
 // 0x7EC7A0
-void MovieClientClass::Shutdown()
+void ScriptedMovieClientClass::Shutdown()  // NAME 2 builder
 {
 }
 
 // The effect loop tests Next() and breaks before reading it: next then wins ebx over the constant 1 (attempts.py show 0x7EC7C0)
 // 0x7EC7C0
-void MovieClientClass::Unknown_08()
+void ScriptedMovieClientClass::Unknown_08()  // NAME 1 neutral
 {
 	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
@@ -155,12 +155,12 @@ void MovieClientClass::Unknown_08()
 }
 
 // 0x7EC970
-void MovieClientClass::Process_Packets()
+void ScriptedMovieClientClass::Process_Packets()  // NAME 2 builder
 {
 }
 
 // 0x7EC990
-void MovieClientClass::Process_Messages()
+void ScriptedMovieClientClass::Process_Messages()
 {
 	MSG msg;
 	while (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
@@ -175,7 +175,7 @@ void MovieClientClass::Process_Messages()
 }
 
 // 0x7ECA50
-void MovieClientClass::Handle_Input(KernelEventClass event)
+void ScriptedMovieClientClass::Handle_Input(KernelEventClass event)  // NAME 3 agree qwen+sonnet [event 2]
 {
 	if (View) {
 		View->Unknown_802960(event);
@@ -183,7 +183,7 @@ void MovieClientClass::Handle_Input(KernelEventClass event)
 }
 
 // 0x7ECAA0
-int MovieClientClass::Do_Frame(bool focused)
+int ScriptedMovieClientClass::Do_Frame(bool focused)  // NAME 2 builder
 {
 	if (View == NULL) {
 		return(0);
@@ -231,16 +231,16 @@ int MovieClientClass::Do_Frame(bool focused)
 }
 
 // 0x7ECC80
-void MovieClientClass::Load_Movie(const char *filename)
+void ScriptedMovieClientClass::Load_Movie(const char *filename)  // NAME 3 agree qwen+sonnet [filename 2]
 {
 	View = new ScriptedMovieViewClass((ClientTaskClass *)Task, filename, (SClientMovieCallbackClass *)new MovieClientCallbackClass(this));
-	View->Unknown_18(true);
+	View->On_Focus(true);
 	Unknown1158 = 0;
 	WWAudioClass::Get_Instance()->Set_Sound_Effects_Volume(1.0f);
 }
 
 // 0x7ECDC0
-void MovieClientClass::Render()
+void ScriptedMovieClientClass::Render()
 {
 	ThreadClass::Switch_Thread();
 	if (View->Unknown172) {
@@ -273,7 +273,7 @@ void MovieClientClass::Render()
 }
 
 // 0x7ED090
-bool MovieClientClass::Is_Done()
+bool ScriptedMovieClientClass::Is_Done()
 {
 	if (View == NULL) {
 		return(false);
@@ -282,7 +282,7 @@ bool MovieClientClass::Is_Done()
 }
 
 // 0x7ED0C0
-void MovieClientClass::Set_Camera(CameraClass *camera)
+void ScriptedMovieClientClass::Set_Camera(CameraClass *camera)  // NAME 3 agree qwen+sonnet [camera 2]
 {
 	if (ListenerCamera) {
 		ListenerCamera->Release_Ref();
@@ -294,7 +294,7 @@ void MovieClientClass::Set_Camera(CameraClass *camera)
 }
 
 // 0x7ED100
-void MovieClientClass::End_Movie()
+void ScriptedMovieClientClass::End_Movie()
 {
 	if (View) {
 		View->End_Movie();

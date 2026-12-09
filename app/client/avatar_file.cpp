@@ -89,7 +89,7 @@ void AvatarFileClass::Load_Avatar(int slot, CharacterInfoClass *character, Avata
 						character->ID = -1;
 						character->Galaxy_ID = -1;
 						buffer.Write(data, size);
-						buffer.Seek(0);
+						buffer.Set_Position(0);
 						avatar->Read_Short(&buffer);
 						ship->Read_Short(&buffer);
 						name->Read(&buffer);

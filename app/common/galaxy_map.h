@@ -290,7 +290,7 @@ public:
 	virtual void Clear();															// +0x04 0x836740  // NAME 1: empties AllData and the four maps
 
 	void Write(LinearBuffer *buffer);											// 0x836590  // NAME 2: LinearBuffer::Write of MaxDataObjects, as the data's Write
-	void Read(LinearBuffer *buffer);											// 0x8365C0 (galaxy_map_client.cpp's 0x7A4C50)  // NAME 2: as the data's Read; grows AllData to MaxDataObjects
+	void Read_Data(LinearBuffer *buffer);											// 0x8365C0 (galaxy_map_client.cpp's 0x7A4C50)  // NAME 5 thunk probable [buffer 1] ; was Read
 
 	void Add_System(const RefCountPtr<GalaxyMapSystemClass> &system);				// 0x836F30 (galaxy_map_client.cpp's 0x7A4FC0)  // NAME 3 agree qwen+sonnet: FAIL_IF 'Systems.find(system->Get_Hash_ID()) != Systems.end()'
 	void Add_Sector(const RefCountPtr<GalaxyMapSectorClass> &sector);				// 0x837190  // NAME 3 agree qwen+sonnet: FAIL_IF 'Sectors.find(sector->Get_Hash_ID()) != Sectors.end()'
@@ -304,12 +304,12 @@ public:
 	const RefCountPtr<GalaxyMapSectorClass> &Get_Sector(int hash_id);				// 0x837A50  // NAME 3 agree qwen+sonnet: Sectors.find
 	const RefCountPtr<GalaxyMapStarbaseClass> &Get_Starbase(int hash_id);			// 0x837B30  // NAME 3 agree qwen+sonnet: Starbases.find
 
-	std::vector<RefCountPtr<GalaxyMapDataClass> > AllData;							// +0x04  // NAME 2 builder: the asserts'
+	std::vector<RefCountPtr<GalaxyMapDataClass> > AllData;							// +0x04  // NAME 5 assert: galaxy_map.cpp l.106
 	std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> > Systems;					// +0x14  // NAME 2 builder: the asserts'
 	std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> > Sectors;					// +0x2C  // NAME 2 builder: the asserts'
 	std::hash_map<int, RefCountPtr<GalaxyMapGateClass> > Gates;						// +0x44  // NAME 2 builder: the asserts'
 	std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> > Starbases;				// +0x5C  // NAME 2 builder: the asserts'
-	int MaxDataObjects;																// +0x74  // NAME 2 builder: Add_Data's FAIL_IF '(int)id >= MaxDataObjects'
+	int MaxDataObjects;																// +0x74  // NAME 5 assert: galaxy_map.cpp l.98
 };
 
 // The map's Systems in turn (galaxy_map.cpp 0x839140-0x839310; 0x10 bytes)

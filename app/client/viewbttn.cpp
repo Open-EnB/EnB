@@ -17,7 +17,7 @@
 inline bool Is_Cockpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 3 agree qwen+sonnet; was Unknown_Cpit_Moving: neutral (D10)
 inline UnknownAFE0B8Class::UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), CellWidth(0.03125f), CellHeight(0.03125f) { G_ASSERT(CellWidth > 0.0f); }	// NAME 1: neutral (D10): the class's
 ViewButton::ViewButton(int x, int y, int width, int height, MainViewClass *view) :
-	RectangleGadgetClass(x, y, width, height, 0xFF),
+	Gadget2DClass(x, y, width, height, 0xFF),
 	View(view),
 	ThrottleRightMouse(true),
 	IsMovingForward(false),
@@ -32,9 +32,9 @@ ViewButton::ViewButton(int x, int y, int width, int height, MainViewClass *view)
 }
 ViewButton::~ViewButton()
 {
-	BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Cpit_ThrottleRightMouse");
+	OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Cpit_ThrottleRightMouse");  // NAME 2 builder
 	if (option) option->Set_Value(ThrottleRightMouse);
-	OptionManagerClass::Instance->Save();
+	OptionManagerClass::Instance->Save_Options();
 	delete Unknown4C;
 }
 #include "..\shared\auth_product.h"

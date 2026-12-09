@@ -34,12 +34,12 @@
 
 
 // one orbital of orbital%04d.ini's [ORBITAL%3.3d] (0x70 bytes)
-class OrbitalObject		// NAME 2: the client's (OrbitalObject::Update)
+class OrbitalObjectClass  // NAME 5 thunk confirmed; was OrbitalObject
 {
 public:
-	OrbitalObject();									// 0x4F28A0
-	~OrbitalObject();									// 0x4F2930
-	static OrbitalObject *Create(INIClass &ini, const char *section, ClientClass *client);	// 0x4F2960  // NAME 1 [Create, ini, section, client]: neutral
+	OrbitalObjectClass();  // NAME 2 builder: 0x4F28A0
+	~OrbitalObjectClass();  // NAME 2 builder: 0x4F2930
+	static OrbitalObjectClass *Create(INIClass &ini, const char *section, ClientClass *client);	// 0x4F2960  // NAME 1 [Create, ini, section, client]: neutral
 	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 1 neutral [camera 1, time 1]: what OrbitalManagerClass::Update passes
 
 	RenderObjClass *Object;								// +0x00  // NAME 3 agree qwen+sonnet: the client's assert 'orb->Object'
@@ -67,7 +67,7 @@ public:
 };
 
 
-OrbitalObject::OrbitalObject() :
+OrbitalObjectClass::OrbitalObjectClass() :  // NAME 2 builder
 	Object(NULL),
 	StartAngle(0),
 	RX(0),
@@ -94,7 +94,7 @@ OrbitalObject::OrbitalObject() :
 }
 
 
-OrbitalObject::~OrbitalObject()
+OrbitalObjectClass::~OrbitalObjectClass()  // NAME 2 builder
 {
 	REF_PTR_RELEASE(Object);
 }
@@ -114,13 +114,13 @@ OrbitalObject::~OrbitalObject()
 
 
 
-OrbitalObject *OrbitalObject::Create(INIClass &ini, const char *section, ClientClass *client)
+OrbitalObjectClass *OrbitalObjectClass::Create(INIClass &ini, const char *section, ClientClass *client)
 {
 	SplineDatabaseClass *splines = client->SplineDatabase;
 	if (ini.Find_Section(section) == NULL) {
 		return(NULL);
 	}
-	OrbitalObject *orb = new OrbitalObject;
+	OrbitalObjectClass *orb = new OrbitalObjectClass;  // NAME 2 builder
 	int object = ini.Get_Int(section, "OBJECT", 0);
 	float scale = ini.Get_Float(section, "SCALE", 1.0f);
 	Vector3 hsv;	// NAME 2 builder [hsv 2]: the HUE / SAT / VAL shift of the section
@@ -162,7 +162,7 @@ OrbitalObject *OrbitalObject::Create(INIClass &ini, const char *section, ClientC
 
 
 // NOT EXACT 0x4F2CB0: masked residue 4 rows (frame symbol for symbol the client's): the cross product's fmul operands load x before z (client: z first)
-void OrbitalObject::Update(CameraClass *camera, float time)
+void OrbitalObjectClass::Update(CameraClass *camera, float time)
 {
 	WWPROFILE("OrbitalObject::Update");
 	Vector3 down(0, 0, -1); float orbit = (time * OrbitsPerHour * 2.0f + StartAngle) * WWMATH_PI;
@@ -293,8 +293,8 @@ void OrbitalManagerClass::Unknown_4F3310()
 {
 	G_ASSERT(ViewInterface);
 	SimpleSceneClass *scene = ViewInterface->Unknown_00();
-	for (std::vector<OrbitalObject *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {
-		OrbitalObject *orb = *it;
+	for (std::vector<OrbitalObjectClass *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {  // NAME 1 neutral
+		OrbitalObjectClass *orb = *it;  // NAME 2 builder
 		if (scene != NULL) {
 			scene->Remove_Render_Object(orb->Object);
 		}
@@ -349,7 +349,7 @@ void OrbitalManagerClass::Load_Orbitals(INIClass &ini)
 	bool first = true;
 	for (int i = 0; i < count; i++) {
 		sprintf(name, "ORBITAL%3.3d", i);
-		OrbitalObject *orb = OrbitalObject::Create(ini, name, Client);
+		OrbitalObjectClass *orb = OrbitalObjectClass::Create(ini, name, Client);  // NAME 2 builder
 		if (orb != NULL) {
 			Orbitals.push_back(orb);
 			OrbitalScene->Add_Render_Object(orb->Object);
@@ -515,8 +515,8 @@ void OrbitalManagerClass::Unknown_4F3EF0()
 // @0x4F45A0
 void OrbitalManagerClass::Update(CameraClass *camera, float time, bool planet)  // NAME 2 builder
 {
-	WWPROFILE("OrbitalManagerClass::Update");
-	std::vector<OrbitalObject *>::iterator it;
+	WWPROFILE("OrbitalManager::Update");
+	std::vector<OrbitalObjectClass *>::iterator it;  // NAME 1 neutral
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
 		(*it)->Update(camera, time);
 	}
@@ -529,7 +529,7 @@ void OrbitalManagerClass::Update(CameraClass *camera, float time, bool planet)  
 	Unknown4C = false;
 	float brightest = -1.0f;
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
-		OrbitalObject *orb = *it;
+		OrbitalObjectClass *orb = *it;  // NAME 2 builder
 		if (orb->EmitsLight) {
 			if (!planet || orb->Elevation >= 0.0f) {
 				SphereClass sphere = orb->Object->Get_Bounding_Sphere();
@@ -545,7 +545,7 @@ void OrbitalManagerClass::Update(CameraClass *camera, float time, bool planet)  
 					float c = WWMath::Cos(angle);
 					Vector3 point = Vector3(c * d, s * d, (1.0f - 2.0f * QMCSamples[i].Y) * radius) + center;
 					LineSegClass ray(camera->Get_Position(), point);
-					for (std::vector<OrbitalObject *>::iterator other = Orbitals.begin(); other != Orbitals.end(); other++) {
+					for (std::vector<OrbitalObjectClass *>::iterator other = Orbitals.begin(); other != Orbitals.end(); other++) {  // NAME 2 builder
 						if (orb != *other) { const SphereClass &other_sphere = (*other)->Object->Get_Bounding_Sphere();
 							if (CollisionMath::Collide(ray, other_sphere, &result)) {
 								blocked++;
@@ -560,9 +560,9 @@ void OrbitalManagerClass::Update(CameraClass *camera, float time, bool planet)  
 			}
 		}
 	}
-	OrbitalObject *sun = NULL;
+	OrbitalObjectClass *sun = NULL;  // NAME 2 builder
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
-		OrbitalObject *orb = *it;
+		OrbitalObjectClass *orb = *it;  // NAME 2 builder
 		if (orb->EmitsLight) {
 			if (!planet) {
 				orb->Elevation = 1.0f;
@@ -615,7 +615,7 @@ void OrbitalManagerClass::Update(CameraClass *camera, float time, bool planet)  
 	TotalLight.Y = WWMath::Clamp(TotalLight.Y, 0.0f, 1.0f);
 	TotalLight.Z = WWMath::Clamp(TotalLight.Z, 0.0f, 1.0f);
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
-		OrbitalObject *orb = *it;
+		OrbitalObjectClass *orb = *it;  // NAME 2 builder
 		if (orb->PhasePerHour == 0.0f && !planet) {
 			if (orb != sun) {
 				Vector3 dir = sun->Object->Get_Position() - orb->Object->Get_Position();
@@ -733,8 +733,8 @@ OrbitalManagerClass::~OrbitalManagerClass()
 
 float OrbitalManagerClass::Unknown_4F5090(RenderObjClass *obj)  // NAME 1 neutral
 {
-	for (std::vector<OrbitalObject *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {
-		OrbitalObject *orb = *it;
+	for (std::vector<OrbitalObjectClass *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {  // NAME 1 neutral
+		OrbitalObjectClass *orb = *it;  // NAME 2 builder
 		if (orb->Object == obj) {
 			return(orb->Visibility);
 		}
@@ -782,8 +782,8 @@ void OrbitalManagerClass::Unknown_4F51C0(int index, const Vector3 &value)  // NA
 **	Reconstruction notes (WE4, 2026-11-07)
 **	The client's window 0x4F28A0-0x4F51C0 (__FILE__ 0xB759A0 'e:\build\beta\G\app\shared\orbitalmanager.cpp';
 **	asserts 'orb->Object' l.131, 'ViewInterface' l.294 / 336 / 390 / 728, 'OrbitalScene' l.338), then its
-**	vector<OrbitalObject *> instantiations 0x4F5200 (destructor), 0x4F5240 (_Destroy), 0x4F5260 (insert),
-**	0x4F5500 (copy). Profile labels 'OrbitalObject::Update', 'OrbitalManagerClass::Update' (WWPROFILE, as cordmgr.cpp).
+**	vector<OrbitalObjectClass *> instantiations 0x4F5200 (destructor), 0x4F5240 (_Destroy), 0x4F5260 (insert),
+**	0x4F5500 (copy). Profile labels 'OrbitalObjectClass::Update', 'OrbitalManagerClass::Update' (WWPROFILE, as cordmgr.cpp).
 **	The INI keys of orbital%04d.ini's [ORBITALS] / [ORBITAL%3.3d] and light_sector%04d.ini's [LIGHTS] / [PICKER]
 **	name the members. 0x4F3EF0 writes [LIGHTS] / [PICKER] back to light_sector%04d.ini (the light editor 0x586800).
 */

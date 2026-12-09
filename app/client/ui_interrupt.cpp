@@ -18,7 +18,7 @@ inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }
 
 // (the view through InterfaceMemberClass::Get_View(): the client loads the bar into edx and the view into ecx for 0x6870E0)
 // @0x59E2C0
-Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, ScannerInterface *owner, ClientObjectClass *object, int unknown) :
+InterruptDisplayClass::InterruptDisplayClass(RenderObjClass *robj, LayerClass *layer, ScannerInterface *owner, ClientObjectClass *object, int unknown) :  // NAME 2 builder
 	Unknown59E2C0OwnerClass(owner),
 	InterruptBar(NULL),
 	SkillBar(NULL),
@@ -42,14 +42,14 @@ Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, 
 }
 
 // @0x59E540
-Unknown59E2C0Class::~Unknown59E2C0Class()
+InterruptDisplayClass::~InterruptDisplayClass()  // NAME 2 builder
 {
 	GadgetClass::Destroy(SkillBar);
 	GadgetClass::Destroy(InterruptBar);
 }
 
 // @0x59E600
-void Unknown59E2C0Class::Unknown_59E600()
+void InterruptDisplayClass::Unknown_59E600()  // NAME 1 neutral
 {
 	SkillBar->Force_Value(0);
 	GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
@@ -58,13 +58,13 @@ void Unknown59E2C0Class::Unknown_59E600()
 }
 
 // @0x59E680
-void Unknown59E2C0Class::Unknown_Watch_0C()
+void InterruptDisplayClass::Unknown_Watch_0C()  // NAME 1 neutral
 {
 	Unknown_59E600();
 }
 
 // @0x59E700
-void Unknown59E2C0Class::Unknown_08(ClientObjectClass *object)
+void InterruptDisplayClass::Unknown_08(ClientObjectClass *object)  // NAME 1 neutral
 {
 	Unknown_59E600();
 	ObjectWatchClass::Unknown_08(object);
@@ -113,7 +113,7 @@ void Unknown59E2C0Class::Unknown_08(ClientObjectClass *object)
 
 
 // @0x59E790
-void Unknown59E2C0Class::Unknown_10()
+void InterruptDisplayClass::Unknown_10()  // NAME 1 neutral
 {
 	if (Object) {
 		DurationClass now(Object->Client->CurrentTime);  // NAME 2 builder
@@ -133,7 +133,7 @@ void Unknown59E2C0Class::Unknown_10()
 }
 
 // @0x59E970
-void Unknown59E2C0Class::Unknown_59E970()
+void InterruptDisplayClass::Unknown_59E970()  // NAME 1 neutral
 {
 	Owner->Unknown64.Remove_Gadget(InterruptBar);
 	Owner->Unknown64.Remove_Gadget(SkillBar);

@@ -41,7 +41,7 @@
 
 #include "gd_gauge.h"	// GaugeGadget (the love / hate bars)
 // The faction buttons (0x7C bytes, tables 0xAF1820; 0x58D400 makes six): the faction's name and two gauges
-class Unknown58E210Class : public ButtonGadgetClass  // NAME 1: neutral (D10)
+class Unknown58E210Class : public UIMeshBttnClass  // NAME 1: neutral (D10)
 {
 public:
 	Unknown58E210Class(UIMeshClass *mesh, int index);	// 0x58E210 (FAIL_IFs '!uimesh' / '!robj' / '!sobj': 'HIGHLIGHT%02d', 'LOVE_BAR%02d', 'HATE_BAR%02d', 'NAME%02d_TSI30A')  // NAME 1 [mesh, index]: neutral
@@ -272,7 +272,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 				FactionButtons[shown]->Enable(true);
 				char text[32];
 				_snprintf(text, 32, "Reaction : %1.1f", reaction);
-				FactionButtons[shown]->Set_Unknown14(text);
+				FactionButtons[shown]->Set_ToolTip(text);
 				shown++;
 			}
 		}
@@ -327,7 +327,7 @@ void FactionInterface::Unknown_Select(int index)
 
 // 0x58E210
 Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
-	ButtonGadgetClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 5),
+	UIMeshBttnClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 5),
 	LoveBar(NULL),
 	HateBar(NULL)
 {

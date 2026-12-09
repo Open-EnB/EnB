@@ -18,7 +18,7 @@ PlayerShipInterface::PlayerShipInterface(UIViewClass *view, UIMeshClass *mesh, c
 	PlayerMFDInterface(view, mesh->Peek_Object(), layer)
 {
 	for (int i = 1; i < 4; i++) {
-		GadgetClass *&gadget = Buttons[i]; gadget = new ButtonGadgetClass(mesh, Unknown5DD960ButtonNames[i], layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder [gadget 2]: the button slot
+		GadgetClass *&gadget = Buttons[i]; gadget = new UIMeshBttnClass(mesh, Unknown5DD960ButtonNames[i], layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder [gadget 2]: the button slot
 		Unknown64.Unknown_6870E0(gadget, i + 5, view, 1, 0);
 	}
 }

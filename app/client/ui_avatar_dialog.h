@@ -11,8 +11,8 @@
 #include "..\..\wwlib\ref_ptr.h"
 
 class AvatarDescriptionClass;
-class AvatarPipClass;
-class ButtonGadgetClass;
+class AvatarPIPClass;
+class UIMeshBttnClass;
 class AvatarClass;
 
 class SplitStringFontClass;
@@ -45,14 +45,14 @@ public:
 	void Set_Text(std::string text);				// 0x553370 (the text wrapped over 'TALK00''s width)  // NAME 3 agree qwen+sonnet [text 3 agree]; was Unknown_553370: neutral
 	void Set_Answers(std::vector<std::string> lines);	// 0x553500 (FAIL_IF 'num > NUM_ANSWERS' l.352: the answers)  // NAME 3 agree qwen+sonnet [lines 1 neutral]; was Unknown_553500: neutral
 	void Set_Replies(std::vector<std::string> lines);	// 0x5537A0 (FAIL_IF 'num > NUM_ANSWERS' l.371: the replies)  // NAME 3 agree qwen+sonnet [lines 1 neutral]; was Unknown_5537A0: neutral
-	int Get_Response();								// 0x553A40: the answer once it closes (-1 none; ui_cpit.cpp's slot +0x60: 0 Packet_008FClass, 1 the distress beacon)	// NAME 5 thunk probable; was Unknown_553A40
+	int Get_Response();								// 0x553A40: the answer once it closes (-1 none; ui_cpit.cpp's slot +0x60: 0 IncapacitanceRequestRescuePacket, 1 the distress beacon)	// NAME 5 thunk probable; was Unknown_553A40
 
-	ButtonGadgetClass *Buttons[10];						// +0xAC (ids 1-9; [0] unused)  // NAME 3 agree qwen+sonnet: what they are
-	AvatarPipClass *Pip;								// +0xD4 (the avatar's picture-in-picture)  // NAME 2: what it holds
-	int State;											// +0xD8 (UI_CLOSED / UI_OPEN)  // NAME 3 agree qwen+sonnet: the assert's
+	UIMeshBttnClass *Buttons[10];						// +0xAC (ids 1-9; [0] unused)  // NAME 3 agree qwen+sonnet: what they are
+	AvatarPIPClass *Pip;								// +0xD4 (the avatar's picture-in-picture)  // NAME 2: what it holds
+	int State;											// +0xD8 (UI_CLOSED / UI_OPEN)  // NAME 5 assert: ui_avatar_dialog.cpp l.85
 	int Answer;											// +0xDC (the answer chosen, -1 none)  // NAME 2: what it holds
 	bool Unknown0E0;									// +0xE0 (an answer was chosen: slot +0x60 closes once the avatar is done)
-	RefCountPtr<AvatarClass> AvatarRObj;	// +0xE4 (0x552FC0 stores Create_NEW 0x53CF50's through the same-type operator=: the client reloads the source into ecx)  // NAME 2 builder: the FAIL_IF '!AvatarRObj'
+	RefCountPtr<AvatarClass> AvatarRObj;	// +0xE4 (0x552FC0 stores Create_NEW 0x53CF50's through the same-type operator=: the client reloads the source into ecx)  // NAME 5 assert: ui_avatar_dialog.cpp l.304
 	SplitStringFontClass *Split;						// +0xE8 (the text's lines)  // NAME 2: what it does
 	std::string Text;									// +0xEC (the avatar's text)  // NAME 2: what it holds
 	std::string Answers[NUM_ANSWERS];					// +0xFC (0x553500)  // NAME 3 agree qwen+sonnet: what they hold

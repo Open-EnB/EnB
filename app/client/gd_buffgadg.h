@@ -39,7 +39,7 @@ struct BuffElementStruct	// NAME 2 builder: one element of a buff and its expiry
 };
 
 // One buff's values (0x30 bytes; the ship's BuffArray.N)
-struct BuffDataClass  // NAME 5: thunk order A, binary.md 5.11
+struct BuffDataClass  // NAME 5 thunk confirmed
 {
 	BuffDataClass();									// 0x665180
 	void Set_Scrub_Type_Name(const std::string &name);	// 0x6651C0  // NAME 1 [Set_Scrub_Type_Name, name]: the member it sets
@@ -55,7 +55,7 @@ struct BuffDataClass  // NAME 5: thunk order A, binary.md 5.11
 	std::string ScrubTypeName;							// +0x00  // NAME 3 agree qwen+sonnet: the aux field's
 	bool IsPermanent;									// +0x10  // NAME 3 agree qwen+sonnet: the aux field's
 	DurationClass RemovalTime;						// +0x18  // NAME 3 agree qwen+sonnet; was BuffRemovalTime: the aux field's
-	std::vector<BuffElementStruct> Elements;			// +0x20  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'index >= Elements.size()'
+	std::vector<BuffElementStruct> Elements;			// +0x20  // NAME 5 assert: gd_buffgadg.cpp l.94
 };
 
 // The buff gadget (0xD8 bytes, table 0xAF9E70)
@@ -76,7 +76,7 @@ public:
 	BuffDataClass Info;								// +0x88  // NAME 3 agree qwen+sonnet: its type
 	float Unknown_B8;									// +0xB8 (the pulse's length, seconds; 0x666440 sets 1)
 	float Unknown_BC;									// +0xBC (the pulse's time)
-	RefCountPtr<FontSys> BuffCount;						// +0xC0 (the count of elements, 'BuffCount' on the model)  // NAME 2 builder: the assert's
+	RefCountPtr<FontSys> BuffCount;						// +0xC0 (the count of elements, 'BuffCount' on the model)  // NAME 5 assert: gd_buffgadg.cpp l.166
 	std::string TooltipText;								// +0xC4 (the tooltip's text)	// NAME 3 agree qwen+sonnet; was Create_Slots
 	ClientClass *Client;								// +0xD4 (its +0x10BC: the time)  // NAME 3 agree qwen+sonnet: its type
 };

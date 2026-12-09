@@ -26,13 +26,13 @@ class StringEditClass;
 class FontSysCursor;
 
 // The multi-line text editor (0xBC bytes, table 0xAFB3D4): ui_log's 'UI_LOG' and the petition window's 'UI_PETITION_ENTRY'
-class TextEditorGadget : public RenderObjGadgetClass  // NAME 5: thunk order A, binary.md 5.11
+class TextEditorGadget : public RenderObjGadgetClass  // NAME 5 thunk confirmed
 {
 public:
 	TextEditorGadget(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text);	// 0x671790  // NAME 1 neutral [iface 1, model 1, font 1, maxlen 1, text 1, slider 2]: what the windows pass
 	virtual ~TextEditorGadget();					// +0x00 0x671B30 (deleting 0x671B00)
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x672120 (the clicks and keys)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
-	virtual bool Is_Over(float x, float y);			// +0x30 0x6720A0  // NAME 1 [x, y]: the base's  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Over(float x, float y);			// +0x30 0x6720A0  // NAME 5 thunk confirmed [x 1, y 1]: the base's
 	protected: virtual bool Sticky_Acquire();							// +0x68 0x6725B0 (held: the lines' 0x6CE910 on)  // NAME 5 thunk confirmed; was Unknown_68: protected, as the client's ?Sticky_Acquire@TextEditorGadget@@MAE_NXZ
 	virtual void Sticky_Release(); public:							// +0x6C 0x672680 (released: off, the cursor hidden)  // NAME 5 thunk confirmed; was Unknown_6C: protected, as the client's ?Sticky_Release@TextEditorGadget@@MAEXXZ
 	virtual void Add_Layer();							// +0x74 0x672740 (the cursor into the layer's scene)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
@@ -40,10 +40,10 @@ public:
 	virtual void Change_Render_Obj(RenderObjClass *robj);	// +0x94 0x671CB0 (the lines made to fill the model)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj: NS2 2026-12-04: +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10
 
 	std::string Get_Text();								// 0x672870  // NAME 3 agree qwen+sonnet: what it answers
-	void Set_Text(std::string &text);				// 0x6729B0 (the slider back to the top)  // NAME 2: what it does; NAME 1 [text]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
-	void Insert_Text(std::string &text);			// 0x6729F0  // NAME 2: what it does; NAME 1 [text]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
+	void Set_Text(std::string &text);				// 0x6729B0 (the slider back to the top)  // NAME 5 thunk confirmed [text 1]
+	void Insert_Text(std::string &text);			// 0x6729F0  // NAME 5 thunk confirmed [text 1]
 	void Unknown_672A60();								// 0x672A60 (FAIL_IF '!Slider': the top line from the slider)
-	void Update();								// 0x672AD0 (the slider's 0x66FD80)	// NAME 5 thunk probable; was Unknown_672AD0
+	void Update() const;								// 0x672AD0 (the slider's 0x66FD80)	// NAME 5 thunk probable; was Unknown_672AD0
 	void Update_Lines(bool split);						// 0x672B00 (split: the text cut into lines again, the slider set; the lines and the cursor drawn)  // NAME 2: what it does; NAME 1 [split]: neutral
 	bool Cursor_Up(bool update);						// 0x672DC0  // NAME 3 agree qwen+sonnet [update 1 neutral]: what it does / neutral
 	bool Cursor_Down(bool update);						// 0x672E40  // NAME 2: what it does; NAME 1 [update]: neutral
@@ -51,7 +51,7 @@ public:
 	void Page_Down();									// 0x672FF0  // NAME 2: what it does
 	bool Cursor_Home();									// 0x673040  // NAME 2: what it does
 	bool Cursor_End();									// 0x6730B0  // NAME 2: what it does
-	void Take_Focus();									// 0x673150 (held, the key repeat on, a first text cleared)  // NAME 2: what it does
+	void Activate();									// 0x673150 (held, the key repeat on, a first text cleared)  // NAME 5 thunk probable; was Take_Focus
 	void Drop_Focus();									// 0x673240  // NAME 2: what it does
 	bool Has_Focus();									// 0x673280  // NAME 2: what it answers
 	bool Unknown_6732A0();								// 0x6732A0 (the other held gadgets released, then held)
@@ -70,7 +70,7 @@ public:
 	int CursorLine;										// +0x98  // NAME 3 agree qwen+sonnet: what it holds
 	int CursorColumn;									// +0x9C  // NAME 3 agree qwen+sonnet: what it holds
 	int Width;											// +0xA0 (the model's width in screen units)  // NAME 3 agree qwen+sonnet: what it holds
-	GadgetSlider *Slider;								// +0xA4  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	GadgetSlider *Slider;								// +0xA4  // NAME 5 assert: gd_text_editor.cpp l.361
 	bool Unknown_A8;									// +0xA8 (the key repeat before the focus)
 	bool SliderHeld;									// +0xA9 (the slider is held: the next event only clears it)	// NAME 3 agree qwen+sonnet; was Unknown_A9
 	float LineHeight;									// +0xAC (in screen units)  // NAME 3 agree qwen+sonnet: what it holds

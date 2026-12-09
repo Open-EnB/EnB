@@ -5,7 +5,10 @@ tiers A + B; `--pairs` adds pairs of edits). A hit = the edited decorated name's
 part (gapguess.near_part), which a wrong name does with about 7 / 16,384. Expected hits = the sum of the near shares
 (gapguess.prob); the null shifts every slot's candidates by one random bucket offset and counts again.
 
-  python tools/re/thunknames/sigpass.py run [--pairs] [--out DIR] [--null K]
+  python tools/re/thunknames/sigpass.py run [--pairs] [--out DIR] [--null K] [--symbols-only] [--refresh]
+      Our signatures come from the build's objects (build/<lib>/obj: sigaudit.ours_by_address, its objmatch results
+      cached in .work/sigaudit/; `--refresh` redoes them) when that exists, so a row that has been applied does not
+      come back; else from symbols.json (`--symbols-only` forces it). The source used is printed.
       DIR (default .work/names/sigpass/): hits.tsv (every slot with a near hit, graded), families.tsv (class x kind x
       edit keys with 2+ hits: C(n,k) p^k x keys tried), tree.tsv (one edit over the whole tree: hits / expected /
       null), xfam.tsv (the cross-class families of XFAMS below), summary.txt (the counts and the expected false
@@ -25,6 +28,7 @@ already lie in their near part), dname.py (decorated-name parser / encoder) and 
 """
 import argparse
 import collections
+import glob
 import json
 import math
 import os
@@ -85,12 +89,41 @@ def hash_all(names):
     return np.concatenate([nbuckets(names[c:c + 200000]) for c in range(0, len(names), 200000)])
 
 
+SOURCE = 'symbols.json'
+
+
 def symbols_by_address():
     sym = collections.defaultdict(list)
     for s in json.load(open(paths.SYMBOLS)):
         if s['kind'] == 'function' and s['symbol'].startswith('?'):
             sym[int(s['address'], 16)].append(s['symbol'])
     return sym
+
+
+def objects_by_address(refresh=False):
+    """Our signatures from the build's objects (sigaudit.ours_by_address: the objects' exact symbols, then
+    symbols.json's other names) as symbols_by_address()'s mapping, or None when build/<lib>/obj does not exist."""
+    build = os.path.join(paths.REPO, 'build')
+    if not glob.glob(os.path.join(build, '*', 'obj', '*.obj')):
+        return None
+    import sigaudit
+    sym = collections.defaultdict(list)
+    for a, v in sigaudit.ours_by_address(build, refresh).items():
+        if a is not None and v[0].startswith('?'):
+            sym[a].append(v[0])
+    return sym
+
+
+def choose_source(symbols_only=False, refresh=False):
+    """Switch symbols_by_address() to the objects' signatures when there are any; prints the source used."""
+    global SOURCE, symbols_by_address
+    sym = None if symbols_only else objects_by_address(refresh)
+    if sym is None:
+        print('signatures: symbols.json' + (' (--symbols-only)' if symbols_only else ' (no build/<lib>/obj)'))
+        return
+    SOURCE = 'build objects'
+    symbols_by_address = lambda: sym  # noqa: E731
+    print(f'signatures: build objects (sigaudit.ours_by_address, {len(sym)} addresses; the rest from symbols.json)')
 
 
 _ST = None
@@ -227,6 +260,7 @@ def poisson_tail(h, e):
 
 
 def run(args):
+    choose_source(args.symbols_only, args.refresh)
     st = stx_state()
     sym = symbols_by_address()
     ctx = dict(hier=hierarchy(), fileclasses=[])
@@ -425,6 +459,8 @@ def main():
     r.add_argument('--pairs', action='store_true', help='also pairs of edits (about 2x the candidates)')
     r.add_argument('--out', default=os.path.join(paths.WORK, 'sigpass'))
     r.add_argument('--null', type=int, default=20, help='shift-null draws')
+    r.add_argument('--symbols-only', action='store_true', help='our signatures from symbols.json, not the objects')
+    r.add_argument('--refresh', action='store_true', help='redo the objects\' objmatch (cached in .work/sigaudit/)')
     n = sub.add_parser('null')
     n.add_argument('--k', type=int, default=20)
     args = ap.parse_args()

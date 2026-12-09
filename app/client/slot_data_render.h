@@ -31,9 +31,9 @@ void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown
 class SlotDataRenderClass : public RefCountClass	// NAME 2 d24: class-from-file (D24) for app\Client\slot_data_render.cpp
 {
 public:
-	protected: SlotDataRenderClass();													// 0x6A7B60  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual ~SlotDataRenderClass();											// +0x04 0x6A80D0 (deleting 0x6A7BD0)  // NAME 5: thunk order confirmed, binary.md 5.11
-	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj);		// +0x08 0x6A7C00  // NAME 2 builder [sd]: 0x6A7310's FAIL_IF; NAME 1 [robj]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: SlotDataRenderClass();													// 0x6A7B60  // NAME 5 thunk confirmed
+	virtual ~SlotDataRenderClass();											// +0x04 0x6A80D0 (deleting 0x6A7BD0)  // NAME 5 thunk confirmed
+	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj);		// +0x08 0x6A7C00  // NAME 5 thunk confirmed [sd 2, robj 1]: 0x6A7310's FAIL_IF
 	public: virtual void Unknown_0C(std::string &string);							// +0x0C 0x6A82F0 (appends its state)  // NAME 1 [string]: neutral
 	virtual const char *Unknown_10(const char *state);						// +0x10 0x6A8430 (reads it back)  // NAME 2 builder [state]: its FAIL_IF
 	virtual SlotDataRenderClass *Unknown_14() { return(this); }				// +0x14 0x68B410
@@ -66,11 +66,11 @@ public:
 	void Add_Sub_Object(RenderObjClass *robj);								// 0x6A8F00 (onto the container)	// NAME 5 thunk probable [robj 2]; was Unknown_6A8F00
 	void Remove_Sub_Object(RenderObjClass *robj);								// 0x6A8FE0 (off it)	// NAME 5 thunk probable [robj 2]; was Unknown_6A8FE0
 
-	SlotDataClass *SlotData;												// +0x08  // NAME 2 builder: 0x6A7C00's FAIL_IF
-	RenderObjClass *Mesh;													// +0x0C  // NAME 2 builder: 0x6A7C00's FAIL_IF
+	SlotDataClass *SlotData;												// +0x08  // NAME 5 assert: slot_data_render.cpp l.89
+	RenderObjClass *Mesh;													// +0x0C  // NAME 5 assert: slot_data_render.cpp l.110
 	RefCountPtr<RenderObjClass> Unknown10;									// +0x10 ('inv_blank01')
-	RefCountPtr<RenderObjClass> Mask;										// +0x14 ('inv_blank01', 'icon_mask.tga')  // NAME 2 builder: 0x6A8AB0's FAIL_IF
-	RenderObjClass *Container;												// +0x18  // NAME 3 agree qwen+sonnet: 0x6A7C00's assert
+	RefCountPtr<RenderObjClass> Mask;										// +0x14 ('inv_blank01', 'icon_mask.tga')  // NAME 5 assert: slot_data_render.cpp l.291
+	RenderObjClass *Container;												// +0x18  // NAME 5 assert: slot_data_render.cpp l.125
 	int BoneIndex;															// +0x1C (the bone)	// NAME 3 agree qwen+sonnet; was Unknown1C
 	int Unknown20;															// +0x20 (the slot; -1)
 	TextureClass *Unknown24;												// +0x24 (the texture)

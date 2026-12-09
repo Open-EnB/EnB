@@ -288,7 +288,7 @@ int Conn_Deliver(FILE *out, int n, const char *dir, const char *name, CordCon *c
 		for (int guard = 0; guard < 100000; guard++) {
 			VirtualPacketClass *q = Stream.Receive_Packet();
 			if (q == 0) {
-				if (Stream.Pipe.empty() && Stream.Ring.Get_Used() == 0) {
+				if (Stream.Pipe.empty() && Stream.Ring.Get_Bytes_Used() == 0) {
 					break;
 				}
 				continue;
@@ -315,7 +315,7 @@ int Conn_Deliver(FILE *out, int n, const char *dir, const char *name, CordCon *c
 			delivered++;
 			Delete_Packet(q);
 		}
-		if (!Stream.Pipe.empty() || Stream.Ring.Get_Used() != 0) {
+		if (!Stream.Pipe.empty() || Stream.Ring.Get_Bytes_Used() != 0) {
 			Conn_Errors++;
 		}
 	}

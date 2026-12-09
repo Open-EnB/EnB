@@ -50,17 +50,17 @@ struct PxAccurateActiveStruct  // NAME 2: Active's element (8 bytes; the FAIL_IF
 ** 0x40 bytes; vtables 0xAE7B10 (node: the deleting destructor 0x44E1A0, Process, the pure Test, Enter, Exit) and
 ** 0xAE7AF4 (callback, +0x0C: all pure).
 */
-class PxCallbackAccurate : public PxProcessNode, public PxCallback  // NAME 5: thunk order A, binary.md 5.11
+class PxCallbackAccurate : public PxProcessNode, public PxCallback  // NAME 5 thunk confirmed
 {
 public:
 	PxCallbackAccurate(PxObject *object, PxCallbackFunction callback);		// 0x44E020  // NAME 2 [object, callback]: what it stores
 	protected: PxCallbackAccurate(PxObject *object, const PxCallbackAccurate &src); public:	// 0x44E260 (only the function is copied)  // NAME 5 thunk confirmed [object 2 builder, src 2 builder]: protected (IAE), 8 of 800 non-virtual ctor / dtor slots, chance 1.1e-10; params as the boxes'
-	protected: virtual ~PxCallbackAccurate(); public:											// 0x44E390 (deleting 0x44E1A0)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual ~PxCallbackAccurate(); public:											// 0x44E390 (deleting 0x44E1A0)  // NAME 5 thunk confirmed
 
 	virtual void Process();								// 0x44F2F0 (node slot +0x04)
 	virtual bool Test(PxObject *object) = 0;			// node slot +0x08  // NAME 2: what Process asks
 	virtual void On_Enter(PxObject *object);				// 0x44F370 (PX_EVENT_ENTER)	// NAME 5 thunk probable; was Enter: what it reports
-	virtual void Exit(PxObject *object);				// 0x44F3A0 (PX_EVENT_EXIT)  // NAME 2: as above
+	virtual void On_Exit(PxObject *object);				// 0x44F3A0 (PX_EVENT_EXIT)  // NAME 5 thunk probable [object 1] ; was Exit
 
 	void Overlap(PxBox *box, bool enter);				// 0x44E470 (no caller; PxAccurateBox's On_Enter / On_Exit inline it)  // NAME 1 [box, enter]: what it does
 	void Tight_Enter(PxObject *object);					// 0x44E780 (no caller; a box with Self bit 2, a wrapper's tight box)  // NAME 1: what it does
@@ -105,8 +105,8 @@ public:
 	virtual ~PxAccurateBoxCallback();									// 0x44FCF0 (deleting 0x44F8C0)
 
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x44FAD0
-	virtual void Add_To_List(PxList *list);					// 0x44FE50	// NAME 3 agree qwen+sonnet; was Attach
-	virtual void Remove_From_List(PxList *list);					// 0x44FE70	// NAME 3 agree qwen+sonnet; was Detach
+	virtual void Insert(PxList *list);					// 0x44FE50	// NAME 3 agree qwen+sonnet [list 2] ; was Attach
+	virtual void Remove(PxList *list);					// 0x44FE70	// NAME 3 agree qwen+sonnet [list 2] ; was Detach
 	virtual void Update();								// 0x44FE90
 	virtual void Add_Filter(int mask, int test);		// 0x44FF10
 	virtual bool Test(PxObject *object);				// 0x44FF40 (the object's sphere against the box)
@@ -128,8 +128,8 @@ public:
 	virtual ~PxAccurateSphereCallback();								// 0x4506B0 (deleting 0x450320)
 
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x450620
-	virtual void Add_To_List(PxList *list);					// 0x450820	// NAME 3 agree qwen+sonnet; was Attach
-	virtual void Remove_From_List(PxList *list);					// 0x450860	// NAME 3 agree qwen+sonnet; was Detach
+	virtual void Insert(PxList *list);					// 0x450820	// NAME 3 agree qwen+sonnet [list 2] ; was Attach
+	virtual void Remove(PxList *list);					// 0x450860	// NAME 3 agree qwen+sonnet [list 2] ; was Detach
 	virtual void Update();								// 0x4508A0
 	virtual void Add_Filter(int mask, int test);		// 0x4509E0
 	void Set_Filter(int mask, int test);				// 0x450A30 (bit 2 into the inner box's, bit 4 into the outer's; no caller)  // NAME 2 [mask, test]: what it does

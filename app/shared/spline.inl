@@ -21,7 +21,7 @@
 
 
 
-inline int SplineFloatArrayClass::Find_Index(float &t)
+inline int LerpClass::Find_Index(float &t)  // NAME 2 builder [t 1]
 {
 	float x = fmod(t * Last, Last);
 	float fl = floor(x);
@@ -34,13 +34,13 @@ inline int SplineFloatArrayClass::Find_Index(float &t)
 	return array_index;
 }
 
-inline float SplineFloatArrayClass::Get_Value(float t)
+inline float LerpClass::Get_Value(float t)  // NAME 2 builder [t 1]
 {
 	int index = Find_Index(t);
 	return (Data[index + 1] - Data[index]) * t + Data[index];
 }
 
-inline float SplineFloatArrayClass::Evaluate(float t)
+inline float LerpClass::Evaluate(float t)  // NAME 2 builder [t 1]
 {
 	return Get_Value(t);
 }

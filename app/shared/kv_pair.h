@@ -31,7 +31,7 @@ public:
 	// 0x4484C0-0x448610); the names are descriptive guesses (D10).
 	virtual KVPairClass *Clone() const = 0;									// +0x04 a copy (accessor cloned)  // NAME 3 agree qwen+sonnet: descriptive name of the vtable slot (D57)
 	virtual const char *Get_Type_Name() const = 0;							// +0x08 ("char *": 0x4B8090, "float")  // NAME 3 agree qwen+sonnet: descriptive name of the vtable slot (D57)
-	virtual char *Get_Value_String(char *buf, int size) const = 0;		// +0x0C the value as text, into buf  // NAME 2: descriptive name of the vtable slot (D57)
+	virtual char *Get_Value(char *buf, int size) const = 0;		// +0x0C the value as text, into buf  // NAME 2 [buf 1, size 2] : descriptive name of the vtable slot (D57)
 	virtual bool Set_Value(const char *text) = 0;					// +0x10 parses text into the value	// NAME 5 thunk probable; was Set_Value_String: override of the slot the rows name (0x405FB0); descriptive name of the vtable slot (D57)
 	virtual bool Is_Changed() const = 0;										// +0x14 the value differs from the saved one  // NAME 2: descriptive name of the vtable slot (D57)
 	virtual void Update_Saved() = 0;											// +0x18 saves the current value  // NAME 2: descriptive name of the vtable slot (D57)
@@ -66,7 +66,7 @@ public:
 	{
 	}
 	// The destructor and Clone ... Update_Saved in the class, Set_Value out of it: the client's objects emit each pair's
-	// Clone, Get_Type_Name, Get_Value_String, Is_Changed, Update_Saved, then every pair's ??_G and ~ side by side, then
+	// Clone, Get_Type_Name, Get_Value, Is_Changed, Update_Saved, then every pair's ??_G and ~ side by side, then
 	// every Set_Value (0x4A8770-0x4A8990; 0x4484C0-0x448B60 for two pairs; sclient's 0x759C10-0x75A200 for three, co's
 	// 0x708DC0-0x7099A0): VC6 emits an out-of-class ~ with Set_Value instead (measured on sclient's and co's objects, IN)
 	virtual ~KVPairTemplateClass() { delete Accessor; }	// NAME 2 builder: the class name
@@ -78,7 +78,7 @@ public:
 	{
 		return Type_Name(Value);
 	}
-	virtual char *Get_Value_String(char *buf, int size) const	// NAME 2 builder [buf 2, size 2]: the slot's (D57)
+	virtual char *Get_Value(char *buf, int size) const	// NAME 2 builder [buf 2, size 2]: the slot's (D57)
 	{
 		const T &current = Accessor->Get();	// the money pair 0x4A7630 loads the value before buf / size  // NAME 2 builder [current 2]
 		return Value_To_String(buf, size, current);

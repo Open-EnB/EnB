@@ -38,7 +38,7 @@ public:
 	virtual int Get_Num_Polys(void) const { if (PointGroup) { return PointGroup->Get_Polygon_Count(); } return LineGroup->Get_Polygon_Count(); }	// 0x6B9640
 	virtual void Render(RenderInfoClass &rinfo);		// 0x6B9BF0  // NAME 2 builder [rinfo 2]: RenderObjClass's Render
 	int Unknown_6BB440();								// 0x6BB440 (0 or 1: what debrsint.cpp's keys 9 / 10 scale, the alpha or the colour)
-	void Update_Shader();								// 0x6BB470 (the shader from Additive / UnknownBC; after +0xBC changes)	// NAME 3 agree qwen+sonnet; was Unknown_6BB470
+	private: void Update_Shader(); friend class DebrisInt; public:	// 0x6BB470 (the shader from Additive / UnknownBC; after +0xBC changes)	// NAME 5 thunk probable; was Unknown_6BB470: private (AAE), debrsint.cpp's 0x53E470 caller a friend
 	void Set_Wind_Offset(const Vector3 &offset);			// 0x6BB640 (the main view's wind, through debrsint.cpp's 0x53E470)  // NAME 3 agree qwen+sonnet [offset 3 agree]; was Unknown_6BB640: neutral
 	void Set_Color(float r, float g, float b) { Color.X = r; Color.Y = g; Color.Z = b; } float Get_Spacing() { return(Spacing); } float Get_Size() { return(Size); } float Get_Min_Dist() { return(MinDist); } float Get_Max_Dist() { return(MaxDist); } const Vector4 &Get_Color() { return(Color); } float Get_Alpha() { return(Color.W); }	// (debrsint.cpp's 0x53E220: the floats through the FPU); Set_Color takes floats, not a Vector3: 0x53E220 loads Z, Y, X before storing (a Vector3 form loses 0x53E220 and 0x53D9F0)  // NAME 3 agree qwen+sonnet [r 2, g 2, b 2, Get_Spacing 2, Get_Size 2, Get_Min_Dist 2, Get_Max_Dist 2, Get_Color 2, Get_Alpha 2]: what it sets; the getters read the keys' members
 

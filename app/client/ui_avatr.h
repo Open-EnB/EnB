@@ -16,7 +16,7 @@ class UIMeshClass;
 class CharacterViewClass;
 class LoginTaskClass;
 class ShipPIPClass;
-class ButtonGadgetClass;
+class UIMeshBttnClass;
 class FlashingGadgetEvent;
 class GadgetClass;
 
@@ -122,7 +122,7 @@ protected:
 	void Update_Color();								// 0x55A960  // NAME 5 thunk confirmed; was Unknown_55A960
 public:
 	void Update_Color_Pull();							// 0x55AE50 (0x5560E0, last)  // NAME 2 builder; was Unknown_55AE50
-	void Update_Gender_Text();								// 0x55AFD0 (the gender text)	// NAME 5 thunk probable; was Unknown_55AFD0
+	protected: void Update_Gender_Text(); public:								// 0x55AFD0 (the gender text)	// NAME 5 thunk probable; was Unknown_55AFD0
 	void Zoom_Tattoo(int zoom);							// 0x55B540 (the head's scale: 1 smaller, 2 larger)  // NAME 2 builder [zoom 2]; was Unknown_55B540
 	void Rotate_Metal_Buttons();						// 0x55BAC0  // NAME 2 builder; was Unknown_55BAC0
 	void Destroy_Choosers();							// 0x559F30 (the destructor)  // NAME 2 builder; was Unknown_559F30
@@ -135,7 +135,7 @@ public:
 	CharacterViewClass *CharacterView;					// +0x8C  // NAME 2 builder; was Unknown08C
 	LoginTaskClass *LoginTask;							// +0x90 (the view's task)  // NAME 2 builder; was Unknown090
 	ShipPIPClass *ShipPip;								// +0x94  // NAME 2 builder; was Unknown094
-	ButtonGadgetClass *Buttons[50];						// +0x98 (UIAvatrParts' 50 gadgets: 0..15 shared, 16..34 head, 35..49 body)  // NAME 2 builder; was Unknown098/Unknown0D8/Unknown124
+	UIMeshBttnClass *Buttons[50];						// +0x98 (UIAvatrParts' 50 gadgets: 0..15 shared, 16..34 head, 35..49 body)  // NAME 2 builder; was Unknown098/Unknown0D8/Unknown124
 	UIAvatrPullClass *BodyPull;							// +0x160 (the body's pull)  // NAME 2 builder; was Unknown160
 	Vector2 BodyMorphPoint;								// +0x164 (0x558060's point)  // NAME 2 builder; was Unknown164
 	UIAvatrPullClass *HeadPull;							// +0x16C (the head's pull)  // NAME 2 builder; was Unknown16C

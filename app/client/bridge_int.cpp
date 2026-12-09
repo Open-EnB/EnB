@@ -270,7 +270,7 @@ void BridgeInterface::Set_Scene(const RefCountPtr<RefCountClass> &scene)
 			Avatar->Remove();
 		}
 		if (bridge) {
-			Mesh->Unknown_5B92B0();
+			Mesh->Remove();
 		}
 		GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &BridgeInterface::On_Gadget_Flash, FlashingGadgetEvent(NULL));
 	}

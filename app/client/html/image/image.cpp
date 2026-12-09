@@ -5,12 +5,12 @@
 #include <stdio.h>
 #include <math.h>
 
-HtmlImageClass::HtmlImageClass(char *name, int bits) : Surf(NULL), Bits(bits)
+ImageLoader::ImageLoader(char *name, int bits) : Surf(NULL), Bits(bits)  // NAME 3 agree qwen+sonnet [name 2, bits 2]
 {
 	strcpy(Name, name);
 }
 
-HtmlImageClass::~HtmlImageClass(void)
+ImageLoader::~ImageLoader(void)  // NAME 2 builder
 {
 	if (Surf != NULL) {
 		delete Surf;
@@ -18,14 +18,14 @@ HtmlImageClass::~HtmlImageClass(void)
 	}
 }
 
-int HtmlImageClass::Set_Data(char *data, int length)
+int ImageLoader::Set_Data(char *data, int length)  // NAME 3 agree qwen+sonnet [data 1, length 2]
 {
 	G_ASSERT(0);
 	return(0);
 }
 
 // 0x76E610
-bool HtmlImageClass::Draw(Surface *surface, int x, int y, int clipx, int clipy, int clipw, int cliph)
+bool ImageLoader::Draw(Surface *surface, int x, int y, int clipx, int clipy, int clipw, int cliph)  // NAME 3 agree qwen+sonnet [surface 2, x 1, y 1, clipx 2, clipy 2, clipw 2, cliph 2]
 {
 	if (Surf == NULL)
 		return(false);
@@ -69,7 +69,7 @@ bool HtmlImageClass::Draw(Surface *surface, int x, int y, int clipx, int clipy, 
 
 
 
-bool HtmlImageClass::Create_Surface(int width, int height)
+bool ImageLoader::Create_Surface(int width, int height)  // NAME 3 agree qwen+sonnet [width 2, height 2]
 {
 	if (Surf != NULL) {
 		delete Surf;
@@ -231,7 +231,7 @@ HFONT Get_Font(HDC hdc, char *face, int width, int height, int flags)
 **	  constructor 0x76F0F0. Its literal '%s\\%s' (0xB9C9A4) follows the assert strings with no other __FILE__
 **	  between, and Get_Font's cache (0xBE82E0) follows gifload.cpp's bss (0xBE82DC): so the loader and the font
 **	  cache are taken as this file's (provisional: no assert of theirs names it).
-**	* HtmlImageClass's Get_Surface / Get_Name are inline: the copies kept are gifload.cpp's (0x76D410 / 0x76D430,
+**	* ImageLoader's Get_Surface / Get_Name are inline: the copies kept are gifload.cpp's (0x76D410 / 0x76D430,
 **	  first in link order); both vtables (0xB043B8 the gif's, 0xB043D4 this one) point at them.
 **	* HtmlFileLoaderClass's destructor 0x76E940 is out of line (its deleting destructor 0x76E910 calls it) and
 **	  only stores the base vtable; the base's is inline (its deleting destructor 0x76E960 holds the store).

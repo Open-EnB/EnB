@@ -10,10 +10,10 @@
 
 class RenderObjClass;
 
-class ButtonGadgetClass;	// gd_uimesh.h's (the panel's buttons, +0xA4: Add_Button's)
+class UIMeshBttnClass;	// gd_uimesh.h's (the panel's buttons, +0xA4: Add_Button's)
 
 
-class AvatarPipClass;		// avatar_pip.h's (the panel's +0x110)
+class AvatarPIPClass;		// avatar_pip.h's (the panel's +0x110)
 class PlayerOptionsInterface;		// ui_playeropt.h's (the panel's +0xD8)
 class FriendsInterface;		// ui_friends.h's (+0xDC)
 class GuildInterface;			// ui_guild.cpp's (+0xE0)
@@ -45,8 +45,8 @@ public:
 	virtual void Unknown_64();							// 0x563260 (empty)
 	virtual bool Process_Input(int key);					// 0x563280  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	virtual void Add_Keys(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
-	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
+	virtual void Install_Control_Keys(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	private: virtual void Remove_Control_Keys(ControlKeysManager *manager); public:	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual; private (EAE)
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes
 	bool Unknown_5638E0(const char *command);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 1 neutral [command 2]: SpaceClientClass 0x745FF0 passes its chat text, 0x5711C0 hands it to Handle_Chat_Command
@@ -72,7 +72,7 @@ public:
 	void Unknown_565F80();								// 0x565F80 (every frame): the window +0x108 asks for opened at +0x104
 	void Unknown_566AF0();								// 0x566AF0 (every frame): the window +0xFC asks for opened at +0xF8						// 0x565F30 (0x7436A0: Esc, 2)  // NAME 1 [arg]: what 0x7436A0 passes
 	void Unknown_567760();								// 0x567760: the reply list's pick
-	private: void Set_Default_Channel(int channel); public:					// 0x567930: the default channel, saved in 'Chat_Default_Channel'  // NAME 1 [channel]: neutral  // NAME 5: thunk order probable, binary.md 5.11
+	private: void Set_Default_Channel(int channel); public:					// 0x567930: the default channel, saved in 'Chat_Default_Channel'  // NAME 5 thunk probable [channel 1]
 	void Unknown_567520();								// 0x567520: empty, no caller in the client  // NAME 1 neutral: what it was for is unknown
 	bool Unknown_567540(int arg);						// 0x567540: the reply list over the +0x188 names ("Unable to reply")  // NAME 1 [arg]: neutral
 	bool Unknown_567970();								// 0x567970: +0x1E8 is active
@@ -102,7 +102,7 @@ public:
 	void Unknown_56C7B0(OptionFontInterfaceEvent *event, OptionFontInterface *sender);	// 0x56C7B0: the +0xF8 window's event handler (the chat window's 0x571430; the sender's type is the callback's RTTI 0xB7D308)  // NAME 1 [event, sender]: neutral
 
 	RefCountPtr<RenderObjClass> UnknownA0;										// +0xA0
-	ButtonGadgetClass *Buttons[7];						// +0xA4 (the constructor clears all seven)	// NAME 3 agree qwen+sonnet; was UnknownA4
+	UIMeshBttnClass *Buttons[7];						// +0xA4 (the constructor clears all seven)	// NAME 3 agree qwen+sonnet; was UnknownA4
 	RefCountPtr<ComboboxInterface> Combos[NUM_COMBO];				// +0xC0 (NUM_COMBO, the assert's)  // NAME 3 agree qwen+sonnet; was Combo: the assert's NUM_COMBO
 	RefCountPtr<ComboboxInterface> ActiveCombo;				// +0xD4: the combo shown (0x5698F0)	// NAME 3 agree qwen+sonnet; was UnknownD4
 	PlayerOptionsInterface *UnknownD8;									// +0xD8 (the +0xF8 window's parts: 0x5685C0 clears +0xD8..+0xEC)
@@ -121,14 +121,14 @@ public:
 	int Unknown108;										// +0x108
 	bool Unknown10C;									// +0x10C
 	bool Unknown10D;									// +0x10D (an event handler registered on +0xF8)
-	AvatarPipClass *AvatarPip;							// +0x110	// NAME 3 agree qwen+sonnet; was Unknown110
+	AvatarPIPClass *AvatarPip;							// +0x110	// NAME 3 agree qwen+sonnet; was Unknown110
 	RefCountPtr<RenderObjClass> Unknown114;							// +0x114 (slot +0x184)
 	unsigned Unknown118;								// +0x118 (a game id)
 	int Unknown11C;										// +0x11C
 	bool Unknown120;									// +0x120 (constructor: true)
 	std::string AvatarName;								// +0x124	// NAME 3 agree qwen+sonnet; was Unknown124
 	int Unknown134;										// +0x134 (the chat window's kind, 'DefaultChatWindow')
-	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 2 builder: the assert's 'ChatInt.Peek()'
+	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 5 assert: ui_chat_panel.cpp l.2441
 	ChatHistoryManager *ChatHistory;							// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
 	ChatGadgetClass *ChatGadget;							// +0x140	// NAME 3 agree qwen+sonnet; was Unknown140
 	int DefaultChannel;										// +0x144 (the default channel)	// NAME 3 agree qwen+sonnet; was Unknown144

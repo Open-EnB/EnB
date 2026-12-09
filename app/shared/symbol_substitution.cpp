@@ -18,7 +18,7 @@ void SymbolTableClass::Add_Symbol(const std::string &name, const std::string &va
 	Symbols[name] = value;
 }
 
-const std::string &SymbolTableClass::Get_Symbol(const std::string &name) const
+const std::string &SymbolTableClass::Get_Value(const std::string &name) const  // NAME 5 thunk probable [name 2]
 {
 	std::hash_map<std::string, std::string>::const_iterator it = Symbols.find(name);
 	if (it == Symbols.end()) {
@@ -28,7 +28,7 @@ const std::string &SymbolTableClass::Get_Symbol(const std::string &name) const
 	return it->second;
 }
 
-void SymbolTableClass::Clear()
+void SymbolTableClass::Clear_Table()
 {
 	Symbols.clear();
 }
@@ -116,7 +116,7 @@ bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
 
 		size_t len = end - start + 1;
 		std::string name = str.substr(start + 1, len - 2);
-		const std::string &value = symbols.Get_Symbol(name);
+		const std::string &value = symbols.Get_Value(name);  // NAME 1 neutral
 		if (value.length() == 0) {
 			str.erase(start, len);
 		} else {
@@ -147,7 +147,7 @@ void Escape_Symbols(std::string &str)
 **
 **	client.exe 0x4FCBD0-0x4FD7A0, then the string's and the table's instances to 0x4FE770: the
 **	constructor 0x4FCBD0 (the table's 100 buckets inlined), the destructor 0x4FCE00 (an explicit
-**	clear() before the table's own: two clear loops), Add_Symbol 0x4FD000, Get_Symbol 0x4FD190 (its
+**	clear() before the table's own: two clear loops), Add_Symbol 0x4FD000, Get_Value 0x4FD190 (its
 **	function-static empty string 0xBE5830, guard 0xBE5840), Clear 0x4FD330 (no caller),
 **	Substitute_Symbols 0x4FD3B0 (the report on the client's line 112, D25) and Escape_Symbols
 **	0x4FD7A0 (no caller). The only user is GuildMessageSectorPacket::Process_Packet 0x73E9E0

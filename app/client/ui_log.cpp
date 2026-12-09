@@ -121,7 +121,7 @@ void LogEntryInterface::One_Time()
 		Editor->Client = Client->As_Space_Client();
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
 		PageEntry = new FontSysEditGadget(this, 3, "PAGE_EDIT_log00a", entry.Peek(), Unknown_B08CA8 | Unknown_B08C98, 0);
-		PageEntry->Set_Text("", 0);
+		PageEntry->Set_String("", 0);
 		PageEntry->Set_Unknown58(0.95f);
 
 		GadgetClass::Set_Tooltip(PageEntry, "UI_LOG", "PAGE");
@@ -137,7 +137,7 @@ void LogEntryInterface::Activate()
 {
 	Page = OptionManagerClass::Instance->Get_Int("Current_Log_Page");
 	Page = (Page >= 999) ? 999 : ((Page < 1) ? 1 : Page);
-	PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
+	PageEntry->Set_String(Format_String("%d", Page).c_str(), 0);
 	Load_Page();
 	ChatPanelUIBase::Activate();
 }
@@ -165,9 +165,9 @@ void LogEntryInterface::Update_Render()
 	}
 	if (Unknown0C9 && !PageEntry->Active) {
 		Save_Page();
-		int page = atoi(PageEntry->Get_Text());
+		int page = atoi(PageEntry->Get_String());  // NAME 2 builder
 		Page = (page >= 999) ? 999 : ((page < 1) ? 1 : page);
-		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
+		PageEntry->Set_String(Format_String("%d", Page).c_str(), 0);
 		Load_Page();
 		Unknown0C9 = false;
 	}
@@ -183,10 +183,10 @@ bool LogEntryInterface::Process_Input(int key)
 			Save_Page();
 			Close();
 
-			IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Current_Log_Page");
+			OptionIntClass *option = OptionManagerClass::Instance->Find_Int("Current_Log_Page");  // NAME 2 builder
 			if (option) {
 				option->Value = Page;
-				OptionManagerClass::Instance->Save();
+				OptionManagerClass::Instance->Save_Options();
 			}
 			return(true);
 		}
@@ -203,7 +203,7 @@ bool LogEntryInterface::Process_Input(int key)
 			Insert_Date_Stamp();
 			return(true);
 		case 5:
-			PageEntry->Set_Text("", 0);
+			PageEntry->Set_String("", 0);
 			PageEntry->Activate(true);
 			Unknown0C9 = true;
 			return(true);
@@ -230,7 +230,7 @@ void LogEntryInterface::Next_Page()
 		Save_Page();
 		Page++;
 		Load_Page();
-		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
+		PageEntry->Set_String(Format_String("%d", Page).c_str(), 0);
 	}
 }
 
@@ -245,7 +245,7 @@ void LogEntryInterface::Previous_Page()
 		Save_Page();
 		Page--;
 		Load_Page();
-		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
+		PageEntry->Set_String(Format_String("%d", Page).c_str(), 0);
 	}
 }
 

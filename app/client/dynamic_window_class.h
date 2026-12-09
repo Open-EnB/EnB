@@ -23,13 +23,13 @@
 #include "dynamic_window_vertical.h"
 #include <vector>
 
-class DynamicWindowClass : public DynamicWindowBackgroundClass  // NAME 3 agree qwen+sonnet: from the file name dynamic_window_class.cpp
+class DynamicWindowClass : public BackgroundDynamicWindow  // NAME 3 agree qwen+sonnet: from the file name dynamic_window_class.cpp
 {
 public:
 	DynamicWindowClass(const char *name, int unknown);												// 0x517240 (not read; the callers pass 3 (DIALOG_BOX_WINDOW 0x587747), 20 (TOOLTIPS 0x6AB394))  // NAME 3 agree qwen+sonnet [name 1 neutral, unknown 1 neutral]: the dynawin.ini section; neutral
 	virtual ~DynamicWindowClass();																// +0x04 0x517490 (deleting 0x517460)
 
-	void Remove_All(bool recursive);															// 0x517580  // NAME 1 [Remove_All, recursive]
+	void Remove_All_Objects(bool recursive);															// 0x517580  // NAME 5 thunk probable [recursive]; was Remove_All
 	void Add_Object(DynamicWindowElement *object, int row_index);							// 0x5175B0 (FAIL_IF '!object')  // NAME 1 [Add_Object, object, row_index]
 	void Add_Object(DynamicWindowRenderObjectClass *object, int row_index);						// 0x517690 (FAIL_IF '!object')  // NAME 1 [the overload's type]: neutral (the same code)
 	void Add_Element(const RefCountPtr<DynamicWindowElement> &element, int row_index);	// 0x517770 (FAIL_IF '!element')  // NAME 1 [Add_Element, element, row_index]
@@ -43,8 +43,8 @@ public:
 
 	virtual void Set_Position(const Vector2 &position);											// +0x54 0x517FD0
 
-	virtual void Remove_All_Children(bool recursive);											// +0x4C +0x04 0x518000
-	virtual bool Remove_Child(const RefCountPtr<DynamicWindowElement> &child);			// +0x4C +0x08 0x5180E0 (FAIL_IF '!element')
+	virtual void Remove_All(bool recursive);											// +0x4C +0x04 0x518000  // NAME 5 thunk probable [recursive 2] ; was Remove_All_Children
+	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child);			// +0x4C +0x08 0x5180E0 (FAIL_IF '!element')  // NAME 5 thunk probable [child 2] ; was Remove_Child
 
 protected:
 	RefCountPtr<VerticalDynamicWindow> Rows;												// +0x64  // NAME 1 [Rows]

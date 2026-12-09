@@ -13,21 +13,21 @@ void ExprMathLexerFactoryClass::Add_Operators(unsigned int flags, ExprLexerImpl 
 
 	ExprLexerMatchList *ops = new ExprLexerMatchList;	// NAME 3 [ops]
 	if (flags & 8) {
-		ops->Add("! || &&");
+		ops->Add_Tokens("! || &&");
 	}
 	if (flags & 2) {
-		ops->Add("< > <= >= == !=");
+		ops->Add_Tokens("< > <= >= == !=");
 	}
 	if (flags & 0x10) {
-		ops->Add("min max abs sqrt");
+		ops->Add_Tokens("min max abs sqrt");
 	}
 	if (flags & 4) {
-		ops->Add("| ^ & ~ >> <<");
+		ops->Add_Tokens("| ^ & ~ >> <<");
 	}
 	if (flags & 1) {
-		ops->Add("+ - * / % div");
+		ops->Add_Tokens("+ - * / % div");
 	}
-	lexer->Add_Matcher(ExprLexerToken::TYPE_OPERATOR, ops);
+	lexer->Add_Match(ExprLexerToken::TYPE_OPERATOR, ops);
 }
 
 
@@ -36,10 +36,10 @@ ExprLexer *ExprMathLexerFactoryClass::Create(unsigned int flags, int number_flag
 {
 	ExprLexerImpl *lexer = new ExprLexerImpl;
 	Add_Operators(flags, lexer);
-	lexer->Add_Matcher(ExprLexerToken::TYPE_PARENTHESIS, new ExprLexerMatchList("( )"));
-	lexer->Add_Matcher(ExprLexerToken::TYPE_NAME, new ExprLexerMatchName(name_flags));
-	lexer->Add_Matcher(ExprLexerToken::TYPE_NUMBER, new ExprLexerMatchNumber(number_flags));
-	lexer->Add_Matcher(ExprLexerToken::TYPE_SPACE, new ExprLexerMatchSpace);
+	lexer->Add_Match(ExprLexerToken::TYPE_PARENTHESIS, new ExprLexerMatchList("( )"));
+	lexer->Add_Match(ExprLexerToken::TYPE_NAME, new ExprLexerMatchName(name_flags));
+	lexer->Add_Match(ExprLexerToken::TYPE_NUMBER, new ExprLexerMatchNumber(number_flags));
+	lexer->Add_Match(ExprLexerToken::TYPE_SPACE, new ExprLexerMatchSpace);
 	return lexer;
 }
 

@@ -25,15 +25,15 @@
 class InterfaceMemberClass;
 class FontSys;
 
-class FontSysCursor : public Rectangle3DClass  // NAME 5: thunk order A, binary.md 5.11; NAME 1 [FontSysCursor]: neutral (D10): what it is
+class FontSysCursor : public Rectangle3DClass  // NAME 5 thunk confirmed [FontSysCursor 1]: neutral (D10): what it is
 {
 public:
 	FontSysCursor(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &unknown);	// 0x685860 (inlined in 0x685680; ret 8, unknown unused)  // NAME 3 agree qwen+sonnet [unknown 1, iface 2]: what it stores; neutral
-	private: virtual ~FontSysCursor(); public:														// 0x685960  // NAME 5: thunk order confirmed, binary.md 5.11
+	private: virtual ~FontSysCursor(); public:														// 0x685960  // NAME 5 thunk confirmed
 
 	void Set_Scene(const RefCountPtr<SceneClass> &scene);						// 0x685A30 (taken out of its scene; the scene it is drawn into)  // NAME 3 agree qwen+sonnet [scene 3 agree]; was Unknown_685A30: what 0x6AB0F0 passes
 	void Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorpos, bool insert, bool center);	// 0x685AB0: into the scene, at the line's cursor position  // NAME 2 [line]: the FAIL_IF's '!line'  // NAME 1 [cursorpos, insert, center]: what it does with them
-	void Hide();															// 0x685DD0 (hidden: out of its scene)  // NAME 5: thunk order probable, binary.md 5.11
+	void Hide();															// 0x685DD0 (hidden: out of its scene)  // NAME 5 thunk probable
 
 	RefCountPtr<SceneClass> Scene;													// +0xF4  // NAME 3 agree qwen+sonnet: what it holds
 	InterfaceMemberClass *Interface;															// +0xF8: for the sort scope (local_interface_sort.cpp's 0x6E0E80)  // NAME 3 agree qwen+sonnet; was Iface: what it holds

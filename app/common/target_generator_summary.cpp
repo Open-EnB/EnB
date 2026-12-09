@@ -5,7 +5,7 @@
 #include <vector>
 #include "target_generator_summary.h"
 
-struct TargetSummaryStrings  // NAME 5: thunk order C, binary.md 5.11
+struct TargetSummaryStrings  // NAME 5 thunk confirmed
 {
 	std::string Scope;		// +0x00 ("to group", "to targets", ...)  // NAME 2: what it holds
 	std::string Radius;		// +0x10 ("Effect Radius : %d")  // NAME 3 agree qwen+sonnet: what it holds

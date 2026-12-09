@@ -18,13 +18,13 @@
 #include "pk.h"
 
 // opcode 77 (0x004D, ?): vtable 0xB08DC8, constructor 0x85D570, 0x60 bytes
-class RegistrationResultPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class RegistrationResultPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	RegistrationResultPacketClass(int unknown0c, const char *unknown10, __int64 unknown58);	// 0x85D4B0
 	RegistrationResultPacketClass(PacketClass *raw);	// 0x85D570
 	virtual ~RegistrationResultPacketClass();	// NAME 5 thunk A: binary.md 5.11
-	virtual PacketClass *Encode();	// +0x04 0x85D650  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x85D650  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8689A0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x85D730
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85D750  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

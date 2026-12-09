@@ -27,14 +27,14 @@ class AttributeSkillsInterface;
 class SkillDataClass;
 class SlotDataGadget;
 
-class AttributeSkillsGadget : public ButtonGadgetClass  // NAME 5: thunk order A, binary.md 5.11
+class AttributeSkillsGadget : public UIMeshBttnClass  // NAME 5 thunk confirmed
 {
 public:
 	AttributeSkillsGadget();									// 0x662DC0 (0x114 bytes; ui_attrb_skills.cpp's 0x54ACE0 makes it)
-	protected: virtual ~AttributeSkillsGadget(); public:							// +0x00 0x6636E0 (deleting 0x6636B0)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual ~AttributeSkillsGadget(); public:							// +0x00 0x6636E0 (deleting 0x6636B0)  // NAME 5 thunk confirmed
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x663B50 (the hovered dot, else the base's)
 	virtual void Unknown_28(LayerClass *layer);				// +0x28 0x663DA0 (the slot gadgets too)
-	virtual bool Is_Over(float x, float y);				// +0x30 0x663950 (which dot the pointer is on: Unknown88)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Over(float x, float y);				// +0x30 0x663950 (which dot the pointer is on: Unknown88)  // NAME 5 thunk confirmed [x 1, y 1]
 	virtual void Unknown_A4(bool arg);						// +0xA4 0x663BE0 (the levels read from the skill data)  // NAME 1 [arg]: neutral
 
 	int Unknown_663DF0(AttributeSkillsInterface *ui, int skill, int index);	// 0x663DF0 (returns Unknown110)  // NAME 1 [skill, index]: neutral; ui: its FAIL_IF '!ui'
@@ -47,19 +47,19 @@ public:
 	void Unknown_664AE0(int index, int state);				// 0x664AE0 (a dot's texture: 0 'IF_DOT00', 1 'IF_DOT01')  // NAME 1 [index, state]: neutral
 	void Unknown_664C60();									// 0x664C60 (the tooltip's text)
 
-	RefCountPtr<RenderObjClass> AttachTo;					// +0x64  // NAME 2 builder: its asserts
+	RefCountPtr<RenderObjClass> AttachTo;					// +0x64  // NAME 5 assert: gd_attrb_skills.cpp l.171
 	RefCountPtr<SkillDataClass> SkillData;				// +0x68  // NAME 3 agree qwen+sonnet: its assert
 	int Unknown6C;											// +0x6C (the skill)
 	RefCountPtr<RenderObjClass> Unknown70;					// +0x70 (the 'TSI12D' model)
-	RefCountPtr<RenderObjClass> LargeBttn;					// +0x74 ('HIGHLIGHT01')  // NAME 2 builder: its assert
-	RefCountPtr<RenderObjClass> SmallBttn;					// +0x78 ('HIGHLIGHT00')  // NAME 2 builder: its assert
-	RefCountPtr<RenderObjClass> LargeDarken;				// +0x7C ('DARKEN01')  // NAME 2 builder: its assert
-	RefCountPtr<RenderObjClass> SmallDarken;				// +0x80 ('DARKEN00')  // NAME 2 builder: its assert
-	RefCountPtr<RenderObjClass> UpgradeRObj;				// +0x84 ('UP00')  // NAME 2 builder: its assert
+	RefCountPtr<RenderObjClass> LargeBttn;					// +0x74 ('HIGHLIGHT01')  // NAME 5 assert: gd_attrb_skills.cpp l.79
+	RefCountPtr<RenderObjClass> SmallBttn;					// +0x78 ('HIGHLIGHT00')  // NAME 5 assert: gd_attrb_skills.cpp l.80
+	RefCountPtr<RenderObjClass> LargeDarken;				// +0x7C ('DARKEN01')  // NAME 5 assert: gd_attrb_skills.cpp l.81
+	RefCountPtr<RenderObjClass> SmallDarken;				// +0x80 ('DARKEN00')  // NAME 5 assert: gd_attrb_skills.cpp l.82
+	RefCountPtr<RenderObjClass> UpgradeRObj;				// +0x84 ('UP00')  // NAME 5 assert: gd_attrb_skills.cpp l.83
 	int Unknown88;											// +0x88 (the dot under the pointer, -1)
 	RefCountPtr<RenderObjClass> LevelDots[11];				// +0x8C ('DOT00_%02d'; MAX_SKILLS, the assert's)	// NAME 3 agree qwen+sonnet; was Unknown8C
-	RefCountPtr<RenderObjClass> AbilityIcons[7];			// +0xB8 ('ICON_BOX%02d')  // NAME 2 builder: its assert
-	RefCountPtr<RenderObjClass> AbilityIconBox[7];			// +0xD4 ('SKILL_BOX%02d')  // NAME 2 builder: its assert
+	RefCountPtr<RenderObjClass> AbilityIcons[7];			// +0xB8 ('ICON_BOX%02d')  // NAME 5 assert: gd_attrb_skills.cpp l.104
+	RefCountPtr<RenderObjClass> AbilityIconBox[7];			// +0xD4 ('SKILL_BOX%02d')  // NAME 5 assert: gd_attrb_skills.cpp l.100
 	std::vector<SlotDataGadget *> SlotGadgets;			// +0xF0 (its allocator byte, then +0xF4 first / +0xF8 last / +0xFC end)	// NAME 3 agree qwen+sonnet; was UnknownF0
 	RefCountPtr<FontSys> Unknown100;						// +0x100 ('SKILL_NAME_ATT', on 'DESC00')
 	int Unknown104;											// +0x104 (0x6A54B0: the level)

@@ -11,7 +11,7 @@ UIItemExaminationOptionsClass::UIItemExaminationOptionsClass(GadgetCollectionInt
 	VerticalDynamicWindow(0x82),
 	Listener(listener)
 {
-	Frame = Create_NEW(new DynamicWindowBackgroundClass("ITEM_EXAMINATION_OPTIONS", 2));
+	Frame = Create_NEW(new BackgroundDynamicWindow("ITEM_EXAMINATION_OPTIONS", 2));
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
 	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("OPTIONS_IEI00", "Options", 0);
 	contents->Add_Element(title);
@@ -22,8 +22,8 @@ UIItemExaminationOptionsClass::UIItemExaminationOptionsClass(GadgetCollectionInt
 
 UIItemExaminationOptionsClass::~UIItemExaminationOptionsClass()
 {
-	List->Remove_All_Children(true);
-	Remove_All_Children(true);
+	List->Remove_All(true);
+	Remove_All(true);
 	Options.clear();
 	List = NULL;
 }
@@ -36,7 +36,7 @@ void UIItemExaminationOptionsClass::Add_Option(ClientItemPropertyOptionClass *op
 
 void UIItemExaminationOptionsClass::Rebuild()
 {
-	Remove_All_Children(false);
+	Remove_All(false);
 	if (Options.size() != 0) {
 		Add_Element(Frame);
 		std::sort(Options.begin(), Options.end());
@@ -49,8 +49,8 @@ void UIItemExaminationOptionsClass::Rebuild()
 
 void UIItemExaminationOptionsClass::Clear()
 {
-	List->Remove_All_Children(true);
-	Remove_All_Children(false);
+	List->Remove_All(true);
+	Remove_All(false);
 	Options.clear();
 }
 
@@ -76,7 +76,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	std::string tooltip = option->Get_Tooltip();
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
-		Gadget->Set_Unknown14(tooltip.c_str());
+		Gadget->Set_ToolTip(tooltip.c_str());
 		GadgetClass::Set_Tooltip_Name(Gadget, "ItemOptionObject");
 		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -1);
 	}
@@ -90,7 +90,7 @@ ItemOptionObject::~ItemOptionObject()
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
-	Remove_All_Children(true);
+	Remove_All(true);
 }
 
 

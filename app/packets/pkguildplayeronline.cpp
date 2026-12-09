@@ -501,7 +501,7 @@ GuildRankNamesGuildPacket::GuildRankNamesGuildPacket(PacketClass *raw)
 		char *name = raw->Get_String();
 		int rank = 0;
 		raw->Get_Data(&rank);
-		Add(name, rank);
+		Add_Rank_Name(name, rank);
 		delete [] name;
 	}
 }
@@ -534,7 +534,7 @@ int GuildRankNamesGuildPacket::Get_Debug_String(char *buffer, int len)  // NAME 
 	return(_snprintf(buffer, len, "GuildRankNamesGuild {PlayerID=%s}", Unknown_8B44E0(PlayerID, id)));
 }
 
-void GuildRankNamesGuildPacket::Add(const std::string &name, int rank)
+void GuildRankNamesGuildPacket::Add_Rank_Name(const std::string &name, int rank)  // NAME 5 thunk probable [name 2, rank 2]
 {
 	GuildRankNameStruct entry;
 	entry.Name = name;

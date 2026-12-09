@@ -26,9 +26,9 @@ public:
 	SlotDataShortcutInterface(SlotDataInterface *slot_interface, const std::string &name, SpaceClientClass *sclient);	// 0x630490 (FAIL_IFs l.61, l.64)  // NAME 3 agree qwen+sonnet [slot_interface, name 2 builder, sclient 2 builder]; was slot_iface: the FAIL_IF's / the base's
 	virtual ~SlotDataShortcutInterface();				// +0x00 0x6307B0 (deleting 0x630650; FAIL_IF l.72)
 	virtual void Set_UI(const RefCountPtr<ShortcutInterface> &ui);	// +0x04 0x630980 (FAIL_IF l.83)  // NAME 2: the base's
-	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot);		// +0x0C 0x631000 (FAIL_IFs l.247-256)	// NAME 5 thunk probable [slot 2]; was Unknown_0C
+	protected: virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot); public:		// +0x0C 0x631000 (FAIL_IFs l.247-256)	// NAME 5 thunk probable [slot 2]; was Unknown_0C
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key);	// +0x10 0x631540 (FAIL_IFs l.295, l.298)  // NAME 2 [gadget, key]: the base's
-	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270 (FAIL_IFs l.269-276)  // NAME 2 builder [key]: the FAIL_IF's
+	virtual RenderObjGadgetClass *Create_Gadget_From_Key(const char *key);	// +0x14 0x631270 (FAIL_IFs l.269-276)  // NAME 5 thunk probable [key 2] ; was Unknown_14
 	virtual int Unknown_18();							// +0x18 0x6315C0 (FAIL_IF l.306)
 
 	void Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x6309D0 (the SlotDataEventDataChange callback)  // NAME 2: what it does; NAME 2 [event, slot_data]: the callback's types

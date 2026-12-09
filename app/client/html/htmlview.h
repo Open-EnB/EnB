@@ -16,7 +16,7 @@ struct HtmlLinkStruct  // NAME 1: element of the view's +0x14 list
 	~HtmlLinkStruct(void) {}  // NAME 2 builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data
 };
 
-class HTMLViewer  // NAME 5: thunk order A, binary.md 5.11
+class HTMLViewer  // NAME 5 thunk confirmed
 {
 public:
 	HTMLViewer(void);  // 0x76FFD0
@@ -38,23 +38,23 @@ public:
 	bool Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx, int offy, int clipx, int clipy, int clipw, int cliph);  // 0x7767A0  // NAME 3 agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image
 	char *Click(int x, int y, int unknown);  // 0x776FC0  // NAME 2: opens the 'Anchor.HREF' of the item under x, y
 	char *Hit_Test(int x, int y, int *type, int *index);  // 0x7772C0  // NAME 3 agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1)
-	bool Find_Link(char *name, HtmlLinkStruct **link);  // 0x777420
-	bool Find_Image(char *name, HtmlImageClass **image);  // 0x7774F0
+	bool Find_Link_By_Name(char *name, HtmlLinkStruct **link);  // 0x777420  // NAME 5 thunk probable [name 2, link 2] ; was Find_Link
+	bool Find_Image(char *name, ImageLoader **image);  // NAME 2 builder [name 2, image 2]: 0x7774F0
 	int Get_Unknown13C(void);  // 0x7775B0
 	int Get_Unknown138(void);  // 0x7775D0
 	char *Get_Title(void);  // 0x7775F0  // NAME 3 agree qwen+sonnet: the first block's 'Title' attribute, else ""
 
 	void Draw_Bevel(int x, int y, int width, int height, int clipx, int clipy, int clipw, int cliph, int thickness, bool raised);  // 0x777630
-	void Draw_Line(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x7777C0
+	void Render_Line(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x7777C0  // NAME 5 thunk probable [x1 1, y1 1, x2 1, y2 1, clipx 2, clipy 2, clipw 2, cliph 2, color 2, alpha 2] ; was Draw_Line
 	void Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x7778E0
-	void Draw_Line_24(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x777EC0
+	void Render_Line_24(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x777EC0  // NAME 5 thunk probable [x1 1, y1 1, x2 1, y2 1, clipx 2, clipy 2, clipw 2, cliph 2, color 2, alpha 2] ; was Draw_Line_24
 	void Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x777EE0
 
 	DSurface *Surf;  // +0x000  // NAME 2: Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass)
 	HtmlLoaderClass *Loader;  // +0x004  // NAME 3 agree qwen+sonnet: Set_Loader
 	ArrayList<HtmlBlockClass *> Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)
 	ArrayList<HtmlLinkStruct> Links;  // +0x014  // NAME 1
-	ArrayList<HtmlImageClass *> Images;  // +0x020  // NAME 3 agree qwen+sonnet: Find_Image
+	ArrayList<ImageLoader *> Images;  // +0x020  // NAME 3 agree qwen+sonnet: Find_Image
 	bit8 Dirty;  // +0x02C  // NAME 2: Update returns and clears it (a byte tested, not a bool)
 	char Url[259];  // +0x02D  // NAME 2: Open's strcpy; 259 bytes up to +0x130
 	int ScrollX;  // +0x130  // NAME 3 agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear

@@ -104,12 +104,12 @@ ScriptedMovieTaskClass::~ScriptedMovieTaskClass()
 
 
 // 0x76C8B0
-bool ScriptedMovieTaskClass::Init(KernelClass *kernel)
+bool ScriptedMovieTaskClass::Initialize(KernelClass *kernel)  // NAME 5 thunk probable [kernel 2]
 {
 	FAIL_IF(kernel == NULL) {
 		return false;
 	}
-	Clients.push_back(new MovieClientClass(this, kernel));
+	Clients.push_back(new ScriptedMovieClientClass(this, kernel));
 	int number = Script_Number + 1;
 	bool done = false;
 	while (!done) {
@@ -122,10 +122,10 @@ bool ScriptedMovieTaskClass::Init(KernelClass *kernel)
 		if (!file->Is_Available()) {
 			break;
 		}
-		Clients.push_back(new MovieClientClass(this, kernel));
+		Clients.push_back(new ScriptedMovieClientClass(this, kernel));
 		number++;
 	}
-	ClientLegoImplClass::Init_Bone_Maps("cbasset.ini");
+	ClientLegoImplClass::Initialize("cbasset.ini");
 	return true;
 }
 
@@ -195,7 +195,7 @@ bool ScriptedMovieTaskClass::Yield_Focus()
 }
 
 // 0x76CC50
-int ScriptedMovieTaskClass::Get_Run_Interval()
+int ScriptedMovieTaskClass::Get_Interval()
 {
 	if (Kernel != NULL && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -321,7 +321,7 @@ void ScriptedMovieTaskClass::Run()
 }
 
 // 0x76CE70
-void ScriptedMovieTaskClass::Pre_Run()
+void ScriptedMovieTaskClass::Process_Input()  // NAME 2 builder
 {
 	KernelEventClass event;
 	while (Unknown_42EA80(&event)) {
@@ -379,12 +379,12 @@ void ScriptedMovieTaskClass::Handle_Input(KernelEventClass *event)
 
 /*
 **	Reconstruction notes (client.exe 0x76C670-0x76CFBA; vtable 0xB04360, slots in tsk_smovie.h).
-**	The constructor inlines Set_Movie_Name (its FAIL_IF on line 283 appears in both), Pre_Run
+**	The constructor inlines Set_Movie_Name (its FAIL_IF on line 283 appears in both), Process_Input
 **	inlines Handle_Input (line 374 in both; 0x76CF60 has no caller of its own). Init makes one
 **	client for the first script and one more for each further script file the file factory has
 **	(moviescript2.txt ...); Accept_Focus loads the next script into the first client, and Run
 **	deletes a finished client, so each client plays one script. Slot +0x18 returns this (the base's
 **	returns 0): presumably a type query. After this file's functions: 0x76CFE0 (an unwind helper:
-**	a vector's storage freed), 0x76D020 (vector<MovieClientClass *>::insert, the instantiation),
+**	a vector's storage freed), 0x76D020 (vector<ScriptedMovieClientClass *>::insert, the instantiation),
 **	0x76D340 (another object's).
 */

@@ -34,7 +34,7 @@ unsigned SpaceClientOptionsClass::Set_Camera_Mode(unsigned cameramode) { Trace("
 void SpaceClientOptionsClass::Unknown_75A570() { Trace("stub SOptionsClass::Unknown_75A570"); }
 void SpaceClientOptionsClass::Unknown_75A5A0() { Trace("stub SOptionsClass::Unknown_75A5A0"); }
 unsigned SpaceClientOptionsClass::Unknown_75A5D0() { Trace("stub SOptionsClass::Unknown_75A5D0"); return(0); }
-void SpaceClientOptionsClass::Load_Camera_Mode(INIClass &, const char *section) { Trace("stub SOptionsClass::Load_Camera_Mode %s", section); }
+void SpaceClientOptionsClass::Add_Camera_Mode(INIClass &, const char *section) { Trace("stub SOptionsClass::Load_Camera_Mode %s", section); }
 
 // ------------------------------------------------------------------------- the main view's radar (mainview.cpp's 0x512A00)
 
@@ -169,7 +169,7 @@ template<> int DeltaTemplate<bool>::UnknownGlobal = 0;
 
 // postate.cpp and extrap.cpp are in app.lib and define every state node: nothing stands in here
 #include "..\..\..\app\client\postate.h"
-// UnknownB02C90Class::BufferStruct::Insert (0x725E70) and Get_World_Transform (0x725AD0) are unknown_725050.cpp's real ones (run 2026-11-21)
+// ClientLegoClass::BufferStruct::Insert (0x725E70) and Get_World_Transform (0x725AD0) are unknown_725050.cpp's real ones (run 2026-11-21)
 
 // ------------------------------------------------------------------------- the aux-data roots' decode (AUX_DATA 27 / 28)
 

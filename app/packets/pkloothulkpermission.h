@@ -24,7 +24,7 @@ class LootHulkPermissionPacketClass : public VirtualPacketClass  // NAME 5 thunk
 public:
 	LootHulkPermissionPacketClass(int hulk_game_id);	// 0x8737A0
 	LootHulkPermissionPacketClass(PacketClass *raw);	// 0x873830
-	virtual PacketClass *Encode();	// +0x04 0x8738C0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8738C0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x7396F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x873980
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8739A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

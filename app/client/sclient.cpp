@@ -257,7 +257,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 // The camera manager's callback: SignalBaseClass::MemberCallback (unknown_signalbase.h; vtable 0xB032D8 over the base's
 // 0xAEDB58, RTTI 0xB9AC18 names the object's class SpaceClientClass): its members out of line, the destructor 0x758EF0,
-// 0x7593E0, 0x759400, 0x759420 (Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Call), 0x7599B0 (deleting destructor)
+// 0x7593E0, 0x759400, 0x759420 (Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Execute), 0x7599B0 (deleting destructor)
 #include "unknown_signalbase.h"
 typedef SignalBaseClass::CallbackClass SClientCallbackBaseClass;	// NAME 1 [SClientCallbackBaseClass]: neutral (D10)
 typedef SignalBaseClass::MemberCallback<CameraModuleClass, SpaceClientClass, void (SpaceClientClass::*)(CameraModuleSignal *, CameraModuleClass *), CameraModuleSignal> SClientCallbackClass;	// NAME 1 [SClientCallbackClass]: neutral (D10)
@@ -394,11 +394,11 @@ void SpaceClientClass::Load_INIs()
 	if (INIUsers == 0) {
 		Unknown_7228C0();
 		Load_Actions("action.ini");
-		SkillNamesDatabase::Unknown_817070("cskill_t.ini", "cskill_ex_t.ini");
+		SkillNamesDatabase::Init("cskill_t.ini", "cskill_ex_t.ini");
 		SkillAbilityNamesDatabase::Unknown_814620("cskill_ability_t.ini", "cskill_ability_ex_t.ini");
 		Unknown_74CA90("testeffects.ini");
 		Unknown_70A7E0(std::string("gutter_color.ini"));
-		ClientLegoImplClass::Init_Bone_Maps(std::string("cbasset.ini"));
+		ClientLegoImplClass::Initialize(std::string("cbasset.ini"));
 	}
 	INIUsers++;
 }
@@ -439,7 +439,7 @@ void SpaceClientClass::Init()
 	MainView->Init_Interface();
 	LoadingView = new LoadingViewClass(Task);
 	LoadingView->Init();
-	Peek_Environment_Map_Manager()->Load("envmaps.ini");
+	Peek_Environment_Map_Manager()->Init("envmaps.ini");
 	Unknown1358 = new MenuViewClass(Task);
 	Unknown1358->Init();
 	Unknown1358->Init_Interface();
@@ -628,7 +628,7 @@ void SpaceClientClass::Shutdown()
 UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 {
 	UIViewClass *old = CurrentView;
-	if (old) old->Unknown_18(false);
+	if (old) old->On_Focus(false);
 	CurrentView = view;
 	PDAWindow->Unknown_695F40();
 	ChatPanel->Unknown_5685C0();
@@ -637,7 +637,7 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 		inner = view->Unknown_1C();
 		if (inner) GadgetList = inner->Unknown2C; else GadgetList = 0;
 		Mouse->Set_Scene(view->Unknown_3C());
-		CurrentView->Unknown_18(true);
+		CurrentView->On_Focus(true);
 		if (CurrentView == MainView || CurrentView == StarbaseView) {
 			PDAWindow->Change_View(inner, 1);
 			ChatPanel->Change_View(inner, 1);
@@ -818,7 +818,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 
 	// the age step: the player's aux data, then every object's (co.cpp's slot +0x1C 0x6F5120)
 	if (!IsInitializing) {
-		((DeltaItem *)AuxData)->Unknown_20();
+		((DeltaItem *)AuxData)->Clear_Changed();
 		HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
 		while (node && node->Next()) {
 			node->Get_Record()->Unknown_1C();
@@ -881,7 +881,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 
 	// the movie views that are done (0x74BD10 and 0x74BF00 inline)
 	if (ViewMode == 3 && Movie3DView->Is_Done()) {
-		Unknown_74BD10();
+		End_3D_Movie();
 	}
 	if (ViewMode == 6 && ScriptedMovieView->Unknown_802930()) {
 		Unknown_74BF00(Unknown1370);
@@ -1114,7 +1114,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				return(true);
 			case 3:
 				if (!Is_In_Space()) {
-					BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");
+					OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");  // NAME 2 builder
 					if (CurrentCameraMode == 0) {
 						unsigned m = Unknown_75A5D0(); Print(0x17, "Camera set to 3rd person mode %i,", m);
 						if (option) option->Set_Value(false);
@@ -2264,7 +2264,7 @@ void SpaceClientClass::Unknown_745350()
 	int i = 0; while (true) {
 		sprintf(section, "Mode%02d", i);
 		if (!ini.Find_Section(section)) break;
-		Load_Camera_Mode(ini, section);
+		Add_Camera_Mode(ini, section);
 		i++; }
 }
 
@@ -3503,7 +3503,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		return(true);
 	}
 	if (stricmp(text, "/rescue") == 0) {
-		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
+		IncapacitanceRequestRescuePacket packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
 		return(true);
 	}
 	if (stricmp(text, "/starbase reset") == 0 && Is_In_Space()) {
@@ -3525,7 +3525,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		return(true);
 	}
 	if (stricmp(text, "/self tag on") == 0) {
-		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
+		OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
 		if (option) {
 			option->Set_Value(true);
 			Unknown_74D990(CHAT_TYPE_DEBUG, "Your own avatar name tag will now be displayed.", 0);
@@ -3533,7 +3533,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		return(true);
 	}
 	if (stricmp(text, "/self tag off") == 0) {
-		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
+		OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
 		if (option) {
 			option->Set_Value(false);
 			Unknown_74D990(CHAT_TYPE_DEBUG, "Your own avatar name tag will now be hidden.", 0);
@@ -3636,7 +3636,7 @@ void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)	/
 	if (request) {
 		if (Unknown1324) {
 			if (LoadingView) {
-				LoadingView->Unknown_692160();
+				LoadingView->Start_Loading();
 			}
 			int id = PlayerID;	// NAME 2 builder
 			Send_Packet(&StarbaseReqPacketClass(id, 1, Unknown1324));
@@ -4096,7 +4096,7 @@ void SpaceClientClass::Unknown_74BC20(int arg)	// NAME 1 neutral: a placeholder 
 }
 
 // 0x74BD10
-void SpaceClientClass::Unknown_74BD10()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
+void SpaceClientClass::End_3D_Movie()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 
 
@@ -4363,7 +4363,7 @@ void SpaceClientClass::Unknown_74CA70()	// NAME 1 neutral: a placeholder kept (s
 struct TestEffectStruct	// NAME 2: testeffects.ini's record
 {
 	int Duration; int DescID; float Distance;	// +0x00 the factory's duration, +0x04 its descriptor, +0x08 how far ahead of the avatar  // NAME 1 [Duration, DescID, Distance]: what 0x750C20 does with them
-	LegoIdentifierClass Lego;	// +0x0C the source's lego (0x6E8170)  // NAME 1: what it is
+	LegoBoneNameClass Lego;	// +0x0C the source's lego (0x6E8170)  // NAME 1: what it is
 	unsigned Count; int Interval; bool Target; float Scale; Vector3 HSVShift; float Speedup; int Delay;	// +0x20 the volley, +0x24 its spacing, +0x28 the avatar is the target, +0x2C .. +0x3C the factory's, +0x40 subtracted from the start  // NAME 1 [Count, Interval, Target, Scale, HSVShift, Speedup, Delay]: what 0x750C20 does with them
 	char Name[0x20];	// +0x44 the message's %s  // NAME 1: what 0x750C20 prints
 };
@@ -5255,7 +5255,7 @@ bool SpaceClientClass::Is_Incapacitated()
 void SpaceClientClass::Unknown_750C20(int index)
 {
 	int duration = Unknown_BE7D80[index].Duration; int desc_id = Unknown_BE7D80[index].DescID; float distance = Unknown_BE7D80[index].Distance;
-	LegoIdentifierClass lego(Unknown_BE7D80[index].Lego);
+	LegoBoneNameClass lego(Unknown_BE7D80[index].Lego);  // NAME 2 builder
 	unsigned count = Unknown_BE7D80[index].Count; int interval = Unknown_BE7D80[index].Interval; bool target = Unknown_BE7D80[index].Target;
 	float scale = Unknown_BE7D80[index].Scale; Vector3 hsv_shift = Unknown_BE7D80[index].HSVShift; float speedup = Unknown_BE7D80[index].Speedup;
 	int delay = Unknown_BE7D80[index].Delay; const char *name = Unknown_BE7D80[index].Name;
@@ -5368,7 +5368,7 @@ void SpaceClientClass::Unknown_751460(int points_total, int points_spent)
 
 	FAIL_IF(!dialog) return;
 	Unknown14F4 = points_total - points_spent;
-	ReferralRewardsClass *table = Unknown_49F200(); std::vector<BuddyRewardStruct> rewards = table->Unknown_49F300(points_spent, Unknown14F4);	// NAME 1 [table]: neutral
+	RewardManager *table = Unknown_49F200(); std::vector<BuddyRewardStruct> rewards = table->Unknown_49F300(points_spent, Unknown14F4);	// NAME 1 [table, rewards 2]: neutral
 	int skill_points = 0;
 	int credits = 0;
 	for (std::vector<BuddyRewardStruct>::iterator it = rewards.begin(); it != rewards.end(); it++) {
@@ -5490,7 +5490,7 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 	LinearBuffer buf(0x400, 0x400);
 	DurationClass base(0);
 	from->Unknown_0C(buf);
-	buf.Seek(0);
+	buf.Set_Position(0);
 	to->Peek_Inv_Data(buf, base);
 	to->Invalidate();
 }

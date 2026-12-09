@@ -12,8 +12,8 @@
 #include "..\shared\money.h"
 #include "..\..\wwlib\ref_ptr.h"
 
-class ButtonGadgetClass;		// gd_uimesh.h's buttons (+0xD4)
-class ProxyGadgetClass;			// gd_proxy.h's highlights (+0x108)
+class UIMeshBttnClass;		// gd_uimesh.h's buttons (+0xD4)
+class GadgetProxyClass;			// gd_proxy.h's highlights (+0x108)
 class GadgetInvSlider;		// gd_inv_slider.h's (+0x160)
 class SlotDataGadget;		// gd_slot_data.h's slot gadgets (the base's +0x88)
 class RenderObjClass;
@@ -33,7 +33,7 @@ public:
 	virtual void Update_Render();							// +0x60 0x651510 (every frame: the credits, the box's answer, the buttons)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x651830 (G_ASSERT 'false' l.466: the buttons' keys)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual void Unknown_B0();							// +0xB0 0x6538E0 (every button's slot from UnknownA8 on, through +0x17C)  // NAME 1 neutral
-	virtual void Unknown_C8();							// +0xC8 0x651DB0 (the selection's highlight: +0x108's textures)  // NAME 1 neutral
+	virtual void Highlight_Selected();							// +0xC8 0x651DB0 (the selection's highlight: +0x108's textures)  // NAME 1 neutral
 	virtual void Unknown_CC();							// +0xCC 0x651C30 (the categories again, then the base's)  // NAME 1 neutral
 	virtual void Unknown_D0();							// +0xD0 0x651D10 (the categories again, then the base's +0xCC)  // NAME 1 neutral
 	bool Update_Categories();								// 0x651EC0 (the categories from the inventory's item types; inline in 0x651C30 / 0x651D10)	// NAME 3 agree qwen+sonnet; was Unknown_651EC0
@@ -58,8 +58,8 @@ public:
 	int Find_Shown(int slot) { int pos = 0; for (int i = 0; i < (int)ShownSlots.size(); i++) { if (ShownSlots[i] == slot) { pos = i; break; } } return(pos); }	// (inline in 0x651DB0)  // NAME 1: neutral (D10)
 
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 (the window's model 'ce02a': the styles' object; FAIL_IF '!InterfaceMesh' l.137)  // NAME 2 builder: the FAIL_IF's
-	ButtonGadgetClass *Unknown0D4[13];					// +0xD4 (0..5 the category buttons, 6..9 buy, buy all, sell, sell all, 11 the sort)  // NAME 1: neutral (D10)
-	ProxyGadgetClass *HighlightProxies[5];					// +0x108 (the slots' 'HIGHLIGHT%02d' proxies)  // NAME 3 agree qwen+sonnet; was Unknown108: neutral (D10)
+	UIMeshBttnClass *Unknown0D4[13];					// +0xD4 (0..5 the category buttons, 6..9 buy, buy all, sell, sell all, 11 the sort)  // NAME 1: neutral (D10)
+	GadgetProxyClass *HighlightProxies[5];					// +0x108 (the slots' 'HIGHLIGHT%02d' proxies)  // NAME 3 agree qwen+sonnet; was Unknown108: neutral (D10)
 	int LastItemTypes;										// +0x11C (the inventory's item types last seen)  // NAME 3 agree qwen+sonnet; was Unknown11C: neutral (D10)
 	int Unknown120[6];									// +0x120 (each button's category: the index into 0xBAE854)  // NAME 1: neutral (D10)
 	int CategoryCount;										// +0x138 (the buttons shown)  // NAME 3 agree qwen+sonnet; was Unknown138: neutral (D10)
@@ -70,8 +70,8 @@ public:
 	std::vector<RefCountPtr<InvDataClass> > Unknown150;	// +0x150 (0x652670's three inventories)  // NAME 1: neutral (D10)
 	GadgetInvSlider *Slider;								// +0x160 (destroyed by the destructor)  // NAME 3 agree qwen+sonnet: as the other windows'
 	RefCountPtr<PDAInterface> PDA;					// +0x164 (0x653B90's, the client's +0x1284; G_ASSERT 'PDA' l.106)  // NAME 2 builder: the assert's
-	RefCountPtr<TextureClass> StandardBttnTexture;		// +0x168 (G_ASSERT 'StandardBttnTexture' l.190)  // NAME 2 builder: the assert's
-	RefCountPtr<TextureClass> SelectedBttnTexture;		// +0x16C ('I_blank_SEL.tga'; G_ASSERT 'SelectedBttnTexture' l.194)  // NAME 2 builder: the assert's
+	RefCountPtr<TextureClass> StandardBttnTexture;		// +0x168 (G_ASSERT 'StandardBttnTexture' l.190)  // NAME 5 assert: ui_trade.cpp l.190
+	RefCountPtr<TextureClass> SelectedBttnTexture;		// +0x16C ('I_blank_SEL.tga'; G_ASSERT 'SelectedBttnTexture' l.194)  // NAME 5 assert: ui_trade.cpp l.194
 	int HighlightedSlot;										// +0x170 (the highlighted proxy, -1)  // NAME 3 agree qwen+sonnet; was Unknown170: neutral (D10)
 	int Unknown174;										// +0x174 (the box shown: 0 none, 2 / 3 a loss warning, 4 the stack)  // NAME 1: neutral (D10)
 	int RebuildFrames;										// +0x178 (frames the shown slots are rebuilt for: 3 on opening)  // NAME 3 agree qwen+sonnet; was Unknown178: neutral (D10)

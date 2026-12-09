@@ -52,10 +52,10 @@ public:
 	virtual void Unknown_B0();							// +0xB0 0x62ED40 (every button's slot from UnknownA8 on)
 	virtual void Unknown_B4(int slot, int index);		// +0xB4 0x62EB90 (FAIL_IF '!gadget' l.565: one button's slot and tooltip)  // NAME 1 [slot, index]: neutral
 	virtual void Set_Buttons_Enabled(bool arg);					// +0xB8 0x62EE10 (FAIL_IF '!gadget' l.655: every button's +0xA8)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_B8: neutral
-	virtual void Unknown_BC();							// +0xBC 0x62EEA0 (the buttons destroyed)
+	virtual void Remove_Buttons();							// +0xBC 0x62EEA0 (the buttons destroyed)  // NAME 5 thunk probable; was Unknown_BC
 	virtual bool Unknown_C0(RefCountPtr<RenderObjClass> &robj, const char *format, int count);	// +0xC0 0x62F260 (+0xC4's)  // NAME 1 [robj, format, count]: neutral
-	virtual bool Create_Slots(RenderObjClass *robj, const char *format, int count);	// +0xC4 0x62F190 (FAIL_IF '!bttn' l.761: a button for each named sub-object)  // NAME 3 agree qwen+sonnet [robj 1 neutral, format 1 neutral, count 1 neutral]; was Unknown_C4: neutral
-	virtual void Unknown_C8();							// +0xC8 0x62F300 (the selection's highlight; the trade window calls it after setting +0xB4 to -1)
+	virtual bool Create_Buttons(RenderObjClass *robj, const char *format, int count);	// +0xC4 0x62F190 (FAIL_IF '!bttn' l.761: a button for each named sub-object)  // NAME 5 thunk probable [robj 1 neutral, format 1 neutral, count 1 neutral]; was Create_Slots
+	virtual void Highlight_Selected();							// +0xC8 0x62F300 (the selection's highlight; the trade window calls it after setting +0xB4 to -1)  // NAME 5 thunk probable; was Unknown_C8
 	virtual void Unknown_CC();							// +0xCC 0x62E580 (the slots changed: from the top)
 	virtual void Unknown_D0();							// +0xD0 0x62E5B0 (+0xB8(false))
 	void Create_Shortcut_UI();								// 0x62E150 (FAIL_IF 'ShortcutUI' l.172, G_ASSERT '!Is_Active()' l.173: the shortcut bar)	// NAME 3 agree qwen+sonnet; was Unknown_62E150
@@ -65,19 +65,19 @@ public:
 	bool Scroll_Down(unsigned int notches, unsigned int notch_size);	// 0x62EAA0 (FAIL_IFs l.511 / 512: down)  // NAME 3 agree qwen+sonnet [notch_size 2 builder, notches 1 neutral]; was Unknown_62EAA0: the FAIL_IFs' / neutral
 	void Set_Visible_Button_Count(int count);						// 0x62EDC0 (VisibleButtons, at most the buttons)  // NAME 3 agree qwen+sonnet [count 1 neutral]; was Unknown_62EDC0: neutral
 	SlotDataGadget *Get_Button(unsigned int idx);	// 0x62F290 (FAIL_IF 'idx >= Buttons.size()' l.780)  // NAME 3 agree qwen+sonnet [idx 2 builder]; was Unknown_62F290: the FAIL_IF's
-	void Unknown_62F4D0(RefCountPtr<RenderObjClass> &frame, int id);	// 0x62F4D0 (FAIL_IF '!robj' l.822: a back gadget; the attributes tab passes its 'new_frame' and 0x138C)  // NAME 1 [frame, id]: neutral
+	void Unknown_62F4D0(RefCountPtr<RenderObjClass> &robj, int id);	// 0x62F4D0 (FAIL_IF '!robj' l.822: a back gadget; the attributes tab passes its 'new_frame' and 0x138C)  // NAME 1 [robj 5 assert, id, Unknown_62F4D0 1]: neutral
 	void Set_Drag_Enabled(bool on);						// 0x62F5B0 (AllowDrag and every button's 0x670C90)  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_62F5B0: neutral
 	void Set_Filter(const char *name);				// 0x62F620 (a name into every button's render)  // NAME 5 thunk probable [name 1 neutral]; was Unknown_62F620: chance 0.0027 (SL, run 2026-12-04)
 
-	ShortcutGadgetsInterface *ShortcutUI;					// +0x84 (0x62E150 news it: FAIL_IF 'ShortcutUI' l.172; ui_inv.cpp's 0x5A0740 makes the shortcut)  // NAME 2 builder: the assert's
+	ShortcutGadgetsInterface *ShortcutUI;					// +0x84 (0x62E150 news it: FAIL_IF 'ShortcutUI' l.172; ui_inv.cpp's 0x5A0740 makes the shortcut)  // NAME 5 assert: ui_slot_data.cpp l.172
 	std::vector<SlotDataGadget *> Buttons;		// +0x88 (the slots' gadgets: the trade window's 0x652890 reads 0..4 as '!bttn')  // NAME 2 builder: the FAIL_IF 'idx >= Buttons.size()'
 	SlotDataClass *Get_Slot_Data() { return(SlotData); }	// (ui_slot_scut.cpp: an inline layer with no code of its own)  // NAME 2 builder: what it returns
 	SlotDataClass *SlotData;							// +0x98 (referenced; FAIL_IF '!SlotData' l.149)  // NAME 2 builder: the FAIL_IF's
 	SlotInfoInterface *SlotInfo;							// +0x9C (referenced: ui_slot_info.cpp's 0x630280 makes it)  // NAME 3 agree qwen+sonnet; was Unknown9C: neutral (D10)
 	DragSlotDataClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 3 agree qwen+sonnet: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
-	RenderObjClass *SelectedHilight;					// +0xA4 ('select01', referenced)  // NAME 2 builder: the G_ASSERT's
+	RenderObjClass *SelectedHilight;					// +0xA4 ('select01', referenced)  // NAME 5 assert: ui_slot_data.cpp l.160
 	int UnknownA8;										// +0xA8 (the first slot shown)  // NAME 1: neutral (D10)
-	int VisibleButtons;									// +0xAC  // NAME 2 builder: the FAIL_IFs '(VisibleButtons % notch_size) != 0'
+	int VisibleButtons;									// +0xAC  // NAME 5 assert: ui_slot_data.cpp l.453
 	int UnknownB0;										// +0xB0 (-1: the buttons' 0x65FFA0)
 	int SelectedSlot;										// +0xB4 (the selected slot, -1 none: the trade window sets -1 before slot +0xC8)  // NAME 3 agree qwen+sonnet; was UnknownB4: neutral (D10)
 	unsigned char ClickSelects : 1;						// +0xB8 bit 0 (ui_inv.cpp's 0x5A05B0: a click selects)  // NAME 3 agree qwen+sonnet; was UnknownB8_0: neutral (D10)

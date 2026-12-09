@@ -45,20 +45,20 @@ extern const int Unknown_B08CBC;			// 0xB08CBC (0x800: the model as given, not i
 extern const int Unknown_B08CC0;			// 0xB08CC0 (0x1000: the cursor blinks)  // NAME 1: neutral (D10)
 extern const int TEXT_GADGET_FLAGS;			// 0xB08CC4 (0x2C0: the login boxes' flags)  // NAME 3 agree qwen+sonnet; was Unknown_B08CC4: neutral (D10)
 
-class TextGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11
+class TextGadgetClass : public GadgetClass  // NAME 5 thunk confirmed
 {
 public:
 	TextGadgetClass(int length, unsigned int flags, const char *chars);	// 0x6AA000 (two StringEditClass of the length)  // NAME 1 neutral [length 1, flags 1, chars 1, TextGadgetClass 2]: what FontSysEditGadget passes (StringEditClass's)
-	protected: virtual ~TextGadgetClass(); public:										// +0x00 0x6AA140 (deleting 0x6AA110)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual ~TextGadgetClass(); public:										// +0x00 0x6AA140 (deleting 0x6AA110)  // NAME 5 thunk confirmed
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6AA200 (the keys: tab, enter, escape, the rest to the edit buffer)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
-	virtual bool Is_Over(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Over(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)  // NAME 5 thunk confirmed [x 1, y 1]
 	virtual void Activate(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 5 thunk confirmed [on 2]; was Unknown_74: NS3 2026-12-04: +0x74 TextGadgetClass / FontSysEditGadget, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)
 
 	void Unknown_6AA340(char *print, int s_size, int *cursorpos, bool *insert, const char *prompt, bool password);	// 0x6AA340 (the text to draw: the prompt, then the text or its stars)  // NAME 2 builder [print, s_size, cursorpos, prompt]: the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes
-	void Set_Text(const char *text, bool append);						// 0x6AA570  // NAME 3 agree qwen+sonnet [text 1 neutral, append 1 neutral]: what it does / neutral
+	void Set_String(const char *text, bool append);						// 0x6AA570  // NAME 5 thunk probable [text 1 neutral, append 1 neutral]; was Set_Text
 	void Unknown_6AA5F0();												// 0x6AA5F0 (Hidden gets a star per character; no caller: inlined in 0x6AA340)
 	int Get_Text_Length();												// 0x6AA690  // NAME 2: what it does
-	char *Get_Text();													// 0x6AA6C0 (a copy, deleted by the caller)  // NAME 3 agree qwen+sonnet: what it does
+	char *Get_String();													// 0x6AA6C0 (a copy, deleted by the caller)  // NAME 5 thunk probable; was Get_Text
 	char *Get_Hidden_Text();											// 0x6AA6F0 (a copy of the stars)  // NAME 2: what it does
 	void Set_Has_Text(bool on) { TextChanged = on; }					// (the petition boxes: one load of the gadget per call, 0x5D4890 / 0x5D6BC0)  // NAME 3 agree qwen+sonnet [on 3 agree]; was Set_Unknown3B: neutral (D10)
 	bool Has_Text() { return(TextChanged); }							// (inline: the petition box's 0x5D6EE0 tests it before appending)  // NAME 2 builder: Set_Has_Text's flag

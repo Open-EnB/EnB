@@ -10,17 +10,17 @@
 #include <stdio.h>
 #include "ini.h"
 
-ActionClass::ActionClass(int id, INIClass &ini, const char *section) : IconClass(id, ini, section)  // NAME 2 builder
+ActionIconClass::ActionIconClass(int id, INIClass &ini, const char *section) : IconClass(id, ini, section)  // NAME 2 builder
 {
 	int group = ini.Get_Int(section, "Group", 0); G_ASSERT((group >= 0) && (group < 256));
 	Group = (unsigned char)group;
 }
 
-ActionClass::~ActionClass()
+ActionIconClass::~ActionIconClass()  // NAME 2 builder
 {
 }
 #include "vector.h"
-static VectorClass<ActionClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2: what 0x6766E0 fills
+static VectorClass<ActionIconClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2: what 0x6766E0 fills
 
 #include "..\shared\ro_funcs.h"
 
@@ -31,7 +31,7 @@ static VectorClass<ActionClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; actio
 
 
 
-WarpButtonClass::WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :
+WarpGadgetClass::WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :  // NAME 2 builder
 	Unknown_671300Class(robj, (int)bar, layer, 0, 0, 3),
 	Bar(Create_Peek(bar)),
 	State(0),
@@ -50,7 +50,7 @@ WarpButtonClass::WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, cons
 
 
 
-void WarpButtonClass::Set_State(int state, unsigned int end_time)
+void WarpGadgetClass::Set_State(int state, unsigned int end_time)
 {
 	State = state;
 	unsigned int now = WW3D::Get_Sync_Time();
@@ -76,7 +76,7 @@ void WarpButtonClass::Set_State(int state, unsigned int end_time)
 }
 
 // 0x6762B0: the two colour calls in if / else (one shared return temporary, the call merged), not a ?: (D252)
-void WarpButtonClass::On_Frame_Update()
+void WarpGadgetClass::On_Frame_Update()
 {
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	if (Flash > 0.0f) {
@@ -138,7 +138,7 @@ void Load_Actions(const char *filename)	// NAME 3 agree qwen+sonnet; was Unknown
 				Actions[i] = NULL;
 			}
 		}
-		Actions[count] = new ActionClass(count, ini, section);
+		Actions[count] = new ActionIconClass(count, ini, section);
 		count++;
 	}
 	Actions.Resize(count);
@@ -168,7 +168,7 @@ int Get_Action_Count()	// NAME 3 agree qwen+sonnet; was Unknown_676A50: neutral 
 **	client's stores no table pointer (a declared empty destructor stores it). Set_State's time test is unsigned
 **	(end_time < 0x80000000, then above the sync time); slot +0xAC's clamps have the constant first (1.0f < f).
 **
-**	The action entries (acticon.h's ActionClass, table 0xAFBC48): constructor 0x6765D0 with the assert on line 15,
+**	The action entries (acticon.h's ActionIconClass, table 0xAFBC48): constructor 0x6765D0 with the assert on line 15,
 **	so it sits above the button in the source; destructor 0x6766C0 (deleting 0x676690) over the class of
 **	0x685E80 / 0x685F90 (icon.cpp). 0x6766E0, SpaceClientClass::Load_INIs' 'action.ini' reader, fills the VectorClass at
 **	0xBE6000 (static initialiser 0x676510; its Resize inline, the entry's constructor inline): its loop is a

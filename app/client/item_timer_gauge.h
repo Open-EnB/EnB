@@ -26,8 +26,8 @@ public:
 	~ItemTimerGauge();							// 0x6912A0  // NAME 5 thunk probable
 	void Update(unsigned int time);					// 0x691320 (the time left in ms: minutes up to 60000, else hours)  // NAME 2 [all]: what it does
 
-	RenderObjClass *RObj;							// +0x00 ('ItemTime')  // NAME 2 builder: the FAIL_IF '!RObj'
-	RenderObjClass *TimerRObj;						// +0x04 (its 'timer' sub object)  // NAME 2 builder: the FAIL_IF '!TimerRObj'
+	RenderObjClass *RObj;							// +0x00 ('ItemTime')  // NAME 5 assert: item_timer_gauge.cpp l.67
+	RenderObjClass *TimerRObj;						// +0x04 (its 'timer' sub object)  // NAME 5 assert: item_timer_gauge.cpp l.71
 	int TimerBone;									// +0x08 (RObj's 'timer' bone, captured)  // NAME 2: what it holds
 	Vector3 Last;									// +0x0C (the last colour given 0x496110)  // NAME 2: what it holds
 };

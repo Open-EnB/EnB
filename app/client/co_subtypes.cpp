@@ -5,7 +5,7 @@
 #include "..\shared\heightfield.h"
 
 // 0x70E5A0
-Unknown70E5A0Class::Unknown70E5A0Class(ClientClass *client, unsigned id) :
+ClientTurretClass::ClientTurretClass(ClientClass *client, unsigned id) :  // NAME 2 builder
 	ClientObjectClass(client, 28, id),
 	TargetID(-1),
 	ParentID(-1),
@@ -17,7 +17,7 @@ Unknown70E5A0Class::Unknown70E5A0Class(ClientClass *client, unsigned id) :
 }
 
 // 0x70E6B0 (scalar deleting 0x70E680)
-Unknown70E5A0Class::~Unknown70E5A0Class()
+ClientTurretClass::~ClientTurretClass()  // NAME 2 builder
 {
 	if (ParentID != -1) {
 		ClientObjectClass *parent = Client->Find_Object(ParentID);
@@ -28,14 +28,14 @@ Unknown70E5A0Class::~Unknown70E5A0Class()
 }
 
 // 0x70E750
-void Unknown70E5A0Class::Set_Target(int id)
+void ClientTurretClass::Set_Target(int id)
 {
 	Unknown1D0 = 0.0f;
 	TargetID = id;
 }
 
 // 0x70E780
-void Unknown70E5A0Class::Unknown_14(UnknownB02C90Class *parent, int slot, int child_slot)
+void ClientTurretClass::On_Attach(ClientLegoClass *parent, int slot, int child_slot)  // NAME 5 thunk probable; was Unknown_14
 {
 	ClientObjectClass *owner = parent->Owner;	// NAME 2 builder
 	ParentID = owner->GameID;
@@ -44,7 +44,7 @@ void Unknown70E5A0Class::Unknown_14(UnknownB02C90Class *parent, int slot, int ch
 }
 
 // 0x70E7D0
-void Unknown70E5A0Class::Unknown_18(UnknownB02C90Class *parent, int slot, int child_slot)
+void ClientTurretClass::On_Detach(ClientLegoClass *parent, int slot, int child_slot)  // NAME 5 thunk probable; was Unknown_18
 {
 	if (ParentID != -1) {
 		ClientObjectClass *parent_object = Client->Find_Object(ParentID);
@@ -59,7 +59,7 @@ void Unknown70E5A0Class::Unknown_18(UnknownB02C90Class *parent, int slot, int ch
 
 // NOT EXACT: order (masked 0, raw 2: the cross product's z.Y = dir.Z * y.X loads y.X first, the client dir.Z; the frame, 0x128, the temporaries and the sums are the client's; attempts.py show 0x70E850)
 // 0x70E850
-void Unknown70E5A0Class::Unknown_20()
+void ClientTurretClass::Unknown_20()  // NAME 1 neutral
 {
 	if (TargetID == -1 || ParentID == -1) {
 		return;
@@ -113,7 +113,7 @@ void Unknown70E5A0Class::Unknown_20()
 ** no caller). The height field is the client's +0x1144 (client.h's HeightMapClass *).
 **
 ** Type 28 hangs on a parent object's attachment slot: attaching (+0x14 0x70E780) records the parent's id and captures
-** the slot's bone (UnknownB02C90Class 0x725A90); SET_TARGET 25 (0x70E750) sets the target; the per-frame update 0x70E850
+** the slot's bone (ClientLegoClass 0x725A90); SET_TARGET 25 (0x70E750) sets the target; the per-frame update 0x70E850
 ** turns the bone towards the target (rotation limits of a quarter turn about each axis) and remembers the target's
 ** position while +0x1D0 is still 1; detaching (+0x18 0x70E7D0) and the destructor release the bone.
 **

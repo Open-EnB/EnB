@@ -36,7 +36,7 @@ public:
 	void Update_Text();								// 0x66AB50 (FAIL_IF '!Text' l.146: the key's name into the text, "????" for none)	// NAME 3 agree qwen+sonnet; was Unknown_66AB50
 	void Clear_Event() { memset(&Event, 0, sizeof(Event)); }	// (inline: ui_option_control_keys.cpp's Escape_Text)  // NAME 3 agree qwen+sonnet: what it does
 
-	RefCountPtr<FontSys> Text;							// +0x30  // NAME 2 builder: the client's FAIL_IF '!Text'
+	RefCountPtr<FontSys> Text;							// +0x30  // NAME 5 assert: gd_key_press.cpp l.117
 	KernelEventClass Event;								// +0x34 (the key taken)  // NAME 2: what it holds
 	int Unknown44;										// +0x44 (the modifiers last shown)
 };

@@ -26,7 +26,7 @@ class ObjectEffectPacketClass : public FlagPacketClass
 public:
 	ObjectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int game_id, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift);	// 0x882710
 	ObjectEffectPacketClass(PacketClass *raw);	// 0x882980
-	virtual PacketClass *Encode();	// +0x04 0x882B40  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x882B40  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x734DF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x883060
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x883250  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -52,7 +52,7 @@ class PointEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confir
 public:
 	PointEffectPacketClass(int effect_id, const DurationClass &time_stamp, const Vector3 &location, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift);	// 0x8832D0
 	PointEffectPacketClass(PacketClass *raw);	// 0x8834D0
-	virtual PacketClass *Encode();	// +0x04 0x8835C0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8835C0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x735000 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8836E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x883700  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -70,9 +70,9 @@ public:
 class ObjectToObjectEffectPacketClass : public FlagPacketClass
 {
 public:
-	ObjectToObjectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup);	// 0x883790
+	ObjectToObjectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup);  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_game_id 2, duration 2, effect_desc_id 2, target_offset 2, unknown34 1, unknown36 1, outside_target_radius 2, scale 2, hsv_shift 2, speedup 2]: 0x883790
 	ObjectToObjectEffectPacketClass(PacketClass *raw);	// 0x883A60
-	virtual PacketClass *Encode();	// +0x04 0x883DD0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x883DD0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x735280 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x884020
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x884410  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -85,7 +85,7 @@ public:
 	int EffectID;	// +0x0C (flag 0)  // NAME 2 gen: the client's Print text 'EffectID='
 	unsigned int TimeStamp;	// +0x10 (flag 1)  // NAME 2 gen: the client's Print text 'TimeStamp='
 	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
-	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
+	LegoBoneNameClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
 	int TargetGameID;	// +0x2C  // NAME 2 gen: the client's Print text 'TargetGameID='
 	short Duration;	// +0x30 (flag 2)  // NAME 2 gen: the client's Print text 'Duration='
 	short EffectDescID;	// +0x32  // NAME 2 gen: the client's Print text 'EffectDescID='
@@ -103,9 +103,9 @@ public:
 class ObjectToEffectEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	ObjectToEffectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, float scale, const Vector3 &hsv_shift, float speedup);	// 0x8844D0
+	ObjectToEffectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, float scale, const Vector3 &hsv_shift, float speedup);  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_game_id 2, duration 2, effect_desc_id 2, target_offset 2, unknown34 1, unknown36 1, scale 2, hsv_shift 2, speedup 2]: 0x8844D0
 	ObjectToEffectEffectPacketClass(PacketClass *raw);	// 0x884790
-	virtual PacketClass *Encode();	// +0x04 0x8849E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8849E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x735520 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x884BC0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x884C80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -114,7 +114,7 @@ public:
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
 	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
-	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
+	LegoBoneNameClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
 	int TargetGameID;	// +0x2C  // NAME 2 gen: the client's Print text 'TargetGameID='
 	short Duration;	// +0x30  // NAME 2 gen: the client's Print text 'Duration='
 	short EffectDescID;	// +0x32  // NAME 2 gen: the client's Print text 'EffectDescID='
@@ -131,9 +131,9 @@ public:
 class ObjectToPointEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	ObjectToPointEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, const Vector3 &target_point, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift, float speedup);	// 0x884D20
+	ObjectToPointEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, const Vector3 &target_point, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift, float speedup);  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_point 2, duration 2, effect_desc_id 2, scale 2, hsv_shift 2, speedup 2]: 0x884D20
 	ObjectToPointEffectPacketClass(PacketClass *raw);	// 0x884FC0
-	virtual PacketClass *Encode();	// +0x04 0x8851E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8851E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x735B00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8853A0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885460  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -142,7 +142,7 @@ public:
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
 	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
-	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
+	LegoBoneNameClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
 	Vector3 TargetPoint;	// +0x2C (printed as '{...}')  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TargetPoint='
 	short Duration;	// +0x38  // NAME 2 gen: the client's Print text 'Duration='
 	short EffectDescID;	// +0x3A  // NAME 2 gen: the client's Print text 'EffectDescID='
@@ -156,9 +156,9 @@ public:
 class ObjectToObjectDurationLinkedEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	ObjectToObjectDurationLinkedEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, short duration_linked_effect_desc_id, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup);	// 0x8854E0
+	ObjectToObjectDurationLinkedEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoBoneNameClass &source_lego, int target_game_id, short duration_linked_effect_desc_id, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup);  // NAME 2 builder [effect_id 2, time_stamp 2, source_game_id 2, source_lego 2, target_game_id 2, duration_linked_effect_desc_id 2, effect_desc_id 2, target_offset 2, unknown34 1, unknown36 1, outside_target_radius 2, scale 2, hsv_shift 2, speedup 2]: 0x8854E0
 	ObjectToObjectDurationLinkedEffectPacketClass(PacketClass *raw);	// 0x885750
-	virtual PacketClass *Encode();	// +0x04 0x8859B0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8859B0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x735880 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x885BB0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885C70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -167,7 +167,7 @@ public:
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
 	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
-	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
+	LegoBoneNameClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
 	int TargetGameID;	// +0x2C  // NAME 2 gen: the client's Print text 'TargetGameID='
 	short DurationLinkedEffectDescID;	// +0x30  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DurationLinkedEffectDescID='
 	short EffectDescID;	// +0x32  // NAME 2 gen: the client's Print text 'EffectDescID='
@@ -187,7 +187,7 @@ class RemoveEffectPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+s
 public:
 	RemoveEffectPacketClass(int effect_id, int game_id);	// 0x885D30  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	RemoveEffectPacketClass(PacketClass *raw);	// 0x885E30
-	virtual PacketClass *Encode();	// +0x04 0x885EC0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x885EC0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x735D50 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x885F80
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885FA0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

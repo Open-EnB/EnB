@@ -490,7 +490,7 @@ void UnaryEffectClass::Set_Source_Object_ID(int game_id)
 }
 
 // 0x6E7810
-void UnaryEffectClass::Unknown_6E7810(int game_id, const LegoIdentifierClass &lego)
+void UnaryEffectClass::Unknown_6E7810(int game_id, const LegoBoneNameClass &lego)  // NAME 1 neutral
 {
 	SourceLego = lego;
 	Set_Source_Object_ID(game_id);
@@ -565,8 +565,8 @@ void UnaryEffectClass::Unknown_6E7AA0()
 	if (SourceLego.Is_Empty()) {
 		SourceTransform = SourceObject->Get_World_Transform();
 	} else {
-		LegoIdentifierClass lego(SourceLego);
-		lego.Add(std::string("EMITTER"));
+		LegoBoneNameClass lego(SourceLego);  // NAME 2 builder
+		lego.Push_Back(std::string("EMITTER"));
 		SourceTransform = SourceObject->Unknown_6FED80(lego);
 	}
 }
@@ -640,7 +640,7 @@ void BinaryEffectClass::Set_Source_Object_ID(int game_id)
 }
 
 // 0x6E8170
-void BinaryEffectClass::Unknown_2C(int game_id, const LegoIdentifierClass &lego)
+void BinaryEffectClass::Unknown_2C(int game_id, const LegoBoneNameClass &lego)  // NAME 1 neutral
 {
 	SourceLego = lego;
 	Set_Source_Object_ID(game_id);
@@ -854,8 +854,8 @@ void BinaryEffectClass::Unknown_6E8F80()
 		SourcePosition = SourceObject->Unknown_24();
 		return;
 	}
-	LegoIdentifierClass lego(SourceLego);
-	lego.Add(std::string("EMITTER"));
+	LegoBoneNameClass lego(SourceLego);  // NAME 2 builder
+	lego.Push_Back(std::string("EMITTER"));
 	SourcePosition = SourceObject->Unknown_6FED80(lego).Get_Translation();
 }
 
@@ -875,7 +875,7 @@ void BinaryEffectClass::Unknown_6E9190()
 }
 
 // 0x6E9230
-TrackingUnaryEffectClass::TrackingUnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+SoundEffectClass::SoundEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :  // NAME 2 builder [client 2, id 1, start_time 2, duration 2, cycle_time 2]
 	UnaryEffectClass(client, id, start_time, duration, cycle_time)
 {
 	Set_Flag(0x80, true);
@@ -1469,7 +1469,7 @@ EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, uns
 // 0x6EB850
 EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
-	return(new TrackingUnaryEffectClass(client, id, start_time, duration, cycle_time));
+	return(new SoundEffectClass(client, id, start_time, duration, cycle_time));
 }
 
 // 0x6EB9B0 (the pass effect's helper; its declarations first)
