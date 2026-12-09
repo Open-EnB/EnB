@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4821 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4829 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6039 | 25 |
-| 2 | one namer's description of what it is or does | 12935 | 2932 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16261 | 4289 |
+| 2 | one namer's description of what it is or does | 12957 | 2932 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16256 | 4287 |
 
 ## For review (score 3 and below)
 
@@ -967,8 +967,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_3C` | `app/client/client_lego_impl.h:98` | neutral: empty |
 | 1 | `id` | `app/client/client_lego_impl.h:104` | neutral: parameter of On_Child_Transform_Changed |
 | 1 | `id` | `app/client/client_lego_impl.h:105` | neutral: parameter of On_Child_Radius_Changed |
-| 1 | `LegoChildStruct` | `app/client/client_lego_impl.h:113` | neutral (D10): a child lego and the knob it hangs on |
-| 1 | `LegoOrphanDataClass` | `app/client/client_lego_impl.h:122` | neutral (D10), the client's 'child_orphan_data' local |
 | 1 | `Unknown50` | `app/client/client_lego_impl.h:129` | neutral (D10) |
 | 1 | `Unknown64` | `app/client/client_lego_impl.h:134` | neutral (D10) |
 | 1 | `Unknown65` | `app/client/client_lego_impl.h:135` | neutral (D10) |
@@ -15353,9 +15351,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ini` | `app/shared/orbitalmanager.cpp:42` | neutral |
 | 1 | `section` | `app/shared/orbitalmanager.cpp:42` | neutral |
 | 1 | `client` | `app/shared/orbitalmanager.cpp:42` | neutral |
-| 1 | `Update` | `app/shared/orbitalmanager.cpp:43` | neutral: what OrbitalManagerClass::Update passes |
-| 1 | `camera` | `app/shared/orbitalmanager.cpp:43` | neutral: parameter of Update |
-| 1 | `time` | `app/shared/orbitalmanager.cpp:43` | neutral: parameter of Update |
 | 1 | `Direction` | `app/shared/orbitalmanager.cpp:60` | neutral |
 | 1 | `Angle` | `app/shared/orbitalmanager.cpp:61` | neutral |
 | 1 | `Time` | `app/shared/orbitalmanager.cpp:62` | neutral |
@@ -17036,17 +17031,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `asset_id` | `app/client/client_lego_impl.cpp:87` | builder: parameter of ClientLegoImplClass::Create |
 | 2 | `render_object` | `app/client/client_lego_impl.cpp:87` | builder: parameter of ClientLegoImplClass::Create |
 | 2 | `ClientLegoImplClass::ClientLegoImplClass` | `app/client/client_lego_impl.cpp:99` | builder |
+| 2 | `for` | `app/client/client_lego_impl.cpp:141` | builder: iterates the children |
+| 2 | `for` | `app/client/client_lego_impl.cpp:159` | builder: iterates the children |
 | 2 | `asset_id` | `app/client/client_lego_impl.cpp:164` | builder: parameter of ClientLegoImplClass::Set_Render_Object |
 | 2 | `render_object` | `app/client/client_lego_impl.cpp:164` | builder: parameter of ClientLegoImplClass::Set_Render_Object |
+| 2 | `for` | `app/client/client_lego_impl.cpp:169` | builder: iterates the children |
+| 2 | `child` | `app/client/client_lego_impl.cpp:170` | builder: the child record |
 | 2 | `ClientLegoImplClass::Find` | `app/client/client_lego_impl.cpp:252` | builder |
+| 2 | `child_find` | `app/client/client_lego_impl.cpp:259` | builder: the child's map entry |
+| 2 | `orphan_find` | `app/client/client_lego_impl.cpp:269` | builder: the orphans' map entry |
 | 2 | `lego_id` | `app/client/client_lego_impl.cpp:275` | builder |
 | 2 | `ClientLegoImplClass::Get_Lego_Transform` | `app/client/client_lego_impl.cpp:311` | builder |
+| 2 | `child_find` | `app/client/client_lego_impl.cpp:325` | builder: the child's map entry |
 | 2 | `knob` | `app/client/client_lego_impl.cpp:343` | builder |
 | 2 | `split` | `app/client/client_lego_impl.cpp:366` | builder |
+| 2 | `child_find` | `app/client/client_lego_impl.cpp:368` | builder: the child's map entry |
+| 2 | `record` | `app/client/client_lego_impl.cpp:371` | builder: the child record found |
+| 2 | `child` | `app/client/client_lego_impl.cpp:387` | builder: the child record |
+| 2 | `orphan_find` | `app/client/client_lego_impl.cpp:397` | builder: the orphans' map entry |
+| 2 | `end` | `app/client/client_lego_impl.cpp:444` | builder: the orphans' map entry |
+| 2 | `data` | `app/client/client_lego_impl.cpp:445` | builder: the knob's orphan data |
 | 2 | `ClientLegoImplClass::Remove` | `app/client/client_lego_impl.cpp:478` | builder |
+| 2 | `child_find` | `app/client/client_lego_impl.cpp:482` | builder: the child's map entry |
+| 2 | `record` | `app/client/client_lego_impl.cpp:487` | builder: the child record found |
+| 2 | `orphan_data` | `app/client/client_lego_impl.cpp:490` | builder: the new orphan data |
+| 2 | `orphan_find` | `app/client/client_lego_impl.cpp:506` | builder: the orphans' map entry |
+| 2 | `data` | `app/client/client_lego_impl.cpp:510` | builder: the knob's orphan data |
 | 2 | `lego` | `app/client/client_lego_impl.cpp:513` | builder |
 | 2 | `lego` | `app/client/client_lego_impl.cpp:513` | builder: parameter of lego |
 | 2 | `lego_id` | `app/client/client_lego_impl.cpp:513` | builder: parameter of lego |
+| 2 | `for` | `app/client/client_lego_impl.cpp:524` | builder: iterates the children |
+| 2 | `child` | `app/client/client_lego_impl.cpp:525` | builder: the child record |
+| 2 | `for` | `app/client/client_lego_impl.cpp:533` | builder: iterates the orphans |
+| 2 | `for` | `app/client/client_lego_impl.cpp:649` | builder: iterates the children |
+| 2 | `child` | `app/client/client_lego_impl.cpp:650` | builder: the child record |
+| 2 | `entry` | `app/client/client_lego_impl.cpp:688` | builder: the child record found |
 | 2 | `bone` | `app/client/client_lego_impl.cpp:695` | builder |
 | 2 | `bone` | `app/client/client_lego_impl.cpp:717` | builder |
 | 2 | `child_object` | `app/client/client_lego_impl.cpp:720` | builder |
@@ -17078,7 +17097,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Lego_Transform` | `app/client/client_lego_impl.h:94` | builder: 0x72B000 |
 | 2 | `Remove` | `app/client/client_lego_impl.h:96` | builder: 0x72C1D0 |
 | 2 | `data` | `app/client/client_lego_impl.h:98` | builder: parameter of Unknown_3C |
-| 2 | `LegoChildStruct` | `app/client/client_lego_impl.h:115` | builder |
 | 2 | `Child` | `app/client/client_lego_impl.h:117` | what it holds |
 | 2 | `Knob` | `app/client/client_lego_impl.h:118` | what it holds |
 | 2 | `Radius` | `app/client/client_lego_impl.h:133` | what Update_Radius sets |
@@ -27735,6 +27753,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Opposed_Roll_Odds` | `app/shared/opposed_roll_odds.h:19` | d24: the file's name; [M, N]: the FAIL_IFs' |
 | 2 | `OrbitalObjectClass` | `app/shared/orbitalmanager.cpp:40` | builder: 0x4F28A0 |
 | 2 | `OrbitalObjectClass` | `app/shared/orbitalmanager.cpp:41` | builder: 0x4F2930 |
+| 2 | `camera` | `app/shared/orbitalmanager.cpp:43` | builder: parameter of Update |
+| 2 | `time` | `app/shared/orbitalmanager.cpp:43` | builder: parameter of Update |
 | 2 | `RX` | `app/shared/orbitalmanager.cpp:47` | the INI key |
 | 2 | `RZ` | `app/shared/orbitalmanager.cpp:48` | the INI key |
 | 2 | `LightIntensityR` | `app/shared/orbitalmanager.cpp:54` | the INI key |
@@ -27748,10 +27768,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `orb` | `app/shared/orbitalmanager.cpp:123` | builder |
 | 2 | `hsv` | `app/shared/orbitalmanager.cpp:126` | builder: the HUE / SAT / VAL shift of the section |
 | 2 | `hsv` | `app/shared/orbitalmanager.cpp:126` | builder: parameter of hsv |
-| 2 | `row0` | `app/shared/orbitalmanager.cpp:177` | builder: copies of rot's rows (each X then heads its own symbol) |
-| 2 | `row1` | `app/shared/orbitalmanager.cpp:177` | builder: copies of rot's rows (each X then heads its own symbol) |
-| 2 | `row2` | `app/shared/orbitalmanager.cpp:177` | builder: copies of rot's rows (each X then heads its own symbol) |
-| 2 | `z` | `app/shared/orbitalmanager.cpp:178` | builder: the transform's Z axis, rot's X column |
+| 2 | `z` | `app/shared/orbitalmanager.cpp:177` | builder: the transform's Z axis, rot's X axis |
 | 2 | `scene` | `app/shared/orbitalmanager.cpp:295` | builder |
 | 2 | `orb` | `app/shared/orbitalmanager.cpp:297` | builder |
 | 2 | `orb` | `app/shared/orbitalmanager.cpp:352` | builder |
@@ -35261,11 +35278,11 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 401 |
+| assert | 405 |
 | kind not stated (old form) | 206 |
 | rtti | 3 |
-| string | 324 |
-| thunk | 34 |
+| string | 325 |
+| thunk | 37 |
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
@@ -35284,6 +35301,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 |  | `Add_Sector` | `app/client/galaxy_map_client.h:35` |
 |  | `Add_System` | `app/client/galaxy_map_client.h:34` |
 |  | `Add_To_Scene` | `app/client/slot_data_render.h:60` |
+|  | `ChildData` | `app/client/client_lego_impl.h:113` |
+|  | `ChildData` | `app/client/client_lego_impl.h:116` |
+|  | `ChildOrphanData` | `app/client/client_lego_impl.h:122` |
 |  | `DeltaLookup` | `app/shared/auxdata/lookup.h:30` |
 |  | `DeltaLookup` | `app/shared/auxdata/lookup.h:33` |
 |  | `DeltaMoney` | `app/shared/auxdata/delta_money.h:24` |
