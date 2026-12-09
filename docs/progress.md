@@ -801,12 +801,8 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
      - placements.py ignores its arguments (`--help` rewrites placements.md); regenerate docs/data/placements.md.
      - Redundant `(X *)` casts on `As_...()` slots: 7 lines left in starmap_pip.cpp. slot_data.h's Unknown30 / Unknown40 can be named ShownIndices / ShownSlots.
      - ui_registration's `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward) are at neither thunk name: 4-byte types of their own, probably enums.
+     - stl_hashtable.h's `_M_get_node` / `_M_put_node` ("extra member call depth") have no D302 mark: check them against SGI's 3.0 source, then mark and register them or remove them. The bucket allocator's client name is unknown (`_Bucket_allocator` is ours; about 1,440 names tried on the thunk order).
      - clienttest could use basset.ini BASE-1091's Width= line.
-
-4. **The SGI hash_map's users (D87):** regain ~BuffDatabaseClass 0x677410 and ~OptionManagerClass 0x7F1470 (its unwind map differs
-   too: `unwind.py audit`) in libs/sgistl, with no per-type `hash_map` / `hashtable` specialisation. Both are exact once the bucket
-   allocator inherits `deallocate` from a base, but that form loses 19 addresses, mostly `hash_map()` constructors. The bucket vector's
-   members are off the thunk order: `_Bucket_allocator` is our name, the client's is unknown.
 
 5. **Land and the views (M2.4, D46):** the functions still not exact are in
    [data/not-exact.md](data/not-exact.md).
@@ -842,7 +838,7 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    * **agy_report.py** (untracked, `.work/coord/`) prints non-ASCII report text to a cp1252 console and crashes: write UTF-8.
    * **thunk-names.tsv / thunk-name-hits.tsv:** 0x6F5BF0 still reads `Is_In_Space` (the source has `Is_Planet_Unit`), and the slots of `.work/run-2026-12-03-eve/F5/guesses6.tsv` (the hsv retype) may be missing: correct the state (loop.py / export.py), never the files.
    * **imagediff's exact build** is below its best masked figure (1,296,330 bytes): compare the first differing ranges (`imagediff.py --exact --ranges N`) with those of a link from before 2026-12-03 against the moves between objects (unknown_root -> auxdata.cpp, the policy helpers -> policy.h) and the object order.
-   * **Unwind maps that differ from the client's** (`unwind.py audit --named --by-lib`): 0x5F0F10 (byte-exact; only a contrived this-copy gives its funclet slot), and the not-exact 0x500760, 0x474B30 and 0x7F1470 (evidence for those functions' next round).
+   * **Unwind maps that differ from the client's** (`unwind.py audit --named --by-lib`): 0x5F0F10 (byte-exact; only a contrived this-copy gives its funclet slot), and the not-exact 0x500760 and 0x474B30 (evidence for those functions' next round).
    * **Crediting:** the tied identical COMDATs no client evidence places yet; relocaudit's check inside verify, withdrawing false credits.
    * **Data** (`datacmp.py --objs build/app/obj` prints the mismatches): gd_slider's seven constants 0xB8D430-0xB8D448, starmap_data's 0xB9F38C / 0xB9F390 and bandwidthaccounting's WINDOW / WINDOW_IP are const in ours, in .data in the client; gd_buffgadg's 0xB8CEC4 / 0xB8CEC8 are float variables in the client, literals in ours; AUTH_PRODUCT in ui_avatar_cust, ui_avatr and ui_shipcust (item 1's Image (a)); the unplaced symbols (`--list-unplaced`). Check whether `vc6.py`'s source_alias gives each file the client's own `__FILE__` case (`app\Client\` or `app\client\`; `.work/r2/filecase.py`).
    * **Builder accuracy:** clientimage's `crt_registered_starts` misses atexit registrations through incremental thunks (0x75E6B0 inside 0x75DEE0's span: 422 phantom rows); appfile's size of 0x76E9D0 includes a static initialiser; `// @0xADDR` markers on template functions; claims.py counting attempts' `exact` rows as done; budgetdev's check normalising a device's text for identity / base casts.
