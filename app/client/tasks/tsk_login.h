@@ -24,7 +24,7 @@
 #include "..\..\shared\avatar_desc.h"				// AvatarDescClass
 #include "..\..\shared\shipcust_desc.h"				// ShipCustomizationDesc
 #include "..\avatar_file.h"						// CharacterCreatorClass, LoginNameDataClass
-#include "..\..\packets\pkgloballogin.h"			// GlobalLoginPacketClass, LoginTicketInfoClass
+#include "../packets/pkgloballogin.h"			// GlobalLoginPacketClass, LoginTicketInfoClass
 #include <string>
 #include <list>
 #include "vector3.h"

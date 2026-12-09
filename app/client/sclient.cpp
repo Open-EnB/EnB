@@ -91,7 +91,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 
 #include "shared/auxdata/auxdata.h"			// Find: 0x74BFB0 (l.4183), 0x744560
-#include "..\shared\auxdata\aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without); above proj_decal_manager.h: the client emits DeltaTemplate<HullPreviewStatusEnum> 0x755C60 before ~vector<ProjectedDecalAssetClass> 0x755CE0
+#include "shared/auxdata/aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without); above proj_decal_manager.h: the client emits DeltaTemplate<HullPreviewStatusEnum> 0x755C60 before ~vector<ProjectedDecalAssetClass> 0x755CE0
 
 #include "proj_decal_manager.h"						// ProjectedDecalAssetClass, ProjDecalManagerClass
 

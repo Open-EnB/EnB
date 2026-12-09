@@ -13,7 +13,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\packets\pkmanufactureitemcatagorypacket.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\aux_manu.h"
 #include "sbaseview.h"
 #include "local_interface_sort.h"

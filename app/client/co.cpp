@@ -3,7 +3,7 @@
 #include "eff_o.h"
 #include "client.h"
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\aux_roots.h"
+#include "shared/auxdata/aux_roots.h"
 #include "co_data.h"
 #include "rendobj.h"
 #include "client_lego_root.h"

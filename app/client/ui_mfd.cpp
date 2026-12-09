@@ -14,7 +14,7 @@
 #include "..\shared\g_assert.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_interpolator.h"
+#include "shared/auxdata/delta_interpolator.h"
 #include <math.h>
 #include "nstrdup.h"
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static 0xBE5C8C, initialised by 0x5BB6D0)
