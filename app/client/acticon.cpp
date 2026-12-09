@@ -32,7 +32,7 @@ static VectorClass<ActionIconClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; a
 
 
 WarpGadgetClass::WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :  // NAME 2 builder
-	Unknown_671300Class(robj, (int)bar, layer, 0, 0, 3),
+	Unknown_671300Class(robj, bar, layer, 0, 0, 3),
 	Bar(Create_Peek(bar)),
 	State(0),
 	Duration(0.0f),

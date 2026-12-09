@@ -15322,9 +15322,9 @@
  },
  {
   "address": "0x673EE0",
-  "symbol": "??0ThrustButtonClass@@QAE@PAVRenderObjClass@@HABVLayerClass@@HH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_673EE0Class::Unknown_673EE0Class",
-  "replaces": "??0Unknown_673EE0Class@@QAE@PAVRenderObjClass@@HABVLayerClass@@HH@Z"
+  "symbol": "??0ThrustButtonClass@@QAE@PAVRenderObjClass@@0ABVLayerClass@@HH@Z",
+  "evidence": "the second argument is a RenderObjClass * (0x671300 / 0x671410 hand it to UVControllerClass); was an int",
+  "replaces": "??0ThrustButtonClass@@QAE@PAVRenderObjClass@@HABVLayerClass@@HH@Z"
  },
  {
   "address": "0x673F30",
@@ -37827,5 +37827,23 @@
   "symbol": "?Get_Object_Channel@VirtualPacketClass@@UAEHHH@Z",
   "evidence": "builder name (D292 2): returns the object channel; a description, its thunk slot 0x403BE3 misses it; was VirtualPacketClass::Unknown_14",
   "replaces": "?Unknown_14@VirtualPacketClass@@UAEHHH@Z"
+ },
+ {
+  "address": "0x671300",
+  "symbol": "??0Unknown_671300Class@@QAE@PAVRenderObjClass@@0ABVLayerClass@@HHH@Z",
+  "evidence": "the second argument is a RenderObjClass * (0x671300 / 0x671410 hand it to UVControllerClass); was an int",
+  "replaces": "??0Unknown_671300Class@@QAE@PAVRenderObjClass@@HABVLayerClass@@HHH@Z"
+ },
+ {
+  "address": "0x671410",
+  "symbol": "??0Unknown_671300Class@@QAE@PAVRenderObjClass@@0HHH@Z",
+  "evidence": "the second argument is a RenderObjClass * (0x671300 / 0x671410 hand it to UVControllerClass); was an int",
+  "replaces": "??0Unknown_671300Class@@QAE@PAVRenderObjClass@@HHHH@Z"
+ },
+ {
+  "address": "0x665A40",
+  "symbol": "??0BuffGadgetClass@@QAE@PAVClientClass@@PAVBuffInfoClass@@ABUBuffDataClass@@PAVRenderObjClass@@3ABVLayerClass@@@Z",
+  "evidence": "the second argument is a RenderObjClass * (0x671300 / 0x671410 hand it to UVControllerClass); was an int",
+  "replaces": "??0BuffGadgetClass@@QAE@PAVClientClass@@PAVBuffInfoClass@@ABUBuffDataClass@@PAVRenderObjClass@@HABVLayerClass@@@Z"
  }
 ]

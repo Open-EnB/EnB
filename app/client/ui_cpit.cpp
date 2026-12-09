@@ -327,7 +327,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("LEFT");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("LEFT_UV");
-	Unknown0C0 = new Unknown_671300Class(object, (int)uv, Layer, -1, 0, 3);
+	Unknown0C0 = new Unknown_671300Class(object, uv, Layer, -1, 0, 3);
 	Unknown64.Unknown_6870E0(Unknown0C0, 6, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0C0, "UI_CPIT", "LEFT");
 	Unknown_5BB4F0(Unknown0C0);
@@ -336,7 +336,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("RIGHT");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("RIGHT_UV");
-	Unknown0C4 = new Unknown_671300Class(object, (int)uv, Layer, -1, 0, 3);
+	Unknown0C4 = new Unknown_671300Class(object, uv, Layer, -1, 0, 3);
 	Unknown64.Unknown_6870E0(Unknown0C4, 7, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0C4, "UI_CPIT", "RIGHT");
 	Unknown_5BB4F0(Unknown0C4);
@@ -345,7 +345,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE_UV");
-	ThrottleButton = new ThrustButtonClass(object, (int)uv, Layer, -1, 0);
+	ThrottleButton = new ThrustButtonClass(object, uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(ThrottleButton, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(ThrottleButton, "UI_CPIT", "THROTTLE");
 	Unknown_5BB4F0(ThrottleButton);
@@ -354,7 +354,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE_UV");
-	ReverseButton = new ThrustButtonClass(object, (int)uv, Layer, -1, 0);
+	ReverseButton = new ThrustButtonClass(object, uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(ReverseButton, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(ReverseButton, "UI_CPIT", "REVERSE");
 	Unknown_5BB4F0(ReverseButton);

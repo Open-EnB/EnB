@@ -62,7 +62,7 @@ struct BuffDataClass  // NAME 5 thunk confirmed
 class BuffGadgetClass : public Unknown_671300Class	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\gd_buffgadg.cpp
 {
 public:
-	BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, const BuffDataClass &info, RenderObjClass *robj, int unknown, const LayerClass &layer);	// 0x665A40 (G_ASSERT 'BuffCount' / 'robj')  // NAME 3 agree qwen+sonnet [client 1 neutral, info 1 neutral, unknown 1 neutral, layer 1 neutral, buffinfo 2 builder, robj 2 builder]: what ui_buff.cpp's 0x560D20 passes / the asserts'
+	BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, const BuffDataClass &info, RenderObjClass *robj, RenderObjClass *bar_model, const LayerClass &layer);	// 0x665A40 (G_ASSERT 'BuffCount' / 'robj')  // NAME 3 agree qwen+sonnet [client 1 neutral, info 1 neutral, bar_model 2 builder, layer 1 neutral, buffinfo 2 builder, robj 2 builder]: what ui_buff.cpp's 0x560D20 passes / the asserts'
 	virtual ~BuffGadgetClass();							// +0x00 0x665D60 (deleting 0x665D30; G_ASSERT 'robj')
 	virtual void On_Frame_Update();							// +0xAC 0x665F20 (the pulse while the buff runs out, then the texture scrolled)	// NAME 3 agree qwen+sonnet; was Unknown_AC
 	bool Update_Info(const BuffDataClass &info, const DurationClass &now);	// 0x6661F0 (the values taken: true when the elements grew or the buff runs out sooner)  // NAME 3 agree qwen+sonnet [info 1 neutral, now 1 neutral]; was Unknown_6661F0: what ui_buff.cpp's 0x560BC0 passes

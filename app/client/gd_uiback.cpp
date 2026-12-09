@@ -10,8 +10,8 @@
 #include "..\shared\g_assert.h"
 
 // @0x673EE0
-ThrustButtonClass::ThrustButtonClass(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3) :
-	Unknown_671300Class(robj, unknown1, layer, unknown2, unknown3, 3), Unknown80(0), Unknown84(0) {}
+ThrustButtonClass::ThrustButtonClass(RenderObjClass *robj, RenderObjClass *bar_model, const LayerClass &layer, int scroll_x, int scroll_y) :
+	Unknown_671300Class(robj, bar_model, layer, scroll_x, scroll_y, 3), Unknown80(0), Unknown84(0) {}
 // @0x673F60
 ThrustButtonClass::~ThrustButtonClass() {}
 // @0x673F80
