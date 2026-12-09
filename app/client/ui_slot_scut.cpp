@@ -192,11 +192,11 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 				int slot = *it2;
 				Create_Shortcut(slot, NULL);
 			}
-			Save_Current(); Slots.size(); Slots.size(); Slots.size();	// (dead reads: the budget that inlines the last ~_Tree's begin() as the client)
+			Save_Current(); Slots.size(); Slots.size(); Slots.size();	// (dead reads: the budget that inlines the last ~_Tree's begin() as the client)	// device (D302): dead-read x3, holds 0x6309F0 (DV2 2026-12-09: without them res 8; empty() in the two added-set tests does not stand for them)
 		}
 	}
 	Slots.swap(slots);
-	int dead = slots.size();	// (a budget lever: it keeps the set_difference and the destructors as the client has them)
+	int dead = slots.size();	// (a budget lever: it keeps the set_difference and the destructors as the client has them)	// device (D302): budget-other, holds 0x6309F0 (DV2 2026-12-09: without the local res 60; with the three reads also gone res 23)  // NAME 1 neutral: a filler name (the local is never read)
 	for (std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin(); it != ShortcutGadgets.end(); ++it) {
 		SlotDataGadget *sdata_gadg = (*it)->As_SlotDataGadget();	// NAME 2 builder
 

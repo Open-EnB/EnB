@@ -1739,6 +1739,40 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "auxdata.h's Unknown_Find_Set_Field_By_String over the find 0x5466A0 (13 client callers, out of line)"),
     ('app/common/effect_description.cpp', 'Replace_Tag'): ('library layer',
         "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0"),
+    # DV2's rows (run 2026-12-09), each read with client.py
+    ('app/common/udpconn.cpp', 'CordMgrTask::Get_Mgr'): ('client bytes',
+        "the client's own call to Get_Instance (j_ 0x408A71) at 0x82DF40, its result unused, then Mgr read from "
+        "0xBF16C0"),
+    ('app/common/effect_description.cpp', 'Set_Values'): ('assert',
+        "one assert 'strings.size() == values.size()' (0xBA9500, line 0x13E) at both inlined copies in 0x8342A0 "
+        "(0x83445A, 0x8344D1): one helper with parameters strings / values"),
+    ('app/client/cpacket.cpp', 'Lag_Add'): ('shape at 2 sites',
+        "inlined in 0x733DC0 and 0x734130 (both exact); written in place 0x734130 is res 17"),
+    ('app/packets/pkverbrequest.cpp', 'Read_Verbs'): ('shape at 3 sites',
+        "inlined in 0x8AF150 and twice in 0x8AFD10 (both exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Write_Verbs'): ('shape at 3 sites',
+        "inlined in 0x8AF550 and twice in 0x8AFF40 (both exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Append_Verbs'): ('shape at 3 sites',
+        "inlined in 0x8AF6D0 and twice in 0x8B0150 (both exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Read_Strings'): ('shape at 2 sites', "inlined twice in 0x87AE80 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Write_Strings'): ('shape at 2 sites', "inlined twice in 0x87B3E0 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Get_Size_Strings'): ('shape at 2 sites', "inlined twice in 0x87B5A0 (exact)"),
+    ('app/shared/unknown_46c730.cpp', 'LandClass::Unknown_473780'): ('client bytes',
+        "the client's own dist: kept on the x87 stack, fadd [0xAE7964] (2.0f) each step at 0x4739B0, popped at "
+        "the loop's end; without it 0x473780 is lost (5 rows fewer)"),
+    ('app/shared/unknown_46c730.cpp', 'LandClass::Compute_Horizon_Row_Down'): ('client bytes',
+        "the client's own dist: fadd [0xAE7964] (2.0f) each step at 0x473DEA, popped at the loop's end; without it "
+        "0x473BC0 is lost"),
+    ('app/shared/attrib_dir.cpp', 'AttributeDirectory::Detach_Mod'): ('out of line',
+        "the comment names the client's own AttribModIterator::operator= 0x4D7D50 (exact, out of line), not a device"),
+    ('app/client/ui_pda_equip.cpp', 'PDAEquipInterface::Clear_Mounts'): ('out of line',
+        "the client's own Clear_Mounts 0x5D2EB0 (exact): the comment says its plain clear() is the source, not a device"),
+    ('app/shared/attrib_dir.cpp', 'AttributeInfo::Update_Value'): ('shape at 2 sites',
+        "inlined in Attach_Mod 0x4D6820 and Recalculate 0x4D7060 (both exact)"),
+    ('app/common/manufacturing_defs.cpp', 'operator|='): ('shape at 4 sites',
+        "the bit-flag converters' String_To_Value accumulate through the same inline enum operator|= in four files "
+        "(manufacturing_defs 0x845AA0 exact, game_action_validity, unknown_835040, unknown_4f5570): a needed "
+        "operator, the enum has no |= of its own"),
     ('app/client/ui_registration.cpp', 'Get_Unknown1AC'): ('local static',
         "0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"),
 }

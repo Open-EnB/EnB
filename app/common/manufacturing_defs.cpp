@@ -441,7 +441,7 @@ char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value) {
 				text += std::string("|");
 			}
 			text += name;
-			text.size();
+			text.size();	// device (D302): dead-read, holds 0x845D40 0x4407B0 (DV2 2026-12-09: without it res 38; empty() / size() in the two length tests do not stand for it; text += name as a std::string or the separator as a literal are worse)
 		}
 	}
 	char *result;

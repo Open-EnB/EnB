@@ -273,7 +273,7 @@ std::string Fill_Values(const std::string &text, const std::vector<float> &value
 		char buffer[32];
 		sprintf(buffer, match.second.c_str(), value);
 		std::string value_text = buffer;
-		Replace_Tag(result, match.first, value_text); result.length();	// (dead, D272: keeps find 0x8348B0 out of line inside the inlined Replace_Tag, 0x8336EB)
+		Replace_Tag(result, match.first, value_text); result.length();	// (dead, D272: keeps find 0x8348B0 out of line inside the inlined Replace_Tag, 0x8336EB)	// device (D302): dead-read, holds 0x8335D0 0x8348B0 (DV2 2026-12-09: without it res 18; Replace_Tag's result tested res 6, empty() / size() in the tag test the same as without)
 	}
 }
 
