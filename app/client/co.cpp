@@ -417,18 +417,18 @@ void ClientObjectClass::Unknown_20()
 	}
 }
 
-static inline bool Clamp_Changed(float &value, float min, float max)
-{
-	if (value < min) {
-		value = min;
-		return(true);
-	}
-	if (value > max) {
-		value = max;
-		return(true);
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6F3FA0
 // 0x6F3ED0
@@ -614,14 +614,14 @@ done:
 	if (Type == OBJECT_TYPE_PC) {
 		Vector3 pos = tm.Get_Translation();
 		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			if (Clamp_Changed(pos.Z, Client->ZBand.X, Client->ZBand.Y)) {
+			if (Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y)) {
 				tm.Set_Translation(pos);
 			}
 		}
 		bool changed;	// NAME 2 builder: whether the X / Y clamp moved the position
 		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			bool x = Clamp_Changed(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
-			bool y = Clamp_Changed(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
+			bool x = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
+			bool y = Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
 			changed = x | y;
 		} else changed = false;
 		if (changed) { tm.Set_Translation(pos); }
