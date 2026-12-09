@@ -489,17 +489,23 @@ def source_spellings():
 
 
 def spelled(name, spelling):
-    """NAME (an alias path) as the client spells it: its own string, else its folder's where every string the
-    client holds from that folder spells the folder alike (app\\Client\\item: 13 strings, and the header literal
-    `Client\\item\\../../packets/pk.h` 0xB77DF4 of an item object with no string of its own), else as it is."""
+    """NAME (an alias path) as the client spells it: its own string, else the spelling most of the folder's
+    strings have (app\\Client\\item: 13 of 13, and the header literal `Client\\item\\../../packets/pk.h`
+    0xB77DF4 of an item object with no string of its own; app\\Client 257 of 296, app\\Packets 13 of 20, the
+    literals' order: the first lower-case `client\\../packets/pk.h` is viewbttn's 0xB91D8C, so no object before
+    it with pk.h is lower case, and `Packets\\pk.h` opens the packets run 0xBB1DC8 before pk.obj's
+    `packets\\pk.h` 0xBB2E9C), else as it is."""
     if name.lower() in spelling:
         return spelling[name.lower()]
     folder, base = name.rsplit(BS, 1)
-    spells = {k.rsplit(BS, 1)[0].lower(): set() for k in spelling}
+    counts = {}
     for k, v in spelling.items():
-        spells[k.rsplit(BS, 1)[0]].add(v.rsplit(BS, 1)[0])
-    one = spells.get(folder.lower(), set())
-    return (next(iter(one)) + BS + base) if len(one) == 1 else name
+        if k.rsplit(BS, 1)[0] == folder.lower():
+            f = v.rsplit(BS, 1)[0]
+            counts[f] = counts.get(f, 0) + 1
+    if not counts:
+        return name
+    return max(sorted(counts), key=lambda f: counts[f]) + BS + base
 
 
 def reset_sync_cache():
