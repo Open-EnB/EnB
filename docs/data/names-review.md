@@ -5208,7 +5208,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SpaceClientClass::Unknown_750F70` | `app/client/sclient.cpp:5300` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_765DF0` | `app/client/sclient.cpp:5309` | untagged neutral name |
 | 1 | `Unknown_6425D0` | `app/client/sclient.cpp:5314` | untagged neutral name |
-| 1 | `Unknown_700820` | `app/client/sclient.cpp:5321` | untagged neutral name |
+| 1 | `Unknown_700820` | `app/client/sclient.cpp:5320` | untagged neutral name |
 | 1 | `Unknown_7511A0` | `app/client/sclient.cpp:5330` | untagged neutral name |
 | 1 | `Unknown_751460` | `app/client/sclient.cpp:5359` | untagged neutral name |
 | 1 | `table` | `app/client/sclient.cpp:5371` | neutral |
@@ -20224,7 +20224,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sender` | `app/client/sclient.cpp:5305` | builder |
 | 2 | `color` | `app/client/sclient.cpp:5309` | builder |
 | 2 | `starbase` | `app/client/sclient.cpp:5312` | builder: what it holds |
-| 2 | `object` | `app/client/sclient.cpp:5317` | builder |
+| 2 | `object` | `app/client/sclient.cpp:5316` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:5367` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:5367` | builder: parameter of dialog |
 | 2 | `rewards` | `app/client/sclient.cpp:5371` | builder: parameter of table |

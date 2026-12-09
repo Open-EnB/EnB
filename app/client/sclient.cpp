@@ -5294,7 +5294,7 @@ void SpaceClientClass::Unknown_750C20(int index)
 	}
 }
 
-// NOT EXACT: branch (masked residue 0, was 36): every exit an early return gives the client's code but one jump: VC6 joins the starbase call's exit to the object-NULL return block, the client to the end (0x751092 -> 0x7510E5); if / else forms join the end but lose the client's zero register in edi (35 rows); attempts.py show 0x750F70
+
 // 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15 by the channel): the channel's colour (+0x13CC)
 // goes to the sender's object, or in the starbase view to its interface
 void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
@@ -5312,13 +5312,13 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 n
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		if (!starbase) return;
 		starbase->Unknown_6425D0(sender.c_str(), color);
-		return;
+	} else {
+		ClientObjectClass *object = Find_Object(sender.c_str());	// NAME 2 builder
+		if (!object) {
+			return;
+		}
+		object->Unknown_700820(color);
 	}
-	ClientObjectClass *object = Find_Object(sender.c_str());	// NAME 2 builder
-	if (!object) {
-		return;
-	}
-	object->Unknown_700820(color);
 }
 
 #include "..\shared\avatar_desc.h"
