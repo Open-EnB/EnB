@@ -43,7 +43,7 @@ class DataBinderClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24
 {
 public:
 	typedef std::hash_map<std::string, void *> TypeMapType;  // NAME 3 agree qwen+sonnet: what it holds
-	DataBinderClass() {}  // the client's 0x79DE00: declared, it stands with the template instances after Remove_Emote_Data (an implicit one comes right after Instance); the line is one of the blank ones below, which keeps the asserts on 99 / 101
+	DataBinderClass() {}  // the client's 0x79DE00: declared, it stands with the template instances after Remove_Emote_Data (an implicit one comes right after Instance); the line is one of the blank ones below, which keeps the asserts on 99 / 101  // NAME 5 thunk confirmed: the constructor 0x407A77
 
 	static DataBinderClass &Instance();  // the client's 0x79D250 (co_data.cpp): a function-local static  // NAME 2: what it does
 
