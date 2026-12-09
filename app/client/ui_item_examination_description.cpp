@@ -6,7 +6,7 @@ UIItemExaminationDescriptionClass::UIItemExaminationDescriptionClass() :
 	BackgroundDynamicWindow("ITEM_EXAMINATION_DESCRIPTION", 0x16)
 {
 	Vector2 size(150.0f, 60.0f);
-	(Text.Peek(), Text) = DynamicWindowMultiLineTextClass::Create("DETAILS00_IEI00", size, 0x56);
+	(Text.Peek(), Text) = DynamicWindowMultiLineTextClass::Create("DETAILS00_IEI00", size, 0x56);	// device (D302): dead-read, holds 0x534CA0 (DV3 2026-12-09: without it residue 21; Set_Contents through an explicit RefCountPtr 21, Create_Peek 21)
 	Set_Contents(Text);
 }
 

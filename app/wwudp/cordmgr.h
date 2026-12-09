@@ -141,7 +141,7 @@ public:
 	// Zeroes the members, then Init (inlined). 0x856970
 	CordMgr();
 	// The same, then Listen(ip, port) (both inlined). 0x856D80 (no caller)
-	CordMgr(unsigned int ip, unsigned short port);
+	CordMgr(unsigned long ip, unsigned short port);  // NAME 5 thunk probable [ip 2 builder, port 2 builder]: uint32/unsigned long on order (Connect 0x858EC0)
 	~CordMgr();
 	// A new random word (+0x04) and session counter (random ^ time ^ 0x2121), and the server's key
 	// pair loaded again from 'server_rsa_keyset.dat'. 0x8570C0 (no caller; inlined in the constructors)

@@ -32,7 +32,7 @@
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_template.h"
+#include "..\shared\auxdata\delta_money.h"	// the money field and delta_template.h (auxdata.h includes neither)
 #include "..\shared\auth_product.h"
 
 #include "..\shared\ro_funcs.h"	// Unknown_495FD0, Unknown_496AE0, Unknown_496C00 (ro_funcs.cpp)
@@ -212,9 +212,9 @@ void StarbaseShipCustomizeInterface::One_Time()
 	TheDX8MeshRenderer.Invalidate();
 	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730);
 	// (SignalMap's template connect: its inline layer leaves the callback's constructor 0x620BC0 out of line, as the
-	// client's; the eight dead size() reads after 0x61F1D0 (nine before BD1's sweep) keep the inline budget balanced with Get_Avatar_ID())
+	// client's; the avatar's client read through StarbaseViewClass's Get_Client() in the inlined 0x61E8B0 keeps the inline budget balanced)
 
-	Unknown_61F1D0(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x618CA0 0x61FAB0 (measured 2026-12-06: reduced 8 -> 2 via Unknown_61E8B0() returning int *; removing the last 2 loses 0x618CA0 0x61FAB0, 11 rows)
+	Unknown_61F1D0();
 }
 
 // @0x6193A0
@@ -1166,7 +1166,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 	}
 }
 
-// NOT EXACT: inline budget (residue 1386 since its five dead reads went (D302): the lookups' inline cuts; with them 0.97, residue 41: case 0's second lookup inline in the client (ours calls operator[]), case 1's first pair constructor out of line there; register ties)
+// NOT EXACT: inline budget (residue 1386 -> 13 masked / 15 raw, score 0.99, zero dead reads, D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; 161/164 regions exact, only case 3 #3 pair ctor out of line; attempts.csv 0x61BD80)
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
@@ -1198,7 +1198,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	}
 
 
-	InterfaceMesh->Load_Model(Unknown_B894A0[page][0], true);
+	Unknown_61E880(Unknown_B894A0[page][0]);
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
 	Unknown_BE67BC->Load(Unknown_B894A0[page][1]);
 	TheFontManager->Add(model);
@@ -1289,16 +1289,16 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61DAB0();
 			Activate();
 			Unknown_61BAC0(2);
-			{
-				int last = DecalLibrary->TextureArray.size() - 8;
-				int first = Unknown318;
-				if (first < 0) {
-					first = 0;
-				} else if (first > last) {
-					first = last;
-				}
-				Unknown314 = first;
-			}
+			Unknown314 = WWMath::Clamp_Int(Unknown318, 0, DecalLibrary->TextureArray.size() - 8);
+
+
+
+
+
+
+
+
+
 			Unknown_61DBF0();
 			Update_Button_States();
 			break;
@@ -1323,12 +1323,12 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
-			Unknown64.Unknown_6870E0(NameGadget, 0x35, Get_View(), 1, 0);
+			Unknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
 			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
-				if (style != NULL && style->SoundEnabled) {
+				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());	// NAME 2 builder
+				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}
 				NameGadget->Set_String(Desc.Ship_Name, 0);
@@ -2019,7 +2019,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E730(FlashingGadgetEvent *event, 
 
 	FAIL_IF(!gadget) return;
 	if (gadget->Flash && gadget->Is_Mouse_Over()) {
-		for (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {
+		for (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); ++it) {  // NAME 2 builder
 			if (it->second.Gadget == gadget) {
 				int id = it->second.Id;	// NAME 3 agree qwen+sonnet
 				if (id == 5 || id == 6 || id == 0x1B || id == 0x1A || id == 0x28 || id == 0x29) {
@@ -2043,7 +2043,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 
 // @0x61E8B0
 int *StarbaseShipCustomizeInterface::Unknown_61E8B0() {	// NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed
-	SpaceClientClass *client = SBaseView->Client;
+	SpaceClientClass *client = SBaseView->Get_Client();	// NAME 2 builder: the starbase view's client
 	const int &id = client->AvatarID;	// NAME 3 agree qwen+sonnet
 	return(client->Unknown_74C960(id));
 }

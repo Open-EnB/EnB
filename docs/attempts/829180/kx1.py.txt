@@ -1,0 +1,26 @@
+HYPOTHESIS = 'tcpconn Key_Exchange: ++it (order-correct for _Inc 0x82B590) and the dead closed block made live (goto closed) or removed'
+FILE = 'app/common/tcpconn.cpp'
+SYMBOL = 'TCPConnectionClass::Key_Exchange'
+ADDRESS = 0x829180
+INC = ('it != TCPListenerClass::Listeners.end(); it._Inc()) {', 'it != TCPListenerClass::Listeners.end(); ++it) {')
+GOTO = ('\t\tif (!Con->isConnected()) {\n\t\t\tif (error != 0) { *error = -1; } return(true);\n\t\t}\n',
+        '\t\tif (!Con->isConnected()) {\n\t\t\tgoto closed;\n\t\t}\n')
+GOTO2 = ('\t\tif (!Con->isConnected()) {\n\t\t\tif (error != 0) { *error = -1; } return(true);\n\t\t}\n',
+         '\t\tif (!Con->isConnected()) goto closed;\n\n\n')
+NOCLOSED = ('closed:\n\tif (error != 0) {\n\t\t*error = -1;\n\t}\n\treturn(true);\n\n', '\n\n\n\n\n\n')
+BREAK = ('\t\tif (!Con->isConnected()) {\n\t\t\tif (error != 0) { *error = -1; } return(true);\n\t\t}\n',
+         '\t\tif (!Con->isConnected()) {\n\t\t\tbreak;\n\t\t}\n')
+BREAKC = ('closed:\n\tif (error != 0) {', '\tif (error != 0) {')
+ELSEIF = ('\t\t} else if (n == zero || e == zero) {\n', '\t\t} else {\n')
+FORMS = {
+    'inc': [INC],
+    'inc_goto': [INC, GOTO],
+    'inc_goto2': [INC, GOTO2],
+    'inc_noclosed': [INC, NOCLOSED],
+    'inc_break': [INC, BREAK, BREAKC],
+    'inc_else': [INC, ELSEIF],
+    'inc_goto_else': [INC, GOTO, ELSEIF],
+    'inc_break_else': [INC, BREAK, BREAKC, ELSEIF],
+    'goto': [GOTO],
+    'break': [BREAK, BREAKC],
+}

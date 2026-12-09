@@ -311,7 +311,7 @@ void VerbInterface::Set_Verbs(const std::set<VerbEnum> &verbs)
 	if (is_active) {
 		Deactivate();
 	}
-	for (std::set<VerbEnum>::const_iterator it = verbs.begin(); it != verbs.end(); it++) {	// NAME 2 builder: the walk over the set
+	for (std::set<VerbEnum>::const_iterator it = verbs.begin(); it != verbs.end(); ++it) {	// NAME 2 builder: the walk over the set
 		Add_Verb_Button(*it);
 	}
 	if (is_active) {
@@ -454,7 +454,7 @@ void VerbInterface::Clear_Buttons()
 }
 
 
-UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer) :
+UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, LayerClass &layer) :
 	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3),
 	HasFlashed(false)
 {

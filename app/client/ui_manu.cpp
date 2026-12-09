@@ -86,7 +86,7 @@
 
 // The names of the window's texts (0xB81868)
 static const char *Unknown_B81868[] = { "Go_tsm01a", "Cost_tsm01a", "Quality_Range_tsm01a", "Expected_Quality_tsm01a", "Result_tsm01a", "" };	// NAME 1: neutral (D10)
-static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// NAME 1: neutral (D10): the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)
+static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// device (D302): interim-forwarder, holds 0x5AF9D0 0x5AF980 0x5AF9B0 0x5B5FF0 0x5B6FD0 0x5B71A0 (= 5.0f, (__int64)5.0 and 5i64 fold to static data: the $E and the five initialisers after it move, DV1)	// NAME 1 neutral [Unknown_BE5C20]: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)	// NAME 1 neutral [Unknown_Filter_Seconds]: the initialiser's interim forwarder
 static unsigned int MaxFilterRequests = 9;					// NAME 3 agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed
 static const float Unknown_AF2D18 = 1.0f;				// NAME 1: neutral (D10): what 0x5B3A70 stores (read from .rdata)
 
@@ -274,12 +274,12 @@ public:
 
 
 
-class UIManuCurrentCategoryClass : public DeltaTemplate<UnknownB0122CEnum>	// NAME 1: neutral (D10): 'CurrentItemCategory' (an item id)
-{
-public:
-	// UnknownGlobal: the base's (0xC41630, numbered by 0x5B6FD0, stored by 0x6FA6F0); Value: the base's (+0x84)
 
-};
+
+
+
+
+
 
 
 
@@ -290,7 +290,7 @@ public:
 
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
-template<class C> inline const C *Find_Set_Target_Field(AuxDataClass *root, const AuxDataName &name) { return(Find_Valid<C>(root, name)); }	// one template level over auxdata.h's set find, for 0x5B4B10's ExpectedQuality find alone: the client calls that find (0x4138E0) out of line although the MinimumQuality / MaximumQuality finds right before it are inline, which this file compiles only with the fourth find one level deeper (direct: res 56; one diagnostic read more after it: res 16). What the level is in the client is not attested  // device (D302): inline-helper, holds 0x5B4B10  // NAME 2 builder [root 2, name 2]; was Unknown_Find_Valid over Unknown_Find_Valid_Field (two levels, the name built inside)
+
 // 0x5AFFC0
 void ManufacturingInterface::One_Time()
 {
@@ -402,7 +402,7 @@ void ManufacturingInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1
 void ManufacturingInterface::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureSetModePacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int player_id = sclient->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetModePacketClass(player_id, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -890,7 +890,7 @@ void ManufacturingInterface::Clear_List()
 void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [force 2]
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
-		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		unsigned int i;
 		if (categories && (force || categories->Is_Changed())) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
@@ -1252,9 +1252,9 @@ void ManufacturingInterface::Update_Category_Icon(int level)
 // The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through ManufacturingInterface's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
 void ManufacturingInterface::Unknown_5B4680()
 {
-	const UIManuCurrentCategoryClass *current = Find_Valid<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
+	const DeltaTemplate<UnknownB0122CEnum> *current = Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
-		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		if (categories) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			for (unsigned int a = 0; a < tree->Unknown084.size(); a++) {
@@ -1292,16 +1292,16 @@ void ManufacturingInterface::Unknown_5B4850()
 	Unknown_5B1AF0(3, true, "");
 }
 
-inline bool ManufacturingInterface::Unknown_All_Levels_Checked()
-{
-	int i;
-	for (i = 1; i < NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS; i++) {
-		if (!TechLevelFilters[i - 1].OnButton->Checked) {
-			break;
-		}
-	}
-	return(i == NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS);
-}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1448,7 +1448,7 @@ inline bool ManufacturingInterface::Unknown_All_Levels_Checked()
 
 
 
-// 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through Find_Set_Target_Field (a marked device). F3 c1-c4
+// 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through AuxDataClass::Find_Valid_Field, the set find one template level up (DV4: was the file-local device Find_Set_Target_Field). F3 c1-c4
 void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 {
 	MoneyType cost;	// NAME 2 builder
@@ -1460,7 +1460,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 
 	const DeltaTemplate<float> *min = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder
 	const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder
-	const DeltaTemplate<float> *expected = Find_Set_Target_Field<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder
+	const DeltaTemplate<float> *expected = TargetAuxData->Find_Valid_Field((const DeltaTemplate<float> *)NULL, "ExpectedQuality");	// NAME 2 builder
 
 
 
@@ -1764,7 +1764,7 @@ void ManufacturingInterface::Set_Tech_Level_Filter(int tech_level, bool on, int 
 			Enable_Filter_Buttons(); } } if (!on) {
 		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(false);
 	} else {
-		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(Unknown_All_Levels_Checked());
+		int i; for (i = 1; i < NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS; i++) { if (!TechLevelFilters[i - 1].OnButton->Checked) { break; } } TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(i == NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS);	// NAME 2 builder [i]: the first tech level filter not checked
 	}
 }
 

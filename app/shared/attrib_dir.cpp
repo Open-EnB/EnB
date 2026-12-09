@@ -517,7 +517,7 @@ AttributeInfo::~AttributeInfo()
 // Exact with one dead size() read (D130, marked): it sends push_front's nested _Construct 0x4D9FB0 out of line as the client has it; attempts.py show 0x4D6820
 bool AttributeInfo::Attach_Mod(AttribModClass *mod)
 {
-	Mods.push_front(mod); Mods.size();	// dead size() (D130; not the client's): an inline call after push_front spends its nested budget
+	Mods.push_front(mod); Mods.size();	// dead size() (D130; not the client's): an inline call after push_front spends its nested budget	// device (D302): dead-read, holds 0x4D6820 0x4D8F00 (the register's measure; attempts.py show 0x4D6820: 13 forms tried)
 	Apply_Mod(mod);
 	Update_Value();
 	return true;
@@ -945,7 +945,7 @@ AttribModIterator::~AttribModIterator()
 	Iterator = 0;
 }
 
-AttribModIterator &AttribModIterator::operator=(const AttribModIterator &src)
+AttribModIterator &AttribModIterator::operator=(const AttribModIterator &src)	// 0x4D7D50 (the client's own, out of line)  // NAME 2 builder [src 2]
 {
 	if (&src != this) {
 		delete Iterator;

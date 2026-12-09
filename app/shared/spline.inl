@@ -40,19 +40,9 @@ inline float LerpClass::Get_Value(float t)  // NAME 2 builder [t 1]
 	return (Data[index + 1] - Data[index]) * t + Data[index];
 }
 
-inline float LerpClass::Evaluate(float t)  // NAME 2 builder [t 1]
-{
-	return Get_Value(t);
-}
-
 inline Vector3 SplineColorArrayClass::Get_Value(float t)
 {
 	return Vector3(Red.Get_Value(t), Green.Get_Value(t), Blue.Get_Value(t));
-}
-
-inline Vector3 SplineColorArrayClass::Evaluate(float t)
-{
-	return Get_Value(t);
 }
 
 /*
@@ -63,4 +53,6 @@ inline Vector3 SplineColorArrayClass::Evaluate(float t)
 **	array's Evaluate, 0x481610 the colour array's, 0x4818C0 Find_Index, 0x481960 Get_Value) and in
 **	spline.cpp's (0x483CF0). The position t runs 0..1 over the points (fmod(t * Last, Last)); the
 **	fraction is the integer part's remainder; the index goes through WWMath::Float_To_Long (fld / fistp).
+**	The two Evaluate overrides are in-class bodies in spline.h: the client emits each before its class's ??_G
+**	(0x481520 before 0x4815E0, 0x481610 before 0x481810), Find_Index / Get_Value a wave later; from here they came last.
 */

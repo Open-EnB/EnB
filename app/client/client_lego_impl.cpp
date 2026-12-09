@@ -441,7 +441,7 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 		child->Add(lego);
 		return;
 	}
-	(void)(Orphans.end() == Orphans.end()); (void)(Orphans.end() == Orphans.end());	std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan_find = Orphans.find(split.Name);	// dead comparisons (D130; not the client's): they raise VC6's inline budget for Add (each needed: one leaves data's destructors called, three inline Orphans[])  // NAME 2 builder: the orphans' map entry
+	(void)(Orphans.end() == Orphans.end()); (void)(Orphans.end() == Orphans.end());	std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan_find = Orphans.find(split.Name);	// dead comparisons (D130; not the client's): they raise VC6's inline budget for Add (each needed: one leaves data's destructors called, three inline Orphans[])  // NAME 2 builder: the orphans' map entry	// device (D302): dead-read, holds 0x72B7F0 0x72E160 0x72E460 (without them: data's destructors called, Orphans[] inlined)
 	RefCountPtr<ChildOrphanData> data;  // NAME 2 builder: the knob's orphan data
 	if (orphan_find != Orphans.end()) {
 		data = (*orphan_find).second;

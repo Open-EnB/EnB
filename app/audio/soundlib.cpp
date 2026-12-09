@@ -322,9 +322,9 @@ AudibleSoundClass *SoundDefinition::Create_Sound(int mode)  // NAME 2 builder [m
 		sound->Set_Priority(Priority);
 		sound->Set_Loop_Count(LoopCount);
 		sound->Set_Type((AudibleSoundClass::SOUND_TYPE)Type);
-		sound->Set_Max_Instances(MaxInstances);
+		sound->m_MaxInstances = MaxInstances;
 		sound->Set_DropOff_Radius(DropOffRadius);
-		sound->Set_Instance_Group((int)this);
+		sound->m_InstanceGroup = (int)this;
 		switch (mode) {
 			case 1:
 				sound->Play();
@@ -375,8 +375,8 @@ Sound3DClass *SoundDefinition::Create_3D_Sound(const Matrix3D &tm, int mode, flo
 			sound->Auto_Calc_Velocity(false);
 		}
 		sound->Set_Type((AudibleSoundClass::SOUND_TYPE)Type);
-		sound->Set_Max_Instances(MaxInstances);
-		sound->Set_Instance_Group((int)this);
+		sound->m_MaxInstances = MaxInstances;
+		sound->m_InstanceGroup = (int)this;
 		switch (mode) {
 			case 1:
 				sound->Add_To_Scene();
@@ -883,8 +883,8 @@ int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 **	section that isn't a "\Files" list; a duplicate asserts on line 838).
 **	Forms: the definition's Volume and Type set through inline setters (the client copies the dialog
 **	volume through the FPU); Sound3DClass's E&B Doppler members +0x164-0x16C likewise, and
-**	AudibleSoundClass's +0x7C / +0x80, through wwaudio's inline setters (Set_Min_Doppler_Pitch,
-**	Set_Max_Instances and the others). The volumes eased with
+**	AudibleSoundClass's +0x7C / +0x80 stored directly (a friend of the class).
+**	Set_Min_Doppler_Pitch and the others are wwaudio's inline setters. The volumes eased with
 **	WWMath::Min / Max into a third local; the dialog's release written out (no REF_PTR_RELEASE: the
 **	client tests nothing after the state check).
 **	SoundLibBridgeClass implements SoundLibraryBridgeClass's two slots, as the client's vtable 0xAE74EC

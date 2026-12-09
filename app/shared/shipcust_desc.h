@@ -90,26 +90,8 @@ public:
 	virtual bool Read_Short(LinearBuffer *buffer);	// +0x10 0x4F6620  // NAME 2: what it does
 	virtual int Get_Short_Size();						// +0x14 0x4F6730  // NAME 2: what it does
 	virtual void Add_Pairs(KVEncoderClass *visitor);				// second table +0x00 0x4F6750 (thunk 0x40AEE8)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
-	// operator= written out, memberwise as the implicit one (P-P7-1; out of line at 0x55D8A0, ui_avsel.cpp's window).
-	// The client copies the name with a byte loop; retain the established assignment form.
-	ShipCustomizationDesc &operator=(const ShipCustomizationDesc &that)	// NAME 2 builder [that 2]
-	{
-		Tech_Level = that.Tech_Level;
-		Hull_Style = that.Hull_Style;
-		Wing_Style = that.Wing_Style;
-		for (unsigned int i = 0; i < 0x1A; i++) {	// the client's jb: an unsigned index, as the implicit copy's
-			Ship_Name[i] = that.Ship_Name[i];
-		}
-		Ship_Name_Color = that.Ship_Name_Color;
-		Unknown3C = that.Unknown3C;
-		Selected_Decal = that.Selected_Decal;
-		for (int j = 0; j < 4; j++) {
-			Parts[j] = that.Parts[j];
-		}
-		Race = that.Race;
-		Profession = that.Profession;
-		return(*this);
-	}
+	// Implicit operator= copies Tech_Level..Parts[4], Race, Profession; keeping it implicit avoids instantiating
+	// ShipCustPartClass::operator= (0x619320) before DecalLibraryClass / Unknown619280Class (ui_ship_cust.cpp).
 	void Set_Race(int race);							// 0x4F6210  // NAME 2: what it does
 	void Reset_Parts();									// 0x4F6230: the race's default settings  // NAME 2: what it does
 	void Set_Profession(int profession);				// 0x4F62F0: with the race's hull and wing  // NAME 3 agree qwen+sonnet: what it does

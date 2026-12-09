@@ -258,15 +258,15 @@ void FindMembersInterface::Sort_Players(int sort)
 			UIGroupFindPlayerInfoClass *other = *pos;
 			int result;
 			if (sort == 0) {
-				result = wcscoll((const wchar_t *)info->Name, (const wchar_t *)other->Name);
+				result = strcoll(info->Name, other->Name);
 				if (result < 0) break;
 			} else if (sort == 1) {
-				result = wcscoll((const wchar_t *)info->Class, (const wchar_t *)other->Class);
-				if (!result) { if (other->Level > info->Level) break; if (other->Level < info->Level) continue; result = wcscoll((const wchar_t *)info->Name, (const wchar_t *)other->Name); }
+				result = strcoll(info->Class, other->Class);
+				if (!result) { if (other->Level > info->Level) break; if (other->Level < info->Level) continue; result = strcoll(info->Name, other->Name); }
 				if (result < 0) break;
 			} else {
 				if (other->Level > info->Level) break; if (other->Level < info->Level) continue;
-				result = wcscoll((const wchar_t *)info->Class, (const wchar_t *)other->Class); if (!result) result = wcscoll((const wchar_t *)info->Name, (const wchar_t *)other->Name);
+				result = strcoll(info->Class, other->Class); if (!result) result = strcoll(info->Name, other->Name);
 				if (result < 0) break;
 			}
 		}

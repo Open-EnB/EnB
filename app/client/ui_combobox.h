@@ -25,8 +25,8 @@ class ComboboxTextGadget;
 class ComboboxTextGadget : public UIMeshGadgetClass  // NAME 5 thunk confirmed; was UIComboBoxTextClass
 {
 public:
-	ComboboxTextGadget(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width);	// 0x578120  // NAME 1 [mesh, bone, layer, width, ComboboxTextGadget 2]: the members they set
-	ComboboxTextGadget(UIMeshClass *mesh, const char *bone, int width);	// 0x578210 (an empty layer)  // NAME 1 [mesh, bone, width, ComboboxTextGadget 2]: the members they set
+	ComboboxTextGadget(UIMeshClass *mesh, char *bone, LayerClass *layer, int width);	// 0x578120  // NAME 5 thunk probable [mesh 1, bone 1, layer 1, width 1]: char * on order
+	ComboboxTextGadget(UIMeshClass *mesh, char *bone, int width);	// 0x578210 (an empty layer)  // NAME 5 thunk probable [mesh 1, bone 1, width 1]: char * on order
 	virtual ~ComboboxTextGadget();  // NAME 2 builder: +0x00 0x5782B0 (deleting 0x5781E0)
 	virtual bool Is_Over(float x, float y);			// +0x30 0x578490 (the pointer within Width of the bone, 0.9 of the text's height above and below: Hover and the text's highlight)  // NAME 2 d24: override of the NAME 5 virtual
 

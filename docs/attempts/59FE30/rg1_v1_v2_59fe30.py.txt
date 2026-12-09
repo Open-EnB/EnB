@@ -1,0 +1,40 @@
+HYPOTHESIS = ("RG1 v1 (0x59FE30): a8deaacd7 removed the dead stores game_id / inventory in the send's arguments "
+              "(25 -> 33). Real statement shapes for the send (named locals that are read, Handle_Drop's shape) "
+              "and the removed device as the diagnostic.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'InventoryInterface::Unknown_98'
+ADDRESS = 0x59FE30
+SEND = '\t\t\tClient->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));\n'
+DOWN = '\tbool down = event->Flags >> 12 & 1;'
+def s(t):
+    return [(SEND, '\t\t\t' + t + '\n')]
+FORMS = {
+    'diag_dead': s('unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));'),
+    'g_u': s('unsigned game_id = Client->ShipID; Client->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));'),
+    'g_i': s('int game_id = Client->ShipID; Client->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));'),
+    'gi_u': s('unsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));'),
+    'gi_i': s('int game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));'),
+    'i_only': s('int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, inventory, slot));'),
+    'ig': s('int inventory = InvType; unsigned game_id = Client->ShipID; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));'),
+    'g_lines': s('unsigned game_id = Client->ShipID;\n\t\t\tint inventory = InvType;\n\t\t\tClient->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));'),
+}
+HYPOTHESIS = ("RG1 v2 (0x59FE30): from v1's gi_u (named game_id / inventory locals read by the send, 17): "
+              "where the locals are declared, the flags in an unsigned local, the locals' types.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'InventoryInterface::Unknown_98'
+ADDRESS = 0x59FE30
+SEND = '\t\t\tClient->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));\n'
+GI = '\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\n'
+DOWN = '\tbool down = event->Flags >> 12 & 1;'
+WH = '\t\tSlotDataGadget *gadget = slot_gadget;'
+U = (DOWN, '\tunsigned flags = event->Flags; bool down = flags >> 12 & 1;')
+G = (SEND, GI)
+FORMS = {
+    'gi': [G],
+    'gi_U': [G, U],
+    'gi_ii': [(SEND, '\t\t\tint game_id = Client->ShipID; unsigned inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\n')],
+    'gi_uu': [(SEND, '\t\t\tunsigned game_id = Client->ShipID; unsigned inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\n')],
+    'gi_slot': [(SEND, '\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; int s = slot; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, s));\n')],
+    'gi_blk': [(SEND, '\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\n'.replace('\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; ', '\t\t\t')),
+                (WH, '\t\tunsigned game_id = Client->ShipID; int inventory = InvType;\n' + WH)],
+}

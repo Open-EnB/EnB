@@ -1,4 +1,5 @@
 #include "ui_item_examination_options.h"
+#include "item/client_item_property_option.h"
 #include "dynamic_window_text.h"
 #include "dynamic_window_toggle.h"
 #include "gd_dynamicelement.h"
@@ -92,7 +93,6 @@ ItemOptionObject::~ItemOptionObject()
 	}
 	Remove_All(true);
 }
-
 
 
 

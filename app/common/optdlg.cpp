@@ -100,7 +100,7 @@ static OptionControlStruct Unknown_BAFDB0[] = {	// NAME 1 [Unknown_BAFDB0]: neut
 	{ -1, "", 3, NULL },
 };
 
-static void Load_Control(OptionControlStruct *control, HWND dialog);	// NAME 3 agree qwen+sonnet [control 1 neutral, dialog 1 neutral]; was Unknown_846D10: neutral (D10), one control set from startup.arg's options / neutral
+void Load_Control(OptionControlStruct *control, HWND dialog);	// NAME 3 agree qwen+sonnet [control 1 neutral, dialog 1 neutral]; was Unknown_846D10: neutral (D10), one control set from startup.arg's options / neutral
 
 // @0x846B80
 int CALLBACK Unknown_846B80(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)	// NAME 1 [Unknown_846B80]: neutral (D10), the folder browser's callback (BFFM_INITIALIZED selects the folder lpData names)
@@ -137,9 +137,9 @@ void Load_Page_Controls(OptionControlStruct *controls, HWND dialog)	// NAME 3 ag
 	}
 }
 
-#pragma auto_inline(off)
+// 0x846D10 has external linkage: out of line in the page procedures (0x8476C0), as the client calls it
 // @0x846D10
-static void Load_Control(OptionControlStruct *control, HWND dialog)
+void Load_Control(OptionControlStruct *control, HWND dialog)	// NAME 3 agree qwen+sonnet [control 1 neutral, dialog 1 neutral]: one control set from startup.arg's options
 {
 	ArgvClass argv(false, true);
 	if (control->Type == 3) {
@@ -184,7 +184,7 @@ static void Load_Control(OptionControlStruct *control, HWND dialog)
 	}
 }
 
-#pragma auto_inline(on)
+
 // @0x846FC0
 // An index loop with a pointer to the entry: a pointer loop (control++) keeps case 2's Choices in edi, where the
 // client keeps the dialog, copies the name (lea edi, [esi]) and reloads Choices; the 260-byte buffers in its order

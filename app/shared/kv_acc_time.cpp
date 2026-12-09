@@ -2,7 +2,7 @@
 #include <time.h>
 #include "kv_acc_time.h"
 
-#include "auxdata\auxdata.h"
+#include "auxdata\unknown_root_time.h"	// Get_Milliseconds alone: the client's kv_acc_time.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 
 inline unsigned int Round_Tenths(unsigned int value)	// NAME 2: what it does
 {

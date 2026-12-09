@@ -1,0 +1,28 @@
+V = {
+ 'a_notmesh1': [('\t\t\tif (Mesh == NULL) {\n\t\t\t\tCreate_Mesh();', '\t\t\tif (!Mesh) {\n\t\t\t\tCreate_Mesh();')],
+ 'b_notscene': [('if (Mesh->Peek_Scene() == NULL) {', 'if (!Mesh->Peek_Scene()) {')],
+ 'd_tail_ne': [('\tif (Mesh && Mesh->Peek_Scene()) {\n\t\tMesh->Remove();\n\t}\n}\n\n// @0x7BEF20', '\tif (Mesh != NULL && Mesh->Peek_Scene() != NULL) {\n\t\tMesh->Remove();\n\t}\n}\n\n// @0x7BEF20')],
+ 'e_notmesh2': [('\t\t\tif (Mesh == NULL) {\n\t\t\t\treturn;', '\t\t\tif (!Mesh) {\n\t\t\t\treturn;')],
+ 'g_peek_tm': [('\t\t\tMesh->Set_Transform(tm);', '\t\t\tMesh.Peek()->Set_Transform(tm);')],
+ 'h_rot_eq': [('\t\t\tif (!rotate_icon) {', '\t\t\tif (rotate_icon == false) {')],
+}
+V = {
+ 'dead_after_end': [('\t\t\t\tMesh->End_Tri_Strip();', '\t\t\t\tMesh->End_Tri_Strip(); Mesh.Peek();')],
+ 'dead_after_v4': [('\t\t\t\tMesh->Vertex(half, half, 0, 1.0f, 0.0f);', '\t\t\t\tMesh->Vertex(half, half, 0, 1.0f, 0.0f); Mesh.Peek();')],
+ 'dead_tail': [('\t\t\tMesh->Set_Transform(tm);', '\t\t\tMesh->Set_Transform(tm); Mesh.Peek();')],
+ 'peek_endtri': [('\t\t\t\tMesh->End_Tri_Strip();', '\t\t\t\tMesh.Peek()->End_Tri_Strip();')],
+}
+T = '\tif (Mesh && Mesh->Peek_Scene()) {\n\t\tMesh->Remove();\n\t}\n}\n\n// @0x7BEF20'
+V = {
+ 't1_tail_0ne': [(T, T.replace('if (Mesh && ', 'if (NULL != Mesh && '))],
+ 't2_ret_0eq': [('\t\t\tif (Mesh == NULL) {\n\t\t\t\treturn;', '\t\t\tif (NULL == Mesh) {\n\t\t\t\treturn;')],
+ 't3_create_0eq': [('\t\t\tif (Mesh == NULL) {\n\t\t\t\tCreate_Mesh();', '\t\t\tif (NULL == Mesh) {\n\t\t\t\tCreate_Mesh();')],
+ 't4_both_0eq': [('\t\t\tif (Mesh == NULL) {\n\t\t\t\treturn;', '\t\t\tif (NULL == Mesh) {\n\t\t\t\treturn;'), ('\t\t\tif (Mesh == NULL) {\n\t\t\t\tCreate_Mesh();', '\t\t\tif (NULL == Mesh) {\n\t\t\t\tCreate_Mesh();')],
+}
+T = '\tif (Mesh && Mesh->Peek_Scene()) {\n\t\tMesh->Remove();\n\t}\n}\n\n// @0x7BEF20'
+V = {
+ 'f1_tail_peek': [(T, T.replace('if (Mesh && ', 'if (Mesh.Peek() && '))],
+ 'f2_tail_peek_ne': [(T, T.replace('if (Mesh && Mesh->Peek_Scene())', 'if (Mesh.Peek() != NULL && Mesh->Peek_Scene() != NULL)'))],
+ 'f5_ret_peek': [('\t\t\tif (Mesh == NULL) {\n\t\t\t\treturn;', '\t\t\tif (Mesh.Peek() == NULL) {\n\t\t\t\treturn;')],
+ 'f6_create_peek': [('\t\t\tif (Mesh == NULL) {\n\t\t\t\tCreate_Mesh();', '\t\t\tif (Mesh.Peek() == NULL) {\n\t\t\t\tCreate_Mesh();')],
+}

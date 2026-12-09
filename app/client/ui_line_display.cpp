@@ -534,7 +534,7 @@ void LineDisplayInterface::Flush_Lines()
 	for (std::vector<LineDisplayLineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
 		History.push_back(*line);
 	}
-	Queue.erase(Queue.begin(), Queue.end());
+	Queue.clear();
 	Clear();
 }
 

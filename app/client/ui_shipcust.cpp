@@ -173,7 +173,6 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 	std::vector<ColorizationRegionStruct> regions;
 	G_ASSERT(environmentmapmanager != NULL);/*@L174*/
 	for (int i = 0; i < 4; i++) {
-		ColorizationRegionStruct region;
 		ShipCustSettingsClass &first = Desc.Parts[i].Settings[0];
 		ColorizationHalfStruct half0;
 		if (first.Metal != METAL_NONE) {
@@ -188,9 +187,10 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 		} else {
 			half1.Unknown00 = second.Is_Matte ? -2 : -1; half1.Unknown04 = second.Color;
 		}
-		region.Primary = half0;
-		region.Secondary = half1;
+		ColorizationRegionStruct region(half0, half1);  // NAME 1: region entry
 		regions.push_back(region);
+
+
 	}
 	Unknown_80EFF0(HullModel.Peek(), regions, environmentmapmanager);
 }
@@ -557,7 +557,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 
 
 	CharacterView = Get_View()->Unknown_28();
-	LoginTask = CharacterView->Unknown14->As_Login_Task();
+	LoginTask = CharacterView->Get_Unknown14()->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	Desc = CharacterView->ShipDesc; ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
 	if (unknown == 0) {
@@ -571,7 +571,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 			CharacterView->Queue_Speech(std::string("1492_00_300se.mp3"));
 			CharacterView->Queue_Speech(std::string("1492_00_301se.mp3"));
 			CharacterView->Queue_Speech(std::string("1492_00_302se.mp3")); CharacterView->Queue_Speech(std::string("1492_00_303se.mp3"));
-			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();	// device (D302): dead-read, holds 0x622180 0x619320 (measured 2026-12-06: removing loses 0x622180 0x619320; Unknown_624D70/DF0/E20 replaces L588's 6 size() reads for 0x61FB60 but 0x619320 still inlines at L562)
+			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();	// device (D302): dead-read, holds 0x622180 0x619320 (AC1 2026-12-09: three are enough, the fourth was free; measured 2026-12-06: removing loses 0x622180 0x619320; Unknown_624D70/DF0/E20 replaces L588's 6 size() reads for 0x61FB60 but 0x619320 still inlines at L562)
 		}
 	}
 	CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(100005, true);

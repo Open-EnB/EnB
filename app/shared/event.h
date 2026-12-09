@@ -25,7 +25,7 @@ public:
 	virtual void On_Event(Event *event) = 0;		// NAME 3 agree qwen+sonnet: what Send_Event calls (vtable slot 1, pure)
 	virtual void Remove_Subject(EventSubjectClass *s);		// 0x4E8590  // NAME 3 agree qwen+sonnet [s 1] : what it does (slot 2, called from ~EventSubjectClass)
 
-	bool Is_Subject(EventSubjectClass *s) const;  // NAME 2 builder [s 1]: 0x4E8520
+	bool Is_Subject(const EventSubjectClass *s) const;  // NAME 5 thunk probable [s 1]: 0x4E8520, const param on order
 	void Remove_All_Subjects();						// 0x4E84B0  // NAME 2: what it does
 
 	EventListenerData *Data;
@@ -40,7 +40,7 @@ public:
 
 	void Add_Listener(EventListenerClass *l);					// 0x4E89D0  // NAME 3 agree qwen+sonnet [l 1] : what it does
 	void Remove_Listener(EventListenerClass *l);				// 0x4E8BA0  // NAME 3 agree qwen+sonnet [l 1] : what it does
-	bool Is_Listener(EventListenerClass *l) const;  // NAME 2 builder [l 1]: 0x4E8DD0
+	bool Is_Listener(const EventListenerClass *l) const;  // NAME 5 thunk probable [l 1]: 0x4E8DD0, const param on order
 	void Send_Event(Event *event);					// 0x4E8E40  // NAME 2: what it does
 
 	EventSubjectData *Data;

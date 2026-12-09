@@ -468,7 +468,7 @@ StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
 {
 	int i;	// NAME 1 neutral
 	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Unknown90());
+		Client->Remove_Object(Unknown190->Get_Game_ID());
 		delete Unknown190;
 		Unknown190 = NULL;
 	}
@@ -604,9 +604,9 @@ StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 static const char *Unknown_B8A8B0[10] = { "terren_space_ship_dock_1.wav", "jenquai_space_ship_dock_1.wav", "progen_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav" };	// NAME 1: neutral (D10)
 static const char *Unknown_B8A8D8[10] = { "terren_space_ship_undock_1.wav", "jenquai_space_ship_undock_1.wav", "progen_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav" };	// NAME 1: neutral (D10): the undocking sounds (0x638500)
-// What 0x634140 news for the starbase interface's +0xB8: UIStarbaseGadget6B6050Class (0x44 bytes, constructor 0x6B6050,
-// table 0xAFE174), in its own file unknown_6b6050.cpp (the client's object sits between viewbttn.cpp and wnd_file.cpp)
-#include "unknown_6b6050.h"
+// What 0x634140 news for the starbase interface's +0xB8: StarbaseViewButton (0x44 bytes, constructor 0x6B6050,
+// table 0xAFE174), defined in viewbttn.cpp (the end of its object: 0x6B6050-0x6B619F, then the <string> guard 0x6B6180)
+#include "viewbttn.h"
 //
 //
 //
@@ -686,7 +686,7 @@ void StarbaseInterface::One_Time()
 	int column = Get_Info()->Style;
 	{
 		InterfaceSortScopeClass scope(this);
-		UnknownB8 = new UIStarbaseGadget6B6050Class(0, 0, 640, 480, UnknownB0);
+		UnknownB8 = new StarbaseViewButton(0, 0, 640, 480, UnknownB0);
 		UnknownB8->Set_Last_Sort_Group(true);
 		UnknownB8->Set_Sort_Order(1000);
 		Unknown64.Unknown_6870E0(UnknownB8, 0x2D, View, true, false);
@@ -936,7 +936,7 @@ void StarbaseInterface::Activate()
 	MeshInterfaceClass::Activate();
 	Unknown1F8->Change_View(Get_View(), false);
 	int column = Get_Info()->Style;
-	EnvironmentMapManagerClass *env = Client->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);	// NAME 1 neutral: restates EnvironmentMapManagerClass
+	Client->As_Space_Client()->Peek_Environment_Map_Manager()->Unknown_760770(100000, true);	// (the client loads +0x1338 into eax first, 0x6366FC: the accessor)
 	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));
 	Unknown21C = false;
 	Unknown1B3 = false;
@@ -3821,7 +3821,7 @@ void StarbaseInterface::Unknown_6417D0()
 	FAIL_IF(!effect) return;
 	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
-		source->Set_Source_Object_ID(Unknown190->Get_Unknown90());
+		source->Set_Source_Object_ID(Unknown190->Get_Game_ID());
 	}
 	StarbaseViewClass *view = (StarbaseViewClass *)Client->As_Space_Client()->StarbaseView;	// NAME 1 neutral: restates StarbaseViewClass
 	Client->Add_Effect(effect, view->Unknown_5C(), view->Unknown6C.Peek());
@@ -3832,23 +3832,23 @@ void StarbaseInterface::Unknown_6417D0()
 void StarbaseInterface::Unknown_6418F0()
 {
 	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Unknown90());
+		Client->Remove_Object(Unknown190->Get_Game_ID());
 		delete Unknown190;
 		Unknown190 = NULL;
 	}
-	Unknown190 = (UIStarbaseUnknown190Class *)new ClientObjectClass(Client, 0x29, Client->Next_Local_ID());
-	((ClientObjectClass *)Unknown190)->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), ((ClientObjectClass *)Unknown190)->PositionalState, "ship");
-	((ClientObjectClass *)Unknown190)->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
+	Unknown190 = new ClientObjectClass(Client, 0x29, Client->Next_Local_ID());
+	Unknown190->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), Unknown190->PositionalState, "ship");
+	Unknown190->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
 	SphereClass sphere = Unknown184->Get_Bounding_Sphere();
-	((ClientObjectClass *)Unknown190)->Set_Radius(sphere.Radius);
-	Client->ClientClass::Add_Object((ClientObjectClass *)Unknown190);
+	Unknown190->Set_Radius(sphere.Radius);
+	Client->ClientClass::Add_Object(Unknown190);
 }
 
 // 0x641AB0
 void StarbaseInterface::Unknown_641AB0()
 {
 	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Unknown90());
+		Client->Remove_Object(Unknown190->Get_Game_ID());
 		delete Unknown190;
 		Unknown190 = NULL;
 	}

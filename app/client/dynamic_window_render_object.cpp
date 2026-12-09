@@ -30,9 +30,9 @@ void DynamicWindowRenderObjectClass::Set_Min_Size(const Vector2 &min_size)
 	Invalidate();
 }
 
-static inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) {
-	dest |= bits;
-	return dest; }
+
+
+
 void DynamicWindowRenderObjectClass::Set_Flags(unsigned int flags) {
 	unsigned int old_flags = Flags;
 	if (Or_Flags(Flags, flags) != old_flags) {
@@ -69,7 +69,7 @@ void DynamicWindowRenderObjectClass::Invalidate()
 	}
 }
 
-bool DynamicWindowRenderObjectClass::Is_Modified()
+bool DynamicWindowRenderObjectClass::Is_Modified() const
 {
 	return Dirty;
 }
@@ -94,7 +94,7 @@ void DynamicWindowRenderObjectClass::Layout(const Vector2 &position, const Vecto
 	Dirty = false;
 }
 
-Vector2 DynamicWindowRenderObjectClass::Get_Current_Size()
+Vector2 DynamicWindowRenderObjectClass::Get_Current_Size() const
 {
 	return Size;
 }

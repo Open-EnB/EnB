@@ -60,7 +60,7 @@ void EventListenerClass::Remove_All_Subjects()
 
 
 
-bool EventListenerClass::Is_Subject(EventSubjectClass *s) const  // NAME 2 builder [s 1]
+bool EventListenerClass::Is_Subject(const EventSubjectClass *s) const  // NAME 2 builder [s 1]
 {
 
 	FAIL_IF(!Data) {
@@ -184,7 +184,7 @@ void EventSubjectClass::Remove_Listener(EventListenerClass *l)  // NAME 3 agree 
 	Data->Listeners.erase(find_result);
 }
 
-bool EventSubjectClass::Is_Listener(EventListenerClass *l) const  // NAME 2 builder [l 1]
+bool EventSubjectClass::Is_Listener(const EventListenerClass *l) const  // NAME 2 builder [l 1]
 {
 	FAIL_IF(!Data || !l) {
 		return false;

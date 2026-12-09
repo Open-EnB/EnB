@@ -25,7 +25,7 @@
 #include "..\shared\auth_product.h"
 #include "gadget.h"
 // @0x671300
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags) :
+Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, LayerClass &layer, int scroll_x, int scroll_y, int flags) :
 	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
@@ -615,27 +615,27 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	Update_Lines(false);
 }
 #include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (0x6735A0)
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x672120 (0x6735A0 out of line: the client calls it from 0x672120)
-// 0x6735A0: each arm tests its own view; VC6 merges the two equal tests into one and loads Client once before the branch
+// 0x6735A0: each arm tests its own view; VC6 merges the two equal tests into one and loads Client once before the branch;
+// the views' tests spelt != NULL keep it out of line in 0x672120, as the client calls it
 // @0x6735A0
 bool TextEditorGadget::Unknown_6735A0(float x, float y)
 {
 	if (Client) {
 		if (Client->Is_In_Space()) {
 			StarbaseViewClass *view = Client->StarbaseView;	// NAME 2 builder: what it holds
-			if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+			if (view != NULL && view->Get_Unknown34() != NULL && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
 				return true;
 			}
 		} else {
 			UIViewClass *view = Client->MainView;	// NAME 2 builder: what it holds
-			if (view && view->Get_Unknown34() && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+			if (view != NULL && view->Get_Unknown34() != NULL && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
 				return true;
 			}
 		}
 	}
 	return false;
 }
-#pragma auto_inline(on)
+
 
 /*
 **	Reconstruction notes (gd_text_editor.cpp, client 0x671300-0x673EB0; __FILE__ 0xB8D6FC, FAIL_IF '!Slider' on the

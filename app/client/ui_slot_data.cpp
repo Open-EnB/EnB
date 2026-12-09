@@ -100,11 +100,11 @@ SlotDataInterface::SlotDataInterface(UIViewClass *view, SceneClass *scene) :	// 
 	UnknownB8_3 = true;
 }
 
-// 0x62DE30
-bool SlotDataInterface::Unknown_9C(int slot, bool arg)
-{
-	return(false);
-}
+// 0x62DE30 moved in-class in ui_slot_data.h (lines kept for asserts)
+
+
+
+
 
 // 0x62DE80
 

@@ -4,8 +4,8 @@
 **	The packets' handlers on the client side: VirtualPacketClass slot +0x08, Process_Packet(SpaceClientClass *). Notes at the end.
 */
 #include <windows.h>
-#include "eff_o.h"
 #include "sclient.h"
+#include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950)
 #include "fontmanager.h"	// FontSys: ui_line_display.h's text objects
 #include "co_data.h"
 #include "co_subtypes.h"
@@ -161,7 +161,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 class SClientUnknown12C4Class : public UnknownSendRootClass  // NAME 1 neutral: D10
 {
 };
-inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }  // NAME 1 [Unknown_Set_Colorization, object, regions]: sets colorization
+inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }  // NAME 1 [Unknown_Set_Colorization, object, regions]: sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one)
 
 
 
@@ -369,7 +369,7 @@ bool ConstantPositionalUpdatePacketClass::Process_Packet(void *instance)
 
 
 
-static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// NAME 1: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
+static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// device (D302): inline-helper, holds 0x733DC0 0x734130 (written out: residue 12 / 17; DV5)	// NAME 1 neutral [avg 2, count 2, window 2, delta 2]: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
 
 // 0x733DC0
 bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
@@ -399,7 +399,7 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 }
 
 
-static inline PositionalStateClass *Positional_State(PositionalStateClass *state) { return(state); }	// NAME 1: neutral (D10): a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads
+static inline PositionalStateClass *Positional_State(PositionalStateClass *state) { return(state); }	// NAME 1 neutral [state 2]: (D10) a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads	// device (D302): inline-helper, holds 0x734130 (DV2 2026-12-09: without both layers res 5, one fewer Is_Valid_Float call out of line in the FAIL_IF chain; either one alone the same; != NULL tests and a nested test do not stand for it; the client's asserts read ->PositionalState directly, no accessor to try)
 // 0x734130 exact: locals for the leaf calls' state (ebp), one return after the avatar chain, the null object returning early (its jump shares the avatar return copy) and two Positional_State layers (the Is_Valid chain's cut set)
 // 0x734130
 bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
@@ -2318,7 +2318,7 @@ bool StarbaseAvatarUpdatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	if (!sclient->StarbaseView) return(true);
 	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
-	int room;
+	int room;  // NAME 2 builder: the starbase's room (a named result, D303 source)
 	if (!starbase || (room = starbase->Room) != Room || !starbase->Active) return(true);
 	starbase->Unknown_63E5C0(AvatarID, Orient, &Vector3(Unknown14, Unknown18, Unknown1C), ActionFlag);
 	return(true);
@@ -2483,7 +2483,7 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 
 
 // A group member's status line ('<S>' then the member index 0 / 1, the name up to '`', the status after it) handed to the group window; true when the message was one (the client calls the name's range constructor 0x73F680 out of line: this layer, written in place, inlines it)
-static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name
+static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy)
 
 // NOT EXACT: inline-budget (masked residue 134, was 287: five snprintf arguments read through their members' inline c_str() in place of the from / text locals, cases 1, 4 (else), 6, 22 and 19 (OH2: 153 -> 134): the client's inline budget (SB2 2026-12-04, IB's argument-position lever); the cases in the client's jump-table target order; the group status parse (the <S>N test, strchr, the name, the group call) as one inline layer returning whether it handled the line: the client calls the name's range constructor 0x73F680 out of line (a missing source layer, workflow 3.1.1) and its copy in case 22 calls _Tidy as the client's (OH2 2026-12-04, 158 -> 153: it replaces the name-and-call layer and its 16 dead reads, which held 0x73F680 but kept case 22's _Tidy inline); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy (on the from line: 287) give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: the 19-22 / 27 snprintf tail (the client's home is case 27's, ours case 22's own through its c_str() sender), case 4's private snprintf tail, the panel test's early d8 / dc loads; OH2 2026-12-04: the five c_str() sites are not the client's reads (it loads the from / text slots there): they stand in for the register choices that stop the client's cross-jumps, and without them 0x73F680 inlines again; case 4's Unknown_74D990 written in both branches is the client's (each branch's own lea before the join at push 3) but tips the frame (a zero register); attempts.py show 0x73B150)
 // 0x73B150
@@ -2850,7 +2850,7 @@ bool ClientChatListPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
-	if (!panel) return(true); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size();
+	if (!panel) return(true); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size();	// device (D302): dead-read x8, holds 0x73CC90 (DV2 2026-12-09: without them res 43, frame 0xC against 8, vector copy constructor 0x73F950 / _Ucopy 0x47E480 inlined at other cases than the client's; empty() in the names test and a by-value names copy do not stand for them)
 	switch (Unknown0C) {
 		case 0: {
 			FriendsInterface *friends = panel->UnknownDC; if (friends) { friends->Unknown_5913E0(Unknown20, Unknown30); goto done; } }  // NAME 2 builder

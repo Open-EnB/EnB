@@ -241,7 +241,7 @@ bool ShortcutGadgetsInterface::Delete_Shortcut(int scut)
 	return(true);
 }
 
-inline void ShortcutGadgetsInterface::Delete_Gadgets()
+inline void ShortcutGadgetsInterface::Delete_Gadgets()	// device (D302): inline-helper, holds 0x613BA0 0x613D70 0x6157F0 (written out in 0x614730 (still exact): Set_UI / Clear_UI residue 43 / 39, std::copy lost; DV5)
 {
 	int lp = ShortcutGadgets.size();
 	while (lp--) {

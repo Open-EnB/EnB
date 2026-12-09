@@ -121,7 +121,7 @@ public:
 	bool Is_Subcategory_Empty(UIManuNodeClass *tree, int a, int b);	// 0x5B3CA0: the same under a / b  // NAME 3 agree qwen+sonnet [tree 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_5B3CA0: neutral
 	bool Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c);	// 0x5B3D70: the same for a / b / c  // NAME 1 [tree, a, b, c]: neutral
 	CheckGadgetClass *Create_Tech_Level_Button(int id, const char *bttn_name, int tech_level, bool plain);	// 0x5B6410: a check button over the mesh's sub-object (FAIL_IFs '!bttn_name || !*bttn_name' l.1722, '!robj' l.1725)  // NAME 3 agree qwen+sonnet [bttn_name 2 builder, id 1 neutral, tech_level 1 neutral, plain 1 neutral]; was Unknown_5B6410: the FAIL_IF's / neutral
-	bool Unknown_All_Levels_Checked();					// (inline in 0x5B67C0) every tech level filter checked  // NAME 1: neutral (D10)
+
 	void Set_Tech_Level_Filter(int tech_level, bool on, int source);	// 0x5B67C0: a tech level filter set (FAIL_IF l.1746, G_ASSERT 'source != USER_INPUT' l.1755)  // NAME 3 agree qwen+sonnet [tech_level 2 builder, source 3 agree, on 1 neutral]; was Unknown_5B67C0: the asserts' / neutral
 	void Unknown_5B6A80(bool on, int source);			// 0x5B6A80: every tech level filter set (G_ASSERT l.1808)  // NAME 3 agree qwen+sonnet [source, on 1 neutral]: the assert's / neutral
 	void Enable_Filter_Buttons();								// 0x5B6CA0: the rows enabled at level 3 when nothing is pending  // NAME 5 thunk probable; was Update_Filter_Buttons

@@ -163,7 +163,7 @@ void InvTradeRenderClass::Unknown_6902E0(RenderObjClass *robj, int index, const 
 	G_ASSERT(DescriptionGroup);
 	DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), " ");
 	sprintf(name, "cost%02d_%s", index, suffix);
-	CostText = Create_Get(TheFontManager->Get_Style(name, robj));
+	CostText = Create_Peek(TheFontManager->Get_Style(name, robj));
 
 
 
@@ -171,17 +171,17 @@ void InvTradeRenderClass::Unknown_6902E0(RenderObjClass *robj, int index, const 
 	if (CostText) CostText->Set_Hidden(true);
 
 	sprintf(name, "stack%02d_%s", index, suffix);
-	StackText = Create_Get(TheFontManager->Get_Style(name, robj));
+	StackText = Create_Peek(TheFontManager->Get_Style(name, robj));
 	G_ASSERT(StackText);
 	if (StackText) StackText->Set_Hidden(true);
 
 	sprintf(name, "owned_title%02d_%s", index, suffix);
-	OwnedText = Create_Get(TheFontManager->Get_Style(name, robj));
+	OwnedText = Create_Peek(TheFontManager->Get_Style(name, robj));
 	G_ASSERT(OwnedText);
 	if (OwnedText) OwnedText->Set_Hidden(true);
 
 	sprintf(name, "owned%02d_%s", index, suffix);
-	OwnedTextValue = Create_Get(TheFontManager->Get_Style(name, robj));
+	OwnedTextValue = Create_Peek(TheFontManager->Get_Style(name, robj));
 	G_ASSERT(OwnedTextValue);
 	if (OwnedTextValue) OwnedTextValue->Set_Hidden(true);
 }

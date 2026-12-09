@@ -298,7 +298,7 @@ void AttribDirCollective::Add_Member(AttributeDirectory *member)
 	{ MemberMap::iterator find = Members.find((unsigned int)member);
 	FAIL_IF(find != Members.end()) return; }
 	MemberCallbackClass *callback = new MemberCallbackClass(*this, member);
-	MemberStruct *info = new MemberStruct; Members.size(); Members.size();
+	MemberStruct *info = new MemberStruct; Members.size(); Members.size();	// device (D302): dead-read, holds 0x4DC720 0x4DD240 (DV3 2026-12-09: without them residue 35; the callback straight into info 69, attached from the local 41, the value stored in one statement 37)	// NAME 2 builder: the new member's record
 	info->Callback = callback;
 	Members[(unsigned int)member] = info;
 	for (DestinationMap::iterator it = DestinationAttributes.begin(); it != DestinationAttributes.end(); ++it) {
@@ -376,9 +376,9 @@ void AttribDirCollective::Detach_Owned_Mods(AttributeDirectory *dir)
 	Detach_Owner_Mods(dir, dir->Get_All_Mods(), this, false);
 }
 
-AttribDirCollective::MemberStruct::MemberStruct()
-{
-}
+// MemberStruct's constructor is the implicit one: the client's thunk table has no ??0MemberStruct and its run
+// goes from Detach_Owned_Mods 0x4DCCD0 straight to MemberCallbackClass's 0x4DCD10; Add_Member 0x4DC720 calls the
+// hash_map constructor 0x4DD240 itself (the lines stay: the FAIL_IFs below report __LINE__)
 
 AttribDirCollective::MemberCallbackClass::MemberCallbackClass(AttribDirCollective &parent, AttributeDirectory *member) : Parent(parent), Member(member)
 {

@@ -114,7 +114,7 @@ void InvTransactionClass::Unknown_6908E0(UIViewClass *view)	// NAME 1 neutral [v
 
 
 
-static inline bool Unknown_Busy(InvTransactionClass *t) { return(t->State != 0 || t->Unknown_6910C0()); }	// NAME 1: neutral (D10)
+static inline bool Unknown_Busy(InvTransactionClass *t) { return(t->State != 0 || t->Unknown_6910C0()); }	// device (D302): inline-helper, holds 0x690AA0 (written out: residue 54; DV5)	// NAME 1 neutral [t 2]: neutral (D10)
 // The State test and the query test (the later-defined 0x6910C0, inlined) through one inline helper: one return block, as the client
 // 0x690AA0
 bool InvTransactionClass::Unknown_690AA0(int from_inv, int from_slot, int num, bool all, int to_inv, int to_slot)	// NAME 2 builder [from_inv, from_slot, num, all]: the FAIL_IFs; NAME 1 [to_inv, to_slot]: Unknown_690D20's packet

@@ -59,7 +59,7 @@ enum { NPC_LINE_COUNT = 6, ANSWER_COUNT = 5, BTTN_EXIT = 6, BTTN_MORE = 7, BTTN_
 static const char *Mesh_Names[] = { "TLI00A", "TLI02A", NULL };	// 0xB8BBC4: the meshes by Mode  // NAME 3 agree qwen+sonnet; was Unknown_B8BBC4: neutral (D10)
 
 inline bool Quit_Talk_Tree(int action) { return(action < 0); }	// NAME 2 builder [action 3 agree]: the FAIL_IF's
-inline void Unknown_Empty(std::string &text) { text.erase(); }	// NAME 1 neutral [text 3 agree]: neutral (D10): a codeless layer
+inline void Unknown_Empty(std::string &text) { text.erase(); }	// device (D302): inline-helper, holds 0x64B940 (erase(), = "" or erase(begin, end) at the site: res 87 / 31 / 163, DV1)	// NAME 1 neutral [text 3 agree]: neutral (D10): a codeless layer
 
 
 
@@ -284,7 +284,7 @@ void TalkTreeInterface::Activate()
 	}
 }
 
-// 0x64C8D0: Active through Is_Active() and the client through Get_Client() (the real inline accessors) spend the inline budget six dead NpcSoundFileName.max_size() reads spent before (D302): the temporary string's _Tidy / _Eos and 0x64E640's erase are called and 0x64D100's erase is inlined one level, as the client does
+// 0x64C8D0: Active through Is_Active() and the client through Get_Client() (the real inline accessors): the temporary string's _Tidy / _Eos and 0x64E640's erase are called and 0x64D100's erase is inlined one level, as the client does
 void TalkTreeInterface::Deactivate()
 {
 
@@ -896,7 +896,7 @@ void TalkTreeInterface::Unknown_64E7A0()
 			FAIL_IF(!font) continue;
 		}
 		font->Change_Text(split.Get(i), 0);
-		RefCountPtr<DynamicWindowElement> element = Create_NEW((DynamicWindowElement *)new Unknown51C800Class(font.Peek(), 0x10));
+		RefCountPtr<Unknown51C800Class> element = Create_NEW(new Unknown51C800Class(font.Peek(), 0x10));  // NAME 2 builder: the line's text element
 		Unknown168->Add_Object(element.Peek(), i);
 		font = NULL;
 	}

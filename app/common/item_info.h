@@ -90,7 +90,7 @@ public:
 	ItemInfoClass();																				// 0x83F490
 	ItemInfoClass(const ItemInfoClass &that);													// 0x83F710
 	virtual ~ItemInfoClass();																		// 0x83F580 (0x83F550)
-	ItemInfoClass &operator=(const ItemInfoClass &that);										// 0x83F7E0
+	const ItemInfoClass &operator=(const ItemInfoClass &that);										// 0x83F7E0  // NAME 5 thunk probable [that 2 builder]: const return on order
 
 	void Reset();																						// 0x83F8A0 (no fields, no effects)  // NAME 2: what it does
 	void Reset_Fields();																				// 0x83F940 (frees the strings)  // NAME 2: what it does

@@ -255,7 +255,7 @@ void LineEffectClass::Unknown_6E5E00(Vector3 *start, Vector3 *end)
 
 
 
-// NOT EXACT: stack slots only (every instruction is the client's once stack offsets are masked; the ax < ay result temporary stores at 0x20 where the client coalesces it into p at 0x2c, 0x6E6406 / 0x6E6434); attempts.py show 0x6E6030
+// 0x6E6030
 void LineEffectClass::Unknown_6E6030(Vector3 *start, Vector3 *end)
 {
 	FAIL_IF(!start || !end) return;
@@ -274,10 +274,11 @@ void LineEffectClass::Unknown_6E6030(Vector3 *start, Vector3 *end)
 			Vector2 vmin;
 			Vector2 vmax;
 			Camera->Get_View_Plane(vmin, vmax);
-			Vector2 half(vmax.X * znear, vmax.Y * znear);
+			Vector2 half = vmax * znear;	// NAME 2 builder
 			float margin = SegLineRObj->Get_Noise_Amplitude();
 			margin += SegLineRObj->Get_Width();
-			Vector3 delta = view_end - view_start;
+			Vector3 delta;	// NAME 2 builder
+			Vector3::Subtract(view_end, view_start, &delta);
 			Vector2 xz(delta.X, delta.Z);
 			xz.Normalize();
 			Vector2 yz(delta.Y, delta.Z);
@@ -302,23 +303,22 @@ void LineEffectClass::Unknown_6E6030(Vector3 *start, Vector3 *end)
 			float ax = (float)fabs(p.X);
 			float ay = (float)fabs(p.Y);
 			if (ax < 1.0f && ay < 1.0f) {
+				Vector2 shift;	// NAME 2 builder
 				if (ax < ay) {
-					p = p / ay - p;
+					shift = p / ay - p;
 				} else {
-					p = p / ax - p;
+					shift = p / ax - p;
 				}
 				if (Is_Flag_Set(16)) {
-					float s = (float)fabs(depth / view_end.Z);
-					p *= s;
-					Vector3 o(p.X * half.X, p.Y * half.Y, 0.0f);
+					shift *= (float)fabs(depth / view_end.Z);
+					Vector3 o(shift.X * half.X, shift.Y * half.Y, 0.0f);	// NAME 2 builder
 					const Matrix3D &tm = Camera->Get_Transform();
 					*start += Vector3(tm[0][0] * o.X + tm[0][1] * o.Y, tm[1][1] * o.Y + tm[1][0] * o.X, tm[2][1] * o.Y + tm[2][0] * o.X);
 				} else {
-					float s = (float)fabs(depth / view_start.Z);
-					p *= s;
+					shift *= (float)fabs(depth / view_start.Z);
 					Vector3 o;
-					o.X = p.X * half.X;
-					o.Y = p.Y * half.Y;
+					o.X = shift.X * half.X;
+					o.Y = shift.Y * half.Y;
 					const Matrix3D &tm = Camera->Get_Transform();
 					*end += Vector3(tm[0][0] * o.X + tm[0][1] * o.Y, tm[1][1] * o.Y + tm[1][0] * o.X, tm[2][1] * o.Y + tm[2][0] * o.X);
 				}

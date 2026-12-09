@@ -25,8 +25,8 @@
 class GadgetProxyClass : public UIMeshBttnClass  // NAME 5 thunk confirmed; was ProxyGadgetClass
 {
 public:
-	GadgetProxyClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask);	// 0x66B240 (UIMeshBttnClass 0x675240 with flags 3)  // NAME 1 [robj, layer, mask, GadgetProxyClass 2]: the base's
-	virtual ~GadgetProxyClass();  // NAME 2 builder: +0x00 0x66B2E0 (deleting 0x66B2B0)
+	GadgetProxyClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask);	// 0x66B240 (UIMeshBttnClass 0x675240 with flags 3)  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1]: non-const LayerClass & on order
+	protected: virtual ~GadgetProxyClass(); public:  // NAME 5 thunk confirmed: +0x00 0x66B2E0 (deleting 0x66B2B0)
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66B390 (the target's slot +0x2C, or the base's without one)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66B320 (the base's, the answer into the target's bit 2; false without a target while the model is hidden)  // NAME 1 [x, y]: the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Set_Target(RenderObjGadgetClass *target);	// +0xA4 0x66B300  // NAME 2: the member it sets; NAME 1 [target]: neutral
@@ -45,7 +45,7 @@ public:
 class RObjProxyGadgetClass : public GadgetProxyClass  // NAME 3 agree qwen+sonnet: neutral (D10): the proxy that shows its target's model
 {
 public:
-	RObjProxyGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask);	// 0x66B4C0 (the base's constructor inline)  // NAME 3 agree qwen+sonnet [robj 1 neutral, layer 1 neutral, mask 1 neutral]: the base's
+	RObjProxyGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask);	// 0x66B4C0 (the base's constructor inline)  // NAME 3 agree qwen+sonnet [robj 1 neutral, layer 1 neutral, mask 1 neutral]: the base's
 	virtual ~RObjProxyGadgetClass();					// +0x00 0x66B560 (deleting 0x66B530)
 	virtual RObjProxyGadgetClass *As_RObjProxyGadget() { return(this); }		// +0x0C 0x66B510 (inline; itself: GadgetClass's slots +0x08 to +0x1C answer 'are you a ...' with the gadget or NULL)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66B5F0 (the target's, at this model's position)  // NAME 1 [position, frame, indicator]: the base's

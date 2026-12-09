@@ -56,7 +56,7 @@ enum { SCENE_ID_INTERFACE = SceneClass::SCENE_ID_LAST + 1 };	// InterfaceSceneCl
 
 // 0x6E0E80
 static void Peek_Back(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSortListClass *list) { dest = Create_Peek(list->Set_Current_Back()); }  // NAME 2 builder [dest 2, list 2]
-static void Peek_End(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSortListClass *list, bool front) {  // NAME 3 agree qwen+sonnet [front 2, dest 2, list 2]
+static void Peek_End(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSortListClass *list, bool front) {  // device (D302): inline-helper, holds 0x6E0E80 0x6B55D0 (written out in its two cases: residue 69; DV5)	// NAME 3 agree qwen+sonnet [front 2, dest 2, list 2]
 	if (front) { dest = Create_Peek(list->Set_Current_Front()); } else { Peek_Back(dest, list); } } LocalInterfaceSort::LocalInterfaceSort(InterfaceMemberClass *ui) : SortList(NULL) {  // NAME 2 builder
 	FAIL_IF(!ui) return;
 	ui = ui->Unknown78;

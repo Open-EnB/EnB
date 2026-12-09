@@ -85,7 +85,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialSkillR
 
 
 
-// Level through Get_Value(): the inline call spends the budget that keeps Cast 0x52F990 out of line, as the client's (three dead reads before, D302)
+// Level through Get_Value(): the inline call spends the budget that keeps Cast 0x52F990 out of line, as the client's
 bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder

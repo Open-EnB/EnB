@@ -7,7 +7,7 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\shared\ro_funcs.h"
 
-WarpGadgetClass::WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :  // NAME 2 builder
+WarpGadgetClass::WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, LayerClass &layer) :  // NAME 2 builder
 	Unknown_671300Class(robj, bar, layer, 0, 0, 3),
 	Bar(Create_Peek(bar)),
 	State(0),

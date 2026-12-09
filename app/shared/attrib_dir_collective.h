@@ -129,7 +129,6 @@ public:
 	// One member: its last values by attribute and its callback (0x1C bytes)
 	struct MemberStruct  // NAME 2: what it holds
 	{
-		MemberStruct();																			// 0x4DD240 (reserve's size() inlined: the .cpp's reserve device)  // NAME 2 builder: the struct's constructor
 		std::hash_map<std::string, float> Values;											// +0x00  // NAME 5 assert: attrib_dir_collective.cpp l.54
 		MemberCallbackClass *Callback;														// +0x18  // NAME 3 agree qwen+sonnet: what it holds
 	};

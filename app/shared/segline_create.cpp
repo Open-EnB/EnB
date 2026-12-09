@@ -80,7 +80,7 @@ void SegmentedLineCreatorClass::Load_From_INI(INIClass *ini, const char *section
 	RefCountPtr<TextureClass> texture;
 	char name[256];
 	if (ini->Get_String(section, "Texture", "", name, 255)) {
-		texture = Create_NEW(AssetManager->Recolor_Texture(name, hsv_shift, MIP_LEVELS_ALL));
+		texture = Create_Get(AssetManager->Recolor_Texture(name, hsv_shift, MIP_LEVELS_ALL));
 	}
 
 	int type = ini->Get_Int(section, "Shader", 0);

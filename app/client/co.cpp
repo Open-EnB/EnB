@@ -205,7 +205,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 	Unknown_6FCB70();
 }
 
-static inline void Attach_To_Bone(RenderObjClass *model, RenderObjClass *object, const char *bone_name)
+static inline void Attach_To_Bone(RenderObjClass *model, RenderObjClass *object, const char *bone_name)	// device (D302): inline-helper, holds 0x6F3810 (written out, a block or one shared local per bone: res 18, PH 2026-12-09)  // NAME 2 builder [model 2, object 2, bone_name 2]: hangs the object on the model's named bone
 {
 	int bone = model->Get_Bone_Index(bone_name);
 	if (bone) {
@@ -417,18 +417,18 @@ void ClientObjectClass::Unknown_20()
 	}
 }
 
-static inline bool Clamp_Changed(float &value, float min, float max)
-{
-	if (value < min) {
-		value = min;
-		return(true);
-	}
-	if (value > max) {
-		value = max;
-		return(true);
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6F3FA0
 // 0x6F3ED0
@@ -539,7 +539,7 @@ float ClientObjectClass::Unknown_6F45E0()
 	}
 	return(Unknown_B93AE4);
 }
-static inline bool Clamp_In_Place(float &value, float min, float max)
+static inline bool Clamp_In_Place(float &value, float min, float max)	// device (D302): inline-helper, holds 0x6F4C20 (written out at 0x6F4C20 as if / else if: res 28, two ifs: res 60, PH 2026-12-09)  // NAME 2 builder [value 2, min 2, max 2]: clamps in place, true when it moved
 {
 	if (value < min) {
 		value = min; return(true);
@@ -614,14 +614,14 @@ done:
 	if (Type == OBJECT_TYPE_PC) {
 		Vector3 pos = tm.Get_Translation();
 		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			if (Clamp_Changed(pos.Z, Client->ZBand.X, Client->ZBand.Y)) {
+			if (Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y)) {
 				tm.Set_Translation(pos);
 			}
 		}
 		bool changed;	// NAME 2 builder: whether the X / Y clamp moved the position
 		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			bool x = Clamp_Changed(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
-			bool y = Clamp_Changed(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
+			bool x = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);  // NAME 2 builder: whether X was clamped
+			bool y = Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);  // NAME 2 builder: whether Y was clamped
 			changed = x | y;
 		} else changed = false;
 		if (changed) { tm.Set_Translation(pos); }
@@ -2385,14 +2385,14 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 	}
 }
 
-inline bool ClientObjectClass::Is_String_Field_Changed(const AuxDataName &name) { return(Find_Changed<DeltaString>(AuxData, name) != NULL); }
-// 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through the inline member above, one level over the changed find)
+
+// 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through co.h's member template Find_Changed_Field, one level over the changed find, as ui_buff 0x561030)
 bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 {
-	if (Is_String_Field_Changed("Owner")
-		|| Is_String_Field_Changed("Name")
-		|| Is_String_Field_Changed("Rank")
-		|| Is_String_Field_Changed("Title")) {
+	if (Find_Changed_Field((const DeltaString *)NULL, "Owner")
+		|| Find_Changed_Field((const DeltaString *)NULL, "Name")
+		|| Find_Changed_Field((const DeltaString *)NULL, "Rank")
+		|| Find_Changed_Field((const DeltaString *)NULL, "Title")) {
 		Get_Display_Name(text);
 		return(true);
 	}
@@ -2486,9 +2486,9 @@ void ClientObjectClass::Unknown_6FFFF0(std::string &text)
 // 0x700400
 bool ClientObjectClass::Unknown_700400()
 {
-	if (Is_String_Field_Changed("GuildName")
+	if (Find_Changed_Field((const DeltaString *)NULL, "GuildName")
 		|| Find_Changed<DeltaTemplate<GuildRankType> >(AuxData, "GuildRank")
-		|| Is_String_Field_Changed("GuildRankName")
+		|| Find_Changed_Field((const DeltaString *)NULL, "GuildRankName")
 		|| Find_Changed<DeltaTemplate<Vector3> >(AuxData, "SameGuildTagColor")
 		|| Find_Changed<DeltaTemplate<Vector3> >(AuxData, "OtherGuildTagColor")) return(true);
 	return(false);

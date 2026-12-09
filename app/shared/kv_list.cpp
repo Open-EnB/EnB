@@ -62,7 +62,7 @@ KVPairClass *KVListClass::Find(const char *key) const
 
 
 
-const char *KVListClass::Get_Type(const char *key)
+const char *KVListClass::Get_Type(const char *key) const
 {
 	if (key == 0) {
 		G_ASSERT(key);

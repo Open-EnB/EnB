@@ -1037,7 +1037,7 @@ void LoginTaskClass::Unknown_76A370()
 						}
 					}
 					info.Set_First_Name(name.c_str(), 1);
-					Unknown_48(&info, &look, -1, 1); name.size();	// dead size() (D130; not the client's): spends VC6's inline budget with the two after the switch
+					Unknown_48(&info, &look, -1, 1); name.size();	// dead size() (D130; not the client's): spends VC6's inline budget with the two after the switch	// device (D302): dead-read, holds 0x76A370 0x42D050 (with the two Galaxies.size() after the switch)
 				} else {
 					Unknown_5C();
 				}
@@ -1055,7 +1055,7 @@ void LoginTaskClass::Unknown_76A370()
 				Show_Message("Couldn't create character for fast start.");
 			}
 			break;
-	} Galaxies.size(); Galaxies.size();	// dead size()s (D130; not the client's): with case 2's they put std::string's assign and ~string's _Tidy out of line as the client (each of the three needed)
+	} Galaxies.size(); Galaxies.size();	// dead size()s (D130; not the client's): with case 2's they put std::string's assign and ~string's _Tidy out of line as the client (each of the three needed)	// device (D302): dead-read, holds 0x76A370 0x42D050
 }
 
 

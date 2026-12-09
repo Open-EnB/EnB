@@ -92,48 +92,6 @@ void UIPTMisClass::One_Time()
 	Initialize();
 }
 
-inline void UIPTMisClass::Create_Rows()
-{
-	char name[32];
-	int i = 0;
-	while (true) {
-		sprintf(name, "Mission%02d_PT_MIS", i);
-		FontSys *mission = TheFontManager->Get_Style(name, ListScreen);
-		if (!mission) break;
-		UIPTMisRowStruct *row = new UIPTMisRowStruct;
-		Rows.push_back(row);
-		row->Mission = mission;
-		sprintf(name, "Request%02d_PT_MIS", i);
-		row->Request = TheFontManager->Get_Style(name, ListScreen);
-		sprintf(name, "Payoutval%02d_PT_MIS", i);
-		row->Payout = TheFontManager->Get_Style(name, ListScreen);
-		i++;
-	}
-}
-
-inline void UIPTMisClass::Create_Buttons()
-{
-	char name[32];
-	if (!ButtonsMade) {
-		unsigned int j;
-		for (j = 0; j < Rows.size(); j++) {
-			sprintf(name, "B%02d", j);
-			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
-			robj->Release_Ref();
-			Unknown64.Unknown_6870E0(button, j + 5, View, 1, 0);
-		}
-		for (j = 0; j < 3; j++) {
-			sprintf(name, "S%02d", j);
-			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
-			robj->Release_Ref();
-			Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
-		}
-		ButtonsMade = true;
-	}
-}
-
 // 0x5DED10
 void UIPTMisClass::Activate()
 {
@@ -143,8 +101,44 @@ void UIPTMisClass::Activate()
 		DescScreen->Add(Layer.Peek_Scene());
 		TheFontManager->Add(ListScreen);
 		TheFontManager->Add(DescScreen);
-		Create_Rows();
-		Create_Buttons();
+		{
+			char name[32];	// NAME 2 builder
+			int i = 0;	// NAME 2 builder
+			while (true) {
+				sprintf(name, "Mission%02d_PT_MIS", i);
+				FontSys *mission = TheFontManager->Get_Style(name, ListScreen);	// NAME 2 builder
+				if (!mission) break;
+				UIPTMisRowStruct *row = new UIPTMisRowStruct;	// NAME 2 builder
+				Rows.push_back(row);
+				row->Mission = mission;
+				sprintf(name, "Request%02d_PT_MIS", i);
+				row->Request = TheFontManager->Get_Style(name, ListScreen);
+				sprintf(name, "Payoutval%02d_PT_MIS", i);
+				row->Payout = TheFontManager->Get_Style(name, ListScreen);
+				i++;
+			}
+		}
+		{
+			char name[32];	// NAME 2 builder
+			if (!ButtonsMade) {
+				unsigned int j;	// NAME 2 builder
+				for (j = 0; j < Rows.size(); j++) {
+					sprintf(name, "B%02d", j);
+					RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);	// NAME 2 builder
+					GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+					robj->Release_Ref();
+					Unknown64.Unknown_6870E0(button, j + 5, View, 1, 0);
+				}
+				for (j = 0; j < 3; j++) {
+					sprintf(name, "S%02d", j);
+					RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);	// NAME 2 builder
+					GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+					robj->Release_Ref();
+					Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
+				}
+				ButtonsMade = true;
+			}
+		}
 		InterfaceMemberClass::Activate();
 		Select_Mission(-1);
 	}

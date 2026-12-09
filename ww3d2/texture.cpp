@@ -588,20 +588,20 @@ void TextureBaseClass::Invalidate()
 //! Set the d3d texture pointer.  Handles ref counts properly.
 /*! 
 */
-void TextureBaseClass::Set_D3D_Base_Texture(IDirect3DBaseTexture8* tex) 
-{ 
-	// (gth) Generals does stuff directly with the D3DTexture pointer so lets
-	// reset the access timer whenever someon messes with this pointer.
-	LastAccessed=WW3D::Get_Sync_Time();
-	
-	if (D3DTexture != NULL) {
-		D3DTexture->Release();
-	}
-	D3DTexture = tex;
-	if (D3DTexture != NULL) {
-		D3DTexture->AddRef();
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 //**********************************************************************************************
@@ -1679,3 +1679,6 @@ unsigned ZTextureClass::Get_Texture_Memory_Usage() const
 //       (see texture.h)
 // EnB: Reordered TextureClass / TextureBaseClass definitions to match client 0x94B020..0x94D1F0 (with extern
 //       forward declarations for the filter tables).
+// EnB: TextureBaseClass::Set_D3D_Base_Texture (line 591 on 2026-12-09): its body blanked, not in the client: no caller,
+//       no copy of its bytes in client.exe, and texture.obj has no room for it (Invalidate 0x94BA10 is followed directly
+//       by Load_Locked_Surface 0x94BA80); the declaration stays

@@ -1,5 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_7cef30.cpp, PROVISIONAL file name (D137; notes at the end)
 #include "unknown_7cef30.h"
+#include "subs_interface.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

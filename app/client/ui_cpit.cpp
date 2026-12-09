@@ -136,12 +136,12 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 	if (avatar && avatar->AuxData) {
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid_Or_Default<DeltaTemplate<bool> >(avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-			if (t) *lock_speed = t->Get_Value();	// (N38 2026-12-06: both finds through auxdata.h's Find_Valid_Or_Default, the marked level that also holds ui_pda_cargo 0x5D0A50 and ui_attrb 0x547FD0: it replaces this line's dead Items.size() read; the client reaches Find<bool> through a template level (N37: safe_cast<bool> 0x584FF0 after the ctype guard, 0x585090 numbering bool with float / int), and its third parameter keeps this function out of Process_Input 0x5806E0)
+			const DeltaTemplate<bool> *t = avatar->AuxData->Find_Valid_Field((const DeltaTemplate<bool> *)NULL, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			if (t) *lock_speed = t->Get_Value();	// (N38 2026-12-06: both finds one level over the set find, AuxDataClass::Find_Valid_Field since DV4 (was auxdata.h's device Find_Valid_Or_Default), the level that also holds ui_pda_cargo 0x5D0A50 and ui_attrb 0x547FD0: it replaces this line's dead Items.size() read; the client reaches Find<bool> through a template level (N37: safe_cast<bool> 0x584FF0 after the ctype guard, 0x585090 numbering bool with float / int), and the level's third parameter (the member's this, the device's default) keeps this function out of Process_Input 0x5806E0)
 		}
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid_Or_Default<DeltaTemplate<bool> >(avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			const DeltaTemplate<bool> *t = avatar->AuxData->Find_Valid_Field((const DeltaTemplate<bool> *)NULL, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) *lock_orient = t->Get_Value();
 		}
 	}
@@ -1863,7 +1863,7 @@ void CockpitInterface::Unknown_583DA0(int arg)
 }
 
 // 0x583DC0: the player's damage texts onto the cockpit (CLIENT_DAMAGE 100), kept in Unknown158 until they finish
-// (the dead size() after the header's push_back spends its nested budget: the client calls the list's _Construct 0x584F90 out of line at both pushes)
+// (the client calls the list's _Construct 0x584F90 out of line at both pushes)
 void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflicted, bool emp)
 {
 	if (text) {

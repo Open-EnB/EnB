@@ -21,7 +21,7 @@
 #include "..\shared\ro_funcs.h"
 
 
-#include "..\shared\auxdata\auxdata.h"
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds alone: the client's galaxy_map_render.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 
 static int SectorNameSortLevel = 9;	// .data 0xB9E934: the sector name's sort level  // NAME 3 agree qwen+sonnet; was Unknown_B9E934: neutral (D10)
 static float Unknown_B9E93C = 1.5f;	// .data 0xB9E93C: how near a gate line picks  // NAME 1: neutral (D10)
@@ -1838,7 +1838,7 @@ float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
 
 static float Unknown_7ADF80(const Vector2 &p, const Vector2 &a, const Vector2 &b);
 // The distance of p from the line a-b (the 2D cross product's side in *side), or from a when a == b
-static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// NAME 3 agree qwen+sonnet; was Unknown_Distance: what it computes
+static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// device (D302): inline-helper, holds 0x7AD850 0x7ADF80 0x577940 (written out at its one site, DV1)	// NAME 3 agree qwen+sonnet [p 2, a 2, b 2, side 2]; was Unknown_Distance: what it computes
 {
 	float dummy;	// the two lengths through Vector2s built from components: the client's inline state for 0x7AD850 (the (a - b) / (p - a) operator forms leave all inline)	// NAME 2 builder: *side's stand-in when the caller passes none
 	if (side == NULL) { side = &dummy; }

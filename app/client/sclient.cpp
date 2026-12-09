@@ -1150,8 +1150,8 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			case 6:
 				if (!Is_In_Space()) {
 					if (CurrentCameraMode == 0) {
-						Unknown28 = !Unknown28;
-						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {	// device (D302): volatile-read x2, holds 0x7436A0 (provisional register pin, workflow.md 3.1.2)
+						bool &bridge = Unknown28; bridge = !bridge;	// NAME 2 builder [bridge 2]: the bridge flag toggled through a reference: VC6 rereads CurrentCameraMode and Unknown28 at the test as the client (DV7 2026-12-09; was two volatile casts, D302)
+						if (CurrentCameraMode == 0 && Unknown28) {
 							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode with bridge.", 0);
 						} else {
 							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode without bridge.", 0);
@@ -1232,14 +1232,14 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 
 
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Find)
-// 0x744560: the client calls safe_cast<DeltaTemplate<int> > out of line in auxdata.h's Find, reached through its set find Find_Valid: one to three inline calls after the find hold it there, and nothing in the bytes says which the client's is (the packet's constructor 0x8AB800 has this one caller; a by-reference Send_Packet does it too but loses seven functions as the tree's send form: attempts.py show 0x744560)
+// 0x744560: the client calls safe_cast<DeltaTemplate<int> > out of line in auxdata.h's Find, reached through the root's Find_Valid_Field (the set find one template level up) (the packet's constructor 0x8AB800 has this one caller; a by-reference Send_Packet does it too but loses seven functions as the tree's send form: attempts.py show 0x744560)
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
 // when the player's ClientSendUITriggers field is set and positive
 void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 
-	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
-	if (t && t->Is_Valid() && t->Get_Value() > 0) {	// device (D302): dead-read (the doubled Is_Valid() test: the set find has made it), holds 0x744560 (without it Cast is inline: residue 7; N36 2026-12-06: Find + Is_Valid() written out, flat or nested, also 7)
+	const DeltaTemplate<int> *t = AuxData->Find_Valid_Field((const DeltaTemplate<int> *)NULL, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
+	if (t && t->Get_Value() > 0) {	// the set find through the root's member template Find_Valid_Field (NULL tag, one template level up: DV7 2026-12-09) keeps Cast out of line as the client; was a dead doubled Is_Valid() test (D302)
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}
 }
@@ -2058,7 +2058,7 @@ ClientObjectClass *SpaceClientClass::Remove_Object(unsigned id)	// NAME 2 builde
 
 
 
-static inline bool Unknown_Chase_Flag(ChaseCameraModuleClass *chase) { return(chase->Unknown34); }	// device (D302): inline-helper, holds 0x744C10	// (inlined: 0x744C10 reads the flag with the chase module kept in ecx, the main view moved from edx)  // NAME 1 neutral [chase 2]: (D10)
+// (0x744C10 reads the chase flag through ChaseCameraModuleClass::Get_Unknown34, inlined: the chase module kept in ecx, the main view moved from edx)
 
 // 0x744C10
 void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
@@ -2067,7 +2067,7 @@ void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (s
 	SimpleSceneClass *scene = NULL;	// NAME 2 builder
 	FAIL_IF(!CameraManager) return;
 	FAIL_IF(!CameraManager->Get_Player_Chase_Camera_Module()) return;
-	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && Unknown_Chase_Flag(CameraManager->Get_Player_Chase_Camera_Module())) {
+	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && CameraManager->Get_Player_Chase_Camera_Module()->Get_Unknown34()) {
 		scene = MainView->Unknown_78();
 	}
 	Bridge->Set_Scene(Create_Peek((RefCountClass *)scene));
@@ -4752,7 +4752,7 @@ void SpaceClientClass::Unknown_74E580(const char *text, const char *type, const 
 enum { ACTIONTYPE_MAX = 2 };							// NAME 2 builder: the assert's (Unknown120C's two queues)
 // 0x74E710 (cpacket.cpp: CONFIRMED_ACTION_OFFER 190): type 0 asks in the current view's dialog, type 1 in the
 // chat panel; the id joins its type's offer queue
-void SpaceClientClass::Unknown_74E710(const std::string &message, int id, int type)
+void SpaceClientClass::Unknown_74E710(const std::string &message, unsigned int id, int type)  // NAME 1 neutral [message 2, id 2, type 2]: the packet's fields
 {
 
 	FAIL_IF(!CurrentView) return;
@@ -4790,7 +4790,7 @@ void SpaceClientClass::Unknown_74E710(const std::string &message, int id, int ty
 	}
 }
 // 0x74EB00 (cpacket.cpp: the confirmed action's timeout 191): the id joins its type's queue, then 0x750210's work
-void SpaceClientClass::Unknown_74EB00(int type, int id)
+void SpaceClientClass::Unknown_74EB00(int type, unsigned int id)  // NAME 1 neutral [type 2, id 2]: the packet's fields
 {
 
 	G_ASSERT(type < ACTIONTYPE_MAX);
@@ -4988,7 +4988,7 @@ void SpaceClientClass::Unknown_74F5C0()
 			Unknown_750210();
 		} else {
 			dialog->Deactivate();
-			std::deque<int> &confirmedlist = Unknown11AC[0]; std::deque<int> &timedlist = Unknown120C[0];	// NAME 1 [timedlist]: 0x74EB00's queue
+			std::deque<unsigned int> &confirmedlist = Unknown11AC[0]; std::deque<unsigned int> &timedlist = Unknown120C[0];	// NAME 1 [timedlist]: 0x74EB00's queue  // NAME 2 builder [confirmedlist]: 0x74E710's queue
 
 
 
@@ -5002,7 +5002,7 @@ void SpaceClientClass::Unknown_74F5C0()
 			if (!confirmedlist.empty()) {
 				int id = confirmedlist.front();
 				confirmedlist.pop_front();
-				std::deque<int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+				std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [it]: the id's place in the timed queue
 				if (it != timedlist.end()) {
 					timedlist.erase(it);
 				}
@@ -5032,7 +5032,7 @@ void SpaceClientClass::Unknown_74FA30()
 	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
-	std::deque<int> &confirmedlist = Unknown11AC[0]; std::deque<int> &timedlist = Unknown120C[0];	// NAME 2 builder [confirmedlist]: the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue
+	std::deque<unsigned int> &confirmedlist = Unknown11AC[0]; std::deque<unsigned int> &timedlist = Unknown120C[0];	// NAME 2 builder [confirmedlist]: the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue
 	if (!timedlist.empty()) {
 		while (strcmp(dialog->Type, "CONFIRMED_ACTION_DIALOG") == 0) {
 
@@ -5047,7 +5047,7 @@ void SpaceClientClass::Unknown_74FA30()
 				timedlist.clear();
 				return;
 			}
-			int id = confirmedlist.front(); std::deque<int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+			int id = confirmedlist.front(); std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [id, it]: the first confirmed id and its place in the timed queue
 			if (it == timedlist.end()) {
 				return;
 			}
@@ -5067,7 +5067,7 @@ void SpaceClientClass::Unknown_74FA30()
 // with the last one
 void SpaceClientClass::Unknown_74FEC0()
 {
-	std::deque<int> &timedlist = Unknown120C[1]; std::deque<int> &confirmedlist = Unknown11AC[1]; ChatPanelInterface *chat_panel = ChatPanel.Peek();	// NAME 2 builder [confirmedlist, chat_panel]: the FAIL_IFs'  // NAME 1 [timedlist]: 0x74EB00's queue
+	std::deque<unsigned int> &timedlist = Unknown120C[1]; std::deque<unsigned int> &confirmedlist = Unknown11AC[1]; ChatPanelInterface *chat_panel = ChatPanel.Peek();	// NAME 2 builder [confirmedlist, chat_panel]: the FAIL_IFs'  // NAME 1 [timedlist]: 0x74EB00's queue
 	FAIL_IF(!chat_panel) return;
 
 	FAIL_IF(chat_panel->Is_Message_Button_Showing() && confirmedlist.empty()) {
@@ -5075,7 +5075,7 @@ void SpaceClientClass::Unknown_74FEC0()
 		return;
 	}
 	if (chat_panel->Is_Message_Button_Showing()) {
-		int id = confirmedlist.front(); std::deque<int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+		int id = confirmedlist.front(); std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [id, it]: the first confirmed id and its place in the timed queue
 		if (it != timedlist.end()) {
 			timedlist.erase(it);
 			confirmedlist.pop_front();
@@ -5180,12 +5180,12 @@ void SpaceClientClass::Unknown_750260(bool reset)
 void SpaceClientClass::Unknown_750800()
 {
 	ChatPanelInterface *panel = ChatPanel.Peek();
-	if (panel && panel->Is_Message_Button_Showing()) { std::deque<int> &confirmedlist = Unknown11AC[1]; std::deque<int> &timedlist = Unknown120C[1];	// NAME 2 builder [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
+	if (panel && panel->Is_Message_Button_Showing()) { std::deque<unsigned int> &confirmedlist = Unknown11AC[1]; std::deque<unsigned int> &timedlist = Unknown120C[1];	// NAME 2 builder [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
 		G_ASSERT(!confirmedlist.empty());
 		if (!confirmedlist.empty()) {
 			int id = confirmedlist.front();
 			confirmedlist.pop_front();
-			std::deque<int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+			std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [it]: the id's place in the timed queue
 			if (it != timedlist.end()) {
 				timedlist.erase(it);
 			}

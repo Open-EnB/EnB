@@ -1,0 +1,28 @@
+HYPOTHESIS = 'tooltip: template Remove with the inline-helper device deleted (order-correct), plus spellings that keep the MemberCallback ctor out of line'
+FILE = 'app/client/tooltip.cpp'
+SYMBOL = 'ToolTipClass::Set_Current_Gadget'
+ADDRESS = 0x6AB930
+_src = open('C:/EnBDevelopment/EnB/.work/wt/IB1/app/client/tooltip.cpp', encoding='utf-8').read().split('\n')
+HELPER = (_src[214] + '\n', '\n')
+assert _src[214].startswith('static inline void Unknown_Remove_Callback')
+CALL = '\t\tRemove_Destroy_Callback(CurGadget, this);\n'
+CB = 'SignalBaseClass::MemberCallback<GadgetClass, ToolTipClass, void (ToolTipClass::*)(DestroyGadgetEvent *, GadgetClass *), DestroyGadgetEvent>'
+def v(s):
+    return [HELPER, (CALL, s)]
+REM = '\t\tGadgetClass::Get_Signal_Map().Remove(CurGadget, this, &ToolTipClass::On_Destroy_Gadget, DestroyGadgetEvent());\n'
+DIS = '\t\tGadgetClass::Get_Signal_Map().disconnect(CurGadget, this, &ToolTipClass::On_Destroy_Gadget, DestroyGadgetEvent());\n'
+XY = ('Vector2 pos(mouse->Unknown14, mouse->Y);', 'Vector2 pos(mouse->Get_X(), mouse->Get_Y());')
+DLY = ('\t\tint delay = gadget->Is_Unknown2C_06() ? 30 : 1200;\n\t\tif (!NoDelayScale', '\t\tint delay = gadget->Unknown2C_06 ? 30 : 1200;\n\t\tif (!NoDelayScale')
+PK_NONAME = ('char *name = CurGadget->Unknown24; client->Send_Packet(&RequestGadgetPacketClass(client->Get_Avatar_ID(), 0x10, name));',
+             'client->Send_Packet(&RequestGadgetPacketClass(client->Get_Avatar_ID(), 0x10, CurGadget->Unknown24));')
+FORMS = {
+    'rem': v(REM),
+    'dis': v(DIS),
+    'tmp_rem': v('\t\tGadgetClass::Get_Signal_Map().Remove(CurGadget, ' + CB + '(this, &ToolTipClass::On_Destroy_Gadget));\n'),
+    'tmp_dis': v('\t\tGadgetClass::Get_Signal_Map().disconnect(CurGadget, ' + CB + '(this, &ToolTipClass::On_Destroy_Gadget));\n'),
+    'local_dis_sameline': v('\t\t' + CB + ' callback(this, &ToolTipClass::On_Destroy_Gadget); GadgetClass::Get_Signal_Map().disconnect(CurGadget, callback);\n'),
+    'rem_xy': v(REM) + [XY],
+    'rem_dly': v(REM) + [DLY],
+    'rem_noname': v(REM) + [PK_NONAME],
+    'rem_noname_dly': v(REM) + [PK_NONAME, DLY],
+}

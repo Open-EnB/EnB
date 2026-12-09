@@ -93,7 +93,7 @@ Rectangle3DClass::Rectangle3DClass(const Rectangle3DClass &src) :
 }
 
 
-Rectangle3DClass &Rectangle3DClass::operator=(const Rectangle3DClass &that)
+Rectangle3DClass &Rectangle3DClass::operator=(const Rectangle3DClass &that)	// 0x6E2740	// NAME 2 builder [that 2]: the copy (asserts)
 {
 	if (this != &that) {
 		DynamicMeshClass::operator=(that);
@@ -123,7 +123,7 @@ void Rectangle3DClass::Notify_Removed(SceneClass *scene)
 	RenderObjClass::Notify_Removed(scene);
 }
 
-void Rectangle3DClass::Set_Color(const Vector4 &color)
+void Rectangle3DClass::Set_Color(Vector4 &color)
 {
 	Change_Vertex_Color(0, color, 0);
 	Change_Vertex_Color(1, color, 0);

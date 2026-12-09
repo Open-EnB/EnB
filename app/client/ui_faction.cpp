@@ -404,7 +404,7 @@ void Unknown58E210Class::Set_Faction(const std::string &faction, float reaction)
 		LoveBar->Force_Value(0.0f);
 		HateBar->Force_Value(-value);
 	}
-	faction.size();		// a dead read (no code): it spends the inline budget so the assign above is called out of line, as in the client
+	faction.size();		// a dead read (no code): it spends the inline budget so the assign above is called out of line, as in the client	// device (D302): dead-read, holds 0x58E740 0x42CAB0 0x42CD30 0x42D120 (DV3 2026-12-09: no real form in 5 tries: the name not a local, a copy, assign(), the name from FactionName, Min / Max for Clamp)
 }
 
 /*

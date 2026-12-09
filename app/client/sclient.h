@@ -127,8 +127,8 @@ public:
 	void Unknown_74BA30(bool request, int starbase_id, int mode);	// 0x74BA30 (cpacket.cpp: STARBASE_SET 79 passes 0, StarbaseID and 0 / 1 / 5 by its exit mode; sbaseview.cpp passes true: STARBASE_REQUEST action 1)  // NAME 1 [request, starbase_id, mode]: what the flag does; what the handler passes
 	void Unknown_750F70(const char *name, int channel);	// 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15 by the channel)  // NAME 1 [name, channel]: what the handler passes
 	void Unknown_74D990(int chat_type, char *text, int a);	// 0x74D990 (cpacket.cpp: MESSAGE_STRING 29 passes 0 last)  // NAME 2 builder [chat_type 2 builder, text 1, a 1]: was color (what MESSAGE_STRING passes)
-	void Unknown_74E710(const std::string &message, int id, int type);	// 0x74E710 (cpacket.cpp: CONFIRMED_ACTION_OFFER 190)  // NAME 1 [message, id, type]: the packet's fields
-	void Unknown_74EB00(int type, int id);				// 0x74EB00 (cpacket.cpp: the confirmed action's timeout 191)  // NAME 1 [type, id]: the packet's fields
+	void Unknown_74E710(const std::string &message, unsigned int id, int type);	// 0x74E710 (cpacket.cpp: CONFIRMED_ACTION_OFFER 190)  // NAME 1 neutral [message 2, id 2, type 2]: the packet's fields
+	void Unknown_74EB00(int type, unsigned int id);				// 0x74EB00 (cpacket.cpp: the confirmed action's timeout 191)  // NAME 1 neutral [type 2, id 2]: the packet's fields
 	void Unknown_751460(int points_total, int points_spent);	// 0x751460 (cpacket.cpp: the referral points 233)  // NAME 1 [points_total, points_spent]: the packet's fields
 	void Unknown_750800();								// 0x750800 (the chat panel's 0x563280, its message button): yes to the oldest type 1 offer
 	void Unknown_7517E0(int a, int b, int c, int d);		// 0x7517E0 (cpacket.cpp: GUILD_PLAYER_PERMISSIONS 210 passes its four fields)  // NAME 1 [a, b, c, d]: neutral
@@ -151,8 +151,8 @@ public:
 	AvatarDescriptionClass *Get_Avatar_Description();		// (inline: the avatar's description from Unknown1394, else NULL; 0x74BFB0 its music race)  // NAME 2 builder: what it returns
 	bool IsInitializing;									// +0x1198 (true)	// NAME 3 agree qwen+sonnet; was Unknown1198
 	std::string Unknown119C;							// +0x119C
-	std::deque<int> Unknown11AC[2];						// +0x11AC (0x30 bytes each: the elements' constructor 0x740AE0, destructor 0x755A10)
-	std::deque<int> Unknown120C[2];						// +0x120C
+	std::deque<unsigned int> Unknown11AC[2];						// +0x11AC (0x30 bytes each: the elements' constructor 0x740AE0, destructor 0x755A10; deque<unsigned int> by thunk order: its 12 named slots land in their near parts, deque<int> / <long> / <unsigned long> miss; 0x74E710 / 0x74EB00 push the id parameter itself, no int temporary)  // NAME 1 [Unknown11AC]: the confirmed actions' ids by type (0x74E710)
+	std::deque<unsigned int> Unknown120C[2];						// +0x120C  // NAME 1 [Unknown120C]: the timed actions' ids by type (0x74EB00)
 	int Unknown126C;									// +0x126C (-1)
 	InputDispatcherClass *Unknown1270;					// +0x1270 Init: the input dispatcher (inpdsp.cpp)
 	LoginUnknown18Class *Mouse;					// +0x1274 Init: the software mouse (0x514FE0)
@@ -208,7 +208,7 @@ public:
 	std::hash_map<unsigned, AvatarClass *> Unknown1394;	// +0x1394 keyed by game id (0x756820: the debug object's)
 	int DockTargetID;									// +0x13AC	// NAME 3 agree qwen+sonnet; was Unknown13AC
 	int Unknown13B0;									// +0x13B0
-	int TractorTargetID;	int Get_Tractor_Target_ID() { return(TractorTargetID); }	// +0x13B4; the getter: one inline layer at camera_manager.cpp's 0x799E40 bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers)	// device (D302): inline-layer, holds 0x799E40 (Client->TractorTargetID read directly loses it; no client name, no out-of-line copy)	// NAME 3 agree qwen+sonnet [TractorTargetID 3 agree, Get_Tractor_Target_ID 2 builder]; was Unknown13B4
+	int TractorTargetID;	int Get_Tractor_Target_ID() { return(TractorTargetID); }	// +0x13B4; the getter: one inline layer at camera_manager.cpp's 0x799E40 bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers)	// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x799E40 needs it: Client->TractorTargetID read directly loses it)	// NAME 3 agree qwen+sonnet [TractorTargetID 3 agree, Get_Tractor_Target_ID 2 builder]; was Unknown13B4
 	int LandTargetID;									// +0x13B8	// NAME 3 agree qwen+sonnet; was Unknown13B8
 	int Unknown13BC;									// +0x13BC
 	bool Unknown13C0;									// +0x13C0

@@ -122,7 +122,8 @@ public:
 	SignalHashMap Map;													// +0x10 (0x18 bytes), by the address of the event's type_info  // NAME 1: what it holds
 };
 
-SignalList &Unknown_4F7F60();											// 0x4F7F60: the function-local static 0xBE57F0
+template <class T> T &Signal_Singleton();	// NAME 2 builder: declaration only in header so callers call out of line (0x4F7EF0 / 0x4F7F60)
+#define Unknown_4F7F60 Signal_Singleton<SignalList>	// 0x4F7F60: the function-local static 0xBE57F0  // NAME 1: neutral (D10)
 
 // The callbacks by the sender: the signal map the events are emitted on (0x28 bytes: GClass's +0x10..+0x38; the
 // function-local static 0xBE57C0 in 0x4F7EF0)
@@ -165,7 +166,8 @@ public:
 	template <class SENDER, class OBJECT, class EVENT>
 	void Remove(SENDER *sender, OBJECT *object, void (OBJECT::*function)(EVENT *, SENDER *), const EVENT &event)
 	{
-		Remove(sender, SignalBaseClass::MemberCallback<SENDER, OBJECT, void (OBJECT::*)(EVENT *, SENDER *), EVENT>(object, function));
+		SignalBaseClass::MemberCallback<SENDER, OBJECT, void (OBJECT::*)(EVENT *, SENDER *), EVENT> callback(object, function);	// NAME 1 [callback 1]: what it is; a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea
+		Remove(sender, callback);
 	}
 
 	void Add(void *sender, SignalBaseClass::CallbackClass *callback) { connect(sender, callback); }
@@ -174,6 +176,6 @@ public:
 	SignalHashMap Map;													// +0x10 (0x18 bytes: GClass's +0x20..+0x38), by the sender  // NAME 1: what it holds
 };
 
-SignalMap &Unknown_4F7EF0();											// 0x4F7EF0: the function-local static 0xBE57C0
+#define Unknown_4F7EF0 Signal_Singleton<SignalMap>	// 0x4F7EF0: the function-local static 0xBE57C0  // NAME 1: neutral (D10)
 
 #endif

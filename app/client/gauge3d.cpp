@@ -182,7 +182,7 @@ Gauge3DClass::Gauge3DClass(const Gauge3DClass &src) :
 
 
 
-Gauge3DClass &Gauge3DClass::operator=(const Gauge3DClass &that)
+Gauge3DClass &Gauge3DClass::operator=(const Gauge3DClass &that)	// 0x6D9A50	// NAME 2 builder [that 2]: the copy (asserts)
 {
 	if (this != &that) {
 		DynamicMeshClass::operator=(that);

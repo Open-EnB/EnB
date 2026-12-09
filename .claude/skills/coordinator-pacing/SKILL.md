@@ -192,6 +192,14 @@ Landing and bring-over (the lander does the landing; these are what you see arou
 - **A batch can lose a function no builder lost alone** (one new declaration in a widely included header flips
   it): the landing's verify is the check that matters. D202: bring-over refuses an address lost outright; D66
   moves and shared holders land, printed, and still need the maintainer's `/accept-d66`.
+- **A checker leases its VM from the pool** like a builder (`pool.py lease`, release after): one that takes the shared
+  default VM without a lease runs on a builder's leased VM (vm_lock serialises it; the builder's measurement stalls).
+  Check at the drain that no VM was used outside its lease.
+- **Run tools from a builder's own worktree, never the main tree:** a `budgetdev.py scan` / `measure` from the main tree
+  writes `docs/data/budget-devices.*` and dirties it, and the next landing refuses at the fast-forward. Discard the
+  generated files (`git checkout --`), tell the builder, regenerate at the drain.
+- **A landing refused at preflight for a conflict in `budgetdev.py`'s EVIDENCE table** (a branch's rows against landed
+  rows): send it back to rebase `--onto` the head and keep both sides' rows; the lander does not resolve it.
 - **D240 losses are the coordinator's call, not the user's:** when a builder reports a client-evidenced form with
   losses it could not regain (its D240 rows: address, file, form, evidence), check that the evidence is client.exe's
   own (a string, RTTI, a symbol, bytes; not EA's later code), then commit one `accepted-corrections.json` entry per
@@ -465,6 +473,7 @@ Gemini 3.8 Flash (high) through the Antigravity CLI runs on the user's Google su
   `.work/coord/agy_report.py RUN_DIR ID`. A stream's final `status: ERROR` with a complete report is not a failure.
 - **A 429** (`RESOURCE_EXHAUSTED`, "Individual quota reached", with a reset time) in a stream stops agy launches until the
   reset. Quotas are per model: Flash only (Opus through agy ran out in one short item).
+- **A hung shell background task holds an agy builder to its print timeout** (a grep left running kept one for over an hour; exit 3): its committed work survives, so read its branch and report before declaring the item lost; briefs say to run long commands in the foreground with a timeout.
 - **Memory and VMs** count as for any builder (3-4 at a time on this host); each works in its own `wt.py` worktree.
 - **Each exit:** log `result.usage` (never the builder's own token figure), land with `wt.py bring-over ID --target
   run/<date>` (several finished at once: `wt.py bring-over A B C --target run/<date>`, one verify;

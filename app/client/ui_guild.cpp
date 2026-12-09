@@ -417,7 +417,7 @@ void GuildInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_81AE
 			if (offline == true && other_offline == false) {
 				continue;
 			}
-			if (wcscoll((const wchar_t *)info->Name.c_str(), (const wchar_t *)other->Name.c_str()) < 0) {
+			if (strcoll(info->Name.c_str(), other->Name.c_str()) < 0) {
 				break;
 			}
 		}

@@ -31,7 +31,7 @@ class SpaceClientClass;
 struct OptionBoolClass  // NAME 5 thunk confirmed; was BoolOptionStruct
 {
 	OptionBoolClass(const char *name, bool value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F7E10
-	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F7F30  // NAME 5 thunk probable; was Get_Name
+	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F7F30  // NAME 5 thunk probable; was Get_Name
 	bool Get_Value() { return(Value); }		// inlined into Save  // NAME 2: what it does
 	void Set_Value(bool value) { Value = value; }		// inlined into Load  // NAME 2: what it does
 
@@ -55,7 +55,7 @@ struct OptionIntClass  // NAME 5 thunk confirmed; was IntOptionStruct
 struct OptionFloatClass  // NAME 5 thunk confirmed; was FloatOptionStruct
 {
 	OptionFloatClass(const char *name, float value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F8090
-	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F8180  // NAME 5 thunk probable; was Get_Name
+	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F8180  // NAME 5 thunk probable; was Get_Name
 	float Get_Value() { return(Value); }		// inline: ui_option_slider.cpp copies it through the FPU (fld / fstp)  // NAME 2: what it does
 	void Set_Value(float value) { Value = value; }		// inlined into Load  // NAME 2: what it does
 

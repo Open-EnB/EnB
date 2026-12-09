@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): a model gadget with modes (PROVISIONAL file, D137). Notes at the end of the file.
 #include "unknown_66b770.h"
 
-RenderObjButtonClass::RenderObjButtonClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags) :  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1, flags 1]
+RenderObjButtonClass::RenderObjButtonClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask, unsigned int flags) :  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1, flags 1]
 	RenderObjGadgetClass(robj, layer, mask),
 	Unknown60(flags)
 {

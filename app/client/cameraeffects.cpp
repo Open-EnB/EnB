@@ -5,9 +5,9 @@
 #include "ww3d.h"
 #include "random.h"
 #include "client.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_interpolator.h"
 #include "..\shared\auxdata\auxdata.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
+#include "..\shared\auxdata\delta_interpolator.h"
+#include "..\shared\unknown_490900.h"	// Unknown_491550 (the point snapped to whole device pixels)
 #include "..\shared\g_assert.h"
 #include "camera.h"
 #include "bridge_int.h"	// the bridge's On_Hit (0x6E2CC0)
@@ -80,7 +80,7 @@ CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *cl
 
 // a shake field of the ship's aux data (0x6E2CC0's four finds, one AuxDataName slot)
 
-static inline void Unknown_Wrap(float &v) { while (v > 12.0f) v -= 12.0f; while (v < -12.0f) v += 12.0f; } void Unknown_491550(float *x, float *y);	// 0x491550 (unknown_490900.cpp: the point snapped to whole device pixels)  // NAME 1: neutral (D10); Unknown_Wrap NAME 1 [v]: neutral (D10), 0x6E2CC0's two loops per axis (inline there)
+static inline void Unknown_Wrap(float &v) { while (v > 12.0f) v -= 12.0f; while (v < -12.0f) v += 12.0f; }	// NAME 1 neutral [v 1]: 0x6E2CC0's two loops per axis (inline there)	// device (D302): inline-layer, holds 0x6E2CC0 (DV3 2026-12-09: the loops written out residue 22, one loop over the axes 112)
 
 // (0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is an inline layer, the budget that keeps the four finds out of line)
 // 0x6E2CC0: the ship's 'Shake.Force*' and 'Shake.Damage' fields start a shake and a jitter; every effect adds to

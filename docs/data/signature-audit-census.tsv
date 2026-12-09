@@ -9,10 +9,14 @@ enum	TargetGeneratorSummaryBF	2	2
 enum	seekdir	2	2	
 enum	DIRECTION	1	1	
 enum	FlagsType	1	1	
+enum	GateReactionEnum	1	1	
 enum	GuildPermissionEnum	1	1	
 enum	HullPreviewStatusEnum	1	1	
 enum	InterruptStateType	1	1	
 enum	LightType	1	1	
+enum	MOBReactionEnum	1	1	
+enum	NPCReactionEnum	1	1	
+enum	PortReactionEnum	1	1	
 enum	RaceType	1	1	
 enum	STATUS	1	1	
 enum	_D3DRENDERSTATETYPE	1	1	

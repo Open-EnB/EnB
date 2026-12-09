@@ -67,7 +67,7 @@ void LightSceneClass::Add_Render_Object(RenderObjClass *obj)
 void LightSceneClass::Remove_Render_Object(RenderObjClass *obj) {
 	SimpleSceneClass::Remove_Render_Object(obj);
 	LightEnvironmentClass *env = Get_Light_Environment(obj); if (env != NULL) { delete env;
-		LightEnvironmentMap.erase(obj); LightEnvironmentMap.size(); }
+		LightEnvironmentMap.erase(obj); LightEnvironmentMap.size(); }	// device (D302): dead-read, holds 0x762410
 }
 
 // @0x762520

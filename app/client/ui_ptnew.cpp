@@ -113,48 +113,6 @@ void UIPTNewClass::One_Time()
 	Initialize();
 }
 
-inline void UIPTNewClass::Make_Rows()
-{
-	char name[32];
-	int i = 0;
-	while (true) {
-		sprintf(name, "Date%02d_PT_NEWS", i);
-		FontSys *date = TheFontManager->Get_Style(name, ListScreen);
-		if (!date) break;
-		UIPTNewRowStruct *row = new UIPTNewRowStruct;
-		Rows.push_back(row);
-		row->Date = date;
-		sprintf(name, "Location%02d_PT_NEWS", i);
-		row->Location = TheFontManager->Get_Style(name, ListScreen);
-		sprintf(name, "Title%02d_PT_NEWS", i);
-		row->Title = TheFontManager->Get_Style(name, ListScreen);
-		i++;
-	}
-}
-
-inline void UIPTNewClass::Make_Buttons()
-{
-	char name[32];
-	if (!ButtonsMade) {
-		unsigned int j;
-		for (j = 0; j < Rows.size(); j++) {
-			sprintf(name, "B%02d", j);
-			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
-			robj->Release_Ref();
-			Unknown64.Unknown_6870E0(button, j + 5, View, 1, 0);
-		}
-		for (j = 0; j < 3; j++) {
-			sprintf(name, "S%02d", j);
-			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
-			robj->Release_Ref();
-			Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
-		}
-		ButtonsMade = true;
-	}
-}
-
 // 0x5DFDE0
 void UIPTNewClass::Activate()
 {
@@ -164,8 +122,44 @@ void UIPTNewClass::Activate()
 		DescScreen->Add(Layer.Peek_Scene());
 		TheFontManager->Add(ListScreen);
 		TheFontManager->Add(DescScreen);
-		Make_Rows();
-		Make_Buttons();
+		{
+			char name[32];	// NAME 2 builder
+			int i = 0;	// NAME 2 builder
+			while (true) {
+				sprintf(name, "Date%02d_PT_NEWS", i);
+				FontSys *date = TheFontManager->Get_Style(name, ListScreen);	// NAME 2 builder
+				if (!date) break;
+				UIPTNewRowStruct *row = new UIPTNewRowStruct;	// NAME 2 builder
+				Rows.push_back(row);
+				row->Date = date;
+				sprintf(name, "Location%02d_PT_NEWS", i);
+				row->Location = TheFontManager->Get_Style(name, ListScreen);
+				sprintf(name, "Title%02d_PT_NEWS", i);
+				row->Title = TheFontManager->Get_Style(name, ListScreen);
+				i++;
+			}
+		}
+		{
+			char name[32];	// NAME 2 builder
+			if (!ButtonsMade) {
+				unsigned int j;	// NAME 2 builder
+				for (j = 0; j < Rows.size(); j++) {
+					sprintf(name, "B%02d", j);
+					RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);	// NAME 2 builder
+					GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+					robj->Release_Ref();
+					Unknown64.Unknown_6870E0(button, j + 5, View, 1, 0);
+				}
+				for (j = 0; j < 3; j++) {
+					sprintf(name, "S%02d", j);
+					RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);	// NAME 2 builder
+					GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+					robj->Release_Ref();
+					Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
+				}
+				ButtonsMade = true;
+			}
+		}
 		InterfaceMemberClass::Activate();
 		Unknown_5E0470();
 	}

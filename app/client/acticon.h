@@ -23,7 +23,7 @@
 class ActionIconClass : public IconClass  // NAME 5 thunk confirmed; was ActionClass
 {
 public:
-	ActionIconClass(int id, INIClass &ini, const char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 1 [id, ini, section]: the base's
+	ActionIconClass(int id, INIClass &ini, char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 5 thunk probable [id 1, ini 1, section 1]: char * on order
 	virtual ~ActionIconClass();  // NAME 2 builder: 0x6766C0 (deleting 0x676690)
 
 	unsigned char Group;								// +0x14 ('Group', 0..255 by the assert's 'group')  // NAME 3 agree qwen+sonnet: the INI entry and the assert

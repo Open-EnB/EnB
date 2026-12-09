@@ -36,7 +36,7 @@ public:
 	void						Load(INIClass &ini, const char *section, const char *prefix);	// 0x4838B0 (spline.cpp: assert 'Size >= 2')
 	void						Save(INIClass &ini, const char *section, const char *prefix);	// 0x483AF0 (spline.cpp)
 // NAME 1 [Evaluate, Get_Value, Find_Index]: what they do (spline.inl, assert line 33)
-	virtual float				Evaluate(float t);	// +0x04 0x481520 (spline.inl)
+	virtual float				Evaluate(float t) { return Get_Value(t); }	// +0x04 0x481520  // NAME 1 [t 2 builder]: the position, 0..1
 	float						Get_Value(float t);	// 0x481960 (spline.inl: the value at t, 0..1, linear between the points)
 	int							Find_Index(float &t);	// 0x4818C0 (spline.inl: the point before t; t becomes the fraction)
 // NAME 1 [Read, Create]: what they do (0x483A20 has no caller: Load 0x4838B0 and Create 0x483BB0 inline it; Create has none)
@@ -185,7 +185,7 @@ public:
 	virtual					~SplineColorArrayClass(void) {}	// +0x00 0x481840 (scalar deleting 0x481810)
 	void						Load(INIClass &ini, const char *section, const char *prefix);	// 0x483DB0 (spline.cpp)
 	void						Save(INIClass &ini, const char *section, const char *prefix);	// 0x483EE0 (spline.cpp)
-	virtual Vector3				Evaluate(float t);	// +0x04 0x481610 (spline.inl)
+	virtual Vector3				Evaluate(float t) { return Get_Value(t); }	// +0x04 0x481610  // NAME 1 [t 2 builder]: the position, 0..1
 	Vector3						Get_Value(float t);	// inlined in 0x4811A0 (spline.inl)
 	static SplineColorArrayClass *	Create(INIClass &ini, const char *section);	// 0x4842E0 (spline.cpp: 'XC', then X, Y, Z)
 // NAME 1: members after their offsets (0x485790, 0x480B10); +0x00 the vtable 0xAE9FB8

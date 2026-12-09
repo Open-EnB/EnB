@@ -16,35 +16,35 @@ DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 }
 
 
-void DeltaItem::Validate()  // NAME 5 thunk confirmed; was Unknown_18
-{
-	ChangeState = DELTA_CHANGED;
-	On_Validate(this);
-}
-
-
-void DeltaItem::Invalidate()  // NAME 5 thunk confirmed; was Unknown_1C
-{
-	ChangeState = DELTA_UNSET;
-	On_Invalidate(this);
-}
-
-
-void DeltaItem::Clear_Changed()  // NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's
-{
-	if (Is_Changed()) {
-		ChangeState = DELTA_APPLIED;
-	}
-}
-
-void DeltaItem::Add_Pairs(KVEncoderClass *)  // NAME 5 thunk probable; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
-{
-}
-
-DeltaContainer *DeltaItem::As_Container()
-{
-	return 0;
-}
+// Validate, Invalidate, Clear_Changed, Add_Pairs, As_Container are inline in delta.h (spacing kept for G_ASSERT line 227).
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 bool DeltaItem::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)  // NAME 2 builder [buf, base]
 {

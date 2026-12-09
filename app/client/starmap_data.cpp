@@ -22,12 +22,12 @@ float Unknown_7BF630();
 
 #include "..\shared\robj2texture.h"
 
-
-
-
-
-
-
+class StarmapRenderObject : public DynamicMeshClass  // NAME 5 thunk confirmed
+{
+public:
+	StarmapRenderObject(int max_polys, int max_verts) : DynamicMeshClass(max_polys, max_verts) {}	// NAME 5 thunk confirmed [max_polys 2, max_verts 2]
+	virtual bool Cast_Ray(RayCollisionTestClass &raytest) { return(false); }	// +0xD0 0x7BF450 (not hit by the mouse)  // NAME 5 thunk confirmed [raytest 2]
+};
 
 
 
@@ -49,7 +49,7 @@ StarmapDataClass::StarmapDataClass(ClientObjectClass *co) :
 	IsUnknownIcon(false)
 {
 	Set_Icon(Unknown_7BF4C0(co));
-	Peek_Client()->ObjectsChanged = true;
+	Peek_Client()->Set_Objects_Changed(true);
 }
 
 // @0x7BE780
@@ -154,12 +154,12 @@ bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &p
 		if (nav->PlayerHasVisited) {
 			if (IsUnknownIcon) {
 				Set_Icon(Unknown_7BF4C0(co));
-				Peek_Client()->ObjectsChanged = true;
+				Peek_Client()->Set_Objects_Changed(true);
 				IsUnknownIcon = false;
 			}
 		} else if (!IsUnknownIcon) {
 			Set_Icon("m_unknown");
-			Peek_Client()->ObjectsChanged = true;
+			Peek_Client()->Set_Objects_Changed(true);
 			IsUnknownIcon = true;
 		}
 	}
@@ -180,12 +180,10 @@ void StarmapDataClass::Set_Icon_Position(const Vector3 &pos, const Vector2 &posi
 		float s = size * Radius;
 		s = s + s;
 		if (Unknown_7BF630() < s) {
-			if (Mesh == NULL) {
+			if (Mesh == NULL)
 				Create_Mesh();
-			}
-			if (Mesh == NULL) {
+			if (Mesh == NULL)
 				return;
-			}
 			if (Mesh->Peek_Scene() == NULL) {
 				Mesh->Add(Peek_Scene());
 			}
@@ -221,12 +219,14 @@ Vector3 StarmapDataClass::Get_Icon_Position()
 	return(Get_Icon_RObj()->Get_Position());
 }
 
-class StarmapRenderObject : public DynamicMeshClass  // NAME 5 thunk confirmed
-{
-public:
-	StarmapRenderObject(int max_polys, int max_verts) : DynamicMeshClass(max_polys, max_verts) {}
-	virtual bool Cast_Ray(RayCollisionTestClass &raytest) { return(false); }	// +0xD0 0x7BF450 (not hit by the mouse)
-};
+
+
+
+
+
+
+
+
 
 
 // @0x7BEF50
@@ -279,7 +279,7 @@ void StarmapDataClass::Create_Mesh()
 	r2t.IsOrtho = true;
 	r2t.Format = WW3D_FORMAT_R5G6B5;
 	Texture = Create_Get(r2t.Render_TextureMap(robj, &sphere));
-	Mesh = Create_NEW((DynamicMeshClass *)new StarmapRenderObject(Unknown_B9F38C, Unknown_B9F390));
+	Mesh = Create_NEW(new StarmapRenderObject(Unknown_B9F38C, Unknown_B9F390));
 	Mesh->Disable_Sort();
 	Mesh->Set_Sort_Level(4);
 	LastSize = -1.0f;
@@ -367,6 +367,11 @@ const int Unknown_B9F390 = 4;
 **	0x7BE620; 0x7BE5A0, before them, closes radar_system_data_cache.cpp (it numbers two locale facets from 0xBE3B44).
 **	Create_Mesh wraps the new mesh with Create_NEW (no Add_Ref: the client's out-of-line copy 0x7BF770 stores the
 **	pointer alone and the caller's operator= adds the one reference).
+**	Mesh is a RefCountPtr<StarmapRenderObject>: the thunk order names ~RefCountPtr<StarmapRenderObject> 0x7BF7A0 (the
+**	constructor's unwind of +0x28) and Create_NEW<StarmapRenderObject> 0x7BF770. The derived type's derived-to-base
+**	conversions at every Mesh-> call grow Set_Icon_Position's inline budget by about two brace pairs: written with
+**	braced Mesh == NULL guards, the 4th Vertex inlines its UV where the client calls 0x6B71E0; any two unbraced
+**	one-statement ifs in the function give the client's code (SM1, run 2026-12-09).
 **	Update_Transform's shader is _PresetAdditive2DShader: 0x7BEC81 copies the preset at 0xC01180, whose bits
 **	ShaderClass's initialiser 0x93B2B0 sets to 0x94037 (source and destination blend ONE: SC_ADD_2D; retail's draw
 **	dump shows SRCBLEND=DESTBLEND=ONE). The picture is RObj2Texture's R5G6B5 texture, which has no alpha: drawn

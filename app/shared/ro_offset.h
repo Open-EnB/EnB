@@ -24,12 +24,12 @@ public:
 
 	Vector3 Offset;											// +0xC4  // NAME 3 agree qwen+sonnet: the class's name; Set_Transform and Set_Position add it
 
-	// 0x47FA00, 0x47FA20
-	virtual int Class_ID(void) const { return(0x10003); }
-	virtual const char *Get_Name(void) const { return("OffsetRenderObjClass"); }
-
 	// The client's asserts fix the layout from here on: Add_Sub_Object and Remove_Sub_Object on lines 49 and 50,
-	// Clone on line 54. What the original had in between is unknown; these lines only keep those numbers.
+	// Clone on line 54; Class_ID 0x47FA00 and Get_Name 0x47FA20 stand between them in the client's emission order
+	// (in-class bodies emit in declaration order). What the original had above is unknown; these lines keep the numbers.
+
+
+
 
 
 
@@ -48,8 +48,8 @@ public:
 	// 0x47F960, 0x47F9B0: on the client's lines 49 and 50
 	virtual int Add_Sub_Object(RenderObjClass *subobj) { G_ASSERT(Proxied); return(Proxied->Add_Sub_Object(subobj)); }
 	virtual int Remove_Sub_Object(RenderObjClass *robj) { G_ASSERT(Proxied); return(Proxied->Remove_Sub_Object(robj)); }
-
-	//
+	virtual int Class_ID(void) const { return(0x10003); }	// 0x47FA00  // NAME 5 thunk confirmed
+	virtual const char *Get_Name(void) const { return("OffsetRenderObjClass"); }	// 0x47FA20  // NAME 5 thunk confirmed
 	// 0x47FA40: on the client's line 54
 	virtual RenderObjClass *Clone(void) const { G_ASSERT(false); return(NULL); }
 };

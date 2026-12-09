@@ -123,7 +123,7 @@ struct BuffElementSortClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (entity_order < 0) {
 			return true;
 		}
-		if (entity_order > 0) {
+		else if (entity_order > 0) {
 			return false;
 		}
 		return stricmp(first_element.SourceObject.c_str(), second_element.SourceObject.c_str()) < 0;
@@ -152,7 +152,7 @@ void BuffDataClass::Sort_Elements()
 
 
 // 0x665A40
-BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, const BuffDataClass &info, RenderObjClass *robj, RenderObjClass *bar_model, const LayerClass &layer) :
+BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, const BuffDataClass &info, RenderObjClass *robj, RenderObjClass *bar_model, LayerClass &layer) :
 	Unknown_671300Class(robj, bar_model, layer, 0, 0, 3),
 	BuffInfo(buffinfo),
 	IsHovered(false),

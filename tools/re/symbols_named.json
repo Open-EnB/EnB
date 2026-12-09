@@ -2225,8 +2225,10 @@
  },
  {
   "address": "0x7BF7A0",
-  "symbol": "??1?$RefCountPtr@VDynamicMeshClass@@@@QAE@XZ",
-  "evidence": "StarmapDataClass::StarmapDataClass 0x7BE640 (also 0x7BE780) (starmap_data.cpp): unwind funclet 0xAD0EE8 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 0x28; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7BF7A0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$RefCountPtr@VStarmapRenderObject@@@@QAE@XZ",
+  "evidence": "StarmapDataClass::StarmapDataClass 0x7BE640 (also 0x7BE780): unwind funclet 0xAD0EE8 destroys the member at +0x28 through it (FD 2026-11-15); thunk order: slot 0x4065C3's near part holds ~RefCountPtr<StarmapRenderObject> (chance 0.00024), ~RefCountPtr<DynamicMeshClass> misses there and lands at 0x51A750: the member is RefCountPtr<StarmapRenderObject>; earlier row: ??1?$RefCountPtr@VDynamicMeshClass@@@@QAE@XZ (StarmapDataClass::StarmapDataClass 0x7BE640 (also 0x7BE780) (starmap_data.cpp): unwind funclet 0xAD0EE8 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 0x28; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7BF7A0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15) (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VDynamicMeshClass@@@@QAE@XZ"
  },
  {
   "address": "0x482F30",
@@ -26151,10 +26153,10 @@
  },
  {
   "address": "0x56CE00",
-  "symbol": "??1?$RefCountPtr@VInterfaceMemberClass@@@@QAE@XZ",
-  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
+  "symbol": "??1?$RefCountPtr@VChatReplyInterface@@@@QAE@XZ",
+  "evidence": "thunk order: slot 0x40D021's current name ~RefCountPtr<ChatReplyInterface> is on order (thunk-names.tsv, confirmed 2026-12-08); ~RefCountPtr<InterfaceMemberClass> is on order at 0x541A10 (slot 0x409AFC); the chat panel's reply list at +0x1E8 is a ChatReplyInterface; earlier row: ??1?$RefCountPtr@VInterfaceMemberClass@@@@QAE@XZ (thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)) (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
   "kind": "function",
-  "replaces": "??1?$RefCountPtr@VInterfaceClass@@@@QAE@XZ"
+  "replaces": "??1?$RefCountPtr@VInterfaceMemberClass@@@@QAE@XZ"
  },
  {
   "address": "0x56D6F0",
@@ -38476,5 +38478,238 @@
   "kind": "vtable",
   "replaces": "??_7LegoOrphanDataClass@ClientLegoImplClass@@6B@",
   "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x6B6050",
+  "symbol": "??0StarbaseViewButton@@QAE@HHHHPAVStarbaseViewClass@@@Z",
+  "replaces": "??0UIStarbaseGadget6B6050Class@@QAE@HHHHPAVStarbaseViewClass@@@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B60A0",
+  "symbol": "?Unknown_1C@StarbaseViewButton@@UAEPAVGadgetClass@@XZ",
+  "replaces": "?Unknown_1C@UIStarbaseGadget6B6050Class@@UAEPAVGadgetClass@@XZ",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B60C0",
+  "symbol": "??_GStarbaseViewButton@@UAEPAXI@Z",
+  "replaces": "??_GUIStarbaseGadget6B6050Class@@UAEPAXI@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B60F0",
+  "symbol": "??1StarbaseViewButton@@UAE@XZ",
+  "replaces": "??1UIStarbaseGadget6B6050Class@@UAE@XZ",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B6110",
+  "symbol": "?Action@StarbaseViewButton@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "replaces": "?Unknown_2C@UIStarbaseGadget6B6050Class@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B6130",
+  "symbol": "?Clicked_On@StarbaseViewButton@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "replaces": "?Unknown_34@UIStarbaseGadget6B6050Class@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0xAFE174",
+  "symbol": "??_7StarbaseViewButton@@6B@",
+  "kind": "vtable",
+  "replaces": "??_7UIStarbaseGadget6B6050Class@@6B@",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x823F70",
+  "symbol": "??0DebugConnection@@QAE@PAVConnectionClass@@PBD@Z",
+  "kind": "function",
+  "replaces": "??0LogConnectionClass@@QAE@PAVConnectionClass@@PBD@Z",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0x824180",
+  "symbol": "??_GDebugConnection@@UAEPAXI@Z",
+  "kind": "function",
+  "replaces": "??_GLogConnectionClass@@UAEPAXI@Z",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0x8241B0",
+  "symbol": "??1DebugConnection@@UAE@XZ",
+  "kind": "function",
+  "replaces": "??1LogConnectionClass@@UAE@XZ",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0xB086C4",
+  "symbol": "??_7DebugConnection@@6B@",
+  "kind": "vtable",
+  "replaces": "??_7LogConnectionClass@@6B@",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0x7C9CD0",
+  "symbol": "??0GameDispatchBaseClass@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??0Unknown_7C9CD0Class@@QAE@XZ",
+  "evidence": "our source's class name (settings_store.h GameDispatchBaseClass, NAME 2 builder), so fnorder can place it; interim: the thunk order fits neither name (0 of 3 for both, FO4 2026-12-09)"
+ },
+ {
+  "address": "0x7CD730",
+  "symbol": "??_GGameDispatchBaseClass@@UAEPAXI@Z",
+  "kind": "function",
+  "replaces": "??_GUnknown_7C9CD0Class@@UAEPAXI@Z",
+  "evidence": "our source's class name (settings_store.h GameDispatchBaseClass, NAME 2 builder), so fnorder can place it; interim: the thunk order fits neither name (0 of 3 for both, FO4 2026-12-09)"
+ },
+ {
+  "address": "0xB07368",
+  "symbol": "??_7GameDispatchBaseClass@@6B@",
+  "kind": "vtable",
+  "replaces": "??_7Unknown_7C9CD0Class@@6B@",
+  "evidence": "our source's class name (settings_store.h GameDispatchBaseClass, NAME 2 builder), so fnorder can place it; interim: the thunk order fits neither name (0 of 3 for both, FO4 2026-12-09)"
+ },
+ {
+  "address": "0x7A05A0",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79D250",
+  "symbol": "?Instance@?$DataBinderClass@PBVClientObjectClass@@@@SAAAV1@XZ",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Instance@?$DataBinderClass@PAVClientObjectClass@@@@SAAAV1@XZ"
+ },
+ {
+  "address": "0x7A02D0",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVNavigationDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVNavigationDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79FF80",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVStarmapDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVStarmapDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79D2C0",
+  "symbol": "??1?$DataBinderClass@PBVClientObjectClass@@@@QAE@XZ",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "??1?$DataBinderClass@PAVClientObjectClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x79FF00",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79F860",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z"
+ },
+ {
+  "address": "0x7A0620",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVEmoteDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVEmoteDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79FBB0",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79FC30",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVGutterDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVGutterDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79F8E0",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVRadarDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVRadarDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z"
+ },
+ {
+  "address": "0x7A0250",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z"
+ },
+ {
+  "address": "0xA297A7",
+  "symbol": "_strcoll",
+  "replaces": "_wcscoll",
+  "evidence": "its C-locale fallback calls strcmp 0xA34860 and its compare __crtCompareStringA 0xA2D616 (wcscoll's would be wcscmp and __crtCompareStringW, neither in client.exe); strcoll and wcscoll are the same bytes apart from those relocations, so the exact match took either name (IM2, 2026-12-09)"
+ },
+ {
+  "address": "0x51A750",
+  "symbol": "??1?$RefCountPtr@VDynamicMeshClass@@@@QAE@XZ",
+  "evidence": "thunk order: slot 0x413732's near part holds ~RefCountPtr<DynamicMeshClass> (chance of a false near hit 0.0003), ~RefCountPtr<RenderObjClass> misses there and is on order at 0x4740B0 (slot 0x40E2D2); identical code (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VRenderObjClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x7BF770",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VStarmapRenderObject@@@@PAVStarmapRenderObject@@@Z",
+  "evidence": "thunk order: slot 0x40F95C's near part holds Create_NEW<StarmapRenderObject> (chance 0.0003), Create_NEW<DynamicMeshClass> misses there and is on order at 0x51A720; its one caller is StarmapDataClass::Create_Mesh 0x7BEF50 (new StarmapRenderObject) (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VDynamicMeshClass@@@@PAVDynamicMeshClass@@@Z"
+ },
+ {
+  "address": "0x474080",
+  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VRenderObjClass@@@@PAVRenderObjClass@@@Z",
+  "evidence": "thunk order: slot 0x412797 -> Create_Get<RenderObjClass> is on order (thunk-names.tsv, confirmed); Create_NEW<RenderObjClass> is on order at 0x47D2E0 (slot 0x407C11); Create_Get and Create_NEW compile to the same bytes (neither adds a reference) (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VRenderObjClass@@@@PAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6A25B0",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VHAnimClass@@@@PAVHAnimClass@@@Z",
+  "evidence": "thunk order: slot 0x4115D1 -> Create_NEW<HAnimClass> is on order (thunk-names.tsv, confirmed 2026-12-08); Create_Get<HAnimClass> is on order at 0x57B6B0 (slot 0x40E101); identical code (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VHAnimClass@@@@PAVHAnimClass@@@Z"
+ },
+ {
+  "address": "0x6A25E0",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VAudibleSoundClass@@@@PAVAudibleSoundClass@@@Z",
+  "evidence": "thunk order: slot 0x416E37 -> Create_NEW<AudibleSoundClass> is on order (thunk-names.tsv, confirmed 2026-12-08); Create_Get<AudibleSoundClass> is on order at 0x64EF90 (slot 0x40C5B3); identical code (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VAudibleSoundClass@@@@PAVAudibleSoundClass@@@Z"
+ },
+ {
+  "address": "0x51A6F0",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VTextureClass@@@@PAVTextureClass@@@Z",
+  "evidence": "thunk order: slot 0x4184A3's near part holds Create_NEW<TextureClass> (chance 0.0003), Create_Get<TextureClass> misses there and is on order at 0x47D010 (slot 0x40DF3A); identical code (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VTextureClass@@@@PAVTextureClass@@@Z"
+ },
+ {
+  "address": "0x8251A0",
+  "symbol": "??1PacketStatsConnection@@UAE@XZ",
+  "evidence": "thunk order: slot 0x40900C's near part holds ~PacketStatsConnection (10 names of dbgconn's destructors tried, chance of a false near hit 0.004); it follows PacketStatsConnection's ??_G 0x825170; ~ForwardingConnectionClass misses there and stays at 0x821E70; the same code (the empty body inlines the base's) (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "??1ForwardingConnectionClass@@UAE@XZ"
+ },
+ {
+  "address": "0x7589C0",
+  "symbol": "?_Construct@std@@YAXPAIABI@Z",
+  "evidence": "thunk order: slot 0x419178's near part holds _Construct<unsigned int> (sclient's 4 _Construct instances tried, chance 0.0012), _Construct<int> misses there; its callers are SpaceClientClass's 0x74E710 / 0x74EB00; identical code (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAHABH@Z"
+ },
+ {
+  "address": "0x6B2070",
+  "symbol": "?copy@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PBV21@0PAV21@@Z",
+  "evidence": "thunk order: slot 0x412111's near part holds copy<const string *, string *> (ui_gm_edit_inv's one copy instance, chance 0.00024), copy<string *, string *> misses there and is on order at 0x433540 (slot 0x40D161); identical code (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
+  "kind": "function",
+  "replaces": "?copy@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PAV21@00@Z"
  }
 ]

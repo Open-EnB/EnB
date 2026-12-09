@@ -214,7 +214,7 @@ std::istream &operator>>(std::istream &is, MoneyType &money)	// NAME 2 builder [
 // @0x4F09E0
 std::ostream &operator<<(std::ostream &os, const MoneyType &money)	// NAME 2 builder [os 2, money 2]
 {
-	os << money.Amount_As_Text(false).c_str();
+	os << money.Amount_As_Text(false);
 	return os;
 }
 

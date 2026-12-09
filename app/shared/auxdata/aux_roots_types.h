@@ -56,17 +56,17 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 
 
 
-// NAME 5: the client's Get_Type_Name string 'WW3DLightAttenuationType' (KVPair vtable 0xB01B78, 0x708520 inline), leaf vtable 0xB0100C
-enum WW3DLightAttenuationType	// vtable 0xB0100C, 4 bytes
-{
-	LIGHT_ATTENUATION_NONE = 0,	// NAME 2 builder: 'None' of 0xBA89C8
-	LIGHT_ATTENUATION_3DSMAX,	// NAME 2 builder: '3DSMAX' of 0xBA89C8
-	LIGHT_ATTENUATION_OPENGL_SIMPLE,	// NAME 2 builder: 'OpenGLSimple' of 0xBA89C8
-	LIGHT_ATTENUATION_OPENGL_FULL	// NAME 2 builder: 'OpenGLFull' of 0xBA89C8
-};
-inline const char *Type_Name(WW3DLightAttenuationType) { return "WW3DLightAttenuationType"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
-bool String_To_Value(const char *text, WW3DLightAttenuationType *value);	// 0x82F180
-char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value);	// 0x82F1D0
+#include "..\..\client\unknown_82ecb0.h"	// WW3DLightAttenuationType and its converters 0x82F180 / 0x82F1D0 (KVPair vtable 0xB01B78)
+
+
+
+
+
+
+
+
+
+
 // leaf vtable 0xB011D4's value type is unsigned int: its KVAccessorClass table 0xAEB258 (slot 0 KVAccessorClass<unsigned int>'s ??_G) is stored by 0x706D80
 #include "..\..\common\manufacturing_defs.h"	// the subcategory, mode, validity and difficulty types (vtables 0xB0122C, 0xB013EC, 0xB01394, 0xB0133C) and their converters
 inline const char *Type_Name(UnknownB0122CEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708690 says 'int'  // NAME 2 builder: the pairs' type-name overload
@@ -117,12 +117,12 @@ inline const char *Type_Name(ItemStateEnum) { return "ItemStateEnum"; }	// the c
 
 
 
-// NAME 5: the client's Get_Type_Name string 'ProjectedDecalClass' (KVPair vtable 0xB01D00, 0x708C60 inline), leaf vtable 0xB01A40; member ProjDecalAssetID from 0x7633E0 FAIL_IF
-struct ProjectedDecalClass { float F00; float F04; float F08; int ProjDecalAssetID; float F10; ProjectedDecalClass() : F00(1.0f), F04(0.0f), F08(0.0f), ProjDecalAssetID(-1), F10(0.0f) {} ProjectedDecalClass(const ProjectedDecalClass &v) { F00 = v.F00; F04 = v.F04; F08 = v.F08; ProjDecalAssetID = v.ProjDecalAssetID; F10 = v.F10; } ProjectedDecalClass &operator=(const ProjectedDecalClass &v) { F00 = v.F00; F04 = v.F04; F08 = v.F08; ProjDecalAssetID = v.ProjDecalAssetID; F10 = v.F10; return *this; } };	// vtable 0xB01A40, 20 bytes, constructed {1.0f, 0.0f, 0.0f, -1, 0.0f} (0x705640; Ship 0x6F70BE stores the zeros as immediates among register zeros: floats, workflow.md 3.1)
-inline bool operator!=(const ProjectedDecalClass &a, const ProjectedDecalClass &b) { return !bool(a.F00 == b.F00 && a.F04 == b.F04 && a.F08 == b.F08 && a.ProjDecalAssetID == b.ProjDecalAssetID && a.F10 == b.F10); }	// Is_Changed 0x708CF0 materialises the equality (mov eax, 1) and negates it (test al, al / sete): the bool() conversion; a separate operator== leaves no aux pad window
-inline const char *Type_Name(const ProjectedDecalClass &) { return "ProjectedDecalClass"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
-inline char *Value_To_String(char *buf, int, const ProjectedDecalClass &value) { sprintf(buf, "%f,%f,%f,%d,%f", value.F00, value.F04, value.F08, value.ProjDecalAssetID, value.F10); return buf; }
-inline bool String_To_Value(const char *text, ProjectedDecalClass *value) { return sscanf(text, "%f,%f,%f,%d,%f", &value->F00, &value->F04, &value->F08, &value->ProjDecalAssetID, &value->F10) == 5; }
+#include "aux_projected_decal.h"	// ProjectedDecalClass and its converters (KVPair vtable 0xB01D00)
+
+
+
+
+
 #include "..\..\common\prof.h"	// leaf vtable 0xB03588's value type: KVAccessorClass table 0xAEC9C8 is stored by both ~KVPointerAccessor<ProfessionType> 0x4F76E0 and this accessor's destructor 0x7595F0
 #include "..\..\common\race.h"	// leaf vtable 0xB035E0's value type: KVAccessorClass table 0xAEC9DC is shared with shipcust_desc's RaceType accessor likewise
 // the profession's and race's pairs name their type from the saved value (prof.cpp 0x848CA0, race.cpp 0x848FF0: kv_pair.h's Get_Type_Name passes it)

@@ -52,7 +52,7 @@ public:
 	LookupTableSetClass();																			// 0x4ECC10	// NAME 3 agree qwen+sonnet
 	protected: virtual ~LookupTableSetClass();																// 0x4ECE50
 
-	public: float Lookup(const std::string &name, float index);									// 0x4ED0B0  // NAME 2: what it does
+	public: float Lookup(const std::string &name, float index) const;									// 0x4ED0B0  // NAME 5 thunk probable [name 2 builder, index 2 builder]: const on order
 	RefCountPtr<LookupTableClass> Get_Table(const std::string &name);							// 0x4ED220  // NAME 5 thunk probable [name 2] ; was Get
 
 	static RefCountPtr<LookupTableSetClass> Create(const std::string &filename);		// 0x4EC7D0  // NAME 5 thunk probable [filename 2] ; was Load

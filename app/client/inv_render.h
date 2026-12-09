@@ -42,7 +42,7 @@ public:
 	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 2 builder: the assert '!Peek_Inv_Data()->Get_Client()'
 	void Set_Level(int value);											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
-	void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x68EAE0 (onto or off the container; the client's is protected, ?Set_Indicator@InventoryRenderClass@@IAEX_NABV?$RefCountPtr@VRenderObjClass@@@@@Z: public here for 0x68C6B0's file-static layer)  // NAME 5 thunk probable [on 1, robj 1]; was Unknown_68EAE0
+	protected: void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj); friend void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable); public:	// 0x68EAE0 (onto or off the container; protected, with Set_Cannot_Use_Indicator a friend)  // NAME 5 thunk probable [on 1, robj 1]; was Unknown_68EAE0
 	void Unknown_68EB10(ItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
 
 	FontSys *LevelFont;														// +0x2C ('INVENTORY_LEVEL')  // NAME 3 agree qwen+sonnet; was LevelText: its string template
@@ -72,7 +72,7 @@ public:
 class InvEquipRenderClass : public InventoryRenderClass  // NAME 5 thunk confirmed; was Unknown68DC20Class
 {
 public:
-	InvEquipRenderClass();  // NAME 2 builder: 0x68DC20
+	protected: InvEquipRenderClass(); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); public:  // NAME 5 thunk confirmed: 0x68DC20, protected constructor with factory 0x6A90A0 a friend
 	virtual ~InvEquipRenderClass();  // NAME 2 builder: +0x04 0x68E120 (deleting 0x68DC90)
 	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 5 thunk probable; was Unknown_08
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510

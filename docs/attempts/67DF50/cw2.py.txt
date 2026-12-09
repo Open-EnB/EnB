@@ -1,0 +1,66 @@
+HYPOTHESIS = 'chat_window: Fonts.clear() (order-correct) plus a spelling that spends the dtor budget like the client'
+FILE = 'app/client/chat_window.cpp'
+SYMBOL = 'ChatWindowClass::~ChatWindowClass'
+ADDRESS = 0x67DF50
+H = 'app/client/chat_window.h'
+CLEAR = ('\tFonts.erase(Fonts.begin(), Fonts.end());\n}', '\tFonts.clear();\n}')
+SL_OLD = '''		if (Line.Peek()) {
+			Line = line;
+			if (Line.Peek()) {
+				Line->Set_Flag_1();
+			}
+			Remove();
+		}
+	}
+
+	void Set_Line_Always'''
+def sl(new):
+    return (H, SL_OLD, new + '''
+
+	void Set_Line_Always''')
+FF_OLD = '''		FAIL_IF(!font_ptr) continue;
+		font_ptr->Set_Line(RefCountPtr<ChatLineData>());'''
+FORMS = {
+    'clear': [CLEAR],
+    'sl_bool': [CLEAR, sl('''		if (Line) {
+			Line = line;
+			if (Line) {
+				Line->Set_Flag_1();
+			}
+			Remove();
+		}
+	}''')],
+    'sl_bool2': [CLEAR, sl('''		if (Line.Peek()) {
+			Line = line;
+			if (Line) {
+				Line->Set_Flag_1();
+			}
+			Remove();
+		}
+	}''')],
+    'sl_peek_arrow': [CLEAR, sl('''		if (Line.Peek()) {
+			Line = line;
+			if (Line.Peek()) {
+				Line.Peek()->Set_Flag_1();
+			}
+			Remove();
+		}
+	}''')],
+    'sl_null': [CLEAR, sl('''		if (Line.Peek() != NULL) {
+			Line = line;
+			if (Line.Peek() != NULL) {
+				Line->Set_Flag_1();
+			}
+			Remove();
+		}
+	}''')],
+    'ff_noref': [CLEAR, (FF_OLD, '''		FAIL_IF(!*it) continue;
+		(*it)->Set_Line(RefCountPtr<ChatLineData>());''')],
+    'ff_null': [CLEAR, (FF_OLD, '''		FAIL_IF(!font_ptr) continue;
+		font_ptr->Set_Line(NULL);''')],
+    'ff_peek': [CLEAR, (FF_OLD, '''		FAIL_IF(!font_ptr) continue;
+		font_ptr.Peek()->Set_Line(RefCountPtr<ChatLineData>());''')],
+    'dt_scene_clear': [CLEAR, ('\tScene = NULL;\n\tSlider = NULL;', '\tScene.Clear();\n\tSlider = NULL;')],
+    'dt_scene_tmp': [CLEAR, ('\tScene = NULL;\n\tSlider = NULL;', '\tScene = RefCountPtr<SceneClass>();\n\tSlider = NULL;')],
+    'dt_noslider': [CLEAR, ('\tScene = NULL;\n\tSlider = NULL;', '\tScene = NULL;\n\tSlider = 0;')],
+}

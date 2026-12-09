@@ -20,7 +20,17 @@ class FnOrder(unittest.TestCase):
         rows = {r[0]: r for r in F.survey(units, addresses)}
         self.assertEqual(rows['a'][1:3], (0x10, 3))             # _$E4 is every unit's: it places nothing
         self.assertEqual(rows['a'][3], [(0x30, '?Inl')])
-        self.assertEqual(rows['b'][1:], (0x40, 1, []))          # ?Inl's address lies in a's window
+        self.assertEqual(rows['b'][1:], (0x40, 1, [], []))      # ?Inl's address lies in a's window
+
+    def test_ambiguous(self):
+        # ?Dup has two client addresses (an identical-code instance named twice): out of place it is ambiguous,
+        # and it does not push a one-address symbol out of the run
+        units = {'a': [('?A1', True), ('?A2', True), ('?Dup', False), ('?A3', True)]}
+        addresses = {'?A1': [0x10], '?A2': [0x20], '?A3': [0x30], '?Dup': [0x18, 0x5]}
+        name, lo, placed, out, ambiguous = F.survey(units, addresses)[0]
+        self.assertEqual((placed, out, ambiguous), (4, [], [(0x18, '?Dup')]))
+        addresses['?Dup'] = [0x28, 0x5]                       # fits between its neighbours: neither
+        self.assertEqual(F.survey(units, addresses)[0][3:], ([], []))
 
     def test_cause(self):
         self.assertEqual(F.cause('??_GRenderObjClass@@UAEPAXI@Z'), 'special member')

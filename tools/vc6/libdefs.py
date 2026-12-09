@@ -193,7 +193,7 @@ APP_YX_STRETCHES = {
         'app/main/unknown_445560.cpp', 'app/shared/unknown_445740.cpp',
         'app/shared/fp_ita.cpp', 'app/shared/fp_tt.cpp', 'app/shared/dynamic_obj.cpp',
     ),
-    'render': (  # 0x457B60-0x498C10 (31 units; fnorder 248 -> ~85; landdmap unsettled)
+    'render': (  # 0x457B60-0x498C10 (31 units; fnorder 248 -> ~85; landdmap with <d3dx8.h> first, 2026-12-09)
         'app/shared/rs.cpp', 'app/shared/unknown_458710.cpp', 'app/shared/rs_eff_p.cpp',
         'app/shared/rs_hanim.cpp', 'app/shared/unknown_45a090.cpp', 'app/shared/rs_list.cpp',
         'app/shared/unknown_45d840.cpp', 'app/shared/rs_proj_sup.cpp', 'app/shared/unknown_45e3f0.cpp',
@@ -208,7 +208,7 @@ APP_YX_STRETCHES = {
     ),
 }
 APP_YX = {'app': ('input', 'fp', 'render')}
-APP_YX_EXCLUDE = ('app/shared/landdmap.cpp',)
+APP_YX_EXCLUDE = ()
 APP_YX_EXTRA = ()
 
 FILE_FLAGS = {('wwlib', 'rawfile.cpp'): vc6.DEFAULT_FLAGS + ' /GX'}

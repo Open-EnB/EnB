@@ -1,5 +1,6 @@
 // Earth & Beyond client (reconstruction): app\input\winmsg.cpp (PROVISIONAL name). Notes at the end of the file.
 #include "winmsg.h"
+#include <windows.h>
 #include "..\..\wwlib\slist.h"
 
 // One handler of a message (8 bytes)
@@ -54,4 +55,10 @@ int Unknown_42FBA0(int message, int wparam, int lparam)
 **	wParam, lParam) through the two-argument type the callers declare.
 **	Forms that matched: 0x42F940 with the entry's constructor in the Add_Head call (new's null test
 **	and Add_Head's merge; assigning the members after new keeps Add_Head out of line).
+**	<windows.h> ahead of slist.h (builder YX3): the file is in the input /YX stretch and creates its
+**	own precompiled header, whose inline bodies come out late by the inline functions ahead of them;
+**	windows.h's put ~LockClass 0x42FCF0 (mutex.h) where the client has it. inpkeys.cpp fits with the same
+**	first include; measured as 14-22 inline definitions ahead of mutex.h (pchorder.py variants). Not first:
+**	<windows.h> then "winmsg.h" are w32window.cpp's leading lines, so in an alphabetical build this file
+**	would use w32window's .pch (in place, no lag) and lose the fit; after "winmsg.h" it fits in both orders.
 */

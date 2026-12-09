@@ -14,6 +14,8 @@
 #include "co.h"
 #include "..\shared\dynamic_obj.h"
 
+extern int Frame_Toggle;  // NAME 1: observer.h frame toggle
+
 // type 24's base (constructor 0x70DBC0, vtables 0xB02084 / 0xB0206C / 0xB020E4; 0x20C bytes): a ClientObjectClass that
 // is also a proximity object, with two transforms indexed by the frame toggle 0xBE350C
 class ClientProximityObjectClass : public ClientObjectClass, public DynamicObjectClass  // NAME 5 thunk confirmed
@@ -22,27 +24,27 @@ public:
 	ClientProximityObjectClass(ClientClass *client, int type, unsigned id);	// 0x70DBC0  // NAME 1 [client, type, id]: as the base's
 	virtual ~ClientProximityObjectClass();						// +0x00 0x70E0C0 (scalar deleting 0x70E090; thunks 0x70E2A0, 0x70E2B0)
 	virtual void Unknown_20();							// +0x20 0x70E150 (this frame's transform from slot +0x4C, then the base's update)
-	virtual Vector3 Unknown_24();						// +0x24 0x70DD40 (the base's; also the proximity object's +0x34, thunk 0x70E2C0)
-	virtual Vector3 Unknown_2C();						// +0x2C 0x70DDE0 (the base's; also the proximity object's +0x40, thunk 0x70E2D0)
-	virtual float Get_Radius();							// +0x30 0x70DCD0 (Radius)  // NAME 5 thunk probable
-	virtual void Set_Radius(float radius);				// +0x34 0x70DCF0 (the base's, and the proximity object's +0x04 member)	// NAME 5 thunk confirmed [radius 3 agree]; was Unknown_34
-	virtual int Unknown_40();							// +0x40 0x70DCB0 (this)
-	virtual Vector3 Unknown_48();						// +0x48 0x70DD70 (slot +0x4C's x axis)
-	virtual Matrix3D Unknown_4C();						// +0x4C 0x70DDB0 (the base's slot +0x28 with thrust)
+	virtual DynamicObjectClass *As_Dynamic_Object() { return(this); }	// +0x04 0x70DC90  // NAME 2 builder
+	virtual int Unknown_40() { return((int)this); }		// +0x40 0x70DCB0  // NAME 1: slot +0x40
+	virtual float Get_Radius() { return(Radius); }		// +0x30 0x70DCD0  // NAME 5 thunk probable
+	virtual void Set_Radius(float radius) { DynamicObjectClass::Unknown04 = radius; ClientObjectClass::Set_Radius(radius); }	// +0x34 0x70DCF0  // NAME 5 thunk confirmed [radius 3 agree]
+	virtual const char *Get_Name() { return("Unnamed ClientProximityObject"); }	// +0x30 0x70DD20  // NAME 5 thunk confirmed
+	virtual Vector3 Unknown_24() { return(ClientObjectClass::Unknown_24()); }		// +0x24 0x70DD40  // NAME 1: slot +0x24
+	virtual Vector3 Unknown_48() { return(Unknown_4C().Get_X_Vector()); }			// +0x48 0x70DD70  // NAME 1: slot +0x48
+	virtual Matrix3D Unknown_4C() { return(ClientObjectClass::Unknown_28(true)); }	// +0x4C 0x70DDB0  // NAME 1: slot +0x4C
+	virtual Vector3 Unknown_2C() { return(ClientObjectClass::Unknown_2C()); }		// +0x2C 0x70DDE0  // NAME 1: slot +0x2C
 
-	virtual DynamicObjectClass *As_Dynamic_Object();  // NAME 2 builder: +0x04 0x70DC90 (this)
 	virtual unsigned Unknown_Dyn1C();					// +0x1C 0x70E1F0 (the client's +0x10BC / 100)
 	virtual int Get_Type();						// +0x20 0x70E220 (Type)	// NAME 5 thunk probable; was Unknown_Dyn20
-	virtual const char *Get_Name();				// +0x30 0x70DD20 ('Unnamed ClientProximityObject')  // NAME 5 thunk confirmed
-	virtual float Unknown_Dyn44();						// +0x44 0x70DE10 (slot +0x2C's length)
-	virtual Vector3 Get_Position();					// +0x48 0x70DE80 (the other frame's translation)	// NAME 3 agree qwen+sonnet; was Unknown_Dyn48
-	virtual Vector3 Unknown_Dyn4C();					// +0x4C 0x70DEC0 (the other frame's x axis)
-	virtual Matrix3D Unknown_Dyn50();					// +0x50 0x70DF00 (the other frame's transform)
-	virtual Vector3 Unknown_Dyn54();					// +0x54 0x70DF90 (the other frame's x axis, as +0x4C)
-	virtual float Unknown_Dyn58();						// +0x58 0x70DFD0 (the length of the other frame's x axis)
+	virtual float Unknown_Dyn44() { return(Unknown_2C().Length()); }				// +0x44 0x70DE10  // NAME 1: DynamicObjectClass slot +0x44
+	virtual Vector3 Get_Position() { return(Transforms[Frame_Toggle ^ 1].Get_Translation()); }	// +0x48 0x70DE80  // NAME 3 agree qwen+sonnet
+	virtual Vector3 Unknown_Dyn4C() { return(Transforms[Frame_Toggle ^ 1].Get_X_Vector()); }		// +0x4C 0x70DEC0  // NAME 1: DynamicObjectClass slot +0x4C
+	virtual Matrix3D Unknown_Dyn50() { return(Transforms[Frame_Toggle ^ 1]); }					// +0x50 0x70DF00  // NAME 1: DynamicObjectClass slot +0x50
+	virtual Vector3 Unknown_Dyn54() { return(Transforms[Frame_Toggle ^ 1].Get_X_Vector()); }		// +0x54 0x70DF90  // NAME 1: DynamicObjectClass slot +0x54
+	virtual float Unknown_Dyn58() { return(Transforms[Frame_Toggle ^ 1].Get_X_Vector().Length()); }	// +0x58 0x70DFD0  // NAME 1: DynamicObjectClass slot +0x58
 	virtual void Unknown_Dyn64();						// +0x64 0x70E240 (slot +0x68 with slot +0x48)
-	virtual Vector3 Unknown_Dyn70();					// +0x70 0x70E040 (slot +0x4C)
-	virtual void Unknown_Dyn74(int a, int b, int c, int d);	// +0x74 0x70E070 (empty, ret 0x10)  // NAME 1 [a, b, c, d]: as the base's
+	virtual Vector3 Unknown_Dyn70() { return(Unknown_Dyn4C()); }									// +0x70 0x70E040  // NAME 1: DynamicObjectClass slot +0x70
+	virtual void Unknown_Dyn74(int a, int b, int c, int d) {}	// +0x74 0x70E070  // NAME 1: slot +0x74  // NAME 1 [a, b, c, d]: as the base's
 
 	Matrix3D Transforms[2];								// +0x1AC by 0xBE350C (slot +0x20 writes this frame's, the proximity slots read the other)	// NAME 3 agree qwen+sonnet; was Unknown1AC
 };

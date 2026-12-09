@@ -45,7 +45,7 @@ public:
 	virtual void Unknown_64();							// 0x563260 (empty)
 	virtual bool Process_Input(int key);					// 0x563280  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	virtual void Install_Control_Keys(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	protected: virtual void Install_Control_Keys(ControlKeysManager *manager); public:	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	private: virtual void Remove_Control_Keys(ControlKeysManager *manager); public:	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual; private (EAE)
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes

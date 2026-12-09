@@ -2,6 +2,7 @@
 
 #include "..\shared\auxdata\aux_group.h"	// the group constructors (0x7C9650 numbers them); <string.h> through aux_roots.h
 #include <string>
+#include "ui_starmap.h"
 #include "sclient.h"
 #include "client.h"
 #include "co.h"
@@ -25,7 +26,7 @@
 #include "..\common\unknown_navlist.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "galaxy_map_pip.h"
-#include "ui_starmap.h"
+
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
 #include "..\shared\ro_funcs.h"
@@ -35,7 +36,6 @@
 
 
 
-enum { UISTARMAP_PTR_SIZE = sizeof(RefCountPtr<StarmapInterface>) };	// (instantiates its friends: Create_Peek(this) is 0x7C9620, converted to the slot's RefCountPtr<InterfaceMemberClass>)  // NAME 2 builder
 
 // The window's buttons, ids 1.. (0xB9F8B8)
 static const char *Unknown_B9F8B8[] = { "EXIT", "SECTOR_BTTN", "RESIZE_BTTN", "QUESTION_BTTN", "CENTER_BTTN", "XYZ_BTTN", "LABEL_BTTN" };	// NAME 1: neutral (D10)
@@ -315,6 +315,8 @@ void StarmapInterface::Remove_Control_Keys(ControlKeysManager *manager)
 	manager->Remove_Keys_From_List(&KeyList, std::string("Zoom Map Out"), 0x1000);
 }
 
+enum { UISTARMAP_PTR_SIZE = sizeof(RefCountPtr<StarmapInterface>) };	// (instantiates its friends: Create_Peek(this) is 0x7C9620, converted to the slot's RefCountPtr<InterfaceMemberClass>)  // NAME 2 builder
+
 // @0x7C81F0
 void StarmapInterface::Activate()
 {
@@ -498,8 +500,6 @@ bool StarmapInterface::Unknown_7C8BA0(int mode)
 	case 1:
 		return(CurrentPip == GalaxyMapPip);
 	}
-
-
 
 
 

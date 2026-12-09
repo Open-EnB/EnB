@@ -16,8 +16,8 @@ public:
 		Map(&map)
 	{
 	}
-	virtual void Visit(DeltaContainer *delta);		// 0x4AC560
-	virtual void Visit(DeltaItem *delta);					// 0x4AC3B0  // NAME 2 builder [delta 2]
+	virtual void Visit(DeltaItem *delta) { Lookup->Entries.push_back(delta); (*Map)[delta->FullName.Rest().Get_String()] = delta; }	// 0x4AC3B0  // NAME 2 builder [delta 2]
+	virtual void Visit(DeltaContainer *delta) { Lookup->Entries.push_back(delta); (*Map)[delta->FullName.Rest().Get_String()] = delta; Visit_Children(delta); }	// 0x4AC560
 
 	DeltaLookup *Lookup;										// +0x04  // NAME 2: describes what it does
 	std::map<const char *, DeltaItem *> *Map;			// +0x08  // NAME 2 [Map]: describes what it does
@@ -29,18 +29,18 @@ DeltaLookup::DeltaLookup(DeltaContainer *owner)
 	owner->Accept(builder);
 }
 
-void LookupBuilderClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
-{
-	Lookup->Entries.push_back(delta);
-	(*Map)[delta->FullName.Rest().Get_String()] = delta;
-}
 
-void LookupBuilderClass::Visit(DeltaContainer *delta)
-{
-	Lookup->Entries.push_back(delta);
-	(*Map)[delta->FullName.Rest().Get_String()] = delta;
-	Visit_Children(delta);
-}
+
+
+
+
+
+
+
+
+
+
+
 
 
 

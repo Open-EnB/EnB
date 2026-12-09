@@ -180,9 +180,11 @@ private:
   hasher hash;
   key_equal equals;
   ExtractKey get_key;
+  /* VC6 (E&B, D87): SGI's std-allocator node allocator (3.2's _M_node_allocator): the client's hash_map takes allocator<T> as its Alloc (thunk names), __STL_DEFAULT_ALLOCATOR under __STL_USE_STD_ALLOCATORS; behind the functors, which the client's code addresses at +0..+2 (before them 43 of 908 functions of 11 hash units are lost) */
+  Alloc _M_node_allocator;  // NAME 3: SGI 3.2's member
 
   typedef __hashtable_node<Value> node;
-  typedef simple_alloc<node, Alloc> node_allocator;
+  /* VC6 (E&B, D87): no simple_alloc: the nodes come from _M_node_allocator */
 
   vector<node*, _Bucket_allocator<node*> > buckets;  /* VC6 (E&B, D87): VC6's allocator has no rebind; the client's buckets allocate bytes (hash_map.h) */
   size_type num_elements;
@@ -272,7 +274,8 @@ public:
 
   const_iterator end() const { return const_iterator(0, this); }
 
-  /* VC6 (E&B, D87): no friend operator== (VC6 has no <> friends) */
+  friend bool
+  operator== __STL_NULL_TMPL_ARGS (const hashtable&, const hashtable&);
 
 public:
 
@@ -470,12 +473,13 @@ private:
     return bkt_num_key(get_key(obj), n);
   }
 
-  /* VC6 (E&B, D87): not SGI 3.0's (3.2 has this member): without delete_node's member layer 70 functions are lost */
-  void _M_put_node(node* __p) { node_allocator::deallocate(__p, 1); }  // device (D302): layer
+  /* VC6 (E&B, D87): SGI 3.2's std-allocator _M_get_node / _M_put_node; VC6's allocator has no rebind, so a node is allocated as bytes (_Charalloc: the client's push sizeof(node); call new) */
+  node* _M_get_node() { return (node*) _M_node_allocator._Charalloc(sizeof (node)); }  // NAME 3: SGI 3.2's
+  void _M_put_node(node* __p) { _M_node_allocator.deallocate(__p, 1); }  // NAME 3: SGI 3.2's
 
   node* new_node(const value_type& obj)
   {
-    node* n = node_allocator::allocate(1);
+    node* n = _M_get_node();
     n->next = 0;
     __STL_TRY {
       __construct(&n->val, obj);

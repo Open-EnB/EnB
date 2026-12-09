@@ -106,12 +106,12 @@ MOBReactionThresholds::MOBReactionThresholds(int shun, int friendly, int adorati
 MOBReactionEnum MOBReactionThresholds::operator()(const ReactionValue &reputation) const
 {
 	if (reputation.CanBeLowest && reputation.Reputation < Shun) {
-		return((MOBReactionEnum)0);
+		return(MOB_REACTION_ATTACK);
 	}
 	if (reputation.Reputation < Friendly) {
-		return((MOBReactionEnum)1);
+		return(MOB_REACTION_SHUN);
 	}
-	return((reputation.Reputation < Adoration) ? (MOBReactionEnum)2 : (MOBReactionEnum)3);
+	return((reputation.Reputation < Adoration) ? MOB_REACTION_FRIENDLY : MOB_REACTION_ADORATION);
 }
 
 // @0x835B20

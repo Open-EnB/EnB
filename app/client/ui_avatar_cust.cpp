@@ -3,7 +3,7 @@
 #include "sbaseview.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
-#include "..\shared\money.h"
+#include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "..\packets\pkrecustomize.h"
 #include "..\packets\pkstarbasetow.h"
 #include "ww3d.h"
@@ -787,7 +787,7 @@ void StarbaseAvatarCreationInterface::Show_Mode_Gadgets(int mode, bool on)
 
 // The tab switch: the palette helper 0x5513E0 inlined twice, its two ~RefCountPtr out of line (0x4740B0) in both
 // copies; the pip's +0xDC through an inline setter and the avatar through one pointer per tab (the client's single
-// load of +0xBC), the head mode through Set_Head_Mode(flag); one dead Peek() spends the rest of the client's inline budget (D130)
+// load of +0xBC), the head mode through Set_Head_Mode(flag)
 // 0x54DFE0
 void StarbaseAvatarCreationInterface::Select_Mode(int mode)
 {

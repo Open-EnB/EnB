@@ -58,6 +58,13 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                                                          auto-inline, inline-depth) was added or moved in app/ between
                                                          REV and REV2 (default: the working tree); the other kinds
                                                          (helpers, copy operators) are printed as notes (D302)
+    python tools/re/budgetdev.py eaxscan [--all] [--address A,..] [--out F] [--json F]
+                                                         the accessor-into-eax pattern (DV7 / DV8): the client's
+                                                         `mov R,[B+off]` .. `mov ecx,R` (R not ecx) in the register's
+                                                         functions (--all: every NOT EXACT one too), each offset mapped
+                                                         to the function's direct member reads declared at that offset
+                                                         (name `Unknown14` or a `+0x14` comment): leads for an inline
+                                                         accessor where the source reads the member directly
 
 Every row records the `// device (D302): KIND, holds ADDR` comment on its lines (or in its function) as `marked`
 ({kind, holds}); a mark takes the rows of its kind on its line (a layer mark the helpers), `KIND xN` the first N
@@ -184,6 +191,16 @@ def is_copy_operator(f):
         return False
     own = f['name'].rsplit('::', 1)[0] if '::' in f['name'] else f.get('cls')
     return not own or base_type(own) == base_type(m.group(1))
+
+
+def not_a_helper(f):
+    """f is no inline-helper candidate (DV5, run 2026-12-09): a class's own constructor or destructor (`C::C`,
+    `C::~C`: the class's, not a layer the file added) or a placement operator new / delete (`(size_t, void *)`: a
+    declaration the compiler needs and never emits)."""
+    parts = f['name'].split('::')
+    if len(parts) >= 2 and parts[-1].lstrip('~') == parts[-2].split('<')[0]:
+        return True
+    return bool(re.match(r'operator\s*(new|delete)', parts[-1]) and re.search(r'\(\s*size_t\s*,\s*void\s*\*', f['header']))
 
 
 def functions(text, code=None):
@@ -779,7 +796,8 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
     for f in funcs:
         if is_copy_operator(f):
             row('copy-operator', f, [f['header_line']], f['header'], 'code: user-written operator=')
-        elif rel.endswith('.cpp') and not f['address'] and not f['scope'] and not f.get('in_class'):
+        elif rel.endswith('.cpp') and not f['address'] and not f['scope'] and not f.get('in_class') \
+                and not not_a_helper(f):
             spec = re.search(r'\b(inline|__inline|__forceinline|static)\b', f['header'].split('(')[0])
             if spec:
                 held = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
@@ -788,6 +806,9 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
                             r'\b(inline|__inline|__forceinline)\b', f['header'].split('(')[0]) else 'inline')
                         + ' in a .cpp, no client address', held=held)
                 r['items'] = [f['name']]
+                inst = out_of_line(f['name'], unit_window(funcs, ledger_exact))
+                if inst:
+                    r['instances'] = inst
     # comments that name the budget (not NOT EXACT notes, not the end-of-file notes block, not D302 marks)
     for n, l in enumerate(lines, 1):
         if '//' not in l:
@@ -926,6 +947,43 @@ def known_starts():
         if b and a not in sizes:
             sizes[a] = b - a
     return known, sizes
+
+
+def unit_window(funcs, own):
+    """(low, high) of a unit's object: the largest cluster (gaps under 0x4000) of its known function addresses
+    (the definitions' and the ledger's own; the stray ones are callees elsewhere), the high end taken up to the
+    next other unit's lowest exact address (the template tail)."""
+    mine = sorted({f['address'] for f in funcs if f.get('address')} | set(own or ()))
+    if not mine:
+        return None
+    groups = [[mine[0]]]
+    for a in mine[1:]:
+        if a - groups[-1][-1] < 0x4000:
+            groups[-1].append(a)
+        else:
+            groups.append([a])
+    g = max(groups, key=len)
+    lo, hi = g[0], g[-1]
+    nxt = [a for a in _CTX.get('allexact', ()) if a > hi and a not in mine]
+    return lo, (min(nxt) if nxt else 1 << 32)
+
+
+def out_of_line(name, window=None):
+    """The addresses of the client's named out-of-line instances of a helper (symbols.json functions named `name`):
+    a helper without a client address of its own may still be one the client compiled out of line (a template
+    helper's instance, Find_Nearest 0x7B1270). A class-qualified name matches anywhere; a bare name only inside
+    the unit's own window (another class's same-named function is not its instance)."""
+    if 'byname' not in _CTX:
+        idx = {}
+        for s in json.load(open(os.path.join(ROOT, 'docs', 'data', 'symbols.json'), encoding='utf-8')):
+            if s.get('kind') == 'function' and s.get('name'):
+                idx.setdefault(s['name'], []).append(s['address'])
+                idx.setdefault(s['name'].split('::')[-1], []).append(s['address'])
+        _CTX['byname'] = idx
+    hits = {int(a, 16) for a in _CTX['byname'].get(name, [])}
+    if '::' not in name:
+        hits = {a for a in hits if window and window[0] <= a < window[1]}
+    return sorted('0x%06X' % a for a in hits)
 
 
 def source_files():
@@ -1626,12 +1684,63 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "0x6A92DB (0x6A90A0), two files' callers; read directly, 0x630490 and 0x6A90A0 are lost (both exact)"),
     ('app/client/ui_manu.cpp', 'Unknown_Find_Set_List'): ('out of line',
         "the client's own copy 0x5B6DB0, called from 0x5B1230, 0x5B16C0 and 0x5B5320"),
+    # DV1 (run 2026-12-09), each read with client.py: galaxy_map_render's container templates are template instances in
+    # the object's COMDAT tail (D306) or share one FAIL_IF line across their inlined sites
+    ('app/client/galaxy_map_render.cpp', 'Find_Item'): ('out of line', "the client's own copies 0x7B0D70 and 0x7B14A0; inlined elsewhere with one FAIL_IF '!result' "
+        "at line 124 in 0x7A8770, 0x7A89A0, 0x7AB6D0, 0x7ACBB0 (twice) and 0x7B0E10"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Item'): ('out of line', "the client's own copy 0x7B1090; its FAIL_IF text 'it == container.end()' (line "
+        "152) names the template's parameter, in 0x7A8B70"),
+    ('app/client/galaxy_map_render.cpp', 'Clear_Items'): ('out of line', "the client's own copies 0x7B0920, 0x7B0A90 and 0x7B0C00 (one per container)"),
+    ('app/client/galaxy_map_render.cpp', 'Find_Nearest'): ('out of line', "the client's own copy 0x7B1270, called from 0x7A7560 and 0x7AAE10"),
+    ('app/client/galaxy_map_render.cpp', 'Find_Nearest_Second'): ('out of line', "the client calls 0x7B1270 out of line from 0x7A7560 (0x7A7876); "
+        "written out there, 28 pairs of the file are lost"),
+    ('app/client/galaxy_map_render.cpp', 'Add_Items'): ('shape at 3 sites', "FAIL_IF '!scene' at line 194 three times in 0x7A6AB0 (0x7A6B5A, 0x7A6BF7, 0x7A6C94)"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Items'): ('shape at 3 sites', "three container loops (+0x20 Remove_From_Scene) in 0x7A6DD0 (exact)"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Stale_Items'): ('shape at 3 sites', "three container loops in 0x7A8B70 (exact)"),
+    ('app/client/sbase_info.cpp', 'Convert_Room_Type'): ('shape at 3 sites', "three five-case room-type jump tables in "
+        "0x6987A0 (0x6987F6, 0x69892B, 0x698B37; exact)"),
+    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Scale_Mult'): ('shape at 4 sites', "FAIL_IF 'CurMult < "
+        "WWMATH_EPSILON' at line 1039 in 0x7C0260, 0x7C1120, 0x7C1510 and 0x7C1A90"),
+    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Base_Scale'): ('shape at 2 sites', "FAIL_IF 'CurMult < "
+        "WWMATH_EPSILON' at line 1069 in 0x7C1510 and 0x7C1B70"),
+    ('app/client/ui_talkt.cpp', 'Quit_Talk_Tree'): ('accessor', "the client's FAIL_IF text '!Quit_Talk_Tree(action)' at "
+        "0x64D2D5"),
+    # skillnam.cpp's SkillNameClass members: a second assert level under SkillNamesDatabase's 'index >= _AllSkills.size()'
+    # with the member's own parameter names and unqualified fields
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Description'): ('accessor', "'level > MAX_SKILL_LEVEL+1' under the database's index assert in 0x8182A0"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Max'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' under the index assert in 0x8185C0"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Trainer'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' under the index assert in 0x818640"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Range'): ('accessor', "'idx >= Ranges.size()' (the member's field unqualified) under the index assert in 0x818340"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Set_Description'): ('accessor', "'level > MAX_SKILL_LEVEL+1' in the loader 0x817070 (0x8175F3)"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Set_Max'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' beside 'max < 0' in 0x817070"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Set_Trainer'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' at the trainer sites of 0x817070"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::SkillNameClass'): ('client bytes', "the entry's strings, vectors and G_ASSERT(false) built by new in "
+        "0x817070: a class with std::string / vector members has its constructor"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::~SkillNameClass'): ('client bytes', "delete of each entry in the database's clear: a class with "
+        "std::string / vector members has its destructor"),
     ('app/client/galaxy_map_render.cpp', 'New_Item'): ('out of line',
         "the overloads 0x7A9370 and 0x7A93F0 called from 0x7A8B70 (0x7A8E16 / 0x7A8F06); the gate's inlined in "
         "Create_Item 0x7B0E10"),
     ('app/shared/spln_db.cpp', 'SplineDatabaseClass::Save_Chunks'): ('out of line',
         "the client's own Save_Chunks 0x487B20: the header, key names and entries chunks inline in it, Save_Curve "
         "0x4881F0 called out of line"),
+    # spln_db's save / load helpers are file statics (no incremental-link thunk): the client keeps three out of line,
+    # VIDTEST.EXE's 2002 copy of spln_db keeps the rest out of line (FOB, run 2026-12-09; the file's end notes)
+    ('app/shared/spln_db.cpp', 'Load_Hermite'): ('out of line',
+        "the client's own copy 0x488DC0, called twice from Load_Entry 0x488870"),
+    ('app/shared/spln_db.cpp', 'Read_String'): ('out of line',
+        "the client's own copy 0x488F20, called from Load_Chunks 0x488500 and Load_Entry 0x488870"),
+    ('app/shared/spln_db.cpp', 'Write_String'): ('out of line',
+        "the client's own copy 0x488FB0, called from Save 0x484D00"),
+    ('app/shared/spln_db.cpp', 'Save_Key_Names'): ('out of line', "VIDTEST.EXE's own copy 0x41F0D0"),
+    ('app/shared/spln_db.cpp', 'Save_Linear'): ('out of line', "VIDTEST.EXE's own copy 0x41F320"),
+    ('app/shared/spln_db.cpp', 'Save_Color'): ('out of line', "VIDTEST.EXE's own copy 0x41F590"),
+    ('app/shared/spln_db.cpp', 'Save_Blend'): ('out of line', "VIDTEST.EXE's own copy 0x41F5B0"),
+    ('app/shared/spln_db.cpp', 'Load_Key_Names'): ('out of line', "VIDTEST.EXE's own copy 0x41F830"),
+    ('app/shared/spln_db.cpp', 'Load_Curve'): ('out of line', "VIDTEST.EXE's own copy 0x41FC20"),
+    ('app/shared/spln_db.cpp', 'Load_Linear'): ('out of line', "VIDTEST.EXE's own copy 0x41FCB0"),
+    ('app/shared/spln_db.cpp', 'Load_Color'): ('out of line', "VIDTEST.EXE's own copy 0x41FF00"),
+    ('app/shared/spln_db.cpp', 'Load_Blend'): ('out of line', "VIDTEST.EXE's own copy 0x41FFE0"),
     ('app/client/avatar.cpp', 'AvatarClass::Unknown_781C50'): ('out of line',
         "the client's own body at 0x781C50 (no direct callers: its callers inline it, as the comment says)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Init'): ('accessor',
@@ -1648,15 +1757,129 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "auxdata.h's Unknown_Find_Set_Field_By_String over the find 0x5466A0 (13 client callers, out of line)"),
     ('app/common/effect_description.cpp', 'Replace_Tag'): ('library layer',
         "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0"),
+    # DV2's rows (run 2026-12-09), each read with client.py
+    ('app/common/udpconn.cpp', 'CordMgrTask::Get_Mgr'): ('client bytes',
+        "the client's own call to Get_Instance (j_ 0x408A71) at 0x82DF40, its result unused, then Mgr read from "
+        "0xBF16C0"),
+    ('app/common/effect_description.cpp', 'Set_Values'): ('assert',
+        "one assert 'strings.size() == values.size()' (0xBA9500, line 0x13E) at both inlined copies in 0x8342A0 "
+        "(0x83445A, 0x8344D1): one helper with parameters strings / values"),
+    ('app/client/cpacket.cpp', 'Lag_Add'): ('shape at 2 sites',
+        "inlined in 0x733DC0 and 0x734130 (both exact); written in place 0x734130 is res 17"),
+    ('app/packets/pkverbrequest.cpp', 'Read_Verbs'): ('shape at 3 sites',
+        "inlined in 0x8AF150 and twice in 0x8AFD10 (both exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Write_Verbs'): ('shape at 3 sites',
+        "inlined in 0x8AF550 and twice in 0x8AFF40 (both exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Append_Verbs'): ('shape at 3 sites',
+        "inlined in 0x8AF6D0 and twice in 0x8B0150 (both exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Read_Strings'): ('shape at 2 sites', "inlined twice in 0x87AE80 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Write_Strings'): ('shape at 2 sites', "inlined twice in 0x87B3E0 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Get_Size_Strings'): ('shape at 2 sites', "inlined twice in 0x87B5A0 (exact)"),
+    ('app/shared/unknown_46c730.cpp', 'LandClass::Unknown_473780'): ('client bytes',
+        "the client's own dist: kept on the x87 stack, fadd [0xAE7964] (2.0f) each step at 0x4739B0, popped at "
+        "the loop's end; without it 0x473780 is lost (5 rows fewer)"),
+    ('app/shared/unknown_46c730.cpp', 'LandClass::Compute_Horizon_Row_Down'): ('client bytes',
+        "the client's own dist: fadd [0xAE7964] (2.0f) each step at 0x473DEA, popped at the loop's end; without it "
+        "0x473BC0 is lost"),
+    ('app/shared/attrib_dir.cpp', 'AttributeDirectory::Detach_Mod'): ('out of line',
+        "the comment names the client's own AttribModIterator::operator= 0x4D7D50 (exact, out of line), not a device"),
+    ('app/client/ui_pda_equip.cpp', 'PDAEquipInterface::Clear_Mounts'): ('out of line',
+        "the client's own Clear_Mounts 0x5D2EB0 (exact): the comment says its plain clear() is the source, not a device"),
+    ('app/shared/attrib_dir.cpp', 'AttributeInfo::Update_Value'): ('shape at 2 sites',
+        "inlined in Attach_Mod 0x4D6820 and Recalculate 0x4D7060 (both exact)"),
+    ('app/common/manufacturing_defs.cpp', 'operator|='): ('shape at 4 sites',
+        "the bit-flag converters' String_To_Value accumulate through the same inline enum operator|= in four files "
+        "(manufacturing_defs 0x845AA0 exact, game_action_validity, unknown_835040, unknown_4f5570): a needed "
+        "operator, the enum has no |= of its own"),
     ('app/client/ui_registration.cpp', 'Get_Unknown1AC'): ('local static',
         "0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"),
+    ('app/client/ui_friends.cpp', 'FriendsInterface::Unknown_590E50', 'dead-store'): ('client bytes',
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it"),
+    ('app/client/ui_playeropt.cpp', 'PlayerOptionsInterface::Unknown_5DA0D0', 'dead-store'): ('client bytes',
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it"),
+    ('app/client/gd_buffgadg.cpp', 'BuffGadgetClass::Update_Info', 'dead-store'): ('client bytes',
+        "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away"),
+    ('app/shared/unknown_login_data.h', 'operator='): ('client bytes',
+        "TicketDigestClass's self test and 5-dword copy inlined in CharacterTicketClass's assignment 0x8C16F0 "
+        "(cmp edi, esi; je; rep movsd at 0x8C1744)"),
+    # DU1 (run 2026-12-09, coordinator's call): Duration's member-wise copies, measured by full verifies
+    ('app/shared/duration.h', 'operator='): ('shape at 24 sites',
+        "member-wise __int64 copy through the reference: 0x4A6380 loads EndTime into edx:ecx before the test, "
+        "0x4FF390 stores RemainingTime from esi, 0x737960 rereads +0x10C4 after its store; the implicit copy loses 24 (DU1)"),
+    ('app/shared/duration.h', 'DurationTemplateClass'): ('shape at 10 sites',
+        "member-wise __int64 copy construction: the static formatters 0x4FF390.. store the limits as immediates; the "
+        "implicit copy constructor builds them in registers and loses 10 (0x4FE890 0x4FF390 0x4FF490 0x4FF590 0x4FF6A0 "
+        "0x4FF940 0x60E6A0 0x60EC70 0x60ECA0 0x60ECD0) (DU1)"),
+    # DV5 (run 2026-12-09): the inline-helper rows' audit. 'assert line': the helper's own assert / FAIL_IF, inlined
+    # in exact callers, pushes a __LINE__ outside every caller's body (the code sat in its own body there)
+    ('app/shared/damtype.cpp', 'Get_Info'): ('assert line',
+        "FAIL_IF 'dam_type < 0' (line 96), 'dam_type >= DAMTYPE_COUNT' (97) and G_ASSERT 'info' (102) inlined with the "
+        "same lines in all nine getters 0x49D7D0-0x49DF70 (exact)"),
+    ('app/common/effect_description.cpp', 'Set_Values'): ('assert line',
+        "G_ASSERT 'strings.size() == values.size()' with line 318 at both inlined sites in 0x8342A0 (exact)"),
+    ('app/shared/boolpars.cpp', 'Duplicate_String'): ('assert line',
+        "G_ASSERT '(p != NULL)' with line 303, above its caller Parse 0x49A430's header (line 312; exact)"),
+    ('app/shared/kv_util.cpp', 'Make_Section'): ('assert line',
+        "G_ASSERT 'base' / 'append' / 'section' with lines 45-47 in 0x4BB0E0 (exact), whose header is line 180"),
+    ('app/client/ui_verb.cpp', 'Verb_Type'): ('accessor',
+        "the client's assert text 'Verb_Type(verb) == (VerbEnum) event'; inlined at 5 sites of 0x658430, 0x659010, "
+        "0x6591F0, 0x659240 (exact)"),
+    ('app/dbgmgr/dbgmgr.cpp', 'Get_Allocate_Count'): ('accessor',
+        "the client's assert text 'Get_Allocate_Count() == Get_Free_Count()' in 0x509EB0 (exact; no class named)"),
+    ('app/dbgmgr/dbgmgr.cpp', 'Get_Free_Count'): ('accessor',
+        "the client's assert text 'Get_Allocate_Count() == Get_Free_Count()' in 0x509EB0 (exact; no class named)"),
+    ('app/client/camctrl_pland.cpp', 'Unknown_Rotate'): ('shape at 2 sites',
+        "the same nine-product matrix rotation inlined twice in 0x794A90 (exact)"),
+    ('app/client/gutter_data.cpp', 'Pick_Justify'): ('shape at 3 sites',
+        "the 0.6 / 0.4 hysteresis test three times in 0x7B63C0 (exact)"),
+    ('app/client/viewbttn.cpp', 'Is_Cockpit_Moving'): ('shape at 2 sites',
+        "the Cpit NULL test and +0x144 setne twice in 0x6B58A0 (exact)"),
+    ('app/common/recustomization_cost.cpp', 'Color_Moved'): ('shape at 4 sites',
+        "the three-component 0.0001 fabs test four times in 0x8494C0 (exact)"),
+    ('app/common/recustomization_cost.cpp', 'Metal_Changed'): ('shape at 4 sites',
+        "the metal / colour change test four times in 0x8494C0 (exact)"),
+    ('app/common/unknown_verb.cpp', 'Find_Code'): ('shape at 2 sites', "the table search loop twice in 0x84C470 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Write_Strings'): ('shape at 2 sites',
+        "the count and string loop twice in Encode 0x87B3E0 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Get_Size_Strings'): ('shape at 2 sites',
+        "the size loop twice in Get_Data_Size 0x87B5A0 (exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Write_Verbs'): ('shape at 3 sites',
+        "the set's count and loop in 0x8AF550 and twice in 0x8AFF40 (exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Append_Verbs'): ('shape at 3 sites',
+        "the 256-byte name buffer loop in 0x8AF6D0 and twice in 0x8B0150 (exact)"),
+    ('app/shared/kv_acc_time.cpp', 'Round_Tenths'): ('shape at 6 sites',
+        "the __int64 + 0.5 rounding twice in 0x4B13C0 and 0x4B14B0, once in 0x4B1660 and 0x4B16B0 (exact)"),
+    ('app/shared/symbol_substitution.cpp', 'Find_Unescaped_Dollar'): ('shape at 2 sites',
+        "the escaped-dollar search loop twice in 0x4FD3B0 (exact)"),
+    ('app/shared/attrib_dir.cpp', 'AttributeInfo::Update_Value'): ('shape at 2 sites',
+        "the compute / compare / Notify sequence in 0x4D7060 and 0x4D9FB0 (exact)"),
+    ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocation_Count'): ('out of line',
+        "the same bucket sum's own copy 0x53F250 (FastAllocatorGeneral::Get_Fast_Allocation_Count, frameint.cpp), "
+        "inlined in 0x6A1180 (exact)"),
+    ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocated_Size'): ('out of line',
+        "the same bucket sum's own copy 0x53F200 (FastAllocatorGeneral::Get_Fast_Allocated_Size, frameint.cpp), "
+        "inlined in 0x6A1180 (exact)"),
+    ('app/shared/kv_encoder.cpp', 'Type_Name'): ('library layer',
+        "the per-type name KVPairTemplateClass<Matrix3D> / <AccelClass>::Get_Type_Name return (0x4B2740 / 0x4B3460, "
+        "exact, thunk-named), one of strconv_lib.h's Type_Name family; the literals sit beside 'Vector3' in .rdata"),
+    ('app/common/pal_mgr.cpp', 'Sample_Palette'): ('shape at 2 sites',
+        "the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette "
+        "0x848A10 (both exact; their address comments are missing, so the register sees no holder)"),
+    ('app/client/frameint.cpp', 'FrameInterfaceClass::Build_Memory_Statistics'): ('client bytes',
+        "0x53EB00 (exact) calls the sums 0x53F200 / 0x53F250, StringClass 0x53F1C0 and += 0x510BE0 out of line in the "
+        "statistics block while the FPS block after it inlines the same functions: the block is one inline level deeper"),
 }
 
 
 def evidence_of(r):
     """Client evidence that supports keeping a device's form, from the row alone (empty: source unproven)."""
+    if (r['file'], r['function'], r['kind']) in EVIDENCE:      # one kind of device in the function (DV3)
+        return '%s: %s' % EVIDENCE[(r['file'], r['function'], r['kind'])]
     if (r['file'], r['function']) in EVIDENCE:
         return '%s: %s' % EVIDENCE[(r['file'], r['function'])]
+    if r['kind'] == 'inline-helper' and r.get('instances'):
+        return "the client's named out-of-line instance%s of %s at %s" % (
+            's' if len(r['instances']) > 1 else '', r['function'], ', '.join(r['instances'][:6]))
     if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address'):
         return f"the client's own out-of-line operator= at {r['address']} (exact)"
     return ''
@@ -1851,6 +2074,236 @@ def cmd_table(a):
     return 0
 
 
+# ---------------------------------------------------------------- eaxscan (TL2, 2026-12-09)
+# The accessor-into-eax pattern (builders DV7 / DV8): where the client calls a member function on an object read
+# from a member, a one-member inline accessor shows as `mov R,[B+off]` then `mov ecx,R` (R not ecx: the value lands
+# in another register first), while a direct `->M->f()` read loads ecx straight (`mov ecx,[B+off]`).
+
+EAX_LOAD = re.compile(r'^(e[abds][xip]|e[ds]i|ebp)\s*,\s*(?:dword ptr )?\[(e\w\w)(?:\s*([+-])\s*(0x[0-9a-f]+|\d+))?\]$')
+EAX_GAP = 4                 # instructions allowed between the load and `mov ecx,R` (none touching R or ecx)
+
+
+def eax_hits(ins_list):
+    """[(hit address, R, base register, offset, call target or None)] of `mov R,[B+off]` .. `mov ecx,R` in
+    ins_list ([(address, mnemonic, op_str)]); R not ecx, B not esp / ebp (no frame slots)."""
+    out = []
+    for i, (va, mn, op) in enumerate(ins_list):
+        if mn != 'mov':
+            continue
+        m = EAX_LOAD.match(op.strip())
+        if not m or m.group(1) in ('ecx', 'esp', 'ebp') or m.group(2) in ('esp', 'ebp'):
+            continue
+        r, base = m.group(1), m.group(2)
+        off = int(m.group(4), 0) if m.group(4) else 0
+        if m.group(3) == '-':
+            continue
+        for j in range(i + 1, min(i + 2 + EAX_GAP, len(ins_list))):
+            _, mn2, op2 = ins_list[j]
+            if mn2 == 'mov' and re.fullmatch(r'ecx\s*,\s*' + r, op2.strip()):
+                call = None
+                for k in range(j + 1, min(j + 8, len(ins_list))):
+                    if ins_list[k][1] == 'call':
+                        call = ins_list[k][2].strip()
+                        break
+                    if re.search(r'\becx\b|\bcx\b|\bcl\b', ins_list[k][2]) and ins_list[k][1] != 'push':
+                        break
+                out.append((va, r, base, off, call))
+                break
+            dest = op2.split(',')[0].strip()
+            if (mn2 not in ('cmp', 'test', 'push') and re.fullmatch(r'%s|ecx|cx|cl|ch|%s|%sl|%sh'
+                                                                     % (r, r[1:], r[1], r[1]), dest)) \
+                    or mn2 in ('call', 'ret', 'pop', 'xchg') or mn2.startswith('j'):     # R or ecx written
+                break
+    return out
+
+
+def offset_names(off):
+    """Member-name spellings that carry offset off (Unknown14, Unknown_14, field_14, unk14, m_14, Unknown0014)."""
+    h = '%X' % off
+    return re.compile(r'^(?:Unknown|Unk|unk|field|Field|m|Member)_?0*(%s|%s)$' % (h, h.lower()))
+
+
+def member_at(ix, klass, name, off, cache):
+    """True when klass's declaration of member name says offset off: its name (Unknown14) or a `+0x14` /
+    `0x14` comment on its declaration line."""
+    if offset_names(off).match(name):
+        return 'name'
+    path = os.path.join(ROOT, klass.path)
+    if path not in cache:
+        try:
+            cache[path] = io.open(path, encoding='latin-1').read().split('\n')
+        except OSError:
+            cache[path] = []
+    pat = re.compile(r'\b%s\s*(?:\[[^\]]*\]\s*)*[;,=].*//.*?(?:\+|@|\b)0x0*%X\b' % (re.escape(name), off), re.I)
+    for ln in cache[path][max(0, klass.line - 1):]:
+        if pat.search(ln):
+            return 'comment'
+    return None
+
+
+def source_reads(A, ix, path, s, d, cls):
+    """[(offset in s, expression, class or None, member, how)] of every direct member read in the function
+    (accessorsites' read finder, without its accessor filter)."""
+    sig_start, body_open, body_close = d[0], d[2], d[3]
+    rv = A.Resolver(ix, s, path, cls, sig_start, body_close, s)
+    body = s[body_open:body_close]
+    out = []
+    for m in re.finditer(r'(->|\.)\s*([A-Za-z_]\w*)', body):
+        a = body_open + m.start()
+        if A.LVALUE_AFTER.match(s[body_open + m.end():body_open + m.end() + 6]):
+            continue
+        if m.group(1) == '.' and a > 0 and s[a - 1].isdigit():
+            continue
+        st = A.expr_before(s, a)
+        e = s[st:a].strip()
+        if not e:
+            continue
+        base, how = rv.expr_type(e, st)
+        out.append((a, e, base, m.group(2), how or 'lexical'))
+    if cls:
+        for m in re.finditer(r'(?<![\w.>:~])([A-Za-z_]\w*)\b', body):
+            name = m.group(1)
+            if name in A.KEYWORDS:
+                continue
+            k, mt = ix.member(cls, name)
+            if not mt:
+                continue
+            a = body_open + m.start()
+            if A.LVALUE_AFTER.match(s[body_open + m.end():body_open + m.end() + 6]):
+                continue
+            if A.local_type(s[sig_start:body_close], name, a - sig_start):
+                continue
+            out.append((a, 'this', cls, name, 'this'))
+    return out
+
+
+def eax_candidates(A, ix, reads, off, cache):
+    """[(read, klass declaring the member, how the offset was known, accessor names)] of the reads at offset off."""
+    out = []
+    for r in reads:
+        a, e, base, name, how = r
+        if base:
+            k, _ = ix.member(base, name)
+            ks = [k] if k else []
+        else:
+            ks = [k for cn in ix.classes for k in ix.classes[cn] if name in k.members]
+            if len(ks) > 3:
+                ks = [k for k in ks if offset_names(off).match(name)][:3]
+        for k in ks:
+            why = member_at(ix, k, name, off, cache)
+            if why:
+                accs = [x[1] for x in ix.accessors(base or k.name, name, A_PATH_ANY, ('', '&', 'Peek'))] if base else []
+                out.append((r, k, why, accs))
+                break
+    return out
+
+
+A_PATH_ANY = 'app/x.h'      # accessors visible from a header path: every header's
+
+
+def eax_targets(a):
+    """[(address int, file or None)] to scan: the register's rows (and the functions they hold), --all: every
+    NOT EXACT app function too; --address: those only."""
+    if a.address:
+        return [(int(x, 16), None) for x in a.address.split(',')]
+    reg = json.load(io.open(OUT_JSON, encoding='utf-8'))
+    out = {}
+    for r in reg['rows']:
+        if r.get('address'):
+            out.setdefault(int(r['address'], 16), r.get('file'))
+        for h in (r.get('marked') or {}).get('holds') or []:
+            out.setdefault(int(h, 16), None)
+        for h in r.get('held') or []:
+            if isinstance(h, str) and h.startswith('0x'):
+                out.setdefault(int(h, 16), None)
+    if a.all:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import progress
+        src = progress.Src(None)
+        tab = progress.Tables(src)
+        located, _ = progress.locate_notexact(tab, progress.Sets(src))
+        for va in located:
+            f = (tab.app_funcs.get(va) or {}).get('file')
+            out.setdefault(va, f.replace('\\', '/') if f else None)
+    return sorted(out.items())
+
+
+def cmd_eaxscan(a):
+    import accessorsites as A
+    from clientimage import DEFAULT_CLIENT, ClientImage
+    import client as C
+    img = ClientImage(DEFAULT_CLIENT)
+    names = C.Names(img)
+    starts = names.starts()
+    import bisect
+    ix = A.build_index(ROOT)
+    loc_cache, decl_cache = {}, {}
+    rows = []
+    nfun = nhit = 0
+    for va, f in eax_targets(a):
+        i = bisect.bisect_right(starts, va)
+        end = starts[i] if i < len(starts) else va + 0x400
+        ins = [(x.address, x.mnemonic, x.op_str) for x in img.disasm(va, min(end - va, 0x10000))]
+        hits = eax_hits(ins)
+        nfun += 1
+        if not hits:
+            continue
+        found = A.locate(ROOT, '0x%X' % va, f, loc_cache) or (A.locate(ROOT, '0x%X' % va, None, loc_cache) if f else [])
+        reads, fname, path, s = [], names.of(va) or '?', None, None
+        if found:
+            path, fname, d = found[0]
+            text, s = loc_cache[path]
+            cls = '::'.join(fname.split('::')[:-1]).split('::')[-1] if '::' in fname else None
+            if cls and cls not in ix.classes:
+                rc = ix.resolve_name(cls)
+                cls = rc if rc in ix.classes else None
+            reads = source_reads(A, ix, path, s, d, cls)
+        for (hva, r, base, off, call) in hits:
+            nhit += 1
+            cands = eax_candidates(A, ix, reads, off, decl_cache) if reads else []
+            callee = ''
+            if call:
+                m = re.fullmatch(r'0x([0-9a-f]+)', call)
+                callee = (names.of(int(m.group(1), 16)) or call) if m else call
+            row = {'address': '0x%X' % va, 'function': fname, 'file': path, 'hit': '0x%X' % hva, 'register': r,
+                   'base': base, 'offset': '0x%X' % off, 'call': callee, 'candidates': []}
+            seen = set()
+            for (rd, k, why, accs) in cands:
+                key = (k.name, rd[3], s.count('\n', 0, rd[0]))
+                if key in seen:
+                    continue
+                seen.add(key)
+                row['candidates'].append({'member': '%s::%s' % (k.name, rd[3]), 'expression': rd[1], 'how': rd[4],
+                                          'offset_from': why, 'line': s.count('\n', 0, rd[0]) + 1,
+                                          'accessors': accs})
+            rows.append(row)
+    out = io.StringIO()
+    out.write('# budgetdev.py eaxscan: `mov R,[B+off]` .. `mov ecx,R` (R not ecx) in client.exe, with the source\'s '
+              'direct reads at that offset\n')
+    out.write('# function\tfile\thit\tload\toffset\tcall\tcandidate member\tsource line\texpression\taccessor\n')
+    for row in rows:
+        load = 'mov %s,[%s+%s]' % (row['register'], row['base'], row['offset'])
+        lead = '%s %s\t%s\t%s\t%s\t%s\t%s' % (row['address'], row['function'], row['file'] or '-', row['hit'], load,
+                                              row['offset'], row['call'] or '-')
+        if not row['candidates']:
+            out.write(lead + '\t-\t-\t-\t-\n')
+        for c in row['candidates']:
+            out.write(lead + '\t%s (%s, %s)\t%d\t%s\t%s\n' % (c['member'], c['how'], c['offset_from'], c['line'],
+                                                             c['expression'], ', '.join(c['accessors']) or 'none'))
+    withc = sum(1 for r in rows if r['candidates'])
+    summary = ('eaxscan: %d functions, %d hits in %d functions, %d hits with a source read at the offset'
+               % (nfun, nhit, len(set(r['address'] for r in rows)), withc))
+    out.write('# ' + summary + '\n')
+    if a.out:
+        io.open(a.out, 'w', encoding='utf-8').write(out.getvalue())
+    else:
+        sys.stdout.write(out.getvalue())
+    if a.json:
+        json.dump(rows, open(a.json, 'w'), indent=1)
+    print(summary)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -1881,9 +2334,14 @@ def main(argv=None):
     n = sub.add_parser('nearmiss')
     n.add_argument('files', nargs='*')
     n.add_argument('--vms', type=int, default=2)
+    e = sub.add_parser('eaxscan', help='the accessor-into-eax pattern in the client, mapped to source reads')
+    e.add_argument('--all', action='store_true', help='also every NOT EXACT app function')
+    e.add_argument('--address', help='comma list of function addresses (instead of the register)')
+    e.add_argument('--out', help='write the table here (default: printed)')
+    e.add_argument('--json', help='rows as json')
     a = ap.parse_args(argv)
     return {'scan': cmd_scan, 'forms': cmd_forms, 'measure': cmd_measure, 'table': cmd_table, 'apply': cmd_apply,
-            'nearmiss': cmd_nearmiss, 'check': cmd_check}[a.cmd](a)
+            'nearmiss': cmd_nearmiss, 'check': cmd_check, 'eaxscan': cmd_eaxscan}[a.cmd](a)
 
 
 if __name__ == '__main__':

@@ -44,6 +44,8 @@ struct RegistrationErrorStruct  // NAME 1 [RegistrationErrorStruct]: neutral (D1
 // 'credit-card' types 0x7D4530 reads
 struct RegistrationUnknown5A8Struct  // NAME 1 [RegistrationUnknown5A8Struct]: neutral (D10)
 {
+	RegistrationUnknown5A8Struct() {}  // NAME 1: 0x5F03E0
+	~RegistrationUnknown5A8Struct() {}  // NAME 1: 0x5F0410
 	int Unknown00;				// +0x00: the 'type' attribute  // NAME 1 neutral
 	std::string Unknown04;		// +0x04: the text  // NAME 1 neutral
 };
@@ -95,7 +97,7 @@ struct RegistrationUnknown3C4Struct  // NAME 1 [RegistrationUnknown3C4Struct]: n
 // A 'bundle' (0x38 bytes; constructor 0x7D4370, read by 0x7D0350)
 struct SubsBundleStruct  // NAME 1 [SubsBundleStruct]: the reply's 'bundle' elements
 {
-	SubsBundleStruct() : BundleId(""), BundleDescription(""), BundleName(""), BundleType(0), BundleStatus(0) {}
+	inline SubsBundleStruct();	// NAME 1 neutral
 	~SubsBundleStruct();	// 0x60A3E0 (a COMDAT another object contributed; defined inline between 0x7D3960 and 0x7D3CC0: see the .cpp)
 	std::string BundleId;			// +0x00 'bundle-id'
 	std::string BundleDescription;	// +0x10 'bundle-description'
@@ -122,6 +124,8 @@ struct SubsPricingOptionStruct  // NAME 1 [SubsPricingOptionStruct]: the reply's
 	std::string ExpirationDate;		// +0x70 'pricing-option-expiration-date'
 	int RecurringCycles;			// +0x80 'pricing-option-recurring-cycles'
 };
+
+inline SubsBundleStruct::SubsBundleStruct() : BundleId(""), BundleDescription(""), BundleName(""), BundleType(0), BundleStatus(0) {}
 
 // A 'game-feature' (0x4C bytes; destructor 0x60B040, read by 0x7D0610)
 struct SubsGameFeatureStruct  // NAME 1 [SubsGameFeatureStruct]: the reply's 'game-feature' elements
@@ -203,57 +207,7 @@ struct SubsPayingStruct  // NAME 1 [SubsPayingStruct]: the reply's 'paying-subsc
 	bool PayingSubscriber;			// 'paying-subscriber' starts with 'T' / 't'
 };
 
-// What the interface holds at +0x1AC (the function-static 0xBDA960: 0x5FB9F0 / 0x600000 ask it for the reply)
-class SubsInterfaceClass  // NAME 3 agree qwen+sonnet; was RegistrationUnknown1ACClass: neutral (D10)
-{
-public:
-	SubsInterfaceClass() : Unknown04(0) {}
-	virtual ~SubsInterfaceClass() { Unknown_7CF190(); }	// 0x5F0680; the atexit 0x5F0660
-	static void Unknown_7CF190();					// 0x7CF190 (clears its globals; the constructor's and 0x5F1660's)
-	static void Initialize(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback);	// 0x7CEF30 (the constructor; cdecl: static)  // NAME 3 agree qwen+sonnet [a 1 neutral, url 1 neutral, page 1 neutral, version 1 neutral, callback 1 neutral]; was Unknown_7CEF30: the [Connection] keys
-	RegistrationErrorStruct Unknown_7D1AC0();	// 0x7D1AC0 (the reply's '/status', '/message', '/url')
-	void Read_Account_Info(RegistrationUnknown3C4Struct *info, const char *path, int index);	// 0x7CF3E0 (one 'account-info')	// NAME 3 agree qwen+sonnet; was Unknown_7CF3E0
-	RegistrationUnknown3C4Struct Unknown_7D21C0();	// 0x7D21C0 (the 'get-acctinfo' reply and its alt names; 0x600000; copy constructor 0x7D2690)
-	void Read_Billing_Info(RegistrationUnknown478Struct *info, const char *path, int index);	// 0x7CF880 (one 'billing-info')	// NAME 3 agree qwen+sonnet; was Unknown_7CF880
-	RegistrationUnknown478Struct Unknown_7D28B0();	// 0x7D28B0 (the 'get-billing-info' reply; 0x600000)
-	bool Update_Billing_Info(const char *a, const char *b, RegistrationUnknown478Struct *info, bool d, RegistrationCallbackClass *callback);	// 0x7D6180 ('updateBillingInfo'; 0x600000)	// NAME 3 agree qwen+sonnet [a 1, b 1, info 1, d 1, callback 2]; was Unknown_7D6180
-	void Read_Pricing_Selection(RegistrationUnknown578Struct *entry, const char *path, int index);	// 0x7CFEA0 (one 'pricing-selection')  // NAME 3 agree qwen+sonnet [entry 1 neutral, path 1 neutral, index 1 neutral]; was Unknown_7CFEA0: what they are
-	void Read_Bundle(SubsBundleStruct *bundle, const char *path, int index);	// 0x7D0350 (one 'bundle')	// NAME 3 agree qwen+sonnet; was Unknown_7D0350
-	void Read_Game_Feature(SubsGameFeatureStruct *feature, const char *path, int index);	// 0x7D0610 (one 'game-feature')	// NAME 3 agree qwen+sonnet; was Unknown_7D0610
-	void Read_Coupon(SubsCouponStruct *coupon, const char *path, int index);	// 0x7D0930 (one 'coupon')	// NAME 3 agree qwen+sonnet; was Unknown_7D0930
-	void Read_Pricing_Option(SubsPricingOptionStruct *option, const char *path, int index);	// 0x7D0BE0 (one 'pricing-option')	// NAME 3 agree qwen+sonnet; was Unknown_7D0BE0
-	void Read_Credit_Card_Type(RegistrationUnknown5A8Struct *entry, const char *path, int index);	// 0x7D18A0 (one 'credit-card': 'type' and the text)	// NAME 3 agree qwen+sonnet; was Unknown_7D18A0
-	void Read_Login_Reply(SubsLoginStruct *login, const char *path, int index);	// 0x7D1620 (one 'login-reply'; no callers)	// NAME 3 agree qwen+sonnet; was Unknown_7D1620
-	SubsLoginStruct Get_Login_Reply();	// 0x7D3000 (the 'login-reply'; no callers)	// NAME 3 agree qwen+sonnet; was Unknown_7D3000
-	SubsPayingStruct Unknown_7D33D0();	// 0x7D33D0 (the 'is-paying-subscriber-reply'; no callers)
-	void Read_Subscription_Info(RegistrationUnknown568Struct *info, const char *path, int index);	// 0x7D1060 (one 'subscription-info')  // NAME 3 agree qwen+sonnet [bundle 1 neutral, feature 1 neutral, coupon 1 neutral, option 1 neutral, info 1 neutral]; was Unknown_7D1060: what they are
-	std::vector<RegistrationUnknown578Struct> Unknown_7D3570();	// 0x7D3570 (0x5FA0B0, 0x5FA5F0, 0x600000)
-	std::vector<SubsBundleStruct> Unknown_7D3960();	// 0x7D3960 (the 'bundle' lists; no callers)
-	std::vector<RegistrationUnknown568Struct> Unknown_7D3CC0();	// 0x7D3CC0 (the 'subscription-info' list; 0x600000)
-	std::vector<RegistrationUnknown5A8Struct> Unknown_7D4530();	// 0x7D4530 (the 'credit-card' types; 0x600000)
-	bool Unknown_7D47F0(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D47F0 ('getAcctInfo')	// NAME 1 neutral [a 1, b 1, c 1, callback 2]
-	bool Unknown_7D5CE0(const char *a, const char *b, RegistrationCallbackClass *callback);	// 0x7D5CE0 ('getBillingInfo')	// NAME 1 neutral [a 1, b 1, callback 2]
-	bool Change_Password(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback);	// 0x7D6A60 ('changePassword')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, d 1, callback 2]; was Unknown_7D6A60
-	bool Send_Password(const char *a, RegistrationCallbackClass *callback);	// 0x7D6FE0 ('sendPassword')	// NAME 3 agree qwen+sonnet [a 1, callback 2]; was Unknown_7D6FE0
-	bool Send_Screenname(const char *a, RegistrationCallbackClass *callback);	// 0x7D7480 ('sendScreenname')	// NAME 3 agree qwen+sonnet [a 1, callback 2]; was Unknown_7D7480
-	bool Auth_AOL_Screen_Name(const char *a, const char *b, RegistrationCallbackClass *callback);	// 0x7D7920 ('authAOLScreenName')	// NAME 3 agree qwen+sonnet [a 1, b 1, callback 2]; was Unknown_7D7920
-	bool Login(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D7E10 ('login')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]; was Unknown_7D7E10
-	bool Is_Paying_Subscriber(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D8380 ('isPayingSubscriber')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]; was Unknown_7D8380
-	bool Get_Pricing_Selection(const char *a, RegistrationCallbackClass *callback);	// 0x7D88C0 ('getPricingSelection')	// NAME 3 agree qwen+sonnet [a 1, callback 2]; was Unknown_7D88C0
-	bool Get_Pricing_Selections_By_Bundle(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7D8D60 ('getPricingSelectionsByBundle')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, callback 2]; was Unknown_7D8D60
-	bool Get_Pricing_Selections_By_Code(const char *a, const char *b, RegistrationCallbackClass *callback);	// 0x7D92A0 ('getPricingSelectionsByCode')	// NAME 3 agree qwen+sonnet [a 1, b 1, callback 2]; was Unknown_7D92A0
-	bool Unknown_7D9E20(const char *a, RegistrationCallbackClass *callback);	// 0x7D9E20 ('getActiveBundles')	// NAME 1 neutral [a 1, callback 2]
-	bool Unknown_7DA2C0(const char *a, RegistrationCallbackClass *callback);	// 0x7DA2C0 ('getAllBundlesByGame')	// NAME 1 neutral [a 1, callback 2]
-	bool Unknown_7DA760(const char *a, const char *b, const char *c, const char *d, RegistrationCallbackClass *callback);	// 0x7DA760 ('getSubscriptionInfo')	// NAME 1 neutral [a 1, b 1, c 1, d 1, callback 2]
-	bool Suspend_Entitlement(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback);	// 0x7DAD50 ('suspendEntitlement')	// NAME 3 agree qwen+sonnet [a 1, b 1, c 1, d 1, callback 2]; was Unknown_7DAD50
-	bool Unknown_7DB2D0(const char *a, const char *b, const char *c, bool d, RegistrationCallbackClass *callback);	// 0x7DB2D0 ('stopBilling')	// NAME 1 neutral [a 1, b 1, c 1, d 1, callback 2]
-	bool Unknown_7DB850(const char *a, const char *b, const char *c, RegistrationCallbackClass *callback);	// 0x7DB850 ('getCreditCardTypeList')  // NAME 1 neutral [a 1, b 1, c 1, callback 2]: neutral (the keys they fill)
-	bool Unknown_7D4E30(const char *a, const char *b, RegistrationUnknown3C4Struct *info, const char *c, bool d, int e, RegistrationCallbackClass *callback);	// 0x7D4E30 ('addAcctInfo')  // NAME 1 neutral [a 1, b 1, info 1, c 1, d 1, e 1, callback 2]: neutral
-	bool Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, RegistrationCallbackClass *callback);	// 0x7D5600  // NAME 1 neutral [a 1, b 1, info 1, d 1, callback 2]: neutral
-	bool Apply_Pricing_Selection(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, RegistrationCallbackClass *callback);	// 0x7D9790 ('payment_type' itoa, 'gt_pricing_selection_id', 'gt_validation_code', 'send_email')  // NAME 3 agree qwen+sonnet [a 1, b 1, c 1, payment_type 1, code 1, gt_pricing 1, gt_code 1, send_email 1, callback 2]; was Unknown_7D9790: the request keys they fill
-
-	char Unknown04;
-};
+// SubsInterfaceClass moved to subs_interface.h so Sub14CImplClass completes before it.
 
 // One request to the account server (0x28 bytes, table 0xB073AC: the destructor 0x7D4D60 / 0x7D4E00; built on the
 // stack by each request function, handed to the reader's slot 0x34)

@@ -1,0 +1,192 @@
+# Batch 2 for InvEquipRenderClass::Update_Render (0x68E360)
+# Batch 1 breakthrough: `done_in_force` (reusing dead `force` parameter for `done`) hit 0/0 BYTE-EXACT
+# (r30 2 -> 0, all 474 instructions + stack slots exact)!
+# Question: is there a natural form WITHOUT reusing parameter `force` for `done` that ALSO hits 0/0?
+# Test:
+# - `done_as_ready`: declare `bool ready;` at line 742, use for RechargeIndicator (784), then `ready = false;` at 785
+# - `done_as_wrong`, `done_as_on` (not overlapping), `done_as_was` (was dies at 763, done dies at 784 - overlaps)
+# - `done_at_top`, `done_before_update`, `done_as_cond` (`bool done = (ReadyTime.Time <= now.Time || ReadyTime == _Zero);`)
+# - `done_as_ready` + removing `was` / `flags` / `wrong`
+# - `done_in_force` as reference (known 0/0 exact)
+# - `int done;` instead of `bool done;`
+# - `bool recharge;` (inverted sense)
+# - `Set_Indicator` as `if (force)` without `done`? (no, client stores [esp+0x40] in both branches)
+# - `update` at top, `flag` at top, `on` at top, `ready`/`wrong` at top
+# - `target` / `self` / `item` / `type` web-count variants (e.g., `if (ClientObjectClass *target = ...)` etc.)
+
+CLASS = 'InvEquipRenderClass'
+FUNC = 'Update_Render'
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+LENGTH = 0x595
+
+PRE = '''
+class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };
+#line 345 "app\\\\client\\\\inv_render.cpp"
+InvDataClass *InventoryRenderClass::Peek_Inv_Data()
+{
+	SlotDataClass *sd = SlotData;
+	FAIL_IF(!sd) return(0);
+
+	InvDataClass *id = sd->Unknown_10();
+	G_ASSERT(id);
+	return(id);
+}
+#line 10000 "zz_lab.cpp"
+'''
+
+DEFS = '''
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
+{
+	if (on) {
+		Add_Sub_Object(robj.Peek());
+	} else {
+		Remove_Sub_Object(robj.Peek());
+	}
+}
+'''
+
+SUBST = [
+    ('\tstatic ZeroDurationClass _Zero;\t// 0xBE65A8  // NAME 1: neutral (D10)\n',
+     '#line 635 "app\\\\client\\\\inv_render.cpp"\n\tstatic ZeroDurationClass _Zero;\n'),
+]
+
+REGIONS = {
+    'r30': (0x68E602, 0x68E623),
+    'pre': (0x68E360, 0x68E602),
+    'post': (0x68E623, 0x68E8F5),
+}
+
+UPD_BLOCK = (
+    '\tbool update = force;\t// NAME 1 [update]: neutral\n'
+    '\tbool done;\n'
+    '\tif (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {\n'
+    '\t\tReadyTime = _Zero;\n'
+    '\t\tif (previous != _Zero) {\n'
+    '\t\t\tupdate = true;\n'
+    '\t\t}\n'
+    '\t\tdone = true;\n'
+    '\t} else {\n'
+    '\t\tReadyTime -= now;\n'
+    '\t\tif (previous == _Zero) {\n'
+    '\t\t\tupdate = true;\n'
+    '\t\t}\n'
+    '\t\tdone = false;\n'
+    '\t}'
+)
+
+TAIL_READY = (
+    '\tSet_Indicator(!done, RechargeIndicator);\n'
+    '\tbool ready = false;\t// NAME 3 agree qwen+sonnet: neutral\n'
+    '\tbool wrong = false;'
+)
+
+ON_WAS = (
+    '\tbool on = (state & 1) != 0; bool was = (Unknown80 & 1) != 0;\t// NAME 2 builder [on, was]: the state\'s on bit, now and in the state shown before\n'
+    '\tif (FirstUpdate && was != on) {'
+)
+
+FORMS = {}
+
+FORMS['done_in_force'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;\n', '\n').replace('done = true;', 'force = true;').replace('done = false;', 'force = false;')),
+    ('\tSet_Indicator(!done, RechargeIndicator);', '\tSet_Indicator(!force, RechargeIndicator);'),
+]
+
+FORMS['done_as_ready'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;', '\tbool ready;').replace('done = true;', 'ready = true;').replace('done = false;', 'ready = false;')),
+    (TAIL_READY, '\tSet_Indicator(!ready, RechargeIndicator);\n\tready = false;\n\tbool wrong = false;'),
+]
+
+FORMS['done_as_wrong'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;', '\tbool wrong;').replace('done = true;', 'wrong = true;').replace('done = false;', 'wrong = false;')),
+    (TAIL_READY, '\tSet_Indicator(!wrong, RechargeIndicator);\n\tbool ready = false;\n\twrong = false;'),
+]
+
+FORMS['done_as_ready_no_was'] = FORMS['done_as_ready'] + [
+    (ON_WAS, '\tbool on = (state & 1) != 0;\n\tif (FirstUpdate && ((Unknown80 & 1) != 0) != on) {'),
+]
+
+FORMS['done_at_top'] = [
+    ('\tbool flag = false;\n', '\tbool flag = false; bool done;\n'),
+    ('\tbool done;\n', '\n'),
+]
+
+FORMS['done_before_upd'] = [
+    ('\tbool update = force;\t// NAME 1 [update]: neutral\n\tbool done;',
+     '\tbool done;\n\tbool update = force;'),
+]
+
+FORMS['done_as_cond'] = [
+    (UPD_BLOCK,
+     '\tbool update = force;\n'
+     '\tbool done = (ReadyTime.Time <= now.Time || (ReadyTime == _Zero));\n'
+     '\tif (done) {\n'
+     '\t\tReadyTime = _Zero;\n'
+     '\t\tif (previous != _Zero) {\n'
+     '\t\t\tupdate = true;\n'
+     '\t\t}\n'
+     '\t} else {\n'
+     '\t\tReadyTime -= now;\n'
+     '\t\tif (previous == _Zero) {\n'
+     '\t\t\tupdate = true;\n'
+     '\t\t}\n'
+     '\t}'),
+]
+
+FORMS['done_as_int'] = [
+    ('\tbool done;', '\tint done;'),
+]
+
+FORMS['done_inverted_recharging'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('done = true;', 'done = false;').replace('done = false;', 'done = true;')),
+    ('\tSet_Indicator(!done, RechargeIndicator);', '\tSet_Indicator(done, RechargeIndicator);'),
+]
+
+FORMS['ready_wrong_at_top'] = [
+    ('\tbool flag = false;\n', '\tbool flag = false; bool ready = false; bool wrong = false;\n'),
+    ('\tbool ready = false;\t// NAME 3 agree qwen+sonnet: neutral\n\tbool wrong = false;', '\n'),
+]
+
+FORMS['upd_done_at_top'] = [
+    ('\tbool flag = false;\n', '\tbool flag = false; bool update; bool done;\n'),
+    ('\tbool update = force;\t// NAME 1 [update]: neutral\n\tbool done;', '\tupdate = force;\n'),
+]
+
+FORMS['on_reused_from_done_force'] = FORMS['done_in_force'] + [
+    (ON_WAS, '\tbool on = (state & 1) != 0;\n\tif (FirstUpdate && ((Unknown80 & 1) != 0) != on) {'),
+]
+
+# Test reusing `slot` or `type` or `mode` for `flags`? No, flags is unsigned. What about `int mode` reused for `type`?
+FORMS['type_in_mode'] = [
+    ('\tint type = item ? item->ItemType : -1;\t// NAME 2 builder: the item type\n\tbool weapon = false;\n\tbool device = false;\n\tint mode;',
+     '\tint mode = item ? item->ItemType : -1;\n\tbool weapon = false;\n\tbool device = false;\n'),
+    ('\tswitch (type) {', '\tswitch (mode) {'),
+]
+# Wait: type is used in switch 2 after RangeGauge->Update(mode), so type_in_mode is invalid semantically! Drop it.
+del FORMS['type_in_mode']
+
+# Test merging `bool weapon = false;` / `bool device = false;`? Can't, both live at 787/790.
+# Test `if (force) { ... }` early return with `force` copied to `bool update = force;` at the TOP of the function!
+FORMS['upd_at_top_before_early'] = [
+    ('\tbool flag = false;\n', '\tbool flag = false; bool update = force;\n'),
+    ('\tbool update = force;\t// NAME 1 [update]: neutral\n', '\n'),
+]
+FORMS['upd_at_top_used_in_early'] = [
+    ('\tbool flag = false;\n', '\tbool flag = false; bool update = force;\n'),
+    ('\tInventoryRenderClass::Update_Render(force);', '\tInventoryRenderClass::Update_Render(update);'),
+    ('\t\tif (force) {', '\t\tif (update) {'),
+    ('\tbool update = force;\t// NAME 1 [update]: neutral\n', '\n'),
+]
+# Test `done_in_force` with `update` declared before `ReadyTime = data->Get_Ready_Time(slot);`
+FORMS['done_in_force_upd_before_rt'] = [
+    ('\tReadyTime = data->Get_Ready_Time(slot);\n' + UPD_BLOCK,
+     '\tbool update = force;\n\tReadyTime = data->Get_Ready_Time(slot);\n' +
+     UPD_BLOCK.replace('\tbool update = force;\t// NAME 1 [update]: neutral\n\tbool done;\n', '\n').replace('done = true;', 'force = true;').replace('done = false;', 'force = false;')),
+    ('\tSet_Indicator(!done, RechargeIndicator);', '\tSet_Indicator(!force, RechargeIndicator);'),
+]
+# Test `bool done` replaced by `ReadyTime != _Zero`? (check if it produces different code)
+FORMS['no_done_use_readytime'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;\n', '\n').replace('\t\tdone = true;\n', '\n').replace('\t\tdone = false;\n', '\n')),
+    ('\tSet_Indicator(!done, RechargeIndicator);', '\tSet_Indicator(ReadyTime != _Zero, RechargeIndicator);'),
+]

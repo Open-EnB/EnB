@@ -29,7 +29,7 @@ class FontSys;
 class RenderObjGadgetClass : public GadgetClass  // NAME 5 thunk confirmed: class-from-file (D24) for app\Client\gd_robj.cpp
 {
 public:
-	RenderObjGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask);	// 0x66BDF0  // NAME 1 [robj, layer, mask]: what it does with them
+	RenderObjGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask);	// 0x66BDF0  // NAME 5 thunk probable [robj 1, layer 1, mask 1]: non-const LayerClass & on order
 	RenderObjGadgetClass(RenderObjClass *robj, unsigned int mask);			// 0x66BEC0 (an empty layer)  // NAME 1 [robj, mask]: what it does with them
 	protected: virtual ~RenderObjGadgetClass(); public:											// +0x00 0x66BF60 (deleting 0x66BE90)  // NAME 5 thunk confirmed
 	virtual RenderObjGadgetClass *As_RObjGadget() { return(this); }	// +0x08 0x51AD20 (itself)

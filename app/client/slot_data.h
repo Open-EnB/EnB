@@ -50,7 +50,7 @@ public:
 	int Unknown_6A79C0(unsigned int index);					// 0x6A79C0  // NAME 3 agree qwen+sonnet [index]: neutral
 	int Unknown_6A7A00(unsigned int index);					// 0x6A7A00  // NAME 3 agree qwen+sonnet [index]: neutral
 	static SignalMap &Signal() { return(Get_Signal_Map()); }	// device (D302): inline-layer, holds 0x630490	// (ui_slot_scut.cpp: an inline layer with no code of its own)  // NAME 2 builder: what it returns
-	static SignalMap &Get_Signal_Map();							// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 3 agree qwen+sonnet; was Unknown_6A7AB0
+	protected: static SignalMap &Get_Signal_Map(); friend class SlotDataInterface; friend class GadgetInvSlider; public:	// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 5 thunk probable; was Unknown_6A7AB0
 
 	SpaceClientClass *Get_Client() { return(Client); }					// NAME 3 agree qwen+sonnet: skill_data.cpp's FAIL_IF
 	AuxDataClass *Peek_Aux_Data() { return(AuxData); }	// NAME 2 builder: skill_data.cpp's FAIL_IF

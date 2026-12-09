@@ -131,7 +131,7 @@ TutorialManagerClass::TutorialManagerClass() : Steps(100), CurrentStep(0), Curre
 						}
 						line++;
 					}
-					Completed.size(); Steps[std::string(step->Name)] = step;
+					Completed.size(); Steps[std::string(step->Name)] = step;	// device (D302): dead-read, holds 0x6AC600 (DV3 2026-12-09: without it residue 45; Steps[step->Name], a named key 45, insert(value_type) 64)
 				}
 			}
 			index++;

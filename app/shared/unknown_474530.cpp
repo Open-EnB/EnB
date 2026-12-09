@@ -51,8 +51,9 @@ void Unknown_477E20(std::vector<Vector3> verts);
 
 // NAME 2: a quad's four corners at a height into the sea's vertex list. A macro: Render 0x474B30 inlines all 36 Adds and
 // calls the DX8 setters at its end out of line; through an inline function the extra level leaves the Adds out of line
+// The corner is the caller's one Vector3 q_ (Render keeps every quad's corner in one frame slot)
 #define Add_Sea_Quad(quads, x, y, dx, dy, z) do { \
-	Vector3 q_((x), (y), (z)); \
+	q_.Set((x), (y), (z)); \
 	(quads).Add(q_); \
 	(quads).Add(Vector3(q_.X + (dx), q_.Y, q_.Z)); \
 	(quads).Add(Vector3(q_.X + (dx), q_.Y + (dy), q_.Z)); \
@@ -178,10 +179,12 @@ LandPatchRecordClass::~LandPatchRecordClass(void)
 // corner a Vector3 copied into the list (the macro); the sea index count from Count() / 2 and the vertex buffer written
 // through its FVF offsets (0x252, the corner copied, the normal (0, 0, 1), the grid uv a Vector2 local scaled with *=
 // and the two detail scales by Vector2's operator *); both records passes read PatchRecords[i] at each use (the
-// client reloads +0x18C; with the dead reads below, LND 2026-11-20: 257 -> 223; YSpacing a local, its fstp st(0): 221; B10: the level loop a do-while, the client's mov / inc / cmp 4 / jne tail, with the patch site's corner in x / y / z locals and 7 reads: 139). Left: the patch transform's load
-// order (Field's scales before p's corner), register choices in the patch loop's Adds and the records passes (ebp = 3)
+// client reloads +0x18C; with the dead reads below, LND 2026-11-20: 257 -> 223; YSpacing a local, its fstp st(0): 221; B10: the level loop a do-while, the client's mov / inc / cmp 4 / jne tail, with the patch site's corner in x / y / z locals and 7 reads: 139; SZ1 2026-12-09: one q_ for the nine sea quads: 115; AG6 / MG1 2026-12-09: the scale locals vertical_scale / y_spacing / x_spacing loaded in the client's order before tm: 97, 10432 bytes
+// (a named Matrix3D id(true) before the projectors: 141, +32 bytes, and DX8Wrapper::Set_Shader 0x47F4E0 no longer out of line). Left:
+// Pass 1 Set_Shader inline (r81), identity transform copy scheduling (r70), patch sea site (r14), and records passes ebp = 3 (r82/r84)
 void LandClass::Render(RenderInfoClass &rinfo)
 {
+	Vector3 q_;  // NAME 2 builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame)
 	DX8Wrapper::Set_Texture(0, LightmapTextures[FrontLightmap]);
 	DX8Wrapper::Set_Texture(1, DetailTexture);
 	DX8Wrapper::Set_Shader(Shader);
@@ -201,8 +204,11 @@ void LandClass::Render(RenderInfoClass &rinfo)
 				continue;
 			}
 			if (!companion) {
-				Matrix3D tm(Vector3(Field->Get_Spacing(), 0.0f, 0.0f), Vector3(0.0f, Field->Get_YSpacing(), 0.0f),
-					Vector3(0.0f, 0.0f, Field->Get_VScale()), Vector3(p->X, p->Y, p->Z));
+				float vertical_scale = Field->Get_VScale();	// NAME 2 builder
+				float y_spacing = Field->Get_YSpacing();	// NAME 2 builder
+				float x_spacing = Field->Get_Spacing();	// NAME 2 builder
+				Matrix3D tm(Vector3(x_spacing, 0.0f, 0.0f), Vector3(0.0f, y_spacing, 0.0f),	// NAME 2 builder
+					Vector3(0.0f, 0.0f, vertical_scale), Vector3(p->X, p->Y, p->Z));
 				DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
 				Set_Strip_Buffer(p->Level);
 				p->Draw_Base();
@@ -791,10 +797,10 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<D
 	return 0;
 }
 
-// NOT EXACT 0x47A2F0: 5 masked rows (attempts.csv 0x47A2F0): the client's RefCountPtr form (0x47A2F0 = VIDTEST 0x416170); the record
-// loop on its own counter p gives the client's [ptr + IV] and all but 5 x87 rows (w * (-X) in the inlined Rotate_Vector); left:
-// frame slots: the client keeps the record counter in i's slot -0x20 and gi at -0x14 (ours gi -0x20, p apart, the check
-// loop's info / texture and the proto loop's tree / shadow: {info, tree} and {shadow, texture} swap -0x14 and -0x10).
+// NOT EXACT 0x47A2F0: 0 masked rows, 66 raw rows (attempts.csv 0x47A2F0): the client's RefCountPtr form (0x47A2F0 = VIDTEST 0x416170); the record
+// loop on its own counter p gives the client's [ptr + IV], and pre-initializing xv/yv/zv from shadow's basis vectors with in-place
+// q.Rotate_Vector(v, &v) eliminates all 5 x87 masked rows (AG6 2026-12-09: 5 -> 0 masked, 75 -> 66 raw, 2285/2285 rows, 153/153 regions exact); left:
+// 10 commutative fmul operand pairs (s*axis, q.W*yv.X/zv.X) and the 4-way slot rotation (-0x10/-0x14/-0x20/-0x70: client p/-X with i at -0x20, gi with tree/info at -0x14).
 // The prototypes' tree and shadow meshes; the first tree's texture, shader and vertex material (+0x178 / +0x17C / +0x180)
 // and the first shadow's shader and material (+0x184 / +0x188), every other prototype's must be the same (else no
 // decorations); each decoration appended to its patch's lists (the patch from World_To_Grid over the grid width), the
@@ -948,12 +954,12 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 						q.Y = axis.Y * s;
 						q.Z = axis.Z * s;
 						q.W = c;
-						Vector3 xv;
-						Vector3 yv;
-						Vector3 zv;
-						q.Rotate_Vector(shadow.Get_X_Vector(), &xv);
-						q.Rotate_Vector(shadow.Get_Y_Vector(), &yv);
-						q.Rotate_Vector(shadow.Get_Z_Vector(), &zv);
+						Vector3 xv = shadow.Get_X_Vector();	// NAME 2 builder
+						Vector3 yv = shadow.Get_Y_Vector();	// NAME 2 builder
+						Vector3 zv = shadow.Get_Z_Vector();	// NAME 2 builder
+						q.Rotate_Vector(xv, &xv);
+						q.Rotate_Vector(yv, &yv);
+						q.Rotate_Vector(zv, &zv);
 						Vector3 translation = shadow.Get_Translation();
 						shadow.Set(xv, yv, zv, translation);
 					}

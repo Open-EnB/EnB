@@ -17,7 +17,7 @@ ScreenGadget::~ScreenGadget()  // NAME 5 thunk confirmed
 }
 
 
-UIScutProxyGadgetClass::UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, const LayerClass &layer, unsigned int mask, int bttn_idx) :
+UIScutProxyGadgetClass::UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, LayerClass &layer, unsigned int mask, int bttn_idx) :
 	RObjProxyGadgetClass(robj, layer, mask),
 	Owner(owner),
 	ButtonIndex(bttn_idx)

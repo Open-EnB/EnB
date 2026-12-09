@@ -206,7 +206,7 @@ bool PetitionPlayerEntryInterface::Unknown_A0()
 	std::string subject;
 	std::string details;
 	Get_Message(subject, details);
-	int ship_id; (Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = (Get_Client())->ShipID, Unknown0B8, subject.c_str(), details.c_str(), names.c_str())); // NAME 3 agree qwen+sonnet: neutral (D10)
+	(Get_Client())->Send_Packet(&PetitionPacketClass((Get_Client())->Get_Ship_ID(), Unknown0B8, subject.c_str(), details.c_str(), names.c_str())); // NAME 3 agree qwen+sonnet: neutral (D10)
 	return(true);
 }
 
@@ -355,6 +355,6 @@ bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
 **	RefCountPtr's destructor (the unwinds'), 0x5D7330-0x5D7360 the adjustor thunks of both classes' second and third
 **	tables; ui_petition_stuck.cpp's 0x5D7370 follows. The name box's constructor and Get_Names have no callers: the
 **	page inlines them (0x5D61E0, 0x5D6550, 0x5D6890).
-**	0x5D6550 is exact: assign the signed ship ID at its packet-constructor argument site, preserving
-**	all reads and temporary lifetimes while recovering the retail register choice.
+**	0x5D6550 is exact with the ship ID read through ClientClass::Get_Ship_ID() at the packet argument (its
+**	inline spends what the dead ship_id store did; DV3 2026-12-09, D302).
 */

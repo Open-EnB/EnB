@@ -19,9 +19,10 @@
 #include "dynamic_window_vertical.h"
 #include "dynamic_window_horizontal.h"
 #include "dynamic_window_background.h"
-#include "item/client_item_property_option.h"
+#include "..\..\wwlib\ref_ptr.h"
 #include <vector>
 
+class ClientItemPropertyOptionClass;
 class GadgetCollectionInterface;  // ui_dynamicwindow.h's gadget side (the examination window's +0x84, table 0xAEE298)
 class DynamicWindowElementGadgetClass;
 class ToggleButtonDynamicWindow;

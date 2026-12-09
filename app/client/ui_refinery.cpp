@@ -622,7 +622,7 @@ void RefineryInterface::Unknown_5EDCC0()
 	if (money) {
 		credits = money->Get_Value();
 	}
-	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)
+	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)	// device (D302): dead-store, holds 0x5EDCC0 (DV3 2026-12-09: plain 0 / 3 or a read local index: residue 18, the inlined Set_Text's loads around 0x6D25D0)
 	MoneyType cost;	// NAME 2 builder
 	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
@@ -639,12 +639,12 @@ void RefineryInterface::Unknown_5EDFD0()
 {
 	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
-		int value; std::string reason = Unknown_5EE7F0(value = validity->Get_Value());	// NAME 2 builder [value, reason]
+		int value = validity->Get_Value(); std::string reason = Unknown_5EE7F0(value);	// NAME 2 builder [value, reason]
 		if (reason.length()) {
 			if (Unknown0B05) {
 				SelectedRow = -1;
 			} else {
-				ClientClass *client; std::string item = Get_Target_Item_Name(TargetAuxData, client = Client);	// NAME 2 builder [client, item]
+				ClientClass *client = Client; std::string item = Get_Target_Item_Name(TargetAuxData, client);	// NAME 2 builder [client, item]
 				std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 			}

@@ -371,7 +371,7 @@ bool ControlKeysManager::_Does_Key_Exist(const std::string &key_name)
 }
 
 struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)
-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one
+struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one	// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)
 // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read
 void ControlKeysManager::Load_Key_Definitions()
 {

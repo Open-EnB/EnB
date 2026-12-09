@@ -62,7 +62,7 @@ void BitSet::Swap(BitSet &other)
 }
 
 
-BitSet &BitSet::operator=(const BitSet &other)
+BitSet &BitSet::operator=(const BitSet &other)	// 0x4A49C0	// NAME 2 builder [other 2]: the copy
 {
 	NumBytes = other.NumBytes;
 	NumBits = other.NumBits;

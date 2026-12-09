@@ -41,7 +41,7 @@ public:
 	virtual void Remove_All(bool recursive) = 0;										// +0x04 (0x516CF0)  // NAME 5 thunk probable [recursive 1]; was Remove_All_Children
 	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child) = 0;		// +0x08 (0x516D70: FAIL_IF '!child')  // NAME 5 thunk probable [child 2] ; was Remove_Child
 };
-
+inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) { dest |= bits; return(dest); }	// the four elements' Set_Flags / Set_Alignment share it (one shape in four units, DV5)  // NAME 2 builder [dest 2, bits 2]: ORs bits in, returns the result
 // A piece of a window (abstract: 22 slots; the render-object elements add +0x58 / +0x5C)
 class DynamicWindowElement : public RefCountClass  // NAME 5 thunk confirmed
 {
@@ -52,11 +52,11 @@ public:
 	virtual void Clear_Flags(unsigned int flags) = 0;											// +0x10  // NAME 1 [Clear_Flags, flags]: clears bits of +0x3C
 	virtual void Set_Alignment(unsigned int flags) = 0;											// +0x14  // NAME 1 [Set_Alignment, flags]: replaces bits 0xF0 of +0x3C (0x516E00 reads 0x10-0x80 as alignment)
 	virtual void Invalidate() = 0;																// +0x18  // NAME 1 [Invalidate]: sets the dirty flag and tells the parent
-	virtual bool Is_Modified() = 0;																// +0x1C  // NAME 5 thunk probable; was Is_Dirty
+	virtual bool Is_Modified() const = 0;																// +0x1C  // NAME 5 thunk probable; was Is_Dirty
 	virtual Vector2 Get_Min_Size() const = 0;															// +0x20  // NAME 1 [Get_Min_Size]: what 0x517C50 lays out with
 	virtual bool Has_Flags(unsigned int flags) = 0;												// +0x24  // NAME 1 [Has_Flags, flags]
 	virtual void Layout(const Vector2 &position, const Vector2 &size) = 0;						// +0x28  // NAME 1 [Layout, position, size]
-	virtual Vector2 Get_Current_Size() = 0;																// +0x2C  // NAME 5 thunk probable; was Get_Size
+	virtual Vector2 Get_Current_Size() const = 0;																// +0x2C  // NAME 5 thunk probable; was Get_Size
 	virtual void Get_Bounding_Box(AABoxClass &box) = 0;												// +0x30 (0x51CCB0)  // NAME 5 thunk probable [box 2] ; was Get_Bounds
 	virtual void Set_Parent(DynamicWindowContainerClass *parent) = 0;							// +0x34 (0x51CD50: G_ASSERT '!Parent', FAIL_IF '!parent')  // NAME 1 [Set_Parent, parent]: the asserts'
 	virtual void Clear_Parent() = 0;															// +0x38 (0x51CDD0)  // NAME 1 [Clear_Parent]
@@ -81,11 +81,11 @@ public:
 	virtual void Clear_Flags(unsigned int flags);												// +0x10 0x51CAB0
 	virtual void Set_Alignment(unsigned int flags);												// +0x14 0x51CAE0
 	virtual void Invalidate();																	// +0x18 0x51CB20
-	virtual bool Is_Modified();																	// +0x1C 0x51CB50  // NAME 5 thunk probable; was Is_Dirty
+	virtual bool Is_Modified() const;																	// +0x1C 0x51CB50  // NAME 5 thunk probable; was Is_Dirty
 	virtual Vector2 Get_Min_Size() const;																// +0x20 0x51CB70
 	virtual bool Has_Flags(unsigned int flags);													// +0x24 0x51CBE0
 	virtual void Layout(const Vector2 &position, const Vector2 &size);							// +0x28 0x51CC10
-	virtual Vector2 Get_Current_Size();																	// +0x2C 0x51CC80  // NAME 5 thunk probable; was Get_Size
+	virtual Vector2 Get_Current_Size() const;																	// +0x2C 0x51CC80  // NAME 5 thunk probable; was Get_Size
 	virtual void Get_Bounding_Box(AABoxClass &box);													// +0x30 0x51CCB0 (FAIL_IF '!RenderObject')  // NAME 5 thunk probable [box 2] ; was Get_Bounds
 	virtual void Set_Parent(DynamicWindowContainerClass *parent);								// +0x34 0x51CD50
 	virtual void Clear_Parent();																// +0x38 0x51CDD0

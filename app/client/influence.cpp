@@ -122,7 +122,7 @@ void UnknownObjectInfluenceClass::Update_Sphere()
 }
 
 
-// NOT EXACT 0x7E87C0 (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the base's Sphere.Init call (r2, 2 rows: lea ecx after push edx where the client has it before; there since the sky box's hue shift is 0x6F5140's Vector3 temporary, the same schedule-unit count as r61: the float-array form had 4 rows in all) and the FogColorR pushes in sky_color (r61, 4 rows): VC6 schedules the last block in 80-instruction pieces; the Room fog colour's (float) casts are 3 of the 4 pre-schedule units the client has more (X1: one unreferenced label more makes it exact, a diagnostic, not the source)
+// NOT EXACT 0x7E87C0 (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61, 4 rows): VC6 schedules the last block in 80-instruction pieces; the Room fog colour's (float) casts are 3 of the 4 pre-schedule units the client has more (X1: one unreferenced label more makes it exact, a diagnostic, not the source)
 NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, RenderObjClass *model) :
 	UnknownObjectInfluenceClass(client, id),
 	CurrentRoom(NULL),
@@ -309,7 +309,7 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 		mesh_model->Set_Single_Shader(shader);
 		mesh_model->Release_Ref();
 	}
-	mesh->Release_Ref(); RoomFogColor.Length2(); RoomFogColor.Length2(); RoomFogColor.Length2(); RoomFogColor.Length2();
+	mesh->Release_Ref(); RoomFogColor.Length2(); RoomFogColor.Length2();	// device (D302): dead-read, holds 0x7E9910 (two: three or four keep the base's SphereClass ctor out of line, 0x6FD290's Init call lost; none or one inline the DataNode ctor)
 }
 
 

@@ -26,7 +26,7 @@
 
 
 // the copy constructor's read of the source's time (its fld / fstp)
-static inline float Unknown_Duration(const RenderStateRenderObjClass &state) { return(state.Duration); }	// NAME 1 [Unknown_Duration, state]: neutral (D10)
+static inline float Unknown_Duration(const RenderStateRenderObjClass &state) { return(state.Duration); }	// device (D302): inline-helper, holds 0x45E9F0 (written out: exact in a trybatch overlay, lost in the verify (key count); DV5)	// NAME 1 [Unknown_Duration, state]: neutral (D10)
 
 // 0x45E550: marks the meshes of a model and its sub-objects
 static void Unknown_45E550(RenderObjClass *robj)	// NAME 1 [Unknown_45E550, robj]: neutral (D10)

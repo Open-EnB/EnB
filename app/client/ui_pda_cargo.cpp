@@ -21,7 +21,7 @@
 #include "local_interface_sort.h"
 #include "..\packets\pkinventorymove.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\money.h"
+#include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
@@ -298,7 +298,7 @@ void PDACargoInterface::Update_Credits(bool all)
 	MoneyType money;	// NAME 2 builder
 	const DeltaMoney *field;	// NAME 2 builder
 	if (all) {
-		field = Find_Valid_Or_Default<DeltaMoney>(aux, "Money");
+		field = aux->Find_Valid_Field((const DeltaMoney *)NULL, "Money");
 	} else {
 		field = Find_Changed<DeltaMoney>(aux, "Money");
 	}

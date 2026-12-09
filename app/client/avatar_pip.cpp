@@ -197,7 +197,7 @@ bool AvatarPIPClass::Init(SpaceClientClass *sclient, const RefCountPtr<RenderObj
 // @0x7E3A20
 // 0x7E3A20 (exact: the camera position by const reference, the delta from it; the clip distance's sum carries a (float)
 // cast, one more instruction before VC6's scheduler, which then pushes &lm before the last translation store as the client)
-bool AvatarPIPClass::Update_Avatar(const char *name, unsigned id, AvatarClass *avatar)
+bool AvatarPIPClass::Update_Avatar(const char *name, int id, AvatarClass *avatar)
 {
 	bool changed = false;
 	if (!Viewport) return(false);

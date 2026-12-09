@@ -49,14 +49,14 @@ public:
 	friend class UnaryEffectClass;
 	friend class BinaryEffectClass;
 	friend void Unknown_6E6A90(EffectClass *effect);
-	virtual void Unknown_04(int arg);					// +0x04 0x6E6850 (empty)  // NAME 1 [arg]: unused
-	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6E6870 (zero; the sound's position from the camera's)  // NAME 1 [position]: what 0x6E6AD0 passes
+	virtual void Unknown_04(int arg) {}  // NAME 1 neutral [arg 1 neutral]: +0x04 0x6E6850 (empty; unused)
+	virtual Vector3 Unknown_08(const Vector3 &position) { return(Vector3(0, 0, 0)); }  // NAME 1 neutral [position 1 neutral]: +0x08 0x6E6870 (zero; what 0x6E6AD0 passes)
 	virtual void Unknown_0C(unsigned duration);		// +0x0C 0x6E6F10 (Unknown_6E6F90, then the start link's with flag 0x20)  // NAME 1 [duration]: what it sets
 	virtual UnaryEffectClass *As_Unary_Effect() { return(NULL); }	// +0x10 0x6E5420 (the unary end)	// NAME 5 thunk confirmed; was Unknown_10
 	virtual BinaryEffectClass *As_Binary_Effect() { return(NULL); }	// +0x14 0x6E4860 (the binary end)	// NAME 5 thunk confirmed; was Unknown_14
-	virtual void Unknown_18();							// +0x18 0x6E68A0 (empty; called when the effect starts)
-	virtual void Unknown_1C();							// +0x1C 0x6E68C0 (empty; called every frame while it runs)
-	virtual void Unknown_20();							// +0x20 0x6E68E0 (empty; called when it ends)
+	virtual void Unknown_18() {}							// +0x18 0x6E68A0 (empty; called when the effect starts)  // NAME 1 neutral
+	virtual void Unknown_1C() {}							// +0x1C 0x6E68C0 (empty; called every frame while it runs)  // NAME 1 neutral
+	virtual void Unknown_20() {}  // NAME 1 neutral: +0x20 0x6E68E0 (empty; called when it ends)
 	virtual void Unknown_24(int arg) = 0;				// +0x24 (_purecall: the ends link a new effect to theirs; 0x6E6AD0 passes 1 for NextLink)  // NAME 1 [arg]: what it gets
 
 	void Set_Scene(SceneClass *scene);				// 0x6E74B0 (Add_Effect's first: the scene at +0x4C; a running effect is ended, slot +0x20, and started again, slot +0x18, around the change)  // NAME 5 thunk probable [scene 2 builder]; was Unknown_6E74B0: chance 0.0037 (SL, run 2026-12-04)

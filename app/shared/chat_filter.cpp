@@ -174,7 +174,7 @@ ChatFilterNodeClass *ChatFilterNodeClass::Get_Child(char c, bool bad, bool good)
 	ChatFilterNodeClass *child = Find_Child(c);
 	if (child == NULL) {
 		child = new ChatFilterNodeClass;
-		Children.size(); Children.begin(); Children[c] = child;	// (dead reads, D272: they spend the constructor 0x4E2040's nested budget, which calls map's constructor 0x4E2B20 out of line for this node)
+		Children.size(); Children.begin(); Children[c] = child;	// (dead reads, D272: they spend the constructor 0x4E2040's nested budget, which calls map's constructor 0x4E2B20 out of line for this node)	// device (D302): dead-read, holds 0x4E1F20 0x4E2040 0x4E2B20 0x4E4290
 	}
 	if (bad) {
 		child->Bad = bad;
@@ -271,7 +271,7 @@ bool ChatFilterTreeClass::Remove_Word(const std::string &word, bool bad) {
 	if (node != NULL) {
 		while (it != word.end()) {
 			node = node->Find_Child(tolower(*it));
-			word.end();
+			word.end();	// device (D302): dead-read, holds 0x4E2910 0x4E4290
 			++it;
 			if (node == NULL) {
 				return(false);

@@ -29,13 +29,13 @@ UIMeshGadgetClass::~UIMeshGadgetClass()
 {
 }
 
-UIMeshBttnClass::UIMeshBttnClass(UIMeshClass *mesh, const char *name, const LayerClass &layer, unsigned int mask, unsigned int flags) :
+UIMeshBttnClass::UIMeshBttnClass(UIMeshClass *mesh, const char *name, LayerClass &layer, unsigned int mask, unsigned int flags) :
 	RenderObjButtonClass(mesh->Get_Sub_Object_By_Name(name), layer, mask, flags)
 {
 	Peek_Render_Obj()->Release_Ref();
 }
 
-UIMeshBttnClass::UIMeshBttnClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags) :
+UIMeshBttnClass::UIMeshBttnClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask, unsigned int flags) :
 	RenderObjButtonClass(robj, layer, mask, flags)
 {
 }

@@ -405,7 +405,7 @@ UnknownB013ECEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag)
 	return(MODE_NONE);
 }
 
-inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, unsigned int bits) // NAME 2 [value, bits]: accumulated flag bits
+inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, unsigned int bits) // device (D302): inline-helper, holds 0x845AA0 (written out as a cast: residue 1; the same operator as unknown_4f5570.cpp's; DV5)	// NAME 2 builder [value 2, bits 2]: accumulated flag bits
 {
 	value = (ManufacturingModeBitFlag)(value | bits);
 	return(value);
@@ -441,7 +441,7 @@ char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value) {
 				text += std::string("|");
 			}
 			text += name;
-			text.size();
+			text.size();	// device (D302): dead-read, holds 0x845D40 0x4407B0 (DV2 2026-12-09: without it res 38; empty() / size() in the two length tests do not stand for it; text += name as a std::string or the separator as a literal are worse)
 		}
 	}
 	char *result;

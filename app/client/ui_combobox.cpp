@@ -34,7 +34,7 @@ ComboboxInterface *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5
 
 
 // 0x578120
-ComboboxTextGadget::ComboboxTextGadget(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width) :  // NAME 2 builder
+ComboboxTextGadget::ComboboxTextGadget(UIMeshClass *mesh, char *bone, LayerClass *layer, int width) :  // NAME 2 builder
 	UIMeshGadgetClass((RenderObjClass *)NULL, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE),
 	IsHovered(false),
 	Selected(false),
@@ -48,7 +48,7 @@ ComboboxTextGadget::ComboboxTextGadget(UIMeshClass *mesh, const char *bone, Laye
 }
 
 // 0x578210
-ComboboxTextGadget::ComboboxTextGadget(UIMeshClass *mesh, const char *bone, int width) :  // NAME 2 builder
+ComboboxTextGadget::ComboboxTextGadget(UIMeshClass *mesh, char *bone, int width) :  // NAME 2 builder
 	UIMeshGadgetClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE),
 	IsHovered(false),
 	Selected(false),

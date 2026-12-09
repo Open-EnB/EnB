@@ -12,7 +12,7 @@ ChatWindowHistory::ChatWindowHistory(int unknown) :
 	Unknown58(0),
 	PageMode(false)
 {
-	History.size(); History.size();
+	History.size(); History.size();	// device (D302): dead-read x2, holds 0x6812C0 (DV2 2026-12-09: without them 0x6812C0 is lost, ChatLineData's constructor inlined differently; 0x42CAB0 and 0x42D120 gained as shared copies)
 	NullLine = Create_NEW(new ChatLineData(-1, "", Vector3(0.0f, 0.0f, 0.0f), true, true));
 	NullLine->Null = true;
 	Splitter.Set_Trim_Lines(false);
@@ -176,7 +176,7 @@ int ChatWindowHistory::Add_Text(const Vector3 &color, const std::string &text)
 		History.push_back(line);
 		Unknown_682730(History.size() - MaxLines - 1)->Set_Bit_3();
 	} else {
-		History.size(); History.size();
+		History.size(); History.size();	// device (D302): dead-read x2, holds 0x6821F0 (DV2 2026-12-09: either pair of reads alone leaves res 1, the RefCountPtr ??_G 0x683160 inlined in erase's _Destroy; without both res 24, one read kept at each site res 24; std::_cpp_max for keep worse)
 		for (int i = 0; i < count; i++) {
 			RefCountPtr<ChatLineData> line = Create_NEW(new ChatLineData(Unknown58++, Splitter.Get(i), color, i == 0, i + 1 == count));
 			History.push_back(line);
@@ -194,7 +194,7 @@ int ChatWindowHistory::Add_Text(const Vector3 &color, const std::string &text)
 		}
 	}
 	unsigned int keep = Unknown44 > MaxLines ? Unknown44 : MaxLines;
-	History.size(); History.size();
+	History.size(); History.size();	// device (D302): dead-read x2, holds 0x6821F0 (with the pair in the else branch above)
 	while (History.size() > keep) {
 		std::vector< RefCountPtr<ChatLineData> >::iterator it = History.begin();
 		while (!(*it)->Is_Last()) {

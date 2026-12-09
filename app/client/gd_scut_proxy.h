@@ -34,7 +34,7 @@ public:
 class UIScutProxyGadgetClass : public RObjProxyGadgetClass  // NAME 3 agree qwen+sonnet: neutral (D10): after ui_scut.cpp, its maker
 {
 public:
-	UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, const LayerClass &layer, unsigned int mask, int bttn_idx);	// 0x66C9C0 (ui_scut.cpp's 0x610F80: the bar, its 'bttn_%d_%02d' model, the layer, 0x55, the button)  // NAME 3 agree qwen+sonnet [owner 2 builder, robj 1 neutral, layer 1 neutral, mask 1 neutral, bttn_idx 2 builder]: the assert's 'Owner' / the base's / 0x611BD0's asserts
+	UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, LayerClass &layer, unsigned int mask, int bttn_idx);	// 0x66C9C0 (ui_scut.cpp's 0x610F80: the bar, its 'bttn_%d_%02d' model, the layer, 0x55, the button)  // NAME 3 agree qwen+sonnet [owner 2 builder, robj 1 neutral, layer 1 neutral, mask 1 neutral, bttn_idx 2 builder]: the assert's 'Owner' / the base's / 0x611BD0's asserts
 	virtual ~UIScutProxyGadgetClass();									// +0x00 0x66CA60 (deleting 0x66CA30)
 	virtual UIScutProxyGadgetClass *As_UIScutProxyGadget() { return(this); }						// +0x14 0x66CA10 (inline; itself: 'are you a shortcut button')
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66CA80 (the base's; bit 0 makes this the bar's active shortcut, bit 2 clears it)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C

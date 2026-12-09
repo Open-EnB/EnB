@@ -36,7 +36,7 @@ public:
 
 	bool Is_Valid() const { return(Flags == 0); }	// NAME 1: what it tests
 
-	GameActionValidity &operator|=(const GameActionValidity &other);	// 0x83CA30  // NAME 2 builder [other 2]
+	const GameActionValidity &operator|=(const GameActionValidity &other);	// 0x83CA30  // NAME 5 thunk probable [other 2 builder]: const return on order
 
 	unsigned int Flags;		// +0x00 (GameActionValidityBitFlag bits)  // NAME 1: what it holds
 	std::string Reason;		// +0x04  // NAME 1: what it holds

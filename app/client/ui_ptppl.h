@@ -48,8 +48,6 @@ public:
 	virtual bool Process_Input(int key);					// 0x5E1310 (the buttons: 1 the list, 6.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Select_Person(int index);						// 0x5E1390: a person selected  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_5E1390: neutral
 	void Unknown_5E15F0();								// 0x5E15F0: the rows filled from the list
-	void Create_Rows();							// (inline in 0x5E0E00: a row per 'Name_%02d_PT_PEOPLE' style)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Rows: neutral (D10)
-	void Create_Buttons();						// (inline in 0x5E0E00: the rows' and the page's buttons, once)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Buttons: neutral (D10)
 
 	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
 	RenderObjClass *ListScreen;							// +0xA8 ('TLI08A')  // NAME 5 assert: ui_ptppl.cpp l.75

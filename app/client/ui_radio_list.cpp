@@ -182,7 +182,7 @@ void RadioListInterface::Unknown_5E81A0()
 }
 
 // 0x5E8240
-// the client's loop form: ++ on the list iterator, the wcscoll result in a named int (with it++ and the
+// the client's loop form: ++ on the list iterator, the strcoll result in a named int (with it++ and the
 // test inline, the inner copy's destructor is merged into one _Tidy call and the copies' slots swap)
 void RadioListInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_5E8240
 {
@@ -192,7 +192,7 @@ void RadioListInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_
 		std::vector<std::string>::iterator pos;
 		for (pos = Names.begin(); pos != Names.end(); pos++) {
 			std::string other = *pos;	// NAME 3 agree qwen+sonnet: neutral (D10)
-			int result = wcscoll((const wchar_t *)name.c_str(), (const wchar_t *)other.c_str());
+			int result = strcoll(name.c_str(), other.c_str());  // NAME 2 builder: the collation order of the two names
 			if (result < 0) {
 				break;
 			}
@@ -232,7 +232,7 @@ void RadioListInterface::Process_Selection(int index)	// NAME 5 thunk confirmed;
 }
 
 // 0x5E85F0
-// 0x5E85F0 (the two dead Names.size() after the packet's name assign spend the inline budget: its self-assign branch's erase called out of line, as the client's; D272)
+// (the packet's name assign: its self-assign branch's erase called out of line, as the client's)
 void RadioListInterface::Unknown_5E85F0(int key)  // NAME 1 neutral
 {
 	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)

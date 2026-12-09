@@ -51,7 +51,7 @@ public:
 	virtual bool Activate(bool on);					// +0x0C 0x53F800  // NAME 5 thunk probable [on 1] ; was Unknown_0C
 	virtual GadgetClass *Unknown_18();					// +0x18 0x53F6F0 (news the 0x50-byte gadget 0x668E30)
 	virtual void Unknown_1C(bool modified);					// +0x1C 0x53F920 (the grid in or out of the scene)  // NAME 1 neutral [modified 2]: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
-	virtual void Unknown_20(bool modified);					// +0x20 0x53F4F0  // NAME 1 neutral [modified 2]: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
+	virtual void Unknown_20(bool modified) { Unknown_5404E0(false); }					// +0x20 0x53F4F0  // NAME 1 neutral [modified 2]: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
 	virtual void Unknown_24(bool modified);					// +0x24 0x5408B0 (FAIL_IF '!map': toggles the map's ShowAll and says so)  // NAME 1 neutral [modified 2]: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
 
 	void Unknown_53F9E0();								// 0x53F9E0 (per frame: the ease, the renderer; ui_starmap.cpp's 0x7C8980)

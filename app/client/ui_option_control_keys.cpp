@@ -627,7 +627,7 @@ void OptionControlKeysInterface::Set_Key_Text(GadgetClass *bttn, const std::stri
 	}
 
 	std::string str(text);
-	str.c_str();  // (dead, D130: spends the copy's nested budget, so its _Tidy is called as the client's)
+	str.c_str();  // (dead, D130: spends the copy's nested budget, so its _Tidy is called as the client's)	// device (D302): dead-read, holds 0x5CC030 (the three together)
 	str.c_str();  // (dead, D130)
 	str.c_str();  // (dead, D130)
 	Font32Bit *f32 = font->Font.Peek();

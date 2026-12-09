@@ -1,0 +1,218 @@
+diff --git a/app/client/co.h b/app/client/co.h
+index 279dfb0b7..042e4d781 100644
+--- a/app/client/co.h
++++ b/app/client/co.h
+@@ -286,7 +286,7 @@ public:
+ 	unsigned GameID;									// +0x90  // NAME 2 builder: Get_Game_ID's
+ 	char Type;											// +0x94 the constructor's second argument, CREATE's object type (the factory 0x6F6000 switches on it)  // NAME 2: what it holds
+ 	char Unknown95[0x98 - 0x95];						// +0x95
+-	PositionalStateClass *PositionalState;							// +0x98 (the constructor's new)  // NAME 5: emote_data.cpp's FAIL_IF text 0xBA147C '!Peek_Client_Object()->PositionalState'
++	PositionalStateClass *Get_Positional_State() { return(PositionalState); } PositionalStateClass *PositionalState;							// +0x98 (the constructor's new)  // NAME 5: emote_data.cpp's FAIL_IF text 0xBA147C '!Peek_Client_Object()->PositionalState'
+ 	float Radius;										// +0x9C 1.0f (slot +0x34 0x6F3BA0 sets it from 0x6F39F0's radius; 0x6FED30's sphere radius without a model)  // NAME 2: what it holds
+ 	float RadiusAdjust;									// +0xA0 (0x6F39F0: cbasset.ini's RadiusAdjust)  // NAME 2 builder: the INI key
+ 	float Scale;										// +0xA4 1.0f (co.cpp's FAIL_IF 'Scale <= 0.0f', l.331)
+diff --git a/app/client/cpacket.cpp b/app/client/cpacket.cpp
+index 5fbe4ad11..df11034ed 100644
+--- a/app/client/cpacket.cpp
++++ b/app/client/cpacket.cpp
+@@ -399,7 +399,7 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
+ }
+ 
+ 
+-static inline PositionalStateClass *Positional_State(PositionalStateClass *state) { return(state); }	// NAME 1 neutral [state 2]: (D10) a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads	// device (D302): inline-helper, holds 0x734130 (DV2 2026-12-09: without both layers res 5, one fewer Is_Valid_Float call out of line in the FAIL_IF chain; either one alone the same; != NULL tests and a nested test do not stand for it; the client's asserts read ->PositionalState directly, no accessor to try)
++//
+ // 0x734130 exact: locals for the leaf calls' state (ebp), one return after the avatar chain, the null object returning early (its jump shares the avatar return copy) and two Positional_State layers (the Is_Valid chain's cut set)
+ // 0x734130
+ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
+@@ -421,9 +421,9 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
+ 				sclient->Send_Packet(&RequestTimePacketClass());
+ 				requests = 0;
+ 			}
+-			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == PositionalStateClass::AVATAR) {
++			if (object->PositionalState && object->Get_Positional_State()->Get_Type() == PositionalStateClass::AVATAR) {
+ 				AvatarPositionalStateClass *motion = (AvatarPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);	// NAME 2 builder: the object's avatar state
+-			} else if (object->PositionalState && Positional_State(object->PositionalState)->Is_Client_Side()) {
++			} else if (object->PositionalState && object->Get_Positional_State()->Is_Client_Side()) {
+ 				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
+ 				if (state && state->Get_Type() == PositionalStateClass::AVATAR) {
+ 					((AvatarPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
+diff --git a/docs/data/called.json b/docs/data/called.json
+index 26b9646bc..17d7be7d2 100644
+--- a/docs/data/called.json
++++ b/docs/data/called.json
+@@ -906,6 +906,12 @@
+ "?Get_Bounding_Sphere@MeshGeometryClass@@QAEXPAVSphereClass@@@Z": [
+ "0x92A8E0"
+ ],
++"?Get_Category_Count@WWMemoryLogClass@@SAHXZ": [
++"0x9ED6E0"
++],
++"?Get_Category_Name@WWMemoryLogClass@@SAPBDH@Z": [
++"0x9ED6F0"
++],
+ "?Get_Clip_Planes@CameraClass@@QBEXAAM0@Z": [
+ "0x945950"
+ ],
+@@ -915,6 +921,9 @@
+ "?Get_Culling_System@CullableClass@@QBEPAVCullSystemClass@@XZ": [
+ "0x8C8E60"
+ ],
++"?Get_Current_Allocated_Memory@WWMemoryLogClass@@SAHH@Z": [
++"0x9ED700"
++],
+ "?Get_DX8_Polygons@Debug_Statistics@@YAHXZ": [
+ "0x993330"
+ ],
+@@ -957,6 +966,9 @@
+ "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
+ "0x9EDF10"
+ ],
++"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
++"0x926E60"
++],
+ "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
+ "0x945990"
+ ],
+@@ -1062,6 +1074,30 @@
+ "?Get_Time_Since_Reset@WWProfileManager@@SAMXZ": [
+ "0x9EAD70"
+ ],
++"?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
++"0x94C390",
++"0x94F000",
++"0x950DF0"
++],
++"?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
++"0x94F000",
++"0x950DF0"
++],
++"?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
++"0x9DAD20"
++],
++"?Get_Total_Allocation_Count@FastAllocatorGeneral@@QAEIXZ": [
++"0x9DAD60"
++],
++"?Get_Total_Buffer_Count@IndexBufferClass@@SAIXZ": [
++"0x94EFE0"
++],
++"?Get_Total_Buffer_Count@VertexBufferClass@@SAIXZ": [
++"0x950DD0"
++],
++"?Get_Total_Heap_Size@FastAllocatorGeneral@@QAEIXZ": [
++"0x9DACE0"
++],
+ "?Get_UV_Offset_Rate@SegmentedLineClass@@QAE?AVVector2@@XZ": [
+ "0x969200"
+ ],
+@@ -1488,6 +1524,9 @@
+ "?Reset_Colors@ParticleBufferClass@@QAEXAAU?$ParticlePropertyStruct@VVector3@@@@@Z": [
+ "0x95EF40"
+ ],
++"?Reset_Counters@WWMemoryLogClass@@SAXXZ": [
++"0x9EDEF0"
++],
+ "?Reset_Current_Static_Sort_Lists_To_Default@WW3D@@SAXXZ": [
+ "0x919080"
+ ],
+@@ -1893,6 +1932,12 @@
+ "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
+ "0x9CF3D0"
+ ],
++"?Unknown_Get_Textures_Applied_Last_Frame@TextureBaseClass@@SAIXZ": [
++"0x94B910"
++],
++"?Unknown_Reset_Statistics@FastAllocatorGeneral@@QAEXXZ": [
++"0x9DADA0"
++],
+ "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
+ "0x9179D0"
+ ],
+@@ -1947,6 +1992,19 @@
+ "?_Get_DX8_Back_Buffer@DX8Wrapper@@SAPAVSurfaceClass@@I@Z": [
+ "0x926720"
+ ],
++"?_Get_Total_Locked_Surface_Count@TextureBaseClass@@SAHXZ": [
++"0x94C980"
++],
++"?_Get_Total_Locked_Surface_Size@TextureBaseClass@@SAHXZ": [
++"0x94C280"
++],
++"?_Get_Total_Texture_Count@TextureBaseClass@@SAHXZ": [
++"0x94C7B0"
++],
++"?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
++"0x94C390",
++"0x94F000"
++],
+ "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
+ "0xA1A3E3"
+ ],
+@@ -3985,6 +4043,9 @@
+ "data:__real@4@3fe995217d0000000000": [
+ "0xAED02C"
+ ],
++"data:__real@4@3feb8000000000000000": [
++"0xAEEDD0"
++],
+ "data:__real@4@3feb8637bd0000000000": [
+ "0xAE7928",
+ "0xB028EC"
+diff --git a/docs/data/imports/app/frameint.json b/docs/data/imports/app/frameint.json
+index f741d3bbf..38ccc3375 100644
+--- a/docs/data/imports/app/frameint.json
++++ b/docs/data/imports/app/frameint.json
+@@ -33,6 +33,7 @@
+   "0x53EAA0",
+   "0x53EAC0",
+   "0x53EAE0",
++  "0x53EB00",
+   "0x53F1C0",
+   "0x53F200",
+   "0x53F250",
+@@ -89,10 +90,6 @@
+   "0x515710",
+   "0x515730",
+   "0x515750",
+-  "0x53EA70",
+-  "0x53EAA0",
+-  "0x53EAC0",
+-  "0x53EAE0",
+   "0x53F320",
+   "0x53F330"
+  ]
+diff --git a/docs/data/imports/app/sbaseview.json b/docs/data/imports/app/sbaseview.json
+index 56d42328d..47566b2d8 100644
+--- a/docs/data/imports/app/sbaseview.json
++++ b/docs/data/imports/app/sbaseview.json
+@@ -117,6 +117,7 @@
+   "0x6A0FD0",
+   "0x6A1000",
+   "0x6A1130",
++  "0x6A1180",
+   "0x6A1880",
+   "0x6A1B80",
+   "0x6A1C90",
+diff --git a/docs/data/imports/app/sclient.json b/docs/data/imports/app/sclient.json
+index 710db5b41..8f795998b 100644
+--- a/docs/data/imports/app/sclient.json
++++ b/docs/data/imports/app/sclient.json
+@@ -402,7 +402,6 @@
+   "0x74D870",
+   "0x74D8B0",
+   "0x74D950",
+-  "0x74D990",
+   "0x74DF70",
+   "0x74DFF0",
+   "0x74E580",
+diff --git a/docs/data/imports/app/ui_option_quit.json b/docs/data/imports/app/ui_option_quit.json
+index 9648f3756..1202ef358 100644
+--- a/docs/data/imports/app/ui_option_quit.json
++++ b/docs/data/imports/app/ui_option_quit.json
+@@ -32,6 +32,7 @@
+   "0x5CE700",
+   "0x5CE770",
+   "0x5CE7A0",
++  "0x5CE830",
+   "0x5CE9C0",
+   "0x5CEAE0",
+   "0x5CEB00",

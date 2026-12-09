@@ -360,7 +360,7 @@ void FriendsInterface::Unknown_5908B0()
 {
 	Clear_Players();
 
-	for (std::list<FriendsInfoClass *>::iterator node = Unknown0C4.begin(); node != Unknown0C4.end(); node++) {
+	for (std::list<FriendsInfoClass *>::iterator node = Unknown0C4.begin(); node != Unknown0C4.end(); ++node) {  // NAME 2 builder: the friends list entry being placed
 		FriendsInfoClass *info = *node;
 		std::vector<FriendsInfoClass *>::iterator pos;
 		for (pos = PlayersInfo.begin(); pos != PlayersInfo.end(); pos++) {
@@ -370,15 +370,15 @@ void FriendsInterface::Unknown_5908B0()
 				if (stricmp(info->Location.c_str(), "offline") == 0 && stricmp(other->Location.c_str(), "offline") != 0) {
 					continue;
 				}
-				result = wcscoll((const wchar_t *)info->Location.c_str(), (const wchar_t *)other->Location.c_str());
+				result = strcoll(info->Location.c_str(), other->Location.c_str());
 				if (result < 0) {
 					break;
 				}
-				if (result == 0 && (result = wcscoll((const wchar_t *)info->Name.c_str(), (const wchar_t *)other->Name.c_str())) < 0) {
+				if (result == 0 && (result = strcoll(info->Name.c_str(), other->Name.c_str())) < 0) {
 					break;
 				}
 			} else {
-				if ((result = wcscoll((const wchar_t *)info->Name.c_str(), (const wchar_t *)other->Name.c_str())) < 0) {
+				if ((result = strcoll(info->Name.c_str(), other->Name.c_str())) < 0) {
 					break;
 				}
 			}

@@ -1,4 +1,5 @@
 // Earth & Beyond client (reconstruction): the key names (provisional file name, see inpkeys.h). Notes at the end of the file.
+#include <windows.h>
 #include "inpkeys.h"
 #include <hash_map.h>
 
@@ -196,4 +197,8 @@ void Unknown_42BC90()
 **	return loads a word). 0x42C330, between Init and the tables' instances, is the destructor of a
 **	struct of std::strings at +0x00..+0x58 (0x7D3CC0 calls it): nothing in this file uses one, so it is not
 **	reconstructed (a function the linker dropped may have; COMDAT placement).
+**	<windows.h> first (builder YX3): the file is in the input /YX stretch and creates its own precompiled
+**	header, whose inline bodies come out late by the inline functions ahead of them; windows.h's put
+**	the hash<string> functor 0x42DB00 where the client has it (pad-equivalent measured; w32window.cpp
+**	starts with it too, and winmsg.cpp fits with the same first include). The key codes are VK_ values.
 */

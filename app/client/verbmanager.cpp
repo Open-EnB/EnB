@@ -48,7 +48,7 @@ void VerbManagerClass::On_Verb_List(int game_id, const std::set<VerbEnum> *verbs
 	WindowMapType::iterator found = Windows.find(game_id);
 	if (found != Windows.end()) {
 		WindowListType *windows = (*found).second;
-		for (WindowListType::iterator it = windows->begin(); it != windows->end(); it++) {
+		for (WindowListType::iterator it = windows->begin(); it != windows->end(); ++it) {  // NAME 2 builder: the loop iterator
 			(*it)->Set_Verbs(*verbs);
 			windows->erase(it);
 		}

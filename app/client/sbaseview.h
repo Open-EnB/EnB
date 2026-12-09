@@ -106,16 +106,16 @@ struct UIStarbaseUnknownECStruct	// NAME 1: neutral (D10)
 	float Time;						// +0x04 (0x63E770 adds the frame's seconds; past 10 the entry goes)  // NAME 1: what it holds
 };
 
-// What the starbase interface's +0x190 points to: a ClientObjectClass (0x6418F0 news one of type 0x29 for the ship model; as
-// that type here the destructor's inline budget changes and 0x633B50's list<unsigned> erase comes inline: kept as this view)
-class UIStarbaseUnknown190Class	// NAME 1: neutral (D10)
-{
-public:
-	virtual ~UIStarbaseUnknown190Class();	// +0x00
-	char Unknown04[0x90 - 0x04];	// +0x04
-	int Unknown90;	// +0x90 (0x633B50 hands it to the client's slot +0x44)
-	int Get_Unknown90() { return(Unknown90); }	// inline (0x633B50: read through a getter, its vtable loads take the client's eax / edx; read directly they swap)  // NAME 1: neutral (D10)
-};
+class ClientObjectClass;	// the starbase interface's +0x190 (0x6418F0 news one of type 0x29; its game id through Get_Game_ID())
+
+
+
+
+
+
+
+
+
 
 // ui_starbase.cpp's starbase interface (the starbase view's +0x60), declared as far as the starbase avatar packets call it
 class StarbaseInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed
@@ -133,8 +133,8 @@ public:
 	virtual void Unknown_88();	// +0x88
 	virtual void Unknown_8C();	// +0x8C (0x69CDE0 calls it when the view's interfaces go)
 	// +0x84 the base's InterfaceMesh (both handlers test +0x7C Active; the starbase view's 0x69C8F0 hands +0x84 to its +0x1F4's 0x441A90)
-	StarbaseInfoClass *Get_Info();	// inline in ui_starbase.cpp: the view's +0x1B4 (0x6333E0 reads it through this: it loads +0xB0 before Room, and the inline spends the budget that keeps the lists' begin() out of line)  // NAME 2: what it returns
-	RenderObjClass *Unknown_Model() { return(InterfaceMesh->InterfaceMesh); }	// the mesh's model (0x6333E0: the same budget)  // NAME 1: neutral (D10)
+	StarbaseInfoClass *Get_Info();	// inline in ui_starbase.cpp (its D302 mark is there): +0xB0's +0x1B4 (0x6333E0 reads it through this: it loads +0xB0 before Room)  // NAME 2 builder: what it returns
+	RenderObjClass *Unknown_Model() { return(InterfaceMesh->InterfaceMesh); }	// device (D302): inline-layer, holds 0x63BC30 0x63F0D0 0x640F50 (InterfaceMesh->InterfaceMesh at its 11 ui_starbase.cpp sites loses those three, DV1)	// the mesh's model  // NAME 1 neutral: the interface mesh's render object (D10)
 	int Room;	// +0xAC (158 moves an avatar only in this room; the constructor's index)  // NAME 2: what the handler compares with the packet's Room
 	StarbaseViewClass *UnknownB0;	// +0xB0 (the starbase view: 0x640D80 reads its +0x1B4's +0x18, 0x640E90 / 0x640EC0 call its +0x70 scene)
 	StarbaseRoomClass *RoomInfo;	// +0xB4 (0x640D80: its bytes +0x0A / +0x0B; the constructor's 0x698730 of the room's key)  // NAME 2: what it holds
@@ -153,7 +153,7 @@ public:
 	GadgetClass *Unknown180;	// +0x180 (the destructor's GadgetClass::Destroy)
 	RefCountPtr<RenderObjClass> Unknown184, Unknown188;	// +0x184
 	bool Unknown18C;	// +0x18C (SpaceClientClass 0x74D950 sets the starbase view's +0x174's)
-	UIStarbaseUnknown190Class *Unknown190;	// +0x190 (0x6418F0: a ClientObjectClass of type 0x29 for the ship model +0x184 on the 'ship' bone, its game id the dock effect's source; the destructor deletes it)
+	ClientObjectClass *Unknown190;	// +0x190 (0x6418F0: a ClientObjectClass of type 0x29 for the ship model +0x184 on the 'ship' bone, its game id the dock effect's source; the destructor deletes it)	// NAME 1 neutral: the ship model object (neutral, D10)
 	std::list<RefCountPtr<RenderObjClass> > Unknown194, Unknown1A0;	// +0x194 (made with NULL: list(0), insert 0x644070; destructor 0x643AC0)
 	int Unknown1AC;	// +0x1AC
 	bool Unknown1B0, Unknown1B1, Unknown1B2, Unknown1B3;	// +0x1B0
@@ -168,7 +168,7 @@ public:
 	void Unknown_640150(); void Unknown_6425D0(const char *name, const Vector3 &color);	// 0x640150 (SpaceClientClass 0x74ABC0: '/starbase reset'); 0x6425D0 (SpaceClientClass 0x750F70: the chat-event colour)  // NAME 1 [name, color]: what 0x750F70 passes
 	void Unknown_6437A0(int unknown, AvatarDescriptionClass *desc);	// 0x6437A0 (RECUSTOMIZE_AVATAR_UPDATE 133)  // NAME 1 [unknown, desc]: the packet's fields
 	void Unknown_640110(int state);	// 0x640110 (TRADE 31: 8 when a trade opens, 0 when it ends)  // NAME 1 [state]: neutral
-	int Unknown_Kind();	// NAME 1: neutral (D10): the third light key as 0x640810 inlines it (an inline level: it moves 0x640810's budget to the client's out-of-line calls; 0x640D80 has its own setne form) (inline in ui_starbase.cpp: it reads the room, sbase_info.h's)
+	int Unknown_Kind();	// NAME 1 neutral: the third light key as 0x640810 inlines it (inline in ui_starbase.cpp, its D302 mark is there; 0x640D80 has its own setne form; it reads the room, sbase_info.h's)
 	void Unknown_640810();	// 0x640810 (0x6366A0: the lights rebuilt from the model's D_LIGHTnn bones, else one default light)
 	void Unknown_640CC0();	// 0x640CC0 (no caller: the lights removed from their scene, released and cleared)
 	void Unknown_640D80(int *a, int *b, int *c); void Unknown_640F10();	// 0x640D80 (+0xB0's +0x1B4's +0x18, Room, 1..3 from +0xB4); 0x640F10 (empty: ret); the lights panel's 0x6466F0 / 0x6467B0  // NAME 1 [a, b, c]: neutral

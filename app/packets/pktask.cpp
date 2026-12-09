@@ -42,7 +42,7 @@ Unknown1388Struct::Unknown1388Struct(const Unknown1388Struct &that)
 	Unknown20C = that.Unknown20C;
 }
 
-Unknown1388Struct &Unknown1388Struct::operator=(const Unknown1388Struct &that)
+Unknown1388Struct &Unknown1388Struct::operator=(const Unknown1388Struct &that)	// 0x8A8750	// NAME 2 builder [that 2]: the copy
 {
 	Unknown00 = that.Unknown00;
 	Unknown04 = that.Unknown04;
@@ -71,7 +71,7 @@ Unknown1389Struct::Unknown1389Struct(const Unknown1389Struct &that)
 	*this = that;
 }
 
-Unknown1389Struct &Unknown1389Struct::operator=(const Unknown1389Struct &that)
+Unknown1389Struct &Unknown1389Struct::operator=(const Unknown1389Struct &that)	// 0x8A8970	// NAME 2 builder [that 2]: the copy
 {
 	Unknown1388Struct::operator=(that);
 	Unknown210 = that.Unknown210;

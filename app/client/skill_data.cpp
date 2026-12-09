@@ -92,14 +92,14 @@ int SkillDataClass::Get_Skill_Powerup_Ability_Number()
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }
-// The client calls 0x610290 (Find) out of line in its two inlined reads: an inline call after them spends the budget of their nested finds
+// The client calls 0x610290 (Find) out of line in its two inlined reads: the clock read through ClientClass::Get_Time() after them spends the budget of their nested finds (DV3 2026-12-09)
 // 0x6A4C20
 float SkillDataClass::Unknown_6A4C20()
 {
 	FAIL_IF(!Get_Client()) return(0.0f);
 	unsigned int start = Get_Skill_Powerup_Start();
 	unsigned int end = Get_Powerup_End();  // NAME 2 builder
-	unsigned int now = Get_Client()->CurrentTime; Get_Client();	// dead Get_Client() (D130; not the client's): spends VC6's inline budget (the finds 0x610290 out of line)  // NAME 2 builder: the client clock now
+	unsigned int now = (unsigned int)Get_Client()->Get_Time().Time;	// NAME 2 builder: the client clock now
 	if (now >= end) return(0.0f);
 	if (now <= start) return(0.0f);
 	float elapsed = (float)(now - start) / (end - start);

@@ -33,7 +33,7 @@ DeltaMoney::DeltaMoney(const char *name, const MoneyType &value) :	// NAME 2 bui
 DeltaMoney::~DeltaMoney() {}	// NAME 2 builder
 void DeltaMoney::Set(const MoneyType &value) { Value = value; On_Change(this); }	// NAME 2 builder [value 2]
 void DeltaMoney::Set_Value(const MoneyType &value) { if (!(Value == value)) { Value = value; On_Change(this); } }	// NAME 2 builder [value 2]
-DeltaMoney &DeltaMoney::operator=(const DeltaMoney &that) { Value = that.Value; On_Change(this); return *this; }	// NAME 2 builder [that 2]
+DeltaMoney &DeltaMoney::operator=(const DeltaMoney &that) { Value = that.Value; On_Change(this); return *this; }	// 0x4A71A0  // NAME 2 builder [that 2]
 
 // The money accessor (vtable 0xAEB034): a whole-class specialisation, its bodies in the class. The client emits
 // its members 0x4A7340-0x4A7440 right after Unknown_00 and before Read / Write, as a class that is no template

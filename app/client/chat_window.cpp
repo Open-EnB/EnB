@@ -293,7 +293,7 @@ void ChatWindowClass::Free_Fonts()
 		FAIL_IF(!font_ptr) continue;
 		font_ptr->Set_Line(RefCountPtr<ChatLineData>());
 	}
-	Fonts.erase(Fonts.begin(), Fonts.end());
+	Fonts.clear();
 }
 
 // NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first])

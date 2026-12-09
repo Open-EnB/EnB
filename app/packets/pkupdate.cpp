@@ -334,7 +334,7 @@ int AdvancedPositionalUpdatePacketClass::Get_Size(unsigned int flags)
 	return(size);
 }
 
-unsigned int AdvancedPositionalUpdatePacketClass::Get_Flags()
+unsigned int AdvancedPositionalUpdatePacketClass::Get_Flags() const
 {
 	unsigned int flags = 0;
 	Set_Flag(&flags, 0, Has_Current_Speed());
@@ -369,7 +369,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_Rot_Y() const
 	return(fabs(RotY) >= FLAG_EPSILON);
 }
 
-bool AdvancedPositionalUpdatePacketClass::Has_Desired_Y()
+bool AdvancedPositionalUpdatePacketClass::Has_Desired_Y() const
 {
 	if (fabs(RotY) < FLAG_EPSILON) {
 		return(false);

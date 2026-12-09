@@ -79,7 +79,7 @@ void HorizontalDynamicWindow::Set_Min_Size(const Vector2 &min_size)
 	MinSize = min_size;
 	Invalidate();
 }
-static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits) { dst |= bits; return(dst); }	// NAME 2: what it does (D185 variant: the returned copy keeps the client's second register)
+
 void HorizontalDynamicWindow::Set_Flags(unsigned int flags)
 {
 	unsigned int old_flags = Flags;
@@ -118,7 +118,7 @@ void HorizontalDynamicWindow::Invalidate()
 	}
 }
 
-bool HorizontalDynamicWindow::Is_Modified()
+bool HorizontalDynamicWindow::Is_Modified() const
 {
 	return Dirty;
 }
@@ -192,7 +192,7 @@ void HorizontalDynamicWindow::Layout(const Vector2 &position, const Vector2 &siz
 	}
 }
 
-Vector2 HorizontalDynamicWindow::Get_Current_Size()
+Vector2 HorizontalDynamicWindow::Get_Current_Size() const
 {
 	return Size;
 }

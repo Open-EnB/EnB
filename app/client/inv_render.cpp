@@ -139,7 +139,7 @@ void Unknown68C5A0Class::Clear()
 {
 	Usable = true;
 }
-static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
+inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
 inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 
@@ -628,12 +628,12 @@ void InvEquipRenderClass::Unknown_3C()  // NAME 1 neutral: sets FirstUpdate
 
 
 
-// NOT EXACT: 0x68E360, masked residue 2 rows (was 15): the sounds are if / else calls (the client pushes each literal in its branch) and the gauge mode is set on every path of the switch (one shared xor eax, eax); left, register only: at the weapons' test ours loads state's low byte for 0x36 and the dword again for 0x800, the client loads the dword once (mov eax, [state]; test al, 0x36; and eax, 0x800)
+// 0x68E360 (exact: force parameter reused for recharge-done state after bool update = force; removes invented local bool done)
 // 0x68E360
 void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 {
 	static ZeroDurationClass _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
-	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, wrong, sound]: neutral
+	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, wrong, sound]: neutral
 	ReadyTime = _Zero;
 	Distance = -1.0f;
 	bool flag = false;
@@ -739,19 +739,19 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 	DurationClass now(sclient->CurrentTime);  // NAME 2 builder
 	ReadyTime = data->Get_Ready_Time(slot);
 	bool update = force;	// NAME 1 [update]: neutral
-	bool done;
+
 	if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {
 		ReadyTime = _Zero;
 		if (previous != _Zero) {
 			update = true;
 		}
-		done = true;
+		force = true;
 	} else {
 		ReadyTime -= now;
 		if (previous == _Zero) {
 			update = true;
 		}
-		done = false;
+		force = false;
 	}
 	if (Unknown80 != state) {
 		update = true;
@@ -781,7 +781,7 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 	Unknown84 = moved;
 	Set_Indicator(on, OnIndicator);
 	Set_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);
-	Set_Indicator(!done, RechargeIndicator);
+	Set_Indicator(!force, RechargeIndicator);
 	bool ready = false;	// NAME 3 agree qwen+sonnet: neutral
 	bool wrong = false;
 	if (weapon) {

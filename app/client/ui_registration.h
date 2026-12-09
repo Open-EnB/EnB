@@ -42,6 +42,7 @@ class HAnimClass;
 class TextureClass;
 class RenderObjClass;
 #include "unknown_7dfed0.h"
+#include "subs_interface.h"
 
 class RegistrationInterface;  // NAME 1 [RegistrationInterface]: provisional (D137)
 

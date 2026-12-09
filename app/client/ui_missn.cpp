@@ -178,8 +178,8 @@ void MissionInterface::One_Time()
 	Initialize();
 }
 
-// auxdata.h's find through one inline layer: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does (Find_Changed here is one inline unit short)
-template<class C> inline const C *Find_Field_Outlined(AuxDataClass *root, const AuxDataName &name) { return(Find<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): inline-layer, holds 0x5C4C90 0x5AA9D0 (DZ 2026-12-06: its three dead size() reads went with the uncalled 0x5C68C0 called and the fields read through Get_Value())
+
+
 
 
 
@@ -217,7 +217,7 @@ void MissionInterface::Update_Render()
 	FAIL_IF(!ad_player) return;
 
 	AuxDataName name("Missions");
-	const DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((AuxDataClass *)ad_player, name);	// NAME 3 agree qwen+sonnet
+	const DeltaItemArrayClass<DeltaMission> *missions = ad_player->Find_Field((const DeltaItemArrayClass<DeltaMission> *)NULL, name);	// NAME 3 agree qwen+sonnet
 	if (missions && missions->Is_Changed()) {
 		Unknown_5C5330(false);
 	} else {

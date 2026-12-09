@@ -69,17 +69,11 @@ bool SignalBaseClass::Remove_From(CallbackList &list, const CallbackClass &callb
 }
 
 
-// @0x4F7EF0
-SignalMap &Unknown_4F7EF0()
+template <class T> T &Signal_Singleton()	// NAME 2 builder: function-local static dispatcher template (0x4F7EF0 / 0x4F7F60)
 {
-	static SignalMap s_map;
-	return(s_map);
+	static T s_instance;	// NAME 1 neutral: static singleton instance
+	return(s_instance);
 }
 
-
-// @0x4F7F60
-SignalList &Unknown_4F7F60()
-{
-	static SignalList s_list;
-	return(s_list);
-}
+template SignalMap &Signal_Singleton<SignalMap>();
+template SignalList &Signal_Singleton<SignalList>();

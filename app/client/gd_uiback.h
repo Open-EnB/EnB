@@ -23,7 +23,7 @@
 class ThrustButtonClass : public Unknown_671300Class	// NAME 3 agree qwen+sonnet; was Unknown_673EE0Class: neutral (D10)
 {
 public:
-	ThrustButtonClass(RenderObjClass *robj, RenderObjClass *bar_model, const LayerClass &layer, int scroll_x, int scroll_y);	// 0x673EE0 (Unknown_671300Class with 3)  // NAME 2 builder [robj 1, bar_model 2, layer 1, scroll_x 2, scroll_y 2]: the base's; was unknown1, unknown2, unknown3
+	ThrustButtonClass(RenderObjClass *robj, RenderObjClass *bar_model, LayerClass &layer, int scroll_x, int scroll_y);	// 0x673EE0 (Unknown_671300Class with 3)  // NAME 2 builder [robj 1, bar_model 2, layer 1, scroll_x 2, scroll_y 2]: the base's; was unknown1, unknown2, unknown3
 	virtual ~ThrustButtonClass();						// +0x00 0x673F60 (deleting 0x673F30)
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x673F80	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	bool Unknown_6740E0(float seconds);					// 0x6740E0 (ui_cpit.cpp's 0x583790 passes 1.0f)  // NAME 3 agree qwen+sonnet [seconds]: what it is compared with

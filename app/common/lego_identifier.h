@@ -35,8 +35,8 @@ public:
 	virtual ~LegoBoneNameClass();  // NAME 2 builder: +0x00 0x843940 (0x843DB0)
 
 	bool Is_Empty() const;										// 0x843E40  // NAME 3 agree qwen+sonnet: what it returns
-	LegoBoneNameClass &operator=(const LegoBoneNameClass &src);  // NAME 2 builder [src 2]: 0x843E80
-	LegoBoneNameClass &operator=(const std::string &name);  // NAME 2 builder [name 2]: 0x844120
+	const LegoBoneNameClass &operator=(const LegoBoneNameClass &src);  // NAME 5 thunk probable [src 2 builder]: 0x843E80, const return on order
+	const LegoBoneNameClass &operator=(const std::string &name);  // NAME 5 thunk probable [name 2 builder]: 0x844120, const return on order
 	bool operator==(const LegoBoneNameClass &src) const;  // NAME 2 builder [src 2]: 0x844210
 	int Get_Count() const;										// 0x844300  // NAME 3 agree qwen+sonnet: what it returns
 	std::string Get_Root() const;								// 0x844330 (the first bone)  // NAME 3 agree qwen+sonnet: what it returns

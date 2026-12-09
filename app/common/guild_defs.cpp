@@ -15,7 +15,7 @@
 
 
 
-static inline bool Is_Valid_Guild_Rank(int v) { return(v >= GUILD_RANK_NONE && v < NUM_GUILD_RANKS); }	// inlined into String_To_Value (its compare order)  // NAME 3 agree qwen+sonnet: what it does
+static inline bool Is_Valid_Guild_Rank(int v) { return(v >= GUILD_RANK_NONE && v < NUM_GUILD_RANKS); }	// inlined into String_To_Value (its compare order)  // device (D302): inline-helper, holds 0x83D7D0 (written out: residue 10; DV5)	// NAME 3 agree qwen+sonnet [v 2]: what it does
 
 // 0x83D7D0
 bool String_To_Value(const char *buf, GuildRankType *value)

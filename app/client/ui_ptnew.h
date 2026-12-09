@@ -45,8 +45,6 @@ public:
 	virtual bool Process_Input(int key);					// 0x5E0280 (the buttons: 1 the list, 5.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Select_Item(int index);						// 0x5E03A0: an item selected  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_5E03A0: neutral
 	void Unknown_5E0470();								// 0x5E0470: the rows filled from the list
-	void Make_Rows();							// (inline in 0x5DFDE0: a row per 'Date_%02d_PT_NEWS' style)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Rows: neutral (D10)
-	void Make_Buttons();						// (inline in 0x5DFDE0: the rows' and the page's buttons, once)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Buttons: neutral (D10)
 
 	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
 	RenderObjClass *ListScreen;							// +0xA8 ('TLI11A')  // NAME 5 assert: ui_ptnew.cpp l.92

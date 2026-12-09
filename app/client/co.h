@@ -277,7 +277,7 @@ public:
 	AuxDataClass *Unknown_Create_Aux_Root(int type, int unknown);	// 0x6F6000 (co.cpp's aux-data roots' block): the root for a CREATE's type, 0 when it has no aux data  // NAME 1 neutral [type 2, unknown 1]: neutral (D10)
 	static RenderObjClass *Unknown_6F5140(int base_asset, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6F5140 (cdecl; CREATE 4 and 19 other callers: the model for a BaseAsset)  // NAME 1 neutral [base_asset 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what CREATE passes
 	Matrix3D Unknown_6FED80(const LegoBoneNameClass &lego);	// 0x6FED80 (G_ASSERT 'RenderObject', l.2259): +0xB4's transform of the lego or the model's  // NAME 1 [lego, Unknown_6FED80 1]: what eff_o.cpp's 0x6E8F80 passes
-	bool Is_String_Field_Changed(const AuxDataName &name);	// NAME 2 builder [name 2]: the named DeltaString aux field changed (co.cpp, inline: the bool-only changed tests of string fields, 0x6FFC80, 0x700400's two)
+	template<class C> const C *Find_Changed_Field(const C *, const AuxDataName &name) { return(Find_Changed<C>(AuxData, name)); }	// the named aux field of type C when changed (ui_buff 0x561030: one template level over auxdata.h's changed find; the type by a NULL tag, VC6 takes no explicit member template arguments, C2275)  // NAME 2 builder [name 2]: what it does
 	HashNodeClass<ClientObjectClass *> Node;			// +0x60 ClientClass::ObjectList's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x7C the constructor's first argument (CREATE passes its SpaceClientClass; co_data.cpp calls its slot +0x18)  // NAME 2: what it holds
 	char Unknown80[0x88 - 0x80];						// +0x80

@@ -130,7 +130,8 @@ public:
   size_type max_size() const { return rep.max_size(); }
   bool empty() const { return rep.empty(); }
   void swap(hash_map& hs) { rep.swap(hs.rep); }
-  /* VC6 (E&B, D87): no friend operator== (VC6 has no <> friends) */
+  friend bool
+  operator== __STL_NULL_TMPL_ARGS (const hash_map&, const hash_map&);
 
   iterator begin() { return rep.begin(); }
   iterator end() { return rep.end(); }
@@ -285,7 +286,8 @@ public:
   size_type max_size() const { return rep.max_size(); }
   bool empty() const { return rep.empty(); }
   void swap(hash_multimap& hs) { rep.swap(hs.rep); }
-  /* VC6 (E&B, D87): no friend operator== (VC6 has no <> friends) */
+  friend bool
+  operator== __STL_NULL_TMPL_ARGS (const hash_multimap&, const hash_multimap&);
 
   iterator begin() { return rep.begin(); }
   iterator end() { return rep.end(); }

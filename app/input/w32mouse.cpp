@@ -4,7 +4,7 @@
 #include "w32kbd.h"
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\wwstring.h"
-#include "..\..\wwmath\wwmath.h"
+
 
 
 
@@ -23,7 +23,7 @@ int On_Move(int message, int wparam);	// NAME 3 agree qwen+sonnet [message 1 neu
 int Unknown_4314C0(unsigned short button, bool up);	// NAME 1 [Unknown_4314C0, button, up]: neutral (D10)
 int Unknown_4316A0(unsigned int message, int wparam);	// NAME 1 [Unknown_4316A0, message, wparam]: neutral (D10)
 
-
+#include "..\..\wwmath\wwmath.h"	// behind the file's declarations, outside the precompiled header: the client emits ~MouseHandlerClass 0x431A80 behind Get_Position 0x431950 (its WWMath::Clamp), not last
 
 
 

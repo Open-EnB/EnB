@@ -26,9 +26,9 @@ public:
 
 	void Set_Line(const RefCountPtr<ChatLineData> &line)  // NAME 2: what it does
 	{
-		if (Line.Peek()) {
+		if (Line.Peek() != NULL) {
 			Line = line;
-			if (Line.Peek()) {
+			if (Line.Peek() != NULL) {
 				Line->Set_Flag_1();
 			}
 			Remove();

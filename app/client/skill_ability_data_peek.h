@@ -32,13 +32,13 @@ public:
 	bool Unknown_813B00();										// the list's ChangeState > 1  // NAME 1: neutral (D10)
 	bool Unknown_813B30(int ability);						// ability's ChangeState > 1  // NAME 1 neutral [ability 2]: neutral (D10)
 
-	bool Has_Ability(int ability);						// 0x813B70  // NAME 5 thunk probable [ability 2] ; was Get_Has_Ability
-	EffectGeneratorUsageBF Usage(int ability);		// 0x813BE0  // NAME 5 thunk probable [ability 2] ; was Get_Usage
-	TargetGeneratorSummaryBF Targets(int ability);	// 0x813C50  // NAME 5 thunk probable [ability 2] ; was Get_Targets
-	int Range(int ability);								// 0x813CC0  // NAME 5 thunk probable [ability 2] ; was Get_Range
-	int Radius(int ability);								// 0x813D30  // NAME 5 thunk probable [ability 2] ; was Get_Radius
-	GameActionValidityBitFlag Validity(int ability);	// 0x813DA0  // NAME 5 thunk probable [ability 2] ; was Get_Validity
-	bool Can_Be_Used_While_Incapacitated(int ability);	// 0x813E10  // NAME 5 thunk probable [ability 2] ; was Get_Can_Be_Used_While_Incapacitated
+	bool Has_Ability(int ability) const;						// 0x813B70  // NAME 5 thunk probable [ability 2] ; was Get_Has_Ability
+	EffectGeneratorUsageBF Usage(int ability) const;		// 0x813BE0  // NAME 5 thunk probable [ability 2] ; was Get_Usage
+	TargetGeneratorSummaryBF Targets(int ability) const;	// 0x813C50  // NAME 5 thunk probable [ability 2] ; was Get_Targets
+	int Range(int ability) const;								// 0x813CC0  // NAME 5 thunk probable [ability 2] ; was Get_Range
+	int Radius(int ability) const;								// 0x813D30  // NAME 5 thunk probable [ability 2] ; was Get_Radius
+	GameActionValidityBitFlag Validity(int ability) const;	// 0x813DA0  // NAME 5 thunk probable [ability 2] ; was Get_Validity
+	bool Can_Be_Used_While_Incapacitated(int ability) const;	// 0x813E10  // NAME 5 thunk probable [ability 2] ; was Get_Can_Be_Used_While_Incapacitated
 
 protected:
 	DeltaContainer *Get_Ability(int ability);			// 0x813E80  // NAME 3 agree qwen+sonnet: describes what it does
@@ -46,9 +46,9 @@ protected:
 	void Update_Fields();										// 0x814000  // NAME 2: describes what it does
 
 	// VC6 can't take a member template's explicit argument: the unused pointer names T
-	template<class T> T Get_Value(int ability, int field, T *)  // NAME 3 agree qwen+sonnet; was Peek_Value: describes what it does
+	template<class T> T Get_Value(int ability, int field, T *) const  // NAME 3 agree qwen+sonnet [ability 2, field 2]: describes what it does; was Peek_Value
 	{
-		DeltaItem *d = Get_Field(ability, field);  // NAME 1 neutral [d]
+		DeltaItem *d = ((SkillAbilityDataPeekClass *)this)->Get_Field(ability, field);  // NAME 1 neutral [d]
 		if (d) {
 			if (d->Unknown04 == DeltaTemplate<T>::UnknownGlobal) {
 				return(((DeltaTemplate<T> *)d)->Value);
@@ -133,7 +133,7 @@ protected:
 
 			G_ASSERT(false);
 		}
-		Status = 2;
+		((SkillAbilityDataPeekClass *)this)->Status = 2;
 		return(T());
 	}
 

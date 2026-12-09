@@ -41,7 +41,7 @@ CordMgr::CordMgr() :
 }
 
 // 0x856D80 (no caller): the constructor's, then a listening socket on ip:port.
-CordMgr::CordMgr(unsigned int ip, unsigned short port) :  // NAME 2 builder [CordMgr, ip, port]: listening ctor
+CordMgr::CordMgr(unsigned long ip, unsigned short port) :  // NAME 2 builder [CordMgr, ip, port]: listening ctor
 	Protocol_(0x14),
 	NextSession_(0),
 	Unknown0C(0),

@@ -40,7 +40,7 @@ public:
 
 	void Clear();								// 0x7E35D0 (the model off, then everything released; 0x7E36B0 inlines it)  // NAME 5 thunk probable; was Unknown_7E35D0
 	bool Init(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg);	// 0x7E36B0 (FAIL_IF '!vp', '!sclient', '!Client->CurrentView', '!PIPView': the scene, the camera)  // NAME 5 thunk probable [sclient 2 builder, vp 2 builder, arg 1 neutral]; was Initialize
-	bool Update_Avatar(const char *name, unsigned id, AvatarClass *avatar);	// 0x7E3A20 (FAIL_IF '!Client', '!aux', '!npc_id' 'PIPAvatarID': the avatar of id, or the given one)  // NAME 3 agree qwen+sonnet [name 1 neutral, id 1 neutral, avatar 3 agree]; was Unknown_7E3A20: what it does with them
+	bool Update_Avatar(const char *name, int id, AvatarClass *avatar);	// 0x7E3A20 (FAIL_IF '!Client', '!aux', '!npc_id' 'PIPAvatarID': the avatar of id, or the given one)  // NAME 5 thunk probable [name 1 neutral, id 1 neutral, avatar 3 agree]; was Unknown_7E3A20: int id on order
 	void Remove_Avatar();								// 0x7E4350 (the model off: the light and the carrier out of the scene, the scene out of PIPView's sort list)  // NAME 5 thunk probable; was Unknown_7E4350
 	void Set_Avatar(const RefCountPtr<AvatarClass> &avatar);	// 0x7E43E0 (the avatar as the model)  // NAME 3 agree qwen+sonnet [avatar 3 agree]; was Unknown_7E43E0: what it holds
 	void Set_Model(const RefCountPtr<RenderObjClass> &model);	// 0x7E4520 (the model onto the carrier, the scene into PIPView's sort list at the vp's sort level + 1)  // NAME 3 agree qwen+sonnet [model 3 agree]; was Unknown_7E4520: what it holds

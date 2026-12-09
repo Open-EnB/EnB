@@ -107,7 +107,7 @@ class AudibleSoundClass : public SoundSceneObjClass
 		//	Friend classes
 		//////////////////////////////////////////////////////////////////////
 		friend class WWAudioClass;
-
+		friend class SoundDefinition;
 		//////////////////////////////////////////////////////////////////////
 		//	Public data types
 		//////////////////////////////////////////////////////////////////////
@@ -230,7 +230,7 @@ class AudibleSoundClass : public SoundSceneObjClass
 		
 		virtual float				Get_Pitch_Factor (void)						{ return m_PitchFactor; }
 		virtual void				Set_Pitch_Factor (float factor);
-		void							Set_Max_Instances (int count)	{ m_MaxInstances = count; } void Set_Instance_Group (int group) { m_InstanceGroup = group; }
+
 		//////////////////////////////////////////////////////////////////////
 		//	Buffer position manipulation
 		//////////////////////////////////////////////////////////////////////
@@ -511,5 +511,8 @@ protected:
 //       0x9FCA50, 0x9FCE60) and not copied by operator=. Meaning not known: named m_Unknown7C, m_Unknown80
 // EnB: class AudibleSoundClass: m_Unknown7C and m_Unknown80 are m_MaxInstances and m_InstanceGroup (our names): WWAudioClass's
 //       handle search counts the sounds with the same +0x80 that hold a handle against +0x7C, and the app's
-//       SoundDefinition stores its MaxInstances and itself there (appudio\soundlib.cpp), through the public inline
-//       setters Set_Max_Instances and Set_Instance_Group (no out-of-line copy in the client)
+//       SoundDefinition stores its MaxInstances and itself there (app/audio/soundlib.cpp)
+// EnB: class AudibleSoundClass (line 109): SoundDefinition (app/audio/soundlib.cpp) is a friend, as WWAudioClass: it
+//       stores m_MaxInstances and m_InstanceGroup itself (int stores, no evidence of a setter; the inline setters
+//       Set_Max_Instances / Set_Instance_Group of c0e5b1f76 are gone: their symbols moved the keys of every unit
+//       including this header, ambientsoundmanager 0x435AE0)

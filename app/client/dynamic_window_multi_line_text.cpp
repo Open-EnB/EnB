@@ -81,7 +81,7 @@ void DynamicWindowMultiLineTextClass::Set_Text(const std::string &text)
 	Dirty = true;
 	Refresh();
 }
-static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits) { dst |= bits; return(dst); }	// NAME 2: what it does (D185 variant: the returned copy keeps the client's second register)
+
 void DynamicWindowMultiLineTextClass::Set_Min_Size(const Vector2 &min_size)
 {
 	MinSize = min_size;
@@ -126,7 +126,7 @@ void DynamicWindowMultiLineTextClass::Invalidate()
 	}
 }
 
-bool DynamicWindowMultiLineTextClass::Is_Modified()  // NAME 2 builder
+bool DynamicWindowMultiLineTextClass::Is_Modified() const  // NAME 2 builder
 {
 	return Dirty;
 }
@@ -163,7 +163,7 @@ void DynamicWindowMultiLineTextClass::Layout(const Vector2 &position, const Vect
 	Position_Lines();
 }
 
-Vector2 DynamicWindowMultiLineTextClass::Get_Current_Size()  // NAME 2 builder
+Vector2 DynamicWindowMultiLineTextClass::Get_Current_Size() const  // NAME 2 builder
 {
 	return Size;
 }

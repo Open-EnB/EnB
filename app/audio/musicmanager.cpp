@@ -208,7 +208,7 @@ void MusicManagerClass::Load_Themes(int race)
 					float fade_out = MusicINI->Get_Float(name, entry, 0.0f);
 					theme->Add_Component(temp, fade_in, fade_out);
 				}
-				if (0) { MusicINI->Is_Loaded(); } if (0) { MusicINI->Is_Loaded(); } Themes[theme_type].push_back(theme); Themes[theme_type].size();
+				if (0) { MusicINI->Is_Loaded(); } if (0) { MusicINI->Is_Loaded(); } Themes[theme_type].push_back(theme); Themes[theme_type].size();	// device (D302): dead-read x1, holds 0x43A1F0 0x43BC30 (DV2 2026-12-09: without the size() res 227; without all three res 188, the push_back through a vector reference the same)	// device (D302): dead-call x2, holds 0x43A1F0 (the two if (0) calls budgetdev does not scan, item 0b (c): without them res 54, one of them alone the same)
 			}
 		}
 	}
@@ -350,7 +350,7 @@ void MusicManagerClass::Queue_Themes(int type, int race)
 		if (themes.size() > 1) {
 			for (std::vector<MusicThemeClass *>::iterator itor = themes.begin(); itor != themes.end(); itor++) {
 				if (MusicLists[type].LastTheme == *itor) {
-					themes.erase(itor); themes.size();
+					themes.erase(itor); themes.size();	// device (D302): dead-read, holds 0x43B1C0 (the register's measure)
 					break;
 				}
 			}

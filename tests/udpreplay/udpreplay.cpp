@@ -365,6 +365,16 @@ static void Pump_Side(FILE *out, Session *s, Side &tx, Side &rx, int n, const ch
 	}
 }
 
+// CordCon::Get_Channel is the replay's own (the client has no such function, cordcon.cpp's notes): grows
+// Channels_ two at a time until it holds the channel.
+CordChannel *CordCon::Get_Channel(int channel)
+{
+	while ((int)Channels_.size() <= channel) {
+		Add_Channels(2);
+	}
+	return Channels_[channel];
+}
+
 // A message the capture's sender sends for the first time in datagram n: written on our sending
 // side (openc when the channel is new to it).
 static void Write_Side(FILE *out, Session *s, Side &tx, const char *dir, const char *name, int d, int channel,

@@ -123,7 +123,7 @@ UDPConnectionClass::UDPConnectionClass(unsigned int ip, unsigned short port, boo
 }
 
 
-static inline unsigned int Unknown_Ip(CordCon *con) { return(con->Ip_); } static inline unsigned short Unknown_Port(CordCon *con) { return(con->Port_); }	// (the accepted connection's address and port go through inline accessors, stand-ins for CordCon's: read plainly, their registers and the openc tail's differ; Encrypt stays unset)  // NAME 1 neutral [Unknown_Ip 1 neutral, con 2 builder, Unknown_Port 1 neutral, con 2 builder]: stand-ins for inline accessors of CordCon, no client address
+static inline unsigned int Unknown_Ip(CordCon *con) { return(con->Ip_); } static inline unsigned short Unknown_Port(CordCon *con) { return(con->Port_); }	// (the accepted connection's address and port go through inline accessors, stand-ins for CordCon's: read plainly, their registers and the openc tail's differ; Encrypt stays unset)  // NAME 1 neutral [Unknown_Ip 1 neutral, con 2 builder, Unknown_Port 1 neutral, con 2 builder]: stand-ins for inline accessors of CordCon, no client address	// device (D302): inline-helper, holds 0x82CBF0 (DV2 2026-12-09: con->Ip_ / con->Port_ read in place lose the constructor 0x82CBF0; one site each)
 UDPConnectionClass::UDPConnectionClass(CordCon *con, CordMgr *mgr) :
 	Channels(Channel_Hash), InRate(2), OutRate(2),
 	LastOut(0), LastIn(0),
@@ -349,14 +349,14 @@ bool UDPConnectionClass::Close()
 
 
 
-static inline bool Get_Channel_Pointer(Dictionary<UDPChannelKeyClass, UDPChannelClass> &d, UDPChannelKeyClass &k, UDPChannelClass **p)	// NAME 3 agree qwen+sonnet [d 1, k 1, p 1] ; was Find_Ptr: getPointer through one more inline layer (Send's last lookup: inline budget)
+static inline bool Get_Channel_Pointer(Dictionary<UDPChannelKeyClass, UDPChannelClass> &d, UDPChannelKeyClass &k, UDPChannelClass **p)	// NAME 3 agree qwen+sonnet [d 1, k 1, p 1] ; was Find_Ptr: getPointer through one more inline layer (Send's last lookup: inline budget)	// device (D302): inline-helper, holds 0x82D420 (DV2 2026-12-09: Channels.getPointer in place: Send res 30)
 {
 	return(d.getPointer(k, p));
 }
 
 
 // Exact: the last lookup goes through Get_Channel_Pointer (getValue there leaves keyHash out of line, getPointer direct
-// inlines operator == too: inline budget); CordCon::write takes (channel, len, data, priority) in the client
+// inlines operator == too: inline budget); CordCon::write takes (channel, len, data, priority) in the client	// device (D302): budget-other, holds 0x82D420 (the Get_Channel_Pointer layer, marked at its definition)
 bool UDPConnectionClass::Send(int len, int channel, int priority, bool reliable, bool close)  // NAME 5 thunk probable [len 2, channel 2, priority 2, reliable 2, close 2]
 {
 	if (Con == 0) {
