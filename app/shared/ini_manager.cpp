@@ -43,7 +43,7 @@ template <class T> class SingletonClass	// NAME 2 builder: what it is
 {
 public:
 	SingletonClass() { Object = Create_NEW(new T); }  // NAME 2 builder
-	~SingletonClass() {}	// 0x4EAB00  // NAME 2 builder
+	// 0x4EAB00: the implicit destructor (created at its first use: Object's destructor 0x4EAB60 follows it)
 	static T *Peek_Instance() { static SingletonClass<T> instance; return instance.Object.Peek(); }	// NAME 2 builder [instance 2]: what it returns
 	RefCountPtr<T> Object;	// NAME 2 builder: what it holds
 };
@@ -86,4 +86,7 @@ bool INIManager::Split_Name(const std::string &name, std::string *ini_name, std:
 **	definition_auto_ptr.h (the destructor 0x4EA850 and Release 0x4EB1B0, lines 119 / 120). Forms:
 **	the auto pointer's erase(0, -1) (the client pushes -1, not npos from memory); Acquire's pair p
 **	declared before the insert (the client's frame holds the returned pair and p).
+**	SingletonClass declares no destructor: a user-declared one is emitted with its class, ahead of
+**	~RefCountPtr<DefinitionManagerClass> 0x4EAB30, and leaves ~RefCountPtr<INIManager> to Create_NEW's wave behind
+**	operator= 0x4EAC00; the implicit one, made at its first use, puts 0x4EAB00, 0x4EAB30, 0x4EAB60 in the client's order.
 */
