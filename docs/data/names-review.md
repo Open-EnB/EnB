@@ -13399,7 +13399,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_442FF0` | `app/display/display.h:11` | neutral (D10) |
 | 1 | `Unknown_08` | `app/input/inpdsp.cpp:52` | untagged neutral name |
 | 1 | `Unknown_429AF0` | `app/input/inpdsp.cpp:64` | untagged neutral name |
-| 1 | `Unknown_429D00` | `app/input/inpdsp.cpp:84` | untagged neutral name |
 | 1 | `Unknown_429D90` | `app/input/inpdsp.cpp:97` | untagged neutral name |
 | 1 | `Unknown_429F60` | `app/input/inpdsp.cpp:105` | untagged neutral name |
 | 1 | `Unknown_429E50` | `app/input/inpdsp.cpp:114` | untagged neutral name |
@@ -13423,7 +13422,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Is_08` | `app/input/inpdsp.h:78` | neutral (D10) |
 | 1 | `Is_0A` | `app/input/inpdsp.h:80` | neutral (D10) |
 | 1 | `Unknown_42A410` | `app/input/inpdsp.h:84` | neutral (D10) |
-| 1 | `Unknown_429D00` | `app/input/inpdsp.h:85` | neutral (D10) |
 | 1 | `Unknown_42B610` | `app/input/inpkeys.cpp:10` | untagged neutral name |
 | 1 | `Unknown_42BC90` | `app/input/inpkeys.cpp:13` | untagged neutral name |
 | 1 | `Unknown_42B6A0` | `app/input/inpkeys.cpp:22` | untagged neutral name |
@@ -13662,18 +13660,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4454A0` | `app/main/main.cpp:61` | neutral: the WM_DESTROY handler (main.h) |
 | 1 | `unknown` | `app/main/main.cpp:61` | neutral: parameter of Unknown_4454A0 |
 | 1 | `unknown2` | `app/main/main.cpp:61` | neutral: parameter of Unknown_4454A0 |
-| 1 | `Unknown_445330` | `app/main/main.h:9` | its type |
-| 1 | `info` | `app/main/main.h:9` | its type |
-| 1 | `Unknown_445420` | `app/main/main.h:11` | its reads |
-| 1 | `unknown` | `app/main/main.h:11` | its reads |
-| 1 | `active` | `app/main/main.h:11` | its reads |
-| 1 | `Unknown_4454A0` | `app/main/main.h:12` | neutral |
-| 1 | `unknown` | `app/main/main.h:12` | neutral |
-| 1 | `unknown2` | `app/main/main.h:12` | neutral |
-| 1 | `unknown` | `app/main/main.h:13` | neutral: parameter of On_Close |
-| 1 | `unknown2` | `app/main/main.h:13` | neutral: parameter of On_Close |
+| 1 | `Unknown_429D00` | `app/main/main.h:9` | neutral (D10) |
+| 1 | `Unknown_445330` | `app/main/main.h:10` | its type |
+| 1 | `info` | `app/main/main.h:10` | its type |
+| 1 | `Unknown_445420` | `app/main/main.h:12` | its reads |
+| 1 | `unknown` | `app/main/main.h:12` | its reads |
+| 1 | `active` | `app/main/main.h:12` | its reads |
+| 1 | `Unknown_4454A0` | `app/main/main.h:13` | neutral |
+| 1 | `unknown` | `app/main/main.h:13` | neutral |
+| 1 | `unknown2` | `app/main/main.h:13` | neutral |
+| 1 | `unknown` | `app/main/main.h:14` | neutral: parameter of On_Close |
+| 1 | `unknown2` | `app/main/main.h:14` | neutral: parameter of On_Close |
 | 1 | `Unknown_847D20` | `app/main/main_client.cpp:50` | the text file in a dialog (EULA, ROC); false when declined |
 | 1 | `filename` | `app/main/main_client.cpp:50` | what WinMain passes |
+| 1 | `Unknown_429D00` | `app/main/main_client.cpp:368` | untagged neutral name |
 | 1 | `hInstance` | `app/main/main_client.cpp:382` | Win32's |
 | 1 | `hPrevInstance` | `app/main/main_client.cpp:382` | Win32's |
 | 1 | `lpCmdLine` | `app/main/main_client.cpp:382` | Win32's |
@@ -34238,8 +34238,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Focus` | `app/kernel/kernel.h:108` | agree qwen+sonnet: what it does |
 | 3 | `Application_Exception_Callback` | `app/main/main.cpp:25` | agree qwen+sonnet; was Unknown_445350 |
 | 3 | `On_Close` | `app/main/main.cpp:72` | agree qwen+sonnet; was Unknown_4454C0 |
-| 3 | `Application_Exception_Callback` | `app/main/main.h:10` | agree qwen+sonnet; was Unknown_445350: the application's exception callback |
-| 3 | `On_Close` | `app/main/main.h:13` | agree qwen+sonnet; was Unknown_4454C0: neutral |
+| 3 | `Application_Exception_Callback` | `app/main/main.h:11` | agree qwen+sonnet; was Unknown_445350: the application's exception callback |
+| 3 | `On_Close` | `app/main/main.h:14` | agree qwen+sonnet; was Unknown_4454C0: neutral |
 | 3 | `purchase` | `app/main/main_client.cpp:386` | agree qwen+sonnet: its text |
 | 3 | `enable_exceptions` | `app/main/main_client.cpp:405` | agree qwen+sonnet: the value's name, inverted |
 | 3 | `file_factory` | `app/main/main_client.cpp:426` | agree qwen+sonnet: what it is |

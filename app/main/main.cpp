@@ -98,6 +98,12 @@ static int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was 
 **	it); retail's _Winit 0x445260 after the slot is not reproduced (ours emits both <iostream> initialisers
 **	first; the update re-placed this object's changed functions first fit, so retail's order here is not the
 **	full link's). main_client.cpp alone compiles to nothing (#ifdef MAIN_CPP).
+**	IMB (run 2026-12-09): 0x429D00 (the DisableExceptions reader, 144 bytes, a thunk and no caller) is this
+**	object's, defined in main_client.cpp before WinMain, which holds the same code inline: the client has it as a
+**	guest filling 0x429AF0's slot (528 + 144 = up16(528 + 132)), an update placement like WinMain's; its two
+**	literals 0xB6FBC0 / 0xB6FBD8 open this object's string run in .data (after GUID_ATLVer30 0xB6FBA8, before
+**	WinMain's 'shutting down winsock services' 0xB6FC0C), where the first object defining them puts them, and
+**	inpdsp.obj's run (the link line's first object) has none. It was in inpdsp.cpp by its address.
 **	N4 (run 2026-12-02): the object's three initialisers (ios_base::Init 0x4442C0, _Winit 0x445260, <string>'s
 **	guard 0x445540) and the two atexit destructors they push (0x444380, 0x445300) are credited by the CRT table's
 **	zero-bounded stretch, entries 21-23 (objmatch USE_N4_XCU_ZERO_STRETCH): the windows of the table round could
