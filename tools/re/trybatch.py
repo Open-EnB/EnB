@@ -2,9 +2,9 @@
 measure each against the client and print a short summary (at most ~30 lines); the full detail goes to a log.
 
     python tools/re/trybatch.py run VARIANTS.py [--vms K] [--no-lease] [--slots] [--record [STATUS]] [--only NAME...]
-                                [--base] [--file-check]
-    python tools/re/trybatch.py base FILE SYMBOL ADDR [--unit CPP] [--file-check]   a base-only measure, no FORMS
-    python tools/re/trybatch.py regions OBJ SYMBOL ADDR [--show K]       per-region residue of one compiled object
+                                [--base] [--file-check] [--strict-frame]
+    python tools/re/trybatch.py base FILE SYMBOL ADDR [--unit CPP] [--file-check] [--strict-frame]   a base-only measure
+    python tools/re/trybatch.py regions OBJ SYMBOL ADDR [--show K] [--strict-frame [--listing ASM]]   per-region residue
     python tools/re/trybatch.py slots OBJ LISTING SYMBOL ADDR            frame symbol -> client slot (a /FAs listing)
 
 VARIANTS.py (write it with a file tool in .work/<id>/, never a heredoc) defines
@@ -80,6 +80,12 @@ Measures, per form (explain.py's masks; ours vs the client from ADDRESS to the n
             CordCon::CordCon 0x84F640 was credited exact with 5 states for the client's 6 (U1, run 2026-12-03-day)
     ASSERT-TEXT  the form changes the text of a FAIL_IF / G_ASSERT / WWASSERT / ASSERT / assert condition (a renamed
             identifier inside one): the stringified text is the client's .rdata, which relocation masking hides
+    FRAME-ROWS D/N conflicts K  with --strict-frame (FB1, run 2026-12-09): explain.py masks every stack offset, so
+            res 0 can hide swapped operands and slots another than the client's (0x9961E0: res 0 with 242 of its 661
+            frame rows in another slot). Of the N aligned rows with an [esp + N] / [ebp - N] operand, D have offsets
+            other than the client's; K of our frame symbols (the /FAs listing's names, compiled for it) reach two or
+            more client slots (an operand swap or a sharing the client lacks; listed for the best form). D > 0 with
+            K = 0 is a consistent slot move (the frame layout); an exact function gives 0/N, 0
     FILE -L/+G  with --file-check: the form loses L / gains G exact functions of the whole object against the base's
             (objmatch's match, a `multiple` credited at the file's markers or symbols.json, as appfile.py match
             credits): a lever that drops another function (a template instance's out-of-line copy) shows
@@ -809,6 +815,84 @@ def slot_lines(rows):
     return out
 
 
+def stack_sm(L, R, eL, eR):
+    """The row alignment with stack offsets masked (the one --slots and --strict-frame walk)."""
+    return X.residue([X.mask_stack(t, eL) for _, t in L], [X.mask_stack(t, eR) for _, t in R])[1]
+
+
+def frame_refs(text):
+    """[(reg, signed offset)] of an instruction's [esp + N] / [ebp - N] operands (an indexed one is not a slot)."""
+    return [(reg, (-int(v, 0) if sign == '-' else int(v, 0)) if v else 0) for reg, sign, v in CLIENT_REF.findall(text)]
+
+
+LISTING_REF = re.compile(r'(?:([_$?][\w$@?]*)|(-?\d+)\+)?\[(esp|ebp)([+-]\d+)?\]')
+
+
+def listing_refs(line):
+    """[(symbol, reg, displacement)] of a /FAs listing line's frame operands: a named one (`_x$[esp+20]`), an
+    unnamed temporary (`-488+[esp+540]`, symbol `-488`) or a bare one (`[esp+8]`, symbol None)."""
+    return [(m.group(1) or m.group(2), m.group(3), int(m.group(4) or 0)) for m in LISTING_REF.finditer(line)]
+
+
+def strict_frame(L, R, sm, table=None, ins=None):
+    """FB1's strict frame check (run 2026-12-09): a masked residue of 0 can hide swapped operands and slots another
+    than the client's, because explain.py masks every stack offset. On the aligned (equal) rows, each row with a frame
+    reference on either side is compared with its offsets kept: `differ` counts the rows whose [esp + N] / [ebp - N]
+    offsets are not the client's, `rows` the rows compared. The symbol map: each of our frame symbols (a /FAs
+    listing's name when TABLE / INS are given and the row's mnemonic agrees, its slot the client's offset minus the
+    listing's displacement, so a push depth cancels; an unnamed temporary `-488+[esp+540]` is the symbol `-488`;
+    else our own `reg+offset`, where an esp key mixes symbols at different push depths) -> Counter(client slot); `conflicts` lists the symbols with two or more client slots
+    (an operand swap or a sharing the client does not have, not a mere slot move). Returns
+    {'rows', 'differ', 'conflicts': [(symbol, Counter)], 'by': 'listing' | 'offset'}."""
+    rows = differ = 0
+    seen = collections.defaultdict(collections.Counter)
+    by_listing = bool(ins)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != 'equal':
+            continue
+        for k in range(i2 - i1):
+            i, j = i1 + k, j1 + k
+            ours, theirs = frame_refs(L[i][0].raw), frame_refs(R[j][0].raw)
+            if not ours and not theirs:
+                continue
+            rows += 1
+            if ours != theirs:
+                differ += 1
+            names = None
+            if ins and i < len(ins) and same_mnemonic(ins[i], L[i][0].mn):
+                names = listing_refs(ins[i])
+                if len(names) != len(ours):
+                    names = None
+            for n, ((reg, off), (creg, coff)) in enumerate(zip(ours, theirs)):
+                if reg != creg:
+                    continue
+                if names and names[n][0] and names[n][1] == reg:
+                    name, _, delta = names[n]
+                    key = name + '$' if table and name + '$' in table else name
+                    seen[key][coff - delta] += 1
+                else:
+                    seen[f'{reg}{off:+#x}'][coff] += 1
+    conflicts = sorted(((k, c) for k, c in seen.items() if len(c) > 1), key=lambda kc: -sum(kc[1].values()))
+    return {'rows': rows, 'differ': differ, 'conflicts': conflicts, 'by': 'listing' if by_listing else 'offset'}
+
+
+def strict_lines(st, top=6):
+    """The conflicts of strict_frame, one line each (symbol -> client slot:count, most used first)."""
+    return [f'  {k[:30]:30s} -> ' + ', '.join(f'{y:+#x}:{n}' for y, n in c.most_common(4)) for k, c in st['conflicts'][:top]]
+
+
+def strict_of(m, listing=None, symbol=None):
+    """strict_frame of a measured form (measure()'s dict), with its /FAs listing when there is one."""
+    L, R, eL, eR = m['_rows']
+    table = ins = None
+    if listing and os.path.exists(listing):
+        try:
+            table, ins = listing_body(open(listing, encoding='latin1').read(), symbol)
+        except ValueError:
+            table = ins = None
+    return strict_frame(L, R, stack_sm(L, R, eL, eR), table, ins)
+
+
 # ---------------------------------------------------------------- VMs
 
 def lease_iter(k, agent, log, more=lambda: True, poll=0, sleep=time.sleep, parallel=4):
@@ -941,6 +1025,9 @@ def fmt_form(name, m, group=None):
         dl += ' ASSERT-TEXT ' + '; '.join(m['asserts'])[:40]
     if m.get('unwind'):
         dl += U.summary_line(m['unwind'])
+    st = m.get('strict')
+    if st:
+        dl += f' FRAME-ROWS {st["differ"]}/{st["rows"]} conflicts {len(st["conflicts"])}'
     td = [t for t in m.get('tables', ()) if t['diff']]
     if td:
         dl += ' TABLES ' + ','.join(f'{t["kind"]} {t["diff"]}/{t["n"]}' for t in td)
@@ -1206,7 +1293,7 @@ def run_spec(a, spec, stem, variants):
                 name = queue.popleft()
                 done_on[host] += 1
             overlay = os.path.join(batch, name)
-            listing = f'{vc6.WORK}\\trybatch_{os.getpid()}_{name}.asm' if a.slots else None
+            listing = f'{vc6.WORK}\\trybatch_{os.getpid()}_{name}.asm' if a.slots or a.strict_frame else None
             try:
                 rc, text, obj = compile_form(vc6, libdefs, overlay, unit, flags, listing)
                 log(f'== {name} on {host}: rc {rc}' + NL + text.strip()[-3000:])
@@ -1274,6 +1361,11 @@ def run_spec(a, spec, stem, variants):
             try:
                 results[name] = measure(objs[name], symbol, spec['address'], known)
                 results[name]['dlines'] = dlines[name]
+                if a.strict_frame:
+                    st = strict_of(results[name], os.path.join(batch, name, 'listing.asm'), symbol)
+                    results[name]['strict'] = st
+                    log(f'{name}: strict frame ({st["by"]}): {st["differ"]} of {st["rows"]} frame rows differ, '
+                        f'{len(st["conflicts"])} symbols on two or more client slots' + NL + NL.join(strict_lines(st, 99)))
             except BaseException as e:
                 results[name] = {'error': f'{type(e).__name__}: {e}'[:110]}
                 log(f'== {name}: ' + traceback.format_exc())
@@ -1311,6 +1403,9 @@ def run_spec(a, spec, stem, variants):
             lines += [s for s in slots if s.endswith('*')][:6] or slots[:4]
         except (OSError, ValueError) as e:
             lines.append(f'slots: {e}')
+    if best and results[best].get('strict', {}).get('conflicts'):
+        lines.append(f'strict frame of {best}: symbols on two or more client slots (all in the log):')
+        lines += strict_lines(results[best]['strict'])
     if best:
         L, R, eL, eR = results[best]['_rows']
         for r in results[best]['regions']:
@@ -1338,7 +1433,14 @@ def run_spec(a, spec, stem, variants):
 def cmd_regions(a):
     m = measure(a.obj, a.symbol, int(a.address, 16))
     L, R, eL, eR = m['_rows']
+    if a.strict_frame:
+        m['strict'] = strict_of(m, a.listing, a.symbol)
     print(fmt_form(os.path.basename(a.obj), m))
+    if a.strict_frame:
+        st = m['strict']
+        print(f'strict frame ({st["by"]}): {st["differ"]} of {st["rows"]} frame rows differ, '
+              f'{len(st["conflicts"])} symbols on two or more client slots')
+        print(NL.join(strict_lines(st, 99)))
     for r in m['regions']:
         print(f'r{r["k"]:<3d} @0x{r["at"]:06X} rows {r["ours"]:3d}/{r["client"]:3d} res {r["res"]:3d} regs {r["regs"]:3d}'
               f'  -> {r["label"]}')
@@ -1375,6 +1477,10 @@ def main(argv=None):
     for x in (r, bs):
         x.add_argument('--file-check', action='store_true',
                        help="compare every form's exact functions of the whole file with the base's (appfile.py match's set)")
+        x.add_argument('--strict-frame', action='store_true',
+                       help='per form, FRAME-ROWS D/N: of the N aligned rows with a frame reference, D whose [esp + N] / '
+                            '[ebp - N] offsets are not the client\'s (a masked res 0 can hide swapped operands), and the '
+                            'symbols mapped to two or more client slots (compiles each form with /FAs, as --slots)')
     bs.add_argument('--vms', type=int, default=1)
     bs.add_argument('--no-lease', action='store_true')
     bs.set_defaults(slots=False, record=None, only=None, base=True)
@@ -1383,6 +1489,8 @@ def main(argv=None):
     g.add_argument('symbol')
     g.add_argument('address')
     g.add_argument('--show', type=int)
+    g.add_argument('--strict-frame', action='store_true', help='also the strict frame check (FRAME-ROWS, conflicts)')
+    g.add_argument('--listing', help='the object\'s /FAs listing, for --strict-frame\'s symbol map (else by offset)')
     s = sub.add_parser('slots')
     s.add_argument('obj')
     s.add_argument('listing')

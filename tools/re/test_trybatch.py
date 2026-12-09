@@ -244,6 +244,45 @@ class Prefixes(unittest.TestCase):
         self.assertEqual(dict(rows['_name$']), {-64: 2})
 
 
+class StrictFrame(unittest.TestCase):
+    """--strict-frame (FB1's strict.py, TL1 2026-12-09): row-by-row frame offsets and the symbol map's conflicts."""
+
+    def sm(self, n):
+        return difflib.SequenceMatcher(None, list(range(n)), list(range(n)))
+
+    def test_exact_is_zero(self):
+        L = [row('sub esp, 8'), row('mov eax, dword ptr [esp + 0xc]'), row('fld dword ptr [esp + 4]'), row('ret 4')]
+        st = T.strict_frame(L, L, self.sm(4))
+        self.assertEqual((st['differ'], st['rows'], st['conflicts']), (0, 2, []))
+
+    def test_swapped_operands_conflict(self):
+        # a masked res 0: the same instructions, the two loads' slots swapped on one row only
+        L = [row('fld dword ptr [esp + 4]'), row('fadd dword ptr [esp + 8]'), row('fstp dword ptr [esp + 4]')]
+        R = [row('fld dword ptr [esp + 8]'), row('fadd dword ptr [esp + 4]'), row('fstp dword ptr [esp + 4]')]
+        st = T.strict_frame(L, R, self.sm(3))
+        self.assertEqual((st['differ'], st['rows'], st['by']), (2, 3, 'offset'))
+        self.assertEqual([k for k, _ in st['conflicts']], ['esp+0x4'])
+
+    def test_consistent_move_and_listing(self):
+        # one symbol moved by 4 everywhere: rows differ, no conflict; the listing's names cancel the push depth,
+        # and an unnamed temporary (-488+[esp+N]) is a symbol of its own
+        L = [row('mov eax, dword ptr [esp + 0x10]'), row('push eax'), row('mov ecx, dword ptr [esp + 0x14]'),
+             row('fild dword ptr [esp + 0x20]')]
+        R = [row('mov eax, dword ptr [esp + 0x14]'), row('push eax'), row('mov ecx, dword ptr [esp + 0x18]'),
+             row('fild dword ptr [esp + 0x24]')]
+        ins = ['mov\teax, DWORD PTR _x$[esp+20]', 'push\teax', 'mov\tecx, DWORD PTR _x$[esp+24]',
+               'fild\tDWORD PTR -488+[esp+520]']
+        st = T.strict_frame(L, R, self.sm(4), {'_x$': -4}, ins)
+        self.assertEqual((st['differ'], st['rows'], st['conflicts'], st['by']), (3, 3, [], 'listing'))
+        self.assertEqual(T.listing_refs(ins[3]), [('-488', 'esp', 520)])
+        self.assertEqual(T.strict_frame(L, R, self.sm(4))['conflicts'], [])
+
+    def test_fmt_form_flag(self):
+        m = {'res': 0, 'regs': 0, 'raw': 3, 'frame': '0x8', 'frame_client': '0x8', 'ours': 3, 'client': 3,
+             'score': 1.0, 'class': 'stack', 'strict': {'rows': 3, 'differ': 2, 'conflicts': [('a', None)]}}
+        self.assertIn('FRAME-ROWS 2/3 conflicts 1', T.fmt_form('f', m))
+
+
 FIX = os.environ.get('BEHAUDIT_FIXTURES') or next(
     (p for p in (os.path.join(os.path.dirname(os.path.dirname(HERE)), '.work', 'behaudit', 'fixtures'),
                  'C:/EnBDevelopment/EnB/.work/behaudit/fixtures') if os.path.isdir(p)), '')
