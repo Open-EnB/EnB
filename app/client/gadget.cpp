@@ -44,7 +44,7 @@ static int Unknown_B8C9E0 = 0x8000;		// 0xB8C9E0 (the gadgets' ids, from 0x8000 
 
 
 
-#include "..\shared\auxdata\auxdata.h"
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds alone: the client's gadget.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event; gd_slider.cpp reads it)  // NAME 1: neutral (D10)
 
 // ro_funcs.cpp's (cdecl)
