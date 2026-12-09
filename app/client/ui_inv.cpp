@@ -485,7 +485,7 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 		SlotDataGadget *gadget = slot_gadget;	// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
 		if (down) {
-			Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));
+			unsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));	// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries
 		}
 		return(true);
 	}
