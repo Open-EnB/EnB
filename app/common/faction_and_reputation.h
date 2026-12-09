@@ -21,10 +21,14 @@
 // MOBReactionEnum and its Value_To_String live here (P-L19-2; relationship.h includes this header without adding a <string> initialiser)
 
 // A mob's reaction to the player (app\Common\faction_and_reputation.cpp's FAIL_IFs: 'reaction < 0',
-// 'reaction >= MOB_REACTION_COUNT'); only the count is known
+// 'reaction >= MOB_REACTION_COUNT'; the names are the table's, 0xBA9614, read by 0x835890)
 enum MOBReactionEnum  // NAME 5 thunk confirmed: MOBReactionThresholds\' operator() returns it; was MobReactionType
 {
-	MOB_REACTION_COUNT = 4	// NAME 5 assert: FAIL_IF 'reaction >= MOB_REACTION_COUNT'
+	MOB_REACTION_ATTACK,			// 'Attack'  // NAME 2: the client's text
+	MOB_REACTION_SHUN,			// 'Shun'  // NAME 2: the client's text
+	MOB_REACTION_FRIENDLY,		// 'Friendly'  // NAME 2: the client's text
+	MOB_REACTION_ADORATION,		// 'Adoration'  // NAME 2: the client's text
+	MOB_REACTION_COUNT	// NAME 5 assert: FAIL_IF 'reaction >= MOB_REACTION_COUNT' (4: cmp eax, 4 at 0x8358C1)
 };
 
 // An NPC's reaction to the player (the FAIL_IF 'reaction >= NPC_REACTION_COUNT'; the names are the table's, 0xBA9624)
