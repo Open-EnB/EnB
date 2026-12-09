@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4890 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13335 | 2932 |
+| 2 | one namer's description of what it is or does | 13336 | 2931 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4266 |
 
 ## For review (score 3 and below)
@@ -148,102 +148,102 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Mood` | `app/client/avatar.h:39` | neutral (D10) |
 | 1 | `a` | `app/client/avatar.h:100` | neutral: parameter of AvatarClass |
 | 1 | `b` | `app/client/avatar.h:100` | neutral: parameter of AvatarClass |
-| 1 | `Unknown_1C4` | `app/client/avatar.h:114` | neutral |
-| 1 | `a` | `app/client/avatar.h:120` | neutral: parameter of Get_Avatar_Height |
-| 1 | `name` | `app/client/avatar.h:124` | neutral: parameter of Play_Chat_Command |
-| 1 | `a` | `app/client/avatar.h:124` | neutral: parameter of Play_Chat_Command |
-| 1 | `b` | `app/client/avatar.h:124` | neutral: parameter of Play_Chat_Command |
-| 1 | `name` | `app/client/avatar.h:133` | neutral: parameter of Set_Last_Name |
-| 1 | `a` | `app/client/avatar.h:135` | neutral |
-| 1 | `Unknown_77E350` | `app/client/avatar.h:135` | untagged neutral name |
-| 1 | `Unknown_7860A0` | `app/client/avatar.h:136` | neutral |
-| 1 | `Is_Gesture_Active` | `app/client/avatar.h:161` | neutral |
-| 1 | `speech` | `app/client/avatar.h:168` | neutral: parameter of x2E8 |
-| 1 | `a` | `app/client/avatar.h:169` | neutral: parameter of Start_Tutorial |
-| 1 | `on` | `app/client/avatar.h:171` | neutral: parameter of Hide_Avatar |
-| 1 | `name` | `app/client/avatar.h:172` | neutral: parameter of Is_Tutorial_Done |
-| 1 | `keep` | `app/client/avatar.h:177` | neutral: parameter of Move_Forward |
-| 1 | `keep` | `app/client/avatar.h:178` | neutral: parameter of Move_Backward |
-| 1 | `Unknown214` | `app/client/avatar.h:180` | untagged neutral name |
-| 1 | `rate` | `app/client/avatar.h:181` | neutral: parameter of Turn_Right |
-| 1 | `rate` | `app/client/avatar.h:182` | neutral: parameter of Turn_Left |
-| 1 | `rate` | `app/client/avatar.h:184` | neutral: parameter of Tilt_Up |
-| 1 | `rate` | `app/client/avatar.h:185` | neutral: parameter of Tilt_Down |
-| 1 | `Unknown_78A080` | `app/client/avatar.h:198` | neutral |
-| 1 | `Unknown_78A200` | `app/client/avatar.h:199` | neutral |
-| 1 | `name` | `app/client/avatar.h:208` | neutral: parameter of Animation |
-| 1 | `now` | `app/client/avatar.h:213` | neutral: parameter of Step_Body_Morph |
-| 1 | `now` | `app/client/avatar.h:214` | neutral: parameter of Step_Head_Morph |
-| 1 | `color` | `app/client/avatar.h:220` | neutral: parameter of Set_Eye_Color |
-| 1 | `color` | `app/client/avatar.h:237` | neutral: parameter of Set_Hair_Color |
-| 1 | `rebuild` | `app/client/avatar.h:237` | neutral: parameter of Set_Hair_Color |
-| 1 | `color` | `app/client/avatar.h:238` | neutral: parameter of Set_Beard_Color |
-| 1 | `rebuild` | `app/client/avatar.h:238` | neutral: parameter of Set_Beard_Color |
-| 1 | `Unknown0C0` | `app/client/avatar.h:244` | untagged neutral name |
-| 1 | `Unknown0C8` | `app/client/avatar.h:245` | untagged neutral name |
-| 1 | `Unknown0CC` | `app/client/avatar.h:246` | untagged neutral name |
-| 1 | `Unknown0D4` | `app/client/avatar.h:247` | untagged neutral name |
-| 1 | `Unknown0DC` | `app/client/avatar.h:248` | untagged neutral name |
-| 1 | `Unknown0E4` | `app/client/avatar.h:249` | untagged neutral name |
-| 1 | `Get_Desc` | `app/client/avatar.h:252` | neutral (D10), as ui_avatar_cust.cpp's view |
-| 1 | `Unknown215` | `app/client/avatar.h:259` | untagged neutral name |
-| 1 | `Unknown21C` | `app/client/avatar.h:261` | untagged neutral name |
-| 1 | `Unknown221` | `app/client/avatar.h:264` | untagged neutral name |
-| 1 | `Unknown224` | `app/client/avatar.h:265` | untagged neutral name |
-| 1 | `Unknown228` | `app/client/avatar.h:266` | untagged neutral name |
-| 1 | `Unknown22C` | `app/client/avatar.h:267` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/avatar.h:268` | untagged neutral name |
-| 1 | `Unknown232` | `app/client/avatar.h:270` | untagged neutral name |
-| 1 | `Unknown233` | `app/client/avatar.h:272` | untagged neutral name |
-| 1 | `Unknown234` | `app/client/avatar.h:273` | untagged neutral name |
-| 1 | `Unknown238` | `app/client/avatar.h:274` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/avatar.h:275` | untagged neutral name |
-| 1 | `Unknown240` | `app/client/avatar.h:276` | untagged neutral name |
-| 1 | `Unknown244` | `app/client/avatar.h:277` | untagged neutral name |
-| 1 | `Unknown248` | `app/client/avatar.h:278` | untagged neutral name |
-| 1 | `Unknown24C` | `app/client/avatar.h:279` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/avatar.h:280` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/avatar.h:281` | untagged neutral name |
-| 1 | `Unknown258` | `app/client/avatar.h:282` | untagged neutral name |
-| 1 | `Unknown25C` | `app/client/avatar.h:283` | untagged neutral name |
-| 1 | `Unknown260` | `app/client/avatar.h:284` | untagged neutral name |
-| 1 | `Unknown264` | `app/client/avatar.h:285` | untagged neutral name |
-| 1 | `Unknown268` | `app/client/avatar.h:286` | untagged neutral name |
-| 1 | `Unknown26C` | `app/client/avatar.h:287` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/avatar.h:288` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/avatar.h:289` | neutral |
-| 1 | `Unknown288` | `app/client/avatar.h:290` | neutral |
-| 1 | `Unknown29C` | `app/client/avatar.h:291` | untagged neutral name |
-| 1 | `Unknown29D` | `app/client/avatar.h:292` | untagged neutral name |
-| 1 | `Unknown2A0` | `app/client/avatar.h:293` | untagged neutral name |
-| 1 | `Peek_Body_Obj` | `app/client/avatar.h:298` | neutral (D10) |
-| 1 | `CollisionObj` | `app/client/avatar.h:301` | neutral (D10) |
-| 1 | `HairSource` | `app/client/avatar.h:303` | neutral (D10) |
-| 1 | `GoggleSource` | `app/client/avatar.h:305` | neutral (D10) |
-| 1 | `BeardSource` | `app/client/avatar.h:306` | neutral (D10) |
-| 1 | `WeaponBack` | `app/client/avatar.h:309` | neutral (D10) |
-| 1 | `MaskObj` | `app/client/avatar.h:310` | neutral (D10) |
-| 1 | `Unknown2EC` | `app/client/avatar.h:312` | untagged neutral name |
-| 1 | `Unknown2F0` | `app/client/avatar.h:313` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/avatar.h:314` | untagged neutral name |
-| 1 | `Unknown2F5` | `app/client/avatar.h:315` | untagged neutral name |
-| 1 | `Unknown2FC` | `app/client/avatar.h:317` | untagged neutral name |
-| 1 | `Unknown300` | `app/client/avatar.h:318` | untagged neutral name |
-| 1 | `Unknown304` | `app/client/avatar.h:319` | untagged neutral name |
-| 1 | `Unknown308` | `app/client/avatar.h:320` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/avatar.h:321` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/avatar.h:322` | untagged neutral name |
-| 1 | `Unknown314` | `app/client/avatar.h:323` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/avatar.h:324` | untagged neutral name |
-| 1 | `Unknown324` | `app/client/avatar.h:325` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/avatar.h:326` | neutral (D10) |
-| 1 | `Unknown360` | `app/client/avatar.h:327` | untagged neutral name |
-| 1 | `Unknown36C` | `app/client/avatar.h:328` | untagged neutral name |
-| 1 | `Unknown370` | `app/client/avatar.h:329` | untagged neutral name |
-| 1 | `Unknown374` | `app/client/avatar.h:330` | untagged neutral name |
-| 1 | `Unknown378` | `app/client/avatar.h:331` | untagged neutral name |
-| 1 | `Unknown37C` | `app/client/avatar.h:332` | untagged neutral name |
-| 1 | `Unknown_77B7D0` | `app/client/avatar.h:336` | neutral: parameter of t |
+| 1 | `Unknown_1C4` | `app/client/avatar.h:113` | neutral |
+| 1 | `a` | `app/client/avatar.h:119` | neutral: parameter of Get_Avatar_Height |
+| 1 | `name` | `app/client/avatar.h:123` | neutral: parameter of Play_Chat_Command |
+| 1 | `a` | `app/client/avatar.h:123` | neutral: parameter of Play_Chat_Command |
+| 1 | `b` | `app/client/avatar.h:123` | neutral: parameter of Play_Chat_Command |
+| 1 | `name` | `app/client/avatar.h:132` | neutral: parameter of Set_Last_Name |
+| 1 | `a` | `app/client/avatar.h:134` | neutral |
+| 1 | `Unknown_77E350` | `app/client/avatar.h:134` | untagged neutral name |
+| 1 | `Unknown_7860A0` | `app/client/avatar.h:135` | neutral |
+| 1 | `Is_Gesture_Active` | `app/client/avatar.h:160` | neutral |
+| 1 | `speech` | `app/client/avatar.h:167` | neutral: parameter of x2E8 |
+| 1 | `a` | `app/client/avatar.h:168` | neutral: parameter of Start_Tutorial |
+| 1 | `on` | `app/client/avatar.h:170` | neutral: parameter of Hide_Avatar |
+| 1 | `name` | `app/client/avatar.h:171` | neutral: parameter of Is_Tutorial_Done |
+| 1 | `keep` | `app/client/avatar.h:176` | neutral: parameter of Move_Forward |
+| 1 | `keep` | `app/client/avatar.h:177` | neutral: parameter of Move_Backward |
+| 1 | `Unknown214` | `app/client/avatar.h:179` | untagged neutral name |
+| 1 | `rate` | `app/client/avatar.h:180` | neutral: parameter of Turn_Right |
+| 1 | `rate` | `app/client/avatar.h:181` | neutral: parameter of Turn_Left |
+| 1 | `rate` | `app/client/avatar.h:183` | neutral: parameter of Tilt_Up |
+| 1 | `rate` | `app/client/avatar.h:184` | neutral: parameter of Tilt_Down |
+| 1 | `Unknown_78A080` | `app/client/avatar.h:197` | neutral |
+| 1 | `Unknown_78A200` | `app/client/avatar.h:198` | neutral |
+| 1 | `name` | `app/client/avatar.h:207` | neutral: parameter of Animation |
+| 1 | `now` | `app/client/avatar.h:212` | neutral: parameter of Step_Body_Morph |
+| 1 | `now` | `app/client/avatar.h:213` | neutral: parameter of Step_Head_Morph |
+| 1 | `color` | `app/client/avatar.h:219` | neutral: parameter of Set_Eye_Color |
+| 1 | `color` | `app/client/avatar.h:236` | neutral: parameter of Set_Hair_Color |
+| 1 | `rebuild` | `app/client/avatar.h:236` | neutral: parameter of Set_Hair_Color |
+| 1 | `color` | `app/client/avatar.h:237` | neutral: parameter of Set_Beard_Color |
+| 1 | `rebuild` | `app/client/avatar.h:237` | neutral: parameter of Set_Beard_Color |
+| 1 | `Unknown0C0` | `app/client/avatar.h:243` | untagged neutral name |
+| 1 | `Unknown0C8` | `app/client/avatar.h:244` | untagged neutral name |
+| 1 | `Unknown0CC` | `app/client/avatar.h:245` | untagged neutral name |
+| 1 | `Unknown0D4` | `app/client/avatar.h:246` | untagged neutral name |
+| 1 | `Unknown0DC` | `app/client/avatar.h:247` | untagged neutral name |
+| 1 | `Unknown0E4` | `app/client/avatar.h:248` | untagged neutral name |
+| 1 | `Get_Desc` | `app/client/avatar.h:251` | neutral (D10), as ui_avatar_cust.cpp's view |
+| 1 | `Unknown215` | `app/client/avatar.h:258` | untagged neutral name |
+| 1 | `Unknown21C` | `app/client/avatar.h:260` | untagged neutral name |
+| 1 | `Unknown221` | `app/client/avatar.h:263` | untagged neutral name |
+| 1 | `Unknown224` | `app/client/avatar.h:264` | untagged neutral name |
+| 1 | `Unknown228` | `app/client/avatar.h:265` | untagged neutral name |
+| 1 | `Unknown22C` | `app/client/avatar.h:266` | untagged neutral name |
+| 1 | `Unknown230` | `app/client/avatar.h:267` | untagged neutral name |
+| 1 | `Unknown232` | `app/client/avatar.h:269` | untagged neutral name |
+| 1 | `Unknown233` | `app/client/avatar.h:271` | untagged neutral name |
+| 1 | `Unknown234` | `app/client/avatar.h:272` | untagged neutral name |
+| 1 | `Unknown238` | `app/client/avatar.h:273` | untagged neutral name |
+| 1 | `Unknown23C` | `app/client/avatar.h:274` | untagged neutral name |
+| 1 | `Unknown240` | `app/client/avatar.h:275` | untagged neutral name |
+| 1 | `Unknown244` | `app/client/avatar.h:276` | untagged neutral name |
+| 1 | `Unknown248` | `app/client/avatar.h:277` | untagged neutral name |
+| 1 | `Unknown24C` | `app/client/avatar.h:278` | untagged neutral name |
+| 1 | `Unknown250` | `app/client/avatar.h:279` | untagged neutral name |
+| 1 | `Unknown254` | `app/client/avatar.h:280` | untagged neutral name |
+| 1 | `Unknown258` | `app/client/avatar.h:281` | untagged neutral name |
+| 1 | `Unknown25C` | `app/client/avatar.h:282` | untagged neutral name |
+| 1 | `Unknown260` | `app/client/avatar.h:283` | untagged neutral name |
+| 1 | `Unknown264` | `app/client/avatar.h:284` | untagged neutral name |
+| 1 | `Unknown268` | `app/client/avatar.h:285` | untagged neutral name |
+| 1 | `Unknown26C` | `app/client/avatar.h:286` | untagged neutral name |
+| 1 | `Unknown270` | `app/client/avatar.h:287` | untagged neutral name |
+| 1 | `Unknown274` | `app/client/avatar.h:288` | neutral |
+| 1 | `Unknown288` | `app/client/avatar.h:289` | neutral |
+| 1 | `Unknown29C` | `app/client/avatar.h:290` | untagged neutral name |
+| 1 | `Unknown29D` | `app/client/avatar.h:291` | untagged neutral name |
+| 1 | `Unknown2A0` | `app/client/avatar.h:292` | untagged neutral name |
+| 1 | `Peek_Body_Obj` | `app/client/avatar.h:297` | neutral (D10) |
+| 1 | `CollisionObj` | `app/client/avatar.h:300` | neutral (D10) |
+| 1 | `HairSource` | `app/client/avatar.h:302` | neutral (D10) |
+| 1 | `GoggleSource` | `app/client/avatar.h:304` | neutral (D10) |
+| 1 | `BeardSource` | `app/client/avatar.h:305` | neutral (D10) |
+| 1 | `WeaponBack` | `app/client/avatar.h:308` | neutral (D10) |
+| 1 | `MaskObj` | `app/client/avatar.h:309` | neutral (D10) |
+| 1 | `Unknown2EC` | `app/client/avatar.h:311` | untagged neutral name |
+| 1 | `Unknown2F0` | `app/client/avatar.h:312` | untagged neutral name |
+| 1 | `Unknown2F4` | `app/client/avatar.h:313` | untagged neutral name |
+| 1 | `Unknown2F5` | `app/client/avatar.h:314` | untagged neutral name |
+| 1 | `Unknown2FC` | `app/client/avatar.h:316` | untagged neutral name |
+| 1 | `Unknown300` | `app/client/avatar.h:317` | untagged neutral name |
+| 1 | `Unknown304` | `app/client/avatar.h:318` | untagged neutral name |
+| 1 | `Unknown308` | `app/client/avatar.h:319` | untagged neutral name |
+| 1 | `Unknown30C` | `app/client/avatar.h:320` | untagged neutral name |
+| 1 | `Unknown310` | `app/client/avatar.h:321` | untagged neutral name |
+| 1 | `Unknown314` | `app/client/avatar.h:322` | untagged neutral name |
+| 1 | `Unknown318` | `app/client/avatar.h:323` | untagged neutral name |
+| 1 | `Unknown324` | `app/client/avatar.h:324` | untagged neutral name |
+| 1 | `Unknown330` | `app/client/avatar.h:325` | neutral (D10) |
+| 1 | `Unknown360` | `app/client/avatar.h:326` | untagged neutral name |
+| 1 | `Unknown36C` | `app/client/avatar.h:327` | untagged neutral name |
+| 1 | `Unknown370` | `app/client/avatar.h:328` | untagged neutral name |
+| 1 | `Unknown374` | `app/client/avatar.h:329` | untagged neutral name |
+| 1 | `Unknown378` | `app/client/avatar.h:330` | untagged neutral name |
+| 1 | `Unknown37C` | `app/client/avatar.h:331` | untagged neutral name |
+| 1 | `Unknown_77B7D0` | `app/client/avatar.h:335` | neutral: parameter of t |
 | 1 | `Unknown_78D450` | `app/client/avatar_file.cpp:59` | untagged neutral name |
 | 1 | `LoginNameDataClass` | `app/client/avatar_file.h:28` | neutral (D10) |
 | 1 | `Unknown_PacketDataClass` | `app/client/avatar_file.h:28` | untagged neutral name |
@@ -16519,198 +16519,198 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NUM_LOD_MESHES` | `app/client/avatar.h:93` | builder |
 | 2 | `desc` | `app/client/avatar.h:100` | builder: parameter of AvatarClass |
 | 2 | `env_maps` | `app/client/avatar.h:100` | builder: parameter of AvatarClass |
-| 2 | `Get_Num_Sub_Objects` | `app/client/avatar.h:113` | builder: RenderObjClass's |
-| 2 | `Release_Creation_Sources` | `app/client/avatar.h:116` | builder; was Unknown_77D4A0 |
-| 2 | `Init_Appearance` | `app/client/avatar.h:117` | builder; was Unknown_77D7F0 |
-| 2 | `Build_Models` | `app/client/avatar.h:118` | builder; was Unknown_77DA20 |
-| 2 | `Ensure_Loaded_Add_Ref` | `app/client/avatar.h:121` | builder; was Unknown_77E3F0 |
-| 2 | `Ensure_Loaded` | `app/client/avatar.h:122` | builder; was Unknown_77E610 |
-| 2 | `Set_Update_Mode` | `app/client/avatar.h:123` | builder; was Unknown_77E3D0 |
-| 2 | `mode` | `app/client/avatar.h:123` | builder: parameter of Set_Update_Mode |
-| 2 | `Play_Chat_Command` | `app/client/avatar.h:124` | builder; was Unknown_784A50 |
-| 2 | `Play_Chat_Stream` | `app/client/avatar.h:125` | builder; was Unknown_784B80 |
-| 2 | `data` | `app/client/avatar.h:125` | builder: parameter of Play_Chat_Stream |
-| 2 | `size` | `app/client/avatar.h:125` | builder: parameter of Play_Chat_Stream |
-| 2 | `flag` | `app/client/avatar.h:125` | builder: parameter of Play_Chat_Stream |
-| 2 | `Process_Chat_Stream` | `app/client/avatar.h:126` | builder; was Unknown_784700 |
-| 2 | `Remove_Accessory_Meshes` | `app/client/avatar.h:127` | builder; was Unknown_789FE0 |
-| 2 | `part` | `app/client/avatar.h:127` | builder: parameter of Remove_Accessory_Meshes |
-| 2 | `Say_Text` | `app/client/avatar.h:128` | builder; was Unknown_781760 |
-| 2 | `text` | `app/client/avatar.h:128` | builder: parameter of Say_Text |
-| 2 | `Set_Chat_Stream` | `app/client/avatar.h:130` | builder; was Unknown_781800 |
-| 2 | `stream` | `app/client/avatar.h:130` | builder: parameter of Set_Chat_Stream |
-| 2 | `Set_Chat_Stream_Bytes` | `app/client/avatar.h:131` | builder; was Unknown_781840 |
-| 2 | `data` | `app/client/avatar.h:131` | builder: parameter of Set_Chat_Stream_Bytes |
-| 2 | `size` | `app/client/avatar.h:131` | builder: parameter of Set_Chat_Stream_Bytes |
-| 2 | `Set_First_Name` | `app/client/avatar.h:132` | builder; was Unknown_77E370 |
-| 2 | `name` | `app/client/avatar.h:132` | builder: parameter of Set_First_Name |
-| 2 | `Play_Stream_Block` | `app/client/avatar.h:134` | builder; was Unknown_785080 |
-| 2 | `kind` | `app/client/avatar.h:134` | builder: parameter of Play_Stream_Block |
-| 2 | `Get_Head_Camera` | `app/client/avatar.h:137` | builder; was Unknown_786410 |
-| 2 | `close_up` | `app/client/avatar.h:137` | builder: parameter of Get_Head_Camera |
-| 2 | `Get_Chase_Camera` | `app/client/avatar.h:138` | builder; was Unknown_786EB0 |
-| 2 | `Get_Dialogue_Camera` | `app/client/avatar.h:139` | builder; was Unknown_787450 |
-| 2 | `other` | `app/client/avatar.h:139` | builder: parameter of Get_Dialogue_Camera |
-| 2 | `Slide_Along_Collision` | `app/client/avatar.h:140` | builder; was Unknown_787F40 |
-| 2 | `obj` | `app/client/avatar.h:140` | builder: parameter of Slide_Along_Collision |
-| 2 | `Get_Camera_Transform` | `app/client/avatar.h:141` | builder; was Unknown_787A90 |
-| 2 | `Get_Orbit_Camera` | `app/client/avatar.h:142` | builder; was Unknown_787130 |
-| 2 | `Look_At_Point` | `app/client/avatar.h:143` | builder; was Unknown_7851F0 |
-| 2 | `target` | `app/client/avatar.h:143` | builder: parameter of Look_At_Point |
-| 2 | `Set_Head_Look` | `app/client/avatar.h:144` | builder; was Unknown_785450 |
-| 2 | `yaw` | `app/client/avatar.h:144` | builder: parameter of Set_Head_Look |
-| 2 | `pitch` | `app/client/avatar.h:144` | builder: parameter of Set_Head_Look |
-| 2 | `Reset_Head_Look` | `app/client/avatar.h:145` | builder; was Unknown_785480 |
-| 2 | `Start_Walk` | `app/client/avatar.h:150` | builder; was Unknown_784ED0 |
-| 2 | `Set_Running` | `app/client/avatar.h:152` | builder; was Unknown_784F60 |
-| 2 | `on` | `app/client/avatar.h:152` | builder: parameter of Set_Running |
-| 2 | `Enable_Shadow` | `app/client/avatar.h:155` | builder; was Unknown_785F20 |
-| 2 | `on` | `app/client/avatar.h:155` | builder: parameter of Enable_Shadow |
-| 2 | `Enqueue_Animation` | `app/client/avatar.h:156` | builder; was Unknown_781880 |
-| 2 | `anim` | `app/client/avatar.h:156` | builder: parameter of Enqueue_Animation |
-| 2 | `text` | `app/client/avatar.h:156` | builder: parameter of Enqueue_Animation |
-| 2 | `mood` | `app/client/avatar.h:156` | builder: parameter of Enqueue_Animation |
-| 2 | `Peek_Queued_Animation` | `app/client/avatar.h:157` | builder; was Unknown_781B20 |
-| 2 | `Remove_Queued_Animation` | `app/client/avatar.h:158` | builder; was Unknown_781B50 |
-| 2 | `entry` | `app/client/avatar.h:158` | builder: parameter of Remove_Queued_Animation |
-| 2 | `Clear_Animation_Queue` | `app/client/avatar.h:159` | builder; was Unknown_781C50 |
-| 2 | `Is_Ready_For_Next_Queue_Item` | `app/client/avatar.h:160` | builder; was Unknown_7835D0 |
-| 2 | `Is_Gesture_Active` | `app/client/avatar.h:161` | builder; was Unknown_789D40 |
-| 2 | `Clear_Gesture_Slot` | `app/client/avatar.h:162` | builder; was Unknown_789CD0 |
-| 2 | `slot` | `app/client/avatar.h:162` | builder: parameter of Clear_Gesture_Slot |
-| 2 | `Update_Gesture_State` | `app/client/avatar.h:163` | builder; was Unknown_782200 |
-| 2 | `Update_Walk_State` | `app/client/avatar.h:164` | builder; was Unknown_7826A0 |
-| 2 | `Update_Posture_State` | `app/client/avatar.h:165` | builder; was Unknown_782850 |
-| 2 | `Load_Face_Keys_From_INI` | `app/client/avatar.h:166` | builder; was Unknown_7829B0 |
-| 2 | `name` | `app/client/avatar.h:166` | builder: parameter of Load_Face_Keys_From_INI |
-| 2 | `Start_Tutorial` | `app/client/avatar.h:169` | builder; was Unknown_784C90 |
-| 2 | `name` | `app/client/avatar.h:169` | builder: parameter of Start_Tutorial |
-| 2 | `Clear_Teleport_Effect` | `app/client/avatar.h:174` | builder; was Unknown_788EF0 |
-| 2 | `Start_Teleport_Effect` | `app/client/avatar.h:175` | builder; was Unknown_788F90 |
-| 2 | `mode` | `app/client/avatar.h:175` | builder: parameter of Start_Teleport_Effect |
-| 2 | `Trigger_Teleport` | `app/client/avatar.h:176` | builder; was Unknown_7896B0 |
-| 2 | `mode` | `app/client/avatar.h:176` | builder: parameter of Trigger_Teleport |
-| 2 | `Stop_Forward_Backward` | `app/client/avatar.h:179` | builder; was Unknown_786C70 |
-| 2 | `Stop_Forward_Backward_Inline` | `app/client/avatar.h:180` | builder; was Unknown_Inline_786C70 |
-| 2 | `Stop_Turn` | `app/client/avatar.h:183` | builder; was Unknown_786D20 |
-| 2 | `Stop_Tilt` | `app/client/avatar.h:186` | builder; was Unknown_786DA0 |
-| 2 | `Orbit_Left` | `app/client/avatar.h:187` | builder; was Unknown_786DC0 |
-| 2 | `rate` | `app/client/avatar.h:187` | builder: parameter of Orbit_Left |
-| 2 | `Orbit_Right` | `app/client/avatar.h:188` | builder; was Unknown_786E00 |
-| 2 | `rate` | `app/client/avatar.h:188` | builder: parameter of Orbit_Right |
-| 2 | `Stop_Orbit` | `app/client/avatar.h:189` | builder; was Unknown_786E40 |
-| 2 | `Stop_All_Movement` | `app/client/avatar.h:190` | builder; was Unknown_786E60 |
-| 2 | `Get_Previous_Transform` | `app/client/avatar.h:191` | builder; was Unknown_787DE0 |
-| 2 | `Clear_Walk_Paths` | `app/client/avatar.h:192` | builder; was Unknown_7885D0 |
-| 2 | `second` | `app/client/avatar.h:192` | builder: parameter of Clear_Walk_Paths |
-| 2 | `Set_Walk_Goal` | `app/client/avatar.h:193` | builder; was Unknown_788700 |
-| 2 | `goal` | `app/client/avatar.h:193` | builder: parameter of Set_Walk_Goal |
-| 2 | `Add_Walk_Goal` | `app/client/avatar.h:194` | builder; was Unknown_788730 |
-| 2 | `goal` | `app/client/avatar.h:194` | builder: parameter of Add_Walk_Goal |
-| 2 | `trim` | `app/client/avatar.h:194` | builder: parameter of Add_Walk_Goal |
-| 2 | `Pop_Walk_Goal` | `app/client/avatar.h:195` | builder; was Unknown_788890 |
-| 2 | `Update_Path_Movement` | `app/client/avatar.h:196` | builder; was Unknown_788900 |
-| 2 | `Update_Teleport_Effect` | `app/client/avatar.h:197` | builder; was Unknown_7897D0 |
-| 2 | `Play_Idle` | `app/client/avatar.h:200` | builder; was Unknown_781EA0 |
-| 2 | `Format_Body_Anim_Name` | `app/client/avatar.h:201` | builder; was Unknown_781D10 |
-| 2 | `anim` | `app/client/avatar.h:201` | builder: parameter of Format_Body_Anim_Name |
-| 2 | `Set_Default_Face_Keys` | `app/client/avatar.h:202` | builder; was Unknown_782CA0 |
-| 2 | `Set_Lip_Sync_Keys` | `app/client/avatar.h:203` | builder; was Unknown_782FF0 |
-| 2 | `text` | `app/client/avatar.h:203` | builder: parameter of Set_Lip_Sync_Keys |
-| 2 | `Apply_Head_Morph_Anim` | `app/client/avatar.h:204` | builder; was Unknown_783470 |
-| 2 | `Play_Body_Anim_Tag` | `app/client/avatar.h:206` | builder; was Unknown_7899F0 |
-| 2 | `frame` | `app/client/avatar.h:206` | builder: parameter of Play_Body_Anim_Tag |
-| 2 | `flags` | `app/client/avatar.h:206` | builder: parameter of Play_Body_Anim_Tag |
-| 2 | `Set_Gesture_Stop_Frame` | `app/client/avatar.h:207` | builder; was Unknown_789C10 |
-| 2 | `frame` | `app/client/avatar.h:207` | builder: parameter of Set_Gesture_Stop_Frame |
-| 2 | `flags` | `app/client/avatar.h:207` | builder: parameter of Set_Gesture_Stop_Frame |
-| 2 | `Advance_Body_Animation` | `app/client/avatar.h:209` | builder; was Unknown_783620 |
-| 2 | `time` | `app/client/avatar.h:209` | builder: parameter of Advance_Body_Animation |
-| 2 | `Apply_Body_Morph` | `app/client/avatar.h:210` | builder; was Unknown_780AF0 |
-| 2 | `Apply_Head_Morph` | `app/client/avatar.h:211` | builder; was Unknown_780F30 |
-| 2 | `source_mesh` | `app/client/avatar.h:212` | builder: parameter of dest_mesh |
-| 2 | `dest_mesh` | `app/client/avatar.h:212` | builder: parameter of dest_mesh |
-| 2 | `Step_Body_Morph` | `app/client/avatar.h:213` | builder; was Unknown_781410 |
-| 2 | `steps` | `app/client/avatar.h:213` | builder: parameter of Step_Body_Morph |
-| 2 | `Step_Head_Morph` | `app/client/avatar.h:214` | builder; was Unknown_781570 |
-| 2 | `steps` | `app/client/avatar.h:214` | builder: parameter of Step_Head_Morph |
-| 2 | `Attach_Weapon_Mesh` | `app/client/avatar.h:215` | builder; was Unknown_77E0E0 |
-| 2 | `kind` | `app/client/avatar.h:215` | builder: parameter of Attach_Weapon_Mesh |
-| 2 | `part` | `app/client/avatar.h:215` | builder: parameter of Attach_Weapon_Mesh |
-| 2 | `num` | `app/client/avatar.h:215` | builder: parameter of Attach_Weapon_Mesh |
-| 2 | `bone` | `app/client/avatar.h:215` | builder: parameter of Attach_Weapon_Mesh |
-| 2 | `slot` | `app/client/avatar.h:215` | builder: parameter of Attach_Weapon_Mesh |
-| 2 | `Load_Unique_Weapon` | `app/client/avatar.h:216` | builder; was Unknown_77FDA0 |
-| 2 | `num` | `app/client/avatar.h:216` | builder: parameter of Load_Unique_Weapon |
-| 2 | `Load_Hip_Weapon` | `app/client/avatar.h:217` | builder; was Unknown_77FE20 |
-| 2 | `num` | `app/client/avatar.h:217` | builder: parameter of Load_Hip_Weapon |
-| 2 | `Load_Back_Weapon` | `app/client/avatar.h:218` | builder; was Unknown_77FE70 |
-| 2 | `num` | `app/client/avatar.h:218` | builder: parameter of Load_Back_Weapon |
-| 2 | `Apply_Appearance_Colors` | `app/client/avatar.h:219` | builder; was Unknown_780810 |
-| 2 | `env_maps` | `app/client/avatar.h:219` | builder: parameter of Apply_Appearance_Colors |
-| 2 | `Set_Body_Morph` | `app/client/avatar.h:221` | builder; was Unknown_77E830 |
-| 2 | `Load_Head` | `app/client/avatar.h:223` | builder; was Unknown_77F000 |
-| 2 | `num` | `app/client/avatar.h:223` | builder: parameter of Load_Head |
-| 2 | `Load_Body` | `app/client/avatar.h:224` | builder; was Unknown_77E9D0 |
-| 2 | `body` | `app/client/avatar.h:224` | builder: parameter of Load_Body |
-| 2 | `pants` | `app/client/avatar.h:224` | builder: parameter of Load_Body |
-| 2 | `morph` | `app/client/avatar.h:224` | builder: parameter of Load_Body |
-| 2 | `Set_Hair` | `app/client/avatar.h:225` | builder; was Unknown_77FC20 |
-| 2 | `num` | `app/client/avatar.h:225` | builder: parameter of Set_Hair |
-| 2 | `rebuild` | `app/client/avatar.h:225` | builder: parameter of Set_Hair |
-| 2 | `Set_Beard` | `app/client/avatar.h:226` | builder; was Unknown_77FD30 |
-| 2 | `num` | `app/client/avatar.h:226` | builder: parameter of Set_Beard |
-| 2 | `rebuild` | `app/client/avatar.h:226` | builder: parameter of Set_Beard |
-| 2 | `Set_Part_Color` | `app/client/avatar.h:227` | builder; was Unknown_780680 |
-| 2 | `index` | `app/client/avatar.h:227` | builder: parameter of Set_Part_Color |
-| 2 | `color` | `app/client/avatar.h:227` | builder: parameter of Set_Part_Color |
-| 2 | `Set_Part_Metal` | `app/client/avatar.h:228` | builder; was Unknown_780790 |
-| 2 | `index` | `app/client/avatar.h:228` | builder: parameter of Set_Part_Metal |
-| 2 | `metal` | `app/client/avatar.h:228` | builder: parameter of Set_Part_Metal |
-| 2 | `Set_Ear` | `app/client/avatar.h:229` | builder; was Unknown_77FC90 |
-| 2 | `num` | `app/client/avatar.h:229` | builder: parameter of Set_Ear |
-| 2 | `rebuild` | `app/client/avatar.h:229` | builder: parameter of Set_Ear |
-| 2 | `Set_Goggles` | `app/client/avatar.h:230` | builder; was Unknown_77FCE0 |
-| 2 | `num` | `app/client/avatar.h:230` | builder: parameter of Set_Goggles |
-| 2 | `rebuild` | `app/client/avatar.h:230` | builder: parameter of Set_Goggles |
-| 2 | `Rebuild_Head` | `app/client/avatar.h:231` | builder; was Unknown_77F750 |
-| 2 | `Set_Face_Texture` | `app/client/avatar.h:232` | builder; was Unknown_7857D0 |
-| 2 | `num` | `app/client/avatar.h:232` | builder: parameter of Set_Face_Texture |
-| 2 | `Set_Tattoo_Texture` | `app/client/avatar.h:233` | builder; was Unknown_7859F0 |
-| 2 | `num` | `app/client/avatar.h:233` | builder: parameter of Set_Tattoo_Texture |
-| 2 | `Set_Tattoo_Offset` | `app/client/avatar.h:234` | builder; was Unknown_785C00 |
-| 2 | `offset` | `app/client/avatar.h:234` | builder: parameter of Set_Tattoo_Offset |
-| 2 | `Load_Accessory` | `app/client/avatar.h:235` | builder; was Unknown_77F960 |
-| 2 | `part` | `app/client/avatar.h:235` | builder: parameter of Load_Accessory |
-| 2 | `num` | `app/client/avatar.h:235` | builder: parameter of Load_Accessory |
-| 2 | `slot` | `app/client/avatar.h:235` | builder: parameter of Load_Accessory |
-| 2 | `Set_Vertex_Color` | `app/client/avatar.h:236` | builder; was Unknown_77FEC0 |
-| 2 | `robj` | `app/client/avatar.h:236` | builder: parameter of Set_Vertex_Color |
-| 2 | `color` | `app/client/avatar.h:236` | builder: parameter of Set_Vertex_Color |
-| 2 | `index` | `app/client/avatar.h:236` | builder: parameter of Set_Vertex_Color |
-| 2 | `Attach_Accessory_Meshes` | `app/client/avatar.h:239` | builder; was Unknown_789D80 |
-| 2 | `slot` | `app/client/avatar.h:239` | builder: parameter of Attach_Accessory_Meshes |
-| 2 | `part` | `app/client/avatar.h:239` | builder: parameter of Attach_Accessory_Meshes |
-| 2 | `Update_Head_Look` | `app/client/avatar.h:240` | builder; was Unknown_7854B0 |
-| 2 | `time` | `app/client/avatar.h:240` | builder: parameter of Update_Head_Look |
-| 2 | `Stream` | `app/client/avatar.h:250` | builder; was Unknown0E8 |
-| 2 | `PlayerNLP` | `app/client/avatar.h:251` | PlayerNLP != 0 assert |
-| 2 | `UpdateMode` | `app/client/avatar.h:254` | builder; was Unknown204 |
-| 2 | `AnimState` | `app/client/avatar.h:255` | builder; was Unknown208 |
-| 2 | `WalkState` | `app/client/avatar.h:256` | builder; was Unknown20C |
-| 2 | `PostureState` | `app/client/avatar.h:257` | builder; was Unknown210 |
-| 2 | `Is_Idle` | `app/client/avatar.h:262` | builder; was Is_Unknown220 |
-| 2 | `IsIdle` | `app/client/avatar.h:263` | builder; was Unknown220 |
-| 2 | `Set_Head_Mode` | `app/client/avatar.h:271` | builder; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it) |
-| 2 | `on` | `app/client/avatar.h:271` | builder: parameter of Set_Head_Mode |
-| 2 | `BodyObj` | `app/client/avatar.h:300` | '!HeadSource \|\| !BodyObj' assert (0x786370 / 0x7863E0) |
-| 2 | `ShadowObj` | `app/client/avatar.h:302` | builder; was Unknown2C4 |
-| 2 | `EarSource` | `app/client/avatar.h:304` | builder; was Unknown2CC |
-| 2 | `WeaponUnique` | `app/client/avatar.h:307` | builder; was WeaponHip |
-| 2 | `WeaponHip` | `app/client/avatar.h:308` | builder; was WeaponUnique |
-| 2 | `SpeechSound` | `app/client/avatar.h:311` | plays speech sound |
-| 2 | `MoveFlags` | `app/client/avatar.h:316` | builder; was Unknown2F8 |
-| 2 | `TeleportMode` | `app/client/avatar.h:333` | builder; was Unknown380 |
+| 2 | `Get_Num_Sub_Objects` | `app/client/avatar.h:112` | builder: RenderObjClass's |
+| 2 | `Release_Creation_Sources` | `app/client/avatar.h:115` | builder; was Unknown_77D4A0 |
+| 2 | `Init_Appearance` | `app/client/avatar.h:116` | builder; was Unknown_77D7F0 |
+| 2 | `Build_Models` | `app/client/avatar.h:117` | builder; was Unknown_77DA20 |
+| 2 | `Ensure_Loaded_Add_Ref` | `app/client/avatar.h:120` | builder; was Unknown_77E3F0 |
+| 2 | `Ensure_Loaded` | `app/client/avatar.h:121` | builder; was Unknown_77E610 |
+| 2 | `Set_Update_Mode` | `app/client/avatar.h:122` | builder; was Unknown_77E3D0 |
+| 2 | `mode` | `app/client/avatar.h:122` | builder: parameter of Set_Update_Mode |
+| 2 | `Play_Chat_Command` | `app/client/avatar.h:123` | builder; was Unknown_784A50 |
+| 2 | `Play_Chat_Stream` | `app/client/avatar.h:124` | builder; was Unknown_784B80 |
+| 2 | `data` | `app/client/avatar.h:124` | builder: parameter of Play_Chat_Stream |
+| 2 | `size` | `app/client/avatar.h:124` | builder: parameter of Play_Chat_Stream |
+| 2 | `flag` | `app/client/avatar.h:124` | builder: parameter of Play_Chat_Stream |
+| 2 | `Process_Chat_Stream` | `app/client/avatar.h:125` | builder; was Unknown_784700 |
+| 2 | `Remove_Accessory_Meshes` | `app/client/avatar.h:126` | builder; was Unknown_789FE0 |
+| 2 | `part` | `app/client/avatar.h:126` | builder: parameter of Remove_Accessory_Meshes |
+| 2 | `Say_Text` | `app/client/avatar.h:127` | builder; was Unknown_781760 |
+| 2 | `text` | `app/client/avatar.h:127` | builder: parameter of Say_Text |
+| 2 | `Set_Chat_Stream` | `app/client/avatar.h:129` | builder; was Unknown_781800 |
+| 2 | `stream` | `app/client/avatar.h:129` | builder: parameter of Set_Chat_Stream |
+| 2 | `Set_Chat_Stream_Bytes` | `app/client/avatar.h:130` | builder; was Unknown_781840 |
+| 2 | `data` | `app/client/avatar.h:130` | builder: parameter of Set_Chat_Stream_Bytes |
+| 2 | `size` | `app/client/avatar.h:130` | builder: parameter of Set_Chat_Stream_Bytes |
+| 2 | `Set_First_Name` | `app/client/avatar.h:131` | builder; was Unknown_77E370 |
+| 2 | `name` | `app/client/avatar.h:131` | builder: parameter of Set_First_Name |
+| 2 | `Play_Stream_Block` | `app/client/avatar.h:133` | builder; was Unknown_785080 |
+| 2 | `kind` | `app/client/avatar.h:133` | builder: parameter of Play_Stream_Block |
+| 2 | `Get_Head_Camera` | `app/client/avatar.h:136` | builder; was Unknown_786410 |
+| 2 | `close_up` | `app/client/avatar.h:136` | builder: parameter of Get_Head_Camera |
+| 2 | `Get_Chase_Camera` | `app/client/avatar.h:137` | builder; was Unknown_786EB0 |
+| 2 | `Get_Dialogue_Camera` | `app/client/avatar.h:138` | builder; was Unknown_787450 |
+| 2 | `other` | `app/client/avatar.h:138` | builder: parameter of Get_Dialogue_Camera |
+| 2 | `Slide_Along_Collision` | `app/client/avatar.h:139` | builder; was Unknown_787F40 |
+| 2 | `obj` | `app/client/avatar.h:139` | builder: parameter of Slide_Along_Collision |
+| 2 | `Get_Camera_Transform` | `app/client/avatar.h:140` | builder; was Unknown_787A90 |
+| 2 | `Get_Orbit_Camera` | `app/client/avatar.h:141` | builder; was Unknown_787130 |
+| 2 | `Look_At_Point` | `app/client/avatar.h:142` | builder; was Unknown_7851F0 |
+| 2 | `target` | `app/client/avatar.h:142` | builder: parameter of Look_At_Point |
+| 2 | `Set_Head_Look` | `app/client/avatar.h:143` | builder; was Unknown_785450 |
+| 2 | `yaw` | `app/client/avatar.h:143` | builder: parameter of Set_Head_Look |
+| 2 | `pitch` | `app/client/avatar.h:143` | builder: parameter of Set_Head_Look |
+| 2 | `Reset_Head_Look` | `app/client/avatar.h:144` | builder; was Unknown_785480 |
+| 2 | `Start_Walk` | `app/client/avatar.h:149` | builder; was Unknown_784ED0 |
+| 2 | `Set_Running` | `app/client/avatar.h:151` | builder; was Unknown_784F60 |
+| 2 | `on` | `app/client/avatar.h:151` | builder: parameter of Set_Running |
+| 2 | `Enable_Shadow` | `app/client/avatar.h:154` | builder; was Unknown_785F20 |
+| 2 | `on` | `app/client/avatar.h:154` | builder: parameter of Enable_Shadow |
+| 2 | `Enqueue_Animation` | `app/client/avatar.h:155` | builder; was Unknown_781880 |
+| 2 | `anim` | `app/client/avatar.h:155` | builder: parameter of Enqueue_Animation |
+| 2 | `text` | `app/client/avatar.h:155` | builder: parameter of Enqueue_Animation |
+| 2 | `mood` | `app/client/avatar.h:155` | builder: parameter of Enqueue_Animation |
+| 2 | `Peek_Queued_Animation` | `app/client/avatar.h:156` | builder; was Unknown_781B20 |
+| 2 | `Remove_Queued_Animation` | `app/client/avatar.h:157` | builder; was Unknown_781B50 |
+| 2 | `entry` | `app/client/avatar.h:157` | builder: parameter of Remove_Queued_Animation |
+| 2 | `Clear_Animation_Queue` | `app/client/avatar.h:158` | builder; was Unknown_781C50 |
+| 2 | `Is_Ready_For_Next_Queue_Item` | `app/client/avatar.h:159` | builder; was Unknown_7835D0 |
+| 2 | `Is_Gesture_Active` | `app/client/avatar.h:160` | builder; was Unknown_789D40 |
+| 2 | `Clear_Gesture_Slot` | `app/client/avatar.h:161` | builder; was Unknown_789CD0 |
+| 2 | `slot` | `app/client/avatar.h:161` | builder: parameter of Clear_Gesture_Slot |
+| 2 | `Update_Gesture_State` | `app/client/avatar.h:162` | builder; was Unknown_782200 |
+| 2 | `Update_Walk_State` | `app/client/avatar.h:163` | builder; was Unknown_7826A0 |
+| 2 | `Update_Posture_State` | `app/client/avatar.h:164` | builder; was Unknown_782850 |
+| 2 | `Load_Face_Keys_From_INI` | `app/client/avatar.h:165` | builder; was Unknown_7829B0 |
+| 2 | `name` | `app/client/avatar.h:165` | builder: parameter of Load_Face_Keys_From_INI |
+| 2 | `Start_Tutorial` | `app/client/avatar.h:168` | builder; was Unknown_784C90 |
+| 2 | `name` | `app/client/avatar.h:168` | builder: parameter of Start_Tutorial |
+| 2 | `Clear_Teleport_Effect` | `app/client/avatar.h:173` | builder; was Unknown_788EF0 |
+| 2 | `Start_Teleport_Effect` | `app/client/avatar.h:174` | builder; was Unknown_788F90 |
+| 2 | `mode` | `app/client/avatar.h:174` | builder: parameter of Start_Teleport_Effect |
+| 2 | `Trigger_Teleport` | `app/client/avatar.h:175` | builder; was Unknown_7896B0 |
+| 2 | `mode` | `app/client/avatar.h:175` | builder: parameter of Trigger_Teleport |
+| 2 | `Stop_Forward_Backward` | `app/client/avatar.h:178` | builder; was Unknown_786C70 |
+| 2 | `Stop_Forward_Backward_Inline` | `app/client/avatar.h:179` | builder; was Unknown_Inline_786C70 |
+| 2 | `Stop_Turn` | `app/client/avatar.h:182` | builder; was Unknown_786D20 |
+| 2 | `Stop_Tilt` | `app/client/avatar.h:185` | builder; was Unknown_786DA0 |
+| 2 | `Orbit_Left` | `app/client/avatar.h:186` | builder; was Unknown_786DC0 |
+| 2 | `rate` | `app/client/avatar.h:186` | builder: parameter of Orbit_Left |
+| 2 | `Orbit_Right` | `app/client/avatar.h:187` | builder; was Unknown_786E00 |
+| 2 | `rate` | `app/client/avatar.h:187` | builder: parameter of Orbit_Right |
+| 2 | `Stop_Orbit` | `app/client/avatar.h:188` | builder; was Unknown_786E40 |
+| 2 | `Stop_All_Movement` | `app/client/avatar.h:189` | builder; was Unknown_786E60 |
+| 2 | `Get_Previous_Transform` | `app/client/avatar.h:190` | builder; was Unknown_787DE0 |
+| 2 | `Clear_Walk_Paths` | `app/client/avatar.h:191` | builder; was Unknown_7885D0 |
+| 2 | `second` | `app/client/avatar.h:191` | builder: parameter of Clear_Walk_Paths |
+| 2 | `Set_Walk_Goal` | `app/client/avatar.h:192` | builder; was Unknown_788700 |
+| 2 | `goal` | `app/client/avatar.h:192` | builder: parameter of Set_Walk_Goal |
+| 2 | `Add_Walk_Goal` | `app/client/avatar.h:193` | builder; was Unknown_788730 |
+| 2 | `goal` | `app/client/avatar.h:193` | builder: parameter of Add_Walk_Goal |
+| 2 | `trim` | `app/client/avatar.h:193` | builder: parameter of Add_Walk_Goal |
+| 2 | `Pop_Walk_Goal` | `app/client/avatar.h:194` | builder; was Unknown_788890 |
+| 2 | `Update_Path_Movement` | `app/client/avatar.h:195` | builder; was Unknown_788900 |
+| 2 | `Update_Teleport_Effect` | `app/client/avatar.h:196` | builder; was Unknown_7897D0 |
+| 2 | `Play_Idle` | `app/client/avatar.h:199` | builder; was Unknown_781EA0 |
+| 2 | `Format_Body_Anim_Name` | `app/client/avatar.h:200` | builder; was Unknown_781D10 |
+| 2 | `anim` | `app/client/avatar.h:200` | builder: parameter of Format_Body_Anim_Name |
+| 2 | `Set_Default_Face_Keys` | `app/client/avatar.h:201` | builder; was Unknown_782CA0 |
+| 2 | `Set_Lip_Sync_Keys` | `app/client/avatar.h:202` | builder; was Unknown_782FF0 |
+| 2 | `text` | `app/client/avatar.h:202` | builder: parameter of Set_Lip_Sync_Keys |
+| 2 | `Apply_Head_Morph_Anim` | `app/client/avatar.h:203` | builder; was Unknown_783470 |
+| 2 | `Play_Body_Anim_Tag` | `app/client/avatar.h:205` | builder; was Unknown_7899F0 |
+| 2 | `frame` | `app/client/avatar.h:205` | builder: parameter of Play_Body_Anim_Tag |
+| 2 | `flags` | `app/client/avatar.h:205` | builder: parameter of Play_Body_Anim_Tag |
+| 2 | `Set_Gesture_Stop_Frame` | `app/client/avatar.h:206` | builder; was Unknown_789C10 |
+| 2 | `frame` | `app/client/avatar.h:206` | builder: parameter of Set_Gesture_Stop_Frame |
+| 2 | `flags` | `app/client/avatar.h:206` | builder: parameter of Set_Gesture_Stop_Frame |
+| 2 | `Advance_Body_Animation` | `app/client/avatar.h:208` | builder; was Unknown_783620 |
+| 2 | `time` | `app/client/avatar.h:208` | builder: parameter of Advance_Body_Animation |
+| 2 | `Apply_Body_Morph` | `app/client/avatar.h:209` | builder; was Unknown_780AF0 |
+| 2 | `Apply_Head_Morph` | `app/client/avatar.h:210` | builder; was Unknown_780F30 |
+| 2 | `source_mesh` | `app/client/avatar.h:211` | builder: parameter of dest_mesh |
+| 2 | `dest_mesh` | `app/client/avatar.h:211` | builder: parameter of dest_mesh |
+| 2 | `Step_Body_Morph` | `app/client/avatar.h:212` | builder; was Unknown_781410 |
+| 2 | `steps` | `app/client/avatar.h:212` | builder: parameter of Step_Body_Morph |
+| 2 | `Step_Head_Morph` | `app/client/avatar.h:213` | builder; was Unknown_781570 |
+| 2 | `steps` | `app/client/avatar.h:213` | builder: parameter of Step_Head_Morph |
+| 2 | `Attach_Weapon_Mesh` | `app/client/avatar.h:214` | builder; was Unknown_77E0E0 |
+| 2 | `kind` | `app/client/avatar.h:214` | builder: parameter of Attach_Weapon_Mesh |
+| 2 | `part` | `app/client/avatar.h:214` | builder: parameter of Attach_Weapon_Mesh |
+| 2 | `num` | `app/client/avatar.h:214` | builder: parameter of Attach_Weapon_Mesh |
+| 2 | `bone` | `app/client/avatar.h:214` | builder: parameter of Attach_Weapon_Mesh |
+| 2 | `slot` | `app/client/avatar.h:214` | builder: parameter of Attach_Weapon_Mesh |
+| 2 | `Load_Unique_Weapon` | `app/client/avatar.h:215` | builder; was Unknown_77FDA0 |
+| 2 | `num` | `app/client/avatar.h:215` | builder: parameter of Load_Unique_Weapon |
+| 2 | `Load_Hip_Weapon` | `app/client/avatar.h:216` | builder; was Unknown_77FE20 |
+| 2 | `num` | `app/client/avatar.h:216` | builder: parameter of Load_Hip_Weapon |
+| 2 | `Load_Back_Weapon` | `app/client/avatar.h:217` | builder; was Unknown_77FE70 |
+| 2 | `num` | `app/client/avatar.h:217` | builder: parameter of Load_Back_Weapon |
+| 2 | `Apply_Appearance_Colors` | `app/client/avatar.h:218` | builder; was Unknown_780810 |
+| 2 | `env_maps` | `app/client/avatar.h:218` | builder: parameter of Apply_Appearance_Colors |
+| 2 | `Set_Body_Morph` | `app/client/avatar.h:220` | builder; was Unknown_77E830 |
+| 2 | `Load_Head` | `app/client/avatar.h:222` | builder; was Unknown_77F000 |
+| 2 | `num` | `app/client/avatar.h:222` | builder: parameter of Load_Head |
+| 2 | `Load_Body` | `app/client/avatar.h:223` | builder; was Unknown_77E9D0 |
+| 2 | `body` | `app/client/avatar.h:223` | builder: parameter of Load_Body |
+| 2 | `pants` | `app/client/avatar.h:223` | builder: parameter of Load_Body |
+| 2 | `morph` | `app/client/avatar.h:223` | builder: parameter of Load_Body |
+| 2 | `Set_Hair` | `app/client/avatar.h:224` | builder; was Unknown_77FC20 |
+| 2 | `num` | `app/client/avatar.h:224` | builder: parameter of Set_Hair |
+| 2 | `rebuild` | `app/client/avatar.h:224` | builder: parameter of Set_Hair |
+| 2 | `Set_Beard` | `app/client/avatar.h:225` | builder; was Unknown_77FD30 |
+| 2 | `num` | `app/client/avatar.h:225` | builder: parameter of Set_Beard |
+| 2 | `rebuild` | `app/client/avatar.h:225` | builder: parameter of Set_Beard |
+| 2 | `Set_Part_Color` | `app/client/avatar.h:226` | builder; was Unknown_780680 |
+| 2 | `index` | `app/client/avatar.h:226` | builder: parameter of Set_Part_Color |
+| 2 | `color` | `app/client/avatar.h:226` | builder: parameter of Set_Part_Color |
+| 2 | `Set_Part_Metal` | `app/client/avatar.h:227` | builder; was Unknown_780790 |
+| 2 | `index` | `app/client/avatar.h:227` | builder: parameter of Set_Part_Metal |
+| 2 | `metal` | `app/client/avatar.h:227` | builder: parameter of Set_Part_Metal |
+| 2 | `Set_Ear` | `app/client/avatar.h:228` | builder; was Unknown_77FC90 |
+| 2 | `num` | `app/client/avatar.h:228` | builder: parameter of Set_Ear |
+| 2 | `rebuild` | `app/client/avatar.h:228` | builder: parameter of Set_Ear |
+| 2 | `Set_Goggles` | `app/client/avatar.h:229` | builder; was Unknown_77FCE0 |
+| 2 | `num` | `app/client/avatar.h:229` | builder: parameter of Set_Goggles |
+| 2 | `rebuild` | `app/client/avatar.h:229` | builder: parameter of Set_Goggles |
+| 2 | `Rebuild_Head` | `app/client/avatar.h:230` | builder; was Unknown_77F750 |
+| 2 | `Set_Face_Texture` | `app/client/avatar.h:231` | builder; was Unknown_7857D0 |
+| 2 | `num` | `app/client/avatar.h:231` | builder: parameter of Set_Face_Texture |
+| 2 | `Set_Tattoo_Texture` | `app/client/avatar.h:232` | builder; was Unknown_7859F0 |
+| 2 | `num` | `app/client/avatar.h:232` | builder: parameter of Set_Tattoo_Texture |
+| 2 | `Set_Tattoo_Offset` | `app/client/avatar.h:233` | builder; was Unknown_785C00 |
+| 2 | `offset` | `app/client/avatar.h:233` | builder: parameter of Set_Tattoo_Offset |
+| 2 | `Load_Accessory` | `app/client/avatar.h:234` | builder; was Unknown_77F960 |
+| 2 | `part` | `app/client/avatar.h:234` | builder: parameter of Load_Accessory |
+| 2 | `num` | `app/client/avatar.h:234` | builder: parameter of Load_Accessory |
+| 2 | `slot` | `app/client/avatar.h:234` | builder: parameter of Load_Accessory |
+| 2 | `Set_Vertex_Color` | `app/client/avatar.h:235` | builder; was Unknown_77FEC0 |
+| 2 | `robj` | `app/client/avatar.h:235` | builder: parameter of Set_Vertex_Color |
+| 2 | `color` | `app/client/avatar.h:235` | builder: parameter of Set_Vertex_Color |
+| 2 | `index` | `app/client/avatar.h:235` | builder: parameter of Set_Vertex_Color |
+| 2 | `Attach_Accessory_Meshes` | `app/client/avatar.h:238` | builder; was Unknown_789D80 |
+| 2 | `slot` | `app/client/avatar.h:238` | builder: parameter of Attach_Accessory_Meshes |
+| 2 | `part` | `app/client/avatar.h:238` | builder: parameter of Attach_Accessory_Meshes |
+| 2 | `Update_Head_Look` | `app/client/avatar.h:239` | builder; was Unknown_7854B0 |
+| 2 | `time` | `app/client/avatar.h:239` | builder: parameter of Update_Head_Look |
+| 2 | `Stream` | `app/client/avatar.h:249` | builder; was Unknown0E8 |
+| 2 | `PlayerNLP` | `app/client/avatar.h:250` | PlayerNLP != 0 assert |
+| 2 | `UpdateMode` | `app/client/avatar.h:253` | builder; was Unknown204 |
+| 2 | `AnimState` | `app/client/avatar.h:254` | builder; was Unknown208 |
+| 2 | `WalkState` | `app/client/avatar.h:255` | builder; was Unknown20C |
+| 2 | `PostureState` | `app/client/avatar.h:256` | builder; was Unknown210 |
+| 2 | `Is_Idle` | `app/client/avatar.h:261` | builder; was Is_Unknown220 |
+| 2 | `IsIdle` | `app/client/avatar.h:262` | builder; was Unknown220 |
+| 2 | `Set_Head_Mode` | `app/client/avatar.h:270` | builder; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it) |
+| 2 | `on` | `app/client/avatar.h:270` | builder: parameter of Set_Head_Mode |
+| 2 | `BodyObj` | `app/client/avatar.h:299` | '!HeadSource \|\| !BodyObj' assert (0x786370 / 0x7863E0) |
+| 2 | `ShadowObj` | `app/client/avatar.h:301` | builder; was Unknown2C4 |
+| 2 | `EarSource` | `app/client/avatar.h:303` | builder; was Unknown2CC |
+| 2 | `WeaponUnique` | `app/client/avatar.h:306` | builder; was WeaponHip |
+| 2 | `WeaponHip` | `app/client/avatar.h:307` | builder; was WeaponUnique |
+| 2 | `SpeechSound` | `app/client/avatar.h:310` | plays speech sound |
+| 2 | `MoveFlags` | `app/client/avatar.h:315` | builder; was Unknown2F8 |
+| 2 | `TeleportMode` | `app/client/avatar.h:332` | builder; was Unknown380 |
 | 2 | `value` | `app/client/avatar_file.cpp:63` | checksum addend, first byte plus iteration |
 | 2 | `count` | `app/client/avatar_file.cpp:64` | checksum loop countdown |
 | 2 | `AvatarFileClass::Load_Avatar` | `app/client/avatar_file.cpp:73` | builder |
@@ -27087,17 +27087,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/lookup.h:42` | builder: parameter of Is_Valid |
 | 2 | `name` | `app/shared/auxdata/lookup.h:43` | builder: parameter of Is_Changed |
 | 2 | `Entries` | `app/shared/auxdata/lookup.h:45` | describes what it does |
+| 2 | `Wildcard` | `app/shared/auxdata/name.cpp:5` | builder: after the asserts' Is_Wildcard: the part that matches any part (0xBE3B24, made on first use); file-static (notes) |
 | 2 | `that` | `app/shared/auxdata/name.cpp:60` | builder: parameter of AuxDataName::Contains |
 | 2 | `that` | `app/shared/auxdata/name.cpp:88` | builder: parameter of AuxDataName::Match |
+| 2 | `Wildcard` | `app/shared/auxdata/name.cpp:99` | builder: the part that matches any part |
 | 2 | `name.h` | `app/shared/auxdata/name.h:18` | d24: header name assumed from the client's name.cpp |
 | 2 | `that` | `app/shared/auxdata/name.h:34` | builder: parameter of Contains |
 | 2 | `Is_Parent_Or_Same` | `app/shared/auxdata/name.h:35` | describes what it does (D38) |
 | 2 | `that` | `app/shared/auxdata/name.h:36` | builder: parameter of Match |
 | 2 | `Append` | `app/shared/auxdata/name.h:37` | describes what it does |
 | 2 | `Get_String` | `app/shared/auxdata/name.h:42` | describes what it does |
-| 2 | `Wildcard` | `app/shared/auxdata/name.h:48` | after the asserts' Is_Wildcard |
-| 2 | `Name` | `app/shared/auxdata/name.h:50` | describes what it does |
-| 2 | `HasWildcard` | `app/shared/auxdata/name.h:53` | after the asserts' Is_Wildcard |
+| 2 | `Name` | `app/shared/auxdata/name.h:47` | describes what it does |
+| 2 | `HasWildcard` | `app/shared/auxdata/name.h:50` | after the asserts' Is_Wildcard |
 | 2 | `Hash` | `app/shared/auxdata/permstr.cpp:18` | describes what it does |
 | 2 | `Next` | `app/shared/auxdata/permstr.cpp:19` | describes what it does |
 | 2 | `number` | `app/shared/auxdata/permstr.cpp:26` | builder: parameter of Is_Prime |
@@ -29752,10 +29753,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Unload_Actions` | `app/client/acticon.h:33` | agree qwen+sonnet; was Unknown_676A00 |
 | 3 | `Get_Action_Count` | `app/client/acticon.h:34` | agree qwen+sonnet; was Unknown_676A50 |
 | 3 | `t` | `app/client/avatar.cpp:70` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Get_Chat_Stream` | `app/client/avatar.h:129` | agree qwen+sonnet; was Unknown_7817E0: neutral |
-| 3 | `HeadMorph` | `app/client/avatar.h:243` | agree qwen+sonnet; was Unknown0BC |
-| 3 | `IsHeadMode` | `app/client/avatar.h:269` | agree qwen+sonnet; was Unknown231 |
-| 3 | `t` | `app/client/avatar.h:336` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Get_Chat_Stream` | `app/client/avatar.h:128` | agree qwen+sonnet; was Unknown_7817E0: neutral |
+| 3 | `HeadMorph` | `app/client/avatar.h:242` | agree qwen+sonnet; was Unknown0BC |
+| 3 | `IsHeadMode` | `app/client/avatar.h:268` | agree qwen+sonnet; was Unknown231 |
+| 3 | `t` | `app/client/avatar.h:335` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Load_Avatar` | `app/client/avatar_file.h:45` | agree qwen+sonnet; was Unknown_78D480: their classes |
 | 3 | `Save_Avatar` | `app/client/avatar_file.h:46` | agree qwen+sonnet; was Unknown_78D8A0 |
 | 3 | `Delete_Avatar` | `app/client/avatar_file.h:47` | agree qwen+sonnet; was Unknown_78DAF0 |
@@ -34837,7 +34838,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GrowBy` | `app/shared/auxdata/linearbu.h:54` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:39` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
 | 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:43` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
-| 3 | `Parts` | `app/shared/auxdata/name.h:51` | agree qwen+sonnet: describes what it does |
+| 3 | `Parts` | `app/shared/auxdata/name.h:48` | agree qwen+sonnet: describes what it does |
 | 3 | `PermStringEntryClass` | `app/shared/auxdata/permstr.cpp:11` | agree qwen+sonnet: describes what it does |
 | 3 | `PermStringEntryClass` | `app/shared/auxdata/permstr.cpp:14` | agree qwen+sonnet |
 | 3 | `String` | `app/shared/auxdata/permstr.cpp:17` | agree qwen+sonnet |
@@ -35822,7 +35823,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Add_To_View` | `app/client/pip_scene.h:37` |
 | probable | `Add_Tokens` | `app/shared/expr/expr_lexer_match_list.h:43` |
 | probable | `Advance` | `app/shared/auxdata/linearbu.h:39` |
-| probable | `Animation` | `app/client/avatar.h:208` |
+| probable | `Animation` | `app/client/avatar.h:207` |
 | probable | `Any` | `app/shared/auxdata/bitset.h:36` |
 | probable | `As_Container` | `app/shared/auxdata/delta.h:90` |
 | probable | `As_Container` | `app/shared/auxdata/delta.h:133` |
@@ -36005,7 +36006,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:35` |
 | probable | `GameActionValidity::~GameActionValidity` | `app/common/game_action_validity.cpp:51` |
 | probable | `Generate_Index_Buffers` | `app/shared/land.h:200` |
-| probable | `Get_Avatar_Height` | `app/client/avatar.h:120` |
+| probable | `Get_Avatar_Height` | `app/client/avatar.h:119` |
 | probable | `Get_Avatar_Object` | `app/client/sclient.h:120` |
 | probable | `Get_Body_Morph_Target` | `app/shared/avatar_desc.h:94` |
 | probable | `Get_Bone_Name` | `app/client/client_lego_impl.h:44` |
@@ -36156,7 +36157,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Init` | `app/client/nlp.h:54` |
 | probable | `Init` | `app/client/skillnam.h:30` |
 | probable | `Init_Decal_Gadgets` | `app/client/ui_shipcust.h:106` |
-| probable | `Init_NLP` | `app/client/avatar.h:119` |
+| probable | `Init_NLP` | `app/client/avatar.h:118` |
 | probable | `Initialize` | `app/client/client_lego_impl.h:80` |
 | probable | `Initialize` | `app/client/tasks/tsk_smovie.h:40` |
 | probable | `Initialize` | `app/shared/auxdata/delta.h:134` |
@@ -36217,7 +36218,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Subject` | `app/shared/event.h:28` |
 | probable | `Is_Targetable` | `app/client/co.h:222` |
 | probable | `Is_Turret` | `app/client/co.h:201` |
-| probable | `Is_Tutorial_Done` | `app/client/avatar.h:172` |
+| probable | `Is_Tutorial_Done` | `app/client/avatar.h:171` |
 | probable | `ItemPositionalStateClass::Update` | `app/client/postate.cpp:301` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:22` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:26` |
@@ -36333,7 +36334,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Process_Messages` | `app/client/sclient.h:49` |
 | probable | `Process_Sector` | `app/client/tasks/tsk_game.h:55` |
 | probable | `Process_Speech` | `app/client/charview.h:157` |
-| probable | `Process_Tutorial` | `app/client/avatar.h:167` |
+| probable | `Process_Tutorial` | `app/client/avatar.h:166` |
 | probable | `Profile_Child` | `app/client/sclient_views.h:551` |
 | probable | `ProjectionTargetClass` | `app/shared/proj_man.h:98` |
 | probable | `Pump_Releases` | `app/wwudp/cordmgr.h:200` |
@@ -36451,7 +36452,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Ability_Index` | `app/client/skill_render.h:42` |
 | probable | `Set_Avatar_Description` | `app/client/charview.h:105` |
 | probable | `Set_Avoidance` | `app/shared/px_wrapper.h:47` |
-| probable | `Set_Beard_Color` | `app/client/avatar.h:238` |
+| probable | `Set_Beard_Color` | `app/client/avatar.h:237` |
 | probable | `Set_Camera` | `app/client/eff_o.h:63` |
 | probable | `Set_Camera_Viewplane` | `app/client/scriptedmovie.h:95` |
 | probable | `Set_Collision` | `app/shared/dynamic_obj.h:82` |
@@ -36464,12 +36465,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Emissive` | `app/client/gd_robj.h:56` |
 | probable | `Set_Emissive` | `app/client/gd_robj.h:57` |
 | probable | `Set_Emissive` | `app/client/ui_mesh.h:37` |
-| probable | `Set_Eye_Color` | `app/client/avatar.h:220` |
+| probable | `Set_Eye_Color` | `app/client/avatar.h:219` |
 | probable | `Set_Filter` | `app/client/ui_slot_data.h:70` |
 | probable | `Set_First_Name` | `app/shared/avatar_desc.h:92` |
-| probable | `Set_Hair_Color` | `app/client/avatar.h:237` |
+| probable | `Set_Hair_Color` | `app/client/avatar.h:236` |
 | probable | `Set_Has_Focus` | `app/client/fontsys.h:97` |
-| probable | `Set_Head_Morph` | `app/client/avatar.h:222` |
+| probable | `Set_Head_Morph` | `app/client/avatar.h:221` |
 | probable | `Set_Highlight` | `app/client/galaxy_map_robj.h:40` |
 | probable | `Set_Icon_Position` | `app/client/starmap_data.h:37` |
 | probable | `Set_Incoming_Delay` | `app/common/memconn.h:61` |
@@ -36477,7 +36478,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Key_Repeat` | `app/input/input.h:37` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:50` |
 | probable | `Set_Key_Repeat` | `app/input/w32kbd.h:31` |
-| probable | `Set_Last_Name` | `app/client/avatar.h:133` |
+| probable | `Set_Last_Name` | `app/client/avatar.h:132` |
 | probable | `Set_Last_Name` | `app/shared/avatar_desc.h:93` |
 | probable | `Set_Level` | `app/client/inv_render.h:43` |
 | probable | `Set_Link` | `app/shared/rs.h:37` |
@@ -36572,12 +36573,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Stop` | `app/client/meshsnd.h:22` |
 | probable | `Stop_Flashing` | `app/client/gadget.h:125` |
 | probable | `Stop_Loading` | `app/client/sclient_views.h:663` |
-| probable | `Stop_Sound` | `app/client/avatar.h:147` |
+| probable | `Stop_Sound` | `app/client/avatar.h:146` |
 | probable | `Stop_Sound` | `app/client/sound_manager.h:44` |
 | probable | `Stop_Speech` | `app/client/charview.h:146` |
-| probable | `Stop_Tutorial` | `app/client/avatar.h:170` |
+| probable | `Stop_Tutorial` | `app/client/avatar.h:169` |
 | probable | `Stop_Tutorial` | `app/client/tutorial_manager.h:58` |
-| probable | `Stop_Walk` | `app/client/avatar.h:151` |
+| probable | `Stop_Walk` | `app/client/avatar.h:150` |
 | probable | `Stop_Warp_Effects` | `app/client/co.h:261` |
 | probable | `Strip_Dashes` | `app/client/ui_registration.h:228` |
 | probable | `SubPartsPacket::Add_Sub_Part` | `app/packets/pk_sub_parts.cpp:49` |
@@ -36593,8 +36594,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `TaskPongPacketClass` | `app/packets/pktask.h:148` |
 | probable | `Trigger_Effects` | `app/client/fontmanager.h:41` |
 | probable | `Trim` | `app/shared/auxdata/linearbu.h:36` |
-| probable | `Turn_Left` | `app/client/avatar.h:182` |
-| probable | `Turn_Right` | `app/client/avatar.h:181` |
+| probable | `Turn_Left` | `app/client/avatar.h:181` |
+| probable | `Turn_Right` | `app/client/avatar.h:180` |
 | probable | `TutorialManagerClass::Set_Tutorial` | `app/client/tutorial_manager.cpp:186` |
 | probable | `UDPConnectionClass::Send` | `app/common/udpconn.cpp:360` |
 | probable | `Unlink` | `app/shared/px_process.h:30` |
@@ -36662,7 +36663,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `count` | `app/shared/enbassetmgr.h:44` |
 | probable | `deactivated` | `app/client/sclient_views.h:444` |
 | probable | `default` | `app/packets/pkupdate.h:123` |
-| probable | `dest_mesh` | `app/client/avatar.h:212` |
+| probable | `dest_mesh` | `app/client/avatar.h:211` |
 | probable | `dimmed` | `app/client/ui_avsel.h:78` |
 | probable | `dimmed` | `app/client/ui_shard.h:35` |
 | probable | `else` | `app/client/ui_group.h:109` |
@@ -36737,10 +36738,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `stopped` | `app/client/charview.h:130` |
 | probable | `text` | `app/client/ui_avatr.h:125` |
 | probable | `textures` | `app/client/ui_shipcust.h:107` |
-| probable | `unreferenced` | `app/client/avatar.h:149` |
+| probable | `unreferenced` | `app/client/avatar.h:148` |
 | probable | `update` | `app/client/camctrl_tractor.h:20` |
 | probable | `value` | `app/shared/dynamic_obj.h:81` |
-| probable | `x2E8` | `app/client/avatar.h:168` |
+| probable | `x2E8` | `app/client/avatar.h:167` |
 | probable | `x458AE0` | `app/shared/rs_track.h:135` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
 | probable | `x4A4A30` | `app/shared/auxdata/bitset.h:28` |
