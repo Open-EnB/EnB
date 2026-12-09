@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4890 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13347 | 2930 |
+| 2 | one namer's description of what it is or does | 13346 | 2930 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4266 |
 
 ## For review (score 3 and below)
@@ -12819,39 +12819,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FFBE0` | `app/client/unknown_screenfade.h:13` | what Set_Screen_Fade_Opacity passes |
 | 1 | `opacity` | `app/client/unknown_screenfade.h:13` | what Set_Screen_Fade_Opacity passes |
 | 1 | `time` | `app/client/unknown_screenfade.h:13` | what Set_Screen_Fade_Opacity passes |
-| 1 | `s_instance` | `app/client/unknown_signalbase.cpp:74` | neutral: static singleton instance |
-| 1 | `unknown_signalbase.h` | `app/client/unknown_signalbase.h:5` | neutral header name (D10) |
-| 1 | `CallbackClass` | `app/client/unknown_signalbase.h:21` | neutral (D10) |
-| 1 | `Event_Type` | `app/client/unknown_signalbase.h:26` | what it returns |
-| 1 | `Is_Equal` | `app/client/unknown_signalbase.h:28` | what it does |
-| 1 | `EventCallbackClass` | `app/client/unknown_signalbase.h:36` | neutral (D10) |
-| 1 | `that` | `app/client/unknown_signalbase.h:51` | neutral: parameter of Is_Equal |
-| 1 | `Is_Same` | `app/client/unknown_signalbase.h:52` | what it does |
-| 1 | `object` | `app/client/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
-| 1 | `function` | `app/client/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
-| 1 | `Object` | `app/client/unknown_signalbase.h:55` | what it holds |
-| 1 | `Function` | `app/client/unknown_signalbase.h:56` | what it holds |
-| 1 | `CallbackList` | `app/client/unknown_signalbase.h:59` | neutral (D10) |
-| 1 | `IteratorVector` | `app/client/unknown_signalbase.h:60` | neutral (D10) |
-| 1 | `SignalHashMap` | `app/client/unknown_signalbase.h:61` | neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00 |
-| 1 | `Delete_All` | `app/client/unknown_signalbase.h:67` | what it does |
-| 1 | `Emit_To` | `app/client/unknown_signalbase.h:68` | what it does |
-| 1 | `Remove_From` | `app/client/unknown_signalbase.h:69` | what it does |
-| 1 | `Invalidate` | `app/client/unknown_signalbase.h:73` | what it does |
-| 1 | `Pop_Iterator` | `app/client/unknown_signalbase.h:83` | what it does |
-| 1 | `ActiveIterators` | `app/client/unknown_signalbase.h:93` | what it holds |
-| 1 | `that` | `app/client/unknown_signalbase.h:97` | neutral: parameter of Is_Equal |
-| 1 | `Is_Same` | `app/client/unknown_signalbase.h:108` | what it does |
-| 1 | `object` | `app/client/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
-| 1 | `function` | `app/client/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
-| 1 | `Map` | `app/client/unknown_signalbase.h:122` | what it holds |
-| 1 | `unknown_signalbase.h` | `app/client/unknown_signalbase.h:126` | neutral (D10) |
-| 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:126` | untagged neutral name |
-| 1 | `function` | `app/client/unknown_signalbase.h:169` | what it is; a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea |
-| 1 | `callback` | `app/client/unknown_signalbase.h:169` | neutral: parameter of function |
-| 1 | `Map` | `app/client/unknown_signalbase.h:176` | what it holds |
-| 1 | `unknown_signalbase.h` | `app/client/unknown_signalbase.h:179` | neutral (D10) |
-| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:179` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/user_click_indicator.cpp:61` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/user_click_indicator.cpp:69` | untagged neutral name |
 | 1 | `Unknown_65B610` | `app/client/user_click_indicator.cpp:112` | untagged neutral name |
@@ -16244,6 +16211,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `object` | `app/shared/unknown_px_callbacks.h:30` | neutral: parameter of Clone |
 | 1 | `Unknown_452140` | `app/shared/unknown_px_factories.cpp:11` | untagged neutral name |
 | 1 | `Unknown_452460` | `app/shared/unknown_px_factories.cpp:61` | untagged neutral name |
+| 1 | `s_instance` | `app/shared/unknown_signalbase.cpp:74` | neutral: static singleton instance |
+| 1 | `unknown_signalbase.h` | `app/shared/unknown_signalbase.h:5` | neutral header name (D10) |
+| 1 | `CallbackClass` | `app/shared/unknown_signalbase.h:21` | neutral (D10) |
+| 1 | `Event_Type` | `app/shared/unknown_signalbase.h:26` | what it returns |
+| 1 | `Is_Equal` | `app/shared/unknown_signalbase.h:28` | what it does |
+| 1 | `EventCallbackClass` | `app/shared/unknown_signalbase.h:36` | neutral (D10) |
+| 1 | `that` | `app/shared/unknown_signalbase.h:51` | neutral: parameter of Is_Equal |
+| 1 | `Is_Same` | `app/shared/unknown_signalbase.h:52` | what it does |
+| 1 | `object` | `app/shared/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
+| 1 | `function` | `app/shared/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
+| 1 | `Object` | `app/shared/unknown_signalbase.h:55` | what it holds |
+| 1 | `Function` | `app/shared/unknown_signalbase.h:56` | what it holds |
+| 1 | `CallbackList` | `app/shared/unknown_signalbase.h:59` | neutral (D10) |
+| 1 | `IteratorVector` | `app/shared/unknown_signalbase.h:60` | neutral (D10) |
+| 1 | `SignalHashMap` | `app/shared/unknown_signalbase.h:61` | neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00 |
+| 1 | `Delete_All` | `app/shared/unknown_signalbase.h:67` | what it does |
+| 1 | `Emit_To` | `app/shared/unknown_signalbase.h:68` | what it does |
+| 1 | `Remove_From` | `app/shared/unknown_signalbase.h:69` | what it does |
+| 1 | `Invalidate` | `app/shared/unknown_signalbase.h:73` | what it does |
+| 1 | `Pop_Iterator` | `app/shared/unknown_signalbase.h:83` | what it does |
+| 1 | `ActiveIterators` | `app/shared/unknown_signalbase.h:93` | what it holds |
+| 1 | `that` | `app/shared/unknown_signalbase.h:97` | neutral: parameter of Is_Equal |
+| 1 | `Is_Same` | `app/shared/unknown_signalbase.h:108` | what it does |
+| 1 | `object` | `app/shared/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
+| 1 | `function` | `app/shared/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
+| 1 | `Map` | `app/shared/unknown_signalbase.h:122` | what it holds |
+| 1 | `unknown_signalbase.h` | `app/shared/unknown_signalbase.h:126` | neutral (D10) |
+| 1 | `Unknown_4F7F60` | `app/shared/unknown_signalbase.h:126` | untagged neutral name |
+| 1 | `function` | `app/shared/unknown_signalbase.h:169` | what it is; a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea |
+| 1 | `callback` | `app/shared/unknown_signalbase.h:169` | neutral: parameter of function |
+| 1 | `Map` | `app/shared/unknown_signalbase.h:176` | what it holds |
+| 1 | `unknown_signalbase.h` | `app/shared/unknown_signalbase.h:179` | neutral (D10) |
+| 1 | `Unknown_4F7EF0` | `app/shared/unknown_signalbase.h:179` | untagged neutral name |
 | 1 | `unknown_strconv.cpp` | `app/shared/unknown_strconv.cpp:2` | INTERIM file name (D137): the object 0x4A30A0-0x4A3640 has no assert and no __FILE__ |
 | 1 | `Unknown4A0FB0Class` | `app/shared/uvcontrl.cpp:11` | untagged neutral name |
 | 1 | `Unknown_4A10D0` | `app/shared/uvcontrl.cpp:15` | untagged neutral name |
@@ -23440,7 +23440,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `value` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
-| 2 | `ThreadInformation` | `app/client/unknown_8b5450.cpp:10` | net7: EA matchbot wlib/threadfac.cpp |
 | 2 | `Result` | `app/client/unknown_authlogin.h:27` | the assert's kr; tested >= 0 |
 | 2 | `IComponentFactoryClass` | `app/client/unknown_authlogin.h:38` | authFactory (the assert) |
 | 2 | `PlayingSoundStruct` | `app/client/unknown_fontsound.h:15` | a FontSys sound and its time left (fontdatabase.h's FontSoundStruct is the ini entry: ID / Vol / Dur, Play's arguments) |
@@ -23481,20 +23480,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `green` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
 | 2 | `blue` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
 | 2 | `time` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
-| 2 | `Signal_Singleton` | `app/client/unknown_signalbase.cpp:72` | builder: function-local static dispatcher template (0x4F7EF0 / 0x4F7F60) |
-| 2 | `SignalBaseClass` | `app/client/unknown_signalbase.h:17` | builder: the client's RTTI (the scope of MemberCallback) |
-| 2 | `sender` | `app/client/unknown_signalbase.h:29` | builder: parameter of Execute |
-| 2 | `event` | `app/client/unknown_signalbase.h:29` | builder: parameter of Execute |
-| 2 | `Is_Equal` | `app/client/unknown_signalbase.h:40` | builder |
-| 2 | `that` | `app/client/unknown_signalbase.h:40` | builder: parameter of Is_Equal |
-| 2 | `Is_Equal` | `app/client/unknown_signalbase.h:51` | the base's slot name, what it does |
-| 2 | `sender` | `app/client/unknown_signalbase.h:53` | builder: parameter of Execute |
-| 2 | `event` | `app/client/unknown_signalbase.h:53` | builder: parameter of Execute |
-| 2 | `Is_Equal` | `app/client/unknown_signalbase.h:97` | as declared above |
-| 2 | `sender` | `app/client/unknown_signalbase.h:109` | builder: parameter of Execute |
-| 2 | `event` | `app/client/unknown_signalbase.h:109` | builder: parameter of Execute |
-| 2 | `Signal_Singleton` | `app/client/unknown_signalbase.h:125` | builder: declaration only in header so callers call out of line (0x4F7EF0 / 0x4F7F60) |
-| 2 | `emit` | `app/client/unknown_signalbase.h:152` | the typed form Save's call expands to |
 | 2 | `user_click_indicator.h` | `app/client/user_click_indicator.h:15` | d24: header name assumed from the client's user_click_indicator.cpp |
 | 2 | `scene` | `app/client/user_click_indicator.h:33` | builder: parameter of Add_To_Scene |
 | 2 | `for` | `app/client/verbmanager.cpp:51` | builder: the loop iterator |
@@ -29319,6 +29304,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `list` | `app/shared/unknown_px_callbacks.h:31` | builder: parameter of Insert |
 | 2 | `list` | `app/shared/unknown_px_callbacks.h:32` | builder: parameter of Remove |
 | 2 | `x24` | `app/shared/unknown_px_callbacks.h:38` | as PxPollCallback's |
+| 2 | `Signal_Singleton` | `app/shared/unknown_signalbase.cpp:72` | builder: function-local static dispatcher template (0x4F7EF0 / 0x4F7F60) |
+| 2 | `SignalBaseClass` | `app/shared/unknown_signalbase.h:17` | builder: the client's RTTI (the scope of MemberCallback) |
+| 2 | `sender` | `app/shared/unknown_signalbase.h:29` | builder: parameter of Execute |
+| 2 | `event` | `app/shared/unknown_signalbase.h:29` | builder: parameter of Execute |
+| 2 | `Is_Equal` | `app/shared/unknown_signalbase.h:40` | builder |
+| 2 | `that` | `app/shared/unknown_signalbase.h:40` | builder: parameter of Is_Equal |
+| 2 | `Is_Equal` | `app/shared/unknown_signalbase.h:51` | the base's slot name, what it does |
+| 2 | `sender` | `app/shared/unknown_signalbase.h:53` | builder: parameter of Execute |
+| 2 | `event` | `app/shared/unknown_signalbase.h:53` | builder: parameter of Execute |
+| 2 | `Is_Equal` | `app/shared/unknown_signalbase.h:97` | as declared above |
+| 2 | `sender` | `app/shared/unknown_signalbase.h:109` | builder: parameter of Execute |
+| 2 | `event` | `app/shared/unknown_signalbase.h:109` | builder: parameter of Execute |
+| 2 | `Signal_Singleton` | `app/shared/unknown_signalbase.h:125` | builder: declaration only in header so callers call out of line (0x4F7EF0 / 0x4F7F60) |
+| 2 | `emit` | `app/shared/unknown_signalbase.h:152` | the typed form Save's call expands to |
 | 2 | `uvcontrl.h` | `app/shared/uvcontrl.h:15` | builder: header-from-file (D137) for app\shared\uvcontrl.cpp |
 | 2 | `UVControllerClass` | `app/shared/uvcontrl.h:36` | d24: class-from-file (D24) for app\shared\uvcontrl.cpp |
 | 2 | `Ip` | `app/wwudp/bandwidthaccounting.cpp:39` | +0x00 (host order) |
