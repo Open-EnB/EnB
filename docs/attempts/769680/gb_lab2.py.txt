@@ -1,0 +1,54 @@
+CLASS = 'LoginTaskClass'
+FUNC = 'Go_Back_Step'
+ADDRESS = 0x769680
+LENGTH = 0xBC
+FILE = 'app/client/tasks/tsk_login.cpp'
+T = "\t"
+
+MEMBERS = """
+	void SC(int step) { Step = step; }
+"""
+
+DEFS = """
+void LoginTaskClass::Set_Step(int step, bool force)
+{
+	if (Step < 16 || force) {
+		Unknown0014 = true;
+		Step = step;
+	}
+}
+"""
+
+CASES = [17, 0, 2, 3, 6, 4]
+L278 = "case 2:\n" + T * 3 + "case 7:\n" + T * 3 + "case 8:\n" + T * 4 + "Step = 1; Unknown0014 = true;\n" + T * 4 + "break;"
+SEP = ("case 2:\n" + T * 4 + "Step = 1; Unknown0014 = true;\n" + T * 4 + "break;\n" +
+       T * 3 + "case 7:\n" + T * 4 + "Step = 1; Unknown0014 = true;\n" + T * 4 + "break;\n" +
+       T * 3 + "case 8:\n" + T * 4 + "Step = 1; Unknown0014 = true;\n" + T * 4 + "break;")
+SEP_SS = ("case 2:\n" + T * 4 + "LoginTaskClass::Set_Step(1, false);\n" + T * 4 + "break;\n" +
+          T * 3 + "case 7:\n" + T * 4 + "LoginTaskClass::Set_Step(1, false);\n" + T * 4 + "break;\n" +
+          T * 3 + "case 8:\n" + T * 4 + "LoginTaskClass::Set_Step(1, false);\n" + T * 4 + "break;")
+SEP_PLAIN = ("case 2:\n" + T * 4 + "Step = 1;\n" + T * 4 + "break;\n" +
+             T * 3 + "case 7:\n" + T * 4 + "Step = 1;\n" + T * 4 + "break;\n" +
+             T * 3 + "case 8:\n" + T * 4 + "Step = 1;\n" + T * 4 + "break;")
+SDEF = "Go_Back_Step\");\n" + T * 4 + "Unknown0014 = true;"
+SDEF_NO = "Go_Back_Step\");\n" + T * 4
+JOIN_OLD = "break;\n" + T * 2 + "}\n" + T + "}"
+JOIN_NEW = "break;\n" + T * 2 + "}\n" + T * 2 + "Unknown0014 = true;\n" + T + "}"
+
+
+def cases(fmt, ret=False):
+    out = []
+    for n in CASES:
+        old = "LoginTaskClass::Set_Step(%d, false);\n" % n + T * 4 + "break;"
+        new = fmt % n + "\n" + T * 4 + ("return;" if ret else "break;")
+        out.append((old, new))
+    return out
+
+
+FORMS = {
+    'base': [],
+    'sep278': [(L278, SEP)],
+    'sep278_ss': [(L278, SEP_SS)],
+    'sep278_join_sc': cases("SC(%d);") + [(L278, SEP_PLAIN), (SDEF, SDEF_NO), (JOIN_OLD, JOIN_NEW)],
+    'sep278_join_ss': [(L278, SEP_PLAIN), (SDEF, SDEF_NO), (JOIN_OLD, JOIN_NEW)],
+}

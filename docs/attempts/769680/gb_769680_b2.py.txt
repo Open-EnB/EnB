@@ -1,0 +1,37 @@
+HYPOTHESIS = ("0x769680: plain Step stores per case, cases 2 / 7 / 8 written separately (the client cross-jumps their "
+              "identical bodies after allocation, so their uses of 1 count before it), and the refresh flag stored once "
+              "after the switch: the lab's sep278_join_sc gave only the lab's assert-line noise")
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+_src = open(FILE, encoding='utf-8', newline='').read()
+_start = _src.index('// NOT EXACT: register-only (0.46')
+_end = _src.index('\n}\n', _src.index('void LoginTaskClass::Go_Back_Step()')) + 3
+OLD = _src[_start:_end]
+
+CASE = "\t\t\tcase %d:\n\t\t\t\tStep = %d;\n\t\t\t\tbreak;\n"
+
+
+def body(order, blanks, compact=False):
+    s = "\n" + "\n" * blanks + "// 0x769680\nvoid LoginTaskClass::Go_Back_Step()\n{\n"
+    s += "\tif (Step < 16 && Step != 10 && Step != 11 && Step != 9) {\n\t\tPrevious_Step = Step;\n\t\tswitch (Step) {\n"
+    parts = []
+    for c, n in order:
+        parts.append(CASE % (c, n))
+    s += "\n".join(parts) + "\n"
+    s += "\t\t\tdefault:\n\t\t\t\tG_ASSERT(!\"Unknown state in LoginTaskClass::Go_Back_Step\");\n\t\t\t\tbreak;\n"
+    s += "\t\t}\n\t\tUnknown0014 = true;\n\t}\n}\n"
+    return s
+
+
+ORDER = [(0, 17), (1, 0), (3, 2), (4, 3), (5, 6), (6, 4), (2, 1), (7, 1), (8, 1)]
+NEW = body(ORDER, 7)
+assert NEW.count("\n") == OLD.count("\n"), (NEW.count("\n"), OLD.count("\n"))
+# the natural case order (0..8), for the layout check
+NAT = [(0, 17), (1, 0), (2, 1), (3, 2), (4, 3), (5, 6), (6, 4), (7, 1), (8, 1)]
+
+FORMS = {
+    'sep_join': [(OLD, NEW)],
+    'sep_join_nat': [(OLD, body(NAT, 7))],
+}
