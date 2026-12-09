@@ -6,14 +6,14 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 
 | Kind | Rows | In exact functions | Measured | Holds pairs | Not needed | Costs pairs | Failed | Client-evidenced | Marked (D302) |
 |---|---|---|---|---|---|---|---|---|---|
-| dead-read | 104 | 96 | 66 | 66 | 0 | 0 | 0 | 7 | 84 |
+| dead-read | 106 | 98 | 66 | 66 | 0 | 0 | 0 | 7 | 84 |
 | dead-store | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | auto-inline | 12 | 12 | 7 | 7 | 0 | 0 | 0 | 0 | 12 |
 | inline-depth | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | volatile-read | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | copy-operator | 30 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| inline-helper | 166 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 84 |
-| inline-layer | 22 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
+| inline-helper | 166 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 86 |
+| inline-layer | 20 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
 | class-view | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | interim-forwarder | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | budget-other | 12 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -103,14 +103,16 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | dead-read | app/client/ui_cpit.cpp | CockpitInterface::One_Time | 0x57DD20 | 3680 | 266 | comment | inline-layer |
 | dead-read | app/client/radar_system.cpp | RadarSystemClass::Unknown_7BCA70 | 0x7BCA70 | 2608 | 111 | code: accessor Get_Radius x1 | - |
 | dead-read | app/client/ui_shipcust.cpp | ShipCustomizeInterface::ShipCustomizeInt | 0x622180 | 1774 | 574, 588 | code: accessor max_size, accessor size x9 | dead-read holds 0x619320 0x61FB60 0x622180 |
-| dead-read | app/client/enbdazzle.cpp | MainViewDazzleHandlerClass::Compute_Dazz | 0x75DEE0 | 1587 | 154 | comment: D302 mark | dead-read holds 0x75DEE0 |
+| dead-read | app/client/enbdazzle.cpp | MainViewDazzleHandlerClass::Compute_Dazz | 0x75DEE0 | 1587 | 154 | code: if (0) x1 | dead-read holds 0x75DEE0 |
 | dead-read | app/common/tcpconn.cpp | TCPConnectionClass::Key_Exchange | 0x829180 | 1555 | 172 | comment | - |
+| dead-read | app/client/ui_option_font.cpp | OptionFontInterface::One_Time | 0x5CC9D0 | 1520 | 173 | code: if (0) x1 | - |
 | dead-read | app/client/client.cpp | ClientClass::ClientClass | 0x726100 | 1477 | 69 | code: accessor Num_Records, comma accessor Num_Records x8 | dead-read x8 holds 0x42D050 0x726100 0x729260 |
 | dead-read | app/client/ui_chat_panel.cpp | ChatPanelInterface::Cycle_Channel | 0x565390 | 1027 | 1005 | code: accessor size x2 | dead-read holds 0x565390 |
 | dead-read | app/client/co_data.h | Get | 0x79E300 | 992 | 65 | code: accessor Get_Game_ID x1 | dead-read x1 holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 |
 | dead-read | app/client/fontdatabase.cpp | FontInitStruct::Save_Fonts | 0x6C57B0 | 945 | 1249 | code: accessor size x1 | dead-read holds 0x6C57B0 |
 | dead-read | app/client/co.cpp | ClientObjectClass::Unknown_6FD310 | 0x6FD310 | 920 | 1785 | comment | - |
 | dead-read | app/client/ui_talkt.cpp | TalkTreeInterface::Update_Render | 0x64D770 | 720 | 634 | code: accessor max_size x2 + comment | dead-read x2 holds 0x64D770 |
+| dead-read | app/shared/expr/expr_math_parser_impl.cpp | ExprMathParserImplClass::Parse_Level | 0x4D10E0 | 600 | 110 | code: if (0) x1 | - |
 | dead-read | app/client/option.h | Get_Instance | 0x5CF9B0 | 599 | 98 | comment | - |
 | dead-read | app/client/tasks/tsk_game.cpp | ClientTaskClass::Init | 0x766350 | 592 | 71 | code: accessor size x1 | dead-read holds 0x766350 |
 | dead-read | app/client/ui_shard.cpp | ShardInterface::Unknown_6176F0 | 0x6176F0 | 555 | 512 | code: accessor size x2 + comment | dead-read x2 holds 0x5601B0 0x6176F0 |
@@ -137,7 +139,7 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | dead-read | app/client/fontsys.cpp | FontSys::Update_Text | 0x6D64C0 (not exact) | 7104 | 697 | code: accessor Peek_Model x2 | dead-read x2 holds 0x6D8080 0x6D80A0 |
 | dead-read | app/client/influence.cpp | NebulaInfluenceClass::NebulaInfluenceCla | 0x7E87C0 (not exact) | 2672 | 312 | code: accessor Length2 x2 | dead-read holds 0x7E9910 |
 | dead-read | app/client/inv_render.cpp | InventoryRenderClass::Update_Render | 0x68C6B0 (not exact) | 1264 | 223 | code: accessor Peek x1 | dead read |
-| dead-read | app/audio/soundlib.cpp | SoundDefinition::SoundDefinition | - (not exact) | 0 | 157 | comment | - |
+| dead-read | app/audio/soundlib.cpp | SoundDefinition::SoundDefinition | - (not exact) | 0 | 179 | code: if (0) x2 + comment | - |
 | dead-store | app/shared/px_collision.cpp | PxCollision::Unknown_454730 | 0x454730 | 2931 | 239 | code: cx set, never read (not mechanically removable) | dead-store holds 0x454730 |
 | dead-store | app/wwudp/cordcon.cpp | CordCon::examinePacket | 0x8514D0 | 1552 | 761, 798 | code: total set, never read (not mechanically removable) | dead-store holds 0x8514D0 |
 | dead-store | app/shared/unknown_46c730.cpp | LandClass::Unknown_473780 | 0x473780 | 864 | 1316, 1344 | code: dist set, never read (not mechanically removable) | - |
@@ -192,7 +194,7 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | inline-helper | app/client/ui_manu.h | Update_Buttons_And_Go_Button | 0x5B3640 | 528 | 115 | comment: D302 mark | inline-helper holds 0x5B3640 |
 | inline-helper | app/client/ui_manu.h | Get_Target_Aux_Data | 0x5B3850 | 352 | 113 | comment: D302 mark | inline-helper holds 0x5B1ED0 0x5B3850 |
 | inline-helper | app/wwudp/cordchannel.cpp | DEFINE_AUTO_POOL | 0x8563E0 (not exact) | 175 | 17 | comment: D302 mark | inline-helper holds 0x84DFC0 |
-| inline-helper | app/client/bar2d.cpp | Rotate_Bar | - (not exact) | 0 | 10 | code: inline in a .cpp, no client address + comment | - |
+| inline-helper | app/client/bar2d.cpp | Rotate_Bar | - (not exact) | 0 | 10 | code: inline in a .cpp, no client address | inline-helper holds 0x6B6900 |
 | inline-helper | app/client/camctrl_pland.cpp | Unknown_Rotate | - (not exact) | 0 | 22 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/client/cameraeffects.cpp | Get_Accel_Value | - (not exact) | 0 | 69 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/client/cameraeffects.cpp | Unknown_Wrap | - (not exact) | 0 | 83 | code: inline in a .cpp, no client address | inline-layer holds 0x6E2CC0 |
@@ -281,7 +283,7 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | inline-helper | app/client/ui_trade.cpp | TradeInterface::Close_Box | - (not exact) | 0 | 66 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/client/ui_verb.cpp | Verb_Type | - (not exact) | 0 | 31 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/client/ui_verb.cpp | Verb_Count | - (not exact) | 0 | 440 | code: inline in a .cpp, no client address | inline-layer holds 0x658C90 0x659BF0 |
-| inline-helper | app/client/unknown_6cce60.cpp | Set_Opaque_Color | - (not exact) | 0 | 272 | code: inline in a .cpp, no client address | - |
+| inline-helper | app/client/unknown_6cce60.cpp | Set_Opaque_Color | - (not exact) | 0 | 272 | code: inline in a .cpp, no client address | inline-helper holds 0x6CDBC0 |
 | inline-helper | app/client/viewbttn.cpp | Is_Cockpit_Moving | - (not exact) | 0 | 17 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/common/dbgconn.cpp | Open_Log | - (not exact) | 0 | 17 | code: static in a .cpp, no client address | inline-helper holds 0x824540 |
 | inline-helper | app/common/effect_description.cpp | Set_Values | - (not exact) | 0 | 316 | code: inline in a .cpp, no client address | - |
@@ -370,10 +372,8 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | inline-layer | app/client/avatar.cpp | AvatarClass::Clear_Animation_Queue | 0x781C50 | 137 | 1588 | comment | - |
 | inline-layer | app/client/camera_manager.cpp | CameraManagerClass::Unknown_799DA0 | 0x799DA0 | 126 | 232 | comment: D302 mark | inline-layer holds 0x799E40 |
 | inline-layer | app/common/unknown_835040.cpp | operator/= | 0x4F58A0 (not exact) | 390 | 30 | comment | - |
-| inline-layer | app/client/inv_render.h |  | - (not exact) | 0 | 31 | comment | - |
 | inline-layer | app/client/sbaseview.h | Unknown_Model | - (not exact) | 0 | 137 | comment: D302 mark | inline-layer holds 0x63BC30 0x63F0D0 0x640F50 |
 | inline-layer | app/client/slot_data.h | Signal | - (not exact) | 0 | 52 | comment: D302 mark | inline-layer holds 0x630490 |
-| inline-layer | app/client/ui_scut_gadgets.h |  | - (not exact) | 0 | 56 | comment | - |
 | inline-layer | app/client/ui_slot_data.h | Get_Slot_Data | - (not exact) | 0 | 74 | comment | - |
 | inline-layer | app/shared/time_string_format.h | Start | - (not exact) | 0 | 26 | comment: D302 mark | inline-layer holds 0x4FE890 0x4FF940 |
 | class-view | app/client/unknown_signalbase.h |  | - (not exact) | 0 | 21 | code: matchaudit class-view | - |
@@ -558,9 +558,8 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | 0x603BB0 | inline-helper app/packets/pkchatproxy.cpp:17 Read_Strings |
 | 0x604E70 | dead-read app/client/ui_registration.cpp:1733 RegistrationInterface::Unknown_5F3770 |
 | 0x604F50 | dead-read app/client/ui_registration.cpp:1733 RegistrationInterface::Unknown_5F3770 |
-| 0x613BA0 | inline-helper app/client/ui_scut_gadgets.cpp:244 ShortcutGadgetsInterface::Delete_Gadgets; inline-layer app/client/ui_scut_gadgets.h:56 - |
+| 0x613BA0 | inline-helper app/client/ui_scut_gadgets.cpp:244 ShortcutGadgetsInterface::Delete_Gadgets |
 | 0x613D70 | inline-helper app/client/ui_scut_gadgets.cpp:244 ShortcutGadgetsInterface::Delete_Gadgets |
-| 0x614660 | inline-layer app/client/ui_scut_gadgets.h:56 - |
 | 0x614730 | inline-helper app/client/ui_scut_gadgets.cpp:244 ShortcutGadgetsInterface::Delete_Gadgets |
 | 0x6157F0 | inline-helper app/client/ui_scut_gadgets.cpp:244 ShortcutGadgetsInterface::Delete_Gadgets |
 | 0x616A10 | inline-helper app/client/ui_shard.cpp:268 Clear_Result |
@@ -632,7 +631,6 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | 0x68A270 | dead-read app/client/inv_data_peek.cpp:168 InvDataPeekClass::Get_Activated_Effect_Info |
 | 0x68A450 | dead-read app/client/inv_data_peek.cpp:176 InvDataPeekClass::Get_Equip_Effect_Info |
 | 0x68A8C0 | dead-read app/client/inv_data_peek.cpp:266 InvDataPeekClass::Get_Builder_Name |
-| 0x68BF10 | inline-layer app/client/inv_render.h:31 - |
 | 0x68C6B0 | inline-helper app/client/inv_render.cpp:142 Set_Cannot_Use_Indicator; inline-helper app/client/inv_render.cpp:143 Unknown_Refresh |
 | 0x68CCC0 | inline-helper app/client/inv_render.cpp:257 Unknown_Has_Value |
 | 0x690AA0 | inline-helper app/client/inv_transaction.cpp:117 Unknown_Busy |
@@ -647,7 +645,7 @@ Rows: 366. Ledger pairs a measured device holds: 125.
 | 0x6994D0 | inline-helper app/client/sbase_info.cpp:314 Set_Room_Flags |
 | 0x6A1180 | inline-helper app/client/sbaseview.cpp:1385 StarbaseViewClass::Fast_Allocation_Count |
 | 0x6A80D0 | dead-read app/client/slot_data_render.cpp:273 SlotDataRenderClass::Unknown_6A8A40 |
-| 0x6A90A0 | inline-layer app/client/inv_render.h:31 -; inline-layer app/client/ui_slot_data.h:74 Get_Slot_Data |
+| 0x6A90A0 | inline-layer app/client/ui_slot_data.h:74 Get_Slot_Data |
 | 0x6AB930 | inline-helper app/client/tooltip.cpp:215 Remove_Destroy_Callback |
 | 0x6AC050 | inline-helper app/client/tooltip.cpp:215 Remove_Destroy_Callback |
 | 0x6AC600 | dead-read app/client/tutorial_manager.cpp:134 TutorialManagerClass::TutorialManagerClass |

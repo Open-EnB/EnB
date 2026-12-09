@@ -7,7 +7,7 @@
 #include "..\..\wwmath\matrix3d.h"
 #include "..\..\wwmath\wwmath.h"
 #include "..\shared\g_assert.h"
-static inline void Rotate_Bar(Matrix3D &tm, float angle) { tm.Rotate_Z(angle); }	// NAME 2: describes what it does (not in the client: an inline layer, notes at the end)
+static inline void Rotate_Bar(Matrix3D &tm, float angle) { tm.Rotate_Z(angle); }	// device (D302): inline-helper, holds 0x6B6900 (DEV 2026-12-09: tm.Rotate_Z written out at both sites loses it, res 28)  // NAME 2: describes what it does (not in the client: notes at the end)
 // 0x6B6900 (cases 2 and 3 turn through Rotate_Bar: the client calls Rotate_Z 0x577940 there and inlines it in case 1; notes at the end)
 Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vector4 &color2, const Vector4 &color3,
 	float height, float width, float x, float y, float percent, float rate, int orientation) :

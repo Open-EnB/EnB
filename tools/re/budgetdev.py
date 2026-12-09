@@ -12,6 +12,8 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                    dropped (any Unknown_Find_*), a bare member read (`p.X;`), every statement after a return up
                    to the block's end, a compare (code; D272, formerly D130); also the
                    left operands of a comma operator (`f(a, (x.size(), y))`, `x.size(), y = 1;`): found `comma ...`
+                   and a never-taken block `if (0) { ... }` / `if (false) { ... }`, whatever it calls (one device each,
+                   the block its span): found `if (0)`
   dead-call        a call statement repeated identically right after itself on one line (`f(v); f(v);`: the copies
                    after the first, measurable), or a comment naming dead calls ('four dead Set_Level calls')
   dead-store       a local of a scalar type that is set and never read (`bool found = false; ... found = true;`)
@@ -368,6 +370,26 @@ DEAD_MEMBER = re.compile(r'^\(?\s*\*?\s*\w+(?:\s*\[[^\[\]]*\])*\s*\)?(?:\s*(?:\.
 VOLATILE_CAST = re.compile(r'\*\s*\(\s*(?:const\s+)?[\w:<>]+(?:\s*\*)*\s*(?:const\s+)?volatile\b[\s*]*\*\s*\)\s*&|'
                            r'\*\s*\(\s*volatile\s+(?:const\s+)?[\w:<>]+(?:\s+\w+)?[\s*]*\*\s*\)\s*&')
 DEAD_CMP = re.compile(r'^[\w.\->\[\]()*]+\s*(?:==|!=)\s*[\w.\->\[\]()*"\' ]+$')
+# a never-taken block (`if (0) { f(); }`, soundlib.cpp's two INI calls in 0x43D3E0): no code, but its calls spend the
+# inline budget whatever they are (item 0b (c)); the whole block is the device
+IF0 = re.compile(r'\bif\s*\(\s*(?:0|false)\s*\)\s*\{')
+
+
+def if0_blocks(code, lo, hi):
+    """(start, end) of each `if (0) { ... }` block between lo and hi, its braces included."""
+    out = []
+    for m in IF0.finditer(code, lo, hi):
+        depth, j = 0, m.end() - 1
+        while j < hi:
+            depth += {'{': 1, '}': -1}.get(code[j], 0)
+            if not depth:
+                break
+            j += 1
+        if j < hi and not any(a <= m.start() < b for a, b in out):
+            out.append((m.start(), j + 1))
+    return out
+
+
 STMT_KW = re.compile(r'^(?:return|if|while|for|case|else|do|delete|throw|goto|break|continue|default|typedef|using)\b')
 
 
@@ -677,7 +699,13 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
     # dead reads: per function, its dead statements (and the dead operands of its comma expressions)
     for f in funcs:
         dead, prev, unreach = [], None, False
+        blocks = if0_blocks(code, f['open'] + 1, f['end'])
+        for b0, b1 in blocks:
+            dead.append((line_of(code, b0), 'if (0)', text[b0:b1], b0, b1))
         for s0, s1, s in statements(code, f['open'] + 1, f['end']):
+            if any(b0 <= s0 < b1 for b0, b1 in blocks):
+                prev = (s0, s1, s)
+                continue
             k = dead_kind(s)
             # unreachable: no code, but it spends the budget (workflow.md 3.1.1); every statement after the return
             # up to the block's end or a label (`} return; a(); b(); c();`: all three, D14), not only the first
@@ -694,7 +722,7 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
                 for c0, c1, ck in comma_cuts(code, split_top(code, s0, s1)):
                     dead.append((line_of(code, c0), ck, text[c0:c1], c0, c1))
         for c0, c1, ck in comma_dead(code, f['open'] + 1, f['end']):
-            if not any(d[3] <= c0 < d[4] for d in dead):
+            if not any(d[3] <= c0 < d[4] for d in dead) and not any(b0 <= c0 < b1 for b0, b1 in blocks):
                 dead.append((line_of(code, c0), ck, text[c0:c1], c0, c1))
         dead.sort(key=lambda d: d[3])
         if dead:
@@ -1902,6 +1930,12 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/timer_manager.h', '', 'class-view'): ('not a view',
         "the global MemberCallbackClass<T, F, A> template (table 0xAEA9F8), not AttribDirCollective's nested "
         "MemberCallbackClass (vtable 0xAEC344)"),
+    ('app/shared/auxdata/name.cpp', 'AuxDataName::Wildcard'): ('identical code',
+        "a class member, not a budget layer: Match 0x4AD7D0 compiles identical with the static written in Match itself "
+        "(trybatch, DEV 2026-12-09); the member's function-local static gives 0x4AD870 (ret) its name"),
+    ('app/client/ui_option_font.cpp', 'OptionFontInterface::One_Time', 'dead-read'): ('client bytes',
+        "the client's unwind map of 0x5CC9D0 keeps a NULL-action state (4 -> 0) for the compiled-out block's "
+        "RefCountPtr local (OptionSliderInterface::One_Time hides a track the same way): the source had the block"),
 }
 
 

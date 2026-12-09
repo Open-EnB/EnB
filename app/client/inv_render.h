@@ -28,7 +28,7 @@ class SlotDataInterface;
 class InventoryRenderClass : public SlotDataRenderClass  // NAME 5 thunk confirmed
 {
 public:
-	protected: InventoryRenderClass(bool arg); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); friend void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item); public:	// 0x68BF10  // NAME 5 thunk confirmed [arg 1 neutral]: protected constructor (IAE), the factory 0x6A90A0 a friend; Unknown_Refresh (the Update_Render inline layer) a friend for the protected Set_Count
+	protected: InventoryRenderClass(bool arg); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); friend void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item); public:	// 0x68BF10  // NAME 5 thunk confirmed [arg 1 neutral]: protected constructor (IAE), the factory 0x6A90A0 a friend; Unknown_Refresh (Update_Render's helper, marked in inv_render.cpp) a friend for the protected Set_Count
 	virtual ~InventoryRenderClass();												// +0x04 0x68C190 (deleting 0x68C160)
 	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5 thunk confirmed [sd 1, robj 2]
 	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
