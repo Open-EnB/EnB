@@ -1,0 +1,14 @@
+HYPOTHESIS = 'unknown_474530 Generate_Decorations DIAGNOSTIC (never landed): which inlined callee, made cheaper, lets push_back keep the decorations _Destroy inlined'
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Generate_Decorations'
+ADDRESS = 0x479D00
+PB = ('\t\tdecorations.insert(decorations.end(), 1, decoration);\n', '\t\tdecorations.push_back(decoration);\n')
+FORMS = {
+    'd_sea': [PB, ('\t\t} while (Has_Sea() && pos.Z <= Get_Sea_Level());\n', '\t\t} while (HasSea && pos.Z <= SeaLevel);\n')],
+    'd_pick': [PB, ('Pick_Random_Number(random, 0, proto_count - 1);', 'random() % proto_count;')],
+    'd_rot': [PB, ('\t\ttm.Rotate_Z(angle);\n', '\n')],
+    'd_trans': [PB, ('\t\ttm.Set_Translation(pos);\n', '\n')],
+    'd_assign': [PB, ('\t\tdecoration.Transform = tm;\n', '\n')],
+    'd_load': [PB, ('\tLoad_Prototypes(names, ini, section);\n\tint proto_count', '\n\tint proto_count')],
+    'd_ident': [PB, ('\t\tMatrix3D tm(true);\n', '\t\tMatrix3D tm;\n')],
+}
