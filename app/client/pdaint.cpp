@@ -199,7 +199,7 @@ static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr
 // the window closed through the raw pointer of a temporary: the client keeps it in esi and the temporary alive until
 // the close returns (EH state set around Unknown_5C), each expansion in its own stack slots
 
-// a macro, not a function: as an inline function the client's budget for the 25 releases runs out (ours called
+// a macro, not a function: the client expands all 25 releases inline (as an inline function ours called
 // 18 of them out of line, __forceinline 4); a named RefCountPtr local in a macro shared one slot across the cases
 #define PDA_Close_Chat_Window(chat) { if (chat->Get_Options_Window()) { chat->Get_Options_Window().Peek()->Close(); } }	// NAME 1: neutral (D10)
 

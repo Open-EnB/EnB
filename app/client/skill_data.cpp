@@ -92,7 +92,7 @@ int SkillDataClass::Get_Skill_Powerup_Ability_Number()
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }
-// The client calls 0x610290 (Find) out of line in its two inlined reads: the clock read through ClientClass::Get_Time() after them spends the budget of their nested finds (DV3 2026-12-09)
+// The client calls 0x610290 (Find) out of line in its two inlined reads: the clock read through ClientClass::Get_Time() after them (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; DV3: without it their nested finds inline)
 // 0x6A4C20
 float SkillDataClass::Unknown_6A4C20()
 {

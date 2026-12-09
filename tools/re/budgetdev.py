@@ -1334,7 +1334,7 @@ def cmd_nearmiss(a):
             spec = {'hypothesis': f'budget-device audit: a free device; the near miss {addr} without it', 'file': f,
                     'symbol': names.get(addr, ''), 'address': int(addr, 16), 'forms': {'nodevice': [(raw, new)]},
                     'flags': None, 'unit': None}
-            args = argparse.Namespace(only=None, no_lease=False, vms=a.vms, slots=False, file_check=False, record=None)
+            args = argparse.Namespace(only=None, no_lease=False, vms=a.vms, slots=False, strict_frame=False, file_check=False, record=None)
             buf = io.StringIO()
             try:
                 with contextlib.redirect_stdout(buf):
@@ -1513,7 +1513,7 @@ def measure_file(rel, rows, vms, logf, forms=None):
         spec = {'hypothesis': f'budget-device audit: {rel} without each device', 'file': rel, 'symbol': sym,
                 'address': addr, 'forms': {n: [(raw.replace('\r\n', '\n'), new)] for n, (_, new) in forms.items()},
                 'flags': None, 'unit': None}
-        args = argparse.Namespace(only=None, no_lease=False, vms=vms, slots=False, file_check=True, record=None)
+        args = argparse.Namespace(only=None, no_lease=False, vms=vms, slots=False, strict_frame=False, file_check=True, record=None)
         buf = io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):
@@ -1868,6 +1868,40 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/frameint.cpp', 'FrameInterfaceClass::Build_Memory_Statistics'): ('client bytes',
         "0x53EB00 (exact) calls the sums 0x53F200 / 0x53F250, StringClass 0x53F1C0 and += 0x510BE0 out of line in the "
         "statistics block while the FPS block after it inlines the same functions: the block is one inline level deeper"),
+    # DEV, run 2026-12-09-day (item 0b (a)): helpers whose inlined code is the same at every call site of exact
+    # client functions, and rows that name no device
+    ('app/shared/px.cpp', 'Overlap'): ('shape at 8 sites',
+        "both overloads: the box test inlined in 0x44BFC0 / 0x44C2E0 / 0x44C520 / 0x44C690 (exact), the corner test at "
+        "Set_Corners 0x44C900's four sites (exact)"),
+    ('app/shared/px.cpp', 'Move'): ('shape at 4 sites', "the axis relink inlined at Set_Corners 0x44C900's four sites (exact)"),
+    ('app/shared/px.cpp', 'Notify_Once'): ('shape at 5 sites',
+        "the lower_bound + insert inlined at Set_Corners 0x44C900's five sites (exact)"),
+    ('app/shared/px.cpp', 'PxBoxAccess::Enter'): ('shape at 2 sites', "the On_Enter pair inlined twice in 0x44C900 (exact)"),
+    ('app/shared/px.cpp', 'PxBoxAccess::Exit'): ('shape at 2 sites', "the On_Exit pair inlined twice in 0x44C900 (exact)"),
+    ('app/shared/px_wrapper.cpp', 'Is_Close'): ('shape at 4 sites',
+        "both overloads: the 0.1 tolerance tests inlined in 0x456900 and 0x456B60 (both exact)"),
+    ('app/common/unknown_835040.cpp', 'Or_Bits'): ('shape at 2 sites',
+        "the word pair's load-before-store or, inlined for Low and High in 0x8357C0 (exact)"),
+    ('app/common/unknown_835040.cpp', 'operator|='): ('shape at 3 sites',
+        "the enum's |= (C++ needs an operator to or into an enum) inlined in the String_To_Value copies 0x4F58A0 / "
+        "0x835390 / 0x83D290"),
+    ('app/common/game_action_validity.cpp', 'operator|='): ('shape at 3 sites',
+        "the enum's |= (C++ needs an operator to or into an enum), the same form as unknown_835040.cpp's in the "
+        "String_To_Value copies"),
+    ('app/client/cpacket.cpp', 'StarbaseAvatarUpdatePacketClass::Process_Packet', 'dead-store'): ('source (D303)',
+        "room is read: `(room = starbase->Room) != Room`, a named result, not a dead store (the scan misses an assignment "
+        "used as a value)"),
+    ('app/client/unknown_signalbase.h', '', 'class-view'): ('not a view',
+        "SignalBaseClass::CallbackClass, a nested class (the RTTI scope of MemberCallback, vtable 0xAEDB58), not "
+        "callback_manager.h's global CallbackClass (vtable 0xAEAA08): the name test ignores the scope"),
+    ('app/shared/callback_manager.h', '', 'class-view'): ('not a view',
+        "the global CallbackClass (vtable 0xAEAA08), not unknown_signalbase.h's nested SignalBaseClass::CallbackClass"),
+    ('app/shared/attrib_dir_collective.h', '', 'class-view'): ('not a view',
+        "AttribDirCollective::MemberCallbackClass, a nested class (vtable 0xAEC344), not timer_manager.h's global "
+        "MemberCallbackClass<T, F, A> template (table 0xAEA9F8)"),
+    ('app/shared/timer_manager.h', '', 'class-view'): ('not a view',
+        "the global MemberCallbackClass<T, F, A> template (table 0xAEA9F8), not AttribDirCollective's nested "
+        "MemberCallbackClass (vtable 0xAEC344)"),
 }
 
 

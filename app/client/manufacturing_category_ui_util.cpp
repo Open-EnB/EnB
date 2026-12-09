@@ -65,10 +65,10 @@ std::string Unknown_7E9CB0(int category)
 
 
 
-// 0x7EA190: the named char_traits::length (no code) spends the inline budget that puts the assign at the client's sites (D272)
+// 0x7EA190
 std::string Unknown_7EA190(int id)
 {
-	std::char_traits<char>::length; switch (id) {	// device (D302): dead-read, holds 0x7EA190
+	std::char_traits<char>::length; switch (id) {	// device (D302): dead-read, holds 0x7EA190 (the named char_traits::length, no code, puts the assign at the client's sites)
 		case -1: return "im_default.tga";
 		case 100: return "im_000.tga";
 		case 101: return "im_001.tga";

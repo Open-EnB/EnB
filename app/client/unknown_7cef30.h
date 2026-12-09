@@ -216,7 +216,7 @@ class SubsRequestClass  // NAME 1 [SubsRequestClass]: the 'subs-interface' repli
 public:
 	SubsRequestClass(const char *url, const char *page, const char *version, bool a = true, bool b = false);	// 0x7DBDA0  // NAME 1 [url, page, version, a, b]: 0x7CEF30's arguments
 	SubsRequestClass(const std::string &url, const std::string &page, const std::string &version, bool a = true, bool b = false);	// 0x7DC0B0 (the request functions expand it)
-	virtual ~SubsRequestClass() { Query.size(); Query.size(); Query.size(); Query.size(); Query.size(); }	// 0x7D4D60 (D272: the dead reads raise its cost: out of line in the request functions with six or more parameters, as the client; B10, D12)
+	virtual ~SubsRequestClass() { Query.size(); Query.size(); Query.size(); Query.size(); }	// 0x7D4D60	// device (D302): dead-read x4, holds 0x7D6A60 0x7DA760 0x7DAD50 0x7DB2D0 (the dead reads raise its cost: out of line in the request functions with six or more parameters, as the client; B10, D12; DEV 2026-12-09: five -> four, identical code)
 
 	void Add_Param(const char *name, const char *value);	// 0x7DC420 ('&' between, '=')  // NAME 1 [Add_Param, name, value]: what it does
 	void Add_Param(const char *name, int value);			// 0x7DC6D0 (itoa)

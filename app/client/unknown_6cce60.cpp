@@ -373,7 +373,7 @@ void FontSys::Change_Text(const char *text, int unknown)
 
 // 0x6CE4E0: the font set to Info.FontType[font_index] (clamped to 0..1) and the text printed again with it (with
 // "..." while +0x406 says the line is clipped); the effects SWITCH / REVERT (0x6CA0C0) call it.
-// The "..." through fontsys.h's Append_Ellipsis (the +0x406 test inside, one level deeper): VC6's budget calls operator+=
+// The "..." through fontsys.h's Append_Ellipsis (the +0x406 test inside, one level deeper; the client's shape at its six sites): operator+= called
 // out of line as the client does (dead spenders at the top level never do: they drop the copy's operator= instead)
 // (the file-local Clip_Text layer is gone, C63: the shared Append_Ellipsis holds the same level)
 

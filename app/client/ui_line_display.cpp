@@ -313,7 +313,7 @@ void LineDisplayInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 
-// 0x5A69B0: the chat test reads the client through Get_Client() (the inline accessor's budget keeps insert(P, x) 0x5A8DD0 out of line, as the client)
+// 0x5A69B0: the chat test reads the client through Get_Client() (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; with it insert(P, x) 0x5A8DD0 stays out of line, as the client's)
 void LineDisplayInterface::Update_Render()
 {
 	Update_Mission_Messages();

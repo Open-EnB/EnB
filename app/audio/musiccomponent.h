@@ -14,7 +14,7 @@ public:
 	~MusicComponentClass();					// 0x437140 (G_ASSERT 'ThemeName', l.67)
 
 	const char *Get_Theme_Name() const { return(ThemeName); }	// NAME 2 builder: the member (inline at its two readers)
-	float Get_Fade_In() const { return(FadeIn); }			// NAME 2 builder: the member (inline: 0x437C30's budget shows both calls)
+	float Get_Fade_In() const { return(FadeIn); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x437C30 needs it)  // NAME 2 builder: the member
 	float Get_Fade_Out() const { return(FadeOut); }			// NAME 2 builder: the member (inline)
 
 	char *ThemeName;	// +0x00: nstrdup(name), the sound file's name (WWAudioClass::Create_Sound_Effect gets it)

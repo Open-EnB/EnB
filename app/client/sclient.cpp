@@ -1182,7 +1182,7 @@ void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral:
 }
 #pragma auto_inline(on)
 
-// (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined: that expansion spends the inline budget the dead InfluenceList.First_Valid() stood for, so the third list's Remove 0x7572E0 is called out of line with no device)
+// (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined; the third list's Remove 0x7572E0 is then called out of line, as the client's)
 // 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Process_AI"
 {
@@ -4370,7 +4370,7 @@ struct TestEffectStruct	// NAME 2: testeffects.ini's record
 // Unknown_BE7D80 (0xBE7D80) holds them: defined above with INIUsers, where the client's CRT table puts its initialiser
 #include "..\shared\unknown_4a1590.h"
 
-// (each lookup is an if / else of two whole braced statements: the client's FAIL_IF lines 4391 / 4426 / 4469 leave about eight source lines a lookup, and VC6 weighs both statements before it merges their calls, which is the inline budget that takes push_back's insert in (its four size() called) and both _Tidy of the knob's string, assign(ptr, n) called; the knob reads lego_name's buffer twice, no local)
+// (each lookup is an if / else of two whole braced statements: the client's FAIL_IF lines 4391 / 4426 / 4469 leave about eight source lines a lookup, and VC6 weighs both statements before it merges their calls (a statement shape, D303 source), which takes push_back's insert in (its four size() called) and both _Tidy of the knob's string, assign(ptr, n) called; the knob reads lego_name's buffer twice, no local)
 // 0x74CA90 (Load_INIs: testeffects.ini): one record per section but [Defaults], each entry from the section or [Defaults];
 // a zero duration is the distance over effect.ini's AmmoSpeed of its EFFECT-<descid>\Weapon Usage section
 void Unknown_74CA90(const char *filename)

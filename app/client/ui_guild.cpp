@@ -581,7 +581,7 @@ void GuildInterface::Set_List_Lines(std::vector<std::string> lines)
 	GuildListWindow->Set_Slots(lines);
 }
 
-// 0x81AE10's ++it and plain delete (no helper layer) leave the inlined copy here the nested budget for the member's
+// 0x81AE10's ++it and plain delete (statement shapes, D303 source) leave the inlined copy here inlining the member's
 // deleting destructor (0x81AD80 + operator delete) with the list's clear() a call, as the client's
 // 0x81C380 (sclient.cpp 0x74DFF0, guild message type 3): the members rebuilt from the lines (0x81D290 parses each
 // into its name and location), then sorted (0x81AEB0), the buttons (0x81BA60) and the rows (0x81ABA0)

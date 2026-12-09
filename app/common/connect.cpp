@@ -787,7 +787,7 @@ bool ConnectionManagerClass::Destroy_All_Connections()
 
 
 
-// The round robin's index through std::distance: its budget keeps the list's _Construct 0x823DB0 out of line
+// The round robin's index through std::distance (<iterator>'s own call, D303 source): with it the list's _Construct 0x823DB0 stays out of line
 bool ConnectionManagerClass::Remove_Dead_Connections(std::list<ConnectionClass *> *removed)
 {
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end();) {

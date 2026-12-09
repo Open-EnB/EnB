@@ -202,7 +202,7 @@ ComboboxInterface::~ComboboxInterface()  // NAME 5 thunk confirmed
 	Unknown_BE67BC->Unload("fc_combobox.ini");
 }
 
-// the ArrowButton registration reads the view through Get_View(): its inline expansion spends the budget so Style == "Combo01" calls compare(II PBD I) out of line as the client (&Style in ebx, the scale in ebp)
+// the ArrowButton registration reads the view through Get_View() (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; with it Style == "Combo01" calls compare(II PBD I) out of line as the client, &Style in ebx, the scale in ebp)
 // 0x5790C0: client NULL (the first constructor): the gadgets on Layer; else on an empty layer
 void ComboboxInterface::Init(SpaceClientClass *client)
 {

@@ -40,7 +40,7 @@ public:
 	StringInfo();													// 0x6BDA40
 	StringInfo(const char *string_id, const char *text);				// 0x6BDD30
 	// operator=: the implicit one, inlined in 0x6D0A70 and 0x6D47C0 (a loop per array member, the points and
-	// scalars copied, the sounds' 0x6D0F70 called); written out, it costs 0x6D0A70 the inline budget its key needs
+	// scalars copied, the sounds' 0x6D0F70 called); written out, it loses 0x6D0A70
 
 
 

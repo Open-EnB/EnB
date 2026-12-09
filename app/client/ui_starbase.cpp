@@ -3936,7 +3936,7 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAM
 
 
 
-// 0x641FA0's distance from the avatar to a gadget's model, 1..999 (five copies: a macro, as no inline budget is spent on it)
+// 0x641FA0's distance from the avatar to a gadget's model, 1..999 (five copies, each expanded in place: a macro)
 #define UNKNOWN_DISTANCE(gadget) \
 	if ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \
 		Vector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \

@@ -236,7 +236,7 @@ bool PxCollision::Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryC
 		Matrix3D atm = A->Unknown_Dyn3C();
 		AABoxClass abox = A->Unknown_Dyn7C();
 		OBBoxClass aobox(abox.Center, abox.Extent);
-		OBBoxClass awbox; Vector3 center = abox.Center; float cx = abox.Center.X;	// dead (D272): the client multiplies the next Transform's centre first only with these (any four dead definitions in the function do it)
+		OBBoxClass awbox; Vector3 center = abox.Center; float cx = abox.Center.X;	// device (D302): dead-store, holds 0x454730 (DEV 2026-12-09: without both or cx alone it is lost): the client multiplies the next Transform's centre first only with these (any four dead definitions in the function do it)
 		OBBoxClass::Transform(atm, aobox, &awbox);
 		OBBoxIntersectionTestClass atest(awbox, COLLISION_TYPE_ALL);
 		Matrix3D btm = B->Unknown_Dyn3C();

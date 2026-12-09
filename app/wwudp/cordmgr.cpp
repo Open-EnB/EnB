@@ -63,8 +63,8 @@ void CordMgr::Initialize()
 
 // 0x857590: the listening sockets closed, then the connections, the handshakes and the data sockets
 // deleted from the front of their lists. The client calls the destructor of Connections_ (+0x34)
-// out of line; exact since wlib's getPointer NULLs its pointer on a miss itself (NW6: the inliner's
-// budget), the call-site NULL below kept (same code).
+// out of line; exact since wlib's getPointer NULLs its pointer on a miss itself (NW6), the call-site
+// NULL below kept (identical code either way).
 CordMgr::~CordMgr()
 {
 	Unlisten(0, 0);

@@ -270,7 +270,7 @@ void SlotDataRenderClass::Set_Texture(TextureClass *texture)
 // 0x6A8A40
 void SlotDataRenderClass::Unknown_6A8A40(TextureClass *texture)
 {
-	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	// (see the notes: seven dead reads keep this out of line in the destructor)
+	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	// device (D302): dead-read x7, holds 0x6A80D0 (see the notes: seven dead reads keep this out of line in the destructor)
 	if (Unknown10) {
 		Container->Remove_Sub_Object(Unknown10.Peek());
 		if (texture && Mesh) {

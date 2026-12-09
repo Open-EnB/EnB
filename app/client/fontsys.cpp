@@ -471,7 +471,7 @@ void FontSys::Update_Text(int unknown)
 			}
 			if (refresh) {
 				StringClass text = Info.Text;		// flat: the client inlines the copy's first Get_Length (0x6D6719) and calls operator=
-				// Unknown_6D8650() + WWMath::Max spend the budget that sends operator= out of line (0x6D6753)
+				// with Unknown_6D8650() + WWMath::Max the client's operator= is called out of line (0x6D6753)
 				Append_Ellipsis(text);	// fontsys.h's shared "..." layer: the client calls the += copy's Get_Length and Store_Length (0x6D676E / 0x6D679B)
 				char *buffer = text.Get_Buffer(text.Get_Length());
 				Font.Peek()->XSpacing = Font.Peek()->MinXSpacing;
