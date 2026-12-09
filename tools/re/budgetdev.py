@@ -788,7 +788,7 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
                             r'\b(inline|__inline|__forceinline)\b', f['header'].split('(')[0]) else 'inline')
                         + ' in a .cpp, no client address', held=held)
                 r['items'] = [f['name']]
-                inst = out_of_line(f['name'])
+                inst = out_of_line(f['name'], unit_window(funcs, ledger_exact))
                 if inst:
                     r['instances'] = inst
     # comments that name the budget (not NOT EXACT notes, not the end-of-file notes block, not D302 marks)
@@ -931,10 +931,30 @@ def known_starts():
     return known, sizes
 
 
-def out_of_line(name):
-    """The addresses of the client's named out-of-line instances of a helper (symbols.json functions named `name`
-    bare or class-qualified `X::name`): a helper without a client address of its own may still be one the client
-    compiled out of line (a template helper's instance, Find_Nearest 0x7B1270)."""
+def unit_window(funcs, own):
+    """(low, high) of a unit's object: the largest cluster (gaps under 0x4000) of its known function addresses
+    (the definitions' and the ledger's own; the stray ones are callees elsewhere), the high end taken up to the
+    next other unit's lowest exact address (the template tail)."""
+    mine = sorted({f['address'] for f in funcs if f.get('address')} | set(own or ()))
+    if not mine:
+        return None
+    groups = [[mine[0]]]
+    for a in mine[1:]:
+        if a - groups[-1][-1] < 0x4000:
+            groups[-1].append(a)
+        else:
+            groups.append([a])
+    g = max(groups, key=len)
+    lo, hi = g[0], g[-1]
+    nxt = [a for a in _CTX.get('allexact', ()) if a > hi and a not in mine]
+    return lo, (min(nxt) if nxt else 1 << 32)
+
+
+def out_of_line(name, window=None):
+    """The addresses of the client's named out-of-line instances of a helper (symbols.json functions named `name`):
+    a helper without a client address of its own may still be one the client compiled out of line (a template
+    helper's instance, Find_Nearest 0x7B1270). A class-qualified name matches anywhere; a bare name only inside
+    the unit's own window (another class's same-named function is not its instance)."""
     if 'byname' not in _CTX:
         idx = {}
         for s in json.load(open(os.path.join(ROOT, 'docs', 'data', 'symbols.json'), encoding='utf-8')):
@@ -942,7 +962,10 @@ def out_of_line(name):
                 idx.setdefault(s['name'], []).append(s['address'])
                 idx.setdefault(s['name'].split('::')[-1], []).append(s['address'])
         _CTX['byname'] = idx
-    return sorted({'0x%06X' % int(a, 16) for a in _CTX['byname'].get(name, [])})
+    hits = {int(a, 16) for a in _CTX['byname'].get(name, [])}
+    if '::' not in name:
+        hits = {a for a in hits if window and window[0] <= a < window[1]}
+    return sorted('0x%06X' % a for a in hits)
 
 
 def source_files():
