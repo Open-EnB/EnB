@@ -123,7 +123,7 @@ struct BuffElementSortClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (entity_order < 0) {
 			return true;
 		}
-		if (entity_order > 0) {
+		else if (entity_order > 0) {
 			return false;
 		}
 		return stricmp(first_element.SourceObject.c_str(), second_element.SourceObject.c_str()) < 0;
