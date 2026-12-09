@@ -1,0 +1,9 @@
+# FO7: avatar.h before ui_talkt.h in sclient_views.h, line-neutral (takes the blank line after)
+p = 'app/client/sclient_views.h'
+s = open(p, encoding='latin-1', newline='').read()
+old = '#include "ui_talkt.h"\t\t// ui_talkt.cpp\'s talk tree (needs MeshInterfaceClass)\n\n'
+assert s.count(old) == 1
+new = ('#include "avatar.h"\t\t// AvatarClass (complete before the talk tree: sbaseview emits Create_NEW<HAnimClass> 0x6A25B0 before Create_NEW<AudibleSoundClass> 0x6A25E0)\n'
+       '#include "ui_talkt.h"\t\t// ui_talkt.cpp\'s talk tree (needs MeshInterfaceClass)\n')
+s = s.replace(old, new)
+open(p, 'w', encoding='latin-1', newline='').write(s)
