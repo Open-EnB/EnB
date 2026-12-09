@@ -1,0 +1,14 @@
+HYPOTHESIS = ('0x468920 ST2 batch b (run 2026-12-09; from batch a\'s reread: the client materialises the lo / hi temporaries '
+              'and stores y from the FPU, ours elides them into points[k] and copies y from p.y): the temporaries are kept '
+              'when Set_Pair\'s v may alias lo / hi, i.e. v is p itself through a cast (an address-taken local) rather than '
+              'a fresh Vector3 temporary')
+FILE = 'app/shared/landdmap.cpp'
+SYMBOL = 'DisplacementMapLandClass::Build_Cells'
+ADDRESS = 0x468920
+CALL = '\t\t\tSet_Pair(points[k], points[k + 4], Vector3(p.x, p.y, p.z));\n'
+FORMS = {
+    'pcast': [(CALL, '\t\t\tSet_Pair(points[k], points[k + 4], *(const Vector3 *)&p);\n')],
+    'pcastref': [(CALL, '\t\t\tSet_Pair(points[k], points[k + 4], (const Vector3 &)p);\n')],
+    'pcastnc': [(CALL, '\t\t\tSet_Pair(points[k], points[k + 4], *(Vector3 *)&p);\n')],
+    'pref': [(CALL, '\t\t\tconst Vector3 &v = *(const Vector3 *)&p;\n\t\t\tSet_Pair(points[k], points[k + 4], v);\n')],
+}
