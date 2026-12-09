@@ -1626,6 +1626,40 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "0x6A92DB (0x6A90A0), two files' callers; read directly, 0x630490 and 0x6A90A0 are lost (both exact)"),
     ('app/client/ui_manu.cpp', 'Unknown_Find_Set_List'): ('out of line',
         "the client's own copy 0x5B6DB0, called from 0x5B1230, 0x5B16C0 and 0x5B5320"),
+    # DV1 (run 2026-12-09), each read with client.py: galaxy_map_render's container templates are template instances in
+    # the object's COMDAT tail (D306) or share one FAIL_IF line across their inlined sites
+    ('app/client/galaxy_map_render.cpp', 'Find_Item'): ('out of line', "the client's own copies 0x7B0D70 and 0x7B14A0; inlined elsewhere with one FAIL_IF '!result' "
+        "at line 124 in 0x7A8770, 0x7A89A0, 0x7AB6D0, 0x7ACBB0 (twice) and 0x7B0E10"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Item'): ('out of line', "the client's own copy 0x7B1090; its FAIL_IF text 'it == container.end()' (line "
+        "152) names the template's parameter, in 0x7A8B70"),
+    ('app/client/galaxy_map_render.cpp', 'Clear_Items'): ('out of line', "the client's own copies 0x7B0920, 0x7B0A90 and 0x7B0C00 (one per container)"),
+    ('app/client/galaxy_map_render.cpp', 'Find_Nearest'): ('out of line', "the client's own copy 0x7B1270, called from 0x7A7560 and 0x7AAE10"),
+    ('app/client/galaxy_map_render.cpp', 'Find_Nearest_Second'): ('out of line', "the client calls 0x7B1270 out of line from 0x7A7560 (0x7A7876); "
+        "written out there, 28 pairs of the file are lost"),
+    ('app/client/galaxy_map_render.cpp', 'Add_Items'): ('shape at 3 sites', "FAIL_IF '!scene' at line 194 three times in 0x7A6AB0 (0x7A6B5A, 0x7A6BF7, 0x7A6C94)"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Items'): ('shape at 3 sites', "three container loops (+0x20 Remove_From_Scene) in 0x7A6DD0 (exact)"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Stale_Items'): ('shape at 3 sites', "three container loops in 0x7A8B70 (exact)"),
+    ('app/client/sbase_info.cpp', 'Convert_Room_Type'): ('shape at 3 sites', "three five-case room-type jump tables in "
+        "0x6987A0 (0x6987F6, 0x69892B, 0x698B37; exact)"),
+    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Scale_Mult'): ('shape at 4 sites', "FAIL_IF 'CurMult < "
+        "WWMATH_EPSILON' at line 1039 in 0x7C0260, 0x7C1120, 0x7C1510 and 0x7C1A90"),
+    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Base_Scale'): ('shape at 2 sites', "FAIL_IF 'CurMult < "
+        "WWMATH_EPSILON' at line 1069 in 0x7C1510 and 0x7C1B70"),
+    ('app/client/ui_talkt.cpp', 'Quit_Talk_Tree'): ('accessor', "the client's FAIL_IF text '!Quit_Talk_Tree(action)' at "
+        "0x64D2D5"),
+    # skillnam.cpp's SkillNameClass members: a second assert level under SkillNamesDatabase's 'index >= _AllSkills.size()'
+    # with the member's own parameter names and unqualified fields
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Description'): ('accessor', "'level > MAX_SKILL_LEVEL+1' under the database's index assert in 0x8182A0"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Max'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' under the index assert in 0x8185C0"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Trainer'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' under the index assert in 0x818640"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Get_Range'): ('accessor', "'idx >= Ranges.size()' (the member's field unqualified) under the index assert in 0x818340"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Set_Description'): ('accessor', "'level > MAX_SKILL_LEVEL+1' in the loader 0x817070 (0x8175F3)"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Set_Max'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' beside 'max < 0' in 0x817070"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::Set_Trainer'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' at the trainer sites of 0x817070"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::SkillNameClass'): ('client bytes', "the entry's strings, vectors and G_ASSERT(false) built by new in "
+        "0x817070: a class with std::string / vector members has its constructor"),
+    ('app/client/skillnam.cpp', 'SkillNameClass::~SkillNameClass'): ('client bytes', "delete of each entry in the database's clear: a class with "
+        "std::string / vector members has its destructor"),
     ('app/client/galaxy_map_render.cpp', 'New_Item'): ('out of line',
         "the overloads 0x7A9370 and 0x7A93F0 called from 0x7A8B70 (0x7A8E16 / 0x7A8F06); the gate's inlined in "
         "Create_Item 0x7B0E10"),
