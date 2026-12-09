@@ -38568,5 +38568,77 @@
   "kind": "vtable",
   "replaces": "??_7Unknown_7C9CD0Class@@6B@",
   "evidence": "our source's class name (settings_store.h GameDispatchBaseClass, NAME 2 builder), so fnorder can place it; interim: the thunk order fits neither name (0 of 3 for both, FO4 2026-12-09)"
+ },
+ {
+  "address": "0x7A05A0",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79D250",
+  "symbol": "?Instance@?$DataBinderClass@PBVClientObjectClass@@@@SAAAV1@XZ",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Instance@?$DataBinderClass@PAVClientObjectClass@@@@SAAAV1@XZ"
+ },
+ {
+  "address": "0x7A02D0",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVNavigationDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVNavigationDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79FF80",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVStarmapDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVStarmapDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79D2C0",
+  "symbol": "??1?$DataBinderClass@PBVClientObjectClass@@@@QAE@XZ",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "??1?$DataBinderClass@PAVClientObjectClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x79FF00",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VStarmapDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79F860",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z"
+ },
+ {
+  "address": "0x7A0620",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVEmoteDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVEmoteDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VEmoteDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79FBB0",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79FC30",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVGutterDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVGutterDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VGutterDataClass@@@@@Z"
+ },
+ {
+  "address": "0x79F8E0",
+  "symbol": "?Get@?$DataBinderClass@PBVClientObjectClass@@@@QBEABQAVRadarDataClass@@ABQBVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVRadarDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VRadarDataClass@@@@@Z"
+ },
+ {
+  "address": "0x7A0250",
+  "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z",
+  "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
+  "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z"
  }
 ]
