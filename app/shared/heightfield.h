@@ -67,9 +67,9 @@ public:
 
 // NAME 2: ours (VIDTEST's land, functional): the grid clamped at the edges, world coordinates
 	int						Get_Size(void) const					{ return Size; }	// NAME 3 agree qwen+sonnet
-	float						Get_Spacing(void) const				{ return XSpacing; }
-	Vector3					Get_Spacing_Vector(void) const				{ return *(const Vector3 *)&XSpacing; }	// NAME 3 agree qwen+sonnet; was Get_Scale: XSpacing / YSpacing / VScale read as one Vector3, returned by value (LandClass 0x46F120 copies it: a 12-byte slot, X read; Update_Patches 0x46B3C0 reads it per expression)
-	float						Get_Extent(void) const				{ return XSpacing * Size; }
+	float						Get_Spacing(void) const				{ return Spacing.X; }  // NAME 2 builder
+	Vector3					Get_Spacing_Vector(void) const				{ return Spacing; }	// NAME 3 agree qwen+sonnet; was Get_Scale: returned by value (LandClass 0x46F120 copies it: a 12-byte slot, X read; Update_Patches 0x46B3C0 reads it per expression)
+	float						Get_Extent(void) const				{ return Spacing.X * Size; }  // NAME 2 builder
 	float						Get_Vertex_Height(int i, int j) const;
 	Vector3					Get_Vertex(int i, int j) const;
 	Vector3					Get_Normal(int i, int j) const;	// NAME 3 agree qwen+sonnet
@@ -78,22 +78,20 @@ public:
 	const char *			Get_Name(void) const					{ return Name; }
 	unsigned int			Get_Log2(void) const					{ return Log2; }	// NAME 3 agree qwen+sonnet: the land's Load_Assets reads them (0x4691D0)
 	unsigned int			Get_Count(void) const				{ return Count; }
-	float						Get_YSpacing(void) const			{ return YSpacing; }	// NAME 3 agree qwen+sonnet: the land's Update_Patches reads them (0x46B3C0)
+	float						Get_YSpacing(void) const			{ return Spacing.Y; }	// NAME 3 agree qwen+sonnet: the land's Update_Patches reads them (0x46B3C0)
 	unsigned short			Get_Max_Value(void) const			{ return MaxValue; }
 	unsigned int			Get_Mask(void) const					{ return Mask; }	// NAME 3 agree qwen+sonnet: the land's horizon scanners read them (0x4733C0-0x473BC0)
 	unsigned int			Get_Count_Mask(void) const			{ return CountMask; }
 	bool						Is_Wrapping(void) const				{ return Wrapping; }
 	unsigned short *		Get_Heights(void) const				{ return Heights; }	// NAME 2: the land's Compute_Horizons saves and restores them (0x46E670)
-	float						Get_VScale(void) const				{ return VScale; }	// NAME 3 agree qwen+sonnet: the land's patches read it (0x474790)
+	float						Get_VScale(void) const				{ return Spacing.Z; }	// NAME 3 agree qwen+sonnet: the land's patches read it (0x474790)
 
 protected:
 // NAME 2: members after what Load and the PGM reader store
 	unsigned short *		Heights;				// +0x00, Buffer aligned to 64 bytes	// NAME 3 agree qwen+sonnet
 	void *					Buffer;				// +0x04
 	unsigned short			MaxValue;			// +0x08, the largest height read
-	float						XSpacing;			// +0x0C, HSCALE / size
-	float						YSpacing;			// +0x10
-	float						VScale;				// +0x14, VSCALE / MaxValue
+	Vector3					Spacing;				// +0x0C, X and Y HSCALE / size, Z VSCALE / MaxValue (one Vector3: LandClass 0x46F120 copies the three by value)  // NAME 2 builder; was XSpacing, YSpacing, VScale
 	bool						Wrapping;			// +0x18
 	unsigned int			Log2;					// +0x1C
 	unsigned int			Size;					// +0x20

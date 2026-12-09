@@ -13,14 +13,13 @@
 #include "colmath.h"
 #include "tri.h"
 #include "obbox.h"
+#include "swap.h"
 
 HeightMapClass::HeightMapClass(void) :
 	Heights(NULL),
 	Buffer(NULL),
 	MaxValue(0),
-	XSpacing(1.0f),
-	YSpacing(1.0f),
-	VScale(1.0f),
+	Spacing(1.0f, 1.0f, 1.0f),
 	Wrapping(false),
 	Log2(0),
 	Size(0),
@@ -53,9 +52,9 @@ HeightMapClass *HeightMapClass::Load(const char *ini_name, unsigned int max_size
 	field->HalfSize = field->Size >> 1;
 	float spacing = hscale / (float)field->Size;
 	vscale = vscale / (float)field->MaxValue;
-	field->XSpacing = spacing;
-	field->YSpacing = spacing;
-	field->VScale = vscale;
+	field->Spacing.X = spacing;
+	field->Spacing.Y = spacing;
+	field->Spacing.Z = vscale;
 	return field;
 }
 
@@ -151,25 +150,25 @@ bool HeightMapClass::Load_PGM(const char *filename, bool flip, unsigned int max_
 Vector3 HeightMapClass::Sample(const Vector2 &uv)
 {
 	Vector3 pos;
-	pos.X = (float)((uv.X - 0.5) * XSpacing * Size);
-	pos.Y = (float)((uv.Y - 0.5) * YSpacing * Size);
+	pos.X = (float)((uv.X - 0.5) * Spacing.X * Size);
+	pos.Y = (float)((uv.Y - 0.5) * Spacing.Y * Size);
 	pos.Z = Get_Height(pos);
 	return pos;
 }
 
 float HeightMapClass::Get_Height(unsigned int i, unsigned int j)
 {
-	return (float)Heights[((j & Mask) << Log2) + (i & Mask)] * VScale;
+	return (float)Heights[((j & Mask) << Log2) + (i & Mask)] * Spacing.Z;
 }
 
 float HeightMapClass::Get_Height_2(unsigned int i, unsigned int j)
 {
-	return (float)Heights[((j & Mask) << Log2) + (i & Mask)] * VScale;
+	return (float)Heights[((j & Mask) << Log2) + (i & Mask)] * Spacing.Z;
 }
 
 void HeightMapClass::Set_Height(float height, unsigned int i, unsigned int j)
 {
-	float value = height / VScale;
+	float value = height / Spacing.Z;  // NAME 2 builder
 	if (value > 65535.0f) {
 		value = 65535.0f;
 	}
@@ -178,7 +177,7 @@ void HeightMapClass::Set_Height(float height, unsigned int i, unsigned int j)
 
 void HeightMapClass::Set_Height_2(float height, unsigned int i, unsigned int j)
 {
-	float value = height / VScale;
+	float value = height / Spacing.Z;  // NAME 2 builder
 	if (value > 65535.0f) {
 		value = 65535.0f;
 	}
@@ -187,14 +186,14 @@ void HeightMapClass::Set_Height_2(float height, unsigned int i, unsigned int j)
 
 void HeightMapClass::World_To_Grid(const Vector2 &pos, float *i, float *j)
 {
-	*i = HalfSize + (pos.X / XSpacing);
-	*j = HalfSize + (pos.Y / YSpacing);
+	*i = HalfSize + (pos.X / Spacing.X);
+	*j = HalfSize + (pos.Y / Spacing.Y);
 }
 
 void HeightMapClass::Get_Vertex(unsigned int i, unsigned int j, Vector3 *out)
 {
-	out->X = (float)(int)(i - HalfSize) * XSpacing;
-	out->Y = (float)(int)(j - HalfSize) * YSpacing;
+	out->X = (float)(int)(i - HalfSize) * Spacing.X;
+	out->Y = (float)(int)(j - HalfSize) * Spacing.Y;
 	out->Z = Get_Height(i, j);
 }
 
@@ -265,8 +264,8 @@ void HeightMapClass::Get_Downhill_Direction(Vector3 *direction, const Vector2 &p
 // NOT EXACT 0x464290: shape (0x464290: 17 masked rows, frame 0x40 as the client's with the diagonal built in its own vector s; left: the client spills h01 and stores b.Y after s, and builds the else branch's diagonal in memory too; attempts.csv)
 void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 {
-	float fx = pos.X / XSpacing + HalfSize;
-	float fy = pos.Y / YSpacing + HalfSize;
+	float fx = pos.X / Spacing.X + HalfSize;  // NAME 2 builder
+	float fy = pos.Y / Spacing.Y + HalfSize;  // NAME 2 builder
 	int i = (int)floor(fx);
 	int j = (int)floor(fy);
 	float h10 = Get_Height(i + 1, j);
@@ -276,14 +275,14 @@ void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 	if (fx - i < fy - j) {
 		float h01 = Get_Height(i, j + 1);
 		Vector3 b;
-		b = Vector3(0.0f, YSpacing, h01 - h00);
-		Vector3 s(XSpacing, YSpacing, h11 - h00);
+		b = Vector3(0.0f, Spacing.Y, h01 - h00);
+		Vector3 s(Spacing.X, Spacing.Y, h11 - h00);  // NAME 2 builder
 		Vector3 a(s.X, s.Y, s.Z);
 		Vector3::Cross_Product(a, b, &n);
 		n.Normalize();
 	} else {
-		Vector3 a(XSpacing, 0.0f, h10 - h00);
-		Vector3 b(XSpacing, YSpacing, h11 - h00);
+		Vector3 a(Spacing.X, 0.0f, h10 - h00);  // NAME 2 builder
+		Vector3 b(Spacing.X, Spacing.Y, h11 - h00);  // NAME 2 builder
 		Vector3::Cross_Product(a, b, &n);
 		n.Normalize();
 	}
@@ -293,8 +292,8 @@ void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 // 0x464600: the cell's two triangles, the heights through the inlined Get_Height(i, j)
 float HeightMapClass::Get_Height(const Vector3 &pos)
 {
-	float fx = pos.X / XSpacing + HalfSize;
-	float fy = pos.Y / YSpacing + HalfSize;
+	float fx = pos.X / Spacing.X + HalfSize;  // NAME 2 builder
+	float fy = pos.Y / Spacing.Y + HalfSize;  // NAME 2 builder
 	int i = (int)floor(fx);
 	int j = (int)floor(fy);
 	float tx = fx - i;
@@ -324,19 +323,19 @@ float HeightMapClass::Get_Vertex_Height(int i, int j) const
 		if (j < 0) j = 0;
 		if (j >= (int)Size) j = Size - 1;
 	}
-	return (float)Heights[j * Size + i] * VScale;
+	return (float)Heights[j * Size + i] * Spacing.Z;
 }
 
 Vector3 HeightMapClass::Get_Vertex(int i, int j) const
 {
-	return Vector3((i - (int)Size / 2) * XSpacing, (j - (int)Size / 2) * XSpacing, Get_Vertex_Height(i, j));
+	return Vector3((i - (int)Size / 2) * Spacing.X, (j - (int)Size / 2) * Spacing.X, Get_Vertex_Height(i, j));
 }
 
 Vector3 HeightMapClass::Get_Normal(int i, int j) const
 {
 	float dx = Get_Vertex_Height(i + 1, j) - Get_Vertex_Height(i - 1, j);
 	float dy = Get_Vertex_Height(i, j + 1) - Get_Vertex_Height(i, j - 1);
-	Vector3 n(-dx, -dy, 2.0f * XSpacing);
+	Vector3 n(-dx, -dy, 2.0f * Spacing.X);  // NAME 2 builder
 	n.Normalize();
 	return n;
 }
@@ -347,10 +346,10 @@ bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
 	const Vector3 &max = boxtest.SweepMax;
 	bool hit = false;
 	float half = (float)HalfSize;
-	float x0 = min.X / XSpacing + half;
-	float y0 = min.Y / YSpacing + half;
-	float x1 = max.X / XSpacing + half;
-	float y1 = max.Y / YSpacing + half;
+	float x0 = min.X / Spacing.X + half;  // NAME 2 builder
+	float y0 = min.Y / Spacing.Y + half;  // NAME 2 builder
+	float x1 = max.X / Spacing.X + half;  // NAME 2 builder
+	float y1 = max.Y / Spacing.Y + half;  // NAME 2 builder
 	int i0 = WWMath::Float_To_Long(floor(x0));
 	int j0 = WWMath::Float_To_Long(floor(y0));
 	int i1 = WWMath::Float_To_Long(ceil(x1));
@@ -361,17 +360,17 @@ bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
 			Vector3 normal;
 			TriClass tri;
 			tri.N = &normal;
-			verts[0].X = (float)(int)(i - HalfSize) * XSpacing;
-			verts[0].Y = (float)(int)(j - HalfSize) * YSpacing;
+			verts[0].X = (float)(int)(i - HalfSize) * Spacing.X;
+			verts[0].Y = (float)(int)(j - HalfSize) * Spacing.Y;
 			verts[0].Z = Get_Height(i, j);
-			verts[1].X = verts[0].X + XSpacing;
+			verts[1].X = verts[0].X + Spacing.X;
 			verts[1].Y = verts[0].Y;
 			verts[1].Z = Get_Height(i + 1, j);
-			verts[2].X = verts[0].X + XSpacing;
-			verts[2].Y = verts[0].Y + YSpacing;
+			verts[2].X = verts[0].X + Spacing.X;
+			verts[2].Y = verts[0].Y + Spacing.Y;
 			verts[2].Z = Get_Height(i + 1, j + 1);
 			verts[3].X = verts[0].X;
-			verts[3].Y = verts[0].Y + YSpacing;
+			verts[3].Y = verts[0].Y + Spacing.Y;
 			verts[3].Z = Get_Height(i, j + 1);
 			tri.V[0] = &verts[0];
 			tri.V[1] = &verts[2];
@@ -399,10 +398,10 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 	} else {
 
 		float half = (float)HalfSize;
-		float x0 = start.X / XSpacing + half;
-		float y0 = start.Y / YSpacing + half;
-		float x1 = end.X / XSpacing + half;
-		float y1 = end.Y / YSpacing + half;
+		float x0 = start.X / Spacing.X + half;  // NAME 2 builder
+		float y0 = start.Y / Spacing.Y + half;  // NAME 2 builder
+		float x1 = end.X / Spacing.X + half;  // NAME 2 builder
+		float y1 = end.Y / Spacing.Y + half;  // NAME 2 builder
 		if (!Wrapping) {
 			float limit = (float)(Size - 1);
 			float dx = x1 - x0;
@@ -499,17 +498,17 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 			Vector3 normal;
 			TriClass tri;
 			tri.N = &normal;
-			verts[0].X = (float)(int)(i - HalfSize) * XSpacing;
-			verts[0].Y = (float)(int)(j - HalfSize) * YSpacing;
+			verts[0].X = (float)(int)(i - HalfSize) * Spacing.X;
+			verts[0].Y = (float)(int)(j - HalfSize) * Spacing.Y;
 			verts[0].Z = Get_Height(i, j);
-			verts[1].X = verts[0].X + XSpacing;
+			verts[1].X = verts[0].X + Spacing.X;
 			verts[1].Y = verts[0].Y;
 			verts[1].Z = Get_Height(i + 1, j);
-			verts[2].X = verts[0].X + XSpacing;
-			verts[2].Y = verts[0].Y + YSpacing;
+			verts[2].X = verts[0].X + Spacing.X;
+			verts[2].Y = verts[0].Y + Spacing.Y;
 			verts[2].Z = Get_Height(i + 1, j + 1);
 			verts[3].X = verts[0].X;
-			verts[3].Y = verts[0].Y + YSpacing;
+			verts[3].Y = verts[0].Y + Spacing.Y;
 			verts[3].Z = Get_Height(i, j + 1);
 			tri.V[0] = &verts[0];
 			tri.V[1] = &verts[2];
@@ -566,10 +565,10 @@ bool HeightMapClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
 		max.Y = WWMath::Max(max.Y, corners[i].Y);
 	}
 	float half = (float)HalfSize;
-	int i0 = (int)(min.X / XSpacing + half - 1.0f);
-	int i1 = (int)(max.X / XSpacing + half + 1.0f);
-	int j1 = (int)(max.Y / YSpacing + half + 1.0f);
-	int j0 = (int)(min.Y / YSpacing + half - 1.0f);
+	int i0 = (int)(min.X / Spacing.X + half - 1.0f);  // NAME 2 builder
+	int i1 = (int)(max.X / Spacing.X + half + 1.0f);  // NAME 2 builder
+	int j1 = (int)(max.Y / Spacing.Y + half + 1.0f);  // NAME 2 builder
+	int j0 = (int)(min.Y / Spacing.Y + half - 1.0f);  // NAME 2 builder
 	for (j = j0; j <= j1; j++) {
 		for (i = i0; i <= i1; i++) {
 			Vector3 verts[4];
@@ -577,14 +576,14 @@ bool HeightMapClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
 			TriClass tri;
 			tri.N = &normal;
 			Get_Vertex(i, j, &verts[0]);
-			verts[1].X = verts[0].X + XSpacing;
+			verts[1].X = verts[0].X + Spacing.X;
 			verts[1].Y = verts[0].Y;
 			verts[1].Z = Get_Height(i + 1, j);
-			verts[2].X = verts[0].X + XSpacing;
-			verts[2].Y = verts[0].Y + YSpacing;
+			verts[2].X = verts[0].X + Spacing.X;
+			verts[2].Y = verts[0].Y + Spacing.Y;
 			verts[2].Z = Get_Height(i + 1, j + 1);
 			verts[3].X = verts[0].X;
-			verts[3].Y = verts[0].Y + YSpacing;
+			verts[3].Y = verts[0].Y + Spacing.Y;
 			verts[3].Z = Get_Height(i, j + 1);
 			tri.V[0] = &verts[0];
 			tri.V[1] = &verts[2];
@@ -607,20 +606,16 @@ void HeightMapClass::Get_Triangles(const OBBoxClass &box, std::vector<Vector3> &
 	box.Compute_Axis_Aligned_Extent(&extent);
 	Vector3 min = box.Center - extent;
 	float half = (float)HalfSize;
-	float x0 = min.X / XSpacing + half;
-	float y0 = min.Y / YSpacing + half;
+	float x0 = min.X / Spacing.X + half;  // NAME 2 builder
+	float y0 = min.Y / Spacing.Y + half;  // NAME 2 builder
 	Vector3 max = box.Center + extent;
-	float x1 = max.X / XSpacing + half;
-	float y1 = max.Y / YSpacing + half;
+	float x1 = max.X / Spacing.X + half;  // NAME 2 builder
+	float y1 = max.Y / Spacing.Y + half;  // NAME 2 builder
 	if (x0 > x1) {
-		float swap = x0;
-		x0 = x1;
-		x1 = swap;
+		swap(x0, x1);
 	}
 	if (y0 > y1) {
-		float swap = y0;
-		y0 = y1;
-		y1 = swap;
+		swap(y0, y1);
 	}
 	int i0 = (int)(x0 - 1.0f);
 	int i1 = (int)(x1 + 1.0f);
@@ -630,15 +625,14 @@ void HeightMapClass::Get_Triangles(const OBBoxClass &box, std::vector<Vector3> &
 		for (int i = i0; i <= i1; i++) {
 			Vector3 verts4[4];
 			Get_Vertex(i, j, &verts4[0]);
-			verts4[1].X = verts4[0].X + XSpacing;
+			verts4[1].X = verts4[0].X + Spacing.X;
 			verts4[1].Y = verts4[0].Y;
 			verts4[1].Z = Get_Height(i + 1, j);
 			verts4[2].X = verts4[1].X;
-			float y = verts4[0].Y + YSpacing;
-			verts4[2].Y = y;
+			verts4[2].Y = verts4[0].Y + Spacing.Y;
 			verts4[2].Z = Get_Height(i + 1, j + 1);
 			verts4[3].X = verts4[0].X;
-			verts4[3].Y = y;
+			verts4[3].Y = verts4[0].Y + Spacing.Y;
 			verts4[3].Z = Get_Height(i, j + 1);
 			verts.push_back(verts4[0]);
 			verts.push_back(verts4[2]);
@@ -657,8 +651,8 @@ unsigned char HeightMapClass::Get_Height_Byte(int x, int y)
 
 float HeightMapClass::Get_Height(float x, float y) const
 {
-	float fx = x / XSpacing + (int)Size / 2;
-	float fy = y / XSpacing + (int)Size / 2;
+	float fx = x / Spacing.X + (int)Size / 2;  // NAME 2 builder
+	float fy = y / Spacing.X + (int)Size / 2;  // NAME 2 builder
 	int i = (int)floor(fx);
 	int j = (int)floor(fy);
 	float tx = fx - i;
@@ -672,8 +666,8 @@ float HeightMapClass::Get_Height(float x, float y) const
 
 void HeightMapClass::Sample(Vector3 *out, float u, float v) const
 {
-	out->X = (u - 0.5f) * XSpacing * Size;
-	out->Y = (v - 0.5f) * XSpacing * Size;
+	out->X = (u - 0.5f) * Spacing.X * Size;
+	out->Y = (v - 0.5f) * Spacing.X * Size;
 	out->Z = Get_Height(out->X, out->Y);
 }
 
