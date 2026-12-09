@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4893 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6027 | 25 |
+| 3 | two models agree, and the name follows the conventions | 6015 | 25 |
 | 2 | one namer's description of what it is or does | 13347 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4266 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16264 | 4254 |
 
 ## For review (score 3 and below)
 
@@ -12738,12 +12738,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
 | 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
 | 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
-| 1 | `Unknown_8B3F60` | `app/client/unknown_8b3e70.cpp:44` | neutral placeholder (D10) |
-| 1 | `Unknown_8B40A0` | `app/client/unknown_8b3e70.cpp:68` | neutral placeholder (D10) |
-| 1 | `Unknown_8B41C0` | `app/client/unknown_8b3e70.cpp:81` | neutral placeholder (D10) |
-| 1 | `Unknown_8B3F60` | `app/client/unknown_8b3e70.h:23` | neutral placeholder (D10) |
-| 1 | `Unknown_8B40A0` | `app/client/unknown_8b3e70.h:29` | neutral placeholder (D10) |
-| 1 | `Unknown_8B41C0` | `app/client/unknown_8b3e70.h:32` | neutral placeholder (D10) |
 | 1 | `Unknown28` | `app/client/unknown_authlogin.cpp:51` | untagged neutral name |
 | 1 | `Get_Unknown28` | `app/client/unknown_authlogin.cpp:51` | untagged neutral name |
 | 1 | `unknown_authlogin.h` | `app/client/unknown_authlogin.h:20` | neutral file name (D10) |
@@ -16172,12 +16166,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `entry` | `app/shared/unknown_4f5570.cpp:70` | neutral |
 | 1 | `seen` | `app/shared/unknown_4f5570.cpp:70` | neutral |
 | 1 | `unknown_4fac20.h` | `app/shared/unknown_4fac20.h:21` | neutral header name (D10) |
-| 1 | `Unknown_8B44E0` | `app/shared/unknown_8b4560.cpp:15` | neutral placeholder (D10) |
-| 1 | `Unknown_8B4510` | `app/shared/unknown_8b4560.cpp:32` | wwonline's 64-bit htonl |
-| 1 | `Unknown_8B4560` | `app/shared/unknown_8b4560.cpp:48` | wwonline's 64-bit ntohl |
-| 1 | `Unknown_8B44E0` | `app/shared/unknown_8b4560.h:8` | neutral placeholder (D10): _i64toa(value, buffer, 10) |
-| 1 | `Unknown_8B4510` | `app/shared/unknown_8b4560.h:9` | wwonline's 64-bit htonl |
-| 1 | `Unknown_8B4560` | `app/shared/unknown_8b4560.h:10` | wwonline's 64-bit ntohl |
 | 1 | `Unknown_8B4510` | `app/shared/unknown_login_data.cpp:50` | untagged neutral name |
 | 1 | `Unknown_8B4560` | `app/shared/unknown_login_data.cpp:93` | untagged neutral name |
 | 1 | `unknown_login_data.h` | `app/shared/unknown_login_data.h:16` | neutral file name (D10) |
@@ -33812,16 +33800,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LightAttenuationTypeNames` | `app/client/unknown_82ecb0.cpp:15` | agree qwen+sonnet; was Unknown_BA89C8: neutral (D10) |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.cpp:52` | agree qwen+sonnet: the score of the header line |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
-| 3 | `crc32_table` | `app/client/unknown_8b3e70.cpp:8` | agree qwen+sonnet: CRC-32 table at 0xBF43E4 |
-| 3 | `Crc32TableBuilt` | `app/client/unknown_8b3e70.cpp:9` | agree qwen+sonnet; was crc32_made: CRC-32 init flag at 0xBF47E4 |
-| 3 | `crc64_table` | `app/client/unknown_8b3e70.cpp:10` | agree qwen+sonnet: CRC-64 table at 0xBF48B8 |
-| 3 | `Crc64TableBuilt` | `app/client/unknown_8b3e70.cpp:11` | agree qwen+sonnet; was crc64_made: CRC-64 init flag at 0xBF50B8 |
-| 3 | `Build_CRC32_Table` | `app/client/unknown_8b3e70.cpp:14` | agree qwen+sonnet; was Unknown_8B3E70: neutral placeholder (D10) |
-| 3 | `Cord_CRC` | `app/client/unknown_8b3e70.cpp:31` | agree qwen+sonnet: placeholder (as cordcon.h's) |
-| 3 | `Build_CRC64_Table` | `app/client/unknown_8b3e70.cpp:51` | agree qwen+sonnet; was Unknown_8B4020: neutral placeholder (D10) |
-| 3 | `Build_CRC32_Table` | `app/client/unknown_8b3e70.h:17` | agree qwen+sonnet; was Unknown_8B3E70: neutral placeholder (D10) |
-| 3 | `Cord_CRC` | `app/client/unknown_8b3e70.h:20` | agree qwen+sonnet: placeholder (as cordcon.h's) |
-| 3 | `Build_CRC64_Table` | `app/client/unknown_8b3e70.h:26` | agree qwen+sonnet; was Unknown_8B4020: neutral placeholder (D10) |
 | 3 | `AuthLoginErrorStruct` | `app/client/unknown_authlogin.cpp:14` | agree qwen+sonnet: what it holds |
 | 3 | `AuthLoginUnknownError` | `app/client/unknown_authlogin.cpp:20` | agree qwen+sonnet: its text |
 | 3 | `AuthLoginErrors` | `app/client/unknown_authlogin.cpp:22` | agree qwen+sonnet: what it holds |
@@ -35577,8 +35555,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Skip_White_Space` | `app/shared/unknown_4fac20.h:62` | agree qwen+sonnet; was String_Skip_Whitespace: what it does |
 | 3 | `Find_White_Space` | `app/shared/unknown_4fac20.h:63` | agree qwen+sonnet; was String_Find_Whitespace: what it does |
 | 3 | `Split_String` | `app/shared/unknown_4fac20.h:67` | agree qwen+sonnet; was String_Split: what it does (12 callers) |
-| 3 | `String_To_Int64` | `app/shared/unknown_8b4560.cpp:9` | agree qwen+sonnet; was Unknown_8B44C0: neutral placeholder (D10) |
-| 3 | `String_To_Int64` | `app/shared/unknown_8b4560.h:7` | agree qwen+sonnet; was Unknown_8B44C0: neutral placeholder (D10): _atoi64(text) |
 | 3 | `Galaxy_ID` | `app/shared/unknown_login_data.h:77` | agree qwen+sonnet |
 | 3 | `PxBoxCallback` | `app/shared/unknown_px_callbacks.h:24` | agree qwen+sonnet: what it does |
 | 3 | `PxBoxCallback` | `app/shared/unknown_px_callbacks.h:27` | agree qwen+sonnet: what it stores |
