@@ -28,7 +28,7 @@ enum WW3DLightAttenuationType	// vtable 0xB0100C, 4 bytes
 	LIGHT_ATTENUATION_OPENGL_FULL	// NAME 2 builder: 'OpenGLFull' of 0xBA89C8
 };
 inline const char *Type_Name(WW3DLightAttenuationType) { return "WW3DLightAttenuationType"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
-bool String_To_Value(const char *text, WW3DLightAttenuationType *value);	// 0x82F180
-char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value);	// 0x82F1D0
+bool String_To_Value(const char *text, WW3DLightAttenuationType *value);	// 0x82F180	// NAME 2 builder [text 2, value 2]: the aux value types' converter family (strconv_lib.h); not testable in the thunk order
+char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value);	// 0x82F1D0	// NAME 2 builder [buf 2, size 2, value 2]: the converter family (strconv_lib.h); not testable in the thunk order
 
 #endif
