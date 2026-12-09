@@ -128,7 +128,7 @@ ItemInfoClass::ItemInfoClass(const ItemInfoClass &that)
 }
 
 // 0x83F7E0
-ItemInfoClass &ItemInfoClass::operator=(const ItemInfoClass &that)
+const ItemInfoClass &ItemInfoClass::operator=(const ItemInfoClass &that)
 {
 	Reset();
 	Merge(that);

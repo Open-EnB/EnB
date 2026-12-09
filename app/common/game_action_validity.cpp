@@ -21,7 +21,7 @@ GameActionValidity::GameActionValidity(unsigned int flags, const std::string &re
 
 // @0x83CA30
 // (the dead other.Is_Valid() after the second assign spends the inline budget: its _Tidy and erase(0, 0) out of line, as the client's; D272)
-GameActionValidity &GameActionValidity::operator|=(const GameActionValidity &other)  // NAME 2 builder [other 2]
+const GameActionValidity &GameActionValidity::operator|=(const GameActionValidity &other)  // NAME 2 builder [other 2]
 {
 	bool valid = Is_Valid();
 	if (valid && !other.Is_Valid()) {

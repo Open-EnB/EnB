@@ -100,13 +100,13 @@ bool LegoBoneNameClass::Is_Empty() const
 	return(BoneNameChain.empty());
 }
 // 0x843E80: exact with LegoSplitStruct's constructor in the file (WE6)
-LegoBoneNameClass &LegoBoneNameClass::operator=(const LegoBoneNameClass &src)  // NAME 2 builder [src 2]
+const LegoBoneNameClass &LegoBoneNameClass::operator=(const LegoBoneNameClass &src)  // NAME 2 builder [src 2]
 {
 	BoneNameChain = src.BoneNameChain;
 	return(*this);
 }
 // 0x844120: exact with LegoSplitStruct's constructor in the file (WE6)
-LegoBoneNameClass &LegoBoneNameClass::operator=(const std::string &name)  // NAME 2 builder [name 2]
+const LegoBoneNameClass &LegoBoneNameClass::operator=(const std::string &name)  // NAME 2 builder [name 2]
 {
 	BoneNameChain.clear();
 	Set_Name(name);

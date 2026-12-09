@@ -97,7 +97,7 @@ enum
 class AvatarClass : public CompositeRenderObjClass  // NAME 5 thunk confirmed
 {
 public:
-	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)  // NAME 2 builder [desc 2, a 1, b 1, env_maps 2]
+	AvatarClass(const AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)  // NAME 5 thunk probable [desc 2, a 1, b 1, env_maps 2]: const desc on order
 	virtual ~AvatarClass();				// 0x77C080
 	virtual RenderObjClass *Clone() const;				// 0x77C870
 	virtual void Set_Transform(const Matrix3D &m);		// 0x77D1E0 (the body too; +0x330 keeps it unless +0x36C)

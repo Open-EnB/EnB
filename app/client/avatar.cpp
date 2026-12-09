@@ -82,7 +82,7 @@ float Unknown_77B7D0(float t)	// NAME 3 agree qwen+sonnet [t, Unknown_77B7D0 1 n
 
 // 0x77B870
 // (every member in the init list, in declaration order: the client stores them all before the vtable)
-AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps)
+AvatarClass::AvatarClass(const AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps)
 	: CompositeRenderObjClass(),
 	  Unknown0E4(0),
 	  PlayerNLP(NULL),

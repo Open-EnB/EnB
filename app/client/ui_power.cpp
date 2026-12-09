@@ -20,7 +20,7 @@
 class PowerGaugeClass : public DelayGaugeGadget  // NAME 5 thunk confirmed; was UIPowerGaugeClass: 2 of 4 slots land, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (NS2 2026-12-04)
 {
 public:
-	PowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound);	// 0x5DCB50 (inlined into 0x5DBFC0)  // NAME 5 thunk confirmed [mesh 2, format 2, sound 2]
+	PowerGaugeClass(RenderObjClass *mesh, const char *format, char *sound);	// 0x5DCB50 (inlined into 0x5DBFC0)  // NAME 5 thunk confirmed [mesh 2, format 2, sound 2]
 	protected: virtual ~PowerGaugeClass(); public:						// +0x00 0x5DCBC0 (deleting 0x5DCB90)  // NAME 5 thunk confirmed
 	virtual bool Update_Render(float value);				// +0xA4 0x5DCBE0 (the base's; 'TALK_%s_ENERGY_LOW_1.wav' when it drops under 2)  // NAME 5 thunk confirmed [value 2]; was Set_Value: NS2 2026-12-04: +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7
 
@@ -161,7 +161,7 @@ void PowerDisplayClass::Unknown_5DCAE0()  // NAME 1 neutral
 }
 
 // @0x5DCB50
-PowerGaugeClass::PowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound) :  // NAME 5 thunk confirmed
+PowerGaugeClass::PowerGaugeClass(RenderObjClass *mesh, const char *format, char *sound) :  // NAME 5 thunk confirmed
 	DelayGaugeGadget(mesh, format),
 	SoundName(sound)
 {
