@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4796 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4795 | 206 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6036 | 25 |
-| 2 | one namer's description of what it is or does | 12672 | 2941 |
+| 3 | two models agree, and the name follows the conventions | 6040 | 25 |
+| 2 | one namer's description of what it is or does | 12774 | 2938 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16268 | 4294 |
 
 ## For review (score 3 and below)
@@ -28233,7 +28233,112 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `values` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
 | 2 | `resolution` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
 | 2 | `spline_name` | `app/shared/spln_db.cpp:963` | builder: parameter of SplineDatabaseClass::Delete_Spline |
-| 2 | `csave` | `app/shared/spln_db.cpp:1714` | builder: parameter of SplineDatabaseClass::Save_File_Header |
+| 2 | `Save_Key_Names` | `app/shared/spln_db.cpp:1681` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1681` | builder: parameter of Save_Key_Names |
+| 2 | `names` | `app/shared/spln_db.cpp:1681` | builder: parameter of Save_Key_Names |
+| 2 | `Save_Entry` | `app/shared/spln_db.cpp:1682` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1682` | builder: parameter of Save_Entry |
+| 2 | `entry` | `app/shared/spln_db.cpp:1682` | builder: parameter of Save_Entry |
+| 2 | `Save_Curve` | `app/shared/spln_db.cpp:1683` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1683` | builder: parameter of Save_Curve |
+| 2 | `entry` | `app/shared/spln_db.cpp:1683` | builder: parameter of Save_Curve |
+| 2 | `Save_Linear` | `app/shared/spln_db.cpp:1684` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1684` | builder: parameter of Save_Linear |
+| 2 | `entry` | `app/shared/spln_db.cpp:1684` | builder: parameter of Save_Linear |
+| 2 | `Save_Hermite` | `app/shared/spln_db.cpp:1685` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1685` | builder: parameter of Save_Hermite |
+| 2 | `entry` | `app/shared/spln_db.cpp:1685` | builder: parameter of Save_Hermite |
+| 2 | `Save_Color` | `app/shared/spln_db.cpp:1686` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1686` | builder: parameter of Save_Color |
+| 2 | `entry` | `app/shared/spln_db.cpp:1686` | builder: parameter of Save_Color |
+| 2 | `Save_Blend` | `app/shared/spln_db.cpp:1687` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1687` | builder: parameter of Save_Blend |
+| 2 | `entry` | `app/shared/spln_db.cpp:1687` | builder: parameter of Save_Blend |
+| 2 | `cload` | `app/shared/spln_db.cpp:1688` | builder: parameter of Load_Key_Names |
+| 2 | `names` | `app/shared/spln_db.cpp:1688` | builder: parameter of Load_Key_Names |
+| 2 | `cload` | `app/shared/spln_db.cpp:1689` | builder: parameter of Load_Entry |
+| 2 | `Load_Curve` | `app/shared/spln_db.cpp:1690` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:1690` | builder: parameter of Load_Curve |
+| 2 | `entry` | `app/shared/spln_db.cpp:1690` | builder: parameter of Load_Curve |
+| 2 | `Load_Linear` | `app/shared/spln_db.cpp:1691` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:1691` | builder: parameter of Load_Linear |
+| 2 | `entry` | `app/shared/spln_db.cpp:1691` | builder: parameter of Load_Linear |
+| 2 | `cload` | `app/shared/spln_db.cpp:1692` | builder: parameter of Load_Hermite |
+| 2 | `entry` | `app/shared/spln_db.cpp:1692` | builder: parameter of Load_Hermite |
+| 2 | `Load_Color` | `app/shared/spln_db.cpp:1693` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:1693` | builder: parameter of Load_Color |
+| 2 | `entry` | `app/shared/spln_db.cpp:1693` | builder: parameter of Load_Color |
+| 2 | `Load_Blend` | `app/shared/spln_db.cpp:1694` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:1694` | builder: parameter of Load_Blend |
+| 2 | `entry` | `app/shared/spln_db.cpp:1694` | builder: parameter of Load_Blend |
+| 2 | `cload` | `app/shared/spln_db.cpp:1695` | builder: parameter of Read_String |
+| 2 | `string` | `app/shared/spln_db.cpp:1695` | builder: parameter of Read_String |
+| 2 | `Write_String` | `app/shared/spln_db.cpp:1696` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1696` | builder: parameter of Write_String |
+| 2 | `string` | `app/shared/spln_db.cpp:1696` | builder: parameter of Write_String |
+| 2 | `node` | `app/shared/spln_db.cpp:1707` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1718` | builder: parameter of SplineDatabaseClass::Save_File_Header |
+| 2 | `Save_Key_Names` | `app/shared/spln_db.cpp:1736` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1736` | builder: parameter of Save_Key_Names |
+| 2 | `names` | `app/shared/spln_db.cpp:1736` | builder: parameter of Save_Key_Names |
+| 2 | `count` | `app/shared/spln_db.cpp:1741` | builder |
+| 2 | `for` | `app/shared/spln_db.cpp:1745` | builder |
+| 2 | `Save_Entry` | `app/shared/spln_db.cpp:1757` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1757` | builder: parameter of Save_Entry |
+| 2 | `entry` | `app/shared/spln_db.cpp:1757` | builder: parameter of Save_Entry |
+| 2 | `Save_Curve` | `app/shared/spln_db.cpp:1787` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1787` | builder: parameter of Save_Curve |
+| 2 | `entry` | `app/shared/spln_db.cpp:1787` | builder: parameter of Save_Curve |
+| 2 | `Save_Linear` | `app/shared/spln_db.cpp:1804` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1804` | builder: parameter of Save_Linear |
+| 2 | `entry` | `app/shared/spln_db.cpp:1804` | builder: parameter of Save_Linear |
+| 2 | `curve` | `app/shared/spln_db.cpp:1806` | builder |
+| 2 | `point` | `app/shared/spln_db.cpp:1815` | builder |
+| 2 | `t` | `app/shared/spln_db.cpp:1816` | builder |
+| 2 | `Save_Hermite` | `app/shared/spln_db.cpp:1834` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1834` | builder: parameter of Save_Hermite |
+| 2 | `entry` | `app/shared/spln_db.cpp:1834` | builder: parameter of Save_Hermite |
+| 2 | `Save_Color` | `app/shared/spln_db.cpp:1872` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1872` | builder: parameter of Save_Color |
+| 2 | `entry` | `app/shared/spln_db.cpp:1872` | builder: parameter of Save_Color |
+| 2 | `Save_Blend` | `app/shared/spln_db.cpp:1877` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:1877` | builder: parameter of Save_Blend |
+| 2 | `entry` | `app/shared/spln_db.cpp:1877` | builder: parameter of Save_Blend |
+| 2 | `cload` | `app/shared/spln_db.cpp:1947` | builder: parameter of Load_Key_Names |
+| 2 | `names` | `app/shared/spln_db.cpp:1947` | builder: parameter of Load_Key_Names |
+| 2 | `count` | `app/shared/spln_db.cpp:1955` | builder |
+| 2 | `name` | `app/shared/spln_db.cpp:1959` | builder |
+| 2 | `for` | `app/shared/spln_db.cpp:1961` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:1975` | builder: parameter of Load_Entry |
+| 2 | `Load_Curve` | `app/shared/spln_db.cpp:2016` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:2016` | builder: parameter of Load_Curve |
+| 2 | `entry` | `app/shared/spln_db.cpp:2016` | builder: parameter of Load_Curve |
+| 2 | `Load_Linear` | `app/shared/spln_db.cpp:2033` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:2033` | builder: parameter of Load_Linear |
+| 2 | `entry` | `app/shared/spln_db.cpp:2033` | builder: parameter of Load_Linear |
+| 2 | `curve` | `app/shared/spln_db.cpp:2035` | builder |
+| 2 | `looping` | `app/shared/spln_db.cpp:2036` | builder |
+| 2 | `count` | `app/shared/spln_db.cpp:2041` | builder |
+| 2 | `for` | `app/shared/spln_db.cpp:2045` | builder |
+| 2 | `point` | `app/shared/spln_db.cpp:2046` | builder |
+| 2 | `t` | `app/shared/spln_db.cpp:2047` | builder |
+| 2 | `extra` | `app/shared/spln_db.cpp:2048` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:2063` | builder: parameter of Load_Hermite |
+| 2 | `entry` | `app/shared/spln_db.cpp:2063` | builder: parameter of Load_Hermite |
+| 2 | `Load_Color` | `app/shared/spln_db.cpp:2102` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:2102` | builder: parameter of Load_Color |
+| 2 | `entry` | `app/shared/spln_db.cpp:2102` | builder: parameter of Load_Color |
+| 2 | `name` | `app/shared/spln_db.cpp:2104` | builder |
+| 2 | `suffix` | `app/shared/spln_db.cpp:2107` | builder |
+| 2 | `Load_Blend` | `app/shared/spln_db.cpp:2116` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:2116` | builder: parameter of Load_Blend |
+| 2 | `entry` | `app/shared/spln_db.cpp:2116` | builder: parameter of Load_Blend |
+| 2 | `name` | `app/shared/spln_db.cpp:2129` | builder |
+| 2 | `cload` | `app/shared/spln_db.cpp:2145` | builder: parameter of Read_String |
+| 2 | `string` | `app/shared/spln_db.cpp:2145` | builder: parameter of Read_String |
+| 2 | `Write_String` | `app/shared/spln_db.cpp:2167` | builder |
+| 2 | `csave` | `app/shared/spln_db.cpp:2167` | builder: parameter of Write_String |
+| 2 | `string` | `app/shared/spln_db.cpp:2167` | builder: parameter of Write_String |
 | 2 | `spln_db.h` | `app/shared/spln_db.h:34` | d24: header of the client's app\shared\spln_db.cpp (assert __FILE__) |
 | 2 | `SplineParamsStruct` | `app/shared/spln_db.h:49` | the four parameters an entry carries from the file (+0x10, copied as one) |
 | 2 | `SplineEntryClass` | `app/shared/spln_db.h:55` | one named spline (0x4C bytes, ctor 0x489050); the client names no class |
@@ -28268,22 +28373,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find` | `app/shared/spln_db.h:162` | lookup by name (0x486BB0, assert 'spline_name != NULL') |
 | 2 | `Clear_Entries` | `app/shared/spln_db.h:166` | deletes the entries (0x487190) |
 | 2 | `Free_Key_Names` | `app/shared/spln_db.h:168` | deletes the key names but entry 0 (0x487360) |
-| 2 | `Save_Chunks` | `app/shared/spln_db.h:170` | the save side (0x487B20, 0x487E70, 0x487F00, 0x4881F0, 0x4883A0, 0x488FB0): chunk 0x800, 0x808, one 0x811 per entry |
+| 2 | `Save_Chunks` | `app/shared/spln_db.h:170` | the save side (0x487B20, 0x487E70; the rest is file-static): chunk 0x800, 0x808, one 0x811 per entry |
 | 2 | `csave` | `app/shared/spln_db.h:172` | builder: parameter of Save_File_Header |
-| 2 | `csave` | `app/shared/spln_db.h:172` | builder: parameter of Save_File_Header |
-| 2 | `Resolve` | `app/shared/spln_db.h:177` | checks the colour and blend entries' components and hides the colour components (0x487660) |
-| 2 | `Load_Chunks` | `app/shared/spln_db.h:179` | the chunks after the file's opening (0x488500) |
-| 2 | `Load_Header` | `app/shared/spln_db.h:181` | chunk 0x800 into a static record (0x4887F0) |
-| 2 | `Load_Entry` | `app/shared/spln_db.h:183` | one chunk 0x810 / 0x811 (0x488870) |
-| 2 | `Load_Hermite` | `app/shared/spln_db.h:185` | a Hermite curve's keys and tangents (0x488DC0) |
-| 2 | `Read_String` | `app/shared/spln_db.h:187` | a length-prefixed string (0x488F20) |
-| 2 | `ShowHidden` | `app/shared/spln_db.h:190` | +0x000, the name iteration (0x4869C0) returns hidden entries too when set |
-| 2 | `Entries` | `app/shared/spln_db.h:192` | the entries by CRC::String(name) |
-| 2 | `KeyNames` | `app/shared/spln_db.h:194` | chunk 0x808's names; entry 0 is NULL |
-| 2 | `Filename` | `app/shared/spln_db.h:196` | the assert 'database_filename' names the argument kept here |
-| 2 | `CurrentNode` | `app/shared/spln_db.h:198` | +0x844, the name iteration's node (0x4869C0, 0x486A40) |
-| 2 | `HasSplines` | `app/shared/spln_db.h:200` | set when an entry is added |
-| 2 | `MailslotHandle` | `app/shared/spln_db.h:202` | the mailslot "\\.\mailslot\G\SplineDatabaseUpdate" (0x486AD0) |
+| 2 | `Resolve` | `app/shared/spln_db.h:173` | checks the colour and blend entries' components and hides the colour components (0x487660) |
+| 2 | `Load_Chunks` | `app/shared/spln_db.h:175` | the chunks after the file's opening (0x488500) |
+| 2 | `Load_Header` | `app/shared/spln_db.h:177` | chunk 0x800 into a static record (0x4887F0) |
+| 2 | `cload` | `app/shared/spln_db.h:178` | builder: parameter of Load_Header |
+| 2 | `ShowHidden` | `app/shared/spln_db.h:180` | +0x000, the name iteration (0x4869C0) returns hidden entries too when set |
+| 2 | `Entries` | `app/shared/spln_db.h:182` | the entries by CRC::String(name) |
+| 2 | `KeyNames` | `app/shared/spln_db.h:184` | chunk 0x808's names; entry 0 is NULL |
+| 2 | `Filename` | `app/shared/spln_db.h:186` | the assert 'database_filename' names the argument kept here |
+| 2 | `CurrentNode` | `app/shared/spln_db.h:188` | +0x844, the name iteration's node (0x4869C0, 0x486A40) |
+| 2 | `HasSplines` | `app/shared/spln_db.h:190` | set when an entry is added |
+| 2 | `MailslotHandle` | `app/shared/spln_db.h:192` | the mailslot "\\.\mailslot\G\SplineDatabaseUpdate" (0x486AD0) |
 | 2 | `StarClass::Render` | `app/shared/stars.cpp:34` | builder |
 | 2 | `rinfo` | `app/shared/stars.cpp:34` | builder: parameter of StarClass::Render |
 | 2 | `max_polys` | `app/shared/stars.cpp:34` | builder: parameter of StarClass::Render |
@@ -34831,6 +34933,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SplineFileHeaderStruct` | `app/shared/spln_db.cpp:17` | agree qwen+sonnet |
 | 3 | `Copy_String` | `app/shared/spln_db.cpp:26` | agree qwen+sonnet |
 | 3 | `SplineEntryHeaderStruct` | `app/shared/spln_db.cpp:33` | agree qwen+sonnet |
+| 3 | `Load_Key_Names` | `app/shared/spln_db.cpp:1688` | agree qwen+sonnet |
+| 3 | `Load_Entry` | `app/shared/spln_db.cpp:1689` | agree qwen+sonnet |
+| 3 | `Load_Hermite` | `app/shared/spln_db.cpp:1692` | agree qwen+sonnet |
+| 3 | `Read_String` | `app/shared/spln_db.cpp:1695` | agree qwen+sonnet |
+| 3 | `Load_Key_Names` | `app/shared/spln_db.cpp:1947` | agree qwen+sonnet |
+| 3 | `Load_Entry` | `app/shared/spln_db.cpp:1975` | agree qwen+sonnet |
+| 3 | `Load_Hermite` | `app/shared/spln_db.cpp:2063` | agree qwen+sonnet |
+| 3 | `Read_String` | `app/shared/spln_db.cpp:2145` | agree qwen+sonnet |
 | 3 | `Get_Type` | `app/shared/spln_db.h:116` | agree qwen+sonnet |
 | 3 | `Get_Curve` | `app/shared/spln_db.h:120` | agree qwen+sonnet |
 | 3 | `b` | `app/shared/spln_db.h:123` | agree qwen+sonnet |
@@ -34840,17 +34950,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Curve` | `app/shared/spln_db.h:152` | agree qwen+sonnet |
 | 3 | `Get_Keys` | `app/shared/spln_db.h:154` | agree qwen+sonnet |
 | 3 | `Clear_Entries` | `app/shared/spln_db.h:167` | agree qwen+sonnet; was Free_Splines |
-| 3 | `Save_Entry` | `app/shared/spln_db.h:173` | agree qwen+sonnet: neutral (an entry's header, name, description and curve inside chunk 0x811; inline in Save_Entry, no client copy) |
-| 3 | `Load_Header` | `app/shared/spln_db.h:182` | agree qwen+sonnet: neutral, what it reads |
-| 3 | `Load_Entry` | `app/shared/spln_db.h:184` | agree qwen+sonnet |
-| 3 | `Load_Hermite` | `app/shared/spln_db.h:186` | agree qwen+sonnet |
-| 3 | `Read_String` | `app/shared/spln_db.h:188` | agree qwen+sonnet |
-| 3 | `ShowHidden` | `app/shared/spln_db.h:191` | agree qwen+sonnet |
-| 3 | `Entries` | `app/shared/spln_db.h:193` | agree qwen+sonnet; was Splines |
-| 3 | `KeyNames` | `app/shared/spln_db.h:195` | agree qwen+sonnet |
-| 3 | `Filename` | `app/shared/spln_db.h:197` | agree qwen+sonnet |
-| 3 | `CurrentNode` | `app/shared/spln_db.h:199` | agree qwen+sonnet; was Iterator |
-| 3 | `MailslotHandle` | `app/shared/spln_db.h:203` | agree qwen+sonnet; was Mailslot |
+| 3 | `Load_Header` | `app/shared/spln_db.h:178` | agree qwen+sonnet: neutral, what it reads |
+| 3 | `ShowHidden` | `app/shared/spln_db.h:181` | agree qwen+sonnet |
+| 3 | `Entries` | `app/shared/spln_db.h:183` | agree qwen+sonnet; was Splines |
+| 3 | `KeyNames` | `app/shared/spln_db.h:185` | agree qwen+sonnet |
+| 3 | `Filename` | `app/shared/spln_db.h:187` | agree qwen+sonnet |
+| 3 | `CurrentNode` | `app/shared/spln_db.h:189` | agree qwen+sonnet; was Iterator |
+| 3 | `MailslotHandle` | `app/shared/spln_db.h:193` | agree qwen+sonnet; was Mailslot |
 | 3 | `PointGroup` | `app/shared/stars.h:57` | agree qwen+sonnet |
 | 3 | `Set_Budget` | `app/shared/stars.h:84` | agree qwen+sonnet |
 | 3 | `Layers` | `app/shared/stars.h:89` | agree qwen+sonnet |
@@ -35013,7 +35119,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed | 2647 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 997 |
+| thunk probable | 996 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -35761,7 +35867,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `SafePtrBase::SafePtrBase` | `app/shared/safe_ptr.cpp:15` |
 | probable | `SafePtrBase::~SafePtrBase` | `app/shared/safe_ptr.cpp:20` |
 | probable | `Save_File_Header` | `app/shared/spln_db.h:172` |
-| probable | `Save_Key_Names` | `app/shared/spln_db.h:172` |
 | probable | `Save_Options` | `app/client/option.h:102` |
 | probable | `Save_User_Keys` | `app/client/control_keys_manager.h:147` |
 | probable | `ScriptedMovieTaskClass::Initialize` | `app/client/tasks/tsk_smovie.cpp:107` |
@@ -35877,7 +35982,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `SpaceClientOptionsClass::Add_Camera_Mode` | `app/client/soptions.cpp:91` |
 | probable | `SplineDatabaseClass::Delete_Spline` | `app/shared/spln_db.cpp:963` |
 | probable | `SplineDatabaseClass::Open_Database` | `app/shared/spln_db.cpp:70` |
-| probable | `SplineDatabaseClass::Save_File_Header` | `app/shared/spln_db.cpp:1714` |
+| probable | `SplineDatabaseClass::Save_File_Header` | `app/shared/spln_db.cpp:1718` |
 | probable | `SplitStringFontClass` | `app/shared/split_string_font.h:30` |
 | probable | `Split_String` | `app/shared/split_string.h:30` |
 | probable | `StarClass` | `app/shared/stars.h:43` |
