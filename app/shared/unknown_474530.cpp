@@ -46,8 +46,44 @@
 	// NAME 1: unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only
 
 
-// NAME 1: unknown; draws triangles of the land under a projector (0x477E20, its vector by value)
-static void Unknown_477E20(std::vector<Vector3> verts);	// NAME 1 neutral [verts 2 builder]: draws the projected triangles
+// 0x477E20: the projected triangles as a dynamic FVF 0x252 list (at most 30000 vertices), raised 3 units where the device
+// has no z bias, drawn with z bias 1. File-static: Render calls 0x477E20 with no incremental thunk (0x4771BA); defined
+// before Render, it is emitted right after it, ahead of Render's atexit stubs 0x4781B0 / 0x4781E0, as in the client
+static void Unknown_477E20(std::vector<Vector3> verts)	// NAME 1 neutral [verts 2 builder]: unknown; draws triangles of the land under a projector (its vector by value)
+{
+	int vertex_count = (int)WWMath::Min((float)verts.size(), 30000.0f);
+	int polygon_count = vertex_count / 3;
+	float z_offset = 0.0f;
+	if (!DX8Wrapper::Get_Current_Caps()->Support_ZBias()) {
+		z_offset = 3.0f;
+	}
+	DynamicIBAccessClass ib(BUFFER_TYPE_DYNAMIC_DX8, vertex_count);
+	{
+		DynamicIBAccessClass::WriteLockClass lock(&ib);
+		unsigned short *indices = lock.Get_Index_Array();
+		for (int i = 0; i < vertex_count; i++) {
+			*indices++ = (unsigned short)i;
+		}
+	}
+	DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, vertex_count);
+	{
+		DynamicVBAccessClass::WriteLockClass lock(&vb);
+		unsigned char *vertices = (unsigned char *)lock.Get_Formatted_Vertex_Array();
+		const FVFInfoClass &fi = vb.FVF_Info();
+		int n = 0;
+		for (std::vector<Vector3>::iterator it = verts.begin(); it != verts.end(); it++) {
+			*(Vector3 *)(vertices + fi.Get_Location_Offset()) = Vector3((*it).X, (*it).Y, (*it).Z + z_offset);
+			vertices += fi.Get_FVF_Size();
+			if (++n >= vertex_count) break;
+		}
+	}
+	DX8Wrapper::Set_Index_Buffer(ib, 0);
+	DX8Wrapper::Set_Vertex_Buffer(vb);
+	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 1);
+	DX8Wrapper::Draw_Triangles(0, (unsigned short)polygon_count, 0, (unsigned short)vertex_count);
+	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 0);
+}
+
 
 // NAME 2: a quad's four corners at a height into the sea's vertex list. A macro: Render 0x474B30 inlines all 36 Adds and
 // calls the DX8 setters at its end out of line; through an inline function the extra level leaves the Adds out of line
@@ -329,43 +365,6 @@ void LandClass::Render(RenderInfoClass &rinfo)
 			DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 0);
 		}
 	}
-}
-
-// 0x477E20: the projected triangles as a dynamic FVF 0x252 list (at most 30000 vertices), raised 3 units where the device
-// has no z bias, drawn with z bias 1
-static void Unknown_477E20(std::vector<Vector3> verts)	// NAME 1 neutral [verts 2 builder]: as above
-{
-	int vertex_count = (int)WWMath::Min((float)verts.size(), 30000.0f);
-	int polygon_count = vertex_count / 3;
-	float z_offset = 0.0f;
-	if (!DX8Wrapper::Get_Current_Caps()->Support_ZBias()) {
-		z_offset = 3.0f;
-	}
-	DynamicIBAccessClass ib(BUFFER_TYPE_DYNAMIC_DX8, vertex_count);
-	{
-		DynamicIBAccessClass::WriteLockClass lock(&ib);
-		unsigned short *indices = lock.Get_Index_Array();
-		for (int i = 0; i < vertex_count; i++) {
-			*indices++ = (unsigned short)i;
-		}
-	}
-	DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, vertex_count);
-	{
-		DynamicVBAccessClass::WriteLockClass lock(&vb);
-		unsigned char *vertices = (unsigned char *)lock.Get_Formatted_Vertex_Array();
-		const FVFInfoClass &fi = vb.FVF_Info();
-		int n = 0;
-		for (std::vector<Vector3>::iterator it = verts.begin(); it != verts.end(); it++) {
-			*(Vector3 *)(vertices + fi.Get_Location_Offset()) = Vector3((*it).X, (*it).Y, (*it).Z + z_offset);
-			vertices += fi.Get_FVF_Size();
-			if (++n >= vertex_count) break;
-		}
-	}
-	DX8Wrapper::Set_Index_Buffer(ib, 0);
-	DX8Wrapper::Set_Vertex_Buffer(vb);
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 1);
-	DX8Wrapper::Draw_Triangles(0, (unsigned short)polygon_count, 0, (unsigned short)vertex_count);
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 0);
 }
 
 // The strips run forward and back on alternate rows (an int flag); the edge buffers' fans per side
