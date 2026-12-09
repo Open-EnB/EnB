@@ -1841,6 +1841,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocated_Size'): ('out of line',
         "the same bucket sum's own copy 0x53F200 (FastAllocatorGeneral::Get_Fast_Allocated_Size, frameint.cpp), "
         "inlined in 0x6A1180 (exact)"),
+    ('app/shared/kv_encoder.cpp', 'Type_Name'): ('library layer',
+        "the per-type name KVPairTemplateClass<Matrix3D> / <AccelClass>::Get_Type_Name return (0x4B2740 / 0x4B3460, "
+        "exact, thunk-named), one of strconv_lib.h's Type_Name family; the literals sit beside 'Vector3' in .rdata"),
     ('app/common/pal_mgr.cpp', 'Sample_Palette'): ('shape at 2 sites',
         "the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette "
         "0x848A10 (both exact; their address comments are missing, so the register sees no holder)"),
