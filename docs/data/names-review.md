@@ -4746,7 +4746,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6437A0` | `app/client/sbaseview.h:169` | untagged neutral name |
 | 1 | `state` | `app/client/sbaseview.h:170` | neutral |
 | 1 | `Unknown_640110` | `app/client/sbaseview.h:170` | untagged neutral name |
-| 1 | `Unknown_Kind` | `app/client/sbaseview.h:171` | neutral (D10): the third light key as 0x640810 inlines it (an inline level: it moves 0x640810's budget to the client's out-of-line calls; 0x640D80 has its own setne form) (inline in ui_starbase.cpp: it reads the room, sbase_info.h's) |
+| 1 | `Unknown_Kind` | `app/client/sbaseview.h:171` | neutral (D10): the third light key as 0x640810 inlines it (inline in ui_starbase.cpp, its D302 mark is there; 0x640D80 has its own setne form; it reads the room, sbase_info.h's) |
 | 1 | `Unknown_640810` | `app/client/sbaseview.h:172` | untagged neutral name |
 | 1 | `Unknown_640CC0` | `app/client/sbaseview.h:173` | untagged neutral name |
 | 1 | `a` | `app/client/sbaseview.h:174` | neutral |

@@ -1539,8 +1539,8 @@ static const char *Unknown_B90F4C[4][10] = {	// NAME 1: neutral (D10)
 };
 
 // 0x6A2120: the starbase interface's model name: the index's name in +0x1B4's column, '3' or '2' added by the
-// entry 0x698730 finds; the plain name when no such model exists (the dead size() reads after each return: the
-// client's inline budget, _Tidy out of line and _Eos inline in the last string constructor)
+// entry 0x698730 finds; the plain name when no such model exists (_Tidy out of line and _Eos inline in the last
+// string constructor, as the client's)
 std::string StarbaseViewClass::Unknown_6A2120(int index)
 {
 	std::string name;
