@@ -744,8 +744,6 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
      - **The hash containers (binary.md 5.14):** the buckets' allocator name (`_Bucket_allocator` is ours; every form and dictionary tried is at chance, value-type and two-argument allocators included): untried is `std::allocator<T>` as a second template argument.
      - **More rounds:** `combosearch.py run` with a wider vocabulary (the open classes with 5+ sure slots first), then a blind method round over the newly named classes only (`tier2_methods.py`; the older classes are at 8 hits for 3 by chance). n5m5's 8 probable names are not in the source (over a third false). The retail names waiting for a typed pass: UIMeshClass::Get_Sub_Object_By_Name -> Get_Sub_Object (about 110 callers, RenderObjClass has the old name too); PxBoxCallback::Add_Filter -> Set_Filter (0x450A30 has that name). The payment types' enum behind `vector<PaymentTypeEnum>` (12 slots at 0x603E90-0x60BF10, no two-word name fits).
      - **File names:** `client/unknown_798ae0` (NullCameraControllerClass: sorts between camctrl_tractor and camera_manager; no name has evidence); the packet files out of alphabetical order (`.work/run-2026-11-27-night/pkorder-proposals.md`: 13 rows marked H, a window plus a stem guess; the packets' folder groups are the user's first); the other unknown-named file stems as their classes get names (D289); the multi-class files' CRT initialiser count against binary.md §5.5's object gap.
-   * **spln_db.cpp 0x488870 Load_Entry** (parked): find the client's own split of the function first (the 103-row form was rejected: a member and a 58-line helper with no client evidence).
-   * **Names, types and declarations:** ChatPanelInterface::Unknown_694AA0 (returns the +0x104 options window by RefCountPtr) wants its client name (`tryname.py`; missed: Get_Options_Window, Get_Chat_Options, Get_Window, Get_Options_UI, Peek_Options_Window); AttribValueFunctionClass (off the order, no candidate). Redundant casts: `(X *)` on the `As_...()` slots that already return X (ui_inv, ui_scut, cpacket and others); soundlib.cpp's SoundAccessClass / Sound3DAccessClass puns. NavigationDataClass's Unknown08 / 0C / 10 / 14 are NavigationPacketClass's Signature / PlayerHasVisited / NavType / IsHuge: name them so. Check whether a dead read that only holds a shared COMDAT another object also emits can go as a D66 (i) move.
    * **The end-to-end harness:** (a) recordings 2 to 6 (`/list`) have no scenario: one `playN.scn` each, on retail first (the expected result), then ours. (b) Gadget positions come from a hand-kept table (tools/harness/e2e/gadgets.txt): a proxy-side lookup. (c) The in-world `wait-quiet proxy` steps pass on their minimum when a window opens no file: a draw-count-stable event from the proxy. (d) `expect-ink` for the vendor and jobs lists (sb_vendor, sb_jobs). (e) Windows no scenario names: ui_pterm / ptmis / ptnew / ptppl, ui_manu_util, ui_avatar_dialog, ui_interrupt, ui_symbolchat, ui_skill_info. (f) Check whether the target's nameplate in space still is missing on ours in play1 / play1_windows. (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
    * **D283, the client's header strings and include spellings:** (a) tools: compile each app file from its project folder (`e:\build\beta\G\app\<project>`, the folder names source-paths.txt gives) with that project's relative `/I` list, in vc6.py / verify.py / build.py and dsp.py's per-folder projects (dsp.py is the nearest hook); (b) per project, the `#include` lines spelt as the client's strings show (slashes included; line-neutral, or asserts move); (c) measure with a full verify and `pairs_cmp.py`; land under D240 / D246. The client's `__FILE__` spellings against ours per function: `.work/coord/include-routes-2026-12-06.tsv` (no row proves a different include set or order for a target). First case, to check: cpacket.cpp and pkmessageline.cpp have `..\shared\duration.h` (a bare "duration.h") where ui_cpit / ui_missn / skill_data have `..\shared/duration.h`, so something in cpacket.cpp may include it before client.h does.
    * **Sibling leads:** rerun `python tools/re/siblings.py --all-parked` on today's parked functions (the 2026-11-21 list is used up: its tiers 0 and 1 are exact or parked again). A lead is new evidence under D271 only when attempts.py shows the form untried.
@@ -753,7 +751,6 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    * **ui_registration.cpp 0x5FBD30, 0x600000 and cpacket.cpp 0x73B150** (residue in item 10, forms in attempts.py; the `c_str()` argument lever has no site left): 0x73B150's panel reads at the sites are against the client's prologue stores 0x73B2E4-0x73B313: restore the locals once a form has the client's frame. Unevidenced layers to replace with the client's source: cpacket's Group_Status (the client calls 0x73F680 out of line), the `auto_inline(off)` on 0x5F8EA0 and 0x5F2950 (the client calls both out of line).
    * **D240, the match audit:** docs/data/match-audit.md is of 2026-11-19: regenerate it (`matchaudit.py workaround`, `budget`, `history`, `table`; its pad class should read docs/data/pad-held.json, both symbol pads are gone). Left: class (3), contradicted (a client.exe form not yet applied, an assert / FAIL_IF text, RTTI or class-methods, that drops the pair when applied; batch, one compile per form); the `unstable` pairs. The dead reads are item 0b's register.
    * **e2e (recordings 7 and 9):** `_play7` is no handoff check (the user: long idle at one starbase); the user offers a new recording without idle periods to replace it. `_play9.scn`'s header says the client sends STARBASE_AVATAR_CHANGE in sector 10701: check it in a run's log (the recording carries none). Candidate antprox item: a request-gated replay (a recorded reply held until its request).
-   * **OrbitalManagerClass's constructor 0x4F3250 (P-SM1-2):** give it a two-slot abstract callback base (shared by MainViewOrbitalCallbackClass and ScriptedMovieOrbitalCallbackClass) and check whether its first parameter is `ClientClass *`: scriptedmovie.cpp casts both arguments today and the current signature is off the thunk order. The base alone compiles to the same bytes; the loss it once showed, frameint 0x53EB00, is pad-held (key parity).
    * **symbols.json 0x565F60 (and its thunk 0x4105DC):** named DynamicScreenMeshClass::Set_Aspect; it is ChatPanelInterface::Set_Window (ui_chat_panel.h).
    * **Client item properties, slot +0x08 (`Unknown_08`):** neutral; search its callers outside 0x530000-0x570000 before naming it (low priority).
    * **Class names still open:** UIAnalyzeClass (AnalyzeInterface, AnalysisInterface, AnalyzerInterface, DismantleInterface miss the thunk order); Unknown86CRecordClass, influence.cpp's base (InfluenceClass, ClientInfluenceClass miss: do not rename to them).
@@ -764,21 +761,12 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
      `this` in memory, frame 0x3C against 0x38), landdmap 0x468920 (frame 0x8C against 0x90: the client builds both Vector3 temporaries and copies them with integer moves),
      unique_design_id_lookup 0x500760 (inline budget).
    * **htmlview:** a harness test for HTMLViewer::Parse 0x7710D0 (no test program covers it; the function itself is parked).
-   * **avatar.cpp 0x782FF0:** the tail reads `Unknown0C0` through a raw `HAnimClass **`: give the member its real type.
    * **Character creation, not covered by `ui_charcreate`** (check the .scn first): the negative swatch, the secret decals, the server's
      error answers to GLOBAL_CREATE_CHARACTER (LoginTask +0x1090, errors 8-13).
-   * **LegoClass slot +0x3C** takes `const std::string &` (client_lego_root.cpp passes `(int)&data`): retype it with a symbols_named.json
-     `replaces` row for 0x72CBF0, which is lost under its old name otherwise.
-   * **0x51F8E0** (7 bytes, no callers, stores RefCountClass's vtable; between dynamic_window_vertical and client_item_property): check which
-     of the two objects emits this out-of-line inline destructor.
-   * **Unknown_671300Class's second constructor argument** (0x671300, 0x671410) is a `RenderObjClass *` (both hand it to UVControllerClass):
-     retype it and drop the `(int)` casts (ui_cpit, acticon, gd_buffgadg).
    * **symbols.json names 0x58A640 `MeshClass::Set_Name`**: it is DynamicWindowInterface::Get_Center (it calls DynamicWindowClass::Get_Center
      on +0x88): a symbols_named.json row.
    * **antprox's replay does not echo CLIENT_CHAT_REQUEST 0x00A3** (antprox repo; check it still holds).
    * **Starbase render stalls:** check whether `_play7` still shows ours-only stalls over 5 s (starbase view into WW3D::Render).
-   * **ui_interrupt.cpp:** its local inline `operator >` and `Millisecond` are marked as duration.h's: check whether they can move into
-     app/shared/duration.h with no pair lost.
    * **Score snapshots in comments:** "NOT EXACT: 0.93" figures (`grep -rnE 'NOT EXACT.{0,30}0\.[0-9][0-9]' app`): re-measure or drop the
      numbers at each file's next edit.
    * **wlib 0x8B6FE0** (no callers, between Wstring::get(void) 0x8B6FC0 and get(uint32) 0x8B7000, same code as the first) has no symbol of
@@ -805,30 +793,23 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    * **Names still off the thunk order, to search as families:** KVEncoder's Add_* slots, String_To_Value (59 slots), KVPairTemplateClass's and DeltaValueAccessorClass's methods (24 to 30 slots each miss together: the template's own name or its arguments are wrong, search that first), MemberCallback's Is_Equal (23).
    * **Behaviour (test plan): play1, play1_windows and world_entry vary run to run:** run the default set three times at one head and compare
      those three scenarios' verdicts and draw-log signatures before calling a difference a landing's effect.
-   * **`std::vector<unsigned long>` is the client's `std::vector<int>`:** the thunk order puts all ten copies (0x4A0810-0x4A0BD0, 0x5C0970,
-     0x818B70, 0x818E90) at the `int` names and none at `unsigned long` (`.work/audit/thunkvec.py`). Retype the users together (selector,
-     SlotDataClass::Unknown30 / Unknown40 with `int` loop variables in 0x688B90, skillnam, tsk_movie, ui_mfd_extended_context_harvestable,
-     ui_trade, unknown_navlist, pk_player_object_relationship); a whole-app verify decides. ui_registration's `vector<int>` (0x603E90
-     onward) and `vector<long>` (0x604210 onward) are separate copies at neither name: 4-byte types of their own, probably enums.
    * **Small fixes:**
      - D302 marks missing: cpacket.cpp:402 and :2486, soundlib.cpp:179 / 183, unknown_7cef30.h:259; the register's 0x5615C0 row (ui_buff.cpp:190) is only a comment.
      - ui_symbolchat 0x64A9B0: one of its Add_Object calls is the overload 0x517690 in the client, 0x5175B0 in ours (same behaviour). sbaseview.cpp:1418: the client's memory sum calls texture, index, vertex; ours index, vertex, texture.
      - cameraeffects.cpp:83 declares 0x491550 locally: include unknown_490900.h. symbols_named.json lacks Split_String 0x4F9D90. accepted-corrections.json's 0x6D80A0 entry can go (fontsys and gauge3d hold the address).
      - Stale text: workflow.md's two notes on the removed aux pad (near lines 1948, 2789), the coordinator-pacing skill's pad sweeps (SKILL.md near lines 157, 221, 261, 349), packet-flow.md and library-matching.md where they cite finished section 4 items, decode-path.md:36 and library-matching.md:346 (the root object starts at 0x4A3B40), fontsys.h:86, ui_scan.cpp:1077 (0x60D750 is not its object's start), fp_tt.cpp:530, client_item_property_attribute.h's "Partial ... not yet rebuilt".
      - placements.py ignores its arguments (`--help` rewrites placements.md); regenerate docs/data/placements.md.
+     - Redundant `(X *)` casts on `As_...()` slots: 7 lines left in starmap_pip.cpp. slot_data.h's Unknown30 / Unknown40 can be named ShownIndices / ShownSlots.
+     - ui_registration's `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward) are at neither thunk name: 4-byte types of their own, probably enums.
      - clienttest could use basset.ini BASE-1091's Width= line.
 
-4. **The SGI hash_map's users (D87):** regain the three functions lost with the standalone `_Bucket_allocator` and
-   the removed specialisations, in libs/sgistl (the mismatches are in the inlined table code, not in their files), with no per-type `hash_map` /
-   `hashtable` specialisation: ~BuffDatabaseClass 0x677410, ControlKeysInstancesClass's constructor 0x71D2F0,
-   ~OptionManagerClass 0x7F1470 (its unwind map differs too: `unwind.py audit`).
+4. **The SGI hash_map's users (D87):** regain ~BuffDatabaseClass 0x677410 and ~OptionManagerClass 0x7F1470 (its unwind map differs
+   too: `unwind.py audit`) in libs/sgistl, with no per-type `hash_map` / `hashtable` specialisation. Both are exact once the bucket
+   allocator inherits `deallocate` from a base, but that form loses 19 addresses, mostly `hash_map()` constructors. The bucket vector's
+   members are off the thunk order: `_Bucket_allocator` is our name, the client's is unknown.
 
 5. **Land and the views (M2.4, D46):** the functions still not exact are in
-   [data/not-exact.md](data/not-exact.md). Besides them:
-   * HeightFieldClass's XSpacing / YSpacing / VScale (+0x0C): check whether one real Vector3 member can replace
-     heightfield.h's `Get_Spacing_Vector()` cast (0x46F120 copies the three as one by-value Vector3).
-   * unknown_56e170.cpp (ChatReplyInterface, 0x56E170-0x56F40F): check the name ui_chat_reply.cpp (D289; it sorts between
-     its neighbours ui_chat_panel_base and ui_chat_window). It is not part of ui_symbolchat.cpp (0x64A330-0x64B6D7).
+   [data/not-exact.md](data/not-exact.md).
 
 7. **The Fable-high queue** (D72's third step, after Opus medium and Opus high; by unlock value; scheduled every run while
    it holds items): only the distortion draw 0x9961E0, low priority. Lead: the vertex / index buffer accessors at function
