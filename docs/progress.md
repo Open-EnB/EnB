@@ -911,3 +911,10 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    (workflow.md §3.1.1's budget model) is the shared lead.
    AntaresProxy-Rust's build table (`crates/antprox/src/core/build.rs`): 249f8524 is labelled "the last EA client"; it is EA's 82663b2f plus Net-7's
    URL edits: correct the label, and add 82663b2f if EA's exe should be recognised.
+
+12. **Future work (shelved by the user, 2026-12-09): a two-stage exact build** (binary.md §5.15): a `build/2004-02-05`
+    branch with stand-ins of the objects the 2004-03-17 update changed (ui_registration, main.cpp's WinMain area,
+    pkdirlock's DirLock constructors, Packet_0074Class's constructors), linked incrementally, then master's objects
+    linked over it. Reaches the update's marks (under 30 KB of `.text`) and part of the thunk table's ~95 externals,
+    not the function order (measured). First: LINK 6.00's update rule on a VM; blocked for the old names until
+    `Unknown_DirLockStruct` and the DirLock class names are the client's.

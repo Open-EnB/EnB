@@ -1242,3 +1242,35 @@ local round n3c1 on the 143 classes it gives slots, 4 more (19 slots). The salte
 (threshold 1e-4, 0.008 expected false classes per run). export.py and rescore.py see such renames through the
 slot's `how` (`mangle.renamed`). With the second round (n3c2: UIPdaCargoClass -> PDACargoInterface), 15 classes
 and 86 slots; 13 of their 15 class-renames rows keep (UIManuClass, AvatarPipClass weak).
+
+### 5.15 A two-stage exact build (planned, shelved 2026-12-09)
+
+The user's idea (2026-12-09): reproduce retail's two links (§5) instead of one. A branch `build/2004-02-05` holds
+the code of the full link; the exact build links it with `/incremental:yes`, then recompiles master's objects (the
+2004-03-17 code) and links again incrementally over the first link's `.ilk`. Shelved by the user; the outline:
+
+1. **LINK 6.00's update rule, measured on a pool VM** (a small synthetic program): where an incremental link puts a
+   recompiled object's functions (old slot kept by name when it fits, or first fit from the start of the region; the
+   guests of §5's table say first fit for new COMDATs), what happens to a removed or renamed symbol's thunk (§5's six
+   doubled DirLock / Packet_0074 thunks say it stays), and whether the 64 KB thunk reserve takes the appended ones.
+2. **The branch** `build/2004-02-05` from master with stand-ins of the changed objects only, sized from the update's
+   marks (§5's table: slots and holes give each old contribution to 16 bytes): ui_registration (registration still
+   open, probably), main.cpp's WinMain and its neighbourhood (0x444240-0x445560), pkdirlock (the five DirLock
+   constructors without the parameter the update added), Packet_0074Class's constructors (0x8667A0, 0x866870). The
+   thunk table bounds the change: 7 new external symbols in the update (0x41962D-0x41964B).
+3. **`build.py link --program client-exact` in two stages**, measured with `imagediff.py` (D286).
+
+**What it can reach.** The update's marks (48 slots, 22 guests, 7 thunks, under 30 KB of `.text`) and part of the
+~95 externals §5.12 Q2 puts on the update's old names, which set the thunk table's split pointer and so the targets
+of the 81,747 rel32 that reach the table.
+
+**What it does not reach: the function order.** Measured 2026-12-09 at 3e4e4e4f1 (`fnorder.py --lib app`): none of
+the 96 out-of-order functions lies on any of the 72 off-rule contributions of `.work/linklayout/contributions.tsv`
+(guests, short or long slots); every one sits in a slot of up16(S + S/4) of its final size, as a single full link
+places it. Their causes are our emission order (STL and template instances, special members, adjustor thunks).
+
+**The blocker: the old names.** The six old thunks (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7) sit
+where LINK's hash put the February decorated names, so candidate old signatures can be tested
+(`tryname.py ADDR --name`). About 1,000 candidates for the five DirLock constructors (one parameter dropped,
+inserted or replaced; `.work/olddirlock.py`) gave no near hit: the names hold placeholders (`Unknown_DirLockStruct`,
+class names at NAME 2 / 3), so no candidate can hit until those are the client's. The appended slots have no window.
