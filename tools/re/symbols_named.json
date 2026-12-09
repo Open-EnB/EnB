@@ -5492,7 +5492,7 @@
  },
  {
   "address": "0x56CFA0",
-  "symbol": "?Type@?$MemberCallback@VOptionFontInterface@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@UBEABVtype_info@@XZ",
+  "symbol": "?Get_Type@?$MemberCallback@VOptionFontInterface@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@UBEABVtype_info@@XZ",
   "evidence": "ChatPanelInterface's font callback retyped to the client's sender: RTTI 0xB7D308 '.PBV?$MemberCallback@VOptionFontInterface@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@' (Type 0x56CFA0's descriptor), Sender_Type 0x56CF80 returns 0xB7D2E0 '.?AVOptionFontInterface@@'; the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
   "replaces": "?Type@?$MemberCallback@VInterfaceClass@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@UBEABVtype_info@@XZ"
  },
@@ -5510,7 +5510,7 @@
  },
  {
   "address": "0x56D0C0",
-  "symbol": "?Call@?$MemberCallback@VOptionFontInterface@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEXPAX0@Z",
+  "symbol": "?Execute@?$MemberCallback@VOptionFontInterface@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEXPAX0@Z",
   "evidence": "ChatPanelInterface's font callback retyped to the client's sender: RTTI 0xB7D308 '.PBV?$MemberCallback@VOptionFontInterface@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@' (Type 0x56CFA0's descriptor), Sender_Type 0x56CF80 returns 0xB7D2E0 '.?AVOptionFontInterface@@'; the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
   "replaces": "?Call@?$MemberCallback@VInterfaceClass@@VChatPanelInterface@@P82@AEXPAVOptionFontInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEXPAX0@Z"
  },
@@ -28720,14 +28720,14 @@
  },
  {
   "address": "0x5D7330",
-  "symbol": "??_EUIPetitionPlayerNameClass@@W3AEPAXI@Z",
+  "symbol": "??_EPetitionPlayerEntryInterface@@W3AEPAXI@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class PetitionPlayerEntryInterface (was UIPetitionPlayerEntryClass) lands in 6 of 10 slots, chance 1.4e-11 (proven)",
   "kind": "function",
   "replaces": "??_EUIPetitionPlayerEntryClass@@W3AEPAXI@Z"
  },
  {
   "address": "0x5D7340",
-  "symbol": "??_EUIPetitionPlayerNameClass@@WDI@AEPAXI@Z",
+  "symbol": "??_EPetitionPlayerEntryInterface@@WDI@AEPAXI@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class PetitionPlayerEntryInterface (was UIPetitionPlayerEntryClass) lands in 6 of 10 slots, chance 1.4e-11 (proven)",
   "kind": "function",
   "replaces": "??_EUIPetitionPlayerEntryClass@@WDI@AEPAXI@Z"
@@ -35865,21 +35865,21 @@
  },
  {
   "address": "0x5BF430",
-  "symbol": "??_EMFDInterface@@W3AEPAXI@Z",
+  "symbol": "??_EPlayerMFDInterface@@W3AEPAXI@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
   "kind": "function",
   "replaces": "??_EUnknown5BE4F0Class@@W3AEPAXI@Z"
  },
  {
   "address": "0x5BF440",
-  "symbol": "??_EMFDInterface@@WDI@AEPAXI@Z",
+  "symbol": "??_EPlayerMFDInterface@@WDI@AEPAXI@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
   "kind": "function",
   "replaces": "??_EUnknown5BE4F0Class@@WDI@AEPAXI@Z"
  },
  {
   "address": "0x5BF450",
-  "symbol": "??_EMFDInterface@@WIE@AEPAXI@Z",
+  "symbol": "??_EPlayerMFDInterface@@WIE@AEPAXI@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
   "kind": "function",
   "replaces": "??_EUnknown5BE4F0Class@@WIE@AEPAXI@Z"
@@ -37287,13 +37287,13 @@
  },
  {
   "address": "0x5A1100",
-  "symbol": "??_EInventoryInterface@@O3AEPAXI@Z",
+  "symbol": "??_ERObjInventoryInterface@@W3AEPAXI@Z",
   "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
   "replaces": "??_E?$UIInvStripOfClass@VRenderObjClass@@@@W3AEPAXI@Z"
  },
  {
   "address": "0x5A1110",
-  "symbol": "??_EInventoryInterface@@ODI@AEPAXI@Z",
+  "symbol": "??_ERObjInventoryInterface@@WDI@AEPAXI@Z",
   "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
   "replaces": "??_E?$UIInvStripOfClass@VRenderObjClass@@@@WDI@AEPAXI@Z"
  },
