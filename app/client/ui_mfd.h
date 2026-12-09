@@ -122,6 +122,7 @@ public:
 };
 
 // The items 0x5BE570 and 0x5BEA00 add (their sizes 0xC / 0x44 and 0x58 / 0xC)
+#include "ui_mfdm.h"
 
 void Unknown_5BF4B0();									// 0x5BF4B0 (the constructor's last: ui_mfd_extended_context.cpp's; 'fa_harvesting.ini' loaded)
 void Unknown_5BF4D0();									// 0x5BF4D0 (the destructor's: the same file unloaded)
@@ -146,7 +147,5 @@ public:
 	virtual void One_Time();							// 0x5BE570  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Unknown_90();							// 0x5BE860
 };
-
-#include "ui_mfdm.h"
 
 #endif

@@ -1,6 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mfdm.h, the multi-function display's items (the client's ui_mfdm.cpp
-// per its asserts; this header's name is provisional, NAME 1). Included at the end of ui_mfd.h (the client's
-// adjustor thunk order Target, MFD, Player in ui_mfd.obj, 0x5BF3D0-0x5BF450, needs it behind PlayerMFDInterface).
+// per its asserts; this header's name is provisional, NAME 1). Included by ui_mfd.h after UIMFDItemClass.
 #ifndef UI_MFDM_H  // NAME 1 [ui_mfdm.h]: provisional header name for ui_mfdm.cpp
 #define UI_MFDM_H
 
