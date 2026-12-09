@@ -64,7 +64,7 @@ ShortcutRangeGauge::~ShortcutRangeGauge()
 	Stop_Sound();
 }
 
-// NOT EXACT: order-only (explain.py: the same 224 instructions; the product's two factors commute, behaviour the client's, FN 2026-12-04); the turn's product takes 1 - distance / range before the frame time (6 rows)
+// 0x6A4020: the step is a local computed before the guarded closeness (the client evaluates the frame time first, CC2 2026-12-08)
 // 0x6A4020
 void ShortcutRangeGauge::Update(float distance, float range, int state, bool arg)
 {
@@ -95,7 +95,9 @@ void ShortcutRangeGauge::Update(float distance, float range, int state, bool arg
 		if (arg) Unknown_6A43D0(state);
 	} else {
 		if (Frame != 15) Frame = 15;
-		Angle += (1.0f - distance / range) * (WW3D::Get_Frame_Time() * 0.002f);
+		float step = WW3D::Get_Frame_Time() * 0.002f;	// NAME 2 builder: the turn per frame
+		float closeness = (range > 0.0f) ? 1.0f - distance / range : 0.0f;	// NAME 2 builder: the division guard of eff_line.cpp / eff_o.cpp; range > 0 already holds here (provisional, D246: the client's product order shows a test VC6 drops late)
+		Angle += step * closeness;
 		if (Angle > WWMATH_PI / 2) {
 			Angle = fmod(Angle, WWMATH_PI / 2);
 		}
