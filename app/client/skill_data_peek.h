@@ -17,7 +17,7 @@
 #include <string>
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_string.h"
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 #include "..\shared\g_assert.h"
 
 struct SkillLevelAvailabilityStruct;

@@ -26,7 +26,7 @@
 #include <string>
 #include "..\shared\g_assert.h"
 #include "matrix3d.h"
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 class KernelClass;
 class HeightMapClass;
 class RenderObjClass;

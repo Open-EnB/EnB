@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
-**	Interim placement (D137): the fonts in use and the string templates, out of fontdatabase.h: the client's fonttexture, unknown_51c800 and unknown_6ca0c0 objects have no
+**	Interim placement (D137): the fonts in use, the string templates and the ini colours / effects (ColorInfoStruct, EffectInfoStruct), out of fontdatabase.h: the client's fonttexture, unknown_51c800 and unknown_6ca0c0 objects have no
 **	<string> initialiser, so the header they took FontSys and its structs from reaches neither <string> nor hash_map.h.
 */
 #if defined(_MSC_VER)
@@ -22,9 +22,6 @@ struct FontStruct  // NAME 2: one of the fonts in use (0xC bytes)
 	StringClass Name;														// +0x04  // NAME 2: what Find_Font compares
 	float Scale;															// +0x08  // NAME 3 agree qwen+sonnet: Scale%d is copied in
 };
-
-struct ColorInfoStruct;		// fontdatabase.cpp (its TPoint3D<int> member instantiated after the INIT loaders, see the notes)
-struct EffectInfoStruct;	// fontdatabase.cpp
 
 struct FontSoundStruct  // NAME 2 [FontSoundStruct]: a string template's sound: the ini keys Sound*ID / Sound*Vol / Sound*Dur
 {
@@ -91,6 +88,42 @@ public:
 	StringClass MouseOver[4];												// +0xBC, MouseOver  // NAME 2: the ini key
 	StringClass MouseClick[4];												// +0xCC, MouseClick  // NAME 2: the ini key
 	StringClass EffectTriggered[4];											// +0xDC, EffectTriggered  // NAME 2: the ini key
+};
+
+// One COLOR-n / EFFECT-n section of the font ini files (FontDatabaseClass::Colors / Effects; FontSys's effects
+// read them, unknown_6ca0c0.cpp, unknown_6cce60.cpp). Defined once (audit 2026-11-29, item #2), here and not in fontdatabase.h:
+// retail's unknown_6ca0c0 object, which reads both, has no <string> initialiser (IMD2, 2026-12-09).
+struct ColorInfoStruct  // NAME 3 agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes)
+{
+	ColorInfoStruct() { Name = ""; RGB.X = RGB.Y = RGB.Z = 0; }	// NAME 2 builder: the struct's constructor (inline in fontdatabase.cpp's loaders)
+
+	StringClass Name;														// +0x00, ColorID (the table's key; the destructor 0x6BF1B0 is its)  // NAME 2: the ini key
+	TPoint3D<int> RGB;														// +0x04, RGB  // NAME 2: the ini key
+};
+
+struct EffectInfoStruct  // NAME 3 agree qwen+sonnet; was FontEffectStruct: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes)
+{
+	EffectInfoStruct()	// NAME 2 builder: the struct's constructor (inline in fontdatabase.cpp's loaders)
+	{
+		Name = "";
+		EffectType = 0;
+		Initial = 0;
+		Intensity = 1.0f;
+		Speed = 1.0f;
+		Time = 0;
+		Direction = 0;
+		Offset.X = 0;
+		Offset.Y = 0;
+	}
+
+	StringClass Name;														// +0x00, EffectID (the table's key; the destructor 0x6BF1D0 is its)  // NAME 2: the ini key
+	int EffectType;														// +0x04, EffectType through 0x6C25A0  // NAME 2: the ini key
+	float Initial;															// +0x08, Initial  // NAME 2: the ini key
+	float Intensity;														// +0x0C, Intensity  // NAME 3 agree qwen+sonnet: the ini key
+	float Speed;															// +0x10, Speed  // NAME 2: the ini key
+	float Time;															// +0x14, Time  // NAME 2: the ini key
+	int Direction;															// +0x18, Direction through 0x6C2460  // NAME 3 agree qwen+sonnet: the ini key
+	TPoint2D<float> Offset;													// +0x1C, Offset  // NAME 3 agree qwen+sonnet: the ini key
 };
 
 #endif

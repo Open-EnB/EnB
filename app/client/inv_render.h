@@ -17,7 +17,7 @@
 
 #include <string>
 #include "slot_data_render.h"
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 
 class FontSys;
 class InvDataClass;

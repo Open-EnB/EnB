@@ -6,7 +6,7 @@
 
 #include "sclient.h"
 #include "ui_inv.h"		// UIInvRobjStripClass, the strips of slots
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 
 class CheckGadgetClass;	// the check buttons (the tech level filters at +0x11C)
 class FontSys;		// fontmanager.h's text objects (+0x16C, +0x194)

@@ -16,7 +16,7 @@
 #include <string>
 #include <vector>
 #include "unknown_671300.h"
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 #include "..\..\wwlib\ref_ptr.h"
 
 class ClientClass;

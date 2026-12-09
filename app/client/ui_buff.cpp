@@ -10,7 +10,7 @@
 #include "gadget.h"
 #include "gd_uimesh.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 #include "..\audio\soundlib.h"
 #include "buff_database.h"
 #include "fontdatabase.h"

@@ -5,7 +5,7 @@
 
 #include <string>
 #include "ui_mfd.h"
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 
 class ScannerInterface;
 class ClientClass;
