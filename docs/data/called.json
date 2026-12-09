@@ -1606,6 +1606,9 @@
 "?Set_Color@SegmentedLineClass@@QAEXABVVector3@@@Z": [
 "0x969300"
 ],
+"?Set_Container@RenderObjClass@@UAEXPAV1@@Z": [
+"0x941C00"
+],
 "?Set_Coordinate_Range@Render2DClass@@QAEXABVRectClass@@@Z": [
 "0x96FD40"
 ],
