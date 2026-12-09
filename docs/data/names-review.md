@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4853 | 206 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6035 | 25 |
-| 2 | one namer's description of what it is or does | 13240 | 2936 |
+| 3 | two models agree, and the name follows the conventions | 6034 | 25 |
+| 2 | one namer's description of what it is or does | 13234 | 2936 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16274 | 4298 |
 
 ## For review (score 3 and below)
@@ -17640,9 +17640,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `dynamic_window_class.h` | `app/client/dynamic_window_class.h:18` | d24: header name assumed from the client's dynamic_window_class.cpp |
 | 2 | `recursive` | `app/client/dynamic_window_class.h:46` | builder: parameter of Remove_All |
 | 2 | `child` | `app/client/dynamic_window_class.h:47` | builder: parameter of Remove |
-| 2 | `Or_Flags` | `app/client/dynamic_window_horizontal.cpp:82` | builder: what it does (D185 variant: the returned copy keeps the client's second register) |
-| 2 | `dst` | `app/client/dynamic_window_horizontal.cpp:82` | builder: parameter of Or_Flags |
-| 2 | `bits` | `app/client/dynamic_window_horizontal.cpp:82` | builder: parameter of Or_Flags |
 | 2 | `box` | `app/client/dynamic_window_horizontal.cpp:200` | builder: parameter of HorizontalDynamicWindow::Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_horizontal.cpp:249` | builder: parameter of HorizontalDynamicWindow::Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_horizontal.cpp:273` | builder: parameter of HorizontalDynamicWindow::Set_Sort_Level |
@@ -17677,9 +17674,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Over` | `app/client/dynamic_window_move.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `x` | `app/client/dynamic_window_move.h:31` | builder: parameter of Is_Over |
 | 2 | `y` | `app/client/dynamic_window_move.h:31` | builder: parameter of Is_Over |
-| 2 | `Or_Flags` | `app/client/dynamic_window_multi_line_text.cpp:84` | builder: what it does (D185 variant: the returned copy keeps the client's second register) |
-| 2 | `dst` | `app/client/dynamic_window_multi_line_text.cpp:84` | builder: parameter of Or_Flags |
-| 2 | `bits` | `app/client/dynamic_window_multi_line_text.cpp:84` | builder: parameter of Or_Flags |
 | 2 | `DynamicWindowMultiLineTextClass::Is_Modified` | `app/client/dynamic_window_multi_line_text.cpp:129` | builder |
 | 2 | `DynamicWindowMultiLineTextClass::Get_Current_Size` | `app/client/dynamic_window_multi_line_text.cpp:166` | builder |
 | 2 | `DynamicWindowMultiLineTextClass::Get_Bounding_Box` | `app/client/dynamic_window_multi_line_text.cpp:171` | builder |
@@ -17711,9 +17705,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `recursive` | `app/client/dynamic_window_multi_line_text.h:59` | builder: parameter of Remove_All |
 | 2 | `Remove` | `app/client/dynamic_window_multi_line_text.h:60` | builder: +0x08 +0x08 0x51BE30 (G_ASSERT(0)) |
 | 2 | `child` | `app/client/dynamic_window_multi_line_text.h:60` | builder: parameter of Remove |
-| 2 | `Or_Flags` | `app/client/dynamic_window_render_object.cpp:33` | builder: what it does |
-| 2 | `dest` | `app/client/dynamic_window_render_object.cpp:33` | builder: parameter of Or_Flags |
-| 2 | `bits` | `app/client/dynamic_window_render_object.cpp:33` | builder: parameter of Or_Flags |
 | 2 | `box` | `app/client/dynamic_window_render_object.cpp:127` | builder: parameter of DynamicWindowRenderObjectClass::Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_render_object.cpp:164` | builder: parameter of DynamicWindowRenderObjectClass::Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_render_object.cpp:189` | builder: parameter of DynamicWindowRenderObjectClass::Set_Sort_Level |
@@ -17721,6 +17712,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `height` | `app/client/dynamic_window_render_object.cpp:257` | builder: the natural height |
 | 2 | `dynamic_window_render_object.h` | `app/client/dynamic_window_render_object.h:23` | d24: header name assumed from the client's dynamic_window_render_object.cpp |
 | 2 | `child` | `app/client/dynamic_window_render_object.h:42` | builder: parameter of Remove |
+| 2 | `Or_Flags` | `app/client/dynamic_window_render_object.h:44` | builder: ORs bits in, returns the result |
+| 2 | `dest` | `app/client/dynamic_window_render_object.h:44` | builder: parameter of Or_Flags |
+| 2 | `bits` | `app/client/dynamic_window_render_object.h:44` | builder: parameter of Or_Flags |
 | 2 | `box` | `app/client/dynamic_window_render_object.h:60` | builder: parameter of Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_render_object.h:64` | builder: parameter of Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_render_object.h:67` | builder: parameter of Set_Sort_Level |
@@ -17739,8 +17733,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `size` | `app/client/dynamic_window_toggle.h:51` | builder: parameter of size |
 | 2 | `gadget_event` | `app/client/dynamic_window_toggle.h:52` | the FAIL_IF's |
 | 2 | `State` | `app/client/dynamic_window_toggle.h:56` | the FAIL_IF's 'state' |
-| 2 | `dst` | `app/client/dynamic_window_vertical.cpp:82` | builder: parameter of Set_Bits |
-| 2 | `bits` | `app/client/dynamic_window_vertical.cpp:82` | builder: parameter of Set_Bits |
+| 2 | `new_flags` | `app/client/dynamic_window_vertical.cpp:86` | builder: the flags after the OR |
+| 2 | `new_flags` | `app/client/dynamic_window_vertical.cpp:106` | builder: the flags after the OR |
 | 2 | `box` | `app/client/dynamic_window_vertical.cpp:200` | builder: parameter of VerticalDynamicWindow::Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_vertical.cpp:249` | builder: parameter of VerticalDynamicWindow::Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_vertical.cpp:273` | builder: parameter of VerticalDynamicWindow::Set_Sort_Level |
@@ -30133,7 +30127,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Collection` | `app/client/dynamic_window_toggle.h:55` | agree qwen+sonnet: what it holds |
 | 3 | `Gadget` | `app/client/dynamic_window_toggle.h:58` | agree qwen+sonnet: what it holds |
 | 3 | `GadgetId` | `app/client/dynamic_window_toggle.h:59` | agree qwen+sonnet: what it holds |
-| 3 | `Set_Bits` | `app/client/dynamic_window_vertical.cpp:82` | agree qwen+sonnet; was Or_Flags: what it does (D185 variant: the returned copy keeps the client's second register) |
 | 3 | `flags` | `app/client/dynamic_window_vertical.h:24` | agree qwen+sonnet: +0x50 |
 | 3 | `flags` | `app/client/dynamic_window_vertical.h:31` | agree qwen+sonnet |
 | 3 | `flags` | `app/client/dynamic_window_vertical.h:32` | agree qwen+sonnet |
