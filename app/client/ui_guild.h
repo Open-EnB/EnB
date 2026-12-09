@@ -9,7 +9,7 @@
 #include <vector>
 #include <list>
 #include "ui_chat_panel_base.h"	// ChatPanelUIBase (not ui_chat_panel.h: sclient.cpp declares its own view of the chat panel)
-#include "..\packets\pkguildranknamesrequestclient.h"	// GuildRankNameStruct (the window's +0x180)
+#include "..\packets\guild_rank_name.h"	// GuildRankNameStruct (the window's +0x180)
 
 class GadgetClass;			// gadget.cpp's
 class GadgetSlider;			// gd_slider.h's

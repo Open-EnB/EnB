@@ -1,6 +1,11 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_registration.cpp. Notes at the end of the file.
 #include "..\..\wwlib\registry.h"
 #include "..\..\wwlib\ini.h"
+#include <map>
+#include <time.h>
+#include "intrface.h"
+#include "..\..\wwlib\ref_ptr.h"
+#include "ui_registration.h"
 #include "fontmanager.h"
 #include "sclient.h"
 #include "tasks\tsk_login.h"
@@ -8,20 +13,17 @@
 #include "avatar.h"
 #include "ui_combobox.h"
 #include "textgadg.h"
-#include <map>
-#include <vector>
 #include <algorithm>
 #include <stdlib.h>
 #include "ww3d.h"
 #include "..\shared\g_assert.h"
 #include <stdio.h>
 #include <stdarg.h>
-#include <string>
 #include "..\shared\auth_product.h"
-#include <time.h>
 #include <string.h>
 #include "..\..\wwlib\ref_ptr.h"
 #include "layer.h"
+#include "tutorial_manager.h"
 #include "assetmgr.h"
 #include "hanim.h"
 #include "texture.h"
@@ -32,9 +34,7 @@
 #include "fontdatabase.h"
 #include "fontsys_cursor.h"
 #include "local_interface_sort.h"
-#include "tutorial_manager.h"
 
-#include "ui_registration.h"
 #include "unknown_7cef30.h"
 inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
 // What the text gadgets get by field (their dynamic initializers open the object, 0x5EED20-0x5EF0A0), and the characters they also allow (client .data 0xB85ECC)
@@ -414,7 +414,7 @@ void RegistrationInterface::Unknown_5F1660()
 void RegistrationInterface::Update_Render()
 {
 	Unknown_5F2280();
-	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text++) {
+	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); ++text) {
 		(*text).second.Gadget->Update();
 	}
 	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();

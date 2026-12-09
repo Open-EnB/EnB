@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "the guild rank entry (GuildRankNameStruct) the guild packets and ui_guild.h share; PROVISIONAL file name (D137)"
+}

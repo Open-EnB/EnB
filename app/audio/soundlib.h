@@ -32,42 +32,9 @@ class AudibleSoundClass;
 class Sound3DClass;
 class WWAudioClass;
 
-class SoundDefinition  // NAME 5 thunk C: binary.md 5.11
-{
-public:
-	SoundDefinition(INIClass &ini, const char *section);					// 0x43D3E0  // NAME 5 thunk C [ini 2, section 2]: binary.md 5.11
-	SoundDefinition(const char *filename);									// 0x43DF90: one file, weight 0  // NAME 5 thunk C [filename 2]: binary.md 5.11
-	~SoundDefinition();															// 0x43E160  // NAME 5 thunk C: binary.md 5.11
+class SoundDefinition;
 
-	const char *Pick_Filename();												// 0x43E230: by weight  // NAME 2: what it does
-	AudibleSoundClass *Create_Sound(int mode);							// 0x43E360: 1 plays it, 2 plays and releases it  // NAME 2: what it does
-	Sound3DClass *Create_3D_Sound(const Matrix3D &tm, int mode, float scale);	// 0x43E530  // NAME 2: what it does
-	void Set_Volume(float volume) { Volume = volume; }							// NAME 3 agree qwen+sonnet: what it does
-	void Set_Type(int type) { Type = type; }										// NAME 3 agree qwen+sonnet: what it does
-	int Get_Type() { return Type; }											// read in Play_2D_Sound 0x43ED30  // NAME 3 agree qwen+sonnet: what it does
-
-	std::string Name;																// +0x00: the section name, upper case  // NAME 2: what it holds
-	std::vector<std::pair<std::string, int> > Files;					// +0x10: file and weight ("NULL" is "")  // NAME 3 agree qwen+sonnet: what it holds
-	int TotalWeight;																// +0x20  // NAME 3 agree qwen+sonnet: what it holds
-	int LoopCount;																	// +0x24, SoundLoopCount  // NAME 3 agree qwen+sonnet: the ini key
-	float DropOffRadius;															// +0x28, SoundDropOffRadius  // NAME 3 agree qwen+sonnet: the ini key
-	float MaxVolRadius;															// +0x2C, SoundMaxVolRadius  // NAME 3 agree qwen+sonnet: the ini key
-	float Priority;																// +0x30, SoundPriority  // NAME 3 agree qwen+sonnet: the ini key
-	float Volume;																	// +0x34, SoundVolume  // NAME 3 agree qwen+sonnet: the ini key
-	float MinVolumeShift;														// +0x38, SoundMinVolumeShift  // NAME 3 agree qwen+sonnet: the ini key
-	float MaxVolumeShift;														// +0x3C, SoundMaxVolumeShift  // NAME 3 agree qwen+sonnet: the ini key
-	float MinPitchShift;															// +0x40, SoundMinPitchShift  // NAME 3 agree qwen+sonnet: the ini key
-	float MaxPitchShift;															// +0x44, SoundMaxPitchShift  // NAME 3 agree qwen+sonnet: the ini key
-	float MinDopplerShift;														// +0x48, SoundMinDopplerShift  // NAME 3 agree qwen+sonnet: the ini key
-	float MaxDopplerShift;														// +0x4C, SoundMaxDopplerShift  // NAME 3 agree qwen+sonnet: the ini key
-	float DopplerTweak;															// +0x50, SoundDopplerTweak  // NAME 3 agree qwen+sonnet: the ini key
-	int Type;																		// +0x54, SoundType (AudibleSoundClass::SOUND_TYPE)  // NAME 2: the ini key
-	int MaxInstances;																// +0x58, SoundMaxInstances  // NAME 3 agree qwen+sonnet: the ini key
-	float Pitch;																	// +0x5C, SoundPitch  // NAME 3 agree qwen+sonnet: the ini key
-	unsigned int SecsBetweenCalls;											// +0x60, SoundSecsBetweenCalls * 1000 (seconds to ticks, 0x43DCC3)  // NAME 3 agree qwen+sonnet: the ini key
-	unsigned int NextCallTime;													// +0x64  // NAME 2: what it holds
-};
-
+// Before SoundDefinition: the client emits the hash_map's constructor 0x4402E0 ahead of the file vector's members (0x4404C0)
 class SoundLibrary  // NAME 5 thunk confirmed
 {
 public:
@@ -106,6 +73,42 @@ public:
 	static SoundDefinition *_NextDialogDef;									// 0xBDAC70 (the client's assert)  // NAME 2 builder
 	static char *_NextDialogName;												// 0xBDAC74 (the client's assert)
 	static bool _PlayUndefined;												// 0xBDAC78: names not in sounds.ini play as files (set by 0x8000C0 / 0x8008B0)  // NAME 2: what it does
+};
+
+class SoundDefinition  // NAME 5 thunk C: binary.md 5.11
+{
+public:
+	SoundDefinition(INIClass &ini, const char *section);					// 0x43D3E0  // NAME 5 thunk C [ini 2, section 2]: binary.md 5.11
+	SoundDefinition(const char *filename);									// 0x43DF90: one file, weight 0  // NAME 5 thunk C [filename 2]: binary.md 5.11
+	~SoundDefinition();															// 0x43E160  // NAME 5 thunk C: binary.md 5.11
+
+	const char *Pick_Filename();												// 0x43E230: by weight  // NAME 2: what it does
+	AudibleSoundClass *Create_Sound(int mode);							// 0x43E360: 1 plays it, 2 plays and releases it  // NAME 2: what it does
+	Sound3DClass *Create_3D_Sound(const Matrix3D &tm, int mode, float scale);	// 0x43E530  // NAME 2: what it does
+	void Set_Volume(float volume) { Volume = volume; }							// NAME 3 agree qwen+sonnet: what it does
+	void Set_Type(int type) { Type = type; }										// NAME 3 agree qwen+sonnet: what it does
+	int Get_Type() { return Type; }											// read in Play_2D_Sound 0x43ED30  // NAME 3 agree qwen+sonnet: what it does
+
+	std::string Name;																// +0x00: the section name, upper case  // NAME 2: what it holds
+	std::vector<std::pair<std::string, int> > Files;					// +0x10: file and weight ("NULL" is "")  // NAME 3 agree qwen+sonnet: what it holds
+	int TotalWeight;																// +0x20  // NAME 3 agree qwen+sonnet: what it holds
+	int LoopCount;																	// +0x24, SoundLoopCount  // NAME 3 agree qwen+sonnet: the ini key
+	float DropOffRadius;															// +0x28, SoundDropOffRadius  // NAME 3 agree qwen+sonnet: the ini key
+	float MaxVolRadius;															// +0x2C, SoundMaxVolRadius  // NAME 3 agree qwen+sonnet: the ini key
+	float Priority;																// +0x30, SoundPriority  // NAME 3 agree qwen+sonnet: the ini key
+	float Volume;																	// +0x34, SoundVolume  // NAME 3 agree qwen+sonnet: the ini key
+	float MinVolumeShift;														// +0x38, SoundMinVolumeShift  // NAME 3 agree qwen+sonnet: the ini key
+	float MaxVolumeShift;														// +0x3C, SoundMaxVolumeShift  // NAME 3 agree qwen+sonnet: the ini key
+	float MinPitchShift;															// +0x40, SoundMinPitchShift  // NAME 3 agree qwen+sonnet: the ini key
+	float MaxPitchShift;															// +0x44, SoundMaxPitchShift  // NAME 3 agree qwen+sonnet: the ini key
+	float MinDopplerShift;														// +0x48, SoundMinDopplerShift  // NAME 3 agree qwen+sonnet: the ini key
+	float MaxDopplerShift;														// +0x4C, SoundMaxDopplerShift  // NAME 3 agree qwen+sonnet: the ini key
+	float DopplerTweak;															// +0x50, SoundDopplerTweak  // NAME 3 agree qwen+sonnet: the ini key
+	int Type;																		// +0x54, SoundType (AudibleSoundClass::SOUND_TYPE)  // NAME 2: the ini key
+	int MaxInstances;																// +0x58, SoundMaxInstances  // NAME 3 agree qwen+sonnet: the ini key
+	float Pitch;																	// +0x5C, SoundPitch  // NAME 3 agree qwen+sonnet: the ini key
+	unsigned int SecsBetweenCalls;											// +0x60, SoundSecsBetweenCalls * 1000 (seconds to ticks, 0x43DCC3)  // NAME 3 agree qwen+sonnet: the ini key
+	unsigned int NextCallTime;													// +0x64  // NAME 2: what it holds
 };
 
 #endif //__SOUNDLIB_H

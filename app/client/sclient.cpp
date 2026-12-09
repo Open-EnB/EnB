@@ -128,7 +128,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // (the stand-in SClientUnknown135CViewClass went, 2026-12-02: 0x742530 reads StarbaseViewClass::PTrade; a line keeps the asserts' __LINE__)	// NAME 1: neutral (D10)
 
 #include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
-
+#include "..\packets\pkguildranknamesrequestclient.h"
 
 
 
@@ -4748,7 +4748,7 @@ void SpaceClientClass::Unknown_74E580(const char *text, const char *type, const 
 	dialog->Unknown_588A70(type, 0, text, 0x140, 0, 0);
 	Unknown119C = value;
 }
-#include "..\packets\pkguildranknamesrequestclient.h"
+
 enum { ACTIONTYPE_MAX = 2 };							// NAME 2 builder: the assert's (Unknown120C's two queues)
 // 0x74E710 (cpacket.cpp: CONFIRMED_ACTION_OFFER 190): type 0 asks in the current view's dialog, type 1 in the
 // chat panel; the id joins its type's offer queue
