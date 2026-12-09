@@ -19712,8 +19712,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pda` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
 | 2 | `index` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
 | 2 | `window` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
-| 2 | `sound` | `app/client/pdaint.cpp:216` | builder: the wav played; false only for a key the PDA does not take |
-| 2 | `handled` | `app/client/pdaint.cpp:216` | builder: the wav played; false only for a key the PDA does not take |
+| 2 | `open_sound` | `app/client/pdaint.cpp:216` | builder: true when opening a PDA window (plays 40.wav instead of 42.wav) |
+| 2 | `sound` | `app/client/pdaint.cpp:352` | builder: the wav played |
 | 2 | `window` | `app/client/pdaint.cpp:606` | builder |
 | 2 | `window` | `app/client/pdaint.cpp:643` | builder |
 | 2 | `manager` | `app/client/pdaint.h:57` | builder: parameter of Install_Control_Keys |

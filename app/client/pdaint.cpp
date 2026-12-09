@@ -205,7 +205,7 @@ static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr
 
 
 
-// 0x693E70 (NOT EXACT: two early return(true) exits (the top test, case 9) jump to the play block's epilogue where the client keeps their own copies. One play block, right after case 10's inner else as the client's, from the default as a bool local tested after the switch (N27: 44 -> 18). The 40 name is one label in case 1: the client's cases 2 and 3/8 jump to its block)
+// 0x693E70
 bool PDAInterface::Process_Input(int key)
 {
 	if (!UnknownBC) {
@@ -213,7 +213,7 @@ bool PDAInterface::Process_Input(int key)
 	}
 	SpaceClientClass *sc = Get_Client()->As_Space_Client(); ChatPanelInterface *chat = sc->ChatPanel.Peek();	// through a local: the Peek straight off the call left an add eax, 0x127C the client lacks
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
-	const char *sound; bool handled = true;	// NAME 2 builder [sound, handled]: the wav played; false only for a key the PDA does not take
+	bool open_sound = false;	// NAME 2 builder: true when opening a PDA window (plays 40.wav instead of 42.wav)
 	switch (key) {
 	case 1:
 		if (Unknown_695C50(4)) {
@@ -222,9 +222,9 @@ bool PDAInterface::Process_Input(int key)
 		}
 		Open_Window(4);
 		PDA_Close_Chat_Window(chat);
-play40:
-		sound = "SR_scifielectronic40.wav";
-		goto play;
+		open_sound = true;
+		break;
+
 	case 2:
 		if (Unknown_695C50(2)) {
 			Unknown_695A00(2, true);
@@ -232,7 +232,7 @@ play40:
 		}
 		Open_Window(2);
 		PDA_Close_Chat_Window(chat);
-		goto play40;
+		open_sound = true; break;
 	case 10:
 		if (Character->Is_Active()) {
 			if (Character->Unknown_574220(0)) Unknown_695A00(2, true);
@@ -327,7 +327,7 @@ play40:
 		}
 		Open_Window(0);
 		PDA_Close_Chat_Window(chat);
-		goto play40;
+		open_sound = true; break;
 	case 4:
 		if (chat) {
 			if (chat->Get_Options_Window()) {
@@ -347,10 +347,10 @@ play40:
 		}
 		break;
 	default:
-		handled = false;
+		return(false);
 	}
-	if (!handled) return(false); sound = "SR_scifielectronic42.wav";
-play:
+	const char *sound = open_sound ? "SR_scifielectronic40.wav" : "SR_scifielectronic42.wav";	// NAME 2 builder: the wav played
+
 	AudibleSoundClass *audible = SoundLibrary::Play_2D_Sound(sound, 0);
 	if (audible) {
 		audible->Set_Pan(0.5f);
