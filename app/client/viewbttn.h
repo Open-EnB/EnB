@@ -61,4 +61,20 @@ public:
 
 UnknownAFE0B8Class *Unknown_6B5FD0();					// 0x6B5FD0 (no caller: a new UnknownAFE0B8Class)
 
+class StarbaseViewClass;
+
+// What 0x634140 news for the starbase interface's +0xB8 (0x44 bytes, constructor 0x6B6050, table 0xAFE174): a
+// full-screen Gadget2DClass that keeps the view
+class StarbaseViewButton : public Gadget2DClass	// NAME 5 thunk confirmed; was UIStarbaseGadget6B6050Class: constructor 0x6B6050, destructor 0x6B60F0 and ??_E 0x6B60C0 land (chance 3.3e-3 / 7.3e-4 / 1.5e-3)
+{
+public:
+	StarbaseViewButton(int x, int y, int width, int height, StarbaseViewClass *view);	// 0x6B6050 (0, 0, 640, 480, the view)  // NAME 5 thunk confirmed [x 2, y 2, width 2, height 2, view 2]: what 0x634140 passes
+	virtual ~StarbaseViewButton();				// 0x6B60F0 (deleting 0x6B60C0)	// NAME 5 thunk confirmed
+	virtual GadgetClass *Unknown_1C() { return(this); }					// +0x1C 0x6B60A0 (itself)  // NAME 2 [Unknown_1C]: in-class order before deleting dtor
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B6110 (a mask bit of its own, no event)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
+	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B6130 (bits 0x44 the base left: slot +0x2C, not handled)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
+
+	StarbaseViewClass *View;							// +0x40	// NAME 3 agree qwen+sonnet; was Unknown40
+};
+
 #endif // VIEWBTTN_H

@@ -38476,5 +38476,48 @@
   "kind": "vtable",
   "replaces": "??_7LegoOrphanDataClass@ClientLegoImplClass@@6B@",
   "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x6B6050",
+  "symbol": "??0StarbaseViewButton@@QAE@HHHHPAVStarbaseViewClass@@@Z",
+  "replaces": "??0UIStarbaseGadget6B6050Class@@QAE@HHHHPAVStarbaseViewClass@@@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B60A0",
+  "symbol": "?Unknown_1C@StarbaseViewButton@@UAEPAVGadgetClass@@XZ",
+  "replaces": "?Unknown_1C@UIStarbaseGadget6B6050Class@@UAEPAVGadgetClass@@XZ",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B60C0",
+  "symbol": "??_GStarbaseViewButton@@UAEPAXI@Z",
+  "replaces": "??_GUIStarbaseGadget6B6050Class@@UAEPAXI@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B60F0",
+  "symbol": "??1StarbaseViewButton@@UAE@XZ",
+  "replaces": "??1UIStarbaseGadget6B6050Class@@UAE@XZ",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B6110",
+  "symbol": "?Action@StarbaseViewButton@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "replaces": "?Unknown_2C@UIStarbaseGadget6B6050Class@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x6B6130",
+  "symbol": "?Clicked_On@StarbaseViewButton@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "replaces": "?Unknown_34@UIStarbaseGadget6B6050Class@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0xAFE174",
+  "symbol": "??_7StarbaseViewButton@@6B@",
+  "kind": "vtable",
+  "replaces": "??_7UIStarbaseGadget6B6050Class@@6B@",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
  }
 ]

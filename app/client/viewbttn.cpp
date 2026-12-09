@@ -38,7 +38,7 @@ ViewButton::~ViewButton()
 	delete Unknown4C;
 }
 #include "..\shared\auth_product.h"
-#include "unknown_6b6050.h"	// the starbase view's gadget 0x6B6050-0x6B619F, this object's tail
+// (the starbase view's button 0x6B6050-0x6B619F, this object's tail, is viewbttn.h's)
 
 
 
@@ -408,19 +408,19 @@ UnknownAFE0B8Class *Unknown_6B5FD0()
 
 
 // @0x6B6050
-UIStarbaseGadget6B6050Class::UIStarbaseGadget6B6050Class(int x, int y, int width, int height, StarbaseViewClass *view) :	// NAME 1 neutral [x 2, y 2, width 2, height 2, view 2]: unknown_6b6050.h's class (D10)
+StarbaseViewButton::StarbaseViewButton(int x, int y, int width, int height, StarbaseViewClass *view) :	// NAME 5 thunk confirmed [x 2, y 2, width 2, height 2, view 2]: viewbttn.h's class
 	Gadget2DClass(x, y, width, height, 0xFF),
 	View(view)
 {
 }
 
 // @0x6B60F0
-UIStarbaseGadget6B6050Class::~UIStarbaseGadget6B6050Class()	// NAME 1 neutral: unknown_6b6050.h's class (D10)
+StarbaseViewButton::~StarbaseViewButton()	// NAME 5 thunk confirmed: viewbttn.h's class
 {
 }
 
 // @0x6B6110
-bool UIStarbaseGadget6B6050Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
+bool StarbaseViewButton::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	if (mask & Flags) {
 		return(true);
@@ -429,7 +429,7 @@ bool UIStarbaseGadget6B6050Class::Action(KernelEventClass *event, float x, float
 }
 
 // @0x6B6130
-bool UIStarbaseGadget6B6050Class::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
+bool StarbaseViewButton::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	bool handled = GadgetClass::Clicked_On(event, x, y, mask);  // NAME 2 builder
 	if (!handled && (mask & (LEFTRELEASE | RIGHTRELEASE))) {
@@ -444,7 +444,7 @@ bool UIStarbaseGadget6B6050Class::Clicked_On(KernelEventClass *event, float x, f
 **	Notes (reconstruction)
 **
 **	The client's viewbttn.obj from 0x6B5650 to 0x6B61A0: PermStringInit's initialiser 0x6B5650, the button, the starbase
-**	view's full-screen gadget 0x6B6050-0x6B619F (table 0xAFE174, unknown_6b6050.h; it was unknown_6b6050.cpp until
+**	view's full-screen gadget 0x6B6050-0x6B619F (table 0xAFE174, viewbttn.h; it was unknown_6b6050.cpp until
 **	2026-12-09) and <string>'s guarded initialiser 0x6B6180: the client's CRT table lists exactly those two initialisers
 **	in this stretch (0xB6CAD8, 0xB6CADC), as this one object compiles them; two objects gave three. __FILE__ is 'e:\build\beta\G\app\client\viewbttn.cpp' (0xB91D5C):
 **	FAIL_IF '!targeting' on line 237, G_ASSERTs 'x >= 0.0f && x <= 1.0f' / 'y >= 0.0f && y <= 1.0f' on 389 / 390.
