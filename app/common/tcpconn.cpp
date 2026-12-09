@@ -207,7 +207,7 @@ bool TCPConnectionClass::Key_Exchange(bool wait, int *error)
 			return(false);
 		}
 		Sleep(10);
-		for (std::set<TCPListenerClass *>::iterator it = TCPListenerClass::Listeners.begin(); it != TCPListenerClass::Listeners.end(); it._Inc()) {
+		for (std::set<TCPListenerClass *>::iterator it = TCPListenerClass::Listeners.begin(); it != TCPListenerClass::Listeners.end(); it._Inc()) {  // NAME 2 builder: the loop iterator
 			(*it)->Accept(false);
 		}
 	}
@@ -808,7 +808,7 @@ void TCPListenerClass::Send_Public_Key(TCPConnectionClass *connection)
 // inlines it while it waits
 void TCPListenerClass::Pump_All()
 {
-	for (std::set<TCPListenerClass *>::iterator it = TCPListenerClass::Listeners.begin(); it != TCPListenerClass::Listeners.end(); ++it) {
+	for (std::set<TCPListenerClass *>::iterator it = TCPListenerClass::Listeners.begin(); it != TCPListenerClass::Listeners.end(); ++it) {  // NAME 2 builder: the loop iterator
 		(*it)->Accept(false);
 	}
 }

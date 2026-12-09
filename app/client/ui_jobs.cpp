@@ -441,7 +441,7 @@ int JobsInterface::Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int co
 void JobsInterface::Unknown_5A2C50()
 {
 	Clear_Job_Info();
-	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {
+	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {  // NAME 2 builder: the loop iterator
 		UIJobsInfoStruct *job = *it;
 		if (CurrentCategory == job->Category) {
 			std::vector<UIJobsInfoStruct *>::iterator pos;
@@ -614,7 +614,7 @@ void JobsInterface::Clear_Job_Info()
 // @0x5A3890
 void JobsInterface::Unknown_5A3890()
 {
-	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {
+	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {  // NAME 2 builder: the loop iterator
 		delete *it;
 	}
 	Unknown0EC.clear();

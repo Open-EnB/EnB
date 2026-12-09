@@ -47,7 +47,7 @@ PacketClass *FindMemberPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(83, Get_Data_Size());
 	raw->Add_Data(&NumPlayers, sizeof(NumPlayers));
-	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {
+	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {  // NAME 2 builder: the loop iterator
 		FindMemberStruct *player = *it;
 		raw->Add_Data(player->ObjectID);
 		raw->Add_Data(player->Unknown04);
@@ -60,7 +60,7 @@ PacketClass *FindMemberPacketClass::Encode()
 int FindMemberPacketClass::Get_Data_Size()
 {
 	int size = sizeof(NumPlayers);
-	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {
+	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {  // NAME 2 builder: the loop iterator
 		size += sizeof(FindMemberStruct);
 	}
 	return(size);
