@@ -8,7 +8,7 @@
 #include "unknown_login_data.h"
 #include "auxdata\linearbu.h"
 #include <winsock.h>
-#include "unknown_8b4560.h"
+#include "..\..\libs\wwonline\wlib\unknown_8b4560.h"
 
 // 0x8C15F0
 CharacterTicketClass::CharacterTicketClass(int unknown) :

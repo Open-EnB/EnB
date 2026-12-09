@@ -16,7 +16,7 @@
 #include "co.h"
 #include "ui_scut_gadgets.h"
 #include "..\shared\auth_product.h"
-#include "..\shared\unknown_8b4560.h"
+#include "..\..\libs\wwonline\wlib\unknown_8b4560.h"
 
 static const char *Shortcut_Ini_File = "shortcut.ini";	// 0xB88EA0  // NAME 3 agree qwen+sonnet; was ShortcutIni: what it holds
 // @0x6136D0

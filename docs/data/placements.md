@@ -19,8 +19,6 @@ source; do not edit. Placements not yet marked in the source: [placements-unmark
 | app/client/ui_log.cpp | 3 | the file name from the tooltip section 'UI_LOG' (the windows' UI_<file> pattern) and the model 'log00a'; a __FILE__ or an assert would place it | `#include <string.h>` |
 | app/client/unknown_67d430.cpp | 111 | a string, assert or link map naming the object. Its bounds are firm: every object that | `**	includes <string> ends its code with the same 32-byte guarded initialiser of ` |
 | app/client/unknown_67d430.h | 4 | a string, assert or link map naming the object 0x67D430-0x67DC6F. | `**` |
-| app/client/unknown_8b3e70.cpp | 2 | one object 0x8B3E70-0x8B42F0 between wlib's configfile.cpp and critsec.cpp | `#include "unknown_8b3e70.h"` |
-| app/client/unknown_8b3e70.h | 3 | one object 0x8B3E70-0x8B42F0 between wlib's configfile.cpp and critsec.cpp | `**	in the client's link order (combining queue rows 515 and 454); no __FILE__ st` |
 | app/client/unknown_log.cpp | 2 | sits between cfaction_database.cpp (0x7E4BE0-0x7E5E50) and distance_calc_client.cpp (0x7E6060-0x7E6400), with no asserts or __FILE__ string in client.exe | `#include <stdio.h>` |
 | app/client/unknown_log.h | 4 | sits between cfaction_database.cpp (0x7E4BE0-0x7E5E50) and distance_calc_client.cpp (0x7E6060-0x7E6400), with no asserts or __FILE__ string in client.exe | `void Unknown_7E5F70();											// NAME 1 [Unknown_7E5F70]: neutral (D10); rese` |
 | app/common/unknown_847d20.cpp | 1 | sits four functions after optdlg.cpp's servers.ini assert (0x8476C0); string "r" at 0xBB0430 precedes pal_mgr.cpp (0x848100/0x848250); may be optdlg.cpp's tail or an interim dialog helper | `#include "wwlib/win.h"` |
@@ -72,10 +70,12 @@ source; do not edit. Placements not yet marked in the source: [placements-unmark
 | app/shared/split_string_font.h | 5 | the file name, split_string_font, is the class's thunk-order name (the object's | `**	seven thunk slots hash to SplitStringFontClass) and sorts between split_strin` |
 | app/shared/unknown_466920.cpp | 54 | file name and directory unknown (app/shared beside its land neighbours). | `*/` |
 | app/shared/unknown_490900.cpp | 146 | a neutral name between enbassetmgr.cpp and proj_man.cpp (the original name sorts there). | `*/` |
-| app/shared/unknown_8b4560.cpp | 2 | the 64-bit text conversions 0x8B44C0 / 0x8B44E0 and byte swap functions 0x8B4510 | `#include "unknown_8b4560.h"` |
-| app/shared/unknown_8b4560.h | 4 | the 64-bit text conversions 0x8B44C0 / 0x8B44E0 and byte swap functions 0x8B4510 | `__int64 String_To_Int64(const char *text);	// NAME 3 agree qwen+sonnet; was Unkn` |
 | app/shared/unknown_px_factories.cpp | 2 | a string or a link map naming the object 0x452140-0x452770; the inline evidence | `#include "unknown_px_callbacks.h"` |
 | app/shared/unknown_signalbase.cpp | 4 | no __FILE__; client 0x4F7930-0x4F7FF0 in app/shared (after shipcust_desc.cpp), an object of its own (SG: with the two | `#include "unknown_signalbase.h"` |
 | app/shared/unknown_signalbase.h | 4 | moved to app/shared by link order (0x4F7930-0x4F9BF0 between shipcust_desc.cpp and split_string.cpp); no __FILE__ names the header. | `#ifndef UNKNOWN_SIGNALBASE_H  // NAME 1 [unknown_signalbase.h]: neutral header n` |
+| libs/wwonline/wlib/unknown_8b3e70.cpp | 2 | one object 0x8B3E70-0x8B42F0 between wlib's configfile.cpp and critsec.cpp | `#include "unknown_8b3e70.h"` |
+| libs/wwonline/wlib/unknown_8b3e70.h | 3 | one object 0x8B3E70-0x8B42F0 between wlib's configfile.cpp and critsec.cpp | `**	in the client's link order (combining queue rows 515 and 454); no __FILE__ st` |
+| libs/wwonline/wlib/unknown_8b4560.cpp | 2 | the 64-bit text conversions 0x8B44C0 / 0x8B44E0 and byte swap functions 0x8B4510 | `#include "unknown_8b4560.h"` |
+| libs/wwonline/wlib/unknown_8b4560.h | 5 | the 64-bit text conversions 0x8B44C0 / 0x8B44E0 and byte swap functions 0x8B4510 | `__int64 String_To_Int64(const char *text);	// NAME 3 agree qwen+sonnet; was Unkn` |
 | libs/wwonline/wlib/unknown_8b45b0.cpp | 2 | the object 0x8B45B0-0x8B4F60, between wlib's monod.cpp and streamer.cpp | `#include "unknown_8b45b0.h"` |
 | libs/wwonline/wlib/unknown_8b45b0.h | 3 | the object between wlib's monod.cpp and streamer.cpp in the client's | `**	link order (0x8B45B0-0x8B4F60), with no __FILE__ string; no EA copy of wlib h` |

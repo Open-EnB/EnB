@@ -9,7 +9,7 @@
 // (money.cpp's free operators: money.h)
 #include "unknown_4a1590.h"
 #include "unknown_4fac20.h"
-#include "unknown_8b4560.h"
+#include "..\..\libs\wwonline\wlib\unknown_8b4560.h"
 
 
 // Helper 0x4F0080

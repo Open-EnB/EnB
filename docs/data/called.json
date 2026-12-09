@@ -705,6 +705,9 @@
 "?Copy@SurfaceClass@@QAEXPBE@Z": [
 "0x94D910"
 ],
+"?Cord_CRC@@YAIPBEHI@Z": [
+"0x8B3EC0"
+],
 "?Cord_SHA@@YA_NPBXHPAI@Z": [
 "0x8B4A90"
 ],
@@ -1894,6 +1897,9 @@
 "?String@CRC@@SAKPBDK@Z": [
 "0x9D4840"
 ],
+"?String_To_Int64@@YA_JPBD@Z": [
+"0x8B44C0"
+],
 "?Switch_Thread@ThreadClass@@SAXXZ": [
 "0x9DF050"
 ],
@@ -1929,6 +1935,15 @@
 ],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"
+],
+"?Unknown_8B44E0@@YAPAD_JPAD@Z": [
+"0x8B44E0"
+],
+"?Unknown_8B4510@@YA_K_K@Z": [
+"0x8B4510"
+],
+"?Unknown_8B4560@@YA_K_K@Z": [
+"0x8B4560"
 ],
 "?Unknown_Get_Textures_Applied_Last_Frame@TextureBaseClass@@SAIXZ": [
 "0x94B910"
@@ -2288,12 +2303,6 @@
 "__allshl": [
 "0xA2B370"
 ],
-"__atoi64": [
-"0xA2776D"
-],
-"__aullshr": [
-"0xA2B410"
-],
 "__beginthread": [
 "0xA26C2C"
 ],
@@ -2320,9 +2329,6 @@
 ],
 "__heapchk": [
 "0xA268F0"
-],
-"__i64toa": [
-"0xA2AC7C"
 ],
 "__isnan": [
 "0xA27617"
@@ -4928,17 +4934,23 @@
 "??6ostream@@QAEAAV0@PBD@Z": [
 "0xA40DAB"
 ],
-"?Unknown_8B44E0@@YAPAD_JPAD@Z": [
-"0x8B44E0"
-],
 "?setb@streambuf@@IAEXPAD0H@Z": [
 "0xA415A3"
+],
+"__atoi64": [
+"0xA2776D"
+],
+"__aullshr": [
+"0xA2B410"
 ],
 "__beginthread": [
 "0xA26C2C"
 ],
 "__ftime": [
 "0xA2B42F"
+],
+"__i64toa": [
+"0xA2AC7C"
 ],
 "_atexit": [
 "0xA25F00"

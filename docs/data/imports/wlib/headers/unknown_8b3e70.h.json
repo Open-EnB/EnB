@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "Header for wlib/unknown_8b3e70.cpp (CRC-32 and CRC-64 helpers, provisional D137; moved from app/client/unknown_8b3e70.h)"
+}

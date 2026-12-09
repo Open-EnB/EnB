@@ -1,3 +1,4 @@
+// Earth & Beyond client (reconstruction): libs\wwonline\wlib\unknown_8b4560.h
 #ifndef UNKNOWN_8B4560_H
 #define UNKNOWN_8B4560_H
 

@@ -26,7 +26,7 @@
 #include "..\shared\message.h"	// Message_Warn / Message_Info: the client's WWPROFILE labels (D198)
 
 #include <string>	// the client object ends with <string>'s guard 0x85BC50 (CRT entry 792)
-// 0x8B3EC0 (Cord_CRC) moved to its client object app\client\unknown_8b3e70.cpp (D25: blank lines keep log lines).
+// 0x8B3EC0 (Cord_CRC) moved to its client object libs\wwonline\wlib\unknown_8b3e70.cpp (D25: blank lines keep log lines).
 
 // 0x856970: the members zeroed (+0x04 left to Init), then Init inlined.
 static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder [p 2, value 2]: what it does

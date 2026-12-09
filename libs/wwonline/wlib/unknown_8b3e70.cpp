@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_8b3e70.cpp
+// Earth & Beyond client (reconstruction): libs\wwonline\wlib\unknown_8b3e70.cpp
 // PLACEMENT: provisional (D137): one object 0x8B3E70-0x8B42F0 between wlib's configfile.cpp and critsec.cpp
 // in the client's link order (combining queue rows 515 and 454); no __FILE__ string in client.exe.
 
