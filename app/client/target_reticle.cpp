@@ -87,8 +87,8 @@ TargetReticleClass::TargetReticleClass(SpaceClientClass *client, const RefCountP
 		RenderObjClass *corner = TargetRObj->Get_Sub_Object_By_Name(Corner_Names[i]);
 		Unknown_496AE0(corner, false);
 		corner->Set_Sort_Level(sort_level);
-		Corners[i].MaterialInfo = Create_NEW(corner->Get_Material_Info());
-		Corners[i].VertexMaterial = Create_NEW(Corners[i].MaterialInfo->Get_Vertex_Material(0));
+		Corners[i].MaterialInfo = Create_Get(corner->Get_Material_Info());
+		Corners[i].VertexMaterial = Create_Get(Corners[i].MaterialInfo->Get_Vertex_Material(0));
 		corner->Release_Ref();
 	}
 

@@ -890,7 +890,7 @@ void ManufacturingInterface::Clear_List()
 void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [force 2]
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
-		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		unsigned int i;
 		if (categories && (force || categories->Is_Changed())) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
@@ -1252,9 +1252,9 @@ void ManufacturingInterface::Update_Category_Icon(int level)
 // The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through ManufacturingInterface's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
 void ManufacturingInterface::Unknown_5B4680()
 {
-	const UIManuCurrentCategoryClass *current = Find_Valid<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
+	const DeltaTemplate<UnknownB0122CEnum> *current = Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
-		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		if (categories) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			for (unsigned int a = 0; a < tree->Unknown084.size(); a++) {

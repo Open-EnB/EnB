@@ -125,15 +125,15 @@ int ShdMeshClass::Get_Num_Polys() const
 	return count;
 }
 
-int ShdMeshClass::Get_Num_Vertices(void) const
-{
-	int count = 0;
-	for (int i=0; i<SubMeshes.Length(); i++) 
-	{
-		count+= SubMeshes[i].Mesh->Get_Vertex_Count();
-	}
-	return count;
-}
+
+
+
+
+
+
+
+
+
 
 
 void ShdMeshClass::Render(RenderInfoClass& rinfo)
@@ -644,3 +644,6 @@ ShdSubMeshClass * ShdMeshClass::Peek_Sub_Mesh(int i) const
 //       bit (0xA0A380: no cast-shadow or translucency loops); no Init_From_Legacy_Mesh
 // EnB: ShdMeshClass::ShdMeshClass (line 49 at the freeze): 0xA08F80: the client's StringClass(const TCHAR *)
 //       calls _mbslen (wwshade built with _MBCS, docs/library-matching.md); exact with _MBCS and /YX
+// EnB: ShdMeshClass::Get_Num_Vertices (line 128 on 2026-12-09): its lines blanked, not in the client: no caller, no copy
+//       of its bytes in client.exe, and shdmesh.obj has no room for it (Get_Num_Polys 0xA09400 is followed directly by
+//       Render 0xA09430); the declaration stays

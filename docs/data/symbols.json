@@ -46165,7 +46165,7 @@
 {"address":"0xA29555","symbol":"_asctime","name":"asctime","kind":"function","source":"exact","length":202},
 {"address":"0xA2961F","symbol":"_store_dt","name":"store_dt","kind":"function","source":"exact","length":40},
 {"address":"0xA29647","symbol":"_localtime","name":"localtime","kind":"function","source":"exact","length":352},
-{"address":"0xA297A7","symbol":"_wcscoll","name":"wcscoll","kind":"function","source":"exact","length":207},
+{"address":"0xA297A7","symbol":"_strcoll","name":"strcoll","kind":"function","source":"named"},
 {"address":"0xA29876","symbol":"__Getdays","name":"Getdays","kind":"function","source":"exact","length":143},
 {"address":"0xA29905","symbol":"__Getmonths","name":"Getmonths","kind":"function","source":"exact","length":149},
 {"address":"0xA2999A","symbol":"__Gettnames","name":"Gettnames","kind":"function","source":"exact","length":562},

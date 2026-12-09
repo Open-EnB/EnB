@@ -370,15 +370,15 @@ void FriendsInterface::Unknown_5908B0()
 				if (stricmp(info->Location.c_str(), "offline") == 0 && stricmp(other->Location.c_str(), "offline") != 0) {
 					continue;
 				}
-				result = wcscoll((const wchar_t *)info->Location.c_str(), (const wchar_t *)other->Location.c_str());
+				result = strcoll(info->Location.c_str(), other->Location.c_str());
 				if (result < 0) {
 					break;
 				}
-				if (result == 0 && (result = wcscoll((const wchar_t *)info->Name.c_str(), (const wchar_t *)other->Name.c_str())) < 0) {
+				if (result == 0 && (result = strcoll(info->Name.c_str(), other->Name.c_str())) < 0) {
 					break;
 				}
 			} else {
-				if ((result = wcscoll((const wchar_t *)info->Name.c_str(), (const wchar_t *)other->Name.c_str())) < 0) {
+				if ((result = strcoll(info->Name.c_str(), other->Name.c_str())) < 0) {
 					break;
 				}
 			}

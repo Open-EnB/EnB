@@ -46170,7 +46170,7 @@ SYMBOLS = [
     (0x00A29555, 'asctime', 'function'),
     (0x00A2961F, 'store_dt', 'function'),
     (0x00A29647, 'localtime', 'function'),
-    (0x00A297A7, 'wcscoll', 'function'),
+    (0x00A297A7, 'strcoll', 'function'),
     (0x00A29876, 'Getdays', 'function'),
     (0x00A29905, 'Getmonths', 'function'),
     (0x00A2999A, 'Gettnames', 'function'),

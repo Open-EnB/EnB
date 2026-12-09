@@ -2795,17 +2795,17 @@ DX8Wrapper::Create_Render_Target (int width, int height, WW3DFormat format)
 }
 
 
-void
-DX8Wrapper::Set_Render_Target (TextureClass * texture)
-{
-	WWASSERT(texture != NULL);
-	IDirect3DSurface8 * d3d_surf = texture->Get_D3D_Surface_Level();
-	WWASSERT(d3d_surf != NULL);
-	Set_Render_Target(d3d_surf);
-	d3d_surf->Release();
 
-	IsRenderToTexture = true;
-}
+
+
+
+
+
+
+
+
+
+
 
 void DX8Wrapper::Create_Render_Target
 (
@@ -4150,3 +4150,6 @@ const char* DX8Wrapper::Get_DX8_Blend_Op_Name(unsigned value)
 // EnB: DX8Wrapper::Apply_Default_State (line 3415 at the freeze): Apply_Default_State as the client has it: it ends
 //       after Set_Pixel_Shader (0x9275C2), without ShaderClass::Invalidate
 // EnB: DX8Wrapper::_Create_DX8_Surface: from Zero Hour's dx8wrapper.cpp (byte match)
+// EnB: DX8Wrapper::Set_Render_Target(TextureClass *) (line 2799 on 2026-12-09): its lines blanked, not in the client: no
+//       caller, no copy of its bytes in client.exe, and dx8wrapper.obj has no room for it (Create_Render_Target(int,
+//       int, WW3DFormat) 0x926790 is followed directly by the other Create_Render_Target 0x9268C0); the declaration stays

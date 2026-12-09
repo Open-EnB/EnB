@@ -217,7 +217,7 @@ void PlayerOptionsInterface::Unknown_5D9C70()
 	Unknown0C0.clear();
 }
 
-// the client's loop form: ++ on the list iterator, the wcscoll result in a named int (as ui_radio_list 0x5E8240)
+// the client's loop form: ++ on the list iterator, the strcoll result in a named int (as ui_radio_list 0x5E8240)
 // 0x5D9D10
 void PlayerOptionsInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_5D9D10
 {
@@ -227,7 +227,7 @@ void PlayerOptionsInterface::Update_Players()	// NAME 5 thunk probable; was Unkn
 		std::vector<std::string>::iterator pos;
 		for (pos = SortedNames.begin(); pos != SortedNames.end(); pos++) {
 			std::string other = *pos;
-			int result = wcscoll((const wchar_t *)name.c_str(), (const wchar_t *)other.c_str());
+			int result = strcoll(name.c_str(), other.c_str());
 			if (result < 0) {
 				break;
 			}
@@ -495,7 +495,7 @@ ClientObjectClass *PlayerOptionsInterface::Get_Current_Target()
 **	a list of names (requests 0x17, 10, 11); its text entry is ui_ptrade.cpp's credits entry (0x649890) asking
 **	'Ignore Player'. Compiler-generated: 0x5D8E60 (deleting destructor), 0x5DADC0, 0x5DAE40, 0x5DAE70, 0x5DAE80.
 **
-**	Every function is byte-exact. The levers: 0x5D9D10's loop with ++node and a named wcscoll result; the lists emptied with clear() in
+**	Every function is byte-exact. The levers: 0x5D9D10's loop with ++node and a named strcoll result; the lists emptied with clear() in
 **	0x5D9BB0 / 0x5D9C70 (an extra inline level: the destructor's inlined slot +0x5C then calls the erases out of
 **	line); 0x5DA2B0 written with an early return, which the client never inlines; 0x5D9410 sending through
 **	0x5DA570 and 0x5DAB50 asking 0x5DAD50 (inlined helpers take the budget the client spent there); the model

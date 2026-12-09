@@ -896,7 +896,7 @@ void TalkTreeInterface::Unknown_64E7A0()
 			FAIL_IF(!font) continue;
 		}
 		font->Change_Text(split.Get(i), 0);
-		RefCountPtr<DynamicWindowElement> element = Create_NEW((DynamicWindowElement *)new Unknown51C800Class(font.Peek(), 0x10));
+		RefCountPtr<Unknown51C800Class> element = Create_NEW(new Unknown51C800Class(font.Peek(), 0x10));
 		Unknown168->Add_Object(element.Peek(), i);
 		font = NULL;
 	}

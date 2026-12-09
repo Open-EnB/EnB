@@ -38640,5 +38640,11 @@
   "symbol": "?Has@?$DataBinderClass@PBVClientObjectClass@@@@QBE_NABQBVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z",
   "evidence": "DataBinderClass's key is const ClientObjectClass *: the value maps' hashtable instances keyed PBVClientObjectClass are thunk-order confirmed (find_or_insert 0x7A1180, __hashtable_const_iterator 0x7A0980; thunk-names.tsv), the binder's own PAV names were never confirmed; our build emits this name for the exact body (IM1, 2026-12-09)",
   "replaces": "?Has@?$DataBinderClass@PAVClientObjectClass@@@@QBE_NABQAVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z"
+ },
+ {
+  "address": "0xA297A7",
+  "symbol": "_strcoll",
+  "replaces": "_wcscoll",
+  "evidence": "its C-locale fallback calls strcmp 0xA34860 and its compare __crtCompareStringA 0xA2D616 (wcscoll's would be wcscmp and __crtCompareStringW, neither in client.exe); strcoll and wcscoll are the same bytes apart from those relocations, so the exact match took either name (IM2, 2026-12-09)"
  }
 ]
