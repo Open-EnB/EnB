@@ -146,7 +146,7 @@ ShipStatsDisplayClass::~ShipStatsDisplayClass()
 
 
 
-// NOT EXACT: shape, mostly registers (explain.py: 23 masked rows, 6 with registers masked; behaviour the client's, FN 2026-12-04); the arrow's texture pick takes eax / ecx the other way round
+
 // 0x6A34E0
 void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 {
@@ -169,12 +169,12 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			}
 			if (UnknownC8) Values[0] = max_hp;
 			if (ChangeArrows[0]) {
-				TextureClass *tex;
-				if (Values[0] == max_hp) tex = UnchangedTexture.Peek();
-				else if (Values[0] < max_hp) tex = Up.Peek();
-				else tex = Down.Peek();
-				Unknown_495FD0(ChangeArrows[0].Peek(), tex, 0);
+				RenderObjClass *arrow = ChangeArrows[0].Peek();	// NAME 2 builder
+				if (Values[0] == max_hp) Unknown_495FD0(arrow, UnchangedTexture.Peek(), 0);
+				else if (Values[0] < max_hp) Unknown_495FD0(arrow, Up.Peek(), 0);
+				else Unknown_495FD0(arrow, Down.Peek(), 0);
 			}
+
 		}
 	}
 	std::string name;
@@ -232,11 +232,10 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		}
 		if (UnknownC8) Values[lp] = value;
 		if (ChangeArrows[lp]) {
-			TextureClass *tex;
-			if (Values[lp] == value) tex = UnchangedTexture.Peek();
-			else if (Values[lp] < value) tex = Up.Peek();
-			else tex = Down.Peek();
-			Unknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);
+			RenderObjClass *arrow = ChangeArrows[lp].Peek();	// NAME 2 builder
+			if (Values[lp] == value) Unknown_495FD0(arrow, UnchangedTexture.Peek(), 0);
+			else if (Values[lp] < value) Unknown_495FD0(arrow, Up.Peek(), 0);
+			else Unknown_495FD0(arrow, Down.Peek(), 0);
 		}
 	}
 	UnknownC8 = false;
