@@ -1,0 +1,27 @@
+"""FO6 form: StarmapDataClass::Mesh is a RefCountPtr<StarmapRenderObject> (thunk order: ~RefCountPtr<StarmapRenderObject>
+0x7BF7A0 is the ctor unwind's +0x28 member destructor; Create_NEW<StarmapRenderObject> 0x7BF770 is Create_Mesh's).
+Line-neutral: the class moves into the blank lines after the includes."""
+CPP = 'app/client/starmap_data.cpp'
+H = 'app/client/starmap_data.h'
+
+s = open(CPP, encoding='utf-8', newline='').read()
+lines = s.split('\n')
+start = next(i for i, l in enumerate(lines) if l.startswith('class StarmapRenderObject : public DynamicMeshClass'))
+body = lines[start:start + 6]
+assert body[-1] == '};', body
+inc = lines.index('#include "..\\shared\\robj2texture.h"')
+assert all(l == '' for l in lines[inc + 1:inc + 8])
+lines[start:start + 6] = [''] * 6
+lines[inc + 2:inc + 8] = body
+s = '\n'.join(lines)
+old = 'Mesh = Create_NEW((DynamicMeshClass *)new StarmapRenderObject(Unknown_B9F38C, Unknown_B9F390));'
+assert s.count(old) == 1
+s = s.replace(old, 'Mesh = Create_NEW(new StarmapRenderObject(Unknown_B9F38C, Unknown_B9F390));')
+open(CPP, 'w', encoding='utf-8', newline='').write(s)
+
+h = open(H, encoding='utf-8', newline='').read()
+old = '\tRefCountPtr<DynamicMeshClass> Mesh;'
+assert h.count(old) == 1 and h.count('class DynamicMeshClass;\n') == 1
+h = h.replace(old, '\tRefCountPtr<StarmapRenderObject> Mesh;')
+h = h.replace('class DynamicMeshClass;\n', 'class StarmapRenderObject;\n')
+open(H, 'w', encoding='utf-8', newline='').write(h)

@@ -84,12 +84,10 @@ class Windows:
 
 
 def out_of_order(obj, window, addresses):
-    """(placed, [(address, symbol)] out of order) of one object inside WINDOW."""
-    lo, hi = window
-    placed = [(a[0], n) for n, _ in fnorder.read_object(obj) if not n.startswith('_$E')
-              for a in [[x for x in addresses.get(n, ()) if lo <= x < hi]] if len(a) == 1]
-    keep = fnorder.in_order([a for a, _ in placed])
-    return len(placed), [r for k, r in enumerate(placed) if k not in keep]
+    """(placed, [(address, symbol)] out of order) of one object inside WINDOW (fnorder's rule: a symbol with
+    several client addresses that does not fit is ambiguous, not counted)."""
+    placed, bad, _ = fnorder.place(fnorder.read_object(obj), window[0], window[1], addresses)
+    return placed, bad
 
 
 def sources():
