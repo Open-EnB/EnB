@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4833 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4850 | 206 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6039 | 25 |
-| 2 | one namer's description of what it is or does | 13021 | 2935 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16258 | 4287 |
+| 3 | two models agree, and the name follows the conventions | 6043 | 25 |
+| 2 | one namer's description of what it is or does | 13100 | 2936 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16253 | 4284 |
 
 ## For review (score 3 and below)
 
@@ -654,8 +654,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67C380` | `app/client/charview.cpp:1310` | untagged neutral name |
 | 1 | `Unknown_67C440` | `app/client/charview.cpp:1316` | untagged neutral name |
 | 1 | `Unknown_67C4C0` | `app/client/charview.cpp:1325` | untagged neutral name |
-| 1 | `Unknown_Inline_Push` | `app/client/charview.cpp:1366` | untagged neutral name |
-| 1 | `Unknown_Inline_Pop` | `app/client/charview.cpp:1382` | untagged neutral name |
 | 1 | `Unknown_67CD40` | `app/client/charview.cpp:1402` | untagged neutral name |
 | 1 | `CharacterViewModeType` | `app/client/charview.h:45` | neutral (D10) |
 | 1 | `CharacterViewUnknown1D4Struct` | `app/client/charview.h:52` | neutral (D10) |
@@ -8657,31 +8655,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown34` | `app/client/ui_jobs.h:24` | untagged neutral name |
 | 1 | `Unknown44` | `app/client/ui_jobs.h:24` | untagged neutral name |
 | 1 | `UIJobsRowStruct` | `app/client/ui_jobs.h:37` | neutral (D10) |
-| 1 | `view` | `app/client/ui_jobs.h:59` | neutral: parameter of Change_View |
-| 1 | `arg` | `app/client/ui_jobs.h:59` | neutral: parameter of Change_View |
-| 1 | `index` | `app/client/ui_jobs.h:61` | neutral: parameter of Set_Description_Text |
-| 1 | `show` | `app/client/ui_jobs.h:61` | neutral: parameter of Set_Description_Text |
-| 1 | `text` | `app/client/ui_jobs.h:61` | neutral: parameter of Set_Description_Text |
-| 1 | `a` | `app/client/ui_jobs.h:63` | neutral: parameter of Compare_Jobs |
-| 1 | `b` | `app/client/ui_jobs.h:63` | neutral: parameter of Compare_Jobs |
-| 1 | `Unknown_5A2C50` | `app/client/ui_jobs.h:64` | neutral |
-| 1 | `Unknown_5A3240` | `app/client/ui_jobs.h:67` | neutral |
-| 1 | `Unknown_5A32B0` | `app/client/ui_jobs.h:68` | neutral |
-| 1 | `Unknown_5A3440` | `app/client/ui_jobs.h:71` | untagged neutral name |
-| 1 | `Unknown_5A3890` | `app/client/ui_jobs.h:74` | neutral |
-| 1 | `title` | `app/client/ui_jobs.h:75` | neutral |
-| 1 | `detail` | `app/client/ui_jobs.h:75` | neutral |
-| 1 | `item` | `app/client/ui_jobs.h:75` | neutral |
-| 1 | `Unknown_5A3930` | `app/client/ui_jobs.h:75` | untagged neutral name |
-| 1 | `Unknown_5A3AF0` | `app/client/ui_jobs.h:76` | neutral |
-| 1 | `Unknown_5A3BC0` | `app/client/ui_jobs.h:77` | untagged neutral name |
-| 1 | `Unknown0B0` | `app/client/ui_jobs.h:85` | neutral: +0x0B0 'JNEWS00.C00' |
-| 1 | `Unknown0B8` | `app/client/ui_jobs.h:87` | untagged neutral name |
-| 1 | `Unknown0C0` | `app/client/ui_jobs.h:89` | untagged neutral name |
-| 1 | `Unknown0C4` | `app/client/ui_jobs.h:90` | untagged neutral name |
-| 1 | `Unknown0C8` | `app/client/ui_jobs.h:91` | untagged neutral name |
-| 1 | `Unknown0EC` | `app/client/ui_jobs.h:97` | untagged neutral name |
-| 1 | `Unknown0F8` | `app/client/ui_jobs.h:98` | neutral: +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept') |
+| 1 | `view` | `app/client/ui_jobs.h:60` | neutral: parameter of Change_View |
+| 1 | `arg` | `app/client/ui_jobs.h:60` | neutral: parameter of Change_View |
+| 1 | `index` | `app/client/ui_jobs.h:62` | neutral: parameter of Set_Description_Text |
+| 1 | `show` | `app/client/ui_jobs.h:62` | neutral: parameter of Set_Description_Text |
+| 1 | `text` | `app/client/ui_jobs.h:62` | neutral: parameter of Set_Description_Text |
+| 1 | `a` | `app/client/ui_jobs.h:64` | neutral: parameter of Compare_Jobs |
+| 1 | `b` | `app/client/ui_jobs.h:64` | neutral: parameter of Compare_Jobs |
+| 1 | `Unknown_5A2C50` | `app/client/ui_jobs.h:65` | neutral |
+| 1 | `Unknown_5A3240` | `app/client/ui_jobs.h:68` | neutral |
+| 1 | `Unknown_5A32B0` | `app/client/ui_jobs.h:69` | neutral |
+| 1 | `Unknown_5A3440` | `app/client/ui_jobs.h:72` | untagged neutral name |
+| 1 | `Unknown_5A3890` | `app/client/ui_jobs.h:75` | neutral |
+| 1 | `title` | `app/client/ui_jobs.h:76` | neutral |
+| 1 | `detail` | `app/client/ui_jobs.h:76` | neutral |
+| 1 | `item` | `app/client/ui_jobs.h:76` | neutral |
+| 1 | `Unknown_5A3930` | `app/client/ui_jobs.h:76` | untagged neutral name |
+| 1 | `Unknown_5A3AF0` | `app/client/ui_jobs.h:77` | neutral |
+| 1 | `Unknown_5A3BC0` | `app/client/ui_jobs.h:78` | untagged neutral name |
+| 1 | `Unknown0B0` | `app/client/ui_jobs.h:86` | neutral: +0x0B0 'JNEWS00.C00' |
+| 1 | `Unknown0B8` | `app/client/ui_jobs.h:88` | untagged neutral name |
+| 1 | `Unknown0C0` | `app/client/ui_jobs.h:90` | untagged neutral name |
+| 1 | `Unknown0C4` | `app/client/ui_jobs.h:91` | untagged neutral name |
+| 1 | `Unknown0C8` | `app/client/ui_jobs.h:92` | untagged neutral name |
+| 1 | `Unknown0EC` | `app/client/ui_jobs.h:98` | untagged neutral name |
+| 1 | `Unknown0F8` | `app/client/ui_jobs.h:99` | neutral: +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept') |
 | 1 | `UnknownAD` | `app/client/ui_line_display.cpp:165` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_line_display.cpp:170` | untagged neutral name |
 | 1 | `Unknown_6D89C0` | `app/client/ui_line_display.cpp:358` | untagged neutral name |
@@ -9664,7 +9662,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown51C800Class` | `app/client/ui_ping.cpp:115` | untagged neutral name |
 | 1 | `Unknown_5D85B0` | `app/client/ui_ping.cpp:135` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/ui_ping.cpp:276` | untagged neutral name |
-| 1 | `Unknown_589CA0` | `app/client/ui_ping.cpp:298` | untagged neutral name |
 | 1 | `ui_ping.h` | `app/client/ui_ping.h:4` | provisional header name for ui_ping.cpp |
 | 1 | `Unknown51C800Class` | `app/client/ui_ping.h:13` | untagged neutral name |
 | 1 | `Unknown_5D85B0` | `app/client/ui_ping.h:29` | untagged neutral name |
@@ -12781,13 +12778,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7CAD00` | `app/client/unknown_msgbox.cpp:274` | untagged neutral name |
 | 1 | `Unknown_7CA570` | `app/client/unknown_msgbox.cpp:276` | untagged neutral name |
 | 1 | `DialogBoxInterface::Unknown_588A70` | `app/client/unknown_msgbox.cpp:298` | neutral |
-| 1 | `Unknown_589CA0` | `app/client/unknown_msgbox.cpp:338` | neutral (D10) (ui_ping.cpp's 0x5D85B0 calls it too) |
 | 1 | `DialogBoxInterface::Unknown_5890B0` | `app/client/unknown_msgbox.cpp:374` | neutral |
 | 1 | `DialogBoxInterface::Unknown_5896C0` | `app/client/unknown_msgbox.cpp:419` | neutral |
 | 1 | `DialogBoxInterface::Unknown_5898F0` | `app/client/unknown_msgbox.cpp:446` | neutral |
 | 1 | `unknown_msgbox.h` | `app/client/unknown_msgbox.h:3` | named after unknown_msgbox.cpp, whose name is provisional |
-| 1 | `Unknown_589CA0` | `app/client/unknown_msgbox.h:11` | neutral (D10) |
-| 1 | `robj` | `app/client/unknown_msgbox.h:11` | neutral (D10) |
 | 1 | `Unknown_790940` | `app/client/unknown_personality_manager.cpp:31` | untagged neutral name |
 | 1 | `Unknown_790C70` | `app/client/unknown_personality_manager.cpp:53` | untagged neutral name |
 | 1 | `Unknown_BE8570` | `app/client/unknown_phoneme.cpp:57` | neutral (D10) |
@@ -14724,7 +14718,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `relationship.h` | `app/packets/relationship.h:13` | neutral, what it declares (D10) |
 | 1 | `active_iterators` | `app/shared/active_iterators.h:7` | provisional, what it holds (D137) |
 | 1 | `ActiveIteratorsClass` | `app/shared/active_iterators.h:12` | neutral (D10) |
-| 1 | `Erasing` | `app/shared/active_iterators.h:16` | neutral: what it does |
+| 1 | `Erasing` | `app/shared/active_iterators.h:24` | neutral: what it does |
+| 1 | `Erasing` | `app/shared/active_iterators.h:53` | neutral |
 | 1 | `value` | `app/shared/attrib_dir.cpp:681` | neutral |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.cpp:33` | untagged neutral name |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.h:53` | neutral placeholder (D10) |
@@ -14979,7 +14974,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `DataBinderType` | `app/shared/data_binder.h:37` | neutral (D10), an empty tag type |
 | 1 | `debug_view_statistic.h` | `app/shared/debug_view_statistic.h:4` | the .cpp's name (D137) |
 | 1 | `Unknown08` | `app/shared/definition_manager.h:37` | neutral placeholder (D10) |
-| 1 | `Unknown08` | `app/shared/definition_manager.h:221` | neutral placeholder (D10) |
+| 1 | `Unknown08` | `app/shared/definition_manager.h:112` | neutral placeholder (D10) |
 | 1 | `Unknown04` | `app/shared/dynamic_obj.cpp:11` | untagged neutral name |
 | 1 | `Unknown08` | `app/shared/dynamic_obj.cpp:21` | untagged neutral name |
 | 1 | `Unknown_Dyn68` | `app/shared/dynamic_obj.cpp:82` | untagged neutral name |
@@ -17311,9 +17306,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Bone` | `app/client/co_subtypes.h:84` | what it holds |
 | 2 | `control_key_list.h` | `app/client/control_key_list.h:17` | d24: header name assumed from control_key_list.cpp (PROVISIONAL) |
 | 2 | `Add` | `app/client/control_key_list.h:33` | describes what it does |
-| 2 | `ContextEqualStruct` | `app/client/control_keys_manager.cpp:15` | describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0) |
-| 2 | `ContextMapStruct` | `app/client/control_keys_manager.cpp:18` | what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one |
-| 2 | `_Empty` | `app/client/control_keys_manager.cpp:20` | 0xBE7B80, what the accessors return without a definition |
+| 2 | `_Empty` | `app/client/control_keys_manager.cpp:15` | 0xBE7B80, what the accessors return without a definition |
 | 2 | `ControlKeysRegistry::Create` | `app/client/control_keys_manager.cpp:62` | builder |
 | 2 | `manager` | `app/client/control_keys_manager.cpp:68` | builder |
 | 2 | `ControlKeysRegistry::Destroy` | `app/client/control_keys_manager.cpp:76` | builder |
@@ -17328,6 +17321,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `module_name` | `app/client/control_keys_manager.cpp:122` | builder: parameter of ControlKeysRegistry::Get_Key_Id |
 | 2 | `key` | `app/client/control_keys_manager.cpp:122` | builder: parameter of ControlKeysRegistry::Get_Key_Id |
 | 2 | `sclient` | `app/client/control_keys_manager.cpp:155` | builder: parameter of ControlKeysManager::Initialize |
+| 2 | `ContextEqualStruct` | `app/client/control_keys_manager.cpp:373` | describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0) |
+| 2 | `operator()` | `app/client/control_keys_manager.cpp:373` | builder: parameter of ContextEqualStruct |
+| 2 | `a` | `app/client/control_keys_manager.cpp:373` | builder: parameter of ContextEqualStruct |
+| 2 | `b` | `app/client/control_keys_manager.cpp:373` | builder: parameter of ContextEqualStruct |
+| 2 | `ContextMapStruct` | `app/client/control_keys_manager.cpp:374` | what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one |
 | 2 | `section` | `app/client/control_keys_manager.cpp:390` | builder |
 | 2 | `count` | `app/client/control_keys_manager.cpp:391` | builder |
 | 2 | `psw` | `app/client/control_keys_manager.cpp:435` | builder |
@@ -21913,11 +21911,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UI_CLOSED` | `app/client/ui_jobs.cpp:47` | builder: the assert's |
 | 2 | `font` | `app/client/ui_jobs.cpp:632` | builder |
 | 2 | `job` | `app/client/ui_jobs.cpp:881` | builder: job list entry |
-| 2 | `Type` | `app/client/ui_jobs.h:41` | its style's name |
-| 2 | `Activate` | `app/client/ui_jobs.h:55` | d24: override of the NAME 5 virtual |
-| 2 | `Process_Input` | `app/client/ui_jobs.h:58` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
-| 2 | `Clear_Selection` | `app/client/ui_jobs.h:80` | builder: resets SelectedIndex and SelectedJobId |
-| 2 | `JobInfo` | `app/client/ui_jobs.h:96` | builder: the FAIL_IF's |
+| 2 | `UIJobsRowStruct` | `app/client/ui_jobs.h:39` | builder |
+| 2 | `Type` | `app/client/ui_jobs.h:42` | its style's name |
+| 2 | `Activate` | `app/client/ui_jobs.h:56` | d24: override of the NAME 5 virtual |
+| 2 | `Process_Input` | `app/client/ui_jobs.h:59` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `Clear_Selection` | `app/client/ui_jobs.h:81` | builder: resets SelectedIndex and SelectedJobId |
+| 2 | `JobInfo` | `app/client/ui_jobs.h:97` | builder: the FAIL_IF's |
 | 2 | `LineDisplayInterface::LineDisplayInterface` | `app/client/ui_line_display.cpp:160` | builder: the class's constructor |
 | 2 | `client` | `app/client/ui_line_display.cpp:160` | builder: parameter of LineDisplayInterface::LineDisplayInterface |
 | 2 | `manager` | `app/client/ui_line_display.cpp:281` | builder: parameter of LineDisplayInterface::Install_Control_Keys |
@@ -23316,13 +23315,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PlayingSoundStruct` | `app/client/unknown_fontsound.h:15` | a FontSys sound and its time left (fontdatabase.h's FontSoundStruct is the ini entry: ID / Vol / Dur, Play's arguments) |
 | 2 | `Time` | `app/client/unknown_fontsound.h:20` | timeGetTime of the last update |
 | 2 | `Play` | `app/client/unknown_fontsound.h:33` | builder: parameter of entry |
+| 2 | `first` | `app/client/unknown_msgbox.cpp:346` | builder |
 | 2 | `split` | `app/client/unknown_msgbox.cpp:348` | builder |
+| 2 | `line` | `app/client/unknown_msgbox.cpp:354` | builder |
 | 2 | `DialogBoxInterface::Queue_Message` | `app/client/unknown_msgbox.cpp:385` | builder |
 | 2 | `type` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
 | 2 | `follow_mouse` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
 | 2 | `text` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
 | 2 | `width` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
 | 2 | `hide_on_key` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
+| 2 | `Ref_Cast` | `app/client/unknown_msgbox.h:10` | builder: what it does; was Unknown_589CA0 |
+| 2 | `rhs` | `app/client/unknown_msgbox.h:10` | builder: parameter of Ref_Cast |
 | 2 | `for` | `app/client/unknown_personality_manager.cpp:22` | builder |
 | 2 | `for` | `app/client/unknown_personality_manager.cpp:55` | builder |
 | 2 | `PersonalityManagerClass::Get_Entry` | `app/client/unknown_personality_manager.cpp:64` | builder |
@@ -26352,15 +26355,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Current` | `app/shared/accel.h:31` | builder: kv_encoder.cpp's key "Current" |
 | 2 | `Value_To_String` | `app/shared/accel.h:34` | as strconv_lib's |
 | 2 | `String_To_Value` | `app/shared/accel.h:35` | as strconv_lib's |
-| 2 | `position` | `app/shared/active_iterators.h:16` | builder: parameter of Erasing |
-| 2 | `active` | `app/shared/active_iterators.h:18` | builder |
-| 2 | `end` | `app/shared/active_iterators.h:28` | builder: parameter of Invalidate |
-| 2 | `active` | `app/shared/active_iterators.h:30` | builder |
-| 2 | `Push` | `app/shared/active_iterators.h:40` | builder |
-| 2 | `position` | `app/shared/active_iterators.h:40` | builder: parameter of Push |
-| 2 | `Invalidate` | `app/shared/active_iterators.h:43` | what it does |
-| 2 | `active` | `app/shared/active_iterators.h:45` | builder |
-| 2 | `active` | `app/shared/active_iterators.h:60` | builder |
+| 2 | `Iterator` | `app/shared/active_iterators.h:15` | builder |
+| 2 | `Push` | `app/shared/active_iterators.h:18` | builder |
+| 2 | `position` | `app/shared/active_iterators.h:18` | builder: parameter of Push |
+| 2 | `position` | `app/shared/active_iterators.h:24` | builder: parameter of Erasing |
+| 2 | `end` | `app/shared/active_iterators.h:27` | builder: parameter of Invalidate |
+| 2 | `Invalidate` | `app/shared/active_iterators.h:30` | what it does |
+| 2 | `Push` | `app/shared/active_iterators.h:38` | builder |
+| 2 | `position` | `app/shared/active_iterators.h:38` | builder: parameter of Push |
+| 2 | `active` | `app/shared/active_iterators.h:48` | builder |
+| 2 | `position` | `app/shared/active_iterators.h:53` | builder: parameter of Erasing |
+| 2 | `active` | `app/shared/active_iterators.h:55` | builder |
+| 2 | `end` | `app/shared/active_iterators.h:64` | builder: parameter of Invalidate |
+| 2 | `active` | `app/shared/active_iterators.h:66` | builder |
+| 2 | `Invalidate` | `app/shared/active_iterators.h:75` | builder |
+| 2 | `active` | `app/shared/active_iterators.h:77` | builder |
 | 2 | `AttribModValueClass::Get_Type` | `app/shared/attrib_dir.cpp:790` | builder |
 | 2 | `AttribModValueClass::Get_Value` | `app/shared/attrib_dir.cpp:791` | builder |
 | 2 | `AttribModValueClass::Get_Owner` | `app/shared/attrib_dir.cpp:792` | builder |
@@ -26372,72 +26381,97 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Attrib_Mod_Type_To_String` | `app/shared/attrib_dir.cpp:1090` | what it does (the shape of aux_roots.h's Value_To_String) |
 | 2 | `Attrib_Mod_Type_From_String` | `app/shared/attrib_dir.cpp:1104` | what it does (the shape of aux_roots.h's String_To_Value) |
 | 2 | `attrib_dir.h` | `app/shared/attrib_dir.h:21` | d24: header name assumed from the client's attrib_dir.cpp |
-| 2 | `AttribModClass` | `app/shared/attrib_dir.h:35` | what it is |
-| 2 | `Get_Type` | `app/shared/attrib_dir.h:39` | what it returns |
-| 2 | `Get_Value` | `app/shared/attrib_dir.h:40` | what it returns |
-| 2 | `Get_Owner` | `app/shared/attrib_dir.h:41` | what it returns |
-| 2 | `AttribModValueClass` | `app/shared/attrib_dir.h:45` | what it is |
-| 2 | `Get_Type` | `app/shared/attrib_dir.h:49` | builder |
-| 2 | `Get_Value` | `app/shared/attrib_dir.h:50` | builder |
-| 2 | `Get_Owner` | `app/shared/attrib_dir.h:51` | builder |
-| 2 | `Type` | `app/shared/attrib_dir.h:53` | what it holds |
-| 2 | `Value` | `app/shared/attrib_dir.h:54` | what it holds |
-| 2 | `AttribCallbackClass` | `app/shared/attrib_dir.h:59` | what it is |
-| 2 | `Value_Changed` | `app/shared/attrib_dir.h:62` | what it is told |
-| 2 | `AttribModValuesStruct` | `app/shared/attrib_dir.h:69` | what it holds |
-| 2 | `Add` | `app/shared/attrib_dir.h:75` | what it holds |
-| 2 | `Percent` | `app/shared/attrib_dir.h:76` | what it holds |
-| 2 | `Min` | `app/shared/attrib_dir.h:77` | what it holds |
-| 2 | `Max` | `app/shared/attrib_dir.h:78` | what it holds |
-| 2 | `AttributeInfoHash` | `app/shared/attrib_dir.h:81` | what it does |
-| 2 | `Attach_Mod` | `app/shared/attrib_dir.h:96` | as AttributeDirectory's |
-| 2 | `Detach_Mod` | `app/shared/attrib_dir.h:97` | as AttributeDirectory's |
-| 2 | `Attach_Callback` | `app/shared/attrib_dir.h:98` | as AttributeDirectory's |
-| 2 | `Detach_Callback` | `app/shared/attrib_dir.h:99` | as AttributeDirectory's |
-| 2 | `Attach_Update` | `app/shared/attrib_dir.h:100` | as AttributeDirectory's |
-| 2 | `Detach_Update` | `app/shared/attrib_dir.h:101` | as AttributeDirectory's |
-| 2 | `Get_Base` | `app/shared/attrib_dir.h:103` | as AttributeDirectory's |
-| 2 | `Recalculate` | `app/shared/attrib_dir.h:105` | as AttributeDirectory's |
-| 2 | `Notify` | `app/shared/attrib_dir.h:106` | what it does |
-| 2 | `Update_Value` | `app/shared/attrib_dir.h:107` | what it does |
-| 2 | `Name` | `app/shared/attrib_dir.h:109` | what it holds |
-| 2 | `Mods` | `app/shared/attrib_dir.h:111` | what it holds |
-| 2 | `Updates` | `app/shared/attrib_dir.h:115` | what it holds |
-| 2 | `Value` | `app/shared/attrib_dir.h:116` | what it holds |
-| 2 | `AttribShadowClass` | `app/shared/attrib_dir.h:120` | from AttributeDirectory::Get_Shadow |
-| 2 | `Get_Value` | `app/shared/attrib_dir.h:126` | as AttributeDirectory's |
-| 2 | `Get_Base` | `app/shared/attrib_dir.h:127` | as AttributeDirectory's |
-| 2 | `AttribModIteratorClass` | `app/shared/attrib_dir.h:133` | what it does |
-| 2 | `Get_Mod` | `app/shared/attrib_dir.h:136` | what it returns |
-| 2 | `Get_Name` | `app/shared/attrib_dir.h:137` | what it returns |
-| 2 | `Is_Done` | `app/shared/attrib_dir.h:138` | what it returns |
-| 2 | `Clone` | `app/shared/attrib_dir.h:139` | what it does |
-| 2 | `Next` | `app/shared/attrib_dir.h:140` | what it does |
-| 2 | `Lock_Next` | `app/shared/attrib_dir.h:141` | what it does |
-| 2 | `Unlock` | `app/shared/attrib_dir.h:142` | what it does |
-| 2 | `AttribInfoModIteratorClass` | `app/shared/attrib_dir.h:146` | what it does |
-| 2 | `Cur` | `app/shared/attrib_dir.h:158` | what it holds |
-| 2 | `End` | `app/shared/attrib_dir.h:159` | what it holds |
-| 2 | `Info` | `app/shared/attrib_dir.h:160` | what it holds |
-| 2 | `AttribDirModIteratorClass` | `app/shared/attrib_dir.h:164` | what it does |
-| 2 | `Skip_Empty` | `app/shared/attrib_dir.h:176` | what it does |
-| 2 | `AttribModIterator` | `app/shared/attrib_dir.h:185` | what it is |
-| 2 | `Get_Mod` | `app/shared/attrib_dir.h:194` | as the iterator's |
-| 2 | `Get_Name` | `app/shared/attrib_dir.h:195` | as the iterator's |
-| 2 | `Next` | `app/shared/attrib_dir.h:197` | as the iterator's |
-| 2 | `Lock_Next` | `app/shared/attrib_dir.h:198` | as the iterator's |
-| 2 | `AttribIterator` | `app/shared/attrib_dir.h:204` | what it does |
-| 2 | `Get_Name` | `app/shared/attrib_dir.h:208` | as AttribModIterator's |
-| 2 | `Get_Value` | `app/shared/attrib_dir.h:209` | as AttributeDirectory's |
-| 2 | `Cur` | `app/shared/attrib_dir.h:211` | as AttribDirModIteratorClass's MapCur |
-| 2 | `End` | `app/shared/attrib_dir.h:212` | as AttribDirModIteratorClass's MapEnd |
-| 2 | `Get_Attributes` | `app/shared/attrib_dir.h:234` | what it returns |
-| 2 | `Detach_Mod` | `app/shared/attrib_dir.h:236` | as the other Detach_Mod |
-| 2 | `Get_All_Mods` | `app/shared/attrib_dir.h:237` | what it returns |
-| 2 | `Get_Mods` | `app/shared/attrib_dir.h:238` | what it returns |
-| 2 | `name` | `app/shared/attrib_dir.h:240` | builder: parameter of missing |
-| 2 | `name` | `app/shared/attrib_dir.h:241` | builder: parameter of x4D5F10 |
-| 2 | `Make_Key` | `app/shared/attrib_dir.h:243` | what it does |
+| 2 | `AttribModClass` | `app/shared/attrib_dir.h:38` | what it is |
+| 2 | `Get_Type` | `app/shared/attrib_dir.h:42` | what it returns |
+| 2 | `Get_Value` | `app/shared/attrib_dir.h:43` | what it returns |
+| 2 | `Get_Owner` | `app/shared/attrib_dir.h:44` | what it returns |
+| 2 | `AttribModValueClass` | `app/shared/attrib_dir.h:48` | what it is |
+| 2 | `Get_Type` | `app/shared/attrib_dir.h:52` | builder |
+| 2 | `Get_Value` | `app/shared/attrib_dir.h:53` | builder |
+| 2 | `Get_Owner` | `app/shared/attrib_dir.h:54` | builder |
+| 2 | `Type` | `app/shared/attrib_dir.h:56` | what it holds |
+| 2 | `Value` | `app/shared/attrib_dir.h:57` | what it holds |
+| 2 | `AttribCallbackClass` | `app/shared/attrib_dir.h:62` | what it is |
+| 2 | `Value_Changed` | `app/shared/attrib_dir.h:65` | what it is told |
+| 2 | `AttribModValuesStruct` | `app/shared/attrib_dir.h:72` | what it holds |
+| 2 | `Add` | `app/shared/attrib_dir.h:78` | what it holds |
+| 2 | `Percent` | `app/shared/attrib_dir.h:79` | what it holds |
+| 2 | `Min` | `app/shared/attrib_dir.h:80` | what it holds |
+| 2 | `Max` | `app/shared/attrib_dir.h:81` | what it holds |
+| 2 | `AttributeMap` | `app/shared/attrib_dir.h:88` | builder |
+| 2 | `Attach_Mod` | `app/shared/attrib_dir.h:93` | builder |
+| 2 | `name` | `app/shared/attrib_dir.h:93` | builder: parameter of Attach_Mod |
+| 2 | `mod` | `app/shared/attrib_dir.h:93` | builder: parameter of Attach_Mod |
+| 2 | `Detach_Mod` | `app/shared/attrib_dir.h:94` | builder |
+| 2 | `name` | `app/shared/attrib_dir.h:94` | builder: parameter of Detach_Mod |
+| 2 | `mod` | `app/shared/attrib_dir.h:94` | builder: parameter of Detach_Mod |
+| 2 | `Attach_Callback` | `app/shared/attrib_dir.h:95` | builder |
+| 2 | `name` | `app/shared/attrib_dir.h:95` | builder: parameter of Attach_Callback |
+| 2 | `cb` | `app/shared/attrib_dir.h:95` | builder: parameter of Attach_Callback |
+| 2 | `Detach_Callback` | `app/shared/attrib_dir.h:96` | builder |
+| 2 | `name` | `app/shared/attrib_dir.h:96` | builder: parameter of Detach_Callback |
+| 2 | `cb` | `app/shared/attrib_dir.h:96` | builder: parameter of Detach_Callback |
+| 2 | `src` | `app/shared/attrib_dir.h:97` | builder: parameter of Attach_Update |
+| 2 | `dst` | `app/shared/attrib_dir.h:97` | builder: parameter of Attach_Update |
+| 2 | `src` | `app/shared/attrib_dir.h:98` | builder: parameter of Detach_Update |
+| 2 | `dst` | `app/shared/attrib_dir.h:98` | builder: parameter of Detach_Update |
+| 2 | `name` | `app/shared/attrib_dir.h:99` | builder: parameter of Recalculate |
+| 2 | `name` | `app/shared/attrib_dir.h:100` | builder: parameter of Get_Value |
+| 2 | `name` | `app/shared/attrib_dir.h:101` | builder: parameter of Get_Base |
+| 2 | `Get_Shadow` | `app/shared/attrib_dir.h:102` | builder |
+| 2 | `name` | `app/shared/attrib_dir.h:102` | builder: parameter of Get_Shadow |
+| 2 | `Get_Attributes` | `app/shared/attrib_dir.h:103` | what it returns |
+| 2 | `Detach_Mod` | `app/shared/attrib_dir.h:105` | as the other Detach_Mod |
+| 2 | `iter` | `app/shared/attrib_dir.h:105` | builder: parameter of Detach_Mod |
+| 2 | `Get_All_Mods` | `app/shared/attrib_dir.h:106` | what it returns |
+| 2 | `Get_Mods` | `app/shared/attrib_dir.h:107` | what it returns |
+| 2 | `name` | `app/shared/attrib_dir.h:107` | builder: parameter of Get_Mods |
+| 2 | `name` | `app/shared/attrib_dir.h:109` | builder: parameter of missing |
+| 2 | `name` | `app/shared/attrib_dir.h:110` | builder: parameter of x4D5F10 |
+| 2 | `Make_Key` | `app/shared/attrib_dir.h:112` | what it does |
+| 2 | `name` | `app/shared/attrib_dir.h:112` | builder: parameter of Make_Key |
+| 2 | `AttributeInfoHash` | `app/shared/attrib_dir.h:117` | what it does |
+| 2 | `Attach_Mod` | `app/shared/attrib_dir.h:132` | as AttributeDirectory's |
+| 2 | `Detach_Mod` | `app/shared/attrib_dir.h:133` | as AttributeDirectory's |
+| 2 | `Attach_Callback` | `app/shared/attrib_dir.h:134` | as AttributeDirectory's |
+| 2 | `Detach_Callback` | `app/shared/attrib_dir.h:135` | as AttributeDirectory's |
+| 2 | `Attach_Update` | `app/shared/attrib_dir.h:136` | as AttributeDirectory's |
+| 2 | `Detach_Update` | `app/shared/attrib_dir.h:137` | as AttributeDirectory's |
+| 2 | `Get_Base` | `app/shared/attrib_dir.h:139` | as AttributeDirectory's |
+| 2 | `Recalculate` | `app/shared/attrib_dir.h:141` | as AttributeDirectory's |
+| 2 | `Notify` | `app/shared/attrib_dir.h:142` | what it does |
+| 2 | `Update_Value` | `app/shared/attrib_dir.h:143` | what it does |
+| 2 | `Name` | `app/shared/attrib_dir.h:145` | what it holds |
+| 2 | `Mods` | `app/shared/attrib_dir.h:147` | what it holds |
+| 2 | `Updates` | `app/shared/attrib_dir.h:151` | what it holds |
+| 2 | `Value` | `app/shared/attrib_dir.h:152` | what it holds |
+| 2 | `AttribShadowClass` | `app/shared/attrib_dir.h:156` | from AttributeDirectory::Get_Shadow |
+| 2 | `Get_Value` | `app/shared/attrib_dir.h:162` | as AttributeDirectory's |
+| 2 | `Get_Base` | `app/shared/attrib_dir.h:163` | as AttributeDirectory's |
+| 2 | `AttribModIteratorClass` | `app/shared/attrib_dir.h:169` | what it does |
+| 2 | `Get_Mod` | `app/shared/attrib_dir.h:172` | what it returns |
+| 2 | `Get_Name` | `app/shared/attrib_dir.h:173` | what it returns |
+| 2 | `Is_Done` | `app/shared/attrib_dir.h:174` | what it returns |
+| 2 | `Clone` | `app/shared/attrib_dir.h:175` | what it does |
+| 2 | `Next` | `app/shared/attrib_dir.h:176` | what it does |
+| 2 | `Lock_Next` | `app/shared/attrib_dir.h:177` | what it does |
+| 2 | `Unlock` | `app/shared/attrib_dir.h:178` | what it does |
+| 2 | `AttribInfoModIteratorClass` | `app/shared/attrib_dir.h:182` | what it does |
+| 2 | `Cur` | `app/shared/attrib_dir.h:194` | what it holds |
+| 2 | `End` | `app/shared/attrib_dir.h:195` | what it holds |
+| 2 | `Info` | `app/shared/attrib_dir.h:196` | what it holds |
+| 2 | `AttribDirModIteratorClass` | `app/shared/attrib_dir.h:200` | what it does |
+| 2 | `Skip_Empty` | `app/shared/attrib_dir.h:212` | what it does |
+| 2 | `AttribModIterator` | `app/shared/attrib_dir.h:221` | what it is |
+| 2 | `Get_Mod` | `app/shared/attrib_dir.h:230` | as the iterator's |
+| 2 | `Get_Name` | `app/shared/attrib_dir.h:231` | as the iterator's |
+| 2 | `Next` | `app/shared/attrib_dir.h:233` | as the iterator's |
+| 2 | `Lock_Next` | `app/shared/attrib_dir.h:234` | as the iterator's |
+| 2 | `AttribIterator` | `app/shared/attrib_dir.h:240` | what it does |
+| 2 | `Get_Name` | `app/shared/attrib_dir.h:244` | as AttribModIterator's |
+| 2 | `Get_Value` | `app/shared/attrib_dir.h:245` | as AttributeDirectory's |
+| 2 | `Cur` | `app/shared/attrib_dir.h:247` | as AttribDirModIteratorClass's MapCur |
+| 2 | `End` | `app/shared/attrib_dir.h:248` | as AttribDirModIteratorClass's MapEnd |
 | 2 | `AverageValueFunctionClass::~AverageValueFunctionClass` | `app/shared/attrib_dir_collective.cpp:36` | builder: dtor order |
 | 2 | `MinValueFunctionClass::MinValueFunctionClass` | `app/shared/attrib_dir_collective.cpp:95` | builder |
 | 2 | `MinValueFunctionClass::~MinValueFunctionClass` | `app/shared/attrib_dir_collective.cpp:96` | builder |
@@ -27140,14 +27174,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Count` | `app/shared/debug_view_statistic.h:38` | '%d samples' |
 | 2 | `Name` | `app/shared/debug_view_statistic.h:51` | what it holds |
 | 2 | `Peek` | `app/shared/definition_auto_ptr.h:45` | as ref_ptr.h's |
+| 2 | `Set` | `app/shared/definition_auto_ptr.h:46` | as the other Set (INIManager::Get_INI 0x4E9E00 inlines both) |
+| 2 | `manager` | `app/shared/definition_auto_ptr.h:46` | builder: parameter of Set |
+| 2 | `name` | `app/shared/definition_auto_ptr.h:46` | builder: parameter of Set |
 | 2 | `Set` | `app/shared/definition_auto_ptr.h:47` | what it does |
+| 2 | `Set` | `app/shared/definition_auto_ptr.h:57` | builder |
+| 2 | `manager` | `app/shared/definition_auto_ptr.h:57` | builder: parameter of Set |
+| 2 | `name` | `app/shared/definition_auto_ptr.h:57` | builder: parameter of Set |
+| 2 | `Set` | `app/shared/definition_auto_ptr.h:58` | builder |
+| 2 | `manager` | `app/shared/definition_auto_ptr.h:58` | builder: parameter of Set |
+| 2 | `name` | `app/shared/definition_auto_ptr.h:58` | builder: parameter of Set |
 | 2 | `DefinitionRefCount` | `app/shared/definition_manager.h:31` | builder: from the client's 'drc->RefCount' |
 | 2 | `Definition` | `app/shared/definition_manager.h:35` | what it holds |
+| 2 | `name` | `app/shared/definition_manager.h:49` | builder: parameter of Create_Definition |
 | 2 | `Delete_Definition` | `app/shared/definition_manager.h:103` | what it does |
 | 2 | `definition` | `app/shared/definition_manager.h:103` | builder: parameter of Delete_Definition |
-| 2 | `Acquire` | `app/shared/definition_manager.h:122` | what it does |
-| 2 | `Release` | `app/shared/definition_manager.h:143` | what it does |
-| 2 | `Free_Unused` | `app/shared/definition_manager.h:154` | what it does |
+| 2 | `DefinitionManagerClass` | `app/shared/definition_manager.h:107` | builder |
+| 2 | `Acquire` | `app/shared/definition_manager.h:108` | what it does |
+| 2 | `name` | `app/shared/definition_manager.h:108` | builder: parameter of Acquire |
+| 2 | `Release` | `app/shared/definition_manager.h:109` | what it does |
+| 2 | `name` | `app/shared/definition_manager.h:109` | builder: parameter of Release |
+| 2 | `Free_Unused` | `app/shared/definition_manager.h:110` | what it does |
+| 2 | `it` | `app/shared/definition_manager.h:111` | builder: parameter of Remove_Definition |
+| 2 | `DefinitionManagerClass` | `app/shared/definition_manager.h:116` | builder |
+| 2 | `Acquire` | `app/shared/definition_manager.h:122` | builder |
+| 2 | `name` | `app/shared/definition_manager.h:122` | builder: parameter of Acquire |
+| 2 | `find` | `app/shared/definition_manager.h:124` | builder |
+| 2 | `definition` | `app/shared/definition_manager.h:126` | builder |
+| 2 | `Release` | `app/shared/definition_manager.h:143` | builder |
+| 2 | `name` | `app/shared/definition_manager.h:143` | builder: parameter of Release |
+| 2 | `Free_Unused` | `app/shared/definition_manager.h:154` | builder |
+| 2 | `for` | `app/shared/definition_manager.h:156` | builder |
+| 2 | `remove` | `app/shared/definition_manager.h:158` | builder |
+| 2 | `it` | `app/shared/definition_manager.h:209` | builder: parameter of Remove_Definition |
 | 2 | `DurationTemplateClass` | `app/shared/duration.h:25` | d24: by convention (D24) from the client's file duration.h (D37) |
 | 2 | `Clamp_Int` | `app/shared/duration.h:203` | describes what it does |
 | 2 | `MillisecondsClass` | `app/shared/duration.h:212` | the unit of DurationClass |
@@ -27398,6 +27457,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Spacing` | `app/shared/heightfield.h:94` | builder; was XSpacing, YSpacing, VScale |
 | 2 | `Delete_Definition` | `app/shared/ini_manager.cpp:33` | builder: destroy def |
 | 2 | `ini` | `app/shared/ini_manager.cpp:33` | builder: destroy def |
+| 2 | `SingletonClass` | `app/shared/ini_manager.cpp:42` | builder: what it is |
+| 2 | `SingletonClass` | `app/shared/ini_manager.cpp:45` | builder |
+| 2 | `SingletonClass` | `app/shared/ini_manager.cpp:46` | builder |
+| 2 | `Peek_Instance` | `app/shared/ini_manager.cpp:47` | builder: what it returns |
+| 2 | `instance` | `app/shared/ini_manager.cpp:47` | builder: parameter of Peek_Instance |
+| 2 | `Object` | `app/shared/ini_manager.cpp:48` | builder: what it holds |
+| 2 | `ini` | `app/shared/ini_manager.cpp:52` | builder |
 | 2 | `ini_manager.h` | `app/shared/ini_manager.h:17` | d24: header name assumed from the client's ini_manager.cpp |
 | 2 | `Get_INI` | `app/shared/ini_manager.h:38` | what it does |
 | 2 | `Split_Name` | `app/shared/ini_manager.h:39` | what it does |
@@ -28642,16 +28708,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/shared/stars.cpp:245` | builder |
 | 2 | `i` | `app/shared/stars.cpp:245` | builder: parameter of for |
 | 2 | `stars.h` | `app/shared/stars.h:28` | d24: header of the client's app\shared\stars.cpp (assert __FILE__) |
-| 2 | `StarClass` | `app/shared/stars.h:42` | one stars.ini layer (Texture, NumStars, ...); the client names no class |
-| 2 | `Render` | `app/shared/stars.h:49` | draws the first max_polys polygons (0x481B70) |
-| 2 | `Load` | `app/shared/stars.h:51` | reads one ini section (0x481DB0, assert 'section') |
-| 2 | `Get_Num_Polys` | `app/shared/stars.h:53` | polygons of all its stars (inlined in 0x4829E0 / 0x482D80) |
-| 2 | `PointGroup` | `app/shared/stars.h:56` | members after their WW3D types and the ini keys |
-| 2 | `StarFieldClass` | `app/shared/stars.h:67` | the RenderObjClass holding the layers (vtable 0xAEA258); the client names no class |
-| 2 | `Init` | `app/shared/stars.h:79` | loads stars.ini for a system number (0x4829E0) |
-| 2 | `Reset` | `app/shared/stars.h:81` | deletes the layers (0x482920) |
-| 2 | `Set_Budget` | `app/shared/stars.h:83` | the polygon budget at +0xA0 |
-| 2 | `Layers` | `app/shared/stars.h:88` | Layers (+0x8C), TotalPolys (+0x9C), Budget (+0xA0) |
+| 2 | `StarFieldClass` | `app/shared/stars.h:43` | the RenderObjClass holding the layers (vtable 0xAEA258); the client names no class |
+| 2 | `Init` | `app/shared/stars.h:55` | loads stars.ini for a system number (0x4829E0) |
+| 2 | `Reset` | `app/shared/stars.h:57` | deletes the layers (0x482920) |
+| 2 | `Set_Budget` | `app/shared/stars.h:59` | the polygon budget at +0xA0 |
+| 2 | `Layers` | `app/shared/stars.h:64` | Layers (+0x8C), TotalPolys (+0x9C), Budget (+0xA0) |
+| 2 | `StarClass` | `app/shared/stars.h:70` | one stars.ini layer (Texture, NumStars, ...); the client names no class |
+| 2 | `Render` | `app/shared/stars.h:77` | draws the first max_polys polygons (0x481B70) |
+| 2 | `Load` | `app/shared/stars.h:79` | reads one ini section (0x481DB0, assert 'section') |
+| 2 | `Get_Num_Polys` | `app/shared/stars.h:81` | polygons of all its stars (inlined in 0x4829E0 / 0x482D80) |
+| 2 | `Get_Num_Polys` | `app/shared/stars.h:82` | builder |
+| 2 | `PointGroup` | `app/shared/stars.h:84` | members after their WW3D types and the ini keys |
+| 2 | `Points` | `app/shared/stars.h:86` | builder |
+| 2 | `TransformedPoints` | `app/shared/stars.h:87` | builder |
+| 2 | `Sizes` | `app/shared/stars.h:88` | builder |
+| 2 | `Orientations` | `app/shared/stars.h:89` | builder |
+| 2 | `Frames` | `app/shared/stars.h:90` | builder |
+| 2 | `NumStars` | `app/shared/stars.h:91` | builder |
+| 2 | `Quads` | `app/shared/stars.h:92` | builder |
 | 2 | `strconv_lib.h` | `app/shared/strconv_lib.h:25` | d24: header name assumed from the client's strconv_lib.cpp (D57) |
 | 2 | `Value_To_String` | `app/shared/strconv_lib.h:29` | describes what it does |
 | 2 | `Value_To_String` | `app/shared/strconv_lib.h:31` | describes what it does |
@@ -29755,7 +29829,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Remove` | `app/client/control_key_list.h:34` | agree qwen+sonnet: describes what it does |
 | 3 | `Activate` | `app/client/control_key_list.h:35` | agree qwen+sonnet; was Unknown_721F40: what intrface.cpp passes |
 | 3 | `Deactivate` | `app/client/control_key_list.h:36` | agree qwen+sonnet; was Unknown_721F80: what intrface.cpp passes |
-| 3 | `ControlKeysRegistry::_KeyIds` | `app/client/control_keys_manager.cpp:27` | agree qwen+sonnet |
+| 3 | `ControlKeysRegistry::_KeyIds` | `app/client/control_keys_manager.cpp:22` | agree qwen+sonnet |
 | 3 | `ControlKeysRegistry::Get_Key_Id` | `app/client/control_keys_manager.cpp:116` | agree qwen+sonnet |
 | 3 | `ControlKeysRegistry::Get_Key_Id` | `app/client/control_keys_manager.cpp:122` | agree qwen+sonnet |
 | 3 | `Get_Text` | `app/client/control_keys_manager.h:47` | agree qwen+sonnet; was Get_Unknown10: neutral (D10) |
@@ -29773,7 +29847,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `context` | `app/client/control_keys_manager.h:152` | agree: parameter of Find_Mappings |
 | 3 | `Copy_Keys` | `app/client/control_keys_manager.h:155` | agree qwen+sonnet: describes what it does |
 | 3 | `Client` | `app/client/control_keys_manager.h:157` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultUserKeys` | `app/client/control_keys_manager.h:162` | agree qwen+sonnet; was _DefaultUser: what it holds |
+| 3 | `DefaultUserKeys` | `app/client/control_keys_manager.h:161` | agree qwen+sonnet; was _DefaultUser: what it holds |
 | 3 | `PlayerIdString` | `app/client/control_keys_manager.h:167` | agree qwen+sonnet; was PlayerID: what it holds |
 | 3 | `Get_Key_Id` | `app/client/control_keys_manager.h:179` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Key_Id` | `app/client/control_keys_manager.h:180` | agree qwen+sonnet: describes what it does |
@@ -32255,41 +32329,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Text_Names` | `app/client/ui_jobs.cpp:53` | agree qwen+sonnet; was Unknown_B807A8: neutral (D10) |
 | 3 | `job_id` | `app/client/ui_jobs.cpp:360` | agree qwen+sonnet |
 | 3 | `Category` | `app/client/ui_jobs.h:27` | agree qwen+sonnet; was Unknown00 |
-| 3 | `Level` | `app/client/ui_jobs.h:42` | agree qwen+sonnet: its style's name |
-| 3 | `Sponsor` | `app/client/ui_jobs.h:43` | agree qwen+sonnet: its style's name |
-| 3 | `Reward` | `app/client/ui_jobs.h:44` | agree qwen+sonnet: its style's name |
-| 3 | `JobsInterface` | `app/client/ui_jobs.h:52` | agree qwen+sonnet: what 0x69F8F0 passes |
-| 3 | `client` | `app/client/ui_jobs.h:52` | agree: parameter of JobsInterface |
-| 3 | `key` | `app/client/ui_jobs.h:58` | agree: parameter of Process_Input |
-| 3 | `row` | `app/client/ui_jobs.h:60` | agree: parameter of for |
-| 3 | `Set_Description_Text` | `app/client/ui_jobs.h:61` | agree qwen+sonnet; was Unknown_5A2900: as ui_manu.cpp's 0x5B1AF0 |
-| 3 | `Set_Sort_Column` | `app/client/ui_jobs.h:62` | agree qwen+sonnet; was Unknown_5A2A30: neutral |
-| 3 | `column` | `app/client/ui_jobs.h:62` | agree: parameter of Set_Sort_Column |
-| 3 | `Compare_Jobs` | `app/client/ui_jobs.h:63` | agree qwen+sonnet; was Unknown_5A2AA0: neutral |
-| 3 | `column` | `app/client/ui_jobs.h:63` | agree: parameter of Compare_Jobs |
-| 3 | `Highlight_Row` | `app/client/ui_jobs.h:65` | agree qwen+sonnet; was Unknown_5A2FB0: neutral |
-| 3 | `row` | `app/client/ui_jobs.h:65` | agree: parameter of Highlight_Row |
-| 3 | `count` | `app/client/ui_jobs.h:69` | agree: parameter of rows |
-| 3 | `category` | `app/client/ui_jobs.h:71` | agree qwen+sonnet: neutral |
-| 3 | `Clear_Job_Info` | `app/client/ui_jobs.h:73` | agree qwen+sonnet; was Unknown_5A37D0 |
-| 3 | `packet` | `app/client/ui_jobs.h:77` | agree qwen+sonnet: the handler's packet |
-| 3 | `On_Job_Description` | `app/client/ui_jobs.h:78` | agree qwen+sonnet; was Unknown_5A3F10: the handler's packet |
-| 3 | `packet` | `app/client/ui_jobs.h:78` | agree: parameter of On_Job_Description |
-| 3 | `On_Job_Accept_Reply` | `app/client/ui_jobs.h:79` | agree qwen+sonnet; was Unknown_5A3FB0: the handler's packet |
-| 3 | `packet` | `app/client/ui_jobs.h:79` | agree: parameter of On_Job_Accept_Reply |
-| 3 | `On_Job_Delete` | `app/client/ui_jobs.h:81` | agree qwen+sonnet; was Unknown_5A4430: the packet's JobID |
-| 3 | `job_id` | `app/client/ui_jobs.h:81` | agree: parameter of On_Job_Delete |
-| 3 | `Get_Category_Button_ID` | `app/client/ui_jobs.h:82` | agree qwen+sonnet; was Unknown_5A45A0: neutral |
-| 3 | `category` | `app/client/ui_jobs.h:82` | agree: parameter of Get_Category_Button_ID |
-| 3 | `ListSlider` | `app/client/ui_jobs.h:84` | agree qwen+sonnet; was Unknown0AC |
-| 3 | `FirstRow` | `app/client/ui_jobs.h:86` | agree qwen+sonnet; was Unknown0B4 |
-| 3 | `SelectedIndex` | `app/client/ui_jobs.h:92` | agree qwen+sonnet; was Unknown0CC |
-| 3 | `SelectedJobId` | `app/client/ui_jobs.h:93` | agree qwen+sonnet; was Unknown0D0 |
-| 3 | `CurrentCategory` | `app/client/ui_jobs.h:94` | agree qwen+sonnet; was Unknown0D4 |
-| 3 | `SortReversed` | `app/client/ui_jobs.h:95` | agree qwen+sonnet; was Unknown0D8 |
-| 3 | `RowButtons` | `app/client/ui_jobs.h:99` | agree qwen+sonnet; was Unknown124 |
-| 3 | `RowTexts` | `app/client/ui_jobs.h:100` | agree qwen+sonnet; was Unknown14C |
-| 3 | `SortColumns` | `app/client/ui_jobs.h:101` | agree qwen+sonnet; was Unknown1EC |
+| 3 | `Level` | `app/client/ui_jobs.h:43` | agree qwen+sonnet: its style's name |
+| 3 | `Sponsor` | `app/client/ui_jobs.h:44` | agree qwen+sonnet: its style's name |
+| 3 | `Reward` | `app/client/ui_jobs.h:45` | agree qwen+sonnet: its style's name |
+| 3 | `JobsInterface` | `app/client/ui_jobs.h:53` | agree qwen+sonnet: what 0x69F8F0 passes |
+| 3 | `client` | `app/client/ui_jobs.h:53` | agree: parameter of JobsInterface |
+| 3 | `key` | `app/client/ui_jobs.h:59` | agree: parameter of Process_Input |
+| 3 | `row` | `app/client/ui_jobs.h:61` | agree: parameter of for |
+| 3 | `Set_Description_Text` | `app/client/ui_jobs.h:62` | agree qwen+sonnet; was Unknown_5A2900: as ui_manu.cpp's 0x5B1AF0 |
+| 3 | `Set_Sort_Column` | `app/client/ui_jobs.h:63` | agree qwen+sonnet; was Unknown_5A2A30: neutral |
+| 3 | `column` | `app/client/ui_jobs.h:63` | agree: parameter of Set_Sort_Column |
+| 3 | `Compare_Jobs` | `app/client/ui_jobs.h:64` | agree qwen+sonnet; was Unknown_5A2AA0: neutral |
+| 3 | `column` | `app/client/ui_jobs.h:64` | agree: parameter of Compare_Jobs |
+| 3 | `Highlight_Row` | `app/client/ui_jobs.h:66` | agree qwen+sonnet; was Unknown_5A2FB0: neutral |
+| 3 | `row` | `app/client/ui_jobs.h:66` | agree: parameter of Highlight_Row |
+| 3 | `count` | `app/client/ui_jobs.h:70` | agree: parameter of rows |
+| 3 | `category` | `app/client/ui_jobs.h:72` | agree qwen+sonnet: neutral |
+| 3 | `Clear_Job_Info` | `app/client/ui_jobs.h:74` | agree qwen+sonnet; was Unknown_5A37D0 |
+| 3 | `packet` | `app/client/ui_jobs.h:78` | agree qwen+sonnet: the handler's packet |
+| 3 | `On_Job_Description` | `app/client/ui_jobs.h:79` | agree qwen+sonnet; was Unknown_5A3F10: the handler's packet |
+| 3 | `packet` | `app/client/ui_jobs.h:79` | agree: parameter of On_Job_Description |
+| 3 | `On_Job_Accept_Reply` | `app/client/ui_jobs.h:80` | agree qwen+sonnet; was Unknown_5A3FB0: the handler's packet |
+| 3 | `packet` | `app/client/ui_jobs.h:80` | agree: parameter of On_Job_Accept_Reply |
+| 3 | `On_Job_Delete` | `app/client/ui_jobs.h:82` | agree qwen+sonnet; was Unknown_5A4430: the packet's JobID |
+| 3 | `job_id` | `app/client/ui_jobs.h:82` | agree: parameter of On_Job_Delete |
+| 3 | `Get_Category_Button_ID` | `app/client/ui_jobs.h:83` | agree qwen+sonnet; was Unknown_5A45A0: neutral |
+| 3 | `category` | `app/client/ui_jobs.h:83` | agree: parameter of Get_Category_Button_ID |
+| 3 | `ListSlider` | `app/client/ui_jobs.h:85` | agree qwen+sonnet; was Unknown0AC |
+| 3 | `FirstRow` | `app/client/ui_jobs.h:87` | agree qwen+sonnet; was Unknown0B4 |
+| 3 | `SelectedIndex` | `app/client/ui_jobs.h:93` | agree qwen+sonnet; was Unknown0CC |
+| 3 | `SelectedJobId` | `app/client/ui_jobs.h:94` | agree qwen+sonnet; was Unknown0D0 |
+| 3 | `CurrentCategory` | `app/client/ui_jobs.h:95` | agree qwen+sonnet; was Unknown0D4 |
+| 3 | `SortReversed` | `app/client/ui_jobs.h:96` | agree qwen+sonnet; was Unknown0D8 |
+| 3 | `RowButtons` | `app/client/ui_jobs.h:100` | agree qwen+sonnet; was Unknown124 |
+| 3 | `RowTexts` | `app/client/ui_jobs.h:101` | agree qwen+sonnet; was Unknown14C |
+| 3 | `SortColumns` | `app/client/ui_jobs.h:102` | agree qwen+sonnet; was Unknown1EC |
 | 3 | `LineDisplayInterface::Install_Control_Keys` | `app/client/ui_line_display.cpp:281` | agree qwen+sonnet |
 | 3 | `Pick_Font` | `app/client/ui_line_display.h:42` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Type` | `app/client/ui_line_display.h:43` | agree qwen+sonnet: describes what it does |
@@ -34424,23 +34498,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Reset` | `app/shared/accel.h:22` | agree qwen+sonnet: what it does |
 | 3 | `Target` | `app/shared/accel.h:29` | agree qwen+sonnet: kv_encoder.cpp's key "Target" |
 | 3 | `Accel` | `app/shared/accel.h:30` | agree qwen+sonnet: kv_encoder.cpp's key "Accel" |
-| 3 | `Invalidate` | `app/shared/active_iterators.h:28` | agree qwen+sonnet: what it does |
-| 3 | `Pop` | `app/shared/active_iterators.h:55` | agree qwen+sonnet: what it does |
-| 3 | `Iterators` | `app/shared/active_iterators.h:65` | agree qwen+sonnet: what it holds |
-| 3 | `Owner` | `app/shared/attrib_dir.h:55` | agree qwen+sonnet: what it holds |
-| 3 | `MIN_FLOAT` | `app/shared/attrib_dir.h:65` | agree qwen+sonnet; was ATTRIB_MIN_VALUE: what it holds |
-| 3 | `MAX_FLOAT` | `app/shared/attrib_dir.h:66` | agree qwen+sonnet; was ATTRIB_MAX_VALUE: what it holds |
-| 3 | `BaseMin` | `app/shared/attrib_dir.h:73` | agree qwen+sonnet: what it holds |
-| 3 | `BaseMax` | `app/shared/attrib_dir.h:74` | agree qwen+sonnet: what it holds |
-| 3 | `Sums` | `app/shared/attrib_dir.h:110` | agree qwen+sonnet; was Values: what it holds |
-| 3 | `ActiveModIterators` | `app/shared/attrib_dir.h:112` | agree qwen+sonnet; was ModIterators: what it holds |
-| 3 | `Callbacks` | `app/shared/attrib_dir.h:113` | agree qwen+sonnet: what it holds |
-| 3 | `ActiveCallbackIterators` | `app/shared/attrib_dir.h:114` | agree qwen+sonnet; was CallbackIterators: what it holds |
-| 3 | `ModCur` | `app/shared/attrib_dir.h:180` | agree qwen+sonnet: as MapCur |
-| 3 | `ModEnd` | `app/shared/attrib_dir.h:181` | agree qwen+sonnet: as MapEnd |
-| 3 | `Iterator` | `app/shared/attrib_dir.h:200` | agree qwen+sonnet: what it holds |
-| 3 | `Find_Info` | `app/shared/attrib_dir.h:242` | agree qwen+sonnet: what it does |
-| 3 | `Attributes` | `app/shared/attrib_dir.h:245` | agree qwen+sonnet: what it holds |
+| 3 | `Pop` | `app/shared/active_iterators.h:21` | agree qwen+sonnet: what it does |
+| 3 | `Invalidate` | `app/shared/active_iterators.h:27` | agree qwen+sonnet: what it does |
+| 3 | `Iterators` | `app/shared/active_iterators.h:32` | agree qwen+sonnet: what it holds |
+| 3 | `Pop` | `app/shared/active_iterators.h:43` | agree qwen+sonnet |
+| 3 | `Invalidate` | `app/shared/active_iterators.h:64` | agree qwen+sonnet |
+| 3 | `Owner` | `app/shared/attrib_dir.h:58` | agree qwen+sonnet: what it holds |
+| 3 | `MIN_FLOAT` | `app/shared/attrib_dir.h:68` | agree qwen+sonnet; was ATTRIB_MIN_VALUE: what it holds |
+| 3 | `MAX_FLOAT` | `app/shared/attrib_dir.h:69` | agree qwen+sonnet; was ATTRIB_MAX_VALUE: what it holds |
+| 3 | `BaseMin` | `app/shared/attrib_dir.h:76` | agree qwen+sonnet: what it holds |
+| 3 | `BaseMax` | `app/shared/attrib_dir.h:77` | agree qwen+sonnet: what it holds |
+| 3 | `Find_Info` | `app/shared/attrib_dir.h:111` | agree qwen+sonnet: what it does |
+| 3 | `Attributes` | `app/shared/attrib_dir.h:114` | agree qwen+sonnet: what it holds |
+| 3 | `Sums` | `app/shared/attrib_dir.h:146` | agree qwen+sonnet; was Values: what it holds |
+| 3 | `ActiveModIterators` | `app/shared/attrib_dir.h:148` | agree qwen+sonnet; was ModIterators: what it holds |
+| 3 | `Callbacks` | `app/shared/attrib_dir.h:149` | agree qwen+sonnet: what it holds |
+| 3 | `ActiveCallbackIterators` | `app/shared/attrib_dir.h:150` | agree qwen+sonnet; was CallbackIterators: what it holds |
+| 3 | `ModCur` | `app/shared/attrib_dir.h:216` | agree qwen+sonnet: as MapCur |
+| 3 | `ModEnd` | `app/shared/attrib_dir.h:217` | agree qwen+sonnet: as MapEnd |
+| 3 | `Iterator` | `app/shared/attrib_dir.h:236` | agree qwen+sonnet: what it holds |
 | 3 | `AverageValueFunctionClass` | `app/shared/attrib_dir_collective.h:39` | agree qwen+sonnet; was AttribAverageFunctionClass: what it computes |
 | 3 | `Dirty` | `app/shared/attrib_dir_collective.h:52` | agree qwen+sonnet; was Changed: set by every change |
 | 3 | `MinValueFunctionClass` | `app/shared/attrib_dir_collective.h:57` | agree qwen+sonnet; was AttribMinFunctionClass: what it computes |
@@ -34649,10 +34725,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MedianStatisticClass` | `app/shared/debug_view_statistic.h:42` | agree qwen+sonnet; was DebugViewMedianStatistic: what it shows |
 | 3 | `Samples` | `app/shared/debug_view_statistic.h:52` | agree qwen+sonnet: what it holds |
 | 3 | `DefinitionAutoPtr` | `app/shared/definition_auto_ptr.h:25` | agree qwen+sonnet: from the client's file definition_auto_ptr.h |
-| 3 | `Release` | `app/shared/definition_auto_ptr.h:111` | agree qwen+sonnet: what it does |
-| 3 | `Manager` | `app/shared/definition_auto_ptr.h:127` | agree qwen+sonnet: what it holds |
+| 3 | `Release` | `app/shared/definition_auto_ptr.h:48` | agree qwen+sonnet: what it does |
+| 3 | `Manager` | `app/shared/definition_auto_ptr.h:53` | agree qwen+sonnet: what it holds |
+| 3 | `Release` | `app/shared/definition_auto_ptr.h:111` | agree qwen+sonnet |
 | 3 | `DefinitionManagerClass` | `app/shared/definition_manager.h:42` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's definition_manager.h |
-| 3 | `Remove_Definition` | `app/shared/definition_manager.h:209` | agree qwen+sonnet; was Remove: what it does |
+| 3 | `Remove_Definition` | `app/shared/definition_manager.h:111` | agree qwen+sonnet; was Remove: what it does |
+| 3 | `Remove_Definition` | `app/shared/definition_manager.h:209` | agree qwen+sonnet |
 | 3 | `Get_Position` | `app/shared/dynamic_obj.h:50` | agree qwen+sonnet; was Unknown_Dyn48 |
 | 3 | `pos` | `app/shared/dynamic_obj.h:58` | agree qwen+sonnet: type 24's override reads its z |
 | 3 | `tm` | `app/shared/dynamic_obj.h:59` | agree qwen+sonnet: type 24's override reads its translation |
@@ -35193,9 +35271,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Filename` | `app/shared/spln_db.h:187` | agree qwen+sonnet |
 | 3 | `CurrentNode` | `app/shared/spln_db.h:189` | agree qwen+sonnet; was Iterator |
 | 3 | `MailslotHandle` | `app/shared/spln_db.h:193` | agree qwen+sonnet; was Mailslot |
-| 3 | `PointGroup` | `app/shared/stars.h:57` | agree qwen+sonnet |
-| 3 | `Set_Budget` | `app/shared/stars.h:84` | agree qwen+sonnet |
-| 3 | `Layers` | `app/shared/stars.h:89` | agree qwen+sonnet |
+| 3 | `Set_Budget` | `app/shared/stars.h:60` | agree qwen+sonnet |
+| 3 | `Layers` | `app/shared/stars.h:65` | agree qwen+sonnet |
+| 3 | `PointGroup` | `app/shared/stars.h:85` | agree qwen+sonnet |
 | 3 | `Clone` | `app/shared/string_value.h:22` | agree qwen+sonnet: describes what it does |
 | 3 | `Find_Unescaped_Dollar` | `app/shared/symbol_substitution.cpp:91` | agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches) |
 | 3 | `Symbols` | `app/shared/symbol_substitution.h:35` | agree qwen+sonnet: describes what it holds |
@@ -35344,7 +35422,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 405 |
+| assert | 415 |
 | kind not stated (old form) | 206 |
 | rtti | 3 |
 | string | 325 |
@@ -35352,7 +35430,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2651 |
+| thunk confirmed | 2658 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1000 |
@@ -35571,7 +35649,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ClientTurretClass::On_Detach` | `app/client/co_subtypes.cpp:47` |
 | probable | `Clone` | `app/shared/unknown_px_callbacks.h:30` |
 | probable | `Close_Connection` | `app/common/connect.h:188` |
-| probable | `Compute_Value` | `app/shared/attrib_dir.h:104` |
+| probable | `Compute_Value` | `app/shared/attrib_dir.h:140` |
 | probable | `Confine_Mouse` | `app/input/w32mouse.h:34` |
 | probable | `Connect` | `app/client/client.h:145` |
 | probable | `Connect` | `app/client/client.h:146` |
@@ -35588,7 +35666,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create` | `app/shared/lookup_table.h:58` |
 | probable | `Create_Buttons` | `app/client/ui_slot_data.h:57` |
 | probable | `Create_DMap` | `app/shared/landdmap.h:33` |
-| probable | `Create_Definition` | `app/shared/definition_manager.h:102` |
+| probable | `Create_Definition` | `app/shared/definition_manager.h:49` |
 | probable | `Create_Gadget_From_Key` | `app/client/ui_slot_scut.h:31` |
 | probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
@@ -36099,7 +36177,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Render_Line` | `app/client/html/htmlview.h:51` |
 | probable | `Render_Line_24` | `app/client/html/htmlview.h:53` |
 | probable | `Render_Orbitals` | `app/client/scriptedmovie.h:71` |
-| probable | `Reset` | `app/shared/stars.h:82` |
+| probable | `Reset` | `app/shared/stars.h:58` |
 | probable | `Reset_Stats` | `app/wwudp/bandwidthaccounting.cpp:70` |
 | probable | `Rest` | `app/shared/auxdata/name.h:38` |
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
@@ -36228,13 +36306,13 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `SplineDatabaseClass::Save_File_Header` | `app/shared/spln_db.cpp:1718` |
 | probable | `SplitStringFontClass` | `app/shared/split_string_font.h:30` |
 | probable | `Split_String` | `app/shared/split_string.h:30` |
-| probable | `StarClass` | `app/shared/stars.h:43` |
-| probable | `StarClass` | `app/shared/stars.h:46` |
-| probable | `StarClass` | `app/shared/stars.h:47` |
+| probable | `StarClass` | `app/shared/stars.h:71` |
+| probable | `StarClass` | `app/shared/stars.h:74` |
+| probable | `StarClass` | `app/shared/stars.h:75` |
 | probable | `StarClass::StarClass` | `app/shared/stars.cpp:19` |
 | probable | `StarClass::~StarClass` | `app/shared/stars.cpp:26` |
 | probable | `StarbaseAvatarCreationInterface` | `app/client/ui_avatar_cust.h:68` |
-| probable | `StarbaseReqPacketClass` | `app/client/ui_jobs.h:72` |
+| probable | `StarbaseReqPacketClass` | `app/client/ui_jobs.h:73` |
 | probable | `StarbaseShipCustomizeInterface` | `app/client/ui_ship_cust.h:50` |
 | probable | `StarmapDataClass::Set_Icon_Position` | `app/client/starmap_data.cpp:171` |
 | probable | `Start` | `app/client/camctrl_dock.h:16` |
@@ -36407,7 +36485,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x492200` | `app/shared/proj_man.h:133` |
 | probable | `x4A4A30` | `app/shared/auxdata/bitset.h:28` |
 | probable | `x4B40F0` | `app/shared/kv_encoder_base.h:61` |
-| probable | `x4D5F10` | `app/shared/attrib_dir.h:241` |
+| probable | `x4D5F10` | `app/shared/attrib_dir.h:110` |
 | probable | `x4E9D40` | `app/shared/ini_manager.h:35` |
 | probable | `x50CCF0` | `app/client/scriptedmovie.h:73` |
 | probable | `x55E8E0` | `app/client/ui_avsel.h:76` |
@@ -36435,7 +36513,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable (sigpass 2026-12-05) | `Get_Message` | `app/client/ui_petition_entry.h:40` |
 | probable (sigpass 2026-12-05) | `Get_Size` | `app/shared/chat_edit_stream.h:28` |
 | probable (sigpass 2026-12-05) | `Get_Size` | `app/shared/chat_edit_stream.h:48` |
-| probable (sigpass 2026-12-05) | `Load` | `app/shared/stars.h:52` |
+| probable (sigpass 2026-12-05) | `Load` | `app/shared/stars.h:80` |
 | probable (sigpass 2026-12-05) | `MeshInterfaceClass` | `app/client/ui_mesh_interface.h:25` |
 | probable (sigpass 2026-12-05) | `TreeMenuInterface` | `app/client/ui_treem.h:55` |
 | probable (sigpass 2026-12-05) | `slot` | `app/client/ui_guild.h:45` |
