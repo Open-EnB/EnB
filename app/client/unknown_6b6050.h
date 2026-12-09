@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): the starbase interface's full-screen gadget (client 0x6B6050-0x6B619F).
-// File and header names PROVISIONAL (D137): no string; between viewbttn.cpp (to 0x6B602D, no static initialiser
-// of its own) and wnd_file.cpp (0x6B61B0); the object ends with <string>'s guarded static 0x6B6180.
+// Header name PROVISIONAL (D137): no string. Defined in viewbttn.cpp, whose object it ends (0x6B6050-0x6B619F, then
+// <string>'s guarded static 0x6B6180: the object's two CRT initialisers are PermStringInit's and that one).
 #ifndef UNKNOWN_6B6050_H
 #define UNKNOWN_6B6050_H
 

@@ -1,7 +1,5 @@
 {
- "ambiguous": [
-  "0x42B2F0"
- ],
+ "ambiguous": [],
  "copy": "reconstructed",
  "description": "RECONSTRUCTED from client.exe: viewbttn.obj 0x6B56A0-0x6B6050 (__FILE__ 0xB91D5C, FAIL_IF l.237, G_ASSERTs l.389-390; vtables 0xAFE0C4, 0xAFE0B8; option 'Cpit_ThrottleRightMouse')",
  "expected": {},
@@ -12,6 +10,7 @@
   "0x50A8E0",
   "0x50A900",
   "0x50A920",
+  "0x50A940",
   "0x50A960",
   "0x50A980",
   "0x50A9A0",
@@ -48,7 +47,14 @@
   "0x6B5E90",
   "0x6B5ED0",
   "0x6B5FB0",
-  "0x6B5FD0"
+  "0x6B5FD0",
+  "0x6B6050",
+  "0x6B60A0",
+  "0x6B60C0",
+  "0x6B60F0",
+  "0x6B6110",
+  "0x6B6130",
+  "0x6B6180"
  ],
  "merged": [],
  "name": "client/viewbttn.cpp",
@@ -59,6 +65,7 @@
   "0x50A8E0",
   "0x50A900",
   "0x50A920",
+  "0x50A940",
   "0x50A960",
   "0x50A980",
   "0x50A9A0",
@@ -84,7 +91,8 @@
   "0x581630",
   "0x581650",
   "0x65BBC0",
-  "0x6B57B0"
+  "0x6B57B0",
+  "0x6B60A0"
  ],
  "short_known": [
   "0x42B320",
@@ -92,6 +100,7 @@
   "0x50A8E0",
   "0x50A900",
   "0x50A920",
+  "0x50A940",
   "0x50A960",
   "0x50A980",
   "0x50A9A0",
@@ -108,6 +117,7 @@
   "0x581630",
   "0x581650",
   "0x65BBC0",
-  "0x6B57B0"
+  "0x6B57B0",
+  "0x6B60A0"
  ]
 }

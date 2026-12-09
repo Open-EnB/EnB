@@ -38,7 +38,7 @@ ViewButton::~ViewButton()
 	delete Unknown4C;
 }
 #include "..\shared\auth_product.h"
-
+#include "unknown_6b6050.h"	// the starbase view's gadget 0x6B6050-0x6B619F, this object's tail
 
 
 
@@ -407,11 +407,46 @@ UnknownAFE0B8Class *Unknown_6B5FD0()
 }
 
 
+// @0x6B6050
+UIStarbaseGadget6B6050Class::UIStarbaseGadget6B6050Class(int x, int y, int width, int height, StarbaseViewClass *view) :
+	Gadget2DClass(x, y, width, height, 0xFF),
+	View(view)
+{
+}
+
+// @0x6B60F0
+UIStarbaseGadget6B6050Class::~UIStarbaseGadget6B6050Class()
+{
+}
+
+// @0x6B6110
+bool UIStarbaseGadget6B6050Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
+{
+	if (mask & Flags) {
+		return(true);
+	}
+	return(false);
+}
+
+// @0x6B6130
+bool UIStarbaseGadget6B6050Class::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
+{
+	bool handled = GadgetClass::Clicked_On(event, x, y, mask);  // NAME 2 builder
+	if (!handled && (mask & (LEFTRELEASE | RIGHTRELEASE))) {
+		Action(event, x, y, mask & (LEFTRELEASE | RIGHTRELEASE));
+		handled = false;
+	}
+	return(handled);
+}
+
+
 /*
 **	Notes (reconstruction)
 **
-**	The client's viewbttn.obj from 0x6B56A0 to 0x6B6050 at least (the rectangle gadget 0x6B6050, table 0xAFE174, follows:
-**	not placed here). __FILE__ is 'e:\build\beta\G\app\client\viewbttn.cpp' (0xB91D5C):
+**	The client's viewbttn.obj from 0x6B5650 to 0x6B61A0: PermStringInit's initialiser 0x6B5650, the button, the starbase
+**	view's full-screen gadget 0x6B6050-0x6B619F (table 0xAFE174, unknown_6b6050.h; it was unknown_6b6050.cpp until
+**	2026-12-09) and <string>'s guarded initialiser 0x6B6180: the client's CRT table lists exactly those two initialisers
+**	in this stretch (0xB6CAD8, 0xB6CADC), as this one object compiles them; two objects gave three. __FILE__ is 'e:\build\beta\G\app\client\viewbttn.cpp' (0xB91D5C):
 **	FAIL_IF '!targeting' on line 237, G_ASSERTs 'x >= 0.0f && x <= 1.0f' / 'y >= 0.0f && y <= 1.0f' on 389 / 390.
 **	The option 'Cpit_ThrottleRightMouse' (0xB91D40) is read by the constructor and saved by the destructor.
 **	Emitted here as well: GadgetClass's one-line slots and Unknown_18 0x6B57B0 (inline), the deleting destructor
@@ -430,7 +465,6 @@ UnknownAFE0B8Class *Unknown_6B5FD0()
 **	viewbttn.h path string, as it has pk.h's (0xB91D8C) for pk.h's dead asserts. Tried before without the
 **	frame: the constructor inline in the class, inline or out of line after its callers, assignments in its
 **	body, Vector2i / Vector2 members, a pure base, a class operator new / delete, a template factory.
-**	The client's object ends at 0x6B602D with no guarded std::ctype<unsigned short>::id initialiser: the original
-**	file never saw <string>. Ours does (sclient.h through client.h, option.h, soundlib.h), and its initialiser
-**	makes view.cpp's tail (0x6B55D0, 0x6B5620) ambiguous in the verify.
+**	<string> (sclient.h through client.h, option.h, soundlib.h) gives the object its guarded std::ctype<unsigned short>::id
+**	initialiser at its end, 0x6B6180 (after the starbase gadget), not after 0x6B602D.
 */
