@@ -2,7 +2,7 @@
 #include <string.h>
 #include "name.h"
 #include "..\g_assert.h"
-static inline const PermString &Wildcard();  // NAME 2: after the asserts' Is_Wildcard: the part that matches any part (0xBE3B24, made on first use); file-static (notes)
+static inline const PermString &Wildcard();  // NAME 2 builder: after the asserts' Is_Wildcard: the part that matches any part (0xBE3B24, made on first use); file-static (notes)
 AuxDataName::AuxDataName(const char *name) :
 	Name(name),
 	Count(-1),
@@ -96,7 +96,7 @@ bool AuxDataName::Match(const AuxDataName &that) const  // NAME 5 thunk probable
 	return true;
 }
 
-static inline const PermString &Wildcard()
+static inline const PermString &Wildcard()  // NAME 2 builder: the part that matches any part
 {
 	static PermString wildcard("*");  // NAME 1 neutral
 	return wildcard;
