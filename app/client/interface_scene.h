@@ -36,7 +36,7 @@ public:
 
 	virtual void Add_Render_Object(RenderObjClass *obj);	// 0x6DA650 (and to the sort list)
 	virtual void Remove_Render_Object(RenderObjClass *obj);	// 0x6DA680
-	virtual void Visibility_Check(CameraClass *camera);		// 0x6DA6B0 (the PIP scenes' polygon budget to the LOD optimizer's cost)
+	virtual void Visibility_Check(CameraClass *camera);		// 0x6DA6B0 (the PIP scenes' polygon budget to the LOD optimizer's cost)  // NAME 2 builder [camera 2]: WW3D SceneClass's virtual
 
 	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x6DA6F0 (UIViewClass's 0x65B7A0)  // NAME 3 agree qwen+sonnet: the sort list's
 	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x6DA730 (UIViewClass's 0x65B7E0)  // NAME 3 agree qwen+sonnet: the sort list's

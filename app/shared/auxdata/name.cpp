@@ -21,7 +21,7 @@ AuxDataName::AuxDataName(const AuxDataName &that) :
 	}
 }
 
-AuxDataName &AuxDataName::operator=(const AuxDataName &that)	// 0x4AD460
+AuxDataName &AuxDataName::operator=(const AuxDataName &that)	// 0x4AD460  // NAME 2 builder [that 2]
 {
 	Name = that.Name;
 	HasWildcard = that.HasWildcard;
