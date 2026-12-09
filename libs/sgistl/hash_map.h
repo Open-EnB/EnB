@@ -79,6 +79,10 @@ public:
 		{ deallocate(__p, 1); }
 };
 
+/* stl_construct.h's construct(), under the client's name (thunk order: std::__construct(T *, const T &)) */
+template <class _T1, class _T2>
+inline void __construct(_T1* __p, const _T2& __value) { new ((void *)__p) _T1(__value); }  // NAME 5 thunk
+
 /* The buckets' allocator: a standalone VC6-compatible allocator allocating bytes via
    _Allocate((difference_type)(_N * sizeof(_Ty)), (char *)0) without inheriting std::allocator<_Ty>
    so VC6's inline-budget leaves out-of-line hash_map() constructors able to inline vector::size()
@@ -94,7 +98,7 @@ public:
 	typedef _Ty value_type;
 	pointer allocate(size_type _N, const void *) { return ((_Ty *)_Allocate((difference_type)(_N * sizeof (_Ty)), (char *)0)); }
 	void deallocate(void *_P, size_type) { operator delete(_P); }
-	void construct(pointer _P, const _Ty& _V) { _Construct(_P, _V); }
+	void construct(pointer _P, const _Ty& _V) { __construct(_P, _V); }
 	void destroy(pointer _P) { _Destroy(_P); }
 	size_type max_size() const { size_type _N = (size_type)(-1) / sizeof (_Ty); return (0 < _N ? _N : 1); }
 	bool operator==(const _Bucket_allocator<_Ty>&) const { return (true); }

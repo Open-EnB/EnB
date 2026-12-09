@@ -33,7 +33,7 @@ EDITS = {
          '  ' + TAG + 'extra member call depth keeps new_node/delete_node inline budget matching retail */\n'
          '  node* _M_get_node() { return node_allocator::allocate(1); }\n'
          '  void _M_put_node(node* __p) { node_allocator::deallocate(__p, 1); }\n\n'
-         '  node* new_node(const value_type& obj)\n  {\n    node* n = _M_get_node();\n    n->next = 0;\n    __STL_TRY {\n      _Construct(&n->val, obj);\n      return n;\n    }\n    __STL_UNWIND(_M_put_node(n));\n  }\n  \n  ' + TAG + "the value's destructor through a member, so the class template's own Value names it: the client "
+         '  node* new_node(const value_type& obj)\n  {\n    node* n = _M_get_node();\n    n->next = 0;\n    __STL_TRY {\n      __construct(&n->val, obj);\n      return n;\n    }\n    __STL_UNWIND(_M_put_node(n));\n  }\n  \n  ' + TAG + "the value's destructor through a member, so the class template's own Value names it: the client "
          "calls the pair's destructor directly (ComboFileFactoryClass's _M_delete_node 0x4E6D00); destroy() / "
          "_Destroy(), a function template, give VC6's scalar deleting destructor (push 0; call ??_G) and inline more "
          "(H6: KVListClass's destructor 0x4B6520 and ComboFileFactoryClass's 0x4E5230 exact) */\n"

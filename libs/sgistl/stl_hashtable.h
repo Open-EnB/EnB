@@ -479,7 +479,7 @@ private:
     node* n = _M_get_node();
     n->next = 0;
     __STL_TRY {
-      _Construct(&n->val, obj);
+      __construct(&n->val, obj);
       return n;
     }
     __STL_UNWIND(_M_put_node(n));
