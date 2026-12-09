@@ -423,7 +423,7 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4: masked residue 1404 -> 148 -> 3 (regs 2, raw 145, 1507/1507 rows, frame 0xE4 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, the position a Vector3, the strip's screen position / limits / clip / rect as int arrays (the client's frame) with vt through WWMath::Min(1.0f, vt), the last colour step held in a local across the pass loop's start value, 2 dead reads after site 7; every call and inline expansion is the client's (inlineprof), the zero register and the early returns too; left: 3 rows in one scheduling region (0x6D6A2E: the client stores width before size's fild and reads the texture before height; no order of the five statements gives it) and the slots inside the frame: the client's r1-r3 share 0x6c / 0x88 / 0x8c with the Vector3 at and the 64-bit temporary (its rect is no array; ours has rect[4] at 0xe4-0xf0 where the client has left, right, screen x, screen y), without rect[4] the frame is 0xD4 and the residue 7 (docs/attempts/6D64C0/f4_forms.py.txt, b22-b29)
+// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4->AG3: masked residue 1404 -> 148 -> 3 (regs 2, raw 145 -> 88, UNWIND 7 -> 0 exact, 1507/1507 rows, frame 0xE4 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, the position a Vector3, the strip's screen position / limits / clip / rect as int arrays (the client's frame) with vt through WWMath::Min(1.0f, vt), the last colour step held in a local across the pass loop's start value, strips as single-cast (int)(cond ? f+1.0f : f) (snaps 12+ frame slots and all 7 unwind states to client -0xa8), 2 dead reads after site 7; left: 3 masked rows in r25 (0x6D6A2E: mov [width],esi scheduled before fild [size]) and strip temp / array slot packing (docs/attempts/6D64C0/ag3_6d64c0.py.txt)
 void FontSys::Update_Text(int unknown)
 {
 	WWPROFILE("FontSys::Update_Text");
@@ -533,7 +533,7 @@ void FontSys::Update_Text(int unknown)
 	int height = TextHeight;
 	TextureClass *texture = TextTexture.Texture;
 	float step = 1.0f / (float)size;
-	int strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);
+	int strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));	// NAME 2 builder: horizontal strips covering TextWidth
 	float origin_x;
 	if (Info.Justify[1] == 3) {
 		origin_x = 0.0f;

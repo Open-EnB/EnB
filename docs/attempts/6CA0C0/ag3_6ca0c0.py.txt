@@ -1,0 +1,535 @@
+# ==== .work/lab_6ca0c0_b1.py
+# Batch 1 for FontSys::Update_Effect (0x6CA0C0) on CB1's 13-row base
+# Current state: 107/110 regions 0/0 raw exact, frame 0x38/0x38, unwind 0, jump tables exact.
+# ONLY 13 raw rows left: r43 (9) + r46 (2) + r49 (2) = RANDLETTER random-order operator+=(char)
+# SIB [buf+len] vs [len+buf] at sites b, c, d (client: L L L B B B; ours: L L L L L L).
+# N3 & CB1 showed the SIB order oscillates with function-wide def/temp/?: counts (even edits AFTER RANDLETTER
+# shift the window; MIN/MAX float macros flipped site d LLLLLB).
+# Hypotheses (all untested on CB1's clean 13-row base):
+# H1a: Drop remaining invented convenience locals/aliases: `FontSys *style = this;`, `int *rect = style->TextRect;`,
+#      `int &xs`, `bool &dirty`, `int *changed` (alone and combined).
+# H1b: `Random_Letter()` body variants (inlined 4x, 3x ahead of site b/c/d): char c, separate ifs, ternary.
+# H1c: `Approach()` body variants (inlined 13x across the function, 4 defs per call): early returns, named result,
+#      swapped arms, WWMath::Min/Max, two-if without else.
+# H1d: Clamp form shifts (always.h min/max vs WWMath::Min/Max vs ?: vs if/else) in FADE, RANDLETTER, SCROLL, SCALE,
+#      WIPE/LETTER, GLOW, STRETCH — testing if a real clamp spelling hits the client's L L L B B B window!
+# H1e: Minor real forms ahead of site b: `0.0f` in FADE, `now` directly (`Unknown270`), `delta` inline,
+#      `int i` shared across RANDLETTER loops, `if (effect->Direction == ...)` as switch, FADE/ROTATE/BLINK tweaks.
+
+CLASS = 'FontSys'
+FUNC = 'Update_Effect'
+FILE = 'app/client/unknown_6ca0c0.cpp'
+ADDRESS = 0x6CA0C0
+LENGTH = 0x2430
+
+PRE = '''
+static char Random_Letter()
+{
+	int c = rand() / 442 + '0';
+	if (c > '9' && c < 'A') {
+		c += 7;
+	} else if (c > 'Z' && c < 'a') {
+		c += 6;
+	}
+	return c;
+}
+static inline char Random_Letter_Char()
+{
+	char c = (char)(rand() / 442 + '0');
+	if (c > '9' && c < 'A') c += 7;
+	else if (c > 'Z' && c < 'a') c += 6;
+	return c;
+}
+static inline char Random_Letter_TwoIf()
+{
+	int c = rand() / 442 + '0';
+	if (c > '9' && c < 'A') c += 7;
+	if (c > 'Z' && c < 'a') c += 6;
+	return c;
+}
+static inline float Approach_Ret(float value, float target, float step)
+{
+	if (value > target) {
+		value -= step;
+		if (target > value) return target;
+		return value;
+	} else if (value < target) {
+		value += step;
+		if (target < value) return target;
+		return value;
+	}
+	return value;
+}
+static inline float Approach_Res(float value, float target, float step)
+{
+	float res = value;
+	if (res > target) {
+		res -= step;
+		if (target > res) res = target;
+	} else if (res < target) {
+		res += step;
+		if (target < res) res = target;
+	}
+	return res;
+}
+static inline float Approach_Swap(float value, float target, float step)
+{
+	if (value < target) {
+		value += step;
+		if (target < value) value = target;
+	} else if (value > target) {
+		value -= step;
+		if (target > value) value = target;
+	}
+	return value;
+}
+static inline float Approach_TwoIf(float value, float target, float step)
+{
+	if (value > target) {
+		value -= step;
+		if (target > value) value = target;
+	}
+	if (value < target) {
+		value += step;
+		if (target < value) value = target;
+	}
+	return value;
+}
+static inline float Approach_WWMath(float value, float target, float step)
+{
+	if (value > target) {
+		return WWMath::Max(target, value - step);
+	} else if (value < target) {
+		return WWMath::Min(target, value + step);
+	}
+	return value;
+}
+static inline float Approach_Tern(float value, float target, float step)
+{
+	if (value > target) {
+		value -= step;
+		value = (target > value) ? target : value;
+	} else if (value < target) {
+		value += step;
+		value = (target < value) ? target : value;
+	}
+	return value;
+}
+'''
+
+REGIONS = {
+    'r43': (0x6CA990, 0x6CAAA9),
+    'r46': (0x6CAAEA, 0x6CAB20),
+    'r49': (0x6CAB60, 0x6CAB98),
+    'rest_hi': (0x6CAC00, 0x6CC4F0),
+}
+
+import re
+_src = open(FILE, encoding='latin-1').read()
+_m = re.search(r'void FontSys::Update_Effect\(EffectInfoStruct \*effect\)\n\{(.*?)\n\}', _src, re.S)
+_BODY = _m.group(1).strip('\r\n')
+
+def rep_all(s, a, b):
+    assert a in s, f'missing {a!r}'
+    return s.replace(a, b)
+
+FORMS = {}
+
+# H1a: Drop invented style / rect / xs / dirty / changed aliases
+def drop_style(b):
+    b = b.replace('\tFontSys *style = this;\n', '')
+    return b.replace('style->', '')
+
+def drop_rect(b, prefix=''):
+    b = b.replace('\tint *rect = style->TextRect;\t\t\t// left, right, top, bottom (pixels of the text texture)\n', '')
+    b = b.replace('\tint *rect = TextRect;\t\t\t// left, right, top, bottom (pixels of the text texture)\n', '')
+    return re.sub(r'\brect\[', prefix + 'TextRect[', b)
+
+def drop_xs(b):
+    return b.replace('\t\tint &xs = style->Unknown448; style->Font->Set_XSpacing(xs);', '\t\tstyle->Font->Set_XSpacing(style->Unknown448);').replace('\t\tint &xs = Unknown448; Font->Set_XSpacing(xs);', '\t\tFont->Set_XSpacing(Unknown448);')
+
+def drop_dirty(b):
+    return b.replace('\t\tbool &dirty = style->Unknown4C5; dirty = false;', '\t\tstyle->Unknown4C5 = false;').replace('\t\tbool &dirty = Unknown4C5; dirty = false;', '\t\tUnknown4C5 = false;')
+
+def drop_changed(b):
+    return b.replace(
+        '\t\t\tint *changed = style->Unknown254; changed[0] = 0;\n'
+        '\t\t\tchanged[1] = 0;\n\t\t\tchanged[2] = 0;\n\t\t\tchanged[3] = 0;\n\t\t\tchanged[4] = 0;\n\t\t\tchanged[5] = 0;',
+        '\t\t\tstyle->Unknown254[0] = 0;\n'
+        '\t\t\tstyle->Unknown254[1] = 0;\n\t\t\tstyle->Unknown254[2] = 0;\n\t\t\tstyle->Unknown254[3] = 0;\n\t\t\tstyle->Unknown254[4] = 0;\n\t\t\tstyle->Unknown254[5] = 0;'
+    ).replace(
+        '\t\t\tint *changed = Unknown254; changed[0] = 0;\n'
+        '\t\t\tchanged[1] = 0;\n\t\t\tchanged[2] = 0;\n\t\t\tchanged[3] = 0;\n\t\t\tchanged[4] = 0;\n\t\t\tchanged[5] = 0;',
+        '\t\t\tUnknown254[0] = 0;\n'
+        '\t\t\tUnknown254[1] = 0;\n\t\t\tUnknown254[2] = 0;\n\t\t\tUnknown254[3] = 0;\n\t\t\tUnknown254[4] = 0;\n\t\t\tUnknown254[5] = 0;'
+    )
+
+FORMS['no_style'] = [(_BODY, drop_style(_BODY))]
+FORMS['no_rect'] = [(_BODY, drop_rect(_BODY, 'style->'))]
+FORMS['no_style_rect'] = [(_BODY, drop_rect(drop_style(_BODY)))]
+FORMS['no_xs'] = [(_BODY, drop_xs(_BODY))]
+FORMS['no_dirty'] = [(_BODY, drop_dirty(_BODY))]
+FORMS['no_changed'] = [(_BODY, drop_changed(_BODY))]
+FORMS['no_all_aliases'] = [(_BODY, drop_changed(drop_dirty(drop_xs(drop_rect(drop_style(_BODY))))))]
+FORMS['no_xs_dirty_changed'] = [(_BODY, drop_changed(drop_dirty(drop_xs(_BODY))))]
+
+# H1b: Random_Letter variants
+FORMS['rl_char'] = [(_BODY, rep_all(_BODY, 'Random_Letter()', 'Random_Letter_Char()'))]
+FORMS['rl_twoif'] = [(_BODY, rep_all(_BODY, 'Random_Letter()', 'Random_Letter_TwoIf()'))]
+
+# H1c: Approach variants (all 13 sites)
+for nm in ('Approach_Ret', 'Approach_Res', 'Approach_Swap', 'Approach_TwoIf', 'Approach_WWMath', 'Approach_Tern'):
+    FORMS[nm.lower()] = [(_BODY, rep_all(_BODY, 'Approach(', nm + '('))]
+
+# H1d: Clamp forms (always.h min/max vs WWMath::Min/Max vs ?: vs if/else)
+FORMS['float_always_minmax'] = [(_BODY, _BODY.replace('WWMath::Min(', 'min(').replace('WWMath::Max(', 'max('))]
+FORMS['int_wwmath_minmax'] = [(_BODY, _BODY.replace('min(', 'WWMath::Min(').replace('max(', 'WWMath::Max('))]
+FORMS['fade_always_minmax'] = [(_BODY, _BODY.replace(
+    'WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial)',
+    'min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial)'
+).replace(
+    'WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4])',
+    'max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4])'
+))]
+FORMS['fade_if_clamps'] = [(_BODY, _BODY.replace(
+    'style->CurrentColor.Alpha = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial);',
+    'style->CurrentColor.Alpha = rate * (float)style->Unknown274[4] + effect->Initial; if (style->CurrentColor.Alpha > effect->Intensity) style->CurrentColor.Alpha = effect->Intensity;'
+).replace(
+    'style->CurrentColor.Alpha = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4]);',
+    'style->CurrentColor.Alpha = effect->Initial - rate * (float)style->Unknown274[4]; if (style->CurrentColor.Alpha < effect->Intensity) style->CurrentColor.Alpha = effect->Intensity;'
+))]
+FORMS['shown_tern'] = [(_BODY, _BODY.replace('int shown = min(length, target);', 'int shown = length < target ? length : target;'))]
+FORMS['shown_if'] = [(_BODY, _BODY.replace('int shown = min(length, target);', 'int shown = target; if (length < target) shown = length;'))]
+FORMS['shown_if2'] = [(_BODY, _BODY.replace('int shown = min(length, target);', 'int shown; if (length < target) shown = length; else shown = target;'))]
+FORMS['glow_tern'] = [(_BODY, _BODY.replace(
+    'max(style->Colors[1]->RGB.X, style->Colors[style->ColorIndex]->RGB.X)',
+    '(style->Colors[1]->RGB.X > style->Colors[style->ColorIndex]->RGB.X ? style->Colors[1]->RGB.X : style->Colors[style->ColorIndex]->RGB.X)'
+).replace(
+    'max(style->Colors[1]->RGB.Y, style->Colors[style->ColorIndex]->RGB.Y)',
+    '(style->Colors[1]->RGB.Y > style->Colors[style->ColorIndex]->RGB.Y ? style->Colors[1]->RGB.Y : style->Colors[style->ColorIndex]->RGB.Y)'
+).replace(
+    'max(style->Colors[1]->RGB.Z, style->Colors[style->ColorIndex]->RGB.Z)',
+    '(style->Colors[1]->RGB.Z > style->Colors[style->ColorIndex]->RGB.Z ? style->Colors[1]->RGB.Z : style->Colors[style->ColorIndex]->RGB.Z)'
+))]
+
+# Replace ALL 12 int min/max with ?: macros (like CB1 did for floats!)
+FORMS['int_macro_minmax'] = [
+    ('@PRE', '#define LAB_MIN(a,b) ((a)<(b)?(a):(b))\n#define LAB_MAX(a,b) ((a)>(b)?(a):(b))'),
+    (_BODY, re.sub(r'\bmin\(', 'LAB_MIN(', re.sub(r'\bmax\(', 'LAB_MAX(', _BODY))),
+]
+# Replace ONLY wipe 8 min/max with ?: macros
+_wipe_start = _BODY.index('case FONT_EFFECT_LETTER:')
+_wipe_end = _BODY.index('case FONT_EFFECT_GLOW:')
+_wipe_sec = _BODY[_wipe_start:_wipe_end]
+FORMS['wipe_macro_minmax'] = [
+    ('@PRE', '#define LAB_MIN(a,b) ((a)<(b)?(a):(b))\n#define LAB_MAX(a,b) ((a)>(b)?(a):(b))'),
+    (_BODY, _BODY[:_wipe_start] + re.sub(r'\bmin\(', 'LAB_MIN(', re.sub(r'\bmax\(', 'LAB_MAX(', _wipe_sec)) + _BODY[_wipe_end:]),
+]
+# Replace ONLY float WWMath::Min/Max with ?: macros (check CB1's finding!) + combined with no_style_rect!
+FORMS['float_macro_no_style'] = [
+    ('@PRE', '#define LAB_MIN(a,b) ((a)<(b)?(a):(b))\n#define LAB_MAX(a,b) ((a)>(b)?(a):(b))'),
+    (_BODY, drop_style(_BODY).replace('WWMath::Min(', 'LAB_MIN(').replace('WWMath::Max(', 'LAB_MAX(')),
+]
+
+# H1e: Minor real forms ahead of site b
+FORMS['fade_0f'] = [(_BODY, _BODY.replace('if (effect->Initial < 0.0)', 'if (effect->Initial < 0.0f)'))]
+FORMS['no_now_local'] = [(_BODY, _BODY.replace('\tint now = style->Unknown270;\n\tint delta = now - style->Unknown274[0];', '\tint delta = style->Unknown270 - style->Unknown274[0];').replace('bool timed_out = now >= limit', 'bool timed_out = style->Unknown270 >= limit'))]
+FORMS['rand_shared_i'] = [(_BODY, _BODY.replace(
+    '\t\tStringClass text;\n',
+    '\t\tStringClass text; int i;\n'
+).replace('for (int i = count; i > 0; i--)', 'for (i = count; i > 0; i--)').replace('for (int i = 0; i < length; i++)', 'for (i = 0; i < length; i++)'))]
+FORMS['rand_if_dir_nested'] = [(_BODY, _BODY.replace(
+    'if (effect->Direction == FONT_DIRECTION_RIGHT)',
+    'if (effect->Direction == FONT_DIRECTION_RIGHT)'
+).replace(
+    '\t\t} else if (effect->Direction == FONT_DIRECTION_LEFT) {',
+    '\t\t} else { if (effect->Direction == FONT_DIRECTION_LEFT) {'
+).replace(
+    '\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}',
+    '\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} }'
+))]
+FORMS['rand_use_operator_idx'] = [(_BODY, _BODY.replace('style->Info.Text.Get_Buffer(length)[i]', 'style->Info.Text[i]'))]
+FORMS['top_delta_after_if'] = [(_BODY, _BODY.replace(
+    '\tint now = style->Unknown270;\n\tint delta = now - style->Unknown274[0];',
+    '\tint delta = style->Unknown270 - style->Unknown274[0];\n\tint now = style->Unknown270;'
+))]
+FORMS['approach_tern_no_style'] = [(_BODY, rep_all(drop_style(_BODY), 'Approach(', 'Approach_Tern('))]
+FORMS['approach_ret_no_style'] = [(_BODY, rep_all(drop_style(_BODY), 'Approach(', 'Approach_Ret('))]
+FORMS['no_style_fade_0f'] = [(_BODY, drop_style(_BODY).replace('if (effect->Initial < 0.0)', 'if (effect->Initial < 0.0f)'))]
+
+# ==== .work/lab_6ca0c0_b2.py
+# Batch 2 for FontSys::Update_Effect (0x6CA0C0)
+# Batch 1 clue: `float_macro_no_style` (always.h MIN/MAX macros on the 7 float clamps) cut r46 (site c!) 2 -> 0
+# with the exact same instruction count (2745)!
+# Fix r49 region to cover site d (0x6CABA1..0x6CABAE) and sweep:
+# H2a: Every subset of the 4 float-clamp groups (FADE, SCROLL_UP, SCALE, STRETCH) using always.h MIN/MAX macros
+#      vs WWMath::Min/Max (15 non-empty subsets), plus inspecting exact r43/r46/r49 diffs!
+# H2b: always.h MIN/MAX macros on int-clamp groups (RANDLETTER shown, WIPE/LETTER amount, WIPE 8 arms, GLOW 3 channels)
+#      combined with float MIN/MAX subsets!
+# H2c: Approach using always.h MIN/MAX macros (`MAX(target, value - step)` / `MIN(target, value + step)`),
+#      and `Approach` written with `MIN`/`MAX` + early return (`return MAX(target, value - step);`).
+# H2d: `MIN`/`MAX` on FADE/SCALE/STRETCH paired with `Set_Complete` or `Get_Effect_Phase()` / `always.h` min/max
+#      to see if a real combination hits L L L B B B (r43=0, r46=0, r49=0) AND keeps rest_hi exact!
+
+CLASS = 'FontSys'
+FUNC = 'Update_Effect'
+FILE = 'app/client/unknown_6ca0c0.cpp'
+ADDRESS = 0x6CA0C0
+LENGTH = 0x2430
+
+PRE = '''
+static char Random_Letter()
+{
+	int c = rand() / 442 + '0';
+	if (c > '9' && c < 'A') {
+		c += 7;
+	} else if (c > 'Z' && c < 'a') {
+		c += 6;
+	}
+	return c;
+}
+static inline float Approach_Macro(float value, float target, float step)
+{
+	if (value > target) {
+		value = MAX(target, value - step);
+	} else if (value < target) {
+		value = MIN(target, value + step);
+	}
+	return value;
+}
+static inline float Approach_MacroRet(float value, float target, float step)
+{
+	if (value > target) {
+		return MAX(target, value - step);
+	} else if (value < target) {
+		return MIN(target, value + step);
+	}
+	return value;
+}
+'''
+
+REGIONS = {
+    'r43': (0x6CA990, 0x6CAAA9),
+    'r46': (0x6CAAEA, 0x6CAB20),
+    'r49': (0x6CAB90, 0x6CABB7),
+    'rest_hi': (0x6CAC00, 0x6CC4F0),
+}
+
+import re
+_src = open(FILE, encoding='latin-1').read()
+_m = re.search(r'void FontSys::Update_Effect\(EffectInfoStruct \*effect\)\n\{(.*?)\n\}', _src, re.S)
+_BODY = _m.group(1).strip('\r\n')
+
+# Helper to replace WWMath::Min/Max inside a named case
+def rep_case(body, case_name, fn):
+    pat = r'(case ' + case_name + r':.*?)(?=\n\tcase FONT_EFFECT_|\Z)'
+    m = re.search(pat, body, re.S)
+    assert m, f'missing case {case_name}'
+    return body[:m.start()] + fn(m.group(1)) + body[m.end():]
+
+def ww_to_macro(s):
+    return s.replace('WWMath::Min(', 'MIN(').replace('WWMath::Max(', 'MAX(')
+
+def int_to_macro(s):
+    return re.sub(r'\bmin\(', 'MIN(', re.sub(r'\bmax\(', 'MAX(', s))
+
+FORMS = {}
+
+# H2a: All 15 non-empty subsets of (FADE, SCROLL, SCALE, STRETCH) with MIN/MAX macros
+CASES_F = [('f', 'FONT_EFFECT_FADE'), ('u', 'FONT_EFFECT_SCROLL'), ('c', 'FONT_EFFECT_SCALE'), ('t', 'FONT_EFFECT_STRETCH')]
+for mask in range(1, 16):
+    b = _BODY
+    tag = ''
+    for bit, (ch, cname) in enumerate(CASES_F):
+        if mask & (1 << bit):
+            b = rep_case(b, cname, ww_to_macro)
+            tag += ch
+    FORMS['fmac_' + tag] = [(_BODY, b)]
+
+# H2b: Int macro groups alone and combined with fmac_f / fmac_fuct
+FORMS['imac_rand'] = [(_BODY, rep_case(_BODY, 'FONT_EFFECT_RANDLETTER', int_to_macro))]
+FORMS['imac_glow'] = [(_BODY, rep_case(_BODY, 'FONT_EFFECT_GLOW', int_to_macro))]
+FORMS['imac_wipe'] = [(_BODY, rep_case(_BODY, 'FONT_EFFECT_LETTER', int_to_macro))]
+FORMS['imac_rand_fmac_f'] = [(_BODY, rep_case(rep_case(_BODY, 'FONT_EFFECT_FADE', ww_to_macro), 'FONT_EFFECT_RANDLETTER', int_to_macro))]
+FORMS['imac_all_fmac_f'] = [(_BODY, int_to_macro(rep_case(_BODY, 'FONT_EFFECT_FADE', ww_to_macro)))]
+FORMS['imac_all_fmac_all'] = [(_BODY, int_to_macro(ww_to_macro(_BODY)))]
+FORMS['imac_glow_fmac_all'] = [(_BODY, rep_case(ww_to_macro(_BODY), 'FONT_EFFECT_GLOW', int_to_macro))]
+FORMS['imac_rand_fmac_all'] = [(_BODY, rep_case(ww_to_macro(_BODY), 'FONT_EFFECT_RANDLETTER', int_to_macro))]
+FORMS['imac_wipe_fmac_all'] = [(_BODY, rep_case(ww_to_macro(_BODY), 'FONT_EFFECT_LETTER', int_to_macro))]
+
+# H2c: Approach_Macro / Approach_MacroRet alone and with fmac_f / fmac_all / imac_all
+FORMS['app_macro'] = [(_BODY, _BODY.replace('Approach(', 'Approach_Macro('))]
+FORMS['app_macro_ret'] = [(_BODY, _BODY.replace('Approach(', 'Approach_MacroRet('))]
+FORMS['app_macro_fmac_f'] = [(_BODY, rep_case(_BODY, 'FONT_EFFECT_FADE', ww_to_macro).replace('Approach(', 'Approach_Macro('))]
+FORMS['app_macro_fmac_all'] = [(_BODY, ww_to_macro(_BODY).replace('Approach(', 'Approach_Macro('))]
+FORMS['app_macro_all'] = [(_BODY, int_to_macro(ww_to_macro(_BODY)).replace('Approach(', 'Approach_Macro('))]
+
+# H2d: FADE/SCALE/STRETCH MIN/MAX with Set_Complete (since MIN/MAX frees 7 inline units!)
+def add_set_complete(b):
+    return b.replace('style->IsComplete = true;', 'style->Set_Complete(true);').replace('style->IsComplete = false;', 'style->Set_Complete(false);')
+
+FORMS['fmac_all_setcomp'] = [(_BODY, add_set_complete(ww_to_macro(_BODY)))]
+FORMS['fmac_fuct_imac_rand_setcomp'] = [(_BODY, add_set_complete(rep_case(ww_to_macro(_BODY), 'FONT_EFFECT_RANDLETTER', int_to_macro)))]
+FORMS['imac_all_fmac_all_setcomp'] = [(_BODY, add_set_complete(int_to_macro(ww_to_macro(_BODY))))]
+
+# Check FADE alone with local `float v = ...` + MIN/MAX (no double-eval!)
+FORMS['fmac_fade_local'] = [(_BODY, _BODY.replace(
+    'style->CurrentColor.Alpha = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial);',
+    '{ float v = rate * (float)style->Unknown274[4] + effect->Initial; style->CurrentColor.Alpha = MIN(effect->Intensity, v); }'
+).replace(
+    'style->CurrentColor.Alpha = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4]);',
+    '{ float v = effect->Initial - rate * (float)style->Unknown274[4]; style->CurrentColor.Alpha = MAX(effect->Intensity, v); }'
+))]
+
+# Check no_style + fmac_fuct (the Batch 1 form that got r46=0!)
+FORMS['fmac_fuct_nostyle'] = [(_BODY, ww_to_macro(_BODY).replace('\tFontSys *style = this;\n', '').replace('style->', ''))]
+
+# ==== .work/lab_6ca0c0_b3.py
+# Batch 3 for FontSys::Update_Effect (0x6CA0C0)
+# Batch 2 breakthrough: 6-7 ?: macros (fmac_fct, fmac_fuct, app_macro_fmac_all) flipped BOTH r46 (site c)
+# AND r49 (site d) to 0/0 (L L L L B B!), while 5 ?: kept L L L L L L and 19 ?: wrapped back to L L L L L L!
+# In Batch 2, `imac_wipe` had a regex bug (stopped at `case FONT_EFFECT_WIPE:`) so WIPE's 10 int clamps were
+# NEVER tested!
+# Hypothesis:
+# H3a: Sweep 1..12 real int-clamp ?: / MIN-MAX replacements across RANDLETTER (1), WIPE/LETTER amount (2),
+#      WIPE 8 arms (8), GLOW (3) — WITHOUT touching FADE/SCALE/STRETCH's WWMath::Min/Max (which client spills!).
+# H3b: Test natural ?: ternaries for BLINK alpha, ROTATE angle/sin-cos, RANDLETTER IsComplete (target > length ? true : false),
+#      Approach_Tern, and combinations with WIPE/LETTER int ?: clamps to hit the L L L B B B window (r43=r46=r49=0)!
+# H3c: Also check `?:` written without double-eval (`int t = ...; t > 1 ? t : 1`) vs `MIN`/`MAX` macro so WIPE stays 0/0 exact.
+
+CLASS = 'FontSys'
+FUNC = 'Update_Effect'
+FILE = 'app/client/unknown_6ca0c0.cpp'
+ADDRESS = 0x6CA0C0
+LENGTH = 0x2430
+
+PRE = '''
+static char Random_Letter()
+{
+	int c = rand() / 442 + '0';
+	if (c > '9' && c < 'A') {
+		c += 7;
+	} else if (c > 'Z' && c < 'a') {
+		c += 6;
+	}
+	return c;
+}
+static inline float Approach_Tern(float value, float target, float step)
+{
+	if (value > target) {
+		value -= step;
+		value = (target > value) ? target : value;
+	} else if (value < target) {
+		value += step;
+		value = (target < value) ? target : value;
+	}
+	return value;
+}
+'''
+
+REGIONS = {
+    'r43': (0x6CA990, 0x6CAAA9),
+    'r46': (0x6CAAEA, 0x6CAB20),
+    'r49': (0x6CAB90, 0x6CABB7),
+    'rest_hi': (0x6CAC00, 0x6CC4F0),
+}
+
+import re
+_src = open(FILE, encoding='latin-1').read()
+_m = re.search(r'void FontSys::Update_Effect\(EffectInfoStruct \*effect\)\n\{(.*?)\n\}', _src, re.S)
+_BODY = _m.group(1).strip('\r\n')
+
+# Individual int-clamp sites (exact single-eval ?: replacements, preserving exact code!)
+INT_SITES = [
+    ('rand_shown', 'int shown = min(length, target);', 'int shown = (length < target) ? length : target;'),
+    ('wipe_amt', 'amount = max(1, value);', 'amount = (1 > value) ? 1 : value;'),  # occurs twice! handle below
+    ('let_shown', 'int shown = min(length, target);', 'int shown = (length < target) ? length : target;'),  # occurs twice!
+]
+
+# Find ALL occurrences of min(...) and max(...) in _BODY in order!
+_CALLS = list(re.finditer(r'\b(min|max)\(([^,\n]+),\s*([^)\n]+)\)', _BODY))
+assert len(_CALLS) == 15, f'expected 15 min/max calls, got {len(_CALLS)}'
+
+def replace_calls(body, indices, mode='tern'):
+    # Replace specified 0-based indices of _CALLS
+    out = []
+    last = 0
+    for idx, m in enumerate(_CALLS):
+        out.append(body[last:m.start()])
+        if idx in indices:
+            fn, a, b = m.group(1), m.group(2), m.group(3)
+            op = '<' if fn == 'min' else '>'
+            if mode == 'tern':
+                out.append(f'(({a}) {op} ({b}) ? ({a}) : ({b}))')
+            elif mode == 'macro':
+                out.append(f'{fn.upper()}({a}, {b})')
+        else:
+            out.append(m.group(0))
+        last = m.end()
+    out.append(body[last:])
+    return ''.join(out)
+
+# Natural non-clamp ?: sites in Update_Effect
+BLINK_OLD = (
+    '\t\tif (phase <= half) {\n'
+    '\t\t\tstyle->CurrentColor.Alpha = phase / half;\n'
+    '\t\t} else {\n'
+    '\t\t\tstyle->CurrentColor.Alpha = ((float)period - phase) / half;\n'
+    '\t\t}'
+)
+BLINK_TERN = '\t\tstyle->CurrentColor.Alpha = (phase <= half) ? (phase / half) : (((float)period - phase) / half);'
+
+ROT_OLD = (
+    '\t\t\tif (effect->Initial < effect->Intensity) {\n'
+    '\t\t\t\tstyle->Unknown2F4[1] = (float)-sin(angle);\n'
+    '\t\t\t} else {\n'
+    '\t\t\t\tstyle->Unknown2F4[1] = (float)-cos(angle);\n'
+    '\t\t\t}'
+)
+ROT_TERN = '\t\t\tstyle->Unknown2F4[1] = (effect->Initial < effect->Intensity) ? (float)-sin(angle) : (float)-cos(angle);'
+
+RAND_COMP_OLD = (
+    '\t\tif (target > length) {\n'
+    '\t\t\tstyle->IsComplete = true;\n'
+    '\t\t} else {\n'
+    '\t\t\tstyle->IsComplete = false;\n'
+    '\t\t}'
+)
+RAND_COMP_TERN = '\t\tstyle->IsComplete = (target > length) ? true : false;'
+
+FORMS = {}
+
+# H3a: Prefix sweep 1..15 of the 15 min/max calls replaced with ?: (indices 0=RANDLETTER, 1..3=WIPE/LETTER, 4..11=8 WIPE arms, 12..14=GLOW)
+for k in range(1, 16):
+    FORMS[f'pref_{k:02d}'] = [(_BODY, replace_calls(_BODY, set(range(k))))]
+
+# Wipe-only sweeps: indices 1..11 (11 calls) and 4..11 (8 arms only)
+FORMS['wipe_11'] = [(_BODY, replace_calls(_BODY, set(range(1, 12))))]
+FORMS['wipe_8arms'] = [(_BODY, replace_calls(_BODY, set(range(4, 12))))]
+FORMS['wipe_4in'] = [(_BODY, replace_calls(_BODY, {4, 5, 6, 7}))]
+FORMS['wipe_4out'] = [(_BODY, replace_calls(_BODY, {8, 9, 10, 11}))]
+FORMS['wipe_6'] = [(_BODY, replace_calls(_BODY, {4, 5, 6, 7, 8, 9}))]
+FORMS['wipe_7'] = [(_BODY, replace_calls(_BODY, {4, 5, 6, 7, 8, 9, 10}))]
+FORMS['wipe_8arms_glow'] = [(_BODY, replace_calls(_BODY, set(range(4, 15))))]
+FORMS['wipe_amt_only'] = [(_BODY, replace_calls(_BODY, {1, 2, 3}))]
+
+# H3b: BLINK / ROTATE / RAND_COMP ternaries alone and combined with wipe_6 / wipe_7 / wipe_8arms / Approach_Tern
+_b_br = _BODY.replace(BLINK_OLD, BLINK_TERN).replace(ROT_OLD, ROT_TERN).replace(RAND_COMP_OLD, RAND_COMP_TERN)
+FORMS['tern_blink'] = [(_BODY, _BODY.replace(BLINK_OLD, BLINK_TERN))]
+FORMS['tern_rot'] = [(_BODY, _BODY.replace(ROT_OLD, ROT_TERN))]
+FORMS['tern_rcomp'] = [(_BODY, _BODY.replace(RAND_COMP_OLD, RAND_COMP_TERN))]
+FORMS['tern_brr'] = [(_BODY, _b_br)]
+FORMS['tern_brr_app'] = [(_BODY, _b_br.replace('Approach(', 'Approach_Tern('))]
+
+for name, idxs in [('w6', {4,5,6,7,8,9}), ('w7', {4,5,6,7,8,9,10}), ('w8', set(range(4,12))), ('w11', set(range(1,12))), ('all15', set(range(15)))]:
+    b2 = replace_calls(_BODY, idxs)
+    FORMS['brr_' + name] = [(_BODY, b2.replace(BLINK_OLD, BLINK_TERN).replace(ROT_OLD, ROT_TERN).replace(RAND_COMP_OLD, RAND_COMP_TERN))]
+    FORMS['app_' + name] = [(_BODY, b2.replace('Approach(', 'Approach_Tern('))]
+
+# Also test: what if WIPE's 8 arms use `if/else` instead of `min/max`, paired with `Set_Complete`? (No, N28 proved Set_Complete wasn't needed)
+# Check: what if `wipe_8arms` uses `min`/`max` via `MIN`/`MAX` macro AND `Set_Complete`? (test budget restoration!)
+def add_set_complete(b):
+    return b.replace('style->IsComplete = true;', 'style->Set_Complete(true);').replace('style->IsComplete = false;', 'style->Set_Complete(false);')
+
+FORMS['wipe_8arms_setcomp'] = [(_BODY, add_set_complete(replace_calls(_BODY, set(range(4, 12)))))]
+FORMS['wipe_11_setcomp'] = [(_BODY, add_set_complete(replace_calls(_BODY, set(range(1, 12)))))]

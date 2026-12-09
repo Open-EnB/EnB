@@ -1,0 +1,1230 @@
+# ==== .work/lab_6d64c0_b1.py
+# Batch 1 for FontSys::Update_Text (0x6D64C0)
+# Hypothesis:
+# 1) Inspect exact r25 instructions and frame slot layout of base, p_zwsth, and no_rect_arr (r0..r3 scalars).
+# 2) Test natural IR forms for strips/rem before texture/height so VC6 schedules mov [width],esi before fild [size]:
+#    - rem = width & (size - 1) before step or before texture/height
+#    - float fstrips = (float)width * step; if (rem) fstrips += 1.0f;
+#    - if/else with rem before texture/height
+# 3) Test POINT/RECT (no ctor) for screen/limit/span/clip without rect[4].
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+struct LabPt { int x, y; };
+struct LabRc { int l, r, t, b; };
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D6A15, 0x6D6A7A),
+    'pre': (0x6D64C0, 0x6D6A15),
+    'post': (0x6D6A7A, 0x6D7AE4),
+}
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)
+
+STRIP_DECL = "\tint screen[2], limit[2], span[2], clip[4], rect[4];\t// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)"
+RECT_LINES = (
+    '\t\t\trect[0] = (int)(TextRect[0] * Scale);\n'
+    '\t\t\trect[1] = (int)(TextRect[1] * Scale);\n'
+    '\t\t\trect[2] = (int)(TextRect[2] * Scale);\n'
+    '\t\t\trect[3] = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\t// NAME 1 neutral: a filler; a clip edge on the strip\'s own axis, set again for each of the four limits\n'
+    '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\t// left\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(rect[1], v) / Scale);\t// right\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(rect[2], v) / Scale);\t// top\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(rect[3], v) / Scale);\t// bottom'
+)
+RECT_SCALARS = (
+    '\t\t\tint r0 = (int)(TextRect[0] * Scale);\n'
+    '\t\t\tint r1 = (int)(TextRect[1] * Scale);\n'
+    '\t\t\tint r2 = (int)(TextRect[2] * Scale);\n'
+    '\t\t\tint r3 = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\n'
+    '\t\t\tlimit[0] = (int)((float)max(r0, v) / Scale);\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(r1, v) / Scale);\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(r2, v) / Scale);\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(r3, v) / Scale);'
+)
+
+FORMS = {}
+
+FORMS['p_zwsth'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)]
+
+FORMS['rem_before_step'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint rem = width & (size - 1);\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = rem != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)]
+
+FORMS['rem_after_step'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint rem = width & (size - 1);\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = rem != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)]
+
+FORMS['rem_if_fstrips'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tfloat fstrips = (float)width * step;\n'
+    '\tif (width & (size - 1)) fstrips += 1.0f;\n'
+    '\tint strips = (int)fstrips;'
+)]
+
+FORMS['rem_if_fstrips_before_th'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tfloat fstrips = (float)width * step;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tif (width & (size - 1)) fstrips += 1.0f;\n'
+    '\tint strips = (int)fstrips;'
+)]
+
+FORMS['rem_before_th_if_fstrips'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint rem = width & (size - 1);\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tfloat fstrips = (float)width * step;\n'
+    '\tif (rem) fstrips += 1.0f;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = (int)fstrips;'
+)]
+
+FORMS['strips_before_th'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;'
+)]
+
+FORMS['height_after_origin_x'] = [
+    (HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'),
+    ('\tfloat origin_y;',
+        '\tint height = TextHeight;\n\tfloat origin_y;'),
+]
+
+FORMS['tex_before_loop'] = [
+    (HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'),
+    ('\tSet_Texture(texture);',
+        '\tTextureClass *texture = TextTexture.Texture;\n\t\t\t\tSet_Texture(texture);'),
+]
+
+FORMS['no_rect_arr'] = [
+    ('\t\t' + STRIP_DECL, '\t\t\tint screen[2], limit[2], span[2], clip[4];'),
+    (RECT_LINES, RECT_SCALARS),
+]
+
+FORMS['no_rect_arr_zwsth'] = [
+    (HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'),
+    ('\t\t' + STRIP_DECL, '\t\t\tint screen[2], limit[2], span[2], clip[4];'),
+    (RECT_LINES, RECT_SCALARS),
+]
+
+# ==== .work/lab_6d64c0_b2.py
+# Batch 2 for FontSys::Update_Text (0x6D64C0)
+# Hypotheses:
+# H2a (r25 strips expression & float/int IR shapes): test ternary-inside-cast, bool-without-!=0, >0,
+#     mask local, Vector3::operator!= on color!=target, switch(Info.Justify[1]) for origin_x,
+#     and inline/macro forms of strips so VC6 schedules mov [width],esi before fild [size].
+# H2b (r25 key-shift diagnostic, D302 diagnostic only): test enum of 1..32 enumerators before Update_Text
+#     to see if mov [width],esi vs mov eax,[texture] is a c1xx key tie.
+# H2c (frame layout): test function-top arrays with r0..r3 scalars, and non-ctor 2-int/4-int structs
+#     (LabPt/LabRc) + combined int[4] for limit+screen to test why client's screen/limit/span don't pack into at/fild.
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+struct LabPt { int x, y; };
+struct LabRc { int l, r, t, b; };
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D6A15, 0x6D6A7A),
+    'pre': (0x6D64C0, 0x6D6A15),
+    'post': (0x6D6A7A, 0x6D7AE4),
+}
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)
+
+ZWSTH_BASE = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+)
+
+COLOR_CMP = '\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {'
+
+ORIG_X = (
+    '\tfloat origin_x;\n'
+    '\tif (Info.Justify[1] == 3) {\n'
+    '\t\torigin_x = 0.0f;\n'
+    '\t} else if (Info.Justify[1] == 4) {\n'
+    '\t\torigin_x = (float)width;\n'
+    '\t} else {\n'
+    '\t\torigin_x = (float)(width / 2);\n'
+    '\t}'
+)
+
+STRIP_DECL = "\t\t\tint screen[2], limit[2], span[2], clip[4], rect[4];\t// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)"
+RECT_LINES = (
+    '\t\t\trect[0] = (int)(TextRect[0] * Scale);\n'
+    '\t\t\trect[1] = (int)(TextRect[1] * Scale);\n'
+    '\t\t\trect[2] = (int)(TextRect[2] * Scale);\n'
+    '\t\t\trect[3] = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\t// NAME 1 neutral: a filler; a clip edge on the strip\'s own axis, set again for each of the four limits\n'
+    '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\t// left\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(rect[1], v) / Scale);\t// right\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(rect[2], v) / Scale);\t// top\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(rect[3], v) / Scale);\t// bottom'
+)
+RECT_SCALARS = (
+    '\t\t\tint r0 = (int)(TextRect[0] * Scale);\n'
+    '\t\t\tint r1 = (int)(TextRect[1] * Scale);\n'
+    '\t\t\tint r2 = (int)(TextRect[2] * Scale);\n'
+    '\t\t\tint r3 = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\n'
+    '\t\t\tlimit[0] = (int)((float)max(r0, v) / Scale);\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(r1, v) / Scale);\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(r2, v) / Scale);\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(r3, v) / Scale);'
+)
+
+FORMS = {}
+
+# H2a: strips expression / IR forms on top of zwsth
+FORMS['strips_tern_in_cast'] = [(HEAD, ZWSTH_BASE + '\tint strips = (int)((float)width * step + ((width & (size - 1)) != 0 ? 1.0f : 0.0f));')]
+FORMS['strips_tern_in_cast2'] = [(HEAD, ZWSTH_BASE + '\tint strips = (int)(((width & (size - 1)) != 0 ? 1.0f : 0.0f) + (float)width * step);')]
+FORMS['strips_tern_float_only'] = [(HEAD, ZWSTH_BASE + '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));')]
+FORMS['strips_no_ne0'] = [(HEAD, ZWSTH_BASE + '\tint strips = (width & (size - 1)) ? (int)((float)width * step + 1.0f) : (int)((float)width * step);')]
+FORMS['strips_gt0'] = [(HEAD, ZWSTH_BASE + '\tint strips = (width & (size - 1)) > 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);')]
+FORMS['strips_eq0_flip'] = [(HEAD, ZWSTH_BASE + '\tint strips = (width & (size - 1)) == 0 ? (int)((float)width * step) : (int)((float)width * step + 1.0f);')]
+FORMS['strips_mask_local'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint mask = size - 1;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = (width & mask) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)]
+FORMS['strips_div_size'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width / (float)size + 1.0f) : (int)((float)width / (float)size);'
+)]
+FORMS['strips_width_div_add'] = [(HEAD, ZWSTH_BASE + '\tint strips = (int)((float)width * step);\n\tif (width & (size - 1)) strips = (int)((float)width * step + 1.0f);')]
+FORMS['color_vec_ne'] = [
+    (COLOR_CMP, '\tif (CurrentColor.Color != TargetColor.Color || CurrentColor.Alpha != TargetColor.Alpha) {'),
+    (HEAD, ZWSTH_BASE + '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'),
+]
+FORMS['origx_switch'] = [
+    (HEAD, ZWSTH_BASE + '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'),
+    (ORIG_X,
+        '\tfloat origin_x;\n'
+        '\tswitch (Info.Justify[1]) {\n'
+        '\tcase 3: origin_x = 0.0f; break;\n'
+        '\tcase 4: origin_x = (float)width; break;\n'
+        '\tdefault: origin_x = (float)(width / 2); break;\n'
+        '\t}'),
+]
+FORMS['width_uses_member_in_loop'] = [
+    (HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (TextWidth & (size - 1)) != 0 ? (int)((float)TextWidth * step + 1.0f) : (int)((float)TextWidth * step);'),
+    (ORIG_X,
+        '\tfloat origin_x;\n'
+        '\tif (Info.Justify[1] == 3) {\n'
+        '\t\torigin_x = 0.0f;\n'
+        '\t} else if (Info.Justify[1] == 4) {\n'
+        '\t\torigin_x = (float)TextWidth;\n'
+        '\t} else {\n'
+        '\t\torigin_x = (float)(TextWidth / 2);\n'
+        '\t}'),
+    ('\t\t\tint strip_w = min(width - k * size, size);', '\t\t\tint strip_w = min(TextWidth - k * size, size);'),
+]
+
+# H2b: c1xx key shift diagnostic on zwsth (check if mov [width],esi is a key tie!)
+for k in (1, 2, 3, 4, 7, 8, 12, 16, 20, 24, 32, 40, 48, 56):
+    enums = ', '.join(f'_LK_{k}_{j}' for j in range(k))
+    FORMS[f'diag_key_{k}'] = [
+        ('@PRE', f'enum _LabKey_{k} {{ {enums} }};'),
+        (HEAD, ZWSTH_BASE + '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'),
+    ]
+
+# H2c: frame layout without rect[4]
+FORMS['top_arrays_no_rect'] = [
+    ('\tint i;\n', '\tint i; int screen[2], limit[2], span[2], clip[4];\n'),
+    (STRIP_DECL, ''),
+    (RECT_LINES, RECT_SCALARS),
+]
+FORMS['pass_arrays_no_rect'] = [
+    ('\t\tint done = 0;\n', '\t\tint done = 0; int screen[2], limit[2], span[2], clip[4];\n'),
+    (STRIP_DECL, ''),
+    (RECT_LINES, RECT_SCALARS),
+]
+FORMS['struct_pt_rc_no_rect'] = [
+    (STRIP_DECL, '\t\t\tLabPt screen, limit, span; LabRc clip;'),
+    ('\t\t\tscreen[0] = (int)(pos.X * sx + px * Scale);\t// x\n'
+     '\t\t\tscreen[1] = (int)(sy * pos.Y + top * Scale);\t// y\n'
+     '\t\t\tclip[0] = (int)(Unknown430[0] * sx);\n'
+     '\t\t\tclip[1] = (int)(Unknown430[1] * sx);\n'
+     '\t\t\tclip[2] = (int)(Unknown430[2] * sy);\n'
+     '\t\t\tclip[3] = (int)(Unknown430[3] * sy);\n' + RECT_LINES +
+     '\n\t\t\tlimit[1] = max(limit[1], limit[0] + 1);',
+     '\t\t\tscreen.x = (int)(pos.X * sx + px * Scale);\n'
+     '\t\t\tscreen.y = (int)(sy * pos.Y + top * Scale);\n'
+     '\t\t\tclip.l = (int)(Unknown430[0] * sx);\n'
+     '\t\t\tclip.r = (int)(Unknown430[1] * sx);\n'
+     '\t\t\tclip.t = (int)(Unknown430[2] * sy);\n'
+     '\t\t\tclip.b = (int)(Unknown430[3] * sy);\n'
+     '\t\t\tint r0 = (int)(TextRect[0] * Scale);\n'
+     '\t\t\tint r1 = (int)(TextRect[1] * Scale);\n'
+     '\t\t\tint r2 = (int)(TextRect[2] * Scale);\n'
+     '\t\t\tint r3 = (int)(TextRect[3] * Scale);\n'
+     '\t\t\tint c = (int)(done * Scale);\n'
+     '\t\t\tint v = c - screen.x + clip.l;\n'
+     '\t\t\tlimit.x = (int)((float)max(r0, v) / Scale);\n'
+     '\t\t\tv = c - screen.x + clip.r;\n'
+     '\t\t\tlimit.y = (int)((float)min(r1, v) / Scale);\n'
+     '\t\t\tv = screen.y - clip.t;\n'
+     '\t\t\tspan.x = (int)((float)max(r2, v) / Scale);\n'
+     '\t\t\tv = screen.y - clip.b;\n'
+     '\t\t\tspan.y = (int)((float)min(r3, v) / Scale);\n'
+     '\t\t\tlimit.y = max(limit.y, limit.x + 1);'),
+    ('\t\t\tif (done <= limit[1] && done + strip_w >= limit[0]) {\n'
+     '\t\t\t\tint qw = strip_w;\t\t// NAME 2 builder [qw 2]: the quad\'s width in texels; qw before qx, u_end before u_start: the client\'s order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start\'s 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there\n'
+     '\t\t\t\tint qx = (int)px;\t// NAME 2 builder\n'
+     '\t\t\t\tfloat u_end = u_size;\t// NAME 2 builder\n'
+     '\t\t\t\tfloat u_start = 0.0f;\t// NAME 2 builder\n'
+     '\t\t\t\tif (limit[0] > done) {\n'
+     '\t\t\t\t\tint cut = limit[0] - done;\t// NAME 2 builder\n'
+     '\t\t\t\t\tqx += cut;\n'
+     '\t\t\t\t\tqw -= cut;\n'
+     '\t\t\t\t\tu_start = ((float)cut / (float)strip_w) * u_size;\n'
+     '\t\t\t\t}\n'
+     '\t\t\t\tif (qw + done > limit[1]) {\n'
+     '\t\t\t\t\tqw = limit[1] - done;\n'
+     '\t\t\t\t\tu_end = (float)qw * step;\n'
+     '\t\t\t\t}\n'
+     '\t\t\t\tint qy = (int)(top - (float)span[0]);\t// NAME 2 builder\n'
+     '\t\t\t\tfloat vt = (float)span[0] / fheight;\t// NAME 2 builder\n'
+     '\t\t\t\tint rows = span[1] - span[0];\t// NAME 2 builder',
+     '\t\t\tif (done <= limit.y && done + strip_w >= limit.x) {\n'
+     '\t\t\t\tint qw = strip_w;\n'
+     '\t\t\t\tint qx = (int)px;\n'
+     '\t\t\t\tfloat u_end = u_size;\n'
+     '\t\t\t\tfloat u_start = 0.0f;\n'
+     '\t\t\t\tif (limit.x > done) {\n'
+     '\t\t\t\t\tint cut = limit.x - done;\n'
+     '\t\t\t\t\tqx += cut;\n'
+     '\t\t\t\t\tqw -= cut;\n'
+     '\t\t\t\t\tu_start = ((float)cut / (float)strip_w) * u_size;\n'
+     '\t\t\t\t}\n'
+     '\t\t\t\tif (qw + done > limit.y) {\n'
+     '\t\t\t\t\tqw = limit.y - done;\n'
+     '\t\t\t\t\tu_end = (float)qw * step;\n'
+     '\t\t\t\t}\n'
+     '\t\t\t\tint qy = (int)(top - (float)span.x);\n'
+     '\t\t\t\tfloat vt = (float)span.x / fheight;\n'
+     '\t\t\t\tint rows = span.y - span.x;'),
+]
+FORMS['lim_scr_arr4_no_rect'] = [
+    (STRIP_DECL, '\t\t\tint limscr[4], span[2], clip[4];'),
+    ('\t\t\tscreen[0] = (int)(pos.X * sx + px * Scale);\t// x\n'
+     '\t\t\tscreen[1] = (int)(sy * pos.Y + top * Scale);\t// y',
+     '\t\t\tlimscr[2] = (int)(pos.X * sx + px * Scale);\n'
+     '\t\t\tlimscr[3] = (int)(sy * pos.Y + top * Scale);'),
+    (RECT_LINES,
+     RECT_SCALARS.replace('screen[0]', 'limscr[2]').replace('screen[1]', 'limscr[3]').replace('limit[0]', 'limscr[0]').replace('limit[1]', 'limscr[1]')),
+    ('limit[1] = max(limit[1], limit[0] + 1);', 'limscr[1] = max(limscr[1], limscr[0] + 1);'),
+    ('done <= limit[1] && done + strip_w >= limit[0]', 'done <= limscr[1] && done + strip_w >= limscr[0]'),
+    ('if (limit[0] > done) {\n\t\t\t\t\tint cut = limit[0] - done;', 'if (limscr[0] > done) {\n\t\t\t\t\tint cut = limscr[0] - done;'),
+    ('if (qw + done > limit[1]) {\n\t\t\t\t\tqw = limit[1] - done;', 'if (qw + done > limscr[1]) {\n\t\t\t\t\tqw = limscr[1] - done;'),
+]
+
+# ==== .work/lab_6d64c0_b3.py
+# Batch 3 for FontSys::Update_Text (0x6D64C0)
+# Breakthrough from Batch 2:
+#   `strips_tern_float_only` (`int strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));`)
+#   cut raw rows 171 -> 114 (-57!), r25 9 -> 5, pre 22 -> 12, post 140 -> 97!
+#   And `color_vec_ne` (`CurrentColor.Color != TargetColor.Color || CurrentColor.Alpha != TargetColor.Alpha`)
+#   cut 171 -> 165 and put ShaderClass::Reset out of line (insns 1507)!
+# Hypothesis:
+# H3a: Inspect exact diff of `strips_tern_float_only` and `stf_color_vec_ne` to see if r25 is now 0 masked rows!
+# H3b: Sweep (z, w, s, t, h) orders and strips operand/condition spellings on top of `strips_tern_float_only`.
+# H3c: Combine `strips_tern_float_only` with `color_vec_ne`, `no_offset`, `no_rect_arr`, array decl orders,
+#      and test whether 1 or 2 dead Peek_Model() reads can be removed when `color_vec_ne` spends its real inline unit.
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D6A15, 0x6D6A7A),
+    'pre': (0x6D64C0, 0x6D6A15),
+    'post': (0x6D6A7A, 0x6D7AE4),
+}
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)
+
+ST = {
+    'z': 'int size = TextTexture.Size;',
+    'w': 'int width = TextWidth;',
+    'h': 'int height = TextHeight;',
+    't': 'TextureClass *texture = TextTexture.Texture;',
+    's': 'float step = 1.0f / (float)size;',
+}
+
+STF_LINE = '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));'
+
+def head_with(perm, strips_line=STF_LINE):
+    return '\t' + '\n\t'.join(ST[k] for k in perm) + '\n' + strips_line
+
+COLOR_CMP = '\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {'
+COLOR_VEC_NE = '\tif (CurrentColor.Color != TargetColor.Color || CurrentColor.Alpha != TargetColor.Alpha) {'
+OFFSET_LINE = '\tfloat *offset = (float *)&Unknown488;\t\t// +0x488: an offset added to the position (floats)\n'
+PEEK2 = '\t\t\t\t\tEnd_Vertex(); Peek_Model(); Peek_Model();'
+STRIP_DECL = "\t\t\tint screen[2], limit[2], span[2], clip[4], rect[4];\t// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)"
+RECT_LINES = (
+    '\t\t\trect[0] = (int)(TextRect[0] * Scale);\n'
+    '\t\t\trect[1] = (int)(TextRect[1] * Scale);\n'
+    '\t\t\trect[2] = (int)(TextRect[2] * Scale);\n'
+    '\t\t\trect[3] = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\t// NAME 1 neutral: a filler; a clip edge on the strip\'s own axis, set again for each of the four limits\n'
+    '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\t// left\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(rect[1], v) / Scale);\t// right\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(rect[2], v) / Scale);\t// top\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(rect[3], v) / Scale);\t// bottom'
+)
+RECT_SCALARS = (
+    '\t\t\tint r0 = (int)(TextRect[0] * Scale);\n'
+    '\t\t\tint r1 = (int)(TextRect[1] * Scale);\n'
+    '\t\t\tint r2 = (int)(TextRect[2] * Scale);\n'
+    '\t\t\tint r3 = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\n'
+    '\t\t\tlimit[0] = (int)((float)max(r0, v) / Scale);\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(r1, v) / Scale);\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(r2, v) / Scale);\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(r3, v) / Scale);'
+)
+
+FORMS = {}
+
+# H3a/H3b: permutations of (z, w, s, t, h) with STF
+for p in ('zwsth', 'zwtsh', 'zwths', 'zwhst', 'zwhts', 'wzsth', 'wztsh', 'zstwh', 'zsthw', 'ztswh', 'wzhst'):
+    FORMS['stf_' + p] = [(HEAD, head_with(p))]
+
+# Spelling variants of STF
+FORMS['stf_no_ne0'] = [(HEAD, head_with('zwsth', '\tint strips = (int)((width & (size - 1)) ? ((float)width * step + 1.0f) : ((float)width * step));'))]
+FORMS['stf_eq0'] = [(HEAD, head_with('zwsth', '\tint strips = (int)((width & (size - 1)) == 0 ? ((float)width * step) : ((float)width * step + 1.0f));'))]
+FORMS['stf_1plus'] = [(HEAD, head_with('zwsth', '\tint strips = (int)((width & (size - 1)) != 0 ? (1.0f + (float)width * step) : ((float)width * step));'))]
+FORMS['stf_mul_swap'] = [(HEAD, head_with('zwsth', '\tint strips = (int)((width & (size - 1)) != 0 ? (step * (float)width + 1.0f) : (step * (float)width));'))]
+
+# H3c: combinations with color_vec_ne, no_offset, peek counts, no_rect_arr
+FORMS['stf_color_vec_ne'] = [
+    (COLOR_CMP, COLOR_VEC_NE),
+    (HEAD, head_with('zwsth')),
+]
+FORMS['stf_color_vec_ne_zwhst'] = [
+    (COLOR_CMP, COLOR_VEC_NE),
+    (HEAD, head_with('zwhst')),
+]
+FORMS['stf_color_vec_ne_p1'] = [
+    (COLOR_CMP, COLOR_VEC_NE),
+    (HEAD, head_with('zwsth')),
+    (PEEK2, '\t\t\t\t\tEnd_Vertex(); Peek_Model();'),
+]
+FORMS['stf_color_vec_ne_p0'] = [
+    (COLOR_CMP, COLOR_VEC_NE),
+    (HEAD, head_with('zwsth')),
+    (PEEK2, '\t\t\t\t\tEnd_Vertex();'),
+]
+FORMS['stf_no_offset'] = [
+    (OFFSET_LINE, ''),
+    (HEAD, head_with('zwsth')),
+]
+FORMS['stf_color_vec_ne_no_off'] = [
+    (OFFSET_LINE, ''),
+    (COLOR_CMP, COLOR_VEC_NE),
+    (HEAD, head_with('zwsth')),
+]
+FORMS['stf_no_rect'] = [
+    (HEAD, head_with('zwsth')),
+    (STRIP_DECL, '\t\t\tint screen[2], limit[2], span[2], clip[4];'),
+    (RECT_LINES, RECT_SCALARS),
+]
+FORMS['stf_color_vec_ne_no_rect'] = [
+    (COLOR_CMP, COLOR_VEC_NE),
+    (HEAD, head_with('zwsth')),
+    (STRIP_DECL, '\t\t\tint screen[2], limit[2], span[2], clip[4];'),
+    (RECT_LINES, RECT_SCALARS),
+]
+
+# Array declaration orders on top of stf_color_vec_ne
+for name, decl in [
+    ('ord_clsp_lim_scr_rec', '\t\t\tint clip[4], span[2], limit[2], screen[2], rect[4];'),
+    ('ord_rec_scr_lim_clsp', '\t\t\tint rect[4], screen[2], limit[2], clip[4], span[2];'),
+    ('ord_scr_cl_rec_lim_sp', '\t\t\tint screen[2], clip[4], rect[4], limit[2], span[2];'),
+]:
+    FORMS['stf_cvn_' + name] = [
+        (COLOR_CMP, COLOR_VEC_NE),
+        (HEAD, head_with('zwsth')),
+        (STRIP_DECL, decl),
+    ]
+
+# ==== .work/tb_6d64c0_b4.py
+HYPOTHESIS = (
+    "AG3 b4 (0x6D64C0): test strips_tern_float_only ((int)(cond ? f+1.0f : f), which cut lab raw 171->114 "
+    "and snapped UNWIND -0xb4 -> client -0xa8 and 12+ frame slots) and color_vec_ne (Vector3::operator!=, "
+    "171->108) in full fontsys.cpp with --file-check and --slots; also test implicit float casts, fwidth "
+    "with stf, ternary origin_x, and dropping 1 dead Peek_Model() under color_vec_ne."
+)
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)
+
+STF_ZWH = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));'
+)
+
+STF_ZWT = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));'
+)
+
+COLOR_CMP = '\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {'
+COLOR_VEC = '\tif (CurrentColor.Color != TargetColor.Color || CurrentColor.Alpha != TargetColor.Alpha) {'
+PEEK2 = '\t\t\t\t\tEnd_Vertex(); Peek_Model(); Peek_Model();'
+PEEK1 = '\t\t\t\t\tEnd_Vertex(); Peek_Model();'
+
+ORIG_X = (
+    '\tfloat origin_x;\n'
+    '\tif (Info.Justify[1] == 3) {\n'
+    '\t\torigin_x = 0.0f;\n'
+    '\t} else if (Info.Justify[1] == 4) {\n'
+    '\t\torigin_x = (float)width;\n'
+    '\t} else {\n'
+    '\t\torigin_x = (float)(width / 2);\n'
+    '\t}'
+)
+
+FORMS = {
+    'stf_zwh': [(HEAD, STF_ZWH)],
+    'stf_zwt': [(HEAD, STF_ZWT)],
+    'stf_cvn_zwh': [(COLOR_CMP, COLOR_VEC), (HEAD, STF_ZWH)],
+    'stf_cvn_zwt': [(COLOR_CMP, COLOR_VEC), (HEAD, STF_ZWT)],
+    'stf_cvn_p1': [(COLOR_CMP, COLOR_VEC), (HEAD, STF_ZWH), (PEEK2, PEEK1)],
+    'stf_zwt_nocast': [(HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat step = 1.0f / size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (int)((width & (size - 1)) != 0 ? (width * step + 1.0f) : (width * step));'
+    )],
+    'stf_zwt_fwidth': [(HEAD,
+        '\tint size = TextTexture.Size; int width = TextWidth;\n'
+        '\tfloat fwidth = (float)width;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (int)((width & (size - 1)) != 0 ? (fwidth * step + 1.0f) : (fwidth * step));'
+    )],
+    'stf_zwt_origx_tern': [
+        (HEAD, STF_ZWT),
+        (ORIG_X,
+            '\tfloat origin_x = (Info.Justify[1] == 3) ? 0.0f : ((Info.Justify[1] == 4) ? (float)width : (float)(width / 2));\n\n\n\n\n\n\n'),
+    ],
+}
+
+# ==== .work/lab_6d64c0_b5.py
+# Batch 5 for FontSys::Update_Text (0x6D64C0) on the new stf_zwh base (raw 145->88, UNWIND 7->0!)
+# Hypotheses:
+# H5a (0x20/0x24/0x30 temp slot cycle): inline single-use strip locals (`strip_x`, `v0`, `u_size`, `c`, `v`)
+#     to see if `strip_x` (-232 -> -208) and the 0x20/0x24/0x30 cycle snap to exact client slots!
+# H5b (frame 0xE4 without rect[4], diagnostic): test `limscr[4]` (16B) + `spanclip[6]` (24B) with scalar r0..r3
+#     (so neither fits in 12B `at` or 8B `fild`) to verify if r1/r2/r3 snap to 0x6c/0x88/0x8c, pos to 0xcc, texture to 0xdc!
+# H5c (real color ptrs): `FontStyleColorStruct *color = &CurrentColor;` instead of out-of-bounds `float *color`!
+# H5d (r25 on stf_zwt): test `Unknown_6D8B90Class &tt = TextTexture;`, `int size, width, height; TextureClass *texture;`,
+#     `if (color != target)` as `!=` with `color` struct ptr, `size = TextTexture.Size;` before/after `width` with `strip_x` inlined.
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D6A15, 0x6D6A7A),
+    'pre': (0x6D64C0, 0x6D6A15),
+    'post': (0x6D6A7A, 0x6D7AE4),
+}
+
+STRIP_X_BLOCK = (
+    '\t\t\tint strip_x = k * size;\n'
+    '\t\t\tint strip_w = min(width - k * size, size);\t// NAME 2 builder [strip_w 2]: the strip\'s width in texels; always.h\'s by-value min (0x6D6EE5: the difference stored, then size over it): with it the client\'s zero register (ebx from 0x6D6507) and merged early returns\n'
+    '\t\t\tint screen[2], limit[2], span[2], clip[4], rect[4];\t// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client\'s frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)\n'
+    '\n'
+    '\n'
+    '\t\t\tfloat u_size = (float)strip_w * step;\n'
+    '\t\t\tfloat v0 = (float)(k * height) * step;\n'
+    '\t\t\tfloat px;\n'
+    '\t\t\tfloat top;\n'
+    '\t\t\tif (pass != 0) {\n'
+    '\t\t\t\tpx = (float)strip_x - (origin_x - (float)Unknown418);\n'
+    '\t\t\t\ttop = origin_y - (float)DropOffsetY;\n'
+    '\t\t\t} else {\n'
+    '\t\t\t\tpx = (float)strip_x - origin_x;\n'
+    '\t\t\t\ttop = origin_y;\n'
+    '\t\t\t}'
+)
+
+STRIP_DECL = "\t\t\tint screen[2], limit[2], span[2], clip[4], rect[4];\t// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)"
+
+CLIP_RECT_BLOCK = (
+    '\t\t\tscreen[0] = (int)(pos.X * sx + px * Scale);\t// x\n'
+    '\t\t\tscreen[1] = (int)(sy * pos.Y + top * Scale);\t// y\n'
+    '\t\t\tclip[0] = (int)(Unknown430[0] * sx);\n'
+    '\t\t\tclip[1] = (int)(Unknown430[1] * sx);\n'
+    '\t\t\tclip[2] = (int)(Unknown430[2] * sy);\n'
+    '\t\t\tclip[3] = (int)(Unknown430[3] * sy);\n'
+    '\t\t\trect[0] = (int)(TextRect[0] * Scale);\n'
+    '\t\t\trect[1] = (int)(TextRect[1] * Scale);\n'
+    '\t\t\trect[2] = (int)(TextRect[2] * Scale);\n'
+    '\t\t\trect[3] = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\t// NAME 1 neutral: a filler; a clip edge on the strip\'s own axis, set again for each of the four limits\n'
+    '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\t// left\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(rect[1], v) / Scale);\t// right\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(rect[2], v) / Scale);\t// top\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(rect[3], v) / Scale);\t// bottom\n'
+    '\t\t\tlimit[1] = max(limit[1], limit[0] + 1);'
+)
+
+TAIL_CLIP = (
+    '\t\t\tif (done <= limit[1] && done + strip_w >= limit[0]) {\n'
+    '\t\t\t\tint qw = strip_w;\t\t// NAME 2 builder [qw 2]: the quad\'s width in texels; qw before qx, u_end before u_start: the client\'s order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start\'s 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there\n'
+    '\t\t\t\tint qx = (int)px;\t// NAME 2 builder\n'
+    '\t\t\t\tfloat u_end = u_size;\t// NAME 2 builder\n'
+    '\t\t\t\tfloat u_start = 0.0f;\t// NAME 2 builder\n'
+    '\t\t\t\tif (limit[0] > done) {\n'
+    '\t\t\t\t\tint cut = limit[0] - done;\t// NAME 2 builder\n'
+    '\t\t\t\t\tqx += cut;\n'
+    '\t\t\t\t\tqw -= cut;\n'
+    '\t\t\t\t\tu_start = ((float)cut / (float)strip_w) * u_size;\n'
+    '\t\t\t\t}\n'
+    '\t\t\t\tif (qw + done > limit[1]) {\n'
+    '\t\t\t\t\tqw = limit[1] - done;\n'
+    '\t\t\t\t\tu_end = (float)qw * step;\n'
+    '\t\t\t\t}\n'
+    '\t\t\t\tint qy = (int)(top - (float)span[0]);\t// NAME 2 builder\n'
+    '\t\t\t\tfloat vt = (float)span[0] / fheight;\t// NAME 2 builder\n'
+    '\t\t\t\tint rows = span[1] - span[0];\t// NAME 2 builder'
+)
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;'
+)
+
+FORMS = {}
+
+# H5a: Inline single-use strip locals
+FORMS['no_strip_x'] = [
+    (STRIP_X_BLOCK, STRIP_X_BLOCK.replace('\t\t\tint strip_x = k * size;\n', '').replace('(float)strip_x', '(float)(k * size)')),
+]
+FORMS['strip_x_used_in_min'] = [
+    (STRIP_X_BLOCK, STRIP_X_BLOCK.replace('min(width - k * size, size)', 'min(width - strip_x, size)')),
+]
+FORMS['no_v_local'] = [
+    (CLIP_RECT_BLOCK,
+     '\t\t\tscreen[0] = (int)(pos.X * sx + px * Scale);\n'
+     '\t\t\tscreen[1] = (int)(sy * pos.Y + top * Scale);\n'
+     '\t\t\tclip[0] = (int)(Unknown430[0] * sx);\n'
+     '\t\t\tclip[1] = (int)(Unknown430[1] * sx);\n'
+     '\t\t\tclip[2] = (int)(Unknown430[2] * sy);\n'
+     '\t\t\tclip[3] = (int)(Unknown430[3] * sy);\n'
+     '\t\t\trect[0] = (int)(TextRect[0] * Scale);\n'
+     '\t\t\trect[1] = (int)(TextRect[1] * Scale);\n'
+     '\t\t\trect[2] = (int)(TextRect[2] * Scale);\n'
+     '\t\t\trect[3] = (int)(TextRect[3] * Scale);\n'
+     '\t\t\tint c = (int)(done * Scale);\n'
+     '\t\t\tlimit[0] = (int)((float)max(rect[0], c - screen[0] + clip[0]) / Scale);\n'
+     '\t\t\tlimit[1] = (int)((float)min(rect[1], c - screen[0] + clip[1]) / Scale);\n'
+     '\t\t\tspan[0] = (int)((float)max(rect[2], screen[1] - clip[2]) / Scale);\n'
+     '\t\t\tspan[1] = (int)((float)min(rect[3], screen[1] - clip[3]) / Scale);\n'
+     '\t\t\tlimit[1] = max(limit[1], limit[0] + 1);'),
+]
+FORMS['no_strip_x_no_v'] = FORMS['no_strip_x'] + FORMS['no_v_local']
+FORMS['sy_before_sx'] = [
+    ('\t\t\tfloat sx = (float)Width * (1.0f / 640.0f);\n\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);',
+     '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n\t\t\tfloat sx = (float)Width * (1.0f / 640.0f);'),
+]
+FORMS['no_v0_local'] = [
+    ('\t\t\tfloat v0 = (float)(k * height) * step;\n', ''),
+    ('\t\t\t\tfloat va = vt * strip_v + v0;', '\t\t\t\tfloat va = vt * strip_v + (float)(k * height) * step;'),
+]
+FORMS['no_c_local'] = [
+    ('\t\t\tint c = (int)(done * Scale);\n'
+     '\t\t\tint v = c - screen[0] + clip[0];\t// NAME 1 neutral: a filler; a clip edge on the strip\'s own axis, set again for each of the four limits\n'
+     '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\t// left\n'
+     '\t\t\tv = c - screen[0] + clip[1];',
+     '\t\t\tint v = (int)(done * Scale) - screen[0] + clip[0];\n'
+     '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\n'
+     '\t\t\tv = (int)(done * Scale) - screen[0] + clip[1];'),
+]
+
+# H5b: Diagnostic limscr[4] + spanclip[6] with scalar r0..r3 (neither array fits in 12B `at` or 8B `fild`!)
+def make_diag_ls_sc(with_cvn=False):
+    cb = (
+        '\t\t\tlimscr[2] = (int)(pos.X * sx + px * Scale);\n'
+        '\t\t\tlimscr[3] = (int)(sy * pos.Y + top * Scale);\n'
+        '\t\t\tspanclip[2] = (int)(Unknown430[0] * sx);\n'
+        '\t\t\tspanclip[3] = (int)(Unknown430[1] * sx);\n'
+        '\t\t\tspanclip[4] = (int)(Unknown430[2] * sy);\n'
+        '\t\t\tspanclip[5] = (int)(Unknown430[3] * sy);\n'
+        '\t\t\tint r0 = (int)(TextRect[0] * Scale);\n'
+        '\t\t\tint r1 = (int)(TextRect[1] * Scale);\n'
+        '\t\t\tint r2 = (int)(TextRect[2] * Scale);\n'
+        '\t\t\tint r3 = (int)(TextRect[3] * Scale);\n'
+        '\t\t\tint c = (int)(done * Scale);\n'
+        '\t\t\tint v = c - limscr[2] + spanclip[2];\n'
+        '\t\t\tlimscr[0] = (int)((float)max(r0, v) / Scale);\n'
+        '\t\t\tv = c - limscr[2] + spanclip[3];\n'
+        '\t\t\tlimscr[1] = (int)((float)min(r1, v) / Scale);\n'
+        '\t\t\tv = limscr[3] - spanclip[4];\n'
+        '\t\t\tspanclip[0] = (int)((float)max(r2, v) / Scale);\n'
+        '\t\t\tv = limscr[3] - spanclip[5];\n'
+        '\t\t\tspanclip[1] = (int)((float)min(r3, v) / Scale);\n'
+        '\t\t\tlimscr[1] = max(limscr[1], limscr[0] + 1);'
+    )
+    tc = TAIL_CLIP.replace('limit[0]', 'limscr[0]').replace('limit[1]', 'limscr[1]').replace('span[0]', 'spanclip[0]').replace('span[1]', 'spanclip[1]')
+    ed = [
+        (STRIP_DECL, '\t\t\tint limscr[4], spanclip[6];'),
+        (CLIP_RECT_BLOCK, cb),
+        (TAIL_CLIP, tc),
+    ]
+    if with_cvn:
+        ed.append(('\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {',
+                   '\tif (CurrentColor.Color != TargetColor.Color || CurrentColor.Alpha != TargetColor.Alpha) {'))
+    return ed
+
+FORMS['diag_ls4_sc6'] = make_diag_ls_sc(False)
+FORMS['diag_ls4_sc6_cvn'] = make_diag_ls_sc(True)
+FORMS['diag_ls4_sc6_no_sx'] = make_diag_ls_sc(True) + [
+    ('\t\t\tint strip_x = k * size;\n', ''),
+    ('\t\t\t\tpx = (float)strip_x - (origin_x - (float)Unknown418);', '\t\t\t\tpx = (float)(k * size) - (origin_x - (float)Unknown418);'),
+    ('\t\t\t\tpx = (float)strip_x - origin_x;', '\t\t\t\tpx = (float)(k * size) - origin_x;'),
+]
+
+# Also test: what if clip[4] is 16B and limscr[4] is 16B and span[2] is 8B (with r0..r3 scalars)?
+FORMS['diag_ls4_clip4_span2'] = [
+    (STRIP_DECL, '\t\t\tint limscr[4], span[2], clip[4];'),
+    (CLIP_RECT_BLOCK,
+     '\t\t\tlimscr[2] = (int)(pos.X * sx + px * Scale);\n'
+     '\t\t\tlimscr[3] = (int)(sy * pos.Y + top * Scale);\n'
+     '\t\t\tclip[0] = (int)(Unknown430[0] * sx);\n'
+     '\t\t\tclip[1] = (int)(Unknown430[1] * sx);\n'
+     '\t\t\tclip[2] = (int)(Unknown430[2] * sy);\n'
+     '\t\t\tclip[3] = (int)(Unknown430[3] * sy);\n'
+     '\t\t\tint r0 = (int)(TextRect[0] * Scale);\n'
+     '\t\t\tint r1 = (int)(TextRect[1] * Scale);\n'
+     '\t\t\tint r2 = (int)(TextRect[2] * Scale);\n'
+     '\t\t\tint r3 = (int)(TextRect[3] * Scale);\n'
+     '\t\t\tint c = (int)(done * Scale);\n'
+     '\t\t\tint v = c - limscr[2] + clip[0];\n'
+     '\t\t\tlimscr[0] = (int)((float)max(r0, v) / Scale);\n'
+     '\t\t\tv = c - limscr[2] + clip[1];\n'
+     '\t\t\tlimscr[1] = (int)((float)min(r1, v) / Scale);\n'
+     '\t\t\tv = limscr[3] - clip[2];\n'
+     '\t\t\tspan[0] = (int)((float)max(r2, v) / Scale);\n'
+     '\t\t\tv = limscr[3] - clip[3];\n'
+     '\t\t\tspan[1] = (int)((float)min(r3, v) / Scale);\n'
+     '\t\t\tlimscr[1] = max(limscr[1], limscr[0] + 1);'),
+    (TAIL_CLIP, TAIL_CLIP.replace('limit[0]', 'limscr[0]').replace('limit[1]', 'limscr[1]')),
+]
+
+# H5c: FontStyleColorStruct * pointers instead of float *
+FORMS['struct_color_ptrs'] = [
+    ('\tfloat *color = &CurrentColor.Color.X;\t\t// r, g, b, a now (through float pointers: the client reloads each channel as VC6 does only so; members, references or Vector3::operator[] keep them in registers, 2026-12-05)  // NAME 2 builder [color 2]\n'
+     '\tfloat *target = &TargetColor.Color.X;\t\t// r, g, b, a it moves to  // NAME 2 builder [target 2]\n'
+     '\tfloat *second = &SecondColor.Color.X;\t\t// the second pass\'s r, g, b  // NAME 2 builder [second 2]',
+     '\tFontStyleColorStruct *color = &CurrentColor;\n'
+     '\tFontStyleColorStruct *target = &TargetColor;\n'
+     '\tFontStyleColorStruct *second = &SecondColor;'),
+    ('\t\t\ta = a + a + color[3];\n\t\t\tcolor[3] = a;\n\t\t\tif (a > 1.0f) {\n\t\t\t\tcolor[3] = a - 1.0f;',
+     '\t\t\ta = a + a + color->Alpha;\n\t\t\tcolor->Alpha = a;\n\t\t\tif (a > 1.0f) {\n\t\t\t\tcolor->Alpha = a - 1.0f;'),
+    ('\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {',
+     '\tif (color->Color.X != target->Color.X || color->Color.Y != target->Color.Y || color->Color.Z != target->Color.Z || color->Alpha != target->Alpha) {'),
+    ('\tcolor[0] = Approach(color[0], target[0], 1.0f);\t\t// the colour steps to the target, 1 a frame\n'
+     '\tcolor[1] = Approach(color[1], target[1], 1.0f);\n'
+     '\tfloat blue = Approach(color[2], target[2], 1.0f); int pass = Unknown444; color[2] = blue;',
+     '\tcolor->Color.X = Approach(color->Color.X, target->Color.X, 1.0f);\n'
+     '\tcolor->Color.Y = Approach(color->Color.Y, target->Color.Y, 1.0f);\n'
+     '\tfloat blue = Approach(color->Color.Z, target->Color.Z, 1.0f); int pass = Unknown444; color->Color.Z = blue;'),
+    ('\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));\n'
+     '\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));',
+     '\t\tif (pass) Pass_Vertex_Color(this, second->Color.X, second->Color.Y, second->Color.Z, WWMath::Min(color->Alpha, Unknown2F4[2]));\n'
+     '\t\telse Pass_Vertex_Color(this, color->Color.X, color->Color.Y, color->Color.Z, WWMath::Min(color->Alpha, Unknown2F4[2]));'),
+]
+
+# H5d: r25 on stf_zwt
+FORMS['r25_tt_ref_zwt'] = [
+    (HEAD, '\tUnknown_6D8B90Class &tt = TextTexture;\n\tint size = tt.Size;\n\tint width = TextWidth;\n\tfloat step = 1.0f / (float)size;\n\tTextureClass *texture = tt.Texture;\n\tint height = TextHeight;'),
+]
+FORMS['r25_predecl_zwt'] = [
+    ('\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {',
+     '\tint size, width, height; TextureClass *texture; float step;\n\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {'),
+    (HEAD, '\tsize = TextTexture.Size;\n\twidth = TextWidth;\n\tstep = 1.0f / (float)size;\n\ttexture = TextTexture.Texture;\n\theight = TextHeight;'),
+]
+FORMS['r25_no_sx_zwt'] = [
+    (HEAD, '\tint size = TextTexture.Size;\n\tint width = TextWidth;\n\tfloat step = 1.0f / (float)size;\n\tTextureClass *texture = TextTexture.Texture;\n\tint height = TextHeight;'),
+] + FORMS['no_strip_x']
+
+# ==== .work/lab_6d64c0_b6.py
+# Batch 6 for FontSys::Update_Text (0x6D64C0)
+# Breakthrough hypothesis for r25 (0x6D6A2E):
+# EVERY use of `step` ([esp+0x38]) in Update_Text is a multiply by `1.0f / (float)size`:
+#   1) strips: (float)width * step
+#   2) strip_v: fheight * step
+#   3) u_size: (float)strip_w * step
+#   4) v0: (float)(k * height) * step
+#   5) u_end: (float)qw * step
+# VC6 /O2 automatically strength-reduces repeated `/ (float)size` into a hoisted `1.0f / (float)size`!
+# If Westwood wrote `/ (float)size` (or `/ fsize`) instead of `float step = 1.0f / (float)size;`,
+# then `(float)width` and `(float)size` appear together in `strips`, potentially emitting `mov [width], esi`
+# right beside `mov [size], edi` at 0x6D6A2E BEFORE `mov eax, [texture]` and `mov ecx, [height]`!
+# Test:
+# H6a: Replace all 5 `* step` with `/ (float)size` (no `step` local!) across (z, w, t, h) orders and `stf` vs old strips.
+# H6b: Same with `float fsize = (float)size;` and `/ fsize` across orders.
+# H6c: Same with `no_v_local` and `color_vec_ne`.
+# H6d: Also test `float inv_size = 1.0f / (float)size;` placed AFTER `strips`? No, strips uses it. Test `width` / `size` as `float` / `int` combinations.
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D6A15, 0x6D6A7A),
+    'pre': (0x6D64C0, 0x6D6A15),
+    'post': (0x6D6A7A, 0x6D7AE4),
+}
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));\t// NAME 2 builder: horizontal strips covering TextWidth'
+)
+
+ST = {
+    'z': 'int size = TextTexture.Size;',
+    'w': 'int width = TextWidth;',
+    'h': 'int height = TextHeight;',
+    't': 'TextureClass *texture = TextTexture.Texture;',
+}
+
+DIV_EDITS_SIZE = [
+    ('\t\t\tfloat strip_v = fheight * step;', '\t\t\tfloat strip_v = fheight / (float)size;'),
+    ('\t\t\tfloat u_size = (float)strip_w * step;', '\t\t\tfloat u_size = (float)strip_w / (float)size;'),
+    ('\t\t\tfloat v0 = (float)(k * height) * step;', '\t\t\tfloat v0 = (float)(k * height) / (float)size;'),
+    ('\t\t\t\t\tu_end = (float)qw * step;', '\t\t\t\t\tu_end = (float)qw / (float)size;'),
+]
+
+DIV_EDITS_FSIZE = [
+    ('\t\t\tfloat strip_v = fheight * step;', '\t\t\tfloat strip_v = fheight / fsize;'),
+    ('\t\t\tfloat u_size = (float)strip_w * step;', '\t\t\tfloat u_size = (float)strip_w / fsize;'),
+    ('\t\t\tfloat v0 = (float)(k * height) * step;', '\t\t\tfloat v0 = (float)(k * height) / fsize;'),
+    ('\t\t\t\t\tu_end = (float)qw * step;', '\t\t\t\t\tu_end = (float)qw / fsize;'),
+]
+
+FORMS = {}
+
+# H6a: All / (float)size (no step local)
+for p in ('zwth', 'zwh' + 't', 'wzth', 'wzht', 'ztwh', 'zhwt'):
+    hdr = '\t' + '\n\t'.join(ST[k] for k in p) + '\n\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width / (float)size + 1.0f) : ((float)width / (float)size));'
+    FORMS['div_stf_' + p] = [(HEAD, hdr)] + DIV_EDITS_SIZE
+
+# Also strips BEFORE t and h with / (float)size!
+FORMS['div_stf_zw_strips_th'] = [
+    (HEAD,
+     '\tint size = TextTexture.Size;\n'
+     '\tint width = TextWidth;\n'
+     '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width / (float)size + 1.0f) : ((float)width / (float)size));\n'
+     '\tTextureClass *texture = TextTexture.Texture;\n'
+     '\tint height = TextHeight;'),
+] + DIV_EDITS_SIZE
+
+# Old (int)?:(int) with / (float)size
+for p in ('zwth', 'zwht'):
+    hdr = '\t' + '\n\t'.join(ST[k] for k in p) + '\n\tint strips = (width & (size - 1)) != 0 ? (int)((float)width / (float)size + 1.0f) : (int)((float)width / (float)size);'
+    FORMS['div_old_' + p] = [(HEAD, hdr)] + DIV_EDITS_SIZE
+
+# H6b: float fsize = (float)size; + / fsize
+for p in ('zwth', 'zwht', 'wzth'):
+    hdr = '\t' + '\n\t'.join(ST[k] for k in p) + '\n\tfloat fsize = (float)size;\n\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width / fsize + 1.0f) : ((float)width / fsize));'
+    FORMS['fsize_stf_' + p] = [(HEAD, hdr)] + DIV_EDITS_FSIZE
+
+FORMS['fsize_early_zwth'] = [
+    (HEAD,
+     '\tint size = TextTexture.Size;\n'
+     '\tfloat fsize = (float)size;\n'
+     '\tint width = TextWidth;\n'
+     '\tTextureClass *texture = TextTexture.Texture;\n'
+     '\tint height = TextHeight;\n'
+     '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width / fsize + 1.0f) : ((float)width / fsize));'),
+] + DIV_EDITS_FSIZE
+
+FORMS['fsize_after_w_zwth'] = [
+    (HEAD,
+     '\tint size = TextTexture.Size;\n'
+     '\tint width = TextWidth;\n'
+     '\tfloat fsize = (float)size;\n'
+     '\tTextureClass *texture = TextTexture.Texture;\n'
+     '\tint height = TextHeight;\n'
+     '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width / fsize + 1.0f) : ((float)width / fsize));'),
+] + DIV_EDITS_FSIZE
+
+# Implicit (no cast) / size
+FORMS['div_nocast_zwth'] = [
+    (HEAD,
+     '\tint size = TextTexture.Size;\n'
+     '\tint width = TextWidth;\n'
+     '\tTextureClass *texture = TextTexture.Texture;\n'
+     '\tint height = TextHeight;\n'
+     '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width / size + 1.0f) : ((float)width / size));'),
+    ('\t\t\tfloat strip_v = fheight * step;', '\t\t\tfloat strip_v = fheight / size;'),
+    ('\t\t\tfloat u_size = (float)strip_w * step;', '\t\t\tfloat u_size = (float)strip_w / size;'),
+    ('\t\t\tfloat v0 = (float)(k * height) * step;', '\t\t\tfloat v0 = (float)(k * height) / size;'),
+    ('\t\t\t\t\tu_end = (float)qw * step;', '\t\t\t\t\tu_end = (float)qw / size;'),
+]
+
+# H6c: div_stf_zwth + color_vec_ne / no_v_local
+COLOR_CMP = '\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {'
+COLOR_VEC = '\tif (CurrentColor.Color != TargetColor.Color || CurrentColor.Alpha != TargetColor.Alpha) {'
+FORMS['div_stf_zwth_cvn'] = FORMS['div_stf_zwth'] + [(COLOR_CMP, COLOR_VEC)]
+FORMS['fsize_stf_zwth_cvn'] = FORMS['fsize_stf_zwth'] + [(COLOR_CMP, COLOR_VEC)]
+
+# What if step = 1.0f / fsize (both fsize and step)?
+FORMS['fsize_step_zwth'] = [
+    (HEAD,
+     '\tint size = TextTexture.Size;\n'
+     '\tint width = TextWidth;\n'
+     '\tfloat fsize = (float)size;\n'
+     '\tfloat step = 1.0f / fsize;\n'
+     '\tTextureClass *texture = TextTexture.Texture;\n'
+     '\tint height = TextHeight;\n'
+     '\tint strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));'),
+]
+
+# ==== .work/lab_6d64c0_b7.py
+# Batch 7 for FontSys::Update_Text (0x6D64C0) on the stf_zwh base (raw 88, UNWIND 0)
+# Hypothesis:
+# Target the remaining 0x20/0x24/0x30 temp slot cycle (`qy`, `v0`, `v_size`, `drop`, `sy`, `qx`, `strip_x`):
+# - `qy` is single-use: `float y = (float)(int)(top - (float)span[0]) * ys;`
+# - `v_size` is single-use: `float v_low = ((float)rows / fheight) * strip_v + va;`
+# - `sx`, `sy` hoisted to pass loop or function top, or written as `/ 640.0f`, `/ 480.0f`
+# - `drop` written as `fheight / 12.0f` or inlined
+# - `v0` / `u_size` moved after `px`/`top` or inside `if (done <= limit[1] ...)`
+# - Combine promising ones with `no_v_local` (which removes invented `int v` filler).
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D6A15, 0x6D6A7A),
+    'pre': (0x6D64C0, 0x6D6A15),
+    'post': (0x6D6A7A, 0x6D7AE4),
+}
+
+NO_V = (
+    '\t\t\tint v = c - screen[0] + clip[0];\t// NAME 1 neutral: a filler; a clip edge on the strip\'s own axis, set again for each of the four limits\n'
+    '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\t// left\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(rect[1], v) / Scale);\t// right\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(rect[2], v) / Scale);\t// top\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(rect[3], v) / Scale);\t// bottom',
+    '\t\t\tlimit[0] = (int)((float)max(rect[0], c - screen[0] + clip[0]) / Scale);\n'
+    '\t\t\tlimit[1] = (int)((float)min(rect[1], c - screen[0] + clip[1]) / Scale);\n'
+    '\t\t\tspan[0] = (int)((float)max(rect[2], screen[1] - clip[2]) / Scale);\n'
+    '\t\t\tspan[1] = (int)((float)min(rect[3], screen[1] - clip[3]) / Scale);'
+)
+
+FORMS = {}
+
+FORMS['no_qy'] = [
+    ('\t\t\t\tint qy = (int)(top - (float)span[0]);\t// NAME 2 builder\n', ''),
+    ('\t\t\t\tfloat y = (float)qy * ys;', '\t\t\t\tfloat y = (float)(int)(top - (float)span[0]) * ys;'),
+]
+FORMS['no_v_size'] = [
+    ('\t\t\t\tfloat v_size = ((float)rows / fheight) * strip_v;\n', ''),
+    ('\t\t\t\tfloat v_low = v_size + va;', '\t\t\t\tfloat v_low = ((float)rows / fheight) * strip_v + va;'),
+]
+FORMS['no_va'] = [
+    ('\t\t\t\tfloat va = vt * strip_v + v0;\n', ''),
+    ('\t\t\t\tfloat v_low = v_size + va;\n\t\t\t\tfloat v_high = va;',
+     '\t\t\t\tfloat v_high = vt * strip_v + v0;\n\t\t\t\tfloat v_low = v_size + v_high;'),
+]
+FORMS['sx_sy_div'] = [
+    ('\t\t\tfloat sx = (float)Width * (1.0f / 640.0f);\n\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);',
+     '\t\t\tfloat sx = (float)Width / 640.0f;\n\t\t\tfloat sy = (float)Height / 480.0f;'),
+]
+FORMS['sx_sy_in_pass'] = [
+    ('\t\tint done = 0;', '\t\tfloat sx = (float)Width * (1.0f / 640.0f);\n\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n\t\tint done = 0;'),
+    ('\t\t\tfloat sx = (float)Width * (1.0f / 640.0f);\n\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n', ''),
+]
+FORMS['drop_div12'] = [
+    ('\t\t\t\t\tfloat drop = fheight * 0.083333336f;', '\t\t\t\t\tfloat drop = fheight / 12.0f;'),
+]
+FORMS['u_size_v0_after_px'] = [
+    ('\t\t\tfloat u_size = (float)strip_w * step;\n\t\t\tfloat v0 = (float)(k * height) * step;\n', ''),
+    ('\t\t\tfloat sx = (float)Width * (1.0f / 640.0f);',
+     '\t\t\tfloat u_size = (float)strip_w * step;\n\t\t\tfloat v0 = (float)(k * height) * step;\n\t\t\tfloat sx = (float)Width * (1.0f / 640.0f);'),
+]
+FORMS['v0_inside_if'] = [
+    ('\t\t\tfloat v0 = (float)(k * height) * step;\n', ''),
+    ('\t\t\t\tfloat va = vt * strip_v + v0;', '\t\t\t\tfloat v0 = (float)(k * height) * step;\n\t\t\t\tfloat va = vt * strip_v + v0;'),
+]
+FORMS['u_size_inside_if'] = [
+    ('\t\t\tfloat u_size = (float)strip_w * step;\n', ''),
+    ('\t\t\t\tfloat u_end = u_size;\t// NAME 2 builder', '\t\t\t\tfloat u_size = (float)strip_w * step;\n\t\t\t\tfloat u_end = u_size;'),
+]
+FORMS['no_v_no_qy'] = [NO_V] + FORMS['no_qy']
+FORMS['no_v_no_v_size'] = [NO_V] + FORMS['no_v_size']
+FORMS['no_v_no_va'] = [NO_V] + FORMS['no_va']
+FORMS['no_v_sx_sy_pass'] = [NO_V] + FORMS['sx_sy_in_pass']
+FORMS['no_v_u_size_v0_after'] = [NO_V] + FORMS['u_size_v0_after_px']
+FORMS['no_v_v0_inside'] = [NO_V] + FORMS['v0_inside_if']
+FORMS['no_v_no_qy_no_v_size'] = [NO_V] + FORMS['no_qy'] + FORMS['no_v_size']
