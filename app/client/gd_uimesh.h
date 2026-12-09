@@ -44,7 +44,7 @@ public:
 	UIMeshBttnClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x675240 (the screens pass 0x55, 3)  // NAME 1 [robj, layer, mask, flags]: the base's
 	UIMeshBttnClass(UIMeshClass *mesh, const char *name, unsigned int mask, unsigned int flags);	// 0x675280  // NAME 1 [mesh, name, mask, flags]: the base's and what it does
 	UIMeshBttnClass(RenderObjClass *robj, unsigned int mask, unsigned int flags);	// 0x675310 (ui_group.cpp's icons)  // NAME 1 [robj, mask, flags]: the base's
-	virtual ~UIMeshBttnClass();  // NAME 2 builder: +0x00 0x675350 (deleting 0x675210)
+	protected: virtual ~UIMeshBttnClass(); public:  // NAME 5 thunk confirmed: +0x00 0x675350 (deleting 0x675210)
 	virtual void Add_Layer() {}										// +0x74 0x58E5B0 (no scene to enter)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
 	virtual void Remove_Layer() { Stop_Flashing(); }						// +0x78 0x58E5D0 (only the flash stopped)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 };

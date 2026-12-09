@@ -24,7 +24,7 @@ public:
 	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x45F810	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
 	virtual void Unknown_30(RenderStateTrackerClass *owner, float seconds);	// +0x30 0x45FC50	// NAME 1 neutral [owner 2, seconds 2]
 	void Set_Sound(const char *sound);							// 0x45F890 (a new sound name, started)	// NAME 5 thunk probable [sound 3 agree]; was Unknown_45F890
-	void Set_Sound_Name(const char *sound);							// 0x45F960 (a new sound name)  // NAME 3 agree qwen+sonnet [sound 3 agree]; was Unknown_45F960: the key
+	protected: void Set_Sound_Name(const char *sound); public:							// 0x45F960 (a new sound name)  // NAME 5 thunk probable [sound 3 agree]: protected on order; was Unknown_45F960
 	void Unknown_45FA30();											// 0x45FA30 (stops and releases the sound)  // NAME 1: neutral (D10)
 	void Unknown_45FB40();											// 0x45FB40 (plays it from the start)  // NAME 1: neutral (D10)
 

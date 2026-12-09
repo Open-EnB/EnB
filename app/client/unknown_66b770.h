@@ -22,7 +22,7 @@ class RenderObjButtonClass : public RenderObjGadgetClass  // NAME 5 thunk confir
 public:
 	RenderObjButtonClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x66B770  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1, flags 1]: the base's and what it does
 	RenderObjButtonClass(RenderObjClass *robj, unsigned int mask, unsigned int flags);	// 0x66B7E0  // NAME 5 thunk confirmed [robj 1, mask 1, flags 1]: the base's and what it does
-	virtual ~RenderObjButtonClass();										// +0x00 0x66B820 (deleting 0x66B7B0)  // NAME 5 thunk confirmed
+	protected: virtual ~RenderObjButtonClass(); public:										// +0x00 0x66B820 (deleting 0x66B7B0)  // NAME 5 thunk confirmed
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66B910 (presses and releases: the held gadgets, the highlight)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	virtual void Enable(bool on);									// +0x40 0x66B840 (the modes applied, then the base's)  // NAME 1 [on]: the base's  // NAME 2 d24: override of the NAME 5 virtual
 

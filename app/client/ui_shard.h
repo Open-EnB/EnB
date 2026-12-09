@@ -30,7 +30,7 @@ public:
 	void Unknown_616DA0();							// 0x616DA0 (the six rows: galaxy names and populations)
 	private: void Update_Arrows(); public:							// 0x617190 (the up / down arrows on or off)	// NAME 5 thunk probable; was Unknown_617190
 	private: void Scroll_Up(); public:							// 0x617270 (one row up; inlined in slot +0x68)	// NAME 5 thunk probable; was Unknown_617270
-	void Scroll_Down();							// 0x6172A0 (one row down; inlined in slot +0x68)	// NAME 3 agree qwen+sonnet; was Unknown_6172A0
+	private: void Scroll_Down(); public:							// 0x6172A0 (one row up/down; inlined in slot +0x68)	// NAME 5 thunk probable; was Unknown_6172A0
 	private: void Enable_Buttons(); public:							// 0x617310 (the buttons on; Accept dimmed without a name and a galaxy)	// NAME 5 thunk probable; was Unknown_617310
 	private: void Disable_Buttons(); public:							// 0x617540 (the buttons off, their texts dimmed)	// NAME 5 thunk probable; was Unknown_617540
 	void Unknown_617660(bool named);				// 0x617660 (the name button's texture: green once named)  // NAME 3 agree qwen+sonnet [named]: what it selects

@@ -22,7 +22,7 @@ struct BuddyRewardStruct	// NAME 2: what SpaceClientClass 0x751460 sums from it
 class RewardManager  // NAME 5 thunk confirmed; was ReferralRewardsClass
 {
 public:
-	RewardManager();  // NAME 2 builder: 0x49EFE0
+	private: RewardManager(); friend RewardManager *Unknown_49F200(); public:  // NAME 5 thunk probable: 0x49EFE0, private singleton constructor
 	virtual ~RewardManager();  // NAME 2 builder: 0x49F1C0
 
 	const BuddyRewardStruct &Get_Reward_For_Level(int level);	// 0x49F270 (inlined in 0x49F300)  // NAME 3 agree qwen+sonnet [level 1 neutral]; was Unknown_49F270: compared with RewardLevel

@@ -139,7 +139,7 @@ void Unknown68C5A0Class::Clear()
 {
 	Usable = true;
 }
-static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
+inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
 inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 

@@ -37,7 +37,7 @@ public:
 	int Get_Position() const;									// 0x4AB280  // NAME 5 thunk probable; was Get_Pos
 	int Set_Position(int pos);									// 0x4AB2A0  // NAME 5 thunk probable [pos 2] ; was Seek
 	int Advance(int offset);								// 0x4AB2E0 (Pos unchanged below 0)  // NAME 5 thunk probable [offset 2] ; was Skip
-	int Grow(int len);									// 0x4AB330 (by GrowBy steps to at least len)  // NAME 2: describes what it does
+	private: int Grow(int len); public:									// 0x4AB330 (by GrowBy steps to at least len)  // NAME 5 thunk probable [len 2 builder]: private on order
 	int Get_Size() const;								// 0x4AB3A0  // NAME 3 agree qwen+sonnet: describes what it does
 	int Set_Size(int size);								// 0x4AB3C0  // NAME 3 agree qwen+sonnet: describes what it does
 	int Get_Capacity() const;							// 0x4AB410  // NAME 3 agree qwen+sonnet: describes what it does
