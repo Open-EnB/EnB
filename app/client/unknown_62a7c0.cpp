@@ -7,8 +7,8 @@
 #include "vector2.h"
 #include "wwmath.h"
 #include "..\shared\uvcontrl.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_interpolator.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_interpolator.h"
 
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 

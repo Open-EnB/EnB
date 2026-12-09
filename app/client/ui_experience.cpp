@@ -12,7 +12,7 @@
 #include "gd_uimesh.h"
 #include "..\shared\uvcontrl.h"
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x58BF90)
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\delta_numbering.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"

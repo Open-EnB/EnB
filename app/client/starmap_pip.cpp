@@ -1266,7 +1266,7 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 	Name = name;
 }
 
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\aux_group.h"					// DeltaGroupContainer (0x7C2850)
 // The set GroupInfo field: a layer of its own (with the find in Is_Group_Member itself, Is_Group_Member's id and member locals stop its expansion in 0x7C2850, whose Find_Set_Field 0x7C30E0 is out of line); Is_Group_Member's Get_Game_ID() and Get_Value() send Cast out of line in 0x7C2760, as the client's.
 

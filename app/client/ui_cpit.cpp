@@ -15,7 +15,7 @@
 #include "rendobj.h"
 #include "matinfo.h"
 #include "option.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\aux_roots_types.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 #include "..\shared\g_assert.h"
 #include "control_keys_manager.h"

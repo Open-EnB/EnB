@@ -13,7 +13,7 @@
 #include "control_keys_manager.h"
 #include "..\packets\pkmanufactureitemcatagorypacket.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\money.h"
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)

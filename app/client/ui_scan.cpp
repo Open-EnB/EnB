@@ -534,7 +534,7 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 
 
 
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\aux_faction.h"				// (after auxdata.h, as ui_faction.cpp)
 #include "cfaction_database.h"
 #include <stdio.h>

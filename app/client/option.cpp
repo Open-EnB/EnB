@@ -3,7 +3,7 @@
 #include "option.h"
 #include "sclient.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\graphics_settings.h"
+#include "shared/graphics_settings.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\point.h"
 #include "..\..\wwlib\wwstring.h"

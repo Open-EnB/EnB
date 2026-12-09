@@ -1,7 +1,7 @@
 #include "client_item_property_special_race_requirement.h"
 #include "..\sclient.h"
 #include "..\..\shared\auxdata\aux_skill.h"
-#include "..\..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\..\shared\auth_product.h"
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 

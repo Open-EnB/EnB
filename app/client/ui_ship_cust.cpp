@@ -31,7 +31,7 @@
 #include "gd_robj.h"
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\delta_money.h"	// the money field and delta_template.h (auxdata.h includes neither)
 #include "..\shared\auth_product.h"
 

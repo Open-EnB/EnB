@@ -656,7 +656,7 @@ void FriendsInterface::Add_Target_As_Friend()
 	}
 }
 
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 
 // 0x591C30's lookup through auxdata.h's Find_Valid and its id through client.h's Get_Player_ID() (BD1: the client's inline cuts, the find 0x5927E0 out of line,

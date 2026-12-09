@@ -11,7 +11,7 @@
 #include "camera.h"
 #include "assetmgr.h"
 #include "fontmanager.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\message.h"
 #include "..\shared\enbassetmgr.h"
 #include "..\shared\auxdata\delta_numbering.h"

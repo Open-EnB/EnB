@@ -13,7 +13,7 @@
 #include "..\packets\pkaction.h"
 #include "..\packets\pkoption.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"

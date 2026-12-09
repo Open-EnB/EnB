@@ -15,7 +15,7 @@
 #include "local_interface_sort.h"
 #include "..\packets\pkaction.h"
 #include "..\shared\avatar_desc.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\lookup.h"
 #include "..\shared\auxdata\delta_money.h"
 #include "..\shared\g_assert.h"

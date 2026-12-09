@@ -6,7 +6,7 @@
 #include "co_data.h"
 #include "radar_data.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\aux_group.h"
 #include <algorithm>
 #include "..\shared\auth_product.h"

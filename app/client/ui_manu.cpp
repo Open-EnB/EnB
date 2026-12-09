@@ -7,7 +7,7 @@
 #include "rendobj.h"
 #include "sbaseview.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\audio\soundlib.h"
 #include "assetmgr.h"
 #include "texture.h"

@@ -21,7 +21,7 @@
 #include "dynamic_window_class.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\auxdata\delta_string.h"
 #include "..\common\unknown_navlist.h"
 #include "..\..\ww3d2\ww3d.h"
