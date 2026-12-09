@@ -22,6 +22,18 @@ VC6 /YX facts measured with it (run 2026-12-09, builder YX2):
   unit that CREATES it: the .pch's inline bodies come out with a lag that grows by about one function compiled per
   inline function defined in the .pch ahead of the header (declarations, macros and plain structs do not count;
   inlines after it do not count). A large lag puts them behind the unit's functions among the template instances.
+* the lag's measure (builder YX4, rs_list, pads at the top): it weighs the inline bodies' code, not their count or
+  names. 320 one-line `inline int f(int a){return a*K;}` fit rs_list; 320 with 40-character names fit too; 260
+  in-class members; ~290 with three more parameters; ~210 with 12 more body tokens; ~85 with a 56-token body; any
+  number of function templates changes nothing. Only bodies ahead of the lagging CLASS's definition count (rs_list:
+  pads inside refcount.h after its listnode.h include still delay GenericList; after `class RefCountClass` nothing).
+  The fit window is narrow (rs_list: 320 +-5) and the out-of-order set does not grow monotonically: a far
+  overshoot (>= ~640) shows the same set as an undershoot (~220-280), so read a header's weight with a pad sweep on
+  top of it (`variants`, header then N pads), not from one result. Weights in rs_list (pad equivalents ahead of
+  rs_track.h): wwmath.h 170, wwstring.h 230, vector4.h 275, wwprofile.h ~288, ffactory.h 250, multilist.h 85,
+  mempool.h / mutex.h / chunkio.h ~60, vector.h / thread.h ~48, ini.h 30, crc.h / wwfile.h 10, <windows.h> ~18;
+  vector3.h and anything reaching it (sphere, aabox, matrix3d, quat, tri, plane...) > 320. Not additive (shared
+  includes count once).
 """
 import argparse
 import bisect
