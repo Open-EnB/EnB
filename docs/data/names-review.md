@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4853 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6035 | 25 |
-| 2 | one namer's description of what it is or does | 13232 | 2936 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4298 |
+| 2 | one namer's description of what it is or does | 13239 | 2936 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16275 | 4297 |
 
 ## For review (score 3 and below)
 
@@ -8932,8 +8932,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `layer` | `app/client/ui_manu.cpp:231` | neutral: parameter of UIManuAllLevelsButtonClass |
 | 1 | `owner` | `app/client/ui_manu.cpp:231` | neutral: parameter of UIManuAllLevelsButtonClass |
 | 1 | `UIManuCategoriesClass` | `app/client/ui_manu.cpp:265` | neutral (D10): 'PrimaryCategories' (the tree UIManuNodeClass reads) |
-| 1 | `UIManuCurrentCategoryClass` | `app/client/ui_manu.cpp:277` | neutral (D10): 'CurrentItemCategory' (an item id) |
-| 1 | `UnknownB0122CEnum` | `app/client/ui_manu.cpp:277` | untagged neutral name |
 | 1 | `Unknown_B81880` | `app/client/ui_manu.cpp:291` | neutral (D10) |
 | 1 | `for` | `app/client/ui_manu.cpp:297` | neutral |
 | 1 | `id` | `app/client/ui_manu.cpp:297` | neutral: parameter of for |
@@ -8982,6 +8980,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `a` | `app/client/ui_manu.cpp:1130` | neutral: existing primary-category scan index |
 | 1 | `b` | `app/client/ui_manu.cpp:1156` | neutral: existing category scan index |
 | 1 | `c` | `app/client/ui_manu.cpp:1180` | neutral: existing subcategory scan index |
+| 1 | `UnknownB0122CEnum` | `app/client/ui_manu.cpp:1255` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B4B10` | `app/client/ui_manu.cpp:1452` | neutral |
 | 1 | `unknown_item` | `app/client/ui_manu.cpp:1516` | untagged neutral name |
 | 1 | `validity` | `app/client/ui_manu.cpp:1534` | neutral: parameter of Get_Validity_Message |
@@ -19937,6 +19936,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Color` | `app/client/radar_data.h:44` | what it does |
 | 2 | `Colors` | `app/client/radar_data.h:45` | what it holds |
 | 2 | `GroupMember` | `app/client/radar_data.h:46` | builder; was Unknown78: the object is a player in the client's group (0x70BAC0) |
+| 2 | `matinfo` | `app/client/radar_icon_data.cpp:116` | builder: the icon mesh's material info |
 | 2 | `radar_icon_data.h` | `app/client/radar_icon_data.h:16` | d24: header name assumed from the client's radar_icon_data.cpp |
 | 2 | `Set_Icon` | `app/client/radar_icon_data.h:34` | builder: what it does |
 | 2 | `Position` | `app/client/radar_icon_data.h:44` | mouse_targeting.cpp's 0x7B7880 compares it with the mouse |
@@ -21706,6 +21706,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/ui_friends.cpp:236` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:245` | builder: the client's PlayerID |
 | 2 | `~FriendsInfoClass` | `app/client/ui_friends.cpp:346` | builder: cpp order |
+| 2 | `for` | `app/client/ui_friends.cpp:363` | builder: the friends list entry being placed |
 | 2 | `id` | `app/client/ui_friends.cpp:450` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:588` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:597` | builder: the client's PlayerID |
@@ -22447,6 +22448,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `warn` | `app/client/ui_petition_player_entry.h:44` | builder: parameter of Has_Text |
 | 2 | `PingInterface::PingInterface` | `app/client/ui_ping.cpp:36` | builder: the class's constructor (the header's tag) |
 | 2 | `Process_Input` | `app/client/ui_ping.h:28` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `result` | `app/client/ui_playeropt.cpp:230` | builder: the collation order of the two names |
 | 2 | `id` | `app/client/ui_playeropt.cpp:277` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_playeropt.cpp:397` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_playeropt.cpp:406` | builder: the client's PlayerID |
@@ -22568,6 +22570,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/ui_ptrade.cpp:469` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:469` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:490` | builder: avatar holds Create_NEW(sclient->Get_Avatar_Object(the trade partner)) |
+| 2 | `result` | `app/client/ui_radio_admin.cpp:196` | builder: the collation order of the two names |
 | 2 | `packet` | `app/client/ui_radio_admin.cpp:257` | builder |
 | 2 | `packet` | `app/client/ui_radio_admin.cpp:266` | builder |
 | 2 | `packet` | `app/client/ui_radio_admin.cpp:275` | builder |
@@ -22583,6 +22586,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_radio_entry.h:23` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_radio_join.h:20` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_radio_join.h:23` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `result` | `app/client/ui_radio_list.cpp:195` | builder: the collation order of the two names |
 | 2 | `client` | `app/client/ui_radio_list.h:19` | builder: parameter of RadioListInterface |
 | 2 | `state` | `app/client/ui_radio_list.h:19` | builder: parameter of RadioListInterface |
 | 2 | `Activate` | `app/client/ui_radio_list.h:22` | d24: override of the NAME 5 virtual |
@@ -23053,6 +23057,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `split` | `app/client/ui_talkt.cpp:780` | builder |
 | 2 | `response` | `app/client/ui_talkt.cpp:887` | builder |
 | 2 | `split` | `app/client/ui_talkt.cpp:887` | builder: parameter of response |
+| 2 | `element` | `app/client/ui_talkt.cpp:899` | builder: the line's text element |
 | 2 | `mode` | `app/client/ui_talkt.h:19` | builder: parameter of client |
 | 2 | `Activate` | `app/client/ui_talkt.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `event_id` | `app/client/ui_talkt.h:26` | builder: the FAIL_IFs' |
@@ -28844,6 +28849,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `StarClass::Load` | `app/shared/stars.cpp:94` | builder |
 | 2 | `ini` | `app/shared/stars.cpp:94` | builder: parameter of StarClass::Load |
 | 2 | `section` | `app/shared/stars.cpp:94` | builder: parameter of StarClass::Load |
+| 2 | `texture` | `app/shared/stars.cpp:113` | builder: the star sprite texture |
 | 2 | `for` | `app/shared/stars.cpp:178` | builder |
 | 2 | `i` | `app/shared/stars.cpp:178` | builder: parameter of for |
 | 2 | `layer` | `app/shared/stars.cpp:179` | builder: layer: a named local (the client's unwind funclet for PersistClass reads its temporary at [ebp-0x54], one slot further) |
