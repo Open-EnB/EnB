@@ -179,17 +179,14 @@ void ExprMathBuildVisitorClass<T>::Visit_Binary(ExprMathTreeBinary *node)  // NA
 	PtrType left;  // NAME 2 builder: left eval
 	PtrType right;  // NAME 2 builder: right eval
 	node->Get_Left()->Accept(this);
-	if (m_result == NULL) {
-		return;
-	}
+	if (m_result == NULL) goto failed;
 	left = m_result;
 	node->Get_Right()->Accept(this);
-	if (m_result == NULL) {
-		return;
-	}
+	if (m_result == NULL) goto failed;
 	right = m_result;
 	m_result = m_factory->Create_Binary(std::string(node->Get_Token().Text.c_str()), left, right);
 	if (m_result == NULL) {
+failed:
 		return;
 	}
 	if (m_result->Is_Constant()) {
