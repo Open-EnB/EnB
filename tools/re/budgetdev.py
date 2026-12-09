@@ -1792,6 +1792,49 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "member-wise __int64 copy construction: the static formatters 0x4FF390.. store the limits as immediates; the "
         "implicit copy constructor builds them in registers and loses 10 (0x4FE890 0x4FF390 0x4FF490 0x4FF590 0x4FF6A0 "
         "0x4FF940 0x60E6A0 0x60EC70 0x60ECA0 0x60ECD0) (DU1)"),
+    # DV5 (run 2026-12-09): the inline-helper rows' audit. 'assert line': the helper's own assert / FAIL_IF, inlined
+    # in exact callers, pushes a __LINE__ outside every caller's body (the code sat in its own body there)
+    ('app/shared/damtype.cpp', 'Get_Info'): ('assert line',
+        "FAIL_IF 'dam_type < 0' (line 96), 'dam_type >= DAMTYPE_COUNT' (97) and G_ASSERT 'info' (102) inlined with the "
+        "same lines in all nine getters 0x49D7D0-0x49DF70 (exact)"),
+    ('app/common/effect_description.cpp', 'Set_Values'): ('assert line',
+        "G_ASSERT 'strings.size() == values.size()' with line 318 at both inlined sites in 0x8342A0 (exact)"),
+    ('app/shared/boolpars.cpp', 'Duplicate_String'): ('assert line',
+        "G_ASSERT '(p != NULL)' with line 303, above its caller Parse 0x49A430's header (line 312; exact)"),
+    ('app/shared/kv_util.cpp', 'Make_Section'): ('assert line',
+        "G_ASSERT 'base' / 'append' / 'section' with lines 45-47 in 0x4BB0E0 (exact), whose header is line 180"),
+    ('app/client/ui_verb.cpp', 'Verb_Type'): ('accessor',
+        "the client's assert text 'Verb_Type(verb) == (VerbEnum) event'; inlined at 5 sites of 0x658430, 0x659010, "
+        "0x6591F0, 0x659240 (exact)"),
+    ('app/dbgmgr/dbgmgr.cpp', 'Get_Allocate_Count'): ('accessor',
+        "the client's assert text 'Get_Allocate_Count() == Get_Free_Count()' in 0x509EB0 (exact; no class named)"),
+    ('app/dbgmgr/dbgmgr.cpp', 'Get_Free_Count'): ('accessor',
+        "the client's assert text 'Get_Allocate_Count() == Get_Free_Count()' in 0x509EB0 (exact; no class named)"),
+    ('app/client/camctrl_pland.cpp', 'Unknown_Rotate'): ('shape at 2 sites',
+        "the same nine-product matrix rotation inlined twice in 0x794A90 (exact)"),
+    ('app/client/gutter_data.cpp', 'Pick_Justify'): ('shape at 3 sites',
+        "the 0.6 / 0.4 hysteresis test three times in 0x7B63C0 (exact)"),
+    ('app/client/viewbttn.cpp', 'Is_Cockpit_Moving'): ('shape at 2 sites',
+        "the Cpit NULL test and +0x144 setne twice in 0x6B58A0 (exact)"),
+    ('app/common/recustomization_cost.cpp', 'Color_Moved'): ('shape at 4 sites',
+        "the three-component 0.0001 fabs test four times in 0x8494C0 (exact)"),
+    ('app/common/recustomization_cost.cpp', 'Metal_Changed'): ('shape at 4 sites',
+        "the metal / colour change test four times in 0x8494C0 (exact)"),
+    ('app/common/unknown_verb.cpp', 'Find_Code'): ('shape at 2 sites', "the table search loop twice in 0x84C470 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Write_Strings'): ('shape at 2 sites',
+        "the count and string loop twice in Encode 0x87B3E0 (exact)"),
+    ('app/packets/pkchatproxy.cpp', 'Get_Size_Strings'): ('shape at 2 sites',
+        "the size loop twice in Get_Data_Size 0x87B5A0 (exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Write_Verbs'): ('shape at 3 sites',
+        "the set's count and loop in 0x8AF550 and twice in 0x8AFF40 (exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Append_Verbs'): ('shape at 3 sites',
+        "the 256-byte name buffer loop in 0x8AF6D0 and twice in 0x8B0150 (exact)"),
+    ('app/shared/kv_acc_time.cpp', 'Round_Tenths'): ('shape at 6 sites',
+        "the __int64 + 0.5 rounding twice in 0x4B13C0 and 0x4B14B0, once in 0x4B1660 and 0x4B16B0 (exact)"),
+    ('app/shared/symbol_substitution.cpp', 'Find_Unescaped_Dollar'): ('shape at 2 sites',
+        "the escaped-dollar search loop twice in 0x4FD3B0 (exact)"),
+    ('app/shared/attrib_dir.cpp', 'AttributeInfo::Update_Value'): ('shape at 2 sites',
+        "the compute / compare / Notify sequence in 0x4D7060 and 0x4D9FB0 (exact)"),
 }
 
 
