@@ -344,20 +344,20 @@ Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const Steerin
 	return result;
 }
 
-// NOT EXACT: shape (explain.py; 9 rows): Normalize matches (0/36); the client copies the inlined result once more in the tail (X on FPU, Y through a slot, Z copied twice through its slot)
 // 0x4479F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
 {
-	Vector3 result = Pursue(vehicle, target);	// NAME 2 builder: what it holds
+	Vector3 result(0.0f, 0.0f, 0.0f);	// NAME 2 builder: steering accumulator
+	result += Pursue(vehicle, target);
 	return result;
 }
 
-// NOT EXACT: shape (explain.py): the client copies the inlined result once more (Y through a temporary, Z moved
-// as an int through its slot) and sums the length X2 + Z2 + Y2
 // 0x447B30 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim, float distance)
 {
-	Vector3 result = Arrive(vehicle, target, distance);	// NAME 2 builder: what it holds
+	Vector3 result(0.0f, 0.0f, 0.0f);	// NAME 2 builder: steering accumulator
+	Vector3 arrive = Arrive(vehicle, target, distance);	// NAME 2 builder: arrive steering force
+	result += arrive;
 	return result;
 }
 
