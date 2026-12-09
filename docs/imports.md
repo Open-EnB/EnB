@@ -1577,7 +1577,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/camctrl_pland.cpp | reconstructed | 18 | 0 | - | - | - |  |
 | client/camctrl_rescue.cpp | reconstructed | 15 | 0 | - | - | - |  |
 | client/camctrl_stargate.cpp | reconstructed | 16 | 0 | - | - | - |  |
-| client/camctrl_takeoff.cpp | reconstructed | 16 | 0 | - | - | - |  |
+| client/camctrl_takeoff.cpp | reconstructed | 17 | 0 | - | - | - |  |
 | client/camctrl_tractor.cpp | reconstructed | 16 | 0 | - | - | - |  |
 | client/camera_manager.cpp | reconstructed | 48 | 0 | - | - | - |  |
 | client/cameraeffects.cpp | reconstructed | 44 | 0 | - | - | - |  |
@@ -2216,7 +2216,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | shared/unknown_45e3f0.cpp | reconstructed | 4 | 0 | - | - | - |  |
 | shared/unknown_466920.cpp | reconstructed | 89 | 0 | - | - | - |  |
 | shared/unknown_46c730.cpp | reconstructed | 34 | 0 | - | - | - |  |
-| shared/unknown_474530.cpp | reconstructed | 118 | 1 | - | - | - |  |
+| shared/unknown_474530.cpp | reconstructed | 117 | 1 | - | - | - |  |
 | shared/unknown_480b10.cpp | reconstructed | 99 | 0 | - | - | - |  |
 | shared/unknown_490900.cpp | reconstructed | 7 | 0 | - | - | - |  |
 | shared/unknown_499180.cpp | reconstructed | 8 | 0 | - | - | - |  |
