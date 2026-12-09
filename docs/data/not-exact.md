@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-134 entries in 79 files.
+132 entries in 78 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
