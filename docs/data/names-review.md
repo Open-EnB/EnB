@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4829 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4833 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6039 | 25 |
-| 2 | one namer's description of what it is or does | 12957 | 2932 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16256 | 4287 |
+| 2 | one namer's description of what it is or does | 12989 | 2935 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16258 | 4287 |
 
 ## For review (score 3 and below)
 
@@ -13379,11 +13379,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown_navlist.h` | `app/common/unknown_navlist.h:18` | neutral file name (D37, D10) |
 | 1 | `raw` | `app/common/unknown_navlist.h:37` | neutral: parameter of Encode |
 | 1 | `unknown_rate.h` | `app/common/unknown_rate.h:18` | neutral file name (D37, D10) |
-| 1 | `unknown_rsakey.h` | `app/common/unknown_rsakey.h:17` | provisional, no evidence of the original header |
-| 1 | `Unknown500` | `app/common/unknown_rsakey.h:153` | neutral |
-| 1 | `Unknown600` | `app/common/unknown_rsakey.h:154` | neutral |
-| 1 | `Unknown700` | `app/common/unknown_rsakey.h:155` | neutral |
-| 1 | `Unknown800` | `app/common/unknown_rsakey.h:156` | neutral |
+| 1 | `unknown_rsakey.h` | `app/common/unknown_rsakey.h:18` | provisional, no evidence of the original header |
+| 1 | `Unknown500` | `app/common/unknown_rsakey.h:85` | neutral |
+| 1 | `Unknown600` | `app/common/unknown_rsakey.h:86` | neutral |
+| 1 | `Unknown700` | `app/common/unknown_rsakey.h:87` | neutral |
+| 1 | `Unknown800` | `app/common/unknown_rsakey.h:88` | neutral |
 | 1 | `VerbNameStruct` | `app/common/unknown_verb.cpp:7` | what it holds |
 | 1 | `unknown_verb.h` | `app/common/unknown_verb.h:12` | provisional (D10) |
 | 1 | `WeaponTypeNames` | `app/common/weapontype.cpp:9` | what it holds |
@@ -14846,9 +14846,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/shared/auxdata/encode.cpp:549` | untagged neutral name |
 | 1 | `RecordTableClass::Add` | `app/shared/auxdata/encode.cpp:563` | which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id |
 | 1 | `Unknown78` | `app/shared/auxdata/encode.cpp:588` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/auxdata/encode.h:100` | untagged neutral name |
-| 1 | `Unknown_08` | `app/shared/auxdata/encode.h:110` | neutral: writes the tree form |
-| 1 | `Unknown_0C` | `app/shared/auxdata/encode.h:110` | untagged neutral name |
+| 1 | `Unknown_04` | `app/shared/auxdata/encode.h:89` | untagged neutral name |
+| 1 | `Unknown_08` | `app/shared/auxdata/encode.h:99` | neutral: writes the tree form |
+| 1 | `Unknown_0C` | `app/shared/auxdata/encode.h:99` | untagged neutral name |
 | 1 | `Unknown09C` | `app/shared/auxdata/formula_entry.h:14` | neutral |
 | 1 | `Unknown120` | `app/shared/auxdata/formula_entry.h:15` | neutral |
 | 1 | `Unknown124` | `app/shared/auxdata/formula_entry.h:16` | neutral |
@@ -14873,6 +14873,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Debug_Printf` | `app/shared/auxdata/permstr.cpp:171` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/policy.cpp:187` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/policy.cpp:227` | untagged neutral name |
+| 1 | `a` | `app/shared/auxdata/policy.h:117` | neutral: parameter of Evaluate |
+| 1 | `b` | `app/shared/auxdata/policy.h:117` | neutral: parameter of Evaluate |
 | 1 | `Unknown04` | `app/shared/auxdata/rtti.h:34` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/rtti.h:34` | untagged neutral name |
 | 1 | `unknown_aeadc8.h` | `app/shared/auxdata/unknown_aeadc8.h:16` | neutral file name (D10) |
@@ -15192,14 +15194,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get_Height_2` | `app/shared/heightfield.h:52` | the same code at a second address (0x463CD0) |
 | 1 | `Set_Height_2` | `app/shared/heightfield.h:54` | the same code at a second address (0x463D90) |
 | 1 | `kv_accessor.h` | `app/shared/kv_accessor.h:12` | neutral, what it declares (D10) |
-| 1 | `Unknown_Test` | `app/shared/kv_encoder.cpp:52` | untagged neutral name |
+| 1 | `Unknown_Test` | `app/shared/kv_encoder.cpp:59` | untagged neutral name |
 | 1 | `KVFilterEncoderClass` | `app/shared/kv_encoder.h:41` | neutral, what it does (D10) |
 | 1 | `Unknown2C` | `app/shared/kv_encoder_base.cpp:63` | untagged neutral name |
 | 1 | `Unknown1C` | `app/shared/kv_encoder_base.cpp:63` | untagged neutral name |
 | 1 | `Unknown_Test` | `app/shared/kv_encoder_base.cpp:128` | untagged neutral name |
-| 1 | `Unknown1C` | `app/shared/kv_encoder_base.h:52` | neutral: +0x1C the prefixes joined (Prefix_Pop rebuilds it) |
-| 1 | `Unknown2C` | `app/shared/kv_encoder_base.h:53` | untagged neutral name |
-| 1 | `Unknown_Test` | `app/shared/kv_encoder_base.h:72` | untagged neutral name |
+| 1 | `Unknown1C` | `app/shared/kv_encoder_base.h:49` | neutral: +0x1C the prefixes joined (Prefix_Pop rebuilds it) |
+| 1 | `Unknown2C` | `app/shared/kv_encoder_base.h:50` | untagged neutral name |
+| 1 | `Unknown_Test` | `app/shared/kv_encoder_base.h:69` | untagged neutral name |
 | 1 | `Unknown08` | `app/shared/kv_pair.cpp:17` | untagged neutral name |
 | 1 | `Unknown09` | `app/shared/kv_pair.cpp:18` | untagged neutral name |
 | 1 | `buf` | `app/shared/kv_pair.h:34` | neutral: parameter of Get_Value |
@@ -15926,8 +15928,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_3C` | `app/shared/rs_track.h:174` | untagged neutral name |
 | 1 | `Unknown_4C` | `app/shared/rs_track.h:175` | untagged neutral name |
 | 1 | `message` | `app/shared/rs_track.h:192` | the key |
-| 1 | `arg` | `app/shared/rs_track.h:277` | neutral |
-| 1 | `Unknown_1C4` | `app/shared/rs_track.h:277` | untagged neutral name |
+| 1 | `arg` | `app/shared/rs_track.h:276` | neutral |
+| 1 | `Unknown_1C4` | `app/shared/rs_track.h:276` | untagged neutral name |
 | 1 | `state` | `app/shared/rs_track.h:279` | neutral: parameter of Set_Current_State |
 | 1 | `robj` | `app/shared/rs_track.h:279` | neutral: parameter of Set_Current_State |
 | 1 | `Unknown_1D0` | `app/shared/rs_track.h:280` | neutral: unknown_458710.cpp passes the bone state, this (state was int arg) |
@@ -24293,36 +24295,47 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get` | `app/common/unknown_rate.h:27` | what it returns |
 | 2 | `Set_Period` | `app/common/unknown_rate.h:28` | what it does |
 | 2 | `Get_Fields` | `app/common/unknown_rate.h:29` | what it does |
-| 2 | `unknown_rsakey.h` | `app/common/unknown_rsakey.h:28` | what it is |
-| 2 | `Encrypt` | `app/common/unknown_rsakey.h:34` | what it does |
-| 2 | `m` | `app/common/unknown_rsakey.h:34` | builder: parameter of Encrypt |
-| 2 | `Decrypt` | `app/common/unknown_rsakey.h:37` | what it does |
-| 2 | `m` | `app/common/unknown_rsakey.h:37` | builder: parameter of Decrypt |
-| 2 | `c` | `app/common/unknown_rsakey.h:37` | builder: parameter of Decrypt |
-| 2 | `quotient` | `app/common/unknown_rsakey.h:39` | builder |
-| 2 | `cp` | `app/common/unknown_rsakey.h:40` | builder |
-| 2 | `cq` | `app/common/unknown_rsakey.h:41` | builder |
-| 2 | `mp` | `app/common/unknown_rsakey.h:44` | builder |
-| 2 | `mq` | `app/common/unknown_rsakey.h:46` | builder |
-| 2 | `tp` | `app/common/unknown_rsakey.h:48` | builder |
-| 2 | `tq` | `app/common/unknown_rsakey.h:49` | builder |
-| 2 | `Load` | `app/common/unknown_rsakey.h:62` | what it does |
-| 2 | `u` | `app/common/unknown_rsakey.h:94` | builder |
-| 2 | `Read_Number` | `app/common/unknown_rsakey.h:113` | what it does |
-| 2 | `file` | `app/common/unknown_rsakey.h:113` | what it does |
-| 2 | `number` | `app/common/unknown_rsakey.h:113` | what it does |
-| 2 | `Compute` | `app/common/unknown_rsakey.h:129` | what it does |
-| 2 | `Exponent` | `app/common/unknown_rsakey.h:149` | what it holds |
-| 2 | `Read_Number` | `app/common/unknown_rsakey.h:160` | out-of-class order |
-| 2 | `file` | `app/common/unknown_rsakey.h:160` | out-of-class order |
-| 2 | `number` | `app/common/unknown_rsakey.h:160` | out-of-class order |
-| 2 | `bits` | `app/common/unknown_rsakey.h:162` | builder: bit count |
-| 2 | `buffer` | `app/common/unknown_rsakey.h:163` | builder: read buffer |
-| 2 | `bytes` | `app/common/unknown_rsakey.h:168` | builder: byte count |
-| 2 | `Compute` | `app/common/unknown_rsakey.h:177` | out-of-class order |
-| 2 | `t` | `app/common/unknown_rsakey.h:179` | builder: swap temp |
-| 2 | `p1` | `app/common/unknown_rsakey.h:185` | builder: P - 1 |
-| 2 | `q1` | `app/common/unknown_rsakey.h:187` | builder: Q - 1 |
+| 2 | `unknown_rsakey.h` | `app/common/unknown_rsakey.h:29` | what it is |
+| 2 | `Encrypt` | `app/common/unknown_rsakey.h:35` | what it does |
+| 2 | `m` | `app/common/unknown_rsakey.h:35` | builder: parameter of Encrypt |
+| 2 | `Decrypt` | `app/common/unknown_rsakey.h:38` | what it does |
+| 2 | `m` | `app/common/unknown_rsakey.h:38` | builder: parameter of Decrypt |
+| 2 | `c` | `app/common/unknown_rsakey.h:38` | builder: parameter of Decrypt |
+| 2 | `Load` | `app/common/unknown_rsakey.h:42` | what it does |
+| 2 | `file` | `app/common/unknown_rsakey.h:42` | builder: parameter of Load |
+| 2 | `Read_Number` | `app/common/unknown_rsakey.h:45` | what it does |
+| 2 | `file` | `app/common/unknown_rsakey.h:45` | what it does |
+| 2 | `number` | `app/common/unknown_rsakey.h:45` | what it does |
+| 2 | `Compute` | `app/common/unknown_rsakey.h:61` | what it does |
+| 2 | `Exponent` | `app/common/unknown_rsakey.h:81` | what it holds |
+| 2 | `Encrypt` | `app/common/unknown_rsakey.h:92` | what it does |
+| 2 | `m` | `app/common/unknown_rsakey.h:92` | builder: parameter of Encrypt |
+| 2 | `Decrypt` | `app/common/unknown_rsakey.h:95` | what it does |
+| 2 | `m` | `app/common/unknown_rsakey.h:95` | builder: parameter of Decrypt |
+| 2 | `c` | `app/common/unknown_rsakey.h:95` | builder: parameter of Decrypt |
+| 2 | `quotient` | `app/common/unknown_rsakey.h:97` | builder |
+| 2 | `cp` | `app/common/unknown_rsakey.h:98` | builder |
+| 2 | `cq` | `app/common/unknown_rsakey.h:99` | builder |
+| 2 | `mp` | `app/common/unknown_rsakey.h:102` | builder |
+| 2 | `mq` | `app/common/unknown_rsakey.h:104` | builder |
+| 2 | `tp` | `app/common/unknown_rsakey.h:106` | builder |
+| 2 | `tq` | `app/common/unknown_rsakey.h:107` | builder |
+| 2 | `Load` | `app/common/unknown_rsakey.h:119` | what it does |
+| 2 | `file` | `app/common/unknown_rsakey.h:119` | builder: parameter of Load |
+| 2 | `buffer` | `app/common/unknown_rsakey.h:124` | builder: what is read |
+| 2 | `cipher` | `app/common/unknown_rsakey.h:130` | builder: the key file's cipher type |
+| 2 | `length` | `app/common/unknown_rsakey.h:143` | builder: the comment's length |
+| 2 | `u` | `app/common/unknown_rsakey.h:151` | builder |
+| 2 | `Read_Number` | `app/common/unknown_rsakey.h:170` | out-of-class order |
+| 2 | `file` | `app/common/unknown_rsakey.h:170` | out-of-class order |
+| 2 | `number` | `app/common/unknown_rsakey.h:170` | out-of-class order |
+| 2 | `bits` | `app/common/unknown_rsakey.h:172` | builder: bit count |
+| 2 | `buffer` | `app/common/unknown_rsakey.h:173` | builder: read buffer |
+| 2 | `bytes` | `app/common/unknown_rsakey.h:178` | builder: byte count |
+| 2 | `Compute` | `app/common/unknown_rsakey.h:187` | out-of-class order |
+| 2 | `t` | `app/common/unknown_rsakey.h:189` | builder: swap temp |
+| 2 | `p1` | `app/common/unknown_rsakey.h:195` | builder: P - 1 |
+| 2 | `q1` | `app/common/unknown_rsakey.h:197` | builder: Q - 1 |
 | 2 | `Find_Code` | `app/common/unknown_verb.cpp:45` | what it does |
 | 2 | `VerbEnum` | `app/common/unknown_verb.h:17` | builder: the client's own label 'VerbEnum' (0x84C450's Type_Name) |
 | 2 | `vendor_defs.h` | `app/common/vendor_defs.h:16` | d24: header name assumed from the client's vendor_defs.cpp |
@@ -26766,45 +26779,45 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bit` | `app/shared/auxdata/encode.cpp:588` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:731` | builder |
 | 2 | `encode.h` | `app/shared/auxdata/encode.h:19` | encode.cpp is the client's; header name assumed (D57) |
-| 2 | `DeltaListNodeClass` | `app/shared/auxdata/encode.h:32` | describes what it does |
-| 2 | `DeltaListNodeClass` | `app/shared/auxdata/encode.h:35` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:35` | builder: parameter of DeltaListNodeClass |
-| 2 | `Delta` | `app/shared/auxdata/encode.h:41` | describes what it does |
-| 2 | `Next` | `app/shared/auxdata/encode.h:42` | describes what it does |
-| 2 | `DeltaListClass` | `app/shared/auxdata/encode.h:46` | describes what it does |
-| 2 | `Add` | `app/shared/auxdata/encode.h:51` | builder: describes what it does |
-| 2 | `delta` | `app/shared/auxdata/encode.h:51` | builder: parameter of Add |
-| 2 | `Head` | `app/shared/auxdata/encode.h:53` | describes what it does |
-| 2 | `Tail` | `app/shared/auxdata/encode.h:54` | describes what it does |
-| 2 | `Count` | `app/shared/auxdata/encode.h:55` | describes what it does |
-| 2 | `DeltaListSetClass` | `app/shared/auxdata/encode.h:59` | describes what it does |
-| 2 | `Visit` | `app/shared/auxdata/encode.h:84` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:84` | builder: parameter of Visit |
-| 2 | `Updated` | `app/shared/auxdata/encode.h:86` | describes what it does |
-| 2 | `Defaulted` | `app/shared/auxdata/encode.h:87` | describes what it does |
-| 2 | `Cleared` | `app/shared/auxdata/encode.h:88` | describes what it does |
-| 2 | `Changes` | `app/shared/auxdata/encode.h:90` | describes what it does |
-| 2 | `RecordClass` | `app/shared/auxdata/encode.h:96` | builder: after the asserts' Records (encode.cpp) |
-| 2 | `LeafRecordClass` | `app/shared/auxdata/encode.h:108` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:108` | builder: parameter of LeafRecordClass |
-| 2 | `updated` | `app/shared/auxdata/encode.h:108` | builder: parameter of LeafRecordClass |
-| 2 | `buf` | `app/shared/auxdata/encode.h:110` | builder: parameter of Unknown_08 |
-| 2 | `Delta` | `app/shared/auxdata/encode.h:112` | describes what it does |
-| 2 | `Updated` | `app/shared/auxdata/encode.h:113` | describes what it does |
-| 2 | `Updated` | `app/shared/auxdata/encode.h:145` | describes what it does |
-| 2 | `Defaulted` | `app/shared/auxdata/encode.h:146` | describes what it does |
-| 2 | `Cleared` | `app/shared/auxdata/encode.h:147` | describes what it does |
-| 2 | `Add` | `app/shared/auxdata/encode.h:159` | describes what it does |
-| 2 | `Count` | `app/shared/auxdata/encode.h:162` | describes what it does |
-| 2 | `DeltaCodecClass` | `app/shared/auxdata/encode.h:171` | describes what it does |
-| 2 | `Decode` | `app/shared/auxdata/encode.h:174` | describes what it does |
-| 2 | `RecordCodecClass` | `app/shared/auxdata/encode.h:179` | describes what it does |
-| 2 | `TreeCodecClass` | `app/shared/auxdata/encode.h:188` | describes what it does |
-| 2 | `Read_Header` | `app/shared/auxdata/encode.h:192` | describes what it does |
-| 2 | `Visit` | `app/shared/auxdata/encode.h:194` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:194` | builder: parameter of Visit |
-| 2 | `Base` | `app/shared/auxdata/encode.h:197` | describes what it does |
-| 2 | `Mode` | `app/shared/auxdata/encode.h:199` | describes what it does |
+| 2 | `DeltaListClass` | `app/shared/auxdata/encode.h:35` | describes what it does |
+| 2 | `Add` | `app/shared/auxdata/encode.h:40` | builder: describes what it does |
+| 2 | `delta` | `app/shared/auxdata/encode.h:40` | builder: parameter of Add |
+| 2 | `Head` | `app/shared/auxdata/encode.h:42` | describes what it does |
+| 2 | `Tail` | `app/shared/auxdata/encode.h:43` | describes what it does |
+| 2 | `Count` | `app/shared/auxdata/encode.h:44` | describes what it does |
+| 2 | `DeltaListSetClass` | `app/shared/auxdata/encode.h:48` | describes what it does |
+| 2 | `Visit` | `app/shared/auxdata/encode.h:73` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:73` | builder: parameter of Visit |
+| 2 | `Updated` | `app/shared/auxdata/encode.h:75` | describes what it does |
+| 2 | `Defaulted` | `app/shared/auxdata/encode.h:76` | describes what it does |
+| 2 | `Cleared` | `app/shared/auxdata/encode.h:77` | describes what it does |
+| 2 | `Changes` | `app/shared/auxdata/encode.h:79` | describes what it does |
+| 2 | `RecordClass` | `app/shared/auxdata/encode.h:85` | builder: after the asserts' Records (encode.cpp) |
+| 2 | `LeafRecordClass` | `app/shared/auxdata/encode.h:97` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:97` | builder: parameter of LeafRecordClass |
+| 2 | `updated` | `app/shared/auxdata/encode.h:97` | builder: parameter of LeafRecordClass |
+| 2 | `buf` | `app/shared/auxdata/encode.h:99` | builder: parameter of Unknown_08 |
+| 2 | `Delta` | `app/shared/auxdata/encode.h:101` | describes what it does |
+| 2 | `Updated` | `app/shared/auxdata/encode.h:102` | describes what it does |
+| 2 | `Updated` | `app/shared/auxdata/encode.h:134` | describes what it does |
+| 2 | `Defaulted` | `app/shared/auxdata/encode.h:135` | describes what it does |
+| 2 | `Cleared` | `app/shared/auxdata/encode.h:136` | describes what it does |
+| 2 | `DeltaListNodeClass` | `app/shared/auxdata/encode.h:140` | describes what it does |
+| 2 | `DeltaListNodeClass` | `app/shared/auxdata/encode.h:143` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:143` | builder: parameter of DeltaListNodeClass |
+| 2 | `Delta` | `app/shared/auxdata/encode.h:149` | describes what it does |
+| 2 | `Next` | `app/shared/auxdata/encode.h:150` | describes what it does |
+| 2 | `Add` | `app/shared/auxdata/encode.h:161` | describes what it does |
+| 2 | `Count` | `app/shared/auxdata/encode.h:164` | describes what it does |
+| 2 | `DeltaCodecClass` | `app/shared/auxdata/encode.h:173` | describes what it does |
+| 2 | `Decode` | `app/shared/auxdata/encode.h:176` | describes what it does |
+| 2 | `RecordCodecClass` | `app/shared/auxdata/encode.h:181` | describes what it does |
+| 2 | `TreeCodecClass` | `app/shared/auxdata/encode.h:190` | describes what it does |
+| 2 | `Read_Header` | `app/shared/auxdata/encode.h:194` | describes what it does |
+| 2 | `Visit` | `app/shared/auxdata/encode.h:196` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:196` | builder: parameter of Visit |
+| 2 | `Base` | `app/shared/auxdata/encode.h:199` | describes what it does |
+| 2 | `Mode` | `app/shared/auxdata/encode.h:201` | describes what it does |
 | 2 | `formula_entry.h` | `app/shared/auxdata/formula_entry.h:5` | builder: named after its first class, the plan's canonical name |
 | 2 | `pos` | `app/shared/auxdata/linearbu.cpp:94` | builder: parameter of LinearBuffer::Read_At |
 | 2 | `len` | `app/shared/auxdata/linearbu.cpp:94` | builder: parameter of LinearBuffer::Read_At |
@@ -26892,19 +26905,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PolicyNodeClass` | `app/shared/auxdata/policy.h:101` | describes what it does |
 | 2 | `Rule` | `app/shared/auxdata/policy.h:106` | describes what it does |
 | 2 | `Next` | `app/shared/auxdata/policy.h:107` | describes what it does |
-| 2 | `PolicyRuleSetClass` | `app/shared/auxdata/policy.h:111` | builder: after the assert's RuleSet (policy.cpp) |
-| 2 | `Enabled` | `app/shared/auxdata/policy.h:119` | describes what it does |
-| 2 | `CompiledPolicyClass` | `app/shared/auxdata/policy.h:124` | after the asserts' Compiled |
-| 2 | `Insert` | `app/shared/auxdata/policy.h:133` | describes what it does |
-| 2 | `Get_Action` | `app/shared/auxdata/policy.h:134` | describes what it does |
-| 2 | `Root` | `app/shared/auxdata/policy.h:136` | describes what it does |
-| 2 | `Next` | `app/shared/auxdata/policy.h:137` | describes what it does |
-| 2 | `Table` | `app/shared/auxdata/policy.h:139` | describes what it does |
-| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:144` | describes what it does |
-| 2 | `Evaluate` | `app/shared/auxdata/policy.h:149` | describes what it does |
-| 2 | `Set` | `app/shared/auxdata/policy.h:150` | describes what it does |
-| 2 | `Add` | `app/shared/auxdata/policy.h:151` | describes what it does |
-| 2 | `Dirty` | `app/shared/auxdata/policy.h:154` | describes what it does |
+| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:112` | describes what it does |
+| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:115` | builder: the class name |
+| 2 | `count` | `app/shared/auxdata/policy.h:115` | builder: parameter of PolicyStateClass |
+| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:116` | builder: the class name |
+| 2 | `Evaluate` | `app/shared/auxdata/policy.h:117` | describes what it does |
+| 2 | `Set` | `app/shared/auxdata/policy.h:118` | describes what it does |
+| 2 | `index` | `app/shared/auxdata/policy.h:118` | builder: parameter of Set |
+| 2 | `value` | `app/shared/auxdata/policy.h:118` | builder: parameter of Set |
+| 2 | `Add` | `app/shared/auxdata/policy.h:119` | describes what it does |
+| 2 | `condition` | `app/shared/auxdata/policy.h:119` | builder: parameter of Add |
+| 2 | `Dirty` | `app/shared/auxdata/policy.h:122` | describes what it does |
+| 2 | `PolicyRuleSetClass` | `app/shared/auxdata/policy.h:126` | builder: after the assert's RuleSet (policy.cpp) |
+| 2 | `Enabled` | `app/shared/auxdata/policy.h:134` | describes what it does |
+| 2 | `CompiledPolicyClass` | `app/shared/auxdata/policy.h:139` | after the asserts' Compiled |
+| 2 | `Insert` | `app/shared/auxdata/policy.h:148` | describes what it does |
+| 2 | `Get_Action` | `app/shared/auxdata/policy.h:149` | describes what it does |
+| 2 | `Root` | `app/shared/auxdata/policy.h:151` | describes what it does |
+| 2 | `Next` | `app/shared/auxdata/policy.h:152` | describes what it does |
+| 2 | `Table` | `app/shared/auxdata/policy.h:154` | describes what it does |
 | 2 | `PolicyClass` | `app/shared/auxdata/policy.h:158` | d24: by convention (D24) from the client's file policy.cpp |
 | 2 | `Add` | `app/shared/auxdata/policy.h:163` | describes what it does |
 | 2 | `Bind` | `app/shared/auxdata/policy.h:165` | describes what it does |
@@ -27350,6 +27369,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini_manager.h` | `app/shared/ini_manager.h:17` | d24: header name assumed from the client's ini_manager.cpp |
 | 2 | `Get_INI` | `app/shared/ini_manager.h:38` | what it does |
 | 2 | `Split_Name` | `app/shared/ini_manager.h:39` | what it does |
+| 2 | `KVFixedStringAccessorClass::~KVFixedStringAccessorClass` | `app/shared/kv_acc.cpp:11` | builder: the class name |
+| 2 | `KVFixedStringAccessorClass::Get` | `app/shared/kv_acc.cpp:18` | builder: the text |
+| 2 | `KVFixedStringAccessorClass::Set` | `app/shared/kv_acc.cpp:24` | builder: the base's slot |
+| 2 | `KVFixedStringAccessorClass::Clone` | `app/shared/kv_acc.cpp:29` | builder |
 | 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:28` | d24: by convention (D24) from kv_acc_array.h |
 | 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:31` | builder: the array, its length, the text's separator |
 | 2 | `array` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessorClass |
@@ -27373,6 +27396,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `KVStdStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:58` | builder |
 | 2 | `kv_acc_string.h` | `app/shared/kv_acc_string.h:10` | builder: PROVISIONAL, as kv_acc_array.h |
 | 2 | `KVFixedStringAccessorClass` | `app/shared/kv_acc_string.h:21` | what it does |
+| 2 | `KVFixedStringAccessorClass` | `app/shared/kv_acc_string.h:25` | builder: the class name |
+| 2 | `Get` | `app/shared/kv_acc_string.h:26` | builder: the text |
+| 2 | `Set` | `app/shared/kv_acc_string.h:27` | builder: the base's slot |
 | 2 | `Clone` | `app/shared/kv_acc_string.h:28` | builder |
 | 2 | `KVBufferAccessorClass` | `app/shared/kv_acc_string.h:34` | what it does |
 | 2 | `Clone` | `app/shared/kv_acc_string.h:40` | builder |
@@ -27396,8 +27422,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set` | `app/shared/kv_accessor.h:22` | describes what it does |
 | 2 | `Type_Name` | `app/shared/kv_encoder.cpp:14` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Type_Name` | `app/shared/kv_encoder.cpp:17` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Value0` | `app/shared/kv_encoder.cpp:33` | what it holds |
-| 2 | `Value1` | `app/shared/kv_encoder.cpp:34` | what it holds |
+| 2 | `KVFrameAccessorClass` | `app/shared/kv_encoder.cpp:23` | builder: the other and the current frame's value |
+| 2 | `other` | `app/shared/kv_encoder.cpp:23` | builder: parameter of KVFrameAccessorClass |
+| 2 | `current` | `app/shared/kv_encoder.cpp:23` | builder: parameter of KVFrameAccessorClass |
+| 2 | `Clone` | `app/shared/kv_encoder.cpp:27` | builder: the base's slot |
+| 2 | `Value0` | `app/shared/kv_encoder.cpp:29` | what it holds |
+| 2 | `Value1` | `app/shared/kv_encoder.cpp:30` | what it holds |
+| 2 | `KVFrameAccessorClass` | `app/shared/kv_encoder.cpp:33` | builder: as declared |
+| 2 | `other` | `app/shared/kv_encoder.cpp:33` | builder: parameter of KVFrameAccessorClass |
+| 2 | `current` | `app/shared/kv_encoder.cpp:33` | builder: parameter of KVFrameAccessorClass |
+| 2 | `Clone` | `app/shared/kv_encoder.cpp:39` | builder: as declared |
 | 2 | `kv_encoder.h` | `app/shared/kv_encoder.h:6` | builder: PROVISIONAL |
 | 2 | `KVEncoderClass` | `app/shared/kv_encoder.h:18` | kv_encoder_base.cpp's base's encoder, in kv_encoder.cpp (D206) |
 | 2 | `Add_Child` | `app/shared/kv_encoder.h:22` | what it does |
@@ -27418,15 +27452,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/kv_encoder_base.cpp:135` | builder: parameter of KVEncoderBaseClass::Add_String |
 | 2 | `value` | `app/shared/kv_encoder_base.cpp:135` | builder: parameter of KVEncoderBaseClass::Add_String |
 | 2 | `kv_encoder_base.h` | `app/shared/kv_encoder_base.h:18` | d24: header name assumed from the client's kv_encoder_base.cpp |
-| 2 | `KVEncoderDataClass` | `app/shared/kv_encoder_base.h:46` | after the asserts' Data |
-| 2 | `FlagList` | `app/shared/kv_encoder_base.h:50` | builder: +0x0C the saved Flags (Flags_Push) |
-| 2 | `name` | `app/shared/kv_encoder_base.h:63` | describes what it does |
-| 2 | `name` | `app/shared/kv_encoder_base.h:64` | builder: parameter of x4B40F0 |
-| 2 | `prefix` | `app/shared/kv_encoder_base.h:66` | builder: parameter of Prefix_Set |
-| 2 | `flags` | `app/shared/kv_encoder_base.h:68` | builder: parameter of Flags_Set |
-| 2 | `Add_String` | `app/shared/kv_encoder_base.h:74` | builder: describes what it does (D38) |
-| 2 | `mask` | `app/shared/kv_encoder_base.h:74` | builder: parameter of Add_String |
-| 2 | `List` | `app/shared/kv_encoder_base.h:111` | describes what it does |
+| 2 | `KVEncoderDataClass` | `app/shared/kv_encoder_base.h:43` | after the asserts' Data |
+| 2 | `FlagList` | `app/shared/kv_encoder_base.h:47` | builder: +0x0C the saved Flags (Flags_Push) |
+| 2 | `name` | `app/shared/kv_encoder_base.h:60` | describes what it does |
+| 2 | `name` | `app/shared/kv_encoder_base.h:61` | builder: parameter of x4B40F0 |
+| 2 | `prefix` | `app/shared/kv_encoder_base.h:63` | builder: parameter of Prefix_Set |
+| 2 | `flags` | `app/shared/kv_encoder_base.h:65` | builder: parameter of Flags_Set |
+| 2 | `Add_String` | `app/shared/kv_encoder_base.h:71` | builder: describes what it does (D38) |
+| 2 | `mask` | `app/shared/kv_encoder_base.h:71` | builder: parameter of Add_String |
+| 2 | `List` | `app/shared/kv_encoder_base.h:106` | describes what it does |
 | 2 | `pair` | `app/shared/kv_list.cpp:85` | builder |
 | 2 | `Get_KV_Pair` | `app/shared/kv_list.h:71` | checked vector access |
 | 2 | `kv_list_core.h` | `app/shared/kv_list_core.h:23` | builder: inferred declaration-header split |
@@ -28188,62 +28222,62 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `list` | `app/shared/rs_track.h:210` | builder: parameter of RenderStateTrackerClass |
 | 2 | `scale` | `app/shared/rs_track.h:210` | builder: parameter of RenderStateTrackerClass |
 | 2 | `hsv` | `app/shared/rs_track.h:210` | builder: parameter of RenderStateTrackerClass |
-| 2 | `rinfo` | `app/shared/rs_track.h:218` | builder: parameter of Render |
-| 2 | `m` | `app/shared/rs_track.h:221` | builder: parameter of Set_Transform |
-| 2 | `v` | `app/shared/rs_track.h:222` | builder: parameter of Set_Position |
-| 2 | `scene` | `app/shared/rs_track.h:223` | builder: parameter of Notify_Added |
-| 2 | `scene` | `app/shared/rs_track.h:224` | builder: parameter of Notify_Removed |
-| 2 | `index` | `app/shared/rs_track.h:226` | builder: parameter of Get_Sub_Object |
-| 2 | `subobj` | `app/shared/rs_track.h:227` | builder: parameter of Add_Sub_Object |
-| 2 | `robj` | `app/shared/rs_track.h:228` | builder: parameter of Remove_Sub_Object |
-| 2 | `name` | `app/shared/rs_track.h:229` | builder: parameter of Get_Sub_Object_By_Name |
-| 2 | `boneindex` | `app/shared/rs_track.h:230` | builder: parameter of Get_Num_Sub_Objects_On_Bone |
-| 2 | `index` | `app/shared/rs_track.h:231` | builder: parameter of Get_Sub_Object_On_Bone |
-| 2 | `boneindex` | `app/shared/rs_track.h:231` | builder: parameter of Get_Sub_Object_On_Bone |
-| 2 | `subobj` | `app/shared/rs_track.h:232` | builder: parameter of Get_Sub_Object_Bone_Index |
-| 2 | `subobj` | `app/shared/rs_track.h:233` | builder: parameter of Add_Sub_Object_To_Bone |
-| 2 | `bone_index` | `app/shared/rs_track.h:233` | builder: parameter of Add_Sub_Object_To_Bone |
-| 2 | `bname` | `app/shared/rs_track.h:234` | builder: parameter of Remove_Sub_Objects_From_Bone |
-| 2 | `motion` | `app/shared/rs_track.h:236` | builder: parameter of Set_Animation |
-| 2 | `frame` | `app/shared/rs_track.h:236` | builder: parameter of Set_Animation |
-| 2 | `anim_mode` | `app/shared/rs_track.h:236` | builder: parameter of Set_Animation |
-| 2 | `bone_index` | `app/shared/rs_track.h:238` | builder: parameter of Get_Bone_Name |
-| 2 | `bonename` | `app/shared/rs_track.h:239` | builder: parameter of Get_Bone_Index |
-| 2 | `bonename` | `app/shared/rs_track.h:240` | builder: parameter of Get_Bone_Transform |
-| 2 | `boneindex` | `app/shared/rs_track.h:241` | builder: parameter of Get_Bone_Transform |
-| 2 | `bindex` | `app/shared/rs_track.h:242` | builder: parameter of Capture_Bone |
-| 2 | `bindex` | `app/shared/rs_track.h:243` | builder: parameter of Release_Bone |
-| 2 | `bindex` | `app/shared/rs_track.h:244` | builder: parameter of Is_Bone_Captured |
-| 2 | `bindex` | `app/shared/rs_track.h:245` | builder: parameter of Control_Bone |
-| 2 | `objtm` | `app/shared/rs_track.h:245` | builder: parameter of Control_Bone |
-| 2 | `world_space_translation` | `app/shared/rs_track.h:245` | builder: parameter of Control_Bone |
-| 2 | `raytest` | `app/shared/rs_track.h:246` | builder: parameter of Cast_Ray |
-| 2 | `boxtest` | `app/shared/rs_track.h:247` | builder: parameter of Cast_AABox |
-| 2 | `boxtest` | `app/shared/rs_track.h:248` | builder: parameter of Cast_OBBox |
-| 2 | `boxtest` | `app/shared/rs_track.h:249` | builder: parameter of Intersect_AABox |
-| 2 | `boxtest` | `app/shared/rs_track.h:250` | builder: parameter of Intersect_OBBox |
-| 2 | `Intersection` | `app/shared/rs_track.h:251` | builder: parameter of Intersect |
-| 2 | `Final_Result` | `app/shared/rs_track.h:251` | builder: parameter of Intersect |
-| 2 | `Intersection` | `app/shared/rs_track.h:252` | builder: parameter of Intersect_Sphere |
-| 2 | `Final_Result` | `app/shared/rs_track.h:252` | builder: parameter of Intersect_Sphere |
-| 2 | `Intersection` | `app/shared/rs_track.h:253` | builder: parameter of Intersect_Sphere_Quick |
-| 2 | `Final_Result` | `app/shared/rs_track.h:253` | builder: parameter of Intersect_Sphere_Quick |
-| 2 | `sphere` | `app/shared/rs_track.h:255` | builder: parameter of Get_Obj_Space_Bounding_Sphere |
-| 2 | `box` | `app/shared/rs_track.h:256` | builder: parameter of Get_Obj_Space_Bounding_Box |
-| 2 | `camera` | `app/shared/rs_track.h:258` | builder: parameter of Prepare_LOD |
-| 2 | `lod` | `app/shared/rs_track.h:265` | builder: parameter of Set_LOD_Level |
-| 2 | `bias` | `app/shared/rs_track.h:268` | builder: parameter of Set_LOD_Bias |
-| 2 | `screen_area` | `app/shared/rs_track.h:269` | builder: parameter of Calculate_Cost_Value_Arrays |
-| 2 | `values` | `app/shared/rs_track.h:269` | builder: parameter of Calculate_Cost_Value_Arrays |
-| 2 | `costs` | `app/shared/rs_track.h:269` | builder: parameter of Calculate_Cost_Value_Arrays |
-| 2 | `generator` | `app/shared/rs_track.h:270` | builder: parameter of Create_Decal |
-| 2 | `decal_id` | `app/shared/rs_track.h:271` | builder: parameter of Delete_Decal |
-| 2 | `value` | `app/shared/rs_track.h:272` | builder: parameter of Set_User_Data |
-| 2 | `recursive` | `app/shared/rs_track.h:272` | builder: parameter of Set_User_Data |
-| 2 | `scale` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
-| 2 | `scalex` | `app/shared/rs_track.h:274` | builder: parameter of Scale |
-| 2 | `scaley` | `app/shared/rs_track.h:274` | builder: parameter of Scale |
-| 2 | `scalez` | `app/shared/rs_track.h:274` | builder: parameter of Scale |
+| 2 | `rinfo` | `app/shared/rs_track.h:217` | builder: parameter of Render |
+| 2 | `m` | `app/shared/rs_track.h:220` | builder: parameter of Set_Transform |
+| 2 | `v` | `app/shared/rs_track.h:221` | builder: parameter of Set_Position |
+| 2 | `scene` | `app/shared/rs_track.h:222` | builder: parameter of Notify_Added |
+| 2 | `scene` | `app/shared/rs_track.h:223` | builder: parameter of Notify_Removed |
+| 2 | `index` | `app/shared/rs_track.h:225` | builder: parameter of Get_Sub_Object |
+| 2 | `subobj` | `app/shared/rs_track.h:226` | builder: parameter of Add_Sub_Object |
+| 2 | `robj` | `app/shared/rs_track.h:227` | builder: parameter of Remove_Sub_Object |
+| 2 | `name` | `app/shared/rs_track.h:228` | builder: parameter of Get_Sub_Object_By_Name |
+| 2 | `boneindex` | `app/shared/rs_track.h:229` | builder: parameter of Get_Num_Sub_Objects_On_Bone |
+| 2 | `index` | `app/shared/rs_track.h:230` | builder: parameter of Get_Sub_Object_On_Bone |
+| 2 | `boneindex` | `app/shared/rs_track.h:230` | builder: parameter of Get_Sub_Object_On_Bone |
+| 2 | `subobj` | `app/shared/rs_track.h:231` | builder: parameter of Get_Sub_Object_Bone_Index |
+| 2 | `subobj` | `app/shared/rs_track.h:232` | builder: parameter of Add_Sub_Object_To_Bone |
+| 2 | `bone_index` | `app/shared/rs_track.h:232` | builder: parameter of Add_Sub_Object_To_Bone |
+| 2 | `bname` | `app/shared/rs_track.h:233` | builder: parameter of Remove_Sub_Objects_From_Bone |
+| 2 | `motion` | `app/shared/rs_track.h:235` | builder: parameter of Set_Animation |
+| 2 | `frame` | `app/shared/rs_track.h:235` | builder: parameter of Set_Animation |
+| 2 | `anim_mode` | `app/shared/rs_track.h:235` | builder: parameter of Set_Animation |
+| 2 | `bone_index` | `app/shared/rs_track.h:237` | builder: parameter of Get_Bone_Name |
+| 2 | `bonename` | `app/shared/rs_track.h:238` | builder: parameter of Get_Bone_Index |
+| 2 | `bonename` | `app/shared/rs_track.h:239` | builder: parameter of Get_Bone_Transform |
+| 2 | `boneindex` | `app/shared/rs_track.h:240` | builder: parameter of Get_Bone_Transform |
+| 2 | `bindex` | `app/shared/rs_track.h:241` | builder: parameter of Capture_Bone |
+| 2 | `bindex` | `app/shared/rs_track.h:242` | builder: parameter of Release_Bone |
+| 2 | `bindex` | `app/shared/rs_track.h:243` | builder: parameter of Is_Bone_Captured |
+| 2 | `bindex` | `app/shared/rs_track.h:244` | builder: parameter of Control_Bone |
+| 2 | `objtm` | `app/shared/rs_track.h:244` | builder: parameter of Control_Bone |
+| 2 | `world_space_translation` | `app/shared/rs_track.h:244` | builder: parameter of Control_Bone |
+| 2 | `raytest` | `app/shared/rs_track.h:245` | builder: parameter of Cast_Ray |
+| 2 | `boxtest` | `app/shared/rs_track.h:246` | builder: parameter of Cast_AABox |
+| 2 | `boxtest` | `app/shared/rs_track.h:247` | builder: parameter of Cast_OBBox |
+| 2 | `boxtest` | `app/shared/rs_track.h:248` | builder: parameter of Intersect_AABox |
+| 2 | `boxtest` | `app/shared/rs_track.h:249` | builder: parameter of Intersect_OBBox |
+| 2 | `Intersection` | `app/shared/rs_track.h:250` | builder: parameter of Intersect |
+| 2 | `Final_Result` | `app/shared/rs_track.h:250` | builder: parameter of Intersect |
+| 2 | `Intersection` | `app/shared/rs_track.h:251` | builder: parameter of Intersect_Sphere |
+| 2 | `Final_Result` | `app/shared/rs_track.h:251` | builder: parameter of Intersect_Sphere |
+| 2 | `Intersection` | `app/shared/rs_track.h:252` | builder: parameter of Intersect_Sphere_Quick |
+| 2 | `Final_Result` | `app/shared/rs_track.h:252` | builder: parameter of Intersect_Sphere_Quick |
+| 2 | `sphere` | `app/shared/rs_track.h:254` | builder: parameter of Get_Obj_Space_Bounding_Sphere |
+| 2 | `box` | `app/shared/rs_track.h:255` | builder: parameter of Get_Obj_Space_Bounding_Box |
+| 2 | `camera` | `app/shared/rs_track.h:257` | builder: parameter of Prepare_LOD |
+| 2 | `lod` | `app/shared/rs_track.h:264` | builder: parameter of Set_LOD_Level |
+| 2 | `bias` | `app/shared/rs_track.h:267` | builder: parameter of Set_LOD_Bias |
+| 2 | `screen_area` | `app/shared/rs_track.h:268` | builder: parameter of Calculate_Cost_Value_Arrays |
+| 2 | `values` | `app/shared/rs_track.h:268` | builder: parameter of Calculate_Cost_Value_Arrays |
+| 2 | `costs` | `app/shared/rs_track.h:268` | builder: parameter of Calculate_Cost_Value_Arrays |
+| 2 | `generator` | `app/shared/rs_track.h:269` | builder: parameter of Create_Decal |
+| 2 | `decal_id` | `app/shared/rs_track.h:270` | builder: parameter of Delete_Decal |
+| 2 | `value` | `app/shared/rs_track.h:271` | builder: parameter of Set_User_Data |
+| 2 | `recursive` | `app/shared/rs_track.h:271` | builder: parameter of Set_User_Data |
+| 2 | `scale` | `app/shared/rs_track.h:272` | builder: parameter of Scale |
+| 2 | `scalex` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
+| 2 | `scaley` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
+| 2 | `scalez` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
 | 2 | `state` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
 | 2 | `bone_path` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
 | 2 | `robj` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
@@ -33758,11 +33792,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Contains` | `app/common/unknown_navlist.h:43` | agree qwen+sonnet: what it does |
 | 3 | `CurrentIndex` | `app/common/unknown_navlist.h:47` | agree qwen+sonnet; was Index: what it holds |
 | 3 | `RateClass` | `app/common/unknown_rate.h:21` | agree qwen+sonnet; was Unknown_RateClass: neutral placeholder (D10) |
-| 3 | `RSAKeyClass` | `app/common/unknown_rsakey.h:30` | agree qwen+sonnet: what it holds |
-| 3 | `Modulus` | `app/common/unknown_rsakey.h:148` | agree qwen+sonnet: what it holds |
-| 3 | `PrivateExponent` | `app/common/unknown_rsakey.h:150` | agree qwen+sonnet; was Unknown200 |
-| 3 | `PrimeP` | `app/common/unknown_rsakey.h:151` | agree qwen+sonnet; was Unknown300 |
-| 3 | `PrimeQ` | `app/common/unknown_rsakey.h:152` | agree qwen+sonnet; was Unknown400 |
+| 3 | `RSAKeyClass` | `app/common/unknown_rsakey.h:31` | agree qwen+sonnet: what it holds |
+| 3 | `Modulus` | `app/common/unknown_rsakey.h:80` | agree qwen+sonnet: what it holds |
+| 3 | `PrivateExponent` | `app/common/unknown_rsakey.h:82` | agree qwen+sonnet; was Unknown200 |
+| 3 | `PrimeP` | `app/common/unknown_rsakey.h:83` | agree qwen+sonnet; was Unknown300 |
+| 3 | `PrimeQ` | `app/common/unknown_rsakey.h:84` | agree qwen+sonnet; was Unknown400 |
 | 3 | `Code` | `app/common/unknown_verb.cpp:9` | agree qwen+sonnet: what it holds |
 | 3 | `Name` | `app/common/unknown_verb.cpp:10` | agree qwen+sonnet: what it holds |
 | 3 | `VerbNames` | `app/common/unknown_verb.cpp:14` | agree qwen+sonnet: what it holds |
@@ -34419,27 +34453,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Result` | `app/shared/auxdata/delta_time.cpp:104` | agree qwen+sonnet; was Seconds: describes what it does |
 | 3 | `DeltaQueueVisitorClass` | `app/shared/auxdata/delta_visitor.cpp:6` | agree qwen+sonnet: neutral, what it does (D10) |
 | 3 | `TreeCodecHolderClass::Holder` | `app/shared/auxdata/encode.cpp:469` | agree qwen+sonnet |
-| 3 | `Write` | `app/shared/auxdata/encode.h:63` | agree qwen+sonnet: describes what it does |
-| 3 | `Lists` | `app/shared/auxdata/encode.h:65` | agree qwen+sonnet: describes what it does |
-| 3 | `UpdateCollectorClass` | `app/shared/auxdata/encode.h:78` | agree qwen+sonnet; was DeltaCollectorClass: describes what it does |
-| 3 | `Policy` | `app/shared/auxdata/encode.h:89` | agree qwen+sonnet: describes what it does |
-| 3 | `LeafRecordClass` | `app/shared/auxdata/encode.h:105` | agree qwen+sonnet: describes what it does |
-| 3 | `CompoundRecordClass` | `app/shared/auxdata/encode.h:118` | agree qwen+sonnet: describes what it does |
-| 3 | `Get_Bits` | `app/shared/auxdata/encode.h:133` | agree qwen+sonnet: describes what it does |
-| 3 | `Compound` | `app/shared/auxdata/encode.h:144` | agree qwen+sonnet: describes what it does |
-| 3 | `Whole` | `app/shared/auxdata/encode.h:148` | agree qwen+sonnet: describes what it does |
-| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:152` | agree qwen+sonnet: describes what it does |
-| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:155` | agree qwen+sonnet |
-| 3 | `Get_Total_Size` | `app/shared/auxdata/encode.h:157` | agree qwen+sonnet; was Unknown_Sum |
-| 3 | `Write_All` | `app/shared/auxdata/encode.h:158` | agree qwen+sonnet; was Unknown_All |
-| 3 | `Buffer` | `app/shared/auxdata/encode.h:196` | agree qwen+sonnet: describes what it does |
-| 3 | `Failed` | `app/shared/auxdata/encode.h:198` | agree qwen+sonnet; was Error: describes what it does |
-| 3 | `TreeCodecHolderClass` | `app/shared/auxdata/encode.h:203` | agree qwen+sonnet: describes what it does |
-| 3 | `TreeCodecHolderClass` | `app/shared/auxdata/encode.h:206` | agree qwen+sonnet |
-| 3 | `Holder` | `app/shared/auxdata/encode.h:208` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Codec` | `app/shared/auxdata/encode.h:210` | agree qwen+sonnet: describes what it does |
-| 3 | `TheRecordCodec` | `app/shared/auxdata/encode.h:213` | agree qwen+sonnet; was RecordCodec: describes what it does |
-| 3 | `Get_Tree_Codec` | `app/shared/auxdata/encode.h:214` | agree qwen+sonnet: describes what it does |
+| 3 | `Write` | `app/shared/auxdata/encode.h:52` | agree qwen+sonnet: describes what it does |
+| 3 | `Lists` | `app/shared/auxdata/encode.h:54` | agree qwen+sonnet: describes what it does |
+| 3 | `UpdateCollectorClass` | `app/shared/auxdata/encode.h:67` | agree qwen+sonnet; was DeltaCollectorClass: describes what it does |
+| 3 | `Policy` | `app/shared/auxdata/encode.h:78` | agree qwen+sonnet: describes what it does |
+| 3 | `LeafRecordClass` | `app/shared/auxdata/encode.h:94` | agree qwen+sonnet: describes what it does |
+| 3 | `CompoundRecordClass` | `app/shared/auxdata/encode.h:107` | agree qwen+sonnet: describes what it does |
+| 3 | `Get_Bits` | `app/shared/auxdata/encode.h:122` | agree qwen+sonnet: describes what it does |
+| 3 | `Compound` | `app/shared/auxdata/encode.h:133` | agree qwen+sonnet: describes what it does |
+| 3 | `Whole` | `app/shared/auxdata/encode.h:137` | agree qwen+sonnet: describes what it does |
+| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:154` | agree qwen+sonnet: describes what it does |
+| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:157` | agree qwen+sonnet |
+| 3 | `Get_Total_Size` | `app/shared/auxdata/encode.h:159` | agree qwen+sonnet; was Unknown_Sum |
+| 3 | `Write_All` | `app/shared/auxdata/encode.h:160` | agree qwen+sonnet; was Unknown_All |
+| 3 | `Buffer` | `app/shared/auxdata/encode.h:198` | agree qwen+sonnet: describes what it does |
+| 3 | `Failed` | `app/shared/auxdata/encode.h:200` | agree qwen+sonnet; was Error: describes what it does |
+| 3 | `TreeCodecHolderClass` | `app/shared/auxdata/encode.h:205` | agree qwen+sonnet: describes what it does |
+| 3 | `TreeCodecHolderClass` | `app/shared/auxdata/encode.h:208` | agree qwen+sonnet |
+| 3 | `Holder` | `app/shared/auxdata/encode.h:210` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Codec` | `app/shared/auxdata/encode.h:212` | agree qwen+sonnet: describes what it does |
+| 3 | `TheRecordCodec` | `app/shared/auxdata/encode.h:215` | agree qwen+sonnet; was RecordCodec: describes what it does |
+| 3 | `Get_Tree_Codec` | `app/shared/auxdata/encode.h:216` | agree qwen+sonnet: describes what it does |
 | 3 | `FormulaEntryClass` | `app/shared/auxdata/formula_entry.h:11` | agree qwen+sonnet; was UIManuEntryClass: neutral (D10) |
 | 3 | `Read_String` | `app/shared/auxdata/linearbu.h:30` | agree qwen+sonnet: describes what it does |
 | 3 | `Write` | `app/shared/auxdata/linearbu.h:31` | agree qwen+sonnet: describes what it does |
@@ -34465,13 +34499,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `AlwaysTrueConditionClass` | `app/shared/auxdata/policy.h:73` | agree qwen+sonnet; was PolicyAlwaysClass: describes what it does |
 | 3 | `Pattern` | `app/shared/auxdata/policy.h:94` | agree qwen+sonnet: describes what it does |
 | 3 | `Action` | `app/shared/auxdata/policy.h:95` | agree qwen+sonnet: after the assert's parameter action (policy.cpp) |
-| 3 | `Get_Condition` | `app/shared/auxdata/policy.h:116` | agree qwen+sonnet: describes what it does |
-| 3 | `Add_Rule` | `app/shared/auxdata/policy.h:117` | agree qwen+sonnet: describes what it does |
-| 3 | `Rules` | `app/shared/auxdata/policy.h:120` | agree qwen+sonnet: describes what it does |
-| 3 | `Compile_Rules` | `app/shared/auxdata/policy.h:130` | agree qwen+sonnet: describes what it does |
-| 3 | `Find_Rule` | `app/shared/auxdata/policy.h:131` | agree qwen+sonnet: describes what it does |
-| 3 | `Merge_Rules` | `app/shared/auxdata/policy.h:132` | agree qwen+sonnet: describes what it does |
-| 3 | `Conditions` | `app/shared/auxdata/policy.h:153` | agree qwen+sonnet; was Entries: describes what it does |
+| 3 | `Conditions` | `app/shared/auxdata/policy.h:121` | agree qwen+sonnet; was Entries: describes what it does |
+| 3 | `Get_Condition` | `app/shared/auxdata/policy.h:131` | agree qwen+sonnet: describes what it does |
+| 3 | `Add_Rule` | `app/shared/auxdata/policy.h:132` | agree qwen+sonnet: describes what it does |
+| 3 | `Rules` | `app/shared/auxdata/policy.h:135` | agree qwen+sonnet: describes what it does |
+| 3 | `Compile_Rules` | `app/shared/auxdata/policy.h:145` | agree qwen+sonnet: describes what it does |
+| 3 | `Find_Rule` | `app/shared/auxdata/policy.h:146` | agree qwen+sonnet: describes what it does |
+| 3 | `Merge_Rules` | `app/shared/auxdata/policy.h:147` | agree qwen+sonnet: describes what it does |
 | 3 | `Create_State` | `app/shared/auxdata/policy.h:164` | agree qwen+sonnet; was Make_State: describes what it does |
 | 3 | `Condition` | `app/shared/auxdata/policy.h:181` | agree qwen+sonnet: describes what it does |
 | 3 | `IncludeAllRuleSetClass` | `app/shared/auxdata/policy.h:188` | agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does |
@@ -34690,17 +34724,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `KVAccessorClass` | `app/shared/kv_accessor.h:17` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp); the class name describes it |
 | 3 | `Clone` | `app/shared/kv_accessor.h:23` | agree qwen+sonnet: describes what it does |
 | 3 | `KVFrameAccessorClass` | `app/shared/kv_encoder.cpp:20` | agree qwen+sonnet: what it does |
-| 3 | `MatrixElementKeys` | `app/shared/kv_encoder.cpp:38` | agree qwen+sonnet; was Matrix_Keys: what it holds |
+| 3 | `MatrixElementKeys` | `app/shared/kv_encoder.cpp:45` | agree qwen+sonnet; was Matrix_Keys: what it holds |
 | 3 | `Add_Vector3_Elements` | `app/shared/kv_encoder.h:32` | agree qwen+sonnet: what it does |
 | 3 | `Add_Matrix3D_Elements` | `app/shared/kv_encoder.h:33` | agree qwen+sonnet: what it does |
 | 3 | `Add_Filter_Prefix` | `app/shared/kv_encoder.h:52` | agree qwen+sonnet; was Add_Exclude: what it does |
 | 3 | `Clear_Filter_Prefixes` | `app/shared/kv_encoder.h:53` | agree qwen+sonnet; was Clear_Excludes: what it does |
 | 3 | `Join_Prefixes` | `app/shared/kv_encoder_base.cpp:8` | agree qwen+sonnet; was Unknown_Join |
-| 3 | `KVPointerAccessorClass` | `app/shared/kv_encoder_base.h:33` | agree qwen+sonnet: what it does |
-| 3 | `Flags` | `app/shared/kv_encoder_base.h:51` | agree qwen+sonnet: after the asserts' FlagList |
-| 3 | `KVEncoderBaseClass` | `app/shared/kv_encoder_base.h:57` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_encoder_base.cpp |
-| 3 | `KVEncoderBaseClass` | `app/shared/kv_encoder_base.h:60` | agree qwen+sonnet |
-| 3 | `Add_Pointer` | `app/shared/kv_encoder_base.h:99` | agree qwen+sonnet: what it does |
+| 3 | `KVPointerAccessorClass` | `app/shared/kv_encoder_base.h:30` | agree qwen+sonnet: what it does |
+| 3 | `Flags` | `app/shared/kv_encoder_base.h:48` | agree qwen+sonnet: after the asserts' FlagList |
+| 3 | `KVEncoderBaseClass` | `app/shared/kv_encoder_base.h:54` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_encoder_base.cpp |
+| 3 | `KVEncoderBaseClass` | `app/shared/kv_encoder_base.h:57` | agree qwen+sonnet |
+| 3 | `Add_Pointer` | `app/shared/kv_encoder_base.h:94` | agree qwen+sonnet: what it does |
 | 3 | `KVListClass` | `app/shared/kv_list_core.h:35` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_list.cpp |
 | 3 | `KeyEqual` | `app/shared/kv_list_core.h:52` | agree qwen+sonnet: describes what it does (the SGI documentation's eqstr) |
 | 3 | `KVPairClass` | `app/shared/kv_pair.h:25` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_pair.cpp |
@@ -35286,7 +35320,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2647 |
+| thunk confirmed | 2651 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1000 |
@@ -35392,7 +35426,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Activate` | `app/client/ui_verb.h:45` |
 | probable | `Activate_Render_State` | `app/shared/rs_track.h:286` |
 | probable | `Activate_Render_State` | `app/shared/rs_track.h:287` |
-| probable | `Add_Accessor` | `app/shared/kv_encoder_base.h:76` |
+| probable | `Add_Accessor` | `app/shared/kv_encoder_base.h:73` |
 | probable | `Add_Camera_Mode` | `app/client/soptions.h:49` |
 | probable | `Add_Child` | `app/shared/auxdata/delta.h:136` |
 | probable | `Add_Gadget` | `app/client/gadget_list_manager.h:43` |
@@ -35579,10 +35613,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Find_Static_Sort_List` | `app/client/intrface.h:77` |
 | probable | `First` | `app/common/chartemplate.h:40` |
 | probable | `First` | `app/shared/auxdata/name.h:39` |
-| probable | `Flags_Get` | `app/shared/kv_encoder_base.h:67` |
-| probable | `Flags_Pop` | `app/shared/kv_encoder_base.h:70` |
-| probable | `Flags_Push` | `app/shared/kv_encoder_base.h:69` |
-| probable | `Flags_Set` | `app/shared/kv_encoder_base.h:68` |
+| probable | `Flags_Get` | `app/shared/kv_encoder_base.h:64` |
+| probable | `Flags_Pop` | `app/shared/kv_encoder_base.h:67` |
+| probable | `Flags_Push` | `app/shared/kv_encoder_base.h:66` |
+| probable | `Flags_Set` | `app/shared/kv_encoder_base.h:65` |
 | probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
 | probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
 | probable | `Font32Bit::Print_String` | `app/client/font32bit.cpp:436` |
@@ -35718,7 +35752,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_State` | `app/client/extrap.h:290` |
 | probable | `Get_Static_Shadow_Texture_Manager` | `app/shared/proj_man.h:158` |
 | probable | `Get_String` | `app/client/textgadg.h:61` |
-| probable | `Get_Sub_Object` | `app/shared/rs_track.h:226` |
+| probable | `Get_Sub_Object` | `app/shared/rs_track.h:225` |
 | probable | `Get_Table` | `app/shared/lookup_table.h:56` |
 | probable | `Get_Target` | `app/shared/gclass.h:82` |
 | probable | `Get_Target_Object` | `app/client/sclient_views.h:527` |
@@ -35779,7 +35813,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Insert` | `app/shared/unknown_px_callbacks.h:31` |
 | probable | `Install_Control_Keys` | `app/client/intrface.h:71` |
 | probable | `Install_Control_Keys` | `app/client/pdaint.h:57` |
-| probable | `Intersect_Sphere_Quick` | `app/shared/rs_track.h:253` |
+| probable | `Intersect_Sphere_Quick` | `app/shared/rs_track.h:252` |
 | probable | `Is_Active` | `app/client/map_pip.h:60` |
 | probable | `Is_Attachment` | `app/client/co.h:247` |
 | probable | `Is_Client_Side` | `app/client/co.h:366` |
@@ -35930,8 +35964,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Play_Sound` | `app/client/ui_mesh.h:67` |
 | probable | `PlayerOptionsInterface::Update_Players` | `app/client/ui_playeropt.cpp:222` |
 | probable | `Position_Thumb` | `app/client/gd_slider.h:44` |
-| probable | `Prefix_Pop` | `app/shared/kv_encoder_base.h:65` |
-| probable | `Prefix_Set` | `app/shared/kv_encoder_base.h:66` |
+| probable | `Prefix_Pop` | `app/shared/kv_encoder_base.h:62` |
+| probable | `Prefix_Set` | `app/shared/kv_encoder_base.h:63` |
 | probable | `Print_String` | `app/client/font32bit.h:35` |
 | probable | `Process` | `app/client/client_lego_impl.h:49` |
 | probable | `Process` | `app/client/client_lego_impl.h:90` |
@@ -36340,7 +36374,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x458AE0` | `app/shared/rs_track.h:135` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
 | probable | `x4A4A30` | `app/shared/auxdata/bitset.h:28` |
-| probable | `x4B40F0` | `app/shared/kv_encoder_base.h:64` |
+| probable | `x4B40F0` | `app/shared/kv_encoder_base.h:61` |
 | probable | `x4D5F10` | `app/shared/attrib_dir.h:241` |
 | probable | `x4E9D40` | `app/shared/ini_manager.h:35` |
 | probable | `x50CCF0` | `app/client/scriptedmovie.h:73` |
