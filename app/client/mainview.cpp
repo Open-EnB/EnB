@@ -45,8 +45,8 @@ bool DopplerEnabled;			// NAME 3 agree qwen+sonnet; was Unknown_C404F8: neutral 
 
 
 #include "mainview_orbital_callback.h"	// MainViewOrbitalCallbackClass (table 0xAED01C), the orbitals' callback: its slots
-inline SimpleSceneClass *MainViewOrbitalCallbackClass::Unknown_00() { return(View->Unknown_74()); }	// 0x50C2B0  // NAME 1 neutral: the orbital scene
-inline unsigned MainViewOrbitalCallbackClass::Unknown_04() { return(View->Sector); }			// 0x50C2D0 (the sector)  // NAME 1 neutral: the sector
+inline SimpleSceneClass *MainViewOrbitalCallbackClass::Get_Orbital_Scene() { return(View->Unknown_74()); }	// 0x50C2B0  // NAME 2 builder; was Unknown_00
+inline unsigned MainViewOrbitalCallbackClass::Get_Sector() { return(View->Sector); }			// 0x50C2D0  // NAME 2 builder; was Unknown_04
 
 
 

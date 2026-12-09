@@ -18,15 +18,23 @@ class CameraClass;
 class INIClass;
 class Curve1DClass;
 class RenderObjClass;
-class MainViewOrbitalCallbackClass;
+class SimpleSceneClass;
 class OrbitalObjectClass;
+
+// what the manager asks the view that owns it (mainview.cpp and scriptedmovie.cpp each derive one; no destructor slot)
+class OrbitalManagerViewInterfaceClass	// NAME 5 thunk probable: the constructor 0x4F3250's parameter; the member ViewInterface
+{
+public:
+	virtual SimpleSceneClass *Get_Orbital_Scene() = 0;	// +0x00  // NAME 2 builder; was Unknown_00
+	virtual unsigned Get_Sector() = 0;					// +0x04 (the number in orbital%04d.ini / light_sector%04d.ini)  // NAME 2 builder; was Unknown_04
+};
 
 // the sector's orbitals (planets, suns): their objects in the orbital scene, the sun and sky light they give, the
 // sector's light rig from light_sector%04d.ini (the main view's +0x140, 0x1D4 bytes; constructor 0x4F3250)
 class OrbitalManagerClass  // NAME 5 thunk probable; was OrbitalManager: 3 of 9 slots land, chance 2e-06 (FS 2026-12-04)
 {
 public:
-	OrbitalManagerClass(SpaceClientClass *client, MainViewOrbitalCallbackClass *callback);	// 0x4F3250 (0x1D4 bytes; the main view's 0x50BA60)  // NAME 3 agree qwen+sonnet [client 1 neutral, callback 1 neutral]: what 0x50BA60 passes
+	OrbitalManagerClass(ClientClass *client, OrbitalManagerViewInterfaceClass *view_interface);	// 0x4F3250 (0x1D4 bytes; the main view's 0x50BA60, the scripted movie's 0x804CA0)  // NAME 5 thunk probable [client 2, view_interface 2]: both parameter types, 1 slot, 22 names, chance 0.0081
 	~OrbitalManagerClass();									// 0x4F4FD0 (the main view's Shutdown 0x50C2F0)  // NAME 5 thunk probable
 	void Unknown_4F3310();								// 0x4F3310 (the orbitals out of the scene, the light back to none)  // NAME 1 neutral
 	void Load_Orbitals(INIClass &ini);				// 0x4F34C0 (0x513700: orbital%04d.ini when it loaded)  // NAME 3 agree qwen+sonnet [ini 1 neutral]; was Unknown_4F34C0: what it gets
@@ -63,7 +71,7 @@ public:
 	Vector3 UnknownD8[5];								// +0xD8 ([LIGHTS] KEY, RKEY, CAMERA, RCAMERA: X, Y, Z)
 	Vector3 Unknown114[5];								// +0x114 ([PICKER] PK, PRK, PC, PRC, PA: X, Y, Z)
 	Vector2 QMCSamples[16];								// +0x150 (QMC samples over the sun's sphere)	// NAME 3 agree qwen+sonnet; was Unknown150
-	MainViewOrbitalCallbackClass *ViewInterface;		// +0x1D0  // NAME 5 assert: orbitalmanager.cpp l.294
+	OrbitalManagerViewInterfaceClass *ViewInterface;	// +0x1D0  // NAME 5 assert: orbitalmanager.cpp l.294
 };
 
 #endif

@@ -25,7 +25,7 @@
 #include "..\client\unknown_75b7b0.h"
 
 
-#include "..\client\mainview_orbital_callback.h"	// MainViewOrbitalCallbackClass: the main view's callback (table 0xAED01C), its two slots
+// (the view interface is OrbitalManagerViewInterfaceClass, in orbitalmanager.h)
 
 
 
@@ -198,9 +198,9 @@ void OrbitalObjectClass::Update(CameraClass *camera, float time)
 }
 
 
-OrbitalManagerClass::OrbitalManagerClass(SpaceClientClass *client, MainViewOrbitalCallbackClass *callback) :
+OrbitalManagerClass::OrbitalManagerClass(ClientClass *client, OrbitalManagerViewInterfaceClass *view_interface) :
 	Client(client),
-	ViewInterface(callback)
+	ViewInterface(view_interface)
 {
 	Unknown_4F3310();
 	QMCSamplingClass sampler(2);
@@ -292,7 +292,7 @@ OrbitalManagerClass::OrbitalManagerClass(SpaceClientClass *client, MainViewOrbit
 void OrbitalManagerClass::Unknown_4F3310()
 {
 	G_ASSERT(ViewInterface);
-	SimpleSceneClass *scene = ViewInterface->Unknown_00();
+	SimpleSceneClass *scene = ViewInterface->Get_Orbital_Scene();  // NAME 2 builder
 	for (std::vector<OrbitalObjectClass *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {  // NAME 1 neutral
 		OrbitalObjectClass *orb = *it;  // NAME 2 builder
 		if (scene != NULL) {
@@ -334,7 +334,7 @@ void OrbitalManagerClass::Unknown_4F3310()
 void OrbitalManagerClass::Load_Orbitals(INIClass &ini)
 {
 	G_ASSERT(ViewInterface);
-	SimpleSceneClass *OrbitalScene = ViewInterface->Unknown_00();
+	SimpleSceneClass *OrbitalScene = ViewInterface->Get_Orbital_Scene();  // NAME 5 assert: 'OrbitalScene' l.338
 	G_ASSERT(OrbitalScene);
 	SplineDatabaseClass *splines = Client->SplineDatabase;
 	char name[100];
@@ -389,7 +389,7 @@ bool OrbitalManagerClass::Load_Lights(INIClass *ini)
 {
 	G_ASSERT(ViewInterface);
 	char filename[64];
-	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Unknown_04());
+	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Get_Sector());
 	INIClass light_ini(filename);
 	if (light_ini.Is_Loaded()) {
 		Unknown_4F38E0(light_ini);
@@ -506,7 +506,7 @@ void OrbitalManagerClass::Unknown_4F3EF0()
 	ini.Put_Float("PICKER", "PAY", Unknown114[4].Y);
 	ini.Put_Float("PICKER", "PAZ", Unknown114[4].Z);
 	char filename[64];
-	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Unknown_04());
+	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Get_Sector());
 	ini.Save(filename);
 }
 

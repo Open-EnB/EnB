@@ -1610,14 +1610,14 @@ bool ScriptedMovieViewClass::Unknown_804A70(ScriptedMovieLineClass *params)
 
 
 
-// the scripted movie's orbital callback (8 bytes, table 0xB07CFC), laid out as mainview_orbital_callback.h's MainViewOrbitalCallbackClass
-// (OrbitalManager takes that type: Create_Orbital casts to it)
-class ScriptedMovieOrbitalCallbackClass	// NAME 1: neutral (D10)
+// the scripted movie's orbital callback (8 bytes, table 0xB07CFC), the main view's
+// MainViewOrbitalCallbackClass's counterpart
+class ScriptedMovieOrbitalCallbackClass : public OrbitalManagerViewInterfaceClass	// NAME 1: neutral (D10)
 {
 public:
 	ScriptedMovieOrbitalCallbackClass(ScriptedMovieViewClass *view) : View(view) {}	// NAME 1 [view]: neutral
-	virtual SimpleSceneClass *Unknown_00() { return(View->OrbitalScene); }	// 0x804FC0
-	virtual unsigned Unknown_04() { return(View->Unknown138); }			// 0x804FE0 (the orbital%04d.ini number)
+	virtual SimpleSceneClass *Get_Orbital_Scene() { return(View->OrbitalScene); }	// 0x804FC0  // NAME 2 builder; was Unknown_00
+	virtual unsigned Get_Sector() { return(View->Unknown138); }			// 0x804FE0 (the orbital%04d.ini number)  // NAME 2 builder; was Unknown_04
 	ScriptedMovieViewClass *View;							// +0x04  // NAME 2: what it holds
 };
 
@@ -1627,7 +1627,7 @@ bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 {
 
 	G_ASSERT(OrbitalManager == NULL);
-	OrbitalManager = new ::OrbitalManagerClass((SpaceClientClass *)Get_Client(), (MainViewOrbitalCallbackClass *)new ScriptedMovieOrbitalCallbackClass(this));
+	OrbitalManager = new ::OrbitalManagerClass(Get_Client(), new ScriptedMovieOrbitalCallbackClass(this));
 
 	G_ASSERT(OrbitalManager != NULL);
 	G_ASSERT(OrbitalScene == NULL);

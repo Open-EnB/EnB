@@ -25311,8 +25311,8 @@
  },
  {
   "address": "0x4F3250",
-  "symbol": "??0OrbitalManagerClass@@QAE@PAVSpaceClientClass@@PAVMainViewOrbitalCallbackClass@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class OrbitalManagerClass (was OrbitalManager) lands in 3 of 9 slots, chance 2e-06 (probable)",
+  "symbol": "??0OrbitalManagerClass@@QAE@PAVClientClass@@PAVOrbitalManagerViewInterfaceClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class OrbitalManagerClass (was OrbitalManager) lands in 3 of 9 slots, chance 2e-06 (probable); both parameter types: near at 0x40E9B7, 22 names, chance 0.0081 (SM1, 2026-12-08)",
   "kind": "function",
   "replaces": "??0OrbitalManager@@QAE@PAVSpaceClientClass@@PAVMainViewOrbitalCallbackClass@@@Z"
  },
