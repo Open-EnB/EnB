@@ -42,8 +42,8 @@ public:
 	mutable std::string Text;			// +0x10 what Get returns  // NAME 2: what it holds
 };
 
-// The accessor for an array (0x4C3110 for float: avatar_desc.cpp's weights)
-inline KVStringAccessorClass *Make_Array_Accessor(float *array, unsigned int capacity, char separator)  // NAME 2 builder [array 2, capacity 2, separator 2]: what it does
+// The accessor for an array (0x4C3110 for float: avatar_desc.cpp's weights; a function template, notes below)
+template <class T> KVStringAccessorClass *Make_Array_Accessor(T *array, unsigned int capacity, char separator)  // NAME 2 builder [array 2, capacity 2, separator 2]: what it does
 {
 	return new KVArrayAccessorClass(array, capacity, separator);
 }
@@ -111,4 +111,10 @@ inline const char *KVArrayAccessorClass::Get() const
 **	a template KVArrayAccessorClass<T> puts append(n, c) and find(c, pos) there (folded), a plain class's
 **	members are bound in the normal pass (read from memory, as the client). A probe instantiating
 **	append(n, c) from an ordinary function above showed the same switch.
+**
+**	Make_Array_Accessor is a function template (run 2026-12-09, FOB; VC6 mangles its instance as a plain
+**	function): the client emits it and the class's virtuals (Get, Set, Clone, substr, the destructors,
+**	0x4C3110-0x4C3BE0) among the template instances behind Convert_Names, where an instance first
+**	references the vtable; a plain inline puts them after the visitor, its first caller. The class stays
+**	plain, so Get and Set still read npos from memory.
 */
