@@ -3,7 +3,7 @@
 #include "..\sclient.h"
 #include "..\..\packets\pkitemstate.h"
 #include "..\..\shared\auth_product.h"
-// (the ship id through the inline ClientClass::Get_Ship_ID: an inline layer the client spends)	// device (D302): inline-layer, holds 0x52B160 (SpaceClient->ShipID read directly loses it; no client name, no out-of-line copy)
+// (the ship id through ClientClass::Get_Ship_ID, a one-member accessor: real code, lever 3, D246 2026-12-09, provisional; 0x52B160 needs it)
 
 RefCountPtr<ClientItemPropertyOptionAutoFireClass> ClientItemPropertyOptionAutoFireClass::Create(SpaceClientClass *space_client, const RefCountPtr<InvDataClass> &data, int slot)
 {

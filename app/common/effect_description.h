@@ -74,10 +74,10 @@ public:
 	void Read(PacketClass *raw);																		// 0x834F80  // NAME 2: as the packets'
 	std::string Get_Summary() const;																	// 0x834FC0 (one of the '#'-joined summary_strings)  // NAME 2: the client's 'summary_strings'
 	void Set_Summary(const std::string &summary);														// 0x834FF0  // NAME 2: the client's 'summary_strings'
-	bool Is_Group() const { return(Flags.Group); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown1
-	bool Is_AOE() const { return(Flags.AOE); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown2
-	bool Is_Pointblank() const { return(Flags.Pointblank); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown3
-	bool Has_Target() const { return(Flags.Target != 0); }		// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown4
+	bool Is_Group() const { return(Flags.Group); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown1
+	bool Is_AOE() const { return(Flags.AOE); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown2
+	bool Is_Pointblank() const { return(Flags.Pointblank); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown3
+	bool Has_Target() const { return(Flags.Target != 0); }		// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown4
 
 	EffectGeneratorUsageBF Usage;																							// +0x50 (an EffectGeneratorUsageBF: 0x83DB40 gives an activated effect the duration)  // NAME 3 agree qwen+sonnet: the client's enum
 	ItemEffectFlagsStruct Flags;																		// +0x54  // NAME 3 agree qwen+sonnet: what it is
