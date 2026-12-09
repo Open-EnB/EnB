@@ -315,38 +315,6 @@ float HeightMapClass::Get_Height(const Vector3 &pos)
 	return (h11 - h10) * ty + (1.0f - tx) * (h00 - h10) + h10;
 }
 
-/*
-** Ours (VIDTEST's land, functional): the grid clamped at the edges (the client's accessors wrap with
-** Mask), the vertex at world coordinates centred on the origin, the normal from central differences.
-*/
-float HeightMapClass::Get_Vertex_Height(int i, int j) const
-{
-	if (Wrapping) {
-		i &= Size - 1;
-		j &= Size - 1;
-	} else {
-		if (i < 0) i = 0;
-		if (i >= (int)Size) i = Size - 1;
-		if (j < 0) j = 0;
-		if (j >= (int)Size) j = Size - 1;
-	}
-	return (float)Heights[j * Size + i] * Spacing.Z;
-}
-
-Vector3 HeightMapClass::Get_Vertex(int i, int j) const
-{
-	return Vector3((i - (int)Size / 2) * Spacing.X, (j - (int)Size / 2) * Spacing.X, Get_Vertex_Height(i, j));
-}
-
-Vector3 HeightMapClass::Get_Normal(int i, int j) const
-{
-	float dx = Get_Vertex_Height(i + 1, j) - Get_Vertex_Height(i - 1, j);
-	float dy = Get_Vertex_Height(i, j + 1) - Get_Vertex_Height(i, j - 1);
-	Vector3 n(-dx, -dy, 2.0f * Spacing.X);  // NAME 2 builder
-	n.Normalize();
-	return n;
-}
-
 bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
 {
 	const Vector3 &min = boxtest.SweepMin;
@@ -657,28 +625,6 @@ unsigned char HeightMapClass::Get_Height_Byte(int x, int y)
 	return (unsigned char)Heights[((y & Mask) << Log2) + (x & Mask)];
 }
 
-float HeightMapClass::Get_Height(float x, float y) const
-{
-	float fx = x / Spacing.X + (int)Size / 2;  // NAME 2 builder
-	float fy = y / Spacing.X + (int)Size / 2;  // NAME 2 builder
-	int i = (int)floor(fx);
-	int j = (int)floor(fy);
-	float tx = fx - i;
-	float ty = fy - j;
-	float h00 = Get_Vertex_Height(i, j);
-	float h10 = Get_Vertex_Height(i + 1, j);
-	float h01 = Get_Vertex_Height(i, j + 1);
-	float h11 = Get_Vertex_Height(i + 1, j + 1);
-	return (h00 * (1.0f - tx) + h10 * tx) * (1.0f - ty) + (h01 * (1.0f - tx) + h11 * tx) * ty;
-}
-
-void HeightMapClass::Sample(Vector3 *out, float u, float v) const
-{
-	out->X = (u - 0.5f) * Spacing.X * Size;
-	out->Y = (v - 0.5f) * Spacing.X * Size;
-	out->Z = Get_Height(out->X, out->Y);
-}
-
 /*
 **	Reconstruction notes
 **
@@ -691,8 +637,8 @@ void HeightMapClass::Sample(Vector3 *out, float u, float v) const
 **	per cell over the sweep's bounds (LandClass's Cast_* forward to them through 0x46C680-0x46C6E0). Get_Triangles 0x465D30 (for
 **	the land's render) with vector<Vector3>::insert 0x4663E0. Cast_Ray clips the ray to the grid unless it wraps, then
 **	walks the cells it crosses (a 2D DDA) until a triangle is hit. The functions after the notes'
-**	"Ours" are VIDTEST's land's (functional, D42). The decorations keep the bilinear Sample(u, v)
-**	for now: the client's Sample 0x463BF0 (two triangles per cell) moves a tree 1.8 units on average
+**	"Ours" were VIDTEST's land's (functional, D42), dropped (IM1: retail's heightfield.obj has no room for
+**	them and nothing calls them; declarations kept in heightfield.h). The client's Sample 0x463BF0 (two triangles per cell) moves a tree 1.8 units on average
 **	over the river map (52 at most), and vidtest_sbs's run-to-run spread (about 1.5% of the pixels)
 **	hides whether VIDTEST.EXE's trees follow it; the draw dumps' tree positions can settle it.
 */
