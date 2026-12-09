@@ -178,8 +178,8 @@ LY_OFF(ItemBasePacketClass, Category, 0x14)	// header
 LY_OFF(ItemBasePacketClass, Subcategory, 0x18)	// header
 LY_OFF(ItemBasePacketClass, ItemType, 0x1C)	// header
 LY_OFF(ItemBasePacketClass, Name, 0x20)	// header
-LY_OFF(ItemBasePacketClass, Unknown30, 0x30)	// header
-LY_OFF(ItemBasePacketClass, Unknown40, 0x40)	// header
+LY_OFF(ItemBasePacketClass, Description, 0x30)	// header
+LY_OFF(ItemBasePacketClass, Manufacturer, 0x40)	// header
 LY_OFF(ItemBasePacketClass, Cost, 0x50)	// header
 LY_OFF(ItemBasePacketClass, MaxStack, 0x54)	// header
 LY_OFF(ItemBasePacketClass, GameBasset, 0x58)	// header
@@ -578,12 +578,12 @@ LY_SIZE(IncapacitanceDetailsPacket, 0x198)	// opcode 144 (pkincapacitancerequest
 LY_OFF(IncapacitanceDetailsPacket, Unknown0C, 0xC)	// header
 LY_OFF(IncapacitanceDetailsPacket, Desc, 0x1C)	// header
 LY_OFF(IncapacitanceDetailsPacket, Unknown128, 0x128)	// header
-LY_OFF(IncapacitanceDetailsPacket, Unknown138, 0x138)	// header
-LY_OFF(IncapacitanceDetailsPacket, Unknown148, 0x148)	// header
-LY_OFF(IncapacitanceDetailsPacket, Unknown158, 0x158)	// header
-LY_OFF(IncapacitanceDetailsPacket, Unknown168, 0x168)	// header
-LY_OFF(IncapacitanceDetailsPacket, Unknown178, 0x178)	// header
-LY_OFF(IncapacitanceDetailsPacket, Unknown188, 0x188)	// header
+LY_OFF(IncapacitanceDetailsPacket, Answer1, 0x138)	// header
+LY_OFF(IncapacitanceDetailsPacket, Answer2, 0x148)	// header
+LY_OFF(IncapacitanceDetailsPacket, Answer3, 0x158)	// header
+LY_OFF(IncapacitanceDetailsPacket, Reply1, 0x168)	// header
+LY_OFF(IncapacitanceDetailsPacket, Reply2, 0x178)	// header
+LY_OFF(IncapacitanceDetailsPacket, Reply3, 0x188)	// header
 LY_SIZE(IncapacitanceRescueConfirmationPacket, 0x1C)	// opcode 145 (pkincapacitancerequest.h)
 LY_OFF(IncapacitanceRescueConfirmationPacket, Unknown0C, 0xC)	// client
 LY_SIZE(CameraControlPacketClass, 0x18)	// opcode 146 (pkcameracontrol.h)

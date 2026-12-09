@@ -790,10 +790,10 @@ Vector3 ClientObjectClass::Unknown_2C()	// NAME 1 neutral: virtual slot +0x2C, t
 }
 
 // 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
-Unknown8CClass *ClientObjectClass::Unknown_6F5090()
+ReportList *ClientObjectClass::Unknown_6F5090()  // NAME 1 neutral: the +0x8C list
 {
 	if (!Unknown8C) {
-		Unknown8C = new Unknown8CClass;
+		Unknown8C = new ReportList;
 	}
 	return(Unknown8C);
 }

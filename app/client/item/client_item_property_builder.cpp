@@ -28,12 +28,12 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 {
 	std::string maker = Data->Unknown_688830()->Get_Builder_Name(Slot);	// NAME 1 [maker, name, maker2, value, quality, level, structure, tooltip]: neutral
 	std::string name = Item->Name;
-	std::string maker2 = Item->Unknown34;
+	std::string maker2 = Item->Manufacturer;
 	router.Route(ClientItemPropertyNameClass::Create(name));
 	router.Route(ClientItemPropertyCategoryClass::Create(Get_Item_Subcategory(Item)));
 	router.Route(ClientItemPropertyIconClass::Create(Create_Get(Item->Get_Icon_Texture())));
 	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert [template_info, value 1]: the FAIL_IF '!template_info' (l.818)
-	if (template_info->Get_Int(ITEM_INFO_TYPE, &value)) {
+	if (template_info->Get_Int(ITEM_INFO_DAMAGE_TYPE, &value)) {
 		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemPropertyTypeClass::Create(tech_level, value, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them
 	} else {
 		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemPropertyTypeClass::Create(tech_level, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type
@@ -183,9 +183,9 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 				router.Route(property);
 			}
 			break;
-		case ITEM_INFO_PROFESSION: {
+		case ITEM_INFO_PROFESSION_RESTRICTIONS: {
 			int profession = 0;
-			template_info->Get_Int(ITEM_INFO_PROFESSION, &profession);
+			template_info->Get_Int(ITEM_INFO_PROFESSION_RESTRICTIONS, &profession);
 			if (profession != 0) {
 				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialProfessionRequirementClass::Create(SpaceClient, profession);
 				router.Route(property);
@@ -409,13 +409,13 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			router.Route(property);
 			break;
 		}
-		case ITEM_INFO_RACES: {
-			int unknown = 0;
+		case ITEM_INFO_RACE_RESTRICTIONS: {
+			int race_restrictions = 0;	// NAME 2 builder; was unknown
 			int race = 0;
-			template_info->Get_Int(ITEM_INFO_RACES, &unknown);
+			template_info->Get_Int(ITEM_INFO_RACE_RESTRICTIONS, &race_restrictions);
 			template_info->Get_Int(ITEM_INFO_RACE, &race);
-			if (race != 0 || unknown != 0) {
-				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialRaceRequirementClass::Create(SpaceClient, unknown, race);
+			if (race != 0 || race_restrictions != 0) {
+				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialRaceRequirementClass::Create(SpaceClient, race_restrictions, race);  // NAME 2 builder
 				router.Route(property);
 			}
 			break;

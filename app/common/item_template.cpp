@@ -25,7 +25,7 @@ ItemTemplateClass::ItemTemplateClass(int a, int b, int c, const RefCountPtr<Item
 	Icon(0),
 	Name(name),
 	Description(m),
-	Unknown34(n),
+	Manufacturer(n),
 	GameBasset(e),
 	TechLevel(h),
 	Cost(i),

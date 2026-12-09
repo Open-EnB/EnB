@@ -2,7 +2,7 @@
 #include "relationship.h"
 
 // 0x848C80
-RelationshipClass::RelationshipClass() : Reaction((MobReactionType) 1), IsAttacking(false)	// NAME 3 agree qwen+sonnet: the class's
+RelationshipClass::RelationshipClass() : Reaction((MOBReactionEnum) 1), IsAttacking(false)	// NAME 3 agree qwen+sonnet: the class's
 {
 }
 

@@ -7,12 +7,12 @@
 **	How a mob or an NPC reacts to a player from the player's reputation with its faction, and the
 **	formation state's text converters. Client 0x835860-0x835DC0, the whole object:
 **
-**	  0x835860            FactionReputationStruct's constructor
+**	  0x835860            ReactionValue's constructor
 **	  0x835890, 0x835930  the mob reaction's Value_To_String / String_To_Value (the names 0xBA9614)
 **	  0x835980, 0x835A20  the NPC reaction's (the names 0xBA9624)
-**	  0x835A70-0x835C30   three classes of three reputation limits, alike: the constructors (-2000,
+**	  0x835A70-0x835C30   three classes of three reputation limits, alike (mob, NPC, port): the constructors (-2000,
 **	                      2000, 5000 by default) and the reaction a reputation gives
-**	  0x835C80-0x835CC0   a class of one limit
+**	  0x835C80-0x835CC0   the same for a gate, of one limit
 **	  0x835CF0-0x835D80   FormationState's Type_Name / String_To_Value / Value_To_String (the table
 **	                      0xB08A88), which KVPairTemplateClass<FormationState> calls (0x759E80, 0x75A200,
 **	                      0x759EA0)
@@ -40,14 +40,14 @@ static const char *MobReactionNames[MOB_REACTION_COUNT] = { "Attack", "Shun", "F
 static const char *NPCReactionNames[NPC_REACTION_COUNT] = { "Rude", "Shun", "Friendly", "Adoration" };	// 0xBA9624  // NAME 1: what it holds
 
 // @0x835860
-FactionReputationStruct::FactionReputationStruct(int reputation, bool can_be_lowest) :
+ReactionValue::ReactionValue(int reputation, bool can_be_lowest) :  // NAME 5 thunk confirmed [reputation 2, can_be_lowest 2]
 	Reputation(reputation),
 	CanBeLowest(can_be_lowest)
 {
 }
 
 // @0x835890
-char *Value_To_String(char *buf, int size, MobReactionType reaction)
+char *Value_To_String(char *buf, int size, MOBReactionEnum reaction)  // NAME 2 builder
 {
 	FAIL_IF(reaction < 0) return(Safe_Strncpy(buf, size, "BadReaction"));
 	FAIL_IF(reaction >= MOB_REACTION_COUNT) return(Safe_Strncpy(buf, size, "BadReaction"));
@@ -55,11 +55,11 @@ char *Value_To_String(char *buf, int size, MobReactionType reaction)
 }
 
 // @0x835930
-bool String_To_Value(const char *text, MobReactionType *reaction)
+bool String_To_Value(const char *text, MOBReactionEnum *reaction)  // NAME 2 builder [reaction 2]
 {
 	for (int i = 0; i < MOB_REACTION_COUNT; i++) {
 		if (stricmp(text, MobReactionNames[i]) == 0) {
-			*reaction = (MobReactionType)i;
+			*reaction = (MOBReactionEnum)i;
 			return(true);
 		}
 	}
@@ -67,7 +67,7 @@ bool String_To_Value(const char *text, MobReactionType *reaction)
 }
 
 // @0x835980
-char *Value_To_String(char *buf, int size, NPCReactionType reaction)
+char *Value_To_String(char *buf, int size, NPCReactionEnum reaction)  // NAME 2 builder
 {
 	FAIL_IF(reaction < 0) return(Safe_Strncpy(buf, size, "BadReaction"));
 	FAIL_IF(reaction >= NPC_REACTION_COUNT) return(Safe_Strncpy(buf, size, "BadReaction"));
@@ -75,11 +75,11 @@ char *Value_To_String(char *buf, int size, NPCReactionType reaction)
 }
 
 // @0x835A20
-bool String_To_Value(const char *text, NPCReactionType *reaction)
+bool String_To_Value(const char *text, NPCReactionEnum *reaction)  // NAME 2 builder [reaction 2]
 {
 	for (int i = 0; i < NPC_REACTION_COUNT; i++) {
 		if (stricmp(text, NPCReactionNames[i]) == 0) {
-			*reaction = (NPCReactionType)i;
+			*reaction = (NPCReactionEnum)i;
 			return(true);
 		}
 	}
@@ -87,7 +87,7 @@ bool String_To_Value(const char *text, NPCReactionType *reaction)
 }
 
 // @0x835A70
-MobReactionLimitsClass::MobReactionLimitsClass() :
+MOBReactionThresholds::MOBReactionThresholds() :  // NAME 5 thunk confirmed
 	Shun(-2000),
 	Friendly(2000),
 	Adoration(5000)
@@ -95,7 +95,7 @@ MobReactionLimitsClass::MobReactionLimitsClass() :
 }
 
 // @0x835AA0
-MobReactionLimitsClass::MobReactionLimitsClass(int shun, int friendly, int adoration) :
+MOBReactionThresholds::MOBReactionThresholds(int shun, int friendly, int adoration) :  // NAME 5 thunk confirmed [shun 2, friendly 2, adoration 2]
 	Shun(shun),
 	Friendly(friendly),
 	Adoration(adoration)
@@ -103,19 +103,19 @@ MobReactionLimitsClass::MobReactionLimitsClass(int shun, int friendly, int adora
 }
 
 // @0x835AD0
-MobReactionType MobReactionLimitsClass::Get_Reaction(const FactionReputationStruct &reputation)
+MOBReactionEnum MOBReactionThresholds::operator()(const ReactionValue &reputation) const
 {
 	if (reputation.CanBeLowest && reputation.Reputation < Shun) {
-		return((MobReactionType)0);
+		return((MOBReactionEnum)0);
 	}
 	if (reputation.Reputation < Friendly) {
-		return((MobReactionType)1);
+		return((MOBReactionEnum)1);
 	}
-	return((reputation.Reputation < Adoration) ? (MobReactionType)2 : (MobReactionType)3);
+	return((reputation.Reputation < Adoration) ? (MOBReactionEnum)2 : (MOBReactionEnum)3);
 }
 
 // @0x835B20
-NPCReactionLimitsClass::NPCReactionLimitsClass() :
+NPCReactionThresholds::NPCReactionThresholds() :  // NAME 5 thunk confirmed
 	Shun(-2000),
 	Friendly(2000),
 	Adoration(5000)
@@ -123,7 +123,7 @@ NPCReactionLimitsClass::NPCReactionLimitsClass() :
 }
 
 // @0x835B50
-NPCReactionLimitsClass::NPCReactionLimitsClass(int shun, int friendly, int adoration) :
+NPCReactionThresholds::NPCReactionThresholds(int shun, int friendly, int adoration) :  // NAME 5 thunk confirmed [shun 2, friendly 2, adoration 2]
 	Shun(shun),
 	Friendly(friendly),
 	Adoration(adoration)
@@ -131,7 +131,7 @@ NPCReactionLimitsClass::NPCReactionLimitsClass(int shun, int friendly, int adora
 }
 
 // @0x835B80
-NPCReactionType NPCReactionLimitsClass::Get_Reaction(const FactionReputationStruct &reputation)
+NPCReactionEnum NPCReactionThresholds::operator()(const ReactionValue &reputation) const
 {
 	if (reputation.CanBeLowest && reputation.Reputation < Shun) {
 		return(NPC_REACTION_RUDE);
@@ -143,7 +143,7 @@ NPCReactionType NPCReactionLimitsClass::Get_Reaction(const FactionReputationStru
 }
 
 // @0x835BD0
-Unknown835BD0Class::Unknown835BD0Class() :
+PortReactionThresholds::PortReactionThresholds() :  // NAME 5 thunk confirmed
 	Second(-2000),
 	Third(2000),
 	Fourth(5000)
@@ -151,7 +151,7 @@ Unknown835BD0Class::Unknown835BD0Class() :
 }
 
 // @0x835C00
-Unknown835BD0Class::Unknown835BD0Class(int second, int third, int fourth) :
+PortReactionThresholds::PortReactionThresholds(int second, int third, int fourth) :  // NAME 5 thunk confirmed [second 2, third 2, fourth 2]
 	Second(second),
 	Third(third),
 	Fourth(fourth)
@@ -159,36 +159,36 @@ Unknown835BD0Class::Unknown835BD0Class(int second, int third, int fourth) :
 }
 
 // @0x835C30
-int Unknown835BD0Class::Get_Reaction(const FactionReputationStruct &reputation)
+PortReactionEnum PortReactionThresholds::operator()(const ReactionValue &reputation) const
 {
 	if (reputation.CanBeLowest && reputation.Reputation < Second) {
-		return(0);
+		return((PortReactionEnum)0);
 	}
 	if (reputation.Reputation < Third) {
-		return(1);
+		return((PortReactionEnum)1);
 	}
-	return((reputation.Reputation < Fourth) ? 2 : 3);
+	return((reputation.Reputation < Fourth) ? (PortReactionEnum)2 : (PortReactionEnum)3);
 }
 
 // @0x835C80
-Unknown835C80Class::Unknown835C80Class() :
+GateReactionThresholds::GateReactionThresholds() :  // NAME 5 thunk confirmed
 	Limit(-2000)
 {
 }
 
 // @0x835CA0
-Unknown835C80Class::Unknown835C80Class(int limit) :
+GateReactionThresholds::GateReactionThresholds(int limit) :  // NAME 5 thunk confirmed [limit 2]
 	Limit(limit)
 {
 }
 
 // @0x835CC0
-int Unknown835C80Class::Get_Reaction(const FactionReputationStruct &reputation)
+GateReactionEnum GateReactionThresholds::operator()(const ReactionValue &reputation) const
 {
 	if (reputation.CanBeLowest && reputation.Reputation < Limit) {
-		return(0);
+		return((GateReactionEnum)0);
 	}
-	return(1);
+	return((GateReactionEnum)1);
 }
 
 struct FormationStateNameStruct  // NAME 1: what it holds

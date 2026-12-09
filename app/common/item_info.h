@@ -33,10 +33,10 @@ enum ItemInfoEnum  // NAME 3 agree qwen+sonnet: the asserts' ITEM_INFO_NONE / NU
 	ITEM_INFO_00 = 0,							// 0: the builder's G_ASSERT(0): no property  // NAME 2: the builder's use
 	ITEM_INFO_AMMO,							// 1: 'Ammo'  // NAME 2: the builder's use
 	ITEM_INFO_AUTO_FIRE,					// 2: the auto-fire option  // NAME 2: the builder's use
-	ITEM_INFO_PROFESSION,					// 3: the profession requirement  // NAME 2: the builder's use
+	ITEM_INFO_PROFESSION_RESTRICTIONS,					// 3: the professions that can not use it (a mask; 0x52D900)  // NAME 2: the builder's use
 	ITEM_INFO_COMBAT_LEVEL,					// 4: 'combat_level_required'  // NAME 2: the builder's use
 	ITEM_INFO_DAMAGE,						// 5: 'Damage'  // NAME 2: the builder's use
-	ITEM_INFO_TYPE,							// 6: the type property's value  // NAME 2: the builder's use
+	ITEM_INFO_DAMAGE_TYPE,							// 6: the type property's damage type  // NAME 2: the builder's use
 	ITEM_INFO_EFFECT_RANGE,					// 7: 'Effect Range'  // NAME 2: the builder's use
 	ITEM_INFO_EFFECT_RADIUS,				// 8: 'Effect Radius'  // NAME 2: the builder's use
 	ITEM_INFO_ENERGY_USE,					// 9: 'Energy Use'  // NAME 2: the builder's use
@@ -47,8 +47,8 @@ enum ItemInfoEnum  // NAME 3 agree qwen+sonnet: the asserts' ITEM_INFO_NONE / NU
 	ITEM_INFO_OVERALL_LEVEL,				// 14: 'total_level_required'  // NAME 2: the builder's use
 	ITEM_INFO_MANEUVERABILITY,				// 15: 'Maneuverability'  // NAME 2: the builder's use
 	ITEM_INFO_MAX_POWER,					// 16: 'Max Power'  // NAME 2: the builder's use
-	ITEM_INFO_RACE,							// 17: the race requirement's race  // NAME 2: the builder's use
-	ITEM_INFO_RACES,						// 18: the race requirement's races  // NAME 2: the builder's use
+	ITEM_INFO_RACE,							// 17: a race that excludes another (0x52DB60: 1 the Progen, 2 the Jenquai)  // NAME 2: the builder's use
+	ITEM_INFO_RACE_RESTRICTIONS,						// 18: the races that can not use it (a mask; 0x52E500)  // NAME 2: the builder's use
 	ITEM_INFO_RANGE,						// 19: 'Range'  // NAME 2: the builder's use
 	ITEM_INFO_RECHARGE,						// 20: 'Recharge' (energy)  // NAME 2: the builder's use
 	ITEM_INFO_RELOAD_TIME,					// 21: 'Reload Time'  // NAME 2: the builder's use

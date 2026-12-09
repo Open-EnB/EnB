@@ -56,7 +56,7 @@ PlayerObjectReactionUpdatePacket::PlayerObjectReactionUpdatePacket(PacketClass *
 	int count = 0;
 	raw->Get_Data(&count);
 	int id = 0;
-	MobReactionType reaction = (MobReactionType)1;
+	MOBReactionEnum reaction = (MOBReactionEnum)1;  // NAME 2 builder
 	while (count--) {
 		raw->Get_Data(&id);
 		raw->Get_Data(&reaction, sizeof(reaction));
@@ -102,7 +102,7 @@ int PlayerObjectReactionUpdatePacket::Get_Debug_String(char *buffer, int len)  /
 	return(strlen(buffer));
 }
 
-void PlayerObjectReactionUpdatePacket::Add_Reaction(int id, MobReactionType reaction)
+void PlayerObjectReactionUpdatePacket::Add_Reaction(int id, MOBReactionEnum reaction)  // NAME 2 builder [id 2, reaction 2]
 {
 	Reactions.push_back(ReactionUpdateStruct(id, reaction));
 }

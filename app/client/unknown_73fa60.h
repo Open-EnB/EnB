@@ -19,11 +19,11 @@ public:
 
 // ClientObjectClass's +0x8C object (0x1C bytes; 0x6F5090 news it on first use, the object's destructor deletes it
 // through slot +0x00): a GenericList of the watchers' nodes, vtable 0xB03194 over GenericList's 0xAE8014
-class Unknown8CClass : public GenericList				// NAME 1: neutral (D10), co.h +0x8C list (vtable 0xB03194)
+class ReportList : public GenericList				// NAME 5 thunk confirmed; was Unknown8CClass: co.h +0x8C list (vtable 0xB03194)
 {
 public:
-	Unknown8CClass();									// 0x73FA60  // NAME 1 neutral: the placeholder class's constructor
-	virtual ~Unknown8CClass();							// 0x73FB20 (scalar deleting dtor 0x73FAF0)  // NAME 1 neutral: the placeholder class's destructor
+	ReportList();									// 0x73FA60  // NAME 5 thunk confirmed
+	virtual ~ReportList();							// 0x73FB20 (scalar deleting dtor 0x73FAF0)  // NAME 5 thunk confirmed
 };
 
 #endif // UNKNOWN_73FA60_H

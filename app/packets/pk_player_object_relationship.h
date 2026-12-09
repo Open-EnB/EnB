@@ -20,7 +20,7 @@
 #include "pk.h"
 #include <vector>
 
-#include "relationship.h"	// MobReactionType, RelationshipClass
+#include "relationship.h"	// MOBReactionEnum, RelationshipClass
 
 // opcode 137 (0x0089, RELATIONSHIP): vtable 0xB09B14, constructor 0x873C30, 0x20 bytes
 class PlayerObjectRelationshipPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
@@ -44,11 +44,11 @@ public:
 // One reaction of opcode 138: 8 bytes (the id in network order, the reaction as its 4 bytes)
 struct ReactionUpdateStruct  // NAME 1: neutral (D10): what it holds
 {
-	ReactionUpdateStruct() : ObjectID(-1), Reaction((MobReactionType)1) {}	// (the iterator's answer when done)
-	ReactionUpdateStruct(int object_id, MobReactionType reaction) : ObjectID(object_id), Reaction(reaction) {}
+	ReactionUpdateStruct() : ObjectID(-1), Reaction((MOBReactionEnum)1) {}	// (the iterator's answer when done)  // NAME 2 builder
+	ReactionUpdateStruct(int object_id, MOBReactionEnum reaction) : ObjectID(object_id), Reaction(reaction) {}  // NAME 2 builder [object_id 2, reaction 2]
 
 	int ObjectID;	// +0x00  // NAME 2: as RELATIONSHIP 137's ObjectID (Print's ' %d=%s')
-	MobReactionType Reaction;	// +0x04  // NAME 3 agree qwen+sonnet: Print shows it through the reaction's Value_To_String
+	MOBReactionEnum Reaction;	// +0x04  // NAME 3 agree qwen+sonnet: Print shows it through the reaction's Value_To_String
 };
 
 // The iterators Get_Iterator hands out (new'd; three virtuals, no destructor: vtables 0xB09B84, 0xB09BD4)
@@ -80,7 +80,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x874530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873EE0
 
-	void Add_Reaction(int object_id, MobReactionType reaction);	// 0x874790 (push_back)  // NAME 2: what it does
+	void Add_Reaction(int object_id, MOBReactionEnum reaction);	// 0x874790 (push_back)  // NAME 2 [object_id 2, reaction 2]: what it does
 	ReactionUpdateIteratorClass *Get_Iterator();	// 0x8749E0 (new'd)  // NAME 2: what it returns
 
 	std::vector<ReactionUpdateStruct> Reactions;	// +0x0C (a count and the reactions in the message)  // NAME 3 agree qwen+sonnet: what it holds

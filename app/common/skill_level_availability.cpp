@@ -67,7 +67,7 @@ char *Value_To_String(char *buf, int size, ClassQualification class_qualificatio
 char *Value_To_String(char *buf, int size, const SkillLevelAvailabilityStruct &value)
 {
 	char tmp[256];
-	sprintf(tmp, "%d,%d,%d,%d", value.I00, value.I04, value.I08, value.I0C);
+	sprintf(tmp, "%d,%d,%d,%d", value.Qualification, value.Restrictions, value.RequiredLevel, value.SkillPointCost);
 	G_ASSERT((int)strlen(tmp) < size);
 	return(Safe_Strncpy(buf, size, tmp));
 }
@@ -75,7 +75,7 @@ char *Value_To_String(char *buf, int size, const SkillLevelAvailabilityStruct &v
 // 0x84A600
 bool String_To_Value(const char *text, SkillLevelAvailabilityStruct *value)
 {
-	return(sscanf(text, "%d,%d,%d,%d", &value->I00, &value->I04, &value->I08, &value->I0C) == 4);
+	return(sscanf(text, "%d,%d,%d,%d", &value->Qualification, &value->Restrictions, &value->RequiredLevel, &value->SkillPointCost) == 4);
 }
 
 /*

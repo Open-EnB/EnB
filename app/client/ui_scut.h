@@ -10,7 +10,7 @@ class GadgetClass;			// gadget.cpp's
 class RenderObjClass;
 class ShortcutInterface;
 class UIScutBarClass;
-class UIScutBankGadgetClass;
+class GroupSwitchGadget;
 class UIScutProxyGadgetClass;
 class ControlKeysManager;
 
@@ -61,7 +61,7 @@ public:
 	GadgetClass *Shortcuts[NUM_GROUPS][NUM_SHORTCUT_BUTTONS];	// +0x1C  // NAME 1: neutral
 	int Counts[NUM_GROUPS];								// +0x34: the shortcuts a group holds  // NAME 1: neutral
 	int Bar;											// +0x3C  // NAME 2 builder: the FAIL_IFs' 'bar'
-	UIScutBankGadgetClass *Bank;						// +0x40 (0x6125B0)  // NAME 2: its 'bank_%d' model
+	GroupSwitchGadget *Bank;						// +0x40 (0x6125B0)  // NAME 2: its 'bank_%d' model
 	RenderObjClass *Unknown44;							// +0x44 (the destructor releases it)
 	UIScutProxyGadgetClass *ActiveShortcut;				// +0x48 (G_ASSERT 'ActiveShortcut->Owner == this' l.904)  // NAME 5 assert: ui_scut.cpp l.904
 	int Group;											// +0x4C: the group shown  // NAME 3 agree qwen+sonnet: what it holds

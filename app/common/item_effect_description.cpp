@@ -36,17 +36,17 @@ ItemEffectDescriptionClass::ItemEffectDescriptionClass(const std::vector<ItemEff
 				has_duration = true;
 				break;
 		}
-		if (it->Is_Unknown1()) {
+		if (it->Is_Group()) {
 			has_radius = true;
 		}
-		if (it->Is_Unknown2()) {
+		if (it->Is_AOE()) {
 			has_range = true;
 			has_radius = true;
 		}
-		if (it->Is_Unknown3()) {
+		if (it->Is_Pointblank()) {
 			has_radius = true;
 		}
-		if (it->Is_Unknown4()) {
+		if (it->Has_Target()) {
 			has_range = true;
 		}
 	}

@@ -797,7 +797,7 @@ bool CockpitInterface::Process_Input(int key)
 					Unknown144 = 0;
 					break;
 				default:
-					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_UNKNOWN_3));
+					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_RUN_BACKWARD));
 					sclient->Unknown_745E40(-1, false);
 					ReverseButton->Unknown_674160(1);
 					ReverseButton->Set_Alpha(2.0f);
@@ -1778,7 +1778,7 @@ void CockpitInterface::Update_Throttle_Buttons()
 	} else if (ReverseButton->Unknown64) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		if (Unknown13C) {
-			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_UNKNOWN_3));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_RUN_BACKWARD));
 			sclient->Unknown_745E40(-1, false);
 			Unknown144 = 4;
 			ReverseButton->Unknown_671740(true, 2.0f);
@@ -2027,12 +2027,12 @@ void CockpitInterface::On_Incapacitance_Details(IncapacitanceDetailsPacket *pack
 	std::vector<std::string> second;
 	first.clear();
 	second.clear();
-	first.push_back(packet->Unknown138);
-	first.push_back(packet->Unknown148);
-	first.push_back(packet->Unknown158);
-	second.push_back(packet->Unknown168);
-	second.push_back(packet->Unknown178);
-	second.push_back(packet->Unknown188);
+	first.push_back(packet->Answer1);
+	first.push_back(packet->Answer2);
+	first.push_back(packet->Answer3);
+	second.push_back(packet->Reply1);
+	second.push_back(packet->Reply2);
+	second.push_back(packet->Reply3);
 	IncapacitanceDialog->Unknown_552FC0(&packet->Desc);
 	IncapacitanceDialog->Set_Text(packet->Unknown128);
 	IncapacitanceDialog->Set_Answers(first);

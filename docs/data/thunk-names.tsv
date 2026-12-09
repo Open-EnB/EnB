@@ -706,6 +706,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4020F9	0x680700	?Unknown_680700@ChatWindowClass@@QAEX_N@Z		5806	off		
 0x402103	0x77FE20	?Unknown_77FE20@AvatarClass@@QAEXH@Z	?Unknown_77FE20@CharacterViewAvatarClass@@QAEXH@Z	7853	off	prop	
 0x40210D	0x7B2240	?_Sort_0@std@@YAXPAM00@Z		696	on		confirmed
+0x402112	0x73FAF0	??_GReportList@@UAEPAXI@Z		698	on	t2-class Unknown8CClass -> ReportList; combo 4/4, expected false 8e-06	confirmed
 0x402117	0x66FC70	?Set_Value@GadgetSlider@@UAEXM_N@Z	?Unknown_A4@GadgetSlider@@UAEXM_N@Z	700	on	t2-lmethod ?Unknown_A4@GadgetSlider@@UAEXM_N@Z -> Set_Value; chance 0.022 n2m1	probable: single-slot t2-lmethod
 0x402121	0x6F8D10	??1?$DeltaTemplate@W4InterruptStateType@@@@UAE@XZ	??1?$DeltaTemplateClass@W4InterruptStateType@@@@UAE@XZ	701	on	class-AX DeltaTemplateClass->DeltaTemplate	confirmed
 0x402126	0x892180	??0GuildRankNamesRequestSectorPacket@@QAE@PAVPacketClass@@@Z	??0GuildRankNamesRequestSectorPacketClass@@QAE@PAVRawPacketClass@@@Z	703	on	prop; prop	confirmed
@@ -2642,7 +2643,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x404F9D	0x78E980	?Unknown_78E980@NLPLexicon@@QAEPAUUnknown_NLPPhraseStruct@@PBD@Z	?Unknown_78E980@NLPLexiconClass@@QAEPAUUnknown_NLPPhraseStruct@@PBD@Z	6958	off	prop	
 0x404FA2	0x4C5530	?Reset@ExprLexerImpl@@UAEXXZ	?Reset@ExprLexerImplClass@@UAEXXZ	2727	on	r1 class ExprLexerImplClass->ExprLexerImpl	confirmed
 0x404FA7	0x62FB00	?copy@std@@YAPAPAVSlotDataGadget@@PAPAV2@00@Z		2730	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x404FAC	0x612710	??_GUIScutBankGadgetClass@@UAEPAXI@Z		7183	off		
+0x404FAC	0x612710	??_GGroupSwitchGadget@@MAEPAXI@Z	??_GUIScutBankGadgetClass@@UAEPAXI@Z	2730	on	t2-class UIScutBankGadgetClass -> GroupSwitchGadget; combo 5/5, expected false 1e-08	confirmed
 0x404FB1	0x5F06F0	??1?$map@HURegistrationButtonStruct@@U?$less@H@std@@V?$allocator@URegistrationButtonStruct@@@3@@std@@QAE@XZ		1668	off		
 0x404FB6	0x88EDF0	??_GGuildPlayerOnlineSectorPacket@@UAEPAXI@Z	??_GGuildPlayerOnlinePacketClass@@UAEPAXI@Z	2735	on	t2-class GuildPlayerOnlinePacketClass->GuildPlayerOnlineSectorPacket chance 3.7e-17 S15	confirmed
 0x404FBB	0x4EFCA0	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLookupTableClass@@@@@std@@QAEPAXI@Z		2735	on		confirmed
@@ -2731,6 +2732,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4051B9	0x489370	??_GLinearCurve1DClass@@UAEPAXI@Z		2823	on		confirmed
 0x4051BE	0x462220	?Get_Num_Bones@RenderStateTrackerClass@@UAEHXZ	?Get_Num_Bones@RsTrackClass@@UAEHXZ	2823	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4051C3	0x5BA4D0	??_E?$DataNode@PAVUIProcessClass@@@@UAEPAXI@Z	??_G?$DataNode@PAVUIProcClass@@@@UAEPAXI@Z	2825	on	prop; t1c-gE ours ??_G?$DataNode@PAVUIProcessClass@@@@UAEPAXI@Z	confirmed
+0x4051C8	0x835B50	??0NPCReactionThresholds@@QAE@HHH@Z		2826	on	t2-class NPCReactionLimitsClass -> NPCReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x4051CD	0x6E6900	??_EEffectClass@@MAEPAXI@Z	??_GEffectObjectClass@@UAEPAXI@Z	2826	on	t2-class EffectObjectClass->EffectClass chance 3.8e-06 R15	confirmed
 0x4051D2	0x551900	?Display_Confirmation@StarbaseAvatarCreationInterface@@IAEXXZ	?Unknown_551900@StarbaseAvatarCreationInterface@@QAEXXZ	2826	on	symbols run 2026-12-08: current name in near part	confirmed
 0x4051D7	0x4A4320	?Get_Condition@PolicyConditionalSetClass@@UAE?AV?$RefCountPtr@VPolicyConditionClass@@@@HH@Z		12832	off		
@@ -3108,6 +3110,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405AC4	0x44B5A0	?Unknown_Dyn74@DynamicObjectClass@@UAEXHHHH@Z	?Unknown_Dyn74@DynObj@@UAEXHHHH@Z	8103	off	prop	
 0x405AC9	0x89B9F0	?Get_Debug_String@ManufactureSetItemIDPacketClass@@UAEHPADH@Z	?Print@ManufactureItemIdPacketClass@@UAEHPADH@Z	3210	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x405ACE	0x705920	??_G?$DeltaItemArrayClass@VDeltaEquipItemClass@@@@UAEPAXI@Z		4549	off		
+0x405AD3	0x835CC0	??RGateReactionThresholds@@QBE?AW4GateReactionEnum@@ABVReactionValue@@@Z		3212	on	t2-class Unknown835C80Class -> GateReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x405AD8	0x8272A0	?Listen@MemoryListenerClass@@UAE_NG@Z		15002	off		
 0x405ADD	0x44E150	??1PxCallback@@UAE@XZ		3212	on		confirmed
 0x405AE2	0x891A20	??0GuildStatusUpdatePacket@@QAE@PAVPacketClass@@@Z	??0GuildStatusUpdatePacketClass@@QAE@PAVRawPacketClass@@@Z	3214	on	prop; prop	confirmed
@@ -3311,6 +3314,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405FC9	0x58A030	??1GadgetCollectionInterface@@UAE@XZ		3399	on		confirmed
 0x405FCE	0x794510	??0CameraController01Class@@QAE@PAVSpaceClientClass@@@Z	??0CameraController01Class@@QAE@PAVSClient@@@Z	5429	off	prop	
 0x405FD3	0x508520	?_Inc@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAEXXZ		3400	on		confirmed
+0x405FD8	0x835AA0	??0MOBReactionThresholds@@QAE@HHH@Z		3403	on	t2-class MobReactionLimitsClass -> MOBReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x405FDD	0x5DD7E0	?Unknown_04@UIProc5DD7E0Class@@UAE_NXZ		8409	off		
 0x405FE2	0x589740	?Unknown_589740@ViewUnknown34Class@@QAEPBDAAVINIClass@@@Z		2706	off		
 0x405FE7	0x80A7B0	??1?$vector@UScriptedMovieObjectStruct@@V?$allocator@UScriptedMovieObjectStruct@@@std@@@std@@QAE@XZ		8918	off		
@@ -4702,6 +4706,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40813E	0x48E910	?Store_Length@StringClass@@AAEXH@Z		4775	on		confirmed
 0x408143	0x517FD0	?Set_Position@DynamicWindowClass@@UAEXABVVector2@@@Z		4776	on		confirmed
 0x408148	0x515080	?Unknown_515080@LoginUnknown18Class@@QAEPAVRenderObjClass@@H@Z		7123	off		
+0x40814D	0x835B80	??RNPCReactionThresholds@@QBE?AW4NPCReactionEnum@@ABVReactionValue@@@Z		4777	on	t2-class NPCReactionLimitsClass -> NPCReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x408152	0x8259B0	??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@@std@@QAE@XZ		7086	off		
 0x408157	0x793230	?Start@EmoteCameraControllerClass@@UAEXXZ	?Unknown_04@CameraController10Class@@UAEXXZ	4777	on	prop; t2-lvmethod override group 618:1:UAEXXZ -> Start; chance 4e-11 n2m1	confirmed
 0x40815C	0x6A8FE0	?Remove_Sub_Object@SlotDataRenderClass@@IAEXPAVRenderObjClass@@@Z	?Unknown_6A8FE0@SlotDataRenderClass@@QAEXPAVRenderObjClass@@@Z	4777	on	t2-lmethod namevote 2026-11-29 Unknown_6A8FE0 -> Remove_Sub_Object (probable)	probable: single-slot t2-lmethod
@@ -5037,6 +5042,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40894F	0x485620	?Evaluate_Curve@SplineDatabaseClass@@QAE_NPBDAAVSplineFloatArrayClass@@H@Z		13597	off		
 0x40895E	0x6F2F00	?Unknown_14@UnknownB006B8Class@@UAE?AVVector3@@H@Z		12487	off		
 0x40896D	0x4E6820	?ID@?$VectorClass@VStringClass@@@@UAEHABVStringClass@@@Z		5113	on		confirmed
+0x408972	0x835C80	??0GateReactionThresholds@@QAE@XZ		5115	on	t2-class Unknown835C80Class -> GateReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x408977	0x82C0B0	??Z?$Int@$0EA@@@QAEAAV0@ABV0@@Z		5115	on		confirmed
 0x40897C	0x4B3070	?Set_Value_String@?$KVPairTemplateClass@VMatrix3D@@@@UAE_NPBD@Z		13194	off		
 0x408981	0x8B4450	??_GOutputDevice@@UAEPAXI@Z		5116	on		confirmed
@@ -6088,6 +6094,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40A277	0x495CD0	?Add_Object@?$TypedGridCullSystemClass@VProjectorReceiverCullClass@@@@UAEXPAVProjectorReceiverCullClass@@@Z		14087	off		
 0x40A27C	0x6DAF80	??1?$hash_map@PAVSimpleSceneClass@@PAUPIPSceneStruct@@U?$hash@PAVSimpleSceneClass@@@std@@U?$equal_to@PAVSimpleSceneClass@@@4@V?$allocator@PAUPIPSceneStruct@@@4@@std@@QAE@XZ		3228	off		
 0x40A281	0x56DEE0	?On_Back_Gadget_Moved@ChatPanelUIBase@@QAEXPAVDestroyGadgetEvent@@PAVGadgetClass@@@Z		9717	off		
+0x40A286	0x73FB20	??1ReportList@@UAE@XZ		6240	on	t2-class Unknown8CClass -> ReportList; combo 4/4, expected false 8e-06	confirmed
 0x40A290	0x8635B0	?Encode@GlobalConnectPacketClass@@UAEPAVPacketClass@@XZ	?Build@GlobalConnectPacketClass@@UAEPAVRawPacketClass@@XZ	6245	on	prop; sigaudit Build -> Encode	confirmed
 0x40A29A	0x8BA300	??0Xtime@@QAE@XZ		6249	on		confirmed
 0x40A2A4	0x637A90	?Remove_Control_Keys@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z	?Unknown_74@UIStarbaseClass@@UAEXPAVControlKeysManager@@@Z	6250	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -6592,6 +6599,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40AEF7	0x879080	??_EClientChatEventPacketClass@@UAEPAXI@Z		6765	on		confirmed
 0x40AEFC	0x5BACE0	??1?$VectorClass@PAV?$List@PAV?$DataNode@PAVUIProcessClass@@@@@@@@UAE@XZ	??1?$VectorClass@PAV?$List@PAV?$DataNode@PAVUIProcClass@@@@@@@@UAE@XZ	6766	on	prop	confirmed
 0x40AF01	0x57D530	??_ECommandsInterface@@WDI@AEPAXI@Z	??_EUICommandsClass@@WDI@AEPAXI@Z	6766	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
+0x40AF06	0x835860	??0ReactionValue@@QAE@H_N@Z		6767	on	t2-class FactionReputationStruct -> ReactionValue; the four operator() take it	probable: t2-class: the class has one anchor
 0x40AF0B	0x5927E0	?Find@@YAPBVDeltaGroupContainer@@PAVAuxDataClass@@ABVAuxDataName@@@Z	?Unknown_Find_Field@@YAPAVDeltaGroupInfoClass@@PAVDeltaCompoundClass@@ABVNameClass@@@Z	6767	on	prop; prop; prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40AF10	0x51CCB0	?Get_Bounds@DynamicWindowRenderObjectClass@@UAEXAAVAABoxClass@@@Z		4791	off		
 0x40AF15	0x7FA740	??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionBoolClass@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABQAUOptionBoolClass@@@Z	??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBoolOptionStruct@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABQAUBoolOptionStruct@@@Z	10315	off	prop	
@@ -6647,7 +6655,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40B03C	0x6449E0	?_Ufill@?$vector@PAVLightClass@@V?$allocator@PAVLightClass@@@std@@@std@@IAEXPAPAVLightClass@@IABQAV3@@Z		6825	on		confirmed
 0x40B041	0x4C34D0	?Set@?$KVArrayAccessorClass@M@@UAEXPBD@Z		14404	off		
 0x40B046	0x61F720	??1RecustomizeShipDonePacketClass@@UAE@XZ		6827	on		confirmed
-0x40B04B	0x6125B0	??0UIScutBankGadgetClass@@QAE@HPAVUIMeshClass@@PAVLayerClass@@@Z		7431	off		
+0x40B04B	0x6125B0	??0GroupSwitchGadget@@QAE@HPAVUIMeshClass@@AAVLayerClass@@@Z	??0UIScutBankGadgetClass@@QAE@HPAVUIMeshClass@@PAVLayerClass@@@Z	6828	on	t2-class UIScutBankGadgetClass -> GroupSwitchGadget; combo 5/5, expected false 1e-08	confirmed
 0x40B055	0x489370	??_ELinearCurve1DClass@@UAEPAXI@Z		6828	on		confirmed
 0x40B064	0x4B1660	?Get@KVTenthsSpanAccessorClass@@UAEABIXZ		10825	off		
 0x40B069	0x637130	?Install_Control_Keys@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z	?Unknown_70@UIStarbaseClass@@UAEXPAVControlKeysManager@@@Z	6832	on	symbols run 2026-12-08: current name in near part	confirmed
@@ -6904,6 +6912,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40B6A4	0x662A20	?_Construct@std@@YAXPAPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@1@ABQAV21@@Z		6976	on		confirmed
 0x40B6A9	0x885DC0	?Get_Channel@RemoveEffectPacketClass@@UAEHXZ		6977	on		confirmed
 0x40B6AE	0x85D650	?Encode@RegistrationResultPacketClass@@UAEPAVPacketClass@@XZ	?Build@Packet_004DClass@@UAEPAVRawPacketClass@@XZ	6977	on	prop; prop; sigaudit Build -> Encode	confirmed
+0x40B6B3	0x835CA0	??0GateReactionThresholds@@QAE@H@Z		6977	on	t2-class Unknown835C80Class -> GateReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x40B6B8	0x8BC040	?pumpWrites@TCPCon@@AAEJXZ		11866	off		
 0x40B6BD	0x87FE10	?Encode@SetClientTypePacketClass@@UAEPAVPacketClass@@XZ	?Build@SetClientTypePacketClass@@UAEPAVRawPacketClass@@XZ	6979	on	prop; sigaudit Build -> Encode	confirmed
 0x40B6C7	0x5CA1B0	??1OptionControlKeysInterface@@UAE@XZ	??1UIOptionControlKeysClass@@UAE@XZ	6979	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
@@ -7989,6 +7998,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40D134	0x5149C0	?Create_Peek@@YA?AV?$RefCountPtr@VSimpleSceneClass@@@@PAVSimpleSceneClass@@@Z		7674	off		
 0x40D139	0x758EC0	??_G?$DeltaItemArrayClass@VDeltaMission@@@@UAEPAXI@Z	??_G?$DeltaItemArrayClass@VDeltaMissionClass@@@@UAEPAXI@Z	7341	off	prop	
 0x40D143	0x4A7150	?Set_Value@?$DeltaTemplateClass@VMoneyType@@@@QAEXABVMoneyType@@@Z	?Set_Value@?$DeltaTemplateClass@VMoneyClass@@@@QAEXABVMoneyClass@@@Z	9096	off	prop	
+0x40D148	0x835C30	??RPortReactionThresholds@@QBE?AW4PortReactionEnum@@ABVReactionValue@@@Z		7524	on	t2-class Unknown835BD0Class -> PortReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x40D14D	0x6B02C0	?Setup_List_Slider@GMEditInvInterfaceClass@@AAEXH@Z	?Setup_List_Slider@GMInventoryWindowClass@@AAEXH@Z	7524	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x40D152	0x451350	?_Destroy@?$vector@UPxAccurateActiveStruct@@V?$allocator@UPxAccurateActiveStruct@@@std@@@std@@IAEXPAUPxAccurateActiveStruct@@0@Z		8093	off		
 0x40D15C	0x4AB0D0	?Write_At@LinearBuffer@@QAEHHPBXH@Z	?Write@LinearBufferClass@@QAEHHPBXH@Z	7525	on	prop; t2-lmethod ?Write@LinearBuffer@@QAEHHPBXH@Z -> Write_At; chance 0.0073 n5m1	probable: single-slot t2-lmethod
@@ -8450,7 +8460,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40DC60	0x8ABA10	?Get_Debug_String@UITriggerPacketClass@@UAEHPADH@Z	?Print@UiTriggerPacketClass@@UAEHPADH@Z	7775	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40DC65	0x5DDEF0	??1PublicTerminalInterface@@UAE@XZ		7775	on	t2-class PublicTerminalInterface -> PublicTerminalInterface; combo 10/10, expected false 2e-28	confirmed
 0x40DC6F	0x710110	??0ShipNode@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z	??0Unknown710110Class@@QAE@PAVAdvancedPositionalUpdatePacketClass@@@Z	7776	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x40DC74	0x612740	??1UIScutBankGadgetClass@@UAE@XZ		3432	off		
+0x40DC74	0x612740	??1GroupSwitchGadget@@MAE@XZ	??1UIScutBankGadgetClass@@UAE@XZ	7776	on	t2-class UIScutBankGadgetClass -> GroupSwitchGadget; combo 5/5, expected false 1e-08	confirmed
 0x40DC79	0x5B6700	??1UIManuTechLevelButtonClass@@UAE@XZ		3191	off		
 0x40DC83	0x717110	??_GAvatarPositionalStateClass@@UAEPAXI@Z	??_GUnknown717010Class@@UAEPAXI@Z	7777	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40DC8D	0x858EC0	?Connect@CordMgr@@QAEHKG_N@Z	?Connect@CordMgr@@QAEHIG_N@Z	7778	on	t1c-int ours ?Connect@CordMgr@@QAEHIG_N@Z	probable: single-slot t1c-int
@@ -8544,6 +8554,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40DEA4	0x4D01D0	??1?$ExprMathBuildVisitorClass@H@@QAE@XZ		2216	off		
 0x40DEA9	0x4C39B0	?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z		7819	on		confirmed
 0x40DEAE	0x8B2810	?readFile@ConfigFile@@QAEDPAU_iobuf@@@Z		7820	on		confirmed
+0x40DEB3	0x73FAF0	??_EReportList@@UAEPAXI@Z		7820	on	t2-class Unknown8CClass -> ReportList; combo 4/4, expected false 8e-06	confirmed
 0x40DEB8	0x640F10	?Unknown_640F10@StarbaseInterface@@QAEXXZ	?Unknown_640F10@UIStarbaseClass@@QAEXXZ	2708	off	prop	
 0x40DEBD	0x57B3C0	?Enable@ComboboxInterface@@QAEX_N@Z		7820	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x40DEC2	0x4FE3C0	?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXI@Z	?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXI@Z	7820	on	stl30 SGI STL 3.0 compiled (VC6 SP4, explicit instantiation)	confirmed
@@ -8961,6 +8972,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40E8E5	0x760290	?Create_Peek@@YA?AV?$RefCountPtr@VLandClass@@@@PAVLandClass@@@Z		8027	on		confirmed
 0x40E8EA	0x4869C0	?Get_First_Name@SplineDatabaseClass@@QAEPADXZ	?Get_First_Name@SplineDatabaseClass@@QAEPBDXZ	8027	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x40E8EF	0x892C00	??0GuildGMRenameConfirmGuildPacket@@QAE@_JPBD1@Z	??0GuildGMRenameConfirmGuildPacketClass@@QAE@_JPBD1@Z	8028	on	t1c-suffix ours ??0GuildGMRenameConfirmGuildPacketClass@@QAE@_JPBD1@Z	confirmed
+0x40E8F4	0x835B20	??0NPCReactionThresholds@@QAE@XZ		8028	on	t2-class NPCReactionLimitsClass -> NPCReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x40E8FE	0x4AB840	?Set_Unsent@ChangeTableClass@@QAEXH@Z		11619	off		
 0x40E903	0x45D500	?ID@?$VectorClass@UWeightInfoStruct@NamedPivotMapClass@@@@UAEHPBUWeightInfoStruct@NamedPivotMapClass@@@Z		8028	on		confirmed
 0x40E908	0x7BB420	??_GRadarDataClass@@UAEPAXI@Z		8029	on		confirmed
@@ -12429,6 +12441,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x413C5F	0x6C64E0	?erase@?$vector@PAUFontInitStruct@@V?$allocator@PAUFontInitStruct@@@std@@@std@@QAEPAPAUFontInitStruct@@PAPAU3@0@Z		13202	off		
 0x413C64	0x6179D0	?Unknown_6179D0@ShardInterface@@QAEXH@Z	?Unknown_6179D0@Unknown615A50InterfaceClass@@QAEXH@Z	7584	off	prop	
 0x413C6E	0x860F80	??0GameEditorPlanetUnitTypesPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_7548Class@@QAE@PAVRawPacketClass@@@Z	11250	on	prop; prop	confirmed
+0x413C73	0x835BD0	??0PortReactionThresholds@@QAE@XZ		11250	on	t2-class Unknown835BD0Class -> PortReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x413C78	0x7923C0	??1CameraControllerClass@@UAE@XZ		11251	on		confirmed
 0x413C7D	0x67B390	?Unknown_67B390@CharacterViewClass@@QAEXHH@Z		14284	off		
 0x413C82	0x5594B0	?Set_Avatar_Description@CharacterViewClass@@QAEXVAvatarDescriptionClass@@@Z	?Unknown_5594B0@CharacterViewClass@@QAEXVAvatarDescClass@@@Z	11251	on	prop; t2-lmethod ?Unknown_5594B0@CharacterViewClass@@QAEXVAvatarDescriptionClass@@@Z -> Set_Avatar_Description; chance 0.0092 n2m1	probable: single-slot t2-lmethod
@@ -13995,7 +14008,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41622A	0x866ED0	?Encode@GlobalSetReferrerResponsePacketClass@@UAEPAVPacketClass@@XZ	?Build@Packet_0078Class@@UAEPAVRawPacketClass@@XZ	12803	on	prop; prop; sigaudit Build -> Encode	confirmed
 0x41622F	0x7FC600	?Free_Option_Map@@YAXAAV?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionBoolClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUOptionBoolClass@@@2@@std@@@Z	?Free_Option_Map@@YAXAAV?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBoolOptionStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUBoolOptionStruct@@@2@@std@@@Z	1402	off	prop	
 0x416234	0x671090	?Unknown_7C@SlotDataShortcutGadget@@UAEXH@Z	?Unknown_7C@SlotDataShortcutGadgetClass@@UAEXH@Z	14674	off	prop	
-0x41623E	0x612710	??_GUIScutBankGadgetClass@@UAEPAXI@Z		7183	off		
+0x41623E	0x612710	??_EGroupSwitchGadget@@MAEPAXI@Z	??_GUIScutBankGadgetClass@@UAEPAXI@Z	12805	on	t2-class UIScutBankGadgetClass -> GroupSwitchGadget; combo 5/5, expected false 1e-08	confirmed
 0x416248	0x513E10	?Get_Debris_Color@MainViewClass@@QAEXAAVVector3@@@Z		12807	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x41624D	0x4D9050	?find@?$hashtable@U?$pair@QAVAttributeInfo@@H@std@@PAVAttributeInfo@@UAttributeInfoHash@@U?$select1st@U?$pair@QAVAttributeInfo@@H@std@@@2@U?$equal_to@PAVAttributeInfo@@@2@V?$allocator@H@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@QAVAttributeInfo@@H@std@@PAVAttributeInfo@@UAttributeInfoHash@@U?$select1st@U?$pair@QAVAttributeInfo@@H@std@@@2@U?$equal_to@PAVAttributeInfo@@@2@V?$allocator@H@2@@2@ABQAVAttributeInfo@@@Z		2322	off	stl30 respell	
 0x416252	0x7BB450	??1RadarDataClass@@UAE@XZ		12809	on		confirmed
@@ -14238,6 +14251,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41681A	0x5E4500	?One_Time@RadioAdminInterface@@UAEXXZ	?One_Time@UIRadioAdminClass@@UAEXXZ	13067	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x41681F	0x54B650	?_Construct@std@@YAXPAPAVAttributeSkillsGadget@@ABQAV2@@Z	?_Construct@std@@YAXPAPAVUnknown664500Class@@ABQAV2@@Z	13067	on	prop	confirmed
 0x416824	0x436BA0	?Play_Sounds@BridgeSoundManagerClass@@QAEXHH@Z		2981	off		
+0x416829	0x835C00	??0PortReactionThresholds@@QAE@HHH@Z		13069	on	t2-class Unknown835BD0Class -> PortReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x41682E	0x89E8C0	??0NavigationPacketClass@@QAE@HM_NH0@Z		10269	off		
 0x416833	0x89C310	?Get_Data_Size@ManufactureSetPacketClass@@UAEHXZ		13071	on		confirmed
 0x416838	0x8636C0	?Get_Debug_String@GlobalConnectPacketClass@@UAEHPADH@Z	?Print@GlobalConnectPacketClass@@UAEHPADH@Z	13071	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -14667,6 +14681,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4172A1	0x49EBB0	?Resize@?$VectorClass@PAVObserverClass@@@@UAE_NHPBQAVObserverClass@@@Z		13481	on		confirmed
 0x4172A6	0x72CB90	?On_Radius_Changed@ClientLegoImplClass@@UAEXXZ	?Notify_Parent@ClientLegoImplClass@@UAEXXZ	13483	on	t2-lvmethod namevote 2026-11-29 Notify_Parent -> On_Radius_Changed (confirmed)	confirmed
 0x4172AB	0x51EAB0	??_G?$MemberCallback@VGadgetCollectionInterface@@VToggleButtonDynamicWindow@@P82@AEXPAVGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z		13484	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x4172B5	0x73FA60	??0ReportList@@QAE@XZ		13485	on	t2-class Unknown8CClass -> ReportList; combo 4/4, expected false 8e-06	confirmed
 0x4172BA	0x705D30	?Get@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ		1715	off		
 0x4172BF	0x8B6FC0	?get@Wstring@@QBEPADXZ		13486	on		confirmed
 0x4172C4	0x72F4D0	??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@@std@@@std@@@2@@std@@QAE@XZ		9112	off	stl30 respell	
@@ -15490,6 +15505,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4186BA	0x514D30	?As_Main_View@ViewClass@@UAEPAVUIViewClass@@XZ		11989	off		
 0x4186BF	0x696180	?Create_NEW@@YA?AV?$RefCountPtr@VCharacterInfoInterface@@@@PAVCharacterInfoInterface@@@Z	?Create_NEW@@YA?AV?$RefCountPtr@VUICinfoClass@@@@PAVUICinfoClass@@@Z	14339	on	prop	confirmed
 0x4186C4	0x672E40	?Cursor_Down@TextEditorGadget@@QAE_N_N@Z	?Cursor_Down@TextEditorGadgetClass@@QAE_N_N@Z	7725	off	prop	
+0x4186C9	0x835AD0	??RMOBReactionThresholds@@QBE?AW4MOBReactionEnum@@ABVReactionValue@@@Z		14342	on	t2-class MobReactionLimitsClass -> MOBReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x4186CE	0x7EC780	?Init@ScriptedMovieClientClass@@UAEXXZ		14342	on	t2-class MovieClientClass -> ScriptedMovieClientClass; combo 5/7, expected false 1e-08	confirmed
 0x4186D3	0x55EBD0	?Zoom_In@AvatarSelectionInterface@@MAEXXZ	?Unknown_88@AvatarSelectionInterface@@UAEXXZ	14343	on	symbols run 2026-12-08: current name in near part	confirmed
 0x4186D8	0x4BED80	??0AvatarDescriptionClass@@QAE@ABV0@@Z	??0AvatarDescClass@@QAE@ABV0@@Z	14343	on	t2-class AvatarDescClass->AvatarDescriptionClass chance 4.7e-07 D	confirmed
@@ -15523,7 +15539,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41878C	0x59E510	??_GInterruptDisplayClass@@UAEPAXI@Z		14384	on	t2-class Unknown59E2C0Class -> InterruptDisplayClass; combo 3/4, expected false 1.7e-06	confirmed
 0x418791	0x6CEBF0	??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVFontSys@@@2@@std@@QAE@XZ		14385	on		confirmed
 0x418796	0x5B9FB0	?Unknown_5B9FB0@UIMeshClass@@QAEXPBD_N@Z		1067	off		
-0x41879B	0x6127E0	?Unknown_40@UIScutBankGadgetClass@@UAEX_N@Z		6958	off		
+0x41879B	0x6127E0	?Enable@GroupSwitchGadget@@UAEX_N@Z	?Unknown_40@UIScutBankGadgetClass@@UAEX_N@Z	14387	on	t2-class UIScutBankGadgetClass -> GroupSwitchGadget; combo 5/5, expected false 1e-08	confirmed
 0x4187A0	0x4D8120	??0AttribDirModIteratorClass@@QAE@PAVAttributeDirectory@@@Z	??0AttribDirModIteratorClass@@QAE@PAVAttribDir@@@Z	7085	off	prop	
 0x4187A5	0x4FD950	?at@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEABDI@Z		14390	on		confirmed
 0x4187AA	0x702910	??0?$DeltaTemplate@W4GameActionValidityBitFlag@@@@QAE@PBDABW4GameActionValidityBitFlag@@@Z	??0?$DeltaTemplateClass@W4GameActionValidityBitFlag@@@@QAE@PBDABW4GameActionValidityBitFlag@@@Z	14391	on	class-AX DeltaTemplateClass->DeltaTemplate	confirmed
@@ -16096,6 +16112,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41954C	0x56D0F0	??0?$MemberCallback@VChatWindowInterface@@VChatPanelInterface@@P82@AEXPAVChatWindowInterfaceEvent@@PAV1@@ZV3@@SignalBaseClass@@QAE@PAVChatPanelInterface@@P82@AEXPAVChatWindowInterfaceEvent@@PAVChatWindowInterface@@@Z@Z		15007	on		confirmed
 0x419556	0x7257F0	?Detach_Child@ClientLegoClass@@UAE_NPAV1@HH@Z	?Unknown_10@UnknownB02C90Class@@UAE_NPAV1@HH@Z	15008	on	prop; t2-lmethod ?Unknown_10@ClientLegoClass@@UAE_NPAV1@HH@Z -> Detach_Child; chance 0.0092 n5m4	probable: single-slot t2-lmethod
 0x41955B	0x7040F0	?Read@?$DeltaTemplateClass@W4InterruptStateType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z	?Read@?$DeltaTemplateClass@W4InterruptStateType@@@@UAE_NAAVLinearBufferClass@@ABVDurationClass@@@Z	4157	off	prop	
+0x419560	0x835A70	??0MOBReactionThresholds@@QAE@XZ		15010	on	t2-class MobReactionLimitsClass -> MOBReactionThresholds; one name pattern for the four threshold classes: 8 of 8 constructors, 4 of 4 operator()	confirmed
 0x419565	0x8C0540	?GetInputBuffer@UDP@@QAEHXZ		15011	on		confirmed
 0x41956F	0x7922B0	?Get_Error_Text@AuthLoginResponseClass@@QAEPBDXZ		8345	off		
 0x419574	0x80C220	?Unknown_80C220@ShipPIPClass@@QAE_NPAVViewClass@@@Z	?Unknown_80C220@ShipPipClass@@QAE_NPAVViewClass@@@Z	901	off	prop	

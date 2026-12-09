@@ -27,7 +27,7 @@ class ItemBasePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonn
 public:
 	ItemBasePacketClass(int item_template_id, int category, int subcategory, int item_type, const RefCountPtr<ItemInfoClass> &info,
 		short game_basset, short icon_base_asset, short tech_level, int cost, int max_stack, unsigned int effect_usage, int flags,
-		const std::string &name, const std::string &unknown30, const std::string &unknown40, int channel);	// 0x895300	// NAME 3 agree qwen+sonnet
+		const std::string &name, const std::string &description, const std::string &manufacturer, int channel);	// 0x895300	// NAME 3 agree qwen+sonnet [name 2, description 2, manufacturer 2, channel 2]
 	ItemBasePacketClass(PacketClass *raw);	// 0x8955C0
 	virtual ~ItemBasePacketClass();	// +0x00 0x895820 / 0x895590
 	virtual PacketClass *Encode();	// +0x04 0x895960  // NAME 5 thunk confirmed
@@ -42,8 +42,8 @@ public:
 	int Subcategory;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Subcategory='
 	int ItemType;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ItemType='
 	std::string Name;	// +0x20  // NAME 2 gen: the client's Print text 'Name='
-	std::string Unknown30;	// +0x30
-	std::string Unknown40;	// +0x40
+	std::string Description;	// +0x30  // NAME 2 builder: ItemTemplateClass's Description; was Unknown30
+	std::string Manufacturer;	// +0x40  // NAME 2 builder: the maker the item's properties show ('This item was manufactured by a corporation.'); was Unknown40
 	int Cost;	// +0x50 (network order)  // NAME 2 gen: the client's Print text 'Cost='
 	int MaxStack;	// +0x54 (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MaxStack='
 	short GameBasset;	// +0x58  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameBasset='

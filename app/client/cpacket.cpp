@@ -1230,7 +1230,7 @@ bool ItemBasePacketClass::Process_Packet(void *instance)
 	WWPROFILE("ItemBasePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	HashNodeClass<ItemTemplateClass *> *inode = sclient->ItemTemplateList.Find(ItemTemplateID);
-	if (!inode) { sclient->ItemTemplateList.Add(new ItemTemplateClass(ItemTemplateID, Category, Subcategory, Info, GameBasset, IconBaseAsset, ItemType, TechLevel, Cost, MaxStack, EffectUsage, Flags, Name, Unknown30, Unknown40), ItemTemplateID); } else {
+	if (!inode) { sclient->ItemTemplateList.Add(new ItemTemplateClass(ItemTemplateID, Category, Subcategory, Info, GameBasset, IconBaseAsset, ItemType, TechLevel, Cost, MaxStack, EffectUsage, Flags, Name, Description, Manufacturer), ItemTemplateID); } else {
 		G_ASSERT(ItemType == inode->Get()->Get_Item_Type());
 		G_ASSERT(Name == inode->Get()->Get_Name());
 	}

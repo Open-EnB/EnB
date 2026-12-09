@@ -66,7 +66,7 @@ public:
 class IncapacitanceDetailsPacket : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Incapacitance Details' (kept from pk_classes.h)
 {
 public:
-	IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &unknown138, const std::string &unknown148, const std::string &unknown158, const std::string &unknown168, const std::string &unknown178, const std::string &unknown188);	// 0x8725F0	// NAME 3 agree qwen+sonnet
+	IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &answer1, const std::string &answer2, const std::string &answer3, const std::string &reply1, const std::string &reply2, const std::string &reply3);	// 0x8725F0	// NAME 3 agree qwen+sonnet [unknown0C 1, desc 2, unknown128 1, answer1 2, answer2 2, answer3 2, reply1 2, reply2 2, reply3 2]
 	// the destructor is the implicit one: +0x00 0x872840 / 0x872870
 	IncapacitanceDetailsPacket(PacketClass *raw);	// 0x872A80
 	virtual PacketClass *Encode();	// +0x04 0x872F70  // NAME 5 thunk confirmed
@@ -77,12 +77,12 @@ public:
 	std::string Unknown0C;	// +0x0C  // NAME 1: neutral (D10)
 	AvatarDescriptionClass Desc;	// +0x1C (its Read / Write called directly on the message's buffer)  // NAME 2: what it holds
 	std::string Unknown128;	// +0x128  // NAME 1: neutral (D10)
-	std::string Unknown138;	// +0x138  // NAME 1: neutral (D10)
-	std::string Unknown148;	// +0x148  // NAME 1: neutral (D10)
-	std::string Unknown158;	// +0x158  // NAME 1: neutral (D10)
-	std::string Unknown168;	// +0x168  // NAME 1: neutral (D10)
-	std::string Unknown178;	// +0x178  // NAME 1: neutral (D10)
-	std::string Unknown188;	// +0x188  // NAME 1: neutral (D10)
+	std::string Answer1;	// +0x138  // NAME 2 builder: 0x584690 gives it to Set_Answers; was Unknown138
+	std::string Answer2;	// +0x148  // NAME 2 builder: 0x584690 gives it to Set_Answers; was Unknown148
+	std::string Answer3;	// +0x158  // NAME 2 builder: 0x584690 gives it to Set_Answers; was Unknown158
+	std::string Reply1;	// +0x168  // NAME 2 builder: 0x584690 gives it to Set_Replies; was Unknown168
+	std::string Reply2;	// +0x178  // NAME 2 builder: 0x584690 gives it to Set_Replies; was Unknown178
+	std::string Reply3;	// +0x188  // NAME 2 builder: 0x584690 gives it to Set_Replies; was Unknown188
 };
 
 // opcode 145 (0x0091, ?): vtable 0xB09AB4, constructor 0x8734E0, 0x1C bytes

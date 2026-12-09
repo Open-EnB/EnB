@@ -159,8 +159,8 @@ void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, in
 	UnknownAC = skill;
 	SkillLevelAvailabilityStruct *info = &list->Skills.Get_Availability(skill);  // NAME 2 builder: what it holds
 	int level = list->Skills.Level(UnknownAC);  // NAME 2 builder: what it holds
-	int max = list->Skills.Get_Quest_Only_Levels(UnknownAC);  // NAME 2 builder: what it holds
-	bool maxed = (info->I00 == 3 || level >= max);  // NAME 2 builder: what it holds
+	int quest_only_levels = list->Skills.Get_Quest_Only_Levels(UnknownAC);  // NAME 2 builder: what it holds
+	bool quest_only = (info->Qualification == CLASS_QUALIFICATION_QUEST_ONLY || level >= quest_only_levels);  // NAME 2 builder: what it holds
 	const char *category = SkillNamesDatabase::Get_Type(UnknownAC);  // NAME 2 builder
 	const char *name = SkillNamesDatabase::Unknown_818200(UnknownAC);
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_ATT", InterfaceMesh->Peek_Mesh_Object()));
@@ -201,16 +201,16 @@ void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, in
 		UnknownBC->Unknown_6D0A70("WRAP_NEXT_LEVEL_DETAIL_ATT", SkillNamesDatabase::Unknown_8182A0(UnknownAC, level + 1));
 		if (info->Is_Affiliation_Only()) {
 			_snprintf(buffer, sizeof(buffer), "%s Only.", list->Skills.Get_Affiliations(UnknownAC).c_str());
-		} else if (maxed) {
+		} else if (quest_only) {
 			buffer[0] = 0;
 		} else if (info->Is_Upgrade_Requires_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Upgrade requires level %d", info->I08);
+			_snprintf(buffer, sizeof(buffer), "Upgrade requires level %d", info->RequiredLevel);
 		} else if (info->Is_Requires_Combat_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Requires combat level %d", info->I08);
+			_snprintf(buffer, sizeof(buffer), "Requires combat level %d", info->RequiredLevel);
 		} else if (info->Is_Requires_Trade_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Requires trade level %d", info->I08);
+			_snprintf(buffer, sizeof(buffer), "Requires trade level %d", info->RequiredLevel);
 		} else if (info->Is_Requires_Explore_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Requires explore level %d", info->I08);
+			_snprintf(buffer, sizeof(buffer), "Requires explore level %d", info->RequiredLevel);
 		} else if (info->Is_Insufficient_Skill_Points()) {
 			_snprintf(buffer, sizeof(buffer), "Insufficient skill points");
 		} else {
@@ -220,14 +220,14 @@ void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, in
 	UnknownD4->Change_Text(buffer, 0);
 	_snprintf(buffer, sizeof(buffer), "Skill points available: %d", list->Get_Skill_Points());
 	UnknownD0->Change_Text(buffer, 0);
-	if (!maxed && !info->Is_Bit06()) {
-		_snprintf(buffer, sizeof(buffer), "Upgrade costs %d skill points", info->I0C);
+	if (!quest_only && !info->Is_Bit06()) {
+		_snprintf(buffer, sizeof(buffer), "Upgrade costs %d skill points", info->SkillPointCost);
 	} else {
 		_snprintf(buffer, sizeof(buffer), " ");
 	}
 	UnknownD8->Change_Text(buffer, 0);
 	Activate();
-	if (info->I04 == 0 && !maxed) {
+	if (info->Restrictions == 0 && !quest_only) {
 		Set_Upgrade_Enabled(true);
 	} else {
 		Set_Upgrade_Enabled(false);

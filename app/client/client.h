@@ -79,8 +79,8 @@ public:
 	int ItemType;										// +0x0C the constructor's g (ITEM_BASE 37 passes its ItemType)  // NAME 2 builder: Get_Item_Type's, ITEM_BASE 37's Print text 'ItemType='; was Type (InvDataPeekItem's), ItemKind (InvDataPeekItemStruct's)
 	RenderObjClass *Icon;								// +0x10 a Bitmap2DObjClass of basset.ini's BASE-<f> 'Icon' (0 when f is -1)  // NAME 2: what it holds
 	std::string Name;									// +0x14 the constructor's name  // NAME 2 builder: Get_Name's
-	std::string Description;							// +0x24 m (ITEM_BASE 37's Unknown30; 0x529AE0's)  // NAME 3 agree qwen+sonnet: what 0x521C10 makes of it (InvDataPeekItem's); was Unknown24
-	std::string Unknown34;								// +0x34 n (ITEM_BASE 37's Unknown40)
+	std::string Description;							// +0x24 m (ITEM_BASE 37's Description; 0x529AE0's)  // NAME 3 agree qwen+sonnet: what 0x521C10 makes of it (InvDataPeekItem's); was Unknown24
+	std::string Manufacturer;								// +0x34 n (ITEM_BASE 37's Manufacturer)  // NAME 2 builder: the maker the item's properties show; was Unknown34
 	int GameBasset;										// +0x44 e  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'GameBasset='
 	int TechLevel;										// +0x48 h  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'TechLevel='; was Level (InvDataPeekItem's)
 	int Cost;											// +0x4C i  // NAME 2 builder: ITEM_BASE 37's Print text 'Cost='

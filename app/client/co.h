@@ -66,7 +66,7 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 
 
 #include "..\common\guild_defs.h"	// GuildRankType, Get_Guild_Rank's return
-#include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
+#include "unknown_73fa60.h"	// ReportList, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
 
 
@@ -266,7 +266,7 @@ public:
 	void Unknown_6FDBD0();								// 0x6FDBD0 the engine sounds: the engine and thrust loops from EngineTrailType, the thrust state from EngineThrustState
 	void Unknown_6FD7A0(RenderObjClass *model);			// 0x6FD7A0 (co.cpp, not rebuilt: the engine sounds call it for a type-1 object in view mode 1 when EngineTrailType changed)  // NAME 1 [model]: what 0x6FDBD0 passes
 	void Unknown_6FE1E0();								// 0x6FE1E0 the damage state: the damage sounds of a type-1 object, the shield or hull and the four quadrants' levels (+0x104) into the model
-	Unknown8CClass *Unknown_6F5090();					// 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
+	ReportList *Unknown_6F5090();					// 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)  // NAME 1 neutral: the +0x8C list
 
 	void Reset_Damage_State();							// 0x6FEAC0 the damage state back to level 1 (no caller in the client: 0x6FCB70 calls it and inlines it)  // NAME 2 builder; was Unknown_6FEAC0 (no thunk slot: not testable against the thunk order)
 	void Unknown_7009A0(bool on, bool force);			// 0x7009A0  // NAME 2 [on, force]: what it tests
@@ -282,7 +282,7 @@ public:
 	ClientClass *Client;								// +0x7C the constructor's first argument (CREATE passes its SpaceClientClass; co_data.cpp calls its slot +0x18)  // NAME 2: what it holds
 	char Unknown80[0x88 - 0x80];						// +0x80
 	AuxDataClass *AuxData;								// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461; the root Unknown_Create_Aux_Root makes, held as the finds take it)  // NAME 2 builder: the FAIL_IF's name
-	Unknown8CClass *Unknown8C;							// +0x8C (the destructor deletes it)
+	ReportList *Unknown8C;							// +0x8C (the destructor deletes it)  // NAME 1 neutral: the report list
 	unsigned GameID;									// +0x90  // NAME 2 builder: Get_Game_ID's
 	char Type;											// +0x94 the constructor's second argument, CREATE's object type (the factory 0x6F6000 switches on it)  // NAME 2: what it holds
 	char Unknown95[0x98 - 0x95];						// +0x95
