@@ -1,0 +1,110 @@
+HYPOTHESIS = ('CC2 0x4F9D90 s2: the file has ~110 empty lines between Get and String_Width (the FAIL_IF line 279): the original '
+              'defined helpers there that the client inlines whole (no thunk, no copy: file statics or inline). Their own inline '
+              'budgets explain the pad / pop sites inlining _Tidy where every add-line site calls it: probes with the tail '
+              '(pad and pop), the pad loop, the add-line push and the last line as static helpers over SplitStringClass *')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+
+TAIL = ('\tint last = Lines.size() - 1;\n'
+        '\tif (last <= CursorLine) {\n'
+        '\t\twhile (last++ < CursorLine) {\n'
+        '\t\t\tLines.push_back(std::string(""));\n'
+        '\t\t}\n'
+        '\t} else {\n'
+        '\t\twhile (last > CursorLine) {\n'
+        '\t\t\tif (Lines[last].length() != 0) {\n'
+        '\t\t\t\tbreak;\n'
+        '\t\t\t}\n'
+        '\t\t\tLines.pop_back();\n'
+        '\t\t\tlast--;\n'
+        '\t\t}\n'
+        '\t}\n')
+PADLOOP = ('\t\twhile (last++ < CursorLine) {\n'
+           '\t\t\tLines.push_back(std::string(""));\n'
+           '\t\t}\n')
+POPLOOP = ('\t\twhile (last > CursorLine) {\n'
+           '\t\t\tif (Lines[last].length() != 0) {\n'
+           '\t\t\t\tbreak;\n'
+           '\t\t\t}\n'
+           '\t\t\tLines.pop_back();\n'
+           '\t\t\tlast--;\n'
+           '\t\t}\n')
+ADD = ('\t\tif (TrimLines) {\n'
+       '\t\t\tLines.push_back(line.substr(0, line.find_last_not_of(\' \') + 1));\n'
+       '\t\t} else {\n'
+       '\t\t\tLines.push_back(line);\n'
+       '\t\t}\n')
+LAST = ('\t\tif (TrimLast) {\n'
+        '\t\t\tstd::string line(buf);\n'
+        '\t\t\tunsigned int pos = line.find_last_not_of(\' \');\n'
+        '\t\t\tif (pos != std::string::npos) {\n'
+        '\t\t\t\tLines.push_back(line.substr(0, pos + 1));\n'
+        '\t\t\t}\n'
+        '\t\t} else {\n'
+        '\t\t\tstd::string line(buf);\n'
+        '\t\t\tLines.push_back(line);\n'
+        '\t\t}\n')
+
+GET_END = '\treturn Lines[index].c_str();\n}\n\n'
+PROTO_AT = '\n\n// NOT EXACT 0x4F9D90'
+
+
+def helpers(protos, bodies):
+    return [(PROTO_AT, '\n' + ''.join(p + '\n' for p in protos) + '\n// NOT EXACT 0x4F9D90'),
+            (GET_END, GET_END + '\n'.join(bodies) + '\n')]
+
+
+def S(body):
+    return body.replace('TrimLines', '@TL@').replace('Lines', 'split->Lines').replace('@TL@', 'TrimLines').replace('CursorLine', 'split->CursorLine') \
+        .replace('TrimLines', 'split->TrimLines').replace('TrimLast', 'split->TrimLast')
+
+
+# tail as one helper
+P_TAIL = 'static void Fit_Cursor_Line(SplitStringClass *split);'
+B_TAIL = 'static void Fit_Cursor_Line(SplitStringClass *split)\n{\n' + S(TAIL) + '}\n'
+P_TAILI = 'static inline void Fit_Cursor_Line(SplitStringClass *split);'
+B_TAILI = 'static inline void Fit_Cursor_Line(SplitStringClass *split)\n{\n' + S(TAIL) + '}\n'
+# pad / pop helpers with the counter
+P_PAD = 'static void Pad_Lines(SplitStringClass *split, int last);'
+B_PAD = ('static void Pad_Lines(SplitStringClass *split, int last)\n{\n'
+         + S(PADLOOP).replace('\t\t', '\t', 1).replace('\n\t\t\t', '\n\t\t').replace('\n\t\t}', '\n\t}') + '}\n')
+P_POP = 'static void Pop_Lines(SplitStringClass *split, int last);'
+B_POP = 'static void Pop_Lines(SplitStringClass *split, int last)\n{\n' + S(POPLOOP) + '}\n'
+# add-line push
+P_ADD = 'static void Add_Line(SplitStringClass *split, std::string &line);'
+B_ADD = 'static void Add_Line(SplitStringClass *split, std::string &line)\n{\n' + S(ADD) + '}\n'
+P_ADDB = 'static void Add_Line(SplitStringClass *split, const char *buf);'
+B_ADDB = ('static void Add_Line(SplitStringClass *split, const char *buf)\n{\n\tstd::string line(buf);\n'
+          + S(ADD).replace('\t\t', '\t') + '}\n')
+P_LAST = 'static void Add_Last_Line(SplitStringClass *split, const char *buf);'
+B_LAST = 'static void Add_Last_Line(SplitStringClass *split, const char *buf)\n{\n' + S(LAST) + '}\n'
+
+TAIL_CALL = '\tFit_Cursor_Line(this);\n'
+TAIL_PP = ('\tint last = Lines.size() - 1;\n\tif (last <= CursorLine) {\n\t\tPad_Lines(this, last);\n'
+           '\t} else {\n\t\tPop_Lines(this, last);\n\t}\n')
+TAIL_PAD = TAIL.replace(PADLOOP, '\t\tPad_Lines(this, last);\n')
+TAIL_POP = TAIL.replace(POPLOOP, '\t\tPop_Lines(this, last);\n')
+
+ADD_CALL = '\t\tAdd_Line(this, line);\n'
+ADDB_OLD = '\t\t{ std::string line(buf);\t// NAME 2 builder: the line it adds\n' + ADD
+ADDB_NEW = '\t\t{ Add_Line(this, buf);\n'
+LAST_CALL = '\t\tAdd_Last_Line(this, buf);\n'
+
+FORMS = {
+    'tail': [(TAIL, TAIL_CALL)] + helpers([P_TAIL], [B_TAIL]),
+    'tail_inl': [(TAIL, TAIL_CALL)] + helpers([P_TAILI], [B_TAILI]),
+    'padpop': [(TAIL, TAIL_PP)] + helpers([P_PAD, P_POP], [B_PAD, B_POP]),
+    'pad': [(TAIL, TAIL_PAD)] + helpers([P_PAD], [B_PAD]),
+    'pop': [(TAIL, TAIL_POP)] + helpers([P_POP], [B_POP]),
+    'add': [(ADD, ADD_CALL)] + helpers([P_ADD], [B_ADD]),
+    'addb': [(ADDB_OLD, ADDB_NEW)] + helpers([P_ADDB], [B_ADDB]),
+    'last': [(LAST, LAST_CALL)] + helpers([P_LAST], [B_LAST]),
+    'add_last': [(ADD, ADD_CALL), (LAST, LAST_CALL)] + helpers([P_ADD, P_LAST], [B_ADD, B_LAST]),
+    'add_tail': [(ADD, ADD_CALL), (TAIL, TAIL_CALL)] + helpers([P_ADD, P_TAIL], [B_ADD, B_TAIL]),
+    'add_last_tail': [(ADD, ADD_CALL), (LAST, LAST_CALL), (TAIL, TAIL_CALL)] + helpers([P_ADD, P_LAST, P_TAIL], [B_ADD, B_LAST, B_TAIL]),
+    'addb_last_tail': [(ADDB_OLD, ADDB_NEW), (LAST, LAST_CALL), (TAIL, TAIL_CALL)] + helpers([P_ADDB, P_LAST, P_TAIL], [B_ADDB, B_LAST, B_TAIL]),
+    'last_tail': [(LAST, LAST_CALL), (TAIL, TAIL_CALL)] + helpers([P_LAST, P_TAIL], [B_LAST, B_TAIL]),
+    'add_padpop': [(ADD, ADD_CALL), (TAIL, TAIL_PP)] + helpers([P_ADD, P_PAD, P_POP], [B_ADD, B_PAD, B_POP]),
+    'add_last_padpop': [(ADD, ADD_CALL), (LAST, LAST_CALL), (TAIL, TAIL_PP)] + helpers([P_ADD, P_LAST, P_PAD, P_POP], [B_ADD, B_LAST, B_PAD, B_POP]),
+}

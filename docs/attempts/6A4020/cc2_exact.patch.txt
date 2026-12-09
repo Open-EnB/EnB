@@ -1,0 +1,15 @@
+diff --git a/app/client/shortcut_range_gauge.cpp b/app/client/shortcut_range_gauge.cpp
+index 554d5db78..9ed085fbe 100644
+--- a/app/client/shortcut_range_gauge.cpp
++++ b/app/client/shortcut_range_gauge.cpp
+@@ -95,7 +95,9 @@ void ShortcutRangeGauge::Update(float distance, float range, int state, bool arg
+ 		if (arg) Unknown_6A43D0(state);
+ 	} else {
+ 		if (Frame != 15) Frame = 15;
+-		Angle += (1.0f - distance / range) * (WW3D::Get_Frame_Time() * 0.002f);
++		float step = WW3D::Get_Frame_Time() * 0.002f;	// NAME 2 builder: the turn per frame
++		float closeness = (range > 0.0f) ? 1.0f - distance / range : 0.0f;	// NAME 2 builder
++		Angle += step * closeness;
+ 		if (Angle > WWMATH_PI / 2) {
+ 			Angle = fmod(Angle, WWMATH_PI / 2);
+ 		}
