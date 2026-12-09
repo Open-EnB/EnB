@@ -201,7 +201,7 @@ static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr
 
 // a macro, not a function: as an inline function the client's budget for the 25 releases runs out (ours called
 // 18 of them out of line, __forceinline 4); a named RefCountPtr local in a macro shared one slot across the cases
-#define PDA_Close_Chat_Window(chat) { if (chat->Unknown_694AA0()) { chat->Unknown_694AA0().Peek()->Close(); } }	// NAME 1: neutral (D10)
+#define PDA_Close_Chat_Window(chat) { if (chat->Get_Options_Window()) { chat->Get_Options_Window().Peek()->Close(); } }	// NAME 1: neutral (D10)
 
 
 
@@ -330,8 +330,8 @@ play40:
 		goto play40;
 	case 4:
 		if (chat) {
-			if (chat->Unknown_694AA0()) {
-				chat->Unknown_694AA0().Peek()->Close();
+			if (chat->Get_Options_Window()) {
+				chat->Get_Options_Window().Peek()->Close();
 
 
 			} else {

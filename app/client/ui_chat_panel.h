@@ -82,7 +82,7 @@ public:
 	std::string Unknown_5682C0();						// 0x5682C0: +0x214
 	std::string Unknown_568440();						// 0x568440: +0x204
 	void Unknown_5685C0();								// 0x5685C0: the +0xF8 window released
-	void Unknown_568690(); RefCountPtr<ChatPanelUIBase> Unknown_694AA0() { return(OptionsWindow); }	// 0x568690: the +0x104 window released; 0x694AA0 (inline, out of line in pdaint.cpp's object): +0x104
+	void Unknown_568690(); RefCountPtr<ChatPanelUIBase> Get_Options_Window() { return(OptionsWindow); }	// 0x568690: the +0x104 window released; 0x694AA0 (inline, out of line in pdaint.cpp's object): +0x104  // NAME 2 builder [Get_Options_Window, Unknown_568690 1]; was Unknown_694AA0: the thunk slot 0x40D012 misses it
 	int Unknown_5688E0(const char **list);				// 0x5688E0: the count of a NULL-terminated list  // NAME 1 neutral [list 1]: the callers pass the static string tables (was void **)
 	void Unknown_568910();								// 0x568910: the combo released
 	void Unknown_568950();								// 0x568950: the five combos rebuilt, the combo released
