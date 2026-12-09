@@ -49,29 +49,29 @@
 // 0x477E20: the projected triangles as a dynamic FVF 0x252 list (at most 30000 vertices), raised 3 units where the device
 // has no z bias, drawn with z bias 1. File-static: Render calls 0x477E20 with no incremental thunk (0x4771BA); defined
 // before Render, it is emitted right after it, ahead of Render's atexit stubs 0x4781B0 / 0x4781E0, as in the client
-static void Unknown_477E20(std::vector<Vector3> verts)	// NAME 1 neutral [verts 2 builder]: unknown; draws triangles of the land under a projector (its vector by value)
+static void Unknown_477E20(std::vector<Vector3> verts)	// NAME 1 neutral [verts 2]: unknown; draws triangles of the land under a projector (its vector by value)
 {
-	int vertex_count = (int)WWMath::Min((float)verts.size(), 30000.0f);
-	int polygon_count = vertex_count / 3;
-	float z_offset = 0.0f;
+	int vertex_count = (int)WWMath::Min((float)verts.size(), 30000.0f);	// NAME 2 builder: vertices drawn (at most 30000)
+	int polygon_count = vertex_count / 3;	// NAME 2 builder: triangles drawn
+	float z_offset = 0.0f;	// NAME 2 builder: the lift where the device has no z bias
 	if (!DX8Wrapper::Get_Current_Caps()->Support_ZBias()) {
 		z_offset = 3.0f;
 	}
-	DynamicIBAccessClass ib(BUFFER_TYPE_DYNAMIC_DX8, vertex_count);
+	DynamicIBAccessClass ib(BUFFER_TYPE_DYNAMIC_DX8, vertex_count);	// NAME 2 builder: the index buffer
 	{
-		DynamicIBAccessClass::WriteLockClass lock(&ib);
-		unsigned short *indices = lock.Get_Index_Array();
-		for (int i = 0; i < vertex_count; i++) {
+		DynamicIBAccessClass::WriteLockClass lock(&ib);	// NAME 2 builder: the index lock
+		unsigned short *indices = lock.Get_Index_Array();	// NAME 2 builder: the locked indices
+		for (int i = 0; i < vertex_count; i++) {	// NAME 2 builder: index
 			*indices++ = (unsigned short)i;
 		}
 	}
-	DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, vertex_count);
+	DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, vertex_count);	// NAME 2 builder: the vertex buffer
 	{
-		DynamicVBAccessClass::WriteLockClass lock(&vb);
-		unsigned char *vertices = (unsigned char *)lock.Get_Formatted_Vertex_Array();
-		const FVFInfoClass &fi = vb.FVF_Info();
-		int n = 0;
-		for (std::vector<Vector3>::iterator it = verts.begin(); it != verts.end(); it++) {
+		DynamicVBAccessClass::WriteLockClass lock(&vb);	// NAME 2 builder: the vertex lock
+		unsigned char *vertices = (unsigned char *)lock.Get_Formatted_Vertex_Array();	// NAME 2 builder: the locked vertices
+		const FVFInfoClass &fi = vb.FVF_Info();	// NAME 2 builder: the buffer's FVF layout
+		int n = 0;	// NAME 2 builder: vertices written
+		for (std::vector<Vector3>::iterator it = verts.begin(); it != verts.end(); it++) {	// NAME 2 builder: the projected corner
 			*(Vector3 *)(vertices + fi.Get_Location_Offset()) = Vector3((*it).X, (*it).Y, (*it).Z + z_offset);
 			vertices += fi.Get_FVF_Size();
 			if (++n >= vertex_count) break;

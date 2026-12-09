@@ -96,7 +96,7 @@ void UniqueDesignIDLookupClass::Add_Identifier(unsigned int id, const std::strin
 	std::transform(key.begin(), key.end(), key.begin(), tolower);
 	std::stringstream stream;
 	stream << id;
-	std::hash_map<std::string, int>::iterator find_result = Map.find(key);
+	std::hash_map<std::string, int>::iterator find_result = Map.find(key);	// NAME 2 builder: the key's entry
 	if (find_result != Map.end()) {
 		G_ASSERT(identifier == find_result->first);
 		return;
