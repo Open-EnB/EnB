@@ -212,9 +212,9 @@ void StarbaseShipCustomizeInterface::One_Time()
 	TheDX8MeshRenderer.Invalidate();
 	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730);
 	// (SignalMap's template connect: its inline layer leaves the callback's constructor 0x620BC0 out of line, as the
-	// client's; the eight dead size() reads after 0x61F1D0 (nine before BD1's sweep) keep the inline budget balanced with Get_Avatar_ID())
+	// client's; the avatar's client read through StarbaseViewClass's Get_Client() in the inlined 0x61E8B0 keeps the inline budget balanced)
 
-	Unknown_61F1D0(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x618CA0 0x61FAB0 (measured 2026-12-06: reduced 8 -> 2 via Unknown_61E8B0() returning int *; removing the last 2 loses 0x618CA0 0x61FAB0, 11 rows)
+	Unknown_61F1D0();
 }
 
 // @0x6193A0
@@ -2043,7 +2043,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 
 // @0x61E8B0
 int *StarbaseShipCustomizeInterface::Unknown_61E8B0() {	// NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed
-	SpaceClientClass *client = SBaseView->Client;
+	SpaceClientClass *client = SBaseView->Get_Client();
 	const int &id = client->AvatarID;	// NAME 3 agree qwen+sonnet
 	return(client->Unknown_74C960(id));
 }
