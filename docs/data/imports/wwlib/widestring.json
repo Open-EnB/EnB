@@ -10,7 +10,6 @@
  "headers_from": null,
  "in_tree": [
   "0x9C9B60",
-  "0x9CEFF0",
   "0x9E5810",
   "0x9E5820",
   "0x9E5920",
@@ -25,7 +24,6 @@
  "merged": [],
  "name": "widestring.cpp",
  "shared": [
-  "0x9C9B60",
-  "0x9CEFF0"
+  "0x9C9B60"
  ]
 }

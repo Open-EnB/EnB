@@ -70,13 +70,11 @@
   "0x94AC00",
   "0x94ACC0",
   "0x94B000",
-  "0x94B010",
-  "0x9CEFF0"
+  "0x94B010"
  ],
  "merged": [],
  "name": "textureloader.cpp",
  "shared": [
-  "0x42F250",
-  "0x9CEFF0"
+  "0x42F250"
  ]
 }
