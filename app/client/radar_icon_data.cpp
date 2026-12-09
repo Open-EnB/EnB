@@ -113,7 +113,7 @@ void RadarIconDataClass::Set_Icon(const char *icon_name)
 		FAIL_IF(!IconRObj) return;
 		Unknown_496AE0(IconRObj.Peek(), false);
 		SortLevel = IconRObj->Get_Sort_Level();
-		RefCountPtr<MaterialInfoClass> matinfo = Create_Get(IconRObj->Get_Material_Info());
+		RefCountPtr<MaterialInfoClass> matinfo = Create_Get(IconRObj->Get_Material_Info());  // NAME 2 builder: the icon mesh's material info
 		VMat = Create_Get(matinfo->Get_Vertex_Material(0));
 		if (scene) {
 			IconRObj->Add(scene);

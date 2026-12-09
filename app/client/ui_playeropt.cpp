@@ -227,7 +227,7 @@ void PlayerOptionsInterface::Update_Players()	// NAME 5 thunk probable; was Unkn
 		std::vector<std::string>::iterator pos;
 		for (pos = SortedNames.begin(); pos != SortedNames.end(); pos++) {
 			std::string other = *pos;
-			int result = strcoll(name.c_str(), other.c_str());
+			int result = strcoll(name.c_str(), other.c_str());  // NAME 2 builder: the collation order of the two names
 			if (result < 0) {
 				break;
 			}

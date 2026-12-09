@@ -193,7 +193,7 @@ void RadioAdminInterface::Rebuild_Sorted_Names()
 		std::vector<std::string>::iterator pos;
 		for (pos = Names.begin(); pos != Names.end(); pos++) {
 			std::string other = *pos;	// NAME 3 agree qwen+sonnet: neutral (D10)
-			int result = strcoll(name.c_str(), other.c_str());
+			int result = strcoll(name.c_str(), other.c_str());  // NAME 2 builder: the collation order of the two names
 			if (result < 0) {
 				break;
 			}
