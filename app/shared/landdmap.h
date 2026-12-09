@@ -48,7 +48,7 @@ public:
 	int							Unknown_468760(const Vector3 &center, const Vector3 &extent);	// NAME 1: unknown; 0 outside a plane, 1 crossing, 2 inside
 	void							Release_Cells(void);	// NAME 3 agree qwen+sonnet: deletes the cells (+0x04) (0x4688F0; inlined in the dtor, 0x467A50 and 0x468920)
 	void							Build_Cells(void);	// NAME 3 agree qwen+sonnet; was Unknown_468920: unknown; the cells (+0x04) and their bounds
-	void							Unknown_468BE0(AABoxClass &box, const Vector3 *points);	// NAME 1: unknown; the box around eight points
+	void							Unknown_468BE0(AABoxClass &box, const D3DXVECTOR3 *points);	// NAME 1 neutral [box 2, points 2]: unknown; the box around eight points
 	void							Unknown_468D50(void);	// NAME 1: unknown; marks the vertices of the cells inside the planes
 
 	LandUnknown466BE0CellStruct *	Cells;			// NAME 3 agree qwen+sonnet; was Unknown04: +0x04, the cells (0x468920), deleted by the dtor and 0x467A50
