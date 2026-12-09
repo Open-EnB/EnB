@@ -1,0 +1,17 @@
+HYPOTHESIS = ('0x6DFA50 ST2 batch b (run 2026-12-09; lever SZ1/FB1: Vector2(a, b) / k as an expression temporary vs a '
+              'named Vector2 then an in-place operator): the client holds end.X on the FPU and spills end.Y into from\'s '
+              'dead slot, an expression temporary\'s shape: end as an unnamed Vector2 in a delta expression, or a named '
+              'delta built then -= start')
+FILE = 'app/client/line2d.cpp'
+SYMBOL = 'Line2DClass::Set'
+ADDRESS = 0x6DFA50
+END = '\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n\n'
+DXY = '\tfloat dx = end.X - start.X;\n\tfloat adx = (float)fabs(dx);\n\tfloat dy = end.Y - start.Y;\n'
+FORMS = {
+    'dtemp': [(END, '\n'), (DXY, '\tVector2 delta = Vector2(to.X * 2 - 1, 1 - to.Y * 2) - start;\n\tfloat dx = delta.X;\n\tfloat adx = (float)fabs(dx);\n\tfloat dy = delta.Y;\n')],
+    'dtemp_end': [(END, '\tVector2 delta = Vector2(to.X * 2 - 1, 1 - to.Y * 2) - start;\n\n'), (DXY, '\tfloat dx = delta.X;\n\tfloat adx = (float)fabs(dx);\n\tfloat dy = delta.Y;\n')],
+    'dminus': [(END, '\tVector2 delta(to.X * 2 - 1, 1 - to.Y * 2);\n\tdelta -= start;\n\n'), (DXY, '\tfloat dx = delta.X;\n\tfloat adx = (float)fabs(dx);\n\tfloat dy = delta.Y;\n')],
+    'endminus': [(END, '\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n\tend -= start;\n\n'), (DXY, '\tfloat dx = end.X;\n\tfloat adx = (float)fabs(dx);\n\tfloat dy = end.Y;\n')],
+    'dtemp_nonamed': [(END, '\n'), (DXY, '\tVector2 delta = Vector2(to.X * 2 - 1, 1 - to.Y * 2) - start;\n\tfloat dx = delta.X;\n\tfloat adx = (float)fabs(delta.X);\n\tfloat dy = delta.Y;\n')],
+    'dfloat': [(END, '\n'), (DXY, '\tVector2 delta = Vector2(to.X * 2 - 1, 1 - to.Y * 2) - start;\n\tfloat dx = delta.X;\n\tfloat dy = delta.Y;\n\tfloat adx = (float)fabs(dx);\n')],
+}

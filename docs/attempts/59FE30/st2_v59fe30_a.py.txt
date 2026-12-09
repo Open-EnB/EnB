@@ -1,0 +1,20 @@
+HYPOTHESIS = ('0x59FE30 ST2 batch a (run 2026-12-09; levers: a single cast outside a conditional drops a temp slot (AG3, '
+              '0x6D64C0), dead-parameter home-slot reuse (AG3)): ours has one 4-byte frame slot more (0x18 vs 0x14) and '
+              'keeps the button in a frame slot where the client keeps it in the event argument\'s slot; the two bool '
+              'conversions\' forms (a cast around the whole test, a ternary, a test of the masked bit) decide that slot')
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'InventoryInterface::Unknown_98'
+ADDRESS = 0x59FE30
+DOWN = '\tbool down = event->Flags >> 12 & 1;'
+BTN = '\tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;'
+M = '(GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)'
+FORMS = {
+    'down_cast': [(DOWN, '\tbool down = (bool)(event->Flags >> 12 & 1);')],
+    'down_ne': [(DOWN, '\tbool down = (event->Flags >> 12 & 1) != 0;')],
+    'down_tern': [(DOWN, '\tbool down = (event->Flags >> 12 & 1) ? true : false;')],
+    'btn_cast': [(BTN, '\tbool button = (bool)(mask & ' + M + ');')],
+    'btn_tern': [(BTN, '\tbool button = (mask & ' + M + ') ? true : false;')],
+    'btn_ne_tern': [(BTN, '\tbool button = (mask & ' + M + ') != 0 ? true : false;')],
+    'both_cast': [(DOWN, '\tbool down = (bool)(event->Flags >> 12 & 1);'), (BTN, '\tbool button = (bool)(mask & ' + M + ');')],
+    'down_int': [(DOWN, '\tint down = event->Flags >> 12 & 1;')],
+}

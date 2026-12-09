@@ -1,0 +1,23 @@
+HYPOTHESIS = ('0x468920 ST2 batch a (run 2026-12-09; levers: Set() vs = Vector3() temporary-symbol balancing (SZ1), an '
+              'address-taken local holds its slot for its whole block (AG6)): the client\'s extra 4 frame bytes and its '
+              'materialised Vector3 temporaries come from the temporary population: Set_Pair\'s assignments by Set, '
+              'the by-reference argument as a named Vector3 in the k loop or at the top of the cell block')
+FILE = 'app/shared/landdmap.cpp'
+SYMBOL = 'DisplacementMapLandClass::Build_Cells'
+ADDRESS = 0x468920
+LO = '\tlo = Vector3(v.X, y, v.Z);\n'
+HI = '\thi = Vector3(v.X, y, v.Z + 1.0f);\n'
+CALL = '\t\t\tSet_Pair(points[k], points[k + 4], Vector3(p.x, p.y, p.z));\n'
+PTS = '\t\tVector3 points[8];\n'
+DP = '\t\t\tD3DVECTOR p;\n'
+FORMS = {
+    'setlo': [(LO, '\tlo.Set(v.X, y, v.Z);\n')],
+    'sethi': [(HI, '\thi.Set(v.X, y, v.Z + 1.0f);\n')],
+    'setboth': [(LO, '\tlo.Set(v.X, y, v.Z);\n'), (HI, '\thi.Set(v.X, y, v.Z + 1.0f);\n')],
+    'vnamed': [(CALL, '\t\t\tVector3 v(p.x, p.y, p.z);\n\t\t\tSet_Pair(points[k], points[k + 4], v);\n')],
+    'vtop': [(PTS, '\t\tVector3 v;\n\t\tVector3 points[8];\n'), (CALL, '\t\t\tv = Vector3(p.x, p.y, p.z);\n\t\t\tSet_Pair(points[k], points[k + 4], v);\n')],
+    'vtopset': [(PTS, '\t\tVector3 v;\n\t\tVector3 points[8];\n'), (CALL, '\t\t\tv.Set(p.x, p.y, p.z);\n\t\t\tSet_Pair(points[k], points[k + 4], v);\n')],
+    'ptop': [(PTS, '\t\tD3DVECTOR p;\n\t\tVector3 points[8];\n'), (DP, '')],
+    'vnamed_setboth': [(LO, '\tlo.Set(v.X, y, v.Z);\n'), (HI, '\thi.Set(v.X, y, v.Z + 1.0f);\n'),
+                       (CALL, '\t\t\tVector3 v(p.x, p.y, p.z);\n\t\t\tSet_Pair(points[k], points[k + 4], v);\n')],
+}

@@ -1,0 +1,31 @@
+HYPOTHESIS = ('0x7E70A0 ST2 batch a (run 2026-12-09; levers: equal-density slots ordered by an unstable sort over the '
+              'slot population (FB1/AG6), Set() vs = Vector3() temporary-symbol balancing (SZ1)): the client\'s case 2 '
+              'gives its Cos result a fifth slot by the sort order, so a change of the temporary-symbol population '
+              '(a Vector3 temporary in case 2 at y / x, named angle temporaries in the other cases) can move it')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+Y2 = '\t\t\tx.Set(WWMath::Cos(t * -6.2831855f), 0.0f, xs);\n\t\t\tx.Normalize();\n\t\t\ty.Set(0.0f, 1.0f, 0.0f);\n'
+Y2V = '\t\t\tx.Set(WWMath::Cos(t * -6.2831855f), 0.0f, xs);\n\t\t\tx.Normalize();\n\t\t\ty = Vector3(0.0f, 1.0f, 0.0f);\n'
+Y1 = '\t\t\tx.Set(WWMath::Cos(t * 6.2831855f), 0.0f, xs);\n\t\t\tx.Normalize();\n\t\t\ty.Set(0.0f, 1.0f, 0.0f);\n'
+Y1V = '\t\t\tx.Set(WWMath::Cos(t * 6.2831855f), 0.0f, xs);\n\t\t\tx.Normalize();\n\t\t\ty = Vector3(0.0f, 1.0f, 0.0f);\n'
+X2 = '\t\t\tx.Set(WWMath::Cos(t * -6.2831855f), 0.0f, xs);\n'
+X2V = '\t\t\tx = Vector3(WWMath::Cos(t * -6.2831855f), 0.0f, xs);\n'
+W = '\t\t\ttm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);\n'
+WN = '\t\t{\n\t\t\tfloat a = WWMath::Sin(t * 12.566371f) * WaveAngle;\n\t\t\ttm.Rotate_X(a);\n\t\t}\n'
+RR = '\t\t\ttm.Rotate_X(t * 6.2831855f);\n'
+RRN = '\t\t{\n\t\t\tfloat a = t * 6.2831855f;\n\t\t\ttm.Rotate_X(a);\n\t\t}\n'
+P2 = '\t\t\tpos.Set(c * radius, 0.0f, (s - 1.0f) * radius);\n'
+P2V = '\t\t\tpos = Vector3(c * radius, 0.0f, (s - 1.0f) * radius);\n'
+CR2 = '\t\t\tVector3::Cross_Product(x, y, &z);\n\t\t\tz.Normalize();\n\t\t\ttm.Set(x, y, z, pos);\n\t\t\tbreak;\n\t\t}\n\t\tcase EMOTE_RIGHT_ROLL'
+FORMS = {
+    'y2v': [(Y2, Y2V)],
+    'y1v': [(Y1, Y1V)],
+    'y12v': [(Y2, Y2V), (Y1, Y1V)],
+    'x2v': [(X2, X2V)],
+    'wn': [(W, WN)],
+    'rrn': [(RR, RRN)],
+    'wn_rrn': [(W, WN), (RR, RRN)],
+    'p2v_y2v': [(P2, P2V), (Y2, Y2V)],
+    'x2v_y2v': [(X2, X2V), (Y2, Y2V)],
+}
