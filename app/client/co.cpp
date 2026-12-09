@@ -205,7 +205,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 	Unknown_6FCB70();
 }
 
-static inline void Attach_To_Bone(RenderObjClass *model, RenderObjClass *object, const char *bone_name)	// device (D302): inline-helper, holds 0x6F3810 (written out, a block or one shared local per bone: res 18, PH 2026-12-09)
+static inline void Attach_To_Bone(RenderObjClass *model, RenderObjClass *object, const char *bone_name)	// device (D302): inline-helper, holds 0x6F3810 (written out, a block or one shared local per bone: res 18, PH 2026-12-09)  // NAME 2 builder [model 2, object 2, bone_name 2]: hangs the object on the model's named bone
 {
 	int bone = model->Get_Bone_Index(bone_name);
 	if (bone) {
@@ -539,7 +539,7 @@ float ClientObjectClass::Unknown_6F45E0()
 	}
 	return(Unknown_B93AE4);
 }
-static inline bool Clamp_In_Place(float &value, float min, float max)	// device (D302): inline-helper, holds 0x6F4C20 (written out at 0x6F4C20 as if / else if: res 28, two ifs: res 60, PH 2026-12-09)
+static inline bool Clamp_In_Place(float &value, float min, float max)	// device (D302): inline-helper, holds 0x6F4C20 (written out at 0x6F4C20 as if / else if: res 28, two ifs: res 60, PH 2026-12-09)  // NAME 2 builder [value 2, min 2, max 2]: clamps in place, true when it moved
 {
 	if (value < min) {
 		value = min; return(true);
@@ -620,8 +620,8 @@ done:
 		}
 		bool changed;	// NAME 2 builder: whether the X / Y clamp moved the position
 		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			bool x = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
-			bool y = Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
+			bool x = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);  // NAME 2 builder: whether X was clamped
+			bool y = Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);  // NAME 2 builder: whether Y was clamped
 			changed = x | y;
 		} else changed = false;
 		if (changed) { tm.Set_Translation(pos); }
