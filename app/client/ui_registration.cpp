@@ -336,7 +336,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	// +0x560 / +0x564 are Unknown478.UnknownE8 / UnknownEC: its constructor zeroes them
 
 {
-	UnknownD8.size(); switch (mode) {  // device (D302): dead-read, holds 0x5EF0B0 0x5F0660 0x603E90 (N36 2026-12-06 measure; 0x603BB0 before) (D272: two with the view read through Get_View() directly below)
+	switch (mode) {
 		case 3: UnknownD4 = 0x17;
 		Unknown11D = true;
 		Unknown1C8 = false;
@@ -351,7 +351,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 		Unknown11D = false;
 	}
 	UnknownBC = Get_View()->Unknown_28();
-	UnknownC0 = UnknownBC->Unknown14->As_Login_Task();
+	UnknownC0 = UnknownBC->Get_Unknown14()->As_Login_Task();
 	InterfaceSortScopeClass scope(this);
 	UnknownBC->Unknown_67AB20(3, "comp00a");
 	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");
