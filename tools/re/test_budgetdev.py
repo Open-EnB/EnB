@@ -273,7 +273,8 @@ class RegisterTest(unittest.TestCase):
         B.OUT_MD = os.path.join(self.td, 'reg.md')
         B.ROOT = self.td
         B._CTX.clear()
-        B._CTX.update({'known': {0x401000, 0x401100, 0x401200, 0x401300}, 'sizes': {}, 'led': {}, 'allexact': set()})
+        B._CTX.update({'known': {0x401000, 0x401100, 0x401200, 0x401300}, 'sizes': {}, 'led': {}, 'allexact': set(),
+                       'byname': {}})                     # out_of_line's symbols.json index: the fixture has none
         warnings.simplefilter('ignore', ResourceWarning)      # the tool's own one-shot json loads
 
     def tearDown(self):
