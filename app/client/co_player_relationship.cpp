@@ -3,8 +3,8 @@
 #include "co.h"
 #include "..\packets\pk_player_object_relationship.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\aux_group.h"
+#include "../shared/auxdata/auxdata.h"
+#include "shared/auxdata/aux_group.h"
 #include "..\..\wwlib\inisup.h"
 #include "..\..\wwlib\ini.h"
 #include <string>
