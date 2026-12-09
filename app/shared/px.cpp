@@ -614,13 +614,13 @@ static void Move(PxEnd *e, PxEnd *next, int i)  // NAME 2: unlinks e on axis i a
 	next->Prev[i] = e;
 }
 
-void PxBoxAccess::Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 3 agree qwen+sonnet: the On_Enter pair
+inline void PxBoxAccess::Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 3 agree qwen+sonnet: the On_Enter pair
 {
 	if (box_wants) box->On_Enter(other);
 	if (other_wants) other->On_Enter(box);
 }
 
-void PxBoxAccess::Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 2: the On_Exit pair
+inline void PxBoxAccess::Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 2: the On_Exit pair
 {
 	if (box_wants) box->On_Exit(other);
 	if (other_wants) other->On_Exit(box);

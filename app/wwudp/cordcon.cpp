@@ -226,13 +226,13 @@ void CordCon::Add_Channels(int count)
 	}
 }
 
-CordChannel *CordCon::Get_Channel(int channel)
-{
-	while ((int)Channels_.size() <= channel) {
-		Add_Channels(2);
-	}
-	return Channels_[channel];
-}
+// CordCon::Get_Channel (declared in cordcon.h) is not defined here: the client calls no such function and has no
+// room for it (Add_Channels 0x84FAA0's slot runs straight to getStats 0x84FDE0); udpreplay defines it for its own
+// use (tests/udpreplay/udpreplay.cpp). The lines stay for the asserts' __LINE__.
+//
+
+
+
 
 
 
