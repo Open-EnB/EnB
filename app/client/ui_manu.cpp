@@ -274,12 +274,12 @@ public:
 
 
 
-class UIManuCurrentCategoryClass : public DeltaTemplate<UnknownB0122CEnum>	// NAME 1: neutral (D10): 'CurrentItemCategory' (an item id)
-{
-public:
-	// UnknownGlobal: the base's (0xC41630, numbered by 0x5B6FD0, stored by 0x6FA6F0); Value: the base's (+0x84)
 
-};
+
+
+
+
+
 
 
 
