@@ -1784,6 +1784,14 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/unknown_login_data.h', 'operator='): ('client bytes',
         "TicketDigestClass's self test and 5-dword copy inlined in CharacterTicketClass's assignment 0x8C16F0 "
         "(cmp edi, esi; je; rep movsd at 0x8C1744)"),
+    # DU1 (run 2026-12-09, coordinator's call): Duration's member-wise copies, measured by full verifies
+    ('app/shared/duration.h', 'operator='): ('shape at 24 sites',
+        "member-wise __int64 copy through the reference: 0x4A6380 loads EndTime into edx:ecx before the test, "
+        "0x4FF390 stores RemainingTime from esi, 0x737960 rereads +0x10C4 after its store; the implicit copy loses 24 (DU1)"),
+    ('app/shared/duration.h', 'DurationTemplateClass'): ('shape at 10 sites',
+        "member-wise __int64 copy construction: the static formatters 0x4FF390.. store the limits as immediates; the "
+        "implicit copy constructor builds them in registers and loses 10 (0x4FE890 0x4FF390 0x4FF490 0x4FF590 0x4FF6A0 "
+        "0x4FF940 0x60E6A0 0x60EC70 0x60ECA0 0x60ECD0) (DU1)"),
 }
 
 
