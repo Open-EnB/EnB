@@ -1792,7 +1792,7 @@ void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *ori
 
 
 
-DelayNode::DelayNode(StateNode *s, int offset) :
+DelayNode::DelayNode(StateNode *s, int offset) :	// NAME 5 assert [s]: G_ASSERT(s)
 	State(s),
 	Offset(offset)
 {

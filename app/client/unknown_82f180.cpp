@@ -8,9 +8,9 @@ static const char *LightAttenuationTypeNames[] = {	// NAME 3 agree qwen+sonnet; 
 };
 
 // 0x82F180
-bool String_To_Value(const char *text, WW3DLightAttenuationType *value)
+bool String_To_Value(const char *text, WW3DLightAttenuationType *value)	// NAME 2 builder [text 2, value 2]: the converter family (strconv_lib.h)
 {
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 4; i++) {	// NAME 2 builder
 		if (stricmp(text, LightAttenuationTypeNames[i]) == 0) {
 			*value = (WW3DLightAttenuationType)i;
 			return true;
@@ -20,7 +20,7 @@ bool String_To_Value(const char *text, WW3DLightAttenuationType *value)
 }
 
 // 0x82F1D0
-char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value)
+char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value)	// NAME 2 builder [buf 2, size 2, value 2]: the converter family (strconv_lib.h)
 {
 	strncpy(buf, LightAttenuationTypeNames[value], size);
 	return buf;

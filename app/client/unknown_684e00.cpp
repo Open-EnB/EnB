@@ -66,20 +66,20 @@ char Default_Palette[768] = {														// NAME 3 agree qwen+sonnet; was Unkn
 **	Loads fontpal.pcx's palette into Default_Palette once (0x684E00, called by 0x526DE0 before WW3D::Init and by the
 **	start-up).
 */
-void Load_Default_Palette(void)
+void Load_Default_Palette(void)	// NAME 5 thunk probable; was Unknown_684E00
 {
 	static int loaded = 0;															// NAME 1 [loaded]: 0xBE6578
 	if (!loaded) {
-		file_auto_ptr file(_TheFileFactory, "fontpal.pcx");
+		file_auto_ptr file(_TheFileFactory, "fontpal.pcx");	// NAME 2 builder
 		file->Open();
 		if (file->Is_Open()) {
-			PaletteClass palette;
-			Surface * surface = Read_PCX_File(*file, &palette);
+			PaletteClass palette;	// NAME 2 builder
+			Surface * surface = Read_PCX_File(*file, &palette);	// NAME 2 builder
 			if (surface) {
 				delete surface;
 			}
-			unsigned char * pal = palette;
-			for (int index = 0; index < 768; index++) {
+			unsigned char * pal = palette;	// NAME 2 builder
+			for (int index = 0; index < 768; index++) {	// NAME 2 builder
 				Default_Palette[index] = (char)(pal[index] >> 2);
 			}
 		}

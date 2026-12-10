@@ -14,8 +14,8 @@
 #include "vector2i.h"
 #include "..\shared\g_assert.h"
 
-extern int Unknown_B9F38C;	// the mesh's polys  // NAME 1: neutral
-extern int Unknown_B9F390;	// the mesh's vertices  // NAME 1: neutral
+extern int MeshPolygonCount;	// NAME 2 builder (0xB9F38C)
+extern int MeshVertexCount;	// NAME 2 builder (0xB9F390)
 #include "camera_manager.h"	// CameraManagerClass::Unknown_79B6B0 (0x79B6B0)
 const char *Unknown_7BF4C0(ClientObjectClass *co);
 float Unknown_7BF630();
@@ -189,7 +189,7 @@ void StarmapDataClass::Set_Icon_Position(const Vector3 &pos, const Vector2 &posi
 			}
 			if (size != LastSize) {
 				float half = size * Radius;
-				Mesh->Resize(Unknown_B9F38C, Unknown_B9F390);
+				Mesh->Resize(MeshPolygonCount, MeshVertexCount);
 				Mesh->Set_Texture(Texture.Peek());
 				Mesh->Set_Shader(ShaderClass::_PresetAdditive2DShader);
 				float neg = -half;
@@ -279,7 +279,7 @@ void StarmapDataClass::Create_Mesh()
 	r2t.IsOrtho = true;
 	r2t.Format = WW3D_FORMAT_R5G6B5;
 	Texture = Create_Get(r2t.Render_TextureMap(robj, &sphere));
-	Mesh = Create_NEW(new StarmapRenderObject(Unknown_B9F38C, Unknown_B9F390));
+	Mesh = Create_NEW(new StarmapRenderObject(MeshPolygonCount, MeshVertexCount));
 	Mesh->Disable_Sort();
 	Mesh->Set_Sort_Level(4);
 	LastSize = -1.0f;
@@ -357,8 +357,8 @@ float Unknown_7BF630()
 	return(PCIconSize);
 }
 
-int Unknown_B9F38C = 2;
-int Unknown_B9F390 = 4;
+int MeshPolygonCount = 2;	// NAME 2 builder: the mesh's polygons; was Unknown_B9F38C
+int MeshVertexCount = 4;	// NAME 2 builder: the mesh's vertices; was Unknown_B9F390
 
 /*
 **	Notes

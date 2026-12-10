@@ -792,7 +792,7 @@ void StarbaseInterface::One_Time()
 				Unknown_496AE0(Unknown108[i].Peek(), false);
 				if (wall) ExtraBones->Add_Sub_Object_To_Bone(Unknown108[i].Peek(), name); else InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown108[i].Peek(), name);
 				if (terminal->Type != -1) {
-					RefCountPtr<RenderObjClass> icon = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B90C2C[terminal->Type]));
+					RefCountPtr<RenderObjClass> icon = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(FacilityIcons[terminal->Type]));	// NAME 2 builder
 					if (wall) ExtraBones->Add_Sub_Object_To_Bone(icon.Peek(), name); else InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(icon.Peek(), name);
 					Unknown194.push_back(icon);
 				}
@@ -1944,7 +1944,7 @@ void StarbaseInterface::Unknown_639630()
 					continue;
 				}
 				UnknownF8[i]->Enable(true);
-				UnknownB0->Unknown_6A0E80(Unknown_B90BF8[facility->Type]);
+				UnknownB0->Unknown_6A0E80(FacilityNames[facility->Type]);
 				if (!busy) sclient->Mouse->Set_Cursor(6);
 			} else {
 				UnknownF8[i]->Enable(false);

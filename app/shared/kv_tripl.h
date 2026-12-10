@@ -41,7 +41,7 @@ public:
 	KVTripleClass(const KVTripleClass &src);										// 0x4B85F0
 
 	void Copy_Member(char *member, unsigned int member_size, const char *value);	// 0x4B8730 (line 34; this unused, ret 0xC)  // NAME 2: describes what it does
-	const char *Get_Key() const { return(Key); }	// the client's name (its assert in skill_ability_names.cpp)
+	const char *Get_Key() const { return(Key); }	// the client's name (its assert in skill_ability_names.cpp)	// NAME 5 assert: 'atol(item->Get_Key())' (skill_ability_names.cpp)
 	char Key[0x100];				// +0x000 (the index's key)  // NAME 2: describes what it does
 	char Value[0x200];			// +0x100  // NAME 3 agree qwen+sonnet: describes what it does (KVPairClass's analogue)
 	char Type[0x40];				// +0x300  // NAME 3 agree qwen+sonnet: neutral guess, a short string beside the value

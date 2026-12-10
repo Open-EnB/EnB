@@ -3,7 +3,7 @@
 #include "ini.h"
 #include <string>	// the client object ends with <string>'s guard 0x831E60 (CRT entry 756)
 
-int Validate_Decal_Index(int index, bool special)
+int Validate_Decal_Index(int index, bool special)	// NAME 3 agree qwen+sonnet [index 1, special 1]; was Unknown_831CF0
 {
 	static bool first = true;		// 0xBA9410  // NAME 3 agree qwen+sonnet: neutral (D10)
 	static int textures;			// 0xBF328C: decal_textures.ini's sections  // NAME 1: neutral (D10)
