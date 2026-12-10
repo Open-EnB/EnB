@@ -572,7 +572,8 @@ def _compile_sources(sources, includes, defines, flags, out, extra_sync, source_
     vm_incs = [(vm_path(rel), rel) for _, rel in incs]
     if source_alias:
         setup, vm_srcs = _alias_setup(vm_srcs, *source_alias)
-        vm_incs = vm_incs + [(f, f) for f in alias_includes(source_alias[0])]
+        vm_incs = [(f, f) for f in alias_front_includes(source_alias[0])] + vm_incs \
+            + [(f, f) for f in alias_includes(source_alias[0])]
     rc, text = _compile(vm_srcs, vm_incs, defines, flags, out, setup)
     if 'C1083' in text and _missing_local_file(text):
         # A file the VM should have is missing (the VM's copy and the sync cache disagree):
@@ -658,12 +659,35 @@ _SPELLINGS = None
 # (ui_avatar_cust's 0xB7AA54, "packets/pk.h"). Last on the list, they find nothing the earlier folders find.
 ALIAS_PROJECT = r'app\client'
 ALIAS_REL_INCLUDES = ('.', '..')
+# In front of the tree's list (D283; IMC 2026-12-09): the client's only ref_ptr.h string is `..\..\wwlib\ref_ptr.h`
+# 0xB78758 and its .data holds no absolute wwlib file string, so the project named wwlib relative to its own
+# folder and a header written "ref_ptr.h" was found there before any absolute folder. The folder is the tree's
+# own wwlib (second on the tree's list, after wwdebug, which shares no file name with it): the search order is
+# unchanged, only the spelling of the wwlib headers' `__FILE__` in the app's objects.
+ALIAS_FRONT_INCLUDES = (r'..\..\wwlib',)
 
 
 def alias_include_dirs(root):
     """The local folders ALIAS_REL_INCLUDES stand for in the tree ROOT (ROOT\\app\\client, ROOT\\app): dsp.py's
     IDE projects name them absolute (the IDE runs cl in each .dsp's own folder; dsp.inc_path)."""
     return [os.path.normpath(os.path.join(root, ALIAS_PROJECT, f)) for f in ALIAS_REL_INCLUDES]
+
+
+def alias_front_include_dirs(root):
+    """The local folders ALIAS_FRONT_INCLUDES stand for in the tree ROOT (ROOT\\wwlib): dsp.py's IDE projects
+    name them absolute, in front of the tree's list."""
+    return [os.path.normpath(os.path.join(root, ALIAS_PROJECT, f)) for f in ALIAS_FRONT_INCLUDES]
+
+
+def alias_front_includes(local_dir):
+    """The /I entries that precede the tree's list in a compile under _alias_setup: the relative folders
+    ALIAS_FRONT_INCLUDES, from the cd into LOCAL_DIR's project folder. LOCAL_DIR not the repository (trybatch's
+    overlay) adds the tree's own folders after them, as alias_includes does: a header the overlay holds is found
+    first, any other in the tree. Every compile path that takes alias_includes takes this list too."""
+    out = list(ALIAS_FRONT_INCLUDES)
+    if os.path.normcase(os.path.abspath(local_dir)) != os.path.normcase(os.path.abspath(REPO)):
+        out += [vm_path(d) for d in alias_front_include_dirs(REPO)]
+    return out
 
 
 def alias_includes(local_dir):

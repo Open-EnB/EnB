@@ -297,7 +297,8 @@ def preprocess(rel, work):
         setup, srcs = vc6._alias_setup(srcs, REPO, app['file_root'])
         stamp = _stamp()
         objdir = f'{vc6.WORK}{BS}ks_{stamp}'
-        cmd = [libdefs.flags_for([path]), '/P'] + [f'/I "{f}"' for f, _ in incs] \
+        cmd = [libdefs.flags_for([path]), '/P'] + [f'/I "{f}"' for f in vc6.alias_front_includes(REPO)] \
+            + [f'/I "{f}"' for f, _ in incs] \
             + [f'/I "{f}"' for f in vc6.alias_includes(REPO)] \
             + [f'/D "{d}"' for d in app['defines']] + [f'"{f}"' for f, _ in srcs]
         rsp = _rsp(cmd, stamp)

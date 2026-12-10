@@ -78,6 +78,14 @@ class AliasSetup(unittest.TestCase):
         self.assertEqual(vc6.alias_includes(overlay),
                          ['.', '..', vc6.vm_path(WORKTREE + r'\app\client'), vc6.vm_path(WORKTREE + r'\app')])
 
+    def test_alias_front_includes(self):
+        # in front of the tree's list: the project's relative wwlib; an overlay adds the tree's wwlib after it
+        vc6.REPO = WORKTREE
+        self.assertEqual(vc6.alias_front_includes(WORKTREE), [r'..\..\wwlib'])
+        self.assertEqual(vc6.alias_front_include_dirs(WORKTREE), [WORKTREE + r'\wwlib'])
+        overlay = WORKTREE + r'\.work\trybatch\x'
+        self.assertEqual(vc6.alias_front_includes(overlay), [r'..\..\wwlib', vc6.vm_path(WORKTREE + r'\wwlib')])
+
 
 if __name__ == '__main__':
     unittest.main()
