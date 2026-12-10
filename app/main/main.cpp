@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "..\..\wwlib\Except.h"
 #include "ww3d.h"
+#include "hanim.h"	// NamedPivotMapClass::WeightInfoStruct: this object owns its ??_E 0x42A100 and destructor 0x445510 (notes, TS3)
 #include "WWAudio.h"
 #include "..\kernel\kernel.h"
 #include "main.h"
@@ -104,7 +105,11 @@ static int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was 
 **	and WinMain (both missing the slots of the 176 bytes 0x445370-0x445420: 0x429D00, 0x526DE0), then
 **	0x445420, 0x4454A0, On_Close. So ATL (settings_store.h's atlcom.h, which emits the stringdispid pair) comes
 **	ahead of <iostream>, and main_client.cpp after Application_Exception_Callback; the literals keep their order
-**	(DisableExceptions 0xB6FBC0, WinMain's from 0xB6FC0C, then 'Main.cpp: deactivating' 0xB7043C).
+**	(DisableExceptions 0xB6FBC0, WinMain's from 0xB6FC0C, then 'Main.cpp: deactivating' 0xB7043C). After On_Close the object owns NamedPivotMapClass::WeightInfoStruct's
+**	vector deleting destructor (missed its slot, first fit 0x42A100) and destructor 0x445510, before the guard:
+**	so it reaches hanim.h (DynamicVectorClass<WeightInfoStruct>); rs_hanim's run in the client has no such pair
+**	(Unknown_3C 0x45A010, then rs_link 0x45A090). WWAudioClass::_LOGICAL_TYPE_STRUCT's pair, emitted here too,
+**	is unknown_431e30's (0x4338D0, 0x433950).
 **	IMB (run 2026-12-09): 0x429D00 (the DisableExceptions reader, 144 bytes, a thunk and no caller) is this
 **	object's, defined in main_client.cpp before WinMain, which holds the same code inline: the client has it as a
 **	guest filling 0x429AF0's slot (528 + 144 = up16(528 + 132)), an update placement like WinMain's; its two
