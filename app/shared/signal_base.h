@@ -20,11 +20,11 @@ public:
 	class CallbackClass	// NAME 1: neutral (D10)
 	{
 	public:
-		virtual ~CallbackClass() {}
+		virtual ~CallbackClass() {}	// NAME 5 rtti: the class's name (.?AVCallbackClass@SignalBaseClass@@)
 		virtual const type_info &Get_Subject_Type() const = 0;		// +0x04 (typeid(GadgetClass): 0x560270, 0x5AF810)  // NAME 5 thunk confirmed; was Sender_Type
 		virtual const type_info &Event_Type() const = 0;		// +0x08 (typeid(FlashingGadgetEvent): 0x53D130, shared)  // NAME 1: what it returns
 		virtual const type_info &Get_Type() const = 0;			// +0x0C (typeid(this): 0x560290, 0x5AF830)  // NAME 5 thunk confirmed; was Type
-		virtual bool Is_Equal(const CallbackClass &that) const = 0;	// +0x10 (0x5602B0, 0x5AF850)  // NAME 1: what it does
+		virtual bool Is_Equal(const CallbackClass &that) const = 0;	// +0x10 (0x5602B0, 0x5AF850)  // NAME 2 builder [that 2]: what it does
 		virtual void Execute(void *sender, void *event) = 0;		// +0x14 (0x560330, 0x5AF8D0: the handler gets (event, sender))  // NAME 5 thunk confirmed [sender 2, event 2] ; was Call
 	};
 
@@ -35,7 +35,7 @@ public:
 	class EventCallbackClass : public CallbackClass	// NAME 1: neutral (D10)
 	{
 	public:
-		virtual const type_info &Event_Type() const { return(typeid(EVENT)); }
+		virtual const type_info &Event_Type() const { return(typeid(EVENT)); }	// NAME 2 builder: the event's typeid
 		virtual bool Is_Equal(const CallbackClass &that) const { return(Get_Type() == that.Get_Type()); }  // NAME 2 builder [that 2]
 	};
 	// An object and a member function (0x10 bytes: the function pointer is 8, the windows have two bases)
@@ -43,7 +43,7 @@ public:
 	class MemberCallback : public EventCallbackClass<EVENT>	// NAME 5: the client's RTTI
 	{
 	public:
-		MemberCallback(OBJECT *object, FUNC function);	// NAME 5: the class, in the client RTTI [object 2, function 2]
+		MemberCallback(OBJECT *object, FUNC function);	// NAME 5 rtti [object 2, function 2]: the class, in the client RTTI
 		virtual const type_info &Get_Subject_Type() const { return(typeid(SENDER)); }			// NAME 5 thunk confirmed; was Sender_Type
 		// (no Event_Type of its own: sclient's object holds one, EventCallbackClass's 0x759420)
 		virtual const type_info &Get_Type() const { return(typeid(this)); }					// NAME 5 thunk confirmed; was Type
@@ -62,15 +62,15 @@ public:
 	protected: ~SignalBaseClass(); public:									// 0x4F7960  // NAME 5 thunk confirmed: protected (IAE), 8 of 800 non-virtual ctor / dtor slots, chance 1.1e-10
 
 protected:
-	void Delete_All(CallbackList &list);					// 0x4F79A0: deletes a list's callbacks and empties it (the destructors)  // NAME 1: what it does
-	void Emit_To(CallbackList &list, void *sender, const void *event, const type_info &sender_type, const type_info &event_type);	// 0x4F7A60  // NAME 1: what it does
-	bool Remove_From(CallbackList &list, const CallbackClass &callback);	// 0x4F7B80: deletes the first callback equal to this one  // NAME 1: what it does
+	void Delete_All(CallbackList &list);					// 0x4F79A0: deletes a list's callbacks and empties it (the destructors)  // NAME 2 builder [list 2]: what it does
+	void Emit_To(CallbackList &list, void *sender, const void *event, const type_info &sender_type, const type_info &event_type);	// 0x4F7A60  // NAME 2 builder [list 2, sender 2, event 2, sender_type 2, event_type 2]: what it does
+	bool Remove_From(CallbackList &list, const CallbackClass &callback);	// 0x4F7B80: deletes the first callback equal to this one  // NAME 2 builder [list 2, callback 2]: what it does
 
 	// An iterator an Emit in progress holds no longer points at a callback: it is set NULL and that Emit stops
 	// (inline in 0x4F79A0, 0x4F8650, 0x4F98D0)
-	void Invalidate(CallbackList::iterator position)			// NAME 1: what it does
+	void Invalidate(CallbackList::iterator position)			// NAME 2 builder [position 2]: what it does
 	{
-		for (IteratorVector::iterator active = ActiveIterators.begin(); active != ActiveIterators.end(); ++active) {
+		for (IteratorVector::iterator active = ActiveIterators.begin(); active != ActiveIterators.end(); ++active) {	// NAME 2 builder
 			if (*active != NULL && **active == position) {
 				*active = NULL;
 			}
@@ -83,7 +83,7 @@ protected:
 		if (ActiveIterators.empty()) {
 			return(false);
 		}
-		CallbackList::iterator *active = ActiveIterators.back();
+		CallbackList::iterator *active = ActiveIterators.back();	// NAME 2 builder
 		ActiveIterators.pop_back();
 		return(active != NULL);
 	}
@@ -91,13 +91,13 @@ protected:
 	IteratorVector ActiveIterators;						// +0x00 (0x10 bytes): the iterators of the Emits in progress, innermost last  // NAME 1: what it holds
 };
 
-template <class SENDER, class OBJECT, class FUNC, class EVENT> SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::MemberCallback(OBJECT *object, FUNC function) : Object(object), Function(function) {}	// NAME 5: the class [object 2, function 2]
+template <class SENDER, class OBJECT, class FUNC, class EVENT> SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::MemberCallback(OBJECT *object, FUNC function) : Object(object), Function(function) {}	// NAME 5: the class [object 2, function 2]  // NAME 5 rtti [object 2, function 2]: the class's name
 template <class SENDER, class OBJECT, class FUNC, class EVENT> bool SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Is_Equal(const CallbackClass &that) const	// NAME 2 [that 1]: as declared above
 {
 	if (!(Get_Type() == that.Get_Type())) {
 		return(false);
 	}
-	const MemberCallback &other = (const MemberCallback &)that;
+	const MemberCallback &other = (const MemberCallback &)that;	// NAME 2 builder
 	return(Is_Same(other.Object, other.Function));	// (the other's members in registers: through a call)
 }
 

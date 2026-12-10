@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4894 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4900 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6014 | 25 |
-| 2 | one namer's description of what it is or does | 13398 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16256 | 4240 |
+| 3 | two models agree, and the name follows the conventions | 6016 | 25 |
+| 2 | one namer's description of what it is or does | 13457 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16246 | 4234 |
 
 ## For review (score 3 and below)
 
@@ -2233,8 +2233,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `FontSys::Unknown_6D5B10` | `app/client/fontsys.cpp:231` | neutral |
 | 1 | `Unknown_6D5EF0` | `app/client/fontsys.cpp:295` | untagged neutral name |
 | 1 | `Unknown_6D5F40` | `app/client/fontsys.cpp:303` | untagged neutral name |
-| 1 | `Unknown4C4` | `app/client/fontsys.cpp:345` | untagged neutral name |
-| 1 | `Unknown_6D60C0` | `app/client/fontsys.cpp:361` | untagged neutral name |
+| 1 | `Unknown_6D60C0` | `app/client/fontsys.cpp:347` | untagged neutral name |
+| 1 | `Unknown4C4` | `app/client/fontsys.cpp:395` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontsys.cpp:427` | untagged neutral name |
 | 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:450` | untagged neutral name |
 | 1 | `Unknown_6CD6F0` | `app/client/fontsys.cpp:490` | untagged neutral name |
@@ -9209,8 +9209,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BCB00` | `app/client/ui_mfd.cpp:410` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/ui_mfd.cpp:412` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/ui_mfd.cpp:426` | untagged neutral name |
-| 1 | `Unknown_5BD500` | `app/client/ui_mfd.cpp:489` | untagged neutral name |
-| 1 | `Unknown_5BD520` | `app/client/ui_mfd.cpp:493` | untagged neutral name |
+| 1 | `MFDInterface::Unknown_5BD500` | `app/client/ui_mfd.cpp:572` | neutral: the client's avatar as a ClientObjectClass; who asks is not rebuilt (Get_Avatar / Get_Player miss the thunk order) |
+| 1 | `MFDInterface::Unknown_5BD520` | `app/client/ui_mfd.cpp:576` | neutral: returns Object; who asks is not rebuilt (Get_Object / Get_Target miss the thunk order) |
 | 1 | `Unknown_24` | `app/client/ui_mfd.cpp:657` | untagged neutral name |
 | 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:672` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:691` | untagged neutral name |
@@ -13629,11 +13629,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_443D70` | `app/kernel/kernel.cpp:488` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/kernel/kernel.cpp:497` | untagged neutral name |
 | 1 | `Unknown_42E8A0` | `app/kernel/kernel.cpp:498` | untagged neutral name |
-| 1 | `Unknown_10` | `app/kernel/kernel.cpp:543` | untagged neutral name |
-| 1 | `Unknown_14` | `app/kernel/kernel.cpp:544` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/kernel/kernel.cpp:546` | untagged neutral name |
-| 1 | `Unknown_20` | `app/kernel/kernel.cpp:547` | untagged neutral name |
-| 1 | `Unknown_24` | `app/kernel/kernel.cpp:548` | untagged neutral name |
 | 1 | `KernelEventClass` | `app/kernel/kernel.h:26` | describes what it holds; the input code's name not found |
 | 1 | `Unknown04` | `app/kernel/kernel.h:28` | untagged neutral name |
 | 1 | `Unknown08` | `app/kernel/kernel.h:28` | untagged neutral name |
@@ -13642,11 +13637,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown02_00` | `app/kernel/kernel.h:34` | untagged neutral name |
 | 1 | `Unknown02_0B` | `app/kernel/kernel.h:38` | untagged neutral name |
 | 1 | `Unknown02_0D` | `app/kernel/kernel.h:40` | untagged neutral name |
-| 1 | `Unknown_10` | `app/kernel/kernel.h:62` | untagged neutral name |
-| 1 | `Unknown_14` | `app/kernel/kernel.h:63` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/kernel/kernel.h:65` | untagged neutral name |
-| 1 | `Unknown_20` | `app/kernel/kernel.h:66` | untagged neutral name |
-| 1 | `Unknown_24` | `app/kernel/kernel.h:67` | untagged neutral name |
+| 1 | `Unknown_10` | `app/kernel/kernel.h:62` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
+| 1 | `Unknown_14` | `app/kernel/kernel.h:63` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
+| 1 | `Unknown_1C` | `app/kernel/kernel.h:65` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
+| 1 | `Unknown_20` | `app/kernel/kernel.h:66` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
+| 1 | `Unknown_24` | `app/kernel/kernel.h:67` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
 | 1 | `Unknown_443D70` | `app/kernel/kernel.h:109` | neutral: no caller shows what it answers; a KernelClass member only by its place between Set_Focus and Process_Input |
 | 1 | `Unknown_BDBE50` | `app/main/main.cpp:16` | neutral (D10) |
 | 1 | `Unknown_445330` | `app/main/main.cpp:19` | untagged neutral name |
@@ -15926,6 +15921,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/shared/shipcust_desc.h:55` | neutral (D10) |
 | 1 | `Unknown_PacketDataClass` | `app/shared/shipcust_desc.h:74` | untagged neutral name |
 | 1 | `Unknown3C` | `app/shared/shipcust_desc.h:79` | untagged neutral name |
+| 1 | `CallbackClass` | `app/shared/signal_base.h:20` | neutral (D10) |
+| 1 | `Event_Type` | `app/shared/signal_base.h:25` | what it returns |
+| 1 | `EventCallbackClass` | `app/shared/signal_base.h:35` | neutral (D10) |
+| 1 | `that` | `app/shared/signal_base.h:50` | neutral: parameter of Is_Equal |
+| 1 | `Is_Same` | `app/shared/signal_base.h:51` | what it does |
+| 1 | `object` | `app/shared/signal_base.h:51` | neutral: parameter of Is_Same |
+| 1 | `function` | `app/shared/signal_base.h:51` | neutral: parameter of Is_Same |
+| 1 | `Object` | `app/shared/signal_base.h:54` | what it holds |
+| 1 | `Function` | `app/shared/signal_base.h:55` | what it holds |
+| 1 | `CallbackList` | `app/shared/signal_base.h:58` | neutral (D10) |
+| 1 | `IteratorVector` | `app/shared/signal_base.h:59` | neutral (D10) |
+| 1 | `Pop_Iterator` | `app/shared/signal_base.h:81` | what it does |
+| 1 | `ActiveIterators` | `app/shared/signal_base.h:91` | what it holds |
+| 1 | `that` | `app/shared/signal_base.h:95` | neutral: parameter of Is_Equal |
+| 1 | `Is_Same` | `app/shared/signal_base.h:106` | what it does |
+| 1 | `object` | `app/shared/signal_base.h:106` | neutral: parameter of Is_Same |
+| 1 | `function` | `app/shared/signal_base.h:106` | neutral: parameter of Is_Same |
 | 1 | `value` | `app/shared/spline.cpp:27` | neutral: parameter of LerpClass::Resize |
 | 1 | `LerpClass::Read` | `app/shared/spline.cpp:62` | neutral |
 | 1 | `LerpClass` | `app/shared/spline.h:26` | a float array of a set size (0x10 bytes: +0x00 the vtable, +0x04 the values, +0x08 their count, +0x0C the last index) |
@@ -16157,6 +16169,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `text` | `app/shared/unknown_4f5570.cpp:70` | neutral |
 | 1 | `entry` | `app/shared/unknown_4f5570.cpp:70` | neutral |
 | 1 | `seen` | `app/shared/unknown_4f5570.cpp:70` | neutral |
+| 1 | `Unknown_4F7EF0` | `app/shared/unknown_4f7ef0.cpp:10` | neutral: 26 free-function names and 7 static-member forms miss the thunk order |
+| 1 | `Unknown_4F7F60` | `app/shared/unknown_4f7ef0.cpp:17` | neutral: as Unknown_4F7EF0 (the name not found by the thunk order) |
 | 1 | `unknown_4fac20.h` | `app/shared/unknown_4fac20.h:21` | neutral header name (D10) |
 | 1 | `Unknown_8B4510` | `app/shared/unknown_login_data.cpp:50` | untagged neutral name |
 | 1 | `Unknown_8B4560` | `app/shared/unknown_login_data.cpp:93` | untagged neutral name |
@@ -16191,39 +16205,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `object` | `app/shared/unknown_px_callbacks.h:30` | neutral: parameter of Clone |
 | 1 | `Unknown_452140` | `app/shared/unknown_px_factories.cpp:11` | untagged neutral name |
 | 1 | `Unknown_452460` | `app/shared/unknown_px_factories.cpp:61` | untagged neutral name |
-| 1 | `s_instance` | `app/shared/unknown_signalbase.cpp:74` | neutral: static singleton instance |
 | 1 | `unknown_signalbase.h` | `app/shared/unknown_signalbase.h:5` | neutral header name (D10) |
-| 1 | `CallbackClass` | `app/shared/unknown_signalbase.h:21` | neutral (D10) |
-| 1 | `Event_Type` | `app/shared/unknown_signalbase.h:26` | what it returns |
-| 1 | `Is_Equal` | `app/shared/unknown_signalbase.h:28` | what it does |
-| 1 | `EventCallbackClass` | `app/shared/unknown_signalbase.h:36` | neutral (D10) |
-| 1 | `that` | `app/shared/unknown_signalbase.h:51` | neutral: parameter of Is_Equal |
-| 1 | `Is_Same` | `app/shared/unknown_signalbase.h:52` | what it does |
-| 1 | `object` | `app/shared/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
-| 1 | `function` | `app/shared/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
-| 1 | `Object` | `app/shared/unknown_signalbase.h:55` | what it holds |
-| 1 | `Function` | `app/shared/unknown_signalbase.h:56` | what it holds |
-| 1 | `CallbackList` | `app/shared/unknown_signalbase.h:59` | neutral (D10) |
-| 1 | `IteratorVector` | `app/shared/unknown_signalbase.h:60` | neutral (D10) |
-| 1 | `SignalHashMap` | `app/shared/unknown_signalbase.h:61` | neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00 |
-| 1 | `Delete_All` | `app/shared/unknown_signalbase.h:67` | what it does |
-| 1 | `Emit_To` | `app/shared/unknown_signalbase.h:68` | what it does |
-| 1 | `Remove_From` | `app/shared/unknown_signalbase.h:69` | what it does |
-| 1 | `Invalidate` | `app/shared/unknown_signalbase.h:73` | what it does |
-| 1 | `Pop_Iterator` | `app/shared/unknown_signalbase.h:83` | what it does |
-| 1 | `ActiveIterators` | `app/shared/unknown_signalbase.h:93` | what it holds |
-| 1 | `that` | `app/shared/unknown_signalbase.h:97` | neutral: parameter of Is_Equal |
-| 1 | `Is_Same` | `app/shared/unknown_signalbase.h:108` | what it does |
-| 1 | `object` | `app/shared/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
-| 1 | `function` | `app/shared/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
-| 1 | `Map` | `app/shared/unknown_signalbase.h:122` | what it holds |
-| 1 | `unknown_signalbase.h` | `app/shared/unknown_signalbase.h:126` | neutral (D10) |
-| 1 | `Unknown_4F7F60` | `app/shared/unknown_signalbase.h:126` | untagged neutral name |
-| 1 | `function` | `app/shared/unknown_signalbase.h:169` | what it is; a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea |
-| 1 | `callback` | `app/shared/unknown_signalbase.h:169` | neutral: parameter of function |
-| 1 | `Map` | `app/shared/unknown_signalbase.h:176` | what it holds |
-| 1 | `unknown_signalbase.h` | `app/shared/unknown_signalbase.h:179` | neutral (D10) |
-| 1 | `Unknown_4F7EF0` | `app/shared/unknown_signalbase.h:179` | untagged neutral name |
+| 1 | `SignalHashMap` | `app/shared/unknown_signalbase.h:26` | neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00 |
+| 1 | `Map` | `app/shared/unknown_signalbase.h:27` | what it holds |
+| 1 | `Unknown_4F7F60` | `app/shared/unknown_signalbase.h:30` | neutral: 0x4F7F60, the one SignalList (its function-local static 0xBE57F0); unknown_4f7ef0.cpp |
+| 1 | `function` | `app/shared/unknown_signalbase.h:74` | what it is; a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea |
+| 1 | `callback` | `app/shared/unknown_signalbase.h:74` | neutral: parameter of function |
+| 1 | `SignalHashMap` | `app/shared/unknown_signalbase.h:81` | neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00 |
+| 1 | `Map` | `app/shared/unknown_signalbase.h:82` | what it holds |
+| 1 | `Unknown_4F7EF0` | `app/shared/unknown_signalbase.h:85` | neutral: 0x4F7EF0, the one SignalMap (its function-local static 0xBE57C0); unknown_4f7ef0.cpp |
 | 1 | `unknown_strconv.cpp` | `app/shared/unknown_strconv.cpp:2` | INTERIM file name (D137): the object 0x4A30A0-0x4A3640 has no assert and no __FILE__ |
 | 1 | `Unknown4A0FB0Class` | `app/shared/uvcontrl.cpp:11` | untagged neutral name |
 | 1 | `Unknown_4A10D0` | `app/shared/uvcontrl.cpp:15` | untagged neutral name |
@@ -18269,6 +18259,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `height` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
 | 2 | `x` | `app/client/fontsys.cpp:249` | builder: the half width |
 | 2 | `y` | `app/client/fontsys.cpp:250` | builder: the half height |
+| 2 | `text` | `app/client/fontsys.cpp:393` | builder |
 | 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | builder: inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
 | 2 | `f` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
 | 2 | `r` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
@@ -18722,7 +18713,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `least` | `app/client/gd_slider.cpp:598` | builder: minimum thumb length |
 | 2 | `force` | `app/client/gd_slider.cpp:731` | builder: parameter of GadgetSlider::Refresh |
 | 2 | `frame` | `app/client/gd_slider.cpp:900` | builder |
-| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:933` | builder; was Unknown_B8D438: minimum thumb length |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:937` | builder; was Unknown_B8D438: minimum thumb length |
 | 2 | `Action` | `app/client/gd_slider.h:29` | builder; was Unknown_2C |
 | 2 | `event` | `app/client/gd_slider.h:29` | builder: parameter of Action |
 | 2 | `x` | `app/client/gd_slider.h:29` | builder: parameter of Action |
@@ -22234,6 +22225,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `i` | `app/client/ui_mfd.cpp:239` | builder: i: one counter for both loops (the client's unwind funclet reads its ObjectWatchClass temporary at [ebp-0x68], one slot nearer) |
 | 2 | `shift` | `app/client/ui_mfd.cpp:272` | builder |
 | 2 | `sclient` | `app/client/ui_mfd.cpp:280` | builder: the client as its SpaceClientClass |
+| 2 | `MFDInterface::Has_Value` | `app/client/ui_mfd.cpp:565` | builder |
+| 2 | `type` | `app/client/ui_mfd.cpp:565` | builder: parameter of MFDInterface::Has_Value |
+| 2 | `value` | `app/client/ui_mfd.cpp:567` | builder |
 | 2 | `self` | `app/client/ui_mfd.cpp:708` | builder: the direction value for Self |
 | 2 | `self_dir` | `app/client/ui_mfd.cpp:712` | builder: Self's heading in degrees |
 | 2 | `aux` | `app/client/ui_mfd.cpp:887` | builder |
@@ -24238,11 +24232,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Unregister_All` | `app/common/memconn.h:103` | what it does |
 | 2 | `Connect` | `app/common/memconn.h:104` | what it does |
 | 2 | `nav_type_enum.h` | `app/common/nav_type_enum.h:7` | d24: header name assumed from nav_type_enum.cpp |
+| 2 | `hDlg` | `app/common/optdlg.cpp:42` | builder: parameter of Account_Page_Proc |
+| 2 | `uMsg` | `app/common/optdlg.cpp:42` | builder: parameter of Account_Page_Proc |
+| 2 | `wParam` | `app/common/optdlg.cpp:42` | builder: parameter of Account_Page_Proc |
+| 2 | `lParam` | `app/common/optdlg.cpp:42` | builder: parameter of Account_Page_Proc |
 | 2 | `Options_Dialog_Proc` | `app/common/optdlg.cpp:121` | builder: forward decl |
 | 2 | `hDlg` | `app/common/optdlg.cpp:121` | builder: forward decl |
 | 2 | `uMsg` | `app/common/optdlg.cpp:121` | builder: forward decl |
 | 2 | `wParam` | `app/common/optdlg.cpp:121` | builder: forward decl |
 | 2 | `lParam` | `app/common/optdlg.cpp:121` | builder: forward decl |
+| 2 | `hDlg` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
+| 2 | `uMsg` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
+| 2 | `wParam` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
+| 2 | `lParam` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
 | 2 | `optdlg.h` | `app/common/optdlg.h:3` | builder: named after optdlg.cpp, the file that defines it |
 | 2 | `Data` | `app/common/pal_mgr.cpp:14` | what it holds |
 | 2 | `Sample_Palette` | `app/common/pal_mgr.cpp:85` | builder: what it does (was a 3 agree qwen+sonnet) |
@@ -24423,6 +24425,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/common/unknown_835040.h:17` | builder: as strconv_lib.h's overloads |
 | 2 | `buf` | `app/common/unknown_835040.h:17` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/unknown_835040.h:17` | builder: parameter of Value_To_String |
+| 2 | `hDlg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `uMsg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `wParam` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `lParam` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `hDlg` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `uMsg` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `wParam` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `lParam` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
 | 2 | `MemoryServerRegistryClass` | `app/common/unknown_memregistry.cpp:12` | what it holds; the holder's name provisional |
 | 2 | `id` | `app/common/unknown_navlist.cpp:43` | builder |
 | 2 | `for` | `app/common/unknown_navlist.cpp:57` | builder |
@@ -27597,25 +27607,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `diagonal` | `app/shared/heightfield.cpp:292` | builder |
 | 2 | `fx` | `app/shared/heightfield.cpp:302` | builder |
 | 2 | `fy` | `app/shared/heightfield.cpp:303` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:324` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:325` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:326` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:327` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:375` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:376` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:377` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:378` | builder |
-| 2 | `limit` | `app/shared/heightfield.cpp:380` | builder |
-| 2 | `range_x` | `app/shared/heightfield.cpp:381` | builder |
-| 2 | `range_y` | `app/shared/heightfield.cpp:382` | builder |
-| 2 | `delta` | `app/shared/heightfield.cpp:383` | builder |
-| 2 | `old_max` | `app/shared/heightfield.cpp:392` | builder |
-| 2 | `old_max` | `app/shared/heightfield.cpp:405` | builder |
-| 2 | `tmin` | `app/shared/heightfield.cpp:410` | builder |
-| 2 | `tmax` | `app/shared/heightfield.cpp:411` | builder |
-| 2 | `end_x` | `app/shared/heightfield.cpp:424` | builder |
-| 2 | `end_y` | `app/shared/heightfield.cpp:425` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:467` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:328` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:329` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:330` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:331` | builder |
+| 2 | `limit` | `app/shared/heightfield.cpp:333` | builder |
+| 2 | `range_x` | `app/shared/heightfield.cpp:334` | builder |
+| 2 | `range_y` | `app/shared/heightfield.cpp:335` | builder |
+| 2 | `delta` | `app/shared/heightfield.cpp:336` | builder |
+| 2 | `old_max` | `app/shared/heightfield.cpp:345` | builder |
+| 2 | `old_max` | `app/shared/heightfield.cpp:358` | builder |
+| 2 | `tmin` | `app/shared/heightfield.cpp:363` | builder |
+| 2 | `tmax` | `app/shared/heightfield.cpp:364` | builder |
+| 2 | `end_x` | `app/shared/heightfield.cpp:377` | builder |
+| 2 | `end_y` | `app/shared/heightfield.cpp:378` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:420` | builder |
+| 2 | `HeightMapClass::Cast_AABox` | `app/shared/heightfield.cpp:462` | builder: after LandClass's Cast_AABox, which forwards to it |
+| 2 | `boxtest` | `app/shared/heightfield.cpp:462` | builder: parameter of HeightMapClass::Cast_AABox |
+| 2 | `min` | `app/shared/heightfield.cpp:464` | builder |
+| 2 | `max` | `app/shared/heightfield.cpp:465` | builder |
+| 2 | `hit` | `app/shared/heightfield.cpp:466` | builder |
+| 2 | `half` | `app/shared/heightfield.cpp:467` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:468` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:469` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:470` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:471` | builder |
+| 2 | `i0` | `app/shared/heightfield.cpp:472` | builder |
+| 2 | `j0` | `app/shared/heightfield.cpp:473` | builder |
+| 2 | `i1` | `app/shared/heightfield.cpp:474` | builder |
+| 2 | `j1` | `app/shared/heightfield.cpp:475` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:476` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:477` | builder |
+| 2 | `verts` | `app/shared/heightfield.cpp:478` | builder |
+| 2 | `normal` | `app/shared/heightfield.cpp:479` | builder |
+| 2 | `tri` | `app/shared/heightfield.cpp:480` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:515` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:516` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:517` | builder |
@@ -28704,6 +28729,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `visitor` | `app/shared/shipcust_desc.h:92` | builder: parameter of Add_Pairs |
 | 2 | `Set_Race` | `app/shared/shipcust_desc.h:95` | what it does |
 | 2 | `Reset_Parts` | `app/shared/shipcust_desc.h:96` | what it does |
+| 2 | `signal_base.h` | `app/shared/signal_base.h:5` | builder: the header of SignalBaseClass (interim, D137) |
+| 2 | `SignalBaseClass` | `app/shared/signal_base.h:16` | builder: the client's RTTI (the scope of MemberCallback) |
+| 2 | `Is_Equal` | `app/shared/signal_base.h:27` | builder: what it does |
+| 2 | `that` | `app/shared/signal_base.h:27` | builder: parameter of Is_Equal |
+| 2 | `sender` | `app/shared/signal_base.h:28` | builder: parameter of Execute |
+| 2 | `event` | `app/shared/signal_base.h:28` | builder: parameter of Execute |
+| 2 | `Event_Type` | `app/shared/signal_base.h:38` | builder: the event's typeid |
+| 2 | `Is_Equal` | `app/shared/signal_base.h:39` | builder |
+| 2 | `that` | `app/shared/signal_base.h:39` | builder: parameter of Is_Equal |
+| 2 | `object` | `app/shared/signal_base.h:46` | builder: parameter of MemberCallback |
+| 2 | `function` | `app/shared/signal_base.h:46` | builder: parameter of MemberCallback |
+| 2 | `Is_Equal` | `app/shared/signal_base.h:50` | the base's slot name, what it does |
+| 2 | `sender` | `app/shared/signal_base.h:52` | builder: parameter of Execute |
+| 2 | `event` | `app/shared/signal_base.h:52` | builder: parameter of Execute |
+| 2 | `Delete_All` | `app/shared/signal_base.h:65` | builder: what it does |
+| 2 | `list` | `app/shared/signal_base.h:65` | builder: parameter of Delete_All |
+| 2 | `Emit_To` | `app/shared/signal_base.h:66` | builder: what it does |
+| 2 | `list` | `app/shared/signal_base.h:66` | builder: parameter of Emit_To |
+| 2 | `sender` | `app/shared/signal_base.h:66` | builder: parameter of Emit_To |
+| 2 | `event` | `app/shared/signal_base.h:66` | builder: parameter of Emit_To |
+| 2 | `sender_type` | `app/shared/signal_base.h:66` | builder: parameter of Emit_To |
+| 2 | `event_type` | `app/shared/signal_base.h:66` | builder: parameter of Emit_To |
+| 2 | `Remove_From` | `app/shared/signal_base.h:67` | builder: what it does |
+| 2 | `list` | `app/shared/signal_base.h:67` | builder: parameter of Remove_From |
+| 2 | `callback` | `app/shared/signal_base.h:67` | builder: parameter of Remove_From |
+| 2 | `Invalidate` | `app/shared/signal_base.h:71` | builder: what it does |
+| 2 | `position` | `app/shared/signal_base.h:71` | builder: parameter of Invalidate |
+| 2 | `for` | `app/shared/signal_base.h:73` | builder |
+| 2 | `active` | `app/shared/signal_base.h:86` | builder |
+| 2 | `object` | `app/shared/signal_base.h:94` | builder: parameter of MemberCallback |
+| 2 | `function` | `app/shared/signal_base.h:94` | builder: parameter of MemberCallback |
+| 2 | `Is_Equal` | `app/shared/signal_base.h:95` | as declared above |
+| 2 | `other` | `app/shared/signal_base.h:100` | builder |
+| 2 | `sender` | `app/shared/signal_base.h:107` | builder: parameter of Execute |
+| 2 | `event` | `app/shared/signal_base.h:107` | builder: parameter of Execute |
 | 2 | `LerpClass::LerpClass` | `app/shared/spline.cpp:6` | builder |
 | 2 | `size` | `app/shared/spline.cpp:6` | builder: parameter of LerpClass::LerpClass |
 | 2 | `size` | `app/shared/spline.cpp:27` | builder: parameter of LerpClass::Resize |
@@ -29296,6 +29356,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Flag` | `app/shared/unknown_4f5570.cpp:23` | what it holds |
 | 2 | `Name` | `app/shared/unknown_4f5570.cpp:24` | what it holds |
 | 2 | `device` | `app/shared/unknown_4f5570.cpp:35` | builder: what it does |
+| 2 | `s_map` | `app/shared/unknown_4f7ef0.cpp:12` | builder |
+| 2 | `s_list` | `app/shared/unknown_4f7ef0.cpp:19` | builder |
 | 2 | `String_Trim` | `app/shared/unknown_4fac20.h:29` | what it does |
 | 2 | `String_Trim` | `app/shared/unknown_4fac20.h:30` | what it does |
 | 2 | `String_To_Lower` | `app/shared/unknown_4fac20.h:37` | what it does |
@@ -29336,20 +29398,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `list` | `app/shared/unknown_px_callbacks.h:31` | builder: parameter of Insert |
 | 2 | `list` | `app/shared/unknown_px_callbacks.h:32` | builder: parameter of Remove |
 | 2 | `x24` | `app/shared/unknown_px_callbacks.h:38` | as PxPollCallback's |
-| 2 | `Signal_Singleton` | `app/shared/unknown_signalbase.cpp:72` | builder: function-local static dispatcher template (0x4F7EF0 / 0x4F7F60) |
-| 2 | `SignalBaseClass` | `app/shared/unknown_signalbase.h:17` | builder: the client's RTTI (the scope of MemberCallback) |
-| 2 | `sender` | `app/shared/unknown_signalbase.h:29` | builder: parameter of Execute |
-| 2 | `event` | `app/shared/unknown_signalbase.h:29` | builder: parameter of Execute |
-| 2 | `Is_Equal` | `app/shared/unknown_signalbase.h:40` | builder |
-| 2 | `that` | `app/shared/unknown_signalbase.h:40` | builder: parameter of Is_Equal |
-| 2 | `Is_Equal` | `app/shared/unknown_signalbase.h:51` | the base's slot name, what it does |
-| 2 | `sender` | `app/shared/unknown_signalbase.h:53` | builder: parameter of Execute |
-| 2 | `event` | `app/shared/unknown_signalbase.h:53` | builder: parameter of Execute |
-| 2 | `Is_Equal` | `app/shared/unknown_signalbase.h:97` | as declared above |
-| 2 | `sender` | `app/shared/unknown_signalbase.h:109` | builder: parameter of Execute |
-| 2 | `event` | `app/shared/unknown_signalbase.h:109` | builder: parameter of Execute |
-| 2 | `Signal_Singleton` | `app/shared/unknown_signalbase.h:125` | builder: declaration only in header so callers call out of line (0x4F7EF0 / 0x4F7F60) |
-| 2 | `emit` | `app/shared/unknown_signalbase.h:152` | the typed form Save's call expands to |
+| 2 | `emit` | `app/shared/unknown_signalbase.h:57` | the typed form Save's call expands to |
 | 2 | `uvcontrl.h` | `app/shared/uvcontrl.h:15` | builder: header-from-file (D137) for app\shared\uvcontrl.cpp |
 | 2 | `UVControllerClass` | `app/shared/uvcontrl.h:36` | d24: class-from-file (D24) for app\shared\uvcontrl.cpp |
 | 2 | `Ip` | `app/wwudp/bandwidthaccounting.cpp:39` | +0x00 (host order) |
@@ -30830,7 +30879,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `pip` | `app/client/gd_ship_equip_pip.h:26` | agree: parameter of GadgetShipEquipPipClass |
 | 3 | `value` | `app/client/gd_slider.cpp:212` | agree qwen+sonnet: parameter of GadgetSliderEvent |
 | 3 | `Value` | `app/client/gd_slider.cpp:214` | agree qwen+sonnet: neutral (D10) |
-| 3 | `value` | `app/client/gd_slider.cpp:609` | agree qwen+sonnet: parameter of GadgetSliderEvent::GadgetSliderEvent |
+| 3 | `value` | `app/client/gd_slider.cpp:906` | agree qwen+sonnet: parameter of GadgetSliderEvent::GadgetSliderEvent |
 | 3 | `ArrowSize` | `app/client/gd_slider.h:56` | agree qwen+sonnet; was Unknown80 |
 | 3 | `BarCenter` | `app/client/gd_slider.h:60` | agree qwen+sonnet; was UnknownA0 |
 | 3 | `TrackLength` | `app/client/gd_slider.h:65` | agree qwen+sonnet; was UnknownBC |
@@ -34094,6 +34143,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Load_Control` | `app/common/optdlg.cpp:142` | agree qwen+sonnet: one control set from startup.arg's options |
 | 3 | `Save_Page_Controls` | `app/common/optdlg.cpp:191` | agree qwen+sonnet; was Unknown_846FC0: neutral (D10), a page's controls into the options and the file / neutral |
 | 3 | `Options_Dialog_Proc` | `app/common/optdlg.cpp:254` | agree qwen+sonnet; was Unknown_8472E0: neutral (D10), the options dialog's procedure (0x846C90's DialogBoxParam) |
+| 3 | `Account_Page_Proc` | `app/common/optdlg.cpp:323` | agree qwen+sonnet: the prototype's tag (line 42) |
 | 3 | `Server_Page_Proc` | `app/common/optdlg.cpp:491` | agree qwen+sonnet; was Unknown_8476C0: neutral (D10), the server page's procedure (servers.ini's list for -SERVER_ADDR) |
 | 3 | `browse_info` | `app/common/optdlg.cpp:550` | agree qwen+sonnet; was info: neutral |
 | 3 | `PaletteImageClass` | `app/common/pal_mgr.cpp:11` | agree qwen+sonnet; was Unknown848450Struct: neutral (D10): palette image width, height and BGR pixel buffer |
@@ -34167,6 +34217,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Name` | `app/common/unknown_835040.cpp:20` | agree qwen+sonnet: what it holds |
 | 3 | `Eula_Background_Brush` | `app/common/unknown_847d20.cpp:9` | agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4) |
 | 3 | `Eula_Dialog_Proc` | `app/common/unknown_847d20.cpp:11` | agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0) |
+| 3 | `Eula_Dialog_Proc` | `app/common/unknown_847d20.cpp:43` | agree qwen+sonnet: the prototype's tag (line 11) |
 | 3 | `MusicTypeNames` | `app/common/unknown_navlist.cpp:7` | agree qwen+sonnet: what it holds |
 | 3 | `NavigationListClass` | `app/common/unknown_navlist.h:28` | agree qwen+sonnet: WARP's Print text 'NavigationListSize=' |
 | 3 | `NavigationListClass` | `app/common/unknown_navlist.h:31` | agree qwen+sonnet |
@@ -35695,9 +35746,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 421 |
-| kind not stated (old form) | 205 |
-| rtti | 3 |
-| string | 330 |
+| kind not stated (old form) | 204 |
+| rtti | 6 |
+| string | 333 |
 | thunk | 37 |
 | thunk A | 156 |
 | thunk B | 2 |
@@ -35705,7 +35756,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed | 2669 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1023 |
+| thunk probable | 1024 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -36025,7 +36076,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GadgetSlider::Refresh` | `app/client/gd_slider.cpp:731` |
 | probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:211` |
 | probable | `GadgetSliderEvent` | `app/client/gd_slider.cpp:212` |
-| probable | `GadgetSliderEvent::GadgetSliderEvent` | `app/client/gd_slider.cpp:609` |
+| probable | `GadgetSliderEvent::GadgetSliderEvent` | `app/client/gd_slider.cpp:905` |
+| probable | `GadgetSliderEvent::GadgetSliderEvent` | `app/client/gd_slider.cpp:906` |
 | probable | `GalaxyMapClass::Read_Data` | `app/common/galaxy_map.cpp:29` |
 | probable | `GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.h:24` |
 | probable | `GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.h:27` |

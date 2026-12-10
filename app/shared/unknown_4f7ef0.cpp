@@ -7,15 +7,15 @@
 
 
 // @0x4F7EF0
-SignalMap &Unknown_4F7EF0()
+SignalMap &Unknown_4F7EF0()	// NAME 1 neutral: 26 free-function names and 7 static-member forms miss the thunk order
 {
-	static SignalMap s_map;
+	static SignalMap s_map;	// NAME 2 builder
 	return(s_map);
 }
 
 // @0x4F7F60
-SignalList &Unknown_4F7F60()
+SignalList &Unknown_4F7F60()	// NAME 1 neutral: as Unknown_4F7EF0 (the name not found by the thunk order)
 {
-	static SignalList s_list;
+	static SignalList s_list;	// NAME 2 builder
 	return(s_list);
 }

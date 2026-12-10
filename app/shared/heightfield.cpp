@@ -459,25 +459,25 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 	return hit;
 }
 
-bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
+bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)	// NAME 2 builder [boxtest 2]: after LandClass's Cast_AABox, which forwards to it
 {
-	const Vector3 &min = boxtest.SweepMin;
-	const Vector3 &max = boxtest.SweepMax;
-	bool hit = false;
-	float half = (float)HalfSize;
+	const Vector3 &min = boxtest.SweepMin;	// NAME 2 builder
+	const Vector3 &max = boxtest.SweepMax;	// NAME 2 builder
+	bool hit = false;	// NAME 2 builder
+	float half = (float)HalfSize;	// NAME 2 builder
 	float x0 = min.X / Spacing.X + half;  // NAME 2 builder
 	float y0 = min.Y / Spacing.Y + half;  // NAME 2 builder
 	float x1 = max.X / Spacing.X + half;  // NAME 2 builder
 	float y1 = max.Y / Spacing.Y + half;  // NAME 2 builder
-	int i0 = WWMath::Float_To_Long(floor(x0));
-	int j0 = WWMath::Float_To_Long(floor(y0));
-	int i1 = WWMath::Float_To_Long(ceil(x1));
-	int j1 = WWMath::Float_To_Long(ceil(y1));
-	for (int j = j0; j <= j1; j++) {
-		for (int i = i0; i <= i1; i++) {
-			Vector3 verts[4];
-			Vector3 normal;
-			TriClass tri;
+	int i0 = WWMath::Float_To_Long(floor(x0));	// NAME 2 builder
+	int j0 = WWMath::Float_To_Long(floor(y0));	// NAME 2 builder
+	int i1 = WWMath::Float_To_Long(ceil(x1));	// NAME 2 builder
+	int j1 = WWMath::Float_To_Long(ceil(y1));	// NAME 2 builder
+	for (int j = j0; j <= j1; j++) {	// NAME 2 builder
+		for (int i = i0; i <= i1; i++) {	// NAME 2 builder
+			Vector3 verts[4];	// NAME 2 builder
+			Vector3 normal;	// NAME 2 builder
+			TriClass tri;	// NAME 2 builder
 			tri.N = &normal;
 			verts[0].X = (float)(int)(i - HalfSize) * Spacing.X;
 			verts[0].Y = (float)(int)(j - HalfSize) * Spacing.Y;
