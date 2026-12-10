@@ -1949,7 +1949,7 @@ void Clienttest_UIRadioAdminClass::Unknown_5E5EF0(std::string name) { Trace("stu
 void Clienttest_UIRadioAdminClass::Unknown_5E6030(std::string name) { Trace("stub Clienttest_UIRadioAdminClass::Unknown_5E6030 '%s'", name.c_str()); }
 #include "..\..\..\app\common\chat_defs.h"	// chat_defs.cpp is not linked here: its error text stands in (cpacket.cpp calls it as Value_To_String)
 char *Value_To_String(char *buffer, int size, ChatErrorType code) { _snprintf(buffer, size, code == 99 ? "is_gagged" : "error %d", code); return(buffer); }
-
+char *Unknown_BA8C20[20] = { "General", "Out of Context", "Market", "New Players", "Terran", "Jenquai", "Progen", "Explorers", "Warriors", "Tradesmen", "Sentinels", "Defenders", "Enforcers" };	// chat_defs.cpp's channel names (0xBA8C20; ui_chat_panel.obj and ui_option_channel.obj read them): a copy here keeps chat_defs.obj out of the link, as its error text above
 static void Test_Chat_Lists(SpaceClientClass *client)
 {
 	Trace("== (4l) CLIENT_CHAT_LIST 164, CLIENT_CHAT_ERROR 166, GUILD_SIMPLE_SECTOR_CLIENT 204");
