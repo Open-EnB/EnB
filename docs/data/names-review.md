@@ -7914,6 +7914,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `key` | `app/client/ui_commands.h:36` | InterfaceMemberClass's |
 | 1 | `view` | `app/client/ui_commands.h:37` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_commands.h:37` | neutral: parameter of Change_View |
+| 1 | `Unknown_BE5BD0` | `app/client/ui_cpit.cpp:118` | neutral (D10) |
 | 1 | `t` | `app/client/ui_cpit.cpp:139` | neutral: the field the aux lookup found (named by its type) |
 | 1 | `t` | `app/client/ui_cpit.cpp:144` | neutral: the field the aux lookup found (named by its type) |
 | 1 | `Unknown0C0` | `app/client/ui_cpit.cpp:217` | untagged neutral name |
@@ -7945,7 +7946,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown170` | `app/client/ui_cpit.cpp:365` | untagged neutral name |
 | 1 | `Unknown174` | `app/client/ui_cpit.cpp:366` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_cpit.cpp:371` | untagged neutral name |
-| 1 | `Unknown_BE5BD0` | `app/client/ui_cpit.cpp:395` | neutral (D10) |
 | 1 | `Unknown_582190` | `app/client/ui_cpit.cpp:446` | untagged neutral name |
 | 1 | `Unknown_584110` | `app/client/ui_cpit.cpp:449` | untagged neutral name |
 | 1 | `Unknown_5B9830` | `app/client/ui_cpit.cpp:461` | untagged neutral name |
