@@ -1,4 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_avatar_cust.cpp. Notes at the end of the file.
+#include "packets/pk.h"	// first, by this spelling: the client's `..\packets/pk.h` 0xB7AA54 (through /I "..")
 #include "sclient.h"
 #include "sbaseview.h"
 #include "shared/auxdata/auxdata.h"
@@ -22,7 +23,6 @@
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x54BD30)
 #include "gd_uimesh.h"	// ButtonGadgetClass (0x54BD30's buttons)
 #include "control_key_list.h"	// ControlKeyListClass (0x54BD30: Escape_Text)
-
 
 
 
