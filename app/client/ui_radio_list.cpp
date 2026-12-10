@@ -20,7 +20,7 @@
 #include "..\input\input.h"
 
 // The buttons Unknown_54 makes: their models' names (0xB856CC)
-static const char *Unknown_B856CC[3] = { "EXIT", "BUTTON01", "BUTTON02" };	// NAME 1: neutral (D10)
+static const char *Unknown_B856CC[4] = { "EXIT", "BUTTON01", "BUTTON02", NULL };	// NAME 1: neutral (D10)
 
 // 0x5E7500
 RadioListInterface::RadioListInterface(SpaceClientClass *client, int state) :  // NAME 5 thunk confirmed
