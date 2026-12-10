@@ -86,9 +86,7 @@ void RescueCameraControllerClass::Place_Camera()
 	from = (x * Unknown_B04F40 + y * Unknown_B04F3C * (float)(The_Camera_Random(0, 1) ? -1 : 1)) * distance + pos;
 	cam.Look_At(from, pos, 0.0f);
 	Unknown0C->Unknown08 = cam;
-	static const float Unknown_B04F80 = -0.000005f;	// NAME 1: neutral (D10)
-	static const float Unknown_B04F84 = 0.000005f;	// NAME 1: neutral (D10)
-	Unknown0C->Set_Unknown38(The_Camera_Random(0, 1) ? Unknown_B04F84 : Unknown_B04F80);
+	Unknown0C->Set_Unknown38(The_Camera_Random(0, 1) ? 0.000005f : -0.000005f);
 	Unknown0C->Set_Axis(The_Camera_Random(0, 2));
 	Unknown0C->Start();
 }
@@ -99,7 +97,7 @@ void RescueCameraControllerClass::Place_Camera()
 ** The object 0x7953A0-0x7958EF: after camctrl_pland.cpp's <string> initialiser 0x795380, ending with its own at 0x7958D0
 ** (before the state-3 controller 0x795900). Its own __FILE__ 0xB9E440 (e:\build\beta\G\app\Client\camctrl_rescue.cpp,
 ** FAIL_IF l.75). The statics 0xB04F3C / 0xB04F40 (1.75, 0.5) come before the vtable, 0xB04F80 / 0xB04F84 (-+5e-6)
-** after it: function-local here. 0x795570 puts the camera at (X 0.5 +- Y 1.75) distances from the avatar, looking
+** after it: COMDAT literals (an object's named statics share its one .rdata section, ahead of its COMDATs). 0x795570 puts the camera at (X 0.5 +- Y 1.75) distances from the avatar, looking
 ** at it. Declaring from before assigning the expression preserves the client's
 ** temporary lifetimes and reproduces 0x795570 exactly.
 */
