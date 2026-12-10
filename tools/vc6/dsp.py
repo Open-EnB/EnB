@@ -232,7 +232,8 @@ def projects():
         ea.append(lib)
     app = L.APP_LIBS['app']
     app_srcs = [repo_rel(p) for p in B.sources('app')]
-    incs = incs + vc6.alias_include_dirs(REPO)   # vc6.alias_includes' folders (D283): "shared/auxdata/auxdata.h"
+    # vc6.alias_front_includes' and alias_includes' folders (D283): "ref_ptr.h", "shared/auxdata/auxdata.h"
+    incs = vc6.alias_front_include_dirs(REPO) + incs + vc6.alias_include_dirs(REPO)
     folder_libs = []
     for top in app_folders():
         srcs = [s for s in app_srcs if s.split('/')[1] == top]
@@ -264,7 +265,7 @@ def projects():
 def exact_project(incs):
     """The exact workspace's exe (build.py's client-exact): every object's source in retail's order."""
     app = L.APP_LIBS['app']
-    incs = list(incs) + vc6.alias_include_dirs(REPO)   # as projects()' app projects
+    incs = vc6.alias_front_include_dirs(REPO) + list(incs) + vc6.alias_include_dirs(REPO)   # as projects()' app projects
     by_stem = {}
     for lib, _ in B.EXACT_PICKS:
         for p in B.sources(lib):

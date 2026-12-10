@@ -163,6 +163,18 @@ bool String_To_Value(const char *buf, ChatErrorType *error)
 	return(false);
 }
 
+// The chat channels' names (.data 0xBA8C20-0xBA8C6F: 13 names and 7 empty entries): ui_chat_panel.cpp's initialiser
+// 0x568700 and ui_option_channel.cpp's 0x5C8CC0 read them (ui_chat_panel.h declares the table). One table of 20:
+// the client has 28 zero bytes of initialised data behind the 13 pointers (80 bytes and the link's pad reach this
+// file's first literal 0xBA8C80), and VC6 keeps zero bytes in .data only as the tail of an aggregate that has
+// initialisers. Interim placement (D137): plain .data between chartemplate.cpp's last literal (0xBA8C10) and this
+// file's first, so this object's or a code-less one's linked in front of it; the names' literals are cpacket.cpp's
+// and sclient.cpp's.
+char *Unknown_BA8C20[20] = {	// NAME 1: neutral (D10)
+	"General", "Out of Context", "Market", "New Players", "Terran", "Jenquai", "Progen", "Explorers",
+	"Warriors", "Tradesmen", "Sentinels", "Defenders", "Enforcers",
+};
+
 /*
 **	Reconstruction notes
 **

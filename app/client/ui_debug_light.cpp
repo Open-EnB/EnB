@@ -44,8 +44,8 @@ DebugLightInterface::~DebugLightInterface()  // NAME 5 thunk confirmed
 }
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB7EB9C / 0xB7EBBC)
-static const char *Unknown_B7EB9C[7] = { "exit", "save", "light00", "light01", "light02", "light03", "light04" };	// NAME 1: neutral (D10)
-static const char *Unknown_B7EBBC[7] = { NULL, "save_light01a", "key_light01a", "rev_key_light01a", "camera_light01a", "rev_camera_light01a", "ambient_light01a" };	// NAME 1: neutral (D10)
+static const char *DebugLightButtonNames[8] = { "exit", "save", "light00", "light01", "light02", "light03", "light04" };	// 0xB7EB9C: eight entries, the last empty (the client's zero dword 0xB7EBB8)  // NAME 2 builder: what it holds; was Unknown_B7EB9C
+static const char *DebugLightTextNames[8] = { NULL, "save_light01a", "key_light01a", "rev_key_light01a", "camera_light01a", "rev_camera_light01a", "ambient_light01a" };	// 0xB7EBBC: eight entries, the last empty (0xB7EBD8)  // NAME 2 builder: what it holds; was Unknown_B7EBBC
 
 // 0x5863D0
 void DebugLightInterface::One_Time()
@@ -54,7 +54,7 @@ void DebugLightInterface::One_Time()
 		Set_Defaults();
 		int i;
 		for (i = 0; i < 7; i++) {
-			Buttons[i] = Add_Button(i + 1, Unknown_B7EB9C[i], Unknown_B7EBBC[i]);
+			Buttons[i] = Add_Button(i + 1, DebugLightButtonNames[i], DebugLightTextNames[i]);
 		}
 		for (i = 0; i < 4; i++) {
 			Slider[i] = Add_Slider(i + 9, 0);

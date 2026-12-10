@@ -82,6 +82,5 @@ struct InputFlagsStruct		// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 bool Unknown_42A410(INIClass &ini, const char *section, const char *entry, const KernelEventClass &event);	// 0x42A410: writes a key event to an ini entry (INIClass::Put_String; no registry)  // NAME 1 [Unknown_42A410]: neutral (D10)
-bool Unknown_429D00();				// 0x429D00: false when HKLM\...\Earth and Beyond's DisableExceptions is a non-zero DWORD  // NAME 1 [Unknown_429D00]: neutral (D10)
 
 #endif //__INPDSP_H

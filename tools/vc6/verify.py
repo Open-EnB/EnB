@@ -259,7 +259,7 @@ def verify(state, libs=None):
     libs = [l for l in (libs or list(state)) if l in state]
     image()                                  # load the client once, before the threads
     free = queue.Queue()
-    for h in vc6.hosts():
+    for h in vc6.local_hosts():     # the leased VMs, or this machine's compile slots in local mode (D311)
         free.put(h)
     prev = load_called()
     called = {lib: v for lib, v in prev.items() if lib in state}
@@ -315,7 +315,7 @@ def verify(state, libs=None):
     with cf.ThreadPoolExecutor(max(1, len(order))) as ex:
         results = {lib: (found, text, amb) for lib, found, text, amb in ex.map(one, order)}
     save_called(called)
-    print('timing: ' + ', '.join(f'{lib} compile {c:.0f} s on {k} VM(s) + match {m:.0f} s'
+    print('timing: ' + ', '.join(f'{lib} compile {c:.0f} s on {k} {"local slot(s)" if vc6.LOCAL else "VM(s)"} + match {m:.0f} s'
                                  for lib, (c, m, k) in sorted(times.items(), key=lambda x: -sum(x[1][:2]))),
           flush=True)
     for lib in libs:

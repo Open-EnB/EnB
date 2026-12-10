@@ -479,18 +479,6 @@ void MFDInterface::Set_Type(InfoLineStruct &line, int type)
 	Update_Line(line, true);
 }
 
-bool MFDInterface::Has_Value(int type)
-{
-	UIMFDValueStruct value;
-	Get_Value(type, value);
-	return(value.Is_Set());
-}
-
-ClientObjectClass *MFDInterface::Unknown_5BD500()
-{
-	return((ClientObjectClass *)((ClientClass *)Client)->Get_Avatar());
-}
-ClientObjectClass *MFDInterface::Unknown_5BD520() { return(Object); }
 // 0x5BCE50 exact: the time and turn arms store the shown value once, after their leaves (one statement per arm; VC6 copies the store into each leaf and reloads value.Int into the arm's register after a sprintf). With a store in every leaf line had five more uses and took ebx for the whole function (one more saved register, the string's zero in eax); with one per arm it stays in esi and is reloaded from its slot after each inline string op, as the client's (F6, run 2026-12-05)
 void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 {
@@ -574,6 +562,18 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	str += text;
 	line.Font->Change_Text(str.c_str(), 0);
 }
+bool MFDInterface::Has_Value(int type)	// NAME 2 builder [type 2]
+{
+	UIMFDValueStruct value;	// NAME 2 builder
+	Get_Value(type, value);
+	return(value.Is_Set());
+}
+
+ClientObjectClass *MFDInterface::Unknown_5BD500()	// NAME 1 neutral: the client's avatar as a ClientObjectClass; who asks is not rebuilt (Get_Avatar / Get_Player miss the thunk order)
+{
+	return((ClientObjectClass *)((ClientClass *)Client)->Get_Avatar());
+}
+ClientObjectClass *MFDInterface::Unknown_5BD520() { return(Object); }	// NAME 1 neutral: returns Object; who asks is not rebuilt (Get_Object / Get_Target miss the thunk order)
 
 
 

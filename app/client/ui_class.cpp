@@ -47,13 +47,13 @@
 
 #include "..\common\chartemplate.h"	// Unknown_82F3C0 (0x82F3C0)
 
-struct ClassSelectInfoStruct {
-	int Race;
-	int Profession;
-	int Angle;
-};
+// The classes of the selection (0xB7DB60), by the planet's order: [n][0] the race, [n][1] the profession, [n][2] the
+// planet's angle. Plain arrays, here and below: the client's section begins at 0xB7DB5C (alignment 4), and VC6
+// aligns an array of structs to 8.
+//
+//
 
-static ClassSelectInfoStruct Unknown_B7DB60[9] = {
+static int ClassSelectClasses[9][3] = {	// NAME 2 builder: what it holds; was Unknown_B7DB60
 	{ 0, 0, 20 },
 	{ 0, 2, 0 },
 	{ 0, 1, 340 },
@@ -65,12 +65,12 @@ static ClassSelectInfoStruct Unknown_B7DB60[9] = {
 	{ 1, 2, 100 }
 };
 
-struct ClassSelectButtonDefStruct {
-	const char *Name;
-	const char *SubObject;
-};
+// The buttons (0xB7DBCC) and the skill gadgets (0xB7DC44): [n][0] the gadget's name, [n][1] its text's. One empty
+// row more than their entries: the client has 8 zero bytes behind each (0xB7DC3C, 0xB7DC84), the tail of the
+// initialised table.
+//
 
-static ClassSelectButtonDefStruct Unknown_B7DBCC[14] = {
+static const char *ClassSelectButtonNames[15][2] = {	// NAME 2 builder: what it holds; was Unknown_B7DBCC
 	{ "confirm", "confirm_fe_class00" },
 	{ "exit", "back_fe_class00" },
 	{ "shirt_style_lef", NULL },
@@ -87,7 +87,7 @@ static ClassSelectButtonDefStruct Unknown_B7DBCC[14] = {
 	{ "explorer", "explorer_fe_class00" }
 };
 
-static ClassSelectButtonDefStruct Unknown_B7DC44[8] = {
+static const char *ClassSelectSkillNames[9][2] = {	// NAME 2 builder: what it holds; was Unknown_B7DC44
 	{ "skill00", "skill00_fe_class00" },
 	{ "skill01", "skill01_fe_class00" },
 	{ "skill02", "skill02_fe_class00" },
@@ -103,7 +103,7 @@ struct ClassSelectTitleStruct {	// NAME 1: neutral (D10): the class select title
 	const char *Subtitle;	// +0x04 ('Terran Warrior' ...)  // NAME 3 agree qwen+sonnet: what 0x5779D0 shows it in
 };
 
-// 0xBE5B6C (the dynamic initialiser 0x5745B0 fills it: 0x82F3C0(0, 2, 1, 8, 7, 6, 3, 4, 5) in Unknown_B7DB60's order)
+// 0xBE5B6C (the dynamic initialiser 0x5745B0 fills it: 0x82F3C0(0, 2, 1, 8, 7, 6, 3, 4, 5) in ClassSelectClasses's order)
 static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE5B6C
 	{ Unknown_82F3C0(0), "Terran Warrior" },
 	{ Unknown_82F3C0(2), "Terran Explorer" },
@@ -117,7 +117,7 @@ static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; wa
 };
 
 static unsigned char Unknown_B7DC8C[9] = { 0, 0, 1, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x577B80 hides Scout, Seeker, Privateer (0x82F3C0's order)
-static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x575660's arrows skip the same three (Unknown_B7DB60's order)
+static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x575660's arrows skip the same three (ClassSelectClasses's order)
 
 #pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660	// device (D302): auto-inline, holds 0x575660
 // the backward step through a local (prev): `index--` reuses dec's flags (jns), the client tests (test / jge)
@@ -145,8 +145,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	CharacterView(NULL),
 	LoginTask(NULL),
 	CurrentClassIndex(0),
-	CurrentPlanetAngle((float)Unknown_B7DB60[0].Angle),
-	TargetPlanetAngle((float)Unknown_B7DB60[0].Angle),
+	CurrentPlanetAngle((float)ClassSelectClasses[0][2]),
+	TargetPlanetAngle((float)ClassSelectClasses[0][2]),
 	PlanetTurnTimeLeft(0),
 	MoonAngle(0),
 	Slider(NULL),
@@ -189,8 +189,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	TheFontManager->Add(model);
 
 	for (i = 0; i < 14; i++) {
-		if (Unknown_B7DBCC[i].Name != NULL) {
-			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DBCC[i].Name));
+		if (ClassSelectButtonNames[i][0] != NULL) {
+			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(ClassSelectButtonNames[i][0]));  // NAME 2 builder
 			Unknown_496AE0(sub.Peek(), 0);
 			GadgetClass *&slot = Buttons[i]; slot = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);  // NAME 1 [slot]: neutral
 			Unknown64.Unknown_6870E0(slot, i + 1, View, 1, 0);
@@ -198,13 +198,13 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	}
 
 	for (i = 0; i < 8; i++) {
-		if (Unknown_B7DC44[i].Name != NULL) {
-			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DC44[i].Name));
+		if (ClassSelectSkillNames[i][0] != NULL) {
+			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(ClassSelectSkillNames[i][0]));  // NAME 2 builder
 			Unknown_496AE0(sub.Peek(), 0);
 			SkillGadgets[i] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(SkillGadgets[i], i + 0x11, View, 1, 0);
-			if (Unknown_B7DC44[i].SubObject != NULL) {
-				FontSys *style = TheFontManager->Get_Style(Unknown_B7DC44[i].SubObject, model); ((RenderObjGadgetClass *)SkillGadgets[i])->Set_Font_Style(style);
+			if (ClassSelectSkillNames[i][1] != NULL) {
+				FontSys *style = TheFontManager->Get_Style(ClassSelectSkillNames[i][1], model); ((RenderObjGadgetClass *)SkillGadgets[i])->Set_Font_Style(style);  // NAME 2 builder
 			}
 		}
 	}
@@ -219,15 +219,15 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	Enable_Buttons(true);
 
 	for (i = 0; i < 9; i++) {
-		if (Unknown_B7DB60[i].Race == CharacterView->Unknown088.Race &&
-		    Unknown_B7DB60[i].Profession == CharacterView->Unknown088.Profession) {
+		if (ClassSelectClasses[i][0] == CharacterView->Unknown088.Race &&
+		    ClassSelectClasses[i][1] == CharacterView->Unknown088.Profession) {
 			CurrentClassIndex = i;
 			break;
 		}
 	}
 
-	TargetPlanetAngle = CurrentPlanetAngle = (float)Unknown_B7DB60[CurrentClassIndex].Angle;
-	CharacterView->Unknown_67C440(Unknown_B7DB60[CurrentClassIndex].Race, 1);
+	TargetPlanetAngle = CurrentPlanetAngle = (float)ClassSelectClasses[CurrentClassIndex][2];
+	CharacterView->Unknown_67C440(ClassSelectClasses[CurrentClassIndex][0], 1);
 	Unknown_5779D0();
 	Unknown_576A80();
 	CharacterView->EnvironmentMapManager->Unknown_760770(100000, 1);
@@ -467,7 +467,7 @@ void ClassSelectInterface::Unknown_575CD0()
 void ClassSelectInterface::Unknown_575D50()
 {
 	AvatarDescriptionClass *desc = &CharacterView->Unknown088;
-	CharacterView->Unknown088 = AvatarDescriptionClass(Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession, desc->Gender);
+	CharacterView->Unknown088 = AvatarDescriptionClass(ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1], desc->Gender);
 }
 
 // @0x5760C0
@@ -476,8 +476,8 @@ void ClassSelectInterface::Enable_Buttons(bool arg)
 	for (int i = 0; i < 14; i++) {
 		if (Buttons[i]) {
 			Buttons[i]->Enable(arg);
-			if (Unknown_B7DBCC[i].SubObject) {
-				FontSys *font = TheFontManager->Get_Style(Unknown_B7DBCC[i].SubObject, CharacterView->Peek_Model());
+			if (ClassSelectButtonNames[i][1]) {
+				FontSys *font = TheFontManager->Get_Style(ClassSelectButtonNames[i][1], CharacterView->Peek_Model());  // NAME 2 builder
 				if (font) {
 					if (arg) {
 						font->Set_Alpha(1.0f);
@@ -530,7 +530,7 @@ void ClassSelectInterface::Unknown_576360()
 {
 	char section[64];
 	char entry[64];
-	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
+	_snprintf(section, sizeof(section), "CLASS-%d%d", ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1]);
 	Descriptions.clear();
 	SkillDescriptions.clear();
 	int i = 0;
@@ -572,7 +572,7 @@ void ClassSelectInterface::Unknown_5767F0()
 	char name[64];
 	char bone[64];
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
-	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
+	_snprintf(section, sizeof(section), "CLASS-%d%d", ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1]);
 	for (int i = 0; i < 7; i++) {
 		if (Models[i]) {
 			model->Remove_Sub_Object(Models[i].Peek());
@@ -607,7 +607,7 @@ void ClassSelectInterface::Unknown_576A60()
 // @0x576A80
 void ClassSelectInterface::Unknown_576A80()
 {
-	CharacterView->Unknown_67B390(Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
+	CharacterView->Unknown_67B390(ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1]);
 }
 
 // @0x576AC0
@@ -633,7 +633,7 @@ void ClassSelectInterface::Update_Planet_Rotation()
 				CurrentPlanetAngle += 360.0f;
 			}
 			int idx = CurrentClassIndex; angle = CurrentPlanetAngle;
-			CharacterView->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
+			CharacterView->Unknown_67B390(ClassSelectClasses[idx][0], ClassSelectClasses[idx][1]);
 			CharacterView->Stop_Speech();
 			switch (CurrentClassIndex) {
 				case 0:
@@ -696,8 +696,8 @@ void ClassSelectInterface::Unknown_5779D0()
 	Unknown_5761D0();
 	Unknown_576360();
 	Unknown_5767F0();
-	CharacterView->Unknown_67C440(Unknown_B7DB60[CurrentClassIndex].Race, false);
-	int angle = Unknown_B7DB60[CurrentClassIndex].Angle;
+	CharacterView->Unknown_67C440(ClassSelectClasses[CurrentClassIndex][0], false);
+	int angle = ClassSelectClasses[CurrentClassIndex][2];  // NAME 2 builder
 	if ((float)angle != CurrentPlanetAngle) {
 		int delta = (int)((float)angle - CurrentPlanetAngle);
 		if (delta > 180) {

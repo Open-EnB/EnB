@@ -1,0 +1,26 @@
+HYPOTHESIS = ("FNB H4: the budget the 7 dead Projectors.size() reads stand in for is real accessor code: with the reads "
+              "removed (they also put 0 in ebp: H3), Render reads HasSea / SeaLevel through LandClass::Has_Sea() / "
+              "Get_Sea_Level() (land.h; Generate_Decorations uses both in this file): accessors spend inline budget "
+              "without adding 0 constants, so pass 1's Set_Shader / Set_Material go out of line with ebp = 3")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+R = 'Projectors.size(); '
+NOREADS = ('\t' + R * 7 + 'if (DecorationsEnabled) {', '\tif (DecorationsEnabled) {')
+SITE_HS = ('\t\tif (HasSea) {\n\t\t\t\t{ float x', '\t\tif (Has_Sea()) {\n\t\t\t\t{ float x')
+SITE_SL = ('float z = SeaLevel;', 'float z = Get_Sea_Level();')
+RING_HS = ('\tif (HasSea) {\n\t\t// ten rings', '\tif (Has_Sea()) {\n\t\t// ten rings')
+_SRC = open('app/shared/unknown_474530.cpp', encoding='latin1').read().split('\n')
+_RING = [l + '\n' for l in _SRC if l.endswith('extent_x, extent_y, SeaLevel);')]
+assert len(_RING) == 8, len(_RING)
+RING_SL = [(l, l.replace('SeaLevel);', 'Get_Sea_Level());')) for l in _RING]
+
+
+FORMS = {
+    'acc_all': [NOREADS, SITE_HS, SITE_SL, RING_HS] + RING_SL,
+    'acc_hs': [NOREADS, SITE_HS, RING_HS],
+    'acc_sl': [NOREADS, SITE_SL] + RING_SL,
+    'acc_site': [NOREADS, SITE_HS, SITE_SL],
+    'acc_ring': [NOREADS, RING_HS] + RING_SL,
+    'acc_all_r7': [SITE_HS, SITE_SL, RING_HS] + RING_SL,
+}

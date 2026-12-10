@@ -115,7 +115,7 @@
 
 
 
-
+static std::string Unknown_BE5BD0("critical_hit_1.wav");	// 0xBE5BD0: the sound of an EMP hit (0x583DC0 plays it when inflicted is 3; initialiser 0x57D590, the object's second: defined ahead of Get_Lock_States)  // NAME 1: neutral (D10)
 
 // 0x57D6C0 (also the view's 0x6B58A0): the avatar's LockSpeed / LockOrient, where it has them
 // (the values through Get_Value(); the LockSpeed find's Cast 0x584FF0 called out of line, LockOrient's inlined, as the client's)
@@ -392,7 +392,7 @@ void CockpitInterface::One_Time()
 
 
 
-static std::string Unknown_BE5BD0("critical_hit_1.wav");	// 0xBE5BD0: the sound of an EMP hit (0x583DC0 plays it when inflicted is 3; initialiser 0x57D590)  // NAME 1: neutral (D10)
+
 
 
 

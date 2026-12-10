@@ -1,0 +1,14 @@
+HYPOTHESIS = ("FNB H5 (VIDTEST oracle): VIDTEST.EXE's Render 0x410B90 has no companion and no block round the patch "
+              "transform: our source without the companion AND without that block should compile to VIDTEST's code "
+              "(frame 0x33c); what still differs is a real source difference")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+R = 'Projectors.size(); '
+NOREADS = ('\t' + R * 7 + 'if (DecorationsEnabled) {', '\tif (DecorationsEnabled) {')
+NOCOMP = [('\tbool companion = TheDisplacementMapLand->Unknown11;\n\tTheDisplacementMapLand->Render(rinfo);\n', '\n\n')]
+NOBLOCK = [('\t\t\tif (!companion) {\n\t\t\t\tfloat vertical_scale', '\n\t\t\t\tfloat vertical_scale'),
+           ('\t\t\t\t\tp->Draw();\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (HasSea) {', '\t\t\t\t\tp->Draw();\n\t\t\t\t}\n\n\t\t\tif (HasSea) {')]
+FORMS = {'vtnb_reads7': NOCOMP + NOBLOCK, 'vtnb_noreads': NOCOMP + NOBLOCK + [NOREADS]}
+for n in (3, 5):
+    FORMS['vtnb_reads%d' % n] = NOCOMP + NOBLOCK + [(NOREADS[0], '\t' + R * n + 'if (DecorationsEnabled) {')]

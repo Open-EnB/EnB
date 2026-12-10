@@ -18,7 +18,7 @@
 
 #include <vector>
 #include "always.h"
-#include "..\..\wwlib\ref_ptr.h"
+#include "ref_ptr.h"
 #include "gd_uimesh.h"
 
 class RenderObjClass;

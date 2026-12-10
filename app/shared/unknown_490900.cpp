@@ -7,10 +7,6 @@
 #include "quat.h"
 #include "ww3d.h"
 
-float Unknown_B721A0 = 1.0f;	// 0xB721A0: the device width / 640  // NAME 1: neutral (D10)
-float Unknown_B721A4 = 1.0f;	// 0xB721A4: the device height / 480  // NAME 1: neutral (D10)
-bool Unknown_BE34D0;			// 0xBE34D0: set, the scales stay as they are  // NAME 1: neutral (D10)
-
 // 0x490900
 ScriptedMovieViewerSettingsStruct::ScriptedMovieViewerSettingsStruct() :
 	Unknown00(NULL),
@@ -103,45 +99,16 @@ bool ScriptedMovieViewerSettingsStruct::Load_Settings(const char *name, const Ve
 	return(true);
 }
 
-// 0x4914C0
-void Unknown_4914C0()
-{
-	int width;
-	int height;
-	int bits;
-	bool windowed;
-
-	WW3D::Get_Device_Resolution(width, height, bits, windowed);
-	if ((float)width > 0.0f && (float)height > 0.0f) {
-		Unknown_B721A0 = (float)width / 640.0f;
-		Unknown_B721A4 = (float)height / 480.0f;
-	}
-}
-
-// 0x491550
-void Unknown_491550(float *x, float *y)
-{
-	if (!Unknown_BE34D0) {
-		Unknown_4914C0();
-	}
-	*x = Unknown_B721A0 * *x;
-	*y = Unknown_B721A4 * *y;
-	*x = (float)floor(*x);
-	*y = (float)floor(*y);
-	*x = *x / Unknown_B721A0;
-	*y = *y / Unknown_B721A4;
-}
-
 /*
 **	Reconstruction notes
 **
-**	The object runs from enbassetmgr.cpp's Recolor (0x4904B0) to proj_man.cpp's guarded MIN_STATIC_SHADOW_COS_HALF_THETA
-**	initialiser (0x491660, cos at 0xBE34D4); it has no <string> guard, no __FILE__ and no assert. Its data: the 'Settings'
-**	key names (0xB72048-0xB7219C) and the two scales (0xB721A0 / 0xB721A4, 1.0), then the flag 0xBE34D0 (bss). The INI
-**	loader takes the light's defaults first (intensity 1, forced visible, far attenuation off at 1000000, black ambient,
-**	white diffuse / specular, at (0, 5000, 3000)), then each key group only when all its keys are present (INIClass's
-**	Is_Present inline: the client keeps its 'entry == 0' test). SceneLightX..W is a rotation about the given position,
-**	keeping the light's distance; SceneLightDistance moves the light along its direction from the position. The device
-**	scale 0x4914C0 (no caller) is inlined into 0x491550, which snaps a point to whole device pixels.
+**	The object runs from enbassetmgr.cpp's Recolor (0x4904B0) to unknown_4914c0.cpp's device scale (0x4914C0); it has
+**	no <string> guard, no __FILE__ and no assert. Its data: the 'Settings' key names (0xB72048-0xB7219C), and no plain
+**	.data (the two scales behind the names, 0xB721A0 / 0xB721A4, are the next object's: VC6 puts an object's plain
+**	.data in front of its literals). The INI loader takes the light's defaults first (intensity 1, forced visible, far
+**	attenuation off at 1000000, black ambient, white diffuse / specular, at (0, 5000, 3000)), then each key group only
+**	when all its keys are present (INIClass's Is_Present inline: the client keeps its 'entry == 0' test). SceneLightX..W
+**	is a rotation about the given position, keeping the light's distance; SceneLightDistance moves the light along its
+**	direction from the position.
 **	PLACEMENT: provisional (D137): a neutral name between enbassetmgr.cpp and proj_man.cpp (the original name sorts there).
 */

@@ -104,14 +104,14 @@ public:
 	unsigned int Result;				// +0x08 Get's result  // NAME 3 agree qwen+sonnet; was Seconds: describes what it does
 };
 
-static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2: describes what it does
+KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2 builder [duration 2]: what it does
 
 void DeltaTemplate<DurationClass>::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	visitor->Add_Accessor(EncoderMask, Name.Get_String(), Make_Accessor(&Value));
 }
 
-static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
+KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)	// NAME 2 builder [duration 2]: what it does
 {
 	return new DurationAccessorClass(duration);
 }
@@ -131,4 +131,5 @@ static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
 **	pair they instantiate (KVEncoderBaseClass::Add_Accessor 0x4A8630, KVPairTemplateClass 0x4A8770-
 **	0x4A8990, vtable 0xAEB26C). Not rebuilt yet: 0x4A8060 (vtable 0xAEB13C, statics with atexit,
 **	permstr.cpp 0x4AE1E0).
+**	IMB (run 2026-12-09): Make_Accessor 0x4A8370 has external linkage: the client's thunk table holds a slot for it (0x4039F4; Add_Pairs 0x4A833E calls through it), and a file static gets none.
 */

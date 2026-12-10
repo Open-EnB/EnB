@@ -48,7 +48,7 @@ static const char *Unknown_B7967C[] = { "Credits_tsm02a", "Go_tsm02a", "inv_tsm0
 // The texts shown (0xB796A8)
 static const char *Unknown_B796A8[] = { "Analyzing Target", "Dismantling Target", "Critical Success!", "Attempt Succeeded", "Attempt Failed.  Item Damaged", "Attempt Failed", "Formula Added", "Target Dismantled", "Analyze", "Dismantle", "Retry", "Success:", "Critical:", "Recover One:", "Recover All:" };	// NAME 1: neutral (D10)
 static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546090 stores (read from .rdata)
-
+static const char *Unknown_B796E4[] = { " ", "Very Easy", "Easy", "Moderate", "Hard", "Very Hard", "Impossible" };	// 0xB796E4: the difficulty names (as ui_manu.cpp's 0xB8188C and manufacturing_defs.cpp's _DifficultyNames); nothing reads the table  // NAME 1 neutral: never read in the client; placeholder kept
 // The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_manu.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
@@ -765,3 +765,6 @@ void AnalyzeDismantleInterface::Unknown_5461C0(int level, int a, int b, int c)  
 // around it puts the vector reads out of line too).
 // JD (2026-11-15): the destructor clears the three icon columns only when set (`if (Unknown0FC[i]) Unknown0FC[i] =
 // NULL;`: the client's je at +0x6B skips the store), the three strips unconditionally; 0x5437C0 exact.
+// IMB (run 2026-12-09): Unknown_B796E4, the seven pointers 0xB796E4 .. 0xB796FC behind Unknown_B796A8: the client's .data
+// section of this object is 164 bytes (its literals start at 0xB79720), ours was 136, and its first six literals are the table's
+// ("Impossible" 0xB79720 .. "Very Easy" 0xB79758, reversed as inside one initialiser) in front of "Recover All:" 0xB79764.

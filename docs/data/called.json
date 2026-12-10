@@ -657,6 +657,12 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
+],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -963,6 +969,9 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
+"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
+"0x926E60"
+],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -1072,10 +1081,11 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94C390",
-"0x94F000"
+"0x94F000",
+"0x950DF0"
 ],
 "?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
+"0x94F000",
 "0x950DF0"
 ],
 "?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
@@ -2018,8 +2028,7 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390",
-"0x94F000"
+"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2648,12 +2657,6 @@
 "data:??_B?1??Get@DurationAccessorClass@@UAEABIXZ@51": [
 "0xC416DC"
 ],
-"data:??_B?1??Signal_Singleton@@YAAAVSignalList@@XZ@51": [
-"0xBE5818"
-],
-"data:??_B?1??Signal_Singleton@@YAAAVSignalMap@@XZ@51": [
-"0xBE57E8"
-],
 "data:??_C@_00A@?$AA@": [
 "0xBDA908"
 ],
@@ -2888,6 +2891,9 @@
 "data:?Carry@?$Int@$0EA@@@2_NA": [
 "0xC1F254"
 ],
+"data:?ChatChannelTable@@3PAUChatChannelStruct@@A": [
+"0xB7C530"
+],
 "data:?Converter@@3PAVConvertClass@@A": [
 "0xBE64A4"
 ],
@@ -2977,6 +2983,9 @@
 ],
 "data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
 "0xBE70E8"
+],
+"data:?Handlers@MessageHandlerListClass@@2V?$SList@UMessageHandlerStruct@@@@A": [
+"0xBDAAD8"
 ],
 "data:?HasCMOVSupport@CPUDetectClass@@0_NA": [
 "0xC1EC94"
@@ -3442,6 +3451,9 @@
 "data:?Unknown_B08CC0@@3HB": [
 "0xB08CC0"
 ],
+"data:?Unknown_B71650@@3PAKA": [
+"0xB71650"
+],
 "data:?Unknown_B721A0@@3MA": [
 "0xB721A0"
 ],
@@ -3508,44 +3520,8 @@
 "data:?Unknown_B9F390@@3HB": [
 "0xB9F390"
 ],
-"data:?Unknown_BA8C20@@3PADA": [
+"data:?Unknown_BA8C20@@3PAPADA": [
 "0xBA8C20"
-],
-"data:?Unknown_BA8C24@@3PADA": [
-"0xBA8C24"
-],
-"data:?Unknown_BA8C28@@3PADA": [
-"0xBA8C28"
-],
-"data:?Unknown_BA8C2C@@3PADA": [
-"0xBA8C2C"
-],
-"data:?Unknown_BA8C30@@3PADA": [
-"0xBA8C30"
-],
-"data:?Unknown_BA8C34@@3PADA": [
-"0xBA8C34"
-],
-"data:?Unknown_BA8C38@@3PADA": [
-"0xBA8C38"
-],
-"data:?Unknown_BA8C3C@@3PADA": [
-"0xBA8C3C"
-],
-"data:?Unknown_BA8C40@@3PADA": [
-"0xBA8C40"
-],
-"data:?Unknown_BA8C44@@3PADA": [
-"0xBA8C44"
-],
-"data:?Unknown_BA8C48@@3PADA": [
-"0xBA8C48"
-],
-"data:?Unknown_BA8C4C@@3PADA": [
-"0xBA8C4C"
-],
-"data:?Unknown_BA8C50@@3PADA": [
-"0xBA8C50"
 ],
 "data:?Unknown_BDA968@@3PAVInputQueueClass@@A": [
 "0xBDA968"
@@ -3975,12 +3951,6 @@
 ],
 "data:?render_state_changes@DX8Wrapper@@1IA": [
 "0xC00690"
-],
-"data:?s_instance@?1??Signal_Singleton@@YAAAVSignalList@@XZ@4V2@A": [
-"0xBE57F0"
-],
-"data:?s_instance@?1??Signal_Singleton@@YAAAVSignalMap@@XZ@4V2@A": [
-"0xBE57C0"
 ],
 "data:?zero@?1??Get@DurationAccessorClass@@UAEABIXZ@4VDurationClass@@A": [
 "0xC416E8"
@@ -4535,9 +4505,6 @@
 ],
 "data:__real@4@4015bebc200000000000": [
 "0xB028A0"
-],
-"data:__real@4@4016ffffff0000000000": [
-"0xAFEAD8"
 ],
 "data:__real@4@407effffff0000000000": [
 "0xB068F4"

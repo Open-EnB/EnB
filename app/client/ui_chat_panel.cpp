@@ -78,20 +78,20 @@
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 #include "..\input\input.h"	// Unknown_42EC60 (0x42EC60): *0xBDAA70's slot +0x0C
 
-// The chat channels the panel offers (0xB7C530: name, option, the destination's number as text), NULL-ended
-struct ChatChannelStruct	// NAME 1: neutral (D10)
-{
-	const char *Name;									// NAME 2: what it holds
-	const char *OptionName;									// NAME 3 agree qwen+sonnet; was Option: the option tested (OptionManagerClass::Get_Bool)
-	const char *Number;									// NAME 2: what 0x565390 passes to atoi
-};
-static ChatChannelStruct ChatChannelTable[18] = {	// NAME 3 agree qwen+sonnet; was Unknown_B7C530: neutral (D10): 17 entries and a NULL one (0x56B700 walks to 0xB7C5FC); entries 4-17 by the initialiser 0x568700 (the channels' names from 0xBA8C20, each "5")
-	{ "Broadcast", "Channel_Broadcast", "0" },
-	{ "Local", "Channel_Local", "1" },
-	{ "Guild", "Channel_Guild", "2" },
-	{ "Group", "Channel_Group", "3" },
-	{ Unknown_BA8C20, "Channel_General", "5" }, { Unknown_BA8C24, "Channel_OOC", "5" }, { Unknown_BA8C28, "Channel_Market", "5" }, { Unknown_BA8C2C, "Channel_Newbie", "5" }, { Unknown_BA8C30, "Channel_Terran", "5" }, { Unknown_BA8C34, "Channel_Jenquai", "5" }, { Unknown_BA8C38, "Channel_Progen", "5" }, { Unknown_BA8C3C, "Channel_Explorers", "5" }, { Unknown_BA8C40, "Channel_Warriors", "5" }, { Unknown_BA8C44, "Channel_Traders", "5" }, { Unknown_BA8C48, "Channel_Sentinels", "5" }, { Unknown_BA8C4C, "Channel_Defenders", "5" }, { Unknown_BA8C50, "Channel_Enforcers", "5" },
-	{ NULL, NULL, NULL } };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // What the +0xF8 window's events carry (an empty type: 0x5685C0 passes one to name the handler)
 #include "ui_option_font.h"	// OptionFontInterface (0x5CC350, 0x138 bytes: request 12, 0x56C7E0) and OptionFontInterfaceEvent (the +0xF8 window's event)
 
@@ -114,22 +114,22 @@ static ChatChannelStruct ChatChannelTable[18] = {	// NAME 3 agree qwen+sonnet; w
 
 
 
-// The chat window's prompts by destination (0xB7C2B8)
-static const char *ChatPrompts[] = { "Broadcast:", "Local:", "To Guild:", "To Group", "To Radio:", "To ", "Secure:", "Secure:", "Secure:", "Reply:" };	// NAME 3 agree qwen+sonnet; was Unknown_B7C2B8: neutral (D10)
 
-// The chat window's icons by kind (0xB7C2E0)
-static const char *ChatWindowIcons[] = { NULL, "if_chat.tga", "if_chat02.tga", "if_chat03.tga" };	// NAME 3 agree qwen+sonnet; was Unknown_B7C2E0: neutral (D10)
+
+
+
+
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
 
-// The combos' items (0xB7C2F4 'b00' .. 0xB7C344 'b03': NULL-ended), the ship's emotes (0xB7C358: name, command) and the avatar's (0xB7C398: by gender, then the command)
-static const char *ChatComboItems[] = { "Set Channels", "Set Messages", "Ignore List", "Reply List", "Private Channel", "---------------------", "-send to:-", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C2F4: neutral (D10)
-static const char *GroupMenuItems[] = { "Find / Leave", "Friends List", "Guild Info", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C314: neutral (D10)
-static const char *OptionsMenuItems[] = { "Camera", "Control", "Interface", "Graphics", "Sound", "Chat Font", "Credits", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C324: neutral (D10)
-static const char *HelpMenuItems[] = { "Commands", "Get Help", "Self Help", "Captain's Log", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C344: neutral (D10)
-static const char *ShipEmoteTable[][2] = { { "Loop", "/loop" }, { "Dive", "/dive" }, { "Barrel Left", "/leftroll" }, { "Barrel Right", "/rightroll" }, { "Spin Left", "/leftspin" }, { "Spin Right", "/rightspin" }, { "Wing Wave", "/wave" }, { NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C358: neutral (D10)
-static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "Bored", "Bored", "/bored" }, { "Bow", "Bow", "/bow" }, { "Celebrate", "Celebrate", "/celebrate" }, { "Chuckle", "Chuckle", "/chuckle" }, { "Clap", "Clap", "/clap" }, { "Crash", "Crash", "/crash" }, { "Crazy", "Crazy", "/crazy" }, { "Give", "Give", "/give" }, { "No", "No", "/no" }, { "No Way!", "No Way!", "/noway" }, { "Point", "Point", "/point" }, { "Rude", "Rude", "/rude" }, { "Shocked", "Shocked", "/shocked" }, { "Shoot", "Shoot", "/shoot" }, { "Shrug", "Shrug", "/shrug" }, { "Sick", "Sick", "/sick" }, { "Sleep", "Sleep", "/sleep" }, { "Smash", "Smash", "/smash" }, { "Take", "Take", "/take" }, { "Threaten", "Threaten", "/threaten" }, { "Thumbs", "Thumbs", "/thumbs" }, { "Wave", "Wave", "/handwave" }, { "Mime", "Mime", "/mime" }, { "Disco", "Disco", "/disco" }, { "Robot", "Robot", "/robot" }, { "Drunk", "Drunk", "/drunk" }, { "Drink", "Drink", "/drink" }, { "Sneak", "Sneak", "/sneak" }, { "Salute", "Salute", "/salute" }, { "Doh", "Flip", "/gender1" }, { "Judo", "Pirouette", "/gender2" }, { "Moonwalk", "Rumpshake", "/gender3" }, { NULL, NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C398: neutral (D10)
+
+
+
+
+
+
+
 
 
 
@@ -428,9 +428,9 @@ ChatPanelInterface::~ChatPanelInterface()
 // 0x5629E0
 void ChatPanelInterface::One_Time()
 {
-	static const char *buttons[6] = { "RESIZE_MAX00", "RESIZE_MIN00", "GIZMO_EXPAND", "B05", "AVATAR_THEM", "FRAME_DETAIL_MI" };	// 0xB7C284
-	static const char *texts[6] = { NULL, NULL, NULL, "message_TSI05B", NULL, NULL };	// 0xB7C268
-	static const char *tips[6] = { "RESIZE_MAX", "RESIZE_MIN", "GIZMO_EXPAND", NULL, "AVATAR_THEM", "AVATAR_THEM" };	// 0xB7C2A0
+	static const char *texts[7] = { NULL, NULL, NULL, NULL, "message_TSI05B", NULL, NULL };	// 0xB7C264: by button number (1 .. 6), [0] unused; the client's order (texts, buttons, tips) and its zero entries 0xB7C264 / 0xB7C280 / 0xB7C29C
+	static const char *buttons[7] = { NULL, "RESIZE_MAX00", "RESIZE_MIN00", "GIZMO_EXPAND", "B05", "AVATAR_THEM", "FRAME_DETAIL_MI" };	// 0xB7C280
+	static const char *tips[7] = { NULL, "RESIZE_MAX", "RESIZE_MIN", "GIZMO_EXPAND", NULL, "AVATAR_THEM", "AVATAR_THEM" };	// 0xB7C29C
 	if (!Load_Interface_Mesh("tsi05b", "fa_tsi05b.ini")) {
 		return;
 	}
@@ -446,9 +446,9 @@ void ChatPanelInterface::One_Time()
 
 
 	for (int i = 1; i < 7; i++) {
-		Buttons[i] = Add_Button(i, buttons[i - 1], texts[i - 1]);
-		if (tips[i - 1]) {
-			GadgetClass::Set_Tooltip(Buttons[i], "UI_CHAT_PANEL", tips[i - 1]);
+		Buttons[i] = Add_Button(i, buttons[i], texts[i]);
+		if (tips[i]) {
+			GadgetClass::Set_Tooltip(Buttons[i], "UI_CHAT_PANEL", tips[i]);
 		}
 		if (Buttons[i]->Unknown34) {
 			Buttons[i]->Unknown34->Get_Sort_Level();
@@ -496,8 +496,8 @@ void ChatPanelInterface::Deactivate()
 	ChatInt->Deactivate();
 	InterfaceMemberClass::Deactivate();
 }
-
-
+static const char *ChatPrompts[] = { "Broadcast:", "Local:", "To Guild:", "To Group", "To Radio:", "To ", "Secure:", "Secure:", "Secure:", "Reply:" };	// NAME 3 agree qwen+sonnet; was Unknown_B7C2B8: neutral (D10)  // 0xB7C2B8
+static const char *ChatWindowIcons[] = { NULL, "if_chat.tga", "if_chat02.tga", "if_chat03.tga" };	// NAME 3 agree qwen+sonnet; was Unknown_B7C2E0: neutral (D10)  // 0xB7C2E0
 // 0x5630B0
 void ChatPanelInterface::Update_Render()
 {
@@ -750,22 +750,22 @@ void ChatPanelInterface::Unknown_564030(bool on)
 	SoundLibrary::Play_2D_Sound("vidscreen_1.wav", 2);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// The tables stand where the client's .data has them (D283's kind of evidence): behind One_Time's (0xB7C264-0xB7C2B4), the prompts and icons, and 0x563760's `first` (0xB7C2F0)
+// The combos' items (0xB7C2F4 'b00' .. 0xB7C344 'b03': NULL-ended), the ship's emotes (0xB7C358: name, command) and the avatar's (0xB7C398: by gender, then the command)
+static const char *ChatComboItems[] = { "Set Channels", "Set Messages", "Ignore List", "Reply List", "Private Channel", "---------------------", "-send to:-", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C2F4: neutral (D10)
+static const char *GroupMenuItems[] = { "Find / Leave", "Friends List", "Guild Info", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C314: neutral (D10)
+static const char *OptionsMenuItems[] = { "Camera", "Control", "Interface", "Graphics", "Sound", "Chat Font", "Credits", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C324: neutral (D10)
+static const char *HelpMenuItems[] = { "Commands", "Get Help", "Self Help", "Captain's Log", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7C344: neutral (D10)
+static const char *ShipEmoteTable[][2] = { { "Loop", "/loop" }, { "Dive", "/dive" }, { "Barrel Left", "/leftroll" }, { "Barrel Right", "/rightroll" }, { "Spin Left", "/leftspin" }, { "Spin Right", "/rightspin" }, { "Wing Wave", "/wave" }, { NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C358: neutral (D10)
+static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "Bored", "Bored", "/bored" }, { "Bow", "Bow", "/bow" }, { "Celebrate", "Celebrate", "/celebrate" }, { "Chuckle", "Chuckle", "/chuckle" }, { "Clap", "Clap", "/clap" }, { "Crash", "Crash", "/crash" }, { "Crazy", "Crazy", "/crazy" }, { "Give", "Give", "/give" }, { "No", "No", "/no" }, { "No Way!", "No Way!", "/noway" }, { "Point", "Point", "/point" }, { "Rude", "Rude", "/rude" }, { "Shocked", "Shocked", "/shocked" }, { "Shoot", "Shoot", "/shoot" }, { "Shrug", "Shrug", "/shrug" }, { "Sick", "Sick", "/sick" }, { "Sleep", "Sleep", "/sleep" }, { "Smash", "Smash", "/smash" }, { "Take", "Take", "/take" }, { "Threaten", "Threaten", "/threaten" }, { "Thumbs", "Thumbs", "/thumbs" }, { "Wave", "Wave", "/handwave" }, { "Mime", "Mime", "/mime" }, { "Disco", "Disco", "/disco" }, { "Robot", "Robot", "/robot" }, { "Drunk", "Drunk", "/drunk" }, { "Drink", "Drink", "/drink" }, { "Sneak", "Sneak", "/sneak" }, { "Salute", "Salute", "/salute" }, { "Doh", "Flip", "/gender1" }, { "Judo", "Pirouette", "/gender2" }, { "Moonwalk", "Rumpshake", "/gender3" }, { NULL, NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C398: neutral (D10)
+// The chat channels the panel offers (0xB7C530: name, option, the destination's number as text), NULL-ended
+struct ChatChannelStruct	// NAME 1: neutral (D10)
+{
+	const char *Name;									// NAME 2: what it holds
+	const char *OptionName;									// NAME 3 agree qwen+sonnet; was Option: the option tested (OptionManagerClass::Get_Bool)
+	const char *Number;									// NAME 2: what 0x565390 passes to atoi
+};
+extern ChatChannelStruct ChatChannelTable[18];	// defined behind Unknown_568690, where the client's initialiser 0x568700 stands (the functions from 0x565120 on use it earlier)  // NAME 2 builder: what it holds (tagged 3 at its definition, line 1398)
 
 
 
@@ -1395,7 +1395,7 @@ void ChatPanelInterface::Unknown_568690()
 		UnknownEC = NULL;
 	}
 }
-
+ChatChannelStruct ChatChannelTable[18] = { { "Broadcast", "Channel_Broadcast", "0" }, { "Local", "Channel_Local", "1" }, { "Guild", "Channel_Guild", "2" }, { "Group", "Channel_Group", "3" }, { Unknown_BA8C20[0], "Channel_General", "5" }, { Unknown_BA8C20[1], "Channel_OOC", "5" }, { Unknown_BA8C20[2], "Channel_Market", "5" }, { Unknown_BA8C20[3], "Channel_Newbie", "5" }, { Unknown_BA8C20[4], "Channel_Terran", "5" }, { Unknown_BA8C20[5], "Channel_Jenquai", "5" }, { Unknown_BA8C20[6], "Channel_Progen", "5" }, { Unknown_BA8C20[7], "Channel_Explorers", "5" }, { Unknown_BA8C20[8], "Channel_Warriors", "5" }, { Unknown_BA8C20[9], "Channel_Traders", "5" }, { Unknown_BA8C20[10], "Channel_Sentinels", "5" }, { Unknown_BA8C20[11], "Channel_Defenders", "5" }, { Unknown_BA8C20[12], "Channel_Enforcers", "5" }, { NULL, NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C530: neutral (D10): 17 entries and a NULL one (0x56B700 walks to 0xB7C5FC); entries 4-17 by the initialiser 0x568700 (the channels' names from 0xBA8C20, each "5")
 // 0x5688E0
 int ChatPanelInterface::Unknown_5688E0(const char **list)	// NAME 1 neutral [list 1]: the header's
 {
@@ -2503,11 +2503,3 @@ void ChatPanelInterface::Unknown_56C7E0()
 ** 0x566AF0's tail test), the table walked by index (0x565120), 0x56C0C0's assert as the option test's else (with it
 ** the client's out-of-line calls of 0x56C0C0 and 0x5685C0 everywhere; BD3), and case 5's test written on +0x10C itself (0x565F80).
 */
-
-// Interim placement (D137): the chat channels' names (.data 0xBA8C20-0xBA8C50, after chartemplate.cpp's data, in
-// the object 0x8300D0-0x830460 before chat_defs.cpp, which the tree does not have; here, where 0x568700 reads them,
-// as ui_option_channel.cpp does)
-char *Unknown_BA8C20 = "General", *Unknown_BA8C24 = "Out of Context", *Unknown_BA8C28 = "Market", *Unknown_BA8C2C = "New Players",
-	*Unknown_BA8C30 = "Terran", *Unknown_BA8C34 = "Jenquai", *Unknown_BA8C38 = "Progen", *Unknown_BA8C3C = "Explorers",
-	*Unknown_BA8C40 = "Warriors", *Unknown_BA8C44 = "Tradesmen", *Unknown_BA8C48 = "Sentinels", *Unknown_BA8C4C = "Defenders",
-	*Unknown_BA8C50 = "Enforcers";  // NAME 1: neutral (D10)

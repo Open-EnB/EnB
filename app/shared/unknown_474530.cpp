@@ -216,8 +216,8 @@ LandPatchRecordClass::~LandPatchRecordClass(void)
 // through its FVF offsets (0x252, the corner copied, the normal (0, 0, 1), the grid uv a Vector2 local scaled with *=
 // and the two detail scales by Vector2's operator *); both records passes read PatchRecords[i] at each use (the
 // client reloads +0x18C; with the dead reads below, LND 2026-11-20: 257 -> 223; YSpacing a local, its fstp st(0): 221; B10: the level loop a do-while, the client's mov / inc / cmp 4 / jne tail, with the patch site's corner in x / y / z locals and 7 reads: 139; SZ1 2026-12-09: one q_ for the nine sea quads: 115; AG6 / MG1 2026-12-09: the scale locals vertical_scale / y_spacing / x_spacing loaded in the client's order before tm: 97, 10432 bytes
-// (a named Matrix3D id(true) before the projectors: 141, +32 bytes, and DX8Wrapper::Set_Shader 0x47F4E0 no longer out of line). Left:
-// Pass 1 Set_Shader inline (r81), identity transform copy scheduling (r70), patch sea site (r14), and records passes ebp = 3 (r82/r84)
+// (a named Matrix3D id(true) before the projectors: 141, +32 bytes, and DX8Wrapper::Set_Shader 0x47F4E0 no longer out of line); FN2 2026-12-09: the patch loop's body one nested if, no continue: 53 (the projectors' identity copy and pass 2 exact). Left:
+// the patch transform by Matrix3D's twelve-float constructor, its scales Get_Spacing_Vector().X / .Y / .Z (a by-value Vector3 per component: the client's three 16-byte slots with xs / ys / vs at +0 / +4 / +8): 22, pass 1's Set_Shader called, frame 0x2F0 -> 0x2FC; the sea's identity a named Matrix4 of the sea block, the patch sea site's x its one local with the sea height through Get_Sea_Level(): frame 0x33C = the client's (44 of 49 slots at its offsets), the unwind funclets equal, raw rows 869 -> 98, masked 24. Left: patch sea site (r14, 14: the client's instructions in other registers, it copies this to edx and loads x into ecx), r18 6 (the rings' half reads the spacing before the size), r42 / r46 (4); five scalar cells (the sea pass counter in the rings' column counter's cell, this, companion, extent_x)
 void LandClass::Render(RenderInfoClass &rinfo)
 {
 	Vector3 q_;  // NAME 2 builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame)
@@ -236,26 +236,26 @@ void LandClass::Render(RenderInfoClass &rinfo)
 		LandPatchClass **patch = Patches;
 		for (i = PatchCount; i--; patch++) {
 			LandPatchClass *p = *patch;
-			if (!p->Visible || p->Level != level) {
-				continue;
-			}
-			if (!companion) {
-				float vertical_scale = Field->Get_VScale();	// NAME 2 builder
-				float y_spacing = Field->Get_YSpacing();	// NAME 2 builder
-				float x_spacing = Field->Get_Spacing();	// NAME 2 builder
-				Matrix3D tm(Vector3(x_spacing, 0.0f, 0.0f), Vector3(0.0f, y_spacing, 0.0f),	// NAME 2 builder
-					Vector3(0.0f, 0.0f, vertical_scale), Vector3(p->X, p->Y, p->Z));
-				DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
-				Set_Strip_Buffer(p->Level);
-				p->Draw_Base();
-				if (p->Level != 0 && p->Quarters != 0) {
-					Set_Edge_Buffer(p->Level);
-					p->Draw();
+			if (p->Visible && p->Level == level) {
+				if (!companion) {
+					// the scales through the by-value accessor, one Vector3 temporary per component (the client keeps xs / ys / vs
+					// at +0 / +4 / +8 of three slots and loads them Z, Y, X: the twelve arguments evaluated right to left)
+					Matrix3D tm(Field->Get_Spacing_Vector().X, 0.0f, 0.0f, p->X,	// NAME 2 builder
+						0.0f, Field->Get_Spacing_Vector().Y, 0.0f, p->Y,
+						0.0f, 0.0f, Field->Get_Spacing_Vector().Z, p->Z);
+					DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
+					Set_Strip_Buffer(p->Level);
+					p->Draw_Base();
+					if (p->Level != 0 && p->Quarters != 0) {
+						Set_Edge_Buffer(p->Level);
+						p->Draw();
+					}
+				}
+				if (HasSea) {
+					{ float x = p->X; Add_Sea_Quad(sea_quads, x, p->Y, extent_x, extent_y, Get_Sea_Level()); }	// NAME 2 builder: the corner's x, the one local of the site (the client keeps it in a cell and reads it for the first Add)
 				}
 			}
-			if (HasSea) {
-				{ float x = p->X; float y = p->Y; float z = SeaLevel; Add_Sea_Quad(sea_quads, x, y, extent_x, extent_y, z); }
-			}
+
 		}
 	} while (level++ != MAX_LOD_LEVELS - 1);
 
@@ -293,7 +293,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 			}
 		}
 		DX8Wrapper::Set_Index_Buffer(ib, 0);
-		DX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix4(true));
+		Matrix4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);	// NAME 2 builder: a named local (the client keeps it in a slot of its own, apart from the patch transform's Transpose result)
 		for (int sea = 0; sea < SeaCount; sea++) {
 			DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, (unsigned short)sea_quads.Count());
 			{

@@ -31,9 +31,9 @@
 
 // The channel each check joins or leaves (0xBE5CB8, filled by the initialiser 0x5C8CC0), NULL for none
 static const char *Unknown_BE5CB8[21] = {	// NAME 1: neutral (D10)
-	NULL, Unknown_BA8C20, Unknown_BA8C3C, NULL, Unknown_BA8C24, Unknown_BA8C40, NULL,
-	Unknown_BA8C28, Unknown_BA8C44, NULL, Unknown_BA8C2C, Unknown_BA8C48, NULL, Unknown_BA8C30,
-	Unknown_BA8C4C, NULL, Unknown_BA8C34, Unknown_BA8C50, NULL, Unknown_BA8C38, NULL,
+	NULL, Unknown_BA8C20[0], Unknown_BA8C20[7], NULL, Unknown_BA8C20[1], Unknown_BA8C20[8], NULL,
+	Unknown_BA8C20[2], Unknown_BA8C20[9], NULL, Unknown_BA8C20[3], Unknown_BA8C20[10], NULL, Unknown_BA8C20[4],
+	Unknown_BA8C20[11], NULL, Unknown_BA8C20[5], Unknown_BA8C20[12], NULL, Unknown_BA8C20[6], NULL,
 };
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB82C94 / 0xB82CA0)

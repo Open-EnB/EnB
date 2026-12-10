@@ -18,7 +18,7 @@
 
 
 // The buttons Unknown_54 makes: their models' names (0xB7E4D4), also their tooltips' entries
-static const char *Unknown_B7E4D4[2] = { "exit", "add" };	// NAME 1: neutral (D10)
+static const char *CommandsButtonNames[3] = { "exit", "add" };	// 0xB7E4D4: three entries, the third empty (the client's zero dword 0xB7E4DC is initialised data)  // NAME 2 builder: what it holds; was Unknown_B7E4D4
 
 // @0x57BAD0
 CommandsInterface::CommandsInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
@@ -46,8 +46,8 @@ void CommandsInterface::One_Time()
 	if (Load_Interface_Mesh("tsi29a", "fa_tsi29a.ini")) {
 		int i;
 		for (i = 0; i < 2; i++) {
-			Buttons[i] = Add_Button(i + 1, Unknown_B7E4D4[i], NULL);
-			GadgetClass::Set_Tooltip(Buttons[i], "UI_COMMANDS", Unknown_B7E4D4[i]);
+			Buttons[i] = Add_Button(i + 1, CommandsButtonNames[i], NULL);
+			GadgetClass::Set_Tooltip(Buttons[i], "UI_COMMANDS", CommandsButtonNames[i]);
 		}
 		for (i = 0; i < 7; i++) {
 			char name[64];

@@ -1,0 +1,18 @@
+HYPOTHESIS = ("FNB H5 (VIDTEST oracle): VIDTEST.EXE's Render 0x410B90 is the same function without the displacement-map "
+              "companion; our source with the companion removed should compile to VIDTEST's code exactly. Whatever "
+              "still differs from VIDTEST is a real source difference, free of the companion's budget confound")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+R = 'Projectors.size(); '
+NOREADS = ('\t' + R * 7 + 'if (DecorationsEnabled) {', '\tif (DecorationsEnabled) {')
+NOCOMP = [
+    ('\tbool companion = TheDisplacementMapLand->Unknown11;\n\tTheDisplacementMapLand->Render(rinfo);\n', '\n\n'),
+    ('\t\t\tif (!companion) {\n\t\t\t\tfloat vertical_scale', '\t\t\t{\n\t\t\t\tfloat vertical_scale'),
+]
+FORMS = {
+    'vt_reads7': NOCOMP,
+    'vt_noreads': NOCOMP + [NOREADS],
+}
+for n in (1, 3, 5):
+    FORMS['vt_reads%d' % n] = NOCOMP + [(NOREADS[0], '\t' + R * n + 'if (DecorationsEnabled) {')]

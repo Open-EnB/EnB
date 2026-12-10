@@ -50,7 +50,7 @@ enum
 
 // The window's buttons (0xB8077C: slot +0x54's ids 1..10) and the names of its texts (0xB807A8)
 static const char *Unknown_B8077C[] = { "not used", "exit", "exit_button", "button00", "button01", "button02", "name", "Level", "Sponsor", "Reward", "accept" };	// NAME 1: neutral (D10)
-static const char *Text_Names[] = { "ITEM_NAME_JNEWS00", "" };	// NAME 3 agree qwen+sonnet; was Unknown_B807A8: neutral (D10)
+static const char *Text_Names[] = { "ITEM_NAME_JNEWS00", "", "Job Accepted" };	// 0xB807A8: three entries in the client, the third (0xB807B0) read by nothing  // NAME 3 agree qwen+sonnet; was Unknown_B807A8: neutral (D10)
 
 // @0x5A1170
 JobsInterface::JobsInterface(SpaceClientClass *client) :

@@ -1,0 +1,50 @@
+"""Three-way compare: ours (OBJ SYMBOL), the client (ADDR) and VIDTEST.EXE's copy (VTADDR).
+   vt3.py OBJ SYMBOL ADDR VTADDR [--show client|ours]"""
+import os
+import sys
+sys.path.insert(0, os.path.join(os.getcwd(), 'tools', 're'))
+import explain as X
+from clientimage import ClientImage
+
+obj_path, sym, addr, vtaddr = sys.argv[1], sys.argv[2], int(sys.argv[3], 16), int(sys.argv[4], 16)
+show = sys.argv[6] if len(sys.argv) > 6 and sys.argv[5] == '--show' else None
+vt = ClientImage(r'C:\EnBDevelopment\EnB\build\art\VIDTEST.EXE', check=False)
+cl = ClientImage()
+
+
+def cut(L):
+    """up to the first ret followed by padding"""
+    for k, (ins, _) in enumerate(L):
+        if ins.mn == 'ret' and (k + 1 == len(L) or L[k + 1][0].mn in ('int3', 'nop')):
+            return L[:k + 1]
+    return L
+
+
+obj = X.CoffObject(obj_path)
+name, sec, s, e = X.pick(obj.functions(), sym)[0]
+O = cut(X.obj_side(obj, sec, s, e))
+n = e - s
+C = cut(X.client_side(cl, addr, n + 0x40))
+V = cut(X.client_side(vt, vtaddr, n + 0x200))
+
+
+def masked(L):
+    eb = X.ebp_frame(L)
+    return [X.mask_stack(t, eb) for _, t in L]
+
+
+SV, SC, SO = masked(V), masked(C), masked(O)
+for a, b, nm in ((SO, SC, 'ours-client'), (SV, SC, 'vidtest-client'), (SO, SV, 'ours-vidtest')):
+    r, sm = X.residue(a, b)
+    rr, _ = X.residue([X.mask_regs(x) for x in a], [X.mask_regs(x) for x in b])
+    print('%-15s res %4d regs %4d rows %d/%d' % (nm, r, rr, len(a), len(b)))
+print('frames ours %s client %s vidtest %s' % (X.frame_of(O)[0], X.frame_of(C)[0], X.frame_of(V)[0]))
+if show:
+    other = SC if show == 'client' else SO
+    r, sm = X.residue(SV, other)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            print('   ... %d' % (i2 - i1))
+            continue
+        for k in range(max(i2 - i1, j2 - j1)):
+            print('* %-44s | %s' % (SV[i1 + k] if i1 + k < i2 else '', other[j1 + k] if j1 + k < j2 else ''))

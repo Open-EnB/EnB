@@ -421,6 +421,9 @@ Claims and briefs:
 - **A branch that starts calling a real method can clash with a clienttest local stub of it** (LNK2005 at the
   landing's link check only; the verify and the builder's own checks pass): briefs for code that makes a stand-in's
   caller real say "grep tests/clienttest for local stubs of the classes you now link"; the fix is the builder's (tests/).
+  The same clash comes from a data change that pulls a new app object into clienttest's link (a table moved into
+  chat_defs.cpp): either the stand-in goes with expected.txt's lines, or the test gets its own copy of the data so the
+  object stays out.
 - **A branch that turns a function a harness stand-in defines into a template or a real link fails the link check in udpreplay / clienttest** (Add -> Add_Pointer): the stand-in goes in the same branch.
 
 Stop times, launchers and POC checks:

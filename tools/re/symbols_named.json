@@ -38752,5 +38752,133 @@
   "evidence": "DX8Wrapper::Set_Render_Target_With_Z 0x926A20 calls 0x94BBB0 for its TextureClass and for its ZTextureClass argument, and texture.obj has no second copy (ZTextureClass::Apply_New_Surface 0x94D1F0 runs to PixelSize 0x94D2B0): one non-virtual TextureBaseClass function, as Get_Texture_Memory_Usage 0x94C1D0 is (IMG3, run 2026-12-09-day)",
   "kind": "function",
   "replaces": "?Get_D3D_Surface_Level@TextureClass@@QAEPAUIDirect3DSurface8@@I@Z"
+ },
+ {
+  "address": "0x5A10C0",
+  "symbol": "??_EInventoryInterface@@O3AEPAXI@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): slot 0x41036B is on the order with the protected form (docs/data/thunk-names.tsv, confirmed); the destructor is ??1InventoryInterface@@MAE@XZ (protected, proven 2026-12-04) and an adjustor thunk has its function's access; our ui_inv.obj emits this name",
+  "kind": "function",
+  "replaces": "??_EInventoryInterface@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5A10D0",
+  "symbol": "??_EInventoryInterface@@ODI@AEPAXI@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): slot 0x40530D, the protected form lands in the window and the public one misses (tryname); the same destructor as 0x5A10C0's thunk",
+  "kind": "function",
+  "replaces": "??_EInventoryInterface@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x6B4480",
+  "symbol": "??0ViewClass@@QAE@XZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): slot 0x4056C8 NEAR (tryname, chance of a false near hit 0.00073); UIViewClass's constructor 0x65A6C0 calls it first on this (the base's constructor); our view.obj has the function at that place",
+  "kind": "function"
+ },
+ {
+  "address": "0x4299B0",
+  "symbol": "??_Estringdispid@CComTypeInfoHolder@ATL@@QAEPAXI@Z",
+  "evidence": "thunk order (docs/data/thunk-names.tsv, slot 0x40DFCB on the order, confirmed 2026-12-08); a vector deleting destructor over 12-byte elements whose element destructor is 0x444290; main.obj's (<atlcom.h>), the 2004-03-17 update's guest in 0x429800's slot",
+  "kind": "function"
+ },
+ {
+  "address": "0x444290",
+  "symbol": "??1stringdispid@CComTypeInfoHolder@ATL@@QAE@XZ",
+  "evidence": "thunk order (docs/data/thunk-names.tsv, slot 0x418205 on the order, confirmed 2026-12-08); `mov eax, [ecx]; push eax; call [import]; ret`, CComBSTR's destructor; 0x4299B0 passes it to ??_M",
+  "kind": "function"
+ },
+ {
+  "address": "0x740AE0",
+  "symbol": "??_F?$deque@IV?$allocator@I@std@@@std@@QAEXXZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "??_F?$deque@HV?$allocator@H@std@@@std@@QAEXXZ"
+ },
+ {
+  "address": "0x755A10",
+  "symbol": "??1?$deque@IV?$allocator@I@std@@@std@@QAE@XZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "??1?$deque@HV?$allocator@H@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x756140",
+  "symbol": "?erase@?$deque@IV?$allocator@I@std@@@std@@QAE?AViterator@12@V312@0@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "?erase@?$deque@HV?$allocator@H@std@@@std@@QAE?AViterator@12@V312@0@Z"
+ },
+ {
+  "address": "0x756550",
+  "symbol": "?_Buyback@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "?_Buyback@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ"
+ },
+ {
+  "address": "0x756710",
+  "symbol": "?_Freefront@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "?_Freefront@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ"
+ },
+ {
+  "address": "0x756910",
+  "symbol": "?_Getmap@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "?_Getmap@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ"
+ },
+ {
+  "address": "0x756940",
+  "symbol": "?_Growmap@?$deque@IV?$allocator@I@std@@@std@@IAEPAPAII@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "?_Growmap@?$deque@HV?$allocator@H@std@@@std@@IAEPAPAHI@Z"
+ },
+ {
+  "address": "0x757000",
+  "symbol": "?_Freeback@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "?_Freeback@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ"
+ },
+ {
+  "address": "0x7570C0",
+  "symbol": "??0const_iterator@?$deque@IV?$allocator@I@std@@@std@@QAE@PAIPAPAI@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "??0const_iterator@?$deque@HV?$allocator@H@std@@@std@@QAE@PAHPAPAH@Z"
+ },
+ {
+  "address": "0x757100",
+  "symbol": "?_Add@const_iterator@?$deque@IV?$allocator@I@std@@@std@@IAEXH@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "?_Add@const_iterator@?$deque@HV?$allocator@H@std@@@std@@IAEXH@Z"
+ },
+ {
+  "address": "0x758F90",
+  "symbol": "??Eiterator@?$deque@IV?$allocator@I@std@@@std@@QAEAAV012@XZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "??Eiterator@?$deque@HV?$allocator@H@std@@@std@@QAEAAV012@XZ"
+ },
+ {
+  "address": "0x758FE0",
+  "symbol": "??Fiterator@?$deque@IV?$allocator@I@std@@@std@@QAEAAV012@XZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
+  "kind": "function",
+  "replaces": "??Fiterator@?$deque@HV?$allocator@H@std@@@std@@QAEAAV012@XZ"
+ },
+ {
+  "address": "0x6705E0",
+  "symbol": "??0GadgetSliderEvent@@QAE@XZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): NEAR its slot, and the int form misses it (tryname); `mov eax, ecx; mov [eax], 0; ret`; gd_slider.obj's last function but one, defined there in app/client/gd_slider.cpp",
+  "kind": "function"
+ },
+ {
+  "address": "0x670600",
+  "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): NEAR its slot, and the default form misses it (tryname); `mov eax, ecx; mov ecx, [esp+4]; mov [eax], ecx; ret 4`; gd_slider.obj's last function",
+  "kind": "function"
  }
 ]

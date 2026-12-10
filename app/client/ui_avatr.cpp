@@ -283,12 +283,12 @@ typedef SignalBaseClass::CallbackClass UIAvatrCallbackBaseClass;	// NAME 1 [UIAv
 
 
 // The window's buttons and their texts (0xB7AF84: 50 entries, the gadgets' order at +0x98)
-struct UIAvatrPartStruct	// NAME 1: neutral (D10)
-{
-	const char *Button;		// NAME 1: neutral
-	const char *Text;		// NAME 1: neutral
-};
-static UIAvatrPartStruct UIAvatrParts[50] = {	// NAME 1: neutral (D10)
+// (IMB) An array of pointers, not of structs: VC6 aligns a struct array to 8, and the client has no pad between
+// the object's AUTH_PRODUCT pointer and the table (0xB7AF80 / 0xB7AF84).
+//   [n][0] the button: the gadget's name (in ui_avatar_cust.cpp also the metal models' bone, 0x550A10)
+//   [n][1] its text's name, or NULL
+//
+static const char *UIAvatrParts[50][2] = {	// NAME 2 builder: what it holds (the window's buttons and their texts)
 	{ "gender_tab", "male_fe_avatar00" },
 	{ "head_tab", "head_fe_avatar00" },
 	{ "body_tab", "physique_fe_avatar00" },
@@ -533,19 +533,19 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	TheFontManager->Add(model.Peek());
 
 	for (i = 0; i < 16; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i].Button));
+		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 19; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16].Button));
+		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i + 16] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 16], i + 18, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35].Button));
+		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i + 35] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 35], i + 38, View, 1, 0);
@@ -931,8 +931,8 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 				for (i = 16; i < 35; i++) {
 					Buttons[i]->Enable(on);
 					Buttons[i]->Unknown_8C(!on);
-					if (UIAvatrParts[i].Text) {
-						FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
+					if (UIAvatrParts[i][1]) {
+						FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i][1], model.Peek());	// NAME 2 builder
 						if (text) text->Set_Hidden(!on);
 					}
 				}
@@ -961,8 +961,8 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 			for (i = 35; i < 50; i++) {
 				Buttons[i]->Enable(on);
 				Buttons[i]->Unknown_8C(!on);
-				if (UIAvatrParts[i].Text) {
-					FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
+				if (UIAvatrParts[i][1]) {
+					FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i][1], model.Peek());	// NAME 2 builder
 					if (text) text->Set_Hidden(!on);
 				}
 			}

@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The device scale's two functions: the scale 0x4914C0 (device width / 640, height / 480) and the device-pixel snap 0x491550 that cameraeffects.cpp and starmap_pip.cpp call (PROVISIONAL, D137: its file is not known; beside unknown_4914c0.cpp)"
+}

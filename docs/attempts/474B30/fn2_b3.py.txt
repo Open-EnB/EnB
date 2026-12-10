@@ -1,0 +1,35 @@
+HYPOTHESIS = ("FN2 b3 H1: the patch loop's body is a nested if (p->Visible && p->Level == level), not an early "
+              "continue (b2: 97 -> 53); re-sweep the dead reads 0-6 on it and try the neighbouring shapes")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+T = '\t'
+R1 = 'Projectors.size(); '
+READS = R1 * 7 + 'if (DecorationsEnabled) {'
+CONT = (T * 3 + 'if (!p->Visible || p->Level != level) {\n' + T * 4 + 'continue;\n' + T * 3 + '}\n')
+AQUAD = (T * 3 + 'if (HasSea) {\n' + T * 4 +
+         '{ float x = p->X; float y = p->Y; float z = SeaLevel; Add_Sea_Quad(sea_quads, x, y, extent_x, extent_y, z); }\n'
+         + T * 3 + '}\n')
+ATAIL = AQUAD + T * 2 + '}\n'
+CI = [(CONT, T * 3 + 'if (p->Visible && p->Level == level) {\n'), (ATAIL, AQUAD + T * 2 + '} }\n')]
+
+
+def reads(n):
+    return [(READS, R1 * n + 'if (DecorationsEnabled) {')]
+
+
+FORMS = {
+    'ci7': CI,
+    'ci6': CI + reads(6),
+    'ci5': CI + reads(5),
+    'ci4': CI + reads(4),
+    'ci3': CI + reads(3),
+    'ci2': CI + reads(2),
+    'ci1': CI + reads(1),
+    'ci0': CI + reads(0),
+    'ci_two_ifs': [(CONT, T * 3 + 'if (p->Visible) { if (p->Level == level) {\n'), (ATAIL, AQUAD + T * 2 + '} } }\n')],
+    'two_conts': [(CONT, T * 3 + 'if (!p->Visible) continue;\n' + T * 3 + 'if (p->Level != level) continue;\n')],
+    'ci_noxyz': CI + [(AQUAD, T * 3 + 'if (HasSea) {\n' + T * 4 +
+                       'Add_Sea_Quad(sea_quads, p->X, p->Y, extent_x, extent_y, SeaLevel);\n' + T * 3 + '}\n')],
+    'ci_level_first': [(CONT, T * 3 + 'if (p->Level == level && p->Visible) {\n'), (ATAIL, AQUAD + T * 2 + '} }\n')],
+}

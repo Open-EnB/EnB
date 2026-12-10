@@ -164,18 +164,6 @@ public:
 	bool Unknown267;									// +0x267
 };
 
-extern char *Unknown_BA8C20;	// 0xBA8C20 (ui_chat_panel.cpp): 'General'  // NAME 1 [Unknown_BA8C20]: neutral (D10)
-extern char *Unknown_BA8C24;	// 0xBA8C24: 'Out of Context'  // NAME 1 [Unknown_BA8C24]: neutral (D10)
-extern char *Unknown_BA8C28;	// 0xBA8C28: 'Market'  // NAME 1 [Unknown_BA8C28]: neutral (D10)
-extern char *Unknown_BA8C2C;	// 0xBA8C2C: 'New Players'  // NAME 1 [Unknown_BA8C2C]: neutral (D10)
-extern char *Unknown_BA8C30;	// 0xBA8C30: 'Terran'  // NAME 1 [Unknown_BA8C30]: neutral (D10)
-extern char *Unknown_BA8C34;	// 0xBA8C34: 'Jenquai'  // NAME 1 [Unknown_BA8C34]: neutral (D10)
-extern char *Unknown_BA8C38;	// 0xBA8C38: 'Progen'  // NAME 1 [Unknown_BA8C38]: neutral (D10)
-extern char *Unknown_BA8C3C;	// 0xBA8C3C: 'Explorers'  // NAME 1 [Unknown_BA8C3C]: neutral (D10)
-extern char *Unknown_BA8C40;	// 0xBA8C40: 'Warriors'  // NAME 1 [Unknown_BA8C40]: neutral (D10)
-extern char *Unknown_BA8C44;	// 0xBA8C44: 'Tradesmen'  // NAME 1 [Unknown_BA8C44]: neutral (D10)
-extern char *Unknown_BA8C48;	// 0xBA8C48: 'Sentinels'  // NAME 1 [Unknown_BA8C48]: neutral (D10)
-extern char *Unknown_BA8C4C;	// 0xBA8C4C: 'Defenders'  // NAME 1 [Unknown_BA8C4C]: neutral (D10)
-extern char *Unknown_BA8C50;	// 0xBA8C50: 'Enforcers'  // NAME 1 [Unknown_BA8C50]: neutral (D10)
+extern char *Unknown_BA8C20[20];	// 0xBA8C20 (chat_defs.cpp): the chat channels' names, 'General' .. 'Enforcers' and 7 empty entries  // NAME 1 [Unknown_BA8C20]: neutral (D10)
 
 #endif

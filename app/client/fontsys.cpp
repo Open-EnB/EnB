@@ -337,20 +337,6 @@ void FontSys::Unknown_6D5F40(ShaderClass &shader)
 	shader.Set_Depth_Compare(ShaderClass::PASS_ALWAYS);
 }
 
-// 0x6D6390: the text printed, sized and shown; +0x408 says it is the blank " " (the constructors' default)
-void FontSys::Unknown_6D6390()
-{
-	const char *text = Info.Text;
-	if (strcmp(text, " ") == 0) IsBlank = true; else IsBlank = false;
-	Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, text, 0);
-	TextRect[1] = TextWidth = Font->String_Pixel_Width(text);
-	TextRect[3] = TextHeight = Font->Get_Height();
-	Update_Text(false);
-	if (Object != NULL && Info.Attach.Get_Length() > 0) {
-		Object->Add_Sub_Object_To_Bone(this, Info.Attach);
-	}
-}
-
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): the frame time is
 // WW3D::Get_Frame_Time() (the client reads the two statics inline).
 
@@ -399,6 +385,20 @@ bool FontSys::Unknown_6D60C0()
 		Unknown274[1]++;
 	}
 	return false;
+}
+
+// 0x6D6390: the text printed, sized and shown; +0x408 says it is the blank " " (the constructors' default)
+void FontSys::Unknown_6D6390()
+{
+	const char *text = Info.Text;	// NAME 2 builder
+	if (strcmp(text, " ") == 0) IsBlank = true; else IsBlank = false;
+	Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, text, 0);
+	TextRect[1] = TextWidth = Font->String_Pixel_Width(text);
+	TextRect[3] = TextHeight = Font->Get_Height();
+	Update_Text(false);
+	if (Object != NULL && Info.Attach.Get_Length() > 0) {
+		Object->Add_Sub_Object_To_Bone(this, Info.Attach);
+	}
 }
 
 

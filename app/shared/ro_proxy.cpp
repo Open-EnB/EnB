@@ -16,7 +16,7 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "g_assert.h"
 
-static void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo);	// NAME 1: neutral
+void Render_Particle_Buffers(RenderObjClass *robj, RenderInfoClass &rinfo);	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
 
 // 0x47FA70
 ProxyRenderObjClass::ProxyRenderObjClass(bool render_particles) :
@@ -129,7 +129,7 @@ void ProxyRenderObjClass::Render(RenderInfoClass &rinfo)
 		Proxied->Set_Transform(Get_Transform());
 		Proxied->Render(rinfo);
 		if (RenderParticles) {
-			Unknown_480A40(Proxied, rinfo);
+			Render_Particle_Buffers(Proxied, rinfo);
 		}
 	}
 }
@@ -446,7 +446,7 @@ int ProxyRenderObjClass::Remove_Sub_Objects_From_Bone(const char *bname)
 }
 
 // 0x480A40 (recursive; Render inlines one level of it)
-static void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo)
+void Render_Particle_Buffers(RenderObjClass *robj, RenderInfoClass &rinfo)	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
 {
 	if (robj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {
 		((ParticleEmitterClass *)robj)->Peek_Buffer()->Render(rinfo);
@@ -455,7 +455,7 @@ static void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo)
 	int count = robj->Get_Num_Sub_Objects();
 	for (int i = 0; i < count; i++) {
 		RenderObjClass *sub = robj->Get_Sub_Object(i);
-		Unknown_480A40(sub, rinfo);
+		Render_Particle_Buffers(sub, rinfo);
 		sub->Release_Ref();
 	}
 }
@@ -468,4 +468,5 @@ static void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo)
 **	adjustors 0x480AD0 / 0x480AE0 (the slots of 0xAE9D70 / 0xAE9D6C) and Class_ID 0x480AF0. Get_Sort_Level /
 **	Set_Sort_Level (0x47F920 / 0x47F940) are inlines in the table of ro_offset.h's class too, so the client kept
 **	their copies in the object before this one.
+**	IMB (run 2026-12-09): 0x480A40 has external linkage: the client's thunk table holds a slot for it (0x4177B5; Render 0x48020D and its own recursion 0x480A87 call through it), and a file static gets none.
 */

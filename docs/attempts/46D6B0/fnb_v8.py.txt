@@ -1,0 +1,30 @@
+HYPOTHESIS = ("FNB H8: the client loads LightmapPixels into ebp before the size and min.J (0x46D6EC) and derives p0's "
+              "difference in that register: the pixel pointers (or one base local) precede j and size in the source")
+FILE = 'app/shared/unknown_46c730.cpp'
+SYMBOL = 'LandClass::Upload_Lightmap'
+ADDRESS = 0x46D6B0
+J = '\t\tint j = min.J;\t// NAME 1 neutral\n'
+S = '\t\tint size = Field->Get_Size();\t// NAME 2 builder\n'
+W = '\t\tunsigned short *words = (unsigned short *)LightmapPixels;\t// NAME 2 builder\n'
+P = ('\t\tunsigned char *p0 = (unsigned char *)LightmapPixels;\t// NAME 1 neutral\n'
+     '\t\tunsigned char *p1 = p0 + 1;\t// NAME 1 neutral\n'
+     '\t\tunsigned char *p2 = p0 + 2;\t// NAME 1 neutral\n'
+     '\t\tunsigned char *p3 = p0 + 3;\t// NAME 1 neutral\n')
+OLD = J + S + W + P
+PB = ('\t\tunsigned char *pixels = (unsigned char *)LightmapPixels;\n'
+      '\t\tunsigned char *p0 = pixels;\n\t\tunsigned char *p1 = pixels + 1;\n\t\tunsigned char *p2 = pixels + 2;\n\t\tunsigned char *p3 = pixels + 3;\n')
+P0W = ('\t\tunsigned char *p0 = (unsigned char *)LightmapPixels;\t// NAME 1 neutral\n'
+       '\t\tunsigned char *p1 = p0 + 1;\t// NAME 1 neutral\n'
+       '\t\tunsigned char *p2 = p0 + 2;\t// NAME 1 neutral\n'
+       '\t\tunsigned char *p3 = p0 + 3;\t// NAME 1 neutral\n'
+       '\t\tunsigned short *words = (unsigned short *)p0;\n')
+FORMS = {
+    'ptrs_first': [(OLD, W + P + S + J)],
+    'ptrs_first_j_s': [(OLD, W + P + J + S)],
+    'ptrs_s_j': [(OLD, P + W + S + J)],
+    's_ptrs_j': [(OLD, S + W + P + J)],
+    'base_local': [(OLD, J + S + '\t\tunsigned short *words = (unsigned short *)LightmapPixels;\n' + PB)],
+    'base_local_first': [(OLD, PB + W + S + J)],
+    'p0_words_first': [(OLD, P0W + S + J)],
+    'p0_words': [(OLD, J + S + P0W)],
+}

@@ -1,0 +1,24 @@
+HYPOTHESIS = ("FNB H7: the client's texel loop loads p0 and shifts it (0x46D74C mov bl,[eax+ebp]; shr bl,4) before p3/p2/p1 and "
+              "keeps p0's pointer difference in ebp: the source evaluates p0 >> 4 first")
+FILE = 'app/shared/unknown_46c730.cpp'
+SYMBOL = 'LandClass::Upload_Lightmap'
+ADDRESS = 0x46D6B0
+OLD = ('\t\t\t\twords[n] = (unsigned short)((((unsigned short)(p3[n * 4] & 0xF0) << 4) | (unsigned short)(p2[n * 4] & 0xF0)) << 4)\n'
+       '\t\t\t\t\t| (unsigned short)(unsigned char)((p1[n * 4] & 0xF0) | (p0[n * 4] >> 4));')
+HI = '((((unsigned short)(p3[n * 4] & 0xF0) << 4) | (unsigned short)(p2[n * 4] & 0xF0)) << 4)'
+def F(new): return [(OLD, new)]
+FORMS = {
+    'lowlocal': F('\t\t\t\tunsigned char low = p0[n * 4] >> 4;\n\t\t\t\twords[n] = (unsigned short)(' + HI +
+                  '\n\t\t\t\t\t| (unsigned short)(unsigned char)((p1[n * 4] & 0xF0) | low));'),
+    'lowlocal_int': F('\t\t\t\tint low = p0[n * 4] >> 4;\n\t\t\t\twords[n] = (unsigned short)(' + HI +
+                  '\n\t\t\t\t\t| (unsigned short)(unsigned char)((p1[n * 4] & 0xF0) | low));'),
+    'lowbyte_local': F('\t\t\t\tunsigned char low = (unsigned char)((p1[n * 4] & 0xF0) | (p0[n * 4] >> 4));\n\t\t\t\twords[n] = (unsigned short)(' + HI +
+                  '\n\t\t\t\t\t| (unsigned short)low);'),
+    'low_first_or': F('\t\t\t\twords[n] = (unsigned short)((unsigned short)(unsigned char)((p1[n * 4] & 0xF0) | (p0[n * 4] >> 4))\n\t\t\t\t\t| ' + HI + ');'),
+    'p0_first_in_low': F('\t\t\t\twords[n] = (unsigned short)(' + HI +
+                  '\n\t\t\t\t\t| (unsigned short)(unsigned char)((p0[n * 4] >> 4) | (p1[n * 4] & 0xF0)));'),
+    'chain_hi_p1_p0': F('\t\t\t\twords[n] = (unsigned short)(' + HI +
+                  '\n\t\t\t\t\t| (unsigned short)(unsigned char)(p1[n * 4] & 0xF0) | (unsigned short)(unsigned char)(p0[n * 4] >> 4));'),
+    'chain_p0_last_cast': F('\t\t\t\twords[n] = (unsigned short)((' + HI +
+                  '\n\t\t\t\t\t| (p1[n * 4] & 0xF0)) | (p0[n * 4] >> 4));'),
+}

@@ -1,6 +1,6 @@
 """Builds the tree's libraries into .lib files with VC6 (L1, docs/milestones.md 3).
 
-    python tools/vc6/build.py [--pool K] [--lib X]... [--out DIR] [--allow-dirty]
+    python tools/vc6/build.py [--pool K] [--lib X]... [--out DIR] [--allow-dirty] [--incremental] [--no-unresolved]
     python tools/vc6/build.py unresolved [--out DIR] [--report FILE]
     python tools/vc6/build.py link [--program vidtest|client] [--pool K] [--out DIR]
 
@@ -14,6 +14,9 @@ symbols.txt (`dumpbin /symbols` over the objects), members.txt (`lib /list`) and
 member count). It also saves the public symbols of the system libraries the link step will use
 (DIR/_sys/*.txt, `dumpbin /linkermember:1`); the DirectX 8 SDK's libraries are copied to the VM
 for that, since the VM has only VC98's.
+
+--incremental (workstation mode only; also ENB_VC6_INCREMENTAL=1): incbuild.py's rebuild of only the sources
+changed since the stamp DIR/<lib>/incremental.json, or the full build when a header or a setting changed.
 
 Like verify, it compiles the working tree's files, so it refuses to run while a library has
 uncommitted changes (`git status`), unless --allow-dirty. It never assembles anything.
@@ -56,11 +59,12 @@ sys.path.insert(0, HERE)
 import importer as I  # noqa: E402
 import vc6  # noqa: E402
 import rootguard  # noqa: E402
+import incbuild  # noqa: E402
 
 ORDER = I.LIBS + list(I.APP_LIBS)
 BS = chr(92)
 SDK_LIB = r'C:\EnBDevelopment\SDK\directx8\lib'
-VC_LIB = r'C:\Program Files (x86)\Microsoft Visual Studio\VC98\Lib'
+VC_LIB = vc6.vc98('Lib')     # the install the commands run with (the VMs', or the workstation's: D311)
 # The system libraries L2's link will use (the brief's list: the CRT, DirectX 8, Win32 import
 # libraries), and a second tier of other system libraries (a symbol found only there means the
 # link needs that library too, not a missing function).
@@ -165,7 +169,8 @@ def compile_lines(lib, paths):
         gh = ' /Gh' if os.path.relpath(p, REPO).replace(os.sep, '/').lower() in counted else ''
         by_flags.setdefault(I.flags_of(p) + gh, []).append(f)
     rel = [f'/I "{f}"' for f in vc6.alias_includes(REPO)] if app else []   # after _alias_setup's cd (D283)
-    tail = [f'/I "{f}"' for f, _ in incs] + rel + [f'/D "{d}"' for d in defines] + checked_flags()[1]
+    front = [f'/I "{f}"' for f in vc6.alias_front_includes(REPO)] if app else []
+    tail = front + [f'/I "{f}"' for f, _ in incs] + rel + [f'/D "{d}"' for d in defines] + checked_flags()[1]
     return dirs, setup, [([flags] + tail, group) for flags, group in by_flags.items()]
 
 
@@ -176,27 +181,59 @@ def listing_flags(work):
     return ['/FAs', f'/Fa"{work}\\obj\\\\"']
 
 
-def rsp_text_of(cmd, work, srcs, listings=False):
-    """One cl response file: the flags, the precompiled header's place (/YX only), the object folder (and the
-    listing folder), the sources."""
-    return '\r\n'.join(cmd + vc6.pch_options(cmd[0], work) + (listing_flags(work) if listings else [])
+def rsp_text_of(cmd, work, srcs, listings=False, pch=None):
+    """One cl response file: the flags, the precompiled header's place (/YX only; PCH: another name in WORK, a
+    parallel chunk's own), the object folder (and the listing folder), the sources."""
+    pch_opts = vc6.pch_options(cmd[0], work)
+    if pch and pch_opts:
+        pch_opts = [f'/Fp"{work}\\{pch}"']
+    return '\r\n'.join(cmd + pch_opts + (listing_flags(work) if listings else [])
                         + [f'/Fo"{work}\\obj\\\\"']
                         + [f'"{f}"' for f, _ in srcs]) + '\r\n'
 
 
-def build_lib(lib, out, listings=False):
+def build_lib(lib, out, listings=False, incremental=False):
     """Compile LIB in the thread's VM into out/<lib>/. Under the VM's lock (vc6.vm_lock, TL3): the VM folder
-    build_<lib> and its .tar are one per VM and name, so two processes on one VM must not share them."""
+    build_<lib> and its .tar are one per VM and name, so two processes on one VM must not share them.
+    INCREMENTAL (workstation mode only): incbuild.py's rebuild of what changed since the stamp, else the full build."""
     with vc6.vm_lock():
-        return _build_lib(lib, out, listings)
+        return _build_lib(lib, out, listings, incremental and vc6.LOCAL)
 
 
-def _build_lib(lib, out, listings=False):
+def _build_lib(lib, out, listings=False, incremental=False):
     paths = sources(lib)
     dirs, setup, groups = compile_lines(lib, paths)
     vc6.sync(dirs)
     work = f'{vc6.WORK}\\build_{lib}'
     vc6.run_bat([f'if exist "{work}" rmdir /s /q "{work}"', f'mkdir "{work}\\obj"'])
+    jobs = vc6.LOCAL_JOBS if vc6.LOCAL else 1
+    if not incremental:
+        return _build_full(lib, out, listings, paths, setup, groups, work, jobs)
+    state = _inc_state(lib, out, listings, paths, dirs, setup, groups, jobs)
+    how = incbuild.plan(state['prev'], state['settings'], state['sources'], state['inputs'],
+                        [(yx, [r for _, r in srcs]) for _, srcs, _, yx in state['chunks']],
+                        incbuild.objects_of(os.path.join(out, lib, 'obj')))
+    if how[0] == 'full':
+        print(f'{lib}: full build ({how[1]})', flush=True)
+        res, log = _build_full(lib, out, listings, paths, setup, groups, work, jobs), None
+    elif not how[1] and not how[2]:
+        print(f'{lib}: nothing changed since the stamp; DIR/{lib}/ left as it is', flush=True)
+        vc6.ssh(f'cmd /c rmdir /s /q "{work}"', check=False)
+        with open(os.path.join(out, lib, 'summary.json'), encoding='utf-8') as f:
+            res = json.load(f)
+        log = state['prev'].get('log')
+    else:
+        _, todo, removed = how
+        print(f'{lib}: incremental, {len(todo)} to compile, {len(removed)} removed, '
+              f'{len(state["sources"]) - len(todo)} kept', flush=True)
+        res, log = _build_incremental(lib, out, listings, paths, setup, work, jobs, state, todo, removed)
+    _inc_write(lib, out, state, log)
+    return res
+
+
+def _build_full(lib, out, listings, paths, setup, groups, work, jobs):
+    if jobs > 1 and sum(len(s) for _, s in groups) > 1:
+        return _build_lib_parallel(lib, out, listings, paths, setup, groups, work, jobs)
     cl_lines = []
     for n, (cmd, srcs) in enumerate(groups):
         rsp = f'{work}\\cl{n}.rsp'
@@ -207,7 +244,113 @@ def _build_lib(lib, out, listings=False):
         vc6.scp(local_rsp, vc6.remote(rsp))
         os.remove(local_rsp)
         cl_lines.append(f'cl @"{rsp}" >> "{work}\\cl.log" 2>&1')
-    p = vc6.run_bat(list(setup) + cl_lines + [
+    p = vc6.run_bat(list(setup) + cl_lines + _lib_lines(lib, work))
+    return _fetch_lib(lib, out, work, paths, p.stdout + p.stderr)
+
+
+# ---------------------------------------------------------------------------- incremental (incbuild.py)
+
+INC_TOOLS = [os.path.join(HERE, n) for n in ('build.py', 'vc6.py', 'vc6config.py', 'libdefs.py', 'incbuild.py')]
+
+
+def inc_chunks(groups, jobs):
+    """[(cmd, srcs, pch, is_yx)]: the cl runs of the full build, as _build_full makes them (parallel: au<NN>.pch)."""
+    if jobs > 1 and sum(len(s) for _, s in groups) > 1:
+        chunks = [(cmd, srcs, f'au{n:02d}.pch') for n, (cmd, srcs) in enumerate(parallel_chunks(groups, jobs))]
+    else:
+        chunks = [(cmd, srcs, None) for cmd, srcs in groups]
+    return [(cmd, srcs, pch, bool(vc6.pch_options(cmd[0], ''))) for cmd, srcs, pch in chunks]
+
+
+def _inc_state(lib, out, listings, paths, dirs, setup, groups, jobs):
+    """What the stamp compares, measured before the compile: settings, sources, header inputs, the chunks."""
+    prev = incbuild.load(os.path.join(out, lib, incbuild.STAMP))
+    vc_inc = [vc6.vc98(*p) for p in (('ATL', 'INCLUDE'), ('INCLUDE',), ('MFC', 'INCLUDE'))]
+    scan_dirs = list(dirs) + vc_inc + vc6.alias_include_dirs(REPO)
+    scanned = incbuild.scan(scan_dirs, skip=[os.path.join(REPO, 'build')], prev=(prev or {}).get('scanned'))
+    chunks = inc_chunks(groups, jobs)
+    srcs = {}
+    for cmd, part, _, _ in chunks:
+        for name, rel in part:
+            srcs[rel] = (name, '\n'.join(cmd))
+    sources = {}
+    for p in paths:
+        rel = vc6.under_root(p)[1]
+        e = scanned.get(incbuild.norm(p)) or incbuild.entry(p)
+        name, cmd = srcs[rel]
+        sources[rel] = [e[2], cmd, name]
+    settings = {'lib': lib, 'tools': incbuild.tool_hash(INC_TOOLS), 'cmds': sorted({'\n'.join(c) for c, _ in groups}),
+                'setup': list(setup), 'env': vc6.vc_env_lines(), 'vc6_root': vc6.VC6_ROOT, 'work': vc6.WORK,
+                'listings': bool(listings), 'scan_dirs': incbuild.roots_of(scan_dirs)}
+    return {'prev': prev, 'settings': settings, 'sources': sources, 'scanned': scanned,
+            'inputs': incbuild.header_inputs(scanned), 'chunks': chunks}
+
+
+def _build_incremental(lib, out, listings, paths, setup, work, jobs, state, todo, removed):
+    """Compile TODO into a copy of the kept objects (the removed sources' left out), then lib and the rest as
+    _build_full: a /YX chunk in one cl (its files depend on the ones before them), any other file in a cl of its own
+    (its code-generation warnings then in its own block of cl.log: incbuild.update_log). cl.log is the stamp's log
+    state with the compiled sources' new lines (incbuild.compose_log). Returns (summary, log state)."""
+    import shutil
+    keep = os.path.join(out, lib, 'obj')
+    drop = {incbuild.obj_name(r) for r in list(todo) + list(removed)}
+    for f in os.listdir(keep):
+        if os.path.splitext(f)[0].lower() + '.obj' not in drop:
+            shutil.copy2(os.path.join(keep, f), os.path.join(work, 'obj', f))
+    runs = []
+    for n, (cmd, srcs, pch, yx) in enumerate(state['chunks']):
+        part = [s for s in srcs if s[1] in todo]
+        for i, one_part in enumerate([part] if yx else [[s] for s in part]):
+            if one_part:
+                tag = f'{n}' if yx else f'{n}_{i}'
+                with open(f'{work}\\cl{tag}.rsp', 'w', newline='') as f:
+                    f.write(rsp_text_of(cmd, work, one_part, listings, pch=pch))
+                runs.append((tag, one_part))
+
+    def one(run):
+        tag, _ = run
+        return vc6.run_bat(list(setup) + [f'cl @"{work}\\cl{tag}.rsp" > "{work}\\cl{tag}.log" 2>&1'])
+    with cf.ThreadPoolExecutor(max(1, min(jobs, len(runs)))) as ex:
+        done = list(ex.map(one, runs))
+    parsed = []
+    for tag, part in runs:
+        with open(f'{work}\\cl{tag}.log', encoding='latin1', newline='') as f:
+            parsed.append(incbuild.parse_log(f.read(), {os.path.basename(r).lower() for _, r in part}))
+    log = incbuild.update_log(state['prev'].get('log') or incbuild.merge_logs([]), incbuild.merge_logs(parsed),
+                              {os.path.basename(r).lower() for r in todo},
+                              {os.path.basename(r).lower() for r in removed})
+    order = [os.path.basename(r).lower() for _, srcs, _, _ in state['chunks'] for _, r in srcs]
+    with open(f'{work}\\cl.log', 'w', encoding='latin1', newline='') as f:
+        f.write(incbuild.compose_log(log, order))
+    p = vc6.run_bat(_lib_lines(lib, work))
+    return _fetch_lib(lib, out, work, paths, ''.join(r.stdout + r.stderr for r in done) + p.stdout + p.stderr), log
+
+
+def _inc_write(lib, out, state, log=None):
+    """The stamp of the build just made: sources with an object (one without is compiled again next time); LOG the
+    log state (None: a full build's, parsed from its cl.log)."""
+    dst = os.path.join(out, lib)
+    objects = incbuild.objects_of(os.path.join(dst, 'obj'))
+    if log is None:
+        names = {os.path.basename(r).lower() for r in state['sources']}
+        try:
+            with open(os.path.join(dst, 'cl.log'), encoding='latin1', newline='') as f:
+                log = incbuild.parse_log(f.read(), names)
+        except OSError:
+            log = incbuild.merge_logs([])
+    stamp = {'version': incbuild.VERSION, 'settings': state['settings'], 'inputs': state['inputs'],
+             'scanned': state['scanned'], 'objects': objects,
+             'sources': {r: v for r, v in state['sources'].items() if incbuild.obj_name(r) in objects},
+             'yx_chunks': [[r for _, r in srcs] for _, srcs, _, yx in state['chunks'] if yx],
+             'log': log}
+    tmp = os.path.join(dst, incbuild.STAMP + '.tmp')
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(stamp, f)
+    os.replace(tmp, os.path.join(dst, incbuild.STAMP))
+
+
+def _lib_lines(lib, work):
+    return [
         f'cd /d "{work}\\obj"',
         f'dir /b *.obj > ..\\objs.rsp 2>nul',
         f'lib /nologo /out:..\\{lib}.lib @..\\objs.rsp > ..\\lib.log 2>&1',
@@ -215,7 +358,43 @@ def _build_lib(lib, out, listings=False):
         f'lib /nologo /list {lib}.lib > members.txt 2>&1',
         f'dumpbin /nologo /symbols obj\\*.obj > symbols.txt 2>&1',
         f'tar -cf ..\\build_{lib}.tar *.lib *.log *.txt obj',
-    ])
+    ]
+
+
+def parallel_chunks(groups, jobs):
+    """The parallel build's cl runs: each flag group split into chunks in proportion to its files, by source size
+    (verify.split_paths' rule); chunk n compiles with precompiled header au<NN>.pch when its flags hold /YX."""
+    total = sum(len(s) for _, s in groups)
+    size = lambda f: os.path.getsize(os.path.join(vc6.ROOT, f[1])) if os.path.exists(os.path.join(vc6.ROOT, f[1])) else 0
+    chunks = []
+    for cmd, srcs in groups:
+        k = max(1, round(jobs * len(srcs) / total))
+        chunks += [(cmd, part) for part in vc6.split_balanced(srcs, k, size)]
+    return chunks
+
+
+def _build_lib_parallel(lib, out, listings, paths, setup, groups, work, jobs):
+    """Local mode (D311): LIB's sources split over JOBS cl processes on this machine, into one object folder; each
+    flag group gets chunks in proportion to its files (verify.split_paths' rule, by source size), each /YX chunk
+    its own precompiled header (au<NN>.pch, as long as auto.pch). Then lib, listings and tar as the serial path."""
+    chunks = parallel_chunks(groups, jobs)
+    for n, (cmd, srcs) in enumerate(chunks):
+        with open(f'{work}\\cl{n}.rsp', 'w', newline='') as f:
+            f.write(rsp_text_of(cmd, work, srcs, listings, pch=f'au{n:02d}.pch'))
+
+    def one(n):
+        return vc6.run_bat(list(setup) + [f'cl @"{work}\\cl{n}.rsp" > "{work}\\cl{n}.log" 2>&1'])
+    with cf.ThreadPoolExecutor(jobs) as ex:
+        runs = list(ex.map(one, range(len(chunks))))
+    with open(f'{work}\\cl.log', 'w', encoding='latin1', newline='') as log:
+        for n in range(len(chunks)):
+            with open(f'{work}\\cl{n}.log', encoding='latin1', newline='') as f:
+                log.write(f.read())
+    p = vc6.run_bat(_lib_lines(lib, work))
+    return _fetch_lib(lib, out, work, paths, ''.join(r.stdout + r.stderr for r in runs) + p.stdout + p.stderr)
+
+
+def _fetch_lib(lib, out, work, paths, bat_text):
     dst = os.path.join(out, lib)
     if os.path.isdir(dst):
         import shutil
@@ -227,7 +406,7 @@ def _build_lib(lib, out, listings=False):
         t.extractall(dst)
     os.remove(tar)
     vc6.ssh(f'cmd /c rmdir /s /q "{work}" & del "{vc6.WORK}\\build_{lib}.tar"', check=False)
-    return summarize(lib, paths, dst, p.stdout + p.stderr)
+    return summarize(lib, paths, dst, bat_text)
 
 
 DIAG = re.compile(r'^(.*?)\((\d+)\) ?: (fatal error|error|warning) (C\d+): (.*)$')
@@ -285,11 +464,22 @@ def sys_symbols(out):
         return _sys_symbols(out)
 
 
+def _listing_ok(path):
+    """A saved linkermember listing that lists something: a library the machine lacked leaves dumpbin's error
+    (LNK1181 / 'cannot open'), which is made again instead of being kept (D311: the workstation's first build named
+    the VMs' VC98\\Lib and kept 20 such files)."""
+    try:
+        with open(path, encoding='latin1') as f:
+            text = f.read(4096)
+    except OSError:
+        return False
+    return 'public symbols' in text
+
+
 def _sys_symbols(out):
     """Save `dumpbin /linkermember:1` of each system library to out/_sys/<name>.txt (once)."""
     d = os.path.join(out, '_sys')
-    want = [n for n in SYS_LIBS + SYS_LIBS_EXTRA
-            if not os.path.exists(os.path.join(d, n.split(':')[-1].lower() + '.txt'))]
+    want = [n for n in SYS_LIBS + SYS_LIBS_EXTRA if not _listing_ok(os.path.join(d, n.split(':')[-1].lower() + '.txt'))]
     if not want:
         return
     os.makedirs(d, exist_ok=True)
@@ -314,7 +504,7 @@ def _sys_symbols(out):
     vc6.ssh(f'cmd /c rmdir /s /q "{sdk}" & del "{vc6.WORK}\\build_sdk.tar"', check=False)
 
 
-def build(libs, out, listings=False):
+def build(libs, out, listings=False, incremental=False):
     free = queue.Queue()
     for h in vc6.hosts():
         free.put(h)
@@ -323,7 +513,7 @@ def build(libs, out, listings=False):
         host = free.get()
         try:
             vc6.use_host(host)
-            return build_lib(lib, out, listings)
+            return build_lib(lib, out, listings, incremental)
         finally:
             free.put(host)
 
@@ -908,8 +1098,17 @@ def main():
     ap.add_argument('--listings', action='store_true',
                     help='build: also write a /FAs listing (.asm) next to each object (objects unchanged); '
                          'behaudit.py args reads them')
+    ap.add_argument('--incremental', action='store_true',
+                    help='build, workstation mode only (ENB_VC6_LOCAL=1): compile only the sources changed since the '
+                         'last --incremental build of DIR/<lib>/ (its incremental.json), the full build when a header '
+                         'or a setting changed (incbuild.py); also ENB_VC6_INCREMENTAL=1')
+    ap.add_argument('--no-unresolved', action='store_true',
+                    help='build: skip the unresolved-symbol report after the build (~3 s; the image loop)')
     ap.add_argument('--root', help=rootguard.HELP)
     a = ap.parse_args()
+    a.incremental = a.incremental or os.environ.get('ENB_VC6_INCREMENTAL') == '1'
+    if a.incremental and not vc6.LOCAL and a.command == 'build':
+        print('build.py: --incremental is for the workstation (ENB_VC6_LOCAL=1) only; full builds on the VM')
     rootguard.check(__file__, a.root)   # D112(4): every command writes build/ or .work/
     if a.command == 'unresolved':
         unresolved(a.out, a.report)
@@ -932,10 +1131,11 @@ def main():
                          + '\n'.join(changed[:20]))
     if a.pool:
         with I.pool_lease(a.pool, a.holder_pid):
-            build(libs, a.out, a.listings)
+            build(libs, a.out, a.listings, a.incremental)
     else:
-        build(libs, a.out, a.listings)
-    unresolved(a.out, a.report)
+        build(libs, a.out, a.listings, a.incremental)
+    if not a.no_unresolved:
+        unresolved(a.out, a.report)
 
 
 if __name__ == '__main__':

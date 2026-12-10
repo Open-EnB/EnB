@@ -23,6 +23,20 @@ Local mode (ENB_VC6_LOCAL=1): the tools run inside a build VM, on its own copy o
 (tools/Build-Client.ps1 puts it there, so the host needs no Python). Commands then run in place:
 ssh() is a local process, scp() a copy, sync() nothing (the tree is already at the VM's
 C:\\EnBDevelopment).
+
+On the workstation (D311): the same switch, ENB_VC6_LOCAL=1, with VC6 copied to vc6config's vc6_root
+(C:\\EnBDevelopment\\Tools\\VC6 by setup/guest/Install-VC6.ps1; docs/toolchain.md §1.1). The main tree and its
+worktrees compile in place, and the objects are the VMs' byte for byte (COFF time stamp aside) because cl sees
+the VMs' path lengths: c1xx orders some symbols of an object (the deleting destructors a template's vtables
+name, registry.obj's) by heap addresses that move with the length of the INCLUDE paths, so vc_env_lines() names
+the install through WORK\\<junction> spelled as long as the VMs' C:\\PROGRA~2\\MICROS~2 (D311; the environment's size,
+the Windows version and the address space's layout made no difference). vm_lock takes 'local.lock', one for the
+machine: every tree's job on it shares one subst E: and one WORK; the threads of the holding process share it, so one
+job compiles in parallel (ENB_VC6_JOBS cl processes, default half the logical cores: local_hosts(), build.py's split),
+the alias junction and subst then made in Python (_local_alias). pool_lease (--pool K) leases nothing.
+Experiments only (EV1, 2026-12-09; off by default): ENB_VC6_EXP_ROOT_LEN=N spells the root N characters long
+(4..~200) in the variables ENB_VC6_EXP_ROOT_VARS names (INCLUDE, LIB, PATH, MSDEVDIR, MSVCDIR; default all), every
+entry otherwise as the default's; `python vc6.py exp-cleanup` removes its junctions and subst (exp_root_alias()).
 """
 import argparse
 import io
@@ -36,6 +50,7 @@ import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vc6config  # noqa: E402
 from vc6config import CFG  # noqa: E402
 
 def _derive_repo():
@@ -73,6 +88,29 @@ def hosts():
         raise SystemExit(f'no build VMs known: run `python vc6.py discover` (or set ENB_VC6_HOST)')
 
 
+# Local mode: cl processes one job runs at once (D311: build.py splits a library over them, verify.py's slots).
+# Default half the logical cores: on the 16-core workstation app's build took 37 s with 8, 39 s with 16, 138 s with 1.
+LOCAL_JOBS = max(1, int(os.environ.get('ENB_VC6_JOBS') or 0) or (os.cpu_count() or 2) // 2)
+
+
+def local_hosts():
+    """The compile slots of this process: hosts(), or in local mode LOCAL_JOBS names local-<i> for the same machine
+    (verify.py spreads a library's chunks and the libraries over them, as over leased VMs)."""
+    return [f'local-{i}' for i in range(LOCAL_JOBS)] if LOCAL else hosts()
+
+
+def split_balanced(items, n, size):
+    """ITEMS in at most N chunks of about equal SIZE (largest first onto the lightest chunk), each in ITEMS' order
+    (verify.split_paths' rule)."""
+    n = max(1, min(n, len(items)))
+    chunks, load = [[] for _ in range(n)], [0] * n
+    for k in sorted(range(len(items)), key=lambda k: -size(items[k])):
+        i = load.index(min(load))
+        chunks[i].append(k)
+        load[i] += size(items[k])
+    return [[items[k] for k in sorted(c)] for c in chunks if c]
+
+
 def use_host(host):
     """Choose the VM this thread works with."""
     _local.host = host
@@ -86,9 +124,194 @@ def _tag():
     """A file-name-safe tag for this VM and thread (local temporary files)."""
     return current_host().split('@')[-1].replace('.', '_') + f'_{threading.get_ident()}'
 KEY = CFG['key']
-VCVARS = r'C:\Program Files (x86)\Microsoft Visual Studio\VC98\Bin\VCVARS32.BAT'
+# The VC6 install the commands run with: the VMs' (VCVARS32 over SSH), or this machine's in local mode (D311)
+VM_VC6_ROOT = vc6config.VM_VC6_ROOT
+VC6_ROOT = CFG['vc6_root'] if LOCAL else VM_VC6_ROOT
+VCVARS = VC6_ROOT + r'\VC98\Bin\VCVARS32.BAT'
 ROOT = r'C:\EnBDevelopment'
 WORK = ROOT + r'\_vc6'          # scratch area in the VM (and the tar drop)
+# The VMs' install folder as VCVARS32 names it (8.3): cl's INCLUDE, PATH and LIB start with it
+VM_SHORT_ROOT = r'C:\PROGRA~2\MICROS~2'
+
+
+def vc98(*parts):
+    """A path under VC98 of the install the commands run with (VC98\\Lib, VC98\\Bin\\VCVARS32.BAT)."""
+    return '\\'.join((VC6_ROOT, 'VC98') + parts)
+
+
+def _short_path(path):
+    import ctypes
+    buf = ctypes.create_unicode_buffer(1024)
+    n = ctypes.windll.kernel32.GetShortPathNameW(path, buf, 1024)
+    return buf.value if 0 < n < 1024 else path
+
+
+_vc_root_alias = None
+
+
+def vc_root_alias():
+    """The install root as cl must see it on the workstation: a junction WORK\\<name> to VC6_ROOT, named by WORK's
+    8.3 path so that the whole spelling is as long as VM_SHORT_ROOT (C:\\ENBDEV~1\\_VC6\\VS6 for C:\\EnBDevelopment\\_vc6).
+    The length is what counts (D311): C:\\ENBDEV~1\\Tools\\VC6 (one longer) changed 109 of 1,055 objects, any
+    spelling of the VMs' length gave the VMs' objects."""
+    global _vc_root_alias
+    if _vc_root_alias is None:
+        os.makedirs(WORK, exist_ok=True)
+        base = _short_path(WORK)
+        n = len(VM_SHORT_ROOT) - len(base) - 1
+        if n < 1:
+            raise SystemExit(f'vc6: the 8.3 path of {WORK} ({base}) is too long to spell the VC6 install as '
+                             f'{len(VM_SHORT_ROOT)} characters (D311); objects would differ from the VMs\'')
+        name = ('VS6' + '_' * n)[:n]
+        link = os.path.join(WORK, name)
+        target = os.path.normcase(os.path.abspath(VC6_ROOT))
+        try:
+            cur = os.path.normcase(os.path.abspath(os.readlink(link).replace('\\\\?\\', '')))
+        except OSError:
+            cur = None
+        if cur != target:
+            if cur is not None or os.path.lexists(link):
+                subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
+            p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, VC6_ROOT], capture_output=True, text=True)
+            if p.returncode:
+                raise SystemExit(f'vc6: mklink /J {link} {VC6_ROOT} failed: {p.stdout}{p.stderr}')
+        _vc_root_alias = base + '\\' + name
+    return _vc_root_alias
+
+
+def vc_env_lines():
+    """The batch lines that set up VC6's environment: VCVARS32.BAT on the VMs (and inside one); on the workstation
+    what VCVARS32 sets on a VM's SSH session (INCLUDE and LIB empty before it), through vc_root_alias()."""
+    if not LOCAL or os.path.normcase(VC6_ROOT) == os.path.normcase(VM_VC6_ROOT):
+        return [f'call "{VCVARS}" >nul']
+    d = vc_root_alias()
+    n = exp_root_len()
+    x = exp_root_alias(n) if n is not None else d
+    vs = exp_root_vars() if n is not None else set()
+    r = {v: (x if v in vs else d) for v in EXP_VARS}
+    return [f'set MSDevDir={r["MSDEVDIR"]}\\Common\\msdev98',
+            f'set MSVCDir={r["MSVCDIR"]}\\VC98',
+            f'set PATH={r["PATH"]}\\Common\\msdev98\\BIN;{r["PATH"]}\\VC98\\BIN;{r["PATH"]}\\Common\\TOOLS\\WINNT;'
+            f'{r["PATH"]}\\Common\\TOOLS;%PATH%',
+            f'set INCLUDE={r["INCLUDE"]}\\VC98\\ATL\\INCLUDE;{r["INCLUDE"]}\\VC98\\INCLUDE;{r["INCLUDE"]}\\VC98\\MFC\\INCLUDE;',
+            f'set LIB={r["LIB"]}\\VC98\\LIB;{r["LIB"]}\\VC98\\MFC\\LIB;']
+
+
+# The experiment override (EV1, 2026-12-09; off by default, for measurements only): ENB_VC6_EXP_ROOT_LEN=N spells
+# the install root N characters long in the variables ENB_VC6_EXP_ROOT_VARS names (comma list of EXP_VARS, default
+# all), the others keeping vc_root_alias()'s 20. N >= len(WORK's 8.3 path) + 2: a junction WORK\<name>; 4 <= N
+# below that: a junction under WORK\exp_drive reached through `subst <ENB_VC6_EXP_DRIVE, default R>:`. Junction
+# names start with 'x' (never vc_root_alias()'s 'VS6'); exp_cleanup() removes them and the subst.
+EXP_ROOT_LEN_ENV = 'ENB_VC6_EXP_ROOT_LEN'
+EXP_ROOT_VARS_ENV = 'ENB_VC6_EXP_ROOT_VARS'
+EXP_DRIVE_ENV = 'ENB_VC6_EXP_DRIVE'
+EXP_VARS = ('INCLUDE', 'LIB', 'PATH', 'MSDEVDIR', 'MSVCDIR')
+EXP_DRIVE_DIR = 'exp_drive'
+
+
+def exp_root_len():
+    """ENB_VC6_EXP_ROOT_LEN as an int, None when unset (the default: no override)."""
+    v = os.environ.get(EXP_ROOT_LEN_ENV, '').strip()
+    return int(v) if v else None
+
+
+def exp_root_vars():
+    v = os.environ.get(EXP_ROOT_VARS_ENV, '').strip()
+    if not v:
+        return set(EXP_VARS)
+    got = {t.strip().upper() for t in v.split(',') if t.strip()}
+    bad = got - set(EXP_VARS)
+    if bad:
+        raise SystemExit(f'vc6: {EXP_ROOT_VARS_ENV} names {sorted(bad)}; known: {", ".join(EXP_VARS)}')
+    return got
+
+
+def exp_drive():
+    return (os.environ.get(EXP_DRIVE_ENV) or 'R').strip().rstrip(':').upper()[:1]
+
+
+def exp_root_plan(length, work_short, drive):
+    """(spelling, folder the junction goes in, junction name) for a root spelled LENGTH characters: pure."""
+    if length >= len(work_short) + 2:
+        name = ('xr' + '_' * length)[:length - len(work_short) - 1]
+        return work_short + '\\' + name, None, name
+    if length >= 4:
+        name = ('xr' + '_' * length)[:length - 3]
+        return f'{drive}:\\{name}', EXP_DRIVE_DIR, name
+    raise SystemExit(f'vc6: {EXP_ROOT_LEN_ENV}={length}: the shortest spelling is 4 characters (X:\\n)')
+
+
+_exp_aliases = {}
+
+
+def _ensure_junction(link, target):
+    try:
+        cur = os.path.normcase(os.path.abspath(os.readlink(link).replace('\\\\?\\', '')))
+    except OSError:
+        cur = None
+    if cur != os.path.normcase(os.path.abspath(target)):
+        if cur is not None or os.path.lexists(link):
+            subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
+        p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, target], capture_output=True, text=True)
+        if p.returncode:
+            raise SystemExit(f'vc6: mklink /J {link} {target} failed: {p.stdout}{p.stderr}')
+
+
+def exp_root_alias(length):
+    """The install root spelled LENGTH characters (the experiment override), its junction (and subst) made."""
+    if length not in _exp_aliases:
+        os.makedirs(WORK, exist_ok=True)
+        drive = exp_drive()
+        spelling, sub, name = exp_root_plan(length, _short_path(WORK), drive)
+        folder = WORK if sub is None else os.path.join(WORK, sub)
+        os.makedirs(folder, exist_ok=True)
+        _ensure_junction(os.path.join(folder, name), VC6_ROOT)
+        if sub is not None:
+            want = os.path.normcase(os.path.abspath(folder))
+            have = _subst_target(drive)
+            if have is None:
+                subprocess.run(['subst', drive + ':', folder], capture_output=True)
+            elif os.path.normcase(os.path.abspath(have)) != want:
+                raise SystemExit(f'vc6: {drive}: is substed to {have}, not {folder}; set {EXP_DRIVE_ENV}')
+            if not os.path.isdir(spelling + '\\VC98'):
+                raise SystemExit(f'vc6: {spelling} does not reach {VC6_ROOT}')
+        if len(spelling) != length:
+            raise SystemExit(f'vc6: {spelling} is not {length} characters')
+        _exp_aliases[length] = spelling
+    return _exp_aliases[length]
+
+
+def _subst_target(drive):
+    p = subprocess.run(['subst'], capture_output=True, text=True, encoding='latin1')
+    for line in p.stdout.splitlines():
+        if line.upper().startswith(drive + ':\\:'):
+            return line.split('=>', 1)[1].strip()
+    return None
+
+
+def exp_cleanup():
+    """Remove the experiment's junctions (WORK\\x*, WORK\\exp_drive) and its subst; vc_root_alias()'s stay."""
+    drive = exp_drive()
+    folder = os.path.join(WORK, EXP_DRIVE_DIR)
+    have = _subst_target(drive)
+    if have and os.path.normcase(os.path.abspath(have)) == os.path.normcase(os.path.abspath(folder)):
+        subprocess.run(['subst', drive + ':', '/D'], capture_output=True)
+    for d in (WORK, folder):
+        if os.path.isdir(d):
+            for n in os.listdir(d):
+                if n.startswith('x') and _is_junction(os.path.join(d, n)):
+                    subprocess.run(['cmd', '/c', 'rmdir', os.path.join(d, n)], capture_output=True)
+    if os.path.isdir(folder) and not os.listdir(folder):
+        os.rmdir(folder)
+
+
+def _is_junction(path):
+    try:
+        return bool(os.readlink(path))
+    except OSError:
+        return False
+
+
 SOURCE_EXT = ('.c', '.cpp', '.h', '.hpp', '.inl', '.inc', '.asm', '.def', '.rc', '.tlh', '.tli', '.dsp', '.dsw')
 
 # The flags the client's libraries were built with: Renegade's release configuration (static CRT,
@@ -203,7 +426,8 @@ class vm_lock:
     so this never waits then; it does when a run without a lease (vc6_hosts.json's VMs) meets a leased one, or a
     lease is shared by hand. An OS byte-range lock on %TEMP%\\enb_vc6_vmlocks\\<ip>.lock (%TEMP% is the sync
     cache's scope too): released by the OS when the process dies, so never stale. Re-entrant per thread and host;
-    a second thread of the same process on the same VM waits like another process. Local mode: no lock."""
+    a second thread of the same process on the same VM waits like another process. Local mode: the lock is
+    'local.lock', one for the machine (on the workstation every tree's job shares one subst E: and one WORK)."""
     _held = threading.local()
     _mutexes = {}               # host -> threading.Lock: threads of one process (POSIX locks are per process)
     _mutexes_guard = threading.Lock()
@@ -218,9 +442,61 @@ class vm_lock:
         self.host = host
         self.f = None
 
+    _local_guard = threading.Lock()
+    _local_count = 0
+    _local_f = None
+
+    def _enter_local(self):
+        """Local mode: one lock for the machine, shared by every thread of this process (its parallel compiles,
+        D311), taken from other processes (other trees' jobs) when the first thread enters."""
+        cls = vm_lock
+        self.host = 'local'
+        with cls._local_guard:
+            if cls._local_count == 0:
+                d = _vm_lock_dir()
+                os.makedirs(d, exist_ok=True)
+                path = os.path.join(d, 'local.lock')
+                f = open(path, 'a+b')
+                t0, said = time.time(), False
+                while not _try_lock(f, self.OFFSET):
+                    if not said:
+                        try:
+                            with open(path, 'rb') as r:
+                                who = r.read(500).decode('latin1', 'replace').strip()
+                        except OSError:
+                            who = '?'
+                        print(f'vc6: this machine (local mode: subst E: and WORK) in use by another process ({who}); '
+                              f'waiting', flush=True)
+                        said = True
+                    if time.time() - t0 > VM_LOCK_WAIT:
+                        f.close()
+                        raise SystemExit(f'vc6: this machine still in use after {VM_LOCK_WAIT} s ({path})')
+                    time.sleep(0.5)
+                try:
+                    f.seek(0)
+                    f.truncate()
+                    f.write(f'pid {os.getpid()} since {time.strftime("%H:%M:%S")} in {REPO}: '
+                            f'{" ".join(sys.argv)[:200]}'.encode('latin1', 'replace'))
+                    f.flush()
+                except OSError:
+                    pass
+                cls._local_f = f
+            cls._local_count += 1
+        return self
+
+    def _exit_local(self):
+        cls = vm_lock
+        with cls._local_guard:
+            cls._local_count -= 1
+            if cls._local_count == 0 and cls._local_f:
+                _unlock(cls._local_f, self.OFFSET)
+                cls._local_f.close()
+                cls._local_f = None
+        return False
+
     def __enter__(self):
         if LOCAL:
-            return self
+            return self._enter_local()
         self.host = self.host or current_host()
         held = self._held.__dict__.setdefault('hosts', {})
         if held.get(self.host):
@@ -243,10 +519,11 @@ class vm_lock:
             if not said:
                 try:
                     with open(path, 'rb') as r:
-                        who = r.read(300).decode('latin1', 'replace').strip()
+                        who = r.read(500).decode('latin1', 'replace').strip()
                 except OSError:
                     who = '?'
-                print(f'vc6: VM {self.host} in use by another process ({who}); waiting', flush=True)
+                what = 'this machine (local mode: subst E: and WORK)' if self.host == 'local' else f'VM {self.host}'
+                print(f'vc6: {what} in use by another process ({who}); waiting', flush=True)
                 said = True
             if time.time() - t0 > VM_LOCK_WAIT:
                 f.close()
@@ -256,7 +533,7 @@ class vm_lock:
         try:
             f.seek(0)
             f.truncate()
-            f.write(f'pid {os.getpid()} since {time.strftime("%H:%M:%S")}: {" ".join(sys.argv)[:200]}'.encode(
+            f.write(f'pid {os.getpid()} since {time.strftime("%H:%M:%S")} in {REPO}: {" ".join(sys.argv)[:200]}'.encode(
                 'latin1', 'replace'))
             f.flush()
         except OSError:
@@ -267,7 +544,7 @@ class vm_lock:
 
     def __exit__(self, *exc):
         if LOCAL:
-            return False
+            return self._exit_local()
         held = self._held.__dict__.setdefault('hosts', {})
         held[self.host] -= 1
         if held[self.host] == 0:
@@ -383,10 +660,16 @@ def ensure_work():
 def run_bat(lines):
     """Run batch lines in the VM after VCVARS32; returns the CompletedProcess."""
     ensure_work()
-    bat = '@echo off\r\ncall "' + VCVARS + '" >nul\r\n' + '\r\n'.join(lines) + '\r\n'
+    bat = '@echo off\r\n' + '\r\n'.join(vc_env_lines() + list(lines)) + '\r\n'
     name = f'run_{_tag()}.bat'
     send_temp('enb_vc6_' + name, bat.encode(locale.getpreferredencoding(False)), WORK + '\\' + name)
-    return ssh(f'cmd /c "{WORK}\\{name}"', check=False)
+    p = ssh(f'cmd /c "{WORK}\\{name}"', check=False)
+    if LOCAL:       # one per thread id: on the workstation they piled up in WORK by the hundred (D311)
+        try:
+            os.remove(WORK + '\\' + name)
+        except OSError:
+            pass
+    return p
 
 
 def compile_sources(sources, includes=(), defines=None, flags=DEFAULT_FLAGS, out='.', extra_sync=(),
@@ -412,7 +695,8 @@ def _compile_sources(sources, includes, defines, flags, out, extra_sync, source_
     vm_incs = [(vm_path(rel), rel) for _, rel in incs]
     if source_alias:
         setup, vm_srcs = _alias_setup(vm_srcs, *source_alias)
-        vm_incs = vm_incs + [(f, f) for f in alias_includes(source_alias[0])]
+        vm_incs = [(f, f) for f in alias_front_includes(source_alias[0])] + vm_incs \
+            + [(f, f) for f in alias_includes(source_alias[0])]
     rc, text = _compile(vm_srcs, vm_incs, defines, flags, out, setup)
     if 'C1083' in text and _missing_local_file(text):
         # A file the VM should have is missing (the VM's copy and the sync cache disagree):
@@ -444,6 +728,11 @@ def _alias_setup(srcs, local_dir, alias):
              f'if not exist {drive}\\{rest}\\ subst {drive.upper()} "{base}"',
              f'if not exist "{alias}\\{ALIAS_PROJECT}\\" mkdir "{alias}\\{ALIAS_PROJECT}"',   # an overlay (trybatch)
              f'cd /d "{alias}\\{ALIAS_PROJECT}"']   # the relative /I folders (alias_includes) start here
+    if LOCAL:
+        # the machine's compiles run in parallel (D311): a bat's rmdir / mklink would pull the junction from under
+        # another thread's cl. Made here when it points elsewhere (another tree's job held the machine before).
+        _local_alias(base, link, vm_local_dir, drive, rest)
+        setup = setup[-2:]
     renamed = []
     # local_dir's name relative to the VM's root, made the way the sources' names are (under_root): a git
     # worktree is ROOT\EnB\.work\wt\X, not ROOT\X (32945ab6e's basename(REPO) left every worktree compile
@@ -461,6 +750,30 @@ def _alias_setup(srcs, local_dir, alias):
     return setup, renamed
 
 
+_alias_guard = threading.Lock()
+
+
+def _local_alias(base, link, target, drive, rest):
+    """_alias_setup's junction and subst on this machine (local mode), under a thread lock."""
+    with _alias_guard:
+        os.makedirs(os.path.dirname(link), exist_ok=True)
+        try:
+            cur = os.readlink(link).replace('\\\\?\\', '')
+        except OSError:
+            cur = None
+        if cur is None or os.path.normcase(os.path.abspath(cur)) != os.path.normcase(os.path.abspath(target)):
+            if cur is not None or os.path.lexists(link):
+                subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
+            p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, target], capture_output=True, text=True)
+            if p.returncode:
+                raise SystemExit(f'vc6: mklink /J {link} {target} failed: {p.stdout}{p.stderr}')
+        if not os.path.exists(drive + '\\'):
+            p = subprocess.run(['subst', drive.upper(), base], capture_output=True, text=True)
+        if not os.path.isdir(f'{drive}\\{rest}\\'):
+            raise SystemExit(f'vc6: {drive}\\{rest} does not reach {target} (is {drive} a drive of this machine, or '
+                             f'substed elsewhere? the alias needs it free or `subst {drive.upper()} {base}`)')
+
+
 _SPELLINGS = None
 # The client project's folder and its relative include folders (D283; IMD 2026-12-09): cl runs in
 # e:\build\beta\G\app\Client and searches "." and ".." after the tree's own /I list, so a header the source
@@ -469,12 +782,35 @@ _SPELLINGS = None
 # (ui_avatar_cust's 0xB7AA54, "packets/pk.h"). Last on the list, they find nothing the earlier folders find.
 ALIAS_PROJECT = r'app\client'
 ALIAS_REL_INCLUDES = ('.', '..')
+# In front of the tree's list (D283; IMC 2026-12-09): the client's only ref_ptr.h string is `..\..\wwlib\ref_ptr.h`
+# 0xB78758 and its .data holds no absolute wwlib file string, so the project named wwlib relative to its own
+# folder and a header written "ref_ptr.h" was found there before any absolute folder. The folder is the tree's
+# own wwlib (second on the tree's list, after wwdebug, which shares no file name with it): the search order is
+# unchanged, only the spelling of the wwlib headers' `__FILE__` in the app's objects.
+ALIAS_FRONT_INCLUDES = (r'..\..\wwlib',)
 
 
 def alias_include_dirs(root):
     """The local folders ALIAS_REL_INCLUDES stand for in the tree ROOT (ROOT\\app\\client, ROOT\\app): dsp.py's
     IDE projects name them absolute (the IDE runs cl in each .dsp's own folder; dsp.inc_path)."""
     return [os.path.normpath(os.path.join(root, ALIAS_PROJECT, f)) for f in ALIAS_REL_INCLUDES]
+
+
+def alias_front_include_dirs(root):
+    """The local folders ALIAS_FRONT_INCLUDES stand for in the tree ROOT (ROOT\\wwlib): dsp.py's IDE projects
+    name them absolute, in front of the tree's list."""
+    return [os.path.normpath(os.path.join(root, ALIAS_PROJECT, f)) for f in ALIAS_FRONT_INCLUDES]
+
+
+def alias_front_includes(local_dir):
+    """The /I entries that precede the tree's list in a compile under _alias_setup: the relative folders
+    ALIAS_FRONT_INCLUDES, from the cd into LOCAL_DIR's project folder. LOCAL_DIR not the repository (trybatch's
+    overlay) adds the tree's own folders after them, as alias_includes does: a header the overlay holds is found
+    first, any other in the tree. Every compile path that takes alias_includes takes this list too."""
+    out = list(ALIAS_FRONT_INCLUDES)
+    if os.path.normcase(os.path.abspath(local_dir)) != os.path.normcase(os.path.abspath(REPO)):
+        out += [vm_path(d) for d in alias_front_include_dirs(REPO)]
+    return out
 
 
 def alias_includes(local_dir):
@@ -602,6 +938,7 @@ def main():
     r.add_argument('command')
     sub.add_parser('check')
     sub.add_parser('discover')
+    sub.add_parser('exp-cleanup')
     a = ap.parse_args()
     if a.cmd == 'compile':
         rc, text = compile_sources(a.sources, a.includes, a.defines, a.flags, a.out, a.sync)
@@ -616,6 +953,9 @@ def main():
             use_host(h)
             p = run_bat(['cl 2>&1 | findstr /i version', 'link 2>&1 | findstr /i version'])
             print(h, ' | '.join(l.strip() for l in (p.stdout + p.stderr).splitlines() if l.strip()))
+    if a.cmd == 'exp-cleanup':
+        exp_cleanup()
+        return
     if a.cmd == 'discover':
         discover()
 

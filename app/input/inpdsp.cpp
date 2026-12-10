@@ -81,18 +81,18 @@ bool InputDispatcherClass::Unknown_429AF0(KernelEventClass *event, InputActionCl
 	return true;
 }
 
-bool Unknown_429D00()
-{
-	HKEY key;
-	DWORD type, value, size;
-	if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\Westwood Studios\\Earth and Beyond", 0, KEY_READ, &key) == ERROR_SUCCESS) {
-		value = 0; type = REG_DWORD; size = sizeof(value);
-		LONG result = RegQueryValueEx(key, "DisableExceptions", NULL, &type, (LPBYTE)&value, &size);
-		RegCloseKey(key);
-		if (result == ERROR_SUCCESS && type == REG_DWORD) return value == 0;
-	}
-	return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool InputDispatcherClass::Unknown_429D90(KernelEventClass *event, void *owner)
 {
@@ -217,8 +217,8 @@ bool Unknown_42A410(INIClass &ini, const char *section, const char *entry, const
 **	attributed here: 0x4297A0 (an adjustor thunk, ecx -= 0x84), 0x4299B0 / 0x42A100 (vector
 **	deleting destructors of 0xC- and 8-byte objects) and 0x42A170 ((Flags << 16) | Key of an event,
 **	no caller): COMDATs of headers the file includes.
-**	0x429D00 reads HKLM\SOFTWARE\Westwood Studios\Earth and Beyond, DisableExceptions (DWORD); it
-**	only reads (KEY_READ), and nothing in the client calls it directly.
+**	0x429D00 (the DisableExceptions reader, inside 0x429AF0's slot) is main.cpp's: a guest the 2004-03-17
+**	update placed first fit (main.cpp's notes); the lines it had here stay blank for the asserts' __LINE__.
 **	Forms that matched (builder H18): the early `return false` when find gives end() (the client's
 **	separate failure tails in 0x429A20 / 0x429D90); the iterator declared before the loop and
 **	assigned from begin() (0x429800, 0x429E50: begin's result is materialised); in 0x429AF0 the

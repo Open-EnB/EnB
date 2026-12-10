@@ -8,6 +8,7 @@ keyshift.py in the main tree disagreed on co 0x6FD310, fontdatabase 0x6C38F0, sc
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -30,9 +31,13 @@ def srcs(tree, *names):
 class AliasSetup(unittest.TestCase):
     def setUp(self):
         self.old = vc6.REPO
+        # the VM's batch lines (local mode, D311, would make the junction and the subst on this machine)
+        self.local = mock.patch.object(vc6, 'LOCAL', False)
+        self.local.start()
 
     def tearDown(self):
         vc6.REPO = self.old
+        self.local.stop()
 
     def check(self, tree):
         vc6.REPO = tree
@@ -72,6 +77,14 @@ class AliasSetup(unittest.TestCase):
         overlay = WORKTREE + r'\.work\trybatch\x'
         self.assertEqual(vc6.alias_includes(overlay),
                          ['.', '..', vc6.vm_path(WORKTREE + r'\app\client'), vc6.vm_path(WORKTREE + r'\app')])
+
+    def test_alias_front_includes(self):
+        # in front of the tree's list: the project's relative wwlib; an overlay adds the tree's wwlib after it
+        vc6.REPO = WORKTREE
+        self.assertEqual(vc6.alias_front_includes(WORKTREE), [r'..\..\wwlib'])
+        self.assertEqual(vc6.alias_front_include_dirs(WORKTREE), [WORKTREE + r'\wwlib'])
+        overlay = WORKTREE + r'\.work\trybatch\x'
+        self.assertEqual(vc6.alias_front_includes(overlay), [r'..\..\wwlib', vc6.vm_path(WORKTREE + r'\wwlib')])
 
 
 if __name__ == '__main__':

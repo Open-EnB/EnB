@@ -364,19 +364,19 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+// 0x429D00
+bool Exceptions_Enabled()	// NAME 2 builder; was Unknown_429D00
+{
+	HKEY key;	// NAME 2 builder
+	DWORD type, value, size;	// NAME 2 builder [type, value, size]
+	if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\Westwood Studios\\Earth and Beyond", 0, KEY_READ, &key) == ERROR_SUCCESS) {
+		value = 0; type = REG_DWORD; size = sizeof(value);
+		LONG result = RegQueryValueEx(key, "DisableExceptions", NULL, &type, (LPBYTE)&value, &size);	// NAME 2 builder
+		RegCloseKey(key);
+		if (result == ERROR_SUCCESS && type == REG_DWORD) return value == 0;
+	}
+	return true;
+}
 
 // 0x526DE0
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)	// NAME 1 [hInstance, hPrevInstance, lpCmdLine, nCmdShow]: Win32's

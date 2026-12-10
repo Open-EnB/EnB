@@ -1,0 +1,12 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "RECONSTRUCTED (PROVISIONAL, D137: neutral name, between unknown_490900.cpp and proj_man.cpp): 0x4914C0-0x491613, the device scale (0x4914C0) and the device-pixel snap 0x491550 with their scales 0xB721A0 / 0xB721A4 and the flag 0xBE34D0; an object of its own by the client's .data order (the scales lie behind unknown_490900.cpp's 'Settings' literals)",
+ "expected": {},
+ "in_tree": [
+  "0x4914C0",
+  "0x491550"
+ ],
+ "merged": [],
+ "name": "shared/unknown_4914c0.cpp"
+}
