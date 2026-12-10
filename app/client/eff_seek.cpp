@@ -14,7 +14,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "unknown_82ecb0.h"
-
+#include <hash_map.h>	// its __stl_prime_list copy, the client's 0xB0030C before this object's vtables (which hash_map header: interim)
 
 
 
