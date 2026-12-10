@@ -1,3 +1,4 @@
+#include "../../packets/pk.h"
 #include "client_item_property_option_auto_fire.h"
 #include "client_item_property_builder.h"
 #include "..\sclient.h"
