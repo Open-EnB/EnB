@@ -258,12 +258,12 @@ public:
 	bool buildMsgHeader(unsigned char *out, int *len, int size, int channel, unsigned int seq,
 		int frag, int flags);												// 0x854FC0 (frag, flags: ints, pumpInternal 0x853A30 pushes FragmentIndex / Flags as dwords)
 
-	// A message header's variable-length fields in network order, and the inline byte forms: static __stdcall
-	// members (the client's `ret 8`, no `this`); only CordCon's own members use them. 0x854B90-0x854C90
+	// A message header's variable-length fields in network order (0x854B90-0x854C90).
+	// CordCon's members use the two readers and the static writers, including the inline byte writer.
 	static int __stdcall Cord_Put(unsigned char *out, unsigned short value);	// NAME 2 builder: placeholder (the definition's note)
 	static int __stdcall Cord_Put(unsigned char *out, uint32 value);	// NAME 2 builder: placeholder (the definition's note)
-	static int __stdcall Cord_Get(const unsigned char *in, unsigned short *value);	// NAME 2 builder: placeholder (the definition's note)
-	static int __stdcall Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder: placeholder (the definition's note)
+	int Cord_Get(const unsigned char *in, unsigned short *value);	// NAME 2 builder: placeholder (the definition's note)
+	int Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder: placeholder (the definition's note)
 	static int __stdcall Cord_Put(unsigned char *out, unsigned char value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
 
 	// The messages the active channels hold (queued or awaiting an ack). 0x84FED0

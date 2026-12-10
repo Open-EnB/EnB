@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6015 | 25 |
-| 2 | one namer's description of what it is or does | 13549 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4217 |
+| 2 | one namer's description of what it is or does | 13651 | 2937 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16230 | 4217 |
 
 ## For review (score 3 and below)
 
@@ -16205,9 +16205,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ExtraBwIn` | `app/wwudp/bandwidthaccounting.cpp:47` | +0x20 |
 | 1 | `ExtraBwOut` | `app/wwudp/bandwidthaccounting.cpp:48` | +0x24 |
 | 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
+| 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
+| 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
+| 1 | `Unknown14` | `app/wwudp/cordcon.cpp:158` | untagged neutral name |
+| 1 | `Unknown14` | `app/wwudp/cordcon.cpp:158` | untagged neutral name |
 | 1 | `Unknown14` | `app/wwudp/cordcon.cpp:158` | untagged neutral name |
 | 1 | `Unknown18` | `app/wwudp/cordcon.cpp:159` | untagged neutral name |
+| 1 | `Unknown18` | `app/wwudp/cordcon.cpp:159` | untagged neutral name |
+| 1 | `Unknown18` | `app/wwudp/cordcon.cpp:159` | untagged neutral name |
 | 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
+| 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:164` | untagged neutral name |
+| 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:164` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:164` | untagged neutral name |
 | 1 | `MODE_2` | `app/wwudp/cordcon.h:148` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
 | 1 | `Unknown28` | `app/wwudp/cordcon.h:202` | neutral: only cleared and freed |
@@ -29492,55 +29502,157 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
 | 2 | `j` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
 | 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
+| 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
+| 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
+| 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
+| 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
 | 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
 | 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
+| 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
+| 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
+| 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
+| 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
 | 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
 | 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
+| 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
+| 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
+| 2 | `incomplete` | `app/wwudp/cordcon.cpp:653` | builder: a fragmented message still missing a fragment |
+| 2 | `incomplete` | `app/wwudp/cordcon.cpp:653` | builder: a fragmented message still missing a fragment |
 | 2 | `incomplete` | `app/wwudp/cordcon.cpp:653` | builder: a fragmented message still missing a fragment |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:749` | builder: the entry's sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:749` | builder: the entry's sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:749` | builder: the entry's sequence number |
+| 2 | `total` | `app/wwudp/cordcon.cpp:761` | builder: the blocks' payload bytes summed |
+| 2 | `total` | `app/wwudp/cordcon.cpp:761` | builder: the blocks' payload bytes summed |
 | 2 | `total` | `app/wwudp/cordcon.cpp:761` | builder: the blocks' payload bytes summed |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:768` | builder: the block's sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:768` | builder: the block's sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:768` | builder: the block's sequence number |
+| 2 | `isfrag` | `app/wwudp/cordcon.cpp:784` | builder: the block is one fragment of a message (handlePacket's isfrag) |
+| 2 | `isfrag` | `app/wwudp/cordcon.cpp:784` | builder: the block is one fragment of a message (handlePacket's isfrag) |
 | 2 | `isfrag` | `app/wwudp/cordcon.cpp:784` | builder: the block is one fragment of a message (handlePacket's isfrag) |
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:967` | builder: placeholder, the writer of buildHeader 0x8551F0's quality byte |
 | 2 | `out` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
 | 2 | `value` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
+| 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:967` | builder: placeholder, the writer of buildHeader 0x8551F0's quality byte |
+| 2 | `out` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
+| 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:967` | builder: placeholder, the writer of buildHeader 0x8551F0's quality byte |
+| 2 | `out` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
+| 2 | `pos` | `app/wwudp/cordcon.cpp:972` | builder: the read offset into data |
+| 2 | `pos` | `app/wwudp/cordcon.cpp:972` | builder: the read offset into data |
 | 2 | `pos` | `app/wwudp/cordcon.cpp:972` | builder: the read offset into data |
 | 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
+| 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
+| 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
+| 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
+| 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
 | 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
 | 2 | `flags` | `app/wwudp/cordcon.cpp:991` | builder: the header flags byte (CordHeader::FLAGS) |
+| 2 | `flags` | `app/wwudp/cordcon.cpp:991` | builder: the header flags byte (CordHeader::FLAGS) |
+| 2 | `flags` | `app/wwudp/cordcon.cpp:991` | builder: the header flags byte (CordHeader::FLAGS) |
+| 2 | `ackcount` | `app/wwudp/cordcon.cpp:998` | builder; was ab: the ack count byte as read |
+| 2 | `ackcount` | `app/wwudp/cordcon.cpp:998` | builder; was ab: the ack count byte as read |
 | 2 | `ackcount` | `app/wwudp/cordcon.cpp:998` | builder; was ab: the ack count byte as read |
 | 2 | `resends` | `app/wwudp/cordcon.cpp:1001` | builder: the header byte kept in HeaderIn_ |
+| 2 | `resends` | `app/wwudp/cordcon.cpp:1001` | builder: the header byte kept in HeaderIn_ |
+| 2 | `resends` | `app/wwudp/cordcon.cpp:1001` | builder: the header byte kept in HeaderIn_ |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1008` | builder: the entry's sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1008` | builder: the entry's sequence number |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1008` | builder: the entry's sequence number |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1170` | builder: the block's sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1170` | builder: the block's sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1170` | builder: the block's sequence number |
+| 2 | `size` | `app/wwudp/cordcon.cpp:1172` | builder: the block length as read, before the fragment cut |
+| 2 | `size` | `app/wwudp/cordcon.cpp:1172` | builder: the block length as read, before the fragment cut |
 | 2 | `size` | `app/wwudp/cordcon.cpp:1172` | builder: the block length as read, before the fragment cut |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1175` | builder: the first fragment's seq |
+| 2 | `first` | `app/wwudp/cordcon.cpp:1175` | builder: the first fragment's seq |
+| 2 | `first` | `app/wwudp/cordcon.cpp:1175` | builder: the first fragment's seq |
+| 2 | `isfrag` | `app/wwudp/cordcon.cpp:1185` | builder: the block is one fragment of a message |
+| 2 | `isfrag` | `app/wwudp/cordcon.cpp:1185` | builder: the block is one fragment of a message |
 | 2 | `isfrag` | `app/wwudp/cordcon.cpp:1185` | builder: the block is one fragment of a message |
 | 2 | `frag` | `app/wwudp/cordcon.cpp:1186` | builder: the fragment index |
+| 2 | `frag` | `app/wwudp/cordcon.cpp:1186` | builder: the fragment index |
+| 2 | `frag` | `app/wwudp/cordcon.cpp:1186` | builder: the fragment index |
 | 2 | `fragindex` | `app/wwudp/cordcon.cpp:1187` | builder; was fb: the fragment index byte as read |
+| 2 | `fragindex` | `app/wwudp/cordcon.cpp:1187` | builder; was fb: the fragment index byte as read |
+| 2 | `fragindex` | `app/wwudp/cordcon.cpp:1187` | builder; was fb: the fragment index byte as read |
+| 2 | `active` | `app/wwudp/cordcon.cpp:1211` | builder: the active channels of this connection |
+| 2 | `active` | `app/wwudp/cordcon.cpp:1211` | builder: the active channels of this connection |
 | 2 | `active` | `app/wwudp/cordcon.cpp:1211` | builder: the active channels of this connection |
 | 2 | `for` | `app/wwudp/cordcon.cpp:1222` | builder: a missing sequence number |
 | 2 | `s` | `app/wwudp/cordcon.cpp:1222` | builder: parameter of for |
+| 2 | `for` | `app/wwudp/cordcon.cpp:1222` | builder: a missing sequence number |
+| 2 | `s` | `app/wwudp/cordcon.cpp:1222` | builder: parameter of for |
+| 2 | `for` | `app/wwudp/cordcon.cpp:1222` | builder: a missing sequence number |
+| 2 | `s` | `app/wwudp/cordcon.cpp:1222` | builder: parameter of for |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
 | 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
+| 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
+| 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
+| 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
+| 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1850` | sent: a stand-in for the folded object |
+| 2 | `if` | `app/wwudp/cordcon.cpp:1850` | sent: a stand-in for the folded object |
+| 2 | `if` | `app/wwudp/cordcon.cpp:1850` | sent: a stand-in for the folded object |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
+| 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
+| 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
+| 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1949` | builder; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `out` | `app/wwudp/cordcon.cpp:1949` | builder: parameter of CordCon::Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1949` | builder: parameter of CordCon::Cord_Put |
+| 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1949` | builder; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `out` | `app/wwudp/cordcon.cpp:1949` | builder: parameter of CordCon::Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1949` | builder: parameter of CordCon::Cord_Put |
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1949` | builder; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
 | 2 | `out` | `app/wwudp/cordcon.cpp:1949` | builder: parameter of CordCon::Cord_Put |
 | 2 | `value` | `app/wwudp/cordcon.cpp:1949` | builder: parameter of CordCon::Cord_Put |
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1959` | builder; was Cord_Put_Seq 0x854BD0: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
 | 2 | `out` | `app/wwudp/cordcon.cpp:1959` | builder: parameter of CordCon::Cord_Put |
 | 2 | `value` | `app/wwudp/cordcon.cpp:1959` | builder: parameter of CordCon::Cord_Put |
+| 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1959` | builder; was Cord_Put_Seq 0x854BD0: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `out` | `app/wwudp/cordcon.cpp:1959` | builder: parameter of CordCon::Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1959` | builder: parameter of CordCon::Cord_Put |
+| 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1959` | builder; was Cord_Put_Seq 0x854BD0: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `out` | `app/wwudp/cordcon.cpp:1959` | builder: parameter of CordCon::Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1959` | builder: parameter of CordCon::Cord_Put |
+| 2 | `CordCon::Cord_Get` | `app/wwudp/cordcon.cpp:1969` | builder; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:1969` | builder: parameter of CordCon::Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1969` | builder: parameter of CordCon::Cord_Get |
+| 2 | `CordCon::Cord_Get` | `app/wwudp/cordcon.cpp:1969` | builder; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:1969` | builder: parameter of CordCon::Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1969` | builder: parameter of CordCon::Cord_Get |
 | 2 | `CordCon::Cord_Get` | `app/wwudp/cordcon.cpp:1969` | builder; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
 | 2 | `in` | `app/wwudp/cordcon.cpp:1969` | builder: parameter of CordCon::Cord_Get |
 | 2 | `value` | `app/wwudp/cordcon.cpp:1969` | builder: parameter of CordCon::Cord_Get |
 | 2 | `CordCon::Cord_Get` | `app/wwudp/cordcon.cpp:1982` | builder; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
 | 2 | `in` | `app/wwudp/cordcon.cpp:1982` | builder: parameter of CordCon::Cord_Get |
 | 2 | `value` | `app/wwudp/cordcon.cpp:1982` | builder: parameter of CordCon::Cord_Get |
+| 2 | `CordCon::Cord_Get` | `app/wwudp/cordcon.cpp:1982` | builder; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:1982` | builder: parameter of CordCon::Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1982` | builder: parameter of CordCon::Cord_Get |
+| 2 | `CordCon::Cord_Get` | `app/wwudp/cordcon.cpp:1982` | builder; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:1982` | builder: parameter of CordCon::Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1982` | builder: parameter of CordCon::Cord_Get |
+| 2 | `hdr` | `app/wwudp/cordcon.cpp:2031` | builder: the datagram's header |
+| 2 | `hdr` | `app/wwudp/cordcon.cpp:2031` | builder: the datagram's header |
 | 2 | `hdr` | `app/wwudp/cordcon.cpp:2031` | builder: the datagram's header |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:2105` | builder: the sequence number being acked |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:2105` | builder: the sequence number being acked |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:2105` | builder: the sequence number being acked |
+| 2 | `any` | `app/wwudp/cordcon.cpp:2122` | builder: an ack was taken off the list |
+| 2 | `any` | `app/wwudp/cordcon.cpp:2122` | builder: an ack was taken off the list |
 | 2 | `any` | `app/wwudp/cordcon.cpp:2122` | builder: an ack was taken off the list |
 | 2 | `missing` | `app/wwudp/cordcon.cpp:2160` | builder: a resend request's sequence number |
+| 2 | `missing` | `app/wwudp/cordcon.cpp:2160` | builder: a resend request's sequence number |
+| 2 | `missing` | `app/wwudp/cordcon.cpp:2160` | builder: a resend request's sequence number |
+| 2 | `at` | `app/wwudp/cordcon.cpp:2178` | builder: the write position after the header |
+| 2 | `at` | `app/wwudp/cordcon.cpp:2178` | builder: the write position after the header |
 | 2 | `at` | `app/wwudp/cordcon.cpp:2178` | builder: the write position after the header |
 | 2 | `cordcon.h` | `app/wwudp/cordcon.h:41` | d24: header name assumed from the client's cordcon.cpp |
 | 2 | `CORD_FRAGMENT_SIZE` | `app/wwudp/cordcon.h:54` | the fragment size in write 0x850C70 / examinePacket |
