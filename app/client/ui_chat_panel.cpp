@@ -765,13 +765,13 @@ struct ChatChannelStruct	// NAME 1: neutral (D10)
 	const char *OptionName;									// NAME 3 agree qwen+sonnet; was Option: the option tested (OptionManagerClass::Get_Bool)
 	const char *Number;									// NAME 2: what 0x565390 passes to atoi
 };
-static ChatChannelStruct ChatChannelTable[18] = {	// NAME 3 agree qwen+sonnet; was Unknown_B7C530: neutral (D10): 17 entries and a NULL one (0x56B700 walks to 0xB7C5FC); entries 4-17 by the initialiser 0x568700 (the channels' names from 0xBA8C20, each "5")
-	{ "Broadcast", "Channel_Broadcast", "0" },
-	{ "Local", "Channel_Local", "1" },
-	{ "Guild", "Channel_Guild", "2" },
-	{ "Group", "Channel_Group", "3" },
-	{ Unknown_BA8C20[0], "Channel_General", "5" }, { Unknown_BA8C20[1], "Channel_OOC", "5" }, { Unknown_BA8C20[2], "Channel_Market", "5" }, { Unknown_BA8C20[3], "Channel_Newbie", "5" }, { Unknown_BA8C20[4], "Channel_Terran", "5" }, { Unknown_BA8C20[5], "Channel_Jenquai", "5" }, { Unknown_BA8C20[6], "Channel_Progen", "5" }, { Unknown_BA8C20[7], "Channel_Explorers", "5" }, { Unknown_BA8C20[8], "Channel_Warriors", "5" }, { Unknown_BA8C20[9], "Channel_Traders", "5" }, { Unknown_BA8C20[10], "Channel_Sentinels", "5" }, { Unknown_BA8C20[11], "Channel_Defenders", "5" }, { Unknown_BA8C20[12], "Channel_Enforcers", "5" },
-	{ NULL, NULL, NULL } };
+extern ChatChannelStruct ChatChannelTable[18];	// defined behind Unknown_568690, where the client's initialiser 0x568700 stands (the functions from 0x565120 on use it earlier)
+
+
+
+
+
+
 
 
 // 0x564150
@@ -1395,7 +1395,7 @@ void ChatPanelInterface::Unknown_568690()
 		UnknownEC = NULL;
 	}
 }
-
+ChatChannelStruct ChatChannelTable[18] = { { "Broadcast", "Channel_Broadcast", "0" }, { "Local", "Channel_Local", "1" }, { "Guild", "Channel_Guild", "2" }, { "Group", "Channel_Group", "3" }, { Unknown_BA8C20[0], "Channel_General", "5" }, { Unknown_BA8C20[1], "Channel_OOC", "5" }, { Unknown_BA8C20[2], "Channel_Market", "5" }, { Unknown_BA8C20[3], "Channel_Newbie", "5" }, { Unknown_BA8C20[4], "Channel_Terran", "5" }, { Unknown_BA8C20[5], "Channel_Jenquai", "5" }, { Unknown_BA8C20[6], "Channel_Progen", "5" }, { Unknown_BA8C20[7], "Channel_Explorers", "5" }, { Unknown_BA8C20[8], "Channel_Warriors", "5" }, { Unknown_BA8C20[9], "Channel_Traders", "5" }, { Unknown_BA8C20[10], "Channel_Sentinels", "5" }, { Unknown_BA8C20[11], "Channel_Defenders", "5" }, { Unknown_BA8C20[12], "Channel_Enforcers", "5" }, { NULL, NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C530: neutral (D10): 17 entries and a NULL one (0x56B700 walks to 0xB7C5FC); entries 4-17 by the initialiser 0x568700 (the channels' names from 0xBA8C20, each "5")
 // 0x5688E0
 int ChatPanelInterface::Unknown_5688E0(const char **list)	// NAME 1 neutral [list 1]: the header's
 {
