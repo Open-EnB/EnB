@@ -67,8 +67,8 @@ static const char *Unknown_B85ED4 = "#.-";  // NAME 1 [Unknown_B85ED4]: client .
 static const char *Unknown_B85ED8 = "-";  // NAME 1 [Unknown_B85ED8]: client .data 0xB85ED8
 static const char *Unknown_B85EDC = ",";  // NAME 1 [Unknown_B85EDC]: client .data 0xB85EDC
 
-static const char *ProductEB = "EB";  // NAME 1 [ProductEB]: client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it)
-static const char *ProductTrial = "EB-TRIAL";  // NAME 1 [ProductTrial]: client .data 0xB85EF4 (0x5FA0B0)
+static const char *ProductEB = "EB", *ProductBeta = "EB-BETA";  // NAME 1 [ProductEB]: client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it); NAME 1 [ProductBeta]: 0xB85EE4 (0x600000 compares the bundle ids with it)
+static const char *ProductMonthly = "SUBS-EB-1MO", *Unknown_B85EEC = "62359", *RegistrationGameId = "2184", *ProductTrial = "EB-TRIAL";  // NAME 1 [ProductMonthly]: client .data 0xB85EE8 (unread); NAME 1 [Unknown_B85EEC]: 0xB85EEC (unread); NAME 1 [RegistrationGameId]: 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids); NAME 1 [ProductTrial]: 0xB85EF4 (0x5FA0B0)
 static const char *RegDataFile = "RG_REGDATA.INI";  // NAME 1 [RegDataFile]: client .data 0xB85EF8 (0x5F8FD0's INIClass)
 static const char *RegistrationKey = "Software\\Westwood Studios\\Earth and Beyond\\Registration";  // NAME 1 [RegistrationKey]: client .data 0xB85EFC
 static const char *RegistrationServerError = "Could not communicate with registration server.\nPlease try again later.";  // NAME 1 [RegistrationServerError]: client .data 0xB85F00
@@ -127,7 +127,7 @@ static const char *StatusStrings[] = {  // NAME 1 [StatusStrings]: client .data 
 	"Requesting Member Password...",
 	"Your Account has expired...",
 	"Your Account has expired...",
-	0
+
 };
 
 static const char *PaymentTypeNames[] = {  // NAME 1 [PaymentTypeNames]: client .data 0xB86048 (0x5F9EB0's G_ASSERT 'typetext')
@@ -3675,8 +3675,8 @@ bad_login:
 	}
 }
 
-static const char *ProductBeta = "EB-BETA";  // NAME 1 [ProductBeta]: client .data 0xB85EE4 (0x600000 compares the bundle ids with it)
-static const char *RegistrationGameId = "2184";  // NAME 1 [RegistrationGameId]: client .data 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
+
+
 // NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's relocation row is ~basic_string through its thunk 0x4134FD; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
 // branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
 // case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; the last case (0x10) ends in break: one more back-out copy kept apart as the client's 0x600305 (F6); left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 353)
@@ -4481,7 +4481,7 @@ void RegistrationInterface::Unknown_603B20()
 **	  byte table 0x602B38). Each request's failure shows 0x5FB890's box inlined, then 0x5F86F0 (states 1 / 0 with
 **	  +0x11B / +0x11D, or 0x17) or the previous state (0x5F89F0 inlined, or called); cases 0xB / 0xF / 0x10 go to the
 **	  next login step with 0x5F2A80 (0, 0) instead. 0xB85EE4 'EB-BETA' and 0xB85EF0 '2184' (atoi'd against the
-**	  game features' ids, and 0x7D7E10's third argument) are defined above it, after the last assert of the file.
+**	  game features' ids, and 0x7D7E10's third argument) are defined with the product ids near the top.
 **	- All 19 callers of 0x5F86F0 call it out of line; ours inlines it into 0x600000 (auto-inline). #pragma
 **	  auto_inline(off) around its definition (on the blank lines 1903 / 1921, no line moves) raised 0x600000's
 **	  similarity 0.15 -> 0.18 but lowered 0x5FBD30's 0.38 -> 0.35 and 0x5F1A10's 0.13 -> 0.11: not kept.
