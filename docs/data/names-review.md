@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13522 | 2925 |
+| 2 | one namer's description of what it is or does | 13528 | 2925 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16216 | 4217 |
 
 ## For review (score 3 and below)
@@ -5644,7 +5644,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5C` | `app/client/sclient_views.h:669` | untagged neutral name |
 | 1 | `Unknown60` | `app/client/sclient_views.h:670` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/sclient_views.h:671` | untagged neutral name |
-| 1 | `Unknown_7FFEA0` | `app/client/scriptedmovie.cpp:33` | neutral (D10): std::sort's order (0x8099B0) |
 | 1 | `Unknown_B07C3C` | `app/client/scriptedmovie.cpp:117` | neutral (D10) |
 | 1 | `Unknown_B07C40` | `app/client/scriptedmovie.cpp:118` | neutral (D10) |
 | 1 | `Unknown_B07C44` | `app/client/scriptedmovie.cpp:119` | neutral (D10) |
@@ -12628,22 +12627,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/unknown_7dfed0.h:38` | untagged neutral name |
 | 1 | `Sub14CUnknown18Class` | `app/client/unknown_7dfed0.h:40` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/unknown_7dfed0.h:40` | untagged neutral name |
-| 1 | `Sub14CUnknown18Class` | `app/client/unknown_7e1e40.cpp:4` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/unknown_7e1e40.cpp:5` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/unknown_7e1e40.cpp:6` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/unknown_7e1e40.cpp:6` | untagged neutral name |
-| 1 | `Unknown35` | `app/client/unknown_7e1e40.cpp:6` | untagged neutral name |
-| 1 | `Unknown38` | `app/client/unknown_7e1e40.cpp:6` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/unknown_7e1e40.cpp:6` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/unknown_7e1e40.cpp:12` | untagged neutral name |
-| 1 | `Unknown_7E2080` | `app/client/unknown_7e1e40.cpp:30` | untagged neutral name |
-| 1 | `Unknown_7E21F0` | `app/client/unknown_7e1e40.cpp:32` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/unknown_7e1e40.cpp:33` | untagged neutral name |
-| 1 | `Unknown08` | `app/client/unknown_7e1e40.cpp:92` | untagged neutral name |
-| 1 | `IID_IUnknown` | `app/client/unknown_7e1e40.cpp:113` | untagged neutral name |
-| 1 | `Unknown_7E3090` | `app/client/unknown_7e1e40.cpp:189` | untagged neutral name |
-| 1 | `IUnknown` | `app/client/unknown_7e1e40.cpp:252` | untagged neutral name |
-| 1 | `Unknown_5F00E0` | `app/client/unknown_7e1e40.cpp:308` | untagged neutral name |
+| 1 | `Unknown_BA101C` | `app/client/unknown_7e1e40.cpp:5` | neutral (D10), unread |
+| 1 | `Sub14CUnknown18Class` | `app/client/unknown_7e1e40.cpp:7` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/unknown_7e1e40.cpp:8` | untagged neutral name |
+| 1 | `Unknown30` | `app/client/unknown_7e1e40.cpp:9` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/unknown_7e1e40.cpp:9` | untagged neutral name |
+| 1 | `Unknown35` | `app/client/unknown_7e1e40.cpp:9` | untagged neutral name |
+| 1 | `Unknown38` | `app/client/unknown_7e1e40.cpp:9` | untagged neutral name |
+| 1 | `Unknown3C` | `app/client/unknown_7e1e40.cpp:9` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/unknown_7e1e40.cpp:15` | untagged neutral name |
+| 1 | `Unknown_7E2080` | `app/client/unknown_7e1e40.cpp:33` | untagged neutral name |
+| 1 | `Unknown_7E21F0` | `app/client/unknown_7e1e40.cpp:35` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/unknown_7e1e40.cpp:36` | untagged neutral name |
+| 1 | `Unknown08` | `app/client/unknown_7e1e40.cpp:95` | untagged neutral name |
+| 1 | `IID_IUnknown` | `app/client/unknown_7e1e40.cpp:116` | untagged neutral name |
+| 1 | `Unknown_7E3090` | `app/client/unknown_7e1e40.cpp:192` | untagged neutral name |
+| 1 | `IUnknown` | `app/client/unknown_7e1e40.cpp:255` | untagged neutral name |
+| 1 | `Unknown_5F00E0` | `app/client/unknown_7e1e40.cpp:311` | untagged neutral name |
 | 1 | `unknown_7e1e40.h` | `app/client/unknown_7e1e40.h:4` | PROVISIONAL (D137) |
 | 1 | `Sub14CUnknown18Class` | `app/client/unknown_7e1e40.h:13` | neutral (D10) |
 | 1 | `IUnknown` | `app/client/unknown_7e1e40.h:29` | untagged neutral name |
@@ -13792,27 +13792,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkclickindicator` | `app/packets/pkclickindicator.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown0D` | `app/packets/pkclickindicator.h:33` | untagged neutral name |
 | 1 | `pkclientavatar` | `app/packets/pkclientavatar.h:16` | provisional, pk + its first named class's name |
-| 1 | `unknown10` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
-| 1 | `unknown0c` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkclientchat.cpp:96` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkclientchat.cpp:97` | untagged neutral name |
-| 1 | `Unknown44` | `app/packets/pkclientchat.cpp:98` | untagged neutral name |
-| 1 | `Unknown48` | `app/packets/pkclientchat.cpp:99` | untagged neutral name |
-| 1 | `Unknown4C` | `app/packets/pkclientchat.cpp:100` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkclientchat.cpp:113` | untagged neutral name |
-| 1 | `Unknown24` | `app/packets/pkclientchat.cpp:114` | untagged neutral name |
-| 1 | `Unknown34` | `app/packets/pkclientchat.cpp:115` | untagged neutral name |
-| 1 | `ClientChatRequestPacketClass::Unknown_878D90` | `app/packets/pkclientchat.cpp:132` | neutral |
-| 1 | `Unknown04` | `app/packets/pkclientchat.cpp:135` | untagged neutral name |
-| 1 | `Unknown74` | `app/packets/pkclientchat.cpp:170` | untagged neutral name |
-| 1 | `Unknown78` | `app/packets/pkclientchat.cpp:171` | untagged neutral name |
-| 1 | `Unknown7C` | `app/packets/pkclientchat.cpp:172` | untagged neutral name |
-| 1 | `Unknown54` | `app/packets/pkclientchat.cpp:190` | untagged neutral name |
-| 1 | `Unknown64` | `app/packets/pkclientchat.cpp:191` | untagged neutral name |
-| 1 | `Unknown20` | `app/packets/pkclientchat.cpp:256` | untagged neutral name |
-| 1 | `Unknown30` | `app/packets/pkclientchat.cpp:265` | untagged neutral name |
-| 1 | `Add_Unknown20` | `app/packets/pkclientchat.cpp:306` | untagged neutral name |
-| 1 | `Add_Unknown30` | `app/packets/pkclientchat.cpp:311` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pkclientchat.cpp:94` | untagged neutral name |
+| 1 | `unknown0c` | `app/packets/pkclientchat.cpp:94` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkclientchat.cpp:96` | untagged neutral name |
+| 1 | `Unknown44` | `app/packets/pkclientchat.cpp:97` | untagged neutral name |
+| 1 | `Unknown48` | `app/packets/pkclientchat.cpp:98` | untagged neutral name |
+| 1 | `Unknown4C` | `app/packets/pkclientchat.cpp:99` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pkclientchat.cpp:112` | untagged neutral name |
+| 1 | `Unknown24` | `app/packets/pkclientchat.cpp:113` | untagged neutral name |
+| 1 | `Unknown34` | `app/packets/pkclientchat.cpp:114` | untagged neutral name |
+| 1 | `ClientChatRequestPacketClass::Unknown_878D90` | `app/packets/pkclientchat.cpp:131` | neutral |
+| 1 | `Unknown04` | `app/packets/pkclientchat.cpp:134` | untagged neutral name |
+| 1 | `Unknown74` | `app/packets/pkclientchat.cpp:169` | untagged neutral name |
+| 1 | `Unknown78` | `app/packets/pkclientchat.cpp:170` | untagged neutral name |
+| 1 | `Unknown7C` | `app/packets/pkclientchat.cpp:171` | untagged neutral name |
+| 1 | `Unknown54` | `app/packets/pkclientchat.cpp:189` | untagged neutral name |
+| 1 | `Unknown64` | `app/packets/pkclientchat.cpp:190` | untagged neutral name |
+| 1 | `Unknown20` | `app/packets/pkclientchat.cpp:255` | untagged neutral name |
+| 1 | `Unknown30` | `app/packets/pkclientchat.cpp:264` | untagged neutral name |
+| 1 | `Add_Unknown20` | `app/packets/pkclientchat.cpp:305` | untagged neutral name |
+| 1 | `Add_Unknown30` | `app/packets/pkclientchat.cpp:310` | untagged neutral name |
 | 1 | `pkclientchat` | `app/packets/pkclientchat.h:16` | provisional, pk + the object's chat classes (CLIENT_CHAT 51 first) |
 | 1 | `unknown10` | `app/packets/pkclientchat.h:58` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkclientchat.h:58` | untagged neutral name |
@@ -20115,7 +20115,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ChatCommandHelp` | `app/client/sclient.cpp:2494` | 0x745FF0's '/chat' help lines |
 | 2 | `LogoffCommandStruct` | `app/client/sclient.cpp:2501` | what 0x74ABC0 does with an entry |
 | 2 | `LogoffCommands` | `app/client/sclient.cpp:2502` | what 0x74ABC0 sends for them |
-| 2 | `CampCommands` | `app/client/sclient.cpp:2504` | the command 0x74ABC0 refuses |
+| 2 | `CampCommands` | `app/client/sclient.cpp:2504` | the command 0x74ABC0 refuses (client .data 0xB98138, one entry: 244 + 244/5 up to the literals) |
 | 2 | `red` | `app/client/sclient.cpp:2903` | builder |
 | 2 | `Unknown_Player_Avatar` | `app/client/sclient.cpp:3201` | what it does (the callers pass Get_Avatar_ID()) |
 | 2 | `packet` | `app/client/sclient.cpp:3417` | builder |
@@ -20449,8 +20449,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CameraList` | `app/client/scriptedmovie.h:131` | builder: the asserts' 'CameraList[CurrentCameraIndex]' |
 | 2 | `DecalMaterialManager` | `app/client/scriptedmovie.h:140` | builder: parameter of Unknown140 |
 | 2 | `Effects` | `app/client/scriptedmovie.h:141` | what it holds |
+| 2 | `Script_Line_Order` | `app/client/scriptedmovieline.cpp:84` | builder: std::sort's order (0x8099B0); was Unknown_7FFEA0 |
+| 2 | `first` | `app/client/scriptedmovieline.cpp:84` | builder: parameter of Script_Line_Order |
+| 2 | `second` | `app/client/scriptedmovieline.cpp:84` | builder: parameter of Script_Line_Order |
 | 2 | `Frame` | `app/client/scriptedmovieline.h:17` | what the order compares |
 | 2 | `Text` | `app/client/scriptedmovieline.h:18` | what it holds |
+| 2 | `Script_Line_Order` | `app/client/scriptedmovieline.h:23` | builder: std::sort's order (0x8099B0); was Unknown_7FFEA0 |
+| 2 | `first` | `app/client/scriptedmovieline.h:23` | builder: parameter of Script_Line_Order |
+| 2 | `second` | `app/client/scriptedmovieline.h:23` | builder: parameter of Script_Line_Order |
 | 2 | `clamped` | `app/client/ship_pip.cpp:339` | builder: the distance clamped to the range |
 | 2 | `q` | `app/client/ship_pip.cpp:386` | builder |
 | 2 | `inverse` | `app/client/ship_pip.cpp:387` | builder |
@@ -24993,15 +24999,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkclientavatar.cpp:28` | builder: parameter of ClientAvatarPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkclientavatar.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkclientavatar.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:83` | builder: parameter of ClientChatPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:162` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:162` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:238` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:238` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:316` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:316` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:362` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:362` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:82` | builder: parameter of ClientChatPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:161` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:161` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:237` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:237` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:315` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:315` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.cpp:361` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.cpp:361` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
 | 2 | `ClientChatTypeEnum` | `app/packets/pkclientchat.h:22` | builder: the name table 0xBB363C (ClientChatPacketClass::Type) |
 | 2 | `CLIENT_CHAT_TO_TARGET` | `app/packets/pkclientchat.h:24` | builder: 'To_Target' of 0xBB363C |
 | 2 | `CLIENT_CHAT_TO_GROUP` | `app/packets/pkclientchat.h:25` | builder: 'To_Group' of 0xBB363C |
@@ -25877,7 +25883,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkmoderequest.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkmoderequest.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `Mode` | `app/packets/pkmoderequest.h:33` | gen: the client's Print text 'Mode=' |
-| 2 | `buffer` | `app/packets/pkmove.cpp:47` | builder: parameter of MovementPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmove.cpp:46` | builder: parameter of MovementPacketClass::Get_Debug_String |
 | 2 | `MoveTypeEnum` | `app/packets/pkmove.h:22` | builder: the name table 0xBB56F4 (MovementPacketClass::MoveType) |
 | 2 | `MOVE_TYPE_FORWARD` | `app/packets/pkmove.h:24` | builder: 'Move_Forward' of 0xBB56F4 |
 | 2 | `MOVE_TYPE_BACKWARD` | `app/packets/pkmove.h:25` | builder: 'Move_Backward' of 0xBB56F4 |

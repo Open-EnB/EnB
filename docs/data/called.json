@@ -2944,9 +2944,6 @@
 "data:?Display_Window@@3HA": [
 "0xBDADB8"
 ],
-"data:?DopplerEnabled@@3_NA": [
-"0xC404F8"
-],
 "data:?DragHoldTime@@3HA": [
 "0xB8D444"
 ],
@@ -3905,6 +3902,9 @@
 ],
 "data:?_TheWritingFileFactory@@3PAVFileFactoryClass@@A": [
 "0xBC77E4"
+],
+"data:?_UnknownDopplerFlag@Sound3DClass@@2_NA": [
+"0xC404F8"
 ],
 "data:?_UnknownInvalidationTime@TextureLoader@@2IA": [
 "0xC01290"
