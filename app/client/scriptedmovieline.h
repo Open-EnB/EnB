@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\scriptedmovieline.h, one line of the scripted movie's script
-// (the object between option.cpp and scriptedmovie.cpp, client 0x7FFC50-0x7FFE9F, no __FILE__; the file's name is
+// (the object between option.cpp and scriptedmovie.cpp, client 0x7FFC50-0x80009F, no __FILE__; the file's name is
 // provisional, NAME 1). Moved out of sclient.h (LC1, 2026-10-31, D137), where it was two classes
 // (ScriptedMovieLineClass and ScriptedMovieParamsClass: the dispatcher 0x803310 passes the line itself to 0x7FFD30).
 #ifndef SCRIPTEDMOVIELINE_H  // NAME 1 [scriptedmovieline.h]: provisional header name
@@ -18,5 +18,8 @@ public:
 	char *Text;											// +0x04: the command line  // NAME 2: what it holds
 	char *Cursor;									// +0x08: the cursor (0x7FFCB0 sets it to the text; 0x7FFD30 / 0x7FFDC0 move it)	// NAME 3 agree qwen+sonnet; was Unknown08
 };
+
+// 0x7FFEA0: by frame; within a frame the objects and lights are made first (std::sort's order, 0x8099B0)
+bool Unknown_7FFEA0(ScriptedMovieLineClass *a, ScriptedMovieLineClass *b);	// NAME 1: neutral (D10): std::sort's order (0x8099B0)
 
 #endif // SCRIPTEDMOVIELINE_H
