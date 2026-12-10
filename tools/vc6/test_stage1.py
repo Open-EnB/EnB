@@ -43,6 +43,38 @@ class Stage1Objects(unittest.TestCase):
                 build.exact_objects = real
 
 
+class Stage1BySource(unittest.TestCase):
+    def test_tree(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo, tree = os.path.join(d, 'repo'), os.path.join(d, 'tree')
+            out = os.path.join(repo, 'build')
+            for root, text in ((repo, 'x'), (tree, 'x')):
+                for n in ('a.cpp', 'b.cpp', 'c.cpp'):
+                    os.makedirs(os.path.join(root, 'app', 'client'), exist_ok=True)
+                    open(os.path.join(root, 'app', 'client', n), 'w').write(text)
+                os.makedirs(os.path.join(root, 'tools', 'vc6'), exist_ok=True)
+                open(os.path.join(root, 'tools', 'vc6', 'build.py'), 'w').write('')
+            open(os.path.join(tree, 'app', 'client', 'b.cpp'), 'w').write('old')     # the stand-in's source
+            ours = [os.path.join(out, 'app', 'obj', n + '.obj') for n in ('a', 'b', 'c')]
+            for p in ours:
+                obj(p, 1, b'same')
+            for n in ('a', 'b', 'c'):                                  # a tree elsewhere: every object differs
+                obj(os.path.join(tree, 'build', 'app', 'obj', n + '.obj'), 3, b'path-' + n.encode())
+            saved = build.exact_objects, build.REPO, build.I.dest
+            build.exact_objects = lambda o: ours
+            build.REPO = repo
+            build.I.dest = lambda lib: os.path.join(repo, lib)
+            try:
+                pairs = build.stage1_objects(out, tree)
+                self.assertEqual([(os.path.basename(a), b) for a, b in pairs], [('b.obj', ours[1])])
+                open(os.path.join(tree, 'app', 'client', 'x.h'), 'w').write('h')
+                open(os.path.join(repo, 'app', 'client', 'x.h'), 'w').write('H')
+                with self.assertRaises(SystemExit):                    # a header differs: refused
+                    build.stage1_objects(out, tree)
+            finally:
+                build.exact_objects, build.REPO, build.I.dest = saved
+
+
 class SlotRule(unittest.TestCase):
     def test_slot_of(self):
         # LINK 6.00's full incremental link, measured (binary.md 5.15 step 1): literal and plain .data slots

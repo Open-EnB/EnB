@@ -861,26 +861,65 @@ def exact_inputs(out):
     return res, lower
 
 
-# The two-stage exact link (D313, docs/binary.md 5.15): retail is a full incremental link of 2004-02-05 updated by
-# one incremental link on 2004-03-17. --stage1 DIR names an out folder (DIR/<lib>/obj/<stem>.obj) holding the
-# 2004-02-05 forms of the objects the update recompiled (a build of the branch build/2004-02-05); every object of
-# exact_order that DIR holds in another form (the COFF time stamp aside) is linked in stage 1 instead of ours, with
-# /incremental:yes over the same command line; stage 2 puts ours back (touched, so LINK sees them changed) and links
-# again over stage 1's .ilk, as retail's update did (the update rewrites the map; stage 1's is kept as stage1.map,
-# its log as link1.log).
+# The two-stage exact link (D313, D314, docs/binary.md 5.15): retail is a full incremental link of 2004-02-05 updated
+# by one incremental link on 2004-03-17. --stage1 names the stage-1 tree, a checkout of the branch build/2004-02-05
+# built there (its objects in TREE/build/<lib>/obj/): the objects of exact_order whose source file (.cpp / .c) differs
+# between that tree and ours are linked in stage 1 from TREE's build, with /incremental:yes over the same command line;
+# stage 2 puts ours back (touched, so LINK sees them changed) and links again over stage 1's .ilk, as retail's update
+# did (the update rewrites the map; stage 1's is kept as stage1.map, its log as link1.log). The choice goes by source,
+# not by object bytes: a tree at another path length compiles some objects differently (D311). A folder without the
+# repository's files (an out folder, DIR/<lib>/obj/) gives instead the objects it holds in another form (the COFF stamp aside).
 def _obj_body(path):
     b = open(path, 'rb').read()
     return b[:4] + b[8:]
 
 
 def stage1_objects(out, stage1):
-    """[(stage-1 object, ours)] for the objects of exact_order that stage1 holds in another form."""
-    pairs = []
+    """[(stage-1 object, ours)] for client-exact's stage 1 (see above)."""
+    tree = os.path.abspath(stage1)
+    s1out = os.path.join(tree, 'build') if os.path.isdir(os.path.join(tree, 'build')) else tree
+    ours = {}
     for f in exact_objects(out):
-        lib = os.path.basename(os.path.dirname(os.path.dirname(f)))
-        s1 = os.path.join(stage1, lib, 'obj', os.path.basename(f))
-        if os.path.exists(s1) and _obj_body(s1) != _obj_body(f):
-            pairs.append((s1, f))
+        ours[(os.path.basename(os.path.dirname(os.path.dirname(f))), os.path.splitext(os.path.basename(f))[0].lower())] = f
+    libs = sorted({lib for lib, _ in ours})
+    src_dirs = [(lib, I.dest(lib), os.path.join(tree, os.path.relpath(I.dest(lib), REPO))) for lib in libs]
+    by_source = os.path.exists(os.path.join(tree, 'tools', 'vc6', 'build.py'))     # a checkout, not an out folder
+    pairs, headers, only = [], [], []
+    if by_source:
+        for lib, mine, theirs in src_dirs:
+            for root, _, files in os.walk(mine):
+                for name in files:
+                    if not name.lower().endswith(('.cpp', '.c', '.h', '.hpp', '.inl')):
+                        continue
+                    p = os.path.join(root, name)
+                    q = os.path.join(theirs, os.path.relpath(p, mine))
+                    if not os.path.exists(q):
+                        only.append(os.path.relpath(p, REPO))
+                        continue
+                    if open(p, 'rb').read() == open(q, 'rb').read():
+                        continue
+                    if not name.lower().endswith(('.cpp', '.c')):
+                        headers.append(os.path.relpath(p, REPO))
+                        continue
+                    key = (lib, os.path.splitext(name)[0].lower())
+                    if key not in ours:
+                        continue
+                    s1 = os.path.join(s1out, lib, 'obj', os.path.basename(ours[key]))
+                    if not os.path.exists(s1):
+                        raise SystemExit(f'--stage1 {tree}: {os.path.relpath(p, REPO)} differs but {s1} is not built '
+                                         f'(build.py build --lib {lib} in that tree first)')
+                    pairs.append((s1, ours[key]))
+        if headers:
+            raise SystemExit(f'--stage1 {tree}: headers differ ({", ".join(headers[:5])}): the objects including '
+                             'them cannot be told by source')
+        if only:
+            print(f'--stage1: {len(only)} source file(s) only in our tree, linked as ours in stage 1 '
+                  f'({", ".join(only[:3])})')
+    else:
+        for (lib, _), f in sorted(ours.items()):
+            s1 = os.path.join(s1out, lib, 'obj', os.path.basename(f))
+            if os.path.exists(s1) and _obj_body(s1) != _obj_body(f):
+                pairs.append((s1, f))
     if not pairs:
         raise SystemExit(f'--stage1 {stage1}: no object of the exact order differs from ours')
     return pairs
@@ -1139,10 +1178,11 @@ def main():
                     help='link: a linker option added after ours, e.g. --link-flag=-incremental:yes (repeatable; with --tag; write - for /: Git Bash turns a leading / into a path)')
     ap.add_argument('--objs', metavar='LIST', help='link: a file listing object files (relative to --out, e.g. app/obj/x.obj) put on the link line in its order before the libraries; with --tag (a trial link)')
     ap.add_argument('--tag', help='link: write to programs/<name>-TAG/ (a trial link; the one client build stays)')
-    ap.add_argument('--stage1', metavar='DIR',
-                    help='link client-exact in two stages (binary.md 5.15): stage 1 with the objects DIR/<lib>/obj/ '
-                         'holds in another form (the 2004-02-05 stand-ins, a build of build/2004-02-05), '
-                         '/incremental:yes; stage 2 ours over its .ilk, as retail\'s 2004-03-17 update')
+    ap.add_argument('--stage1', metavar='TREE',
+                    help='link client-exact in two stages (binary.md 5.15): stage 1 with the objects whose sources differ '
+                         'in DIR, a built checkout of build/2004-02-05 (DIR/build/<lib>/obj/), /incremental:yes; '
+                         'stage 2 ours over its .ilk, as retail\'s 2004-03-17 update (a DIR without sources: the '
+                         'objects DIR/<lib>/obj/ holds in another form)')
     ap.add_argument('--no-deploy', action='store_true', help='link: no effect (no program deploys); kept for old callers')
     ap.add_argument('--allow-dirty', action='store_true',
                     help='build even if a library has uncommitted changes')

@@ -1276,17 +1276,16 @@ where LINK's hash put the February decorated names, so candidate old signatures 
 inserted or replaced; `.work/olddirlock.py`) gave no near hit: the names hold placeholders (`Unknown_DirLockStruct`,
 class names at NAME 2 / 3), so no candidate can hit until those are the client's. The appended slots have no window.
 
-**Reopened for `.data` (D313).** The three steps below are measured; their scripts: `.work/TS/inclink.py` and
-`.work/TS/inclink_rule.py` (step 1, a synthetic program on the workstation's VC6 with the app's flags and the exact
-build's link options), `tools/re/stage1data.py` (step 2), `build.py link --program client-exact --stage1 DIR` (step 3).
+**Reopened for `.data` (D313).** The three steps below are measured with `tools/vc6/inclink.py` (step 1, a synthetic program
+on the workstation's VC6 with the app's flags and the exact build's link options), `tools/re/stage1data.py` (step 2)
+and `build.py link --program client-exact --stage1 TREE` (step 3).
 
 **Step 1: LINK 6.00's incremental update of `.data`.** Measured on a synthetic program (six objects; one, `a.cpp`,
 recompiled in a changed form and linked again over the `.ilk`):
 - *The full incremental link* gives every `.data` contribution a slot of **up4(S + S/5)**, S its size: an object's
   plain `.data` section (S = 24, 32, 92, 428, 1,024, 4,012 give 28, 40, 112, 516, 1,228, 4,816) and each string-literal
   COMDAT (S = 4, 9, 12, 13, 19, 20, 31, 33, 39 give 4, 12, 16, 16, 24, 24, 40, 40, 48). An object's literals follow
-  its plain `.data` in its own section order (VC6: the reverse of their first use in the source). The brief's
-  "S + S/5" holds; it is not `.text`'s up16(S + S/4).
+  its plain `.data` in its own section order (VC6: the reverse of their first use in the source). Not `.text`'s up16(S + S/4).
 - *A recompiled object's plain `.data`* stays at its old slot when it fits (100 to 104 ints in a 516-byte slot); the
   slot's rest becomes free space. When it does not fit (100 to 200 ints) it moves to free space and its old slot is
   freed (the update's next literal took it).
@@ -1328,14 +1327,16 @@ each, at 0xB6EA28 and 0xB70A60, placed by best fit): the stand-in keeps them in 
 (#83, #82); left out, stage 1 gives them to the later objects and `.data` moves on by 8 at chat_window and 16 more at
 client.obj.
 
-**Step 3: the two-stage exact build.** `build.py link --program client-exact --stage1 DIR` links stage 1 with the
-objects DIR/<lib>/obj/ holds in another form, then stage 2 with ours over the `.ilk` (`imageloop.py --stage1 DIR`
-runs it). The stand-in for ui_registration is `stage1data.py standin`'s output: today's source with 190 literals
+**Step 3: the two-stage exact build.** `build.py link --program client-exact --stage1 TREE` (TREE: a checkout of
+build/2004-02-05 with app built there) links stage 1 with TREE's objects of the sources that differ from ours, then
+stage 2 with ours over the `.ilk` (`imageloop.py --stage1 TREE` runs it). By source, not by object bytes: a checkout at
+another path length compiled 93 of app's objects differently (D311), and its ui_registration.obj, unequal to ours,
+gave the same image. The stand-in for ui_registration is `stage1data.py standin`'s output: today's source with 190 literals
 given placeholders of their old lengths (three assert macros written out so their `#expr` text can change, `__FILE__`
 through `#line`), and the plain `.data` 8 bytes shorter (`Unknown_B85ED8` read as `Unknown_B85EDC`: its 4 bytes and
 `RegistrationPages`' alignment pad; its `"-"` is inpkeys.obj's; which 8 bytes the old object lacked is not evidenced).
 Its code is today's to the byte count: the map's `.text` and `.rdata` symbols sit where the one-link build puts them,
-and the thunk table keeps its length. Result against EA's client (the one-link build first):
+and the first `.text` byte the two builds differ in is 0x42A269, past the thunk table and its reserve (to 0x429630). Result against EA's client (the one-link build first):
 
 | Figure | One link | Two stages |
 |---|---|---|
@@ -1346,7 +1347,8 @@ and the thunk table keeps its length. Result against EA's client (the one-link b
 
 `.text` equal bytes move by -177 (947,780 to 947,603): 62,393 `.text` bytes change between the two builds with no
 symbol moved (references into `.data` from ui_registration on), in code still displaced (the `.text` front). What `.data` still differs: 3,370 bytes inside
-the client's pointer dwords (1,327 into `.text`, 330 into `.rdata`, 71 into `.data`) and 923 others, 811 of them in
-0xBD0000-0xBD4000 at -8. The update's other changes (main.cpp's WinMain area, pkdirlock's DirLock constructors,
-Packet_0074Class's constructors) are left in their final form in stage 1: they are `.text` questions (§5's table);
-what their absence costs is in `.text` and not measured here.
+the client's pointer dwords (1,327 into `.text`, 330 into `.rdata`, 71 into `.data`) and 923 others, 811 of them in 0xBD0000-0xBD4000 at -8 (LIBCMT's
+data from 0xBD0160; already -8 under the one-link build's +80 level: the next `.data` correction). The update's other changes (main.cpp's WinMain area, pkdirlock's DirLock constructors,
+Packet_0074Class's constructors) are left in their final form in stage 1: they are `.text` questions (§5's table): with the final
+`.text` symbols where the one-link build has them, their cost is §5's marks (48 slots, 22 guests, 7 thunks, under 30 KB),
+not measurable apart while the `.text` front is displaced.
