@@ -19013,6 +19013,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `section` | `app/client/icon.h:16` | builder: parameter of IconClass |
 | 2 | `Get_Texture` | `app/client/icon.h:19` | WW3D's Get_ / Peek_ convention for what it does |
 | 2 | `Peek_Texture` | `app/client/icon.h:20` | WW3D's Get_ / Peek_ convention for what it does |
+| 2 | `fog_range` | `app/client/influence.cpp:291` | builder |
 | 2 | `view` | `app/client/influence.cpp:395` | builder: the space client's MainView |
 | 2 | `influence.h` | `app/client/influence.h:19` | d24: header name assumed from the client's influence.cpp |
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
