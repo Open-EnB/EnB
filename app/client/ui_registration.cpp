@@ -149,7 +149,7 @@ static const char *PaymentTypeTexts[] = {  // NAME 1 [PaymentTypeTexts]: client 
 	"EA accepts personal checks for payment for your Earth & Beyond account.  To pay by check, you must contact a customer service representative.",
 	0
 };
-
+extern const int Unknown_AF6ED8[32] = { 16, 16, 40, 2, 2, 4, 50, 4, 4, 14, 19, 19, 50, 50, 50, 50, 2, 20, 10, 3, 15, 15, 16, 2, 15, 20, 2, 4, 30, 18, 13, 44 };  // NAME 1 [Unknown_AF6ED8]: client .rdata 0xAF6ED8, read by no code (field sizes?); external linkage: VC6 emits no unreferenced file static
 static const int DaysInMonth[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };  // NAME 1 [DaysInMonth]: client .rdata 0xAF6F58 (0x5F9460)
 
 #include "..\shared\ro_funcs.h"
