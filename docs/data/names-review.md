@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13534 | 2925 |
+| 2 | one namer's description of what it is or does | 13535 | 2925 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4217 |
 
 ## For review (score 3 and below)
@@ -19044,6 +19044,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `section` | `app/client/icon.h:16` | builder: parameter of IconClass |
 | 2 | `Get_Texture` | `app/client/icon.h:19` | WW3D's Get_ / Peek_ convention for what it does |
 | 2 | `Peek_Texture` | `app/client/icon.h:20` | WW3D's Get_ / Peek_ convention for what it does |
+| 2 | `fog_range` | `app/client/influence.cpp:291` | builder |
 | 2 | `view` | `app/client/influence.cpp:395` | builder: the space client's MainView |
 | 2 | `influence.h` | `app/client/influence.h:19` | d24: header name assumed from the client's influence.cpp |
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
