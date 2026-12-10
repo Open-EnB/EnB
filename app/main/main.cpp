@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "..\..\wwlib\Except.h"
 #include "ww3d.h"
+#include "hanim.h"	// NamedPivotMapClass::WeightInfoStruct: this object owns its ??_E 0x42A100 and destructor 0x445510 (notes, TS3)
 #include "WWAudio.h"
 #include "..\kernel\kernel.h"
 #include "main.h"
