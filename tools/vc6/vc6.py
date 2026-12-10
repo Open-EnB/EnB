@@ -34,6 +34,9 @@ the Windows version and the address space's layout made no difference). vm_lock 
 machine: every tree's job on it shares one subst E: and one WORK; the threads of the holding process share it, so one
 job compiles in parallel (ENB_VC6_JOBS cl processes, default half the logical cores: local_hosts(), build.py's split),
 the alias junction and subst then made in Python (_local_alias). pool_lease (--pool K) leases nothing.
+Experiments only (EV1, 2026-12-09; off by default): ENB_VC6_EXP_ROOT_LEN=N spells the root N characters long
+(4..~200) in the variables ENB_VC6_EXP_ROOT_VARS names (INCLUDE, LIB, PATH, MSDEVDIR, MSVCDIR; default all), every
+entry otherwise as the default's; `python vc6.py exp-cleanup` removes its junctions and subst (exp_root_alias()).
 """
 import argparse
 import io
@@ -181,12 +184,132 @@ def vc_env_lines():
     what VCVARS32 sets on a VM's SSH session (INCLUDE and LIB empty before it), through vc_root_alias()."""
     if not LOCAL or os.path.normcase(VC6_ROOT) == os.path.normcase(VM_VC6_ROOT):
         return [f'call "{VCVARS}" >nul']
-    p = vc_root_alias()
-    return [f'set MSDevDir={p}\\Common\\msdev98',
-            f'set MSVCDir={p}\\VC98',
-            f'set PATH={p}\\Common\\msdev98\\BIN;{p}\\VC98\\BIN;{p}\\Common\\TOOLS\\WINNT;{p}\\Common\\TOOLS;%PATH%',
-            f'set INCLUDE={p}\\VC98\\ATL\\INCLUDE;{p}\\VC98\\INCLUDE;{p}\\VC98\\MFC\\INCLUDE;',
-            f'set LIB={p}\\VC98\\LIB;{p}\\VC98\\MFC\\LIB;']
+    d = vc_root_alias()
+    n = exp_root_len()
+    x = exp_root_alias(n) if n is not None else d
+    vs = exp_root_vars() if n is not None else set()
+    r = {v: (x if v in vs else d) for v in EXP_VARS}
+    return [f'set MSDevDir={r["MSDEVDIR"]}\\Common\\msdev98',
+            f'set MSVCDir={r["MSVCDIR"]}\\VC98',
+            f'set PATH={r["PATH"]}\\Common\\msdev98\\BIN;{r["PATH"]}\\VC98\\BIN;{r["PATH"]}\\Common\\TOOLS\\WINNT;'
+            f'{r["PATH"]}\\Common\\TOOLS;%PATH%',
+            f'set INCLUDE={r["INCLUDE"]}\\VC98\\ATL\\INCLUDE;{r["INCLUDE"]}\\VC98\\INCLUDE;{r["INCLUDE"]}\\VC98\\MFC\\INCLUDE;',
+            f'set LIB={r["LIB"]}\\VC98\\LIB;{r["LIB"]}\\VC98\\MFC\\LIB;']
+
+
+# The experiment override (EV1, 2026-12-09; off by default, for measurements only): ENB_VC6_EXP_ROOT_LEN=N spells
+# the install root N characters long in the variables ENB_VC6_EXP_ROOT_VARS names (comma list of EXP_VARS, default
+# all), the others keeping vc_root_alias()'s 20. N >= len(WORK's 8.3 path) + 2: a junction WORK\<name>; 4 <= N
+# below that: a junction under WORK\exp_drive reached through `subst <ENB_VC6_EXP_DRIVE, default R>:`. Junction
+# names start with 'x' (never vc_root_alias()'s 'VS6'); exp_cleanup() removes them and the subst.
+EXP_ROOT_LEN_ENV = 'ENB_VC6_EXP_ROOT_LEN'
+EXP_ROOT_VARS_ENV = 'ENB_VC6_EXP_ROOT_VARS'
+EXP_DRIVE_ENV = 'ENB_VC6_EXP_DRIVE'
+EXP_VARS = ('INCLUDE', 'LIB', 'PATH', 'MSDEVDIR', 'MSVCDIR')
+EXP_DRIVE_DIR = 'exp_drive'
+
+
+def exp_root_len():
+    """ENB_VC6_EXP_ROOT_LEN as an int, None when unset (the default: no override)."""
+    v = os.environ.get(EXP_ROOT_LEN_ENV, '').strip()
+    return int(v) if v else None
+
+
+def exp_root_vars():
+    v = os.environ.get(EXP_ROOT_VARS_ENV, '').strip()
+    if not v:
+        return set(EXP_VARS)
+    got = {t.strip().upper() for t in v.split(',') if t.strip()}
+    bad = got - set(EXP_VARS)
+    if bad:
+        raise SystemExit(f'vc6: {EXP_ROOT_VARS_ENV} names {sorted(bad)}; known: {", ".join(EXP_VARS)}')
+    return got
+
+
+def exp_drive():
+    return (os.environ.get(EXP_DRIVE_ENV) or 'R').strip().rstrip(':').upper()[:1]
+
+
+def exp_root_plan(length, work_short, drive):
+    """(spelling, folder the junction goes in, junction name) for a root spelled LENGTH characters: pure."""
+    if length >= len(work_short) + 2:
+        name = ('xr' + '_' * length)[:length - len(work_short) - 1]
+        return work_short + '\\' + name, None, name
+    if length >= 4:
+        name = ('xr' + '_' * length)[:length - 3]
+        return f'{drive}:\\{name}', EXP_DRIVE_DIR, name
+    raise SystemExit(f'vc6: {EXP_ROOT_LEN_ENV}={length}: the shortest spelling is 4 characters (X:\\n)')
+
+
+_exp_aliases = {}
+
+
+def _ensure_junction(link, target):
+    try:
+        cur = os.path.normcase(os.path.abspath(os.readlink(link).replace('\\\\?\\', '')))
+    except OSError:
+        cur = None
+    if cur != os.path.normcase(os.path.abspath(target)):
+        if cur is not None or os.path.lexists(link):
+            subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
+        p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, target], capture_output=True, text=True)
+        if p.returncode:
+            raise SystemExit(f'vc6: mklink /J {link} {target} failed: {p.stdout}{p.stderr}')
+
+
+def exp_root_alias(length):
+    """The install root spelled LENGTH characters (the experiment override), its junction (and subst) made."""
+    if length not in _exp_aliases:
+        os.makedirs(WORK, exist_ok=True)
+        drive = exp_drive()
+        spelling, sub, name = exp_root_plan(length, _short_path(WORK), drive)
+        folder = WORK if sub is None else os.path.join(WORK, sub)
+        os.makedirs(folder, exist_ok=True)
+        _ensure_junction(os.path.join(folder, name), VC6_ROOT)
+        if sub is not None:
+            want = os.path.normcase(os.path.abspath(folder))
+            have = _subst_target(drive)
+            if have is None:
+                subprocess.run(['subst', drive + ':', folder], capture_output=True)
+            elif os.path.normcase(os.path.abspath(have)) != want:
+                raise SystemExit(f'vc6: {drive}: is substed to {have}, not {folder}; set {EXP_DRIVE_ENV}')
+            if not os.path.isdir(spelling + '\\VC98'):
+                raise SystemExit(f'vc6: {spelling} does not reach {VC6_ROOT}')
+        if len(spelling) != length:
+            raise SystemExit(f'vc6: {spelling} is not {length} characters')
+        _exp_aliases[length] = spelling
+    return _exp_aliases[length]
+
+
+def _subst_target(drive):
+    p = subprocess.run(['subst'], capture_output=True, text=True, encoding='latin1')
+    for line in p.stdout.splitlines():
+        if line.upper().startswith(drive + ':\\:'):
+            return line.split('=>', 1)[1].strip()
+    return None
+
+
+def exp_cleanup():
+    """Remove the experiment's junctions (WORK\\x*, WORK\\exp_drive) and its subst; vc_root_alias()'s stay."""
+    drive = exp_drive()
+    folder = os.path.join(WORK, EXP_DRIVE_DIR)
+    have = _subst_target(drive)
+    if have and os.path.normcase(os.path.abspath(have)) == os.path.normcase(os.path.abspath(folder)):
+        subprocess.run(['subst', drive + ':', '/D'], capture_output=True)
+    for d in (WORK, folder):
+        if os.path.isdir(d):
+            for n in os.listdir(d):
+                if n.startswith('x') and _is_junction(os.path.join(d, n)):
+                    subprocess.run(['cmd', '/c', 'rmdir', os.path.join(d, n)], capture_output=True)
+    if os.path.isdir(folder) and not os.listdir(folder):
+        os.rmdir(folder)
+
+
+def _is_junction(path):
+    try:
+        return bool(os.readlink(path))
+    except OSError:
+        return False
 
 
 SOURCE_EXT = ('.c', '.cpp', '.h', '.hpp', '.inl', '.inc', '.asm', '.def', '.rc', '.tlh', '.tli', '.dsp', '.dsw')
@@ -815,6 +938,7 @@ def main():
     r.add_argument('command')
     sub.add_parser('check')
     sub.add_parser('discover')
+    sub.add_parser('exp-cleanup')
     a = ap.parse_args()
     if a.cmd == 'compile':
         rc, text = compile_sources(a.sources, a.includes, a.defines, a.flags, a.out, a.sync)
@@ -829,6 +953,9 @@ def main():
             use_host(h)
             p = run_bat(['cl 2>&1 | findstr /i version', 'link 2>&1 | findstr /i version'])
             print(h, ' | '.join(l.strip() for l in (p.stdout + p.stderr).splitlines() if l.strip()))
+    if a.cmd == 'exp-cleanup':
+        exp_cleanup()
+        return
     if a.cmd == 'discover':
         discover()
 
