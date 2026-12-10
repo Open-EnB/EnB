@@ -17,12 +17,12 @@
 #include "..\..\wwmath\vector2.h"
 
 static DurationClass PulseTime(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 3 agree qwen+sonnet: what 0x665F20 does with it
-
+static float PulseSpeedMax = 15.0f;	// 0xB8CEC4  // NAME 1: what 0x665F20 clamps with it
+static float PulseSpeedMin = 3.0f;	// 0xB8CEC8  // NAME 1: what 0x665F20 clamps with it
 // 0x665180
 BuffDataClass::BuffDataClass() : IsPermanent(false), RemovalTime(0)
 {
 }
-
 // 0x6651C0
 void BuffDataClass::Set_Scrub_Type_Name(const std::string &name)
 {
@@ -206,10 +206,10 @@ void BuffGadgetClass::On_Frame_Update()
 		}
 	} else if (!Info.IsPermanent && left < DurationClass(PulseTime.Time * 1000)) {
 		float speed = (DurationClass(PulseTime.Time * 1000) - left).Get() * 0.0005f;
-		if (speed < 3.0f) {
-			speed = 3.0f;
-		} else if (speed > 15.0f) {
-			speed = 15.0f;
+		if (speed < PulseSpeedMin) {
+			speed = PulseSpeedMin;
+		} else if (speed > PulseSpeedMax) {
+			speed = PulseSpeedMax;
 		}
 		Unknown_BC += (int)speed * frame_time;
 		Set_Opacity((float)((cos(Unknown_BC) + 1.0) * 0.5));
