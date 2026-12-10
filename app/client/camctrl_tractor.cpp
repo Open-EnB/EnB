@@ -176,7 +176,7 @@ void TractorCameraControllerClass::Place_Module()
 	FAIL_IF(!ship) {
 		return;
 	}
-	float angle = The_Camera_Random.Get_Float() * (AngleSpread * (WWMATH_PI / 180.0f));
+	float angle = The_Camera_Random.Get_Float() * (AngleSpread * WWMATH_PI / 180.0f);
 	switch (The_Camera_Random(0, 1)) {
 		case 1:
 			angle = WWMATH_PI - angle;
