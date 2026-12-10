@@ -315,53 +315,6 @@ float HeightMapClass::Get_Height(const Vector3 &pos)
 	return (h11 - h10) * ty + (1.0f - tx) * (h00 - h10) + h10;
 }
 
-bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
-{
-	const Vector3 &min = boxtest.SweepMin;
-	const Vector3 &max = boxtest.SweepMax;
-	bool hit = false;
-	float half = (float)HalfSize;
-	float x0 = min.X / Spacing.X + half;  // NAME 2 builder
-	float y0 = min.Y / Spacing.Y + half;  // NAME 2 builder
-	float x1 = max.X / Spacing.X + half;  // NAME 2 builder
-	float y1 = max.Y / Spacing.Y + half;  // NAME 2 builder
-	int i0 = WWMath::Float_To_Long(floor(x0));
-	int j0 = WWMath::Float_To_Long(floor(y0));
-	int i1 = WWMath::Float_To_Long(ceil(x1));
-	int j1 = WWMath::Float_To_Long(ceil(y1));
-	for (int j = j0; j <= j1; j++) {
-		for (int i = i0; i <= i1; i++) {
-			Vector3 verts[4];
-			Vector3 normal;
-			TriClass tri;
-			tri.N = &normal;
-			verts[0].X = (float)(int)(i - HalfSize) * Spacing.X;
-			verts[0].Y = (float)(int)(j - HalfSize) * Spacing.Y;
-			verts[0].Z = Get_Height(i, j);
-			verts[1].X = verts[0].X + Spacing.X;
-			verts[1].Y = verts[0].Y;
-			verts[1].Z = Get_Height(i + 1, j);
-			verts[2].X = verts[0].X + Spacing.X;
-			verts[2].Y = verts[0].Y + Spacing.Y;
-			verts[2].Z = Get_Height(i + 1, j + 1);
-			verts[3].X = verts[0].X;
-			verts[3].Y = verts[0].Y + Spacing.Y;
-			verts[3].Z = Get_Height(i, j + 1);
-			tri.V[0] = &verts[0];
-			tri.V[1] = &verts[2];
-			tri.V[2] = &verts[3];
-			tri.Compute_Normal();
-			hit |= CollisionMath::Collide(boxtest.Box, boxtest.Move, tri, boxtest.Result);
-			tri.V[0] = &verts[0];
-			tri.V[1] = &verts[1];
-			tri.V[2] = &verts[2];
-			tri.Compute_Normal();
-			hit |= CollisionMath::Collide(boxtest.Box, boxtest.Move, tri, boxtest.Result);
-		}
-	}
-	return hit;
-}
-
 // NOT EXACT 0x4647C0: stack slots only (every instruction and the frame 0xB0 are the client's; 112 rows with another [ebp - n]). VIDTEST 0x403560 calls World_To_Grid for both points; that form, inlined, loses the (double)x0 the client shares between ceil and floor; the divisions keep it (attempts.csv 0x4647C0)
 bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 {
@@ -501,6 +454,53 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 				err_y += dist_x;
 				j += step_y;
 			}
+		}
+	}
+	return hit;
+}
+
+bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
+{
+	const Vector3 &min = boxtest.SweepMin;
+	const Vector3 &max = boxtest.SweepMax;
+	bool hit = false;
+	float half = (float)HalfSize;
+	float x0 = min.X / Spacing.X + half;  // NAME 2 builder
+	float y0 = min.Y / Spacing.Y + half;  // NAME 2 builder
+	float x1 = max.X / Spacing.X + half;  // NAME 2 builder
+	float y1 = max.Y / Spacing.Y + half;  // NAME 2 builder
+	int i0 = WWMath::Float_To_Long(floor(x0));
+	int j0 = WWMath::Float_To_Long(floor(y0));
+	int i1 = WWMath::Float_To_Long(ceil(x1));
+	int j1 = WWMath::Float_To_Long(ceil(y1));
+	for (int j = j0; j <= j1; j++) {
+		for (int i = i0; i <= i1; i++) {
+			Vector3 verts[4];
+			Vector3 normal;
+			TriClass tri;
+			tri.N = &normal;
+			verts[0].X = (float)(int)(i - HalfSize) * Spacing.X;
+			verts[0].Y = (float)(int)(j - HalfSize) * Spacing.Y;
+			verts[0].Z = Get_Height(i, j);
+			verts[1].X = verts[0].X + Spacing.X;
+			verts[1].Y = verts[0].Y;
+			verts[1].Z = Get_Height(i + 1, j);
+			verts[2].X = verts[0].X + Spacing.X;
+			verts[2].Y = verts[0].Y + Spacing.Y;
+			verts[2].Z = Get_Height(i + 1, j + 1);
+			verts[3].X = verts[0].X;
+			verts[3].Y = verts[0].Y + Spacing.Y;
+			verts[3].Z = Get_Height(i, j + 1);
+			tri.V[0] = &verts[0];
+			tri.V[1] = &verts[2];
+			tri.V[2] = &verts[3];
+			tri.Compute_Normal();
+			hit |= CollisionMath::Collide(boxtest.Box, boxtest.Move, tri, boxtest.Result);
+			tri.V[0] = &verts[0];
+			tri.V[1] = &verts[1];
+			tri.V[2] = &verts[2];
+			tri.Compute_Normal();
+			hit |= CollisionMath::Collide(boxtest.Box, boxtest.Move, tri, boxtest.Result);
 		}
 	}
 	return hit;
