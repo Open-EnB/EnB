@@ -6,7 +6,7 @@
 #define UI_DYNAMICWINDOW_H
 
 #include "intrface.h"
-#include "..\..\wwlib\ref_ptr.h"
+#include "ref_ptr.h"
 #include <vector>
 
 class GadgetClass;
