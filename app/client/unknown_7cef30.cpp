@@ -311,14 +311,14 @@ std::vector<SubsBundleStruct> SubsInterfaceClass::Unknown_7D3960()
 	return list;
 }
 
-// Defined here, after 0x7D3960 (which expands the implicit form) and before 0x7D3CC0 (which expands this one
-// under one EH state); the deleting destructor 0x7DF400 calls the byte-identical copy 0x60A3E0. Inline (a COMDAT):
-// the client's one copy, 0x60A3E0, lies among ui_registration.cpp's COMDATs (0x60A090 / 0x60A5B0) and the unwind
-// funclets of 0x449CC0 (~RegistrationUnknown568Struct) and 0x603820 call it too, so an earlier object contributed it;
-// an out-of-line definition here would sit inside this object
-inline SubsBundleStruct::~SubsBundleStruct()
-{
-}
+// ~SubsBundleStruct is unknown_7cef30.h's inline (a COMDAT): the client's one copy, 0x60A3E0, lies among
+// ui_registration.cpp's COMDATs (0x60A090 / 0x60A5B0), and the deleting destructor 0x7DF400 and the unwind funclets
+// of 0x449CC0 (~RegistrationUnknown568Struct) and 0x603820 call it; defined there before RegistrationUnknown568Struct,
+// ui_registration emits it ahead of ~SubsPricingOptionStruct, as client.exe (0x7D3960 and 0x7D3CC0 unchanged:
+// the definition's place between them here was not what their bytes needed; TS3, 2026-12-10)
+
+
+
 
 std::vector<RegistrationUnknown568Struct> SubsInterfaceClass::Unknown_7D3CC0()
 {

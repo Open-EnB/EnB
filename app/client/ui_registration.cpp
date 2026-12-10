@@ -41,7 +41,7 @@
 #include "local_interface_sort.h"
 
 #include "unknown_7cef30.h"
-inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
+// ~SubsBundleStruct: unknown_7cef30.h (before RegistrationUnknown568Struct: the order of its member destructors, TS3)
 // What the text gadgets get by field (their dynamic initializers open the object, 0x5EED20-0x5EF0A0), and the characters they also allow (client .data 0xB85ECC)
 #include "tasks\settings_store.h"
 
