@@ -84,7 +84,7 @@
 
 
 // The level names (0xB79F04)
-static const char *Unknown_B79F04[] = { "", "", "Improved", "Advanced", "Expert", "Super", "Ultra", "Master", "Extreme", "Awesome" };	// NAME 1: neutral (D10)
+static const char *Unknown_B79F04[12] = { "", "", "Improved", "Advanced", "Expert", "Super", "Ultra", "Master", "Extreme", "Awesome" };	// 0xB79F04: 12 entries in the client (two zero dwords 0xB79F2C / 0xB79F30 inside the section)  // NAME 1 neutral: placeholder kept (D10)
 // @0x5482B0
 SkillInfoPanelInterface::SkillInfoPanelInterface(SpaceClientClass *client) :
 	MeshInterfaceClass(new UIMeshClass("TSI12C", 1), client),
