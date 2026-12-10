@@ -14,8 +14,8 @@
 #include "vector2i.h"
 #include "..\shared\g_assert.h"
 
-extern const int Unknown_B9F38C;	// the mesh's polys  // NAME 1: neutral
-extern const int Unknown_B9F390;	// the mesh's vertices  // NAME 1: neutral
+extern int Unknown_B9F38C;	// the mesh's polys  // NAME 1: neutral
+extern int Unknown_B9F390;	// the mesh's vertices  // NAME 1: neutral
 #include "camera_manager.h"	// CameraManagerClass::Unknown_79B6B0 (0x79B6B0)
 const char *Unknown_7BF4C0(ClientObjectClass *co);
 float Unknown_7BF630();
@@ -357,8 +357,8 @@ float Unknown_7BF630()
 	return(PCIconSize);
 }
 
-const int Unknown_B9F38C = 2;
-const int Unknown_B9F390 = 4;
+int Unknown_B9F38C = 2;
+int Unknown_B9F390 = 4;
 
 /*
 **	Notes
