@@ -19,7 +19,7 @@ static Vector3 RedColor(0.66f, 0.0f, 0.0f);		// NAME 3 agree qwen+sonnet; was Un
 // The buttons Unknown_54 makes (ids 1-7): their models' names (also their tooltips), font styles and colours
 static const char *Unknown_B83CCC[9] = { NULL, "EXIT2", "KNOWLEDGE", "BUG", "BILLING", "GAMEPLAY", "STUCK", "PLAYER", NULL };	// NAME 1: neutral (D10); was Unknown_B83CD0; entry 0 NULL: the client's .data holds a zero before EXIT2 (provisional: a lone zero static gives the same bytes)
 static const char *Unknown_B83CF0[8] = { NULL, "KNOWLEDGE_hsi01a", "BUG_hsi01a", "BILLING_hsi01a", "GAMEPLAY_hsi01a", "STUCK_hsi01a", "PLAYER_hsi01a", NULL };	// NAME 1: neutral (D10)
-static const Vector3 *Button_Colors[8] = { NULL, &GreenColor, &YellowColor, &YellowColor, &RedColor, &RedColor, &RedColor, NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B83D10: neutral (D10)
+static const Vector3 *Button_Colors[7] = { NULL, &GreenColor, &YellowColor, &YellowColor, &RedColor, &RedColor, &RedColor };	// NAME 3 agree qwen+sonnet; was Unknown_B83D10: neutral (D10)
 
 // 0x5D33B0
 PetitionInterface::PetitionInterface(SpaceClientClass *client) :
