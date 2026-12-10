@@ -1,7 +1,5 @@
 {
- "ambiguous": [
-  "0x474080"
- ],
+ "ambiguous": [],
  "copy": "reconstructed",
  "description": "the terrain's third object, client 0x474530-0x47F520 (INTERIM file name, D137; split from land.cpp: Load_Assets calls LandPatchClass's constructor 0x474530 and Init 0x4746C0 out of line): LandPatchClass, Render and the decorations, partly NOT EXACT (marked)",
  "expected": {},
@@ -161,6 +159,7 @@
   "0x47D070",
   "0x47D130",
   "0x47D2E0",
+  "0x47D310",
   "0x47D340",
   "0x47D370",
   "0x47D3A0",
