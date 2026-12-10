@@ -87,13 +87,13 @@ SettingsStoreClass::SettingsStoreClass() :
 	Unknown48(NULL),
 	Unknown4C(0)
 {
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_RNW, "RNW", "http://support.net-7.org/", 1, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_SUPPORT, "SUPPORT", "http://support.net-7.org", 1, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_BUG, "BUG", "http://support.net-7.org/", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PIT, "PIT", "http://www.net-7.org/browser", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PRIVACY, "PRIVACY", "http://www.enb-emulator.com", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_CREDITS, "CREDITS", "http://www.enb-emulator.com", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HELP, "HELP", "http://gf1.enb-emulator.com/", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_RNW, "RNW", "http://earthandbeyondgame.custhelp.com/cgi-bin/earthandbeyondgame.cfg/php/enduser/std_alp.php?p_sid=NyOkqElg&p_lva=&p_li=&p_page=1&p_cat_lvl1=312&p_cat_lvl2=%7Eany%7E&p_search_text=&p_new_search=1&p_search_type=3&p_sort_by=dflt", 1, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_SUPPORT, "SUPPORT", "http://earthandbeyondgame.custhelp.com/cgi-bin/earthandbeyondgame.cfg/php/enduser/std_alp.php?p_cat_lvl1=312&p_cat_lvl2=315", 1, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_BUG, "BUG", "http://www.earthandbeyond.ea.com/embedded/bugs/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PIT, "PIT", "http://www.earthandbeyond.ea.com/embedded/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PRIVACY, "PRIVACY", "http://www.earthandbeyond.ea.com/embedded/privacypolicy/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_CREDITS, "CREDITS", "http://www.earthandbeyond.ea.com/embedded/credits/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HELP, "HELP", "http://www.earthandbeyond.ea.com/embedded/manual", 5, 0));
 	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HTMLDIALOG, "HTMLDIALOG", NULL, 0, 0));
 	unsigned int now = GetTickCount();
 	NextLKeyCheckTime = now + 5400000;	// 90 minutes
