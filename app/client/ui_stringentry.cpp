@@ -23,7 +23,7 @@
 
 
 // The buttons Unknown_54 makes: their models' names (0xB8BA54), also the tooltips' keys
-static const char *Unknown_B8BA54[4] = { "CANCEL", "EXIT", "CONFIRM", "VALUE_BUTTON" };	// NAME 1: neutral (D10)
+static const char *Unknown_B8BA54[5] = { "CANCEL", "EXIT", "CONFIRM", "VALUE_BUTTON", NULL };	// NAME 1: neutral (D10)
 
 // 0x649890
 StringEntryInterface::StringEntryInterface(SpaceClientClass *client, int a, int b) :  // NAME 5 thunk confirmed
