@@ -91,7 +91,7 @@ void Unknown_7FF3D0()
 		Renderer->Add_Quad(screen, color);
 	}
 	if (Letterbox.Current > 0.0f) {
-		float height = Letterbox.Current * LetterboxBarHeight;
+		float height = Letterbox.Current * LetterboxBarHeight;	// NAME 2 builder
 		bar.Set(0.0f, 0.0f, 1.0f, height);
 		Renderer->Add_Quad(bar, 0xFF000000);
 		bar.Set(0.0f, 1.0f - height, 1.0f, 1.0f);
