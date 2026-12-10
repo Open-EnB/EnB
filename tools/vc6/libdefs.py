@@ -193,7 +193,7 @@ APP_YX_STRETCHES = {
         'app/main/unknown_445560.cpp', 'app/shared/unknown_445740.cpp',
         'app/shared/fp_ita.cpp', 'app/shared/fp_tt.cpp', 'app/shared/dynamic_obj.cpp',
     ),
-    'render': (  # 0x457B60-0x498C10 (31 units; fnorder 248 -> ~85; landdmap with <d3dx8.h> first, 2026-12-09)
+    'render': (  # 0x457B60-0x498C10 (32 units; fnorder 248 -> ~85; landdmap with <d3dx8.h> first, 2026-12-09)
         'app/shared/rs.cpp', 'app/shared/unknown_458710.cpp', 'app/shared/rs_eff_p.cpp',
         'app/shared/rs_hanim.cpp', 'app/shared/unknown_45a090.cpp', 'app/shared/rs_list.cpp',
         'app/shared/unknown_45d840.cpp', 'app/shared/rs_proj_sup.cpp', 'app/shared/unknown_45e3f0.cpp',
@@ -202,7 +202,8 @@ APP_YX_STRETCHES = {
         'app/shared/land.cpp', 'app/shared/unknown_46c730.cpp', 'app/shared/unknown_474530.cpp',
         'app/shared/ro_offset.cpp', 'app/shared/ro_proxy.cpp', 'app/shared/unknown_480b10.cpp',
         'app/shared/stars.cpp', 'app/shared/spline.cpp', 'app/shared/spln_db.cpp',
-        'app/shared/enbassetmgr.cpp', 'app/shared/unknown_490900.cpp', 'app/shared/proj_man.cpp',
+        'app/shared/enbassetmgr.cpp', 'app/shared/unknown_490900.cpp', 'app/shared/unknown_4914c0.cpp',
+        'app/shared/proj_man.cpp',
         'app/shared/projscen.cpp', 'app/shared/ro_funcs.cpp', 'app/shared/robj2texture.cpp',
         'app/shared/segline_create.cpp',
     ),
