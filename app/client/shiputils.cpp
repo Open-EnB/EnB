@@ -1144,4 +1144,4 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 // 0xB0804C: 40, the skills gadget's tooltip width (gd_attrb_skills.cpp reads it, 0x664D5B, fild): this object's,
 // right after its __stl_prime_list copy (0xB07FDC) and before time_mgr's .rdata. Interim owner of an unattested
 // datum (D137): no code here reads it.
-extern const int TooltipWidth = 40;
+extern const int TooltipWidth = 40;	// NAME 3 agree qwen+sonnet; was Unknown_B0804C (the vote of its declaration in gd_attrb_skills.cpp)
