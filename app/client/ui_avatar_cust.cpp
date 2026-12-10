@@ -234,11 +234,11 @@ static UIAvatarCustPartStruct UIAvatarCustParts[40] = {	// NAME 3 agree qwen+son
 };
 static const char *UIAvatarCustGenders[2] = { "AM", "AF" };	// 0xB7A464: the models' gender prefix (as ui_avatr.cpp's)  // NAME 3 agree qwen+sonnet: neutral (D10)
 static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the models' race prefix  // NAME 3 agree qwen+sonnet: neutral (D10)
-
-
-
-
-
+static int UIAvatarCustEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7A478: as ui_avatr.cpp's UIAvatrEnvMaps  // NAME 2 builder: as ui_avatr.cpp's table of the same values; not read in this file
+static int UIAvatarCustWeightBase[6] = { 150, 110, 150, 110, 200, 160 };	// 0xB7A484  // NAME 2 builder: as ui_avatr.cpp's table of the same values; not read in this file
+static int UIAvatarCustWeightRange[6] = { 50, 35, 50, 25, 60, 30 };	// 0xB7A49C  // NAME 2 builder: as ui_avatr.cpp's table of the same values; not read in this file
+static int UIAvatarCustHeightBase[6] = { 64, 60, 68, 64, 72, 68 };	// 0xB7A4B4  // NAME 2 builder: as ui_avatr.cpp's table of the same values; not read in this file
+static int UIAvatarCustHeightRange[6] = { 18, 16, 16, 14, 18, 16 };	// 0xB7A4CC  // NAME 2 builder: as ui_avatr.cpp's table of the same values; not read in this file
 
 
 
