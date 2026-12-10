@@ -10,7 +10,7 @@
 #include <math.h>
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-
+#include <hash_map.h>	// its __stl_prime_list copy, the client's 0xAFFEC4 before LineEffectClass's vtable (which hash_map header: interim)
 
 
 
