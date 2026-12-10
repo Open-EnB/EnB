@@ -194,6 +194,27 @@ def retail_addresses(path):
     return out
 
 
+SPAN_GAP = 0x8000      # a larger gap between an object's own functions in retail splits it (an update's guest)
+SPAN_MARGIN = 0x1000   # COMDATs laid out before or after the object's own functions
+
+
+def own_span(addrs):
+    """The object's place in retail: the largest run of its own functions' addresses without a gap over SPAN_GAP
+    (an incremental update put some functions far away, as guests in holes: their order is no evidence), widened
+    by SPAN_MARGIN on each side. None without addresses."""
+    if not addrs:
+        return None
+    runs, cur = [], [addrs[0]]
+    for x in addrs[1:]:
+        if x - cur[-1] > SPAN_GAP:
+            runs.append(cur)
+            cur = []
+        cur.append(x)
+    runs.append(cur)
+    best = max(runs, key=len)
+    return best[0] - SPAN_MARGIN, best[-1] + SPAN_MARGIN
+
+
 def cmd_score(a, lens):
     v = variants(a, lens)
     retail = retail_addresses(a.retail)
@@ -214,7 +235,7 @@ def cmd_score(a, lens):
         lays = [layout(open(objects(class_dir(a.root, a.vars, n), lib)[name], 'rb').read()) for n in lens]
         own = [fn for fn, comdat in lays0[(lib, name)] if (not comdat or definers.get(fn) == {(lib, name)})]
         own_addr = sorted(x for fn in own for x in retail.get(fn, ()) if len(retail.get(fn, ())) == 1)
-        span = (own_addr[0], own_addr[-1]) if own_addr else None
+        span = own_span(own_addr)
         pos = [{fn: i for i, (fn, _) in enumerate(lay)} for lay in lays]
         names = sorted(set(pos[0]).intersection(*pos[1:]))
         varying = set()

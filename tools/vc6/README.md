@@ -50,7 +50,11 @@ The VC6 tools also run on the host itself, without a VM, with the same objects a
   below it a junction under `_vc6\exp_drive` reached by `subst R:`, `ENB_VC6_EXP_DRIVE` another letter) in the
   variables `ENB_VC6_EXP_ROOT_VARS` names (INCLUDE, LIB, PATH, MSDEVDIR, MSVCDIR; default all), every other entry as
   the default's; `python tools/vc6/vc6.py exp-cleanup` removes the junctions and the subst. `lensweep.py` builds and
-  scores length classes (README row). Unset, the 20-character default of `vc_root_alias()` stands.
+  scores length classes (README row). Unset, the 20-character default of `vc_root_alias()` stands. Measured (EV1): of the five
+  variables only INCLUDE's root changes objects; cl's TMP (not TEMP) does too, in 20-character steps (ui_mfd.obj:
+  4-18, 19-38, 39-58, 59+ characters four variants; the workstation's and the VMs' TMP lie in 19-38); the /Fo folder's
+  length and a command line instead of the response file do not; the tree's own /I spellings do (a worktree's
+  `C:\EnBDevelopment\EnB\.work\wt\X\...` entries, 12 characters longer than the main tree's, give other objects).
 - **Timings** (16 logical cores; VM figures from pool VMs): build of all 11 libraries 162 s serial, 56 s with 16
   jobs (VM `--pool 2` app alone 115-140 s); app alone 138 s serial, 37 s with 8 jobs, 39 s with 16; exact link 3 s
   (12-24 s on a VM); `verify.py --lib app` 76 s with 8 slots (compile 28 s + match 47 s), 176 s serial (VMs
