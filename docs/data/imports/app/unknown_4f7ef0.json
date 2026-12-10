@@ -1,0 +1,22 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "The two signal dispatchers (the one SignalMap 0x4F7EF0 and the one SignalList 0x4F7F60, each a function-local static with its atexit function behind it, 0x4F7F40 / 0x4F7FB0) and <string>'s guard 0x4F7FD0, client 0x4F7EF0-0x4F8000; RECONSTRUCTED; PROVISIONAL file name (D137: no __FILE__; an object of its own between unknown_signalbase.cpp and signal_list.cpp: two plain functions behind unknown_signalbase.cpp's template instance 0x4F7C50)",
+ "expected": {},
+ "in_tree": [
+  "0x42B320",
+  "0x4F7EF0",
+  "0x4F7F40",
+  "0x4F7F60",
+  "0x4F7FB0",
+  "0x4F7FD0"
+ ],
+ "merged": [],
+ "name": "shared/unknown_4f7ef0.cpp",
+ "shared": [
+  "0x42B320"
+ ],
+ "short_known": [
+  "0x42B320"
+ ]
+}
