@@ -16,7 +16,7 @@
 #ifndef PKGEPLAN_H  // NAME 2 d24 [pkgeplan.h]: the header of the client's gameedit\pkgeplan.cpp
 #define PKGEPLAN_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // opcode 30023 (0x7547, ?): vtable 0xB09188, constructor 0x860DA0, 0xC bytes
 class GameEditorRequestPlanetUnitTypesPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the VirtualPacketClass convention

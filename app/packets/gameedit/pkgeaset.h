@@ -15,7 +15,7 @@
 #ifndef PKGEASET_H  // NAME 2 d24 [pkgeaset.h]: the header of the client's gameedit\pkgeaset.cpp
 #define PKGEASET_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // 0x7544 (30020, not in the packet switch: sent only): vtable 0xB08E28, constructor 0x85DB90, 0x14 bytes
 class GameEditorAssetMappingPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed

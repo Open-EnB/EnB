@@ -15,7 +15,7 @@
 #ifndef PKGESAVE_H  // NAME 2 d24 [pkgesave.h]: the header of the client's gameedit\pkgesave.cpp
 #define PKGESAVE_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // opcode 30027 (0x754B, ?): vtable 0xB092A8, constructor 0x861E20, 0xC bytes
 class GameEditorSaveSectorPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the VirtualPacketClass convention

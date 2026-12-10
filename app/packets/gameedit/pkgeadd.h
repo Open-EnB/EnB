@@ -15,7 +15,7 @@
 #ifndef PKGEADD_H  // NAME 2 d24 [pkgeadd.h]: by convention from its class GameEditorAddPacketClass (thunk order) and its place in retail's object order (before pkgeaset)
 #define PKGEADD_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // 0x7533 (30003, not in the packet switch: sent only): vtable 0xB08DF8, constructor 0x85D850, 0x18 bytes
 class GameEditorAddPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed

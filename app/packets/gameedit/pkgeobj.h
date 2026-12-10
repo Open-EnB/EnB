@@ -16,7 +16,7 @@
 #ifndef PKGEOBJ_H  // NAME 2 d24 [pkgeobj.h]: the header of the client's gameedit\pkgeobj.cpp
 #define PKGEOBJ_H
 
-#include "..\pk.h"
+#include <pk.h>
 #include "matrix3d.h"
 
 // opcode 30016 (0x7540, ?): vtable 0xB09008, constructor 0x85F8F0, 0x18 bytes

@@ -787,7 +787,13 @@ ALIAS_REL_INCLUDES = ('.', '..')
 # folder and a header written "ref_ptr.h" was found there before any absolute folder. The folder is the tree's
 # own wwlib (second on the tree's list, after wwdebug, which shares no file name with it): the search order is
 # unchanged, only the spelling of the wwlib headers' `__FILE__` in the app's objects.
-ALIAS_FRONT_INCLUDES = (r'..\..\wwlib',)
+#
+# The client's Packets folder by its full name, before wwlib (IM5 2026-12-10): app\Packets\gameedit has no pk.h
+# string of its own in the client, so its "pk.h" is `e:\build\beta\G\app\Packets\pk.h` (0xBB1DC8), not wwlib's
+# (the public-key pk.h) and not a `gameedit\..\pk.h`. "." goes first so that tsk_login's "../packets/pk.h" still
+# resolves from the project folder (`.\../packets/pk.h` 0xB9BC40), not from the Packets folder.
+ALIAS_PACKETS = r'e:\build\beta\G\app\Packets'
+ALIAS_FRONT_INCLUDES = ('.', ALIAS_PACKETS, r'..\..\wwlib')
 
 
 def alias_include_dirs(root):
@@ -799,7 +805,8 @@ def alias_include_dirs(root):
 def alias_front_include_dirs(root):
     """The local folders ALIAS_FRONT_INCLUDES stand for in the tree ROOT (ROOT\\wwlib): dsp.py's IDE projects
     name them absolute, in front of the tree's list."""
-    return [os.path.normpath(os.path.join(root, ALIAS_PROJECT, f)) for f in ALIAS_FRONT_INCLUDES]
+    return [os.path.normpath(os.path.join(root, r'app\packets') if f == ALIAS_PACKETS
+                             else os.path.join(root, ALIAS_PROJECT, f)) for f in ALIAS_FRONT_INCLUDES]
 
 
 def alias_front_includes(local_dir):

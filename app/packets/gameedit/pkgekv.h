@@ -16,7 +16,7 @@
 #ifndef PKGEKV_H  // NAME 2 d24 [pkgekv.h]: the header of the client's gameedit\pkgekv.cpp
 #define PKGEKV_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // opcode 30005 (0x7535, ?): vtable 0xB08EB8, constructor 0x85E750, 0x20 bytes
 class Packet_7535Class : public VirtualPacketClass  // NAME 1: neutral (D10): opcode 0x7535 (Print 'GameEditorRequestKeyValues')
