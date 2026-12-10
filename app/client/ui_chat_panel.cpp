@@ -90,7 +90,7 @@ static ChatChannelStruct ChatChannelTable[18] = {	// NAME 3 agree qwen+sonnet; w
 	{ "Local", "Channel_Local", "1" },
 	{ "Guild", "Channel_Guild", "2" },
 	{ "Group", "Channel_Group", "3" },
-	{ Unknown_BA8C20, "Channel_General", "5" }, { Unknown_BA8C24, "Channel_OOC", "5" }, { Unknown_BA8C28, "Channel_Market", "5" }, { Unknown_BA8C2C, "Channel_Newbie", "5" }, { Unknown_BA8C30, "Channel_Terran", "5" }, { Unknown_BA8C34, "Channel_Jenquai", "5" }, { Unknown_BA8C38, "Channel_Progen", "5" }, { Unknown_BA8C3C, "Channel_Explorers", "5" }, { Unknown_BA8C40, "Channel_Warriors", "5" }, { Unknown_BA8C44, "Channel_Traders", "5" }, { Unknown_BA8C48, "Channel_Sentinels", "5" }, { Unknown_BA8C4C, "Channel_Defenders", "5" }, { Unknown_BA8C50, "Channel_Enforcers", "5" },
+	{ Unknown_BA8C20[0], "Channel_General", "5" }, { Unknown_BA8C20[1], "Channel_OOC", "5" }, { Unknown_BA8C20[2], "Channel_Market", "5" }, { Unknown_BA8C20[3], "Channel_Newbie", "5" }, { Unknown_BA8C20[4], "Channel_Terran", "5" }, { Unknown_BA8C20[5], "Channel_Jenquai", "5" }, { Unknown_BA8C20[6], "Channel_Progen", "5" }, { Unknown_BA8C20[7], "Channel_Explorers", "5" }, { Unknown_BA8C20[8], "Channel_Warriors", "5" }, { Unknown_BA8C20[9], "Channel_Traders", "5" }, { Unknown_BA8C20[10], "Channel_Sentinels", "5" }, { Unknown_BA8C20[11], "Channel_Defenders", "5" }, { Unknown_BA8C20[12], "Channel_Enforcers", "5" },
 	{ NULL, NULL, NULL } };
 // What the +0xF8 window's events carry (an empty type: 0x5685C0 passes one to name the handler)
 #include "ui_option_font.h"	// OptionFontInterface (0x5CC350, 0x138 bytes: request 12, 0x56C7E0) and OptionFontInterfaceEvent (the +0xF8 window's event)
@@ -2503,11 +2503,3 @@ void ChatPanelInterface::Unknown_56C7E0()
 ** 0x566AF0's tail test), the table walked by index (0x565120), 0x56C0C0's assert as the option test's else (with it
 ** the client's out-of-line calls of 0x56C0C0 and 0x5685C0 everywhere; BD3), and case 5's test written on +0x10C itself (0x565F80).
 */
-
-// Interim placement (D137): the chat channels' names (.data 0xBA8C20-0xBA8C50, after chartemplate.cpp's data, in
-// the object 0x8300D0-0x830460 before chat_defs.cpp, which the tree does not have; here, where 0x568700 reads them,
-// as ui_option_channel.cpp does)
-char *Unknown_BA8C20 = "General", *Unknown_BA8C24 = "Out of Context", *Unknown_BA8C28 = "Market", *Unknown_BA8C2C = "New Players",
-	*Unknown_BA8C30 = "Terran", *Unknown_BA8C34 = "Jenquai", *Unknown_BA8C38 = "Progen", *Unknown_BA8C3C = "Explorers",
-	*Unknown_BA8C40 = "Warriors", *Unknown_BA8C44 = "Tradesmen", *Unknown_BA8C48 = "Sentinels", *Unknown_BA8C4C = "Defenders",
-	*Unknown_BA8C50 = "Enforcers";  // NAME 1: neutral (D10)
