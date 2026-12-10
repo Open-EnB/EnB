@@ -113,7 +113,7 @@ void SkillAbilityNamesDatabase::Unknown_814A30(INIClass &ini, const char *sectio
 
 		FAIL_IF(NULL == item) continue;
 
-		G_ASSERT(index == (unsigned int)atol(item->Key));
+		G_ASSERT(index == (unsigned int)atol(item->Get_Key()));
 		std::string name(item->Value);
 		char buffer[0x1000];
 		ini.Get_String(name.c_str(), "Skill", "", buffer, sizeof(buffer) - 1);
