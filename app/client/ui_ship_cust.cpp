@@ -110,7 +110,7 @@ class UIMeshClass;
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The pages' font styles and string files (0xB894A0)
-static const char *Unknown_B894A0[][2] = { { "BUY_SHIP01", "fa_buy_ship01.ini" }, { "BUY_SHIP02", "fa_buy_ship02.ini" }, { "BUY_SHIP03", "fa_buy_ship03.ini" }, { "BUY_SHIP04", "fa_buy_ship04.ini" } };	// NAME 1: neutral (D10)
+static struct { const char *Mesh; const char *Strings; } Unknown_B894A0[] = { { "BUY_SHIP01", "fa_buy_ship01.ini" }, { "BUY_SHIP02", "fa_buy_ship02.ini" }, { "BUY_SHIP03", "fa_buy_ship03.ini" }, { "BUY_SHIP04", "fa_buy_ship04.ini" } };	// NAME 1: neutral (D10)
 
 typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseShipCustomizeInterface, void (StarbaseShipCustomizeInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> StarbaseShipCustCallbackClass;	// NAME 1 [StarbaseShipCustCallbackClass]: neutral (D10)
 // (the signal map: unknown_signalbase.h's SignalMap, its Add / Remove)
@@ -168,7 +168,7 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 	Unknown_61AF50();
 	if (FontsLoaded) {
 		TheFontManager->Remove(InterfaceMesh->Peek_Object());
-		Unknown_BE67BC->Unload(Unknown_B894A0[Page][1]);
+		Unknown_BE67BC->Unload(Unknown_B894A0[Page].Strings);
 		FontsLoaded = false;
 	}
 	ColorSliderTexture = NULL;
@@ -1175,7 +1175,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	Unknown_61AF50();
 	if (FontsLoaded) {
 		TheFontManager->Remove(InterfaceMesh->Peek_Object());
-		Unknown_BE67BC->Unload(Unknown_B894A0[Page][1]);
+		Unknown_BE67BC->Unload(Unknown_B894A0[Page].Strings);
 		FontsLoaded = false;
 	}
 	switch (Page) {
@@ -1198,9 +1198,9 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	}
 
 
-	Unknown_61E880(Unknown_B894A0[page][0]);
+	Unknown_61E880(Unknown_B894A0[page].Mesh);
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
-	Unknown_BE67BC->Load(Unknown_B894A0[page][1]);
+	Unknown_BE67BC->Load(Unknown_B894A0[page].Strings);
 	TheFontManager->Add(model);
 	Page = page;
 	FontsLoaded = true;

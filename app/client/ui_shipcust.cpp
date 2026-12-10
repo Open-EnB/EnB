@@ -122,7 +122,7 @@ class UIMeshClass;
 
 
 static char Unknown_BE5E2C[0xF];					// 0xBE5E2C (0x621530's name)  // NAME 1: neutral (D10)
-static const char *Page_Files[][2] = { { "FA_SHIP01", "fa_ship01.ini" }, { "FA_SHIP02", "fa_ship02.ini" }, { "FA_SHIP03", "fa_ship03.ini" }, { "FA_SHIP04", "fa_ship04.ini" } };	// NAME 3 agree qwen+sonnet; was Unknown_B89C60: neutral (D10)
+static struct { const char *Mesh; const char *Strings; } Page_Files[] = { { "FA_SHIP01", "fa_ship01.ini" }, { "FA_SHIP02", "fa_ship02.ini" }, { "FA_SHIP03", "fa_ship03.ini" }, { "FA_SHIP04", "fa_ship04.ini" } };	// NAME 3 agree qwen+sonnet; was Unknown_B89C60: neutral (D10)
 static const char *Hull_Style_Names[] = { "HULL00_fa_ship01", "HULL01_fa_ship01", "HULL02_fa_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B89C80: neutral (D10)
 static const char *Wing_Style_Names[] = { "WING00_fa_ship01", "WING01_fa_ship01", "WING02_fa_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B89C8C: neutral (D10)
 static const char *Unknown_B89C98[2] = { "primary_fa_ship02", "secondary_fa_ship02" };	// NAME 1 [Unknown_B89C98]: client .data 0xB89C98 (unread; behind Wing_Style_Names)
@@ -624,7 +624,7 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 
 	if (FontsLoaded) {
 		TheFontManager->Remove(CharacterView->Peek_Model());
-		Unknown_BE67BC->Unload(Page_Files[Page][1]);
+		Unknown_BE67BC->Unload(Page_Files[Page].Strings);
 		FontsLoaded = false;
 	}
 	ColorSliderTexture = NULL;
@@ -1675,7 +1675,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 	Unknown_624D00();
 	if (FontsLoaded) {
 		TheFontManager->Remove(CharacterView->Peek_Model());
-		Unknown_BE67BC->Unload(Page_Files[Page][1]);
+		Unknown_BE67BC->Unload(Page_Files[Page].Strings);
 		FontsLoaded = false;
 	}
 	switch (Page) {
@@ -1699,9 +1699,9 @@ void ShipCustomizeInterface::Set_Page(int page)
 
 
 	CharacterView->Unknown_67A9B0(0);
-	CharacterView->Unknown_67AB20(0, Page_Files[page][0]);
+	CharacterView->Unknown_67AB20(0, Page_Files[page].Mesh);
 	RenderObjClass *model = CharacterView->Peek_Model();
-	Unknown_BE67BC->Load(Page_Files[page][1]);
+	Unknown_BE67BC->Load(Page_Files[page].Strings);
 	TheFontManager->Add(model);
 	Page = page;
 	FontsLoaded = true;
