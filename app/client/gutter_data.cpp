@@ -83,8 +83,8 @@ void GutterDataClass::Update_Name(ClientObjectClass *co)  // NAME 5 thunk probab
 {
 	FAIL_IF(!co) return;
 
-
-	FAIL_IF(!co->AuxData) return;
+	AuxDataClass *aux = co->AuxData;
+	FAIL_IF(!aux) return;
 
 	std::string text("");
 	std::string level("");
