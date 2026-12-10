@@ -256,7 +256,7 @@ void SplineRandomSeekEffectClass::Unknown_6F1590()
 	Vector3 point(0.0f, 0.0f, 0.0f);
 	((Curve3DClass &)Spline).Add_Key(point, 0.0f);
 	for (unsigned i = 1; i < count - 1; i++) {
-		float angle = (float)(int)Unknown_BE6CC8 * (WWMATH_PI * 2.0f / 4294967296.0f);
+		static const float AngleScale = WWMATH_PI * 2.0f / 4294967296.0f;	float angle = (float)(int)Unknown_BE6CC8 * AngleScale;	// 0xB0037C: a random int as an angle (the object's own copy)  // NAME 2 builder [AngleScale, angle]
 		point.Set(t, (float)sin(angle) * distance, (float)cos(angle) * distance);
 		((Curve3DClass &)Spline).Add_Key(point, t * duration);
 		t += step;
@@ -369,7 +369,7 @@ void LinearRandomSeekEffectClass::Unknown_6F1C40()
 		float t = change_step;
 		((Curve3DClass &)Curve).Add_Key(Vector3(0.0f, 0.0f, 0.0f), 0.0f);
 		for (unsigned i = 1; i < count - 1; i++) {
-			float angle = (float)(int)Unknown_BE6CD0 * (WWMATH_PI * 2.0f / 4294967296.0f);
+			static const float AngleScale = WWMATH_PI * 2.0f / 4294967296.0f;	float angle = (float)(int)Unknown_BE6CD0 * AngleScale;	// 0xB00380: a random int as an angle (the object's own copy)  // NAME 2 builder [AngleScale, angle]
 			float y = (float)sin(angle);
 			float z = (float)cos(angle);
 			((Curve3DClass &)Curve).Add_Key(Vector3(t, y * distance, z * distance), t * duration);
@@ -383,7 +383,7 @@ void LinearRandomSeekEffectClass::Unknown_6F1C40()
 		float t = step;
 		((Curve3DClass &)Curve).Add_Key(Vector3(0.0f, 0.0f, 0.0f), 0.0f);
 		for (unsigned i = 1; i < count - 1; i++) {
-			float angle = (float)(int)Unknown_BE6CD0 * (WWMATH_PI * 2.0f / 4294967296.0f);
+			static const float AngleScale = WWMATH_PI * 2.0f / 4294967296.0f;	float angle = (float)(int)Unknown_BE6CD0 * AngleScale;	// 0xB00384: a random int as an angle (the object's own copy)  // NAME 2 builder [AngleScale, angle]
 			((Curve3DClass &)Curve).Add_Key(Vector3(t, (float)sin(angle) * distance, (float)cos(angle) * distance), t * duration);
 			t += step;
 		}
