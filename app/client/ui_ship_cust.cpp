@@ -91,9 +91,9 @@ class UIMeshClass;
 
 
 
-// The hull and wing styles' texts (0xB894C0, 0xB894CC)
-static const char *HullStyleNames[3] = { "HULL00_buy_ship01", "HULL01_buy_ship01", "HULL02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894C0: neutral (D10)
-static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01", "WING02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894CC: neutral (D10)
+
+
+
 // (money.cpp's free operators: money.h)	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
 
 
@@ -114,10 +114,10 @@ static const char *Unknown_B894A0[][2] = { { "BUY_SHIP01", "fa_buy_ship01.ini" }
 
 typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseShipCustomizeInterface, void (StarbaseShipCustomizeInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> StarbaseShipCustCallbackClass;	// NAME 1 [StarbaseShipCustCallbackClass]: neutral (D10)
 // (the signal map: unknown_signalbase.h's SignalMap, its Add / Remove)
-
-
-
-
+// The hull and wing styles' texts (0xB894C0, 0xB894CC)
+static const char *HullStyleNames[3] = { "HULL00_buy_ship01", "HULL01_buy_ship01", "HULL02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894C0: neutral (D10)
+static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01", "WING02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894CC: neutral (D10)
+static const char *Unknown_B894D8[2] = { "primary_buy_ship02", "secondary_buy_ship02" };	// NAME 1 [Unknown_B894D8]: client .data 0xB894D8 (unread; behind WingStyleNames, whose end is its loops' bound)
 
 // @0x6181B0
 StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
