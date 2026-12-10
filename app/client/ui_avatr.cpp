@@ -533,19 +533,19 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	TheFontManager->Add(model.Peek());
 
 	for (i = 0; i < 16; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i][0]));
+		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 19; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16][0]));
+		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i + 16] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 16], i + 18, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35][0]));
+		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i + 35] = new UIMeshBttnClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 35], i + 38, View, 1, 0);
@@ -932,7 +932,7 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 					Buttons[i]->Enable(on);
 					Buttons[i]->Unknown_8C(!on);
 					if (UIAvatrParts[i][1]) {
-						FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i][1], model.Peek());
+						FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i][1], model.Peek());	// NAME 2 builder
 						if (text) text->Set_Hidden(!on);
 					}
 				}
@@ -962,7 +962,7 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 				Buttons[i]->Enable(on);
 				Buttons[i]->Unknown_8C(!on);
 				if (UIAvatrParts[i][1]) {
-					FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i][1], model.Peek());
+					FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i][1], model.Peek());	// NAME 2 builder
 					if (text) text->Set_Hidden(!on);
 				}
 			}

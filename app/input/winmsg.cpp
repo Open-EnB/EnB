@@ -29,7 +29,7 @@ void Unknown_42F940(int message, int (*handler)(int, int))
 // The head read into its own local first: the client copies it into the loop register and tests the copy, so Remove's HeadNode test stays
 void Remove_Message_Handler(int message, int (*handler)(int, int))
 {
-	SLNode<MessageHandlerStruct> *head = MessageHandlerListClass::Handlers.Head();
+	SLNode<MessageHandlerStruct> *head = MessageHandlerListClass::Handlers.Head();	// NAME 2 builder
 	for (SLNode<MessageHandlerStruct> *node = head; node != NULL; node = node->Next()) {
 		MessageHandlerStruct *entry = node->Data();
 		if (entry->Message == message && entry->Handler == handler) {
@@ -43,7 +43,7 @@ void Remove_Message_Handler(int message, int (*handler)(int, int))
 int Unknown_42FBA0(int message, int wparam, int lparam)
 {
 	int result = -1;
-	for (SLNode<MessageHandlerStruct> *node = MessageHandlerListClass::Handlers.Head(); node != NULL; node = node->Next()) {
+	for (SLNode<MessageHandlerStruct> *node = MessageHandlerListClass::Handlers.Head(); node != NULL; node = node->Next()) {	// NAME 2 builder
 		if (node->Data()->Message == message) {
 			result = ((int (*)(int, int, int))node->Data()->Handler)(message, wparam, lparam);
 		}

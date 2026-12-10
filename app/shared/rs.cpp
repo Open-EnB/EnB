@@ -22,7 +22,7 @@
 static CRITICAL_SECTION *Loader_Lock;			// 0xBDC094: the render states' lock  // NAME 3 agree qwen+sonnet; was Unknown_BDC094: neutral (D10)
 static HANDLE Loader_Event;						// 0xBDC098: the loader thread's event  // NAME 3 agree qwen+sonnet; was Unknown_BDC098: neutral (D10)
 
-void Unknown_458150(void *arg);				// NAME 1 [Unknown_458150, arg]: neutral (D10)
+void Loader_Thread(void *arg);				// NAME 2 builder [arg 2]; was Unknown_458150
 
 // 0x457B60
 RenderStateClass::RenderStateClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags) :	// the list a const pointer: retail's ??0RenderStateClass@@QAE@PBVRenderStateListClass@@HHI@Z (thunk order, IM3 / N1)
@@ -130,14 +130,14 @@ void RenderStateClass::Unknown_4580D0()
 	if ((Flags & 0x1200) == 0 && Loader_Lock != NULL) {
 		EnterCriticalSection(Loader_Lock);
 		ResetEvent(Loader_Event);
-		_beginthread(Unknown_458150, 0, this);
+		_beginthread(Loader_Thread, 0, this);
 		LeaveCriticalSection(Loader_Lock);
 		WaitForSingleObject(Loader_Event, INFINITE);
 	}
 }
 
 // 0x458150: the loader thread (it ends holding the lock, as the client's does)
-void Unknown_458150(void *arg)
+void Loader_Thread(void *arg)	// NAME 2 builder [arg 2]; was Unknown_458150
 {
 	EnterCriticalSection(Loader_Lock);
 	RenderStateClass *state = (RenderStateClass *)arg;	// NAME 3 agree qwen+sonnet: its type

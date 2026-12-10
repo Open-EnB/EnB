@@ -16,7 +16,7 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "g_assert.h"
 
-void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo);	// NAME 1: neutral
+void Render_Particle_Buffers(RenderObjClass *robj, RenderInfoClass &rinfo);	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
 
 // 0x47FA70
 ProxyRenderObjClass::ProxyRenderObjClass(bool render_particles) :
@@ -129,7 +129,7 @@ void ProxyRenderObjClass::Render(RenderInfoClass &rinfo)
 		Proxied->Set_Transform(Get_Transform());
 		Proxied->Render(rinfo);
 		if (RenderParticles) {
-			Unknown_480A40(Proxied, rinfo);
+			Render_Particle_Buffers(Proxied, rinfo);
 		}
 	}
 }
@@ -446,7 +446,7 @@ int ProxyRenderObjClass::Remove_Sub_Objects_From_Bone(const char *bname)
 }
 
 // 0x480A40 (recursive; Render inlines one level of it)
-void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo)
+void Render_Particle_Buffers(RenderObjClass *robj, RenderInfoClass &rinfo)	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
 {
 	if (robj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {
 		((ParticleEmitterClass *)robj)->Peek_Buffer()->Render(rinfo);
@@ -455,7 +455,7 @@ void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo)
 	int count = robj->Get_Num_Sub_Objects();
 	for (int i = 0; i < count; i++) {
 		RenderObjClass *sub = robj->Get_Sub_Object(i);
-		Unknown_480A40(sub, rinfo);
+		Render_Particle_Buffers(sub, rinfo);
 		sub->Release_Ref();
 	}
 }

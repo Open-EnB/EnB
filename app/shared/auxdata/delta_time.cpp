@@ -104,14 +104,14 @@ public:
 	unsigned int Result;				// +0x08 Get's result  // NAME 3 agree qwen+sonnet; was Seconds: describes what it does
 };
 
-KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2: describes what it does
+KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2 builder [duration 2]: what it does
 
 void DeltaTemplate<DurationClass>::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	visitor->Add_Accessor(EncoderMask, Name.Get_String(), Make_Accessor(&Value));
 }
 
-KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
+KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)	// NAME 2 builder [duration 2]: what it does
 {
 	return new DurationAccessorClass(duration);
 }

@@ -483,19 +483,19 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Unknown_BE67BC->Load("fa_buy_avatar00.ini");
 	TheFontManager->Add(InterfaceMesh->Peek_Object());
 	for (i = 0; i < 14; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i][0]));
+		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i] = new UIMeshBttnClass(sub.Peek(), *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i + 14][0]));
+		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i + 14][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i + 14] = new UIMeshBttnClass(sub.Peek(), *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 14], i + 0x10, View, 1, 0);
 	}
 	for (i = 0; i < 11; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i + 29][0]));
+		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i + 29][0]));	// NAME 2 builder
 		Unknown_496AE0(sub.Peek(), 0);
 		Buttons[i + 29] = new UIMeshBttnClass(sub.Peek(), *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i + 29], i + 0x20, View, 1, 0);
@@ -734,7 +734,7 @@ void StarbaseAvatarCreationInterface::Show_Mode_Gadgets(int mode, bool on)
 				Buttons[i]->Enable(on);
 				Buttons[i]->Unknown_8C(!on);
 				if (UIAvatarCustParts[i][1]) {
-					FontSys *text = TheFontManager->Get_Style(UIAvatarCustParts[i][1], model.Peek());
+					FontSys *text = TheFontManager->Get_Style(UIAvatarCustParts[i][1], model.Peek());	// NAME 2 builder
 					if (text) text->Set_Hidden(!on);
 				}
 			}
@@ -762,7 +762,7 @@ void StarbaseAvatarCreationInterface::Show_Mode_Gadgets(int mode, bool on)
 				Buttons[i]->Enable(on);
 				Buttons[i]->Unknown_8C(!on);
 				if (UIAvatarCustParts[i][1]) {
-					FontSys *text = TheFontManager->Get_Style(UIAvatarCustParts[i][1], model.Peek());
+					FontSys *text = TheFontManager->Get_Style(UIAvatarCustParts[i][1], model.Peek());	// NAME 2 builder
 					if (text) text->Set_Hidden(!on);
 				}
 			}
@@ -1425,7 +1425,7 @@ void StarbaseAvatarCreationInterface::Rotate_Metal_Buttons()
 		} else {
 			MetalTransforms[0].Rotate_Y(slow);
 		}
-		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[37][0]);
+		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[37][0]);	// NAME 2 builder
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
 		InterfaceMesh->Peek_Object()->Control_Bone(bone, MetalTransforms[0]);
 		Matrix3D newtm(MetalTransforms[0]);	// NAME 2 builder
@@ -1443,7 +1443,7 @@ void StarbaseAvatarCreationInterface::Rotate_Metal_Buttons()
 		} else {
 			MetalTransforms[1].Rotate_Y(slow);
 		}
-		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[38][0]);
+		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[38][0]);	// NAME 2 builder
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
 		InterfaceMesh->Peek_Object()->Control_Bone(bone, MetalTransforms[1]);
 		Matrix3D newtm(MetalTransforms[1]);	// NAME 2 builder
@@ -1461,7 +1461,7 @@ void StarbaseAvatarCreationInterface::Rotate_Metal_Buttons()
 		} else {
 			MetalTransforms[2].Rotate_Y(slow);
 		}
-		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[39][0]);
+		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[39][0]);	// NAME 2 builder
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
 		InterfaceMesh->Peek_Object()->Control_Bone(bone, MetalTransforms[2]);
 		Matrix3D newtm(MetalTransforms[2]);	// NAME 2 builder
