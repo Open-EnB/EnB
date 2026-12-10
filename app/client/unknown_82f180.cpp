@@ -4,7 +4,7 @@
 
 // 0xBA89C8: attenuation type names for String_To_Value / Value_To_String
 static const char *LightAttenuationTypeNames[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BA89C8: neutral (D10)
-	"None", "3DSMAX", "OpenGLSimple", "OpenGLFull"
+	"None", "3DSMAX", "OpenGLSimple", "OpenGLFull", NULL
 };
 
 // 0x82F180
