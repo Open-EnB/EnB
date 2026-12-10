@@ -19,7 +19,7 @@
 #include <string>	// the client object ends with <string>'s guard 0x4441B0 (CRT entry 16)
 #include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 #include "..\input\input.h"	// Unknown_42EA80 / Unknown_42E8A0 (input.cpp): the input queue
-
+#include <hash_map.h>	// its __stl_prime_list copy, the client's 0xAE758C (unreferenced, ends at KernelTaskClass's vtable; owner starbasesound / display / kernel: interim, D137)
 
 KernelClass *KernelClass::Instance = NULL;
 
