@@ -841,10 +841,10 @@ WWINLINE void DX8Wrapper::_Copy_DX8_Rects(
 WWINLINE Vector4 DX8Wrapper::Convert_Color(unsigned color)
 {
 	Vector4 col;
-	col[3]=((color&0xff000000)>>24)/255.0f;
-	col[0]=((color&0xff0000)>>16)/255.0f;
-	col[1]=((color&0xff00)>>8)/255.0f;
-	col[2]=((color&0xff)>>0)/255.0f;
+	col[3]=((color&0xff000000)>>24)*(1.0f/255.0f);
+	col[0]=((color&0xff0000)>>16)*(1.0f/255.0f);
+	col[1]=((color&0xff00)>>8)*(1.0f/255.0f);
+	col[2]=((color&0xff)>>0)*(1.0f/255.0f);
 //	col=Vector4(1.0f,1.0f,1.0f,1.0f);
 	return col;
 }
@@ -1493,3 +1493,6 @@ WWINLINE RenderStateStruct& RenderStateStruct::operator= (const RenderStateStruc
 //       Set_Vertex_Buffer(vb, stream) at 0x924E20 keeps vertex_buffers[2] at 0xBFFEE0 and vertex_buffer_types[2] at
 //       0xBFFECC (vba_offset 0xBFFED8, vba_count 0xBFFEDA); ShdDX8RendererNodeClass::Flush (0xA08790) sets one buffer
 //       per stream
+// EnB: DX8Wrapper::Convert_Color(unsigned): multiplies by (1.0f/255.0f) where Zero Hour divides by 255.0f: the client's
+//       out-of-line copy 0x48FFB0 reads the float constant 0xAE8BB4 (land.cpp's (1.0f / 255.0f), 192 readers), not
+//       VC6's reciprocal constant for a division (the client's 0xAFE934, other code's)
