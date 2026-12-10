@@ -91,5 +91,30 @@ class SlotRule(unittest.TestCase):
         self.assertEqual([r[3] for r in res], [14, 14, 5])     # the longest literal of each slot
 
 
+class CodeSizes(unittest.TestCase):
+    SRC = ('// Only its .data sizes are the old object\'s (read from client.exe); its code is today\'s.\r\n'
+           'int A::f() const;\r\n'
+           'void A::g()\r\n{\r\n\tf();\r\n\th();\r\n}\r\n'
+           'int A::f(int x)\r\n{\r\n\th();\r\n\treturn x;\r\n}\r\n')
+
+    def test_pad_and_cut(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, out = os.path.join(d, 'a.cpp'), os.path.join(d, 'b.cpp')
+            open(src, 'w', newline='').write(self.SRC)
+            stage1data.main_code([src, out, '--pad', 'A::f=3', '--cut', 'A::g|h();'])
+            got = open(out, newline='').read()
+            lines = got.split('\r\n')
+            self.assertNotIn('\n', got.replace('\r\n', ''))             # CRLF kept
+            self.assertEqual(len(lines), len(self.SRC.split('\r\n')) + 1)  # only the note line added
+            self.assertIn('A::f=3', lines[1])
+            body_g = lines[lines.index('void A::g()') + 2:lines.index('void A::g()') + 4]
+            self.assertEqual(body_g, ['\tf();', ''])                   # cut to an empty line: no line moves
+            self.assertEqual(lines[lines.index('int A::f(int x)') + 1], '{ __asm nop __asm nop __asm nop')
+
+    def test_one_definition(self):
+        with self.assertRaises(SystemExit):
+            stage1data.function_body('void A::g()\n{\n}\nvoid A::g()\n{\n}\n', 'A::g')
+
+
 if __name__ == '__main__':
     unittest.main()

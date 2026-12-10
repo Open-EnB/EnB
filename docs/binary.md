@@ -1328,12 +1328,12 @@ sizes (inline-asm nops, no automatic inlining; template instances through a poin
   stage 1, none after the update).
 - *Thunks*: a moved function's thunk is retargeted; a new decorated name gets a thunk appended to the table, the
   update's new names in reverse order (a5 before a4); an old name no function has any more keeps its thunk and target
-  (the renamed function's old thunk still points at its address: �5's six doubled DirLock / Packet_0074 thunks).
+  (the renamed function's old thunk still points at its address: §5's six doubled DirLock / Packet_0074 thunks).
 
 Read on the client: ui_registration's run is the positional rule (its long slots from 0x60A090 on are today's
 functions one index on from the old ones, behind the one new name `copy<long *>` at 0x60A060, the update's last
 thunk); its guests from 0x4297A0 are its misses, placed first fit; main.obj (0x444240, before it on the command line)
-was processed after it, so main.obj's hole at 0x444390 was not yet free for them (�5's table).
+was processed after it, so main.obj's hole at 0x444390 was not yet free for them (§5's table).
 
 **Step 2: stage 1's ui_registration `.data` from the client's bytes** (`stage1data.py find` / `plan` on a one-link
 exact build). ui_registration's plain `.data` starts at 0xB85EC8 (after ui_refinery's last literal 0xB85E9C, at +0)
@@ -1380,3 +1380,26 @@ data from 0xBD0160; already -8 under the one-link build's +80 level: the next `.
 Packet_0074Class's constructors) are left in their final form in stage 1: they are `.text` questions (§5's table): with the final
 `.text` symbols where the one-link build has them, their cost is §5's marks (48 slots, 22 guests, 7 thunks, under 30 KB),
 not measurable apart while the `.text` front is displaced.
+
+**Steps 2 and 3 for `.text`: ui_registration's old code sizes (2026-12-10).** Under the positional rule (step 1 for
+`.text`) the old object is today's less one function: `copy<long *>` (0x60A060, the table's last thunk 0x41964B,
+appended by the update; its one caller is On_Error 0x5FBC4C, `pop_back` through 0x5F8560 inlined), with five
+functions smaller: Process_Input 0x5F1A10, Unknown_5F3770, On_Error 0x5FB9F0, Unknown_5FBD30 and On_Complete
+0x600000, whose client slots (2160, 18848 to 0x5F8110, 832, 17040, 13920) are up16(S + S/4) of S 1728, 15072, 656,
+13632, 11136 (the COMDAT's size, nop fill included: one S each). `stage1data.py code` pads those five bodies with
+inline-asm nops at their start (the asm's EBP frame first makes a body smaller, 1,680 for Process_Input's 1,732; then
+each nop adds one byte) and drops On_Error's 0x5F8560 call, which takes `copy<long *>` out of the object;
+`stage1data.py textcheck` shows 321 of today's 322 `.text` COMDATs in today's order, the five at the client's slots.
+With that stage 1 the update reproduces the client's tail of the run from 0x60A060 (its long slots: today's functions
+one index on, each in the old slot of the one before it, the misses placed first fit), 12 of the 16 guests at their
+client address or at their host's displacement (0x4297A0, 0x42C330, 0x430BA0, 0x43AAB0 at +0; the other four sit in
+stretches our layout has otherwise: main.obj's region, 0x449540-0x44A980), and puts the first app slot at the
+client's 0x429630 (stage 1's thunk table one shorter: up16(0x41962D + 0x10000); was 0x429640). Masked 1,752,668 to
+1,846,547 (21.37 %), `.text` 947,608 to 1,037,519, `.data` 450,363 to 450,441, strwalk +0 9,093; the run is at +0x100
+from 0x5F1940 and +0x140 from 0x5FFFC0 (our extra `copy@char_traits` 0x6001B0, 64 bytes, today's code). No stand-in
+byte reaches the final image (no run of 24 nops; the synthetic program's marked bodies: none).
+main.obj (0x444240-0x445560, WinMain 0x526DE0) reads the same way: its old slot 3 at 0x444380 is up16(S + S/4) of a
+3,040-byte WinMain (to 0x445260); the update's main.obj put a 16-byte static initialiser's destructor (`Init::~Init`'s
+atexit thunk) at index 3, so WinMain missed index 4's 160-byte slot and went first fit to 0x526DE0, past the freed
+3,024 bytes. Our main.obj's static initialisers differ from the client's (ours: `$E17`, `$E15`, ... before
+`??_Estringdispid`; the client's: Random4Class, `Init`, `_Winit` around WinMain), so its stand-in waits for main.cpp.
