@@ -1,6 +1,9 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_7e1e40.cpp. PROVISIONAL file name (D137).
 #include "unknown_7e1e40.h"
 
+// client .data 0xBA101C..0xBA102C: no reader found
+static int Unknown_BA101C[5] = { 0, (int)0x80000000, (int)0x80000000, 0, 0 };	// NAME 1: neutral (D10), unread
+
 Sub14CUnknown18Class::Sub14CUnknown18Class()
 	: DownloadStream(NULL), MemoryStream(NULL), Moniker(NULL), Unknown24(NULL), Binding(NULL), PostData(NULL),
 	  Unknown30(0), Unknown34(false), Unknown35(false), Unknown38(0), Unknown3C(0), Callback(NULL)
