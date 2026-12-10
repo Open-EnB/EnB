@@ -20,7 +20,7 @@
 // gadget.cpp's gadget: gadget.h
 #include "gadget.h"
 #include "tasks\settings_store.h"
-
+#include "..\shared\auth_product.h"
 
 
 
@@ -279,8 +279,8 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 
 
 
-static const char *Unknown_B810DC[] = { "BUTTON_NAME", "BUTTON_PASSWORD", "BUTTON_NEW", "BUTTON_REGISTRA", "EXIT" };	// NAME 1: neutral (D10)
-static const char *Unknown_B810F4[] = { "Name_fe01a", "Password_fe01a", "New_fe01a", "Register_fe01a", "Quit_fe01a" };	// NAME 1: neutral (D10)
+static const char *LoginGadgetNames[6] = { "BUTTON_NAME", "BUTTON_PASSWORD", "BUTTON_NEW", "BUTTON_REGISTRA", "EXIT" };	// 0xB810DC: six entries, the last empty (the client's zero dword 0xB810F0)  // NAME 2 builder: what it holds; was Unknown_B810DC
+static const char *LoginTextNames[6] = { "Name_fe01a", "Password_fe01a", "New_fe01a", "Register_fe01a", "Quit_fe01a" };	// 0xB810F4: six entries, the last empty (0xB81108)  // NAME 2 builder: what it holds; was Unknown_B810F4
 static const char *AccountButtonNames[] = { "BUTTON01", "BUTTON02", "BUTTON03", "BUTTON04" };	// NAME 3 agree qwen+sonnet; was Unknown_B8110C: neutral (D10)
 static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUTTON03_FE13A", "BUTTON04_FE13A" };	// NAME 1: neutral (D10)
 
@@ -333,7 +333,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	Unknown_BE67BC->Load("fa_fe01a.ini");
 	TheFontManager->Add(model);
 	for (int n = 0; n < 5; n++) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B810DC[n]));	// NAME 3 agree qwen+sonnet
+		RefCountPtr<RenderObjClass> robj = Create_Get(model->Get_Sub_Object_By_Name(LoginGadgetNames[n]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
 		Buttons[n] = new UIMeshBttnClass(robj.Peek(), *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[n], n + 1, View, 1, 1);
@@ -662,7 +662,7 @@ void LoginInterface::Enable_Buttons()
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
 			Buttons[i]->Enable(true);
-			FontSys *text = TheFontManager->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
+			FontSys *text = TheFontManager->Get_Style(LoginTextNames[i], CharacterView->Peek_Model());  // NAME 2 builder
 			if (text) {
 				text->Set_Alpha(1.0f);
 			}
@@ -683,7 +683,7 @@ void LoginInterface::Disable_Buttons()
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
 			Buttons[i]->Enable(false);
-			FontSys *text = TheFontManager->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
+			FontSys *text = TheFontManager->Get_Style(LoginTextNames[i], CharacterView->Peek_Model());  // NAME 2 builder
 			if (text) {
 				text->Set_Alpha(0.33f);
 			}
