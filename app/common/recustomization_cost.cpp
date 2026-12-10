@@ -38,8 +38,8 @@ RecustomizationCostClass::RecustomizationCostClass(const RecustomizationCostData
 
 
 
-
-
+// The look fields' names (client .data 0xBB0834..0xBB089B; nothing reads them)
+static const char *Unknown_BB0834[26] = { "HairStyle", "BeardStyle", "HairColor", "SkinColor", "EyeColor", "FaceDetail", "Goggles", "EarPiece", "ShirtStyle", "ShirtColor1", "ShirtColor2", "PantStyle", "PantColor1", "PantColor2", "HullStyle", "WingStyle", "HullPrimaryPaint", "HullSecondaryPaint", "WingPrimaryPaint", "WingSecondaryPaint", "ProfessionPrimaryPaint", "ProfessionSecondaryPaint", "EnginePrimaryPaint", "EngineSecondaryPaint", "ShipName", "ShipDecals" };	// NAME 1 [Unknown_BB0834]: neutral (D10)
 
 
 
