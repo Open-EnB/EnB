@@ -64,8 +64,8 @@
 
 
 // The buttons' models and their texts (0xB80F58, 0xB80F74)
-static const char *Unknown_B80F58[] = { "exit2", "previous", "next", "date_stamp", "Entry_Field00" };	// NAME 1: neutral (D10)
-static const char *Unknown_B80F74[] = { NULL, "PREV_log00a", "NEXT_log00a", "DATESTAMP_log00a", NULL };	// NAME 1: neutral (D10)
+static const char *LogEntryButtonNames[7] = { NULL, "exit2", "previous", "next", "date_stamp", "Entry_Field00" };	// 0xB80F54: by the button's id, entries 0 and 6 empty  // NAME 2 builder: what it holds; was Unknown_B80F58
+static const char *LogEntryTextNames[7] = { NULL, NULL, "PREV_log00a", "NEXT_log00a", "DATESTAMP_log00a" };	// 0xB80F70: by the button's id  // NAME 2 builder: what it holds; was Unknown_B80F74
 
 // 0x5AAE40
 LogEntryInterface::LogEntryInterface(SpaceClientClass *client) :
@@ -102,8 +102,8 @@ void LogEntryInterface::One_Time()
 	if (Load_Interface_Mesh("log00a", "fa_log00a.ini")) {
 		InterfaceSortScopeClass sort(this);
 		for (int id = 1; id < 6; id++) {
-			Buttons[id] = Add_Button(id, Unknown_B80F58[id - 1], Unknown_B80F74[id - 1]);
-			GadgetClass::Set_Tooltip(Buttons[id], "UI_LOG", Unknown_B80F58[id - 1]);
+			Buttons[id] = Add_Button(id, LogEntryButtonNames[id], LogEntryTextNames[id]);
+			GadgetClass::Set_Tooltip(Buttons[id], "UI_LOG", LogEntryButtonNames[id]);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		Slider = new GadgetSlider(false);
