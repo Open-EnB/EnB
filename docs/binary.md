@@ -1307,6 +1307,34 @@ recompiled in a changed form and linked again over the `.ilk`):
 - The update rewrites the map. LINK compares the objects' time stamps at a second's resolution: an object rewritten
   in the second of the previous link is not seen as changed (the update then changes nothing).
 
+**Step 1 for `.text` (2026-12-10, `inclink.py --text`).** The same synthetic program with functions of chosen
+sizes (inline-asm nops, no automatic inlining; template instances through a pointer), one or two objects recompiled:
+- *Positional, as `.data`*: the new object's i-th function (its section order; template instances after the
+  object's own functions) takes the old object's i-th slot when its size S fits the slot (S <= slot, no up16(S + S/4):
+  a 48-byte function grown to 56 and to 64 stayed in its 64-byte slot, short of the rule). A function dropped moves
+  every later one a slot back (the old a3 landed in a2's slot); one added before the end moves the later ones on (the
+  new a4 took a_entry's slot); a renamed function (new decorated name) is just the i-th function.
+- *A miss* (S > slot, or no old slot left) frees the slot and goes **first fit**: the lowest free block of S bytes from
+  the start of the app region, 16-aligned, not the smallest (an 80-byte function took a 96-byte pad before an 80-byte
+  one; a 48-byte one a 64-byte pad before a 48-byte one). Free blocks: every contribution's pad (up16 of its code end
+  to its slot end), the rest of a slot a shorter function took, and the slots freed so far, adjacent ones merged (a
+  function that missed its slot took its own freed slot together with the pad before it; a later function of the
+  object took an earlier one's freed slot). Nothing large enough: behind the library code (the reserve), outside the
+  app region.
+- *Order*: the recompiled objects in reverse command-line order (q.obj's miss took the first pad before a.obj's,
+  whichever was compiled first), each object's functions in section order. A template instance an unchanged earlier
+  object contributes stays that object's (the recompiled object's copy takes no place).
+- *Old bytes do not survive*: freed slots and slot rests are int3 (stage-1 bodies marked with `F1` bytes: 32 runs in
+  stage 1, none after the update).
+- *Thunks*: a moved function's thunk is retargeted; a new decorated name gets a thunk appended to the table, the
+  update's new names in reverse order (a5 before a4); an old name no function has any more keeps its thunk and target
+  (the renamed function's old thunk still points at its address: §5's six doubled DirLock / Packet_0074 thunks).
+
+Read on the client: ui_registration's run is the positional rule (its long slots from 0x60A090 on are today's
+functions one index on from the old ones, behind the one new name `copy<long *>` at 0x60A060, the update's last
+thunk); its guests from 0x4297A0 are its misses, placed first fit; main.obj (0x444240, before it on the command line)
+was processed after it, so main.obj's hole at 0x444390 was not yet free for them (§5's table).
+
 **Step 2: stage 1's ui_registration `.data` from the client's bytes** (`stage1data.py find` / `plan` on a one-link
 exact build). ui_registration's plain `.data` starts at 0xB85EC8 (after ui_refinery's last literal 0xB85E9C, at +0)
 and its old slot ends at the block's first literal 0xB860D0: 520 bytes, so the old section was 431-434 bytes (432 with
