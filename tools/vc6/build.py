@@ -176,10 +176,13 @@ def listing_flags(work):
     return ['/FAs', f'/Fa"{work}\\obj\\\\"']
 
 
-def rsp_text_of(cmd, work, srcs, listings=False):
-    """One cl response file: the flags, the precompiled header's place (/YX only), the object folder (and the
-    listing folder), the sources."""
-    return '\r\n'.join(cmd + vc6.pch_options(cmd[0], work) + (listing_flags(work) if listings else [])
+def rsp_text_of(cmd, work, srcs, listings=False, pch=None):
+    """One cl response file: the flags, the precompiled header's place (/YX only; PCH: another name in WORK, a
+    parallel chunk's own), the object folder (and the listing folder), the sources."""
+    pch_opts = vc6.pch_options(cmd[0], work)
+    if pch and pch_opts:
+        pch_opts = [f'/Fp"{work}\\{pch}"']
+    return '\r\n'.join(cmd + pch_opts + (listing_flags(work) if listings else [])
                         + [f'/Fo"{work}\\obj\\\\"']
                         + [f'"{f}"' for f, _ in srcs]) + '\r\n'
 
@@ -197,6 +200,9 @@ def _build_lib(lib, out, listings=False):
     vc6.sync(dirs)
     work = f'{vc6.WORK}\\build_{lib}'
     vc6.run_bat([f'if exist "{work}" rmdir /s /q "{work}"', f'mkdir "{work}\\obj"'])
+    jobs = vc6.LOCAL_JOBS if vc6.LOCAL else 1
+    if jobs > 1 and sum(len(s) for _, s in groups) > 1:
+        return _build_lib_parallel(lib, out, listings, paths, setup, groups, work, jobs)
     cl_lines = []
     for n, (cmd, srcs) in enumerate(groups):
         rsp = f'{work}\\cl{n}.rsp'
@@ -207,7 +213,12 @@ def _build_lib(lib, out, listings=False):
         vc6.scp(local_rsp, vc6.remote(rsp))
         os.remove(local_rsp)
         cl_lines.append(f'cl @"{rsp}" >> "{work}\\cl.log" 2>&1')
-    p = vc6.run_bat(list(setup) + cl_lines + [
+    p = vc6.run_bat(list(setup) + cl_lines + _lib_lines(lib, work))
+    return _fetch_lib(lib, out, work, paths, p.stdout + p.stderr)
+
+
+def _lib_lines(lib, work):
+    return [
         f'cd /d "{work}\\obj"',
         f'dir /b *.obj > ..\\objs.rsp 2>nul',
         f'lib /nologo /out:..\\{lib}.lib @..\\objs.rsp > ..\\lib.log 2>&1',
@@ -215,7 +226,36 @@ def _build_lib(lib, out, listings=False):
         f'lib /nologo /list {lib}.lib > members.txt 2>&1',
         f'dumpbin /nologo /symbols obj\\*.obj > symbols.txt 2>&1',
         f'tar -cf ..\\build_{lib}.tar *.lib *.log *.txt obj',
-    ])
+    ]
+
+
+def _build_lib_parallel(lib, out, listings, paths, setup, groups, work, jobs):
+    """Local mode (D311): LIB's sources split over JOBS cl processes on this machine, into one object folder; each
+    flag group gets chunks in proportion to its files (verify.split_paths' rule, by source size), each /YX chunk
+    its own precompiled header (au<NN>.pch, as long as auto.pch). Then lib, listings and tar as the serial path."""
+    total = sum(len(s) for _, s in groups)
+    size = lambda f: os.path.getsize(os.path.join(vc6.ROOT, f[1])) if os.path.exists(os.path.join(vc6.ROOT, f[1])) else 0
+    chunks = []
+    for cmd, srcs in groups:
+        k = max(1, round(jobs * len(srcs) / total))
+        chunks += [(cmd, part) for part in vc6.split_balanced(srcs, k, size)]
+    for n, (cmd, srcs) in enumerate(chunks):
+        with open(f'{work}\\cl{n}.rsp', 'w', newline='') as f:
+            f.write(rsp_text_of(cmd, work, srcs, listings, pch=f'au{n:02d}.pch'))
+
+    def one(n):
+        return vc6.run_bat(list(setup) + [f'cl @"{work}\\cl{n}.rsp" > "{work}\\cl{n}.log" 2>&1'])
+    with cf.ThreadPoolExecutor(jobs) as ex:
+        runs = list(ex.map(one, range(len(chunks))))
+    with open(f'{work}\\cl.log', 'w', encoding='latin1', newline='') as log:
+        for n in range(len(chunks)):
+            with open(f'{work}\\cl{n}.log', encoding='latin1', newline='') as f:
+                log.write(f.read())
+    p = vc6.run_bat(_lib_lines(lib, work))
+    return _fetch_lib(lib, out, work, paths, ''.join(r.stdout + r.stderr for r in runs) + p.stdout + p.stderr)
+
+
+def _fetch_lib(lib, out, work, paths, bat_text):
     dst = os.path.join(out, lib)
     if os.path.isdir(dst):
         import shutil
@@ -227,7 +267,7 @@ def _build_lib(lib, out, listings=False):
         t.extractall(dst)
     os.remove(tar)
     vc6.ssh(f'cmd /c rmdir /s /q "{work}" & del "{vc6.WORK}\\build_{lib}.tar"', check=False)
-    return summarize(lib, paths, dst, p.stdout + p.stderr)
+    return summarize(lib, paths, dst, bat_text)
 
 
 DIAG = re.compile(r'^(.*?)\((\d+)\) ?: (fatal error|error|warning) (C\d+): (.*)$')

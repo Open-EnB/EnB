@@ -73,5 +73,41 @@ class SysListings(unittest.TestCase):
             self.assertFalse(build._listing_ok(os.path.join(d, 'missing.txt')))
 
 
+class Parallel(unittest.TestCase):
+    def test_split_keeps_order_and_balances(self):
+        items = list('abcdef')
+        size = {'a': 10, 'b': 1, 'c': 1, 'd': 5, 'e': 5, 'f': 1}.get
+        chunks = vc6.split_balanced(items, 3, size)
+        self.assertEqual(sorted(sum(chunks, [])), items)
+        for c in chunks:
+            self.assertEqual(c, sorted(c))
+        self.assertEqual(vc6.split_balanced(['x'], 8, lambda _: 1), [['x']])
+
+    def test_local_slots(self):
+        with mock.patch.object(vc6, 'LOCAL', True), mock.patch.object(vc6, 'LOCAL_JOBS', 3):
+            self.assertEqual(vc6.local_hosts(), ['local-0', 'local-1', 'local-2'])
+
+    def test_threads_of_one_process_share_the_machine_lock(self):
+        import threading
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(vc6, 'LOCAL', True), \
+                mock.patch.object(vc6, '_vm_lock_dir', lambda: d):
+            inside = []
+            gate = threading.Barrier(3, timeout=10)
+
+            def one(i):
+                vc6.use_host(f'local-{i}')
+                with vc6.vm_lock():
+                    gate.wait()         # all three inside at once: none waits for another
+                    inside.append(i)
+            ts = [threading.Thread(target=one, args=(i,)) for i in range(3)]
+            for t in ts:
+                t.start()
+            for t in ts:
+                t.join()
+            self.assertEqual(sorted(inside), [0, 1, 2])
+            self.assertEqual(vc6.vm_lock._local_count, 0)
+            self.assertIsNone(vc6.vm_lock._local_f)
+
+
 if __name__ == '__main__':
     unittest.main()

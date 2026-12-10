@@ -29,6 +29,12 @@ VC6 runs in a Hyper-V VM: Windows 10 21H2 on the Default Switch, addressed by IP
 call `VC98\Bin\VCVARS32.BAT`). `\\tsclient\C` (the desktop session's drive redirection) is not
 visible to SSH sessions, so files go over SSH (`scp`, `tar`).
 
+**On the workstation (D311, 2026-12-09).** The same compiler copied to `C:\EnBDevelopment\Tools\VC6`
+(`setup/guest/Install-VC6.ps1 -Target`; `vc6_root` / `ENB_VC6_ROOT` in vc6config.py names another folder) runs on the
+host with `ENB_VC6_LOCAL=1`, objects and exact image equal to the VMs' (tools/vc6/README.md, "On the workstation":
+the install is named through a junction whose 8.3 path is as long as the VMs' `C:\PROGRA~2\MICROS~2`, which the
+objects depend on).
+
 **`tools/vc6/vc6.py`** drives it: `compile` packs the needed source directories (source files
 only) into a tar, copies it to the VM, where `C:\EnBDevelopment` is mirrored at the same path,
 compiles with VCVARS32 set, and brings the objects back (`--sync DIR` also copies a directory

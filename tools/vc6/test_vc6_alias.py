@@ -8,6 +8,7 @@ keyshift.py in the main tree disagreed on co 0x6FD310, fontdatabase 0x6C38F0, sc
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -30,9 +31,13 @@ def srcs(tree, *names):
 class AliasSetup(unittest.TestCase):
     def setUp(self):
         self.old = vc6.REPO
+        # the VM's batch lines (local mode, D311, would make the junction and the subst on this machine)
+        self.local = mock.patch.object(vc6, 'LOCAL', False)
+        self.local.start()
 
     def tearDown(self):
         vc6.REPO = self.old
+        self.local.stop()
 
     def check(self, tree):
         vc6.REPO = tree

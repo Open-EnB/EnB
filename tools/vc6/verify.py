@@ -259,7 +259,7 @@ def verify(state, libs=None):
     libs = [l for l in (libs or list(state)) if l in state]
     image()                                  # load the client once, before the threads
     free = queue.Queue()
-    for h in vc6.hosts():
+    for h in vc6.local_hosts():     # the leased VMs, or this machine's compile slots in local mode (D311)
         free.put(h)
     prev = load_called()
     called = {lib: v for lib, v in prev.items() if lib in state}

@@ -31,7 +31,9 @@ the VMs' path lengths: c1xx orders some symbols of an object (the deleting destr
 name, registry.obj's) by heap addresses that move with the length of the INCLUDE paths, so vc_env_lines() names
 the install through WORK\\<junction> spelled as long as the VMs' C:\\PROGRA~2\\MICROS~2 (D311; the environment's size,
 the Windows version and the address space's layout made no difference). vm_lock takes 'local.lock', one for the
-machine: every tree's job on it shares one subst E: and one WORK. pool_lease (--pool K) leases nothing.
+machine: every tree's job on it shares one subst E: and one WORK; the threads of the holding process share it, so one
+job compiles in parallel (ENB_VC6_JOBS cl processes, default half the logical cores: local_hosts(), build.py's split),
+the alias junction and subst then made in Python (_local_alias). pool_lease (--pool K) leases nothing.
 """
 import argparse
 import io
@@ -81,6 +83,29 @@ def hosts():
         return json.load(open(HOSTS_FILE))
     except (OSError, ValueError):
         raise SystemExit(f'no build VMs known: run `python vc6.py discover` (or set ENB_VC6_HOST)')
+
+
+# Local mode: cl processes one job runs at once (D311: build.py splits a library over them, verify.py's slots).
+# Default half the logical cores: on the 16-core workstation app's build took 37 s with 8, 39 s with 16, 138 s with 1.
+LOCAL_JOBS = max(1, int(os.environ.get('ENB_VC6_JOBS') or 0) or (os.cpu_count() or 2) // 2)
+
+
+def local_hosts():
+    """The compile slots of this process: hosts(), or in local mode LOCAL_JOBS names local-<i> for the same machine
+    (verify.py spreads a library's chunks and the libraries over them, as over leased VMs)."""
+    return [f'local-{i}' for i in range(LOCAL_JOBS)] if LOCAL else hosts()
+
+
+def split_balanced(items, n, size):
+    """ITEMS in at most N chunks of about equal SIZE (largest first onto the lightest chunk), each in ITEMS' order
+    (verify.split_paths' rule)."""
+    n = max(1, min(n, len(items)))
+    chunks, load = [[] for _ in range(n)], [0] * n
+    for k in sorted(range(len(items)), key=lambda k: -size(items[k])):
+        i = load.index(min(load))
+        chunks[i].append(k)
+        load[i] += size(items[k])
+    return [[items[k] for k in sorted(c)] for c in chunks if c]
 
 
 def use_host(host):
@@ -294,7 +319,61 @@ class vm_lock:
         self.host = host
         self.f = None
 
+    _local_guard = threading.Lock()
+    _local_count = 0
+    _local_f = None
+
+    def _enter_local(self):
+        """Local mode: one lock for the machine, shared by every thread of this process (its parallel compiles,
+        D311), taken from other processes (other trees' jobs) when the first thread enters."""
+        cls = vm_lock
+        self.host = 'local'
+        with cls._local_guard:
+            if cls._local_count == 0:
+                d = _vm_lock_dir()
+                os.makedirs(d, exist_ok=True)
+                path = os.path.join(d, 'local.lock')
+                f = open(path, 'a+b')
+                t0, said = time.time(), False
+                while not _try_lock(f, self.OFFSET):
+                    if not said:
+                        try:
+                            with open(path, 'rb') as r:
+                                who = r.read(500).decode('latin1', 'replace').strip()
+                        except OSError:
+                            who = '?'
+                        print(f'vc6: this machine (local mode: subst E: and WORK) in use by another process ({who}); '
+                              f'waiting', flush=True)
+                        said = True
+                    if time.time() - t0 > VM_LOCK_WAIT:
+                        f.close()
+                        raise SystemExit(f'vc6: this machine still in use after {VM_LOCK_WAIT} s ({path})')
+                    time.sleep(0.5)
+                try:
+                    f.seek(0)
+                    f.truncate()
+                    f.write(f'pid {os.getpid()} since {time.strftime("%H:%M:%S")} in {REPO}: '
+                            f'{" ".join(sys.argv)[:200]}'.encode('latin1', 'replace'))
+                    f.flush()
+                except OSError:
+                    pass
+                cls._local_f = f
+            cls._local_count += 1
+        return self
+
+    def _exit_local(self):
+        cls = vm_lock
+        with cls._local_guard:
+            cls._local_count -= 1
+            if cls._local_count == 0 and cls._local_f:
+                _unlock(cls._local_f, self.OFFSET)
+                cls._local_f.close()
+                cls._local_f = None
+        return False
+
     def __enter__(self):
+        if LOCAL:
+            return self._enter_local()
         self.host = self.host or current_host()
         held = self._held.__dict__.setdefault('hosts', {})
         if held.get(self.host):
@@ -341,6 +420,8 @@ class vm_lock:
         return self
 
     def __exit__(self, *exc):
+        if LOCAL:
+            return self._exit_local()
         held = self._held.__dict__.setdefault('hosts', {})
         held[self.host] -= 1
         if held[self.host] == 0:
@@ -517,6 +598,11 @@ def _alias_setup(srcs, local_dir, alias):
              f'if not exist {drive}\\{rest}\\ subst {drive.upper()} "{base}"',
              f'if not exist "{alias}\\{ALIAS_PROJECT}\\" mkdir "{alias}\\{ALIAS_PROJECT}"',   # an overlay (trybatch)
              f'cd /d "{alias}\\{ALIAS_PROJECT}"']   # the relative /I folders (alias_includes) start here
+    if LOCAL:
+        # the machine's compiles run in parallel (D311): a bat's rmdir / mklink would pull the junction from under
+        # another thread's cl. Made here when it points elsewhere (another tree's job held the machine before).
+        _local_alias(base, link, vm_local_dir, drive, rest)
+        setup = setup[-2:]
     renamed = []
     # local_dir's name relative to the VM's root, made the way the sources' names are (under_root): a git
     # worktree is ROOT\EnB\.work\wt\X, not ROOT\X (32945ab6e's basename(REPO) left every worktree compile
@@ -532,6 +618,30 @@ def _alias_setup(srcs, local_dir, alias):
         else:
             renamed.append((vm_f, rel))
     return setup, renamed
+
+
+_alias_guard = threading.Lock()
+
+
+def _local_alias(base, link, target, drive, rest):
+    """_alias_setup's junction and subst on this machine (local mode), under a thread lock."""
+    with _alias_guard:
+        os.makedirs(os.path.dirname(link), exist_ok=True)
+        try:
+            cur = os.readlink(link).replace('\\\\?\\', '')
+        except OSError:
+            cur = None
+        if cur is None or os.path.normcase(os.path.abspath(cur)) != os.path.normcase(os.path.abspath(target)):
+            if cur is not None or os.path.lexists(link):
+                subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
+            p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, target], capture_output=True, text=True)
+            if p.returncode:
+                raise SystemExit(f'vc6: mklink /J {link} {target} failed: {p.stdout}{p.stderr}')
+        if not os.path.exists(drive + '\\'):
+            p = subprocess.run(['subst', drive.upper(), base], capture_output=True, text=True)
+        if not os.path.isdir(f'{drive}\\{rest}\\'):
+            raise SystemExit(f'vc6: {drive}\\{rest} does not reach {target} (is {drive} a drive of this machine, or '
+                             f'substed elsewhere? the alias needs it free or `subst {drive.upper()} {base}`)')
 
 
 _SPELLINGS = None

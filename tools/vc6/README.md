@@ -12,6 +12,35 @@ Setting up a build VM and the pool's base from nothing: [docs/setup-vc6.md](../.
 Build VMs are addressed by IP only. After a VM restart run `python tools/vc6/vc6.py discover`.
 A job takes its VMs from `ENB_VC6_HOSTS=<user>@<ip>[,...]` (printed by `pool.py lease`).
 
+## On the workstation (D311)
+
+The VC6 tools also run on the host itself, without a VM, with the same objects and images as the VMs give.
+
+- **Install** (once, no setup program: SHA-1-checked file copy of 2,098 files, the two VC6 ISOs of
+  `C:\EnBDevelopment\Tools\Media` mounted): `tools/vc6/setup/guest/Install-VC6.ps1 -Manifest tools\vc6\setup\vc6-files.tsv
+  -Target C:\EnBDevelopment\Tools\VC6`. Another folder: `vc6_root` in `.work/vc6_config.json` or `ENB_VC6_ROOT`
+  (`vc6config.py`; default the VMs' path, else `C:\EnBDevelopment\Tools\VC6`, whichever exists).
+- **The switch**: `ENB_VC6_LOCAL=1` (Git Bash: `export ENB_VC6_LOCAL=1`; PowerShell: `$env:ENB_VC6_LOCAL='1'`), then the
+  tools as usual: `verify.py --lib app`, `build.py build`, `build.py link --program client-exact`,
+  `imagediff.py --link`, `wt.py bring-over`. `--pool K` is accepted and ignored with one line (no lease); trybatch and
+  appfile lease nothing either.
+- **Same bytes**: cl gets the environment VCVARS32 gives on a VM, with the install named through the junction
+  `C:\EnBDevelopment\_vc6\VS6` spelled 8.3 (`C:\ENBDEV~1\_vc6\VS6`) so that it is exactly as long as the VMs'
+  `C:\PROGRA~2\MICROS~2`: c1xx orders some symbols of an object by heap addresses that move with the INCLUDE paths'
+  length (C:\ENBDEV~1\Tools\VC6, one character longer, changed 109 of 1,055 objects: a template's vtable
+  destructors in another order, code bytes equal; then the link placed some functions elsewhere). Measured
+  2026-12-09: all 1,055 objects equal to a VM build of the same tree (COFF time stamp aside), host builds run to run
+  equal, `client-exact` linked on the host equal to the VM's but for the 3 link time stamps.
+- **Serialised**: one job at a time on the machine (`vc6.vm_lock` on `%TEMP%\enb_vc6_vmlocks\local.lock`, every tree's
+  job: they share `subst E:` and `C:\EnBDevelopment\_vc6`); a waiting job prints the holder (pid, tree, command).
+  E: must be free on the host. Inside one job the compiles run in parallel: `ENB_VC6_JOBS` cl processes (default half
+  the logical cores): build.py splits each library, verify.py spreads app's chunks and the libraries over that many
+  slots, as over leased VMs (the same objects: compared byte for byte, all 1,055).
+- **Timings** (16 logical cores; VM figures from pool VMs): build of all 11 libraries 162 s serial, 56 s with 16
+  jobs (VM `--pool 2` app alone 115-140 s); app alone 138 s serial, 37 s with 8 jobs, 39 s with 16; exact link 3 s
+  (12-24 s on a VM); `verify.py --lib app` 83 s (compile 34 s + match 48 s; VMs `--pool 2`: 134 s, compile 65 s);
+  `verify.py --lib wwlib` 10 s (VM 27 s). Serial app compile: 75 s user + 47 s kernel CPU in 138 s.
+
 ## The VM and the pool
 
 | Script | Does |
@@ -20,7 +49,7 @@ A job takes its VMs from `ENB_VC6_HOSTS=<user>@<ip>[,...]` (printed by `pool.py 
 | `vc6.py run "command"` | Run a command in the VM after VCVARS32 |
 | `vc6.py check` | Print compiler and linker versions of every VM |
 | `vc6.py discover [--network CIDR]` | Find the build VMs (SSH with our key and VC6, at the addresses Hyper-V reports for running VMs, or every address of CIDR), save them in `.work/vc6_hosts.json` |
-| `vc6config.py` | The local settings, `.work/vc6_config.json` with `ENB_VC6_*` overrides (user, key, pool_dir, template_vm, prefix, max_vms, reserve_gb, switch) |
+| `vc6config.py` | The local settings, `.work/vc6_config.json` with `ENB_VC6_*` overrides (user, key, pool_dir, template_vm, prefix, max_vms, reserve_gb, switch, vc6_root: the workstation's install, D311) |
 | `setup/New-BuildVM.ps1 [-AcceptDownloads]` | Build the VM and the pool's base end to end; no Python on the host. Lists its downloads with the third-party notice and asks first (`-AcceptDownloads` for an unattended run) ([docs/setup-vc6.md](../../docs/setup-vc6.md)) |
 | `setup/EnBSetup.ps1` (dot-sourced) | The PowerShell helpers of New-BuildVM.ps1 and Build-Client.ps1: `Confirm-Download` (the notice and a y/N), `Save-Download` (hash-checked), `Get-VC6Media` (the VC6 and SP4 discs from the Internet Archive: SHA-1 check, 7-Zip, MDF -> ISO), `Invoke-VMBat`, `Test-BuildVM`, `Get-SdkSha` |
 | `setup/guest/Setup-Guest.ps1`, `setup/guest/Install-VC6.ps1` | In the VM: OpenSSH with the key, VC6 SP4 by file copy from `setup/vc6-files.tsv` (SHA-1 per file), the base's settings |
