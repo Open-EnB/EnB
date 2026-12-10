@@ -15,7 +15,7 @@
 #ifndef PKGECLON_H  // NAME 2 d24 [pkgeclon.h]: the header of the client's gameedit\pkgeclon.cpp
 #define PKGECLON_H
 
-#include "..\pk.h"
+#include <pk.h>
 #include "matrix3d.h"
 
 // opcode 30021 (0x7545, ?): vtable 0xB08E58, constructor 0x85DFB0, 0x48 bytes

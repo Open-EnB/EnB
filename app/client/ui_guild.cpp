@@ -96,8 +96,8 @@ public:
 
 
 
-// The buttons' tooltips (0xBA7F10)
-static const char *ButtonTooltips[13] = { "EXIT", "RECRUIT", "REMOVE", "PROMOTE", "DEMOTE", "DISBAND", "TAG", "MESSAGE", "MAKE_PUBLIC", "MAKE_PRIVATE", "LEAVE", "CONTRIBUTION", "STATS" };	// NAME 3 agree qwen+sonnet; was Unknown_BA7F10: neutral (D10)
+// The buttons' models (0xBA7ED8)
+static const char *ButtonModels[14] = { "EXIT", "Recruit", "Remove", "Promote", "Demote", "Disband", "Tag", "Message", "Public", "Private", "Leave", "Contributions", "ShowStats", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_BA7ED8: neutral (D10)
 
 // 0x8192C0
 std::string Format_String(const char *format, ...)	// NAME 3 agree qwen+sonnet; was Unknown_8192C0: neutral (D10): ui_log.cpp and the guild windows' printf into a std::string
@@ -115,8 +115,8 @@ std::string Format_String(const char *format, ...)	// NAME 3 agree qwen+sonnet; 
 
 
 
-// The buttons' models (0xBA7ED8)
-static const char *ButtonModels[13] = { "EXIT", "Recruit", "Remove", "Promote", "Demote", "Disband", "Tag", "Message", "Public", "Private", "Leave", "Contributions", "ShowStats" };	// NAME 3 agree qwen+sonnet; was Unknown_BA7ED8: neutral (D10)
+// The buttons' tooltips (0xBA7F10)
+static const char *ButtonTooltips[14] = { "EXIT", "RECRUIT", "REMOVE", "PROMOTE", "DEMOTE", "DISBAND", "TAG", "MESSAGE", "MAKE_PUBLIC", "MAKE_PRIVATE", "LEAVE", "CONTRIBUTION", "STATS", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_BA7F10: neutral (D10)
 
 // 0x819420
 GuildInterface::GuildInterface(SpaceClientClass *client) :

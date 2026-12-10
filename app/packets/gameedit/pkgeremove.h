@@ -15,7 +15,7 @@
 #ifndef PKGEREMOVE_H  // NAME 2 d24 [pkgeremove.h]: by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave); full words, not the folder's 8-character style (the user's call, 2026-11-28)
 #define PKGEREMOVE_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // 0x7534 (30004, not in the packet switch: sent only): vtable 0xB09278, constructor 0x861BC0, 0x10 bytes
 class GameEditorRemovePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed

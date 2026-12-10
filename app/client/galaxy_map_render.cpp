@@ -24,6 +24,7 @@
 #include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's galaxy_map_render.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 
 static int SectorNameSortLevel = 9;	// .data 0xB9E934: the sector name's sort level  // NAME 3 agree qwen+sonnet; was Unknown_B9E934: neutral (D10)
+static int Unknown_B9E938 = 9;			// .data 0xB9E938: a second 9, which nothing reads  // NAME 1 [Unknown_B9E938]: neutral (D10)
 static float Unknown_B9E93C = 1.5f;	// .data 0xB9E93C: how near a gate line picks  // NAME 1: neutral (D10)
 
 typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderSystemClass> > RenderSystemsType;	// NAME 3 agree qwen+sonnet: what it holds
@@ -32,7 +33,6 @@ typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderGateClass> > RenderGatesTy
 static GalaxyMapRenderSystemClass *New_Item(const RefCountPtr<GalaxyMapSystemClass> &data) { return(new GalaxyMapRenderSystemClass(data)); }	// 0x7A9370 (static: called without a thunk)  // NAME 3 agree qwen+sonnet [data 2]: what it does
 static GalaxyMapRenderSectorClass *New_Item(const RefCountPtr<GalaxyMapSectorClass> &data) { return(new GalaxyMapRenderSectorClass(data)); }	// 0x7A93F0 (static)  // NAME 2 builder [data 2]: as the other overloads
 static GalaxyMapRenderGateClass *New_Item(const RefCountPtr<GalaxyMapGateClass> &data) { return(new GalaxyMapRenderGateClass(data)); }	// for Create_Item 0x7B0E10 (inlined there)  // NAME 3 agree qwen+sonnet: as the other overloads
-
 
 
 

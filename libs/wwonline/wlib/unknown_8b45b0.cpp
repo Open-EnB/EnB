@@ -179,8 +179,8 @@ void Unknown_8B4900Class::Print(void)
 	sprintf(buf + strlen(buf), "\n\n");
 }
 
-// 0x80, then zeros: the message padding (Cord_SHA reads up to 72 bytes of it)
-static unsigned char Padding[72] = { 0x80 };
+// 0x80, then zeros: the message padding (Cord_SHA reads up to 72 bytes of it: 64 here and the contribution's pad)
+static unsigned char Padding[64] = { 0x80 };
 
 #define ROTL(n, x)	(((x) << (n)) | ((x) >> (32 - (n))))
 

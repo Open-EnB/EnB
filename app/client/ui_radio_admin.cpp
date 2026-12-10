@@ -20,7 +20,7 @@
 #include "..\input\input.h"
 
 // The buttons Unknown_54 makes: their models' names, also their tooltips (0xB85344)
-static const char *Unknown_B85344[7] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03", "BUTTON04", "BUTTON05", "BUTTON06" };	// NAME 1: neutral (D10)
+static const char *Unknown_B85344[8] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03", "BUTTON04", "BUTTON05", "BUTTON06", NULL };	// NAME 1: neutral (D10)
 
 // 0x5E4160
 RadioAdminInterface::RadioAdminInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed

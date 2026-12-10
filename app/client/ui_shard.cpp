@@ -45,10 +45,10 @@
 
 #include "..\shared\unknown_4be9d0.h"	// 0x4BE9D0: a name turned into another
 
-static const char *Unknown_B8901C[] = { "button_shard00", "button_shard01", "button_shard02", "button_shard03", "button_shard04", "button_shard05", "skip", "name", "button_cancel", "exit" };	// NAME 1: neutral (D10)
-static const char *Unknown_B89048[] = { "Galaxy00_fe02a", "Galaxy01_fe02a", "Galaxy02_fe02a", "Galaxy03_fe02a", "Galaxy04_fe02a", "Galaxy05_fe02a", "Skip_fe02a", "Name_fe02a", "Accept_fe02a", "Back_fe02a" };	// NAME 1: neutral (D10)
-static const char *Unknown_B89074[] = { "Pop00_fe02a", "Pop01_fe02a", "Pop02_fe02a", "Pop03_fe02a", "Pop04_fe02a", "Pop05_fe02a" };	// NAME 1: neutral (D10)
-static const char *Arrow_Names[] = { "button_up", "button_down" };	// NAME 3 agree qwen+sonnet; was Unknown_B89090: neutral (D10)
+static const char *Unknown_B8901C[11] = { "button_shard00", "button_shard01", "button_shard02", "button_shard03", "button_shard04", "button_shard05", "skip", "name", "button_cancel", "exit", NULL };	// NAME 1: neutral (D10)
+static const char *Unknown_B89048[11] = { "Galaxy00_fe02a", "Galaxy01_fe02a", "Galaxy02_fe02a", "Galaxy03_fe02a", "Galaxy04_fe02a", "Galaxy05_fe02a", "Skip_fe02a", "Name_fe02a", "Accept_fe02a", "Back_fe02a", NULL };	// NAME 1: neutral (D10)
+static const char *Unknown_B89074[7] = { "Pop00_fe02a", "Pop01_fe02a", "Pop02_fe02a", "Pop03_fe02a", "Pop04_fe02a", "Pop05_fe02a", NULL };	// NAME 1: neutral (D10)
+static const char *Arrow_Names[3] = { "button_up", "button_down", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B89090: neutral (D10)
 static const char *Default_Name_Text = "Click to set Name";	// NAME 3 agree qwen+sonnet; was Unknown_B8909C: neutral (D10)
 static char Unknown_BDA908[1];						// 0xBDA908 (.bss: an empty row's text)  // NAME 1: neutral (D10)
 

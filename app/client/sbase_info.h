@@ -27,6 +27,11 @@
 
 class LoungeNPCPacketClass;
 
+// The facilities' tables by StarbaseFacilityClass::Type (defined in sbase_info.cpp): tooltips, icon models, view types
+extern const char *FacilityNames[13];	// NAME 2 builder: by Facility::Type, shown as text; was Unknown_B90BF8
+extern const char *FacilityIcons[13];	// NAME 2 builder: by Terminal::Type, the icon's render object; was Unknown_B90C2C
+extern int Unknown_B90C60[13];	// NAME 1 neutral: by Facility::Type, passed to 0x69F8F0, meaning not shown
+
 // A terminal of a room: 0xC bytes
 class StarbaseFacilityClass	// the client's name (the assert 'facility_type == StarbaseFacilityClass::INVALID')
 {

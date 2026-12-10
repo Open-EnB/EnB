@@ -784,11 +784,12 @@ EXACT_PDB = r'e:\build\beta\G\app\main\client_release\main.pdb'     # retail's N
 EXACT_FLAGS = ['/debug', '/incremental:yes', '/fixed:no', f'/pdb:{EXACT_PDB}']
 # retail's library order (binary.md §5.3 `lo`: member order 85.6 % of retail's; `lo2`: the import descriptors in
 # retail's order); app.lib first, a library not named keeps its place after the named ones
+# libcimt after comsupp (2026-12-10): retail's old-iostream RTTI 0xBD3328, vtables 0xB18FF0 and .text 0xA40B38 follow comraise's
 EXACT_LIB_ORDER = ['ws2_32.lib', 'winmm.lib', 'advapi32.lib', 'kernel32.lib', 'user32.lib', 'gdi32.lib', 'ole32.lib',
                    'wwmath.lib', 'd3dx8.lib', 'ww3d2.lib', 'd3d8.lib', 'dxguid.lib', 'wwlib.lib', 'wwdebug.lib',
                    'vfw32.lib', 'wwaudio.lib', 'mss32.lib', 'wwsaveload.lib', 'comctl32.lib', 'shell32.lib',
-                   'authlogin.lib', 'wwshade.lib', 'wininet.lib', 'binkmovie.lib', 'libcpmt.lib', 'libcimt.lib',
-                   'libcmt.lib', 'comsupp.lib', 'oleaut32.lib', 'urlmon.lib', 'ddraw.lib', 'binkw32.lib']
+                   'authlogin.lib', 'wwshade.lib', 'wininet.lib', 'binkmovie.lib', 'libcpmt.lib',
+                   'libcmt.lib', 'comsupp.lib', 'libcimt.lib', 'oleaut32.lib', 'urlmon.lib', 'ddraw.lib', 'binkw32.lib']
 EXACT_SYS_REPLACE = {'sdk:ddraw.lib': 'DDRAW.LIB'}   # VC98's (on the VM's LIB path): retail's rich-header kinds (lo2)
 EXACT_RES = os.path.join('res', 'client.res')         # under --out
 APP_REGION = (0x429630, 0x8C1B64)                      # retail's app slots (binary.md §5)
@@ -949,7 +950,10 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         raise SystemExit('build the libraries first (build.py; mkmss32.py lib; mkauthlogin.py): missing '
                          + ', '.join(missing))
     app_dirs = [d for d, _, _ in os.walk(I.dest('app'))]
-    incs = [vc6.under_root(i) for i in I.tree_includes() + app_dirs + [d for d in (pdir, sdir) if d]]
+    # app\packets ahead of the tree's list, as the app compile has it (vc6.ALIAS_PACKETS): a program that includes
+    # an app header whose <pk.h> is the packets' one would otherwise find wwlib's (the public-key pk.h)
+    first = [os.path.join(I.dest('app'), 'packets')]
+    incs = [vc6.under_root(i) for i in first + I.tree_includes() + app_dirs + [d for d in (pdir, sdir) if d]]
     extra_dirs = sorted({os.path.dirname(f) for f in extra_srcs})
     vc6.sync([d for d in (pdir, sdir) if d] + extra_dirs + [f for f, _ in incs] + checked_flags()[0] + I.late_sync())
     work = f'{vc6.WORK}\\link_{name}'

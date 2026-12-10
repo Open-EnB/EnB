@@ -56,7 +56,7 @@
 
 enum { NPC_LINE_COUNT = 6, ANSWER_COUNT = 5, BTTN_EXIT = 6, BTTN_MORE = 7, BTTN_SKILL = 8, BTTN_TRADE = 9, TALK_TREE_QUIT = -26 };	// NAME 3 agree qwen+sonnet [BTTN_MORE, the others 1 neutral]: the FAIL_IF's / neutral
 
-static const char *Mesh_Names[] = { "TLI00A", "TLI02A", NULL };	// 0xB8BBC4: the meshes by Mode  // NAME 3 agree qwen+sonnet; was Unknown_B8BBC4: neutral (D10)
+static const char *Mesh_Names[] = { "TLI00A", "TLI02A" };	// 0xB8BBC4: the meshes by Mode; 0x64E7A0 reads [2], the pad zero at 0xB8BBCC (S+S/5)  // NAME 3 agree qwen+sonnet; was Unknown_B8BBC4: neutral (D10)
 
 inline bool Quit_Talk_Tree(int action) { return(action < 0); }	// NAME 2 builder [action 3 agree]: the FAIL_IF's
 inline void Unknown_Empty(std::string &text) { text.erase(); }	// device (D302): inline-helper, holds 0x64B940 (erase(), = "" or erase(begin, end) at the site: res 87 / 31 / 163, DV1)	// NAME 1 neutral [text 3 agree]: neutral (D10): a codeless layer

@@ -15,7 +15,7 @@
 #ifndef PKGESPWN_H  // NAME 2 d24 [pkgespwn.h]: the header of the client's gameedit\pkgespwn.cpp
 #define PKGESPWN_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // opcode 30017 (0x7541, ?): vtable 0xB09308, constructor 0x862440, 0x18 bytes
 class GameEditorRequestSpawnDefaultsPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed

@@ -95,7 +95,7 @@ PlayerTradeInterface::~PlayerTradeInterface()
 
 // The four buttons' sub-objects and their styles (0xB850AC / 0xB850C4; entry 0 "not used": the client's .data holds it before exit)
 static const char *Unknown_B850AC[] = { "not used", "exit", "cancel", "confirm", "money", NULL };	// NAME 1: neutral (D10); was Unknown_B850B0
-static const char *Unknown_B850C4[] = { NULL, "CANCEL_TRADE00", "CONFIRM_TRADE00", "MONEY_TRADE00", NULL };	// NAME 1: neutral (D10)
+static const char *Unknown_B850C4[4] = { NULL, "CANCEL_TRADE00", "CONFIRM_TRADE00", "MONEY_TRADE00" };	// NAME 1: neutral (D10)
 
 // The credits button (0x64 bytes, table 0xAF6578, over 0x674260's gadget): pressed, it counts only while the credits entry is closed
 class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 3 agree qwen+sonnet: neutral (D10)

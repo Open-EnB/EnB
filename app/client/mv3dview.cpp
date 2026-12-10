@@ -25,7 +25,7 @@
 #include "..\shared\auth_product.h"
 static const char *Delimiters = ", \t";					// 0xBA1D4C  // NAME 1: strtok's
 static char TestSection[256] = "LONDON";				// 0xBA1D50: movie3d.ini's [TEST] Section  // NAME 1: what it holds
-static Movie3DStruct Movies[14] = {						// 0xBA1E50 (0x70 bytes, six entries set)  // NAME 1: what it holds
+static Movie3DStruct Movies[6] = {						// 0xBA1E50 (six entries; the zeros up to 0xBA1EC0 are the linker's padding)  // NAME 1: what it holds
 	{ TestSection, 0 },
 	{ "LONDON", 0 },
 	{ "LONDON", 1 },
@@ -720,7 +720,7 @@ char *Movie3DViewClass::Format_Entry_Name(const char *format, int number)
 //   destructor's nested calls, out of line here), and 0x7F0EC0 (VectorClass<char *>'s constructor).
 // - Add_Mesh is an inline member: 0x7EFD00 keeps a second copy of this for it, and with it the observers' Add is called
 //   out of line while the meshes' Add is inlined (the direct statements inline both).
-// - Movies has six entries set in 0x70 bytes (0xBA1E50-0xBA1EC0): the count 14 is the room, not evidence.
+// - Movies has six entries: 0xBA1E80..0xBA1EC0 is the contribution's S/5 padding (an array of 14 made the object 64 bytes too long).
 // - movie3d.ini: [TEST] Section / Play; [<section>] Movie%d (mesh sections), Ship, Camera, Lights, Light%d, Light;
 //   [<section>\<mesh>] Channel%d (animation names), Mesh; [<section>\ANIM\<anim>] AnimID, Anim%d, Cycle, Delete,
 //   Backward; [<section>\SFX] the sounds (mv3dsnd.cpp).

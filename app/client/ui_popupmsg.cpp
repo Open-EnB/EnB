@@ -80,8 +80,8 @@
 
 
 
-static const char *Unknown_B846BC[] = { "logo00", "logo01", "logo02", "logo03", "logo04", "ebweb", "exit" };	// NAME 1: neutral (D10)
-static const char *Site_URLs[NUM_SITES] = {	// NAME 3 agree qwen+sonnet; was Unknown_B846DC: neutral (D10)
+static const char *Unknown_B846BC[8] = { "logo00", "logo01", "logo02", "logo03", "logo04", "ebweb", "exit" };	// NAME 1: neutral (D10)
+static const char *Site_URLs[NUM_SITES + 1] = {	// NAME 3 agree qwen+sonnet; was Unknown_B846DC: neutral (D10)
 	"http://www.ebgames.com/ebx/categories/products/product.asp?pf_id=224120",
 	"http://www.gamestop.com/product.asp?product%5Fid=644886",
 	"http://www.amazon.com/exec/obidos/ASIN/B000067O0P/qid=1027574831/sr=8-154/ref=sr_8_154/103-3882812-1780658",
@@ -216,5 +216,7 @@ const char *Unknown5DB670InterfaceClass::Get_Site_URL(int site)
 **	Every function of the window is here and exact. Forms: slot +0x68 is a switch whose cases 1-6 fall through into
 **	7's exit (if / else forms branch the other way round); the site's URL is copied into a StringClass (its
 **	Is_Empty against the null char); the frame's text style is held through Create_Peek (0x546510, out of line).
+**	The last three site URLs are Net-7's, as the install's client.exe (249f8524) holds them; EA's client (82663b2f) has its
+**	own three there, longer ones (clientimage.RETAIL_DIFFERENCES): with Net-7's the strings behind them stand lower in .data.
 **	The class is declared in ui_popupmsg.h (PROVISIONAL name, D137); charview.cpp includes it.
 */

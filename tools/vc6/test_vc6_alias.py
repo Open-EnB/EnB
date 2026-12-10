@@ -81,10 +81,13 @@ class AliasSetup(unittest.TestCase):
     def test_alias_front_includes(self):
         # in front of the tree's list: the project's relative wwlib; an overlay adds the tree's wwlib after it
         vc6.REPO = WORKTREE
-        self.assertEqual(vc6.alias_front_includes(WORKTREE), [r'..\..\wwlib'])
-        self.assertEqual(vc6.alias_front_include_dirs(WORKTREE), [WORKTREE + r'\wwlib'])
+        self.assertEqual(vc6.alias_front_includes(WORKTREE), ['.', vc6.ALIAS_PACKETS, r'..\..\wwlib'])
+        self.assertEqual(vc6.alias_front_include_dirs(WORKTREE), 
+                         [WORKTREE + r'\app\client', WORKTREE + r'\app\packets', WORKTREE + r'\wwlib'])
         overlay = WORKTREE + r'\.work\trybatch\x'
-        self.assertEqual(vc6.alias_front_includes(overlay), [r'..\..\wwlib', vc6.vm_path(WORKTREE + r'\wwlib')])
+        self.assertEqual(vc6.alias_front_includes(overlay), 
+                         ['.', vc6.ALIAS_PACKETS, r'..\..\wwlib']
+                         + [vc6.vm_path(WORKTREE + d) for d in (r'\app\client', r'\app\packets', r'\wwlib')])
 
 
 if __name__ == '__main__':

@@ -26,7 +26,7 @@
 // 0xAF3630 (57.29577791868204) is wwmath.h's RAD_TO_DEG(x) folded: 180.0 / (double)(float)WWMATH_PI (Set_Turn_To, Set_Dir)
 #include "targeting.h"	// SClient +0x12A4 (the FAIL_IF's '!targeting')
 #include "shared/auxdata/delta_numbering.h"	// 0x5BF3A0 numbers the float field's global
-
+static const char InfoValueFormat[] = "MFD_INFO_VALUE_%02d";	// NAME 2 builder: the info lines' font name format, client 0xAF34AC
 
 
 
@@ -201,7 +201,7 @@ void MFDInterface::One_Time()
 		char fontname[256];
 		const int _ssize = sizeof(fontname);
 		fontname[_ssize - 1] = 0;
-		sprintf(fontname, "MFD_INFO_VALUE_%02d", i);
+		sprintf(fontname, InfoValueFormat, i);
 		InfoLines[i].Font = new FontSys(fontname, RObj, NULL);
 
 

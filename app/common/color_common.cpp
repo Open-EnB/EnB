@@ -4,7 +4,7 @@
 #include "vector3.h"
 #include "ini.h"
 #include "..\shared\g_assert.h"
-#include <string>	// the client object ends with <string>'s guard 0x831E60 (CRT entry 756)
+
 
 
 
@@ -93,40 +93,11 @@ bool Unknown_831C80(const char *name, int &type)
 	return(false);
 }
 
-int Validate_Decal_Index(int index, bool special)
-{
-	static bool first = true;		// 0xBA9410  // NAME 3 agree qwen+sonnet: neutral (D10)
-	static int textures;			// 0xBF328C: decal_textures.ini's sections  // NAME 1: neutral (D10)
-	static int swatches;			// 0xBF3294: decal_swatches.ini's sections  // NAME 1: neutral (D10)
-	static int secret;				// 0xBF3290: secret_decal_textures.ini's sections  // NAME 1: neutral (D10)
-	if (first) {
-		INIClass textures_ini("decal_textures.ini");		// NAME 3 agree qwen+sonnet: neutral (D10)
-		INIClass swatches_ini("decal_swatches.ini");		// NAME 3 agree qwen+sonnet: neutral (D10)
-		INIClass secret_ini("secret_decal_textures.ini");	// NAME 3 agree qwen+sonnet: neutral (D10)
-		textures = textures_ini.Section_Count();
-		swatches = swatches_ini.Section_Count();
-		secret = secret_ini.Section_Count();
-		first = false;
-	}
-	if (special) {
-		if (index < 0 && index >= -swatches) {
-			return(index);
-		}
-		if (index >= 1000 && index < secret + 1000) {
-			return(index);
-		}
-	}
-	if (index >= 0 && index < textures) {
-		return(index);
-	}
-	return(0x7FFFFFF);
-}
-
 /*
 **	Notes.
-**	Object 0x831950-0x831E7F: it opens after the object whose guarded std::ctype<unsigned short>::id initialiser is
-**	0x831920 (item_template.cpp's provisional window, 0x831340-0x83193F) and closes with its own at 0x831E60 (guard
-**	0xC416FC). 0x831950 (the Mount transform parser item_template.cpp defines) therefore sits in this object, not in
+**	Object 0x831950-0x831CEF (unknown_831cf0.cpp's follows, to 0x831E7F): it opens after the object whose guarded std::ctype<unsigned short>::id initialiser is
+**	0x831920 (item_template.cpp's provisional window, 0x831340-0x83193F); the guard at 0x831E60 (0xC416FC) closes
+**	unknown_831cf0.cpp's. 0x831950 (the Mount transform parser item_template.cpp defines) therefore sits in this object, not in
 **	item_template.cpp's; it is left there for now (a placement proposal). 0x831E90-0x83209F (the sphere distances)
 **	follow the guard, so they are the next object's: distance_calc.cpp. The asserts sit on the client's lines 47
 **	('false') and 92 ('0'). No function here has a caller in the retail client.

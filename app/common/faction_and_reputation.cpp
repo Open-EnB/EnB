@@ -4,8 +4,8 @@
 **	Original location: e:\build\beta\G\app\Common\faction_and_reputation.cpp (the client's __FILE__:
 **	the FAIL_IFs of 0x835890, lines 52 and 53, and of 0x835980, lines 72 and 73)
 **
-**	How a mob or an NPC reacts to a player from the player's reputation with its faction, and the
-**	formation state's text converters. Client 0x835860-0x835DC0, the whole object:
+**	How a mob or an NPC reacts to a player from the player's reputation with its faction. Client
+**	0x835860-0x835CDF, the whole object:
 **
 **	  0x835860            ReactionValue's constructor
 **	  0x835890, 0x835930  the mob reaction's Value_To_String / String_To_Value (the names 0xBA9614)
@@ -13,20 +13,20 @@
 **	  0x835A70-0x835C30   three classes of three reputation limits, alike (mob, NPC, port): the constructors (-2000,
 **	                      2000, 5000 by default) and the reaction a reputation gives
 **	  0x835C80-0x835CC0   the same for a gate, of one limit
-**	  0x835CF0-0x835D80   FormationState's Type_Name / String_To_Value / Value_To_String (the table
-**	                      0xB08A88), which KVPairTemplateClass<FormationState> calls (0x759E80, 0x75A200,
-**	                      0x759EA0)
 **
 **	Its start: 0x835830 before it is the closing <string> initialiser (guard 0xC416FC, atexit 0x42B320)
 **	of the object before, which so holds the four functions of an 8-byte bit field 0x835770-0x8357F0
-**	(after EffectGeneratorUsageBF's converters 0x835370-0x835590). Its end: GalaxyMapClass's constructor
-**	0x835DD0 (galaxy_map.cpp). No <string> initialiser closes this object: the client's file saw no
-**	header that includes <string>. That the formation state's converters are this file's and not a
-**	small object's of their own between the two is not shown by anything (interim, D137).
+**	(after EffectGeneratorUsageBF's converters 0x835370-0x835590). Its end: FormationState's converters
+**	0x835CF0-0x835D80, an object of their own (unknown_835cf0.cpp: their table's literals 0xBA9700-0xBA9724
+**	follow this file's last code literal 0xBA96D8, which a table of this file cannot). No <string>
+**	initialiser closes this object: the client's file saw no header that includes <string>.
+**
+**	The FormationState converters' declarations stay in faction_and_reputation.h with the enum (the
+**	header the client's names point to). The FAIL_IFs' lines (52, 53, 72, 73) are the client's: keep
+**	this comment's length when editing it.
 **
 **	Only the mob reaction's Value_To_String is called (the relationship packets' Print, 0x873E10 and
-**	0x8743C0) besides the formation state's three: the classes and the other converters are the
-**	server's side of the file.
+**	0x8743C0): the classes and the other converters are the server's side of the file.
 */
 
 
@@ -189,46 +189,4 @@ GateReactionEnum GateReactionThresholds::operator()(const ReactionValue &reputat
 		return((GateReactionEnum)0);
 	}
 	return((GateReactionEnum)1);
-}
-
-struct FormationStateNameStruct  // NAME 1: what it holds
-{
-	FormationState State;		// +0x00  // NAME 1: what it holds
-	const char *Name;			// +0x04  // NAME 1: what it holds
-};
-
-static const FormationStateNameStruct FormationStateNames[] = {	// 0xB08A88  // NAME 1: what it holds
-	{ FORMATION_STATE_NOT_FORMING, "NotForming" },
-	{ FORMATION_STATE_JOINING, "Joining" },
-	{ FORMATION_STATE_IN_FORMATION, "InFormation" },
-	{ FORMATION_STATE_LEADER, "Leader" },
-};
-
-// @0x835CF0
-const char *Type_Name(FormationState)
-{
-	return("FormationState");
-}
-
-// @0x835D10
-bool String_To_Value(const char *text, FormationState *value)
-{
-	for (int i = 0; i < (int)(sizeof(FormationStateNames) / sizeof(FormationStateNames[0])); i++) {
-		if (stricmp(FormationStateNames[i].Name, text) == 0) {
-			*value = FormationStateNames[i].State;
-			return(true);
-		}
-	}
-	return(false);
-}
-
-// @0x835D80
-char *Value_To_String(char *buf, int size, FormationState value)
-{
-	for (int i = 0; i < (int)(sizeof(FormationStateNames) / sizeof(FormationStateNames[0])); i++) {
-		if (FormationStateNames[i].State == value) {
-			return(Safe_Strncpy(buf, size, FormationStateNames[i].Name));
-		}
-	}
-	return(Safe_Strncpy(buf, size, FormationStateNames[0].Name));
 }

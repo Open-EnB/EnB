@@ -10,7 +10,7 @@
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (0xBFAE3C - 0xBFAE40, read inline)
 #include "shared/auxdata/aux_manu.h"	// the manufacturing constructors (0x5B79C0 / 0x5B7A40 number them)
 #include "..\shared\ro_funcs.h"
-
+static const char *Unknown_B81E78[] = { "Item", "Cat", "Sub" };	// NAME 1 neutral: unread, client 0xB81E78
 #include <string.h>	// memset (the constructor's three arrays)
 
 CategoryColumnClass::CategoryColumnClass(int column) :

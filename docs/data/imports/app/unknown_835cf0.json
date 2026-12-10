@@ -1,0 +1,13 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "RECONSTRUCTED: provisional name: FormationState's converters 0x835CF0-0x835D80 and their table 0xB08A88, an object of its own after faction_and_reputation (the table's literals 0xBA9700-0xBA9724 follow faction's last code literal 0xBA96D8)",
+ "expected": {},
+ "in_tree": [
+  "0x835CF0",
+  "0x835D10",
+  "0x835D80"
+ ],
+ "merged": [],
+ "name": "common/unknown_835cf0.cpp"
+}

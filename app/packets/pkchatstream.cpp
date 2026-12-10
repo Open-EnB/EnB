@@ -2,6 +2,7 @@
 #include "pkchatstream.h"
 #include <stdio.h>
 #include <string.h>
+static char *Unknown_BB3844[] = { "To_Target", "To_Local_Area", "To_Entire_Sector" };	// client .data 0xBB3844 (nothing reads it)  // NAME 1 [Unknown_BB3844]: neutral (D10)
 
 ChatstreamPacketClass::ChatstreamPacketClass(int game_id, ChatEditStream *stream, char type, char *target_name) :  // NAME 2 builder [game_id 2, stream 2, type 2, target_name 2]
 	GameID(game_id),

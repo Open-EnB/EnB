@@ -333,9 +333,9 @@ void SlotDataRenderClass::Remove_From_Scene()
 // 0x6A8CC0
 void SlotDataRenderClass::Set_Position(const Vector3 &position)
 {
-
-	FAIL_IF(!Container) return;
-	Container->Set_Position(position);
+	RenderObjClass *robj = Container;	// NAME 5 assert: FAIL_IF(!robj)
+	FAIL_IF(!robj) return;
+	robj->Set_Position(position);
 }
 
 // 0x6A8D00

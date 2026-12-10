@@ -15,10 +15,10 @@
 #include "..\shared\auth_product.h"
 // The dialog's answers (USER_SELECT_YES, USER_SELECT_NO): ui_petition_entry.h
 
-// The buttons Unknown_54 makes: their models' names and their font styles (0xB83EC8 / 0xB83EDC; the unreferenced
-// dword between them, 0xB83ED8, is 'EXIT_BUTTON_hsi02a')
-static const char *Unknown_B83EC8[4] = { "EXIT_BUTTON", "BACK", "SUBMIT", "Entry_Field00" };	// NAME 1: neutral (D10)
-static const char *Unknown_B83EDC[4] = { "BACK_hsi02a", "SUBMIT_hsi02a", NULL, NULL };		// NAME 1: neutral (D10)
+// The buttons Unknown_54 makes: their models' names and their font styles (0xB83EC4 / 0xB83ED8, indexed by the
+// button's id from 1)
+static const char *Unknown_B83EC4[5] = { NULL, "EXIT_BUTTON", "BACK", "SUBMIT", "Entry_Field00" };	// NAME 1: neutral (D10)
+static const char *Unknown_B83ED8[5] = { "EXIT_BUTTON_hsi02a", "BACK_hsi02a", "SUBMIT_hsi02a", NULL, NULL };		// NAME 1: neutral (D10)
 
 // 0x5D46E0
 PetitionEntryInterface::PetitionEntryInterface(SpaceClientClass *client) :
@@ -47,8 +47,8 @@ void PetitionEntryInterface::One_Time()
 {
 	if (Load_Interface_Mesh("hsi02a", "fa_hsi02a.ini")) {
 		for (int i = 1; i < 5; i++) {
-			GadgetClass *button = Add_Button(i, Unknown_B83EC8[i - 1], Unknown_B83EDC[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
-			GadgetClass::Set_Tooltip(button, "UI_PETITION_ENTRY", Unknown_B83EC8[i - 1]);
+			GadgetClass *button = Add_Button(i, Unknown_B83EC4[i], Unknown_B83ED8[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			GadgetClass::Set_Tooltip(button, "UI_PETITION_ENTRY", Unknown_B83EC4[i]);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		Slider = new GadgetSlider(false);

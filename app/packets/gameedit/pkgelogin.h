@@ -16,7 +16,7 @@
 #ifndef PKGELOGIN_H  // NAME 2 d24 [pkgelogin.h]: by convention from its class GameEditorLogin / Logout / ProtocolVersion (thunk order) and its place in retail's object order (between pkgekv and pkgeobj); full words, not the folder's 8-character style (the user's call, 2026-11-28)
 #define PKGELOGIN_H
 
-#include "..\pk.h"
+#include <pk.h>
 
 // opcode 30000 (0x7530, ?): vtable 0xB08F78, constructor 0x85F2C0, 0x10 bytes
 class GameEditorLoginPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed

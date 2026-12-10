@@ -29,40 +29,40 @@
 
 
 
-// 0x7FFEA0: by frame; within a frame the objects and lights are made first
-bool Unknown_7FFEA0(ScriptedMovieLineClass *a, ScriptedMovieLineClass *b)	// NAME 1: neutral (D10): std::sort's order (0x8099B0)
-{
-	if (a->Frame < b->Frame) {
-		return(true);
-	}
-	if (a->Frame == b->Frame) {
-		if (strncmp(a->Text, "CREATE_OBJECT", 13) == 0 && strncmp(b->Text, "CREATE_OBJECT", 13) != 0) {
-			return(true);
-		}
-		if (strncmp(a->Text, "CREATE_OBJECT", 13) != 0 && strncmp(b->Text, "CREATE_OBJECT", 13) == 0) {
-			return(false);
-		}
-		if (strncmp(a->Text, "CREATE_SHIP_OBJECT", 18) == 0 && strncmp(b->Text, "CREATE_SHIP_OBJECT", 18) != 0) {
-			return(true);
-		}
-		if (strncmp(a->Text, "CREATE_SHIP_OBJECT", 18) != 0 && strncmp(b->Text, "CREATE_SHIP_OBJECT", 18) == 0) {
-			return(false);
-		}
-		if (strncmp(a->Text, "CREATE_POINT_LIGHT", 18) == 0 && strncmp(b->Text, "CREATE_POINT_LIGHT", 18) != 0) {
-			return(true);
-		}
-		if (strncmp(a->Text, "CREATE_POINT_LIGHT", 18) != 0 && strncmp(b->Text, "CREATE_POINT_LIGHT", 18) == 0) {
-			return(false);
-		}
-		if (strncmp(a->Text, "CREATE_DIRECTIONAL_LIGHT", 24) == 0 && strncmp(b->Text, "CREATE_DIRECTIONAL_LIGHT", 24) != 0) {
-			return(true);
-		}
-		if (strncmp(a->Text, "CREATE_DIRECTIONAL_LIGHT", 24) != 0 && strncmp(b->Text, "CREATE_DIRECTIONAL_LIGHT", 24) == 0) {
-			return(false);
-		}
-	}
-	return(false);
-}
+// 0x7FFEA0, std::sort's order of the lines, is the object before this one's (scriptedmovieline.cpp)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // (0x7FFC50-0x7FFDC0, the script line ScriptedMovieLineClass, are the object before this one: scriptedmovieline.cpp;
 //  the blank lines below keep the asserts on the client's lines, D25)
 
@@ -3739,7 +3739,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		Lines.push_back(temp);
 	}
 	delete [] buffer;
-	std::sort(Lines.begin(), Lines.end(), Unknown_7FFEA0);
+	std::sort(Lines.begin(), Lines.end(), Script_Line_Order);
 	Unknown6C = true;
 	if (frame_pad != 0) {
 		Unknown16C = (frame_pad * 1000) / 30;

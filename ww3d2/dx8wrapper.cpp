@@ -2120,11 +2120,11 @@ void DX8Wrapper::Apply_Render_State_Changes()
 #ifdef MESH_RENDER_SNAPSHOT_ENABLED		
 					if ( WW3D::Is_Snapshot_Activated() ) {
 						D3DLIGHT8 * light = &(render_state.Lights[index]);
-						static char * _light_types[] = { "Unknown", "Point","Spot", "Directional" };
+
 						WWASSERT((light->Type >= 0) && (light->Type <= 3));					
 
 						SNAPSHOT_SAY((" type = %s amb = %4.2f,%4.2f,%4.2f  diff = %4.2f,%4.2f,%4.2f spec = %4.2f, %4.2f, %4.2f\n",
-							_light_types[light->Type],
+							light->Type,
 							light->Ambient.r,light->Ambient.g,light->Ambient.b,
 							light->Diffuse.r,light->Diffuse.g,light->Diffuse.b,
 							light->Specular.r,light->Specular.g,light->Specular.b ));
@@ -4153,3 +4153,6 @@ const char* DX8Wrapper::Get_DX8_Blend_Op_Name(unsigned value)
 // EnB: DX8Wrapper::Set_Render_Target(TextureClass *) (line 2799 on 2026-12-09): its lines blanked, not in the client: no
 //       caller, no copy of its bytes in client.exe, and dx8wrapper.obj has no room for it (Create_Render_Target(int,
 //       int, WW3DFormat) 0x926790 is followed directly by the other Create_Render_Target 0x9268C0); the declaration stays
+// EnB: DX8Wrapper::Apply_Render_State_Changes (the _light_types line, 2026-12-10): the EA copies' static
+//       _light_types[] is not in the client: its .data has no "Directional" string and dx8wrapper.obj's statics
+//       (retail 0xBB9C40..0xBB9C6F) are followed directly by "Direct3DCreate8" 0xBB9C70; the snapshot SAY passes light->Type

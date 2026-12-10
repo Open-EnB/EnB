@@ -10,9 +10,7 @@
   "0x82EF50",
   "0x82EF70",
   "0x82F000",
-  "0x82F090",
-  "0x82F180",
-  "0x82F1D0"
+  "0x82F090"
  ],
  "merged": [],
  "name": "client/unknown_82ecb0.cpp",

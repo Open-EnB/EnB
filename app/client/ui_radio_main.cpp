@@ -18,7 +18,7 @@
 // (the pending request is read through the inline ChatPanelInterface::Is_Request_Pending)
 
 // The buttons Unknown_54 makes: their models' names (0xB85774)
-static const char *Unknown_B85774[4] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
+static const char *Unknown_B85774[5] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03", NULL };	// NAME 1: neutral (D10)
 
 // 0x5E9410
 RadioMainInterface::RadioMainInterface(SpaceClientClass *client, int state, std::string channel) :  // NAME 5 thunk confirmed

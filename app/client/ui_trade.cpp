@@ -1,8 +1,9 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_trade.cpp. Notes at the end of the file.
 
-
+#include "shared/auxdata/rtti.h"
 #include <stdio.h>
 #include <string.h>
+#include "shared\auxdata/auxdata.h"
 #include "ui_trade.h"
 #include "client.h"
 #include "gadget.h"
@@ -14,7 +15,6 @@
 #include "option.h"
 #include "slot_data.h"
 #include "inv_data.h"
-#include "shared/auxdata/auxdata.h"
 #include "shared/auxdata/lookup.h"
 #include "shared/auxdata/delta_money.h"
 #include "..\shared\g_assert.h"

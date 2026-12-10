@@ -29,8 +29,7 @@
   "0x6838D0",
   "0x683940",
   "0x6839E0",
-  "0x683AC0",
-  "0x684E00"
+  "0x683AC0"
  ],
  "merged": [],
  "name": "client/deffont.cpp",

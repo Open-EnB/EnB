@@ -238,8 +238,8 @@ StarbaseLightInterface::~StarbaseLightInterface()
 }
 
 // The buttons 0x646360 makes: their models' names and their texts (0xB8B864 / 0xB8B880)
-static const char *Unknown_B8B864[6] = { "exit", "save", "light00", "light01", "light02", "light03" };	// NAME 1: neutral (D10)
-static const char *Unknown_B8B880[6] = { NULL, "save_light02a", "previous_light02a", "next_light02a", "diffuse_light02a", "ambient_light02a" };	// NAME 1: neutral (D10)
+static const char *Unknown_B8B864[7] = { "exit", "save", "light00", "light01", "light02", "light03", NULL };	// NAME 1: neutral (D10)
+static const char *Unknown_B8B880[7] = { NULL, "save_light02a", "previous_light02a", "next_light02a", "diffuse_light02a", "ambient_light02a", NULL };	// NAME 1: neutral (D10)
 
 
 

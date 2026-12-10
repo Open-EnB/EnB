@@ -21,7 +21,7 @@
 // (the pending request is read through the inline ChatPanelInterface::Is_Request_Pending)
 
 // The buttons Unknown_54 makes: their models' names (0xB85AB0)
-static const char *Unknown_B85AB0[4] = { "EXIT", "TEXT_FIELD", "BUTTON01", "BUTTON03" };	// NAME 1: neutral (D10)
+static const char *Unknown_B85AB0[5] = { "EXIT", "TEXT_FIELD", "BUTTON01", "BUTTON03", NULL };	// NAME 1: neutral (D10)
 
 // 0x5EAB40
 RadioSelectInterface::RadioSelectInterface(SpaceClientClass *client, int state) :

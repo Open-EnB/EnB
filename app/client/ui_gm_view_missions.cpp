@@ -17,7 +17,7 @@
 #include "..\shared\auth_product.h"
 
 // The buttons Unknown_54 makes: their models' names (0xB91C40)
-static const char *Unknown_B91C40[4] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
+static const char *Unknown_B91C40[5] = { "exit", "button01", "button02", "button03", NULL };	// NAME 1: neutral (D10)
 
 // 0x6B2460
 GMViewMissionsInterfaceClass::GMViewMissionsInterfaceClass(SpaceClientClass *client) :  // NAME 5 thunk confirmed

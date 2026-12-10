@@ -31,7 +31,7 @@
 
 
 // The buttons' models and tooltips (0xB84594)
-static const char *Unknown_B84594[] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
+static const char *Unknown_B84594[5] = { "exit", "button01", "button02", "button03", NULL };	// NAME 1: neutral (D10)
 
 // 0x5D8C40
 PlayerOptionsInterface::PlayerOptionsInterface(SpaceClientClass *client) :

@@ -1,0 +1,19 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "unknown_831cf0.cpp (PROVISIONAL name, D137; 0x831CF0-0x831E7F): Validate_Decal_Index and <string>'s guard 0x831E60, an object of its own by the flag 0xBA9410 behind color_common.obj's literals (RECONSTRUCTED)",
+ "expected": {},
+ "in_tree": [
+  "0x42B320",
+  "0x831CF0",
+  "0x831E60"
+ ],
+ "merged": [],
+ "name": "common/unknown_831cf0.cpp",
+ "shared": [
+  "0x42B320"
+ ],
+ "short_known": [
+  "0x42B320"
+ ]
+}

@@ -16,10 +16,10 @@
 
 
 // The buttons' models (0xBA8204)
-static const char *Button_Models[2] = { "exit", "button01" };	// NAME 3 agree qwen+sonnet; was Unknown_BA8204: neutral (D10)
+static const char *Button_Models[3] = { "exit", "button01", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_BA8204: neutral (D10)
 
 // The buttons' tooltips (0xBA8210)
-static const char *Button_Tooltips[2] = { "EXIT", "CLOSE" };	// NAME 3 agree qwen+sonnet; was Unknown_BA8210: neutral (D10)
+static const char *Button_Tooltips[3] = { "EXIT", "CLOSE", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_BA8210: neutral (D10)
 
 // 0x81E030
 GuildListInterface::GuildListInterface(SpaceClientClass *client) :

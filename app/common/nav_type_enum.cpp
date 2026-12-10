@@ -8,8 +8,8 @@
 static const char *NavTypeNames[] = {	// 0xBAF694
 	"None",
 	"Path",
-	"End",
-	NULL
+	"End"
+
 };
 
 // @0x846A50

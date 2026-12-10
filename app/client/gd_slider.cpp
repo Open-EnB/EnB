@@ -88,7 +88,7 @@ void GadgetSlider::Unknown_66E3A0()
 
 
 
-extern const int Unknown_B8D440;	// 0xB8D440 (2, .rdata: read by fisub, not folded: defined at the end of the file)  // NAME 1: neutral
+extern int ArrowSizeInset;	// NAME 2 builder (0xB8D440)
 
 
 
@@ -189,9 +189,9 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 
 	const AABoxClass &box = MinArrow->Get_Bounding_Box();
 	if (IsHorizontal) {
-		ArrowSize = box.Extent.X * 2.0f - Unknown_B8D440;
+		ArrowSize = box.Extent.X * 2.0f - ArrowSizeInset;
 	} else {
-		ArrowSize = box.Extent.Y * 2.0f - Unknown_B8D440;
+		ArrowSize = box.Extent.Y * 2.0f - ArrowSizeInset;
 	}
 
 	SliderObject = object;
@@ -218,12 +218,12 @@ public: GadgetSliderEvent();  // NAME 5 thunk probable
 #include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's gd_slider.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 #include "gadget.h"
 
-extern const int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral
-extern const int Unknown_B8D434;	// 0xB8D434 (100: the repeat delay, ms)  // NAME 1: neutral
-extern const int MinimumThumbLength;	// 0xB8D438  // NAME 2 builder; was Unknown_B8D438: minimum thumb length (16)
-extern const int Unknown_B8D43C;	// 0xB8D43C (2)  // NAME 1: neutral
-extern const int Unknown_B8D444;	// 0xB8D444 (1000: the hold before a drag follows another gadget)  // NAME 1: neutral
-extern const int Unknown_B8D448;	// 0xB8D448 (32: the drag's margin round the bar)  // NAME 1: neutral
+extern int FirstRepeatDelay;	// NAME 2 builder (0xB8D430)
+extern int RepeatDelay;	// NAME 2 builder (0xB8D434)
+extern int MinimumThumbLength;	// 0xB8D438  // NAME 2 builder; was Unknown_B8D438: minimum thumb length (16)
+extern int ThumbLengthSlack;	// NAME 2 builder (0xB8D43C)
+extern int DragHoldTime;	// NAME 2 builder (0xB8D444)
+extern int DragMargin;	// NAME 2 builder (0xB8D448)
 
 
 
@@ -245,7 +245,7 @@ void GadgetSlider::Unknown_8C(bool on)
 	if (UnknownC0 == UnknownC8) {
 		on = true;
 	}
-	if (TrackLength < (float)(MinimumThumbLength - Unknown_B8D43C)) {
+	if (TrackLength < (float)(MinimumThumbLength - ThumbLengthSlack)) {
 		RenderObjGadgetClass::Unknown_8C(true);
 	} else {
 		RenderObjGadgetClass::Unknown_8C(on);
@@ -325,7 +325,7 @@ bool GadgetSlider::Is_Over(float x, float y)
 		if (!LeftStuckOn->As_SlotDataGadget()) {
 			return(true);
 		}
-		if (Unknown_B8D444 + LastMoveTicks >= now) {
+		if (DragHoldTime + LastMoveTicks >= now) {
 			return(true);
 		}
 		switch (HoverPart) {
@@ -418,11 +418,11 @@ bool GadgetSlider::Action(KernelEventClass *event, float x, float y, unsigned in
 {
 	if (Is_Enabled()) {
 		unsigned int now = Get_Milliseconds();
-		int delay = Unknown_B8D434;
+		int delay = RepeatDelay;	// NAME 2 builder
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			GadgetClass::Action(event, x, y, mask);
 			Sticky_Acquire();
-			delay = Unknown_B8D430;
+			delay = FirstRepeatDelay;
 			PressedPart = HoverPart;
 			UnknownFC = now;
 			DragStartValue = Value;
@@ -873,8 +873,8 @@ void GadgetSlider::Position_Thumb()
 void GadgetSlider::Unknown_670440()
 {
 	if (ThumbTravel > 0.0001f) {
-		if (HoverPart == 0 && (UnknownEC < UnknownA4.X - Unknown_B8D448 || Unknown_B8D448 + UnknownAC.X < UnknownEC
-			|| UnknownF0 < UnknownA4.Y - Unknown_B8D448 || Unknown_B8D448 + UnknownAC.Y < UnknownF0)) {
+		if (HoverPart == 0 && (UnknownEC < UnknownA4.X - DragMargin || DragMargin + UnknownAC.X < UnknownEC
+			|| UnknownF0 < UnknownA4.Y - DragMargin || DragMargin + UnknownAC.Y < UnknownF0)) {
 			Set_Value(DragStartValue, false);
 			return;
 		}
@@ -932,10 +932,10 @@ GadgetSliderEvent::GadgetSliderEvent(int value) : Value(value) {}  // @0x670600;
 **	0x66FD80 is exact.
 */
 
-const int Unknown_B8D430 = 500;
-const int Unknown_B8D434 = 100;
-const int MinimumThumbLength = 16;  // NAME 2 builder; was Unknown_B8D438: minimum thumb length
-const int Unknown_B8D43C = 2;
-const int Unknown_B8D440 = 2;
-const int Unknown_B8D444 = 1000;
-const int Unknown_B8D448 = 32;
+int FirstRepeatDelay = 500;	// NAME 2 builder: 500: before the first repeat, ms; was Unknown_B8D430
+int RepeatDelay = 100;	// NAME 2 builder: 100: between repeats, ms; was Unknown_B8D434
+int MinimumThumbLength = 16;  // NAME 2 builder; was Unknown_B8D438: minimum thumb length
+int ThumbLengthSlack = 2;	// NAME 2 builder: 2: taken off MinimumThumbLength; was Unknown_B8D43C
+int ArrowSizeInset = 2;	// NAME 2 builder: 2: taken off the arrows' size; was Unknown_B8D440
+int DragHoldTime = 1000;	// NAME 2 builder: 1000: the hold before a drag follows another gadget, ms; was Unknown_B8D444
+int DragMargin = 32;	// NAME 2 builder: 32: round the bar; was Unknown_B8D448

@@ -12,7 +12,7 @@
 // The buttons Unknown_54 makes (ids 1-6): their models' names, font styles and tooltips
 static const char *Unknown_B840F8[8] = { NULL, "exit2", "button_01", "button_02", "button_03", "button_04", "button_05", NULL };	// NAME 1: neutral (D10); was Unknown_B840FC; entry 0 NULL: the client's .data holds a zero before exit2 (provisional: a lone zero static gives the same bytes)
 static const char *Unknown_B84118[7] = { NULL, "BAD_NAME_hsi04a", "CHAT_HARASS_hsi04a", "GAME_HARASS_hsi04a", "SPAM_hsi04a", "CHEATING_hsi04a", NULL };	// NAME 1: neutral (D10)
-static const char *Unknown_B84134[7] = { "EXIT", "NAME", "HARASS", "GAME", "SPAM", "CHEATING", NULL };	// NAME 1: neutral (D10)
+static const char *Unknown_B84134[6] = { "EXIT", "NAME", "HARASS", "GAME", "SPAM", "CHEATING" };	// NAME 1: neutral (D10)
 
 // 0x5D5740
 PetitionPlayerInterface::PetitionPlayerInterface(SpaceClientClass *client) :

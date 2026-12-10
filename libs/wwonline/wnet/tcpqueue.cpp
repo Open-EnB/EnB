@@ -5,7 +5,7 @@
 
 #include "tcpqueue.h"
 
-// E&B's FAIL_IF (app\shared\g_assert.h's: 0x4E9450 reports, then the statement runs)
+#line 9 "e:\\build\\beta\\G\\libs\\wwonline\\wnet\\tcpqueue.cpp"
 void Fail_If_Report(const char *expr, const char *file, int line);
 #define FAIL_IF(expr)	if ((expr) ? (Fail_If_Report(#expr, __FILE__, __LINE__), 1) : 0)
 
@@ -225,3 +225,6 @@ sint32 TCPQueue::add(IN uint8 *buffer, sint32 length)
 // Earth & Beyond client (reconstruction): tcpqueue.cpp (frozen 2026-11-07 from importer.py)
 // EnB: written from the client (RECONSTRUCTED): E&B's TCPQueue (0x8BE860-0x8BF5F0, the client's file of that name, by
 //       __FILE__): bytes in 1024-byte buffers, a spare list; its FAIL_IFs on the client's lines; no EA copy has it
+// EnB: line 8 (2026-12-10): #line gives __FILE__ the client's string 0xBB7500 (wnet is not compiled under the app's
+//       e:\build\beta\G alias); FAIL_IF below it is E&B's (app\shared\g_assert.h's: 0x4E9450 reports, then the
+//       statement runs)

@@ -91,9 +91,9 @@ class UIMeshClass;
 
 
 
-// The hull and wing styles' texts (0xB894C0, 0xB894CC)
-static const char *HullStyleNames[3] = { "HULL00_buy_ship01", "HULL01_buy_ship01", "HULL02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894C0: neutral (D10)
-static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01", "WING02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894CC: neutral (D10)
+
+
+
 // (money.cpp's free operators: money.h)	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
 
 
@@ -110,14 +110,14 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The pages' font styles and string files (0xB894A0)
-static const char *Unknown_B894A0[][2] = { { "BUY_SHIP01", "fa_buy_ship01.ini" }, { "BUY_SHIP02", "fa_buy_ship02.ini" }, { "BUY_SHIP03", "fa_buy_ship03.ini" }, { "BUY_SHIP04", "fa_buy_ship04.ini" } };	// NAME 1: neutral (D10)
+static struct { const char *Mesh; const char *Strings; } Unknown_B894A0[] = { { "BUY_SHIP01", "fa_buy_ship01.ini" }, { "BUY_SHIP02", "fa_buy_ship02.ini" }, { "BUY_SHIP03", "fa_buy_ship03.ini" }, { "BUY_SHIP04", "fa_buy_ship04.ini" } };	// NAME 1 neutral [Unknown_B894A0, Mesh 2, Strings 2]: Mesh and Strings are what the page loads
 
 typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseShipCustomizeInterface, void (StarbaseShipCustomizeInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> StarbaseShipCustCallbackClass;	// NAME 1 [StarbaseShipCustCallbackClass]: neutral (D10)
 // (the signal map: unknown_signalbase.h's SignalMap, its Add / Remove)
-
-
-
-
+// The hull and wing styles' texts (0xB894C0, 0xB894CC)
+static const char *HullStyleNames[3] = { "HULL00_buy_ship01", "HULL01_buy_ship01", "HULL02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894C0: neutral (D10)
+static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01", "WING02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894CC: neutral (D10)
+static const char *Unknown_B894D8[2] = { "primary_buy_ship02", "secondary_buy_ship02" };	// NAME 1 [Unknown_B894D8]: client .data 0xB894D8 (unread; behind WingStyleNames, whose end is its loops' bound)
 
 // @0x6181B0
 StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
@@ -168,7 +168,7 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 	Unknown_61AF50();
 	if (FontsLoaded) {
 		TheFontManager->Remove(InterfaceMesh->Peek_Object());
-		Unknown_BE67BC->Unload(Unknown_B894A0[Page][1]);
+		Unknown_BE67BC->Unload(Unknown_B894A0[Page].Strings);
 		FontsLoaded = false;
 	}
 	ColorSliderTexture = NULL;
@@ -1175,7 +1175,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	Unknown_61AF50();
 	if (FontsLoaded) {
 		TheFontManager->Remove(InterfaceMesh->Peek_Object());
-		Unknown_BE67BC->Unload(Unknown_B894A0[Page][1]);
+		Unknown_BE67BC->Unload(Unknown_B894A0[Page].Strings);
 		FontsLoaded = false;
 	}
 	switch (Page) {
@@ -1198,9 +1198,9 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	}
 
 
-	Unknown_61E880(Unknown_B894A0[page][0]);
+	Unknown_61E880(Unknown_B894A0[page].Mesh);
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
-	Unknown_BE67BC->Load(Unknown_B894A0[page][1]);
+	Unknown_BE67BC->Load(Unknown_B894A0[page].Strings);
 	TheFontManager->Add(model);
 	Page = page;
 	FontsLoaded = true;
