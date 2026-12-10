@@ -14,7 +14,7 @@
 #include "dx8webbrowser.h"
 #include "wwaudio.h"
 #include "wwstring.h"
-
+#include "tsk_game.h"	// BROWSER_*; settings_store.h itself includes no tsk_game.h (unknown_7c96f0's object has no __stl_prime_list copy)
 CComModule _Module;										// 0xBE87E8 (ATL's: its m_nLockCnt 0xBE87FC counts the live COM objects)
 static char Exit_Url_Buffer[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 3 agree qwen+sonnet; was Unknown_BE8900: neutral (D10)
 static SHELLEXECUTEINFOA Unknown_BE8A08;				// 0xBE8A08  // NAME 1: neutral (D10)

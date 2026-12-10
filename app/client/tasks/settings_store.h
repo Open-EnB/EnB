@@ -15,7 +15,7 @@ extern CComModule _Module;								// 0xBE87E8  // NAME 2 builder: ATL module ins
 #include "gamedispatch.h"
 #include <string>
 #include <map>
-#include "tsk_game.h"
+// (tsk_game.h: included by the .cpp; the client's object of 0x7C96F0 has no __stl_prime_list copy)
 
 class RenderObjClass;
 class AABoxClass;
