@@ -7,7 +7,7 @@
 **	225, 474: D25).
 */
 #include "..\shared\auth_product.h"
-
+#include "wwstring.h"	// ahead of kernel.h (wwprofile.h includes it anyway): KernelTaskClass's in-class defaults 0x443FA0-0x444140 lag behind ~list 0x443F30, ~WWProfileSampleClass 0x444160 behind them
 
 #define ENABLE_WWPROFILE
 #include "kernel.h"
@@ -536,19 +536,3 @@ void KernelClass::Process_Messages()
 	}
 }
 
-// ------------------------------------------------------------------------ KernelTaskClass's defaults
-
-LoginTaskClass *KernelTaskClass::As_Login_Task() { return 0; }		// 0x443FA0
-ClientTaskClass *KernelTaskClass::As_Client_Task() { return 0; }		// 0x443FC0
-int KernelTaskClass::Unknown_10() { return 0; }		// 0x443FE0
-int KernelTaskClass::Unknown_14() { return 0; }		// 0x444000
-ScriptedMovieTaskClass *KernelTaskClass::As_Scripted_Movie_Task() { return 0; }		// 0x444020
-int KernelTaskClass::Unknown_1C() { return 0; }		// 0x444040
-int KernelTaskClass::Unknown_20() { return 0; }		// 0x444060
-int KernelTaskClass::Unknown_24() { return 0; }		// 0x444080
-bool KernelTaskClass::Accept_Focus() { return false; }	// 0x4440A0
-bool KernelTaskClass::Yield_Focus() { return true; }		// 0x4440C0
-void KernelTaskClass::Run() {}						// 0x4440E0
-void KernelTaskClass::Process_Input() {}					// 0x444100
-void KernelTaskClass::Render() {}						// 0x444120
-bool KernelTaskClass::Shutdown() { return true; }		// 0x444140

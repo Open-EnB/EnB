@@ -57,21 +57,21 @@ public:
 	KernelTaskClass();										// 0x443050
 	virtual void Describe(void *table);					// +0x00 0x4430E0 (the message server writes 'TaskType')  // NAME 3 agree qwen+sonnet: what the message server's does
 	virtual ~KernelTaskClass();								// +0x04 0x443070 / 0x4430A0
-	virtual LoginTaskClass *As_Login_Task();				// +0x08 .. +0x24: all 0 (0x443FA0 ...); +0x08 LoginTaskClass's 0x767560 returns itself  // NAME 5 thunk confirmed; was Unknown_08: 0 here; LoginTaskClass returns itself
-	virtual ClientTaskClass *As_Client_Task();				// +0x0C ClientTaskClass's 0x766150 returns itself  // NAME 5 thunk confirmed; was Unknown_0C: 0 here; ClientTaskClass returns itself
-	virtual int Unknown_10();
-	virtual int Unknown_14();
-	virtual ScriptedMovieTaskClass *As_Scripted_Movie_Task();		// +0x18 ScriptedMovieTaskClass's 0x76C760 returns itself  // NAME 5 thunk confirmed; was Unknown_18: 0 here; ScriptedMovieTaskClass returns itself
-	virtual int Unknown_1C();
-	virtual int Unknown_20();
-	virtual int Unknown_24();
-	virtual bool Accept_Focus();						// +0x28 0x4440A0  // NAME 3 agree qwen+sonnet: 'LoginTask: accepting focus.'
-	virtual bool Yield_Focus();							// +0x2C 0x4440C0  // NAME 2: 'LoginTask: yielding focus.'
-	virtual void Run();									// +0x30 0x4440E0 ('Current_Task->Run()', 'ClientTask::Run')
+	virtual LoginTaskClass *As_Login_Task() { return 0; }				// +0x08 .. +0x24: all 0 (0x443FA0 ...); +0x08 LoginTaskClass's 0x767560 returns itself  // NAME 5 thunk confirmed; was Unknown_08: 0 here; LoginTaskClass returns itself
+	virtual ClientTaskClass *As_Client_Task() { return 0; }				// +0x0C ClientTaskClass's 0x766150 returns itself  // NAME 5 thunk confirmed; was Unknown_0C: 0 here; ClientTaskClass returns itself
+	virtual int Unknown_10() { return 0; }
+	virtual int Unknown_14() { return 0; }
+	virtual ScriptedMovieTaskClass *As_Scripted_Movie_Task() { return 0; }		// +0x18 ScriptedMovieTaskClass's 0x76C760 returns itself  // NAME 5 thunk confirmed; was Unknown_18: 0 here; ScriptedMovieTaskClass returns itself
+	virtual int Unknown_1C() { return 0; }
+	virtual int Unknown_20() { return 0; }
+	virtual int Unknown_24() { return 0; }
+	virtual bool Accept_Focus() { return false; }						// +0x28 0x4440A0  // NAME 3 agree qwen+sonnet: 'LoginTask: accepting focus.'
+	virtual bool Yield_Focus() { return true; }							// +0x2C 0x4440C0  // NAME 2: 'LoginTask: yielding focus.'
+	virtual void Run() {}									// +0x30 0x4440E0 ('Current_Task->Run()', 'ClientTask::Run')
 	virtual int Get_Interval() = 0;						// +0x34: ms between runs  // NAME 5 thunk confirmed; was Get_Run_Interval: Run_One_Cycle's use
-	virtual void Process_Input();								// +0x38 0x444100: the focused task, before Run  // NAME 5 thunk confirmed; was Pre_Run
-	virtual void Render();								// +0x3C 0x444120 ('Current_Task->Render()')
-	virtual bool Shutdown();							// +0x40 0x444140 ('Pending_Delete->Shutdown()')
+	virtual void Process_Input() {}								// +0x38 0x444100: the focused task, before Run  // NAME 5 thunk confirmed; was Pre_Run
+	virtual void Render() {}								// +0x3C 0x444120 ('Current_Task->Render()')
+	virtual bool Shutdown() { return true; }							// +0x40 0x444140 ('Pending_Delete->Shutdown()')
 	virtual bool Should_Delete() = 0;				// +0x44: the kernel deletes the task	// NAME 5 thunk confirmed; was Delete_On_Remove: override of the slot the rows name (0x40132F, 0x406BCC, 0x4099E4); Remove_Task's use
 
 	bool Has_Focus();									// 0x443020	// NAME 5 thunk probable; was Is_Focused
