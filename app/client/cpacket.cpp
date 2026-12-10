@@ -4,6 +4,7 @@
 **	The packets' handlers on the client side: VirtualPacketClass slot +0x08, Process_Packet(SpaceClientClass *). Notes at the end.
 */
 #include <windows.h>
+#include "shared\duration.h"
 #include "sclient.h"
 #include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950)
 #include "fontmanager.h"	// FontSys: ui_line_display.h's text objects
@@ -79,7 +80,6 @@ static std::string Unknown_BE7D58("critical_hit_1.wav");	// 0xBE7D58 (initialise
 #include "..\packets\pklogoff.h"
 static float Unknown_B95308 = 0.01f;	// 0xB95308: no code reads it (.data after the emote tables, no other copy in the client)  // NAME 1: neutral (D10)  // placement provisional (D137): a file static after the tables, no header of cpacket's alone
 static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: neutral (D10)
-
 
 
 #include "sound_manager.h"	// SoundManagerClass (the global 0xBE82A4): the sound packets' 0x75AE30 / 0x75B0D0 / 0x75B170 / 0x75B2B0
