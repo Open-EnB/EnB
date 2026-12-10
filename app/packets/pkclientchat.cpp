@@ -10,8 +10,7 @@ static char *ChatTypeNames[] = {	// 0xBB363C (Print's Type)  // NAME 3 agree qwe
 	"To_Group",
 	"To_Guild",
 	"To_Local_Area",
-	"To_Entire_Sector",
-	0
+	"To_Entire_Sector"
 };
 
 ClientChatPacketClass::ClientChatPacketClass(int game_id, char *string, char type, char *target) :
