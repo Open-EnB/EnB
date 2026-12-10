@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4894 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6015 | 25 |
-| 2 | one namer's description of what it is or does | 13355 | 2926 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16264 | 4254 |
+| 3 | two models agree, and the name follows the conventions | 6014 | 25 |
+| 2 | one namer's description of what it is or does | 13398 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16256 | 4240 |
 
 ## For review (score 3 and below)
 
@@ -6890,6 +6890,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B7967C` | `app/client/ui_analyze.cpp:47` | neutral (D10) |
 | 1 | `Unknown_B796A8` | `app/client/ui_analyze.cpp:49` | neutral (D10) |
 | 1 | `Unknown_AEF0EC` | `app/client/ui_analyze.cpp:50` | neutral (D10): what 0x546090 stores (read from .rdata) |
+| 1 | `Unknown_B796E4` | `app/client/ui_analyze.cpp:51` | neutral: never read in the client; placeholder kept |
 | 1 | `Unknown0AC` | `app/client/ui_analyze.cpp:84` | untagged neutral name |
 | 1 | `Unknown0D0` | `app/client/ui_analyze.cpp:85` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/ui_analyze.cpp:89` | untagged neutral name |
@@ -6983,7 +6984,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownD0` | `app/client/ui_attrb.h:76` | untagged neutral name |
 | 1 | `UnknownD4` | `app/client/ui_attrb.h:77` | untagged neutral name |
 | 1 | `UnknownD8` | `app/client/ui_attrb.h:78` | untagged neutral name |
-| 1 | `Unknown_B79F04` | `app/client/ui_attrb_skill_panel.cpp:87` | neutral (D10) |
+| 1 | `Unknown_B79F04` | `app/client/ui_attrb_skill_panel.cpp:87` | neutral: placeholder kept (D10) |
 | 1 | `UnknownAC` | `app/client/ui_attrb_skill_panel.cpp:91` | untagged neutral name |
 | 1 | `UnknownB0` | `app/client/ui_attrb_skill_panel.cpp:92` | untagged neutral name |
 | 1 | `UnknownBC` | `app/client/ui_attrb_skill_panel.cpp:95` | untagged neutral name |
@@ -7077,8 +7078,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownE8` | `app/client/ui_attrb_skills.h:52` | untagged neutral name |
 | 1 | `UnknownF0` | `app/client/ui_attrb_skills.h:54` | untagged neutral name |
 | 1 | `UnknownF8` | `app/client/ui_attrb_skills.h:56` | untagged neutral name |
-| 1 | `UIAvatarCustPartStruct` | `app/client/ui_avatar_cust.cpp:188` | neutral (D10) |
-| 1 | `Button` | `app/client/ui_avatar_cust.cpp:190` | neutral (also the metal models' bone: 0x550A10 hands it to Get_Bone_Index) |
 | 1 | `UIAvatarCustTurn` | `app/client/ui_avatar_cust.cpp:379` | neutral (D10) |
 | 1 | `UIAvatarCustTilt` | `app/client/ui_avatar_cust.cpp:380` | neutral (D10) |
 | 1 | `UIAvatarCustRise` | `app/client/ui_avatar_cust.cpp:381` | neutral (D10) |
@@ -7147,7 +7146,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown366` | `app/client/ui_avatar_cust.h:138` | untagged neutral name |
 | 1 | `Unknown37C` | `app/client/ui_avatar_cust.h:144` | untagged neutral name |
 | 1 | `Unknown_B7AD28` | `app/client/ui_avatar_dialog.cpp:30` | neutral (D10); was Unknown_B7AD2C |
-| 1 | `Unknown_B7AD54` | `app/client/ui_avatar_dialog.cpp:31` | neutral (D10) |
+| 1 | `Unknown_B7AD54` | `app/client/ui_avatar_dialog.cpp:31` | neutral: the gadgets' text names by id - 1; placeholder kept (D10) |
 | 1 | `Unknown0E0` | `app/client/ui_avatar_dialog.cpp:39` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_avatar_dialog.cpp:51` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_avatar_dialog.cpp:111` | untagged neutral name |
@@ -7164,10 +7163,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `lines` | `app/client/ui_avatar_dialog.h:47` | neutral: parameter of Set_Replies |
 | 1 | `Unknown0E0` | `app/client/ui_avatar_dialog.h:54` | untagged neutral name |
 | 1 | `UIAvatrCallbackBaseClass` | `app/client/ui_avatr.cpp:273` | neutral (D10) |
-| 1 | `UIAvatrPartStruct` | `app/client/ui_avatr.cpp:286` | neutral (D10) |
-| 1 | `Button` | `app/client/ui_avatr.cpp:288` | neutral |
-| 1 | `Text` | `app/client/ui_avatr.cpp:289` | neutral |
-| 1 | `UIAvatrParts` | `app/client/ui_avatr.cpp:291` | neutral (D10) |
 | 1 | `UIAvatrGenders` | `app/client/ui_avatr.cpp:468` | neutral (D10) |
 | 1 | `UIAvatrRaces` | `app/client/ui_avatr.cpp:469` | neutral (D10) |
 | 1 | `UIAvatrEnvMaps` | `app/client/ui_avatr.cpp:470` | neutral (D10) |
@@ -13618,9 +13613,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `width` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
 | 1 | `height` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
 | 1 | `topmost` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
-| 1 | `Unknown_BDAAD8` | `app/input/winmsg.cpp:15` | neutral (D10) |
-| 1 | `Unknown_42F940` | `app/input/winmsg.cpp:17` | untagged neutral name |
-| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:36` | untagged neutral name |
+| 1 | `Unknown_42F940` | `app/input/winmsg.cpp:24` | untagged neutral name |
+| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:43` | untagged neutral name |
 | 1 | `winmsg.h` | `app/input/winmsg.h:17` | provisional file name (D10) |
 | 1 | `Unknown_42F940` | `app/input/winmsg.h:20` | as main_client.cpp |
 | 1 | `message` | `app/input/winmsg.h:20` | as main_client.cpp |
@@ -13632,13 +13626,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `wparam` | `app/input/winmsg.h:22` | neutral (D10) |
 | 1 | `lparam` | `app/input/winmsg.h:22` | neutral (D10) |
 | 1 | `Unknown_Restore_Device` | `app/kernel/kernel.cpp:317` | untagged neutral name |
-| 1 | `Unknown_42EA80` | `app/kernel/kernel.cpp:491` | untagged neutral name |
-| 1 | `Unknown_42E8A0` | `app/kernel/kernel.cpp:492` | untagged neutral name |
-| 1 | `Unknown_10` | `app/kernel/kernel.cpp:537` | untagged neutral name |
-| 1 | `Unknown_14` | `app/kernel/kernel.cpp:538` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/kernel/kernel.cpp:540` | untagged neutral name |
-| 1 | `Unknown_20` | `app/kernel/kernel.cpp:541` | untagged neutral name |
-| 1 | `Unknown_24` | `app/kernel/kernel.cpp:542` | untagged neutral name |
+| 1 | `Unknown_443D70` | `app/kernel/kernel.cpp:488` | untagged neutral name |
+| 1 | `Unknown_42EA80` | `app/kernel/kernel.cpp:497` | untagged neutral name |
+| 1 | `Unknown_42E8A0` | `app/kernel/kernel.cpp:498` | untagged neutral name |
+| 1 | `Unknown_10` | `app/kernel/kernel.cpp:543` | untagged neutral name |
+| 1 | `Unknown_14` | `app/kernel/kernel.cpp:544` | untagged neutral name |
+| 1 | `Unknown_1C` | `app/kernel/kernel.cpp:546` | untagged neutral name |
+| 1 | `Unknown_20` | `app/kernel/kernel.cpp:547` | untagged neutral name |
+| 1 | `Unknown_24` | `app/kernel/kernel.cpp:548` | untagged neutral name |
 | 1 | `KernelEventClass` | `app/kernel/kernel.h:26` | describes what it holds; the input code's name not found |
 | 1 | `Unknown04` | `app/kernel/kernel.h:28` | untagged neutral name |
 | 1 | `Unknown08` | `app/kernel/kernel.h:28` | untagged neutral name |
@@ -13652,6 +13647,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_1C` | `app/kernel/kernel.h:65` | untagged neutral name |
 | 1 | `Unknown_20` | `app/kernel/kernel.h:66` | untagged neutral name |
 | 1 | `Unknown_24` | `app/kernel/kernel.h:67` | untagged neutral name |
+| 1 | `Unknown_443D70` | `app/kernel/kernel.h:109` | neutral: no caller shows what it answers; a KernelClass member only by its place between Set_Focus and Process_Input |
 | 1 | `Unknown_BDBE50` | `app/main/main.cpp:16` | neutral (D10) |
 | 1 | `Unknown_445330` | `app/main/main.cpp:19` | untagged neutral name |
 | 1 | `Unknown_445420` | `app/main/main.cpp:33` | neutral: the WM_ACTIVATEAPP handler (main.h) |
@@ -13660,7 +13656,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4454A0` | `app/main/main.cpp:61` | neutral: the WM_DESTROY handler (main.h) |
 | 1 | `unknown` | `app/main/main.cpp:61` | neutral: parameter of Unknown_4454A0 |
 | 1 | `unknown2` | `app/main/main.cpp:61` | neutral: parameter of Unknown_4454A0 |
-| 1 | `Unknown_429D00` | `app/main/main.h:9` | neutral (D10) |
 | 1 | `Unknown_445330` | `app/main/main.h:10` | its type |
 | 1 | `info` | `app/main/main.h:10` | its type |
 | 1 | `Unknown_445420` | `app/main/main.h:12` | its reads |
@@ -13673,7 +13668,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown2` | `app/main/main.h:14` | neutral: parameter of On_Close |
 | 1 | `Unknown_847D20` | `app/main/main_client.cpp:50` | the text file in a dialog (EULA, ROC); false when declined |
 | 1 | `filename` | `app/main/main_client.cpp:50` | what WinMain passes |
-| 1 | `Unknown_429D00` | `app/main/main_client.cpp:368` | untagged neutral name |
 | 1 | `hInstance` | `app/main/main_client.cpp:382` | Win32's |
 | 1 | `hPrevInstance` | `app/main/main_client.cpp:382` | Win32's |
 | 1 | `lpCmdLine` | `app/main/main_client.cpp:382` | Win32's |
@@ -15104,7 +15098,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/shared/g_assert.cpp:17` | neutral (D10) |
 | 1 | `Unknown_BE5638` | `app/shared/g_assert.cpp:19` | neutral (D10) |
 | 1 | `Unknown_BE5628` | `app/shared/g_assert.cpp:20` | neutral (D10) |
-| 1 | `Unknown_BE5648` | `app/shared/g_assert.cpp:32` | neutral (D10); the key type is unknown |
+| 1 | `Unknown_B75094` | `app/shared/g_assert.cpp:21` | neutral: never read in the client, so what the three strings are for is not shown |
+| 1 | `Unknown_BE5648` | `app/shared/g_assert.cpp:33` | neutral (D10); the key type is unknown |
 | 1 | `UnknownGadgetBase00Class` | `app/shared/gclass.cpp:9` | untagged neutral name |
 | 1 | `Unknown_4A17B0` | `app/shared/gclass.cpp:13` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/gclass.cpp:21` | untagged neutral name |
@@ -15228,24 +15223,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `land_lighting.h` | `app/shared/land_lighting.h:18` | no assert or __FILE__ names the file |
 | 1 | `LandDMapConstantStruct` | `app/shared/landdmap.cpp:13` | unknown; a vertex shader constant with an empty destructor (the client's function-local static registers 0x4676B0 |
 | 1 | `?` | `app/shared/landdmap.cpp:20` | unknown |
-| 1 | `Unknown_B71650` | `app/shared/landdmap.cpp:22` | unknown; the displacement vertex shader (0xB71650) |
-| 1 | `Unknown11` | `app/shared/landdmap.cpp:83` | untagged neutral name |
-| 1 | `Unknown0C` | `app/shared/landdmap.cpp:92` | untagged neutral name |
-| 1 | `Unknown_4677B0` | `app/shared/landdmap.cpp:96` | untagged neutral name |
-| 1 | `Unknown_467910` | `app/shared/landdmap.cpp:97` | untagged neutral name |
-| 1 | `Unknown_467A50` | `app/shared/landdmap.cpp:98` | untagged neutral name |
-| 1 | `Unknown_467E40` | `app/shared/landdmap.cpp:99` | untagged neutral name |
-| 1 | `Unknown_466E70` | `app/shared/landdmap.cpp:115` | untagged neutral name |
-| 1 | `Unknown_466F10` | `app/shared/landdmap.cpp:120` | untagged neutral name |
-| 1 | `Unknown_466F40` | `app/shared/landdmap.cpp:128` | untagged neutral name |
-| 1 | `Unknown_468240` | `app/shared/landdmap.cpp:196` | untagged neutral name |
-| 1 | `Unknown_468D50` | `app/shared/landdmap.cpp:198` | untagged neutral name |
-| 1 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:297` | unknown; the 0x34-byte vertex 0x467A50 fills (D3DX types: 0x468920 copies the position with integer moves) |
-| 1 | `Unknown_467E00` | `app/shared/landdmap.cpp:353` | untagged neutral name |
-| 1 | `Unknown_467E20` | `app/shared/landdmap.cpp:357` | untagged neutral name |
-| 1 | `Unknown_468760` | `app/shared/landdmap.cpp:461` | untagged neutral name |
-| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:495` | untagged neutral name |
-| 1 | `DisplacementMapLandClass::Unknown_468BE0` | `app/shared/landdmap.cpp:525` | neutral: unknown |
+| 1 | `Unknown_B71650` | `app/shared/landdmap.cpp:79` | neutral: the shader file's name is not in the client (shdpp names the array <file>_vsh_code) |
+| 1 | `Unknown11` | `app/shared/landdmap.cpp:97` | untagged neutral name |
+| 1 | `Unknown0C` | `app/shared/landdmap.cpp:106` | untagged neutral name |
+| 1 | `Unknown_4677B0` | `app/shared/landdmap.cpp:110` | untagged neutral name |
+| 1 | `Unknown_467910` | `app/shared/landdmap.cpp:111` | untagged neutral name |
+| 1 | `Unknown_467A50` | `app/shared/landdmap.cpp:112` | untagged neutral name |
+| 1 | `Unknown_467E40` | `app/shared/landdmap.cpp:113` | untagged neutral name |
+| 1 | `Unknown_466E70` | `app/shared/landdmap.cpp:129` | untagged neutral name |
+| 1 | `Unknown_466F10` | `app/shared/landdmap.cpp:134` | untagged neutral name |
+| 1 | `Unknown_466F40` | `app/shared/landdmap.cpp:142` | untagged neutral name |
+| 1 | `Unknown_468240` | `app/shared/landdmap.cpp:210` | untagged neutral name |
+| 1 | `Unknown_468D50` | `app/shared/landdmap.cpp:212` | untagged neutral name |
+| 1 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:311` | unknown; the 0x34-byte vertex 0x467A50 fills (D3DX types: 0x468920 copies the position with integer moves) |
+| 1 | `Unknown_467E00` | `app/shared/landdmap.cpp:367` | untagged neutral name |
+| 1 | `Unknown_467E20` | `app/shared/landdmap.cpp:371` | untagged neutral name |
+| 1 | `Unknown_468760` | `app/shared/landdmap.cpp:475` | untagged neutral name |
+| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:509` | untagged neutral name |
+| 1 | `DisplacementMapLandClass::Unknown_468BE0` | `app/shared/landdmap.cpp:539` | neutral: unknown |
 | 1 | `Unknown_466E70` | `app/shared/landdmap.h:14` | unknown; news the global object (0x90 bytes, 0xBDC0D8) Unknown_466F10 deletes; called by Load_Assets only |
 | 1 | `Unknown_466F10` | `app/shared/landdmap.h:15` | untagged neutral name |
 | 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.h:16` | unknown; a cell of the base mesh: its bounds (0x468BE0) and its four corner vertices (0x468920) |
@@ -15575,12 +15570,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_497240` | `app/shared/ro_funcs.h:28` | neutral (D10) |
 | 1 | `robj` | `app/shared/ro_funcs.h:28` | neutral (D10) |
 | 1 | `on` | `app/shared/ro_funcs.h:28` | neutral (D10) |
-| 1 | `Unknown_480A40` | `app/shared/ro_proxy.cpp:19` | neutral |
 | 1 | `Unknown_480810` | `app/shared/ro_proxy.cpp:351` | untagged neutral name |
 | 1 | `Unknown_480810` | `app/shared/ro_proxy.h:70` | neutral |
 | 1 | `obj` | `app/shared/ro_proxy.h:72` | neutral: parameter of Set_Proxied_Object |
-| 1 | `Unknown_458150` | `app/shared/rs.cpp:25` | neutral (D10) |
-| 1 | `arg` | `app/shared/rs.cpp:25` | neutral (D10) |
 | 1 | `Unknown_457E90` | `app/shared/rs.cpp:57` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/rs.cpp:70` | untagged neutral name |
 | 1 | `Unknown_458010` | `app/shared/rs.cpp:104` | untagged neutral name |
@@ -21083,7 +21075,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_attrb_skills.h:27` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `UnknownC0` | `app/client/ui_attrb_skills.h:45` | builder |
 | 2 | `UnknownFC` | `app/client/ui_attrb_skills.h:57` | builder |
+| 2 | `UIAvatarCustEnvMaps` | `app/client/ui_avatar_cust.cpp:237` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
+| 2 | `UIAvatarCustWeightBase` | `app/client/ui_avatar_cust.cpp:238` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
+| 2 | `UIAvatarCustWeightRange` | `app/client/ui_avatar_cust.cpp:239` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
+| 2 | `UIAvatarCustHeightBase` | `app/client/ui_avatar_cust.cpp:240` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
+| 2 | `UIAvatarCustHeightRange` | `app/client/ui_avatar_cust.cpp:241` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
+| 2 | `sub` | `app/client/ui_avatar_cust.cpp:486` | builder |
+| 2 | `sub` | `app/client/ui_avatar_cust.cpp:492` | builder |
+| 2 | `sub` | `app/client/ui_avatar_cust.cpp:498` | builder |
 | 2 | `model` | `app/client/ui_avatar_cust.cpp:729` | builder: the render object it peeks |
+| 2 | `text` | `app/client/ui_avatar_cust.cpp:737` | builder |
+| 2 | `text` | `app/client/ui_avatar_cust.cpp:765` | builder |
 | 2 | `model` | `app/client/ui_avatar_cust.cpp:798` | builder: the render object it peeks |
 | 2 | `avatar` | `app/client/ui_avatar_cust.cpp:812` | builder |
 | 2 | `avatar` | `app/client/ui_avatar_cust.cpp:824` | builder |
@@ -21102,8 +21104,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tm` | `app/client/ui_avatar_cust.cpp:1228` | builder: the pull's transform |
 | 2 | `step` | `app/client/ui_avatar_cust.cpp:1304` | builder |
 | 2 | `model` | `app/client/ui_avatar_cust.cpp:1420` | builder: the render object it peeks |
+| 2 | `bone` | `app/client/ui_avatar_cust.cpp:1428` | builder |
 | 2 | `newtm` | `app/client/ui_avatar_cust.cpp:1431` | builder |
+| 2 | `bone` | `app/client/ui_avatar_cust.cpp:1446` | builder |
 | 2 | `newtm` | `app/client/ui_avatar_cust.cpp:1449` | builder |
+| 2 | `bone` | `app/client/ui_avatar_cust.cpp:1464` | builder |
 | 2 | `newtm` | `app/client/ui_avatar_cust.cpp:1467` | builder |
 | 2 | `StarbaseAvatarCreationInterface::On_Button_Flash` | `app/client/ui_avatar_cust.cpp:2208` | builder |
 | 2 | `event` | `app/client/ui_avatar_cust.cpp:2208` | builder: parameter of StarbaseAvatarCreationInterface::On_Button_Flash |
@@ -21223,7 +21228,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Split` | `app/client/ui_avatar_dialog.h:56` | what it does |
 | 2 | `Text` | `app/client/ui_avatar_dialog.h:57` | what it holds |
 | 2 | `Talk` | `app/client/ui_avatar_dialog.h:60` | their style names |
+| 2 | `UIAvatrParts` | `app/client/ui_avatr.cpp:291` | builder: what it holds (the window's buttons and their texts) |
 | 2 | `model` | `app/client/ui_avatr.cpp:523` | builder: the render object it peeks |
+| 2 | `sub` | `app/client/ui_avatr.cpp:536` | builder |
+| 2 | `sub` | `app/client/ui_avatr.cpp:542` | builder |
+| 2 | `sub` | `app/client/ui_avatr.cpp:548` | builder |
 | 2 | `desc` | `app/client/ui_avatr.cpp:565` | builder |
 | 2 | `back` | `app/client/ui_avatr.cpp:580` | builder |
 | 2 | `desc` | `app/client/ui_avatr.cpp:689` | builder |
@@ -21231,7 +21240,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `palette` | `app/client/ui_avatr.cpp:871` | builder |
 | 2 | `area` | `app/client/ui_avatr.cpp:888` | builder |
 | 2 | `model` | `app/client/ui_avatr.cpp:909` | builder: the render object it peeks |
+| 2 | `text` | `app/client/ui_avatr.cpp:935` | builder |
 | 2 | `desc` | `app/client/ui_avatr.cpp:949` | builder |
+| 2 | `text` | `app/client/ui_avatr.cpp:965` | builder |
 | 2 | `model` | `app/client/ui_avatr.cpp:996` | builder: the render object it peeks |
 | 2 | `avatar` | `app/client/ui_avatr.cpp:1008` | builder |
 | 2 | `avatar` | `app/client/ui_avatr.cpp:1023` | builder |
@@ -24559,6 +24570,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `w32mouse.h` | `app/input/w32mouse.h:18` | d24: header name assumed from the client's w32mouse.cpp |
 | 2 | `w32window.h` | `app/input/w32window.h:3` | builder: named after w32window.cpp, the file that defines it |
 | 2 | `lParam` | `app/input/winmsg.cpp:12` | what it holds |
+| 2 | `MessageHandlerListClass` | `app/input/winmsg.cpp:16` | builder: the holder of the handler list; the client has no name for it |
+| 2 | `Handlers` | `app/input/winmsg.cpp:19` | builder; was Unknown_BDAAD8 |
+| 2 | `head` | `app/input/winmsg.cpp:32` | builder |
+| 2 | `for` | `app/input/winmsg.cpp:46` | builder |
 | 2 | `AssetManager` | `app/kernel/kernel.cpp:95` | builder: 0xBDADC0 (.bss between display.cpp's 0xBDADB8 and main.cpp's 0xBDADC8), scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `wait` | `app/kernel/kernel.cpp:293` | builder |
 | 2 | `kernel.h` | `app/kernel/kernel.h:18` | d24: header name assumed from the client's kernel.cpp |
@@ -24574,9 +24589,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Instance` | `app/kernel/kernel.h:98` | returns the instance (assert 'Instance == NULL') |
 | 2 | `Run` | `app/kernel/kernel.h:104` | what it does |
 | 2 | `task` | `app/kernel/kernel.h:105` | builder: parameter of Is_Focused_Task |
-| 2 | `order` | `app/kernel/kernel.h:109` | what it does |
+| 2 | `order` | `app/kernel/kernel.h:110` | what it does |
 | 2 | `active` | `app/main/main.cpp:33` | builder: parameter of Unknown_445420 |
 | 2 | `main.h` | `app/main/main.h:4` | builder: named after main.cpp, the file that defines these |
+| 2 | `Exceptions_Enabled` | `app/main/main.h:9` | builder; was Unknown_429D00 |
+| 2 | `Exceptions_Enabled` | `app/main/main_client.cpp:368` | builder; was Unknown_429D00 |
+| 2 | `key` | `app/main/main_client.cpp:370` | builder |
+| 2 | `type` | `app/main/main_client.cpp:371` | builder |
+| 2 | `value` | `app/main/main_client.cpp:371` | builder |
+| 2 | `size` | `app/main/main_client.cpp:371` | builder |
+| 2 | `result` | `app/main/main_client.cpp:374` | builder |
 | 2 | `VersionStruct` | `app/main/unknown_445560.h:9` | builder: parameter of major |
 | 2 | `LogoffEndConnectionPacketClass::Process_Packet` | `app/packets/clientstub.cpp:25` | builder: 0x867B60 |
 | 2 | `ActionStringPacketClass::Process_Packet` | `app/packets/clientstub.cpp:67` | builder: 0x867E00 |
@@ -26955,8 +26977,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ticks` | `app/shared/auxdata/delta_time.cpp:94` | builder: Get_Milliseconds' value |
 | 2 | `now` | `app/shared/auxdata/delta_time.cpp:95` | builder: the wall-clock time |
 | 2 | `Clone` | `app/shared/auxdata/delta_time.cpp:98` | builder: KVAccessorClass's copy |
-| 2 | `Make_Accessor` | `app/shared/auxdata/delta_time.cpp:107` | describes what it does |
+| 2 | `Make_Accessor` | `app/shared/auxdata/delta_time.cpp:107` | builder: what it does |
+| 2 | `duration` | `app/shared/auxdata/delta_time.cpp:107` | builder: parameter of Make_Accessor |
 | 2 | `visitor` | `app/shared/auxdata/delta_time.cpp:109` | builder: parameter of Add_Pairs |
+| 2 | `Make_Accessor` | `app/shared/auxdata/delta_time.cpp:114` | builder: what it does |
+| 2 | `duration` | `app/shared/auxdata/delta_time.cpp:114` | builder: parameter of Make_Accessor |
 | 2 | `Visit_Breadth_First` | `app/shared/auxdata/delta_visitor.cpp:9` | what it does |
 | 2 | `Queue` | `app/shared/auxdata/delta_visitor.cpp:11` | what it holds |
 | 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:17` | builder |
@@ -27870,18 +27895,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UpdateMin` | `app/shared/land.h:288` | the lightmap rectangle being updated and the time-sliced update's cursor (0x46D900 / 0x46DA70) |
 | 2 | `NormalTable` | `app/shared/land.h:300` | what Prepare_Lighting 0x46C730 makes of the lighting record |
 | 2 | `LandLightingStruct` | `app/shared/land_lighting.h:24` | VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74) |
-| 2 | `registry` | `app/shared/landdmap.cpp:423` | builder |
-| 2 | `verts` | `app/shared/landdmap.cpp:506` | builder |
-| 2 | `points` | `app/shared/landdmap.cpp:510` | builder |
-| 2 | `p` | `app/shared/landdmap.cpp:512` | builder |
-| 2 | `box` | `app/shared/landdmap.cpp:525` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
-| 2 | `points` | `app/shared/landdmap.cpp:525` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
-| 2 | `minx` | `app/shared/landdmap.cpp:527` | builder |
-| 2 | `maxx` | `app/shared/landdmap.cpp:528` | builder |
-| 2 | `miny` | `app/shared/landdmap.cpp:529` | builder |
-| 2 | `maxy` | `app/shared/landdmap.cpp:530` | builder |
-| 2 | `minz` | `app/shared/landdmap.cpp:531` | builder |
-| 2 | `maxz` | `app/shared/landdmap.cpp:532` | builder |
+| 2 | `registry` | `app/shared/landdmap.cpp:437` | builder |
+| 2 | `verts` | `app/shared/landdmap.cpp:520` | builder |
+| 2 | `points` | `app/shared/landdmap.cpp:524` | builder |
+| 2 | `p` | `app/shared/landdmap.cpp:526` | builder |
+| 2 | `box` | `app/shared/landdmap.cpp:539` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
+| 2 | `points` | `app/shared/landdmap.cpp:539` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
+| 2 | `minx` | `app/shared/landdmap.cpp:541` | builder |
+| 2 | `maxx` | `app/shared/landdmap.cpp:542` | builder |
+| 2 | `miny` | `app/shared/landdmap.cpp:543` | builder |
+| 2 | `maxy` | `app/shared/landdmap.cpp:544` | builder |
+| 2 | `minz` | `app/shared/landdmap.cpp:545` | builder |
+| 2 | `maxz` | `app/shared/landdmap.cpp:546` | builder |
 | 2 | `field` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_u` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_v` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
@@ -28364,6 +28389,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `r` | `app/shared/ro_funcs.h:17` | builder: parameter of robj |
 | 2 | `g` | `app/shared/ro_funcs.h:17` | builder: parameter of robj |
 | 2 | `b` | `app/shared/ro_funcs.h:17` | builder: parameter of robj |
+| 2 | `Render_Particle_Buffers` | `app/shared/ro_proxy.cpp:19` | builder; was Unknown_480A40 |
+| 2 | `robj` | `app/shared/ro_proxy.cpp:19` | builder: parameter of Render_Particle_Buffers |
+| 2 | `rinfo` | `app/shared/ro_proxy.cpp:19` | builder: parameter of Render_Particle_Buffers |
+| 2 | `Render_Particle_Buffers` | `app/shared/ro_proxy.cpp:449` | builder; was Unknown_480A40 |
+| 2 | `robj` | `app/shared/ro_proxy.cpp:449` | builder: parameter of Render_Particle_Buffers |
+| 2 | `rinfo` | `app/shared/ro_proxy.cpp:449` | builder: parameter of Render_Particle_Buffers |
 | 2 | `fy` | `app/shared/robj2texture.cpp:103` | builder |
 | 2 | `fx` | `app/shared/robj2texture.cpp:103` | builder: parameter of fy |
 | 2 | `fy` | `app/shared/robj2texture.cpp:103` | builder: parameter of fy |
@@ -28386,6 +28417,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `y_border` | `app/shared/robj2texture.h:17` | the left / right and top / bottom margins of the camera's viewport |
 | 2 | `Size` | `app/shared/robj2texture.h:26` | what Render_TextureMap uses it for |
 | 2 | `Create_Projector_Render_Target` | `app/shared/robj2texture.h:33` | Renegade's pscene_projectors.cpp helper |
+| 2 | `Loader_Thread` | `app/shared/rs.cpp:25` | builder; was Unknown_458150 |
+| 2 | `arg` | `app/shared/rs.cpp:25` | builder: parameter of Loader_Thread |
+| 2 | `Loader_Thread` | `app/shared/rs.cpp:140` | builder; was Unknown_458150 |
+| 2 | `arg` | `app/shared/rs.cpp:140` | builder: parameter of Loader_Thread |
 | 2 | `RS_MUTABLE_FLAG_MASK` | `app/shared/rs.h:25` | builder: the asserts' text |
 | 2 | `RS_THREAD_FLAG_MASK` | `app/shared/rs.h:26` | builder: the asserts' text (the loader thread's bits 12 / 13) |
 | 2 | `RS_DATA_PRESENT` | `app/shared/rs.h:27` | builder: rs_robj.cpp's assert text (Test_Flag(RS_DATA_PRESENT): bit 9, 0x200, set with the model) |
@@ -32097,7 +32132,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SelectedSkill` | `app/client/ui_attrb_skills.h:53` | agree qwen+sonnet; was UnknownEC |
 | 3 | `SkillPoints` | `app/client/ui_attrb_skills.h:55` | agree qwen+sonnet; was UnknownF4 |
 | 3 | `Layer` | `app/client/ui_attrb_skills.h:58` | agree qwen+sonnet: what it is |
-| 3 | `Text` | `app/client/ui_avatar_cust.cpp:191` | agree qwen+sonnet: neutral |
 | 3 | `UIAvatarCustParts` | `app/client/ui_avatar_cust.cpp:193` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UIAvatarCustGenders` | `app/client/ui_avatar_cust.cpp:235` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UIAvatarCustRaces` | `app/client/ui_avatar_cust.cpp:236` | agree qwen+sonnet: neutral (D10) |
@@ -35153,10 +35187,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ColorAlpha` | `app/shared/land.h:310` | agree qwen+sonnet; was Unknown1214 |
 | 3 | `Projectors` | `app/shared/land.h:311` | agree qwen+sonnet; was Unknown1218 |
 | 3 | `LandLightingStruct` | `app/shared/land_lighting.h:25` | agree qwen+sonnet |
-| 3 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:298` | agree qwen+sonnet |
-| 3 | `Normal` | `app/shared/landdmap.cpp:301` | agree qwen+sonnet: +0x0C, (0, 0, 1, 0) |
-| 3 | `UV` | `app/shared/landdmap.cpp:302` | agree qwen+sonnet: +0x1C, (u, v, 1, 1) |
-| 3 | `Detail` | `app/shared/landdmap.cpp:303` | agree qwen+sonnet: +0x2C, (u, v) times the detail scales |
+| 3 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:312` | agree qwen+sonnet |
+| 3 | `Normal` | `app/shared/landdmap.cpp:315` | agree qwen+sonnet: +0x0C, (0, 0, 1, 0) |
+| 3 | `UV` | `app/shared/landdmap.cpp:316` | agree qwen+sonnet: +0x1C, (u, v, 1, 1) |
+| 3 | `Detail` | `app/shared/landdmap.cpp:317` | agree qwen+sonnet: +0x2C, (u, v) times the detail scales |
 | 3 | `Render` | `app/shared/landdmap.h:32` | agree qwen+sonnet; was Unknown_466F60: unknown; called first by Render 0x474B30 |
 | 3 | `Create_Height_Texture` | `app/shared/landdmap.h:34` | agree qwen+sonnet: D3DXCreateTexture into +0x34 (0x467710; inlined in the ctor) |
 | 3 | `Release_Vertex_Shader` | `app/shared/landdmap.h:44` | agree qwen+sonnet: DeleteVertexShader of +0x2C (0x467FD0; inlined in the dtor) |
@@ -36144,7 +36178,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `HorizontalDynamicWindow::Remove_All` | `app/client/dynamic_window_horizontal.cpp:322` |
 | probable | `HorizontalDynamicWindow::Set_Sort_Level` | `app/client/dynamic_window_horizontal.cpp:273` |
 | probable | `IAEXXZ` | `app/client/ui_scut_gadgets.h:55` |
-| probable | `IAEXXZ` | `app/kernel/kernel.h:110` |
+| probable | `IAEXXZ` | `app/kernel/kernel.h:111` |
 | probable | `Init` | `app/client/avatar_pip.h:42` |
 | probable | `Init` | `app/client/env_map_manager.h:45` |
 | probable | `Init` | `app/client/fontstring.h:60` |

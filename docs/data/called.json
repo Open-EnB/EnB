@@ -963,6 +963,9 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
+"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
+"0x926E60"
+],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -1073,9 +1076,11 @@
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
 "0x94C390",
-"0x94F000"
+"0x94F000",
+"0x950DF0"
 ],
 "?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
+"0x94F000",
 "0x950DF0"
 ],
 "?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
@@ -2978,6 +2983,9 @@
 "data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
 "0xBE70E8"
 ],
+"data:?Handlers@MessageHandlerListClass@@2V?$SList@UMessageHandlerStruct@@@@A": [
+"0xBDAAD8"
+],
 "data:?HasCMOVSupport@CPUDetectClass@@0_NA": [
 "0xC1EC94"
 ],
@@ -3441,6 +3449,9 @@
 ],
 "data:?Unknown_B08CC0@@3HB": [
 "0xB08CC0"
+],
+"data:?Unknown_B71650@@3PAKA": [
+"0xB71650"
 ],
 "data:?Unknown_B721A0@@3MA": [
 "0xB721A0"
