@@ -142,14 +142,42 @@ class Scan(unittest.TestCase):
 
 
 class Log(unittest.TestCase):
-    def test_blocks_and_compose(self):
-        text = ('Command line warning D4002 : ignoring unknown option\r\na.cpp\r\nb.cpp\r\n'
-                'e:\\b.cpp(3) : warning C4101: x\r\nGenerating Code...\r\nCompiling...\r\nc.cpp\r\n')
-        pre, blocks = ib.log_blocks(text, {'a.cpp', 'b.cpp', 'c.cpp'})
-        self.assertEqual(pre, ['Command line warning D4002 : ignoring unknown option'])
-        self.assertEqual(blocks['b.cpp'], ['b.cpp', 'e:\\b.cpp(3) : warning C4101: x'])
-        out = ib.compose_log(pre, blocks, ['c.cpp', 'a.cpp', 'b.cpp'])
-        self.assertEqual(out.split('\r\n')[1:5], ['c.cpp', 'a.cpp', 'b.cpp', 'e:\\b.cpp(3) : warning C4101: x'])
+    FULL = ('Command line warning D4002 : ignoring unknown option\r\na.cpp\r\nb.cpp\r\n'
+            'e:\\b.cpp(3) : warning C4101: x\r\nGenerating Code...\r\nkv.h(110) : warning C4700: v\r\nCompiling...\r\n'
+            'c.cpp\r\nGenerating Code...\r\nd.cpp\r\n')
+    NAMES = {'a.cpp', 'b.cpp', 'c.cpp', 'd.cpp'}
+
+    def test_parse_keeps_code_generation_lines_per_batch(self):
+        st = ib.parse_log(self.FULL, self.NAMES)
+        self.assertEqual(st['pre'], ['Command line warning D4002 : ignoring unknown option'])
+        self.assertEqual(st['blocks']['b.cpp'], ['b.cpp', 'e:\\b.cpp(3) : warning C4101: x'])
+        self.assertEqual(st['batches'], [{'members': ['a.cpp', 'b.cpp'], 'c2': ['kv.h(110) : warning C4700: v']}])
+        self.assertEqual(st['blocks']['d.cpp'], ['d.cpp'])
+
+    def test_compose_counts_like_the_full_log(self):
+        st = ib.parse_log(self.FULL, self.NAMES)
+        text = ib.compose_log(st, ['a.cpp', 'b.cpp', 'c.cpp', 'd.cpp'])
+        self.assertEqual(text.split('\r\n')[1:7], ['a.cpp', 'b.cpp', 'e:\\b.cpp(3) : warning C4101: x',
+                                                     'Generating Code...', 'kv.h(110) : warning C4700: v',
+                                                     'Compiling...'])
+        self.assertEqual(ib.parse_log(text, self.NAMES)['blocks'], st['blocks'])
+
+    def test_a_recompiled_files_warning_is_not_counted_twice(self):
+        old = ib.parse_log(self.FULL, self.NAMES)
+        new = ib.parse_log('a.cpp\r\nkv.h(110) : warning C4700: v\r\n', {'a.cpp'})   # a alone: its own C4700
+        st = ib.update_log(old, new, {'a.cpp'}, set())
+        text = ib.compose_log(st, ['a.cpp', 'b.cpp', 'c.cpp', 'd.cpp'])
+        self.assertEqual(text.count('C4700'), 1)
+        self.assertEqual(st['batches'], [])
+
+    def test_a_kept_files_warning_stays_and_removed_files_go(self):
+        old = ib.parse_log(self.FULL, self.NAMES)
+        new = ib.parse_log('a.cpp\r\n', {'a.cpp'})          # a gives nothing now: b's batch keeps the line
+        st = ib.update_log(old, new, {'a.cpp'}, {'d.cpp'})
+        self.assertEqual(st['batches'], [{'members': ['b.cpp'], 'c2': ['kv.h(110) : warning C4700: v']}])
+        self.assertNotIn('d.cpp', st['blocks'])
+        st = ib.update_log(old, ib.merge_logs([]), set(), {'a.cpp', 'b.cpp'})
+        self.assertEqual(st['batches'], [])
 
 
 if __name__ == '__main__':

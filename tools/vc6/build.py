@@ -214,18 +214,19 @@ def _build_lib(lib, out, listings=False, incremental=False):
                         incbuild.objects_of(os.path.join(out, lib, 'obj')))
     if how[0] == 'full':
         print(f'{lib}: full build ({how[1]})', flush=True)
-        res = _build_full(lib, out, listings, paths, setup, groups, work, jobs)
+        res, log = _build_full(lib, out, listings, paths, setup, groups, work, jobs), None
     elif not how[1] and not how[2]:
         print(f'{lib}: nothing changed since the stamp; DIR/{lib}/ left as it is', flush=True)
         vc6.ssh(f'cmd /c rmdir /s /q "{work}"', check=False)
         with open(os.path.join(out, lib, 'summary.json'), encoding='utf-8') as f:
             res = json.load(f)
+        log = state['prev'].get('log')
     else:
         _, todo, removed = how
         print(f'{lib}: incremental, {len(todo)} to compile, {len(removed)} removed, '
               f'{len(state["sources"]) - len(todo)} kept', flush=True)
-        res = _build_incremental(lib, out, listings, paths, setup, work, jobs, state, todo, removed)
-    _inc_write(lib, out, state)
+        res, log = _build_incremental(lib, out, listings, paths, setup, work, jobs, state, todo, removed)
+    _inc_write(lib, out, state, log)
     return res
 
 
@@ -286,7 +287,9 @@ def _inc_state(lib, out, listings, paths, dirs, setup, groups, jobs):
 
 def _build_incremental(lib, out, listings, paths, setup, work, jobs, state, todo, removed):
     """Compile TODO into a copy of the kept objects (the removed sources' left out), then lib and the rest as
-    _build_full; cl.log is the stamp's lines per source with the recompiled sources' new ones."""
+    _build_full: a /YX chunk in one cl (its files depend on the ones before them), any other file in a cl of its own
+    (its code-generation warnings then in its own block of cl.log: incbuild.update_log). cl.log is the stamp's log
+    state with the compiled sources' new lines (incbuild.compose_log). Returns (summary, log state)."""
     import shutil
     keep = os.path.join(out, lib, 'obj')
     drop = {incbuild.obj_name(r) for r in list(todo) + list(removed)}
@@ -294,52 +297,51 @@ def _build_incremental(lib, out, listings, paths, setup, work, jobs, state, todo
         if os.path.splitext(f)[0].lower() + '.obj' not in drop:
             shutil.copy2(os.path.join(keep, f), os.path.join(work, 'obj', f))
     runs = []
-    for n, (cmd, srcs, pch, _) in enumerate(state['chunks']):
+    for n, (cmd, srcs, pch, yx) in enumerate(state['chunks']):
         part = [s for s in srcs if s[1] in todo]
-        if part:
-            with open(f'{work}\\cl{n}.rsp', 'w', newline='') as f:
-                f.write(rsp_text_of(cmd, work, part, listings, pch=pch))
-            runs.append((n, part))
+        for i, one_part in enumerate([part] if yx else [[s] for s in part]):
+            if one_part:
+                tag = f'{n}' if yx else f'{n}_{i}'
+                with open(f'{work}\\cl{tag}.rsp', 'w', newline='') as f:
+                    f.write(rsp_text_of(cmd, work, one_part, listings, pch=pch))
+                runs.append((tag, one_part))
 
     def one(run):
-        n, _ = run
-        return vc6.run_bat(list(setup) + [f'cl @"{work}\\cl{n}.rsp" > "{work}\\cl{n}.log" 2>&1'])
+        tag, _ = run
+        return vc6.run_bat(list(setup) + [f'cl @"{work}\\cl{tag}.rsp" > "{work}\\cl{tag}.log" 2>&1'])
     with cf.ThreadPoolExecutor(max(1, min(jobs, len(runs)))) as ex:
         done = list(ex.map(one, runs))
-    prev = state['prev']
-    pre, blocks = list(prev.get('pre', [])), dict(prev.get('blocks', {}))
-    for r in removed:
-        blocks.pop(os.path.basename(r).lower(), None)
-    for n, part in runs:
-        names = {os.path.basename(r).lower() for _, r in part}
-        for name in names:
-            blocks.pop(name, None)
-        with open(f'{work}\\cl{n}.log', encoding='latin1', newline='') as f:
-            p2, b2 = incbuild.log_blocks(f.read(), names)
-        pre += [l for l in p2 if l not in pre]
-        blocks.update(b2)
+    parsed = []
+    for tag, part in runs:
+        with open(f'{work}\\cl{tag}.log', encoding='latin1', newline='') as f:
+            parsed.append(incbuild.parse_log(f.read(), {os.path.basename(r).lower() for _, r in part}))
+    log = incbuild.update_log(state['prev'].get('log') or incbuild.merge_logs([]), incbuild.merge_logs(parsed),
+                              {os.path.basename(r).lower() for r in todo},
+                              {os.path.basename(r).lower() for r in removed})
     order = [os.path.basename(r).lower() for _, srcs, _, _ in state['chunks'] for _, r in srcs]
-    with open(f'{work}\\cl.log', 'w', encoding='latin1', newline='') as log:
-        log.write(incbuild.compose_log(pre, blocks, order))
+    with open(f'{work}\\cl.log', 'w', encoding='latin1', newline='') as f:
+        f.write(incbuild.compose_log(log, order))
     p = vc6.run_bat(_lib_lines(lib, work))
-    return _fetch_lib(lib, out, work, paths, ''.join(r.stdout + r.stderr for r in done) + p.stdout + p.stderr)
+    return _fetch_lib(lib, out, work, paths, ''.join(r.stdout + r.stderr for r in done) + p.stdout + p.stderr), log
 
 
-def _inc_write(lib, out, state):
-    """The stamp of the build just made: sources with an object (one without is compiled again next time)."""
+def _inc_write(lib, out, state, log=None):
+    """The stamp of the build just made: sources with an object (one without is compiled again next time); LOG the
+    log state (None: a full build's, parsed from its cl.log)."""
     dst = os.path.join(out, lib)
     objects = incbuild.objects_of(os.path.join(dst, 'obj'))
-    names = {os.path.basename(r).lower() for r in state['sources']}
-    try:
-        with open(os.path.join(dst, 'cl.log'), encoding='latin1', newline='') as f:
-            pre, blocks = incbuild.log_blocks(f.read(), names)
-    except OSError:
-        pre, blocks = [], {}
+    if log is None:
+        names = {os.path.basename(r).lower() for r in state['sources']}
+        try:
+            with open(os.path.join(dst, 'cl.log'), encoding='latin1', newline='') as f:
+                log = incbuild.parse_log(f.read(), names)
+        except OSError:
+            log = incbuild.merge_logs([])
     stamp = {'version': incbuild.VERSION, 'settings': state['settings'], 'inputs': state['inputs'],
              'scanned': state['scanned'], 'objects': objects,
              'sources': {r: v for r, v in state['sources'].items() if incbuild.obj_name(r) in objects},
              'yx_chunks': [[r for _, r in srcs] for _, srcs, _, yx in state['chunks'] if yx],
-             'pre': pre, 'blocks': blocks}
+             'log': log}
     tmp = os.path.join(dst, incbuild.STAMP + '.tmp')
     with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(stamp, f)
