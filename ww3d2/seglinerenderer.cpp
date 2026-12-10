@@ -183,7 +183,7 @@ void SegLineRendererClass::Set_Texture_Tile_Factor(float factor)
 	// Care should be taken to avoid tiling a texture too many times over a single polygon;
 	// otherwise performance may be adversely affected.
 	///@todo: I raised this number and didn't see much difference on our min-spec. -MW
-	const static float MAX_LINE_TILING_FACTOR = 50.0f;
+	const static float MAX_LINE_TILING_FACTOR = 256.0f;
 	if (factor > MAX_LINE_TILING_FACTOR) {
 		WWDEBUG_SAY(("Texture (%s) Tile Factor (%.2f) too large in SegLineRendererClass!\r\n", Get_Texture()->Get_Texture_Name(), TextureTileFactor));
 		factor = MAX_LINE_TILING_FACTOR;
@@ -1307,4 +1307,5 @@ void SegLineRendererClass::Scale(float scale)
 //       Equal_Within_Epsilon nudge, its rgba modulate test, its hoisted FVF offsets and floorf (Render not byte-exact)
 // EnB: SegLineRendererClass::Scale (line 1274 at the freeze): SegLineRendererClass::Scale, as in Zero Hour (0x9C2B50,
 //       after subdivision_util)
-// EnB: SegLineRendererClass::Set_Texture_Tile_Factor: from Zero Hour's seglinerenderer.cpp (byte match)
+// EnB: SegLineRendererClass::Set_Texture_Tile_Factor 0x9BEAB0: Zero Hour's form, with the client's 256.0f
+//       limit (00 00 80 43 at .rdata 0xB14468), used by the comparison and upper-bound assignment.

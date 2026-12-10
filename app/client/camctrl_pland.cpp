@@ -21,7 +21,7 @@ struct LandClassAccessor : public LandClass {
 };
 inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v) { return Vector3((float)(tm[0][0]*v.X + tm[0][1]*v.Y + tm[0][2]*v.Z), (float)(tm[1][0]*v.X + tm[1][1]*v.Y + tm[1][2]*v.Z), (float)(tm[2][0]*v.X + tm[2][1]*v.Y + tm[2][2]*v.Z)); } // NAME 1 neutral [tm 2, v 2]: 794D5E..E8A inline rotation, matching dock helper
 #include "..\main\unknown_4441e0.h"
-static int Unknown_B9E3B0 = 0;					// NAME 1: neutral (D10): 0x794A90's section id
+static int Unknown_B9E3B0 = -1;					// NAME 1: neutral (D10): 0x794A90's section id
 
 // @0x7946D0
 PLandCameraControllerClass::PLandCameraControllerClass(SpaceClientClass *client) :
@@ -179,4 +179,5 @@ void PLandCameraControllerClass::Unknown_794A90()
 ** same shape as camctrl_land.cpp with 0x79C8E0's module and request 14. 0x794A90 places the module, moves the ship along a spline;
 ** its module's flag and target id go through the module's inline setters Set_World_Up /
 ** Set_Target_ID (file-static stand-ins until AUd, FX4, 2026-12-01).
+** The section id starts at -1: retail .data 0xB9E3B0 is FF FF FF FF, read by 0x794B4E for sprintf.
 */
