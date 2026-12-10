@@ -1174,7 +1174,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		pos += Cord_Get(data + pos, &seq);
 		unsigned int first = seq;	// NAME 2 builder: the first fragment's seq
 		unsigned char type;
-		memcpy(&type, data + pos, sizeof(type)); pos += sizeof(type);
+		type = data[pos++];
 		if (channel >= Channels_.size()) {
 			Add_Channels((int)((channel - Channels_.size()) + 3) & ~1);
 		}
