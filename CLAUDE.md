@@ -44,6 +44,9 @@ reverse engineer the rest. Windows; shell is Git Bash (`/c/...` paths) or PowerS
 - Build VMs come from the pool (`python tools/vc6/pool.py lease|release`, or
   `verify.py --pool K`), addressed by IP (clones share a computer name); release what
   you lease, never use the base image. After a VM restart run `python tools/vc6/vc6.py discover`.
+  On this workstation `ENB_VC6_LOCAL=1` is an accepted alternative (D311: the copy install in
+  `C:\EnBDevelopment\Tools\VC6`, objects equal to a VM's, `--pool` ignored, one host job at a time under
+  the machine lock; `tools/vc6/README.md`); the pool stays the path for builders working in parallel.
 - Inline assembly stays wherever the client has it, with a C-equivalent comment (D70).
 - Safety (D69): never a modal dialog (`-nomsgbox`) unless you have way to pass input and respond to 
   the dialog yourself; full screen is fine; no screen grabs, images only from a program's own back buffer;
