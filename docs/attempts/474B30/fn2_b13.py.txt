@@ -1,0 +1,42 @@
+HYPOTHESIS = ("FN2 b13 H5: the patch transform's scales come from the height field's by-value Vector3 accessor, once "
+              "per component (Get_Spacing_Vector().X / .Y / .Z, the idiom of 0x46B3C0 and 0x466F60): the client keeps "
+              "xs / ys / vs at +0 / +4 / +8 of three slots and loads them Z, Y, X")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+T = '\t'
+I = T * 5
+R1 = 'Projectors.size(); '
+READS = R1 * 7 + 'if (DecorationsEnabled) {'
+OLD = (I + 'float vertical_scale = Field->Get_VScale();\t// NAME 2 builder\n'
+       + I + 'float y_spacing = Field->Get_YSpacing();\t// NAME 2 builder\n'
+       + I + 'float x_spacing = Field->Get_Spacing();\t// NAME 2 builder\n'
+       + I + 'Matrix3D tm(Vector3(x_spacing, 0.0f, 0.0f), Vector3(0.0f, y_spacing, 0.0f),\t// NAME 2 builder\n'
+       + I + T + 'Vector3(0.0f, 0.0f, vertical_scale), Vector3(p->X, p->Y, p->Z));\n')
+G = 'Field->Get_Spacing_Vector()'
+POS = 'Vector3(p->X, p->Y, p->Z)'
+ARGS = [(OLD, I + 'Matrix3D tm(Vector3(' + G + '.X, 0.0f, 0.0f), Vector3(0.0f, ' + G + '.Y, 0.0f),\n'
+         + I + T + 'Vector3(0.0f, 0.0f, ' + G + '.Z), ' + POS + ');\n' + '\n' * 3)]
+LOCALS = [(OLD, I + 'float vertical_scale = ' + G + '.Z;\n' + I + 'float y_spacing = ' + G + '.Y;\n'
+           + I + 'float x_spacing = ' + G + '.X;\n'
+           + I + 'Matrix3D tm(Vector3(x_spacing, 0.0f, 0.0f), Vector3(0.0f, y_spacing, 0.0f),\n'
+           + I + T + 'Vector3(0.0f, 0.0f, vertical_scale), ' + POS + ');\n')]
+TWELVE = [(OLD, I + 'Matrix3D tm(' + G + '.X, 0.0f, 0.0f, p->X, 0.0f, ' + G + '.Y, 0.0f, p->Y,\n'
+           + I + T + '0.0f, 0.0f, ' + G + '.Z, p->Z);\n' + '\n' * 3)]
+TOP = [(T + 'float extent_x = Field->Get_Spacing() * (float)(unsigned int)PatchSize;\n',
+        T + 'float extent_x = ' + G + '.X * (float)(unsigned int)PatchSize;\n'),
+       (T + 'float ys = Field->Get_YSpacing(); float extent_y', T + 'float ys = ' + G + '.Y; float extent_y'),
+       ('* Field->Get_Spacing();\n' + T * 2 + 'int ring, c;', '* ' + G + '.X;\n' + T * 2 + 'int ring, c;')]
+NOREADS = [(READS, 'if (DecorationsEnabled) {')]
+FORMS = {
+    'gsv_args7': ARGS,
+    'gsv_args0': ARGS + NOREADS,
+    'gsv_locals7': LOCALS,
+    'gsv_locals0': LOCALS + NOREADS,
+    'gsv_12_7': TWELVE,
+    'gsv_12_0': TWELVE + NOREADS,
+    'gsv_args_top7': ARGS + TOP,
+    'gsv_args_top0': ARGS + TOP + NOREADS,
+    'gsv_locals_top7': LOCALS + TOP,
+    'gsv_locals_top0': LOCALS + TOP + NOREADS,
+}
