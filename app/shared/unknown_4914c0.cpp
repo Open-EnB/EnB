@@ -8,12 +8,12 @@ float Unknown_B721A4 = 1.0f;	// 0xB721A4: the device height / 480  // NAME 1: ne
 bool Unknown_BE34D0;			// 0xBE34D0: set, the scales stay as they are  // NAME 1: neutral (D10)
 
 // 0x4914C0
-void Unknown_4914C0()
+void Unknown_4914C0()	// NAME 1 neutral: a filler kept (the name reaches symbols.json); it sets the device scales, proposed Update_Device_Scale
 {
-	int width;
-	int height;
-	int bits;
-	bool windowed;
+	int width;	// NAME 2 builder
+	int height;	// NAME 2 builder
+	int bits;	// NAME 2 builder
+	bool windowed;	// NAME 2 builder
 
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
 	if ((float)width > 0.0f && (float)height > 0.0f) {
@@ -23,7 +23,7 @@ void Unknown_4914C0()
 }
 
 // 0x491550
-void Unknown_491550(float *x, float *y)
+void Unknown_491550(float *x, float *y)	// NAME 1 neutral [x 2, y 2]: a filler kept (the name reaches symbols.json); it snaps a point to whole device pixels, proposed Snap_To_Device_Pixels
 {
 	if (!Unknown_BE34D0) {
 		Unknown_4914C0();

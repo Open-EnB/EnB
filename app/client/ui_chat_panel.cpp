@@ -765,7 +765,7 @@ struct ChatChannelStruct	// NAME 1: neutral (D10)
 	const char *OptionName;									// NAME 3 agree qwen+sonnet; was Option: the option tested (OptionManagerClass::Get_Bool)
 	const char *Number;									// NAME 2: what 0x565390 passes to atoi
 };
-extern ChatChannelStruct ChatChannelTable[18];	// defined behind Unknown_568690, where the client's initialiser 0x568700 stands (the functions from 0x565120 on use it earlier)
+extern ChatChannelStruct ChatChannelTable[18];	// defined behind Unknown_568690, where the client's initialiser 0x568700 stands (the functions from 0x565120 on use it earlier)  // NAME 2 builder: what it holds (tagged 3 at its definition, line 1398)
 
 
 

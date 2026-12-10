@@ -54,7 +54,7 @@ FriendsInfoClass::FriendsInfoClass(std::string name, std::string location)
 
 
 // The buttons' models and tooltips (0xB7F268)
-static const char *Unknown_B7F268[9] = { "exit", "add", "remove", "add_target", "send_message", "name", "status", "add_group" };	// 0xB7F268: nine entries, the last empty (the client's zero dword 0xB7F288)  // NAME 1: neutral (D10)
+static const char *FriendsButtonNames[9] = { "exit", "add", "remove", "add_target", "send_message", "name", "status", "add_group" };	// 0xB7F268: nine entries, the last empty (the client's zero dword 0xB7F288)  // NAME 2 builder: what it holds; was Unknown_B7F268
 
 // 0x58F210
 FriendsInterface::FriendsInterface(SpaceClientClass *client) :
@@ -106,8 +106,8 @@ void FriendsInterface::One_Time()
 	if (Load_Interface_Mesh("tsi28a", "fa_tsi28a.ini")) {
 		int i;
 		for (i = 0; i < 8; i++) {
-			Buttons[i] = Add_Button(i + 1, Unknown_B7F268[i], NULL);
-			GadgetClass::Set_Tooltip(Buttons[i], "UI_FRIENDS", Unknown_B7F268[i]);
+			Buttons[i] = Add_Button(i + 1, FriendsButtonNames[i], NULL);
+			GadgetClass::Set_Tooltip(Buttons[i], "UI_FRIENDS", FriendsButtonNames[i]);
 		}
 		char name[0x20];
 		for (i = 0; i < 7; i++) {
