@@ -85,9 +85,9 @@
 
 
 // The names of the window's texts (0xB81868)
-static const char *Unknown_B81868[] = { "Go_tsm01a", "Cost_tsm01a", "Quality_Range_tsm01a", "Expected_Quality_tsm01a", "Result_tsm01a", "" };	// NAME 1: neutral (D10)
-static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// device (D302): interim-forwarder, holds 0x5AF9D0 0x5AF980 0x5AF9B0 0x5B5FF0 0x5B6FD0 0x5B71A0 (= 5.0f, (__int64)5.0 and 5i64 fold to static data: the $E and the five initialisers after it move, DV1)	// NAME 1 neutral [Unknown_BE5C20]: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)	// NAME 1 neutral [Unknown_Filter_Seconds]: the initialiser's interim forwarder
 static unsigned int MaxFilterRequests = 9;					// NAME 3 agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed
+static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// device (D302): interim-forwarder, holds 0x5AF9D0 0x5AF980 0x5AF9B0 0x5B5FF0 0x5B6FD0 0x5B71A0 (= 5.0f, (__int64)5.0 and 5i64 fold to static data: the $E and the five initialisers after it move, DV1)	// NAME 1 neutral [Unknown_BE5C20]: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)	// NAME 1 neutral [Unknown_Filter_Seconds]: the initialiser's interim forwarder
+static const char *Unknown_B81840[] = { "item", "cat", "sub", "not used" };	// NAME 1: neutral (D10)
 static const float Unknown_AF2D18 = 1.0f;				// NAME 1: neutral (D10): what 0x5B3A70 stores (read from .rdata)
 
 
@@ -174,8 +174,8 @@ ManufacturingInterface::~ManufacturingInterface()
 
 // The window's buttons, the category columns' names and their ids (0xB81850, 0xB81840, 0xB818A8)
 static const char *Unknown_B81850[] = { "exit", "item00", "cat00", "sub00", "recent00", "go" };	// NAME 1: neutral (D10)
-static const char *Unknown_B81840[] = { "item", "cat", "sub", "not used" };	// NAME 1: neutral (D10)
-static int Unknown_B818A8[] = { 18, 23, 28 };			// NAME 1: neutral (D10): the columns' first ids (slot +0x68's cases)
+static const char *Unknown_B81868[] = { "Go_tsm01a", "Cost_tsm01a", "Quality_Range_tsm01a", "Expected_Quality_tsm01a", "Result_tsm01a", "" };	// NAME 1: neutral (D10)
+static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
 
 
 
@@ -288,7 +288,7 @@ public:
 
 
 
-static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
+static int Unknown_B818A8[] = { 18, 23, 28 };			// NAME 1: neutral (D10): the columns' first ids (slot +0x68's cases)
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 
 // 0x5AFFC0
