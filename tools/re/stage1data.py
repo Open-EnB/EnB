@@ -378,7 +378,7 @@ def main_standin(argv):
         t = text_of[i]
         if t == filelit:
             ph = ('`' + code(i) + 'Z' * 600)[:old - 1]
-            head = f'#line 1 "{ph}"\r\n'
+            head = f'#line 1 "{ph}"\n'
             done += 1
             continue
         if t not in by_text:
@@ -393,7 +393,10 @@ def main_standin(argv):
         done += 1
     for s, e, r in sorted(edits, reverse=True):
         src = src[:s] + r + src[e:]
-    src = head + src
+    note = ('// Stage-1 stand-in (the 2004-02-05 link) of ' + os.path.basename(a.src) + ' for the two-stage exact build\n'
+            '// (docs/binary.md 5.15, D313): written by tools/re/stage1data.py standin from the 2004-03-17 source.\n'
+            '// Only its .data sizes are the old object\'s (read from client.exe); its code is today\'s.\n')
+    src = note + head + src
     if a.data_cut:
         old, new = a.data_cut.split('=>')
         if src.count(old) != 1:
