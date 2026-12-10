@@ -747,7 +747,7 @@ void SoundLibrary::Flush_Playlist()
 void SoundLibrary::On_Frame_Update()
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
-	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;
+	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;	// NAME 2 builder
 	if (volume != target) {
 		float new_volume = target;
 		if (target > volume) {
@@ -789,7 +789,7 @@ void SoundLibrary::On_Frame_Update()
 
 void SoundLibrary::Apply_Volumes()
 {
-	float volume = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;
+	float volume = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;	// NAME 2 builder
 	WWAudioClass::Get_Instance()->Set_Sound_Effects_Volume(volume);
 	volume = OptionManagerClass::Instance->Get_Float("Sound_Music") / 100.0F;
 	WWAudioClass::Get_Instance()->Set_Music_Volume(volume);

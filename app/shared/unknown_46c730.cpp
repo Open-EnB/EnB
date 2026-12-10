@@ -919,7 +919,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	// blocks, float 0xAE9ACC in the edges', double 0xAE9AC0 inside): likely one inline helper or macro per kind
 	static const float HORIZON_SCALE_4 = 41720.875f;
 	static const float HORIZON_SCALE_2 = 41720.875f;
-	const double HORIZON_SCALE_1 = 41720.875;
+	const double HORIZON_SCALE_1 = 41720.875;	// NAME 2 builder
 	unsigned int mask = Field->Get_Mask();
 	unsigned int size = Field->Get_Size();
 	unsigned int wrap = mask & size;				// the row (column) after the last, wrapped: 0

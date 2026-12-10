@@ -21,7 +21,7 @@
 // (0x796920 stores the module's flag and target id through WarpCameraModuleClass's inline setters: stored plainly the tail's scratch registers rotate against the client's at 0x79707A)
 
 static const float Unknown_B050B0 = 5000.0f;	// 0xB050B0 (0x796920's sweep length and no-hit rise: its four reads are the client's only ones of this address, and the rise loads it before Unknown30.Z at 0x796F25, a memory operand, not a literal)  // NAME 1 neutral: after its address
-static const float YawMin = 45.0f, YawRange = 315.0f, RiseMin = 100.0f, RiseRange = 500.0f, ClimbOffsetScale = 1.5f, ApproachDistanceRange = 7.0f, ApproachDistanceMin = 10.0f, ApproachOffsetScale = 1.5f, ApproachAngleRange = 30.0f;	// 0xB050BC-0xB050DC: 0x796920's (degrees, the rise, the climb camera's offset scale), then Unknown_08's; the pitch's 30 / 30 (0xB050B4 / 0xB050B8) as statics cost 0x796920 its exact scheduling: literals  // NAME 2 builder
+static const float YawMin = 45.0f, YawRange = 315.0f, RiseMin = 100.0f, RiseRange = 500.0f, ClimbOffsetScale = 1.5f, ApproachDistanceRange = 7.0f, ApproachDistanceMin = 10.0f, ApproachOffsetScale = 1.5f, ApproachAngleRange = 30.0f;	// 0xB050BC-0xB050DC: 0x796920's (degrees, the rise, the climb camera's offset scale), then Unknown_08's; the pitch's 30 / 30 (0xB050B4 / 0xB050B8) as statics cost 0x796920 its exact scheduling: literals  // NAME 2 builder [YawMin, YawRange, RiseMin, RiseRange, ClimbOffsetScale, ApproachDistanceRange, ApproachDistanceMin, ApproachOffsetScale, ApproachAngleRange]
 
 // @0x7961B0
 TakeoffCameraControllerClass::TakeoffCameraControllerClass(SpaceClientClass *client) :
@@ -143,13 +143,13 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 			Unknown5C = true;
 			
 			tm.Obj_Look_At(Unknown30, Unknown18, 0.0f);
-			float angle = (The_Camera_Random.Get_Float() - 0.5f) * ApproachAngleRange; angle = angle * WWMATH_PI / 180.0f;
+			float angle = (The_Camera_Random.Get_Float() - 0.5f) * ApproachAngleRange; angle = angle * WWMATH_PI / 180.0f;	// NAME 2 builder
 			switch (The_Camera_Random(0, 1)) { case 1:
 				angle = WWMATH_PI - angle;
 			}
-			float dist = (The_Camera_Random.Get_Float() * ApproachDistanceRange + ApproachDistanceMin) * distance;
+			float dist = (The_Camera_Random.Get_Float() * ApproachDistanceRange + ApproachDistanceMin) * distance;	// NAME 2 builder
 			float s = WWMath::Sin(angle);
-			float c = WWMath::Cos(angle); c *= ApproachOffsetScale; c *= distance; s *= ApproachOffsetScale; s *= distance;
+			float c = WWMath::Cos(angle); c *= ApproachOffsetScale; c *= distance; s *= ApproachOffsetScale; s *= distance;	// NAME 2 builder
 			Vector3 offset(dist, c, s); Unknown0C->Position = tm * offset;
 			Unknown0C->Start();
 		}
@@ -229,7 +229,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 			break;
 		}
 		++i; float pitch = (float)(The_Camera_Random.Get_Float() * 30.0f); pitch += 30.0f; pitch = pitch * WWMATH_PI / 180.0f;	// NAME 2 builder: the random pitch, degrees to radians
-		float yaw = (The_Camera_Random.Get_Float() * YawRange + YawMin) * WWMATH_PI / 180.0f;
+		float yaw = (The_Camera_Random.Get_Float() * YawRange + YawMin) * WWMATH_PI / 180.0f;	// NAME 2 builder
 		yaw += ship->Unknown_28(true).Get_Z_Rotation();
 		float c_p = WWMath::Cos(pitch);
 		float s_p = WWMath::Sin(pitch);
@@ -258,12 +258,12 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	EndRotation = Build_Quaternion(lookat);
 
 	float distance = CameraManagerClass::Unknown_79B6B0();
-	float angle = The_Camera_Random.Get_Float() * 360.0f; angle = angle * WWMATH_PI / 180.0f;
+	float angle = The_Camera_Random.Get_Float() * 360.0f; angle = angle * WWMATH_PI / 180.0f;	// NAME 2 builder
 
 
 	lookat.Obj_Look_At((Unknown24 + Unknown30) * 0.5f, Unknown30, 0.0f);
 	float s = WWMath::Sin(angle);
-	float c = WWMath::Cos(angle); s = s * distance * ClimbOffsetScale; c = c * distance * ClimbOffsetScale;
+	float c = WWMath::Cos(angle); s = s * distance * ClimbOffsetScale; c = c * distance * ClimbOffsetScale;	// NAME 2 builder
 	Vector3 cam_off(0.0f, c, s); // NAME 2 builder
 	Vector3 camera_position = lookat * cam_off; { WarpCameraModuleClass *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; } // NAME 2 builder [camera_position 2, module 2]
 	Unknown0C->Set_World_Up(true);
