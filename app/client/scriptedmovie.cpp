@@ -3739,7 +3739,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		Lines.push_back(temp);
 	}
 	delete [] buffer;
-	std::sort(Lines.begin(), Lines.end(), Unknown_7FFEA0);
+	std::sort(Lines.begin(), Lines.end(), Script_Line_Order);
 	Unknown6C = true;
 	if (frame_pad != 0) {
 		Unknown16C = (frame_pad * 1000) / 30;

@@ -81,34 +81,34 @@ char *ScriptedMovieLineClass::Unknown_7FFDC0()
 }
 
 // 0x7FFEA0: by frame; within a frame the objects and lights are made first
-bool Unknown_7FFEA0(ScriptedMovieLineClass *a, ScriptedMovieLineClass *b)	// NAME 1: neutral (D10): std::sort's order (0x8099B0)
+bool Script_Line_Order(ScriptedMovieLineClass *first, ScriptedMovieLineClass *second)	// NAME 2 builder [first 2, second 2]: std::sort's order (0x8099B0); was Unknown_7FFEA0
 {
-	if (a->Frame < b->Frame) {
+	if (first->Frame < second->Frame) {
 		return(true);
 	}
-	if (a->Frame == b->Frame) {
-		if (strncmp(a->Text, "CREATE_OBJECT", 13) == 0 && strncmp(b->Text, "CREATE_OBJECT", 13) != 0) {
+	if (first->Frame == second->Frame) {
+		if (strncmp(first->Text, "CREATE_OBJECT", 13) == 0 && strncmp(second->Text, "CREATE_OBJECT", 13) != 0) {
 			return(true);
 		}
-		if (strncmp(a->Text, "CREATE_OBJECT", 13) != 0 && strncmp(b->Text, "CREATE_OBJECT", 13) == 0) {
+		if (strncmp(first->Text, "CREATE_OBJECT", 13) != 0 && strncmp(second->Text, "CREATE_OBJECT", 13) == 0) {
 			return(false);
 		}
-		if (strncmp(a->Text, "CREATE_SHIP_OBJECT", 18) == 0 && strncmp(b->Text, "CREATE_SHIP_OBJECT", 18) != 0) {
+		if (strncmp(first->Text, "CREATE_SHIP_OBJECT", 18) == 0 && strncmp(second->Text, "CREATE_SHIP_OBJECT", 18) != 0) {
 			return(true);
 		}
-		if (strncmp(a->Text, "CREATE_SHIP_OBJECT", 18) != 0 && strncmp(b->Text, "CREATE_SHIP_OBJECT", 18) == 0) {
+		if (strncmp(first->Text, "CREATE_SHIP_OBJECT", 18) != 0 && strncmp(second->Text, "CREATE_SHIP_OBJECT", 18) == 0) {
 			return(false);
 		}
-		if (strncmp(a->Text, "CREATE_POINT_LIGHT", 18) == 0 && strncmp(b->Text, "CREATE_POINT_LIGHT", 18) != 0) {
+		if (strncmp(first->Text, "CREATE_POINT_LIGHT", 18) == 0 && strncmp(second->Text, "CREATE_POINT_LIGHT", 18) != 0) {
 			return(true);
 		}
-		if (strncmp(a->Text, "CREATE_POINT_LIGHT", 18) != 0 && strncmp(b->Text, "CREATE_POINT_LIGHT", 18) == 0) {
+		if (strncmp(first->Text, "CREATE_POINT_LIGHT", 18) != 0 && strncmp(second->Text, "CREATE_POINT_LIGHT", 18) == 0) {
 			return(false);
 		}
-		if (strncmp(a->Text, "CREATE_DIRECTIONAL_LIGHT", 24) == 0 && strncmp(b->Text, "CREATE_DIRECTIONAL_LIGHT", 24) != 0) {
+		if (strncmp(first->Text, "CREATE_DIRECTIONAL_LIGHT", 24) == 0 && strncmp(second->Text, "CREATE_DIRECTIONAL_LIGHT", 24) != 0) {
 			return(true);
 		}
-		if (strncmp(a->Text, "CREATE_DIRECTIONAL_LIGHT", 24) != 0 && strncmp(b->Text, "CREATE_DIRECTIONAL_LIGHT", 24) == 0) {
+		if (strncmp(first->Text, "CREATE_DIRECTIONAL_LIGHT", 24) != 0 && strncmp(second->Text, "CREATE_DIRECTIONAL_LIGHT", 24) == 0) {
 			return(false);
 		}
 	}

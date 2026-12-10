@@ -20,6 +20,6 @@ public:
 };
 
 // 0x7FFEA0: by frame; within a frame the objects and lights are made first (std::sort's order, 0x8099B0)
-bool Unknown_7FFEA0(ScriptedMovieLineClass *a, ScriptedMovieLineClass *b);	// NAME 1: neutral (D10): std::sort's order (0x8099B0)
+bool Script_Line_Order(ScriptedMovieLineClass *first, ScriptedMovieLineClass *second);	// NAME 2 builder [first 2, second 2]: std::sort's order (0x8099B0); was Unknown_7FFEA0
 
 #endif // SCRIPTEDMOVIELINE_H
