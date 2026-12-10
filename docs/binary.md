@@ -1244,7 +1244,7 @@ local round n3c1 on the 143 classes it gives slots, 4 more (19 slots). The salte
 slot's `how` (`mangle.renamed`). With the second round (n3c2: UIPdaCargoClass -> PDACargoInterface), 15 classes
 and 86 slots; 13 of their 15 class-renames rows keep (UIManuClass, AvatarPipClass weak).
 
-### 5.15 A two-stage exact build (planned, shelved 2026-12-09)
+### 5.15 A two-stage exact build (shelved 2026-12-09, reopened 2026-12-10: D313, D314)
 
 The user's idea (2026-12-09): reproduce retail's two links (§5) instead of one. A branch `build/2004-02-05` holds
 the code of the full link; the exact build links it with `/incremental:yes`, then recompiles master's objects (the
