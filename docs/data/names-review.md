@@ -11526,8 +11526,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_69F8F0` | `app/client/ui_starbase.cpp:1850` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/ui_starbase.cpp:1850` | untagged neutral name |
 | 1 | `Unknown170` | `app/client/ui_starbase.cpp:1861` | untagged neutral name |
-| 1 | `Unknown_Is_Shown` | `app/client/ui_starbase.cpp:1872` | neutral: (D10) |
-| 1 | `Unknown2C_04` | `app/client/ui_starbase.cpp:1872` | untagged neutral name |
+| 1 | `Unknown_Is_Shown` | `app/client/ui_starbase.cpp:1871` | neutral: (D10) |
+| 1 | `Unknown2C_04` | `app/client/ui_starbase.cpp:1871` | untagged neutral name |
 | 1 | `Unknown_74B5E0` | `app/client/ui_starbase.cpp:1887` | untagged neutral name |
 | 1 | `UIStarbaseUnknownD4Map` | `app/client/ui_starbase.cpp:1901` | untagged neutral name |
 | 1 | `Unknown_63BA70` | `app/client/ui_starbase.cpp:1917` | untagged neutral name |
@@ -22952,8 +22952,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `option` | `app/client/ui_starbase.cpp:1541` | builder |
 | 2 | `option` | `app/client/ui_starbase.cpp:1549` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:1623` | builder |
-| 2 | `gadget` | `app/client/ui_starbase.cpp:1872` | builder: parameter of Unknown_Is_Shown |
-| 2 | `sclient` | `app/client/ui_starbase.cpp:1880` | builder |
+| 2 | `gadget` | `app/client/ui_starbase.cpp:1871` | builder: parameter of Unknown_Is_Shown |
+| 2 | `sclient` | `app/client/ui_starbase.cpp:1877` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:1901` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:1903` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:1973` | builder |

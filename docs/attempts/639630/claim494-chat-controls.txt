@@ -1,0 +1,127 @@
+StarbaseInterface::Unknown_639630, 0x639630
+
+Each named unified diff applies separately to app/client/ui_starbase.cpp at aac5c52cc9cd59488cc1f09d7e95c70586925f37. The baseline source SHA-256 is 73d600acab7256908bfbf81c5d7fd3ac163995d2ed5d77955592c2440c40005e. Compile with the project VC6 SP4 retail-path settings. The source hashes below identify the resulting translation units.
+
+--- 2002-window-only ---
+Result: 15 differing instruction rows
+Source SHA-256: a64f6eddc63cada46c94d9e2da008933e2e80ff6cf7fb03be76738f09b4f6d68
+
+--- a/app/client/ui_starbase.cpp
++++ b/app/client/ui_starbase.cpp
+@@ -1881,7 +1881,7 @@
+ 	bool busy = false;
+ 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+ 	if (panel) {
+-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
++		busy = panel->UnknownEC != 0;
+ 
+ 	}
+ 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
+
+--- combined-if ---
+Result: 4 differing instruction rows
+Source SHA-256: 800a68f6d756a520bbacb41e3066d451c98ace4f0aa8d89a98f2c5657bef9b16
+
+--- a/app/client/ui_starbase.cpp
++++ b/app/client/ui_starbase.cpp
+@@ -1881,7 +1881,7 @@
+ 	bool busy = false;
+ 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+ 	if (panel) {
+-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
++		if (Unknown_7CA2D0()->Unknown34 || panel->UnknownEC) busy = true;
+ 
+ 	}
+ 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
+
+--- settings-getter ---
+Result: 3 differing instruction rows
+Source SHA-256: 4713a6b6424e91d1bf80c22e4e95ea9bf1f49c010833c88f10a597bec74d41dd
+
+--- a/app/client/ui_starbase.cpp
++++ b/app/client/ui_starbase.cpp
+@@ -1881,7 +1881,7 @@
+ 	bool busy = false;
+ 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+ 	if (panel) {
+-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
++		busy = Unknown_7CA2D0()->Get_Unknown34() || panel->UnknownEC;
+ 
+ 	}
+ 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
+
+--- sequential-flags ---
+Result: 6 differing instruction rows
+Source SHA-256: a6e15026625a62e1930c5b5e1405bfca187551f2e826cd500d947e85366ba78e
+
+--- a/app/client/ui_starbase.cpp
++++ b/app/client/ui_starbase.cpp
+@@ -1881,7 +1881,7 @@
+ 	bool busy = false;
+ 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+ 	if (panel) {
+-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
++		busy = Unknown_7CA2D0()->Unknown34; if (!busy) busy = panel->UnknownEC != 0;
+ 
+ 	}
+ 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
+
+--- nested-else-if ---
+Result: 11 differing instruction rows
+Source SHA-256: bce604b7284be4057389b86a40c6f0f0a5b10d8fc7243b1ab42931a402056c84
+
+--- a/app/client/ui_starbase.cpp
++++ b/app/client/ui_starbase.cpp
+@@ -1878,12 +1878,12 @@
+ 	int i;
+ 	UnknownB0->Unknown_6A0E50();
+ 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
+-	bool busy = false;
+-	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+-	if (panel) {
+-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
+-
+-	}
++	bool busy=false; ChatPanelInterface *panel=sclient->ChatPanel.Peek(); if (panel) { if (Unknown_7CA2D0()->Unknown34) busy=true; else if (panel->UnknownEC) busy=true; else busy=false; }
++
++
++
++
++
+ 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
+ 		if (Unknown180) {
+ 			Unknown180->Enable(false);
+
+--- retail-match ---
+Result: 0 differing instruction rows
+Source SHA-256: 750046c6285489739073b951b57aa5445d7dc86095ff4b5c8d10cd731effd81b
+
+--- a/app/client/ui_starbase.cpp
++++ b/app/client/ui_starbase.cpp
+@@ -1868,11 +1868,8 @@
+ 		}
+ 	}
+ }
+-
+ static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// device (D302): inline-helper, holds 0x63A100 (N21 2026-12-05: in place as the ternary, through Is_Unknown2C_04(), a bool / int cast: 0x63A100 0 -> 1 register-only; as && 2-3; 0x639630 3 -> 8)	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
+-// NOT EXACT: 0x639630, shape, mostly register (explain.py: 3 masked rows, 1 with registers masked; behaviour the client's; the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)
+-// 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and
+-// cursors while the own avatar stands within reach of them; all unlit while it cannot act)
++// 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act)
+ void StarbaseInterface::Unknown_639630()
+ {
+ 	int i;
+@@ -1881,8 +1878,11 @@
+ 	bool busy = false;
+ 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+ 	if (panel) {
+-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
+-
++		if (Unknown_7CA2D0()->Unknown34) busy = true;
++		else {
++			busy = false;
++			if (panel->UnknownEC) busy = true;
++		}
+ 	}
+ 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
+ 		if (Unknown180) {
