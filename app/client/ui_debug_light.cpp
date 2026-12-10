@@ -44,8 +44,8 @@ DebugLightInterface::~DebugLightInterface()  // NAME 5 thunk confirmed
 }
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB7EB9C / 0xB7EBBC)
-static const char *Unknown_B7EB9C[7] = { "exit", "save", "light00", "light01", "light02", "light03", "light04" };	// NAME 1: neutral (D10)
-static const char *Unknown_B7EBBC[7] = { NULL, "save_light01a", "key_light01a", "rev_key_light01a", "camera_light01a", "rev_camera_light01a", "ambient_light01a" };	// NAME 1: neutral (D10)
+static const char *Unknown_B7EB9C[8] = { "exit", "save", "light00", "light01", "light02", "light03", "light04" };	// 0xB7EB9C: eight entries, the last empty (the client's zero dword 0xB7EBB8)  // NAME 1: neutral (D10)
+static const char *Unknown_B7EBBC[8] = { NULL, "save_light01a", "key_light01a", "rev_key_light01a", "camera_light01a", "rev_camera_light01a", "ambient_light01a" };	// 0xB7EBBC: eight entries, the last empty (0xB7EBD8)  // NAME 1: neutral (D10)
 
 // 0x5863D0
 void DebugLightInterface::One_Time()
