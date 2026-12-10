@@ -106,6 +106,7 @@ public:
 	KernelTaskClass *Get_Focus_Task() const;					// 0x443BF0 (const: retail's ?Get_Focus_Task@KernelClass@@QBEPAVKernelTaskClass@@XZ)  // NAME 5 thunk probable; was Get_Focus
 	protected: void Change_Focus(); public:				// 0x443C10: the focus to the next task that takes it (protected: retail's ?Change_Focus@KernelClass@@IAEXXZ; its four callers are KernelClass's)  // NAME 5 thunk probable; was Next_Focus
 	bool Set_Focus(KernelTaskClass *task);					// 0x443CD0  // NAME 3 agree qwen+sonnet: what it does
+	int Unknown_443D70();								// 0x443D70: returns 0; an int or a pointer (xor eax, eax), no caller  // NAME 1 neutral: no caller shows what it answers; a KernelClass member only by its place between Set_Focus and Process_Input
 	protected: bool Process_Input(); public:			// 0x443D90: Process_Messages_And_Input's input step alone (protected: retail's ?Process_Input@KernelClass@@IAE_NXZ by the thunk order)  // NAME 2: what it does
 	protected: void Process_Messages(); public:		// 0x443E90: the window message loop alone (protected: retail's ?Process_Messages@KernelClass@@IAEXXZ)  // NAME 5 thunk probable; was Pump_Messages
 

@@ -484,6 +484,12 @@ bool KernelClass::Set_Focus(KernelTaskClass *task)
 	return Current_Task == task;
 }
 
+// 0x443D70: returns 0. Nothing in the client calls it; its thunk 0x417094 is the only reference
+int KernelClass::Unknown_443D70()
+{
+	return 0;
+}
+
 // 0x443D90
 bool KernelClass::Process_Input()
 {
