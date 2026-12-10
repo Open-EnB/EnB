@@ -17,7 +17,7 @@
 #include "fontmanager.h"
 
 // The buttons Unknown_54 makes: their models' names (0xB853D0)
-static const char *Unknown_B853D0[5] = { "EXIT", "TEXT_FIELD00", "TEXT_FIELD01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
+static const char *Unknown_B853D0[6] = { "EXIT", "TEXT_FIELD00", "TEXT_FIELD01", "BUTTON02", "BUTTON03", NULL };	// NAME 1: neutral (D10)
 
 // 0x5E6290
 RadioEntryInterface::RadioEntryInterface(SpaceClientClass *client, int state) :
