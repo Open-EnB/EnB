@@ -54,7 +54,7 @@ FriendsInfoClass::FriendsInfoClass(std::string name, std::string location)
 
 
 // The buttons' models and tooltips (0xB7F268)
-static const char *Unknown_B7F268[] = { "exit", "add", "remove", "add_target", "send_message", "name", "status", "add_group" };	// NAME 1: neutral (D10)
+static const char *Unknown_B7F268[9] = { "exit", "add", "remove", "add_target", "send_message", "name", "status", "add_group" };	// 0xB7F268: nine entries, the last empty (the client's zero dword 0xB7F288)  // NAME 1: neutral (D10)
 
 // 0x58F210
 FriendsInterface::FriendsInterface(SpaceClientClass *client) :
