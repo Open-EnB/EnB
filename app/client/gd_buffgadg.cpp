@@ -15,7 +15,7 @@
 #include "shared/duration.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwmath\vector2.h"
-
+extern float Unknown_B8CEC4, Unknown_B8CEC8; // NAME 1 [Unknown_B8CEC4 1, Unknown_B8CEC8 1]: neutral; retail pulse limits
 static DurationClass PulseTime(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 3 agree qwen+sonnet: what 0x665F20 does with it
 
 // 0x665180
@@ -206,10 +206,10 @@ void BuffGadgetClass::On_Frame_Update()
 		}
 	} else if (!Info.IsPermanent && left < DurationClass(PulseTime.Time * 1000)) {
 		float speed = (DurationClass(PulseTime.Time * 1000) - left).Get() * 0.0005f;
-		if (speed < 3.0f) {
-			speed = 3.0f;
-		} else if (speed > 15.0f) {
-			speed = 15.0f;
+		if (speed < Unknown_B8CEC8) {
+			speed = Unknown_B8CEC8;
+		} else if (speed > Unknown_B8CEC4) {
+			speed = Unknown_B8CEC4;
 		}
 		Unknown_BC += (int)speed * frame_time;
 		Set_Opacity((float)((cos(Unknown_BC) + 1.0) * 0.5));
@@ -351,3 +351,6 @@ void BuffGadgetClass::Unknown_666570()
 **	gives neg / sbb). Not matching, the same residue each time: the element's copies 0x665940, its implicit copy
 **	constructor 0x667A60 and _Construct 0x667230 call basic_string::assign where ours inlines it.
 */
+
+float Unknown_B8CEC4 = 15.0f; // NAME 1 [Unknown_B8CEC4 1]: neutral; retail .data at 0xB8CEC4
+float Unknown_B8CEC8 = 3.0f; // NAME 1 [Unknown_B8CEC8 1]: neutral; retail .data at 0xB8CEC8
