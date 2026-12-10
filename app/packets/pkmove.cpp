@@ -15,8 +15,7 @@ static char *MoveTypeNames[] = {	// 0xBB56F4 (Print's MoveType; the client's own
 	"Jump_To",
 	"Autopilot",
 	"Autofollow toggle",
-	"Autolevel toggle",
-	0
+	"Autolevel toggle"
 };
 
 MovementPacketClass::MovementPacketClass(int game_id, char move_type) :
