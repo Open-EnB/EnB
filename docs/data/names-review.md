@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13520 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16213 | 4218 |
+| 2 | one namer's description of what it is or does | 13521 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16212 | 4217 |
 
 ## For review (score 3 and below)
 
@@ -4475,7 +4475,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `registration_callback.h` | `app/client/registration_callback.h:5` | PROVISIONAL (D137) |
 | 1 | `RegistrationCallbackClass` | `app/client/registration_callback.h:10` | neutral (D10): the server's replies reach the screen through it |
 | 1 | `Unknown_5F00E0` | `app/client/registration_callback.h:15` | neutral: slot 2, empty here (0x5F00E0); the download's middle notice, what it reports not shown |
-| 1 | `FacilityNames` | `app/client/sbase_info.cpp:7` | neutral (D10) |
 | 1 | `Unknown_B90C60` | `app/client/sbase_info.cpp:7` | untagged neutral name |
 | 1 | `unknown04` | `app/client/sbase_info.cpp:9` | untagged neutral name |
 | 1 | `unknown1c` | `app/client/sbase_info.cpp:9` | untagged neutral name |
@@ -19952,6 +19951,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rect` | `app/client/rect3d.h:29` | what it does with them |
 | 2 | `Class_ID` | `app/client/rect3d.h:35` | E&B's class id |
 | 2 | `RegistrationCallbackClass` | `app/client/registration_callback.h:13` | builder: the class's destructor (0x5F00A0 / 0x5F0120) |
+| 2 | `FacilityNames` | `app/client/sbase_info.cpp:7` | builder: tags per name in sbase_info.h |
 | 2 | `type` | `app/client/sbase_info.cpp:268` | builder: parameter of Convert_Facility_Type |
 | 2 | `booth` | `app/client/sbase_info.cpp:285` | builder: parameter of Convert_Booth_Type |
 | 2 | `value` | `app/client/sbase_info.cpp:301` | builder: parameter of Convert_NPC_Type |
