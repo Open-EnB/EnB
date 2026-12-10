@@ -1081,6 +1081,7 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
+"0x94C390",
 "0x94F000",
 "0x950DF0"
 ],
@@ -2028,7 +2029,8 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390"
+"0x94C390",
+"0x94F000"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2861,6 +2863,9 @@
 "data:?AreStaticSortListsEnabled@WW3D@@0_NA": [
 "0xBFAE50"
 ],
+"data:?ArrowSizeInset@@3HA": [
+"0xB8D440"
+],
 "data:?AssetManager@@3PAVENBAssetManager@@A": [
 "0xBDADC0"
 ],
@@ -2942,6 +2947,12 @@
 "data:?DopplerEnabled@@3_NA": [
 "0xC404F8"
 ],
+"data:?DragHoldTime@@3HA": [
+"0xB8D444"
+],
+"data:?DragMargin@@3HA": [
+"0xB8D448"
+],
 "data:?EffectPassTypeNames@@3PAPADA": [
 "0xB70E40"
 ],
@@ -2962,6 +2973,9 @@
 ],
 "data:?ExitButtonText@@3PAPBDA": [
 "0xBE5D70"
+],
+"data:?FirstRepeatDelay@@3HA": [
+"0xB8D430"
 ],
 "data:?FontData@@3PAPAXA": [
 "0xBE63B8"
@@ -3071,10 +3085,16 @@
 "data:?Main_Window@@3PAUHWND__@@A": [
 "0xBDAA7C"
 ],
+"data:?MeshPolygonCount@@3HA": [
+"0xB9F38C"
+],
+"data:?MeshVertexCount@@3HA": [
+"0xB9F390"
+],
 "data:?Mgr@CordMgrTask@@2PAVCordMgr@@A": [
 "0xBF16C0"
 ],
-"data:?MinimumThumbLength@@3HB": [
+"data:?MinimumThumbLength@@3HA": [
 "0xB8D438"
 ],
 "data:?Mono@@3VMonoClass@@A": [
@@ -3154,6 +3174,9 @@
 ],
 "data:?RenderStates@DX8Wrapper@@1PAIA": [
 "0xBFF438"
+],
+"data:?RepeatDelay@@3HA": [
+"0xB8D434"
 ],
 "data:?RightStuckOn@@3PAVGadgetClass@@A": [
 "0xBE5F28"
@@ -3250,6 +3273,9 @@
 ],
 "data:?The_Camera_Random@@3VRandom4Class@@A": [
 "0xBDB1C0"
+],
+"data:?ThumbLengthSlack@@3HA": [
+"0xB8D43C"
 ],
 "data:?ThumbnailEnabled@WW3D@@0_NA": [
 "0xBB9654"
@@ -3460,23 +3486,8 @@
 "data:?Unknown_B721A4@@3MA": [
 "0xB721A4"
 ],
-"data:?Unknown_B8D430@@3HB": [
-"0xB8D430"
-],
-"data:?Unknown_B8D434@@3HB": [
-"0xB8D434"
-],
-"data:?Unknown_B8D43C@@3HB": [
-"0xB8D43C"
-],
-"data:?Unknown_B8D440@@3HB": [
-"0xB8D440"
-],
-"data:?Unknown_B8D444@@3HB": [
-"0xB8D444"
-],
-"data:?Unknown_B8D448@@3HB": [
-"0xB8D448"
+"data:?Unknown_B90C60@@3PAHA": [
+"0xB90C60"
 ],
 "data:?Unknown_B93ACC@@3PAHA": [
 "0xB93ACC"
@@ -3513,12 +3524,6 @@
 ],
 "data:?Unknown_B948A1@@3_NA": [
 "0xB948A1"
-],
-"data:?Unknown_B9F38C@@3HB": [
-"0xB9F38C"
-],
-"data:?Unknown_B9F390@@3HB": [
-"0xB9F390"
 ],
 "data:?Unknown_BA8C20@@3PAPADA": [
 "0xBA8C20"
@@ -4315,8 +4320,7 @@
 ],
 "data:__real@4@4000c000000000000000": [
 "0xAE7960",
-"0xAF7AE4",
-"0xB8CEC8"
+"0xAF7AE4"
 ],
 "data:__real@4@4000c1f07c0000000000": [
 "0xAFFE7C"
@@ -4370,8 +4374,7 @@
 "0xAFFE68"
 ],
 "data:__real@4@4002f000000000000000": [
-"0xAFD48C",
-"0xB8CEC4"
+"0xAFD48C"
 ],
 "data:__real@4@40038000000000000000": [
 "0xB0473C"

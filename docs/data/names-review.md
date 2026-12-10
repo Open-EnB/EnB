@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13521 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16212 | 4217 |
+| 2 | one namer's description of what it is or does | 13522 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16214 | 4217 |
 
 ## For review (score 3 and below)
 
@@ -3811,10 +3811,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/item/client_item_property_option.h:60` | neutral (D10) |
 | 1 | `Unknown08` | `app/client/item/client_item_property_option.h:62` | neutral (D10) |
 | 1 | `Unknown2C` | `app/client/item/client_item_property_option.h:65` | neutral |
-| 1 | `Unknown_14` | `app/client/item/client_item_property_option_auto_fire.cpp:25` | untagged neutral name |
-| 1 | `peek` | `app/client/item/client_item_property_option_auto_fire.cpp:27` | neutral |
-| 1 | `Unknown_688830` | `app/client/item/client_item_property_option_auto_fire.cpp:27` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/item/client_item_property_option_auto_fire.cpp:31` | untagged neutral name |
+| 1 | `Unknown_14` | `app/client/item/client_item_property_option_auto_fire.cpp:26` | untagged neutral name |
+| 1 | `peek` | `app/client/item/client_item_property_option_auto_fire.cpp:28` | neutral |
+| 1 | `Unknown_688830` | `app/client/item/client_item_property_option_auto_fire.cpp:28` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/item/client_item_property_option_auto_fire.cpp:32` | untagged neutral name |
 | 1 | `client_item_property_option_auto_fire.h` | `app/client/item/client_item_property_option_auto_fire.h:15` | provisional (D137) |
 | 1 | `space_client` | `app/client/item/client_item_property_option_auto_fire.h:28` | neutral: parameter of Create |
 | 1 | `data` | `app/client/item/client_item_property_option_auto_fire.h:28` | neutral: parameter of Create |
@@ -8857,9 +8857,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0CD` | `app/client/ui_login.h:57` | neutral |
 | 1 | `Unknown0D8` | `app/client/ui_login.h:61` | neutral |
 | 1 | `Unknown0D9` | `app/client/ui_login.h:62` | neutral |
-| 1 | `Unknown_B81868` | `app/client/ui_manu.cpp:88` | neutral (D10) |
 | 1 | `Unknown_BE5C20` | `app/client/ui_manu.cpp:89` | neutral: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim) |
 | 1 | `Unknown_Filter_Seconds` | `app/client/ui_manu.cpp:89` | neutral: the initialiser's interim forwarder |
+| 1 | `Unknown_B81840` | `app/client/ui_manu.cpp:90` | neutral (D10) |
 | 1 | `Unknown_AF2D18` | `app/client/ui_manu.cpp:91` | neutral (D10): what 0x5B3A70 stores (read from .rdata) |
 | 1 | `Unknown0BA4` | `app/client/ui_manu.cpp:103` | untagged neutral name |
 | 1 | `Unknown0BA8` | `app/client/ui_manu.cpp:104` | untagged neutral name |
@@ -8873,8 +8873,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B9930` | `app/client/ui_manu.cpp:146` | untagged neutral name |
 | 1 | `Unknown0B4` | `app/client/ui_manu.cpp:147` | untagged neutral name |
 | 1 | `Unknown_B81850` | `app/client/ui_manu.cpp:176` | neutral (D10) |
-| 1 | `Unknown_B81840` | `app/client/ui_manu.cpp:177` | neutral (D10) |
-| 1 | `Unknown_B818A8` | `app/client/ui_manu.cpp:178` | neutral (D10): the columns' first ids (slot +0x68's cases) |
+| 1 | `Unknown_B81868` | `app/client/ui_manu.cpp:177` | neutral (D10) |
+| 1 | `Unknown_B81880` | `app/client/ui_manu.cpp:178` | neutral (D10) |
 | 1 | `UIManuTechLevelButtonClass` | `app/client/ui_manu.cpp:212` | neutral (D10) |
 | 1 | `UIManuTechLevelButtonClass` | `app/client/ui_manu.cpp:215` | neutral: neutral |
 | 1 | `robj` | `app/client/ui_manu.cpp:215` | neutral: parameter of UIManuTechLevelButtonClass |
@@ -8886,7 +8886,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `layer` | `app/client/ui_manu.cpp:231` | neutral: parameter of UIManuAllLevelsButtonClass |
 | 1 | `owner` | `app/client/ui_manu.cpp:231` | neutral: parameter of UIManuAllLevelsButtonClass |
 | 1 | `UIManuCategoriesClass` | `app/client/ui_manu.cpp:265` | neutral (D10): 'PrimaryCategories' (the tree UIManuNodeClass reads) |
-| 1 | `Unknown_B81880` | `app/client/ui_manu.cpp:291` | neutral (D10) |
+| 1 | `Unknown_B818A8` | `app/client/ui_manu.cpp:291` | neutral (D10): the columns' first ids (slot +0x68's cases) |
 | 1 | `for` | `app/client/ui_manu.cpp:297` | neutral |
 | 1 | `id` | `app/client/ui_manu.cpp:297` | neutral: parameter of for |
 | 1 | `Unknown_496AE0` | `app/client/ui_manu.cpp:300` | untagged neutral name |
@@ -9017,6 +9017,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0BAD` | `app/client/ui_manu.h:153` | untagged neutral name |
 | 1 | `Unknown0BAE` | `app/client/ui_manu.h:154` | untagged neutral name |
 | 1 | `Unknown0BB4` | `app/client/ui_manu.h:156` | untagged neutral name |
+| 1 | `Unknown_B81E78` | `app/client/ui_manu_util.cpp:13` | neutral: unread, client 0xB81E78 |
 | 1 | `Unknown48` | `app/client/ui_manu_util.cpp:19` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu_util.cpp:42` | untagged neutral name |
 | 1 | `Unknown_5B7570` | `app/client/ui_manu_util.cpp:94` | untagged neutral name |
@@ -12006,6 +12007,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_65B6C0` | `app/client/uiview.cpp:266` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/uiview.cpp:312` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/uiview.cpp:312` | untagged neutral name |
+| 1 | `Unknown_B76800` | `app/client/unknown_514cc0.cpp:6` | neutral: an unread dword 1, client 0xB76800 |
 | 1 | `Unknown4C` | `app/client/unknown_514cc0.cpp:16` | untagged neutral name |
 | 1 | `Unknown1C` | `app/client/unknown_514cc0.cpp:22` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/unknown_514cc0.cpp:22` | untagged neutral name |
@@ -19342,7 +19344,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Name` | `app/client/item/client_item_property_name.h:36` | what it holds (the item's Name, +0x14) |
 | 2 | `client_item_property_option.h` | `app/client/item/client_item_property_option.h:16` | builder: the client's __FILE__ 0xB78A58 |
 | 2 | `Get_Tooltip` | `app/client/item/client_item_property_option.h:57` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
-| 2 | `packet` | `app/client/item/client_item_property_option_auto_fire.cpp:33` | builder: the item state packet sent |
+| 2 | `packet` | `app/client/item/client_item_property_option_auto_fire.cpp:34` | builder: the item state packet sent |
 | 2 | `ClientItemSpecialProperty::Accept` | `app/client/item/client_item_property_special.cpp:25` | builder |
 | 2 | `visitor` | `app/client/item/client_item_property_special.cpp:25` | builder: parameter of ClientItemSpecialProperty::Accept |
 | 2 | `client_item_property_special.h` | `app/client/item/client_item_property_special.h:16` | builder: the client's __FILE__ 0xB78B68 |
@@ -22226,6 +22228,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Interface_Mesh` | `app/client/ui_mesh_interface.h:33` | builder: what it returns |
 | 2 | `InterfaceMesh` | `app/client/ui_mesh_interface.h:37` | builder: the FAIL_IFs' '!InterfaceMesh' (ui_faction.cpp's 0x58D400 l.118; ui_attrb_skills.cpp's 0x549AA0 l.121 names its own +0xBC) |
 | 2 | `Layer` | `app/client/ui_mesh_interface.h:38` | what it is |
+| 2 | `InfoValueFormat` | `app/client/ui_mfd.cpp:29` | builder: the info lines' font name format, client 0xAF34AC |
 | 2 | `UIMFDLabels` | `app/client/ui_mfd.cpp:36` | what it holds |
 | 2 | `UIMFDButtonNames` | `app/client/ui_mfd.cpp:42` | what it holds |
 | 2 | `i` | `app/client/ui_mfd.cpp:239` | builder: i: one counter for both loops (the client's unwind funclet reads its ObjectWatchClass temporary at [ebp-0x68], one slot nearer) |
@@ -32810,7 +32813,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Focus` | `app/client/ui_login.h:59` | agree qwen+sonnet: what it holds |
 | 3 | `Layer` | `app/client/ui_login.h:60` | agree qwen+sonnet: what it holds |
 | 3 | `AccountExpiryShown` | `app/client/ui_login.h:63` | agree qwen+sonnet; was Unknown0DA |
-| 3 | `MaxFilterRequests` | `app/client/ui_manu.cpp:90` | agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed |
+| 3 | `MaxFilterRequests` | `app/client/ui_manu.cpp:88` | agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed |
 | 3 | `Owner` | `app/client/ui_manu.cpp:225` | agree qwen+sonnet: what it holds |
 | 3 | `TechLevel` | `app/client/ui_manu.cpp:226` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Owner` | `app/client/ui_manu.cpp:241` | agree qwen+sonnet: what it holds |
