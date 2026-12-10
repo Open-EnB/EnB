@@ -21,7 +21,7 @@
 
 
 // The buttons Unknown_54 makes (0xB8369C), each page's ini (0xB836B0) and texts (0xB836BC)
-static const char *Unknown_B8369C[4] = { "exit", "ok", "cancel", "resolution" };	// NAME 1: neutral (D10)
+static const char *Unknown_B8369C[5] = { "exit", "ok", "cancel", "resolution" };	// NAME 1: neutral (D10)
 static const char *Unknown_B836B0[3] = { "fa_opt04a-graphics.ini", "fa_opt04a-sound.ini", "fa_opt04a-interface.ini" };	// NAME 1: neutral (D10)
 static const char *Unknown_B836BC[3][4] = {	// NAME 1: neutral (D10)
 	{ NULL, "ok_opt04a", "cancel_opt04a", "resolution_opt04a" },
