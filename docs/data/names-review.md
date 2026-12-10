@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4900 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13476 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16206 | 4220 |
+| 2 | one namer's description of what it is or does | 13482 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16202 | 4216 |
 
 ## For review (score 3 and below)
 
@@ -8764,8 +8764,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownAD` | `app/client/ui_line_display.h:108` | untagged neutral name |
 | 1 | `UnknownB0` | `app/client/ui_line_display.h:109` | untagged neutral name |
 | 1 | `UnknownB4` | `app/client/ui_line_display.h:110` | untagged neutral name |
-| 1 | `Unknown_B80F58` | `app/client/ui_log.cpp:67` | neutral (D10) |
-| 1 | `Unknown_B80F74` | `app/client/ui_log.cpp:68` | neutral (D10) |
 | 1 | `Unknown0C9` | `app/client/ui_log.cpp:77` | untagged neutral name |
 | 1 | `Unknown_B08CA8` | `app/client/ui_log.cpp:117` | untagged neutral name |
 | 1 | `Unknown_B08C98` | `app/client/ui_log.cpp:117` | untagged neutral name |
@@ -8779,8 +8777,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `text` | `app/client/ui_log.h:30` | neutral: parameter of Escape_Text |
 | 1 | `text` | `app/client/ui_log.h:31` | neutral: parameter of Unescape_Text |
 | 1 | `Unknown0C9` | `app/client/ui_log.h:39` | neutral |
-| 1 | `Unknown_B810DC` | `app/client/ui_login.cpp:282` | neutral (D10) |
-| 1 | `Unknown_B810F4` | `app/client/ui_login.cpp:283` | neutral (D10) |
 | 1 | `Unknown_B8111C` | `app/client/ui_login.cpp:285` | neutral (D10) |
 | 1 | `Unknown0AC` | `app/client/ui_login.cpp:297` | untagged neutral name |
 | 1 | `Unknown0B0` | `app/client/ui_login.cpp:298` | untagged neutral name |
@@ -22055,6 +22051,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HistoryMode` | `app/client/ui_line_display.h:107` | describes what it holds |
 | 2 | `Strings` | `app/client/ui_line_display.h:113` | describes what it holds |
 | 2 | `Style` | `app/client/ui_line_display.h:114` | describes what it holds |
+| 2 | `LogEntryButtonNames` | `app/client/ui_log.cpp:67` | builder: what it holds; was Unknown_B80F58 |
+| 2 | `LogEntryTextNames` | `app/client/ui_log.cpp:68` | builder: what it holds; was Unknown_B80F74 |
 | 2 | `page` | `app/client/ui_log.cpp:162` | builder |
 | 2 | `option` | `app/client/ui_log.cpp:180` | builder |
 | 2 | `ui_log.h` | `app/client/ui_log.h:4` | builder: named after ui_log.cpp, the file that defines its class |
@@ -22064,7 +22062,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_log.h:24` | d24: override of the NAME 5 virtual |
 | 2 | `Load_Page` | `app/client/ui_log.h:28` | what it does |
 | 2 | `Page` | `app/client/ui_log.h:37` | what it holds |
+| 2 | `LoginGadgetNames` | `app/client/ui_login.cpp:282` | builder: what it holds; was Unknown_B810DC |
+| 2 | `LoginTextNames` | `app/client/ui_login.cpp:283` | builder: what it holds; was Unknown_B810F4 |
 | 2 | `model` | `app/client/ui_login.cpp:326` | builder: the render object it peeks |
+| 2 | `text` | `app/client/ui_login.cpp:665` | builder |
+| 2 | `text` | `app/client/ui_login.cpp:686` | builder |
 | 2 | `name` | `app/client/ui_login.cpp:747` | builder |
 | 2 | `password` | `app/client/ui_login.cpp:748` | builder |
 | 2 | `box` | `app/client/ui_login.cpp:911` | builder |
