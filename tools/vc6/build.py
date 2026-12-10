@@ -950,7 +950,10 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         raise SystemExit('build the libraries first (build.py; mkmss32.py lib; mkauthlogin.py): missing '
                          + ', '.join(missing))
     app_dirs = [d for d, _, _ in os.walk(I.dest('app'))]
-    incs = [vc6.under_root(i) for i in I.tree_includes() + app_dirs + [d for d in (pdir, sdir) if d]]
+    # app\packets ahead of the tree's list, as the app compile has it (vc6.ALIAS_PACKETS): a program that includes
+    # an app header whose <pk.h> is the packets' one would otherwise find wwlib's (the public-key pk.h)
+    first = [os.path.join(I.dest('app'), 'packets')]
+    incs = [vc6.under_root(i) for i in first + I.tree_includes() + app_dirs + [d for d in (pdir, sdir) if d]]
     extra_dirs = sorted({os.path.dirname(f) for f in extra_srcs})
     vc6.sync([d for d in (pdir, sdir) if d] + extra_dirs + [f for f, _ in incs] + checked_flags()[0] + I.late_sync())
     work = f'{vc6.WORK}\\link_{name}'
