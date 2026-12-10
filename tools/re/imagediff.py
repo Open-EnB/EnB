@@ -5,7 +5,8 @@ same place. A byte counts only when our image holds the same value at the same R
 offset). Nothing is masked in the first figure: the link's time stamp and the checksum count as differences until they
 are set. The second, masked figure leaves out what no build can give, Net-7's URL edits and the three link time stamps
 (NET7_EDITS below), so it is the same
-against retail (249f8524) and EA's client (--client ClientPOC_EA's).
+against retail (249f8524) and EA's client. The default client is EA's (clientimage.IMAGE_CLIENT, ClientPOC_EA): the
+source holds EA's URL and host strings (the user, 2026-12-10), so the plain figure counts them; --client for the other.
 
     python tools/re/imagediff.py                    compare build/programs/client/client.exe (as it stands)
     python tools/re/imagediff.py --link --pool 1    link the client first (build.py link --program client)
@@ -310,7 +311,7 @@ def main():
     ap.add_argument('--ours', default=OURS)
     ap.add_argument('--exact', action='store_true', help='compare the exact build (build.py link --program client-exact)')
     ap.add_argument('--map', help="our link map (default: the exe's name with .map)")
-    ap.add_argument('--client', default=clientimage.DEFAULT_CLIENT)
+    ap.add_argument('--client', default=clientimage.IMAGE_CLIENT)
     ap.add_argument('--link', action='store_true', help='link the client first (build.py link --program client)')
     ap.add_argument('--pool', type=int, default=1, help='--link: VMs to lease')
     ap.add_argument('--out', default=os.path.join(REPO, '.work', 'imagediff'))
