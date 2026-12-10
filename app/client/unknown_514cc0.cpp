@@ -3,7 +3,7 @@
 #include "sclient.h"
 #include "uiview.h"
 #include "unknown_5b7ab0.h"
-
+static int Unknown_B76800 = 1;	// NAME 1 neutral: an unread dword 1, client 0xB76800
 // 0x514CC0: the view at SpaceClientClass +0x1358 (sclient.h): the base with 1
 MenuViewClass::MenuViewClass(ClientTaskClass *task) :
 	UIViewClass(task, 1)
