@@ -38,8 +38,9 @@ The VC6 tools also run on the host itself, without a VM, with the same objects a
   slots, as over leased VMs (the same objects: compared byte for byte, all 1,055).
 - **Timings** (16 logical cores; VM figures from pool VMs): build of all 11 libraries 162 s serial, 56 s with 16
   jobs (VM `--pool 2` app alone 115-140 s); app alone 138 s serial, 37 s with 8 jobs, 39 s with 16; exact link 3 s
-  (12-24 s on a VM); `verify.py --lib app` 83 s (compile 34 s + match 48 s; VMs `--pool 2`: 134 s, compile 65 s);
-  `verify.py --lib wwlib` 10 s (VM 27 s). Serial app compile: 75 s user + 47 s kernel CPU in 138 s.
+  (12-24 s on a VM); `verify.py --lib app` 76 s with 8 slots (compile 28 s + match 47 s), 176 s serial (VMs
+  `--pool 2`: 126-134 s, compile 61-65 s); `verify.py --lib wwlib` 9 s (VM 27 s). Serial app compile: 75 s user +
+  47 s kernel CPU in 138 s.
 
 ## The VM and the pool
 

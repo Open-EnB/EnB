@@ -315,7 +315,7 @@ def verify(state, libs=None):
     with cf.ThreadPoolExecutor(max(1, len(order))) as ex:
         results = {lib: (found, text, amb) for lib, found, text, amb in ex.map(one, order)}
     save_called(called)
-    print('timing: ' + ', '.join(f'{lib} compile {c:.0f} s on {k} VM(s) + match {m:.0f} s'
+    print('timing: ' + ', '.join(f'{lib} compile {c:.0f} s on {k} {"local slot(s)" if vc6.LOCAL else "VM(s)"} + match {m:.0f} s'
                                  for lib, (c, m, k) in sorted(times.items(), key=lambda x: -sum(x[1][:2]))),
           flush=True)
     for lib in libs:
