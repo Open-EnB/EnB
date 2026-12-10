@@ -88,8 +88,8 @@
 static unsigned int MaxFilterRequests = 9;					// NAME 3 agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed
 static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// device (D302): interim-forwarder, holds 0x5AF9D0 0x5AF980 0x5AF9B0 0x5B5FF0 0x5B6FD0 0x5B71A0 (= 5.0f, (__int64)5.0 and 5i64 fold to static data: the $E and the five initialisers after it move, DV1)	// NAME 1 neutral [Unknown_BE5C20]: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)	// NAME 1 neutral [Unknown_Filter_Seconds]: the initialiser's interim forwarder
 static const char *Unknown_B81840[] = { "item", "cat", "sub", "not used" };	// NAME 1: neutral (D10)
+static const float NoQuality = -1.0f;					// 0xAF2D14: the quality sliders' "no value" (0x5B4B10 compares with it three times, read from .rdata)  // NAME 2 builder
 static const float Unknown_AF2D18 = 1.0f;				// NAME 1: neutral (D10): what 0x5B3A70 stores (read from .rdata)
-
 
 ManufacturingInterface::ManufacturingInterface(StarbaseViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
 	MeshInterfaceClass(new UIMeshClass("TSM01A", true), (UIViewClass *)view, layer),
@@ -1469,7 +1469,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 	char text[64];
 	if (min && max) {
 		float min_quality = min->Get_Value(); float max_quality = max->Get_Value();	// NAME 2 builder [min_quality, max_quality]
-		if (min_quality != -1.0f && max_quality != -1.0f) {
+		if (min_quality != NoQuality && max_quality != NoQuality) {
 		FAIL_IF(min_quality < 0.0f) min_quality = 0.0f;
 		FAIL_IF(max_quality > 3.0f) max_quality = 3.0f;
 		FAIL_IF(min_quality > max_quality) min_quality = max_quality;
@@ -1485,7 +1485,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 
 	if (expected) {
 		float expected_quality = expected->Get_Value();	// NAME 2 builder
-		if (expected_quality == -1.0f) {
+		if (expected_quality == NoQuality) {
 			sprintf(text, Unknown_B81880[2]);
 		} else {
 
