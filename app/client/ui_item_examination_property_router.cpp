@@ -1,11 +1,11 @@
 #include "..\shared\g_assert.h"
 #include "ui_item_examination_property_router.h"
-#include "ui_item_examination.h"
+#include "ui_item_examination_title.h"	// the panes' headers, not ui_item_examination.h (its hash_map): no __stl_prime_list copy before the router's vtable 0xAEE6A0
 #include "ui_item_examination_attributes.h"
 #include "ui_item_examination_options.h"
-
+#include "ui_item_examination_specials.h"
 #include "item\client_item_property_description.h"
-
+#include "ui_item_examination_description.h"
 
 UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass(ItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description) :
 	Title(title),
