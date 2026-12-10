@@ -249,13 +249,13 @@ TutorialLineStruct *TutorialManagerClass::Get_Next_Line()
 	}
 	return line;
 }
-
+static char Completed_Text[] = "Introductory Tutorial Completed";	// client .data 0xB91A24 (a plain array: it precedes the object's literals)  // NAME 2 builder: what it is
 void TutorialManagerClass::Write_Completed_File()
 {
 	if (!Full_Path_File_Exists("tutorial.dat")) {
 		StandardFileClass file;
 		file.Open("tutorial.dat", 1);
-		file.Write((void *)"Introductory Tutorial Completed", sizeof("Introductory Tutorial Completed"));
+		file.Write(Completed_Text, sizeof(Completed_Text));
 		file.Close();
 	}
 }
