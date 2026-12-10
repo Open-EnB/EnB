@@ -125,7 +125,7 @@ static char Unknown_BE5E2C[0xF];					// 0xBE5E2C (0x621530's name)  // NAME 1: n
 static const char *Page_Files[][2] = { { "FA_SHIP01", "fa_ship01.ini" }, { "FA_SHIP02", "fa_ship02.ini" }, { "FA_SHIP03", "fa_ship03.ini" }, { "FA_SHIP04", "fa_ship04.ini" } };	// NAME 3 agree qwen+sonnet; was Unknown_B89C60: neutral (D10)
 static const char *Hull_Style_Names[] = { "HULL00_fa_ship01", "HULL01_fa_ship01", "HULL02_fa_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B89C80: neutral (D10)
 static const char *Wing_Style_Names[] = { "WING00_fa_ship01", "WING01_fa_ship01", "WING02_fa_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B89C8C: neutral (D10)
-
+static const char *Unknown_B89C98[2] = { "primary_fa_ship02", "secondary_fa_ship02" };	// NAME 1 [Unknown_B89C98]: client .data 0xB89C98 (unread; behind Wing_Style_Names)
 
 // @0x620D20
 Unknown620D20Class::Unknown620D20Class() :
