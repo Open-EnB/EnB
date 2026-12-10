@@ -8,7 +8,7 @@
 #include "..\shared\g_assert.h"
 
 char *RaceNames[] = { "Terran", "Jenquai", "Progen", "Vrix", "Grey", "Dark Vrix", "Elendri", "Game", "Other" };	// 0xBB06E0 (extern: ui_attrb.cpp's 0x547570 indexes it)  // NAME 3 agree qwen+sonnet: what it holds
-
+static const char *Unknown_BB0704[3] = { "L_T1_64.TGA", "L_J1_64.TGA", "L_P1_64.TGA" };	// 0xBB0704, behind RaceNames (nothing reads it)  // NAME 1 [Unknown_BB0704]: neutral (D10)
 // 0x848FF0
 const char *Type_Name(RaceType)
 {
