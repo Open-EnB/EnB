@@ -2500,8 +2500,8 @@ static const char *ChatCommandHelp[] = {	// NAME 2: 0x745FF0's '/chat' help line
 	"/chat channel CHANNEL password PASSWORD", "/chat channel CHANNEL members", NULL };
 struct LogoffCommandStruct { const char *Name; bool Quit; };	// NAME 2: what 0x74ABC0 does with an entry
 static LogoffCommandStruct LogoffCommands[] = { { "/logoff", false }, { "/log", false }, { "/quit", true }, { "", false } };	// NAME 2: what 0x74ABC0 sends for them
+static struct { const char *Name; int Value; } Unknown_B98118[] = { { "c", 3 }, { "s", 3 }, { "d", 1 }, { "l", 2 } };	// client .data 0xB98118 (nothing reads it)  // NAME 1 [Unknown_B98118]: neutral (D10)
 static const char *CampCommands[] = { "/camp", NULL };	// NAME 2: the command 0x74ABC0 refuses
-
 
 // 0x745FF0 (0x74ABC0: '/chat ...'): the chat panel's own commands first, else one CLIENT_CHAT_REQUEST 163 (the
 // request type, the person, the channel and the text), or the help lines
