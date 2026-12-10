@@ -337,8 +337,12 @@ def agent_name():
 
 def lease_vm():
     """--pool: lease one VM from pool.py under $ENB_AGENT (else appfile-<pid>) and point vc6 at
-    it; returns the VM names to release (only the one leased here, never the agent's others)."""
+    it; returns the VM names to release (only the one leased here, never the agent's others). Local mode
+    (ENB_VC6_LOCAL=1, D311): nothing leased."""
     import subprocess
+    if os.environ.get('ENB_VC6_LOCAL') == '1':
+        print('pool: local mode (ENB_VC6_LOCAL=1): --pool ignored, no VM leased', flush=True)
+        return []
     pool = [sys.executable, os.path.join(ROOT, 'tools', 'vc6', 'pool.py')]
     agent = os.environ.get('ENB_AGENT') or f'appfile-{os.getpid()}'
     p = subprocess.run(pool + ['lease', '--agent', agent, '--count', '1'], capture_output=True, text=True)

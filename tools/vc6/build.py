@@ -60,7 +60,7 @@ import rootguard  # noqa: E402
 ORDER = I.LIBS + list(I.APP_LIBS)
 BS = chr(92)
 SDK_LIB = r'C:\EnBDevelopment\SDK\directx8\lib'
-VC_LIB = r'C:\Program Files (x86)\Microsoft Visual Studio\VC98\Lib'
+VC_LIB = vc6.vc98('Lib')     # the install the commands run with (the VMs', or the workstation's: D311)
 # The system libraries L2's link will use (the brief's list: the CRT, DirectX 8, Win32 import
 # libraries), and a second tier of other system libraries (a symbol found only there means the
 # link needs that library too, not a missing function).
@@ -285,11 +285,22 @@ def sys_symbols(out):
         return _sys_symbols(out)
 
 
+def _listing_ok(path):
+    """A saved linkermember listing that lists something: a library the machine lacked leaves dumpbin's error
+    (LNK1181 / 'cannot open'), which is made again instead of being kept (D311: the workstation's first build named
+    the VMs' VC98\\Lib and kept 20 such files)."""
+    try:
+        with open(path, encoding='latin1') as f:
+            text = f.read(4096)
+    except OSError:
+        return False
+    return 'public symbols' in text
+
+
 def _sys_symbols(out):
     """Save `dumpbin /linkermember:1` of each system library to out/_sys/<name>.txt (once)."""
     d = os.path.join(out, '_sys')
-    want = [n for n in SYS_LIBS + SYS_LIBS_EXTRA
-            if not os.path.exists(os.path.join(d, n.split(':')[-1].lower() + '.txt'))]
+    want = [n for n in SYS_LIBS + SYS_LIBS_EXTRA if not _listing_ok(os.path.join(d, n.split(':')[-1].lower() + '.txt'))]
     if not want:
         return
     os.makedirs(d, exist_ok=True)

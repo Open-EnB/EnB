@@ -160,8 +160,14 @@ def pool_lease(count, holder_pid=None):
     """Lease `count` VMs from pool.py as agent importer-<pid>, point vc6.hosts() at them through
     ENB_VC6_HOSTS for the block, and release the lease afterwards (stopping idle VMs is pool.py's
     job). pool.py runs as a child process: it never takes the importer lock, so the lock this
-    process holds cannot deadlock it."""
+    process holds cannot deadlock it. Local mode (ENB_VC6_LOCAL=1: the workstation, D311, or inside a VM): no lease,
+    one line says so, so scripts and briefs that pass --pool K run unchanged."""
     import subprocess
+    if os.environ.get('ENB_VC6_LOCAL') == '1':
+        print(f'vc6: local mode (ENB_VC6_LOCAL=1): --pool {count} ignored, no VM leased; compiles on this machine '
+              f'one job at a time (vc6.vm_lock local)', flush=True)
+        yield 'local'
+        return
     pool = [sys.executable, os.path.join(HERE, 'pool.py')]
     agent = f'importer-{os.getpid()}'
     cmd = pool + ['lease', '--agent', agent, '--count', str(count)]

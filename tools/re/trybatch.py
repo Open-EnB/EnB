@@ -1314,7 +1314,10 @@ def run_spec(a, spec, stem, variants):
         threads.append(t)
 
     try:
-        if a.no_lease:
+        if a.no_lease or vc6.LOCAL:
+            if vc6.LOCAL and not a.no_lease:
+                print('trybatch: local mode (ENB_VC6_LOCAL=1, D311): no VM leased, the forms compile on this machine '
+                      'one at a time', flush=True)
             hosts = list(dict.fromkeys(vc6.hosts()))[:a.vms or None]   # one thread per VM (sync.tar, the alias)
             for h in hosts:
                 start(h)

@@ -15,6 +15,10 @@ variable overrides either:
     max_vms       ENB_VC6_MAX         pool cap                  7
     reserve_gb    ENB_VC6_RESERVE_GB  host memory a new clone must leave free   4
     switch        ENB_VC6_SWITCH      Hyper-V switch            Default Switch
+    vc6_root      ENB_VC6_ROOT        VC6 SP4 install on this machine, for ENB_VC6_LOCAL=1 (D311): the folder
+                                      holding VC98 and Common; the build VMs' path, else the workstation's copy
+                                      install C:\\EnBDevelopment\\Tools\\VC6 (setup/guest/Install-VC6.ps1),
+                                      whichever exists
 """
 import json
 import os
@@ -30,10 +34,14 @@ DEFAULTS = {
     'max_vms': 7,
     'reserve_gb': 4,
     'switch': 'Default Switch',
+    'vc6_root': None,
 }
+# The build VMs' install (setup/guest: VC6 SP4's own setup) and the workstation's copy install (D311)
+VM_VC6_ROOT = r'C:\Program Files (x86)\Microsoft Visual Studio'
+HOST_VC6_ROOT = r'C:\EnBDevelopment\Tools\VC6'
 ENV = {'user': 'ENB_VC6_USER', 'key': 'ENB_VC6_KEY', 'pool_dir': 'ENB_VC6_POOL_DIR',
        'template_vm': 'ENB_VC6_TEMPLATE', 'prefix': 'ENB_VC6_PREFIX', 'max_vms': 'ENB_VC6_MAX',
-       'reserve_gb': 'ENB_VC6_RESERVE_GB', 'switch': 'ENB_VC6_SWITCH'}
+       'reserve_gb': 'ENB_VC6_RESERVE_GB', 'switch': 'ENB_VC6_SWITCH', 'vc6_root': 'ENB_VC6_ROOT'}
 def main_checkout(repo):
     """The main working tree of `repo`: itself, or for a linked worktree (wt.py's .work/wt/NAME,
     whose .git is a file `gitdir: <main>/.git/worktrees/NAME`) the main one, whose .work holds
@@ -65,6 +73,9 @@ def load():
     for k in ('max_vms', 'reserve_gb'):
         cfg[k] = int(cfg[k])
     cfg['key'] = os.path.expanduser(cfg['key'])
+    if not cfg['vc6_root']:
+        cfg['vc6_root'] = next((r for r in (VM_VC6_ROOT, HOST_VC6_ROOT)
+                                if os.path.exists(os.path.join(r, 'VC98', 'Bin', 'cl.exe'))), VM_VC6_ROOT)
     return cfg
 
 

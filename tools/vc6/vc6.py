@@ -23,6 +23,15 @@ Local mode (ENB_VC6_LOCAL=1): the tools run inside a build VM, on its own copy o
 (tools/Build-Client.ps1 puts it there, so the host needs no Python). Commands then run in place:
 ssh() is a local process, scp() a copy, sync() nothing (the tree is already at the VM's
 C:\\EnBDevelopment).
+
+On the workstation (D311): the same switch, ENB_VC6_LOCAL=1, with VC6 copied to vc6config's vc6_root
+(C:\\EnBDevelopment\\Tools\\VC6 by setup/guest/Install-VC6.ps1; docs/toolchain.md §1.1). The main tree and its
+worktrees compile in place, and the objects are the VMs' byte for byte (COFF time stamp aside) because cl sees
+the VMs' path lengths: c1xx orders some symbols of an object (the deleting destructors a template's vtables
+name, registry.obj's) by heap addresses that move with the length of the INCLUDE paths, so vc_env_lines() names
+the install through WORK\\<junction> spelled as long as the VMs' C:\\PROGRA~2\\MICROS~2 (D311; the environment's size,
+the Windows version and the address space's layout made no difference). vm_lock takes 'local.lock', one for the
+machine: every tree's job on it shares one subst E: and one WORK. pool_lease (--pool K) leases nothing.
 """
 import argparse
 import io
@@ -36,6 +45,7 @@ import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vc6config  # noqa: E402
 from vc6config import CFG  # noqa: E402
 
 def _derive_repo():
@@ -86,9 +96,74 @@ def _tag():
     """A file-name-safe tag for this VM and thread (local temporary files)."""
     return current_host().split('@')[-1].replace('.', '_') + f'_{threading.get_ident()}'
 KEY = CFG['key']
-VCVARS = r'C:\Program Files (x86)\Microsoft Visual Studio\VC98\Bin\VCVARS32.BAT'
+# The VC6 install the commands run with: the VMs' (VCVARS32 over SSH), or this machine's in local mode (D311)
+VM_VC6_ROOT = vc6config.VM_VC6_ROOT
+VC6_ROOT = CFG['vc6_root'] if LOCAL else VM_VC6_ROOT
+VCVARS = VC6_ROOT + r'\VC98\Bin\VCVARS32.BAT'
 ROOT = r'C:\EnBDevelopment'
 WORK = ROOT + r'\_vc6'          # scratch area in the VM (and the tar drop)
+# The VMs' install folder as VCVARS32 names it (8.3): cl's INCLUDE, PATH and LIB start with it
+VM_SHORT_ROOT = r'C:\PROGRA~2\MICROS~2'
+
+
+def vc98(*parts):
+    """A path under VC98 of the install the commands run with (VC98\\Lib, VC98\\Bin\\VCVARS32.BAT)."""
+    return '\\'.join((VC6_ROOT, 'VC98') + parts)
+
+
+def _short_path(path):
+    import ctypes
+    buf = ctypes.create_unicode_buffer(1024)
+    n = ctypes.windll.kernel32.GetShortPathNameW(path, buf, 1024)
+    return buf.value if 0 < n < 1024 else path
+
+
+_vc_root_alias = None
+
+
+def vc_root_alias():
+    """The install root as cl must see it on the workstation: a junction WORK\\<name> to VC6_ROOT, named by WORK's
+    8.3 path so that the whole spelling is as long as VM_SHORT_ROOT (C:\\ENBDEV~1\\_VC6\\VS6 for C:\\EnBDevelopment\\_vc6).
+    The length is what counts (D311): C:\\ENBDEV~1\\Tools\\VC6 (one longer) changed 109 of 1,055 objects, any
+    spelling of the VMs' length gave the VMs' objects."""
+    global _vc_root_alias
+    if _vc_root_alias is None:
+        os.makedirs(WORK, exist_ok=True)
+        base = _short_path(WORK)
+        n = len(VM_SHORT_ROOT) - len(base) - 1
+        if n < 1:
+            raise SystemExit(f'vc6: the 8.3 path of {WORK} ({base}) is too long to spell the VC6 install as '
+                             f'{len(VM_SHORT_ROOT)} characters (D311); objects would differ from the VMs\'')
+        name = ('VS6' + '_' * n)[:n]
+        link = os.path.join(WORK, name)
+        target = os.path.normcase(os.path.abspath(VC6_ROOT))
+        try:
+            cur = os.path.normcase(os.path.abspath(os.readlink(link).replace('\\\\?\\', '')))
+        except OSError:
+            cur = None
+        if cur != target:
+            if cur is not None or os.path.lexists(link):
+                subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
+            p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, VC6_ROOT], capture_output=True, text=True)
+            if p.returncode:
+                raise SystemExit(f'vc6: mklink /J {link} {VC6_ROOT} failed: {p.stdout}{p.stderr}')
+        _vc_root_alias = base + '\\' + name
+    return _vc_root_alias
+
+
+def vc_env_lines():
+    """The batch lines that set up VC6's environment: VCVARS32.BAT on the VMs (and inside one); on the workstation
+    what VCVARS32 sets on a VM's SSH session (INCLUDE and LIB empty before it), through vc_root_alias()."""
+    if not LOCAL or os.path.normcase(VC6_ROOT) == os.path.normcase(VM_VC6_ROOT):
+        return [f'call "{VCVARS}" >nul']
+    p = vc_root_alias()
+    return [f'set MSDevDir={p}\\Common\\msdev98',
+            f'set MSVCDir={p}\\VC98',
+            f'set PATH={p}\\Common\\msdev98\\BIN;{p}\\VC98\\BIN;{p}\\Common\\TOOLS\\WINNT;{p}\\Common\\TOOLS;%PATH%',
+            f'set INCLUDE={p}\\VC98\\ATL\\INCLUDE;{p}\\VC98\\INCLUDE;{p}\\VC98\\MFC\\INCLUDE;',
+            f'set LIB={p}\\VC98\\LIB;{p}\\VC98\\MFC\\LIB;']
+
+
 SOURCE_EXT = ('.c', '.cpp', '.h', '.hpp', '.inl', '.inc', '.asm', '.def', '.rc', '.tlh', '.tli', '.dsp', '.dsw')
 
 # The flags the client's libraries were built with: Renegade's release configuration (static CRT,
@@ -203,7 +278,8 @@ class vm_lock:
     so this never waits then; it does when a run without a lease (vc6_hosts.json's VMs) meets a leased one, or a
     lease is shared by hand. An OS byte-range lock on %TEMP%\\enb_vc6_vmlocks\\<ip>.lock (%TEMP% is the sync
     cache's scope too): released by the OS when the process dies, so never stale. Re-entrant per thread and host;
-    a second thread of the same process on the same VM waits like another process. Local mode: no lock."""
+    a second thread of the same process on the same VM waits like another process. Local mode: the lock is
+    'local.lock', one for the machine (on the workstation every tree's job shares one subst E: and one WORK)."""
     _held = threading.local()
     _mutexes = {}               # host -> threading.Lock: threads of one process (POSIX locks are per process)
     _mutexes_guard = threading.Lock()
@@ -219,8 +295,6 @@ class vm_lock:
         self.f = None
 
     def __enter__(self):
-        if LOCAL:
-            return self
         self.host = self.host or current_host()
         held = self._held.__dict__.setdefault('hosts', {})
         if held.get(self.host):
@@ -243,10 +317,11 @@ class vm_lock:
             if not said:
                 try:
                     with open(path, 'rb') as r:
-                        who = r.read(300).decode('latin1', 'replace').strip()
+                        who = r.read(500).decode('latin1', 'replace').strip()
                 except OSError:
                     who = '?'
-                print(f'vc6: VM {self.host} in use by another process ({who}); waiting', flush=True)
+                what = 'this machine (local mode: subst E: and WORK)' if self.host == 'local' else f'VM {self.host}'
+                print(f'vc6: {what} in use by another process ({who}); waiting', flush=True)
                 said = True
             if time.time() - t0 > VM_LOCK_WAIT:
                 f.close()
@@ -256,7 +331,7 @@ class vm_lock:
         try:
             f.seek(0)
             f.truncate()
-            f.write(f'pid {os.getpid()} since {time.strftime("%H:%M:%S")}: {" ".join(sys.argv)[:200]}'.encode(
+            f.write(f'pid {os.getpid()} since {time.strftime("%H:%M:%S")} in {REPO}: {" ".join(sys.argv)[:200]}'.encode(
                 'latin1', 'replace'))
             f.flush()
         except OSError:
@@ -266,8 +341,6 @@ class vm_lock:
         return self
 
     def __exit__(self, *exc):
-        if LOCAL:
-            return False
         held = self._held.__dict__.setdefault('hosts', {})
         held[self.host] -= 1
         if held[self.host] == 0:
@@ -383,7 +456,7 @@ def ensure_work():
 def run_bat(lines):
     """Run batch lines in the VM after VCVARS32; returns the CompletedProcess."""
     ensure_work()
-    bat = '@echo off\r\ncall "' + VCVARS + '" >nul\r\n' + '\r\n'.join(lines) + '\r\n'
+    bat = '@echo off\r\n' + '\r\n'.join(vc_env_lines() + list(lines)) + '\r\n'
     name = f'run_{_tag()}.bat'
     send_temp('enb_vc6_' + name, bat.encode(locale.getpreferredencoding(False)), WORK + '\\' + name)
     return ssh(f'cmd /c "{WORK}\\{name}"', check=False)
