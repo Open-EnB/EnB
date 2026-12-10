@@ -175,7 +175,7 @@ ManufacturingInterface::~ManufacturingInterface()
 // The window's buttons, the category columns' names and their ids (0xB81850, 0xB81840, 0xB818A8)
 static const char *Unknown_B81850[] = { "exit", "item00", "cat00", "sub00", "recent00", "go" };	// NAME 1: neutral (D10)
 static const char *Unknown_B81868[] = { "Go_tsm01a", "Cost_tsm01a", "Quality_Range_tsm01a", "Expected_Quality_tsm01a", "Result_tsm01a", "" };	// NAME 1: neutral (D10)
-static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
+static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " ", "Automatic", "Easy", "Moderate", "Hard", "Very Hard", "Impossible" };	// NAME 1: neutral (D10)
 
 
 
