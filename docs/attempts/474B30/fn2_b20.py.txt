@@ -1,0 +1,44 @@
+HYPOTHESIS = ("FN2 b20 H3 + H6 (neighbouring sea-site forms) on the twelve-float tree: the sea's identity a named local of the sea block (frame 0x33c, "
+              "the client's), dead reads re-swept, with the sea-site accessor forms")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+T = '\t'
+R1 = 'Projectors.size(); '
+READS = R1 * 7 + 'if (DecorationsEnabled) {'
+SEA = T * 2 + 'DX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix4(true));\n'
+NAMED = [(SEA, T * 2 + 'Matrix4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);\n')]
+OLD = '{ float x = p->X; float y = p->Y; float z = SeaLevel; Add_Sea_Quad(sea_quads, x, y, extent_x, extent_y, z); }'
+HS = [('\t\t\t\tif (HasSea) {\n\t\t\t\t\t{ float x = p->X;', '\t\t\t\tif (Has_Sea()) {\n\t\t\t\t\t{ float x = p->X;')]
+GSLX = [(OLD, '{ float x = p->X; Add_Sea_Quad(sea_quads, x, p->Y, extent_x, extent_y, Get_Sea_Level()); }')]
+SEAX = [(OLD, '{ float x = p->X; Add_Sea_Quad(sea_quads, x, p->Y, extent_x, extent_y, SeaLevel); }')]
+
+
+def reads(n):
+    return [] if n == 7 else [(READS, R1 * n + 'if (DecorationsEnabled) {')]
+
+
+HS2 = [('\tif (HasSea) {\n', '\tif (Has_Sea()) {\n')]
+
+
+def sea(new):
+    return [(OLD, new)]
+
+
+SEAS = {
+    'none': sea('Add_Sea_Quad(sea_quads, p->X, p->Y, extent_x, extent_y, SeaLevel);'),
+    'z': sea('{ float z = SeaLevel; Add_Sea_Quad(sea_quads, p->X, p->Y, extent_x, extent_y, z); }'),
+    'yz': sea('{ float y = p->Y; float z = SeaLevel; Add_Sea_Quad(sea_quads, p->X, y, extent_x, extent_y, z); }'),
+    'gslnone': sea('Add_Sea_Quad(sea_quads, p->X, p->Y, extent_x, extent_y, Get_Sea_Level());'),
+    'gslx': GSLX,
+    'hs_seax': HS + SEAX,
+    'hs2_seax': HS + HS2 + SEAX,
+    'hs2_xyz': HS + HS2,
+    'seax_hs2only': HS2 + SEAX,
+    'xconst': sea('{ const float x = p->X; Add_Sea_Quad(sea_quads, x, p->Y, extent_x, extent_y, SeaLevel); }'),
+    'xblock': sea('float x = p->X; Add_Sea_Quad(sea_quads, x, p->Y, extent_x, extent_y, SeaLevel);'),
+}
+FORMS = {}
+for k, v in SEAS.items():
+    for n in (7, 6):
+        FORMS['named_%s_r%d' % (k, n)] = NAMED + v + reads(n)

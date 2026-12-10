@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4894 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6015 | 25 |
-| 2 | one namer's description of what it is or does | 13353 | 2926 |
+| 2 | one namer's description of what it is or does | 13355 | 2926 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16264 | 4254 |
 
 ## For review (score 3 and below)
@@ -29178,6 +29178,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LandPatchRecordClass::LandPatchRecordClass` | `app/shared/unknown_474530.cpp:188` | builder |
 | 2 | `q_` | `app/shared/unknown_474530.cpp:223` | builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame) |
 | 2 | `tm` | `app/shared/unknown_474530.cpp:243` | builder |
+| 2 | `x` | `app/shared/unknown_474530.cpp:255` | builder: the corner's x, the one local of the site (the client keeps it in a cell and reads it for the first Add) |
+| 2 | `identity` | `app/shared/unknown_474530.cpp:296` | builder: a named local (the client keeps it in a slot of its own, apart from the patch transform's Transpose result) |
 | 2 | `LandClass::Generate_Index_Buffers` | `app/shared/unknown_474530.cpp:371` | builder |
 | 2 | `size` | `app/shared/unknown_474530.cpp:371` | builder: parameter of LandClass::Generate_Index_Buffers |
 | 2 | `level` | `app/shared/unknown_474530.cpp:373` | builder |
