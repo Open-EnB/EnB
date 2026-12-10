@@ -29177,10 +29177,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `height` | `app/shared/unknown_474530.cpp:171` | builder |
 | 2 | `LandPatchRecordClass::LandPatchRecordClass` | `app/shared/unknown_474530.cpp:188` | builder |
 | 2 | `q_` | `app/shared/unknown_474530.cpp:223` | builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame) |
-| 2 | `vertical_scale` | `app/shared/unknown_474530.cpp:243` | builder |
-| 2 | `y_spacing` | `app/shared/unknown_474530.cpp:244` | builder |
-| 2 | `x_spacing` | `app/shared/unknown_474530.cpp:245` | builder |
-| 2 | `tm` | `app/shared/unknown_474530.cpp:246` | builder |
+| 2 | `vertical_scale` | `app/shared/unknown_474530.cpp:241` | builder |
+| 2 | `y_spacing` | `app/shared/unknown_474530.cpp:242` | builder |
+| 2 | `x_spacing` | `app/shared/unknown_474530.cpp:243` | builder |
+| 2 | `tm` | `app/shared/unknown_474530.cpp:244` | builder |
 | 2 | `LandClass::Generate_Index_Buffers` | `app/shared/unknown_474530.cpp:371` | builder |
 | 2 | `size` | `app/shared/unknown_474530.cpp:371` | builder: parameter of LandClass::Generate_Index_Buffers |
 | 2 | `level` | `app/shared/unknown_474530.cpp:373` | builder |
