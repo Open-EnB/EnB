@@ -540,7 +540,13 @@ def run_bat(lines):
     bat = '@echo off\r\n' + '\r\n'.join(vc_env_lines() + list(lines)) + '\r\n'
     name = f'run_{_tag()}.bat'
     send_temp('enb_vc6_' + name, bat.encode(locale.getpreferredencoding(False)), WORK + '\\' + name)
-    return ssh(f'cmd /c "{WORK}\\{name}"', check=False)
+    p = ssh(f'cmd /c "{WORK}\\{name}"', check=False)
+    if LOCAL:       # one per thread id: on the workstation they piled up in WORK by the hundred (D311)
+        try:
+            os.remove(WORK + '\\' + name)
+        except OSError:
+            pass
+    return p
 
 
 def compile_sources(sources, includes=(), defines=None, flags=DEFAULT_FLAGS, out='.', extra_sync=(),
