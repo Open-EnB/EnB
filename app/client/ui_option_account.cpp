@@ -13,8 +13,8 @@
 
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB82B7C / 0xB82B88)
-static const char *Unknown_B82B7C[2] = { "exit", "ok" };	// NAME 1: neutral (D10)
-static const char *Unknown_B82B88[2] = { NULL, "ok_opt05a" };	// NAME 1: neutral (D10)
+static const char *Unknown_B82B7C[3] = { "exit", "ok" };	// NAME 1: neutral (D10)
+static const char *Unknown_B82B88[3] = { NULL, "ok_opt05a" };	// NAME 1: neutral (D10)
 
 
 
