@@ -15,7 +15,7 @@
 #include "shared/duration.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwmath\vector2.h"
-extern float Unknown_B8CEC4, Unknown_B8CEC8; // NAME 1 [Unknown_B8CEC4 1, Unknown_B8CEC8 1]: neutral; retail pulse limits
+extern float Unknown_B8CEC4, Unknown_B8CEC8; // NAME 1 neutral [Unknown_B8CEC4, Unknown_B8CEC8]: retail pulse limits
 static DurationClass PulseTime(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 3 agree qwen+sonnet: what 0x665F20 does with it
 
 // 0x665180
@@ -352,5 +352,5 @@ void BuffGadgetClass::Unknown_666570()
 **	constructor 0x667A60 and _Construct 0x667230 call basic_string::assign where ours inlines it.
 */
 
-float Unknown_B8CEC4 = 15.0f; // NAME 1 [Unknown_B8CEC4 1]: neutral; retail .data at 0xB8CEC4
-float Unknown_B8CEC8 = 3.0f; // NAME 1 [Unknown_B8CEC8 1]: neutral; retail .data at 0xB8CEC8
+float Unknown_B8CEC4 = 15.0f; // NAME 1 neutral: retail .data at 0xB8CEC4
+float Unknown_B8CEC8 = 3.0f; // NAME 1 neutral: retail .data at 0xB8CEC8

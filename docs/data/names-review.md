@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6015 | 25 |
 | 2 | one namer's description of what it is or does | 13356 | 2926 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16271 | 4257 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16268 | 4254 |
 
 ## For review (score 3 and below)
 
@@ -2754,9 +2754,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown104` | `app/client/gd_attrb_skills.h:65` | untagged neutral name |
 | 1 | `Unknown10C` | `app/client/gd_attrb_skills.h:67` | untagged neutral name |
 | 1 | `Unknown110` | `app/client/gd_attrb_skills.h:69` | untagged neutral name |
-| 1 | `Unknown_B8CEC8` | `app/client/gd_buffgadg.cpp:18` | neutral; retail pulse limits |
-| 1 | `Unknown_B8CEC4` | `app/client/gd_buffgadg.cpp:18` | neutral: parameter of Unknown_B8CEC8 |
-| 1 | `Unknown_B8CEC8` | `app/client/gd_buffgadg.cpp:18` | neutral: parameter of Unknown_B8CEC8 |
+| 1 | `Unknown_B8CEC4` | `app/client/gd_buffgadg.cpp:18` | neutral: retail pulse limits |
+| 1 | `Unknown_B8CEC8` | `app/client/gd_buffgadg.cpp:18` | neutral: retail pulse limits |
 | 1 | `Unknown_671300Class` | `app/client/gd_buffgadg.cpp:156` | untagged neutral name |
 | 1 | `Unknown_B8` | `app/client/gd_buffgadg.cpp:159` | untagged neutral name |
 | 1 | `Unknown_BC` | `app/client/gd_buffgadg.cpp:160` | untagged neutral name |
@@ -2767,10 +2766,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/client/gd_buffgadg.cpp:262` | untagged neutral name |
 | 1 | `Unknown_6664E0` | `app/client/gd_buffgadg.cpp:281` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/gd_buffgadg.cpp:286` | untagged neutral name |
-| 1 | `Unknown_B8CEC4` | `app/client/gd_buffgadg.cpp:355` | neutral; retail .data at 0xB8CEC4 |
-| 1 | `Unknown_B8CEC4` | `app/client/gd_buffgadg.cpp:355` | neutral: parameter of Unknown_B8CEC4 |
-| 1 | `Unknown_B8CEC8` | `app/client/gd_buffgadg.cpp:356` | neutral; retail .data at 0xB8CEC8 |
-| 1 | `Unknown_B8CEC8` | `app/client/gd_buffgadg.cpp:356` | neutral: parameter of Unknown_B8CEC8 |
+| 1 | `Unknown_B8CEC4` | `app/client/gd_buffgadg.cpp:355` | neutral: retail .data at 0xB8CEC4 |
+| 1 | `Unknown_B8CEC8` | `app/client/gd_buffgadg.cpp:356` | neutral: retail .data at 0xB8CEC8 |
 | 1 | `Set_Scrub_Type_Name` | `app/client/gd_buffgadg.h:45` | the member it sets |
 | 1 | `name` | `app/client/gd_buffgadg.h:45` | the member it sets |
 | 1 | `Set_Is_Permanent` | `app/client/gd_buffgadg.h:47` | the member it sets |
