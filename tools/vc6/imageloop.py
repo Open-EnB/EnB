@@ -1,10 +1,12 @@
 """One step of the image-layout loop on the workstation (D311): build app incrementally, link client-exact, imagediff.
 
     python tools/vc6/imageloop.py [--lib app]... [--out DIR] [--anchors FILE] [--tag T] [--no-build] [--full]
+                                  [--stage1 DIR]
 
 1. `build.py --lib app --incremental --no-unresolved --allow-dirty --out DIR` (incbuild.py: only the changed sources;
    any header or setting change gives the full build; `--full`: drop the stamp first); more `--lib` add libraries;
-2. `build.py link --program client-exact --out DIR`;
+2. `build.py link --program client-exact --out DIR` (with `--stage1 S1`: the two-stage link of binary.md 5.15, stage 1
+   with the 2004-02-05 objects S1/<lib>/obj/ holds, e.g. a build of the branch build/2004-02-05);
 3. `tools/re/imagediff.py --exact --ours DIR/programs/client-exact/client-exact.exe --out .work/imageloop/<T>`.
 
 Then one summary: seconds per step, our .text vsize and section starts against the client's, raw and masked equal
@@ -99,6 +101,7 @@ def main():
     ap.add_argument('--anchors', help='a file of `ADDRESS NAME` / `ADDRESS "string"` lines')
     ap.add_argument('--tag', default='last', help='imagediff output .work/imageloop/<TAG> (the previous run compared)')
     ap.add_argument('--no-build', action='store_true', help='link and compare only')
+    ap.add_argument('--stage1', metavar='DIR', help='link in two stages (build.py link --stage1 DIR; binary.md 5.15)')
     ap.add_argument('--full', action='store_true', help='drop the libraries\' incremental stamps first (a full build)')
     a = ap.parse_args()
     env = dict(os.environ, ENB_VC6_LOCAL='1')
@@ -130,7 +133,8 @@ def main():
             return 1
     log = os.path.join(logs, f'imageloop-{a.tag}-link.log')
     rc, times['link'] = run('link', [sys.executable, os.path.join(HERE, 'build.py'), 'link', '--program',
-                                     'client-exact', '--out', a.out], log, env)
+                                     'client-exact', '--out', a.out] + (['--stage1', a.stage1] if a.stage1 else []),
+             log, env)
     if rc:
         print(f'link failed ({rc}): {log}')
         return 1

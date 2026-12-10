@@ -861,6 +861,31 @@ def exact_inputs(out):
     return res, lower
 
 
+# The two-stage exact link (D313, docs/binary.md 5.15): retail is a full incremental link of 2004-02-05 updated by
+# one incremental link on 2004-03-17. --stage1 DIR names an out folder (DIR/<lib>/obj/<stem>.obj) holding the
+# 2004-02-05 forms of the objects the update recompiled (a build of the branch build/2004-02-05); every object of
+# exact_order that DIR holds in another form (the COFF time stamp aside) is linked in stage 1 instead of ours, with
+# /incremental:yes over the same command line; stage 2 puts ours back (touched, so LINK sees them changed) and links
+# again over stage 1's .ilk, as retail's update did (the update rewrites the map; stage 1's is kept as stage1.map,
+# its log as link1.log).
+def _obj_body(path):
+    b = open(path, 'rb').read()
+    return b[:4] + b[8:]
+
+
+def stage1_objects(out, stage1):
+    """[(stage-1 object, ours)] for the objects of exact_order that stage1 holds in another form."""
+    pairs = []
+    for f in exact_objects(out):
+        lib = os.path.basename(os.path.dirname(os.path.dirname(f)))
+        s1 = os.path.join(stage1, lib, 'obj', os.path.basename(f))
+        if os.path.exists(s1) and _obj_body(s1) != _obj_body(f):
+            pairs.append((s1, f))
+    if not pairs:
+        raise SystemExit(f'--stage1 {stage1}: no object of the exact order differs from ours')
+    return pairs
+
+
 STUBS_DIR = 'stubs'
 LINK_LIBS = ['app', 'wwshade', 'ww3d2', 'wwaudio', 'wwsaveload', 'wwmath', 'wwlib', 'wwdebug']
 LINK_SYS = ['LIBCMT.LIB', 'LIBCPMT.LIB', 'OLDNAMES.LIB', 'KERNEL32.LIB', 'USER32.LIB', 'GDI32.LIB',
@@ -894,14 +919,14 @@ def read_objs(path, out):
     return objs
 
 
-def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=()):
+def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=(), stage1=None):
     """link_one; for a strict program (client) a compile error, an unresolved symbol or no exe fails (exit 1);
     the harness programs (clienttest, udpreplay, ...) get the summary back and run their own gen_stubs pass.
     deploy is kept for the callers' signature: no program deploys anywhere. objs: object files put on the link
     line, in order, before the libraries (a trial link only: --objs needs --tag)."""
     if objs and not tag:
         raise SystemExit('--objs is for a trial link: give --tag')
-    summary = link_one(name, out, extra_link=extra_link, trial=tag, extra_objs=objs)
+    summary = link_one(name, out, extra_link=extra_link, trial=tag, extra_objs=objs, stage1=stage1)
     if not PROGRAMS[name].get('strict'):
         return summary
     dst = os.path.join(out, 'programs', name + ('-' + tag if tag else ''))
@@ -912,21 +937,25 @@ def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=()):
     return summary
 
 
-def link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None):
+def link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None):
     """Under the VM's lock (vc6.vm_lock, TL3): the VM folder link_<name>, its .tar and the exact link's subst E:
     are one per VM, so two processes on one VM must not share them. _link_one says what it does."""
     with vc6.vm_lock():
-        return _link_one(name, out, extra_srcs, force, extra_objs, extra_link, trial)
+        return _link_one(name, out, extra_srcs, force, extra_objs, extra_link, trial, stage1)
 
 
-def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None):
+def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None):
     """Compile a program and the stubs in the VM and link them against out/<lib>/<lib>.lib,
     out/mss32/mss32.lib and the system libraries. Writes out/programs/<name>/: <name>.exe,
     <name>.map, cl.log, link.log, summary.json (unresolved symbols, stubs linked). extra_link: linker
     options added after ours (a later /incremental or /opt wins); trial: write to out/programs/<name>-<trial>/
-    instead, so a trial link (tools/re/imagediff.py) leaves the one client build alone."""
+    instead, so a trial link (tools/re/imagediff.py) leaves the one client build alone. stage1: client-exact's
+    two-stage link (stage1_objects)."""
     prog = PROGRAMS[name]
     exact = prog.get('exact')
+    if stage1 and not exact:
+        raise SystemExit('--stage1 is for client-exact only')
+    pairs = stage1_objects(out, stage1) if stage1 else []
     link_sys = [EXACT_SYS_REPLACE.get(n, n) for n in LINK_SYS] if exact else LINK_SYS
     if exact:
         extra_objs = list(extra_objs) or exact_objects(out)
@@ -965,6 +994,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     with tarfile.open(local_tar, 'w') as tar:
         for l in list(libs) + list(extra_objs) + ([exact_res] if exact else []):
             tar.add(l, arcname=os.path.basename(l))
+        for s1, _ in pairs:
+            tar.add(s1, arcname='s1/' + os.path.basename(s1))
         for n in link_sys:
             if n.startswith('sdk:'):
                 tar.add(os.path.join(SDK_LIB, n[4:]), arcname=n[4:])
@@ -1017,6 +1048,13 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         lines += [f'cd /d "{work}\\libs"', f'lib /nologo /convert {os.path.basename(exact_mss)} > ..\\convlib.log 2>&1',
                   f'cd /d "{work}"', 'subst E: /d >nul 2>&1',
                   'mkdir pdbroot\\' + os.path.dirname(EXACT_PDB)[3:], 'subst E: "%CD%\\pdbroot"']
+    if pairs:
+        objs1 = [os.path.basename(f) for _, f in pairs]
+        lines += [f'cd /d "{work}\\libs"', 'mkdir s2'] + [f'move /y {b} s2\\{b} >nul' for b in objs1] + \
+                 [f'copy /y s1\\{b} {b} >nul' for b in objs1] + \
+                 [f'cd /d "{work}"', 'link @link.rsp > link1.log 2>&1', f'copy /y {name}.map stage1.map >nul',
+                  f'cd /d "{work}\\libs"'] + \
+                 [f'copy /y s2\\{b} {b} >nul && copy /b {b} +,, >nul' for b in objs1] + [f'cd /d "{work}"']
     lines += [f'link @link.rsp > link.log 2>&1']
     if exact:
         # the converted library comes back for dsp.py's exact project (out/mss32/exact/mss32.lib)
@@ -1033,6 +1071,11 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     with tarfile.open(tar) as t:
         t.extractall(dst)
     os.remove(tar)
+    if pairs and os.path.exists(os.path.join(dst, name + '.exe')):
+        log2 = open(os.path.join(dst, 'link.log'), encoding='latin-1').read()
+        kind = 'a FULL link (the .ilk was not used)' if 'full link' in log2.lower() else 'incremental'
+        print(f'{name}: two-stage link, stage 1 with {len(pairs)} object(s) of {stage1} '
+              f'({", ".join(os.path.basename(f) for _, f in pairs[:6])}); stage 2 {kind}')
     if exact and os.path.exists(os.path.join(dst, 'mss32_long.lib')):
         os.replace(os.path.join(dst, 'mss32_long.lib'), exact_mss)
     vc6.ssh(f'cmd /c rmdir /s /q "{work}" & del "{vc6.WORK}\\link_{name}.tar"', check=False)
@@ -1096,6 +1139,10 @@ def main():
                     help='link: a linker option added after ours, e.g. --link-flag=-incremental:yes (repeatable; with --tag; write - for /: Git Bash turns a leading / into a path)')
     ap.add_argument('--objs', metavar='LIST', help='link: a file listing object files (relative to --out, e.g. app/obj/x.obj) put on the link line in its order before the libraries; with --tag (a trial link)')
     ap.add_argument('--tag', help='link: write to programs/<name>-TAG/ (a trial link; the one client build stays)')
+    ap.add_argument('--stage1', metavar='DIR',
+                    help='link client-exact in two stages (binary.md 5.15): stage 1 with the objects DIR/<lib>/obj/ '
+                         'holds in another form (the 2004-02-05 stand-ins, a build of build/2004-02-05), '
+                         '/incremental:yes; stage 2 ours over its .ilk, as retail\'s 2004-03-17 update')
     ap.add_argument('--no-deploy', action='store_true', help='link: no effect (no program deploys); kept for old callers')
     ap.add_argument('--allow-dirty', action='store_true',
                     help='build even if a library has uncommitted changes')
@@ -1123,10 +1170,10 @@ def main():
         if a.pool:
             with I.pool_lease(a.pool, a.holder_pid):
                 for p in progs:
-                    link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs)
+                    link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs, a.stage1)
         else:
             for p in progs:
-                link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs)
+                link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs, a.stage1)
         return
     libs = a.lib or ORDER
     changed = dirty(libs)

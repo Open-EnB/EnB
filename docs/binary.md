@@ -1275,3 +1275,78 @@ where LINK's hash put the February decorated names, so candidate old signatures 
 (`tryname.py ADDR --name`). About 1,000 candidates for the five DirLock constructors (one parameter dropped,
 inserted or replaced; `.work/olddirlock.py`) gave no near hit: the names hold placeholders (`Unknown_DirLockStruct`,
 class names at NAME 2 / 3), so no candidate can hit until those are the client's. The appended slots have no window.
+
+**Reopened for `.data` (D313).** The three steps below are measured; their scripts: `.work/TS/inclink.py` and
+`.work/TS/inclink_rule.py` (step 1, a synthetic program on the workstation's VC6 with the app's flags and the exact
+build's link options), `tools/re/stage1data.py` (step 2), `build.py link --program client-exact --stage1 DIR` (step 3).
+
+**Step 1: LINK 6.00's incremental update of `.data`.** Measured on a synthetic program (six objects; one, `a.cpp`,
+recompiled in a changed form and linked again over the `.ilk`):
+- *The full incremental link* gives every `.data` contribution a slot of **up4(S + S/5)**, S its size: an object's
+  plain `.data` section (S = 24, 32, 92, 428, 1,024, 4,012 give 28, 40, 112, 516, 1,228, 4,816) and each string-literal
+  COMDAT (S = 4, 9, 12, 13, 19, 20, 31, 33, 39 give 4, 12, 16, 16, 24, 24, 40, 40, 48). An object's literals follow
+  its plain `.data` in its own section order (VC6: the reverse of their first use in the source). The brief's
+  "S + S/5" holds; it is not `.text`'s up16(S + S/4).
+- *A recompiled object's plain `.data`* stays at its old slot when it fits (100 to 104 ints in a 516-byte slot); the
+  slot's rest becomes free space. When it does not fit (100 to 200 ints) it moves to free space and its old slot is
+  freed (the update's next literal took it).
+- *Its literals go by position, not by name*: the new object's i-th literal (object order, counting only the literals
+  it owns: one an earlier object also uses stays that object's and takes no place) takes the old object's i-th literal
+  slot when up4(len) fits it, whatever either text is. One new literal first in the object order moved every old
+  literal one slot on (each kept its text but changed its address); one literal dropped moved the later ones one slot
+  back. An unchanged literal keeps its address only when its position does.
+- *A literal that misses its slot* (too long, or no old slot left) frees the slot and goes to the **smallest free
+  block** that holds up4(len) (best fit): a 19-byte literal took a 20-byte pad over a 68-byte rest at a lower address;
+  in the client, `"Please enter a valid birth date."` (33 bytes) took the 36-byte block 0xB87F0C while 44 bytes at
+  0xB860A4 were free, and `"The Passwords you entered do not match."` (40) then took those 44. Free blocks: every
+  contribution's pad (slot minus size) over the whole of `.data` (a new 156-byte literal went to an earlier
+  object's pad), the freed slots, and the rest of a slot a shorter literal took; adjacent free blocks merge (the
+  client's 85-byte `"We are ready to activate..."` sits at 0xB86788 across three freed slots, none of 85 bytes, and
+  the two-stage link below puts it there). A placed literal takes up4(len), no pad.
+- *Old bytes do not survive*: a freed slot no literal reuses is zeroed, and so is the rest of a slot a shorter
+  literal took. Only an old literal's slot size, never its text, shows in the final image.
+- The update rewrites the map. LINK compares the objects' time stamps at a second's resolution: an object rewritten
+  in the second of the previous link is not seen as changed (the update then changes nothing).
+
+**Step 2: stage 1's ui_registration `.data` from the client's bytes** (`stage1data.py find` / `plan` on a one-link
+exact build). ui_registration's plain `.data` starts at 0xB85EC8 (after ui_refinery's last literal 0xB85E9C, at +0)
+and its old slot ends at the block's first literal 0xB860D0: 520 bytes, so the old section was 431-434 bytes (432 with
+its 8 alignment); today's 440 fits and stayed, and its rest (0xB86080-0xB860D0) took the two literals of best fit at
+0xB86080 and 0xB860A4. The literal block runs to ui_scan's plain `.data` at 0xB88924 (20 bytes before `NEXT_TARGET`
+0xB88938). Of the 353 literals today's object owns, 293 lie in the block and 60 elsewhere (the 38 of §5's table, 0xB8177C just after them, the two at 0xB86080, 18 in earlier objects' pads
+0xB6E9E8-0xB76520, and `"Sorry, no Member Names were found..."` in a later pad at 0xB8AC5C; three sit right after
+other objects' data, not after a NUL: 0xB752F4, 0xB75D98, 0xB78D6C). 278 of the block's literals
+are at their old slot's start (the longest rising run in object order, less #327 and #329 at 0xB87F30 / 0xB87FEC,
+which lie in slot #323's and #325's rests); 15 were placed by best fit into freed space in the block. The old slot
+sizes are the distances between those starts: 163 equal today's literal's full-link slot, 190 differ (old texts of
+other lengths; between two starts, a run of missed slots has only its total evidenced, each slot under up4 of the
+literal that missed it). Slot #325 (`"REG18"` today) is 368 bytes, the full-link slot of a 306-byte literal: the old
+object's literal there was today's #329 `"EA.COM Accounts may no longer..."` (306 bytes), so four literals before it
+are new (inference; positions do not need identities). Two of today's literals also used by a later object, `"%02d"`
+(#293, chat_window.obj) and `"Connection"` (#291, client.obj), were the old object's too (the client holds one copy
+each, at 0xB6EA28 and 0xB70A60, placed by best fit): the stand-in keeps them in two missed slots of their sizes
+(#83, #82); left out, stage 1 gives them to the later objects and `.data` moves on by 8 at chat_window and 16 more at
+client.obj.
+
+**Step 3: the two-stage exact build.** `build.py link --program client-exact --stage1 DIR` links stage 1 with the
+objects DIR/<lib>/obj/ holds in another form, then stage 2 with ours over the `.ilk` (`imageloop.py --stage1 DIR`
+runs it). The stand-in for ui_registration is `stage1data.py standin`'s output: today's source with 190 literals
+given placeholders of their old lengths (three assert macros written out so their `#expr` text can change, `__FILE__`
+through `#line`), and the plain `.data` 8 bytes shorter (`Unknown_B85ED8` read as `Unknown_B85EDC`: its 4 bytes and
+`RegistrationPages`' alignment pad; its `"-"` is inpkeys.obj's; which 8 bytes the old object lacked is not evidenced).
+Its code is today's to the byte count: the map's `.text` and `.rdata` symbols sit where the one-link build puts them,
+and the thunk table keeps its length. Result against EA's client (the one-link build first):
+
+| Figure | One link | Two stages |
+|---|---|---|
+| masked equal bytes | 1,501,228 (17.37 %) | 1,752,663 (20.28 %) |
+| `.data` equal | 197,950 of 454,656 | 450,363 of 454,656 (99.1 %) |
+| strings at the client's address (strwalk +0) | 3,141 of 9,097 (+80 for 5,645 from ui_scut) | 9,093 of 9,097 |
+| ui_registration's literals at the client's address | 0 of 353 | 353 of 353 |
+
+`.text` equal bytes move by -177 (947,780 to 947,603): 62,393 `.text` bytes change between the two builds with no
+symbol moved (references into `.data` from ui_registration on), in code still displaced (the `.text` front). What `.data` still differs: 3,370 bytes inside
+the client's pointer dwords (1,327 into `.text`, 330 into `.rdata`, 71 into `.data`) and 923 others, 811 of them in
+0xBD0000-0xBD4000 at -8. The update's other changes (main.cpp's WinMain area, pkdirlock's DirLock constructors,
+Packet_0074Class's constructors) are left in their final form in stage 1: they are `.text` questions (§5's table);
+what their absence costs is in `.text` and not measured here.
