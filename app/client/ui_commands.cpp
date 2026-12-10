@@ -18,7 +18,7 @@
 
 
 // The buttons Unknown_54 makes: their models' names (0xB7E4D4), also their tooltips' entries
-static const char *Unknown_B7E4D4[2] = { "exit", "add" };	// NAME 1: neutral (D10)
+static const char *Unknown_B7E4D4[3] = { "exit", "add" };	// 0xB7E4D4: three entries, the third empty (the client's zero dword 0xB7E4DC is initialised data)  // NAME 1: neutral (D10)
 
 // @0x57BAD0
 CommandsInterface::CommandsInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
