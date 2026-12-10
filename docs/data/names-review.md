@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4900 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13482 | 2925 |
+| 2 | one namer's description of what it is or does | 13483 | 2925 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16202 | 4216 |
 
 ## For review (score 3 and below)
