@@ -1868,11 +1868,8 @@ void StarbaseInterface::Unknown_6390A0()
 		}
 	}
 }
-
 static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// device (D302): inline-helper, holds 0x63A100 (N21 2026-12-05: in place as the ternary, through Is_Unknown2C_04(), a bool / int cast: 0x63A100 0 -> 1 register-only; as && 2-3; 0x639630 3 -> 8)	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
-// NOT EXACT: 0x639630, shape, mostly register (explain.py: 3 masked rows, 1 with registers masked; behaviour the client's; the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)
-// 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and
-// cursors while the own avatar stands within reach of them; all unlit while it cannot act)
+// 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act)
 void StarbaseInterface::Unknown_639630()
 {
 	int i;
@@ -1881,8 +1878,11 @@ void StarbaseInterface::Unknown_639630()
 	bool busy = false;
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (panel) {
-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
-
+		if (Unknown_7CA2D0()->Unknown34) busy = true;
+		else {
+			busy = false;
+			if (panel->UnknownEC) busy = true;
+		}
 	}
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
 		if (Unknown180) {
