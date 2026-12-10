@@ -8,7 +8,7 @@
 #include "auth_product.h"
 
 // 0x8C1B50
-bool __stdcall Unknown_8C1B50(int, int, int)
+bool __stdcall Unknown_8C1B50(int, int, int)	// NAME 1 neutral: returns true and ignores its three arguments; no use shown
 {
 	return true;
 }
