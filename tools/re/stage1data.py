@@ -510,8 +510,14 @@ def main_textcheck(argv):
     for n, want in slots.items():
         size, _n, body = ss[n]
         slot = (size + size // 4 + 15) & ~15
-        print(f'  {n[:60]:60s} today {ts.get(n)} stage 1 {size} (code {len(body.rstrip(bytes([0x90])))}) '
-              f'slot {slot} client {want} {"ok" if slot == int(want) else "MISS"}')
+        code = len(body.rstrip(bytes([0x90])))
+        fits = [x for x in range(16, int(want) + 16, 16) if (x + x // 4 + 15) & ~15 == int(want)]
+        hint = ''
+        if slot != int(want):
+            hint = (f'; code window ({fits[-1] - 16}, {fits[-1]}]: {fits[-1] - code:+d} bytes (one nop each once the '
+                    f'pad is there)' if fits else '; no COMDAT size gives that slot')
+        print(f'  {n[:60]:60s} today {ts.get(n)} stage 1 {size} (code {code}) '
+              f'slot {slot} client {want} {"ok" if slot == int(want) else "MISS"}{hint}')
 
 
 def main():

@@ -134,8 +134,8 @@ among the recompiled objects, the update probably closed new registrations (infe
 | the thunk table's last 7 slots, 0x41962D-0x41964B | the five DirLock constructors (`...@@QAE@HPBD_JUUnknown_DirLockStruct@@H@Z` etc.), 0x8667A0 and 0x60A060; the first six also have an older thunk inside the table (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7) | new symbols appended by the update: the constructors' decorated names changed (a signature change), their old symbols' thunks left in place pointing at the same addresses. These six are the only targets with two thunks that are not deleting destructors |
 
 With seven thunks appended, the full link's table ended at 0x41962D, and 0x41962D + 0x10000 rounded up to 16 is
-the first app slot 0x429630: consistent with a 64 KB thunk reserve (7 to 9 appended thunks fit that reading; not
-verified against a link of ours).
+the first app slot 0x429630: a 64 KB thunk reserve, verified by the two-stage link (§5.15, 2026-12-10: its stage-1
+table without the update's `copy<long *>` ends at 0x41962D, and its first app slot is 0x429630).
 
 **What it implies.** The code bytes come from the final sources (the update recompiled the changed objects; no
 older source state is needed for any function's bytes). Placement is the cost:
@@ -1397,9 +1397,25 @@ stretches our layout has otherwise: main.obj's region, 0x449540-0x44A980), and p
 client's 0x429630 (stage 1's thunk table one shorter: up16(0x41962D + 0x10000); was 0x429640). Masked 1,752,668 to
 1,846,547 (21.37 %), `.text` 947,608 to 1,037,519, `.data` 450,363 to 450,441, strwalk +0 9,093; the run is at +0x100
 from 0x5F1940 and +0x140 from 0x5FFFC0 (our extra `copy@char_traits` 0x6001B0, 64 bytes, today's code). No stand-in
-byte reaches the final image (no run of 24 nops; the synthetic program's marked bodies: none).
-main.obj (0x444240-0x445560, WinMain 0x526DE0) reads the same way: its old slot 3 at 0x444380 is up16(S + S/4) of a
-3,040-byte WinMain (to 0x445260); the update's main.obj put a 16-byte static initialiser's destructor (`Init::~Init`'s
-atexit thunk) at index 3, so WinMain missed index 4's 160-byte slot and went first fit to 0x526DE0, past the freed
-3,024 bytes. Our main.obj's static initialisers differ from the client's (ours: `$E17`, `$E15`, ... before
-`??_Estringdispid`; the client's: Random4Class, `Init`, `_Winit` around WinMain), so its stand-in waits for main.cpp.
+byte reaches the final image (no run of 24 nops; the synthetic program's marked bodies: none). The pads are measured
+against today's bodies (Unknown_5FBD30 and On_Complete are not exact yet): after a change to ui_registration.cpp, the
+stand-in is regenerated (`standin`, then `code --pad 'RegistrationInterface::Process_Input=45' --pad
+'RegistrationInterface::Unknown_5F3770=737' --pad 'RegistrationInterface::On_Error=278' --pad
+'RegistrationInterface::Unknown_5FBD30=33' --pad 'RegistrationInterface::On_Complete=209' --cut
+'RegistrationInterface::On_Error|Unknown_5F8560();'), built, and checked with `textcheck OURS.obj TREE.obj --slot
+'?Process_Input@RegistrationInterface@@UAE_NH@Z=2160' --slot '?Unknown_5F3770@RegistrationInterface@@QAEXH@Z=18848'
+--slot '?On_Error@RegistrationInterface@@UAEXXZ=832' --slot '?Unknown_5FBD30@RegistrationInterface@@QAEXXZ=17040'
+--slot '?On_Complete@RegistrationInterface@@UAEXXZ=13920'`, which prints for a missed slot the bytes to add or take
+off a pad (only `copy<long *>` may be only today's).
+main.obj (0x444240-0x445560, WinMain 0x526DE0) reads the same way (inference from the slots, not yet linked): its
+old slot at 0x444380 is up16(S + S/4) of a 3,040-byte WinMain (3,808, to 0x445260) and 0x4442C0's (192) of a 144-byte
+`Exceptions_Enabled`; the update's main.obj has 16- and 32-byte static initialisers in those slots (0x4442C0 `Init`'s
+constructor and atexit, 0x444380 its destructor; 0x445260 / 0x445300 `_Winit`'s), and its misses went first fit right
+after ui_registration's guests (main.obj is processed after it): `??_Estringdispid` 0x4299B0 (96; 78 of its bytes
+ours, the rest relocations), `Exceptions_Enabled` 0x429D00 (symbols.json's `Unknown_429D00`, 129 of 144 bytes ours), a
+96-byte `??_E` 0x42A100 (ours `??_E_LOGICAL_TYPE_STRUCT`, its 16-byte destructor 0x445510 in the run), and WinMain
+past the freed 3,024 bytes to 0x526DE0. The blocker is our section order, not the stand-in: ours emits the
+initialisers first (`$E17` / `$E15` `Init`, `$E23` / `$E21` `_Winit`, then `??_Estringdispid`, ..., WinMain), the
+client's new object has a Random4Class initialiser (0x444240) and `~stringdispid` before `Init`'s pair and WinMain
+between `Init`'s and `_Winit`'s pairs; with our order the positional rule cannot give the client's run, so main.obj's
+stand-in waits for main.cpp's order (where its statics' initialisers are emitted).
