@@ -8,7 +8,7 @@
 
 static HBRUSH Eula_Background_Brush = NULL;		// NAME 3 agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4)
 
-static BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);		// NAME 3 agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0)
+BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);		// NAME 3 agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0)
 
 // @0x847D20
 bool Unknown_847D20(const char *filename)		// NAME 1 [Unknown_847D20]: the text file in a dialog (EULA, ROC); false when declined  // NAME 1 [filename]: what WinMain passes
@@ -40,7 +40,7 @@ bool Unknown_847D20(const char *filename)		// NAME 1 [Unknown_847D20]: the text 
 
 // @0x847FE0
 
-static BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
+BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
 	case WM_DESTROY:

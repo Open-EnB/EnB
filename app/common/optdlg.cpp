@@ -39,7 +39,7 @@ struct OptionPageStruct	// NAME 1: neutral (D10)
 	HWND Window;										// +0x0C  // NAME 1: neutral
 };
 
-static BOOL CALLBACK Account_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);	// NAME 3 agree qwen+sonnet; was Unknown_847630: the Account page's procedure
+BOOL CALLBACK Account_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);	// NAME 3 agree qwen+sonnet; was Unknown_847630: the Account page's procedure
 
 static OptionPageStruct Option_Pages[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BAF730: neutral (D10), the page table
 	{ "Account", 111, Account_Page_Proc, NULL },
@@ -320,7 +320,7 @@ BOOL CALLBACK Options_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 // @0x847630
 // The inlined 0x846CD0 loads the first Type into ecx and the table into eax before its first test only with the entry
 // pointer taken before the test (0x846CD0's loop); an index test 'controls[i].Type != 3' compares memory there
-static BOOL CALLBACK Account_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
+BOOL CALLBACK Account_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
 		case WM_INITDIALOG:
