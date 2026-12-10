@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include "shared\auxdata/auxdata.h"
 #include "ui_trade.h"
 #include "client.h"
 #include "gadget.h"
@@ -14,7 +15,6 @@
 #include "option.h"
 #include "slot_data.h"
 #include "inv_data.h"
-#include "shared/auxdata/auxdata.h"
 #include "shared/auxdata/lookup.h"
 #include "shared/auxdata/delta_money.h"
 #include "..\shared\g_assert.h"
