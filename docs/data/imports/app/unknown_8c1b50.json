@@ -1,0 +1,9 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "RECONSTRUCTED: provisional name: the app region's last object, one function (0x8C1B50, thunk 0x40CF9A, unreferenced) and the \"2184\" pointer 0xBB767C",
+ "expected": {},
+ "in_tree": [],
+ "merged": [],
+ "name": "shared/unknown_8c1b50.cpp"
+}
