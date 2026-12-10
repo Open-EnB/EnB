@@ -18,6 +18,7 @@ struct Unknown_BE5628Struct {	// NAME 1: neutral (D10); 12 bytes, nothing refers
 };
 static Unknown_BE5628Struct Unknown_BE5638;	// 0xBE5638 (0x4E93B0)  // NAME 1: neutral (D10)
 static Unknown_BE5628Struct Unknown_BE5628;	// 0xBE5628 (0x4E93E0)  // NAME 1: neutral (D10)
+static const char *Unknown_B75094[] = { "...", "\n", "\n\n" };	// 0xB75094: three pointers in the object's .data, in front of its literals; nothing refers to them  // NAME 1 neutral: never read in the client, so what the three strings are for is not shown
 
 void G_Assert_Report(const char *expr, const char *file, int line)
 {
@@ -55,4 +56,9 @@ static std::map<int, Unknown_BE5648Struct> Unknown_BE5648;	// 0xBE5648 (0x4E9490
 **	ActiveIterators 0x4E8670, then 0x4E93B0, 0x4E93E0 and the map 0x4E9490, with one zero slot after 0x4E9490
 **	only; an incremental link pads every object of two or more entries with a zero after it, so event's
 **	object has one entry and this one three. Their "" is 0xBDA908, the literal the reporters push.
+**
+**	IMB (run 2026-12-09): Unknown_B75094, the three pointers 0xB75094 ("...", "\n", "\n\n") between event.cpp's last literal
+**	0xB75080 and "G_ASSERT" 0xB750AC: this object's plain .data (it stands in front of the object's literals), with the
+**	literals "\n\n" 0xB750A4 and "..." 0xB750A8 first defined here (reversed: one initialiser). Without it every later
+**	.data contribution sat 24 bytes low.
 */
