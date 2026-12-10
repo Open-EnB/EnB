@@ -85,9 +85,9 @@ static const char *Site_URLs[NUM_SITES + 1] = {	// NAME 3 agree qwen+sonnet; was
 	"http://www.ebgames.com/ebx/categories/products/product.asp?pf_id=224120",
 	"http://www.gamestop.com/product.asp?product%5Fid=644886",
 	"http://www.amazon.com/exec/obidos/ASIN/B000067O0P/qid=1027574831/sr=8-154/ref=sr_8_154/103-3882812-1780658",
-	"http://www.ea.com/storeEntry.jsp?sDestinationURL=DETAIL&sSku=14354&sEntryPoint=EXPSITE",
-	"http://www.eabuddystore.com/prod_detail.asp?ProdID=EBUPGRADE&PromoID=999",
-	"http://www.earthandbeyond.com"
+	"http://www.enb-emulator.com",
+	"http://www.enb-emulator.com",
+	"http://www.enb-emulator.com"
 };
 
 // 0x5DB670
@@ -216,7 +216,7 @@ const char *Unknown5DB670InterfaceClass::Get_Site_URL(int site)
 **	Every function of the window is here and exact. Forms: slot +0x68 is a switch whose cases 1-6 fall through into
 **	7's exit (if / else forms branch the other way round); the site's URL is copied into a StringClass (its
 **	Is_Empty against the null char); the frame's text style is held through Create_Peek (0x546510, out of line).
-**	The last three site URLs are the shipped client's (82663b2f): the Net-7 install's image patched each of them in
-**	place into 'http://www.enb-emulator.com' (clientimage.RETAIL_DIFFERENCES); three literals, so three strings.
+**	The last three site URLs are Net-7's, as the install's client.exe (249f8524) holds them; EA's client (82663b2f) has its
+**	own three there, longer ones (clientimage.RETAIL_DIFFERENCES): with Net-7's the strings behind them stand lower in .data.
 **	The class is declared in ui_popupmsg.h (PROVISIONAL name, D137); charview.cpp includes it.
 */
