@@ -1,0 +1,186 @@
+{
+  "base": "aac5c52cc",
+  "base_source_sha256": "73d600acab7256908bfbf81c5d7fd3ac163995d2ed5d77955592c2440c40005e",
+  "address": "0x639630",
+  "controls": {
+    "2002-window-only": {
+      "source_sha256": "a64f6eddc63cada46c94d9e2da008933e2e80ff6cf7fb03be76738f09b4f6d68",
+      "patch_sha256": "b10979ca79ead0710c33e9a3d445f966af0318d4093eedc6a6e3e61debecdd23",
+      "instructions": 650,
+      "raw_differing_rows": 15,
+      "byte_lengths": [
+        2184,
+        2203
+      ],
+      "branch_targets_differing": 0,
+      "verified_match": false,
+      "patch_lines": [
+        "--- a/app/client/ui_starbase.cpp\n",
+        "+++ b/app/client/ui_starbase.cpp\n",
+        "@@ -1881,7 +1881,7 @@\n",
+        " \tbool busy = false;\n",
+        " \tChatPanelInterface *panel = sclient->ChatPanel.Peek();\n",
+        " \tif (panel) {\n",
+        "-\t\tbusy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;\n",
+        "+\t\tbusy = panel->UnknownEC != 0;\n",
+        " \n",
+        " \t}\n",
+        " \tif (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {\n"
+      ]
+    },
+    "combined-if": {
+      "source_sha256": "800a68f6d756a520bbacb41e3066d451c98ace4f0aa8d89a98f2c5657bef9b16",
+      "patch_sha256": "726af261c6b7cece14a9978496552a480ca5d3ece2a713613859450f29e36a04",
+      "instructions": 656,
+      "raw_differing_rows": 4,
+      "byte_lengths": [
+        2201,
+        2203
+      ],
+      "branch_targets_differing": 0,
+      "verified_match": false,
+      "patch_lines": [
+        "--- a/app/client/ui_starbase.cpp\n",
+        "+++ b/app/client/ui_starbase.cpp\n",
+        "@@ -1881,7 +1881,7 @@\n",
+        " \tbool busy = false;\n",
+        " \tChatPanelInterface *panel = sclient->ChatPanel.Peek();\n",
+        " \tif (panel) {\n",
+        "-\t\tbusy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;\n",
+        "+\t\tif (Unknown_7CA2D0()->Unknown34 || panel->UnknownEC) busy = true;\n",
+        " \n",
+        " \t}\n",
+        " \tif (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {\n"
+      ]
+    },
+    "settings-getter": {
+      "source_sha256": "4713a6b6424e91d1bf80c22e4e95ea9bf1f49c010833c88f10a597bec74d41dd",
+      "patch_sha256": "7910a4cbf47c4218c9c4c26bb58d279bef5a1439bddb4cb8337c3b64c526320d",
+      "instructions": 657,
+      "raw_differing_rows": 3,
+      "byte_lengths": [
+        2206,
+        2203
+      ],
+      "branch_targets_differing": 0,
+      "verified_match": false,
+      "patch_lines": [
+        "--- a/app/client/ui_starbase.cpp\n",
+        "+++ b/app/client/ui_starbase.cpp\n",
+        "@@ -1881,7 +1881,7 @@\n",
+        " \tbool busy = false;\n",
+        " \tChatPanelInterface *panel = sclient->ChatPanel.Peek();\n",
+        " \tif (panel) {\n",
+        "-\t\tbusy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;\n",
+        "+\t\tbusy = Unknown_7CA2D0()->Get_Unknown34() || panel->UnknownEC;\n",
+        " \n",
+        " \t}\n",
+        " \tif (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {\n"
+      ]
+    },
+    "sequential-flags": {
+      "source_sha256": "a6e15026625a62e1930c5b5e1405bfca187551f2e826cd500d947e85366ba78e",
+      "patch_sha256": "c2e767bbb2a9b736bcddc017b3224f9bf0921b6cc6bfd34b824bb5a0b27a0cad",
+      "instructions": 655,
+      "raw_differing_rows": 6,
+      "byte_lengths": [
+        2200,
+        2203
+      ],
+      "branch_targets_differing": 1,
+      "verified_match": false,
+      "patch_lines": [
+        "--- a/app/client/ui_starbase.cpp\n",
+        "+++ b/app/client/ui_starbase.cpp\n",
+        "@@ -1881,7 +1881,7 @@\n",
+        " \tbool busy = false;\n",
+        " \tChatPanelInterface *panel = sclient->ChatPanel.Peek();\n",
+        " \tif (panel) {\n",
+        "-\t\tbusy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;\n",
+        "+\t\tbusy = Unknown_7CA2D0()->Unknown34; if (!busy) busy = panel->UnknownEC != 0;\n",
+        " \n",
+        " \t}\n",
+        " \tif (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {\n"
+      ]
+    },
+    "nested-else-if": {
+      "source_sha256": "bce604b7284be4057389b86a40c6f0f0a5b10d8fc7243b1ab42931a402056c84",
+      "patch_sha256": "67b50ff103e48d919a34af1f55bf66f9d894037101ff095865c9484d66f1e5cf",
+      "instructions": 657,
+      "raw_differing_rows": 11,
+      "byte_lengths": [
+        2206,
+        2203
+      ],
+      "branch_targets_differing": 0,
+      "verified_match": false,
+      "patch_lines": [
+        "--- a/app/client/ui_starbase.cpp\n",
+        "+++ b/app/client/ui_starbase.cpp\n",
+        "@@ -1878,12 +1878,12 @@\n",
+        " \tint i;\n",
+        " \tUnknownB0->Unknown_6A0E50();\n",
+        " \tSpaceClientClass *sclient = Client->As_Space_Client();\t// NAME 2 builder\n",
+        "-\tbool busy = false;\n",
+        "-\tChatPanelInterface *panel = sclient->ChatPanel.Peek();\n",
+        "-\tif (panel) {\n",
+        "-\t\tbusy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;\n",
+        "-\n",
+        "-\t}\n",
+        "+\tbool busy=false; ChatPanelInterface *panel=sclient->ChatPanel.Peek(); if (panel) { if (Unknown_7CA2D0()->Unknown34) busy=true; else if (panel->UnknownEC) busy=true; else busy=false; }\n",
+        "+\n",
+        "+\n",
+        "+\n",
+        "+\n",
+        "+\n",
+        " \tif (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {\n",
+        " \t\tif (Unknown180) {\n",
+        " \t\t\tUnknown180->Enable(false);\n"
+      ]
+    },
+    "retail-match": {
+      "source_sha256": "750046c6285489739073b951b57aa5445d7dc86095ff4b5c8d10cd731effd81b",
+      "patch_sha256": "0315c3a21334d50f6e9e24386e06b3f897e56ed58936ec2f534037da2c3eee41",
+      "instructions": 656,
+      "raw_differing_rows": 0,
+      "byte_lengths": [
+        2203,
+        2203
+      ],
+      "branch_targets_differing": 0,
+      "verified_match": true,
+      "patch_lines": [
+        "--- a/app/client/ui_starbase.cpp\n",
+        "+++ b/app/client/ui_starbase.cpp\n",
+        "@@ -1868,11 +1868,8 @@\n",
+        " \t\t}\n",
+        " \t}\n",
+        " }\n",
+        "-\n",
+        " static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }\t// device (D302): inline-helper, holds 0x63A100 (N21 2026-12-05: in place as the ternary, through Is_Unknown2C_04(), a bool / int cast: 0x63A100 0 -> 1 register-only; as && 2-3; 0x639630 3 -> 8)\t// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)\n",
+        "-// NOT EXACT: 0x639630, shape, mostly register (explain.py: 3 masked rows, 1 with registers masked; behaviour the client's; the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)\n",
+        "-// 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and\n",
+        "-// cursors while the own avatar stands within reach of them; all unlit while it cannot act)\n",
+        "+// 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act)\n",
+        " void StarbaseInterface::Unknown_639630()\n",
+        " {\n",
+        " \tint i;\n",
+        "@@ -1881,8 +1878,11 @@\n",
+        " \tbool busy = false;\n",
+        " \tChatPanelInterface *panel = sclient->ChatPanel.Peek();\n",
+        " \tif (panel) {\n",
+        "-\t\tbusy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;\n",
+        "-\n",
+        "+\t\tif (Unknown_7CA2D0()->Unknown34) busy = true;\n",
+        "+\t\telse {\n",
+        "+\t\t\tbusy = false;\n",
+        "+\t\t\tif (panel->UnknownEC) busy = true;\n",
+        "+\t\t}\n",
+        " \t}\n",
+        " \tif (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {\n",
+        " \t\tif (Unknown180) {\n"
+      ]
+    }
+  },
+  "instructions": "Apply the unified diff from one row by joining its patch_lines, including the encoded newlines. Start each control from the base source, compile with the project retail-path VC6 SP4 configuration, and compare to the indicated retail address."
+}
