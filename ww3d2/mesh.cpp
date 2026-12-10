@@ -1476,11 +1476,6 @@ void MeshClass::Set_Sort_Level(int level)
 	}
 }
 
-int MeshClass::Unknown_Virtual_113(void)
-{
-	return 0x750;
-}
-
 
 
 
@@ -1493,42 +1488,38 @@ int MeshClass::Unknown_Virtual_113(void)
 // Earth & Beyond client (reconstruction): changes to Renegade's mesh.cpp (frozen 2026-11-07 from importer.py)
 // EnB: Line 146 at the freeze: no user lighting or unregistering in MeshClass: constructors 0x93E920/0x93EA50,
 //       operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and DecalMesh only); Render 0x93F390 uses the
-//       model's renderers (Model+0x84) and registers through Model->Register_For_Rendering; Unknown_Virtual_113
-//       0x941310 returns 0x750; the user-lighting functions are not in the client
+//       model's renderers (Model+0x84) and registers through Model->Register_For_Rendering; the user-lighting functions are not in the client
 // EnB: MeshClass::MeshClass (lines 167, 193 at the freeze): no user lighting or unregistering in MeshClass:
 //       constructors 0x93E920/0x93EA50, operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and DecalMesh
 //       only); Render 0x93F390 uses the model's renderers (Model+0x84) and registers through
-//       Model->Register_For_Rendering; Unknown_Virtual_113 0x941310 returns 0x750; the user-lighting functions are not
+//       Model->Register_For_Rendering; the user-lighting functions are not
 //       in the client
 // EnB: MeshClass::operator= (lines 215, 223 at the freeze): no user lighting or unregistering in MeshClass:
 //       constructors 0x93E920/0x93EA50, operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and DecalMesh
 //       only); Render 0x93F390 uses the model's renderers (Model+0x84) and registers through
-//       Model->Register_For_Rendering; Unknown_Virtual_113 0x941310 returns 0x750; the user-lighting functions are not
+//       Model->Register_For_Rendering; the user-lighting functions are not
 //       in the client
 // EnB: MeshClass::~MeshClass (line 242 at the freeze): no user lighting or unregistering in MeshClass: constructors
 //       0x93E920/0x93EA50, operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and DecalMesh only); Render
 //       0x93F390 uses the model's renderers (Model+0x84) and registers through Model->Register_For_Rendering;
-//       Unknown_Virtual_113 0x941310 returns 0x750; the user-lighting functions are not in the client
+//       the user-lighting functions are not in the client
 // EnB: MeshClass::Free (line 284 at the freeze): no user lighting or unregistering in MeshClass: constructors
 //       0x93E920/0x93EA50, operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and DecalMesh only); Render
 //       0x93F390 uses the model's renderers (Model+0x84) and registers through Model->Register_For_Rendering;
-//       Unknown_Virtual_113 0x941310 returns 0x750; the user-lighting functions are not in the client
+//       the user-lighting functions are not in the client
 // EnB: MeshClass::Render (lines 703, 705, 715, 738 at the freeze): no user lighting or unregistering in MeshClass:
 //       constructors 0x93E920/0x93EA50, operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and DecalMesh
 //       only); Render 0x93F390 uses the model's renderers (Model+0x84) and registers through
-//       Model->Register_For_Rendering; Unknown_Virtual_113 0x941310 returns 0x750; the user-lighting functions are not
+//       Model->Register_For_Rendering; the user-lighting functions are not
 //       in the client
 // EnB: MeshClass::Render_Material_Pass (lines 830, 901, 924 at the freeze): no user lighting or unregistering in
 //       MeshClass: constructors 0x93E920/0x93EA50, operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and
 //       DecalMesh only); Render 0x93F390 uses the model's renderers (Model+0x84) and registers through
-//       Model->Register_For_Rendering; Unknown_Virtual_113 0x941310 returns 0x750; the user-lighting functions are not
-//       in the client
+//       Model->Register_For_Rendering; the user-lighting functions are not in the client (0x941310, which returns 0x750,
+//       is NullLoaderClass::Chunk_Type: the client's vtable 0xB11368)
 // EnB: MeshClass::Make_Unique (line 1032 at the freeze): Zero Hour's MeshClass::Make_Unique(bool force_meshmdl_clone):
 //       0x940300 tests the argument when the model has one reference
 // EnB: MeshClass::Cast_Ray (line 1129 at the freeze): MeshClass::Cast_Ray 0x940530: no IgnoreTranslucentMeshes test
 //       (collision type, then Is_Animation_Hidden, then StartBad)
-// EnB: MeshClass::Unknown_Virtual_113 (lines 1479, 1481 at the freeze): no user lighting or unregistering in
-//       MeshClass: constructors 0x93E920/0x93EA50, operator= 0x93EAF0, destructor 0x93E990 and Free 0x93ECB0 (Model and
-//       DecalMesh only); Render 0x93F390 uses the model's renderers (Model+0x84) and registers through
-//       Model->Register_For_Rendering; Unknown_Virtual_113 0x941310 returns 0x750; the user-lighting functions are not
-//       in the client
+// EnB: MeshClass (lines 1479, 1481 at the freeze): no virtual of its own after RenderObjClass's 113: the client's
+//       vtable 0xB111A4 ends at 0xB11368, NullLoaderClass's (Chunk_Type 0x941310 returns W3D_CHUNK_NULL_OBJECT)
