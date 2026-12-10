@@ -19,62 +19,76 @@ struct LandDMapConstantStruct
 	float V[4];
 };	// NAME 1: unknown
 
-// NAME 1: unknown; the displacement vertex shader (0xB71650)
-static char Unknown_B71650[] =
-	"\n"
-	"\n"
-	"\n"
-	"vs.1.1\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"\n"
-	"mov r0, v0\n"
-	"\n"
-	"mov r2, v3\n"
-	"dp3 r2.w,r2,r2\n"
-	"rsq r2.w,r2.w\n"
-	"mul r2,r2, r2.w\n"
-	"\n"
-	"mul r1, r2, c5.x\n"
-	"mov r3.x,v3.w\n"
-	"\n"
-	"mul r1.xyz, r1.xyz, r3.x\n"
-	"add r0.xyz, r0.xyz, r1.xyz\n"
-	"\n"
-	"m4x4 r1, r0, c6\n"
-	"mov oPos, r1\n"
-	"\n"
-	"mov oT0.xy, v7.xy\n"
-	"mov oT1.xy, v8.xy\n"
-	"\n"
-	"add r1, r1, -c10.x\t\n"
-	"rcp r1.y, c10.z\t\n"
-	"\n"
-	"\n"
-	"mad oFog.x, -r1.z, r1.y, c11.y\n"
-	"";
+// The displacement vertex shader (0xB71650) in the output form of Westwood's shader pre-processor (shdpp.exe; as
+// wwshade's *.vsh_code.h): the pre-processed source text (326 characters and its NUL, zero padded to a DWORD) packed
+// little-endian into DWORDs and followed by shdpp's 0x00000000 terminator: 332 bytes of .data, as the client's. It reads:
+//
+//
+//
+//
+//	vs.1.1
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//	mov r0, v0
+//
+//	mov r2, v3
+//	dp3 r2.w,r2,r2
+//	rsq r2.w,r2.w
+//	mul r2,r2, r2.w
+//
+//	mul r1, r2, c5.x
+//	mov r3.x,v3.w
+//
+//	mul r1.xyz, r1.xyz, r3.x
+//	add r0.xyz, r0.xyz, r1.xyz
+//
+//	m4x4 r1, r0, c6
+//	mov oPos, r1
+//
+//	mov oT0.xy, v7.xy
+//	mov oT1.xy, v8.xy
+//
+//	add r1, r1, -c10.x	
+//	rcp r1.y, c10.z	
+//
+//
+//	mad oFog.x, -r1.z, r1.y, c11.y
+DWORD Unknown_B71650[]={	// NAME 1 neutral: the shader file's name is not in the client (shdpp names the array <file>_vsh_code)
+0x760a0a0a,	0x2e312e73,	0x0a0a0a31,	0x0a0a0a0a,	0x0a0a0a0a,	0x0a0a0a0a,	0x0a0a0a0a,	0x0a0a0a0a,
+0x6d0a0a0a,	0x7220766f,	0x76202c30,	0x6d0a0a30,	0x7220766f,	0x76202c32,	0x70640a33,	0x32722033,
+0x722c772e,	0x32722c32,	0x7173720a,	0x2e327220,	0x32722c77,	0x6d0a772e,	0x72206c75,	0x32722c32,
+0x3272202c,	0x0a0a772e,	0x206c756d,	0x202c3172,	0x202c3272,	0x782e3563,	0x766f6d0a,	0x2e337220,
+0x33762c78,	0x0a0a772e,	0x206c756d,	0x782e3172,	0x202c7a79,	0x782e3172,	0x202c7a79,	0x782e3372,
+0x6464610a,	0x2e307220,	0x2c7a7978,	0x2e307220,	0x2c7a7978,	0x2e317220,	0x0a7a7978,	0x78346d0a,
+0x31722034,	0x3072202c,	0x3663202c,	0x766f6d0a,	0x6f506f20,	0x72202c73,	0x6d0a0a31,	0x6f20766f,
+0x782e3054,	0x76202c79,	0x79782e37,	0x766f6d0a,	0x31546f20,	0x2c79782e,	0x2e387620,	0x0a0a7978,
+0x20646461,	0x202c3172,	0x202c3172,	0x3031632d,	0x0a09782e,	0x20706372,	0x792e3172,	0x3163202c,
+0x097a2e30,	0x6d0a0a0a,	0x6f206461,	0x2e676f46,	0x2d202c78,	0x7a2e3172,	0x3172202c,	0x202c792e,
+0x2e313163,	0x00000a79,
+0x00000000};
 
 
 DisplacementMapLandClass::DisplacementMapLandClass(HeightMapClass *field, float detail_u, float detail_v) :
@@ -376,7 +390,7 @@ void DisplacementMapLandClass::Unknown_467E40(void)
 	};
 	LPD3DXBUFFER shader = NULL;
 	LPD3DXBUFFER errors = NULL;
-	if (D3DXAssembleShader(Unknown_B71650, strlen(Unknown_B71650), 0, NULL, &shader, &errors) != D3D_OK) {
+	if (D3DXAssembleShader((const char *)Unknown_B71650, strlen((const char *)Unknown_B71650), 0, NULL, &shader, &errors) != D3D_OK) {
 		OutputDebugString((const char *)errors->GetBufferPointer());	// import 0xC43E54 (unnamed in client.py; assumed OutputDebugStringA)
 	}
 	DX8Wrapper::_Get_D3D_Device8()->CreateVertexShader(decl, (DWORD *)shader->GetBufferPointer(), &VertexShader, 0);
@@ -588,4 +602,9 @@ void DisplacementMapLandClass::Unknown_468D50(void)
 **	constructor 0x468730 behind its first user 0x468240 and Vector4's 0x468E70 (Render's Matrix3D rows) behind the last
 **	plain function; only a precompiled header holding d3dx8.h ahead of dx8wrapper.h's vector4.h gives both (plain: 0x468E70
 **	behind Render; /YX with landdmap.h first: 0x468E70 behind 0x468240 and 0x468730 last).
+**	IMB (run 2026-12-09): the shader text is a DWORD array in shdpp.exe's form, with its 0x00000000 terminator: the client's
+**	.data section of this object is 332 bytes (the next contribution, the string "TessellationRate", is at 0xB717E0 = 0xB71650 +
+**	400, and the update's first guest in the pad, ui_registration.cpp's __FILE__ string 0xB7179C, starts at + 332), and every
+**	shader text of the client (wwshade's ten, 0xBCB8FC ..) ends the same way. A char array gave 327 bytes and put every later
+**	.data contribution 8 bytes low; a zero scalar behind it goes to .bss.
 */
