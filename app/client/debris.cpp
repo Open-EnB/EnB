@@ -364,7 +364,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 								frames[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
 							}
 							if (ucoords) {
-								ucoords[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] * (1.0f / 255.0f);
+								ucoords[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] / 255.0f;
 							}
 							if (++UnknownD4 >= (unsigned)UnknownB4) {
 								x = x1;
@@ -395,7 +395,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 								frames[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
 							}
 							if (ucoords) {
-								ucoords[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] * (1.0f / 255.0f);
+								ucoords[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] / 255.0f;
 							}
 							if (++UnknownD4 >= (unsigned)UnknownB4) {
 								x = x1;
