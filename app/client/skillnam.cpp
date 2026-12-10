@@ -296,7 +296,7 @@ int SkillNamesDatabase::Get_Skill_Index(const std::string &name)
 	}
 	return((*it).second);
 }
-
+static const char SKILL_ERROR[] = "?Skill Error?";	// .rdata 0xB080D8  // NAME 1: what it holds
 // 0x818200
 const char *SkillNamesDatabase::Unknown_818200(int index)
 {
@@ -315,21 +315,21 @@ const char *SkillNamesDatabase::Unknown_818200(int index)
 
 
 
-	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
+	FAIL_IF(index >= _AllSkills.size()) return(SKILL_ERROR);
 	return(_AllSkills[index]->Name);
 }
 
 // 0x818250
 const char *SkillNamesDatabase::Get_Description(int index)  // NAME 5 thunk probable [index 2]
 {
-	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
+	FAIL_IF(index >= _AllSkills.size()) return(SKILL_ERROR);
 	return(_AllSkills[index]->Description);
 }
 
 // 0x8182A0
 const char *SkillNamesDatabase::Unknown_8182A0(int index, int level)
 {
-	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
+	FAIL_IF(index >= _AllSkills.size()) return(SKILL_ERROR);
 	return(_AllSkills[index]->Get_Description(level));
 }
 // 0x818340
@@ -343,7 +343,7 @@ int SkillNamesDatabase::Get_Skill_Range(int index, unsigned int idx)
 const char *SkillNamesDatabase::Get_Icon_Name(int index)  // NAME 5 thunk probable [index 2]
 {
 
-	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
+	FAIL_IF(index >= _AllSkills.size()) return(SKILL_ERROR);
 	return(_AllSkills[index]->Icon);
 }
 
@@ -366,7 +366,7 @@ const char *SkillNamesDatabase::Get_Type(int index)  // NAME 5 thunk probable [i
 
 
 
-	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
+	FAIL_IF(index >= _AllSkills.size()) return(SKILL_ERROR);
 	return(_AllSkills[index]->Category);
 }
 
