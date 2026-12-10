@@ -14,13 +14,13 @@
 #include "dx8webbrowser.h"
 #include "wwaudio.h"
 #include "wwstring.h"
-#include "tsk_game.h"	// BROWSER_*; settings_store.h itself includes no tsk_game.h (unknown_7c96f0's object has no __stl_prime_list copy)
+
 CComModule _Module;										// 0xBE87E8 (ATL's: its m_nLockCnt 0xBE87FC counts the live COM objects)
 static char Exit_Url_Buffer[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 3 agree qwen+sonnet; was Unknown_BE8900: neutral (D10)
 static SHELLEXECUTEINFOA Unknown_BE8A08;				// 0xBE8A08  // NAME 1: neutral (D10)
 extern "C" const IID LIBID_GAMEDISPATCHLib = { 0xB361E6D5, 0xFC4E, 0x4F45, { 0x88, 0x76, 0x11, 0x48, 0x31, 0xD8, 0x8D, 0x51 } };	// 0xB07290: MIDL _i.c; TYPELIB 1  // NAME 5 string: client TYPELIB 1 (was LIBID_EGAMEDISPATCHLib)
 extern "C" const IID IID_IGameDispatch = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };		// 0xB072A0 / 0xBA01B8  // NAME 5 string: client TYPELIB 1 (was Unknown_B072A0 / Unknown_BA01B8)
-
+#include "tsk_game.h"	// BROWSER_*, after the MIDL GUIDs: the client's object holds them (0xB07290) before its __stl_prime_list copy (0xB072B8); settings_store.h itself includes no tsk_game.h
 // @0x7CAB30
 inline BrowserInfoStruct::BrowserInfoStruct() :
 	Id(BROWSER_COUNT),
