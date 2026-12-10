@@ -1,0 +1,12 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "unknown_82f180.cpp (PROVISIONAL name, D137; 0x82F180-0x82F1F3): String_To_Value / Value_To_String for WW3DLightAttenuationType and their name table (0xBA89C8), an object of its own behind unknown_82ecb0.obj's literals (RECONSTRUCTED)",
+ "expected": {},
+ "in_tree": [
+  "0x82F180",
+  "0x82F1D0"
+ ],
+ "merged": [],
+ "name": "client/unknown_82f180.cpp"
+}
