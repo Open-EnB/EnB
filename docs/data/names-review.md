@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13528 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16216 | 4217 |
+| 2 | one namer's description of what it is or does | 13534 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4217 |
 
 ## For review (score 3 and below)
 
@@ -12931,10 +12931,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ItemEffectFlagsStruct` | `app/common/effect_description.h:57` | what it is |
 | 1 | `MobReactionNames` | `app/common/faction_and_reputation.cpp:39` | what it holds |
 | 1 | `NPCReactionNames` | `app/common/faction_and_reputation.cpp:40` | what it holds |
-| 1 | `FormationStateNameStruct` | `app/common/faction_and_reputation.cpp:194` | what it holds |
-| 1 | `State` | `app/common/faction_and_reputation.cpp:196` | what it holds |
-| 1 | `Name` | `app/common/faction_and_reputation.cpp:197` | what it holds |
-| 1 | `FormationStateNames` | `app/common/faction_and_reputation.cpp:200` | what it holds |
 | 1 | `Reputation` | `app/common/faction_and_reputation.h:70` | what the limits compare |
 | 1 | `CanBeLowest` | `app/common/faction_and_reputation.h:71` | what it does |
 | 1 | `Shun` | `app/common/faction_and_reputation.h:82` | the reaction from it on |
@@ -13285,6 +13281,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `value` | `app/common/unknown_835040.h:15` | neutral: parameter of Type_Name |
 | 1 | `value` | `app/common/unknown_835040.h:16` | neutral: parameter of String_To_Value |
 | 1 | `value` | `app/common/unknown_835040.h:17` | neutral: parameter of Value_To_String |
+| 1 | `FormationStateNameStruct` | `app/common/unknown_835cf0.cpp:21` | what it holds |
+| 1 | `State` | `app/common/unknown_835cf0.cpp:23` | what it holds |
+| 1 | `Name` | `app/common/unknown_835cf0.cpp:24` | what it holds |
+| 1 | `FormationStateNames` | `app/common/unknown_835cf0.cpp:27` | what it holds |
+| 1 | `value` | `app/common/unknown_835cf0.cpp:41` | neutral: parameter of String_To_Value |
+| 1 | `i` | `app/common/unknown_835cf0.cpp:43` | neutral: a loop index |
+| 1 | `value` | `app/common/unknown_835cf0.cpp:53` | neutral: parameter of Value_To_String |
+| 1 | `i` | `app/common/unknown_835cf0.cpp:55` | neutral: a loop index |
 | 1 | `Unknown_847D20` | `app/common/unknown_847d20.cpp:14` | the text file in a dialog (EULA, ROC); false when declined |
 | 1 | `filename` | `app/common/unknown_847d20.cpp:14` | what WinMain passes |
 | 1 | `Unknown_847D20` | `app/common/unknown_847d20.h:5` | the text file in a dialog (EULA, ROC); false when declined |
@@ -24460,6 +24464,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/common/unknown_835040.h:17` | builder: as strconv_lib.h's overloads |
 | 2 | `buf` | `app/common/unknown_835040.h:17` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/unknown_835040.h:17` | builder: parameter of Value_To_String |
+| 2 | `Type_Name` | `app/common/unknown_835cf0.cpp:35` | builder: strconv_lib.h's overload, which KVPairTemplateClass<FormationState> calls (0x759E80) |
+| 2 | `String_To_Value` | `app/common/unknown_835cf0.cpp:41` | builder: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x75A200) |
+| 2 | `text` | `app/common/unknown_835cf0.cpp:41` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/common/unknown_835cf0.cpp:53` | builder: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x759EA0) |
+| 2 | `buf` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
 | 2 | `hDlg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
 | 2 | `uMsg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
 | 2 | `wParam` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |

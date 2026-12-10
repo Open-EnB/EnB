@@ -32,15 +32,15 @@ static const FormationStateNameStruct FormationStateNames[] = {	// 0xB08A88  // 
 };
 
 // @0x835CF0
-const char *Type_Name(FormationState)
+const char *Type_Name(FormationState)	// NAME 2 builder: strconv_lib.h's overload, which KVPairTemplateClass<FormationState> calls (0x759E80)
 {
 	return("FormationState");
 }
 
 // @0x835D10
-bool String_To_Value(const char *text, FormationState *value)
+bool String_To_Value(const char *text, FormationState *value)	// NAME 2 builder [text 2 builder, value 1 neutral]: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x75A200)
 {
-	for (int i = 0; i < (int)(sizeof(FormationStateNames) / sizeof(FormationStateNames[0])); i++) {
+	for (int i = 0; i < (int)(sizeof(FormationStateNames) / sizeof(FormationStateNames[0])); i++) {	// NAME 1 neutral [i]: a loop index
 		if (stricmp(FormationStateNames[i].Name, text) == 0) {
 			*value = FormationStateNames[i].State;
 			return(true);
@@ -50,9 +50,9 @@ bool String_To_Value(const char *text, FormationState *value)
 }
 
 // @0x835D80
-char *Value_To_String(char *buf, int size, FormationState value)
+char *Value_To_String(char *buf, int size, FormationState value)	// NAME 2 builder [buf 2 builder, size 2 builder, value 1 neutral]: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x759EA0)
 {
-	for (int i = 0; i < (int)(sizeof(FormationStateNames) / sizeof(FormationStateNames[0])); i++) {
+	for (int i = 0; i < (int)(sizeof(FormationStateNames) / sizeof(FormationStateNames[0])); i++) {	// NAME 1 neutral [i]: a loop index
 		if (FormationStateNames[i].State == value) {
 			return(Safe_Strncpy(buf, size, FormationStateNames[i].Name));
 		}
