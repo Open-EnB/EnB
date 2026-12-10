@@ -88,7 +88,7 @@ void GadgetSlider::Unknown_66E3A0()
 
 
 
-extern const int Unknown_B8D440;	// 0xB8D440 (2, .rdata: read by fisub, not folded: defined at the end of the file)  // NAME 1: neutral
+extern int Unknown_B8D440;	// 0xB8D440 (2: read by fisub, not folded: defined at the end of the file)  // NAME 1: neutral
 
 
 
@@ -218,12 +218,12 @@ public: GadgetSliderEvent();  // NAME 5 thunk probable
 #include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's gd_slider.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 #include "gadget.h"
 
-extern const int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral
-extern const int Unknown_B8D434;	// 0xB8D434 (100: the repeat delay, ms)  // NAME 1: neutral
-extern const int MinimumThumbLength;	// 0xB8D438  // NAME 2 builder; was Unknown_B8D438: minimum thumb length (16)
-extern const int Unknown_B8D43C;	// 0xB8D43C (2)  // NAME 1: neutral
-extern const int Unknown_B8D444;	// 0xB8D444 (1000: the hold before a drag follows another gadget)  // NAME 1: neutral
-extern const int Unknown_B8D448;	// 0xB8D448 (32: the drag's margin round the bar)  // NAME 1: neutral
+extern int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral
+extern int Unknown_B8D434;	// 0xB8D434 (100: the repeat delay, ms)  // NAME 1: neutral
+extern int MinimumThumbLength;	// 0xB8D438  // NAME 2 builder; was Unknown_B8D438: minimum thumb length (16)
+extern int Unknown_B8D43C;	// 0xB8D43C (2)  // NAME 1: neutral
+extern int Unknown_B8D444;	// 0xB8D444 (1000: the hold before a drag follows another gadget)  // NAME 1: neutral
+extern int Unknown_B8D448;	// 0xB8D448 (32: the drag's margin round the bar)  // NAME 1: neutral
 
 
 
@@ -932,10 +932,10 @@ GadgetSliderEvent::GadgetSliderEvent(int value) : Value(value) {}  // @0x670600;
 **	0x66FD80 is exact.
 */
 
-const int Unknown_B8D430 = 500;
-const int Unknown_B8D434 = 100;
-const int MinimumThumbLength = 16;  // NAME 2 builder; was Unknown_B8D438: minimum thumb length
-const int Unknown_B8D43C = 2;
-const int Unknown_B8D440 = 2;
-const int Unknown_B8D444 = 1000;
-const int Unknown_B8D448 = 32;
+int Unknown_B8D430 = 500;
+int Unknown_B8D434 = 100;
+int MinimumThumbLength = 16;  // NAME 2 builder; was Unknown_B8D438: minimum thumb length
+int Unknown_B8D43C = 2;
+int Unknown_B8D440 = 2;
+int Unknown_B8D444 = 1000;
+int Unknown_B8D448 = 32;
