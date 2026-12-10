@@ -38868,5 +38868,17 @@
   "evidence": "thunk order (IMT, run 2026-12-09): the deque<unsigned int> form is NEAR its slot and the deque<int> form misses (tryname; all 12 of the instance's thunked functions); SpaceClientClass's Unknown11AC / Unknown120C are std::deque<unsigned int> in app/client/sclient.h and sclient.obj emits this name: the int name was an older object's",
   "kind": "function",
   "replaces": "??Fiterator@?$deque@HV?$allocator@H@std@@@std@@QAEAAV012@XZ"
+ },
+ {
+  "address": "0x6705E0",
+  "symbol": "??0GadgetSliderEvent@@QAE@XZ",
+  "evidence": "thunk order (IMT, run 2026-12-09): NEAR its slot, and the int form misses it (tryname); `mov eax, ecx; mov [eax], 0; ret`; gd_slider.obj's last function but one, defined there in app/client/gd_slider.cpp",
+  "kind": "function"
+ },
+ {
+  "address": "0x670600",
+  "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
+  "evidence": "thunk order (IMT, run 2026-12-09): NEAR its slot, and the default form misses it (tryname); `mov eax, ecx; mov ecx, [esp+4]; mov [eax], ecx; ret 4`; gd_slider.obj's last function",
+  "kind": "function"
  }
 ]

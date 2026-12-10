@@ -606,8 +606,8 @@ void GadgetSlider::Set_Range(float total, float page, bool a)
 		Set_Value(Value, true);
 	}
 }
-GadgetSliderEvent::GadgetSliderEvent(int value) : Value(value) {}  // @0x670600; NAME 5 thunk probable [value 3 agree qwen+sonnet]
-GadgetSliderEvent::GadgetSliderEvent() : Value(0) {}  // @0x6705E0; NAME 5 thunk probable; next: @0x66FC70
+
+
 void GadgetSlider::Set_Value(float val, bool arg2)
 {
 	if (val < 0.0f) {
@@ -901,6 +901,10 @@ float GadgetSlider::Get_Thumb_Frame()
 	return((frame > 0.0f) ? frame : 0.0f);
 }
 
+// 0x6705E0 / 0x670600: the event's constructors, the object's last two functions (the default one has no caller)
+GadgetSliderEvent::GadgetSliderEvent() : Value(0) {}  // @0x6705E0; NAME 5 thunk probable
+GadgetSliderEvent::GadgetSliderEvent(int value) : Value(value) {}  // @0x670600; NAME 5 thunk probable [value 3 agree qwen+sonnet]
+
 /*
 **	Reconstruction notes (SLD, 2026-11-03). Client 0x66DFC0-0x66EBE4 (table 0xAFAF78, 42 slots;
 **	__FILE__ 'e:\build\beta\G\app\Client\gd_slider.cpp', G_ASSERT 'MinBoneIdx' line 149, 'MaxBoneIdx' line 153,
@@ -920,7 +924,7 @@ float GadgetSlider::Get_Thumb_Frame()
 **	0x66F850 (+0x74), 0x66F8A0 (+0x78), 0x66F8E0 (+0x24: a switch with the cases in the client's order 5, 3, 1),
 **	0x66FC70 (+0xA4: GadgetSliderEvent carries the floor of the value), 0x670230, 0x6702A0, 0x6702D0, 0x670300 (the
 **	inline 0x6705A0 as a ?:), 0x670440. 0x6705A0 is exact with an ordinary out-of-line definition;
-**	0x6705E0 (`*this = 0`, no callers) is not written. The constants 0xB8D430-0xB8D448 are ints in .data that the
+**	0x6705E0 (`*this = 0`, no callers) and 0x670600 are GadgetSliderEvent's constructors, defined last. The constants 0xB8D430-0xB8D448 are ints in .data that the
 **	code reads (fild), not folded: defined here, after their uses. gadget.cpp's last input event 0xBE5EB0 is no longer
 **	static (0x66EF00 reads its key: 0x101 / 0x102 are the wheel's).
 **	0x66EE20 (+0x8C): byte-exact with the base call in an if / else (the client cross-jumps the two calls).
