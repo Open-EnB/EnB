@@ -1,0 +1,15 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "unknown_684e00.cpp (name not attested), client 0x684E00: Load_Default_Palette and Default_Palette (768 bytes at 0xB8F870, behind deffont.obj's literals: an object of its own), after wwlib's RawFileClass 0x683BE0-0x684DD0 (RECONSTRUCTED)",
+ "expected": {},
+ "in_tree": [
+  "0x42F250",
+  "0x684E00"
+ ],
+ "merged": [],
+ "name": "client/unknown_684e00.cpp",
+ "shared": [
+  "0x42F250"
+ ]
+}
