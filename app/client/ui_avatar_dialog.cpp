@@ -28,7 +28,7 @@
 // (0x552FC0 reads the environment maps through SpaceClientClass::Peek_Environment_Map_Manager)
 // The buttons Unknown_54 makes (ids 1-9): their models' names and their font styles (0xB7AD28 / 0xB7AD54; entry 0 "not used": the client's .data holds it before MORE)
 static const char *Unknown_B7AD28[11] = { "not used", "MORE", "SKILL", "TRADE", "EXIT", "ANSWER00", "ANSWER01", "ANSWER02", "ANSWER03", "ANSWER04", NULL };	// NAME 1: neutral (D10); was Unknown_B7AD2C
-static const char *Unknown_B7AD54[10] = { "More_TLI01A_AV", "Skill_TLI01A_AV", "Trade_TLI01A_AV", NULL, "WRAP_Answer00_TLI01A_AV", "WRAP_Answer01_TLI01A_AV", "WRAP_Answer02_TLI01A_AV", "WRAP_Answer03_TLI01A_AV", "WRAP_Answer04_TLI01A_AV", NULL };	// NAME 1: neutral (D10)
+static const char *Unknown_B7AD54[9] = { "More_TLI01A_AV", "Skill_TLI01A_AV", "Trade_TLI01A_AV", NULL, "WRAP_Answer00_TLI01A_AV", "WRAP_Answer01_TLI01A_AV", "WRAP_Answer02_TLI01A_AV", "WRAP_Answer03_TLI01A_AV", "WRAP_Answer04_TLI01A_AV" };	// 0xB7AD54: nine entries (One_Time reads [id - 1] for id 1 .. 9; the section ends 0xB7AD78)  // NAME 1 neutral: the gadgets' text names by id - 1; placeholder kept (D10)
 
 // 0x551FB0
 AvatarDialogInterface::AvatarDialogInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
