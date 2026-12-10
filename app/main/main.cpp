@@ -1,6 +1,7 @@
 // Earth & Beyond client (reconstruction): app\main\main.cpp. Notes at the end of the file.
 // The four global random generators (0x4441E0-0x444240) are unknown_4441e0.cpp's (notes).
 #include "..\shared\auth_product.h"
+#include "..\client\tasks\settings_store.h"	// ATL (atlcom.h) ahead of <iostream> (notes, TS3)
 #include <iostream>
 #include <windows.h>
 #include "..\..\wwlib\Except.h"
@@ -9,8 +10,6 @@
 #include "..\kernel\kernel.h"
 #include "main.h"
 #include <string>	// <string>'s guard 0x445540 (CRT entry 23) closes the object
-#define MAIN_CPP
-#include "main_client.cpp"	// WinMain (its __FILE__ 'e:\build\beta\G\app\main\main_client.cpp'): the client's main.obj held it (notes)
 
 #include "..\dbgmgr\dbgmgr.h"
 static bool Unknown_BDBE50;								// 0xBDBE50  // NAME 1 [Unknown_BDBE50]: neutral (D10)
@@ -28,6 +27,9 @@ void Application_Exception_Callback()	// NAME 3 agree qwen+sonnet; was Unknown_4
 		Unknown_BDBE50 = true;
 	}
 }
+
+#define MAIN_CPP
+#include "main_client.cpp"	// WinMain (its __FILE__ 'e:\build\beta\G\app\main\main_client.cpp'): the client's main.obj held it (notes)
 
 // 0x445420
 static int Unknown_445420(int unknown, int active)	// NAME 1 neutral [unknown 1 neutral, active 2 builder]: the WM_ACTIVATEAPP handler (main.h)
@@ -93,11 +95,16 @@ static int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was 
 **	this object holds WinMain's full-link slot: 0x444390-0x444F60 is 3,024 bytes of int3 after ios_base::Init's
 **	atexit 0x444380, 16 bytes short of the 3,040-byte WinMain the 2004-03-17 update moved to 0x526DE0 (binary.md
 **	5); main_client has no object run, no CRT entry and no <string> guard of its own in the client (its only
-**	function is that guest), and this object closes with one guard (0x445540) for both files. The include stands
-**	after <iostream> (ios_base::Init 0x4442C0 precedes WinMain's slot) and before the hooks (0x445330 follows
-**	it); retail's _Winit 0x445260 after the slot is not reproduced (ours emits both <iostream> initialisers
-**	first; the update re-placed this object's changed functions first fit, so retail's order here is not the
-**	full link's). main_client.cpp alone compiles to nothing (#ifdef MAIN_CPP).
+**	function is that guest), and this object closes with one guard (0x445540) for both files. main_client.cpp
+**	alone compiles to nothing (#ifdef MAIN_CPP).
+**	TS3 (run 2026-12-10): the include order is the 2004-03-17 object's section order, read from client.exe's
+**	slots under the update's positional rule (docs/binary.md 5.15): ??_Estringdispid (missed 0x444260's
+**	48-byte slot, first fit 0x4299B0), ~stringdispid 0x444290, ios_base::Init's pair 0x4442C0 / 0x444380,
+**	_Winit's 0x445260 / 0x445300, 0x445330, Application_Exception_Callback 0x445350, then Exceptions_Enabled
+**	and WinMain (both missing the slots of the 176 bytes 0x445370-0x445420: 0x429D00, 0x526DE0), then
+**	0x445420, 0x4454A0, On_Close. So ATL (settings_store.h's atlcom.h, which emits the stringdispid pair) comes
+**	ahead of <iostream>, and main_client.cpp after Application_Exception_Callback; the literals keep their order
+**	(DisableExceptions 0xB6FBC0, WinMain's from 0xB6FC0C, then 'Main.cpp: deactivating' 0xB7043C).
 **	IMB (run 2026-12-09): 0x429D00 (the DisableExceptions reader, 144 bytes, a thunk and no caller) is this
 **	object's, defined in main_client.cpp before WinMain, which holds the same code inline: the client has it as a
 **	guest filling 0x429AF0's slot (528 + 144 = up16(528 + 132)), an update placement like WinMain's; its two
