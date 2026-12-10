@@ -1407,15 +1407,36 @@ stand-in is regenerated (`standin`, then `code --pad 'RegistrationInterface::Pro
 --slot '?On_Error@RegistrationInterface@@UAEXXZ=832' --slot '?Unknown_5FBD30@RegistrationInterface@@QAEXXZ=17040'
 --slot '?On_Complete@RegistrationInterface@@UAEXXZ=13920'`, which prints for a missed slot the bytes to add or take
 off a pad (only `copy<long *>` may be only today's).
-main.obj (0x444240-0x445560, WinMain 0x526DE0) reads the same way (inference from the slots, not yet linked): its
-old slot at 0x444380 is up16(S + S/4) of a 3,040-byte WinMain (3,808, to 0x445260) and 0x4442C0's (192) of a 144-byte
-`Exceptions_Enabled`; the update's main.obj has 16- and 32-byte static initialisers in those slots (0x4442C0 `Init`'s
-constructor and atexit, 0x444380 its destructor; 0x445260 / 0x445300 `_Winit`'s), and its misses went first fit right
-after ui_registration's guests (main.obj is processed after it): `??_Estringdispid` 0x4299B0 (96; 78 of its bytes
-ours, the rest relocations), `Exceptions_Enabled` 0x429D00 (symbols.json's `Unknown_429D00`, 129 of 144 bytes ours), a
-96-byte `??_E` 0x42A100 (ours `??_E_LOGICAL_TYPE_STRUCT`, its 16-byte destructor 0x445510 in the run), and WinMain
-past the freed 3,024 bytes to 0x526DE0. The blocker is our section order, not the stand-in: ours emits the
-initialisers first (`$E17` / `$E15` `Init`, `$E23` / `$E21` `_Winit`, then `??_Estringdispid`, ..., WinMain), the
-client's new object has a Random4Class initialiser (0x444240) and `~stringdispid` before `Init`'s pair and WinMain
-between `Init`'s and `_Winit`'s pairs; with our order the positional rule cannot give the client's run, so main.obj's
-stand-in waits for main.cpp's order (where its statics' initialisers are emitted).
+main.obj (0x444240-0x445560, WinMain 0x526DE0, TS3 2026-12-10). The client's run from 0x444260 (unknown_4441e0's
+last initialiser 0x444240 takes 32) read under the positional rule gives the update's object, in section order:
+`??_Estringdispid` (missed 0x444260's 48-byte slot: first fit 0x4299B0), `~stringdispid` 0x444290, `ios_base::Init`'s
+pair 0x4442C0 / 0x444380, `_Winit`'s 0x445260 / 0x445300, Unknown_445330, Application_Exception_Callback 0x445350,
+`Exceptions_Enabled` and WinMain (both missing old slots in 0x445370-0x445420: 0x429D00, 0x526DE0), Unknown_445420,
+Unknown_4454A0, On_Close (0x445420-0x4454D0, each in an old slot's start), `??_EWeightInfoStruct` (missed, 0x42A100),
+`~WeightInfoStruct` 0x445510, `<string>`'s guard 0x445540. The literals agree (DisableExceptions 0xB6FBC0, WinMain's
+from 0xB6FC0C, then 'Main.cpp: deactivating' 0xB7043C: Exceptions_Enabled and WinMain before Unknown_445420).
+main.cpp now emits that order: settings_store.h (atlcom.h emits the stringdispid pair where it is parsed) ahead of
+`<iostream>`, main_client.cpp after Application_Exception_Callback. The 96 / 16-byte pair is
+NamedPivotMapClass::WeightInfoStruct's (symbols.json, both exact): main.obj owns it, so main.cpp includes hanim.h
+(DynamicVectorClass<WeightInfoStruct>; client rs_hanim's run has no such pair: Unknown_3C 0x45A010, then rs_link
+0x45A090; WWAudioClass::_LOGICAL_TYPE_STRUCT's pair, emitted here too, is unknown_431e30's 0x4338D0 / 0x433950).
+Ownership is the full link's: with only stage 2 including hanim.h, the pair stayed rs_hanim's (two-stage +0); stage 1
+must include it too. Measured with stage 1 = master's main.cpp + hanim.h (no stand-in fill): Get_Build_Time 0x445560,
+`~stringdispid` 0x444290, `~WeightInfoStruct` 0x445510 and `??_Estringdispid` 0x4299B0 at the client's address;
+masked 1,846,547 to 1,885,895, `.text` 1,037,519 to 1,060,567, `.data` 450,441 to 450,453 (one-link: 1,501,269 to
+1,550,510 from hanim.h alone). Missed: the initialisers and hooks inside the run (stage 1's slots are master's), WinMain
+0x527100 (+0x320: first fit did not take 3,776 free bytes of AEC's slot rest at 0x444480, so an object's own slot
+rests are not offered to its own misses; the +0x320 is the hole's displacement), `Exceptions_Enabled` 0x429D90 (+0x90:
+inpdsp's `~hash_map` is its third function in ours, its last in the client 0x42B340).
+**main.obj's stage-1 stand-in: not built.** The old slots (0x444260: 48, 48, 192, 3,808, 160, 48, 32, then 0x445350's
+208 as 48 + 128 + 32 or 32 + 176, 128, 32, 80 as two, 48, 32; total 4,864 = master's object) fit today's 16 placed
+functions as a set, but no VC6 order of them: the WeightInfoStruct pair and the guard are emitted last (slots 128, 32,
+48), while the client's last old slots are at most 48 + 32 (80 for two), 48, 32. So the February object had something
+after the guard (three COMDATs of about 16, 32 and 16 bytes) or emitted the WIS pair and the guard earlier; filler
+static functions (no thunks) could give the sizes, at the cost of a stand-in with invented functions.
+ui_registration's member destructors (TS3): VC6 emits an out-of-class inline destructor defined after the struct
+that contains the class as a member behind the implicit ones (synthetic, `.work/TS3/synth/run.py` of TS3's tree: A's
+destructor defined after C { A a; B b; } gives `~B`, `~A`; defined before C, in-class or implicit gives `~A`, `~B`).
+`~SubsBundleStruct` now sits in unknown_7cef30.h before RegistrationUnknown568Struct, and ui_registration emits
+`_Construct<568>`, `~SubsBundleStruct` 0x60A3E0, `~SubsPricingOptionStruct` (guest 0x42C330), `~vector<SubsGameFeature>`
+0x60A5B0 as the client (both stages; the run's +0x140 unchanged).
