@@ -69,9 +69,9 @@ void ShieldGadgetClass::Unknown_00()
 void ShieldGadgetClass::Unknown_62ADE0(float percent)
 {
 	if (percent != Percent) {
-		Shield[2]->Set_UV_Offset(Vector2(0.0f, -0.71f * (WWMath::Clamp(percent, 0.0f, 1.0f / 3.0f) * 3.0f) - 0.29f));
-		Shield[1]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 1.0f / 3.0f, 2.0f / 3.0f) - 1.0f / 3.0f) * 3.0f) - 0.29f));
-		Shield[0]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) * 3.0f) - 0.29f));
+		Shield[2]->Set_UV_Offset(Vector2(0.0f, -0.71f * (WWMath::Clamp(percent, 0.0f, 1.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));
+		Shield[1]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 1.0f / 3.0f, 2.0f / 3.0f) - 1.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));
+		Shield[0]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));
 		Percent = percent;
 	}
 }
@@ -90,7 +90,7 @@ void ShieldGadgetClass::Set_Shield_Fill(UVControllerClass *shield, float fill)
 **   'shield03' of a model scrolled by UVControllerClass (uvcontrl.cpp) after the object's ShieldPercent.
 ** - Each shield shows a third: shield03 (+0x0C) 0 to 1/3, shield02 1/3 to 2/3, shield01 2/3 to 1, each its third times 3
 **   as a V offset from -0.29 (empty) to -1.0 (full).
-** - The offset's form: -0.71f * (third * 3.0f) - 0.29f keeps the client's two multiplies (fmul 3.0, fmul -0.71);
+** - The offset's form: -0.71f * (third / (1.0f / 3.0f)) - 0.29f keeps the client's two multiplies (fmul 3.0 by the reciprocal's own copy 0xAF7AE4, fmul -0.71);
 **   third * 3.0f * -0.71f (or 3.0 as a double) has VC6 fold the constants into one. 0x62ADE0 is defined last (the
 **   client's order); VC6 still inlines it into 0x62AA20 (with 0) and 0x62AAE0.
 ** - 0x62AFA0 (after an int3 run, before the guarded initialiser 0x62AFF0; no caller or reference): one shield's V
