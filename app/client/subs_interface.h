@@ -54,6 +54,10 @@ public:
 	bool Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, RegistrationCallbackClass *callback);  // NAME 1 neutral [a 1, b 1, info 1, d 1, callback 2]: neutral
 	bool Apply_Pricing_Selection(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, RegistrationCallbackClass *callback);  // NAME 3 agree qwen+sonnet [a 1, b 1, c 1, payment_type 1, code 1, gt_pricing 1, gt_code 1, send_email 1, callback 2]; was Unknown_7D9790: the request keys they fill
 
+	static std::string Url;		// 0xBE8AC0: Initialize's url; class static members by their guarded atexit destructors 0x7CED30 / 0x7CEDF0 / 0x7CEEB0 (guard 0xBE8AD0 bits 1, 2, 4)  // NAME 2 builder: Initialize's parameter
+	static std::string Page;		// 0xBE8AB0: Initialize's page  // NAME 2 builder: Initialize's parameter
+	static std::string Version;	// 0xBE8AA0: Initialize's version  // NAME 2 builder: Initialize's parameter
+
 	char Unknown04;  // NAME 1: unused state byte
 };
 

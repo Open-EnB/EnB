@@ -56,7 +56,6 @@ public:
 
 
 
-
 // Per-class globals stored at +0x04 (E&B's own type information, rtti.h?): DeltaItem 0xBE3A78,
 // DeltaContainer 0xBE3A74 (its static UnknownGlobal: rtti.h's cast 0x598D80 compares it).
 extern int DeltaUnknownGlobal; extern int DeltaTypeCounter;  // NAME 3 agree qwen+sonnet [DeltaTypeCounter, DeltaUnknownGlobal 1 neutral]; was DeltaUnknownCounter: neutral (D10); the counter (0xBE3B44) numbers them
@@ -101,6 +100,7 @@ protected:
 public:
 	bool Is_Valid() const { return ChangeState != DELTA_UNSET; }		// a value is set (not DELTA_UNSET); inline everywhere: the client has no out-of-line copy  // NAME 5 assert: the client's !AuxData->Is_Valid() (client_lego_root.cpp, 0xB95268)
 	bool Is_Changed() const { return ChangeState > DELTA_APPLIED; }	// a new value not yet taken up (above DELTA_APPLIED); inline everywhere, no thunk to test  // NAME 2 builder: as DeltaLookup::Is_Changed and the slot Clear_Changed (thunk probable on DeltaItem's +0x20); Is_Dirty untestable
+	int Get_ID() const { return Unknown7C; }	// NAME 2 builder: inline getter for Unknown7C (0x4A8CAB eax load before Get_Action)
 
 	int Unknown04;					// +0x04 the class's global (see above)
 	AuxDataName Name;					// +0x08 the constructor's name  // NAME 2: describes what it does

@@ -974,8 +974,8 @@ void ScriptedMovieViewClass::Unknown_8027C0()
 		if (ScriptedCamera->Get_Container()) {
 			ScriptedCamera->Remove();
 		}
-		if (CameraList[CurrentCameraIndex].HFov != 0.0f) {
-			ScriptedCamera->Set_View_Plane(CameraList[CurrentCameraIndex].HFov, CameraList[CurrentCameraIndex].VFov);
+		if (CameraList[CurrentCameraIndex].Fov.X != 0.0f) {
+			ScriptedCamera->Set_View_Plane(CameraList[CurrentCameraIndex].Fov.X, CameraList[CurrentCameraIndex].Fov.Y);
 		}
 		CameraList[CurrentCameraIndex].RenderObject->Add_Sub_Object_To_Bone(ScriptedCamera, CameraList[CurrentCameraIndex].Bone);
 		CurrentCameraIndex++;
@@ -1845,11 +1845,11 @@ bool ScriptedMovieViewClass::Add_Camera(ScriptedMovieLineClass *params)
 			camera.RenderObject = robj;
 			param = params->Unknown_7FFDC0();
 			if (param != NULL) {
-				Vector2 fov; fov.X = DEG_TO_RADF(atof(param));	// the client's frame: fov.X at +0 and fov.Y's never-written slot at +4 (fov.Y goes straight into VFov)
+				Vector2 fov; fov.X = DEG_TO_RADF(atof(param));	// the client's frame: fov.X at +0 and fov.Y's never-written slot at +4 (the camera takes it whole)  // NAME 2 builder: the field of view read from the script
 				param = params->Unknown_7FFDC0();
 				FAIL_IF((param == NULL) && "User error: Add_Camera: Need Y view plane") {return(false);}
 				fov.Y = DEG_TO_RADF(atof(param));
-				camera.HFov = fov.X; camera.VFov = fov.Y;
+				camera.Fov = fov;
 			}
 			CameraList.push_back(camera);
 			return(true);

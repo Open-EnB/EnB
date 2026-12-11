@@ -1,0 +1,18 @@
+HYPOTHESIS = 'FO6 0x4FEDB0 Add_Unit tb3: Append takes the unit text by value (Unit_String constructs straight into the parameter; its destructor then expands inside Append after both appends in source order, the budget that FA3 spent with dead c_str reads), assign arm first as the client lays it out'
+FILE = 'app/shared/time_string_format.cpp'
+SYMBOL = '?Add_Unit@TimeStringFormatClass@@AAE_NABV?$DurationTemplateClass@$00@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z'
+ADDRESS = 0x4FEDB0
+CPP = 'app/shared/time_string_format.cpp'
+HDR = 'app/shared/time_string_format.h'
+
+APP_CUR = '\tvoid Append(const std::string &text) { if (Result.length() != 0) { Result += ", "; Result += text; } else { Result = text; } }'
+AF_BODY = '{ if (Result.length() == 0) { Result = text; } else { Result += ", "; Result += text; } }'
+AP_BODY = '{ if (Result.length() != 0) { Result += ", "; Result += text; } else { Result = text; } }'
+
+FORMS = {
+    'val_af': [(HDR, APP_CUR, '\tvoid Append(std::string text) ' + AF_BODY)],
+    'cval_af': [(HDR, APP_CUR, '\tvoid Append(const std::string text) ' + AF_BODY)],
+    'val_ap': [(HDR, APP_CUR, '\tvoid Append(std::string text) ' + AP_BODY)],
+    'val_af_minus': [(HDR, APP_CUR, '\tvoid Append(std::string text) ' + AF_BODY), (CPP, '\tRemainingTime -= portion;\n', '\tRemainingTime = RemainingTime - portion;\n')],
+    'val_af_ret': [(HDR, APP_CUR, '\tstd::string &Append(std::string text) { if (Result.length() == 0) { Result = text; } else { Result += ", "; Result += text; } return Result; }')],
+}

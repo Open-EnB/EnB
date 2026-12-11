@@ -186,7 +186,7 @@ bool UIMFDExtendedContextHarvestableClass::Line_Changed(unsigned int line_index)
 
 
 
-// NOT EXACT: 0x5C0350: VC6 merges the five return("") tails; the client repeats each in place and keeps 0 in ebp
+
 // 0x5C0350
 std::string UIMFDExtendedContextHarvestableClass::Get_Line_Text(unsigned int line_index)
 {
@@ -213,7 +213,7 @@ std::string UIMFDExtendedContextHarvestableClass::Get_Line_Text(unsigned int lin
 		return("");
 	}
 	char text[128];
-	sprintf(text, "%s (%d)", item->Name.c_str(), quantity);
+	sprintf(text, "%s (%d)", item->Get_Name().c_str(), quantity);
 	return(std::string(text));
 }
 

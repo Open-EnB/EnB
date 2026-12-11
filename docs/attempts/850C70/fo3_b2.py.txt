@@ -1,0 +1,22 @@
+HYPOTHESIS = ('FO3 batch 2 on 0x850C70 (register ranking): F4 / tonight\'s named-result lever (a call\'s result in a named '
+              'local before its use moved 0x7A8B70 and 0x7AD090): the buffer from new, the time, the sequence number')
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+
+NW = ('\t\tm.Data = new unsigned char[part];\n', '\t\tunsigned char *buffer = new unsigned char[part]; m.Data = buffer;\t// NAME 2 builder\n')
+TM = ('\t\tc->LastWrite = (unsigned int)time(0);\n', '\t\tunsigned int now = (unsigned int)time(0); c->LastWrite = now;\t// NAME 2 builder\n')
+SQ = ('\t\tm.Seq = c->NextSeq++;\n', '\t\tint seq = c->NextSeq++; m.Seq = seq;\t// NAME 2 builder\n')
+NC = ('\tCordChannel *c = Channels_[channel];\n', '\tCordChannel *c = Channels_[channel]; bool closed = c->IsClosed;\t// NAME 2 builder\n')
+NC2 = ('\tif (c->IsClosed) {\n', '\tif (closed) {\n')
+
+FORMS = {
+    'nw': [NW],
+    'tm': [TM],
+    'sq': [SQ],
+    'nc': [NC, NC2],
+    'nw_tm': [NW, TM],
+    'nw_sq': [NW, SQ],
+    'tm_sq': [TM, SQ],
+    'nw_tm_sq': [NW, TM, SQ],
+}

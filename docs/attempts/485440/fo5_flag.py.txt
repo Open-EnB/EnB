@@ -1,0 +1,27 @@
+exec(open('.work/FO5/v485440_d.py').read().split("FORMS = {}")[0])
+HYPOTHESIS = ("0x485440 FN_GC_GC call string; R's fail reached only by jumps as in an inlined Get_Curve: "
+              "a found flag set in R's positive arm, then failure-first on the flag")
+FORMS = {}
+FORMS['flag'] = HEAD + (
+    "\tbool found = false;\n"
+    "\tSplineEntryClass *entry = Find(name);\n"
+    "\tif (entry != NULL) {\n"
+    "\t\t*r = entry->Get_Curve();\n"
+    "\t\tfound = true;\n"
+    "\t}\n"
+    "\tif (!found) {\n"
+    "\t\tdelete [] name;\n"
+    "\t\treturn false;\n"
+    "\t}\n") + GB
+FORMS['flag_ff'] = HEAD + (
+    "\tbool found = true;\n"
+    "\tSplineEntryClass *entry = Find(name);\n"
+    "\tif (entry == NULL) {\n"
+    "\t\tfound = false;\n"
+    "\t} else {\n"
+    "\t\t*r = entry->Get_Curve();\n"
+    "\t}\n"
+    "\tif (!found) {\n"
+    "\t\tdelete [] name;\n"
+    "\t\treturn false;\n"
+    "\t}\n") + GB

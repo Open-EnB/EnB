@@ -1,0 +1,131 @@
+HYPOTHESIS = (
+    "0x486200 Create_Blend batch 3: test whether non-static inline accessors/setters on SplineEntryClass "
+    "(Set_Alpha, Set_Beta, Get_Name, Get_Curve — real Westwood class API, zero dead code, zero extra bytes!) "
+    "spend the 1 inline unit right at Beta needed to push Alpha's HashListClass::Find out of line, "
+    "making Create_Blend 0x486200 byte-exact WITHOUT KeyNames.Count() AND eliminating all 3 spurious DataNode thunks!"
+)
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Create_Blend'
+ADDRESS = 0x486200
+
+OLD = (
+    "// 0x486200: one dead KeyNames.Count() read right after the inlined Entries.Add site (D272) puts its nested Add(node) out of line, as the client calls it\n"
+    "bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve)\n"
+    "{\n"
+    "\tG_ASSERT(spline_name); G_ASSERT(alpha_clr); G_ASSERT(beta_clr);\n"
+    "\tif (strlen(spline_name) >= 0x80) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tif (description != NULL && strlen(spline_name) >= 0x80) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tSplineEntryClass *entry = new SplineEntryClass(TYPE_BLEND, spline_name, description, false, alpha_clr, beta_clr);\n"
+    "\tif (entry == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tif (entry->Curve == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tentry->Alpha = Find(alpha_clr);\n"
+    "\tentry->Beta = Find(beta_clr);\n"
+    "\tif (Entries.Add(entry, Get_Key(entry->Name)) == NULL) { KeyNames.Count();\n"
+    "\t\tdelete entry;\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tHasSplines = true;\n"
+    "\t*curve = entry->Curve;\n"
+    "\treturn true;\n"
+    "}\n"
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+)
+
+OLD_LINES = OLD.count('\n')
+
+VIEW = (
+    "struct SEView : public SplineEntryClass { "
+    "inline void Set_Alpha(SplineEntryClass *a) { Alpha = a; } "
+    "inline void Set_Beta(SplineEntryClass *b) { Beta = b; } "
+    "inline char *Get_Name(void) const { return Name; } "
+    "inline Curve1DClass *Get_Curve(void) const { return Curve; } "
+    "};\n"
+)
+
+def make(body):
+    s = VIEW + body
+    diff = OLD_LINES - s.count('\n')
+    assert diff >= 0, f"too many lines: {s.count(chr(10))} > {OLD_LINES}"
+    return [(OLD, s + '\n' * diff)]
+
+BASE_BODY = (
+    "bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve)\n"
+    "{\n"
+    "\tG_ASSERT(spline_name); G_ASSERT(alpha_clr); G_ASSERT(beta_clr);\n"
+    "\tif (strlen(spline_name) >= 0x80) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tif (description != NULL && strlen(spline_name) >= 0x80) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tSplineEntryClass *entry = new SplineEntryClass(TYPE_BLEND, spline_name, description, false, alpha_clr, beta_clr);\n"
+    "\tif (entry == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tif (entry->Curve == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tentry->Alpha = Find(alpha_clr);\n"
+    "\tentry->Beta = Find(beta_clr);\n"
+    "\tif (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {\n"
+    "\t\tdelete entry;\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tHasSplines = true;\n"
+    "\t*curve = entry->Curve;\n"
+    "\treturn true;\n"
+    "}\n"
+)
+
+FORMS = {
+    'set_ab': make(BASE_BODY.replace(
+        '\tentry->Alpha = Find(alpha_clr);\n\tentry->Beta = Find(beta_clr);\n',
+        '\t((SEView *)entry)->Set_Alpha(Find(alpha_clr));\n\t((SEView *)entry)->Set_Beta(Find(beta_clr));\n'
+    )),
+    'set_ab_sep': make(BASE_BODY.replace(
+        '\tentry->Alpha = Find(alpha_clr);\n\tentry->Beta = Find(beta_clr);\n',
+        '\tSplineEntryClass *a = Find(alpha_clr); ((SEView *)entry)->Set_Alpha(a);\n'
+        '\tSplineEntryClass *b = Find(beta_clr); ((SEView *)entry)->Set_Beta(b);\n'
+    )),
+    'set_ab_getname': make(BASE_BODY.replace(
+        '\tentry->Alpha = Find(alpha_clr);\n\tentry->Beta = Find(beta_clr);\n',
+        '\t((SEView *)entry)->Set_Alpha(Find(alpha_clr));\n\t((SEView *)entry)->Set_Beta(Find(beta_clr));\n'
+    ).replace('entry->Name', '((SEView *)entry)->Get_Name()')),
+    'set_ab_all': make(BASE_BODY.replace(
+        'entry->Curve == NULL', '((SEView *)entry)->Get_Curve() == NULL'
+    ).replace(
+        '\tentry->Alpha = Find(alpha_clr);\n\tentry->Beta = Find(beta_clr);\n',
+        '\t((SEView *)entry)->Set_Alpha(Find(alpha_clr));\n\t((SEView *)entry)->Set_Beta(Find(beta_clr));\n'
+    ).replace(
+        'entry->Name', '((SEView *)entry)->Get_Name()'
+    ).replace(
+        '*curve = entry->Curve;', '*curve = ((SEView *)entry)->Get_Curve();'
+    )),
+    'getname_stmt': make(BASE_BODY.replace(
+        '\tif (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {\n',
+        '\tchar *nm = ((SEView *)entry)->Get_Name();\n\tif (Entries.Add(entry, Get_Key(nm)) == NULL) {\n'
+    )),
+    'getcurve_all': make(BASE_BODY.replace(
+        'entry->Curve == NULL', '((SEView *)entry)->Get_Curve() == NULL'
+    ).replace(
+        '*curve = entry->Curve;', '*curve = ((SEView *)entry)->Get_Curve();'
+    )),
+    'getcurve_end_stmt': make(BASE_BODY.replace(
+        '\t*curve = entry->Curve;\n',
+        '\tCurve1DClass *c = ((SEView *)entry)->Get_Curve(); *curve = c;\n'
+    )),
+    'set_ab_getname_stmt': make(BASE_BODY.replace(
+        '\tentry->Alpha = Find(alpha_clr);\n\tentry->Beta = Find(beta_clr);\n'
+        '\tif (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {\n',
+        '\t((SEView *)entry)->Set_Alpha(Find(alpha_clr));\n\t((SEView *)entry)->Set_Beta(Find(beta_clr));\n'
+        '\tchar *nm = ((SEView *)entry)->Get_Name();\n\tif (Entries.Add(entry, Get_Key(nm)) == NULL) {\n'
+    )),
+}

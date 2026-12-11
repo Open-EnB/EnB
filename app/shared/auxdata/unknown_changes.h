@@ -77,6 +77,10 @@ public:
 	void Exclude(int id);														// 0x4ABCD0  // NAME 2: describes what it does
 	void Include_All();														// 0x4ABD20 (no caller in the client)  // NAME 2: describes what it does
 	void Include(ChangeEntryClass *entry);								// 0x4ABD90 (the entry and its next siblings)  // NAME 2: describes what it does
+	bool Has_Changed(int id) const { return Entries[id].Changed > 0; }	// NAME 2 builder [id 2]: any changed leaf under id (0x4A8CA0)
+	bool Is_Sent(int id) const { return Entries[id].Sent > 0; }	// NAME 2 builder [id 2]: any sent leaf under id (0x4A8CA0)
+	bool All_Sent(int id) const { return Entries[id].Sent == Entries[id].Size; }	// NAME 2 builder [id 2]: all leaves under id sent (0x4A8CA0)
+	bool All_Changed(int id, unsigned int delay) const { const ChangeEntryClass &entry = Entries[id]; return entry.Changed == entry.Size && Time - entry.Last >= delay; }	// NAME 2 builder [id 2, delay 2, entry 2]: all leaves changed and ready (0x4A8CA0)
 
 	std::vector<ChangeEntryClass> Entries;		// +0x00 by field id (DeltaItem::Unknown7C)  // NAME 3 agree qwen+sonnet: describes what it does
 	ChangeEntryClass *Root;							// +0x10 the root's entry  // NAME 2: describes what it does

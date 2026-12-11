@@ -1,0 +1,29 @@
+HYPOTHESIS = 'FB2 b5 on 0x6C38F0: gi_find_chat cut 6->2 (r6 100% EXACT, only r3 mov eax/mov esi swap from strcmp vs StringClass::operator== in Find_Chat_Index!). Change Find_Chat_Index to FontID[i] == chat_name (and test with/without gi_res, and with Find_Chat_Index called in Restore_Font / Get_* too) for 0 residue!'
+FILE = 'app/client/fontdatabase.cpp'
+SYMBOL = '?Set_Font@FontDatabaseClass@@QAEXPBDIMHH_N@Z'
+ADDRESS = 0x6C38F0
+
+GETINFO = '\tWW3D::Get_Device_Resolution(width, height, bits, windowed);\n\treturn Get_Current_Info(width, height);\n'
+GI_RES = (GETINFO, '\tWW3D::Get_Device_Resolution(width, height, bits, windowed);\n\tFontInitStruct *res = Get_Current_Info(width, height); return res;\n')
+
+LOOP = '\tunsigned int chat_index;\n\tfor (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;\n'
+FIND_LOOP = '\t//\n\tunsigned int chat_index = info->Find_Chat_Index(chat_name);\n'
+
+FCI = '\t\tif (strcmp(FontID[i], chat_name) == 0) return i;\n'
+FCI_EQ = '\t\tif (FontID[i] == chat_name) return i;\n'
+FCI_CMP = '\t\tif (FontID[i].Compare(chat_name) == 0) return i;\n'
+FCI_FULL = 'int FontInitStruct::Find_Chat_Index(const char *chat_name)\n{\n\tfor (int i = 0; i < MAXFONTS; i++) {\n\t\tif (strcmp(FontID[i], chat_name) == 0) return i;\n\t}\n\treturn -1;\n}\n'
+FCI_RES = 'int FontInitStruct::Find_Chat_Index(const char *chat_name)\n{\n\tint idx = -1; for (int i = 0; i < MAXFONTS; i++) {\n\t\tif (FontID[i] == chat_name) { idx = i; break; }\n\t}\n\treturn idx;\n}\n'
+
+src = open(FILE).read()
+for a in [GETINFO, LOOP, FCI, FCI_FULL]:
+    assert src.count(a) == 1, 'anchor count %d: %r' % (src.count(a), a[:50])
+
+FORMS = {
+    'gi_find_chat_eq': [GI_RES, (LOOP, FIND_LOOP), (FCI, FCI_EQ)],
+    'gi_find_chat_cmp': [GI_RES, (LOOP, FIND_LOOP), (FCI, FCI_CMP)],
+    'find_chat_eq_only': [(LOOP, FIND_LOOP), (FCI, FCI_EQ)],
+    'find_chat_cmp_only': [(LOOP, FIND_LOOP), (FCI, FCI_CMP)],
+    'gi_find_chat_res': [GI_RES, (LOOP, FIND_LOOP), (FCI_FULL, FCI_RES)],
+    'find_chat_res_only': [(LOOP, FIND_LOOP), (FCI_FULL, FCI_RES)],
+}

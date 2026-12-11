@@ -24,9 +24,6 @@
 **	0x24-byte header (type, name length, a flag byte at +8, four parameters at +0x0C), the name,
 **	in 0x811 a length-prefixed description, and the curve by type.
 */
-
-
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -67,6 +64,9 @@ public:
 	void						Unpack(char **buffer);
 	SplineEntryClass(char *&buffer);
 	void						Print(FileClass *file, unsigned int depth);
+	void						Set_Alpha(SplineEntryClass *alpha)	{ Alpha = alpha; }	// NAME 2 builder [alpha 2]
+	void						Set_Beta(SplineEntryClass *beta)		{ Beta = beta; }	// NAME 2 builder [beta 2]
+	Curve1DClass *			Get_Curve(void) const					{ return Curve; }	// NAME 2 builder
 // NAME 2: after the assert 'name != NULL' and the file's header
 	char *					Name;					// +0x00
 	char *					Description;		// +0x04 (chunk 0x811's string)

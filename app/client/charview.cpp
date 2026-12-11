@@ -117,20 +117,20 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 #include "ui_registration.h"	// RegistrationInterface (0x5EF0B0): modes 9-12
 
 
-// three colours (the static initializer 0x67C3C0)
-static Vector3 Glow_Colors[3] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE6018: neutral (D10)
-	Vector3(0.8f, 0.1f, 0.05f),
-	Vector3(0.95f, 0.51f, 0.13f),
-	Vector3(0.0f, 0.52f, 0.45f)
-};
+// (Glow_Colors: a class static, defined behind Unknown_67C380 where the client has its initialiser 0x67C3C0)
 
-CharacterViewSoundClass::~CharacterViewSoundClass()
-{
-	if (Sound) {
-		Sound->Release_Ref();
-		Sound = NULL;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // 0x678450
@@ -1311,7 +1311,7 @@ void CharacterViewClass::Unknown_67C380(const Vector3 *in, int index)
 {
 	Unknown4B0[index] = *in;
 }
-
+Vector3 CharacterViewClass::Glow_Colors[3] = { Vector3(0.8f, 0.1f, 0.05f), Vector3(0.95f, 0.51f, 0.13f), Vector3(0.0f, 0.52f, 0.45f) };	// 0xBE6018, its initialiser 0x67C3C0 here (behind 0x67C380, before 0x67C440)
 // 0x67C440
 void CharacterViewClass::Unknown_67C440(int index, bool now)
 {

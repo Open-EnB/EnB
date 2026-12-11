@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_analyze.cpp. Notes at the end of the file.
 #include <stdio.h>
 #include <string.h>
-#include "sclient.h"
+#include "ui_analyze.h"
 #include "client.h"
 #include "gadget.h"
 #include "gd_uimesh.h"
@@ -18,7 +18,7 @@
 #include "sbaseview.h"
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
-#include "ui_analyze.h"
+#include "sclient.h"
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (read inline, as ui_manu.cpp's)
 #include "..\shared\auth_product.h"
 class StarbaseViewClass;
@@ -392,8 +392,8 @@ void AnalyzeDismantleInterface::Update_Render()
 			}
 		}
 	} else if (TargetAuxData->Is_Changed()) { Unknown_545610(); }
-	{ const DeltaTemplate<UnknownB01394Enum> *validity = Find<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder [validity]
-	if (validity != NULL && validity->Is_Changed()) {
+	{ const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder [validity]
+	if (validity != NULL) {
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
@@ -768,3 +768,10 @@ void AnalyzeDismantleInterface::Unknown_5461C0(int level, int a, int b, int c)  
 // IMB (run 2026-12-09): Unknown_B796E4, the seven pointers 0xB796E4 .. 0xB796FC behind Unknown_B796A8: the client's .data
 // section of this object is 164 bytes (its literals start at 0xB79720), ours was 136, and its first six literals are the table's
 // ("Impossible" 0xB79720 .. "Very Easy" 0xB79758, reversed as inside one initialiser) in front of "Recover All:" 0xB79764.
+// IM5 (run 2026-12-11): the object's tail in the client's order (0x546480-0x5468D0). VC6 generates a class template's
+// inline members (RefCountPtr's in-class friends Create_NEW / Create_Peek too) grouped by class, in the order the classes
+// were instantiated: the client's RefCountPtr<RObjInventoryInterface> group (0x546480, 0x5464B0) comes before
+// RefCountPtr<RenderObjClass>'s (0x5464F0) and FontSys's (0x546510), so the class's own header comes first and holds
+// its base's header, not sclient.h (whose co.h / ui_avatar_dialog.h instantiate the other two first). Deferred
+// template functions come in passes, the template statics' one initialiser 0x546540 at the end of its pass: Update_Render's
+// 'Validity' test through Find_Changed (Find reached only through an inline) puts Find<B01394> 0x5465C0 behind it.

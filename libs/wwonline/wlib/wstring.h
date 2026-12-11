@@ -52,6 +52,7 @@ class Wstring
    bit8    removeChar(char c);
    void    removeSpaces(void);
    char   *get(void) RO;
+   char   *Unknown_8B6FE0(void) RO;  // E&B: 0x8B6FE0, get(void)'s body again; no caller  // NAME 1: neutral
    char    get(uint32 index) RO;
    uint32  length(void) RO;
    bit8    insert(char c, uint32 pos);
@@ -100,3 +101,4 @@ class Wstring
 // EnB: class Wstring (line 61 at the freeze): E&B's replace(char, char) 0x8B7520
 // EnB: class Wstring (line 63 at the freeze): E&B's three after set(char *) 0x8B7570: set(Wstring &) 0x8B7640 and two
 //       with no result, 0x8B7730 / 0x8B7800
+// EnB: class Wstring (line 54 at the freeze): E&B's Unknown_8B6FE0 (0x8B6FE0, get(void)'s body again)

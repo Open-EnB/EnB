@@ -1,0 +1,105 @@
+HYPOTHESIS = ('FO3 batch 1 on 0x7AD090 (inline-budget: the client inlines the else Set_Justify and name\'s ~RefCountPtr): '
+              'the client\'s virtual Peek_RObj() call at 0x7AD0B3 restored (P), then cheaper inlined same-file helper '
+              'Get_Position (0x7AA140, inlined twice) with its code unchanged: FAIL_IF without braces, else-arm form; '
+              'and the caller\'s own one-line if/else spends')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderGateClass::Unknown_7AD090'
+ADDRESS = 0x7AD090
+
+LINE = '\tGalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();\t// NAME 2 builder: the gate\'s line render object\n'
+P = (LINE, '\tPeek_RObj();\n' + LINE)
+P2 = (LINE, '\tRenderObjClass *robj = Peek_RObj();\n' + LINE)
+GP = ('\tFAIL_IF(!robj) { return; }\n\tposition = robj->Get_Position();\n}\nGalaxyMapRenderLineClass::GalaxyMapRenderLineClass()',)
+def gp(new):
+    return (GP[0], new + '\nGalaxyMapRenderLineClass::GalaxyMapRenderLineClass()')
+GP_NOBRACE = gp('\tFAIL_IF(!robj) return;\n\tposition = robj->Get_Position();\n}')
+GP_ELSE = gp('\tFAIL_IF(!robj) { return; } else { position = robj->Get_Position(); }\n\n}')
+GP_ELSE2 = gp('\tFAIL_IF(!robj) { } else { position = robj->Get_Position(); }\n\n}')
+GP_IFNOT = gp('\tFAIL_IF(!robj) return; position = robj->Get_Position();\n\n}')
+HID = '\tif (Intra) { line->Hidden = (show_intra == false); } else { line->Hidden = (show_inter == false); }\n'
+HID_NB = (HID, '\tif (Intra) line->Hidden = (show_intra == false); else line->Hidden = (show_inter == false);\n')
+FI = ('\tFAIL_IF(!line) { return(angle); }\n', '\tFAIL_IF(!line) return(angle);\n')
+
+FORMS = {
+    'P': [P],
+    'P2': [P2],
+    'P_gpnb': [P, GP_NOBRACE],
+    'P_gpelse': [P, GP_ELSE],
+    'P_gpelse2': [P, GP_ELSE2],
+    'P_gpifnot': [P, GP_IFNOT],
+    'P_hidnb': [P, HID_NB],
+    'P_finb': [P, FI],
+    'P_hidnb_finb': [P, HID_NB, FI],
+    'P_gpnb_hidnb': [P, GP_NOBRACE, HID_NB],
+}
+HYPOTHESIS = ('FO3 batch 2 on 0x7AD090: the client\'s Peek_RObj() call on the line local\'s line (no line shift), then less '
+              'inline spend at single sites (the local line for Line->Peek_Scene, a raw font pointer for subsets of name->, '
+              'To through a sector local) so the else Set_Justify and the ~RefCountPtr come inline as the client has them')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderGateClass::Unknown_7AD090'
+ADDRESS = 0x7AD090
+
+LINE = '\tGalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();'
+P = (LINE, '\tPeek_RObj(); GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();')
+SCENE = ('if (!name->Peek_Scene()) { name->Add(Line->Peek_Scene()); }', 'if (!name->Peek_Scene()) { name->Add(line->Peek_Scene()); }')
+SCENE2 = ('if (!name->Peek_Scene()) { name->Add(Line->Peek_Scene()); }', 'if (!name->Peek_Scene()) { name->Add(Line.Peek()->Peek_Scene()); }')
+SJ4 = ('name->Set_Justify(0, 4);', 'name.Peek()->Set_Justify(0, 4);')
+SJ3 = ('name->Set_Justify(0, 3);', 'name.Peek()->Set_Justify(0, 3);')
+ST = ('name->Set_Transform(tm);', 'name.Peek()->Set_Transform(tm);')
+U0 = ('name->Unknown_6CE7D0(0);', 'name.Peek()->Unknown_6CE7D0(0);')
+U2 = ('name->Unknown_6CE7D0(2);', 'name.Peek()->Unknown_6CE7D0(2);')
+CC = ('name->Change_Color(', 'name.Peek()->Change_Color(')
+FROM = ('\t\tFrom->Get_Position(a);\n\t\tTo->Get_Position(b);\n', '\t\tFrom.Peek()->Get_Position(a);\n\t\tTo.Peek()->Get_Position(b);\n')
+NM = ('RefCountPtr<FontSys> name = To->Name;', 'RefCountPtr<FontSys> name = To.Peek()->Name;')
+
+FORMS = {
+    'P': [P],
+    'P_scene': [P, SCENE],
+    'P_scene2': [P, SCENE2],
+    'P_sj3': [P, SJ3],
+    'P_sj4': [P, SJ4],
+    'P_sj34': [P, SJ3, SJ4],
+    'P_st': [P, ST],
+    'P_u0': [P, U0],
+    'P_u2': [P, U2],
+    'P_u02': [P, U0, U2],
+    'P_cc': [P, CC],
+    'P_from': [P, FROM],
+    'P_nm': [P, NM],
+    'P_scene_u2': [P, SCENE, U2],
+    'P_scene_sj3': [P, SCENE, SJ3],
+}
+HYPOTHESIS = ('FO3 batch 3 on 0x7AD090 (on P, the client\'s Peek_RObj call): other plain source shapes of the same '
+              'statements move the per-statement budget/spend: d built by -=, d by the copy constructor, one Hidden '
+              'expression, the color local at the top, the scene test as a local, the FAIL_IF returning 0.0f')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderGateClass::Unknown_7AD090'
+ADDRESS = 0x7AD090
+
+P = ('\tGalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();', '\tPeek_RObj(); GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();')
+D1 = ('\t\tVector3 d = b - a;\n', '\t\tVector3 d = b; d -= a;\n')
+D2 = ('\t\tVector3 d = b - a;\n', '\t\tVector3 d(b - a);\n')
+D3 = ('\t\tVector3 d = b - a;\n\t\td.Normalize();\n', '\t\tVector3 d = Normalize(b - a);\n\n')
+HID = ('\tif (Intra) { line->Hidden = (show_intra == false); } else { line->Hidden = (show_inter == false); }\n',
+       '\tline->Hidden = !(Intra ? show_intra : show_inter);\n')
+HID2 = ('\tif (Intra) { line->Hidden = (show_intra == false); } else { line->Hidden = (show_inter == false); }\n',
+       '\tif (Intra) { line->Hidden = !show_intra; } else { line->Hidden = !show_inter; }\n')
+COL = ('\t\tVector3 color; name->Change_Color(To->Get_Color(color, false));', '\t\tVector3 color; To->Get_Color(color, false); name->Change_Color(color);')
+SC = ('\t\tif (!name->Peek_Scene()) { name->Add(Line->Peek_Scene()); }\n', '\t\tif (name->Peek_Scene() == NULL) { name->Add(Line->Peek_Scene()); }\n')
+FI = ('\tFAIL_IF(!line) { return(angle); }\n', '\tFAIL_IF(!line) { return(0.0f); }\n')
+ANG = ('\t\tangle = tm.Get_Z_Rotation();\n\t\tif (fabs(angle) > 1.5707964f) {', '\t\tangle = tm.Get_Z_Rotation();\n\t\tif (fabs(angle) > WWMATH_PI / 2.0f) {')
+TR = ('\t\tMatrix3D tm(true); tm.Set_Translation(a);\n', '\t\tMatrix3D tm(true);\n\t\ttm.Set_Translation(a);\n')
+
+FORMS = {
+    'P': [P],
+    'P_d1': [P, D1],
+    'P_d2': [P, D2],
+    'P_d3': [P, D3],
+    'P_hid': [P, HID],
+    'P_hid2': [P, HID2],
+    'P_col': [P, COL],
+    'P_sc': [P, SC],
+    'P_fi': [P, FI],
+    'P_ang': [P, ANG],
+    'P_d1_hid': [P, D1, HID],
+}

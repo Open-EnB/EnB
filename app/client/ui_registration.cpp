@@ -178,7 +178,7 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 
 static const int CardDoubled[10] = { 0, 2, 4, 6, 8, 1, 3, 5, 7, 9 };  // NAME 1 [CardDoubled]: client .rdata 0xAF6F88 (0x603820: a digit doubled, Luhn)
 
-static inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 0xBDA960, inlined in 0x5EF0B0
+inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 0xBDA960, inlined in 0x5EF0B0; external: its static's atexit destructor 0x5F0660 has a thunk
 {
 	static SubsInterfaceClass instance;
 	return(&instance);

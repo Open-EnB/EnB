@@ -1,0 +1,70 @@
+HYPOTHESIS = 'FB2 b1 on 0x641FA0: base uses const_iterator (frame 0x34) and calls r24 buckets.size() out of line (keeping this in ebx). Switch to iterator (frame 0x30, matching 0x6425D0 and client begin() symbol) and vary inline budget/body of Sort_Gadget_By_Distance (Sqrt/Length/sites 0..4) and D4 loop so r17 begin() stays out of line while r24 buckets.size() inlines'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = '?Unknown_641FA0@StarbaseInterface@@QAEXXZ'
+ADDRESS = 0x641FA0
+
+CIT = '\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {\n'
+IT_PRE = '\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {\n'
+IT_POST = '\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {\n'
+IT_FORDECL = '\t\t//\n\t\tfor (UIStarbaseUnknownD4Map::iterator it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {\n'
+
+H_BODY = (
+    '\t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tVector3 apos = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tint distance = (int)(apos - pos).Length();\t// NAME 2 builder\n'
+)
+H_SQRT = (
+    '\t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tVector3 diff = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos;\t// NAME 2 builder\n'
+    '\t\tint distance = (int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z);\t// NAME 2 builder\n'
+)
+H_APOS_SQRT = (
+    '\t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tVector3 apos = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tVector3 diff = apos - pos; int distance = (int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z);\t// NAME 2 builder\n'
+)
+H_DIFF_LEN = (
+    '\t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tVector3 diff = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos;\t// NAME 2 builder\n'
+    '\t\tint distance = (int)diff.Length();\t// NAME 2 builder\n'
+)
+H_DIST = (
+    '\t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tVector3 apos = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation();\t// NAME 2 builder\n'
+    '\t\tint distance = (int)Vector3::Distance(apos, pos);\t// NAME 2 builder\n'
+)
+H_NO_INLINE = 'static inline void Sort_Gadget_By_Distance('
+
+M1_INLINE = 'if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) { Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation(); Vector3 apos = UnknownC0.D->Avatar->Get_Transform().Get_Translation(); int distance = (int)(apos - pos).Length(); if (distance > 999) { distance = 999; } else if (distance < 1) { distance = 1; } gadget->Set_Sort_Order(distance); }'
+
+C1 = '\t\t\tSort_Gadget_By_Distance(this, gadget);\n'
+# Note: C1 appears 3 times and '\t\t\t\tSort_Gadget_By_Distance(this, gadget);\n' once. Anchor with surrounding lines.
+S1 = '\t\tfor (i = 0; i < 4; i++) {\n\t\t\tGadgetClass *gadget = Unknown118[i];\n\t\t\tSort_Gadget_By_Distance(this, gadget);\n\t\t}\n'
+S2 = '\t\tif (Room == 0) {\n\t\t\tGadgetClass *gadget = Unknown180;\n\t\t\tSort_Gadget_By_Distance(this, gadget);\n\t\t}\n'
+S3 = '\t\tfor (i = 0; i < 4; i++) {\n\t\t\tGadgetClass *gadget = UnknownF8[i];\n\t\t\tSort_Gadget_By_Distance(this, gadget);\n\t\t}\n'
+S4 = '\t\tfor (i = 0; i < 14; i++) {\n\t\t\tif (Unknown13C[i]) {\n\t\t\t\tGadgetClass *gadget = Unknown13C[i]->Unknown14;\n\t\t\t\tSort_Gadget_By_Distance(this, gadget);\n\t\t\t}\n\t\t}\n'
+
+M2_SQRT = '\t\tint distance = (int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z); \\\n'
+M2_LEN = '\t\tint distance = (int)diff.Length(); \\\n'
+M2_LEN2 = '\t\tint distance = (int)WWMath::Sqrt(diff.Length2()); \\\n'
+
+FORMS = {
+    'it_pre': [(CIT, IT_PRE)],
+    'it_post': [(CIT, IT_POST)],
+    'it_fordecl': [(CIT, IT_FORDECL)],
+    'it_h_sqrt': [(CIT, IT_PRE), (H_BODY, H_SQRT)],
+    'it_h_apos_sqrt': [(CIT, IT_PRE), (H_BODY, H_APOS_SQRT)],
+    'it_h_difflen': [(CIT, IT_PRE), (H_BODY, H_DIFF_LEN)],
+    'it_h_dist': [(CIT, IT_PRE), (H_BODY, H_DIST)],
+    'cit_h_sqrt': [(H_BODY, H_SQRT)],
+    'cit_h_apos_sqrt': [(H_BODY, H_APOS_SQRT)],
+    'it_m2_len': [(CIT, IT_PRE), (M2_SQRT, M2_LEN)],
+    'it_m2_len2': [(CIT, IT_PRE), (M2_SQRT, M2_LEN2)],
+    'it_s1_macro': [(CIT, IT_PRE), (S1, S1.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE))],
+    'it_s4_macro': [(CIT, IT_PRE), (S4, S4.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE))],
+    'it_s12_macro': [(CIT, IT_PRE), (S1, S1.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE)), (S2, S2.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE))],
+    'it_s34_macro': [(CIT, IT_PRE), (S3, S3.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE)), (S4, S4.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE))],
+    'it_s234_macro': [(CIT, IT_PRE), (S2, S2.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE)), (S3, S3.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE)), (S4, S4.replace('Sort_Gadget_By_Distance(this, gadget);', M1_INLINE))],
+    'it_h_sqrt_post': [(CIT, IT_POST), (H_BODY, H_SQRT)],
+    'it_h_apos_sqrt_post': [(CIT, IT_POST), (H_BODY, H_APOS_SQRT)],
+}

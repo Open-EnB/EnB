@@ -289,6 +289,13 @@ char *Wstring::get(void) RO
   return str;
 }
 
+char *Wstring::Unknown_8B6FE0(void) RO
+{
+  if(!str)
+    return "";
+  return str;
+}
+
 char Wstring::get(uint32 index) RO
 {
  if(index < strlen(str))
@@ -594,3 +601,5 @@ void Wstring::strgrow(int length)
 //       followed directly by operator== 0x8B5EF0, insert(char, pos) 0x8B7200 by replace 0x8B7230, set(count, s) by
 //       toLower 0x8B79E0); nothing calls them; their declarations stay in wstring.h (as light.cpp's EnB block);
 //       the exact build's .text 656 bytes shorter (IM1)
+// EnB: Wstring::get (line 290 at the freeze): E&B's 0x8B6FE0 after get(void) 0x8B6FC0 is get(void)'s body again (Unknown_8B6FE0),
+//       no caller; its thunk 0x4114AF (IM1)

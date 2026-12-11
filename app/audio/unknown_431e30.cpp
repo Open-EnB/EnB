@@ -1,11 +1,11 @@
 // Earth & Beyond client (reconstruction): an unnamed audio object at 0x431E30 (PROVISIONAL). Notes at the end of the file.
 #include <stdio.h>
-#include "unknown_431e30.h"
 #include "..\..\wwlib\ini.h"
-#include "..\..\wwlib\argv.h"
 #include "..\..\wwaudio\WWAudio.h"
+#include "unknown_431e30.h"
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\client\option.h"
+#include "..\..\wwlib\argv.h"
 
 Unknown431E30Class *Unknown431E30Class::_Instance = NULL;
 
@@ -180,4 +180,8 @@ vector<string> instances follow its functions, to the _Construct 0x433C80 and th
 DefaultMusic, fades through WWAudio's music volume. It names no file (no assert); the class and file names are
 provisional. Update compares WWAudio's +0x14 with the option (read here as Get_Sound_Effects_Volume: the field
 after m_MusicVolume).
+Compiled with /YX (libdefs.APP_YX_EXTRA, IM1 2026-12-11): the client has __stl_next_prime 0x4334D0 behind the
+instances' find_or_insert and ~ArgvClass 0x433CE0 last, the lag of a PCH-creating unit's header inlines; argv.h last
+and this unit's header after WWAudio.h (fitted: after AudibleSound.h puts __stl_next_prime nine functions late) give
+that, __stl_next_prime one function early (before find_or_insert 0x433410).
 */

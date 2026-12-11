@@ -1,0 +1,19 @@
+HYPOTHESIS = ('FO1 b11: 0x641FA0: VC6 decides a statement\'s inline sites in reverse order, so more inline mass in the D4 '
+              'for statement\'s test / increment (or the loop as a while) leaves begin(), its first site, out of line as the client')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+D = '\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n'
+F = '\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {\n'
+S = '\t\t\tUIStarbaseUnknownCCClass *savatar = (*it).second;\t// NAME 2 builder\n'
+FORMS = {
+    'decl_init': [(D + F, '\t\tUIStarbaseUnknownD4Map::const_iterator it = UnknownD4.begin();\t// NAME 2 builder\n\t\tfor (; it != UnknownD4.end(); it++) {\n')],
+    'for_decl': [(D + F, '\n\t\tfor (UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.begin(); it != UnknownD4.end(); it++) {\t// NAME 2 builder\n')],
+    'cit_end': [(F, '\t\tfor (it = UnknownD4.begin(); it != ((const UIStarbaseUnknownD4Map &)UnknownD4).end(); it++) {\n')],
+    'eq_not': [(F, '\t\tfor (it = UnknownD4.begin(); !(it == UnknownD4.end()); it++) {\n')],
+    'iter_pp': [(D, '\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n')],
+    'arrow': [(S, '\t\t\tUIStarbaseUnknownCCClass *savatar = it->second;\t// NAME 2 builder\n')],
+    'end_local': [(D + F, '\t\tUIStarbaseUnknownD4Map::const_iterator it, last = UnknownD4.end();\t// NAME 2 builder [it, last]\n\t\tfor (it = UnknownD4.begin(); it != last; it++) {\n')],
+    'begin_assign_first': [(D + F, '\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n\t\tit = UnknownD4.begin(); for (; it != UnknownD4.end(); it++) {\n')],
+}

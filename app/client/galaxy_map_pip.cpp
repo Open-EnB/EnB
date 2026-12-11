@@ -28,7 +28,7 @@ static float Unknown_B7923C = DEG_TO_RADF(45.0f);
 static float Unknown_B79240 = DEG_TO_RADF(20.0f);
 
 // .rdata 0xAEEE48: the ease's speed curve, a step per 0.1 of the ease; 0x53F9E0 reads it up to [10]  // NAME 1: neutral (D10)
-static const float Unknown_AEEE48[19] = {
+static const float Unknown_AEEE48[] = {
 	0.2f, 0.8f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.6f, 0.4f, 0.1f, 0.05f
 };
 
@@ -490,7 +490,7 @@ void GalaxyMapPIPClass::Unknown_24(bool modified)
 **	has no assert of its own, lies inside the object; the functions 0x53FCA0-0x53FE10 share its members
 **	(+0x10C, +0x54, +0x58, +0x0C) and sit between it and 0x53FE30, and the atexit initialiser 0x53F330
 **	ends the object before. Its .rdata: the curve 0xAEEE48, the table 0xAEEE94, the literals 9.0 0xAEEEC4 and
-**	-0.025 0xAEEEC8. The curve's last eight entries (19 floats up to the table) are zero; 0x53F9E0 reads [0]..[10].
+**	-0.025 0xAEEEC8. The curve has 11 entries (0x53F9E0 reads [0]..[10]); the zeros up to 0xAEEE94 are its slot's pad.
 **
 **	The sphere 0x7A83D0 / 0x7A89A0 return: 16 bytes, 0x5406A0 reads it as a centre and a radius (radius / tan(fov / 2),
 **	Matrix3D(const Vector3 &) inlined).

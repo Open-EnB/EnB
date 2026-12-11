@@ -1,0 +1,42 @@
+HYPOTHESIS = ('FO1 b10: 0x63BB10 (the gadget\'s sort order by its distance from the avatar) has no caller in the '
+              'client, so it is 0x641FA0\'s inline layer: its five copies as calls of it in place of the macros')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+def body():
+    src = open(FILE).read()
+    i = src.index('void StarbaseInterface::Unknown_641FA0()')
+    j = src.index('{\n', i) + 2
+    k = src.index('\n}\n', j) + 1
+    return src[j:k]
+B = body()
+U1 = '\t\t\tUNKNOWN_DISTANCE(gadget)\n'
+U1b = '\t\t\tUNKNOWN_DISTANCE(gadget)\n'
+U2 = '\t\t\tUNKNOWN_DISTANCE_2(gadget)\n'
+U13 = '\t\t\t\tUNKNOWN_DISTANCE(gadget)\n'
+C = lambda ind: ind + 'Unknown_63BB10(gadget);\n'
+
+def make(first4, d4):
+    b = B
+    if first4:
+        b = b.replace(U13, C('\t\t\t\t')).replace(U1, C('\t\t\t'))
+    if d4:
+        b = b.replace(U2, C('\t\t\t'))
+    return [(B, b)]
+
+def make_direct():
+    b = B
+    b = b.replace('\t\t\tGadgetClass *gadget = Unknown118[i];\n' + U1, '\t\t\tUnknown_63BB10(Unknown118[i]);\n\n')
+    b = b.replace('\t\t\tGadgetClass *gadget = Unknown180;\n' + U1, '\t\t\tUnknown_63BB10(Unknown180);\n\n')
+    b = b.replace('\t\t\tGadgetClass *gadget = UnknownF8[i];\n' + U1, '\t\t\tUnknown_63BB10(UnknownF8[i]);\n\n')
+    b = b.replace('\t\t\t\tGadgetClass *gadget = Unknown13C[i]->Unknown14;\n' + U13, '\t\t\t\tUnknown_63BB10(Unknown13C[i]->Unknown14);\n\n')
+    b = b.replace('\t\t\tGadgetClass *gadget = savatar->Unknown14;\n' + U2, '\t\t\tUnknown_63BB10(savatar->Unknown14);\n\n')
+    return [(B, b)]
+
+FORMS = {
+    'all': make(True, True),
+    'first4': make(True, False),
+    'd4': make(False, True),
+    'direct': make_direct(),
+}

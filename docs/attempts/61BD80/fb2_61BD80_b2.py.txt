@@ -1,0 +1,87 @@
+HYPOTHESIS = 'FB2 b2 on 0x61BD80 (residue 13): test top-of-function Get_Interface_Mesh / Get_Unknown64 trades against case 3 accessors, Unknown240.Clear(), consistent all-4 Get_Interface_Mesh / Get_Unknown64, and fixed braced lever (c) locals (c2_max_local, c2_cnt_local, c1_met_local, top_rem_local)'
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = '?Unknown_61BD80@StarbaseShipCustomizeInterface@@QAEXH@Z'
+ADDRESS = 0x61BD80
+
+C3_STYLE = (
+    '\t\t\tif (strlen(Desc.Ship_Name) != 0) {\n'
+    '\t\t\t\tFontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());\t// NAME 2 builder\n'
+    '\t\t\t\tif (style != NULL && style->Is_Shown()) {\n'
+    '\t\t\t\t\tstyle->Set_Hidden(1);\n'
+    '\t\t\t\t}\n'
+    '\t\t\t\tNameGadget->Set_String(Desc.Ship_Name, 0);\n'
+    '\t\t\t}\n'
+)
+C3_NO_GIM = C3_STYLE.replace('Get_Interface_Mesh()->Peek_Object()', 'InterfaceMesh->Peek_Object()')
+C3_NO_IS = C3_STYLE.replace('style->Is_Shown()', 'style->SoundEnabled')
+C3_PLAIN = C3_NO_GIM.replace('style->Is_Shown()', 'style->SoundEnabled')
+
+TOP_REM = (
+    '\tDeactivate();\n'
+    '\tUnknown_61AF50();\n'
+    '\tif (FontsLoaded) {\n'
+    '\t\tTheFontManager->Remove(InterfaceMesh->Peek_Object());\n'
+)
+TOP_MOD = (
+    '\tUnknown_61E880(Unknown_B894A0[page].Mesh);\n'
+    '\tRenderObjClass *model = InterfaceMesh->Peek_Object();\n'
+)
+U64_C1 = (
+    '\t\t\tUnknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;\n'
+    '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n'
+)
+U64_C3 = (
+    '\t\t\tUnknown64.Remove_Gadget(NameGadget);\n'
+    '\t\t\tNameGadget = NULL;\n'
+    '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n'
+)
+U240 = '\t\tcase 2:\n\t\t\tUnknown240 = NULL;\n'
+C3_NEW = '\t\t\tNameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);\n'
+C3_ADD = '\t\t\tUnknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);\n'
+C2_CLAMP = '\t\t\tUnknown314 = WWMath::Clamp_Int(Unknown318, 0, DecalLibrary->TextureArray.size() - 8);\n'
+C1_MET = (
+    '\t\t\tUnknown2D4 = ((RenderObjGadgetClass *)Gadgets[0x11].Gadget)->Peek_Render_Obj();\n'
+    '\t\t\tUnknown2D8 = ((RenderObjGadgetClass *)Gadgets[0x12].Gadget)->Peek_Render_Obj();\n'
+    '\t\t\tUnknown2DC = ((RenderObjGadgetClass *)Gadgets[0x13].Gadget)->Peek_Render_Obj();\n'
+)
+
+src = open(FILE).read()
+for a in [C3_STYLE, TOP_REM, TOP_MOD, U64_C1, U64_C3, U240, C3_NEW, C3_ADD, C2_CLAMP, C1_MET]:
+    assert src.count(a) == 1, 'anchor count %d: %r' % (src.count(a), a[:50])
+
+FORMS = {
+    # 1. Trade case 3 Get_Interface_Mesh / Is_Shown for top-of-function accessors
+    'no_gim_top_rem_gim': [(C3_STYLE, C3_NO_GIM), (TOP_REM, TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'no_gim_top_mod_gim': [(C3_STYLE, C3_NO_GIM), (TOP_MOD, TOP_MOD.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'no_is_top_rem_gim': [(C3_STYLE, C3_NO_IS), (TOP_REM, TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'no_is_top_mod_gim': [(C3_STYLE, C3_NO_IS), (TOP_MOD, TOP_MOD.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'no_gim_top_u64_c1': [(C3_STYLE, C3_NO_GIM), (U64_C1, U64_C1.replace('Unknown64.', 'Get_Unknown64().'))],
+    'no_gim_top_u64_c3a': [(C3_STYLE, C3_NO_GIM), (U64_C3, U64_C3.replace('Unknown64.Remove_Gadget(NameGadget)', 'Get_Unknown64().Remove_Gadget(NameGadget)'))],
+    'no_gim_top_u64_c3b': [(C3_STYLE, C3_NO_GIM), (U64_C3, U64_C3.replace('Unknown64.Remove_Gadget(Unknown300', 'Get_Unknown64().Remove_Gadget(Unknown300'))],
+    'no_is_top_u64_c1': [(C3_STYLE, C3_NO_IS), (U64_C1, U64_C1.replace('Unknown64.', 'Get_Unknown64().'))],
+    'no_gim_top2_gim': [(C3_STYLE, C3_NO_GIM), (TOP_REM, TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')), (TOP_MOD, TOP_MOD.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    # 2. Consistent all-4 Get_Interface_Mesh / all-4 Get_Unknown64
+    'all4_gim_no_is': [(C3_STYLE, C3_NO_IS), (TOP_REM, TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')), (TOP_MOD, TOP_MOD.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')), (C3_NEW, C3_NEW.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'all4_gim_with_is': [(TOP_REM, TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')), (TOP_MOD, TOP_MOD.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')), (C3_NEW, C3_NEW.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'all4_u64_is': [(C3_STYLE, C3_NO_GIM), (U64_C1, U64_C1.replace('Unknown64.', 'Get_Unknown64().')), (U64_C3, U64_C3.replace('Unknown64.', 'Get_Unknown64().')), (C3_ADD, C3_ADD.replace('Unknown64.', 'Get_Unknown64().'))],
+    'all4_u64_plain': [(C3_STYLE, C3_PLAIN), (U64_C1, U64_C1.replace('Unknown64.', 'Get_Unknown64().')), (U64_C3, U64_C3.replace('Unknown64.', 'Get_Unknown64().')), (C3_ADD, C3_ADD.replace('Unknown64.', 'Get_Unknown64().'))],
+    # 3. Unknown240.Clear()
+    'base_u240_clear': [(U240, U240.replace('Unknown240 = NULL;', 'Unknown240.Clear();'))],
+    'no_gim_u240_clear': [(C3_STYLE, C3_NO_GIM), (U240, U240.replace('Unknown240 = NULL;', 'Unknown240.Clear();'))],
+    'no_is_u240_clear': [(C3_STYLE, C3_NO_IS), (U240, U240.replace('Unknown240 = NULL;', 'Unknown240.Clear();'))],
+    # 4. Add one accessor on top of base
+    'base_top_rem_gim': [(TOP_REM, TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'base_top_mod_gim': [(TOP_MOD, TOP_MOD.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+    'base_top_u64_c1': [(U64_C1, U64_C1.replace('Unknown64.', 'Get_Unknown64().'))],
+    'base_c3_u64': [(C3_ADD, C3_ADD.replace('Unknown64.', 'Get_Unknown64().'))],
+    # 5. Fixed braced lever (c) locals on top of base
+    'c2_max_local': [(C2_CLAMP, '\t\t\t{ int max_idx = DecalLibrary->TextureArray.size() - 8; Unknown314 = WWMath::Clamp_Int(Unknown318, 0, max_idx); }\n')],
+    'c2_cnt_local': [(C2_CLAMP, '\t\t\t{ int cnt = DecalLibrary->TextureArray.size(); Unknown314 = WWMath::Clamp_Int(Unknown318, 0, cnt - 8); }\n')],
+    'c1_met_local': [(C1_MET,
+        '\t\t\t{ RenderObjGadgetClass *g1 = (RenderObjGadgetClass *)Gadgets[0x11].Gadget; Unknown2D4 = g1->Peek_Render_Obj();\n'
+        '\t\t\tRenderObjGadgetClass *g2 = (RenderObjGadgetClass *)Gadgets[0x12].Gadget; Unknown2D8 = g2->Peek_Render_Obj();\n'
+        '\t\t\tRenderObjGadgetClass *g3 = (RenderObjGadgetClass *)Gadgets[0x13].Gadget; Unknown2DC = g3->Peek_Render_Obj(); }\n')],
+    'top_rem_local': [(TOP_REM, '\tDeactivate();\n\tUnknown_61AF50();\n\tif (FontsLoaded) {\n\t\tRenderObjClass *m = InterfaceMesh->Peek_Object(); TheFontManager->Remove(m);\n')],
+    'c3_nested_if': [(C3_STYLE, C3_STYLE.replace('if (style != NULL && style->Is_Shown()) {\n\t\t\t\t\tstyle->Set_Hidden(1);\n\t\t\t\t}', 'if (style != NULL) {\n\t\t\t\t\tif (style->Is_Shown()) style->Set_Hidden(1);\n\t\t\t\t}'))],
+    'no_is_c3_u64_top_rem': [(C3_STYLE, C3_NO_IS), (C3_ADD, C3_ADD.replace('Unknown64.', 'Get_Unknown64().')), (TOP_REM, TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->'))],
+}

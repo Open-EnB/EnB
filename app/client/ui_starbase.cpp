@@ -926,8 +926,8 @@ void StarbaseInterface::One_Time()
 		Initialize();
 	}
 }
-static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship) { Matrix3D tm = ui->InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship"); ((SceneClass *)ui->UnknownB0->Unknown70.Peek())->Add_Render_Object(ship); ui->UnknownB0->Unknown70.Peek()->Add_Light_Environment(ship); ship->Set_Transform(tm); }	// device (D302): inline-helper, holds 0x6366A0 0x640360 (N21 2026-12-05: in place 0x6366A0 0 -> 83, 0x640360 0 -> 48, 0x6415B0 unchanged)	// the 'ship' block of 0x6366A0, 0x640360 and 0x6415B0 (its Matrix3D local one level deep: the client's ??_H, Row[3]'s Vector4() 0x468E70 cut out of line, in 0x6366A0 / 0x640360)  // NAME 1 neutral [ui 2, ship 2, tm 2]: the hangar ship put at the room model's 'ship' bone; a file helper with no client address (D10)
-// 0x6366A0 forms: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
+
+// 0x6366A0 forms: the ship block as a call to 0x63C4B0 (no caller in the client: its body is inlined in 0x6366A0, 0x640360 and 0x6415B0; it replaced the file helper Unknown_Show_Ship, FX1 2026-12-11) gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
 // 0x6366A0 (slot +0x58, the interface opened: the room's model in the view, the camera at the door the avatar came
 // through (or 'camera_3rd' on arrival), the ship and its animation in the hangar, the NPC slots, the parts, the fog)
 void StarbaseInterface::Activate()
@@ -965,7 +965,7 @@ void StarbaseInterface::Activate()
 	if (!Room) {
 		RenderObjClass *ship = Unknown184.Peek();
 		if (ship && !Unknown1AC) {
-			Unknown_Show_Ship(this, ship);
+			Unknown_63C4B0(ship, "ship");
 
 		}
 		char anim[32];
@@ -2868,8 +2868,8 @@ void StarbaseInterface::Unknown_63D1F0(int id, Matrix3D transform, int flags)
 // 0x63D280
 UIStarbaseUnknownCCClass *StarbaseInterface::Unknown_63D280(unsigned int id)
 {
-	UIStarbaseUnknownD4Map::iterator found = UnknownD4.find(id);	// NAME 2 builder
-	return(found != UnknownD4.end() ? (*found).second : NULL);	// (find inlined, its buckets' size() 0x644470 called)
+	UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);	// NAME 2 builder
+	if (found != UnknownD4.end()) return((*found).second); return(NULL);	// (find inlined, its buckets' size() 0x644470 called)
 }
 
 // 0x63D2F0
@@ -2980,7 +2980,7 @@ void StarbaseInterface::Unknown_63E2B0()
 	}
 }
 
-// NOT EXACT: 0x63DFE0, inline-budget (explain.py: 16 calls against 18; behaviour the client's; frame: 0x44 against the client's 0x54; N21 2026-12-05: the found avatar as a ternary lays the left-the-area return in place as the client, the target id read before the switch as the client's ecx (residue 55 -> 22); left: the two const_iterator conversions 0x6439B0 the client calls; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0), find called as the client's)
+// (0x63DFE0: the avatar through the inline layer 0x63D280 (no caller in the client): its find 0x643E60 and both const_iterator conversions 0x6439B0 out of line as the client, FO1 2026-12-11)
 // 0x63DFE0 (0x638390's frame: the symbol chat menu's chosen option for the avatar UnknownC0.C: 2 a chat to it, 3 a trade
 // (ACTION 20), 4 ACTION 10)
 void StarbaseInterface::Unknown_63DFE0()
@@ -2990,8 +2990,8 @@ void StarbaseInterface::Unknown_63DFE0()
 			Unknown1F8->Deactivate();
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
-		UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);	// NAME 2 builder
-		UIStarbaseUnknownCCClass *savatar = it != UnknownD4.end() ? (*it).second : NULL;	// NAME 2 builder
+		// (0x63D280, which has no caller in the client, inlined: its find and const_iterator conversions out of line)
+		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(UnknownC0.C);	// NAME 2 builder
 		if (savatar == NULL) {
 			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "The player you are interacting with has left the area.", 0);
 			Unknown1F8->Deactivate();
@@ -3466,7 +3466,7 @@ void StarbaseInterface::Unknown_640150()
 
 
 
-// (0x640360: the ship block through Unknown_Show_Ship gives the client's ??_H, the out-of-line Vector4 constructor 0x468E70, at its first copy only)
+// (0x640360: the ship block through Unknown_63C4B0 gives the client's ??_H, the out-of-line Vector4 constructor 0x468E70, at its first copy only)
 // 0x640360
 void StarbaseInterface::Unknown_640360()
 {
@@ -3487,7 +3487,7 @@ void StarbaseInterface::Unknown_640360()
 			Unknown_496DB0(Unknown184.Peek());
 			Unknown184->Set_LOD_Bias(100.0f);
 			RenderObjClass *ship = Unknown184.Peek();
-			Unknown_Show_Ship(this, ship);
+			Unknown_63C4B0(ship, "ship");
 
 
 
@@ -3646,7 +3646,7 @@ void StarbaseInterface::Unknown_6415B0()
 	RenderObjClass *ship = Unknown184.Peek();
 	int column = UnknownB0->Info->Style;
 	if (ship) {
-		Unknown_Show_Ship(this, ship);
+		Unknown_63C4B0(ship, "ship");
 
 	}
 	char anim[64];
@@ -3677,24 +3677,24 @@ void StarbaseInterface::Unknown_6415B0()
 static inline EnvironmentMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 
 
-static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// device (D302): inline-helper, holds 0x6439B0 (N21 2026-12-05: the find in place 0x63E770 8 -> 20 and the const_iterator conversion 0x6439B0 lost; with found->second the same)	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
-// NOT EXACT: 0x63E770, inline-budget (explain.py: frame 0x1C against 0x24; behaviour the client's; the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
+// (0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)
+// (0x63E770: earlier rounds' forms (a file-static find layer, dead size() reads, inline_depth, statement shapes) in docs/attempts/63E770)
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;	// NAME 2 builder
+	float time = WW3D::Get_Frame_Time();	// NAME 2 builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx)
+	time *= 0.001f;
 	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();	// NAME 1 neutral
 	while (it != UnknownEC.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder
 		entry->Time += time;
-		UIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, entry->ID);	// NAME 2 builder
-		if (found != UnknownD4.end() && (*found).second) {
-			AvatarClass *avatar = (*found).second->Avatar.Peek();	// NAME 2 builder
-			if (avatar->Unknown318.size() && entry->Time <= 10.0f) {
+		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(entry->ID);	// NAME 2 builder
+		if (savatar) {
+			if (savatar->Avatar->Unknown318.size() && entry->Time <= 10.0f) {
 				++it;
 				continue;
 			}
-			if (avatar->TeleportMode && entry->Time <= 10.0f) {
+			if (savatar->Avatar->TeleportMode && entry->Time <= 10.0f) {
 				++it;
 				continue;
 			}
@@ -3935,20 +3935,20 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAM
 
 
 
-
-// 0x641FA0's distance from the avatar to a gadget's model, 1..999 (five copies, each expanded in place: a macro)
-#define UNKNOWN_DISTANCE(gadget) \
-	if ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \
-		Vector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \
-		Vector3 apos = UnknownC0.D->Avatar->Get_Transform().Get_Translation(); \
-		int distance = (int)(apos - pos).Length(); \
-		if (distance > 999) { \
-			distance = 999; \
-		} else if (distance < 1) { \
-			distance = 1; \
-		} \
-		(gadget)->Set_Sort_Order(distance); \
+static inline void Sort_Gadget_By_Distance(StarbaseInterface *iface, GadgetClass *gadget)	// 0x641FA0's first four copies (the same code at each): the gadget's sort order by its model's distance from the avatar, 1..999  // NAME 2 builder [iface 2, gadget 2]
+{
+	if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && iface->UnknownC0.D->Avatar) {
+		Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();	// NAME 2 builder
+		Vector3 apos = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation();	// NAME 2 builder
+		int distance = (int)(apos - pos).Length();	// NAME 2 builder
+		if (distance > 999) {
+			distance = 999;
+		} else if (distance < 1) {
+			distance = 1;
+		}
+		gadget->Set_Sort_Order(distance);
 	}
+}
 
 // The same through a difference vector (the hash table's copy: its own x87 order)
 #define UNKNOWN_DISTANCE_2(gadget) \
@@ -3964,7 +3964,7 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAM
 		(gadget)->Set_Sort_Order(distance); \
 	}
 
-// NOT EXACT: 0x641FA0, inline-budget (the client calls hashtable::begin out of line, ours inlines it; this in edi, the gadget in ebx: the client's are swapped; SB1; N14 2026-12-05: the D4 walk through a const_iterator gives the client's frame 0x30, residue 69 -> 38)
+// NOT EXACT: 0x641FA0, register (FO1 2026-12-11: the four identical copies through Sort_Gadget_By_Distance and ++it give hashtable::begin out of line as the client, residue 38 -> 26; left: the D4 walk keeps this in ebx and the table in a slot where the client keeps the iterator in edi / ebx and reloads this, frame 0x34 against 0x30; an iterator in place of the const_iterator gives the frame but 29; docs/attempts/641FA0)
 // 0x641FA0
 void StarbaseInterface::Unknown_641FA0()
 {
@@ -3973,24 +3973,24 @@ void StarbaseInterface::Unknown_641FA0()
 		MeshInterfaceClass::Deactivate();
 		for (i = 0; i < 4; i++) {
 			GadgetClass *gadget = Unknown118[i];
-			UNKNOWN_DISTANCE(gadget)
+			Sort_Gadget_By_Distance(this, gadget);
 		}
 		if (Room == 0) {
 			GadgetClass *gadget = Unknown180;
-			UNKNOWN_DISTANCE(gadget)
+			Sort_Gadget_By_Distance(this, gadget);
 		}
 		for (i = 0; i < 4; i++) {
 			GadgetClass *gadget = UnknownF8[i];
-			UNKNOWN_DISTANCE(gadget)
+			Sort_Gadget_By_Distance(this, gadget);
 		}
 		for (i = 0; i < 14; i++) {
 			if (Unknown13C[i]) {
 				GadgetClass *gadget = Unknown13C[i]->Unknown14;
-				UNKNOWN_DISTANCE(gadget)
+				Sort_Gadget_By_Distance(this, gadget);
 			}
 		}
 		UIStarbaseUnknownD4Map::const_iterator it;	// NAME 2 builder
-		for (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {
+		for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
 			GadgetClass *gadget = savatar->Unknown14;

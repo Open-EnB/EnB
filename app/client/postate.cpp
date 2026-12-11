@@ -17,8 +17,8 @@ bool Unknown_B9489F = true;		// (the update period's lag: 0x716F70)  // NAME 1: 
 bool Unknown_B948A0 = true;		// (0x7179A0: continue from Unknown24)  // NAME 1: neutral (D10)
 bool Unknown_B948A1 = true;		// (0x7179A0: 0x712DB0 rather than 0x7125F0)  // NAME 1: neutral (D10)
 unsigned int State_Blend_Time;	// 0xBE71D4 (this object's .bss, right after its PermStringInit 0xBE71D0; CLIENT_SET_TIME 52 stores the round trip time in it)  // NAME 3 agree qwen+sonnet; was Unknown_BE71D4: neutral (D10)
+extern const float Unknown_B026CC = 150.0f;	// 0xB026CC, before 0xB026D0 in the object's .rdata; nothing in the client reads it  // NAME 1 neutral: never read
 const float Unknown_B026D0 = 150.0f;	// (0x716400 squares it)  // NAME 1: neutral (D10)
-
 
 
 

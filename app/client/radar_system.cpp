@@ -85,7 +85,7 @@ void RadarSystemClass::Clear_Paths(bool arg)
 
 // Loop 2 holds the client's three advance copies (0x7BCD22 invalid position, 0x7BCE96 !rdata, 0x7BCF0E loop end): the validity test is a bool local; tested directly in the if, VC6 keeps a zero register in ebx (N15)
 // @0x7BCA70
-void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *starmap, const RefCountPtr<RefCountClass> &scene)
+void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *starmap, const RefCountPtr<SceneClass> &scene)	// NAME 1 neutral [gutter 2, starmap 2, scene 2]
 {
 	GutterCount = 0;
 	if (!gutter && !starmap) {
@@ -531,7 +531,7 @@ bool RadarSystemClass::Should_Show_On_Starmap(RadarSystemDataCacheClass &data_ca
 }
 
 // @0x7BDD50
-void RadarSystemClass::Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<RefCountClass> &scene)
+void RadarSystemClass::Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<SceneClass> &scene)	// NAME 1 neutral [data_cache 2, scene 2]
 {
 	if (data_cache.Get_Navigation_Data()) {
 
@@ -544,7 +544,7 @@ void RadarSystemClass::Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, con
 		if (robj) {
 			if (data_cache.Is_In_Range()) {
 				if (!robj->Peek_Scene()) {
-					robj->Add((SceneClass *)scene.Peek());
+					robj->Add(scene.Peek());
 				}
 			} else if (robj->Peek_Scene()) {
 				robj->Remove();

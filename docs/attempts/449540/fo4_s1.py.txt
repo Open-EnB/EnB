@@ -1,0 +1,13 @@
+CLASS = 'FpTTClass'
+FUNC = 'Steer'
+FILE = 'app/shared/fp_tt.cpp'
+ADDRESS = 0x449540
+LENGTH = 0x77F
+REGIONS = {
+    'head': (0x449540, 0x4496E0),
+    'c1': (0x4496E0, 0x44990F),
+    'c2': (0x44990F, 0x449A0A),
+    'climb': (0x449A0A, 0x449B6E),
+    'tail': (0x449B6E, 0x449CBF),
+}
+FORMS = {'b': []}

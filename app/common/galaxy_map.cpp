@@ -367,7 +367,7 @@ int GalaxyMapGateClass::Get_Type() { return(GALAXY_MAP_GATE); }
 GalaxyMapGateClass::GalaxyMapGateClass() :
 	FromSectorID(0),
 	ToSectorID(0),
-	Unknown14(UniqueDesignIDLookupClass::INVALID_ID)
+	Unknown14(Unknown_AECC44[0])
 {
 }
 
@@ -385,7 +385,7 @@ void GalaxyMapGateClass::Read(LinearBuffer *buffer)
 	buffer->Read(&GalaxyMapID, 4);
 	buffer->Read(&FromSectorID, 4);
 	buffer->Read(&ToSectorID, 4);
-	Unknown14 = UniqueDesignIDLookupClass::INVALID_ID;
+	Unknown14 = Unknown_AECC44[0];
 }
 
 // 0x838BD0
@@ -612,7 +612,7 @@ void GalaxyMapStarbaseIteratorClass::First()
 **	which precedes it, yet kept: no caller), Set (no caller) and Read / Write, the class's inline
 **	virtuals emitted between them: the system 0x837C70-0x838320, the sector 0x8383B0-0x8388E0, the
 **	gate 0x838970-0x838BD0 and the starbase 0x838C20-0x8390C0; galaxy_map.cpp's own functions run
-**	to 0x8390C0. The gate's Unknown14 starts as UniqueDesignIDLookupClass::INVALID_ID (0xAECC44, read
+**	to 0x8390C0. The gate's Unknown14 starts as Unknown_AECC44[0] (0xAECC44, read
 **	from memory: hence that header); the sector's Set takes a sixth argument it never reads.
 **
 **	After the starbase, the four iterators (GM2): for Systems / Sectors / Gates / Starbases a

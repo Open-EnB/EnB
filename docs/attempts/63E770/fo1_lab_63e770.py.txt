@@ -1,0 +1,49 @@
+HYPOTHESIS = 'FO1 run 2026-12-11 (lab_63e770): statement shapes without the Find_Entry layer change the inline budget so that only end()s const_iterator conversion 0x6439B0 goes out of line'
+CLASS = 'StarbaseInterface'
+FUNC = 'Unknown_63E770'
+ADDRESS = 0x63E770
+LENGTH = 0x121
+FILE = 'app/client/ui_starbase.cpp'
+PRE = ('static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }\n')
+
+FIND = ('= Find_Entry(UnknownD4, entry->ID);', '= UnknownD4.find(entry->ID);')
+TWO = ('\t\t\tif (avatar->Unknown318.size() && entry->Time <= 10.0f) {\n'
+       '\t\t\t\t++it;\n'
+       '\t\t\t\tcontinue;\n'
+       '\t\t\t}\n'
+       '\t\t\tif (avatar->TeleportMode && entry->Time <= 10.0f) {\n'
+       '\t\t\t\t++it;\n'
+       '\t\t\t\tcontinue;\n'
+       '\t\t\t}\n')
+ONE_OR = ('\t\t\tif (avatar->Unknown318.size() && entry->Time <= 10.0f || avatar->TeleportMode && entry->Time <= 10.0f) {\n'
+          '\t\t\t\t++it;\n'
+          '\t\t\t\tcontinue;\n'
+          '\t\t\t}\n')
+ONE_LINE = ('\t\t\tif (avatar->Unknown318.size() && entry->Time <= 10.0f) { ++it; continue; }\n'
+            '\t\t\tif (avatar->TeleportMode && entry->Time <= 10.0f) { ++it; continue; }\n')
+NOBRACE = ('\t\t\tif (avatar->Unknown318.size() && entry->Time <= 10.0f)\n'
+           '\t\t\t\t{ ++it; continue; }\n'
+           '\t\t\tif (avatar->TeleportMode && entry->Time <= 10.0f)\n'
+           '\t\t\t\t{ ++it; continue; }\n')
+IT_POST = ('++it;', 'it++;')
+TEST = '\t\tif (found != UnknownD4.end() && (*found).second) {\n'
+NEST = ('\t\tif (found != UnknownD4.end()) {\n\t\t\tif ((*found).second) {\n')
+WHILE = ('\twhile (it != UnknownEC.end()) {\n')
+FOR = ('\tfor (; it != UnknownEC.end(); ) {\n')
+
+def rep_all(old, new):
+    return ('@ALL', old, new)
+
+FORMS = {
+    'plain': [FIND],
+    'or_one': [FIND, (TWO, ONE_OR)],
+    'or_one_layer': [(TWO, ONE_OR)],
+    'oneline': [FIND, (TWO, ONE_LINE)],
+    'for_loop': [FIND, (WHILE, FOR)],
+    'it_post_or': [FIND, (TWO, ONE_OR.replace('++it;', 'it++;'))],
+    'nest': [FIND, (TEST, NEST), ('\t\tUnknown_63D060(entry->ID);', '\t\t}\n\t\tUnknown_63D060(entry->ID);')],
+    'nest_or': [FIND, (TWO, ONE_OR), (TEST, NEST), ('\t\tUnknown_63D060(entry->ID);', '\t\t}\n\t\tUnknown_63D060(entry->ID);')],
+    'arrow_or': [FIND, (TWO, ONE_OR), ('(*found).second->Avatar', 'found->second->Avatar'), ('&& (*found).second)', '&& found->second)')],
+    'empty_or': [FIND, (TWO, ONE_OR.replace('avatar->Unknown318.size()', '!avatar->Unknown318.empty()'))],
+    'empty_two': [FIND, (TWO, TWO.replace('avatar->Unknown318.size()', '!avatar->Unknown318.empty()'))],
+}

@@ -2070,7 +2070,7 @@ void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (s
 	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && CameraManager->Get_Player_Chase_Camera_Module()->Get_Unknown34()) {
 		scene = MainView->Unknown_78();
 	}
-	Bridge->Set_Scene(Create_Peek((RefCountClass *)scene));
+	Bridge->Set_Scene(Create_Peek((SceneClass *)scene));
 }
 
 // 0x744D80 (out of line for 0x6B58A0, auto-inlined into 0x7436A0's camera keys; Init has the block written out). Unknown12B0 (one DurationClass) set through its Time: the conversion (the constructor and the template's user operator=) makes this too heavy to inline four times into 0x7436A0 as the client does; Init and ctrngadg assign through it (their high half from xor reg, reg, as the client's). The mode through SpaceClientOptionsClass::Get_Current_Camera_Mode(): 0x7436A0's case-3 copy reads it through this+0x1150
@@ -3332,7 +3332,8 @@ bool SpaceClientClass::Unknown_749A70(const char *text)
 
 
 
-// NOT EXACT: shape (explain.py): 822 against 818 instructions, one region: the words-fail return(true) keeps its own ~channel (4 rows) where the client jumps back into the /rad message's (0x74A68C jmp 0x74A5A4); with plain return(true) in both messages VC6 joins it but keeps the shared tail in the join message, not the /rad one (818 rows, order-only). valid / monitoring leave no code (VC6 threads constant flags): they stand for whatever control flow put the join check before the /rad test in the source (the client's literal order: 'Not monitoring that channel.' 0xB99E90 lies between 'Enforcers' 0xB99EB4 and '/rad' 0xB99E88) and the return(false) between the /rad message and the send part (0x74A5BF)
+
+
 // 0x749ED0 (0x74ABC0): the channel lines '/gen /ooc /mkt /new /jen /ter /pro /exp /tra /war /sen /def /enf <message>'
 // (each when its 'Channel_*' option is on) and '/rad' (the chat panel's private channel); the channel goes in the packet's +0x24 string (0x74A789)
 bool SpaceClientClass::Unknown_749ED0(const char *text)
@@ -3340,7 +3341,6 @@ bool SpaceClientClass::Unknown_749ED0(const char *text)
 	OptionManagerClass *options = OptionManagerClass::Instance;
 	std::string channel = "";
 	bool valid = true;
-	bool monitoring = true;
 	if (strncmp(text, "/gen", 4) == 0) {
 		if (text[4] != '\0' && text[4] != ' ') goto invalid;
 		if (options->Get_Bool("Channel_General")) channel = "General";
@@ -3383,20 +3383,20 @@ bool SpaceClientClass::Unknown_749ED0(const char *text)
 	} else {
 		valid = false;
 	}
-	if (valid) {
-		if (channel.length() == 0) {
-			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring that channel.", 0);
-			monitoring = false;
+	if (!valid) {
+		if (strncmp(text, "/rad", 4) == 0 && (text[4] == '\0' || text[4] == ' ')) {
+			channel = ChatPanel->Unknown_5682C0();
+			if (channel.length() == 0) {
+				Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring a private channel.", 0);
+				return(true);
+			}
+			valid = true;
 		}
-	} else if (strncmp(text, "/rad", 4) == 0 && (text[4] == '\0' || text[4] == ' ')) {
-		channel = ChatPanel->Unknown_5682C0();
-		if (channel.length() == 0) {
-			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring a private channel.", 0);
-			monitoring = false;
-		}
-		valid = true;
+	} else if (channel.length() == 0) {
+		Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring that channel.", 0);
+		return(true);
 	}
-	if (!monitoring) return(true);
+
 	if (!valid) {
 invalid:
 		return(false);

@@ -19,12 +19,12 @@ struct PaletteImageClass {	// NAME 3 agree qwen+sonnet; was Unknown848450Struct:
 	}
 };
 
-std::vector<PaletteImageClass *> Public_Palettes;
-std::vector<PaletteImageClass *> Secret_Palettes;
+std::vector<PaletteImageClass *> PaletteManagerClass::Public_Palettes;  // NAME 2 builder: palette_public.ini's PAL%02d images
+std::vector<PaletteImageClass *> PaletteManagerClass::Secret_Palettes;  // NAME 2 builder: palette_secret.ini's PAL%02d images
 
 static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes);	// NAME 3 agree qwen+sonnet; was Unknown_848450: neutral (D10)
 
-void Load_Palettes(void)
+void PaletteManagerClass::Init(void)
 {
 	Public_Palettes.clear();
 	Secret_Palettes.clear();
@@ -76,7 +76,7 @@ static void Load_Palette_Image(const char *filename, std::vector<PaletteImageCla
 	palettes.push_back(image);
 }
 
-void Unknown_848810(void)
+void PaletteManagerClass::Shutdown(void)
 {
 	Public_Palettes.clear();
 	Secret_Palettes.clear();
@@ -125,7 +125,7 @@ static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, Vect
 
 
 
-void Sample_Public_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 2 builder [palette 5 assert, u 2, v 2, rgb 5 assert]; was Unknown_8488A0
+void PaletteManagerClass::Sample_Public_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 2 builder [palette 5 assert, u 2, v 2, rgb 5 assert]; was Unknown_8488A0
 {
 	FAIL_IF(!rgb) return;
 	FAIL_IF(palette < 0) return;
@@ -134,7 +134,7 @@ void Sample_Public_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 
 }
 
 
-void Sample_Secret_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 2 builder [palette 5 assert, u 2, v 2, rgb 5 assert]; was Unknown_848A10
+void PaletteManagerClass::Sample_Secret_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 2 builder [palette 5 assert, u 2, v 2, rgb 5 assert]; was Unknown_848A10
 {
 	FAIL_IF(!rgb) return;
 	FAIL_IF(palette < 0) return;
@@ -147,9 +147,9 @@ void Sample_Secret_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 
 **	- Client object: e:\build\beta\G\app\Common\pal_mgr.cpp (0x848130-0x848C61), after
 **	  unknown_847d20.cpp's <string> ctype guard (0x848100) and before relationship.cpp (0x848C80) and prof.cpp (0x848CA0-0x848FA0).
 **	- 0x848130 / 0x8481C0: Public_Palettes / Secret_Palettes static initialisers (.CRT$XCU).
-**	- 0x848250: Load_Palettes (reads palette_public.ini and palette_secret.ini PAL%02d Image entries).
+**	- 0x848250: PaletteManagerClass::Init (was Load_Palettes; reads palette_public.ini and palette_secret.ini PAL%02d Image entries).
 **	- 0x848450: Load_Palette_Image (static helper; asserts on lines 68, 69, 70, 74).
-**	- 0x848810: Unknown_848810 (clears Public_Palettes and Secret_Palettes).
+**	- 0x848810: PaletteManagerClass::Shutdown (clears Public_Palettes and Secret_Palettes).
 **	- 0x8488A0 / 0x848A10: Unknown_8488A0 / Unknown_848A10 (sample RGB from Public_Palettes /
 **	  Secret_Palettes; asserts on lines 130-132, 139-141).
 **	- 0x848B80, 0x848BB0, 0x848BD0, 0x848C10, 0x848C50: std::vector<PaletteImageClass *>

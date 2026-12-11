@@ -354,8 +354,8 @@ void TalkTreeInterface::Change_View(UIViewClass *view, bool arg)
 	}
 }
 
-static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v) { v.erase(v.begin(), v.end()); }	// device (D302): inline-helper, holds 0x64F070	// NAME 3 agree qwen+sonnet [v 1]: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070
-// NOT EXACT: 0x64CC90 (Unknown_90: inline-budget: the client calls the NpcSoundFileName erase's _Split and _Eos and inlines the assign's _Eos, ours the reverse; frame 8 vs the client's 4)
+
+// 0x64CC90
 void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 
@@ -396,11 +396,11 @@ void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 	if (!Active && !ActiveUI) {
 		Activate();
 	}
-	Clear_Responses(Responses);
+	Responses.clear();
 	packet->Swap_Responses(Responses);
-	NPCTextSplit->Split_String(packet->NPCSay.c_str(), (float)NPCLineWidth, 0);
-	if (NPCSpeechHandle) { NPCSpeechHandle->Stop(true); NPCSpeechHandle = NULL; } NpcSoundFileName.erase();	// Unknown_64E640, written inline
-	NpcSoundFileName = packet->NPCSoundFileName;
+	NPCTextSplit->Split_String(packet->Get_NPC_Say().c_str(), (float)NPCLineWidth, 0);
+	Unknown_64E640();
+	NpcSoundFileName = packet->Get_NPC_Sound_File_Name();
 	Unknown_64DB20(true);
 }
 

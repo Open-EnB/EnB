@@ -480,11 +480,10 @@ bool SplineDatabaseClass::Get_Curve(const char *spline_name, Curve1DClass **curv
 	if (entry == NULL) {
 		return false;
 	}
-	*curve = entry->Curve;
+	*curve = entry->Get_Curve();
 	return true;
 }
 
-// NOT EXACT 0x485440: inline-budget (the client calls HashListClass::Find out of line for _G only)
 bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)
 {
 	char *name = new char[strlen(base_name) + 3];
@@ -494,28 +493,29 @@ bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass *
 	strcpy(name, base_name);
 	strcat(name, "_R");
 	char *suffix = &name[strlen(name) - 1];
-	SplineEntryClass *entry = Find(name);
+	bool found = false;	// NAME 2 builder
+	SplineEntryClass *entry = Find(name);	// NAME 2 builder
 	if (entry != NULL) {
-		*r = entry->Curve;
-		*suffix = 'G';
-		entry = Find(name);
-		if (entry != NULL) {
-			*g = entry->Curve;
-			*suffix = 'B';
-			entry = Find(name);
-			if (entry != NULL) {
-				*b = entry->Curve;
-				delete [] name;
-				return true;
-			}
-		}
+		*r = entry->Get_Curve();
+		found = true;
+	}
+	if (!found) {
+		delete [] name;
+		return false;
+	}
+	*suffix = 'G';
+	if (!Get_Curve(name, g)) {
+		delete [] name;
+		return false;
+	}
+	*suffix = 'B';
+	if (!Get_Curve(name, b)) {
+		delete [] name;
+		return false;
 	}
 	delete [] name;
-	return false;
+	return true;
 }
-
-
-
 
 
 
@@ -890,7 +890,7 @@ bool SplineDatabaseClass::Create_Hermite_Color(const char *base_name, const char
 
 
 
-// 0x486200: one dead KeyNames.Count() read right after the inlined Entries.Add site (D272) puts its nested Add(node) out of line, as the client calls it
+// 0x486200: Set_Alpha / Set_Beta on SplineEntryClass push Alpha's HashListClass::Find out of line without dead code, keeping DataNode::DataNode() inline (GenericNode::GenericNode at 0x4863AB)
 bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve)
 {
 	G_ASSERT(spline_name); G_ASSERT(alpha_clr); G_ASSERT(beta_clr);
@@ -907,9 +907,9 @@ bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *desc
 	if (entry->Curve == NULL) {
 		return false;
 	}
-	entry->Alpha = Find(alpha_clr);
-	entry->Beta = Find(beta_clr);
-	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) { KeyNames.Count();
+	entry->Set_Alpha(Find(alpha_clr));
+	entry->Set_Beta(Find(beta_clr));
+	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {
 		delete entry;
 		return false;
 	}

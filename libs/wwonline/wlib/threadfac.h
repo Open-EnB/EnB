@@ -48,7 +48,7 @@
 #ifdef THREADFAC_CODE
   // This is the fake thread entry point for functions
   #ifdef _WIN32
-    static void __cdecl threadFuncLauncher(void *temp);
+    void __cdecl threadFuncLauncher(void *temp);
   #else  // UNIX
     static void *threadFuncLauncher(void *temp);
   #endif
@@ -124,7 +124,7 @@ class Runnable
 #endif
 
 // EnB: Lines 48-62 at the freeze (#ifdef THREADFAC_CODE): E&B's launchers are _beginthread's void __cdecl
-//       (threadFuncLauncher 0x8B53A0 static, threadClassLauncher 0x8B53D0 non-static), not _beginthreadex's
+//       (threadFuncLauncher 0x8B53A0 and threadClassLauncher 0x8B53D0 non-static: the client thunks both, 0x405E9D is threadFuncLauncher's), not _beginthreadex's
 //       static unsigned __stdcall.
 // EnB: Lines 100-121 at the freeze (class Runnable): E&B's revision of Runnable (the client's threadfac.cpp object 0x8B52D0-0x8B5500):
 //       ThreadCount_ and CritSec_ are per-instance members at +0x04 / +0x08

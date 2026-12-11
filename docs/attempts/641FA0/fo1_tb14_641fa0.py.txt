@@ -1,0 +1,32 @@
+import itertools
+HYPOTHESIS = ('FO1 b14: 0x641FA0 on the helper form (begin out of line as the client, residue 26): the D4 walk\'s '
+              'register tie (ours keeps this in ebx and the table in a slot, the client the reverse) and frame 0x34 '
+              'against 0x30 through the walk\'s iterator / pair / avatar forms')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+D = '\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n'
+F = '\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {\n'
+S = '\t\t\tUIStarbaseUnknownCCClass *savatar = (*it).second;\t// NAME 2 builder\n'
+M2T = "\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n\t\tVector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos; \\\n"
+FORMS = {}
+for itk, decl, m2peek, arrow in itertools.product(['c', 'i'], ['sep', 'top'], [0, 1, 2], [0, 1]):
+    hunks = []
+    d = D if itk == 'c' else D.replace('::const_iterator', '::iterator')
+    if decl == 'sep':
+        if itk == 'i':
+            hunks.append((D, d))
+    else:
+        hunks.append((D, '\n'))
+        A = '\tint i;\n\tif (UnknownC0.D->Avatar) {\n\t\tMeshInterfaceClass::Deactivate();\n'
+        hunks.append((A, A.replace('\tint i;\n', '\tint i; ' + d.strip('\t'))))
+    if m2peek == 1:
+        hunks.append((M2T, M2T.replace('UnknownC0.D->Avatar) {', 'UnknownC0.D->Avatar.Peek()) {')))
+    elif m2peek == 2:
+        hunks.append((M2T, M2T.replace('UnknownC0.D->Avatar->Get', 'UnknownC0.D->Avatar.Peek()->Get')))
+    if arrow:
+        hunks.append((F + S, F + S.replace('(*it).second', 'it->second')))
+    name = '%s_%s_m%d_a%d' % (itk, decl, m2peek, arrow)
+    if hunks:
+        FORMS[name] = hunks

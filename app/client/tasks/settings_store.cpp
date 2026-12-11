@@ -30,7 +30,7 @@ inline BrowserInfoStruct::BrowserInfoStruct() :
 	Url("")
 {
 }
-
+extern const int Unknown_B07328[3] = { 5400, 6900, 900 };	// 0xB07328, after the prime list 0xB072B8: the check intervals in seconds (90, 115, 15 minutes); no reader  // NAME 1 neutral: never read
 // @0x7C9F00
 inline BrowserInfoStruct::BrowserInfoStruct(int id, const char *name, const char *url, int options, int update_ticks) :
 	Id(id),

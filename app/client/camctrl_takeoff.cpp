@@ -127,7 +127,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 	Unknown0C->Update_Camera(pos, rot);
 	unsigned int elapsed = Client->CurrentTime - Unknown10;
 	if (elapsed < 2000) {
-		float t = (float)elapsed * 0.0005f;
+		float t = (float)elapsed / 2000.0f;	// NAME 1 neutral: a time fraction, its use not named
 		Quaternion q;
 		Slerp(q, StartRotation, EndRotation, t * t);
 		Matrix3D tm = Build_Matrix3D(q);

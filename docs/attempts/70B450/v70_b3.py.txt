@@ -1,0 +1,19 @@
+HYPOTHESIS = ('FO2 batch 3 on 0x70B450: the inlined test 0x70B3D0 spends the budget that decides assign vs the colour copy; '
+              'forms of 0x70B3D0\'s own body (a result flag, a type local, break + return) with its standalone code unchanged '
+              'change its source cost')
+FILE = 'app/client/co_player_relationship.cpp'
+SYMBOL = ''
+ADDRESS = 0x70B450
+
+OLD = ('\tswitch (object->Type) { case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC: case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_GATE: case OBJECT_TYPE_STARBASE: case OBJECT_TYPE_TURRET: case OBJECT_TYPE_UNKNOWN_33: return(false); }\n'
+       '\treturn(true);\n')
+CASES = 'case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC: case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_GATE: case OBJECT_TYPE_STARBASE: case OBJECT_TYPE_TURRET: case OBJECT_TYPE_UNKNOWN_33:'
+
+FORMS = {
+    'result_flag': [(OLD, '\tbool result = true; switch (object->Type) { ' + CASES + ' result = false; break; }\n\treturn(result);\n')],
+    'result_flag2': [(OLD, '\tbool result = true; switch (object->Type) { ' + CASES + ' result = false; }\n\treturn(result);\n')],
+    'type_local': [(OLD, '\tint type = object->Type; switch (type) { ' + CASES + ' return(false); }\n\treturn(true);\n')],
+    'break_ret': [(OLD, '\tswitch (object->Type) { ' + CASES + ' return(false); default: break; }\n\treturn(true);\n')],
+    'ret_default_false': [(OLD, '\tswitch (object->Type) { ' + CASES + ' break; default: return(true); }\n\treturn(false);\n')],
+    'result_false_flag': [(OLD, '\tbool result = false; switch (object->Type) { ' + CASES + ' break; default: result = true; }\n\treturn(result);\n')],
+}

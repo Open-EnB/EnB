@@ -91,7 +91,7 @@ public:
 };
 
 // One COLOR-n / EFFECT-n section of the font ini files (FontDatabaseClass::Colors / Effects; FontSys's effects
-// read them, unknown_6ca0c0.cpp, unknown_6cce60.cpp). Defined once (audit 2026-11-29, item #2), here and not in fontdatabase.h:
+// read them, unknown_6ca0c0.cpp). Defined once (audit 2026-11-29, item #2), here and not in fontdatabase.h:
 // retail's unknown_6ca0c0 object, which reads both, has no <string> initialiser (IMD2, 2026-12-09).
 struct ColorInfoStruct  // NAME 3 agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes)
 {

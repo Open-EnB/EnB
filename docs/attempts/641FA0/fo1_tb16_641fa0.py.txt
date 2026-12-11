@@ -1,0 +1,31 @@
+import itertools
+HYPOTHESIS = ('FO1 b16: 0x641FA0 (26, the D4 walk\'s registers): the fifth copy through an inline function too (the same '
+              'one, or a second with the difference-vector body of 0x63BB10), so this reaches it as a parameter as the '
+              'client\'s reload from its slot suggests')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+G = '\t\t\tGadgetClass *gadget = savatar->Unknown14;\n\t\t\tUNKNOWN_DISTANCE_2(gadget)\n'
+D = '\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n'
+F = '\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {\n'
+HEAD = '// NOT EXACT: 0x641FA0'
+H2 = ('static inline void Sort_Gadget_By_Distance_2(StarbaseInterface *iface, GadgetClass *gadget) { '
+      'if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && iface->UnknownC0.D->Avatar) { '
+      'Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation(); '
+      'Vector3 diff = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos; '
+      'int distance = (int)diff.Length(); '
+      'if (distance > 999) { distance = 999; } else if (distance < 1) { distance = 1; } '
+      'gadget->Set_Sort_Order(distance); } }\n')
+H2S = H2.replace('(int)diff.Length()', '(int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z)')
+FORMS = {}
+for kind, itk in itertools.product(['h1', 'h2', 'h2s'], ['c', 'i']):
+    h = []
+    if kind == 'h1':
+        h.append((G, '\t\t\tGadgetClass *gadget = savatar->Unknown14;\n\t\t\tSort_Gadget_By_Distance(this, gadget);\n'))
+    else:
+        h.append((HEAD, (H2 if kind == 'h2' else H2S) + HEAD))
+        h.append((G, '\t\t\tGadgetClass *gadget = savatar->Unknown14;\n\t\t\tSort_Gadget_By_Distance_2(this, gadget);\n'))
+    if itk == 'i':
+        h.append((D + F, (D + F).replace('::const_iterator', '::iterator')))
+    FORMS['%s_%s' % (kind, itk)] = h

@@ -1,7 +1,5 @@
 {
- "ambiguous": [
-  "0x64EFC0"
- ],
+ "ambiguous": [],
  "copy": "reconstructed",
  "description": "CharacterViewClass, the front end's view (charview.cpp's __FILE__ 0xB8D9C4, asserts lines 505-1285; client 0x678450-0x67D300, vtable 0xAFBD5C; LoginTaskClass::Create_Character_View 0x769D60 makes it; run PR #140, CV): the constructor 0x678450, Unknown_04 0x678B70, the mode's screen 0x679160, Shutdown 0x679510, the frame 0x679930 and the small members written functional for the POC client (D64)",
  "expected": {},
@@ -48,6 +46,7 @@
   "0x551270",
   "0x577940",
   "0x6191F0",
+  "0x64EFC0",
   "0x678450",
   "0x6787E0",
   "0x678800",
@@ -168,6 +167,7 @@
   "0x551270",
   "0x577940",
   "0x6191F0",
+  "0x64EFC0",
   "0x6787E0",
   "0x678800",
   "0x679820",

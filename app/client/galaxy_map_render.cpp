@@ -820,7 +820,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local; left: the insert's converting constructor (inline in the client, 0x7A9078) and the sector render's release at the continue (0x7A9054), the stale loops' eax / ecx / edx naming (see attempts.csv)
+// NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local, the update insert as insert(end(), render) (one inline layer below push_back: 42 -> 39; the client calls insert 0x7AF200); left: the insert's converting constructor (inline in the client, 0x7A9078) and the sector render's release at the continue (0x7A9054), the stale loops' eax / ecx / edx naming (see attempts.csv)
 
 
 
@@ -896,7 +896,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
 		}
 		if (render->Needs_Update()) {
-			UpdateList.push_back(render);
+			UpdateList.insert(UpdateList.end(), render);
 		}
 
 
@@ -1696,7 +1696,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 	return(Line);
 }
 
-// NOT EXACT: masked 51, frame 0x64 against the client's 0x68 (49 and 0x68 with a dead Peek_RObj() before line, removed under D302; attempts.py 0x7AD090); inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
+// NOT EXACT: masked 48, frame 0x64 against the client's 0x68 (47 and 0x68 with the client's Peek_RObj() call before line, removed under D302; attempts.py 0x7AD090); inline-budget (the named scene and colour results give the client's inline else Set_Justify, called Change_Color and cross-jumped 0x6CE7D0 tails; the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
 
 
 
@@ -1728,8 +1728,8 @@ float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra,
 			name->Set_Justify(0, 3);
 		}
 		name->Set_Transform(tm);
-		Vector3 color; name->Change_Color(To->Get_Color(color, false));	// NAME 2 builder [color 2]
-		if (!name->Peek_Scene()) { name->Add(Line->Peek_Scene()); }
+		Vector3 color; const Vector3 &to_color = To->Get_Color(color, false); name->Change_Color(to_color);	// NAME 2 builder [color 2, to_color 2]: the far sector's colour
+		if (!name->Peek_Scene()) { SceneClass *scene = Line->Peek_Scene(); name->Add(scene); }	// NAME 2 builder
 		name->Unknown_6CE7D0(0);
 	} else {
 		name->Unknown_6CE7D0(2);
@@ -1836,7 +1836,7 @@ float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
 
 
 
-static float Unknown_7ADF80(const Vector2 &p, const Vector2 &a, const Vector2 &b);
+float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b);	// external: 0x7ADBC2 calls it through the thunk 0x414F51	// NAME 2 builder [p 2, a 2, b 2]; was Unknown_7ADF80
 // The distance of p from the line a-b (the 2D cross product's side in *side), or from a when a == b
 static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// device (D302): inline-helper, holds 0x7AD850 0x7ADF80 0x577940 (written out at its one site, DV1)	// NAME 3 agree qwen+sonnet [p 2, a 2, b 2, side 2]; was Unknown_Distance: what it computes
 {
@@ -1847,7 +1847,7 @@ static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const V
 		*side = 0.0f;
 		return(Vector2(p.X - a.X, p.Y - a.Y).Length());
 	}
-	*side = Unknown_7ADF80(p, a, b);
+	*side = Line_Side(p, a, b);
 	return(fabs(*side / len));
 }
 
@@ -1927,7 +1927,7 @@ void GalaxyMapRenderGateClass::Unknown_7AD850(const Vector3 &point)
 }
 
 // 0x7ADF80: the 2D cross product of p - b and a - b (called, not inlined)
-static float Unknown_7ADF80(const Vector2 &p, const Vector2 &a, const Vector2 &b)	// NAME 1: what it computes
+float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b)	// NAME 2 builder [p 2, a 2, b 2]; was Unknown_7ADF80: what it computes
 {
 	return((a.Y - b.Y) * (p.X - b.X) - (p.Y - b.Y) * (a.X - b.X));
 }

@@ -1,0 +1,19 @@
+HYPOTHESIS = ("0x4CFB00 on the nested form (res 43): the client calls ExprMathEvalClass<int>'s ctor out of line; an "
+              "explicit ExprMathEvalClass ctor / a body-assigning ExprMathConstantClass ctor (expr_math_eval_impl.h, "
+              "trial only) to see whether the remaining layout follows the inline pressure")
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+H = 'app/shared/expr/expr_math_eval_impl.h'
+D_OLD = "\tvirtual ~ExprMathEvalClass() {}"
+D_NEW = "\tExprMathEvalClass() {} virtual ~ExprMathEvalClass() {}"
+C_OLD = "\tExprMathConstantClass(T value) : m_value(value) {}"
+C_NEW = "\tExprMathConstantClass(T value) { m_value = value; }"
+FORMS = {
+    'nop': [NOP],
+    'eval_ctor': [NOP, (H, D_OLD, D_NEW)],
+    'const_body': [NOP, (H, C_OLD, C_NEW)],
+    'both': [NOP, (H, D_OLD, D_NEW), (H, C_OLD, C_NEW)],
+}

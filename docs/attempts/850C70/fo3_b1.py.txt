@@ -1,0 +1,19 @@
+HYPOTHESIS = ('FO3 batch 1 on 0x850C70 (register ranking: the client i ebx / n edi / len in its slot): one inline layer '
+              'less at the queue append (insert(end(), m), the client calls insert(it, 1, x) 0x... as push_back does) and '
+              'at the sequenced erase, as tonight\'s 0x7A8B70 insert(end(), x) cut: the layer count moves VC6\'s weights')
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::write'
+ADDRESS = 0x850C70
+
+PB = ('\t\tc->Queue.push_back(m);\n\t\tc->MessageCount++;\n', '\t\tc->Queue.insert(c->Queue.end(), m);\n\t\tc->MessageCount++;\n')
+PB2 = ('\t\tc->Queue.push_back(m);\n\t\tc->MessageCount++;\n', '\t\tc->Queue.insert(c->Queue.end(), 1, m);\n\t\tc->MessageCount++;\n')
+TM = ('\t\tc->LastWrite = (unsigned int)time(0);\n\n\t\tQueuedMessageCount++;\n', '\t\tc->LastWrite = (unsigned int)time(NULL);\n\n\t\tQueuedMessageCount++;\n')
+MC = ('\t\tif (c->MessageCount == 0) {\n\t\t\tm.Flags |= CordMessage::FIRST;\n', '\t\tif (!c->MessageCount) {\n\t\t\tm.Flags |= CordMessage::FIRST;\n')
+FOR = ('\tfor (int i = 0; i < n; i++) {\n\t\tm.Seq = c->NextSeq++;\n', '\tfor (int i = 0; i < n; ++i) {\n\t\tm.Seq = c->NextSeq++;\n')
+
+FORMS = {
+    'ins': [PB],
+    'ins1': [PB2],
+    'ins_for': [PB, FOR],
+    'ins_mc': [PB, MC],
+}

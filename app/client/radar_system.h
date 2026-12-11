@@ -26,7 +26,7 @@ class NavigationListClass;
 class StarmapPIPClass;
 class RadarSystemClass;
 class RadarSystemDataCacheClass;
-class RefCountClass;
+class SceneClass;
 
 // The radar's watch of a client object (vtable 0xB06858)
 class RadarSystemWatchClass : public ObjectWatchClass	// NAME 1: neutral (D10)
@@ -49,14 +49,14 @@ public:
 	void Clear_Paths(bool arg);						// 0x7BCA40 (the main view's slot +0x18): both paths cleared  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_7BCA40: never read
 	bool Unknown_7BD980();								// 0x7BD980: the warp path is built
 	const NavigationListClass &Get_Target_Path();		// 0x7BD960	// NAME 3 agree qwen+sonnet; was Unknown_7BD960
-	void Unknown_7BCA70(GutterRadarClass *object, StarmapPIPClass *arg, const RefCountPtr<RefCountClass> &scene);	// 0x7BCA70 (the main view's 0x512A00, every frame)  // NAME 2 [object, arg, scene]: the gutter, the starmap, the scene
+	void Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *starmap, const RefCountPtr<SceneClass> &scene);	// 0x7BCA70 (the main view's 0x512A00, every frame)  // NAME 1 neutral [gutter 2, starmap 2, scene 2]: the radar's per-frame update, the name not shown
 
 	ClientObjectClass *Get_Next_Starmap_Object();				// 0x7BD4C0: the next object on the starmap after the target	// NAME 3 agree qwen+sonnet; was Unknown_7BD4C0
 	ClientObjectClass *Get_Previous_Starmap_Object();				// 0x7BD5D0: the one before it	// NAME 3 agree qwen+sonnet; was Unknown_7BD5D0
 	void Set_Hover(ClientObjectClass *hover);		// 0x7BD860  // NAME 3 agree qwen+sonnet [hover 2 builder]; was Unknown_7BD860: what it sets
 	bool Should_Show_In_Gutter(RadarSystemDataCacheClass &data_cache);	// 0x7BDBF0: shows in the gutter  // NAME 3 agree qwen+sonnet [data_cache 3 agree]; was Unknown_7BDBF0: as the gutter's Update
 	bool Should_Show_On_Starmap(RadarSystemDataCacheClass &data_cache);	// 0x7BDC70: shows on the starmap  // NAME 3 agree qwen+sonnet [data_cache 3 agree]; was Unknown_7BDC70: as the gutter's Update
-	void Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<RefCountClass> &scene);	// 0x7BDD50  // NAME 3 agree qwen+sonnet [data_cache, scene 2 builder]; was entry: as 0x7BCA70's
+	void Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<SceneClass> &scene);	// 0x7BDD50  // NAME 3 agree qwen+sonnet [data_cache 3, scene 2]; was entry: as 0x7BCA70's
 
 	SpaceClientClass *Client;									// +0x00 (the G_ASSERT's name)
 	RadarSystemWatchClass Hover;						// +0x04  // NAME 2: 0x7BD860 sets it

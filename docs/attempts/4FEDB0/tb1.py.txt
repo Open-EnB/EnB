@@ -1,0 +1,49 @@
+HYPOTHESIS = 'FO6 0x4FEDB0 Add_Unit tb1: assign-first Append (client layout) with the inline budget moved by lever (c) named length local, a reference alias, a free Append(result, text) replacing the member (header / cpp), explicit append spellings, crossed (e) with -= vs a - b and an if (Started) block'
+FILE = 'app/shared/time_string_format.cpp'
+SYMBOL = '?Add_Unit@TimeStringFormatClass@@AAE_NABV?$DurationTemplateClass@$00@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z'
+ADDRESS = 0x4FEDB0
+CPP = 'app/shared/time_string_format.cpp'
+HDR = 'app/shared/time_string_format.h'
+
+APP_CUR = '\tvoid Append(const std::string &text) { if (Result.length() != 0) { Result += ", "; Result += text; } else { Result = text; } }'
+AF = 'if (Result.length() == 0) { Result = text; } else { Result += ", "; Result += text; }'
+MEMBER = '\tvoid Append(const std::string &text) { %s }'
+
+APPENDS = {
+    'af': (MEMBER % AF, None, None),
+    'len': (MEMBER % ('int length = Result.length(); ' + AF.replace('Result.length() == 0', 'length == 0')), None, None),
+    'szt': (MEMBER % ('std::string::size_type length = Result.length(); ' + AF.replace('Result.length() == 0', 'length == 0')), None, None),
+    'alias': (MEMBER % ('std::string &result = Result; ' + AF.replace('Result', 'result')), None, None),
+    'sepapp': (MEMBER % AF.replace('Result += ", ";', 'Result.append(", ");'), None, None),
+    'textapp': (MEMBER % AF.replace('Result += text;', 'Result.append(text, 0, std::string::npos);'), None, None),
+    'freehdr': ('', 'inline void Append(std::string &result, const std::string &text) { %s }\n\n' % AF.replace('Result', 'result'), None),
+    'freecpp': ('', None, 'inline void Append(std::string &result, const std::string &text) { %s }\n' % AF.replace('Result', 'result')),
+}
+
+SIDES = ['s0', 'minus', 'block']
+
+TAIL = '\tif (!Started) {\n\t\treturn true;\n\t}\n\tAppend(Unit_String(count, name, plural));\n\treturn portion >= Smallest;\n'
+MINUS = '\tRemainingTime -= portion;\n\n'
+STOP = '// false: stop (the last unit, or the FAIL_IF)\n'
+
+FORMS = {}
+for an, (member, hdr_free, cpp_free) in APPENDS.items():
+    for side in SIDES:
+        free = hdr_free is not None or cpp_free is not None
+        call = 'Append(Result, Unit_String(count, name, plural));' if free else 'Append(Unit_String(count, name, plural));'
+        hunks = [(HDR, APP_CUR, member)]
+        if hdr_free:
+            hunks.append((HDR, 'class TimeStringFormatClass  // NAME 3', hdr_free + 'class TimeStringFormatClass  // NAME 3'))
+        if cpp_free:
+            hunks.append((CPP, STOP, cpp_free + STOP))
+        m = '\tRemainingTime = RemainingTime - portion;\n' if side == 'minus' else '\tRemainingTime -= portion;\n'
+        m += '' if cpp_free else '\n'
+        if m != MINUS:
+            hunks.append((CPP, MINUS, m))
+        if side == 'block':
+            tail = '\tif (Started) {\n\t\t%s\n\t\treturn portion >= Smallest;\n\t}\n\treturn true;\n' % call
+        else:
+            tail = TAIL.replace('Append(Unit_String(count, name, plural));', call)
+        if tail != TAIL:
+            hunks.append((CPP, TAIL, tail))
+        FORMS['%s_%s' % (an, side)] = hunks

@@ -2202,8 +2202,8 @@ void StarbaseAvatarCreationInterface::Rotate_Metal_Buttons()
 
 
 
-
-
+// 0x551300
+void StarbaseAvatarCreationInterface::Unknown_551300() {}
 // 0x551320
 void StarbaseAvatarCreationInterface::On_Button_Flash(FlashingGadgetEvent *event, GadgetClass *sender)	// NAME 2 builder [event 2, sender 2]
 {

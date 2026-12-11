@@ -921,8 +921,8 @@ void FontDatabaseClass::Set_Font(const char *chat_name, unsigned int font_index,
 
 	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return;
-	unsigned int chat_index;
-	for (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;
+
+	unsigned int chat_index = info->Find_Chat_Index(chat_name);	// NAME 5 assert
 	FAIL_IF(chat_index >= MAXFONTS) return;
 
 	FAIL_IF(!Font[chat_index].font32Ptr) return;
@@ -1080,7 +1080,7 @@ FontInitStruct *FontDatabaseClass::Get_Current_Info()
 {
 	int width = 0; int height = 0; int bits = 0; bool windowed = false;
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
-	return Get_Current_Info(width, height);
+	FontInitStruct *res = Get_Current_Info(width, height); return res;	// NAME 2 builder
 }
 
 
@@ -1188,7 +1188,7 @@ void FontStringFilesClass::Unload(const char *name)
 int FontInitStruct::Find_Chat_Index(const char *chat_name)
 {
 	for (int i = 0; i < MAXFONTS; i++) {
-		if (strcmp(FontID[i], chat_name) == 0) return i;
+		if (FontID[i] == chat_name) return i;
 	}
 	return -1;
 }

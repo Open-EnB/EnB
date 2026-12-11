@@ -1605,13 +1605,13 @@ void MainViewClass::Process()
 }
 
 // 0x512A00: every frame while the main view is current (SpaceClientClass::Do_Frame): inside local_interface_sort.cpp's sort,
-// the radar from the +0x84 object, the PDA's +0xA8 object and the scene (as a RefCountClass *: the client calls Create_Peek<RefCountClass> 0x514960; ui_starmap.h instantiates RefCountPtr<SceneClass>, whose friend Create_Peek would win otherwise)
+// the radar from the +0x84 object, the PDA's +0xA8 object and the scene (as a SceneClass *: Create_Peek<SceneClass> 0x514960 and ~RefCountPtr<SceneClass> 0x514990 hit the thunk order, slots 0x40CE64 / 0x403012)
 void MainViewClass::Update_Radar()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	PDAInterface *pda = sclient->PDAWindow;
 	LocalInterfaceSort sort(this, 0);
-	Radar->Unknown_7BCA70(GutterRadar, pda->Starmap->Get_Starmap_PIP(true), Create_Peek((RefCountClass *)Unknown_64()));
+	Radar->Unknown_7BCA70(GutterRadar, pda->Starmap->Get_Starmap_PIP(true), Create_Peek((SceneClass *)Unknown_64()));
 }
 
 
