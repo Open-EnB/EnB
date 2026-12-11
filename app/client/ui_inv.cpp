@@ -501,9 +501,9 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 		return(true);
 	}
 	if (down) {
-		if (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(slot_gadget)) {
-			SlotDrag->Cancel();
-		}
+		Unknown_5A06C0(slot_gadget);
+
+
 	} else {
 		Unknown_5A05B0(slot_gadget, event, button);
 	}
