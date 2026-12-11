@@ -74,7 +74,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 		return;
 	}
 	Matrix3D tm = Get_Client()->Get_Avatar()->Unknown_28(true);	// NAME 2 builder: the avatar's transform
-	const float Angle_Spread = 0.3f * WWMATH_PI;	float angle = (The_Camera_Random.Get_Float() - 0.5f) * Angle_Spread;	// NAME 3 agree qwen+sonnet; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees) [angle 2]
+	const float Angle_Spread = 0.3f * WWMATH_PI;	float angle = (The_Camera_Random.Get_Float() - 0.5f) * Angle_Spread;	// NAME 3 agree qwen+sonnet [angle 2]; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees)
 	if (The_Camera_Random.Get_Float() > 0.5f) {
 		angle += WWMATH_PI;
 	}
