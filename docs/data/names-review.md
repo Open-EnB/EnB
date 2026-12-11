@@ -4001,8 +4001,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7BCA70` | `app/client/mainview.cpp:1614` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/mainview.cpp:1614` | untagged neutral name |
 | 1 | `Unknown_512B10` | `app/client/mainview.cpp:1700` | untagged neutral name |
-| 1 | `Unknown_60` | `app/client/mainview.cpp:1790` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/mainview.cpp:1822` | untagged neutral name |
+| 1 | `Unknown_60` | `app/client/mainview.cpp:1780` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/mainview.cpp:1819` | untagged neutral name |
 | 1 | `Unknown_513540` | `app/client/mainview.cpp:1902` | untagged neutral name |
 | 1 | `Unknown_6F5140` | `app/client/mainview.cpp:1915` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/mainview.cpp:1916` | untagged neutral name |
@@ -19460,6 +19460,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `threat_mob_level` | `app/client/mainview.cpp:1434` | builder |
 | 2 | `co` | `app/client/mainview.cpp:1453` | builder: the targeted object |
 | 2 | `sclient` | `app/client/mainview.cpp:1611` | builder: the space client (As_Space_Client) |
+| 2 | `v` | `app/client/mainview.cpp:1795` | builder: screen point on the camera's view plane |
+| 2 | `ray_length2` | `app/client/mainview.cpp:1801` | builder: squared length of the rotated picking ray |
+| 2 | `inv_length` | `app/client/mainview.cpp:1803` | builder: ray normalization scale |
+| 2 | `ray_x` | `app/client/mainview.cpp:1806` | builder: the normalized ray's X component |
 | 2 | `model` | `app/client/mainview.cpp:1915` | builder: the backdrop's model |
 | 2 | `model` | `app/client/mainview.cpp:1915` | builder: parameter of model |
 | 2 | `if` | `app/client/mainview.cpp:1925` | builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail) |
