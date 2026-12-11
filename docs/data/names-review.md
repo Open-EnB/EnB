@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4918 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13798 | 2934 |
+| 2 | one namer's description of what it is or does | 13800 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16231 | 4219 |
 
 ## For review (score 3 and below)
@@ -4224,9 +4224,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78EE00` | `app/client/nlp.cpp:392` | untagged neutral name |
 | 1 | `Unknown_78EEF0` | `app/client/nlp.cpp:428` | untagged neutral name |
 | 1 | `n` | `app/client/nlp.cpp:482` | neutral: filler, the command name length copied (cmdlen - 1, at most 0x3F) |
-| 1 | `n` | `app/client/nlp.cpp:523` | neutral: filler, the found phrase length |
-| 1 | `m` | `app/client/nlp.cpp:534` | neutral: filler, the length to the next word |
-| 1 | `n` | `app/client/nlp.cpp:552` | neutral: filler, the length to the next word |
+| 1 | `n` | `app/client/nlp.cpp:528` | neutral: filler, the found phrase length |
+| 1 | `m` | `app/client/nlp.cpp:539` | neutral: filler, the length to the next word |
+| 1 | `n` | `app/client/nlp.cpp:557` | neutral: filler, the length to the next word |
 | 1 | `Unknown_78F640` | `app/client/nlp.cpp:705` | untagged neutral name |
 | 1 | `Unknown_78E2F0` | `app/client/nlp.h:21` | neutral (D10) |
 | 1 | `Unknown_NLPPhraseStruct` | `app/client/nlp.h:25` | neutral (D10) |
@@ -15209,9 +15209,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:311` | unknown; the 0x34-byte vertex 0x467A50 fills (D3DX types: 0x468920 copies the position with integer moves) |
 | 1 | `Unknown_467E00` | `app/shared/landdmap.cpp:367` | untagged neutral name |
 | 1 | `Unknown_467E20` | `app/shared/landdmap.cpp:371` | untagged neutral name |
-| 1 | `Unknown_468760` | `app/shared/landdmap.cpp:475` | untagged neutral name |
-| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:509` | untagged neutral name |
-| 1 | `DisplacementMapLandClass::Unknown_468BE0` | `app/shared/landdmap.cpp:539` | neutral: unknown |
+| 1 | `Unknown_468760` | `app/shared/landdmap.cpp:480` | untagged neutral name |
+| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:514` | untagged neutral name |
+| 1 | `DisplacementMapLandClass::Unknown_468BE0` | `app/shared/landdmap.cpp:544` | neutral: unknown |
 | 1 | `Unknown_466E70` | `app/shared/landdmap.h:14` | unknown; news the global object (0x90 bytes, 0xBDC0D8) Unknown_466F10 deletes; called by Load_Assets only |
 | 1 | `Unknown_466F10` | `app/shared/landdmap.h:15` | untagged neutral name |
 | 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.h:16` | unknown; a cell of the base mesh: its bounds (0x468BE0) and its four corner vertices (0x468920) |
@@ -19646,19 +19646,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/nlp.cpp:486` | builder |
 | 2 | `gesture` | `app/client/nlp.cpp:492` | builder |
 | 2 | `number` | `app/client/nlp.cpp:493` | builder |
-| 2 | `for` | `app/client/nlp.cpp:496` | builder |
-| 2 | `animation` | `app/client/nlp.cpp:498` | builder |
-| 2 | `for` | `app/client/nlp.cpp:507` | builder |
-| 2 | `animation` | `app/client/nlp.cpp:509` | builder |
-| 2 | `phrase` | `app/client/nlp.cpp:521` | builder |
-| 2 | `context` | `app/client/nlp.cpp:524` | builder |
-| 2 | `tag` | `app/client/nlp.cpp:530` | builder |
-| 2 | `next` | `app/client/nlp.cpp:533` | builder |
-| 2 | `gesture` | `app/client/nlp.cpp:541` | builder |
-| 2 | `next` | `app/client/nlp.cpp:551` | builder |
-| 2 | `phrase` | `app/client/nlp.cpp:560` | builder |
-| 2 | `animation` | `app/client/nlp.cpp:565` | builder |
-| 2 | `animation` | `app/client/nlp.cpp:578` | builder |
+| 2 | `for` | `app/client/nlp.cpp:498` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:500` | builder |
+| 2 | `for` | `app/client/nlp.cpp:511` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:513` | builder |
+| 2 | `phrase` | `app/client/nlp.cpp:526` | builder |
+| 2 | `context` | `app/client/nlp.cpp:529` | builder |
+| 2 | `tag` | `app/client/nlp.cpp:535` | builder |
+| 2 | `next` | `app/client/nlp.cpp:538` | builder |
+| 2 | `gesture` | `app/client/nlp.cpp:546` | builder |
+| 2 | `total` | `app/client/nlp.cpp:547` | builder |
+| 2 | `next` | `app/client/nlp.cpp:556` | builder |
+| 2 | `phrase` | `app/client/nlp.cpp:565` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:570` | builder |
+| 2 | `animation` | `app/client/nlp.cpp:583` | builder |
 | 2 | `NLPClass::Parse_Text` | `app/client/nlp.cpp:715` | builder |
 | 2 | `text` | `app/client/nlp.cpp:715` | builder: parameter of NLPClass::Parse_Text |
 | 2 | `len` | `app/client/nlp.cpp:715` | builder: parameter of NLPClass::Parse_Text |
@@ -28192,17 +28193,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NormalTable` | `app/shared/land.h:300` | what Prepare_Lighting 0x46C730 makes of the lighting record |
 | 2 | `LandLightingStruct` | `app/shared/land_lighting.h:24` | VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74) |
 | 2 | `registry` | `app/shared/landdmap.cpp:437` | builder |
-| 2 | `verts` | `app/shared/landdmap.cpp:520` | builder |
-| 2 | `points` | `app/shared/landdmap.cpp:524` | builder |
-| 2 | `p` | `app/shared/landdmap.cpp:526` | builder |
-| 2 | `box` | `app/shared/landdmap.cpp:539` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
-| 2 | `points` | `app/shared/landdmap.cpp:539` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
-| 2 | `minx` | `app/shared/landdmap.cpp:541` | builder |
-| 2 | `maxx` | `app/shared/landdmap.cpp:542` | builder |
-| 2 | `miny` | `app/shared/landdmap.cpp:543` | builder |
-| 2 | `maxy` | `app/shared/landdmap.cpp:544` | builder |
-| 2 | `minz` | `app/shared/landdmap.cpp:545` | builder |
-| 2 | `maxz` | `app/shared/landdmap.cpp:546` | builder |
+| 2 | `v` | `app/shared/landdmap.cpp:468` | builder |
+| 2 | `verts` | `app/shared/landdmap.cpp:525` | builder |
+| 2 | `points` | `app/shared/landdmap.cpp:529` | builder |
+| 2 | `p` | `app/shared/landdmap.cpp:531` | builder |
+| 2 | `box` | `app/shared/landdmap.cpp:544` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
+| 2 | `points` | `app/shared/landdmap.cpp:544` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
+| 2 | `minx` | `app/shared/landdmap.cpp:546` | builder |
+| 2 | `maxx` | `app/shared/landdmap.cpp:547` | builder |
+| 2 | `miny` | `app/shared/landdmap.cpp:548` | builder |
+| 2 | `maxy` | `app/shared/landdmap.cpp:549` | builder |
+| 2 | `minz` | `app/shared/landdmap.cpp:550` | builder |
+| 2 | `maxz` | `app/shared/landdmap.cpp:551` | builder |
 | 2 | `field` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_u` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_v` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
