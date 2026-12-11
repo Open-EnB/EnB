@@ -38938,5 +38938,33 @@
   "evidence": "ui_group.obj's instance (IM6 2026-12-11): thunk 0x40923C; its 8 callers wrap Get_Avatar_Object (a Get function: ref_ptr.h's Create_Get) and their unwinds destroy a RefCountPtr<AvatarClass> (0x40D864); Create_NEW<AvatarClass> is an earlier object's",
   "kind": "function",
   "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VAvatarClass@@@@PAVAvatarClass@@@Z"
+ },
+ {
+  "address": "0x6DA8D0",
+  "symbol": "?Create_Peek@@YA?AV?$RefCountPtr@VSimpleSceneClass@@@@PAVSimpleSceneClass@@@Z",
+  "evidence": "thunk order: slot 0x40D828 NEAR as Create_Peek<SimpleSceneClass>, the SceneClass / InterfaceSceneClass / RefCountClass forms miss (tryname, TO1 2026-12-11); interface_scene.obj's 0x6DA760 passes its result straight to 0x6DB330; Create_Peek<SceneClass> is mainview.obj's 0x514960",
+  "kind": "function",
+  "replaces": "?Create_Peek@@YA?AV?$RefCountPtr@VSceneClass@@@@PAVSceneClass@@@Z"
+ },
+ {
+  "address": "0x6DB330",
+  "symbol": "?Render@InterfaceStaticSortListClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "evidence": "thunk order: slot 0x40187F NEAR with RefCountPtr<SimpleSceneClass>, the SceneClass and InterfaceSceneClass forms miss (tryname, TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Render@InterfaceStaticSortListClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
+ },
+ {
+  "address": "0x6DC8F0",
+  "symbol": "?Render@InterfaceRenderClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "evidence": "0x6DB330 passes its RefCountPtr<SimpleSceneClass> reference straight through (no conversion temporary); the method name is not on the thunk order in either type (TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Render@InterfaceRenderClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
+ },
+ {
+  "address": "0x6DC7C0",
+  "symbol": "?Render@PIPSceneStruct@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "evidence": "0x6DC8F0 passes its scene reference straight through as 0x6DB330 does; the method name is not on the thunk order in either type (TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Render@PIPSceneStruct@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
  }
 ]
