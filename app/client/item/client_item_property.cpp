@@ -5,11 +5,11 @@
 class Unknown51F8E0Class : public RefCountClass  // NAME 1: neutral (D10)
 {
 public:
-	~Unknown51F8E0Class();
+	~Unknown51F8E0Class();	// NAME 1 neutral: an empty destructor over RefCountClass, no caller (D10)
 };
 
 // 0x51F8E0
-Unknown51F8E0Class::~Unknown51F8E0Class()
+Unknown51F8E0Class::~Unknown51F8E0Class()	// NAME 1 neutral: as its declaration
 {
 }
 

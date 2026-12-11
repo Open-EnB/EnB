@@ -35,13 +35,13 @@ static unsigned short Next_Probe_Port = 3500;	// 0xBA82AC: the next port the man
 
 // 0x820F90 / 0x820FE0: after the statics (Network_INI's initialiser 0x820F30 and atexit destructor 0x820F60
 // come first in the client)
-ConnectionClass::ConnectionClass()
+ConnectionClass::ConnectionClass()	// NAME 1 neutral: the class's constructor (the class name is unattested)
 {
 	Unknown04 = true;
 }
 
 
-ConnectionClass::~ConnectionClass()
+ConnectionClass::~ConnectionClass()	// NAME 1 neutral: the class's destructor (the class name is unattested)
 {
 }
 
