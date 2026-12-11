@@ -19,7 +19,44 @@
 static float	MIN_STATIC_SHADOW_COS_HALF_THETA		= cos(DEG_TO_RADF(10.0f)/2.0f);	// angle to allow shadow tex re-use
 
 
-// StaticShadowTexMgrClass Implemenation (ShadowTexClass's three: the client's uncalled copies 0x4916B0, 0x491730, 0x4917C0; then 0x491830, 0x491860)
+/*
+** StaticShadowTexMgrClass: the unique shadow textures of the static shadow projectors (Renegade's,
+** with a RefCountClass base in E&B)
+*/
+class StaticShadowTexMgrClass : public RefCountClass
+{
+public:
+	StaticShadowTexMgrClass(void);	// NAME 5 thunk confirmed
+	virtual ~StaticShadowTexMgrClass(void);
+	void						Reset(void);
+
+	TextureClass *			Peek_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation);
+	void						Add_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);
+	void						Remove_Shadow_Texture(TextureClass * tex);
+
+private:
+
+	class	 ShadowTexClass
+	{
+	public:
+		ShadowTexClass(void);
+		// the client keeps uncalled copies of these three (0x4916B0, 0x491730, 0x4917C0): defined in proj_man.cpp
+		ShadowTexClass(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);
+		ShadowTexClass(const ShadowTexClass & that);
+		~ShadowTexClass(void);	// NAME 5 thunk confirmed
+		const ShadowTexClass & operator = (const ShadowTexClass & that);
+
+		bool					operator == (const ShadowTexClass &)						{ return false; }
+		bool					operator != (const ShadowTexClass & that)					{ return true; }
+		uint32				ObjectTypeID;			// +0x00
+		Quaternion			ObjectOrientation;	// +0x04
+		TextureClass *		Texture;					// +0x14
+	};
+
+	DynamicVectorClass<ShadowTexClass>	ShadowTextures;	// +0x08
+};
+// StaticShadowTexMgrClass Implemenation (ShadowTexClass's default constructor 0x491680, the object's first function; its three: the client's uncalled copies 0x4916B0, 0x491730, 0x4917C0; then 0x491830, 0x491860)
+StaticShadowTexMgrClass::ShadowTexClass::ShadowTexClass(void) : ObjectTypeID(0), ObjectOrientation(1), Texture(NULL) {}
 StaticShadowTexMgrClass::ShadowTexClass::ShadowTexClass(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex) : ObjectTypeID(obj_type_id), ObjectOrientation(orientation), Texture(NULL) { REF_PTR_SET(Texture,tex); }
 StaticShadowTexMgrClass::ShadowTexClass::ShadowTexClass(const StaticShadowTexMgrClass::ShadowTexClass & that) : ObjectTypeID(0), ObjectOrientation(1), Texture(NULL) { *this = that; }
 const StaticShadowTexMgrClass::ShadowTexClass & StaticShadowTexMgrClass::ShadowTexClass::operator = (const StaticShadowTexMgrClass::ShadowTexClass & that) { ObjectTypeID = that.ObjectTypeID; ObjectOrientation = that.ObjectOrientation; REF_PTR_SET(Texture,that.Texture); return *this; }	// 0x4917C0	// NAME 2 builder [that 2]: the copy
@@ -44,43 +81,6 @@ TextureClass * StaticShadowTexMgrClass::Peek_Shadow_Texture
 	}
 	return NULL;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -841,4 +841,8 @@ void * ShadowTexProjectClass::Get_Projection_Object_ID(void) const
 **	Get_Shadow_Shader (0x492470, inlined at 0x493620 / 0x4941A0) copies _PresetOpaqueSolidShader (0xC0113C: its
 **	initialiser 0x93B2F0 writes 0x8441B, texturing off), not Renegade's _PresetOpaqueShader (0xC01140); the matcher
 **	masks the address, so the opaque form was credited exact (relocaudit.py, run 2026-11-21 PRESET).
+**	StaticShadowTexMgrClass is defined in this file, as Renegade's pscene_projectors.cpp has it: VC6 emits
+**	ShadowTexClass's vector deleting destructor in every object that sees the class, and the client's first
+**	copy is this object's 0x494CC0 (behind VectorClass<ShadowTexClass>'s 0x494C30); in proj_man.h, rs.obj's
+**	copy (through rs_track.h) came first, 0x80 bytes ahead of RenderStateClass::Set_Link 0x458590.
 */
