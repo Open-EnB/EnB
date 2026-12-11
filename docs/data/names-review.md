@@ -18502,8 +18502,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GalaxyMapRenderLineClass::Peek_RObj` | `app/client/galaxy_map_render.cpp:1179` | builder: the base's |
 | 2 | `pos` | `app/client/galaxy_map_render.cpp:1410` | builder |
 | 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: the gate's line render object |
-| 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder |
+| 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: the far sector's colour |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
+| 2 | `to_color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
+| 2 | `if` | `app/client/galaxy_map_render.cpp:1732` | builder |
 | 2 | `p` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
 | 2 | `a` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
 | 2 | `b` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |

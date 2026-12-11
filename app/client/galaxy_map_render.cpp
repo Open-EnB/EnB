@@ -1696,7 +1696,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 	return(Line);
 }
 
-// NOT EXACT: masked 51, frame 0x64 against the client's 0x68 (49 and 0x68 with a dead Peek_RObj() before line, removed under D302; attempts.py 0x7AD090); inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
+// NOT EXACT: masked 48, frame 0x64 against the client's 0x68 (47 and 0x68 with the client's Peek_RObj() call before line, removed under D302; attempts.py 0x7AD090); inline-budget (the named scene and colour results give the client's inline else Set_Justify, called Change_Color and cross-jumped 0x6CE7D0 tails; the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
 
 
 
@@ -1728,8 +1728,8 @@ float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra,
 			name->Set_Justify(0, 3);
 		}
 		name->Set_Transform(tm);
-		Vector3 color; name->Change_Color(To->Get_Color(color, false));	// NAME 2 builder [color 2]
-		if (!name->Peek_Scene()) { name->Add(Line->Peek_Scene()); }
+		Vector3 color; const Vector3 &to_color = To->Get_Color(color, false); name->Change_Color(to_color);	// NAME 2 builder [color 2, to_color 2]: the far sector's colour
+		if (!name->Peek_Scene()) { SceneClass *scene = Line->Peek_Scene(); name->Add(scene); }	// NAME 2 builder
 		name->Unknown_6CE7D0(0);
 	} else {
 		name->Unknown_6CE7D0(2);
