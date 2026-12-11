@@ -1,0 +1,71 @@
+HYPOTHESIS = 'FO1 run 2026-12-11 (lab2_63e770): statement shapes without the Find_Entry layer change the inline budget so that only end()s const_iterator conversion 0x6439B0 goes out of line'
+import itertools
+CLASS = 'StarbaseInterface'
+FUNC = 'Unknown_63E770'
+ADDRESS = 0x63E770
+LENGTH = 0x121
+FILE = 'app/client/ui_starbase.cpp'
+PRE = ('static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }\n')
+
+ORIG_FROM = '\tfloat time = WW3D::Get_Frame_Time() * 0.001f;'
+
+def body(time, test, avatar, keep, tail, entryloc):
+    t = {
+        'loc': '\tfloat time = WW3D::Get_Frame_Time() * 0.001f;\n',
+        'cast': '\tfloat time = (float)WW3D::Get_Frame_Time() * 0.001f;\n',
+    }[time]
+    s = t
+    s += '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\n'
+    s += '\twhile (it != UnknownEC.end()) {\n'
+    if entryloc:
+        s += '\t\tUIStarbaseUnknownECStruct *entry = *it;\n'
+        E = 'entry'
+    else:
+        E = '(*it)'
+    s += '\t\t%s->Time += time;\n' % E
+    s += '\t\tUIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(%s->ID);\n' % E
+    av = '->Avatar.Peek()'
+    SEC = {'peek': '(*found).second', 'arrow': 'found->second'}[avatar]
+    if test == 'and':
+        s += '\t\tif (found != UnknownD4.end() && %s) {' % SEC + '\n'
+        s += '\t\t\tAvatarClass *avatar = %s%s;\n' % (SEC, av)
+        close = '\t\t}\n'
+    elif test == 'nest':
+        s += '\t\tif (found != UnknownD4.end()) {\n'
+        s += '\t\t\tUIStarbaseUnknownCCClass *savatar = %s;\n' % SEC
+        s += '\t\t\tif (savatar) {\n'
+        s += '\t\t\tAvatarClass *avatar = savatar%s;\n' % av
+        close = '\t\t\t}\n\t\t}\n'
+    elif test == 'tern':
+        s += '\t\tUIStarbaseUnknownCCClass *savatar = found != UnknownD4.end() ? %s : NULL;\n' % SEC
+        s += '\t\tif (savatar) {\n'
+        s += '\t\t\tAvatarClass *avatar = savatar%s;\n' % av
+        close = '\t\t}\n'
+    T = '%s->Time <= 10.0f' % E
+    if keep == 'two':
+        s += '\t\t\tif (avatar->Unknown318.size() && %s) {\n\t\t\t\t++it;\n\t\t\t\tcontinue;\n\t\t\t}\n' % T
+        s += '\t\t\tif (avatar->TeleportMode && %s) {\n\t\t\t\t++it;\n\t\t\t\tcontinue;\n\t\t\t}\n' % T
+    elif keep == 'or':
+        s += '\t\t\tif (avatar->Unknown318.size() && %s || avatar->TeleportMode && %s) {\n\t\t\t\t++it;\n\t\t\t\tcontinue;\n\t\t\t}\n' % (T, T)
+    s += close
+    if tail == 'erase':
+        s += '\t\tUnknown_63D060(%s->ID);\n\t\tdelete %s;\n\t\tit = UnknownEC.erase(it);\n' % (E, E)
+    elif tail == 'postinc':
+        s += '\t\tUnknown_63D060(%s->ID);\n\t\tdelete %s;\n\t\tUnknownEC.erase(it++);\n' % (E, E)
+    s += '\t}\n'
+    return s
+
+import re
+def cur_body():
+    src = open(FILE).read()
+    i = src.index('void StarbaseInterface::Unknown_63E770()')
+    j = src.index('{\n', i) + 2
+    k = src.index('\n}\n', j) + 1
+    return src[j:k]
+
+CUR = '\t/*X*/\n'
+BODY = CUR
+FORMS = {}
+for time, test, avatar, keep, tail, entryloc in itertools.product(['loc', 'cast'], ['and', 'nest', 'tern'], ['peek', 'arrow'], ['two', 'or'], ['erase', 'postinc'], [True, False]):
+    name = '%s_%s_%s_%s_%s_%s' % (time, test, avatar, keep, tail, 'e' if entryloc else 'x')
+    FORMS[name] = [(CUR, body(time, test, avatar, keep, tail, entryloc))]

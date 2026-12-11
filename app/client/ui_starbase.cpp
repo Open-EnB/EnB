@@ -2868,8 +2868,8 @@ void StarbaseInterface::Unknown_63D1F0(int id, Matrix3D transform, int flags)
 // 0x63D280
 UIStarbaseUnknownCCClass *StarbaseInterface::Unknown_63D280(unsigned int id)
 {
-	UIStarbaseUnknownD4Map::iterator found = UnknownD4.find(id);	// NAME 2 builder
-	return(found != UnknownD4.end() ? (*found).second : NULL);	// (find inlined, its buckets' size() 0x644470 called)
+	UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);	// NAME 2 builder
+	if (found != UnknownD4.end()) return((*found).second); return(NULL);	// (find inlined, its buckets' size() 0x644470 called)
 }
 
 // 0x63D2F0
@@ -2980,7 +2980,7 @@ void StarbaseInterface::Unknown_63E2B0()
 	}
 }
 
-// NOT EXACT: 0x63DFE0, inline-budget (explain.py: 16 calls against 18; behaviour the client's; frame: 0x44 against the client's 0x54; N21 2026-12-05: the found avatar as a ternary lays the left-the-area return in place as the client, the target id read before the switch as the client's ecx (residue 55 -> 22); left: the two const_iterator conversions 0x6439B0 the client calls; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0), find called as the client's)
+// (0x63DFE0: the avatar through the inline layer 0x63D280 (no caller in the client): its find 0x643E60 and both const_iterator conversions 0x6439B0 out of line as the client, FO1 2026-12-11)
 // 0x63DFE0 (0x638390's frame: the symbol chat menu's chosen option for the avatar UnknownC0.C: 2 a chat to it, 3 a trade
 // (ACTION 20), 4 ACTION 10)
 void StarbaseInterface::Unknown_63DFE0()
@@ -2990,8 +2990,8 @@ void StarbaseInterface::Unknown_63DFE0()
 			Unknown1F8->Deactivate();
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
-		UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);	// NAME 2 builder
-		UIStarbaseUnknownCCClass *savatar = it != UnknownD4.end() ? (*it).second : NULL;	// NAME 2 builder
+		// (0x63D280, which has no caller in the client, inlined: its find and const_iterator conversions out of line)
+		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(UnknownC0.C);	// NAME 2 builder
 		if (savatar == NULL) {
 			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "The player you are interacting with has left the area.", 0);
 			Unknown1F8->Deactivate();
@@ -3677,8 +3677,9 @@ void StarbaseInterface::Unknown_6415B0()
 static inline EnvironmentMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 
 
-static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// device (D302): inline-helper, holds 0x6439B0 (N21 2026-12-05: the find in place 0x63E770 8 -> 20 and the const_iterator conversion 0x6439B0 lost; with found->second the same)	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
-// NOT EXACT: 0x63E770, inline-budget (explain.py: frame 0x1C against 0x24; behaviour the client's; the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
+// (0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)
+// NOT EXACT: 0x63E770, order-only (FO1 2026-12-11: residue 4, frame and calls as the client's; the frame time's qword stores, high dword first, come before push ebx in the client and after it in ours)
+// (earlier rounds: a file-static find layer, 1-16 dead size() reads, inline_depth, statement shapes: docs/attempts/63E770)
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
 {
@@ -3687,14 +3688,13 @@ void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
 	while (it != UnknownEC.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder
 		entry->Time += time;
-		UIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, entry->ID);	// NAME 2 builder
-		if (found != UnknownD4.end() && (*found).second) {
-			AvatarClass *avatar = (*found).second->Avatar.Peek();	// NAME 2 builder
-			if (avatar->Unknown318.size() && entry->Time <= 10.0f) {
+		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(entry->ID);	// NAME 2 builder
+		if (savatar) {
+			if (savatar->Avatar->Unknown318.size() && entry->Time <= 10.0f) {
 				++it;
 				continue;
 			}
-			if (avatar->TeleportMode && entry->Time <= 10.0f) {
+			if (savatar->Avatar->TeleportMode && entry->Time <= 10.0f) {
 				++it;
 				continue;
 			}
