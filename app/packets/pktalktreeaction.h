@@ -44,6 +44,8 @@ public:
 
 	void Add_Response(int unknown00, const std::string &text);	// 0x8A6BC0 (push_back)  // NAME 3 agree qwen+sonnet: what it does
 	void Swap_Responses(std::vector<TalkTreeResponseStruct> &responses);	// 0x8A7160 (the UI's 0x64CC90)  // NAME 2: what it does
+	const std::string &Get_NPC_Say() const { return(NPCSay); }	// NAME 2 builder: inline accessor for NPCSay
+	const std::string &Get_NPC_Sound_File_Name() const { return(NPCSoundFileName); }	// NAME 2 builder: inline accessor for NPCSoundFileName
 
 	std::string NPCSay;	// +0x0C  // NAME 2 gen: the client's Print text 'NPCSay='
 	std::string NPCSoundFileName;	// +0x1C  // NAME 2 gen: the client's Print text 'NPCSoundFileName'
