@@ -1925,14 +1925,14 @@ void MainViewClass::Unknown_513630(ClientObjectClass *target, const std::string 
 	if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(target, assessment, sound, level); }	// NAME 2 builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail)
 }
 
-ScannerInterface *MainViewClass::Unknown_5136A0()
+ScannerInterface *MainViewClass::Scanner()
 {
 	return(Cpit ? Cpit->Scan : NULL);
 }
 
 ClientObjectClass *MainViewClass::Get_Target_Object()
 {
-	ScannerInterface *scan = Unknown_5136A0(); return(scan ? scan->Object : NULL);	// NAME 2 builder [scan 2]: the cockpit scanner
+	ScannerInterface *scan = Scanner(); return(scan ? scan->Object : NULL);	// NAME 2 builder [scan 2]: the cockpit scanner
 }
 
 

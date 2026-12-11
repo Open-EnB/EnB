@@ -11,16 +11,16 @@ HTMLViewer::HTMLViewer(void) :
 	Loader(NULL)
 {
 	Url[0] = '\0';
-	Links.clear();
-	HtmlBlockClass *block;
-	while (Blocks.getTail(block)) {
-		delete block;
-		Blocks.remove(Blocks.length() - 1);
-	}
-	ScrollX = 0;
-	ScrollY = 0;
+	Clear();
 	Dirty = 0;
 }
+
+
+
+
+
+
+
 
 HTMLViewer::~HTMLViewer(void)
 {
@@ -1822,7 +1822,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  file starts at 0x76FFD0: 0x76F0F0-0x76FFCF is HtmlBlockClass's object (unknown_htmlblock.cpp, ended by
 **	  its ArrayList copies), and the view's ArrayList<HtmlLinkStruct> destructor is this file's template
 **	  copy 0x7787C0. 0x770430 (the 0x210-byte link's destructor, a COMDAT inside the run) pairs with several.
-**	  Forms: the constructor writes Clear's body out (its link destructors inline, Clear's call them);
+**	  Forms: the constructor calls Clear() (inlined there: its link destructors inline, Clear's own copy calls them);
 **	  the block lists empty as `while (getTail(b)) { delete b; remove(length() - 1); }` (remove inline,
 **	  its result unused); Update tests the byte Dirty into a bool set in a branch.
 **	  Its constructor, destructor, Clear, Open and Clear_* have no callers in the client; image.cpp's
