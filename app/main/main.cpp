@@ -1,12 +1,39 @@
 // Earth & Beyond client (reconstruction): app\main\main.cpp. Notes at the end of the file.
 // The four global random generators (0x4441E0-0x444240) are unknown_4441e0.cpp's (notes).
 #include "..\shared\auth_product.h"
+#include <windows.h>
+#include <winsock.h>
+#include <stdlib.h>
+#include "..\..\wwlib\argv.h"
+#include "..\..\wwlib\ffactory.h"
+#include "..\..\wwlib\wwfile.h"
+#include "..\..\wwlib\Except.h"
+#include "..\..\wwlib\win.h"
+#include "wwmemlog.h"
+#include "wwmath.h"
+#include "ww3d.h"
+#include "assetmgr.h"
+#include "dx8webbrowser.h"
+#include "..\shared\g_assert.h"
+#include "..\shared\combo_ffactory.h"
+#include "..\kernel\kernel.h"
+#include "..\common\udpconn.h"
+#include "..\audio\soundlib.h"
+#include "..\client\option.h"
+#include "..\client\buff_database.h"
+#include "..\client\tutorial_manager.h"
+#include "..\client\tasks\tsk_movie.h"
+#include "..\client\tasks\tsk_smovie.h"
+#include "..\client\tasks\tsk_menu.h"
+#include "..\client\tasks\tsk_login.h"
+#include "..\client\ui_registration.h"
+#include "..\dbgmgr\dbgmgr.h"	// Unknown_Debug_Printf, Unknown_Debug_Begin_Step, Debug_End_Step, Unknown_509E70 (opens the log), Unknown_509EB0 (closes it)
+#include "hanim.h"	// NamedPivotMapClass::WeightInfoStruct: this object owns its ??_E 0x42A100 and destructor 0x445510 (notes, TS3)
 #include "..\client\tasks\settings_store.h"	// ATL (atlcom.h) ahead of <iostream> (notes, TS3)
 #include <iostream>
 #include <windows.h>
 #include "..\..\wwlib\Except.h"
 #include "ww3d.h"
-#include "hanim.h"	// NamedPivotMapClass::WeightInfoStruct: this object owns its ??_E 0x42A100 and destructor 0x445510 (notes, TS3)
 #include "WWAudio.h"
 #include "..\kernel\kernel.h"
 #include "main.h"
@@ -120,4 +147,12 @@ static int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was 
 **	guard 0x445540) and the two atexit destructors they push (0x444380, 0x445300) are credited by the CRT table's
 **	zero-bounded stretch, entries 21-23 (objmatch USE_N4_XCU_ZERO_STRETCH): the windows of the table round could
 **	not place them, the range reaching the guest WinMain 0x526DE0. Their bytes were always identical.
+**	STAGE-1 STAND-IN (build/2004-02-05 only, TS4 2026-12-10): the February object, read from client.exe's old
+**	slots from 0x444260 under the update's positional rule (48, 48, 192, 3808, 160, 48, 32, 208, 128, 32, 80, 48,
+**	32): Unknown_445330, Application_Exception_Callback, Exceptions_Enabled, WinMain, 0x445420, 0x4454A0, On_Close,
+**	??_EWeightInfoStruct, the guard, ~WeightInfoStruct, the stringdispid pair, the four <iostream> initialisers. No
+**	non-/YX include order gives it (the guard and the WeightInfoStruct pair are end-of-unit instances; the ATL pair
+**	and <iostream>'s are emitted where parsed); compiled /YX (libdefs APP_YX_EXTRA, this branch only) with
+**	main_client.cpp's headers leading the block and hanim.h ahead of settings_store.h, the PCH's header inlines lag
+**	behind the end-of-unit instances and the object gives that list exactly.
 */

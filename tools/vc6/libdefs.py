@@ -214,6 +214,9 @@ APP_YX_EXTRA = (
     # kernel.cpp 0x443020-0x4441B0 (fnorder 2 -> 1 with `++Iterator` in Run_One_Cycle): the client has wwprofile.h's
     # ~WWProfileSampleClass 0x444160 behind every plain function, a PCH-creating unit's lag (FOB, 2026-12-09)
     'app/kernel/kernel.cpp',
+    # main.cpp in stage 1 only (build/2004-02-05, TS4): February's main.obj created its own PCH; its header inlines
+    # lag behind the end-of-unit instances, which gives the client's old slots from 0x444260
+    'app/main/main.cpp',
 )
 
 FILE_FLAGS = {('wwlib', 'rawfile.cpp'): vc6.DEFAULT_FLAGS + ' /GX'}
