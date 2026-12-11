@@ -424,7 +424,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			if (text) {
 				text->Set_Text(0, "Scale Font (%1.1f)", scale);
 			}
-			float position = (scale - FontScaleMin) / FontScaleStep;
+			float position = (scale - FontScaleMin) / FontScaleStep;	// NAME 2 builder: the slider position for the font scale
 			slider->Set_Value(position, false);
 			break;
 		}

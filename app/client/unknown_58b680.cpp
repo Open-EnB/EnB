@@ -52,8 +52,8 @@ void EquiptInterface::Unknown_58B850()  // NAME 1 neutral
 {
 	Vector3 tl = Model->Get_Bone_Transform("vp_tl").Get_Translation();
 	Vector3 br = Model->Get_Bone_Transform("vp_br").Get_Translation();
-	Vector2 vmin((tl.X + 320.0f) * (1.0f / 640.0f), (480.0f - (tl.Y + 240.0f)) * (1.0f / 480.0f));
-	Vector2 vmax((br.X + 320.0f) * (1.0f / 640.0f), (480.0f - (br.Y + 240.0f)) * (1.0f / 480.0f));
+	Vector2 vmin((tl.X + 320.0f) * (1.0f / 640.0f), (480.0f - (tl.Y + 240.0f)) * (1.0f / 480.0f));	// NAME 2 builder: the viewport's top-left corner, normalised
+	Vector2 vmax((br.X + 320.0f) * (1.0f / 640.0f), (480.0f - (br.Y + 240.0f)) * (1.0f / 480.0f));	// NAME 2 builder: the viewport's bottom-right corner, normalised
 	Camera->Set_Viewport(vmin, vmax);
 	Camera->Set_View_Plane((vmax.X - vmin.X) * (WWMATH_PI / 4.0), (vmax.Y - vmin.Y) * (WWMATH_PI / 4.0));
 	Camera->Set_Clip_Planes(5.0f, 5000.0f);
