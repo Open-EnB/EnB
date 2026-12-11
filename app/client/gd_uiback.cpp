@@ -60,7 +60,7 @@ class RenderObjTargetClass : public Unknown_AFB794Class { public:	// NAME 3 agre
 	virtual void Set_Position(const Vector3 &position) { Object->Set_Position(position); } virtual Vector3 Get_Position() { return(Object->Get_Position()); } virtual RenderObjClass *Get_Render_Object() { return(Object.Peek()); }	// NAME 3 agree qwen+sonnet; was Peek_Object
 	RefCountPtr<RenderObjClass> Object; };
 // @0x6744E0
-inline RefCountPtr<RenderObjTargetClass> Unknown_6744E0(const RefCountPtr<RenderObjClass> &render_object)	// NAME 1: neutral (D10); external, not inlined: the constructor calls it through the thunk 0x418886
+inline RefCountPtr<RenderObjTargetClass> Unknown_6744E0(const RefCountPtr<RenderObjClass> &render_object)	// NAME 1 neutral [render_object 2]: what the target is for is not shown (D10); external, not inlined: the constructor calls it through the thunk 0x418886
 {
 	FAIL_IF (!render_object) {
 		return(NULL);
