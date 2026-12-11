@@ -1,0 +1,198 @@
+"""Compiler diagnostic for claim 504, on f3c501579. A generated DLL is a private
+experimental backend. Objects from this backend do not establish a production pair.
+Run from the repository root with standard VC6 app flags and source mapping.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+
+COMPILER = '5649bd68ed833fcf4396c4a0a834e94ab1ec162316b3cbc3d8a9beabdc54e517'
+FUN = '?Update_Effect@FontSys@@QAEXPAUEffectInfoStruct@@@Z'
+VA = 0x6ca0c0
+SELECT = {'base': [], 'b': [0x7a1], 'cd': [0x7a7, 0x7ad], 'bcd': [0x7a1, 0x7a7, 0x7ad]}
+BLOCK_SHIFT = {'block-5e': 0x5e, 'block-5f': 0x5f, 'block-60': 0x60, 'block-61': 0x61}
+WITNESSES = {
+    '?m_EmptyString@StringClass@@0PADA': (0x6bda40, 0x6bdb8f, 0xbc7730),
+    '?m_NullChar@StringClass@@0DA': (0x6bda40, 0x6bdbaf, 0xc1dd7c),
+    '_memmove': (0x42c4e0, 0x42c53c, 0xa25f50),
+}
+
+def make(path, output, form):
+    data = bytearray(path.read_bytes())
+    assert hashlib.sha256(data).hexdigest() == COMPILER
+    if output.exists():
+        raise ValueError('use a new DLL path in a private directory')
+    site, entry = 0x10708835, 0x10798640
+    off = lambda va: va - 0x10700000 + 0x1000
+    guard = """    mov ecx,[ebx+0xac380]
+    test ecx,ecx
+    jz finish
+    mov ecx,[ecx]
+    mov ecx,[ecx+0x18]
+    test ecx,ecx
+    jz finish
+    cmp dword ptr [ecx],0x6470553f
+    jne finish
+    cmp dword ptr [ecx+4],0x5f657461
+    jne finish
+    cmp dword ptr [ecx+8],0x65666645
+    jne finish"""
+    if form == 'reserve-three-blocks':
+        site = 0x10701983
+        assert data[off(site)] == 0xe8
+        assert site + 5 + struct.unpack_from('<i', data, off(site)+1)[0] == 0x1070bef1
+        asm = f""".intel_syntax noprefix
+.code32
+.text
+.global entry
+entry:
+    pushfd
+    pushad
+    call anchor
+anchor:
+    pop ebx
+    sub ebx,OFFSET FLAT:anchor - 0x10700000
+    {guard}
+    cmp dword ptr [ebx+0x9bc4c],0x7a0
+    jne finish
+    call 0x1070bef1
+    call 0x1070bef1
+    call 0x1070bef1
+finish:
+    popad
+    popfd
+    jmp 0x1070bef1
+"""
+    else:
+        assert data[off(site):off(site)+6] == bytes.fromhex('8b47148b401c')
+        if form in BLOCK_SHIFT:
+            selector = 'cmp eax,0x7a0\njae shift'
+        else:
+            selector = '\n'.join('cmp eax,'+hex(k)+'\nje shift' for k in SELECT[form])
+        shift = BLOCK_SHIFT.get(form, 0x60)
+        asm = f""".intel_syntax noprefix
+.code32
+.text
+.global entry
+entry:
+    mov eax,[edi+0x14]
+    mov eax,[eax+0x1c]
+    push ebx
+    push ecx
+    call anchor
+anchor:
+    pop ebx
+    sub ebx,OFFSET FLAT:anchor - 0x10700000
+    {guard}
+    cmp byte ptr [edi+8],2
+    jne finish
+    {selector}
+    jmp finish
+shift:
+    add eax,{shift}
+finish:
+    pop ecx
+    pop ebx
+    jmp 0x1070883b
+"""
+    with tempfile.TemporaryDirectory() as folder:
+        d=Path(folder)
+        (d/'rank.s').write_text(asm)
+        subprocess.run(['as','--32','-o',d/'rank.o',d/'rank.s'],check=True)
+        subprocess.run(['ld','-m','elf_i386','-Ttext',hex(entry),'-e','entry','-o',d/'rank.elf',d/'rank.o'],check=True)
+        subprocess.run(['objcopy','-O','binary','-j','.text',d/'rank.elf',d/'rank.bin'],check=True)
+        payload=(d/'rank.bin').read_bytes()
+    assert not any(data[off(entry):off(entry)+len(payload)])
+    data[off(entry):off(entry)+len(payload)]=payload
+    if form == 'reserve-three-blocks':
+        struct.pack_into('<i', data, off(site)+1, entry-site-5)
+    else:
+        data[off(site):off(site)+6]=b'\xe9'+struct.pack('<i',entry-site-5)+b'\x90'
+    struct.pack_into('<I',data,data.index(b'.text\0\0\0')+8,entry+len(payload)-0x10701000)
+    output.write_bytes(data)
+
+def audit(stock, control, sibling, retail):
+    os.environ['ENB_RETAIL_INSTALL']=str(retail.resolve().parents[1])
+    os.environ.setdefault('TEMP',tempfile.gettempdir())
+    sys.path[:0]=[str(Path('tools/re').resolve()),str(Path('tools/vc6').resolve())]
+    from clientimage import ClientImage
+    from objmatch import CoffObject, symbol_addresses, break_tie, vx_vtable_contradicted, _search_text
+    import trybatch, unwind
+    img=ClientImage(str(retail));obj=CoffObject(str(control));other=CoffObject(str(sibling))
+    before,after=(trybatch.exact_set(str(p),img) for p in (stock,control))
+    assert (len(before),len(after))==(8,9)
+    assert after-before=={(FUN,VA)} and not before-after
+    name,i,lo,hi=next(r for r in obj.functions() if r[0]==FUN)
+    pat,_,size=obj.pattern(i,lo,hi);o=img.offset(VA)
+    assert size==9340 and len(img.data[o:o+size])==size
+    assert re.fullmatch(pat,img.data[o:o+size],re.S)
+    known={n:set(v) for n,v in symbol_addresses().items()}
+    thunks=img.incremental_thunks()
+    for n,v in after: known.setdefault(n,set()).add(v)
+    # Match the entire independent witness procedure and resolve its COFF field.
+    for symbol,(address,field,expected) in WITNESSES.items():
+        found=False
+        for function,k,start,end in other.functions():
+            if address not in known.get(function,set()): continue
+            rx,_,length=other.pattern(k,start,end);off=img.offset(address)
+            if not re.fullmatch(rx,img.data[off:off+length],re.S): continue
+            for pos,j,ty in other.sections[k]['relocs']:
+                if pos!=start+field-address or other.symbol_at(j)['name']!=symbol: continue
+                value=img.u32(field)
+                if ty==20:
+                    dest=(field+4+value)&0xffffffff
+                    value=thunks.get(dest,dest)
+                assert value==expected
+                found=True
+        assert found,symbol
+        known.setdefault(symbol,set()).add(expected)
+    image,start=_search_text(img,None)
+    assert [start+m.start() for m in re.finditer(pat,image,re.S)] == [VA]
+    assert break_tie(obj,i,lo,size,image,start,[VA],img,known)==([VA],[VA])
+    assert not vx_vtable_contradicted(obj,i,lo,size,image,start,VA,img,known)
+    om=unwind.obj_map(obj,i,lo,hi);rm=unwind.client_map(img,VA,size)
+    assert len(om['states'])==len(rm['states'])==7
+    assert not unwind.compare(om,rm,img,known)
+    sec=obj.sections[i];body=obj.data[sec['raw']+lo:sec['raw']+lo+size]
+    refs=0
+    for pos,j,ty in sec['relocs']:
+        if not lo<=pos<lo+size: continue
+        at=VA+pos-lo;value=img.u32(at);sy=obj.symbol_at(j);symbol=sy['name']
+        add=int.from_bytes(body[pos-lo:pos-lo+4],'little')
+        if ty==20:
+            dest=(at+4+value)&0xffffffff;value=thunks.get(dest,dest)
+        ok=value in known.get(symbol,set())
+        ok|=symbol=='__except_list' and value==0
+        ok|=ty==6 and value==rm['handler'] and (sy['section']-1,sy['value']+add)==om['handler']
+        ok|=sy['section']-1==i and VA+sy['value']+add-lo==value
+        if not ok and ty==6 and sy['section']>0:
+            target=obj.sections[sy['section']-1];addr=img.offset(value)
+            if target['raw'] and target['name'].startswith(('.data','.rdata')) and addr is not None:
+                k=target['raw']+sy['value']+add;literal=obj.literal(sy)
+                ok=bool(literal and img.data[addr:addr+len(literal)]==literal)
+                if symbol.startswith('__real@'):
+                    w=int(re.fullmatch(r'__real@(4|8)@[0-9a-f]+',symbol)[1])
+                    assert sy['value']+add+w<=target['size']
+                    ok=obj.data[k:k+w]==img.data[addr:addr+w]
+        assert ok,(hex(at),symbol,hex(value))
+        refs+=1
+    assert refs==273
+    assert hashlib.sha256(body).hexdigest()=='a5ee1bb0cc411338ed0f4ad93cc4e4e44b5bf61cf6b25bf53de0f5c2028e4cc0'
+    print(json.dumps(dict(bytes=size,relocations=refs,unwind_states=len(rm['states']),
+          sha256=hashlib.sha256(body).hexdigest(),stock_pairs=len(before),diagnostic_pairs=len(after))))
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();sub=p.add_subparsers(required=True,dest='action')
+    g=sub.add_parser('dll');g.add_argument('stock',type=Path);g.add_argument('output',type=Path);g.add_argument('selection',choices=[*SELECT, *BLOCK_SHIFT, 'reserve-three-blocks'])
+    a=sub.add_parser('audit')
+    for n in ('stock','control','fontdatabase','retail'): a.add_argument(n,type=Path)
+    a=p.parse_args()
+    if a.action=='dll': make(a.stock,a.output,a.selection)
+    else: audit(a.stock,a.control,a.fontdatabase,a.retail)
