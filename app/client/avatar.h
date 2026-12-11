@@ -143,7 +143,7 @@ public:
 	void Set_Head_Look(float yaw, float pitch);			// 0x785450 (+0x250 / +0x258, the head's look-at angles; unreferenced)  // NAME 2 builder [yaw 2, pitch 2]; was Unknown_785450
 	void Reset_Head_Look();								// 0x785480 (+0x250 / +0x258 / +0x264 / +0x268 cleared; 0x781EA0 inlines it)  // NAME 2 builder; was Unknown_785480
 protected:
-	void Stop_Sound();									// 0x7862D0 (SpeechSound stopped and released; 0x7861B0 inlines it; 0x784E00 writes it out: through it the dtor loses its out-of-line operator= 0x6A2610)  // NAME 5 thunk probable; was Unknown_7862D0
+	void Stop_Sound();									// 0x7862D0 (SpeechSound stopped and released; 0x7861B0, 0x784E00 and, through 0x784E00, 0x784C90 inline it)  // NAME 5 thunk probable; was Unknown_7862D0
 public:
 	protected: void Play_Footstep_Sound(); public:								// 0x786320 (a running (+0x2F4) or walking footstep sound at +0x330 on surface +0x23C; unreferenced)	// NAME 5 thunk probable; was Unknown_786320
 	void Start_Walk();									// 0x784ED0 (chat block 6: +0x20C 2 -> 0 while +0x210 is 0, +0x208 2; 0x784700 / 0x784F60 inline it)  // NAME 2 builder; was Unknown_784ED0
@@ -158,7 +158,7 @@ public:
 	void Clear_Animation_Queue();						// 0x781C50 (the queue's entries deleted, the queue cleared; unreferenced: 0x77C080 / 0x784700 inline it)  // NAME 2 builder; was Unknown_781C50
 	bool Is_Ready_For_Next_Queue_Item();				// 0x7835D0 (no gesture blending, and +0x214 consumed or the gesture done: the next queue step may start; unreferenced: 0x783B50 inlines it)  // NAME 2 builder; was Unknown_7835D0
 	bool Is_Gesture_Active();							// 0x789D40 (the playing gesture's +0xDC flags set, i.e. not -1)  // NAME 2 builder; was Unknown_789D40  // NAME 1: neutral
-	void Clear_Gesture_Slot(int slot);					// 0x789CD0 (gesture slot emptied: +0xC0 / +0xC8 / +0xCC / +0xD4 / +0xDC; unreferenced: 0x77C080 inlines it)  // NAME 2 builder [slot 2]; was Unknown_789CD0
+	void Clear_Gesture_Slot(int slot);					// 0x789CD0 (gesture slot emptied: +0xC0 / +0xC8 / +0xCC / +0xD4 / +0xDC; unreferenced: 0x77C080 and 0x7831C0 inline it)  // NAME 2 builder [slot 2]; was Unknown_789CD0
 	void Update_Gesture_State();						// 0x782200 (state 1: the queue's first entry played, its face keys made)  // NAME 2 builder; was Unknown_782200
 	void Update_Walk_State();							// 0x7826A0 (state 2: the walk / run animation)  // NAME 2 builder; was Unknown_7826A0
 	void Update_Posture_State();						// 0x782850 (state 3: sit down / stand up)  // NAME 2 builder; was Unknown_782850
