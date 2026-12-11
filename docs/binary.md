@@ -1438,17 +1438,21 @@ emitted where their header is parsed, so never after them). Compiled `/YX` (the 
 header inlines lag behind the unit's functions (pchorder.py's lag); the lag stops where a later `#include` parses new
 headers (main_client.cpp's: with today's block they come out after Application_Exception_Callback). With
 main_client.cpp's headers leading main.cpp's block and hanim.h ahead of settings_store.h, they lag past the
-end-of-unit instances and the object is exactly that list. build/2004-02-05 holds it (main.cpp's include block,
-`APP_YX_EXTRA` += main.cpp in that branch's libdefs only; no filler). Two-stage: every function start in
-0x444240-0x445570 at the client's (0x4442C0, 0x444380, 0x445260, 0x445300, 0x445330, 0x445350, 0x445420, 0x4454A0,
-0x4454C0, 0x445510, 0x445540), the free runs int3 as the client's, the rest reference operands; masked 1,884,672 to
-1,887,373. Open: stage 2 is plain (today's order is the unlagged one), so February's main.cpp created a PCH that
-March's did not (a changed block, or March's reusing another unit's `.pch`): not evidenced. WinMain 0x527100 is the
-client's 0x526DE0 + 0x320, the displacement of client_item_property_builder's run it lands in
-(Build_Attribute_Properties 0x522B80 for 0x522860), not main.obj's; Exceptions_Enabled 0x429D90 and
-`??_EWeightInfoStruct` 0x42A190 are +0x90 behind inpdsp's `~hash_map` (its third function in ours, its last in the
-client 0x42B340; its one caller is `~InputDispatcherClass`'s unwind funclet 0xAA1C20, handler 0xAA1C28 from 0x429803;
-the constructor's funclet calls `~vector<node *>`). Not the cause of that: `/YX` in any role (none, creator, user of a
+end-of-unit instances and the object is exactly that list. The stand-in is wt/TS4-stage1 617bd50b8 on build/2004-02-05
+21d2baf2e (main.cpp's include block, `APP_YX_EXTRA` += main.cpp in that branch's libdefs only; no filler), to be moved
+there by the coordinator. Two-stage: every function start in 0x444240-0x445570 at the client's (0x4442C0, 0x444380,
+0x445260, 0x445300, 0x445330, 0x445350, 0x445420, 0x4454A0, 0x4454C0, 0x445510, 0x445540), the free runs int3 as the
+client's, the rest reference operands; masked 1,916,214 to 1,927,003 (run 95ef4c17f over 21d2baf2e), `.text` +3,815,
+`.data` +5, strwalk +0 9,093 unchanged. Open: stage 2 is plain (today's order is the unlagged one), so February's
+main.cpp created a PCH that March's did not (a changed block, or March's reusing another unit's `.pch`): not
+evidenced. Measured: today's main.cpp using a `.pch` made of its own first lines up to auth_product.h gives today's
+(unlagged) order, with settings_store.h in that `.pch` the ATL pair lags; no app unit compiled before it starts with
+exactly that block (kernel.cpp's continues with wwstring.h). WinMain 0x527100 is the client's 0x526DE0 + 0x320, the
+displacement of client_item_property_builder's run it lands in (Build_Attribute_Properties 0x522B80 for 0x522860), not
+main.obj's; Exceptions_Enabled 0x429D90 and `??_EWeightInfoStruct` 0x42A190 (TS3's stand-in kept it in its old slot
+0x445490) are first fits +0x90 behind inpdsp's `~hash_map` (its third function in ours, its last in the client
+0x42B340; its one caller is `~InputDispatcherClass`'s unwind funclet 0xAA1C20, handler 0xAA1C28 from 0x429803; the
+constructor's funclet calls `~vector<node *>`). Not the cause of that: `/YX` in any role (none, creator, user of a
 predecessor's `.pch`), `/Ob1`, include order, a user `~hash_map` in or out of the class template (out of class: a wave
 later, still before `_Lower_bound`), and for sound_manager's `~deque` 0x75AB70 (the client's right after `??_F`, ours
 in the template wave) `/YX` and definition order.
