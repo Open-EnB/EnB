@@ -514,7 +514,7 @@ bool CordCon::close(bool now)
 
 
 
-// 0x850C70 NOT EXACT: frame (explain.py, 0x38 against 0x3C; behaviour the client's, FN 2026-12-04): the message in 200-byte records, one sequence number each.
+// 0x850C70: queue the message in 200-byte records with a sequence number for each.
 bool CordCon::write(int channel, unsigned int len, const void *data, int priority)
 {
 	WWPROFILE("CordCon::write");
@@ -547,9 +547,9 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 	// the source cursor is data + i * CORD_FRAGMENT_SIZE, strength-reduced: the client sets it in the loop's preheader (0x850DC7, after the zero-trip jle) and keeps it in a slot of its own, data's untouched
 	for (int i = 0; i < n; i++) {
 		m.Seq = c->NextSeq++;
-		unsigned int part = len;
-		if (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {
-			part = CORD_FRAGMENT_SIZE;
+		unsigned int part;	// NAME 2 builder: bytes in this record
+		if (n == 1 || i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0) {
+			part = n == 1 ? len : CORD_FRAGMENT_SIZE;
 		}
 		m.Data = new unsigned char[part];
 		m.Length = part;
