@@ -244,8 +244,15 @@ int StringListInterfaceClass::Find(int id)  // NAME 2 builder [id 2]
 }
 
 
-// (an inline helper: Add and Unknown_58 inline it; 0x649090 is the wrapper below)
-inline void StringListInterfaceClass::Update_Scroll_Bar()
+static void Set_Bottom(UISliderGadget *bar, int count)	// device (D302): inline-helper, holds 0x648AA0 and 0x648C50 (UK 2026-12-11: Update_Scroll_Bar with the two tests written out stays out of line in Add / Activate, res 56; the keyword drops its uncalled copy 0x649090)  // NAME 2 builder [bar 2, count 2]: moves the slider's range to count when it differs
+{
+	if (count != bar->Unknown0AC) {
+		bar->Set_Range(count, bar->Unknown0B0, bar->Unknown0B4);
+	}
+}
+
+// 0x649090
+void StringListInterfaceClass::Update_Scroll_Bar()
 {
 	if (ScrollBar->Unknown0B0 != 0) {
 		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
@@ -253,22 +260,16 @@ inline void StringListInterfaceClass::Update_Scroll_Bar()
 	unsigned int lines = Lines.size();
 	unsigned int items = Items.size();
 	if (lines >= items) {
-		if (ScrollBar->Unknown0AC != 0) {
-			ScrollBar->Set_Range(0, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
-		}
+		Set_Bottom(ScrollBar, 0);
 	} else {
-		int count = items - lines;
-		if (count != ScrollBar->Unknown0AC) {
-			ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
-		}
+		Set_Bottom(ScrollBar, items - lines);
 	}
 }
 
 
-void StringListInterfaceClass::Unknown_649090()
-{
-	Update_Scroll_Bar();
-}
+
+
+
 
 
 /*
@@ -281,8 +282,8 @@ void StringListInterfaceClass::Unknown_649090()
 **	insert 0x649520 and copy 0x6497C0, the lines' insert 0x649260, _Destroy 0x649500 and copy 0x649800.
 **
 **	Forms the bytes settle: the destructor calls Clear() (its erase stays out of line, 0x6491F0) and
-**	clear()s the shown items; Update_Scroll_Bar is inline (Add and Unknown_58 inline it, insert stays
-**	out of line) and 0x649090 is an uncalled out-of-line wrapper of it; the constructor counts the
+**	clear()s the shown items; Update_Scroll_Bar 0x649090 is inlined by Add and Activate (insert stays
+**	out of line) and kept uncalled out of line; the constructor counts the
 **	bones in one variable and keeps the count in another, and takes a sixth, unused argument
 **	(ret 0x18); Unknown_68 is a switch (dec / je).
 */

@@ -54,8 +54,8 @@ public:
 	void Clear();										// 0x648990  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Dirty();									// 0x648A80  // NAME 3 agree qwen+sonnet: what it does
 	int Find(int id);									// 0x649010 (the item's index; G_ASSERT 'iterator != Items.end()')  // NAME 3 agree qwen+sonnet: what it does
-	void Update_Scroll_Bar();							// (inline: Add, Unknown_58)  // NAME 3 agree qwen+sonnet: what it does
-	void Unknown_649090();								// 0x649090: Update_Scroll_Bar out of line, uncalled  // NAME 1 neutral
+	void Update_Scroll_Bar();							// 0x649090 (inlined by Add and Activate, the out-of-line copy uncalled)  // NAME 3 agree qwen+sonnet: what it does; was Unknown_649090 (the out-of-line copy of this layer)
+
 
 	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 5 assert: ui_string_list.cpp l.242
 	std::vector<UIStringListItemStruct *> Shown;		// +0x94 (the items on the lines)  // NAME 3 agree qwen+sonnet: neutral
