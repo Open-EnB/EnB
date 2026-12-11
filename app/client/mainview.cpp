@@ -2274,7 +2274,7 @@ SimpleSceneClass *MainViewClass::Unknown_64()
 	return(Scene);
 }
 
-void MainViewClass::Unknown_514450()
+void MainViewClass::Set_Land_Dirty()
 {
 	if (Land) Land->Set_Dirty();
 }
@@ -2357,7 +2357,7 @@ use_sliders:
 	TextureReduction = WWMath::Clamp_Int(TextureReduction, 0, 3);
 	if (defaults || sliders) {
 		WW3D::Set_Gamma(gamma, 0.0f, 1.0f, true);
-		Unknown_514450();
+		Set_Land_Dirty();
 		WW3D::Set_Texture_Reduction(TextureReduction);
 	}
 }

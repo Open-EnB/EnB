@@ -38973,5 +38973,61 @@
   "evidence": "0x6DC8F0 passes its scene reference straight through as 0x6DB330 does; the method name is not on the thunk order in either type (TO1 2026-12-11)",
   "kind": "function",
   "replaces": "?Render@PIPSceneStruct@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
+ },
+ {
+  "address": "0x514450",
+  "symbol": "?Set_Land_Dirty@MainViewClass@@QAEXXZ@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_514450@MainViewClass@@QAEXXZ@Z"
+ },
+ {
+  "address": "0x802900",
+  "symbol": "?Set_Done@ScriptedMovieViewClass@@QAEXXZ@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_802900@ScriptedMovieViewClass@@QAEXXZ@Z"
+ },
+ {
+  "address": "0x54A860",
+  "symbol": "?Select_Skill@AttributeSkillsInterface@@QAEXH@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_54A860@AttributeSkillsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x790C70",
+  "symbol": "?Clear_Personalities@PersonalityManagerClass@@QAEXXZ@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_790C70@PersonalityManagerClass@@QAEXXZ@Z"
+ },
+ {
+  "address": "0x568910",
+  "symbol": "?Release_Active_Combo@ChatPanelInterface@@QAEXXZ@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_568910@ChatPanelInterface@@QAEXXZ@Z"
+ },
+ {
+  "address": "0x750B30",
+  "symbol": "?Update_Sector_Sound@SpaceClientClass@@QAEXM@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_750B30@SpaceClientClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x67B750",
+  "symbol": "?Remove_Scene_Lights@CharacterViewClass@@QAEXXZ@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_67B750@CharacterViewClass@@QAEXXZ@Z"
+ },
+ {
+  "address": "0x67BB90",
+  "symbol": "?Remove_Platform_Lights@CharacterViewClass@@QAEXXZ@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_67BB90@CharacterViewClass@@QAEXXZ@Z"
  }
 ]

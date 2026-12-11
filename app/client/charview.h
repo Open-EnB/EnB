@@ -121,8 +121,8 @@ public:
 	protected: void Stop_Music(); public:								// 0x67B220 (the music stopped)	// NAME 5 thunk probable; was Unknown_67B220
 	void Unknown_67B320();								// 0x67B320 (the two avatars of +0x1A4 off the platform and released)
 	void Unknown_67B390(int race, int profession);		// 0x67B390 (the cached male and female avatars of +0x3B8 onto the platform)  // NAME 1 [race, profession]: the cache's indices
-	void Unknown_67B750();								// 0x67B750 (the lights of +0x3A8 released)
-	void Unknown_67BB90();								// 0x67BB90 (the lights of +0x3B0 released)
+	void Remove_Scene_Lights();								// 0x67B750 (the lights of +0x3A8 released)  // NAME 2 builder; was Unknown_67B750
+	void Remove_Platform_Lights();								// 0x67BB90 (the lights of +0x3B0 released)  // NAME 2 builder; was Unknown_67BB90
 	void Unknown_67C200(Vector2 *offsets, int size, int which);	// 0x67C200 (FAIL_IF 'size > MAX_OFFSET': +0x400's offsets out)  // NAME 2 builder [size]: the FAIL_IF's; NAME 1 [offsets, which]: neutral
 	void Unknown_67C270(const Vector2 *offsets, int size, int which);	// 0x67C270 (FAIL_IF 'size > MAX_OFFSET': +0x400's offsets in)  // NAME 2 builder [size]: the FAIL_IF's; NAME 1 [offsets, which]: neutral
 	void Unknown_67C2E0(Vector2 *out, int index);		// 0x67C2E0 (+0x4A0)  // NAME 1 [out, index]: neutral

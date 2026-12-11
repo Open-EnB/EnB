@@ -1312,7 +1312,7 @@ void SpaceClientClass::Render()
 		}
 		SoundLibrary::Set_Listener_Transform(tm);
 		Unknown_74BFB0();
-		Unknown_750B30(tm[2][3]);
+		Update_Sector_Sound(tm[2][3]);
 
 
 
@@ -5221,7 +5221,7 @@ void SpaceClientClass::Unknown_750A70(unsigned sector)
 
 
 // 0x750B30
-void SpaceClientClass::Unknown_750B30(float elevation)
+void SpaceClientClass::Update_Sector_Sound(float elevation)
 {
 	if (SectorSound) {
 		SectorSound->Update(CurrentTime, elevation);

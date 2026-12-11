@@ -651,7 +651,7 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 			BackdropScene->Remove_Render_Object(ViewRObjs[type]);
 			break;
 		case 4:
-			Unknown_67BB90();
+			Remove_Platform_Lights();
 
 
 
@@ -662,7 +662,7 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 			break;
 		case 1:
 		case 2:
-			Unknown_67B750();
+			Remove_Scene_Lights();
 
 
 
@@ -1126,7 +1126,7 @@ void CharacterViewClass::Unknown_67B5C0()
 
 
 // 0x67B750
-void CharacterViewClass::Unknown_67B750()
+void CharacterViewClass::Remove_Scene_Lights()
 {
 	for (int i = 0; i < 2; i++) {
 		if (SceneLights[i]) {
@@ -1146,7 +1146,7 @@ void CharacterViewClass::Unknown_67B7A0(int set)
 	float intensity[2] = { 3.0f, 1.0f };
 	float back_intensity[2] = { 1.0f, 1.0f };
 	if (Unknown06C) {
-		Unknown_67B750();
+		Remove_Scene_Lights();
 
 
 
@@ -1177,7 +1177,7 @@ void CharacterViewClass::Unknown_67B7A0(int set)
 }
 
 // 0x67BB90
-void CharacterViewClass::Unknown_67BB90()
+void CharacterViewClass::Remove_Platform_Lights()
 {
 	for (int i = 0; i < 2; i++) {
 		if (PlatformLights[i]) {
@@ -1192,7 +1192,7 @@ void CharacterViewClass::Unknown_67BB90()
 void CharacterViewClass::Unknown_67BBE0()
 {
 	if (Unknown084) {
-		Unknown_67BB90();
+		Remove_Platform_Lights();
 
 
 

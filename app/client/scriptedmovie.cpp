@@ -877,7 +877,7 @@ void ScriptedMovieViewClass::On_Focus(bool on)  // NAME 5 thunk confirmed [on 1]
 	G_ASSERT(ClientInterface);
 	if (on) {
 		ClientInterface->Unknown_04(ScriptedCamera);
-		Unknown_802900();
+		Set_Done();
 
 
 	} else {
@@ -993,7 +993,7 @@ void ScriptedMovieViewClass::Unknown_8027C0()
 
 
 // 0x802900: +0x6D set once +0x6C is
-void ScriptedMovieViewClass::Unknown_802900()
+void ScriptedMovieViewClass::Set_Done()
 {
 	if (Unknown6C && !Unknown6D) {
 		Unknown6D = true;
