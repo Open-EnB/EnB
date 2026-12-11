@@ -85,7 +85,7 @@
     <circle cx="808.6" cy="52.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-12-08: 99.97%</title></circle>
     <circle cx="824.3" cy="52.2" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-12-09: 99.89%</title></circle>
     <circle cx="840.0" cy="52.2" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-12-10: 99.89%</title></circle>
-    <polyline points="70.0,224.3 85.7,212.1 101.4,204.9 117.1,200.2 132.9,196.5 148.6,177.7 164.3,173.3 180.0,171.4 195.7,169.8 211.4,161.7 227.1,155.4 242.9,151.1 258.6,148.0 274.3,143.6 290.0,136.8 305.7,127.5 321.4,124.1 337.1,118.0 352.9,113.9 368.6,110.3 384.3,102.9 400.0,100.5 415.7,94.1 431.4,91.1 447.1,88.2 462.9,87.5 478.6,85.8 494.3,85.0 510.0,83.5 525.7,79.5 541.4,78.1 557.1,76.4 572.9,75.7 588.6,74.7 604.3,73.7 620.0,70.6 635.7,67.9 651.4,66.4 667.1,64.8 682.9,64.5 698.6,63.0 714.3,62.4 730.0,62.1 745.7,61.8 761.4,61.7 777.1,60.7 792.9,60.7 808.6,60.4 824.3,59.8 840.0,59.8" fill="none" class="l-exact" stroke-width="2.5" stroke-linejoin="round"/>
+    <polyline points="70.0,224.3 85.7,212.1 101.4,204.9 117.1,200.2 132.9,196.5 148.6,177.7 164.3,173.3 180.0,171.4 195.7,169.8 211.4,161.7 227.1,155.4 242.9,151.1 258.6,148.0 274.3,143.6 290.0,136.8 305.7,127.5 321.4,124.1 337.1,118.0 352.9,113.9 368.6,110.3 384.3,102.9 400.0,100.5 415.7,94.1 431.4,91.1 447.1,88.2 462.9,87.5 478.6,85.8 494.3,85.0 510.0,83.5 525.7,79.5 541.4,78.1 557.1,76.4 572.9,75.7 588.6,74.7 604.3,73.7 620.0,70.6 635.7,67.9 651.4,66.4 667.1,64.8 682.9,64.5 698.6,63.0 714.3,62.4 730.0,62.1 745.7,61.8 761.4,61.7 777.1,60.7 792.9,60.7 808.6,60.4 824.3,59.8 840.0,58.8" fill="none" class="l-exact" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="70.0" cy="224.3" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-22: 9.30%</title></circle>
     <circle cx="85.7" cy="212.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-23: 15.74%</title></circle>
     <circle cx="101.4" cy="204.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-24: 19.50%</title></circle>
@@ -135,7 +135,7 @@
     <circle cx="792.9" cy="60.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-07: 95.42%</title></circle>
     <circle cx="808.6" cy="60.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-08: 95.60%</title></circle>
     <circle cx="824.3" cy="59.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-09: 95.88%</title></circle>
-    <circle cx="840.0" cy="59.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-10: 95.88%</title></circle>
+    <circle cx="840.0" cy="58.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-10: 96.42%</title></circle>
     <text x="28" y="286" class="muted" font-size="11">One point per day, from that day's last commit; the D80 rule change (2026-10-25) makes earlier days under-count; every day is measured under today's other rules.</text>
   </g>
 </svg>
