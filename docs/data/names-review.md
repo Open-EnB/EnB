@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4931 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4933 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 13862 | 2929 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16230 | 4209 |
+| 2 | one namer's description of what it is or does | 13868 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16229 | 4207 |
 
 ## For review (score 3 and below)
 
@@ -3357,16 +3357,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Data` | `app/client/interface_key_entry.h:31` | neutral: the handler id, a void * cast |
 | 1 | `Unknown_BE67E0` | `app/client/interface_static_sort_list.cpp:11` | neutral |
 | 1 | `robj` | `app/client/interface_static_sort_list.h:63` | neutral: parameter of Add_To_List |
-| 1 | `Render` | `app/client/interface_static_sort_list.h:66` | neutral: neutral |
 | 1 | `robj` | `app/client/interface_static_sort_list.h:73` | neutral: parameter of Add_Render_Object |
 | 1 | `robj` | `app/client/interface_static_sort_list.h:74` | neutral: parameter of Remove_Render_Object |
-| 1 | `Render` | `app/client/interface_static_sort_list.h:106` | neutral |
+| 1 | `Render` | `app/client/interface_static_sort_list.h:106` | neutral: the method name misses the thunk order in either scene type |
 | 1 | `owner` | `app/client/interface_static_sort_list.h:120` | neutral |
 | 1 | `scene` | `app/client/interface_static_sort_list.h:120` | neutral |
 | 1 | `camera` | `app/client/interface_static_sort_list.h:121` | neutral |
 | 1 | `poly_budget` | `app/client/interface_static_sort_list.h:121` | neutral |
 | 1 | `sort_level` | `app/client/interface_static_sort_list.h:121` | neutral |
-| 1 | `Render` | `app/client/interface_static_sort_list.h:130` | neutral |
+| 1 | `Render` | `app/client/interface_static_sort_list.h:130` | neutral: the method name misses the thunk order in either scene type |
 | 1 | `Unknown70` | `app/client/intrface.cpp:71` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/intrface.cpp:73` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/intrface.cpp:82` | untagged neutral name |
@@ -18932,6 +18931,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bar` | `app/client/gd_warp.h:12` | builder: parameter of WarpGadgetClass |
 | 2 | `Set_State` | `app/client/gd_warp.h:16` | what it does |
 | 2 | `Bar` | `app/client/gd_warp.h:18` | ui_cpit.cpp's 'WARP_BAR' |
+| 2 | `sort` | `app/client/gutter_data.cpp:162` | builder: the sort scope for the indicator's add |
 | 2 | `Pick_Justify` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
 | 2 | `old_justify` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
 | 2 | `pos` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
@@ -18939,7 +18939,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `high` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
 | 2 | `gutter_data.h` | `app/client/gutter_data.h:16` | d24: header name assumed from the client's gutter_data.cpp |
 | 2 | `Remove_From_Scene` | `app/client/gutter_data.h:34` | what it does |
-| 2 | `Add_To_Scene` | `app/client/gutter_data.h:36` | what it does |
+| 2 | `scene` | `app/client/gutter_data.h:36` | builder: parameter of Add_To_Scene |
 | 2 | `Update` | `app/client/gutter_data.h:39` | what 0x7B7040 passes |
 | 2 | `pos` | `app/client/gutter_data.h:39` | what 0x7B7040 passes |
 | 2 | `size` | `app/client/gutter_data.h:39` | what 0x7B7040 passes |
@@ -19162,6 +19162,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InterfaceKeyEntryStruct` | `app/client/interface_key_entry.h:26` | builder |
 | 2 | `event` | `app/client/interface_key_entry.h:26` | builder: parameter of InterfaceKeyEntryStruct |
 | 2 | `Event` | `app/client/interface_key_entry.h:30` | builder: the key event |
+| 2 | `scene` | `app/client/interface_scene.cpp:66` | builder: this scene, held for the sort list's render (Create_Peek 0x6DA8D0) |
 | 2 | `interface_scene.h` | `app/client/interface_scene.h:18` | d24: header name assumed from the client's interface_scene.cpp |
 | 2 | `Visibility_Check` | `app/client/interface_scene.h:39` | builder: WW3D SceneClass's virtual |
 | 2 | `camera` | `app/client/interface_scene.h:39` | builder: parameter of Visibility_Check |
@@ -19204,8 +19205,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InterfaceRenderClass` | `app/client/interface_static_sort_list.h:95` | builder: the asserts' |
 | 2 | `ui` | `app/client/interface_static_sort_list.h:95` | builder: parameter of InterfaceRenderClass |
 | 2 | `index` | `app/client/interface_static_sort_list.h:95` | builder: parameter of InterfaceRenderClass |
+| 2 | `scene` | `app/client/interface_static_sort_list.h:106` | builder: parameter of Render |
+| 2 | `camera` | `app/client/interface_static_sort_list.h:106` | builder: parameter of Render |
 | 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:111` | the asserts' 'find == PIPScenes.end()' |
 | 2 | `PIPSceneStruct` | `app/client/interface_static_sort_list.h:118` | the asserts' pip_scene |
+| 2 | `scene` | `app/client/interface_static_sort_list.h:130` | builder: parameter of Render |
+| 2 | `camera` | `app/client/interface_static_sort_list.h:130` | builder: parameter of Render |
 | 2 | `manager` | `app/client/intrface.cpp:197` | builder |
 | 2 | `manager` | `app/client/intrface.cpp:228` | builder |
 | 2 | `keep` | `app/client/intrface.cpp:278` | builder |
@@ -36139,7 +36144,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1038 |
+| thunk probable | 1040 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -36284,6 +36289,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Add_Sub_Object` | `app/client/slot_data_render.h:66` |
 | probable | `Add_Sub_Part` | `app/packets/pk_sub_parts.h:44` |
 | probable | `Add_To_List` | `app/shared/rs.h:57` |
+| probable | `Add_To_Scene` | `app/client/gutter_data.h:36` |
 | probable | `Add_To_View` | `app/client/pip_scene.h:37` |
 | probable | `Add_Tokens` | `app/shared/expr/expr_lexer_match_list.h:43` |
 | probable | `Advance` | `app/shared/auxdata/linearbu.h:39` |
@@ -36881,6 +36887,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_Scene` | `app/client/dynamic_window_vertical.h:45` |
 | probable | `Remove_Sub_Object` | `app/client/slot_data_render.h:67` |
 | probable | `Remove_Sub_Object` | `app/shared/rs_track.h:296` |
+| probable | `Render` | `app/client/interface_static_sort_list.h:66` |
 | probable | `Render` | `app/client/sclient.h:67` |
 | probable | `RenderObjGadgetClass` | `app/client/gd_robj.h:32` |
 | probable | `RenderObjectDynamicWindow::Add_Scene` | `app/client/dynamic_window_render_object.cpp:164` |

@@ -2196,7 +2196,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | client/ui_slot_data.cpp | reconstructed | 84 | 0 | - | - | - |  |
 | client/ui_slot_info.cpp | reconstructed | 37 | 0 | - | - | - |  |
 | client/ui_slot_scut.cpp | reconstructed | 43 | 0 | - | - | - |  |
-| client/ui_starbase.cpp | reconstructed | 187 | 0 | - | - | - |  |
+| client/ui_starbase.cpp | reconstructed | 188 | 0 | - | - | - |  |
 | client/ui_starbase_light.cpp | reconstructed | 54 | 0 | - | - | - |  |
 | client/ui_starmap.cpp | reconstructed | 62 | 0 | - | - | - |  |
 | client/ui_string_list.cpp | reconstructed | 45 | 0 | - | - | - |  |
