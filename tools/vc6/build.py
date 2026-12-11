@@ -790,6 +790,12 @@ EXACT_LIB_ORDER = ['ws2_32.lib', 'winmm.lib', 'advapi32.lib', 'kernel32.lib', 'u
                    'vfw32.lib', 'wwaudio.lib', 'mss32.lib', 'wwsaveload.lib', 'comctl32.lib', 'shell32.lib',
                    'authlogin.lib', 'wwshade.lib', 'wininet.lib', 'binkmovie.lib', 'libcpmt.lib',
                    'libcmt.lib', 'comsupp.lib', 'libcimt.lib', 'oleaut32.lib', 'urlmon.lib', 'ddraw.lib', 'binkw32.lib']
+# a library searched again right after another (2026-12-10, TX2): retail's v3_rnd.obj (wwmath; only ww3d2's
+# part_ldr / part_emt reference it) sits between WININET's import stubs 0xA159A0 and binkmovie's members 0xA16250
+# (code 0xA159C0, .rdata 0xB170F4): wwmath.lib was named again after wininet.lib (LINK's second pass put it after
+# the last library's members otherwise). LINK 6.00 searches a library named twice by the same spelling once only:
+# the repeat is written libs\\<name> (measured: v3_rnd.obj then at wwshade's displacement, .text +0x3E0, .rdata -0x28)
+EXACT_LIB_REPEAT = {'wininet.lib': ['wwmath.lib']}
 EXACT_SYS_REPLACE = {'sdk:ddraw.lib': 'DDRAW.LIB'}   # VC98's (on the VM's LIB path): retail's rich-header kinds (lo2)
 EXACT_RES = os.path.join('res', 'client.res')         # under --out
 APP_REGION = (0x429630, 0x8C1B64)                      # retail's app slots (binary.md §5)
@@ -1070,6 +1076,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     lib_lines = [os.path.basename(l) for l in libs] + (['stubs.lib'] if stubs else []) + sys_names
     if exact:
         named = sorted((l for l in lib_lines if l.lower() in EXACT_LIB_ORDER), key=lambda l: EXACT_LIB_ORDER.index(l.lower()))
+        present = {l.lower(): l for l in named}
+        named = [x for l in named for x in [l] + ['libs\\' + present[r] for r in EXACT_LIB_REPEAT.get(l.lower(), []) if r in present]]
         lib_lines = [l for l in lib_lines if l.lower() == 'app.lib'] + named + \
             [l for l in lib_lines if l.lower() != 'app.lib' and l.lower() not in EXACT_LIB_ORDER]
         link += ['libs\\' + os.path.basename(exact_res)]
