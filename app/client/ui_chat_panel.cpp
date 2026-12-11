@@ -492,7 +492,7 @@ void ChatPanelInterface::Activate()
 // 0x563060
 void ChatPanelInterface::Deactivate()
 {
-	if (ActiveCombo) ActiveCombo = NULL;
+	Unknown_568910();
 	ChatInt->Deactivate();
 	InterfaceMemberClass::Deactivate();
 }

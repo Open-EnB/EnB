@@ -473,8 +473,8 @@ bool ScannerInterface::Process_Input(int key)
 // @0x60E480
 void ScannerInterface::Update_Render()
 {
-	Client->As_Space_Client();
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	Get_Space_Client();
+	SpaceClientClass *sclient = Get_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient != NULL) {
 		RadarSystemClass *radar = sclient->MainView->Radar;
 		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount)
@@ -731,7 +731,7 @@ TargetSelectClass *ScannerInterface::Get_Targeting()	// @0x60F110 (out of line, 
 
 
 	FAIL_IF(!Client) return(NULL);
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *sclient = Get_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 
 	FAIL_IF(!sclient) return(NULL);
 	TargetSelectClass *ts = sclient->Targeting;
@@ -991,14 +991,14 @@ UIScanThreatClass::UIScanThreatClass(ScannerInterface *owner) : Owner(owner), Ab
 // (inline in ScannerInterface's destructor 0x60DF90)
 UIScanThreatClass::~UIScanThreatClass()
 {
-	bool active = Owner->Is_Active();
-	if (active) {
-		Owner->Deactivate();
-	}
-	Unknown_60FEE0();
-	if (active) {
-		Owner->Activate();
-	}
+	Unknown_Refresh();
+
+
+
+
+
+
+
 
 
 }

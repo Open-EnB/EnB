@@ -1195,7 +1195,7 @@ GalaxyMapRenderSystemClass::~GalaxyMapRenderSystemClass()
 inline void GalaxyMapRenderSystemClass::Release_Item()
 {
 	GalaxyMapRenderMeshClass::Release_Item();
-	Sectors.clear();
+	Clear_Sectors();
 	Data = NULL;
 }
 
@@ -1363,7 +1363,7 @@ inline void GalaxyMapRenderSectorClass::Release_Item()
 	Dot = NULL;
 	Name = NULL;
 	System = NULL;
-	Gates.clear();
+	Clear_Gates();
 	Data = NULL;
 }
 

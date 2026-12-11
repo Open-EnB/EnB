@@ -1312,10 +1312,10 @@ void SpaceClientClass::Render()
 		}
 		SoundLibrary::Set_Listener_Transform(tm);
 		Unknown_74BFB0();
-		if (SectorSound) {
-			float z = tm[2][3];	// NAME 2 builder
-			SectorSound->Update(CurrentTime, z);
-		}
+		Unknown_750B30(tm[2][3]);
+
+
+
 		SoundLibrary::On_Frame_Update();
 	}
 }

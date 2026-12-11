@@ -627,22 +627,22 @@ void AvatarSelectionInterface::Update_Referral_Result()
 				Disable_Buttons();
 			} else if (SelectedSlot < 5 && Unknown098) {
 				PendingAction = 7;
-				if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-					CharacterView->Unknown_67AE60(1);
-				}
-				Unknown0FD = true;
-				Disable_Buttons();
+				Start_Exit_Animation();
+
+
+
+
 			} else {
 				SelectedSlot = -1;
 				PendingAction = 0;
 				Enable_Buttons();
 			}
 		} else {
-			if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-				CharacterView->Unknown_67AE60(1);
-			}
-			Unknown0FD = true;
-			Disable_Buttons();
+			Start_Exit_Animation();
+
+
+
+
 		}
 	}
 	if (LoginTask->Unknown001D) {
@@ -846,11 +846,11 @@ void AvatarSelectionInterface::Update_Selection()
 					Unknown098 = true;
 					Zoom_Out();
 				} else {
-					if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-						CharacterView->Unknown_67AE60(1);
-					}
-					Unknown0FD = true;
-					Disable_Buttons();
+					Start_Exit_Animation();
+
+
+
+
 				}
 			}
 			Set_Slot_Text(i, "New Character", i == SelectedSlot);

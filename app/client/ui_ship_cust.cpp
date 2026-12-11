@@ -864,8 +864,8 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 		RenderObjGadgetClass *robj = Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
 		Unknown_61B510(uv);
 		if (Page == 1) {
-			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
-			Unknown_61F180();
+			Unknown_61B0F0();
+
 		} else {
 			Update_Name_Color();
 			Unknown_61F180();

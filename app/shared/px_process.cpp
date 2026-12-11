@@ -38,7 +38,7 @@ PxProcessList::PxProcessList()
 PxProcessList::~PxProcessList()
 {
 	FAIL_IF(Root.Next != &Root) {
-		while (Root.Next != &Root) Root.Next->Unlink();
+		Remove_All();
 	}
 	Root.Prev = NULL; Root.Next = NULL;
 }
@@ -116,5 +116,5 @@ PxProcessStack::PxProcessStack(const std::allocator<PxProcessList *> &alloc) : s
 ** (sclient.cpp calls them as PxProcessList::Push / Pop). px_callback_accurate.cpp's callbacks
 ** (0x44E470-0x44F6E0, 0x452AF0, 0x452B40) add and remove themselves on Get_Instance(). Process 0x455CC0 and
 ** Remove_All 0x455C80 have no call, jump or pointer reference (their thunks 0x40B52D / 0x410EF1 included): the nodes
-** are kept but never processed.
+** are kept but never processed (the destructor's FAIL_IF arm holds Remove_All inline).
 */
