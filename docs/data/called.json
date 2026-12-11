@@ -678,12 +678,6 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
-"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
-"0x981D20"
-],
-"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
-"0x981DA0"
-],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],

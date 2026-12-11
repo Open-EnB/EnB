@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4916 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13664 | 2934 |
+| 3 | two models agree, and the name follows the conventions | 6016 | 25 |
+| 2 | one namer's description of what it is or does | 13709 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
 
 ## For review (score 3 and below)
@@ -8924,6 +8924,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown230` | `app/client/ui_manu.cpp:913` | untagged neutral name |
 | 1 | `Unknown_5B2F20` | `app/client/ui_manu.cpp:928` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
+| 1 | `for` | `app/client/ui_manu.cpp:1018` | neutral |
 | 1 | `ManufacturingInterface::Unknown_5B39B0` | `app/client/ui_manu.cpp:1042` | neutral |
 | 1 | `Unknown2F4` | `app/client/ui_manu.cpp:1065` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1066` | untagged neutral name |
@@ -11789,7 +11790,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/ui_talkt.cpp:337` | neutral (D10) |
 | 1 | `Unknown_64E640` | `app/client/ui_talkt.cpp:339` | untagged neutral name |
 | 1 | `Unknown_64D100` | `app/client/ui_talkt.cpp:340` | untagged neutral name |
-| 1 | `v` | `app/client/ui_talkt.cpp:357` | neutral: parameter of Clear_Responses |
 | 1 | `Unknown_64DB20` | `app/client/ui_talkt.cpp:404` | untagged neutral name |
 | 1 | `Unknown_64CF90` | `app/client/ui_talkt.cpp:408` | untagged neutral name |
 | 1 | `Unknown_64CFC0` | `app/client/ui_talkt.cpp:417` | untagged neutral name |
@@ -14582,7 +14582,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pktalktreeaction` | `app/packets/pktalktreeaction.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown00` | `app/packets/pktalktreeaction.h:26` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktalktreeaction.h:28` | neutral (D10) |
-| 1 | `Unknown11` | `app/packets/pktalktreeaction.h:81` | untagged neutral name |
+| 1 | `Unknown11` | `app/packets/pktalktreeaction.h:83` | untagged neutral name |
 | 1 | `Unknown1388Struct` | `app/packets/pktask.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktask.cpp:11` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pktask.cpp:12` | untagged neutral name |
@@ -14742,11 +14742,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/shared/auxdata/delta.cpp:15` | untagged neutral name |
 | 1 | `DeltaItem::Unknown_0C` | `app/shared/auxdata/delta.cpp:59` | neutral |
 | 1 | `Unknown98` | `app/shared/auxdata/delta.cpp:153` | untagged neutral name |
-| 1 | `DeltaUnknownGlobal` | `app/shared/auxdata/delta.h:62` | neutral: parameter of DeltaTypeCounter |
-| 1 | `Unknown_0C` | `app/shared/auxdata/delta.h:82` | untagged neutral name |
+| 1 | `DeltaUnknownGlobal` | `app/shared/auxdata/delta.h:61` | neutral: parameter of DeltaTypeCounter |
+| 1 | `Unknown_0C` | `app/shared/auxdata/delta.h:81` | untagged neutral name |
+| 1 | `Unknown7C` | `app/shared/auxdata/delta.h:103` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta.h:105` | untagged neutral name |
 | 1 | `Unknown78` | `app/shared/auxdata/delta.h:110` | neutral: an index its parent sets, no text names it |
-| 1 | `Unknown7C` | `app/shared/auxdata/delta.h:111` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/delta.h:119` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta.h:121` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_array.h:35` | untagged neutral name |
@@ -14775,7 +14775,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_template.h:32` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_time.cpp:15` | neutral: the class's type number from DeltaTypeCounter |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_time.cpp:21` | untagged neutral name |
-| 1 | `Unknown7C` | `app/shared/auxdata/encode.cpp:68` | untagged neutral name |
+| 1 | `Unknown7C` | `app/shared/auxdata/encode.cpp:131` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/shared/auxdata/encode.cpp:239` | untagged neutral name |
 | 1 | `Unknown_04` | `app/shared/auxdata/encode.cpp:540` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/auxdata/encode.cpp:549` | untagged neutral name |
@@ -15038,9 +15038,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/shared/fp_tt.cpp:321` | untagged neutral name |
 | 1 | `Unknown_4568E0` | `app/shared/fp_tt.cpp:326` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/fp_tt.cpp:338` | untagged neutral name |
-| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:398` | untagged neutral name |
-| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:400` | untagged neutral name |
-| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:401` | untagged neutral name |
+| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:399` | untagged neutral name |
+| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:401` | untagged neutral name |
+| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:402` | untagged neutral name |
 | 1 | `all` | `app/shared/fp_tt.h:25` | what it does with them |
 | 1 | `unknown38` | `app/shared/fp_tt.h:25` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/fp_tt.h:28` | untagged neutral name |
@@ -19244,6 +19244,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `force` | `app/client/inv_manu_render.h:31` | builder: parameter of Update_Render |
 | 2 | `Peek_Inv_Data` | `app/client/inv_manu_render.h:35` | builder: the asserts '!sd', 'id', as inv_render.cpp's |
 | 2 | `LevelText` | `app/client/inv_manu_render.h:38` | its string template |
+| 2 | `ZeroSecondsClass` | `app/client/inv_render.cpp:33` | builder: SecondsClass static with empty atexit dtor (0x68F9F0) |
+| 2 | `~ZeroSecondsClass` | `app/client/inv_render.cpp:33` | builder: SecondsClass static with empty atexit dtor (0x68F9F0) |
+| 2 | `time` | `app/client/inv_render.cpp:33` | builder: parameter of ZeroSecondsClass |
 | 2 | `Visit` | `app/client/inv_render.cpp:48` | builder: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_20 |
 | 2 | `property` | `app/client/inv_render.cpp:48` | builder: parameter of Visit |
 | 2 | `Visit` | `app/client/inv_render.cpp:49` | builder: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_1C |
@@ -19298,6 +19301,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `subcategory` | `app/client/inv_render.cpp:876` | builder: the field it reads; was kind |
 | 2 | `flags` | `app/client/inv_render.cpp:877` | builder: the field it reads; was sub_kind |
 | 2 | `name` | `app/client/inv_render.cpp:878` | builder: what it holds |
+| 2 | `whole` | `app/client/inv_render.cpp:1028` | builder: whole seconds of ReadyTime |
+| 2 | `seconds` | `app/client/inv_render.cpp:1029` | builder: clamped to at least one second |
+| 2 | `ms` | `app/client/inv_render.cpp:1036` | builder: clamped duration in milliseconds |
+| 2 | `hours` | `app/client/inv_render.cpp:1037` | builder: whole hours component |
+| 2 | `minutes` | `app/client/inv_render.cpp:1039` | builder: whole minutes component |
+| 2 | `secs` | `app/client/inv_render.cpp:1040` | builder: remaining seconds component |
+| 2 | `s` | `app/client/inv_render.cpp:1041` | builder: seconds count |
+| 2 | `m` | `app/client/inv_render.cpp:1042` | builder: minutes count |
+| 2 | `h` | `app/client/inv_render.cpp:1043` | builder: hours count |
 | 2 | `robj` | `app/client/inv_render.h:33` | builder: parameter of x68C2D0 |
 | 2 | `force` | `app/client/inv_render.h:36` | builder: parameter of Update_Render |
 | 2 | `Peek_Inv_Data` | `app/client/inv_render.h:42` | builder: the assert '!Peek_Inv_Data()->Get_Client()' |
@@ -22186,7 +22198,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/ui_manu.cpp:949` | builder: selected manufacturing subcategory identifier |
 | 2 | `entry` | `app/client/ui_manu.cpp:966` | builder |
 | 2 | `list` | `app/client/ui_manu.cpp:997` | builder: the 'PreviousAttempts' list, when set |
-| 2 | `list` | `app/client/ui_manu.cpp:1012` | builder: the 'PreviousAttempts' list, when set |
 | 2 | `list` | `app/client/ui_manu.cpp:1034` | builder: the list shown, when set |
 | 2 | `level1` | `app/client/ui_manu.cpp:1074` | builder: selected primary category |
 | 2 | `count` | `app/client/ui_manu.cpp:1075` | builder: child category count |
@@ -22245,7 +22256,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `level3` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `Get_Target_Aux_Data` | `app/client/ui_manu.h:113` | builder |
 | 2 | `Clear_All_Picks` | `app/client/ui_manu.h:114` | builder |
-| 2 | `Update_Buttons_And_Go_Button` | `app/client/ui_manu.h:115` | builder |
 | 2 | `item_id` | `app/client/ui_manu.h:118` | the packet's ItemID |
 | 2 | `bttn_name` | `app/client/ui_manu.h:123` | builder: parameter of Create_Tech_Level_Button |
 | 2 | `tech_level` | `app/client/ui_manu.h:125` | builder: parameter of Set_Tech_Level_Filter |
@@ -26442,16 +26452,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pktalktreeaction.h:42` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktalktreeaction.h:42` | builder: parameter of Get_Debug_String |
 | 2 | `Swap_Responses` | `app/packets/pktalktreeaction.h:46` | what it does |
-| 2 | `NPCSay` | `app/packets/pktalktreeaction.h:48` | gen: the client's Print text 'NPCSay=' |
-| 2 | `NPCSoundFileName` | `app/packets/pktalktreeaction.h:49` | gen: the client's Print text 'NPCSoundFileName' |
-| 2 | `buffer` | `app/packets/pktalktreeaction.h:63` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pktalktreeaction.h:63` | builder: parameter of Get_Debug_String |
-| 2 | `Action` | `app/packets/pktalktreeaction.h:65` | gen: the client's Print text 'Action=' |
-| 2 | `SelectTalkTreePacketClass` | `app/packets/pktalktreeaction.h:69` | Net-7's opcode name SELECT_TALK_TREE (the Net-7 opcode table; no structure check) |
-| 2 | `player_id` | `app/packets/pktalktreeaction.h:72` | the members |
-| 2 | `selection` | `app/packets/pktalktreeaction.h:72` | the members |
-| 2 | `buffer` | `app/packets/pktalktreeaction.h:77` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pktalktreeaction.h:77` | builder: parameter of Get_Debug_String |
+| 2 | `Get_NPC_Say` | `app/packets/pktalktreeaction.h:47` | builder: inline accessor for NPCSay |
+| 2 | `Get_NPC_Sound_File_Name` | `app/packets/pktalktreeaction.h:48` | builder: inline accessor for NPCSoundFileName |
+| 2 | `NPCSay` | `app/packets/pktalktreeaction.h:50` | gen: the client's Print text 'NPCSay=' |
+| 2 | `NPCSoundFileName` | `app/packets/pktalktreeaction.h:51` | gen: the client's Print text 'NPCSoundFileName' |
+| 2 | `buffer` | `app/packets/pktalktreeaction.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktalktreeaction.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `Action` | `app/packets/pktalktreeaction.h:67` | gen: the client's Print text 'Action=' |
+| 2 | `SelectTalkTreePacketClass` | `app/packets/pktalktreeaction.h:71` | Net-7's opcode name SELECT_TALK_TREE (the Net-7 opcode table; no structure check) |
+| 2 | `player_id` | `app/packets/pktalktreeaction.h:74` | the members |
+| 2 | `selection` | `app/packets/pktalktreeaction.h:74` | the members |
+| 2 | `buffer` | `app/packets/pktalktreeaction.h:79` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktalktreeaction.h:79` | builder: parameter of Get_Debug_String |
 | 2 | `Unknown1388Struct::operator` | `app/packets/pktask.cpp:45` | builder: the copy |
 | 2 | `that` | `app/packets/pktask.cpp:45` | builder: parameter of Unknown1388Struct::operator |
 | 2 | `Unknown1389Struct::operator` | `app/packets/pktask.cpp:74` | builder: the copy |
@@ -26984,25 +26996,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta.h` | `app/shared/auxdata/delta.h:19` | d24: header name assumed from the client's delta.cpp |
 | 2 | `DeltaVisitorClass` | `app/shared/auxdata/delta.h:38` | describes what it does |
 | 2 | `delta` | `app/shared/auxdata/delta.h:42` | builder: parameter of Visit |
-| 2 | `DeltaChangeStateType` | `app/shared/auxdata/delta.h:68` | builder: the user's names (no client string names them); reset every frame, not monotonic |
-| 2 | `DELTA_UNSET` | `app/shared/auxdata/delta.h:70` | builder: the user's name; set by the constructor and Invalidate |
-| 2 | `DELTA_APPLIED` | `app/shared/auxdata/delta.h:71` | builder: the user's name; set by the per-frame step |
-| 2 | `DELTA_CHANGED` | `app/shared/auxdata/delta.h:72` | builder: the user's name; set when an update brings the field |
+| 2 | `DeltaChangeStateType` | `app/shared/auxdata/delta.h:67` | builder: the user's names (no client string names them); reset every frame, not monotonic |
+| 2 | `DELTA_UNSET` | `app/shared/auxdata/delta.h:69` | builder: the user's name; set by the constructor and Invalidate |
+| 2 | `DELTA_APPLIED` | `app/shared/auxdata/delta.h:70` | builder: the user's name; set by the per-frame step |
+| 2 | `DELTA_CHANGED` | `app/shared/auxdata/delta.h:71` | builder: the user's name; set when an update brings the field |
+| 2 | `DeltaItem` | `app/shared/auxdata/delta.h:78` | builder |
+| 2 | `name` | `app/shared/auxdata/delta.h:78` | builder: parameter of DeltaItem |
 | 2 | `DeltaItem` | `app/shared/auxdata/delta.h:79` | builder |
-| 2 | `name` | `app/shared/auxdata/delta.h:79` | builder: parameter of DeltaItem |
-| 2 | `DeltaItem` | `app/shared/auxdata/delta.h:80` | builder |
-| 2 | `Accept` | `app/shared/auxdata/delta.h:81` | describes what it does |
-| 2 | `Set_Parent` | `app/shared/auxdata/delta.h:84` | builder: describes what it does |
-| 2 | `parent` | `app/shared/auxdata/delta.h:84` | builder: parameter of Set_Parent |
-| 2 | `slot` | `app/shared/auxdata/delta.h:84` | builder: parameter of Set_Parent |
-| 2 | `index` | `app/shared/auxdata/delta.h:84` | builder: parameter of Set_Parent |
-| 2 | `visitor` | `app/shared/auxdata/delta.h:88` | builder: parameter of Add_Pairs |
-| 2 | `delta` | `app/shared/auxdata/delta.h:96` | builder: parameter of On_Change |
-| 2 | `delta` | `app/shared/auxdata/delta.h:97` | builder: parameter of On_Encode |
-| 2 | `delta` | `app/shared/auxdata/delta.h:98` | builder: parameter of On_Decode |
-| 2 | `delta` | `app/shared/auxdata/delta.h:99` | builder: parameter of On_Validate |
-| 2 | `delta` | `app/shared/auxdata/delta.h:100` | builder: parameter of On_Invalidate |
-| 2 | `Is_Changed` | `app/shared/auxdata/delta.h:103` | builder: as DeltaLookup::Is_Changed and the slot Clear_Changed (thunk probable on DeltaItem's +0x20); Is_Dirty untestable |
+| 2 | `Accept` | `app/shared/auxdata/delta.h:80` | describes what it does |
+| 2 | `Set_Parent` | `app/shared/auxdata/delta.h:83` | builder: describes what it does |
+| 2 | `parent` | `app/shared/auxdata/delta.h:83` | builder: parameter of Set_Parent |
+| 2 | `slot` | `app/shared/auxdata/delta.h:83` | builder: parameter of Set_Parent |
+| 2 | `index` | `app/shared/auxdata/delta.h:83` | builder: parameter of Set_Parent |
+| 2 | `visitor` | `app/shared/auxdata/delta.h:87` | builder: parameter of Add_Pairs |
+| 2 | `delta` | `app/shared/auxdata/delta.h:95` | builder: parameter of On_Change |
+| 2 | `delta` | `app/shared/auxdata/delta.h:96` | builder: parameter of On_Encode |
+| 2 | `delta` | `app/shared/auxdata/delta.h:97` | builder: parameter of On_Decode |
+| 2 | `delta` | `app/shared/auxdata/delta.h:98` | builder: parameter of On_Validate |
+| 2 | `delta` | `app/shared/auxdata/delta.h:99` | builder: parameter of On_Invalidate |
+| 2 | `Is_Changed` | `app/shared/auxdata/delta.h:102` | builder: as DeltaLookup::Is_Changed and the slot Clear_Changed (thunk probable on DeltaItem's +0x20); Is_Dirty untestable |
+| 2 | `Get_ID` | `app/shared/auxdata/delta.h:103` | builder: inline getter for Unknown7C (0x4A8CAB eax load before Get_Action) |
 | 2 | `Name` | `app/shared/auxdata/delta.h:106` | describes what it does |
 | 2 | `ChangeState` | `app/shared/auxdata/delta.h:108` | builder: the user's name (2026-12-01; no client string names it): reset to DELTA_APPLIED every frame, to DELTA_UNSET by Invalidate, so a change state, not a version; was Version, Unknown70 |
 | 2 | `EncoderMask` | `app/shared/auxdata/delta.h:112` | builder; was Unknown80 |
@@ -27122,9 +27135,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/auxdata/delta_visitor.cpp:30` | builder: parameter of DeltaVisitorClass::Visit_Children |
 | 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:32` | builder |
 | 2 | `for` | `app/shared/auxdata/delta_visitor.cpp:33` | builder |
-| 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder |
-| 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
-| 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
+| 2 | `action` | `app/shared/auxdata/encode.cpp:68` | builder: policy action for delta |
+| 2 | `id` | `app/shared/auxdata/encode.cpp:69` | builder: delta field index |
+| 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder |
+| 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changed |
 | 2 | `UpdateCollectorClass::Visit` | `app/shared/auxdata/encode.cpp:128` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:128` | builder: parameter of UpdateCollectorClass::Visit |
 | 2 | `last` | `app/shared/auxdata/encode.cpp:145` | builder |
@@ -27342,9 +27356,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Exclude` | `app/shared/auxdata/unknown_changes.h:77` | describes what it does |
 | 2 | `Include_All` | `app/shared/auxdata/unknown_changes.h:78` | describes what it does |
 | 2 | `Include` | `app/shared/auxdata/unknown_changes.h:79` | describes what it does |
-| 2 | `Root` | `app/shared/auxdata/unknown_changes.h:82` | describes what it does |
-| 2 | `Time` | `app/shared/auxdata/unknown_changes.h:83` | describes what it does |
-| 2 | `Delta` | `app/shared/auxdata/unknown_changes.h:84` | describes what it does |
+| 2 | `Has_Changed` | `app/shared/auxdata/unknown_changes.h:80` | builder: any changed leaf under id (0x4A8CA0) |
+| 2 | `id` | `app/shared/auxdata/unknown_changes.h:80` | builder: parameter of Has_Changed |
+| 2 | `Is_Sent` | `app/shared/auxdata/unknown_changes.h:81` | builder: any sent leaf under id (0x4A8CA0) |
+| 2 | `id` | `app/shared/auxdata/unknown_changes.h:81` | builder: parameter of Is_Sent |
+| 2 | `All_Sent` | `app/shared/auxdata/unknown_changes.h:82` | builder: all leaves under id sent (0x4A8CA0) |
+| 2 | `id` | `app/shared/auxdata/unknown_changes.h:82` | builder: parameter of All_Sent |
+| 2 | `All_Changed` | `app/shared/auxdata/unknown_changes.h:83` | builder: all leaves changed and ready (0x4A8CA0) |
+| 2 | `id` | `app/shared/auxdata/unknown_changes.h:83` | builder: parameter of All_Changed |
+| 2 | `delay` | `app/shared/auxdata/unknown_changes.h:83` | builder: parameter of All_Changed |
+| 2 | `entry` | `app/shared/auxdata/unknown_changes.h:83` | builder: parameter of All_Changed |
+| 2 | `Root` | `app/shared/auxdata/unknown_changes.h:86` | describes what it does |
+| 2 | `Time` | `app/shared/auxdata/unknown_changes.h:87` | describes what it does |
+| 2 | `Delta` | `app/shared/auxdata/unknown_changes.h:88` | describes what it does |
 | 2 | `AvatarDescriptionClass::AvatarDefinitions` | `app/shared/avatar_desc.cpp:18` | avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member) |
 | 2 | `name` | `app/shared/avatar_desc.cpp:20` | builder: parameter of Unknown_4BE9D0 |
 | 2 | `buffer` | `app/shared/avatar_desc.cpp:22` | builder |
@@ -27664,12 +27688,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child` | `app/shared/expr/expr_math_builder.h:161` | builder: child eval |
 | 2 | `left` | `app/shared/expr/expr_math_builder.h:179` | builder: left eval |
 | 2 | `right` | `app/shared/expr/expr_math_builder.h:180` | builder: right eval |
-| 2 | `token` | `app/shared/expr/expr_math_builder.h:203` | builder: leaf token |
-| 2 | `tree` | `app/shared/expr/expr_math_builder.h:221` | builder: parsed tree |
-| 2 | `visitor` | `app/shared/expr/expr_math_builder.h:229` | builder: tree visitor |
-| 2 | `collector` | `app/shared/expr/expr_math_builder.h:232` | builder: the tree's variable names |
-| 2 | `count` | `app/shared/expr/expr_math_builder.h:234` | builder: collected count |
-| 2 | `for` | `app/shared/expr/expr_math_builder.h:235` | builder: loop index |
+| 2 | `token` | `app/shared/expr/expr_math_builder.h:191` | builder: operator token |
+| 2 | `token` | `app/shared/expr/expr_math_builder.h:204` | builder: leaf token |
+| 2 | `tree` | `app/shared/expr/expr_math_builder.h:222` | builder: parsed tree |
+| 2 | `visitor` | `app/shared/expr/expr_math_builder.h:230` | builder: tree visitor |
+| 2 | `collector` | `app/shared/expr/expr_math_builder.h:233` | builder: the tree's variable names |
+| 2 | `count` | `app/shared/expr/expr_math_builder.h:235` | builder: collected count |
+| 2 | `for` | `app/shared/expr/expr_math_builder.h:236` | builder: loop index |
 | 2 | `ExprMathArithmeticOpsClass` | `app/shared/expr/expr_math_eval_impl.h:297` | builder: flag 1 |
 | 2 | `ExprMathFunctionOpsClass` | `app/shared/expr/expr_math_eval_impl.h:328` | builder: flag 0x10 |
 | 2 | `ExprMathCompareOpsClass` | `app/shared/expr/expr_math_eval_impl.h:353` | builder: flag 2 |
@@ -27707,8 +27732,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Peek` | `app/shared/expr/expr_math_parser_impl.h:51` | builder: skips type-0 tokens |
 | 2 | `expr_math_tree.h` | `app/shared/expr/expr_math_tree.h:17` | d24: header name assumed from the client's expr_math_tree.cpp |
 | 2 | `fp_ita.h` | `app/shared/fp_ita.h:15` | d24: the header of fp_ita.cpp |
+| 2 | `delta` | `app/shared/fp_tt.cpp:60` | builder: displacement from current position to target |
+| 2 | `len2` | `app/shared/fp_tt.cpp:61` | builder: squared horizontal distance to target |
+| 2 | `inv` | `app/shared/fp_tt.cpp:67` | builder: reciprocal horizontal distance to target |
+| 2 | `climb` | `app/shared/fp_tt.cpp:125` | builder: current (xy_len, z) pitch-plane unit vector |
+| 2 | `target_climb` | `app/shared/fp_tt.cpp:131` | builder: desired unit vector in pitch plane |
+| 2 | `pos_pitch` | `app/shared/fp_tt.cpp:134` | builder: true when rotating upward toward target_climb |
+| 2 | `y` | `app/shared/fp_tt.cpp:147` | builder: level left axis orthogonal to heading |
+| 2 | `z` | `app/shared/fp_tt.cpp:148` | builder: up axis (cross product of x_axis and y) |
+| 2 | `d` | `app/shared/fp_tt.cpp:153` | builder: remaining horizontal vector to target after moving |
+| 2 | `inv` | `app/shared/fp_tt.cpp:156` | builder: reciprocal remaining horizontal distance |
 | 2 | `other` | `app/shared/fp_tt.cpp:327` | builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it) |
 | 2 | `nearest` | `app/shared/fp_tt.cpp:329` | builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead) |
+| 2 | `reach` | `app/shared/fp_tt.cpp:338` | builder: combined obstacle and self avoidance radius |
+| 2 | `climb` | `app/shared/fp_tt.cpp:436` | builder: current (xy_len, z) pitch-plane unit vector |
+| 2 | `target_climb` | `app/shared/fp_tt.cpp:439` | builder: desired unit vector in pitch plane |
 | 2 | `fp_tt.h` | `app/shared/fp_tt.h:16` | d24: the header of fp_tt.cpp |
 | 2 | `FpTTClass` | `app/shared/fp_tt.h:22` | d24: class-from-file (D24) for fp_tt.cpp |
 | 2 | `g_assert.h` | `app/shared/g_assert.h:30` | chosen file name (D198): the object has no __FILE__ |
@@ -29114,11 +29152,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Write_String` | `app/shared/spln_db.cpp:2167` | builder |
 | 2 | `csave` | `app/shared/spln_db.cpp:2167` | builder: parameter of Write_String |
 | 2 | `string` | `app/shared/spln_db.cpp:2167` | builder: parameter of Write_String |
-| 2 | `spln_db.h` | `app/shared/spln_db.h:34` | d24: header of the client's app\shared\spln_db.cpp (assert __FILE__) |
-| 2 | `SplineParamsStruct` | `app/shared/spln_db.h:49` | the four parameters an entry carries from the file (+0x10, copied as one) |
-| 2 | `SplineEntryClass` | `app/shared/spln_db.h:55` | one named spline (0x4C bytes, ctor 0x489050); the client names no class |
-| 2 | `Get_Packed_Size` | `app/shared/spln_db.h:63` | the entry packed for a message (0x4895E0 size, 0x489660 pack; asserts 'false' 2959, 3074) |
-| 2 | `Unpack` | `app/shared/spln_db.h:66` | the inverse: a packed entry read into this one (0x489830), or a new entry from one (0x489480) |
+| 2 | `spln_db.h` | `app/shared/spln_db.h:31` | d24: header of the client's app\shared\spln_db.cpp (assert __FILE__) |
+| 2 | `SplineParamsStruct` | `app/shared/spln_db.h:46` | the four parameters an entry carries from the file (+0x10, copied as one) |
+| 2 | `SplineEntryClass` | `app/shared/spln_db.h:52` | one named spline (0x4C bytes, ctor 0x489050); the client names no class |
+| 2 | `Get_Packed_Size` | `app/shared/spln_db.h:60` | the entry packed for a message (0x4895E0 size, 0x489660 pack; asserts 'false' 2959, 3074) |
+| 2 | `Unpack` | `app/shared/spln_db.h:63` | the inverse: a packed entry read into this one (0x489830), or a new entry from one (0x489480) |
+| 2 | `Set_Alpha` | `app/shared/spln_db.h:67` | builder |
+| 2 | `alpha` | `app/shared/spln_db.h:67` | builder: parameter of Set_Alpha |
+| 2 | `Set_Beta` | `app/shared/spln_db.h:68` | builder |
+| 2 | `beta` | `app/shared/spln_db.h:68` | builder: parameter of Set_Beta |
+| 2 | `Get_Curve` | `app/shared/spln_db.h:69` | builder |
 | 2 | `Name` | `app/shared/spln_db.h:70` | after the assert 'name != NULL' and the file's header |
 | 2 | `SplineDatabaseClass` | `app/shared/spln_db.h:90` | after the mailslot "\\.\mailslot\G\SplineDatabaseUpdate"; the class name is not in the client |
 | 2 | `database_filename` | `app/shared/spln_db.h:105` | builder: parameter of Open_Database |
@@ -29285,8 +29328,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Unit` | `app/shared/time_string_format.h:23` | what it does |
 | 2 | `Unit_String` | `app/shared/time_string_format.h:24` | what it does |
 | 2 | `Start` | `app/shared/time_string_format.h:28` | what it does |
-| 2 | `Add` | `app/shared/time_string_format.h:32` | what it does |
-| 2 | `Time_String` | `app/shared/time_string_format.h:45` | what it does |
+| 2 | `Append` | `app/shared/time_string_format.h:29` | builder: appends formatted unit text to Result (0x4FEF0E temp lifetime + assign/append) |
+| 2 | `text` | `app/shared/time_string_format.h:29` | builder: parameter of Append |
+| 2 | `Add` | `app/shared/time_string_format.h:33` | what it does |
+| 2 | `Time_String` | `app/shared/time_string_format.h:46` | what it does |
 | 2 | `TimerManagerClass::Add` | `app/shared/timer_manager.cpp:48` | builder |
 | 2 | `delay` | `app/shared/timer_manager.cpp:48` | builder: parameter of TimerManagerClass::Add |
 | 2 | `t` | `app/shared/timer_manager.cpp:48` | builder: parameter of TimerManagerClass::Add |
@@ -33759,7 +33804,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Mesh_Names` | `app/client/ui_talkt.cpp:59` | agree qwen+sonnet; was Unknown_B8BBC4: neutral (D10) |
 | 3 | `action` | `app/client/ui_talkt.cpp:61` | agree: parameter of Quit_Talk_Tree |
 | 3 | `text` | `app/client/ui_talkt.cpp:62` | agree: parameter of Unknown_Empty |
-| 3 | `Clear_Responses` | `app/client/ui_talkt.cpp:357` | agree qwen+sonnet: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070 |
 | 3 | `text` | `app/client/ui_talkt.cpp:781` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_talkt.h:19` | agree qwen+sonnet: neutral / indexes the meshes 'TLI00A' / 'TLI02A' |
 | 3 | `packet` | `app/client/ui_talkt.h:28` | agree: parameter of Process_Packet |
@@ -34924,9 +34968,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TalkTreePacketClass` | `app/packets/pktalktreeaction.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'TalkTreePacket' |
 | 3 | `TalkTreePacketClass` | `app/packets/pktalktreeaction.h:36` | agree qwen+sonnet |
 | 3 | `Add_Response` | `app/packets/pktalktreeaction.h:45` | agree qwen+sonnet: what it does |
-| 3 | `Responses` | `app/packets/pktalktreeaction.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumResponses=' |
-| 3 | `PlayerID` | `app/packets/pktalktreeaction.h:79` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
-| 3 | `Selection` | `app/packets/pktalktreeaction.h:80` | agree qwen+sonnet: (2 gen) / the client's Print text 'Selection=' |
+| 3 | `Responses` | `app/packets/pktalktreeaction.h:52` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumResponses=' |
+| 3 | `PlayerID` | `app/packets/pktalktreeaction.h:81` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
+| 3 | `Selection` | `app/packets/pktalktreeaction.h:82` | agree qwen+sonnet: (2 gen) / the client's Print text 'Selection=' |
 | 3 | `String` | `app/packets/pktask.h:140` | agree qwen+sonnet: what it holds |
 | 3 | `AccountID` | `app/packets/pktask.h:171` | agree qwen+sonnet: (2 gen) / the client's Print text 'AccountID=' |
 | 3 | `Status` | `app/packets/pktask.h:175` | agree qwen+sonnet: (2 gen) / the client's Print text 'Status=' |
@@ -35047,8 +35091,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Visit` | `app/shared/auxdata/delta.h:41` | agree qwen+sonnet: describes what it does |
 | 3 | `Visit` | `app/shared/auxdata/delta.h:42` | agree qwen+sonnet |
 | 3 | `Visit_Children` | `app/shared/auxdata/delta.h:46` | agree qwen+sonnet: describes what it does |
-| 3 | `DeltaTypeCounter` | `app/shared/auxdata/delta.h:62` | agree qwen+sonnet; was DeltaUnknownCounter: neutral (D10); the counter (0xBE3B44) numbers them |
-| 3 | `Write` | `app/shared/auxdata/delta.h:93` | agree qwen+sonnet: describes what it does |
+| 3 | `DeltaTypeCounter` | `app/shared/auxdata/delta.h:61` | agree qwen+sonnet; was DeltaUnknownCounter: neutral (D10); the counter (0xBE3B44) numbers them |
+| 3 | `Write` | `app/shared/auxdata/delta.h:92` | agree qwen+sonnet: describes what it does |
 | 3 | `FullName` | `app/shared/auxdata/delta.h:107` | agree qwen+sonnet: describes what it does |
 | 3 | `Parent` | `app/shared/auxdata/delta.h:109` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Lookup` | `app/shared/auxdata/delta.h:137` | agree qwen+sonnet: after the asserts' Lookup |
@@ -35147,7 +35191,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Mark_Sent` | `app/shared/auxdata/unknown_changes.h:72` | agree qwen+sonnet; was Set_Sent: describes what it does |
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:74` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:75` | agree qwen+sonnet; was Set_Unsent: describes what it does |
-| 3 | `Entries` | `app/shared/auxdata/unknown_changes.h:81` | agree qwen+sonnet: describes what it does |
+| 3 | `Entries` | `app/shared/auxdata/unknown_changes.h:85` | agree qwen+sonnet: describes what it does |
 | 3 | `GenderNames` | `app/shared/avatar_desc.cpp:431` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
 | 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:434` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
 | 3 | `profession` | `app/shared/avatar_desc.h:75` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
@@ -35286,11 +35330,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `node` | `app/shared/expr/expr_math_builder.h:159` | out-of-class order |
 | 3 | `Visit_Binary` | `app/shared/expr/expr_math_builder.h:177` | out-of-class order |
 | 3 | `node` | `app/shared/expr/expr_math_builder.h:177` | out-of-class order |
-| 3 | `Visit_Leaf` | `app/shared/expr/expr_math_builder.h:201` | out-of-class order |
-| 3 | `node` | `app/shared/expr/expr_math_builder.h:201` | out-of-class order |
-| 3 | `Build` | `app/shared/expr/expr_math_builder.h:218` | out-of-class order |
-| 3 | `source` | `app/shared/expr/expr_math_builder.h:218` | out-of-class order |
-| 3 | `names` | `app/shared/expr/expr_math_builder.h:218` | out-of-class order |
+| 3 | `Visit_Leaf` | `app/shared/expr/expr_math_builder.h:202` | out-of-class order |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:202` | out-of-class order |
+| 3 | `Build` | `app/shared/expr/expr_math_builder.h:219` | out-of-class order |
+| 3 | `source` | `app/shared/expr/expr_math_builder.h:219` | out-of-class order |
+| 3 | `names` | `app/shared/expr/expr_math_builder.h:219` | out-of-class order |
 | 3 | `~ExprMathEvalClass` | `app/shared/expr/expr_math_eval_impl.h:42` | explicit dtor order |
 | 3 | `Is_Valid` | `app/shared/expr/expr_math_lexer.h:37` | agree qwen+sonnet: type != -1 and the text differs from EmptyString |
 | 3 | `EmptyString` | `app/shared/expr/expr_math_lexer.h:41` | agree qwen+sonnet; was Invalid_Text: the default token's text |
@@ -36063,7 +36107,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Add_Movie` | `app/client/tasks/tsk_movie.h:38` |
 | probable | `Add_Object` | `app/packets/pk_player_object_relationship.h:102` |
 | probable | `Add_PIP_Scene` | `app/client/sclient_views.h:258` |
-| probable | `Add_Pairs` | `app/shared/auxdata/delta.h:88` |
+| probable | `Add_Pairs` | `app/shared/auxdata/delta.h:87` |
 | probable | `Add_Pairs` | `app/shared/auxdata/delta.h:124` |
 | probable | `Add_Pairs` | `app/shared/auxdata/delta_interpolator.h:29` |
 | probable | `Add_Pairs` | `app/shared/auxdata/delta_money.h:30` |
@@ -36094,10 +36138,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Advance` | `app/shared/auxdata/linearbu.h:39` |
 | probable | `Animation` | `app/client/avatar.h:207` |
 | probable | `Any` | `app/shared/auxdata/bitset.h:36` |
-| probable | `As_Container` | `app/shared/auxdata/delta.h:90` |
+| probable | `As_Container` | `app/shared/auxdata/delta.h:89` |
 | probable | `As_Container` | `app/shared/auxdata/delta.h:133` |
 | probable | `As_Dynamic_Object` | `app/shared/dynamic_obj.h:33` |
-| probable | `As_Item` | `app/shared/auxdata/delta.h:89` |
+| probable | `As_Item` | `app/shared/auxdata/delta.h:88` |
 | probable | `Attach` | `app/client/gd_slider.h:38` |
 | probable | `Attach_Object` | `app/client/ui_mesh.h:43` |
 | probable | `AuxDataName::Contains` | `app/shared/auxdata/name.cpp:60` |
@@ -36135,7 +36179,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `CircularBufferClass::Debug_Dump` | `app/common/circbuff.cpp:269` |
 | probable | `CircularBufferClass::Get_Pointer` | `app/common/circbuff.cpp:239` |
 | probable | `Clear` | `app/client/avatar_pip.h:41` |
-| probable | `Clear_Changed` | `app/shared/auxdata/delta.h:87` |
+| probable | `Clear_Changed` | `app/shared/auxdata/delta.h:86` |
 | probable | `Clear_Paths` | `app/client/starmap_pip.h:104` |
 | probable | `Clear_Projectors` | `app/shared/land.h:175` |
 | probable | `Clear_Table` | `app/shared/symbol_substitution.h:32` |
@@ -36537,7 +36581,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Next_Target` | `app/client/targeting.h:29` |
 | probable | `Notify_Observers` | `app/shared/observer.h:28` |
 | probable | `On_Attach` | `app/client/co.h:89` |
-| probable | `On_Change` | `app/shared/auxdata/delta.h:96` |
+| probable | `On_Change` | `app/shared/auxdata/delta.h:95` |
 | probable | `On_Child_Modified` | `app/client/dynamic_window_background.h:72` |
 | probable | `On_Child_Modified` | `app/client/dynamic_window_horizontal.h:51` |
 | probable | `On_Child_Modified` | `app/client/dynamic_window_multi_line_text.h:58` |
@@ -36547,16 +36591,16 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `On_Child_Radius_Changed` | `app/client/client_lego_impl.h:105` |
 | probable | `On_Child_Transform_Changed` | `app/client/client_lego_impl.h:70` |
 | probable | `On_Child_Transform_Changed` | `app/client/client_lego_impl.h:104` |
-| probable | `On_Decode` | `app/shared/auxdata/delta.h:98` |
+| probable | `On_Decode` | `app/shared/auxdata/delta.h:97` |
 | probable | `On_Decode` | `app/shared/auxdata/delta_interpolator.h:30` |
 | probable | `On_Destroy_Gadget` | `app/client/tooltip.h:40` |
 | probable | `On_Detach` | `app/client/co.h:94` |
-| probable | `On_Encode` | `app/shared/auxdata/delta.h:97` |
+| probable | `On_Encode` | `app/shared/auxdata/delta.h:96` |
 | probable | `On_Enter` | `app/shared/px_callback_accurate.h:63` |
 | probable | `On_Exit` | `app/shared/px_callback_accurate.h:64` |
 | probable | `On_Frame_Update` | `app/audio/soundlib.h:59` |
-| probable | `On_Invalidate` | `app/shared/auxdata/delta.h:100` |
-| probable | `On_Validate` | `app/shared/auxdata/delta.h:99` |
+| probable | `On_Invalidate` | `app/shared/auxdata/delta.h:99` |
+| probable | `On_Validate` | `app/shared/auxdata/delta.h:98` |
 | probable | `Open_Database` | `app/shared/spln_db.h:105` |
 | probable | `OptionManagerClass::Load_Options` | `app/client/option.cpp:321` |
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:34` |
@@ -36566,7 +36610,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `PIPSceneGadget` | `app/client/gd_pip_scene.h:27` |
 | probable | `Peek_Client` | `app/client/co_data.h:41` |
 | probable | `Peek_Client_Object` | `app/client/co_data.h:38` |
-| probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:83` |
+| probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:82` |
 | probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:128` |
 | probable | `Peek_Main_Gadget` | `app/client/gadget_collection_interface.h:22` |
 | probable | `Peek_Main_Gadget` | `app/client/ui_dynamicwindow.h:33` |
