@@ -1,0 +1,25 @@
+HYPOTHESIS = ('FO1 b17: 0x61BD80 (13: case 3\'s third Gadgets[] lookup builds its pair through the constructor where the '
+              'client builds it in place): case 3\'s statement mass and 0x61BAC0\'s spelling move the one-step budget')
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS = 0x61BD80
+
+NG = ('\t\t\tNameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);\n'
+      '\t\t\tNameGadget->Unknown78 = 10.0f;\n'
+      '\t\t\tNameGadget->Unknown_28(Layer);\n'
+      '\t\t\tUnknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);\n')
+SB = '\tGadgets[id].Gadget->IsSelected = 1;\n'
+SF = '\tGadgets[id].Gadget->Start_Flashing(false, NULL);\n'
+ST = ('\t\t\t\tif (style != NULL && style->Is_Shown()) {\n'
+      '\t\t\t\t\tstyle->Set_Hidden(1);\n'
+      '\t\t\t\t}\n')
+FORMS = {
+    'sel_true': [(SB, '\tGadgets[id].Gadget->IsSelected = true;\n')],
+    'flash_0': [(SF, '\tGadgets[id].Gadget->Start_Flashing(false, 0);\n')],
+    'flash_false': [(SF, '\tGadgets[id].Gadget->Start_Flashing(0, NULL);\n')],
+    'ng_mesh_get': [(NG, NG.replace('"NAME_buy_ship04", InterfaceMesh->Peek_Object()', '"NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object()'))],
+    'ng_view_get': [(NG, NG.replace(', View, 1, 0);', ', Get_View(), 1, 0);'))],
+    'hidden_true': [(ST, ST.replace('Set_Hidden(1)', 'Set_Hidden(true)'))],
+    'style_oneline': [(ST, '\t\t\t\tif (style != NULL && style->Is_Shown()) style->Set_Hidden(1);\n\n\n')],
+    'f78': [(NG, NG.replace('Unknown78 = 10.0f;', 'Unknown78 = 10;'))],
+}
