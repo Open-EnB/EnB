@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4919 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13831 | 2929 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16226 | 4214 |
+| 2 | one namer's description of what it is or does | 13828 | 2929 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4214 |
 
 ## For review (score 3 and below)
 
@@ -11470,8 +11470,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown330` | `app/client/ui_starbase.cpp:752` | untagged neutral name |
 | 1 | `Unknown_6A24C0` | `app/client/ui_starbase.cpp:900` | untagged neutral name |
 | 1 | `Unknown_6A2500` | `app/client/ui_starbase.cpp:910` | untagged neutral name |
-| 1 | `Unknown_Show_Ship` | `app/client/ui_starbase.cpp:929` | neutral: the hangar ship put at the room model's 'ship' bone; a file helper with no client address (D10) |
-| 1 | `Unknown70` | `app/client/ui_starbase.cpp:929` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:939` | untagged neutral name |
 | 1 | `Unknown_69DBA0` | `app/client/ui_starbase.cpp:940` | untagged neutral name |
 | 1 | `i` | `app/client/ui_starbase.cpp:948` | neutral (D10) |
@@ -11479,8 +11477,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_69E260` | `app/client/ui_starbase.cpp:950` | untagged neutral name |
 | 1 | `Unknown_63C080` | `app/client/ui_starbase.cpp:956` | untagged neutral name |
 | 1 | `Unknown_69E510` | `app/client/ui_starbase.cpp:957` | untagged neutral name |
+| 1 | `Unknown_63C4B0` | `app/client/ui_starbase.cpp:968` | untagged neutral name |
 | 1 | `Unknown_69F540` | `app/client/ui_starbase.cpp:977` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_starbase.cpp:997` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/ui_starbase.cpp:1001` | untagged neutral name |
 | 1 | `Unknown_640810` | `app/client/ui_starbase.cpp:1014` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/ui_starbase.cpp:1024` | untagged neutral name |
 | 1 | `Unknown_6A20C0` | `app/client/ui_starbase.cpp:1025` | untagged neutral name |
@@ -11564,7 +11564,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A2430` | `app/client/ui_starbase.cpp:2533` | untagged neutral name |
 | 1 | `id` | `app/client/ui_starbase.cpp:2555` | neutral: the client's AvatarID, a bare id |
 | 1 | `Unknown_69DC80` | `app/client/ui_starbase.cpp:2559` | untagged neutral name |
-| 1 | `Unknown_63C4B0` | `app/client/ui_starbase.cpp:2606` | untagged neutral name |
 | 1 | `Unknown_69F850` | `app/client/ui_starbase.cpp:2637` | untagged neutral name |
 | 1 | `Unknown_63CA50` | `app/client/ui_starbase.cpp:2762` | untagged neutral name |
 | 1 | `Get_Unknown64` | `app/client/ui_starbase.cpp:2795` | untagged neutral name |
@@ -23104,9 +23103,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `robj` | `app/client/ui_starbase.cpp:515` | builder |
 | 2 | `icon` | `app/client/ui_starbase.cpp:795` | builder |
 | 2 | `if` | `app/client/ui_starbase.cpp:853` | builder: holds Client->Get_Ship() |
-| 2 | `ui` | `app/client/ui_starbase.cpp:929` | builder: parameter of Unknown_Show_Ship |
-| 2 | `ship` | `app/client/ui_starbase.cpp:929` | builder: parameter of Unknown_Show_Ship |
-| 2 | `tm` | `app/client/ui_starbase.cpp:929` | builder: parameter of Unknown_Show_Ship |
 | 2 | `leads_to` | `app/client/ui_starbase.cpp:955` | builder: the room door i leads to (the room the avatar came from) |
 | 2 | `effect` | `app/client/ui_starbase.cpp:1043` | builder: holds Client->Get_Effect(Unknown220) |
 | 2 | `StarbaseInterface::Install_Control_Keys` | `app/client/ui_starbase.cpp:1304` | builder |
