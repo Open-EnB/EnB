@@ -172,6 +172,10 @@ void Debug_End_Step(const char *buf)
 	}
 }
 
+void Unknown_50A540()  // NAME 2 builder [Unknown_50A540]: empty, no caller (its own thunk 0x4153E3)
+{
+}
+
 DbgStepDeque::DbgStepDeque(const std::allocator<DbgStepStruct> &alloc) : std::deque<DbgStepStruct>(alloc) {}  // NAME 2 builder [DbgStepDeque, alloc]: out-of-line ctor
 
 /*
@@ -183,7 +187,8 @@ DbgStepDeque::DbgStepDeque(const std::allocator<DbgStepStruct> &alloc) : std::de
 ** (reporter by WWDebug type, then OutputDebugString of an empty 80-byte prefix, the text and a newline), the print forms
 ** 0x509D50 / 0x509DC0 / 0x509E30, the empty 0x509E50, the start 0x509E70 (installs 0x509C10, prints
 ** "Earth and Beyond"), the end 0x509EB0 (asserts the memory log's counts, then WWMemoryLogClass::Release_Log),
-** WinMain's step log 0x509EF0 / 0x50A1E0, then the wrapper's constructor 0x50A560 and the deque's out-of-line members
+** WinMain's step log 0x509EF0 / 0x50A1E0, the empty 0x50A540 (its own thunk 0x4153E3, no caller, no name
+** the thunk order confirms: Unknown_50A540), then the wrapper's constructor 0x50A560 and the deque's out-of-line members
 ** 0x50A5A0-0x50A810. Steps' initialiser calls the constructor out of line with an allocator temporary (ret 4) and
 ** its atexit stub is guarded (0xBE59C0 bit 1) and tail-jumps to the out-of-line destructor: a class over the deque
 ** (workflow 3.1.2) held as a class static member, not a file static (whose stub is unguarded). DbgStepDeque and
