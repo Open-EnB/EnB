@@ -31,10 +31,10 @@ public:
 
 	void Remove_All_Objects(bool recursive);															// 0x517580  // NAME 5 thunk probable [recursive]; was Remove_All
 	void Add_Object(DynamicWindowElement *object, int row_index);							// 0x5175B0 (FAIL_IF '!object')  // NAME 1 [Add_Object, object, row_index]
-	void Add_Object(DynamicWindowRenderObjectClass *object, int row_index);						// 0x517690 (FAIL_IF '!object')  // NAME 1 [the overload's type]: neutral (the same code)
+	void Add_Object(RenderObjectDynamicWindow *object, int row_index);						// 0x517690 (FAIL_IF '!object')  // NAME 1 neutral [object 2, row_index 2]: the overload's type, the same code
 	void Add_Element(const RefCountPtr<DynamicWindowElement> &element, int row_index);	// 0x517770 (FAIL_IF '!element')  // NAME 1 [Add_Element, element, row_index]
 	bool Remove_Object(DynamicWindowElement *object, int row_index);						// 0x517980 (FAIL_IF '!object')  // NAME 1 [Remove_Object]
-	bool Remove_Object(DynamicWindowRenderObjectClass *object, int row_index);					// 0x517A60 (FAIL_IF '!object')  // NAME 1 [the overload's type]: neutral
+	bool Remove_Object(RenderObjectDynamicWindow *object, int row_index);					// 0x517A60 (FAIL_IF '!object')  // NAME 1 neutral [object 2, row_index 2]: the overload's type
 	bool Remove_Element(const RefCountPtr<DynamicWindowElement> &element, int row_index);	// 0x517B40 (FAIL_IF 'row_index < 0')  // NAME 1 [Remove_Element]
 	void Layout_Size(const Vector2 &size);														// 0x517C10  // NAME 1 [Layout_Size, size]
 	void Set_Center(Vector2 &center);															// 0x517C50 (kept on the 640 x 480 screen)  // NAME 1 [Set_Center, center]

@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "RECONSTRUCTED from client.exe 0x519A20-0x51A7AF (__FILE__ 0xB76BA0 e:\\build\\beta\\G\\app\\Client\\dynamic_window_icon.cpp; FAIL_IFs lines 28-83): DynamicWindowIconClass, a texture quad element on DynamicWindowRenderObjectClass (table 0xAED4FC)",
+ "description": "RECONSTRUCTED from client.exe 0x519A20-0x51A7AF (__FILE__ 0xB76BA0 e:\\build\\beta\\G\\app\\Client\\dynamic_window_icon.cpp; FAIL_IFs lines 28-83): DynamicWindowIconClass, a texture quad element on RenderObjectDynamicWindow (table 0xAED4FC)",
  "expected": {},
  "in_tree": [
   "0x42B320",

@@ -8,7 +8,7 @@
 
 // 0x51C800 (the deleting destructor 0x51C8C0, the destructor 0x51C8F0 and slot +0x58 0x51C910 follow)
 Unknown51C800Class::Unknown51C800Class(FontSys *text, unsigned int flags) :
-	DynamicWindowRenderObjectClass(flags)
+	RenderObjectDynamicWindow(flags)
 {
 	Set_Render_Object(Create_Peek(text));
 }
@@ -16,5 +16,5 @@ Unknown51C800Class::Unknown51C800Class(FontSys *text, unsigned int flags) :
 // +0x58 0x51C910
 void Unknown51C800Class::Set_Render_Object(const RefCountPtr<RenderObjClass> &robj)  // NAME 3 agree qwen+sonnet [Set_Render_Object, robj]: cpp order
 {
-	DynamicWindowRenderObjectClass::Set_Render_Object(robj);
+	RenderObjectDynamicWindow::Set_Render_Object(robj);
 }

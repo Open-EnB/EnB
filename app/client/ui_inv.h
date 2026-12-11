@@ -66,7 +66,7 @@ public:
 	bool Unknown_5A03B0(bool arg);						// 0x5A03B0 (FAIL_IF l.603: the selected slot sold; ui_trade.cpp's 0x652FF0 passes false, true)  // NAME 1 [arg]: neutral
 	void Unknown_5A0450(int type, int *num_items, int *num_slots);	// 0x5A0450 (FAIL_IFs l.629 / 630; pdaint.cpp's 0x695E10 adds the three windows')  // NAME 2 builder [num_items, num_slots]: the FAIL_IFs; NAME 1 [type]: neutral
 	void Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event, bool arg);	// 0x5A05B0 (0x59FE30: a click, 'TextClick03.wav')  // NAME 1 [gadget, event, arg]: neutral
-	void Unknown_5A06C0(SlotDataGadget *gadget);	// 0x5A06C0 (no direct caller: 0x5A0740 when idle and the view's drag is ours)  // NAME 1 [gadget]: neutral
+	void Try_Drop(SlotDataGadget *gadget);	// 0x5A06C0 (no direct caller: the slot event 0x59FE30 inlines it; 0x5A0740 when idle and the view's drag is ours, then the drag cancelled)  // NAME 2 builder [gadget 2]; was Unknown_5A06C0
 	bool Handle_Drop(SlotDataGadget *gadget);	// 0x5A0740 (FAIL_IFs '!sclient' l.744, 'from_slot == InvDataClass::NO_SLOT' l.751: the drop)  // NAME 3 agree qwen+sonnet [gadget 1 neutral]; was Unknown_5A0740: neutral
 	bool Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget);	// 0x5A0D00 (FAIL_IFs '!inv_gadget' l.942, '!to' l.969)  // NAME 2 builder [inv_gadget]: the FAIL_IF's; NAME 1 [slot]: neutral
 	bool Unknown_5A0EB0(int slot, int mode);			// 0x5A0EB0 (0x5A0740)  // NAME 1 [slot, mode]: neutral

@@ -37,7 +37,7 @@ public:
 	TCPConnectionClass(SOCKET socket);										// 0x829C80: over an accepted socket, encrypted
 	TCPConnectionClass(unsigned int ip, unsigned short port, bool encrypt);	// 0x828DE0
 	virtual ~TCPConnectionClass();										// +0x00 0x828DB0 / 0x828EC0
-	virtual unsigned int Get_Remote_IP();  // NAME 2 builder: +0x10 0x8299D0: the peer's address
+	virtual unsigned long Get_Remote_IP();  // NAME 5 thunk probable (long, the TCP slot UAEKXZ); was unsigned int: +0x10 0x8299D0: the peer's address
 	virtual bool Connect(bool wait);								// +0x14 0x828F90
 	virtual bool Is_Connected();									// +0x18 0x829930
 	virtual bool Close();										// +0x1C 0x829960  // NAME 5 thunk confirmed; was Disconnect
@@ -77,7 +77,7 @@ public:
 	virtual ConnectionClass *Accept();								// +0x14 0x82A6A0: Accept(true)
 	ConnectionClass *Accept(bool pump);								// 0x82A6C0  // NAME 2: what it does
 	ConnectionClass *Get_Completed_Connection();								// 0x82AA10: a connection whose exchange finished  // NAME 3 agree qwen+sonnet; was Pump_Pending: what it does
-	void Send_Public_Key(TCPConnectionClass *connection);						// 0x82A830: the server's public key  // NAME 3 agree qwen+sonnet; was Send_Key: what it does
+	unsigned int Send_Public_Key(TCPConnectionClass *connection);				// 0x82A830: the server's public key  // NAME 5 thunk probable [connection 2]: returns the last Transport_Write's eax, unsigned on order; was Send_Key
 	static void Pump_All();										// 0x82A990 (no caller; inlined in 0x829180): Accept(false) on every listener  // NAME 2: what it does
 
 	SOCKET Socket;							// +0x04 (S: the asserts)

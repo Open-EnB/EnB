@@ -45,7 +45,7 @@ public:
 	void Unknown_652890();								// 0x652890 (FAIL_IFs '!bttn' l.729, '!sd_render' l.732, '!trade_render' l.735: the purchase asked, +0x174 1)  // NAME 1 neutral
 	void Show_Loss_Warning(bool arg, bool significant);	// 0x652BA0 (the loss warning box, +0x174 3 with arg, else 2)  // NAME 3 agree qwen+sonnet [arg 1 neutral, significant 1 neutral]; was Unknown_652BA0: neutral
 	void Ask_Sell_Stack_Confirmation();								// 0x652C60 (the whole stack's sale asked, +0x174 4)	// NAME 3 agree qwen+sonnet; was Unknown_652C60
-	void Unknown_652E70();								// 0x652E70 (the 'BUY_CONFIRMATION' box closed, +0x174 0)  // NAME 1 neutral
+	void Close_Box();								// 0x652E70 (the 'BUY_CONFIRMATION' box closed, +0x174 0)  // NAME 2 builder; was Unknown_652E70
 	bool Unknown_652EB0();								// 0x652EB0 (the cargo window's slot holds an item, or +0x174 is 1)  // NAME 1 neutral
 	void Unknown_652FF0();								// 0x652FF0 (the box's answer: by +0x174)  // NAME 1 neutral
 	void Sell_Item(bool arg);						// 0x6531F0 (the sale's loss warning)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_6531F0: neutral
@@ -53,7 +53,6 @@ public:
 	void Toggle_Sort();								// 0x6539A0 (the sort toggled; no caller: 0x651830 inlines it)	// NAME 3 agree qwen+sonnet; was Unknown_6539A0
 	void Update_Sort_Button();								// 0x653A80 (the sort button's text and tooltip)	// NAME 3 agree qwen+sonnet; was Unknown_653A80
 	RenderObjClass *Get_Interface_Mesh() { return(InterfaceMesh.Peek()); }	// (inline: 0x652450's register)  // NAME 3 agree qwen+sonnet; was Get_Unknown0D0: neutral (D10)
-	void Close_Box();									// (inline, ui_trade.cpp: 0x652E70's body)  // NAME 3 agree qwen+sonnet: describes what it does
 	int Get_Shown(unsigned int index) { int slot = -1; if (index < ShownSlots.size()) slot = ShownSlots[index]; return(slot); }	// (inline in 0x6538E0)  // NAME 1: neutral (D10)
 	int Find_Shown(int slot) { int pos = 0; for (int i = 0; i < (int)ShownSlots.size(); i++) { if (ShownSlots[i] == slot) { pos = i; break; } } return(pos); }	// (inline in 0x651DB0)  // NAME 1: neutral (D10)
 

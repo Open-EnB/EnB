@@ -22,7 +22,7 @@
 class ClientRedirectPacketClass : public ServerReadyPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	ClientRedirectPacketClass(int sector, int ip, unsigned short port);	// 0x8A1500
+	ClientRedirectPacketClass(long sector, int ip, unsigned short port);	// 0x8A1500  // NAME 5 thunk probable [sector 2, ip 1, port 2]: long sector on order, the base 0x8A6140 takes it as long
 	ClientRedirectPacketClass(PacketClass *raw);	// 0x8A1590
 	virtual bool Process_Packet(void *client);	// +0x08 0x766FC0 (tsk_game.cpp)
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A15E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

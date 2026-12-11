@@ -196,7 +196,7 @@ void MainViewClass::Init()
 	DazzleHandler = new MainViewDazzleHandlerClass(Client);
 	DazzleRenderObjClass::Install_Dazzle_Visibility_Handler(DazzleHandler);
 	Radar = new RadarSystemClass(Client->As_Space_Client());
-	GutterRadar = new GutterRadarClass(Client->As_Space_Client(), Create_Peek(Unknown_50()));
+	GutterRadar = new GutterRadarClass(Client->As_Space_Client(), Create_Peek((InterfaceSceneClass *)Unknown_50()));
 	Unknown110->Set_Fog_Enable(false);
 	StarScene->Set_Fog_Enable(false);
 	Scene->Set_Fog_Enable(false);
@@ -1925,14 +1925,14 @@ void MainViewClass::Unknown_513630(ClientObjectClass *target, const std::string 
 	if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(target, assessment, sound, level); }	// NAME 2 builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail)
 }
 
-ScannerInterface *MainViewClass::Unknown_5136A0()
+ScannerInterface *MainViewClass::Scanner()
 {
 	return(Cpit ? Cpit->Scan : NULL);
 }
 
 ClientObjectClass *MainViewClass::Get_Target_Object()
 {
-	return((Cpit && Cpit->Scan) ? Cpit->Scan->Object : NULL);
+	ScannerInterface *scan = Scanner(); return(scan ? scan->Object : NULL);	// NAME 2 builder [scan 2]: the cockpit scanner
 }
 
 
@@ -2274,7 +2274,7 @@ SimpleSceneClass *MainViewClass::Unknown_64()
 	return(Scene);
 }
 
-void MainViewClass::Unknown_514450()
+void MainViewClass::Set_Land_Dirty()
 {
 	if (Land) Land->Set_Dirty();
 }
@@ -2357,7 +2357,7 @@ use_sliders:
 	TextureReduction = WWMath::Clamp_Int(TextureReduction, 0, 3);
 	if (defaults || sliders) {
 		WW3D::Set_Gamma(gamma, 0.0f, 1.0f, true);
-		if (Land) Land->Set_Dirty();
+		Set_Land_Dirty();
 		WW3D::Set_Texture_Reduction(TextureReduction);
 	}
 }

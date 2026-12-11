@@ -31,7 +31,7 @@ RefCountPtr<DynamicWindowTextClass> DynamicWindowTextClass::Create(const std::st
 }
 
 DynamicWindowTextClass::DynamicWindowTextClass(const RefCountPtr<FontSys> &font, unsigned int flags) :
-	DynamicWindowRenderObjectClass(flags),
+	RenderObjectDynamicWindow(flags),
 	Font(font)
 {
 	Set_Render_Object(font);

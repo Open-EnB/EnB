@@ -658,7 +658,7 @@ float AttributeInfo::Get_Base()
 
 float AttributeInfo::Compute_Value()
 {
-	float value = Get_Clamped_Base(this);  // NAME 2 builder: clamped attribute value
+	float value = Get_Base();  // NAME 2 builder: clamped attribute value
 	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;  // NAME 2 builder: percentage and flat modifiers
 	value += adjustment;
 	value = std::_cpp_max(Sums.Min, value);

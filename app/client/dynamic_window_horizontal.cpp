@@ -197,7 +197,7 @@ Vector2 HorizontalDynamicWindow::Get_Current_Size() const
 	return Size;
 }
 
-void HorizontalDynamicWindow::Get_Bounding_Box(AABoxClass &box)  // NAME 5 thunk probable [box 2]
+void HorizontalDynamicWindow::Get_Bounding_Box(AABoxClass &box) const  // NAME 5 thunk probable [box 2]
 {
 	Vector2 position = Position + LayoutPosition;
 	box.Extent.X = Size.X * 0.5f;
@@ -280,7 +280,7 @@ void HorizontalDynamicWindow::Set_Sort_Level(int level)  // NAME 5 thunk probabl
 	}
 }
 
-int HorizontalDynamicWindow::Get_Sort_Level()
+int HorizontalDynamicWindow::Get_Sort_Level() const
 {
 	return Level;
 }

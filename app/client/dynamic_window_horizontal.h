@@ -37,7 +37,7 @@ public:
 	virtual bool Has_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Layout(const Vector2 &position, const Vector2 &size);						// (FAIL_IF 'excess_size.X < 0')
 	virtual Vector2 Get_Current_Size() const;  // NAME 5 thunk probable; was Get_Size
-	virtual void Get_Bounding_Box(AABoxClass &box);  // NAME 5 thunk probable [box 2] ; was Get_Bounds
+	virtual void Get_Bounding_Box(AABoxClass &box) const;  // NAME 5 thunk probable [box 2] ; was Get_Bounds
 	virtual void Set_Parent(DynamicWindowContainerClass *parent);
 	virtual void Clear_Parent();
 	virtual DynamicWindowContainerClass *Get_Container();
@@ -45,7 +45,7 @@ public:
 	virtual void Remove_Scene();  // NAME 5 thunk probable; was Remove_From_Scene
 	virtual SceneClass *Peek_Scene() const;  // NAME 5 thunk confirmed
 	virtual void Set_Sort_Level(int level);  // NAME 5 thunk probable [level 2] ; was Set_Level
-	virtual int Get_Sort_Level();  // NAME 5 thunk probable; was Get_Level
+	virtual int Get_Sort_Level() const;  // NAME 5 thunk probable; was Get_Level
 	virtual void Set_Position(const Vector2 &position);
 
 	virtual void On_Child_Modified(DynamicWindowElement &child);							// +0x08 +0x00  // NAME 5 thunk probable [child 2] ; was Child_Changed

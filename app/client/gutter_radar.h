@@ -19,7 +19,7 @@
 #include "vector3.h"
 
 class SpaceClientClass;
-class SimpleSceneClass;
+class InterfaceSceneClass;
 class ClientObjectClass;
 class TargetReticleClass;
 
@@ -29,7 +29,7 @@ class RadarSystemDataCacheClass;
 class GutterRadarClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for gutter_radar.cpp
 {
 public:
-	GutterRadarClass(SpaceClientClass *client, const RefCountPtr<SimpleSceneClass> &scene);	// 0x7B6BD0  // NAME 3 agree qwen+sonnet [client 2 builder, scene 2 builder]: what it stores
+	GutterRadarClass(SpaceClientClass *client, const RefCountPtr<InterfaceSceneClass> &scene);	// 0x7B6BD0 (slot 0x417931 NEAR with RefCountPtr<InterfaceSceneClass>)  // NAME 3 agree qwen+sonnet [client 2 builder, scene 2 builder]: what it stores
 	~GutterRadarClass();															// 0x7B6D80
 
 	void Set_Targets(ClientObjectClass *first, ClientObjectClass *second, MouseTargeting *mouse_target);	// 0x7B6E40 (radar_system.cpp's 0x7BCA70)  // NAME 2: what it does
@@ -41,7 +41,7 @@ private:
 	float Get_Icon_Scale(const Vector3 &pos, float radius);							// 0x7B75E0: from the Gutter_Icon_* options  // NAME 2: its options
 
 	SpaceClientClass *Client;								// +0x00 (the FAIL_IF's name)
-	RefCountPtr<SimpleSceneClass> Scene;			// +0x04  // NAME 3 agree qwen+sonnet: what it holds
+	RefCountPtr<InterfaceSceneClass> Scene;			// +0x04 (the constructor's parameter type)  // NAME 3 agree qwen+sonnet: what it holds
 	TargetReticleClass *Reticle08;					// +0x08: size 0x44, hud01a at sort level 0x1C, no text  // NAME 1: neutral (D10)
 	TargetReticleClass *SecondaryReticle;					// +0x0C: sort level 0x1A, with text  // NAME 3 agree qwen+sonnet; was Reticle0C: neutral (D10)
 	Vector3 Position;								// +0x10: X, Y 0..1 of the screen, the icon's centre; Z the view-space depth  // NAME 2: what it holds

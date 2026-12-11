@@ -10,6 +10,7 @@
 #include "client.h"
 #include "co.h"
 #include "scene.h"
+#include "interface_scene.h"	// the scene the constructor holds (InterfaceSceneClass: its copy constructor Add_Refs)
 #include "camera.h"
 #include "layer.h"
 #include "wwmath.h"
@@ -29,9 +30,8 @@
 
 
 
-
 // @0x7B6BD0
-GutterRadarClass::GutterRadarClass(SpaceClientClass *client, const RefCountPtr<SimpleSceneClass> &scene) :
+GutterRadarClass::GutterRadarClass(SpaceClientClass *client, const RefCountPtr<InterfaceSceneClass> &scene) :
 	Client(client),
 	Scene(scene),
 	Reticle08(NULL),

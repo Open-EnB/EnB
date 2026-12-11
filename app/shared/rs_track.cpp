@@ -1254,10 +1254,10 @@ void RenderStateTrackerClass::Control_Bone(int bindex, const Matrix3D &objtm, bo
 // 0x462470
 void RenderStateTrackerClass::Create_Projection_Source(ProjectionDefClass *def, ProjectionManagerClass *manager)
 {
-	if (UnknownC8 != NULL) {
-		UnknownC8->Release_Ref();
-		UnknownC8 = NULL;
-	}
+	Remove_Projection_Source();
+
+
+
 	UnknownC8 = new ProjectionCasterClass(this, def, manager);
 }
 
@@ -1279,10 +1279,10 @@ void RenderStateTrackerClass::Create_Projection_Source(ProjectionDefClass *def, 
 // 0x462530
 void RenderStateTrackerClass::Unknown_462530(int a)
 {
-	if (ProjectionTarget != NULL) {
-		ProjectionTarget->Release_Ref();
-		ProjectionTarget = NULL;
-	}
+	Remove_Projection_Target();
+
+
+
 	G_ASSERT(CullingObject != 0);
 	ProjectionTarget = new Unknown45DC80Class(this, CullingObject, a);
 }

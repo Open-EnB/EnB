@@ -225,10 +225,10 @@ bool AttributeSkillsInterface::Process_Input(int key)
 		default:
 			if (key >= 5005) {
 				SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-				SelectedSkill = key - 5005;
-				Unknown_54B400();
+				Select_Skill(key - 5005);
 
-				Unknown_54A900();
+
+
 				return(true);
 			}
 	}
@@ -282,7 +282,7 @@ void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 }
 
 // 0x54A860
-void AttributeSkillsInterface::Unknown_54A860(int skill)
+void AttributeSkillsInterface::Select_Skill(int skill)
 {
 	SelectedSkill = skill;
 	Unknown_54B400();

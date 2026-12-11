@@ -263,7 +263,7 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 ChatPanelInterface::~ChatPanelInterface()
 {
 	ChannelList.clear();
-	Unknown_568910();
+	Release_Active_Combo();
 	if (LagLight) {
 		if (InterfaceMesh) {
 			InterfaceMesh->Remove_Sub_Object(LagLight.Peek());
@@ -492,7 +492,7 @@ void ChatPanelInterface::Activate()
 // 0x563060
 void ChatPanelInterface::Deactivate()
 {
-	if (ActiveCombo) ActiveCombo = NULL;
+	Release_Active_Combo();
 	ChatInt->Deactivate();
 	InterfaceMemberClass::Deactivate();
 }
@@ -1405,7 +1405,7 @@ int ChatPanelInterface::Unknown_5688E0(const char **list)	// NAME 1 neutral [lis
 }
 
 // 0x568910
-void ChatPanelInterface::Unknown_568910()
+void ChatPanelInterface::Release_Active_Combo()
 {
 	if (ActiveCombo) ActiveCombo = NULL;
 }
@@ -1979,7 +1979,7 @@ void ChatPanelInterface::Unknown_5698F0(int id)
 	int index = id - 8;
 	FAIL_IF((index < 0) || (index >= NUM_COMBO)) return;
 	SoundLibrary::Play_2D_Sound("SR_scifielectronic42.wav", 2);
-	Unknown_568910();
+	Release_Active_Combo();
 	ActiveCombo = Combos[index];
 	if (id == 8) ActiveCombo->Select_By_Text(Unknown1F4.c_str());
 }

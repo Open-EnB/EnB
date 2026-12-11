@@ -106,11 +106,11 @@ MusicManagerClass::~MusicManagerClass()
 		Themes[type].clear();
 		MusicLists[type].Reset();
 	}
-	if (SectorMusic != NULL) {
-		SectorMusic->Stop(true);
-		SectorMusic->Release_Ref();
-		SectorMusic = NULL;
-	}
+	Stop_Music_Sound();
+
+
+
+
 	G_ASSERT(MusicINI);
 	delete MusicINI;
 	MusicINI = NULL;
@@ -241,11 +241,11 @@ void MusicManagerClass::Stop()
 	for (int type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
 		MusicLists[type].Reset();
 	}
-	if (SectorMusic != NULL) {
-		SectorMusic->Stop(true);
-		SectorMusic->Release_Ref();
-		SectorMusic = NULL;
-	}
+	Stop_Music_Sound();
+
+
+
+
 }
 
 // @0x43ADF0
@@ -264,11 +264,11 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 		if (SectorMusic->Is_Playing() == true) {
 			return;
 		}
-		if (SectorMusic != NULL) {
-			SectorMusic->Stop(true);
-			SectorMusic->Release_Ref();
-			SectorMusic = NULL;
-		}
+		Stop_Music_Sound();
+
+
+
+
 	}
 	if (!IsLoaded) {
 		Load_Themes(race);
@@ -405,11 +405,11 @@ int MusicManagerClass::Type_From_Name(const char *name)
 void MusicManagerClass::Set_Sector(unsigned sector)
 {
 	Sector = sector;
-	if (SectorMusic != NULL) {
-		SectorMusic->Stop(true);
-		SectorMusic->Release_Ref();
-		SectorMusic = NULL;
-	}
+	Stop_Music_Sound();
+
+
+
+
 }
 
 // @0x43B7D0
@@ -596,11 +596,11 @@ bool MusicManagerClass::Queue_Sector_Theme(int sector)
 // @0x43B970
 void MusicManagerClass::Play_Music(int music_id)
 {
-	if (SectorMusic != NULL) {
-		SectorMusic->Stop(true);
-		SectorMusic->Release_Ref();
-		SectorMusic = NULL;
-	}
+	Stop_Music_Sound();
+
+
+
+
 	if (music_id >= 0 && MusicINI != NULL && MusicINI->Is_Loaded()) {
 		char section[32];
 		char name[32];
@@ -709,5 +709,5 @@ above it moves. Load_INI 0x43A1F0 is exact (inline budget:
 the client keeps push_back's helpers out of line: two dead if (0) Is_Loaded calls before the push_back and one dead
 size() after it reach the client's 720 rows; this and the section name stay in edi / ebp swapped). Get_Current_Name 0x43B190 is a plain tail call of MusicListClass's 0x438800
 (no assert of its own: the musiclist.cpp lines 364 / 365 are 0x438800's). Stop_Music_Sound 0x43BBA0 has no caller:
-the out-of-line copy of a member whose code the destructor, Stop and Play_Music hold inline.
+the destructor, Stop, Update, Set_Sector and Play_Music call it and hold it inline (UD: calls kept exact).
 */

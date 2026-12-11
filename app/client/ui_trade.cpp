@@ -63,7 +63,7 @@ static const char *Unknown_B8BE98[13] = { "category00", "category01", "category0
 
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
-inline void TradeInterface::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
+
 
 
 
@@ -810,7 +810,7 @@ void TradeInterface::Ask_Sell_Stack_Confirmation()
 
 
 // @0x652E70
-void TradeInterface::Unknown_652E70()
+void TradeInterface::Close_Box()
 {
 	if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION");
 	Unknown174 = 0;
@@ -844,7 +844,7 @@ void TradeInterface::Unknown_652FF0()
 {
 	if (!Get_View()->Get_Unknown34()->Is_Active()) return;
 	if (!Unknown_652EB0()) {
-		Unknown_652E70();
+		Close_Box();
 		return;
 	}
 	int button = Get_View()->Get_Unknown34()->Unknown_5890B0("BUY_CONFIRMATION");
@@ -865,12 +865,12 @@ void TradeInterface::Unknown_652FF0()
 				break;
 			}
 			case 4:
-				Unknown_652E70();
+				Close_Box();
 				Sell_Item(true);
 				return;
 		}
 	}
-	Unknown_652E70();
+	Close_Box();
 }
 
 
@@ -1001,8 +1001,9 @@ void TradeInterface::Update_Sort_Button()
 ** 'sort', 'exit'); +0x150 holds three InvDataClass (0x688410 with types 1-3), +0x160 is gd_inv_slider.cpp's slider.
 ** Forms: the box is reached through Get_View()->Get_Unknown34() (the client reads it into eax first); 0x652EB0 stays
 ** out of line in 0x652FF0 / 0x6531F0 only with its item through named locals (a shorter source is inlined); 0x652FF0
-** closes the box on its own when 0x652EB0 fails; 0x652C60 sets +0x174 before its total. Close_Box is 0x652E70's body
-** inline (eight inlined copies in 0x651830); 0x651830's cases 16 and 17 share the switch's tail (the box closed after
+** closes the box on its own when 0x652EB0 fails; 0x652C60 sets +0x174 before its total. Close_Box 0x652E70 (uncalled out of
+** line) closes the box: called by name everywhere (eight inlined copies in 0x651830; 0x651510's own copy reads the
+** view through Get_View(), written out: a call there is 3 rows off, UA 2026-12-11); 0x651830's cases 16 and 17 share the switch's tail (the box closed after
 ** it), the disabled buttons return at once; 0x651EC0 tests the change first and returns false last; 0x651DB0 takes the
 ** change before the search and the search keeps its own result; 0x6538E0 reads +0x17C through a local with -1 first;
 ** 0x652030 and 0x651510 take the inventory into a local before the call; 0x651510 reads the slider through an

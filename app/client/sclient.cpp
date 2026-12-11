@@ -1312,10 +1312,10 @@ void SpaceClientClass::Render()
 		}
 		SoundLibrary::Set_Listener_Transform(tm);
 		Unknown_74BFB0();
-		if (SectorSound) {
-			float z = tm[2][3];	// NAME 2 builder
-			SectorSound->Update(CurrentTime, z);
-		}
+		Update_Sector_Sound(tm[2][3]);
+
+
+
 		SoundLibrary::On_Frame_Update();
 	}
 }
@@ -2309,7 +2309,7 @@ unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)	// NAME 2 builder [id 2]: 
 	return(ClientClass::Set_Avatar_ID(id));
 }
 
-// NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls (hashtable::clear 0x757700 out of line as the client's, no dead read needed); left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides); attempts.py show 0x745750
+// NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls; left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides), and the spare budget inlines hashtable::clear here (the client calls 0x757700, which inlines delete_node), calling delete_node out of line: a thunk the client's table lacks (stage 1's surplus, 2026-12-11); attempts.py show 0x745750
 // 0x745750 (SERVER_HANDOFF 58: the sector's objects, effects and third-list records go, then the +0x1394 values)
 // 0x745750's third list (the client calls its Remove 0x7572E0 and GenericList::First_Valid 0x71BCC0 out of line there, as in Process_AI 0x744260: a layer)
 template<class T, class U, int N> inline void Unknown_Delete_Records(HashListClass<T, U, N> &list)	// NAME 1 neutral [list 2]: (D10)
@@ -5221,7 +5221,7 @@ void SpaceClientClass::Unknown_750A70(unsigned sector)
 
 
 // 0x750B30
-void SpaceClientClass::Unknown_750B30(float elevation)
+void SpaceClientClass::Update_Sector_Sound(float elevation)
 {
 	if (SectorSound) {
 		SectorSound->Update(CurrentTime, elevation);

@@ -16,11 +16,11 @@ Unknown_6BCFB0Class::Unknown_6BCFB0Class(void)
 //
 Unknown_6BCFB0Class::~Unknown_6BCFB0Class(void)
 {
-	int index = Sounds.Count();
-	while (--index >= 0) {
-		Remove_Sound(Sounds[index]);
-	}
-	Sounds.Reset_Active();
+	Clear();
+
+
+
+
 }
 
 void Unknown_6BCFB0Class::Clear(void)

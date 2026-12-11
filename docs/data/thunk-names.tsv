@@ -389,7 +389,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x401942	0x429E50	?Unknown_429E50@LoginUnknown0CClass@@QAEHPAX@Z		11513	off		
 0x40194C	0x4CEF80	??1?$ExprMathEvalFunction1Class@H@@UAE@XZ		5131	off		
 0x401951	0x761E90	?Get_Scene_ID@LightSceneClass@@UBEHXZ	?Get_Scene_ID@Unknown761C80Class@@UBEHXZ	377	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
-0x401956	0x51CF30	?Set_Position@DynamicWindowRenderObjectClass@@UAEXABVVector2@@@Z		733	off		
+0x401956	0x51CF30	?Set_Position@RenderObjectDynamicWindow@@UAEXABVVector2@@@Z	?Set_Position@DynamicWindowRenderObjectClass@@UAEXABVVector2@@@Z	377	on	c19 class rename C19	confirmed
 0x40195B	0x4DDA50	?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUDestinationStruct@AttribDirCollective@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUDestinationStruct@AttribDirCollective@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z		12559	off	stl30 respell	
 0x401960	0x8A0820	??0RecustomizeAvatarStartPacketClass@@QAE@HABVRecustomizationCostClass@@@Z		3943	off		
 0x401965	0x47CF50	?Create_NEW@@YA?AV?$RefCountPtr@VDX8VertexBufferClass@@@@PAVDX8VertexBufferClass@@@Z		380	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -2026,7 +2026,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4040A7	0x448AE0	??_E?$KVAccessorClass@_N@@UAEPAXI@Z		2079	on		confirmed
 0x4040AC	0x4F7600	??_G?$KVPairTemplateClass@W4ShipCustomizationMetal@@@@UAEPAXI@Z		4465	off		
 0x4040B1	0x706730	??_E?$DeltaTemplate@UInvSlotStruct@@@@UAEPAXI@Z	??_G?$DeltaTemplateClass@UInvSlotStruct@@@@UAEPAXI@Z	2084	on	class-AX DeltaTemplateClass->DeltaTemplate	confirmed
-0x4040B6	0x51C9A0	??_GDynamicWindowRenderObjectClass@@UAEPAXI@Z		7445	off		
+0x4040B6	0x51C9A0	??_GRenderObjectDynamicWindow@@UAEPAXI@Z	??_GDynamicWindowRenderObjectClass@@UAEPAXI@Z	2085	on	c19 class rename C19	confirmed
 0x4040BB	0x816E60	?Unknown_816E60@SkillNamesDatabase@@SAXXZ		13629	off		
 0x4040C0	0x66C630	?Clear_Highlight@RenderObjGadgetClass@@EAEXXZ	?Unknown_78@RObjGadgetClass@@UAEXXZ	2085	on	prop; t2-lmethod ?Unknown_78@RenderObjGadgetClass@@UAEXXZ -> Clear_Highlight; chance 0.011 n2m1	probable: single-slot t2-lmethod
 0x4040C5	0x64F430	?One_Time@SpaceTalkTreeInterface@@UAEXXZ	?Unknown_54@UITalkTreeSpaceClass@@UAEXXZ	2090	on	prop; symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
@@ -8911,7 +8911,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40E77D	0x80E530	?Unknown_90@ShipPIPClass@@UAEXXZ	?Unknown_90@ShipPipClass@@UAEXXZ	11923	off	prop	
 0x40E782	0x44C2B0	?Is_Valid_Float@WWMath@@SA_NM@Z		7999	on		confirmed
 0x40E787	0x5921F0	??1?$RefCountPtr@VStringEntryInterface@@@@QAE@XZ	??1?$RefCountPtr@VUIStringEntryClass@@@@QAE@XZ	8000	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
-0x40E78C	0x51CC10	?Layout@DynamicWindowRenderObjectClass@@UAEXABVVector2@@0@Z		1960	off		
+0x40E78C	0x51CC10	?Layout@RenderObjectDynamicWindow@@UAEXABVVector2@@0@Z	?Layout@DynamicWindowRenderObjectClass@@UAEXABVVector2@@0@Z	8000	on	c19 class rename C19	confirmed
 0x40E791	0x628F00	?begin@?$_Tree@HU?$pair@$$CBHUShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UShipCustGadgetStruct@@@2@@std@@QAE?AViterator@12@XZ		5596	off		
 0x40E796	0x5BAFA0	?Resize@?$VectorClass@_N@@UAE_NHPB_N@Z		8001	on		confirmed
 0x40E79B	0x4D18A0	?Parse_Primary@ExprMathParserImplClass@@UAEPAVExprMathTreeNode@@PAVExprLexer@@@Z	?Parse_Primary@ExprMathParserImplClass@@UAEPAVExprMathTreeClass@@PAVExprMathLexerClass@@@Z	13774	off	prop; prop	
@@ -10712,7 +10712,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4112A7	0x82F740	?Shutdown@CharTemplateClass@@SAXXZ		9584	on		confirmed
 0x4112AC	0x6F3710	??_ERenderHookClass@@UAEPAXI@Z		9584	on		confirmed
 0x4112B1	0x51BCF0	?Set_Level@DynamicWindowMultiLineTextClass@@UAEXH@Z		10504	off		
-0x4112B6	0x51C9D0	??1DynamicWindowRenderObjectClass@@UAE@XZ		7158	off		
+0x4112B6	0x51C9D0	??1RenderObjectDynamicWindow@@UAE@XZ	??1DynamicWindowRenderObjectClass@@UAE@XZ	9585	on	c19 class rename C19	confirmed
 0x4112BB	0x508B70	?do_decimal_point@?$numpunct@D@std@@MBEDXZ		9585	on		confirmed
 0x4112C0	0x7A0C60	??0?$pair@QBVClientObjectClass@@PAVNavigationDataClass@@@std@@QAE@ABQBVClientObjectClass@@ABQAVNavigationDataClass@@@Z		9586	on	symbols run 2026-12-08: current name in near part	confirmed
 0x4112C5	0x758F10	??_GUnknown67D360Class@@QAEPAXI@Z		9046	off		
@@ -11158,7 +11158,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x411D15	0x56CD50	??4?$RefCountPtr@VChatWindowInterface@@@@QAEABV0@PAVDummyPtrType@@@Z		10004	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x411D1A	0x7FBA10	?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionStringClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionStringClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUOptionStringClass@@@2@@std@@AAEXI@Z	?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringOptionStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringOptionStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringOptionStruct@@@2@@std@@AAEXI@Z	3675	off	stl30 respell; prop	
 0x411D1F	0x837E70	??_GGalaxyMapDataClass@@UAEPAXI@Z		7567	off		
-0x411D24	0x532B10	??1?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@QAE@XZ		10225	off		
+0x411D24	0x532B10	??1?$RefCountPtr@VRenderObjectDynamicWindow@@@@QAE@XZ	??1?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@QAE@XZ	10007	on	c19 class rename C19	confirmed
 0x411D29	0x50B780	?Unknown_50@UIViewClass@@UAEHXZ		3751	off		
 0x411D2E	0x585950	??1UIAvatrPullClass@@QAE@XZ		1973	off		
 0x411D38	0x537960	?Unknown_20@UIItemExaminationPropertyRouterClass@@UAEXPAX@Z		6069	off		
@@ -14003,7 +14003,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x416207	0x4A9A70	??0RecordTableClass@@QAE@HPAVDeltaListClass@@00@Z		1801	off		
 0x41620C	0x808880	?Set_Screen_Fade_Color@ScriptedMovieViewClass@@QAE_NPAVScriptedMovieLineClass@@@Z		9595	off		
 0x416211	0x697F70	?Add_NPC@StarbaseRoomClass@@QAEXPAVStarbaseNPCClass@@@Z		12799	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x41621B	0x6689C0	??0DynamicWindowGadgetClass@@QAE@PAVDynamicWindowRenderObjectClass@@II_N@Z		9897	off		
+0x41621B	0x6689C0	??0DynamicWindowGadgetClass@@QAE@PAVRenderObjectDynamicWindow@@II_N@Z	??0DynamicWindowGadgetClass@@QAE@PAVDynamicWindowRenderObjectClass@@II_N@Z	12801	on	c19 class rename C19	confirmed
 0x416220	0x8B4FC0	??1Streamer@@UAE@XZ		12802	on		confirmed
 0x41622A	0x866ED0	?Encode@GlobalSetReferrerResponsePacketClass@@UAEPAVPacketClass@@XZ	?Build@Packet_0078Class@@UAEPAVRawPacketClass@@XZ	12803	on	prop; prop; sigaudit Build -> Encode	confirmed
 0x41622F	0x7FC600	?Free_Option_Map@@YAXAAV?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionBoolClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUOptionBoolClass@@@2@@std@@@Z	?Free_Option_Map@@YAXAAV?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBoolOptionStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUBoolOptionStruct@@@2@@std@@@Z	1402	off	prop	
@@ -14814,7 +14814,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4175FD	0x8A18F0	?Get_Debug_String@RemovePacketClass@@UAEHPADH@Z	?Print@RemovePacketClass@@UAEHPADH@Z	13630	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x417602	0x4BCA80	??0MessageServerProtocolClass@@QAE@XZ		5172	off		
 0x417616	0x4CA100	??_G?$ExprMathEvalGreaterClass@M@@UAEPAXI@Z		10913	off		
-0x41761B	0x668860	??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@II_N@Z		7285	off		
+0x41761B	0x668860	??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VRenderObjectDynamicWindow@@@@II_N@Z	??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@II_N@Z	13634	on	c19 class rename C19	confirmed
 0x417620	0x876E60	??_GAuxDataPacketClass@@UAEPAXI@Z		13635	on		confirmed
 0x417625	0x708800	?Get_Type_Name@?$KVPairTemplateClass@W4UnknownB013ECEnum@@@@UBEPBDXZ		1878	off		
 0x41762A	0x6D1890	??1?$hash_map@PAVRenderObjClass@@PAVFontGroup@@U?$hash@PAVRenderObjClass@@@std@@U?$equal_to@PAVRenderObjClass@@@4@V?$allocator@PAVFontGroup@@@4@@std@@QAE@XZ	??1?$hash_map@PAVRenderObjClass@@PAVManagedFontClass@@U?$hash@PAVRenderObjClass@@@std@@U?$equal_to@PAVRenderObjClass@@@4@V?$allocator@PAVManagedFontClass@@@4@@std@@QAE@XZ	6557	off	prop	
@@ -15018,7 +15018,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x417B02	0x6B3A70	??_EGMViewMissionsInterfaceClass@@W3AEPAXI@Z	??_EUnknown6B2460Class@@W3AEPAXI@Z	13825	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x417B0C	0x4D3960	?Visit_Unary@ExprMathTokenCollectorClass@@UAEXPAVExprMathTreeUnary@@@Z	?Visit_Unary@ExprMathTokenCollectorClass@@UAEXPAVExprMathUnaryClass@@@Z	277	off	prop	
 0x417B11	0x89D0E0	??_GMovementPacketClass@@UAEPAXI@Z	??_GMovePacketClass@@UAEPAXI@Z	13827	on	t1c-suffix ours ??_GMovePacketClass@@UAEPAXI@Z	confirmed
-0x417B16	0x51C9A0	??_GDynamicWindowRenderObjectClass@@UAEPAXI@Z		7445	off		
+0x417B16	0x51C9A0	??_ERenderObjectDynamicWindow@@UAEPAXI@Z	??_GDynamicWindowRenderObjectClass@@UAEPAXI@Z	13828	on	c19 class rename C19	confirmed
 0x417B1B	0x4DF880	?bkt_num@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@std@@ABEIABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@2@I@Z	?_M_bkt_num@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@std@@ABEIABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@2@I@Z	13828	on	stl30 SGI STL 3.0 compiled (VC6 SP4, explicit instantiation)	confirmed
 0x417B25	0x586800	?Process_Input@DebugLightInterface@@UAE_NH@Z	?Process_Input@UISpaceLightsClass@@UAE_NH@Z	13829	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x417B2A	0x7B1780	?_Construct@std@@YAXPAV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@ABV2@@Z		7670	off		

@@ -2136,21 +2136,21 @@ void AvatarClass::Play_Body_Animation(const char *name)
 		i = 0;
 
 
-		Unknown0C0[1] = NULL;
+		Clear_Gesture_Slot(1);
 
-		Unknown0C8[1] = false;
-		Unknown0CC[1] = 0.0f;
-		Unknown0D4[1] = 0.0f;
-		Unknown0DC[1] = -1;
+
+
+
+
 	}
 
 
-	Unknown0C0[i] = NULL;
+	Clear_Gesture_Slot(i);
 
-	Unknown0C8[i] = false;
-	Unknown0CC[i] = 0.0f;
-	Unknown0D4[i] = 0.0f;
-	Unknown0DC[i] = -1;
+
+
+
+
 	Unknown0C0[i] = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(name));
 	if (Unknown0C0[i] != NULL) {
 		if (i == 1) {
@@ -2735,18 +2735,18 @@ void AvatarClass::Start_Tutorial(const char *name, bool a)
 		}
 		TutorialManagerClass::TheTutorialManager->Set_Completed(name);
 	}
-	if (SpeechSound) {
-		SpeechSound->Stop(1);
-		SpeechSound = NULL;
+	Stop_Tutorial();
 
-	}
-	TutorialManagerClass::TheTutorialManager->Stop_Tutorial();
-	AnimState = 0;
-	Unknown214 = true;
-	if (Unknown2EC) {
-		delete Unknown2EC;
-		Unknown2EC = NULL;
-	}
+
+
+
+
+
+
+
+
+
+
 	TutorialManagerClass::TheTutorialManager->Set_Tutorial(name);
 	Unknown2F0 = 60.0f;
 	Unknown2EC = nstrdup(name);
@@ -2755,10 +2755,10 @@ void AvatarClass::Start_Tutorial(const char *name, bool a)
 // 0x784E00
 void AvatarClass::Stop_Tutorial()
 {
-	if (SpeechSound) {
-		SpeechSound->Stop(1);
-		SpeechSound = NULL;
-	}
+	Stop_Sound();
+
+
+
 
 	TutorialManagerClass::TheTutorialManager->Stop_Tutorial();
 

@@ -253,14 +253,14 @@ void DynamicWindowInterface::Add_Object(DynamicWindowElement *object, int row_in
 	MainWindow->Add_Object(object, row_index);
 }
 // 0x58A6C0
-void DynamicWindowInterface::Remove_Object(DynamicWindowRenderObjectClass *object)
+void DynamicWindowInterface::Remove_Object(RenderObjectDynamicWindow *object)
 {
 	FAIL_IF(!object) return;
 	RefCountPtr<DynamicWindowElement> element = RefCountPtr<DynamicWindowElement>(Create_Peek(object));
 	MainWindow->Remove(element);
 }
 // 0x58A7E0
-void DynamicWindowInterface::Add_Object(DynamicWindowRenderObjectClass *object, int row_index)
+void DynamicWindowInterface::Add_Object(RenderObjectDynamicWindow *object, int row_index)
 {
 	FAIL_IF(!object) return;
 	MainWindow->Add_Object(object, row_index);

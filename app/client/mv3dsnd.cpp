@@ -179,9 +179,9 @@ Movie3DSoundClass::~Movie3DSoundClass()
 // 0x7EE690
 void Movie3DSoundClass::Unknown_7EE690(int id, int frame, RenderObjClass *mesh)
 {
-	HashNodeClass<MeshSoundListClass *> *node = Find(id);
-	if (node != NULL && node->Get_Record() != NULL) {
-		node->Get_Record()->Unknown_7EDAD0(frame, mesh);
+	MeshSoundListClass *list = Get_Sound_List(id);	// NAME 2 builder
+	if (list != NULL) {
+		list->Unknown_7EDAD0(frame, mesh);
 	}
 }
 
@@ -197,9 +197,9 @@ void Movie3DSoundClass::Unknown_7EE700(int id)
 // 0x7EE770
 void Movie3DSoundClass::Set_Frame(int id, int frame)
 {
-	HashNodeClass<MeshSoundListClass *> *node = Find(id);
-	if (node != NULL && node->Get_Record() != NULL) {
-		node->Get_Record()->Frame = frame;
+	MeshSoundListClass *list = Get_Sound_List(id);	// NAME 2 builder
+	if (list != NULL) {
+		list->Frame = frame;
 	}
 }
 
