@@ -519,6 +519,9 @@
 "??9Wstring@@QBEDABV0@@Z": [
 "0x8B6070"
 ],
+"??GXtime@@QBE?AV0@ABV0@@Z": [
+"0x8BB620"
+],
 "??HXtime@@QBE?AV0@ABV0@@Z": [
 "0x8BB6A0"
 ],
@@ -2094,6 +2097,9 @@
 ],
 "?get@Wstring@@QBEPADXZ": [
 "0x8B6FC0"
+],
+"?getDay@Xtime@@QBEJXZ": [
+"0x8BA810"
 ],
 "?getIncomingConnection@TCPMgr@@QAEDPAPAVTCPCon@@GJ@Z": [
 "0x8BD910"
