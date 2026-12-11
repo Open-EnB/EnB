@@ -78,7 +78,7 @@ BridgeInterface::BridgeInterface(SpaceClientClass *client) :
 // 0x53B380
 BridgeInterface::~BridgeInterface()
 {
-	Set_Scene(RefCountPtr<RefCountClass>());
+	Set_Scene(RefCountPtr<SceneClass>());
 	Mesh->Detach(this);
 	delete Mesh;
 	Mesh = NULL;
@@ -206,9 +206,9 @@ void BridgeInterface::Lose_Control()
 // 0x53B7A0
 void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 {
-	RefCountPtr<RefCountClass> scene = Scene;
+	RefCountPtr<SceneClass> scene = Scene;
 	if (Scene) {
-		Set_Scene(RefCountPtr<RefCountClass>());
+		Set_Scene(RefCountPtr<SceneClass>());
 	}
 	switch (desc->Race) {
 		case 1:
@@ -261,7 +261,7 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 // sits on its 'main_chair' bone. The gadgets' flashes are listened to only while in a scene, and the race's bridge
 // sounds play only there.
 // 0x53BBC0
-void BridgeInterface::Set_Scene(const RefCountPtr<RefCountClass> &scene)
+void BridgeInterface::Set_Scene(const RefCountPtr<SceneClass> &scene)
 {
 	if (Scene.Peek() == scene.Peek()) return;
 	RenderObjClass *bridge = Mesh->InterfaceMesh;
