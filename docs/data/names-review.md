@@ -5133,8 +5133,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_749A70` | `app/client/sclient.cpp:3298` | untagged neutral name |
 | 1 | `Unknown1D8` | `app/client/sclient.cpp:3310` | untagged neutral name |
 | 1 | `Unknown_567540` | `app/client/sclient.cpp:3326` | untagged neutral name |
-| 1 | `Unknown_749ED0` | `app/client/sclient.cpp:3338` | untagged neutral name |
-| 1 | `Unknown_5682C0` | `app/client/sclient.cpp:3392` | untagged neutral name |
+| 1 | `Unknown_749ED0` | `app/client/sclient.cpp:3339` | untagged neutral name |
+| 1 | `Unknown_5682C0` | `app/client/sclient.cpp:3388` | untagged neutral name |
 | 1 | `Unknown_BE5F20` | `app/client/sclient.cpp:3428` | neutral (D10) |
 | 1 | `Unknown05` | `app/client/sclient.cpp:3469` | untagged neutral name |
 | 1 | `Unknown_640150` | `app/client/sclient.cpp:3511` | untagged neutral name |
