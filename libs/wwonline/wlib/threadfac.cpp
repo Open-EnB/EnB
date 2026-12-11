@@ -136,7 +136,7 @@ bit8 ThreadFactory::startThread(void (*start_func)(void *), void *data)
 }
 
 #ifdef _WIN32
-  static void __cdecl threadFuncLauncher(void *temp)
+  void __cdecl threadFuncLauncher(void *temp)
 #else  // UNIX
   void *threadFuncLauncher(void *temp)
 #endif
@@ -215,7 +215,7 @@ int Runnable::getThreadCount(void)
 // EnB: Lines 57-110, 119-149 at the freeze: #ifdef _REENTRANT removed (wlib builds without _REENTRANT defined);
 //       ThreadFactory::startThread uses _beginthread (0x8B52D0 / 0x8B5360), not _beginthreadex, and locks /
 //       increments runable.CritSec_ / runable.ThreadCount_.
-// EnB: Lines 151-197 at the freeze: threadFuncLauncher (0x8B53A0, static) and threadClassLauncher (0x8B53D0) are
+// EnB: Lines 151-197 at the freeze: threadFuncLauncher (0x8B53A0; not static: startThread 0x8B5360 pushes its thunk 0x405E9D) and threadClassLauncher (0x8B53D0) are
 //       void __cdecl (returning nothing), and threadClassLauncher decrements thrClass->ThreadCount_ under
 //       thrClass->CritSec_ before ExitThread(0).
 // EnB: Lines 199-200 at the freeze: Runnable::Runnable (0x8B5450) initializes ThreadCount_ = 0.
