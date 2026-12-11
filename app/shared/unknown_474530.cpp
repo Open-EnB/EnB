@@ -796,10 +796,7 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<D
 	return 0;
 }
 
-// NOT EXACT 0x47A2F0: 0 masked rows, 66 raw rows (attempts.csv 0x47A2F0): the client's RefCountPtr form (0x47A2F0 = VIDTEST 0x416170); the record
-// loop on its own counter p gives the client's [ptr + IV], and pre-initializing xv/yv/zv from shadow's basis vectors with in-place
-// q.Rotate_Vector(v, &v) eliminates all 5 x87 masked rows (AG6 2026-12-09: 5 -> 0 masked, 75 -> 66 raw, 2285/2285 rows, 153/153 regions exact); left:
-// 10 commutative fmul operand pairs (s*axis, q.W*yv.X/zv.X) and the 4-way slot rotation (-0x10/-0x14/-0x20/-0x70: client p/-X with i at -0x20, gi with tree/info at -0x14).
+// 0x47A2F0 (VIDTEST 0x416170).
 // The prototypes' tree and shadow meshes; the first tree's texture, shader and vertex material (+0x178 / +0x17C / +0x180)
 // and the first shadow's shader and material (+0x184 / +0x188), every other prototype's must be the same (else no
 // decorations); each decoration appended to its patch's lists (the patch from World_To_Grid over the grid width), the
@@ -833,12 +830,12 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		RefCountPtr<MeshClass> tree;
 		RefCountPtr<MeshClass> shadow;
 		if (mesh != NULL) {
-			tree = Create_NEW(mesh);
+			tree = Create_Get(mesh);
 		}
 		trees.push_back(tree);
 		mesh = (MeshClass *)Find_Decoration_Mesh(robj.Peek(), false);
 		if (mesh != NULL) {
-			shadow = Create_NEW(mesh);
+			shadow = Create_Get(mesh);
 		}
 		shadows.push_back(shadow);
 	}
@@ -921,8 +918,8 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 				if (mesh != NULL) {
 					Vector3 pos = decoration.Transform.Get_Translation();
 					Field->World_To_Grid((const Vector2 &)pos, &gi, &gj);
-					int x = (int)floor(gi / (float)(unsigned int)GridWidth) & GridMask;
-					int y = (int)floor(gj / (float)(unsigned int)GridWidth) & GridMask;
+					int x = (int)WWMath::Floor(gi / (float)(unsigned int)GridWidth) & GridMask;	// NAME 2 builder: wrapped patch x coordinate
+					int y = (int)WWMath::Floor(gj / (float)(unsigned int)GridWidth) & GridMask;	// NAME 2 builder: wrapped patch y coordinate
 					int patch = GridWidth * y + x;
 					tree_counts[patch] += Land_Append_Decoration_Mesh(mesh, tree_vertices[patch], tree_indices[patch], tree_counts[patch],
 						decoration.Transform, decoration.Scale) + 1;
@@ -931,11 +928,11 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 			if (HasShadows) {
 				mesh = shadows[decoration.Proto].Peek();
 				if (mesh != NULL) {
-					Matrix3D shadow;
-					shadow = decoration.Transform;
+					const Matrix3D &geometry = decoration.Transform;	// NAME 2 builder: source transform for this decoration
+					Matrix3D shadow(geometry);	// NAME 2 builder: transform aligned to the terrain normal
 					Field->World_To_Grid((const Vector2 &)decoration.Transform.Get_Translation(), &gi, &gj);
-					int x = (int)floor(gi / (float)(unsigned int)GridWidth) & GridMask;
-					int y = (int)floor(gj / (float)(unsigned int)GridWidth) & GridMask;
+					int x = (int)WWMath::Floor(gi / (float)(unsigned int)GridWidth) & GridMask;	// NAME 2 builder: wrapped patch x coordinate
+					int y = (int)WWMath::Floor(gj / (float)(unsigned int)GridWidth) & GridMask;	// NAME 2 builder: wrapped patch y coordinate
 					int patch = GridWidth * y + x;
 					Vector3 normal;
 					Field->Get_Normal(&normal, (const Vector2 &)shadow.Get_Translation());
@@ -952,7 +949,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 						q.X = axis.X * s;
 						q.Y = axis.Y * s;
 						q.Z = axis.Z * s;
-						q.W = c;
+						q[3] = c;
 						Vector3 xv = shadow.Get_X_Vector();	// NAME 2 builder
 						Vector3 yv = shadow.Get_Y_Vector();	// NAME 2 builder
 						Vector3 zv = shadow.Get_Z_Vector();	// NAME 2 builder
@@ -967,60 +964,61 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 				}
 			}
 		}
-		for (int p = 0; p < PatchCount; p++) {
-			int nv = tree_vertices[p].size();
-			int ni = tree_indices[p].size();
+		for (i = 0; i < PatchCount; i++) {
+			int nv = tree_vertices[i].size();	// NAME 2 builder: vertex count for this patch
+			int ni = tree_indices[i].size();	// NAME 2 builder: index count for this patch
+			LandPatchRecordClass *&records = PatchRecords;	// NAME 2 builder: patch records receiving the mesh buffers
 			if (nv > 0) {
-				PatchRecords[p].TreeVertexCount = nv;
-				PatchRecords[p].TreeIndexCount = ni;
-				PatchRecords[p].TreeVertexBuffer = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
-				PatchRecords[p].TreeIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
+				records[i].TreeVertexCount = nv;
+				records[i].TreeIndexCount = ni;
+				records[i].TreeVertexBuffer = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
+				records[i].TreeIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
 				{
-					VertexBufferClass::WriteLockClass lock(PatchRecords[p].TreeVertexBuffer.Peek());
+					VertexBufferClass::WriteLockClass lock(records[i].TreeVertexBuffer.Peek());	// NAME 2 builder: locks the tree vertex buffer for writing
 					DecorationVertexStruct *out = (DecorationVertexStruct *)lock.Get_Vertex_Array();
 					for (int v = 0; v < nv; v++) {
-						out[v] = tree_vertices[p][v];
+						out[v] = tree_vertices[i][v];
 					}
 				}
 				{
-					IndexBufferClass::WriteLockClass lock(PatchRecords[p].TreeIndexBuffer.Peek());
+					IndexBufferClass::WriteLockClass lock(records[i].TreeIndexBuffer.Peek());	// NAME 2 builder: locks the tree index buffer for writing
 					unsigned short *out = lock.Get_Index_Array();
 					for (int n = 0; n < ni; n++) {
-						out[n] = tree_indices[p][n];
+						out[n] = tree_indices[i][n];
 					}
 				}
 			} else {
-				PatchRecords[p].TreeVertexCount = 0;
-				PatchRecords[p].TreeIndexCount = 0;
-				PatchRecords[p].TreeVertexBuffer = NULL;
-				PatchRecords[p].TreeIndexBuffer = NULL;
+				records[i].TreeVertexCount = 0;
+				records[i].TreeIndexCount = 0;
+				records[i].TreeVertexBuffer = NULL;
+				records[i].TreeIndexBuffer = NULL;
 			}
-			nv = shadow_vertices[p].size();
-			ni = shadow_indices[p].size();
+			nv = shadow_vertices[i].size();
+			ni = shadow_indices[i].size();
 			if (nv > 0) {
-				PatchRecords[p].ShadowVertexCount = nv;
-				PatchRecords[p].Unknown1C = ni;
-				PatchRecords[p].ShadowVertexBuffer = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
-				PatchRecords[p].ShadowIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
+				records[i].ShadowVertexCount = nv;
+				records[i].Unknown1C = ni;
+				records[i].ShadowVertexBuffer = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
+				records[i].ShadowIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
 				{
-					VertexBufferClass::WriteLockClass lock(PatchRecords[p].ShadowVertexBuffer.Peek());
+					VertexBufferClass::WriteLockClass lock(records[i].ShadowVertexBuffer.Peek());	// NAME 2 builder: locks the shadow vertex buffer for writing
 					DecorationVertexStruct *out = (DecorationVertexStruct *)lock.Get_Vertex_Array();
 					for (int v = 0; v < nv; v++) {
-						out[v] = shadow_vertices[p][v];
+						out[v] = shadow_vertices[i][v];
 					}
 				}
 				{
-					IndexBufferClass::WriteLockClass lock(PatchRecords[p].ShadowIndexBuffer.Peek());
+					IndexBufferClass::WriteLockClass lock(records[i].ShadowIndexBuffer.Peek());	// NAME 2 builder: locks the shadow index buffer for writing
 					unsigned short *out = lock.Get_Index_Array();
 					for (int n = 0; n < ni; n++) {
-						out[n] = shadow_indices[p][n];
+						out[n] = shadow_indices[i][n];
 					}
 				}
 			} else {
-				PatchRecords[p].ShadowVertexCount = 0;
-				PatchRecords[p].Unknown1C = 0;
-				PatchRecords[p].ShadowVertexBuffer = NULL;
-				PatchRecords[p].ShadowIndexBuffer = NULL;
+				records[i].ShadowVertexCount = 0;
+				records[i].Unknown1C = 0;
+				records[i].ShadowVertexBuffer = NULL;
+				records[i].ShadowIndexBuffer = NULL;
 			}
 		}
 		delete [] tree_vertices;
