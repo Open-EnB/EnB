@@ -7,7 +7,7 @@
 
 #include "..\shared\ro_funcs.h"
 
-DynamicWindowGadgetClass::DynamicWindowGadgetClass(const RefCountPtr<DynamicWindowRenderObjectClass> &object, unsigned int mask, unsigned int flags, bool highlight) :
+DynamicWindowGadgetClass::DynamicWindowGadgetClass(const RefCountPtr<RenderObjectDynamicWindow> &object, unsigned int mask, unsigned int flags, bool highlight) :
 	UIMeshBttnClass(NULL, mask, flags),
 	DynamicObject(),
 	Highlight(highlight)
@@ -15,7 +15,7 @@ DynamicWindowGadgetClass::DynamicWindowGadgetClass(const RefCountPtr<DynamicWind
 	Set_Dynamic_Object(object);
 }
 
-DynamicWindowGadgetClass::DynamicWindowGadgetClass(DynamicWindowRenderObjectClass *object, unsigned int mask, unsigned int flags, bool highlight) :
+DynamicWindowGadgetClass::DynamicWindowGadgetClass(RenderObjectDynamicWindow *object, unsigned int mask, unsigned int flags, bool highlight) :
 	UIMeshBttnClass(NULL, mask, flags),
 	DynamicObject(),
 	Highlight(highlight)
@@ -29,7 +29,7 @@ DynamicWindowGadgetClass::~DynamicWindowGadgetClass()
 	DynamicObject = NULL;
 }
 
-void DynamicWindowGadgetClass::Set_Dynamic_Object(const RefCountPtr<DynamicWindowRenderObjectClass> &object)
+void DynamicWindowGadgetClass::Set_Dynamic_Object(const RefCountPtr<RenderObjectDynamicWindow> &object)
 {
 	DynamicObject = object;
 	if (!DynamicObject) {

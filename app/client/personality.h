@@ -113,7 +113,7 @@ public:
 	PersonalityManagerClass();							// 0x790560
 	~PersonalityManagerClass();							// 0x790870
 	void Load_Personalities();							// 0x790960: loads the files again (appends)  // NAME 3 agree qwen+sonnet; was Unknown_790960: neutral (D10)
-	void Unknown_790C70();							// 0x790C70: deletes them  // NAME 1: neutral (D10)
+	void Clear_Personalities();							// 0x790C70: deletes them  // NAME 2 builder; was Unknown_790C70
 	PersonalityEntry *Get_Entry(int index);	// 0x790D00  // NAME 3 agree qwen+sonnet [index 2]; was Unknown_790D00: neutral (D10)
 	PersonalityClass *Get_Personality(int index);	// 0x790D40: the data  // NAME 3 agree qwen+sonnet; was Unknown_790D40: neutral (D10)
 	const char *Get_Personality_Name(int index);			// 0x790D90: the name  // NAME 3 agree qwen+sonnet; was Unknown_790D90: neutral (D10)

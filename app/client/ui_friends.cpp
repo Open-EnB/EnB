@@ -176,6 +176,12 @@ void FriendsInterface::Deactivate()
 	}
 }
 
+static bool Has_Player_Target(SpaceClientClass *space)	// device (D302): inline-helper, holds 0x58FF00 and 0x592090 (UK 2026-12-11: Unknown_592090 with the test written out stays out of line in Update_Render, res 50; the keyword drops its uncalled copy)  // NAME 2 builder [space 2]: the main view has a player target (in a station)
+{
+	ClientObjectClass *target;	// NAME 2 builder
+	return(!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40());
+}
+
 // 0x58FF00
 void FriendsInterface::Update_Render()
 {
@@ -186,20 +192,14 @@ void FriendsInterface::Update_Render()
 	Update_List_Slider();
 	Update_Highlights();
 	Unknown_590E50();
-	SpaceClientClass *sclient = Client->As_Space_Client();
-	SpaceClientClass *space = Client->As_Space_Client();
-	ClientObjectClass *target;
-	if (!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
-		Buttons[3]->Enable(true);
-	} else {
-		Buttons[3]->Enable(false);
-	}
-	if (sclient->Is_In_Group()) {
-		Buttons[7]->Enable(true);
-	} else {
-		Buttons[7]->Enable(false);
-	}
+	Unknown_592090();
 }
+
+
+
+
+
+
 
 // 0x590020
 bool FriendsInterface::Process_Input(int key)
@@ -734,8 +734,7 @@ void FriendsInterface::Unknown_592090()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
-	ClientObjectClass *target;
-	if (!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (Has_Player_Target(space)) {
 		Buttons[3]->Enable(true);
 	} else {
 		Buttons[3]->Enable(false);
@@ -746,6 +745,7 @@ void FriendsInterface::Unknown_592090()
 		Buttons[7]->Enable(false);
 	}
 }
+
 
 // 0x592150
 ClientObjectClass *FriendsInterface::Get_Target_Player()

@@ -51,7 +51,7 @@ void DynamicWindowClass::Add_Object(DynamicWindowElement *object, int row_index)
 }
 
 
-void DynamicWindowClass::Add_Object(DynamicWindowRenderObjectClass *object, int row_index)
+void DynamicWindowClass::Add_Object(RenderObjectDynamicWindow *object, int row_index)
 {
 	FAIL_IF(!object) return;
 	RefCountPtr<DynamicWindowElement> element = Create_Peek((DynamicWindowElement *)object);
@@ -95,7 +95,7 @@ bool DynamicWindowClass::Remove_Object(DynamicWindowElement *object, int row_ind
 }
 
 
-bool DynamicWindowClass::Remove_Object(DynamicWindowRenderObjectClass *object, int row_index)
+bool DynamicWindowClass::Remove_Object(RenderObjectDynamicWindow *object, int row_index)
 {
 	FAIL_IF(!object) return false;
 	RefCountPtr<DynamicWindowElement> element = Create_Peek((DynamicWindowElement *)object);

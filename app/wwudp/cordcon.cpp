@@ -978,7 +978,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 	CordHeader *hdr = (CordHeader *)data;
 	uint16 counter = hdr->Counter;
 	counter = ntohs(counter);
-	Encrypt_Data(data + PACKET_ENCRYPTION_OFFSET, datalen - PACKET_ENCRYPTION_OFFSET, counter);
+	Decrypt_Data(data + PACKET_ENCRYPTION_OFFSET, datalen - PACKET_ENCRYPTION_OFFSET, counter);
 	if (!examinePacket(data, datalen)) {
 		Encrypt_Data(data + PACKET_ENCRYPTION_OFFSET, datalen - PACKET_ENCRYPTION_OFFSET, counter);
 		CORD_HARNESS_COUNT(this, Rejected);

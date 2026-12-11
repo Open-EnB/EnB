@@ -33,7 +33,7 @@ void GalaxyMapFocalPoint::Unknown_7A57A0(const Matrix3D &transform, float distan
 	Distance = distance;
 }
 
-void GalaxyMapFocalPoint::Unknown_7A5820(const Matrix3D &transform)
+void GalaxyMapFocalPoint::Set_Transform(const Matrix3D &transform)
 {
 	Transform = transform;
 }
@@ -138,7 +138,7 @@ void GalaxyMapFocalPoint::Zoom(float arg)
 
 void GalaxyMapFocalPoint::Unknown_7A5ED0(const GalaxyMapFocalPoint &a, const GalaxyMapFocalPoint &b, float t)
 {
-	Transform = Lerp(a.Transform, b.Transform, t);
+	Set_Transform(Lerp(a.Transform, b.Transform, t));
 	Distance = (b.Distance - a.Distance) * t + a.Distance;
 }
 

@@ -72,7 +72,7 @@ RefCountPtr<ToggleButtonDynamicWindow> ToggleButtonDynamicWindow::Create(const s
 }
 
 ToggleButtonDynamicWindow::ToggleButtonDynamicWindow(const std::vector< RefCountPtr<RenderObjClass> > &render_objects, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags) :
-	DynamicWindowRenderObjectClass(flags),
+	RenderObjectDynamicWindow(flags),
 	ButtonSize(size),
 	Collection(collection),
 	State(0),

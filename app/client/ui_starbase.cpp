@@ -1620,18 +1620,18 @@ void StarbaseInterface::Unknown_88()
 			Unknown13C[i]->Unknown14->Enable(false);
 		}
 	}
-	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
-	bool busy = false;
-	ChatPanelInterface *panel = client->ChatPanel.Peek();
-	if (panel) {
-		if (Unknown_7CA2D0()->Unknown34 || panel->UnknownEC) {
-			busy = true;
-		}
-	}
-	if (client->Mouse->Get_Cursor() != 2 && !busy) {
-		client->Mouse->Set_Cursor(2);
-	}
-	UnknownB0->Unknown_6A0E50();
+	Unknown_63B5A0();
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // 0x638DA0
@@ -1671,17 +1671,17 @@ void StarbaseInterface::Unknown_8C() {
 			UnknownC0.E = 0;
 			Unknown_63E2B0();
 		}
-		if (UnknownC0.D->Avatar) {
-			UnknownC0.D->Avatar->Stop_All_Movement();
-		}
-		Unknown214 = false;
-		Unknown215 = false;
-		Unknown216 = false;
-		Unknown217 = false;
-		Unknown218 = false;
-		Unknown219 = false;
-		Unknown21A = false;
-		Unknown1B3 = false;
+		Unknown_641B00();
+
+
+
+
+
+
+
+
+
+
 	}
 }
 
@@ -3831,11 +3831,11 @@ void StarbaseInterface::Unknown_6417D0()
 // 0x6418F0
 void StarbaseInterface::Unknown_6418F0()
 {
-	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Game_ID());
-		delete Unknown190;
-		Unknown190 = NULL;
-	}
+	Unknown_641AB0();
+
+
+
+
 	Unknown190 = new ClientObjectClass(Client, 0x29, Client->Next_Local_ID());
 	Unknown190->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), Unknown190->PositionalState, "ship");
 	Unknown190->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);

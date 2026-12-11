@@ -48,7 +48,7 @@ public:
 	void Set_List_Lines(std::vector<std::string> lines);	// 0x81C1F0 (the list window activated, its lines replaced)  // NAME 3 agree qwen+sonnet [lines 3 agree]; was Unknown_81C1F0: neutral
 	void Unknown_81CB90();								// 0x81CB90 (slot +0x60: an entry answered, its /gc recruit, tag, message, stats or create sent)  // NAME 1 neutral
 	void Request_All_Contributions(); void Parse_Member_Line(std::string line, std::string &name, std::string &location);	// 0x81D130 (no caller: every member's '/gc contributions'); 0x81D290 (0x81C380: a member line parsed into its name and location)  // NAME 3 agree qwen+sonnet [line 1 neutral, name 1 neutral, location 1 neutral]; was Unknown_81D290: what 0x81C380 passes (the new member's +0x00 and +0x10)
-	void Unknown_81D500();								// 0x81D500 (no caller: slot +0x60's guild list window check)  // NAME 1 neutral
+	void Close_Guild_List_Window();						// 0x81D500 (no caller: Update_Render 0x81A330 inlines it; the guild list window closed in state 1 or 2)  // NAME 2 builder; was Unknown_81D500
 	void Set_Rank_Rights(int rights, int unknown1, int unknown2, int unknown3);	// 0x81C5E0 (sclient.cpp: the rank's rights and limits)  // NAME 3 agree qwen+sonnet [rights 1 neutral, unknown1-3 1 neutral]; was Unknown_81C5E0: neutral
 
 	GadgetSlider *Slider;								// +0xA0  // NAME 3 agree qwen+sonnet: as ui_friends.h's

@@ -435,7 +435,7 @@ ItemFieldStruct *ItemInfoClass::Add_Field(ItemInfoEnum iteminfo)
 		EnumMapping[iteminfo] = Fields.size();
 		Fields.push_back(field);
 	}
-	return(&Fields[EnumMapping[iteminfo]]);
+	return(&Fields[Get_Enum_Mapping(iteminfo)]);
 }
 
 // 0x8410D0

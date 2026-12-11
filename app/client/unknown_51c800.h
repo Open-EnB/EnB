@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown (PROVISIONAL, D137: a neutral name; notes in unknown_51c800.cpp)
 **
-**	A dynamic window element over a font style's text: DynamicWindowRenderObjectClass with the text as its
+**	A dynamic window element over a font style's text: RenderObjectDynamicWindow with the text as its
 **	model (table 0xAED85C, 0x4C bytes). The message box's headers and option texts, the tooltip's lines.
 */
 
@@ -18,7 +18,7 @@
 
 class FontSys;
 
-class Unknown51C800Class : public DynamicWindowRenderObjectClass	// NAME 1: neutral (D10)
+class Unknown51C800Class : public RenderObjectDynamicWindow	// NAME 1: neutral (D10)
 {
 public:
 	Unknown51C800Class(FontSys *text, unsigned int flags);	// 0x51C800  // NAME 1 [text, flags]: what the callers pass (6)

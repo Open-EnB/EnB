@@ -85,8 +85,8 @@ public:
 	void Unknown_624B50(int id, const char *name, const char *style, short key, short group);	// 0x624B50 (a button of the model's sub-object into the map)  // NAME 3 agree qwen+sonnet [key, group, id, all 1 neutral]: what it does with them
 	void Unknown_624D00();							// 0x624D00 (the map emptied)
 	void Unknown_624D70();							// 0x624D70 (the ship rebuilt and handed to the preview)
-	void Unknown_624DF0();							// 0x624DF0
-	void Unknown_624E20();							// 0x624E20
+	void Apply_Part_Colors();						// 0x624DF0 (0x6211D0 with the view's environment maps; no caller: 0x624E50 / 0x627200 inline it)  // NAME 2 builder; was Unknown_624DF0
+	void Apply_Insignia();							// 0x624E20 (0x621390 with the current decal; no caller: 0x627200 inlines it)  // NAME 2 builder; was Unknown_624E20
 	void Update_Color_Pull();							// 0x624E50 (the colour pull dragged)	// NAME 3 agree qwen+sonnet; was Unknown_624E50
 	void Unknown_6251F0(Vector2 uv);				// 0x6251F0 (the colour's palette position; its callers copy a Vector2 onto the stack)  // NAME 3 agree qwen+sonnet [uv]: neutral
 	void Unknown_625260();							// 0x625260 (the pull to the colour's palette position)

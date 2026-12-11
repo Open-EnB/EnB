@@ -100,14 +100,14 @@ int CircularBufferClass::Read(void *buffer, int len)
 	if (len == 0) {
 		return(0);
 	}
-	int contiguous;
-	if (BytesUsed == 0) {
-		contiguous = 0;
-	} else if (WritePtr <= ReadPtr) {
-		contiguous = BufferSize - (ReadPtr - Buffer);
-	} else {
-		contiguous = BytesUsed;
-	}
+	int contiguous = Get_Contiguous_Used();	// NAME 2 builder [contiguous 2]: the bytes readable without wrapping
+
+
+
+
+
+
+
 	BytesUsed -= len;
 	G_ASSERT(BytesUsed >= 0);
 	int rest = len - contiguous;
@@ -154,14 +154,14 @@ int CircularBufferClass::Write(void *buffer, int len)
 	if (len > space) {
 		return(space);
 	}
-	int contiguous;
-	if (space == 0) {
-		contiguous = 0;
-	} else if (WritePtr >= ReadPtr) {
-		contiguous = BufferSize - (WritePtr - Buffer);
-	} else {
-		contiguous = space;
-	}
+	int contiguous = Get_Contiguous_Free();	// NAME 2 builder [contiguous 2]: the bytes writable without wrapping
+
+
+
+
+
+
+
 	BytesUsed += len;
 	G_ASSERT(BytesUsed <= BufferSize);
 	int rest = len - contiguous;

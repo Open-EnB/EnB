@@ -168,7 +168,7 @@ Vector2 DynamicWindowMultiLineTextClass::Get_Current_Size() const  // NAME 2 bui
 	return Size;
 }
 
-void DynamicWindowMultiLineTextClass::Get_Bounding_Box(AABoxClass &box)  // NAME 2 builder [box 2]
+void DynamicWindowMultiLineTextClass::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 builder [box 2]
 {
 	box.Extent.X = Size.X * 0.5f;
 	box.Extent.Y = Size.Y * 0.5f;
@@ -239,7 +239,7 @@ void DynamicWindowMultiLineTextClass::Set_Sort_Level(int level)  // NAME 2 build
 	}
 }
 
-int DynamicWindowMultiLineTextClass::Get_Sort_Level()  // NAME 2 builder
+int DynamicWindowMultiLineTextClass::Get_Sort_Level() const  // NAME 2 builder
 {
 	return Level;
 }

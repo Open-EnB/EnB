@@ -257,7 +257,7 @@ bool UnknownB02C60Class::Execute(SpaceClientClass *client)
 
 bool FireAllActionClass::Execute(SpaceClientClass *client)
 {
-	if (client->MainView->Get_Target_Object()) {
+	if (Get_Current_Target(client)) {
 		client->Send_Packet(&FirePacketClass(client->Get_Avatar_ID(), -1));
 	}
 	Time = RandomClass()(6000, 10000) + client->CurrentTime;
@@ -277,7 +277,7 @@ bool UnknownB02C58Class::Execute(SpaceClientClass *client)
 bool UnknownB02C54Class::Execute(SpaceClientClass *client)
 {
 	Time = RandomClass()(10000, 15000) + client->CurrentTime;
-	if (client->MainView->Get_Target_Object()) {
+	if (Get_Current_Target(client)) {
 		int slot = (rand() % 3) + 3;
 		client->Send_Packet(&FirePacketClass(client->Get_Avatar_ID(), slot));
 	}
@@ -287,7 +287,7 @@ bool UnknownB02C54Class::Execute(SpaceClientClass *client)
 bool UnknownB02C64Class::Execute(SpaceClientClass *client)
 {
 	Time = RandomClass()(10000, 20000) + client->CurrentTime;
-	ClientObjectClass *target = client->MainView->Get_Target_Object();	// NAME 3 agree qwen+sonnet
+	ClientObjectClass *target = Get_Current_Target(client);	// NAME 3 agree qwen+sonnet
 	if (target) {
 		if (HasAttacked) {
 			return(true);

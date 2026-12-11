@@ -837,18 +837,18 @@ int CordMgr::Connect(unsigned long ip, unsigned short port, bool encrypt)
 		if (result != 0) {
 			udp->Bind((unsigned int)0, 0);
 		}
-		if (MaxPerSocket_ == 0) {
-			MaxPerSocket_ = 8;
-		}
-		while (MaxPerSocket_ > 1) {
-			int bytes = MaxPerSocket_ << 14;
-			int ok = 1 & udp->SetInputBuffer(bytes);
-			ok &= udp->SetOutputBuffer(bytes);
-			if (ok == 1) {
-				break;
-			}
-			MaxPerSocket_--;
-		}
+		Set_Buffers(udp);
+
+
+
+
+
+
+
+
+
+
+
 		CordDataSocketClass rec;
 		rec.Socket = udp;
 		rec.Unknown04 = 0;

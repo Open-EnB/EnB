@@ -16,7 +16,7 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "g_assert.h"
 
-void Render_Particle_Buffers(RenderObjClass *robj, RenderInfoClass &rinfo);	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
+void Render_Particle_Buffers(RenderObjClass *const robj, RenderInfoClass &rinfo);	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
 
 // 0x47FA70
 ProxyRenderObjClass::ProxyRenderObjClass(bool render_particles) :
@@ -446,7 +446,7 @@ int ProxyRenderObjClass::Remove_Sub_Objects_From_Bone(const char *bname)
 }
 
 // 0x480A40 (recursive; Render inlines one level of it)
-void Render_Particle_Buffers(RenderObjClass *robj, RenderInfoClass &rinfo)	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
+void Render_Particle_Buffers(RenderObjClass *const robj, RenderInfoClass &rinfo)	// NAME 2 builder [robj 2, rinfo 2]; was Unknown_480A40
 {
 	if (robj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {
 		((ParticleEmitterClass *)robj)->Peek_Buffer()->Render(rinfo);

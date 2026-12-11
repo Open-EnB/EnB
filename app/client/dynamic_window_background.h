@@ -51,7 +51,7 @@ public:
 	std::string AnimYName;																		// +0x40 (AnimY)  // NAME 3 agree qwen+sonnet: the key's
 };
 
-class BackgroundDynamicWindow : public DynamicWindowRenderObjectClass, public DynamicWindowContainerClass  // NAME 5 thunk confirmed; was DynamicWindowBackgroundClass
+class BackgroundDynamicWindow : public RenderObjectDynamicWindow, public DynamicWindowContainerClass  // NAME 5 thunk confirmed; was DynamicWindowBackgroundClass
 {
 public:
 	BackgroundDynamicWindow(const std::string &name, unsigned int flags);					// 0x516250  // NAME 3 agree qwen+sonnet [name 1 neutral, flags 1 neutral]: the dynawin.ini section, the base's flags

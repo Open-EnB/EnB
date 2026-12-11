@@ -361,7 +361,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_Set_Speed() const
 
 bool AdvancedPositionalUpdatePacketClass::Has_Acceleration() const
 {
-	return(Acceleration != 0.0f && fabs(SetSpeed - CurrentSpeed) >= WWMATH_EPSILON);
+	return(Acceleration != 0.0f && Has_Set_Speed());
 }
 
 bool AdvancedPositionalUpdatePacketClass::Has_Rot_Y() const
@@ -371,7 +371,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_Rot_Y() const
 
 bool AdvancedPositionalUpdatePacketClass::Has_Desired_Y() const
 {
-	if (fabs(RotY) < FLAG_EPSILON) {
+	if (!Has_Rot_Y()) {
 		return(false);
 	}
 	if (RotY > 0.0f && DesiredY == WWMATH_PI) {
@@ -390,7 +390,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_Rot_Z() const
 
 bool AdvancedPositionalUpdatePacketClass::Has_Desired_Z() const
 {
-	if (fabs(RotZ) < FLAG_EPSILON) {
+	if (!Has_Rot_Z()) {
 		return(false);
 	}
 	if (RotZ > 0.0f && DesiredZ == 1000.0f) {

@@ -46,7 +46,7 @@ RefCountPtr<DynamicWindowIconClass> DynamicWindowIconClass::Create(const RefCoun
 }
 
 DynamicWindowIconClass::DynamicWindowIconClass(const RefCountPtr<RenderObjClass> &render_object, const Vector2 &size, unsigned int flags) :
-	DynamicWindowRenderObjectClass(flags),
+	RenderObjectDynamicWindow(flags),
 	IconSize(size)
 {
 	Set_Render_Object(render_object);

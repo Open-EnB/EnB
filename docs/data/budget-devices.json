@@ -103,16 +103,17 @@
    "inline-helper app/shared/heightfield.cpp:202 One_Minus"
   ],
   "0x46F120": [
-   "inline-helper app/shared/unknown_46c730.cpp:715 Land_Normalize"
+   "inline-helper app/shared/unknown_46c730.cpp:722 Land_Normalize",
+   "inline-helper app/shared/unknown_46c730.cpp:734 Land_Copy_Spacing"
+  ],
+  "0x474B30": [
+   "inline-helper app/shared/unknown_474530.cpp:211 Set_Decoration_Surface"
   ],
   "0x47CE60": [
    "inline-helper app/client/sbase_info.cpp:268 Convert_Facility_Type",
    "inline-helper app/client/sbase_info.cpp:285 Convert_Booth_Type",
    "inline-helper app/client/sbase_info.cpp:314 Set_Room_Flags",
    "inline-helper app/client/ui_starbase.cpp:677 UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass"
-  ],
-  "0x47F4E0": [
-   "dead-read app/shared/unknown_474530.cpp:337 LandClass::Render"
   ],
   "0x487B20": [
    "inline-helper app/shared/spln_db.cpp:1736 Save_Key_Names",
@@ -253,8 +254,17 @@
   "0x4D2270": [
    "dead-read app/client/item/client_item_property_builder.cpp:87 ClientItemPropertyBuilderClass::Build_Attribute_Properties"
   ],
+  "0x4D4810": [
+   "inline-helper app/shared/attrib_dir.cpp:640 Get_Clamped_Base"
+  ],
   "0x4D6820": [
    "dead-read app/shared/attrib_dir.cpp:520 AttributeInfo::Attach_Mod"
+  ],
+  "0x4D6F70": [
+   "inline-helper app/shared/attrib_dir.cpp:640 Get_Clamped_Base"
+  ],
+  "0x4D6FC0": [
+   "inline-helper app/shared/attrib_dir.cpp:640 Get_Clamped_Base"
   ],
   "0x4D7060": [
    "inline-helper app/shared/attrib_dir.cpp:678 AttributeInfo::Update_Value"
@@ -457,9 +467,6 @@
   "0x5B2BD0": [
    "dead-read app/client/ui_manu.cpp:905 ManufacturingInterface::Unknown_5B2BD0"
   ],
-  "0x5B3640": [
-   "inline-helper app/client/ui_manu.h:115 Update_Buttons_And_Go_Button"
-  ],
   "0x5B3850": [
    "inline-helper app/client/ui_manu.h:113 Get_Target_Aux_Data"
   ],
@@ -595,26 +602,22 @@
    "inline-layer app/client/sbaseview.h:137 Unknown_Model"
   ],
   "0x6366A0": [
-   "inline-helper app/client/ui_starbase.cpp:149 StarbaseInterface::Get_Info",
-   "inline-helper app/client/ui_starbase.cpp:929 Unknown_Show_Ship"
+   "inline-helper app/client/ui_starbase.cpp:149 StarbaseInterface::Get_Info"
   ],
   "0x6390A0": [
    "dead-read app/client/ui_starbase.cpp:1852 StarbaseInterface::Unknown_6390A0"
   ],
   "0x639630": [
-   "inline-helper app/client/ui_starbase.cpp:1872 Unknown_Is_Shown"
+   "inline-helper app/client/ui_starbase.cpp:1871 Unknown_Is_Shown"
   ],
   "0x63A100": [
-   "inline-helper app/client/ui_starbase.cpp:1872 Unknown_Is_Shown"
+   "inline-helper app/client/ui_starbase.cpp:1871 Unknown_Is_Shown"
   ],
   "0x63BC30": [
    "inline-layer app/client/sbaseview.h:137 Unknown_Model"
   ],
   "0x63CA50": [
    "inline-helper app/client/ui_starbase.cpp:677 UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass"
-  ],
-  "0x63E770": [
-   "inline-helper app/client/ui_starbase.cpp:3680 Find_Entry"
   ],
   "0x63E930": [
    "inline-layer app/client/sbaseview.h:137 Unknown_Model"
@@ -625,9 +628,6 @@
   "0x63FCB0": [
    "inline-layer app/client/sbaseview.h:137 Unknown_Model"
   ],
-  "0x640360": [
-   "inline-helper app/client/ui_starbase.cpp:929 Unknown_Show_Ship"
-  ],
   "0x640810": [
    "inline-helper app/client/ui_starbase.cpp:148 StarbaseInterface::Unknown_Kind",
    "inline-helper app/client/ui_starbase.cpp:149 StarbaseInterface::Get_Info"
@@ -635,25 +635,18 @@
   "0x640F50": [
    "inline-layer app/client/sbaseview.h:137 Unknown_Model"
   ],
-  "0x6415B0": [
-   "inline-helper app/client/ui_starbase.cpp:929 Unknown_Show_Ship"
+  "0x641FA0": [
+   "inline-helper app/client/ui_starbase.cpp:3938 Sort_Gadget_By_Distance"
   ],
   "0x642740": [
    "inline-helper app/client/ui_starbase.cpp:149 StarbaseInterface::Get_Info",
-   "inline-helper app/client/ui_starbase.cpp:3677 Unknown_Env_Maps",
-   "inline-helper app/client/ui_starbase.cpp:3680 Find_Entry"
-  ],
-  "0x6439B0": [
-   "inline-helper app/client/ui_starbase.cpp:3680 Find_Entry"
+   "inline-helper app/client/ui_starbase.cpp:3677 Unknown_Env_Maps"
   ],
   "0x6444A0": [
    "inline-helper app/client/ui_starbase.cpp:148 StarbaseInterface::Unknown_Kind"
   ],
   "0x64B940": [
    "inline-helper app/client/ui_talkt.cpp:62 Unknown_Empty"
-  ],
-  "0x64CC90": [
-   "inline-helper app/client/ui_talkt.cpp:357 Clear_Responses"
   ],
   "0x64D230": [
    "inline-helper app/client/ui_talkt.cpp:61 Quit_Talk_Tree"
@@ -667,18 +660,8 @@
   "0x64D770": [
    "dead-read app/client/ui_talkt.cpp:634 TalkTreeInterface::Update_Render"
   ],
-  "0x64F070": [
-   "inline-helper app/client/ui_talkt.cpp:357 Clear_Responses"
-  ],
-  "0x651470": [
-   "inline-helper app/client/ui_trade.cpp:66 TradeInterface::Close_Box"
-  ],
   "0x651830": [
-   "dead-read app/client/ui_trade.cpp:447 TradeInterface::Process_Input",
-   "inline-helper app/client/ui_trade.cpp:66 TradeInterface::Close_Box"
-  ],
-  "0x651DB0": [
-   "inline-helper app/client/ui_trade.cpp:66 TradeInterface::Close_Box"
+   "dead-read app/client/ui_trade.cpp:447 TradeInterface::Process_Input"
   ],
   "0x658430": [
    "inline-helper app/client/ui_verb.cpp:31 Verb_Type"
@@ -827,7 +810,7 @@
    "dead-read app/client/fontdatabase.cpp:1249 FontInitStruct::Save_Fonts"
   ],
   "0x6CDBC0": [
-   "inline-helper app/client/unknown_6cce60.cpp:272 Set_Opaque_Color"
+   "inline-helper app/client/unknown_6ca0c0.cpp:990 Set_Opaque_Color"
   ],
   "0x6D1010": [
    "inline-depth app/client/fontmanager.cpp:193 FontGroup::Set_Style_Color"
@@ -862,10 +845,10 @@
    "inline-helper app/client/fontsys.cpp:411 Pass_Vertex_Color"
   ],
   "0x6D8080": [
-   "dead-read app/client/fontsys.cpp:697 FontSys::Update_Text"
+   "dead-read app/client/fontsys.cpp:700 FontSys::Update_Text"
   ],
   "0x6D80A0": [
-   "dead-read app/client/fontsys.cpp:697 FontSys::Update_Text",
+   "dead-read app/client/fontsys.cpp:700 FontSys::Update_Text",
    "inline-helper app/client/fontsys.cpp:411 Pass_Vertex_Color"
   ],
   "0x6DB380": [
@@ -1035,6 +1018,9 @@
   "0x76D4A0": [
    "inline-helper app/client/html/image/gifload.cpp:31 Build_Colors"
   ],
+  "0x7710D0": [
+   "inline-helper app/client/html/htmlview.cpp:463 Get_Colorref"
+  ],
   "0x7759E0": [
    "inline-helper app/client/html/htmlview.cpp:201 Has_Graph"
   ],
@@ -1042,12 +1028,10 @@
    "auto-inline app/client/html/htmlview.cpp:1684 HTMLViewer::Render_Line_24"
   ],
   "0x778CF0": [
-   "inline-layer app/client/html/unknown_htmlblock.h:36 Get_HPadding",
    "inline-layer app/client/html/unknown_htmlblock.h:37 Get_Line_Start_X",
    "inline-layer app/client/html/unknown_htmlblock.h:38 Get_Cursor_X",
    "inline-layer app/client/html/unknown_htmlblock.h:39 Get_Cursor_Y",
-   "inline-layer app/client/html/unknown_htmlblock.h:40 New_Line",
-   "inline-layer app/client/html/unknown_htmlblock.h:41 Set_Line_Start_X"
+   "inline-layer app/client/html/unknown_htmlblock.h:40 New_Line"
   ],
   "0x782200": [
    "dead-read app/client/avatar.cpp:1719 AvatarClass::Update_Gesture_State"
@@ -1163,19 +1147,19 @@
    "inline-helper app/client/starmap_pip.cpp:1273 Get_Group_Info"
   ],
   "0x7D6A60": [
-   "dead-read app/client/unknown_7cef30.h:219 ~SubsRequestClass"
+   "dead-read app/client/unknown_7cef30.h:220 ~SubsRequestClass"
   ],
   "0x7D9790": [
    "dead-read app/client/unknown_7cef30.cpp:601 SubsInterfaceClass::Apply_Pricing_Selection"
   ],
   "0x7DA760": [
-   "dead-read app/client/unknown_7cef30.h:219 ~SubsRequestClass"
+   "dead-read app/client/unknown_7cef30.h:220 ~SubsRequestClass"
   ],
   "0x7DAD50": [
-   "dead-read app/client/unknown_7cef30.h:219 ~SubsRequestClass"
+   "dead-read app/client/unknown_7cef30.h:220 ~SubsRequestClass"
   ],
   "0x7DB2D0": [
-   "dead-read app/client/unknown_7cef30.h:219 ~SubsRequestClass"
+   "dead-read app/client/unknown_7cef30.h:220 ~SubsRequestClass"
   ],
   "0x7EA190": [
    "dead-read app/client/manufacturing_category_ui_util.cpp:71 Unknown_7EA190"
@@ -1262,6 +1246,15 @@
   "0x845D40": [
    "dead-read app/common/manufacturing_defs.cpp:444 Value_To_String"
   ],
+  "0x848250": [
+   "inline-helper app/common/pal_mgr.cpp:64 Load_Palette_Image"
+  ],
+  "0x8488A0": [
+   "inline-helper app/common/pal_mgr.cpp:85 Sample_Palette"
+  ],
+  "0x848A10": [
+   "inline-helper app/common/pal_mgr.cpp:85 Sample_Palette"
+  ],
   "0x8494C0": [
    "inline-helper app/common/recustomization_cost.cpp:72 Color_Moved",
    "inline-helper app/common/recustomization_cost.cpp:79 Metal_Changed"
@@ -1330,8 +1323,8 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 413,
-  "held_pairs": 163,
+  "functions_held": 412,
+  "held_pairs": 162,
   "kinds": {
    "auto-inline": {
     "error": 0,
@@ -1353,7 +1346,7 @@
     "holds": 0,
     "marked": 4,
     "measured": 0,
-    "rows": 11
+    "rows": 10
    },
    "class-view": {
     "error": 0,
@@ -1369,24 +1362,24 @@
    "copy-operator": {
     "error": 0,
     "evidenced": 0,
-    "exact": 26,
+    "exact": 25,
     "free": 0,
     "gains": 0,
     "holds": 0,
     "marked": 0,
     "measured": 0,
-    "rows": 30
+    "rows": 29
    },
    "dead-read": {
     "error": 1,
     "evidenced": 9,
-    "exact": 98,
+    "exact": 99,
     "free": 3,
     "gains": 0,
-    "holds": 86,
-    "marked": 83,
-    "measured": 90,
-    "rows": 105
+    "holds": 85,
+    "marked": 82,
+    "measured": 89,
+    "rows": 103
    },
    "dead-store": {
     "error": 0,
@@ -1413,11 +1406,11 @@
    "inline-helper": {
     "error": 0,
     "evidenced": 0,
-    "exact": 3,
+    "exact": 2,
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 86,
+    "marked": 83,
     "measured": 0,
     "rows": 165
    },
@@ -1428,7 +1421,7 @@
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 12,
+    "marked": 10,
     "measured": 0,
     "rows": 20
    },
@@ -1455,11 +1448,13 @@
     "rows": 2
    }
   },
-  "rows": 363
+  "rows": 359
  },
  "rows": [
   {"address": "0x522860", "comment": "0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientIt", "exact": true, "file": "app/client/item/client_item_property_builder.cpp", "found": "code: accessor Peek, void cast x25 + comment", "function": "ClientItemPropertyBuilderClass::Build_Attribute_Properties", "hint": "225 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111], "marked": {"holds": ["0x4D2270", "0x522860"], "kind": "dead-read x7", "lines": [87, 94]}, "measure": {"base_exact": 61, "form": "r0_deadread_522860", "gained": [], "lost": ["0x4D2270", "0x522860"], "lost_ledger": ["0x4D2270", "0x522860"], "mixed": false, "verdict": "holds"}, "size": 17780, "source": "Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; (void)(Slot + 100); (+17)", "status": "budget-held, source unproven"},
   {"address": "0x5F3770", "exact": true, "file": "app/client/ui_registration.cpp", "found": "code: accessor begin x7", "function": "RegistrationInterface::Unknown_5F3770", "hint": "144 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [1733, 1815], "marked": {"holds": ["0x5F3770", "0x604E70", "0x604F50"], "kind": "dead-read x4", "lines": [1733, 1815]}, "measure": {"base_exact": 315, "form": "r2_deadread_5F3770", "gained": [], "lost": ["0x5F3770", "0x604E70", "0x604F50"], "lost_ledger": ["0x5F3770", "0x604E70", "0x604F50"], "mixed": false, "verdict": "holds"}, "size": 15108, "source": "UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();", "status": "budget-held, source unproven"},
+  {"address": "0x6CA0C0", "exact": true, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [146, 158], "measure": {"base_exact": 10, "form": "r0_deadread_6CA0C0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "both exact (device not needed)"},
+  {"address": "0x6D64C0", "exact": true, "file": "app/client/fontsys.cpp", "found": "code: accessor Peek_Model x2", "function": "FontSys::Update_Text", "kind": "dead-read", "lines": [700], "marked": {"holds": ["0x6D8080", "0x6D80A0"], "kind": "dead-read x2", "lines": [700]}, "measure": {"base_exact": 143, "form": "r1_deadread_6D64C0", "gained": [], "lost": ["0x46C620", "0x6D8080"], "lost_ledger": ["0x46C620", "0x6D8080"], "mixed": false, "verdict": "holds"}, "size": 7104, "source": "Peek_Model();; Peek_Model();", "status": "budget-held, source unproven"},
   {"address": "0x57DD20", "exact": true, "file": "app/client/ui_cpit.cpp", "found": "comment", "function": "CockpitInterface::One_Time", "kind": "dead-read", "lines": [266], "marked": {"holds": [], "kind": "inline-layer", "lines": [284]}, "size": 3680, "source": "(the view read through intrface.h's inline Get_View() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; NX7: it stands for the dead Unknown0B0.Peek() that held it, D272)", "status": "unmeasured"},
   {"address": "0x5689D0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor Get_View x1", "function": "ChatPanelInterface::Unknown_5689D0", "kind": "dead-read", "lines": [1497], "marked": {"holds": ["0x5689D0"], "kind": "dead-read", "lines": [1497]}, "measure": {"base_exact": 145, "form": "r5_deadread_5689D0", "gained": [], "lost": ["0x5689D0"], "lost_ledger": ["0x5689D0"], "mixed": false, "verdict": "holds"}, "size": 3084, "source": "Get_View();", "status": "budget-held, source unproven"},
   {"address": "0x7EB4D0", "exact": true, "file": "app/client/manufacturing_category_ui_util.cpp", "found": "code: char_traits length x1", "function": "Get_Item_Type_Name", "kind": "dead-read", "lines": [165], "marked": {"holds": ["0x42B320", "0x7EB4D0", "0x7EC3B0"], "kind": "dead-read", "lines": [165]}, "measure": {"base_exact": 13, "form": "r1_deadread_7EB4D0", "gained": [], "lost": ["0x42B320", "0x7EB4D0", "0x7EC3B0"], "lost_ledger": ["0x42B320", "0x7EB4D0", "0x7EC3B0"], "mixed": false, "verdict": "holds"}, "size": 3029, "source": "std::char_traits<char>::length;", "status": "budget-held, source unproven"},
@@ -1504,7 +1499,7 @@
   {"address": "0x588A70", "exact": true, "file": "app/client/unknown_msgbox.cpp", "found": "code: accessor front x1", "function": "DialogBoxInterface::Unknown_588A70", "kind": "dead-read", "lines": [326], "marked": {"holds": ["0x42A940", "0x588A70"], "kind": "dead-read x1", "lines": [326]}, "measure": {"base_exact": 55, "form": "r0_deadread_588A70", "gained": [], "lost": ["0x42A940", "0x588A70"], "lost_ledger": ["0x42A940", "0x588A70"], "mixed": false, "verdict": "holds"}, "size": 848, "source": "Queue.front();", "status": "budget-held, source unproven"},
   {"address": "0x4FD3B0", "exact": true, "file": "app/shared/symbol_substitution.cpp", "found": "code: accessor size x2", "function": "Substitute_Symbols", "kind": "dead-read", "lines": [133], "marked": {"holds": ["0x42D050", "0x4E2A00", "0x4FD3B0"], "kind": "dead-read x2", "lines": [133]}, "measure": {"base_exact": 47, "form": "r0_deadread_4FD3B0", "gained": ["0x4FDE10"], "lost": ["0x42D050", "0x4E2A00", "0x4FD3B0", "0x4FDE10"], "lost_ledger": ["0x42D050", "0x4E2A00", "0x4FD3B0", "0x4FDE10"], "mixed": true, "verdict": "holds"}, "size": 797, "source": "str.size();; str.size();", "status": "budget-held, source unproven"},
   {"address": "0x4B8DC0", "exact": true, "file": "app/shared/kv_tripl.cpp", "found": "code: accessor size x1", "function": "KVTripleListClass::KVTripleListClass", "kind": "dead-read", "lines": [63], "marked": {"holds": ["0x4B8DC0", "0x4BA530"], "kind": "dead-read", "lines": [63]}, "measure": {"base_exact": 58, "form": "r0_deadread_4B8DC0", "gained": [], "lost": ["0x4B8DC0", "0x4BA530"], "lost_ledger": ["0x4B8DC0", "0x4BA530"], "mixed": false, "verdict": "holds"}, "size": 765, "source": "V.size();", "status": "budget-held, source unproven"},
-  {"address": "0x4BF550", "exact": true, "file": "app/shared/avatar_desc.cpp", "found": "code: accessor c_str, accessor size x3", "function": "AvatarDescriptionClass::Read", "kind": "dead-read", "lines": [181, 188, 189], "measure": {"base_exact": 86, "form": "r0_deadread_4BF550", "gained": [], "lost": ["0x4BF550"], "lost_ledger": ["0x4BF550"], "mixed": false, "verdict": "holds"}, "size": 756, "source": "Skeleton.c_str();; Skeleton.size();; Skeleton.size();", "status": "budget-held, source unproven"},
+  {"address": "0x4BF550", "exact": true, "file": "app/shared/avatar_desc.cpp", "found": "code: accessor c_str, accessor size x3", "function": "AvatarDescriptionClass::Read", "kind": "dead-read", "lines": [199, 206, 207], "measure": {"base_exact": 86, "form": "r0_deadread_4BF550", "gained": [], "lost": ["0x4BF550"], "lost_ledger": ["0x4BF550"], "mixed": false, "verdict": "holds"}, "size": 756, "source": "Skeleton.c_str();; Skeleton.size();; Skeleton.size();", "status": "budget-held, source unproven"},
   {"address": "0x7ED6C0", "exact": true, "file": "app/client/meshsnd.cpp", "found": "code: accessor Is_Playing x1", "function": "MeshSoundClass::Update", "kind": "dead-read", "lines": [181], "measure": {"base_exact": 20, "form": "r0_deadread_7ED6C0", "gained": [], "lost": ["0x7ED6C0"], "lost_ledger": ["0x7ED6C0"], "mixed": false, "verdict": "holds"}, "size": 726, "source": "Sound->Is_Playing();", "status": "budget-held, client-evidenced: client bytes: the client's own virtual call +0xC4 (Is_Playing) at 0x7ED700"},
   {"address": "0x64D770", "comment": "0x64D770; D272: the two dead NpcSoundFileName.max_size() reads before the erase are not the client's: a budget device, with them the erase's nested _Grow calls max_size out of line as the client does (one read changes nothing, four send mor", "exact": true, "file": "app/client/ui_talkt.cpp", "found": "code: accessor max_size x2 + comment", "function": "TalkTreeInterface::Update_Render", "kind": "dead-read", "lines": [634], "marked": {"holds": ["0x64D770"], "kind": "dead-read x2", "lines": [634]}, "measure": {"base_exact": 93, "form": "r1_deadread_64D770", "gained": [], "lost": ["0x64D770"], "lost_ledger": ["0x64D770"], "mixed": false, "verdict": "holds"}, "size": 720, "source": "NpcSoundFileName.max_size();; NpcSoundFileName.max_size();", "status": "budget-held, source unproven"},
   {"address": "0x58B160", "comment": "(the dead element.Peek() after the Create spends the inline budget: both strings' _Eos called out of line, as the client's; D272)", "exact": true, "file": "app/client/ui_dynamicwindow.cpp", "found": "code: accessor Peek x1 + comment", "function": "DynamicWindowInterface::Add_Text", "kind": "dead-read", "lines": [382], "marked": {"holds": ["0x58B160"], "kind": "dead-read", "lines": [382]}, "measure": {"base_exact": 69, "form": "r0_deadread_58B160", "gained": [], "lost": ["0x58B160"], "lost_ledger": ["0x58B160"], "mixed": false, "verdict": "holds"}, "size": 704, "source": "element.Peek();", "status": "budget-held, source unproven"},
@@ -1516,7 +1511,6 @@
   {"address": "0x5CF9B0", "exact": true, "file": "app/client/option.h", "found": "comment", "function": "Get_Instance", "kind": "dead-read", "lines": [98], "size": 599, "source": "(inline: the inventory windows' constructors 0x5CF9B0 / 0x656FF0 spend one unit of the inline budget on it, the client's inline decisions without a dead read)  // NAME 2 builder: what it returns, the getter of Set_Instance", "status": "unmeasured"},
   {"address": "0x845D40", "exact": true, "file": "app/common/manufacturing_defs.cpp", "found": "code: accessor size x1", "function": "Value_To_String", "kind": "dead-read", "lines": [444], "marked": {"holds": ["0x4407B0", "0x845D40"], "kind": "dead-read", "lines": [444]}, "measure": {"base_exact": 32, "form": "r0_deadread_845D40", "gained": [], "lost": ["0x4407B0", "0x845D40"], "lost_ledger": ["0x4407B0", "0x845D40"], "mixed": false, "verdict": "holds"}, "size": 596, "source": "text.size();", "status": "budget-held, source unproven"},
   {"address": "0x766350", "exact": true, "file": "app/client/tasks/tsk_game.cpp", "found": "code: accessor size x1", "function": "ClientTaskClass::Init", "kind": "dead-read", "lines": [71], "marked": {"holds": ["0x766350"], "kind": "dead-read", "lines": [71]}, "measure": {"base_exact": 35, "form": "r0_deadread_766350", "gained": [], "lost": ["0x766350"], "lost_ledger": ["0x766350"], "mixed": false, "verdict": "holds"}, "size": 592, "source": "Login_Key.size();", "status": "budget-held, source unproven"},
-  {"address": "0x486200", "exact": true, "file": "app/shared/spln_db.cpp", "found": "code: accessor Count x1", "function": "SplineDatabaseClass::Create_Blend", "kind": "dead-read", "lines": [912], "measure": {"base_exact": 102, "form": "r0_deadread_486200", "gained": [], "lost": ["0x486200"], "lost_ledger": ["0x486200"], "mixed": false, "verdict": "holds"}, "size": 587, "source": "KeyNames.Count();", "status": "budget-held, source unproven"},
   {"address": "0x567DF0", "comment": "(the stores through the client's setter Set_Window 0x565F60, inlined, and two dead ChannelList.size() after case 2's call take that site's nested budget: case 2 calls the temporary's _Eos and 0x5680B0's compare(const string &) out of line, ", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor size x1 + comment", "function": "ChatPanelInterface::On_Chat_Error", "kind": "dead-read", "lines": [1334], "marked": {"holds": ["0x567DF0"], "kind": "dead-read", "lines": [1334]}, "measure": {"base_exact": 145, "form": "r4_deadread_567DF0", "gained": [], "lost": ["0x567DF0"], "lost_ledger": ["0x567DF0"], "mixed": false, "verdict": "holds"}, "size": 560, "source": "ChannelList.size();", "status": "budget-held, source unproven"},
   {"address": "0x495990", "exact": true, "file": "app/shared/projscen.cpp", "found": "code: accessor Is_Empty x1", "function": "ProjectionSceneClass::Apply_Projectors", "kind": "dead-read", "lines": [356], "marked": {"holds": ["0x494E10", "0x494E50", "0x495990"], "kind": "dead-read", "lines": [356]}, "measure": {"base_exact": 51, "form": "r0_deadread_495990", "gained": [], "lost": ["0x494E10", "0x494E50", "0x495990"], "lost_ledger": ["0x494E10", "0x494E50", "0x495990"], "mixed": false, "verdict": "holds"}, "size": 559, "source": "dynamic_receivers.Is_Empty();", "status": "budget-held, source unproven"},
   {"address": "0x6176F0", "comment": "The one-element insert(at, x) spends two units of VC6's inline budget, two dead size() reads the other two (the final", "exact": true, "file": "app/client/ui_shard.cpp", "found": "code: accessor size x2 + comment", "function": "ShardInterface::Unknown_6176F0", "kind": "dead-read", "lines": [512], "marked": {"holds": ["0x5601B0", "0x6176F0"], "kind": "dead-read x2", "lines": [512]}, "measure": {"base_exact": 54, "form": "r0_deadread_6176F0", "gained": [], "lost": ["0x5601B0", "0x6176F0"], "lost_ledger": ["0x5601B0", "0x6176F0"], "mixed": false, "verdict": "holds"}, "size": 555, "source": "SortedGalaxies.size();; SortedGalaxies.size();", "status": "budget-held, source unproven"},
@@ -1549,24 +1543,21 @@
   {"address": "0x4E1F20", "exact": true, "file": "app/shared/chat_filter.cpp", "found": "code: accessor begin, accessor size x2", "function": "ChatFilterNodeClass::Get_Child", "kind": "dead-read", "lines": [177], "marked": {"holds": ["0x4E1F20", "0x4E2040", "0x4E2B20", "0x4E4290"], "kind": "dead-read", "lines": [177]}, "measure": {"base_exact": 67, "form": "r0_deadread_4E1F20", "gained": [], "lost": ["0x4E1F20", "0x4E2040", "0x4E2B20", "0x4E4290"], "lost_ledger": ["0x4E1F20", "0x4E2040", "0x4E2B20", "0x4E4290"], "mixed": false, "verdict": "holds"}, "size": 221, "source": "Children.size();; Children.begin();", "status": "budget-held, source unproven"},
   {"address": "0x4E2910", "exact": true, "file": "app/shared/chat_filter.cpp", "found": "code: accessor end x1", "function": "ChatFilterTreeClass::Remove_Word", "kind": "dead-read", "lines": [274], "marked": {"holds": ["0x4E2910", "0x4E4290"], "kind": "dead-read", "lines": [274]}, "measure": {"base_exact": 67, "form": "r1_deadread_4E2910", "gained": [], "lost": ["0x4E2910", "0x4E4290"], "lost_ledger": ["0x4E2910", "0x4E4290"], "mixed": false, "verdict": "holds"}, "size": 180, "source": "word.end();", "status": "budget-held, source unproven"},
   {"address": "0x6D28C0", "comment": "(one dead Fonts.end() after the call spends the inline budget: the styles table's begin and bucket helpers called out of line, as the client's; D272)", "exact": true, "file": "app/client/fontmanager.cpp", "found": "code: accessor end x1 + comment", "function": "FontManagerClass::Unknown_6D28C0", "kind": "dead-read", "lines": [557], "marked": {"holds": ["0x6D28C0"], "kind": "dead-read x1", "lines": [557]}, "measure": {"base_exact": 112, "form": "r0_deadread_6D28C0", "gained": [], "lost": ["0x6D28C0"], "lost_ledger": ["0x6D28C0"], "mixed": false, "verdict": "holds"}, "size": 168, "source": "Fonts.end();", "status": "budget-held, source unproven"},
-  {"address": "0x7D4D60", "exact": true, "file": "app/client/unknown_7cef30.h", "found": "code: accessor size x4", "function": "~SubsRequestClass", "kind": "dead-read", "lines": [219], "marked": {"holds": ["0x7D6A60", "0x7DA760", "0x7DAD50", "0x7DB2D0"], "kind": "dead-read x4", "lines": [219]}, "size": 115, "source": "Query.size();; Query.size();; Query.size();; Query.size();", "status": "unmeasured"},
+  {"address": "0x7D4D60", "exact": true, "file": "app/client/unknown_7cef30.h", "found": "code: accessor size x4", "function": "~SubsRequestClass", "kind": "dead-read", "lines": [220], "marked": {"holds": ["0x7D6A60", "0x7DA760", "0x7DAD50", "0x7DB2D0"], "kind": "dead-read x4", "lines": [220]}, "size": 115, "source": "Query.size();; Query.size();; Query.size();; Query.size();", "status": "unmeasured"},
   {"address": "0x74C8D0", "comment": "Exact with one dead read after the last return (D130, not the client's): it spends the budget that sends 0x74C840's nested hash_map::find out of line (0x756820, the key in the argument slot) as the client has it", "exact": true, "file": "app/client/sclient.cpp", "found": "code: accessor size x1 + comment", "function": "SpaceClientClass::Unknown_74C8D0", "kind": "dead-read", "lines": [4319], "marked": {"holds": ["0x74C8D0"], "kind": "dead-read", "lines": [4319]}, "measure": {"base_exact": 625, "form": "r2_deadread_74C8D0", "gained": [], "lost": ["0x702240", "0x74C8D0"], "lost_ledger": ["0x74C8D0"], "mixed": false, "verdict": "holds"}, "size": 107, "source": "Unknown1394.size();", "status": "budget-held, source unproven"},
   {"address": "0x6A8A40", "exact": true, "file": "app/client/slot_data_render.cpp", "found": "code: accessor Get_Slot x7", "function": "SlotDataRenderClass::Unknown_6A8A40", "kind": "dead-read", "lines": [273], "marked": {"holds": ["0x6A80D0"], "kind": "dead-read x7", "lines": [273]}, "measure": {"base_exact": 57, "form": "r0_deadread_6A8A40", "gained": [], "lost": ["0x6A80D0"], "lost_ledger": ["0x6A80D0"], "mixed": false, "verdict": "holds"}, "size": 72, "source": "Get_Slot();; Get_Slot();; Get_Slot();; Get_Slot();; Get_Slot();; Get_Slot();; Get_Slot();", "status": "budget-held, source unproven"},
   {"address": "0x6F8C70", "exact": true, "file": "app/shared/auxdata/aux_roots_ship.h", "found": "comment: D302 mark", "function": "Add_Child", "held": ["0x6F66E0"], "kind": "dead-read", "lines": [118], "marked": {"holds": ["0x6F66E0"], "kind": "dead-read x1", "lines": [118]}, "size": 32, "source": "device (D302): dead-read x1, holds 0x6F66E0 (Ship inlines four narrow Adds, Name-Rank, and calls the rest, D272)", "status": "unmeasured"},
   {"address": "0x7A0A80", "exact": true, "file": "app/shared/data_binder.h", "found": "code: accessor size x1", "function": "Bind", "kind": "dead-read", "lines": [112], "marked": {"holds": ["0x79E300", "0x79E8B0", "0x79EC90", "0x79F070", "0x79F450"], "kind": "dead-read x1", "lines": [112]}, "size": 22, "source": "Types.size();", "status": "unmeasured"},
   {"address": "0x4D9FB0", "exact": true, "file": "app/shared/attrib_dir.cpp", "found": "code: accessor size x1", "function": "AttributeInfo::Attach_Mod", "kind": "dead-read", "lines": [520], "marked": {"holds": ["0x4D6820", "0x4D8F00"], "kind": "dead-read", "lines": [520]}, "measure": {"base_exact": 147, "form": "r0_deadread_4D9FB0", "gained": [], "lost": ["0x4D6820", "0x4D8F00"], "lost_ledger": ["0x4D6820", "0x4D8F00"], "mixed": false, "stale": "measured about 2026-11-19 (carried from the earlier budget-devices.json)", "verdict": "holds"}, "size": 17, "source": "Mods.size();", "status": "budget-held, source unproven"},
   {"address": "0x82DF40", "exact": true, "file": "app/common/udpconn.cpp", "found": "code: accessor Get_Instance x1", "function": "CordMgrTask::Get_Mgr", "kind": "dead-read", "lines": [591], "measure": {"base_exact": 58, "form": "r0_deadread_82DF40", "gained": [], "lost": ["0x82DF40"], "lost_ledger": ["0x82DF40"], "mixed": false, "verdict": "holds"}, "size": 11, "source": "Get_Instance();", "status": "budget-held, client-evidenced: client bytes: the client's own call to Get_Instance (j_ 0x408A71) at 0x82DF40, its result unused, then Mgr read from 0xBF16C0"},
-  {"address": "0x474B30", "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "code: accessor size x7", "function": "LandClass::Render", "kind": "dead-read", "lines": [337], "marked": {"holds": ["0x47F4E0"], "kind": "dead-read x7", "lines": [337]}, "size": 13040, "source": "Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();", "status": "unmeasured"},
-  {"address": "0x6CA0C0", "exact": false, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [145, 157], "measure": {"base_exact": 10, "form": "r0_deadread_6CA0C0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "nearmiss": {"0x6CA0C0": "unmeasured"}, "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "no pair lost (device not needed for pairs); not exact: -; residue unmeasured for 0x6CA0C0 (`budgetdev.py nearmiss`)"},
-  {"address": "0x6D64C0", "exact": false, "file": "app/client/fontsys.cpp", "found": "code: accessor Peek_Model x2", "function": "FontSys::Update_Text", "kind": "dead-read", "lines": [697], "marked": {"holds": ["0x6D8080", "0x6D80A0"], "kind": "dead-read x2", "lines": [697]}, "measure": {"base_exact": 143, "form": "r1_deadread_6D64C0", "gained": [], "lost": ["0x46C620", "0x6D8080"], "lost_ledger": ["0x46C620", "0x6D8080"], "mixed": false, "verdict": "holds"}, "size": 7104, "source": "Peek_Model();; Peek_Model();", "status": "budget-held, source unproven"},
   {"address": "0x68C6B0", "exact": false, "file": "app/client/inv_render.cpp", "found": "code: accessor Peek x1", "function": "InventoryRenderClass::Update_Render", "hint": "5 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [223], "marked": {"holds": [], "kind": "dead read", "lines": [223]}, "measure": {"base_exact": 77, "form": "r0_deadread_68C6B0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "nearmiss": {"0x68C6B0": "unmeasured"}, "size": 1264, "source": "CannotUseIndicator.Peek();", "status": "no pair lost (device not needed for pairs); not exact: -; residue unmeasured for 0x68C6B0 (`budgetdev.py nearmiss`)"},
   {"address": null, "comment": "Budget devices (no bytes, D272; measured 2026-11-21): the two dead if (0) INI calls raise the budget so reserve inlines _Destroy and files_section's ~string as the client", "exact": false, "file": "app/audio/soundlib.cpp", "found": "code: if (0) x2 + comment", "function": "SoundDefinition::SoundDefinition", "held": ["0x43FE30"], "hint": "5 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [179], "size": 0, "source": "if (0) { ini.Get_Int(section, \"x\", 0); }; if (0) { ini.Get_Int(section, \"x\", 0); }", "status": "unmeasured"},
   {"address": null, "exact": false, "file": "app/client/unknown_79d250.cpp", "found": "code: accessor Get_Game_ID x1", "function": "ClientObjectDataClass::Remove_All", "held": [], "kind": "dead-read", "lines": [47], "measure": {"base_exact": 129, "form": "r0_deadread_x", "gained": [], "lost": ["0x79D390", "0x7A0250", "0x7A05A0"], "lost_ledger": ["0x79D390", "0x7A0250", "0x7A05A0"], "mixed": false, "stale": "measured about 2026-11-19 (carried from the earlier budget-devices.json)", "verdict": "holds"}, "size": 0, "source": "co->Get_Game_ID();", "status": "budget-held, source unproven"},
   {"address": null, "exact": false, "file": "app/client/unknown_7cef30.cpp", "found": "code: accessor max_size x1", "function": "SubsInterfaceClass::Apply_Pricing_Selection", "held": [], "kind": "dead-read", "lines": [601], "marked": {"holds": ["0x7D9790"], "kind": "dead-read", "lines": [601]}, "measure": {"base_exact": 154, "form": "r0_deadread_x", "gained": [], "lost": ["0x7D9790"], "lost_ledger": ["0x7D9790"], "mixed": false, "verdict": "holds"}, "size": 0, "source": "request.Query.max_size();", "status": "budget-held, source unproven"},
   {"address": "0x454730", "exact": true, "file": "app/shared/px_collision.cpp", "found": "code: cx set, never read (not mechanically removable)", "function": "PxCollision::Unknown_454730", "kind": "dead-store", "lines": [239], "marked": {"holds": ["0x454730"], "kind": "dead-store", "lines": [239]}, "size": 2931, "source": "float cx = abox.Center.X; (never used)", "status": "unmeasured"},
   {"address": "0x8514D0", "exact": true, "file": "app/wwudp/cordcon.cpp", "found": "code: total set, never read (not mechanically removable)", "function": "CordCon::examinePacket", "kind": "dead-store", "lines": [761, 798], "marked": {"holds": ["0x8514D0"], "kind": "dead-store", "lines": [761]}, "size": 1552, "source": "int total = 0; (+1 stores)", "status": "unmeasured"},
-  {"address": "0x473780", "exact": true, "file": "app/shared/unknown_46c730.cpp", "found": "code: dist set, never read (not mechanically removable)", "function": "LandClass::Unknown_473780", "kind": "dead-store", "lines": [1316, 1344], "size": 864, "source": "float dist = 1.0f; (+1 stores)", "status": "client-evidenced: client bytes: the client's own dist: kept on the x87 stack, fadd [0xAE7964] (2.0f) each step at 0x4739B0, popped at the loop's end; without it 0x473780 is lost (5 rows fewer)"},
-  {"address": "0x473780", "exact": true, "file": "app/shared/unknown_46c730.cpp", "found": "code: dist set, never read (not mechanically removable)", "function": "LandClass::Compute_Horizon_Row_Down", "kind": "dead-store", "lines": [1369, 1397], "size": 864, "source": "float dist = 1.0f; (+1 stores)", "status": "client-evidenced: client bytes: the client's own dist: fadd [0xAE7964] (2.0f) each step at 0x473DEA, popped at the loop's end; without it 0x473BC0 is lost"},
+  {"address": "0x473780", "exact": true, "file": "app/shared/unknown_46c730.cpp", "found": "code: dist set, never read (not mechanically removable)", "function": "LandClass::Unknown_473780", "kind": "dead-store", "lines": [1365, 1393], "size": 864, "source": "float dist = 1.0f; (+1 stores)", "status": "client-evidenced: client bytes: the client's own dist: kept on the x87 stack, fadd [0xAE7964] (2.0f) each step at 0x4739B0, popped at the loop's end; without it 0x473780 is lost (5 rows fewer)"},
+  {"address": "0x473780", "exact": true, "file": "app/shared/unknown_46c730.cpp", "found": "code: dist set, never read (not mechanically removable)", "function": "LandClass::Compute_Horizon_Row_Down", "kind": "dead-store", "lines": [1418, 1446], "size": 864, "source": "float dist = 1.0f; (+1 stores)", "status": "client-evidenced: client bytes: the client's own dist: fadd [0xAE7964] (2.0f) each step at 0x473DEA, popped at the loop's end; without it 0x473BC0 is lost"},
   {"address": "0x5EDCC0", "exact": true, "file": "app/client/ui_refinery.cpp", "found": "code: index set, never read (not mechanically removable)", "function": "RefineryInterface::Unknown_5EDCC0", "kind": "dead-store", "lines": [625, 631], "marked": {"holds": ["0x5EDCC0"], "kind": "dead-store", "lines": [625]}, "size": 784, "source": "int index; (+2 stores)", "status": "unmeasured"},
   {"address": "0x590E50", "exact": true, "file": "app/client/ui_friends.cpp", "found": "code: length set, never read (not mechanically removable)", "function": "FriendsInterface::Unknown_590E50", "kind": "dead-store", "lines": [448, 449], "size": 480, "source": "int length; (+1 stores)", "status": "client-evidenced: client bytes: the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it"},
   {"address": "0x6661F0", "exact": true, "file": "app/client/gd_buffgadg.cpp", "found": "code: active set, never read (not mechanically removable)", "function": "BuffGadgetClass::Update_Info", "kind": "dead-store", "lines": [245, 248], "size": 460, "source": "int active = 0; (+1 stores)", "status": "client-evidenced: client bytes: the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away"},
@@ -1603,7 +1594,7 @@
   {"address": "0x4A7DC0", "exact": true, "file": "app/shared/auxdata/delta_string.cpp", "found": "code: user-written operator=", "function": "DeltaString::operator=", "kind": "copy-operator", "lines": [142], "size": 121, "source": "DeltaString &DeltaString::operator=(const DeltaString &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4A7DC0 (exact)"},
   {"address": "0x8A8970", "exact": true, "file": "app/packets/pktask.cpp", "found": "code: user-written operator=", "function": "Unknown1389Struct::operator=", "kind": "copy-operator", "lines": [74], "size": 114, "source": "Unknown1389Struct &Unknown1389Struct::operator=(const Unknown1389Struct &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x8A8970 (exact)"},
   {"address": "0x8A8750", "exact": true, "file": "app/packets/pktask.cpp", "found": "code: user-written operator=", "function": "Unknown1388Struct::operator=", "kind": "copy-operator", "lines": [45], "size": 90, "source": "Unknown1388Struct &Unknown1388Struct::operator=(const Unknown1388Struct &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x8A8750 (exact)"},
-  {"address": "0x4917C0", "exact": true, "file": "app/shared/proj_man.cpp", "found": "code: user-written operator=", "function": "StaticShadowTexMgrClass::ShadowTexClass::operator=", "kind": "copy-operator", "lines": [25], "size": 79, "source": "const StaticShadowTexMgrClass::ShadowTexClass & StaticShadowTexMgrClass::ShadowTexClass::operator = (const StaticShadowTexMgrClass::ShadowTexClass & that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4917C0 (exact)"},
+  {"address": "0x4917C0", "exact": true, "file": "app/shared/proj_man.cpp", "found": "code: user-written operator=", "function": "StaticShadowTexMgrClass::ShadowTexClass::operator=", "kind": "copy-operator", "lines": [62], "size": 79, "source": "const StaticShadowTexMgrClass::ShadowTexClass & StaticShadowTexMgrClass::ShadowTexClass::operator = (const StaticShadowTexMgrClass::ShadowTexClass & that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4917C0 (exact)"},
   {"address": "0x4A49C0", "exact": true, "file": "app/shared/auxdata/bitset.cpp", "found": "code: user-written operator=", "function": "BitSet::operator=", "kind": "copy-operator", "lines": [65], "size": 72, "source": "BitSet &BitSet::operator=(const BitSet &other)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4A49C0 (exact)"},
   {"address": "0x4A71A0", "exact": true, "file": "app/shared/auxdata/delta_money.cpp", "found": "code: user-written operator=", "function": "DeltaMoney::operator=", "kind": "copy-operator", "lines": [36], "size": 64, "source": "DeltaMoney &DeltaMoney::operator=(const DeltaMoney &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4A71A0 (exact)"},
   {"address": "0x4AD460", "exact": true, "file": "app/shared/auxdata/name.cpp", "found": "code: user-written operator=", "function": "AuxDataName::operator=", "kind": "copy-operator", "lines": [24], "size": 56, "source": "AuxDataName &AuxDataName::operator=(const AuxDataName &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4AD460 (exact)"},
@@ -1611,7 +1602,6 @@
   {"address": "0x6E00C0", "exact": true, "file": "app/client/linebox.cpp", "found": "code: user-written operator=", "function": "LineBoxClass::operator=", "kind": "copy-operator", "lines": [56], "size": 45, "source": "LineBoxClass &LineBoxClass::operator=(const LineBoxClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6E00C0 (exact)"},
   {"address": "0x47FC90", "exact": true, "file": "app/shared/ro_proxy.cpp", "found": "code: user-written operator=", "function": "ProxyRenderObjClass::operator=", "kind": "copy-operator", "lines": [52], "size": 45, "source": "const ProxyRenderObjClass &ProxyRenderObjClass::operator=(const ProxyRenderObjClass &src)", "status": "client-evidenced: the client's own out-of-line operator= at 0x47FC90 (exact)"},
   {"address": "0x466A40", "exact": true, "file": "app/shared/unknown_466920.cpp", "found": "code: user-written operator=", "function": "Unknown_466920Class::operator=", "kind": "copy-operator", "lines": [21], "size": 33, "source": "Unknown_466920Class &Unknown_466920Class::operator=(const Unknown_466920Class &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x466A40 (exact)"},
-  {"address": "0x80B100", "exact": true, "file": "app/client/scriptedmovie.h", "found": "code: user-written operator=", "function": "operator=", "kind": "copy-operator", "lines": [54], "size": 31, "source": "ScriptedMovieCameraStruct &operator = (const ScriptedMovieCameraStruct &source_camera)", "status": "client-evidenced: the client's own out-of-line operator= at 0x80B100 (exact)"},
   {"address": "0x498FD0", "exact": true, "file": "app/shared/accel.cpp", "found": "code: user-written operator=", "function": "AccelClass::operator=", "kind": "copy-operator", "lines": [139], "size": 31, "source": "AccelClass &AccelClass::operator=(const AccelClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x498FD0 (exact)"},
   {"address": "0x71C9F0", "exact": true, "file": "app/client/control_keys_manager.cpp", "found": "code: user-written operator=", "function": "ControlKeyValueStruct::operator=", "kind": "copy-operator", "lines": [606], "size": 23, "source": "ControlKeyValueStruct &ControlKeyValueStruct::operator=(const ControlKeyValueStruct &src)", "status": "client-evidenced: the client's own out-of-line operator= at 0x71C9F0 (exact)"},
   {"address": "0x84E230", "exact": true, "file": "app/wwudp/cordchannel.cpp", "found": "code: user-written operator=", "function": "CordChannel::operator=", "kind": "copy-operator", "lines": [49], "size": 19, "source": "CordChannel &CordChannel::operator=(const CordChannel &other)", "status": "client-evidenced: the client's own out-of-line operator= at 0x84E230 (exact)"},
@@ -1621,7 +1611,6 @@
   {"address": null, "exact": false, "file": "app/shared/duration.h", "found": "code: user-written operator=", "function": "operator=", "kind": "copy-operator", "lines": [38], "size": 0, "source": "DurationTemplateClass &operator=(const DurationTemplateClass &that)", "status": "client-evidenced: shape at 24 sites: member-wise __int64 copy through the reference: 0x4A6380 loads EndTime into edx:ecx before the test, 0x4FF390 stores RemainingTime from esi, 0x737960 rereads +0x10C4 after its store; the implicit copy loses 24 (DU1)"},
   {"address": null, "exact": false, "file": "app/shared/unknown_login_data.h", "found": "code: user-written operator=", "function": "operator=", "kind": "copy-operator", "lines": [27], "size": 0, "source": "TicketDigestClass &operator=(const TicketDigestClass &that)", "status": "client-evidenced: client bytes: TicketDigestClass's self test and 5-dword copy inlined in CharacterTicketClass's assignment 0x8C16F0 (cmp edi, esi; je; rep movsd at 0x8C1744)"},
   {"address": "0x596770", "exact": true, "file": "app/shared/auxdata/delta_item_array.h", "found": "comment: D302 mark", "function": "Get_Item", "held": ["0x596770", "0x598920"], "kind": "inline-helper", "lines": [30], "marked": {"holds": ["0x596770", "0x598920"], "kind": "inline-helper", "lines": [30]}, "size": 1276, "source": "(inline) the index-th item, typed; measured, not attested (an inline-only member has no thunk slot): GroupInterface 0x596770 reads the group's five members through one inline level over the element read (in place: six inline decisions wrong", "status": "unmeasured (not mechanically removable)"},
-  {"address": "0x5B3640", "exact": true, "file": "app/client/ui_manu.h", "found": "comment: D302 mark", "function": "Update_Buttons_And_Go_Button", "held": ["0x5B3640"], "kind": "inline-helper", "lines": [115], "marked": {"holds": ["0x5B3640"], "kind": "inline-helper", "lines": [115]}, "size": 528, "source": "(inline in 0x5B3640) the two calls that end 0x5B3640 (and 0x5B1C20, written out there); measured, not attested: exactly one inline call after 0x5B3640's second find sends that find's Cast out of line as the client's (none: inline; two: the ", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x5B3850", "exact": true, "file": "app/client/ui_manu.h", "found": "comment: D302 mark", "function": "Get_Target_Aux_Data", "held": ["0x5B3850", "0x5B1ED0"], "kind": "inline-helper", "lines": [113], "marked": {"holds": ["0x5B1ED0", "0x5B3850"], "kind": "inline-helper", "lines": [113]}, "size": 352, "source": "(inline in 0x5B3850) the aux data the lists are found in; measured, not attested: one inline call between the two finds of 0x5B3850 (after the first, or in the second's arguments) sends the first find's Cast out of line as the client's 0x5B", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x8563E0", "exact": false, "file": "app/wwudp/cordchannel.cpp", "found": "comment: D302 mark", "function": "DEFINE_AUTO_POOL", "held": ["0x84DFC0"], "kind": "inline-helper", "lines": [17], "marked": {"holds": ["0x84DFC0"], "kind": "inline-helper", "lines": [17]}, "size": 175, "source": "device (D302): inline-helper, holds 0x84DFC0 (written out 81, as reset() 100: VC6 then folds the new vectors' clear(); the pointer parameter hides that; attempts.py show 0x84DFC0)  // NAME 2 builder [c 2]: reset's body", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/bar2d.cpp", "found": "code: inline in a .cpp, no client address", "function": "Rotate_Bar", "held": ["0x6B6900"], "kind": "inline-helper", "lines": [10], "marked": {"holds": ["0x6B6900"], "kind": "inline-helper", "lines": [10]}, "size": 0, "source": "static inline void Rotate_Bar(Matrix3D &tm, float angle)", "status": "unmeasured (not mechanically removable)"},
@@ -1654,6 +1643,7 @@
   {"address": null, "exact": false, "file": "app/client/gd_uisld.cpp", "found": "code: inline in a .cpp, no client address", "function": "Half_Track_Length", "held": ["0x675F00"], "kind": "inline-helper", "lines": [354], "marked": {"holds": ["0x675F00"], "kind": "inline-helper", "lines": [354]}, "size": 0, "source": "static inline float Half_Track_Length(const UISliderGadget *slider)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/gutter_data.cpp", "found": "code: inline in a .cpp, no client address", "function": "Pick_Justify", "held": ["0x7B63C0"], "kind": "inline-helper", "lines": [401], "size": 0, "source": "static inline int Pick_Justify(int old_justify, float pos, int low, int high)", "status": "client-evidenced: shape at 3 sites: the 0.6 / 0.4 hysteresis test three times in 0x7B63C0 (exact)"},
   {"address": null, "exact": false, "file": "app/client/html/htmlview.cpp", "found": "code: inline in a .cpp, no client address", "function": "Has_Graph", "held": ["0x7759E0"], "kind": "inline-helper", "lines": [201], "marked": {"holds": ["0x7759E0"], "kind": "inline-helper", "lines": [201]}, "size": 0, "source": "static inline bool Has_Graph(char *str)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/client/html/htmlview.cpp", "found": "code: inline in a .cpp, no client address", "function": "Get_Colorref", "held": ["0x7710D0"], "kind": "inline-helper", "lines": [463], "size": 0, "source": "static inline COLORREF Get_Colorref(Wstring &str, char **endp)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/html/image/gifload.cpp", "found": "code: inline in a .cpp, no client address", "function": "Build_Colors", "held": ["0x76D4A0"], "kind": "inline-helper", "lines": [31], "marked": {"holds": ["0x76D4A0"], "kind": "inline-helper", "lines": [31]}, "size": 0, "source": "static inline void Build_Colors(HtmlGifImageClass *image)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/html/unknown_htmlattrib.cpp", "found": "code: static in a .cpp, no client address", "function": "Wstring_Hash", "held": [], "instances": ["0x77A710"], "kind": "inline-helper", "lines": [135], "size": 0, "source": "static uint32 Wstring_Hash(const Wstring &string)", "status": "client-evidenced: the client's named out-of-line instance of Wstring_Hash at 0x77A710"},
   {"address": null, "exact": false, "file": "app/client/inv_render.cpp", "found": "code: inline in a .cpp, no client address", "function": "Set_Cannot_Use_Indicator", "held": ["0x68C6B0"], "kind": "inline-helper", "lines": [142], "marked": {"holds": [], "kind": "inline-helper", "lines": [142]}, "size": 0, "source": "inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable)", "status": "unmeasured (not mechanically removable)"},
@@ -1694,7 +1684,7 @@
   {"address": null, "exact": false, "file": "app/client/ui_group.h", "found": "comment: D302 mark", "function": "", "held": ["0x597E40"], "kind": "inline-helper", "lines": [126], "marked": {"holds": ["0x597E40"], "kind": "inline-helper", "lines": [126]}, "size": 0, "source": "(inline, ui_group.cpp: the space client's set GroupInfo field, the last three of 0x597E40's four lookups; the first is Is_In_Formation() itself. Measured, not attested: with the predicates at those three sites too the find's inline cut land", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_mfd_extended_context_harvestable.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Clear", "held": ["0x5BFB00", "0x5C07E0"], "kind": "inline-helper", "lines": [87], "marked": {"holds": ["0x5BFB00", "0x5C0D10"], "kind": "inline-helper", "lines": [87]}, "size": 0, "source": "static inline void Unknown_Clear(std::list<int> &v)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_mfd_extended_context_harvestable.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Clear", "held": ["0x5BFB00", "0x5C07E0"], "kind": "inline-helper", "lines": [240], "marked": {"holds": ["0x4A0880", "0x4A0B70", "0x5C07E0", "0x5C0F90"], "kind": "inline-helper", "lines": [240]}, "size": 0, "source": "static inline void Unknown_Clear(std::vector<int> &v)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/ui_registration.cpp", "found": "code: inline in a .cpp, no client address", "function": "Get_Unknown1AC", "held": [], "kind": "inline-helper", "lines": [181], "size": 0, "source": "static inline SubsInterfaceClass *Get_Unknown1AC()", "status": "client-evidenced: local static: 0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"},
+  {"address": null, "exact": false, "file": "app/client/ui_registration.cpp", "found": "code: inline in a .cpp, no client address", "function": "Get_Unknown1AC", "held": [], "kind": "inline-helper", "lines": [181], "size": 0, "source": "inline SubsInterfaceClass *Get_Unknown1AC()", "status": "client-evidenced: local static: 0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"},
   {"address": null, "exact": false, "file": "app/client/ui_registration.cpp", "found": "code: inline in a .cpp, no client address", "function": "Selected_Number", "held": ["0x5F9460", "0x5FBD30"], "kind": "inline-helper", "lines": [2080], "marked": {"holds": ["0x5F9460"], "kind": "inline-layer", "lines": [2080]}, "size": 0, "source": "static inline int Selected_Number(ComboboxInterface *box)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_scut_gadgets.cpp", "found": "code: inline in a .cpp, no client address", "function": "ShortcutGadgetsInterface::Delete_Gadgets", "held": ["0x614730"], "kind": "inline-helper", "lines": [244], "marked": {"holds": ["0x613BA0", "0x613D70", "0x6157F0"], "kind": "inline-helper", "lines": [244]}, "size": 0, "source": "inline void ShortcutGadgetsInterface::Delete_Gadgets()", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_shard.cpp", "found": "code: inline in a .cpp, no client address", "function": "Clear_Result", "held": ["0x616A10"], "kind": "inline-helper", "lines": [268], "marked": {"holds": ["0x616A10"], "kind": "inline-helper", "lines": [268]}, "size": 0, "source": "static inline void Clear_Result(LoginTaskClass *task)", "status": "unmeasured (not mechanically removable)"},
@@ -1703,25 +1693,22 @@
   {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "StarbaseInterface::Unknown_Kind", "held": ["0x640810"], "kind": "inline-helper", "lines": [148], "marked": {"holds": ["0x640810", "0x6444A0"], "kind": "inline-helper", "lines": [148]}, "size": 0, "source": "inline int StarbaseInterface::Unknown_Kind()", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "StarbaseInterface::Get_Info", "held": ["0x6333E0", "0x634140", "0x6366A0", "0x640810", "0x642740"], "kind": "inline-helper", "lines": [149], "marked": {"holds": ["0x6333E0", "0x6366A0", "0x640810", "0x642740"], "kind": "inline-helper", "lines": [149]}, "size": 0, "source": "inline StarbaseInfoClass *StarbaseInterface::Get_Info()", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "comment: D302 mark", "function": "UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass", "held": ["0x47CE60", "0x63CA50"], "kind": "inline-helper", "lines": [677], "marked": {"holds": ["0x47CE60", "0x63CA50"], "kind": "inline-helper", "lines": [677]}, "size": 0, "source": "device (D302): inline-helper, holds 0x63CA50 0x47CE60 (the class's constructor, inlined at the client's only new; out of line it loses both, D3; N21 2026-12-05: in the class body in sbaseview.h the code is identical, but every other unit in", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Show_Ship", "held": ["0x6366A0", "0x640360", "0x6415B0"], "kind": "inline-helper", "lines": [929], "marked": {"holds": ["0x6366A0", "0x640360"], "kind": "inline-helper", "lines": [929]}, "size": 0, "source": "static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship)", "status": "client-evidenced: shape at 3 sites: inlined in 0x6366A0, 0x6415B0 and 0x640360 (all exact)"},
-  {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Is_Shown", "held": ["0x639630", "0x63A100"], "kind": "inline-helper", "lines": [1872], "marked": {"holds": ["0x63A100"], "kind": "inline-helper", "lines": [1872]}, "size": 0, "source": "static inline bool Unknown_Is_Shown(GadgetClass *gadget)", "status": "client-evidenced: shape at 6 sites: inlined in 0x63A100 (exact) and five times in 0x639630 (shr eax, 4; and eax, 1 at 0x63976E / 0x639861 / 0x6399B7 / 0x639B07 / 0x639C74)"},
+  {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Is_Shown", "held": ["0x639630", "0x63A100"], "kind": "inline-helper", "lines": [1871], "marked": {"holds": ["0x63A100"], "kind": "inline-helper", "lines": [1871]}, "size": 0, "source": "static inline bool Unknown_Is_Shown(GadgetClass *gadget)", "status": "client-evidenced: shape at 6 sites: inlined in 0x63A100 (exact) and five times in 0x639630 (shr eax, 4; and eax, 1 at 0x63976E / 0x639861 / 0x6399B7 / 0x639B07 / 0x639C74)"},
   {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Env_Maps", "held": ["0x642740"], "kind": "inline-helper", "lines": [3677], "marked": {"holds": ["0x642740"], "kind": "inline-helper", "lines": [3677]}, "size": 0, "source": "static inline EnvironmentMapManagerClass *Unknown_Env_Maps(ClientClass *client)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "Find_Entry", "held": ["0x63E770", "0x642740"], "kind": "inline-helper", "lines": [3680], "marked": {"holds": ["0x6439B0"], "kind": "inline-helper", "lines": [3680]}, "size": 0, "source": "static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "Sort_Gadget_By_Distance", "held": ["0x641FA0"], "kind": "inline-helper", "lines": [3938], "size": 0, "source": "static inline void Sort_Gadget_By_Distance(StarbaseInterface *iface, GadgetClass *gadget)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_talkt.cpp", "found": "code: inline in a .cpp, no client address", "function": "Quit_Talk_Tree", "held": ["0x64D230", "0x64D3E0"], "kind": "inline-helper", "lines": [61], "size": 0, "source": "inline bool Quit_Talk_Tree(int action)", "status": "client-evidenced: accessor: the client's FAIL_IF text '!Quit_Talk_Tree(action)' at 0x64D2D5"},
   {"address": null, "exact": false, "file": "app/client/ui_talkt.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Empty", "held": ["0x64B940"], "kind": "inline-helper", "lines": [62], "marked": {"holds": ["0x64B940"], "kind": "inline-helper", "lines": [62]}, "size": 0, "source": "inline void Unknown_Empty(std::string &text)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/ui_talkt.cpp", "found": "code: inline in a .cpp, no client address", "function": "Clear_Responses", "held": ["0x64CC90"], "kind": "inline-helper", "lines": [357], "marked": {"holds": ["0x64F070"], "kind": "inline-helper", "lines": [357]}, "size": 0, "source": "static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/ui_trade.cpp", "found": "code: inline in a .cpp, no client address", "function": "TradeInterface::Close_Box", "held": ["0x651470", "0x651830", "0x651DB0"], "kind": "inline-helper", "lines": [66], "size": 0, "source": "inline void TradeInterface::Close_Box()", "status": "client-evidenced: shape at 10 sites: inlined in 0x651470, eight times in 0x651830 and in 0x651DB0 (all exact)"},
   {"address": null, "exact": false, "file": "app/client/ui_verb.cpp", "found": "code: inline in a .cpp, no client address", "function": "Verb_Type", "held": ["0x658430", "0x659010", "0x6591F0", "0x659240"], "kind": "inline-helper", "lines": [31], "size": 0, "source": "inline VerbEnum Verb_Type(VerbEnum verb)", "status": "client-evidenced: accessor: the client's assert text 'Verb_Type(verb) == (VerbEnum) event'; inlined at 5 sites of 0x658430, 0x659010, 0x6591F0, 0x659240 (exact)"},
   {"address": null, "exact": false, "file": "app/client/ui_verb.cpp", "found": "code: inline in a .cpp, no client address", "function": "Verb_Count", "held": ["0x659870"], "kind": "inline-helper", "lines": [440], "marked": {"holds": ["0x658C90", "0x659BF0"], "kind": "inline-layer", "lines": [440]}, "size": 0, "source": "static inline unsigned int Verb_Count(const std::vector<UIVerbButtonClass *> &buttons)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/unknown_6cce60.cpp", "found": "code: inline in a .cpp, no client address", "function": "Set_Opaque_Color", "held": ["0x6CDBC0"], "kind": "inline-helper", "lines": [272], "marked": {"holds": ["0x6CDBC0"], "kind": "inline-helper", "lines": [272]}, "size": 0, "source": "static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: inline in a .cpp, no client address", "function": "Set_Opaque_Color", "held": ["0x6CDBC0"], "kind": "inline-helper", "lines": [990], "marked": {"holds": ["0x6CDBC0"], "kind": "inline-helper", "lines": [990]}, "size": 0, "source": "static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/viewbttn.cpp", "found": "code: inline in a .cpp, no client address", "function": "Is_Cockpit_Moving", "held": ["0x6B58A0"], "kind": "inline-helper", "lines": [17], "size": 0, "source": "inline bool Is_Cockpit_Moving(MainViewClass *view)", "status": "client-evidenced: shape at 2 sites: the Cpit NULL test and +0x144 setne twice in 0x6B58A0 (exact)"},
   {"address": null, "exact": false, "file": "app/common/dbgconn.cpp", "found": "code: static in a .cpp, no client address", "function": "Open_Log", "held": ["0x823F70"], "kind": "inline-helper", "lines": [17], "marked": {"holds": ["0x824540"], "kind": "inline-helper", "lines": [17]}, "size": 0, "source": "static FILE *Open_Log(const char *name)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/common/effect_description.cpp", "found": "code: inline in a .cpp, no client address", "function": "Set_Values", "held": ["0x8342A0"], "kind": "inline-helper", "lines": [316], "size": 0, "source": "inline void Set_Values(const std::vector<std::string> &strings, std::vector<float> &values)", "status": "client-evidenced: assert line: G_ASSERT 'strings.size() == values.size()' with line 318 at both inlined sites in 0x8342A0 (exact)"},
   {"address": null, "comment": "The bits' or (an inline layer the client spends budget on, as item_effect.cpp's)", "exact": false, "file": "app/common/game_action_validity.cpp", "found": "code: inline in a .cpp, no client address + comment", "function": "operator|=", "held": [], "kind": "inline-helper", "lines": [84], "size": 0, "source": "inline GameActionValidityBitFlag &operator|=(GameActionValidityBitFlag &value, unsigned int bits)", "status": "client-evidenced: shape at 3 sites: the enum's |= (C++ needs an operator to or into an enum), the same form as unknown_835040.cpp's in the String_To_Value copies"},
   {"address": null, "exact": false, "file": "app/common/guild_defs.cpp", "found": "code: inline in a .cpp, no client address", "function": "Is_Valid_Guild_Rank", "held": ["0x83D7D0"], "kind": "inline-helper", "lines": [18], "marked": {"holds": ["0x83D7D0"], "kind": "inline-helper", "lines": [18]}, "size": 0, "source": "static inline bool Is_Valid_Guild_Rank(int v)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/common/manufacturing_defs.cpp", "found": "code: inline in a .cpp, no client address", "function": "operator|=", "held": [], "kind": "inline-helper", "lines": [408], "marked": {"holds": ["0x845AA0"], "kind": "inline-helper", "lines": [408]}, "size": 0, "source": "inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, unsigned int bits)", "status": "client-evidenced: shape at 4 sites: the bit-flag converters' String_To_Value accumulate through the same inline enum operator|= in four files (manufacturing_defs 0x845AA0 exact, game_action_validity, unknown_835040, unknown_4f5570): a needed operator, the enum has no |= of its own"},
-  {"address": null, "exact": false, "file": "app/common/pal_mgr.cpp", "found": "code: static in a .cpp, no client address", "function": "Load_Palette_Image", "held": [], "instances": ["0x848450"], "kind": "inline-helper", "lines": [64], "size": 0, "source": "static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes)", "status": "client-evidenced: the client's named out-of-line instance of Load_Palette_Image at 0x848450"},
-  {"address": null, "exact": false, "file": "app/common/pal_mgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Sample_Palette", "held": [], "kind": "inline-helper", "lines": [85], "size": 0, "source": "static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, Vector3 *rgb)", "status": "client-evidenced: shape at 2 sites: the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette 0x848A10 (both exact; their address comments are missing, so the register sees no holder)"},
+  {"address": null, "exact": false, "file": "app/common/pal_mgr.cpp", "found": "code: static in a .cpp, no client address", "function": "Load_Palette_Image", "held": ["0x848250"], "instances": ["0x848450"], "kind": "inline-helper", "lines": [64], "size": 0, "source": "static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes)", "status": "client-evidenced: the client's named out-of-line instance of Load_Palette_Image at 0x848450"},
+  {"address": null, "exact": false, "file": "app/common/pal_mgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Sample_Palette", "held": ["0x8488A0", "0x848A10"], "kind": "inline-helper", "lines": [85], "size": 0, "source": "static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, Vector3 *rgb)", "status": "client-evidenced: shape at 2 sites: the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette 0x848A10 (both exact; their address comments are missing, so the register sees no holder)"},
   {"address": null, "exact": false, "file": "app/common/recustomization_cost.cpp", "found": "code: inline in a .cpp, no client address", "function": "Color_Moved", "held": ["0x8494C0"], "kind": "inline-helper", "lines": [72], "size": 0, "source": "static inline bool Color_Moved(const Vector3 &newcolor, const Vector3 &oldcolor)", "status": "client-evidenced: shape at 4 sites: the three-component 0.0001 fabs test four times in 0x8494C0 (exact)"},
   {"address": null, "exact": false, "file": "app/common/recustomization_cost.cpp", "found": "code: inline in a .cpp, no client address", "function": "Metal_Changed", "held": ["0x8494C0"], "kind": "inline-helper", "lines": [79], "size": 0, "source": "static inline bool Metal_Changed(const Vector3 &newcolor, int newmetal, const Vector3 &oldcolor, int oldmetal)", "status": "client-evidenced: shape at 4 sites: the metal / colour change test four times in 0x8494C0 (exact)"},
   {"address": null, "exact": false, "file": "app/common/target_generator_summary.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Pass", "held": ["0x84BE60"], "kind": "inline-helper", "lines": [90], "marked": {"holds": ["0x84BE60"], "kind": "inline-helper", "lines": [90]}, "size": 0, "source": "static inline const std::string &Unknown_Pass(const std::string &s)", "status": "unmeasured (not mechanically removable)"},
@@ -1739,6 +1726,7 @@
   {"address": null, "exact": false, "file": "app/packets/pkchatproxy.cpp", "found": "code: static in a .cpp, no client address", "function": "Get_Size_Strings", "held": ["0x87B5A0"], "kind": "inline-helper", "lines": [77], "size": 0, "source": "static int Get_Size_Strings(std::vector<std::string> &list)", "status": "client-evidenced: shape at 2 sites: the size loop twice in Get_Data_Size 0x87B5A0 (exact)"},
   {"address": null, "exact": false, "file": "app/packets/pkverbrequest.cpp", "found": "code: static in a .cpp, no client address", "function": "Write_Verbs", "held": ["0x8AF550", "0x8AFF40"], "kind": "inline-helper", "lines": [56], "size": 0, "source": "static void Write_Verbs(PacketClass *raw, const std::set<VerbEnum> &verbs)", "status": "client-evidenced: shape at 3 sites: the set's count and loop in 0x8AF550 and twice in 0x8AFF40 (exact)"},
   {"address": null, "exact": false, "file": "app/packets/pkverbrequest.cpp", "found": "code: static in a .cpp, no client address", "function": "Append_Verbs", "held": ["0x8AF6D0", "0x8B0150"], "kind": "inline-helper", "lines": [68], "size": 0, "source": "static void Append_Verbs(std::string &out, const std::set<VerbEnum> &verbs)", "status": "client-evidenced: shape at 3 sites: the 256-byte name buffer loop in 0x8AF6D0 and twice in 0x8B0150 (exact)"},
+  {"address": null, "exact": false, "file": "app/shared/attrib_dir.cpp", "found": "code: static in a .cpp, no client address", "function": "Get_Clamped_Base", "held": ["0x4D6F70", "0x4D6FC0"], "kind": "inline-helper", "lines": [640], "marked": {"holds": ["0x4D4810"], "kind": "inline layer", "lines": [639]}, "size": 0, "source": "static WWINLINE float Get_Clamped_Base(const AttributeInfo *info)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/attrib_dir.cpp", "found": "code: inline in a .cpp, no client address", "function": "AttributeInfo::Update_Value", "held": ["0x4D7060", "0x4D9FB0"], "kind": "inline-helper", "lines": [678], "size": 0, "source": "inline int AttributeInfo::Update_Value()", "status": "client-evidenced: shape at 2 sites: the compute / compare / Notify sequence in 0x4D7060 and 0x4D9FB0 (exact)"},
   {"address": null, "exact": false, "file": "app/shared/auxdata/name.cpp", "found": "code: inline in a .cpp, no client address", "function": "Wildcard", "held": ["0x4AD7D0"], "kind": "inline-helper", "lines": [99], "size": 0, "source": "static inline const PermString &Wildcard()", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/auxdata/permstr.cpp", "found": "code: static in a .cpp, no client address", "function": "Is_Prime", "held": ["0x4AE1E0"], "kind": "inline-helper", "lines": [26], "marked": {"holds": ["0x4ADC50", "0x4ADD40"], "kind": "inline-helper", "lines": [26]}, "size": 0, "source": "static bool Is_Prime(int number)", "status": "unmeasured (not mechanically removable)"},
@@ -1780,7 +1768,9 @@
   {"address": null, "exact": false, "file": "app/shared/spln_db.cpp", "found": "code: static in a .cpp, no client address", "function": "Write_String", "held": ["0x487B20", "0x487F00"], "instances": ["0x488FB0"], "kind": "inline-helper", "lines": [2167], "size": 0, "source": "static bool Write_String(ChunkSaveClass &csave, const char *string)", "status": "client-evidenced: out of line: the client's own copy 0x488FB0, called from Save 0x484D00"},
   {"address": null, "exact": false, "file": "app/shared/symbol_substitution.cpp", "found": "code: static in a .cpp, no client address", "function": "Find_Unescaped_Dollar", "held": ["0x4FD3B0"], "kind": "inline-helper", "lines": [91], "size": 0, "source": "static size_t Find_Unescaped_Dollar(const std::string &str, size_t pos)", "status": "client-evidenced: shape at 2 sites: the escaped-dollar search loop twice in 0x4FD3B0 (exact)"},
   {"address": null, "exact": false, "file": "app/shared/symbol_substitution.cpp", "found": "code: inline in a .cpp, no client address", "function": "Erase_Char", "held": ["0x4FD3B0"], "kind": "inline-helper", "lines": [98], "marked": {"holds": ["0x42D050", "0x4E2A00", "0x4FD3B0"], "kind": "inline-helper", "lines": [98]}, "size": 0, "source": "static inline std::string::iterator Erase_Char(std::string &s, std::string::iterator it)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/shared/unknown_46c730.cpp", "found": "code: inline in a .cpp, no client address", "function": "Land_Normalize", "held": ["0x46F120"], "kind": "inline-helper", "lines": [715], "size": 0, "source": "static inline void Land_Normalize(Vector3 &v, const Vector3 &s)", "status": "client-evidenced: client bytes: the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)"},
+  {"address": null, "exact": false, "file": "app/shared/unknown_46c730.cpp", "found": "code: inline in a .cpp, no client address", "function": "Land_Normalize", "held": ["0x46F120"], "kind": "inline-helper", "lines": [722], "size": 0, "source": "static inline void Land_Normalize(Vector3 &v, const Vector3 &s)", "status": "client-evidenced: client bytes: the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)"},
+  {"address": null, "exact": false, "file": "app/shared/unknown_46c730.cpp", "found": "code: inline in a .cpp, no client address", "function": "Land_Copy_Spacing", "held": ["0x46F120"], "kind": "inline-helper", "lines": [734], "size": 0, "source": "static inline Vector3 Land_Copy_Spacing(const HeightMapClass &field)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "code: inline in a .cpp, no client address", "function": "Set_Decoration_Surface", "held": ["0x474B30"], "kind": "inline-helper", "lines": [211], "size": 0, "source": "static inline void Set_Decoration_Surface(const ShaderClass &shader, const RefCountPtr<VertexMaterialClass> &material)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "comment": "The bits' or (an inline layer the client spends budget on, as game_action_validity.cpp's)", "exact": false, "file": "app/shared/unknown_4f5570.cpp", "found": "code: inline in a .cpp, no client address + comment", "function": "operator|=", "held": [], "kind": "inline-helper", "lines": [35], "marked": {"holds": ["0x4F58A0", "0x4F5AA0"], "kind": "inline-helper", "lines": [35]}, "size": 0, "source": "inline ValidityRequirementBitFlag &operator|=(ValidityRequirementBitFlag &value, unsigned int bits)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/wwudp/cordcon.cpp", "found": "code: inline in a .cpp, no client address", "function": "CordCon::Cord_Put", "held": ["0x8551F0"], "kind": "inline-helper", "lines": [967], "marked": {"holds": ["0x8551F0"], "kind": "inline-helper", "lines": [967]}, "size": 0, "source": "inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/wwudp/cordmgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Cord_Put_Short", "held": ["0x85A220"], "kind": "inline-helper", "lines": [32], "marked": {"holds": ["0x85A220"], "kind": "inline-helper", "lines": [32]}, "size": 0, "source": "static inline void Cord_Put_Short(unsigned char *p, unsigned short value)", "status": "unmeasured (not mechanically removable)"},
@@ -1789,14 +1779,14 @@
   {"address": "0x69B5E0", "exact": true, "file": "app/client/sbaseview.cpp", "found": "comment", "function": "StarbaseViewClass::Init", "kind": "inline-layer", "lines": [126], "size": 2235, "source": "(exact: trade / group get Get_Client(), whose inline layer gives the client's push-before-lea order and store", "status": "client-evidenced: accessor: Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"},
   {"address": "0x6E2CC0", "exact": true, "file": "app/client/cameraeffects.cpp", "found": "comment: D302 mark", "function": "CameraEffectsClass::Unknown_34", "held": ["0x6E2CC0"], "kind": "inline-layer", "lines": [85], "marked": {"holds": ["0x6E2CC0"], "kind": "inline-layer", "lines": [85]}, "size": 1237, "source": "(0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is Unknown_Wrap above, which keeps the four finds out of l", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x74DFF0", "exact": true, "file": "app/client/sclient.cpp", "found": "comment", "function": "SpaceClientClass::Unknown_74DFF0", "kind": "inline-layer", "lines": [4643], "size": 1121, "source": "(the windows' Is_Active() tests below spend what an inline layer here did: the client's erase call out of line)", "status": "client-evidenced: accessor: Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()')"},
+  {"address": "0x63DFE0", "exact": true, "file": "app/client/ui_starbase.cpp", "found": "comment", "function": "StarbaseInterface::Unknown_63DFE0", "kind": "inline-layer", "lines": [2983], "size": 720, "source": "(0x63DFE0: the avatar through the inline layer 0x63D280 (no caller in the client): its find 0x643E60 and both const_iterator conversions 0x6439B0 out of line as the client, FO1 2026-12-11)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x784700", "exact": true, "file": "app/client/avatar.cpp", "found": "comment", "function": "AvatarClass::Process_Chat_Stream", "kind": "inline-layer", "lines": [2577], "size": 664, "source": "(the queue emptied by 0x781C50, cases 4-7 by 0x784FF0 / 0x785040 / 0x784ED0 / 0x784F20 and the Value reads through an inline helper: the budget they spend leaves 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line, as the client calls t", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x834650", "exact": true, "file": "app/common/effect_description.cpp", "found": "comment", "function": "Replace_Tag", "kind": "inline-layer", "lines": [125], "size": 469, "source": "The first tag in text replaced by value_text, false when text has none (an inline layer: Replace_Value and Fill_Values", "status": "client-evidenced: library layer: over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0"},
-  {"address": "0x778CF0", "exact": true, "file": "app/client/html/unknown_htmlblock.h", "found": "comment: D302 mark", "function": "Get_HPadding", "held": ["0x778CF0"], "kind": "inline-layer", "lines": [36], "marked": {"holds": ["0x778CF0"], "kind": "inline-layer", "lines": [36]}, "size": 352, "source": "device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)", "status": "unmeasured (not mechanically removable)"},
+  {"address": "0x63E770", "exact": true, "file": "app/client/ui_starbase.cpp", "found": "comment", "function": "StarbaseInterface::Unknown_63E770", "kind": "inline-layer", "lines": [3680], "size": 384, "source": "(0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x778CF0", "exact": true, "file": "app/client/html/unknown_htmlblock.h", "found": "comment: D302 mark", "function": "Get_Line_Start_X", "held": ["0x778CF0"], "kind": "inline-layer", "lines": [37], "marked": {"holds": ["0x778CF0"], "kind": "inline-layer", "lines": [37]}, "size": 352, "source": "device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x778CF0", "exact": true, "file": "app/client/html/unknown_htmlblock.h", "found": "comment: D302 mark", "function": "Get_Cursor_X", "held": ["0x778CF0"], "kind": "inline-layer", "lines": [38], "marked": {"holds": ["0x778CF0"], "kind": "inline-layer", "lines": [38]}, "size": 352, "source": "device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x778CF0", "exact": true, "file": "app/client/html/unknown_htmlblock.h", "found": "comment: D302 mark", "function": "Get_Cursor_Y", "held": ["0x778CF0"], "kind": "inline-layer", "lines": [39], "marked": {"holds": ["0x778CF0"], "kind": "inline-layer", "lines": [39]}, "size": 352, "source": "device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x778CF0", "exact": true, "file": "app/client/html/unknown_htmlblock.h", "found": "comment: D302 mark", "function": "New_Line", "held": ["0x778CF0"], "kind": "inline-layer", "lines": [40], "marked": {"holds": ["0x778CF0"], "kind": "inline-layer", "lines": [40]}, "size": 352, "source": "device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)", "status": "unmeasured (not mechanically removable)"},
-  {"address": "0x778CF0", "exact": true, "file": "app/client/html/unknown_htmlblock.h", "found": "comment: D302 mark", "function": "Set_Line_Start_X", "held": ["0x778CF0"], "kind": "inline-layer", "lines": [41], "marked": {"holds": ["0x778CF0"], "kind": "inline-layer", "lines": [41]}, "size": 352, "source": "device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet [x 2]: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x63CF30", "exact": true, "file": "app/client/ui_starbase.cpp", "found": "comment", "function": "StarbaseInterface::Unknown_63CF30", "kind": "inline-layer", "lines": [2814], "size": 234, "source": "(inlined with its _Construct 0x644B50 called; push_back's extra layer calls insert out of line)", "status": "client-evidenced: library layer: the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0)"},
   {"address": "0x781C50", "exact": true, "file": "app/client/avatar.cpp", "found": "comment", "function": "AvatarClass::Clear_Animation_Queue", "kind": "inline-layer", "lines": [1588], "size": 137, "source": "(its callers inline it: the one more inline layer is what leaves their ??_G 0x781C10 and clear 0x78A510 out of line)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x799DA0", "exact": true, "file": "app/client/camera_manager.cpp", "found": "comment: D302 mark", "function": "CameraManagerClass::Unknown_799DA0", "held": ["0x799E40"], "kind": "inline-layer", "lines": [232], "marked": {"holds": ["0x799E40"], "kind": "inline-layer", "lines": [232]}, "size": 126, "source": "(0x799E40's bit 15 lookup reads the tractor target through the inline SpaceClientClass::Get_Tractor_Target_ID: one inline layer, its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)\t// device (D302): inline-l", "status": "unmeasured (not mechanically removable)"},
@@ -1818,7 +1808,6 @@
   {"address": "0x7885D0", "exact": true, "file": "app/client/avatar.cpp", "found": "comment", "function": "AvatarClass::Clear_Walk_Paths", "kind": "budget-other", "lines": [3479], "size": 226, "source": "(list clear(): the second clear() inlines the whole erase; the first one, budget spent, calls its iterator ++ 0x78A7F0 and erase 0x78A730)", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x5D2EB0", "exact": true, "file": "app/client/ui_pda_equip.cpp", "found": "comment", "function": "PDAEquipInterface::Clear_Mounts", "kind": "budget-other", "lines": [477], "size": 160, "source": "(a plain clear(): 0x5D1A00 inlines it with erase's copy loop inline and _Destroy 0x5D2FE0 out of line; 0x5D2C50 spends its own budget beside its call)", "status": "client-evidenced: out of line: the client's own Clear_Mounts 0x5D2EB0 (exact): the comment says its plain clear() is the source, not a device"},
   {"address": "0x8B0440", "exact": true, "file": "app/packets/pkverbrequest.cpp", "found": "comment", "function": "Read_Verbs", "kind": "budget-other", "lines": [41], "size": 14, "source": "written out in the callers, the compiler's inline budget never spends as the client's does (the two", "status": "client-evidenced: shape at 3 sites: inlined in 0x8AF150 and twice in 0x8AFD10 (both exact)"},
-  {"address": "0x474B30", "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "comment", "function": "LandClass::Render", "kind": "budget-other", "lines": [336], "size": 13040, "source": "inline budget (D272: the count swept again with the do-while: 7): the first pass's Set_Shader / Set_Material called as the client's", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/common/udpconn.cpp", "found": "comment: D302 mark", "function": "UDPConnectionClass::Send", "held": ["0x82D420"], "kind": "budget-other", "lines": [359], "marked": {"holds": ["0x82D420"], "kind": "budget-other", "lines": [359]}, "size": 0, "source": "inlines operator == too: inline budget); CordCon::write takes (channel, len, data, priority) in the client\t// device (D302): budget-other, holds 0x82D420 (the Get_Channel_Pointer layer, marked at its definition)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/auxdata/policy.h", "found": "comment", "function": "Create_Always_True_Condition", "kind": "budget-other", "lines": [192], "marked": {"holds": ["0x4A40B0", "0x4A4520", "0x4A4540", "0x4A4570"], "kind": "inline-layer", "lines": [191, 193]}, "size": 0, "source": "constructor 0x4A4520 out of line (the budget drops that deepest expansion), as the client does", "status": "unmeasured (not mechanically removable)"}
  ]

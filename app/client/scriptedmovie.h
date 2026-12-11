@@ -75,7 +75,7 @@ public:
 	void Update_Ambient_Light(float time);					// 0x8022C0 (FAIL_IF 'ScriptedScene == NULL', l.832): the ambient light's fade one step on  // NAME 5 thunk probable [time 2] ; was Unknown_8022C0
 	void Update_Fog(float time);					// 0x802330 (FAIL_IF 'ScriptedScene == NULL', l.855): the fog colour's fade one step on  // NAME 5 thunk probable [time 2] ; was Unknown_802330
 	virtual void On_Focus(bool on);					// +0x18 0x8023A0 (the client's table 0xB07C84 holds it at ViewClass's +0x18; G_ASSERT 'ClientInterface', l.877)  // NAME 5 thunk confirmed [on 1] ; was Unknown_18
-	void Unknown_802900();								// 0x802900: +0x6D set once +0x6C is
+	void Set_Done();								// 0x802900: +0x6D set once +0x6C is  // NAME 2 builder; was Unknown_802900
 	void Unknown_802AD0(int arg);						// 0x802AD0: every sound of +0xF0 gets arg twice (0x7ED6C0)  // NAME 1 [arg]: neutral
 	static void Unknown_802D30(); void Unknown_8099B0(const char *filename);	// 0x802D30 (G_ASSERT 'AssetManager', l.1178; the destructor inlines it): the unused assets released, the mesh renderer invalidated; 0x8099B0 (G_ASSERTs 'filename' l.3632, 'scriptfile' 3634; the constructor passes arg): the script loaded  // NAME 2 [filename]: the assert's
 	bool End_Movie();								// 0x806AD0: +0x6E set	// NAME 3 agree qwen+sonnet; was Unknown_806AD0

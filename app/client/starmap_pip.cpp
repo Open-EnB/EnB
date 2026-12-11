@@ -471,10 +471,10 @@ void StarmapPIPClass::Unknown_14()
 	MapMax.Set(-FLT_MAX, -FLT_MAX);
 	HoverLabel->Set_Object(NULL);
 	TargetLabel->Set_Object(NULL);
-	for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
-		delete *it;
-	}
-	Labels.clear();
+	Unknown_7C2280();
+
+
+
 }
 
 
@@ -746,11 +746,11 @@ bool StarmapPIPClass::Unknown_7C10D0()
 void StarmapPIPClass::Unknown_7C1120(float arg)
 {
 	if (Unknown50) {
-		float mult = (ScaleMult + ScaleMult) * arg + ScaleMult;
-		if (mult < 0.5f) {
-			mult = 0.5f;
-		}
-		Set_Scale_Mult(mult);
+		Unknown_7C1A90((ScaleMult + ScaleMult) * arg + ScaleMult);
+
+
+
+
 	}
 }
 
@@ -922,7 +922,7 @@ void StarmapPIPClass::Unknown_7C1510(bool arg)
 		FAIL_IF(MapRange_ws.Y < WWMATH_EPSILON) return;
 		float old = BaseScale;
 		Vector2 scale(ViewportSize.X / MapRange_ws.X, ViewportSize.Y / MapRange_ws.Y);
-		Set_Base_Scale(min(scale.X, scale.Y));
+		Unknown_7C1B70(min(scale.X, scale.Y));
 		if (arg) {
 			Unknown_7C1A90(old * ScaleMult / BaseScale);
 		}

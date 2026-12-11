@@ -364,13 +364,15 @@
  },
  {
   "address": "0x5149C0",
-  "symbol": "?Create_Peek@@YA?AV?$RefCountPtr@VSimpleSceneClass@@@@PAVSimpleSceneClass@@@Z",
-  "evidence": "mainview.obj's RefCountPtr instances (MV 2026-11-02), byte-identical to every other instance, told apart by their callers: 0x50BA60 (mainview.cpp) calls it once, for the base's +0x1C scene (a SimpleSceneClass) it passes the +0x84 object's constructor 0x7B6BD0, which keeps it at +0x04"
+  "symbol": "?Create_Peek@@YA?AV?$RefCountPtr@VInterfaceSceneClass@@@@PAVInterfaceSceneClass@@@Z",
+  "evidence": "mainview.obj's RefCountPtr instances, told apart by their callers: 0x50BA60 (mainview.cpp) passes its result straight to the +0x84 object's constructor 0x7B6BD0, whose slot 0x417931 lands NEAR as ??0GutterRadarClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VInterfaceSceneClass@@@@@Z (tryname; the SimpleSceneClass form misses); its own slot 0x40D134: InterfaceSceneClass window only, SimpleSceneClass a miss (TO1 2026-12-11; MV 2026-11-02 had SimpleSceneClass)",
+  "replaces": "?Create_Peek@@YA?AV?$RefCountPtr@VSimpleSceneClass@@@@PAVSimpleSceneClass@@@Z"
  },
  {
   "address": "0x5149F0",
-  "symbol": "??1?$RefCountPtr@VSimpleSceneClass@@@@QAE@XZ",
-  "evidence": "mainview.obj's RefCountPtr instances (MV 2026-11-02), byte-identical to every other instance, told apart by their callers: 0x50BA60's unwind funclet 0xAAAA5F and 0x7B6BD0's 0xAD0AB6 / 0xAD0B26 (its +0x04 scene) call it"
+  "symbol": "??1?$RefCountPtr@VInterfaceSceneClass@@@@QAE@XZ",
+  "evidence": "thunk order: slot 0x414042 NEAR as ~RefCountPtr<InterfaceSceneClass>, the SimpleSceneClass form misses (tryname, TO1 2026-12-11); 0x50BA60's unwind funclet 0xAAAA5F and 0x7B6BD0's 0xAD0AB6 / 0xAD0B26 (its +0x04 scene) call it; ~RefCountPtr<SimpleSceneClass> is ui_mfdm.obj's 0x5C40C0",
+  "replaces": "??1?$RefCountPtr@VSimpleSceneClass@@@@QAE@XZ"
  },
  {
   "address": "0x514A20",
@@ -1981,7 +1983,7 @@
  },
  {
   "address": "0x532B10",
-  "symbol": "??1?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VRenderObjectDynamicWindow@@@@QAE@XZ",
   "evidence": "DynamicWindowGadgetClass::~DynamicWindowGadgetClass 0x668B20 (also 0x531660, 0x531660) (gd_dynamicwindow.cpp): unwind funclet 0xABD8D8 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 0x64; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x532B10 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -3774,19 +3776,19 @@
  },
  {
   "address": "0x668860",
-  "symbol": "??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@II_N@Z",
+  "symbol": "??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VRenderObjectDynamicWindow@@@@II_N@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VDynamicWindowClass@@@@II_N@Z"
  },
  {
   "address": "0x6689C0",
-  "symbol": "??0DynamicWindowGadgetClass@@QAE@PAVDynamicWindowRenderObjectClass@@II_N@Z",
+  "symbol": "??0DynamicWindowGadgetClass@@QAE@PAVRenderObjectDynamicWindow@@II_N@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??0DynamicWindowGadgetClass@@QAE@PAVDynamicWindowClass@@II_N@Z"
  },
  {
   "address": "0x668BE0",
-  "symbol": "?Set_Dynamic_Object@DynamicWindowGadgetClass@@QAEXABV?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@@Z",
+  "symbol": "?Set_Dynamic_Object@DynamicWindowGadgetClass@@QAEXABV?$RefCountPtr@VRenderObjectDynamicWindow@@@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?Set_Dynamic_Object@DynamicWindowGadgetClass@@QAEXABV?$RefCountPtr@VDynamicWindowClass@@@@@Z"
  },
@@ -26594,17 +26596,17 @@
  },
  {
   "address": "0x58A7E0",
-  "symbol": "?Add_Object@DynamicWindowInterface@@QAEXPAVDynamicWindowRenderObjectClass@@H@Z",
+  "symbol": "?Add_Object@DynamicWindowInterface@@QAEXPAVRenderObjectDynamicWindow@@H@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowInterface (was DynamicWindowInterfaceClass) lands in 10 of 24 slots, chance 1.2e-19 (proven)",
   "kind": "function",
-  "replaces": "?Add_Object@DynamicWindowInterfaceClass@@QAEXPAVDynamicWindowRenderObjectClass@@H@Z"
+  "replaces": "?Add_Object@DynamicWindowInterfaceClass@@QAEXPAVRenderObjectDynamicWindow@@H@Z"
  },
  {
   "address": "0x58A830",
-  "symbol": "?Remove_Object@DynamicWindowInterface@@QAEXPAVDynamicWindowRenderObjectClass@@@Z",
+  "symbol": "?Remove_Object@DynamicWindowInterface@@QAEXPAVRenderObjectDynamicWindow@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowInterface (was DynamicWindowInterfaceClass) lands in 10 of 24 slots, chance 1.2e-19 (proven)",
   "kind": "function",
-  "replaces": "?Remove_Object@DynamicWindowInterfaceClass@@QAEXPAVDynamicWindowRenderObjectClass@@@Z"
+  "replaces": "?Remove_Object@DynamicWindowInterfaceClass@@QAEXPAVRenderObjectDynamicWindow@@@Z"
  },
  {
   "address": "0x58A950",
@@ -27144,6 +27146,13 @@
   "evidence": "thunk order (FS, run 2026-12-04): class InventoryInterface (was UIInvClass) lands in 3 of 7 slots, chance 7.4e-07 (proven)",
   "kind": "function",
   "replaces": "?Unknown_5A06C0@UIInvClass@@QAEXPAVSlotDataGadget@@@Z"
+ },
+ {
+  "address": "0x5A06C0",
+  "symbol": "?Try_Drop@InventoryInterface@@QAEXPAVSlotDataGadget@@@Z",
+  "evidence": "builder name (NAME 2, UE, run 2026-12-11b): when drag is allowed, no dialog is busy and the view drags our SlotDrag, Handle_Drop(gadget) then the drag cancelled; the slot event 0x59FE30 inlines it; thunk order not testable (no slot name to vary)",
+  "kind": "function",
+  "replaces": "?Unknown_5A06C0@InventoryInterface@@QAEXPAVSlotDataGadget@@@Z"
  },
  {
   "address": "0x5A0740",
@@ -38880,5 +38889,145 @@
   "symbol": "??0GadgetSliderEvent@@QAE@H@Z",
   "evidence": "thunk order (IMT, run 2026-12-09): NEAR its slot, and the default form misses it (tryname); `mov eax, ecx; mov ecx, [esp+4]; mov [eax], ecx; ret 4`; gd_slider.obj's last function",
   "kind": "function"
+ },
+ {
+  "address": "0x514990",
+  "symbol": "??1?$RefCountPtr@VSceneClass@@@@QAE@XZ",
+  "evidence": "thunk order (RD1, run 2026-12-11b): tryname.py --name lands it near slot 0x403012, chance of a false near hit 0.00012; the decorated name is our objects' own",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VRefCountClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x5C40C0",
+  "symbol": "??1?$RefCountPtr@VSimpleSceneClass@@@@QAE@XZ",
+  "evidence": "thunk order (RD1, run 2026-12-11b): tryname.py --name lands it near slot 0x402DB0, chance of a false near hit 0.00031; the decorated name is our objects' own",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VSceneClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x584F90",
+  "symbol": "?_Construct@std@@YAXPAPAVFontSys@@ABQAV2@@Z",
+  "evidence": "thunk order (RD1, run 2026-12-11b): tryname.py --name lands it near slot 0x40DEEF, chance of a false near hit 0.00037; the decorated name is our objects' own",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAPAVRenderObjClass@@ABQAV2@@Z"
+ },
+ {
+  "address": "0x54B540",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VSkillInfoPanelInterface@@@@PAVSkillInfoPanelInterface@@@Z",
+  "evidence": "thunk order (RD1, run 2026-12-11b): tryname.py --name lands it near slot 0x4151CC, chance of a false near hit 0.00018; the decorated name is our objects' own",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VInterfaceMemberClass@@@@PAVInterfaceMemberClass@@@Z"
+ },
+ {
+  "address": "0x54B570",
+  "symbol": "??1?$RefCountPtr@VSkillInfoPanelInterface@@@@QAE@XZ",
+  "evidence": "thunk order (RD1, run 2026-12-11b): tryname.py --name lands it near slot 0x405A88, chance of a false near hit 0.00031; the decorated name is our objects' own",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VInterfaceMemberClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x7B6BD0",
+  "symbol": "??0GutterRadarClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VInterfaceSceneClass@@@@@Z",
+  "evidence": "thunk order: slot 0x417931 NEAR with RefCountPtr<InterfaceSceneClass>, the SimpleSceneClass form misses (tryname, TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "??0GutterRadarClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VSimpleSceneClass@@@@@Z"
+ },
+ {
+  "address": "0x7B58F0",
+  "symbol": "?Add_To_Scene@GutterDataClass@@UAE_NABV?$RefCountPtr@VInterfaceSceneClass@@@@@Z",
+  "evidence": "thunk order: slot 0x411554 NEAR with RefCountPtr<InterfaceSceneClass>, the SimpleSceneClass and SceneClass forms miss (tryname, TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Add_To_Scene@GutterDataClass@@UAE_NABV?$RefCountPtr@VSimpleSceneClass@@@@@Z"
+ },
+ {
+  "address": "0x598A10",
+  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VAvatarClass@@@@PAVAvatarClass@@@Z",
+  "evidence": "ui_group.obj's instance (IM6 2026-12-11): thunk 0x40923C; its 8 callers wrap Get_Avatar_Object (a Get function: ref_ptr.h's Create_Get) and their unwinds destroy a RefCountPtr<AvatarClass> (0x40D864); Create_NEW<AvatarClass> is an earlier object's",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VAvatarClass@@@@PAVAvatarClass@@@Z"
+ },
+ {
+  "address": "0x6DA8D0",
+  "symbol": "?Create_Peek@@YA?AV?$RefCountPtr@VSimpleSceneClass@@@@PAVSimpleSceneClass@@@Z",
+  "evidence": "thunk order: slot 0x40D828 NEAR as Create_Peek<SimpleSceneClass>, the SceneClass / InterfaceSceneClass / RefCountClass forms miss (tryname, TO1 2026-12-11); interface_scene.obj's 0x6DA760 passes its result straight to 0x6DB330; Create_Peek<SceneClass> is mainview.obj's 0x514960",
+  "kind": "function",
+  "replaces": "?Create_Peek@@YA?AV?$RefCountPtr@VSceneClass@@@@PAVSceneClass@@@Z"
+ },
+ {
+  "address": "0x6DB330",
+  "symbol": "?Render@InterfaceStaticSortListClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "evidence": "thunk order: slot 0x40187F NEAR with RefCountPtr<SimpleSceneClass>, the SceneClass and InterfaceSceneClass forms miss (tryname, TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Render@InterfaceStaticSortListClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
+ },
+ {
+  "address": "0x6DC8F0",
+  "symbol": "?Render@InterfaceRenderClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "evidence": "0x6DB330 passes its RefCountPtr<SimpleSceneClass> reference straight through (no conversion temporary); the method name is not on the thunk order in either type (TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Render@InterfaceRenderClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
+ },
+ {
+  "address": "0x6DC7C0",
+  "symbol": "?Render@PIPSceneStruct@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "evidence": "0x6DC8F0 passes its scene reference straight through as 0x6DB330 does; the method name is not on the thunk order in either type (TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Render@PIPSceneStruct@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
+ },
+ {
+  "address": "0x514450",
+  "symbol": "?Set_Land_Dirty@MainViewClass@@QAEXXZ",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_514450@MainViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x802900",
+  "symbol": "?Set_Done@ScriptedMovieViewClass@@QAEXXZ",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_802900@ScriptedMovieViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x54A860",
+  "symbol": "?Select_Skill@AttributeSkillsInterface@@QAEXH@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_54A860@AttributeSkillsInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x790C70",
+  "symbol": "?Clear_Personalities@PersonalityManagerClass@@QAEXXZ",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_790C70@PersonalityManagerClass@@QAEXXZ"
+ },
+ {
+  "address": "0x568910",
+  "symbol": "?Release_Active_Combo@ChatPanelInterface@@QAEXXZ",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_568910@ChatPanelInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x750B30",
+  "symbol": "?Update_Sector_Sound@SpaceClientClass@@QAEXM@Z",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_750B30@SpaceClientClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x67B750",
+  "symbol": "?Remove_Scene_Lights@CharacterViewClass@@QAEXXZ",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_67B750@CharacterViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x67BB90",
+  "symbol": "?Remove_Platform_Lights@CharacterViewClass@@QAEXXZ",
+  "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
+  "kind": "function",
+  "replaces": "?Unknown_67BB90@CharacterViewClass@@QAEXXZ"
  }
 ]

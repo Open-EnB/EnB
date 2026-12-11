@@ -114,7 +114,7 @@ void DynamicWindowAnimationDataClass::Load(INIClass &ini, const char *section)
 }
 
 BackgroundDynamicWindow::BackgroundDynamicWindow(const std::string &name, unsigned int flags) :
-	DynamicWindowRenderObjectClass(flags),
+	RenderObjectDynamicWindow(flags),
 	AnimCombo(NULL),
 	AnimX(NULL),
 	AnimY(NULL)
@@ -204,7 +204,7 @@ void BackgroundDynamicWindow::Set_Contents(const RefCountPtr<DynamicWindowElemen
 
 void BackgroundDynamicWindow::Set_Min_Size(const Vector2 &min_size)  // NAME 2 builder [min_size 2]
 {
-	DynamicWindowRenderObjectClass::Set_Min_Size(min_size);
+	RenderObjectDynamicWindow::Set_Min_Size(min_size);
 	if (Contents) {
 		if (!AnimationData) {
 			Contents->Set_Min_Size(min_size);
@@ -236,7 +236,7 @@ Vector2 BackgroundDynamicWindow::Get_Min_Size() const  // NAME 2 builder
 
 void BackgroundDynamicWindow::Layout(const Vector2 &position, const Vector2 &size)  // NAME 2 builder [position 2, size 2]
 {
-	DynamicWindowRenderObjectClass::Layout(position, size);
+	RenderObjectDynamicWindow::Layout(position, size);
 	if (Contents) {
 		Vector2 contents_position = position;
 		Vector2 contents_size = size;
@@ -256,7 +256,7 @@ DynamicWindowContainerClass *BackgroundDynamicWindow::Get_Container()  // NAME 2
 
 void BackgroundDynamicWindow::Add_Scene(SceneClass *scene)  // NAME 2 builder [scene 2]
 {
-	DynamicWindowRenderObjectClass::Add_Scene(scene);
+	RenderObjectDynamicWindow::Add_Scene(scene);
 	if (Contents) {
 		Contents->Add_Scene(scene);
 	}
@@ -264,7 +264,7 @@ void BackgroundDynamicWindow::Add_Scene(SceneClass *scene)  // NAME 2 builder [s
 
 void BackgroundDynamicWindow::Remove_Scene()  // NAME 2 builder
 {
-	DynamicWindowRenderObjectClass::Remove_Scene();
+	RenderObjectDynamicWindow::Remove_Scene();
 	if (Contents) {
 		Contents->Remove_Scene();
 	}
@@ -272,7 +272,7 @@ void BackgroundDynamicWindow::Remove_Scene()  // NAME 2 builder
 
 void BackgroundDynamicWindow::Set_Sort_Level(int level)  // NAME 2 builder [level 2]
 {
-	DynamicWindowRenderObjectClass::Set_Sort_Level(level);
+	RenderObjectDynamicWindow::Set_Sort_Level(level);
 	if (Contents) {
 		int contents_level = level;
 		if (AnimationData) {
@@ -284,7 +284,7 @@ void BackgroundDynamicWindow::Set_Sort_Level(int level)  // NAME 2 builder [leve
 
 void BackgroundDynamicWindow::Set_Position(const Vector2 &position)  // NAME 2 builder [position 2]
 {
-	DynamicWindowRenderObjectClass::Set_Position(position);
+	RenderObjectDynamicWindow::Set_Position(position);
 	if (Contents) {
 		Contents->Set_Position(position);
 	}
@@ -406,5 +406,5 @@ Vector2 BackgroundDynamicWindow::Fit_Size(const Vector2 &position, const Vector2
 **	Create_NEW<DynamicWindowAnimationDataClass> 0x517060 and AutoPoolClass<HAnimComboDataClass,256>'s
 **	allocator 0x5170F0. Get 0x515AB0 exact (its 'Use' name a named std::string); the data's
 **	implicit destructor 0x515E20 matches; declaring an empty destructor adds a 6-byte own-vtable store.
-**	The direct calls of the base's slots are qualified calls (DynamicWindowRenderObjectClass::...).
+**	The direct calls of the base's slots are qualified calls (RenderObjectDynamicWindow::...).
 */

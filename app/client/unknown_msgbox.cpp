@@ -245,14 +245,14 @@ void DialogBoxInterface::Deactivate()
 		}
 		Window->Remove_Scene();
 		HideOnKey = false;
-		if (!Queue.empty()) {
-			ViewUnknown34MessageStruct *message = Queue.front();
-			Queue.pop();
-			if (message) {
-				Unknown_588A70(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
-				delete message;
-				return;
-			}
+		ViewUnknown34MessageStruct *message = Pop_Message();	// NAME 2 builder [message 2]: the next queued box
+		if (message) {
+			Unknown_588A70(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
+			delete message;
+			return;
+
+
+
 		}
 		Type[0] = 0;
 	}
@@ -343,7 +343,7 @@ void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, con
 // 0x588DC0
 void DialogBoxInterface::Set_Message_Text(const char *text, int width)
 {
-	RefCountPtr<FontSys> first = Ref_Cast<FontSys>(((DynamicWindowRenderObjectClass *)Headers[0])->Get_Render_Object());  // NAME 2 builder
+	RefCountPtr<FontSys> first = Ref_Cast<FontSys>(((RenderObjectDynamicWindow *)Headers[0])->Get_Render_Object());  // NAME 2 builder
 	RefCountPtr<Font32Bit> *font = &first->Font;	// (FontSys::Font held as a RefCountPtr: the client loads the font before the text through a local)
 	SplitStringFontClass split(*font, text, (float)width, 0);	// NAME 2 builder
 	INIClass ini("dialogbox.ini");
@@ -351,7 +351,7 @@ void DialogBoxInterface::Set_Message_Text(const char *text, int width)
 	unsigned int i;
 	for (i = 0; i < count; i++) {
 		if (Headers[i]) {
-			RefCountPtr<FontSys> line = Ref_Cast<FontSys>(((DynamicWindowRenderObjectClass *)Headers[i])->Get_Render_Object());  // NAME 2 builder
+			RefCountPtr<FontSys> line = Ref_Cast<FontSys>(((RenderObjectDynamicWindow *)Headers[i])->Get_Render_Object());  // NAME 2 builder
 			line->Change_Text(split.Get(i), 0);
 			Headers[i]->Invalidate();
 		} else {

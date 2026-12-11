@@ -128,7 +128,7 @@ Vector3 Unknown714E10Struct::Get_Velocity(unsigned int time)
 void Unknown714E10Struct::Set_Transform(unsigned int time, const Matrix3D &transform)
 {
 	Position = transform.Get_Translation();
-	Orientation = Build_Quaternion(transform);
+	Set_Orientation(time, Build_Quaternion(transform));
 	Time = time;
 }
 

@@ -1242,15 +1242,15 @@ void StarbaseViewClass::Unknown_6A0540()
 // (the offset through a Matrix3D of dir, right, up with a zero position, mainview.cpp 0x50F1B0's form: operator * computes Z, Y, X and VC6 folds the + 0)
 void StarbaseViewClass::Unknown_6A0590(const char *name)
 {
-	if (Unknown68) {
-		Unknown68->Unknown00->Remove();
-	}
-	if (RKey) {
-		RKey->Remove();
-	}
-	if (RCamera) {
-		RCamera->Remove();
-	}
+	Unknown_6A0540();
+
+
+
+
+
+
+
+
 	{Vector3 color(0.0f, 0.0f, 0.0f);
 	Unknown68->Load_Settings(name, color);
 	color.X = Unknown68->Unknown10.X; color.Y = Unknown68->Unknown10.Y; color.Z = Unknown68->Unknown10.Z;

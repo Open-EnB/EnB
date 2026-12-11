@@ -199,7 +199,7 @@ bool UDPConnectionClass::Get_Stats(float *out_rate, float *in_rate, float *round
 }
 
 
-unsigned int UDPConnectionClass::Get_Remote_IP()  // NAME 2 builder
+unsigned long UDPConnectionClass::Get_Remote_IP()  // NAME 5 thunk probable (TCP slot 0x8299D0: UAEKXZ); was unsigned int
 {
 	if (Con) {
 		return(Con->Ip_);

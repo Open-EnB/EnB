@@ -13,7 +13,7 @@ class GadgetClass;
 class DynamicWindowClass;
 class Vector2;
 class DynamicWindowElement;
-class DynamicWindowRenderObjectClass;
+class RenderObjectDynamicWindow;
 class DynamicWindowGadgetClass;
 class RenderObjClass;
 
@@ -34,10 +34,10 @@ public:
 	virtual void Add_Gadget(GadgetClass *gadget, int arg1, int arg2);						// 0x58AA60  // NAME 3 agree qwen+sonnet; was Unknown84_08: neutral (D10)
 	virtual void Unknown84_0C(GadgetClass *gadget);											// 0x58AD00  // NAME 1: neutral (D10)
 	virtual int Get_Next_Gadget_Id();																// 0x58AD80  // NAME 3 agree qwen+sonnet; was Unknown84_10: neutral (D10)
-	RefCountPtr<RenderObjClass> Get_Render_Object();										// 0x58A530 (MainWindow's +0x08, or NULL; dynamic_window_move.cpp's 0x51A9C0)  // NAME 3 agree qwen+sonnet: DynamicWindowRenderObjectClass's
+	RefCountPtr<RenderObjClass> Get_Render_Object();										// 0x58A530 (MainWindow's +0x08, or NULL; dynamic_window_move.cpp's 0x51A9C0)  // NAME 3 agree qwen+sonnet: RenderObjectDynamicWindow's
 	void Add_Object(DynamicWindowElement *object, int row_index);						// 0x58A670 (FAIL_IF '!object'; MainWindow's)  // NAME 1 [Add_Object, object, row_index]: DynamicWindowClass's
-	void Remove_Object(DynamicWindowRenderObjectClass *object);							// 0x58A6C0 (FAIL_IF '!object'; MainWindow's Remove_Child; its Create_Peek 0x58B490 is the render object's, thunk 0x413043 on order, shared with gd_dynamicwindow.cpp's constructor 0x6689C0)  // NAME 1 [Remove_Object, object]: DynamicWindowClass's
-	void Add_Object(DynamicWindowRenderObjectClass *object, int row_index);					// 0x58A7E0 (FAIL_IF '!object'; MainWindow's)  // NAME 1 [the overload's type]: DynamicWindowClass's
+	void Remove_Object(RenderObjectDynamicWindow *object);							// 0x58A6C0 (FAIL_IF '!object'; MainWindow's Remove_Child; its Create_Peek 0x58B490 is the render object's, thunk 0x413043 on order, shared with gd_dynamicwindow.cpp's constructor 0x6689C0)  // NAME 1 [Remove_Object, object]: DynamicWindowClass's
+	void Add_Object(RenderObjectDynamicWindow *object, int row_index);					// 0x58A7E0 (FAIL_IF '!object'; MainWindow's)  // NAME 1 [the overload's type]: DynamicWindowClass's
 	void Remove_Object(DynamicWindowClass *object);										// 0x58A830 (FAIL_IF '!object'; MainWindow's Remove_Child; its Create_Peek 0x58B420 is the object's own, not 0x518170's DynamicWindowElement one: DynamicWindowClass by the thunk order, probable)  // NAME 1 [the overload's type]: DynamicWindowClass's
 	void Add_Element(const RefCountPtr<DynamicWindowElement> &element, int row_index);	// 0x58A950 (FAIL_IF '!MainWindow'; MainWindow's Add_Element)  // NAME 1 [Add_Element, element, row_index]: DynamicWindowClass's
 	void Remove_All(bool recursive);														// 0x58A9A0 (FAIL_IF '!MainWindow'; MainWindow's Remove_All)  // NAME 1 [Remove_All, recursive]: DynamicWindowClass's

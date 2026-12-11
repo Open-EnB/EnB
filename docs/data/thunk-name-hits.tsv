@@ -3156,3 +3156,11 @@ n6c1	0x402112	0x73FAF0	??_GReportList@@UAEPAXI@Z		t2-class	Unknown8CClass -> Rep
 n6c1	0x40A286	0x73FB20	??1ReportList@@UAE@XZ		t2-class	Unknown8CClass -> ReportList; combo 4/4, expected false 8e-06	near	6234-6245	6239-6244	6240	1	0.00037	4	0	1
 n6c1	0x40DEB3	0x73FAF0	??_EReportList@@UAEPAXI@Z		t2-class	Unknown8CClass -> ReportList; combo 4/4, expected false 8e-06	near	7820-7820	7820-7820	7820	1	0.00012	4	0	1
 n6c1	0x4172B5	0x73FA60	??0ReportList@@QAE@XZ		t2-class	Unknown8CClass -> ReportList; combo 4/4, expected false 8e-06	near	13484-13486	13484-13486	13485	1	0.00018	4	0	1
+c19	0x401956	0x51CF30	?Set_Position@RenderObjectDynamicWindow@@UAEXABVVector2@@@Z	?Set_Position@DynamicWindowRenderObjectClass@@UAEXABVVector2@@@Z	c19	class rename C19	near	377-380	377-380	377	1	0.00024	5	0	1
+c19	0x4040B6	0x51C9A0	??_GRenderObjectDynamicWindow@@UAEPAXI@Z	??_GDynamicWindowRenderObjectClass@@UAEPAXI@Z	c19	class rename C19	near	2084-2090	2084-2088	2085	1	0.00031	5	0	1
+c19	0x40E78C	0x51CC10	?Layout@RenderObjectDynamicWindow@@UAEXABVVector2@@0@Z	?Layout@DynamicWindowRenderObjectClass@@UAEXABVVector2@@0@Z	c19	class rename C19	near	8000-8001	8000-8001	8000	1	0.00024	5	0	1
+c19	0x4112B6	0x51C9D0	??1RenderObjectDynamicWindow@@UAE@XZ	??1DynamicWindowRenderObjectClass@@UAE@XZ	c19	class rename C19	near	9584-9585	9584-9585	9585	1	0.00012	5	0	1
+c19	0x411D24	0x532B10	??1?$RefCountPtr@VRenderObjectDynamicWindow@@@@QAE@XZ	??1?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@QAE@XZ	c19	class rename C19	near	10004-10011	10004-10009	10007	1	0.00037	1	0	1
+c19	0x41621B	0x6689C0	??0DynamicWindowGadgetClass@@QAE@PAVRenderObjectDynamicWindow@@II_N@Z	??0DynamicWindowGadgetClass@@QAE@PAVDynamicWindowRenderObjectClass@@II_N@Z	c19	class rename C19	near	12799-12802	12799-12802	12801	1	0.00024	2	0	1
+c19	0x41761B	0x668860	??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VRenderObjectDynamicWindow@@@@II_N@Z	??0DynamicWindowGadgetClass@@QAE@ABV?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@II_N@Z	c19	class rename C19	near	13630-13635	13632-13635	13634	1	0.00024	2	0	1
+c19	0x417B16	0x51C9A0	??_ERenderObjectDynamicWindow@@UAEPAXI@Z	??_GDynamicWindowRenderObjectClass@@UAEPAXI@Z	c19	class rename C19	near	13827-13828	13827-13828	13828	1	0.00012	5	0	1

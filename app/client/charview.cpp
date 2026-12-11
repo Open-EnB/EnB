@@ -642,7 +642,7 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 	if (ViewRObjs[type] == NULL) {
 		return;
 	}
-	int i;
+
 	switch (type) {
 		case 0:
 			Unknown1C->Remove_Render_Object(ViewRObjs[type]);
@@ -651,24 +651,24 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 			BackdropScene->Remove_Render_Object(ViewRObjs[type]);
 			break;
 		case 4:
-			for (i = 0; i < 2; i++) {
-				if (PlatformLights[i]) {
-					PlatformLights[i]->Remove();
-					PlatformLights[i]->Release_Ref();
-					PlatformLights[i] = NULL;
-				}
-			}
+			Remove_Platform_Lights();
+
+
+
+
+
+
 			Unknown084->Remove_Render_Object(ViewRObjs[type]);
 			break;
 		case 1:
 		case 2:
-			for (i = 0; i < 2; i++) {
-				if (SceneLights[i]) {
-					SceneLights[i]->Remove();
-					SceneLights[i]->Release_Ref();
-					SceneLights[i] = NULL;
-				}
-			}
+			Remove_Scene_Lights();
+
+
+
+
+
+
 			Unknown06C->Remove_Render_Object(ViewRObjs[type]);
 			break;
 	}
@@ -869,10 +869,10 @@ void CharacterViewClass::Unknown_67B120()
 // 0x67B1A0
 void CharacterViewClass::Play_Music(const char *name)
 {
-	if (MusicSound) {
-		MusicSound->Stop(true);
-		MusicSound->Release_Ref(); MusicSound = NULL;
-	}
+	Stop_Music();
+
+
+
 	MusicSound = SoundLibrary::Play_2D_Sound(name, 1);
 	if (MusicSound) {
 		MusicSound->Set_Loop_Count(0);
@@ -1126,7 +1126,7 @@ void CharacterViewClass::Unknown_67B5C0()
 
 
 // 0x67B750
-void CharacterViewClass::Unknown_67B750()
+void CharacterViewClass::Remove_Scene_Lights()
 {
 	for (int i = 0; i < 2; i++) {
 		if (SceneLights[i]) {
@@ -1146,13 +1146,13 @@ void CharacterViewClass::Unknown_67B7A0(int set)
 	float intensity[2] = { 3.0f, 1.0f };
 	float back_intensity[2] = { 1.0f, 1.0f };
 	if (Unknown06C) {
-		for (int i = 0; i < 2; i++) {
-			if (SceneLights[i]) {
-				SceneLights[i]->Remove();
-				SceneLights[i]->Release_Ref();
-				SceneLights[i] = NULL;
-			}
-		}
+		Remove_Scene_Lights();
+
+
+
+
+
+
 		SceneLights[0] = new LightClass(LightClass::DIRECTIONAL);
 		SceneLights[0]->Set_Intensity(intensity[set]);
 		SceneLights[0]->Set_Force_Visible(true);
@@ -1177,7 +1177,7 @@ void CharacterViewClass::Unknown_67B7A0(int set)
 }
 
 // 0x67BB90
-void CharacterViewClass::Unknown_67BB90()
+void CharacterViewClass::Remove_Platform_Lights()
 {
 	for (int i = 0; i < 2; i++) {
 		if (PlatformLights[i]) {
@@ -1192,13 +1192,13 @@ void CharacterViewClass::Unknown_67BB90()
 void CharacterViewClass::Unknown_67BBE0()
 {
 	if (Unknown084) {
-		for (int i = 0; i < 2; i++) {
-			if (PlatformLights[i]) {
-				PlatformLights[i]->Remove();
-				PlatformLights[i]->Release_Ref();
-				PlatformLights[i] = NULL;
-			}
-		}
+		Remove_Platform_Lights();
+
+
+
+
+
+
 		PlatformLights[0] = new LightClass(LightClass::DIRECTIONAL);
 		PlatformLights[0]->Set_Intensity(1.0f);
 		PlatformLights[0]->Set_Force_Visible(true);

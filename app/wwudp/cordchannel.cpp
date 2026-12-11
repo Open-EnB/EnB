@@ -42,7 +42,7 @@ CordChannel::CordChannel()	// 0x84DFC0
 // 0x84E170: the members' constructors, then the copy.
 CordChannel::CordChannel(const CordChannel &other)
 {
-	Copy(other);
+	*this = other;
 }
 
 // 0x84E230

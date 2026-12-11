@@ -157,7 +157,7 @@ void DeltaInterpolator::Set(float value, const DurationClass &time)
 void DeltaInterpolator::Set_Change(float change, const DurationClass &time)
 {
 	G_ASSERT(_finite(change));
-	if (ChangePerTick.Value != change) {
+	if (Get_Change() != change) {
 		Set(Get_Value(time), change, time);
 	}
 }
