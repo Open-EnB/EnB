@@ -693,8 +693,8 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;	// device (D302): dead-read x2, holds 0x850FD0
 }
 
-// CordCon::Cord_Get(const unsigned char *in, unsigned short *value): CordCon's static member (cordcon.h)
-// CordCon::Cord_Get(const unsigned char *in, uint32 *value): CordCon's static member (cordcon.h)
+// CordCon::Cord_Get(const unsigned char *in, unsigned short *value): declared in cordcon.h
+// CordCon::Cord_Get(const unsigned char *in, uint32 *value): declared in cordcon.h
 
 // 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
 // Each header field is read, then swapped in place (Kettler's wnet idiom: the ntohs / ntohl arguments in eax); the fragment bit is a bit8 of its own, so the flags byte stays in cl over the channel-adding loop.
@@ -1943,9 +1943,9 @@ bit8 CordCon::getHighestPriorityMessage(int &channel, int &index, const Xtime &t
 // and called by no one (buildMsgHeader 0x854FC0 and examinePacket 0x8514D0 have the same code
 // inline). A size or channel takes 1 byte below 0x80, else 2 with the top bit set; a sequence
 // number 2 bytes below 0x8000, else 4 with the top bit set. Each returns the bytes it wrote or
-// read. __stdcall: the client's `ret 8`. CordCon's static members (cordcon.h): bytes as free
-// functions (no `this`), handlePacket 0x851AE0 closer (residue 6 -> 4, 5 with the byte Cord_Put, cg1 2026-12-05); the thunk
-// order does not tell free from member (.work/run-2026-12-04-evening/cg1/report.md).
+// read. Both readers use CordCon's default member convention. The sequence reader's output-pointer
+// load falls between ntohs and the 16-bit mask at 0x854C90. The 0x854C20 reader keeps its exact body.
+// The writers use __stdcall. All four helpers pop their two stack arguments with ret 8.
 int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned short value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (value < 0x80) {
@@ -1966,7 +1966,7 @@ int __stdcall CordCon::Cord_Put(unsigned char *out, uint32 value)	// NAME 2 buil
 	return 4;
 }
 
-int __stdcall CordCon::Cord_Get(const unsigned char *in, unsigned short *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
+int CordCon::Cord_Get(const unsigned char *in, unsigned short *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (*in < 0x80) {
 		*value = *in;
@@ -1977,9 +1977,9 @@ int __stdcall CordCon::Cord_Get(const unsigned char *in, unsigned short *value)	
 	return 2;
 }
 
-// NOT EXACT (0x854C90, 0.84, explain.py: order-only): the client loads `value` between the call and the 0xFFFF mask
-// of the short branch, ours after the mask (12 forms tried: attempts.py show 0x854C90). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-int __stdcall CordCon::Cord_Get(const unsigned char *in, uint32 *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
+// 0x854C90: the short encoding widens the 16-bit result after ntohs. DEAD in retail: the incremental
+// link kept this out-of-line copy. The client uses the reader through inlining (callcount 2026-12-05).
+int CordCon::Cord_Get(const unsigned char *in, uint32 *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (*in < 0x80) {
 		unsigned short v = *(const unsigned short *)in; v = ntohs(v); *value = v;
