@@ -1845,7 +1845,7 @@ bool ScriptedMovieViewClass::Add_Camera(ScriptedMovieLineClass *params)
 			camera.RenderObject = robj;
 			param = params->Unknown_7FFDC0();
 			if (param != NULL) {
-				Vector2 fov; fov.X = DEG_TO_RADF(atof(param));	// the client's frame: fov.X at +0 and fov.Y's never-written slot at +4 (the camera takes it whole)
+				Vector2 fov; fov.X = DEG_TO_RADF(atof(param));	// the client's frame: fov.X at +0 and fov.Y's never-written slot at +4 (the camera takes it whole)  // NAME 2 builder: the field of view read from the script
 				param = params->Unknown_7FFDC0();
 				FAIL_IF((param == NULL) && "User error: Add_Camera: Need Y view plane") {return(false);}
 				fov.Y = DEG_TO_RADF(atof(param));
