@@ -493,8 +493,8 @@ bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass *
 	strcpy(name, base_name);
 	strcat(name, "_R");
 	char *suffix = &name[strlen(name) - 1];
-	bool found = false;
-	SplineEntryClass *entry = Find(name);
+	bool found = false;	// NAME 2 builder
+	SplineEntryClass *entry = Find(name);	// NAME 2 builder
 	if (entry != NULL) {
 		*r = entry->Get_Curve();
 		found = true;
