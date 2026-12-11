@@ -29858,8 +29858,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hdr` | `app/wwudp/cordcon.cpp:2031` | builder: the datagram's header |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:2105` | builder: the sequence number being acked |
 | 2 | `any` | `app/wwudp/cordcon.cpp:2122` | builder: an ack was taken off the list |
-| 2 | `missing` | `app/wwudp/cordcon.cpp:2160` | builder: a resend request's sequence number |
-| 2 | `at` | `app/wwudp/cordcon.cpp:2178` | builder: the write position after the header |
+| 2 | `sequence_out` | `app/wwudp/cordcon.cpp:2136` | builder: ACK_THROUGH sequence field after the channel index |
+| 2 | `missing` | `app/wwudp/cordcon.cpp:2161` | builder: a resend request's sequence number |
+| 2 | `at` | `app/wwudp/cordcon.cpp:2179` | builder: the write position after the header |
 | 2 | `cordcon.h` | `app/wwudp/cordcon.h:41` | d24: header name assumed from the client's cordcon.cpp |
 | 2 | `CORD_FRAGMENT_SIZE` | `app/wwudp/cordcon.h:54` | the fragment size in write 0x850C70 / examinePacket |
 | 2 | `CordHeader` | `app/wwudp/cordcon.h:59` | what it is (the client has no name) |

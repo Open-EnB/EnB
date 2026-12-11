@@ -964,7 +964,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// device (D302): inline-helper, holds 0x8551F0 (no client address; without it residue 2 -> 31 written directly, 26 through a byte local or memcpy, either byte of the tail, N9 2026-12-05: attempts.py show 0x8551F0)  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
+inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// device (D302): inline-helper, holds 0x8551F0 (no client address; writing the quality byte directly changes the masked residue from 0 to 31)  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
 
 // 0x851AE0: process a received datagram, its acknowledgments and its message blocks.
 bit8 CordCon::handlePacket(unsigned char *data, int datalen)
@@ -2090,7 +2090,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT: order (masked residue 2, registers masked 0: after the inlined remove(k) the client reloads this before k; 31 with the quality byte written directly (`out[at++] = ...`), the client's inline budget then calls ArrayList::get out of line where ours inlines it; 49 before `bit8 any = FALSE;` after k and n, wlib's boolean). The quality byte goes through the byte Cord_Put (fb1's lead, 2026-12-04; a CordCon static member, cg1 2026-12-05). fb1's ten loop forms on the 2 rows: attempts.py show 0x8551F0
+// 0x8551F0: write the datagram header, quality byte, acknowledgments and resend requests.
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");
@@ -2133,7 +2133,8 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 			if (any) {
 				list[pos++] = ACK_THROUGH;
 				pos += Cord_Put(list + pos, (unsigned short)c->Index);
-				pos += Cord_Put(list + pos, (uint32)(c->Expected - 2));
+				unsigned char *sequence_out = list + pos;	// NAME 2 builder: ACK_THROUGH sequence field after the channel index
+				pos += Cord_Put(sequence_out, (uint32)(c->Expected - 2));
 				acks++;
 				entries++;
 			}
