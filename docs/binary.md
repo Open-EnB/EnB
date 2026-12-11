@@ -134,8 +134,8 @@ among the recompiled objects, the update probably closed new registrations (infe
 | the thunk table's last 7 slots, 0x41962D-0x41964B | the five DirLock constructors (`...@@QAE@HPBD_JUUnknown_DirLockStruct@@H@Z` etc.), 0x8667A0 and 0x60A060; the first six also have an older thunk inside the table (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7) | new symbols appended by the update: the constructors' decorated names changed (a signature change), their old symbols' thunks left in place pointing at the same addresses. These six are the only targets with two thunks that are not deleting destructors |
 
 With seven thunks appended, the full link's table ended at 0x41962D, and 0x41962D + 0x10000 rounded up to 16 is
-the first app slot 0x429630: consistent with a 64 KB thunk reserve (7 to 9 appended thunks fit that reading; not
-verified against a link of ours).
+the first app slot 0x429630: a 64 KB thunk reserve, verified by the two-stage link (§5.15, 2026-12-10: its stage-1
+table without the update's `copy<long *>` ends at 0x41962D, and its first app slot is 0x429630).
 
 **What it implies.** The code bytes come from the final sources (the update recompiled the changed objects; no
 older source state is needed for any function's bytes). Placement is the cost:
@@ -1307,6 +1307,34 @@ recompiled in a changed form and linked again over the `.ilk`):
 - The update rewrites the map. LINK compares the objects' time stamps at a second's resolution: an object rewritten
   in the second of the previous link is not seen as changed (the update then changes nothing).
 
+**Step 1 for `.text` (2026-12-10, `inclink.py --text`).** The same synthetic program with functions of chosen
+sizes (inline-asm nops, no automatic inlining; template instances through a pointer), one or two objects recompiled:
+- *Positional, as `.data`*: the new object's i-th function (its section order; template instances after the
+  object's own functions) takes the old object's i-th slot when its size S fits the slot (S <= slot, no up16(S + S/4):
+  a 48-byte function grown to 56 and to 64 stayed in its 64-byte slot, short of the rule). A function dropped moves
+  every later one a slot back (the old a3 landed in a2's slot); one added before the end moves the later ones on (the
+  new a4 took a_entry's slot); a renamed function (new decorated name) is just the i-th function.
+- *A miss* (S > slot, or no old slot left) frees the slot and goes **first fit**: the lowest free block of S bytes from
+  the start of the app region, 16-aligned, not the smallest (an 80-byte function took a 96-byte pad before an 80-byte
+  one; a 48-byte one a 64-byte pad before a 48-byte one). Free blocks: every contribution's pad (up16 of its code end
+  to its slot end), the rest of a slot a shorter function took, and the slots freed so far, adjacent ones merged (a
+  function that missed its slot took its own freed slot together with the pad before it; a later function of the
+  object took an earlier one's freed slot). Nothing large enough: behind the library code (the reserve), outside the
+  app region.
+- *Order*: the recompiled objects in reverse command-line order (q.obj's miss took the first pad before a.obj's,
+  whichever was compiled first), each object's functions in section order. A template instance an unchanged earlier
+  object contributes stays that object's (the recompiled object's copy takes no place).
+- *Old bytes do not survive*: freed slots and slot rests are int3 (stage-1 bodies marked with `F1` bytes: 32 runs in
+  stage 1, none after the update).
+- *Thunks*: a moved function's thunk is retargeted; a new decorated name gets a thunk appended to the table, the
+  update's new names in reverse order (a5 before a4); an old name no function has any more keeps its thunk and target
+  (the renamed function's old thunk still points at its address: §5's six doubled DirLock / Packet_0074 thunks).
+
+Read on the client: ui_registration's run is the positional rule (its long slots from 0x60A090 on are today's
+functions one index on from the old ones, behind the one new name `copy<long *>` at 0x60A060, the update's last
+thunk); its guests from 0x4297A0 are its misses, placed first fit; main.obj (0x444240, before it on the command line)
+was processed after it, so main.obj's hole at 0x444390 was not yet free for them (§5's table).
+
 **Step 2: stage 1's ui_registration `.data` from the client's bytes** (`stage1data.py find` / `plan` on a one-link
 exact build). ui_registration's plain `.data` starts at 0xB85EC8 (after ui_refinery's last literal 0xB85E9C, at +0)
 and its old slot ends at the block's first literal 0xB860D0: 520 bytes, so the old section was 431-434 bytes (432 with
@@ -1352,3 +1380,63 @@ data from 0xBD0160; already -8 under the one-link build's +80 level: the next `.
 Packet_0074Class's constructors) are left in their final form in stage 1: they are `.text` questions (§5's table): with the final
 `.text` symbols where the one-link build has them, their cost is §5's marks (48 slots, 22 guests, 7 thunks, under 30 KB),
 not measurable apart while the `.text` front is displaced.
+
+**Steps 2 and 3 for `.text`: ui_registration's old code sizes (2026-12-10).** Under the positional rule (step 1 for
+`.text`) the old object is today's less one function: `copy<long *>` (0x60A060, the table's last thunk 0x41964B,
+appended by the update; its one caller is On_Error 0x5FBC4C, `pop_back` through 0x5F8560 inlined), with five
+functions smaller: Process_Input 0x5F1A10, Unknown_5F3770, On_Error 0x5FB9F0, Unknown_5FBD30 and On_Complete
+0x600000, whose client slots (2160, 18848 to 0x5F8110, 832, 17040, 13920) are up16(S + S/4) of S 1728, 15072, 656,
+13632, 11136 (the COMDAT's size, nop fill included: one S each). `stage1data.py code` pads those five bodies with
+inline-asm nops at their start (the asm's EBP frame first makes a body smaller, 1,680 for Process_Input's 1,732; then
+each nop adds one byte) and drops On_Error's 0x5F8560 call, which takes `copy<long *>` out of the object;
+`stage1data.py textcheck` shows 321 of today's 322 `.text` COMDATs in today's order, the five at the client's slots.
+With that stage 1 the update reproduces the client's tail of the run from 0x60A060 (its long slots: today's functions
+one index on, each in the old slot of the one before it, the misses placed first fit), 12 of the 16 guests at their
+client address or at their host's displacement (0x4297A0, 0x42C330, 0x430BA0, 0x43AAB0 at +0; the other four sit in
+stretches our layout has otherwise: main.obj's region, 0x449540-0x44A980), and puts the first app slot at the
+client's 0x429630 (stage 1's thunk table one shorter: up16(0x41962D + 0x10000); was 0x429640). Masked 1,752,668 to
+1,846,547 (21.37 %), `.text` 947,608 to 1,037,519, `.data` 450,363 to 450,441, strwalk +0 9,093; the run is at +0x100
+from 0x5F1940 and +0x140 from 0x5FFFC0 (our extra `copy@char_traits` 0x6001B0, 64 bytes, today's code). No stand-in
+byte reaches the final image (no run of 24 nops; the synthetic program's marked bodies: none). The pads are measured
+against today's bodies (Unknown_5FBD30 and On_Complete are not exact yet): after a change to ui_registration.cpp, the
+stand-in is regenerated (`standin`, then `code --pad 'RegistrationInterface::Process_Input=45' --pad
+'RegistrationInterface::Unknown_5F3770=737' --pad 'RegistrationInterface::On_Error=278' --pad
+'RegistrationInterface::Unknown_5FBD30=33' --pad 'RegistrationInterface::On_Complete=209' --cut
+'RegistrationInterface::On_Error|Unknown_5F8560();'), built, and checked with `textcheck OURS.obj TREE.obj --slot
+'?Process_Input@RegistrationInterface@@UAE_NH@Z=2160' --slot '?Unknown_5F3770@RegistrationInterface@@QAEXH@Z=18848'
+--slot '?On_Error@RegistrationInterface@@UAEXXZ=832' --slot '?Unknown_5FBD30@RegistrationInterface@@QAEXXZ=17040'
+--slot '?On_Complete@RegistrationInterface@@UAEXXZ=13920'`, which prints for a missed slot the bytes to add or take
+off a pad (only `copy<long *>` may be only today's).
+main.obj (0x444240-0x445560, WinMain 0x526DE0, TS3 2026-12-10). The client's run from 0x444260 (unknown_4441e0's
+last initialiser 0x444240 takes 32) read under the positional rule gives the update's object, in section order:
+`??_Estringdispid` (missed 0x444260's 48-byte slot: first fit 0x4299B0), `~stringdispid` 0x444290, `ios_base::Init`'s
+pair 0x4442C0 / 0x444380, `_Winit`'s 0x445260 / 0x445300, Unknown_445330, Application_Exception_Callback 0x445350,
+`Exceptions_Enabled` and WinMain (both missing old slots in 0x445370-0x445420: 0x429D00, 0x526DE0), Unknown_445420,
+Unknown_4454A0, On_Close (0x445420-0x4454D0, each in an old slot's start), `??_EWeightInfoStruct` (missed, 0x42A100),
+`~WeightInfoStruct` 0x445510, `<string>`'s guard 0x445540. The literals agree (DisableExceptions 0xB6FBC0, WinMain's
+from 0xB6FC0C, then 'Main.cpp: deactivating' 0xB7043C: Exceptions_Enabled and WinMain before Unknown_445420).
+main.cpp now emits that order: settings_store.h (atlcom.h emits the stringdispid pair where it is parsed) ahead of
+`<iostream>`, main_client.cpp after Application_Exception_Callback. The 96 / 16-byte pair is
+NamedPivotMapClass::WeightInfoStruct's (symbols.json, both exact): main.obj owns it, so main.cpp includes hanim.h
+(DynamicVectorClass<WeightInfoStruct>; client rs_hanim's run has no such pair: Unknown_3C 0x45A010, then rs_link
+0x45A090; WWAudioClass::_LOGICAL_TYPE_STRUCT's pair, emitted here too, is unknown_431e30's 0x4338D0 / 0x433950).
+Ownership is the full link's: with only stage 2 including hanim.h, the pair stayed rs_hanim's (two-stage +0); stage 1
+must include it too. Measured with stage 1 = master's main.cpp + hanim.h (no stand-in fill): Get_Build_Time 0x445560,
+`~stringdispid` 0x444290, `~WeightInfoStruct` 0x445510 and `??_Estringdispid` 0x4299B0 at the client's address;
+masked 1,846,547 to 1,885,895, `.text` 1,037,519 to 1,060,567, `.data` 450,441 to 450,453 (one-link: 1,501,269 to
+1,550,510 from hanim.h alone). Missed: the initialisers and hooks inside the run (stage 1's slots are master's), WinMain
+0x527100 (+0x320: first fit did not take 3,776 free bytes of AEC's slot rest at 0x444480, so an object's own slot
+rests are not offered to its own misses; the +0x320 is the hole's displacement), `Exceptions_Enabled` 0x429D90 (+0x90:
+inpdsp's `~hash_map` is its third function in ours, its last in the client 0x42B340).
+**main.obj's stage-1 stand-in: not built.** The old slots (0x444260: 48, 48, 192, 3,808, 160, 48, 32, then 0x445350's
+208 as 48 + 128 + 32 or 32 + 176, 128, 32, 80 as two, 48, 32; total 4,864 = master's object) fit today's 16 placed
+functions as a set, but no VC6 order of them: the WeightInfoStruct pair and the guard are emitted last (slots 128, 32,
+48), while the client's last old slots are at most 48 + 32 (80 for two), 48, 32. So the February object had something
+after the guard (three COMDATs of about 16, 32 and 16 bytes) or emitted the WIS pair and the guard earlier; filler
+static functions (no thunks) could give the sizes, at the cost of a stand-in with invented functions.
+ui_registration's member destructors (TS3): VC6 emits an out-of-class inline destructor defined after the struct
+that contains the class as a member behind the implicit ones (synthetic, `.work/TS3/synth/run.py` of TS3's tree: A's
+destructor defined after C { A a; B b; } gives `~B`, `~A`; defined before C, in-class or implicit gives `~A`, `~B`).
+`~SubsBundleStruct` now sits in unknown_7cef30.h before RegistrationUnknown568Struct, and ui_registration emits
+`_Construct<568>`, `~SubsBundleStruct` 0x60A3E0, `~SubsPricingOptionStruct` (guest 0x42C330), `~vector<SubsGameFeature>`
+0x60A5B0 as the client (both stages; the run's +0x140 unchanged).

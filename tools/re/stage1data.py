@@ -5,6 +5,8 @@
     python tools/re/stage1data.py find OURS.exe OURS.map --tsv FIND.tsv [--obj ui_registration.obj] [--next ui_scan.obj]
     python tools/re/stage1data.py plan FIND.tsv --block-end ADDR --out-plan PLAN.tsv [--owned I,..] [--not-start I,..]
     python tools/re/stage1data.py standin PLAN.tsv SRC OUT --texts FIND.tsv [--data-cut 'OLD=>NEW']
+    python tools/re/stage1data.py code SRC OUT [--pad 'Class::Function=N']... [--cut 'Class::Function|LINE']...
+    python tools/re/stage1data.py textcheck TODAY.obj STAGE1.obj [--slot 'DECORATED=SLOT']...
 
 find: each string literal (??_C@) the object owns in a one-link exact build (OURS: its map gives the object order),
 with retail's address of its bytes: in the object's literal block, elsewhere (placed by the update's best fit) or
@@ -18,6 +20,13 @@ also uses (the old object owned them: retail holds one copy): each goes into a m
 standin: today's source with each literal whose old slot differs given a placeholder of the old length (the update
 zeroes or overwrites every old literal, so only the length is evidence), assert macros whose #expr is such a literal
 written out (the same code), __FILE__ through a #line directive, and --data-cut for the plain .data.
+code: the .text side (5.15's .text step 1: the update gives the new object's i-th function the old i-th slot when it
+fits, so stage 1 needs the old function count and the old slot sizes, up16(S + S/4) of the old S with the COMDAT's
+nop fill). --pad gives a function N inline-asm nops at the start of its body (filler: stage 2 recompiles every
+function and frees what it does not take; the asm's frame makes the body smaller first, each nop then adds one
+byte), --cut drops one line of its body (a statement the old object did not have; no literal on it). textcheck:
+both objects' .text COMDATs in section order: the names only one has, whether the shared ones keep their order and
+size, and each --slot function's stage-1 size with the slot it gives against the client's.
 """
 import argparse
 import bisect
@@ -409,8 +418,111 @@ def main_standin(argv):
         print('  not replaced:', m)
 
 
+def function_body(src, name):
+    """(index after the body's '{', index of its closing '}' line) of the definition of NAME (Class::Function): the
+    one line that starts a definition of it followed by a line '{', closed by the first line '}' at column 0."""
+    hits = [m for m in re.finditer(r'^[^\n;/]*\b' + re.escape(name) + r'\([^\n;]*\)\s*(?:const\s*)?\n\{', src, re.M)]
+    if len(hits) != 1:
+        raise SystemExit(f'{name}: {len(hits)} definitions')
+    start = hits[0].end()
+    end = src.index('\n}\n', start) + 1
+    return start, end
+
+
+def main_code(argv):
+    ap = argparse.ArgumentParser(prog='stage1data.py code')
+    ap.add_argument('src')
+    ap.add_argument('out')
+    ap.add_argument('--pad', action='append', default=[], help='Class::Function=N: N inline-asm nops at the body start')
+    ap.add_argument('--cut', action='append', default=[], help='Class::Function|LINE: drop the body line LINE (stripped)')
+    a = ap.parse_args(argv)
+    src = open(a.src, encoding='latin-1', newline='').read()
+    nl = '\r\n' if '\r\n' in src else '\n'
+    src = src.replace('\r\n', '\n')
+    for c in a.cut:
+        name, line = c.split('|', 1)
+        s0, e0 = function_body(src, name)
+        body = src[s0:e0].split('\n')
+        hit = [i for i, l in enumerate(body) if l.strip() == line.strip()]
+        if len(hit) != 1:
+            raise SystemExit(f'--cut {c}: {len(hit)} lines')
+        body[hit[0]] = ''                 # an empty line: the later lines keep their numbers (__LINE__)
+        src = src[:s0] + '\n'.join(body) + src[e0:]
+    for p_ in a.pad:
+        name, n = p_.rsplit('=', 1)
+        s0, _e = function_body(src, name)
+        src = src[:s0] + ' ' + ' '.join(['__asm nop'] * int(n)) + src[s0:]   # on the '{' line: no line moves
+    note = ("// Its code is today's except the stage-1 .text sizes (tools/re/stage1data.py code: " +
+            ', '.join(a.pad + ['cut ' + c for c in a.cut]) + '): filler that stage 2 replaces.\n')
+    old = "// Only its .data sizes are the old object's (read from client.exe); its code is today's.\n"
+    if old in src:
+        src = src.replace(old, "// Its .data sizes are the old object's (read from client.exe).\n" + note, 1)
+    else:
+        src = note + src
+    open(a.out, 'w', encoding='latin-1', newline='').write(src.replace('\n', nl))
+    print(f'{len(a.pad)} functions padded, {len(a.cut)} lines cut')
+
+
+def text_comdats(path):
+    """[(size, name, body)] of an object's .text COMDAT sections in section order (name: the section's first
+    external function symbol)."""
+    import struct
+    d = open(path, 'rb').read()
+    nsec, opt = struct.unpack_from('<H', d, 2)[0], struct.unpack_from('<H', d, 16)[0]
+    symoff, nsym = struct.unpack_from('<II', d, 8)
+    strtab = symoff + nsym * 18
+    names, i = {}, 0
+    while i < nsym:
+        name, value, sec, typ, cls, naux = struct.unpack_from('<8sIhHBB', d, symoff + i * 18)
+        if name[:4] == b'\0\0\0\0':
+            o = strtab + struct.unpack_from('<I', name, 4)[0]
+            name = d[o:d.index(b'\0', o)]
+        else:
+            name = name.rstrip(b'\0')
+        if sec > 0 and value == 0 and cls in (2, 3) and typ == 0x20 and sec not in names:
+            names[sec] = name.decode('latin-1')
+        i += 1 + naux
+    out = []
+    for n in range(1, nsec + 1):
+        o = 20 + opt + 40 * (n - 1)
+        size, raw = struct.unpack_from('<II', d, o + 16)
+        if d[o:o + 8].rstrip(b'\0') == b'.text' and struct.unpack_from('<I', d, o + 36)[0] & 0x1000:
+            out.append((size, names.get(n, '?'), d[raw:raw + size]))
+    return out
+
+
+def main_textcheck(argv):
+    ap = argparse.ArgumentParser(prog='stage1data.py textcheck')
+    ap.add_argument('today')
+    ap.add_argument('stage1')
+    ap.add_argument('--slot', action='append', default=[], help='DECORATED=SLOT: the client slot it must give')
+    a = ap.parse_args(argv)
+    t, s = text_comdats(a.today), text_comdats(a.stage1)
+    tn, sn = [x[1] for x in t], [x[1] for x in s]
+    print(f'.text COMDATs: today {len(tn)}, stage 1 {len(sn)}; only today: {sorted(set(tn) - set(sn))}; '
+          f'only stage 1: {sorted(set(sn) - set(tn))}')
+    common = set(tn) & set(sn)
+    print('shared ones in the same order:', [n for n in tn if n in common] == [n for n in sn if n in common])
+    ts, ss = {x[1]: x[0] for x in t}, {x[1]: x for x in s}
+    slots = dict(x.rsplit('=', 1) for x in a.slot)
+    diff = [n for n in tn if n in common and ts[n] != ss[n][0] and n not in slots]
+    print(f'other sizes changed: {len(diff)}', diff[:8])
+    for n, want in slots.items():
+        size, _n, body = ss[n]
+        slot = (size + size // 4 + 15) & ~15
+        code = len(body.rstrip(bytes([0x90])))
+        fits = [x for x in range(16, int(want) + 16, 16) if (x + x // 4 + 15) & ~15 == int(want)]
+        hint = ''
+        if slot != int(want):
+            hint = (f'; code window ({fits[-1] - 16}, {fits[-1]}]: {fits[-1] - code:+d} bytes (one nop each once the '
+                    f'pad is there)' if fits else '; no COMDAT size gives that slot')
+        print(f'  {n[:60]:60s} today {ts.get(n)} stage 1 {size} (code {code}) '
+              f'slot {slot} client {want} {"ok" if slot == int(want) else "MISS"}{hint}')
+
+
 def main():
-    cmds = {'find': main_find, 'plan': main_plan, 'standin': main_standin}
+    cmds = {'find': main_find, 'plan': main_plan, 'standin': main_standin, 'code': main_code,
+            'textcheck': main_textcheck}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         raise SystemExit(__doc__)
     cmds[sys.argv[1]](sys.argv[2:])

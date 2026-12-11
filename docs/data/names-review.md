@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6016 | 25 |
 | 2 | one namer's description of what it is or does | 13534 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4217 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16222 | 4217 |
 
 ## For review (score 3 and below)
 
@@ -12584,30 +12584,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown94` | `app/client/unknown_7cef30.h:93` | untagged neutral name |
 | 1 | `SubsBundleStruct` | `app/client/unknown_7cef30.h:98` | the reply's 'bundle' elements |
 | 1 | `SubsBundleStruct` | `app/client/unknown_7cef30.h:100` | neutral |
+| 1 | `SubsBundleStruct` | `app/client/unknown_7cef30.h:101` | neutral: a destructor, as its class |
 | 1 | `SubsPricingOptionStruct` | `app/client/unknown_7cef30.h:110` | the reply's 'pricing-option' elements |
-| 1 | `SubsGameFeatureStruct` | `app/client/unknown_7cef30.h:131` | the reply's 'game-feature' elements |
-| 1 | `SubsCouponStruct` | `app/client/unknown_7cef30.h:144` | the reply's 'coupon' elements |
-| 1 | `RegistrationUnknown568Struct` | `app/client/unknown_7cef30.h:157` | neutral (D10) |
-| 1 | `SubsLoginStruct` | `app/client/unknown_7cef30.h:170` | the reply's 'login-reply' |
-| 1 | `RegistrationUnknown478Struct` | `app/client/unknown_7cef30.h:180` | neutral (D10) |
-| 1 | `UnknownA8` | `app/client/unknown_7cef30.h:194` | untagged neutral name |
-| 1 | `SubsPayingStruct` | `app/client/unknown_7cef30.h:203` | the reply's 'paying-subscriber' |
-| 1 | `SubsRequestClass` | `app/client/unknown_7cef30.h:214` | the 'subs-interface' replies and 'methodCall' keys |
-| 1 | `url` | `app/client/unknown_7cef30.h:217` | 0x7CEF30's arguments |
-| 1 | `page` | `app/client/unknown_7cef30.h:217` | 0x7CEF30's arguments |
-| 1 | `version` | `app/client/unknown_7cef30.h:217` | 0x7CEF30's arguments |
-| 1 | `a` | `app/client/unknown_7cef30.h:217` | 0x7CEF30's arguments |
-| 1 | `b` | `app/client/unknown_7cef30.h:217` | 0x7CEF30's arguments |
-| 1 | `Add_Param` | `app/client/unknown_7cef30.h:221` | what it does |
-| 1 | `name` | `app/client/unknown_7cef30.h:221` | what it does |
-| 1 | `value` | `app/client/unknown_7cef30.h:221` | what it does |
-| 1 | `Unknown05` | `app/client/unknown_7cef30.h:227` | untagged neutral name |
-| 1 | `Url` | `app/client/unknown_7cef30.h:228` | what it holds |
-| 1 | `Unknown_BE8AA0` | `app/client/unknown_7cef30.h:233` | neutral (D10): the version |
-| 1 | `Unknown_BE8AB0` | `app/client/unknown_7cef30.h:234` | neutral (D10): the page |
-| 1 | `Unknown_BE8AC0` | `app/client/unknown_7cef30.h:235` | neutral (D10): the url |
-| 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.h:236` | neutral: the callback (0x7CEF30 stores its last argument; the request functions' last argument) |
-| 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.h:237` | neutral (D10): the reader (slot 0x0C reads the reply, slot 0x34 sends) |
+| 1 | `SubsBundleStruct::~SubsBundleStruct` | `app/client/unknown_7cef30.h:129` | neutral: a destructor, as its class |
+| 1 | `SubsGameFeatureStruct` | `app/client/unknown_7cef30.h:132` | the reply's 'game-feature' elements |
+| 1 | `SubsCouponStruct` | `app/client/unknown_7cef30.h:145` | the reply's 'coupon' elements |
+| 1 | `RegistrationUnknown568Struct` | `app/client/unknown_7cef30.h:158` | neutral (D10) |
+| 1 | `SubsLoginStruct` | `app/client/unknown_7cef30.h:171` | the reply's 'login-reply' |
+| 1 | `RegistrationUnknown478Struct` | `app/client/unknown_7cef30.h:181` | neutral (D10) |
+| 1 | `UnknownA8` | `app/client/unknown_7cef30.h:195` | untagged neutral name |
+| 1 | `SubsPayingStruct` | `app/client/unknown_7cef30.h:204` | the reply's 'paying-subscriber' |
+| 1 | `SubsRequestClass` | `app/client/unknown_7cef30.h:215` | the 'subs-interface' replies and 'methodCall' keys |
+| 1 | `url` | `app/client/unknown_7cef30.h:218` | 0x7CEF30's arguments |
+| 1 | `page` | `app/client/unknown_7cef30.h:218` | 0x7CEF30's arguments |
+| 1 | `version` | `app/client/unknown_7cef30.h:218` | 0x7CEF30's arguments |
+| 1 | `a` | `app/client/unknown_7cef30.h:218` | 0x7CEF30's arguments |
+| 1 | `b` | `app/client/unknown_7cef30.h:218` | 0x7CEF30's arguments |
+| 1 | `Add_Param` | `app/client/unknown_7cef30.h:222` | what it does |
+| 1 | `name` | `app/client/unknown_7cef30.h:222` | what it does |
+| 1 | `value` | `app/client/unknown_7cef30.h:222` | what it does |
+| 1 | `Unknown05` | `app/client/unknown_7cef30.h:228` | untagged neutral name |
+| 1 | `Url` | `app/client/unknown_7cef30.h:229` | what it holds |
+| 1 | `Unknown_BE8AA0` | `app/client/unknown_7cef30.h:234` | neutral (D10): the version |
+| 1 | `Unknown_BE8AB0` | `app/client/unknown_7cef30.h:235` | neutral (D10): the page |
+| 1 | `Unknown_BE8AC0` | `app/client/unknown_7cef30.h:236` | neutral (D10): the url |
+| 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.h:237` | neutral: the callback (0x7CEF30 stores its last argument; the request functions' last argument) |
+| 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.h:238` | neutral (D10): the reader (slot 0x0C reads the reply, slot 0x34 sends) |
 | 1 | `IUnknown` | `app/client/unknown_7dfed0.cpp:7` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/unknown_7dfed0.cpp:7` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/unknown_7dfed0.cpp:9` | untagged neutral name |
@@ -13615,12 +13617,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_443D70` | `app/kernel/kernel.h:109` | neutral: no caller shows what it answers; a KernelClass member only by its place between Set_Focus and Process_Input |
 | 1 | `Unknown_BDBE50` | `app/main/main.cpp:16` | neutral (D10) |
 | 1 | `Unknown_445330` | `app/main/main.cpp:19` | untagged neutral name |
-| 1 | `Unknown_445420` | `app/main/main.cpp:33` | neutral: the WM_ACTIVATEAPP handler (main.h) |
-| 1 | `unknown` | `app/main/main.cpp:33` | neutral: parameter of Unknown_445420 |
-| 1 | `Unknown_Debug_Print` | `app/main/main.cpp:43` | untagged neutral name |
-| 1 | `Unknown_4454A0` | `app/main/main.cpp:61` | neutral: the WM_DESTROY handler (main.h) |
-| 1 | `unknown` | `app/main/main.cpp:61` | neutral: parameter of Unknown_4454A0 |
-| 1 | `unknown2` | `app/main/main.cpp:61` | neutral: parameter of Unknown_4454A0 |
+| 1 | `Unknown_445420` | `app/main/main.cpp:36` | neutral: the WM_ACTIVATEAPP handler (main.h) |
+| 1 | `unknown` | `app/main/main.cpp:36` | neutral: parameter of Unknown_445420 |
+| 1 | `Unknown_Debug_Print` | `app/main/main.cpp:46` | untagged neutral name |
+| 1 | `Unknown_4454A0` | `app/main/main.cpp:64` | neutral: the WM_DESTROY handler (main.h) |
+| 1 | `unknown` | `app/main/main.cpp:64` | neutral: parameter of Unknown_4454A0 |
+| 1 | `unknown2` | `app/main/main.cpp:64` | neutral: parameter of Unknown_4454A0 |
 | 1 | `Unknown_445330` | `app/main/main.h:10` | its type |
 | 1 | `info` | `app/main/main.h:10` | its type |
 | 1 | `Unknown_445420` | `app/main/main.h:12` | its reads |
@@ -23447,7 +23449,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PAYMENT_CREDIT_CARD` | `app/client/unknown_7cef30.h:54` | builder |
 | 2 | `PAYMENT_GAMETIME` | `app/client/unknown_7cef30.h:55` | builder |
 | 2 | `PAYMENT_CHECK` | `app/client/unknown_7cef30.h:56` | builder |
-| 2 | `SubsRequestClass` | `app/client/unknown_7cef30.h:219` | builder: the class's destructor |
+| 2 | `SubsRequestClass` | `app/client/unknown_7cef30.h:220` | builder: the class's destructor |
 | 2 | `callback` | `app/client/unknown_7dfed0.cpp:120` | builder: parameter of Sub14CImplClass::Slot13 |
 | 2 | `callback` | `app/client/unknown_7dfed0.h:28` | builder: parameter of Slot13 |
 | 2 | `Is_Checked` | `app/client/unknown_7e7e00.h:32` | builder: what it tells |
@@ -24645,7 +24647,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Run` | `app/kernel/kernel.h:104` | what it does |
 | 2 | `task` | `app/kernel/kernel.h:105` | builder: parameter of Is_Focused_Task |
 | 2 | `order` | `app/kernel/kernel.h:110` | what it does |
-| 2 | `active` | `app/main/main.cpp:33` | builder: parameter of Unknown_445420 |
+| 2 | `active` | `app/main/main.cpp:36` | builder: parameter of Unknown_445420 |
 | 2 | `main.h` | `app/main/main.h:4` | builder: named after main.cpp, the file that defines these |
 | 2 | `Exceptions_Enabled` | `app/main/main.h:9` | builder; was Unknown_429D00 |
 | 2 | `Exceptions_Enabled` | `app/main/main_client.cpp:368` | builder; was Unknown_429D00 |
@@ -33902,15 +33904,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `EaEmailFlag` | `app/client/unknown_7cef30.h:91` | agree qwen+sonnet; was Unknown90 |
 | 3 | `ThirdPartyShareFlag` | `app/client/unknown_7cef30.h:92` | agree qwen+sonnet; was Unknown91 |
 | 3 | `LongScreenname` | `app/client/unknown_7cef30.h:94` | agree qwen+sonnet; was UnknownA4 |
-| 3 | `Country` | `app/client/unknown_7cef30.h:190` | agree qwen+sonnet; was Unknown64 |
-| 3 | `PostalCode` | `app/client/unknown_7cef30.h:191` | agree qwen+sonnet; was Unknown74 |
-| 3 | `Phone` | `app/client/unknown_7cef30.h:192` | agree qwen+sonnet; was Unknown84 |
-| 3 | `Issuer` | `app/client/unknown_7cef30.h:195` | agree qwen+sonnet; was UnknownB8 |
-| 3 | `StartMonth` | `app/client/unknown_7cef30.h:196` | agree qwen+sonnet; was UnknownC8 |
-| 3 | `StartYear` | `app/client/unknown_7cef30.h:197` | agree qwen+sonnet; was UnknownD8 |
-| 3 | `ExpireMonth` | `app/client/unknown_7cef30.h:198` | agree qwen+sonnet; was UnknownE8 |
-| 3 | `ExpireYear` | `app/client/unknown_7cef30.h:199` | agree qwen+sonnet; was UnknownEC |
-| 3 | `Query` | `app/client/unknown_7cef30.h:229` | agree qwen+sonnet: what it holds |
+| 3 | `Country` | `app/client/unknown_7cef30.h:191` | agree qwen+sonnet; was Unknown64 |
+| 3 | `PostalCode` | `app/client/unknown_7cef30.h:192` | agree qwen+sonnet; was Unknown74 |
+| 3 | `Phone` | `app/client/unknown_7cef30.h:193` | agree qwen+sonnet; was Unknown84 |
+| 3 | `Issuer` | `app/client/unknown_7cef30.h:196` | agree qwen+sonnet; was UnknownB8 |
+| 3 | `StartMonth` | `app/client/unknown_7cef30.h:197` | agree qwen+sonnet; was UnknownC8 |
+| 3 | `StartYear` | `app/client/unknown_7cef30.h:198` | agree qwen+sonnet; was UnknownD8 |
+| 3 | `ExpireMonth` | `app/client/unknown_7cef30.h:199` | agree qwen+sonnet; was UnknownE8 |
+| 3 | `ExpireYear` | `app/client/unknown_7cef30.h:200` | agree qwen+sonnet; was UnknownEC |
+| 3 | `Query` | `app/client/unknown_7cef30.h:230` | agree qwen+sonnet: what it holds |
 | 3 | `Get_Int` | `app/client/unknown_7dfed0.h:20` | agree qwen+sonnet; was Slot4 |
 | 3 | `Get_Float` | `app/client/unknown_7dfed0.h:21` | agree qwen+sonnet; was Slot5 |
 | 3 | `Get_Node_Count` | `app/client/unknown_7dfed0.h:22` | agree qwen+sonnet; was Slot6 |
@@ -34373,7 +34375,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Remove_Running` | `app/kernel/kernel.h:103` | agree qwen+sonnet: what it does |
 | 3 | `Set_Focus` | `app/kernel/kernel.h:108` | agree qwen+sonnet: what it does |
 | 3 | `Application_Exception_Callback` | `app/main/main.cpp:25` | agree qwen+sonnet; was Unknown_445350 |
-| 3 | `On_Close` | `app/main/main.cpp:72` | agree qwen+sonnet; was Unknown_4454C0 |
+| 3 | `On_Close` | `app/main/main.cpp:75` | agree qwen+sonnet; was Unknown_4454C0 |
 | 3 | `Application_Exception_Callback` | `app/main/main.h:11` | agree qwen+sonnet; was Unknown_445350: the application's exception callback |
 | 3 | `On_Close` | `app/main/main.h:14` | agree qwen+sonnet; was Unknown_4454C0: neutral |
 | 3 | `purchase` | `app/main/main_client.cpp:386` | agree qwen+sonnet: its text |
