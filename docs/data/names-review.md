@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13624 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4216 |
+| 3 | two models agree, and the name follows the conventions | 6017 | 25 |
+| 2 | one namer's description of what it is or does | 13632 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4215 |
 
 ## For review (score 3 and below)
 
@@ -13332,6 +13332,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_509E70` | `app/dbgmgr/dbgmgr.cpp:86` | untagged neutral name |
 | 1 | `Unknown_509EB0` | `app/dbgmgr/dbgmgr.cpp:126` | untagged neutral name |
 | 1 | `Unknown_Debug_Begin_Step` | `app/dbgmgr/dbgmgr.cpp:140` | untagged neutral name |
+| 1 | `Unknown_50A540` | `app/dbgmgr/dbgmgr.cpp:175` | neutral: empty, no caller, no data reference (its own thunk 0x4153E3; 168 thunk-order candidates miss) |
 | 1 | `Unknown_509C40` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
 | 1 | `type` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
 | 1 | `buf` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
@@ -14818,8 +14819,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown98` | `app/shared/auxdata/unknown_changes.cpp:135` | untagged neutral name |
 | 1 | `unknown_changes.h` | `app/shared/auxdata/unknown_changes.h:4` | provisional file name, the object has no __FILE__ |
 | 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, auxdata.cpp's stem and the clock it declares |
-| 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:51` | untagged neutral name |
-| 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:776` | untagged neutral name |
+| 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:20` | neutral: a description in unknown_4be9d0.h, no client name |
+| 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:69` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/shared/avatar_desc.h:70` | untagged neutral name |
 | 1 | `convert` | `app/shared/avatar_desc.h:92` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:109` | untagged neutral name |
@@ -15233,7 +15234,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4BCCB0` | `app/shared/message/msgserv.cpp:49` | untagged neutral name |
 | 1 | `Unknown_4BCD30` | `app/shared/message/msgserv.cpp:70` | untagged neutral name |
 | 1 | `msgserv.h` | `app/shared/message/msgserv.h:18` | msgserv.cpp's header |
-| 1 | `Unknown_4BE9D0` | `app/shared/message_filter.cpp:172` | neutral (D10) |
 | 1 | `Unknown1C` | `app/shared/message_server.cpp:14` | untagged neutral name |
 | 1 | `Unknown_4BCCB0` | `app/shared/message_server.cpp:27` | untagged neutral name |
 | 1 | `Unknown_4BCD30` | `app/shared/message_server.cpp:51` | untagged neutral name |
@@ -24643,8 +24643,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WEAPON_TYPE_AREA_EFFECT` | `app/common/weapontype.h:25` | builder: 'Area Effect' of 0xBB1358 |
 | 2 | `End` | `app/dbgmgr/dbgmgr.cpp:19` | its use |
 | 2 | `DbgMgrMemoryLogClass` | `app/dbgmgr/dbgmgr.cpp:122` | access only |
-| 2 | `DbgStepDeque` | `app/dbgmgr/dbgmgr.cpp:175` | builder: out-of-line ctor |
-| 2 | `alloc` | `app/dbgmgr/dbgmgr.cpp:175` | builder: out-of-line ctor |
+| 2 | `DbgStepDeque` | `app/dbgmgr/dbgmgr.cpp:179` | builder: out-of-line ctor |
+| 2 | `alloc` | `app/dbgmgr/dbgmgr.cpp:179` | builder: out-of-line ctor |
 | 2 | `dbgmgr.h` | `app/dbgmgr/dbgmgr.h:4` | builder: named after dbgmgr.cpp, the file that defines these |
 | 2 | `format` | `app/dbgmgr/dbgmgr.h:8` | builder: parameter of Unknown_Debug_Printf |
 | 2 | `text` | `app/dbgmgr/dbgmgr.h:9` | builder: parameter of Unknown_Debug_Print |
@@ -26909,7 +26909,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AuxDataClass::Encode` | `app/shared/auxdata/auxdata.cpp:36` | builder |
 | 2 | `policy` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
 | 2 | `changes` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
-| 2 | `count` | `app/shared/auxdata/auxdata.cpp:119` | builder |
 | 2 | `game_id` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `Find_Field` | `app/shared/auxdata/auxdata.h:40` | builder: what it does |
@@ -27110,6 +27109,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:17` | builder |
 | 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:19` | builder |
 | 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:23` | builder |
+| 2 | `delta` | `app/shared/auxdata/delta_visitor.cpp:30` | builder: parameter of DeltaVisitorClass::Visit_Children |
+| 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:32` | builder |
+| 2 | `for` | `app/shared/auxdata/delta_visitor.cpp:33` | builder |
 | 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder |
 | 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
 | 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
@@ -27334,9 +27336,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Time` | `app/shared/auxdata/unknown_changes.h:83` | describes what it does |
 | 2 | `Delta` | `app/shared/auxdata/unknown_changes.h:84` | describes what it does |
 | 2 | `AvatarDescriptionClass::AvatarDefinitions` | `app/shared/avatar_desc.cpp:18` | avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member) |
-| 2 | `object` | `app/shared/avatar_desc.cpp:301` | builder: parameter of AvatarDescriptionClass::Add_Pairs |
-| 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:414` | what it holds |
-| 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:415` | what it holds |
+| 2 | `name` | `app/shared/avatar_desc.cpp:20` | builder: parameter of Unknown_4BE9D0 |
+| 2 | `buffer` | `app/shared/avatar_desc.cpp:22` | builder |
+| 2 | `count` | `app/shared/avatar_desc.cpp:23` | builder |
+| 2 | `length` | `app/shared/avatar_desc.cpp:24` | builder |
+| 2 | `for` | `app/shared/avatar_desc.cpp:25` | builder |
+| 2 | `result` | `app/shared/avatar_desc.cpp:33` | builder |
+| 2 | `object` | `app/shared/avatar_desc.cpp:319` | builder: parameter of AvatarDescriptionClass::Add_Pairs |
+| 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:432` | what it holds |
+| 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:433` | what it holds |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:796` | builder: parameter of AvatarDescriptionClass::Get_Body_Morph_Target |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:820` | builder: parameter of AvatarDescriptionClass::Get_Head_Morph_Target |
 | 2 | `avatar_desc.h` | `app/shared/avatar_desc.h:18` | d24: header name assumed from the client's avatar_desc.cpp |
@@ -28175,15 +28183,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MessageServerProtocolClass` | `app/shared/message.h:83` | the message server protocol (D198) |
 | 2 | `Messages` | `app/shared/message.h:97` | what it holds |
 | 2 | `Message_Critical` | `app/shared/message.h:111` | what it does: level 0x20, the highest; the client's name is unknown (D198) |
-| 2 | `Subscription::Subscription` | `app/shared/message_filter.cpp:14` | builder |
-| 2 | `Subscription::~Subscription` | `app/shared/message_filter.cpp:20` | builder |
-| 2 | `out` | `app/shared/message_filter.cpp:25` | builder: parameter of Subscription::Write |
-| 2 | `section` | `app/shared/message_filter.cpp:25` | builder: parameter of Subscription::Write |
-| 2 | `config` | `app/shared/message_filter.cpp:38` | builder: parameter of Subscription::Read |
-| 2 | `section` | `app/shared/message_filter.cpp:38` | builder: parameter of Subscription::Read |
-| 2 | `message` | `app/shared/message_filter.cpp:63` | builder: parameter of Subscription::Passes |
-| 2 | `buffer` | `app/shared/message_filter.cpp:126` | builder |
-| 2 | `text` | `app/shared/message_filter.cpp:135` | builder: parameter of Subscription::Parse |
+| 2 | `Subscription::Subscription` | `app/shared/message_filter.cpp:13` | builder |
+| 2 | `Subscription::~Subscription` | `app/shared/message_filter.cpp:19` | builder |
+| 2 | `out` | `app/shared/message_filter.cpp:24` | builder: parameter of Subscription::Write |
+| 2 | `section` | `app/shared/message_filter.cpp:24` | builder: parameter of Subscription::Write |
+| 2 | `config` | `app/shared/message_filter.cpp:37` | builder: parameter of Subscription::Read |
+| 2 | `section` | `app/shared/message_filter.cpp:37` | builder: parameter of Subscription::Read |
+| 2 | `message` | `app/shared/message_filter.cpp:62` | builder: parameter of Subscription::Passes |
+| 2 | `buffer` | `app/shared/message_filter.cpp:125` | builder |
+| 2 | `text` | `app/shared/message_filter.cpp:134` | builder: parameter of Subscription::Parse |
 | 2 | `filter` | `app/shared/message_server.cpp:82` | builder |
 | 2 | `filters` | `app/shared/message_server.cpp:91` | builder |
 | 2 | `filter` | `app/shared/message_server.cpp:137` | builder |
@@ -35029,6 +35037,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Duration` | `app/shared/auxdata/delta_time.cpp:103` | agree qwen+sonnet: describes what it does |
 | 3 | `Result` | `app/shared/auxdata/delta_time.cpp:104` | agree qwen+sonnet; was Seconds: describes what it does |
 | 3 | `DeltaQueueVisitorClass` | `app/shared/auxdata/delta_visitor.cpp:6` | agree qwen+sonnet: neutral, what it does (D10) |
+| 3 | `DeltaVisitorClass::Visit_Children` | `app/shared/auxdata/delta_visitor.cpp:30` | agree qwen+sonnet: as delta.h |
 | 3 | `TreeCodecHolderClass::Holder` | `app/shared/auxdata/encode.cpp:469` | agree qwen+sonnet |
 | 3 | `Write` | `app/shared/auxdata/encode.h:52` | agree qwen+sonnet: describes what it does |
 | 3 | `Lists` | `app/shared/auxdata/encode.h:54` | agree qwen+sonnet: describes what it does |
@@ -35102,8 +35111,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:74` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:75` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Entries` | `app/shared/auxdata/unknown_changes.h:81` | agree qwen+sonnet: describes what it does |
-| 3 | `GenderNames` | `app/shared/avatar_desc.cpp:413` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
-| 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:416` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
+| 3 | `GenderNames` | `app/shared/avatar_desc.cpp:431` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
+| 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:434` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
 | 3 | `profession` | `app/shared/avatar_desc.h:75` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
 | 3 | `gender` | `app/shared/avatar_desc.h:75` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
 | 3 | `Is_Valid` | `app/shared/avatar_desc.h:87` | agree qwen+sonnet: what it does |
@@ -35434,10 +35443,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `UseLock` | `app/shared/message.h:100` | agree qwen+sonnet; was Unknown38 |
 | 3 | `Set_Internal_Server_Protocol` | `app/shared/message.h:104` | agree qwen+sonnet: the getter's pair |
 | 3 | `Server` | `app/shared/message/msgserv.h:39` | agree qwen+sonnet: what it holds |
-| 3 | `Subscription::Write` | `app/shared/message_filter.cpp:25` | agree qwen+sonnet |
-| 3 | `Subscription::Read` | `app/shared/message_filter.cpp:38` | agree qwen+sonnet |
-| 3 | `Subscription::Passes` | `app/shared/message_filter.cpp:63` | agree qwen+sonnet |
-| 3 | `Subscription::Parse` | `app/shared/message_filter.cpp:135` | agree qwen+sonnet |
+| 3 | `Subscription::Write` | `app/shared/message_filter.cpp:24` | agree qwen+sonnet |
+| 3 | `Subscription::Read` | `app/shared/message_filter.cpp:37` | agree qwen+sonnet |
+| 3 | `Subscription::Passes` | `app/shared/message_filter.cpp:62` | agree qwen+sonnet |
+| 3 | `Subscription::Parse` | `app/shared/message_filter.cpp:134` | agree qwen+sonnet |
 | 3 | `MoneyType::Units_Affordable` | `app/shared/money.cpp:37` | agree qwen+sonnet; was Divide: describes what it does |
 | 3 | `MoneyType::Units_Affordable` | `app/shared/money.cpp:49` | agree qwen+sonnet; was Divide: describes what it does |
 | 3 | `MoneyType::Get_Int` | `app/shared/money.cpp:87` | agree qwen+sonnet; was As_Int: describes what it does |
@@ -36056,7 +36065,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `AuxDataName::Match` | `app/shared/auxdata/name.cpp:88` |
 | probable | `AvatarClass` | `app/client/avatar.h:100` |
 | probable | `AvatarClass::Get_Avatar_Height` | `app/client/avatar.cpp:358` |
-| probable | `AvatarDescriptionClass::Add_Pairs` | `app/shared/avatar_desc.cpp:301` |
+| probable | `AvatarDescriptionClass::Add_Pairs` | `app/shared/avatar_desc.cpp:319` |
 | probable | `AvatarDescriptionClass::Get_Body_Morph_Target` | `app/shared/avatar_desc.cpp:796` |
 | probable | `AvatarDescriptionClass::Get_Head_Morph_Target` | `app/shared/avatar_desc.cpp:820` |
 | probable | `AvatarSelectionInterface` | `app/client/ui_avsel.h:64` |
