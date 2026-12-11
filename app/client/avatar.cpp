@@ -29,7 +29,7 @@
 #include "..\packets\pkcolorization.h"
 #include "time_mgr.h"
 #include "..\main\unknown_4441e0.h"
-
+extern const float ANIMATION_BLEND_TIME;	// 0xB04494 (Play_Body_Animation's and 0x783620's; defined after 0x783B50's constants, the order of the object's .rdata)  // NAME 2 builder
 // 0xB9CD28: the default skeletons by gender (0x781D10, 0x7826A0)
 static const char *Unknown_B9CD28[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// NAME 1 [Unknown_B9CD28]: neutral (D10)
 
@@ -2129,7 +2129,7 @@ void AvatarClass::Set_Lip_Sync_Keys(const char *text)
 // (the 0.5 a constant in .rdata, 0xB04494, shared with 0x783620; the not-rested test as a bool)
 void AvatarClass::Play_Body_Animation(const char *name)
 {
-	static const float blend = 0.5f;	// NAME 1: neutral (D10)
+
 	int i = 1;
 	bool fresh = !Unknown215;
 	if (Unknown0C0[0] == NULL || !fresh) {
@@ -2154,7 +2154,7 @@ void AvatarClass::Play_Body_Animation(const char *name)
 	Unknown0C0[i] = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(name));
 	if (Unknown0C0[i] != NULL) {
 		if (i == 1) {
-			BlendTime = blend;
+			BlendTime = ANIMATION_BLEND_TIME;
 			float rate = Unknown0C0[1]->Get_Frame_Rate();
 			if (rate > 0.0001f) {
 				float t = (float)Unknown0C0[1]->Get_Num_Frames() / rate;
@@ -2329,8 +2329,8 @@ void AvatarClass::Advance_Body_Animation(float time)
 	if (Unknown0C0[0] != NULL && Unknown0C0[1] != NULL) {
 		Unknown21C -= time;
 		FAIL_IF(BlendTime < WWMATH_EPSILON) {
-			static const float blend_time = 0.5f;
-			BlendTime = blend_time;
+
+			BlendTime = ANIMATION_BLEND_TIME;
 		}
 		float t = 1.0f - WWMath::Clamp(Unknown21C / BlendTime, 0.0f, 1.0f);  // NAME 1 neutral
 		if (t >= 1.0f) {
@@ -2572,7 +2572,7 @@ void AvatarClass::Unknown_1C4()
 		}
 	}
 }
-
+extern const float ANIMATION_BLEND_TIME = 0.5f;	// 0xB04494, after 0x783B50's five  // NAME 2 builder
 // 0x784700
 // (the queue emptied by 0x781C50, cases 4-7 by 0x784FF0 / 0x785040 / 0x784ED0 / 0x784F20 and the Value reads through an inline helper: the budget they spend leaves 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line, as the client calls them)
 void AvatarClass::Process_Chat_Stream()
