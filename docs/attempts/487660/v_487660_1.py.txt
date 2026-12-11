@@ -1,0 +1,202 @@
+HYPOTHESIS = (
+    "0x487660 Resolve batch 1: base uses direct top-level Entries.Find(AlphaKey/BetaKey) where VC6 cannot cut "
+    "Alpha's top-level Find. Using the real SplineDatabaseClass::Find(unsigned int key) makes HashListClass::Find "
+    "nested (depth 2), where VC6 cuts earliest-first (Alpha out, Beta inline). Test Find(AlphaKey/BetaKey) with "
+    "switch(entry->Type) (matching all 6 other entry->Type dispatches in spln_db.cpp), for-loop, local vars, "
+    "plus 1-2 diagnostic dead reads on Find(key) to check the exact cut threshold."
+)
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Resolve'
+ADDRESS = 0x487660
+
+OLD = (
+    "bool SplineDatabaseClass::Resolve(void)\n"
+    "{\n"
+    "\tHashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();\n"
+    "\tbool ok = true; while (node != NULL) {\n"
+    "\t\tSplineEntryClass *entry = node->Get();\n"
+    "\t\tif (entry->Type == TYPE_COLOR) {\n"
+    "\t\t\tchar name[128];\n"
+    "\t\t\tstrcpy(name, entry->Name);\n"
+    "\t\t\tstrcat(name, \"_R\");\n"
+    "\t\t\tchar *suffix = &name[strlen(name) - 1];\n"
+    "\t\t\tSplineEntryClass *component = Find(name);\n"
+    "\t\t\tif (component == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t} else {\n"
+    "\t\t\t\tcomponent->Hidden = true;\n"
+    "\t\t\t}\n"
+    "\t\t\t*suffix = 'G';\n"
+    "\t\t\tcomponent = Find(name);\n"
+    "\t\t\tif (component == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t} else {\n"
+    "\t\t\t\tcomponent->Hidden = true;\n"
+    "\t\t\t}\n"
+    "\t\t\t*suffix = 'B';\n"
+    "\t\t\tcomponent = Find(name);\n"
+    "\t\t\tif (component != NULL) {\n"
+    "\t\t\t\tcomponent->Hidden = true;\n"
+    "\t\t\t} else {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+    "\t\t} else if (entry->Type == TYPE_BLEND) {\n"
+    "\t\t\tHashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->AlphaKey);\n"
+    "\t\t\tif (found == NULL || found->Get() == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+    "\t\t\tfound = Entries.Find(entry->BetaKey);\n"
+    "\t\t\tif (found == NULL || found->Get() == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+    "\t\t} node = node->Next_Valid();\n"
+    "\t}\n"
+    "\treturn ok;\n"
+    "}\n"
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+)
+
+OLD_LINES = OLD.count('\n')
+
+def pad(new_fn):
+    diff = OLD_LINES - new_fn.count('\n')
+    assert diff >= 0, f"too many lines: {new_fn.count(chr(10))} > {OLD_LINES}"
+    return [(OLD, new_fn + '\n' * diff)]
+
+COLOR_BODY = (
+    "\t\t\tchar name[128];\n"
+    "\t\t\tstrcpy(name, entry->Name);\n"
+    "\t\t\tstrcat(name, \"_R\");\n"
+    "\t\t\tchar *suffix = &name[strlen(name) - 1];\n"
+    "\t\t\tSplineEntryClass *component = Find(name);\n"
+    "\t\t\tif (component == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t} else {\n"
+    "\t\t\t\tcomponent->Hidden = true;\n"
+    "\t\t\t}\n"
+    "\t\t\t*suffix = 'G';\n"
+    "\t\t\tcomponent = Find(name);\n"
+    "\t\t\tif (component == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t} else {\n"
+    "\t\t\t\tcomponent->Hidden = true;\n"
+    "\t\t\t}\n"
+    "\t\t\t*suffix = 'B';\n"
+    "\t\t\tcomponent = Find(name);\n"
+    "\t\t\tif (component != NULL) {\n"
+    "\t\t\t\tcomponent->Hidden = true;\n"
+    "\t\t\t} else {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+)
+
+BLEND_FIND = (
+    "\t\t\tif (Find(entry->AlphaKey) == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+    "\t\t\tif (Find(entry->BetaKey) == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+)
+
+BLEND_FIND_LOC = (
+    "\t\t\tSplineEntryClass *a = Find(entry->AlphaKey);\n"
+    "\t\t\tif (a == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+    "\t\t\tSplineEntryClass *b = Find(entry->BetaKey);\n"
+    "\t\t\tif (b == NULL) {\n"
+    "\t\t\t\tok = false;\n"
+    "\t\t\t}\n"
+)
+
+def make_while(body, ok_before=False):
+    head = (
+        "bool SplineDatabaseClass::Resolve(void)\n{\n"
+        + ("\tbool ok = true;\n\tHashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();\n\twhile (node != NULL) {\n"
+           if ok_before else
+           "\tHashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();\n\tbool ok = true; while (node != NULL) {\n")
+        + "\t\tSplineEntryClass *entry = node->Get();\n"
+    )
+    tail = "\t\tnode = node->Next_Valid();\n\t}\n\treturn ok;\n}\n"
+    return pad(head + body + tail)
+
+def make_for(body):
+    head = (
+        "bool SplineDatabaseClass::Resolve(void)\n{\n"
+        "\tbool ok = true;\n"
+        "\tfor (HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid(); node != NULL; node = node->Next_Valid()) {\n"
+        "\t\tSplineEntryClass *entry = node->Get();\n"
+    )
+    tail = "\t}\n\treturn ok;\n}\n"
+    return pad(head + body + tail)
+
+IF_FIND = "\t\tif (entry->Type == TYPE_COLOR) {\n" + COLOR_BODY + "\t\t} else if (entry->Type == TYPE_BLEND) {\n" + BLEND_FIND + "\t\t}\n"
+SW_FIND = (
+    "\t\tswitch (entry->Type) {\n"
+    "\t\tcase TYPE_COLOR: {\n" + COLOR_BODY + "\t\t\tbreak;\n\t\t}\n"
+    "\t\tcase TYPE_BLEND:\n" + BLEND_FIND + "\t\t\tbreak;\n"
+    "\t\t}\n"
+)
+SW_FIND_DEF = (
+    "\t\tswitch (entry->Type) {\n"
+    "\t\tcase TYPE_COLOR: {\n" + COLOR_BODY + "\t\t\tbreak;\n\t\t}\n"
+    "\t\tcase TYPE_BLEND:\n" + BLEND_FIND + "\t\t\tbreak;\n"
+    "\t\tdefault:\n\t\t\tbreak;\n"
+    "\t\t}\n"
+)
+SW_BASE = (
+    "\t\tswitch (entry->Type) {\n"
+    "\t\tcase TYPE_COLOR: {\n" + COLOR_BODY + "\t\t\tbreak;\n\t\t}\n"
+    "\t\tcase TYPE_BLEND: {\n"
+    "\t\t\tHashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->AlphaKey);\n"
+    "\t\t\tif (found == NULL || found->Get() == NULL) { ok = false; }\n"
+    "\t\t\tfound = Entries.Find(entry->BetaKey);\n"
+    "\t\t\tif (found == NULL || found->Get() == NULL) { ok = false; }\n"
+    "\t\t\tbreak;\n\t\t}\n"
+    "\t\t}\n"
+)
+
+FORMS = {
+    'if_find':       make_while(IF_FIND),
+    'if_find_loc':   make_while("\t\tif (entry->Type == TYPE_COLOR) {\n" + COLOR_BODY + "\t\t} else if (entry->Type == TYPE_BLEND) {\n" + BLEND_FIND_LOC + "\t\t}\n"),
+    'sw_find':       make_while(SW_FIND),
+    'sw_find_def':   make_while(SW_FIND_DEF),
+    'sw_base':       make_while(SW_BASE),
+    'for_if_find':   make_for(IF_FIND),
+    'for_sw_find':   make_for(SW_FIND),
+    'while_okbef':   make_while(IF_FIND, ok_before=True),
+    'sw_okbef':      make_while(SW_FIND, ok_before=True),
+    'if_find_a_only': make_while(
+        "\t\tif (entry->Type == TYPE_COLOR) {\n" + COLOR_BODY + "\t\t} else if (entry->Type == TYPE_BLEND) {\n"
+        "\t\t\tif (Find(entry->AlphaKey) == NULL) { ok = false; }\n"
+        "\t\t\tHashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->BetaKey);\n"
+        "\t\t\tif (found == NULL || found->Get() == NULL) { ok = false; }\n"
+        "\t\t}\n"
+    ),
+    # Diagnostic: does 1 or 2 dead reads after Find(AlphaKey) / Find(BetaKey) cut Alpha only?!
+    'diag_d1_aft_b': make_while(
+        "\t\tif (entry->Type == TYPE_COLOR) {\n" + COLOR_BODY + "\t\t} else if (entry->Type == TYPE_BLEND) {\n"
+        + BLEND_FIND + "\t\t\tKeyNames.Count();\n\t\t}\n"
+    ),
+    'diag_d2_aft_b': make_while(
+        "\t\tif (entry->Type == TYPE_COLOR) {\n" + COLOR_BODY + "\t\t} else if (entry->Type == TYPE_BLEND) {\n"
+        + BLEND_FIND + "\t\t\tKeyNames.Count(); KeyNames.Count();\n\t\t}\n"
+    ),
+    'diag_d1_aft_a': make_while(
+        "\t\tif (entry->Type == TYPE_COLOR) {\n" + COLOR_BODY + "\t\t} else if (entry->Type == TYPE_BLEND) {\n"
+        "\t\t\tif (Find(entry->AlphaKey) == NULL) { ok = false; }\n"
+        "\t\t\tKeyNames.Count();\n"
+        "\t\t\tif (Find(entry->BetaKey) == NULL) { ok = false; }\n"
+        "\t\t}\n"
+    ),
+    'diag_d1_end': pad(
+        "bool SplineDatabaseClass::Resolve(void)\n{\n"
+        "\tHashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();\n"
+        "\tbool ok = true; while (node != NULL) {\n"
+        "\t\tSplineEntryClass *entry = node->Get();\n"
+        + IF_FIND +
+        "\t\tnode = node->Next_Valid();\n"
+        "\t}\n\tKeyNames.Count();\n\treturn ok;\n}\n"
+    ),
+}

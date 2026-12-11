@@ -1,0 +1,74 @@
+# Lab batch 2 for 0x468240 DisplacementMapLandClass::Unknown_468240
+# Hypotheses:
+# H1: Does VC6 cut Sites 0-1 when ALL FOUR sites use Sub_Vec/Add_Vec (symmetric depth 3) as budget sweeps 16..80?
+#     If yes, NO asymmetric 0-1-only layer is needed — symmetric helper + budget gives 0 rows!
+# H2: On base (no helper), what happens as budget sweeps 24..96?
+# H3: What if binary ops use a symmetric helper, OR what if unary minus is NOT wrapped vs wrapped,
+#     OR what if we check `diag_subadd_end28` exact threshold (16..32)?
+# H4: Check `camera` inline getters (e.g. Get_Transform, Get_Frustum, etc.) as natural budget sources.
+
+FILE = 'app/shared/landdmap.cpp'
+CLASS = 'DisplacementMapLandClass'
+FUNC = 'Unknown_468240'
+ADDRESS = 0x468240
+LENGTH = 0x3EC
+
+REGIONS = {
+    'setup': (0x468240, 0x46838C),
+    's0':    (0x46838C, 0x468418),
+    's1':    (0x468418, 0x4684C2),
+    's2':    (0x4684C2, 0x468573),
+    's3':    (0x468573, 0x46862C),
+}
+
+P0 = '\tFrustumPlanes[0] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+P1 = '\tFrustumPlanes[1] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+P2 = '\tFrustumPlanes[2] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._21, m._22, m._23, m._24));\n'
+P3 = '\tFrustumPlanes[3] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._21, m._22, m._23, m._24));'
+ALLP = P0 + P1 + P2 + P3
+
+DEFS = '''
+static inline D3DXVECTOR4 Sub_Vec(const D3DXVECTOR4 &a, const D3DXVECTOR4 &b) { return a - b; }
+static inline D3DXVECTOR4 Add_Vec(const D3DXVECTOR4 &a, const D3DXVECTOR4 &b) { return a + b; }
+static inline D3DXVECTOR4 Plane_Sub(const D3DXMATRIX &m, int r) { return -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m.m[r][0], m.m[r][1], m.m[r][2], m.m[r][3])); }
+static inline D3DXVECTOR4 Plane_Add(const D3DXMATRIX &m, int r) { return -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m.m[r][0], m.m[r][1], m.m[r][2], m.m[r][3])); }
+'''
+
+ALL_SUBADD = (
+    '\tFrustumPlanes[0] = -Sub_Vec(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+    '\tFrustumPlanes[1] = -Add_Vec(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+    '\tFrustumPlanes[2] = -Sub_Vec(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._21, m._22, m._23, m._24));\n'
+    '\tFrustumPlanes[3] = -Add_Vec(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._21, m._22, m._23, m._24));'
+)
+
+SUBADD_01 = (
+    '\tFrustumPlanes[0] = -Sub_Vec(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+    '\tFrustumPlanes[1] = -Add_Vec(D3DXVECTOR4(m._41, m._42, m._43, m._44), D3DXVECTOR4(m._11, m._12, m._13, m._14));\n'
+    + P2 + P3
+)
+
+FORMS = {}
+# H1: symmetric Sub_Vec/Add_Vec on ALL 4 sites, sweep dead sums
+for n in (16, 24, 32, 40, 48, 56, 64, 72, 80, 96):
+    s = '\n' + ''.join('\t(void)(m._11 + %d.0f);\n' % i for i in range(n))
+    FORMS['sym_%d' % n] = [(ALLP, ALL_SUBADD + s)]
+
+# H2: base (no helper) with higher dead sums
+for n in (24, 32, 40, 48, 56, 64, 80, 96):
+    s = '\n' + ''.join('\t(void)(m._11 + %d.0f);\n' % i for i in range(n))
+    FORMS['base_%d' % n] = [(ALLP, ALLP + s)]
+
+# H3: subadd_01 fine sweep to see exact threshold
+for n in (4, 8, 12, 16, 20, 24, 26, 30, 34, 40):
+    s = '\n' + ''.join('\t(void)(m._11 + %d.0f);\n' % i for i in range(n))
+    FORMS['s01_%d' % n] = [(ALLP, SUBADD_01 + s)]
+
+# H4: symmetric Plane_Sub/Plane_Add on all 4 sites
+for n in (0, 28, 48):
+    s = ('\n' + ''.join('\t(void)(m._11 + %d.0f);\n' % i for i in range(n))) if n else ''
+    FORMS['pl_%d' % n] = [(ALLP,
+        '\tFrustumPlanes[0] = Plane_Sub(m, 0);\n'
+        '\tFrustumPlanes[1] = Plane_Add(m, 0);\n'
+        '\tFrustumPlanes[2] = Plane_Sub(m, 1);\n'
+        '\tFrustumPlanes[3] = Plane_Add(m, 1);' + s
+    )]
