@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4916 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13643 | 2934 |
+| 2 | one namer's description of what it is or does | 13661 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
 
 ## For review (score 3 and below)
@@ -28303,8 +28303,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SkyColor` | `app/shared/orbitalmanager.h:67` | the INI key |
 | 2 | `LightColor` | `app/shared/orbitalmanager.h:68` | the INI key |
 | 2 | `SkyEmissive` | `app/shared/orbitalmanager.h:69` | the INI key |
-| 2 | `StaticShadowTexMgrClass::ShadowTexClass::operator` | `app/shared/proj_man.cpp:25` | builder: the copy |
-| 2 | `that` | `app/shared/proj_man.cpp:25` | builder: parameter of StaticShadowTexMgrClass::ShadowTexClass::operator |
+| 2 | `obj_type_id` | `app/shared/proj_man.cpp:33` | builder: parameter of Peek_Shadow_Texture |
+| 2 | `orientation` | `app/shared/proj_man.cpp:33` | builder: parameter of Peek_Shadow_Texture |
+| 2 | `obj_type_id` | `app/shared/proj_man.cpp:34` | builder: parameter of Add_Shadow_Texture |
+| 2 | `orientation` | `app/shared/proj_man.cpp:34` | builder: parameter of Add_Shadow_Texture |
+| 2 | `tex` | `app/shared/proj_man.cpp:34` | builder: parameter of Add_Shadow_Texture |
+| 2 | `tex` | `app/shared/proj_man.cpp:35` | builder: parameter of Remove_Shadow_Texture |
+| 2 | `obj_type_id` | `app/shared/proj_man.cpp:44` | builder: parameter of ShadowTexClass |
+| 2 | `orientation` | `app/shared/proj_man.cpp:44` | builder: parameter of ShadowTexClass |
+| 2 | `tex` | `app/shared/proj_man.cpp:44` | builder: parameter of ShadowTexClass |
+| 2 | `that` | `app/shared/proj_man.cpp:45` | builder: parameter of ShadowTexClass |
+| 2 | `that` | `app/shared/proj_man.cpp:47` | builder: parameter of that |
+| 2 | `false` | `app/shared/proj_man.cpp:49` | builder: Renegade's operator (DynamicVectorClass needs it) |
+| 2 | `true` | `app/shared/proj_man.cpp:50` | builder: Renegade's operator |
+| 2 | `that` | `app/shared/proj_man.cpp:50` | builder: parameter of true |
+| 2 | `ObjectTypeID` | `app/shared/proj_man.cpp:51` | builder: Renegade's member |
+| 2 | `ObjectOrientation` | `app/shared/proj_man.cpp:52` | builder: Renegade's member |
+| 2 | `Texture` | `app/shared/proj_man.cpp:53` | builder: Renegade's member |
+| 2 | `ShadowTextures` | `app/shared/proj_man.cpp:56` | builder: Renegade's member |
+| 2 | `StaticShadowTexMgrClass::ShadowTexClass::operator` | `app/shared/proj_man.cpp:62` | builder: the copy |
+| 2 | `that` | `app/shared/proj_man.cpp:62` | builder: parameter of StaticShadowTexMgrClass::ShadowTexClass::operator |
 | 2 | `texmgr` | `app/shared/proj_man.cpp:591` | builder |
 | 2 | `texmgr` | `app/shared/proj_man.cpp:653` | builder |
 | 2 | `ProjectionDefClass` | `app/shared/proj_man.h:49` | the asserts' ProjectionDef |
@@ -35919,7 +35937,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2669 |
+| thunk confirmed | 2679 |
+| thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1025 |
@@ -35990,6 +36009,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | C | `VaultInterface` | `app/client/ui_vault.h:19` |
 | C | `VaultInterface` | `app/client/ui_vault.h:24` |
 | C | `VaultInterface::~VaultInterface` | `app/client/ui_vault.cpp:80` |
+| confirmed (its functions 0x491680-0x491830) | `ShadowTexClass` | `app/shared/proj_man.cpp:39` |
 | confirmed agree qwen+sonnet | `end` | `app/client/ui_group.h:106` |
 | confirmed builder | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` |
 | confirmed builder | `LineDisplayInterface` | `app/client/ui_line_display.h:79` |
