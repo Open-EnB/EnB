@@ -67,7 +67,7 @@ public:
 
 
 
-	// NOT EXACT: 0x4CB260 (float), 0x4CFB00 (int): the client releases left on the first early return and leaves right to a shared exit; ours releases both in place. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+	// NOT EXACT: 0x4CB260 (float), 0x4CFB00 (int): shape (residue 60 with token ref): the client cross-jumps failure 2 into failure 1 and failure 1 into failure 3 (with its own epilogue); ours emits three unmerged copies. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 	virtual void Visit_Binary(ExprMathTreeBinary *node);  // NAME 3 [Visit_Binary, node]: visitor method
 
 
@@ -188,7 +188,8 @@ void ExprMathBuildVisitorClass<T>::Visit_Binary(ExprMathTreeBinary *node)  // NA
 		return;
 	}
 	right = m_result;
-	m_result = m_factory->Create_Binary(std::string(node->Get_Token().Text.c_str()), left, right);
+	const ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token
+	m_result = m_factory->Create_Binary(token.Text.c_str(), left, right);
 	if (m_result == NULL) {
 		return;
 	}

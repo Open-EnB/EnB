@@ -33,7 +33,7 @@ std::string TimeStringFormatClass::Format(const MillisecondsClass &time)
 }
 
 // false: stop (the last unit, or the FAIL_IF)
-// NOT EXACT: inline-budget: Result's two appends inline here, the client calls append(ptr, n) and append(str, 0, npos)
+// NOT EXACT: inline-budget (residue 71 with Append(Unit_String(...))): Result += ", " (append(ptr, n)) stays inline by 2 budget units; assign and append(str, 0, npos) and temp lifetime match client
 // @0x4FEDB0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool TimeStringFormatClass::Add_Unit(const MillisecondsClass &portion, int count, const std::string &name, bool plural)
 {
@@ -60,13 +60,7 @@ bool TimeStringFormatClass::Add_Unit(const MillisecondsClass &portion, int count
 	if (!Started) {
 		return true;
 	}
-	std::string text = Unit_String(count, name, plural);
-	if (Result.length() == 0) {
-		Result = text;
-	} else {
-		Result += ", ";
-		Result += text;
-	}
+	Append(Unit_String(count, name, plural));
 	return portion >= Smallest;
 }
 
