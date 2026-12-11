@@ -30,7 +30,7 @@ class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int
 
 #include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
 // (money.cpp's free operators: money.h)	// operator!= (0x4F0640, money.cpp's inequality)
-
+class ZeroSecondsClass : public SecondsClass { public: ZeroSecondsClass(__int64 time = 0) : SecondsClass(time) {} ~ZeroSecondsClass() {} };	// NAME 2 builder [ZeroSecondsClass, ~ZeroSecondsClass, time 2]: SecondsClass static with empty atexit dtor (0x68F9F0)
 
 #include "item\client_item_property_special.h"	// ClientItemSpecialProperty (0x68C680 asks Is_Usable)
 
@@ -1011,7 +1011,7 @@ void InventoryRenderClass::Unknown_68EB10(ItemTemplateClass *item)
 
 
 
-// NOT EXACT: 0x68F510, 22 rows: the client multiplies by -3600000 and adds; it calls max_size and _Eos in the last append
+
 // 0x68F510
 const char *InvEquipRenderClass::Unknown_28(std::string *string)  // NAME 1 neutral [string 1]
 {
@@ -1024,23 +1024,23 @@ const char *InvEquipRenderClass::Unknown_28(std::string *string)  // NAME 1 neut
 		*string += buffer;
 	}
 	if (ReadyTime != _Zero) {
-		static ZeroDurationClass one_second(1);	// 0xBE6598  // NAME 3 agree qwen+sonnet; was _One: neutral (D10)
-		__int64 whole;
-		const __int64 *seconds;
-		if (ReadyTime.Time < one_second.Time * 1000) {
-			seconds = &one_second.Time;
+		static ZeroSecondsClass one_second(1);	// 0xBE6598  // NAME 3 agree qwen+sonnet; was _One: neutral (D10)
+		SecondsClass whole;	// NAME 2 builder: whole seconds of ReadyTime
+		const SecondsClass *seconds;	// NAME 2 builder: clamped to at least one second
+		if (static_cast<const MillisecondsClass &>(ReadyTime) < MillisecondsClass(one_second)) {
+			seconds = &one_second;
 		} else {
-			whole = ReadyTime.Time / 1000;
+			whole = SecondsClass(ReadyTime);
 			seconds = &whole;
 		}
-		__int64 ms = *seconds * 1000;
-		__int64 hours = ms / 3600000;
-		__int64 rest = ms + hours * -3600000;
-		__int64 minutes = rest / 60000;
-		DurationClass secs((rest - minutes * 60000) / 1000);
-		int s = secs.Get();
-		int m = DurationClass(minutes).Get();
-		int h = DurationClass(hours).Get();
+		MillisecondsClass ms(*seconds);	// NAME 2 builder: clamped duration in milliseconds
+		HoursClass hours(ms);	// NAME 2 builder: whole hours component
+		ms -= MillisecondsClass(hours);
+		MinutesClass minutes(ms);	// NAME 2 builder: whole minutes component
+		SecondsClass secs(ms - MillisecondsClass(minutes));	// NAME 2 builder: remaining seconds component
+		int s = secs.Get();	// NAME 2 builder: seconds count
+		int m = minutes.Get();	// NAME 2 builder: minutes count
+		int h = hours.Get();	// NAME 2 builder: hours count
 		if (h) {
 			sprintf(buffer, "Time: %d:02%d:02%d\n", h, m, s);
 		} else if (m) {
