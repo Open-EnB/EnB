@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-108 entries in 69 files.
+107 entries in 69 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -37,7 +37,6 @@ edit the comments in the code, not this file.
 | `app/client/line2d.cpp:15` | `Line2DClass::Set` | marker | NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/client/linebox.cpp:83` | `LineBoxClass::Render` | marker | NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/client/mainview.cpp:157` | `MainViewClass::MainViewClass` | marker | NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360 |
-| `app/client/mainview.cpp:899` | `MainViewClass::Update` | marker | NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0) |
 | `app/client/mainview.cpp:2148` | `MainViewClass::On_View_Mode_Changed` | marker | NOT EXACT: shape (the second switch's case 0 / 5 block sits after the dispatch in the client); attempts.csv 0x514010 |
 | `app/client/nav_list_line_draw.cpp:48` | `NavListLineDrawClass::Set_Path` | marker | NOT EXACT: (masked 45, attempts.py 0x7B99C0; 1 with two dead Lines.end() after Clear(), removed under D302: they sent Scene = NULL 0x7BA340 out of line as the client): the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe) @0x7B99C0 |
 | `app/client/nlp.cpp:460` | `NLPClass::Unknown_78F050` | marker | NOT EXACT: shape (explain.py, masked residue 60; behaviour the client's, FN 2026-12-04: the client lays the mood loop before the gesture arm; attempts.py show 0x78F050) |
