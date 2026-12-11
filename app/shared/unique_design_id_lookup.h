@@ -22,7 +22,7 @@
 #include <string>
 #include <hash_map.h>
 #include "..\..\wwlib\ini.h"
-
+extern const int Unknown_AECC44[3];	// 0xAECC44: [0] the "no id" (0) the constructor, Get_ID and GalaxyMapGateClass 0x838970-0x838B80 read from memory; [1] -2, [2] 0 never read; one aggregate before the object's prime list  // NAME 1 neutral: what the other two mean is not shown; was UniqueDesignIDLookupClass::INVALID_ID
 class UniqueDesignIDLookupClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file unique_design_id_lookup.cpp (vtable 0xAECCF4)
 {
 public:
@@ -33,7 +33,7 @@ public:
 	int Get_ID(const std::string &name);														// 0x500470  // NAME 3 agree qwen+sonnet: describes what it does
 	std::string Get_Identifier(int id);														// 0x5005F0  // NAME 2: describes what it does
 
-	static const int INVALID_ID;													// 0xAECC44 (0; also read by 0x838970-0x838B80)  // NAME 3 agree qwen+sonnet: describes what it is
+
 
 protected:
 	std::string Filename;																		// +0x04  // NAME 3 agree qwen+sonnet: describes what it holds

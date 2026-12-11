@@ -257,7 +257,7 @@ public:
 
 	int FromSectorID;															// +0x0C (0)  // NAME 2 builder: Link_Sectors finds From by it; was Unknown0C
 	int ToSectorID;																// +0x10 (0)  // NAME 2 builder: Link_Sectors finds To by it; was Unknown10
-	int Unknown14;																// +0x14 (UniqueDesignIDLookupClass::INVALID_ID 0xAECC44: the constructor and Read set it, Write doesn't carry it)
+	int Unknown14;																// +0x14 (Unknown_AECC44[0], 0xAECC44: the constructor and Read set it, Write doesn't carry it)  // NAME 1 neutral: a design id, its meaning not shown
 };
 
 // A starbase (vtable 0xB08C04, 0x28 bytes; destructor 0x838D80, deleting 0x838D50)

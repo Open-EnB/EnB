@@ -2,12 +2,12 @@
 #include <ctype.h>
 #include <sstream>
 #include <algorithm>
+extern const int Unknown_AECC44[3] = { 0, -2, 0 };	// 0xAECC44-0xAECC4C, first in the object's .rdata (before <hash_map.h>'s prime list 0xAECC50)
+
+
 #include "unique_design_id_lookup.h"
 #include "g_assert.h"
 #include "..\..\wwlib\inisup.h"
-
-
-
 
 
 
@@ -34,10 +34,10 @@ UniqueDesignIDLookupClass::UniqueDesignIDLookupClass(const std::string &filename
 
 	FAIL_IF(!section) return;
 	for (INIEntry *entry = section->EntryList.First_Valid(); entry != NULL; entry = entry->Next_Valid()) {
-		unsigned int id = INVALID_ID;
+		unsigned int id = Unknown_AECC44[0];	// NAME 2 builder
 		std::stringstream stream(std::string(entry->Entry));
 		stream >> id;
-		if (id == INVALID_ID) {
+		if (id == Unknown_AECC44[0]) {
 			if (entry->Value != NULL) {
 
 
@@ -70,7 +70,7 @@ int UniqueDesignIDLookupClass::Get_ID(const std::string &name)
 	std::string identifier(name);
 	std::transform(identifier.begin(), identifier.end(), identifier.begin(), tolower);
 	std::hash_map<std::string, int>::iterator find_result = Map.find(identifier);
-	FAIL_IF(find_result == Map.end()) return INVALID_ID;
+	FAIL_IF(find_result == Map.end()) return Unknown_AECC44[0];
 	return find_result->second;
 }
 
@@ -105,7 +105,7 @@ void UniqueDesignIDLookupClass::Add_Identifier(unsigned int id, const std::strin
 	Map[identifier] = id;
 }
 
-const int UniqueDesignIDLookupClass::INVALID_ID = 0;	// NAME 3 agree qwen+sonnet
+
 
 /*
 **	Reconstruction notes
@@ -115,7 +115,7 @@ const int UniqueDesignIDLookupClass::INVALID_ID = 0;	// NAME 3 agree qwen+sonnet
 **	assert on 46: each entry 'id=name' of the section read through a std::stringstream, names
 **	lower-cased with std::transform), the destructor 0x5002C0 (the ini saved back), Get_ID 0x500470
 **	(line 73), Get_Identifier 0x5005F0 and the virtual Add_Identifier 0x500760 (line 101).
-**	INVALID_ID is the client's 0xAECC44 (0, read from memory: not folded; 0x838970-0x838B80 read it
+**	Unknown_AECC44[0] (was INVALID_ID) is the client's 0xAECC44 (0, read from memory: not folded; 0x838970-0x838B80 read it
 **	too). Nothing in the client constructs the class (no caller of the constructor). The VC6
 **	iostream instances compile from the toolchain's own headers. The ids go through the streams
 **	unsigned: operator<<(unsigned int) 0x500AB0 calls num_put's do_put(unsigned long) (slot 0x10),
