@@ -141,12 +141,12 @@ GutterColorsClass Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *ob
 
 bool Unknown_70B3D0(ClientObjectClass *object)	// NAME 1 [Unknown_70B3D0]: false for the seven object types Neutral skips (0x7C4940's caller)
 {
-	switch (object->Type) { case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC: case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_GATE: case OBJECT_TYPE_STARBASE: case OBJECT_TYPE_TURRET: case OBJECT_TYPE_UNKNOWN_33: return(false); }
-	return(true);
+	bool result;	// NAME 2 builder
+	switch (object->Type) { case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC: case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_GATE: case OBJECT_TYPE_STARBASE: case OBJECT_TYPE_TURRET: case OBJECT_TYPE_UNKNOWN_33: result = false; break; default: result = true; break; }
+	return(result);
 }
 
-
-// NOT EXACT: inline budget (the client calls the name string's assign and the copies out of line; attempts.py show 0x70B450)
+// 0x70B450 (the client calls the name string's assign out of line and copies the colours inline: 0x70B3D0's switch, inlined, spends before it)
 bool Unknown_70B450(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70B450]: 'Neutral' unless the object's type is one of seven
 {
 	if (!Unknown_70B3D0(object)) {
