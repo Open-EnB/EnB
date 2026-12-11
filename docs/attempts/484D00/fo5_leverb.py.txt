@@ -1,0 +1,23 @@
+exec(open('.work/FO5/vS_a.py').read().split("sc = (F")[0])
+HYPOTHESIS = ("0x484D00 Save, line-neutral: FA2's FileClass *f = file; f->Close() (First_Valid inlined, Save_Entry "
+              "overshoot) with lever (b) result-variable forms of the inlined helpers to take back some budget")
+SC_OKN = SC_OK.replace("\tbool ok = true;\n\tHashNode", "\tbool ok = true; HashNode").replace("\t\t\tok = false;\n\t\t\tbreak;\n", "\t\t\tok = false; break;\n")
+assert SC_OKN.count('\n') == SC_OLD.count('\n')
+SFH_RVN = SFH_RV + "\n"
+SFH_OLDN = SFH_OLD
+assert SFH_RVN.count('\n') == SFH_OLD.count('\n')
+SKN_RVN = SKN_RV.replace("\tbool retval = false;\n\tif (csave.End_Chunk()) {\n", "\tbool retval = false; if (csave.End_Chunk()) {\n")
+assert SKN_RVN.count('\n') == SKN_OLD.count('\n')
+FC_OLD = "\tfile->Close();\n"
+FC_NEW = "\tFileClass *f = file; f->Close();\n"
+FC_NEW2 = "\tFileClass &f = *file; f.Close();\n"
+fc = (F, FC_OLD, FC_NEW)
+fc2 = (F, FC_OLD, FC_NEW2)
+sc = (F, SC_OLD, SC_OKN)
+sfh = (F, SFH_OLD, SFH_RVN)
+skn = (F, SKN_OLD, SKN_RVN)
+FORMS = {
+    'fc': [fc], 'fc2': [fc2], 'fc_sc': [fc, sc], 'fc_sfh': [fc, sfh], 'fc_skn': [fc, skn],
+    'fc_sc_sfh': [fc, sc, sfh], 'fc_sc_skn': [fc, sc, skn], 'fc_all': [fc, sc, sfh, skn],
+    'fc2_sc': [fc2, sc], 'fc2_all': [fc2, sc, sfh, skn], 'sc': [sc],
+}

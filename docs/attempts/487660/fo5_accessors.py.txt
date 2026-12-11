@@ -1,0 +1,60 @@
+HYPOTHESIS = ("0x487660 Resolve: the blend lookups through Find(key) (HashListClass::Find at depth 2) plus codeless "
+              "SplineEntryClass key / type accessors as the inline units FA2's diagnostic statements stood for")
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Resolve'
+ADDRESS = 0x487660
+
+H = 'app/shared/spln_db.h'
+H_OLD = "\tCurve1DClass *\t\t\tGet_Curve(void) const\t\t\t\t\t{ return Curve; }\t// NAME 2 builder\n"
+ACC = ("\tCurve1DClass *\t\t\tGet_Curve(void) const\t\t\t\t\t{ return Curve; }\t// NAME 2 builder\n"
+       "\tunsigned int Get_Alpha_Key(void) const { return AlphaKey; } unsigned int Get_Beta_Key(void) const { return BetaKey; }"
+       " int Get_Type(void) const { return Type; } const char *Get_Name(void) const { return Name; }\n")
+HDR = (H, H_OLD, ACC)
+
+OLD = ("\t\t\tHashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->AlphaKey);\n"
+       "\t\t\tif (found == NULL || found->Get() == NULL) {\n"
+       "\t\t\t\tok = false;\n"
+       "\t\t\t}\n"
+       "\t\t\tfound = Entries.Find(entry->BetaKey);\n"
+       "\t\t\tif (found == NULL || found->Get() == NULL) {\n"
+       "\t\t\t\tok = false;\n"
+       "\t\t\t}\n")
+
+
+def fk(a, b):
+    return ("\t\t\tif (Find(%s) == NULL) {\n"
+            "\t\t\t\tok = false;\n"
+            "\t\t\t}\n"
+            "\t\t\tif (Find(%s) == NULL) {\n"
+            "\t\t\t\tok = false;\n"
+            "\t\t\t}\n\n\n") % (a, b)
+
+
+def ef(a, b):
+    return OLD.replace('entry->AlphaKey', a).replace('entry->BetaKey', b)
+
+
+F = FILE
+TYPE_OLD = "\t\tif (entry->Type == TYPE_COLOR) {\n"
+TYPE_NEW = "\t\tif (entry->Get_Type() == TYPE_COLOR) {\n"
+TYPE2_OLD = "\t\t} else if (entry->Type == TYPE_BLEND) {\n"
+TYPE2_NEW = "\t\t} else if (entry->Get_Type() == TYPE_BLEND) {\n"
+NAME_OLD = "\t\t\tstrcpy(name, entry->Name);\n"
+NAME_NEW = "\t\t\tstrcpy(name, entry->Get_Name());\n"
+AK, BK = 'entry->AlphaKey', 'entry->BetaKey'
+AA, BA = 'entry->Get_Alpha_Key()', 'entry->Get_Beta_Key()'
+
+FORMS = {
+    'fk': [(F, OLD, fk(AK, BK))],
+    'fk_acc': [HDR, (F, OLD, fk(AA, BA))],
+    'fk_acc_a': [HDR, (F, OLD, fk(AA, BK))],
+    'fk_acc_b': [HDR, (F, OLD, fk(AK, BA))],
+    'ef_acc': [HDR, (F, OLD, ef(AA, BA))],
+    'ef_acc_b': [HDR, (F, OLD, ef(AK, BA))],
+    'fk_acc_type': [HDR, (F, OLD, fk(AA, BA)), (F, TYPE_OLD, TYPE_NEW), (F, TYPE2_OLD, TYPE2_NEW)],
+    'fk_type': [HDR, (F, OLD, fk(AK, BK)), (F, TYPE_OLD, TYPE_NEW), (F, TYPE2_OLD, TYPE2_NEW)],
+    'fk_type2': [HDR, (F, OLD, fk(AK, BK)), (F, TYPE2_OLD, TYPE2_NEW)],
+    'fk_acc_all': [HDR, (F, OLD, fk(AA, BA)), (F, TYPE_OLD, TYPE_NEW), (F, TYPE2_OLD, TYPE2_NEW), (F, NAME_OLD, NAME_NEW)],
+    'fk_name': [HDR, (F, OLD, fk(AK, BK)), (F, NAME_OLD, NAME_NEW)],
+    'ef_type': [HDR, (F, TYPE_OLD, TYPE_NEW), (F, TYPE2_OLD, TYPE2_NEW)],
+}
