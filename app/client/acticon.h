@@ -17,6 +17,8 @@
 
 #include "icon.h"
 
+template<class T> class VectorClass;
+
 /*
 **	One 'Action%04d' section of action.ini (table 0xAFBC48: the deleting destructor 0x676690), 0x18 bytes.
 */
@@ -25,6 +27,8 @@ class ActionIconClass : public IconClass  // NAME 5 thunk confirmed; was ActionC
 public:
 	ActionIconClass(int id, INIClass &ini, char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 5 thunk probable [id 1, ini 1, section 1]: char * on order
 	virtual ~ActionIconClass();  // NAME 2 builder: 0x6766C0 (deleting 0x676690)
+
+	static VectorClass<ActionIconClass *> Actions;	// 0xBE6000 (table 0xAFBC2C): action.ini's sections by number; a class static member by its guarded atexit destructor 0x676550 (guard 0xBE6010)  // NAME 2 builder: what Load_Actions 0x6766E0 fills
 
 	unsigned char Group;								// +0x14 ('Group', 0..255 by the assert's 'group')  // NAME 3 agree qwen+sonnet: the INI entry and the assert
 };

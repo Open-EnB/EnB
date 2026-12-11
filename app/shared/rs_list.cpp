@@ -5,9 +5,9 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <stdlib.h>
-#include "rs_track.h"
 #include "ini.h"
 #include "assetmgr.h"
+#include "rs_track.h"
 #include "rs_hanim.h"
 #include "shader.h"
 #include "mapper.h"
@@ -867,4 +867,6 @@ void RenderStateListClass::Unknown_04(float scale, const Vector3 &hsv)
 ** client), 0x45AD90 (register allocation: the client keeps 0 in ebp from the start, one more local),
 ** 0x45B550 (the SHADER switch: the client's jump table starts at 0 with case 0 on the default's code; ours
 ** subtracts 1).
+** * Include order (IM1, IM3): ini.h and assetmgr.h ahead of rs_track.h puts the header inlines' out-of-line copies
+**   (NamedPivotMapClass's ??_G 0x45B130, RenderStateListClass's ??_G 0x45C0B0) at the unit's level in the exact build.
 */

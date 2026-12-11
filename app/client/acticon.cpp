@@ -9,7 +9,7 @@
 #include "vector.h"
 #include <stdio.h>
 #include "ini.h"
-static VectorClass<ActionIconClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2 builder: what Load_Actions 0x6766E0 fills
+VectorClass<ActionIconClass *> ActionIconClass::Actions;				// 0xBE6000 (acticon.h)
 ActionIconClass::ActionIconClass(int id, INIClass &ini, char *section) : IconClass(id, ini, section)  // NAME 2 builder
 {
 	int group = ini.Get_Int(section, "Group", 0); G_ASSERT((group >= 0) && (group < 256));
@@ -34,24 +34,24 @@ void Load_Actions(const char *filename)	// NAME 3 agree qwen+sonnet; was Unknown
 		if (ini.Find_Section(section) == NULL) {
 			break;
 		}
-		if (count >= Actions.Length()) {
-			int len = Actions.Length();
-			Actions.Resize(count + 10);
+		if (count >= ActionIconClass::Actions.Length()) {
+			int len = ActionIconClass::Actions.Length();  // NAME 2 builder
+			ActionIconClass::Actions.Resize(count + 10);
 			for (int i = len; i < count + 10; i++) {
-				Actions[i] = NULL;
+				ActionIconClass::Actions[i] = NULL;
 			}
 		}
-		Actions[count] = new ActionIconClass(count, ini, section);
+		ActionIconClass::Actions[count] = new ActionIconClass(count, ini, section);
 		count++;
 	}
-	Actions.Resize(count);
+	ActionIconClass::Actions.Resize(count);
 }
 
 void Unload_Actions()	// NAME 3 agree qwen+sonnet; was Unknown_676A00
 {
-	for (int i = 0; i < Actions.Length(); i++) {
-		if (Actions[i]) {
-			delete Actions[i];
+	for (int i = 0; i < ActionIconClass::Actions.Length(); i++) {  // NAME 2 builder
+		if (ActionIconClass::Actions[i]) {
+			delete ActionIconClass::Actions[i];
 		}
 	}
 }
@@ -59,7 +59,7 @@ void Unload_Actions()	// NAME 3 agree qwen+sonnet; was Unknown_676A00
 // 0x676A50 (no caller in the client)
 int Get_Action_Count()	// NAME 3 agree qwen+sonnet; was Unknown_676A50: neutral (D10); it returns the entries' count
 {
-	return(Actions.Length());
+	return(ActionIconClass::Actions.Length());
 }
 
 /*
