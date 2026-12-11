@@ -98,6 +98,18 @@ class Moved(unittest.TestCase):
         self.assertEqual([x.start for x in left_c], [0x1000])
         self.assertEqual(left_o, [])
 
+    def test_run_keeps_its_order(self):
+        # three same-size client rows behind one pair, ours behind another pair (so not matched in a group): nearest first alone
+        # would cross them (each of ours is nearest the first client row); the run pairs them in order
+        c = [R(0x1000, 0x40, 0x30, 1, 'p', ''), R(0x1040, 0x30, 0x20, 1, '', ''), R(0x1070, 0x30, 0x20, 1, '', ''),
+             R(0x10A0, 0x30, 0x20, 1, '', ''), R(0x2000, 0x40, 0x30, 1, 'q', '')]
+        o = [R(0x0E00, 0x40, 0x30, 1, 'p', 'a.obj'), R(0x0F40, 0x40, 0x30, 1, 'q', 'a.obj'),
+             R(0x0F80, 0x30, 0x20, 1, '?x', 'a.obj'), R(0x0FB0, 0x30, 0x20, 1, '?y', 'a.obj'),
+             R(0x0FE0, 0x30, 0x20, 1, '?z', 'a.obj')]
+        out, _lc, _lo = B.match(c, o, {0x1000: 0x0E00, 0x2000: 0x0F40})
+        moved = sorted((x.start, y.start) for x, y, how in out if how == 'moved')
+        self.assertEqual(moved, [(0x1040, 0x0F80), (0x1070, 0x0FB0), (0x10A0, 0x0FE0)])
+
 
 class Callers(unittest.TestCase):
     def test_call_sites(self):
