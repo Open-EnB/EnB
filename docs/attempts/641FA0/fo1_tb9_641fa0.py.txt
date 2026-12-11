@@ -1,0 +1,32 @@
+HYPOTHESIS = ('FO1 b9: 0x641FA0\'s budget grows with its statement mass (braced blocks): the distance clamp without '
+              'braces in the copies gives the smaller budget at which hashtable::begin stays out of line, as the client calls it')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+CL = ('\t\tif (distance > 999) { \\\n'
+      '\t\t\tdistance = 999; \\\n'
+      '\t\t} else if (distance < 1) { \\\n'
+      '\t\t\tdistance = 1; \\\n'
+      '\t\t} \\\n'
+      '\t\t(gadget)->Set_Sort_Order(distance); \\\n')
+NB = ('\t\tif (distance > 999) \\\n'
+      '\t\t\tdistance = 999; \\\n'
+      '\t\telse if (distance < 1) \\\n'
+      '\t\t\tdistance = 1; \\\n'
+      '\t\t\\\n'
+      '\t\t(gadget)->Set_Sort_Order(distance); \\\n')
+M1 = '\t\tint distance = (int)(apos - pos).Length(); \\\n'
+M2 = '\t\tint distance = (int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z); \\\n'
+TERN = ('\t\tif (distance > 999) distance = 999; else if (distance < 1) distance = 1; \\\n'
+        '\t\t\\\n\t\t\\\n\t\t\\\n\t\t\\\n'
+        '\t\t(gadget)->Set_Sort_Order(distance); \\\n')
+
+FORMS = {
+    'nb1': [(M1 + CL, M1 + NB)],
+    'nb2': [(M2 + CL, M2 + NB)],
+    'nb12': [(M1 + CL, M1 + NB), (M2 + CL, M2 + NB)],
+    'one1': [(M1 + CL, M1 + TERN)],
+    'one2': [(M2 + CL, M2 + TERN)],
+    'one12': [(M1 + CL, M1 + TERN), (M2 + CL, M2 + TERN)],
+}
