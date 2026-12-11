@@ -149,7 +149,7 @@ public:
 	int Unknown14C;										// +0x14C
 	bool WarpAvailable;									// +0x150	// NAME 3 agree qwen+sonnet; was Unknown150
 	FontSys *SpeedDisplay;									// +0x154 ('SpeedDisplay': the font manager's 0x6D25D0)	// NAME 3 agree qwen+sonnet; was Unknown154
-	std::list<RenderObjClass *> DamageEffects;				// +0x158 (constructed with a count of 0)	// NAME 3 agree qwen+sonnet; was Unknown158
+	std::list<FontSys *> DamageEffects;						// +0x158 (constructed with a count of 0; FontSys by the thunk order: list<FontSys *>::insert 0x584EA0, erase 0x584F20, _Construct 0x584F90 hit)	// NAME 3 agree qwen+sonnet; was Unknown158
 	char Unknown164[0x16C - 0x164];						// +0x164
 	RefCountPtr<RenderObjClass> Unknown16C;				// +0x16C 'throttle_on'
 	RefCountPtr<RenderObjClass> Unknown170;				// +0x170 'reverse_on'

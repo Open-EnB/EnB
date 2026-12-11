@@ -405,7 +405,7 @@ CockpitInterface::~CockpitInterface()
 	REF_PTR_RELEASE(Scan);
 	REF_PTR_RELEASE(UnknownDC);
 	IncapacitanceDialog = NULL;
-	for (std::list<RenderObjClass *>::iterator it = DamageEffects.begin(); it != DamageEffects.end(); it++) {
+	for (std::list<FontSys *>::iterator it = DamageEffects.begin(); it != DamageEffects.end(); it++) {
 		(*it)->Remove();
 		(*it)->Release_Ref();
 	}
@@ -1872,7 +1872,7 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 		} else {
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone((RenderObjClass *)text, "shield_bar0");
 		}
-		DamageEffects.push_back(*(RenderObjClass **)&text);	// (the text is fontmanager.h's FontSys, a render object: pushed from its argument slot)
+		DamageEffects.push_back(text);
 	}
 	if (header) {
 		if (emp) {
@@ -1880,7 +1880,7 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 		} else {
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone((RenderObjClass *)header, "shield_bar0");
 		}
-		DamageEffects.push_back(*(RenderObjClass **)&header);
+		DamageEffects.push_back(header);
 		if (inflicted == 3) {
 			SoundManagerClass::Get_Instance()->Unknown_75B0D0(Unknown_BE5BD0.c_str(), 1);
 		}
@@ -1900,7 +1900,7 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 // 0x583F70: the effects that have finished, removed
 void CockpitInterface::Unknown_583F70()
 {
-	std::list<RenderObjClass *>::iterator it = DamageEffects.begin();
+	std::list<FontSys *>::iterator it = DamageEffects.begin();
 	while (it != DamageEffects.end()) {
 		RenderObjClass *effect = *it;
 		if (effect->Is_Complete()) {
