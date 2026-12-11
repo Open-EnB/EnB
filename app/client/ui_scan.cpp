@@ -473,7 +473,7 @@ bool ScannerInterface::Process_Input(int key)
 // @0x60E480
 void ScannerInterface::Update_Render()
 {
-	Get_Space_Client();
+	Client->As_Space_Client();
 	SpaceClientClass *sclient = Get_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient != NULL) {
 		RadarSystemClass *radar = sclient->MainView->Radar;
