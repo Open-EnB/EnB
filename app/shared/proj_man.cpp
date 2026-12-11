@@ -23,37 +23,37 @@ static float	MIN_STATIC_SHADOW_COS_HALF_THETA		= cos(DEG_TO_RADF(10.0f)/2.0f);	/
 ** StaticShadowTexMgrClass: the unique shadow textures of the static shadow projectors (Renegade's,
 ** with a RefCountClass base in E&B)
 */
-class StaticShadowTexMgrClass : public RefCountClass
+class StaticShadowTexMgrClass : public RefCountClass  // NAME 5 thunk confirmed: its constructor 0x491860, Renegade's class
 {
 public:
 	StaticShadowTexMgrClass(void);	// NAME 5 thunk confirmed
-	virtual ~StaticShadowTexMgrClass(void);
-	void						Reset(void);
+	virtual ~StaticShadowTexMgrClass(void);	// NAME 5 thunk confirmed
+	void						Reset(void);	// NAME 5 thunk confirmed
 
-	TextureClass *			Peek_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation);
-	void						Add_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);
-	void						Remove_Shadow_Texture(TextureClass * tex);
+	TextureClass *			Peek_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation);	// NAME 5 thunk confirmed [obj_type_id 2, orientation 2]
+	void						Add_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);	// NAME 5 thunk confirmed [obj_type_id 2, orientation 2, tex 2]
+	void						Remove_Shadow_Texture(TextureClass * tex);	// NAME 5 thunk confirmed [tex 2]
 
 private:
 
-	class	 ShadowTexClass
+	class	 ShadowTexClass	// NAME 5 thunk confirmed (its functions 0x491680-0x491830)
 	{
 	public:
-		ShadowTexClass(void);
+		ShadowTexClass(void);	// NAME 5 thunk confirmed
 		// the client keeps uncalled copies of these three (0x4916B0, 0x491730, 0x4917C0): defined in proj_man.cpp
-		ShadowTexClass(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);
-		ShadowTexClass(const ShadowTexClass & that);
+		ShadowTexClass(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);	// NAME 5 thunk confirmed [obj_type_id 2, orientation 2, tex 2]
+		ShadowTexClass(const ShadowTexClass & that);	// NAME 5 thunk confirmed [that 2]
 		~ShadowTexClass(void);	// NAME 5 thunk confirmed
-		const ShadowTexClass & operator = (const ShadowTexClass & that);
+		const ShadowTexClass & operator = (const ShadowTexClass & that);	// NAME 5 thunk confirmed [that 2]
 
-		bool					operator == (const ShadowTexClass &)						{ return false; }
-		bool					operator != (const ShadowTexClass & that)					{ return true; }
-		uint32				ObjectTypeID;			// +0x00
-		Quaternion			ObjectOrientation;	// +0x04
-		TextureClass *		Texture;					// +0x14
+		bool					operator == (const ShadowTexClass &)						{ return false; }	// NAME 2 builder: Renegade's operator (DynamicVectorClass needs it)
+		bool					operator != (const ShadowTexClass & that)					{ return true; }	// NAME 2 builder [that 2]: Renegade's operator
+		uint32				ObjectTypeID;			// +0x00  // NAME 2 builder: Renegade's member
+		Quaternion			ObjectOrientation;	// +0x04  // NAME 2 builder: Renegade's member
+		TextureClass *		Texture;					// +0x14  // NAME 2 builder: Renegade's member
 	};
 
-	DynamicVectorClass<ShadowTexClass>	ShadowTextures;	// +0x08
+	DynamicVectorClass<ShadowTexClass>	ShadowTextures;	// +0x08  // NAME 2 builder: Renegade's member
 };
 // StaticShadowTexMgrClass Implemenation (ShadowTexClass's default constructor 0x491680, the object's first function; its three: the client's uncalled copies 0x4916B0, 0x491730, 0x4917C0; then 0x491830, 0x491860)
 StaticShadowTexMgrClass::ShadowTexClass::ShadowTexClass(void) : ObjectTypeID(0), ObjectOrientation(1), Texture(NULL) {}
