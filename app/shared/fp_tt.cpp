@@ -38,7 +38,7 @@ FpTTClass::~FpTTClass()
 }
 
 // 0x449540
-// NOT EXACT: 0.99, literal (res 6 / raw 9, frame 0x44/0x44, 588/588 rows, exact 1920-byte slot): 4 of 5 regions are 0 residue; only two Rotate(-MaxYawSin, MaxYawCos) sites (0x449834, 0x4499A5) swap fld st(0)/fld st(1) operand order. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch)
 {
 	Unknown2C = NULL;
@@ -74,8 +74,10 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 	bool aligned = false;
 	bool positive;
 	switch (AvoidState) {
-		case 0:
-			aligned = heading.Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive);
+		case 0: {
+			float c = MaxYawCos;
+			float s = MaxYawSin;
+			aligned = heading.Rotate_Towards_Vector(dir, s, c, positive);
 			if (aligned) {
 				Unknown39 = false;
 				yaw = 0.0f;
@@ -86,29 +88,26 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 			}
 			LastHeading = dir;
 			break;
+		}
 		case 1:
-			if (Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) > 0.0f) {
+			if (Vector2::Dot_Product(heading, AvoidHeading) >= MaxYawCos && Vector2::Perp_Dot_Product(AvoidHeading, heading) <= 0.0f) {
+				AvoidState = 0;
+				Unknown2C = NULL;
+				heading.Rotate(-MaxYawSin, MaxYawCos);
+				if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
+					yaw = MaxYaw;
+				} else {
+					yaw = -MaxYaw;
+				}
+				LastHeading = dir;
+			} else {
 				heading.Rotate(-MaxYawSin, MaxYawCos);
 				yaw = -MaxYaw;
 				LastHeading = AvoidHeading;
-			} else {
-				AvoidState = 0;
-				Unknown2C = NULL;
-				heading.Rotate(-MaxYawSin, MaxYawCos);
-				if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
-					yaw = MaxYaw;
-				} else {
-					yaw = -MaxYaw;
-				}
-				LastHeading = dir;
 			}
 			break;
 		case 2:
-			if (Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) < 0.0f) {
-				heading.Rotate(MaxYawSin, MaxYawCos);
-				yaw = MaxYaw;
-				LastHeading = AvoidHeading;
-			} else {
+			if (Vector2::Dot_Product(heading, AvoidHeading) >= MaxYawCos && Vector2::Perp_Dot_Product(AvoidHeading, heading) >= 0.0f) {
 				AvoidState = 0;
 				Unknown2C = NULL;
 				heading.Rotate(MaxYawSin, MaxYawCos);
@@ -118,6 +117,10 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 					yaw = -MaxYaw;
 				}
 				LastHeading = dir;
+			} else {
+				heading.Rotate(MaxYawSin, MaxYawCos);
+				yaw = MaxYaw;
+				LastHeading = AvoidHeading;
 			}
 			break;
 	}
