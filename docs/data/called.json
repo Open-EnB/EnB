@@ -84,12 +84,6 @@
 "??0GridCullSystemClass@@QAE@XZ": [
 "0x8D6FA0"
 ],
-"??0GridWSClassicEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
-"0x939EE0"
-],
-"??0GridWSEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
-"0x93A890"
-],
 "??0HAnimComboClass@@QAE@H@Z": [
 "0x931660"
 ],
@@ -678,6 +672,12 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
+],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -1008,9 +1008,6 @@
 "?Get_List_Index@INIClass@@QAEHPBD0HQAPAD@Z": [
 "0x9CB2E0"
 ],
-"?Get_Material@MeshMatDescClass@@QBEPAVVertexMaterialClass@@HH@Z": [
-"0x946F80"
-],
 "?Get_Model@MeshClass@@QAEPAVMeshModelClass@@XZ": [
 "0x93EDB0"
 ],
@@ -1105,7 +1102,6 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94C390",
 "0x94F000",
 "0x950DF0"
 ],
@@ -2059,8 +2055,7 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390",
-"0x94F000"
+"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"

@@ -1630,7 +1630,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | client/client_lego_impl.cpp | reconstructed | 162 | 0 | - | - | - |  |
 | client/client_lego_root.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | packets/clientstub.cpp | reconstructed | 152 | 0 | - | - | - |  |
-| client/co.cpp | reconstructed | 644 | 0 | - | - | - |  |
+| client/co.cpp | reconstructed | 645 | 0 | - | - | - |  |
 | client/co_data.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | client/co_player_relationship.cpp | reconstructed | 74 | 0 | - | - | - |  |
 | client/co_subtype_base.cpp | reconstructed | 61 | 0 | - | - | - |  |
@@ -2023,7 +2023,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | shared/rs_track.cpp | reconstructed | 191 | 0 | - | - | - |  |
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 66 | 0 | - | - | - |  |
-| client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
+| client/sbaseview.cpp | reconstructed | 159 | 0 | - | - | - |  |
 | client/sclient.cpp | reconstructed | 626 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 175 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 6 | 0 | - | - | - |  |
@@ -2036,7 +2036,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | client/ship_pip.cpp | reconstructed | 62 | 0 | - | - | - |  |
 | client/ship_stats_display.cpp | reconstructed | 29 | 0 | - | - | - |  |
 | shared/shipcust_desc.cpp | reconstructed | 98 | 0 | - | - | - |  |
-| client/shiputils.cpp | reconstructed | 52 | 0 | - | - | - |  |
+| client/shiputils.cpp | reconstructed | 51 | 0 | - | - | - |  |
 | client/shortcut_range_gauge.cpp | reconstructed | 16 | 0 | - | - | - |  |
 | shared/signal_list.cpp | reconstructed | 27 | 0 | - | - | - |  |
 | shared/signal_map.cpp | reconstructed | 27 | 0 | - | - | - |  |
@@ -2048,7 +2048,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | client/skill_render.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | client/skillnam.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | client/slot_data.cpp | reconstructed | 31 | 0 | - | - | - |  |
-| client/slot_data_render.cpp | reconstructed | 56 | 0 | - | - | - |  |
+| client/slot_data_render.cpp | reconstructed | 57 | 0 | - | - | - |  |
 | client/smouse.cpp | reconstructed | 16 | 0 | - | - | - |  |
 | client/soptions.cpp | reconstructed | 14 | 0 | - | - | - |  |
 | client/sound_manager.cpp | reconstructed | 22 | 0 | - | - | - |  |
@@ -2081,7 +2081,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | shared/timer_manager.cpp | reconstructed | 14 | 0 | - | - | - |  |
 | client/tooltip.cpp | reconstructed | 26 | 0 | - | - | - |  |
 | client/tasks/tsk_game.cpp | reconstructed | 44 | 0 | - | - | - |  |
-| client/tasks/tsk_login.cpp | reconstructed | 102 | 0 | - | - | - |  |
+| client/tasks/tsk_login.cpp | reconstructed | 103 | 0 | - | - | - |  |
 | client/tasks/tsk_menu.cpp | reconstructed | 23 | 0 | - | - | - |  |
 | client/tasks/tsk_movie.cpp | reconstructed | 38 | 0 | - | - | - |  |
 | client/tasks/tsk_smovie.cpp | reconstructed | 33 | 0 | - | - | - |  |
@@ -2097,7 +2097,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | client/ui_avsel.cpp | reconstructed | 66 | 0 | - | - | - |  |
 | client/ui_bio.cpp | reconstructed | 34 | 0 | - | - | - |  |
 | client/ui_buff.cpp | reconstructed | 56 | 0 | - | - | - |  |
-| client/ui_chat_panel.cpp | reconstructed | 149 | 0 | - | - | - |  |
+| client/ui_chat_panel.cpp | reconstructed | 148 | 0 | - | - | - |  |
 | client/ui_chat_panel_base.cpp | reconstructed | 60 | 0 | - | - | - |  |
 | client/ui_chat_reply.cpp | reconstructed | 55 | 0 | - | - | - |  |
 | client/ui_chat_window.cpp | reconstructed | 76 | 0 | - | - | - |  |
