@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-92 entries in 65 files.
+91 entries in 65 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -73,7 +73,6 @@ edit the comments in the code, not this file.
 | `app/client/view.cpp:29` | `ViewClass::ViewClass` | mention | NOT EXACT (D64): not byte-exact (attempts.py show 0x6B4480); the input dispatcher (0x18 bytes) to +0x04 |
 | `app/common/target_generator_summary.cpp:92` | `String_To_Value` | marker | NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop) |
 | `app/input/unknown_42f360.cpp:15` | `InputUnknownAE71D0Class::Handle_Event` | marker | NOT EXACT (0.49, attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
-| `app/shared/attrib_dir.cpp:196` | `AttributeDirectory::Attach_Mod` | marker | NOT EXACT 0x4D4810: register-only (one fxch before the inlined Compute_Value's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/attrib_dir.cpp:690` | `AttributeInfo::Notify` | marker | NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /increment... |
 | `app/shared/boolpars.cpp:488` | `BoolParserClass::Parse_Param_List` | marker | NOT EXACT 0x49AE30: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/expr/expr_math_builder.h:70` | `?` | marker | NOT EXACT: 0x4CB260 (float), 0x4CFB00 (int): shape (residue 43 int / 46 float, child visits nested): the client keeps a failure-1 copy after the left test that the right test jumps to and that jumps into failure 3's tail (its own epilogue), and calls ExprMathEvalClass's ctor and left's ~RefCountPtr at the end; ours sends both child failures to the end and inlines those two. DEAD in retail: nothing... |
