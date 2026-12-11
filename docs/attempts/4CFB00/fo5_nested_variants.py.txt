@@ -1,0 +1,58 @@
+exec(open('.work/FO5/vVB_b.py').read().split("FORMS = {")[0])
+HYPOTHESIS = ("0x4CFB00 on n2_fall (both children nested, res 43): the client still calls ExprMathEvalClass's ctor and "
+              "left's ~RefCountPtr at the end (more inline pressure) and gives fail 3 its own epilogue; variants of "
+              "the inner tests and of the constant fold")
+N2_TAIL = ("\t\t\tif (m_result == NULL) {\n"
+           "\t\t\t\treturn;\n"
+           "\t\t\t}\n"
+           "\t\t\tif (m_result->Is_Constant()) {\n" + CONST +
+           "\t\t\t}\n"
+           "\t\t}\n"
+           "\t}\n"
+           "}\n")
+FORMS = {
+    'n2': f(NEST_HEAD + N2_TAIL),
+    'n2_rightff': f("\tnode->Get_Left()->Accept(this);\n"
+                    "\tif (m_result != NULL) {\n"
+                    "\t\tleft = m_result;\n"
+                    "\t\tnode->Get_Right()->Accept(this);\n"
+                    "\t\tif (m_result == NULL) {\n"
+                    "\t\t\treturn;\n"
+                    "\t\t}\n"
+                    "\t\tright = m_result;\n"
+                    + CREATE.replace('\t\t\t', '\t\t') +
+                    "\t\tif (m_result == NULL) {\n"
+                    "\t\t\treturn;\n"
+                    "\t\t}\n"
+                    "\t\tif (m_result->Is_Constant()) {\n" + CONST.replace('\t\t\t\t', '\t\t\t') +
+                    "\t\t}\n"
+                    "\t}\n"
+                    "}\n"),
+    'n2_notconst_ret': f(NEST_HEAD +
+                    "\t\t\tif (m_result == NULL || !m_result->Is_Constant()) {\n"
+                    "\t\t\t\treturn;\n"
+                    "\t\t\t}\n" + CONST.replace('\t\t\t\t', '\t\t\t') +
+                    "\t\t}\n"
+                    "\t}\n"
+                    "}\n"),
+    'n2_ret_null_else': f(NEST_HEAD +
+                    "\t\t\tif (m_result == NULL) {\n"
+                    "\t\t\t\treturn;\n"
+                    "\t\t\t} else if (m_result->Is_Constant()) {\n" + CONST +
+                    "\t\t\t}\n"
+                    "\t\t}\n"
+                    "\t}\n"
+                    "}\n"),
+    'n2_value_local': f(NEST_HEAD +
+                    "\t\t\tif (m_result == NULL) {\n"
+                    "\t\t\t\treturn;\n"
+                    "\t\t\t}\n"
+                    "\t\t\tif (m_result->Is_Constant()) {\n"
+                    "\t\t\t\tT value = m_result->Evaluate(NULL);\n"
+                    "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(value));\n"
+                    "\t\t\t}\n"
+                    "\t\t}\n"
+                    "\t}\n"
+                    "}\n"),
+    'n2_ne': f(NEST_HEAD.replace("if (m_result != NULL) {", "if (m_result) {") + N2_TAIL),
+}

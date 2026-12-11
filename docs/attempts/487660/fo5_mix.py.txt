@@ -1,0 +1,30 @@
+exec(open('.work/FO5/vR_a.py').read().split("\nFORMS = {")[0])
+HYPOTHESIS = ("0x487660 Resolve: per-site lookup spelling mix as in 0x485440 (the client cuts alpha, keeps beta): "
+              "alpha / beta each as Entries.Find + node->Get(), Find(key) == NULL, or a named entry local")
+def ef1(k):
+    return ("\t\t\tfound = Entries.Find(%s);\n"
+            "\t\t\tif (found == NULL || found->Get() == NULL) {\n"
+            "\t\t\t\tok = false;\n"
+            "\t\t\t}\n") % k
+def fk1(k):
+    return ("\t\t\tif (Find(%s) == NULL) {\n"
+            "\t\t\t\tok = false;\n"
+            "\t\t\t}\n") % k
+def fl1(k, v):
+    return ("\t\t\tSplineEntryClass *%s = Find(%s);\n"
+            "\t\t\tif (%s == NULL) {\n"
+            "\t\t\t\tok = false;\n"
+            "\t\t\t}\n") % (v, k, v)
+DECL = "\t\t\tHashNodeClass<SplineEntryClass *> *found;\n"
+def mk(a, b):
+    s = ''
+    if 'ef' in (a, b):
+        s += DECL
+    s += {'ef': ef1(AK), 'fk': fk1(AK), 'fl': fl1(AK, 'alpha')}[a]
+    s += {'ef': ef1(BK), 'fk': fk1(BK), 'fl': fl1(BK, 'beta')}[b]
+    return [(F, OLD, s)]
+FORMS = {}
+for a in ('ef', 'fk', 'fl'):
+    for b in ('ef', 'fk', 'fl'):
+        if (a, b) != ('ef', 'ef'):
+            FORMS[a + '_' + b] = mk(a, b)

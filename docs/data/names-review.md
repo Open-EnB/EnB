@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4918 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13809 | 2934 |
+| 2 | one namer's description of what it is or does | 13807 | 2932 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16227 | 4214 |
 
 ## For review (score 3 and below)
@@ -5133,8 +5133,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_749A70` | `app/client/sclient.cpp:3298` | untagged neutral name |
 | 1 | `Unknown1D8` | `app/client/sclient.cpp:3310` | untagged neutral name |
 | 1 | `Unknown_567540` | `app/client/sclient.cpp:3326` | untagged neutral name |
-| 1 | `Unknown_749ED0` | `app/client/sclient.cpp:3338` | untagged neutral name |
-| 1 | `Unknown_5682C0` | `app/client/sclient.cpp:3392` | untagged neutral name |
+| 1 | `Unknown_749ED0` | `app/client/sclient.cpp:3339` | untagged neutral name |
+| 1 | `Unknown_5682C0` | `app/client/sclient.cpp:3388` | untagged neutral name |
 | 1 | `Unknown_BE5F20` | `app/client/sclient.cpp:3428` | neutral (D10) |
 | 1 | `Unknown05` | `app/client/sclient.cpp:3469` | untagged neutral name |
 | 1 | `Unknown_640150` | `app/client/sclient.cpp:3511` | untagged neutral name |
@@ -5763,110 +5763,110 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ScriptedMovieObjectStruct` | `app/client/scriptedmovie.h:43` | neutral (D10) |
 | 1 | `Unknown08` | `app/client/scriptedmovie.h:44` | untagged neutral name |
 | 1 | `ScriptedMovieBoneObjectStruct` | `app/client/scriptedmovie.h:49` | neutral (D10) |
-| 1 | `Unknown_802930` | `app/client/scriptedmovie.h:65` | untagged neutral name |
-| 1 | `event` | `app/client/scriptedmovie.h:66` | what it gets |
-| 1 | `Unknown_802960` | `app/client/scriptedmovie.h:66` | untagged neutral name |
-| 1 | `Unknown_8027C0` | `app/client/scriptedmovie.h:67` | untagged neutral name |
-| 1 | `Unknown_801860` | `app/client/scriptedmovie.h:68` | untagged neutral name |
-| 1 | `Unknown_8019A0` | `app/client/scriptedmovie.h:69` | untagged neutral name |
-| 1 | `params` | `app/client/scriptedmovie.h:70` | neutral |
-| 1 | `Unknown_804A70` | `app/client/scriptedmovie.h:70` | untagged neutral name |
-| 1 | `Unknown_801C40` | `app/client/scriptedmovie.h:72` | untagged neutral name |
-| 1 | `time` | `app/client/scriptedmovie.h:75` | neutral |
-| 1 | `Unknown_807520` | `app/client/scriptedmovie.h:75` | untagged neutral name |
-| 1 | `line` | `app/client/scriptedmovie.h:76` | neutral |
-| 1 | `Unknown_803310` | `app/client/scriptedmovie.h:76` | untagged neutral name |
-| 1 | `Unknown_802B20` | `app/client/scriptedmovie.h:77` | untagged neutral name |
-| 1 | `on` | `app/client/scriptedmovie.h:80` | neutral: parameter of On_Focus |
-| 1 | `Unknown_802900` | `app/client/scriptedmovie.h:81` | untagged neutral name |
-| 1 | `arg` | `app/client/scriptedmovie.h:82` | neutral |
-| 1 | `Unknown_802AD0` | `app/client/scriptedmovie.h:82` | untagged neutral name |
-| 1 | `Unknown_802D30` | `app/client/scriptedmovie.h:83` | untagged neutral name |
-| 1 | `Unknown_8099B0` | `app/client/scriptedmovie.h:83` | untagged neutral name |
-| 1 | `Unknown_809710` | `app/client/scriptedmovie.h:85` | untagged neutral name |
-| 1 | `Unknown_809730` | `app/client/scriptedmovie.h:86` | untagged neutral name |
+| 1 | `Unknown_802930` | `app/client/scriptedmovie.h:62` | untagged neutral name |
+| 1 | `event` | `app/client/scriptedmovie.h:63` | what it gets |
+| 1 | `Unknown_802960` | `app/client/scriptedmovie.h:63` | untagged neutral name |
+| 1 | `Unknown_8027C0` | `app/client/scriptedmovie.h:64` | untagged neutral name |
+| 1 | `Unknown_801860` | `app/client/scriptedmovie.h:65` | untagged neutral name |
+| 1 | `Unknown_8019A0` | `app/client/scriptedmovie.h:66` | untagged neutral name |
+| 1 | `params` | `app/client/scriptedmovie.h:67` | neutral |
+| 1 | `Unknown_804A70` | `app/client/scriptedmovie.h:67` | untagged neutral name |
+| 1 | `Unknown_801C40` | `app/client/scriptedmovie.h:69` | untagged neutral name |
+| 1 | `time` | `app/client/scriptedmovie.h:72` | neutral |
+| 1 | `Unknown_807520` | `app/client/scriptedmovie.h:72` | untagged neutral name |
+| 1 | `line` | `app/client/scriptedmovie.h:73` | neutral |
+| 1 | `Unknown_803310` | `app/client/scriptedmovie.h:73` | untagged neutral name |
+| 1 | `Unknown_802B20` | `app/client/scriptedmovie.h:74` | untagged neutral name |
+| 1 | `on` | `app/client/scriptedmovie.h:77` | neutral: parameter of On_Focus |
+| 1 | `Unknown_802900` | `app/client/scriptedmovie.h:78` | untagged neutral name |
+| 1 | `arg` | `app/client/scriptedmovie.h:79` | neutral |
+| 1 | `Unknown_802AD0` | `app/client/scriptedmovie.h:79` | untagged neutral name |
+| 1 | `Unknown_802D30` | `app/client/scriptedmovie.h:80` | untagged neutral name |
+| 1 | `Unknown_8099B0` | `app/client/scriptedmovie.h:80` | untagged neutral name |
+| 1 | `Unknown_809710` | `app/client/scriptedmovie.h:82` | untagged neutral name |
+| 1 | `Unknown_809730` | `app/client/scriptedmovie.h:83` | untagged neutral name |
+| 1 | `params` | `app/client/scriptedmovie.h:84` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:85` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:86` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:87` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:88` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:89` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:90` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:91` | neutral |
-| 1 | `params` | `app/client/scriptedmovie.h:92` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:93` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:94` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:96` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:97` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:98` | neutral |
+| 1 | `on` | `app/client/scriptedmovie.h:98` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:99` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:100` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:101` | neutral |
-| 1 | `on` | `app/client/scriptedmovie.h:101` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:102` | neutral |
+| 1 | `Unknown_8051B0` | `app/client/scriptedmovie.h:102` | untagged neutral name |
 | 1 | `params` | `app/client/scriptedmovie.h:103` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:104` | neutral |
+| 1 | `on` | `app/client/scriptedmovie.h:104` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:105` | neutral |
-| 1 | `Unknown_8051B0` | `app/client/scriptedmovie.h:105` | untagged neutral name |
+| 1 | `hide` | `app/client/scriptedmovie.h:105` | neutral |
 | 1 | `params` | `app/client/scriptedmovie.h:106` | neutral |
-| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral |
-| 1 | `on` | `app/client/scriptedmovie.h:107` | neutral |
-| 1 | `params` | `app/client/scriptedmovie.h:108` | neutral |
-| 1 | `hide` | `app/client/scriptedmovie.h:108` | neutral |
-| 1 | `params` | `app/client/scriptedmovie.h:109` | neutral |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `metal` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `metal` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `a` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `b` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `model` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `model` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `bone_name` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `client` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `robj` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `bone_name` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `Unknown6C` | `app/client/scriptedmovie.h:116` | untagged neutral name |
-| 1 | `Unknown6D` | `app/client/scriptedmovie.h:117` | untagged neutral name |
-| 1 | `Unknown6E` | `app/client/scriptedmovie.h:118` | untagged neutral name |
-| 1 | `Unknown6F` | `app/client/scriptedmovie.h:119` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/scriptedmovie.h:119` | untagged neutral name |
-| 1 | `Unknown74` | `app/client/scriptedmovie.h:119` | untagged neutral name |
-| 1 | `Unknown78` | `app/client/scriptedmovie.h:119` | untagged neutral name |
-| 1 | `Unknown7C` | `app/client/scriptedmovie.h:120` | untagged neutral name |
-| 1 | `Unknown7D` | `app/client/scriptedmovie.h:121` | untagged neutral name |
-| 1 | `Unknown80` | `app/client/scriptedmovie.h:122` | untagged neutral name |
-| 1 | `Unknown88` | `app/client/scriptedmovie.h:124` | untagged neutral name |
-| 1 | `UnknownAC` | `app/client/scriptedmovie.h:125` | untagged neutral name |
-| 1 | `UnknownF0` | `app/client/scriptedmovie.h:129` | untagged neutral name |
-| 1 | `Unknown138` | `app/client/scriptedmovie.h:138` | untagged neutral name |
-| 1 | `Unknown140` | `app/client/scriptedmovie.h:140` | neutral: the assert's (0x8093D0) |
-| 1 | `Unknown158` | `app/client/scriptedmovie.h:142` | untagged neutral name |
-| 1 | `Unknown159` | `app/client/scriptedmovie.h:142` | untagged neutral name |
-| 1 | `Unknown15C` | `app/client/scriptedmovie.h:142` | untagged neutral name |
-| 1 | `Unknown160` | `app/client/scriptedmovie.h:142` | untagged neutral name |
-| 1 | `Unknown164` | `app/client/scriptedmovie.h:143` | untagged neutral name |
-| 1 | `Unknown168` | `app/client/scriptedmovie.h:144` | untagged neutral name |
-| 1 | `Unknown169` | `app/client/scriptedmovie.h:145` | untagged neutral name |
-| 1 | `Unknown16C` | `app/client/scriptedmovie.h:145` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/scriptedmovie.h:145` | untagged neutral name |
-| 1 | `Unknown171` | `app/client/scriptedmovie.h:146` | untagged neutral name |
-| 1 | `Unknown172` | `app/client/scriptedmovie.h:147` | untagged neutral name |
-| 1 | `Unknown173` | `app/client/scriptedmovie.h:147` | untagged neutral name |
-| 1 | `Unknown174` | `app/client/scriptedmovie.h:147` | untagged neutral name |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `metal` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `metal` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `a` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `b` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `model` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `model` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `bone_name` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `client` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `robj` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `bone_name` | `app/client/scriptedmovie.h:107` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `Unknown6C` | `app/client/scriptedmovie.h:113` | untagged neutral name |
+| 1 | `Unknown6D` | `app/client/scriptedmovie.h:114` | untagged neutral name |
+| 1 | `Unknown6E` | `app/client/scriptedmovie.h:115` | untagged neutral name |
+| 1 | `Unknown6F` | `app/client/scriptedmovie.h:116` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/scriptedmovie.h:116` | untagged neutral name |
+| 1 | `Unknown74` | `app/client/scriptedmovie.h:116` | untagged neutral name |
+| 1 | `Unknown78` | `app/client/scriptedmovie.h:116` | untagged neutral name |
+| 1 | `Unknown7C` | `app/client/scriptedmovie.h:117` | untagged neutral name |
+| 1 | `Unknown7D` | `app/client/scriptedmovie.h:118` | untagged neutral name |
+| 1 | `Unknown80` | `app/client/scriptedmovie.h:119` | untagged neutral name |
+| 1 | `Unknown88` | `app/client/scriptedmovie.h:121` | untagged neutral name |
+| 1 | `UnknownAC` | `app/client/scriptedmovie.h:122` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/scriptedmovie.h:126` | untagged neutral name |
+| 1 | `Unknown138` | `app/client/scriptedmovie.h:135` | untagged neutral name |
+| 1 | `Unknown140` | `app/client/scriptedmovie.h:137` | neutral: the assert's (0x8093D0) |
+| 1 | `Unknown158` | `app/client/scriptedmovie.h:139` | untagged neutral name |
+| 1 | `Unknown159` | `app/client/scriptedmovie.h:139` | untagged neutral name |
+| 1 | `Unknown15C` | `app/client/scriptedmovie.h:139` | untagged neutral name |
+| 1 | `Unknown160` | `app/client/scriptedmovie.h:139` | untagged neutral name |
+| 1 | `Unknown164` | `app/client/scriptedmovie.h:140` | untagged neutral name |
+| 1 | `Unknown168` | `app/client/scriptedmovie.h:141` | untagged neutral name |
+| 1 | `Unknown169` | `app/client/scriptedmovie.h:142` | untagged neutral name |
+| 1 | `Unknown16C` | `app/client/scriptedmovie.h:142` | untagged neutral name |
+| 1 | `Unknown170` | `app/client/scriptedmovie.h:142` | untagged neutral name |
+| 1 | `Unknown171` | `app/client/scriptedmovie.h:143` | untagged neutral name |
+| 1 | `Unknown172` | `app/client/scriptedmovie.h:144` | untagged neutral name |
+| 1 | `Unknown173` | `app/client/scriptedmovie.h:144` | untagged neutral name |
+| 1 | `Unknown174` | `app/client/scriptedmovie.h:144` | untagged neutral name |
 | 1 | `Unknown_7FFD30` | `app/client/scriptedmovieline.cpp:33` | untagged neutral name |
 | 1 | `Unknown_7FFDC0` | `app/client/scriptedmovieline.cpp:50` | untagged neutral name |
 | 1 | `scriptedmovieline.h` | `app/client/scriptedmovieline.h:5` | provisional header name |
@@ -6928,29 +6928,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_06` | `app/client/ui_analyze.cpp:733` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ui_analyze.cpp:742` | untagged neutral name |
 | 1 | `ui_analyze.h` | `app/client/ui_analyze.h:3` | provisional header name for ui_analyze.cpp |
-| 1 | `UI_OPEN` | `app/client/ui_analyze.h:20` | neutral (D10) |
-| 1 | `view` | `app/client/ui_analyze.h:29` | neutral: parameter of AnalyzeDismantleInterface |
-| 1 | `layer` | `app/client/ui_analyze.h:29` | neutral: parameter of AnalyzeDismantleInterface |
-| 1 | `view` | `app/client/ui_analyze.h:36` | neutral: parameter of Change_View |
-| 1 | `arg` | `app/client/ui_analyze.h:36` | neutral: parameter of Change_View |
-| 1 | `Unknown_544D80` | `app/client/ui_analyze.h:37` | untagged neutral name |
-| 1 | `Unknown_545610` | `app/client/ui_analyze.h:39` | untagged neutral name |
-| 1 | `index` | `app/client/ui_analyze.h:41` | neutral |
-| 1 | `show` | `app/client/ui_analyze.h:41` | neutral |
-| 1 | `text` | `app/client/ui_analyze.h:41` | neutral |
-| 1 | `Unknown_544C50` | `app/client/ui_analyze.h:41` | untagged neutral name |
-| 1 | `Unknown_545D30` | `app/client/ui_analyze.h:42` | neutral: button 6's ('ICON_INV') action and Deactivate's first step; what action 0 asks of the server is not shown (tryname: Cancel_Analysis, Stop_Analysis, Reset miss) |
-| 1 | `Unknown_545E40` | `app/client/ui_analyze.h:43` | untagged neutral name |
-| 1 | `Unknown_5461C0` | `app/client/ui_analyze.h:46` | untagged neutral name |
-| 1 | `level` | `app/client/ui_analyze.h:48` | neutral |
-| 1 | `a` | `app/client/ui_analyze.h:48` | neutral |
-| 1 | `b` | `app/client/ui_analyze.h:48` | neutral |
-| 1 | `c` | `app/client/ui_analyze.h:48` | neutral |
-| 1 | `Unknown0AC` | `app/client/ui_analyze.h:50` | untagged neutral name |
-| 1 | `Unknown0D0` | `app/client/ui_analyze.h:51` | untagged neutral name |
-| 1 | `Unknown0D4` | `app/client/ui_analyze.h:52` | neutral: +0x0D4 'TSM02A.E%02d' |
-| 1 | `Unknown114` | `app/client/ui_analyze.h:60` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/ui_analyze.h:61` | untagged neutral name |
+| 1 | `UI_OPEN` | `app/client/ui_analyze.h:23` | neutral (D10) |
+| 1 | `view` | `app/client/ui_analyze.h:32` | neutral: parameter of AnalyzeDismantleInterface |
+| 1 | `layer` | `app/client/ui_analyze.h:32` | neutral: parameter of AnalyzeDismantleInterface |
+| 1 | `view` | `app/client/ui_analyze.h:39` | neutral: parameter of Change_View |
+| 1 | `arg` | `app/client/ui_analyze.h:39` | neutral: parameter of Change_View |
+| 1 | `Unknown_544D80` | `app/client/ui_analyze.h:40` | untagged neutral name |
+| 1 | `Unknown_545610` | `app/client/ui_analyze.h:42` | untagged neutral name |
+| 1 | `index` | `app/client/ui_analyze.h:44` | neutral |
+| 1 | `show` | `app/client/ui_analyze.h:44` | neutral |
+| 1 | `text` | `app/client/ui_analyze.h:44` | neutral |
+| 1 | `Unknown_544C50` | `app/client/ui_analyze.h:44` | untagged neutral name |
+| 1 | `Unknown_545D30` | `app/client/ui_analyze.h:45` | neutral: button 6's ('ICON_INV') action and Deactivate's first step; what action 0 asks of the server is not shown (tryname: Cancel_Analysis, Stop_Analysis, Reset miss) |
+| 1 | `Unknown_545E40` | `app/client/ui_analyze.h:46` | untagged neutral name |
+| 1 | `Unknown_5461C0` | `app/client/ui_analyze.h:49` | untagged neutral name |
+| 1 | `level` | `app/client/ui_analyze.h:51` | neutral |
+| 1 | `a` | `app/client/ui_analyze.h:51` | neutral |
+| 1 | `b` | `app/client/ui_analyze.h:51` | neutral |
+| 1 | `c` | `app/client/ui_analyze.h:51` | neutral |
+| 1 | `Unknown0AC` | `app/client/ui_analyze.h:53` | untagged neutral name |
+| 1 | `Unknown0D0` | `app/client/ui_analyze.h:54` | untagged neutral name |
+| 1 | `Unknown0D4` | `app/client/ui_analyze.h:55` | neutral: +0x0D4 'TSM02A.E%02d' |
+| 1 | `Unknown114` | `app/client/ui_analyze.h:63` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/ui_analyze.h:64` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/ui_attrb.cpp:118` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_attrb.cpp:140` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_attrb.cpp:151` | untagged neutral name |
@@ -20457,6 +20457,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Orbital_Scene` | `app/client/scriptedmovie.cpp:1619` | builder; was Unknown_00 |
 | 2 | `Get_Sector` | `app/client/scriptedmovie.cpp:1620` | builder; was Unknown_04 |
 | 2 | `View` | `app/client/scriptedmovie.cpp:1621` | what it holds |
+| 2 | `fov` | `app/client/scriptedmovie.cpp:1848` | builder: the field of view read from the script |
 | 2 | `red` | `app/client/scriptedmovie.cpp:2179` | builder |
 | 2 | `red` | `app/client/scriptedmovie.cpp:2221` | builder |
 | 2 | `red` | `app/client/scriptedmovie.cpp:2263` | builder |
@@ -20480,65 +20481,60 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Bone` | `app/client/scriptedmovie.h:49` | what it holds |
 | 2 | `ScriptedMovieCameraStruct` | `app/client/scriptedmovie.h:50` | builder: camera attachment and field of view for scripted movies |
 | 2 | `ScriptedMovieCameraStruct` | `app/client/scriptedmovie.h:52` | builder: default camera attachment |
-| 2 | `ScriptedMovieCameraStruct` | `app/client/scriptedmovie.h:53` | builder: copies camera fields without changing reference counts |
-| 2 | `source_camera` | `app/client/scriptedmovie.h:53` | builder: parameter of ScriptedMovieCameraStruct |
-| 2 | `this` | `app/client/scriptedmovie.h:54` | builder: @0x80B100; copies camera fields without changing reference counts |
-| 2 | `source_camera` | `app/client/scriptedmovie.h:54` | builder: parameter of this |
-| 2 | `RenderObject` | `app/client/scriptedmovie.h:55` | builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject' |
-| 2 | `Bone` | `app/client/scriptedmovie.h:56` | Add_Sub_Object_To_Bone's argument |
-| 2 | `HFov` | `app/client/scriptedmovie.h:57` | Set_View_Plane's argument |
-| 2 | `VFov` | `app/client/scriptedmovie.h:58` | Set_View_Plane's argument |
-| 2 | `ScriptedMovieViewClass` | `app/client/scriptedmovie.h:61` | SpaceClientClass's member 'ScriptedMovieView' (G_ASSERT l.4127) |
-| 2 | `ScriptedMovieViewClass` | `app/client/scriptedmovie.h:64` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
-| 2 | `~ScriptedMovieViewClass` | `app/client/scriptedmovie.h:64` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
-| 2 | `task` | `app/client/scriptedmovie.h:64` | builder: parameter of ScriptedMovieViewClass |
-| 2 | `filename` | `app/client/scriptedmovie.h:64` | builder: parameter of ScriptedMovieViewClass |
-| 2 | `callback` | `app/client/scriptedmovie.h:64` | builder: parameter of ScriptedMovieViewClass |
-| 2 | `znear` | `app/client/scriptedmovie.h:71` | builder: parameter of Render_Orbitals |
-| 2 | `zfar` | `app/client/scriptedmovie.h:71` | builder: parameter of Render_Orbitals |
-| 2 | `znear` | `app/client/scriptedmovie.h:72` | Set_Clip_Planes' |
-| 2 | `zfar` | `app/client/scriptedmovie.h:72` | Set_Clip_Planes' |
-| 2 | `znear` | `app/client/scriptedmovie.h:73` | builder: parameter of x50CCF0 |
-| 2 | `zfar` | `app/client/scriptedmovie.h:73` | builder: parameter of x50CCF0 |
-| 2 | `Get_Client` | `app/client/scriptedmovie.h:74` | builder: the assert's |
-| 2 | `time` | `app/client/scriptedmovie.h:78` | builder: parameter of Update_Ambient_Light |
-| 2 | `time` | `app/client/scriptedmovie.h:79` | builder: parameter of Update_Fog |
-| 2 | `filename` | `app/client/scriptedmovie.h:83` | the assert's |
-| 2 | `Attach_Camera` | `app/client/scriptedmovie.h:87` | the user error's 'Attach_Camera' |
-| 2 | `Attach_To_Bone` | `app/client/scriptedmovie.h:88` | the user error's 'Attach_To_Bone' |
-| 2 | `Attach_Light_To_Bone` | `app/client/scriptedmovie.h:89` | the user error's 'Attach_Light_To_Bone' |
-| 2 | `Set_Light_Intensity` | `app/client/scriptedmovie.h:90` | the user error's 'Set_Light_Intensity' |
-| 2 | `Set_Light_Far_Attenuation` | `app/client/scriptedmovie.h:91` | the user error's 'Set_Light_Far_Attenuation' |
-| 2 | `Set_Light_Ambient_Color` | `app/client/scriptedmovie.h:92` | the user error's 'Set_Light_Ambient_Color' |
-| 2 | `Set_Light_Specular_Color` | `app/client/scriptedmovie.h:93` | the user error's 'Set_Light_Specular_Color' |
-| 2 | `Set_Light_Diffuse_Color` | `app/client/scriptedmovie.h:94` | the user error's 'Set_Light_Diffuse_Color' |
-| 2 | `params` | `app/client/scriptedmovie.h:95` | builder: parameter of Set_Camera_Viewplane |
-| 2 | `Shake_Camera` | `app/client/scriptedmovie.h:96` | the user error's 'Shake_Camera' |
-| 2 | `Set_Ambient_Light` | `app/client/scriptedmovie.h:97` | the user error's 'Set_Ambient_Light' |
-| 2 | `Set_Screen_Fade_Color` | `app/client/scriptedmovie.h:99` | the user error's 'Set_Screen_Fade_Color' |
-| 2 | `Set_Screen_Fade_Opacity` | `app/client/scriptedmovie.h:100` | the user error's 'Set_Screen_Fade_Opacity' |
-| 2 | `Enable_Letterbox` | `app/client/scriptedmovie.h:101` | the user error's 'Enable_Letterbox' |
-| 2 | `Set_Clip_Plane` | `app/client/scriptedmovie.h:102` | the user error's 'Set_Clip_Plane' |
-| 2 | `Stop_Audio` | `app/client/scriptedmovie.h:103` | the user error's 'Stop_Audio' |
-| 2 | `Play_Animation` | `app/client/scriptedmovie.h:104` | the user error's 'Play_Animation' |
-| 2 | `Destroy_Object` | `app/client/scriptedmovie.h:106` | the user error's 'Destroy_Object' |
-| 2 | `Toggle_Engine_Trails` | `app/client/scriptedmovie.h:107` | the user error's 'Toggle_Engine_Trails' |
-| 2 | `Hide_Object` | `app/client/scriptedmovie.h:108` | the user error's 'Hide_Object' |
-| 2 | `Skip_Frames` | `app/client/scriptedmovie.h:109` | the user error's 'Skip_Frames' |
-| 2 | `value` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `on` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `ship` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `type` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `from_bone` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `ClientInterface` | `app/client/scriptedmovie.h:111` | builder: the assert's |
-| 2 | `Objects` | `app/client/scriptedmovie.h:114` | what it holds |
-| 2 | `MAX_LIGHTS_PER_SCENE` | `app/client/scriptedmovie.h:126` | builder: the FAIL_IFs' 'lightslot >= MAX_LIGHTS_PER_SCENE' ('Exceeding 4 lights per scene') |
-| 2 | `Lights` | `app/client/scriptedmovie.h:127` | builder: the FAIL_IFs' 'Lights[lightslot]' |
-| 2 | `Lines` | `app/client/scriptedmovie.h:128` | what it holds |
-| 2 | `BoneClientObjectList` | `app/client/scriptedmovie.h:130` | builder: the asserts' 'BoneClientObjectList[i]' |
-| 2 | `CameraList` | `app/client/scriptedmovie.h:131` | builder: the asserts' 'CameraList[CurrentCameraIndex]' |
-| 2 | `DecalMaterialManager` | `app/client/scriptedmovie.h:140` | builder: parameter of Unknown140 |
-| 2 | `Effects` | `app/client/scriptedmovie.h:141` | what it holds |
+| 2 | `RenderObject` | `app/client/scriptedmovie.h:53` | builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject' |
+| 2 | `Bone` | `app/client/scriptedmovie.h:54` | Add_Sub_Object_To_Bone's argument |
+| 2 | `Fov` | `app/client/scriptedmovie.h:55` | builder: Set_View_Plane's two arguments (0x8027C0) |
+| 2 | `ScriptedMovieViewClass` | `app/client/scriptedmovie.h:58` | SpaceClientClass's member 'ScriptedMovieView' (G_ASSERT l.4127) |
+| 2 | `ScriptedMovieViewClass` | `app/client/scriptedmovie.h:61` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
+| 2 | `~ScriptedMovieViewClass` | `app/client/scriptedmovie.h:61` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
+| 2 | `task` | `app/client/scriptedmovie.h:61` | builder: parameter of ScriptedMovieViewClass |
+| 2 | `filename` | `app/client/scriptedmovie.h:61` | builder: parameter of ScriptedMovieViewClass |
+| 2 | `callback` | `app/client/scriptedmovie.h:61` | builder: parameter of ScriptedMovieViewClass |
+| 2 | `znear` | `app/client/scriptedmovie.h:68` | builder: parameter of Render_Orbitals |
+| 2 | `zfar` | `app/client/scriptedmovie.h:68` | builder: parameter of Render_Orbitals |
+| 2 | `znear` | `app/client/scriptedmovie.h:69` | Set_Clip_Planes' |
+| 2 | `zfar` | `app/client/scriptedmovie.h:69` | Set_Clip_Planes' |
+| 2 | `znear` | `app/client/scriptedmovie.h:70` | builder: parameter of x50CCF0 |
+| 2 | `zfar` | `app/client/scriptedmovie.h:70` | builder: parameter of x50CCF0 |
+| 2 | `Get_Client` | `app/client/scriptedmovie.h:71` | builder: the assert's |
+| 2 | `time` | `app/client/scriptedmovie.h:75` | builder: parameter of Update_Ambient_Light |
+| 2 | `time` | `app/client/scriptedmovie.h:76` | builder: parameter of Update_Fog |
+| 2 | `filename` | `app/client/scriptedmovie.h:80` | the assert's |
+| 2 | `Attach_Camera` | `app/client/scriptedmovie.h:84` | the user error's 'Attach_Camera' |
+| 2 | `Attach_To_Bone` | `app/client/scriptedmovie.h:85` | the user error's 'Attach_To_Bone' |
+| 2 | `Attach_Light_To_Bone` | `app/client/scriptedmovie.h:86` | the user error's 'Attach_Light_To_Bone' |
+| 2 | `Set_Light_Intensity` | `app/client/scriptedmovie.h:87` | the user error's 'Set_Light_Intensity' |
+| 2 | `Set_Light_Far_Attenuation` | `app/client/scriptedmovie.h:88` | the user error's 'Set_Light_Far_Attenuation' |
+| 2 | `Set_Light_Ambient_Color` | `app/client/scriptedmovie.h:89` | the user error's 'Set_Light_Ambient_Color' |
+| 2 | `Set_Light_Specular_Color` | `app/client/scriptedmovie.h:90` | the user error's 'Set_Light_Specular_Color' |
+| 2 | `Set_Light_Diffuse_Color` | `app/client/scriptedmovie.h:91` | the user error's 'Set_Light_Diffuse_Color' |
+| 2 | `params` | `app/client/scriptedmovie.h:92` | builder: parameter of Set_Camera_Viewplane |
+| 2 | `Shake_Camera` | `app/client/scriptedmovie.h:93` | the user error's 'Shake_Camera' |
+| 2 | `Set_Ambient_Light` | `app/client/scriptedmovie.h:94` | the user error's 'Set_Ambient_Light' |
+| 2 | `Set_Screen_Fade_Color` | `app/client/scriptedmovie.h:96` | the user error's 'Set_Screen_Fade_Color' |
+| 2 | `Set_Screen_Fade_Opacity` | `app/client/scriptedmovie.h:97` | the user error's 'Set_Screen_Fade_Opacity' |
+| 2 | `Enable_Letterbox` | `app/client/scriptedmovie.h:98` | the user error's 'Enable_Letterbox' |
+| 2 | `Set_Clip_Plane` | `app/client/scriptedmovie.h:99` | the user error's 'Set_Clip_Plane' |
+| 2 | `Stop_Audio` | `app/client/scriptedmovie.h:100` | the user error's 'Stop_Audio' |
+| 2 | `Play_Animation` | `app/client/scriptedmovie.h:101` | the user error's 'Play_Animation' |
+| 2 | `Destroy_Object` | `app/client/scriptedmovie.h:103` | the user error's 'Destroy_Object' |
+| 2 | `Toggle_Engine_Trails` | `app/client/scriptedmovie.h:104` | the user error's 'Toggle_Engine_Trails' |
+| 2 | `Hide_Object` | `app/client/scriptedmovie.h:105` | the user error's 'Hide_Object' |
+| 2 | `Skip_Frames` | `app/client/scriptedmovie.h:106` | the user error's 'Skip_Frames' |
+| 2 | `value` | `app/client/scriptedmovie.h:107` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `on` | `app/client/scriptedmovie.h:107` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `ship` | `app/client/scriptedmovie.h:107` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `type` | `app/client/scriptedmovie.h:107` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `from_bone` | `app/client/scriptedmovie.h:107` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `ClientInterface` | `app/client/scriptedmovie.h:108` | builder: the assert's |
+| 2 | `Objects` | `app/client/scriptedmovie.h:111` | what it holds |
+| 2 | `MAX_LIGHTS_PER_SCENE` | `app/client/scriptedmovie.h:123` | builder: the FAIL_IFs' 'lightslot >= MAX_LIGHTS_PER_SCENE' ('Exceeding 4 lights per scene') |
+| 2 | `Lights` | `app/client/scriptedmovie.h:124` | builder: the FAIL_IFs' 'Lights[lightslot]' |
+| 2 | `Lines` | `app/client/scriptedmovie.h:125` | what it holds |
+| 2 | `BoneClientObjectList` | `app/client/scriptedmovie.h:127` | builder: the asserts' 'BoneClientObjectList[i]' |
+| 2 | `CameraList` | `app/client/scriptedmovie.h:128` | builder: the asserts' 'CameraList[CurrentCameraIndex]' |
+| 2 | `DecalMaterialManager` | `app/client/scriptedmovie.h:137` | builder: parameter of Unknown140 |
+| 2 | `Effects` | `app/client/scriptedmovie.h:138` | what it holds |
 | 2 | `Script_Line_Order` | `app/client/scriptedmovieline.cpp:84` | builder: std::sort's order (0x8099B0); was Unknown_7FFEA0 |
 | 2 | `first` | `app/client/scriptedmovieline.cpp:84` | builder: parameter of Script_Line_Order |
 | 2 | `second` | `app/client/scriptedmovieline.cpp:84` | builder: parameter of Script_Line_Order |
@@ -21112,17 +21108,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `primary` | `app/client/ui_analyze.cpp:665` | builder |
 | 2 | `category` | `app/client/ui_analyze.cpp:667` | builder |
 | 2 | `failure` | `app/client/ui_analyze.cpp:699` | builder: the FailureMessage field |
-| 2 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | builder: the assert's |
-| 2 | `AnalyzeDismantleInterface` | `app/client/ui_analyze.h:30` | builder: 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790) |
-| 2 | `Activate` | `app/client/ui_analyze.h:32` | d24: override of the NAME 5 virtual |
-| 2 | `Process_Input` | `app/client/ui_analyze.h:35` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
-| 2 | `Hide_Categories` | `app/client/ui_analyze.h:44` | builder; was Unknown_546000 (tryname: Hide_Categories, Hide_Category_Buttons, Clear_Categories miss) |
-| 2 | `Update_Category_Icons` | `app/client/ui_analyze.h:46` | builder: the three columns' icons for the pick (as ui_manu.cpp's Update_Category_Icon per level) |
-| 2 | `a` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
-| 2 | `b` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
-| 2 | `c` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
-| 2 | `Disable_Go` | `app/client/ui_analyze.h:47` | builder: the go button off and its text cleared |
-| 2 | `TargetAuxData` | `app/client/ui_analyze.h:58` | builder: as ui_manu.h's TargetAuxData, the same root of the same screen pair (C12); was Unknown10C |
+| 2 | `UI_CLOSED` | `app/client/ui_analyze.h:22` | builder: the assert's |
+| 2 | `AnalyzeDismantleInterface` | `app/client/ui_analyze.h:33` | builder: 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790) |
+| 2 | `Activate` | `app/client/ui_analyze.h:35` | d24: override of the NAME 5 virtual |
+| 2 | `Process_Input` | `app/client/ui_analyze.h:38` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `Hide_Categories` | `app/client/ui_analyze.h:47` | builder; was Unknown_546000 (tryname: Hide_Categories, Hide_Category_Buttons, Clear_Categories miss) |
+| 2 | `Update_Category_Icons` | `app/client/ui_analyze.h:49` | builder: the three columns' icons for the pick (as ui_manu.cpp's Update_Category_Icon per level) |
+| 2 | `a` | `app/client/ui_analyze.h:49` | builder: parameter of Update_Category_Icons |
+| 2 | `b` | `app/client/ui_analyze.h:49` | builder: parameter of Update_Category_Icons |
+| 2 | `c` | `app/client/ui_analyze.h:49` | builder: parameter of Update_Category_Icons |
+| 2 | `Disable_Go` | `app/client/ui_analyze.h:50` | builder: the go button off and its text cleared |
+| 2 | `TargetAuxData` | `app/client/ui_analyze.h:61` | builder: as ui_manu.h's TargetAuxData, the same root of the same screen pair (C12); was Unknown10C |
 | 2 | `avatar` | `app/client/ui_attrb.cpp:227` | builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID()) |
 | 2 | `aux` | `app/client/ui_attrb.cpp:269` | builder: the space client's aux data root |
 | 2 | `field` | `app/client/ui_attrb.cpp:271` | builder |
@@ -27786,7 +27782,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child` | `app/shared/expr/expr_math_builder.h:161` | builder: child eval |
 | 2 | `left` | `app/shared/expr/expr_math_builder.h:179` | builder: left eval |
 | 2 | `right` | `app/shared/expr/expr_math_builder.h:180` | builder: right eval |
-| 2 | `token` | `app/shared/expr/expr_math_builder.h:191` | builder: operator token |
+| 2 | `token` | `app/shared/expr/expr_math_builder.h:187` | builder: operator token |
 | 2 | `token` | `app/shared/expr/expr_math_builder.h:204` | builder: leaf token |
 | 2 | `tree` | `app/shared/expr/expr_math_builder.h:222` | builder: parsed tree |
 | 2 | `visitor` | `app/shared/expr/expr_math_builder.h:230` | builder: tree visitor |
@@ -29142,6 +29138,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Copy_String` | `app/shared/spln_db.cpp:25` | an inline copy for the entry's strings (its inlining leaves VectorClass's constructor out of line, as the client's 0x489050) |
 | 2 | `SplineEntryHeaderStruct` | `app/shared/spln_db.cpp:32` | the 0x24 bytes before an entry's name (chunks 0x810 / 0x811) |
 | 2 | `database_filename` | `app/shared/spln_db.cpp:70` | builder: parameter of SplineDatabaseClass::Open_Database |
+| 2 | `found` | `app/shared/spln_db.cpp:496` | builder |
+| 2 | `entry` | `app/shared/spln_db.cpp:497` | builder |
 | 2 | `SplineDatabaseClass::Evaluate_Curve` | `app/shared/spln_db.cpp:571` | builder |
 | 2 | `spline_name` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
 | 2 | `values` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
@@ -32069,7 +32067,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BackInterface` | `app/client/sclient_views.h:645` | agree qwen+sonnet; was Unknown1DC |
 | 3 | `IsLoading` | `app/client/sclient_views.h:672` | agree qwen+sonnet; was Unknown68 |
 | 3 | `IsBlank` | `app/client/sclient_views.h:673` | agree qwen+sonnet; was Unknown69 |
-| 3 | `End_Movie` | `app/client/scriptedmovie.h:84` | agree qwen+sonnet; was Unknown_806AD0 |
+| 3 | `End_Movie` | `app/client/scriptedmovie.h:81` | agree qwen+sonnet; was Unknown_806AD0 |
 | 3 | `Set_Text` | `app/client/scriptedmovieline.h:14` | agree qwen+sonnet; was Unknown_7FFCB0: what the loader 0x8099B0 passes |
 | 3 | `Cursor` | `app/client/scriptedmovieline.h:19` | agree qwen+sonnet; was Unknown08 |
 | 3 | `ShipEquipPipClass` | `app/client/ship_equip_pip.h:17` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ship_equip_pip.cpp |
@@ -32472,16 +32470,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TheTutorialManager` | `app/client/tutorial_manager.h:69` | agree qwen+sonnet; was Instance: describes what it holds |
 | 3 | `Steps` | `app/client/tutorial_manager.h:72` | agree qwen+sonnet: describes what it holds |
 | 3 | `CurrentStep` | `app/client/tutorial_manager.h:74` | agree qwen+sonnet: describes what it holds |
-| 3 | `AnalyzeDismantleInterface` | `app/client/ui_analyze.h:29` | agree qwen+sonnet: as ui_manu.cpp's |
-| 3 | `key` | `app/client/ui_analyze.h:35` | agree: parameter of Process_Input |
-| 3 | `Update_Changed_Texts` | `app/client/ui_analyze.h:38` | agree qwen+sonnet; was Unknown_545190 |
-| 3 | `Start_Analysis` | `app/client/ui_analyze.h:40` | agree qwen+sonnet; was Unknown_5458B0 |
-| 3 | `Show_Failure_Message` | `app/client/ui_analyze.h:45` | agree qwen+sonnet; was Unknown_546090 |
-| 3 | `ResultStrip` | `app/client/ui_analyze.h:53` | agree qwen+sonnet; was Unknown0D8 |
-| 3 | `OverStrip` | `app/client/ui_analyze.h:54` | agree qwen+sonnet; was Unknown0DC |
-| 3 | `Buttons` | `app/client/ui_analyze.h:55` | agree qwen+sonnet; was Unknown0E0 |
-| 3 | `CategoryIcons` | `app/client/ui_analyze.h:56` | agree qwen+sonnet; was Unknown0FC |
-| 3 | `IsAnalyzing` | `app/client/ui_analyze.h:59` | agree qwen+sonnet; was Unknown110 |
+| 3 | `AnalyzeDismantleInterface` | `app/client/ui_analyze.h:32` | agree qwen+sonnet: as ui_manu.cpp's |
+| 3 | `key` | `app/client/ui_analyze.h:38` | agree: parameter of Process_Input |
+| 3 | `Update_Changed_Texts` | `app/client/ui_analyze.h:41` | agree qwen+sonnet; was Unknown_545190 |
+| 3 | `Start_Analysis` | `app/client/ui_analyze.h:43` | agree qwen+sonnet; was Unknown_5458B0 |
+| 3 | `Show_Failure_Message` | `app/client/ui_analyze.h:48` | agree qwen+sonnet; was Unknown_546090 |
+| 3 | `ResultStrip` | `app/client/ui_analyze.h:56` | agree qwen+sonnet; was Unknown0D8 |
+| 3 | `OverStrip` | `app/client/ui_analyze.h:57` | agree qwen+sonnet; was Unknown0DC |
+| 3 | `Buttons` | `app/client/ui_analyze.h:58` | agree qwen+sonnet; was Unknown0E0 |
+| 3 | `CategoryIcons` | `app/client/ui_analyze.h:59` | agree qwen+sonnet; was Unknown0FC |
+| 3 | `IsAnalyzing` | `app/client/ui_analyze.h:62` | agree qwen+sonnet; was Unknown110 |
 | 3 | `Set_Level_Text` | `app/client/ui_attrb.h:32` | agree qwen+sonnet; was Unknown_547730: neutral |
 | 3 | `Update_Levels` | `app/client/ui_attrb.h:33` | agree qwen+sonnet; was Unknown_5477C0: neutral (true: every set field, false: the changed ones) |
 | 3 | `all` | `app/client/ui_attrb.h:33` | agree: parameter of Update_Levels |
@@ -36841,7 +36839,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `RenderStateRenderObjClass` | `app/shared/rs_track.h:99` |
 | probable | `Render_Line` | `app/client/html/htmlview.h:51` |
 | probable | `Render_Line_24` | `app/client/html/htmlview.h:53` |
-| probable | `Render_Orbitals` | `app/client/scriptedmovie.h:71` |
+| probable | `Render_Orbitals` | `app/client/scriptedmovie.h:68` |
 | probable | `Reset` | `app/shared/stars.h:58` |
 | probable | `Reset_Stats` | `app/wwudp/bandwidthaccounting.cpp:70` |
 | probable | `Rest` | `app/shared/auxdata/name.h:38` |
@@ -36869,7 +36867,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Avoidance` | `app/shared/px_wrapper.h:47` |
 | probable | `Set_Beard_Color` | `app/client/avatar.h:237` |
 | probable | `Set_Camera` | `app/client/eff_o.h:63` |
-| probable | `Set_Camera_Viewplane` | `app/client/scriptedmovie.h:95` |
+| probable | `Set_Camera_Viewplane` | `app/client/scriptedmovie.h:92` |
 | probable | `Set_Collision` | `app/shared/dynamic_obj.h:82` |
 | probable | `Set_Color` | `app/client/rect3d.h:39` |
 | probable | `Set_Color` | `app/client/unknown_6e1ab0.h:33` |
@@ -37020,7 +37018,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update` | `app/client/postate.h:58` |
 | probable | `Update` | `app/client/postate.h:103` |
 | probable | `Update` | `app/client/postate.h:164` |
-| probable | `Update_Ambient_Light` | `app/client/scriptedmovie.h:78` |
+| probable | `Update_Ambient_Light` | `app/client/scriptedmovie.h:75` |
 | probable | `Update_Avatar` | `app/client/avatar_pip.h:43` |
 | probable | `Update_Avatar` | `app/client/ui_talkt_space.h:20` |
 | probable | `Update_Avoidance` | `app/shared/px_wrapper.h:49` |
@@ -37029,7 +37027,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Camera` | `app/client/cammod_chase.h:21` |
 | probable | `Update_Camera` | `app/client/unknown_7979a0.h:17` |
 | probable | `Update_Flash_Transform` | `app/client/gadget.h:126` |
-| probable | `Update_Fog` | `app/client/scriptedmovie.h:79` |
+| probable | `Update_Fog` | `app/client/scriptedmovie.h:76` |
 | probable | `Update_Name` | `app/client/gutter_data.h:51` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.cpp:471` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.h:27` |
@@ -37112,7 +37110,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `name` | `app/shared/rs_sound.h:27` |
 | probable | `none` | `app/client/ui_trade.h:40` |
 | probable | `none` | `app/client/ui_verb.h:56` |
-| probable | `off` | `app/client/scriptedmovie.h:98` |
+| probable | `off` | `app/client/scriptedmovie.h:95` |
 | probable | `off` | `app/client/ui_shard.h:31` |
 | probable | `on` | `app/client/map_pip.h:51` |
 | probable | `on` | `app/client/starmap_pip.h:71` |
@@ -37165,7 +37163,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x4D5F10` | `app/shared/attrib_dir.h:110` |
 | probable | `x4E9D40` | `app/shared/ini_manager.h:35` |
 | probable | `x4ED0B0` | `app/shared/lookup_table.h:55` |
-| probable | `x50CCF0` | `app/client/scriptedmovie.h:73` |
+| probable | `x50CCF0` | `app/client/scriptedmovie.h:70` |
 | probable | `x55E8E0` | `app/client/ui_avsel.h:76` |
 | probable | `x5760C0` | `app/client/ui_class.h:34` |
 | probable | `x588A70` | `app/client/sclient_views.h:171` |
@@ -37188,7 +37186,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x83F7E0` | `app/common/item_info.h:93` |
 | probable | `xBE6688` | `app/client/slot_data.h:53` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:194` |
-| probable (sigpass 2026-12-05) | `AnalyzeDismantleInterface` | `app/client/ui_analyze.h:29` |
+| probable (sigpass 2026-12-05) | `AnalyzeDismantleInterface` | `app/client/ui_analyze.h:32` |
 | probable (sigpass 2026-12-05) | `BuffInterface` | `app/client/ui_buff.h:19` |
 | probable (sigpass 2026-12-05) | `CockpitInterface` | `app/client/ui_cpit.h:89` |
 | probable (sigpass 2026-12-05) | `DialogBoxInterface` | `app/client/sclient_views.h:150` |

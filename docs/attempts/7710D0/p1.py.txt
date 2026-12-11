@@ -1,0 +1,77 @@
+HYPOTHESIS = 'FO6 0x7710D0 Parse <img> src site: the lookup spelling and declaration places at the one site whose register split differs (this in esi, not edi, across Images.addTail + Loader->Open + Find_Link_By_Name): named result, && condition, found flag tested failure-first, data / bytes declared earlier, != 0 length test, and crosses'
+FILE = 'app/client/html/htmlview.cpp'
+SYMBOL = 'HTMLViewer::Parse'
+ADDRESS = 0x7710D0
+
+T6 = '\t' * 6
+T7 = '\t' * 7
+T8 = '\t' * 8
+T9 = '\t' * 9
+PAD = 6
+
+HEAD = T6 + 'ImageLoader *image;  // NAME 2 builder\n'
+OLD = [
+    T6 + 'if (!Find_Image(value.get(), &image)) {',
+    T7 + 'image = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);',
+    T7 + 'Images.addTail(image);',
+    T7 + 'Loader->Open(value.get());',
+    T7 + 'HtmlLinkStruct *data;',
+    T7 + 'if (Find_Link_By_Name(value.get(), &data)) {',
+    T8 + 'if (data->Data.length() > 0) {',
+    T9 + 'char *bytes;',
+    T9 + 'data->Data.getPointer(&bytes, 0);',
+    T9 + 'image->Set_Data(bytes, data->Data.length());',
+    T8 + '}',
+    T7 + '}',
+    T6 + '}',
+]
+
+def form(head_extra=(), decl_top=False, find='plain', ne0=False, bytes_out=False):
+    lines = list(OLD)
+    if ne0:
+        lines[6] = lines[6].replace('> 0', '!= 0')
+    body_cond = lines[6]
+    inner = lines[7:11]
+    if bytes_out:
+        inner = inner[1:]
+    out = [lines[0], lines[1], lines[2], lines[3]]
+    if not decl_top:
+        out.append(T7 + 'HtmlLinkStruct *data;')
+    if bytes_out:
+        out.append(T7 + 'char *bytes;')
+    if find == 'plain':
+        out += [lines[5], body_cond] + inner + [T7 + '}']
+    elif find == 'named':
+        out += [T7 + 'bool found = Find_Link_By_Name(value.get(), &data);', T7 + 'if (found) {', body_cond] + inner + [T7 + '}']
+    elif find == 'and':
+        cond = body_cond.strip()[4:-3]
+        out += [T7 + 'if (Find_Link_By_Name(value.get(), &data) && ' + cond + ') {'] + [l[1:] for l in inner[:-1]] + [T7 + '}']
+    elif find == 'flag':
+        cond = body_cond.strip()[4:-3]
+        out += [T7 + 'bool found = false;', T7 + 'if (Find_Link_By_Name(value.get(), &data)) {', T8 + 'found = true;', T7 + '}',
+                T7 + 'if (found && ' + cond + ') {'] + [l[1:] for l in inner[:-1]] + [T7 + '}']
+    out.append(lines[12])
+    head = HEAD + ''.join(h + '\n' for h in head_extra)
+    if decl_top:
+        out.insert(0, T6 + 'HtmlLinkStruct *data;')
+    oldtxt = HEAD + '\n'.join(OLD) + '\n' + '\n' * PAD
+    newtxt = head + '\n'.join(out) + '\n'
+    diff = (len(OLD) + PAD + 1) - (len(out) + 1 + len(head_extra))
+    assert 0 <= diff, diff
+    newtxt += '\n' * diff
+    return [(oldtxt, newtxt)]
+
+FORMS = {
+    'named': form(find='named'),
+    'and': form(find='and'),
+    'flag': form(find='flag'),
+    'decl_top': form(decl_top=True),
+    'ne0': form(ne0=True),
+    'bytes_out': form(bytes_out=True),
+    'and_decl_top': form(find='and', decl_top=True),
+    'named_decl_top': form(find='named', decl_top=True),
+    'flag_decl_top': form(find='flag', decl_top=True),
+    'and_bytes_out': form(find='and', bytes_out=True),
+    'and_ne0': form(find='and', ne0=True),
+    'named_ne0': form(find='named', ne0=True),
+}

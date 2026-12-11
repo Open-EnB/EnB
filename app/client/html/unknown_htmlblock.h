@@ -34,7 +34,6 @@ public:
 	int Get_Width(void) { return Width; }  // NAME 3 agree qwen+sonnet: inline
 	int Get_Height(void) { return Height; }  // NAME 3 agree qwen+sonnet: inline
 	int Get_Content_Height(void) { return ContentHeight; }  // NAME 2 builder: inline getter matching Get_Height (Parse 0x7710D0 stores Parse's return before reading ContentHeight in <td>)
-	int Get_HPadding(void) { return HPadding; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
 	int Get_Line_Start_X(void) { return LineStartX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
 	int Get_Cursor_X(void) { return CursorX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
 	int Get_Cursor_Y(void) { return CursorY; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)

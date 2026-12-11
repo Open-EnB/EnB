@@ -1037,7 +1037,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 			right = item->Width + item->X;
 	}
 	bottom += block->VPadding + 2; block->ContentHeight = bottom;
-	int pad = block->Get_HPadding(); block->ContentWidth = pad + right;  // NAME 2 builder
+	int pad = block->HPadding; block->ContentWidth = pad + right;  // NAME 2 builder
 	return consumed;
 }
 
@@ -1852,7 +1852,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  attribute loop's top). The inline budget cuts the deepest nested expansions first, then the earliest
 **	  sites: <td>, <hr> and <img> add with addTail (no pos > Entries_ clamp in the client's copies; <td>'s
 **	  growVectors both out of line), the block's cursor, line start and padding are read through inline
-**	  accessors (New_Line, Get_Cursor_X / Y, Get_Line_Start_X, Set_Line_Start_X, Get_HPadding): every
+**	  accessors (New_Line, Get_Cursor_X / Y, Get_Line_Start_X, Set_Line_Start_X): every
 **	  client add / growVector call out of line, the table's add 0x778CF0 included; <body>'s image add
 **	  keeps its clamp test in ours (the client's has none: open). The <table> item's zero width / height
 **	  are the constructor's; right is declared before the second end loop. Frame 0x284 as the client's: <font>'s colour sets its own end to NULL
