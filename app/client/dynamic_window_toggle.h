@@ -33,7 +33,7 @@ public:
 	int State;																					// +0x00  // NAME 1: what it holds
 };
 
-class ToggleButtonDynamicWindow : public DynamicWindowRenderObjectClass  // NAME 5: the client's RTTI .?AVToggleButtonDynamicWindow@@
+class ToggleButtonDynamicWindow : public RenderObjectDynamicWindow  // NAME 5: the client's RTTI .?AVToggleButtonDynamicWindow@@
 {
 public:
 	static RefCountPtr<ToggleButtonDynamicWindow> Create(const std::vector<std::string> &texture_names, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51D790 (FAIL_IF 'size.X <= 0 || size.Y <= 0', 'texture_name.empty()', '!render_object', 'render_objects.empty()')  // NAME 1 [Create, collection, flags]: as DynamicWindowTextClass's; NAME 2 [texture_names, size]: the FAIL_IFs'

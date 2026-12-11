@@ -20,7 +20,7 @@
 
 class FontSys;
 
-class DynamicWindowTextClass : public DynamicWindowRenderObjectClass  // NAME 3 agree qwen+sonnet: class from file (D24)
+class DynamicWindowTextClass : public RenderObjectDynamicWindow  // NAME 3 agree qwen+sonnet: class from file (D24)
 {
 public:
 	DynamicWindowTextClass(const RefCountPtr<FontSys> &font, unsigned int flags);			// 0x51D500  // NAME 3 agree qwen+sonnet [font 1 neutral, flags 1 neutral]: 'Font'; the base's

@@ -5,7 +5,7 @@
 **	dynamic_window_icon.cpp, whose __FILE__ is 0xB76BA0; the client holds no string of this header)
 **
 **	DynamicWindowIconClass: a dynamic window element showing one texture as a centred quad of a given size
-**	(table 0xAED4FC: DynamicWindowRenderObjectClass's slots, its own destructor; 0x54 bytes; constructor
+**	(table 0xAED4FC: RenderObjectDynamicWindow's slots, its own destructor; 0x54 bytes; constructor
 **	0x519E60, destructor 0x519F20). The item examination window makes its close button and its title's icon
 **	with it.
 */
@@ -22,7 +22,7 @@
 
 class TextureClass;
 
-class DynamicWindowIconClass : public DynamicWindowRenderObjectClass  // NAME 3 agree qwen+sonnet: class from file (D24), dynamic_window_icon.cpp
+class DynamicWindowIconClass : public RenderObjectDynamicWindow  // NAME 3 agree qwen+sonnet: class from file (D24), dynamic_window_icon.cpp
 {
 public:
 	DynamicWindowIconClass(const RefCountPtr<RenderObjClass> &render_object, const Vector2 &size, unsigned int flags);	// 0x519E60  // NAME 3 agree qwen+sonnet [render_object 2 builder, size 2 builder, flags 1 neutral]: Create's FAIL_IF names / the base's

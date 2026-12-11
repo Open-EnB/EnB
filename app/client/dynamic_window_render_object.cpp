@@ -6,7 +6,7 @@
 
 #include "..\shared\ro_funcs.h"
 
-DynamicWindowRenderObjectClass::DynamicWindowRenderObjectClass(unsigned int flags) :
+RenderObjectDynamicWindow::RenderObjectDynamicWindow(unsigned int flags) :
 	RenderObject(),
 	MinSize(0.0f, 0.0f),
 	NaturalSize(0.0f, 0.0f),
@@ -20,11 +20,11 @@ DynamicWindowRenderObjectClass::DynamicWindowRenderObjectClass(unsigned int flag
 {
 }
 
-DynamicWindowRenderObjectClass::~DynamicWindowRenderObjectClass()
+RenderObjectDynamicWindow::~RenderObjectDynamicWindow()
 {
 }
 
-void DynamicWindowRenderObjectClass::Set_Min_Size(const Vector2 &min_size)
+void RenderObjectDynamicWindow::Set_Min_Size(const Vector2 &min_size)
 {
 	MinSize = min_size;
 	Invalidate();
@@ -33,14 +33,14 @@ void DynamicWindowRenderObjectClass::Set_Min_Size(const Vector2 &min_size)
 
 
 
-void DynamicWindowRenderObjectClass::Set_Flags(unsigned int flags) {
+void RenderObjectDynamicWindow::Set_Flags(unsigned int flags) {
 	unsigned int old_flags = Flags;
 	if (Or_Flags(Flags, flags) != old_flags) {
 		Invalidate();
 	}
 }
 
-void DynamicWindowRenderObjectClass::Clear_Flags(unsigned int flags)
+void RenderObjectDynamicWindow::Clear_Flags(unsigned int flags)
 {
 	unsigned int old_flags = Flags;
 	Flags &= ~flags;
@@ -49,7 +49,7 @@ void DynamicWindowRenderObjectClass::Clear_Flags(unsigned int flags)
 	}
 }
 
-void DynamicWindowRenderObjectClass::Set_Alignment(unsigned int flags)
+void RenderObjectDynamicWindow::Set_Alignment(unsigned int flags)
 {
 	unsigned int old_flags = Flags;
 	Flags &= ~0xF0;
@@ -60,7 +60,7 @@ void DynamicWindowRenderObjectClass::Set_Alignment(unsigned int flags)
 	}
 }
 // 0x51CB20: calls Update_Bounds 0x51D0D0 out of line as the client does (its named size locals keep it out of line)
-void DynamicWindowRenderObjectClass::Invalidate()
+void RenderObjectDynamicWindow::Invalidate()
 {
 	Dirty = true;
 	Update_Bounds(RenderObject);
@@ -69,24 +69,24 @@ void DynamicWindowRenderObjectClass::Invalidate()
 	}
 }
 
-bool DynamicWindowRenderObjectClass::Is_Modified() const
+bool RenderObjectDynamicWindow::Is_Modified() const
 {
 	return Dirty;
 }
 
-Vector2 DynamicWindowRenderObjectClass::Get_Min_Size() const
+Vector2 RenderObjectDynamicWindow::Get_Min_Size() const
 {
 	float x = max(MinSize.X, NaturalSize.X);
 	float y = max(MinSize.Y, NaturalSize.Y);
 	return Vector2(x, y);
 }
 
-bool DynamicWindowRenderObjectClass::Has_Flags(unsigned int flags)
+bool RenderObjectDynamicWindow::Has_Flags(unsigned int flags)
 {
 	return (Flags & flags) == flags;
 }
 // 0x51CC10
-void DynamicWindowRenderObjectClass::Layout(const Vector2 &position, const Vector2 &size)
+void RenderObjectDynamicWindow::Layout(const Vector2 &position, const Vector2 &size)
 {
 	Size = size;
 	const Vector2 *offset = &(const Vector2 &)Fit_Size(position, size);
@@ -94,7 +94,7 @@ void DynamicWindowRenderObjectClass::Layout(const Vector2 &position, const Vecto
 	Dirty = false;
 }
 
-Vector2 DynamicWindowRenderObjectClass::Get_Current_Size() const
+Vector2 RenderObjectDynamicWindow::Get_Current_Size() const
 {
 	return Size;
 }
@@ -124,7 +124,7 @@ Vector2 DynamicWindowRenderObjectClass::Get_Current_Size() const
 
 
 
-void DynamicWindowRenderObjectClass::Get_Bounding_Box(AABoxClass &box)  // NAME 5 thunk probable [box 2]
+void RenderObjectDynamicWindow::Get_Bounding_Box(AABoxClass &box)  // NAME 5 thunk probable [box 2]
 {
 	FAIL_IF(!RenderObject) return;
 	Vector3 position = RenderObject->Get_Position();
@@ -139,7 +139,7 @@ void DynamicWindowRenderObjectClass::Get_Bounding_Box(AABoxClass &box)  // NAME 
 
 
 
-void DynamicWindowRenderObjectClass::Set_Parent(DynamicWindowContainerClass *parent)
+void RenderObjectDynamicWindow::Set_Parent(DynamicWindowContainerClass *parent)
 {
 	G_ASSERT(!Parent);
 	FAIL_IF(!parent) return;
@@ -149,19 +149,19 @@ void DynamicWindowRenderObjectClass::Set_Parent(DynamicWindowContainerClass *par
 
 
 
-void DynamicWindowRenderObjectClass::Clear_Parent()
+void RenderObjectDynamicWindow::Clear_Parent()
 {
 	FAIL_IF(!Parent) return;
 	Invalidate();
 	Parent = NULL;
 }
 
-DynamicWindowContainerClass *DynamicWindowRenderObjectClass::Get_Container()
+DynamicWindowContainerClass *RenderObjectDynamicWindow::Get_Container()
 {
 	return NULL;
 }
 
-void DynamicWindowRenderObjectClass::Add_Scene(SceneClass *scene)  // NAME 5 thunk probable [scene 2]
+void RenderObjectDynamicWindow::Add_Scene(SceneClass *scene)  // NAME 5 thunk probable [scene 2]
 {
 	if (RenderObject && scene != RenderObject->Peek_Scene()) {
 		Remove_Scene();
@@ -171,14 +171,14 @@ void DynamicWindowRenderObjectClass::Add_Scene(SceneClass *scene)  // NAME 5 thu
 	}
 }
 
-void DynamicWindowRenderObjectClass::Remove_Scene()
+void RenderObjectDynamicWindow::Remove_Scene()
 {
 	if (RenderObject && RenderObject->Peek_Scene() != NULL) {
 		RenderObject->Remove();
 	}
 }
 
-SceneClass *DynamicWindowRenderObjectClass::Peek_Scene() const
+SceneClass *RenderObjectDynamicWindow::Peek_Scene() const
 {
 	if (!RenderObject) {
 		return NULL;
@@ -186,7 +186,7 @@ SceneClass *DynamicWindowRenderObjectClass::Peek_Scene() const
 	return RenderObject->Peek_Scene();
 }
 
-void DynamicWindowRenderObjectClass::Set_Sort_Level(int level)  // NAME 5 thunk probable [level 2]
+void RenderObjectDynamicWindow::Set_Sort_Level(int level)  // NAME 5 thunk probable [level 2]
 {
 	Level = level;
 	if (RenderObject) {
@@ -194,7 +194,7 @@ void DynamicWindowRenderObjectClass::Set_Sort_Level(int level)  // NAME 5 thunk 
 	}
 }
 
-int DynamicWindowRenderObjectClass::Get_Sort_Level()
+int RenderObjectDynamicWindow::Get_Sort_Level()
 {
 	return Level;
 }
@@ -210,14 +210,14 @@ int DynamicWindowRenderObjectClass::Get_Sort_Level()
 
 
 
-void DynamicWindowRenderObjectClass::Set_Position(const Vector2 &position)
+void RenderObjectDynamicWindow::Set_Position(const Vector2 &position)
 {
 	FAIL_IF(!RenderObject) return;
 	Vector3 pos(position.X, position.Y, 0.0f);
 	RenderObject->Set_Position(pos + LayoutOffset + Offset);
 }
 // 0x51CFD0
-void DynamicWindowRenderObjectClass::Set_Render_Object(const RefCountPtr<RenderObjClass> &robj)
+void RenderObjectDynamicWindow::Set_Render_Object(const RefCountPtr<RenderObjClass> &robj)
 {
 	SceneClass *scene = Peek_Scene();
 	Remove_Scene();
@@ -231,7 +231,7 @@ void DynamicWindowRenderObjectClass::Set_Render_Object(const RefCountPtr<RenderO
 	Invalidate();
 }
 
-void DynamicWindowRenderObjectClass::Replace_Render_Object(const RefCountPtr<RenderObjClass> &robj)
+void RenderObjectDynamicWindow::Replace_Render_Object(const RefCountPtr<RenderObjClass> &robj)
 {
 	Vector3 position;
 	if (RenderObject) {
@@ -244,7 +244,7 @@ void DynamicWindowRenderObjectClass::Replace_Render_Object(const RefCountPtr<Ren
 }
 
 
-void DynamicWindowRenderObjectClass::Update_Bounds(const RefCountPtr<RenderObjClass> &robj)
+void RenderObjectDynamicWindow::Update_Bounds(const RefCountPtr<RenderObjClass> &robj)
 {
 	if (!robj) {
 		NaturalSize.Set(0.0f, 0.0f);
@@ -260,7 +260,7 @@ void DynamicWindowRenderObjectClass::Update_Bounds(const RefCountPtr<RenderObjCl
 	Offset.Y = -(box.Center.Y + box.Extent.Y);
 }
 
-Vector2 DynamicWindowRenderObjectClass::Fit_Size(const Vector2 &position, const Vector2 &size)
+Vector2 RenderObjectDynamicWindow::Fit_Size(const Vector2 &position, const Vector2 &size)
 {
 	Vector2 result = position;
 	Vector2 min_size = Get_Min_Size();

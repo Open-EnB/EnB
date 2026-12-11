@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4919 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4927 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13832 | 2929 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4214 |
+| 3 | two models agree, and the name follows the conventions | 6010 | 25 |
+| 2 | one namer's description of what it is or does | 13856 | 2929 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16228 | 4209 |
 
 ## For review (score 3 and below)
 
@@ -1652,8 +1652,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/client/dynamic_window_class.cpp:5` | untagged neutral name |
 | 1 | `name` | `app/client/dynamic_window_class.h:29` | neutral: parameter of DynamicWindowClass |
 | 1 | `unknown` | `app/client/dynamic_window_class.h:29` | neutral: parameter of DynamicWindowClass |
-| 1 | `the overload's type` | `app/client/dynamic_window_class.h:34` | neutral (the same code) |
-| 1 | `the overload's type` | `app/client/dynamic_window_class.h:37` | neutral |
+| 1 | `Add_Object` | `app/client/dynamic_window_class.h:34` | neutral: the overload's type, the same code |
+| 1 | `Remove_Object` | `app/client/dynamic_window_class.h:37` | neutral: the overload's type |
 | 1 | `flags` | `app/client/dynamic_window_icon.h:28` | neutral: parameter of DynamicWindowIconClass |
 | 1 | `Create` | `app/client/dynamic_window_icon.h:31` | as DynamicWindowTextClass's |
 | 1 | `flags` | `app/client/dynamic_window_icon.h:31` | as DynamicWindowTextClass's |
@@ -1692,10 +1692,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Set_Parent` | `app/client/dynamic_window_render_object.h:61` | the asserts' |
 | 1 | `parent` | `app/client/dynamic_window_render_object.h:61` | the asserts' |
 | 1 | `Peek_Scene` | `app/client/dynamic_window_render_object.h:66` | RenderObjClass's |
-| 1 | `flags` | `app/client/dynamic_window_render_object.h:76` | neutral: parameter of DynamicWindowRenderObjectClass |
-| 1 | `Fit_Size` | `app/client/dynamic_window_render_object.h:100` | Layout asks it where the content goes |
-| 1 | `position` | `app/client/dynamic_window_render_object.h:100` | Layout asks it where the content goes |
-| 1 | `size` | `app/client/dynamic_window_render_object.h:100` | Layout asks it where the content goes |
+| 1 | `flags` | `app/client/dynamic_window_render_object.h:76` | neutral: parameter of RenderObjectDynamicWindow |
+| 1 | `robj` | `app/client/dynamic_window_render_object.h:99` | neutral: parameter of Set_Render_Object |
+| 1 | `Fit_Size` | `app/client/dynamic_window_render_object.h:100` | neutral: thunk miss; Layout asks it where the content goes |
+| 1 | `Replace_Render_Object` | `app/client/dynamic_window_render_object.h:102` | neutral: thunk miss |
+| 1 | `robj` | `app/client/dynamic_window_render_object.h:102` | neutral: parameter of Replace_Render_Object |
+| 1 | `Update_Bounds` | `app/client/dynamic_window_render_object.h:103` | neutral: thunk miss |
+| 1 | `robj` | `app/client/dynamic_window_render_object.h:103` | neutral: parameter of Update_Bounds |
 | 1 | `font` | `app/client/dynamic_window_text.h:26` | neutral: parameter of DynamicWindowTextClass |
 | 1 | `flags` | `app/client/dynamic_window_text.h:26` | neutral: parameter of DynamicWindowTextClass |
 | 1 | `Create` | `app/client/dynamic_window_text.h:29` | font_name the FAIL_IF's |
@@ -17638,6 +17641,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `recursive` | `app/client/dynamic_window_class.cpp:183` | builder: parameter of DynamicWindowClass::Remove_All |
 | 2 | `element` | `app/client/dynamic_window_class.cpp:226` | builder: parameter of DynamicWindowClass::Remove |
 | 2 | `dynamic_window_class.h` | `app/client/dynamic_window_class.h:18` | d24: header name assumed from the client's dynamic_window_class.cpp |
+| 2 | `object` | `app/client/dynamic_window_class.h:34` | builder: parameter of Add_Object |
+| 2 | `row_index` | `app/client/dynamic_window_class.h:34` | builder: parameter of Add_Object |
+| 2 | `object` | `app/client/dynamic_window_class.h:37` | builder: parameter of Remove_Object |
+| 2 | `row_index` | `app/client/dynamic_window_class.h:37` | builder: parameter of Remove_Object |
 | 2 | `recursive` | `app/client/dynamic_window_class.h:46` | builder: parameter of Remove_All |
 | 2 | `child` | `app/client/dynamic_window_class.h:47` | builder: parameter of Remove |
 | 2 | `box` | `app/client/dynamic_window_horizontal.cpp:200` | builder: parameter of HorizontalDynamicWindow::Get_Bounding_Box |
@@ -17705,9 +17712,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `recursive` | `app/client/dynamic_window_multi_line_text.h:59` | builder: parameter of Remove_All |
 | 2 | `Remove` | `app/client/dynamic_window_multi_line_text.h:60` | builder: +0x08 +0x08 0x51BE30 (G_ASSERT(0)) |
 | 2 | `child` | `app/client/dynamic_window_multi_line_text.h:60` | builder: parameter of Remove |
-| 2 | `box` | `app/client/dynamic_window_render_object.cpp:127` | builder: parameter of DynamicWindowRenderObjectClass::Get_Bounding_Box |
-| 2 | `scene` | `app/client/dynamic_window_render_object.cpp:164` | builder: parameter of DynamicWindowRenderObjectClass::Add_Scene |
-| 2 | `level` | `app/client/dynamic_window_render_object.cpp:189` | builder: parameter of DynamicWindowRenderObjectClass::Set_Sort_Level |
+| 2 | `box` | `app/client/dynamic_window_render_object.cpp:127` | builder: parameter of RenderObjectDynamicWindow::Get_Bounding_Box |
+| 2 | `scene` | `app/client/dynamic_window_render_object.cpp:164` | builder: parameter of RenderObjectDynamicWindow::Add_Scene |
+| 2 | `level` | `app/client/dynamic_window_render_object.cpp:189` | builder: parameter of RenderObjectDynamicWindow::Set_Sort_Level |
 | 2 | `width` | `app/client/dynamic_window_render_object.cpp:256` | builder: the natural width, twice the box extent |
 | 2 | `height` | `app/client/dynamic_window_render_object.cpp:257` | builder: the natural height |
 | 2 | `dynamic_window_render_object.h` | `app/client/dynamic_window_render_object.h:23` | d24: header name assumed from the client's dynamic_window_render_object.cpp |
@@ -17718,9 +17725,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/dynamic_window_render_object.h:60` | builder: parameter of Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_render_object.h:64` | builder: parameter of Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_render_object.h:67` | builder: parameter of Set_Sort_Level |
+| 2 | `Set_Min_Size` | `app/client/dynamic_window_render_object.h:79` | builder: thunk miss at 0x51CA50 |
+| 2 | `min_size` | `app/client/dynamic_window_render_object.h:79` | builder: parameter of Set_Min_Size |
+| 2 | `Set_Flags` | `app/client/dynamic_window_render_object.h:80` | builder: thunk miss |
+| 2 | `flags` | `app/client/dynamic_window_render_object.h:80` | builder: parameter of Set_Flags |
+| 2 | `Clear_Flags` | `app/client/dynamic_window_render_object.h:81` | builder: thunk miss |
+| 2 | `flags` | `app/client/dynamic_window_render_object.h:81` | builder: parameter of Clear_Flags |
+| 2 | `Set_Alignment` | `app/client/dynamic_window_render_object.h:82` | builder: thunk miss |
+| 2 | `flags` | `app/client/dynamic_window_render_object.h:82` | builder: parameter of Set_Alignment |
+| 2 | `Invalidate` | `app/client/dynamic_window_render_object.h:83` | builder: thunk miss |
+| 2 | `Has_Flags` | `app/client/dynamic_window_render_object.h:86` | builder: thunk miss |
+| 2 | `flags` | `app/client/dynamic_window_render_object.h:86` | builder: parameter of Has_Flags |
+| 2 | `position` | `app/client/dynamic_window_render_object.h:87` | builder: parameter of Layout |
+| 2 | `size` | `app/client/dynamic_window_render_object.h:87` | builder: parameter of Layout |
 | 2 | `box` | `app/client/dynamic_window_render_object.h:89` | builder: parameter of Get_Bounding_Box |
+| 2 | `Set_Parent` | `app/client/dynamic_window_render_object.h:90` | builder: thunk miss |
+| 2 | `parent` | `app/client/dynamic_window_render_object.h:90` | builder: parameter of Set_Parent |
+| 2 | `Clear_Parent` | `app/client/dynamic_window_render_object.h:91` | builder: thunk miss |
+| 2 | `Get_Container` | `app/client/dynamic_window_render_object.h:92` | builder: thunk miss |
 | 2 | `scene` | `app/client/dynamic_window_render_object.h:93` | builder: parameter of Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_render_object.h:96` | builder: parameter of Set_Sort_Level |
+| 2 | `position` | `app/client/dynamic_window_render_object.h:98` | builder: parameter of Set_Position |
+| 2 | `position` | `app/client/dynamic_window_render_object.h:100` | builder: parameter of Fit_Size |
+| 2 | `size` | `app/client/dynamic_window_render_object.h:100` | builder: parameter of Fit_Size |
 | 2 | `dynamic_window_text.h` | `app/client/dynamic_window_text.h:15` | d24: header name assumed from the client's dynamic_window_text.cpp |
 | 2 | `texture` | `app/client/dynamic_window_toggle.cpp:113` | builder |
 | 2 | `dynamic_window_toggle.h` | `app/client/dynamic_window_toggle.h:16` | d24: header name assumed from the client's dynamic_window_toggle.cpp |
@@ -30658,8 +30685,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `gadget` | `app/client/dynamic_window_move.h:29` | agree: parameter of DynamicWindowMoveGadgetClass |
 | 3 | `DynamicWindowMultiLineTextClass` | `app/client/dynamic_window_multi_line_text.h:26` | agree qwen+sonnet: class from file (D24) |
 | 3 | `DynamicWindowMultiLineTextClass` | `app/client/dynamic_window_multi_line_text.h:29` | agree qwen+sonnet: the FAIL_IFs'; Set_Min_Size's; the base's |
-| 3 | `DynamicWindowRenderObjectClass` | `app/client/dynamic_window_render_object.h:73` | agree qwen+sonnet: class from file (D24), dynamic_window_render_object.cpp |
-| 3 | `DynamicWindowRenderObjectClass` | `app/client/dynamic_window_render_object.h:76` | agree qwen+sonnet: +0x3C |
 | 3 | `MinSize` | `app/client/dynamic_window_render_object.h:108` | agree qwen+sonnet: Set_Min_Size's |
 | 3 | `NaturalSize` | `app/client/dynamic_window_render_object.h:109` | agree qwen+sonnet: twice the model's box extent (0x51D0D0) |
 | 3 | `Size` | `app/client/dynamic_window_render_object.h:110` | agree qwen+sonnet: Get_Size's |
@@ -32788,7 +32813,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `key` | `app/client/ui_dynamicwindow.h:32` | agree: parameter of Process_Input |
 | 3 | `Add_Gadget` | `app/client/ui_dynamicwindow.h:34` | agree qwen+sonnet; was Unknown84_08: neutral (D10) |
 | 3 | `Get_Next_Gadget_Id` | `app/client/ui_dynamicwindow.h:36` | agree qwen+sonnet; was Unknown84_10: neutral (D10) |
-| 3 | `Get_Render_Object` | `app/client/ui_dynamicwindow.h:37` | agree qwen+sonnet: DynamicWindowRenderObjectClass's |
+| 3 | `Get_Render_Object` | `app/client/ui_dynamicwindow.h:37` | agree qwen+sonnet: RenderObjectDynamicWindow's |
 | 3 | `Set_Position` | `app/client/ui_dynamicwindow.h:45` | agree qwen+sonnet; was Unknown_58A580: what the caller passes |
 | 3 | `Update_Layout` | `app/client/ui_dynamicwindow.h:48` | agree qwen+sonnet: DynamicWindowClass's |
 | 3 | `MainGadget` | `app/client/ui_dynamicwindow.h:53` | agree qwen+sonnet; was Unknown8C: neutral (D10) |
@@ -36100,14 +36125,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 6 |
 | string | 333 |
 | thunk | 37 |
-| thunk A | 156 |
+| thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
 | thunk confirmed | 2679 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1029 |
+| thunk probable | 1034 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -36383,9 +36408,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `DynamicWindowElementGadgetClass` | `app/client/gd_dynamicelement.h:29` |
 | probable | `DynamicWindowMultiLineTextClass::On_Child_Modified` | `app/client/dynamic_window_multi_line_text.cpp:253` |
 | probable | `DynamicWindowMultiLineTextClass::Remove_All` | `app/client/dynamic_window_multi_line_text.cpp:272` |
-| probable | `DynamicWindowRenderObjectClass::Add_Scene` | `app/client/dynamic_window_render_object.cpp:164` |
-| probable | `DynamicWindowRenderObjectClass::Get_Bounding_Box` | `app/client/dynamic_window_render_object.cpp:127` |
-| probable | `DynamicWindowRenderObjectClass::Set_Sort_Level` | `app/client/dynamic_window_render_object.cpp:189` |
 | probable | `ENBAssetManager::Remove_Textures` | `app/shared/enbassetmgr.cpp:644` |
 | probable | `Enable_Buttons` | `app/client/ui_login.h:30` |
 | probable | `Enable_Filter_Buttons` | `app/client/ui_manu.h:127` |
@@ -36500,6 +36522,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Mapper` | `app/shared/rs_track.h:158` |
 | probable | `Get_Message` | `app/shared/rs_track.h:44` |
 | probable | `Get_Milliseconds` | `app/shared/auxdata/unknown_root_time.h:9` |
+| probable | `Get_Min_Size` | `app/client/dynamic_window_render_object.h:85` |
 | probable | `Get_Mood` | `app/client/personality.h:48` |
 | probable | `Get_Name` | `app/shared/gclass.h:67` |
 | probable | `Get_Next` | `app/shared/rs_track.h:42` |
@@ -36664,6 +36687,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `KVStringPairClass::Get_Value` | `app/shared/kv_pair_string.cpp:53` |
 | probable | `LandClass::Load_Prototypes` | `app/shared/unknown_474530.cpp:475` |
 | probable | `LandClass::Quantize_Normal` | `app/shared/unknown_46c730.cpp:708` |
+| probable | `Layout` | `app/client/dynamic_window_render_object.h:87` |
 | probable | `LegoBoneNameClass::Push_Back` | `app/common/lego_identifier.cpp:144` |
 | probable | `Level` | `app/client/skill_data_peek.h:36` |
 | probable | `LinearBuffer::Advance` | `app/shared/auxdata/linearbu.cpp:230` |
@@ -36744,6 +36768,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Peek_Render_Object` | `app/shared/rs_track.h:108` |
 | probable | `Peek_Render_Object` | `app/shared/unknown_45a090.h:22` |
 | probable | `Peek_Render_State` | `app/shared/rs_track.h:49` |
+| probable | `Peek_Scene` | `app/client/dynamic_window_render_object.h:95` |
 | probable | `Peek_Skill_Data` | `app/client/skill_render.h:44` |
 | probable | `Peek_Skill_Data` | `app/client/ui_skill_info.h:30` |
 | probable | `Peek_Slot_Data` | `app/client/ui_item_examination.h:36` |
@@ -36849,6 +36874,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_Sub_Object` | `app/shared/rs_track.h:296` |
 | probable | `Render` | `app/client/sclient.h:67` |
 | probable | `RenderObjGadgetClass` | `app/client/gd_robj.h:32` |
+| probable | `RenderObjectDynamicWindow::Add_Scene` | `app/client/dynamic_window_render_object.cpp:164` |
+| probable | `RenderObjectDynamicWindow::Get_Bounding_Box` | `app/client/dynamic_window_render_object.cpp:127` |
+| probable | `RenderObjectDynamicWindow::Set_Sort_Level` | `app/client/dynamic_window_render_object.cpp:189` |
 | probable | `RenderStateBoneClass` | `app/shared/rs_track.h:127` |
 | probable | `RenderStateBoneClass` | `app/shared/rs_track.h:128` |
 | probable | `RenderStateBoneClass` | `app/shared/rs_track.h:129` |
@@ -36932,12 +36960,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Opacity` | `app/client/gd_robj.h:58` |
 | probable | `Set_Peer` | `app/client/gadget.h:100` |
 | probable | `Set_Pos` | `app/input/w32mouse.h:33` |
+| probable | `Set_Position` | `app/client/dynamic_window_render_object.h:98` |
 | probable | `Set_Position` | `app/shared/auxdata/linearbu.h:38` |
 | probable | `Set_Proxied_Object` | `app/shared/ro_proxy.h:72` |
 | probable | `Set_Range` | `app/client/gd_slider.h:39` |
 | probable | `Set_Render_Object` | `app/client/client_lego_impl.h:50` |
 | probable | `Set_Render_Object` | `app/client/client_lego_impl.h:91` |
 | probable | `Set_Render_Object` | `app/client/co.h:275` |
+| probable | `Set_Render_Object` | `app/client/dynamic_window_render_object.h:99` |
 | probable | `Set_Scene` | `app/client/bridge_int.h:39` |
 | probable | `Set_Scene` | `app/client/eff_o.h:62` |
 | probable | `Set_Send_Latency` | `app/common/memconn.h:60` |
