@@ -45,7 +45,7 @@ public:
 	void Unknown_652890();								// 0x652890 (FAIL_IFs '!bttn' l.729, '!sd_render' l.732, '!trade_render' l.735: the purchase asked, +0x174 1)  // NAME 1 neutral
 	void Show_Loss_Warning(bool arg, bool significant);	// 0x652BA0 (the loss warning box, +0x174 3 with arg, else 2)  // NAME 3 agree qwen+sonnet [arg 1 neutral, significant 1 neutral]; was Unknown_652BA0: neutral
 	void Ask_Sell_Stack_Confirmation();								// 0x652C60 (the whole stack's sale asked, +0x174 4)	// NAME 3 agree qwen+sonnet; was Unknown_652C60
-	void Unknown_652E70();								// 0x652E70 (the 'BUY_CONFIRMATION' box closed, +0x174 0)  // NAME 1 neutral
+	void Close_Box();								// 0x652E70 (the 'BUY_CONFIRMATION' box closed, +0x174 0)  // NAME 2 builder; was Unknown_652E70
 	bool Unknown_652EB0();								// 0x652EB0 (the cargo window's slot holds an item, or +0x174 is 1)  // NAME 1 neutral
 	void Unknown_652FF0();								// 0x652FF0 (the box's answer: by +0x174)  // NAME 1 neutral
 	void Sell_Item(bool arg);						// 0x6531F0 (the sale's loss warning)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_6531F0: neutral
