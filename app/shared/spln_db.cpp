@@ -484,7 +484,6 @@ bool SplineDatabaseClass::Get_Curve(const char *spline_name, Curve1DClass **curv
 	return true;
 }
 
-// NOT EXACT 0x485440: inline-budget (Get_Curve(name, r/g/b) failure-first fixes both exit tails; client calls HashListClass::Find for _G only, ours calls it for _R and _G)
 bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)
 {
 	char *name = new char[strlen(base_name) + 3];
@@ -494,7 +493,13 @@ bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass *
 	strcpy(name, base_name);
 	strcat(name, "_R");
 	char *suffix = &name[strlen(name) - 1];
-	if (!Get_Curve(name, r)) {
+	bool found = false;
+	SplineEntryClass *entry = Find(name);
+	if (entry != NULL) {
+		*r = entry->Get_Curve();
+		found = true;
+	}
+	if (!found) {
 		delete [] name;
 		return false;
 	}
@@ -511,11 +516,6 @@ bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass *
 	delete [] name;
 	return true;
 }
-
-
-
-
-
 
 
 
