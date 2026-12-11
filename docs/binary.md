@@ -1428,12 +1428,34 @@ masked 1,846,547 to 1,885,895, `.text` 1,037,519 to 1,060,567, `.data` 450,441 t
 0x527100 (+0x320: first fit did not take 3,776 free bytes of AEC's slot rest at 0x444480, so an object's own slot
 rests are not offered to its own misses; the +0x320 is the hole's displacement), `Exceptions_Enabled` 0x429D90 (+0x90:
 inpdsp's `~hash_map` is its third function in ours, its last in the client 0x42B340).
-**main.obj's stage-1 stand-in: not built.** The old slots (0x444260: 48, 48, 192, 3,808, 160, 48, 32, then 0x445350's
-208 as 48 + 128 + 32 or 32 + 176, 128, 32, 80 as two, 48, 32; total 4,864 = master's object) fit today's 16 placed
-functions as a set, but no VC6 order of them: the WeightInfoStruct pair and the guard are emitted last (slots 128, 32,
-48), while the client's last old slots are at most 48 + 32 (80 for two), 48, 32. So the February object had something
-after the guard (three COMDATs of about 16, 32 and 16 bytes) or emitted the WIS pair and the guard earlier; filler
-static functions (no thunks) could give the sizes, at the cost of a stand-in with invented functions.
+**main.obj's stage-1 stand-in (TS4, 2026-12-10).** The old slots from 0x444260 (48, 48, 192, 3,808, 160, 48, 32, 208,
+128, 32, 80, 48, 32; total 4,864) hold today's 16 placed functions by index only if February's object was
+Unknown_445330, Application_Exception_Callback, Exceptions_Enabled, WinMain, 0x445420, 0x4454A0, On_Close,
+`??_EWeightInfoStruct` (128), the guard (48), `~WeightInfoStruct` (32), the stringdispid pair (128, 32), the four
+`<iostream>` initialisers (48, 32, 48, 32): 208 = 128 + 48 + 32, 80 = 48 + 32. No non-/YX include order gives that
+(the guard and the WeightInfoStruct pair are end-of-unit instances; the ATL pair and `<iostream>`'s initialisers are
+emitted where their header is parsed, so never after them). Compiled `/YX` (the unit creating its PCH), the PCH's
+header inlines lag behind the unit's functions (pchorder.py's lag); the lag stops where a later `#include` parses new
+headers (main_client.cpp's: with today's block they come out after Application_Exception_Callback). With
+main_client.cpp's headers leading main.cpp's block and hanim.h ahead of settings_store.h, they lag past the
+end-of-unit instances and the object is exactly that list. The stand-in is wt/TS4-stage1 617bd50b8 on build/2004-02-05
+21d2baf2e (main.cpp's include block, `APP_YX_EXTRA` += main.cpp in that branch's libdefs only; no filler), to be moved
+there by the coordinator. Two-stage: every function start in 0x444240-0x445570 at the client's (0x4442C0, 0x444380,
+0x445260, 0x445300, 0x445330, 0x445350, 0x445420, 0x4454A0, 0x4454C0, 0x445510, 0x445540), the free runs int3 as the
+client's, the rest reference operands; masked 1,916,214 to 1,927,003 (run 95ef4c17f over 21d2baf2e), `.text` +3,815,
+`.data` +5, strwalk +0 9,093 unchanged. Open: stage 2 is plain (today's order is the unlagged one), so February's
+main.cpp created a PCH that March's did not (a changed block, or March's reusing another unit's `.pch`): not
+evidenced. Measured: today's main.cpp using a `.pch` made of its own first lines up to auth_product.h gives today's
+(unlagged) order, with settings_store.h in that `.pch` the ATL pair lags; no app unit compiled before it starts with
+exactly that block (kernel.cpp's continues with wwstring.h). WinMain 0x527100 is the client's 0x526DE0 + 0x320, the
+displacement of client_item_property_builder's run it lands in (Build_Attribute_Properties 0x522B80 for 0x522860), not
+main.obj's; Exceptions_Enabled 0x429D90 and `??_EWeightInfoStruct` 0x42A190 (TS3's stand-in kept it in its old slot
+0x445490) are first fits +0x90 behind inpdsp's `~hash_map` (its third function in ours, its last in the client
+0x42B340; its one caller is `~InputDispatcherClass`'s unwind funclet 0xAA1C20, handler 0xAA1C28 from 0x429803; the
+constructor's funclet calls `~vector<node *>`). Not the cause of that: `/YX` in any role (none, creator, user of a
+predecessor's `.pch`), `/Ob1`, include order, a user `~hash_map` in or out of the class template (out of class: a wave
+later, still before `_Lower_bound`), and for sound_manager's `~deque` 0x75AB70 (the client's right after `??_F`, ours
+in the template wave) `/YX` and definition order.
 ui_registration's member destructors (TS3): VC6 emits an out-of-class inline destructor defined after the struct
 that contains the class as a member behind the implicit ones (synthetic, `.work/TS3/synth/run.py` of TS3's tree: A's
 destructor defined after C { A a; B b; } gives `~B`, `~A`; defined before C, in-class or implicit gives `~A`, `~B`).

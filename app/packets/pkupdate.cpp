@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <math.h>
 
-const unsigned int DEFAULT_UPDATE_PERIOD = 500;	// 0xB0C0A8: the default UpdatePeriod  // NAME 3 agree qwen+sonnet: what it holds
+extern const unsigned int DEFAULT_UPDATE_PERIOD = 500;	// 0xB0C0A8: the default UpdatePeriod  // NAME 3 agree qwen+sonnet: what it holds
 const float FLAG_EPSILON = 0.000001f;	// 0xB0C0AC: the flags' threshold for angles and the imparted motion  // NAME 2: what it is
 
 

@@ -403,7 +403,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			if (text) {
 				int length = strlen("font_");
 				char *file_name = (char *)fontDatabase->Get_Font_File_Name(file_index);
-				if (_strnicmp(file_name, "font_", length) == 0) file_name += length;
+				if (strnicmp(file_name, "font_", length) == 0) file_name += length;
 				char *dot = strchr(file_name, '.');
 				if (dot) {
 					*dot = '\0';

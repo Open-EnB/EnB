@@ -45,7 +45,7 @@ class StandardFileClass
 		void Reset( void );
 
 		FILE *File_Stream_Ptr;
-		struct stat File_Statistics;
+		struct _stat File_Statistics;
 		char	File_Name[ MAX_PATH_SIZE ];
 		bool	Currently_Open;
 };

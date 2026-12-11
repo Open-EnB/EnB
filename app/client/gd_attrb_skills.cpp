@@ -489,8 +489,8 @@ void AttributeSkillsGadget::Unknown_664C60()
 	Set_ToolTip(text.c_str());
 }
 
-// TooltipWidth (the client's 40, 0xB0804C, read only by 0x664D5B, fild) is defined in shiputils.cpp: it follows that
-// object's __stl_prime_list copy in the client's .rdata.
+// TooltipWidth (the client's 40, 0xB0804C, read only by 0x664D5B, fild) is defined in skill_ability_names.cpp: it
+// follows that object's __stl_prime_list copy in the client's .rdata.
 
 
 /*

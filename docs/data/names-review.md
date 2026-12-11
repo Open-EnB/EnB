@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13578 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4216 |
+| 2 | one namer's description of what it is or does | 13634 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
 
 ## For review (score 3 and below)
 
@@ -12203,21 +12203,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:55` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:56` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:58` | untagged neutral name |
-| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:204` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:204` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:224` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:229` | untagged neutral name |
-| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:243` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:257` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:286` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:436` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:437` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:500` | untagged neutral name |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:511` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:569` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:610` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:612` | untagged neutral name |
+| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
+| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
+| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:225` | untagged neutral name |
+| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:230` | untagged neutral name |
+| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:244` | untagged neutral name |
+| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:258` | untagged neutral name |
+| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:289` | untagged neutral name |
+| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:477` | untagged neutral name |
+| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name |
+| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:520` | untagged neutral name |
+| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:545` | untagged neutral name |
+| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:559` | untagged neutral name |
+| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:623` | untagged neutral name |
+| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:666` | untagged neutral name |
+| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:669` | untagged neutral name |
 | 1 | `Unknown_6CCE60` | `app/client/unknown_6cce60.cpp:37` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/unknown_6cce60.cpp:39` | untagged neutral name |
 | 1 | `Unknown488` | `app/client/unknown_6cce60.cpp:40` | untagged neutral name |
@@ -13332,6 +13332,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_509E70` | `app/dbgmgr/dbgmgr.cpp:86` | untagged neutral name |
 | 1 | `Unknown_509EB0` | `app/dbgmgr/dbgmgr.cpp:126` | untagged neutral name |
 | 1 | `Unknown_Debug_Begin_Step` | `app/dbgmgr/dbgmgr.cpp:140` | untagged neutral name |
+| 1 | `Unknown_50A540` | `app/dbgmgr/dbgmgr.cpp:175` | neutral: empty, no caller, no data reference (its own thunk 0x4153E3; 168 thunk-order candidates miss) |
 | 1 | `Unknown_509C40` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
 | 1 | `type` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
 | 1 | `buf` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
@@ -14818,8 +14819,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown98` | `app/shared/auxdata/unknown_changes.cpp:135` | untagged neutral name |
 | 1 | `unknown_changes.h` | `app/shared/auxdata/unknown_changes.h:4` | provisional file name, the object has no __FILE__ |
 | 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, auxdata.cpp's stem and the clock it declares |
-| 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:51` | untagged neutral name |
-| 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:776` | untagged neutral name |
+| 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:20` | neutral: a description in unknown_4be9d0.h, no client name |
+| 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:69` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/shared/avatar_desc.h:70` | untagged neutral name |
 | 1 | `convert` | `app/shared/avatar_desc.h:92` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:109` | untagged neutral name |
@@ -15233,7 +15234,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4BCCB0` | `app/shared/message/msgserv.cpp:49` | untagged neutral name |
 | 1 | `Unknown_4BCD30` | `app/shared/message/msgserv.cpp:70` | untagged neutral name |
 | 1 | `msgserv.h` | `app/shared/message/msgserv.h:18` | msgserv.cpp's header |
-| 1 | `Unknown_4BE9D0` | `app/shared/message_filter.cpp:172` | neutral (D10) |
 | 1 | `Unknown1C` | `app/shared/message_server.cpp:14` | untagged neutral name |
 | 1 | `Unknown_4BCCB0` | `app/shared/message_server.cpp:27` | untagged neutral name |
 | 1 | `Unknown_4BCD30` | `app/shared/message_server.cpp:51` | untagged neutral name |
@@ -16046,31 +16046,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_In_Scene` | `app/shared/unknown_466920.h:30` | what it returns |
 | 1 | `LandNormalTable` | `app/shared/unknown_46c730.cpp:50` | unknown; the 256 unit normals Unknown_46F120 copies into Normals (0xAE8BBC .. 0xAE97BC, .rdata, 6-digit literals): |
 | 1 | `LandClass::Prepare_Lighting` | `app/shared/unknown_46c730.cpp:140` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
-| 1 | `Unknown1F0` | `app/shared/unknown_46c730.cpp:188` | untagged neutral name |
-| 1 | `Unknown1F4` | `app/shared/unknown_46c730.cpp:189` | untagged neutral name |
-| 1 | `Unknown1F8` | `app/shared/unknown_46c730.cpp:190` | untagged neutral name |
-| 1 | `Unknown120` | `app/shared/unknown_46c730.cpp:341` | untagged neutral name |
-| 1 | `j` | `app/shared/unknown_46c730.cpp:343` | neutral |
-| 1 | `p0` | `app/shared/unknown_46c730.cpp:346` | neutral |
-| 1 | `p1` | `app/shared/unknown_46c730.cpp:347` | neutral |
-| 1 | `p2` | `app/shared/unknown_46c730.cpp:348` | neutral |
-| 1 | `p3` | `app/shared/unknown_46c730.cpp:349` | neutral |
-| 1 | `for` | `app/shared/unknown_46c730.cpp:351` | neutral |
-| 1 | `n` | `app/shared/unknown_46c730.cpp:352` | neutral |
-| 1 | `y` | `app/shared/unknown_46c730.cpp:439` | neutral |
-| 1 | `Unknown_46E120` | `app/shared/unknown_46c730.cpp:480` | untagged neutral name |
-| 1 | `Unknown_46F120` | `app/shared/unknown_46c730.cpp:583` | untagged neutral name |
-| 1 | `a` | `app/shared/unknown_46c730.cpp:584` | neutral |
-| 1 | `b` | `app/shared/unknown_46c730.cpp:585` | neutral |
-| 1 | `c` | `app/shared/unknown_46c730.cpp:586` | neutral |
-| 1 | `Unknown_473290` | `app/shared/unknown_46c730.cpp:587` | untagged neutral name |
-| 1 | `Unknown_470F80` | `app/shared/unknown_46c730.cpp:588` | untagged neutral name |
-| 1 | `i` | `app/shared/unknown_46c730.cpp:682` | neutral |
-| 1 | `s` | `app/shared/unknown_46c730.cpp:691` | neutral |
-| 1 | `for` | `app/shared/unknown_46c730.cpp:693` | neutral |
-| 1 | `n` | `app/shared/unknown_46c730.cpp:700` | neutral: parameter of LandClass::Quantize_Normal |
-| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1254` | untagged neutral name |
-| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1256` | untagged neutral name |
+| 1 | `Unknown_AE9800` | `app/shared/unknown_46c730.cpp:173` | neutral (D10) |
+| 1 | `Unknown_AE9804` | `app/shared/unknown_46c730.cpp:174` | neutral (D10) |
+| 1 | `Unknown_AE9808` | `app/shared/unknown_46c730.cpp:175` | neutral (D10) |
+| 1 | `Unknown_AE980C` | `app/shared/unknown_46c730.cpp:176` | neutral (D10) |
+| 1 | `Unknown_AE9810` | `app/shared/unknown_46c730.cpp:177` | neutral (D10) |
+| 1 | `Unknown1F0` | `app/shared/unknown_46c730.cpp:196` | untagged neutral name |
+| 1 | `Unknown1F4` | `app/shared/unknown_46c730.cpp:197` | untagged neutral name |
+| 1 | `Unknown1F8` | `app/shared/unknown_46c730.cpp:198` | untagged neutral name |
+| 1 | `Unknown120` | `app/shared/unknown_46c730.cpp:349` | untagged neutral name |
+| 1 | `j` | `app/shared/unknown_46c730.cpp:351` | neutral |
+| 1 | `p0` | `app/shared/unknown_46c730.cpp:354` | neutral |
+| 1 | `p1` | `app/shared/unknown_46c730.cpp:355` | neutral |
+| 1 | `p2` | `app/shared/unknown_46c730.cpp:356` | neutral |
+| 1 | `p3` | `app/shared/unknown_46c730.cpp:357` | neutral |
+| 1 | `for` | `app/shared/unknown_46c730.cpp:359` | neutral |
+| 1 | `n` | `app/shared/unknown_46c730.cpp:360` | neutral |
+| 1 | `y` | `app/shared/unknown_46c730.cpp:447` | neutral |
+| 1 | `Unknown_46E120` | `app/shared/unknown_46c730.cpp:488` | untagged neutral name |
+| 1 | `Unknown_46F120` | `app/shared/unknown_46c730.cpp:591` | untagged neutral name |
+| 1 | `a` | `app/shared/unknown_46c730.cpp:592` | neutral |
+| 1 | `b` | `app/shared/unknown_46c730.cpp:593` | neutral |
+| 1 | `c` | `app/shared/unknown_46c730.cpp:594` | neutral |
+| 1 | `Unknown_473290` | `app/shared/unknown_46c730.cpp:595` | untagged neutral name |
+| 1 | `Unknown_470F80` | `app/shared/unknown_46c730.cpp:596` | untagged neutral name |
+| 1 | `i` | `app/shared/unknown_46c730.cpp:690` | neutral |
+| 1 | `s` | `app/shared/unknown_46c730.cpp:699` | neutral |
+| 1 | `for` | `app/shared/unknown_46c730.cpp:701` | neutral |
+| 1 | `n` | `app/shared/unknown_46c730.cpp:708` | neutral: parameter of LandClass::Quantize_Normal |
+| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1262` | untagged neutral name |
+| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1264` | untagged neutral name |
 | 1 | `?` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:52` | neutral: unknown; draws triangles of the land under a projector (its vector by value) |
 | 1 | `x` | `app/shared/unknown_474530.cpp:146` | neutral: parameter of LandPatchClass::Init |
@@ -16212,14 +16217,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `MODE_2` | `app/wwudp/cordcon.h:148` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
 | 1 | `Unknown28` | `app/wwudp/cordcon.h:202` | neutral: only cleared and freed |
 | 1 | `unknown0c` | `app/wwudp/cordcon.h:223` | untagged neutral name |
-| 1 | `idle` | `app/wwudp/cordcon.h:274` | neutral: after openc / read |
-| 1 | `closec` | `app/wwudp/cordcon.h:276` | after openc |
-| 1 | `Unknown_850200` | `app/wwudp/cordcon.h:279` | neutral |
-| 1 | `Unknown0C` | `app/wwudp/cordcon.h:284` | untagged neutral name |
-| 1 | `Unknown14` | `app/wwudp/cordcon.h:286` | untagged neutral name |
-| 1 | `Unknown18` | `app/wwudp/cordcon.h:287` | untagged neutral name |
-| 1 | `Unknown1C` | `app/wwudp/cordcon.h:288` | untagged neutral name |
-| 1 | `Unknown98` | `app/wwudp/cordcon.h:309` | untagged neutral name |
+| 1 | `idle` | `app/wwudp/cordcon.h:273` | neutral: after openc / read |
+| 1 | `closec` | `app/wwudp/cordcon.h:275` | after openc |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.h:278` | neutral |
+| 1 | `Unknown0C` | `app/wwudp/cordcon.h:283` | untagged neutral name |
+| 1 | `Unknown14` | `app/wwudp/cordcon.h:285` | untagged neutral name |
+| 1 | `Unknown18` | `app/wwudp/cordcon.h:286` | untagged neutral name |
+| 1 | `Unknown1C` | `app/wwudp/cordcon.h:287` | untagged neutral name |
+| 1 | `Unknown98` | `app/wwudp/cordcon.h:308` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordmgr.cpp:37` | untagged neutral name |
 | 1 | `Unknown04` | `app/wwudp/cordmgr.cpp:59` | untagged neutral name |
 | 1 | `Unknown08` | `app/wwudp/cordmgr.cpp:140` | untagged neutral name |
@@ -19071,6 +19076,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `section` | `app/client/icon.h:16` | builder: parameter of IconClass |
 | 2 | `Get_Texture` | `app/client/icon.h:19` | WW3D's Get_ / Peek_ convention for what it does |
 | 2 | `Peek_Texture` | `app/client/icon.h:20` | WW3D's Get_ / Peek_ convention for what it does |
+| 2 | `fog_range` | `app/client/influence.cpp:291` | builder |
 | 2 | `view` | `app/client/influence.cpp:395` | builder: the space client's MainView |
 | 2 | `influence.h` | `app/client/influence.h:19` | d24: header name assumed from the client's influence.cpp |
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
@@ -23347,30 +23353,61 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/unknown_684e00.cpp:82` | builder |
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:15` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
-| 2 | `length` | `app/client/unknown_6ca0c0.cpp:136` | builder: source text character count |
-| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:138` | builder: revealed character count |
-| 2 | `head` | `app/client/unknown_6ca0c0.cpp:143` | builder: revealed prefix and trailing random count |
-| 2 | `count` | `app/client/unknown_6ca0c0.cpp:143` | builder: revealed prefix and trailing random count |
-| 2 | `tail` | `app/client/unknown_6ca0c0.cpp:152` | builder: revealed suffix and leading random count |
-| 2 | `count` | `app/client/unknown_6ca0c0.cpp:152` | builder: revealed suffix and leading random count |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:204` | builder: the text 0x6D8DC0 prints |
-| 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:255` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
-| 2 | `box` | `app/client/unknown_6ca0c0.cpp:258` | builder: the box's width on screen, 1.9 times its X extent |
-| 2 | `sum` | `app/client/unknown_6ca0c0.cpp:265` | builder: total wrap shift (width + the box's width) |
-| 2 | `pos` | `app/client/unknown_6ca0c0.cpp:284` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
-| 2 | `x` | `app/client/unknown_6ca0c0.cpp:291` | builder: target X offset from pos |
-| 2 | `y` | `app/client/unknown_6ca0c0.cpp:292` | builder: target Y offset from pos |
-| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:341` | builder: revealed character count |
-| 2 | `old` | `app/client/unknown_6ca0c0.cpp:354` | builder: previous clip edge and clamped wipe height |
-| 2 | `val` | `app/client/unknown_6ca0c0.cpp:354` | builder: previous clip edge and clamped wipe height |
-| 2 | `value` | `app/client/unknown_6ca0c0.cpp:407` | builder: clamped wipe-out height |
-| 2 | `mid` | `app/client/unknown_6ca0c0.cpp:453` | builder: midpoint RGB between second and current color |
-| 2 | `xs` | `app/client/unknown_6ca0c0.cpp:570` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:575` | builder: the text 0x6D8DC0 prints |
-| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:583` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
-| 2 | `timed_out` | `app/client/unknown_6ca0c0.cpp:590` | builder: whether positive stay time has elapsed |
-| 2 | `text` | `app/client/unknown_6ca0c0.cpp:627` | builder |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:631` | builder: the text 0x6D8DC0 prints |
+| 2 | `first_step` | `app/client/unknown_6ca0c0.cpp:63` | builder: the first step resets the blink clock |
+| 2 | `length` | `app/client/unknown_6ca0c0.cpp:137` | builder: source text character count |
+| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:139` | builder: revealed character count |
+| 2 | `head` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
+| 2 | `count` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
+| 2 | `tail` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
+| 2 | `count` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:205` | builder: the text 0x6D8DC0 prints |
+| 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:256` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
+| 2 | `box` | `app/client/unknown_6ca0c0.cpp:259` | builder: the box's width on screen, 1.9 times its X extent |
+| 2 | `sum` | `app/client/unknown_6ca0c0.cpp:266` | builder: total wrap shift (width + the box's width) |
+| 2 | `pos` | `app/client/unknown_6ca0c0.cpp:287` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
+| 2 | `x` | `app/client/unknown_6ca0c0.cpp:294` | builder: target X offset from pos |
+| 2 | `y` | `app/client/unknown_6ca0c0.cpp:295` | builder: target Y offset from pos |
+| 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:296` | builder: both position components have reached their limits |
+| 2 | `x_step` | `app/client/unknown_6ca0c0.cpp:301` | builder: horizontal movement in text coordinates |
+| 2 | `approach_target` | `app/client/unknown_6ca0c0.cpp:310` | builder: a negative initial scale selects Approach |
+| 2 | `growing` | `app/client/unknown_6ca0c0.cpp:314` | builder: initial scale is below the target |
+| 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:328` | builder: current scale has reached the target |
+| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:349` | builder: revealed character count |
+| 2 | `old` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
+| 2 | `val` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:370` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:381` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:392` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:403` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:418` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:429` | builder: this wipe edge has reached its limit |
+| 2 | `value` | `app/client/unknown_6ca0c0.cpp:439` | builder: clamped wipe-out height |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:441` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:452` | builder: this wipe edge has reached its limit |
+| 2 | `first_step` | `app/client/unknown_6ca0c0.cpp:487` | builder: the first step resets the color cycle clock |
+| 2 | `mid` | `app/client/unknown_6ca0c0.cpp:495` | builder: midpoint RGB between second and current color |
+| 2 | `restore_scale` | `app/client/unknown_6ca0c0.cpp:530` | builder: undriven scale returns to 1 |
+| 2 | `restore_alpha` | `app/client/unknown_6ca0c0.cpp:535` | builder: undriven alpha returns to 1 |
+| 2 | `restore_rotation` | `app/client/unknown_6ca0c0.cpp:540` | builder: undriven rotation returns to -1 |
+| 2 | `restore_line_y` | `app/client/unknown_6ca0c0.cpp:545` | builder: the current line returns to its original Y |
+| 2 | `restore_line_x` | `app/client/unknown_6ca0c0.cpp:550` | builder: the text returns to its original X |
+| 2 | `restore_font` | `app/client/unknown_6ca0c0.cpp:556` | builder: the first font is restored |
+| 2 | `restore_scale` | `app/client/unknown_6ca0c0.cpp:568` | builder: undriven scale returns to 1 |
+| 2 | `restore_alpha` | `app/client/unknown_6ca0c0.cpp:573` | builder: undriven alpha returns to 1 |
+| 2 | `restore_rotation` | `app/client/unknown_6ca0c0.cpp:578` | builder: undriven rotation returns to -1 |
+| 2 | `restore_line_y` | `app/client/unknown_6ca0c0.cpp:583` | builder: the current line returns to its original Y |
+| 2 | `restore_font` | `app/client/unknown_6ca0c0.cpp:588` | builder: the first font is restored |
+| 2 | `switch_font` | `app/client/unknown_6ca0c0.cpp:599` | builder: the effect changes the active font |
+| 2 | `xs` | `app/client/unknown_6ca0c0.cpp:624` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:629` | builder: the text 0x6D8DC0 prints |
+| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:637` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
+| 2 | `timed_out` | `app/client/unknown_6ca0c0.cpp:644` | builder: whether positive stay time has elapsed |
+| 2 | `elapsed` | `app/client/unknown_6ca0c0.cpp:649` | builder: time accumulated in STAY |
+| 2 | `phase` | `app/client/unknown_6ca0c0.cpp:663` | builder: current effect phase |
+| 2 | `action` | `app/client/unknown_6ca0c0.cpp:666` | builder: the configured action after the last phase |
+| 2 | `next_phase` | `app/client/unknown_6ca0c0.cpp:679` | builder: the next of the three effect phases |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:685` | builder |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:689` | builder: the text 0x6D8DC0 prints |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |
@@ -23727,6 +23764,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Local` | `app/common/connect.h:213` | builder: what it does |
 | 2 | `name` | `app/common/connect.h:213` | builder: parameter of Is_Local |
 | 2 | `name` | `app/common/dbgconn.cpp:17` | builder: parameter of Open_Log |
+| 2 | `_stat` | `app/common/dbgconn.cpp:21` | builder: the probed log file's status |
 | 2 | `packet` | `app/common/dbgconn.cpp:76` | builder |
 | 2 | `now` | `app/common/dbgconn.cpp:121` | builder |
 | 2 | `len` | `app/common/dbgconn.cpp:122` | builder |
@@ -24611,8 +24649,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WEAPON_TYPE_AREA_EFFECT` | `app/common/weapontype.h:25` | builder: 'Area Effect' of 0xBB1358 |
 | 2 | `End` | `app/dbgmgr/dbgmgr.cpp:19` | its use |
 | 2 | `DbgMgrMemoryLogClass` | `app/dbgmgr/dbgmgr.cpp:122` | access only |
-| 2 | `DbgStepDeque` | `app/dbgmgr/dbgmgr.cpp:175` | builder: out-of-line ctor |
-| 2 | `alloc` | `app/dbgmgr/dbgmgr.cpp:175` | builder: out-of-line ctor |
+| 2 | `DbgStepDeque` | `app/dbgmgr/dbgmgr.cpp:179` | builder: out-of-line ctor |
+| 2 | `alloc` | `app/dbgmgr/dbgmgr.cpp:179` | builder: out-of-line ctor |
 | 2 | `dbgmgr.h` | `app/dbgmgr/dbgmgr.h:4` | builder: named after dbgmgr.cpp, the file that defines these |
 | 2 | `format` | `app/dbgmgr/dbgmgr.h:8` | builder: parameter of Unknown_Debug_Printf |
 | 2 | `text` | `app/dbgmgr/dbgmgr.h:9` | builder: parameter of Unknown_Debug_Print |
@@ -26877,7 +26915,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AuxDataClass::Encode` | `app/shared/auxdata/auxdata.cpp:36` | builder |
 | 2 | `policy` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
 | 2 | `changes` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
-| 2 | `count` | `app/shared/auxdata/auxdata.cpp:119` | builder |
 | 2 | `game_id` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `Find_Field` | `app/shared/auxdata/auxdata.h:40` | builder: what it does |
@@ -27078,6 +27115,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:17` | builder |
 | 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:19` | builder |
 | 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:23` | builder |
+| 2 | `delta` | `app/shared/auxdata/delta_visitor.cpp:30` | builder: parameter of DeltaVisitorClass::Visit_Children |
+| 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:32` | builder |
+| 2 | `for` | `app/shared/auxdata/delta_visitor.cpp:33` | builder |
 | 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder |
 | 2 | `changes` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
 | 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder: parameter of changes |
@@ -27302,9 +27342,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Time` | `app/shared/auxdata/unknown_changes.h:83` | describes what it does |
 | 2 | `Delta` | `app/shared/auxdata/unknown_changes.h:84` | describes what it does |
 | 2 | `AvatarDescriptionClass::AvatarDefinitions` | `app/shared/avatar_desc.cpp:18` | avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member) |
-| 2 | `object` | `app/shared/avatar_desc.cpp:301` | builder: parameter of AvatarDescriptionClass::Add_Pairs |
-| 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:414` | what it holds |
-| 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:415` | what it holds |
+| 2 | `name` | `app/shared/avatar_desc.cpp:20` | builder: parameter of Unknown_4BE9D0 |
+| 2 | `buffer` | `app/shared/avatar_desc.cpp:22` | builder |
+| 2 | `count` | `app/shared/avatar_desc.cpp:23` | builder |
+| 2 | `length` | `app/shared/avatar_desc.cpp:24` | builder |
+| 2 | `for` | `app/shared/avatar_desc.cpp:25` | builder |
+| 2 | `result` | `app/shared/avatar_desc.cpp:33` | builder |
+| 2 | `object` | `app/shared/avatar_desc.cpp:319` | builder: parameter of AvatarDescriptionClass::Add_Pairs |
+| 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:432` | what it holds |
+| 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:433` | what it holds |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:796` | builder: parameter of AvatarDescriptionClass::Get_Body_Morph_Target |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:820` | builder: parameter of AvatarDescriptionClass::Get_Head_Morph_Target |
 | 2 | `avatar_desc.h` | `app/shared/avatar_desc.h:18` | d24: header name assumed from the client's avatar_desc.cpp |
@@ -28143,15 +28189,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MessageServerProtocolClass` | `app/shared/message.h:83` | the message server protocol (D198) |
 | 2 | `Messages` | `app/shared/message.h:97` | what it holds |
 | 2 | `Message_Critical` | `app/shared/message.h:111` | what it does: level 0x20, the highest; the client's name is unknown (D198) |
-| 2 | `Subscription::Subscription` | `app/shared/message_filter.cpp:14` | builder |
-| 2 | `Subscription::~Subscription` | `app/shared/message_filter.cpp:20` | builder |
-| 2 | `out` | `app/shared/message_filter.cpp:25` | builder: parameter of Subscription::Write |
-| 2 | `section` | `app/shared/message_filter.cpp:25` | builder: parameter of Subscription::Write |
-| 2 | `config` | `app/shared/message_filter.cpp:38` | builder: parameter of Subscription::Read |
-| 2 | `section` | `app/shared/message_filter.cpp:38` | builder: parameter of Subscription::Read |
-| 2 | `message` | `app/shared/message_filter.cpp:63` | builder: parameter of Subscription::Passes |
-| 2 | `buffer` | `app/shared/message_filter.cpp:126` | builder |
-| 2 | `text` | `app/shared/message_filter.cpp:135` | builder: parameter of Subscription::Parse |
+| 2 | `Subscription::Subscription` | `app/shared/message_filter.cpp:13` | builder |
+| 2 | `Subscription::~Subscription` | `app/shared/message_filter.cpp:19` | builder |
+| 2 | `out` | `app/shared/message_filter.cpp:24` | builder: parameter of Subscription::Write |
+| 2 | `section` | `app/shared/message_filter.cpp:24` | builder: parameter of Subscription::Write |
+| 2 | `config` | `app/shared/message_filter.cpp:37` | builder: parameter of Subscription::Read |
+| 2 | `section` | `app/shared/message_filter.cpp:37` | builder: parameter of Subscription::Read |
+| 2 | `message` | `app/shared/message_filter.cpp:62` | builder: parameter of Subscription::Passes |
+| 2 | `buffer` | `app/shared/message_filter.cpp:125` | builder |
+| 2 | `text` | `app/shared/message_filter.cpp:134` | builder: parameter of Subscription::Parse |
 | 2 | `filter` | `app/shared/message_server.cpp:82` | builder |
 | 2 | `filters` | `app/shared/message_server.cpp:91` | builder |
 | 2 | `filter` | `app/shared/message_server.cpp:137` | builder |
@@ -28778,6 +28824,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DependentSelectorClass::Select` | `app/shared/selector.cpp:172` | builder |
 | 2 | `selected` | `app/shared/selector.cpp:172` | builder: parameter of DependentSelectorClass::Select |
 | 2 | `for` | `app/shared/selector.cpp:175` | builder |
+| 2 | `roll` | `app/shared/selector.cpp:181` | builder |
 | 2 | `IndependentSelectorClass::Select` | `app/shared/selector.cpp:240` | builder |
 | 2 | `selected` | `app/shared/selector.cpp:240` | builder: parameter of IndependentSelectorClass::Select |
 | 2 | `for` | `app/shared/selector.cpp:242` | builder |
@@ -29248,75 +29295,75 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:45` | per direction and per horizon angle step (256), the sky area term and the sun term (0xBDC0E8); |
 | 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:48` | builder: what it holds |
 | 2 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:135` | the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC) |
-| 2 | `LandClass::Upload_Lightmap` | `app/shared/unknown_46c730.cpp:339` | builder |
-| 2 | `min` | `app/shared/unknown_46c730.cpp:339` | builder: parameter of LandClass::Upload_Lightmap |
-| 2 | `max` | `app/shared/unknown_46c730.cpp:339` | builder: parameter of LandClass::Upload_Lightmap |
-| 2 | `surface` | `app/shared/unknown_46c730.cpp:341` | builder |
-| 2 | `size` | `app/shared/unknown_46c730.cpp:344` | builder |
-| 2 | `words` | `app/shared/unknown_46c730.cpp:345` | builder |
-| 2 | `LandClass::Lightmap_Thread` | `app/shared/unknown_46c730.cpp:363` | builder |
-| 2 | `land` | `app/shared/unknown_46c730.cpp:363` | builder: parameter of LandClass::Lightmap_Thread |
-| 2 | `LandClass::Update_Lightmap_Full` | `app/shared/unknown_46c730.cpp:377` | builder |
-| 2 | `lighting` | `app/shared/unknown_46c730.cpp:377` | builder: parameter of LandClass::Update_Lightmap_Full |
-| 2 | `min` | `app/shared/unknown_46c730.cpp:385` | builder |
-| 2 | `max` | `app/shared/unknown_46c730.cpp:386` | builder |
-| 2 | `size` | `app/shared/unknown_46c730.cpp:389` | builder |
-| 2 | `LandClass::Update_Lightmap_ManualThreaded` | `app/shared/unknown_46c730.cpp:398` | builder |
-| 2 | `lighting` | `app/shared/unknown_46c730.cpp:398` | builder: parameter of LandClass::Update_Lightmap_ManualThreaded |
-| 2 | `size` | `app/shared/unknown_46c730.cpp:401` | builder |
-| 2 | `min` | `app/shared/unknown_46c730.cpp:417` | builder |
-| 2 | `max` | `app/shared/unknown_46c730.cpp:418` | builder |
-| 2 | `LandClass::Update_Lightmap_Threaded` | `app/shared/unknown_46c730.cpp:432` | builder |
-| 2 | `lighting` | `app/shared/unknown_46c730.cpp:432` | builder: parameter of LandClass::Update_Lightmap_Threaded |
-| 2 | `size` | `app/shared/unknown_46c730.cpp:440` | builder |
-| 2 | `min` | `app/shared/unknown_46c730.cpp:448` | builder |
-| 2 | `max` | `app/shared/unknown_46c730.cpp:449` | builder |
-| 2 | `min` | `app/shared/unknown_46c730.cpp:462` | builder |
-| 2 | `max` | `app/shared/unknown_46c730.cpp:463` | builder |
-| 2 | `size` | `app/shared/unknown_46c730.cpp:466` | builder |
-| 2 | `LandClass::Compute_Horizons` | `app/shared/unknown_46c730.cpp:545` | builder |
-| 2 | `ini` | `app/shared/unknown_46c730.cpp:545` | builder: parameter of LandClass::Compute_Horizons |
-| 2 | `index` | `app/shared/unknown_46c730.cpp:547` | builder |
-| 2 | `casters` | `app/shared/unknown_46c730.cpp:548` | builder |
-| 2 | `section` | `app/shared/unknown_46c730.cpp:549` | builder |
-| 2 | `asset` | `app/shared/unknown_46c730.cpp:552` | builder |
-| 2 | `caster` | `app/shared/unknown_46c730.cpp:554` | builder |
-| 2 | `scale` | `app/shared/unknown_46c730.cpp:556` | builder |
-| 2 | `tm` | `app/shared/unknown_46c730.cpp:558` | builder |
-| 2 | `text` | `app/shared/unknown_46c730.cpp:559` | builder |
-| 2 | `token` | `app/shared/unknown_46c730.cpp:561` | builder |
-| 2 | `for` | `app/shared/unknown_46c730.cpp:562` | builder |
-| 2 | `for` | `app/shared/unknown_46c730.cpp:563` | builder |
-| 2 | `heights` | `app/shared/unknown_46c730.cpp:576` | builder |
-| 2 | `mask` | `app/shared/unknown_46c730.cpp:577` | builder |
-| 2 | `field_heights` | `app/shared/unknown_46c730.cpp:578` | builder |
-| 2 | `LandClass::Load_PLD` | `app/shared/unknown_46c730.cpp:603` | builder |
-| 2 | `filename` | `app/shared/unknown_46c730.cpp:603` | builder: parameter of LandClass::Load_PLD |
-| 2 | `file` | `app/shared/unknown_46c730.cpp:605` | builder |
-| 2 | `count` | `app/shared/unknown_46c730.cpp:607` | builder |
-| 2 | `LandClass::Save_PLD` | `app/shared/unknown_46c730.cpp:624` | builder |
-| 2 | `filename` | `app/shared/unknown_46c730.cpp:624` | builder: parameter of LandClass::Save_PLD |
-| 2 | `file` | `app/shared/unknown_46c730.cpp:626` | builder |
-| 2 | `count` | `app/shared/unknown_46c730.cpp:628` | builder |
-| 2 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:642` | a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30: |
-| 2 | `slope` | `app/shared/unknown_46c730.cpp:644` | builder: parameter of Pack_Slope8 |
-| 2 | `code` | `app/shared/unknown_46c730.cpp:646` | builder |
-| 2 | `Unpack_Slope8` | `app/shared/unknown_46c730.cpp:657` | builder |
-| 2 | `code` | `app/shared/unknown_46c730.cpp:657` | builder: parameter of Unpack_Slope8 |
-| 2 | `bits` | `app/shared/unknown_46c730.cpp:659` | builder |
-| 2 | `Pack_Slope16` | `app/shared/unknown_46c730.cpp:663` | builder |
-| 2 | `slope` | `app/shared/unknown_46c730.cpp:663` | builder: parameter of Pack_Slope16 |
-| 2 | `Unpack_Slope16` | `app/shared/unknown_46c730.cpp:674` | builder |
-| 2 | `code` | `app/shared/unknown_46c730.cpp:674` | builder: parameter of Unpack_Slope16 |
-| 2 | `bits` | `app/shared/unknown_46c730.cpp:676` | builder |
-| 2 | `bits` | `app/shared/unknown_46c730.cpp:687` | builder |
-| 2 | `half_pi` | `app/shared/unknown_46c730.cpp:688` | builder |
-| 2 | `one_over_two_pi` | `app/shared/unknown_46c730.cpp:689` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:690` | builder |
-| 2 | `area` | `app/shared/unknown_46c730.cpp:692` | builder |
-| 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:906` | builder |
-| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:922` | builder |
-| 2 | `r` | `app/shared/unknown_46c730.cpp:1225` | builder |
+| 2 | `LandClass::Upload_Lightmap` | `app/shared/unknown_46c730.cpp:347` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:347` | builder: parameter of LandClass::Upload_Lightmap |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:347` | builder: parameter of LandClass::Upload_Lightmap |
+| 2 | `surface` | `app/shared/unknown_46c730.cpp:349` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:352` | builder |
+| 2 | `words` | `app/shared/unknown_46c730.cpp:353` | builder |
+| 2 | `LandClass::Lightmap_Thread` | `app/shared/unknown_46c730.cpp:371` | builder |
+| 2 | `land` | `app/shared/unknown_46c730.cpp:371` | builder: parameter of LandClass::Lightmap_Thread |
+| 2 | `LandClass::Update_Lightmap_Full` | `app/shared/unknown_46c730.cpp:385` | builder |
+| 2 | `lighting` | `app/shared/unknown_46c730.cpp:385` | builder: parameter of LandClass::Update_Lightmap_Full |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:393` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:394` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:397` | builder |
+| 2 | `LandClass::Update_Lightmap_ManualThreaded` | `app/shared/unknown_46c730.cpp:406` | builder |
+| 2 | `lighting` | `app/shared/unknown_46c730.cpp:406` | builder: parameter of LandClass::Update_Lightmap_ManualThreaded |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:409` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:425` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:426` | builder |
+| 2 | `LandClass::Update_Lightmap_Threaded` | `app/shared/unknown_46c730.cpp:440` | builder |
+| 2 | `lighting` | `app/shared/unknown_46c730.cpp:440` | builder: parameter of LandClass::Update_Lightmap_Threaded |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:448` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:456` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:457` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:470` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:471` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:474` | builder |
+| 2 | `LandClass::Compute_Horizons` | `app/shared/unknown_46c730.cpp:553` | builder |
+| 2 | `ini` | `app/shared/unknown_46c730.cpp:553` | builder: parameter of LandClass::Compute_Horizons |
+| 2 | `index` | `app/shared/unknown_46c730.cpp:555` | builder |
+| 2 | `casters` | `app/shared/unknown_46c730.cpp:556` | builder |
+| 2 | `section` | `app/shared/unknown_46c730.cpp:557` | builder |
+| 2 | `asset` | `app/shared/unknown_46c730.cpp:560` | builder |
+| 2 | `caster` | `app/shared/unknown_46c730.cpp:562` | builder |
+| 2 | `scale` | `app/shared/unknown_46c730.cpp:564` | builder |
+| 2 | `tm` | `app/shared/unknown_46c730.cpp:566` | builder |
+| 2 | `text` | `app/shared/unknown_46c730.cpp:567` | builder |
+| 2 | `token` | `app/shared/unknown_46c730.cpp:569` | builder |
+| 2 | `for` | `app/shared/unknown_46c730.cpp:570` | builder |
+| 2 | `for` | `app/shared/unknown_46c730.cpp:571` | builder |
+| 2 | `heights` | `app/shared/unknown_46c730.cpp:584` | builder |
+| 2 | `mask` | `app/shared/unknown_46c730.cpp:585` | builder |
+| 2 | `field_heights` | `app/shared/unknown_46c730.cpp:586` | builder |
+| 2 | `LandClass::Load_PLD` | `app/shared/unknown_46c730.cpp:611` | builder |
+| 2 | `filename` | `app/shared/unknown_46c730.cpp:611` | builder: parameter of LandClass::Load_PLD |
+| 2 | `file` | `app/shared/unknown_46c730.cpp:613` | builder |
+| 2 | `count` | `app/shared/unknown_46c730.cpp:615` | builder |
+| 2 | `LandClass::Save_PLD` | `app/shared/unknown_46c730.cpp:632` | builder |
+| 2 | `filename` | `app/shared/unknown_46c730.cpp:632` | builder: parameter of LandClass::Save_PLD |
+| 2 | `file` | `app/shared/unknown_46c730.cpp:634` | builder |
+| 2 | `count` | `app/shared/unknown_46c730.cpp:636` | builder |
+| 2 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:650` | a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30: |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:652` | builder: parameter of Pack_Slope8 |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:654` | builder |
+| 2 | `Unpack_Slope8` | `app/shared/unknown_46c730.cpp:665` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:665` | builder: parameter of Unpack_Slope8 |
+| 2 | `bits` | `app/shared/unknown_46c730.cpp:667` | builder |
+| 2 | `Pack_Slope16` | `app/shared/unknown_46c730.cpp:671` | builder |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:671` | builder: parameter of Pack_Slope16 |
+| 2 | `Unpack_Slope16` | `app/shared/unknown_46c730.cpp:682` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:682` | builder: parameter of Unpack_Slope16 |
+| 2 | `bits` | `app/shared/unknown_46c730.cpp:684` | builder |
+| 2 | `bits` | `app/shared/unknown_46c730.cpp:695` | builder |
+| 2 | `half_pi` | `app/shared/unknown_46c730.cpp:696` | builder |
+| 2 | `one_over_two_pi` | `app/shared/unknown_46c730.cpp:697` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:698` | builder |
+| 2 | `area` | `app/shared/unknown_46c730.cpp:700` | builder |
+| 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:914` | builder |
+| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:930` | builder |
+| 2 | `r` | `app/shared/unknown_46c730.cpp:1233` | builder |
 | 2 | `verts` | `app/shared/unknown_474530.cpp:52` | builder: parameter of Unknown_477E20 |
 | 2 | `vertex_count` | `app/shared/unknown_474530.cpp:54` | builder: vertices drawn (at most 30000) |
 | 2 | `polygon_count` | `app/shared/unknown_474530.cpp:55` | builder: triangles drawn |
@@ -29397,9 +29444,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pos` | `app/shared/unknown_474530.cpp:648` | builder |
 | 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:659` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
 | 2 | `scale` | `app/shared/unknown_474530.cpp:749` | after what it does |
-| 2 | `xv` | `app/shared/unknown_474530.cpp:956` | builder |
-| 2 | `yv` | `app/shared/unknown_474530.cpp:957` | builder |
-| 2 | `zv` | `app/shared/unknown_474530.cpp:958` | builder |
+| 2 | `x` | `app/shared/unknown_474530.cpp:921` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:922` | builder: wrapped patch y coordinate |
+| 2 | `geometry` | `app/shared/unknown_474530.cpp:931` | builder: source transform for this decoration |
+| 2 | `shadow` | `app/shared/unknown_474530.cpp:932` | builder: transform aligned to the terrain normal |
+| 2 | `x` | `app/shared/unknown_474530.cpp:934` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:935` | builder: wrapped patch y coordinate |
+| 2 | `xv` | `app/shared/unknown_474530.cpp:953` | builder |
+| 2 | `yv` | `app/shared/unknown_474530.cpp:954` | builder |
+| 2 | `zv` | `app/shared/unknown_474530.cpp:955` | builder |
+| 2 | `nv` | `app/shared/unknown_474530.cpp:968` | builder: vertex count for this patch |
+| 2 | `ni` | `app/shared/unknown_474530.cpp:969` | builder: index count for this patch |
+| 2 | `records` | `app/shared/unknown_474530.cpp:970` | builder: patch records receiving the mesh buffers |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:977` | builder: locks the tree vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:984` | builder: locks the tree index buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1004` | builder: locks the shadow vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1011` | builder: locks the shadow index buffer for writing |
 | 2 | `type` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `ini` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `name` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
@@ -29534,21 +29594,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:967` | builder: placeholder, the writer of buildHeader 0x8551F0's quality byte |
 | 2 | `out` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
 | 2 | `value` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
+| 2 | `pos` | `app/wwudp/cordcon.cpp:972` | builder: the read offset into data |
 | 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
 | 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
-| 2 | `pos` | `app/wwudp/cordcon.cpp:990` | builder: the read offset into data, past the 10-byte CordHeader |
 | 2 | `flags` | `app/wwudp/cordcon.cpp:991` | builder: the header flags byte (CordHeader::FLAGS) |
-| 2 | `ackcount` | `app/wwudp/cordcon.cpp:1000` | builder; was ab: the ack count byte as read |
-| 2 | `resends` | `app/wwudp/cordcon.cpp:1003` | builder: the header byte kept in HeaderIn_ |
-| 2 | `seq` | `app/wwudp/cordcon.cpp:1010` | builder: the entry's sequence number |
+| 2 | `ackcount` | `app/wwudp/cordcon.cpp:998` | builder; was ab: the ack count byte as read |
+| 2 | `resends` | `app/wwudp/cordcon.cpp:1001` | builder: the header byte kept in HeaderIn_ |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1008` | builder: the entry's sequence number |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1170` | builder: the block's sequence number |
 | 2 | `size` | `app/wwudp/cordcon.cpp:1172` | builder: the block length as read, before the fragment cut |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1175` | builder: the first fragment's seq |
 | 2 | `isfrag` | `app/wwudp/cordcon.cpp:1185` | builder: the block is one fragment of a message |
 | 2 | `frag` | `app/wwudp/cordcon.cpp:1186` | builder: the fragment index |
 | 2 | `fragindex` | `app/wwudp/cordcon.cpp:1187` | builder; was fb: the fragment index byte as read |
-| 2 | `for` | `app/wwudp/cordcon.cpp:1221` | builder: a missing sequence number |
-| 2 | `s` | `app/wwudp/cordcon.cpp:1221` | builder: parameter of for |
+| 2 | `active` | `app/wwudp/cordcon.cpp:1211` | builder: the active channels of this connection |
+| 2 | `for` | `app/wwudp/cordcon.cpp:1222` | builder: a missing sequence number |
+| 2 | `s` | `app/wwudp/cordcon.cpp:1222` | builder: parameter of for |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
 | 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
@@ -29653,23 +29714,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Cord_Get` | `app/wwudp/cordcon.h:265` | builder: placeholder (the definition's note) |
 | 2 | `Cord_Get` | `app/wwudp/cordcon.h:266` | builder: placeholder (the definition's note) |
 | 2 | `Cord_Put` | `app/wwudp/cordcon.h:267` | builder: placeholder (the definition's note) (inline, cordcon.cpp) |
-| 2 | `Pending_Messages` | `app/wwudp/cordcon.h:271` | what it counts |
-| 2 | `Ip_` | `app/wwudp/cordcon.h:281` | +0x00 (host order) |
-| 2 | `Session_` | `app/wwudp/cordcon.h:283` | +0x08 |
-| 2 | `Key_` | `app/wwudp/cordcon.h:289` | +0x20 the RC4 session key (Encrypt_Data tests it as one 64-bit value) |
-| 2 | `Channels_` | `app/wwudp/cordcon.h:291` | +0x2C |
-| 2 | `Active_` | `app/wwudp/cordcon.h:292` | +0x3C channels in use, in first-use order |
-| 2 | `Ready_` | `app/wwudp/cordcon.h:293` | +0x4C channels with received messages, in arrival order |
-| 2 | `ResendsPending_` | `app/wwudp/cordcon.h:296` | +0x64 |
-| 2 | `Quality_` | `app/wwudp/cordcon.h:307` | +0x90 sent as the header byte: the running percentage of reliable sends that were resends (pumpInternal) |
-| 2 | `HeaderIn_` | `app/wwudp/cordcon.h:308` | +0x94 the peer's header byte |
-| 2 | `ExpireCountdown_` | `app/wwudp/cordcon.h:310` | +0x9C pumpInternal drops expired unreliable records every 8 calls |
-| 2 | `LastReceive_` | `app/wwudp/cordcon.h:312` | +0xA4 time_t (pump: the idle close after 90 s) |
-| 2 | `GoneAway_` | `app/wwudp/cordcon.h:314` | +0xAC set by Go_Away: pump sends nothing |
-| 2 | `CLOSE_STATE` | `app/wwudp/cordcon.h:315` | State's values |
-| 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:318` | close() called |
-| 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:319` | "CLOSE" sent, waiting for its ack |
-| 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:320` | the peer's datagram had CordHeader::FLAG_CLOSING |
+| 2 | `Pending_Messages` | `app/wwudp/cordcon.h:270` | what it counts |
+| 2 | `Ip_` | `app/wwudp/cordcon.h:280` | +0x00 (host order) |
+| 2 | `Session_` | `app/wwudp/cordcon.h:282` | +0x08 |
+| 2 | `Key_` | `app/wwudp/cordcon.h:288` | +0x20 the RC4 session key (Encrypt_Data tests it as one 64-bit value) |
+| 2 | `Channels_` | `app/wwudp/cordcon.h:290` | +0x2C |
+| 2 | `Active_` | `app/wwudp/cordcon.h:291` | +0x3C channels in use, in first-use order |
+| 2 | `Ready_` | `app/wwudp/cordcon.h:292` | +0x4C channels with received messages, in arrival order |
+| 2 | `ResendsPending_` | `app/wwudp/cordcon.h:295` | +0x64 |
+| 2 | `Quality_` | `app/wwudp/cordcon.h:306` | +0x90 sent as the header byte: the running percentage of reliable sends that were resends (pumpInternal) |
+| 2 | `HeaderIn_` | `app/wwudp/cordcon.h:307` | +0x94 the peer's header byte |
+| 2 | `ExpireCountdown_` | `app/wwudp/cordcon.h:309` | +0x9C pumpInternal drops expired unreliable records every 8 calls |
+| 2 | `LastReceive_` | `app/wwudp/cordcon.h:311` | +0xA4 time_t (pump: the idle close after 90 s) |
+| 2 | `GoneAway_` | `app/wwudp/cordcon.h:313` | +0xAC set by Go_Away: pump sends nothing |
+| 2 | `CLOSE_STATE` | `app/wwudp/cordcon.h:314` | State's values |
+| 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:317` | close() called |
+| 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:318` | "CLOSE" sent, waiting for its ack |
+| 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:319` | the peer's datagram had CordHeader::FLAG_CLOSING |
 | 2 | `Cord_Put_Short` | `app/wwudp/cordmgr.cpp:32` | builder: what it does |
 | 2 | `p` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
 | 2 | `value` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
@@ -31896,7 +31957,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `metal` | `app/client/shiputils.cpp:163` | agree qwen+sonnet: metal_equivalent_rgbs.ini's 'Metal-%02d' |
 | 3 | `Set_Engine_Glow` | `app/client/shiputils.cpp:534` | agree qwen+sonnet: what it does |
 | 3 | `has_skin_material` | `app/client/shiputils.cpp:1009` | agree qwen+sonnet; was skin_material_present: as primary_material_present, '~SK' |
-| 3 | `TooltipWidth` | `app/client/shiputils.cpp:1147` | agree qwen+sonnet; was Unknown_B0804C (the vote of its declaration in gd_attrb_skills.cpp) |
 | 3 | `Set_Engine_Glow` | `app/client/shiputils.h:34` | agree qwen+sonnet: what it does with them |
 | 3 | `Update` | `app/client/shortcut_range_gauge.h:22` | agree qwen+sonnet; was Unknown_6A4020: neutral (D10) |
 | 3 | `stopped` | `app/client/shortcut_range_gauge.h:24` | agree qwen+sonnet; was Unknown_6A4500: neutral (D10) |
@@ -31911,6 +31971,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Value` | `app/client/skill_ability_data_peek.h:49` | agree qwen+sonnet: describes what it does; was Peek_Value |
 | 3 | `Owner` | `app/client/skill_ability_data_peek.h:140` | agree qwen+sonnet: describes what it does |
 | 3 | `Status` | `app/client/skill_ability_data_peek.h:145` | agree qwen+sonnet: describes what it does |
+| 3 | `TooltipWidth` | `app/client/skill_ability_names.cpp:259` | agree qwen+sonnet; was Unknown_B0804C (the vote of its declaration in gd_attrb_skills.cpp) |
 | 3 | `Skill` | `app/client/skill_ability_names.h:45` | agree qwen+sonnet; was Unknown14 |
 | 3 | `Color` | `app/client/skill_ability_names.h:48` | agree qwen+sonnet; was Unknown20 |
 | 3 | `EnergyCost` | `app/client/skill_ability_names.h:49` | agree qwen+sonnet: 0x815720's 'Energy cost' |
@@ -34983,6 +35044,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Duration` | `app/shared/auxdata/delta_time.cpp:103` | agree qwen+sonnet: describes what it does |
 | 3 | `Result` | `app/shared/auxdata/delta_time.cpp:104` | agree qwen+sonnet; was Seconds: describes what it does |
 | 3 | `DeltaQueueVisitorClass` | `app/shared/auxdata/delta_visitor.cpp:6` | agree qwen+sonnet: neutral, what it does (D10) |
+| 3 | `DeltaVisitorClass::Visit_Children` | `app/shared/auxdata/delta_visitor.cpp:30` | agree qwen+sonnet: as delta.h |
 | 3 | `TreeCodecHolderClass::Holder` | `app/shared/auxdata/encode.cpp:469` | agree qwen+sonnet |
 | 3 | `Write` | `app/shared/auxdata/encode.h:52` | agree qwen+sonnet: describes what it does |
 | 3 | `Lists` | `app/shared/auxdata/encode.h:54` | agree qwen+sonnet: describes what it does |
@@ -35056,8 +35118,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:74` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:75` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Entries` | `app/shared/auxdata/unknown_changes.h:81` | agree qwen+sonnet: describes what it does |
-| 3 | `GenderNames` | `app/shared/avatar_desc.cpp:413` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
-| 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:416` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
+| 3 | `GenderNames` | `app/shared/avatar_desc.cpp:431` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
+| 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:434` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
 | 3 | `profession` | `app/shared/avatar_desc.h:75` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
 | 3 | `gender` | `app/shared/avatar_desc.h:75` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
 | 3 | `Is_Valid` | `app/shared/avatar_desc.h:87` | agree qwen+sonnet: what it does |
@@ -35388,10 +35450,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `UseLock` | `app/shared/message.h:100` | agree qwen+sonnet; was Unknown38 |
 | 3 | `Set_Internal_Server_Protocol` | `app/shared/message.h:104` | agree qwen+sonnet: the getter's pair |
 | 3 | `Server` | `app/shared/message/msgserv.h:39` | agree qwen+sonnet: what it holds |
-| 3 | `Subscription::Write` | `app/shared/message_filter.cpp:25` | agree qwen+sonnet |
-| 3 | `Subscription::Read` | `app/shared/message_filter.cpp:38` | agree qwen+sonnet |
-| 3 | `Subscription::Passes` | `app/shared/message_filter.cpp:63` | agree qwen+sonnet |
-| 3 | `Subscription::Parse` | `app/shared/message_filter.cpp:135` | agree qwen+sonnet |
+| 3 | `Subscription::Write` | `app/shared/message_filter.cpp:24` | agree qwen+sonnet |
+| 3 | `Subscription::Read` | `app/shared/message_filter.cpp:37` | agree qwen+sonnet |
+| 3 | `Subscription::Passes` | `app/shared/message_filter.cpp:62` | agree qwen+sonnet |
+| 3 | `Subscription::Parse` | `app/shared/message_filter.cpp:134` | agree qwen+sonnet |
 | 3 | `MoneyType::Units_Affordable` | `app/shared/money.cpp:37` | agree qwen+sonnet; was Divide: describes what it does |
 | 3 | `MoneyType::Units_Affordable` | `app/shared/money.cpp:49` | agree qwen+sonnet; was Divide: describes what it does |
 | 3 | `MoneyType::Get_Int` | `app/shared/money.cpp:87` | agree qwen+sonnet; was As_Int: describes what it does |
@@ -35715,7 +35777,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:13` | agree qwen+sonnet; was Unknown45A090Class: neutral (D10) |
 | 3 | `SortLevel` | `app/shared/unknown_466920.h:32` | agree qwen+sonnet: Get_Sort_Level's |
 | 3 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:136` | agree qwen+sonnet |
-| 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:644` | agree qwen+sonnet |
+| 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:652` | agree qwen+sonnet |
 | 3 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:660` | agree qwen+sonnet; was LandDecorationVertexStruct |
 | 3 | `Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:713` | agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:27` | agree qwen+sonnet |
@@ -35803,28 +35865,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BytesInFlight` | `app/wwudp/cordcon.h:197` | agree qwen+sonnet; was InFlight: +0x10 bytes sent, not acked |
 | 3 | `RateWindowStart` | `app/wwudp/cordcon.h:205` | agree qwen+sonnet; was SecondStart: +0x3C |
 | 3 | `Get_Max_Packet_Size` | `app/wwudp/cordcon.h:255` | agree qwen+sonnet; was Unknown_84FA80 |
-| 3 | `Get_Channel` | `app/wwudp/cordcon.h:269` | agree qwen+sonnet: grows Channels_ as the client does |
-| 3 | `idle` | `app/wwudp/cordcon.h:274` | agree: parameter of idle |
-| 3 | `Is_Closed` | `app/wwudp/cordcon.h:278` | agree qwen+sonnet: what it returns |
-| 3 | `Port_` | `app/wwudp/cordcon.h:282` | agree qwen+sonnet: +0x04 |
-| 3 | `OpenChannelCount` | `app/wwudp/cordcon.h:290` | agree qwen+sonnet; was OpenChannels_: +0x28 |
-| 3 | `QueuedMessageCount` | `app/wwudp/cordcon.h:294` | agree qwen+sonnet; was Queued_: +0x5C |
-| 3 | `PendingAcks` | `app/wwudp/cordcon.h:295` | agree qwen+sonnet; was AcksPending_: +0x60 |
-| 3 | `Stats_` | `app/wwudp/cordcon.h:297` | agree qwen+sonnet: +0x68 (constructor 0x85BF30) |
-| 3 | `BytesSent_` | `app/wwudp/cordcon.h:298` | agree qwen+sonnet: +0x6C |
-| 3 | `BytesResent_` | `app/wwudp/cordcon.h:299` | agree qwen+sonnet: +0x70 |
-| 3 | `BytesRead_` | `app/wwudp/cordcon.h:300` | agree qwen+sonnet: +0x74 |
-| 3 | `BytesAcked_` | `app/wwudp/cordcon.h:301` | agree qwen+sonnet: +0x78 |
-| 3 | `Resends_` | `app/wwudp/cordcon.h:302` | agree qwen+sonnet: +0x7C |
-| 3 | `DupAcks_` | `app/wwudp/cordcon.h:303` | agree qwen+sonnet: +0x80 |
-| 3 | `MessagesSent_` | `app/wwudp/cordcon.h:304` | agree qwen+sonnet: +0x84 |
-| 3 | `PacketsIn_` | `app/wwudp/cordcon.h:305` | agree qwen+sonnet: +0x88 |
-| 3 | `DatagramCounter` | `app/wwudp/cordcon.h:306` | agree qwen+sonnet; was PacketsOut_: +0x8C the datagram counter (the wire's bytes 3-4) |
-| 3 | `LastSendTime` | `app/wwudp/cordcon.h:311` | agree qwen+sonnet; was LastSend_: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s) |
-| 3 | `LastPumpTime` | `app/wwudp/cordcon.h:313` | agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_) |
-| 3 | `State` | `app/wwudp/cordcon.h:323` | agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE |
-| 3 | `CloseSeq_` | `app/wwudp/cordcon.h:324` | agree qwen+sonnet: +0xB4 |
-| 3 | `IsServer_` | `app/wwudp/cordcon.h:325` | agree qwen+sonnet: +0xB8 |
+| 3 | `idle` | `app/wwudp/cordcon.h:273` | agree: parameter of idle |
+| 3 | `Is_Closed` | `app/wwudp/cordcon.h:277` | agree qwen+sonnet: what it returns |
+| 3 | `Port_` | `app/wwudp/cordcon.h:281` | agree qwen+sonnet: +0x04 |
+| 3 | `OpenChannelCount` | `app/wwudp/cordcon.h:289` | agree qwen+sonnet; was OpenChannels_: +0x28 |
+| 3 | `QueuedMessageCount` | `app/wwudp/cordcon.h:293` | agree qwen+sonnet; was Queued_: +0x5C |
+| 3 | `PendingAcks` | `app/wwudp/cordcon.h:294` | agree qwen+sonnet; was AcksPending_: +0x60 |
+| 3 | `Stats_` | `app/wwudp/cordcon.h:296` | agree qwen+sonnet: +0x68 (constructor 0x85BF30) |
+| 3 | `BytesSent_` | `app/wwudp/cordcon.h:297` | agree qwen+sonnet: +0x6C |
+| 3 | `BytesResent_` | `app/wwudp/cordcon.h:298` | agree qwen+sonnet: +0x70 |
+| 3 | `BytesRead_` | `app/wwudp/cordcon.h:299` | agree qwen+sonnet: +0x74 |
+| 3 | `BytesAcked_` | `app/wwudp/cordcon.h:300` | agree qwen+sonnet: +0x78 |
+| 3 | `Resends_` | `app/wwudp/cordcon.h:301` | agree qwen+sonnet: +0x7C |
+| 3 | `DupAcks_` | `app/wwudp/cordcon.h:302` | agree qwen+sonnet: +0x80 |
+| 3 | `MessagesSent_` | `app/wwudp/cordcon.h:303` | agree qwen+sonnet: +0x84 |
+| 3 | `PacketsIn_` | `app/wwudp/cordcon.h:304` | agree qwen+sonnet: +0x88 |
+| 3 | `DatagramCounter` | `app/wwudp/cordcon.h:305` | agree qwen+sonnet; was PacketsOut_: +0x8C the datagram counter (the wire's bytes 3-4) |
+| 3 | `LastSendTime` | `app/wwudp/cordcon.h:310` | agree qwen+sonnet; was LastSend_: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s) |
+| 3 | `LastPumpTime` | `app/wwudp/cordcon.h:312` | agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_) |
+| 3 | `State` | `app/wwudp/cordcon.h:322` | agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE |
+| 3 | `CloseSeq_` | `app/wwudp/cordcon.h:323` | agree qwen+sonnet: +0xB4 |
+| 3 | `IsServer_` | `app/wwudp/cordcon.h:324` | agree qwen+sonnet: +0xB8 |
 | 3 | `Cord_SHA` | `app/wwudp/cordmgr.h:40` | agree qwen+sonnet: placeholder |
 | 3 | `Send_Go_Away` | `app/wwudp/cordmgr.h:176` | agree qwen+sonnet: what it sends |
 | 3 | `Release` | `app/wwudp/cordmgr.h:181` | agree qwen+sonnet: after Pump_Releases |
@@ -36011,7 +36072,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `AuxDataName::Match` | `app/shared/auxdata/name.cpp:88` |
 | probable | `AvatarClass` | `app/client/avatar.h:100` |
 | probable | `AvatarClass::Get_Avatar_Height` | `app/client/avatar.cpp:358` |
-| probable | `AvatarDescriptionClass::Add_Pairs` | `app/shared/avatar_desc.cpp:301` |
+| probable | `AvatarDescriptionClass::Add_Pairs` | `app/shared/avatar_desc.cpp:319` |
 | probable | `AvatarDescriptionClass::Get_Body_Morph_Target` | `app/shared/avatar_desc.cpp:796` |
 | probable | `AvatarDescriptionClass::Get_Head_Morph_Target` | `app/shared/avatar_desc.cpp:820` |
 | probable | `AvatarSelectionInterface` | `app/client/ui_avsel.h:64` |
@@ -36406,7 +36467,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `KVEncoderBaseClass::Push_Prefix_String` | `app/shared/kv_encoder_base.cpp:98` |
 | probable | `KVStringPairClass::Get_Value` | `app/shared/kv_pair_string.cpp:53` |
 | probable | `LandClass::Load_Prototypes` | `app/shared/unknown_474530.cpp:473` |
-| probable | `LandClass::Quantize_Normal` | `app/shared/unknown_46c730.cpp:700` |
+| probable | `LandClass::Quantize_Normal` | `app/shared/unknown_46c730.cpp:708` |
 | probable | `LegoBoneNameClass::Push_Back` | `app/common/lego_identifier.cpp:144` |
 | probable | `Level` | `app/client/skill_data_peek.h:36` |
 | probable | `LinearBuffer::Advance` | `app/shared/auxdata/linearbu.cpp:230` |

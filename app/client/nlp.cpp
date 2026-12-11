@@ -171,7 +171,7 @@ Unknown_NLPPhraseStruct *NLPLexiconClass::Find_Phrase(const char *text)
 		Unknown_NLPPhraseStruct *phrase = &Phrases[index->First + index->Count - 1];
 		for (int i = 0; i < index->Count; i++, phrase--) {
 			int len = strlen(phrase->Phrase);
-			if (_strnicmp(text, phrase->Phrase, len) == 0) {
+			if (strnicmp(text, phrase->Phrase, len) == 0) {
 				char next = text[len];
 				tolower(next);	// the client drops the result
 				if (next < 'a' || next > 'z') {

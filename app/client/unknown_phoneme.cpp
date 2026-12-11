@@ -207,7 +207,7 @@ int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, 
 		PhonemeGroupStruct *group = &PhonemeGroups[Unknown_BE8570[letter].First + count - 1];	// NAME 3 agree qwen+sonnet
 		for (int i = 0; i < Unknown_BE8570[letter].Count; i++, group--) {
 			int len = strlen(group->Text);
-			if (_strnicmp(text, group->Text, len) == 0) {
+			if (strnicmp(text, group->Text, len) == 0) {
 				shapes[0] = group->Shapes[0];
 				shapes[1] = group->Shapes[1];
 				return(len);
