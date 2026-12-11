@@ -896,7 +896,7 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 
 
 
-// NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
+// 0x50F1B0
 void MainViewClass::Update(CameraClass *camera, bool under)
 {
 	WWPROFILE("MainView::Update");
@@ -1051,7 +1051,11 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 		}
 		for (int k = 0; k < 4; k++) {
 			Vector4 color = Orbitals->Get_Light_Color(k);
-			Vector3 offset = Orbitals->Get_Light_Offset(k);
+			const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);  // NAME 2 builder
+			Vector3 offset;  // NAME 2 builder
+			offset[0] = light_offset[0];
+			offset[1] = light_offset[1];
+			offset[2] = light_offset[2];
 			Vector3 dir;
 			switch (k) {
 			case 0: dir = sun; break;
@@ -1060,13 +1064,14 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			case 3: dir = -view; break;
 			}
 			bool add = false;
-			if (color.Length2() > 0.0001f) {
+			if (color[0] * color[0] + color[1] * color[1] +
+					color[2] * color[2] + color[3] * color[3] > 0.0001f) {
 				Unknown144[k]->Set_Diffuse(Vector3(color.X, color.Y, color.Z));
 				Unknown144[k]->Set_Intensity(color.W);
 				add = (k != 0);
 			}
 			dir.Normalize();
-			if (offset.Length2() > 0.0001f) {
+			if (offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2] > 0.0001f) {
 				Vector3 side;		// the offset in the frame of dir and two perpendiculars
 				Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);
 				if (side.Length2() < 0.0001f) {
@@ -1076,7 +1081,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 				Vector3 up;
 				Vector3::Cross_Product(dir, side, &up);
 				up.Normalize();
-				Matrix3D frame;	frame.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));
+				Matrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));  // NAME 2 builder
 				dir = dir + frame * offset;
 				dir.Normalize();
 			}
@@ -1107,11 +1112,6 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 #include "shared/auxdata/delta_string.h"
 #include "shared/auxdata/aux_buff.h"			// (Type_Name(int) for DeltaTemplate<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
 #include "ui_chat_panel.h"	// ChatPanelInterface (SClient +0x127C): the main view's 0x512400 calls 0x563910, reads +0x118
-
-
-
-
-
 
 
 
