@@ -18956,6 +18956,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `inset` | `app/client/html/htmlview.cpp:829` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:893` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:971` | builder |
+| 2 | `bytes` | `app/client/html/htmlview.cpp:979` | builder: first byte of the image data |
 | 2 | `for` | `app/client/html/htmlview.cpp:1034` | builder |
 | 2 | `item` | `app/client/html/htmlview.cpp:1035` | builder |
 | 2 | `pad` | `app/client/html/htmlview.cpp:1040` | builder |
