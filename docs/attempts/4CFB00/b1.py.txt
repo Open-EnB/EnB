@@ -1,0 +1,60 @@
+HYPOTHESIS = ("0x4CFB00 Visit_Binary<int>: the client's fail 1 is a copy of fail 3's cleanup (right inline + left inline), "
+              "not the end's (left ~RefCountPtr called): so all three failures are early returns; the return form's "
+              "extra inline dtor sites spend the budget that sends ExprMathEvalClass's ctor out of line. Measure the "
+              "return form on today's tree and its expression variants")
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+TOK = "\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+CB = "\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+CONST = "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+RET = "\tif (m_result == NULL) {\n\t\treturn;\n\t}\n"
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+def ret_form(tok=TOK, cb=CB, const=CONST, left_test=RET, right_test=RET, third=RET, tail=""):
+    return f("\tnode->Get_Left()->Accept(this);\n" + left_test +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + right_test +
+             "\tright = m_result;\n" + tok + cb + third +
+             "\tif (m_result->Is_Constant()) {\n" + const +
+             "\t}\n" + tail +
+             "}\n")
+
+
+FORMS = {
+    'nop': [NOP],
+    'r0_ret': ret_form(),
+    'r1_ret_end': ret_form(tail="\treturn;\n"),
+    'r2_tok_inline': ret_form(tok="", cb="\tm_result = m_factory->Create_Binary(node->Get_Token().Text.c_str(), left, right);\n"),
+    'r3_noncast': ret_form(const="\t\tm_result = Create_NEW(new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"),
+    'r4_value_local': ret_form(const="\t\tT value = m_result->Evaluate(NULL);\n"
+                                     "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(value));\n"),
+    'r5_not': ret_form(left_test="\tif (!m_result) {\n\t\treturn;\n\t}\n", right_test="\tif (!m_result) {\n\t\treturn;\n\t}\n",
+                       third="\tif (!m_result) {\n\t\treturn;\n\t}\n"),
+}
+
