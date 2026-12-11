@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4938 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13883 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16211 | 4207 |
+| 2 | one namer's description of what it is or does | 13885 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16208 | 4206 |
 
 ## For review (score 3 and below)
 
@@ -8521,14 +8521,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/client/ui_inv.cpp:477` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:496` | untagged neutral name |
 | 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:500` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/ui_inv.cpp:504` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_5A00C0` | `app/client/ui_inv.cpp:541` | neutral |
 | 1 | `InventoryInterface::Unknown_5A03B0` | `app/client/ui_inv.cpp:600` | neutral |
 | 1 | `InventoryInterface::Unknown_5A0450` | `app/client/ui_inv.cpp:627` | neutral |
 | 1 | `Unknown_688850` | `app/client/ui_inv.cpp:641` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_5A05B0` | `app/client/ui_inv.cpp:651` | neutral |
+| 1 | `Unknown_44` | `app/client/ui_inv.cpp:653` | untagged neutral name |
 | 1 | `Unknown_685500` | `app/client/ui_inv.cpp:670` | untagged neutral name |
-| 1 | `InventoryInterface::Unknown_5A06C0` | `app/client/ui_inv.cpp:676` | neutral |
 | 1 | `Unknown20` | `app/client/ui_inv.cpp:762` | untagged neutral name |
 | 1 | `Unknown1298` | `app/client/ui_inv.cpp:810` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/ui_inv.cpp:810` | untagged neutral name |
@@ -8568,8 +8567,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `event` | `app/client/ui_inv.h:68` | neutral |
 | 1 | `arg` | `app/client/ui_inv.h:68` | neutral |
 | 1 | `Unknown_5A05B0` | `app/client/ui_inv.h:68` | untagged neutral name |
-| 1 | `gadget` | `app/client/ui_inv.h:69` | neutral |
-| 1 | `Unknown_5A06C0` | `app/client/ui_inv.h:69` | untagged neutral name |
 | 1 | `gadget` | `app/client/ui_inv.h:70` | neutral: parameter of Handle_Drop |
 | 1 | `slot` | `app/client/ui_inv.h:71` | neutral |
 | 1 | `Unknown_5A0D00` | `app/client/ui_inv.h:71` | untagged neutral name |
@@ -22093,6 +22090,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `kind` | `app/client/ui_inv.h:51` | builder: parameter of InventoryInterface |
 | 2 | `num_items` | `app/client/ui_inv.h:67` | builder: the FAIL_IFs |
 | 2 | `num_slots` | `app/client/ui_inv.h:67` | builder: the FAIL_IFs |
+| 2 | `Try_Drop` | `app/client/ui_inv.h:69` | builder; was Unknown_5A06C0 |
+| 2 | `gadget` | `app/client/ui_inv.h:69` | builder: parameter of Try_Drop |
 | 2 | `inv_gadget` | `app/client/ui_inv.h:71` | builder: the FAIL_IF's |
 | 2 | `Is_Busy` | `app/client/ui_inv.h:73` | what it returns |
 | 2 | `Kind` | `app/client/ui_inv.h:75` | what it chooses |
