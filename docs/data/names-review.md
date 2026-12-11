@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6015 | 25 |
-| 2 | one namer's description of what it is or does | 13536 | 2925 |
+| 2 | one namer's description of what it is or does | 13549 | 2925 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4217 |
 
 ## For review (score 3 and below)
@@ -29354,9 +29354,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pos` | `app/shared/unknown_474530.cpp:648` | builder |
 | 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:659` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
 | 2 | `scale` | `app/shared/unknown_474530.cpp:749` | after what it does |
-| 2 | `xv` | `app/shared/unknown_474530.cpp:956` | builder |
-| 2 | `yv` | `app/shared/unknown_474530.cpp:957` | builder |
-| 2 | `zv` | `app/shared/unknown_474530.cpp:958` | builder |
+| 2 | `x` | `app/shared/unknown_474530.cpp:921` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:922` | builder: wrapped patch y coordinate |
+| 2 | `geometry` | `app/shared/unknown_474530.cpp:931` | builder: source transform for this decoration |
+| 2 | `shadow` | `app/shared/unknown_474530.cpp:932` | builder: transform aligned to the terrain normal |
+| 2 | `x` | `app/shared/unknown_474530.cpp:934` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:935` | builder: wrapped patch y coordinate |
+| 2 | `xv` | `app/shared/unknown_474530.cpp:953` | builder |
+| 2 | `yv` | `app/shared/unknown_474530.cpp:954` | builder |
+| 2 | `zv` | `app/shared/unknown_474530.cpp:955` | builder |
+| 2 | `nv` | `app/shared/unknown_474530.cpp:968` | builder: vertex count for this patch |
+| 2 | `ni` | `app/shared/unknown_474530.cpp:969` | builder: index count for this patch |
+| 2 | `records` | `app/shared/unknown_474530.cpp:970` | builder: patch records receiving the mesh buffers |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:977` | builder: locks the tree vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:984` | builder: locks the tree index buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1004` | builder: locks the shadow vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1011` | builder: locks the shadow index buffer for writing |
 | 2 | `type` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `ini` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `name` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |

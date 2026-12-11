@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-114 entries in 70 files.
+113 entries in 70 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -112,7 +112,6 @@ edit the comments in the code, not this file.
 | `app/shared/unknown_46c730.cpp:1175` | `LandClass::Unknown_473290` | marker | NOT EXACT 0x472F80: literal (13 masked rows: the direction loop's x87 stack, the client copies nz and ny where ours copies w.Y and exchanges w.X; attempts.csv 0x472F80) |
 | `app/shared/unknown_474530.cpp:154` | `LandPatchClass::Build_Vertices` | marker | NOT EXACT 0x474790: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before; i and xi stepped together in the for (i++, xi++: 7 -> 4 rows, SR6); attempts.csv 0x474790) |
 | `app/shared/unknown_474530.cpp:210` | `LandClass::Render` | marker | NOT EXACT: written from the pseudocode (0x474B30); VIDTEST's land scene runs it (D101). The world transforms are the client's Set_Transform(D3DTS_WORLD, identity) (its ??_H arrays and the flags' and ~WORLD_IDENTITY \| WORLD_CHANGED), not Set_World_Identity. From the client's bytes (PT5, 2026-11-20; masked residue 2279 -> 261, frame 0x33C as the client): the static sea list default-constructed (Vect... |
-| `app/shared/unknown_474530.cpp:799` | `LandClass::Build_Decorations` | marker | NOT EXACT 0x47A2F0: 0 masked rows, 66 raw rows (attempts.csv 0x47A2F0): the client's RefCountPtr form (0x47A2F0 = VIDTEST 0x416170); the record loop on its own counter p gives the client's [ptr + IV], and pre-initializing xv/yv/zv from shadow's basis vectors with in-place q.Rotate_Vector(v, &v) eliminates all 5 x87 masked rows (AG6 2026-12-09: 5 -> 0 masked, 75 -> 66 raw, 2285/2285 rows, 153/153 r... |
 | `app/shared/unknown_499180.cpp:19` | `Unknown_4991F0` | marker | NOT EXACT: x87 operand order (masked residue 2, registers only: the divisor's first product loads (*RayDirection)[0] and multiplies by PlaneNormal[0] at 0x4992D3, the client the other way round; equal values); every sum's association and every other load is the client's; attempts.csv 0x4991F0 @0x4991F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05... |
 | `app/wwudp/cordcon.cpp:270` | `CordCon::openc` | mention | NOT EXACT (residue 45): the client opens odd channels, the server even ones: the unused one written least recently, the search going on from where it stopped after two more are made. The start code and dead test are the client's (two movs, sete / test cl, 1 threaded on IsServer_'s flags); left: the client loads the channel base after the loop guard, strides i*4. |
 | `app/wwudp/cordcon.cpp:517` | `CordCon::write` | mention | NOT EXACT: frame (explain.py, 0x38 against 0x3C; behaviour the client's, FN 2026-12-04): the message in 200-byte records, one sequence number each. |

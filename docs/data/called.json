@@ -273,6 +273,9 @@
 "??0WriteLockClass@IndexBufferClass@@QAE@PAV1@@Z": [
 "0x951160"
 ],
+"??0WriteLockClass@VertexBufferClass@@QAE@PAV1@@Z": [
+"0x94F030"
+],
 "??0Wstring@@QAE@ABV0@@Z": [
 "0x8B5E30"
 ],
@@ -440,6 +443,9 @@
 ],
 "??1WriteLockClass@IndexBufferClass@@QAE@XZ": [
 "0x9511D0"
+],
+"??1WriteLockClass@VertexBufferClass@@QAE@XZ": [
+"0x94F090"
 ],
 "??1Wstring@@QAE@XZ": [
 "0x8B5EC0"
@@ -689,6 +695,9 @@
 ],
 "?Collide@CollisionMath@@SA_NABVOBBoxClass@@ABVVector3@@ABVTriClass@@1PAUCastResultStruct@@@Z": [
 "0x8CCBE0"
+],
+"?Compute_CRC@VertexMaterialClass@@ABEKXZ": [
+"0x92ED00"
 ],
 "?Compute_Ortho_Projection@TexProjectClass@@QAE_NPAVRenderObjClass@@ABVVector3@@MM@Z": [
 "0x93DB90"
@@ -1043,6 +1052,9 @@
 ],
 "?Get_Shader@LineGroupClass@@QAE?AVShaderClass@@XZ": [
 "0x97BAC0"
+],
+"?Get_Shader@MeshMatDescClass@@QBE?AVShaderClass@@HH@Z": [
+"0x946FD0"
 ],
 "?Get_Shader@PointGroupClass@@QAE?AVShaderClass@@XZ": [
 "0x954890"
