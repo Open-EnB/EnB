@@ -1836,7 +1836,7 @@ float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
 
 
 
-float Unknown_7ADF80(const Vector2 &p, const Vector2 &a, const Vector2 &b);	// external: 0x7ADBC2 calls it through the thunk 0x414F51
+float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b);	// external: 0x7ADBC2 calls it through the thunk 0x414F51	// NAME 2 builder [p 2, a 2, b 2]; was Unknown_7ADF80
 // The distance of p from the line a-b (the 2D cross product's side in *side), or from a when a == b
 static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// device (D302): inline-helper, holds 0x7AD850 0x7ADF80 0x577940 (written out at its one site, DV1)	// NAME 3 agree qwen+sonnet [p 2, a 2, b 2, side 2]; was Unknown_Distance: what it computes
 {
@@ -1847,7 +1847,7 @@ static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const V
 		*side = 0.0f;
 		return(Vector2(p.X - a.X, p.Y - a.Y).Length());
 	}
-	*side = Unknown_7ADF80(p, a, b);
+	*side = Line_Side(p, a, b);
 	return(fabs(*side / len));
 }
 
@@ -1927,7 +1927,7 @@ void GalaxyMapRenderGateClass::Unknown_7AD850(const Vector3 &point)
 }
 
 // 0x7ADF80: the 2D cross product of p - b and a - b (called, not inlined)
-float Unknown_7ADF80(const Vector2 &p, const Vector2 &a, const Vector2 &b)	// NAME 1: what it computes
+float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b)	// NAME 2 builder [p 2, a 2, b 2]; was Unknown_7ADF80: what it computes
 {
 	return((a.Y - b.Y) * (p.X - b.X) - (p.Y - b.Y) * (a.X - b.X));
 }
