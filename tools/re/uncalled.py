@@ -358,6 +358,7 @@ def run(args):
             elif g == s and tgt in tt:
                 refs[g].append(('self-call', site, s))
     sites = reloc_sites(img)
+    reloc_set = set(sites)
     text_s, text_e, _ = img.section('.text')
     for site in sites:
         try:
@@ -534,8 +535,16 @@ def run(args):
         null2[b][1] += 1
         null2[b][0] += bool(best_hosts(s, local_hosts(s) - callers))
     rate = {b: (h / n if n else 1.0) for b, (h, n) in null.items()}
+    # null 3: the global search for called functions (3+ weighty tokens), their own callers removed
+    null3 = [0, 0]
+    for s in rng.sample([x for x in called_fns if len(heavy(toks[x])) >= 3], 1500):
+        callers = {r[2] for r in refs.get(s, [])}
+        null3[1] += 1
+        null3[0] += bool(best_hosts(s, global_hosts(s, toks[s]) - callers - local_hosts(s)))
     log.append('null (displaced neighbourhood, uncalled bodies): ' + ', '.join(
         '%s %d/%d %.1f%%' % (b, null[b][0], null[b][1], 100 * rate[b]) for b in sorted(null)))
+    log.append('null 3 (global search, called functions with 3+ weighty tokens, callers and neighbourhood '
+               'removed; upper bound): %d/%d %.1f%%' % (null3[0], null3[1], 100.0 * null3[0] / max(null3[1], 1)))
     log.append('null 2 (called functions vs their neighbourhood minus callers; upper bound, some are inlined too): '
                + ', '.join('%s %d/%d %.1f%%' % (b, h, n, 100 * h / max(n, 1)) for b, (h, n) in sorted(null2.items())))
 
@@ -549,15 +558,63 @@ def run(args):
     objdirs = args.objs or [os.path.join(main_tree(), 'build', lib, 'obj') for lib in ('app', 'wlib', 'wnet')]
     ocalls, owhere = object_calls([d for d in objdirs if os.path.isdir(d)])
 
-    rows = []
+    rows, integrity = [], []
+    tb = img.data[img.section('.text')[2]:img.section('.text')[2] + text_e - text_s]
+
+    def phantom_site(s):
+        want = {s} | set(inv.get(s, []))
+        for m in re.finditer(rb'[\xE8\xE9]', tb):
+            o = m.start()
+            if o + 5 <= len(tb) and (text_s + o + 5 + struct.unpack_from('<i', tb, o + 1)[0]) & 0xFFFFFFFF in want \
+                    and text_s + o not in tt:
+                return 'E8/E9 byte at 0x%X inside 0x%X %s' % (text_s + o, owner(text_s + o), label(owner(text_s + o)))
+        hits = img.dword_refs(want)
+        hits.update(img.data_refs(want))
+        for v, where in hits.items():
+            return 'dword at 0x%X%s' % (where[0], ' (no reloc)' if where[0] not in reloc_set else '')
+        return 'unaligned .rdata / .data dword'
+
+    ea_root = args.ea
+    ea_files = collections.defaultdict(list)
+    if ea_root and os.path.isdir(ea_root):
+        for dp, _, fs in os.walk(ea_root):
+            for f in fs:
+                if f.lower().endswith(('.cpp', '.h', '.inl')):
+                    ea_files[f.lower()].append(os.path.join(dp, f))
+    ea_stats = collections.Counter()
+
+    def ea_check(rel, m):
+        """For a file of ours with an end-of-file `// EnB:` block (EA-derived): EA's calls of M in its same-named
+        files, outside definitions."""
+        if not rel or not m or not os.path.exists(os.path.join(ROOT, rel)):
+            return ''
+        if not any(l.startswith('// EnB:') for l in file_lines(ROOT, rel)[-400:]):
+            return ''
+        ea_stats['ea-derived'] += 1
+        base = os.path.splitext(os.path.basename(rel))[0].lower()
+        paths = ea_files.get(base + '.cpp', []) + ea_files.get(base + '.h', [])
+        if not paths:
+            ea_stats['no EA file'] += 1
+            return 'EA-derived; no %s.cpp in EA; ' % base
+        pat = re.compile(r'(?<![\w:])%s\s*\(' % re.escape(m))
+        n = 0
+        for pth in paths:
+            with open(pth, encoding='latin-1') as f:
+                for line in f:
+                    if pat.search(line.split('//')[0]) and not re.match(r'^[\w\s\*&<>:,]*\b%s\s*\(' % re.escape(m), line):
+                        n += 1
+        ea_stats['EA calls' if n else 'EA uncalled too'] += 1
+        return 'EA-derived; EA %s: %s; ' % (base, '%d call lines (heuristic)' % n if n else 'no call either')
+
     for s in sorted(U | fx1):
         c, m = member(s)
         sym = names.get(s, {}).get('symbol') or ''
         row = dict(address='0x%X' % s, size=size(s), name=label(s), symbol=sym, file=file_of.get(s, ''),
-                   status=status(s), verdict='', lead='', hosts='', evidence='', lead_bytes=0, host_bytes=0, thunk=bool(inv.get(s)))
+                   status=status(s), verdict='', lead='', hosts='', evidence='', lead_bytes=0, host_bytes=0, weighty=0, thunk=bool(inv.get(s)))
         body = toks.get(s) or []
         hc = len(heavy(body))
         b = bucket(hc)
+        row['weighty'] = hc
         if s not in U:
             r = refs[s][0]
             frm = r[2]
@@ -567,7 +624,7 @@ def run(args):
             rows.append(row)
             continue
         if s not in fx1:
-            row['evidence'] = 'FX1 counted a raw-byte false reference; '
+            row['evidence'] = 'FX1 counted a raw-byte false reference (%s); ' % phantom_site(s)
         hits = []
         if body and len(body) <= MAX_BODY:
             hits = best_hosts(s, local_hosts(s))
@@ -622,7 +679,10 @@ def run(args):
             continue
         row['verdict'] = 'dead'
         oc = ocalls.get(sym, []) if sym else []
-        if oc:
+        if oc and any(status(by_symbol.get(f)) == 'exact' for _, f in oc if by_symbol.get(f)):
+            integrity.append(s)     # an exact caller of ours calls it, the client's does not: a missed reference
+            row['evidence'] += 'INTEGRITY: our exact caller %s calls it; ' % oc[0][1]
+        elif oc:
             frm = oc[0][1]
             va = by_symbol.get(frm)
             row['lead'] = 'ours-calls'
@@ -638,14 +698,30 @@ def run(args):
             text = file_lines(ROOT, rel)
             hit = [n for n, line in enumerate(text, 1) if pat.search(line.split('//')[0]) and
                    abs(n - defs[s][1]) > 2]
-            if hit:
+            for n in hit:
+                caller = next((int(mm.group(1), 16) for mm in (ADDR_LINE.match(text[k]) for k in range(n - 1, -1, -1))
+                               if mm), None)
+                if caller is None or status(caller) == 'exact':
+                    continue        # an exact caller has the client's bytes: our call is one VC6 inlines too
                 row['lead'] = 'ours-calls'
-                row['evidence'] += 'our %s:%d calls %s; ' % (rel, hit[0], m)
+                row['hosts'] = '0x%X' % caller
+                row['lead_bytes'] = not_exact_bytes(caller)
+                row['host_bytes'] = size(caller)
+                row['evidence'] += 'our %s:%d calls %s from not-exact 0x%X; ' % (rel, n, m, caller)
+                break
+            else:
+                if hit:
+                    row['evidence'] += 'our %s:%d names %s in an exact caller (inlined there as in the client); ' % (
+                        rel, hit[0], m)
+        if row['verdict'] == 'dead':
+            ea = ea_check(row['file'], m)
+            if ea:
+                row['evidence'] += ea
         if not row['evidence']:
             row['evidence'] = 'no reference, no inline copy, no twin (%d tokens, %d weighty)' % (len(body), hc)
         rows.append(row)
 
-    cols = ['address', 'size', 'name', 'symbol', 'file', 'status', 'verdict', 'lead', 'hosts', 'lead_bytes', 'host_bytes',
+    cols = ['address', 'size', 'name', 'symbol', 'file', 'status', 'verdict', 'lead', 'hosts', 'lead_bytes', 'host_bytes', 'weighty',
             'thunk', 'evidence']
     with open(os.path.join(out, 'uncalled.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\t'.join(cols) + '\n')
@@ -655,15 +731,22 @@ def run(args):
     per = collections.defaultdict(list)
     for r in leads:
         per[r['file'] or '?'].append(r)
+    def hostsum(rs, key):
+        seen = {}
+        for r in rs:
+            seen.setdefault(r['hosts'].split(' ')[0] if r['hosts'] else r['address'], r[key])
+        return sum(seen.values())
+
     def rank(rs):
-        # not-exact bytes of the hosts first (the rewrite lever), then D302 devices to remove, then host bytes
-        return (-sum(r['lead_bytes'] for r in rs), -sum(r['lead'] == 'device' for r in rs),
-                -sum(r['host_bytes'] for r in rs))
+        # not-exact bytes of the hosts (each host once) first, the rewrite lever; then D302 devices; then bodies
+        # with 3+ weighty tokens (a getter compiles alike called or spelled); then host bytes
+        return (-hostsum(rs, 'lead_bytes'), -sum(r['lead'] == 'device' for r in rs),
+                -sum(r['weighty'] >= 3 for r in rs), -hostsum(rs, 'host_bytes'))
     order = sorted(per, key=lambda k: rank(per[k]) + (k,))
     with open(os.path.join(out, 'leads.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('file\tfile_bytes\t' + '\t'.join(cols) + '\n')
         for k in order:
-            fb = sum(r['lead_bytes'] for r in per[k])
+            fb = hostsum(per[k], 'lead_bytes')
             for r in sorted(per[k], key=lambda r: rank([r])):
                 f.write('%s\t%d\t' % (k, fb) + '\t'.join(str(r[c]).replace('\t', ' ') for c in cols) + '\n')
 
@@ -679,6 +762,12 @@ def run(args):
     vc = collections.Counter(r['verdict'] for r in rows)
     log.append('by verdict: ' + ', '.join('%s %d' % kv for kv in vc.most_common()))
     lc = collections.Counter(r['lead'] for r in rows if r['lead'])
+    log.append('integrity: %d uncalled functions an exact caller of ours calls in our objects (should be 0)%s' % (
+        len(integrity), (': ' + ' '.join('0x%X' % x for x in integrity[:10])) if integrity else ''))
+    log.append('inlined by the global search (outside the neighbourhood): %d' % sum(
+        1 for r in rows if r['verdict'] == 'inlined' and 'global ' in r['evidence']))
+    log.append('EA check of dead rows: ' + (', '.join('%s %d' % kv for kv in ea_stats.most_common()) or
+                                             'no dead row in an EA-derived file (end-of-file // EnB: block)'))
     log.append('leads: ' + ', '.join('%s %d' % kv for kv in lc.most_common()) + ' in %d files' % len(per))
     sc = collections.Counter((r['verdict'], r['status']) for r in rows)
     log.append('by status: ' + ', '.join('%s %d' % kv for kv in collections.Counter(
@@ -695,6 +784,7 @@ def main(argv=None):
     ap.add_argument('--objs', nargs='*', help='object folders (default: the main tree\'s build/{app,wlib,wnet}/obj)')
     ap.add_argument('--no-cache', action='store_true')
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--ea', default=r'C:\EnBDevelopment\EA', help='EA reference tree (dead rows of EA-derived files)')
     a = ap.parse_args(argv)
     _, log = run(a)
     for line in log:
