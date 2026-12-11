@@ -405,7 +405,7 @@ CockpitInterface::~CockpitInterface()
 	REF_PTR_RELEASE(Scan);
 	REF_PTR_RELEASE(UnknownDC);
 	IncapacitanceDialog = NULL;
-	for (std::list<FontSys *>::iterator it = DamageEffects.begin(); it != DamageEffects.end(); it++) {
+	for (std::list<FontSys *>::iterator it = DamageEffects.begin(); it != DamageEffects.end(); it++) {	// NAME 2 builder
 		(*it)->Remove();
 		(*it)->Release_Ref();
 	}
@@ -1900,7 +1900,7 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 // 0x583F70: the effects that have finished, removed
 void CockpitInterface::Unknown_583F70()
 {
-	std::list<FontSys *>::iterator it = DamageEffects.begin();
+	std::list<FontSys *>::iterator it = DamageEffects.begin();	// NAME 2 builder
 	while (it != DamageEffects.end()) {
 		RenderObjClass *effect = *it;
 		if (effect->Is_Complete()) {

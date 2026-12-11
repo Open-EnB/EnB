@@ -206,7 +206,7 @@ void BridgeInterface::Lose_Control()
 // 0x53B7A0
 void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 {
-	RefCountPtr<SceneClass> scene = Scene;
+	RefCountPtr<SceneClass> scene = Scene;	// NAME 2 builder: the scene the bridge leaves meanwhile
 	if (Scene) {
 		Set_Scene(RefCountPtr<SceneClass>());
 	}
@@ -261,7 +261,7 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 // sits on its 'main_chair' bone. The gadgets' flashes are listened to only while in a scene, and the race's bridge
 // sounds play only there.
 // 0x53BBC0
-void BridgeInterface::Set_Scene(const RefCountPtr<SceneClass> &scene)
+void BridgeInterface::Set_Scene(const RefCountPtr<SceneClass> &scene)	// NAME 2 builder [scene 2]
 {
 	if (Scene.Peek() == scene.Peek()) return;
 	RenderObjClass *bridge = Mesh->InterfaceMesh;

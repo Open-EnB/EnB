@@ -37,7 +37,7 @@ public:
 	void Set_Cursor(int cursor);						// 0x66B170 (FAIL_IF '!PIPScene' l.147, '!PIPScene->Peek_Client()', '!mouse': the software mouse's cursor)  // NAME 3 agree qwen+sonnet [cursor 1 neutral]: what it does / tsk_login.h's
 
 	PIPSceneClass *PIPScene;							// +0x30 (G_ASSERT 'PIPScene')  // NAME 2 builder: the assert's
-	RefCountPtr<RenderObjClass> Unknown34;				// +0x34 (released by the destructor; nothing here sets it; the constructor's unwind 0xABDB18 destroys it through ~RefCountPtr<RenderObjClass> 0x40E2D2)
+	RefCountPtr<RenderObjClass> Unknown34;				// +0x34 (released by the destructor; nothing here sets it; the constructor's unwind 0xABDB18 destroys it through ~RefCountPtr<RenderObjClass> 0x40E2D2)	// NAME 1 neutral: only released, never set here
 	Vector2 Position;									// +0x38 (the pointer in the viewport, in its pixels from the top left; 0x53F9E0 hands it to 0x7A72C0 by value)  // NAME 3 agree qwen+sonnet: what slot +0x30 stores
 	Vector2 WrapPosition;								// +0x40 (Position when the pointer was wrapped)  // NAME 3 agree qwen+sonnet: what slot +0x30 stores
 	bool WrapPointer;									// +0x48 (the derived gadgets set it: the pointer wraps at the window's edges, Position kept outside the rectangle too)  // NAME 3 agree qwen+sonnet: what slot +0x30 does with it
