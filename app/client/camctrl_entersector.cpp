@@ -12,7 +12,7 @@
 #include "..\main\unknown_4441e0.h"
 
 static Vector3 Offset_Scale(50.0f, 1.25f, 1.25f);	// NAME 3 agree qwen+sonnet; was Unknown_BE8688: neutral (D10): the offset's scale (initialiser 0x7934F0)
-static const float Angle_Spread = 0.3f * WWMATH_PI;		// NAME 3 agree qwen+sonnet; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees)
+// (the angle spread 0.3 pi, 0xB04CBC, is a local const in 0x793740: the client holds it as a COMDAT after the vtable)
 
 // @0x793520
 EnterSectorCameraControllerClass::EnterSectorCameraControllerClass(SpaceClientClass *client) :
@@ -74,7 +74,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 		return;
 	}
 	Matrix3D tm = Get_Client()->Get_Avatar()->Unknown_28(true);	// NAME 2 builder: the avatar's transform
-	float angle = (The_Camera_Random.Get_Float() - 0.5f) * Angle_Spread;
+	const float Angle_Spread = 0.3f * WWMATH_PI;	float angle = (The_Camera_Random.Get_Float() - 0.5f) * Angle_Spread;	// NAME 3 agree qwen+sonnet; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees) [angle 2]
 	if (The_Camera_Random.Get_Float() > 0.5f) {
 		angle += WWMATH_PI;
 	}
@@ -95,7 +95,7 @@ void EnterSectorCameraControllerClass::Unknown_793740()
 ** The object 0x7934E0-0x79390F: after camctrl_emote.cpp's <string> initialiser 0x7934C0, starting with this file's
 ** initialiser of Offset_Scale 0x7934F0 (a file-scope Vector3: its $E is emitted before the functions), ending with
 ** <string>'s initialiser 0x7938F0. Its own __FILE__ 0xB9E330 (e:\build\beta\G\app\Client\camctrl_entersector.cpp,
-** FAIL_IF l.73). 0xB04CBC is the angle's spread (0.3 pi). 0x793740 builds the offset (distance, c d, s d) and
+** FAIL_IF l.73). 0xB04CBC is the angle's spread (0.3 pi), a COMDAT after the vtable (a named static would precede it). 0x793740 builds the offset (distance, c d, s d) and
 ** scales it by Offset_Scale (Vector3::Scale; the separate-component forms are further off). Its transform's avatar
 ** and its target id read Client through the inline CameraControllerClass::Get_Client (no client address; FX4's
 ** file-static stand-in until 2026-12-02) and the id through ClientClass::Get_Avatar_ID(): only the two
