@@ -136,10 +136,10 @@ void DynamicWindowClass::Set_Center(Vector2 &center)
 	position.Y += size.Y * 0.5f;
 
 	static Vector2 screen_size(640.0f, 480.0f);
-	static float left = WINDOW_MARGIN - screen_size.X * 0.5f;
-	static float right = screen_size.X * 0.5f - WINDOW_MARGIN;
-	static float top = screen_size.Y * 0.5f - WINDOW_MARGIN;
-	static float bottom = WINDOW_MARGIN - screen_size.Y * 0.5f;
+	static float left = WINDOW_MARGIN - screen_size.X * 0.5f;	// NAME 2 builder
+	static float right = screen_size.X * 0.5f - WINDOW_MARGIN;	// NAME 2 builder
+	static float top = screen_size.Y * 0.5f - WINDOW_MARGIN;	// NAME 2 builder
+	static float bottom = WINDOW_MARGIN - screen_size.Y * 0.5f;	// NAME 2 builder
 
 	if (position.X < left) {
 		position.X = left;
