@@ -5,16 +5,6 @@
 #include <string.h>
 #include "..\..\wwlib\nstrdup.h"
 
-ConnectionClass::ConnectionClass()
-{
-	Unknown04 = true;
-}
-
-
-ConnectionClass::~ConnectionClass()
-{
-}
-
 // The header Receive_Packet reads (0xBE8EA0).
 static PacketHeaderClass Header;
 
@@ -43,7 +33,17 @@ static unsigned long Local_IP = 0xFFFFFFFF;	// 0xBA82A8 (host order; 0 when the 
 
 static unsigned short Next_Probe_Port = 3500;	// 0xBA82AC: the next port the manager factory probes  // NAME 3 agree qwen+sonnet; was Next_Port: what it holds
 
+// 0x820F90 / 0x820FE0: after the statics (Network_INI's initialiser 0x820F30 and atexit destructor 0x820F60
+// come first in the client)
+ConnectionClass::ConnectionClass()
+{
+	Unknown04 = true;
+}
 
+
+ConnectionClass::~ConnectionClass()
+{
+}
 
 
 

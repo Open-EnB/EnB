@@ -87,31 +87,13 @@ ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client)
 	return(0);
 }
 
-// 0x831950: three rows of four comma-separated floats
-void Parse_Matrix(Matrix3D &transform, const char *text)	// NAME 3 agree qwen+sonnet [transform 1 neutral, text 1 neutral]; was Unknown_831950: neutral (D10) / what 0x7251C0 passes
-{
-	char *lasts = 0;
-	char buffer[128];
-	strcpy(buffer, text);
-	char *next = buffer;
-	for (int row = 0; row < 3; row++) {
-		Vector4 v;
-		char *token = strtok_r(next, ",", &lasts);
-		next = 0;
-		v.X = (float)atof(token);
-		v.Y = (float)atof(strtok_r(0, ",", &lasts));
-		v.Z = (float)atof(strtok_r(0, ",", &lasts));
-		v.W = (float)atof(strtok_r(0, ",", &lasts));
-		transform[row] = v;
-	}
-}
-
 /*
 ** Notes (reconstruction)
 **
 ** The object after circbuff.cpp (0x830B60-0x830FA0 area), client 0x831340-0x831A6F: ClientClass's item templates
 ** (client.h's ItemTemplateClass, the entries ITEM_BASE 37 adds to ClientClass +0xC94 and the 'Null Item' client.cpp
-** adds), their lookup 0x8318B0 and 0x831950 (cbasset.ini's Mount transform). No __FILE__ or RTTI in the window: the
-** file name is PROVISIONAL (D137). 0x8316B0 is the compiler's atexit destructor of the constructor's static
+** adds), their lookup 0x8318B0 (0x831950, cbasset.ini's Mount transform, is unknown_831950.cpp's). No __FILE__ or RTTI in the window: the
+** file name is PROVISIONAL (D137). 0x831920 (after Find_Item_Template) is <string>'s guarded ctype<unsigned short>::id
+** destructor registration, the object's last code. 0x8316B0 is the compiler's atexit destructor of the constructor's static
 ** INIClass (0xBF3278, guard 0xBF3270).
 */
