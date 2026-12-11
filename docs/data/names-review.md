@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4919 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13828 | 2929 |
+| 2 | one namer's description of what it is or does | 13827 | 2929 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4214 |
 
 ## For review (score 3 and below)
@@ -27907,49 +27907,48 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/heightfield.cpp:336` | builder |
 | 2 | `old_max` | `app/shared/heightfield.cpp:345` | builder |
 | 2 | `old_max` | `app/shared/heightfield.cpp:358` | builder |
-| 2 | `tmin` | `app/shared/heightfield.cpp:363` | builder |
-| 2 | `tmax` | `app/shared/heightfield.cpp:364` | builder |
-| 2 | `end_x` | `app/shared/heightfield.cpp:377` | builder |
-| 2 | `end_y` | `app/shared/heightfield.cpp:378` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:420` | builder |
-| 2 | `HeightMapClass::Cast_AABox` | `app/shared/heightfield.cpp:462` | builder: after LandClass's Cast_AABox, which forwards to it |
-| 2 | `boxtest` | `app/shared/heightfield.cpp:462` | builder: parameter of HeightMapClass::Cast_AABox |
-| 2 | `min` | `app/shared/heightfield.cpp:464` | builder |
-| 2 | `max` | `app/shared/heightfield.cpp:465` | builder |
-| 2 | `hit` | `app/shared/heightfield.cpp:466` | builder |
-| 2 | `half` | `app/shared/heightfield.cpp:467` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:468` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:469` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:470` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:471` | builder |
-| 2 | `i0` | `app/shared/heightfield.cpp:472` | builder |
-| 2 | `j0` | `app/shared/heightfield.cpp:473` | builder |
-| 2 | `i1` | `app/shared/heightfield.cpp:474` | builder |
-| 2 | `j1` | `app/shared/heightfield.cpp:475` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:476` | builder |
+| 2 | `interval` | `app/shared/heightfield.cpp:363` | builder: lower and upper ray parameters shared by both grid axes |
+| 2 | `end_x` | `app/shared/heightfield.cpp:378` | builder |
+| 2 | `end_y` | `app/shared/heightfield.cpp:379` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:421` | builder |
+| 2 | `HeightMapClass::Cast_AABox` | `app/shared/heightfield.cpp:463` | builder: after LandClass's Cast_AABox, which forwards to it |
+| 2 | `boxtest` | `app/shared/heightfield.cpp:463` | builder: parameter of HeightMapClass::Cast_AABox |
+| 2 | `min` | `app/shared/heightfield.cpp:465` | builder |
+| 2 | `max` | `app/shared/heightfield.cpp:466` | builder |
+| 2 | `hit` | `app/shared/heightfield.cpp:467` | builder |
+| 2 | `half` | `app/shared/heightfield.cpp:468` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:469` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:470` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:471` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:472` | builder |
+| 2 | `i0` | `app/shared/heightfield.cpp:473` | builder |
+| 2 | `j0` | `app/shared/heightfield.cpp:474` | builder |
+| 2 | `i1` | `app/shared/heightfield.cpp:475` | builder |
+| 2 | `j1` | `app/shared/heightfield.cpp:476` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:477` | builder |
-| 2 | `verts` | `app/shared/heightfield.cpp:478` | builder |
-| 2 | `normal` | `app/shared/heightfield.cpp:479` | builder |
-| 2 | `tri` | `app/shared/heightfield.cpp:480` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:515` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:478` | builder |
+| 2 | `verts` | `app/shared/heightfield.cpp:479` | builder |
+| 2 | `normal` | `app/shared/heightfield.cpp:480` | builder |
+| 2 | `tri` | `app/shared/heightfield.cpp:481` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:516` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:517` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:530` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:530` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:531` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:531` | builder |
-| 2 | `min` | `app/shared/heightfield.cpp:538` | builder |
-| 2 | `max` | `app/shared/heightfield.cpp:539` | builder |
-| 2 | `i0` | `app/shared/heightfield.cpp:542` | builder |
-| 2 | `i1` | `app/shared/heightfield.cpp:543` | builder |
-| 2 | `j1` | `app/shared/heightfield.cpp:544` | builder |
-| 2 | `j0` | `app/shared/heightfield.cpp:545` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:546` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:518` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:531` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:531` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:532` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:532` | builder |
+| 2 | `min` | `app/shared/heightfield.cpp:539` | builder |
+| 2 | `max` | `app/shared/heightfield.cpp:540` | builder |
+| 2 | `i0` | `app/shared/heightfield.cpp:543` | builder |
+| 2 | `i1` | `app/shared/heightfield.cpp:544` | builder |
+| 2 | `j1` | `app/shared/heightfield.cpp:545` | builder |
+| 2 | `j0` | `app/shared/heightfield.cpp:546` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:547` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:585` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:586` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:588` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:589` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:548` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:586` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:587` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:589` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:590` | builder |
 | 2 | `heightfield.h` | `app/shared/heightfield.h:27` | describes the class; no assert or __FILE__ names the file |
 | 2 | `Load` | `app/shared/heightfield.h:47` | methods after what they do (the client's 0x4634F0, 0x4637C0, 0x463BF0, 0x463C80-0x463E70, 0x464600) |
 | 2 | `Cast_Ray` | `app/shared/heightfield.h:60` | after LandClass's Cast_Ray / Cast_AABox / Cast_OBBox (0x46C680-0x46C6E0), which forward to them (0x4647C0, 0x465030, 0x4654E0; not rebuilt) |

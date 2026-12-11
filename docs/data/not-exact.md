@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-92 entries in 65 files.
+91 entries in 64 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -79,7 +79,6 @@ edit the comments in the code, not this file.
 | `app/shared/expr/expr_math_builder.h:70` | `?` | marker | NOT EXACT: 0x4CB260 (float), 0x4CFB00 (int): shape (residue 43 int / 46 float, child visits nested): the client keeps a failure-1 copy after the left test that the right test jumps to and that jumps into failure 3's tail (its own epilogue), and calls ExprMathEvalClass's ctor and left's ~RefCountPtr at the end; ours sends both child failures to the end and inlines those two. DEAD in retail: nothing... |
 | `app/shared/expr/expr_math_builder.h:245` | `Build` | marker | NOT EXACT 0x4CFB00: ExprMathBuildVisitorClass<int>::Visit_Binary, the instance of the template above (as 0x4CB260) |
 | `app/shared/fp_tt.cpp:323` | `FpTTClass::Unknown_08` | marker | NOT EXACT: register (residue 73 of 785 rows, reg-masked 26, frame 0x94, 787/785 insns, 0 branch diffs): the client keeps count in ebx and the obstacle list in a slot (ours the list in ebx; a diagnostic redundant if (count > 0) around the loop breaks the 13-to-13 weight tie and drops residue to 11 with 13/15 regions exact, confirming only that tie and r13's SIB/slot shift remain), reads each obstac... |
-| `app/shared/heightfield.cpp:318` | `HeightMapClass::Cast_Ray` | marker | NOT EXACT 0x4647C0: stack slots only (every instruction and the frame 0xB0 are the client's; 112 rows with another [ebp - n]). VIDTEST 0x403560 calls World_To_Grid for both points; that form, inlined, loses the (double)x0 the client shares between ceil and floor; the divisions keep it (attempts.csv 0x4647C0) |
 | `app/shared/land.cpp:402` | `LandClass::Limit_Levels` | marker | NOT EXACT 0x46AA40: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second neighbour ecx / edx are swapped, in the third the client keeps cell.I in ebp across the push). A std::queue and the patches indexed at each use give the client's frame 0x7C and inlining: the seed push_back 0x46BF70 out of line, the queue's first iterator constructor c... |
 | `app/shared/land.cpp:456` | `LandClass::Update_Patches` | marker | NOT EXACT 0x46B3C0: shape (7 masked rows, B10 2026-11-28: the matrix from its 16 floats, max as size += corner, the distance written out under WWMath::Sqrt, the field scale read by value per expression (Get_Scale), the size scaled by it, the corner copied into min after the size; left: the client consumes inv_extent at the last cell product, ours pops it after the change test; attempts.csv 0x46B3C... |
 | `app/shared/proj_man.cpp:627` | `ProjectionManagerClass::Generate_Static_Shadow` | marker | NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Texture_Manager (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
