@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6015 | 25 |
-| 2 | one namer's description of what it is or does | 13549 | 2925 |
+| 2 | one namer's description of what it is or does | 13580 | 2925 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4217 |
 
 ## For review (score 3 and below)
@@ -12205,21 +12205,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:55` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:56` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:58` | untagged neutral name |
-| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:204` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:204` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:224` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:229` | untagged neutral name |
-| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:243` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:257` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:286` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:436` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:437` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:500` | untagged neutral name |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:511` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:569` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:610` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:612` | untagged neutral name |
+| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
+| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
+| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:225` | untagged neutral name |
+| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:230` | untagged neutral name |
+| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:244` | untagged neutral name |
+| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:258` | untagged neutral name |
+| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:289` | untagged neutral name |
+| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:477` | untagged neutral name |
+| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name |
+| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:520` | untagged neutral name |
+| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:545` | untagged neutral name |
+| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:559` | untagged neutral name |
+| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:623` | untagged neutral name |
+| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:666` | untagged neutral name |
+| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:669` | untagged neutral name |
 | 1 | `Unknown_6CCE60` | `app/client/unknown_6cce60.cpp:37` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/unknown_6cce60.cpp:39` | untagged neutral name |
 | 1 | `Unknown488` | `app/client/unknown_6cce60.cpp:40` | untagged neutral name |
@@ -23314,30 +23314,61 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/unknown_684e00.cpp:82` | builder |
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:15` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
-| 2 | `length` | `app/client/unknown_6ca0c0.cpp:136` | builder: source text character count |
-| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:138` | builder: revealed character count |
-| 2 | `head` | `app/client/unknown_6ca0c0.cpp:143` | builder: revealed prefix and trailing random count |
-| 2 | `count` | `app/client/unknown_6ca0c0.cpp:143` | builder: revealed prefix and trailing random count |
-| 2 | `tail` | `app/client/unknown_6ca0c0.cpp:152` | builder: revealed suffix and leading random count |
-| 2 | `count` | `app/client/unknown_6ca0c0.cpp:152` | builder: revealed suffix and leading random count |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:204` | builder: the text 0x6D8DC0 prints |
-| 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:255` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
-| 2 | `box` | `app/client/unknown_6ca0c0.cpp:258` | builder: the box's width on screen, 1.9 times its X extent |
-| 2 | `sum` | `app/client/unknown_6ca0c0.cpp:265` | builder: total wrap shift (width + the box's width) |
-| 2 | `pos` | `app/client/unknown_6ca0c0.cpp:284` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
-| 2 | `x` | `app/client/unknown_6ca0c0.cpp:291` | builder: target X offset from pos |
-| 2 | `y` | `app/client/unknown_6ca0c0.cpp:292` | builder: target Y offset from pos |
-| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:341` | builder: revealed character count |
-| 2 | `old` | `app/client/unknown_6ca0c0.cpp:354` | builder: previous clip edge and clamped wipe height |
-| 2 | `val` | `app/client/unknown_6ca0c0.cpp:354` | builder: previous clip edge and clamped wipe height |
-| 2 | `value` | `app/client/unknown_6ca0c0.cpp:407` | builder: clamped wipe-out height |
-| 2 | `mid` | `app/client/unknown_6ca0c0.cpp:453` | builder: midpoint RGB between second and current color |
-| 2 | `xs` | `app/client/unknown_6ca0c0.cpp:570` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:575` | builder: the text 0x6D8DC0 prints |
-| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:583` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
-| 2 | `timed_out` | `app/client/unknown_6ca0c0.cpp:590` | builder: whether positive stay time has elapsed |
-| 2 | `text` | `app/client/unknown_6ca0c0.cpp:627` | builder |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:631` | builder: the text 0x6D8DC0 prints |
+| 2 | `first_step` | `app/client/unknown_6ca0c0.cpp:63` | builder: the first step resets the blink clock |
+| 2 | `length` | `app/client/unknown_6ca0c0.cpp:137` | builder: source text character count |
+| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:139` | builder: revealed character count |
+| 2 | `head` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
+| 2 | `count` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
+| 2 | `tail` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
+| 2 | `count` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:205` | builder: the text 0x6D8DC0 prints |
+| 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:256` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
+| 2 | `box` | `app/client/unknown_6ca0c0.cpp:259` | builder: the box's width on screen, 1.9 times its X extent |
+| 2 | `sum` | `app/client/unknown_6ca0c0.cpp:266` | builder: total wrap shift (width + the box's width) |
+| 2 | `pos` | `app/client/unknown_6ca0c0.cpp:287` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
+| 2 | `x` | `app/client/unknown_6ca0c0.cpp:294` | builder: target X offset from pos |
+| 2 | `y` | `app/client/unknown_6ca0c0.cpp:295` | builder: target Y offset from pos |
+| 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:296` | builder: both position components have reached their limits |
+| 2 | `x_step` | `app/client/unknown_6ca0c0.cpp:301` | builder: horizontal movement in text coordinates |
+| 2 | `approach_target` | `app/client/unknown_6ca0c0.cpp:310` | builder: a negative initial scale selects Approach |
+| 2 | `growing` | `app/client/unknown_6ca0c0.cpp:314` | builder: initial scale is below the target |
+| 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:328` | builder: current scale has reached the target |
+| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:349` | builder: revealed character count |
+| 2 | `old` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
+| 2 | `val` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:370` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:381` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:392` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:403` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:418` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:429` | builder: this wipe edge has reached its limit |
+| 2 | `value` | `app/client/unknown_6ca0c0.cpp:439` | builder: clamped wipe-out height |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:441` | builder: this wipe edge has reached its limit |
+| 2 | `at_limit` | `app/client/unknown_6ca0c0.cpp:452` | builder: this wipe edge has reached its limit |
+| 2 | `first_step` | `app/client/unknown_6ca0c0.cpp:487` | builder: the first step resets the color cycle clock |
+| 2 | `mid` | `app/client/unknown_6ca0c0.cpp:495` | builder: midpoint RGB between second and current color |
+| 2 | `restore_scale` | `app/client/unknown_6ca0c0.cpp:530` | builder: undriven scale returns to 1 |
+| 2 | `restore_alpha` | `app/client/unknown_6ca0c0.cpp:535` | builder: undriven alpha returns to 1 |
+| 2 | `restore_rotation` | `app/client/unknown_6ca0c0.cpp:540` | builder: undriven rotation returns to -1 |
+| 2 | `restore_line_y` | `app/client/unknown_6ca0c0.cpp:545` | builder: the current line returns to its original Y |
+| 2 | `restore_line_x` | `app/client/unknown_6ca0c0.cpp:550` | builder: the text returns to its original X |
+| 2 | `restore_font` | `app/client/unknown_6ca0c0.cpp:556` | builder: the first font is restored |
+| 2 | `restore_scale` | `app/client/unknown_6ca0c0.cpp:568` | builder: undriven scale returns to 1 |
+| 2 | `restore_alpha` | `app/client/unknown_6ca0c0.cpp:573` | builder: undriven alpha returns to 1 |
+| 2 | `restore_rotation` | `app/client/unknown_6ca0c0.cpp:578` | builder: undriven rotation returns to -1 |
+| 2 | `restore_line_y` | `app/client/unknown_6ca0c0.cpp:583` | builder: the current line returns to its original Y |
+| 2 | `restore_font` | `app/client/unknown_6ca0c0.cpp:588` | builder: the first font is restored |
+| 2 | `switch_font` | `app/client/unknown_6ca0c0.cpp:599` | builder: the effect changes the active font |
+| 2 | `xs` | `app/client/unknown_6ca0c0.cpp:624` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:629` | builder: the text 0x6D8DC0 prints |
+| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:637` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
+| 2 | `timed_out` | `app/client/unknown_6ca0c0.cpp:644` | builder: whether positive stay time has elapsed |
+| 2 | `elapsed` | `app/client/unknown_6ca0c0.cpp:649` | builder: time accumulated in STAY |
+| 2 | `phase` | `app/client/unknown_6ca0c0.cpp:663` | builder: current effect phase |
+| 2 | `action` | `app/client/unknown_6ca0c0.cpp:666` | builder: the configured action after the last phase |
+| 2 | `next_phase` | `app/client/unknown_6ca0c0.cpp:679` | builder: the next of the three effect phases |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:685` | builder |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:689` | builder: the text 0x6D8DC0 prints |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |

@@ -1,0 +1,220 @@
+"""FontSys::Update_Effect 0x6CA0C0. Offline controls and VC6 SP4 operand-rank observer.
+Run from the repository root. The observer writes only a private copy of C2.DLL.
+GNU as, ld and objcopy are required to build that copy. The regular compiler is
+used for the reference object; supply the copy through /B2 on a second build.
+"""
+import argparse
+import collections
+import hashlib
+import re
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tempfile
+
+BASE = 'f3c501579'
+OLD = '70c57c18d'
+UNIT = 'app/client/unknown_6ca0c0.cpp'
+SPLIT = 'app/client/fontdatabase.cpp'
+C2_SHA = '5649bd68ed833fcf4396c4a0a834e94ab1ec162316b3cbc3d8a9beabdc54e517'
+SITE, START = 0x10765a69, 0x10798320
+SYMBOLS = ('?Update_Effect@FontSys', '?Split_Four@FontDatabaseClass')
+
+def source(rev, path):
+    return subprocess.check_output(['git', 'show', rev+':'+path]).decode()
+
+def form(name):
+    if name == 'split-one-char':
+        text = source(BASE, SPLIT)
+        a = text.index('void FontDatabaseClass::Split_Four')
+        b = text.index('\n}', a)
+        part = text[a:b].replace('char c = ch; ', '').replace("if (c == ',')", "if (ch == ',')").replace('+= c;', '+= ch;').replace('c = *++p;', 'ch = *++p;').replace('while (c != 0)', 'while (ch != 0)')
+        return text[:a] + part + text[b:]
+    if name == 'FO-13':
+        import runpy
+        text = source(OLD, UNIT)
+        previous = runpy.run_path('docs/attempts/6CA0C0/FO_f19_count.py.txt')
+        for old, new in previous['live'](13):
+            assert text.count(old) == 1
+            text = text.replace(old, new)
+        return text
+    text = source(BASE, UNIT)
+    a = text.index('void FontSys::Update_Effect')
+    b = text.index('\n}', a)
+    part = text[a:b]
+    assert part.count('WWMath::Min(') + part.count('WWMath::Max(') == 7
+    if name == 'named-conditions':
+        integer_tests = {'BLINK', 'ROTATE', 'FADE', 'CYCLE', 'REVERT', 'SCROLL_REVERT'}
+        boolean_tests = {'MOVE', 'SCALE', 'SWITCH', 'STAY'}
+        arms = re.split(r'(case FONT_EFFECT_(?:\w+):)', part)
+        for index in range(1, len(arms), 2):
+            effect = arms[index][len('case FONT_EFFECT_'):-1]
+            if effect not in integer_tests | boolean_tests:
+                continue
+            kind = 'int' if effect in integer_tests else 'bool'
+            tests = re.compile(r'^(\t+)if \(([^\n]*)\) \{[ \t]*$', re.M)
+            arm = arms[index+1]
+            for number, match in reversed(list(enumerate(tests.finditer(arm)))):
+                indent, expression = match.groups()
+                local = 'condition_' + effect.lower() + str(number)
+                declaration = f'{indent}const {kind} {local} = ({expression});'
+                branch = f'{indent}if ({local}) {{'
+                arm = arm[:match.start()] + declaration + '\n' + branch + arm[match.end():]
+            arms[index+1] = arm
+        part = ''.join(arms)
+    if name == 'seven-macros':
+        part = part.replace('WWMath::Min(', 'MIN(').replace('WWMath::Max(', 'MAX(')
+    if name in ('position-reads', 'position-reads-ellipsis', 'position-reads-shared-buffer', 'position-reads-scroll'):
+        scroll = part.index('case FONT_EFFECT_SCROLL:')
+        after = part[scroll:].replace('WWMath::Min(', 'MIN(').replace('WWMath::Max(', 'MAX(')
+        part = part[:scroll] + after
+        for index, axis in enumerate('XYZ'):
+            part = re.sub(r'style->Position\.' + axis + r'(?!\s*=(?!=))',
+                          'style->Position[' + str(index) + ']', part)
+        if name in ('position-reads-ellipsis', 'position-reads-shared-buffer', 'position-reads-scroll'):
+            part = part.replace('style->Append_Ellipsis(text);',
+                                'if (style->Unknown406) { text += "..."; }', 1)
+        if name == 'position-reads-scroll':
+            part = part.replace('MIN(style->Unknown454,', 'WWMath::Min(style->Unknown454,', 1)
+    if name in ('shared-text-buffer', 'position-reads-shared-buffer', 'position-reads-scroll'):
+        part = part.replace('char *buffer = text.Get_Buffer(text.Get_Length());',
+                            'buffer = text.Get_Buffer(text.Get_Length());', 2)
+        part = part.replace('switch (effect->EffectType)', 'char *buffer;\n\tswitch (effect->EffectType)', 1)
+    return text[:a] + part + text[b:]
+
+def observer(stock, destination, split):
+    data = bytearray(stock.read_bytes())
+    assert hashlib.sha256(data).hexdigest() == C2_SHA
+    if destination.exists() or destination.resolve() == stock.resolve():
+        raise ValueError('select a new output DLL in a private directory')
+    off = lambda va: va - 0x10700000 + 0x1000
+    assert data[off(SITE)] == 0xe8
+    original = SITE + 5 + struct.unpack_from('<i', data, off(SITE)+1)[0]
+    prefix = SYMBOLS[bool(split)].encode()[:12]
+    checks = '\n'.join('cmp dword ptr [eax+%d], %d\njne done' % (n, int.from_bytes(prefix[n:n+4], 'little')) for n in (0, 4, 8))
+    # C2's phase boundary after expression sorting. Each record holds a line,
+    # followed by operand kind, sort rank and (for direct symbols) symbol key.
+    asm = f""".intel_syntax noprefix
+.code32
+.text
+.global entry
+entry:
+    pushfd
+    pushad
+    sub esp,64
+    mov ebp,esp
+    call anchor
+anchor:
+    pop ebx
+    sub ebx,OFFSET FLAT:anchor - 0x10700000
+    mov ecx,[ebx+0xac380]
+    test ecx,ecx
+    jz done
+    mov eax,[ecx]
+    mov eax,[eax+0x18]
+    test eax,eax
+    jz done
+    {checks}
+    mov eax,[ecx+0x24]
+    mov [ebp+40],eax
+    mov ecx,[ecx+8]
+    mov ecx,[ecx]
+    mov edi,[ecx+0x1c]
+node:
+    test edi,edi
+    jz done
+    test byte ptr [edi+9],1
+    jz advance
+    cmp dword ptr [edi+4],0x16d
+    jne advance
+    mov dword ptr [ebp],0x214b4e52
+    movzx ecx,word ptr [edi+0x10]
+    test ecx,ecx
+    jz advance
+    add ecx,[ebp+40]
+    lea edx,[ebp+48]
+    call 0x1072df1f
+    mov [ebp+4],eax
+    lea esi,[ebp+8]
+    mov ecx,[edi+0x18]
+    call operand
+    mov ecx,[ecx]
+    call operand
+    push 32
+    push ebp
+    push 2
+    call dword ptr [ebx+0xa0090]
+    add esp,12
+advance:
+    mov edi,[edi]
+    jmp node
+operand:
+    movzx eax,byte ptr [ecx+8]
+    mov [esi],eax
+    mov edx,[ecx+0x0c]
+    mov [esi+4],edx
+    xor edx,edx
+    cmp eax,2
+    jne no_key
+    mov edx,[ecx+0x14]
+    mov edx,[edx+0x1c]
+no_key:
+    mov [esi+8],edx
+    add esi,12
+    ret
+done:
+    add esp,64
+    popad
+    popfd
+    jmp {original}
+"""
+    with tempfile.TemporaryDirectory() as folder:
+        d = Path(folder)
+        (d/'rank.s').write_text(asm)
+        subprocess.run(['as','--32','-o',d/'rank.o',d/'rank.s'],check=True)
+        subprocess.run(['ld','-m','elf_i386','-Ttext',hex(START),'-e','entry','-o',d/'rank.elf',d/'rank.o'],check=True)
+        subprocess.run(['objcopy','-O','binary','-j','.text',d/'rank.elf',d/'rank.bin'],check=True)
+        payload = (d/'rank.bin').read_bytes()
+    assert not any(data[off(START):off(START)+len(payload)])
+    struct.pack_into('<i',data,off(SITE)+1,START-SITE-5)
+    data[off(START):off(START)+len(payload)] = payload
+    struct.pack_into('<I', data, data.index(b'.text\0\0\0')+8, START+len(payload)-0x10701000)
+    destination.write_bytes(data)
+
+def compiled(path):
+    sys.path.insert(0, str(Path('tools/re').resolve()))
+    from objmatch import CoffObject
+    obj = CoffObject(str(path))
+    name, idx, lo, hi = next(t for t in obj.functions() if t[0].startswith(SYMBOLS))
+    size = obj.pattern(idx,lo,hi)[2]
+    start = obj.sections[idx]['raw'] + lo
+    return name, obj.data[start:start+size], obj.reloc_targets(idx,lo,size)
+
+def read(log, lines):
+    blob = log.read_bytes().replace(b'\r\n', b'\n')
+    start, end = blob.index(b'RNK!'), blob.rindex(b'RNK!')+32
+    selected = set(map(int, lines.split(',')))
+    groups = collections.Counter()
+    for magic,line,ak,ar,ai,bk,br,bi in struct.iter_unpack('<8I',blob[start:end]):
+        assert magic == 0x214b4e52
+        if line in selected and (ak,bk) in ((2,2),(2,6),(6,2)):
+            groups[(line,ak,ar,ai,bk,br,bi)] += 1
+    for k,n in groups.items():
+        if n >= 2: print(k[0], ' '.join(hex(v) for v in k[1:]), 'x'+str(n))
+
+def main():
+    p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='cmd',required=True)
+    f=sub.add_parser('form'); f.add_argument('name',choices=['base','named-conditions','seven-macros','position-reads','position-reads-ellipsis','position-reads-shared-buffer','position-reads-scroll','shared-text-buffer','split-one-char','FO-13']); f.add_argument('output',type=Path)
+    o=sub.add_parser('observer'); o.add_argument('stock',type=Path); o.add_argument('output',type=Path); o.add_argument('--split',action='store_true')
+    r=sub.add_parser('read'); r.add_argument('log',type=Path); r.add_argument('lines')
+    v=sub.add_parser('check'); v.add_argument('stock',type=Path); v.add_argument('observed',type=Path)
+    a=p.parse_args()
+    if a.cmd=='form':
+        with a.output.open('x',encoding='utf-8',newline='\n') as target: target.write(form(a.name))
+    if a.cmd=='observer': observer(a.stock,a.output,a.split)
+    if a.cmd=='read': read(a.log,a.lines)
+    if a.cmd=='check':
+        ref=compiled(a.stock); assert ref==compiled(a.observed)
+        print(ref[0],hashlib.sha256(ref[1]).hexdigest(),len(ref[2]),'relocations')
+if __name__ == '__main__': main()
