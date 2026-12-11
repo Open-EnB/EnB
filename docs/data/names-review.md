@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13640 | 2932 |
+| 2 | one namer's description of what it is or does | 13642 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
 
 ## For review (score 3 and below)
@@ -16074,8 +16074,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `s` | `app/shared/unknown_46c730.cpp:699` | neutral |
 | 1 | `for` | `app/shared/unknown_46c730.cpp:701` | neutral |
 | 1 | `n` | `app/shared/unknown_46c730.cpp:708` | neutral: parameter of LandClass::Quantize_Normal |
-| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1262` | untagged neutral name |
-| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1264` | untagged neutral name |
+| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1299` | untagged neutral name |
+| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1301` | untagged neutral name |
 | 1 | `?` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:52` | neutral: unknown; draws triangles of the land under a projector (its vector by value) |
 | 1 | `x` | `app/shared/unknown_474530.cpp:146` | neutral: parameter of LandPatchClass::Init |
@@ -27801,10 +27801,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Size` | `app/shared/heightfield.h:68` | ours (VIDTEST's land, functional): the grid clamped at the edges, world coordinates |
 | 2 | `Get_Spacing` | `app/shared/heightfield.h:70` | builder |
 | 2 | `scale` | `app/shared/heightfield.h:73` | the returned copy of the field spacing |
-| 2 | `Get_Extent` | `app/shared/heightfield.h:77` | builder |
-| 2 | `Get_Heights` | `app/shared/heightfield.h:91` | the land's Compute_Horizons saves and restores them (0x46E670) |
-| 2 | `Heights` | `app/shared/heightfield.h:95` | members after what Load and the PGM reader store |
-| 2 | `Spacing` | `app/shared/heightfield.h:99` | builder; was XSpacing, YSpacing, VScale |
+| 2 | `Get_Spacing_Vector_Ref` | `app/shared/heightfield.h:77` | reference to the height-field spacing at +0x0C |
+| 2 | `Get_Extent` | `app/shared/heightfield.h:78` | builder |
+| 2 | `Get_Heights` | `app/shared/heightfield.h:92` | the land's Compute_Horizons saves and restores them (0x46E670) |
+| 2 | `Heights` | `app/shared/heightfield.h:96` | members after what Load and the PGM reader store |
+| 2 | `Spacing` | `app/shared/heightfield.h:100` | builder; was XSpacing, YSpacing, VScale |
 | 2 | `Delete_Definition` | `app/shared/ini_manager.cpp:33` | builder: destroy def |
 | 2 | `ini` | `app/shared/ini_manager.cpp:33` | builder: destroy def |
 | 2 | `SingletonClass` | `app/shared/ini_manager.cpp:42` | builder: what it is |
@@ -29362,9 +29363,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `one_over_two_pi` | `app/shared/unknown_46c730.cpp:697` | builder |
 | 2 | `angle` | `app/shared/unknown_46c730.cpp:698` | builder |
 | 2 | `area` | `app/shared/unknown_46c730.cpp:700` | builder |
-| 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:914` | builder |
-| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:930` | builder |
-| 2 | `r` | `app/shared/unknown_46c730.cpp:1233` | builder |
+| 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:733` | 0x46F167 stores X from a by-value spacing vector for the terrain normal builder. |
+| 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:951` | builder |
+| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:967` | builder |
+| 2 | `r` | `app/shared/unknown_46c730.cpp:1270` | builder |
 | 2 | `verts` | `app/shared/unknown_474530.cpp:52` | builder: parameter of Unknown_477E20 |
 | 2 | `vertex_count` | `app/shared/unknown_474530.cpp:54` | builder: vertices drawn (at most 30000) |
 | 2 | `polygon_count` | `app/shared/unknown_474530.cpp:55` | builder: triangles drawn |
@@ -35309,13 +35311,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Cast_Ray` | `app/shared/heightfield.h:61` | agree qwen+sonnet |
 | 3 | `Get_Size` | `app/shared/heightfield.h:69` | agree qwen+sonnet |
 | 3 | `Get_Spacing_Vector` | `app/shared/heightfield.h:71` | agree qwen+sonnet; was Get_Scale: returned by value (LandClass 0x46F120 copies it: a 12-byte slot, X read; Update_Patches 0x46B3C0 reads it per expression) |
-| 3 | `Get_Normal` | `app/shared/heightfield.h:80` | agree qwen+sonnet |
-| 3 | `Get_Height` | `app/shared/heightfield.h:81` | agree qwen+sonnet |
-| 3 | `Get_Log2` | `app/shared/heightfield.h:84` | agree qwen+sonnet: the land's Load_Assets reads them (0x4691D0) |
-| 3 | `Get_YSpacing` | `app/shared/heightfield.h:86` | agree qwen+sonnet: the land's Update_Patches reads them (0x46B3C0) |
-| 3 | `Get_Mask` | `app/shared/heightfield.h:88` | agree qwen+sonnet: the land's horizon scanners read them (0x4733C0-0x473BC0) |
-| 3 | `Get_VScale` | `app/shared/heightfield.h:92` | agree qwen+sonnet: the land's patches read it (0x474790) |
-| 3 | `Heights` | `app/shared/heightfield.h:96` | agree qwen+sonnet |
+| 3 | `Get_Normal` | `app/shared/heightfield.h:81` | agree qwen+sonnet |
+| 3 | `Get_Height` | `app/shared/heightfield.h:82` | agree qwen+sonnet |
+| 3 | `Get_Log2` | `app/shared/heightfield.h:85` | agree qwen+sonnet: the land's Load_Assets reads them (0x4691D0) |
+| 3 | `Get_YSpacing` | `app/shared/heightfield.h:87` | agree qwen+sonnet: the land's Update_Patches reads them (0x46B3C0) |
+| 3 | `Get_Mask` | `app/shared/heightfield.h:89` | agree qwen+sonnet: the land's horizon scanners read them (0x4733C0-0x473BC0) |
+| 3 | `Get_VScale` | `app/shared/heightfield.h:93` | agree qwen+sonnet: the land's patches read it (0x474790) |
+| 3 | `Heights` | `app/shared/heightfield.h:97` | agree qwen+sonnet |
 | 3 | `Array` | `app/shared/kv_acc_array.h:39` | agree qwen+sonnet: what it holds |
 | 3 | `KVStdStringAccessorClass` | `app/shared/kv_acc_string.h:71` | agree qwen+sonnet: what it does |
 | 3 | `KVTickSecondsClass` | `app/shared/kv_acc_time.h:13` | agree qwen+sonnet; was KVTickSecondsAccessorClass: what it does |

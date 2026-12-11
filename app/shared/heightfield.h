@@ -74,6 +74,7 @@ public:
 		scale = Spacing;
 		return scale;
 	}
+	const Vector3 &				Get_Spacing_Vector_Ref(void) const			{ return Spacing; }	// NAME 2: reference to the height-field spacing at +0x0C
 	float						Get_Extent(void) const				{ return Spacing.X * Size; }  // NAME 2 builder
 	float						Get_Vertex_Height(int i, int j) const;
 	Vector3					Get_Vertex(int i, int j) const;
