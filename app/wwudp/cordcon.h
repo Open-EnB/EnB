@@ -266,7 +266,6 @@ public:
 	static int __stdcall Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder: placeholder (the definition's note)
 	static int __stdcall Cord_Put(unsigned char *out, unsigned char value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
 
-	CordChannel *Get_Channel(int channel);	// NAME 3 agree qwen+sonnet: grows Channels_ as the client does
 	// The messages the active channels hold (queued or awaiting an ack). 0x84FED0
 	int Pending_Messages();	// NAME 2: what it counts
 	// The counts the game's connection reads (UDPConnectionClass::Receive / Get_Stats). 0x84FDE0
