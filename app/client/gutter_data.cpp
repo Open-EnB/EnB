@@ -154,12 +154,12 @@ GutterDataClass::~GutterDataClass()
 }
 
 // @0x7B58F0
-bool GutterDataClass::Add_To_Scene(const RefCountPtr<InterfaceSceneClass> &scene)
+bool GutterDataClass::Add_To_Scene(const RefCountPtr<InterfaceSceneClass> &scene)	// NAME 5 thunk probable [scene 2] (gutter_data.h)
 {
 	bool added = RadarIconDataClass::Add_To_Scene(scene);
 	if (added) {
 		if (ClickIndicator) {
-			LocalInterfaceSort sort(scene.Peek(), false);
+			LocalInterfaceSort sort(scene.Peek(), false);	// NAME 2 builder: the sort scope for the indicator's add
 			ClickIndicator->Add_To_Scene(scene);
 		}
 		return(true);

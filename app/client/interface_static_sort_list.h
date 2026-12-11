@@ -63,7 +63,7 @@ public:
 	virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DB2C0 (FAIL_IF '!LastInterface')  // NAME 2 builder [robj 1, sort_level 2]: StaticSortListClass's virtual
 	virtual void Render_And_Clear(RenderInfoClass &rinfo) {}					// 0x6DACF0 (the lists render in Render)  // NAME 2 builder [rinfo 2]: StaticSortListClass's virtual
 
-	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DB330 (interface_scene.cpp's 0x6DA760; slot 0x40187F NEAR with RefCountPtr<SimpleSceneClass>, the SceneClass form misses)  // NAME 1 neutral [scene 2, camera 2]: neutral
+	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DB330 (interface_scene.cpp's 0x6DA760; slot 0x40187F NEAR with RefCountPtr<SimpleSceneClass>, the SceneClass form misses)  // NAME 5 thunk probable [scene 2, camera 2]: Render hits slot 0x40187F with the SimpleSceneClass scene
 	void Add_Interface(InterfaceMemberClass *ui);					// 0x6DB380 (intrface.cpp's)  // NAME 3 agree qwen+sonnet [ui 2]: neutral
 	void Remove_Interface(InterfaceMemberClass *ui);				// 0x6DB6D0  // NAME 3 agree qwen+sonnet [ui 2]: neutral
 	void Interface_To_Front(InterfaceMemberClass *ui);			// 0x6DB950  // NAME 3 agree qwen+sonnet [ui 2]: neutral
@@ -103,7 +103,7 @@ public:
 
 	virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DC8B0 (the levels used)
 
-	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC8F0 (the levels used, around the PIP scenes; 0x6DB330 passes its scene reference through)  // NAME 1: neutral
+	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC8F0 (the levels used, around the PIP scenes; 0x6DB330 passes its scene reference through)  // NAME 1 neutral [scene 2, camera 2]: the method name misses the thunk order in either scene type
 	void Add_PIP(PIPSceneStruct *ps);						// 0x6DCAD0 (FAIL_IF '!ps', by the sort level)  // NAME 3 agree qwen+sonnet: neutral
 	void Remove_PIP(PIPSceneStruct *ps);					// 0x6DCD50 (FAIL_IF '!ps', 'find == PIPScenes.end()')  // NAME 3 agree qwen+sonnet: neutral
 
@@ -127,7 +127,7 @@ struct PIPSceneStruct  // NAME 2: the asserts' pip_scene
 	{
 	}
 
-	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC7C0 (InterfaceRenderClass::Render's arguments, unused; passed through as 0x6DB330's)  // NAME 1: neutral
+	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC7C0 (InterfaceRenderClass::Render's arguments, unused; passed through as 0x6DB330's)  // NAME 1 neutral [scene 2, camera 2]: the method name misses the thunk order in either scene type
 
 	RefCountPtr<InterfaceRenderClass> Owner;				// +0x00  // NAME 3 agree qwen+sonnet: neutral
 	RefCountPtr<SimpleSceneClass> Scene;					// +0x04  // NAME 3 agree qwen+sonnet: neutral
