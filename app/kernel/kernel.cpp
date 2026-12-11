@@ -203,7 +203,7 @@ bool KernelClass::Remove_Task(KernelTaskClass *task)
 		Current_Task = NULL;
 	}
 	if (task == *Iterator) {
-		Iterator = Tasks.erase(Iterator);
+		Remove_Running(task);
 	} else {
 		Tasks.remove(task);
 	}

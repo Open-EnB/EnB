@@ -15,7 +15,7 @@ void ExprMathInfixPrinterClass::Visit_Binary(ExprMathTreeBinary *node)
 {
 	printf("(");
 	node->Get_Left()->Accept(this);
-	printf("%s", node->Get_Token().Text.c_str());
+	ExprMathInfixPrinterClass::Visit_Leaf(node);
 	node->Get_Right()->Accept(this);
 	printf(")");
 }
@@ -42,7 +42,7 @@ void ExprMathPostfixPrinterClass::Visit_Binary(ExprMathTreeBinary *node)
 {
 	node->Get_Left()->Accept(this);
 	node->Get_Right()->Accept(this);
-	printf("%s ", node->Get_Token().Text.c_str());
+	ExprMathPostfixPrinterClass::Visit_Leaf(node);
 }
 
 
@@ -50,7 +50,7 @@ void ExprMathPostfixPrinterClass::Visit_Binary(ExprMathTreeBinary *node)
 void ExprMathPostfixPrinterClass::Visit_Unary(ExprMathTreeUnary *node)
 {
 	node->Get_Child()->Accept(this);
-	printf("%s ", node->Get_Token().Text.c_str());
+	ExprMathPostfixPrinterClass::Visit_Leaf(node);
 }
 
 

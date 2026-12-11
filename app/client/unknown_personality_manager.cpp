@@ -19,12 +19,12 @@ PersonalityManagerClass::PersonalityManagerClass()
 // 0x790870
 PersonalityManagerClass::~PersonalityManagerClass()
 {
-	for (std::vector<PersonalityEntry *>::iterator it = Personalities.begin(); it != Personalities.end(); it++) {  // NAME 2 builder
-		if (*it) {
-			delete *it;
-		}
-	}
-	Personalities.erase(Personalities.begin(), Personalities.end());
+	Unknown_790C70();
+
+
+
+
+
 }
 
 // 0x790940

@@ -877,9 +877,9 @@ void ScriptedMovieViewClass::On_Focus(bool on)  // NAME 5 thunk confirmed [on 1]
 	G_ASSERT(ClientInterface);
 	if (on) {
 		ClientInterface->Unknown_04(ScriptedCamera);
-		if (Unknown6C && !Unknown6D) {
-			Unknown6D = true;
-		}
+		Unknown_802900();
+
+
 	} else {
 		ClientInterface->Unknown_04(0);
 	}

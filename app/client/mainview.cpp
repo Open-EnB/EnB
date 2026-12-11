@@ -1932,7 +1932,7 @@ ScannerInterface *MainViewClass::Unknown_5136A0()
 
 ClientObjectClass *MainViewClass::Get_Target_Object()
 {
-	return((Cpit && Cpit->Scan) ? Cpit->Scan->Object : NULL);
+	ScannerInterface *scan = Unknown_5136A0(); return(scan ? scan->Object : NULL);	// NAME 2 builder [scan 2]: the cockpit scanner
 }
 
 
@@ -2357,7 +2357,7 @@ use_sliders:
 	TextureReduction = WWMath::Clamp_Int(TextureReduction, 0, 3);
 	if (defaults || sliders) {
 		WW3D::Set_Gamma(gamma, 0.0f, 1.0f, true);
-		if (Land) Land->Set_Dirty();
+		Unknown_514450();
 		WW3D::Set_Texture_Reduction(TextureReduction);
 	}
 }

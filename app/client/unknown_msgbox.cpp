@@ -245,14 +245,14 @@ void DialogBoxInterface::Deactivate()
 		}
 		Window->Remove_Scene();
 		HideOnKey = false;
-		if (!Queue.empty()) {
-			ViewUnknown34MessageStruct *message = Queue.front();
-			Queue.pop();
-			if (message) {
-				Unknown_588A70(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
-				delete message;
-				return;
-			}
+		ViewUnknown34MessageStruct *message = Pop_Message();	// NAME 2 builder [message 2]: the next queued box
+		if (message) {
+			Unknown_588A70(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
+			delete message;
+			return;
+
+
+
 		}
 		Type[0] = 0;
 	}

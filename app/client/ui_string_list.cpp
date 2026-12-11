@@ -128,7 +128,7 @@ void StringListInterfaceClass::Add(int id, const char *string)  // NAME 2 builde
 		copy = (char *)string;
 	}
 	Items.push_back(new UIStringListItemStruct(id, copy));
-	Dirty = true;
+	Set_Dirty();
 	if (Active) {
 		Update_Scroll_Bar();
 	}

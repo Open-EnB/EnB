@@ -53,7 +53,6 @@ public:
 	void Toggle_Sort();								// 0x6539A0 (the sort toggled; no caller: 0x651830 inlines it)	// NAME 3 agree qwen+sonnet; was Unknown_6539A0
 	void Update_Sort_Button();								// 0x653A80 (the sort button's text and tooltip)	// NAME 3 agree qwen+sonnet; was Unknown_653A80
 	RenderObjClass *Get_Interface_Mesh() { return(InterfaceMesh.Peek()); }	// (inline: 0x652450's register)  // NAME 3 agree qwen+sonnet; was Get_Unknown0D0: neutral (D10)
-	void Close_Box();									// (inline, ui_trade.cpp: 0x652E70's body)  // NAME 3 agree qwen+sonnet: describes what it does
 	int Get_Shown(unsigned int index) { int slot = -1; if (index < ShownSlots.size()) slot = ShownSlots[index]; return(slot); }	// (inline in 0x6538E0)  // NAME 1: neutral (D10)
 	int Find_Shown(int slot) { int pos = 0; for (int i = 0; i < (int)ShownSlots.size(); i++) { if (ShownSlots[i] == slot) { pos = i; break; } } return(pos); }	// (inline in 0x651DB0)  // NAME 1: neutral (D10)
 
