@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4916 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4917 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6014 | 25 |
-| 2 | one namer's description of what it is or does | 13746 | 2934 |
+| 3 | two models agree, and the name follows the conventions | 6013 | 25 |
+| 2 | one namer's description of what it is or does | 13764 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16228 | 4218 |
 
 ## For review (score 3 and below)
@@ -2001,8 +2001,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7E7780` | `app/client/emote_data.cpp:101` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/emote_data.cpp:105` | untagged neutral name |
 | 1 | `Unknown_7E7620` | `app/client/emote_data.cpp:132` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/emote_data.cpp:219` | untagged neutral name |
-| 1 | `Unknown_79B2B0` | `app/client/emote_data.cpp:220` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/emote_data.cpp:225` | untagged neutral name |
+| 1 | `Unknown_79B2B0` | `app/client/emote_data.cpp:226` | untagged neutral name |
 | 1 | `Unknown_7E7A70` | `app/client/emote_data.cpp:312` | untagged neutral name |
 | 1 | `Unknown_7E6860` | `app/client/emote_data.h:31` | untagged neutral name |
 | 1 | `Unknown_7E7620` | `app/client/emote_data.h:33` | untagged neutral name |
@@ -17943,6 +17943,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MaxErrorDist` | `app/client/eff_seek.h:92` | builder: the constructor's FAIL_IF 'MaxErrorDist < 0.0f' |
 | 2 | `Curve` | `app/client/eff_seek.h:93` | what it is |
 | 2 | `inner` | `app/client/emote_data.cpp:141` | builder: the state under the client-side one |
+| 2 | `pos` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
+| 2 | `x` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
+| 2 | `y` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
+| 2 | `z` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
+| 2 | `xc` | `app/client/emote_data.cpp:174` | builder: cosine component of x axis |
+| 2 | `xc` | `app/client/emote_data.cpp:193` | builder: cosine component of x axis |
 | 2 | `emote_data.h` | `app/client/emote_data.h:14` | d24: header name assumed from the client's emote_data.cpp |
 | 2 | `EMOTE_WAVE` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
 | 2 | `EMOTE_LOOP` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
@@ -18156,6 +18162,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `c` | `app/client/fontdatabase.cpp:693` | builder: the character in hand and the cursor |
 | 2 | `p` | `app/client/fontdatabase.cpp:693` | builder: the character in hand and the cursor |
 | 2 | `index` | `app/client/fontdatabase.cpp:694` | builder: the part being filled |
+| 2 | `res` | `app/client/fontdatabase.cpp:1083` | builder |
 | 2 | `option` | `app/client/fontdatabase.cpp:1237` | builder |
 | 2 | `option` | `app/client/fontdatabase.cpp:1280` | builder |
 | 2 | `fontdatabase.h` | `app/client/fontdatabase.h:19` | d24: header name assumed from the client's fontdatabase.cpp |
@@ -18919,12 +18926,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `attributes` | `app/client/html/htmlview.cpp:184` | builder |
 | 2 | `Has_Graph` | `app/client/html/htmlview.cpp:201` | builder: true when str has a printable character (isgraph) |
 | 2 | `str` | `app/client/html/htmlview.cpp:201` | builder: parameter of Has_Graph |
+| 2 | `Get_Colorref` | `app/client/html/htmlview.cpp:463` | builder |
+| 2 | `str` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
+| 2 | `endp` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
 | 2 | `tableattrs` | `app/client/html/htmlview.cpp:480` | builder |
 | 2 | `rowattrs` | `app/client/html/htmlview.cpp:481` | builder |
+| 2 | `end` | `app/client/html/htmlview.cpp:555` | builder |
+| 2 | `avail` | `app/client/html/htmlview.cpp:646` | builder |
+| 2 | `half` | `app/client/html/htmlview.cpp:674` | builder |
 | 2 | `cellattrs` | `app/client/html/htmlview.cpp:760` | builder |
 | 2 | `attributes` | `app/client/html/htmlview.cpp:799` | builder |
+| 2 | `inset` | `app/client/html/htmlview.cpp:829` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:893` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:971` | builder |
+| 2 | `for` | `app/client/html/htmlview.cpp:1034` | builder |
+| 2 | `item` | `app/client/html/htmlview.cpp:1035` | builder |
+| 2 | `pad` | `app/client/html/htmlview.cpp:1040` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:1288` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:1451` | builder |
 | 2 | `name` | `app/client/html/htmlview.cpp:1513` | builder: parameter of HTMLViewer::Find_Link_By_Name |
@@ -19059,7 +19076,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Advance_X` | `app/client/html/unknown_htmlblock.h:28` | CursorX += width |
 | 2 | `Advance_Y` | `app/client/html/unknown_htmlblock.h:29` | ends the cursor's line (alignment, baseline) and moves down |
 | 2 | `Add_Child` | `app/client/html/unknown_htmlblock.h:30` | Children.addTail, child->Parent = this |
-| 2 | `x` | `app/client/html/unknown_htmlblock.h:41` | builder: parameter of Set_Line_Start_X |
+| 2 | `Get_Content_Height` | `app/client/html/unknown_htmlblock.h:36` | builder: inline getter matching Get_Height (Parse 0x7710D0 stores Parse's return before reading ContentHeight in <td>) |
 | 2 | `Get_Abs_X` | `app/client/html/unknown_htmlblock.h:42` | AbsX plus the parents' |
 | 2 | `Get_Abs_Y` | `app/client/html/unknown_htmlblock.h:43` | AbsY plus the parents' |
 | 2 | `Set_X` | `app/client/html/unknown_htmlblock.h:44` | moves the children's AbsX by the difference |
@@ -23543,6 +23560,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start` | `app/client/unknown_7979a0.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/unknown_7979a0.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `x` | `app/client/unknown_79c8e0.cpp:35` | builder: the object's X axis |
+| 2 | `dot` | `app/client/unknown_79c8e0.cpp:42` | builder: alignment of up and dir |
 | 2 | `Instance` | `app/client/unknown_79d250.cpp:32` | builder |
 | 2 | `binder` | `app/client/unknown_79d250.cpp:34` | builder |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:356` | builder: parameter of SubsInterfaceClass::Unknown_7D47F0 |
@@ -31280,12 +31298,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Y` | `app/client/html/unknown_htmlblock.h:33` | agree qwen+sonnet: inline |
 | 3 | `Get_Width` | `app/client/html/unknown_htmlblock.h:34` | agree qwen+sonnet: inline |
 | 3 | `Get_Height` | `app/client/html/unknown_htmlblock.h:35` | agree qwen+sonnet: inline |
-| 3 | `Get_HPadding` | `app/client/html/unknown_htmlblock.h:36` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Line_Start_X` | `app/client/html/unknown_htmlblock.h:37` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Cursor_X` | `app/client/html/unknown_htmlblock.h:38` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Set_Line_Start_X` | `app/client/html/unknown_htmlblock.h:41` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_HPadding` | `app/client/html/unknown_htmlblock.h:37` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Line_Start_X` | `app/client/html/unknown_htmlblock.h:38` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Cursor_X` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:41` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
 | 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:50` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
 | 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:63` | agree qwen+sonnet: 'Horizontal_Padding' |
 | 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:64` | agree qwen+sonnet: 'Vertical_Padding' |
@@ -36014,7 +36031,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 425 |
+| assert | 426 |
 | kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |

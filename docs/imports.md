@@ -1707,7 +1707,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | client/extrap.cpp | reconstructed | 108 | 0 | - | - | - |  |
 | common/faction_and_reputation.cpp | reconstructed | 17 | 0 | - | - | - |  |
 | client/font32bit.cpp | reconstructed | 32 | 0 | - | - | - |  |
-| client/fontdatabase.cpp | reconstructed | 165 | 0 | - | - | - |  |
+| client/fontdatabase.cpp | reconstructed | 166 | 0 | - | - | - |  |
 | client/fontmanager.cpp | reconstructed | 112 | 0 | - | - | - |  |
 | client/fontsys.cpp | reconstructed | 144 | 0 | - | - | - |  |
 | client/fontsys_cursor.cpp | reconstructed | 109 | 0 | - | - | - |  |
@@ -1759,7 +1759,7 @@ Base copy: reconstructed. Headers: 726 from reconstructed.
 | client/gutter_data.cpp | reconstructed | 35 | 0 | - | - | - |  |
 | client/gutter_radar.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | shared/heightfield.cpp | reconstructed | 29 | 0 | - | - | - |  |
-| client/html/htmlview.cpp | reconstructed | 45 | 0 | - | - | - |  |
+| client/html/htmlview.cpp | reconstructed | 44 | 0 | - | - | - |  |
 | client/icon.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/html/image/image.cpp | reconstructed | 18 | 0 | - | - | - |  |
 | client/influence.cpp | reconstructed | 45 | 0 | - | - | - |  |
