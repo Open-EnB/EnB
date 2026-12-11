@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4918 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4919 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6011 | 25 |
-| 2 | one namer's description of what it is or does | 13807 | 2932 |
+| 3 | two models agree, and the name follows the conventions | 6010 | 25 |
+| 2 | one namer's description of what it is or does | 13819 | 2929 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16227 | 4214 |
 
 ## For review (score 3 and below)
@@ -280,22 +280,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B9290` | `app/client/bridge_int.cpp:279` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/bridge_int.cpp:286` | untagged neutral name |
 | 1 | `Unknown_437070` | `app/client/bridge_int.cpp:294` | untagged neutral name |
-| 1 | `Unknown_00` | `app/client/bridge_int.h:36` | untagged neutral name |
-| 1 | `Set_Avatar` | `app/client/bridge_int.h:37` | what it does; [desc]: what it is |
-| 1 | `Set_Scene` | `app/client/bridge_int.h:38` | what it does; [scene]: what it is (a RefCountClass as 0x744C10 wraps it: its Create_Peek is the client's 0x514960) |
-| 1 | `Do_Frame` | `app/client/bridge_int.h:39` | its caller's |
-| 1 | `ANIM_NONE` | `app/client/bridge_int.h:51` | what it stands for |
-| 1 | `VIEW_MAIN` | `app/client/bridge_int.h:57` | what pdaint.cpp passes it for |
-| 1 | `VIEW_CARGO` | `app/client/bridge_int.h:58` | what pdaint.cpp passes it for |
-| 1 | `VIEW_CHARACTER` | `app/client/bridge_int.h:59` | what pdaint.cpp passes it for |
-| 1 | `VIEW_STAR_MAP` | `app/client/bridge_int.h:60` | what pdaint.cpp passes it for |
-| 1 | `NUM_VIEWS` | `app/client/bridge_int.h:61` | the count |
-| 1 | `Set_View` | `app/client/bridge_int.h:68` | what it does; [view]: what it is |
-| 1 | `Set_Pitch` | `app/client/bridge_int.h:69` | what it sets; [pitch]: what the gadget passes |
-| 1 | `Set_Yaw` | `app/client/bridge_int.h:70` | what it sets; [yaw]: what the gadget passes |
-| 1 | `sender` | `app/client/bridge_int.h:73` | neutral: parameter of On_Gadget_Flash |
-| 1 | `View` | `app/client/bridge_int.h:87` | what it holds |
-| 1 | `Unknown79` | `app/client/bridge_int.h:97` | untagged neutral name |
+| 1 | `Unknown_00` | `app/client/bridge_int.h:37` | untagged neutral name |
+| 1 | `Set_Avatar` | `app/client/bridge_int.h:38` | what it does; [desc]: what it is |
+| 1 | `Set_Scene` | `app/client/bridge_int.h:39` | what it does; [scene]: what it is (a RefCountClass as 0x744C10 wraps it: its Create_Peek is the client's 0x514960) |
+| 1 | `Do_Frame` | `app/client/bridge_int.h:40` | its caller's |
+| 1 | `ANIM_NONE` | `app/client/bridge_int.h:52` | what it stands for |
+| 1 | `VIEW_MAIN` | `app/client/bridge_int.h:58` | what pdaint.cpp passes it for |
+| 1 | `VIEW_CARGO` | `app/client/bridge_int.h:59` | what pdaint.cpp passes it for |
+| 1 | `VIEW_CHARACTER` | `app/client/bridge_int.h:60` | what pdaint.cpp passes it for |
+| 1 | `VIEW_STAR_MAP` | `app/client/bridge_int.h:61` | what pdaint.cpp passes it for |
+| 1 | `NUM_VIEWS` | `app/client/bridge_int.h:62` | the count |
+| 1 | `Set_View` | `app/client/bridge_int.h:69` | what it does; [view]: what it is |
+| 1 | `Set_Pitch` | `app/client/bridge_int.h:70` | what it sets; [pitch]: what the gadget passes |
+| 1 | `Set_Yaw` | `app/client/bridge_int.h:71` | what it sets; [yaw]: what the gadget passes |
+| 1 | `sender` | `app/client/bridge_int.h:74` | neutral: parameter of On_Gadget_Flash |
+| 1 | `View` | `app/client/bridge_int.h:88` | what it holds |
+| 1 | `Unknown79` | `app/client/bridge_int.h:98` | untagged neutral name |
 | 1 | `CamCtlGadgetClass::Unknown_50` | `app/client/camctl.cpp:39` | neutral |
 | 1 | `Unknown_04` | `app/client/camctl.cpp:39` | untagged neutral name |
 | 1 | `Unknown_42EC60` | `app/client/camctl.cpp:63` | untagged neutral name |
@@ -2859,10 +2859,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42ECF0` | `app/client/gd_pip_scene.cpp:72` | untagged neutral name |
 | 1 | `Unknown_42ED20` | `app/client/gd_pip_scene.cpp:100` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/gd_pip_scene.cpp:150` | untagged neutral name |
-| 1 | `x` | `app/client/gd_pip_scene.h:32` | GadgetClass's |
-| 1 | `y` | `app/client/gd_pip_scene.h:32` | GadgetClass's |
-| 1 | `cursor` | `app/client/gd_pip_scene.h:35` | neutral: parameter of Set_Cursor |
-| 1 | `Unknown34` | `app/client/gd_pip_scene.h:38` | untagged neutral name |
+| 1 | `x` | `app/client/gd_pip_scene.h:34` | GadgetClass's |
+| 1 | `y` | `app/client/gd_pip_scene.h:34` | GadgetClass's |
+| 1 | `cursor` | `app/client/gd_pip_scene.h:37` | neutral: parameter of Set_Cursor |
+| 1 | `Unknown34` | `app/client/gd_pip_scene.h:40` | neutral: only released, never set here |
 | 1 | `Unknown2C_02` | `app/client/gd_proxy.cpp:37` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/gd_proxy.cpp:138` | untagged neutral name |
 | 1 | `robj` | `app/client/gd_proxy.h:28` | neutral: parameter of GadgetProxyClass |
@@ -4452,10 +4452,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown79` | `app/client/radar_data.h:47` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/radar_icon_data.cpp:114` | untagged neutral name |
 | 1 | `Unknown4C` | `app/client/radar_system.cpp:47` | untagged neutral name |
-| 1 | `Unknown_7BCA70` | `app/client/radar_system.cpp:88` | untagged neutral name |
+| 1 | `RadarSystemClass::Unknown_7BCA70` | `app/client/radar_system.cpp:88` | neutral |
 | 1 | `Unknown_24` | `app/client/radar_system.cpp:110` | untagged neutral name |
 | 1 | `Unknown_7C0440` | `app/client/radar_system.cpp:122` | untagged neutral name |
-| 1 | `Unknown_7BDD50` | `app/client/radar_system.cpp:178` | untagged neutral name |
 | 1 | `Unknown_7C0910` | `app/client/radar_system.cpp:242` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/radar_system.cpp:261` | untagged neutral name |
 | 1 | `Unknown_7BB8C0` | `app/client/radar_system.cpp:352` | untagged neutral name |
@@ -4464,6 +4463,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7BD980` | `app/client/radar_system.cpp:449` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/radar_system.cpp:453` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/radar_system.cpp:513` | untagged neutral name |
+| 1 | `RadarSystemClass::Unknown_7BDD50` | `app/client/radar_system.cpp:534` | neutral |
 | 1 | `Unknown_Watch_0C` | `app/client/radar_system.cpp:557` | untagged neutral name |
 | 1 | `RadarSystemWatchClass` | `app/client/radar_system.h:32` | neutral (D10) |
 | 1 | `Unknown_Watch_0C` | `app/client/radar_system.h:36` | untagged neutral name |
@@ -4471,8 +4471,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7BD920` | `app/client/radar_system.h:47` | untagged neutral name |
 | 1 | `arg` | `app/client/radar_system.h:49` | neutral: parameter of Clear_Paths |
 | 1 | `Unknown_7BD980` | `app/client/radar_system.h:50` | untagged neutral name |
-| 1 | `Unknown_7BCA70` | `app/client/radar_system.h:52` | untagged neutral name |
-| 1 | `Unknown_7BDD50` | `app/client/radar_system.h:59` | untagged neutral name |
+| 1 | `Unknown_7BCA70` | `app/client/radar_system.h:52` | neutral: the radar's per-frame update, the name not shown |
+| 1 | `Unknown_7BDD50` | `app/client/radar_system.h:59` | neutral: as 0x7BCA70's; was entry |
 | 1 | `Unknown4C` | `app/client/radar_system.h:68` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/radar_system_data_cache.cpp:30` | untagged neutral name |
 | 1 | `Unknown_831F90` | `app/client/radar_system_data_cache.cpp:184` | untagged neutral name |
@@ -7058,30 +7058,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown110` | `app/client/ui_attrb_skills.cpp:578` | untagged neutral name |
 | 1 | `Unknown_548D60` | `app/client/ui_attrb_skills.cpp:594` | untagged neutral name |
 | 1 | `ui_attrb_skills.h` | `app/client/ui_attrb_skills.h:4` | provisional header name for ui_attrb_skills.cpp |
-| 1 | `view` | `app/client/ui_attrb_skills.h:28` | neutral: parameter of Change_View |
-| 1 | `arg` | `app/client/ui_attrb_skills.h:28` | neutral: parameter of Change_View |
-| 1 | `arg` | `app/client/ui_attrb_skills.h:29` | neutral: parameter of Update_Skill_Points |
-| 1 | `skill` | `app/client/ui_attrb_skills.h:30` | neutral |
-| 1 | `Unknown_54A860` | `app/client/ui_attrb_skills.h:30` | untagged neutral name |
-| 1 | `Unknown_54A900` | `app/client/ui_attrb_skills.h:31` | untagged neutral name |
-| 1 | `Unknown_54AB20` | `app/client/ui_attrb_skills.h:32` | untagged neutral name |
-| 1 | `Unknown_54ABE0` | `app/client/ui_attrb_skills.h:33` | untagged neutral name |
-| 1 | `Unknown_B0` | `app/client/ui_attrb_skills.h:34` | untagged neutral name |
-| 1 | `Unknown_CC` | `app/client/ui_attrb_skills.h:35` | untagged neutral name |
-| 1 | `Unknown_D0` | `app/client/ui_attrb_skills.h:36` | untagged neutral name |
-| 1 | `Unknown_D4` | `app/client/ui_attrb_skills.h:37` | neutral |
-| 1 | `Unknown_54ACE0` | `app/client/ui_attrb_skills.h:38` | untagged neutral name |
-| 1 | `Unknown_54B050` | `app/client/ui_attrb_skills.h:39` | untagged neutral name |
-| 1 | `Unknown_54B140` | `app/client/ui_attrb_skills.h:40` | untagged neutral name |
-| 1 | `Unknown_54B400` | `app/client/ui_attrb_skills.h:41` | untagged neutral name |
-| 1 | `Unknown_54B370` | `app/client/ui_attrb_skills.h:42` | untagged neutral name |
-| 1 | `UnknownC4` | `app/client/ui_attrb_skills.h:46` | untagged neutral name |
-| 1 | `UnknownD4` | `app/client/ui_attrb_skills.h:47` | untagged neutral name |
-| 1 | `UnknownD8` | `app/client/ui_attrb_skills.h:48` | untagged neutral name |
-| 1 | `UnknownE4` | `app/client/ui_attrb_skills.h:51` | untagged neutral name |
-| 1 | `UnknownE8` | `app/client/ui_attrb_skills.h:52` | untagged neutral name |
-| 1 | `UnknownF0` | `app/client/ui_attrb_skills.h:54` | untagged neutral name |
-| 1 | `UnknownF8` | `app/client/ui_attrb_skills.h:56` | untagged neutral name |
+| 1 | `view` | `app/client/ui_attrb_skills.h:29` | neutral: parameter of Change_View |
+| 1 | `arg` | `app/client/ui_attrb_skills.h:29` | neutral: parameter of Change_View |
+| 1 | `arg` | `app/client/ui_attrb_skills.h:30` | neutral: parameter of Update_Skill_Points |
+| 1 | `skill` | `app/client/ui_attrb_skills.h:31` | neutral |
+| 1 | `Unknown_54A860` | `app/client/ui_attrb_skills.h:31` | untagged neutral name |
+| 1 | `Unknown_54A900` | `app/client/ui_attrb_skills.h:32` | untagged neutral name |
+| 1 | `Unknown_54AB20` | `app/client/ui_attrb_skills.h:33` | untagged neutral name |
+| 1 | `Unknown_54ABE0` | `app/client/ui_attrb_skills.h:34` | untagged neutral name |
+| 1 | `Unknown_B0` | `app/client/ui_attrb_skills.h:35` | untagged neutral name |
+| 1 | `Unknown_CC` | `app/client/ui_attrb_skills.h:36` | untagged neutral name |
+| 1 | `Unknown_D0` | `app/client/ui_attrb_skills.h:37` | untagged neutral name |
+| 1 | `Unknown_D4` | `app/client/ui_attrb_skills.h:38` | neutral |
+| 1 | `Unknown_54ACE0` | `app/client/ui_attrb_skills.h:39` | untagged neutral name |
+| 1 | `Unknown_54B050` | `app/client/ui_attrb_skills.h:40` | untagged neutral name |
+| 1 | `Unknown_54B140` | `app/client/ui_attrb_skills.h:41` | untagged neutral name |
+| 1 | `Unknown_54B400` | `app/client/ui_attrb_skills.h:42` | untagged neutral name |
+| 1 | `Unknown_54B370` | `app/client/ui_attrb_skills.h:43` | untagged neutral name |
+| 1 | `UnknownC4` | `app/client/ui_attrb_skills.h:47` | untagged neutral name |
+| 1 | `UnknownD4` | `app/client/ui_attrb_skills.h:48` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/ui_attrb_skills.h:49` | untagged neutral name |
+| 1 | `UnknownE4` | `app/client/ui_attrb_skills.h:52` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/ui_attrb_skills.h:53` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/ui_attrb_skills.h:55` | untagged neutral name |
+| 1 | `UnknownF8` | `app/client/ui_attrb_skills.h:57` | untagged neutral name |
 | 1 | `UIAvatarCustTurn` | `app/client/ui_avatar_cust.cpp:379` | neutral (D10) |
 | 1 | `UIAvatarCustTilt` | `app/client/ui_avatar_cust.cpp:380` | neutral (D10) |
 | 1 | `UIAvatarCustRise` | `app/client/ui_avatar_cust.cpp:381` | neutral (D10) |
@@ -16757,14 +16757,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Width` | `app/client/bar3d.h:54` | what it is |
 | 2 | `Rate` | `app/client/bar3d.h:57` | what it is |
 | 2 | `AnimName` | `app/client/bridge_int.cpp:37` | builder: the FAIL_IF's '!anim.AnimName' |
+| 2 | `scene` | `app/client/bridge_int.cpp:209` | builder: the scene the bridge leaves meanwhile |
 | 2 | `env_maps` | `app/client/bridge_int.cpp:232` | builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager |
+| 2 | `BridgeInterface::Set_Scene` | `app/client/bridge_int.cpp:264` | builder |
+| 2 | `scene` | `app/client/bridge_int.cpp:264` | builder: parameter of BridgeInterface::Set_Scene |
 | 2 | `turn` | `app/client/bridge_int.cpp:353` | builder: the rotation rate now |
 | 2 | `numbered` | `app/client/bridge_int.cpp:541` | builder: true for the 1..4 numbered animation variants |
-| 2 | `client` | `app/client/bridge_int.h:34` | builder: parameter of BridgeInterface |
-| 2 | `camera` | `app/client/bridge_int.h:39` | builder: the FAIL_IF's |
-| 2 | `Lose_Control` | `app/client/bridge_int.h:67` | the tag's |
-| 2 | `event` | `app/client/bridge_int.h:73` | builder: parameter of On_Gadget_Flash |
-| 2 | `Client` | `app/client/bridge_int.h:82` | builder: the FAIL_IF's 'Client == NULL' (l.404) |
+| 2 | `client` | `app/client/bridge_int.h:35` | builder: parameter of BridgeInterface |
+| 2 | `scene` | `app/client/bridge_int.h:39` | builder: parameter of Set_Scene |
+| 2 | `camera` | `app/client/bridge_int.h:40` | builder: the FAIL_IF's |
+| 2 | `Lose_Control` | `app/client/bridge_int.h:68` | the tag's |
+| 2 | `event` | `app/client/bridge_int.h:74` | builder: parameter of On_Gadget_Flash |
+| 2 | `Client` | `app/client/bridge_int.h:83` | builder: the FAIL_IF's 'Client == NULL' (l.404) |
 | 2 | `buff_database.h` | `app/client/buff_database.h:18` | d24: header name assumed from the client's buff_database.cpp |
 | 2 | `Get_Type` | `app/client/buff_database.h:29` | builder |
 | 2 | `Type` | `app/client/buff_database.h:31` | the ini key |
@@ -18662,9 +18666,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/gd_key_press.h:35` | builder: parameter of Set_Text |
 | 2 | `Event` | `app/client/gd_key_press.h:40` | what it holds |
 | 2 | `gd_pip_scene.h` | `app/client/gd_pip_scene.h:17` | d24: header name assumed from the client's gd_pip_scene.cpp |
-| 2 | `Is_Over` | `app/client/gd_pip_scene.h:32` | d24: override of the NAME 5 virtual |
-| 2 | `Wrap_Pointer` | `app/client/gd_pip_scene.h:34` | what it does |
-| 2 | `PIPScene` | `app/client/gd_pip_scene.h:37` | builder: the assert's |
+| 2 | `Is_Over` | `app/client/gd_pip_scene.h:34` | d24: override of the NAME 5 virtual |
+| 2 | `Wrap_Pointer` | `app/client/gd_pip_scene.h:36` | what it does |
+| 2 | `PIPScene` | `app/client/gd_pip_scene.h:39` | builder: the assert's |
 | 2 | `GadgetProxyClass::GadgetProxyClass` | `app/client/gd_proxy.cpp:9` | builder |
 | 2 | `GadgetProxyClass::~GadgetProxyClass` | `app/client/gd_proxy.cpp:19` | builder |
 | 2 | `over` | `app/client/gd_proxy.cpp:35` | builder |
@@ -20002,6 +20006,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `radar_icon_data.h` | `app/client/radar_icon_data.h:16` | d24: header name assumed from the client's radar_icon_data.cpp |
 | 2 | `Set_Icon` | `app/client/radar_icon_data.h:34` | builder: what it does |
 | 2 | `Position` | `app/client/radar_icon_data.h:44` | mouse_targeting.cpp's 0x7B7880 compares it with the mouse |
+| 2 | `gutter` | `app/client/radar_system.cpp:88` | builder: parameter of RadarSystemClass::Unknown_7BCA70 |
+| 2 | `starmap` | `app/client/radar_system.cpp:88` | builder: parameter of RadarSystemClass::Unknown_7BCA70 |
+| 2 | `scene` | `app/client/radar_system.cpp:88` | builder: parameter of RadarSystemClass::Unknown_7BCA70 |
 | 2 | `range` | `app/client/radar_system.cpp:103` | builder: the 'ScanRange' field |
 | 2 | `targetable` | `app/client/radar_system.cpp:172` | builder; was valid |
 | 2 | `valid` | `app/client/radar_system.cpp:173` | builder: a valid position and targetable |
@@ -20010,17 +20017,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `wanted_on_starmap` | `app/client/radar_system.cpp:181` | builder; was label |
 | 2 | `show_starmap` | `app/client/radar_system.cpp:182` | builder |
 | 2 | `sdata` | `app/client/radar_system.cpp:183` | builder: as the client's rdata |
+| 2 | `data_cache` | `app/client/radar_system.cpp:534` | builder: parameter of RadarSystemClass::Unknown_7BDD50 |
+| 2 | `scene` | `app/client/radar_system.cpp:534` | builder: parameter of RadarSystemClass::Unknown_7BDD50 |
 | 2 | `radar_system.h` | `app/client/radar_system.h:16` | d24: header name assumed from the client's radar_system.cpp |
 | 2 | `owner` | `app/client/radar_system.h:35` | what it holds |
 | 2 | `Owner` | `app/client/radar_system.h:39` | what it holds |
 | 2 | `RadarSystemClass` | `app/client/radar_system.h:42` | d24: class-from-file (D24) for radar_system.cpp |
 | 2 | `client` | `app/client/radar_system.h:45` | what it stores |
 | 2 | `target` | `app/client/radar_system.h:48` | builder: parameter of Set_Target |
-| 2 | `object` | `app/client/radar_system.h:52` | the gutter, the starmap, the scene |
-| 2 | `arg` | `app/client/radar_system.h:52` | the gutter, the starmap, the scene |
-| 2 | `scene` | `app/client/radar_system.h:52` | the gutter, the starmap, the scene |
+| 2 | `gutter` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
+| 2 | `starmap` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
+| 2 | `scene` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
 | 2 | `hover` | `app/client/radar_system.h:56` | builder: parameter of Set_Hover |
-| 2 | `scene` | `app/client/radar_system.h:59` | builder: parameter of data_cache |
+| 2 | `data_cache` | `app/client/radar_system.h:59` | builder: parameter of Unknown_7BDD50 |
+| 2 | `scene` | `app/client/radar_system.h:59` | builder: parameter of Unknown_7BDD50 |
 | 2 | `Hover` | `app/client/radar_system.h:62` | 0x7BD860 sets it |
 | 2 | `Target` | `app/client/radar_system.h:63` | 0x7BD6E0 sets it |
 | 2 | `WarpPath` | `app/client/radar_system.h:64` | the starmap's FAIL_IF '!WarpPath' |
@@ -21149,9 +21159,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `flag` | `app/client/ui_attrb_skills.cpp:578` | builder: what it holds (the gadget's +0x110) |
 | 2 | `id` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
 | 2 | `avatar` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
-| 2 | `Process_Input` | `app/client/ui_attrb_skills.h:27` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
-| 2 | `UnknownC0` | `app/client/ui_attrb_skills.h:45` | builder |
-| 2 | `UnknownFC` | `app/client/ui_attrb_skills.h:57` | builder |
+| 2 | `Process_Input` | `app/client/ui_attrb_skills.h:28` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `UnknownC0` | `app/client/ui_attrb_skills.h:46` | builder |
+| 2 | `UnknownFC` | `app/client/ui_attrb_skills.h:58` | builder |
 | 2 | `UIAvatarCustEnvMaps` | `app/client/ui_avatar_cust.cpp:237` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
 | 2 | `UIAvatarCustWeightBase` | `app/client/ui_avatar_cust.cpp:238` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
 | 2 | `UIAvatarCustWeightRange` | `app/client/ui_avatar_cust.cpp:239` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
@@ -21737,6 +21747,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/ui_cpit.cpp:284` | builder: the cockpit's main view |
 | 2 | `gadget` | `app/client/ui_cpit.cpp:296` | builder |
 | 2 | `sclient` | `app/client/ui_cpit.cpp:300` | builder: the space client (As_Space_Client) |
+| 2 | `for` | `app/client/ui_cpit.cpp:408` | builder |
 | 2 | `option` | `app/client/ui_cpit.cpp:421` | builder |
 | 2 | `loading` | `app/client/ui_cpit.cpp:1071` | builder: the space client's LoadingView |
 | 2 | `choice` | `app/client/ui_cpit.cpp:1102` | builder |
@@ -21755,6 +21766,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/ui_cpit.cpp:1408` | builder |
 | 2 | `view` | `app/client/ui_cpit.cpp:1419` | builder: the main view (its camera effects) |
 | 2 | `client` | `app/client/ui_cpit.cpp:1420` | builder: the space client (As_Space_Client) |
+| 2 | `it` | `app/client/ui_cpit.cpp:1903` | builder |
 | 2 | `ok` | `app/client/ui_cpit.cpp:1926` | builder: the engine has a non-zero MaxSpeed |
 | 2 | `sclient` | `app/client/ui_cpit.cpp:2024` | builder: the space client (As_Space_Client) |
 | 2 | `owner` | `app/client/ui_cpit.h:28` | what it holds |
@@ -30218,40 +30230,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `HeightScale` | `app/client/bar3d.h:55` | agree qwen+sonnet: what it is |
 | 3 | `WidthScale` | `app/client/bar3d.h:56` | agree qwen+sonnet: what it is |
 | 3 | `Percent` | `app/client/bar3d.h:58` | agree qwen+sonnet: what it holds |
-| 3 | `ANIM_LOSE_CONTROL` | `app/client/bridge_int.h:44` | agree qwen+sonnet: the tag's |
-| 3 | `ANIM_STOP_HARD` | `app/client/bridge_int.h:45` | agree qwen+sonnet: the tag's |
-| 3 | `ANIM_START_WARP` | `app/client/bridge_int.h:46` | agree qwen+sonnet: the tag's |
-| 3 | `ANIM_GET_HIT` | `app/client/bridge_int.h:47` | agree qwen+sonnet: the tag's |
-| 3 | `ANIM_LEFT_TURN_SMALL` | `app/client/bridge_int.h:48` | agree qwen+sonnet: the tag's |
-| 3 | `ANIM_RIGHT_TURN_SMALL` | `app/client/bridge_int.h:49` | agree qwen+sonnet: the tag's |
-| 3 | `ANIM_USE_CONTROLS` | `app/client/bridge_int.h:50` | agree qwen+sonnet: the tag's |
-| 3 | `On_Hit` | `app/client/bridge_int.h:64` | agree qwen+sonnet; was Get_Hit: the tag's; [hit]: NAME 1, what it is |
-| 3 | `On_Warp_Done` | `app/client/bridge_int.h:65` | agree qwen+sonnet; was Start_Warp: the tag's |
-| 3 | `On_Warp_Wait` | `app/client/bridge_int.h:66` | agree qwen+sonnet; was Stop_Hard: the tag's |
-| 3 | `Update_Camera_Bone` | `app/client/bridge_int.h:71` | agree qwen+sonnet: what it does |
-| 3 | `Update_Avatar` | `app/client/bridge_int.h:72` | agree qwen+sonnet: what it does |
-| 3 | `On_Gadget_Flash` | `app/client/bridge_int.h:73` | agree qwen+sonnet: what it handles / the FAIL_IF's '!event' / the callback's second argument |
-| 3 | `Play_Animation` | `app/client/bridge_int.h:74` | agree qwen+sonnet: what it does; [anim, variant]: what they are; [frame, flags]: 0x789C10's |
-| 3 | `Stop_Animation` | `app/client/bridge_int.h:75` | agree qwen+sonnet: what it does |
-| 3 | `Reset_Sounds` | `app/client/bridge_int.h:76` | agree qwen+sonnet: what it does; [time]: bridgesounds.h's |
-| 3 | `Is_Busy` | `app/client/bridge_int.h:78` | agree qwen+sonnet: neutral |
-| 3 | `Peek_Scene` | `app/client/bridge_int.h:79` | agree qwen+sonnet: what it returns |
-| 3 | `Peek_Client` | `app/client/bridge_int.h:80` | agree qwen+sonnet: what it returns |
-| 3 | `Mesh` | `app/client/bridge_int.h:83` | agree qwen+sonnet: what it is |
-| 3 | `BridgeName` | `app/client/bridge_int.h:84` | agree qwen+sonnet: what it holds |
-| 3 | `Avatar` | `app/client/bridge_int.h:85` | agree qwen+sonnet: what it is |
-| 3 | `Scene` | `app/client/bridge_int.h:86` | agree qwen+sonnet: what it is |
-| 3 | `ViewReached` | `app/client/bridge_int.h:88` | agree qwen+sonnet: what it holds |
-| 3 | `InTransition` | `app/client/bridge_int.h:89` | agree qwen+sonnet: what it holds |
-| 3 | `CameraBone` | `app/client/bridge_int.h:90` | agree qwen+sonnet: what it holds |
-| 3 | `CameraTransform` | `app/client/bridge_int.h:91` | agree qwen+sonnet: what it holds |
-| 3 | `HitOffset` | `app/client/bridge_int.h:92` | agree qwen+sonnet: what it holds |
-| 3 | `Turn` | `app/client/bridge_int.h:93` | agree qwen+sonnet: what it holds |
-| 3 | `Pitch` | `app/client/bridge_int.h:94` | agree qwen+sonnet: what it holds |
-| 3 | `Yaw` | `app/client/bridge_int.h:95` | agree qwen+sonnet: what it holds |
-| 3 | `Looking` | `app/client/bridge_int.h:96` | agree qwen+sonnet: what it holds |
-| 3 | `Animation` | `app/client/bridge_int.h:98` | agree qwen+sonnet: what it holds |
-| 3 | `Sounds` | `app/client/bridge_int.h:99` | agree qwen+sonnet: what it is |
+| 3 | `ANIM_LOSE_CONTROL` | `app/client/bridge_int.h:45` | agree qwen+sonnet: the tag's |
+| 3 | `ANIM_STOP_HARD` | `app/client/bridge_int.h:46` | agree qwen+sonnet: the tag's |
+| 3 | `ANIM_START_WARP` | `app/client/bridge_int.h:47` | agree qwen+sonnet: the tag's |
+| 3 | `ANIM_GET_HIT` | `app/client/bridge_int.h:48` | agree qwen+sonnet: the tag's |
+| 3 | `ANIM_LEFT_TURN_SMALL` | `app/client/bridge_int.h:49` | agree qwen+sonnet: the tag's |
+| 3 | `ANIM_RIGHT_TURN_SMALL` | `app/client/bridge_int.h:50` | agree qwen+sonnet: the tag's |
+| 3 | `ANIM_USE_CONTROLS` | `app/client/bridge_int.h:51` | agree qwen+sonnet: the tag's |
+| 3 | `On_Hit` | `app/client/bridge_int.h:65` | agree qwen+sonnet; was Get_Hit: the tag's; [hit]: NAME 1, what it is |
+| 3 | `On_Warp_Done` | `app/client/bridge_int.h:66` | agree qwen+sonnet; was Start_Warp: the tag's |
+| 3 | `On_Warp_Wait` | `app/client/bridge_int.h:67` | agree qwen+sonnet; was Stop_Hard: the tag's |
+| 3 | `Update_Camera_Bone` | `app/client/bridge_int.h:72` | agree qwen+sonnet: what it does |
+| 3 | `Update_Avatar` | `app/client/bridge_int.h:73` | agree qwen+sonnet: what it does |
+| 3 | `On_Gadget_Flash` | `app/client/bridge_int.h:74` | agree qwen+sonnet: what it handles / the FAIL_IF's '!event' / the callback's second argument |
+| 3 | `Play_Animation` | `app/client/bridge_int.h:75` | agree qwen+sonnet: what it does; [anim, variant]: what they are; [frame, flags]: 0x789C10's |
+| 3 | `Stop_Animation` | `app/client/bridge_int.h:76` | agree qwen+sonnet: what it does |
+| 3 | `Reset_Sounds` | `app/client/bridge_int.h:77` | agree qwen+sonnet: what it does; [time]: bridgesounds.h's |
+| 3 | `Is_Busy` | `app/client/bridge_int.h:79` | agree qwen+sonnet: neutral |
+| 3 | `Peek_Scene` | `app/client/bridge_int.h:80` | agree qwen+sonnet: what it returns |
+| 3 | `Peek_Client` | `app/client/bridge_int.h:81` | agree qwen+sonnet: what it returns |
+| 3 | `Mesh` | `app/client/bridge_int.h:84` | agree qwen+sonnet: what it is |
+| 3 | `BridgeName` | `app/client/bridge_int.h:85` | agree qwen+sonnet: what it holds |
+| 3 | `Avatar` | `app/client/bridge_int.h:86` | agree qwen+sonnet: what it is |
+| 3 | `Scene` | `app/client/bridge_int.h:87` | agree qwen+sonnet: what it is |
+| 3 | `ViewReached` | `app/client/bridge_int.h:89` | agree qwen+sonnet: what it holds |
+| 3 | `InTransition` | `app/client/bridge_int.h:90` | agree qwen+sonnet: what it holds |
+| 3 | `CameraBone` | `app/client/bridge_int.h:91` | agree qwen+sonnet: what it holds |
+| 3 | `CameraTransform` | `app/client/bridge_int.h:92` | agree qwen+sonnet: what it holds |
+| 3 | `HitOffset` | `app/client/bridge_int.h:93` | agree qwen+sonnet: what it holds |
+| 3 | `Turn` | `app/client/bridge_int.h:94` | agree qwen+sonnet: what it holds |
+| 3 | `Pitch` | `app/client/bridge_int.h:95` | agree qwen+sonnet: what it holds |
+| 3 | `Yaw` | `app/client/bridge_int.h:96` | agree qwen+sonnet: what it holds |
+| 3 | `Looking` | `app/client/bridge_int.h:97` | agree qwen+sonnet: what it holds |
+| 3 | `Animation` | `app/client/bridge_int.h:99` | agree qwen+sonnet: what it holds |
+| 3 | `Sounds` | `app/client/bridge_int.h:100` | agree qwen+sonnet: what it is |
 | 3 | `Asset` | `app/client/buff_database.h:32` | agree qwen+sonnet: the ini key |
 | 3 | `ToolTip` | `app/client/buff_database.h:33` | agree qwen+sonnet: the ini key |
 | 3 | `AltToolTip` | `app/client/buff_database.h:34` | agree qwen+sonnet: the ini key |
@@ -31160,13 +31172,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Text` | `app/client/gd_key_press.h:36` | agree qwen+sonnet; was Unknown_66AB50 |
 | 3 | `Clear_Event` | `app/client/gd_key_press.h:37` | agree qwen+sonnet: what it does |
 | 3 | `pip` | `app/client/gd_pip_scene.cpp:69` | agree qwen+sonnet |
-| 3 | `PIPSceneGadget` | `app/client/gd_pip_scene.h:30` | agree qwen+sonnet: what the callers pass |
-| 3 | `pip` | `app/client/gd_pip_scene.h:30` | agree: parameter of PIPSceneGadget |
-| 3 | `Set_Cursor` | `app/client/gd_pip_scene.h:35` | agree qwen+sonnet: what it does / tsk_login.h's |
-| 3 | `Position` | `app/client/gd_pip_scene.h:39` | agree qwen+sonnet: what slot +0x30 stores |
-| 3 | `WrapPosition` | `app/client/gd_pip_scene.h:40` | agree qwen+sonnet: what slot +0x30 stores |
-| 3 | `WrapPointer` | `app/client/gd_pip_scene.h:41` | agree qwen+sonnet: what slot +0x30 does with it |
-| 3 | `PointerInside` | `app/client/gd_pip_scene.h:42` | agree qwen+sonnet: what slot +0x30 stores |
+| 3 | `PIPSceneGadget` | `app/client/gd_pip_scene.h:32` | agree qwen+sonnet: what the callers pass |
+| 3 | `pip` | `app/client/gd_pip_scene.h:32` | agree: parameter of PIPSceneGadget |
+| 3 | `Set_Cursor` | `app/client/gd_pip_scene.h:37` | agree qwen+sonnet: what it does / tsk_login.h's |
+| 3 | `Position` | `app/client/gd_pip_scene.h:41` | agree qwen+sonnet: what slot +0x30 stores |
+| 3 | `WrapPosition` | `app/client/gd_pip_scene.h:42` | agree qwen+sonnet: what slot +0x30 stores |
+| 3 | `WrapPointer` | `app/client/gd_pip_scene.h:43` | agree qwen+sonnet: what slot +0x30 does with it |
+| 3 | `PointerInside` | `app/client/gd_pip_scene.h:44` | agree qwen+sonnet: what slot +0x30 stores |
 | 3 | `Set_Sticky` | `app/client/gd_proxy.h:36` | agree qwen+sonnet; was Save_Sticky: after the assert's StickySave / neutral |
 | 3 | `Target` | `app/client/gd_proxy.h:39` | agree qwen+sonnet: neutral (D10): what the slots do with it |
 | 3 | `ProxyMask` | `app/client/gd_proxy.h:40` | agree qwen+sonnet: what 0x66B690 does with it |
@@ -31953,7 +31965,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `data_cache` | `app/client/radar_system.h:57` | agree: parameter of Should_Show_In_Gutter |
 | 3 | `Should_Show_On_Starmap` | `app/client/radar_system.h:58` | agree qwen+sonnet; was Unknown_7BDC70: as the gutter's Update |
 | 3 | `data_cache` | `app/client/radar_system.h:58` | agree: parameter of Should_Show_On_Starmap |
-| 3 | `data_cache` | `app/client/radar_system.h:59` | agree qwen+sonnet; was entry: as 0x7BCA70's |
 | 3 | `ScanRange` | `app/client/radar_system.h:66` | agree qwen+sonnet: what it holds |
 | 3 | `ShowObjectNames` | `app/client/radar_system.h:69` | agree qwen+sonnet; was Unknown4D |
 | 3 | `RadarSystemDataCacheClass` | `app/client/radar_system_data_cache.h:26` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for radar_system_data_cache.cpp |
@@ -32501,14 +32512,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `UpgradeButton` | `app/client/ui_attrb.h:69` | agree qwen+sonnet; was UnknownB4 |
 | 3 | `ExitButton` | `app/client/ui_attrb.h:70` | agree qwen+sonnet; was UnknownB8 |
 | 3 | `AttrbFontSys` | `app/client/ui_attrb_skill_panel.cpp:148` | agree qwen+sonnet: neutral (D10) |
-| 3 | `client` | `app/client/ui_attrb_skills.h:21` | agree qwen+sonnet: as BioInterface's |
-| 3 | `key` | `app/client/ui_attrb_skills.h:27` | agree: parameter of Process_Input |
-| 3 | `Update_Skill_Points` | `app/client/ui_attrb_skills.h:29` | agree qwen+sonnet; was Unknown_54A640: neutral |
-| 3 | `MaximizeButton` | `app/client/ui_attrb_skills.h:49` | agree qwen+sonnet; was UnknownDC |
-| 3 | `MinimizeButton` | `app/client/ui_attrb_skills.h:50` | agree qwen+sonnet; was UnknownE0 |
-| 3 | `SelectedSkill` | `app/client/ui_attrb_skills.h:53` | agree qwen+sonnet; was UnknownEC |
-| 3 | `SkillPoints` | `app/client/ui_attrb_skills.h:55` | agree qwen+sonnet; was UnknownF4 |
-| 3 | `Layer` | `app/client/ui_attrb_skills.h:58` | agree qwen+sonnet: what it is |
+| 3 | `client` | `app/client/ui_attrb_skills.h:22` | agree qwen+sonnet: as BioInterface's |
+| 3 | `key` | `app/client/ui_attrb_skills.h:28` | agree: parameter of Process_Input |
+| 3 | `Update_Skill_Points` | `app/client/ui_attrb_skills.h:30` | agree qwen+sonnet; was Unknown_54A640: neutral |
+| 3 | `MaximizeButton` | `app/client/ui_attrb_skills.h:50` | agree qwen+sonnet; was UnknownDC |
+| 3 | `MinimizeButton` | `app/client/ui_attrb_skills.h:51` | agree qwen+sonnet; was UnknownE0 |
+| 3 | `SelectedSkill` | `app/client/ui_attrb_skills.h:54` | agree qwen+sonnet; was UnknownEC |
+| 3 | `SkillPoints` | `app/client/ui_attrb_skills.h:56` | agree qwen+sonnet; was UnknownF4 |
+| 3 | `Layer` | `app/client/ui_attrb_skills.h:59` | agree qwen+sonnet: what it is |
 | 3 | `UIAvatarCustParts` | `app/client/ui_avatar_cust.cpp:193` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UIAvatarCustGenders` | `app/client/ui_avatar_cust.cpp:235` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UIAvatarCustRaces` | `app/client/ui_avatar_cust.cpp:236` | agree qwen+sonnet: neutral (D10) |
@@ -36083,7 +36094,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1028 |
+| thunk probable | 1029 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -36166,7 +36177,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Activate` | `app/client/gd_text_editor.h:54` |
 | probable | `Activate` | `app/client/pdaint.h:53` |
 | probable | `Activate` | `app/client/sclient_views.h:437` |
-| probable | `Activate` | `app/client/ui_attrb_skills.h:24` |
+| probable | `Activate` | `app/client/ui_attrb_skills.h:25` |
 | probable | `Activate` | `app/client/ui_bio.h:20` |
 | probable | `Activate` | `app/client/ui_buff.h:21` |
 | probable | `Activate` | `app/client/ui_chat_panel.h:42` |
@@ -36703,7 +36714,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:37` |
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:38` |
 | probable | `OrbitalManagerViewInterfaceClass` | `app/shared/orbitalmanager.h:25` |
-| probable | `PIPSceneGadget` | `app/client/gd_pip_scene.h:27` |
+| probable | `PIPSceneGadget` | `app/client/gd_pip_scene.h:29` |
 | probable | `PaletteManagerClass` | `app/common/pal_mgr.h:24` |
 | probable | `Peek_Client` | `app/client/co_data.h:41` |
 | probable | `Peek_Client_Object` | `app/client/co_data.h:38` |
@@ -36914,6 +36925,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Render_Object` | `app/client/client_lego_impl.h:50` |
 | probable | `Set_Render_Object` | `app/client/client_lego_impl.h:91` |
 | probable | `Set_Render_Object` | `app/client/co.h:275` |
+| probable | `Set_Scene` | `app/client/bridge_int.h:39` |
 | probable | `Set_Scene` | `app/client/eff_o.h:62` |
 | probable | `Set_Send_Latency` | `app/common/memconn.h:60` |
 | probable | `Set_Size` | `app/client/unknown_6e1ab0.h:34` |
@@ -37170,7 +37182,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x6277A0` | `app/client/ui_ship_cust.h:72` |
 | probable | `x65EDD0` | `app/client/gadget.h:82` |
 | probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
-| probable | `x66ADA0` | `app/client/gd_pip_scene.h:31` |
+| probable | `x66ADA0` | `app/client/gd_pip_scene.h:33` |
 | probable | `x68` | `app/client/ui_shard.h:32` |
 | probable | `x68` | `app/client/ui_shard.h:33` |
 | probable | `x680790` | `app/client/chat_window.h:76` |

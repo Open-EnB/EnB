@@ -36,7 +36,7 @@ public:
 	~BridgeInterface();									// 0x53B380
 	virtual void Unknown_00(ObserverSubjectClass *subject, void *event);	// +0x00 0x53B500: the mesh's animation started (1: the camera back to the main bone), ended (3: the view reached) or else (the mesh's flag bit 0 cleared)
 	void Set_Avatar(AvatarDescriptionClass *desc);				// 0x53B7A0 (0x74C3B0: the player's own avatar arrived): the race's bridge model and a second avatar of that description for the chair  // NAME 1: what it does; [desc]: what it is
-	void Set_Scene(const RefCountPtr<SceneClass> &scene);	// 0x53BBC0 (SceneClass by the thunk order, slot 0x4074BE) (0x744C10: the main view's bridge scene, or NULL when the camera is outside): the mesh and the avatar out of the old scene and into the new one  // NAME 1: what it does; [scene]: what it is (a RefCountClass as 0x744C10 wraps it: its Create_Peek is the client's 0x514960)
+	void Set_Scene(const RefCountPtr<SceneClass> &scene);	// 0x53BBC0 (SceneClass by the thunk order, slot 0x4074BE) (0x744C10: the main view's bridge scene, or NULL when the camera is outside): the mesh and the avatar out of the old scene and into the new one  // NAME 1: what it does; [scene]: what it is (a RefCountClass as 0x744C10 wraps it: its Create_Peek is the client's 0x514960)	// NAME 5 thunk probable [scene 2]: ?Set_Scene@BridgeInterface@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z NEAR (IM6)
 	void Do_Frame(CameraClass *camera);					// 0x53BD40 (SpaceClientClass's Do_Frame, while there is a scene): the processes, the avatar, the bridge's transform and the camera's (FAIL_IF '!camera')  // NAME 1: its caller's; NAME 2 builder [camera]: the FAIL_IF's
 
 	// What the avatar plays in its chair (+0x7C). The high word is the rank: a playing animation is not replaced by
