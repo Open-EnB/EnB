@@ -58,6 +58,7 @@
 
 // CordCon's Encrypt_Data is private (the client's ?Encrypt_Data@CordCon@@AAEXPAEHG@Z): its friend for the harness
 struct CordHarness {
+	static CordChannel *Get_Channel(CordCon *con, int channel);
 	static void Encrypt(CordCon *con, unsigned char *data, int len, unsigned short counter) { con->Encrypt_Data(data, len, counter); }
 	static bit8 Pump(CordCon *con, const Xtime &now) { return con->pump(now); }	// pump is private too (?pump@CordCon@@AAEDABVXtime@@@Z)
 	// CordMgr's Process_CORD_Packet is private too (the thunk order's ?Process_CORD_Packet@CordMgr@@AAED...): Pump's data path
@@ -365,14 +366,13 @@ static void Pump_Side(FILE *out, Session *s, Side &tx, Side &rx, int n, const ch
 	}
 }
 
-// CordCon::Get_Channel is the replay's own (the client has no such function, cordcon.cpp's notes): grows
-// Channels_ two at a time until it holds the channel.
-CordChannel *CordCon::Get_Channel(int channel)
+// Grow the replay connection's channel list two at a time until it holds channel.
+CordChannel *CordHarness::Get_Channel(CordCon *con, int channel)
 {
-	while ((int)Channels_.size() <= channel) {
-		Add_Channels(2);
+	while ((int)con->Channels_.size() <= channel) {
+		con->Add_Channels(2);
 	}
-	return Channels_[channel];
+	return con->Channels_[channel];
 }
 
 // A message the capture's sender sends for the first time in datagram n: written on our sending
@@ -380,7 +380,7 @@ CordChannel *CordCon::Get_Channel(int channel)
 static void Write_Side(FILE *out, Session *s, Side &tx, const char *dir, const char *name, int d, int channel,
 	int mode, const std::vector<unsigned char> &data)
 {
-	CordChannel *tc = tx.Con->Get_Channel(channel);
+	CordChannel *tc = CordHarness::Get_Channel(tx.Con, channel);
 	if (tc->Mode == 0) {
 		unsigned int got = 0;
 		tx.Con->openc(&got, mode, 0);

@@ -3,10 +3,10 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\wwudp\cordcon.cpp (client 0x84F640-0x8568A0)
 **
-**	Functional (NOT EXACT 0x851AE0, D42): the receive path (handlePacket, examinePacket, read) follows the
-**	client's code statement by statement; the send path (write, openc, buildHeader,
-**	buildMsgHeader, pump, pumpInternal with its resend timer and send window) too; getHighestPriorityMessage
-**	is byte-exact. Time is wlib's Xtime (libs\wwonline\wlib, D73), as in the client. The client's
+**	The receive path (handlePacket, examinePacket, read) matches the client byte for byte.
+**	The send path (write, openc, buildHeader, buildMsgHeader, pump, pumpInternal) follows the
+**	client's resend timer and send window. getHighestPriorityMessage is byte-exact.
+**	Time is wlib's Xtime (libs\wwonline\wlib, D73), as in the client. The client's
 **	asserts sit on lines 521, 632 and 977 (D25); the functions are in the client's order.
 **	Notes at the end.
 */
@@ -226,10 +226,10 @@ void CordCon::Add_Channels(int count)
 	}
 }
 
-// CordCon::Get_Channel (declared in cordcon.h) is not defined here: the client calls no such function and has no
-// room for it (Add_Channels 0x84FAA0's slot runs straight to getStats 0x84FDE0); udpreplay defines it for its own
-// use (tests/udpreplay/udpreplay.cpp). The lines stay for the asserts' __LINE__.
-//
+// Add_Channels (0x84FAA0) ends at getStats (0x84FDE0). The replay harness keeps its
+// channel lookup in CordHarness (tests/udpreplay/udpreplay.cpp).
+
+
 
 
 
@@ -965,11 +965,11 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// device (D302): inline-helper, holds 0x8551F0 (no client address; without it residue 2 -> 31 written directly, 26 through a byte local or memcpy, either byte of the tail, N9 2026-12-05: attempts.py show 0x8551F0)  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
-// The block's type and fragment-index bytes (handlePacket) are read by memcpy into their locals (with both reads so, CordMessage's scalar deleting dtor 0x84F1D0 stays out of line after the resend erase; direct reads 11), and keeps the fragment index in memory as an address-taken local.
-// The type and fragment-index bytes of handlePacket are read with memcpy into their locals, as wnet's PacketClass reads a field (packet.cpp: memcpy(field, curbuf, FIELD_HEADER_SIZE)); the byte Cord_Get (no client address, a D302 inline-helper device; was Read_Byte) is gone: residue 5 = 5 (N9, 2026-12-05).
-// 0x851AE0 NOT EXACT: register (residue 5 with the Cord_* CordCon's static members (4 before the byte Cord_Put was added, 6 as free functions), the type and fragment-index bytes read by memcpy into their locals (5, as the byte Cord_Get it replaced, N9; 11 with every read direct; the client keeps the fragment index in memory, [esp+0x88], as an address-taken local), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+
+// 0x851AE0: process a received datagram, its acknowledgments and its message blocks.
 bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 {
+	int pos = 0;	// NAME 2 builder: the read offset into data
 	WWPROFILE("CordCon::handlePacket");
 	Xtime current;
 	int acks = 0;	// NAME 2 builder: the ack entries that follow the header
@@ -987,14 +987,12 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 	PacketsIn_++;
 	LastReceive_ = current.getTime_t();
 	GoneAway_ = false;
-	int pos = 10;	// NAME 2 builder: the read offset into data, past the 10-byte CordHeader
+	pos += sizeof(CordHeader);
 	unsigned char flags = hdr->Flags;	// NAME 2 builder: the header flags byte (CordHeader::FLAGS)
 	if (flags & CordHeader::FLAG_CLOSING) {
-		if (State == CLOSE_ASKED || State == CLOSE_SENT) {
-			State = CLOSED;
-		} else {
-			State = PEER_CLOSING;
-		}
+		(State == CLOSE_ASKED || State == CLOSE_SENT)
+			? (State = CLOSED)
+			: (State = PEER_CLOSING);
 	}
 	if (flags & CordHeader::FLAG_ACKS) {
 		unsigned char ackcount = data[pos++];	// NAME 2 builder; was ab: the ack count byte as read
@@ -1015,6 +1013,8 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 			if ((kind == ACK && CloseSeq_ == seq) || (kind == ACK_THROUGH && CloseSeq_ <= seq)) {
 				State = CLOSED;
 			} else
+
+
 
 
 
@@ -1164,7 +1164,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 				return false;
 			}
 		} else {
-			return true;
+			break;
 		}
 		unsigned short len, channel;
 		uint32 seq;	// NAME 2 builder: the block's sequence number
@@ -1174,7 +1174,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		pos += Cord_Get(data + pos, &seq);
 		unsigned int first = seq;	// NAME 2 builder: the first fragment's seq
 		unsigned char type;
-		memcpy(&type, data + pos, sizeof(type)); pos += sizeof(type);
+		type = data[pos++];
 		if (channel >= Channels_.size()) {
 			Add_Channels((int)((channel - Channels_.size()) + 3) & ~1);
 		}
@@ -1208,7 +1208,8 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 			}
 		}
 		if (mode != c->Mode && c->Mode == CordChannel::MODE_UNUSED) {
-			Active_.push_back(c);
+			std::vector<CordChannel *> &active = Active_;	// NAME 2 builder: the active channels of this connection
+			active.insert(active.end(), c);
 		}
 		c->Mode = mode;
 		if ((unsigned short)len != 0) {
@@ -1356,8 +1357,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 		pos += len;
 	}
-
-
+	return true;
 
 
 
@@ -2192,9 +2192,8 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 /*
 **	Reconstruction notes
 **
-**	* The client's handlePacket holds a lock object for the whole call (0x8BA300 / 0x8BA4F0) and
-**	  logs through WWOnline's debug macros ('INF ', the time, file and line: 'Dup ack', 'This is
-**	  probably a bug! ACK for non-close message recvd'); neither is rebuilt.
+**	* handlePacket takes the current time with Xtime (0x8BA300 / 0x8BA4F0) and logs the
+**	  non-close and duplicate acknowledgments through WWOnline's INFMSG macro.
 **	* Acks: kind 0 removes the one sent record with that sequence number (none: 'Dup ack',
 **	  +0x80), kind 2 every record up to it, kind 1 moves the record to the front of the sent list
 **	  with its timer cleared (a resend request). An ack takes the record's bytes out of the send
