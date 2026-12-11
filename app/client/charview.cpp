@@ -124,13 +124,13 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 
 
 
-CharacterViewSoundClass::~CharacterViewSoundClass()
-{
-	if (Sound) {
-		Sound->Release_Ref();
-		Sound = NULL;
-	}
-}
+
+
+
+
+
+
+
 
 
 // 0x678450
