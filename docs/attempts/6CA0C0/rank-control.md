@@ -26,6 +26,33 @@ At +0x5F the complete procedure and its relocations agree with the three-key dia
 
 Stock VC6 exhibits the same boundary. In the 56-row source control, sharing the existing text-buffer pointer between RANDLETTER and STRETCH yields 55 rows. The normalized source character load and all three jumps now agree with retail. The first remaining difference lies in the RANDLETTER ellipsis code. The replay for this source is `position-reads-shared-buffer` in `claim504_rank.py.txt`. Restoring just the SCROLL clamp to WWMath::Min reduces the residual to 52 while retaining the correct read and all three jumps. The `position-reads-scroll` replay produces that stock control.
 
+## Stock source with all seven float clamps
+
+The `named-conditions` replay starts at `f3c501579` and retains all seven WWMath calls and the original headers. It assigns the results of 31 existing branch tests to local variables at their original evaluation points. The BLINK, ROTATE, FADE, CYCLE, REVERT and SCROLL_REVERT cases use integer locals. MOVE, SCALE, SWITCH and STAY use Boolean locals. This is a compiler-state experiment. The binary does not establish that the developers named these predicates.
+
+Stock VC6 reproduces the six character stores, the source-character load and the three incoming jumps, including their displacements. The passive observer produces the same procedure and relocation entries as stock and reports late keys 0x800, 0x806 and 0x80C. The 35 differing instruction rows begin at +0xB5C. Two indexed addresses at +0xB5C and +0xBCE reverse the base and index in a `lea`. At +0xE16 the floating-point sum reads its two stack operands in the opposite order. Other differences include a materialized Boolean and a string-length calculation that stock inlines where retail has a call.
+
+| Instruction or edge | Stock and retail procedure offsets | Matching instruction bytes, in order |
+|---|---|---|
+| Character stores | +0x54B, +0x68A, +0x8E1, +0x9D5, +0xA42, +0xAE1 | 881C16, 881C17, 881C16, 881C32, 881C31, 881C30 |
+| Source-character read | +0xA07 | 8A1C3E |
+| Jumps to +0x8F1 | +0x9E5, +0xA53, +0xAF2 | E907FFFFFF, E999FEFFFF, E9FAFDFFFF |
+
+Use `claim504_rank.py.txt form named-conditions` with an unused output path and compile with the normal verify-app flags. Compare the object directly against retail with `tools/re/explain.py`. For the optional trace, use the observer and stock-object comparison described in `rank-findings.md`. The 13-row baseline remains a separate control.
+
+### From 35 differing rows to an exact stock build
+
+| Change from the preceding form | Differing instruction rows | Effect in the retail comparison |
+|---|---:|---|
+| Use the existing `Set_Complete(false)` helper for the final STAY completion store | 7 | Restores the call for the string length and its surrounding instructions |
+| Read `Get_Effect_Phase()` into an integer and compare that value with 2 | 4 | Replaces the STAY Boolean materialization at +0x20E0 with the retail conditional branch |
+| Accumulate the SCROLL width as `float sum = width;` then `sum += (float)box;` | 2 | Restores both x87 stack-operand offsets at +0xE16 and +0xE1A |
+| Move eight named comparisons from BLINK, ROTATE and FADE to the eight WIPE completion tests | 0 | Restores the address-register order in both remaining indexed loads of an effective address |
+
+In the two-row form, exactly two bytes differ across the 9,340-byte procedure with relocation fields masked. They are the index/base specifiers at retail addresses 0x6CAC1E and 0x6CAC90. Naming seven WIPE tests and removing seven earlier predicates also yields an exact control. The eight-test form treats all WIPE arms alike.
+
+With stock VC6 the exact control has the same procedure hash as the earlier compiler diagnostic, `a5ee1bb0cc411338ed0f4ad93cc4e4e44b5bf61cf6b25bf53de0f5c2028e4cc0`. The object audit resolves all 273 relocation fields, finds a unique match at 0x6CA0C0, checks the seven unwind states and retains the eight previous object matches. This result establishes an equivalent source form. The names and original scopes of the locals cannot be read from those bytes.
+
 ## Allocation control
 
 A third diagnostic leaves the ordinary rank calculation intact. When the target requests the block beginning at 0x7A0 through C2's call at 0x10701983, it first asks the existing allocator at 0x1070BEF1 for three blocks of 32. The requested block then begins at 0x800. With the original source this gives the single source-load difference at 0x6CAAC7. Sharing one existing `char *buffer` between RANDLETTER and STRETCH moves the in-block offset by one. With that source and the three-block reservation the entire diagnostic procedure, including its relocations, again matches retail. The shared-buffer source alone scores 13 rows with unmodified VC6.

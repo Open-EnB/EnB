@@ -27,7 +27,7 @@ char Random_Letter()	// NAME 2: random ASCII alphanumeric for FONT_EFFECT_RANDLE
 // RANDLETTER's, STRETCH's and STAY's "..." through fontsys.h's Append_Ellipsis (the client calls the += copy's Get_Length out of line, 0x6CAC4E, as 0x6D676E; STRETCH's inlines whole, the same bytes as written out). The texture rebuilds (XSpacing from MinXSpacing at +0xD28, then 0x6D8DC0 on +0x2D0) are written out at their three sites
 
 
-// NOT EXACT 0x6CA0C0: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, the "..." layer (RANDLETTER / STAY; fontsys.h's Append_Ellipsis since C63), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3)
+// 0x6CA0C0 FontSys::Update_Effect
 void FontSys::Update_Effect(EffectInfoStruct *effect)
 {
 	FontSys *style = this;
@@ -60,7 +60,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	}
 
 	case FONT_EFFECT_BLINK: {
-		if (style->Unknown274[7] == 1) {
+		const int first_step = style->Unknown274[7] == 1;	// NAME 2 builder: the first step resets the blink clock
+		if (first_step) {
 			style->Unknown274[3] = 0;
 		}
 		int period = (int)(500.0f / effect->Speed);
@@ -262,7 +263,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 						style->Unknown4C5 = false;
 						style->ScrollDistance = move + style->ScrollDistance;
 						if (style->ScrollDistance > width) {
-							float sum = width + (float)box; style->Position.X = sum + style->Position.X;	// NAME 2 builder: total wrap shift (width + the box's width)
+							float sum = width;	// NAME 2 builder: total wrap shift (width + the box's width)
+							sum += (float)box;
+							style->Position.X = sum + style->Position.X;
 							style->ScrollDistance = (float)-box;
 						}
 					}
@@ -290,11 +293,13 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		}
 		float x = style->Info.Target.X * 640.0f - pos.X;	// NAME 2 builder: target X offset from pos
 		float y = style->Info.Target.Y * 480.0f - pos.Y;	// NAME 2 builder: target Y offset from pos
-		if (style->Position.X == x && style->Position.Y == y) {
+		const bool at_target = style->Position.X == x && style->Position.Y == y;	// NAME 2 builder: both position components have reached their limits
+		if (at_target) {
 			style->IsComplete = true;
 			return;
 		}
-		style->Position.X = Approach(style->Position.X, x, step / style->Unknown4DC);
+		const float x_step = step / style->Unknown4DC;	// NAME 2 builder: horizontal movement in text coordinates
+		style->Position.X = Approach(style->Position.X, x, x_step);
 		style->Position.Y = Approach(style->Position.Y, y, step / style->Unknown4E0);
 		style->IsComplete = false;
 		break;
@@ -302,10 +307,12 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	case FONT_EFFECT_SCALE: {
 		float rate = effect->Speed * 0.002f;
-		if (effect->Initial < 0.0f) {
+		const bool approach_target = effect->Initial < 0.0f;	// NAME 2 builder: a negative initial scale selects Approach
+		if (approach_target) {
 			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], effect->Intensity, (float)delta * rate);
 		} else {
-			if (effect->Initial < effect->Intensity) {
+			const bool growing = effect->Initial < effect->Intensity;	// NAME 2 builder: initial scale is below the target
+			if (growing) {
 				style->Unknown2F4[0] = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[5] + effect->Initial);
 
 
@@ -318,7 +325,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			}
 			style->Unknown274[5] += delta;
 		}
-		if (style->Unknown2F4[0] == effect->Intensity) {
+		const bool at_target = style->Unknown2F4[0] == effect->Intensity;	// NAME 2 builder: current scale has reached the target
+		if (at_target) {
 			style->IsComplete = true;
 		}
 		style->Unknown254[4] = 2;
@@ -355,66 +363,99 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		if (effect->Intensity > 0.0f) {
 			// wiping in
 			switch (effect->Direction) {
-			case FONT_DIRECTION_LEFT:
+			case FONT_DIRECTION_LEFT: {
 				old = style->TextRect[0];
 				rect[0] = max(style->TextWidth - amount, 1);
 				style->TextRect[1] = style->TextWidth;
-				if (style->TextRect[0] == 1) style->IsComplete = true;
+				const int at_limit = style->TextRect[0] == 1;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
 				if (old != style->TextRect[0]) style->Unknown4C5 = false;
 				break;
-			case FONT_DIRECTION_RIGHT:
+			}
+			case FONT_DIRECTION_RIGHT: {
 				old = style->TextRect[1];
 				rect[0] = 0;
 				rect[1] = min(amount, style->TextWidth);
-				if (rect[1] == style->TextWidth) style->IsComplete = true;
+				const int at_limit = rect[1] == style->TextWidth;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
 				if (old != rect[1]) style->Unknown4C5 = false;
 				break;
-			case FONT_DIRECTION_UP:
+			}
+			case FONT_DIRECTION_UP: {
 				old = style->TextRect[2];
 				rect[2] = max(style->TextHeight - amount, 0);
 				rect[3] = style->TextHeight;
-				if (rect[2] == 0) style->IsComplete = true;
+				const int at_limit = rect[2] == 0;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
 				if (old != rect[2]) style->Unknown4C5 = false;
 				break;
-			case FONT_DIRECTION_DOWN:
+			}
+			case FONT_DIRECTION_DOWN: {
 				old = style->TextRect[3];
 				rect[2] = 0; val = min(amount, style->TextHeight);
 				style->TextRect[3] = val;
-				if (val == style->TextHeight) style->IsComplete = true;
+				const int at_limit = val == style->TextHeight;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
 				if (old != val) style->Unknown4C5 = false;
 				break;
+			}
 			}
 		} else {
 			// wiping out
 			switch (effect->Direction) {
-			case FONT_DIRECTION_LEFT:
+			case FONT_DIRECTION_LEFT: {
 				old = style->TextRect[1];
 				rect[0] = 0;
 				rect[1] = max(style->TextWidth - amount, 1);
-				if (rect[1] == 1) style->IsComplete = true;
+				const int at_limit = rect[1] == 1;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
 				if (old != rect[1]) style->Unknown4C5 = false;
 				break;
-			case FONT_DIRECTION_RIGHT:
+			}
+			case FONT_DIRECTION_RIGHT: {
 				old = style->TextRect[0];
 				rect[0] = min(amount, style->TextWidth);
 				rect[1] = style->TextWidth;
-				if (style->TextRect[0] == style->TextWidth) style->IsComplete = true;
+				const int at_limit = style->TextRect[0] == style->TextWidth;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
 				if (old != rect[0]) style->Unknown4C5 = false;
 				break;
-			case FONT_DIRECTION_UP:
+			}
+			case FONT_DIRECTION_UP: {
 				old = style->TextRect[3];
 				rect[2] = 0;
-				{ int value = max(style->TextHeight - amount, 1); rect[3] = value;	// NAME 2 builder: clamped wipe-out height
-				if (rect[3] == 1) style->IsComplete = true;
-				if (old != value) style->Unknown4C5 = false; }
+				int value = max(style->TextHeight - amount, 1);	// NAME 2 builder: clamped wipe-out height
+				rect[3] = value;
+				const int at_limit = rect[3] == 1;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
+				if (old != value) style->Unknown4C5 = false;
 				break;
-			case FONT_DIRECTION_DOWN:
+			}
+			case FONT_DIRECTION_DOWN: {
 				old = style->TextRect[2]; val = min(amount, style->TextHeight);
 				rect[2] = val;
 				style->TextRect[3] = style->TextHeight;
-				if (val == style->TextHeight) style->IsComplete = true;
+				const int at_limit = val == style->TextHeight;	// NAME 2 builder: this wipe edge has reached its limit
+				if (at_limit) {
+					style->IsComplete = true;
+				}
 				if (old != rect[2]) style->Unknown4C5 = false;
 				break;
+			}
 			}
 		}
 		break;
@@ -443,7 +484,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_CYCLE: {
 		// between the two colors on a sine
 		style->Unknown4C5 = false;
-		if (style->Unknown274[7] == 1) {
+		const int first_step = style->Unknown274[7] == 1;	// NAME 2 builder: the first step resets the color cycle clock
+		if (first_step) {
 			style->Unknown274[3] = 0;
 		}
 		const ColorInfoStruct *second = style->Colors[1];
@@ -485,28 +527,34 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_REVERT: {
 		// the scale, alpha and rotation back to 1, 1, -1 unless another effect drives them; the position back
 		float step = (float)delta * effect->Speed * 0.001f;
-		if (style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f) {
+		const int restore_scale = style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
+		if (restore_scale) {
 			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f) {
+		const int restore_alpha = style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
+		if (restore_alpha) {
 			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f) {
+		const int restore_rotation = style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
+		if (restore_rotation) {
 			style->Unknown2F4[1] = Approach(style->Unknown2F4[1], -1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y) {
+		const int restore_line_y = style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y;	// NAME 2 builder: the current line returns to its original Y
+		if (restore_line_y) {
 			style->Position.Y = style->Unknown470.Y;
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown274[7] == 0 && style->Position.X != style->Unknown470.X) {
+		const int restore_line_x = style->Unknown274[7] == 0 && style->Position.X != style->Unknown470.X;	// NAME 2 builder: the text returns to its original X
+		if (restore_line_x) {
 			style->Position[0] = style->Unknown470.X;
 			style->ScrollDistance = 0;
 			style->Unknown4C5 = false;
 		}
-		if (style->FontIndex == 1 && style->Unknown274[7] == 0) {
+		const int restore_font = style->FontIndex == 1 && style->Unknown274[7] == 0;	// NAME 2 builder: the first font is restored
+		if (restore_font) {
 			style->FontIndex = 0;
 			style->Unknown_6CE4E0(0);
 			style->Unknown4C5 = false;
@@ -517,23 +565,28 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_SCROLL_REVERT: {
 		// as REVERT, the vertical position only
 		float step = (float)delta * effect->Speed * 0.001f;
-		if (style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f) {
+		const int restore_scale = style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
+		if (restore_scale) {
 			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f) {
+		const int restore_alpha = style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
+		if (restore_alpha) {
 			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f) {
+		const int restore_rotation = style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
+		if (restore_rotation) {
 			style->Unknown2F4[1] = Approach(style->Unknown2F4[1], -1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y) {
+		const int restore_line_y = style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y;	// NAME 2 builder: the current line returns to its original Y
+		if (restore_line_y) {
 			style->Position.Y = style->Unknown470.Y;
 			style->Unknown4C5 = false;
 		}
-		if (style->FontIndex == 1 && style->Unknown274[7] == 0) {
+		const int restore_font = style->FontIndex == 1 && style->Unknown274[7] == 0;	// NAME 2 builder: the first font is restored
+		if (restore_font) {
 			style->FontIndex = 0;
 			style->Unknown_6CE4E0(0);
 			style->Unknown4C5 = false;
@@ -543,7 +596,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	case FONT_EFFECT_SWITCH: {
 		// to the other font (Info.FontType[1]) once, at the effect's start
-		if (style->Unknown274[9] == 0 || (style->Unknown274[7] == 1 && style->Unknown274[8] == 0)) {
+		const bool switch_font = style->Unknown274[9] == 0 || (style->Unknown274[7] == 1 && style->Unknown274[8] == 0);	// NAME 2 builder: the effect changes the active font
+		if (switch_font) {
 			style->FontIndex = 1 - style->FontIndex;
 			style->Unknown_6CE4E0(style->FontIndex);
 		}
@@ -592,7 +646,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		if (!timed_out && !all_done) {
 			break;
 		}
-		if (style->Unknown274[11] + delta >= (style->LineCount - style->CurrentLine) * (style->Info.TimeSpacing * 1000.0f)
+		const int elapsed = style->Unknown274[11] + delta;	// NAME 2 builder: time accumulated in STAY
+		if (elapsed >= (style->LineCount - style->CurrentLine) * (style->Info.TimeSpacing * 1000.0f)
 			|| style->Info.Spacing >= 0.0f) {
 			style->Reset_Effects();
 			style->Unknown274[2] = 0;
@@ -605,9 +660,11 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			if (all_done) {
 				style->Unknown270 = 0;
 				style->Unknown274[0] = 0;
-				if (style->Get_Effect_Phase() == 2) {
+				const int phase = style->Get_Effect_Phase();	// NAME 2 builder: current effect phase
+				if (phase == 2) {
 					// the last stage: Unknown450 says what then (0 again, 1 hide, 2 remove)
-					switch (style->Unknown450) {
+					const int action = style->Unknown450;	// NAME 2 builder: the configured action after the last phase
+					switch (action) {
 					case 0:
 						style->Unknown440 = 0;
 						break;
@@ -619,7 +676,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 						break;
 					}
 				} else {
-					style->Unknown440 = (style->Get_Effect_Phase() + 1) % 3;
+					const int next_phase = (style->Get_Effect_Phase() + 1) % 3;	// NAME 2 builder: the next of the three effect phases
+					style->Unknown440 = next_phase;
 				}
 				if (style->RestoreText) {
 					// the text saved in Unknown2F0 back
@@ -641,7 +699,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			rect[0] = 0;
 			rect[1] = style->TextWidth;
 			rect[2] = 0;
-			style->IsComplete = false;
+			style->Set_Complete(false);
 			rect[3] = style->TextHeight;
 			style->Clear_Revealed_Letters();
 			int *changed = style->Unknown254; changed[0] = 0;

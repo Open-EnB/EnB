@@ -44,6 +44,25 @@ def form(name):
     b = text.index('\n}', a)
     part = text[a:b]
     assert part.count('WWMath::Min(') + part.count('WWMath::Max(') == 7
+    if name == 'named-conditions':
+        integer_tests = {'BLINK', 'ROTATE', 'FADE', 'CYCLE', 'REVERT', 'SCROLL_REVERT'}
+        boolean_tests = {'MOVE', 'SCALE', 'SWITCH', 'STAY'}
+        arms = re.split(r'(case FONT_EFFECT_(?:\w+):)', part)
+        for index in range(1, len(arms), 2):
+            effect = arms[index][len('case FONT_EFFECT_'):-1]
+            if effect not in integer_tests | boolean_tests:
+                continue
+            kind = 'int' if effect in integer_tests else 'bool'
+            tests = re.compile(r'^(\t+)if \(([^\n]*)\) \{[ \t]*$', re.M)
+            arm = arms[index+1]
+            for number, match in reversed(list(enumerate(tests.finditer(arm)))):
+                indent, expression = match.groups()
+                local = 'condition_' + effect.lower() + str(number)
+                declaration = f'{indent}const {kind} {local} = ({expression});'
+                branch = f'{indent}if ({local}) {{'
+                arm = arm[:match.start()] + declaration + '\n' + branch + arm[match.end():]
+            arms[index+1] = arm
+        part = ''.join(arms)
     if name == 'seven-macros':
         part = part.replace('WWMath::Min(', 'MIN(').replace('WWMath::Max(', 'MAX(')
     if name in ('position-reads', 'position-reads-ellipsis', 'position-reads-shared-buffer', 'position-reads-scroll'):
@@ -186,7 +205,7 @@ def read(log, lines):
 
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='cmd',required=True)
-    f=sub.add_parser('form'); f.add_argument('name',choices=['base','seven-macros','position-reads','position-reads-ellipsis','position-reads-shared-buffer','position-reads-scroll','shared-text-buffer','split-one-char','FO-13']); f.add_argument('output',type=Path)
+    f=sub.add_parser('form'); f.add_argument('name',choices=['base','named-conditions','seven-macros','position-reads','position-reads-ellipsis','position-reads-shared-buffer','position-reads-scroll','shared-text-buffer','split-one-char','FO-13']); f.add_argument('output',type=Path)
     o=sub.add_parser('observer'); o.add_argument('stock',type=Path); o.add_argument('output',type=Path); o.add_argument('--split',action='store_true')
     r=sub.add_parser('read'); r.add_argument('log',type=Path); r.add_argument('lines')
     v=sub.add_parser('check'); v.add_argument('stock',type=Path); v.add_argument('observed',type=Path)
