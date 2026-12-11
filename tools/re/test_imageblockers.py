@@ -84,6 +84,21 @@ class Blockers(unittest.TestCase):
         self.assertEqual(got, {0x401000: 'res 46 app/a.cpp:5', 0x402000: 'res 21 app/b.cpp:9'})
 
 
+class Moved(unittest.TestCase):
+    def test_nearest_over_the_whole_list(self):
+        # x1 (far, earlier in client order) and x2 (near) both lack a name pair; ours has one copy y of their size behind
+        # another pair (r): the nearest client row takes it, not the first in client order (galaxy_map_render, IM5)
+        c = [R(0x0F00, 0x40, 0x30, 1, 'p', ''), R(0x1000, 0x30, 0x20, 0, '', ''),
+             R(0x2000, 0x20, 0x10, 1, 'q', ''), R(0x2020, 0x30, 0x20, 1, '', ''), R(0x2060, 0x20, 0x10, 1, 'r', '')]
+        o = [R(0x0F00, 0x40, 0x30, 1, 'p', 'a.obj'), R(0x2000, 0x20, 0x10, 1, 'q', 'a.obj'),
+             R(0x2020, 0x20, 0x10, 1, 'r', 'a.obj'), R(0x2040, 0x30, 0x20, 1, '?y', 'a.obj')]
+        out, left_c, left_o = B.match(c, o, {0x0F00: 0x0F00, 0x2000: 0x2000, 0x2060: 0x2020})
+        moved = [(x.start, y.start) for x, y, how in out if how == 'moved']
+        self.assertEqual(moved, [(0x2020, 0x2040)])
+        self.assertEqual([x.start for x in left_c], [0x1000])
+        self.assertEqual(left_o, [])
+
+
 class Callers(unittest.TestCase):
     def test_call_sites(self):
         import struct

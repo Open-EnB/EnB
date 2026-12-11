@@ -99,17 +99,34 @@ def match(crows, orows, pairs):
     for key, y in left_o:
         if y.start not in taken:
             bysize[y.size].append((key, y))
-    for x in left_c:
+    cands = []                                            # every same-size pair, nearest first over the whole list (IM5:
+    for x in left_c:                                      # in client order a far client row took a near one's copy)
         if x.start in gone:
             continue
-        cand = [ky for ky in bysize.get(x.size, []) if ky[1].start not in taken]
-        if not cand:
+        for key, y in bysize.get(x.size, []):
+            dist = abs(y.start - x.start)
+            if x.size >= 24 or dist <= NEAR:
+                cands.append((dist, x.start, y.start, x, y))
+    moved = []
+    for dist, _cs, _os, x, y in sorted(cands, key=lambda t: t[:3]):
+        if x.start in gone or y.start in taken:
             continue
-        key, y = min(cand, key=lambda ky: abs(ky[1].start - x.start))
-        if x.size >= 24 or abs(y.start - x.start) <= NEAR:
-            taken.add(y.start)
-            gone.add(x.start)
-            out.append((x, y, 'moved'))
+        taken.add(y.start)
+        gone.add(x.start)
+        moved.append((x, y))
+    bysz = collections.defaultdict(list)                  # same-size copies close together keep their order: within a
+    for x, y in moved:                                    # run of client rows NEAR apart, ours in the same order
+        bysz[x.size].append((x, y))
+    for run_rows in bysz.values():
+        run_rows.sort(key=lambda xy: xy[0].start)
+        k = 0
+        while k < len(run_rows):
+            j = k + 1
+            while j < len(run_rows) and run_rows[j][0].start - run_rows[j - 1][0].start <= NEAR:
+                j += 1
+            ys = sorted((y for _x, y in run_rows[k:j]), key=lambda r: r.start)
+            out += [(x, y, 'moved') for (x, _y), y in zip(run_rows[k:j], ys)]
+            k = j
     return (sorted(out), [x for x in left_c if x.start not in gone],
             [(key, y) for key, y in left_o if y.start not in taken])
 
