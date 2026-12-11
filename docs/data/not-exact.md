@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-88 entries in 64 files.
+87 entries in 64 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -91,7 +91,6 @@ edit the comments in the code, not this file.
 | `app/shared/unknown_46c730.cpp:1224` | `LandClass::Unknown_473290` | marker | NOT EXACT 0x472F80: literal (13 masked rows: the direction loop's x87 stack, the client copies nz and ny where ours copies w.Y and exchanges w.X; attempts.csv 0x472F80) |
 | `app/shared/unknown_474530.cpp:154` | `LandPatchClass::Build_Vertices` | marker | NOT EXACT 0x474790: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before; i and xi stepped together in the for (i++, xi++: 7 -> 4 rows, SR6); attempts.csv 0x474790) |
 | `app/shared/unknown_499180.cpp:19` | `Unknown_4991F0` | marker | NOT EXACT: x87 operand order (masked residue 2, registers only: the divisor's first product loads (*RayDirection)[0] and multiplies by PlaneNormal[0] at 0x4992D3, the client the other way round; equal values); every sum's association and every other load is the client's; attempts.csv 0x4991F0 @0x4991F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05... |
-| `app/wwudp/cordcon.cpp:270` | `CordCon::openc` | mention | NOT EXACT (residue 45): the client opens odd channels, the server even ones: the unused one written least recently, the search going on from where it stopped after two more are made. The start code and dead test are the client's (two movs, sete / test cl, 1 threaded on IsServer_'s flags); left: the client loads the channel base after the loop guard, strides i*4. |
 | `app/wwudp/cordcon.cpp:1434` | `CordCon::pumpInternal` | marker | NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the ... |
 | `app/wwudp/cordmgr.cpp:669` | `CordMgr::Process_Go_Away_Packet` | mention | NOT EXACT: order (residue 2: the client zeroes con after the switch's jump, in case 4 / 5; ours before it). 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that addre... |
 | `app/wwudp/cordmgr.h:12` | `Cord_SHA` | mention | NOT EXACT), Process_Zero_Read, Pump_Connections, Connect, Find_Connection, Cancel_Connect, Release, Pending_Messages, Pump_Releases, Get_Data_Socket, Find_Data_Socket, Process_CORD_Packet, Compute_Ticks, and the handshake handlers (Process_SYN1_Packet / Process_ACK1_Packet / Process_SYN2_Packet / Process_ACK2_Packet). Layout (the members the rebuilt code uses, at the client's offsets; the lists ar... |

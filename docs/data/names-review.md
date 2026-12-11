@@ -29811,8 +29811,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `j` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
 | 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
 | 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
-| 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
-| 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
+| 2 | `start` | `app/wwudp/cordcon.cpp:274` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `part` | `app/wwudp/cordcon.cpp:550` | builder: bytes in this record |
 | 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
 | 2 | `incomplete` | `app/wwudp/cordcon.cpp:653` | builder: a fragmented message still missing a fragment |

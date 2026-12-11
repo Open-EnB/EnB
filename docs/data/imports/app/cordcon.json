@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "CordCon, client 0x84F640-0x8568A0 (M1.4; CordChannel and its pool in cordchannel.cpp): exact but for openc 0x84FF70 and pumpInternal 0x853A30, both functional (D42; markers and attempts.csv); exact among the rest: the constructor 0x84F640, pumpClose 0x850260, write 0x850C70, read 0x850FD0, examinePacket 0x8514D0, handlePacket 0x851AE0, pump 0x853560, getHighestPriorityMessage 0x854890, Cord_Get 0x854C90, Encrypt_Data 0x854D00, buildMsgHeader 0x854FC0 and buildHeader 0x8551F0; ENABLE_WWPROFILE defined (E&B's profiler samples); the asserts on the client's lines 521, 632, 977 and the log calls on 355, 390, 1068, 1141, 1749 (D25)",
+ "description": "CordCon, client 0x84F640-0x8568A0 (M1.4; CordChannel and its pool in cordchannel.cpp): exact but for pumpInternal 0x853A30 (functional, D42, marker and attempts.csv); exact among the rest: the constructor 0x84F640, openc 0x84FF70, pumpClose 0x850260, write 0x850C70, read 0x850FD0, examinePacket 0x8514D0, handlePacket 0x851AE0, pump 0x853560, getHighestPriorityMessage 0x854890, Cord_Get 0x854C90, Encrypt_Data 0x854D00, buildMsgHeader 0x854FC0 and buildHeader 0x8551F0; ENABLE_WWPROFILE defined (E&B's profiler samples); the asserts on the client's lines 521, 632, 977 and the log calls on 355, 390, 1068, 1141, 1749 (D25)",
  "expected": {},
  "in_tree": [
   "0x42B320",
@@ -27,6 +27,7 @@
   "0x84FAA0",
   "0x84FDE0",
   "0x84FED0",
+  "0x84FF70",
   "0x8501A0",
   "0x8501D0",
   "0x850200",
