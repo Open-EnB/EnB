@@ -1,0 +1,37 @@
+import itertools
+HYPOTHESIS = ('FO1 b5: 0x63E770 through the inline layer 0x63D280: costlier tests (size() != 0, TeleportMode != 0, '
+              '!empty(), the avatar through RefCountPtr -> per use, *it per use) spend the budget so end()s conversion goes out of line')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63E770'
+ADDRESS = 0x63E770
+
+def body(sz, tm, noav, noentry):
+    E = '(*it)' if noentry else 'entry'
+    A = 'savatar->Avatar' if noav else 'avatar'
+    s = '\tfloat time = WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n'
+    s += '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\t// NAME 1 neutral\n'
+    s += '\twhile (it != UnknownEC.end()) {\n'
+    s += '\n' if noentry else '\t\tUIStarbaseUnknownECStruct *entry = *it;\t// NAME 2 builder\n'
+    s += '\t\t%s->Time += time;\n' % E
+    s += '\t\tUIStarbaseUnknownCCClass *savatar = Unknown_63D280(%s->ID);\t// NAME 2 builder\n' % E
+    s += '\t\tif (savatar) {\n'
+    s += '\n' if noav else '\t\t\tAvatarClass *avatar = savatar->Avatar.Peek();\t// NAME 2 builder\n'
+    size = {'p': '%s->Unknown318.size()', 'ne': '%s->Unknown318.size() != 0', 'em': '!%s->Unknown318.empty()'}[sz] % A
+    tele = {'p': '%s->TeleportMode', 'ne': '%s->TeleportMode != 0'}[tm] % A
+    s += '\t\t\tif (%s && %s->Time <= 10.0f) {\n\t\t\t\t++it;\n\t\t\t\tcontinue;\n\t\t\t}\n' % (size, E)
+    s += '\t\t\tif (%s && %s->Time <= 10.0f) {\n\t\t\t\t++it;\n\t\t\t\tcontinue;\n\t\t\t}\n' % (tele, E)
+    s += '\t\t}\n'
+    s += '\t\tUnknown_63D060(%s->ID);\n\t\tdelete %s;\n\t\tit = UnknownEC.erase(it);\n\t}\n' % (E, E)
+    return s
+
+def cur():
+    src = open(FILE).read()
+    i = src.index('void StarbaseInterface::Unknown_63E770()')
+    j = src.index('{\n', i) + 2
+    k = src.index('\n}\n', j) + 1
+    return src[j:k]
+
+CUR = cur()
+FORMS = {}
+for sz, tm, noav, noentry in itertools.product(['p', 'ne', 'em'], ['p', 'ne'], [False, True], [False, True]):
+    FORMS['%s_%s_%s_%s' % (sz, tm, 'noav' if noav else 'av', 'noent' if noentry else 'ent')] = [(CUR, body(sz, tm, noav, noentry))]

@@ -3678,12 +3678,12 @@ static inline EnvironmentMapManagerClass *Unknown_Env_Maps(ClientClass *client) 
 
 
 // (0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)
-// NOT EXACT: 0x63E770, order-only (FO1 2026-12-11: residue 4, frame and calls as the client's; the frame time's qword stores, high dword first, come before push ebx in the client and after it in ours)
-// (earlier rounds: a file-static find layer, 1-16 dead size() reads, inline_depth, statement shapes: docs/attempts/63E770)
+// (0x63E770: earlier rounds' forms (a file-static find layer, dead size() reads, inline_depth, statement shapes) in docs/attempts/63E770)
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;	// NAME 2 builder
+	float time = WW3D::Get_Frame_Time();	// NAME 2 builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx)
+	time *= 0.001f;
 	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();	// NAME 1 neutral
 	while (it != UnknownEC.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder

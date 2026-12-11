@@ -1,0 +1,25 @@
+HYPOTHESIS = ('FO1 b7: 0x63E770 at residue 4 (order-only, the frame time\'s qword stores after push ebx): loop and '
+              'declaration shapes on the kept form move VC6\'s scheduling tie of the prologue push')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63E770'
+ADDRESS = 0x63E770
+
+T = '\tfloat time = WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n'
+IT = '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\t// NAME 1 neutral\n'
+W = '\twhile (it != UnknownEC.end()) {\n'
+SAV = '\t\tUIStarbaseUnknownCCClass *savatar = Unknown_63D280(entry->ID);\t// NAME 2 builder\n'
+IF = '\t\tif (savatar) {\n'
+ENT = '\t\tUIStarbaseUnknownECStruct *entry = *it;\t// NAME 2 builder\n'
+ERASE = '\t\tit = UnknownEC.erase(it);\n'
+TIMEADD = '\t\tentry->Time += time;\n'
+
+FORMS = {
+    'for_init': [(IT + W, '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it;\t// NAME 1 neutral\n\tfor (it = UnknownEC.begin(); it != UnknownEC.end(); ) {\n')],
+    'for_decl': [(IT + W, '\tfor (std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin(); it != UnknownEC.end(); ) {\t// NAME 1 neutral\n\n')],
+    'sav_ne': [(IF, '\t\tif (savatar != NULL) {\n')],
+    'sav_assign': [(SAV + IF, '\t\tUIStarbaseUnknownCCClass *savatar;\t// NAME 2 builder\n\t\tif ((savatar = Unknown_63D280(entry->ID)) != NULL) {\n')],
+    'add_long': [(TIMEADD, '\t\tentry->Time = entry->Time + time;\n')],
+    'ent_ref': [(ENT, '\t\tUIStarbaseUnknownECStruct *&entry = *it;\t// NAME 2 builder\n')],
+    'time_after_sav': [(T, '\n'), (TIMEADD, '\t\tentry->Time += WW3D::Get_Frame_Time() * 0.001f;\n')],
+    'it_end_ne': [(W, '\twhile (UnknownEC.end() != it) {\n')],
+}
