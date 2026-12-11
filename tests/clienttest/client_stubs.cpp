@@ -39,7 +39,7 @@ void SpaceClientOptionsClass::Add_Camera_Mode(INIClass &, const char *section) {
 // ------------------------------------------------------------------------- the main view's radar (mainview.cpp's 0x512A00)
 
 // the radar's 0x7BCA70: written by hand for its trace (whether the scene is set); gen_stubs.py writes the +0x84 object's 0x7B6BD0
-void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *, StarmapPIPClass *arg, const RefCountPtr<RefCountClass> &scene)
+void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *, StarmapPIPClass *arg, const RefCountPtr<SceneClass> &scene)
 {
 	Trace("stub RadarSystemClass::Unknown_7BCA70 %s, scene %s", arg ? "an object" : "NULL", scene.Peek() ? "set" : "NULL");
 }
