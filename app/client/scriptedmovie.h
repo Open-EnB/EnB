@@ -52,7 +52,7 @@ struct ScriptedMovieCameraStruct  // NAME 2 builder: camera attachment and field
 	ScriptedMovieCameraStruct() : RenderObject(NULL), Bone(-1), Fov(0.0f, 0.0f) {}  // NAME 2 builder: default camera attachment
 	RenderObjClass *RenderObject;						// +0x00: the model whose bone carries the camera  // NAME 2 builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject'
 	int Bone;											// +0x04  // NAME 2: Add_Sub_Object_To_Bone's argument
-	Vector2 Fov;										// +0x08: the view plane's horizontal (X) and vertical (Y) field of view (X 0: the camera's own); the implicit operator = 0x80B100 (Vector2's makes it a function, generated with the template copies)  // NAME 2: Set_View_Plane's arguments
+	Vector2 Fov;										// +0x08: the view plane's horizontal (X) and vertical (Y) field of view (X 0: the camera's own); the implicit operator = 0x80B100 (Vector2's makes it a function, generated with the template copies)  // NAME 2 builder: Set_View_Plane's two arguments (0x8027C0)
 };
 class MeshSoundClass;	// meshsnd.h: meshsnd.cpp's sound on a model's bone (0x50 bytes, constructor 0x7ED1D0)
 class ScriptedMovieViewClass : public UIViewClass	// NAME 2: SpaceClientClass's member 'ScriptedMovieView' (G_ASSERT l.4127)
