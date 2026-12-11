@@ -460,13 +460,13 @@ static int CellDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F8, the same for <td>
 static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0	// NAME 3 agree qwen+sonnet
 
 // An HTML colour (#RRGGBB) as a COLORREF (0x00BBGGRR), its digits read three times as the client does.
-#define Get_Colorref(str) (((strtoul((str) + 1, &end, 16) & 0xFF) << 16) | (strtoul((str) + 1, &end, 16) >> 16) | (strtoul((str) + 1, &end, 16) & 0xFF00))
+static inline COLORREF Get_Colorref(Wstring &str, char **endp) { return ((strtoul(str.get() + 1, endp, 16) & 0xFF) << 16) | (strtoul(str.get() + 1, endp, 16) >> 16) | (strtoul(str.get() + 1, endp, 16) & 0xFF00); }  // NAME 2 builder [str 2, endp 2]
 
 
 
 
 
-// NOT EXACT: 0x7710D0, register allocation (<li> / <body> add clamps, the <img> link count, the end loops, the <table> inset: each client form alone rotates block / fontheight / tagend from ebp / ebx / edi); budget and frame as the client's. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT: 0x7710D0, 42 masked / 8 regs in 6 <img> regions (0x7743FC-0x774635: this stays in edi instead of splitting to esi before Find_Link_By_Name); 447/453 regions, 452 calls, and frame 0x284 exact. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 {
 	char *start;
@@ -504,11 +504,11 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				}
 			}
 			if (tagend == NULL && strlen(cptr) != 0) {
-				Add_Text(block, cptr, strlen(cptr), block->Get_Width() - block->Get_HPadding(), -1);
+				Add_Text(block, cptr, strlen(cptr), block->Get_Width() - block->HPadding, -1);
 				break;
 			}
 			if (tagstart > cptr && strlen(cptr) != 0) {
-				Add_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->Get_HPadding(), -1);
+				Add_Text(block, cptr, tagstart - cptr, block->Get_Width() - block->HPadding, -1);
 				cptr = tagstart;
 				continue;
 			}
@@ -552,7 +552,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 					} else if (strcmp(key.get(), "size") == 0) {
 						block->Set_Style("Font.BaseSize", value.get());
 					} else if (strcmp(key.get(), "color") == 0) {
-						char *end = NULL; sprintf(buffer, "%d", Get_Colorref(value.get()));
+						char *end = NULL; sprintf(buffer, "%d", Get_Colorref(value, &end));  // NAME 2 builder
 						block->Set_Style("Font.Colorref", buffer);
 					}
 				}
@@ -611,21 +611,21 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				while (true) { if ((pos = tag.getToken(pos, " =\t\r\n", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;
 					key.toLower();
 					if (strcmp(key.get(), "bgcolor") == 0) {
-						sprintf(buffer, "%d", Get_Colorref(value.get()));
+						sprintf(buffer, "%d", Get_Colorref(value, &end));
 						tableattrs.Set("BackgroundColorref", buffer);
 					}
 					if (strcmp(key.get(), "text") == 0) {
-						sprintf(buffer, "%d", Get_Colorref(value.get()));
+						sprintf(buffer, "%d", Get_Colorref(value, &end));
 						tableattrs.Set("TextColorref", buffer);
 					}
 					if (strcmp(key.get(), "link") == 0) {
-						sprintf(buffer, "%d", Get_Colorref(value.get()));
+						sprintf(buffer, "%d", Get_Colorref(value, &end));
 						tableattrs.Set("LinkColorref", buffer);
 					}
 					if (strcmp(key.get(), "width") == 0) {
 						int width = atol(value.get());
 						if (value.get()[value.length() - 1] == '%')
-							width = (block->Get_Width() - block->Get_HPadding() * 2) * width / 100;
+							width = (block->Get_Width() - block->HPadding * 2) * width / 100;
 						sprintf(buffer, "%d", width);
 						tableattrs.Set("Width", buffer);
 					}
@@ -643,7 +643,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 					}
 				}
 				char *str = tableattrs.Get("Width");
-				int avail = block->Get_Width() - block->Get_HPadding() * 2;
+				int avail = block->Get_Width() - block->HPadding * 2;  // NAME 2 builder
 				if (str == NULL || atol(str) > avail) {
 					sprintf(buffer, "%d", avail);
 					tableattrs.Set("Width", buffer);
@@ -671,10 +671,10 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				str = tableattrs.Get("Border");
 				if (str != NULL) {
 					int border = atol(str);
-					int inset = spacing / 2 + border;
-					block->Advance_Y(inset, true);
-					block->Advance_X(inset, true);
-					block->LineStartX += inset;
+					int half = spacing / 2;  // NAME 2 builder
+					block->Advance_Y(half + border, true);
+					block->Advance_X(half + border, true);
+					block->LineStartX += half + border;
 					str = tableattrs.Get("Width");
 					if (str != NULL) {
 						sprintf(buffer, "%d", atol(str) - border * 2 - spacing / 2);
@@ -687,7 +687,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				char *str = tableattrs.Get("Border");
 				if (str != NULL) {
 					border = atol(str);
-					block->Set_Line_Start_X(block->Get_Line_Start_X() - border);
+					block->LineStartX = block->Get_Line_Start_X() - border;
 					block->Advance_X(-border, true);
 					block->Advance_Y(border, true);
 				}
@@ -763,7 +763,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				while (true) { if ((pos = tag.getToken(pos, " =\t\r\n", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;
 					key.toLower();
 					if (strcmp(key.get(), "bgcolor") == 0) {
-						sprintf(buffer, "%d", Get_Colorref(value.get()));
+						sprintf(buffer, "%d", Get_Colorref(value, &end));
 						cellattrs.Set("BackgroundColorref", buffer);
 					}
 					if (strcmp(key.get(), "width") == 0) {
@@ -826,16 +826,16 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				column += colspan;
 				HtmlBlockClass *cell = new HtmlBlockClass((void *)1, cellwidth - border * 2 - spacing, 100, &attributes, NULL);
 				block->Add_Child(cell);
-				int half = spacing / 2;
-				cell->AbsX = block->Get_Cursor_X() + border + half;
-				cell->AbsY = border + half + block->Get_Cursor_Y();
+				int inset = border + spacing / 2;  // NAME 2 builder
+				cell->AbsX = block->Get_Cursor_X() + inset;
+				cell->AbsY = inset + block->Get_Cursor_Y();
 				Blocks.addTail(cell);
 				rowcells.addTail(cell);
 				int length = Parse(link, cell, tagend - start + offset + 1);
-				cell->Height = cell->ContentHeight;
+				cell->Height = cell->Get_Content_Height();
 				HtmlItemStruct *item = new HtmlItemStruct;
-				item->X = half + block->Get_Cursor_X();
-				item->Y = half + block->Get_Cursor_Y();
+				item->X = spacing / 2 + block->Get_Cursor_X();
+				item->Y = spacing / 2 + block->Get_Cursor_Y();
 				item->Width = cell->Get_Width() + border * 2;
 				item->Height = cell->Get_Height() + border * 2;
 				item->Attributes.Add_All(cellattrs);
@@ -880,13 +880,13 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				while (true) { if ((pos = tag.getToken(pos, " =\t\r\n", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;
 					key.toLower();
 					if (strcmp(key.get(), "bgcolor") == 0) {
-						sprintf(buffer, "%d", Get_Colorref(value.get()));
+						sprintf(buffer, "%d", Get_Colorref(value, &end));
 						block->Set_Attribute("BackgroundColorref", buffer);
 					} else if (strcmp(key.get(), "text") == 0) {
-						sprintf(buffer, "%d", Get_Colorref(value.get()));
+						sprintf(buffer, "%d", Get_Colorref(value, &end));
 						block->Set_Attribute("TextColorref", buffer);
 					} else if (strcmp(key.get(), "link") == 0) {
-						sprintf(buffer, "%d", Get_Colorref(value.get()));
+						sprintf(buffer, "%d", Get_Colorref(value, &end));
 						block->Set_Attribute("LinkColorref", buffer);
 					} else if (strcmp(key.get(), "background") == 0) {
 						block->Set_Attribute("BackgroundName", value.get());
@@ -899,7 +899,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 						image = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);
 						sprintf(buffer, "%p", image);
 						block->Set_Attribute("BackgroundPointer", buffer);
-						Images.add(image, Images.length());
+						Images.addTail(image);
 						Loader->Open(value.get());
 						HtmlLinkStruct *data;
 						if (Find_Link_By_Name(value.get(), &data)) {
@@ -932,25 +932,25 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				HtmlItemStruct *item = new HtmlItemStruct;
 				item->X = block->Get_Cursor_X();
 				item->Y = block->Get_Cursor_Y();
-				item->Width = block->Get_Width() - block->Get_HPadding() - item->X;
+				item->Width = block->Get_Width() - block->HPadding - item->X;
 				item->Height = 4;
 				item->Attributes.Set("Type", "HR");
 				block->Items.addTail(item);
 				block->New_Line();
 				block->Advance_Y(5, false);
 			} else if (strcmp(name.get(), "ul") == 0) {
-				block->Set_Line_Start_X(block->Get_Line_Start_X() + 32);
+				block->LineStartX = block->Get_Line_Start_X() + 32;
 				block->Advance_X(32, false);
-				if (block->Get_Line_Start_X() == block->Get_HPadding() + 32)
+				if (block->Get_Line_Start_X() == block->HPadding + 32)
 					block->Advance_Y(5, false);
 			} else if (strcmp(name.get(), "/ul") == 0) {
-				if (block->Get_Line_Start_X() >= block->Get_HPadding() + 32) {
-					block->Set_Line_Start_X(block->Get_Line_Start_X() - 32);
-					if (block->Get_Cursor_X() >= block->Get_HPadding() + 32)
+				if (block->Get_Line_Start_X() >= block->HPadding + 32) {
+					block->LineStartX = block->Get_Line_Start_X() - 32;
+					if (block->Get_Cursor_X() >= block->HPadding + 32)
 						block->Advance_X(-32, false);
 				}
 				block->New_Line();
-				if (block->Get_Line_Start_X() == block->Get_HPadding())
+				if (block->Get_Line_Start_X() == block->HPadding)
 					block->Advance_Y(20, false);
 			} else if (strcmp(name.get(), "li") == 0) {
 				block->New_Line();
@@ -961,7 +961,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				item->Width = 4;
 				item->Height = 4;
 				item->Attributes.Set("Type", "LI");
-				block->Items.add(item, block->Items.length());
+				block->Items.addTail(item);
 			} else if (strcmp(name.get(), "img") == 0) {
 				Wstring key;
 				Wstring value;
@@ -997,7 +997,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 						HtmlItemStruct *item = new HtmlItemStruct;
 						int width = 32;
 						int height = 32;
-						item->X = block->Get_Cursor_X();
+						item->X = block->CursorX;
 						item->Y = block->Get_Cursor_Y();
 						if (image->Get_Surface() != NULL) {
 							width = image->Get_Surface()->Get_Width();
@@ -1031,13 +1031,13 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 			bottom = item->Height + item->Y;
 	}
 	int right = 0;
-	for (i = 0; i < block->Items.length(); i++) {
-		HtmlItemStruct *item = block->Get_Item(i);
+	for (int j = 0; j < block->Items.length(); j++) {  // NAME 2 builder
+		HtmlItemStruct *item = block->Get_Item(j);  // NAME 2 builder
 		if (item->Width + item->X > right)
 			right = item->Width + item->X;
 	}
-	block->ContentHeight = block->VPadding + 2 + bottom;
-	block->ContentWidth = block->Get_HPadding() + right;
+	bottom += block->VPadding + 2; block->ContentHeight = bottom;
+	int pad = block->Get_HPadding(); block->ContentWidth = pad + right;  // NAME 2 builder
 	return consumed;
 }
 

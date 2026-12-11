@@ -153,11 +153,11 @@ void EmoteDataClass::Unknown_7E6860()
 
 }
 
-// NOT EXACT 0x7E70A0: frame (3 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize consumes 1/len at its Z product; attempts.py show 0x7E70A0)
+// NOT EXACT 0x7E70A0: frame (0 masked rows, 128 raw: 337/337 insns match; client frame is 0x68 vs 0x64 because case 2 keeps c at -0xc apart from angle -8; attempts.py show 0x7E70A0)
 Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 {
 	Matrix3D tm(true);
-	Vector3 pos, x(0.0f, 0.0f, 0.0f), y, z;
+	Vector3 pos, x, y, z;	// NAME 2 builder [pos, x, y, z]: loop position and basis axes passed to Matrix3D::Set
 
 	switch (CurrentEmote) {
 		case EMOTE_WAVE:
@@ -171,7 +171,10 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 
 			pos.Set(c * radius, 0.0f, (s + 1.0f) * radius);
 			float xs = WWMath::Sin(t * 6.2831855f);
-			x.Set(WWMath::Cos(t * 6.2831855f), 0.0f, xs);
+			float xc = WWMath::Cos(t * 6.2831855f);	// NAME 2 builder: cosine component of x axis
+			x.X = xc;
+			x.Y = 0.0f;
+			x.Z = xs;
 			x.Normalize();
 			y.Set(0.0f, 1.0f, 0.0f);
 			Vector3::Cross_Product(x, y, &z);
@@ -187,7 +190,10 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 
 			pos.Set(c * radius, 0.0f, (s - 1.0f) * radius);
 			float xs = WWMath::Sin(t * -6.2831855f);
-			x.Set(WWMath::Cos(t * -6.2831855f), 0.0f, xs);
+			float xc = WWMath::Cos(t * -6.2831855f);	// NAME 2 builder: cosine component of x axis
+			x.X = xc;
+			x.Y = 0.0f;
+			x.Z = xs;
 			x.Normalize();
 			y.Set(0.0f, 1.0f, 0.0f);
 			Vector3::Cross_Product(x, y, &z);
@@ -232,12 +238,6 @@ void EmoteDataClass::Disable()
 	CurrentEmote = EMOTE_NONE;
 	Unknown_7E79D0();
 }
-
-
-
-
-
-
 
 
 
@@ -335,9 +335,8 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	0x7E7620 has no caller (0x7E6860 inlines it).
 **	0x7E70A0: case 1 jumps into case 2 at x's Normalize (0x7E7269 jmp 0x7E731E), so the two cases' tails are
 **	one code: VC6 merges tails on symbols (two byte-identical tails on block-scoped vectors stay apart), so
-**	pos / x / y / z are one set of function-scope vectors, set per case. x initialised at its declaration (the
-**	stores are dead and dropped) moves its first definition before case 1, whose Normalize then loads 1/len first
-**	as case 2's does (uninitialised: case 1 loads x.X first and the merge starts one product later).
+**	pos / x / y / z are one set of function-scope vectors, set per case. Direct component stores x.X = xc;
+**	x.Y = 0.0f; x.Z = xs; (instead of x.Set) make x.Normalize load 1/len first for both X and Z (337/337, res 0).
 **
 **	The asserts' text names co.h's positional state: 'Peek_Client_Object()->PositionalState' and
 **	'Peek_Client_Object()->PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'
