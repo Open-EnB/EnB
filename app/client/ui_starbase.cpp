@@ -926,8 +926,8 @@ void StarbaseInterface::One_Time()
 		Initialize();
 	}
 }
-static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship) { Matrix3D tm = ui->InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship"); ((SceneClass *)ui->UnknownB0->Unknown70.Peek())->Add_Render_Object(ship); ui->UnknownB0->Unknown70.Peek()->Add_Light_Environment(ship); ship->Set_Transform(tm); }	// device (D302): inline-helper, holds 0x6366A0 0x640360 (N21 2026-12-05: in place 0x6366A0 0 -> 83, 0x640360 0 -> 48, 0x6415B0 unchanged)	// the 'ship' block of 0x6366A0, 0x640360 and 0x6415B0 (its Matrix3D local one level deep: the client's ??_H, Row[3]'s Vector4() 0x468E70 cut out of line, in 0x6366A0 / 0x640360)  // NAME 1 neutral [ui 2, ship 2, tm 2]: the hangar ship put at the room model's 'ship' bone; a file helper with no client address (D10)
-// 0x6366A0 forms: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
+
+// 0x6366A0 forms: the ship block as a call to 0x63C4B0 (no caller in the client: its body is inlined in 0x6366A0, 0x640360 and 0x6415B0; it replaced the file helper Unknown_Show_Ship, FX1 2026-12-11) gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
 // 0x6366A0 (slot +0x58, the interface opened: the room's model in the view, the camera at the door the avatar came
 // through (or 'camera_3rd' on arrival), the ship and its animation in the hangar, the NPC slots, the parts, the fog)
 void StarbaseInterface::Activate()
@@ -965,7 +965,7 @@ void StarbaseInterface::Activate()
 	if (!Room) {
 		RenderObjClass *ship = Unknown184.Peek();
 		if (ship && !Unknown1AC) {
-			Unknown_Show_Ship(this, ship);
+			Unknown_63C4B0(ship, "ship");
 
 		}
 		char anim[32];
@@ -3466,7 +3466,7 @@ void StarbaseInterface::Unknown_640150()
 
 
 
-// (0x640360: the ship block through Unknown_Show_Ship gives the client's ??_H, the out-of-line Vector4 constructor 0x468E70, at its first copy only)
+// (0x640360: the ship block through Unknown_63C4B0 gives the client's ??_H, the out-of-line Vector4 constructor 0x468E70, at its first copy only)
 // 0x640360
 void StarbaseInterface::Unknown_640360()
 {
@@ -3487,7 +3487,7 @@ void StarbaseInterface::Unknown_640360()
 			Unknown_496DB0(Unknown184.Peek());
 			Unknown184->Set_LOD_Bias(100.0f);
 			RenderObjClass *ship = Unknown184.Peek();
-			Unknown_Show_Ship(this, ship);
+			Unknown_63C4B0(ship, "ship");
 
 
 
@@ -3646,7 +3646,7 @@ void StarbaseInterface::Unknown_6415B0()
 	RenderObjClass *ship = Unknown184.Peek();
 	int column = UnknownB0->Info->Style;
 	if (ship) {
-		Unknown_Show_Ship(this, ship);
+		Unknown_63C4B0(ship, "ship");
 
 	}
 	char anim[64];
