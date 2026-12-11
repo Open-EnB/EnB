@@ -91,6 +91,7 @@ DynamicElementGadgetClass	DynamicWindowElementGadgetClass	5	5	1		prop	A	0	5	1	2.
 DynamicWindowBackgroundClass	BackgroundDynamicWindow	17	13	1	0.00018	n5c3	A	0	13	404	9.6e-32	keep
 DynamicWindowElementClass	DynamicWindowElement	3	3	1	0.00033	t1c	A	0	3	4	1.2e-08	keep
 DynamicWindowHorizontalClass	HorizontalDynamicWindow	28	16	1	0.00012	n2c6	A	0	16	254	7.2e-37	keep
+DynamicWindowRenderObjectClass	RenderObjectDynamicWindow	5	5	1		prop	A	0	5	320	3.4e-13	keep
 DynamicWindowVerticalClass	VerticalDynamicWindow	30	18	1	6.1e-05	n2c5	A	0	18	329	4.6e-43	keep
 EffectDescriptionClass	EffectDescription	8	8	1		prop	A	0	8	1	1.7e-24	keep
 EffectObjectClass	EffectClass	24	10	1	0.00018	r3	A	0	10	26	3.8e-22	keep
@@ -462,7 +463,7 @@ Unknown717010Class	AvatarPositionalStateClass	4	4	1		prop	A	0	4	406	5.5e-10	keep
 Unknown718160Class	ClientSideLinearPositionalStateClass	10	10	1		prop	A	0	10	401	3e-27	keep
 Unknown718510Class	ClientSideHermitePositionalStateClass	11	11	1		prop	A	0	11	317	2.9e-32	keep
 Unknown718D70Class	ClientSideProceduralPositionalStateClass	11	11	1		prop	A	0	11	435	3.7e-30	keep
-Unknown761C80Class	LightSceneClass	7	7	1		prop	A	0	7	1	1.9e-21	keep
+Unknown761C80Class	LightSceneClass	7	7	1		prop	A	0	7	1	1.1e-21	keep
 Unknown8155B0Struct	SkillAbilitiesStruct	2	2	1		prop	C	0	2	619	0.00021	weak
 UnknownB00060EffectClass	UnaryEffectClass	12	6	1	0.00027	r3	A	0	5	20	3.9e-10	keep
 UnknownB0009CEffectClass	BinaryEffectClass	17	7	1	0.00013	r1	A	0	7	291000	3.2e-12	keep
