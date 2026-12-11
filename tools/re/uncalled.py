@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every uncalled app function of client.exe, each with a verdict (UC1, 2026-12-11).
 
-    python tools/re/uncalled.py [--out DIR] [--objs DIR...] [--no-cache] [--seed N]
+    python tools/re/uncalled.py [--out DIR] [--objs DIR...] [--no-cache] [--seed N] [--results GLOB] [--publish]
 
 The app region (objmatch's 0x401000-0x8C1B50) holds 19,887 verified function starts (clientimage.py's, D27).
 Retail links /OPT:NOREF with incremental linking, so a function every caller inlined keeps its out-of-line copy
@@ -25,6 +25,11 @@ Verdicts, tested in this order:
                    neighbour of about its length matches it both ways at 0.95 (a sibling, not a host)
   dead             nothing: kept by /OPT:NOREF only. `ours-calls` when our objects (build/*/obj relocations from
                    another COMDAT) or, for an undecorated name, our source calls it: our caller differs.
+Lead outcomes: --results GLOB (default the main tree's .work/run-2026-12-11b/result_*.tsv) merges the builders' per-lead
+results (called / device-removed / kept-spelled / not-a-match) into the rows; --publish writes the tracked, generated
+docs/data/uncalled.tsv (address, size, name, file, status, verdict, lead, outcome, hosts, evidence); the counts by
+verdict x outcome print first. A spelled lead is not reported when the host calls the function directly or through one
+same-file callee; a device is cited only when budget-devices.json's row still matches its source line.
 Our status: exact (ledger in_tree / ambiguous), not-exact (a `// 0xADDR` line in our tree), missing.
 
 Writes DIR/uncalled.tsv (one row per uncalled function and per FX1-only row), DIR/leads.tsv (inlined-spelled,
@@ -138,6 +143,55 @@ def decode(img, starts, thunks):
 ADDR_LINE = re.compile(r'^\s*//\s*0x([0-9A-Fa-f]{6})\b')
 ADDR_ANY = re.compile(r'//.*?\b0x([0-9A-Fa-f]{6})\b')
 DEF = re.compile(r'(\w+)::(~?\w+)\s*\(')
+
+
+def device_row_ok(r):
+    """(ok, why): does budget-devices.json's row still match the source line it cites? The committed register goes
+    stale (files move, lines shift): the cited line must hold the row's first source snippet, or a D302 / pragma
+    mark for the comment / pragma kinds, and when the line says `holds 0x...` the register's address list must be
+    among them."""
+    rel, lines = r.get('file') or '', r.get('lines') or []
+    path = os.path.join(ROOT, rel)
+    if not lines or not os.path.exists(path):
+        return False, 'stale register: %s:%s not found' % (rel, lines[0] if lines else '?')
+    text = file_lines(ROOT, rel)
+    if lines[0] > len(text):
+        return False, 'stale register: %s:%d beyond the file' % (rel, lines[0])
+    line = text[lines[0] - 1]
+    snippet = re.sub(r'\s+', ' ', (r.get('source') or '').split(';;')[0]).strip()[:30]
+    flat = re.sub(r'\s+', ' ', line)
+    if not ((snippet and snippet in flat) or 'D302' in line or ('#pragma' in line and snippet.startswith('#pragma'))):
+        return False, 'stale register: %s:%d does not hold %r' % (rel, lines[0], snippet)
+    m = re.search(r'holds ((?:0x[0-9A-Fa-f]+[ ,/]*)+)', line)
+    held = {x.upper().replace('0X', '0x') for x in ((r.get('marked') or {}).get('holds') or [])}
+    if m and held:
+        said = {'0x' + x.upper() for x in re.findall(r'0x([0-9A-Fa-f]+)', m.group(1))}
+        if not held & said:
+            return False, 'stale register: %s:%d holds %s, not %s' % (rel, lines[0], ' '.join(sorted(said)), ' '.join(sorted(held)))
+    return True, ''
+
+
+_CALLEES = {}
+
+
+def callee_texts(root, rel, txt):
+    """The texts of the same-file definitions a host's text calls (one level): [(name, text)]."""
+    if rel not in _CALLEES:
+        idx = collections.defaultdict(list)
+        for n, line in enumerate(file_lines(root, rel), 1):
+            if line[:1] in ('', ' ', '\t', '/', '#', '{', '}'):
+                continue
+            mm = re.match(r'^[\w\s\*&<>:,~]*?(?:\w+::)?(~?\w+)\s*\(', line)
+            if mm and not line.rstrip().endswith(';'):
+                idx[mm.group(1)].append(n)
+        _CALLEES[rel] = idx
+    out = []
+    for name in sorted(set(re.findall(r'(?<![\w])(~?\w+)\s*\(', txt))):
+        if name in ('if', 'while', 'for', 'switch', 'return', 'sizeof'):
+            continue
+        for n in _CALLEES[rel].get(name, [])[:3]:
+            out.append((name, function_text(root, rel, n)))
+    return out
 
 
 def source_index(root):
@@ -321,8 +375,61 @@ def load(args, out):
     return img, starts, thunks, dec
 
 
+OUTCOMES = ('called', 'device-removed', 'kept-spelled', 'not-a-match')
+
+
+def merge_results(rows, pattern):
+    """Merge the lead outcomes of the builders' result files (address, file, hosts, outcome, detail) into ROWS;
+    returns the addresses no row holds. A later file wins over an earlier one for the same address."""
+    by = {r['address'].upper().replace('0X', '0x'): r for r in rows}
+    unmatched = []
+    for path in sorted(glob.glob(pattern)):
+        with open(path, encoding='utf-8') as f:
+            rd = csv.reader(f, delimiter='\t')
+            head = [h.strip().lower() for h in next(rd, [])]
+            col = {n: i for i, n in enumerate(head)}
+            for rec in rd:
+                if not rec or not rec[0].strip().startswith('0x'):
+                    continue
+                get = lambda n, d='': rec[col[n]].strip() if n in col and col[n] < len(rec) else d
+                a = get('address').upper().replace('0X', '0x')
+                r = by.get(a)
+                if r is None:
+                    unmatched.append(a)
+                    continue
+                out = get('outcome')
+                r['outcome'] = out
+                r['outcome_detail'] = get('detail') or get('evidence')
+    return unmatched
+
+
+def summary(rows):
+    """Counts by verdict x outcome (outcome '-' = no lead resolved), as printable lines."""
+    outs = list(OUTCOMES) + sorted({r['outcome'] for r in rows if r['outcome'] and r['outcome'] not in OUTCOMES}) + ['-']
+    cnt = collections.Counter((r['verdict'], r['outcome'] or '-') for r in rows)
+    verdicts = [v for v in ('referenced', 'inlined', 'twin', 'dead') if any(r['verdict'] == v for r in rows)]
+    lines = ['%-11s' % 'verdict' + ''.join('%15s' % o for o in outs) + '%8s' % 'total']
+    for v in verdicts:
+        lines.append('%-11s' % v + ''.join('%15d' % cnt[(v, o)] for o in outs) + '%8d' % sum(cnt[(v, o)] for o in outs))
+    lines.append('%-11s' % 'total' + ''.join('%15d' % sum(cnt[(v, o)] for v in verdicts) for o in outs) + '%8d' % len(rows))
+    return lines
+
+
+def publish(rows, path):
+    """docs/data/uncalled.tsv (generated: tools/re/uncalled.py --publish), one row per uncalled function, by address."""
+    cols = ['address', 'size', 'name', 'file', 'status', 'verdict', 'lead', 'outcome', 'hosts', 'evidence']
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\t'.join(cols) + '\n')
+        for r in sorted(rows, key=lambda r: int(r['address'], 16)):
+            v = dict(r)
+            if r['outcome_detail']:
+                v['evidence'] = (r['evidence'].rstrip('; ') + ' | result: ' + r['outcome_detail']).strip(' |')
+            f.write('\t'.join(str(v[c]).replace('\t', ' ').replace('\n', ' ') for c in cols) + '\n')
+
+
 def run(args):
     t0 = time.time()
+    args.results_n = len(glob.glob(args.results))
     out = args.out
     os.makedirs(out, exist_ok=True)
     img, starts, thunks, dec = load(args, out)
@@ -403,12 +510,15 @@ def run(args):
                 for a in r.get(k, []):
                     ledger_file.setdefault(int(a, 16), r.get('name') or key)
     defs, decls, by_name = source_index(ROOT)
-    devices = collections.defaultdict(list)
+    devices = collections.defaultdict(list)     # address -> [(text, ok, why)]
     with open(os.path.join(ROOT, 'docs', 'data', 'budget-devices.json'), encoding='utf-8') as f:
         for r in json.load(f)['rows']:
-            for a in [r.get('address')] + list((r.get('marked') or {}).get('holds') or []):
+            ok, why = device_row_ok(r)
+            held = list((r.get('marked') or {}).get('holds') or [])
+            txt = '%s %s:%s' % (r['kind'], r['file'], (r.get('lines') or [''])[0])
+            for a in [r.get('address')] + held:
                 if a:
-                    devices[int(a, 16)].append('%s %s:%s' % (r['kind'], r['file'], (r.get('lines') or [''])[0]))
+                    devices[int(a, 16)].append((txt, ok, why, [x.upper().replace('0X', '0x') for x in held]))
     residue = {}
     with open(os.path.join(ROOT, 'docs', 'data', 'attempts.csv'), encoding='utf-8') as f:
         for r in csv.DictReader(f):
@@ -455,14 +565,18 @@ def run(args):
             return m.group(1), m.group(2)
         return '', re.sub(r'.*\W', '', n.split('(')[0]) if n else ''
 
-    def host_source(va):
+    def host_loc(va):
         if va in defs:
-            return function_text(ROOT, *defs[va])
+            return defs[va]
         c, m = member(va)
         hit = by_name.get((c, m)) if c else None
         if hit and len(hit) == 1:
-            return function_text(ROOT, *hit[0])
+            return hit[0]
         return None
+
+    def host_source(va):
+        loc = host_loc(va)
+        return function_text(ROOT, *loc) if loc else None
 
     def not_exact_bytes(va):
         if status(va) == 'exact':
@@ -610,7 +724,7 @@ def run(args):
         c, m = member(s)
         sym = names.get(s, {}).get('symbol') or ''
         row = dict(address='0x%X' % s, size=size(s), name=label(s), symbol=sym, file=file_of.get(s, ''),
-                   status=status(s), verdict='', lead='', hosts='', evidence='', lead_bytes=0, host_bytes=0, weighty=0, thunk=bool(inv.get(s)))
+                   status=status(s), verdict='', lead='', outcome='', outcome_detail='', hosts='', evidence='', lead_bytes=0, host_bytes=0, weighty=0, thunk=bool(inv.get(s)))
         body = toks.get(s) or []
         hc = len(heavy(body))
         b = bucket(hc)
@@ -640,14 +754,23 @@ def run(args):
             for sc, h in hits[:6]:
                 txt = host_source(h)
                 hstat = status(h)
-                if devices.get(h):
-                    leads.append(('device', h, 'device %s' % devices[h][0]))
+                good = [d for d in devices.get(h, []) if d[1]]
+                stale = [d for d in devices.get(h, []) if not d[1]]
+                note = '; %s' % stale[0][2] if stale else ''
+                if good:
+                    leads.append(('device', h, 'device %s%s' % (good[0][0], ' (holds %s)' % ' '.join(good[0][3])
+                                                                 if good[0][3] else '')))
                 elif txt is None:
-                    leads.append(('', h, 'host %s' % ('missing' if hstat == 'missing' else 'source not found')))
+                    leads.append(('', h, 'host %s%s' % ('missing' if hstat == 'missing' else 'source not found', note)))
                 elif m and re.search(r'\b%s\s*\(' % re.escape(m), txt):
-                    leads.append(('', h, 'host calls %s' % m))
+                    leads.append(('', h, 'host calls %s%s' % (m, note)))
                 else:
-                    leads.append(('inlined-spelled', h, 'host spells it out'))
+                    via = [n for n, t in callee_texts(ROOT, host_loc(h)[0], txt)
+                           if m and re.search(r'(?<![\w:])%s\s*\(' % re.escape(m), t)] if m else []
+                    if via:
+                        leads.append(('', h, 'host calls %s through %s%s' % (m, via[0], note)))
+                    else:
+                        leads.append(('inlined-spelled', h, 'host spells it out%s' % note))
             kinds = [k for k, _, _ in leads if k]
             row['lead'] = 'device' if 'device' in kinds else 'inlined-spelled' if kinds else ''
             row['lead_bytes'] = sum(not_exact_bytes(h) for k, h, _ in leads if k)
@@ -721,7 +844,8 @@ def run(args):
             row['evidence'] = 'no reference, no inline copy, no twin (%d tokens, %d weighty)' % (len(body), hc)
         rows.append(row)
 
-    cols = ['address', 'size', 'name', 'symbol', 'file', 'status', 'verdict', 'lead', 'hosts', 'lead_bytes', 'host_bytes', 'weighty',
+    unmatched = merge_results(rows, args.results)
+    cols = ['address', 'size', 'name', 'symbol', 'file', 'status', 'verdict', 'lead', 'outcome', 'hosts', 'lead_bytes', 'host_bytes', 'weighty',
             'thunk', 'evidence']
     with open(os.path.join(out, 'uncalled.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\t'.join(cols) + '\n')
@@ -773,6 +897,13 @@ def run(args):
     log.append('by status: ' + ', '.join('%s %d' % kv for kv in collections.Counter(
         r['status'] for r in rows).most_common()))
     log.append('verdict x status: ' + ', '.join('%s/%s %d' % (v, s, n) for (v, s), n in sorted(sc.items())))
+    if args.results_n:
+        log.append('results: %d outcomes from %d files%s' % (
+            sum(1 for r in rows if r['outcome']), args.results_n,
+            ('; NOT in uncalled.tsv: ' + ' '.join(unmatched)) if unmatched else ''))
+    if args.publish:
+        publish(rows, os.path.join(ROOT, 'docs', 'data', 'uncalled.tsv'))
+        log.append('published docs/data/uncalled.tsv (%d rows)' % len(rows))
     log.append('wrote %s and leads.tsv (%.0f s)' % (os.path.join(out, 'uncalled.tsv'), time.time() - t0))
     return rows, log
 
@@ -785,8 +916,14 @@ def main(argv=None):
     ap.add_argument('--no-cache', action='store_true')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--ea', default=r'C:\EnBDevelopment\EA', help='EA reference tree (dead rows of EA-derived files)')
+    ap.add_argument('--results', default=os.path.join(main_tree(), '.work', 'run-2026-12-11b', 'result_*.tsv'),
+                    help='lead outcome files (address, file, hosts, outcome, detail) merged into the rows')
+    ap.add_argument('--publish', action='store_true', help='write docs/data/uncalled.tsv (generated, tracked)')
     a = ap.parse_args(argv)
-    _, log = run(a)
+    rows, log = run(a)
+    print('verdict x outcome:')
+    for line in summary(rows):
+        print(line)
     for line in log:
         print(line)
 

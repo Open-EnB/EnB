@@ -51,6 +51,39 @@ class Uncalled(unittest.TestCase):
         self.assertEqual(U.masked(a), U.masked(b))
         self.assertEqual([U.bucket(h) for h in (0, 2, 3, 6)], ['h0', 'h1-2', 'h3-5', 'h6+'])
 
+    def test_merge_results_and_summary(self):
+        import tempfile
+        rows = [dict(address='0x401000', verdict='inlined', outcome='', outcome_detail=''),
+                dict(address='0x402000', verdict='dead', outcome='', outcome_detail='')]
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'result_X.tsv'), 'w') as f:
+                f.write('address\tfile\thosts\toutcome\tdetail\n0x401000\ta.cpp\t0x1\tcalled\tx\n0x409000\ta.cpp\t\tcalled\ty\n')
+            un = U.merge_results(rows, os.path.join(d, 'result_*.tsv'))
+        self.assertEqual(un, ['0x409000'])
+        self.assertEqual((rows[0]['outcome'], rows[0]['outcome_detail'], rows[1]['outcome']), ('called', 'x', ''))
+        lines = U.summary(rows)
+        self.assertTrue(lines[1].startswith('inlined') and lines[1].split()[1] == '1')
+        self.assertEqual(lines[-1].split()[-1], '2')
+
+    def test_callee_texts_one_level(self):
+        U._TEXT['x.cpp'] = ['int Helper(int a)', '{', '\treturn Target(a);', '}', 'int Host()', '{', '\treturn Helper(1);', '}']
+        U._CALLEES.pop('x.cpp', None)
+        got = dict(U.callee_texts('.', 'x.cpp', '\n'.join(U._TEXT['x.cpp'][4:])))
+        self.assertIn('Target(', got['Helper'])
+
+    def test_device_row_staleness(self):
+        U._TEXT['d.cpp'] = ['x', 'Foo.size();\t// device (D302): dead-read x1, holds 0x782200']
+        path = os.path.join(U.ROOT, 'd.cpp')
+        row = dict(file='d.cpp', lines=[2], source='Foo.size();', marked=dict(holds=['0x782200']))
+        orig = os.path.exists
+        U.os.path.exists = lambda p: True if p == path else orig(p)
+        try:
+            self.assertTrue(U.device_row_ok(row)[0])
+            self.assertFalse(U.device_row_ok(dict(row, source='Bar.size();', lines=[1]))[0])
+            self.assertIn('not 0x781C10', U.device_row_ok(dict(row, marked=dict(holds=['0x781C10'])))[1])
+        finally:
+            U.os.path.exists = orig
+
     @unittest.skipUnless(os.path.exists(__import__('clientimage').DEFAULT_CLIENT), 'client.exe not present')
     def test_control_0x63C4B0_inlined_in_its_three_callers(self):
         from clientimage import ClientImage
