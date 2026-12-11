@@ -448,6 +448,7 @@ bool StringEditClass::Move_Cursor(int delta)
 // class takes these flags (1 upper case, 2 lower, 4 digits, 8 letters, 0x10 both, 0x20 Chars refused, 0x40 enter,
 // 0x200 space). Defined after the code, which folds them (Process_Key's 0x40 is an immediate); other files read
 // them from memory.
+extern const int Unknown_B08C8C = 0x0;	// NAME 1 neutral: 0xB08C8C, the table's first (no flag); no reader in the client
 extern const int Unknown_B08C90 = 0x1;	// NAME 1 neutral: an upper-case flag by StringEditClass's Flags, readers not named
 extern const int Unknown_B08C94 = 0x2;	// NAME 1 neutral: a lower-case flag by StringEditClass's Flags, readers not named
 extern const int Unknown_B08C98 = 0x4;	// NAME 1 neutral: the digits flag, readers not named
