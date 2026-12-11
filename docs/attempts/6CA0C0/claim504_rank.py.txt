@@ -6,6 +6,7 @@ used for the reference object; supply the copy through /B2 on a second build.
 import argparse
 import collections
 import hashlib
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -45,6 +46,22 @@ def form(name):
     assert part.count('WWMath::Min(') + part.count('WWMath::Max(') == 7
     if name == 'seven-macros':
         part = part.replace('WWMath::Min(', 'MIN(').replace('WWMath::Max(', 'MAX(')
+    if name in ('position-reads', 'position-reads-ellipsis', 'position-reads-shared-buffer', 'position-reads-scroll'):
+        scroll = part.index('case FONT_EFFECT_SCROLL:')
+        after = part[scroll:].replace('WWMath::Min(', 'MIN(').replace('WWMath::Max(', 'MAX(')
+        part = part[:scroll] + after
+        for index, axis in enumerate('XYZ'):
+            part = re.sub(r'style->Position\.' + axis + r'(?!\s*=(?!=))',
+                          'style->Position[' + str(index) + ']', part)
+        if name in ('position-reads-ellipsis', 'position-reads-shared-buffer', 'position-reads-scroll'):
+            part = part.replace('style->Append_Ellipsis(text);',
+                                'if (style->Unknown406) { text += "..."; }', 1)
+        if name == 'position-reads-scroll':
+            part = part.replace('MIN(style->Unknown454,', 'WWMath::Min(style->Unknown454,', 1)
+    if name in ('shared-text-buffer', 'position-reads-shared-buffer', 'position-reads-scroll'):
+        part = part.replace('char *buffer = text.Get_Buffer(text.Get_Length());',
+                            'buffer = text.Get_Buffer(text.Get_Length());', 2)
+        part = part.replace('switch (effect->EffectType)', 'char *buffer;\n\tswitch (effect->EffectType)', 1)
     return text[:a] + part + text[b:]
 
 def observer(stock, destination, split):
@@ -169,7 +186,7 @@ def read(log, lines):
 
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='cmd',required=True)
-    f=sub.add_parser('form'); f.add_argument('name',choices=['base','seven-macros','split-one-char','FO-13']); f.add_argument('output',type=Path)
+    f=sub.add_parser('form'); f.add_argument('name',choices=['base','seven-macros','position-reads','position-reads-ellipsis','position-reads-shared-buffer','position-reads-scroll','shared-text-buffer','split-one-char','FO-13']); f.add_argument('output',type=Path)
     o=sub.add_parser('observer'); o.add_argument('stock',type=Path); o.add_argument('output',type=Path); o.add_argument('--split',action='store_true')
     r=sub.add_parser('read'); r.add_argument('log',type=Path); r.add_argument('lines')
     v=sub.add_parser('check'); v.add_argument('stock',type=Path); v.add_argument('observed',type=Path)
