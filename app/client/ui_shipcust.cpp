@@ -752,22 +752,22 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271A0() = false;
 			Unknown_6257A0(key);
-			Unknown_624DF0();
-			Unknown_624E20();
+			Apply_Part_Colors();
+			Apply_Insignia();
 			Unknown_6277A0();
 			break;
 		case 0x10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271A0() = true;
 			Unknown_6257A0(key);
-			Unknown_624DF0();
-			Unknown_624E20();
+			Apply_Part_Colors();
+			Apply_Insignia();
 			Unknown_6277A0();
 			break;
 		case 0x12: case 0x13: case 0x14:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271D0() = (ShipCustomizationMetal)(key - 0x12);
-			Unknown_624DF0();
+			Apply_Part_Colors();
 			Unknown_6277A0();
 			break;
 		case 0x17:
@@ -820,7 +820,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown264 = Unknown260 - 0x1D + key;
 			Update_Decal_Textures();
-			Unknown_624E20(); break;
+			Apply_Insignia(); break;
 		case 0x29:
 			if (Unknown260 != 0) { Unknown260--; }
 			Update_Decal_Textures();
@@ -1332,7 +1332,7 @@ void ShipCustomizeInterface::Unknown_624D70()
 
 
 // @0x624DF0
-void ShipCustomizeInterface::Unknown_624DF0()
+void ShipCustomizeInterface::Apply_Part_Colors()
 {
 	Unknown_6211D0(CharacterView->EnvironmentMapManager);
 }
@@ -1340,7 +1340,7 @@ void ShipCustomizeInterface::Unknown_624DF0()
 
 
 // @0x624E20
-void ShipCustomizeInterface::Unknown_624E20()
+void ShipCustomizeInterface::Apply_Insignia()
 {
 	Unknown_621390(Unknown264, DecalLibrary);
 }
@@ -1391,7 +1391,7 @@ void ShipCustomizeInterface::Update_Color_Pull()
 		RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
 		Unknown_6251F0(uv);
 		if (Page == 1) {
-			Unknown_624DF0();
+			Apply_Part_Colors();
 		} else {
 			Update_Name_Color();
 		}
@@ -1953,7 +1953,7 @@ void ShipCustomizeInterface::Randomize()
 			}
 			SelectedPart = part;
 			SelectedSetting = setting;
-			Unknown_624DF0();
+			Apply_Part_Colors();
 			Unknown_625260();
 			Unknown_6277A0();
 			return;
@@ -1970,7 +1970,7 @@ void ShipCustomizeInterface::Randomize()
 				Unknown260 = count - 10;
 			}
 			Update_Decal_Textures();
-			Unknown_624E20();
+			Apply_Insignia();
 			Unknown_6277A0();
 			return;
 		}

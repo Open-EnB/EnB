@@ -30,7 +30,7 @@ public:
 	~GalaxyMapFocalPoint();						// 0x7A5780 (empty)
 
 	void Unknown_7A57A0(const Matrix3D &transform, float distance);	// 0x7A57A0 (the transform and +0x30; 0x5406A0)  // NAME 3 agree qwen+sonnet [transform, distance 1 neutral]: what it stores / 0x7A5890 backs the camera off by it
-	void Unknown_7A5820(const Matrix3D &transform);		// 0x7A5820 (no caller in the client)  // NAME 3 agree qwen+sonnet [transform]: what it stores
+	void Set_Transform(const Matrix3D &transform);		// 0x7A5820 (no caller: 0x7A5ED0 inlines it)  // NAME 2 builder [transform 3]: what it stores; was Unknown_7A5820
 	void Unknown_7A5890(const RefCountPtr<CameraClass> &camera);	// 0x7A5890 (FAIL_IF '!camera')  // NAME 3 agree qwen+sonnet [camera]: the FAIL_IF's
 	void Unknown_7A5980(const Vector2 &arg, const Vector2 &min, const Vector2 &max);	// 0x7A5980 (moves in the view's plane, scaled by the distance, then clamps; 0x53FD10 passes the renderer's +0x14 / +0x1C)  // NAME 1 [arg, min, max]: neutral
 	void Rotate(const Vector2 &arg);			// 0x7A5AA0 (rotates by it, then keeps the angles in range)  // NAME 5 thunk probable [arg 1]

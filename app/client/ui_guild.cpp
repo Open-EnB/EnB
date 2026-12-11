@@ -232,7 +232,7 @@ void GuildInterface::Update_Render()
 	Update_List_Slider();
 	Update_Highlights();
 	Unknown_81CB90();
-	Unknown_81D500();
+	Close_Guild_List_Window();
 
 
 
@@ -691,8 +691,8 @@ void GuildInterface::Parse_Member_Line(std::string line, std::string &name, std:
 	location.assign(next, line.end());
 }
 
-// 0x81D500 (no caller): the guild list window's slot +0x5C while it is active in state 1 or 2, as slot +0x60's
-void GuildInterface::Unknown_81D500()
+// 0x81D500 (no caller: Update_Render inlines it): the guild list window's slot +0x5C while it is active in state 1 or 2, as slot +0x60's
+void GuildInterface::Close_Guild_List_Window()
 {
 	if (Client->As_Space_Client()->Is_Guilded() && GuildListWindow && GuildListWindow->Active) {
 		if (GuildListWindow->State == 1) {
