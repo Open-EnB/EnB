@@ -820,7 +820,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local; left: the insert's converting constructor (inline in the client, 0x7A9078) and the sector render's release at the continue (0x7A9054), the stale loops' eax / ecx / edx naming (see attempts.csv)
+// NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local, the update insert as insert(end(), render) (one inline layer below push_back: 42 -> 39; the client calls insert 0x7AF200); left: the insert's converting constructor (inline in the client, 0x7A9078) and the sector render's release at the continue (0x7A9054), the stale loops' eax / ecx / edx naming (see attempts.csv)
 
 
 
@@ -896,7 +896,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
 		}
 		if (render->Needs_Update()) {
-			UpdateList.push_back(render);
+			UpdateList.insert(UpdateList.end(), render);
 		}
 
 
