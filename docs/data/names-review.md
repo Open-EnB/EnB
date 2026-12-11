@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4916 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13709 | 2934 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
+| 3 | two models agree, and the name follows the conventions | 6014 | 25 |
+| 2 | one namer's description of what it is or does | 13746 | 2934 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16228 | 4218 |
 
 ## For review (score 3 and below)
 
@@ -125,7 +125,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AvatarQueueStruct` | `app/client/avatar.cpp:1560` | untagged neutral name |
 | 1 | `Unknown_78F640` | `app/client/avatar.cpp:1649` | untagged neutral name |
 | 1 | `Unknown_78EE00` | `app/client/avatar.cpp:1679` | untagged neutral name |
-| 1 | `blend` | `app/client/avatar.cpp:2132` | neutral (D10) |
 | 1 | `t` | `app/client/avatar.cpp:2335` | neutral |
 | 1 | `Unknown_1C4` | `app/client/avatar.cpp:2381` | untagged neutral name |
 | 1 | `Unknown318` | `app/client/avatar.cpp:2417` | untagged neutral name |
@@ -433,6 +432,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/camctrl_takeoff.cpp:115` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_takeoff.cpp:120` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_takeoff.cpp:123` | untagged neutral name |
+| 1 | `t` | `app/client/camctrl_takeoff.cpp:130` | neutral: a time fraction, its use not named |
 | 1 | `Unknown24` | `app/client/camctrl_takeoff.cpp:134` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/camctrl_takeoff.cpp:134` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/camctrl_takeoff.cpp:145` | untagged neutral name |
@@ -2662,9 +2662,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7B3770` | `app/client/galaxy_map_robj.cpp:87` | untagged neutral name |
 | 1 | `Unknown_7B3C60` | `app/client/galaxy_map_robj.cpp:99` | untagged neutral name |
 | 1 | `Unknown_6CE7D0` | `app/client/galaxy_map_robj.cpp:106` | untagged neutral name |
+| 1 | `f` | `app/client/galaxy_map_robj.cpp:127` | neutral: a time fraction, its use not named |
 | 1 | `Unknown_7B3440` | `app/client/galaxy_map_robj.cpp:136` | untagged neutral name |
 | 1 | `Unknown_7B3700` | `app/client/galaxy_map_robj.cpp:193` | untagged neutral name |
 | 1 | `Unknown_7B3CD0` | `app/client/galaxy_map_robj.cpp:296` | untagged neutral name |
+| 1 | `f` | `app/client/galaxy_map_robj.cpp:307` | neutral: a time fraction, its use not named |
 | 1 | `Unknown_7B3F00` | `app/client/galaxy_map_robj.cpp:367` | untagged neutral name |
 | 1 | `points` | `app/client/galaxy_map_robj.h:39` | what it walks |
 | 1 | `Unknown_7B3440` | `app/client/galaxy_map_robj.h:39` | untagged neutral name |
@@ -3930,6 +3932,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_50` | `app/client/loadingview.cpp:108` | untagged neutral name |
 | 1 | `Unknown_7B3F00` | `app/client/loadingview.cpp:188` | untagged neutral name |
 | 1 | `last` | `app/client/loadingview.cpp:227` | what it holds |
+| 1 | `Unknown_AFCF50` | `app/client/loadingview.cpp:267` | neutral: never read |
+| 1 | `Unknown_AFCF54` | `app/client/loadingview.cpp:268` | neutral: never read |
+| 1 | `Unknown_AFCF58` | `app/client/loadingview.cpp:269` | neutral: never read |
+| 1 | `Unknown_AFCF5C` | `app/client/loadingview.cpp:270` | neutral: never read |
 | 1 | `Unknown78` | `app/client/local_interface_sort.cpp:62` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/local_interface_sort.cpp:131` | untagged neutral name |
 | 1 | `sort_list` | `app/client/local_interface_sort.h:33` | neutral: parameter of front |
@@ -4329,7 +4335,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B9489F` | `app/client/postate.cpp:16` | neutral (D10) |
 | 1 | `Unknown_B948A0` | `app/client/postate.cpp:17` | neutral (D10) |
 | 1 | `Unknown_B948A1` | `app/client/postate.cpp:18` | neutral (D10) |
-| 1 | `Unknown_B026D0` | `app/client/postate.cpp:20` | neutral (D10) |
+| 1 | `Unknown_B026CC` | `app/client/postate.cpp:20` | neutral: never read |
+| 1 | `Unknown_B026D0` | `app/client/postate.cpp:21` | neutral (D10) |
 | 1 | `Unknown714E10Struct` | `app/client/postate.cpp:106` | untagged neutral name |
 | 1 | `Unknown_714F40` | `app/client/postate.cpp:108` | untagged neutral name |
 | 1 | `Unknown_7151D0` | `app/client/postate.cpp:153` | untagged neutral name |
@@ -6624,6 +6631,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/targeting.h:35` | neutral (D10) |
 | 1 | `IUnknown` | `app/client/tasks/gamedispatch.h:71` | untagged neutral name |
 | 1 | `Unknown_BE8A08` | `app/client/tasks/settings_store.cpp:20` | neutral (D10) |
+| 1 | `Unknown_B07328` | `app/client/tasks/settings_store.cpp:33` | neutral: never read |
 | 1 | `result` | `app/client/tasks/settings_store.cpp:59` | neutral (D10) |
 | 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:62` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:81` | untagged neutral name |
@@ -12218,36 +12226,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:623` | untagged neutral name |
 | 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:666` | untagged neutral name |
 | 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:669` | untagged neutral name |
-| 1 | `Unknown_6CCE60` | `app/client/unknown_6cce60.cpp:37` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/unknown_6cce60.cpp:39` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/unknown_6cce60.cpp:40` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/unknown_6cce60.cpp:45` | untagged neutral name |
-| 1 | `Unknown4C4` | `app/client/unknown_6cce60.cpp:68` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/unknown_6cce60.cpp:68` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/unknown_6cce60.cpp:80` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/unknown_6cce60.cpp:80` | untagged neutral name |
-| 1 | `Unknown4E4` | `app/client/unknown_6cce60.cpp:80` | untagged neutral name |
-| 1 | `Unknown_42ECF0` | `app/client/unknown_6cce60.cpp:87` | untagged neutral name |
-| 1 | `Unknown430` | `app/client/unknown_6cce60.cpp:91` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/unknown_6cce60.cpp:111` | untagged neutral name |
-| 1 | `Unknown_6CD6F0` | `app/client/unknown_6cce60.cpp:143` | untagged neutral name |
-| 1 | `Unknown301` | `app/client/unknown_6cce60.cpp:155` | untagged neutral name |
-| 1 | `Unknown_42EC60` | `app/client/unknown_6cce60.cpp:161` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/unknown_6cce60.cpp:163` | untagged neutral name |
-| 1 | `Unknown_6CDAB0` | `app/client/unknown_6cce60.cpp:225` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/unknown_6cce60.cpp:232` | untagged neutral name |
-| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6cce60.cpp:271` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Reset` | `app/client/unknown_6cce60.cpp:271` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown00` | `app/client/unknown_6cce60.cpp:271` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/unknown_6cce60.cpp:271` | untagged neutral name |
-| 1 | `Unknown1C` | `app/client/unknown_6cce60.cpp:271` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/unknown_6cce60.cpp:271` | untagged neutral name |
-| 1 | `unknown` | `app/client/unknown_6cce60.cpp:277` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/unknown_6cce60.cpp:286` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/unknown_6cce60.cpp:299` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/unknown_6cce60.cpp:314` | untagged neutral name |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6cce60.cpp:407` | untagged neutral name |
-| 1 | `Unknown_6CE7D0` | `app/client/unknown_6cce60.cpp:433` | untagged neutral name |
+| 1 | `Unknown_6CCE60` | `app/client/unknown_6ca0c0.cpp:755` | untagged neutral name |
+| 1 | `Unknown250` | `app/client/unknown_6ca0c0.cpp:798` | untagged neutral name |
+| 1 | `Unknown4E4` | `app/client/unknown_6ca0c0.cpp:798` | untagged neutral name |
+| 1 | `Unknown_42ECF0` | `app/client/unknown_6ca0c0.cpp:805` | untagged neutral name |
+| 1 | `Unknown430` | `app/client/unknown_6ca0c0.cpp:809` | untagged neutral name |
+| 1 | `a` | `app/client/unknown_6ca0c0.cpp:820` | neutral: one box edge, its use not shown |
+| 1 | `b` | `app/client/unknown_6ca0c0.cpp:821` | neutral: one box edge, its use not shown |
+| 1 | `t` | `app/client/unknown_6ca0c0.cpp:823` | neutral: a swap temporary |
+| 1 | `Unknown_6CD6F0` | `app/client/unknown_6ca0c0.cpp:861` | untagged neutral name |
+| 1 | `Unknown301` | `app/client/unknown_6ca0c0.cpp:873` | untagged neutral name |
+| 1 | `Unknown_42EC60` | `app/client/unknown_6ca0c0.cpp:879` | untagged neutral name |
+| 1 | `FontSys::Unknown_6CDAB0` | `app/client/unknown_6ca0c0.cpp:943` | neutral: fontsys.h names the function |
+| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
+| 1 | `Reset` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
+| 1 | `Unknown00` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
+| 1 | `Unknown18` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
+| 1 | `Unknown1C` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
+| 1 | `Unknown20` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
+| 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:995` | neutral: parameter of FontSys::Change_Text |
+| 1 | `FontSys::Unknown_6CE7D0` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: fontsys.h names the function |
+| 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: parameter of FontSys::Unknown_6CE7D0 |
 | 1 | `unknown_6e1ab0.h` | `app/client/unknown_6e1ab0.h:19` | neutral (D10): the object's file is not known |
 | 1 | `color` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
 | 1 | `position` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
@@ -12945,6 +12944,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Limit` | `app/common/faction_and_reputation.h:131` | what it holds |
 | 1 | `buffer` | `app/common/galaxy_map.cpp:29` | neutral: parameter of GalaxyMapClass::Read_Data |
 | 1 | `Unknown14` | `app/common/galaxy_map.cpp:370` | untagged neutral name |
+| 1 | `Unknown_AECC44` | `app/common/galaxy_map.cpp:370` | untagged neutral name |
 | 1 | `unknown14` | `app/common/galaxy_map.cpp:375` | untagged neutral name |
 | 1 | `Unknown10` | `app/common/galaxy_map.cpp:410` | untagged neutral name |
 | 1 | `unknown10` | `app/common/galaxy_map.cpp:416` | untagged neutral name |
@@ -12975,7 +12975,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `from_sector_id` | `app/common/galaxy_map.h:255` | as the system's |
 | 1 | `to_sector_id` | `app/common/galaxy_map.h:255` | as the system's |
 | 1 | `unknown14` | `app/common/galaxy_map.h:255` | as the system's |
-| 1 | `Unknown14` | `app/common/galaxy_map.h:260` | untagged neutral name |
+| 1 | `Unknown14` | `app/common/galaxy_map.h:260` | neutral: a design id, its meaning not shown |
 | 1 | `Get_Type` | `app/common/galaxy_map.h:269` | the base's |
 | 1 | `Set` | `app/common/galaxy_map.h:275` | as the system's |
 | 1 | `hash_id` | `app/common/galaxy_map.h:275` | as the system's |
@@ -13199,18 +13199,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04_02` | `app/common/skill_level_availability.h:34` | neutral (D10) |
 | 1 | `Is_Bit06` | `app/common/skill_level_availability.h:49` | neutral (D10): a bool accessor (the client's word load, shr, test 1) |
 | 1 | `Unknown_42EB80` | `app/common/stredit.cpp:278` | untagged neutral name |
-| 1 | `Unknown_B08C90` | `app/common/stredit.cpp:451` | neutral: an upper-case flag by StringEditClass's Flags, readers not named |
-| 1 | `Unknown_B08C94` | `app/common/stredit.cpp:452` | neutral: a lower-case flag by StringEditClass's Flags, readers not named |
-| 1 | `Unknown_B08C98` | `app/common/stredit.cpp:453` | neutral: the digits flag, readers not named |
-| 1 | `Unknown_B08CA0` | `app/common/stredit.cpp:455` | neutral: readers not named |
-| 1 | `Unknown_B08CA4` | `app/common/stredit.cpp:456` | neutral: no reader in the client (the Chars-refused flag) |
-| 1 | `Unknown_B08CA8` | `app/common/stredit.cpp:457` | neutral: the enter flag, readers not named |
-| 1 | `Unknown_B08CAC` | `app/common/stredit.cpp:458` | neutral: readers not named |
-| 1 | `Unknown_B08CB0` | `app/common/stredit.cpp:459` | neutral: readers not named |
-| 1 | `Unknown_B08CB4` | `app/common/stredit.cpp:460` | neutral: the space flag, readers not named |
-| 1 | `Unknown_B08CB8` | `app/common/stredit.cpp:461` | neutral: readers not named |
-| 1 | `Unknown_B08CBC` | `app/common/stredit.cpp:462` | neutral: readers not named |
-| 1 | `Unknown_B08CC0` | `app/common/stredit.cpp:463` | neutral: readers not named |
+| 1 | `Unknown_B08C8C` | `app/common/stredit.cpp:451` | neutral: 0xB08C8C, the table's first (no flag); no reader in the client |
+| 1 | `Unknown_B08C90` | `app/common/stredit.cpp:452` | neutral: an upper-case flag by StringEditClass's Flags, readers not named |
+| 1 | `Unknown_B08C94` | `app/common/stredit.cpp:453` | neutral: a lower-case flag by StringEditClass's Flags, readers not named |
+| 1 | `Unknown_B08C98` | `app/common/stredit.cpp:454` | neutral: the digits flag, readers not named |
+| 1 | `Unknown_B08CA0` | `app/common/stredit.cpp:456` | neutral: readers not named |
+| 1 | `Unknown_B08CA4` | `app/common/stredit.cpp:457` | neutral: no reader in the client (the Chars-refused flag) |
+| 1 | `Unknown_B08CA8` | `app/common/stredit.cpp:458` | neutral: the enter flag, readers not named |
+| 1 | `Unknown_B08CAC` | `app/common/stredit.cpp:459` | neutral: readers not named |
+| 1 | `Unknown_B08CB0` | `app/common/stredit.cpp:460` | neutral: readers not named |
+| 1 | `Unknown_B08CB4` | `app/common/stredit.cpp:461` | neutral: the space flag, readers not named |
+| 1 | `Unknown_B08CB8` | `app/common/stredit.cpp:462` | neutral: readers not named |
+| 1 | `Unknown_B08CBC` | `app/common/stredit.cpp:463` | neutral: readers not named |
+| 1 | `Unknown_B08CC0` | `app/common/stredit.cpp:464` | neutral: readers not named |
 | 1 | `string` | `app/common/stredit.h:31` | neutral: parameter of maxlen |
 | 1 | `flags` | `app/common/stredit.h:31` | neutral: parameter of maxlen |
 | 1 | `chars` | `app/common/stredit.h:31` | neutral: parameter of maxlen |
@@ -15968,6 +15969,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Function` | `app/shared/timer_manager.h:34` | what it holds |
 | 1 | `Argument` | `app/shared/timer_manager.h:35` | what it holds |
 | 1 | `New_Member_Callback` | `app/shared/timer_manager.h:40` | what it does |
+| 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.cpp:5` | untagged neutral name |
+| 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.h:25` | neutral: what the other two mean is not shown; was UniqueDesignIDLookupClass::INVALID_ID |
 | 1 | `Unknown_4568E0` | `app/shared/unknown_445740.cpp:94` | untagged neutral name |
 | 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:107` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/unknown_445740.cpp:112` | untagged neutral name |
@@ -16421,12 +16424,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `acticon.h` | `app/client/acticon.h:15` | d24: header name assumed from the client's acticon.cpp |
 | 2 | `ActionIconClass` | `app/client/acticon.h:27` | builder: 0x6766C0 (deleting 0x676690) |
 | 2 | `filename` | `app/client/acticon.h:32` | builder: parameter of Load_Actions |
+| 2 | `ANIMATION_BLEND_TIME` | `app/client/avatar.cpp:32` | builder |
 | 2 | `delay` | `app/client/avatar.cpp:1618` | builder |
 | 2 | `anim` | `app/client/avatar.cpp:1649` | builder |
 | 2 | `entry` | `app/client/avatar.cpp:1691` | builder |
 | 2 | `delay` | `app/client/avatar.cpp:1695` | builder |
 | 2 | `anim` | `app/client/avatar.cpp:1775` | builder: the animation number of the tag |
 | 2 | `anims` | `app/client/avatar.cpp:1922` | builder |
+| 2 | `ANIMATION_BLEND_TIME` | `app/client/avatar.cpp:2575` | builder |
 | 2 | `block` | `app/client/avatar.cpp:2580` | builder |
 | 2 | `rise` | `app/client/avatar.cpp:3375` | builder: the height from skel_reference to K_HEAD, plus 0.2 |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
@@ -17620,7 +17625,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Remove` | `app/client/dynamic_window_background.h:74` | builder: +0x4C +0x08 0x516D70 |
 | 2 | `child` | `app/client/dynamic_window_background.h:74` | builder: parameter of Remove |
 | 2 | `DynamicWindowClass::Remove_All_Objects` | `app/client/dynamic_window_class.cpp:20` | builder |
+| 2 | `WINDOW_MARGIN` | `app/client/dynamic_window_class.cpp:126` | builder |
 | 2 | `size` | `app/client/dynamic_window_class.cpp:133` | builder |
+| 2 | `left` | `app/client/dynamic_window_class.cpp:139` | builder |
+| 2 | `right` | `app/client/dynamic_window_class.cpp:140` | builder |
+| 2 | `top` | `app/client/dynamic_window_class.cpp:141` | builder |
+| 2 | `bottom` | `app/client/dynamic_window_class.cpp:142` | builder |
 | 2 | `size` | `app/client/dynamic_window_class.cpp:161` | builder |
 | 2 | `recursive` | `app/client/dynamic_window_class.cpp:183` | builder: parameter of DynamicWindowClass::Remove_All |
 | 2 | `element` | `app/client/dynamic_window_class.cpp:226` | builder: parameter of DynamicWindowClass::Remove |
@@ -23368,6 +23378,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:15` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
 | 2 | `first_step` | `app/client/unknown_6ca0c0.cpp:63` | builder: the first step resets the blink clock |
+| 2 | `rate` | `app/client/unknown_6ca0c0.cpp:108` | builder |
 | 2 | `length` | `app/client/unknown_6ca0c0.cpp:137` | builder: source text character count |
 | 2 | `shown` | `app/client/unknown_6ca0c0.cpp:139` | builder: revealed character count |
 | 2 | `head` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
@@ -23375,14 +23386,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tail` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
 | 2 | `count` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:205` | builder: the text 0x6D8DC0 prints |
+| 2 | `step` | `app/client/unknown_6ca0c0.cpp:220` | builder |
 | 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:256` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
 | 2 | `box` | `app/client/unknown_6ca0c0.cpp:259` | builder: the box's width on screen, 1.9 times its X extent |
 | 2 | `sum` | `app/client/unknown_6ca0c0.cpp:266` | builder: total wrap shift (width + the box's width) |
+| 2 | `step` | `app/client/unknown_6ca0c0.cpp:286` | builder |
 | 2 | `pos` | `app/client/unknown_6ca0c0.cpp:287` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
 | 2 | `x` | `app/client/unknown_6ca0c0.cpp:294` | builder: target X offset from pos |
 | 2 | `y` | `app/client/unknown_6ca0c0.cpp:295` | builder: target Y offset from pos |
 | 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:296` | builder: both position components have reached their limits |
 | 2 | `x_step` | `app/client/unknown_6ca0c0.cpp:301` | builder: horizontal movement in text coordinates |
+| 2 | `rate` | `app/client/unknown_6ca0c0.cpp:309` | builder |
 | 2 | `approach_target` | `app/client/unknown_6ca0c0.cpp:310` | builder: a negative initial scale selects Approach |
 | 2 | `growing` | `app/client/unknown_6ca0c0.cpp:314` | builder: initial scale is below the target |
 | 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:328` | builder: current scale has reached the target |
@@ -23412,6 +23426,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `restore_line_y` | `app/client/unknown_6ca0c0.cpp:583` | builder: the current line returns to its original Y |
 | 2 | `restore_font` | `app/client/unknown_6ca0c0.cpp:588` | builder: the first font is restored |
 | 2 | `switch_font` | `app/client/unknown_6ca0c0.cpp:599` | builder: the effect changes the active font |
+| 2 | `rate` | `app/client/unknown_6ca0c0.cpp:612` | builder |
 | 2 | `xs` | `app/client/unknown_6ca0c0.cpp:624` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:629` | builder: the text 0x6D8DC0 prints |
 | 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:637` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
@@ -23422,17 +23437,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `next_phase` | `app/client/unknown_6ca0c0.cpp:679` | builder: the next of the three effect phases |
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:685` | builder |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:689` | builder: the text 0x6D8DC0 prints |
+| 2 | `color` | `app/client/unknown_6ca0c0.cpp:766` | builder |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:780` | builder |
+| 2 | `buf` | `app/client/unknown_6ca0c0.cpp:784` | builder |
+| 2 | `font` | `app/client/unknown_6ca0c0.cpp:785` | builder |
+| 2 | `sx` | `app/client/unknown_6ca0c0.cpp:801` | builder |
+| 2 | `sy` | `app/client/unknown_6ca0c0.cpp:802` | builder |
+| 2 | `x` | `app/client/unknown_6ca0c0.cpp:803` | builder |
+| 2 | `y` | `app/client/unknown_6ca0c0.cpp:804` | builder |
+| 2 | `pos` | `app/client/unknown_6ca0c0.cpp:827` | builder |
+| 2 | `for` | `app/client/unknown_6ca0c0.cpp:888` | builder |
+| 2 | `slot` | `app/client/unknown_6ca0c0.cpp:905` | builder: the effect's slot and the index clamped to 0..3 |
+| 2 | `clamped` | `app/client/unknown_6ca0c0.cpp:905` | builder: the effect's slot and the index clamped to 0..3 |
+| 2 | `effect` | `app/client/unknown_6ca0c0.cpp:907` | builder |
+| 2 | `effect` | `app/client/unknown_6ca0c0.cpp:943` | builder: parameter of FontSys::Unknown_6CDAB0 |
+| 2 | `for` | `app/client/unknown_6ca0c0.cpp:968` | builder |
+| 2 | `k` | `app/client/unknown_6ca0c0.cpp:989` | builder: parameter of UnknownFontSys254Struct |
+| 2 | `c` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
+| 2 | `r` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
+| 2 | `g` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
+| 2 | `b` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
+| 2 | `FontSys::Change_Text` | `app/client/unknown_6ca0c0.cpp:995` | builder: the client's profile label |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:995` | builder: parameter of FontSys::Change_Text |
+| 2 | `for` | `app/client/unknown_6ca0c0.cpp:1043` | builder |
+| 2 | `font` | `app/client/unknown_6ca0c0.cpp:1051` | builder: the font it prints with |
+| 2 | `font` | `app/client/unknown_6ca0c0.cpp:1051` | builder: parameter of font |
+| 2 | `for` | `app/client/unknown_6ca0c0.cpp:1055` | builder |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:1108` | builder |
+| 2 | `args` | `app/client/unknown_6ca0c0.cpp:1110` | builder |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:1137` | builder |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:1139` | builder |
+| 2 | `font` | `app/client/unknown_6ca0c0.cpp:1140` | builder |
+| 2 | `i` | `app/client/unknown_6ca0c0.cpp:1153` | builder |
+| 2 | `old` | `app/client/unknown_6ca0c0.cpp:1189` | builder |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
-| 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |
-| 2 | `slot` | `app/client/unknown_6cce60.cpp:187` | builder: the effect's slot and the index clamped to 0..3 |
-| 2 | `clamped` | `app/client/unknown_6cce60.cpp:187` | builder: the effect's slot and the index clamped to 0..3 |
-| 2 | `c` | `app/client/unknown_6cce60.cpp:272` | builder: parameter of Set_Opaque_Color |
-| 2 | `r` | `app/client/unknown_6cce60.cpp:272` | builder: parameter of Set_Opaque_Color |
-| 2 | `g` | `app/client/unknown_6cce60.cpp:272` | builder: parameter of Set_Opaque_Color |
-| 2 | `b` | `app/client/unknown_6cce60.cpp:272` | builder: parameter of Set_Opaque_Color |
-| 2 | `font` | `app/client/unknown_6cce60.cpp:333` | builder: the font it prints with |
-| 2 | `font` | `app/client/unknown_6cce60.cpp:333` | builder: parameter of font |
 | 2 | `Rectangle2DClass::Rectangle2DClass` | `app/client/unknown_6e1ab0.cpp:8` | builder |
 | 2 | `position` | `app/client/unknown_6e1ab0.cpp:48` | builder: parameter of Rectangle2DClass::Set_Screen_Position |
 | 2 | `size` | `app/client/unknown_6e1ab0.cpp:57` | builder: parameter of Rectangle2DClass::Set_Size |
@@ -24460,8 +24499,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `STARBASE_ART_PLEASURE_PORT` | `app/common/starbase_defs.h:68` | builder: 'PleasurePort' of 0xBB0CF4 |
 | 2 | `STARBASE_ART_PIRATES` | `app/common/starbase_defs.h:69` | builder: 'Pirates' of 0xBB0CF4 |
 | 2 | `STARBASE_ART_THULE` | `app/common/starbase_defs.h:70` | builder: 'Thule' of 0xBB0CF4 |
-| 2 | `TextGadgetFlags` | `app/common/stredit.cpp:454` | builder: was Unknown_B08C9C (an old NAME 3 vote) |
-| 2 | `TEXT_GADGET_FLAGS` | `app/common/stredit.cpp:464` | builder: the login boxes' flags; was Unknown_B08CC4 (an old NAME 3 vote) |
+| 2 | `TextGadgetFlags` | `app/common/stredit.cpp:455` | builder: was Unknown_B08C9C (an old NAME 3 vote) |
+| 2 | `TEXT_GADGET_FLAGS` | `app/common/stredit.cpp:465` | builder: the login boxes' flags; was Unknown_B08CC4 (an old NAME 3 vote) |
 | 2 | `stredit.h` | `app/common/stredit.h:18` | d24: header name assumed from the client's stredit.cpp |
 | 2 | `Insert` | `app/common/stredit.h:34` | what it does |
 | 2 | `text` | `app/common/stredit.h:37` | builder: parameter of Set_String |
@@ -29337,6 +29376,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `t` | `app/shared/timer_manager.cpp:48` | builder: parameter of TimerManagerClass::Add |
 | 2 | `TimerManagerClass::Remove` | `app/shared/timer_manager.cpp:63` | builder |
 | 2 | `t` | `app/shared/timer_manager.cpp:63` | builder: parameter of TimerManagerClass::Remove |
+| 2 | `id` | `app/shared/unique_design_id_lookup.cpp:37` | builder |
 | 2 | `find_result` | `app/shared/unique_design_id_lookup.cpp:99` | builder: the key's entry |
 | 2 | `unique_design_id_lookup.h` | `app/shared/unique_design_id_lookup.h:19` | d24: header name assumed from the client's unique_design_id_lookup.cpp |
 | 2 | `Add_Identifier` | `app/shared/unique_design_id_lookup.h:31` | describes what it does |
@@ -33981,7 +34021,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Add_Pass` | `app/client/unknown_6bb7e0.h:30` | agree qwen+sonnet; was Unknown_6BB8E0: what Unknown_18 passes |
 | 3 | `Remove_Pass` | `app/client/unknown_6bb7e0.h:31` | agree qwen+sonnet; was Unknown_6BBA20: what Unknown_20 passes |
 | 3 | `PassList` | `app/client/unknown_6bb7e0.h:33` | agree qwen+sonnet; was Passes: what it holds |
-| 3 | `Set_Opaque_Color` | `app/client/unknown_6cce60.cpp:272` | agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias) |
+| 3 | `Set_Opaque_Color` | `app/client/unknown_6ca0c0.cpp:990` | agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias) |
 | 3 | `Rectangle2DClass::Set_Screen_Position` | `app/client/unknown_6e1ab0.cpp:48` | agree qwen+sonnet |
 | 3 | `Rectangle2DClass::Set_Size` | `app/client/unknown_6e1ab0.cpp:57` | agree qwen+sonnet |
 | 3 | `Rectangle2DClass::Set_Color` | `app/client/unknown_6e1ab0.cpp:67` | agree qwen+sonnet |
@@ -35841,11 +35881,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Add` | `app/shared/timer_manager.h:52` | agree qwen+sonnet: what it does; [t]: the FAIL_IF's '!t' |
 | 3 | `Remove` | `app/shared/timer_manager.h:53` | agree qwen+sonnet: what it does; [t]: the FAIL_IF's '!t' |
 | 3 | `Process` | `app/shared/timer_manager.h:54` | agree qwen+sonnet: what it does |
-| 3 | `UniqueDesignIDLookupClass::INVALID_ID` | `app/shared/unique_design_id_lookup.cpp:108` | agree qwen+sonnet |
 | 3 | `UniqueDesignIDLookupClass` | `app/shared/unique_design_id_lookup.h:26` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file unique_design_id_lookup.cpp (vtable 0xAECCF4) |
 | 3 | `UniqueDesignIDLookupClass` | `app/shared/unique_design_id_lookup.h:29` | agree qwen+sonnet |
 | 3 | `Get_ID` | `app/shared/unique_design_id_lookup.h:33` | agree qwen+sonnet: describes what it does |
-| 3 | `INVALID_ID` | `app/shared/unique_design_id_lookup.h:36` | agree qwen+sonnet: describes what it is |
 | 3 | `Filename` | `app/shared/unique_design_id_lookup.h:39` | agree qwen+sonnet: describes what it holds |
 | 3 | `SectionName` | `app/shared/unique_design_id_lookup.h:41` | agree qwen+sonnet; was Section: describes what it holds |
 | 3 | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:13` | agree qwen+sonnet; was Unknown45A090Class: neutral (D10) |

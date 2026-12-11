@@ -2860,6 +2860,9 @@
 "data:??_R0X@8": [
 "0xB79450"
 ],
+"data:?ANIMATION_BLEND_TIME@@3MB": [
+"0xB04494"
+],
 "data:?AT_MAX_LOD@RenderObjClass@@2MB": [
 "0xB11560"
 ],
@@ -3036,9 +3039,6 @@
 ],
 "data:?Holder@TreeCodecHolderClass@@2V1@A": [
 "0xBE3AB0"
-],
-"data:?INVALID_ID@UniqueDesignIDLookupClass@@2HB": [
-"0xAECC44"
 ],
 "data:?Identity@Matrix3D@@2V1@B": [
 "0xBF9330"
@@ -3473,6 +3473,9 @@
 ],
 "data:?UnknownGlobal@DeltaString@@2HA": [
 "0xBE3A9C"
+],
+"data:?Unknown_AECC44@@3QBHB": [
+"0xAECC44"
 ],
 "data:?Unknown_B08C90@@3HB": [
 "0xB08C90"
@@ -4089,9 +4092,11 @@
 "data:__real@4@3ff48000000000000000": [
 "0xB024BC"
 ],
-"data:__real@4@3ff483126f0000000000": [
-"0xAF9F44",
+"data:__real@4@3ff483126e978d4fe000": [
 "0xAFEB7C"
+],
+"data:__real@4@3ff483126f0000000000": [
+"0xAF9F44"
 ],
 "data:__real@4@3ff4ebedfa0000000000": [
 "0xAFC3F0"
@@ -4114,9 +4119,11 @@
 "data:__real@4@3ff68000000000000000": [
 "0xAFE93C"
 ],
-"data:__real@4@3ff683126f0000000000": [
-"0xAFD488",
+"data:__real@4@3ff683126e978d4fe000": [
 "0xAFEB70"
+],
+"data:__real@4@3ff683126f0000000000": [
+"0xAFD488"
 ],
 "data:__real@4@3ff68888888888888800": [
 "0xAEA678",
@@ -4174,15 +4181,19 @@
 "0xB06094"
 ],
 "data:__real@4@3ff9a3d70a0000000000": [
-"0xAFD374",
+"0xAFD374"
+],
+"data:__real@4@3ff9a3d70a3d70a3d800": [
 "0xAFEB78"
 ],
 "data:__real@4@3ffa8888890000000000": [
 "0xAEF784"
 ],
-"data:__real@4@3ffacccccd0000000000": [
-"0xAE9AE4",
+"data:__real@4@3ffaccccccccccccd000": [
 "0xAFEB64"
+],
+"data:__real@4@3ffacccccd0000000000": [
+"0xAE9AE4"
 ],
 "data:__real@4@3ffb8000000000000000": [
 "0xAEC888"
@@ -4190,9 +4201,11 @@
 "data:__real@4@3ffb8888890000000000": [
 "0xB07288"
 ],
-"data:__real@4@3ffbcccccd0000000000": [
-"0xAE74F8",
+"data:__real@4@3ffbccccccccccccd000": [
 "0xAEFA60"
+],
+"data:__real@4@3ffbcccccd0000000000": [
+"0xAE74F8"
 ],
 "data:__real@4@3ffbf5c28f0000000000": [
 "0xAFFE80"
@@ -4384,7 +4397,6 @@
 "0xAEA664"
 ],
 "data:__real@4@4001a000000000000000": [
-"0xAED3F8",
 "0xAF8428"
 ],
 "data:__real@4@4001b758b30000000000": [
