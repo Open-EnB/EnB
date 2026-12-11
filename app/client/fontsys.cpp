@@ -423,14 +423,12 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4->AG3: masked residue 1404 -> 148 -> 3 (regs 2, raw 145 -> 88, UNWIND 7 -> 0 exact, 1507/1507 rows, frame 0xE4 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, the position a Vector3, the strip's screen position / limits / clip / rect as int arrays (the client's frame) with vt through WWMath::Min(1.0f, vt), the last colour step held in a local across the pass loop's start value, strips as single-cast (int)(cond ? f+1.0f : f) (snaps 12+ frame slots and all 7 unwind states to client -0xa8), 2 dead reads after site 7; left: 3 masked rows in r25 (0x6D6A2E: mov [width],esi scheduled before fild [size]) and strip temp / array slot packing (docs/attempts/6D64C0/ag3_6d64c0.py.txt)
 void FontSys::Update_Text(int unknown)
 {
 	WWPROFILE("FontSys::Update_Text");
 	float *color = &CurrentColor.Color.X;		// r, g, b, a now (through float pointers: the client reloads each channel as VC6 does only so; members, references or Vector3::operator[] keep them in registers, 2026-12-05)  // NAME 2 builder [color 2]
 	float *target = &TargetColor.Color.X;		// r, g, b, a it moves to  // NAME 2 builder [target 2]
 	float *second = &SecondColor.Color.X;		// the second pass's r, g, b  // NAME 2 builder [second 2]
-	float *offset = (float *)&Unknown488;		// +0x488: an offset added to the position (floats)
 	Vector3 pos(0.0f, 0.0f, 0.0f);	// NAME 2 builder [pos 2]: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E)
 
 	int i;
@@ -448,8 +446,6 @@ void FontSys::Update_Text(int unknown)
 			Unknown4C5 = false;
 		}
 		Vector3 at = Unknown_6D8650();
-
-
 
 
 
@@ -530,10 +526,13 @@ void FontSys::Update_Text(int unknown)
 	}
 	int size = TextTexture.Size;
 	int width = TextWidth;
-	int height = TextHeight;
 	TextureClass *texture = TextTexture.Texture;
+	int height = TextHeight;
 	float step = 1.0f / (float)size;
-	int strips = (int)((width & (size - 1)) != 0 ? ((float)width * step + 1.0f) : ((float)width * step));	// NAME 2 builder: horizontal strips covering TextWidth
+	// The separate products keep the width spill ahead of the size conversion in VC6.
+	int strips = (int)((width & (size - 1)) != 0
+		? ((float)width * step) + 1.0f
+		: ((float)width * step));	// NAME 2 builder: horizontal strips covering TextWidth
 	float origin_x;
 	if (Info.Justify[1] == 3) {
 		origin_x = 0.0f;
@@ -578,41 +577,45 @@ void FontSys::Update_Text(int unknown)
 			float strip_v = fheight * step;
 			int strip_x = k * size;
 			int strip_w = min(width - k * size, size);	// NAME 2 builder [strip_w 2]: the strip's width in texels; always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns
-			int screen[2], limit[2], span[2], clip[4], rect[4];	// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)
+			int screen[2], limit[2], span[2];	// NAME 2 builder [screen 2, limit 2, span 2]: screen position, horizontal and vertical pixel limits
+			int clip_x[2], clip_y[2], rect_x[2], rect_y[2];	// NAME 2 builder [clip_x 2, clip_y 2, rect_x 2, rect_y 2]: scaled clip and text bounds on each axis
 
 
 			float u_size = (float)strip_w * step;
 			float v0 = (float)(k * height) * step;
-			float px;
+			float px = (float)strip_x;
 			float top;
 			if (pass != 0) {
-				px = (float)strip_x - (origin_x - (float)Unknown418);
+				px -= origin_x - (float)Unknown418;
 				top = origin_y - (float)DropOffsetY;
 			} else {
-				px = (float)strip_x - origin_x;
+				px -= origin_x;
 				top = origin_y;
 			}
 			float sx = (float)Width * (1.0f / 640.0f);
 			float sy = (float)Height * (1.0f / 480.0f);
+			float screen_y = sy;	// NAME 2 builder: the projected y coordinate before conversion to pixels
 			screen[0] = (int)(pos.X * sx + px * Scale);	// x
-			screen[1] = (int)(sy * pos.Y + top * Scale);	// y
-			clip[0] = (int)(Unknown430[0] * sx);
-			clip[1] = (int)(Unknown430[1] * sx);
-			clip[2] = (int)(Unknown430[2] * sy);
-			clip[3] = (int)(Unknown430[3] * sy);
-			rect[0] = (int)(TextRect[0] * Scale);
-			rect[1] = (int)(TextRect[1] * Scale);
-			rect[2] = (int)(TextRect[2] * Scale);
-			rect[3] = (int)(TextRect[3] * Scale);
+			screen_y *= pos.Y;
+			screen_y += top * Scale;
+			screen[1] = (int)screen_y;	// y
+			clip_x[0] = (int)(Unknown430[0] * sx);
+			clip_x[1] = (int)(Unknown430[1] * sx);
+			clip_y[0] = (int)(Unknown430[2] * sy);
+			clip_y[1] = (int)(Unknown430[3] * sy);
+			rect_x[0] = (int)(TextRect[0] * Scale);
+			rect_x[1] = (int)(TextRect[1] * Scale);
+			rect_y[0] = (int)(TextRect[2] * Scale);
+			rect_y[1] = (int)(TextRect[3] * Scale);
 			int c = (int)(done * Scale);
-			int v = c - screen[0] + clip[0];	// NAME 1 neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits
-			limit[0] = (int)((float)max(rect[0], v) / Scale);	// left
-			v = c - screen[0] + clip[1];
-			limit[1] = (int)((float)min(rect[1], v) / Scale);	// right
-			v = screen[1] - clip[2];
-			span[0] = (int)((float)max(rect[2], v) / Scale);	// top
-			v = screen[1] - clip[3];
-			span[1] = (int)((float)min(rect[3], v) / Scale);	// bottom
+			int v = c - screen[0] + clip_x[0];	// NAME 1 neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits
+			limit[0] = (int)((float)max(rect_x[0], v) / Scale);	// left
+			v = c - screen[0] + clip_x[1];
+			limit[1] = (int)((float)min(rect_x[1], v) / Scale);	// right
+			v = screen[1] - clip_y[0];
+			span[0] = (int)((float)max(rect_y[0], v) / Scale);	// top
+			v = screen[1] - clip_y[1];
+			span[1] = (int)((float)min(rect_y[1], v) / Scale);	// bottom
 			limit[1] = max(limit[1], limit[0] + 1);	// the clip limits and this through always.h's by-value max / min (0x6D7078-0x6D7138: the first argument stored to a temporary, the second over it), the swap through swap.h: the 7 inline units after the shader's constructor with which the client calls ShaderClass::Reset 0x46C620 (5 or 6 keep it inline, 10 lose a Convert_Color_Clamp call)
 
 
@@ -705,9 +708,6 @@ void FontSys::Update_Text(int unknown)
 		}
 	}
 }
-
-
-
 
 
 
