@@ -38976,17 +38976,17 @@
  },
  {
   "address": "0x514450",
-  "symbol": "?Set_Land_Dirty@MainViewClass@@QAEXXZ@Z",
+  "symbol": "?Set_Land_Dirty@MainViewClass@@QAEXXZ",
   "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
   "kind": "function",
-  "replaces": "?Unknown_514450@MainViewClass@@QAEXXZ@Z"
+  "replaces": "?Unknown_514450@MainViewClass@@QAEXXZ"
  },
  {
   "address": "0x802900",
-  "symbol": "?Set_Done@ScriptedMovieViewClass@@QAEXXZ@Z",
+  "symbol": "?Set_Done@ScriptedMovieViewClass@@QAEXXZ",
   "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
   "kind": "function",
-  "replaces": "?Unknown_802900@ScriptedMovieViewClass@@QAEXXZ@Z"
+  "replaces": "?Unknown_802900@ScriptedMovieViewClass@@QAEXXZ"
  },
  {
   "address": "0x54A860",
@@ -38997,17 +38997,17 @@
  },
  {
   "address": "0x790C70",
-  "symbol": "?Clear_Personalities@PersonalityManagerClass@@QAEXXZ@Z",
+  "symbol": "?Clear_Personalities@PersonalityManagerClass@@QAEXXZ",
   "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
   "kind": "function",
-  "replaces": "?Unknown_790C70@PersonalityManagerClass@@QAEXXZ@Z"
+  "replaces": "?Unknown_790C70@PersonalityManagerClass@@QAEXXZ"
  },
  {
   "address": "0x568910",
-  "symbol": "?Release_Active_Combo@ChatPanelInterface@@QAEXXZ@Z",
+  "symbol": "?Release_Active_Combo@ChatPanelInterface@@QAEXXZ",
   "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
   "kind": "function",
-  "replaces": "?Unknown_568910@ChatPanelInterface@@QAEXXZ@Z"
+  "replaces": "?Unknown_568910@ChatPanelInterface@@QAEXXZ"
  },
  {
   "address": "0x750B30",
@@ -39018,16 +39018,16 @@
  },
  {
   "address": "0x67B750",
-  "symbol": "?Remove_Scene_Lights@CharacterViewClass@@QAEXXZ@Z",
+  "symbol": "?Remove_Scene_Lights@CharacterViewClass@@QAEXXZ",
   "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
   "kind": "function",
-  "replaces": "?Unknown_67B750@CharacterViewClass@@QAEXXZ@Z"
+  "replaces": "?Unknown_67B750@CharacterViewClass@@QAEXXZ"
  },
  {
   "address": "0x67BB90",
-  "symbol": "?Remove_Platform_Lights@CharacterViewClass@@QAEXXZ@Z",
+  "symbol": "?Remove_Platform_Lights@CharacterViewClass@@QAEXXZ",
   "evidence": "named from what the code does (builder UN, call C3); the thunk order has no hit for it",
   "kind": "function",
-  "replaces": "?Unknown_67BB90@CharacterViewClass@@QAEXXZ@Z"
+  "replaces": "?Unknown_67BB90@CharacterViewClass@@QAEXXZ"
  }
 ]
