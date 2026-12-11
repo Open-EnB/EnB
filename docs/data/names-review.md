@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4918 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13809 | 2934 |
+| 2 | one namer's description of what it is or does | 13811 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16227 | 4214 |
 
 ## For review (score 3 and below)
@@ -27786,7 +27786,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child` | `app/shared/expr/expr_math_builder.h:161` | builder: child eval |
 | 2 | `left` | `app/shared/expr/expr_math_builder.h:179` | builder: left eval |
 | 2 | `right` | `app/shared/expr/expr_math_builder.h:180` | builder: right eval |
-| 2 | `token` | `app/shared/expr/expr_math_builder.h:191` | builder: operator token |
+| 2 | `token` | `app/shared/expr/expr_math_builder.h:187` | builder: operator token |
 | 2 | `token` | `app/shared/expr/expr_math_builder.h:204` | builder: leaf token |
 | 2 | `tree` | `app/shared/expr/expr_math_builder.h:222` | builder: parsed tree |
 | 2 | `visitor` | `app/shared/expr/expr_math_builder.h:230` | builder: tree visitor |
@@ -29142,6 +29142,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Copy_String` | `app/shared/spln_db.cpp:25` | an inline copy for the entry's strings (its inlining leaves VectorClass's constructor out of line, as the client's 0x489050) |
 | 2 | `SplineEntryHeaderStruct` | `app/shared/spln_db.cpp:32` | the 0x24 bytes before an entry's name (chunks 0x810 / 0x811) |
 | 2 | `database_filename` | `app/shared/spln_db.cpp:70` | builder: parameter of SplineDatabaseClass::Open_Database |
+| 2 | `found` | `app/shared/spln_db.cpp:496` | builder |
+| 2 | `entry` | `app/shared/spln_db.cpp:497` | builder |
 | 2 | `SplineDatabaseClass::Evaluate_Curve` | `app/shared/spln_db.cpp:571` | builder |
 | 2 | `spline_name` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
 | 2 | `values` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
