@@ -161,13 +161,10 @@ def first_name(side, va, width=70):
     return (side.at.get(va) or [''])[0][:width]
 
 
-def walk(c, o, args):
-    cext = extents(c.body, c.ts, c.starts, c.app, c.lib)
-    oext = extents(o.body, o.ts, o.starts, o.app, o.lib)
-    oby = {x[0]: x for x in oext}
-    by_name = pair_by_name(c, o, [x[0] for x in cext], oby)
-    pairs = [(x[0], by_name[x[0]]) for x in cext if x[0] in by_name]
-    tails, idx, prevs = [], [], [None] * len(pairs)      # the longest increasing subsequence on our address
+def anchors_of(pairs):
+    """The pairs [(client, ours)] (in the client's order) whose order agrees on both sides: the longest increasing
+    subsequence on our address."""
+    tails, idx, prevs = [], [], [None] * len(pairs)
     for i, (_cv, ov) in enumerate(pairs):
         k = bisect.bisect_left(tails, ov)
         if k == len(tails):
@@ -183,6 +180,16 @@ def walk(c, o, args):
         anchors.append(pairs[i])
         i = prevs[i]
     anchors.reverse()
+    return anchors
+
+
+def walk(c, o, args):
+    cext = extents(c.body, c.ts, c.starts, c.app, c.lib)
+    oext = extents(o.body, o.ts, o.starts, o.app, o.lib)
+    oby = {x[0]: x for x in oext}
+    by_name = pair_by_name(c, o, [x[0] for x in cext], oby)
+    pairs = [(x[0], by_name[x[0]]) for x in cext if x[0] in by_name]
+    anchors = anchors_of(pairs)
     print('paired %d, anchors (orders agree) %d' % (len(pairs), len(anchors)))
     cix = {x[0]: k for k, x in enumerate(cext)}
     oix = {x[0]: k for k, x in enumerate(oext)}
