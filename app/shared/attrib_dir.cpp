@@ -193,7 +193,7 @@ AttributeDirectory::~AttributeDirectory()
 
 
 
-// NOT EXACT 0x4D4810: register-only (one fxch before the inlined Compute_Value's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// DEAD in retail: no linked caller reaches this function (callcount, 2026-12-05).
 bool AttributeDirectory::Attach_Mod(const char *name, AttribModClass *mod)
 {
 	WWPROFILE("AttribDir::Attach_Mod");
@@ -658,9 +658,9 @@ float AttributeInfo::Get_Base()
 
 float AttributeInfo::Compute_Value()
 {
-	float value = std::_cpp_max(Sums.BaseMin, 0.0f);
-	value = std::_cpp_min(Sums.BaseMax, value);
-	value = value + (value * Sums.Percent * 0.01f + Sums.Add);
+	float value = Get_Base();  // NAME 2 builder: clamped attribute value
+	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;  // NAME 2 builder: percentage and flat modifiers
+	value += adjustment;
 	value = std::_cpp_max(Sums.Min, value);
 	value = std::_cpp_min(Sums.Max, value);
 	return value;
