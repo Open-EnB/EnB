@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4938 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13894 | 2927 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4204 |
+| 2 | one namer's description of what it is or does | 13900 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16187 | 4204 |
 
 ## For review (score 3 and below)
 
@@ -4004,7 +4004,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_513600` | `app/client/mainview.cpp:1920` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/mainview.cpp:1920` | untagged neutral name |
 | 1 | `Unknown_60E540` | `app/client/mainview.cpp:1925` | untagged neutral name |
-| 1 | `Unknown_5136A0` | `app/client/mainview.cpp:1928` | untagged neutral name |
 | 1 | `Unknown_513700` | `app/client/mainview.cpp:1956` | untagged neutral name |
 | 1 | `Unknown_4F3310` | `app/client/mainview.cpp:1960` | untagged neutral name |
 | 1 | `Unknown_5137F0` | `app/client/mainview.cpp:1972` | untagged neutral name |
@@ -5581,7 +5580,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `sound` | `app/client/sclient_views.h:568` | the scanner's |
 | 1 | `level` | `app/client/sclient_views.h:568` | the scanner's |
 | 1 | `Unknown_513630` | `app/client/sclient_views.h:568` | untagged neutral name |
-| 1 | `Unknown_5136A0` | `app/client/sclient_views.h:569` | untagged neutral name |
 | 1 | `sector` | `app/client/sclient_views.h:570` | the packet's SectorNum |
 | 1 | `Unknown_513700` | `app/client/sclient_views.h:570` | untagged neutral name |
 | 1 | `sector` | `app/client/sclient_views.h:571` | the packet's SectorNum |
@@ -8163,8 +8161,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64A270` | `app/client/ui_friends.cpp:133` | untagged neutral name |
 | 1 | `Unknown_590810` | `app/client/ui_friends.cpp:155` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/ui_friends.cpp:163` | untagged neutral name |
-| 1 | `Unknown_590E50` | `app/client/ui_friends.cpp:188` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/ui_friends.cpp:192` | untagged neutral name |
+| 1 | `Unknown_6F5A40` | `app/client/ui_friends.cpp:182` | untagged neutral name |
+| 1 | `Unknown_590E50` | `app/client/ui_friends.cpp:194` | untagged neutral name |
+| 1 | `Unknown_592090` | `app/client/ui_friends.cpp:195` | untagged neutral name |
 | 1 | `Unknown_64A2B0` | `app/client/ui_friends.cpp:216` | untagged neutral name |
 | 1 | `Unknown_5908B0` | `app/client/ui_friends.cpp:251` | untagged neutral name |
 | 1 | `Unknown_591C30` | `app/client/ui_friends.cpp:262` | untagged neutral name |
@@ -8178,7 +8177,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74D990` | `app/client/ui_friends.cpp:724` | untagged neutral name |
 | 1 | `Unknown_5658B0` | `app/client/ui_friends.cpp:727` | untagged neutral name |
 | 1 | `Unknown_744E70` | `app/client/ui_friends.cpp:728` | untagged neutral name |
-| 1 | `Unknown_592090` | `app/client/ui_friends.cpp:733` | untagged neutral name |
 | 1 | `ui_friends.h` | `app/client/ui_friends.h:4` | provisional header name for ui_friends.cpp |
 | 1 | `name` | `app/client/ui_friends.h:23` | the members they set |
 | 1 | `location` | `app/client/ui_friends.h:23` | the members they set |
@@ -11674,10 +11672,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C8` | `app/client/ui_string_list.cpp:42` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_string_list.cpp:67` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_string_list.cpp:67` | untagged neutral name |
+| 1 | `Unknown0AC` | `app/client/ui_string_list.cpp:249` | untagged neutral name |
 | 1 | `Unknown0B0` | `app/client/ui_string_list.cpp:250` | untagged neutral name |
-| 1 | `Unknown0AC` | `app/client/ui_string_list.cpp:251` | untagged neutral name |
-| 1 | `Unknown0B4` | `app/client/ui_string_list.cpp:251` | untagged neutral name |
-| 1 | `Unknown_649090` | `app/client/ui_string_list.cpp:268` | untagged neutral name |
+| 1 | `Unknown0B4` | `app/client/ui_string_list.cpp:250` | untagged neutral name |
 | 1 | `ui_string_list.h` | `app/client/ui_string_list.h:14` | provisional header name for ui_string_list.cpp |
 | 1 | `UIStringListItemStruct` | `app/client/ui_string_list.h:27` | neutral (D10) |
 | 1 | `UIStringListLineStruct` | `app/client/ui_string_list.h:35` | neutral (D10) |
@@ -11688,7 +11685,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `owns_strings` | `app/client/ui_string_list.h:45` | neutral: parameter of StringListInterfaceClass |
 | 1 | `unknown` | `app/client/ui_string_list.h:45` | neutral: parameter of StringListInterfaceClass |
 | 1 | `Add` | `app/client/ui_string_list.h:52` | what it does |
-| 1 | `Unknown_649090` | `app/client/ui_string_list.h:58` | neutral |
 | 1 | `Unknown0B8` | `app/client/ui_string_list.h:64` | untagged neutral name |
 | 1 | `Unknown0C4` | `app/client/ui_string_list.h:68` | untagged neutral name |
 | 1 | `Unknown0C8` | `app/client/ui_string_list.h:69` | untagged neutral name |
@@ -21868,6 +21864,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FriendsButtonNames` | `app/client/ui_friends.cpp:57` | builder: what it holds; was Unknown_B7F268 |
 | 2 | `options` | `app/client/ui_friends.cpp:94` | builder: the option manager instance |
 | 2 | `option` | `app/client/ui_friends.cpp:95` | builder |
+| 2 | `Has_Player_Target` | `app/client/ui_friends.cpp:179` | builder: the main view has a player target (in a station) |
+| 2 | `space` | `app/client/ui_friends.cpp:179` | builder: parameter of Has_Player_Target |
+| 2 | `target` | `app/client/ui_friends.cpp:181` | builder |
 | 2 | `id` | `app/client/ui_friends.cpp:236` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:245` | builder: the client's PlayerID |
 | 2 | `~FriendsInfoClass` | `app/client/ui_friends.cpp:346` | builder: cpp order |
@@ -23235,6 +23234,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/ui_string_list.cpp:163` | builder: parameter of StringListInterfaceClass::Process_Input |
 | 2 | `StringListInterfaceClass::Find` | `app/client/ui_string_list.cpp:234` | builder |
 | 2 | `id` | `app/client/ui_string_list.cpp:234` | builder: parameter of StringListInterfaceClass::Find |
+| 2 | `Set_Bottom` | `app/client/ui_string_list.cpp:247` | builder: moves the slider's range to count when it differs |
+| 2 | `bar` | `app/client/ui_string_list.cpp:247` | builder: parameter of Set_Bottom |
+| 2 | `count` | `app/client/ui_string_list.cpp:247` | builder: parameter of Set_Bottom |
 | 2 | `Activate` | `app/client/ui_string_list.h:48` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_string_list.h:51` | d24: override of the NAME 5 virtual |
 | 2 | `client` | `app/client/ui_stringentry.h:13` | builder: parameter of StringEntryInterface |
@@ -33930,7 +33932,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear` | `app/client/ui_string_list.h:54` | agree qwen+sonnet: what it does |
 | 3 | `Set_Dirty` | `app/client/ui_string_list.h:55` | agree qwen+sonnet: what it does |
 | 3 | `Find` | `app/client/ui_string_list.h:56` | agree qwen+sonnet: what it does |
-| 3 | `Update_Scroll_Bar` | `app/client/ui_string_list.h:57` | agree qwen+sonnet: what it does |
+| 3 | `Update_Scroll_Bar` | `app/client/ui_string_list.h:57` | agree qwen+sonnet: what it does; was Unknown_649090 (the out-of-line copy of this layer) |
 | 3 | `Shown` | `app/client/ui_string_list.h:61` | agree qwen+sonnet: neutral |
 | 3 | `Lines` | `app/client/ui_string_list.h:62` | agree qwen+sonnet: neutral |
 | 3 | `TopIndex` | `app/client/ui_string_list.h:63` | agree qwen+sonnet: neutral |
@@ -36131,7 +36133,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1040 |
+| thunk probable | 1041 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -36909,6 +36911,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Save_File_Header` | `app/shared/spln_db.h:172` |
 | probable | `Save_Options` | `app/client/option.h:102` |
 | probable | `Save_User_Keys` | `app/client/control_keys_manager.h:141` |
+| probable | `Scanner` | `app/client/sclient_views.h:569` |
 | probable | `ScriptedMovieTaskClass::Initialize` | `app/client/tasks/tsk_smovie.cpp:107` |
 | probable | `ScriptedMovieViewClass::Render_Orbitals` | `app/client/scriptedmovie.cpp:622` |
 | probable | `ScriptedMovieViewClass::Set_Camera_Viewplane` | `app/client/scriptedmovie.cpp:2315` |
