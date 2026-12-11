@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4919 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13827 | 2929 |
+| 2 | one namer's description of what it is or does | 13832 | 2929 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4214 |
 
 ## For review (score 3 and below)
@@ -26807,6 +26807,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `active` | `app/shared/active_iterators.h:66` | builder |
 | 2 | `Invalidate` | `app/shared/active_iterators.h:75` | builder |
 | 2 | `active` | `app/shared/active_iterators.h:77` | builder |
+| 2 | `Get_Clamped_Base` | `app/shared/attrib_dir.cpp:640` | builder |
+| 2 | `info` | `app/shared/attrib_dir.cpp:640` | builder: parameter of Get_Clamped_Base |
+| 2 | `base` | `app/shared/attrib_dir.cpp:642` | builder: attribute base after lower bound |
+| 2 | `value` | `app/shared/attrib_dir.cpp:661` | builder: clamped attribute value |
+| 2 | `adjustment` | `app/shared/attrib_dir.cpp:662` | builder: percentage and flat modifiers |
 | 2 | `AttribModValueClass::Get_Type` | `app/shared/attrib_dir.cpp:790` | builder |
 | 2 | `AttribModValueClass::Get_Value` | `app/shared/attrib_dir.cpp:791` | builder |
 | 2 | `AttribModValueClass::Get_Owner` | `app/shared/attrib_dir.cpp:792` | builder |
