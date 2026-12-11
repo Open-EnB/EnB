@@ -364,13 +364,15 @@
  },
  {
   "address": "0x5149C0",
-  "symbol": "?Create_Peek@@YA?AV?$RefCountPtr@VSimpleSceneClass@@@@PAVSimpleSceneClass@@@Z",
-  "evidence": "mainview.obj's RefCountPtr instances (MV 2026-11-02), byte-identical to every other instance, told apart by their callers: 0x50BA60 (mainview.cpp) calls it once, for the base's +0x1C scene (a SimpleSceneClass) it passes the +0x84 object's constructor 0x7B6BD0, which keeps it at +0x04"
+  "symbol": "?Create_Peek@@YA?AV?$RefCountPtr@VInterfaceSceneClass@@@@PAVInterfaceSceneClass@@@Z",
+  "evidence": "mainview.obj's RefCountPtr instances, told apart by their callers: 0x50BA60 (mainview.cpp) passes its result straight to the +0x84 object's constructor 0x7B6BD0, whose slot 0x417931 lands NEAR as ??0GutterRadarClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VInterfaceSceneClass@@@@@Z (tryname; the SimpleSceneClass form misses); its own slot 0x40D134: InterfaceSceneClass window only, SimpleSceneClass a miss (TO1 2026-12-11; MV 2026-11-02 had SimpleSceneClass)",
+  "replaces": "?Create_Peek@@YA?AV?$RefCountPtr@VSimpleSceneClass@@@@PAVSimpleSceneClass@@@Z"
  },
  {
   "address": "0x5149F0",
-  "symbol": "??1?$RefCountPtr@VSimpleSceneClass@@@@QAE@XZ",
-  "evidence": "mainview.obj's RefCountPtr instances (MV 2026-11-02), byte-identical to every other instance, told apart by their callers: 0x50BA60's unwind funclet 0xAAAA5F and 0x7B6BD0's 0xAD0AB6 / 0xAD0B26 (its +0x04 scene) call it"
+  "symbol": "??1?$RefCountPtr@VInterfaceSceneClass@@@@QAE@XZ",
+  "evidence": "thunk order: slot 0x414042 NEAR as ~RefCountPtr<InterfaceSceneClass>, the SimpleSceneClass form misses (tryname, TO1 2026-12-11); 0x50BA60's unwind funclet 0xAAAA5F and 0x7B6BD0's 0xAD0AB6 / 0xAD0B26 (its +0x04 scene) call it; ~RefCountPtr<SimpleSceneClass> is ui_mfdm.obj's 0x5C40C0",
+  "replaces": "??1?$RefCountPtr@VSimpleSceneClass@@@@QAE@XZ"
  },
  {
   "address": "0x514A20",
@@ -38915,5 +38917,26 @@
   "evidence": "thunk order (RD1, run 2026-12-11b): tryname.py --name lands it near slot 0x405A88, chance of a false near hit 0.00031; the decorated name is our objects' own",
   "kind": "function",
   "replaces": "??1?$RefCountPtr@VInterfaceMemberClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x7B6BD0",
+  "symbol": "??0GutterRadarClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VInterfaceSceneClass@@@@@Z",
+  "evidence": "thunk order: slot 0x417931 NEAR with RefCountPtr<InterfaceSceneClass>, the SimpleSceneClass form misses (tryname, TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "??0GutterRadarClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VSimpleSceneClass@@@@@Z"
+ },
+ {
+  "address": "0x7B58F0",
+  "symbol": "?Add_To_Scene@GutterDataClass@@UAE_NABV?$RefCountPtr@VInterfaceSceneClass@@@@@Z",
+  "evidence": "thunk order: slot 0x411554 NEAR with RefCountPtr<InterfaceSceneClass>, the SimpleSceneClass and SceneClass forms miss (tryname, TO1 2026-12-11)",
+  "kind": "function",
+  "replaces": "?Add_To_Scene@GutterDataClass@@UAE_NABV?$RefCountPtr@VSimpleSceneClass@@@@@Z"
+ },
+ {
+  "address": "0x598A10",
+  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VAvatarClass@@@@PAVAvatarClass@@@Z",
+  "evidence": "ui_group.obj's instance (IM6 2026-12-11): thunk 0x40923C; its 8 callers wrap Get_Avatar_Object (a Get function: ref_ptr.h's Create_Get) and their unwinds destroy a RefCountPtr<AvatarClass> (0x40D864); Create_NEW<AvatarClass> is an earlier object's",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VAvatarClass@@@@PAVAvatarClass@@@Z"
  }
 ]

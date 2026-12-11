@@ -20,7 +20,7 @@
 #include "ref_ptr.h"
 
 class FontSys;
-class SimpleSceneClass;
+class InterfaceSceneClass;
 class UIViewClass;
 class UserClickIndicatorClass;
 class Vector3;
@@ -33,10 +33,10 @@ public:
 
 	virtual bool Remove_From_Scene();				// +0x10 0x7B5A60  // NAME 2: what it does
 	virtual RefCountPtr<RenderObjClass> Get_RObj();	// +0x14 0x7B5AD0: the object's model  // NAME 5 thunk confirmed; was Get_Render_Obj
-	virtual bool Add_To_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// +0x18 0x7B58F0 (a new slot: the base's +0x0C takes a SceneClass)  // NAME 2: what it does
+	virtual bool Add_To_Scene(const RefCountPtr<InterfaceSceneClass> &scene);	// +0x18 0x7B58F0 (a new slot: the base's +0x0C takes a SceneClass; slot 0x411554 NEAR with RefCountPtr<InterfaceSceneClass>)  // NAME 2: what it does
 
 	void Set_Sort_Group(int unused, int group);		// 0x7B5B50 (0x7BB8E7)  // NAME 1 [Set_Sort_Group, unused, group]: what it does; the first is never read
-	float Update(const Vector3 &pos, float size, bool on_screen, const RefCountPtr<SimpleSceneClass> &scene, float scale);	// 0x7B5BF0 (gutter_radar.cpp's 0x7B7040): the size back, clamped  // NAME 2 [Update, pos, size, on_screen, scene, scale]: what 0x7B7040 passes
+	float Update(const Vector3 &pos, float size, bool on_screen, const RefCountPtr<InterfaceSceneClass> &scene, float scale);	// 0x7B5BF0 (gutter_radar.cpp's 0x7B7040): the size back, clamped  // NAME 2 [Update, pos, size, on_screen, scene, scale]: what 0x7B7040 passes
 	void Hide();									// 0x7B5FF0 (no caller)  // NAME 2: what it does
 	bool Set_Click_Indicator(bool turn_on, UIViewClass *view);	// 0x7B6040 (the click indicator packet)  // NAME 2 [turn_on, view]: the packet's, the FAIL_IF's
 	void Update_Indicator(const Vector3 &pos, float size);	// 0x7B6170 (gutter_radar.cpp's 0x7B7040)  // NAME 2 [Update_Indicator, pos, size]: what 0x7B7040 passes
