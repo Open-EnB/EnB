@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4927 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4931 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6010 | 25 |
-| 2 | one namer's description of what it is or does | 13856 | 2929 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16228 | 4209 |
+| 3 | two models agree, and the name follows the conventions | 6009 | 25 |
+| 2 | one namer's description of what it is or does | 13862 | 2929 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16230 | 4209 |
 
 ## For review (score 3 and below)
 
@@ -14537,7 +14537,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkserverparameters` | `app/packets/pkserverparameters.h:15` | provisional, pk + its class's name |
 | 1 | `pkserverready` | `app/packets/pkserverready.h:15` | provisional, pk + its Print text 'Server_Ready' |
 | 1 | `ip` | `app/packets/pkserverready.h:24` | neutral: parameter of ServerReadyPacketClass |
+| 1 | `ip` | `app/packets/pkserverredirect.cpp:6` | neutral: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
 | 1 | `pkserverredirect` | `app/packets/pkserverredirect.h:15` | provisional, pk + its first named class's name |
+| 1 | `ip` | `app/packets/pkserverredirect.h:25` | neutral: parameter of ClientRedirectPacketClass |
 | 1 | `pksetclienttype` | `app/packets/pksetclienttype.h:15` | provisional, pk + its class's name |
 | 1 | `pksetzband` | `app/packets/pksetzband.h:16` | provisional, pk + its first named class's name |
 | 1 | `pkskill` | `app/packets/pkskill.h:16` | provisional, pk + its first named class's name |
@@ -24628,6 +24630,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/common/tcpconn.cpp:210` | builder: the loop iterator |
 | 2 | `key` | `app/common/tcpconn.cpp:245` | builder |
 | 2 | `TCPConnectionClass::Get_Remote_IP` | `app/common/tcpconn.cpp:389` | builder |
+| 2 | `connection` | `app/common/tcpconn.cpp:788` | builder: parameter of TCPListenerClass::Send_Public_Key |
 | 2 | `key` | `app/common/tcpconn.cpp:792` | builder |
 | 2 | `for` | `app/common/tcpconn.cpp:811` | builder: the loop iterator |
 | 2 | `pair` | `app/common/tcpconn.cpp:850` | builder |
@@ -24645,6 +24648,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Listening` | `app/common/tcpconn.h:73` | builder |
 | 2 | `Get_Port` | `app/common/tcpconn.h:74` | builder |
 | 2 | `Accept` | `app/common/tcpconn.h:78` | what it does |
+| 2 | `connection` | `app/common/tcpconn.h:80` | builder: parameter of Send_Public_Key |
 | 2 | `Pump_All` | `app/common/tcpconn.h:81` | what it does |
 | 2 | `KeyPair` | `app/common/tcpconn.h:86` | what it holds |
 | 2 | `Listeners` | `app/common/tcpconn.h:87` | what it holds |
@@ -26467,7 +26471,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Sector` | `app/packets/pkserverready.h:32` | gen: the client's Print text 'Sector=' |
 | 2 | `IP` | `app/packets/pkserverready.h:33` | gen: the client's Print text 'IP=' |
 | 2 | `Port` | `app/packets/pkserverready.h:34` | gen: the client's Print text 'Port=' |
+| 2 | `sector` | `app/packets/pkserverredirect.cpp:6` | builder: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
+| 2 | `port` | `app/packets/pkserverredirect.cpp:6` | builder: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
 | 2 | `buffer` | `app/packets/pkserverredirect.cpp:21` | builder: parameter of ClientRedirectPacketClass::Get_Debug_String |
+| 2 | `sector` | `app/packets/pkserverredirect.h:25` | builder: parameter of ClientRedirectPacketClass |
+| 2 | `port` | `app/packets/pkserverredirect.h:25` | builder: parameter of ClientRedirectPacketClass |
 | 2 | `buffer` | `app/packets/pkserverredirect.h:28` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkserverredirect.h:28` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkserverstop.cpp:25` | builder: parameter of ServerStopPacketClass::Get_Debug_String |
@@ -34571,7 +34579,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Manager` | `app/common/tcpconn.h:53` | agree qwen+sonnet: what it returns |
 | 3 | `Encrypt` | `app/common/tcpconn.h:57` | agree qwen+sonnet: what it holds |
 | 3 | `Get_Completed_Connection` | `app/common/tcpconn.h:79` | agree qwen+sonnet; was Pump_Pending: what it does |
-| 3 | `Send_Public_Key` | `app/common/tcpconn.h:80` | agree qwen+sonnet; was Send_Key: what it does |
 | 3 | `PendingConnections` | `app/common/tcpconn.h:85` | agree qwen+sonnet; was Pending: what it holds |
 | 3 | `TheCordMgr` | `app/common/udpconn.cpp:31` | agree qwen+sonnet; was TheMgr: what it holds |
 | 3 | `Init_CordMgr` | `app/common/udpconn.cpp:34` | agree qwen+sonnet; was Init_Mgr: what it does |
@@ -36132,7 +36139,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1034 |
+| thunk probable | 1038 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -36346,6 +36353,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ClientObjectClass::Is_Planet_Structure` | `app/client/co.cpp:1158` |
 | probable | `ClientObjectClass::Is_Starbase` | `app/client/co.cpp:1090` |
 | probable | `ClientObjectClass::Is_Turret` | `app/client/co.cpp:1173` |
+| probable | `ClientRedirectPacketClass` | `app/packets/pkserverredirect.h:25` |
+| probable | `ClientRedirectPacketClass::ClientRedirectPacketClass` | `app/packets/pkserverredirect.cpp:6` |
 | probable | `ClientTaskClass::Redirect_To` | `app/client/tasks/tsk_game.cpp:236` |
 | probable | `ClientTurretClass::On_Attach` | `app/client/co_subtypes.cpp:38` |
 | probable | `ClientTurretClass::On_Detach` | `app/client/co_subtypes.cpp:47` |
@@ -36912,6 +36921,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Select_Self_Avatar` | `app/client/target_find.h:67` |
 | probable | `Send` | `app/common/udpconn.h:72` |
 | probable | `Send_Packet_To_All` | `app/common/connect.h:177` |
+| probable | `Send_Public_Key` | `app/common/tcpconn.h:80` |
 | probable | `Set` | `app/shared/accel.h:16` |
 | probable | `Set_Ability_Index` | `app/client/skill_render.h:42` |
 | probable | `Set_Avatar_Description` | `app/client/charview.h:96` |
@@ -37053,6 +37063,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Swap_Textures` | `app/shared/land.h:203` |
 | probable | `Switch_Gender` | `app/client/ui_avatr.h:96` |
 | probable | `SymbolTableClass::Get_Value` | `app/shared/symbol_substitution.cpp:21` |
+| probable | `TCPListenerClass::Send_Public_Key` | `app/common/tcpconn.cpp:788` |
 | probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:12` |
 | probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:15` |
 | probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:16` |
