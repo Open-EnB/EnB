@@ -495,11 +495,11 @@ ConnectionManagerClass::ConnectionManagerClass() :
 
 ConnectionManagerClass::~ConnectionManagerClass()
 {
-	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
-		it->Connection->Close();
-		delete it->Connection;
-	}
-	Connections.clear();
+	Destroy_All_Connections();
+
+
+
+
 	if (Listener != 0) {
 		if (Listener->Is_Listening()) {
 			Listener->Stop();
@@ -759,18 +759,18 @@ bool ConnectionManagerClass::Add_Unwrapped(BufferedConnectionClass *connection)
 bool ConnectionManagerClass::Close_Connection(ConnectionClass *connection)  // NAME 5 thunk probable [connection 2]
 {
 	FAIL_IF(!connection) return(false);
-	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
-		if (it->Connection == connection) {
-			if (it - Connections.begin() < LastIndex) {
-				LastIndex--;
-			}
-			Connections.erase(it);
-			connection->Close();
-			delete connection;
-			return(true);
-		}
+	if (Detach_Connection(connection)) {
+		connection->Close();
+		delete connection;
+		return(true);
 	}
 	return(false);
+
+
+
+
+
+
 }
 
 bool ConnectionManagerClass::Destroy_All_Connections()

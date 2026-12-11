@@ -1391,7 +1391,7 @@ void ShipCustomizeInterface::Update_Color_Pull()
 		RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
 		Unknown_6251F0(uv);
 		if (Page == 1) {
-			Unknown_6211D0(CharacterView->EnvironmentMapManager);
+			Unknown_624DF0();
 		} else {
 			Update_Name_Color();
 		}
@@ -1953,7 +1953,7 @@ void ShipCustomizeInterface::Randomize()
 			}
 			SelectedPart = part;
 			SelectedSetting = setting;
-			Unknown_6211D0(CharacterView->EnvironmentMapManager);
+			Unknown_624DF0();
 			Unknown_625260();
 			Unknown_6277A0();
 			return;
@@ -1970,7 +1970,7 @@ void ShipCustomizeInterface::Randomize()
 				Unknown260 = count - 10;
 			}
 			Update_Decal_Textures();
-			Unknown_621390(Unknown264, DecalLibrary);
+			Unknown_624E20();
 			Unknown_6277A0();
 			return;
 		}

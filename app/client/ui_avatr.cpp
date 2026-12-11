@@ -648,19 +648,19 @@ AvatarCreationInterface::~AvatarCreationInterface()
 // 0x554D60
 void AvatarCreationInterface::Update_Render()
 {
-	Update_Held_Buttons();
-	if (CharacterView->Unknown_67B2B0()) {
-		Unknown1C5 = false;
-	}
-	if (CharacterView->Get_Message_Box()->Is_Active() && !Unknown1C5) {
-		Unknown1C5 = true;
-		Show_Tab_Gadgets(0, false);
-		if (ShipPip) ShipPip->Enable(false);
-	} else if (!CharacterView->Get_Message_Box()->Is_Active() && Unknown1C5) {
-		Unknown1C5 = false;
-		Show_Tab_Gadgets(0, true);
-		if (ShipPip) ShipPip->Enable(true);
-	}
+	Update_Dialog_State();
+
+
+
+
+
+
+
+
+
+
+
+
 	if (CurrentTab == TAB_BODY) {
 		Update_Morph_Pull(MORPH_PULL_BODY);
 	} else if (CurrentTab == TAB_HEAD) {
@@ -1091,14 +1091,14 @@ void AvatarCreationInterface::Update_Dialog_State()
 	}
 	if (CharacterView->Get_Message_Box()->Is_Active() && !Unknown1C5) {
 		Unknown1C5 = true;
-		Show_Tab_Gadgets(0, false);
-		if (ShipPip) ShipPip->Enable(false);
+		Hide_Shared_Gadgets();
 	} else if (!CharacterView->Get_Message_Box()->Is_Active() && Unknown1C5) {
 		Unknown1C5 = false;
-		Show_Tab_Gadgets(0, true);
-		if (ShipPip) ShipPip->Enable(true);
+		Show_Shared_Gadgets();
 	}
 }
+
+
 
 // Random Appearance (exact, B36: each count through Get_Unknown20(), the palettes through Set_Palette's layer): the head
 // and face on tabs 0 / 1, the body and clothes on tabs 0 / 2, each choice from 0 to its count; a female avatar has hair and no beard

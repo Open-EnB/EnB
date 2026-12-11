@@ -232,13 +232,13 @@ void GuildInterface::Update_Render()
 	Update_List_Slider();
 	Update_Highlights();
 	Unknown_81CB90();
-	if (Client->As_Space_Client()->Is_Guilded() && GuildListWindow && GuildListWindow->Active) {
-		if (GuildListWindow->State == 1) {
-			GuildListWindow->Deactivate();
-		} else if (GuildListWindow->State == 2) {
-			GuildListWindow->Deactivate();
-		}
-	}
+	Unknown_81D500();
+
+
+
+
+
+
 	if (!InterfaceMesh->Is_Hidden() && !Client->As_Space_Client()->Is_Guilded()) {
 		Close();
 

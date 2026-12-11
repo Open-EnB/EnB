@@ -169,21 +169,21 @@ bool EffectClass::Unknown_6E6AD0()
 			if (Duration != (unsigned)-1 && (done = (Client->CurrentTime - StartTime - Duration < 0x80000000)) != false) {
 				Flag.State = 2;
 				Unknown_20();
-				if (NextLinkID >= 0) {
-					NextLink = Unknown_6E9490(NextLinkID, 0, 0, Unknown_Time(Client), Client, Scale, HSVShift, Speedup, -1, false);
-					Unknown_24(1);
-				}
+				Unknown_6E7080();
+
+
+
 				Unknown_6E7330();
 			} else {
 				Unknown_1C();
 				if ((bool)Flag.Unknown3) {
-					Vector3 camera = Camera->Get_Position();
-					if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
-						Play_SFX();
-						int delay = TheRandom(Unknown40, Unknown44);
-						Unknown48 = Client->CurrentTime + delay;
-					}
+					Unknown_6E7260();
 				}
+
+
+
+
+
 				if (Sound) {
 					Sound3DClass *sound = Sound->As_Sound3DClass();
 					if (sound) {

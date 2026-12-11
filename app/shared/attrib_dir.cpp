@@ -636,18 +636,18 @@ void AttributeInfo::Apply_Mod(AttribModClass *mod)
 
 
 
-// device (D302): inline layer, holds 0x4D4810; ordinary inline outlines the base clamp in Notify (0x4D71D0).
-static WWINLINE float Get_Clamped_Base(const AttributeInfo *info)  // NAME 2 builder [info 2]
+float AttributeInfo::Get_Base()
 {
-	float base = std::_cpp_max(info->Sums.BaseMin, 0.0f);  // NAME 2 builder: attribute base after lower bound
-	base = std::_cpp_min(info->Sums.BaseMax, base);
+	float base = std::_cpp_max(Sums.BaseMin, 0.0f);  // NAME 2 builder: attribute base after lower bound
+	base = std::_cpp_min(Sums.BaseMax, base);
 	return base;
 }
 
-float AttributeInfo::Get_Base()
-{
-	return Get_Clamped_Base(this);
-}
+
+
+
+
+
 
 
 
@@ -658,7 +658,7 @@ float AttributeInfo::Get_Base()
 
 float AttributeInfo::Compute_Value()
 {
-	float value = Get_Clamped_Base(this);  // NAME 2 builder: clamped attribute value
+	float value = Get_Base();  // NAME 2 builder: clamped attribute value
 	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;  // NAME 2 builder: percentage and flat modifiers
 	value += adjustment;
 	value = std::_cpp_max(Sums.Min, value);
