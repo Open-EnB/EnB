@@ -13,7 +13,7 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwdebug\wwprofile.h"
 #include <string>	// the client object ends with <string>'s guard 0x6A9F80 (CRT entry 512)
-
+#include <hash_map.h>	// its __stl_prime_list copy 0xAFD870 (the client's splash.obj .rdata, before textgadg's 0xAFD8F8)
 
 Splash::Splash(int type) :
 	Camera(NULL),

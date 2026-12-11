@@ -1,0 +1,42 @@
+HYPOTHESIS = 'FO1 run 2026-12-11 (lab3_63e770): statement shapes without the Find_Entry layer change the inline budget so that only end()s const_iterator conversion 0x6439B0 goes out of line'
+CLASS = 'StarbaseInterface'
+FUNC = 'Unknown_63E770'
+ADDRESS = 0x63E770
+LENGTH = 0x121
+FILE = 'app/client/ui_starbase.cpp'
+MARK = '\t/*X*/\n'
+BODY = MARK
+
+HEAD = ('\tfloat time = WW3D::Get_Frame_Time() * 0.001f;\n'
+        '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\n'
+        '\twhile (it != UnknownEC.end()) {\n'
+        '\t\tUIStarbaseUnknownECStruct *entry = *it;\n'
+        '\t\tentry->Time += time;\n'
+        '\t\tUIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(entry->ID);\n')
+TAIL = ('\t\tUnknown_63D060(entry->ID);\n'
+        '\t\tdelete entry;\n'
+        '\t\tit = UnknownEC.erase(it);\n'
+        '\t}\n')
+KEEP = '\t\t\t++it;\n\t\t\tcontinue;\n\t\t}\n'
+
+def av(k):
+    return {
+        'peek': '(*found).second->Avatar.Peek()',
+        'arrow': '(*found).second->Avatar',
+        'farrow': 'found->second->Avatar',
+    }[k]
+
+FORMS = {}
+for k in ('peek', 'arrow', 'farrow'):
+    A = av(k)
+    sec = 'found->second' if k == 'farrow' else '(*found).second'
+    c1 = '%s->Unknown318.size() && entry->Time <= 10.0f || %s->TeleportMode && entry->Time <= 10.0f' % (A, A)
+    FORMS['big_' + k] = [(MARK, HEAD + '\t\tif (found != UnknownD4.end() && %s && (%s)) {\n' % (sec, c1) + KEEP + TAIL)]
+    FORMS['bigp_' + k] = [(MARK, HEAD + '\t\tif (found != UnknownD4.end() && %s && ((%s->Unknown318.size() && entry->Time <= 10.0f) || (%s->TeleportMode && entry->Time <= 10.0f))) {\n' % (sec, A, A) + KEEP + TAIL)]
+    FORMS['two_' + k] = [(MARK, HEAD
+        + '\t\tif (found != UnknownD4.end() && %s && %s->Unknown318.size() && entry->Time <= 10.0f) {\n' % (sec, A) + KEEP
+        + '\t\tif (found != UnknownD4.end() && %s && %s->TeleportMode && entry->Time <= 10.0f) {\n' % (sec, A) + KEEP + TAIL)]
+    FORMS['inner_' + k] = [(MARK, HEAD
+        + '\t\tif (found != UnknownD4.end() && %s) {\n' % sec
+        + '\t\t\tif (%s->Unknown318.size() && entry->Time <= 10.0f) {\n\t\t\t\t++it;\n\t\t\t\tcontinue;\n\t\t\t}\n' % A
+        + '\t\t\tif (%s->TeleportMode && entry->Time <= 10.0f) {\n\t\t\t\t++it;\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t}\n' % A + TAIL)]

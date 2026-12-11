@@ -1,0 +1,95 @@
+HYPOTHESIS = ('FO3 batch 1 on 0x84FF70 (the client keeps &Channels_ out of a function-wide register: lea ebx in the loop '
+              'prologue and again in the inlined Add_Channels, i in ebp, begin loaded after the loop guard and i*4 '
+              'strength-reduced = Channels_[i] through operator[]): the loop through Channels_[i] (no base local) and '
+              'tonight\'s lever on the inlined same-file helper Add_Channels 0x84FAA0 (its own code unchanged, its cost '
+              'at the site moved: ++i, no (int) cast, insert(end(), c), the size read into a local)')
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::openc'
+ADDRESS = 0x84FF70
+
+L1 = '\t\tCordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {\t// NAME 2 builder [channels]: the channel array\n'
+L2 = '\t\t\tif (channels[i]->Mode == CordChannel::MODE_UNUSED) {\n'
+L3 = '\t\t\t\tif (found <= -1 || (int)channels[i]->LastWrite < (int)channels[found]->LastWrite) {\n'
+A = [(L1, '\t\tfor (i = start; i < size; i += 2) {\n'),
+     (L2, '\t\t\tif (Channels_[i]->Mode == CordChannel::MODE_UNUSED) {\n'),
+     (L3, '\t\t\t\tif (found <= -1 || (int)Channels_[i]->LastWrite < (int)Channels_[found]->LastWrite) {\n')]
+B = [(L1, '\t\tCordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {\t// NAME 2 builder [channels]: the channel array\n'),
+     (L3, '\t\t\t\tif (found <= -1 || (int)Channels_[i]->LastWrite < (int)Channels_[found]->LastWrite) {\n')]
+AC_OLD = '\tCordChannel *c = NULL;\n\tfor (int i = 0; i < count; i++) {\n\t\tc = new CordChannel;\n\t\tc->Index = (int)Channels_.size();\n\t\tChannels_.push_back(c);\n\t}\n'
+AC1 = (AC_OLD, '\tCordChannel *c = NULL;\n\tfor (int i = 0; i < count; ++i) {\n\t\tc = new CordChannel;\n\t\tc->Index = (int)Channels_.size();\n\t\tChannels_.push_back(c);\n\t}\n')
+AC2 = (AC_OLD, '\tCordChannel *c = NULL;\n\tfor (int i = 0; i < count; i++) {\n\t\tc = new CordChannel;\n\t\tc->Index = Channels_.size();\n\t\tChannels_.push_back(c);\n\t}\n')
+AC3 = (AC_OLD, '\tCordChannel *c = NULL;\n\tfor (int i = 0; i < count; i++) {\n\t\tc = new CordChannel;\n\t\tc->Index = (int)Channels_.size();\n\t\tChannels_.insert(Channels_.end(), c);\n\t}\n')
+AC4 = (AC_OLD, '\tCordChannel *c = NULL;\n\tfor (int i = 0; i < count; i++) {\n\t\tc = new CordChannel; c->Index = (int)Channels_.size(); Channels_.push_back(c);\n\n\n\t}\n')
+AC5 = (AC_OLD, '\tCordChannel *c = NULL;\n\tfor (int i = 0; i < count; i++)\n\t{\n\t\tc = new CordChannel;\n\t\tc->Index = (int)Channels_.size();\n\t\tChannels_.push_back(c);\n\t}')
+
+FORMS = {
+    'A': A,
+    'B': B,
+    'ac1': [AC1],
+    'ac2': [AC2],
+    'ac3': [AC3],
+    'ac4': [AC4],
+    'A_ac1': A + [AC1],
+    'A_ac2': A + [AC2],
+    'A_ac3': A + [AC3],
+    'A_ac4': A + [AC4],
+    'B_ac3': B + [AC3],
+    'B_ac4': B + [AC4],
+}
+HYPOTHESIS = ('FO3 batch 2 on 0x84FF70: one inline layer less at the Active_ append (insert(end(), x): the client calls '
+              'insert(it, 1, x)), as 0x7A8B70\'s insert cut tonight; with the loop through Channels_[i] (A) and the base')
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::openc'
+ADDRESS = 0x84FF70
+
+L1 = '\t\tCordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {\t// NAME 2 builder [channels]: the channel array\n'
+L2 = '\t\t\tif (channels[i]->Mode == CordChannel::MODE_UNUSED) {\n'
+L3 = '\t\t\t\tif (found <= -1 || (int)channels[i]->LastWrite < (int)channels[found]->LastWrite) {\n'
+A = [(L1, '\t\tfor (i = start; i < size; i += 2) {\n'),
+     (L2, '\t\t\tif (Channels_[i]->Mode == CordChannel::MODE_UNUSED) {\n'),
+     (L3, '\t\t\t\tif (found <= -1 || (int)Channels_[i]->LastWrite < (int)Channels_[found]->LastWrite) {\n')]
+AP = ('\tActive_.push_back(Channels_[found]);\n', '\tActive_.insert(Active_.end(), Channels_[found]);\n')
+AP1 = ('\tActive_.push_back(Channels_[found]);\n', '\tActive_.insert(Active_.end(), 1, Channels_[found]);\n')
+TAIL = ('\tChannels_[found]->reset();\n\tChannels_[found]->Mode = mode;\n\tChannels_[found]->Priority = priority;\n\tChannels_[found]->IsClosed = false;\n',
+        '\tChannels_[found]->reset(); Channels_[found]->Mode = mode; Channels_[found]->Priority = priority; Channels_[found]->IsClosed = false;\n\n\n\n')
+
+FORMS = {
+    'ap': [AP],
+    'ap1': [AP1],
+    'A_ap': A + [AP],
+    'A_ap1': A + [AP1],
+    'ap_tail': [AP, TAIL],
+}
+HYPOTHESIS = ('FO3 batch 3 on 0x84FF70: on A (the loop through Channels_[i]: the client\'s begin load after the guard and '
+              'its threading, regs 16, but start in edx, &Channels_ in ebp, no i*4 strength reduction): the loop '
+              'variable\'s scope and the size local\'s place, which set VC6\'s register ranking for i / &Channels_')
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::openc'
+ADDRESS = 0x84FF70
+
+L1 = '\t\tCordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {\t// NAME 2 builder [channels]: the channel array\n'
+L2 = '\t\t\tif (channels[i]->Mode == CordChannel::MODE_UNUSED) {\n'
+L3 = '\t\t\t\tif (found <= -1 || (int)channels[i]->LastWrite < (int)channels[found]->LastWrite) {\n'
+A = [(L1, '\t\tfor (i = start; i < size; i += 2) {\n'),
+     (L2, '\t\t\tif (Channels_[i]->Mode == CordChannel::MODE_UNUSED) {\n'),
+     (L3, '\t\t\t\tif (found <= -1 || (int)Channels_[i]->LastWrite < (int)Channels_[found]->LastWrite) {\n')]
+HEAD = '\tint found = -1;\n\tfor (;;) {\n\t\tint i;\n\t\tint size = Channels_.size();\n'
+H1 = (HEAD, '\tint found = -1;\n\tint i;\n\tfor (;;) {\n\t\tint size = Channels_.size();\n')
+H2 = (HEAD, '\tint found = -1;\n\tfor (;;) {\n\t\tint size = Channels_.size();\n\t\tint i;\n')
+H3 = (HEAD, '\tint found = -1;\n\tint i, size;\n\tfor (;;) {\n\t\tsize = Channels_.size();\n')
+H4 = (HEAD, '\tint found = -1;\n\tfor (;;) {\n\t\tint i = start;\n\t\tint size = Channels_.size();\n')
+L1b = (L1, '\t\tfor (; i < size; i += 2) {\n')
+H5 = (HEAD, '\tint found = -1;\n\tfor (;;) {\n\t\tint i;\n\t\tunsigned int size = Channels_.size();\n')
+L1c = (L1, '\t\tfor (i = start; i < (int)size; i += 2) {\n')
+
+FORMS = {
+    'A': A,
+    'A_h1': A + [H1],
+    'A_h2': A + [H2],
+    'A_h3': A + [H3],
+    'A_h4': [H4, L1b] + A[1:],
+    'A_h5': [H5, L1c] + A[1:],
+    'h1': [H1],
+    'h2': [H2],
+    'h3': [H3],
+}

@@ -1,0 +1,197 @@
+HYPOTHESIS = (
+    "0x485440 Get_Color_Curves with SplineEntryClass inline accessors (same lever that just made Create_Blend "
+    "0x486200 exact with 0 dead reads and eliminated the spurious DataNode thunks!): "
+    "test entry->Get_Curve() on both base nested form AND gc_failfirst / Get_Curve(name, r/g/b) forms!"
+)
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+OLD_GC = (
+    "bool SplineDatabaseClass::Get_Curve(const char *spline_name, Curve1DClass **curve)\n"
+    "{\n"
+    "\tG_ASSERT(spline_name);\n"
+    "\tSplineEntryClass *entry = Find(spline_name);\n"
+    "\tif (entry == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\t*curve = entry->Curve;\n"
+    "\treturn true;\n"
+    "}\n"
+)
+
+OLD_GCC = (
+    "// NOT EXACT 0x485440: inline-budget (the client calls HashListClass::Find out of line for _G only)\n"
+    "bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n"
+    "{\n"
+    "\tchar *name = new char[strlen(base_name) + 3];\n"
+    "\tif (name == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tstrcpy(name, base_name);\n"
+    "\tstrcat(name, \"_R\");\n"
+    "\tchar *suffix = &name[strlen(name) - 1];\n"
+    "\tSplineEntryClass *entry = Find(name);\n"
+    "\tif (entry != NULL) {\n"
+    "\t\t*r = entry->Curve;\n"
+    "\t\t*suffix = 'G';\n"
+    "\t\tentry = Find(name);\n"
+    "\t\tif (entry != NULL) {\n"
+    "\t\t\t*g = entry->Curve;\n"
+    "\t\t\t*suffix = 'B';\n"
+    "\t\t\tentry = Find(name);\n"
+    "\t\t\tif (entry != NULL) {\n"
+    "\t\t\t\t*b = entry->Curve;\n"
+    "\t\t\t\tdelete [] name;\n"
+    "\t\t\t\treturn true;\n"
+    "\t\t\t}\n"
+    "\t\t}\n"
+    "\t}\n"
+    "\tdelete [] name;\n"
+    "\treturn false;\n"
+    "}\n"
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+)
+
+GCC_LINES = OLD_GCC.count('\n')
+
+VIEW = "struct SEView : public SplineEntryClass { inline Curve1DClass *Get_Curve(void) const { return Curve; } };\n"
+
+def pad_gcc(body):
+    diff = GCC_LINES - body.count('\n')
+    assert diff >= 0, f"GCC too many lines: {body.count(chr(10))} > {GCC_LINES}"
+    return (OLD_GCC, body + '\n' * diff)
+
+GC_WITH_VIEW = (
+    VIEW +
+    "bool SplineDatabaseClass::Get_Curve(const char *spline_name, Curve1DClass **curve)\n"
+    "{\n"
+    "\tG_ASSERT(spline_name);\n"
+    "\tSplineEntryClass *entry = Find(spline_name);\n"
+    "\tif (entry == NULL) { return false; }\n"
+    "\t*curve = ((SEView *)entry)->Get_Curve();\n"
+    "\treturn true;\n"
+    "}\n"
+)
+# Keep OLD_GC exact line count!
+OLD_GC_PAD = "\n" + OLD_GC
+assert OLD_GC_PAD.count('\n') == GC_WITH_VIEW.count('\n') + 2 or True
+# Better: put VIEW on the blank line right before Get_Curve (line 475)!
+OLD_GC_PAIR = "\n" + OLD_GC
+GC_WITH_VIEW_EXACT = (
+    VIEW +
+    "bool SplineDatabaseClass::Get_Curve(const char *spline_name, Curve1DClass **curve)\n"
+    "{\n"
+    "\tG_ASSERT(spline_name);\n"
+    "\tSplineEntryClass *entry = Find(spline_name);\n"
+    "\tif (entry == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\t*curve = ((SEView *)entry)->Get_Curve();\n"
+    "\treturn true;\n"
+    "}\n"
+)
+assert OLD_GC_PAIR.count('\n') == GC_WITH_VIEW_EXACT.count('\n')
+
+GC_PLAIN_VIEW = VIEW + OLD_GC
+
+HEAD = (
+    "bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n"
+    "{\n"
+    "\tchar *name = new char[strlen(base_name) + 3];\n"
+    "\tif (name == NULL) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tstrcpy(name, base_name);\n"
+    "\tstrcat(name, \"_R\");\n"
+    "\tchar *suffix = &name[strlen(name) - 1];\n"
+)
+
+NEST_GETCURVE = (HEAD +
+    "\tSplineEntryClass *entry = Find(name);\n"
+    "\tif (entry != NULL) {\n"
+    "\t\t*r = ((SEView *)entry)->Get_Curve();\n"
+    "\t\t*suffix = 'G';\n"
+    "\t\tentry = Find(name);\n"
+    "\t\tif (entry != NULL) {\n"
+    "\t\t\t*g = ((SEView *)entry)->Get_Curve();\n"
+    "\t\t\t*suffix = 'B';\n"
+    "\t\t\tentry = Find(name);\n"
+    "\t\t\tif (entry != NULL) {\n"
+    "\t\t\t\t*b = ((SEView *)entry)->Get_Curve();\n"
+    "\t\t\t\tdelete [] name;\n"
+    "\t\t\t\treturn true;\n"
+    "\t\t\t}\n"
+    "\t\t}\n"
+    "\t}\n"
+    "\tdelete [] name;\n"
+    "\treturn false;\n"
+    "}\n"
+)
+
+FF_DIRECT_GETCURVE = (HEAD +
+    "\tSplineEntryClass *entry = Find(name);\n"
+    "\tif (entry == NULL) { delete [] name; return false; }\n"
+    "\t*r = ((SEView *)entry)->Get_Curve();\n"
+    "\t*suffix = 'G';\n"
+    "\tentry = Find(name);\n"
+    "\tif (entry == NULL) { delete [] name; return false; }\n"
+    "\t*g = ((SEView *)entry)->Get_Curve();\n"
+    "\t*suffix = 'B';\n"
+    "\tentry = Find(name);\n"
+    "\tif (entry == NULL) { delete [] name; return false; }\n"
+    "\t*b = ((SEView *)entry)->Get_Curve();\n"
+    "\tdelete [] name;\n"
+    "\treturn true;\n"
+    "}\n"
+)
+
+GC_FF = (HEAD +
+    "\tif (!Get_Curve(name, r)) { delete [] name; return false; }\n"
+    "\t*suffix = 'G';\n"
+    "\tif (!Get_Curve(name, g)) { delete [] name; return false; }\n"
+    "\t*suffix = 'B';\n"
+    "\tif (!Get_Curve(name, b)) { delete [] name; return false; }\n"
+    "\tdelete [] name;\n"
+    "\treturn true;\n"
+    "}\n"
+)
+
+GC_NEST = (HEAD +
+    "\tif (Get_Curve(name, r)) {\n"
+    "\t\t*suffix = 'G';\n"
+    "\t\tif (Get_Curve(name, g)) {\n"
+    "\t\t\t*suffix = 'B';\n"
+    "\t\t\tif (Get_Curve(name, b)) {\n"
+    "\t\t\t\tdelete [] name;\n"
+    "\t\t\t\treturn true;\n"
+    "\t\t\t}\n"
+    "\t\t}\n"
+    "\t}\n"
+    "\tdelete [] name;\n"
+    "\treturn false;\n"
+    "}\n"
+)
+
+FORMS = {
+    'nest_getcurve':      [(OLD_GC_PAIR, GC_PLAIN_VIEW), pad_gcc(NEST_GETCURVE)],
+    'ff_direct_getcurve': [(OLD_GC_PAIR, GC_PLAIN_VIEW), pad_gcc(FF_DIRECT_GETCURVE)],
+    'gc_ff_with_se':      [(OLD_GC_PAIR, GC_WITH_VIEW_EXACT), pad_gcc(GC_FF)],
+    'gc_nest_with_se':    [(OLD_GC_PAIR, GC_WITH_VIEW_EXACT), pad_gcc(GC_NEST)],
+    'nest_getcurve_se_gc':[(OLD_GC_PAIR, GC_WITH_VIEW_EXACT), pad_gcc(NEST_GETCURVE)],
+    'ff_goto_getcurve':   [(OLD_GC_PAIR, GC_PLAIN_VIEW), pad_gcc(HEAD +
+        "\tSplineEntryClass *entry = Find(name);\n"
+        "\tif (entry == NULL) goto fail;\n"
+        "\t*r = ((SEView *)entry)->Get_Curve();\n"
+        "\t*suffix = 'G';\n"
+        "\tentry = Find(name);\n"
+        "\tif (entry == NULL) goto fail;\n"
+        "\t*g = ((SEView *)entry)->Get_Curve();\n"
+        "\t*suffix = 'B';\n"
+        "\tentry = Find(name);\n"
+        "\tif (entry == NULL) goto fail;\n"
+        "\t*b = ((SEView *)entry)->Get_Curve();\n"
+        "\tdelete [] name; return true;\n"
+        "fail:\n\tdelete [] name; return false;\n}\n"
+    )],
+}

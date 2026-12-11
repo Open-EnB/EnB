@@ -1,0 +1,37 @@
+import runpy
+HYPOTHESIS = ('FO1 b6: 0x63E770 on the layer form (savatar->Avatar per use, residue 4, frame as the client): '
+              'the frame-time statement forms for the client\'s high-then-low qword stores before push ebx')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63E770'
+ADDRESS = 0x63E770
+
+b5 = runpy.run_path('.work/fo1/tb5_63e770.py')
+CUR = b5['CUR']
+BASE = b5['body']('p', 'p', True, False)
+T = '\tfloat time = WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n'
+TIMES = {
+    'plain': T,
+    'cast': '\tfloat time = (float)WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n',
+    'i64': '\tfloat time = (float)(__int64)WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n',
+    'ui64': '\tfloat time = (float)(unsigned __int64)WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n',
+    'rev': '\tfloat time = 0.001f * WW3D::Get_Frame_Time();\t// NAME 2 builder\n',
+    'const': '\tconst float time = WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n',
+    'uloc': '\tunsigned int ms = WW3D::Get_Frame_Time(); float time = ms * 0.001f;\t// NAME 2 builder\n',
+    'dbl': '\tdouble time = WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n',
+    'dblc': '\tfloat time = (float)(WW3D::Get_Frame_Time() * 0.001);\t// NAME 2 builder\n',
+    'assign': '\tfloat time; time = WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n',
+    'mult': '\tfloat time = WW3D::Get_Frame_Time() / 1000.0f;\t// NAME 2 builder\n',
+}
+ITS = {
+    'it': None,
+    'itlate': 1,
+}
+FORMS = {}
+for tn, tl in TIMES.items():
+    FORMS[tn] = [(CUR, BASE.replace(T, tl))]
+    # time read inside the loop in place of a local: the add reads the frame time per entry
+FORMS['inloop'] = [(CUR, BASE.replace(T, '\n').replace('->Time += time;', '->Time += WW3D::Get_Frame_Time() * 0.001f;'))]
+FORMS['it_first'] = [(CUR, BASE.replace(T + '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\t// NAME 1 neutral\n',
+                                       '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\t// NAME 1 neutral\n' + T))]
+FORMS['it_decl'] = [(CUR, BASE.replace(T + '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\t// NAME 1 neutral\n',
+                                      '\tstd::list<UIStarbaseUnknownECStruct *>::iterator it;\t// NAME 1 neutral\n' + T.rstrip('\n') + ' it = UnknownEC.begin();\n'))]

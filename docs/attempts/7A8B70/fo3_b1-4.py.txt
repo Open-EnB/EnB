@@ -1,0 +1,144 @@
+HYPOTHESIS = ('FO3 batch 1 on 0x7A8B70 (inline-budget: the sector insert\'s converting ctor 0x6DA900 and the remove render release '
+              'inline in the client; 1-2 units give them, SB): tonight\'s 0x70B450 lever, the inlined same-file helpers '
+              'Create_Item / Remove_Item / Find_Item / Remove_Stale_Items rewritten with one result variable set in every '
+              'arm and one return (their own code unchanged), so their cost at the call sites moves')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+CI_OLD = ('\tint id = data->Get_Hash_ID();\n\tif (!Find_Item(result, container, id)) {\n\t\tresult = Create_NEW(New_Item(data));\n'
+          '\t\tcontainer[id] = result;\n\t\tif (scene) { result->Add_To_Scene(scene); }\n\t\treturn(true);\n\t}\n\treturn(false);\n')
+CI1 = (CI_OLD, '\tint id = data->Get_Hash_ID(); bool created = false;\n\tif (!Find_Item(result, container, id)) {\n\t\tresult = Create_NEW(New_Item(data));\n'
+          '\t\tcontainer[id] = result;\n\t\tif (scene) { result->Add_To_Scene(scene); }\n\t\tcreated = true;\n\t}\n\treturn(created);\n')
+CI2 = (CI_OLD, '\tint id = data->Get_Hash_ID(); bool created;\n\tif (!Find_Item(result, container, id)) {\n\t\tresult = Create_NEW(New_Item(data));\n'
+          '\t\tcontainer[id] = result;\n\t\tif (scene) { result->Add_To_Scene(scene); }\n\t\tcreated = true;\n\t} else { created = false; }\n\treturn(created);\n')
+CI3 = (CI_OLD, '\tint id = data->Get_Hash_ID(); bool created = false;\n\tif (!Find_Item(result, container, id)) {\n\t\tresult = Create_NEW(New_Item(data));\n'
+          '\t\tcontainer[id] = result;\n\t\tif (scene) { result->Add_To_Scene(scene); }\n\t\tcreated = true;\n\t} else { created = false; }\n\treturn(created);\n')
+CI4 = (CI_OLD, '\tint id = data->Get_Hash_ID();\n\tif (Find_Item(result, container, id)) { return(false); }\n\t\tresult = Create_NEW(New_Item(data));\n'
+          '\t\tcontainer[id] = result;\n\t\tif (scene) { result->Add_To_Scene(scene); }\n\t\treturn(true);\n\n\n')
+RI_OLD = '\tFAIL_IF(it == container.end()) { return; }\n\titem->Release_Item();\n\tcontainer.erase(it);\n'
+RI1 = (RI_OLD, '\tFAIL_IF(it == container.end()) { } else {\n\titem->Release_Item();\n\tcontainer.erase(it); }\n')
+FI_OLD = ('\tCONTAINER::iterator it = container.find(id);\n\tif (it != container.end()) {\n\t\tresult = (*it).second;\n'
+          '\t\tFAIL_IF(!result) { return(false); }\n\t\treturn(true);\n\t}\treturn(false);\n')
+FI1 = (FI_OLD, '\tCONTAINER::iterator it = container.find(id); bool found = false;\n\tif (it != container.end()) {\n\t\tresult = (*it).second;\n'
+          '\t\tFAIL_IF(!result) { found = false; } else { found = true; }\n\n\t}\treturn(found);\n')
+FI2 = (FI_OLD, '\tCONTAINER::iterator it = container.find(id); bool found;\n\tif (it != container.end()) {\n\t\tresult = (*it).second;\n'
+          '\t\tFAIL_IF(!result) { found = false; } else { found = true; }\n\n\t} else { found = false; }\treturn(found);\n')
+RS_OLD = '\t\tif (data->Is_In_Galaxy_Map()) {\n\t\t\t++it;\n\t\t} else {\n'
+RS1 = (RS_OLD, '\t\tbool keep = data->Is_In_Galaxy_Map();\n\t\tif (keep) { ++it;\n\t\t} else {\n')
+
+FORMS = {
+    'ci1': [CI1],
+    'ci2': [CI2],
+    'ci3': [CI3],
+    'ci4': [CI4],
+    'ri1': [RI1],
+    'fi1': [FI1],
+    'fi2': [FI2],
+    'rs1': [RS1],
+    'ci1_ri1': [CI1, RI1],
+    'ci2_ri1': [CI2, RI1],
+    'ci1_rs1': [CI1, RS1],
+    'ci2_fi1': [CI2, FI1],
+}
+HYPOTHESIS = ('FO3 batch 2 on 0x7A8B70: the update insert\'s spend (the insert\'s converting ctor 0x6DA900 is the site that '
+              'goes inline in the client): insert(end(), render) one layer below push_back, the explicit conversion, '
+              'the implicit Remove_Item conversion, combined with batch 1\'s one-result Create_Item (ci1)')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+PB = '\t\t\tUpdateList.push_back(render);\n'
+INS = (PB, '\t\t\tUpdateList.insert(UpdateList.end(), render);\n')
+CV = (PB, '\t\t\tUpdateList.push_back(RefCountPtr<GalaxyMapRenderItemClass>(render));\n')
+INSCV = (PB, '\t\t\tUpdateList.insert(UpdateList.end(), RefCountPtr<GalaxyMapRenderItemClass>(render));\n')
+NB = ('\t\tif (render->Needs_Update()) {\n\t\t\tUpdateList.push_back(render);\n\t\t}\n',
+      '\t\tif (render->Needs_Update()) UpdateList.push_back(render);\n\n\n')
+RIM = ('Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;', 'Remove_Item(Sectors, render); continue;')
+CI_OLD = ('\tint id = data->Get_Hash_ID();\n\tif (!Find_Item(result, container, id)) {\n\t\tresult = Create_NEW(New_Item(data));\n'
+          '\t\tcontainer[id] = result;\n\t\tif (scene) { result->Add_To_Scene(scene); }\n\t\treturn(true);\n\t}\n\treturn(false);\n')
+CI1 = (CI_OLD, '\tint id = data->Get_Hash_ID(); bool created = false;\n\tif (!Find_Item(result, container, id)) {\n\t\tresult = Create_NEW(New_Item(data));\n'
+          '\t\tcontainer[id] = result;\n\t\tif (scene) { result->Add_To_Scene(scene); }\n\t\tcreated = true;\n\t}\n\treturn(created);\n')
+GI = ('\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render);\t// NAME 2 builder\n\t\t\tRemove_Item(Gates, item);\n',
+      '\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\n')
+
+FORMS = {
+    'ins': [INS],
+    'cv': [CV],
+    'inscv': [INSCV],
+    'nb': [NB],
+    'rim': [RIM],
+    'ins_rim': [INS, RIM],
+    'ins_ci1': [INS, CI1],
+    'cv_ci1': [CV, CI1],
+    'ins_gi': [INS, GI],
+    'cv_rim': [CV, RIM],
+    'inscv_rim': [INSCV, RIM],
+}
+HYPOTHESIS = ('FO3 batch 3 on 0x7A8B70: on ins (39) and ins_rim (the client\'s calls exactly, frame 0x68 against 0x60): '
+              'N3b\'s scene reference on the sector loop (keeps &Scene in a register: frame -4), on the system / gate '
+              'loops too, the unused map local dropped, the gate item as a temporary')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+PB = '\t\t\tUpdateList.push_back(render);\n'
+INS = (PB, '\t\t\tUpdateList.insert(UpdateList.end(), render);\n')
+RIM = ('Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;', 'Remove_Item(Sectors, render); continue;')
+SC = ('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n', '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n')
+SCU = ('if (!Create_Item(render, Sectors, sectors.Current, Scene)) {', 'if (!Create_Item(render, Sectors, sectors.Current, scene)) {')
+SCG = ('\t\tCreate_Item(render, Gates, gates.Current, Scene);\n', '\t\tCreate_Item(render, Gates, gates.Current, scene);\n')
+SCS = ('\tGalaxyMapSystemIteratorClass systems(GalaxyMap);\n', '\tGalaxyMapSystemIteratorClass systems(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n')
+SCSU = ('if (!Create_Item(render, Systems, systems.Current, Scene)) {', 'if (!Create_Item(render, Systems, systems.Current, scene)) {')
+NOMAP = ('\tGalaxyMapClient *map = GalaxyMap;\n', '\n')
+GI = ('\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render);\t// NAME 2 builder\n\t\t\tRemove_Item(Gates, item);\n',
+      '\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n\n')
+
+FORMS = {
+    'ins': [INS],
+    'ins_rim': [INS, RIM],
+    'ins_sc': [INS, SC, SCU],
+    'ins_rim_sc': [INS, RIM, SC, SCU],
+    'ins_rim_sc_g': [INS, RIM, SC, SCU, SCG],
+    'ins_rim_scs': [INS, RIM, SCS, SCSU, SCU, SCG],
+    'ins_sc_g': [INS, SC, SCU, SCG],
+    'ins_scs': [INS, SCS, SCSU, SCU, SCG],
+    'ins_rim_nomap': [INS, RIM, NOMAP],
+    'ins_rim_sc_nomap': [INS, RIM, SC, SCU, NOMAP],
+    'ins_rim_gi': [INS, RIM, GI],
+    'ins_rim_sc_gi': [INS, RIM, SC, SCU, GI],
+    'ins_nomap': [INS, NOMAP],
+}
+HYPOTHESIS = ('FO3 batch 4 on 0x7A8B70: F4/OH3\'s named-result toggles (needs, linked, created) re-swept on the insert form '
+              '(ins, 39; ins_rim the client\'s calls at frame 0x68), whose parity differs from push_back\'s')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+PB = '\t\t\tUpdateList.push_back(render);\n'
+INS = (PB, '\t\t\tUpdateList.insert(UpdateList.end(), render);\n')
+RIM = ('Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;', 'Remove_Item(Sectors, render); continue;')
+ND = ('\t\tif (render->Needs_Update()) {\n', '\t\tbool needs = render->Needs_Update();\t// NAME 2 builder\n\t\tif (needs) {\n')
+NDK = ('\t\tif (render->Needs_Update()) {\n\t\t\tUpdateList.push_back(render);\n\t\t}\n\n',
+       '\t\tbool needs = render->Needs_Update();\t// NAME 2 builder\n\t\tif (needs) {\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+LK = ('\t\tif (!render->Link_Sectors(Sectors)) {\n', '\t\tbool linked = render->Link_Sectors(Sectors); if (!linked) {\t// NAME 2 builder\n')
+CR = ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n',
+      '\t\tbool created = Create_Item(render, Sectors, sectors.Current, Scene); if (!created) {\t// NAME 2 builder\n')
+CRS = ('\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n',
+       '\t\tbool created = Create_Item(render, Systems, systems.Current, Scene); if (!created) {\t// NAME 2 builder\n')
+
+FORMS = {
+    'ins': [INS],
+    'ins_nd': [NDK],
+    'ins_rim_nd': [NDK, RIM],
+    'ins_lk': [INS, LK],
+    'ins_rim_lk': [INS, RIM, LK],
+    'ins_cr': [INS, CR],
+    'ins_rim_cr': [INS, RIM, CR],
+    'ins_crs': [INS, CRS],
+    'ins_rim_crs': [INS, RIM, CRS],
+    'ins_nd_lk': [NDK, LK],
+    'ins_rim_nd_lk': [NDK, RIM, LK],
+    'ins_cr_crs': [INS, CR, CRS],
+    'ins_rim_cr_crs': [INS, RIM, CR, CRS],
+}

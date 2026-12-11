@@ -38,7 +38,7 @@ FpTTClass::~FpTTClass()
 }
 
 // 0x449540
-// NOT EXACT: 0.82, frame (sub esp 0x48 against 0x44): the client shares stack slots between the target delta, the climb vector and the new axes; it keeps the pitch cos / sin on the FPU and the climb pair in memory. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT: 0.99, literal (res 6 / raw 9, frame 0x44/0x44, 588/588 rows, exact 1920-byte slot): 4 of 5 regions are 0 residue; only two Rotate(-MaxYawSin, MaxYawCos) sites (0x449834, 0x4499A5) swap fld st(0)/fld st(1) operand order. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch)
 {
 	Unknown2C = NULL;
@@ -51,27 +51,24 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 	if (abs_z > 0.000001f) {
 		float len2 = x_axis.X * x_axis.X + x_axis.Y * x_axis.Y;
 		float inv = WWMath::Inv_Sqrt(len2);
-		heading.X = inv * x_axis.X;
-		heading.Y = inv * x_axis.Y;
+		heading.Set(inv * x_axis.X, inv * x_axis.Y);
 		xy_len = inv * len2;
 	}
 	Vector3 pos = transforms[Frame_Toggle ^ 1].Get_Translation();
 	Vector2 dir;
 	float slope;
-	{
-		Vector3 delta = target - pos;
-		float len2 = delta.X * delta.X + delta.Y * delta.Y;
-		if (len2 < 0.000000000001f) {
-			dir.X = 1.0f;
-			dir.Y = 0.0f;
-			slope = (delta.Z >= 0.0f) ? MaxSlope : -MaxSlope;
-		} else {
-			float inv = WWMath::Inv_Sqrt(len2);
-			dir.X = inv * delta.X;
-			dir.Y = inv * delta.Y;
-			slope = inv * delta.Z;
-			slope = WWMath::Clamp(slope, -MaxSlope, MaxSlope);
-		}
+	Vector3 delta = target - pos;	// NAME 2 builder: displacement from current position to target
+	float len2 = delta.X * delta.X + delta.Y * delta.Y;	// NAME 2 builder: squared horizontal distance to target
+	if (len2 < 0.000000000001f) {
+		dir.X = 1.0f;
+		dir.Y = 0.0f;
+		slope = (delta.Z >= 0.0f) ? MaxSlope : -MaxSlope;
+	} else {
+		float inv = WWMath::Inv_Sqrt(len2);	// NAME 2 builder: reciprocal horizontal distance to target
+		dir.X = inv * delta.X;
+		dir.Y = inv * delta.Y;
+		slope = inv * delta.Z;
+		slope = WWMath::Clamp(slope, -MaxSlope, MaxSlope);
 	}
 
 	bool aligned = false;
@@ -125,45 +122,41 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 			break;
 	}
 
-	float climb_c;
-	float climb_s;
+	Vector2 climb;	// NAME 2 builder: current (xy_len, z) pitch-plane unit vector
 	if (MaxSlope <= 0.0f || (fabs(slope) < 0.0001f && abs_z < 0.0001f)) {
-		climb_s = 0.0f;
-		climb_c = 1.0f;
+		climb.Set(1.0f, 0.0f);
 		pitch = 0.0f;
 		LastSlope = 0.0f;
 	} else {
-		float pitch_cos = MaxPitchCos; float pitch_sin = MaxPitchSin;
-		climb_c = WWMath::Inv_Sqrt(slope * slope + 1.0f);
-		climb_s = climb_c * slope;
-		bool up = climb_s * xy_len - climb_c * x_axis.Z > 0.0f;
-		if (climb_c * xy_len + climb_s * x_axis.Z < pitch_cos) {
-			if (up) {
-				climb_s = pitch_cos * x_axis.Z + pitch_sin * xy_len;
-				pitch = MaxPitch;
-				climb_c = pitch_cos * xy_len - pitch_sin * x_axis.Z;
-			} else {
-				pitch_sin = -pitch_sin;
-				climb_s = pitch_sin * xy_len + pitch_cos * x_axis.Z;
-				climb_c = pitch_cos * xy_len - pitch_sin * x_axis.Z;
-				pitch = -MaxPitch;
-			} LastSlope = slope;
+		Vector2 target_climb = Vector2(1.0f, slope) * WWMath::Inv_Sqrt(slope * slope + 1.0f);	// NAME 2 builder: desired unit vector in pitch plane
+		climb.X = xy_len;
+		climb.Y = x_axis.Z;
+		bool pos_pitch;	// NAME 2 builder: true when rotating upward toward target_climb
+		if (climb.Rotate_Towards_Vector(target_climb, MaxPitchSin, MaxPitchCos, pos_pitch)) {
+			pitch = 0.0f;
+		} else if (pos_pitch) {
+			pitch = MaxPitch;
 		} else {
-			pitch = 0.0f; LastSlope = slope;
+			pitch = -MaxPitch;
 		}
+		LastSlope = slope;
 	}
 
-	Vector3 x(climb_c * heading.X, climb_c * heading.Y, climb_s);
-	pos += x * dist;
-	Vector3 y(-heading.Y, heading.X, 0.0f);
-	Vector3 z(-(climb_s * heading.X), y.X * climb_s, heading.X * x.X - y.X * x.Y);
-	transforms[Frame_Toggle].Set(x, y, z, pos);
+	x_axis.X = climb.X * heading.X; x_axis.Y = climb.X * heading.Y; x_axis.Z = climb.Y;
+	pos += x_axis * dist;
+	Vector3 y; y.X = -heading.Y; y.Y = heading.X; y.Z = 0.0f;	// NAME 2 builder: level left axis orthogonal to heading
+	Vector3 z;	// NAME 2 builder: up axis (cross product of x_axis and y)
+	Vector3::Cross_Product(x_axis, y, &z);
+	transforms[Frame_Toggle].Set(x_axis, y, z, pos);
 
 	if (Unknown38 && !aligned) {
-		float dx = target.X - pos.X;
-		float dy = target.Y - pos.Y;
-		float inv = WWMath::Inv_Sqrt(dx * dx + dy * dy);
-		Unknown39 = (inv * dx) * dir.X + (inv * dy) * dir.Y < MaxYawHalfCos;
+		Vector2 d;	// NAME 2 builder: remaining horizontal vector to target after moving
+		d.X = target.X - pos.X;
+		d.Y = target.Y - pos.Y;
+		float inv = WWMath::Inv_Sqrt(d.Length2());	// NAME 2 builder: reciprocal remaining horizontal distance
+		d.X *= inv;
+		d.Y *= inv;
+		Unknown39 = Vector2::Dot_Product(d, dir) < MaxYawHalfCos;
 	}
 	return(Unknown39 ? 0 : 2);
 }
@@ -316,8 +309,15 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 
 
 
+
+
+
+
+
+
+
 // 0x449EA0
-// NOT EXACT: register (residue 80 of 785 rows; this in ebp, nearest in edi and frame 0x94 are the client's): the client keeps count in ebx and the obstacle list in a slot (ours the list in ebx), reads each obstacle's position from the stack temporary and picks other scratch registers for the dir = heading and x_axis copies. The client's own forms here: the two AvoidState arms each store Unknown2C and AvoidHeading (0x44A328 / 0x44A345, their own registers), and a second obstacle pointer lives in slot 0x54, set with nearest at 0x44A0E0 and the only receiver of Unknown_44AFD0 (forms in attempts.csv). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT: register (residue 73 of 785 rows, reg-masked 26, frame 0x94, 787/785 insns, 0 branch diffs): the client keeps count in ebx and the obstacle list in a slot (ours the list in ebx; a diagnostic redundant if (count > 0) around the loop breaks the 13-to-13 weight tie and drops residue to 11 with 13/15 regions exact, confirming only that tie and r13's SIB/slot shift remain), reads each obstacle's position from the stack temporary and picks other scratch registers for the dir = heading and x_axis copies. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 {
 	G_ASSERT(proxim.Get_Avoidance());
@@ -335,7 +335,8 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 		float best_inside = FLT_MAX;
 		for (int i = 0; i < count; i++) {
 			DynamicObjectClass *obj = list[i];
-			float reach = obj->Unknown04 + radius;
+			float reach = obj->Unknown04;	// NAME 2 builder: combined obstacle and self avoidance radius
+			reach += radius;
 			float reach2 = reach * reach;
 			Vector3 d = obj->Get_Position() - pos;
 			float d2 = d.Length2();
@@ -345,17 +346,17 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				float gap = sqrt(d2) - reach;
 				if (gap < best_inside) {
 					best_inside = gap;
+					nearest = obj;
 					other = obj;
 					away = d;
-					nearest = obj;
 				}
 			} else if (!inside) {
 				float ahead = Vector3::Dot_Product(d, delta) * inv_len;
 				if (ahead >= 0.0f && d2 - ahead * ahead <= reach2 && ahead - reach < best_ahead) {
 					best_ahead = ahead - reach;
+					nearest = obj;
 					other = obj;
 					away = d;
-					nearest = obj;
 				}
 			}
 		}
@@ -432,12 +433,12 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 		}
 		LastHeading = dir;
 
-		Vector2 climb(xy_len, x_axis.Z);
+		Vector2 climb;	// NAME 2 builder: current (xy_len, z) pitch-plane unit vector
 		bool pos_pitch;
 		if (MaxSlope > 0.0f && (fabs(slope) >= 0.0001f || abs_z >= 0.0001f)) {
-			float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);
-			Vector2 target_climb = Vector2(1.0f, slope) * c;
-
+			Vector2 target_climb = Vector2(1.0f, slope) * WWMath::Inv_Sqrt(slope * slope + 1.0f);	// NAME 2 builder: desired unit vector in pitch plane
+			climb.X = xy_len;
+			climb.Y = x_axis.Z;
 			if (climb.Rotate_Towards_Vector(target_climb, MaxPitchSin, MaxPitchCos, pos_pitch)) {
 				pitch = 0.0f;
 			} else if (pos_pitch) {

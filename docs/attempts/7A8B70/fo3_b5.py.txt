@@ -1,0 +1,32 @@
+HYPOTHESIS = ('FO3 batch 5 on 0x7A8B70 (tree now insert(end(), render), 39): in the client-calls state (rim, frame 0x68 '
+              'against 0x60, the remove temporary in a slot of its own) the remove item named as the gate loop\'s, the '
+              'scene through a named reference on each Create_Item, the attached test inline; which slot packing VC6 picks')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+RO = '\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+RIM = (RO, '\t\t\tRemove_Item(Sectors, render); continue;\n')
+RN = (RO, '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Sectors, item); continue;\t// NAME 2 builder\n')
+RN2 = (RO, '\t\t\t{ RefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Sectors, item); } continue;\t// NAME 2 builder\n')
+AT = ('\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\t// NAME 2 builder\n\t\tif (!attached) {\n',
+      '\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n\n')
+EX = ('\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\t// NAME 2 builder\n',
+      '\t\tbool explored = GalaxyMap->Unknown_7A5400(sectors.Current); bool attached = render->Attach_To_System(Systems, explored);\t// NAME 2 builder\n')
+GI = ('\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render);\t// NAME 2 builder\n\t\t\tRemove_Item(Gates, item);\n',
+      '\t\t\tRemove_Item(Gates, render);\n\n')
+
+FORMS = {
+    'rim': [RIM],
+    'rn': [RN],
+    'rn2': [RN2],
+    'at': [AT],
+    'rim_at': [RIM, AT],
+    'rn_at': [RN, AT],
+    'ex': [EX],
+    'rim_ex': [RIM, EX],
+    'rn_ex': [RN, EX],
+    'gi': [GI],
+    'rim_gi': [RIM, GI],
+    'rn_gi': [RN, GI],
+}

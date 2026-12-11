@@ -1,0 +1,31 @@
+import itertools
+HYPOTHESIS = ('FO1 b15: 0x641FA0 on the kept helper form (26): the D4 walk\'s iterator kind x increment x the D4 copy\'s '
+              'avatar reads x the gadget local, for the client\'s registers (cur edi, table ebx, this from its slot)')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+D = '\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n'
+F = '\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {\n'
+G = '\t\t\tGadgetClass *gadget = savatar->Unknown14;\n\t\t\tUNKNOWN_DISTANCE_2(gadget)\n'
+M2T = "\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n\t\tVector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos; \\\n"
+FORMS = {}
+for itk, inc, m2, gl in itertools.product(['c', 'i'], ['pre', 'post'], [0, 1, 2, 3], [0, 1]):
+    h = []
+    nd = D + F
+    if itk == 'i':
+        nd = nd.replace('::const_iterator', '::iterator')
+    if inc == 'post':
+        nd = nd.replace('++it) {', 'it++) {')
+    if nd != D + F:
+        h.append((D + F, nd))
+    if m2 == 1:
+        h.append((M2T, M2T.replace('UnknownC0.D->Avatar) {', 'UnknownC0.D->Avatar.Peek()) {')))
+    elif m2 == 2:
+        h.append((M2T, M2T.replace('UnknownC0.D->Avatar->Get', 'UnknownC0.D->Avatar.Peek()->Get')))
+    elif m2 == 3:
+        h.append((M2T, M2T.replace('UnknownC0.D->Avatar) {', 'UnknownC0.D->Avatar.Peek()) {').replace('UnknownC0.D->Avatar->Get', 'UnknownC0.D->Avatar.Peek()->Get')))
+    if gl:
+        h.append((G, '\t\t\tUNKNOWN_DISTANCE_2(savatar->Unknown14)\n\n'))
+    if h:
+        FORMS['%s_%s_m%d_g%d' % (itk, inc, m2, gl)] = h

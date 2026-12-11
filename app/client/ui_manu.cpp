@@ -542,7 +542,7 @@ slider:
 	}
 }
 
-// NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 and the second site's 0x5B3580 out of line, ours inlines one level more at each; the inlined 0x5B1ED0 before it is the client's) (0x5B16C0)
+// 0x5B16C0
 bool ManufacturingInterface::Process_Input(int key)
 {
 	if (Unknown0BA8 != 0.0f) {
@@ -609,7 +609,7 @@ bool ManufacturingInterface::Process_Input(int key)
 			Start_Manufacture();
 			return(true);
 	}
-	return(false);
+	return(MeshInterfaceClass::Process_Input(key));
 }
 
 
@@ -995,35 +995,35 @@ void ManufacturingInterface::Redraw_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
 		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
-
-		if (list && (force || list->Is_Changed())) {
-			Unknown_5B3260(list);
+		if (list) {
+			if (force) { Unknown_5B3260(list); }
+			else if (list->Is_Changed()) { Unknown_5B3260(list); }
 		}
 	}
 }
 
-// 0x5B3640 the first 'PreviousAttempts' find written out (no force nor Unknown0BAD test in the client's code either way), the second 0x5B3580(true) inlined; both Casts out of line as the client's 0x5B7260 with one inline call between the finds (Clear_All_Picks, 0x5B2820's loop) and one after the second (Update_Buttons_And_Go_Button, a marked device): F3 b3-b6, no other count is exact. In its copies in 0x5B1230 / 0x5B16C0 the client cuts one level more (the set find 0x5B6DB0 called)
+// 0x5B3640
 void ManufacturingInterface::Show_Previous_Attempts(bool all)
 {
 	if (!Unknown0BAD) {
 		PendingItemId = -1;
 	}
 	Unknown0BAD = true;
-	const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
-	if (list) {
-		Unknown_5B3260(list);
-	}
+	Redraw_Previous_Attempts(true);
+
+
+
 	Enable_Filter_Buttons();
 	if (all) {
-		Clear_All_Picks();
-
-
+		for (int i = 0; i < 4; i++) {	// NAME 1 neutral
+			Unknown0B80[i] = -1;
+		}
 	} else {
 		Unknown0B80[3] = -1;
 	}
 	Redraw_Previous_Attempts(true);
-	Update_Buttons_And_Go_Button();
-
+	Update_Buttons();
+	Unknown_5B4850();
 }
 
 // 0x5B3850

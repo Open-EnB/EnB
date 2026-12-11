@@ -1,0 +1,38 @@
+HYPOTHESIS = ('FO1 b2: 0x63DFE0 through the inline layer 0x63D280 (const_iterator found) with the line count kept; '
+              'the layer body shape sets the frame (ours 0x5C against 0x54: the end() temporary not sharing find\'s slot)')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63DFE0'
+ADDRESS = 0x63DFE0
+
+H_OLD = ('\tUIStarbaseUnknownD4Map::iterator found = UnknownD4.find(id);\t// NAME 2 builder\n'
+         '\treturn(found != UnknownD4.end() ? (*found).second : NULL);')
+def H(body):
+    return (H_OLD, body)
+HA = H(H_OLD.replace('::iterator found', '::const_iterator found'))
+HB = H('\tUIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);\t// NAME 2 builder\n'
+       '\tif (found == UnknownD4.end()) return(NULL); return((*found).second);')
+HC = H('\tUIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);\t// NAME 2 builder\n'
+       '\tif (found != UnknownD4.end()) return((*found).second); return(NULL);')
+HE = H('\tUIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);\t// NAME 2 builder\n'
+       '\treturn(found == UnknownD4.end() ? NULL : (*found).second);')
+HF = H('\tUIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);\t// NAME 2 builder\n'
+       '\treturn(found != UnknownD4.end() ? found->second : NULL);')
+HG = H('\tUIStarbaseUnknownD4Map::const_iterator found(UnknownD4.find(id));\t// NAME 2 builder\n'
+       '\treturn(found != UnknownD4.end() ? (*found).second : NULL);')
+
+D_OLD = ('\t\tUIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);\t// NAME 2 builder\n'
+         '\t\tUIStarbaseUnknownCCClass *savatar = it != UnknownD4.end() ? (*it).second : NULL;\t// NAME 2 builder\n')
+D_CALL = (D_OLD, '\t\t// (0x63D280, which has no caller in the client, inlined: its find and const_iterator conversions out of line)\n'
+                 '\t\tUIStarbaseUnknownCCClass *savatar = Unknown_63D280(UnknownC0.C);\t// NAME 2 builder\n')
+D_CALL2 = (D_OLD, '\t\tUIStarbaseUnknownCCClass *savatar = Unknown_63D280(UnknownC0.C);\t// NAME 2 builder\n'
+                  '\t\t// (0x63D280, which has no caller in the client, inlined: its find and const_iterator conversions out of line)\n')
+
+FORMS = {
+    'a': [HA, D_CALL],
+    'b': [HB, D_CALL],
+    'c': [HC, D_CALL],
+    'e': [HE, D_CALL],
+    'f': [HF, D_CALL],
+    'g': [HG, D_CALL],
+    'a2': [HA, D_CALL2],
+}

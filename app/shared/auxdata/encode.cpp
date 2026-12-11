@@ -61,15 +61,15 @@ UpdateCollectorClass::~UpdateCollectorClass()
 
 
 
-// NOT EXACT 0x4A8CA0: shape (frames equal since the flag reads Changes: the client keeps the bool in the dead argument slot). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x4A8CA0
 void UpdateCollectorClass::Visit(DeltaContainer *delta)
 {
 	unsigned int value = 0;
-	int action = Policy->Get_Action(delta->Unknown7C, (int *)&value);
-	int id = delta->Unknown7C;
+	int action = Policy->Get_Action(delta->Get_ID(), (int *)&value);	// NAME 2 builder: policy action for delta
+	int id = delta->Get_ID();	// NAME 2 builder: delta field index
 	switch (action) {
 		case 1:
-			if (Changes->Entries[id].Sent > 0) {
+			if (Changes->Is_Sent(id)) {
 				Cleared.Add(delta);
 				Changes->Clear_Sent(id);
 			}
@@ -79,16 +79,16 @@ void UpdateCollectorClass::Visit(DeltaContainer *delta)
 		case 3:
 		case 4:
 		{
-			DeltaChangeTableClass *changes = Changes; bool changed = Changes->Entries[id].Changed > 0;	// NAME 2 builder [changes 2, changed 2]
-			if (changes->Entries[id].Sent == changes->Entries[id].Size && !changed) {
+			bool changed = Changes->Has_Changed(id);	// NAME 2 builder [changed 2]
+			if (Changes->All_Sent(id) && !changed) {
 				return;
 			}
-			if (Changes->Entries[id].Sent <= 0 && !changed) {
+			if (!Changes->Is_Sent(id) && !changed) {
 				Defaulted.Add(delta);
 				Changes->Mark_Sent(delta);
 				return;
 			}
-			if (changes->Entries[id].Changed == changes->Entries[id].Size && changes->Time - changes->Entries[id].Last >= value) {
+			if (Changes->All_Changed(id, value)) {
 				Updated.Add(delta);
 				Changes->Mark_Sent(delta);
 				return;

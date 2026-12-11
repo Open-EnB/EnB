@@ -1,7 +1,5 @@
 {
- "ambiguous": [
-  "0x457CA0"
- ],
+ "ambiguous": [],
  "copy": "reconstructed",
  "description": "the spline database, client 0x485000-0x48A000 (39 asserts), functional from VIDTEST's loader 0x41CB20/0x41F620-0x420100 (NOT EXACT, D42; M2.4)",
  "expected": {},

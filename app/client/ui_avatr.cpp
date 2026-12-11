@@ -1221,7 +1221,7 @@ void AvatarCreationInterface::Randomize_Head()
 	}
 	TattooOffset.X = TheRandom(0, 100) * 0.01f;
 	TattooOffset.Y = TheRandom(0, 100) * 0.01f;
-	TattooOffset.Z = TheRandom(5, (int)(MaxZoom * 10.0f)) * 0.1f;
+	TattooOffset.Z = TheRandom(5, (int)(MaxZoom * 10.0f)) / 10.0f;
 	Zoom_Tattoo(0);
 }
 

@@ -1,0 +1,107 @@
+HYPOTHESIS = (
+    "0x484D00 Save batch 2: in batch 1, `FileClass *f = file;` freed enough budget in Save to overshoot "
+    "First_Valid and inline Save_Entry too (frame 0xc5c, 279 rows), while `file.get()` stayed at res 6. "
+    "Test the exact gradient between base and file_ptr_local inside Save (only touching Save, so Save_Chunks 0x487B20 stays exact): "
+    "combinations of FileClass *f = file / file.get(), file-> vs f->, ChunkSaveClass csave(f) vs csave(file), "
+    "and small clean statement variations in Save (bool result, separate strcpy/new, != NULL, etc.)."
+)
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Save'
+ADDRESS = 0x484D00
+
+OLD = (
+    "bool SplineDatabaseClass::Save(const char *database_filename)\n"
+    "{\n"
+    "\tif (!HasSplines) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tif (Filename == NULL) {\n"
+    "\t\tif (database_filename == NULL) {\n"
+    "\t\t\treturn false;\n"
+    "\t\t}\n"
+    "\t\tFilename = new char[strlen(database_filename) + 1];\n"
+    "\t\tstrcpy(Filename, database_filename);\n"
+    "\t} else if (database_filename != NULL && stricmp(Filename, database_filename) != 0) {\n"
+    "\t\tdelete [] Filename;\n"
+    "\t\tFilename = new char[strlen(database_filename) + 1];\n"
+    "\t\tstrcpy(Filename, database_filename);\n"
+    "\t}\n"
+    "\tfile_auto_ptr file(_TheFileFactory, Filename);\n"
+    "\tif (!file->Open(FileClass::WRITE)) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tChunkSaveClass csave(file);\n"
+    "\tif (!Save_Chunks(csave)) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tfile->Close();\n"
+    "\treturn true;\n"
+    "}\n"
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+)
+
+OLD_LINES = OLD.count('\n')
+
+def pad(new_fn):
+    diff = OLD_LINES - new_fn.count('\n')
+    assert diff >= 0, f"too many lines: {new_fn.count(chr(10))} > {OLD_LINES}"
+    return [(OLD, new_fn + '\n' * diff)]
+
+HEAD = (
+    "bool SplineDatabaseClass::Save(const char *database_filename)\n"
+    "{\n"
+    "\tif (!HasSplines) {\n"
+    "\t\treturn false;\n"
+    "\t}\n"
+    "\tif (Filename == NULL) {\n"
+    "\t\tif (database_filename == NULL) {\n"
+    "\t\t\treturn false;\n"
+    "\t\t}\n"
+    "\t\tFilename = new char[strlen(database_filename) + 1];\n"
+    "\t\tstrcpy(Filename, database_filename);\n"
+    "\t} else if (database_filename != NULL && stricmp(Filename, database_filename) != 0) {\n"
+    "\t\tdelete [] Filename;\n"
+    "\t\tFilename = new char[strlen(database_filename) + 1];\n"
+    "\t\tstrcpy(Filename, database_filename);\n"
+    "\t}\n"
+)
+
+def make_tail(init_f, open_obj, csave_arg, close_obj, save_bool=False):
+    lines = ["\tfile_auto_ptr file(_TheFileFactory, Filename);\n"]
+    if init_f:
+        lines.append("\t" + init_f + "\n")
+    lines.append(f"\tif (!{open_obj}Open(FileClass::WRITE)) {{\n\t\treturn false;\n\t}}\n")
+    lines.append(f"\tChunkSaveClass csave({csave_arg});\n")
+    if save_bool:
+        lines.append("\tbool ok = Save_Chunks(csave);\n\tif (!ok) {\n\t\treturn false;\n\t}\n")
+    else:
+        lines.append("\tif (!Save_Chunks(csave)) {\n\t\treturn false;\n\t}\n")
+    lines.append(f"\t{close_obj}Close();\n\treturn true;\n}}\n")
+    return pad(HEAD + "".join(lines))
+
+FORMS = {
+    'f_open_only':     make_tail('FileClass *f = file;', 'f->', 'file', 'file->'),
+    'f_csave_only':    make_tail('FileClass *f = file;', 'file->', 'f', 'file->'),
+    'f_close_only':    make_tail('FileClass *f = file;', 'file->', 'file', 'f->'),
+    'f_open_csave':    make_tail('FileClass *f = file;', 'f->', 'f', 'file->'),
+    'f_open_close':    make_tail('FileClass *f = file;', 'f->', 'file', 'f->'),
+    'f_csave_close':   make_tail('FileClass *f = file;', 'file->', 'f', 'f->'),
+    'fg_all':          make_tail('FileClass *f = file.get();', 'f->', 'f', 'f->'),
+    'fg_open_csave':   make_tail('FileClass *f = file.get();', 'f->', 'f', 'file->'),
+    'fg_open_close':   make_tail('FileClass *f = file.get();', 'f->', 'file', 'f->'),
+    'fg_csave_only':   make_tail('FileClass *f = file.get();', 'file->', 'f', 'file->'),
+    'f_all_hasfn':     pad(
+        HEAD.replace('if (!HasSplines)', 'if (!Has_Splines())') +
+        "\tfile_auto_ptr file(_TheFileFactory, Filename);\n"
+        "\tFileClass *f = file;\n"
+        "\tif (!f->Open(FileClass::WRITE)) {\n\t\treturn false;\n\t}\n"
+        "\tChunkSaveClass csave(f);\n"
+        "\tif (!Save_Chunks(csave)) {\n\t\treturn false;\n\t}\n"
+        "\tf->Close();\n\treturn true;\n}\n"
+    ),
+    'f_all_bool':      make_tail('FileClass *f = file;', 'f->', 'f', 'f->', save_bool=True),
+    'get_all_bool':    make_tail('', 'file.get()->', 'file.get()', 'file.get()->', save_bool=True),
+    'csave_get_only':  make_tail('', 'file->', 'file.get()', 'file->'),
+    'star_open_only':  make_tail('', '(*file).', 'file', 'file->'),
+    'f_ref':           make_tail('FileClass &f = *file;', 'f.', '&f', 'f.'),
+}

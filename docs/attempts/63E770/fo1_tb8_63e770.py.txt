@@ -1,0 +1,18 @@
+HYPOTHESIS = ('FO1 b8: 0x63E770 at residue 4 (not a key tie: keyshift 16 shifts never exact): the frame time '
+              'converted in two statements or through other expressions orders its qword stores before push ebx')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63E770'
+ADDRESS = 0x63E770
+
+T = '\tfloat time = WW3D::Get_Frame_Time() * 0.001f;\t// NAME 2 builder\n'
+def F(t):
+    return [(T, t)]
+FORMS = {
+    'split_mul': F('\tfloat time = WW3D::Get_Frame_Time(); time *= 0.001f;\t// NAME 2 builder\n'),
+    'split_assign': F('\tfloat time = (float)WW3D::Get_Frame_Time(); time = time * 0.001f;\t// NAME 2 builder\n'),
+    'recip': F('\tfloat time = WW3D::Get_Frame_Time() * (1.0f / 1000.0f);\t// NAME 2 builder\n'),
+    'paren': F('\tfloat time = (WW3D::Get_Frame_Time()) * 0.001f;\t// NAME 2 builder\n'),
+    'members': F('\tfloat time = (WW3D::Get_Sync_Time() - WW3D::Get_Previous_Sync_Time()) * 0.001f;\t// NAME 2 builder\n'),
+    'int_local': F('\tint ms = WW3D::Get_Frame_Time(); float time = (unsigned int)ms * 0.001f;\t// NAME 2 builder\n'),
+    'block': F('\tfloat time; { time = WW3D::Get_Frame_Time() * 0.001f; }\t// NAME 2 builder\n'),
+}

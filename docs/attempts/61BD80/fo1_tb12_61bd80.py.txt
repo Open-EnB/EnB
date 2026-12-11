@@ -1,0 +1,27 @@
+import itertools
+HYPOTHESIS = ('FO1 b12: 0x61BD80 residue 13 (case 3\'s third Gadgets[] lookup: ours calls the pair constructor, the client '
+              'builds it in place): VC6 decides inline sites in reverse order, so the code after that site (the name '
+              'block) spending less frees the budget for it; combinations of the name block\'s client-equivalent forms')
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS = 0x61BD80
+
+S = ('\t\t\tif (strlen(Desc.Ship_Name) != 0) {\n'
+     '\t\t\t\tFontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());\t// NAME 2 builder\n'
+     '\t\t\t\tif (style != NULL && style->Is_Shown()) {\n')
+def form(strl, mesh, sty, invalidate_first):
+    s = S
+    if strl:
+        s = s.replace('if (strlen(Desc.Ship_Name) != 0) {', 'if (strlen(Desc.Ship_Name)) {')
+    if mesh:
+        s = s.replace('Get_Interface_Mesh()->Peek_Object()', 'InterfaceMesh->Peek_Object()')
+    if sty:
+        s = s.replace('if (style != NULL && style->Is_Shown()) {', 'if (style && style->Is_Shown()) {')
+    return [(S, s)]
+
+FORMS = {}
+for strl, mesh, sty in itertools.product([0, 1], [0, 1], [0, 1]):
+    if strl or mesh or sty:
+        FORMS['s%d_m%d_n%d' % (strl, mesh, sty)] = form(strl, mesh, sty, 0)
+FORMS['selected_first'] = [('\tGadgets[id].Gadget->IsSelected = 1;\n\tGadgets[id].Gadget->Start_Flashing(false, NULL);\n\tGadgets[id].Selected = true;\n',
+                            '\tGadgets[id].Selected = true;\n\tGadgets[id].Gadget->IsSelected = 1;\n\tGadgets[id].Gadget->Start_Flashing(false, NULL);\n')]

@@ -124,7 +124,7 @@ void GalaxyMapSystemRObj::Render(RenderInfoClass &rinfo)
 		if (t > 500) {
 			t = 1000 - t;
 		}
-		float f = t * 0.002f;
+		float f = t / 500.0f;	// NAME 1 neutral: a time fraction, its use not named
 		Vector3 color = Lerp(Color, Vector3(0, 0, 0), f * 0.75f);
 		Material->Set_Emissive(color);
 		Name->Change_Color(color);
@@ -304,7 +304,7 @@ void GalaxyMapSystemRObj::Unknown_7B3CD0()
 	if (t > 500) {
 		t = 1000 - t;
 	}
-	float f = t * 0.002f;
+	float f = t / 500.0f;	// NAME 1 neutral: a time fraction, its use not named
 	Vector3 color = Lerp(Color, Vector3(0, 0, 0), f * 0.75f);
 	Material->Set_Emissive(color);
 	Name->Change_Color(color);
