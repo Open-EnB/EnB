@@ -1037,7 +1037,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 			right = item->Width + item->X;
 	}
 	bottom += block->VPadding + 2; block->ContentHeight = bottom;
-	int pad = block->Get_HPadding(); block->ContentWidth = pad + right;  // NAME 2 builder
+	int pad = block->HPadding; block->ContentWidth = pad + right;  // NAME 2 builder
 	return consumed;
 }
 
