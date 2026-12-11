@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4916 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13661 | 2934 |
+| 2 | one namer's description of what it is or does | 13662 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
 
 ## For review (score 3 and below)
@@ -11594,7 +11594,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6417D0` | `app/client/ui_starbase.cpp:3659` | untagged neutral name |
 | 1 | `Unknown_Env_Maps` | `app/client/ui_starbase.cpp:3677` | neutral: neutral (D10) |
 | 1 | `StarbaseInterface::Unknown_63E770` | `app/client/ui_starbase.cpp:3683` | neutral |
-| 1 | `it` | `app/client/ui_starbase.cpp:3686` | neutral |
+| 1 | `it` | `app/client/ui_starbase.cpp:3687` | neutral |
 | 1 | `Unknown_6418F0` | `app/client/ui_starbase.cpp:3818` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/ui_starbase.cpp:3820` | untagged neutral name |
 | 1 | `view` | `app/client/ui_starbase.cpp:3826` | neutral: restates StarbaseViewClass |
@@ -23070,7 +23070,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MAX_FACILITY` | `app/client/ui_starbase.cpp:2911` | builder: the FAIL_IF's |
 | 2 | `client` | `app/client/ui_starbase.cpp:2973` | builder |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:2992` | builder |
-| 2 | `it` | `app/client/ui_starbase.cpp:2993` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:2994` | builder |
 | 2 | `target` | `app/client/ui_starbase.cpp:3006` | builder: the avatar the chosen option acts on |
 | 2 | `client` | `app/client/ui_starbase.cpp:3074` | builder |
@@ -23086,15 +23085,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `fill` | `app/client/ui_starbase.cpp:3538` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3645` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3677` | builder: parameter of Unknown_Env_Maps |
-| 2 | `Find_Entry` | `app/client/ui_starbase.cpp:3680` | builder |
-| 2 | `map` | `app/client/ui_starbase.cpp:3680` | builder: parameter of Find_Entry |
-| 2 | `id` | `app/client/ui_starbase.cpp:3680` | builder: parameter of Find_Entry |
-| 2 | `time` | `app/client/ui_starbase.cpp:3685` | builder |
-| 2 | `entry` | `app/client/ui_starbase.cpp:3688` | builder |
-| 2 | `found` | `app/client/ui_starbase.cpp:3690` | builder |
-| 2 | `avatar` | `app/client/ui_starbase.cpp:3692` | builder |
+| 2 | `time` | `app/client/ui_starbase.cpp:3685` | builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx) |
+| 2 | `entry` | `app/client/ui_starbase.cpp:3689` | builder |
+| 2 | `savatar` | `app/client/ui_starbase.cpp:3691` | builder |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
 | 2 | `group` | `app/client/ui_starbase.cpp:3916` | builder: the set GroupInfo field |
+| 2 | `Sort_Gadget_By_Distance` | `app/client/ui_starbase.cpp:3938` | builder |
+| 2 | `iface` | `app/client/ui_starbase.cpp:3938` | builder: parameter of Sort_Gadget_By_Distance |
+| 2 | `gadget` | `app/client/ui_starbase.cpp:3938` | builder: parameter of Sort_Gadget_By_Distance |
+| 2 | `pos` | `app/client/ui_starbase.cpp:3941` | builder |
+| 2 | `apos` | `app/client/ui_starbase.cpp:3942` | builder |
+| 2 | `distance` | `app/client/ui_starbase.cpp:3943` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:3992` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3994` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:4011` | builder |
