@@ -124,7 +124,7 @@ Vector2 RenderObjectDynamicWindow::Get_Current_Size() const
 
 
 
-void RenderObjectDynamicWindow::Get_Bounding_Box(AABoxClass &box)  // NAME 5 thunk probable [box 2]
+void RenderObjectDynamicWindow::Get_Bounding_Box(AABoxClass &box) const  // NAME 5 thunk probable [box 2]
 {
 	FAIL_IF(!RenderObject) return;
 	Vector3 position = RenderObject->Get_Position();
@@ -194,7 +194,7 @@ void RenderObjectDynamicWindow::Set_Sort_Level(int level)  // NAME 5 thunk proba
 	}
 }
 
-int RenderObjectDynamicWindow::Get_Sort_Level()
+int RenderObjectDynamicWindow::Get_Sort_Level() const
 {
 	return Level;
 }

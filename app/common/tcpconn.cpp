@@ -386,7 +386,7 @@ bool TCPConnectionClass::Close()
 	return(true);
 }
 
-unsigned int TCPConnectionClass::Get_Remote_IP()  // NAME 2 builder
+unsigned long TCPConnectionClass::Get_Remote_IP()  // NAME 5 thunk probable (TCP slot 0x8299D0: UAEKXZ); was unsigned int
 {
 	if (Con == 0) {
 		return(0);

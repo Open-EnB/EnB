@@ -35,7 +35,7 @@ public:
 	virtual bool Send_Packet(VirtualPacketClass *packet) = 0;				// +0x08 (Build, then +0x04)  // NAME 5 thunk confirmed [packet 2]
 	virtual bool Send_Packet(PacketClass *packet) = 0;			// +0x04  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual VirtualPacketClass *Receive_Packet() = 0;								// +0x0C: the next whole message as a packet, or NULL  // NAME 5 thunk confirmed; was Receive
-	virtual unsigned int Get_Remote_IP() { return(0); }				// +0x10 0x726AF0 (UDP: the CordCon's address)  // NAME 5 thunk probable; was Get_Address
+	virtual unsigned long Get_Remote_IP() { return(0); }				// +0x10 0x726AF0 (UDP: the CordCon's address)  // NAME 5 thunk probable; was Get_Address
 	virtual bool Connect(bool wait) { return(true); }				// +0x14 0x726B10  // NAME 2: what UDP's does
 	virtual bool Is_Connected() { return(true); }					// +0x18 0x726B30  // NAME 2: what UDP's does
 	virtual bool Close() { return(true); }						// +0x1C 0x726B50  // NAME 5 thunk confirmed; was Disconnect
@@ -58,7 +58,7 @@ public:
 	virtual bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// +0x2C 0x821BE0
 	virtual bool Send_Packet(PacketClass *packet) { return(Connection->Send_Packet(packet)); }				// +0x04 0x821CD0  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual bool Send_Packet(VirtualPacketClass *packet) { return(Connection->Send_Packet(packet)); }					// +0x08 0x821CF0  // NAME 5 thunk confirmed [packet 2]
-	virtual unsigned int Get_Remote_IP() { if (Connection != 0) return(Connection->Get_Remote_IP()); return(0); }								// +0x10 0x821D10  // NAME 5 thunk probable; was Get_Address
+	virtual unsigned long Get_Remote_IP() { if (Connection != 0) return(Connection->Get_Remote_IP()); return(0); }								// +0x10 0x821D10  // NAME 5 thunk probable; was Get_Address
 	virtual void Set_Unknown04(bool on) { if (Connection != 0) Connection->Set_Unknown04(on); }							// +0x24 0x821D30  // NAME 1 neutral [on 2]: forwarded, the base's +0x04 flag
 	virtual bool Get_Channel_Routing() { if (Connection != 0) return(Connection->Get_Channel_Routing()); return(false); }									// +0x28 0x821D60  // NAME 5 thunk probable; was Get_Unknown04
 	virtual bool Connect(bool wait) { if (Connection != 0) return(Connection->Connect(wait)); return(false); }								// +0x14 0x821D80  // NAME 2 builder [wait 2]: the base's

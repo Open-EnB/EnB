@@ -44,7 +44,7 @@ public:
 	virtual bool Has_Flags(unsigned int flags);
 	virtual void Layout(const Vector2 &position, const Vector2 &size);							// (FAIL_IF 'height <= 0')
 	virtual Vector2 Get_Current_Size() const;  // NAME 2 builder
-	virtual void Get_Bounding_Box(AABoxClass &box);  // NAME 2 builder [box 2]
+	virtual void Get_Bounding_Box(AABoxClass &box) const;  // NAME 2 builder [box 2]
 	virtual void Set_Parent(DynamicWindowContainerClass *parent);
 	virtual void Clear_Parent();
 	virtual DynamicWindowContainerClass *Get_Container();
@@ -52,7 +52,7 @@ public:
 	virtual void Remove_Scene();  // NAME 2 builder
 	virtual SceneClass *Peek_Scene() const;
 	virtual void Set_Sort_Level(int level);  // NAME 2 builder [level 2]
-	virtual int Get_Sort_Level();  // NAME 2 builder
+	virtual int Get_Sort_Level() const;  // NAME 2 builder
 	virtual void Set_Position(const Vector2 &position);
 
 	virtual void On_Child_Modified(DynamicWindowElement &child);								// +0x08 +0x00 0x51BDE0  // NAME 5 thunk probable [child 2] ; was Child_Changed

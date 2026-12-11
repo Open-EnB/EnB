@@ -60,7 +60,7 @@ public:
 	virtual bool Send_Packet(VirtualPacketClass *source);						// +0x08 0x82DA20  // NAME 5 thunk confirmed [source 2]
 	virtual bool Send_Packet(PacketClass *packet);					// +0x04 0x82D980  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual VirtualPacketClass *Receive_Packet();										// +0x0C 0x82DB30  // NAME 5 thunk confirmed; was Receive
-	virtual unsigned int Get_Remote_IP();  // NAME 2 builder: +0x10 0x82D190: the CordCon's address
+	virtual unsigned long Get_Remote_IP();  // NAME 5 thunk probable (long, the TCP slot UAEKXZ); was unsigned int: +0x10 0x82D190: the CordCon's address
 	virtual bool Connect(bool wait);									// +0x14 0x82D1B0
 	virtual bool Is_Connected();										// +0x18 0x82D320
 	virtual bool Close();											// +0x1C 0x82D3B0  // NAME 5 thunk confirmed; was Disconnect
