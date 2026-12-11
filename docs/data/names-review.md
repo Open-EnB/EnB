@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13642 | 2934 |
+| 2 | one namer's description of what it is or does | 13645 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
 
 ## For review (score 3 and below)
@@ -19452,6 +19452,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/mainview.cpp:905` | builder |
 | 2 | `time` | `app/client/mainview.cpp:905` | builder: parameter of time |
 | 2 | `hours` | `app/client/mainview.cpp:905` | builder: parameter of time |
+| 2 | `light_offset` | `app/client/mainview.cpp:1054` | builder |
+| 2 | `offset` | `app/client/mainview.cpp:1055` | builder |
+| 2 | `frame` | `app/client/mainview.cpp:1084` | builder |
 | 2 | `index` | `app/client/mainview.cpp:1132` | builder: parameter of MainViewClass::Profile_Child |
 | 2 | `target` | `app/client/mainview.cpp:1419` | builder |
 | 2 | `set` | `app/client/mainview.cpp:1422` | builder: the changed TargetGameID field (a local: the client keeps its slot, frame 0x108) |
