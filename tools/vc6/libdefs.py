@@ -214,6 +214,10 @@ APP_YX_EXTRA = (
     # kernel.cpp 0x443020-0x4441B0 (fnorder 2 -> 1 with `++Iterator` in Run_One_Cycle): the client has wwprofile.h's
     # ~WWProfileSampleClass 0x444160 behind every plain function, a PCH-creating unit's lag (FOB, 2026-12-09)
     'app/kernel/kernel.cpp',
+    # soundlib.cpp 0x43D320-0x441910 (IM1, 2026-12-11): the client has the compiler-generated ??_GFileFactoryClass last
+    # (0x4418E0, behind the std instances) and VectorINIClass's ??_G / dtor right after find_or_insert (0x441220), the
+    # lag of a PCH-creating unit's header inlines; with the PCH's header order of soundlib.cpp every function is placed
+    'app/audio/soundlib.cpp',
 )
 
 FILE_FLAGS = {('wwlib', 'rawfile.cpp'): vc6.DEFAULT_FLAGS + ' /GX'}

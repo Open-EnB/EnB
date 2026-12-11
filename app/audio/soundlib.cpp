@@ -4,17 +4,17 @@
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\inisup.h"
-#include "..\..\wwlib\ffactory.h"
 #include "..\..\wwlib\random.h"
 #include "..\..\wwlib\nstrdup.h"
 #include "..\..\wwmath\wwmath.h"
 #include "..\..\wwaudio\WWAudio.h"
+#include "sound_ini.h"
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\..\wwaudio\Sound3D.h"
 #include "..\..\wwaudio\SoundScene.h"
 #include "..\..\ww3d2\soundlibrarybridge.h"
 #include "..\..\ww3d2\animatedsoundmgr.h"
-
+#include "..\..\wwlib\ffactory.h"
 #include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 #include "surfacetypes.h"
 #include "..\main\unknown_4441e0.h"
@@ -797,7 +797,7 @@ void SoundLibrary::Apply_Volumes()
 	WWAudioClass::Get_Instance()->Set_Dialog_Volume(volume);
 }
 
-#include "sound_ini.h"
+
 
 
 
@@ -896,4 +896,9 @@ int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 **	The option percents are divided by 100.0f: VC6 multiplies by its reciprocal constant (named by the
 **	extended value, apart from the literal 0.01f's), the client's 0xAE74FC after 0.1f 0xAE74F8 in this
 **	object's .rdata, shared by later objects (SimulationNode::Get_State 0x70F630, ...).
+**	Compiled with /YX (libdefs.APP_YX_EXTRA, IM1 2026-12-11): the header inlines of a PCH-creating unit lag by the
+**	inline mass ahead of their class, which places ??_GFileFactoryClass last (0x4418E0) and VectorINIClass's ??_G /
+**	destructor behind find_or_insert (0x441220 / 0x441250) as the client has them: sound_ini.h after WWAudio.h and
+**	ffactory.h last of the leading includes (an order fitted to those two places, of six tried; the include was at
+**	line 800, before Load, which put VectorINIClass's pair right after Load).
 */
