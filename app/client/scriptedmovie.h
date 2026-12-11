@@ -49,13 +49,10 @@ struct ScriptedMovieObjectStruct	// NAME 1: neutral (D10)
 struct ScriptedMovieBoneObjectStruct { RenderObjClass *RenderObject; int Bone; int ClientID; };	// 0x0C bytes at +0x100 (0x802D80; the destructor releases RenderObject); then one of the cameras (0x10 bytes, in a vector at +0x110)  // NAME 1: neutral (D10); NAME 2 builder [RenderObject, ClientID]: the asserts'; NAME 2 [Bone]: what it holds
 struct ScriptedMovieCameraStruct  // NAME 2 builder: camera attachment and field of view for scripted movies
 {
-	ScriptedMovieCameraStruct() : RenderObject(NULL), Bone(-1), HFov(0.0f), VFov(0.0f) {}  // NAME 2 builder: default camera attachment
-	ScriptedMovieCameraStruct(const ScriptedMovieCameraStruct &source_camera) { *this = source_camera; }  // NAME 2 builder [source_camera 2]: copies camera fields without changing reference counts
-	ScriptedMovieCameraStruct &operator = (const ScriptedMovieCameraStruct &source_camera) { RenderObject = source_camera.RenderObject; Bone = source_camera.Bone; HFov = source_camera.HFov; VFov = source_camera.VFov; return(*this); }  // NAME 2 builder [source_camera 2]: @0x80B100; copies camera fields without changing reference counts
+	ScriptedMovieCameraStruct() : RenderObject(NULL), Bone(-1), Fov(0.0f, 0.0f) {}  // NAME 2 builder: default camera attachment
 	RenderObjClass *RenderObject;						// +0x00: the model whose bone carries the camera  // NAME 2 builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject'
 	int Bone;											// +0x04  // NAME 2: Add_Sub_Object_To_Bone's argument
-	float HFov;											// +0x08 (0: the camera's own)  // NAME 2: Set_View_Plane's argument
-	float VFov;											// +0x0C  // NAME 2: Set_View_Plane's argument
+	Vector2 Fov;										// +0x08: the view plane's horizontal (X) and vertical (Y) field of view (X 0: the camera's own); the implicit operator = 0x80B100 (Vector2's makes it a function, generated with the template copies)  // NAME 2: Set_View_Plane's arguments
 };
 class MeshSoundClass;	// meshsnd.h: meshsnd.cpp's sound on a model's bone (0x50 bytes, constructor 0x7ED1D0)
 class ScriptedMovieViewClass : public UIViewClass	// NAME 2: SpaceClientClass's member 'ScriptedMovieView' (G_ASSERT l.4127)
