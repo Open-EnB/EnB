@@ -16,6 +16,24 @@
 #include "..\..\wwlib\point.h"
 #include "shared/kv_acc_array.h"
 INIClass AvatarDescriptionClass::AvatarDefinitions;	// 0xBE55D8  // NAME 2: avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member)
+// 0x4BE9D0 a name with its first letter upper case and the rest lower case, cut to 16 characters
+std::string Unknown_4BE9D0(const char *name)	// NAME 1 [Unknown_4BE9D0]: neutral (D10)
+{
+	char buffer[64];
+	int count = strlen(name);
+	int length = (count < 16) ? count : 16;
+	for (int i = 0; i < length; i++) {
+		if (i == 0) {
+			buffer[i] = toupper(name[i]);
+		} else {
+			buffer[i] = tolower(name[i]);
+		}
+	}
+	buffer[length] = 0;
+	std::string result(buffer);
+	return result;
+}
+
 // 0x4BEB50
 AvatarDescriptionClass::AvatarDescriptionClass()
 {
@@ -414,24 +432,6 @@ static const char *GenderNames[] = { "male_", "female_" };	// 0xB73CC8  // NAME 
 static const char *AvatarRaceNames[] = { "terran_", "jenquai_", "progen_" };	// 0xB73CD0  // NAME 2: what it holds
 static const char *AvatarProfessionNames[] = { "warrior", "tradesman", "explorer", "default" };	// 0xB73CDC  // NAME 2: what it holds
 static const char *AvatarSpecialNames[] = { "narrator", "npc" };	// 0xB73CEC  // NAME 3 agree qwen+sonnet; was AvatarOtherNames: what it holds
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
