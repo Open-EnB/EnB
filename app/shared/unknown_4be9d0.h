@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown (PROVISIONAL, D137: a neutral name; the function's header is not known)
 **
-**	0x4BE9D0 (message_filter.cpp's, provisional): a name with its first letter upper case and the rest
+**	0x4BE9D0 (avatar_desc.cpp's first function, after that object's initialisers): a name with its first letter upper case and the rest
 **	lower case, cut to 16 characters. Its own header because <string> in message.h costs
 **	message_server.cpp's 0x4BCB50 (workflow.md §3.0, "Headers and EA sources").
 */
