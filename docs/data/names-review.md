@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4938 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13885 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16208 | 4206 |
+| 2 | one namer's description of what it is or does | 13894 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4204 |
 
 ## For review (score 3 and below)
 
@@ -623,8 +623,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown232` | `app/client/charview.cpp:553` | untagged neutral name |
 | 1 | `Unknown_67A8D0` | `app/client/charview.cpp:606` | untagged neutral name |
 | 1 | `Unknown_67A960` | `app/client/charview.cpp:621` | untagged neutral name |
-| 1 | `Unknown_67BB90` | `app/client/charview.cpp:654` | untagged neutral name |
-| 1 | `Unknown_67B750` | `app/client/charview.cpp:665` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/charview.cpp:685` | untagged neutral name |
 | 1 | `Unknown_67BBE0` | `app/client/charview.cpp:704` | untagged neutral name |
 | 1 | `Unknown_67AD30` | `app/client/charview.cpp:732` | untagged neutral name |
@@ -712,8 +710,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `race` | `app/client/charview.h:123` | the cache's indices |
 | 1 | `profession` | `app/client/charview.h:123` | the cache's indices |
 | 1 | `Unknown_67B390` | `app/client/charview.h:123` | untagged neutral name |
-| 1 | `Unknown_67B750` | `app/client/charview.h:124` | untagged neutral name |
-| 1 | `Unknown_67BB90` | `app/client/charview.h:125` | untagged neutral name |
 | 1 | `offsets` | `app/client/charview.h:126` | neutral |
 | 1 | `which` | `app/client/charview.h:126` | neutral |
 | 1 | `Unknown_67C200` | `app/client/charview.h:126` | untagged neutral name |
@@ -4026,7 +4022,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_514220` | `app/client/mainview.cpp:2204` | untagged neutral name |
 | 1 | `Unknown_514400` | `app/client/mainview.cpp:2267` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/mainview.cpp:2269` | untagged neutral name |
-| 1 | `Unknown_514450` | `app/client/mainview.cpp:2277` | untagged neutral name |
 | 1 | `_UnknownDopplerFlag` | `app/client/mainview.cpp:2316` | untagged neutral name |
 | 1 | `arg` | `app/client/mainview.cpp:2365` | neutral: parameter of MainViewClass::On_Focus |
 | 1 | `mainview_orbital_callback.h` | `app/client/mainview_orbital_callback.h:5` | provisional, after the class it declares |
@@ -4310,7 +4305,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1020` | `app/client/personality.h:72` | neutral (D10) |
 | 1 | `Unknown_791310Class` | `app/client/personality.h:94` | neutral (D10) |
 | 1 | `Unknown_7917B0` | `app/client/personality.h:99` | neutral: neutral (D10); original is unused, pointer type inferred from client 0x791486 |
-| 1 | `Unknown_790C70` | `app/client/personality.h:116` | neutral (D10) |
 | 1 | `Unknown_790DE0` | `app/client/personality.h:120` | neutral: neutral (D10) |
 | 1 | `Unknown_790940` | `app/client/personality.h:129` | neutral (D10) |
 | 1 | `Unknown04` | `app/client/pip_scene.cpp:14` | untagged neutral name |
@@ -5066,7 +5060,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:1295` | untagged neutral name |
 | 1 | `Unknown6C` | `app/client/sclient.cpp:1301` | untagged neutral name |
 | 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:1314` | untagged neutral name |
-| 1 | `Unknown_750B30` | `app/client/sclient.cpp:1315` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_744C10` | `app/client/sclient.cpp:2064` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_78` | `app/client/sclient.cpp:2071` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_744E50` | `app/client/sclient.cpp:2088` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
@@ -5362,7 +5355,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74FEC0` | `app/client/sclient.h:144` | untagged neutral name |
 | 1 | `Unknown_750210` | `app/client/sclient.h:145` | untagged neutral name |
 | 1 | `Unknown_750260` | `app/client/sclient.h:146` | untagged neutral name |
-| 1 | `Unknown_750B30` | `app/client/sclient.h:147` | untagged neutral name |
 | 1 | `text` | `app/client/sclient.h:148` | what it does with them |
 | 1 | `type` | `app/client/sclient.h:148` | what it does with them |
 | 1 | `value` | `app/client/sclient.h:148` | what it does with them |
@@ -5618,7 +5610,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `fy` | `app/client/sclient_views.h:594` | neutral |
 | 1 | `Unknown_512B10` | `app/client/sclient_views.h:594` | untagged neutral name |
 | 1 | `Unknown_514400` | `app/client/sclient_views.h:597` | untagged neutral name |
-| 1 | `Unknown_514450` | `app/client/sclient_views.h:598` | untagged neutral name |
 | 1 | `Unknown144` | `app/client/sclient_views.h:630` | untagged neutral name |
 | 1 | `Unknown164` | `app/client/sclient_views.h:632` | untagged neutral name |
 | 1 | `Unknown168` | `app/client/sclient_views.h:633` | untagged neutral name |
@@ -5703,7 +5694,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownAC` | `app/client/scriptedmovie.cpp:856` | untagged neutral name |
 | 1 | `on` | `app/client/scriptedmovie.cpp:875` | neutral: parameter of ScriptedMovieViewClass::On_Focus |
 | 1 | `Unknown_04` | `app/client/scriptedmovie.cpp:879` | untagged neutral name |
-| 1 | `Unknown_802900` | `app/client/scriptedmovie.cpp:880` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/scriptedmovie.cpp:916` | untagged neutral name |
 | 1 | `Unknown_8027C0` | `app/client/scriptedmovie.cpp:968` | untagged neutral name |
 | 1 | `Unknown_802930` | `app/client/scriptedmovie.cpp:1006` | untagged neutral name |
@@ -5771,7 +5761,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_803310` | `app/client/scriptedmovie.h:73` | untagged neutral name |
 | 1 | `Unknown_802B20` | `app/client/scriptedmovie.h:74` | untagged neutral name |
 | 1 | `on` | `app/client/scriptedmovie.h:77` | neutral: parameter of On_Focus |
-| 1 | `Unknown_802900` | `app/client/scriptedmovie.h:78` | untagged neutral name |
 | 1 | `arg` | `app/client/scriptedmovie.h:79` | neutral |
 | 1 | `Unknown_802AD0` | `app/client/scriptedmovie.h:79` | untagged neutral name |
 | 1 | `Unknown_802D30` | `app/client/scriptedmovie.h:80` | untagged neutral name |
@@ -7027,7 +7016,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54B140` | `app/client/ui_attrb_skills.cpp:203` | untagged neutral name |
 | 1 | `Unknown_54ABE0` | `app/client/ui_attrb_skills.cpp:204` | untagged neutral name |
 | 1 | `Unknown_54AB20` | `app/client/ui_attrb_skills.cpp:207` | untagged neutral name |
-| 1 | `Unknown_54A860` | `app/client/ui_attrb_skills.cpp:228` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/ui_attrb_skills.cpp:242` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_attrb_skills.cpp:243` | untagged neutral name |
 | 1 | `Unknown_54B400` | `app/client/ui_attrb_skills.cpp:278` | untagged neutral name |
@@ -7054,8 +7042,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `view` | `app/client/ui_attrb_skills.h:29` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_attrb_skills.h:29` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_attrb_skills.h:30` | neutral: parameter of Update_Skill_Points |
-| 1 | `skill` | `app/client/ui_attrb_skills.h:31` | neutral |
-| 1 | `Unknown_54A860` | `app/client/ui_attrb_skills.h:31` | untagged neutral name |
 | 1 | `Unknown_54A900` | `app/client/ui_attrb_skills.h:32` | untagged neutral name |
 | 1 | `Unknown_54AB20` | `app/client/ui_attrb_skills.h:33` | untagged neutral name |
 | 1 | `Unknown_54ABE0` | `app/client/ui_attrb_skills.h:34` | untagged neutral name |
@@ -7374,7 +7360,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown266` | `app/client/ui_chat_panel.cpp:234` | untagged neutral name |
 | 1 | `Unknown267` | `app/client/ui_chat_panel.cpp:235` | untagged neutral name |
 | 1 | `Unknown158` | `app/client/ui_chat_panel.cpp:241` | untagged neutral name |
-| 1 | `Unknown_568910` | `app/client/ui_chat_panel.cpp:266` | untagged neutral name |
 | 1 | `Unknown_56C6A0` | `app/client/ui_chat_panel.cpp:281` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/ui_chat_panel.cpp:286` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_chat_panel.cpp:453` | untagged neutral name |
@@ -7505,7 +7490,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_568690` | `app/client/ui_chat_panel.h:85` | neutral: parameter of Get_Options_Window |
 | 1 | `Unknown_5688E0` | `app/client/ui_chat_panel.h:86` | neutral: the callers pass the static string tables (was void **) |
 | 1 | `list` | `app/client/ui_chat_panel.h:86` | neutral: parameter of Unknown_5688E0 |
-| 1 | `Unknown_568910` | `app/client/ui_chat_panel.h:87` | untagged neutral name |
 | 1 | `Unknown_568950` | `app/client/ui_chat_panel.h:88` | untagged neutral name |
 | 1 | `index` | `app/client/ui_chat_panel.h:89` | neutral |
 | 1 | `Unknown_5689D0` | `app/client/ui_chat_panel.h:89` | untagged neutral name |
@@ -12714,7 +12698,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `DialogBoxInterface::Unknown_5896C0` | `app/client/unknown_msgbox.cpp:419` | neutral |
 | 1 | `DialogBoxInterface::Unknown_5898F0` | `app/client/unknown_msgbox.cpp:446` | neutral |
 | 1 | `unknown_msgbox.h` | `app/client/unknown_msgbox.h:3` | named after unknown_msgbox.cpp, whose name is provisional |
-| 1 | `Unknown_790C70` | `app/client/unknown_personality_manager.cpp:22` | untagged neutral name |
 | 1 | `Unknown_790940` | `app/client/unknown_personality_manager.cpp:31` | untagged neutral name |
 | 1 | `Unknown_BE8570` | `app/client/unknown_phoneme.cpp:57` | neutral (D10) |
 | 1 | `Unknown_791310Class` | `app/client/unknown_phoneme.cpp:66` | untagged neutral name |
@@ -16890,6 +16873,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `type` | `app/client/charview.h:115` | as 0x67AB20's |
 | 2 | `type` | `app/client/charview.h:116` | as 0x67AB20's |
 | 2 | `type` | `app/client/charview.h:117` | as 0x67AB20's |
+| 2 | `Remove_Scene_Lights` | `app/client/charview.h:124` | builder; was Unknown_67B750 |
+| 2 | `Remove_Platform_Lights` | `app/client/charview.h:125` | builder; was Unknown_67BB90 |
 | 2 | `size` | `app/client/charview.h:126` | builder: the FAIL_IF's |
 | 2 | `size` | `app/client/charview.h:127` | builder: the FAIL_IF's |
 | 2 | `type` | `app/client/charview.h:138` | 0x67AB20's G_ASSERT 'ViewRObjs[type]' |
@@ -19844,6 +19829,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Filename` | `app/client/personality.h:86` | what it holds |
 | 2 | `Name` | `app/client/personality.h:87` | what it holds |
 | 2 | `Data` | `app/client/personality.h:89` | what it holds |
+| 2 | `Clear_Personalities` | `app/client/personality.h:116` | builder; was Unknown_790C70 |
 | 2 | `index` | `app/client/personality.h:117` | builder: parameter of Get_Entry |
 | 2 | `index` | `app/client/personality.h:120` | builder: parameter of Unknown_790DE0 |
 | 2 | `Personalities` | `app/client/personality.h:125` | what it holds |
@@ -20361,7 +20347,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `type` | `app/client/sclient.h:131` | builder: parameter of Unknown_74EB00 |
 | 2 | `id` | `app/client/sclient.h:131` | builder: parameter of Unknown_74EB00 |
 | 2 | `reset` | `app/client/sclient.h:146` | true sets every sample name to NONE |
-| 2 | `elevation` | `app/client/sclient.h:147` | what SectorSoundClass::Update compares with the ini's MaxElevation |
+| 2 | `Update_Sector_Sound` | `app/client/sclient.h:147` | builder; was Unknown_750B30 |
+| 2 | `elevation` | `app/client/sclient.h:147` | builder: parameter of Update_Sector_Sound |
 | 2 | `Get_Avatar_Description` | `app/client/sclient.h:151` | builder: what it returns |
 | 2 | `GadgetList` | `app/client/sclient.h:159` | builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278 |
 | 2 | `ChatPanel` | `app/client/sclient.h:160` | d24: its file's |
@@ -20453,6 +20440,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mode` | `app/client/sclient_views.h:573` | builder: parameter of Set_Debris_Mode |
 | 2 | `newmode` | `app/client/sclient_views.h:593` | builder: parameter of On_View_Mode_Changed |
 | 2 | `oldmode` | `app/client/sclient_views.h:593` | builder: parameter of On_View_Mode_Changed |
+| 2 | `Set_Land_Dirty` | `app/client/sclient_views.h:598` | builder; was Unknown_514450 |
 | 2 | `Set_Render_Stars` | `app/client/sclient_views.h:599` | builder |
 | 2 | `onoff` | `app/client/sclient_views.h:599` | builder: parameter of Set_Render_Stars |
 | 2 | `GraphicsDefault` | `app/client/sclient_views.h:600` | its option's |
@@ -20539,6 +20527,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Client` | `app/client/scriptedmovie.h:71` | builder: the assert's |
 | 2 | `time` | `app/client/scriptedmovie.h:75` | builder: parameter of Update_Ambient_Light |
 | 2 | `time` | `app/client/scriptedmovie.h:76` | builder: parameter of Update_Fog |
+| 2 | `Set_Done` | `app/client/scriptedmovie.h:78` | builder; was Unknown_802900 |
 | 2 | `filename` | `app/client/scriptedmovie.h:80` | the assert's |
 | 2 | `Attach_Camera` | `app/client/scriptedmovie.h:84` | the user error's 'Attach_Camera' |
 | 2 | `Attach_To_Bone` | `app/client/scriptedmovie.h:85` | the user error's 'Attach_To_Bone' |
@@ -21190,6 +21179,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
 | 2 | `avatar` | `app/client/ui_attrb_skills.cpp:591` | builder: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id) |
 | 2 | `Process_Input` | `app/client/ui_attrb_skills.h:28` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `Select_Skill` | `app/client/ui_attrb_skills.h:31` | builder; was Unknown_54A860 |
+| 2 | `skill` | `app/client/ui_attrb_skills.h:31` | builder: parameter of Select_Skill |
 | 2 | `UnknownC0` | `app/client/ui_attrb_skills.h:46` | builder |
 | 2 | `UnknownFC` | `app/client/ui_attrb_skills.h:58` | builder |
 | 2 | `UIAvatarCustEnvMaps` | `app/client/ui_avatar_cust.cpp:237` | builder: as ui_avatr.cpp's table of the same values; not read in this file |
@@ -21658,6 +21649,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Reply_Target` | `app/client/ui_chat_panel.h:67` | builder: names the +0x188 entry 'index' the reply target ('To %s:'); was Unknown_565C40 |
 | 2 | `index` | `app/client/ui_chat_panel.h:67` | builder: parameter of Set_Reply_Target |
 | 2 | `Get_Options_Window` | `app/client/ui_chat_panel.h:85` | builder; was Unknown_694AA0: the thunk slot 0x40D012 misses it |
+| 2 | `Release_Active_Combo` | `app/client/ui_chat_panel.h:87` | builder; was Unknown_568910 |
 | 2 | `Set_Lag_Flag` | `app/client/ui_chat_panel.h:93` | builder: the lag flag Do_Frame passes when it changes; was Unknown_56BA40 |
 | 2 | `on` | `app/client/ui_chat_panel.h:93` | builder: parameter of Set_Lag_Flag |
 | 2 | `chat_int` | `app/client/ui_chat_panel.h:101` | builder: the FAIL_IF's |
