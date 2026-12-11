@@ -591,7 +591,7 @@ void AttributeSkillsInterface::Unknown_54B400()
 	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
-		((SkillInfoPanelInterface *)UnknownFC.Peek())->Unknown_548D60(Get_Skill_Data(), Get_Skill_Data()->Unknown_6A7A00(SelectedSkill), index);
+		UnknownFC->Unknown_548D60(Get_Skill_Data(), Get_Skill_Data()->Unknown_6A7A00(SelectedSkill), index);
 	}
 }
 
