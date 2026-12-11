@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4919 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6010 | 25 |
-| 2 | one namer's description of what it is or does | 13819 | 2929 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16227 | 4214 |
+| 3 | two models agree, and the name follows the conventions | 6012 | 25 |
+| 2 | one namer's description of what it is or does | 13818 | 2929 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16226 | 4214 |
 
 ## For review (score 3 and below)
 
@@ -4472,7 +4472,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `arg` | `app/client/radar_system.h:49` | neutral: parameter of Clear_Paths |
 | 1 | `Unknown_7BD980` | `app/client/radar_system.h:50` | untagged neutral name |
 | 1 | `Unknown_7BCA70` | `app/client/radar_system.h:52` | neutral: the radar's per-frame update, the name not shown |
-| 1 | `Unknown_7BDD50` | `app/client/radar_system.h:59` | neutral: as 0x7BCA70's; was entry |
 | 1 | `Unknown4C` | `app/client/radar_system.h:68` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/radar_system_data_cache.cpp:30` | untagged neutral name |
 | 1 | `Unknown_831F90` | `app/client/radar_system_data_cache.cpp:184` | untagged neutral name |
@@ -20029,7 +20028,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `starmap` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
 | 2 | `scene` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
 | 2 | `hover` | `app/client/radar_system.h:56` | builder: parameter of Set_Hover |
-| 2 | `data_cache` | `app/client/radar_system.h:59` | builder: parameter of Unknown_7BDD50 |
 | 2 | `scene` | `app/client/radar_system.h:59` | builder: parameter of Unknown_7BDD50 |
 | 2 | `Hover` | `app/client/radar_system.h:62` | 0x7BD860 sets it |
 | 2 | `Target` | `app/client/radar_system.h:63` | 0x7BD6E0 sets it |
@@ -31965,6 +31963,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `data_cache` | `app/client/radar_system.h:57` | agree: parameter of Should_Show_In_Gutter |
 | 3 | `Should_Show_On_Starmap` | `app/client/radar_system.h:58` | agree qwen+sonnet; was Unknown_7BDC70: as the gutter's Update |
 | 3 | `data_cache` | `app/client/radar_system.h:58` | agree: parameter of Should_Show_On_Starmap |
+| 3 | `Unknown_7BDD50` | `app/client/radar_system.h:59` | agree qwen+sonnet; was entry: as 0x7BCA70's |
+| 3 | `data_cache` | `app/client/radar_system.h:59` | agree: parameter of Unknown_7BDD50 |
 | 3 | `ScanRange` | `app/client/radar_system.h:66` | agree qwen+sonnet: what it holds |
 | 3 | `ShowObjectNames` | `app/client/radar_system.h:69` | agree qwen+sonnet; was Unknown4D |
 | 3 | `RadarSystemDataCacheClass` | `app/client/radar_system_data_cache.h:26` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for radar_system_data_cache.cpp |

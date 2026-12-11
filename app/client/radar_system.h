@@ -56,7 +56,7 @@ public:
 	void Set_Hover(ClientObjectClass *hover);		// 0x7BD860  // NAME 3 agree qwen+sonnet [hover 2 builder]; was Unknown_7BD860: what it sets
 	bool Should_Show_In_Gutter(RadarSystemDataCacheClass &data_cache);	// 0x7BDBF0: shows in the gutter  // NAME 3 agree qwen+sonnet [data_cache 3 agree]; was Unknown_7BDBF0: as the gutter's Update
 	bool Should_Show_On_Starmap(RadarSystemDataCacheClass &data_cache);	// 0x7BDC70: shows on the starmap  // NAME 3 agree qwen+sonnet [data_cache 3 agree]; was Unknown_7BDC70: as the gutter's Update
-	void Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<SceneClass> &scene);	// 0x7BDD50  // NAME 1 neutral [data_cache 2, scene 2]: as 0x7BCA70's; was entry
+	void Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<SceneClass> &scene);	// 0x7BDD50  // NAME 3 agree qwen+sonnet [data_cache 3, scene 2]; was entry: as 0x7BCA70's
 
 	SpaceClientClass *Client;									// +0x00 (the G_ASSERT's name)
 	RadarSystemWatchClass Hover;						// +0x04  // NAME 2: 0x7BD860 sets it
