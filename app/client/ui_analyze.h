@@ -3,13 +3,16 @@
 #ifndef UI_ANALYZE_H  // NAME 1 [ui_analyze.h]: provisional header name for ui_analyze.cpp
 #define UI_ANALYZE_H
 
-#include "sclient.h"
+#include "ui_mesh_interface.h"
+#include "gd_uimesh.h"
 #include "layer.h"
 #include "ui_inv.h"		// UIInvRobjStripClass, the strips of slots
 #include "..\..\wwlib\ref_ptr.h"
 
 class StarbaseViewClass;		// sbaseview.cpp's starbase view (+0xD0)
 class UIMeshBttnClass;	// gd_uimesh.h's (+0xE0)
+class AuxDataClass;			// auxdata.h (+0x10C)
+class RObjInventoryInterface;	// ui_inv.h (+0x0D4..+0x0DC)
 
 
 #ifndef ENB_UI_STATE_ENUM	// UI_CLOSED / UI_OPEN: also ui_manu.h / ui_analyze.h (sbaseview.cpp includes both)
