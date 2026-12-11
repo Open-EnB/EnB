@@ -199,6 +199,7 @@ public:
 	Vector3 Unknown4B0[2];								// +0x4B0 (0.5, 0.5, 1)
 	Vector3 Unknown4C8;									// +0x4C8 (Unknown_04: the colour at 0xBE6018)
 	Vector3 TargetGlowColor;									// +0x4D4 (likewise)	// NAME 3 agree qwen+sonnet; was Unknown4D4
+	static Vector3 Glow_Colors[3];								// 0xBE6018: the three glow colours (a class static: its initialiser 0x67C3C0 stands behind Unknown_67C380, after its first use in the constructor)  // NAME 3 agree qwen+sonnet; was Unknown_BE6018: neutral (D10)
 	std::queue<std::string> DialogQueue;					// +0x4E0 (the destructor pops it)	// NAME 3 agree qwen+sonnet; was Unknown4E0
 	CharacterViewSoundClass DialogSound;					// +0x510	// NAME 3 agree qwen+sonnet; was Unknown510
 };
