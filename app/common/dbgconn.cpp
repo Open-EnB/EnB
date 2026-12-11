@@ -18,7 +18,7 @@ static FILE *Open_Log(const char *name)	// device (D302): inline-helper, holds 0
 {
 	const char *directory = Get_Log_Directory();
 	char path[256];
-	struct _stat info;
+	struct _stat info;	// NAME 2 builder: the probed log file's status
 	for (int i = 0; i < 1000; i++) {
 		sprintf(path, "%s\\%s-%03d.%s", directory, name, i, "log");
 		if (_stat(path, &info) == -1) {

@@ -178,7 +178,7 @@ void DependentSelectorClass::Select(const std::vector<float> &chances, std::vect
 	if (total < 1.0f) {
 		total = 1.0f;
 	}
-	float roll = Random(0, (int)(total * 100000.0f)) / 100000.0f;
+	float roll = Random(0, (int)(total * 100000.0f)) / 100000.0f;	// NAME 2 builder
 	for (i = 0; i < chances.size(); i++) {
 		if ((roll -= chances[i]) < 0.0f) {
 			selected.push_back(i);
