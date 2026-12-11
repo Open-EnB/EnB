@@ -123,7 +123,7 @@ void DynamicWindowClass::Layout_Size(const Vector2 &size)
 {
 	BackgroundDynamicWindow::Layout(Vector2(0.0f, 0.0f), size);
 }
-
+static const float WINDOW_MARGIN = 5.0f;	// 0xAED3F8: the object's .rdata before its vtables, read by Set_Center  // NAME 2 builder
 void DynamicWindowClass::Set_Center(Vector2 &center)
 {
 	if (Is_Modified()) {
@@ -136,10 +136,10 @@ void DynamicWindowClass::Set_Center(Vector2 &center)
 	position.Y += size.Y * 0.5f;
 
 	static Vector2 screen_size(640.0f, 480.0f);
-	static float left = 5.0f - screen_size.X * 0.5f;
-	static float right = screen_size.X * 0.5f - 5.0f;
-	static float top = screen_size.Y * 0.5f - 5.0f;
-	static float bottom = 5.0f - screen_size.Y * 0.5f;
+	static float left = WINDOW_MARGIN - screen_size.X * 0.5f;
+	static float right = screen_size.X * 0.5f - WINDOW_MARGIN;
+	static float top = screen_size.Y * 0.5f - WINDOW_MARGIN;
+	static float bottom = WINDOW_MARGIN - screen_size.Y * 0.5f;
 
 	if (position.X < left) {
 		position.X = left;
