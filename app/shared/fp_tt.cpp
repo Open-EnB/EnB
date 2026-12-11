@@ -75,9 +75,9 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 	bool positive;
 	switch (AvoidState) {
 		case 0: {
-			float c = MaxYawCos;
-			float s = MaxYawSin;
-			aligned = heading.Rotate_Towards_Vector(dir, s, c, positive);
+			float yaw_cos = MaxYawCos;	// NAME 2 builder: the turn limit's cosine, read once for case 0's turn
+			float yaw_sin = MaxYawSin;	// NAME 2 builder: the turn limit's sine, read once for case 0's turn
+			aligned = heading.Rotate_Towards_Vector(dir, yaw_sin, yaw_cos, positive);
 			if (aligned) {
 				Unknown39 = false;
 				yaw = 0.0f;
