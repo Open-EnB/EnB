@@ -9,10 +9,6 @@
 // (0x4BC260, E&B's message reporter for the defaults loader's missing-file message: udpreplay.cpp's,
 // since clienttest links the real one from app.lib's message.obj)
 
-// 0x4BE9D0: a name turned into another (kv_util.cpp's run)
-std::string Unknown_4BE9D0(const char *name)
-{
-	return std::string(name);
-}
+// (0x4BE9D0: avatar_desc.cpp defines it, linked from there)
 
 // (the key/value encoder's typed adds are KVEncoderBaseClass::Add_Pointer, a member template in kv_encoder_base.h: no stand-in)
