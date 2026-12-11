@@ -68,7 +68,12 @@ public:
 // NAME 2: ours (VIDTEST's land, functional): the grid clamped at the edges, world coordinates
 	int						Get_Size(void) const					{ return Size; }	// NAME 3 agree qwen+sonnet
 	float						Get_Spacing(void) const				{ return Spacing.X; }  // NAME 2 builder
-	Vector3					Get_Spacing_Vector(void) const				{ return Spacing; }	// NAME 3 agree qwen+sonnet; was Get_Scale: returned by value (LandClass 0x46F120 copies it: a 12-byte slot, X read; Update_Patches 0x46B3C0 reads it per expression)
+	Vector3					Get_Spacing_Vector(void) const	// NAME 3 agree qwen+sonnet; was Get_Scale: returned by value (LandClass 0x46F120 copies it: a 12-byte slot, X read; Update_Patches 0x46B3C0 reads it per expression)
+	{
+		Vector3 scale;	// NAME 2: the returned copy of the field spacing
+		scale = Spacing;
+		return scale;
+	}
 	float						Get_Extent(void) const				{ return Spacing.X * Size; }  // NAME 2 builder
 	float						Get_Vertex_Height(int i, int j) const;
 	Vector3					Get_Vertex(int i, int j) const;
