@@ -63,7 +63,7 @@ void InterfaceSceneClass::Render_With_PIP_Scenes(const RefCountPtr<CameraClass> 
 	InsideSortListRender = false;
 	WW3D::Render(this, camera.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
 	InsideSortListRender = true;
-	RefCountPtr<SceneClass> scene = Create_Peek((SceneClass *)this);
+	RefCountPtr<SimpleSceneClass> scene = Create_Peek((SimpleSceneClass *)this);
 	SSL->Render(scene, camera);
 	WW3D::Reset_Current_Static_Sort_Lists_To_Default();
 	InsideRenderWithPIPScenes = false;

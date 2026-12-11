@@ -238,7 +238,7 @@ void InterfaceStaticSortListClass::Add_To_List(RenderObjClass *robj, unsigned in
 	LastInterface->Add_To_List(robj, sort_level);
 }
 
-void InterfaceStaticSortListClass::Render(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera)
+void InterfaceStaticSortListClass::Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera)
 {
 	for (std::vector<RefCountPtr<InterfaceRenderClass> >::iterator it = InterfaceVector.begin(); it != InterfaceVector.end(); ++it) {
 		(*it)->Render(scene, camera);
@@ -649,7 +649,7 @@ InterfaceMemberClass *InterfaceStaticSortListClass::Find_Interface(RenderObjClas
 
 
 
-void PIPSceneStruct::Render(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera)
+void PIPSceneStruct::Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera)
 {
 	PredictiveLODOptimizerClass::Clear();
 	Scene->Visibility_Check(Camera.Peek());
@@ -681,7 +681,7 @@ void InterfaceRenderClass::Add_To_List(RenderObjClass *robj, unsigned int sort_l
 }
 
 // 0x6DC8F0
-void InterfaceRenderClass::Render(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera)
+void InterfaceRenderClass::Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera)
 {
 	if (!PIPScenes.empty()) {
 		int max_sort = MaxSortLevel;
