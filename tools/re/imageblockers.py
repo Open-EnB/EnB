@@ -18,7 +18,9 @@ Columns: client address, kind, unit (our object, else app-functions.json's file)
 delta (our extent - the client's), level (our displacement against the client at the anchor at or before the
 address: textwalk's anchors, the pairs whose order agrees), thunks (client / ours), the not-exact marker's residue
 (not-exact.md: `res N`, `residue N`, `N masked rows`) or attempts.csv's, and the newest attempts.csv row when parked
-or blocked. The summary reconciles the deltas with the app region's size difference."""
+or blocked, and for `extra` / `thunk` rows their callers in ours (each `call rel32` to the function or a thunk of
+it, as name@client address): an `extra` row stands at its first caller's client address, with that caller's
+residue and parked row (the function that calls the inline out of line). The summary reconciles the deltas with the app region's size difference."""
 import argparse
 import bisect
 import collections
@@ -26,6 +28,7 @@ import difflib
 import json
 import os
 import re
+import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,7 +46,7 @@ NAMED = re.compile(r'Unknown_([0-9A-Fa-f]{6})(?![0-9A-Za-z])')
 
 Row = collections.namedtuple('Row', 'start extent size thunks name unit')
 COLUMNS = ('client', 'kind', 'unit', 'name', 'client_extent', 'client_size', 'our_extent', 'our_size', 'delta', 'level',
-           'client_thunks', 'our_thunks', 'ours', 'residue', 'parked')
+           'client_thunks', 'our_thunks', 'ours', 'residue', 'parked', 'callers')
 
 
 def match(crows, orows, pairs):
@@ -111,11 +114,13 @@ def match(crows, orows, pairs):
             [(key, y) for key, y in left_o if y.start not in taken])
 
 
-def find_blockers(crows, orows, pairs, start_disp, exact, residue=None, parked=None, include_exact=False):
+def find_blockers(crows, orows, pairs, start_disp, exact, residue=None, parked=None, include_exact=False, callers=None):
     """(blocker rows as dicts sorted by client address, stats). crows / orows: Row lists of the two app regions;
     pairs {client start: our start}; start_disp: our first app slot - the client's; exact: the client's byte-exact
-    starts; residue / parked: {client start: text}."""
-    residue, parked = residue or {}, parked or {}
+    starts; residue / parked: {client start: text}; callers {our start: [our caller starts]}: an `extra` or `thunk`
+    row lists its callers, and an `extra` one takes the client address of its first caller the client has (the
+    function that calls the inline out of line), with that caller's residue and parked row."""
+    residue, parked, callers = residue or {}, parked or {}, callers or {}
     anchors = textwalk.anchors_of(sorted(pairs.items()))
     akeys = [cv for cv, _ in anchors]
 
@@ -157,6 +162,18 @@ def find_blockers(crows, orows, pairs, start_disp, exact, residue=None, parked=N
             if not include_exact:
                 continue
         add(c.start, 'missing', c, None, c.unit, c.name)
+    to_client = {o.start: c.start for c, o, _how in matched}
+    oname = {r.start: r.name for r in orows}
+    for r in rows:
+        r['callers'] = ''
+        if r['kind'] not in ('extra', 'thunk') or r['ours'] is None:
+            continue
+        cs = sorted(set(callers.get(r['ours'], [])), key=lambda ov: (to_client.get(ov) is None, to_client.get(ov, ov)))
+        r['callers'] = ' '.join('%s@%s' % (oname.get(ov) or '?', '%X' % to_client[ov] if ov in to_client else 'ours %X' % ov)
+                                for ov in cs)
+        if r['kind'] == 'extra' and cs and cs[0] in to_client:
+            cv = to_client[cs[0]]
+            r.update(client=cv, level=level(cv), residue=residue.get(cv, ''), parked=parked.get(cv, ''))
     rows.sort(key=lambda r: (r['client'], r['approx'], r['ours'] or 0))
     st['region'] = sum(r.extent for r in orows) - sum(r.extent for r in crows)
     st['delta listed'] = sum(r['delta'] for r in rows if not r['exact'])
@@ -185,10 +202,10 @@ def marker_residues(path, names):
         cells = [x.strip() for x in line.strip().strip('|').split(' | ')]
         if len(cells) < 4:
             continue
-        where, func, text = cells[0].strip('`'), cells[1].strip('`'), cells[3]
+        where, func, form, text = cells[0].strip('`'), cells[1].strip('`'), cells[2], cells[3]
         m = RES.search(text)
         note = ('res %s ' % (m.group(1) or m.group(2)) if m else '') + where
-        vas = [int(a, 16) for a in ADDR.findall(text)] or by_name.get(func, [])
+        vas = [int(a, 16) for a in ADDR.findall(text)][:None if form == 'marker' else 1] or by_name.get(func, [])
         for va in vas:
             out.setdefault(va, note)
     return out
@@ -215,16 +232,51 @@ def attempt_notes():
 
 
 def side_rows(side, units):
+    """Row per contribution; a start without a unit of its own takes the one of the nearest start before it that has
+    one (~unit)."""
     ext = textwalk.extents(side.body, side.ts, side.starts, side.app, side.lib)
-    return [Row(a, e, s, side.thunks.get(a, 0), textwalk.first_name(side, a, 200), side.obj.get(a) or units.get(a, ''))
-            for a, e, s in ext]
+    known = dict(units)
+    known.update(side.obj)
+    keys = sorted(known)
+    out = []
+    for a, e, s in ext:
+        u = known.get(a, '')
+        if not u:
+            i = bisect.bisect_right(keys, a) - 1
+            u = '~' + known[keys[i]] if i >= 0 else ''
+        out.append(Row(a, e, s, side.thunks.get(a, 0), textwalk.first_name(side, a, 200), u))
+    return out
+
+
+def call_sites(body, base, lo, hi, starts, targets, table=()):
+    """{target: [caller start]}: each `call rel32` (E8) in [lo, hi) whose destination is a target or a thunk of the
+    table [(thunk, target)] that jumps to one; the caller is the start at or before the call."""
+    via = collections.defaultdict(set)
+    for t in targets:
+        via[t].add(t)
+    for th, t in table:
+        if t in via:
+            via[th].add(t)
+    ss = sorted(starts)
+    out = collections.defaultdict(list)
+    for m in re.finditer(b'\xE8', body[lo - base:hi - base]):
+        at = lo + m.start()
+        if at + 5 > hi:
+            break
+        dest = (at + 5 + struct.unpack_from('<i', body, at - base + 1)[0]) & 0xFFFFFFFF
+        for t in via.get(dest, ()):
+            i = bisect.bisect_right(ss, at) - 1
+            if i >= 0 and ss[i] != t:
+                out[t].append(ss[i])
+    return out
 
 
 def fmt(r):
-    return '%s%06X\t%s\t%s\t%s\t%d\t%d\t%d\t%d\t%+d\t%+d\t%d\t%d\t%s\t%s\t%s' % (
+    return '%s%06X\t%s\t%s\t%s\t%d\t%d\t%d\t%d\t%+d\t%+d\t%d\t%d\t%s\t%s\t%s\t%s' % (
         '~' if r['approx'] else '', r['client'], r['kind'] + (' (exact)' if r['exact'] else ''), r['unit'], r['name'],
         r['client_extent'], r['client_size'], r['our_extent'], r['our_size'], r['delta'], r['level'],
-        r['client_thunks'], r['our_thunks'], '%X' % r['ours'] if r['ours'] else '', r['residue'], r['parked'])
+        r['client_thunks'], r['our_thunks'], '%X' % r['ours'] if r['ours'] else '', r['residue'], r['parked'],
+        r.get('callers', ''))
 
 
 def main(argv=None):
@@ -250,6 +302,9 @@ def main(argv=None):
     res, park = attempt_notes()
     res.update(marker_residues(os.path.join(DATA, 'not-exact.md'), names))
     rows, st = find_blockers(crows, orows, pairs, o.app - c.app, exact, res, park, a.all)
+    want = {r['ours'] for r in rows if r['kind'] in ('extra', 'thunk') and r['ours']}
+    cs = call_sites(o.body, o.ts, o.app, o.lib, [r.start for r in orows], want, o.table)
+    rows, st = find_blockers(crows, orows, pairs, o.app - c.app, exact, res, park, a.all, cs)
     kinds = collections.Counter(r['kind'] for r in rows if not r['exact'])
     print('blockers %d (%s); delta %+d bytes; parked %d; with a marker or residue %d' % (
         sum(kinds.values()), ', '.join('%s %d' % kv for kv in sorted(kinds.items())), st['delta listed'],

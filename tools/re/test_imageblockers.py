@@ -84,5 +84,27 @@ class Blockers(unittest.TestCase):
         self.assertEqual(got, {0x401000: 'res 46 app/a.cpp:5', 0x402000: 'res 21 app/b.cpp:9'})
 
 
+class Callers(unittest.TestCase):
+    def test_call_sites(self):
+        import struct
+        base = 0x1000
+        body = bytearray(b'\xCC' * 0x80)
+
+        def call(at, dest):
+            body[at - base] = 0xE8
+            struct.pack_into('<i', body, at - base + 1, dest - (at + 5))
+        call(0x1004, 0x1060)                                   # f (0x1000) calls the inline 0x1060 directly
+        call(0x1024, 0x1040)                                   # g (0x1020) through its thunk 0x1040
+        call(0x102A, 0x1070)                                   # g calls something else
+        body[0x1040 - base] = 0xE9                             # the thunk table's jmp (not a call)
+        got = B.call_sites(bytes(body), base, base, base + 0x80, [0x1000, 0x1020, 0x1040], [0x1060], [(0x1040, 0x1060)])
+        self.assertEqual(dict(got), {0x1060: [0x1000, 0x1020]})
+
+    def test_extra_takes_its_caller(self):
+        rows, _ = B.find_blockers(client(), ours(), PAIRS, 0, EXACT, {0x11E0: 'res 3'}, {}, False, {0x1240: [0x11E0]})
+        x = [r for r in rows if r['kind'] == 'extra'][0]
+        self.assertEqual((x['client'], x['approx'], x['residue'], x['callers']), (0x11E0, True, 'res 3', 'f@11E0'))
+
+
 if __name__ == '__main__':
     unittest.main()
