@@ -2395,6 +2395,9 @@
 "__splitpath": [
 "0xA28CFD"
 ],
+"__stat": [
+"0xA2AEAD"
+],
 "__strdup": [
 "0xA2BA1C"
 ],
@@ -2403,9 +2406,6 @@
 ],
 "__strlwr": [
 "0xA27F25"
-],
-"__strnicmp": [
-"0xA3EE70"
 ],
 "__vsnprintf": [
 "0xA28477"
@@ -2589,9 +2589,6 @@
 ],
 "_sscanf": [
 "0xA28059"
-],
-"_stat": [
-"0xA2AEAD"
 ],
 "_strchr": [
 "0xA26EA0"
@@ -4066,8 +4063,10 @@
 "0xB04F84"
 ],
 "data:__real@4@3feea7c5ac0000000000": [
-"0xAEA9E0",
 "0xB0C158"
+],
+"data:__real@4@3feea7c5ac471b478800": [
+"0xAEA9E0"
 ],
 "data:__real@4@3fef8bcf650000000000": [
 "0xAFCEDC"
