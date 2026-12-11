@@ -267,9 +267,7 @@ int CordCon::Pending_Messages()
 	return total;
 }
 
-// 0x84FF70, NOT EXACT (residue 45): the client opens odd channels, the server even ones: the unused one
-// written least recently, the search going on from where it stopped after two more are made. The start code and dead test are the client's
-// (two movs, sete / test cl, 1 threaded on IsServer_'s flags); left: the client loads the channel base after the loop guard, strides i*4.
+// 0x84FF70: open the least recently written unused channel, odd for the client and even for the server.
 bool CordCon::openc(unsigned int *channel, int mode, int priority)
 {
 	WWPROFILE("CordCon::openc");
@@ -278,9 +276,11 @@ bool CordCon::openc(unsigned int *channel, int mode, int priority)
 	for (;;) {
 		int i;
 		int size = Channels_.size();
-		CordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {	// NAME 2 builder [channels]: the channel array
-			if (channels[i]->Mode == CordChannel::MODE_UNUSED) {
-				if (found <= -1 || (int)channels[i]->LastWrite < (int)channels[found]->LastWrite) {
+		for (i = start; i < size; i += 2) {
+			if (Channels_[i]->Mode == CordChannel::MODE_UNUSED) {
+				if (found <= -1) {
+					found = i;
+				} else if ((int)Channels_[i]->LastWrite < (int)Channels_[found]->LastWrite) {
 					found = i;
 				}
 			}
@@ -514,7 +514,7 @@ bool CordCon::close(bool now)
 
 
 
-// 0x850C70 NOT EXACT: frame (explain.py, 0x38 against 0x3C; behaviour the client's, FN 2026-12-04): the message in 200-byte records, one sequence number each.
+// 0x850C70: queue the message in 200-byte records with a sequence number for each.
 bool CordCon::write(int channel, unsigned int len, const void *data, int priority)
 {
 	WWPROFILE("CordCon::write");
@@ -547,9 +547,9 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 	// the source cursor is data + i * CORD_FRAGMENT_SIZE, strength-reduced: the client sets it in the loop's preheader (0x850DC7, after the zero-trip jle) and keeps it in a slot of its own, data's untouched
 	for (int i = 0; i < n; i++) {
 		m.Seq = c->NextSeq++;
-		unsigned int part = len;
-		if (n != 1 && (i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0)) {
-			part = CORD_FRAGMENT_SIZE;
+		unsigned int part;	// NAME 2 builder: bytes in this record
+		if (n == 1 || i != n - 1 || (part = len % CORD_FRAGMENT_SIZE) == 0) {
+			part = n == 1 ? len : CORD_FRAGMENT_SIZE;
 		}
 		m.Data = new unsigned char[part];
 		m.Length = part;
@@ -964,7 +964,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// device (D302): inline-helper, holds 0x8551F0 (no client address; without it residue 2 -> 31 written directly, 26 through a byte local or memcpy, either byte of the tail, N9 2026-12-05: attempts.py show 0x8551F0)  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
+inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// device (D302): inline-helper, holds 0x8551F0 (no client address; writing the quality byte directly changes the masked residue from 0 to 31)  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
 
 // 0x851AE0: process a received datagram, its acknowledgments and its message blocks.
 bit8 CordCon::handlePacket(unsigned char *data, int datalen)
@@ -2090,7 +2090,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT: order (masked residue 2, registers masked 0: after the inlined remove(k) the client reloads this before k; 31 with the quality byte written directly (`out[at++] = ...`), the client's inline budget then calls ArrayList::get out of line where ours inlines it; 49 before `bit8 any = FALSE;` after k and n, wlib's boolean). The quality byte goes through the byte Cord_Put (fb1's lead, 2026-12-04; a CordCon static member, cg1 2026-12-05). fb1's ten loop forms on the 2 rows: attempts.py show 0x8551F0
+// 0x8551F0: write the datagram header, quality byte, acknowledgments and resend requests.
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");
@@ -2133,7 +2133,8 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 			if (any) {
 				list[pos++] = ACK_THROUGH;
 				pos += Cord_Put(list + pos, (unsigned short)c->Index);
-				pos += Cord_Put(list + pos, (uint32)(c->Expected - 2));
+				unsigned char *sequence_out = list + pos;	// NAME 2 builder: ACK_THROUGH sequence field after the channel index
+				pos += Cord_Put(sequence_out, (uint32)(c->Expected - 2));
 				acks++;
 				entries++;
 			}
