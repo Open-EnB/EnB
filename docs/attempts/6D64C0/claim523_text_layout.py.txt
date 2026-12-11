@@ -1,0 +1,61 @@
+"""Reproduce the 5,096/5,116 fixed-byte witness on base 877220478.
+
+Run python claim523_text_layout.py.txt app/client/fontsys.cpp and redirect
+stdout to a separate file. Preserve the canonical __FILE__ path when compiling.
+"""
+from pathlib import Path
+import re
+import sys
+
+
+def rebuild(source):
+    start = source.index('void FontSys::Update_Text(')
+    end = source.index('\n}\n', start) + 2
+    original = source[start:end]
+    body = re.sub(r'^.*float \*offset = \(float \*\)&Unknown488;.*\n', '', original, flags=re.M)
+    body = body.replace(
+        'int height = TextHeight;\n\tTextureClass *texture = TextTexture.Texture;',
+        'TextureClass *texture = TextTexture.Texture;\n\tint height = TextHeight;',
+    )
+    body = body.replace(
+        'int screen[2], limit[2], span[2], clip[4], rect[4];',
+        'int screen[2], limit[2], span[2];\n\t\t\tint clip_x[2], clip_y[2], rect_x[2], rect_y[2];',
+    )
+    body = re.sub(
+        r'^(\s*int screen\[2\], limit\[2\], span\[2\];)$',
+        r'\1\t// NAME 2 builder [screen 2, limit 2, span 2]: screen position, horizontal and vertical pixel limits',
+        body, flags=re.M,
+    )
+    body = re.sub(
+        r'^(\s*int clip_x\[2\], clip_y\[2\], rect_x\[2\], rect_y\[2\];).*$',
+        r'\1\t// NAME 2 builder [clip_x 2, clip_y 2, rect_x 2, rect_y 2]: scaled clip and text bounds on each axis',
+        body, flags=re.M,
+    )
+    # Each axis is its own range. [0x6c] is reusable by rect_x and the
+    # temporary Vector3. The converted qword later reuses rect_y's range.
+    for name in ('clip', 'rect'):
+        for index in range(4):
+            axis = 'x' if index < 2 else 'y'
+            body = body.replace(f'{name}[{index}]', f'{name}_{axis}[{index % 2}]')
+    body = body.replace('float px;', 'float px = (float)strip_x;')
+    body = body.replace(
+        'px = (float)strip_x - (origin_x - (float)Unknown418);',
+        'px -= origin_x - (float)Unknown418;',
+    )
+    body = body.replace('px = (float)strip_x - origin_x;', 'px -= origin_x;')
+    body = body.replace(
+        'screen[0] = (int)(pos.X * sx + px * Scale);',
+        'float screen_y = sy;\t// NAME 2 builder: the projected y coordinate before conversion to pixels\n\t\t\tscreen[0] = (int)(pos.X * sx + px * Scale);',
+    )
+    body = body.replace(
+        'screen[1] = (int)(sy * pos.Y + top * Scale);',
+        'screen_y *= pos.Y;\n\t\t\tscreen_y += top * Scale;\n\t\t\tscreen[1] = (int)screen_y;',
+    )
+    # The next profiled function embeds its source line in the client.
+    delta = body.count('\n') - original.count('\n')
+    assert delta == 3 and source[end:].startswith('\n' * delta)
+    return source[:start] + body + source[end + delta:]
+
+
+if __name__ == '__main__':
+    sys.stdout.write(rebuild(Path(sys.argv[1]).read_text(encoding='utf-8')))
