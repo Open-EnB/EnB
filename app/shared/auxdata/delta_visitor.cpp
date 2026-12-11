@@ -27,10 +27,10 @@ void DeltaQueueVisitorClass::Visit_Breadth_First(DeltaContainer *delta)
 }
 
 // @0x4B0860
-void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
+void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)  // NAME 3 agree qwen+sonnet [delta 2]: as delta.h
 {
 	int count = delta->Items.size();	// NAME 2 builder
-	for (int i = 0; i < count; i++) {
+	for (int i = 0; i < count; i++) {  // NAME 2 builder
 		delta->Items[i]->Accept(*this);
 	}
 }

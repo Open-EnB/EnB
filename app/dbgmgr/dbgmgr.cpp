@@ -172,7 +172,7 @@ void Debug_End_Step(const char *buf)
 	}
 }
 
-void Unknown_50A540()  // NAME 2 builder [Unknown_50A540]: empty, no caller (its own thunk 0x4153E3)
+void Unknown_50A540()  // NAME 1 neutral: empty, no caller, no data reference (its own thunk 0x4153E3; 168 thunk-order candidates miss)
 {
 }
 
