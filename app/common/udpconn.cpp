@@ -12,6 +12,12 @@
 #include <string.h>
 #include <winsock.h>
 
+// 0x82C5E0 (before the lock's definition: its initialiser 0x82C600 and atexit destructor 0x82C630 follow it)
+uint32 Channel_Hash(const UDPChannelKeyClass &key)  // NAME 2 builder [Channel_Hash, key]: channel hash
+{
+	return(key.Channel + key.Reliable);
+}
+
 // The lock around every CordMgr / CordCon call (0xBE96A0) and the message buffer Receive_Packet reads
 // into and the sends copy into (0xBE96B8: the header, then the payload).
 CritSec UDPConnectionClass::Lock;
@@ -19,12 +25,6 @@ static char Buffer[UDP_DATABUFFER_SIZE];
 
 CordMgrTask *CordMgrTask::Task = 0;
 CordMgr *CordMgrTask::Mgr = 0;
-
-// 0x82C5E0
-uint32 Channel_Hash(const UDPChannelKeyClass &key)  // NAME 2 builder [Channel_Hash, key]: channel hash
-{
-	return(key.Channel + key.Reliable);
-}
 
 
 // The process's CordMgr as the connections and the manager keep it (0xBF16BC)
