@@ -704,36 +704,52 @@ void LandClass::Init_Horizon_Tables(void)
 	}
 }
 
-// The index of the table normal nearest a vertex normal (largest dot product, first wins ties); 0x46F120 inlines it eight times
+// Return the nearest table normal by dot product. The first index wins ties.
 unsigned char LandClass::Quantize_Normal(const Vector3 &n)  // NAME 5 thunk probable [n 1]
 {
 	unsigned char best_index = 0;
 	float best = -1.0f;
 	for (int k = 0; k < 256; k++) {
 		const Vector3 &N = NormalTable[k];
-		// the dot product written at both uses, no local: same code here, 0x46F120's inlined copies pack closer (325 rows)
-		if (N.X * n.X + N.Z * n.Z + N.Y * n.Y > best) {
-			best = N.X * n.X + N.Z * n.Z + N.Y * n.Y;
+		if (N * n > best) {
+			best = N * n;
 			best_index = (unsigned char)k;
 		}
 	}
 	return best_index;
 }
 
-static inline void Land_Normalize(Vector3 &v, const Vector3 &s) { v = s; float len2 = s.X * s.X + s.Y * s.Y + s.Z * s.Z; if (len2 != 0.0f) { float oolen = WWMath::Inv_Sqrt(len2); v.Set(s.X * oolen, s.Y * oolen, s.Z * oolen); } }
-// NOT EXACT: shape (60 masked rows; the frame is the client's 0x19C: heights and vectors at function scope, spacing the X of a by-value Vector3, both neighbours named, each difference a local before its Set, crosses by value (the client's length-sum order at all nine sites); left: 8 product / sum operand orders, the search's n on the FPU stack, the place of integer stores and pushes; attempts.csv 0x46F120)
+static inline void Land_Normalize(Vector3 &v, const Vector3 &s)
+{
+	v = s;
+	float len2 = s.X * s.X + s.Y * s.Y + s.Z * s.Z;
+	if (len2 != 0.0f) {
+		float oolen = WWMath::Inv_Sqrt(len2);
+		float x = s.X;
+		v.Set(x * oolen, s.Y * oolen, s.Z * oolen);
+	}
+}
+
+// NAME 2: 0x46F167 stores X from a by-value spacing vector for the terrain normal builder.
+static inline Vector3 Land_Copy_Spacing(const HeightMapClass &field)
+{
+	return field.Get_Spacing_Vector_Ref();
+}
+
 void LandClass::Unknown_46F120(void)
 {
-	int i; Vector3 n;
+	int i;
+	Vector3 n;
+	float sample;
 	for (i = 0; i < 256; i++) {
 		NormalTable[i].Set(LandNormalTable[i][0], LandNormalTable[i][1], LandNormalTable[i][2]);
 	}
 
 	// Per height-field vertex: the normal of the triangles around it (vectors to its neighbours, cross products of neighbour pairs
-	// around it, the client's -1 / +1 neighbours wrap through Get_Height_2's mask), matched against Normals into Unknown1E4.
+	// around it, the client's -1 / +1 neighbours wrap through Get_Height_2's mask), matched against NormalTable and written to NormalIndices.
 	// Only even grid vertices (0 .. Size) are visited: the four corners get all eight triangles, the edge vertices one normal per
 	// half (left / right, top / bottom) and the interior ones one per quadrant, written to the 1 or 2 x 2 bytes beside them.
-	Vector3 scale = Field->Get_Spacing_Vector(); float spacing = scale.X;	// by value: the client's spacing slot is 12 bytes, Y / Z never read (0x46F167)
+	float spacing = Land_Copy_Spacing(*Field).X;
 	int size = Field->Get_Size();
 	int index = 0; int x, y;
 	float h00, h10, h20, h01, h, h21, h02, h12, h22;
@@ -744,13 +760,17 @@ void LandClass::Unknown_46F120(void)
 		for (x = 0; x < size + 1; x += size) {
 			int xm = x - 1;
 			int xp = x + 1; int ym = y - 1; int yp = y + 1;
-			h00 = Field->Get_Height_2(xm, ym);
+			sample = Field->Get_Height_2(xm, ym);
+			h00 = sample;
 			h10 = Field->Get_Height_2(x, ym);
-			h20 = Field->Get_Height_2(xp, ym);
-			h01 = Field->Get_Height_2(xm, y);
+			sample = Field->Get_Height_2(xp, ym);
+			h20 = sample;
+			sample = Field->Get_Height_2(xm, y);
+			h01 = sample;
 			h = Field->Get_Height_2(x, y);
 			h21 = Field->Get_Height_2(xp, y);
-			h02 = Field->Get_Height_2(xm, yp);
+			sample = Field->Get_Height_2(xm, yp);
+			h02 = sample;
 			h12 = Field->Get_Height_2(x, yp);
 			h22 = Field->Get_Height_2(xp, yp);
 			float d00 = h00 - h;
@@ -759,7 +779,8 @@ void LandClass::Unknown_46F120(void)
 			v10.Set(0.0f, -spacing, d10);
 			float d20 = h20 - h;
 			v20.Set(spacing, -spacing, d20);
-			float d01 = h01 - h;
+			v01[2] = h01 - h;
+			float d01 = v01[2];
 			v01.Set(-spacing, 0.0f, d01);
 			float d21 = h21 - h;
 			v21.Set(spacing, 0.0f, d21);
@@ -777,7 +798,8 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c5 = Vector3::Cross_Product(v12, v02);
 			Vector3 c6 = Vector3::Cross_Product(v02, v01);
 			Vector3 c7 = Vector3::Cross_Product(v01, v00);
-			Land_Normalize(n, c0 + c1 + c2 + c3 + c4 + c5 + c6 + c7);
+			n = c0 + c1 + c2 + c3 + c4 + c5 + c6 + c7;
+			Land_Normalize(n, n);
 			NormalIndices[index] = Quantize_Normal(n);
 			index += size - 1;
 		}
@@ -791,15 +813,19 @@ void LandClass::Unknown_46F120(void)
 			int xm = x - 1;
 			int xp = x + 1; int ym = y - 1; int yp = y + 1;
 			h00 = Field->Get_Height_2(xm, ym);
-			h20 = Field->Get_Height_2(xp, ym);
-			h01 = Field->Get_Height_2(xm, y);
-			h = Field->Get_Height_2(x, y);
+			sample = Field->Get_Height_2(xp, ym);
+			h20 = sample;
+			sample = Field->Get_Height_2(xm, y);
+			h01 = sample;
+			sample = Field->Get_Height_2(x, y);
+			h = sample;
 			h21 = Field->Get_Height_2(xp, y);
 			h02 = Field->Get_Height_2(xm, yp);
 			h22 = Field->Get_Height_2(xp, yp);
 			float d00 = h00 - h;
 			v00.Set(-spacing, -spacing, d00);
-			float d20 = h20 - h;
+			v20[2] = h20 - h;
+			float d20 = v20[2];
 			v20.Set(spacing, -spacing, d20);
 			float d01 = h01 - h;
 			v01.Set(-spacing, 0.0f, d01);
@@ -834,10 +860,12 @@ void LandClass::Unknown_46F120(void)
 			h = Field->Get_Height_2(x, y);
 			h02 = Field->Get_Height_2(xm, yp);
 			h12 = Field->Get_Height_2(x, yp);
-			h22 = Field->Get_Height_2(xp, yp);
+			sample = Field->Get_Height_2(xp, yp);
+			h22 = sample;
 			float d00 = h00 - h;
 			v00.Set(-spacing, -spacing, d00);
-			float d10 = h10 - h;
+			v10[2] = h10 - h;
+			float d10 = v10[2];
 			v10.Set(0.0f, -spacing, d10);
 			float d20 = h20 - h;
 			v20.Set(spacing, -spacing, d20);
@@ -862,19 +890,23 @@ void LandClass::Unknown_46F120(void)
 		for (x = 2; x <= size - 2; x += 2) {
 			int xm = x - 1;
 			int xp = x + 1; int ym = y - 1; int yp = y + 1;
-			h00 = Field->Get_Height_2(xm, ym);
+			sample = Field->Get_Height_2(xm, ym);
+			h00 = sample;
 			h10 = Field->Get_Height_2(x, ym);
 			h20 = Field->Get_Height_2(xp, ym);
-			h01 = Field->Get_Height_2(xm, y);
+			sample = Field->Get_Height_2(xm, y);
+			h01 = sample;
 			h = Field->Get_Height_2(x, y);
 			h21 = Field->Get_Height_2(xp, y);
-			h02 = Field->Get_Height_2(xm, yp);
+			sample = Field->Get_Height_2(xm, yp);
+			h02 = sample;
 			h12 = Field->Get_Height_2(x, yp);
 			h22 = Field->Get_Height_2(xp, yp);
 			float d00 = h00 - h;
 			v00.Set(-spacing, -spacing, d00);
-			float d10 = h10 - h;
-			v10.Set(0.0f, -spacing, d10);
+			v10[0] = 0.0f;
+			v10[2] = h10 - h;
+			v10.Set(v10[0], -spacing, v10[2]);
 			float d20 = h20 - h;
 			v20.Set(spacing, -spacing, d20);
 			float d01 = h01 - h;
@@ -883,7 +915,9 @@ void LandClass::Unknown_46F120(void)
 			v21.Set(spacing, 0.0f, d21);
 			float d02 = h02 - h;
 			v02.Set(-spacing, spacing, d02);
-			float d12 = h12 - h;
+			n.X = h12 - h;
+			v12[2] = n.X;
+			float d12 = v12[2];
 			v12.Set(0.0f, spacing, d12);
 			float d22 = h22 - h;
 			v22.Set(spacing, spacing, d22);
@@ -896,12 +930,15 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c20 = Vector3::Cross_Product(v02, v01);
 			Vector3 c16 = Vector3::Cross_Product(v01, v00);
 			Land_Normalize(n, c16 + c17);
-			NormalIndices[index] = Quantize_Normal(n);
-			Land_Normalize(n, c18 + c19);
+			NormalIndices[index] = Quantize_Normal(Vector3(n));
+			n = c18 + c19;
+			Land_Normalize(n, n);
 			NormalIndices[index + 1] = Quantize_Normal(n);
-			Land_Normalize(n, c20 + c21);
+			n = c20 + c21;
+			Land_Normalize(n, n);
 			NormalIndices[index + size] = Quantize_Normal(n);
-			Land_Normalize(n, c22 + c23);
+			n = c22 + c23;
+			Land_Normalize(n, n);
 			NormalIndices[index + size + 1] = Quantize_Normal(n);
 			index += 2;
 		}
