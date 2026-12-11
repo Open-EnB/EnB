@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_82f180.cpp (PROVISIONAL name, D137; 0x82F180-0x82F1F3). Notes at the end.
 #include <string.h>
 #include "unknown_82ecb0.h"
-
+#include <hash_map.h>	// its __stl_prime_list copy, the client's 0xB08974 or 0xB089FC beside chartemplate's (owner among unknown_82ecb0 / unknown_82f180 / chat_defs / circbuff: interim, D137)
 // 0xBA89C8: attenuation type names for String_To_Value / Value_To_String
 static const char *LightAttenuationTypeNames[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BA89C8: neutral (D10)
 	"None", "3DSMAX", "OpenGLSimple", "OpenGLFull", NULL

@@ -76,8 +76,8 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 				if (dist < (gate->Get_Radius() + distance) * 0.5f) {
 					close = true;
 				} }
-			static const float Unknown_B05038 = 7000.0f;	// NAME 1 neutral (D10): client .rdata 0xB05038
-			if ((float)(Client->CurrentTime - Unknown10) > Unknown_B05038 || close) {
+
+			if ((float)(Client->CurrentTime - Unknown10) > 7000.0f || close) {
 				Unknown14 = 1;
 				Unknown0C->Stop();
 				Place_Camera(1);
@@ -194,7 +194,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 **
 ** The object 0x7958F0-0x79619F (its <string> initialiser 0x796180 last): after camctrl_rescue.cpp's, before the state-9 controller 0x7961B0. Its own
 ** __FILE__ 0xB9E47C (e:\build\beta\G\app\Client\camctrl_stargate.cpp, FAIL_IF l.65, 106, 183). The static 0xB04FF8 (4.0) comes
-** before the vtable, 0xB05038 (7000) and 0xB0503C (pi / 4) after it. 0x795C80 places the module for the phase:
+** before the vtable, the constants 0xB05038 (7000, a literal: a COMDAT) and 0xB0503C (pi / 4) after it. 0x795C80 places the module for the phase:
 ** the offset is (distance, c distance, s distance) scaled by a constant vector (Vector3::Scale, as 0x793740: the client
 ** stores s distance in offset.Z, [ebp-0x14], at 0x795D7E / 0x795EEC), the gate's id is an int local as 0x795A30's, and the
 ** module's flag and target id go through the module's inline setters Set_World_Up / Set_Target_ID

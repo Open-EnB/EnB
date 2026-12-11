@@ -291,7 +291,7 @@ public:
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7147B0  // NAME 5 thunk probable [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
 	virtual void End_Tilt(int time, float rate);	// +0x24 0x7147D0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
 
-	SpaceClientClass *Client;		// +0x04  // NAME 2: what the state passes
+	ClientClass *Client;		// +0x04 (a ClientClass *, as the other nodes: the object includes no sclient.h, .rdata 0xB02364)  // NAME 2: what the state passes
 	int LeaderID;			// +0x08  // NAME 3 agree qwen+sonnet: the packet's LeaderID
 	Vector3 Offset;			// +0x0C  // NAME 2: the packet's Offset
 	Matrix3D Unknown18;		// +0x18 (identity)

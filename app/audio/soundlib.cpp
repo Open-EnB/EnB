@@ -747,7 +747,7 @@ void SoundLibrary::Flush_Playlist()
 void SoundLibrary::On_Frame_Update()
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
-	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") * 0.01F;
+	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;	// NAME 2 builder
 	if (volume != target) {
 		float new_volume = target;
 		if (target > volume) {
@@ -759,7 +759,7 @@ void SoundLibrary::On_Frame_Update()
 	}
 
 	volume = WWAudioClass::Get_Instance()->Get_Music_Volume();
-	target = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01F;
+	target = OptionManagerClass::Instance->Get_Float("Sound_Music") / 100.0F;
 	if (volume != target) {
 		float new_volume = target;
 		if (target > volume) {
@@ -771,7 +771,7 @@ void SoundLibrary::On_Frame_Update()
 	}
 
 	volume = WWAudioClass::Get_Instance()->Get_Dialog_Volume();
-	target = OptionManagerClass::Instance->Get_Float("Sound_Dialog") * 0.01F;
+	target = OptionManagerClass::Instance->Get_Float("Sound_Dialog") / 100.0F;
 	if (volume != target) {
 		float new_volume = target;
 		if (target > volume) {
@@ -789,11 +789,11 @@ void SoundLibrary::On_Frame_Update()
 
 void SoundLibrary::Apply_Volumes()
 {
-	float volume = OptionManagerClass::Instance->Get_Float("Sound_SFX") * 0.01F;
+	float volume = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;	// NAME 2 builder
 	WWAudioClass::Get_Instance()->Set_Sound_Effects_Volume(volume);
-	volume = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01F;
+	volume = OptionManagerClass::Instance->Get_Float("Sound_Music") / 100.0F;
 	WWAudioClass::Get_Instance()->Set_Music_Volume(volume);
-	volume = OptionManagerClass::Instance->Get_Float("Sound_Dialog") * 0.01F;
+	volume = OptionManagerClass::Instance->Get_Float("Sound_Dialog") / 100.0F;
 	WWAudioClass::Get_Instance()->Set_Dialog_Volume(volume);
 }
 
@@ -893,4 +893,7 @@ int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 **	0x64D770 / 0x67CBD0 (Play_Dialog), 0x744690 (Update), 0x766350 (Apply_Volumes, tsk_game.cpp's
 **	Unknown_43FD70), 0x7675D0 / 0x8008B0 (Flush_Playlist, tsk_login.cpp's Unknown_43FA80); no caller
 **	of Reload or Init_Definitions out of line.
+**	The option percents are divided by 100.0f: VC6 multiplies by its reciprocal constant (named by the
+**	extended value, apart from the literal 0.01f's), the client's 0xAE74FC after 0.1f 0xAE74F8 in this
+**	object's .rdata, shared by later objects (SimulationNode::Get_State 0x70F630, ...).
 */

@@ -20,6 +20,7 @@
 
 #include <list>
 #include <vector>
+#include <string>	// std::string with its streams (hash_map.h brings only <xstring>): ctype<unsigned short>::id's initialiser, which the client's objects including this header have
 #include <hash_map.h>
 
 class GadgetClass;

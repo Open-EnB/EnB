@@ -423,8 +423,8 @@ Sound3DClass::Set_Position (const Vector3 &position)
 //	E&B: Set_Velocity's Doppler constants (names not known)
 //
 const float DOPPLER_SMOOTHING	= 0.85F;
-const float DOPPLER_SPEED		= 3.4F;
-const float DOPPLER_MS_SCALE	= 1.0F / 33.3F;
+#define DOPPLER_SPEED		3.4F
+#define DOPPLER_MS_SCALE	(1.0F / 33.3F)
 
 void
 Sound3DClass::Set_Velocity (const Vector3 &velocity, float elapsed_ms)
@@ -856,8 +856,9 @@ Sound3DClass::Set_Miles_Handle (MILES_HANDLE handle)
 //       listener; the relative velocity scaled by that is smoothed against the previous one (0.85, 0xB15864), scaled by
 //       m_DopplerTweak; its length (at most 3.4, 0xB15A3C) gives the pitch 3.4/(3.4 -+ speed), moved at most
 //       elapsed*0.05/33.3 (0xB15A38) from Get_Pitch_Factor (vtbl+0x104) and clamped to [m_MinDopplerPitch, m_MaxDopplerPitch]
-//       before Set_Pitch_Factor (vtbl+0x108). The three constants are named (not folded: 1.0-0.85 is computed at
-//       0x9F8B52); their names are not known
+//       before Set_Pitch_Factor (vtbl+0x108). The smoothing is a named constant (not folded: 1.0-0.85 is computed
+//       at 0x9F8B52, and it precedes the vtables, 0xB15864); the speed and the scale are literals (0xB15A38 /
+//       0xB15A3C, COMDAT constants after the vtables); the names are not known
 // EnB: Sound3DClass::Set_DropOff_Radius (line 505 at the freeze): Sound3DClass::Set_DropOff_Radius 0x9F8D00 takes the
 //       Miles lock (AIL_lock 0x9F8D03)
 // EnB: Sound3DClass::Set_Max_Vol_Radius (line 529 at the freeze): Sound3DClass::Set_Max_Vol_Radius 0x9F8D70 takes the

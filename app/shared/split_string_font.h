@@ -22,7 +22,7 @@
 
 #include "split_string.h"
 #include "..\..\wwlib\ref_ptr.h"
-#include "..\client\fontdatabase.h"
+#include "..\client\font32bit.h"	// Font32Bit only: no hash_map (fontdatabase.h's), the client's object has no __stl_prime_list copy (.rdata 0xAECBAC)
 
 class SplitStringFontClass : public SplitStringClass  // NAME 5 thunk confirmed: five of its seven thunk slots hash to SplitStringFontClass; was FontSplitStringClass
 {

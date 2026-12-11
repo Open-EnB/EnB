@@ -170,10 +170,6 @@ public:
 	void								Set_Debugger_Disable(bool b) { IsDisabledByDebugger=b; }
 	bool								Is_Disabled_By_Debugger() const { return IsDisabledByDebugger; }
 
-	// E&B: MeshClass's one virtual of its own (vtable slot 113, 0x941310: returns 0x750), where
-	// Renegade has Save_User_Lighting and Load_User_Lighting. Name unknown (D10).
-	virtual int						Unknown_Virtual_113(void);
-
 protected:
 
 	void								Free(void);
@@ -219,4 +215,5 @@ void Set_MeshModel_Flag(RenderObjClass *robj, int flag, int onoff);
 //       0x940300 tests the argument when the model has one reference
 // EnB: class MeshClass (lines 173, 183, 186, 196 at the freeze): E&B's MeshClass has no user lighting and no polygon
 //       renderer list: Clone 0x93ED00 allocates 0xA8 bytes, the copy constructor 0x93EA50 ends at IsDisabledByDebugger
-//       (0xA4); its vtable 0xB111A4 has one virtual of its own (slot 113, 0x941310) after RenderObjClass's 113
+//       (0xA4); its vtable 0xB111A4 has RenderObjClass's 113 slots and no virtual of its own: 0xB11368 starts
+//       NullLoaderClass's (Chunk_Type 0x941310 returns W3D_CHUNK_NULL_OBJECT 0x750, then Load_W3D 0x9416A0)

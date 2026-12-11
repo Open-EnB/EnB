@@ -47,7 +47,7 @@
 #include <functional>
 #include <algorithm>
 #include <vector>
-#include <string>
+#include <xstring>
 
 /* stl_config.h, for VC6: namespaces; no member templates, no partial specialisation or ordering,
    no exceptions inside the containers, SGI's (non-standard) allocator interface */

@@ -31,7 +31,7 @@ static bool Remove_Plt_Meshes(RenderObjClass *robj);	// 0x48E620: Post_Process' 
 
 const float ident_scale(1.0f);
 const Vector3 ident_HSV(0,0,0);
-
+const float scale_tolerance(0.01f), hue_tolerance(1.0f), saturation_tolerance(0.01f), value_tolerance(0.01f);	// the client's 0xAEA58C-0xAEA598 after ident_scale 0xAEA588: variables, not the literals' COMDATs  // NAME 2 builder [scale_tolerance, hue_tolerance, saturation_tolerance, value_tolerance]
 class ENBPrototypeClass : public PrototypeClass	// NAME 5: EA hueshift enbassetmgr.cpp
 {
 public:
@@ -109,10 +109,10 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name)
 // @0x48B220
 RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale, const Vector3 &HSV_shift)
 {
-	bool scale = (WWMath::Fabs(Scale - ident_scale) > 0.01f);
-	bool hsv_shift = (WWMath::Fabs(HSV_shift.X - ident_HSV.X) > 1.0f) ||
-	                 (WWMath::Fabs(HSV_shift.Y - ident_HSV.Y) > 0.01f) ||
-	                 (WWMath::Fabs(HSV_shift.Z - ident_HSV.Z) > 0.01f);
+	bool scale = (WWMath::Fabs(Scale - ident_scale) > scale_tolerance);	// NAME 2 builder
+	bool hsv_shift = (WWMath::Fabs(HSV_shift.X - ident_HSV.X) > hue_tolerance) ||	// NAME 2 builder
+	                 (WWMath::Fabs(HSV_shift.Y - ident_HSV.Y) > saturation_tolerance) ||
+	                 (WWMath::Fabs(HSV_shift.Z - ident_HSV.Z) > value_tolerance);
 
 	if (!scale && !hsv_shift) {
 		return WW3DAssetManager::Create_Render_Obj(name);
@@ -175,9 +175,9 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale
 TextureClass *ENBAssetManager::Recolor_Texture(const char *name, const Vector3 &hsv_shift, MipCountType mip)	// the named texture with an HSV shift: the cached copy, else the plain texture (loaded and hashed when new) recoloured
 {
 	WWPROFILE("ENBAssetManager::Get_Texture with HSV shift");
-	if ((WWMath::Fabs(hsv_shift.X - ident_HSV.X) > 1.0f) ||
-	    (WWMath::Fabs(hsv_shift.Y - ident_HSV.Y) > 0.01f) ||
-	    (WWMath::Fabs(hsv_shift.Z - ident_HSV.Z) > 0.01f)) {
+	if ((WWMath::Fabs(hsv_shift.X - ident_HSV.X) > hue_tolerance) ||
+	    (WWMath::Fabs(hsv_shift.Y - ident_HSV.Y) > saturation_tolerance) ||
+	    (WWMath::Fabs(hsv_shift.Z - ident_HSV.Z) > value_tolerance)) {
 		if ((name == NULL) || (strlen(name) == 0)) {
 			return(NULL);
 		}

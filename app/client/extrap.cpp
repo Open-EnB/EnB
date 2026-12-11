@@ -4,7 +4,7 @@
 #include "..\shared\g_assert.h"
 #include "client.h"
 #include "co.h"
-#include "sclient.h"
+
 #include <math.h>
 
 #include "..\dbgmgr\dbgmgr.h"
@@ -1905,7 +1905,7 @@ Vector3 ComponentState::Get_Velocity()
 
 
 FormationNode::FormationNode(ClientClass *client, FormationPositionalUpdatePacketClass *packet) :
-	Client((SpaceClientClass *)client),
+	Client(client),
 	LeaderID(packet->LeaderID),
 	Offset(packet->Offset),
 	Unknown18(true)

@@ -18,8 +18,8 @@
 // fontDatabase (0xBE67B8) is declared by fontdatabase.h / tsk_game.h under the client's FAIL_IF name
 
 
-
-
+static const float FontScaleMin = 0.5f;		// 0xAF451C: the font scale at the slider's 0 (Process_Input 0x5CD318, Update_Slider 0x5CDA62)  // NAME 2 builder
+static const float FontScaleStep = 0.1f;	// 0xAF4520: the scale per slider step (Process_Input 0x5CD312, Update_Slider 0x5CDA6D)  // NAME 2 builder
 // The buttons Unknown_54 makes, ids 1-4: their models' names and their texts (0xB832D8 / 0xB832E8)
 static const char *Unknown_B832D8[4] = { "exit", "ok", "cancel", "resolution" };	// NAME 1: neutral (D10)
 static const char *Unknown_B832E8[4] = { NULL, "ok_opt_font", "cancel_opt_font", "next_opt_font" };	// NAME 1: neutral (D10)
@@ -253,7 +253,7 @@ bool OptionFontInterface::Process_Input(int key)
 			return(false);
 		}
 		case 8: {
-			float scale = Sliders[2]->Get_Value() * 0.1f + 0.5f;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			float scale = Sliders[2]->Get_Value() * FontScaleStep + FontScaleMin;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (SameCheck->Checked) {
 				for (unsigned int i = 0; i < FontNames.size(); i++) {
 					fontDatabase->Set_Font(FontNames[i].c_str(), 0xFFFFFF, scale, 0xFFFFFF, 0xFFFFFF, false);
@@ -416,7 +416,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			break;
 		}
 		case 2: {
-			static const float step = 0.1f;
+
 			if (init) {
 				slider->Set_Range(16.0f, 1.0f, true);
 			}
@@ -424,7 +424,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			if (text) {
 				text->Set_Text(0, "Scale Font (%1.1f)", scale);
 			}
-			float position = (scale - 0.5f) / step;
+			float position = (scale - FontScaleMin) / FontScaleStep;	// NAME 2 builder: the slider position for the font scale
 			slider->Set_Value(position, false);
 			break;
 		}
