@@ -315,7 +315,7 @@ float HeightMapClass::Get_Height(const Vector3 &pos)
 	return (h11 - h10) * ty + (1.0f - tx) * (h00 - h10) + h10;
 }
 
-// NOT EXACT 0x4647C0: stack slots only (every instruction and the frame 0xB0 are the client's; 112 rows with another [ebp - n]). VIDTEST 0x403560 calls World_To_Grid for both points; that form, inlined, loses the (double)x0 the client shares between ceil and floor; the divisions keep it (attempts.csv 0x4647C0)
+// @0x4647C0
 bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 {
 	bool hit = false;
@@ -360,24 +360,25 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 					range_y.X = old_max;
 				}
 			}
-			float tmin = WWMath::Max(range_x.X, range_y.X);	// NAME 2 builder
-			float tmax = WWMath::Min(range_x.Y, range_y.Y);	// NAME 2 builder
-			if (tmin > 1.0f) {
+			float interval[2];	// NAME 2 builder: lower and upper ray parameters shared by both grid axes
+			interval[0] = WWMath::Max(range_x.X, range_y.X);
+			interval[1] = WWMath::Min(range_x.Y, range_y.Y);
+			if (interval[0] > 1.0f) {
 				return false;
 			}
-			if (tmax < 0.0f) {
+			if (interval[1] < 0.0f) {
 				return false;
 			}
-			if (tmin < 0.0f) {
-				tmin = 0.0f;
+			if (interval[0] < 0.0f) {
+				interval[0] = 0.0f;
 			}
-			if (tmax > 1.0f) {
-				tmax = 1.0f;
+			if (interval[1] > 1.0f) {
+				interval[1] = 1.0f;
 			}
-			float end_x = tmax * delta.X + x0;	// NAME 2 builder
-			float end_y = tmax * delta.Y + y0;	// NAME 2 builder
-			x0 = tmin * delta.X + x0;
-			y0 = tmin * delta.Y + y0;
+			float end_x = interval[1] * delta.X + x0;	// NAME 2 builder
+			float end_y = interval[1] * delta.Y + y0;	// NAME 2 builder
+			x0 = interval[0] * delta.X + x0;
+			y0 = interval[0] * delta.Y + y0;
 			x1 = end_x;
 			y1 = end_y;
 		}
@@ -451,8 +452,8 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 				err_x += dist_y;
 				i += step_x;
 			} else {
-				err_y += dist_x;
 				j += step_y;
+				err_y += dist_x;
 			}
 		}
 	}
@@ -633,7 +634,7 @@ unsigned char HeightMapClass::Get_Height_Byte(int x, int y)
 **	the constructor 0x4634A0, Load 0x4634F0, the destructor 0x463790, the PGM reader 0x4637C0, Sample
 **	0x463BF0, Get_Height 0x463C80 / 0x463CD0, Set_Height 0x463D20 / 0x463D90, World_To_Grid 0x463E00,
 **	Get_Vertex 0x463E70, Get_Downhill_Direction 0x463F00, Get_Normal 0x464290, Get_Height(position) 0x464600,
-**	Cast_AABox 0x465030, Cast_OBBox 0x4654E0 and Cast_Ray 0x4647C0 (not exact: stack slots): two triangles
+**	Cast_AABox 0x465030, Cast_OBBox 0x4654E0 and Cast_Ray 0x4647C0: two triangles
 **	per cell over the sweep's bounds (LandClass's Cast_* forward to them through 0x46C680-0x46C6E0). Get_Triangles 0x465D30 (for
 **	the land's render) with vector<Vector3>::insert 0x4663E0. Cast_Ray clips the ray to the grid unless it wraps, then
 **	walks the cells it crosses (a 2D DDA) until a triangle is hit. The functions after the notes'
