@@ -1206,6 +1206,9 @@
 "?Install_Dazzle_Visibility_Handler@DazzleRenderObjClass@@SAXPBVDazzleVisibilityClass@@@Z": [
 "0x96B9B0"
 ],
+"?Install_Materials@MaterialPassClass@@QBEXXZ": [
+"0x92E720"
+],
 "?Internal_Add@GenericMultiListClass@@IAE_NPAVMultiListObjectClass@@_N@Z": [
 "0x9D1040"
 ],

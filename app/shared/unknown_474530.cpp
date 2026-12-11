@@ -207,17 +207,15 @@ LandPatchRecordClass::~LandPatchRecordClass(void)
 }
 
 
-// NOT EXACT: written from the pseudocode (0x474B30); VIDTEST's land scene runs it (D101). The world transforms are the
-// client's Set_Transform(D3DTS_WORLD, identity) (its ??_H arrays and the flags' and ~WORLD_IDENTITY | WORLD_CHANGED), not
-// Set_World_Identity. From the client's bytes (PT5, 2026-11-20; masked residue 2279 -> 261, frame 0x33C as the client):
-// the static sea list default-constructed (VectorClass(0, 0), GrowthStep 10) and emptied with Reset_Active (one store,
-// no Clear / Resize calls); the patch loop through a patch pointer, its strip and edge buffers by p->Level; each quad's
-// corner a Vector3 copied into the list (the macro); the sea index count from Count() / 2 and the vertex buffer written
-// through its FVF offsets (0x252, the corner copied, the normal (0, 0, 1), the grid uv a Vector2 local scaled with *=
-// and the two detail scales by Vector2's operator *); both records passes read PatchRecords[i] at each use (the
-// client reloads +0x18C; with the dead reads below, LND 2026-11-20: 257 -> 223; YSpacing a local, its fstp st(0): 221; B10: the level loop a do-while, the client's mov / inc / cmp 4 / jne tail, with the patch site's corner in x / y / z locals and 7 reads: 139; SZ1 2026-12-09: one q_ for the nine sea quads: 115; AG6 / MG1 2026-12-09: the scale locals vertical_scale / y_spacing / x_spacing loaded in the client's order before tm: 97, 10432 bytes
-// (a named Matrix3D id(true) before the projectors: 141, +32 bytes, and DX8Wrapper::Set_Shader 0x47F4E0 no longer out of line); FN2 2026-12-09: the patch loop's body one nested if, no continue: 53 (the projectors' identity copy and pass 2 exact). Left:
-// the patch transform by Matrix3D's twelve-float constructor, its scales Get_Spacing_Vector().X / .Y / .Z (a by-value Vector3 per component: the client's three 16-byte slots with xs / ys / vs at +0 / +4 / +8): 22, pass 1's Set_Shader called, frame 0x2F0 -> 0x2FC; the sea's identity a named Matrix4 of the sea block, the patch sea site's x its one local with the sea height through Get_Sea_Level(): frame 0x33C = the client's (44 of 49 slots at its offsets), the unwind funclets equal, raw rows 869 -> 98, masked 24. Left: patch sea site (r14, 14: the client's instructions in other registers, it copies this to edx and loads x into ecx), r18 6 (the rings' half reads the spacing before the size), r42 / r46 (4); five scalar cells (the sea pass counter in the rings' column counter's cell, this, companion, extent_x)
+// NAME 2: installs the shader and vertex material shared by each decoration pass.
+static inline void Set_Decoration_Surface(const ShaderClass &shader, const RefCountPtr<VertexMaterialClass> &material)
+{
+	DX8Wrapper::Set_Shader(shader);
+	DX8Wrapper::Set_Material(material.Peek());
+}
+
+// 0x474B30 (VIDTEST 0x410B90). Draw the visible terrain patches by level, the surrounding sea,
+// the projected geometry, and the terrain's trees and shadows.
 void LandClass::Render(RenderInfoClass &rinfo)
 {
 	Vector3 q_;  // NAME 2 builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame)
@@ -240,9 +238,10 @@ void LandClass::Render(RenderInfoClass &rinfo)
 				if (!companion) {
 					// the scales through the by-value accessor, one Vector3 temporary per component (the client keeps xs / ys / vs
 					// at +0 / +4 / +8 of three slots and loads them Z, Y, X: the twelve arguments evaluated right to left)
+					const Vector3 &vertical_spacing = Field->Get_Spacing_Vector(); // NAME 2: the Z spacing held for the patch transform
 					Matrix3D tm(Field->Get_Spacing_Vector().X, 0.0f, 0.0f, p->X,	// NAME 2 builder
 						0.0f, Field->Get_Spacing_Vector().Y, 0.0f, p->Y,
-						0.0f, 0.0f, Field->Get_Spacing_Vector().Z, p->Z);
+						0.0f, 0.0f, vertical_spacing.Z, p->Z);
 					DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
 					Set_Strip_Buffer(p->Level);
 					p->Draw_Base();
@@ -252,7 +251,12 @@ void LandClass::Render(RenderInfoClass &rinfo)
 					}
 				}
 				if (HasSea) {
-					{ float x = p->X; Add_Sea_Quad(sea_quads, x, p->Y, extent_x, extent_y, Get_Sea_Level()); }	// NAME 2 builder: the corner's x, the one local of the site (the client keeps it in a cell and reads it for the first Add)
+					float elevation = Get_Sea_Level();	// NAME 2: the height of the patch's sea quad
+					q_.Set(p->X, p->Y, elevation);
+					sea_quads.Add(q_);
+					sea_quads.Add(Vector3(q_.X + extent_x, q_.Y, q_.Z));
+					sea_quads.Add(Vector3(q_.X + extent_x, q_.Y + extent_y, q_.Z));
+					sea_quads.Add(Vector3(q_.X, q_.Y + extent_y, q_.Z));
 				}
 			}
 
@@ -261,20 +265,21 @@ void LandClass::Render(RenderInfoClass &rinfo)
 
 	if (HasSea) {
 		// ten rings of sea quads around the field, and the corners
-		float half = (float)((unsigned int)Field->Get_Size() >> 1) * Field->Get_Spacing();
-		int ring, c;
+		float half = Field->Get_Spacing() * (float)((unsigned int)Field->Get_Size() >> 1);
+		int ring;
 		for (ring = 0; ring < 10; ring++) {
-			for (c = 0; c < GridWidth; c++) {
-				Add_Sea_Quad(sea_quads, c * extent_x - half, ring * extent_y + half, extent_x, extent_y, SeaLevel);
-				Add_Sea_Quad(sea_quads, ring * extent_x + half, c * extent_y - half, extent_x, extent_y, SeaLevel);
-				Add_Sea_Quad(sea_quads, c * extent_x - half, -half - (ring + 1) * extent_y, extent_x, extent_y, SeaLevel);
-				Add_Sea_Quad(sea_quads, -half - (ring + 1) * extent_x, c * extent_y - half, extent_x, extent_y, SeaLevel);
+			for (i = 0; i < GridWidth; i++) {
+				const float elevation = Get_Sea_Level();	// NAME 2: the first exterior quad's sea height
+				Add_Sea_Quad(sea_quads, i * extent_x - half, ring * extent_y + half, extent_x, extent_y, elevation);
+				Add_Sea_Quad(sea_quads, ring * extent_x + half, i * extent_y - half, extent_x, extent_y, Get_Sea_Level());
+				Add_Sea_Quad(sea_quads, i * extent_x - half, -half - (ring + 1) * extent_y, extent_x, extent_y, Get_Sea_Level());
+				Add_Sea_Quad(sea_quads, -half - (ring + 1) * extent_x, i * extent_y - half, extent_x, extent_y, Get_Sea_Level());
 			}
-			for (c = 0; c < 10; c++) {
-				Add_Sea_Quad(sea_quads, (c - 10) * extent_x - half, ring * extent_y + half, extent_x, extent_y, SeaLevel);
-				Add_Sea_Quad(sea_quads, ring * extent_x + half, c * extent_y + half, extent_x, extent_y, SeaLevel);
-				Add_Sea_Quad(sea_quads, c * extent_x + half, -half - (ring + 1) * extent_y, extent_x, extent_y, SeaLevel);
-				Add_Sea_Quad(sea_quads, -half - (ring + 1) * extent_x, -half - (c + 1) * extent_y, extent_x, extent_y, SeaLevel);
+			for (i = 0; i < 10; i++) {
+				Add_Sea_Quad(sea_quads, (i - 10) * extent_x - half, ring * extent_y + half, extent_x, extent_y, Get_Sea_Level());
+				Add_Sea_Quad(sea_quads, ring * extent_x + half, i * extent_y + half, extent_x, extent_y, Get_Sea_Level());
+				Add_Sea_Quad(sea_quads, i * extent_x + half, -half - (ring + 1) * extent_y, extent_x, extent_y, Get_Sea_Level());
+				Add_Sea_Quad(sea_quads, -half - (ring + 1) * extent_x, -half - (i + 1) * extent_y, extent_x, extent_y, Get_Sea_Level());
 			}
 		}
 		int triangles = sea_quads.Count() / 2;
@@ -282,8 +287,8 @@ void LandClass::Render(RenderInfoClass &rinfo)
 		{
 			DynamicIBAccessClass::WriteLockClass lock(&ib);
 			unsigned short *index = lock.Get_Index_Array();
-			for (i = 0; i < triangles / 2; i++) {
-				unsigned short base = (unsigned short)(i * 4);
+			for (int quad_index = 0; quad_index < triangles / 2; quad_index++) {	// NAME 2 [quad_index]: the sea quad receiving six indices
+				unsigned short base = (unsigned short)(quad_index * 4);
 				*index++ = base;
 				*index++ = base + 1;
 				*index++ = base + 2;
@@ -294,29 +299,29 @@ void LandClass::Render(RenderInfoClass &rinfo)
 		}
 		DX8Wrapper::Set_Index_Buffer(ib, 0);
 		Matrix4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);	// NAME 2 builder: a named local (the client keeps it in a slot of its own, apart from the patch transform's Transpose result)
-		for (int sea = 0; sea < SeaCount; sea++) {
+		for (i = 0; i < SeaCount; i++) {
 			DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, (unsigned short)sea_quads.Count());
 			{
 				DynamicVBAccessClass::WriteLockClass lock(&vb);
 				unsigned char *vertex = (unsigned char *)lock.Get_Formatted_Vertex_Array();
 				const FVFInfoClass &fi = vb.FVF_Info();
 				float scale = 1.0f / (float)(unsigned int)Field->Get_Size();
-				for (i = 0; i < sea_quads.Count(); i++) {
-					*(Vector3 *)(vertex + fi.Get_Location_Offset()) = sea_quads[i];
+				for (int vertex_index = 0; vertex_index < sea_quads.Count(); vertex_index++) {	// NAME 2 [vertex_index]: the vertex written to the locked buffer
+					*(Vector3 *)(vertex + fi.Get_Location_Offset()) = sea_quads[vertex_index];
 					*(Vector3 *)(vertex + fi.Get_Normal_Offset()) = Vector3(0.0f, 0.0f, 1.0f);
 					Vector2 uv;
-					Field->World_To_Grid((const Vector2 &)sea_quads[i], &uv.X, &uv.Y);
+					Field->World_To_Grid((const Vector2 &)sea_quads[vertex_index], &uv.X, &uv.Y);
 					uv *= scale;
-					*(Vector2 *)(vertex + fi.Get_Tex_Offset(0)) = uv * SeaDetailScales[sea][0];
-					*(Vector2 *)(vertex + fi.Get_Tex_Offset(1)) = SeaDetailScales[sea][1] * uv;
+					*(Vector2 *)(vertex + fi.Get_Tex_Offset(0)) = uv * SeaDetailScales[i][0];
+					*(Vector2 *)(vertex + fi.Get_Tex_Offset(1)) = SeaDetailScales[i][1] * uv;
 					vertex += fi.Get_FVF_Size();
 				}
 			}
 			DX8Wrapper::Set_Vertex_Buffer(vb);
-			DX8Wrapper::Set_Texture(0, SeaTextures[sea][0]);
-			DX8Wrapper::Set_Texture(1, SeaTextures[sea][1]);
-			DX8Wrapper::Set_Shader(SeaShaders[sea]);
-			DX8Wrapper::Set_Material(SeaMaterials[sea]);
+			DX8Wrapper::Set_Texture(0, SeaTextures[i][0]);
+			DX8Wrapper::Set_Texture(1, SeaTextures[i][1]);
+			DX8Wrapper::Set_Shader(SeaShaders[i]);
+			DX8Wrapper::Set_Material(SeaMaterials[i]);
 			DX8Wrapper::Draw_Triangles(0, (unsigned short)triangles, 0, (unsigned short)sea_quads.Count());
 		}
 	}
@@ -332,14 +337,12 @@ void LandClass::Render(RenderInfoClass &rinfo)
 		Unknown_477E20(projected);
 	}
 
-	// the patch records' extra buffers (+0x00 / +0x04 and +0x08 / +0x0C), up to level 2; the dead size() reads spend the
-	// inline budget (D272: the count swept again with the do-while: 7): the first pass's Set_Shader / Set_Material called as the client's
-	Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); if (DecorationsEnabled) {	// device (D302): dead-read x7, holds 0x47F4E0 (removing loses 0x47F4E0 outright)
+	// The patch records' tree and shadow buffers are drawn through level 2.
+	if (DecorationsEnabled) {
 		if (HasTrees) {
 			DX8Wrapper::Set_Texture(0, TreeTexture.Peek());
 			DX8Wrapper::Set_Texture(1, NULL);
-			DX8Wrapper::Set_Shader(TreeShader);
-			DX8Wrapper::Set_Material(TreeMaterial.Peek());
+			Set_Decoration_Surface(TreeShader, TreeMaterial);
 			for (i = 0; i < PatchCount; i++) {
 				if (PatchRecords[i].Visible && PatchRecords[i].TreeVertexCount > 0 && (unsigned int)PatchRecords[i].Level < 3) {
 					DX8Wrapper::Set_Vertex_Buffer((VertexBufferClass *)PatchRecords[i].TreeVertexBuffer.Peek());
@@ -352,8 +355,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 		if (HasShadows) {
 			DX8Wrapper::Set_Texture(0, TreeTexture.Peek());
 			DX8Wrapper::Set_Texture(1, NULL);
-			DX8Wrapper::Set_Shader(ShadowShader);
-			DX8Wrapper::Set_Material(ShadowMaterial.Peek());
+			Set_Decoration_Surface(ShadowShader, ShadowMaterial);
 			DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 1);
 			for (i = 0; i < PatchCount; i++) {
 				if (PatchRecords[i].Visible && PatchRecords[i].ShadowVertexCount > 0 && (unsigned int)PatchRecords[i].Level < 3) {
