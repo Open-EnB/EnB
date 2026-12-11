@@ -3055,6 +3055,9 @@
 "data:?Info@@3PAUPickInfoStruct@@A": [
 "0xBE71E0"
 ],
+"data:?InfoCount@@3HA": [
+"0xBE79E0"
+],
 "data:?Instance@BuffDatabaseClass@@2PAV1@A": [
 "0xBE6014"
 ],
@@ -4673,6 +4676,9 @@
 "data:__real@8@3ff783126f0000000000": [
 "0xB07F48"
 ],
+"data:__real@8@3ff7a0224f1c00f7a000": [
+"0xAED050"
+],
 "data:__real@8@3ff8a3d70a0000000000": [
 "0xAF3F00"
 ],
@@ -4721,6 +4727,9 @@
 "data:__real@8@3ffeaaaaaaaaaab41000": [
 "0xAEEC50"
 ],
+"data:__real@8@3ffeb504f333f9d10800": [
+"0xAED040"
+],
 "data:__real@8@3ffec000000000000000": [
 "0xAFE168"
 ],
@@ -4735,6 +4744,12 @@
 ],
 "data:__real@8@3ffee666666666666800": [
 "0xAF0628"
+],
+"data:__real@8@3ffeff069da0c0a04000": [
+"0xAED060"
+],
+"data:__real@8@3ffeffff37a9e2a1f000": [
+"0xAED030"
 ],
 "data:__real@8@3fff8000000000000000": [
 "0xAE9AA0"

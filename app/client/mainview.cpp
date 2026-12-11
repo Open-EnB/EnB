@@ -1774,16 +1774,6 @@ void MainViewClass::Unknown_512B10(int x, int y, float *fx, float *fy)
 
 
 
-
-
-
-
-
-
-
-
-
-// NOT EXACT: x87 operand order, 0 masked rows, 8 raw (the avatar test through the accessors fixed ray.Normalize()'s and far2's loads, N28): the dir / ray dot products load ray first where the client loads dir, the generic case's X term the other way; attempts.py show 0x512BB0
 // slot +0x60: the object under the screen point (x, y in 0..1): the avatar's model first unless skip_avatar, then the
 // objects within the camera's far distance and 5 degrees of the ray (the planets and stations, types 2 / 3 / 10,
 // within their apparent size), the one nearest the ray that no nearer occluder covers
@@ -1802,11 +1792,18 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 	Vector2 plane_min, plane_max;	CameraClass *camera = Camera;
 	camera->Get_View_Plane(plane_min, plane_max);
 	const ViewportClass &viewport = camera->Get_Viewport();
-	Vector3 v; v.X = (float)(((viewport.Min.X - x) + 0.5) * (plane_max.X - plane_min.X) * -1.0);
-	v.Y = (float)(((y - 0.5) - viewport.Min.Y) * (plane_max.Y - plane_min.Y) * -1.0); v.Z = -1.0f;
+	Vector3 v;  // NAME 2 builder: screen point on the camera's view plane
+	v.X = (float)(((viewport.Min.X - x) + 0.5) * (plane_max.X - plane_min.X) * -1.0);
+	v.Y = (float)(((y - 0.5) - viewport.Min.Y) * (plane_max[1] - plane_min[1]) * -1.0);
+	v.Z = -1.0f;
 	Vector3 ray;
 	Matrix3D::Rotate_Vector(tm, v, &ray);
-	ray.Normalize();
+	const float ray_length2 = ray.Length2();  // NAME 2 builder: squared length of the rotated picking ray
+	if (ray_length2 != 0.0f) {
+		const float inv_length = WWMath::Inv_Sqrt(ray.Length2());  // NAME 2 builder: ray normalization scale
+		ray *= inv_length;
+	}
+	const float ray_x = ray.X;  // NAME 2 builder: the normalized ray's X component
 	float far2 = Camera->Get_Depth();
 	far2 = far2 * far2;
 	float oolen_o = 0.0f, oolen_g = 0.0f; InfoCount = 0;
@@ -1824,7 +1821,8 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				oolen_o = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_o;
 				float cos;
-				if (dist2 <= far2 && (cos = Vector3::Dot_Product(ray, dir)) >= 0.7071067811865) {
+				if (dist2 <= far2 &&
+						(cos = ray_x * dir.X + ray.Y * dir.Y + ray.Z * dir.Z) >= 0.7071067811865) {
 					float radius = object->Get_Radius();
 					double size = sqrt(dist2 - radius * radius) * oolen_o;
 					if (size > 0.9999880590209) break;
@@ -1845,7 +1843,9 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				oolen_g = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_g;
 				float cos;
-				if (dist2 <= far2 && (cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917 && object->Get_Radius() * oolen_g >= 0.004886902454025) {
+				if (dist2 <= far2 &&
+						(cos = ray_x * dir.X + ray.Y * dir.Y + ray.Z * dir.Z) >= 0.9961946980917 &&
+						object->Get_Radius() * oolen_g >= 0.004886902454025) {
 					PickInfoStruct &info = Info[InfoCount];
 					info.Dir = dir; info.Dist2 = dist2; info.Cos = cos; info.CosSize = -1.0f; info.Object = object; info.Occluder = false;
 					if (++InfoCount == 64) goto sort;
