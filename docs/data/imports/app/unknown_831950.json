@@ -1,0 +1,15 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "unknown_831950.cpp (PROVISIONAL name, D137; 0x831950-0x831A2F): Parse_Matrix, an object of its own by the client's code: item_template.obj ends with <string>'s guarded ctype<unsigned short>::id registration 0x831920 before it (RECONSTRUCTED)",
+ "expected": {},
+ "in_tree": [
+  "0x42F250",
+  "0x831950"
+ ],
+ "merged": [],
+ "name": "common/unknown_831950.cpp",
+ "shared": [
+  "0x42F250"
+ ]
+}
