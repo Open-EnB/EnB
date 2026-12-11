@@ -1,0 +1,54 @@
+exec(open('.work/fo4/s1.py').read().split("FORMS")[0])
+import itertools, random
+src = open('app/shared/fp_tt.cpp').read()
+i = src.index("\t\tcase 0:\n"); j = src.index("\t\tcase 1:\n")
+B0 = src[i:j]
+B0n = "\t\tcase 0: {\n\t\t\tfloat c = MaxYawCos;\n\t\t\tfloat s = MaxYawSin;\n" + B0.split("\n",1)[1].replace("Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive)", "Rotate_Towards_Vector(dir, s, c, positive)").replace("\t\t\tbreak;\n", "\t\t\tbreak;\n\t\t}\n")
+C1A = "\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tyaw = -MaxYaw;\n"
+C1An = "\t\t\t\tfloat c = MaxYawCos;\n\t\t\t\tfloat s = -MaxYawSin;\n\t\t\t\theading.Rotate(s, c);\n\t\t\t\tyaw = -MaxYaw;\n"
+BASE = [(B0, B0n), (C1A, C1An)]
+C1E = "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tif (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {"
+C2A = "\t\t\t\theading.Rotate(MaxYawSin, MaxYawCos);\n\t\t\t\tyaw = MaxYaw;\n"
+C2E = "\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(MaxYawSin, MaxYawCos);\n"
+V = {
+ 'E': [None,
+       ("C1E", "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tfloat perp = Vector2::Perp_Dot_Product(dir, heading);\n\t\t\t\tif (perp > 0.0f) {"),
+       ("C1E", "\t\t\t\tfloat c = MaxYawCos;\n\t\t\t\tfloat s = -MaxYawSin;\n\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(s, c);\n\t\t\t\tif (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {"),
+       ("C1E", "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tif (Vector2::Perp_Dot_Product(heading, dir) < 0.0f) {"),
+       ("C1E", "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tif (Vector2::Perp_Dot_Product(dir, heading) <= 0.0f) {\n\t\t\t\t\tyaw = -MaxYaw;\n\t\t\t\t} else if (1) {"),
+      ],
+ 'T': [None,
+       ("C2A", "\t\t\t\tfloat c = MaxYawCos;\n\t\t\t\tfloat s = MaxYawSin;\n\t\t\t\theading.Rotate(s, c);\n\t\t\t\tyaw = MaxYaw;\n"),
+      ],
+ 'U': [None,
+       ("C2E", "\t\t\t\tfloat c = MaxYawCos;\n\t\t\t\tfloat s = MaxYawSin;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(s, c);\n"),
+      ],
+ 'G': [None,
+       ("\tVector3 pos = transforms[Frame_Toggle ^ 1].Get_Translation();", "\tVector3 pos;\n\ttransforms[Frame_Toggle ^ 1].Get_Translation(&pos);"),
+       ("\t\tif (climb.Rotate_Towards_Vector(target_climb, MaxPitchSin, MaxPitchCos, pos_pitch)) {", "\t\tbool climb_aligned = climb.Rotate_Towards_Vector(target_climb, MaxPitchSin, MaxPitchCos, pos_pitch);\n\t\tif (climb_aligned) {"),
+       ("\t\tUnknown39 = Vector2::Dot_Product(d, dir) < MaxYawHalfCos;", "\t\tfloat dot = Vector2::Dot_Product(d, dir);\n\t\tUnknown39 = dot < MaxYawHalfCos;"),
+       ("\t\tfloat inv = WWMath::Inv_Sqrt(d.Length2());", "\t\tfloat len2 = d.Length2();\n\t\tfloat inv = WWMath::Inv_Sqrt(len2);"),
+      ],
+ 'K': [None,
+       ("\t\t\tif (Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) > 0.0f) {", "\t\t\tif (Vector2::Dot_Product(AvoidHeading, heading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) > 0.0f) {"),
+       ("\t\t\tif (Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) > 0.0f) {", "\t\t\tif (Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(heading, AvoidHeading) < 0.0f) {"),
+      ],
+ 'L': [None,
+       ("\t\t\t\tLastHeading = dir;\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 2:", "\t\t\t\tLastHeading.Set(dir);\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 2:"),
+       ("\t\t\t\tyaw = -MaxYaw;\n\t\t\t\tLastHeading = AvoidHeading;\n\t\t\t} else {", "\t\t\t\tyaw = -MaxYaw;\n\t\t\t\tLastHeading.Set(AvoidHeading);\n\t\t\t} else {"),
+      ],
+}
+names = {'C1E': C1E, 'C2A': C2A, 'C2E': C2E}
+F = {'b': [], 'best': list(BASE)}
+for combo in itertools.product(*[range(len(v)) for v in V.values()]):
+    f = list(BASE)
+    nm = []
+    ok = True
+    for (k, v), idx in zip(V.items(), combo):
+        if v[idx] is None: continue
+        o, n = v[idx]
+        o = names.get(o, o)
+        nm.append('%s%d' % (k, idx))
+        f.append((o, n))
+    F['f_' + '_'.join(nm)] = f
+FORMS = F

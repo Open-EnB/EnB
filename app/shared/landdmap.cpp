@@ -448,7 +448,7 @@ void DisplacementMapLandClass::Read_Registry(void)
 	}
 }
 
-// NOT EXACT 0x468240: inline budget (the client inlines the unary operator- at all four sites, ours sends its ctor 0x468730 out; attempts.py show 0x468240)
+// 0x468240: side frustum planes via D3DXMATRIX::operator() and explicit D3DXVECTOR4 negation through a local (binary -/+ ctors out of line at sites 0-1, inlined at 2-3; no ??G/??H emitted)
 void DisplacementMapLandClass::Unknown_468240(CameraClass &camera, const D3DXMATRIX &scale)
 {
 	D3DXMATRIX proj;
@@ -465,10 +465,15 @@ void DisplacementMapLandClass::Unknown_468240(CameraClass &camera, const D3DXMAT
 	D3DXMATRIX m;
 	D3DXMatrixMultiply(&m, &wv, &proj);
 	D3DXMatrixTranspose(&m, &m);
-	FrustumPlanes[0] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._11, m._12, m._13, m._14));
-	FrustumPlanes[1] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._11, m._12, m._13, m._14));
-	FrustumPlanes[2] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._21, m._22, m._23, m._24));
-	FrustumPlanes[3] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._21, m._22, m._23, m._24));
+	D3DXVECTOR4 v;	// NAME 2 builder
+	v = D3DXVECTOR4(m(3,0), m(3,1), m(3,2), m(3,3)) - D3DXVECTOR4(m(0,0), m(0,1), m(0,2), m(0,3));
+	FrustumPlanes[0] = D3DXVECTOR4(-v.x, -v.y, -v.z, -v.w);
+	v = D3DXVECTOR4(m(3,0), m(3,1), m(3,2), m(3,3)) + D3DXVECTOR4(m(0,0), m(0,1), m(0,2), m(0,3));
+	FrustumPlanes[1] = D3DXVECTOR4(-v.x, -v.y, -v.z, -v.w);
+	v = D3DXVECTOR4(m(3,0), m(3,1), m(3,2), m(3,3)) - D3DXVECTOR4(m(1,0), m(1,1), m(1,2), m(1,3));
+	FrustumPlanes[2] = D3DXVECTOR4(-v.x, -v.y, -v.z, -v.w);
+	v = D3DXVECTOR4(m(3,0), m(3,1), m(3,2), m(3,3)) + D3DXVECTOR4(m(1,0), m(1,1), m(1,2), m(1,3));
+	FrustumPlanes[3] = D3DXVECTOR4(-v.x, -v.y, -v.z, -v.w);
 }
 
 // 0x468760: the box against the four side planes: 0 outside one, 1 crossing one, 2 inside all (the client's form)
@@ -596,8 +601,8 @@ void DisplacementMapLandClass::Unknown_468D50(void)
 **	around eight points 0x468BE0 (six float extremes, the centre through float locals, fabs), the buffers' builder
 **	0x467A50 (16-bit index products, a D3DX vertex struct, each lock pointer in its own block), the box against the
 **	side planes 0x468760 (one test per axis, the far corner a D3DXVECTOR4, the sums as the client adds them) and
-**	Build_Cells 0x468920 (D3DXVECTOR3 points[8] built with p + D3DXVECTOR3(0,0,0) and p + D3DXVECTOR3(0,0,1)). Functional,
-**	NOT EXACT (0x468240, Matrox only, never run): 0x468240 (0x468920, 0x468D50 and the draw 0x466F60 are exact).
+**	Build_Cells 0x468920 (D3DXVECTOR3 points[8] built with p + D3DXVECTOR3(0,0,0) and p + D3DXVECTOR3(0,0,1)),
+**	and 0x468240 (all functions in landdmap.cpp are now byte-exact).
 **	Compiled with /YX as the render stretch (libdefs.APP_YX_STRETCHES) and <d3dx8.h> first: the client emits D3DXVECTOR4's
 **	constructor 0x468730 behind its first user 0x468240 and Vector4's 0x468E70 (Render's Matrix3D rows) behind the last
 **	plain function; only a precompiled header holding d3dx8.h ahead of dx8wrapper.h's vector4.h gives both (plain: 0x468E70
