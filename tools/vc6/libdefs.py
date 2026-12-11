@@ -218,6 +218,8 @@ APP_YX_EXTRA = (
     # (0x4418E0, behind the std instances) and VectorINIClass's ??_G / dtor right after find_or_insert (0x441220), the
     # lag of a PCH-creating unit's header inlines; with the PCH's header order of soundlib.cpp every function is placed
     'app/audio/soundlib.cpp',
+    # unknown_431e30.cpp 0x431E30-0x433D00 (IM1): __stl_next_prime and ~ArgvClass behind the instances, as soundlib
+    'app/audio/unknown_431e30.cpp',
 )
 
 FILE_FLAGS = {('wwlib', 'rawfile.cpp'): vc6.DEFAULT_FLAGS + ' /GX'}
