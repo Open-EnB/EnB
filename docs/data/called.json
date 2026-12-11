@@ -84,6 +84,12 @@
 "??0GridCullSystemClass@@QAE@XZ": [
 "0x8D6FA0"
 ],
+"??0GridWSClassicEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
+"0x939EE0"
+],
+"??0GridWSEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
+"0x93A890"
+],
 "??0HAnimComboClass@@QAE@H@Z": [
 "0x931660"
 ],
@@ -1008,6 +1014,9 @@
 "?Get_List_Index@INIClass@@QAEHPBD0HQAPAD@Z": [
 "0x9CB2E0"
 ],
+"?Get_Material@MeshMatDescClass@@QBEPAVVertexMaterialClass@@HH@Z": [
+"0x946F80"
+],
 "?Get_Model@MeshClass@@QAEPAVMeshModelClass@@XZ": [
 "0x93EDB0"
 ],
@@ -1102,6 +1111,7 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
+"0x94C390",
 "0x94F000",
 "0x950DF0"
 ],
@@ -2055,7 +2065,8 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390"
+"0x94C390",
+"0x94F000"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2684,9 +2695,6 @@
 "data:??_B?1??Get@DurationAccessorClass@@UAEABIXZ@51": [
 "0xC416DC"
 ],
-"data:??_B?1??Get_Unknown1AC@@YAPAVSubsInterfaceClass@@XZ@51": [
-"0xBDA909"
-],
 "data:??_C@_00A@?$AA@": [
 "0xBDA908"
 ],
@@ -2858,17 +2866,11 @@
 "data:??_R0X@8": [
 "0xB79450"
 ],
-"data:?ANIMATION_BLEND_TIME@@3MB": [
-"0xB04494"
-],
 "data:?AT_MAX_LOD@RenderObjClass@@2MB": [
 "0xB11560"
 ],
 "data:?AT_MIN_LOD@RenderObjClass@@2MB": [
 "0xB1155C"
-],
-"data:?Actions@ActionIconClass@@2V?$VectorClass@PAVActionIconClass@@@@A": [
-"0xBE6000"
 ],
 "data:?ActiveIterators@CallbackManager@@2V?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@A": [
 "0xBE34E0"
@@ -3029,9 +3031,6 @@
 "data:?GlobalErrorStrings@@3PAPADA": [
 "0xBB25F0"
 ],
-"data:?Glow_Colors@CharacterViewClass@@2PAVVector3@@A": [
-"0xBE6018"
-],
 "data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
 "0xBE70E8"
 ],
@@ -3044,6 +3043,9 @@
 "data:?Holder@TreeCodecHolderClass@@2V1@A": [
 "0xBE3AB0"
 ],
+"data:?INVALID_ID@UniqueDesignIDLookupClass@@2HB": [
+"0xAECC44"
+],
 "data:?Identity@Matrix3D@@2V1@B": [
 "0xBF9330"
 ],
@@ -3052,6 +3054,9 @@
 ],
 "data:?Info@@3PAUPickInfoStruct@@A": [
 "0xBE71E0"
+],
+"data:?InfoCount@@3HA": [
+"0xBE79E0"
 ],
 "data:?Instance@BuffDatabaseClass@@2PAV1@A": [
 "0xBE6014"
@@ -3158,9 +3163,6 @@
 "data:?PacketsOut@BandwidthAccountingClass@@2IA": [
 "0xBF4068"
 ],
-"data:?Page@SubsInterfaceClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
-"0xBE8AB0"
-],
 "data:?Pair_Value_Buffer@@3PADA": [
 "0xBE3B60"
 ],
@@ -3191,7 +3193,7 @@
 "data:?ProgramInstance@@3PAUHINSTANCE__@@A": [
 "0xC1E1B8"
 ],
-"data:?Public_Palettes@PaletteManagerClass@@2V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
+"data:?Public_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F58"
 ],
 "data:?Queue@KeyboardHandlerClass@@2PAVKeyQueueClass@@A": [
@@ -3224,7 +3226,7 @@
 "data:?ScreenResolution@Render2DClass@@1VRectClass@@A": [
 "0xC07550"
 ],
-"data:?Secret_Palettes@PaletteManagerClass@@2V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
+"data:?Secret_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F68"
 ],
 "data:?SectorTypeNames@@3PAPADA": [
@@ -3481,9 +3483,6 @@
 "data:?UnknownGlobal@DeltaString@@2HA": [
 "0xBE3A9C"
 ],
-"data:?Unknown_AECC44@@3QBHB": [
-"0xAECC44"
-],
 "data:?Unknown_B08C90@@3HB": [
 "0xB08C90"
 ],
@@ -3625,20 +3624,23 @@
 "data:?Unknown_BE7C70@@3PAPAUMouseCursorEntry@@A": [
 "0xBE7C70"
 ],
+"data:?Unknown_BE8AA0@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+"0xBE8AA0"
+],
+"data:?Unknown_BE8AB0@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+"0xBE8AB0"
+],
+"data:?Unknown_BE8AC0@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+"0xBE8AC0"
+],
 "data:?Unknown_BE8AD4@@3PAVRegistrationCallbackClass@@A": [
 "0xBE8AD4"
 ],
 "data:?Unknown_BE8AD8@@3PAVSub14CClass@@A": [
 "0xBE8AD8"
 ],
-"data:?Url@SubsInterfaceClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
-"0xBE8AC0"
-],
 "data:?UseCount@FactionDatabaseClass@@0HA": [
 "0xBE8B24"
-],
-"data:?Version@SubsInterfaceClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
-"0xBE8AA0"
 ],
 "data:?ZFar@DX8Wrapper@@1MA": [
 "0xC00630"
@@ -3970,9 +3972,6 @@
 "data:?id@?$numpunct@D@std@@2V0locale@2@A": [
 "0xC40F80"
 ],
-"data:?instance@?1??Get_Unknown1AC@@YAPAVSubsInterfaceClass@@XZ@4V2@A": [
-"0xBDA960"
-],
 "data:?instance@?1??Peek_Instance@?$SingletonClass@VINIManager@@@@SAPAVINIManager@@XZ@4V2@A": [
 "0xC416D8"
 ],
@@ -4048,9 +4047,6 @@
 "data:__real@4@00000000000000000000": [
 "0xAE7244"
 ],
-"data:__real@4@3fd78cbccc0000000000": [
-"0xAE7948"
-],
 "data:__real@4@3fe7d6bf950000000000": [
 "0xAE8718"
 ],
@@ -4102,11 +4098,9 @@
 "data:__real@4@3ff48000000000000000": [
 "0xB024BC"
 ],
-"data:__real@4@3ff483126e978d4fe000": [
-"0xAFEB7C"
-],
 "data:__real@4@3ff483126f0000000000": [
-"0xAF9F44"
+"0xAF9F44",
+"0xAFEB7C"
 ],
 "data:__real@4@3ff4ebedfa0000000000": [
 "0xAFC3F0"
@@ -4129,11 +4123,9 @@
 "data:__real@4@3ff68000000000000000": [
 "0xAFE93C"
 ],
-"data:__real@4@3ff683126e978d4fe000": [
-"0xAFEB70"
-],
 "data:__real@4@3ff683126f0000000000": [
-"0xAFD488"
+"0xAFD488",
+"0xAFEB70"
 ],
 "data:__real@4@3ff68888888888888800": [
 "0xAEA678",
@@ -4191,19 +4183,15 @@
 "0xB06094"
 ],
 "data:__real@4@3ff9a3d70a0000000000": [
-"0xAFD374"
-],
-"data:__real@4@3ff9a3d70a3d70a3d800": [
+"0xAFD374",
 "0xAFEB78"
 ],
 "data:__real@4@3ffa8888890000000000": [
 "0xAEF784"
 ],
-"data:__real@4@3ffaccccccccccccd000": [
-"0xAFEB64"
-],
 "data:__real@4@3ffacccccd0000000000": [
-"0xAE9AE4"
+"0xAE9AE4",
+"0xAFEB64"
 ],
 "data:__real@4@3ffb8000000000000000": [
 "0xAEC888"
@@ -4211,11 +4199,12 @@
 "data:__real@4@3ffb8888890000000000": [
 "0xB07288"
 ],
-"data:__real@4@3ffbccccccccccccd000": [
-"0xAEFA60"
+"data:__real@4@3ffbaaaaab0000000000": [
+"0xAFEF00"
 ],
 "data:__real@4@3ffbcccccd0000000000": [
-"0xAE74F8"
+"0xAE74F8",
+"0xAEFA60"
 ],
 "data:__real@4@3ffbf5c28f0000000000": [
 "0xAFFE80"
@@ -4407,6 +4396,7 @@
 "0xAEA664"
 ],
 "data:__real@4@4001a000000000000000": [
+"0xAED3F8",
 "0xAF8428"
 ],
 "data:__real@4@4001b758b30000000000": [
@@ -4568,9 +4558,6 @@
 "data:__real@4@4015bebc200000000000": [
 "0xB028A0"
 ],
-"data:__real@4@4016ffffff0000000000": [
-"0xAFEAD8"
-],
 "data:__real@4@407effffff0000000000": [
 "0xB068F4"
 ],
@@ -4692,6 +4679,9 @@
 "data:__real@8@3ff783126f0000000000": [
 "0xB07F48"
 ],
+"data:__real@8@3ff7a0224f1c00f7a000": [
+"0xAED050"
+],
 "data:__real@8@3ff8a3d70a0000000000": [
 "0xAF3F00"
 ],
@@ -4740,6 +4730,9 @@
 "data:__real@8@3ffeaaaaaaaaaab41000": [
 "0xAEEC50"
 ],
+"data:__real@8@3ffeb504f333f9d10800": [
+"0xAED040"
+],
 "data:__real@8@3ffec000000000000000": [
 "0xAFE168"
 ],
@@ -4754,6 +4747,12 @@
 ],
 "data:__real@8@3ffee666666666666800": [
 "0xAF0628"
+],
+"data:__real@8@3ffeff069da0c0a04000": [
+"0xAED060"
+],
+"data:__real@8@3ffeffff37a9e2a1f000": [
+"0xAED030"
 ],
 "data:__real@8@3fff8000000000000000": [
 "0xAE9AA0"

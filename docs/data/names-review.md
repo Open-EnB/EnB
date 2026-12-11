@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4919 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6012 | 25 |
-| 2 | one namer's description of what it is or does | 13818 | 2929 |
+| 2 | one namer's description of what it is or does | 13831 | 2929 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16226 | 4214 |
 
 ## For review (score 3 and below)
@@ -2228,11 +2228,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D5F40` | `app/client/fontsys.cpp:303` | untagged neutral name |
 | 1 | `Unknown_6D60C0` | `app/client/fontsys.cpp:347` | untagged neutral name |
 | 1 | `Unknown4C4` | `app/client/fontsys.cpp:395` | untagged neutral name |
-| 1 | `unknown` | `app/client/fontsys.cpp:427` | untagged neutral name |
-| 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:450` | untagged neutral name |
-| 1 | `Unknown_6CD6F0` | `app/client/fontsys.cpp:490` | untagged neutral name |
-| 1 | `Unknown_6CCE60` | `app/client/fontsys.cpp:526` | untagged neutral name |
-| 1 | `v` | `app/client/fontsys.cpp:608` | neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits |
+| 1 | `unknown` | `app/client/fontsys.cpp:426` | untagged neutral name |
+| 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:448` | untagged neutral name |
+| 1 | `Unknown_6CD6F0` | `app/client/fontsys.cpp:486` | untagged neutral name |
+| 1 | `Unknown_6CCE60` | `app/client/fontsys.cpp:522` | untagged neutral name |
+| 1 | `v` | `app/client/fontsys.cpp:611` | neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits |
 | 1 | `Unknown464` | `app/client/fontsys.cpp:948` | untagged neutral name |
 | 1 | `Unknown_6D8780` | `app/client/fontsys.cpp:955` | untagged neutral name |
 | 1 | `Unknown_6D87D0` | `app/client/fontsys.cpp:962` | untagged neutral name |
@@ -4006,8 +4006,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7BCA70` | `app/client/mainview.cpp:1614` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/mainview.cpp:1614` | untagged neutral name |
 | 1 | `Unknown_512B10` | `app/client/mainview.cpp:1700` | untagged neutral name |
-| 1 | `Unknown_60` | `app/client/mainview.cpp:1790` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/mainview.cpp:1822` | untagged neutral name |
+| 1 | `Unknown_60` | `app/client/mainview.cpp:1780` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/mainview.cpp:1819` | untagged neutral name |
 | 1 | `Unknown_513540` | `app/client/mainview.cpp:1902` | untagged neutral name |
 | 1 | `Unknown_6F5140` | `app/client/mainview.cpp:1915` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/mainview.cpp:1916` | untagged neutral name |
@@ -18294,42 +18294,48 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `g` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
 | 2 | `b` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
 | 2 | `a` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
-| 2 | `color` | `app/client/fontsys.cpp:430` | builder |
-| 2 | `color` | `app/client/fontsys.cpp:430` | builder: parameter of color |
-| 2 | `target` | `app/client/fontsys.cpp:431` | builder |
-| 2 | `target` | `app/client/fontsys.cpp:431` | builder: parameter of target |
-| 2 | `second` | `app/client/fontsys.cpp:432` | builder |
-| 2 | `second` | `app/client/fontsys.cpp:432` | builder: parameter of second |
-| 2 | `pos` | `app/client/fontsys.cpp:434` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
-| 2 | `pos` | `app/client/fontsys.cpp:434` | builder: parameter of pos |
-| 2 | `strips` | `app/client/fontsys.cpp:536` | builder: horizontal strips covering TextWidth |
-| 2 | `shader` | `app/client/fontsys.cpp:568` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
-| 2 | `shader` | `app/client/fontsys.cpp:568` | builder: parameter of shader |
-| 2 | `blue` | `app/client/fontsys.cpp:571` | builder: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text |
-| 2 | `blue` | `app/client/fontsys.cpp:571` | builder: parameter of blue |
-| 2 | `pass` | `app/client/fontsys.cpp:571` | builder: parameter of blue |
-| 2 | `strip_w` | `app/client/fontsys.cpp:580` | builder: the strip's width in texels; always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns |
-| 2 | `strip_w` | `app/client/fontsys.cpp:580` | builder: parameter of strip_w |
-| 2 | `screen` | `app/client/fontsys.cpp:581` | builder: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers) |
-| 2 | `screen` | `app/client/fontsys.cpp:581` | builder: parameter of screen |
-| 2 | `limit` | `app/client/fontsys.cpp:581` | builder: parameter of screen |
-| 2 | `span` | `app/client/fontsys.cpp:581` | builder: parameter of screen |
-| 2 | `clip` | `app/client/fontsys.cpp:581` | builder: parameter of screen |
-| 2 | `rect` | `app/client/fontsys.cpp:581` | builder: parameter of screen |
-| 2 | `qw` | `app/client/fontsys.cpp:620` | builder: the quad's width in texels; qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there |
-| 2 | `qw` | `app/client/fontsys.cpp:620` | builder: parameter of qw |
-| 2 | `qx` | `app/client/fontsys.cpp:621` | builder |
-| 2 | `u_end` | `app/client/fontsys.cpp:622` | builder |
-| 2 | `u_start` | `app/client/fontsys.cpp:623` | builder |
-| 2 | `cut` | `app/client/fontsys.cpp:625` | builder |
-| 2 | `qy` | `app/client/fontsys.cpp:634` | builder |
-| 2 | `vt` | `app/client/fontsys.cpp:635` | builder |
-| 2 | `rows` | `app/client/fontsys.cpp:636` | builder |
-| 2 | `cell` | `app/client/fontsys.cpp:680` | builder: the underline cell's size as read and as a float (the client copies +0x2E0 to a slot before the fild, 0x6D7639: an int local; converted straight from the member the residue is 78) |
-| 2 | `cell` | `app/client/fontsys.cpp:680` | builder: parameter of cell |
-| 2 | `size2` | `app/client/fontsys.cpp:680` | builder: parameter of cell |
-| 2 | `line` | `app/client/fontsys.cpp:686` | builder: the underline's texture, read into a local before the call (0x6D768B: in eax, loaded as Get_Height's result is stored) |
-| 2 | `line` | `app/client/fontsys.cpp:686` | builder: parameter of line |
+| 2 | `color` | `app/client/fontsys.cpp:429` | builder |
+| 2 | `color` | `app/client/fontsys.cpp:429` | builder: parameter of color |
+| 2 | `target` | `app/client/fontsys.cpp:430` | builder |
+| 2 | `target` | `app/client/fontsys.cpp:430` | builder: parameter of target |
+| 2 | `second` | `app/client/fontsys.cpp:431` | builder |
+| 2 | `second` | `app/client/fontsys.cpp:431` | builder: parameter of second |
+| 2 | `pos` | `app/client/fontsys.cpp:432` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
+| 2 | `pos` | `app/client/fontsys.cpp:432` | builder: parameter of pos |
+| 2 | `height` | `app/client/fontsys.cpp:530` | builder: height in pixels of each stacked strip |
+| 2 | `strips` | `app/client/fontsys.cpp:533` | builder: horizontal strips covering TextWidth |
+| 2 | `shader` | `app/client/fontsys.cpp:567` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
+| 2 | `shader` | `app/client/fontsys.cpp:567` | builder: parameter of shader |
+| 2 | `blue` | `app/client/fontsys.cpp:570` | builder: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text |
+| 2 | `blue` | `app/client/fontsys.cpp:570` | builder: parameter of blue |
+| 2 | `pass` | `app/client/fontsys.cpp:570` | builder: parameter of blue |
+| 2 | `strip_w` | `app/client/fontsys.cpp:579` | builder: the strip's width in texels; always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns |
+| 2 | `strip_w` | `app/client/fontsys.cpp:579` | builder: parameter of strip_w |
+| 2 | `screen` | `app/client/fontsys.cpp:580` | builder: screen position, horizontal and vertical pixel limits |
+| 2 | `screen` | `app/client/fontsys.cpp:580` | builder: parameter of screen |
+| 2 | `limit` | `app/client/fontsys.cpp:580` | builder: parameter of screen |
+| 2 | `span` | `app/client/fontsys.cpp:580` | builder: parameter of screen |
+| 2 | `clip_x` | `app/client/fontsys.cpp:581` | builder: scaled clip and text bounds on each axis |
+| 2 | `clip_x` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
+| 2 | `clip_y` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
+| 2 | `rect_x` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
+| 2 | `rect_y` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
+| 2 | `px` | `app/client/fontsys.cpp:586` | builder: horizontal strip position before scaling to screen pixels |
+| 2 | `screen_y` | `app/client/fontsys.cpp:597` | builder: the projected y coordinate before conversion to pixels |
+| 2 | `qw` | `app/client/fontsys.cpp:623` | builder: the quad's width in texels; qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there |
+| 2 | `qw` | `app/client/fontsys.cpp:623` | builder: parameter of qw |
+| 2 | `qx` | `app/client/fontsys.cpp:624` | builder |
+| 2 | `u_end` | `app/client/fontsys.cpp:625` | builder |
+| 2 | `u_start` | `app/client/fontsys.cpp:626` | builder |
+| 2 | `cut` | `app/client/fontsys.cpp:628` | builder |
+| 2 | `qy` | `app/client/fontsys.cpp:637` | builder |
+| 2 | `vt` | `app/client/fontsys.cpp:638` | builder |
+| 2 | `rows` | `app/client/fontsys.cpp:639` | builder |
+| 2 | `cell` | `app/client/fontsys.cpp:683` | builder: the underline cell's size as read and as a float (the client copies +0x2E0 to a slot before the fild, 0x6D7639: an int local; converted straight from the member the residue is 78) |
+| 2 | `cell` | `app/client/fontsys.cpp:683` | builder: parameter of cell |
+| 2 | `size2` | `app/client/fontsys.cpp:683` | builder: parameter of cell |
+| 2 | `line` | `app/client/fontsys.cpp:689` | builder: the underline's texture, read into a local before the call (0x6D768B: in eax, loaded as Get_Height's result is stored) |
+| 2 | `line` | `app/client/fontsys.cpp:689` | builder: parameter of line |
 | 2 | `translation` | `app/client/fontsys.cpp:923` | builder: the text's place, scaled up by +0x4DC / +0x4E0 |
 | 2 | `translation` | `app/client/fontsys.cpp:923` | builder: parameter of translation |
 | 2 | `pixel` | `app/client/fontsys.cpp:928` | builder: the place in screen pixels, snapped to a pixel's centre and scaled back (defined after sx: the client's fld X; fmul sx at 0x6D8415) |
@@ -19507,6 +19513,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/mainview.cpp:905` | builder |
 | 2 | `time` | `app/client/mainview.cpp:905` | builder: parameter of time |
 | 2 | `hours` | `app/client/mainview.cpp:905` | builder: parameter of time |
+| 2 | `light_offset` | `app/client/mainview.cpp:1054` | builder |
+| 2 | `offset` | `app/client/mainview.cpp:1055` | builder |
+| 2 | `frame` | `app/client/mainview.cpp:1084` | builder |
 | 2 | `index` | `app/client/mainview.cpp:1132` | builder: parameter of MainViewClass::Profile_Child |
 | 2 | `target` | `app/client/mainview.cpp:1419` | builder |
 | 2 | `set` | `app/client/mainview.cpp:1422` | builder: the changed TargetGameID field (a local: the client keeps its slot, frame 0x108) |
@@ -19515,6 +19524,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `threat_mob_level` | `app/client/mainview.cpp:1434` | builder |
 | 2 | `co` | `app/client/mainview.cpp:1453` | builder: the targeted object |
 | 2 | `sclient` | `app/client/mainview.cpp:1611` | builder: the space client (As_Space_Client) |
+| 2 | `v` | `app/client/mainview.cpp:1795` | builder: screen point on the camera's view plane |
+| 2 | `ray_length2` | `app/client/mainview.cpp:1801` | builder: squared length of the rotated picking ray |
+| 2 | `inv_length` | `app/client/mainview.cpp:1803` | builder: ray normalization scale |
+| 2 | `ray_x` | `app/client/mainview.cpp:1806` | builder: the normalized ray's X component |
 | 2 | `model` | `app/client/mainview.cpp:1915` | builder: the backdrop's model |
 | 2 | `model` | `app/client/mainview.cpp:1915` | builder: parameter of model |
 | 2 | `if` | `app/client/mainview.cpp:1925` | builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail) |
