@@ -1,0 +1,100 @@
+HYPOTHESIS = ('FO1 b13: 0x641FA0\'s /Ob2 budget grows with its own statement count: the four identical copies (the client\'s '
+              'code is the same at each) as calls of one inline function leave the function fewer statements, so '
+              'hashtable::begin stays out of line as the client calls it')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+HEAD = '// NOT EXACT: 0x641FA0'
+HELPER = ('static inline void Unknown_Sort_By_Distance(StarbaseInterface *iface, GadgetClass *gadget)\n'
+          '{\n'
+          '\tif (gadget && ((RenderObjGadgetClass *)gadget)->RObj && iface->UnknownC0.D->Avatar) {\n'
+          '\t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\n'
+          '\t\tVector3 apos = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation();\n'
+          '\t\tint distance = (int)(apos - pos).Length();\n'
+          '\t\tif (distance > 999) {\n'
+          '\t\t\tdistance = 999;\n'
+          '\t\t} else if (distance < 1) {\n'
+          '\t\t\tdistance = 1;\n'
+          '\t\t}\n'
+          '\t\tgadget->Set_Sort_Order(distance);\n'
+          '\t}\n'
+          '}\n')
+HELPER_M = HELPER.replace('static inline void Unknown_Sort_By_Distance(StarbaseInterface *iface, GadgetClass *gadget)',
+                          'inline void StarbaseInterface_Sort(StarbaseInterface *iface, GadgetClass *gadget)')
+HELPER_FI = HELPER.replace('static inline void', 'static __forceinline void')
+
+def body():
+    src = open(FILE).read()
+    i = src.index('void StarbaseInterface::Unknown_641FA0()')
+    j = src.index('{\n', i) + 2
+    k = src.index('\n}\n', j) + 1
+    return src[j:k]
+B = body()
+
+def calls(b, name, sites, compact):
+    reps = [
+        ('\t\t\tGadgetClass *gadget = Unknown118[i];\n\t\t\tUNKNOWN_DISTANCE(gadget)\n', 'Unknown118[i]', '\t\t\t'),
+        ('\t\t\tGadgetClass *gadget = Unknown180;\n\t\t\tUNKNOWN_DISTANCE(gadget)\n', 'Unknown180', '\t\t\t'),
+        ('\t\t\tGadgetClass *gadget = UnknownF8[i];\n\t\t\tUNKNOWN_DISTANCE(gadget)\n', 'UnknownF8[i]', '\t\t\t'),
+        ('\t\t\t\tGadgetClass *gadget = Unknown13C[i]->Unknown14;\n\t\t\t\tUNKNOWN_DISTANCE(gadget)\n', 'Unknown13C[i]->Unknown14', '\t\t\t\t'),
+    ]
+    for k, (old, arg, ind) in enumerate(reps):
+        if k in sites:
+            if compact:
+                new = ind + '%s(this, %s);\n\n' % (name, arg)
+            else:
+                new = old.replace('UNKNOWN_DISTANCE(gadget)', '%s(this, gadget);' % name)
+            assert b.count(old) == 1
+            b = b.replace(old, new)
+    return b
+
+FORMS = {}
+for hn, h in (('st', HELPER), ('fi', HELPER_FI)):
+    for compact in (False, True):
+        name = 'Unknown_Sort_By_Distance'
+        FORMS['%s_%s_all4' % (hn, 'c' if compact else 'g')] = [(HEAD, h + HEAD), (B, calls(B, name, {0, 1, 2, 3}, compact))]
+FORMS['st_g_first3'] = [(HEAD, HELPER + HEAD), (B, calls(B, 'Unknown_Sort_By_Distance', {0, 1, 2}, False))]
+FORMS['st_g_loops'] = [(HEAD, HELPER + HEAD), (B, calls(B, 'Unknown_Sort_By_Distance', {0, 2}, False))]
+FORMS = {
+    'defonly': [(HEAD, HELPER + HEAD)],
+    'one_site': [(HEAD, HELPER + HEAD), (B, calls(B, 'Unknown_Sort_By_Distance', {1}, False))],
+    'all4_m': [(HEAD, HELPER + HEAD), (B, calls(B, 'Unknown_Sort_By_Distance', {0, 1, 2, 3}, False))],
+}
+D4OLD = '\t\t\tGadgetClass *gadget = savatar->Unknown14;\n\t\t\tUNKNOWN_DISTANCE_2(gadget)\n'
+def d4(b, compact):
+    assert b.count(D4OLD) == 1
+    return b.replace(D4OLD, '\t\t\tUnknown_63BB10(savatar->Unknown14);\n\n' if compact else '\t\t\tGadgetClass *gadget = savatar->Unknown14;\n\t\t\tUnknown_63BB10(gadget);\n')
+FORMS = {
+    'h4_d4call': [(HEAD, HELPER + HEAD), (B, d4(calls(B, 'Unknown_Sort_By_Distance', {0, 1, 2, 3}, False), False))],
+    'h4c_d4callc': [(HEAD, HELPER + HEAD), (B, d4(calls(B, 'Unknown_Sort_By_Distance', {0, 1, 2, 3}, True), True))],
+    'macro_d4call': [(B, d4(B, False))],
+    'h2_d4call': [(HEAD, HELPER + HEAD), (B, d4(calls(B, 'Unknown_Sort_By_Distance', {0, 2}, False), False))],
+}
+DEF = 'void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)\n'
+FORMS = {
+    'fi63_d4call': [(DEF, '__forceinline ' + DEF), (B, d4(B, False))],
+    'in63_d4call': [(DEF, 'inline ' + DEF), (B, d4(B, False))],
+    'fi63_h4_d4call': [(DEF, '__forceinline ' + DEF), (HEAD, HELPER + HEAD), (B, d4(calls(B, 'Unknown_Sort_By_Distance', {0, 1, 2, 3}, False), False))],
+}
+import itertools
+M2T = "\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n\t\tVector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos; \\\n"
+assert open(FILE).read().count(M2T) == 1
+def m2(peek_t, peek_p, avp):
+    s = M2T
+    if peek_t:
+        s = s.replace("((RenderObjGadgetClass *)(gadget))->RObj && ", "((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj() && ")
+    if peek_p:
+        s = s.replace("((RenderObjGadgetClass *)(gadget))->RObj->Get", "((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj()->Get")
+    if avp:
+        s = s.replace("UnknownC0.D->Avatar->Get_Transform", "UnknownC0.D->Avatar.Peek()->Get_Transform")
+    return (M2T, s)
+FORMS = {}
+H4 = calls(B, 'Unknown_Sort_By_Distance', {0, 1, 2, 3}, False)
+for pt, pp, av, pre, arrow in itertools.product([0, 1], [0, 1], [0, 1], [0, 1], [0, 1]):
+    b = H4
+    if pre:
+        b = b.replace('it != UnknownD4.end(); it++) {', 'it != UnknownD4.end(); ++it) {')
+    if arrow:
+        b = b.replace('UIStarbaseUnknownCCClass *savatar = (*it).second;', 'UIStarbaseUnknownCCClass *savatar = it->second;')
+    FORMS['t%d_p%d_a%d_pre%d_ar%d' % (pt, pp, av, pre, arrow)] = [(HEAD, HELPER + HEAD), m2(pt, pp, av), (B, b)]
