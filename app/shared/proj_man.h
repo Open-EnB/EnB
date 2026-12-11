@@ -225,42 +225,5 @@ public:
 	bool							Unknown140;						// +0x140  // NAME 1: neutral (D10)
 };
 
-/*
-** StaticShadowTexMgrClass: the unique shadow textures of the static shadow projectors (Renegade's,
-** with a RefCountClass base in E&B)
-*/
-class StaticShadowTexMgrClass : public RefCountClass
-{
-public:
-	StaticShadowTexMgrClass(void);	// NAME 5 thunk confirmed
-	virtual ~StaticShadowTexMgrClass(void);
-	void						Reset(void);
-
-	TextureClass *			Peek_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation);
-	void						Add_Shadow_Texture(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);
-	void						Remove_Shadow_Texture(TextureClass * tex);
-
-private:
-
-	class	 ShadowTexClass
-	{
-	public:
-		ShadowTexClass(void) : ObjectTypeID(0), ObjectOrientation(1), Texture(NULL) {}
-		// the client keeps uncalled copies of these three (0x4916B0, 0x491730, 0x4917C0): defined in proj_man.cpp
-		ShadowTexClass(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);
-		ShadowTexClass(const ShadowTexClass & that);
-		~ShadowTexClass(void);	// NAME 5 thunk confirmed
-		const ShadowTexClass & operator = (const ShadowTexClass & that);
-
-		bool					operator == (const ShadowTexClass &)						{ return false; }
-		bool					operator != (const ShadowTexClass & that)					{ return true; }
-		uint32				ObjectTypeID;			// +0x00
-		Quaternion			ObjectOrientation;	// +0x04
-		TextureClass *		Texture;					// +0x14
-	};
-
-	DynamicVectorClass<ShadowTexClass>	ShadowTextures;	// +0x08
-};
-
 
 #endif
