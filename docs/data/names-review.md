@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6016 | 25 |
-| 2 | one namer's description of what it is or does | 13535 | 2925 |
+| 3 | two models agree, and the name follows the conventions | 6015 | 25 |
+| 2 | one namer's description of what it is or does | 13549 | 2925 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16220 | 4217 |
 
 ## For review (score 3 and below)
@@ -16212,14 +16212,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `MODE_2` | `app/wwudp/cordcon.h:148` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
 | 1 | `Unknown28` | `app/wwudp/cordcon.h:202` | neutral: only cleared and freed |
 | 1 | `unknown0c` | `app/wwudp/cordcon.h:223` | untagged neutral name |
-| 1 | `idle` | `app/wwudp/cordcon.h:274` | neutral: after openc / read |
-| 1 | `closec` | `app/wwudp/cordcon.h:276` | after openc |
-| 1 | `Unknown_850200` | `app/wwudp/cordcon.h:279` | neutral |
-| 1 | `Unknown0C` | `app/wwudp/cordcon.h:284` | untagged neutral name |
-| 1 | `Unknown14` | `app/wwudp/cordcon.h:286` | untagged neutral name |
-| 1 | `Unknown18` | `app/wwudp/cordcon.h:287` | untagged neutral name |
-| 1 | `Unknown1C` | `app/wwudp/cordcon.h:288` | untagged neutral name |
-| 1 | `Unknown98` | `app/wwudp/cordcon.h:309` | untagged neutral name |
+| 1 | `idle` | `app/wwudp/cordcon.h:273` | neutral: after openc / read |
+| 1 | `closec` | `app/wwudp/cordcon.h:275` | after openc |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.h:278` | neutral |
+| 1 | `Unknown0C` | `app/wwudp/cordcon.h:283` | untagged neutral name |
+| 1 | `Unknown14` | `app/wwudp/cordcon.h:285` | untagged neutral name |
+| 1 | `Unknown18` | `app/wwudp/cordcon.h:286` | untagged neutral name |
+| 1 | `Unknown1C` | `app/wwudp/cordcon.h:287` | untagged neutral name |
+| 1 | `Unknown98` | `app/wwudp/cordcon.h:308` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordmgr.cpp:37` | untagged neutral name |
 | 1 | `Unknown04` | `app/wwudp/cordmgr.cpp:59` | untagged neutral name |
 | 1 | `Unknown08` | `app/wwudp/cordmgr.cpp:140` | untagged neutral name |
@@ -29354,9 +29354,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pos` | `app/shared/unknown_474530.cpp:648` | builder |
 | 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:659` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
 | 2 | `scale` | `app/shared/unknown_474530.cpp:749` | after what it does |
-| 2 | `xv` | `app/shared/unknown_474530.cpp:956` | builder |
-| 2 | `yv` | `app/shared/unknown_474530.cpp:957` | builder |
-| 2 | `zv` | `app/shared/unknown_474530.cpp:958` | builder |
+| 2 | `x` | `app/shared/unknown_474530.cpp:921` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:922` | builder: wrapped patch y coordinate |
+| 2 | `geometry` | `app/shared/unknown_474530.cpp:931` | builder: source transform for this decoration |
+| 2 | `shadow` | `app/shared/unknown_474530.cpp:932` | builder: transform aligned to the terrain normal |
+| 2 | `x` | `app/shared/unknown_474530.cpp:934` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:935` | builder: wrapped patch y coordinate |
+| 2 | `xv` | `app/shared/unknown_474530.cpp:953` | builder |
+| 2 | `yv` | `app/shared/unknown_474530.cpp:954` | builder |
+| 2 | `zv` | `app/shared/unknown_474530.cpp:955` | builder |
+| 2 | `nv` | `app/shared/unknown_474530.cpp:968` | builder: vertex count for this patch |
+| 2 | `ni` | `app/shared/unknown_474530.cpp:969` | builder: index count for this patch |
+| 2 | `records` | `app/shared/unknown_474530.cpp:970` | builder: patch records receiving the mesh buffers |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:977` | builder: locks the tree vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:984` | builder: locks the tree index buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1004` | builder: locks the shadow vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1011` | builder: locks the shadow index buffer for writing |
 | 2 | `type` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `ini` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `name` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
@@ -29491,21 +29504,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:967` | builder: placeholder, the writer of buildHeader 0x8551F0's quality byte |
 | 2 | `out` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
 | 2 | `value` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
+| 2 | `pos` | `app/wwudp/cordcon.cpp:972` | builder: the read offset into data |
 | 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
 | 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
-| 2 | `pos` | `app/wwudp/cordcon.cpp:990` | builder: the read offset into data, past the 10-byte CordHeader |
 | 2 | `flags` | `app/wwudp/cordcon.cpp:991` | builder: the header flags byte (CordHeader::FLAGS) |
-| 2 | `ackcount` | `app/wwudp/cordcon.cpp:1000` | builder; was ab: the ack count byte as read |
-| 2 | `resends` | `app/wwudp/cordcon.cpp:1003` | builder: the header byte kept in HeaderIn_ |
-| 2 | `seq` | `app/wwudp/cordcon.cpp:1010` | builder: the entry's sequence number |
+| 2 | `ackcount` | `app/wwudp/cordcon.cpp:998` | builder; was ab: the ack count byte as read |
+| 2 | `resends` | `app/wwudp/cordcon.cpp:1001` | builder: the header byte kept in HeaderIn_ |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1008` | builder: the entry's sequence number |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1170` | builder: the block's sequence number |
 | 2 | `size` | `app/wwudp/cordcon.cpp:1172` | builder: the block length as read, before the fragment cut |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1175` | builder: the first fragment's seq |
 | 2 | `isfrag` | `app/wwudp/cordcon.cpp:1185` | builder: the block is one fragment of a message |
 | 2 | `frag` | `app/wwudp/cordcon.cpp:1186` | builder: the fragment index |
 | 2 | `fragindex` | `app/wwudp/cordcon.cpp:1187` | builder; was fb: the fragment index byte as read |
-| 2 | `for` | `app/wwudp/cordcon.cpp:1221` | builder: a missing sequence number |
-| 2 | `s` | `app/wwudp/cordcon.cpp:1221` | builder: parameter of for |
+| 2 | `active` | `app/wwudp/cordcon.cpp:1211` | builder: the active channels of this connection |
+| 2 | `for` | `app/wwudp/cordcon.cpp:1222` | builder: a missing sequence number |
+| 2 | `s` | `app/wwudp/cordcon.cpp:1222` | builder: parameter of for |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
 | 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
@@ -29610,23 +29624,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Cord_Get` | `app/wwudp/cordcon.h:265` | builder: placeholder (the definition's note) |
 | 2 | `Cord_Get` | `app/wwudp/cordcon.h:266` | builder: placeholder (the definition's note) |
 | 2 | `Cord_Put` | `app/wwudp/cordcon.h:267` | builder: placeholder (the definition's note) (inline, cordcon.cpp) |
-| 2 | `Pending_Messages` | `app/wwudp/cordcon.h:271` | what it counts |
-| 2 | `Ip_` | `app/wwudp/cordcon.h:281` | +0x00 (host order) |
-| 2 | `Session_` | `app/wwudp/cordcon.h:283` | +0x08 |
-| 2 | `Key_` | `app/wwudp/cordcon.h:289` | +0x20 the RC4 session key (Encrypt_Data tests it as one 64-bit value) |
-| 2 | `Channels_` | `app/wwudp/cordcon.h:291` | +0x2C |
-| 2 | `Active_` | `app/wwudp/cordcon.h:292` | +0x3C channels in use, in first-use order |
-| 2 | `Ready_` | `app/wwudp/cordcon.h:293` | +0x4C channels with received messages, in arrival order |
-| 2 | `ResendsPending_` | `app/wwudp/cordcon.h:296` | +0x64 |
-| 2 | `Quality_` | `app/wwudp/cordcon.h:307` | +0x90 sent as the header byte: the running percentage of reliable sends that were resends (pumpInternal) |
-| 2 | `HeaderIn_` | `app/wwudp/cordcon.h:308` | +0x94 the peer's header byte |
-| 2 | `ExpireCountdown_` | `app/wwudp/cordcon.h:310` | +0x9C pumpInternal drops expired unreliable records every 8 calls |
-| 2 | `LastReceive_` | `app/wwudp/cordcon.h:312` | +0xA4 time_t (pump: the idle close after 90 s) |
-| 2 | `GoneAway_` | `app/wwudp/cordcon.h:314` | +0xAC set by Go_Away: pump sends nothing |
-| 2 | `CLOSE_STATE` | `app/wwudp/cordcon.h:315` | State's values |
-| 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:318` | close() called |
-| 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:319` | "CLOSE" sent, waiting for its ack |
-| 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:320` | the peer's datagram had CordHeader::FLAG_CLOSING |
+| 2 | `Pending_Messages` | `app/wwudp/cordcon.h:270` | what it counts |
+| 2 | `Ip_` | `app/wwudp/cordcon.h:280` | +0x00 (host order) |
+| 2 | `Session_` | `app/wwudp/cordcon.h:282` | +0x08 |
+| 2 | `Key_` | `app/wwudp/cordcon.h:288` | +0x20 the RC4 session key (Encrypt_Data tests it as one 64-bit value) |
+| 2 | `Channels_` | `app/wwudp/cordcon.h:290` | +0x2C |
+| 2 | `Active_` | `app/wwudp/cordcon.h:291` | +0x3C channels in use, in first-use order |
+| 2 | `Ready_` | `app/wwudp/cordcon.h:292` | +0x4C channels with received messages, in arrival order |
+| 2 | `ResendsPending_` | `app/wwudp/cordcon.h:295` | +0x64 |
+| 2 | `Quality_` | `app/wwudp/cordcon.h:306` | +0x90 sent as the header byte: the running percentage of reliable sends that were resends (pumpInternal) |
+| 2 | `HeaderIn_` | `app/wwudp/cordcon.h:307` | +0x94 the peer's header byte |
+| 2 | `ExpireCountdown_` | `app/wwudp/cordcon.h:309` | +0x9C pumpInternal drops expired unreliable records every 8 calls |
+| 2 | `LastReceive_` | `app/wwudp/cordcon.h:311` | +0xA4 time_t (pump: the idle close after 90 s) |
+| 2 | `GoneAway_` | `app/wwudp/cordcon.h:313` | +0xAC set by Go_Away: pump sends nothing |
+| 2 | `CLOSE_STATE` | `app/wwudp/cordcon.h:314` | State's values |
+| 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:317` | close() called |
+| 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:318` | "CLOSE" sent, waiting for its ack |
+| 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:319` | the peer's datagram had CordHeader::FLAG_CLOSING |
 | 2 | `Cord_Put_Short` | `app/wwudp/cordmgr.cpp:32` | builder: what it does |
 | 2 | `p` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
 | 2 | `value` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
@@ -35759,28 +35773,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BytesInFlight` | `app/wwudp/cordcon.h:197` | agree qwen+sonnet; was InFlight: +0x10 bytes sent, not acked |
 | 3 | `RateWindowStart` | `app/wwudp/cordcon.h:205` | agree qwen+sonnet; was SecondStart: +0x3C |
 | 3 | `Get_Max_Packet_Size` | `app/wwudp/cordcon.h:255` | agree qwen+sonnet; was Unknown_84FA80 |
-| 3 | `Get_Channel` | `app/wwudp/cordcon.h:269` | agree qwen+sonnet: grows Channels_ as the client does |
-| 3 | `idle` | `app/wwudp/cordcon.h:274` | agree: parameter of idle |
-| 3 | `Is_Closed` | `app/wwudp/cordcon.h:278` | agree qwen+sonnet: what it returns |
-| 3 | `Port_` | `app/wwudp/cordcon.h:282` | agree qwen+sonnet: +0x04 |
-| 3 | `OpenChannelCount` | `app/wwudp/cordcon.h:290` | agree qwen+sonnet; was OpenChannels_: +0x28 |
-| 3 | `QueuedMessageCount` | `app/wwudp/cordcon.h:294` | agree qwen+sonnet; was Queued_: +0x5C |
-| 3 | `PendingAcks` | `app/wwudp/cordcon.h:295` | agree qwen+sonnet; was AcksPending_: +0x60 |
-| 3 | `Stats_` | `app/wwudp/cordcon.h:297` | agree qwen+sonnet: +0x68 (constructor 0x85BF30) |
-| 3 | `BytesSent_` | `app/wwudp/cordcon.h:298` | agree qwen+sonnet: +0x6C |
-| 3 | `BytesResent_` | `app/wwudp/cordcon.h:299` | agree qwen+sonnet: +0x70 |
-| 3 | `BytesRead_` | `app/wwudp/cordcon.h:300` | agree qwen+sonnet: +0x74 |
-| 3 | `BytesAcked_` | `app/wwudp/cordcon.h:301` | agree qwen+sonnet: +0x78 |
-| 3 | `Resends_` | `app/wwudp/cordcon.h:302` | agree qwen+sonnet: +0x7C |
-| 3 | `DupAcks_` | `app/wwudp/cordcon.h:303` | agree qwen+sonnet: +0x80 |
-| 3 | `MessagesSent_` | `app/wwudp/cordcon.h:304` | agree qwen+sonnet: +0x84 |
-| 3 | `PacketsIn_` | `app/wwudp/cordcon.h:305` | agree qwen+sonnet: +0x88 |
-| 3 | `DatagramCounter` | `app/wwudp/cordcon.h:306` | agree qwen+sonnet; was PacketsOut_: +0x8C the datagram counter (the wire's bytes 3-4) |
-| 3 | `LastSendTime` | `app/wwudp/cordcon.h:311` | agree qwen+sonnet; was LastSend_: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s) |
-| 3 | `LastPumpTime` | `app/wwudp/cordcon.h:313` | agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_) |
-| 3 | `State` | `app/wwudp/cordcon.h:323` | agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE |
-| 3 | `CloseSeq_` | `app/wwudp/cordcon.h:324` | agree qwen+sonnet: +0xB4 |
-| 3 | `IsServer_` | `app/wwudp/cordcon.h:325` | agree qwen+sonnet: +0xB8 |
+| 3 | `idle` | `app/wwudp/cordcon.h:273` | agree: parameter of idle |
+| 3 | `Is_Closed` | `app/wwudp/cordcon.h:277` | agree qwen+sonnet: what it returns |
+| 3 | `Port_` | `app/wwudp/cordcon.h:281` | agree qwen+sonnet: +0x04 |
+| 3 | `OpenChannelCount` | `app/wwudp/cordcon.h:289` | agree qwen+sonnet; was OpenChannels_: +0x28 |
+| 3 | `QueuedMessageCount` | `app/wwudp/cordcon.h:293` | agree qwen+sonnet; was Queued_: +0x5C |
+| 3 | `PendingAcks` | `app/wwudp/cordcon.h:294` | agree qwen+sonnet; was AcksPending_: +0x60 |
+| 3 | `Stats_` | `app/wwudp/cordcon.h:296` | agree qwen+sonnet: +0x68 (constructor 0x85BF30) |
+| 3 | `BytesSent_` | `app/wwudp/cordcon.h:297` | agree qwen+sonnet: +0x6C |
+| 3 | `BytesResent_` | `app/wwudp/cordcon.h:298` | agree qwen+sonnet: +0x70 |
+| 3 | `BytesRead_` | `app/wwudp/cordcon.h:299` | agree qwen+sonnet: +0x74 |
+| 3 | `BytesAcked_` | `app/wwudp/cordcon.h:300` | agree qwen+sonnet: +0x78 |
+| 3 | `Resends_` | `app/wwudp/cordcon.h:301` | agree qwen+sonnet: +0x7C |
+| 3 | `DupAcks_` | `app/wwudp/cordcon.h:302` | agree qwen+sonnet: +0x80 |
+| 3 | `MessagesSent_` | `app/wwudp/cordcon.h:303` | agree qwen+sonnet: +0x84 |
+| 3 | `PacketsIn_` | `app/wwudp/cordcon.h:304` | agree qwen+sonnet: +0x88 |
+| 3 | `DatagramCounter` | `app/wwudp/cordcon.h:305` | agree qwen+sonnet; was PacketsOut_: +0x8C the datagram counter (the wire's bytes 3-4) |
+| 3 | `LastSendTime` | `app/wwudp/cordcon.h:310` | agree qwen+sonnet; was LastSend_: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s) |
+| 3 | `LastPumpTime` | `app/wwudp/cordcon.h:312` | agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_) |
+| 3 | `State` | `app/wwudp/cordcon.h:322` | agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE |
+| 3 | `CloseSeq_` | `app/wwudp/cordcon.h:323` | agree qwen+sonnet: +0xB4 |
+| 3 | `IsServer_` | `app/wwudp/cordcon.h:324` | agree qwen+sonnet: +0xB8 |
 | 3 | `Cord_SHA` | `app/wwudp/cordmgr.h:40` | agree qwen+sonnet: placeholder |
 | 3 | `Send_Go_Away` | `app/wwudp/cordmgr.h:176` | agree qwen+sonnet: what it sends |
 | 3 | `Release` | `app/wwudp/cordmgr.h:181` | agree qwen+sonnet: after Pump_Releases |
