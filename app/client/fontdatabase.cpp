@@ -1021,7 +1021,7 @@ int FontDatabaseClass::Get_Font_File_Index(const char *chat_name)
 {
 	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return -1;
-	unsigned int chat_index = info->Find_Chat_Index(chat_name);
+	unsigned int chat_index = info->Find_Chat_Index(chat_name);	// NAME 5 assert
 
 	FAIL_IF(chat_index >= MAXFONTS) return -1;
 	return Find_Font_File_Index(info->Font[chat_index]);

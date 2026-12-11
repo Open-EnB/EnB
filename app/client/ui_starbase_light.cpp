@@ -179,8 +179,8 @@ public:
 	void Unknown_646940();								// 0x646940
 	void Read_Lights();								// 0x646A00 (the lights read)	// NAME 3 agree qwen+sonnet; was Unknown_646A00
 	void Unknown_646E00();								// 0x646E00 (key 2)
-	void Unknown_648190();								// 0x648190 (no caller: inlined in Read_Lights; the pad points from the lights manager)
-	void Unknown_648270();								// 0x648270 (no caller: inlined in Unknown_646E00; the pad points into the lights manager)
+	void Read_Light_Positions();								// 0x648190 (no caller: inlined in Read_Lights; the pad points from the lights manager)  // NAME 2 builder; was Unknown_648190: the lights manager offsets of each light and the ambient (1000) into Position / AmbientPosition
+	void Write_Light_Positions();								// 0x648270 (no caller: inlined in Unknown_646E00; the pad points into the lights manager)  // NAME 2 builder; was Unknown_648270: Position / AmbientPosition back to the lights manager (Set_Light_Offset)
 	void Unknown_646F70(bool force);					// 0x646F70 (the sliders into the current light; its texts)  // NAME 3 agree qwen+sonnet [force]: neutral
 	void Unknown_6474C0(int index);						// 0x6474C0 (a light chosen; mode 1: the ambient light)  // NAME 3 agree qwen+sonnet [index]: neutral
 	void Unknown_647B30();								// 0x647B30 (the colour pad dragged)
@@ -393,7 +393,7 @@ void StarbaseLightInterface::Read_Lights()
 	}
 	Fill = StarbaseLightsManagerClass::Get_Instance()->Unknown_764EA0(UnknownE4, UnknownE8, RoomIndex);
 	AmbientColor = StarbaseLightsManagerClass::Get_Instance()->Get_Ambient_Color(UnknownE4, UnknownE8, RoomIndex);
-	Unknown_648190();
+	Read_Light_Positions();
 
 
 
@@ -408,7 +408,7 @@ void StarbaseLightInterface::Unknown_646E00()
 	}
 	StarbaseLightsManagerClass::Get_Instance()->Unknown_764F60(UnknownE4, UnknownE8, RoomIndex, Fill);
 	StarbaseLightsManagerClass::Get_Instance()->Set_Ambient_Color(UnknownE4, UnknownE8, RoomIndex, AmbientColor);
-	Unknown_648270();
+	Write_Light_Positions();
 
 
 
@@ -585,7 +585,7 @@ void StarbaseLightInterface::Unknown_647F30(Vector3 point)
 }
 
 // 0x648190
-void StarbaseLightInterface::Unknown_648190()
+void StarbaseLightInterface::Read_Light_Positions()
 {
 	for (int i = 0; i < LightCount; i++) {
 		Position[i] = StarbaseLightsManagerClass::Get_Instance()->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, i);
@@ -594,7 +594,7 @@ void StarbaseLightInterface::Unknown_648190()
 }
 
 // 0x648270
-void StarbaseLightInterface::Unknown_648270()
+void StarbaseLightInterface::Write_Light_Positions()
 {
 	for (int i = 0; i < LightCount; i++) {
 		StarbaseLightsManagerClass::Get_Instance()->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, i, Position[i]);
