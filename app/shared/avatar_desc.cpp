@@ -17,12 +17,12 @@
 #include "shared/kv_acc_array.h"
 INIClass AvatarDescriptionClass::AvatarDefinitions;	// 0xBE55D8  // NAME 2: avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member)
 // 0x4BE9D0 a name with its first letter upper case and the rest lower case, cut to 16 characters
-std::string Unknown_4BE9D0(const char *name)	// NAME 1 [Unknown_4BE9D0]: neutral (D10)
+std::string Unknown_4BE9D0(const char *name)	// NAME 1 neutral [name 2]: a description in unknown_4be9d0.h, no client name
 {
-	char buffer[64];
-	int count = strlen(name);
-	int length = (count < 16) ? count : 16;
-	for (int i = 0; i < length; i++) {
+	char buffer[64];  // NAME 2 builder
+	int count = strlen(name);  // NAME 2 builder
+	int length = (count < 16) ? count : 16;  // NAME 2 builder
+	for (int i = 0; i < length; i++) {  // NAME 2 builder
 		if (i == 0) {
 			buffer[i] = toupper(name[i]);
 		} else {
@@ -30,7 +30,7 @@ std::string Unknown_4BE9D0(const char *name)	// NAME 1 [Unknown_4BE9D0]: neutral
 		}
 	}
 	buffer[length] = 0;
-	std::string result(buffer);
+	std::string result(buffer);  // NAME 2 builder
 	return result;
 }
 
