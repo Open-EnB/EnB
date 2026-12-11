@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4905 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6017 | 25 |
-| 2 | one namer's description of what it is or does | 13646 | 2934 |
+| 2 | one namer's description of what it is or does | 13648 | 2934 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16225 | 4215 |
 
 ## For review (score 3 and below)
@@ -18280,7 +18280,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `second` | `app/client/fontsys.cpp:431` | builder: parameter of second |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: parameter of pos |
-| 2 | `step` | `app/client/fontsys.cpp:535` | builder: horizontal strips covering TextWidth |
+| 2 | `height` | `app/client/fontsys.cpp:530` | builder: height in pixels of each stacked strip |
+| 2 | `strips` | `app/client/fontsys.cpp:533` | builder: horizontal strips covering TextWidth |
 | 2 | `shader` | `app/client/fontsys.cpp:567` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
 | 2 | `shader` | `app/client/fontsys.cpp:567` | builder: parameter of shader |
 | 2 | `blue` | `app/client/fontsys.cpp:570` | builder: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text |
@@ -18297,6 +18298,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `clip_y` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
 | 2 | `rect_x` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
 | 2 | `rect_y` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
+| 2 | `px` | `app/client/fontsys.cpp:586` | builder: horizontal strip position before scaling to screen pixels |
 | 2 | `screen_y` | `app/client/fontsys.cpp:597` | builder: the projected y coordinate before conversion to pixels |
 | 2 | `qw` | `app/client/fontsys.cpp:623` | builder: the quad's width in texels; qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there |
 | 2 | `qw` | `app/client/fontsys.cpp:623` | builder: parameter of qw |

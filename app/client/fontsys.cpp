@@ -527,12 +527,12 @@ void FontSys::Update_Text(int unknown)
 	int size = TextTexture.Size;
 	int width = TextWidth;
 	TextureClass *texture = TextTexture.Texture;
-	int height = TextHeight;
+	int height = TextHeight;	// NAME 2 builder: height in pixels of each stacked strip
 	float step = 1.0f / (float)size;
 	// The separate products keep the width spill ahead of the size conversion in VC6.
-	int strips = (int)((width & (size - 1)) != 0
+	int strips = (int)((width & (size - 1)) != 0	// NAME 2 builder: horizontal strips covering TextWidth
 		? ((float)width * step) + 1.0f
-		: ((float)width * step));	// NAME 2 builder: horizontal strips covering TextWidth
+		: ((float)width * step));
 	float origin_x;
 	if (Info.Justify[1] == 3) {
 		origin_x = 0.0f;
@@ -583,7 +583,7 @@ void FontSys::Update_Text(int unknown)
 
 			float u_size = (float)strip_w * step;
 			float v0 = (float)(k * height) * step;
-			float px = (float)strip_x;
+			float px = (float)strip_x;	// NAME 2 builder: horizontal strip position before scaling to screen pixels
 			float top;
 			if (pass != 0) {
 				px -= origin_x - (float)Unknown418;
