@@ -2030,7 +2030,7 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	in a named bool before its test (one named result gives the function the inline budget the seven dead sums
 **	gave: the remove branch and its item temporary inline as the client's), the gate loop's item a named local (the
 **	client leas it again after 0x7B1060), the Needs_Update block in the client's polarity. Left: the insert's
-**	converting constructor (inline in the client) and the sector render's release at the continue, the stale loops'
+**	converting constructor (inline in the client; ours is an out-of-line instance whose thunk the client's table lacks, stage 1's surplus 2026-12-11) and the sector render's release at the continue, the stale loops'
 **	eax / ecx / edx naming; three named results reach the client's calls but a frame of 0x68 (attempts.csv).
 **	GalaxyMapRenderMeshClass's constructor is a .cpp function: the
 **	client keeps an uncalled copy at 0x7A9B20, its derived constructors inline it.
