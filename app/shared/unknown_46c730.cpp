@@ -168,6 +168,14 @@ void LandClass::Prepare_Lighting(void)
 }
 
 // 0x46CAE0 (one n for the three loop pairs: its definition count orders n * 4 before the lightmap pointer). The lit vertices: the sun's normal colour plus the sky's; the shadowed: the sky's; between the horizons a blend
+// 0xAE9800 .. 0xAE9810: five angles no code reads, between Prepare_Lighting's max_angle 0xAE97FC and
+// Init_Horizon_Tables' half_pi 0xAE9814 (C13: this object's by position, floats by their bytes)
+extern const float Unknown_AE9800 = WWMATH_PI * 1.5f;	// NAME 1 neutral (D10)
+extern const float Unknown_AE9804 = WWMATH_PI * 2.0f;	// NAME 1 neutral (D10)
+extern const float Unknown_AE9808 = WWMATH_PI * 1.25f;	// NAME 1 neutral (D10)
+extern const float Unknown_AE980C = WWMATH_PI * 1.75f;	// NAME 1 neutral (D10)
+extern const float Unknown_AE9810 = WWMATH_PI * 0.25f;	// NAME 1 neutral (D10)
+
 void LandClass::Compute_Lighting(void)
 {
 	unsigned char *color; unsigned int n;
