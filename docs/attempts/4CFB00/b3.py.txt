@@ -1,0 +1,63 @@
+HYPOTHESIS = ("0x4CFB00 batch 3: the nested form inlines ExprMathEvalClass's ctor and left's end ~RefCountPtr that the "
+              "client calls; spend the budget with real reads: m_result through the class's inline Get_Result() at "
+              "the copies (left / right =) and at the Is_Constant / Evaluate sites, or RefCountPtr's operator* "
+              "(its G_ASSERT) / an explicit operator->() there (subsets, the residue is a ladder)")
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+SP = {'m': 'm_result->', 'g': 'Get_Result()->', 's': '(*m_result).', 'o': 'm_result.operator->()->'}
+
+
+def body(l, r, c, e):
+    lv = 'Get_Result()' if l else 'm_result'
+    rv = 'Get_Result()' if r else 'm_result'
+    return ("\tnode->Get_Left()->Accept(this);\n"
+            "\tif (m_result != NULL) {\n"
+            "\t\tleft = " + lv + ";\n"
+            "\t\tnode->Get_Right()->Accept(this);\n"
+            "\t\tif (m_result != NULL) {\n"
+            "\t\t\tright = " + rv + ";\n"
+            "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+            "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+            "\t\t\tif (m_result == NULL) {\n"
+            "\t\t\t\treturn;\n"
+            "\t\t\t}\n"
+            "\t\t\tif (" + SP[c] + "Is_Constant()) {\n"
+            "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(" + SP[e] + "Evaluate(NULL)));\n"
+            "\t\t\t}\n"
+            "\t\t}\n"
+            "\t}\n"
+            "}\n")
+
+
+FORMS = {}
+for l in (0, 1):
+    for r in (0, 1):
+        for c in 'mgs':
+            for e in 'mgs':
+                if not (l or r or c != 'm' or e != 'm'):
+                    continue
+                FORMS['L%dR%d_%s%s' % (l, r, c, e)] = [NOP, (FILE, OLD, body(l, r, c, e))]
+for c, e in (('o', 'm'), ('m', 'o'), ('o', 'o'), ('o', 's'), ('s', 'o')):
+    FORMS['L0R0_%s%s' % (c, e)] = [NOP, (FILE, OLD, body(0, 0, c, e))]

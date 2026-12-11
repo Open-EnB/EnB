@@ -476,7 +476,8 @@ Gemini 3.8 Flash (high) through the Antigravity CLI runs on the user's Google su
   `.work/coord/agy_report.py RUN_DIR ID`. A stream's final `status: ERROR` with a complete report is not a failure.
 - **A 429** (`RESOURCE_EXHAUSTED`, "Individual quota reached", with a reset time) in a stream stops agy launches until the
   reset. Quotas are per model: Flash only (Opus through agy ran out in one short item).
-- **A hung shell background task holds an agy builder to its print timeout** (a grep left running kept one for over an hour; exit 3): its committed work survives, so read its branch and report before declaring the item lost; briefs say to run long commands in the foreground with a timeout.
+- **A hung shell background task holds an agy builder to its print timeout** (a grep left running kept one for over an hour; exit 3): its committed work survives, so read its branch and report before declaring the item lost; with the stream silent for hours and its commits already final, read `git log run..wt/ID` before waiting on the timeout, land the commits and stop its `agy.exe` (the process you started); briefs say to run long commands in the foreground with a timeout.
+- **A monitor or wait loop that uses `pgrep` fires early on Windows** (Git Bash does not see Windows processes): lander and builder briefs say `tasklist`.
 - **Memory and VMs** count as for any builder (3-4 at a time on this host); each works in its own `wt.py` worktree.
 - **Each exit:** log `result.usage` (never the builder's own token figure), land with `wt.py bring-over ID --target
   run/<date>` (several finished at once: `wt.py bring-over A B C --target run/<date>`, one verify;

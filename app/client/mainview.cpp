@@ -896,7 +896,7 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 
 
 
-// NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
+// 0x50F1B0
 void MainViewClass::Update(CameraClass *camera, bool under)
 {
 	WWPROFILE("MainView::Update");
@@ -1051,7 +1051,11 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 		}
 		for (int k = 0; k < 4; k++) {
 			Vector4 color = Orbitals->Get_Light_Color(k);
-			Vector3 offset = Orbitals->Get_Light_Offset(k);
+			const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);  // NAME 2 builder
+			Vector3 offset;  // NAME 2 builder
+			offset[0] = light_offset[0];
+			offset[1] = light_offset[1];
+			offset[2] = light_offset[2];
 			Vector3 dir;
 			switch (k) {
 			case 0: dir = sun; break;
@@ -1060,13 +1064,14 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			case 3: dir = -view; break;
 			}
 			bool add = false;
-			if (color.Length2() > 0.0001f) {
+			if (color[0] * color[0] + color[1] * color[1] +
+					color[2] * color[2] + color[3] * color[3] > 0.0001f) {
 				Unknown144[k]->Set_Diffuse(Vector3(color.X, color.Y, color.Z));
 				Unknown144[k]->Set_Intensity(color.W);
 				add = (k != 0);
 			}
 			dir.Normalize();
-			if (offset.Length2() > 0.0001f) {
+			if (offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2] > 0.0001f) {
 				Vector3 side;		// the offset in the frame of dir and two perpendiculars
 				Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);
 				if (side.Length2() < 0.0001f) {
@@ -1076,7 +1081,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 				Vector3 up;
 				Vector3::Cross_Product(dir, side, &up);
 				up.Normalize();
-				Matrix3D frame;	frame.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));
+				Matrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));  // NAME 2 builder
 				dir = dir + frame * offset;
 				dir.Normalize();
 			}
@@ -1107,11 +1112,6 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 #include "shared/auxdata/delta_string.h"
 #include "shared/auxdata/aux_buff.h"			// (Type_Name(int) for DeltaTemplate<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
 #include "ui_chat_panel.h"	// ChatPanelInterface (SClient +0x127C): the main view's 0x512400 calls 0x563910, reads +0x118
-
-
-
-
-
 
 
 
@@ -1774,16 +1774,6 @@ void MainViewClass::Unknown_512B10(int x, int y, float *fx, float *fy)
 
 
 
-
-
-
-
-
-
-
-
-
-// NOT EXACT: x87 operand order, 0 masked rows, 8 raw (the avatar test through the accessors fixed ray.Normalize()'s and far2's loads, N28): the dir / ray dot products load ray first where the client loads dir, the generic case's X term the other way; attempts.py show 0x512BB0
 // slot +0x60: the object under the screen point (x, y in 0..1): the avatar's model first unless skip_avatar, then the
 // objects within the camera's far distance and 5 degrees of the ray (the planets and stations, types 2 / 3 / 10,
 // within their apparent size), the one nearest the ray that no nearer occluder covers
@@ -1802,11 +1792,18 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 	Vector2 plane_min, plane_max;	CameraClass *camera = Camera;
 	camera->Get_View_Plane(plane_min, plane_max);
 	const ViewportClass &viewport = camera->Get_Viewport();
-	Vector3 v; v.X = (float)(((viewport.Min.X - x) + 0.5) * (plane_max.X - plane_min.X) * -1.0);
-	v.Y = (float)(((y - 0.5) - viewport.Min.Y) * (plane_max.Y - plane_min.Y) * -1.0); v.Z = -1.0f;
+	Vector3 v;  // NAME 2 builder: screen point on the camera's view plane
+	v.X = (float)(((viewport.Min.X - x) + 0.5) * (plane_max.X - plane_min.X) * -1.0);
+	v.Y = (float)(((y - 0.5) - viewport.Min.Y) * (plane_max[1] - plane_min[1]) * -1.0);
+	v.Z = -1.0f;
 	Vector3 ray;
 	Matrix3D::Rotate_Vector(tm, v, &ray);
-	ray.Normalize();
+	const float ray_length2 = ray.Length2();  // NAME 2 builder: squared length of the rotated picking ray
+	if (ray_length2 != 0.0f) {
+		const float inv_length = WWMath::Inv_Sqrt(ray.Length2());  // NAME 2 builder: ray normalization scale
+		ray *= inv_length;
+	}
+	const float ray_x = ray.X;  // NAME 2 builder: the normalized ray's X component
 	float far2 = Camera->Get_Depth();
 	far2 = far2 * far2;
 	float oolen_o = 0.0f, oolen_g = 0.0f; InfoCount = 0;
@@ -1824,7 +1821,8 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				oolen_o = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_o;
 				float cos;
-				if (dist2 <= far2 && (cos = Vector3::Dot_Product(ray, dir)) >= 0.7071067811865) {
+				if (dist2 <= far2 &&
+						(cos = ray_x * dir.X + ray.Y * dir.Y + ray.Z * dir.Z) >= 0.7071067811865) {
 					float radius = object->Get_Radius();
 					double size = sqrt(dist2 - radius * radius) * oolen_o;
 					if (size > 0.9999880590209) break;
@@ -1845,7 +1843,9 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				oolen_g = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_g;
 				float cos;
-				if (dist2 <= far2 && (cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917 && object->Get_Radius() * oolen_g >= 0.004886902454025) {
+				if (dist2 <= far2 &&
+						(cos = ray_x * dir.X + ray.Y * dir.Y + ray.Z * dir.Z) >= 0.9961946980917 &&
+						object->Get_Radius() * oolen_g >= 0.004886902454025) {
 					PickInfoStruct &info = Info[InfoCount];
 					info.Dir = dir; info.Dist2 = dist2; info.Cos = cos; info.CosSize = -1.0f; info.Object = object; info.Occluder = false;
 					if (++InfoCount == 64) goto sort;

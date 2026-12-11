@@ -1462,3 +1462,14 @@ destructor defined after C { A a; B b; } gives `~B`, `~A`; defined before C, in-
 `~SubsBundleStruct` now sits in unknown_7cef30.h before RegistrationUnknown568Struct, and ui_registration emits
 `_Construct<568>`, `~SubsBundleStruct` 0x60A3E0, `~SubsPricingOptionStruct` (guest 0x42C330), `~vector<SubsGameFeature>`
 0x60A5B0 as the client (both stages; the run's +0x140 unchanged).
+
+**The thunk table fixes the first app slot (stage 1).** The first app slot is align16(thunk table end + 0xFFFD): the
+client's stage 1 has 19,976 thunks and puts it at 0x429630; ours may hold 19,975-19,977 thunks, and removing one thunk
+drops all `.text` by 0x10, so a thunk removal is paired with a genuine client thunk we lack. A `static` function gets no
+incremental thunk (the client thunked four such functions: make them external or inline). The stage-1 tree must carry
+every source edit (or stage 2 places the object by position); an order-only fix needs its stage-1 mirror.
+**Stage-1 code padding of a not-exact function** (`stage1data.py code --pad 'Class::Method=N'`, as for ui_registration's
+five bodies above): FpTTClass::Unknown_08 is padded to the client's 2784-byte slot with nops at the body's start, so
+the function after it sits at the client's address and no fill reaches the exe (0x44A960-0x44A980 stays int3). The pad is
+measured against today's fp_tt.cpp body (2752 bytes): any change to fp_tt.cpp needs it re-derived, and it goes when
+0x449EA0 is exact.

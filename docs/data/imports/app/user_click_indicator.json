@@ -6,6 +6,7 @@
  "in_tree": [
   "0x42B320",
   "0x42F250",
+  "0x514960",
   "0x5C40C0",
   "0x6B3A90",
   "0x6B3C20",
@@ -13,16 +14,15 @@
   "0x6B3ED0",
   "0x6B3F50",
   "0x6B4400",
-  "0x6B4450",
-  "0x6DA8D0"
+  "0x6B4450"
  ],
  "merged": [],
  "name": "client/user_click_indicator.cpp",
  "shared": [
   "0x42B320",
   "0x42F250",
-  "0x5C40C0",
-  "0x6DA8D0"
+  "0x514960",
+  "0x5C40C0"
  ],
  "short_known": [
   "0x42B320"
