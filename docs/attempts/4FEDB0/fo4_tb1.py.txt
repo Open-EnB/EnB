@@ -1,0 +1,17 @@
+HYPOTHESIS = 'FO4 0x4FEDB0 Add_Unit: natural forms that change the inline budget in the real unit (lab context differs): count test, append() calls, Append returning Result, named text in a block, appends-first Append'
+FILE = 'app/shared/time_string_format.cpp'
+SYMBOL = '?Add_Unit@TimeStringFormatClass@@AAE_NABV?$DurationTemplateClass@$00@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z'
+ADDRESS = 0x4FEDB0
+CPP = 'app/shared/time_string_format.cpp'
+HDR = 'app/shared/time_string_format.h'
+APP = '\tvoid Append(const std::string &text) { if (Result.length() == 0) { Result = text; } else { Result += ", "; Result += text; } }'
+CALL = '\tAppend(Unit_String(count, name, plural));\n'
+FORMS = {
+    'count_test': [(CPP, '\tif (portion.Get() != 0) {', '\tif (count != 0) {')],
+    'append_calls': [(HDR, APP, APP.replace('Result += ", "; Result += text;', 'Result.append(", "); Result.append(text);'))],
+    'append_ret': [(HDR, APP, '\tstd::string &Append(const std::string &text) { if (Result.length() == 0) { Result = text; } else { Result += ", "; Result += text; } return Result; }')],
+    'text_block': [(CPP, CALL, '\t{\n\t\tstd::string text = Unit_String(count, name, plural);\n\t\tAppend(text);\n\t}\n')],
+    'text_ref': [(CPP, CALL, '\tconst std::string &text = Unit_String(count, name, plural);\n\tAppend(text);\n')],
+    'appends_first': [(HDR, APP, '\tvoid Append(const std::string &text) { if (Result.length() != 0) { Result += ", "; Result += text; } else { Result = text; } }')],
+    'chain': [(HDR, APP, APP.replace('Result += ", "; Result += text;', '(Result += ", ") += text;'))],
+}

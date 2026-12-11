@@ -1,0 +1,24 @@
+exec(open('.work/fo4/s9.py').read().split("V = {")[0])
+src = open('app/shared/fp_tt.cpp').read()
+i = src.index("\t\tcase 1:\n"); j = src.index("\t\tcase 2:\n")
+B1 = src[i:j]
+A1 = "\t\t\t\tfloat c = MaxYawCos;\n\t\t\t\tfloat s = -MaxYawSin;\n\t\t\t\theading.Rotate(s, c);\n\t\t\t\tyaw = -MaxYaw;\n\t\t\t\tLastHeading = AvoidHeading;\n"
+A1o = "\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tyaw = -MaxYaw;\n\t\t\t\tLastHeading = AvoidHeading;\n"
+E1 = "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tif (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {\n\t\t\t\t\tyaw = MaxYaw;\n\t\t\t\t} else {\n\t\t\t\t\tyaw = -MaxYaw;\n\t\t\t\t}\n\t\t\t\tLastHeading = dir;\n"
+E1t = "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n\t\t\t\tyaw = (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) ? MaxYaw : -MaxYaw;\n\t\t\t\tLastHeading = dir;\n"
+CONDS = {
+ 'inv': "\t\t\tif (Vector2::Dot_Product(heading, AvoidHeading) >= MaxYawCos && Vector2::Perp_Dot_Product(AvoidHeading, heading) <= 0.0f) {\n",
+ 'not': "\t\t\tif (!(Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) > 0.0f)) {\n",
+}
+F = {'b': [], 'best': list(BASE)}
+for ck, cv in CONDS.items():
+    for an, a in (('an', A1), ('ao', A1o)):
+        for en, e in (('e', E1), ('et', E1t)):
+            nb = "\t\tcase 1:\n" + cv + e + "\t\t\t} else {\n" + a + "\t\t\t}\n\t\t\tbreak;\n"
+            F['%s_%s_%s' % (ck, an, en)] = [BASE[0], (B1, nb)]
+            # also hoisted locals at the case-1 if scope? no
+# ternary only in normal order
+F['tern_only'] = list(BASE) + [("\t\t\t\tif (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {\n\t\t\t\t\tyaw = MaxYaw;\n\t\t\t\t} else {\n\t\t\t\t\tyaw = -MaxYaw;\n\t\t\t\t}\n\t\t\t\tLastHeading = dir;\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 2:", "\t\t\t\tyaw = (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) ? MaxYaw : -MaxYaw;\n\t\t\t\tLastHeading = dir;\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 2:")]
+F['null0'] = list(BASE) + [("\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin", "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = 0;\n\t\t\t\theading.Rotate(-MaxYawSin")]
+F['lh_first'] = list(BASE) + [("\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n", "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\tLastHeading = dir;\n\t\t\t\theading.Rotate(-MaxYawSin, MaxYawCos);\n"), ("\t\t\t\t}\n\t\t\t\tLastHeading = dir;\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 2:", "\t\t\t\t}\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 2:")]
+FORMS = F

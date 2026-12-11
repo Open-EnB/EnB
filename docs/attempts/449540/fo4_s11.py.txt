@@ -1,0 +1,21 @@
+exec(open('.work/fo4/s10.py').read().split("F = {")[0])
+i = src.index("\t\tcase 2:\n"); j = src.index("\t}\n\n\tVector2 climb;")
+B2 = src[i:j]
+A2o = "\t\t\t\theading.Rotate(MaxYawSin, MaxYawCos);\n\t\t\t\tyaw = MaxYaw;\n\t\t\t\tLastHeading = AvoidHeading;\n"
+E2 = "\t\t\t\tAvoidState = 0;\n\t\t\t\tUnknown2C = NULL;\n\t\t\t\theading.Rotate(MaxYawSin, MaxYawCos);\n\t\t\t\tif (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {\n\t\t\t\t\tyaw = MaxYaw;\n\t\t\t\t} else {\n\t\t\t\t\tyaw = -MaxYaw;\n\t\t\t\t}\n\t\t\t\tLastHeading = dir;\n"
+INV1 = "\t\tcase 1:\n" + CONDS['inv'] + E1 + "\t\t\t} else {\n" + A1o + "\t\t\t}\n\t\t\tbreak;\n"
+INV2 = "\t\tcase 2:\n" + "\t\t\tif (Vector2::Dot_Product(heading, AvoidHeading) >= MaxYawCos && Vector2::Perp_Dot_Product(AvoidHeading, heading) >= 0.0f) {\n" + E2 + "\t\t\t} else {\n" + A2o + "\t\t\t}\n\t\t\tbreak;\n"
+B0s = "\t\tcase 0: {\n\t\t\tfloat s = MaxYawSin;\n\t\t\tfloat c = MaxYawCos;\n" + B0.split("\n",1)[1].replace("Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive)", "Rotate_Towards_Vector(dir, s, c, positive)").replace("\t\t\tbreak;\n", "\t\t\tbreak;\n\t\t}\n")
+B0br = "\t\tcase 0: {\n" + B0.split("\n",1)[1].replace("\t\t\tbreak;\n", "\t\t\tbreak;\n\t\t}\n")
+C0arg = "\t\t\taligned = heading.Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive);\n"
+F = {'b': []}
+F['inv1'] = [(B1, INV1)]
+F['inv1_c0cs'] = [(B0, B0n), (B1, INV1)]
+F['inv1_c0sc'] = [(B0, B0s), (B1, INV1)]
+F['inv1_c0br'] = [(B0, B0br), (B1, INV1)]
+F['inv1_c0inner'] = [(C0arg, "\t\t\t{ float c = MaxYawCos; float s = MaxYawSin; aligned = heading.Rotate_Towards_Vector(dir, s, c, positive); }\n"), (B1, INV1)]
+F['inv12'] = [(B1, INV1), (B2, INV2)]
+F['inv12_c0cs'] = [(B0, B0n), (B1, INV1), (B2, INV2)]
+F['inv12_c0sc'] = [(B0, B0s), (B1, INV1), (B2, INV2)]
+F['inv2'] = [(B2, INV2)]
+FORMS = F
