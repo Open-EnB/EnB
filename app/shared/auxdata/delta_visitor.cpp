@@ -26,6 +26,15 @@ void DeltaQueueVisitorClass::Visit_Breadth_First(DeltaContainer *delta)
 	}
 }
 
+// @0x4B0860
+void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)  // NAME 3 agree qwen+sonnet [delta 2]: as delta.h
+{
+	int count = delta->Items.size();	// NAME 2 builder
+	for (int i = 0; i < count; i++) {  // NAME 2 builder
+		delta->Items[i]->Accept(*this);
+	}
+}
+
 /*
 **	Reconstruction notes
 **
@@ -35,8 +44,6 @@ void DeltaQueueVisitorClass::Visit_Breadth_First(DeltaContainer *delta)
 **	* 0x4B0680, a breadth-first walk: the compound's children go into a std::queue (the deque at +0x04, its size at
 **	  +0x30), then each is popped and visited. No caller and no vtable refers to it. std::queue, not a bare deque:
 **	  its extra inline layer is what leaves two of push_back's three _Construct calls out of line (0x4A6040).
-**	* DeltaVisitorClass::Visit_Children 0x4B0860 belongs here by its address; it stays in auxdata.cpp for now:
-**	  moved here, auxdata.obj lost its Create_NEW pair 0x4A46F0 (a 21-byte body with several client copies,
-**	  placed by the object's other pairs), an outright loss.
+**	* DeltaVisitorClass::Visit_Children 0x4B0860 (delta.h declares it), between the walk and the queue's instance.
 **	* deque<DeltaItem *>::_Buyback 0x4B08D0, the queue's instance.
 */

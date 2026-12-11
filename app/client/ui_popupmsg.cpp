@@ -85,9 +85,9 @@ static const char *Site_URLs[NUM_SITES + 1] = {	// NAME 3 agree qwen+sonnet; was
 	"http://www.ebgames.com/ebx/categories/products/product.asp?pf_id=224120",
 	"http://www.gamestop.com/product.asp?product%5Fid=644886",
 	"http://www.amazon.com/exec/obidos/ASIN/B000067O0P/qid=1027574831/sr=8-154/ref=sr_8_154/103-3882812-1780658",
-	"http://www.enb-emulator.com",
-	"http://www.enb-emulator.com",
-	"http://www.enb-emulator.com"
+	"http://www.ea.com/storeEntry.jsp?sDestinationURL=DETAIL&sSku=14354&sEntryPoint=EXPSITE",
+	"http://www.eabuddystore.com/prod_detail.asp?ProdID=EBUPGRADE&PromoID=999",
+	"http://www.earthandbeyond.com"
 };
 
 // 0x5DB670

@@ -1140,3 +1140,4 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 		}
 	}
 }
+

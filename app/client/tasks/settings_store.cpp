@@ -20,7 +20,7 @@ static char Exit_Url_Buffer[260];						// 0xBE8900: the exit URL ShellExecuteEx 
 static SHELLEXECUTEINFOA Unknown_BE8A08;				// 0xBE8A08  // NAME 1: neutral (D10)
 extern "C" const IID LIBID_GAMEDISPATCHLib = { 0xB361E6D5, 0xFC4E, 0x4F45, { 0x88, 0x76, 0x11, 0x48, 0x31, 0xD8, 0x8D, 0x51 } };	// 0xB07290: MIDL _i.c; TYPELIB 1  // NAME 5 string: client TYPELIB 1 (was LIBID_EGAMEDISPATCHLib)
 extern "C" const IID IID_IGameDispatch = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };		// 0xB072A0 / 0xBA01B8  // NAME 5 string: client TYPELIB 1 (was Unknown_B072A0 / Unknown_BA01B8)
-
+#include "tsk_game.h"	// BROWSER_*, after the MIDL GUIDs: the client's object holds them (0xB07290) before its __stl_prime_list copy (0xB072B8); settings_store.h itself includes no tsk_game.h
 // @0x7CAB30
 inline BrowserInfoStruct::BrowserInfoStruct() :
 	Id(BROWSER_COUNT),
@@ -87,13 +87,13 @@ SettingsStoreClass::SettingsStoreClass() :
 	Unknown48(NULL),
 	Unknown4C(0)
 {
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_RNW, "RNW", "http://support.net-7.org/", 1, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_SUPPORT, "SUPPORT", "http://support.net-7.org", 1, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_BUG, "BUG", "http://support.net-7.org/", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PIT, "PIT", "http://www.net-7.org/browser", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PRIVACY, "PRIVACY", "http://www.enb-emulator.com", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_CREDITS, "CREDITS", "http://www.enb-emulator.com", 5, 0));
-	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HELP, "HELP", "http://gf1.enb-emulator.com/", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_RNW, "RNW", "http://earthandbeyondgame.custhelp.com/cgi-bin/earthandbeyondgame.cfg/php/enduser/std_alp.php?p_sid=NyOkqElg&p_lva=&p_li=&p_page=1&p_cat_lvl1=312&p_cat_lvl2=%7Eany%7E&p_search_text=&p_new_search=1&p_search_type=3&p_sort_by=dflt", 1, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_SUPPORT, "SUPPORT", "http://earthandbeyondgame.custhelp.com/cgi-bin/earthandbeyondgame.cfg/php/enduser/std_alp.php?p_cat_lvl1=312&p_cat_lvl2=315", 1, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_BUG, "BUG", "http://www.earthandbeyond.ea.com/embedded/bugs/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PIT, "PIT", "http://www.earthandbeyond.ea.com/embedded/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PRIVACY, "PRIVACY", "http://www.earthandbeyond.ea.com/embedded/privacypolicy/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_CREDITS, "CREDITS", "http://www.earthandbeyond.ea.com/embedded/credits/index.jsp", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HELP, "HELP", "http://www.earthandbeyond.ea.com/embedded/manual", 5, 0));
 	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HTMLDIALOG, "HTMLDIALOG", NULL, 0, 0));
 	unsigned int now = GetTickCount();
 	NextLKeyCheckTime = now + 5400000;	// 90 minutes

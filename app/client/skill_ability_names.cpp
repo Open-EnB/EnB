@@ -253,6 +253,11 @@ void SkillAbilityNamesDatabase::Unknown_815720(std::string *string, int ability_
 	}
 }
 
+// 0xB0804C: 40, the skills gadget's tooltip width (gd_attrb_skills.cpp reads it, 0x664D5B, fild): this object's by
+// position, right after its __stl_prime_list copy (0xB07FDC; shiputils's copy is 0xB07EBC, followed by 0) and before
+// skillnam's copy 0xB08068. No code here reads it (this object splits its own tooltips at 40.0f).
+extern const int TooltipWidth = 40;	// NAME 3 agree qwen+sonnet; was Unknown_B0804C (the vote of its declaration in gd_attrb_skills.cpp)
+
 /*
 **	Notes.
 **	Object 0x814280-0x816xxx, after skill_ability_data_peek.cpp's <string> initialiser 0x814230: _AllAbilities 0x814280 (atexit

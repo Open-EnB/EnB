@@ -30,6 +30,11 @@ RETAIL_DIFFERENCES = [(0xB84710, 17), (0xB84734, 60), (0xB8478C, 74), (0xB9C300,
                       (0xB9FEF0, 53), (0xB9FF3F, 40), (0xB9FF7F, 49), (0xB9FFC3, 116), (0xBA0063, 220)]
 DEFAULT_CLIENT = os.path.join(os.environ.get('ENB_RETAIL_INSTALL') or r'C:\Program Files (x86)\EA GAMES\Earth & Beyond',
                               'release', 'client.exe')
+# EA's shipped client: the image the source is built to (the user, 2026-12-10: the source holds EA's URL and host
+# strings, Net-7's were patched in later). The byte comparisons of the exact build (imagediff.py, strwalk.py) default
+# to it; the matching tools keep DEFAULT_CLIENT (same code and addresses either way).
+EA_CLIENT = os.environ.get('ENB_EA_CLIENT') or r'C:\EnBDevelopment\ClientPOC_EA\release\client.exe'
+IMAGE_CLIENT = EA_CLIENT if os.path.exists(EA_CLIENT) else DEFAULT_CLIENT
 
 
 class ClientImage:

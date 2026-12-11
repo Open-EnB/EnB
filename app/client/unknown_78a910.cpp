@@ -13,7 +13,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "matrix3d.h"
 #include "random.h"
-
+#include <hash_map.h>	// its __stl_prime_list copy, the client's 0xB04764 before AvatarAmbientClass's vtables (which hash_map header: interim)
 #include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84
 
 static const char *Unknown_B9D55C[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// NAME 1 [Unknown_B9D55C]: neutral (D10): this object's own copy of avatar.cpp's 0xB9CD28

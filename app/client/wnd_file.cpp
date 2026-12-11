@@ -104,7 +104,7 @@ bool StandardFileClass::Open( const char *file_name, int open_mode )
 		return( false );
 	}
 
-	test = stat( file_name, &File_Statistics );
+	test = _stat( file_name, &File_Statistics );
 
 
 

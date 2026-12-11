@@ -84,6 +84,12 @@
 "??0GridCullSystemClass@@QAE@XZ": [
 "0x8D6FA0"
 ],
+"??0GridWSClassicEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
+"0x939EE0"
+],
+"??0GridWSEnvironmentMapperClass@@QAE@MIIIW4AxisType@GridWSEnvMapperClass@@I@Z": [
+"0x93A890"
+],
 "??0HAnimComboClass@@QAE@H@Z": [
 "0x931660"
 ],
@@ -1007,6 +1013,9 @@
 ],
 "?Get_List_Index@INIClass@@QAEHPBD0HQAPAD@Z": [
 "0x9CB2E0"
+],
+"?Get_Material@MeshMatDescClass@@QBEPAVVertexMaterialClass@@HH@Z": [
+"0x946F80"
 ],
 "?Get_Model@MeshClass@@QAEPAVMeshModelClass@@XZ": [
 "0x93EDB0"
@@ -2386,6 +2395,9 @@
 "__splitpath": [
 "0xA28CFD"
 ],
+"__stat": [
+"0xA2AEAD"
+],
 "__strdup": [
 "0xA2BA1C"
 ],
@@ -2394,9 +2406,6 @@
 ],
 "__strlwr": [
 "0xA27F25"
-],
-"__strnicmp": [
-"0xA3EE70"
 ],
 "__vsnprintf": [
 "0xA28477"
@@ -2580,9 +2589,6 @@
 ],
 "_sscanf": [
 "0xA28059"
-],
-"_stat": [
-"0xA2AEAD"
 ],
 "_strchr": [
 "0xA26EA0"
@@ -4035,11 +4041,6 @@
 "data:__real@4@00000000000000000000": [
 "0xAE7244"
 ],
-"data:__real@4@3fe1c90fdb0000000000": [
-"0xB0037C",
-"0xB00380",
-"0xB00384"
-],
 "data:__real@4@3fe7d6bf950000000000": [
 "0xAE8718"
 ],
@@ -4050,15 +4051,22 @@
 "0xAEEDD0"
 ],
 "data:__real@4@3feb8637bd0000000000": [
-"0xAE7928",
+"0xAE7928"
+],
+"data:__real@4@3feb8637bd05af6c6800": [
 "0xB028EC"
 ],
 "data:__real@4@3feccc6cd20000000000": [
 "0xAE7924"
 ],
+"data:__real@4@3feda7c5ac0000000000": [
+"0xB04F84"
+],
 "data:__real@4@3feea7c5ac0000000000": [
-"0xAEA9E0",
 "0xB0C158"
+],
+"data:__real@4@3feea7c5ac471b478800": [
+"0xAEA9E0"
 ],
 "data:__real@4@3fef8bcf650000000000": [
 "0xAFCEDC"
@@ -4067,7 +4075,9 @@
 "0xAFEB68"
 ],
 "data:__real@4@3ff1d1b7170000000000": [
-"0xAE7840",
+"0xAE7840"
+],
+"data:__real@4@3ff1d1b71758e2196800": [
 "0xAF18E4"
 ],
 "data:__real@4@3ff391a2b40000000000": [
@@ -4125,11 +4135,8 @@
 "data:__real@4@3ff780806e0000000000": [
 "0xAFEB6C"
 ],
-"data:__real@4@3ff78080800000000000": [
-"0xAE981C"
-],
 "data:__real@4@3ff78080808080808000": [
-"0xAE8BB4"
+"0xAFE934"
 ],
 "data:__real@4@3ff78080810000000000": [
 "0xAE8BB4",
@@ -4149,10 +4156,10 @@
 ],
 "data:__real@4@3ff8a3d70a0000000000": [
 "0xAE72F8",
-"0xAE74FC",
-"0xAEA58C",
-"0xAEA594",
-"0xAEA598"
+"0xAE74FC"
+],
+"data:__real@4@3ff8a3d70a3d70a3d800": [
+"0xAE74FC"
 ],
 "data:__real@4@3ff8b439580000000000": [
 "0xB06098"
@@ -4162,9 +4169,6 @@
 ],
 "data:__real@4@3ff98888888888888800": [
 "0xAEA674"
-],
-"data:__real@4@3ff98efa350000000000": [
-"0xAFDF14"
 ],
 "data:__real@4@3ff98efa355555555800": [
 "0xAFDF14"
@@ -4191,15 +4195,13 @@
 ],
 "data:__real@4@3ffbcccccd0000000000": [
 "0xAE74F8",
-"0xAEFA60",
-"0xAF4520"
+"0xAEFA60"
 ],
 "data:__real@4@3ffbf5c28f0000000000": [
 "0xAFFE80"
 ],
 "data:__real@4@3ffc8000000000000000": [
-"0xAE9AB8",
-"0xB07BC8"
+"0xAE9AB8"
 ],
 "data:__real@4@3ffc99999a0000000000": [
 "0xAFDF18"
@@ -4213,9 +4215,11 @@
 "data:__real@4@3ffcb2b8c30000000000": [
 "0xB007CC"
 ],
-"data:__real@4@3ffccccccd0000000000": [
-"0xAEEA94",
+"data:__real@4@3ffcccccccccccccd000": [
 "0xAFBDDC"
+],
+"data:__real@4@3ffccccccd0000000000": [
+"0xAEEA94"
 ],
 "data:__real@4@3ffd8000000000000000": [
 "0xAE7A38"
@@ -4254,8 +4258,7 @@
 "0xB06158"
 ],
 "data:__real@4@3ffe8000000000000000": [
-"0xAE7930",
-"0xAF451C"
+"0xAE7930"
 ],
 "data:__real@4@3ffe8ccccd0000000000": [
 "0xAF202C"
@@ -4302,6 +4305,9 @@
 "data:__real@4@3ffee666660000000000": [
 "0xAEEDD4"
 ],
+"data:__real@4@3ffef1463b0000000000": [
+"0xB04CBC"
+],
 "data:__real@4@3ffef333330000000000": [
 "0xAEF8F0"
 ],
@@ -4318,8 +4324,7 @@
 "0xAE7E10"
 ],
 "data:__real@4@3fff8000000000000000": [
-"0xAE7240",
-"0xAEA590"
+"0xAE7240"
 ],
 "data:__real@4@3fff8ccccd0000000000": [
 "0xAEEB50"
@@ -4340,9 +4345,7 @@
 "0xAFFE78"
 ],
 "data:__real@4@3fffc000000000000000": [
-"0xAF8424",
-"0xB050CC",
-"0xB050D8"
+"0xAF8424"
 ],
 "data:__real@4@3fffc90fda0000000000": [
 "0xAFEB80"
@@ -4362,9 +4365,11 @@
 "data:__real@4@4000a000000000000000": [
 "0xB04740"
 ],
-"data:__real@4@4000c000000000000000": [
-"0xAE7960",
+"data:__real@4@4000bfffffa000003000": [
 "0xAF7AE4"
+],
+"data:__real@4@4000c000000000000000": [
+"0xAE7960"
 ],
 "data:__real@4@4000c1f07c0000000000": [
 "0xAFFE7C"
@@ -4395,8 +4400,7 @@
 "0xAE9B28"
 ],
 "data:__real@4@4001e000000000000000": [
-"0xAFE150",
-"0xB050D0"
+"0xAFE150"
 ],
 "data:__real@4@4001e9999a0000000000": [
 "0xB07EB8"
@@ -4411,8 +4415,7 @@
 "0xAEEEC4"
 ],
 "data:__real@4@4002a000000000000000": [
-"0xAEA8A8",
-"0xB050D4"
+"0xAEA8A8"
 ],
 "data:__real@4@4002c000000000000000": [
 "0xAFFE68"
@@ -4432,11 +4435,7 @@
 "data:__real@4@4003f000000000000000": [
 "0xAF5C14",
 "0xB050B4",
-"0xB050B8",
-"0xB050DC"
-],
-"data:__real@4@4004b400000000000000": [
-"0xB050BC"
+"0xB050B8"
 ],
 "data:__real@4@4004c800000000000000": [
 "0xAE783C",
@@ -4452,8 +4451,7 @@
 "0xB053D0"
 ],
 "data:__real@4@4005c800000000000000": [
-"0xAEA214",
-"0xB050C4"
+"0xAEA214"
 ],
 "data:__real@4@4006c000000000000000": [
 "0xAFAE60"
@@ -4485,9 +4483,6 @@
 "data:__real@4@40079a00000000000000": [
 "0xB070A8"
 ],
-"data:__real@4@40079d80000000000000": [
-"0xB050C0"
-],
 "data:__real@4@4007a000000000000000": [
 "0xAEF77C"
 ],
@@ -4498,9 +4493,7 @@
 "0xAEF778"
 ],
 "data:__real@4@4007fa00000000000000": [
-"0xAE7848",
-"0xB04E8C",
-"0xB050C8"
+"0xAE7848"
 ],
 "data:__real@4@40088000000000000000": [
 "0xAFE938"
@@ -4519,6 +4512,9 @@
 ],
 "data:__real@4@400bafc8000000000000": [
 "0xB053C8"
+],
+"data:__real@4@400bdac0000000000000": [
+"0xB05038"
 ],
 "data:__real@4@400bfa00000000000000": [
 "0xAED084"
@@ -4555,6 +4551,9 @@
 ],
 "data:__real@4@407effffff0000000000": [
 "0xB068F4"
+],
+"data:__real@4@bfeda7c5ac0000000000": [
+"0xB04F80"
 ],
 "data:__real@4@bff1d1b7170000000000": [
 "0xAE785C"
@@ -6745,6 +6744,7 @@
 "0xAE8BB4"
 ],
 "data:__real@4@3ff78080810000000000": [
+"0xAE8BB4",
 "0xAFE934"
 ],
 "data:__real@4@3ff78888888888888800": [
@@ -7403,6 +7403,9 @@
 "data:__real@4@3ff8a3d70a3d70a3d800": [
 "0xAE72F8"
 ],
+"data:__real@4@3ff9f6018a0000000000": [
+"0xB15A38"
+],
 "data:__real@4@3ffacccccd0000000000": [
 "0xAE9AE4"
 ],
@@ -7426,6 +7429,9 @@
 ],
 "data:__real@4@3fff8000000000000000": [
 "0xAE7240"
+],
+"data:__real@4@4000d9999a0000000000": [
+"0xB15A3C"
 ],
 "data:__real@4@4005c800000000000000": [
 "0xAEA214"

@@ -98,7 +98,7 @@ struct RegistrationUnknown3C4Struct  // NAME 1 [RegistrationUnknown3C4Struct]: n
 struct SubsBundleStruct  // NAME 1 [SubsBundleStruct]: the reply's 'bundle' elements
 {
 	inline SubsBundleStruct();	// NAME 1 neutral
-	~SubsBundleStruct();	// 0x60A3E0 (a COMDAT another object contributed; defined inline between 0x7D3960 and 0x7D3CC0: see the .cpp)
+	~SubsBundleStruct();	// 0x60A3E0 (a COMDAT ui_registration contributes; defined inline below, before RegistrationUnknown568Struct)  // NAME 1 neutral: a destructor, as its class
 	std::string BundleId;			// +0x00 'bundle-id'
 	std::string BundleDescription;	// +0x10 'bundle-description'
 	std::string BundleName;			// +0x20 'bundle-name'
@@ -126,6 +126,7 @@ struct SubsPricingOptionStruct  // NAME 1 [SubsPricingOptionStruct]: the reply's
 };
 
 inline SubsBundleStruct::SubsBundleStruct() : BundleId(""), BundleDescription(""), BundleName(""), BundleType(0), BundleStatus(0) {}
+inline SubsBundleStruct::~SubsBundleStruct() {}	// before RegistrationUnknown568Struct: ui_registration emits it ahead of ~SubsPricingOptionStruct (0x60A3E0, then 0x42C330), as client.exe  // NAME 1 neutral: a destructor, as its class
 
 // A 'game-feature' (0x4C bytes; destructor 0x60B040, read by 0x7D0610)
 struct SubsGameFeatureStruct  // NAME 1 [SubsGameFeatureStruct]: the reply's 'game-feature' elements

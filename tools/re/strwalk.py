@@ -77,7 +77,7 @@ def main():
     ap.add_argument('--inputs')
     ap.add_argument('--min-run', type=int, default=3)
     ap.add_argument('--top', type=int, default=60)
-    ap.add_argument('--client', default=clientimage.DEFAULT_CLIENT)
+    ap.add_argument('--client', default=clientimage.IMAGE_CLIENT)
     a = ap.parse_args()
     idx = link_positions(a.inputs)
     rows, crs, ors = paired_strings(open(a.exe, 'rb').read(), a.map, open(a.client, 'rb').read())

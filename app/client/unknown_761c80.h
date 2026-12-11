@@ -4,7 +4,7 @@
 // env_map_manager.cpp's vector helpers, before proj_decal_manager.cpp's first function 0x763050).
 #ifndef UNKNOWN_761C80_H  // NAME 1 [unknown_761c80.h]: interim header name (D137)
 #define UNKNOWN_761C80_H
-
+#include <string>	// std::string with its streams (hash_map.h brings only <xstring>): ctype<unsigned short>::id's initialiser, which the client's objects including this header have
 #include <hash_map.h>
 #include "unknown_robj_hash.h"	// hash<RenderObjClass *>
 #include "scene.h"

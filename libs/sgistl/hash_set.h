@@ -36,7 +36,7 @@
 #if defined(_MSC_VER)
 #pragma once
 #endif
-
+#include <string>	/* hash_set<string>'s equal_to needs <string>'s operator== (hash_map.h takes only <xstring>) */
 #include "hash_map.h"
 
 namespace std {

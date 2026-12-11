@@ -40,46 +40,6 @@
 #include "vector2.h"
 
 
-struct FDPRec 
-{ 
-	int axis1; 
-	int axis2; 
-	int axis3; 
-};
-
-static inline void find_dominant_plane_fast(const TriClass & tri, FDPRec& info)
-{
-	static const FDPRec dominance[3] =
-	{
-		{ 1, 2, 0 },		// Dominant is the X axis
-		{ 0, 2, 1 },		// Dominant is the Y axis
-		{ 0, 1, 2 }			// Dominant is the Z axis
-	};
-
-	/*
-	** Find the largest component of the normal
-	*/
-	float x = WWMath::Fabs(tri.N->X);
-	float y = WWMath::Fabs(tri.N->Y);
-	float z = WWMath::Fabs(tri.N->Z);
-
-	float val = x;
-	int ni = 0;
-
-	if (y > val) 
-	{
-		ni = 1;
-		val = y;
-	}
-
-	if (z > val) 
-	{
-		ni = 2;
-	}
-
-	info = dominance[ni];
-}
-
 static inline void find_dominant_plane(const TriClass & tri, int * axis1,int * axis2,int * axis3)
 {
 	/*
@@ -361,3 +321,8 @@ bool TriClass::Contains_Point(const Vector3 & ipoint) const
 
 
 }
+
+// EnB: find_dominant_plane_fast and its FDPRec (srj's "opto" version, called only from the #if 0 block of
+// Contains_Point) are left out: VC6 emits the uncalled static inline's static dominance table into tri.obj's
+// .rdata (9 ints {1,2,0, 0,2,1, 0,1,2}), which client.exe has nowhere: the client's cardinalspline vtables end
+// at 0xB0C9C8 on colmath's COINCIDENCE_EPSILON.

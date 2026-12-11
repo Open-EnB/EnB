@@ -390,7 +390,7 @@ void Unknown58E210Class::Set_Faction(const std::string &faction, float reaction)
 		Unknown34->Change_Text(name.c_str(), 0);
 	}
 
-	float value = WWMath::Clamp(reaction * 0.0001f, -1.0f, 1.0f);
+	float value = WWMath::Clamp(reaction / 10000.0f, -1.0f, 1.0f);	// NAME 2 builder: the faction standing, -1 (hate) to 1 (love)
 	if (value >= 0.0f && value < 0.1f) {
 		LoveBar->Force_Value(value + 0.05f);
 		HateBar->Force_Value(0.05f - value);

@@ -489,9 +489,9 @@ void AttributeSkillsGadget::Unknown_664C60()
 	Set_ToolTip(text.c_str());
 }
 
-// The client's 40 (0xB0804C, .rdata just after a hash table's primes; only 0x664D5B reads it, fild): defined after its use so
-// that the read isn't folded. Its real object isn't known: interim here (D137).
-extern const int TooltipWidth = 40;
+// TooltipWidth (the client's 40, 0xB0804C, read only by 0x664D5B, fild) is defined in skill_ability_names.cpp: it
+// follows that object's __stl_prime_list copy in the client's .rdata.
+
 
 /*
 **	Notes (AS1, 2026-11-06)

@@ -982,7 +982,7 @@ void AvatarPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *au
 
 			const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "Acceleration");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) {
-				acceleration_value = t->Get_Value() * 0.000001f;
+				acceleration_value = t->Get_Value() / 1000000.0f;
 				acceleration = &acceleration_value;
 			}
 		}

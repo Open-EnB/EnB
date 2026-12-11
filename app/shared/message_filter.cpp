@@ -5,7 +5,6 @@
 #include <string.h>
 #include "..\..\libs\wwonline\wlib\configfile.h"
 #include <ctype.h>
-#include "unknown_4be9d0.h"
 
 // PLACEMENT: provisional (D137): see message.h; its own object because the server
 // (message_server.cpp) calls its constructor 0x4BDFE0 and destructor 0x4BE060 instead of inlining them
@@ -164,32 +163,10 @@ bit8 Subscription::Parse(Wstring &text)  // NAME 3 agree qwen+sonnet [text 2]
 }
 
 
-// PLACEMENT: provisional (D137): 0x4BE9D0 is the last function before the 0x50-byte int3 run that ends
-// at avatar_desc.cpp's first (0x4BEB50); its callers (avatar_desc.cpp's 0x4C1460 / 0x4C15F0 / Convert_Names,
-// 0x5D6DC0, 0x616220, 0x649FE0) call it out of line. Its own object or this one: no string, no assert
-
-// 0x4BE9D0 a name with its first letter upper case and the rest lower case, cut to 16 characters
-std::string Unknown_4BE9D0(const char *name)	// NAME 1 [Unknown_4BE9D0]: neutral (D10)
-{
-	char buffer[64];
-	int count = strlen(name);
-	int length = (count < 16) ? count : 16;
-	for (int i = 0; i < length; i++) {
-		if (i == 0) {
-			buffer[i] = toupper(name[i]);
-		} else {
-			buffer[i] = tolower(name[i]);
-		}
-	}
-	buffer[length] = 0;
-	std::string result(buffer);
-	return result;
-}
-
 /*
 **	Reconstruction notes
 **
-**	client.exe 0x4BDFE0-0x4BEAFF. The client's text ('S' then '`'-separated name, type, modules,
+**	client.exe 0x4BDFE0-0x4BE91F (0x4BE9D0 is avatar_desc.cpp's, after that object's initialisers). The client's text ('S' then '`'-separated name, type, modules,
 **	files, prefix: 0x4BE7A0) and the ini form (0x4BE0F0 / 0x4BE1E0, no callers) give the fields'
 **	keys: Name, Type, Modules, Files, Prefix.
 */

@@ -178,7 +178,7 @@ void DependentSelectorClass::Select(const std::vector<float> &chances, std::vect
 	if (total < 1.0f) {
 		total = 1.0f;
 	}
-	float roll = Random(0, (int)(total * 100000.0f)) * 0.00001f;
+	float roll = Random(0, (int)(total * 100000.0f)) / 100000.0f;	// NAME 2 builder
 	for (i = 0; i < chances.size(); i++) {
 		if ((roll -= chances[i]) < 0.0f) {
 			selected.push_back(i);
@@ -241,7 +241,7 @@ void IndependentSelectorClass::Select(const std::vector<float> &chances, std::ve
 {
 	for (unsigned int i = 0; i < chances.size(); i++) {  // NAME 2 builder
 		G_ASSERT(chances[i] >= 0.0f && chances[i] <= 1.0f);
-		if (Random(0, 100000) * 0.00001f <= chances[i]) {
+		if (Random(0, 100000) / 100000.0f <= chances[i]) {
 			selected.push_back(i);
 		}
 	}

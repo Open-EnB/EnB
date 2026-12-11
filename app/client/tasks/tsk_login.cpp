@@ -1112,7 +1112,7 @@ bool LoginTaskClass::Fetch_EA_Ticket()
 	StringClass url;
 	StringClass lkey_url;
 	ini.Get_String(base, "General", "AAIBase", "AuthLogin");
-	ini.Get_String(url, "General", "AAIUrl", "play.net-7.org");
+	ini.Get_String(url, "General", "AAIUrl", "auth.east.ea.com,auth.west.ea.com,www.ea.com");
 	ini.Get_String(lkey_url, "General", "LKeyUrl", "");
 	Unknown_7CA2D0()->Set_LKey_URL(lkey_url);
 	AuthLoginResponseClass response(iauth->Login(Username, Password, AUTH_PRODUCT, base, url, 5));

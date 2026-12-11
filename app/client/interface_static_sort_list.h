@@ -24,6 +24,7 @@
 #define __INTERFACE_STATIC_SORT_LIST_H
 
 #include <vector>
+#include <string>	// std::string with its streams (hash_map.h brings only <xstring>): ctype<unsigned short>::id's initialiser, which the client's objects including this header have
 #include <hash_map.h>
 #include "unknown_robj_hash.h"	// hash<RenderObjClass *>
 #include "gadget_list_manager.h"

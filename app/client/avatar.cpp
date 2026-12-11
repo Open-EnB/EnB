@@ -3372,8 +3372,8 @@ Matrix3D AvatarClass::Get_Chase_Camera()
 	Set_Transform(Unknown330);
 	Matrix3D head = BodyObj->Get_Bone_Transform("K_HEAD");
 	Matrix3D m = BodyObj->Get_Bone_Transform("skel_reference");
-	static const float rise = 0.2f;
-	m.Adjust_Z_Translation(head.Get_Z_Translation() - m.Get_Z_Translation() + rise);
+	float rise = head.Get_Z_Translation() - m.Get_Z_Translation() + 0.2f;	// NAME 2 builder: the height from skel_reference to K_HEAD, plus 0.2
+	m.Adjust_Z_Translation(rise);
 	m.Adjust_Translation(m.Get_X_Vector() * 0.5f);
 	m.Rotate_Y(Unknown30C);
 	return(m);

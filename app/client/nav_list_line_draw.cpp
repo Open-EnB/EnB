@@ -28,7 +28,7 @@ NavListLineDrawClass::~NavListLineDrawClass()
 	delete List;
 }
 
-
+#include <hash_map.h>	// its __stl_prime_list copy (0xB06278) precedes NAV_LINE_Z (0xB062E8) in the client's object
 static const float NAV_LINE_Z = 0.05f;			// 0xB062E8 (read from memory by 0x7B99C0 and 0x7B9DC0: a const float, not a literal)  // NAME 3 agree qwen+sonnet: what it is
 
 // The path's line: starmap_pip_support.h's line with the path's sort level (table 0xB06320: only its deleting

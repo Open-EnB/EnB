@@ -113,15 +113,6 @@ LinearBuffer *UnknownSendRootClass::Encode_Changes(unsigned int time)
 	return 0;
 }
 
-// 0x4B0860: in another object (0x4AF.../0x4B0..., not attributed either); here until it has a file
-void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
-{
-	int count = delta->Items.size();	// NAME 2 builder
-	for (int i = 0; i < count; i++) {
-		delta->Items[i]->Accept(*this);
-	}
-}
-
 /*
 **	Reconstruction notes
 **
@@ -133,7 +124,6 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **	  and the Player root 0x752510 derive from it (app/shared/auxdata/aux_roots.h and the headers it includes).
 **	* DeltaContainer::Decode 0x4A3FA0: the encoding byte picks the record form (0) or the tree
 **	  form (encode.cpp). The packet entry 0x7364C0 calls it on the root.
-**	* DeltaVisitorClass::Visit_Children 0x4B0860 (another object, unattributed).
 **	The same object also has DeltaItem's inline virtuals 0x4A3C50-0x4A3CB0 and DeltaContainer's
 **	vtable 0xAEABE4 and deleting destructor 0x4A3CD0 (emitted here first: compiler-generated).
 **	* UnknownSendRootClass::Initialize 0x4A40B0: the always-true condition comes through one inline

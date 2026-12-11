@@ -36,7 +36,7 @@
 #include "local_interface_sort.h"
 
 #include "unknown_7cef30.h"
-inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
+// ~SubsBundleStruct: unknown_7cef30.h (before RegistrationUnknown568Struct: the order of its member destructors, TS3)
 // What the text gadgets get by field (their dynamic initializers open the object, 0x5EED20-0x5EF0A0), and the characters they also allow (client .data 0xB85ECC)
 #include "tasks\settings_store.h"
 
@@ -149,7 +149,7 @@ static const char *PaymentTypeTexts[] = {  // NAME 1 [PaymentTypeTexts]: client 
 	"EA accepts personal checks for payment for your Earth & Beyond account.  To pay by check, you must contact a customer service representative.",
 	0
 };
-
+extern const int Unknown_AF6ED8[32] = { 16, 16, 40, 2, 2, 4, 50, 4, 4, 14, 19, 19, 50, 50, 50, 50, 2, 20, 10, 3, 15, 15, 16, 2, 15, 20, 2, 4, 30, 18, 13, 44 };  // NAME 1 [Unknown_AF6ED8]: client .rdata 0xAF6ED8, read by no code (field sizes?); external linkage: VC6 emits no unreferenced file static
 static const int DaysInMonth[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };  // NAME 1 [DaysInMonth]: client .rdata 0xAF6F58 (0x5F9460)
 
 #include "..\shared\ro_funcs.h"

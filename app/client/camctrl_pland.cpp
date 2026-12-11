@@ -150,8 +150,8 @@ void PLandCameraControllerClass::Unknown_794A90()
 	tangent0 = normalized * speed_fwd + Vector3(0.0f, 0.0f, -1.0f) * speed_down;
 	up_dir = ship_tm * up_dir;
 	Vector3 cam_pos = end_pos;
-	cam_pos.X += (The_Camera_Random.Get_Float() - 0.5f) * 500.0f; cam_pos.Y += (The_Camera_Random.Get_Float() - 0.5f) * 500.0f;
-	cam_pos.Z += (The_Camera_Random.Get_Float() - 0.5f) * 500.0f;
+	static const float ScatterRange = 500.0f;	cam_pos.X += (The_Camera_Random.Get_Float() - 0.5f) * ScatterRange; cam_pos.Y += (The_Camera_Random.Get_Float() - 0.5f) * ScatterRange;	// 0xB04E8C (the object's own, read at 0x795007 / 0x795025 / 0x79503E): the camera's random scatter  // NAME 2 builder
+	cam_pos.Z += (The_Camera_Random.Get_Float() - 0.5f) * ScatterRange;
 
 	float h = hm->Get_Height(cam_pos);
 	if (cam_pos.Z < h + 100.0f) {

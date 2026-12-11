@@ -4,7 +4,7 @@
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\inisup.h"
-
+#include <hash_map.h>	// its __stl_prime_list copy, the client's 0xAE73B8 (unreferenced; owner among music* / sectorsound: interim, D137)
 // @0x43C4A0
 SectorSoundClass::SectorSoundClass(unsigned sector) :
 	AmbientSoundManagerClass(0),
