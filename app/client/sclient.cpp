@@ -2070,7 +2070,7 @@ void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (s
 	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && CameraManager->Get_Player_Chase_Camera_Module()->Get_Unknown34()) {
 		scene = MainView->Unknown_78();
 	}
-	Bridge->Set_Scene(Create_Peek((RefCountClass *)scene));
+	Bridge->Set_Scene(Create_Peek((SceneClass *)scene));
 }
 
 // 0x744D80 (out of line for 0x6B58A0, auto-inlined into 0x7436A0's camera keys; Init has the block written out). Unknown12B0 (one DurationClass) set through its Time: the conversion (the constructor and the template's user operator=) makes this too heavy to inline four times into 0x7436A0 as the client does; Init and ctrngadg assign through it (their high half from xor reg, reg, as the client's). The mode through SpaceClientOptionsClass::Get_Current_Camera_Mode(): 0x7436A0's case-3 copy reads it through this+0x1150
