@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13900 | 2927 |
+| 2 | one namer's description of what it is or does | 13901 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16187 | 4204 |
 
 ## For review (score 3 and below)
@@ -29811,8 +29811,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `j` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
 | 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
 | 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
-| 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
-| 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
+| 2 | `start` | `app/wwudp/cordcon.cpp:274` | builder: the first channel index searched (odd for the client, even for the server) |
+| 2 | `part` | `app/wwudp/cordcon.cpp:550` | builder: bytes in this record |
 | 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
 | 2 | `incomplete` | `app/wwudp/cordcon.cpp:653` | builder: a fragmented message still missing a fragment |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:749` | builder: the entry's sequence number |
@@ -29858,8 +29858,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hdr` | `app/wwudp/cordcon.cpp:2031` | builder: the datagram's header |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:2105` | builder: the sequence number being acked |
 | 2 | `any` | `app/wwudp/cordcon.cpp:2122` | builder: an ack was taken off the list |
-| 2 | `missing` | `app/wwudp/cordcon.cpp:2160` | builder: a resend request's sequence number |
-| 2 | `at` | `app/wwudp/cordcon.cpp:2178` | builder: the write position after the header |
+| 2 | `sequence_out` | `app/wwudp/cordcon.cpp:2136` | builder: ACK_THROUGH sequence field after the channel index |
+| 2 | `missing` | `app/wwudp/cordcon.cpp:2161` | builder: a resend request's sequence number |
+| 2 | `at` | `app/wwudp/cordcon.cpp:2179` | builder: the write position after the header |
 | 2 | `cordcon.h` | `app/wwudp/cordcon.h:41` | d24: header name assumed from the client's cordcon.cpp |
 | 2 | `CORD_FRAGMENT_SIZE` | `app/wwudp/cordcon.h:54` | the fragment size in write 0x850C70 / examinePacket |
 | 2 | `CordHeader` | `app/wwudp/cordcon.h:59` | what it is (the client has no name) |
