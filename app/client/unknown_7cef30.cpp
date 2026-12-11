@@ -5,17 +5,17 @@
 #include <stdio.h>
 #include <string.h>
 #include <string>
-std::string Unknown_BE8AC0;
-std::string Unknown_BE8AB0;
-std::string Unknown_BE8AA0;
+std::string SubsInterfaceClass::Url;
+std::string SubsInterfaceClass::Page;
+std::string SubsInterfaceClass::Version;
 RegistrationCallbackClass *Unknown_BE8AD4;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument)
 Sub14CClass *Unknown_BE8AD8;
 
 void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback)
 {
-	Unknown_BE8AC0 = url;
-	Unknown_BE8AB0 = page;
-	Unknown_BE8AA0 = version;
+	Url = url;
+	Page = page;
+	Version = version;
 	Unknown_BE8AD8 = a;
 	Unknown_BE8AD4 = callback;
 }
@@ -23,9 +23,9 @@ void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char 
 void SubsInterfaceClass::Unknown_7CF190()
 {
 	Unknown_BE8AD4 = 0;
-	Unknown_BE8AC0 = "";
-	Unknown_BE8AB0 = "";
-	Unknown_BE8AA0 = "";
+	Url = "";
+	Page = "";
+	Version = "";
 }
 
 void SubsInterfaceClass::Read_Account_Info(RegistrationUnknown3C4Struct *info, const char *path, int index)
@@ -358,7 +358,7 @@ bool SubsInterfaceClass::Unknown_7D47F0(const char *a, const char *b, const char
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getAcctInfo");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -375,7 +375,7 @@ bool SubsInterfaceClass::Unknown_7D4E30(const char *a, const char *b, Registrati
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "addAcctInfo");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -403,7 +403,7 @@ bool SubsInterfaceClass::Unknown_7D5600(const char *a, const char *b, Registrati
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "updateAcctInfo");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -426,7 +426,7 @@ bool SubsInterfaceClass::Unknown_7D5CE0(const char *a, const char *b, Registrati
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getBillingInfo");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -438,7 +438,7 @@ bool SubsInterfaceClass::Update_Billing_Info(const char *a, const char *b, Regis
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "updateBillingInfo");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -472,7 +472,7 @@ bool SubsInterfaceClass::Change_Password(const char *a, const char *b, const cha
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "changePassword");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -487,7 +487,7 @@ bool SubsInterfaceClass::Send_Password(const char *a, RegistrationCallbackClass 
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "sendPassword");
 	request.Add_Param("screenname", a);
 	request.Add_Param("skin", "eb");
@@ -499,7 +499,7 @@ bool SubsInterfaceClass::Send_Screenname(const char *a, RegistrationCallbackClas
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "sendScreenname");
 	request.Add_Param("email", a);
 	request.Add_Param("skin", "eb");
@@ -511,7 +511,7 @@ bool SubsInterfaceClass::Auth_AOL_Screen_Name(const char *a, const char *b, Regi
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "authAOLScreenName");
 	request.Add_Param("screenname", a);
 	request.Add_Param("aolpassword", b);
@@ -524,7 +524,7 @@ bool SubsInterfaceClass::Login(const char *a, const char *b, const char *c, Regi
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "login");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -540,7 +540,7 @@ bool SubsInterfaceClass::Is_Paying_Subscriber(const char *a, const char *b, cons
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "isPayingSubscriber");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -554,7 +554,7 @@ bool SubsInterfaceClass::Get_Pricing_Selection(const char *a, RegistrationCallba
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getPricingSelection");
 	request.Add_Param("pricing-selection-id", a);
 	request.Add_Param("skin", "eb");
@@ -566,7 +566,7 @@ bool SubsInterfaceClass::Get_Pricing_Selections_By_Bundle(const char *a, const c
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getPricingSelectionsByBundle");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -580,7 +580,7 @@ bool SubsInterfaceClass::Get_Pricing_Selections_By_Code(const char *a, const cha
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getPricingSelectionsByCode");
 	request.Add_Param("code", a);
 	request.Add_Param("country", b);
@@ -593,7 +593,7 @@ bool SubsInterfaceClass::Apply_Pricing_Selection(const char *a, const char *b, c
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "applyPricingSelection");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -618,7 +618,7 @@ bool SubsInterfaceClass::Unknown_7D9E20(const char *a, RegistrationCallbackClass
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getActiveBundles");
 	request.Add_Param("game-id", a);
 	request.Add_Param("skin", "eb");
@@ -630,7 +630,7 @@ bool SubsInterfaceClass::Unknown_7DA2C0(const char *a, RegistrationCallbackClass
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getAllBundlesByGame");
 	request.Add_Param("game-id", a);
 	request.Add_Param("skin", "eb");
@@ -642,7 +642,7 @@ bool SubsInterfaceClass::Unknown_7DA760(const char *a, const char *b, const char
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getSubscriptionInfo");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -661,7 +661,7 @@ bool SubsInterfaceClass::Suspend_Entitlement(const char *a, const char *b, const
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "suspendEntitlement");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -676,7 +676,7 @@ bool SubsInterfaceClass::Unknown_7DB2D0(const char *a, const char *b, const char
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "stopBilling");
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
@@ -691,7 +691,7 @@ bool SubsInterfaceClass::Unknown_7DB850(const char *a, const char *b, const char
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
 	}
-	SubsRequestClass request(Unknown_BE8AC0, Unknown_BE8AB0, Unknown_BE8AA0);
+	SubsRequestClass request(Url, Page, Version);  // NAME 2 builder
 	request.Add_Param("methodCall", "getCreditCardTypeList");
 	if (a != NULL) {
 		request.Add_Param("screenname", a);
