@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "StarbaseShipCustomizeInterface (the client's RTTI: its FlashingGadgetEvent callback's type name 0xB89BB0, among this file's 'buy_ship' strings), the starbase's ship customisation window (ui_ship_cust.cpp's __FILE__ 0xB896B8; its asserts at lines 712, 1108, 2017, 2020; client 0x6181B0-0x620CA0, before ui_shipcust.cpp): bases Unknown5BB320Class and ui_shipcust.h's Unknown620D20Class at +0xAC (ui_ship_cust.h); the constructor 0x6181B0, the destructor 0x6186A0, the getters, the model calls, 0x61AFC0, 0x61B760, 0x61D260, 0x61E730, 0x61EF60, 0x61F0E0, 0x61F180, 0x61F1D0, 0x61F690 exact; slot +0x54 0x618CA0, 0x61A4D0, 0x61B170, 0x61DF80, 0x61E8B0, 0x61E8E0 exact; 0x61BD80, 0x61F250 NOT EXACT; the events slot +0x68 0x619470 not yet; decal.h's inlines 0x618A50 / 0x618C10 / 0x619280 / 0x61DF40 and the part's 0x6191F0 emitted here (the client's copies)",
+ "description": "StarbaseShipCustomizeInterface (the client's RTTI: its FlashingGadgetEvent callback's type name 0xB89BB0, among this file's 'buy_ship' strings), the starbase's ship customisation window (ui_ship_cust.cpp's __FILE__ 0xB896B8; its asserts at lines 712, 1108, 2017, 2020; client 0x6181B0-0x620CA0, before ui_shipcust.cpp): bases Unknown5BB320Class and ui_shipcust.h's Unknown620D20Class at +0xAC (ui_ship_cust.h); the constructor 0x6181B0, the destructor 0x6186A0, the getters, the model calls, 0x61AFC0, 0x61B760, 0x61D260, 0x61E730, 0x61EF60, 0x61F0E0, 0x61F180, 0x61F1D0, 0x61F690 exact; slot +0x54 0x618CA0, 0x61A4D0, 0x61B170, 0x61DF80, 0x61E8B0, 0x61E8E0 exact; 0x61BD80, 0x61F250 exact; the events slot +0x68 0x619470 not yet; decal.h's inlines 0x618A50 / 0x618C10 / 0x619280 / 0x61DF40 and the part's 0x6191F0 emitted here (the client's copies)",
  "expected": {},
  "in_tree": [
   "0x42A6C0",
@@ -87,6 +87,7 @@
   "0x61BAC0",
   "0x61BC50",
   "0x61BCE0",
+  "0x61BD80",
   "0x61D180",
   "0x61D1C0",
   "0x61D200",
@@ -105,6 +106,7 @@
   "0x61F0E0",
   "0x61F180",
   "0x61F1D0",
+  "0x61F250",
   "0x61F640",
   "0x61F690",
   "0x61F720",
