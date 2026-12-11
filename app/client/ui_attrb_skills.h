@@ -9,6 +9,7 @@
 #include "ui_skills.h"
 class SpaceClientClass;
 class InterfaceMemberClass;
+class SkillInfoPanelInterface;
 class GadgetSlider;			// gd_slider.h's sliders (+0xD4, +0xD8)
 class RenderObjClass; class AttributesInterface;	// ui_attrb.h's (+0xC0)
 class AttributeSkillsGadget;	// gd_attrb_skills.cpp's gadget (UnknownC4's elements; ui_attrb_skills.cpp declares it as far as it calls it)
@@ -54,7 +55,7 @@ public:
 	int UnknownF0;										// +0xF0
 	int SkillPoints;										// +0xF4	// NAME 3 agree qwen+sonnet; was UnknownF4
 	int UnknownF8;										// +0xF8
-	RefCountPtr<InterfaceMemberClass> UnknownFC;				// +0xFC  // NAME 2 builder
+	RefCountPtr<SkillInfoPanelInterface> UnknownFC;			// +0xFC (Create_NEW 0x54B540 / destructor 0x54B570 hit the thunk order as SkillInfoPanelInterface's)  // NAME 2 builder
 	LayerClass Layer;									// +0x100 (0x54A5B0 sets its scene and camera)  // NAME 3 agree qwen+sonnet: what it is
 };
 #endif // UI_ATTRB_SKILLS_H
