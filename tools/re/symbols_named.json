@@ -27148,6 +27148,13 @@
   "replaces": "?Unknown_5A06C0@UIInvClass@@QAEXPAVSlotDataGadget@@@Z"
  },
  {
+  "address": "0x5A06C0",
+  "symbol": "?Try_Drop@InventoryInterface@@QAEXPAVSlotDataGadget@@@Z",
+  "evidence": "builder name (NAME 2, UE, run 2026-12-11b): when drag is allowed, no dialog is busy and the view drags our SlotDrag, Handle_Drop(gadget) then the drag cancelled; the slot event 0x59FE30 inlines it; thunk order not testable (no slot name to vary)",
+  "kind": "function",
+  "replaces": "?Unknown_5A06C0@InventoryInterface@@QAEXPAVSlotDataGadget@@@Z"
+ },
+ {
   "address": "0x5A0740",
   "symbol": "?Handle_Drop@InventoryInterface@@QAE_NPAVSlotDataGadget@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InventoryInterface (was UIInvClass) lands in 3 of 7 slots, chance 7.4e-07 (proven)",
