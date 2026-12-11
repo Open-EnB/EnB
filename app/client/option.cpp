@@ -888,4 +888,8 @@ std::string OptionManagerClass::Get_Default_String(const char *name)
 **	Vector3 local and a plain float local. Get_String / Get_Default_String: the copy first (the client's
 **	block order) with two dead size() reads after the copy and one after the "" return (N13, run 2026-12-02;
 **	swept: 0-3 inside x 0-3 after, max_size mixes; only 2 + 1 keeps _Tidy / _Eos inline and _Grow called).
+**	Load's STRING find (2026-12-11): the client calls hash_map::find 0x7FD890 at +0x6A9 (as for the float and
+**	vector finds); ours inlines it there and calls hashtable::find, an out-of-line instance whose thunk the
+**	client's table lacks (stage 1's surplus). Unchanged by: Find_Option(Strings, name) at the site, `if (option)`,
+**	a dead size() before it; a dead read after it or at the end changes Load's bytes.
 */
