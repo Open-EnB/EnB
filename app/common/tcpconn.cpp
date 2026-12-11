@@ -785,7 +785,7 @@ ConnectionClass *TCPListenerClass::Accept(bool pump)
 
 // The server's half, first step: its public key to a new connection, in the clear ({u32 n bytes, n,
 // u32 e bytes, e}, network order); Get_Completed_Connection takes the session key that comes back
-void TCPListenerClass::Send_Public_Key(TCPConnectionClass *connection)
+unsigned int TCPListenerClass::Send_Public_Key(TCPConnectionClass *connection)  // NAME 5 thunk probable [connection 2]
 {
 	BigInt n;
 	BigInt e;
@@ -801,7 +801,7 @@ void TCPListenerClass::Send_Public_Key(TCPConnectionClass *connection)
 	len = e.Encode(encoded);
 	*(unsigned long *)(buffer + offset) = htonl(len); offset += 4;
 	memcpy(buffer + offset, encoded, len); offset += len;
-	connection->Transport_Write(buffer, offset);
+	return connection->Transport_Write(buffer, offset);
 }
 
 // Every listener's Accept(false) (the pending connections' exchanges and new sockets); Key_Exchange

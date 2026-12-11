@@ -77,7 +77,7 @@ public:
 	virtual ConnectionClass *Accept();								// +0x14 0x82A6A0: Accept(true)
 	ConnectionClass *Accept(bool pump);								// 0x82A6C0  // NAME 2: what it does
 	ConnectionClass *Get_Completed_Connection();								// 0x82AA10: a connection whose exchange finished  // NAME 3 agree qwen+sonnet; was Pump_Pending: what it does
-	void Send_Public_Key(TCPConnectionClass *connection);						// 0x82A830: the server's public key  // NAME 3 agree qwen+sonnet; was Send_Key: what it does
+	unsigned int Send_Public_Key(TCPConnectionClass *connection);				// 0x82A830: the server's public key  // NAME 5 thunk probable [connection 2]: returns the last Transport_Write's eax, unsigned on order; was Send_Key
 	static void Pump_All();										// 0x82A990 (no caller; inlined in 0x829180): Accept(false) on every listener  // NAME 2: what it does
 
 	SOCKET Socket;							// +0x04 (S: the asserts)

@@ -3,7 +3,7 @@
 #include <winsock.h>
 #include <stdio.h>
 
-ClientRedirectPacketClass::ClientRedirectPacketClass(int sector, int ip, unsigned short port) :
+ClientRedirectPacketClass::ClientRedirectPacketClass(long sector, int ip, unsigned short port) :  // NAME 5 thunk probable [sector 2, ip 1, port 2]
 	ServerReadyPacketClass(sector, ip, port)
 {
 }
