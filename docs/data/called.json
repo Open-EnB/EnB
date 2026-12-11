@@ -1105,6 +1105,7 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
+"0x94C390",
 "0x94F000",
 "0x950DF0"
 ],
@@ -2058,7 +2059,8 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390"
+"0x94C390",
+"0x94F000"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2686,6 +2688,9 @@
 ],
 "data:??_B?1??Get@DurationAccessorClass@@UAEABIXZ@51": [
 "0xC416DC"
+],
+"data:??_B?1??Get_Unknown1AC@@YAPAVSubsInterfaceClass@@XZ@51": [
+"0xBDA909"
 ],
 "data:??_C@_00A@?$AA@": [
 "0xBDA908"
@@ -3969,6 +3974,9 @@
 ],
 "data:?id@?$numpunct@D@std@@2V0locale@2@A": [
 "0xC40F80"
+],
+"data:?instance@?1??Get_Unknown1AC@@YAPAVSubsInterfaceClass@@XZ@4V2@A": [
+"0xBDA960"
 ],
 "data:?instance@?1??Peek_Instance@?$SingletonClass@VINIManager@@@@SAPAVINIManager@@XZ@4V2@A": [
 "0xC416D8"
