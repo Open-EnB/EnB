@@ -9,7 +9,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4918 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6012 | 25 |
+| 3 | two models agree, and the name follows the conventions | 6011 | 25 |
 | 2 | one namer's description of what it is or does | 13807 | 2932 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16227 | 4214 |
 
@@ -3313,10 +3313,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.cpp:206` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/html/unknown_htmlblock.h:10` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/html/unknown_htmlblock.h:17` | untagged neutral name |
-| 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.h:49` | neutral: unknown (no caller, no vtable) |
-| 1 | `Unknown98` | `app/client/html/unknown_htmlblock.h:71` | untagged neutral name |
-| 1 | `Unknown99` | `app/client/html/unknown_htmlblock.h:72` | untagged neutral name |
-| 1 | `Unknown9C` | `app/client/html/unknown_htmlblock.h:73` | untagged neutral name |
+| 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.h:48` | neutral: unknown (no caller, no vtable) |
+| 1 | `Unknown98` | `app/client/html/unknown_htmlblock.h:70` | untagged neutral name |
+| 1 | `Unknown99` | `app/client/html/unknown_htmlblock.h:71` | untagged neutral name |
+| 1 | `Unknown9C` | `app/client/html/unknown_htmlblock.h:72` | untagged neutral name |
 | 1 | `Id` | `app/client/icon.h:25` | 0x6766E0 passes the section's number |
 | 1 | `Unknown86CRecordClass` | `app/client/influence.cpp:18` | untagged neutral name |
 | 1 | `UnknownObjectInfluenceClass` | `app/client/influence.cpp:42` | untagged neutral name |
@@ -19087,29 +19087,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Advance_Y` | `app/client/html/unknown_htmlblock.h:29` | ends the cursor's line (alignment, baseline) and moves down |
 | 2 | `Add_Child` | `app/client/html/unknown_htmlblock.h:30` | Children.addTail, child->Parent = this |
 | 2 | `Get_Content_Height` | `app/client/html/unknown_htmlblock.h:36` | builder: inline getter matching Get_Height (Parse 0x7710D0 stores Parse's return before reading ContentHeight in <td>) |
-| 2 | `Get_Abs_X` | `app/client/html/unknown_htmlblock.h:42` | AbsX plus the parents' |
-| 2 | `Get_Abs_Y` | `app/client/html/unknown_htmlblock.h:43` | AbsY plus the parents' |
-| 2 | `Set_X` | `app/client/html/unknown_htmlblock.h:44` | moves the children's AbsX by the difference |
-| 2 | `Set_Y` | `app/client/html/unknown_htmlblock.h:45` | moves the children's AbsY by the difference |
-| 2 | `Get_Item` | `app/client/html/unknown_htmlblock.h:46` | Items[index] or NULL |
-| 2 | `Get_Align` | `app/client/html/unknown_htmlblock.h:47` | 'Align' style: 0 center, 1 right, -1 otherwise |
-| 2 | `Get_Font_Height` | `app/client/html/unknown_htmlblock.h:48` | 'Font.HSize' 1-4 -> 38/30/26/22, else ('Font.BaseSize' + 1) * 6, else 18 |
-| 2 | `Set_Style` | `app/client/html/unknown_htmlblock.h:52` | Styles.Set |
-| 2 | `Set_Attribute` | `app/client/html/unknown_htmlblock.h:53` | Attributes.Set |
-| 2 | `Push_Style` | `app/client/html/unknown_htmlblock.h:54` | Styles.Push |
-| 2 | `Push_Attribute` | `app/client/html/unknown_htmlblock.h:55` | Attributes.Push |
-| 2 | `Remove_Style` | `app/client/html/unknown_htmlblock.h:56` | Styles.Remove |
-| 2 | `Remove_Attribute` | `app/client/html/unknown_htmlblock.h:57` | Attributes.Remove |
-| 2 | `Pop_Style` | `app/client/html/unknown_htmlblock.h:58` | Styles.Pop |
-| 2 | `Pop_Attribute` | `app/client/html/unknown_htmlblock.h:59` | Attributes.Pop |
-| 2 | `Get_Style` | `app/client/html/unknown_htmlblock.h:60` | Styles.Get |
-| 2 | `Get_Attribute` | `app/client/html/unknown_htmlblock.h:61` | Attributes.Get |
-| 2 | `X` | `app/client/html/unknown_htmlblock.h:74` | Set_X |
-| 2 | `Y` | `app/client/html/unknown_htmlblock.h:75` | Set_Y |
-| 2 | `AbsX` | `app/client/html/unknown_htmlblock.h:76` | summed up the parents by Get_Abs_X |
-| 2 | `AbsY` | `app/client/html/unknown_htmlblock.h:77` | summed up the parents by Get_Abs_Y |
-| 2 | `ContentWidth` | `app/client/html/unknown_htmlblock.h:83` | Parse sets it to the rightmost item plus the horizontal padding |
-| 2 | `ContentHeight` | `app/client/html/unknown_htmlblock.h:84` | Parse sets it to the lowest item plus the vertical padding and 2; a table row takes its cells' largest |
+| 2 | `Get_Abs_X` | `app/client/html/unknown_htmlblock.h:41` | AbsX plus the parents' |
+| 2 | `Get_Abs_Y` | `app/client/html/unknown_htmlblock.h:42` | AbsY plus the parents' |
+| 2 | `Set_X` | `app/client/html/unknown_htmlblock.h:43` | moves the children's AbsX by the difference |
+| 2 | `Set_Y` | `app/client/html/unknown_htmlblock.h:44` | moves the children's AbsY by the difference |
+| 2 | `Get_Item` | `app/client/html/unknown_htmlblock.h:45` | Items[index] or NULL |
+| 2 | `Get_Align` | `app/client/html/unknown_htmlblock.h:46` | 'Align' style: 0 center, 1 right, -1 otherwise |
+| 2 | `Get_Font_Height` | `app/client/html/unknown_htmlblock.h:47` | 'Font.HSize' 1-4 -> 38/30/26/22, else ('Font.BaseSize' + 1) * 6, else 18 |
+| 2 | `Set_Style` | `app/client/html/unknown_htmlblock.h:51` | Styles.Set |
+| 2 | `Set_Attribute` | `app/client/html/unknown_htmlblock.h:52` | Attributes.Set |
+| 2 | `Push_Style` | `app/client/html/unknown_htmlblock.h:53` | Styles.Push |
+| 2 | `Push_Attribute` | `app/client/html/unknown_htmlblock.h:54` | Attributes.Push |
+| 2 | `Remove_Style` | `app/client/html/unknown_htmlblock.h:55` | Styles.Remove |
+| 2 | `Remove_Attribute` | `app/client/html/unknown_htmlblock.h:56` | Attributes.Remove |
+| 2 | `Pop_Style` | `app/client/html/unknown_htmlblock.h:57` | Styles.Pop |
+| 2 | `Pop_Attribute` | `app/client/html/unknown_htmlblock.h:58` | Attributes.Pop |
+| 2 | `Get_Style` | `app/client/html/unknown_htmlblock.h:59` | Styles.Get |
+| 2 | `Get_Attribute` | `app/client/html/unknown_htmlblock.h:60` | Attributes.Get |
+| 2 | `X` | `app/client/html/unknown_htmlblock.h:73` | Set_X |
+| 2 | `Y` | `app/client/html/unknown_htmlblock.h:74` | Set_Y |
+| 2 | `AbsX` | `app/client/html/unknown_htmlblock.h:75` | summed up the parents by Get_Abs_X |
+| 2 | `AbsY` | `app/client/html/unknown_htmlblock.h:76` | summed up the parents by Get_Abs_Y |
+| 2 | `ContentWidth` | `app/client/html/unknown_htmlblock.h:82` | Parse sets it to the rightmost item plus the horizontal padding |
+| 2 | `ContentHeight` | `app/client/html/unknown_htmlblock.h:83` | Parse sets it to the lowest item plus the vertical padding and 2; a table row takes its cells' largest |
 | 2 | `icon.h` | `app/client/icon.h:5` | builder; was unknown_685e80.h: by convention from its class IconClass (thunk order) and its place in retail's object order (between fontsys_cursor and intrlist) |
 | 2 | `id` | `app/client/icon.h:16` | builder: parameter of IconClass |
 | 2 | `ini` | `app/client/icon.h:16` | builder: parameter of IconClass |
@@ -31340,25 +31340,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Y` | `app/client/html/unknown_htmlblock.h:33` | agree qwen+sonnet: inline |
 | 3 | `Get_Width` | `app/client/html/unknown_htmlblock.h:34` | agree qwen+sonnet: inline |
 | 3 | `Get_Height` | `app/client/html/unknown_htmlblock.h:35` | agree qwen+sonnet: inline |
-| 3 | `Get_HPadding` | `app/client/html/unknown_htmlblock.h:37` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Line_Start_X` | `app/client/html/unknown_htmlblock.h:38` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Cursor_X` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:41` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:50` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
-| 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:63` | agree qwen+sonnet: 'Horizontal_Padding' |
-| 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:64` | agree qwen+sonnet: 'Vertical_Padding' |
-| 3 | `Owner` | `app/client/html/unknown_htmlblock.h:65` | agree qwen+sonnet: the constructor's first argument, not read here |
-| 3 | `Items` | `app/client/html/unknown_htmlblock.h:66` | agree qwen+sonnet: owned (the destructor deletes them) |
-| 3 | `Children` | `app/client/html/unknown_htmlblock.h:67` | agree qwen+sonnet: Add_Child; not deleted here |
-| 3 | `Parent` | `app/client/html/unknown_htmlblock.h:68` | agree qwen+sonnet: set by the parent's Add_Child |
-| 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:69` | agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings |
-| 3 | `Styles` | `app/client/html/unknown_htmlblock.h:70` | agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*' |
-| 3 | `Width` | `app/client/html/unknown_htmlblock.h:78` | agree qwen+sonnet: the constructor's 2nd argument; Advance_Y aligns within it |
-| 3 | `Height` | `app/client/html/unknown_htmlblock.h:79` | agree qwen+sonnet: the constructor's 3rd argument |
-| 3 | `CursorX` | `app/client/html/unknown_htmlblock.h:80` | agree qwen+sonnet: Advance_X; starts at the horizontal padding |
-| 3 | `CursorY` | `app/client/html/unknown_htmlblock.h:81` | agree qwen+sonnet: Advance_Y; starts at the vertical padding |
-| 3 | `LineStartX` | `app/client/html/unknown_htmlblock.h:82` | agree qwen+sonnet: starts at the horizontal padding; Parse resets CursorX to it at each line break and shifts it for aligned tables and cells |
+| 3 | `Get_Line_Start_X` | `app/client/html/unknown_htmlblock.h:37` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Cursor_X` | `app/client/html/unknown_htmlblock.h:38` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
+| 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:49` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
+| 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:62` | agree qwen+sonnet: 'Horizontal_Padding' |
+| 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:63` | agree qwen+sonnet: 'Vertical_Padding' |
+| 3 | `Owner` | `app/client/html/unknown_htmlblock.h:64` | agree qwen+sonnet: the constructor's first argument, not read here |
+| 3 | `Items` | `app/client/html/unknown_htmlblock.h:65` | agree qwen+sonnet: owned (the destructor deletes them) |
+| 3 | `Children` | `app/client/html/unknown_htmlblock.h:66` | agree qwen+sonnet: Add_Child; not deleted here |
+| 3 | `Parent` | `app/client/html/unknown_htmlblock.h:67` | agree qwen+sonnet: set by the parent's Add_Child |
+| 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:68` | agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings |
+| 3 | `Styles` | `app/client/html/unknown_htmlblock.h:69` | agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*' |
+| 3 | `Width` | `app/client/html/unknown_htmlblock.h:77` | agree qwen+sonnet: the constructor's 2nd argument; Advance_Y aligns within it |
+| 3 | `Height` | `app/client/html/unknown_htmlblock.h:78` | agree qwen+sonnet: the constructor's 3rd argument |
+| 3 | `CursorX` | `app/client/html/unknown_htmlblock.h:79` | agree qwen+sonnet: Advance_X; starts at the horizontal padding |
+| 3 | `CursorY` | `app/client/html/unknown_htmlblock.h:80` | agree qwen+sonnet: Advance_Y; starts at the vertical padding |
+| 3 | `LineStartX` | `app/client/html/unknown_htmlblock.h:81` | agree qwen+sonnet: starts at the horizontal padding; Parse resets CursorX to it at each line break and shifts it for aligned tables and cells |
 | 3 | `ToolTip` | `app/client/icon.h:22` | agree qwen+sonnet: the INI entry |
 | 3 | `UserData` | `app/client/icon.h:23` | agree qwen+sonnet: the INI entry |
 | 3 | `Texture` | `app/client/icon.h:24` | agree qwen+sonnet: the INI entry |
