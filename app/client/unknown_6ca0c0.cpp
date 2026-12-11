@@ -105,7 +105,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	}
 
 	case FONT_EFFECT_FADE: {
-		float rate = effect->Speed * 0.0005f;
+		float rate = effect->Speed / 2000.0f;	// NAME 2 builder
 		if (effect->Initial < 0.0) {
 			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, effect->Intensity, (float)delta * rate);
 		} else {
@@ -217,7 +217,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	case FONT_EFFECT_SCROLL: {
 		// Position is the text's position; Unknown4DC / Unknown4E0 the x / y scale Render undoes
-		float step = (float)delta * effect->Speed * 0.02f;
+		float step = (float)delta * effect->Speed / 50.0f;	// NAME 2 builder
 		switch (effect->Direction) {
 		case FONT_DIRECTION_UP:
 			if (style->CurrentLine > 0) {
@@ -283,7 +283,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_MOVE: {
 		// toward Info.Target (screen fractions), relative to the object's position
 		style->Unknown4C5 = false;
-		float step = (float)delta * effect->Speed * 0.02f;
+		float step = (float)delta * effect->Speed / 50.0f;	// NAME 2 builder
 		Vector3 pos;	// NAME 2 builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B)
 		if (style->UseAbsolutePosition) {
 			pos.X = style->Unknown464.X;
@@ -306,7 +306,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	}
 
 	case FONT_EFFECT_SCALE: {
-		float rate = effect->Speed * 0.002f;
+		float rate = effect->Speed / 500.0f;	// NAME 2 builder
 		const bool approach_target = effect->Initial < 0.0f;	// NAME 2 builder: a negative initial scale selects Approach
 		if (approach_target) {
 			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], effect->Intensity, (float)delta * rate);
@@ -609,7 +609,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	case FONT_EFFECT_STRETCH: {
 		// the letter spacing from Initial toward Intensity
-		float rate = effect->Speed * 0.05f;
+		float rate = effect->Speed / 20.0f;	// NAME 2 builder
 		float spacing;
 		if (effect->Initial < effect->Intensity) {
 			spacing = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[10] + effect->Initial);
