@@ -418,7 +418,7 @@ UITreeMItemStruct *TreeMenuInterface::Next_Sibling(UITreeMItemStruct *item)  // 
 	while (next != NULL) {
 		if (next->Level == item->Level) { return(next); }
 		if (next->Level < item->Level) { break; }
-		next = (next != NULL && next < &Items[Items.Count() - 1]) ? next + 1 : NULL;
+		next = Next(next);
 	}
 	return(NULL);
 }

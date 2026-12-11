@@ -29,11 +29,11 @@ HTMLViewer::~HTMLViewer(void)
 bool HTMLViewer::Clear(void)
 {
 	Links.clear();
-	HtmlBlockClass *block;
-	while (Blocks.getTail(block)) {
-		delete block;
-		Blocks.remove(Blocks.length() - 1);
-	}
+	Clear_Blocks();
+
+
+
+
 	ScrollX = 0;
 	ScrollY = 0;
 	return true;
