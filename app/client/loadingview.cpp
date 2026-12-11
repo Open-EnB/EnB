@@ -263,6 +263,12 @@ int LoadingViewClass::Render(bool on)
 	return(result);
 }
 
+// 0xAFCF50-0xAFCF5C: after the prime list in the object's .rdata; nothing in the client reads them
+extern const float Unknown_AFCF50 = 1.0f;	// NAME 1 neutral: never read
+extern const float Unknown_AFCF54 = 5000.0f;	// NAME 1 neutral: never read
+extern const int Unknown_AFCF58 = 4;	// NAME 1 neutral: never read
+extern const int Unknown_AFCF5C = 450;	// NAME 1 neutral: never read
+
 /*
 **	Notes (LD4, 2026-10-29)
 **
