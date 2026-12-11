@@ -1,0 +1,99 @@
+HYPOTHESIS = ("0x4CFB00 Visit_Binary<int>: the client reaches one fail-1 copy from both child tests (fail 2 je's into "
+              "it, the right test's load CSE'd into operator=): the child failures fall out of nested success arms "
+              "to one shared exit, Create_Binary's failure an explicit return of its own")
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result == NULL) {\n"
+       "\t\treturn;\n"
+       "\t}\n"
+       "\tleft = m_result;\n"
+       "\tnode->Get_Right()->Accept(this);\n"
+       "\tif (m_result == NULL) {\n"
+       "\t\treturn;\n"
+       "\t}\n"
+       "\tright = m_result;\n"
+       "\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\tif (m_result == NULL) {\n"
+       "\t\treturn;\n"
+       "\t}\n"
+       "\tif (m_result->Is_Constant()) {\n"
+       "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+CREATE = ("\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+          "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n")
+CONST = "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+NEST_HEAD = ("\tnode->Get_Left()->Accept(this);\n"
+             "\tif (m_result != NULL) {\n"
+             "\t\tleft = m_result;\n"
+             "\t\tnode->Get_Right()->Accept(this);\n"
+             "\t\tif (m_result != NULL) {\n"
+             "\t\t\tright = m_result;\n" + CREATE)
+
+FORMS = {
+    'n1_ret_succ': f(NEST_HEAD +
+                     "\t\t\tif (m_result == NULL) {\n"
+                     "\t\t\t\treturn;\n"
+                     "\t\t\t}\n"
+                     "\t\t\tif (m_result->Is_Constant()) {\n" + CONST +
+                     "\t\t\t}\n"
+                     "\t\t\treturn;\n"
+                     "\t\t}\n"
+                     "\t}\n"
+                     "}\n"),
+    'n2_fall': f(NEST_HEAD +
+                 "\t\t\tif (m_result == NULL) {\n"
+                 "\t\t\t\treturn;\n"
+                 "\t\t\t}\n"
+                 "\t\t\tif (m_result->Is_Constant()) {\n" + CONST +
+                 "\t\t\t}\n"
+                 "\t\t}\n"
+                 "\t}\n"
+                 "}\n"),
+    'n3_and': f(NEST_HEAD +
+                "\t\t\tif (m_result != NULL && m_result->Is_Constant()) {\n" + CONST +
+                "\t\t\t}\n"
+                "\t\t}\n"
+                "\t}\n"
+                "}\n"),
+    'n4_ret_end': f(NEST_HEAD +
+                    "\t\t\tif (m_result == NULL) {\n"
+                    "\t\t\t\treturn;\n"
+                    "\t\t\t}\n"
+                    "\t\t\tif (m_result->Is_Constant()) {\n" + CONST +
+                    "\t\t\t}\n"
+                    "\t\t\treturn;\n"
+                    "\t\t}\n"
+                    "\t}\n"
+                    "\treturn;\n"
+                    "}\n"),
+    # left failure-first, right nested
+    'n5_left_ff': f("\tnode->Get_Left()->Accept(this);\n"
+                    "\tif (m_result == NULL) {\n"
+                    "\t\treturn;\n"
+                    "\t}\n"
+                    "\tleft = m_result;\n"
+                    "\tnode->Get_Right()->Accept(this);\n"
+                    "\tif (m_result != NULL) {\n"
+                    "\t\tright = m_result;\n"
+                    + CREATE.replace('\t\t\t', '\t\t') +
+                    "\t\tif (m_result == NULL) {\n"
+                    "\t\t\treturn;\n"
+                    "\t\t}\n"
+                    "\t\tif (m_result->Is_Constant()) {\n" + CONST.replace('\t\t\t\t', '\t\t\t') +
+                    "\t\t}\n"
+                    "\t}\n"
+                    "}\n"),
+}
