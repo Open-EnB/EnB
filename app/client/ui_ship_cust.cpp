@@ -1123,18 +1123,20 @@ void StarbaseShipCustomizeInterface::Unknown_61BA80(bool on)
 	Unknown300->Pull->Set_Hidden(!on);
 }
 
+// device (D302): inline-helper, holds 0x61BD80. Sharing the flag write keeps case 3's last two pair constructors inline.
+static inline void Set_Gadget_Selected(StarbaseShipCustGadgetStruct &entry, bool selected)	// NAME 2 builder [entry 2, selected 2]
+{
+	entry.Gadget->IsSelected = selected;
+}
+
 // @0x61BAC0
 void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)
 {
-
 	Unknown_61BCE0(Gadgets[id].Group);
-
-
-
-
-	Gadgets[id].Gadget->IsSelected = 1;
+	Set_Gadget_Selected(Gadgets[id], true);
 	Gadgets[id].Gadget->Start_Flashing(false, NULL);
-	Gadgets[id].Selected = true;
+	StarbaseShipCustGadgetStruct &entry = Gadgets[id];	// NAME 2 builder
+	entry.Selected = true;
 }
 
 // @0x61BC50
@@ -1153,20 +1155,18 @@ int StarbaseShipCustomizeInterface::Unknown_61BC50(short group)
 // @0x61BCE0
 void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 {
-	bool found = false;	// NAME 2 builder: device (D302): dead-store, holds 0x61BAC0; set, never read (D130): as ui_shipcust.cpp's 0x6259C0, its weight keeps 0x61BAC0, which inlines this loop, calling _Inc out of line as the client does
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
 		if (it->second.Group == group) {
-			it->second.Gadget->IsSelected = 0;
+			StarbaseShipCustGadgetStruct &entry = it->second;	// NAME 2 builder
+			Set_Gadget_Selected(entry, false);
 			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
-			found = true;
 		}
 		it++;
 	}
 }
 
-// NOT EXACT: inline budget (residue 1386 -> 13 masked / 15 raw, score 0.99, zero dead reads, D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; 161/164 regions exact, only case 3 #3 pair ctor out of line; attempts.csv 0x61BD80)
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
@@ -1182,7 +1182,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 		case 1:
 			Unknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;
 			Unknown64.Remove_Gadget(Unknown300->Gadget);
-			if (Unknown300) { delete Unknown300; }
+			delete Unknown300;
 			Unknown300 = NULL;
 			break;
 		case 2:
@@ -1192,7 +1192,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown64.Remove_Gadget(NameGadget);
 			NameGadget = NULL;
 			Unknown64.Remove_Gadget(Unknown300->Gadget);
-			if (Unknown300) { delete Unknown300; }
+			delete Unknown300;
 			Unknown300 = NULL;
 			break;
 	}
@@ -1323,11 +1323,11 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
-			Unknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
+			Get_Unknown64().Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
 			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());	// NAME 2 builder
+				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());	// NAME 2 builder
 				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}
