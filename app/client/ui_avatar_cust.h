@@ -110,6 +110,7 @@ public:
 	void Show_All_Gadgets(bool on);						// 0x551B20 (every gadget shown or hidden)  // NAME 2 builder [on 2]; was Unknown_551B20
 	void Set_Recustomization_Cost(const RecustomizationCostClass &cost);	// 0x551C40 (the costs kept, +0x3CC set)  // NAME 2 builder [cost 3 agree]; was Unknown_551C40
 	void Request_Recustomization_Cost();				// 0x551C80 (STARBASE_REQUEST, action 10)  // NAME 2 builder; was Unknown_551C80
+	void Unknown_551300();								// 0x551300 (an empty body, `ret`; no caller)  // NAME 1: neutral
 
 	LayerClass *Layer;									// +0xAC (the constructor's layer)  // NAME 2 builder; was Unknown0AC
 	int CurrentMode;									// +0xB0 (the mode: 1, 2)  // NAME 2 builder; was Unknown0B0
