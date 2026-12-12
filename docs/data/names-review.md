@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 13937 | 2928 |
+| 2 | one namer's description of what it is or does | 13946 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4203 |
 
 ## For review (score 3 and below)
@@ -18534,11 +18534,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `item` | `app/client/galaxy_map_render.cpp:909` | builder |
 | 2 | `GalaxyMapRenderLineClass::Peek_RObj` | `app/client/galaxy_map_render.cpp:1179` | builder: the base's |
 | 2 | `pos` | `app/client/galaxy_map_render.cpp:1410` | builder |
-| 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: the gate's line render object |
+| 2 | `robj` | `app/client/galaxy_map_render.cpp:1707` | builder: client virtual call at 0x7AD0B3 and the gate's line render object |
+| 2 | `robj` | `app/client/galaxy_map_render.cpp:1707` | builder: parameter of robj |
+| 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: parameter of robj |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: the far sector's colour |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
 | 2 | `to_color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
-| 2 | `if` | `app/client/galaxy_map_render.cpp:1732` | builder |
 | 2 | `Line_Side` | `app/client/galaxy_map_render.cpp:1839` | builder; was Unknown_7ADF80 |
 | 2 | `p` | `app/client/galaxy_map_render.cpp:1839` | builder: parameter of Line_Side |
 | 2 | `a` | `app/client/galaxy_map_render.cpp:1839` | builder: parameter of Line_Side |
@@ -27928,9 +27929,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `nearest` | `app/shared/fp_tt.cpp:328` | builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead) |
 | 2 | `other` | `app/shared/fp_tt.cpp:329` | builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it) |
 | 2 | `reach` | `app/shared/fp_tt.cpp:338` | builder: combined obstacle and self avoidance radius |
-| 2 | `d` | `app/shared/fp_tt.cpp:341` | builder: displacement from current position to obstacle |
+| 2 | `obj_pos` | `app/shared/fp_tt.cpp:341` | builder: obstacle position temporary before subtracting pos |
+| 2 | `d` | `app/shared/fp_tt.cpp:342` | builder: displacement from current position to obstacle |
+| 2 | `len2` | `app/shared/fp_tt.cpp:389` | builder: squared length of the sideways direction |
+| 2 | `len2` | `app/shared/fp_tt.cpp:414` | builder: squared length of the away direction |
 | 2 | `climb` | `app/shared/fp_tt.cpp:437` | builder: current (xy_len, z) pitch-plane unit vector |
 | 2 | `target_climb` | `app/shared/fp_tt.cpp:440` | builder: desired unit vector in pitch plane |
+| 2 | `z` | `app/shared/fp_tt.cpp:456` | builder: up axis (cross product of x_axis and y), as Steer |
+| 2 | `tp` | `app/shared/fp_tt.cpp:489` | builder: target coordinates for axis loop |
+| 2 | `bmax` | `app/shared/fp_tt.cpp:490` | builder: box_max coordinates for axis loop |
+| 2 | `bmin` | `app/shared/fp_tt.cpp:491` | builder: box_min coordinates for axis loop |
+| 2 | `over` | `app/shared/fp_tt.cpp:493` | builder: how far target lies past the box on this axis |
 | 2 | `fp_tt.h` | `app/shared/fp_tt.h:16` | d24: the header of fp_tt.cpp |
 | 2 | `FpTTClass` | `app/shared/fp_tt.h:22` | d24: class-from-file (D24) for fp_tt.cpp |
 | 2 | `g_assert.h` | `app/shared/g_assert.h:30` | chosen file name (D198): the object has no __FILE__ |
