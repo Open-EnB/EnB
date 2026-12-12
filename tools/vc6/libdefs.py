@@ -100,7 +100,11 @@ LIB_FLAGS = {'wwshade': '/nologo /c /MT /W3 /O2 /Ob1 /GX /YX /D _MBCS /D ENABLE_
              # WW3D2 too was built with ENABLE_WWPROFILE: +20 pairs (assetmgr, dazzle, sortingrenderer, ...)
              # and with USE_WWSHADE: dx8wrapper calls SHD_Init 0xA07CE0 / SHD_Shutdown 0xA07CF0 (0x921551, 0x921E90),
              # WW3D::Render SHD_Flush 0xA07D20 (0x917F15), the asset manager SHD_Register_Loader 0xA07D30 (0x91C4E3)
-             'ww3d2': '/nologo /c /MT /W3 /O2 /Ob2 /D ENABLE_WWPROFILE /D USE_WWSHADE',
+             # and with debug information (Zero Hour's ww3d2.dsp: /Zi /O2 in four configurations; /Z7 here, the same
+             # code without one shared vc60.pdb for parallel cl): VC6 then keeps unread constants, the client's
+             # aabtree sign[2] {-1.0f, 1.0f} at 0xB14328 (no reader in the image) and 8 bytes more (IB, 2026-12-12):
+             # .rdata vsize 0x84B31 -> 0x84B41, the client's; pairs 0 gained, 0 lost; two-stage masked +136,315
+             'ww3d2': '/nologo /c /MT /W3 /Z7 /O2 /Ob2 /D ENABLE_WWPROFILE /D USE_WWSHADE',
              # E&B's own code (D23): /GX (the STL corpus matches 533 functions with it, 501 without,
              # docs/app-plan.md 1; bitset.cpp 12/12 either way), otherwise the libraries' flags;
              # NDEBUG through APP_LIBS' defines (D61). tools/re/appfile.py's APP_FLAGS is the same.
