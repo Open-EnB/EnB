@@ -1536,7 +1536,7 @@ bool SplineDatabaseClass::Create_Color(const char *name, const char *description
 	return true;
 }
 
-// NOT EXACT 0x487660: inline-budget (HashListClass::Find out of line at some lookups)
+// @0x487660
 bool SplineDatabaseClass::Resolve(void)
 {
 	HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();
@@ -1568,24 +1568,24 @@ bool SplineDatabaseClass::Resolve(void)
 				ok = false;
 			}
 		} else if (entry->Type == TYPE_BLEND) {
-			HashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->AlphaKey);
-			if (found == NULL || found->Get() == NULL) {
+			unsigned int akey = entry->Get_Alpha_Key();	// NAME 2 builder
+			if (Find(akey) == NULL) {
 				ok = false;
 			}
-			found = Entries.Find(entry->BetaKey);
-			if (found == NULL || found->Get() == NULL) {
+			unsigned int bkey = entry->Get_Beta_Key();	// NAME 2 builder
+			if (Find(bkey) == NULL) {
 				ok = false;
 			}
-		} node = node->Next_Valid();
+		}
+		HashNodeClass<SplineEntryClass *> *next = node->Next();	// NAME 2 builder
+		if (next != NULL && next->Is_Valid()) {
+			node = next;
+		} else {
+			node = NULL;
+		}
 	}
 	return ok;
 }
-
-
-
-
-
-
 
 
 

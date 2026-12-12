@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 13925 | 2927 |
+| 2 | one namer's description of what it is or does | 13933 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4203 |
 
 ## For review (score 3 and below)
@@ -2929,15 +2929,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown34` | `app/client/gd_robj.h:65` | untagged neutral name |
 | 1 | `Layer` | `app/client/gd_robj.h:66` | its type |
 | 1 | `Unknown5C_03` | `app/client/gd_robj.h:70` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/gd_scut_proxy.cpp:37` | untagged neutral name |
-| 1 | `Unknown_66CB50` | `app/client/gd_scut_proxy.cpp:57` | untagged neutral name |
-| 1 | `Unknown_84` | `app/client/gd_scut_proxy.cpp:60` | untagged neutral name |
-| 1 | `robj` | `app/client/gd_scut_proxy.h:37` | neutral: parameter of UIScutProxyGadgetClass |
-| 1 | `layer` | `app/client/gd_scut_proxy.h:37` | neutral: parameter of UIScutProxyGadgetClass |
-| 1 | `mask` | `app/client/gd_scut_proxy.h:37` | neutral: parameter of UIScutProxyGadgetClass |
-| 1 | `gadget` | `app/client/gd_scut_proxy.h:42` | what 0x614360 passes |
-| 1 | `Unknown_66CB50` | `app/client/gd_scut_proxy.h:43` | untagged neutral name |
-| 1 | `gadget` | `app/client/gd_scut_proxy.h:44` | neutral |
+| 1 | `Unknown_44` | `app/client/gd_scut_proxy.cpp:25` | untagged neutral name |
+| 1 | `Unknown_66CB50` | `app/client/gd_scut_proxy.cpp:45` | untagged neutral name |
+| 1 | `Unknown_84` | `app/client/gd_scut_proxy.cpp:48` | untagged neutral name |
+| 1 | `robj` | `app/client/gd_scut_proxy.h:27` | neutral: parameter of UIScutProxyGadgetClass |
+| 1 | `layer` | `app/client/gd_scut_proxy.h:27` | neutral: parameter of UIScutProxyGadgetClass |
+| 1 | `mask` | `app/client/gd_scut_proxy.h:27` | neutral: parameter of UIScutProxyGadgetClass |
+| 1 | `gadget` | `app/client/gd_scut_proxy.h:32` | what 0x614360 passes |
+| 1 | `Unknown_66CB50` | `app/client/gd_scut_proxy.h:33` | untagged neutral name |
+| 1 | `gadget` | `app/client/gd_scut_proxy.h:34` | neutral |
 | 1 | `Unknown_B08C98` | `app/client/gd_selct.cpp:39` | untagged neutral name |
 | 1 | `Unknown_B08CA8` | `app/client/gd_selct.cpp:39` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/gd_selct.cpp:39` | untagged neutral name |
@@ -15895,9 +15895,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `on` | `app/shared/split_string.h:34` | the member it sets |
 | 1 | `Set_Trim_Lines` | `app/shared/split_string.h:35` | the member it sets |
 | 1 | `on` | `app/shared/split_string.h:35` | the member it sets |
-| 1 | `unused` | `app/shared/spln_db.h:150` | ret 8 in the client (0x486C40), as the lookup by name |
-| 1 | `unused` | `app/shared/spln_db.h:151` | ret 8 in the client (0x486C90) |
-| 1 | `unused` | `app/shared/spln_db.h:163` | the client's copy takes a second argument (ret 8) it never reads |
+| 1 | `unused` | `app/shared/spln_db.h:152` | ret 8 in the client (0x486C40), as the lookup by name |
+| 1 | `unused` | `app/shared/spln_db.h:153` | ret 8 in the client (0x486C90) |
+| 1 | `unused` | `app/shared/spln_db.h:165` | the client's copy takes a second argument (ret 8) it never reads |
 | 1 | `Unknown_8B44E0` | `app/shared/strconv_lib.cpp:71` | untagged neutral name |
 | 1 | `value` | `app/shared/strconv_lib.h:33` | neutral: parameter of Value_To_String |
 | 1 | `value` | `app/shared/strconv_lib.h:34` | neutral: parameter of String_To_Value |
@@ -16778,6 +16778,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `c` | `app/client/camctrl_stargate.cpp:140` | builder: the angle's cosine |
 | 2 | `lookat` | `app/client/camctrl_stargate.cpp:141` | builder: the frame looking from the avatar at the gate |
 | 2 | `camctrl_stargate.h` | `app/client/camctrl_stargate.h:3` | d24: header name from camctrl_stargate.cpp (D24) |
+| 2 | `PitchMin` | `app/client/camctrl_takeoff.cpp:24` | builder |
+| 2 | `PitchRange` | `app/client/camctrl_takeoff.cpp:24` | builder |
 | 2 | `YawMin` | `app/client/camctrl_takeoff.cpp:24` | builder |
 | 2 | `YawRange` | `app/client/camctrl_takeoff.cpp:24` | builder |
 | 2 | `RiseMin` | `app/client/camctrl_takeoff.cpp:24` | builder |
@@ -18717,23 +18719,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `g` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
 | 2 | `b` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
 | 2 | `RObj` | `app/client/gd_robj.h:64` | builder: the assert's |
-| 2 | `UIScutProxyGadgetClass::Action` | `app/client/gd_scut_proxy.cpp:33` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/gd_scut_proxy.cpp:33` | builder: parameter of UIScutProxyGadgetClass::Action |
-| 2 | `mask` | `app/client/gd_scut_proxy.cpp:33` | builder: parameter of UIScutProxyGadgetClass::Action |
-| 2 | `x` | `app/client/gd_scut_proxy.cpp:33` | builder: parameter of UIScutProxyGadgetClass::Action |
-| 2 | `y` | `app/client/gd_scut_proxy.cpp:33` | builder: parameter of UIScutProxyGadgetClass::Action |
-| 2 | `gd_scut_proxy.h` | `app/client/gd_scut_proxy.h:18` | the link order puts the file between gd_robj.cpp and gd_selct.cpp; what it holds |
-| 2 | `arg` | `app/client/gd_scut_proxy.h:29` | builder: parameter of ScreenGadget |
-| 2 | `owner` | `app/client/gd_scut_proxy.h:37` | builder: parameter of UIScutProxyGadgetClass |
-| 2 | `bttn_idx` | `app/client/gd_scut_proxy.h:37` | builder: parameter of UIScutProxyGadgetClass |
-| 2 | `Action` | `app/client/gd_scut_proxy.h:40` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/gd_scut_proxy.h:40` | builder: parameter of Action |
-| 2 | `mask` | `app/client/gd_scut_proxy.h:40` | builder: parameter of Action |
-| 2 | `x` | `app/client/gd_scut_proxy.h:40` | builder: parameter of Action |
-| 2 | `y` | `app/client/gd_scut_proxy.h:40` | builder: parameter of Action |
-| 2 | `Set_Shortcut` | `app/client/gd_scut_proxy.h:42` | what it does |
-| 2 | `Can_Be_Shortcut` | `app/client/gd_scut_proxy.h:44` | what it answers |
-| 2 | `Owner` | `app/client/gd_scut_proxy.h:46` | builder: the assert's |
+| 2 | `gd_screen.h` | `app/client/gd_screen.h:11` | after its one class, ScreenGadget; the link order puts the file between gd_robj.cpp and gd_scut_proxy.cpp |
+| 2 | `arg` | `app/client/gd_screen.h:20` | builder: parameter of ScreenGadget |
+| 2 | `UIScutProxyGadgetClass::Action` | `app/client/gd_scut_proxy.cpp:21` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/gd_scut_proxy.cpp:21` | builder: parameter of UIScutProxyGadgetClass::Action |
+| 2 | `mask` | `app/client/gd_scut_proxy.cpp:21` | builder: parameter of UIScutProxyGadgetClass::Action |
+| 2 | `x` | `app/client/gd_scut_proxy.cpp:21` | builder: parameter of UIScutProxyGadgetClass::Action |
+| 2 | `y` | `app/client/gd_scut_proxy.cpp:21` | builder: parameter of UIScutProxyGadgetClass::Action |
+| 2 | `gd_scut_proxy.h` | `app/client/gd_scut_proxy.h:16` | the link order puts the file between gd_robj.cpp and gd_selct.cpp; what it holds |
+| 2 | `owner` | `app/client/gd_scut_proxy.h:27` | builder: parameter of UIScutProxyGadgetClass |
+| 2 | `bttn_idx` | `app/client/gd_scut_proxy.h:27` | builder: parameter of UIScutProxyGadgetClass |
+| 2 | `Action` | `app/client/gd_scut_proxy.h:30` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/gd_scut_proxy.h:30` | builder: parameter of Action |
+| 2 | `mask` | `app/client/gd_scut_proxy.h:30` | builder: parameter of Action |
+| 2 | `x` | `app/client/gd_scut_proxy.h:30` | builder: parameter of Action |
+| 2 | `y` | `app/client/gd_scut_proxy.h:30` | builder: parameter of Action |
+| 2 | `Set_Shortcut` | `app/client/gd_scut_proxy.h:32` | what it does |
+| 2 | `Can_Be_Shortcut` | `app/client/gd_scut_proxy.h:34` | what it answers |
+| 2 | `Owner` | `app/client/gd_scut_proxy.h:36` | builder: the assert's |
 | 2 | `mouse` | `app/client/gd_selct.cpp:348` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
 | 2 | `gd_selct.h` | `app/client/gd_selct.h:17` | d24: header name assumed from the client's gd_selct.cpp |
 | 2 | `view` | `app/client/gd_selct.h:30` | builder: parameter of SelectionGadgetClass |
@@ -29226,6 +29229,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `values` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
 | 2 | `resolution` | `app/shared/spln_db.cpp:571` | builder: parameter of SplineDatabaseClass::Evaluate_Curve |
 | 2 | `spline_name` | `app/shared/spln_db.cpp:963` | builder: parameter of SplineDatabaseClass::Delete_Spline |
+| 2 | `akey` | `app/shared/spln_db.cpp:1571` | builder |
+| 2 | `bkey` | `app/shared/spln_db.cpp:1575` | builder |
+| 2 | `next` | `app/shared/spln_db.cpp:1580` | builder |
 | 2 | `Save_Key_Names` | `app/shared/spln_db.cpp:1681` | builder |
 | 2 | `csave` | `app/shared/spln_db.cpp:1681` | builder: parameter of Save_Key_Names |
 | 2 | `names` | `app/shared/spln_db.cpp:1681` | builder: parameter of Save_Key_Names |
@@ -29342,48 +29348,50 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Beta` | `app/shared/spln_db.h:68` | builder |
 | 2 | `beta` | `app/shared/spln_db.h:68` | builder: parameter of Set_Beta |
 | 2 | `Get_Curve` | `app/shared/spln_db.h:69` | builder |
-| 2 | `Name` | `app/shared/spln_db.h:70` | after the assert 'name != NULL' and the file's header |
-| 2 | `SplineDatabaseClass` | `app/shared/spln_db.h:90` | after the mailslot "\\.\mailslot\G\SplineDatabaseUpdate"; the class name is not in the client |
-| 2 | `database_filename` | `app/shared/spln_db.h:105` | builder: parameter of Open_Database |
-| 2 | `Save` | `app/shared/spln_db.h:106` | writes the database to database_filename, or Filename (0x484D00) |
-| 2 | `Refresh_Database` | `app/shared/spln_db.h:108` | loads Filename again (0x487900, assert 'database_filename'; the mailslot's reload) |
-| 2 | `Print` | `app/shared/spln_db.h:113` | prints "name description" or "name <not present>" (0x485020, assert 'SplineName') |
-| 2 | `Get_Type` | `app/shared/spln_db.h:115` | an entry's type (0x485110, assert 'spline_name') |
-| 2 | `Get_Blend_Names` | `app/shared/spln_db.h:117` | a blend entry's two entries' names, resolved once (0x4851D0, assert 'spline_name') |
-| 2 | `Get_Curve` | `app/shared/spln_db.h:119` | an entry's curve (0x485380, assert 'spline_name') |
-| 2 | `Get_Color_Curves` | `app/shared/spln_db.h:121` | the curves of name_R, name_G, name_B (0x485440; the client's lighting 0x4F2960, 0x4F34C0) |
-| 2 | `Evaluate_Curve` | `app/shared/spln_db.h:124` | an entry's curve sampled at resolution evenly spaced times in [0, 1) (0x485620), and the |
-| 2 | `Evaluate_Curve` | `app/shared/spln_db.h:126` | builder |
-| 2 | `spline_name` | `app/shared/spln_db.h:126` | builder: parameter of Evaluate_Curve |
-| 2 | `values` | `app/shared/spln_db.h:126` | builder: parameter of Evaluate_Curve |
-| 2 | `resolution` | `app/shared/spln_db.h:126` | builder: parameter of Evaluate_Curve |
-| 2 | `Create_Linear` | `app/shared/spln_db.h:128` | new entries for an editor: a linear (0x485990) or Catmull-Rom (0x485C10) curve, the three |
-| 2 | `Create_Blend` | `app/shared/spln_db.h:136` | a blend entry over two others (0x486200, asserts 'spline_name', 'alpha_clr', 'beta_clr'); deletes an entry and a colour's components (0x4864F0) |
-| 2 | `spline_name` | `app/shared/spln_db.h:138` | builder: parameter of Delete_Spline |
-| 2 | `Add_Key_Name` | `app/shared/spln_db.h:139` | the key names (chunk 0x808): add 0x4867B0, find 0x4868A0, get 0x486930, remove 0x486970 |
-| 2 | `Get_First_Name` | `app/shared/spln_db.h:144` | the entries' names in list order, hidden ones only with ShowHidden (0x4869C0, 0x486A40) |
-| 2 | `Check_Mailslot` | `app/shared/spln_db.h:147` | polls the mailslot and reloads when an editor wrote to it (0x486AD0) |
-| 2 | `Find` | `app/shared/spln_db.h:149` | lookups by key (0x486C40, 0x486CE0), by curve (0x486C90) |
-| 2 | `Get_Keys` | `app/shared/spln_db.h:153` | names to keys (0x486D30), keys to entries (0x486D80), a name's key (0x4873E0) |
-| 2 | `Get_Size` | `app/shared/spln_db.h:157` | entries packed for a message (0x486E10 size, assert 'entry_array[count]'; 0x486EF0, assert 'EntryArray[i]') |
-| 2 | `count` | `app/shared/spln_db.h:158` | builder: parameter of Get_Size |
-| 2 | `Unpack` | `app/shared/spln_db.h:160` | packed entries added or merged (0x486F60, assert 'false' 1409) |
-| 2 | `Find` | `app/shared/spln_db.h:162` | lookup by name (0x486BB0, assert 'spline_name != NULL') |
-| 2 | `Clear_Entries` | `app/shared/spln_db.h:166` | deletes the entries (0x487190) |
-| 2 | `Free_Key_Names` | `app/shared/spln_db.h:168` | deletes the key names but entry 0 (0x487360) |
-| 2 | `Save_Chunks` | `app/shared/spln_db.h:170` | the save side (0x487B20, 0x487E70; the rest is file-static): chunk 0x800, 0x808, one 0x811 per entry |
-| 2 | `csave` | `app/shared/spln_db.h:172` | builder: parameter of Save_File_Header |
-| 2 | `Resolve` | `app/shared/spln_db.h:173` | checks the colour and blend entries' components and hides the colour components (0x487660) |
-| 2 | `Load_Chunks` | `app/shared/spln_db.h:175` | the chunks after the file's opening (0x488500) |
-| 2 | `Load_Header` | `app/shared/spln_db.h:177` | chunk 0x800 into a static record (0x4887F0) |
-| 2 | `cload` | `app/shared/spln_db.h:178` | builder: parameter of Load_Header |
-| 2 | `ShowHidden` | `app/shared/spln_db.h:180` | +0x000, the name iteration (0x4869C0) returns hidden entries too when set |
-| 2 | `Entries` | `app/shared/spln_db.h:182` | the entries by CRC::String(name) |
-| 2 | `KeyNames` | `app/shared/spln_db.h:184` | chunk 0x808's names; entry 0 is NULL |
-| 2 | `Filename` | `app/shared/spln_db.h:186` | the assert 'database_filename' names the argument kept here |
-| 2 | `CurrentNode` | `app/shared/spln_db.h:188` | +0x844, the name iteration's node (0x4869C0, 0x486A40) |
-| 2 | `HasSplines` | `app/shared/spln_db.h:190` | set when an entry is added |
-| 2 | `MailslotHandle` | `app/shared/spln_db.h:192` | the mailslot "\\.\mailslot\G\SplineDatabaseUpdate" (0x486AD0) |
+| 2 | `Get_Alpha_Key` | `app/shared/spln_db.h:70` | builder |
+| 2 | `Get_Beta_Key` | `app/shared/spln_db.h:71` | builder |
+| 2 | `Name` | `app/shared/spln_db.h:72` | after the assert 'name != NULL' and the file's header |
+| 2 | `SplineDatabaseClass` | `app/shared/spln_db.h:92` | after the mailslot "\\.\mailslot\G\SplineDatabaseUpdate"; the class name is not in the client |
+| 2 | `database_filename` | `app/shared/spln_db.h:107` | builder: parameter of Open_Database |
+| 2 | `Save` | `app/shared/spln_db.h:108` | writes the database to database_filename, or Filename (0x484D00) |
+| 2 | `Refresh_Database` | `app/shared/spln_db.h:110` | loads Filename again (0x487900, assert 'database_filename'; the mailslot's reload) |
+| 2 | `Print` | `app/shared/spln_db.h:115` | prints "name description" or "name <not present>" (0x485020, assert 'SplineName') |
+| 2 | `Get_Type` | `app/shared/spln_db.h:117` | an entry's type (0x485110, assert 'spline_name') |
+| 2 | `Get_Blend_Names` | `app/shared/spln_db.h:119` | a blend entry's two entries' names, resolved once (0x4851D0, assert 'spline_name') |
+| 2 | `Get_Curve` | `app/shared/spln_db.h:121` | an entry's curve (0x485380, assert 'spline_name') |
+| 2 | `Get_Color_Curves` | `app/shared/spln_db.h:123` | the curves of name_R, name_G, name_B (0x485440; the client's lighting 0x4F2960, 0x4F34C0) |
+| 2 | `Evaluate_Curve` | `app/shared/spln_db.h:126` | an entry's curve sampled at resolution evenly spaced times in [0, 1) (0x485620), and the |
+| 2 | `Evaluate_Curve` | `app/shared/spln_db.h:128` | builder |
+| 2 | `spline_name` | `app/shared/spln_db.h:128` | builder: parameter of Evaluate_Curve |
+| 2 | `values` | `app/shared/spln_db.h:128` | builder: parameter of Evaluate_Curve |
+| 2 | `resolution` | `app/shared/spln_db.h:128` | builder: parameter of Evaluate_Curve |
+| 2 | `Create_Linear` | `app/shared/spln_db.h:130` | new entries for an editor: a linear (0x485990) or Catmull-Rom (0x485C10) curve, the three |
+| 2 | `Create_Blend` | `app/shared/spln_db.h:138` | a blend entry over two others (0x486200, asserts 'spline_name', 'alpha_clr', 'beta_clr'); deletes an entry and a colour's components (0x4864F0) |
+| 2 | `spline_name` | `app/shared/spln_db.h:140` | builder: parameter of Delete_Spline |
+| 2 | `Add_Key_Name` | `app/shared/spln_db.h:141` | the key names (chunk 0x808): add 0x4867B0, find 0x4868A0, get 0x486930, remove 0x486970 |
+| 2 | `Get_First_Name` | `app/shared/spln_db.h:146` | the entries' names in list order, hidden ones only with ShowHidden (0x4869C0, 0x486A40) |
+| 2 | `Check_Mailslot` | `app/shared/spln_db.h:149` | polls the mailslot and reloads when an editor wrote to it (0x486AD0) |
+| 2 | `Find` | `app/shared/spln_db.h:151` | lookups by key (0x486C40, 0x486CE0), by curve (0x486C90) |
+| 2 | `Get_Keys` | `app/shared/spln_db.h:155` | names to keys (0x486D30), keys to entries (0x486D80), a name's key (0x4873E0) |
+| 2 | `Get_Size` | `app/shared/spln_db.h:159` | entries packed for a message (0x486E10 size, assert 'entry_array[count]'; 0x486EF0, assert 'EntryArray[i]') |
+| 2 | `count` | `app/shared/spln_db.h:160` | builder: parameter of Get_Size |
+| 2 | `Unpack` | `app/shared/spln_db.h:162` | packed entries added or merged (0x486F60, assert 'false' 1409) |
+| 2 | `Find` | `app/shared/spln_db.h:164` | lookup by name (0x486BB0, assert 'spline_name != NULL') |
+| 2 | `Clear_Entries` | `app/shared/spln_db.h:168` | deletes the entries (0x487190) |
+| 2 | `Free_Key_Names` | `app/shared/spln_db.h:170` | deletes the key names but entry 0 (0x487360) |
+| 2 | `Save_Chunks` | `app/shared/spln_db.h:172` | the save side (0x487B20, 0x487E70; the rest is file-static): chunk 0x800, 0x808, one 0x811 per entry |
+| 2 | `csave` | `app/shared/spln_db.h:174` | builder: parameter of Save_File_Header |
+| 2 | `Resolve` | `app/shared/spln_db.h:175` | checks the colour and blend entries' components and hides the colour components (0x487660) |
+| 2 | `Load_Chunks` | `app/shared/spln_db.h:177` | the chunks after the file's opening (0x488500) |
+| 2 | `Load_Header` | `app/shared/spln_db.h:179` | chunk 0x800 into a static record (0x4887F0) |
+| 2 | `cload` | `app/shared/spln_db.h:180` | builder: parameter of Load_Header |
+| 2 | `ShowHidden` | `app/shared/spln_db.h:182` | +0x000, the name iteration (0x4869C0) returns hidden entries too when set |
+| 2 | `Entries` | `app/shared/spln_db.h:184` | the entries by CRC::String(name) |
+| 2 | `KeyNames` | `app/shared/spln_db.h:186` | chunk 0x808's names; entry 0 is NULL |
+| 2 | `Filename` | `app/shared/spln_db.h:188` | the assert 'database_filename' names the argument kept here |
+| 2 | `CurrentNode` | `app/shared/spln_db.h:190` | +0x844, the name iteration's node (0x4869C0, 0x486A40) |
+| 2 | `HasSplines` | `app/shared/spln_db.h:192` | set when an entry is added |
+| 2 | `MailslotHandle` | `app/shared/spln_db.h:194` | the mailslot "\\.\mailslot\G\SplineDatabaseUpdate" (0x486AD0) |
 | 2 | `StarClass::Render` | `app/shared/stars.cpp:34` | builder |
 | 2 | `rinfo` | `app/shared/stars.cpp:34` | builder: parameter of StarClass::Render |
 | 2 | `max_polys` | `app/shared/stars.cpp:34` | builder: parameter of StarClass::Render |
@@ -31269,9 +31277,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Highlighted` | `app/client/gd_robj.h:67` | agree qwen+sonnet; was Unknown5C_00 |
 | 3 | `InScene` | `app/client/gd_robj.h:68` | agree qwen+sonnet; was Unknown5C_01 |
 | 3 | `Hidden` | `app/client/gd_robj.h:69` | agree qwen+sonnet; was Unknown5C_02 |
-| 3 | `UIScutProxyGadgetClass` | `app/client/gd_scut_proxy.h:34` | agree qwen+sonnet: neutral (D10): after ui_scut.cpp, its maker |
-| 3 | `UIScutProxyGadgetClass` | `app/client/gd_scut_proxy.h:37` | agree qwen+sonnet: the assert's 'Owner' / the base's / 0x611BD0's asserts |
-| 3 | `ButtonIndex` | `app/client/gd_scut_proxy.h:47` | agree qwen+sonnet; was BttnIdx: 0x611BD0's asserts' 'bttn_idx' |
+| 3 | `UIScutProxyGadgetClass` | `app/client/gd_scut_proxy.h:24` | agree qwen+sonnet: neutral (D10): after ui_scut.cpp, its maker |
+| 3 | `UIScutProxyGadgetClass` | `app/client/gd_scut_proxy.h:27` | agree qwen+sonnet: the assert's 'Owner' / the base's / 0x611BD0's asserts |
+| 3 | `ButtonIndex` | `app/client/gd_scut_proxy.h:37` | agree qwen+sonnet; was BttnIdx: 0x611BD0's asserts' 'bttn_idx' |
 | 3 | `on` | `app/client/gd_selct.h:34` | agree: parameter of Enable |
 | 3 | `Finished` | `app/client/gd_selct.h:36` | agree qwen+sonnet: what slot +0x2C does with it |
 | 3 | `Armed` | `app/client/gd_selct.h:37` | agree qwen+sonnet: what slot +0x2C does with it |
@@ -35989,22 +35997,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Load_Entry` | `app/shared/spln_db.cpp:1975` | agree qwen+sonnet |
 | 3 | `Load_Hermite` | `app/shared/spln_db.cpp:2063` | agree qwen+sonnet |
 | 3 | `Read_String` | `app/shared/spln_db.cpp:2145` | agree qwen+sonnet |
-| 3 | `Get_Type` | `app/shared/spln_db.h:116` | agree qwen+sonnet |
-| 3 | `Get_Curve` | `app/shared/spln_db.h:120` | agree qwen+sonnet |
-| 3 | `b` | `app/shared/spln_db.h:123` | agree qwen+sonnet |
-| 3 | `Create_Linear` | `app/shared/spln_db.h:131` | agree qwen+sonnet |
-| 3 | `Create_Blend` | `app/shared/spln_db.h:137` | agree qwen+sonnet |
-| 3 | `Add_Key_Name` | `app/shared/spln_db.h:140` | agree qwen+sonnet |
-| 3 | `Get_Curve` | `app/shared/spln_db.h:152` | agree qwen+sonnet |
-| 3 | `Get_Keys` | `app/shared/spln_db.h:154` | agree qwen+sonnet |
-| 3 | `Clear_Entries` | `app/shared/spln_db.h:167` | agree qwen+sonnet; was Free_Splines |
-| 3 | `Load_Header` | `app/shared/spln_db.h:178` | agree qwen+sonnet: neutral, what it reads |
-| 3 | `ShowHidden` | `app/shared/spln_db.h:181` | agree qwen+sonnet |
-| 3 | `Entries` | `app/shared/spln_db.h:183` | agree qwen+sonnet; was Splines |
-| 3 | `KeyNames` | `app/shared/spln_db.h:185` | agree qwen+sonnet |
-| 3 | `Filename` | `app/shared/spln_db.h:187` | agree qwen+sonnet |
-| 3 | `CurrentNode` | `app/shared/spln_db.h:189` | agree qwen+sonnet; was Iterator |
-| 3 | `MailslotHandle` | `app/shared/spln_db.h:193` | agree qwen+sonnet; was Mailslot |
+| 3 | `Get_Type` | `app/shared/spln_db.h:118` | agree qwen+sonnet |
+| 3 | `Get_Curve` | `app/shared/spln_db.h:122` | agree qwen+sonnet |
+| 3 | `b` | `app/shared/spln_db.h:125` | agree qwen+sonnet |
+| 3 | `Create_Linear` | `app/shared/spln_db.h:133` | agree qwen+sonnet |
+| 3 | `Create_Blend` | `app/shared/spln_db.h:139` | agree qwen+sonnet |
+| 3 | `Add_Key_Name` | `app/shared/spln_db.h:142` | agree qwen+sonnet |
+| 3 | `Get_Curve` | `app/shared/spln_db.h:154` | agree qwen+sonnet |
+| 3 | `Get_Keys` | `app/shared/spln_db.h:156` | agree qwen+sonnet |
+| 3 | `Clear_Entries` | `app/shared/spln_db.h:169` | agree qwen+sonnet; was Free_Splines |
+| 3 | `Load_Header` | `app/shared/spln_db.h:180` | agree qwen+sonnet: neutral, what it reads |
+| 3 | `ShowHidden` | `app/shared/spln_db.h:183` | agree qwen+sonnet |
+| 3 | `Entries` | `app/shared/spln_db.h:185` | agree qwen+sonnet; was Splines |
+| 3 | `KeyNames` | `app/shared/spln_db.h:187` | agree qwen+sonnet |
+| 3 | `Filename` | `app/shared/spln_db.h:189` | agree qwen+sonnet |
+| 3 | `CurrentNode` | `app/shared/spln_db.h:191` | agree qwen+sonnet; was Iterator |
+| 3 | `MailslotHandle` | `app/shared/spln_db.h:195` | agree qwen+sonnet; was Mailslot |
 | 3 | `Set_Budget` | `app/shared/stars.h:60` | agree qwen+sonnet |
 | 3 | `Layers` | `app/shared/stars.h:65` | agree qwen+sonnet |
 | 3 | `PointGroup` | `app/shared/stars.h:85` | agree qwen+sonnet |
@@ -36353,7 +36361,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ChatProxyEventPacketClass::Add_Recipient` | `app/packets/pkchatproxy.cpp:386` |
 | probable | `Chat_Default_Channel` | `app/client/ui_chat_panel.h:75` |
 | probable | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:23` |
-| probable | `Check_Mailslot` | `app/shared/spln_db.h:148` |
+| probable | `Check_Mailslot` | `app/shared/spln_db.h:150` |
 | probable | `CircularBufferClass::Debug_Dump` | `app/common/circbuff.cpp:269` |
 | probable | `CircularBufferClass::Get_Pointer` | `app/common/circbuff.cpp:239` |
 | probable | `Clear` | `app/client/avatar_pip.h:41` |
@@ -36420,7 +36428,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `DebrisInt` | `app/client/debrsint.h:56` |
 | probable | `Debug_Dump` | `app/common/circbuff.h:35` |
 | probable | `Delete_Definition` | `app/shared/ini_manager.h:36` |
-| probable | `Delete_Spline` | `app/shared/spln_db.h:138` |
+| probable | `Delete_Spline` | `app/shared/spln_db.h:140` |
 | probable | `DeltaContainer::Add_Pairs` | `app/shared/auxdata/delta.cpp:233` |
 | probable | `DeltaInterpolator::Add_Pairs` | `app/shared/auxdata/delta_interpolator.cpp:189` |
 | probable | `DeltaInterpolator::On_Decode` | `app/shared/auxdata/delta_interpolator.cpp:165` |
@@ -36535,7 +36543,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Encoded_Size` | `app/shared/shipcust_desc.h:88` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:43` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:72` |
-| probable | `Get_First_Name` | `app/shared/spln_db.h:145` |
+| probable | `Get_First_Name` | `app/shared/spln_db.h:147` |
 | probable | `Get_Flags` | `app/shared/rs_track.h:46` |
 | probable | `Get_Focus_Task` | `app/kernel/kernel.h:106` |
 | probable | `Get_Free_Space` | `app/common/circbuff.h:28` |
@@ -36562,7 +36570,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Mood` | `app/client/personality.h:48` |
 | probable | `Get_Name` | `app/shared/gclass.h:67` |
 | probable | `Get_Next` | `app/shared/rs_track.h:42` |
-| probable | `Get_Next_Name` | `app/shared/spln_db.h:146` |
+| probable | `Get_Next_Name` | `app/shared/spln_db.h:148` |
 | probable | `Get_Num_Body_Anims` | `app/client/personality.h:49` |
 | probable | `Get_Num_Moods` | `app/client/personality.h:47` |
 | probable | `Get_Object` | `app/client/ui_mesh.h:35` |
@@ -36583,7 +36591,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Render_State` | `app/shared/rs_track.h:51` |
 | probable | `Get_Response` | `app/client/ui_avatar_dialog.h:48` |
 | probable | `Get_Ship` | `app/client/client.h:124` |
-| probable | `Get_Size` | `app/shared/spln_db.h:158` |
+| probable | `Get_Size` | `app/shared/spln_db.h:160` |
 | probable | `Get_Sort_Level` | `app/client/dynamic_window_horizontal.h:48` |
 | probable | `Get_Sort_Level` | `app/client/dynamic_window_render_object.h:68` |
 | probable | `Get_Sort_Level` | `app/client/dynamic_window_render_object.h:97` |
@@ -36781,7 +36789,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `On_Frame_Update` | `app/audio/soundlib.h:59` |
 | probable | `On_Invalidate` | `app/shared/auxdata/delta.h:99` |
 | probable | `On_Validate` | `app/shared/auxdata/delta.h:98` |
-| probable | `Open_Database` | `app/shared/spln_db.h:105` |
+| probable | `Open_Database` | `app/shared/spln_db.h:107` |
 | probable | `OptionManagerClass::Load_Options` | `app/client/option.cpp:321` |
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:34` |
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:37` |
@@ -36868,7 +36876,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Redirect_To` | `app/client/tasks/tsk_game.h:54` |
 | probable | `Redraw_Previous_Attempts` | `app/client/ui_manu.h:106` |
 | probable | `Refresh` | `app/client/gd_slider.h:40` |
-| probable | `Refresh_Database` | `app/shared/spln_db.h:109` |
+| probable | `Refresh_Database` | `app/shared/spln_db.h:111` |
 | probable | `Refresh_Verb` | `app/client/ui_verb.h:57` |
 | probable | `RegistrationInterface::Strip_Dashes` | `app/client/ui_registration.cpp:2565` |
 | probable | `Remove` | `app/client/dynamic_window_class.h:47` |
@@ -36938,7 +36946,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `SafePtrBase` | `app/shared/safe_ptr.h:15` |
 | probable | `SafePtrBase::SafePtrBase` | `app/shared/safe_ptr.cpp:15` |
 | probable | `SafePtrBase::~SafePtrBase` | `app/shared/safe_ptr.cpp:20` |
-| probable | `Save_File_Header` | `app/shared/spln_db.h:172` |
+| probable | `Save_File_Header` | `app/shared/spln_db.h:174` |
 | probable | `Save_Options` | `app/client/option.h:102` |
 | probable | `Save_User_Keys` | `app/client/control_keys_manager.h:141` |
 | probable | `Scanner` | `app/client/sclient_views.h:569` |
