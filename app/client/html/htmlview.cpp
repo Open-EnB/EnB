@@ -444,14 +444,14 @@ static inline bool Has_Graph(char *str)	// device (D302): inline-helper, holds 0
 
 
 
-static inline COLORREF Get_Text_Color(HtmlBlockClass *block, HtmlItemStruct *item)  // device (D302): inline-helper, holds 0x7772C0  // NAME 2 builder [block 2, item 2]
-{
-	COLORREF color = 0;  // NAME 2 builder
-	char *value = item->Attributes.Get("Font.Colorref");  // NAME 2 builder: item override or block default
-	if (value != NULL || (value = block->Get_Attribute("TextColorref")) != NULL)
-		color = atol(value);
-	return color;
-}
+
+
+
+
+
+
+
+
 
 static int TableDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F0, counted up by <table>, down by </table>; nothing reads it
 static int RowDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F4, the same for <tr>
@@ -461,6 +461,8 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0	// 
 
 // An HTML colour (#RRGGBB) as a COLORREF (0x00BBGGRR), its digits read three times as the client does.
 static inline COLORREF Get_Colorref(Wstring &str, char **endp) { return ((strtoul(str.get() + 1, endp, 16) & 0xFF) << 16) | (strtoul(str.get() + 1, endp, 16) >> 16) | (strtoul(str.get() + 1, endp, 16) & 0xFF00); }  // NAME 2 builder [str 2, endp 2]
+
+
 
 
 
@@ -550,9 +552,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 					} else if (strcmp(key.get(), "size") == 0) {
 						block->Set_Style("Font.BaseSize", value.get());
 					} else if (strcmp(key.get(), "color") == 0) {
-						char *end = NULL;  // NAME 2 builder
-						COLORREF color = Get_Colorref(value, &end);  // NAME 2 builder
-						sprintf(buffer, "%d", color);
+						char *end = NULL; sprintf(buffer, "%d", Get_Colorref(value, &end));  // NAME 2 builder
 						block->Set_Style("Font.Colorref", buffer);
 					}
 				}
@@ -1342,7 +1342,10 @@ bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx
 	if (strcmp(type, "Text") == 0) {
 		char *text = item->Attributes.Get("Text");
 		HDC hdc = Surf->GetDC();
-		COLORREF color = Get_Text_Color(block, item);  // NAME 2 builder
+		COLORREF color = 0;
+		char *value = item->Attributes.Get("Font.Colorref");
+		if (value != NULL || (value = block->Get_Attribute("TextColorref")) != NULL)
+			color = atol(value);
 		int flags = 0;
 		if (item->Attributes.Get("Anchor.HREF") != NULL) {
 			color = 0xB00000;
@@ -1414,7 +1417,10 @@ bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx
 
 	} else if (strcmp(type, "LI") == 0) {
 		HDC hdc = Surf->GetDC();
-		COLORREF color = Get_Text_Color(block, item);  // NAME 2 builder
+		COLORREF color = 0;
+		char *value = item->Attributes.Get("Font.Colorref");
+		if (value != NULL || (value = block->Get_Attribute("TextColorref")) != NULL)
+			color = atol(value);
 		HBRUSH brush = CreateSolidBrush(color);
 		RECT rect;
 		rect.left = item->X - offx;
@@ -1477,7 +1483,7 @@ char *HTMLViewer::Click(int x, int y, int)
 	return NULL;
 }
 
-// 0x7772C0, Click's twin. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x7772C0, Click's twin. The loop reload order depends on the pooled Anchor.HREF key (docs/attempts/7772C0/claim540.json). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 {
 	for (int i = Blocks.length() - 1; i >= 0; i--) {
@@ -1830,7 +1836,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	* HtmlBlockClass's inline getters (Get_X / Get_Y / Get_Width / Get_Height) are why the client reads a
 **	  field before an out-of-line call in one expression (Click, Draw_Block); the RECTs are filled bottom,
 **	  top, left, right. NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the
-**	  late pushes); Hit_Test (its loop top) was too until it went exact; Render and Add_Text exact.
+**	  late pushes); Hit_Test is sensitive to declaration order; Render and Add_Text exact.
 **	* Parse 0x7710D0 matches all 4,567 instructions and 30 unwind states. It handles p, font, br, a,
 **	  title, i, b / strong, center, table, tr, td, h1-h4, /hN, body, hr, ul, li and img in an if / else
 **	  chain. It lays out each <td> in a child block by recursing. A </td> returns the characters used.
@@ -1860,10 +1866,4 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	* EV (2026-12-06): HtmlLinkStruct declares its destructor in class: the object then has ??1HtmlLinkStruct between
 **	  Clear and Open, as the client (0x770430); the implicit one is emitted after Add_Data. Its key makes 0x7772C0
 **	  exact (+1; a prototype with an out-of-line definition gives the same order but +3, and misses it).
-**	* Hit_Test 0x7772C0: the client reloads the block index before the viewer at the loop head.
-**	  VC6 chooses their order from the symbol key of "Anchor.HREF", first pooled by Parse.
-**	  Draw_Item's Text and LI paths resolve the same colour, first Font.Colorref on the item,
-**	  then TextColorref on its block. Giving that code a shared helper and naming Parse's
-**	  <font> colour restores the key after later declaration changes. Neither refactor
-**	  changes the callers' bytes. The helper and local are reconstruction choices.
 */
