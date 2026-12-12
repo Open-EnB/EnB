@@ -1,0 +1,42 @@
+{
+  "file": "app/client/ui_starbase.cpp",
+  "basis": "The first claim 551 commit, on 092bfb008. All controls are independent changes from this source.",
+  "sha256": "396e17e3a62818f20244cf0db7de93a050180fa02dae795540c21429bac12d4f",
+  "controls": [
+    {
+      "test": "Keep only the Unknown118 guard",
+      "raw": 38,
+      "masked": 38,
+      "source_sha256": "c0e45647c6b38fa45cb7d5f14e8b4f5ab6abc1135c8914bb4c6a564b35c4fcf5",
+      "patch": "--- a/app/client/ui_starbase.cpp\n+++ b/app/client/ui_starbase.cpp\n@@ -2462,8 +2462,8 @@\n {\n \tif (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) {\n \t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\n-\t\tint distance = (int)Vector3::Distance(UnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);\t// NAME 2 builder\n-\n+\t\tint distance = (int)Vector3::Distance(\n+\t\t\tUnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);\t// NAME 2 builder\n \t\tif (distance > 999) {\n \t\t\tdistance = 999;\n \t\t} else if (distance < 1) {\n@@ -3965,6 +3965,8 @@\n \n \n \n+\n+\n // 0x641FA0\n void StarbaseInterface::Unknown_641FA0()\n {\n@@ -3980,9 +3982,7 @@\n \t\t\tUnknown_63BB10(Unknown180);\n \t\t}\n \t\tfor (i = 0; i < 4; i++) {\n-\t\t\tif (UnknownF8[i]) {\n-\t\t\t\tUnknown_63BB10(UnknownF8[i]);\n-\t\t\t}\n+\t\t\tUnknown_63BB10(UnknownF8[i]);\n \t\t}\n \t\tfor (i = 0; i < 14; i++) {\n \t\t\tif (Unknown13C[i]) {\n"
+    },
+    {
+      "test": "Keep only the UnknownF8 guard",
+      "raw": 38,
+      "masked": 38,
+      "source_sha256": "056565625f728cccda93d9be12cd4a73c90e65a3123d2ef71188e8b89ae7b767",
+      "patch": "--- a/app/client/ui_starbase.cpp\n+++ b/app/client/ui_starbase.cpp\n@@ -2462,8 +2462,8 @@\n {\n \tif (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) {\n \t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\n-\t\tint distance = (int)Vector3::Distance(UnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);\t// NAME 2 builder\n-\n+\t\tint distance = (int)Vector3::Distance(\n+\t\t\tUnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);\t// NAME 2 builder\n \t\tif (distance > 999) {\n \t\t\tdistance = 999;\n \t\t} else if (distance < 1) {\n@@ -3965,6 +3965,8 @@\n \n \n \n+\n+\n // 0x641FA0\n void StarbaseInterface::Unknown_641FA0()\n {\n@@ -3972,9 +3974,7 @@\n \tif (UnknownC0.D->Avatar) {\n \t\tMeshInterfaceClass::Deactivate();\n \t\tfor (i = 0; i < 4; i++) {\n-\t\t\tif (Unknown118[i]) {\n-\t\t\t\tUnknown_63BB10(Unknown118[i]);\n-\t\t\t}\n+\t\t\tUnknown_63BB10(Unknown118[i]);\n \t\t}\n \t\tif (Room == 0) {\n \t\t\tUnknown_63BB10(Unknown180);\n"
+    },
+    {
+      "test": "Remove both guards",
+      "raw": 38,
+      "masked": 38,
+      "source_sha256": "7a63245d49d9810c110cdb1416b05a9547252e8f61119d74c3ff56dae36adefd",
+      "patch": "--- a/app/client/ui_starbase.cpp\n+++ b/app/client/ui_starbase.cpp\n@@ -2462,8 +2462,8 @@\n {\n \tif (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) {\n \t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\n-\t\tint distance = (int)Vector3::Distance(UnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);\t// NAME 2 builder\n-\n+\t\tint distance = (int)Vector3::Distance(\n+\t\t\tUnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);\t// NAME 2 builder\n \t\tif (distance > 999) {\n \t\t\tdistance = 999;\n \t\t} else if (distance < 1) {\n@@ -3965,6 +3965,10 @@\n \n \n \n+\n+\n+\n+\n // 0x641FA0\n void StarbaseInterface::Unknown_641FA0()\n {\n@@ -3972,17 +3976,13 @@\n \tif (UnknownC0.D->Avatar) {\n \t\tMeshInterfaceClass::Deactivate();\n \t\tfor (i = 0; i < 4; i++) {\n-\t\t\tif (Unknown118[i]) {\n-\t\t\t\tUnknown_63BB10(Unknown118[i]);\n-\t\t\t}\n+\t\t\tUnknown_63BB10(Unknown118[i]);\n \t\t}\n \t\tif (Room == 0) {\n \t\t\tUnknown_63BB10(Unknown180);\n \t\t}\n \t\tfor (i = 0; i < 4; i++) {\n-\t\t\tif (UnknownF8[i]) {\n-\t\t\t\tUnknown_63BB10(UnknownF8[i]);\n-\t\t\t}\n+\t\t\tUnknown_63BB10(UnknownF8[i]);\n \t\t}\n \t\tfor (i = 0; i < 14; i++) {\n \t\t\tif (Unknown13C[i]) {\n"
+    },
+    {
+      "test": "Use the previous difference vector and Length in Unknown_63BB10",
+      "raw": 377,
+      "masked": 377,
+      "source_sha256": "3ee71653e279b80f773e5ef6f340b2d786f6a2a3c2f9a88caaccd00136b024ff",
+      "patch": "--- a/app/client/ui_starbase.cpp\n+++ b/app/client/ui_starbase.cpp\n@@ -2462,8 +2462,8 @@\n {\n \tif (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) {\n \t\tVector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();\n-\t\tint distance = (int)Vector3::Distance(UnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);\t// NAME 2 builder\n-\n+\t\tVector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos;\n+\t\tint distance = (int)diff.Length();\n \t\tif (distance > 999) {\n \t\t\tdistance = 999;\n \t\t} else if (distance < 1) {\n"
+    },
+    {
+      "test": "Keep const_iterator",
+      "raw": 138,
+      "masked": 258,
+      "source_sha256": "10f7ec663a8d0c60e8af2fa12c3cd5489aca297b51504b71560a73d34a8cc900",
+      "patch": "--- a/app/client/ui_starbase.cpp\n+++ b/app/client/ui_starbase.cpp\n@@ -3989,7 +3989,7 @@\n \t\t\t\tUnknown_63BB10(Unknown13C[i]->Unknown14);\n \t\t\t}\n \t\t}\n-\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n+\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n \t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {\n \t\t\tUIStarbaseUnknownCCClass *savatar = (*it).second;\t// NAME 2 builder\n \t\t\tFAIL_IF(!savatar) continue;\n"
+    }
+  ]
+}
