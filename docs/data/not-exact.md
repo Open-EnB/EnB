@@ -7,12 +7,11 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-86 entries in 64 files.
+85 entries in 63 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
 | `app/audio/sectorsound.cpp:56` | `SectorSoundClass::Load_INI` | marker | NOT EXACT: register-only (explain.py, same length, 0.76): the frame is the client's since num_channels == 0 returns (D252); the client loads 'this' for Load_Section before the pushes and &ini into eax |
-| `app/client/camctrl_tractor.cpp:66` | `TractorCameraControllerClass::Update_Phase` | marker | NOT EXACT: shape (explain.py, 21 masked rows): the register choice (edx / ebp for 3) and the duplicated !ship test differ; behaviour the client's (FN 2026-12-04) |
 | `app/client/chat_window.cpp:299` | `ChatWindowClass::Resize_Fonts` | marker | NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first]) |
 | `app/client/co_player_relationship.cpp:351` | `Unknown_70CD50` | mention | NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30 (through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData +0x12C0; rtti.h's DeltaGroupContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60), Player 0x70C2A0 and the reaction colours 0x70C5D0; the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) ... |
 | `app/client/co_subtypes.cpp:60` | `ClientTurretClass::Unknown_20` | marker | NOT EXACT: order (masked 0, raw 2: the cross product's z.Y = dir.Z * y.X loads y.X first, the client dir.Z; the frame, 0x128, the temporaries and the sums are the client's; attempts.py show 0x70E850) 0x70E850 |
