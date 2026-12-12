@@ -67,6 +67,8 @@ public:
 	void						Set_Alpha(SplineEntryClass *alpha)	{ Alpha = alpha; }	// NAME 2 builder [alpha 2]
 	void						Set_Beta(SplineEntryClass *beta)		{ Beta = beta; }	// NAME 2 builder [beta 2]
 	Curve1DClass *			Get_Curve(void) const					{ return Curve; }	// NAME 2 builder
+	unsigned int			Get_Alpha_Key(void) const				{ return AlphaKey; }	// NAME 2 builder
+	unsigned int			Get_Beta_Key(void) const				{ return BetaKey; }	// NAME 2 builder
 // NAME 2: after the assert 'name != NULL' and the file's header
 	char *					Name;					// +0x00
 	char *					Description;		// +0x04 (chunk 0x811's string)

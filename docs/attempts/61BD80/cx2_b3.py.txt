@@ -1,0 +1,60 @@
+exec(open('.work/cx2_b2.py').read().split('\nFORMS={}')[0])
+HYPOTHESIS = ('CX2 b3: b2 do_base sits four bytes short with TP TP M M. Test nearby statement counts with the client registers as named temporaries, scopes and actual case exits. The first cases hold their own 0x61BEC5/0x61C985 values; the name case carries Ship_Name in ESI (61CCCF to 61CD25). Test plain delete, nested style, and written clamp against these, leaving the same two post-activation getters.')
+def braces(d,cases):
+    a,b=d.rsplit('switch (Page) {',1)
+    for c in cases:
+        i=b.index('case '+c+':')+7
+        j=b.index('\n',b.index('\n\t\t\tbreak;',i)+1)
+        b=b[:i]+' {'+b[i:j]+'\n\t\t}'+b[j:]
+    return a+'switch (Page) {'+b
+def sc(d):
+    return d.replace('if (style != NULL && style->Is_Shown()) {','if (style != NULL) {\n\t\t\t\t\tif (style->Is_Shown()) {').replace('style->Set_Hidden(1);','\tstyle->Set_Hidden(1);\n\t\t\t\t\t}')
+def name(d):
+    a,b=d.split('if (strlen(Desc.Ship_Name)')
+    return a+'const char *ship_name = Desc.Ship_Name;\n\t\t\tif (strlen(ship_name)'+b.replace('Desc.Ship_Name','ship_name')
+def has(d):
+    return d.replace('if (strlen(Desc.Ship_Name) != 0)', 'bool has_name = strlen(Desc.Ship_Name) != 0;\n\t\t\tif (has_name)')
+def setflags(d):
+    return d.replace('TEXT_GADGET_FLAGS | Unknown_B08CB8','flags').replace('NameGadget = new','int flags = TEXT_GADGET_FLAGS | Unknown_B08CB8;\n\t\t\tNameGadget = new')
+def mdl(d):
+    return d.replace('04", InterfaceMesh->Peek_Object(), TEXT','04", model, TEXT').replace('NameGadget = new','model = InterfaceMesh->Peek_Object();\n\t\t\tNameGadget = new')
+def mdl2(d):
+    return d.replace('FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());','model = Get_Interface_Mesh()->Peek_Object();\n\t\t\t\tFontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", model);')
+def top(d):
+    return d.replace('TheFontManager->Remove(InterfaceMesh->Peek_Object());','RenderObjClass *old_model = InterfaceMesh->Peek_Object();\n\t\tTheFontManager->Remove(old_model);')
+def deflt(d):
+    return d.replace('\n\t}\n\tTheDX8MeshRenderer.Invalidate();','\n\t\tdefault:\n\t\t\tbreak;\n\t}\n\tTheDX8MeshRenderer.Invalidate();')
+def last(d):
+    return d.replace('\n\t\t\tbreak;\n\t}\n\tTheDX8MeshRenderer.Invalidate();','\n\t}\n\tTheDX8MeshRenderer.Invalidate();')
+def chain(d):
+    return d.replace('Unknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;', 'Unknown2D4 = Unknown2D8 = Unknown2DC = NULL;')
+def arr(d):
+    return d.replace('Unknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;', '(&Unknown2D4)[0] = NULL; (&Unknown2D4)[1] = NULL; (&Unknown2D4)[2] = NULL;')
+def clamp(d,k):
+    old='Unknown314 = WWMath::Clamp_Int(Unknown318, 0, DecalLibrary->TextureArray.size() - 8);'
+    s='DecalLibrary->TextureArray.size()'
+    if k=='count': n='unsigned int count = '+s+';\n\t\t\t'+old.replace(s,'count')
+    if k=='max': n='int last = '+s+' - 8;\n\t\t\t'+old.replace(s+' - 8','last')
+    if k=='val': n='int first = Unknown318;\n\t\t\t'+old.replace('Unknown318','first')
+    if k=='both': n='int last = '+s+' - 8;\n\t\t\tint first = Unknown318;\n\t\t\tUnknown314 = WWMath::Clamp_Int(first, 0, last);'
+    if k=='real': n='int last = '+s+' - 8;\n\t\t\tint first = Unknown318;\n\t\t\tif (first < 0) first = 0;\n\t\t\telse if (first > last) first = last;\n\t\t\tUnknown314 = first;'
+    if k=='cond': n='int last = '+s+' - 8;\n\t\t\tint first = Unknown318;\n\t\t\tUnknown314 = first < 0 ? 0 : (first > last ? last : first);'
+    return braces(d.replace(old,n),'2')
+def metal(d):
+    for name1,key in [('Unknown2D4','11'),('Unknown2D8','12'),('Unknown2DC','13')]:
+        expr='((RenderObjGadgetClass *)Gadgets[0x'+key+'].Gadget)'
+        d=d.replace(name1+' = '+expr+'->Peek_Render_Obj();', 'RenderObjGadgetClass *metal'+key+' = '+expr+';\n\t\t\t'+name1+' = metal'+key+'->Peek_Render_Obj();')
+    return braces(d,'1')
+def variants(d):
+    out={'all':braces(d,'0123'),'c3':braces(d,'3'),'nested':sc(d),'name':braces(name(d),'3'),'has':braces(has(d),'3'),'flags':braces(setflags(d),'3'),'mdl':mdl(d),'mdl2':mdl2(d),'models':top(mdl2(mdl(d))),'old':top(d),'default':deflt(d),'last':last(d),'chain':chain(d),'array':arr(d),'metals':metal(d),'stylename':braces(sc(name(d)),'3'),'metalname':braces(metal(name(d)),'3'),'nestedflags':braces(sc(setflags(d)),'3')}
+    for k in ('count','max','val','both','real','cond'):
+        out[k]=clamp(d,k)
+    return out
+FORMS={}
+for j,d in [('a',bd),('p',base)]:
+    for k,v in variants(d).items():
+        FORMS[j+'_'+k]=form(ac,guarded('do'),v)
+for k,v in variants(base).items():
+    if k in ['all','name','count','both','cond','max','real','nested','default','metals','models','flags','stylename']:
+        FORMS['if_'+k]=form(ac,guarded('if'),v)
+

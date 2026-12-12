@@ -18,8 +18,9 @@ public:
 };
 
 // ClientObjectClass's +0x8C object (0x1C bytes; 0x6F5090 news it on first use, the object's destructor deletes it
-// through slot +0x00): a GenericList of the watchers' nodes, vtable 0xB03194 over GenericList's 0xAE8014
-class ReportList : public GenericList				// NAME 5 thunk confirmed; was Unknown8CClass: co.h +0x8C list (vtable 0xB03194)
+// through slot +0x00): a List of the watchers' nodes, vtable 0xB03194 over GenericList's 0xAE8014 (List's destructor
+// 0x73FCE0, thunk 0x40130C, is the second copy of ~GenericList's bytes)
+class ReportList : public List<DataNode<UnknownAF0DD0Class *> *>			// NAME 5 thunk confirmed; was Unknown8CClass: co.h +0x8C list (vtable 0xB03194)
 {
 public:
 	ReportList();									// 0x73FA60  // NAME 5 thunk confirmed

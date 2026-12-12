@@ -1,0 +1,21 @@
+HYPOTHESIS = ('FC2 fp4 on 0x449EA0 (residue 2: target[axis] as [esi+ecx], client [ecx+esi] with ecx = &box_max[axis]): '
+              'the statement shape around the subtraction (load then -=), the loop header (axis declared before, a while) '
+              'or the target pointer\'s spelling (a cast of &target) changes the order the back end builds the address')
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+
+OVER1 = '\t\tfloat over = tp[axis] - bmax[axis];\t// NAME 2 builder: how far target lies past the box on this axis\n'
+OVER2 = '\t\t\tover = bmin[axis] - tp[axis];\n'
+LOOP = '\tfor (int axis = 0; axis < 3; axis++) {\n'
+TP = '\tconst float *tp = &target.X;\t// NAME 2 builder: target coordinates for axis loop\n'
+
+FORMS = {
+    'split_sub': [(OVER1, '\t\tfloat over = tp[axis]; over -= bmax[axis];\t// NAME 2 builder\n'),
+                  (OVER2, '\t\t\tover = bmin[axis]; over -= tp[axis];\n')],
+    'split_sub1': [(OVER1, '\t\tfloat over = tp[axis]; over -= bmax[axis];\t// NAME 2 builder\n')],
+    'axis_before': [(LOOP, '\tint axis;\n\tfor (axis = 0; axis < 3; axis++) {\n'),
+                    (TP, '')],
+    'tp_cast': [(TP, '\tconst float *tp = (const float *)&target;\t// NAME 2 builder\n')],
+    'tp_last_use': [(OVER2, '\t\t\tover = -(tp[axis] - bmin[axis]);\n')],
+}

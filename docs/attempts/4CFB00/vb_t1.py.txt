@@ -1,0 +1,170 @@
+HYPOTHESIS = ("0x4CFB00 Visit_Binary<int> real-TU check: verify lab_b1-b4's scope-split (left outer, right inner) "
+              "forms (s1_do_3brk_ret, a8, s3, a20, t3, t5) and r0_ret else-if variants in the real expr_math_int.cpp "
+              "inline budget to see whether real TU pressure fixes r14/r15/r17/r21 or flips the B1/B2 merge direction.")
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+OLD = ("\tPtrType left;  // NAME 2 builder: left eval\n"
+       "\tPtrType right;  // NAME 2 builder: right eval\n"
+       "\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n")
+
+TOK_CB = ("\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+          "\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n")
+FOLD = ("\t\tif (m_result->Is_Constant()) {\n"
+        "\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+        "\t\t}\n")
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+FORMS = {
+    'nop': [NOP],
+    's1_do_3brk_ret': f(
+        "\tPtrType left;\n"
+        "\tdo {\n"
+        "\t\tPtrType right;\n"
+        "\t\tnode->Get_Left()->Accept(this);\n"
+        "\t\tif (m_result == NULL) break;\n"
+        "\t\tleft = m_result;\n"
+        "\t\tnode->Get_Right()->Accept(this);\n"
+        "\t\tif (m_result == NULL) break;\n"
+        "\t\tright = m_result;\n"
+        + TOK_CB +
+        "\t\tif (m_result == NULL) break;\n"
+        + FOLD +
+        "\t\treturn;\n"
+        "\t} while (false);\n"
+    ),
+    'a8_do_else': f(
+        "\tPtrType left;\n"
+        "\tdo {\n"
+        "\t\tPtrType right;\n"
+        "\t\tnode->Get_Left()->Accept(this);\n"
+        "\t\tif (m_result == NULL) {\n"
+        "\t\t\tbreak;\n"
+        "\t\t} else {\n"
+        "\t\t\tleft = m_result;\n"
+        "\t\t\tnode->Get_Right()->Accept(this);\n"
+        "\t\t\tif (m_result == NULL) {\n"
+        "\t\t\t\tbreak;\n"
+        "\t\t\t} else {\n"
+        "\t\t\t\tright = m_result;\n"
+        + TOK_CB +
+        "\t\t\t\tif (m_result == NULL) {\n"
+        "\t\t\t\t\tbreak;\n"
+        "\t\t\t\t}\n"
+        + FOLD +
+        "\t\t\t\treturn;\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t} while (false);\n"
+    ),
+    's3_do_2brk_ret3': f(
+        "\tPtrType left;\n"
+        "\tdo {\n"
+        "\t\tPtrType right;\n"
+        "\t\tnode->Get_Left()->Accept(this);\n"
+        "\t\tif (m_result == NULL) break;\n"
+        "\t\tleft = m_result;\n"
+        "\t\tnode->Get_Right()->Accept(this);\n"
+        "\t\tif (m_result == NULL) break;\n"
+        "\t\tright = m_result;\n"
+        + TOK_CB +
+        "\t\tif (m_result == NULL) return;\n"
+        + FOLD +
+        "\t\treturn;\n"
+        "\t} while (false);\n"
+    ),
+    'a20_if1_goto': f(
+        "\tPtrType left;\n"
+        "\tif (true) {\n"
+        "\t\tPtrType right;\n"
+        "\t\tnode->Get_Left()->Accept(this);\n"
+        "\t\tif (m_result == NULL) goto fail;\n"
+        "\t\tleft = m_result;\n"
+        "\t\tnode->Get_Right()->Accept(this);\n"
+        "\t\tif (m_result == NULL) goto fail;\n"
+        "\t\tright = m_result;\n"
+        + TOK_CB +
+        "\t\tif (m_result == NULL) goto fail;\n"
+        + FOLD +
+        "\t\treturn;\n"
+        "\t}\n"
+        "fail:;\n"
+    ),
+    't2_r0_elseif': f(
+        "\tPtrType left;\n"
+        "\tPtrType right;\n"
+        "\tnode->Get_Left()->Accept(this);\n"
+        "\tif (m_result == NULL) return;\n"
+        "\tleft = m_result;\n"
+        "\tnode->Get_Right()->Accept(this);\n"
+        "\tif (m_result == NULL) return;\n"
+        "\tright = m_result;\n"
+        + TOK_CB +
+        "\tif (m_result == NULL) {\n"
+        "\t\treturn;\n"
+        "\t} else if (m_result->Is_Constant()) {\n"
+        "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+        "\t}\n"
+    ),
+    't3_do_elseif': f(
+        "\tPtrType left;\n"
+        "\tdo {\n"
+        "\t\tPtrType right;\n"
+        "\t\tnode->Get_Left()->Accept(this);\n"
+        "\t\tif (m_result == NULL) break;\n"
+        "\t\tleft = m_result;\n"
+        "\t\tnode->Get_Right()->Accept(this);\n"
+        "\t\tif (m_result == NULL) break;\n"
+        "\t\tright = m_result;\n"
+        + TOK_CB +
+        "\t\tif (m_result == NULL) {\n"
+        "\t\t\tbreak;\n"
+        "\t\t} else if (m_result->Is_Constant()) {\n"
+        "\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+        "\t\t}\n"
+        "\t\treturn;\n"
+        "\t} while (false);\n"
+    ),
+    't5_do_ne_else_brk': f(
+        "\tPtrType left;\n"
+        "\tdo {\n"
+        "\t\tPtrType right;\n"
+        "\t\tnode->Get_Left()->Accept(this);\n"
+        "\t\tif (m_result != NULL) {\n"
+        "\t\t\tleft = m_result;\n"
+        "\t\t\tnode->Get_Right()->Accept(this);\n"
+        "\t\t\tif (m_result == NULL) break;\n"
+        "\t\t\tright = m_result;\n"
+        + TOK_CB +
+        "\t\t\tif (m_result == NULL) break;\n"
+        + FOLD +
+        "\t\t\treturn;\n"
+        "\t\t} else {\n"
+        "\t\t\tbreak;\n"
+        "\t\t}\n"
+        "\t} while (false);\n"
+    ),
+}

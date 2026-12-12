@@ -139,7 +139,7 @@ public:
 	InputDispatcherClass *InputDispatcher;					// +0x0C	// NAME 3 agree qwen+sonnet; was Unknown000C
 	CharacterViewClass *CharacterView;					// +0x10 (the FAIL_IFs '!CharacterView')
 	bool Unknown0014;									// +0x14: Set_Step sets it
-	LoginUnknown18Class *Mouse;					// +0x18	// NAME 3 agree qwen+sonnet; was Unknown0018
+	LoginUnknown18Class *Mouse;	LoginUnknown18Class *Get_Mouse() { return(Mouse); }	// +0x18; the getter: ship_pip.cpp's 0x80D5E0 reads it through it	// NAME 3 agree qwen+sonnet [Mouse 3 agree, Get_Mouse 2 builder: what it returns]; was Unknown0018
 	bool Done;											// +0x1C NAME 2: Yield_Focus yields only when it is set
 	bool Unknown001D;									// +0x1D: Run's step 8 goes on to step 2 when it is set
 	int Unknown0020;									// +0x20

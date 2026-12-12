@@ -92,8 +92,8 @@ bool SplineDatabaseClass::Open_Database(const char *database_filename)  // NAME 
 	return true;
 }
 
-// NOT EXACT: inline-budget (Save_Chunks inlined as the client, but GenericList::First_Valid called out of line in its entries loop)
 // @0x484D00 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+
 bool SplineDatabaseClass::Save(const char *database_filename)
 {
 	if (!HasSplines) {
@@ -1536,7 +1536,7 @@ bool SplineDatabaseClass::Create_Color(const char *name, const char *description
 	return true;
 }
 
-// NOT EXACT 0x487660: inline-budget (HashListClass::Find out of line at some lookups)
+// @0x487660
 bool SplineDatabaseClass::Resolve(void)
 {
 	HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();
@@ -1568,24 +1568,24 @@ bool SplineDatabaseClass::Resolve(void)
 				ok = false;
 			}
 		} else if (entry->Type == TYPE_BLEND) {
-			HashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->AlphaKey);
-			if (found == NULL || found->Get() == NULL) {
+			unsigned int akey = entry->Get_Alpha_Key();	// NAME 2 builder
+			if (Find(akey) == NULL) {
 				ok = false;
 			}
-			found = Entries.Find(entry->BetaKey);
-			if (found == NULL || found->Get() == NULL) {
+			unsigned int bkey = entry->Get_Beta_Key();	// NAME 2 builder
+			if (Find(bkey) == NULL) {
 				ok = false;
 			}
-		} node = node->Next_Valid();
+		}
+		HashNodeClass<SplineEntryClass *> *next = node->Next();	// NAME 2 builder
+		if (next != NULL && next->Is_Valid()) {
+			node = next;
+		} else {
+			node = NULL;
+		}
 	}
 	return ok;
 }
-
-
-
-
-
-
 
 
 
@@ -1721,17 +1721,17 @@ bool SplineDatabaseClass::Save_File_Header(ChunkSaveClass &csave)  // NAME 5 thu
 	header.Version = 0x100;
 	header.Count = Entries.Num_Records();
 	header.Reserved[0] = header.Reserved[1] = 0;
-	if (!csave.Begin_Chunk(0x800)) {
+	if (!csave.Begin_Chunk(0x800))
 		return false;
-	}
-	if (csave.Write(&header, sizeof(header)) < sizeof(header)) {
+	if (csave.Write(&header, sizeof(header)) < sizeof(header))
 		return false;
-	}
-	if (csave.End_Chunk()) {
+	if (csave.End_Chunk())
 		return true;
-	}
 	return false;
 }
+
+
+
 
 static bool Save_Key_Names(ChunkSaveClass &csave, DynamicVectorClass<char *> &names)	// NAME 2 builder [csave 2, names 2]
 {

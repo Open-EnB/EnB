@@ -475,7 +475,7 @@ void ManufacturingInterface::Deactivate()
 	}
 }
 
-// NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230)
+// 0x5B1230
 void ManufacturingInterface::Update_Render()
 {
 	Unknown_5B5320();
@@ -508,8 +508,8 @@ void ManufacturingInterface::Update_Render()
 		}
 		if (Unknown0BA4 == 2) {
 			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
-
-			if (Is_Validity_Attempt(validity->Get_Value())) {
+			UnknownB01394Enum value = validity->Get_Value();	// NAME 2 builder: the Validity field's enum value
+			if (Is_Validity_Attempt(value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
 				SoundLibrary::Play_2D_Sound("success_1.wav", 2);
@@ -533,7 +533,7 @@ slider:
 	for (int i = 0; i < 3; i++) {
 		CategoryColumns[i]->Unknown_5B7880();
 	}
-	DurationClass now; now = DurationClass((unsigned int)((ClientClass *)Client)->CurrentTime);
+	DurationClass now = Client->Get_Time();	// NAME 2 builder: current client time
 	if (now.Time > NextFilterTime.Time && FilterRequestCount > 0) {
 		NextFilterTime = DurationClass(Unknown_BE5C20 * 1000 + now.Time);
 		if (--FilterRequestCount < MaxFilterRequests) {

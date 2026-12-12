@@ -2309,20 +2309,21 @@ unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)	// NAME 2 builder [id 2]: 
 	return(ClientClass::Set_Avatar_ID(id));
 }
 
-// NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls; left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides), and the spare budget inlines hashtable::clear here (the client calls 0x757700, which inlines delete_node), calling delete_node out of line: a thunk the client's table lacks (stage 1's surplus, 2026-12-11); attempts.py show 0x745750
-// 0x745750 (SERVER_HANDOFF 58: the sector's objects, effects and third-list records go, then the +0x1394 values)
-// 0x745750's third list (the client calls its Remove 0x7572E0 and GenericList::First_Valid 0x71BCC0 out of line there, as in Process_AI 0x744260: a layer)
-template<class T, class U, int N> inline void Unknown_Delete_Records(HashListClass<T, U, N> &list)	// NAME 1 neutral [list 2]: (D10)
-{
-	HashNodeClass<T, U> *node = list.First_Valid();	// NAME 2 builder
-	while (node && node->Next()) {
-		HashNodeClass<T, U> *next = node->Next();	// NAME 2 builder
-		T record = node->Get_Record();	// NAME 2 builder
-		list.Remove(node);
-		delete record;
-		node = next;
-	}
-}
+// 0x745750 (SERVER_HANDOFF 58: the sector's objects, effects and third-list records go, then the +0x1394 values via Unknown_74C690)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
@@ -2344,17 +2345,16 @@ void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (s
 		Unknown_6E6A90(effect);
 		enode = next;
 	}
-	Unknown_Delete_Records(InfluenceList);
-	Unknown_755600();
-	std::hash_map<unsigned, AvatarClass *>::iterator it;	// NAME 2 builder
-	for (it = Unknown1394.begin(); it != Unknown1394.end(); it++) {
-		AvatarClass *object = (*it).second;	// NAME 2 builder
-		if (object) {
-			object->Remove();
-			object->Release_Ref();
-		}
+	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
+	while (rnode && rnode->Next()) {
+		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();	// NAME 2 builder
+		Unknown86CRecordClass *record = rnode->Get_Record();	// NAME 2 builder
+		InfluenceList.Remove(rnode);
+		delete record;
+		rnode = next;
 	}
-	Unknown1394.clear();
+	Unknown_755600();
+	Unknown_74C690();
 
 }
 

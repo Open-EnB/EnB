@@ -456,7 +456,6 @@ bool ShipPIPClass::Is_Over(float x, float y)
 	return(false);
 }
 
-// NOT EXACT: res 16 (raw 16); both Translates are the client's (the first through the three-float overload, as 0x80CE10); remaining: eax vs ecx at 4 Unknown_80E7D0() sites
 // @0x80D5E0
 bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
@@ -683,11 +682,11 @@ float ShipPIPClass::Unknown_80E7A0()
 // @0x80E7D0
 LoginUnknown18Class *ShipPIPClass::Unknown_80E7D0()
 {
-	if (PIPView->Unknown14->As_Login_Task()) {
-		return((PIPView->Unknown14->As_Login_Task())->Mouse);
+	if (PIPView->Get_Unknown14()->As_Login_Task()) {
+		return((PIPView->Get_Unknown14()->As_Login_Task())->Get_Mouse());
 	}
 	if (PIPView->Unknown_30()) {
-		return(PIPView->Unknown_30()->Get_Client()->Mouse);
+		return(PIPView->Unknown_30()->Get_Client()->Get_Mouse());
 	}
 	return(NULL);
 }

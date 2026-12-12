@@ -21,7 +21,7 @@
 // (0x796920 stores the module's flag and target id through WarpCameraModuleClass's inline setters: stored plainly the tail's scratch registers rotate against the client's at 0x79707A)
 
 static const float Unknown_B050B0 = 5000.0f;	// 0xB050B0 (0x796920's sweep length and no-hit rise: its four reads are the client's only ones of this address, and the rise loads it before Unknown30.Z at 0x796F25, a memory operand, not a literal)  // NAME 1 neutral: after its address
-static const float YawMin = 45.0f, YawRange = 315.0f, RiseMin = 100.0f, RiseRange = 500.0f, ClimbOffsetScale = 1.5f, ApproachDistanceRange = 7.0f, ApproachDistanceMin = 10.0f, ApproachOffsetScale = 1.5f, ApproachAngleRange = 30.0f;	// 0xB050BC-0xB050DC: 0x796920's (degrees, the rise, the climb camera's offset scale), then Unknown_08's; the pitch's 30 / 30 (0xB050B4 / 0xB050B8) as statics cost 0x796920 its exact scheduling: literals  // NAME 2 builder [YawMin, YawRange, RiseMin, RiseRange, ClimbOffsetScale, ApproachDistanceRange, ApproachDistanceMin, ApproachOffsetScale, ApproachAngleRange]
+static const float PitchMin = 30.0f, PitchRange = 30.0f, YawMin = 45.0f, YawRange = 315.0f, RiseMin = 100.0f, RiseRange = 500.0f, ClimbOffsetScale = 1.5f, ApproachDistanceRange = 7.0f, ApproachDistanceMin = 10.0f, ApproachOffsetScale = 1.5f, ApproachAngleRange = 30.0f;	// 0xB050B4-0xB050DC: 0x796920's (pitch, yaw, rise, climb camera offset scale), then Unknown_08's  // NAME 2 builder [PitchMin, PitchRange, YawMin, YawRange, RiseMin, RiseRange, ClimbOffsetScale, ApproachDistanceRange, ApproachDistanceMin, ApproachOffsetScale, ApproachAngleRange]
 
 // @0x7961B0
 TakeoffCameraControllerClass::TakeoffCameraControllerClass(SpaceClientClass *client) :
@@ -228,8 +228,8 @@ void TakeoffCameraControllerClass::Unknown_796920()
 			const Vector3 &top = Unknown30; Unknown18.Set(top.X, top.Y, Unknown_B050B0 + top.Z);	// NAME 2 builder [top]: the climb's top, read through its address as the client's edi
 			break;
 		}
-		++i; float pitch = (float)(The_Camera_Random.Get_Float() * 30.0f); pitch += 30.0f; pitch = pitch * WWMATH_PI / 180.0f;	// NAME 2 builder: the random pitch, degrees to radians
-		float yaw = (The_Camera_Random.Get_Float() * YawRange + YawMin) * WWMATH_PI / 180.0f;	// NAME 2 builder
+		++i; float pitch = DEG_TO_RADF(The_Camera_Random.Get_Float() * PitchRange + PitchMin);	// NAME 2 builder: the random pitch, degrees to radians
+		float yaw = DEG_TO_RADF(The_Camera_Random.Get_Float() * YawRange + YawMin);	// NAME 2 builder
 		yaw += ship->Unknown_28(true).Get_Z_Rotation();
 		float c_p = WWMath::Cos(pitch);
 		float s_p = WWMath::Sin(pitch);

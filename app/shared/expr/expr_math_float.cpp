@@ -6,7 +6,7 @@
 #include "expr_math_lexer_factory.h"
 #include "expr_math_parser_factory.h"
 #include "..\g_assert.h"
-
+extern const int Unknown_AEBBDC = -1;	// 0xAEBBDC: the object's plain .rdata, before the factory's vtable; the client never reads it  // NAME 1 neutral: never read
 
 // @0x4C7BA0
 RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const char *s)

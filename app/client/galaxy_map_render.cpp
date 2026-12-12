@@ -820,7 +820,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local, the update insert as insert(end(), render) (one inline layer below push_back: 42 -> 39; the client calls insert 0x7AF200); left: the insert's converting constructor (inline in the client, 0x7A9078) and the sector render's release at the continue (0x7A9054), the stale loops' eax / ecx / edx naming (see attempts.csv)
+// NOT EXACT: raw 48 (down from 189), regs-masked 10 (down from 23), masked 46, frame 0x60/0x60 exact, UNWIND 0 exact, 79/79 calls exact, 0 surplus thunks (sector insert converting ctor inlined at 0x7A9078, continue release inlined at 0x7A9047), 0-byte image extent delta (1623/1628 -> 0x660); no dead code (unused map local dropped): GalaxyMap*IteratorClass::Get_Current() inline accessors, sector const RefCountPtr<SceneClass> &scene = Scene, Remove_Item(Sectors, render), UpdateList.push_back(render); left: gate loop reuses edi from sector scene ref (~10 regs-masked rows), stale loops' eax/ecx/edx naming (15 rows; see attempts.csv)
 
 
 
@@ -861,7 +861,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 {
 
 
-	GalaxyMapClient *map = GalaxyMap;
+	
 	FAIL_IF(!GalaxyMap) { return; }
 	Unknown_7A9840();
 	UpdateList.clear();
@@ -869,9 +869,9 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 	Remove_Stale_Items(Systems);
 	Remove_Stale_Items(Gates);
 	GalaxyMapSystemIteratorClass systems(GalaxyMap);
-	for (; systems.Current; systems.Next()) {
+	for (; systems.Get_Current(); systems.Next()) {
 		RefCountPtr<GalaxyMapRenderSystemClass> render;
-		if (!Create_Item(render, Systems, systems.Current, Scene)) {
+		if (!Create_Item(render, Systems, systems.Get_Current(), Scene)) {
 			render->Clear_Sectors();
 		}
 
@@ -882,29 +882,29 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 	}
 	GalaxyMapSectorIteratorClass sectors(GalaxyMap);
-	for (; sectors.Current; sectors.Next()) {
+	const RefCountPtr<SceneClass> &scene = Scene;	// NAME 2 builder: sector loop's scene reference
+	for (; sectors.Get_Current(); sectors.Next()) {
 		RefCountPtr<GalaxyMapRenderSectorClass> render;
-		if (!Create_Item(render, Sectors, sectors.Current, Scene)) {
+		if (!Create_Item(render, Sectors, sectors.Get_Current(), scene)) {
 			render->Clear_Gates();
 		}
 
 
 
-
-		bool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));	// NAME 2 builder
+		bool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Get_Current()));	// NAME 2 builder
 		if (!attached) {
-			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
+			Remove_Item(Sectors, render); continue;
 		}
 		if (render->Needs_Update()) {
-			UpdateList.insert(UpdateList.end(), render);
+			UpdateList.push_back(render);
 		}
 
 
 	}
 	GalaxyMapGateIteratorClass gates(GalaxyMap);
-	for (; gates.Current; gates.Next()) {
+	for (; gates.Get_Current(); gates.Next()) {
 		RefCountPtr<GalaxyMapRenderGateClass> render;
-		Create_Item(render, Gates, gates.Current, Scene);
+		Create_Item(render, Gates, gates.Get_Current(), Scene);
 		if (!render->Link_Sectors(Sectors)) {
 			RefCountPtr<GalaxyMapRenderItemClass> item(render);	// NAME 2 builder
 			Remove_Item(Gates, item);
@@ -1696,7 +1696,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 	return(Line);
 }
 
-// NOT EXACT: masked 48, frame 0x64 against the client's 0x68 (47 and 0x68 with the client's Peek_RObj() call before line, removed under D302; attempts.py 0x7AD090); inline-budget (the named scene and colour results give the client's inline else Set_Justify, called Change_Color and cross-jumped 0x6CE7D0 tails; the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
+// 0x7AD090 (exact: the client's discarded Peek_RObj() call at 0x7AD0B3, robj unused as in this file's other Peek_RObj() locals; the line through Get_Line()'s reference and its scene through line->Peek_Scene(), with FontSys::Change_Color copying TargetColor member by member (fontsys.h; 0x7A8350's bytes are the same): name's ~RefCountPtr then inlines, the two 0x6CE7D0 tails cross-jump)
 
 
 
@@ -1704,7 +1704,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra, bool place)
 {
 	float angle = 0.0f;
-	GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();	// NAME 2 builder: the gate's line render object
+	RenderObjClass *robj = Peek_RObj(); RefCountPtr<GalaxyMapLineRObj> &line = Get_Line();	// NAME 2 builder [robj 2, line 2]: client virtual call at 0x7AD0B3 and the gate's line render object
 	FAIL_IF(!line) { return(angle); }
 	if (Intra) { line->Hidden = (show_intra == false); } else { line->Hidden = (show_inter == false); }
 
@@ -1729,7 +1729,7 @@ float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra,
 		}
 		name->Set_Transform(tm);
 		Vector3 color; const Vector3 &to_color = To->Get_Color(color, false); name->Change_Color(to_color);	// NAME 2 builder [color 2, to_color 2]: the far sector's colour
-		if (!name->Peek_Scene()) { SceneClass *scene = Line->Peek_Scene(); name->Add(scene); }	// NAME 2 builder
+		if (!name->Peek_Scene()) { name->Add(line->Peek_Scene()); }
 		name->Unknown_6CE7D0(0);
 	} else {
 		name->Unknown_6CE7D0(2);

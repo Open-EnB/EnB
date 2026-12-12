@@ -1,0 +1,138 @@
+from pathlib import Path
+import os
+typ = os.environ.get('CXTYPE','int')
+FILE = '.work/cxlab.h'
+CLASS = 'ExprMathBuildVisitorClass<T>'
+FUNC = 'Visit_Binary'
+ADDRESS, LENGTH = (0x4cfb00,760) if typ=='int' else (0x4cb260,766)
+root = 'app/shared/expr/'
+header = root+'expr_math_builder.h'
+src = Path(header).read_text()
+BODY = src.split('::Visit_Binary(')[1].split('{\n',1)[1].split('\n}\n',1)[0]
+PRE = 'typedef '+typ+' T;'
+REGIONS = {k:(ADDRESS+a,ADDRESS+b) for k,a,b in [
+('child',0,0xe4),('factory',0xe4,0x19d),('fail3',0x19d,0x20b),('fold',0x20b,0x2ad),('tail',0x2ad,0x300)]}
+FORMS = {}
+decl = 'PtrType left;\nPtrType right;\n'
+first = 'node->Get_Left()->Accept(this);\n'
+second = 'left = m_result;\nnode->Get_Right()->Accept(this);\n'
+create = 'right = m_result;\nconst ExprLexerToken &token = node->Get_Token();\nm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n'
+fold = 'if (m_result->Is_Constant()) {\n\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n}\n'
+fail = 'if (m_result == NULL) return;\n'
+def test(s,then,other=''):
+    return 'if ('+s+') {\n'+then+'}'+(' else {\n'+other+'}' if other else '')+'\n'
+def good(then,other=''):
+    return test('m_result != NULL',then,other)
+def bad(other):
+    return test('m_result == NULL','return;\n',other)
+def put(n,s):
+    assert n not in FORMS
+    assert s not in [f[0][1] for f in FORMS.values()]
+    FORMS[n]=[(BODY,s)]
+
+
+# Batch 7
+HYPOTHESIS = "F3 positive with an explicit else return places failure after the fold in source, changing the epilogue reachable by the two child failures. Compare the positive right test which reused eax."
+
+def arms(which, body):
+    return [fail+body,good(body,'return;\n'),good(body)][which]
+for i in range(3):
+    for j in range(3):
+        put('positive%d%d'%(i,j),decl+first+arms(i,second+arms(j,create+arms(1,fold))))
+
+# Batch 8
+HYPOTHESIS = ("T2 tests eax and reuses it to Add_Ref. Bind the pointer used in the right assignment, "
+ "or test via the free null comparison. A loaded receiver on the third test may change the saved-register "
+ "range and make the third return local as in Build. Keep all three early failures.")
+
+for i,one in enumerate([fail,'if (NULL == m_result) return;\n']):
+    for j,(check,assign) in enumerate([
+        ('if (NULL == m_result) return;\n','m_result'),
+        # Direct rhs assignment failed C2679. Use the existing borrowed-pointer wrapper.
+        ('ExprMathEvalClass<T> *rhs = m_result.Peek();\nif (!rhs) return;\n','Create_Peek(rhs)'),
+        ('const PtrType &rhs = m_result;\nif (!rhs) return;\n','rhs'),
+        ('ExprMathEvalClass<T> *rhs = m_result.Peek();\nif (!rhs) return;\n','m_result')]):
+        for k,(guard,obj) in enumerate([(fail,'m_result'),('if (NULL == m_result) return;\n','m_result'),
+            ('ExprMathEvalClass<T> *result = m_result.Peek();\nif (!result) return;\n','result')]):
+            put('rhs%d%d%d'%(i,j,k),decl+first+one+second+check+create.replace('right = m_result','right = '+assign)+guard+fold.replace('m_result->Is_',obj+'->Is_'))
+
+# Batch 9
+HYPOTHESIS = ("Unlike a conversion to DummyPtrType*, the free left-null operators use Peek. "
+ "Use them at the nested child tests to preserve T2 eax reuse while retaining calls to "
+ "the base constructor and final destructor. Check the factory result via Peek or Get_Result "
+ "to distinguish whether ECX survives. Compare the direct const string buffer evidenced by the token load.")
+
+for i in [1,2,3]:
+    a='NULL != m_result' if i&1 else 'm_result != NULL'
+    b='NULL != m_result' if i&2 else 'm_result != NULL'
+    for j,text in enumerate(['token.Text.c_str()','&token.Text[0]']):
+        op=create.replace('token.Text.c_str()',text)
+        for k,check in enumerate(['m_result == NULL','NULL == m_result','Get_Result() == NULL','m_result.Peek() == NULL']):
+            put('nest%d%d%d'%(i,j,k),decl+first+test(a,second+test(b,op+test(check,'return;\n')+fold)))
+
+# Batch 10
+HYPOTHESIS = ("RefCountPtr::operator= returns const PtrType&. Testing its result may preserve the factory "
+ "receiver in ECX, with the assignment temporary destroyed before the failure return. Compare binding "
+ "the returned reference and testing it after destruction, and the T2 positive test with normal and free null operators.")
+
+for i,shape in enumerate(['early','positive','nested','free','left']):
+    for j,text in enumerate(['token.Text.c_str()','&token.Text[0]']):
+        pre,call=create.replace('token.Text.c_str()',text).rsplit('m_result = ',1)
+        assign='m_result = '+call.strip()[:-1]
+        for k in range(4):
+            value='result' if k&1 else '('+assign+')'
+            check='NULL == '+value if k&2 else value+' == NULL'
+            binding='const PtrType &result = '+assign+';\n' if k&1 else ''
+            use=fold.replace('m_result->Is_',value+'->Is_') if k&1 else fold
+            body=pre+binding+test(check,'return;\n')+use
+            if shape=='early': s=fail+second+fail+body
+            if shape=='positive': s=fail+second+good(body,'return;\n')
+            if shape=='nested': s=good(second+good(body))
+            if shape=='free': s=test('NULL != m_result',second+test('NULL != m_result',body))
+            if shape=='left': s=fail+second+good(body)
+            put('assign%d%d%d'%(i,j,k),decl+first+s)
+
+# Batch 11
+HYPOTHESIS = ("T3 retains ECX through the test. Observe the newly assigned result through a const reference "
+ "and test its pointer once. T2 positive plus T1 early is closest to the two test instructions. "
+ "Compare a reference to the dereferenced receiver with a pointer local before Is_Constant, "
+ "leaving Evaluate after the allocation as in the client.")
+
+for i,op in enumerate([create,create.replace('token.Text.c_str()','&token.Text[0]')]):
+    for j,source in enumerate(['bind','get','member']):
+        if j==0: pre=op.replace('m_result = m_factory','const PtrType &result = m_result = m_factory')
+        else: pre=op+'const PtrType &result = '+['','Get_Result()','m_result'][j]+';\n'
+        for k,cond in enumerate(['result == NULL','NULL == result','result.Peek() == NULL']):
+            for m,use in enumerate(['result.Peek()->','(*result.Peek()).']):
+                tail=test(cond,'return;\n')+fold.replace('m_result->Is_',use+'Is_')
+                put('use%d%d%d%d'%(i,j,k,m),decl+first+fail+second+good(pre+tail))
+
+# Batch 12
+HYPOTHESIS = ("The client has no setne at either child test. Preserve direct comparison by testing the "
+ "visitor's public Get_Result reference, keeping the free comparison only after the factory. "
+ "Compare the loaded operator text as a pointer local (ebp through _Tidy) with the direct operand.")
+
+for i in [1,2,3]:
+    a='Get_Result()' if i&1 else 'm_result'
+    b='Get_Result()' if i&2 else 'm_result'
+    for j,text in enumerate(['token.Text.c_str()','&token.Text[0]']):
+        for k in range(2):
+            op=create.replace('token.Text.c_str()',text if not k else 'name')
+            if k: op=op.replace('m_result = m_factory','const char *name = '+text+';\nm_result = m_factory')
+            for m,cond in enumerate(['NULL == m_result','m_result == NULL']):
+                put('test%d%d%d%d'%(i,j,k,m),decl+first+test(a+' != NULL',second+test(b+' != NULL',op+test(cond,'return;\n')+fold)))
+
+# Real TU, batch 13. Select with CXREAL=1 and CXTYPE=int or float.
+if os.environ.get('CXREAL'):
+    import runpy
+    HYPOTHESIS = ("Real translation units may restore the client size or failure merge with the lab forms "
+     "that recover both calls. Check both instantiations and the same-file exact sets.")
+    variants=FORMS
+    FORMS={}
+    FILE=header
+    UNIT=root+'expr_math_'+typ+'.cpp'
+    SYMBOL='ExprMathBuildVisitorClass<'+typ+'>::Visit_Binary'
+    inc='#include "expr_math_builder.h"\n'
+    for batch,name in [(9,'nest311'),(10,'assign413')]:
+
+        FORMS[name]=[(UNIT[:-4]+'.h',inc,'#include "../g_assert.h"\n'+inc),(FILE,BODY,variants[name][0][1])]

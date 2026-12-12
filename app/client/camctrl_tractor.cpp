@@ -63,7 +63,6 @@ void TractorCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 }
 
 // @0x797570
-// NOT EXACT: shape (explain.py, 21 masked rows): the register choice (edx / ebp for 3) and the duplicated !ship test differ; behaviour the client's (FN 2026-12-04)
 void TractorCameraControllerClass::Update_Phase()
 {
 	if (Phase == 3) {
@@ -79,24 +78,31 @@ void TractorCameraControllerClass::Update_Phase()
 		Phase = 3;
 		return;
 	}
-	ClientObjectClass *target = Client->Find_Object(Client->TractorTargetID);
-	ClientObjectClass *ship = Client->Get_Avatar();
-	if (target) {
-		Vector3 target_pos = target->Unknown_24();
-		Vector3 delta = target_pos - ship->Unknown_24();
-		float radius = target->Get_Radius();
-		float distance = CameraManagerClass::Unknown_79B6B0();
-		if (!(delta.Length2() < radius * radius + distance * distance)) {
+	ClientObjectClass *target = Client->Find_Object(Client->Get_Tractor_Target_ID());	// NAME 2 builder: the tractored target object
+	ClientObjectClass *ship = Client->Get_Avatar();	// NAME 2 builder: the player's ship
+	if (!target) {
+		if (!ship) {
+			Phase = 3;
 			return;
 		}
+		Phase = 2;
+		Unknown14 = Client->CurrentTime + 1000;
+		Unknown0C->TargetID = ship->GameID;
+	} else {
+		Vector3 target_pos = target->Unknown_24();	// NAME 2 builder: target world position
+		Vector3 delta = target_pos - ship->Unknown_24();	// NAME 2 builder: offset from ship to target
+		float radius = target->Get_Radius();	// NAME 2 builder: target bounding radius
+		float distance = CameraManagerClass::Unknown_79B6B0();	// NAME 2 builder: camera reach distance
+		if (delta.Length2() < radius * radius + distance * distance) {
+			if (!ship) {
+				Phase = 3;
+				return;
+			}
+			Phase = 2;
+			Unknown14 = Client->CurrentTime + 1000;
+			Unknown0C->TargetID = ship->GameID;
+		}
 	}
-	if (!ship) {
-		Phase = 3;
-		return;
-	}
-	Phase = 2;
-	Unknown14 = Client->CurrentTime + 1000;
-	Unknown0C->TargetID = ship->GameID;
 }
 
 // @0x797720
@@ -122,12 +128,6 @@ void TractorCameraControllerClass::Place_Module()
 		return;
 	}
 	ClientObjectClass *ship = Client->Get_Avatar();
-
-
-
-
-
-
 
 
 

@@ -1,0 +1,72 @@
+HYPOTHESIS = (
+    'FA4 batch 4 on 0x7A8B70: on top of get_all (79/79 exact calls, surplus thunk eliminated, '
+    'client temporary packing, regs 13, frame 0x64 only from the &Scene spill), test: '
+    '(1) UpdateList.push_back(render) for the client lea ecx,[eax+0x74]/mov eax,[eax+0x7c] order at 0x7A9095, '
+    '(2) N45 continue polarity if (!render->Needs_Update()) continue (which gave frame 0x60 earlier), '
+    '(3) dropping unused map local, (4) N3b scene ref, (5) named needs bool, and combinations with rim.'
+)
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+H = 'app/common/galaxy_map.h'
+HR = 'app/client/galaxy_map_render.h'
+HSYS_OLD = '\tvoid Reset() { It = Map->Systems.begin(); if (It == Map->Systems.end()) { Current = NULL; } else { Current = (*It).second; } }\t// (the constructor\'s: inline, it calls begin out of line)  // NAME 2: what it does\n'
+HSEC_OLD = '\tvoid Reset() { It = Map->Sectors.begin(); if (It == Map->Sectors.end()) { Current = NULL; } else { Current = (*It).second; } }\t// (the constructor\'s: inline, it calls begin out of line)  // NAME 2: what it does\n'
+HGAT_OLD = '\tvoid Reset() { It = Map->Gates.begin(); if (It == Map->Gates.end()) { Current = NULL; } else { Current = (*It).second; } }\t// (the constructor\'s: inline, it calls begin out of line)  // NAME 2: what it does\n'
+
+GET_ALL = [
+    (HR, '#include "..\\common\\galaxy_map.h"\n', '#include "..\\common\\galaxy_map.h"\n'),
+    (H, HSYS_OLD, '\tvoid Reset() { It = Map->Systems.begin(); if (It == Map->Systems.end()) { Current = NULL; } else { Current = (*It).second; } } const RefCountPtr<GalaxyMapSystemClass> &Get_Current() const { return(Current); }\n'),
+    (H, HSEC_OLD, '\tvoid Reset() { It = Map->Sectors.begin(); if (It == Map->Sectors.end()) { Current = NULL; } else { Current = (*It).second; } } const RefCountPtr<GalaxyMapSectorClass> &Get_Current() const { return(Current); }\n'),
+    (H, HGAT_OLD, '\tvoid Reset() { It = Map->Gates.begin(); if (It == Map->Gates.end()) { Current = NULL; } else { Current = (*It).second; } } const RefCountPtr<GalaxyMapGateClass> &Get_Current() const { return(Current); }\n'),
+    ('\tfor (; systems.Current; systems.Next()) {\n', '\tfor (; systems.Get_Current(); systems.Next()) {\n'),
+    ('\tfor (; sectors.Current; sectors.Next()) {\n', '\tfor (; sectors.Get_Current(); sectors.Next()) {\n'),
+    ('\tfor (; gates.Current; gates.Next()) {\n', '\tfor (; gates.Get_Current(); gates.Next()) {\n'),
+    ('Create_Item(render, Systems, systems.Current, Scene)', 'Create_Item(render, Systems, systems.Get_Current(), Scene)'),
+    ('Create_Item(render, Sectors, sectors.Current, Scene)', 'Create_Item(render, Sectors, sectors.Get_Current(), Scene)'),
+    ('GalaxyMap->Unknown_7A5400(sectors.Current)', 'GalaxyMap->Unknown_7A5400(sectors.Get_Current())'),
+    ('Create_Item(render, Gates, gates.Current, Scene)', 'Create_Item(render, Gates, gates.Get_Current(), Scene)'),
+]
+
+NEED_OLD = (
+    '\t\tif (render->Needs_Update()) {\n'
+    '\t\t\tUpdateList.insert(UpdateList.end(), render);\n'
+    '\t\t}\n'
+)
+PB = (NEED_OLD, '\t\tif (render->Needs_Update()) {\n\t\t\tUpdateList.push_back(render);\n\t\t}\n')
+NEEDC = (NEED_OLD, '\t\tif (!render->Needs_Update()) { continue; }\n\t\tUpdateList.insert(UpdateList.end(), render);\n\n')
+PB_NEEDC = (NEED_OLD, '\t\tif (!render->Needs_Update()) { continue; }\n\t\tUpdateList.push_back(render);\n\n')
+ND = (NEED_OLD, '\t\tbool needs = render->Needs_Update(); if (needs) {\t// NAME 2 builder\n\t\t\tUpdateList.insert(UpdateList.end(), render);\n\t\t}\n')
+ND_PB = (NEED_OLD, '\t\tbool needs = render->Needs_Update(); if (needs) {\t// NAME 2 builder\n\t\t\tUpdateList.push_back(render);\n\t\t}\n')
+ND_NEEDC = (NEED_OLD, '\t\tbool needs = render->Needs_Update(); if (!needs) { continue; }\t// NAME 2 builder\n\t\tUpdateList.insert(UpdateList.end(), render);\n\n')
+
+REM_OLD = '\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+RIM = (REM_OLD, '\t\t\tRemove_Item(Sectors, render); continue;\n')
+NOMAP = ('\tGalaxyMapClient *map = GalaxyMap;\n', '\n')
+
+SC = [
+    ('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n',
+     '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n'),
+    ('Create_Item(render, Sectors, sectors.Get_Current(), Scene)',
+     'Create_Item(render, Sectors, sectors.Get_Current(), scene)'),
+]
+
+FORMS = {
+    'ga': GET_ALL,
+    'ga_pb': GET_ALL + [PB],
+    'ga_needc': GET_ALL + [NEEDC],
+    'ga_pb_needc': GET_ALL + [PB_NEEDC],
+    'ga_nomap': GET_ALL + [NOMAP],
+    'ga_nomap_pb': GET_ALL + [NOMAP, PB],
+    'ga_nomap_needc': GET_ALL + [NOMAP, NEEDC],
+    'ga_nomap_rim': GET_ALL + [NOMAP, RIM],
+    'ga_nomap_pb_rim': GET_ALL + [NOMAP, PB, RIM],
+    'ga_pb_rim': GET_ALL + [PB, RIM],
+    'ga_nd': GET_ALL + [ND],
+    'ga_nd_pb': GET_ALL + [ND_PB],
+    'ga_nd_needc': GET_ALL + [ND_NEEDC],
+    'ga_sc': GET_ALL + SC,
+    'ga_sc_pb': GET_ALL + SC + [PB],
+    'ga_rim_needc': GET_ALL + [RIM, NEEDC],
+}

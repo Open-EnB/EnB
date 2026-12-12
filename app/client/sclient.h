@@ -155,7 +155,7 @@ public:
 	std::deque<unsigned int> Unknown120C[2];						// +0x120C  // NAME 1 [Unknown120C]: the timed actions' ids by type (0x74EB00)
 	int Unknown126C;									// +0x126C (-1)
 	InputDispatcherClass *Unknown1270;					// +0x1270 Init: the input dispatcher (inpdsp.cpp)
-	LoginUnknown18Class *Mouse;					// +0x1274 Init: the software mouse (0x514FE0)
+	LoginUnknown18Class *Mouse;	LoginUnknown18Class *Get_Mouse() { return(Mouse); }	// +0x1274 Init: the software mouse (0x514FE0); the getter: ship_pip.cpp's 0x80D5E0 reads it through it  // NAME 2 builder [Mouse 2 builder: the software mouse, Get_Mouse 2 builder: what it returns]
 	GadgetListManager *GadgetList;					// +0x1278 (0x742530: the current view's +0x2C; GadgetClass::Process_Input gets it)  // NAME 2 builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278
 	RefCountPtr<ChatPanelInterface> ChatPanel;			// +0x127C Init (the reference count at +0x3C)  // NAME 2 d24: its file's
 	LineDisplayInterface *LineDisplay;					// +0x1280 Init  // NAME 2 d24: its file's

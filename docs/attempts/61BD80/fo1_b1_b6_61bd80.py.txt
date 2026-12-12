@@ -1,0 +1,169 @@
+HYPOTHESIS = ('FO1 b1 on 0x61BD80 (13): the map entry\'s Gadget declared as the class 0x61ADA0 creates (UIMeshBttnClass) '
+              'or one of its bases (RenderObjButtonClass, RenderObjGadgetClass): every IsSelected / Start_Flashing / '
+              'Stop_Flashing / Remove_Gadget use then carries an implicit derived-to-base conversion (the weight the '
+              'rejected helper added at #2), case 1\'s Peek_Render_Obj casts drop; with and without PR 544\'s accepted '
+              'parts (no found, plain delete, Get_Unknown64 at case 3, InterfaceMesh at Get_Style, re-lookup)')
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS = 0x61BD80
+
+HDR = 'app/client/ui_ship_cust.h'
+src = open(FILE).read()
+
+def found_out():
+    i = src.index('\tbool found = false;')
+    line = src[i:src.index('\n', i) + 1]
+    return [(FILE, line, '\n'),
+            (FILE, '\t\t\tit->second.Selected = false;\n\t\t\tfound = true;\n', '\t\t\tit->second.Selected = false;\n\n')]
+
+PR = found_out() + [
+    (FILE, '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300) { delete Unknown300; }\n\t\t\tUnknown300 = NULL;\n\t\t\tbreak;\n\t\tcase 2:',
+           '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tdelete Unknown300;\n\t\t\tUnknown300 = NULL;\n\t\t\tbreak;\n\t\tcase 2:'),
+    (FILE, '\t\t\tNameGadget = NULL;\n\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tif (Unknown300) { delete Unknown300; }',
+           '\t\t\tNameGadget = NULL;\n\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tdelete Unknown300;'),
+    (FILE, '\t\t\tUnknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);', '\t\t\tGet_Unknown64().Unknown_6870E0(NameGadget, 0x35, View, 1, 0);'),
+    (FILE, 'Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object())', 'Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object())'),
+]
+RELOOK = [(FILE, '\tGadgets[id].Selected = true;\n}', '\tStarbaseShipCustGadgetStruct &entry = Gadgets[id];\n\tentry.Selected = true;\n}')]
+HELPER = [(FILE, '\n// @0x61BAC0\n', '\nstatic inline void Set_Gadget_Selected(StarbaseShipCustGadgetStruct &entry, bool selected)\n{\n\tentry.Gadget->IsSelected = selected;\n}\n\n// @0x61BAC0\n'),
+          (FILE, '\tGadgets[id].Gadget->IsSelected = 1;\n', '\tSet_Gadget_Selected(Gadgets[id], true);\n'),
+          (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tStarbaseShipCustGadgetStruct &entry = it->second;\n\t\t\tSet_Gadget_Selected(entry, false);\n')]
+
+def typ(t):
+    return [(HDR, '\tGadgetClass *Gadget;', '\tclass %s *Gadget;' % t),
+            (FILE, '\tGadgetClass *button = new UIMeshBttnClass(', '\t%s *button = new UIMeshBttnClass(' % t)]
+NOCAST = [(FILE, '((RenderObjGadgetClass *)Gadgets[0x%x].Gadget)->Peek_Render_Obj()' % k, 'Gadgets[0x%x].Gadget->Peek_Render_Obj()' % k) for k in (0x11, 0x12, 0x13)]
+
+
+HYPOTHESIS = ('FO1 b2 diagnostic on 0x61BD80: which of the rejected helper\'s sites carries the weight the client needs '
+              '(61BAC0 only / 61BCE0 only / with found kept / without the re-lookup / helper on GadgetClass* / int parameter), '
+              'to size the real form that must replace it')
+H_DEF = (FILE, '\n// @0x61BAC0\n', '\nstatic inline void Set_Gadget_Selected(StarbaseShipCustGadgetStruct &entry, bool selected)\n{\n\tentry.Gadget->IsSelected = selected;\n}\n\n// @0x61BAC0\n')
+H_DEFI = (FILE, '\n// @0x61BAC0\n', '\nstatic inline void Set_Gadget_Selected(StarbaseShipCustGadgetStruct &entry, int selected)\n{\n\tentry.Gadget->IsSelected = selected;\n}\n\n// @0x61BAC0\n')
+H_DEFG = (FILE, '\n// @0x61BAC0\n', '\nstatic inline void Set_Gadget_Selected(GadgetClass *gadget, bool selected)\n{\n\tgadget->IsSelected = selected;\n}\n\n// @0x61BAC0\n')
+H_AC = (FILE, '\tGadgets[id].Gadget->IsSelected = 1;\n', '\tSet_Gadget_Selected(Gadgets[id], true);\n')
+H_CE = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tStarbaseShipCustGadgetStruct &entry = it->second;\n\t\t\tSet_Gadget_Selected(entry, false);\n')
+H_CE2 = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tSet_Gadget_Selected(it->second, false);\n')
+H_ACG = (FILE, '\tGadgets[id].Gadget->IsSelected = 1;\n', '\tSet_Gadget_Selected(Gadgets[id].Gadget, true);\n')
+H_CEG = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tSet_Gadget_Selected(it->second.Gadget, false);\n')
+E_CE = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tStarbaseShipCustGadgetStruct &entry = it->second;\n\t\t\tentry.Gadget->IsSelected = 0;\n')
+FOUND = found_out()
+exec(open('.work/FO1/b1.py').read().split('FORMS = {')[0])
+HYPOTHESIS = ('FO1 b2 diagnostic on 0x61BD80: which of the rejected helper\'s sites carries the weight the client needs '
+              '(61BAC0 only / 61BCE0 only / with found kept / without the re-lookup / helper on GadgetClass* / int parameter), '
+              'to size the real form that must replace it')
+H_DEF = (FILE, '\n// @0x61BAC0\n', '\nstatic inline void Set_Gadget_Selected(StarbaseShipCustGadgetStruct &entry, bool selected)\n{\n\tentry.Gadget->IsSelected = selected;\n}\n\n// @0x61BAC0\n')
+H_DEFI = (FILE, '\n// @0x61BAC0\n', '\nstatic inline void Set_Gadget_Selected(StarbaseShipCustGadgetStruct &entry, int selected)\n{\n\tentry.Gadget->IsSelected = selected;\n}\n\n// @0x61BAC0\n')
+H_DEFG = (FILE, '\n// @0x61BAC0\n', '\nstatic inline void Set_Gadget_Selected(GadgetClass *gadget, bool selected)\n{\n\tgadget->IsSelected = selected;\n}\n\n// @0x61BAC0\n')
+H_AC = (FILE, '\tGadgets[id].Gadget->IsSelected = 1;\n', '\tSet_Gadget_Selected(Gadgets[id], true);\n')
+H_CE = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tStarbaseShipCustGadgetStruct &entry = it->second;\n\t\t\tSet_Gadget_Selected(entry, false);\n')
+H_CE2 = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tSet_Gadget_Selected(it->second, false);\n')
+H_ACG = (FILE, '\tGadgets[id].Gadget->IsSelected = 1;\n', '\tSet_Gadget_Selected(Gadgets[id].Gadget, true);\n')
+H_CEG = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tSet_Gadget_Selected(it->second.Gadget, false);\n')
+E_CE = (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tStarbaseShipCustGadgetStruct &entry = it->second;\n\t\t\tentry.Gadget->IsSelected = 0;\n')
+FOUND = found_out()
+FORMS = {
+    'd_ac': PR + RELOOK + [H_DEF, H_AC],
+    'd_ce': PR + RELOOK + [H_DEF, H_CE],
+    'd_ce2': PR + RELOOK + [H_DEF, H_CE2],
+    'd_both_norel': PR + [H_DEF, H_AC, H_CE],
+    'd_both_ce2': PR + RELOOK + [H_DEF, H_AC, H_CE2],
+    'd_ac_ece': PR + RELOOK + [H_DEF, H_AC, E_CE],
+    'd_int': PR + RELOOK + [H_DEFI, H_AC, H_CE],
+    'd_g': PR + RELOOK + [H_DEFG, H_ACG, H_CEG],
+    'd_ac_found': [p for p in PR if p not in FOUND] + RELOOK + [H_DEF, H_AC],
+    'd_base_ac': [H_DEF, H_AC],
+    'd_base_both': [H_DEF, H_AC, H_CE],
+}
+exec(open('.work/FO1/defs.py').read())
+HYPOTHESIS = ('FO1 b3 on 0x61BD80: the weight b2 located at 0x61BAC0\'s IsSelected statement from plain-source shapes of that '
+              'statement (|= / compound, bool literal, explicit cast, parenthesised), no layer, on PR 544\'s accepted parts; '
+              'plus which PR parts the layer needs (bisect, diagnostic)')
+S2 = '\tGadgets[id].Gadget->IsSelected = 1;\n'
+def s2(new): return (FILE, S2, new)
+PD1, PD3, U64, GIM = PR[2], PR[3], PR[4], PR[5]
+NOFOUND = FOUND
+P = PR + RELOOK
+FORMS = {
+    'or1': P + [s2('\tGadgets[id].Gadget->IsSelected |= 1;\n')],
+    'ortrue': P + [s2('\tGadgets[id].Gadget->IsSelected |= true;\n')],
+    'true': P + [s2('\tGadgets[id].Gadget->IsSelected = true;\n')],
+    'cast': P + [s2('\t((GadgetClass *)Gadgets[id].Gadget)->IsSelected = 1;\n')],
+    'utrue': P + [s2('\tGadgets[id].Gadget->IsSelected = (unsigned int)true;\n')],
+    'or1_ce': P + [s2('\tGadgets[id].Gadget->IsSelected |= 1;\n'), (FILE, '\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tit->second.Gadget->IsSelected &= 0;\n')],
+    'or1_found': [p for p in P if p not in NOFOUND] + [s2('\tGadgets[id].Gadget->IsSelected |= 1;\n')],
+    'or1_norel': PR + [s2('\tGadgets[id].Gadget->IsSelected |= 1;\n')],
+    'or1_base': [s2('\tGadgets[id].Gadget->IsSelected |= 1;\n')],
+    'h_pd': NOFOUND + [PD1, PD3] + RELOOK + [H_DEF, H_AC],
+    'h_u64': NOFOUND + [U64] + RELOOK + [H_DEF, H_AC],
+    'h_gim': NOFOUND + [GIM] + RELOOK + [H_DEF, H_AC],
+    'h_pd_u64': NOFOUND + [PD1, PD3, U64] + RELOOK + [H_DEF, H_AC],
+    'h_pd_gim': NOFOUND + [PD1, PD3, GIM] + RELOOK + [H_DEF, H_AC],
+    'h_u64_gim': NOFOUND + [U64, GIM] + RELOOK + [H_DEF, H_AC],
+    'h_all_norel': PR + [H_DEF, H_AC],
+}
+exec(open('.work/FO1/defs.py').read())
+HYPOTHESIS = ('FO1 b4 on 0x61BD80: named locals (not layers) carry the weight b2 located at 0x61BAC0\'s IsSelected '
+              'statement, on PR 544\'s accepted parts with and without the re-lookup and found: a GadgetClass * / '
+              'GadgetClass & / entry reference at #2, at #2+#3 as separate lookups')
+S2 = '\tGadgets[id].Gadget->IsSelected = 1;\n'
+S3 = '\tGadgets[id].Gadget->Start_Flashing(false, NULL);\n'
+def s2(new): return (FILE, S2, new)
+P = PR + RELOOK
+PF = [p for p in PR if p not in FOUND]
+L = {
+ 'gp': [s2('\tGadgetClass *gadget = Gadgets[id].Gadget;\n\tgadget->IsSelected = 1;\n')],
+ 'gr': [s2('\tGadgetClass &gadget = *Gadgets[id].Gadget;\n\tgadget.IsSelected = 1;\n')],
+ 'er': [s2('\tStarbaseShipCustGadgetStruct &selected = Gadgets[id];\n\tselected.Gadget->IsSelected = 1;\n')],
+ 'gp_blk': [s2('\t{\n\t\tGadgetClass *gadget = Gadgets[id].Gadget;\n\t\tgadget->IsSelected = 1;\n\t}\n')],
+ 'gp23': [s2('\tGadgetClass *gadget = Gadgets[id].Gadget;\n\tgadget->IsSelected = 1;\n'), (FILE, S3, '\tgadget = Gadgets[id].Gadget;\n\tgadget->Start_Flashing(false, NULL);\n')],
+}
+FORMS = {}
+for k, v in L.items():
+    FORMS[k + '_p'] = P + v
+    FORMS[k + '_pnr'] = PR + v
+    FORMS[k + '_pf'] = PF + RELOOK + v
+HYPOTHESIS = ('FO1 b5 (twin test) on ui_shipcust.cpp 0x625A60: if 0x61BD80\'s needed layer at the selected gadget\'s flag '
+              'were Westwood source, the copied twin 0x6257A0 / 0x625A60 would carry it too: the same file-static setter '
+              'there (with / without found, both sites) must keep Set_Page and 0x6257A0 exact')
+FILE = 'app/client/ui_shipcust.cpp'
+SYMBOL = 'ShipCustomizeInterface::Set_Page'
+ADDRESS = 0x625A60
+src = open(FILE).read()
+i = src.index('\tbool found = false;')
+FL = src[i:src.index('\n', i) + 1]
+NOF = [(FL, '\n'), ('\t\t\tit->second.Selected = false;\n\t\t\tfound = true;\n', '\t\t\tit->second.Selected = false;\n\n')]
+HD = ('\n// @0x6257A0\n', '\nstatic inline void Set_Gadget_Selected(ShipCustGadgetStruct &entry, bool selected)\n{\n\tentry.Gadget->IsSelected = selected;\n}\n\n// @0x6257A0\n')
+AC = ('\tGadgets[id].Gadget->IsSelected = 1;\n', '\tSet_Gadget_Selected(Gadgets[id], true);\n')
+CE = ('\t\t\tit->second.Gadget->IsSelected = 0;\n', '\t\t\tSet_Gadget_Selected(it->second, false);\n')
+REL = ('\tGadgets[id].Selected = true;\n}', '\tShipCustGadgetStruct &entry = Gadgets[id];\n\tentry.Selected = true;\n}')
+FORMS = {
+    't_ac': [HD, AC],
+    't_ac_rel': [HD, AC, REL],
+    't_ac_nof': [HD, AC] + NOF,
+    't_ac_nof_rel': [HD, AC, REL] + NOF,
+    't_both': [HD, AC, CE],
+    't_both_nof': [HD, AC, CE] + NOF,
+    't_rel': [REL],
+    't_nof': NOF,
+}
+exec(open('.work/FO1/defs.py').read())
+HYPOTHESIS = ('FO1 b6 on 0x61BD80: 0x61BAC0\'s id parameter of another 32-bit type (unsigned int / long / unsigned long / '
+              'an enum: the client loads it as a dword) puts a conversion node on each of its four map lookups (keyed by int), '
+              'on PR 544\'s accepted parts with / without the re-lookup and found, and on the base')
+D_H = '\tvoid Unknown_61BAC0(int id);'
+D_C = 'void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)\n'
+def ty(t, pre=''):
+    e = [(HDR, D_H, '\tvoid Unknown_61BAC0(%s id);' % t), (FILE, D_C, 'void StarbaseShipCustomizeInterface::Unknown_61BAC0(%s id)\n' % t)]
+    if pre:
+        e.append((HDR, '\nstruct StarbaseShipCustGadgetStruct\t', '\n' + pre + 'struct StarbaseShipCustGadgetStruct\t'))
+    return e
+ENUM = 'enum ShipCustGadgetID { SHIP_CUST_GADGET_NONE };'
+P = PR + RELOOK
+PF = [p for p in PR if p not in FOUND]
+FORMS = {}
+for k, t, pre in (('u', 'unsigned int', ''), ('l', 'long', ''), ('ul', 'unsigned long', '')):
+    FORMS[k + '_p'] = P + ty(t)
+    FORMS[k + '_pnr'] = PR + ty(t)
+    FORMS[k + '_pf'] = PF + RELOOK + ty(t)
+    FORMS[k + '_base'] = ty(t)

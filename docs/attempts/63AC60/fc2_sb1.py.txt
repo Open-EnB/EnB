@@ -1,0 +1,23 @@
+HYPOTHESIS = ('FC2 sb1 on 0x63AC60 with FontSys::Change_Color copying TargetColor member by member (what makes 0x7AD090 '
+              'exact): ours then inlines the first Unknown24 = "" down to assign\'s rep movs while the client calls '
+              'assign(const char *, size) after an inline strlen; spell it .assign("") as the second site already is, '
+              'and try without FB18\'s empty-loop device')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63AC60'
+ADDRESS = 0x63AC60
+
+A_OLD = '\t\t\t\tUnknownC0.D->Unknown24 = "";\n\t\t\t\tUnknownC0.D->Unknown34 = -1;\n'
+A_NEW = '\t\t\t\tUnknownC0.D->Unknown24.assign("");\n\t\t\t\tUnknownC0.D->Unknown34 = -1;\n'
+LOOP_OLD = ('\tfor (int slot = 0; slot < 14; slot++) { }\t// device (FB18): a loop the back end removes, before the tag loop, '
+            'turns its inlined _Eos store to the client\'s [ptr + n] (what the client\'s source had here is not known: any '
+            'empty or one-pass loop before the store does it, one after it does not)\n')
+B2_OLD = '\t\t\t\tsavatar->Unknown24.assign("");\n'
+B2_NEW = '\t\t\t\tsavatar->Unknown24 = "";\n'
+
+FORMS = {
+    'assign1': [(A_OLD, A_NEW)],
+    'noloop': [(LOOP_OLD, '\n')],
+    'assign1_noloop': [(A_OLD, A_NEW), (LOOP_OLD, '\n')],
+    'assign1_eq2': [(A_OLD, A_NEW), (B2_OLD, B2_NEW)],
+    'assign1_eq2_noloop': [(A_OLD, A_NEW), (B2_OLD, B2_NEW), (LOOP_OLD, '\n')],
+}

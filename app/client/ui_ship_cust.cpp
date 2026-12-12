@@ -1153,20 +1153,20 @@ int StarbaseShipCustomizeInterface::Unknown_61BC50(short group)
 // @0x61BCE0
 void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 {
-	bool found = false;	// NAME 2 builder: device (D302): dead-store, holds 0x61BAC0; set, never read (D130): as ui_shipcust.cpp's 0x6259C0, its weight keeps 0x61BAC0, which inlines this loop, calling _Inc out of line as the client does
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
-	while (it != Gadgets.end()) {
+	if (it == Gadgets.end()) return;
+	do {
 		if (it->second.Group == group) {
 			it->second.Gadget->IsSelected = 0;
 			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
-			found = true;
 		}
 		it++;
-	}
+	} while (it != Gadgets.end());
 }
 
-// NOT EXACT: inline budget (residue 1386 -> 13 masked / 15 raw, score 0.99, zero dead reads, D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; 161/164 regions exact, only case 3 #3 pair ctor out of line; attempts.csv 0x61BD80)
+
+// NOT EXACT: inline budget (residue 1386 -> 5 masked / 6 raw, score 1.00, rows 1274/1274, zero dead reads or stores since 0x61BCE0's guarded do loop replaced its dead found store; D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; left: the client inlines map::insert at 0x61BAC0(3)'s last two lookups (0x61CC93, 0x61CCCB read .first from the stack), ours calls it, so the body is 4 bytes short of the client's 4,096-byte slot; attempts.csv 0x61BD80)
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
