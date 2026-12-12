@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13901 | 2927 |
+| 2 | one namer's description of what it is or does | 13902 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16187 | 4204 |
 
 ## For review (score 3 and below)
@@ -14995,12 +14995,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C` | `app/shared/fp_tt.cpp:15` | untagged neutral name |
 | 1 | `Unknown38` | `app/shared/fp_tt.cpp:17` | untagged neutral name |
 | 1 | `Unknown39` | `app/shared/fp_tt.cpp:18` | untagged neutral name |
-| 1 | `Unknown_08` | `app/shared/fp_tt.cpp:324` | untagged neutral name |
-| 1 | `Unknown_4568E0` | `app/shared/fp_tt.cpp:329` | untagged neutral name |
-| 1 | `Unknown04` | `app/shared/fp_tt.cpp:341` | untagged neutral name |
-| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:402` | untagged neutral name |
-| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:404` | untagged neutral name |
-| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:405` | untagged neutral name |
+| 1 | `Unknown_08` | `app/shared/fp_tt.cpp:321` | untagged neutral name |
+| 1 | `Unknown_4568E0` | `app/shared/fp_tt.cpp:326` | untagged neutral name |
+| 1 | `Unknown04` | `app/shared/fp_tt.cpp:338` | untagged neutral name |
+| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:400` | untagged neutral name |
+| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:402` | untagged neutral name |
+| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:403` | untagged neutral name |
 | 1 | `all` | `app/shared/fp_tt.h:25` | what it does with them |
 | 1 | `unknown38` | `app/shared/fp_tt.h:25` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/fp_tt.h:28` | untagged neutral name |
@@ -27892,11 +27892,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `z` | `app/shared/fp_tt.cpp:151` | builder: up axis (cross product of x_axis and y) |
 | 2 | `d` | `app/shared/fp_tt.cpp:156` | builder: remaining horizontal vector to target after moving |
 | 2 | `inv` | `app/shared/fp_tt.cpp:159` | builder: reciprocal remaining horizontal distance |
-| 2 | `other` | `app/shared/fp_tt.cpp:330` | builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it) |
-| 2 | `nearest` | `app/shared/fp_tt.cpp:332` | builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead) |
-| 2 | `reach` | `app/shared/fp_tt.cpp:341` | builder: combined obstacle and self avoidance radius |
-| 2 | `climb` | `app/shared/fp_tt.cpp:439` | builder: current (xy_len, z) pitch-plane unit vector |
-| 2 | `target_climb` | `app/shared/fp_tt.cpp:442` | builder: desired unit vector in pitch plane |
+| 2 | `nearest` | `app/shared/fp_tt.cpp:328` | builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead) |
+| 2 | `other` | `app/shared/fp_tt.cpp:329` | builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it) |
+| 2 | `reach` | `app/shared/fp_tt.cpp:338` | builder: combined obstacle and self avoidance radius |
+| 2 | `d` | `app/shared/fp_tt.cpp:341` | builder: displacement from current position to obstacle |
+| 2 | `climb` | `app/shared/fp_tt.cpp:437` | builder: current (xy_len, z) pitch-plane unit vector |
+| 2 | `target_climb` | `app/shared/fp_tt.cpp:440` | builder: desired unit vector in pitch plane |
 | 2 | `fp_tt.h` | `app/shared/fp_tt.h:16` | d24: the header of fp_tt.cpp |
 | 2 | `FpTTClass` | `app/shared/fp_tt.h:22` | d24: class-from-file (D24) for fp_tt.cpp |
 | 2 | `g_assert.h` | `app/shared/g_assert.h:30` | chosen file name (D198): the object has no __FILE__ |

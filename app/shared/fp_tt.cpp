@@ -316,20 +316,17 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 
 
 
-
-
-
 // 0x449EA0
-// NOT EXACT: register (residue 73 of 785 rows, reg-masked 26, frame 0x94, 787/785 insns, 0 branch diffs): the client keeps count in ebx and the obstacle list in a slot (ours the list in ebx; a diagnostic redundant if (count > 0) around the loop breaks the 13-to-13 weight tie and drops residue to 11 with 13/15 regions exact, confirming only that tie and r13's SIB/slot shift remain), reads each obstacle's position from the stack temporary and picks other scratch registers for the dir = heading and x_axis copies. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT: shape (residue 6 of 785 rows, reg-masked 4, raw 346, frame 0x94, 785/785 insns, 14/15 regions 0 residue): only r13's box_max/box_min stack offsets (0x8c/0x80 vs client 0x94/0x88; list at 0x9c and dir=-dir temp at 0xa0) and [esi+ecx] vs [ecx+esi] SIB order remain. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 {
 	G_ASSERT(proxim.Get_Avoidance());
 	Vector3 pos = transforms[Frame_Toggle ^ 1].Get_Translation();
 	Vector3 delta = target - pos;
 	std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();
-	DynamicObjectClass *other = NULL;	// NAME 2 builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it)
 	int count = list.size();
 	DynamicObjectClass *nearest = NULL;	// NAME 2 builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead)
+	DynamicObjectClass *other = NULL;	// NAME 2 builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it)
 	bool inside = false;
 	Vector3 away;
 	if (count != 0) {
@@ -341,7 +338,8 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 			float reach = obj->Unknown04;	// NAME 2 builder: combined obstacle and self avoidance radius
 			reach += radius;
 			float reach2 = reach * reach;
-			Vector3 d = obj->Get_Position() - pos;
+			Vector3 d = obj->Get_Position();	// NAME 2 builder: displacement from current position to obstacle
+			d -= pos;
 			float d2 = d.Length2();
 			float near_reach = radius + radius + reach;
 			if (d2 < near_reach * near_reach) {
