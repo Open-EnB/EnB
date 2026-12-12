@@ -1,5 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\fontsys.cpp. Notes at the end of the file.
 #include "fontmanager.h"
+#include "unknown_6ca0c0.h"
 #include "fontdatabase.h"
 #include "font32bit.h"
 #include "..\shared\g_assert.h"
@@ -63,7 +64,7 @@ void FontSys::Unknown_6D5140()
 
 struct UnknownFontSys2B4Struct { int Width; int Height; int Bits; bool Windowed; int Unknown10; int Unknown14; float Scale; void Init() { WW3D::Get_Device_Resolution(Width, Height, Bits, Windowed); Unknown10 = 0; Unknown14 = 0; Scale = 1.0f; } };	// NAME 3 agree qwen+sonnet [Scale, UnknownFontSys2B4Struct 1 neutral, Init 1 neutral, Unknown10 1 neutral, Unknown14 1 neutral]: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it
 struct UnknownFontSys430Struct { int Unknown00[4]; char Unknown10[0x85]; bool Unknown95; void Set() { Unknown00[0] = -320; Unknown00[2] = 240; Unknown00[1] = 320; Unknown00[3] = -240; Unknown95 = false; } };	// NAME 1 [UnknownFontSys430Struct, Set, Unknown00, Unknown10, Unknown95]: neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known)
-// NOT EXACT: order (attempts.csv): the timer 4-loop's separate zero register (xor ecx) lands one store later than the client's (2 rows)
+
 void FontSys::Unknown_6D5170(RenderObjClass *object)
 {
 	int i;
@@ -102,22 +103,21 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 	Unknown488[2] = 0;
 	Unknown488[1] = 0;
 	Unknown488[0] = 0;
-	Unknown4C5 = false;
+	UnknownFontSys430Struct &rect = *(UnknownFontSys430Struct *)Unknown430;	// NAME 2 builder: screen rectangle and its flag
+	rect.Unknown95 = false;
 	Unknown4C8[0] = -1;
 	Unknown4C8[1] = -1;
 	LastTranslation.X = 0.0f;
 	LastTranslation.Y = 0.0f;
 	LastTranslation.Z = 0.0f;
 	Position.Z = 0.0f;
-	Position.X = Info.Offset.X * 640.0f;
-	Position.Y = Info.Offset.Y * 480.0f;
+	const TPoint2D<float> &offset = Info.Offset;	// NAME 2 builder: offset from the string definition
+	Position.X = offset.X * 640.0f;
+	Position.Y = offset.Y * 480.0f;
 	Unknown470 = Position;
-	((UnknownFontSys430Struct *)Unknown430)->Set();
+	rect.Set();
 	((UnknownFontSys2B4Struct *)&Width)->Init();
-	ShowDelay = 0;
-	Unknown270 = 0;
-	Unknown274[0] = 0; Unknown274[1] = 0; Unknown274[2] = 0; Unknown274[3] = 0; Unknown274[4] = 0; Unknown274[5] = 0; Unknown274[6] = 0; Unknown274[7] = 0; Unknown274[8] = 0; Unknown274[9] = 0; Unknown274[10] = 0; Unknown274[11] = 0;
-	for (i = 0; i < 4; i++) Unknown274[12 + i] = 0; Unknown254[0] = 0; Unknown254[1] = 0; Unknown254[2] = 0; Unknown254[3] = 0; Unknown254[4] = 0; Unknown254[5] = 0;
+	((UnknownFontSys254Struct *)Unknown254)->Reset();
 	for (i = 0; i < 4; i++) {
 		Effects[0][i] = fontDatabase->Find_Effect(Info.EffectOn[i].Get_Buffer(Info.EffectOn[i].Get_Length()));
 		Effects[1][i] = fontDatabase->Find_Effect(Info.EffectConst[i].Get_Buffer(Info.EffectConst[i].Get_Length()));

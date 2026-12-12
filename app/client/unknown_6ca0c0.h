@@ -41,6 +41,44 @@ enum FontEffectDirection
 	FONT_DIRECTION_RANDOM = 5
 };
 
+// FontSys +0x254..+0x2B0. Change_Text (0x6CDBC0) and the constructor setup (0x6D5170)
+// clear the same clocks, four timers and six effect states through a single base.
+// This view is provisional until fontsys.h groups those fields.
+struct UnknownFontSys254Struct	// NAME 1 neutral: the client's name for this part of FontSys is unknown
+{
+	int Unknown00[6];	// NAME 1 neutral: effect states at +0x254
+	int Unknown18;		// NAME 1 neutral: ShowDelay at +0x26C
+	int Unknown1C;		// NAME 1 neutral: elapsed time at +0x270
+	int Unknown20[16];	// NAME 1 neutral: clocks and flags at +0x274, then four timers at +0x2A4
+
+	void Reset()	// NAME 2 builder: clears the clocks and effect state
+	{
+		Unknown18 = 0;
+		Unknown1C = 0;
+		Unknown20[0] = 0;
+		Unknown20[1] = 0;
+		Unknown20[2] = 0;
+		Unknown20[3] = 0;
+		Unknown20[4] = 0;
+		Unknown20[5] = 0;
+		Unknown20[6] = 0;
+		Unknown20[7] = 0;
+		Unknown20[8] = 0;
+		Unknown20[9] = 0;
+		Unknown20[10] = 0;
+		Unknown20[11] = 0;
+		for (int k = 0; k < 4; k++) {	// NAME 2 builder [k]: timer index
+			Unknown20[12 + k] = 0;
+		}
+		Unknown00[0] = 0;
+		Unknown00[1] = 0;
+		Unknown00[2] = 0;
+		Unknown00[3] = 0;
+		Unknown00[4] = 0;
+		Unknown00[5] = 0;
+	}
+};
+
 // 0x6CA0C0 (one step of one effect) and 0x6D5B10 (the text rectangle in screen units) are FontSys
 // members (fontmanager.h), as the client's __thiscall calls have them.
 

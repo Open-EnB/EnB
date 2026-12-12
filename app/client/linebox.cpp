@@ -80,7 +80,7 @@ RenderObjClass *LineBoxClass::Clone() const
 }
 
 // @0x6E0350
-// NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+
 void LineBoxClass::Render(RenderInfoClass &rinfo)
 {
 	Vector3 center;
@@ -113,15 +113,15 @@ void LineBoxClass::Render(RenderInfoClass &rinfo)
 			extent[i] = (min < extent[i]) ? extent[i] : min;
 		}
 	}
-
-	Vector3 p0 = Vector3(-extent.X, -extent.Y, extent.Z) + center;
-	Vector3 p1 = Vector3(extent.X, -extent.Y, extent.Z) + center;
-	Vector3 p2 = Vector3(extent.X, extent.Y, extent.Z) + center;
-	Vector3 p3 = Vector3(-extent.X, extent.Y, extent.Z) + center;
-	Vector3 p4 = Vector3(-extent.X, -extent.Y, -extent.Z) + center;
-	Vector3 p5 = Vector3(extent.X, -extent.Y, -extent.Z) + center;
-	Vector3 p6 = Vector3(extent.X, extent.Y, -extent.Z) + center;
-	Vector3 p7 = Vector3(-extent.X, extent.Y, -extent.Z) + center;
+	Vector3 p0, p1, p2, p3, p4, p5, p6, p7;	// NAME 2 builder [p0, p1, p2, p3, p4, p5, p6, p7]: box corners
+	Vector3::Add(Vector3(-extent.X, -extent.Y, extent.Z), center, &p0);
+	Vector3::Add(Vector3(extent.X, -extent.Y, extent.Z), center, &p1);
+	Vector3::Add(Vector3(extent.X, extent.Y, extent.Z), center, &p2);
+	Vector3::Add(Vector3(-extent.X, extent.Y, extent.Z), center, &p3);
+	Vector3::Add(Vector3(-extent.X, -extent.Y, -extent.Z), center, &p4);
+	Vector3::Add(Vector3(extent.X, -extent.Y, -extent.Z), center, &p5);
+	Vector3::Add(Vector3(extent.X, extent.Y, -extent.Z), center, &p6);
+	Vector3::Add(Vector3(-extent.X, extent.Y, -extent.Z), center, &p7);
 
 	float width = dist * Width;
 	Lines[0]->Reset(p0, p1, width);
