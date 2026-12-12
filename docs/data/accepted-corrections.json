@@ -144,6 +144,14 @@
    "moved_to": null,
    "decision": "D240",
    "note": "Bitmap2DObjClass's constructor, order-only (two loads swapped, 6 rows), lost when FastCriticalSectionClass::Thread_Safe_Set_Flag moved from mutex.h's inline body to wwlib mutex.cpp (run 2026-12-09-day, IMG2). Evidence: client.exe's only copy 0x9CEFF0 sits in mutex.obj's run after LockClass's destructor 0x9CEFD0, has no incremental-link thunk, and 156 app sites call it directly (gains wwlib 0x9CEFF0). Likely c2's symbol-key tie: regain by a real form only."
+  },
+  {
+   "address": "0x479D00",
+   "lib": "app",
+   "file": "unknown_474530",
+   "moved_to": null,
+   "decision": "D240",
+   "note": "Generate_Decorations in its push_back form (run 2026-12-12, image builder IA's P4, function builder FB2): residue 7 (raw 27; only decorations._Destroy goes out of line, moving three frame slots). Evidence: client.exe's emission order of unknown_474530.obj's template instances: vector<LandDecorationStruct>::insert 0x47D930 sits a pass later than insert(end(), x) puts it; push_back puts all five anchors on the client's level and the unit's function order at 0 of 96 out of order (insert(end(), x): 6 of 96), about +24.8k bytes of the two-stage image. Regain by a real form only."
   }
  ]
 }

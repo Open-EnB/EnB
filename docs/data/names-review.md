@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13914 | 2927 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16190 | 4203 |
+| 2 | one namer's description of what it is or does | 13916 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4203 |
 
 ## For review (score 3 and below)
 
@@ -14987,6 +14987,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `l` | `app/shared/event.h:43` | neutral: parameter of Is_Listener |
 | 1 | `m` | `app/shared/expr/expr_lexer_impl.cpp:31` | neutral: parameter of ExprLexerImpl::Add_Match |
 | 1 | `m` | `app/shared/expr/expr_lexer_impl.h:37` | neutral: parameter of Add_Match |
+| 1 | `Unknown_AEBBDC` | `app/shared/expr/expr_math_float.cpp:9` | neutral: never read |
 | 1 | `Unknown_08` | `app/shared/fp_ita.cpp:169` | untagged neutral name |
 | 1 | `FpBaseClass` | `app/shared/fp_ita.h:25` | neutral (D10), the base of the fp_*.cpp classes |
 | 1 | `all` | `app/shared/fp_ita.h:29` | neutral: parameter of Steer |
@@ -16719,11 +16720,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Height` | `app/client/bar3d.h:53` | what it is |
 | 2 | `Width` | `app/client/bar3d.h:54` | what it is |
 | 2 | `Rate` | `app/client/bar3d.h:57` | what it is |
+| 2 | `BridgeLeanScale` | `app/client/bridge_int.cpp:23` | builder: what it scales |
 | 2 | `AnimName` | `app/client/bridge_int.cpp:37` | builder: the FAIL_IF's '!anim.AnimName' |
 | 2 | `scene` | `app/client/bridge_int.cpp:209` | builder: the scene the bridge leaves meanwhile |
 | 2 | `env_maps` | `app/client/bridge_int.cpp:232` | builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager |
 | 2 | `BridgeInterface::Set_Scene` | `app/client/bridge_int.cpp:264` | builder |
 | 2 | `scene` | `app/client/bridge_int.cpp:264` | builder: parameter of BridgeInterface::Set_Scene |
+| 2 | `pship` | `app/client/bridge_int.cpp:331` | builder: the player's ship |
 | 2 | `turn` | `app/client/bridge_int.cpp:353` | builder: the rotation rate now |
 | 2 | `numbered` | `app/client/bridge_int.cpp:541` | builder: true for the 1..4 numbered animation variants |
 | 2 | `client` | `app/client/bridge_int.h:35` | builder: parameter of BridgeInterface |

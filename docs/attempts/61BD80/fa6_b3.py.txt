@@ -1,0 +1,311 @@
+HYPOTHESIS = (
+    'FA6 b3 on 0x61BD80 (base res 13): test 4 untested client-evidenced D302/D303-clean directions: '
+    '(3A) Unknown_61BAC0 &entry / GadgetClass *g locals on subsets of #2/#3/#4 (keeping #1 in 61BCE0 arg so frame=0x3c); '
+    '(3B) Unknown_61BCE0 without dead found between while (too light) and for (too heavy): separate it=begin(), for + partial &entry, while + else/false; '
+    '(3C) Unknown_61AD30("NAME_buy_ship04", false) in case 3 paired with top-of-function existing accessors (no accessor in case 3 before 61BAC0(3), so #1 stays T+P); '
+    '(3D) base + real statement-mass/local/accessor combos (case 3 ng locals, 2 top accessors + nogim, metal RObj + pdel_nogim_c3u64, clamp written out + pdel_nogim_c3u64).'
+)
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = '?Unknown_61BD80@StarbaseShipCustomizeInterface@@QAEXH@Z'
+ADDRESS = 0x61BD80
+
+src = open(FILE, 'r').read()
+
+SW_CLEAN = (
+    '\t\tcase 1:\n'
+    '\t\t\tUnknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;\n'
+    '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n'
+    '\t\t\tif (Unknown300) { delete Unknown300; }\n'
+    '\t\t\tUnknown300 = NULL;\n'
+    '\t\t\tbreak;\n'
+    '\t\tcase 2:\n'
+    '\t\t\tUnknown240 = NULL;\n'
+    '\t\t\tbreak;\n'
+    '\t\tcase 3:\n'
+    '\t\t\tUnknown64.Remove_Gadget(NameGadget);\n'
+    '\t\t\tNameGadget = NULL;\n'
+    '\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);\n'
+    '\t\t\tif (Unknown300) { delete Unknown300; }\n'
+    '\t\t\tUnknown300 = NULL;\n'
+    '\t\t\tbreak;\n'
+)
+SW_PDEL = SW_CLEAN.replace('if (Unknown300) { delete Unknown300; }', 'delete Unknown300;')
+SW_PDEL_C1U64 = SW_PDEL.replace('Unknown64.Remove_Gadget(Unknown300->Gadget);\n\t\t\tdelete', 'Get_Unknown64().Remove_Gadget(Unknown300->Gadget);\n\t\t\tdelete', 1)
+SW_PDEL_C3U64A = SW_PDEL.replace('Unknown64.Remove_Gadget(NameGadget);', 'Get_Unknown64().Remove_Gadget(NameGadget);')
+SW_PDEL_C3U64B = SW_PDEL.replace('NameGadget = NULL;\n\t\t\tUnknown64.Remove_Gadget(Unknown300->Gadget);', 'NameGadget = NULL;\n\t\t\tGet_Unknown64().Remove_Gadget(Unknown300->Gadget);')
+SW_PDEL_ALLU64 = SW_PDEL.replace('Unknown64.Remove_Gadget', 'Get_Unknown64().Remove_Gadget')
+
+TOP_REM = (
+    '\tDeactivate();\n'
+    '\tUnknown_61AF50();\n'
+    '\tif (FontsLoaded) {\n'
+    '\t\tTheFontManager->Remove(InterfaceMesh->Peek_Object());\n'
+)
+TOP_REM_GIM = TOP_REM.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')
+
+TOP_MOD = (
+    '\tUnknown_61E880(Unknown_B894A0[page].Mesh);\n'
+    '\tRenderObjClass *model = InterfaceMesh->Peek_Object();\n'
+)
+TOP_MOD_GIM = TOP_MOD.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')
+
+AF50 = (
+    '\twhile (Gadgets.begin() != Gadgets.end()) {\n'
+    '\t\tUnknown64.Remove_Gadget(Gadgets.begin()->second.Gadget);\n'
+    '\t\tGadgets.erase(Gadgets.begin());\n'
+    '\t}\n'
+)
+AF50_U64 = AF50.replace('Unknown64.Remove_Gadget', 'Get_Unknown64().Remove_Gadget')
+
+E880 = (
+    'void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)\n'
+    '{\n'
+    '\tInterfaceMesh->Load_Model(name, 1);\n'
+    '}\n'
+)
+E880_GIM = E880.replace('InterfaceMesh->', 'Get_Interface_Mesh()->')
+
+C1_MET = (
+    '\t\t\tUnknown2D4 = ((RenderObjGadgetClass *)Gadgets[0x11].Gadget)->Peek_Render_Obj();\n'
+    '\t\t\tUnknown2D8 = ((RenderObjGadgetClass *)Gadgets[0x12].Gadget)->Peek_Render_Obj();\n'
+    '\t\t\tUnknown2DC = ((RenderObjGadgetClass *)Gadgets[0x13].Gadget)->Peek_Render_Obj();\n'
+)
+C1_MET_ROBJ1 = C1_MET.replace('Peek_Render_Obj()', 'RObj', 1)
+C1_MET_ROBJ3 = C1_MET.replace('Peek_Render_Obj()', 'RObj')
+
+C2_CLAMP = (
+    '\t\t\tUnknown314 = WWMath::Clamp_Int(Unknown318, 0, DecalLibrary->TextureArray.size() - 8);\n'
+    '\n\n\n\n\n\n\n\n\n'
+)
+C2_CLAMP_RAW = (
+    '\t\t\t{\n'
+    '\t\t\t\tint last = DecalLibrary->TextureArray.size() - 8;\n'
+    '\t\t\t\tint first = Unknown318;\n'
+    '\t\t\t\tif (first < 0) {\n'
+    '\t\t\t\t\tfirst = 0;\n'
+    '\t\t\t\t} else if (first > last) {\n'
+    '\t\t\t\t\tfirst = last;\n'
+    '\t\t\t\t}\n'
+    '\t\t\t\tUnknown314 = first;\n'
+    '\t\t\t}\n'
+)
+
+C3_NEW = '\t\t\tNameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);\n'
+C3_NEW_MLOC = '\t\t\t{ RenderObjClass *m = InterfaceMesh->Peek_Object(); NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", m, TEXT_GADGET_FLAGS | Unknown_B08CB8, 0); }\n'
+C3_NEW_FLOC = '\t\t\t{ unsigned int fl = TEXT_GADGET_FLAGS | Unknown_B08CB8; NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), fl, 0); }\n'
+
+C3_ADD = '\t\t\tUnknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);\n'
+C3_ADD_U64 = '\t\t\tGet_Unknown64().Unknown_6870E0(NameGadget, 0x35, View, 1, 0);\n'
+
+C3_STYLE = (
+    '\t\t\tif (strlen(Desc.Ship_Name) != 0) {\n'
+    '\t\t\t\tFontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());\t// NAME 2 builder\n'
+    '\t\t\t\tif (style != NULL && style->Is_Shown()) {\n'
+    '\t\t\t\t\tstyle->Set_Hidden(1);\n'
+    '\t\t\t\t}\n'
+    '\t\t\t\tNameGadget->Set_String(Desc.Ship_Name, 0);\n'
+    '\t\t\t}\n'
+)
+C3_NO_GIM = C3_STYLE.replace('Get_Interface_Mesh()->Peek_Object()', 'InterfaceMesh->Peek_Object()')
+C3_PLAIN = C3_NO_GIM.replace('style->Is_Shown()', 'style->SoundEnabled')
+C3_AD30 = (
+    '\t\t\tif (strlen(Desc.Ship_Name) != 0) {\n'
+    '\t\t\t\tUnknown_61AD30("NAME_buy_ship04", false);\n'
+    '\n'
+    '\n'
+    '\n'
+    '\t\t\t\tNameGadget->Set_String(Desc.Ship_Name, 0);\n'
+    '\t\t\t}\n'
+)
+C3_ST_SHORT = C3_STYLE.replace('strlen(Desc.Ship_Name) != 0', 'strlen(Desc.Ship_Name)').replace('style != NULL && style->Is_Shown()', 'style && style->Is_Shown()')
+
+BAC0 = (
+    '// @0x61BAC0\n'
+    'void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)\n'
+    '{\n'
+    '\n'
+    '\tUnknown_61BCE0(Gadgets[id].Group);\n'
+    '\n'
+    '\n'
+    '\n'
+    '\n'
+    '\tGadgets[id].Gadget->IsSelected = 1;\n'
+    '\tGadgets[id].Gadget->Start_Flashing(false, NULL);\n'
+    '\tGadgets[id].Selected = true;\n'
+    '}\n'
+)
+def make_bac(l2, l3, l4):
+    return (
+        '// @0x61BAC0\n'
+        'void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)\n'
+        '{\n'
+        '\n'
+        '\tUnknown_61BCE0(Gadgets[id].Group);\n'
+        '\n\n\n\n'
+        f'\t{l2}\n'
+        f'\t{l3}\n'
+        f'\t{l4}\n'
+        '}\n'
+    )
+
+BAC_REF2 = make_bac('{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->IsSelected = 1; }', 'Gadgets[id].Gadget->Start_Flashing(false, NULL);', 'Gadgets[id].Selected = true;')
+BAC_REF3 = make_bac('Gadgets[id].Gadget->IsSelected = 1;', '{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->Start_Flashing(false, NULL); }', 'Gadgets[id].Selected = true;')
+BAC_REF23 = make_bac('{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->IsSelected = 1; }', '{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->Start_Flashing(false, NULL); }', 'Gadgets[id].Selected = true;')
+BAC_REF24 = make_bac('{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->IsSelected = 1; }', 'Gadgets[id].Gadget->Start_Flashing(false, NULL);', '{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Selected = true; }')
+BAC_REF34 = make_bac('Gadgets[id].Gadget->IsSelected = 1;', '{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->Start_Flashing(false, NULL); }', '{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Selected = true; }')
+BAC_REF234 = make_bac('{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->IsSelected = 1; }', '{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Gadget->Start_Flashing(false, NULL); }', '{ StarbaseShipCustGadgetStruct &e = Gadgets[id]; e.Selected = true; }')
+BAC_GPTR2 = make_bac('{ GadgetClass *g = Gadgets[id].Gadget; g->IsSelected = 1; }', 'Gadgets[id].Gadget->Start_Flashing(false, NULL);', 'Gadgets[id].Selected = true;')
+BAC_GPTR23 = make_bac('{ GadgetClass *g = Gadgets[id].Gadget; g->IsSelected = 1; }', '{ GadgetClass *g = Gadgets[id].Gadget; g->Start_Flashing(false, NULL); }', 'Gadgets[id].Selected = true;')
+
+i_bce = src.index('// @0x61BCE0\n')
+j_bce = src.index('\n\n// NOT EXACT:', i_bce) + 1
+BCE0 = src[i_bce:j_bce]
+
+BCE0_NF_ITASSIGN = (
+    '// @0x61BCE0\n'
+    'void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)\n'
+    '{\n'
+    '\tstd::map<int, StarbaseShipCustGadgetStruct>::iterator it;\n'
+    '\tit = Gadgets.begin();\n'
+    '\twhile (it != Gadgets.end()) {\n'
+    '\t\tif (it->second.Group == group) {\n'
+    '\t\t\tit->second.Gadget->IsSelected = 0;\n'
+    '\t\t\tit->second.Gadget->Stop_Flashing();\n'
+    '\t\t\tit->second.Selected = false;\n'
+    '\n'
+    '\t\t}\n'
+    '\t\tit++;\n'
+    '\t}\n'
+    '}\n'
+)
+BCE0_NF_FOR_REF1 = (
+    '// @0x61BCE0\n'
+    'void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)\n'
+    '{\n'
+    '\n'
+    '\tfor (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {\n'
+    '\n'
+    '\t\tif (it->second.Group == group) {\n'
+    '\t\t\tStarbaseShipCustGadgetStruct &entry = it->second;\n'
+    '\t\t\tentry.Gadget->IsSelected = 0;\n'
+    '\t\t\tit->second.Gadget->Stop_Flashing();\n'
+    '\t\t\tit->second.Selected = false;\n'
+    '\t\t}\n'
+    '\n'
+    '\t}\n'
+    '}\n'
+)
+BCE0_NF_FOR_REF2 = (
+    '// @0x61BCE0\n'
+    'void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)\n'
+    '{\n'
+    '\n'
+    '\tfor (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {\n'
+    '\n'
+    '\t\tif (it->second.Group == group) {\n'
+    '\t\t\tStarbaseShipCustGadgetStruct &entry = it->second;\n'
+    '\t\t\tentry.Gadget->IsSelected = 0;\n'
+    '\t\t\tentry.Gadget->Stop_Flashing();\n'
+    '\t\t\tit->second.Selected = false;\n'
+    '\t\t}\n'
+    '\n'
+    '\t}\n'
+    '}\n'
+)
+BCE0_NF_WHILE_FALSE = (
+    '// @0x61BCE0\n'
+    'void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)\n'
+    '{\n'
+    '\n'
+    '\tstd::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();\n'
+    '\twhile (it != Gadgets.end()) {\n'
+    '\t\tif (it->second.Group == group) {\n'
+    '\t\t\tit->second.Gadget->IsSelected = false;\n'
+    '\t\t\tit->second.Gadget->Stop_Flashing();\n'
+    '\t\t\tit->second.Selected = false;\n'
+    '\n'
+    '\t\t}\n'
+    '\t\tit++;\n'
+    '\t}\n'
+    '}\n'
+)
+BCE0_NF_WHILE_ELSE = (
+    '// @0x61BCE0\n'
+    'void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)\n'
+    '{\n'
+    '\n'
+    '\tstd::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();\n'
+    '\twhile (it != Gadgets.end()) {\n'
+    '\t\tif (it->second.Group == group) {\n'
+    '\t\t\tit->second.Gadget->IsSelected = 0;\n'
+    '\t\t\tit->second.Gadget->Stop_Flashing();\n'
+    '\t\t\tit->second.Selected = false;\n'
+    '\n'
+    '\t\t} else {}\n'
+    '\t\tit++;\n'
+    '\t}\n'
+    '}\n'
+)
+
+for a in [SW_CLEAN, TOP_REM, TOP_MOD, AF50, E880, C1_MET, C2_CLAMP, C3_NEW, C3_ADD, C3_STYLE, BAC0, BCE0]:
+    assert src.count(a) == 1, 'anchor count %d: %r' % (src.count(a), a[:50])
+
+def cl(pairs):
+    for o, n in pairs:
+        assert o.count('\n') == n.count('\n'), 'line shift: %d vs %d on %r' % (o.count('\n'), n.count('\n'), o[:40])
+    return pairs
+
+PNC = [(SW_CLEAN, SW_PDEL), (C3_ADD, C3_ADD_U64), (C3_STYLE, C3_NO_GIM)]
+
+FORMS = {
+    # 3A: Unknown_61BAC0 real C++ locals on #2/#3/#4 (keeping #1 in 61BCE0 arg)
+    'bac_ref2': cl([(BAC0, BAC_REF2)]),
+    'bac_ref3': cl([(BAC0, BAC_REF3)]),
+    'bac_ref23': cl([(BAC0, BAC_REF23)]),
+    'bac_ref24': cl([(BAC0, BAC_REF24)]),
+    'bac_ref34': cl([(BAC0, BAC_REF34)]),
+    'bac_ref234': cl([(BAC0, BAC_REF234)]),
+    'bac_gptr2': cl([(BAC0, BAC_GPTR2)]),
+    'bac_gptr23': cl([(BAC0, BAC_GPTR23)]),
+    'bac_ref2_pnc': cl([(BAC0, BAC_REF2)] + PNC),
+    'bac_ref3_pnc': cl([(BAC0, BAC_REF3)] + PNC),
+    'bac_ref23_pnc': cl([(BAC0, BAC_REF23)] + PNC),
+    'bac_ref24_pnc': cl([(BAC0, BAC_REF24)] + PNC),
+    'bac_ref34_pnc': cl([(BAC0, BAC_REF34)] + PNC),
+    'bac_ref234_pnc': cl([(BAC0, BAC_REF234)] + PNC),
+    'bac_gptr2_pnc': cl([(BAC0, BAC_GPTR2)] + PNC),
+    # 3B: Unknown_61BCE0 without dead found (sweet spot between while and for)
+    'bce_nf_itassign': cl([(BCE0, BCE0_NF_ITASSIGN)]),
+    'bce_nf_for_ref1': cl([(BCE0, BCE0_NF_FOR_REF1)]),
+    'bce_nf_for_ref2': cl([(BCE0, BCE0_NF_FOR_REF2)]),
+    'bce_nf_while_false': cl([(BCE0, BCE0_NF_WHILE_FALSE)]),
+    'bce_nf_while_else': cl([(BCE0, BCE0_NF_WHILE_ELSE)]),
+    'bce_nf_itassign_pnc': cl([(BCE0, BCE0_NF_ITASSIGN)] + PNC),
+    'bce_nf_for_ref1_pnc': cl([(BCE0, BCE0_NF_FOR_REF1)] + PNC),
+    'bce_nf_for_ref2_pnc': cl([(BCE0, BCE0_NF_FOR_REF2)] + PNC),
+    # 3C: Unknown_61AD30("NAME_buy_ship04", false) in case 3 + top accessors (0 accessors in case 3 before 61BAC0(3))
+    'ad30_toprem': cl([(TOP_REM, TOP_REM_GIM), (C3_STYLE, C3_AD30)]),
+    'ad30_topmod': cl([(TOP_MOD, TOP_MOD_GIM), (C3_STYLE, C3_AD30)]),
+    'ad30_af50': cl([(AF50, AF50_U64), (C3_STYLE, C3_AD30)]),
+    'ad30_e880': cl([(E880, E880_GIM), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_swc1': cl([(SW_CLEAN, SW_PDEL_C1U64), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_swc3a': cl([(SW_CLEAN, SW_PDEL_C3U64A), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_swc3b': cl([(SW_CLEAN, SW_PDEL_C3U64B), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_toprem': cl([(SW_CLEAN, SW_PDEL), (TOP_REM, TOP_REM_GIM), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_topmod': cl([(SW_CLEAN, SW_PDEL), (TOP_MOD, TOP_MOD_GIM), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_af50': cl([(SW_CLEAN, SW_PDEL), (AF50, AF50_U64), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_top2': cl([(SW_CLEAN, SW_PDEL), (TOP_REM, TOP_REM_GIM), (TOP_MOD, TOP_MOD_GIM), (C3_STYLE, C3_AD30)]),
+    'ad30_pdel_allsw': cl([(SW_CLEAN, SW_PDEL_ALLU64), (C3_STYLE, C3_AD30)]),
+    # 3D: base + statement mass / locals / top2+nogim / metal RObj / raw clamp
+    'base_pdel_stshort': cl([(SW_CLEAN, SW_PDEL), (C3_STYLE, C3_ST_SHORT)]),
+    'base_ng_mloc': cl([(C3_NEW, C3_NEW_MLOC)]),
+    'base_ng_floc': cl([(C3_NEW, C3_NEW_FLOC)]),
+    'pnc_ng_mloc': cl(PNC + [(C3_NEW, C3_NEW_MLOC)]),
+    'pnc_ng_floc': cl(PNC + [(C3_NEW, C3_NEW_FLOC)]),
+    'pdel_nogim_top2': cl([(SW_CLEAN, SW_PDEL), (TOP_REM, TOP_REM_GIM), (TOP_MOD, TOP_MOD_GIM), (C3_STYLE, C3_NO_GIM)]),
+    'pdel_nogim_allsw': cl([(SW_CLEAN, SW_PDEL_ALLU64), (C3_STYLE, C3_NO_GIM)]),
+    'pnc_robj1': cl(PNC + [(C1_MET, C1_MET_ROBJ1)]),
+    'pnc_robj3': cl(PNC + [(C1_MET, C1_MET_ROBJ3)]),
+    'pnc_clampraw': cl(PNC + [(C2_CLAMP, C2_CLAMP_RAW)]),
+    'pdel_plain_allsw': cl([(SW_CLEAN, SW_PDEL_ALLU64), (C3_STYLE, C3_PLAIN)]),
+}
