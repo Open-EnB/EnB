@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 13935 | 2928 |
+| 2 | one namer's description of what it is or does | 13937 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4203 |
 
 ## For review (score 3 and below)
@@ -29710,6 +29710,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rotation` | `app/shared/unknown_474530.cpp:649` | builder |
 | 2 | `pos` | `app/shared/unknown_474530.cpp:650` | builder |
 | 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:661` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
+| 2 | `c` | `app/shared/unknown_474530.cpp:705` | builder |
+| 2 | `s` | `app/shared/unknown_474530.cpp:706` | builder |
 | 2 | `scale` | `app/shared/unknown_474530.cpp:753` | after what it does |
 | 2 | `x` | `app/shared/unknown_474530.cpp:925` | builder: wrapped patch x coordinate |
 | 2 | `y` | `app/shared/unknown_474530.cpp:926` | builder: wrapped patch y coordinate |
