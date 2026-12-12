@@ -675,10 +675,10 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 
 void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; StarbaseViewClass::Get_Unknown80 / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
 inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}	// device (D302): inline-helper, holds 0x63CA50 0x47CE60 (the class's constructor, inlined at the client's only new; out of line it loses both, D3; N21 2026-12-05: in the class body in sbaseview.h the code is identical, but every other unit including the header then fails, RefCountPtr<AvatarClass> / <AvatarAmbientClass> incomplete there)  // NAME 1 neutral: the placeholder class's constructor
-// NOT EXACT: 0x634140, shape (explain.py, 22 masked rows; behaviour the client's, from the pseudocode, SU1): the window's set-up (slot +0x54): the full-screen
-// gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four
-// terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the
-// '%s_%dmd' animated models (PT3: client bytes read as source, masked residue 1444 -> 20, frame and slots exact; the three NPC buttons' layer and the NPC avatars' map manager through the inlines Get_Unknown80 / Peek_Environment_Map_Manager give the client's registers there; the ambient avatar is assigned as the client does it, Unknown13C[i] read again after Create_NEW (0x634634; masked residue 22, two rows more than through a slot local read before the call); the dead Get_Info() reads (D272) send the first entry's string constructor out of line and keep the signs' _Eos out; left: register choices in the NPC loop, i in ebx and npc in edi in the client)
+
+
+// 0x634140 tests each of the fourteen slots before fetching its NPC again. The two kinds of NPC share
+// the loop increment. Only the ordinary avatar path needs a bone on the interface mesh.
 // 0x634140
 void StarbaseInterface::One_Time()
 {
@@ -720,51 +720,51 @@ void StarbaseInterface::One_Time()
 		char model[32];
 		int i;	// NAME 1 neutral: the loops' slot counter
 		for (i = 0; i < 14; i++) {
-			if (RoomInfo->Find_NPC(i) == NULL) {
-				continue;
-			}
-			StarbaseNPCClass *npc = RoomInfo->Find_NPC(i);
-			if (npc->Unknown1C) {
-				Unknown13C[i] = new UIStarbaseUnknownCCClass;
-				Unknown13C[i]->AmbientAvatar = Create_NEW(Unknown_642740(npc));
-				Unknown13C[i]->Unknown14 = new UIMeshBttnClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
-				Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
-				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
-				continue;
-			}
-			_snprintf(name, sizeof(name), "avatar%02d", i);
-			if (!InterfaceMesh->Peek_Object()->Get_Bone_Index(name)) {
-				continue;
-			}
-			Unknown13C[i] = new UIStarbaseUnknownCCClass;
-			if (npc->Booth == 9) {
-				robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
-				Unknown_496AE0(robj.Peek(), false);
-				InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-				Unknown13C[i]->Unknown14 = new UIMeshBttnClass(robj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
-				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, false);
-			} else {
-				AvatarDescriptionClass desc(npc->Desc);
-				Unknown13C[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Client->As_Space_Client()->Peek_Environment_Map_Manager()));
-				if (Unknown13C[i]->Avatar) {
-					Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); Unknown13C[i]->Avatar->Unknown330 = tm;
-					Unknown13C[i]->Avatar->Set_Update_Mode(1);
-					Unknown13C[i]->Avatar->Enable_Shadow(true);
-					Unknown13C[i]->Unknown14 = new UIMeshBttnClass(Unknown13C[i]->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
+			if (RoomInfo->Find_NPC(i)) {
+				StarbaseNPCClass *npc = RoomInfo->Find_NPC(i);	// NAME 2 builder
+
+				if (npc->Unknown1C) {
+					Unknown13C[i] = new UIStarbaseUnknownCCClass;
+					Unknown13C[i]->AmbientAvatar = Create_NEW(Unknown_642740(npc));
+					Unknown13C[i]->Unknown14 = new UIMeshBttnClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
 					Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 					Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
-					Unknown13C[i]->Unknown24 = npc->Get_Name();
-					if (npc->Booth >= 2 && npc->Booth <= 9) {
-						WW3D::Enable_Overbright_Modify_On_Load(false);
-						robj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
-						if (robj) {
+				} else {
+					_snprintf(name, sizeof(name), "avatar%02d", i);
+					if (InterfaceMesh->Peek_Object()->Get_Bone_Index(name)) {
+						Unknown13C[i] = new UIStarbaseUnknownCCClass;
+
+						if (npc->Booth == 9) {
+							robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
+							Unknown_496AE0(robj.Peek(), false);
 							InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-							Unknown194.push_back(robj);
+							Unknown13C[i]->Unknown14 = new UIMeshBttnClass(robj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
+							Unknown13C[i]->Unknown14->Unknown2C_0A = true;
+							Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, false);
+						} else {
+							AvatarDescriptionClass desc(npc->Desc);	// NAME 2 builder
+							Unknown13C[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Client->As_Space_Client()->Peek_Environment_Map_Manager()));
+							if (Unknown13C[i]->Avatar) {
+								Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); Unknown13C[i]->Avatar->Unknown330 = tm;	// NAME 2 builder
+								Unknown13C[i]->Avatar->Set_Update_Mode(1);
+								Unknown13C[i]->Avatar->Enable_Shadow(true);
+								Unknown13C[i]->Unknown14 = new UIMeshBttnClass(Unknown13C[i]->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
+								Unknown13C[i]->Unknown14->Unknown2C_0A = true;
+								Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
+								Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
+								Unknown13C[i]->Unknown24 = npc->Get_Name();
+								if (npc->Booth >= 2 && npc->Booth <= 9) {
+									WW3D::Enable_Overbright_Modify_On_Load(false);
+									robj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
+									if (robj) {
+										InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
+										Unknown194.push_back(robj);
+									}
+									WW3D::Enable_Overbright_Modify_On_Load(true);
+								}
+							}
 						}
-						WW3D::Enable_Overbright_Modify_On_Load(true);
 					}
 				}
 			}
@@ -2462,8 +2462,8 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 {
 	if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) {
 		Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();
-		Vector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos;
-		int distance = (int)diff.Length();
+		int distance = (int)Vector3::Distance(UnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);	// NAME 2 builder
+
 		if (distance > 999) {
 			distance = 999;
 		} else if (distance < 1) {
@@ -3935,36 +3935,36 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAM
 
 
 
-static inline void Sort_Gadget_By_Distance(StarbaseInterface *iface, GadgetClass *gadget)	// 0x641FA0's first four copies (the same code at each): the gadget's sort order by its model's distance from the avatar, 1..999  // NAME 2 builder [iface 2, gadget 2]
-{
-	if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && iface->UnknownC0.D->Avatar) {
-		Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();	// NAME 2 builder
-		Vector3 apos = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation();	// NAME 2 builder
-		int distance = (int)(apos - pos).Length();	// NAME 2 builder
-		if (distance > 999) {
-			distance = 999;
-		} else if (distance < 1) {
-			distance = 1;
-		}
-		gadget->Set_Sort_Order(distance);
-	}
-}
 
-// The same through a difference vector (the hash table's copy: its own x87 order)
-#define UNKNOWN_DISTANCE_2(gadget) \
-	if ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \
-		Vector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \
-		Vector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos; \
-		int distance = (int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z); \
-		if (distance > 999) { \
-			distance = 999; \
-		} else if (distance < 1) { \
-			distance = 1; \
-		} \
-		(gadget)->Set_Sort_Order(distance); \
-	}
 
-// NOT EXACT: 0x641FA0, register (FO1 2026-12-11: the four identical copies through Sort_Gadget_By_Distance and ++it give hashtable::begin out of line as the client, residue 38 -> 26; left: the D4 walk keeps this in ebx and the table in a slot where the client keeps the iterator in edi / ebx and reloads this, frame 0x34 against 0x30; an iterator in place of the const_iterator gives the frame but 29; docs/attempts/641FA0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // 0x641FA0
 void StarbaseInterface::Unknown_641FA0()
 {
@@ -3972,33 +3972,33 @@ void StarbaseInterface::Unknown_641FA0()
 	if (UnknownC0.D->Avatar) {
 		MeshInterfaceClass::Deactivate();
 		for (i = 0; i < 4; i++) {
-			GadgetClass *gadget = Unknown118[i];
-			Sort_Gadget_By_Distance(this, gadget);
+			if (Unknown118[i]) {
+				Unknown_63BB10(Unknown118[i]);
+			}
 		}
 		if (Room == 0) {
-			GadgetClass *gadget = Unknown180;
-			Sort_Gadget_By_Distance(this, gadget);
+			Unknown_63BB10(Unknown180);
 		}
 		for (i = 0; i < 4; i++) {
-			GadgetClass *gadget = UnknownF8[i];
-			Sort_Gadget_By_Distance(this, gadget);
+			if (UnknownF8[i]) {
+				Unknown_63BB10(UnknownF8[i]);
+			}
 		}
 		for (i = 0; i < 14; i++) {
 			if (Unknown13C[i]) {
-				GadgetClass *gadget = Unknown13C[i]->Unknown14;
-				Sort_Gadget_By_Distance(this, gadget);
+				Unknown_63BB10(Unknown13C[i]->Unknown14);
 			}
 		}
-		UIStarbaseUnknownD4Map::const_iterator it;	// NAME 2 builder
+		UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 		for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
-			GadgetClass *gadget = savatar->Unknown14;
-			UNKNOWN_DISTANCE_2(gadget)
+			Unknown_63BB10(savatar->Unknown14);
 		}
 		MeshInterfaceClass::Activate();
 	}
 }
+
 
 
 
