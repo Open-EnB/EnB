@@ -1,0 +1,207 @@
+{
+ "claims": [
+  {
+   "funcs": [
+    "0x7710D0",
+    "0x7767A0",
+    "0x7772C0"
+   ],
+   "granted": "2026-12-11T21:49:21Z",
+   "head": "8b283ccef91480e9d889ef7b19c3de102c592460",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2026-12-12T11:04:14Z",
+   "nopr_used": 50.0,
+   "number": 540,
+   "pr": 543,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 50.0,
+   "unit": "0x7710D0-0x777420",
+   "updated_at": "2026-12-12T08:30:53Z",
+   "v": 1
+  },
+  {
+   "funcs": [
+    "0x61BD80",
+    "0x61F250"
+   ],
+   "granted": "2026-12-11T21:49:49Z",
+   "head": "173bc666ccf4f762d05e892609a2a01f9632b43b",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2026-12-12T11:04:14Z",
+   "nopr_used": 2702.0,
+   "number": 541,
+   "pr": 544,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 2702.0,
+   "unit": "0x61BD80-0x61F640",
+   "updated_at": "2026-12-12T08:30:55Z",
+   "v": 1
+  },
+  {
+   "builder": "FA2",
+   "funcs": [
+    "0x4CB260"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x4CB260-0x4CB261",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FA2",
+   "funcs": [
+    "0x4CFB00"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x4CFB00-0x4CFB01",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FA3",
+   "funcs": [
+    "0x745750"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x745750-0x745751",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FA3",
+   "funcs": [
+    "0x6B4480"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x6B4480-0x6B4481",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "IA",
+   "funcs": [
+    "0x600000"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "opus-medium",
+   "pr": 549,
+   "unit": "0x600000-0x600001",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FA5",
+   "funcs": [
+    "0x5B1230"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x5B1230-0x5B1231",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FA5",
+   "funcs": [
+    "0x797570"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x797570-0x797571",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FB1",
+   "funcs": [
+    "0x79C970"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x79C970-0x79C971",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FB1",
+   "funcs": [
+    "0x80D5E0"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x80D5E0-0x80D5E1",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FB3",
+   "funcs": [
+    "0x5FBD30"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x5FBD30-0x5FBD31",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FC1",
+   "funcs": [
+    "0x487660"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x487660-0x487661",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FC2",
+   "funcs": [
+    "0x449EA0"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x449EA0-0x449EA1",
+   "updated_at": "2026-12-12T08:40:36Z"
+  },
+  {
+   "builder": "FC2",
+   "funcs": [
+    "0x7AD090"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "gemini-neon",
+   "pr": 549,
+   "unit": "0x7AD090-0x7AD091",
+   "updated_at": "2026-12-12T08:40:36Z"
+  }
+ ],
+ "generated": "2026-12-12T11:04:14Z",
+ "v": 1
+}
