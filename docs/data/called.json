@@ -762,6 +762,9 @@
 "?Create_Sound_Effect@WWAudioClass@@QAEPAVAudibleSoundClass@@PBD@Z": [
 "0x9EFEC0"
 ],
+"?Cull_Box@CameraClass@@QBE_NABVAABoxClass@@@Z": [
+"0x944E80"
+],
 "?Cur_Chunk_ID@ChunkLoadClass@@QAEKXZ": [
 "0x9D43C0"
 ],
@@ -3083,6 +3086,9 @@
 "data:?LandHorizonTable@@3PAY0BAA@VVector3@@A": [
 "0xBDC0E8"
 ],
+"data:?LandLodDistances@@3PAHA": [
+"0xB7188C"
+],
 "data:?LastEventGadget@@3PAVGadgetClass@@A": [
 "0xBE5F2C"
 ],
@@ -4562,6 +4568,9 @@
 "data:__real@4@400dfa00000000000000": [
 "0xAED088"
 ],
+"data:__real@4@400e8000000000000000": [
+"0xAE9AD4"
+],
 "data:__real@4@400effff000000000000": [
 "0xAE8734"
 ],
@@ -4697,6 +4706,9 @@
 ],
 "data:__real@8@3ff583126f0000000000": [
 "0xAFFF98"
+],
+"data:__real@8@3ff68000406caca69000": [
+"0xAE9AD8"
 ],
 "data:__real@8@3ff783126f0000000000": [
 "0xB07F48"

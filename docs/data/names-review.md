@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13901 | 2927 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16187 | 4204 |
+| 2 | one namer's description of what it is or does | 13958 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4204 |
 
 ## For review (score 3 and below)
 
@@ -15125,10 +15125,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1F8` | `app/shared/land.cpp:85` | untagged neutral name |
 | 1 | `Unknown_466E70` | `app/shared/land.cpp:333` | untagged neutral name |
 | 1 | `Unknown_466F10` | `app/shared/land.cpp:399` | untagged neutral name |
-| 1 | `Unknown11` | `app/shared/land.cpp:541` | untagged neutral name |
-| 1 | `Unknown_466F40` | `app/shared/land.cpp:544` | untagged neutral name |
-| 1 | `for` | `app/shared/land.cpp:575` | neutral |
-| 1 | `for` | `app/shared/land.cpp:576` | neutral |
+| 1 | `i` | `app/shared/land.cpp:468` | neutral |
+| 1 | `j` | `app/shared/land.cpp:468` | neutral |
+| 1 | `for` | `app/shared/land.cpp:490` | neutral |
+| 1 | `Unknown11` | `app/shared/land.cpp:546` | untagged neutral name |
+| 1 | `Unknown_466F40` | `app/shared/land.cpp:549` | untagged neutral name |
+| 1 | `for` | `app/shared/land.cpp:580` | neutral |
+| 1 | `for` | `app/shared/land.cpp:581` | neutral |
 | 1 | `LandPatchClass` | `app/shared/land.h:74` | the land's patch (0x30 bytes, new'd per grid cell by Load_Assets 0x4691D0; ctor 0x474530, dtor 0x474560) |
 | 1 | `VertexBuffer` | `app/shared/land.h:89` | members after their offsets (ctor 0x474530) |
 | 1 | `LandPatchRecordClass` | `app/shared/land.h:104` | one record per patch, 0x28 bytes (new[]'d by Load_Assets 0x4691D0; ctor 0x474990, dtor 0x4749D0) |
@@ -16036,6 +16039,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `s` | `app/shared/unknown_46c730.cpp:699` | neutral |
 | 1 | `for` | `app/shared/unknown_46c730.cpp:701` | neutral |
 | 1 | `n` | `app/shared/unknown_46c730.cpp:708` | neutral: parameter of LandClass::Quantize_Normal |
+| 1 | `i` | `app/shared/unknown_46c730.cpp:1244` | neutral |
 | 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1299` | untagged neutral name |
 | 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1301` | untagged neutral name |
 | 1 | `?` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
@@ -28189,14 +28193,48 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `section_base` | `app/shared/kv_util.h:10` | builder: parameter of Unknown_4BB3F0 |
 | 2 | `LandLodDistances` | `app/shared/land.cpp:46` | the distance (in field cells) of level 1 per lod setting, doubled per level (0xB7188C: eight entries, VIDTEST's |
 | 2 | `land` | `app/shared/land.cpp:339` | builder |
-| 2 | `LandClass::Save_Sea_Mask` | `app/shared/land.cpp:566` | builder |
-| 2 | `filename` | `app/shared/land.cpp:566` | builder: parameter of LandClass::Save_Sea_Mask |
-| 2 | `has_sea` | `app/shared/land.cpp:568` | builder |
-| 2 | `size` | `app/shared/land.cpp:572` | builder |
-| 2 | `mask` | `app/shared/land.cpp:573` | builder |
-| 2 | `row` | `app/shared/land.cpp:574` | builder |
-| 2 | `targa` | `app/shared/land.cpp:585` | builder |
-| 2 | `file` | `app/shared/land.cpp:592` | builder |
+| 2 | `queue` | `app/shared/land.cpp:404` | builder |
+| 2 | `next` | `app/shared/land.cpp:406` | builder |
+| 2 | `next_level` | `app/shared/land.cpp:407` | builder |
+| 2 | `cell` | `app/shared/land.cpp:409` | builder |
+| 2 | `level` | `app/shared/land.cpp:414` | builder |
+| 2 | `campos` | `app/shared/land.cpp:459` | builder |
+| 2 | `pos_x` | `app/shared/land.cpp:460` | builder |
+| 2 | `pos_y` | `app/shared/land.cpp:460` | builder |
+| 2 | `pos_z` | `app/shared/land.cpp:460` | builder |
+| 2 | `extent` | `app/shared/land.cpp:461` | builder |
+| 2 | `half` | `app/shared/land.cpp:462` | builder |
+| 2 | `inv_extent` | `app/shared/land.cpp:463` | builder: cast back to float at each product so the third consumes the x87 reciprocal |
+| 2 | `inv_spacing` | `app/shared/land.cpp:464` | builder |
+| 2 | `cell_x` | `app/shared/land.cpp:465` | builder |
+| 2 | `cell_y` | `app/shared/land.cpp:466` | builder |
+| 2 | `cell_z` | `app/shared/land.cpp:467` | builder |
+| 2 | `patch` | `app/shared/land.cpp:473` | builder |
+| 2 | `px` | `app/shared/land.cpp:474` | builder |
+| 2 | `py` | `app/shared/land.cpp:474` | builder |
+| 2 | `delta` | `app/shared/land.cpp:485` | builder |
+| 2 | `distance` | `app/shared/land.cpp:486` | builder |
+| 2 | `cells` | `app/shared/land.cpp:487` | builder |
+| 2 | `threshold` | `app/shared/land.cpp:488` | builder |
+| 2 | `level` | `app/shared/land.cpp:489` | builder |
+| 2 | `patch` | `app/shared/land.cpp:504` | builder |
+| 2 | `level` | `app/shared/land.cpp:505` | builder |
+| 2 | `index` | `app/shared/land.cpp:528` | builder |
+| 2 | `patch` | `app/shared/land.cpp:529` | builder |
+| 2 | `record` | `app/shared/land.cpp:530` | builder |
+| 2 | `Get_Max_Value` | `app/shared/land.cpp:532` | builder |
+| 2 | `min` | `app/shared/land.cpp:534` | builder |
+| 2 | `box` | `app/shared/land.cpp:539` | builder |
+| 2 | `visible` | `app/shared/land.cpp:540` | builder |
+| 2 | `Get_VScale` | `app/shared/land.cpp:548` | builder |
+| 2 | `LandClass::Save_Sea_Mask` | `app/shared/land.cpp:571` | builder |
+| 2 | `filename` | `app/shared/land.cpp:571` | builder: parameter of LandClass::Save_Sea_Mask |
+| 2 | `has_sea` | `app/shared/land.cpp:573` | builder |
+| 2 | `size` | `app/shared/land.cpp:577` | builder |
+| 2 | `mask` | `app/shared/land.cpp:578` | builder |
+| 2 | `row` | `app/shared/land.cpp:579` | builder |
+| 2 | `targa` | `app/shared/land.cpp:590` | builder |
+| 2 | `file` | `app/shared/land.cpp:597` | builder |
 | 2 | `land.h` | `app/shared/land.h:36` | after LandClass; no assert or __FILE__ names the file |
 | 2 | `LandDecorationStruct` | `app/shared/land.h:63` | one decoration, 0x38 bytes (Generate_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's |
 | 2 | `Init` | `app/shared/land.h:81` | after what they do (0x4746C0, called by Load_Assets per patch; 0x474790) |
@@ -29586,7 +29624,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:733` | 0x46F167 stores X from a by-value spacing vector for the terrain normal builder. |
 | 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:951` | builder |
 | 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:967` | builder |
+| 2 | `scales` | `app/shared/unknown_46c730.cpp:1229` | builder |
+| 2 | `n` | `app/shared/unknown_46c730.cpp:1230` | builder |
+| 2 | `nx` | `app/shared/unknown_46c730.cpp:1231` | builder |
+| 2 | `dirs` | `app/shared/unknown_46c730.cpp:1234` | builder |
+| 2 | `direction` | `app/shared/unknown_46c730.cpp:1246` | builder |
+| 2 | `cross` | `app/shared/unknown_46c730.cpp:1247` | builder |
+| 2 | `vertical` | `app/shared/unknown_46c730.cpp:1248` | builder |
+| 2 | `dir` | `app/shared/unknown_46c730.cpp:1249` | builder |
+| 2 | `rise` | `app/shared/unknown_46c730.cpp:1253` | builder |
+| 2 | `run` | `app/shared/unknown_46c730.cpp:1254` | builder |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:1255` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:1256` | builder |
+| 2 | `sum` | `app/shared/unknown_46c730.cpp:1261` | builder |
+| 2 | `horizon` | `app/shared/unknown_46c730.cpp:1263` | builder |
+| 2 | `sky` | `app/shared/unknown_46c730.cpp:1266` | builder |
 | 2 | `r` | `app/shared/unknown_46c730.cpp:1270` | builder |
+| 2 | `g` | `app/shared/unknown_46c730.cpp:1271` | builder |
+| 2 | `b` | `app/shared/unknown_46c730.cpp:1272` | builder |
+| 2 | `clamped_r` | `app/shared/unknown_46c730.cpp:1274` | builder |
+| 2 | `clamped_g` | `app/shared/unknown_46c730.cpp:1275` | builder |
+| 2 | `clamped_b` | `app/shared/unknown_46c730.cpp:1276` | builder |
+| 2 | `packed_r` | `app/shared/unknown_46c730.cpp:1277` | builder |
+| 2 | `packed_g` | `app/shared/unknown_46c730.cpp:1278` | builder |
+| 2 | `packed_b` | `app/shared/unknown_46c730.cpp:1279` | builder |
 | 2 | `verts` | `app/shared/unknown_474530.cpp:52` | builder: parameter of Unknown_477E20 |
 | 2 | `vertex_count` | `app/shared/unknown_474530.cpp:54` | builder: vertices drawn (at most 30000) |
 | 2 | `polygon_count` | `app/shared/unknown_474530.cpp:55` | builder: triangles drawn |
