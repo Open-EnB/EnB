@@ -2969,7 +2969,7 @@ void RegistrationInterface::On_Error()
 
 // NOT EXACT: inline-budget (behaviour the client's, FB3 2026-12-12; 0x5F33E0 button->second + nested if, 0x5F8560 unbraced if + prev local, 0x5F89F0 unbraced !empty() cut 0x5FBD30 res 318 -> 45, raw 594 -> 45, score 0.99, d=0+0 and remove the surplus char_traits<char>::copy thunk;
 // all 79 back-out, map::insert, payment operator= (0x5FEA70), and late Get_Unknown34 calls match client's inlining; 0x600000 res 353 -> 289;
-// cg-reg 2026-12-12: case 10's flag before this_year as the client's schedule (r182 gone, res 45 -> 39); 3 regions left: r104 @0x5FC927 (case 3 back-out cross-jump: the client keeps case 3's erase + 5F3770, ours jumps into case 4's: callgraph's two rows), r343/r344 @0x5FE85E/@0x5FE9AD (case 0xD arms 5-8 call Get_Unknown34 instead of inlining))
+// cg-reg 2026-12-12: case 10's flag before age (was this_year) as the client's schedule (r182 gone, res 45 -> 39); 3 regions left: r104 @0x5FC927 (case 3 back-out cross-jump: the client keeps case 3's erase + 5F3770, ours jumps into case 4's: callgraph's two rows), r343/r344 @0x5FE85E/@0x5FE9AD (case 0xD arms 5-8 call Get_Unknown34 instead of inlining))
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
 {
@@ -3313,9 +3313,9 @@ bad_login:
 
 
 			int flag = (selected == 0x18);
-			int this_year = (Unknown124.tm_year - year) + 1900;
+			int age = (Unknown124.tm_year - year) + 1900;  // NAME 2 builder: the years from the birth year to the clock's; was this_year
 			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
-			if (this_year == 0 || !Unknown_5F8EA0(month, day, year)) {
+			if (age == 0 || !Unknown_5F8EA0(month, day, year)) {
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid birth date.", 0x140, 0, 0);
 			} else if (country.size() == 0) {
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please select a country.", 0x140, 0, 0);
