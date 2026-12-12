@@ -341,25 +341,21 @@ void LandClass::Apply_Colors(void)
 	}
 }
 
-// NOT EXACT 0x46D6B0: shape (64 masked rows, 29 with registers masked; the frame is the client's 0x20 once the four
-// channels are separate pointers, the client's pointer-difference induction variables; the setup's load order and
-// which difference stays in a register are left; attempts.csv)
+// 0x46D6B0. For 16-bit displays, pack A8R8G8B8 pixels into A4R4G4B4 in place.
 void LandClass::Upload_Lightmap(Vector2i &min, Vector2i &max)	// NAME 2 builder [min 2, max 2]
 {
 	SurfaceClass *surface = Unknown120->Get_Surface_Level(0);	// NAME 2 builder
 	if (Is16Bit) {
-		int j = min.J;	// NAME 1 neutral
 		int size = Field->Get_Size();	// NAME 2 builder
 		unsigned short *words = (unsigned short *)LightmapPixels;	// NAME 2 builder
-		unsigned char *p0 = (unsigned char *)LightmapPixels;	// NAME 1 neutral
-		unsigned char *p1 = p0 + 1;	// NAME 1 neutral
-		unsigned char *p2 = p0 + 2;	// NAME 1 neutral
-		unsigned char *p3 = p0 + 3;	// NAME 1 neutral
-		for (; j < max.J; j++) {
+		unsigned char *bytes = (unsigned char *)words;	// NAME 2 builder
+		for (int j = min.J; j < max.J; j++) {	// NAME 1 neutral
 			for (int i = min.I; i < max.I; i++) {	// NAME 1 neutral
 				int n = j * size + i;	// NAME 1 neutral
-				words[n] = (unsigned short)((((unsigned short)(p3[n * 4] & 0xF0) << 4) | (unsigned short)(p2[n * 4] & 0xF0)) << 4)
-					| (unsigned short)(unsigned char)((p1[n * 4] & 0xF0) | (p0[n * 4] >> 4));
+				int position = n * 4;	// NAME 2 builder
+				int alpha_red = ((bytes[position + 3] & 0xF0) << 4) | (bytes[position + 2] & 0xF0);	// NAME 2 builder
+				int green_blue = (bytes[position + 1] & 0xF0) | (bytes[position] >> 4);	// NAME 2 builder
+				words[n] = (unsigned short)((alpha_red << 4) | green_blue);
 			}
 		}
 	}
