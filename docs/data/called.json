@@ -726,6 +726,9 @@
 "?Copy@HAnimComboDataClass@@QAEXPBV1@@Z": [
 "0x9313B0"
 ],
+"?Copy@SurfaceClass@@QAEXAAVVector2i@@0PBE@Z": [
+"0x94DA30"
+],
 "?Copy@SurfaceClass@@QAEXIIIIIIPBV1@@Z": [
 "0x94DD30"
 ],
@@ -2077,6 +2080,9 @@
 ],
 "?_Iscloc@locale@std@@QBE_NXZ": [
 "0xA1A439"
+],
+"?_Update_Texture@DX8Wrapper@@SAXPAVTextureClass@@0@Z": [
+"0x926110"
 ],
 "?_Xlen@std@@YAXXZ": [
 "0xA17E50"
