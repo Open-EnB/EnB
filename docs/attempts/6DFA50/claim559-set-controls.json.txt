@@ -1,0 +1,88 @@
+{
+  "base": "0f29a15eb6a8613b11c4c7594234d314ace96bd2",
+  "file": "app/client/line2d.cpp",
+  "address": "0x6DFA50",
+  "instructions": "Each patch is independent. Run git apply from the base, build the indicated translation unit with stock VC6 SP4, then compare it with the retail address using objdiff. The raw and stack-masked figures are instruction residues.",
+  "controls": [
+    {
+      "test": "Scalar end only. VC6 sinks the Y conversion into the subtraction.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "7a0eb11f107eabb7018be74b0f10346df92c0ae80eccef8525318991c231624f"
+      },
+      "raw": 40,
+      "masked": 7,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -16,11 +16,12 @@\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n \tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x = to.X * 2 - 1;\n+\tfloat y = 1 - to.Y * 2;\n \n-\tfloat dx = end.X - start.X;\n+\tfloat dx = x - start.X;\n \tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n+\tfloat dy = y - start.Y;\n \tfloat ady = (float)fabs(dy);\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n"
+    },
+    {
+      "test": "Repeat the signed differences at atan2. This restores the Y spill.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "476a27faa8d3e8e99aa6bb729988ebf776f249e53e5dad9ede3006b57e76e041"
+      },
+      "raw": 33,
+      "masked": 0,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -16,11 +16,12 @@\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n \tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x = to.X * 2 - 1;\n+\tfloat y = 1 - to.Y * 2;\n \n-\tfloat dx = end.X - start.X;\n+\tfloat dx = x - start.X;\n \tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n+\tfloat dy = y - start.Y;\n \tfloat ady = (float)fabs(dy);\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n@@ -47,7 +48,7 @@\n \n \tMatrix3D tm;\n \ttm.Make_Identity();\n-\ttm.Rotate_Z((float)-atan2(dx, dy));\n+\ttm.Rotate_Z((float)-atan2(x - start.X, y - start.Y));\n \ttm[0][3] = start.X;\n \ttm[1][3] = start.Y;\n \ttm[2][3] = 0;\n"
+    },
+    {
+      "test": "Give Get_Vertex a block-local Y and Z output.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "0054cf63861ec6249706e82c843b78c5af3c20eff1b9840ef875f15b4a05320b"
+      },
+      "raw": 11,
+      "masked": 0,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -16,11 +16,12 @@\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n \tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x = to.X * 2 - 1;\n+\tfloat y = 1 - to.Y * 2;\n \n-\tfloat dx = end.X - start.X;\n+\tfloat dx = x - start.X;\n \tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n+\tfloat dy = y - start.Y;\n \tfloat ady = (float)fabs(dy);\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n@@ -37,7 +38,8 @@\n \t\t\tthickness = (width / h * ady) / (ady + adx) + (width / w * adx) / (ady + adx);\n \t\t}\n \t} else {\n-\t\tGet_Vertex(1, thickness, width, width);\n+\t\tfloat dummy;\n+\t\tGet_Vertex(1, thickness, dummy, dummy);\n \t}\n \n \tMove_Vertex(0, -thickness, 0, 0);\n@@ -47,7 +49,7 @@\n \n \tMatrix3D tm;\n \ttm.Make_Identity();\n-\ttm.Rotate_Z((float)-atan2(dx, dy));\n+\ttm.Rotate_Z((float)-atan2(x - start.X, y - start.Y));\n \ttm[0][3] = start.X;\n \ttm[1][3] = start.Y;\n \ttm[2][3] = 0;\n"
+    },
+    {
+      "test": "Split the start point too. The final difference is an x87 ordering pair.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "99e5827221588e6238ffb4e9c5cbf8933c88d953b912532eadd1919c2aedb067"
+      },
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -15,12 +15,14 @@\n // NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n-\tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x0 = from.X * 2 - 1;\n+\tfloat y0 = 1 - from.Y * 2;\n+\tfloat x = to.X * 2 - 1;\n+\tfloat y = 1 - to.Y * 2;\n \n-\tfloat dx = end.X - start.X;\n+\tfloat dx = x - x0;\n \tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n+\tfloat dy = y - y0;\n \tfloat ady = (float)fabs(dy);\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n@@ -37,7 +39,8 @@\n \t\t\tthickness = (width / h * ady) / (ady + adx) + (width / w * adx) / (ady + adx);\n \t\t}\n \t} else {\n-\t\tGet_Vertex(1, thickness, width, width);\n+\t\tfloat dummy;\n+\t\tGet_Vertex(1, thickness, dummy, dummy);\n \t}\n \n \tMove_Vertex(0, -thickness, 0, 0);\n@@ -47,9 +50,9 @@\n \n \tMatrix3D tm;\n \ttm.Make_Identity();\n-\ttm.Rotate_Z((float)-atan2(dx, dy));\n-\ttm[0][3] = start.X;\n-\ttm[1][3] = start.Y;\n+\ttm.Rotate_Z((float)-atan2(x - x0, y - y0));\n+\ttm[0][3] = x0;\n+\ttm[1][3] = y0;\n \ttm[2][3] = 0;\n \tSet_Transform(tm);\n \tSet_Dirty();\n"
+    },
+    {
+      "test": "Remove the coordinate casts.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "d204968f539cb27410c291ac0e2a2a15129929fb5a9344ebf6eab2fc3e7bdce8"
+      },
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -12,16 +12,16 @@\n }\n \n // @0x6DFA50\n-// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n-\tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x0 = from.X * 2.0f - 1.0f;\t// NAME 2 builder\n+\tfloat y0 = 1.0f - from.Y * 2.0f;\t// NAME 2 builder\n+\tfloat x1 = to.X * 2.0f - 1.0f;\t// NAME 2 builder\n+\tfloat y1 = 1.0f - to.Y * 2.0f;\t// NAME 2 builder\n \n-\tfloat dx = end.X - start.X;\n-\tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n-\tfloat ady = (float)fabs(dy);\n+\tfloat adx = (float)fabs(x1 - x0);\t// NAME 2 builder\n+\tfloat ady = (float)fabs(y1 - y0);\t// NAME 2 builder\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n \tfloat thickness;\n@@ -37,7 +37,8 @@\n \t\t\tthickness = (width / h * ady) / (ady + adx) + (width / w * adx) / (ady + adx);\n \t\t}\n \t} else {\n-\t\tGet_Vertex(1, thickness, width, width);\n+\t\tfloat unused;\t// NAME 2 builder\n+\t\tGet_Vertex(1, thickness, unused, unused);\n \t}\n \n \tMove_Vertex(0, -thickness, 0, 0);\n@@ -47,9 +48,9 @@\n \n \tMatrix3D tm;\n \ttm.Make_Identity();\n-\ttm.Rotate_Z((float)-atan2(dx, dy));\n-\ttm[0][3] = start.X;\n-\ttm[1][3] = start.Y;\n+\ttm.Rotate_Z((float)-atan2(x1 - x0, y1 - y0));\n+\ttm[0][3] = x0;\n+\ttm[1][3] = y0;\n \ttm[2][3] = 0;\n \tSet_Transform(tm);\n \tSet_Dirty();\n"
+    },
+    {
+      "test": "Use width for the unused outputs.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "82f8f55ce8f1e2e9474a3809389f6dc88690adba380ca9c3ee3a5daada27609e"
+      },
+      "raw": 23,
+      "masked": 0,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -12,16 +12,16 @@\n }\n \n // @0x6DFA50\n-// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n-\tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x0 = (float)(from.X * 2.0f - 1.0f);\t// NAME 2 builder\n+\tfloat y0 = (float)(1.0f - from.Y * 2.0f);\t// NAME 2 builder\n+\tfloat x1 = (float)(to.X * 2.0f - 1.0f);\t// NAME 2 builder\n+\tfloat y1 = (float)(1.0f - to.Y * 2.0f);\t// NAME 2 builder\n \n-\tfloat dx = end.X - start.X;\n-\tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n-\tfloat ady = (float)fabs(dy);\n+\tfloat adx = (float)fabs(x1 - x0);\t// NAME 2 builder\n+\tfloat ady = (float)fabs(y1 - y0);\t// NAME 2 builder\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n \tfloat thickness;\n@@ -47,9 +47,9 @@\n \n \tMatrix3D tm;\n \ttm.Make_Identity();\n-\ttm.Rotate_Z((float)-atan2(dx, dy));\n-\ttm[0][3] = start.X;\n-\ttm[1][3] = start.Y;\n+\ttm.Rotate_Z((float)-atan2(x1 - x0, y1 - y0));\n+\ttm[0][3] = x0;\n+\ttm[1][3] = y0;\n \ttm[2][3] = 0;\n \tSet_Transform(tm);\n \tSet_Dirty();\n"
+    },
+    {
+      "test": "Name signed differences instead of repeating the subtractions.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "b741a34e689a877d18bfde03266c77209cf2af32a5f6509d2bd74889a3c87c7a"
+      },
+      "raw": 8,
+      "masked": 7,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -12,16 +12,18 @@\n }\n \n // @0x6DFA50\n-// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n-\tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x0 = (float)(from.X * 2.0f - 1.0f);\t// NAME 2 builder\n+\tfloat y0 = (float)(1.0f - from.Y * 2.0f);\t// NAME 2 builder\n+\tfloat x1 = (float)(to.X * 2.0f - 1.0f);\t// NAME 2 builder\n+\tfloat y1 = (float)(1.0f - to.Y * 2.0f);\t// NAME 2 builder\n \n-\tfloat dx = end.X - start.X;\n-\tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n-\tfloat ady = (float)fabs(dy);\n+\tfloat dx = x1 - x0;\n+\tfloat dy = y1 - y0;\n+\tfloat adx = (float)fabs(dx);\t// NAME 2 builder\n+\tfloat ady = (float)fabs(dy);\t// NAME 2 builder\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n \tfloat thickness;\n@@ -37,7 +39,8 @@\n \t\t\tthickness = (width / h * ady) / (ady + adx) + (width / w * adx) / (ady + adx);\n \t\t}\n \t} else {\n-\t\tGet_Vertex(1, thickness, width, width);\n+\t\tfloat unused;\t// NAME 2 builder\n+\t\tGet_Vertex(1, thickness, unused, unused);\n \t}\n \n \tMove_Vertex(0, -thickness, 0, 0);\n@@ -48,8 +51,8 @@\n \tMatrix3D tm;\n \ttm.Make_Identity();\n \ttm.Rotate_Z((float)-atan2(dx, dy));\n-\ttm[0][3] = start.X;\n-\ttm[1][3] = start.Y;\n+\ttm[0][3] = x0;\n+\ttm[1][3] = y0;\n \ttm[2][3] = 0;\n \tSet_Transform(tm);\n \tSet_Dirty();\n"
+    },
+    {
+      "test": "Use four scalar coordinates and the local Get_Vertex output.",
+      "source_sha256": {
+        "app/client/line2d.cpp": "6b7549eb95cb57fcfddb9f492b0c9dffa57465ae33069e0a287d3fd77ad01034"
+      },
+      "raw": 0,
+      "masked": 0,
+      "frame": "0x58",
+      "patch": "--- a/app/client/line2d.cpp\n+++ b/app/client/line2d.cpp\n@@ -12,16 +12,16 @@\n }\n \n // @0x6DFA50\n-// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+\n void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)\n {\n-\tVector2 start(from.X * 2 - 1, 1 - from.Y * 2);\n-\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n+\tfloat x0 = (float)(from.X * 2.0f - 1.0f);\t// NAME 2 builder: start X in view space\n+\tfloat y0 = (float)(1.0f - from.Y * 2.0f);\t// NAME 2 builder: start Y in view space\n+\tfloat x1 = (float)(to.X * 2.0f - 1.0f);\t// NAME 2 builder: end X in view space\n+\tfloat y1 = (float)(1.0f - to.Y * 2.0f);\t// NAME 2 builder: end Y in view space\n \n-\tfloat dx = end.X - start.X;\n-\tfloat adx = (float)fabs(dx);\n-\tfloat dy = end.Y - start.Y;\n-\tfloat ady = (float)fabs(dy);\n+\tfloat adx = (float)fabs(x1 - x0);\t// NAME 2 builder: absolute X difference\n+\tfloat ady = (float)fabs(y1 - y0);\t// NAME 2 builder: absolute Y difference\n \tfloat length = (float)sqrt(ady * ady + adx * adx);\n \n \tfloat thickness;\n@@ -37,7 +37,8 @@\n \t\t\tthickness = (width / h * ady) / (ady + adx) + (width / w * adx) / (ady + adx);\n \t\t}\n \t} else {\n-\t\tGet_Vertex(1, thickness, width, width);\n+\t\tfloat unused_coord;\t// NAME 2 builder: Get_Vertex also writes Y and Z\n+\t\tGet_Vertex(1, thickness, unused_coord, unused_coord);\n \t}\n \n \tMove_Vertex(0, -thickness, 0, 0);\n@@ -47,9 +48,9 @@\n \n \tMatrix3D tm;\n \ttm.Make_Identity();\n-\ttm.Rotate_Z((float)-atan2(dx, dy));\n-\ttm[0][3] = start.X;\n-\ttm[1][3] = start.Y;\n+\ttm.Rotate_Z((float)-atan2(x1 - x0, y1 - y0));\n+\ttm[0][3] = x0;\n+\ttm[1][3] = y0;\n \ttm[2][3] = 0;\n \tSet_Transform(tm);\n \tSet_Dirty();\n"
+    }
+  ]
+}
