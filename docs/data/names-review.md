@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13981 | 2927 |
+| 2 | one namer's description of what it is or does | 13985 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4204 |
 
 ## For review (score 3 and below)
@@ -10872,22 +10872,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61F690` | `app/client/ui_ship_cust.cpp:725` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_ship_cust.cpp:727` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_ship_cust.cpp:729` | untagged neutral name |
-| 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.cpp:772` | untagged neutral name |
-| 1 | `Unknown_496AE0` | `app/client/ui_ship_cust.cpp:775` | untagged neutral name |
-| 1 | `Unknown_621790` | `app/client/ui_ship_cust.cpp:807` | untagged neutral name |
-| 1 | `Unknown054` | `app/client/ui_ship_cust.cpp:808` | untagged neutral name |
-| 1 | `Unknown_7C` | `app/client/ui_ship_cust.cpp:810` | untagged neutral name |
-| 1 | `Unknown_84` | `app/client/ui_ship_cust.cpp:812` | untagged neutral name |
-| 1 | `Unknown_6211D0` | `app/client/ui_ship_cust.cpp:821` | untagged neutral name |
-| 1 | `Unknown_621390` | `app/client/ui_ship_cust.cpp:828` | untagged neutral name |
-| 1 | `Unknown08` | `app/client/ui_ship_cust.cpp:840` | untagged neutral name |
-| 1 | `Unknown65` | `app/client/ui_ship_cust.cpp:842` | untagged neutral name |
-| 1 | `Unknown_42ECF0` | `app/client/ui_ship_cust.cpp:847` | untagged neutral name |
-| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.cpp:863` | untagged neutral name |
-| 1 | `robj` | `app/client/ui_ship_cust.cpp:864` | neutral: restates the type |
-| 1 | `Unknown_496C00` | `app/client/ui_ship_cust.cpp:864` | untagged neutral name |
-| 1 | `Unknown_61B510` | `app/client/ui_ship_cust.cpp:865` | untagged neutral name |
-| 1 | `Unknown_61D180` | `app/client/ui_ship_cust.cpp:882` | untagged neutral name |
+| 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.cpp:777` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/ui_ship_cust.cpp:780` | untagged neutral name |
+| 1 | `Unknown_621790` | `app/client/ui_ship_cust.cpp:812` | untagged neutral name |
+| 1 | `Unknown054` | `app/client/ui_ship_cust.cpp:813` | untagged neutral name |
+| 1 | `Unknown_7C` | `app/client/ui_ship_cust.cpp:815` | untagged neutral name |
+| 1 | `Unknown_84` | `app/client/ui_ship_cust.cpp:817` | untagged neutral name |
+| 1 | `Unknown_6211D0` | `app/client/ui_ship_cust.cpp:826` | untagged neutral name |
+| 1 | `Unknown_621390` | `app/client/ui_ship_cust.cpp:833` | untagged neutral name |
+| 1 | `Unknown08` | `app/client/ui_ship_cust.cpp:845` | untagged neutral name |
+| 1 | `Unknown65` | `app/client/ui_ship_cust.cpp:847` | untagged neutral name |
+| 1 | `Unknown_42ECF0` | `app/client/ui_ship_cust.cpp:852` | untagged neutral name |
+| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.cpp:868` | untagged neutral name |
+| 1 | `robj` | `app/client/ui_ship_cust.cpp:869` | neutral: restates the type |
+| 1 | `Unknown_496C00` | `app/client/ui_ship_cust.cpp:869` | untagged neutral name |
+| 1 | `Unknown_61B510` | `app/client/ui_ship_cust.cpp:870` | untagged neutral name |
+| 1 | `Unknown_61D180` | `app/client/ui_ship_cust.cpp:887` | untagged neutral name |
 | 1 | `Unknown_61B760` | `app/client/ui_ship_cust.cpp:1098` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ui_ship_cust.cpp:1109` | untagged neutral name |
 | 1 | `Unknown_671300Class` | `app/client/ui_ship_cust.cpp:1110` | untagged neutral name |
@@ -22994,7 +22994,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Mesh` | `app/client/ui_ship_cust.cpp:113` | builder: parameter of Unknown_B894A0 |
 | 2 | `Strings` | `app/client/ui_ship_cust.cpp:113` | builder: parameter of Unknown_B894A0 |
 | 2 | `text` | `app/client/ui_ship_cust.cpp:415` | builder |
-| 2 | `button` | `app/client/ui_ship_cust.cpp:776` | builder |
+| 2 | `font` | `app/client/ui_ship_cust.cpp:765` | builder |
+| 2 | `hidden` | `app/client/ui_ship_cust.cpp:767` | builder |
+| 2 | `shown` | `app/client/ui_ship_cust.cpp:768` | builder |
+| 2 | `was_hidden` | `app/client/ui_ship_cust.cpp:769` | builder |
+| 2 | `button` | `app/client/ui_ship_cust.cpp:781` | builder |
 | 2 | `found` | `app/client/ui_ship_cust.cpp:1156` | builder: device (D302): dead-store, holds 0x61BAC0; set, never read (D130): as ui_shipcust.cpp's 0x6259C0, its weight keeps 0x61BAC0, which inlines this loop, calling _Inc out of line as the client does |
 | 2 | `style` | `app/client/ui_ship_cust.cpp:1330` | builder |
 | 2 | `for` | `app/client/ui_ship_cust.cpp:2022` | builder |
@@ -33825,7 +33829,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `NarratorOutroRunning` | `app/client/ui_shard.h:56` | agree qwen+sonnet; was UnknownD3 |
 | 3 | `HullStyleNames` | `app/client/ui_ship_cust.cpp:118` | agree qwen+sonnet; was Unknown_B894C0: neutral (D10) |
 | 3 | `WingStyleNames` | `app/client/ui_ship_cust.cpp:119` | agree qwen+sonnet; was Unknown_B894CC: neutral (D10) |
-| 3 | `uv` | `app/client/ui_ship_cust.cpp:861` | agree qwen+sonnet |
+| 3 | `uv` | `app/client/ui_ship_cust.cpp:866` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_ship_cust.cpp:2024` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_ship_cust.cpp:2047` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_ship_cust.cpp:2149` | agree qwen+sonnet |
