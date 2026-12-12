@@ -1221,18 +1221,17 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	}
 }
 
-// NOT EXACT 0x472F80: literal (13 masked rows: the direction loop's x87 stack, the client copies nz and ny where ours copies w.Y and exchanges w.X; attempts.csv 0x472F80)
+// 0x472F80. The normal's X component has its own local for the cross product and the sky sum.
 void LandClass::Compute_Sky_Light(unsigned char *red, unsigned char *green, unsigned char *blue,
 	unsigned char *horizons, unsigned char normal, const Vector3 &color)
 {
 	// 1 / sin(67.5), 1 / sin(22.5) degrees: per direction 2..5, the step's length over the cell
-	float scales[4] = { 1.0823922f, 2.613126f, 2.613126f, 1.0823922f };
-	const Vector3 &n = NormalTable[normal];
-	float nx = n.X;
-	float ny = n.Y;
-	float nz = n.Z;
+	float scales[4] = { 1.0823922f, 2.613126f, 2.613126f, 1.0823922f };	// NAME 2 builder
+	Vector3 n = NormalTable[normal];	// NAME 2 builder
+	float nx = n.X;	// NAME 2 builder
+
 	// the caller's codes into LandDirection order: 0 is +x (the horizon at +0x1EC), 4 is -x (+0x1E8)
-	unsigned char dirs[8];
+	unsigned char dirs[8];	// NAME 2 builder
 	dirs[0] = horizons[1];
 	dirs[1] = horizons[5];
 	dirs[2] = horizons[3];
@@ -1242,44 +1241,45 @@ void LandClass::Compute_Sky_Light(unsigned char *red, unsigned char *green, unsi
 	dirs[6] = horizons[2];
 	dirs[7] = horizons[7];
 	// the vertex's own slope raises the horizon on the side it faces away from
-	int i;
+	int i;	// NAME 1 neutral
 	for (i = 0; i < 4; i++) {
-		Vector3 w(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);
-		Vector3 c(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);
-		float d = c.Z;
-		int dir = i;
-		if (d <= 0.0f) {
+		Vector3 direction(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);	// NAME 2 builder
+		Vector3 cross(n.Z * direction.Y, 0.0f, direction.X * n.Y - direction.Y * nx);	// NAME 2 builder
+		float vertical = cross.Z;	// NAME 2 builder
+		int dir = i;	// NAME 2 builder
+		if (vertical <= 0.0f) {
 			dir = i + 4;
 		}
-		float t = (float)fabs(d) / ((float)fabs(c.X) * scales[i]);
-		unsigned char code = Pack_Slope8(t);
+		float rise = fabs(vertical);	// NAME 2 builder
+		float run = fabs(cross.X) * scales[i];	// NAME 2 builder
+		float slope = rise / run;	// NAME 2 builder
+		unsigned char code = Pack_Slope8(slope);	// NAME 2 builder
 		dirs[dir] = (dirs[dir] > code) ? dirs[dir] : code;
 	}
+
 	// the sky seen over the eight horizons, cosine-weighted by the normal
-	float sx = 0.0f;
-	float sy = 0.0f;
-	float sz = 0.0f;
+	Vector3 sum(0.0f, 0.0f, 0.0f);	// NAME 2 builder
 	for (i = 0; i < 8; i++) {
-		const Vector3 &h = LandHorizonTable[i][dirs[i]];
-		sx += h.X;
-		sy += h.Y;
-		sz += h.Z;
+		const Vector3 &horizon = LandHorizonTable[i][dirs[i]];	// NAME 2 builder
+		sum += horizon;
 	}
-	float sky = sx * nx + (sy * ny + sz * nz);	// the client adds y and z first
+	float sky = sum.Y * n.Y;	// NAME 2 builder
+	sky += sum.Z * n.Z;
+	sky += sum.X * nx;
 	// bounced light: the share grows with the ground's colour where the sky is hidden
-	float r = sky / (1.0f - (1.0f - sky) * color.X);	// floats, not Vector3: a Vector3 grows the frame past the client's 0x24 (0x472F80)  // NAME 2 builder
-	float g = sky / (1.0f - (1.0f - sky) * color.Y);
-	float b = sky / (1.0f - (1.0f - sky) * color.Z);
+	float r = sky / (1.0f - (1.0f - sky) * color.X);	// NAME 2 builder
+	float g = sky / (1.0f - (1.0f - sky) * color.Y);	// NAME 2 builder
+	float b = sky / (1.0f - (1.0f - sky) * color.Z);	// NAME 2 builder
 	// at least 1 / 512 (a double), then 0..1 to a byte as 256 x - 1: the low byte of x + 32768 as a float
-	float mr = r > 0.00195314 ? r : 0.00195314;
-	float mg = g > 0.00195314 ? g : 0.00195314;
-	float mb = b > 0.00195314 ? b : 0.00195314;
-	float fr = mr + 32768.0f;
-	*red = (unsigned char)(*(unsigned char *)&fr - 1);
-	float fg = mg + 32768.0f;
-	*green = (unsigned char)(*(unsigned char *)&fg - 1);
-	float fb = mb + 32768.0f;
-	*blue = (unsigned char)(*(unsigned char *)&fb - 1);
+	float clamped_r = r > 0.00195314 ? r : 0.00195314;	// NAME 2 builder
+	float clamped_g = g > 0.00195314 ? g : 0.00195314;	// NAME 2 builder
+	float clamped_b = b > 0.00195314 ? b : 0.00195314;	// NAME 2 builder
+	float packed_r = clamped_r + 32768.0f;	// NAME 2 builder
+	float packed_g = clamped_g + 32768.0f;	// NAME 2 builder
+	float packed_b = clamped_b + 32768.0f;	// NAME 2 builder
+	*red = (unsigned char)(*(unsigned char *)&packed_r - 1);
+	*green = (unsigned char)(*(unsigned char *)&packed_g - 1);
+	*blue = (unsigned char)(*(unsigned char *)&packed_b - 1);
 }
 
 
