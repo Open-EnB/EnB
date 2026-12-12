@@ -1,0 +1,32 @@
+HYPOTHESIS = ('FC2 b1 on 0x7AD090: measure the dead AGY FC2 WIP (base: Peek_RObj() + Get_Line() reference + line->Peek_Scene, '
+              'FontSys::Change_Color as component stores) part by part against the run head (head_all), to keep only what cuts')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderGateClass::Unknown_7AD090'
+ADDRESS = 0x7AD090
+
+FS = 'app/client/fontsys.h'
+CC_WIP = '{ CurrentColor.Color = color; TargetColor.Color = CurrentColor.Color; TargetColor.Alpha = CurrentColor.Alpha; }'
+CC_HEAD = '{ CurrentColor.Color = color; TargetColor = CurrentColor; }'
+FS_HEAD = (FS, CC_WIP, CC_HEAD)
+
+GM = 'app/client/galaxy_map_render.cpp'
+L_WIP = '\tRenderObjClass *robj = Peek_RObj(); RefCountPtr<GalaxyMapLineRObj> &line = Get_Line();'
+L_HEAD = '\tGalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();'
+L_NOP_GL = '\tRefCountPtr<GalaxyMapLineRObj> &line = Get_Line();'
+L_P_CAST = '\tRenderObjClass *robj = Peek_RObj(); GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();'
+S_WIP = '{ name->Add(line->Peek_Scene()); }'
+S_HEAD = '{ SceneClass *scene = Line->Peek_Scene(); name->Add(scene); }'
+
+def g(a, b):
+    return (GM, a, b)
+
+FORMS = {
+    'head_all': [FS_HEAD, g(L_WIP, L_HEAD), g(S_WIP, S_HEAD)],
+    'gm_head_fs_wip': [g(L_WIP, L_HEAD), g(S_WIP, S_HEAD)],
+    'gm_wip_fs_head': [FS_HEAD],
+    'noP_fs_wip': [g(L_WIP, L_NOP_GL)],
+    'pcast_fs_wip': [g(L_WIP, L_P_CAST)],
+    'pcast_headscene_fs_wip': [g(L_WIP, L_P_CAST), g(S_WIP, S_HEAD)],
+    'pcast_headscene_fs_head': [FS_HEAD, g(L_WIP, L_P_CAST), g(S_WIP, S_HEAD)],
+    'head_noscene_fs_wip': [g(L_WIP, L_HEAD)],
+}
