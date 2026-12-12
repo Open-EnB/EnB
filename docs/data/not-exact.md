@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-85 entries in 63 files.
+82 entries in 62 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -37,7 +37,6 @@ edit the comments in the code, not this file.
 | `app/client/nav_list_line_draw.cpp:48` | `NavListLineDrawClass::Set_Path` | marker | NOT EXACT: (masked 45, attempts.py 0x7B99C0; 1 with two dead Lines.end() after Clear(), removed under D302: they sent Scene = NULL 0x7BA340 out of line as the client): the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe) @0x7B99C0 |
 | `app/client/pdaint.cpp:747` | `PDAInterface::Unknown_695FE0` | mention | NOT EXACT: block order (the client puts the off branch's own return first: 0.59)) |
 | `app/client/sbase_info.cpp:8` | `StarbaseNPCClass::StarbaseNPCClass` | mention | NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
-| `app/client/sclient.cpp:2312` | `Unknown_Delete_Records` | marker | NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls; left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides), and the spare budget inlines hashtable::clear here (the client calls 0x757700... |
 | `app/client/sclient.cpp:3245` | `SpaceClientClass::Unknown_749590` | marker | NOT EXACT: order-only (explain.py): 296 instructions as the client's; `buffer + skip` and the EH state are scheduled after the vector's members (the client computes buffer + skip first); a rest local before the vector gives the client's order but swaps text / skip between ebp / ebx 0x749590 (0x74ABC0): '/tell <player> <message>' ('/t'): the avatar's chat stream and the line to the server |
 | `app/client/ship_pip.cpp:459` | `ShipPIPClass::Action` | marker | NOT EXACT: res 16 (raw 16); both Translates are the client's (the first through the three-float overload, as 0x80CE10); remaining: eax vs ecx at 4 Unknown_80E7D0() sites @0x80D5E0 |
 | `app/client/skill_data_peek.cpp:149` | `SkillDataPeekClass::Get_Affiliations` | marker | NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return) 0x6A5730 |
@@ -68,7 +67,6 @@ edit the comments in the code, not this file.
 | `app/client/unknown_7979a0.cpp:285` | `WarpCameraControllerClass::Unknown_7987F0` | mention | NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2). 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order. |
 | `app/client/unknown_79c8e0.cpp:20` | `WarpCameraModuleClass::Update_Camera` | marker | NOT EXACT: shape (14 masked rows, raw 157, was 16/165: tm * Vector3(1,0,0) fixes r2 Length2 (x^2+z^2)+y^2 and named dot cuts r6 6->4; left: first product after Inv_Sqrt in r3/r8/r9, r5 Cross_Product(dir,x) order, r6 Dot_Product order, r7 store schedule; attempts.csv) |
 | `app/client/unknown_phoneme.cpp:201` | `Unknown_791310Class::Unknown_7917B0` | marker | NOT EXACT: shape, register (explain.py: 4 masked rows; behaviour the client's, FN 2026-12-04; First and Count loaded into the other registers; 6 index forms tried) |
-| `app/client/view.cpp:29` | `ViewClass::ViewClass` | mention | NOT EXACT (D64): not byte-exact (attempts.py show 0x6B4480); the input dispatcher (0x18 bytes) to +0x04 |
 | `app/common/target_generator_summary.cpp:92` | `String_To_Value` | marker | NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop) |
 | `app/input/unknown_42f360.cpp:15` | `InputUnknownAE71D0Class::Handle_Event` | marker | NOT EXACT (0.49, attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/attrib_dir.cpp:690` | `AttributeInfo::Notify` | marker | NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /increment... |
