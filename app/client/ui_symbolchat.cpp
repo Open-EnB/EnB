@@ -170,7 +170,7 @@ void SymbolChatInterface::Unknown_64A9B0()
 				option->Window = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_OPTION", 1));
 				Sections[category]->Add_Object(option->Window.Peek(), i + 1);
 				option->Text = Create_NEW(new Unknown51C800Class(text.Peek(), 6));
-				option->Window->Add_Object(option->Text.Peek(), 0);
+				option->Window->Add_Object((DynamicWindowElement *)option->Text.Peek(), 0);
 				option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3, false);
 				Unknown64.Unknown_6870E0(option->Gadget, count + 1, View, true, true);
 				option->Gadget->Set_Sort_Order(-1);

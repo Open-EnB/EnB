@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 14033 | 2928 |
+| 3 | two models agree, and the name follows the conventions | 6007 | 25 |
+| 2 | one namer's description of what it is or does | 14037 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16188 | 4203 |
 
 ## For review (score 3 and below)
@@ -20049,6 +20049,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `wanted_on_starmap` | `app/client/radar_system.cpp:181` | builder; was label |
 | 2 | `show_starmap` | `app/client/radar_system.cpp:182` | builder |
 | 2 | `sdata` | `app/client/radar_system.cpp:183` | builder: as the client's rdata |
+| 2 | `gdata` | `app/client/radar_system.cpp:302` | builder |
+| 2 | `gdata` | `app/client/radar_system.cpp:332` | builder |
 | 2 | `data_cache` | `app/client/radar_system.cpp:534` | builder: parameter of RadarSystemClass::Unknown_7BDD50 |
 | 2 | `scene` | `app/client/radar_system.cpp:534` | builder: parameter of RadarSystemClass::Unknown_7BDD50 |
 | 2 | `radar_system.h` | `app/client/radar_system.h:16` | d24: header name assumed from the client's radar_system.cpp |
@@ -20060,6 +20062,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `gutter` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
 | 2 | `starmap` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
 | 2 | `scene` | `app/client/radar_system.h:52` | builder: parameter of Unknown_7BCA70 |
+| 2 | `Get_Next_Gutter_Object` | `app/client/radar_system.h:54` | builder: what it does (Get_Gutter_Data, Is_In_Scene); was Get_Next_Starmap_Object |
+| 2 | `Get_Previous_Gutter_Object` | `app/client/radar_system.h:55` | builder: what it does (Get_Gutter_Data, Is_In_Scene); was Get_Previous_Starmap_Object |
 | 2 | `hover` | `app/client/radar_system.h:56` | builder: parameter of Set_Hover |
 | 2 | `scene` | `app/client/radar_system.h:59` | builder: parameter of Unknown_7BDD50 |
 | 2 | `Hover` | `app/client/radar_system.h:62` | 0x7BD860 sets it |
@@ -32131,8 +32135,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Target` | `app/client/radar_system.h:48` | agree qwen+sonnet; was Unknown_7BD6E0: what 0x512400 passes |
 | 3 | `Clear_Paths` | `app/client/radar_system.h:49` | agree qwen+sonnet; was Unknown_7BCA40: never read |
 | 3 | `Get_Target_Path` | `app/client/radar_system.h:51` | agree qwen+sonnet; was Unknown_7BD960 |
-| 3 | `Get_Next_Starmap_Object` | `app/client/radar_system.h:54` | agree qwen+sonnet; was Unknown_7BD4C0 |
-| 3 | `Get_Previous_Starmap_Object` | `app/client/radar_system.h:55` | agree qwen+sonnet; was Unknown_7BD5D0 |
 | 3 | `Set_Hover` | `app/client/radar_system.h:56` | agree qwen+sonnet; was Unknown_7BD860: what it sets |
 | 3 | `Should_Show_In_Gutter` | `app/client/radar_system.h:57` | agree qwen+sonnet; was Unknown_7BDBF0: as the gutter's Update |
 | 3 | `data_cache` | `app/client/radar_system.h:57` | agree: parameter of Should_Show_In_Gutter |

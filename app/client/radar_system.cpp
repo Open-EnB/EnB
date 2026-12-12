@@ -264,7 +264,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 }
 
 // @0x7BD4C0
-ClientObjectClass *RadarSystemClass::Get_Next_Starmap_Object()
+ClientObjectClass *RadarSystemClass::Get_Next_Gutter_Object()
 {
 	HashNodeClass<ClientObjectClass *> *node;
 	if (Target) {
@@ -299,8 +299,8 @@ ClientObjectClass *RadarSystemClass::Get_Next_Starmap_Object()
 
 
 		FAIL_IF(!co) return(NULL);
-		StarmapDataClass *sdata = Get_Starmap_Data(co, false);
-		if (sdata && sdata->Is_In_Scene()) {
+		GutterDataClass *gdata = Get_Gutter_Data(co, false);	// NAME 2 builder
+		if (gdata && gdata->Is_In_Scene()) {
 			return(co);
 		}
 		node = node->Next_Valid();
@@ -309,7 +309,7 @@ ClientObjectClass *RadarSystemClass::Get_Next_Starmap_Object()
 }
 
 // @0x7BD5D0
-ClientObjectClass *RadarSystemClass::Get_Previous_Starmap_Object()
+ClientObjectClass *RadarSystemClass::Get_Previous_Gutter_Object()
 {
 	HashNodeClass<ClientObjectClass *> *node;
 	if (Target) {
@@ -329,8 +329,8 @@ ClientObjectClass *RadarSystemClass::Get_Previous_Starmap_Object()
 
 
 		FAIL_IF(!co) return(NULL);
-		StarmapDataClass *sdata = Get_Starmap_Data(co, false);
-		if (sdata && sdata->Is_In_Scene()) {
+		GutterDataClass *gdata = Get_Gutter_Data(co, false);	// NAME 2 builder
+		if (gdata && gdata->Is_In_Scene()) {
 			return(co);
 		}
 		node = node->Prev_Valid();
