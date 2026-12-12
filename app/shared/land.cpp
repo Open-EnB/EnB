@@ -399,22 +399,19 @@ LandClass::~LandClass(void)
 	Unknown_466F10();
 }
 
-// NOT EXACT 0x46AA40: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second
-// neighbour ecx / edx are swapped, in the third the client keeps cell.I in ebp across the push). A std::queue and the
-// patches indexed at each use give the client's frame 0x7C and inlining: the seed push_back 0x46BF70 out of line, the
-// queue's first iterator constructor called and the second inlined, _Freefront inlined (attempts.csv 0x46AA40)
 void LandClass::Limit_Levels(int x, int y)
 {
-	std::queue<Vector2i> queue;
+	std::queue<Vector2i> queue;	// NAME 2 builder
 	queue.push(Vector2i(x, y));
-	Vector2i next;
+	Vector2i next;	// NAME 2 builder
+	unsigned int next_level;	// NAME 2 builder
 	while (!queue.empty()) {
-		Vector2i &cell = queue.front();
+		Vector2i &cell = queue.front();	// NAME 2 builder
 		if (Patches[cell.J * GridWidth + cell.I]->Visited) {
 			queue.pop();
 		} else {
 			Patches[cell.J * GridWidth + cell.I]->Visited = true;
-			unsigned int level = Patches[cell.J * GridWidth + cell.I]->Level + 1;
+			unsigned int level = Patches[cell.J * GridWidth + cell.I]->Level + 1;	// NAME 2 builder
 			if (level > 4) {
 				level = 4;
 			}
@@ -422,14 +419,16 @@ void LandClass::Limit_Levels(int x, int y)
 			next.I = cell.I + 1;
 			if (next.I < GridWidth && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
 			next.I = cell.I - 1;
 			if (next.I >= 0 && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
@@ -437,14 +436,16 @@ void LandClass::Limit_Levels(int x, int y)
 			next.J = cell.J + 1;
 			if (next.J < GridWidth && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
 			next.J = cell.J - 1;
 			if (next.J >= 0 && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
