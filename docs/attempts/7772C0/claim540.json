@@ -1,0 +1,59 @@
+{
+  "claim": 540,
+  "function": "HTMLViewer::Hit_Test",
+  "address": "0x7772C0",
+  "file": "app/client/html/htmlview.cpp",
+  "master": "64fccf8d8be3cd5f82a511fec1a4d3f1b9b7ace3",
+  "master_source_sha256": "bc2966b1d8c2d5391b55913ff71f56eef438518a751e7b4c7fe5ac4e1a9d41bd",
+  "replay": "Each input is a separate VC6 SP4 experiment. Start at master or the earlier input named by from_input. Apply the decoded patch with patch -p1 --fuzz=0 and check source_sha256. Code section hashes precede relocation. Raw and masked are explain residue counts.",
+  "examples": [
+    {
+      "input": "early",
+      "from_input": "master",
+      "note": "A local for the parsed font color alone moves the labels by one.",
+      "source_sha256": "e9f3228cae03a2ed5a744b21231fe0f842d23c51b5b250239a993747e701cf68",
+      "frame": "8",
+      "code_bytes": 262,
+      "raw": 2,
+      "masked": 2,
+      "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+      "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -553,5 +553,5 @@\n \t\t\t\t\t\tblock->Set_Style(\"Font.BaseSize\", value.get());\n \t\t\t\t\t} else if (strcmp(key.get(), \"color\") == 0) {\n-\t\t\t\t\t\tchar *end = NULL; sprintf(buffer, \"%d\", Get_Colorref(value, &end));  // NAME 2 builder\n+\t\t\t\t\t\tchar *end = NULL; const COLORREF color = Get_Colorref(value, &end); sprintf(buffer, \"%d\", color);  // NAME 2 builder\n \t\t\t\t\t\tblock->Set_Style(\"Font.Colorref\", buffer);\n \t\t\t\t\t}\n"
+    },
+    {
+      "input": "asm-color-base",
+      "from_input": "master",
+      "note": "The shared Text and LI color fallback alone moves the labels by nine. Listing control only.",
+      "source_sha256": "549becc24ba5bd35520bbe0371a669bf774e049eb58b80a1d8476f476756dba6",
+      "frame": "8",
+      "code_bytes": 262,
+      "raw": 2,
+      "masked": 2,
+      "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+      "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -445,12 +445,12 @@\n \n \n-\n-\n-\n-\n-\n-\n-\n-\n+static inline COLORREF Get_Text_Color(HtmlBlockClass *block, HtmlItemStruct *item)\n+{\n+\tCOLORREF color = 0;\n+\tchar *value = item->Attributes.Get(\"Font.Colorref\");\n+\tif (value != NULL || (value = block->Get_Attribute(\"TextColorref\")) != NULL)\n+\t\tcolor = atol(value);\n+\treturn color;\n+}\n \n static int TableDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F0, counted up by <table>, down by </table>; nothing reads it\n@@ -1343,8 +1343,5 @@\n \t\tchar *text = item->Attributes.Get(\"Text\");\n \t\tHDC hdc = Surf->GetDC();\n-\t\tCOLORREF color = 0;\n-\t\tchar *value = item->Attributes.Get(\"Font.Colorref\");\n-\t\tif (value != NULL || (value = block->Get_Attribute(\"TextColorref\")) != NULL)\n-\t\t\tcolor = atol(value);\n+\t\tCOLORREF color = Get_Text_Color(block, item);\n \t\tint flags = 0;\n \t\tif (item->Attributes.Get(\"Anchor.HREF\") != NULL) {\n@@ -1418,8 +1415,5 @@\n \t} else if (strcmp(type, \"LI\") == 0) {\n \t\tHDC hdc = Surf->GetDC();\n-\t\tCOLORREF color = 0;\n-\t\tchar *value = item->Attributes.Get(\"Font.Colorref\");\n-\t\tif (value != NULL || (value = block->Get_Attribute(\"TextColorref\")) != NULL)\n-\t\t\tcolor = atol(value);\n+\t\tCOLORREF color = Get_Text_Color(block, item);\n \t\tHBRUSH brush = CreateSolidBrush(color);\n \t\tRECT rect;\n"
+    },
+    {
+      "input": "tcolor-setup",
+      "from_input": "asm-color-base",
+      "note": "Both changes together restore index before viewer at the loop head.",
+      "source_sha256": "2de6c34767b0f245abddeb16b2faaa5c2fc9ed983c76617b000b64e973801704",
+      "frame": "8",
+      "code_bytes": 262,
+      "raw": 0,
+      "masked": 0,
+      "code_section_sha256": "f0d67f901a786774615b840e6ea31003114559db41c12b2e61284f6eafd9ede8",
+      "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -465,6 +465,4 @@\n \n \n-\n-\n // NOT EXACT: 0x7710D0, 42 masked / 8 regs in 6 <img> regions (0x7743FC-0x774635: this stays in edi instead of splitting to esi before Find_Link_By_Name); 447/453 regions, 452 calls, and frame 0x284 exact. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)\n@@ -553,5 +551,7 @@\n \t\t\t\t\t\tblock->Set_Style(\"Font.BaseSize\", value.get());\n \t\t\t\t\t} else if (strcmp(key.get(), \"color\") == 0) {\n-\t\t\t\t\t\tchar *end = NULL; sprintf(buffer, \"%d\", Get_Colorref(value, &end));  // NAME 2 builder\n+\t\t\t\t\t\tchar *end = NULL;  // NAME 2 builder\n+\t\t\t\t\t\tCOLORREF color = Get_Colorref(value, &end);  // NAME 2 builder\n+\t\t\t\t\t\tsprintf(buffer, \"%d\", color);\n \t\t\t\t\t\tblock->Set_Style(\"Font.Colorref\", buffer);\n \t\t\t\t\t}\n"
+    },
+    {
+      "input": "hit-alias",
+      "from_input": "tcolor-setup",
+      "note": "First source commit with declaration evidence. Only Hit_Test changes code.",
+      "source_sha256": "77e9132a69de963e597eba4dfa34f0daa00a8fe3ccc3d7109c4ea9a04afa94ea",
+      "frame": "8",
+      "code_bytes": 262,
+      "raw": 0,
+      "masked": 0,
+      "code_section_sha256": "f0d67f901a786774615b840e6ea31003114559db41c12b2e61284f6eafd9ede8",
+      "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -445,8 +445,8 @@\n \n \n-static inline COLORREF Get_Text_Color(HtmlBlockClass *block, HtmlItemStruct *item)\n-{\n-\tCOLORREF color = 0;\n-\tchar *value = item->Attributes.Get(\"Font.Colorref\");\n+static inline COLORREF Get_Text_Color(HtmlBlockClass *block, HtmlItemStruct *item)  // device (D302): inline-helper, holds 0x7772C0  // NAME 2 builder [block 2, item 2]\n+{\n+\tCOLORREF color = 0;  // NAME 2 builder\n+\tchar *value = item->Attributes.Get(\"Font.Colorref\");  // NAME 2 builder: item override or block default\n \tif (value != NULL || (value = block->Get_Attribute(\"TextColorref\")) != NULL)\n \t\tcolor = atol(value);\n@@ -1343,5 +1343,5 @@\n \t\tchar *text = item->Attributes.Get(\"Text\");\n \t\tHDC hdc = Surf->GetDC();\n-\t\tCOLORREF color = Get_Text_Color(block, item);\n+\t\tCOLORREF color = Get_Text_Color(block, item);  // NAME 2 builder\n \t\tint flags = 0;\n \t\tif (item->Attributes.Get(\"Anchor.HREF\") != NULL) {\n@@ -1415,5 +1415,5 @@\n \t} else if (strcmp(type, \"LI\") == 0) {\n \t\tHDC hdc = Surf->GetDC();\n-\t\tCOLORREF color = Get_Text_Color(block, item);\n+\t\tCOLORREF color = Get_Text_Color(block, item);  // NAME 2 builder\n \t\tHBRUSH brush = CreateSolidBrush(color);\n \t\tRECT rect;\n@@ -1478,5 +1478,5 @@\n }\n \n-// 0x7772C0 (byte-exact per the app ledger; was not exact when the loop top reloaded this before i, the client i first); Click's twin. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+// 0x7772C0, Click's twin. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)\n {\n@@ -1861,3 +1861,9 @@\n **\t  Clear and Open, as the client (0x770430); the implicit one is emitted after Add_Data. Its key makes 0x7772C0\n **\t  exact (+1; a prototype with an out-of-line definition gives the same order but +3, and misses it).\n+**\t* Hit_Test 0x7772C0: the client reloads the block index before the viewer at the loop head.\n+**\t  VC6 chooses their order from the symbol key of \"Anchor.HREF\", first pooled by Parse.\n+**\t  Draw_Item's Text and LI paths resolve the same colour, first Font.Colorref on the item,\n+**\t  then TextColorref on its block. Giving that code a shared helper and naming Parse's\n+**\t  <font> colour restores the key after later declaration changes. Both callers keep\n+**\t  their previous bytes. The helper and local are reconstruction choices.\n */\n"
+    }
+  ]
+}

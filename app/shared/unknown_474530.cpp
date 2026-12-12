@@ -151,8 +151,6 @@ void LandPatchClass::Init(int size, int x, int y, float detail_u, float detail_v
 	Build_Vertices(x, y, detail_u, detail_v);
 }
 
-// NOT EXACT 0x474790: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before;
-// i and xi stepped together in the for (i++, xi++: 7 -> 4 rows, SR6); attempts.csv 0x474790)
 void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v)	// NAME 2 builder [x 1, y 1, detail_u 2, detail_v 2]
 {
 	float lowest = 2.0f;	// NAME 2 builder
@@ -164,20 +162,17 @@ void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v
 		VertexBufferClass::WriteLockClass lock(VertexBuffer);	// NAME 2 builder
 		LandVertexStruct *vertex = (LandVertexStruct *)lock.Get_Vertex_Array();	// NAME 2 builder
 		for (int j = 0; j < Size; j++) {	// NAME 1 neutral
-			int xi = x;	// NAME 1 neutral
-			for (int i = 0; i < Size; i++, xi++) {	// NAME 1 neutral
+			for (int i = 0; i < Size; i++) {	// NAME 1 neutral
 				vertex->X = (float)i;
 				vertex->Y = (float)j;
-				float height = Land->Field->Get_Height_2(xi, j + y) * height_scale;	// NAME 2 builder
+				float height = Land->Field->Get_Height_2(i + x, j + y) * height_scale;	// NAME 2 builder
 				if (lowest >= height) lowest = height;
 				if (highest <= height) highest = height;
 				vertex->Z = height;
-				float v = (float)(j + y) * inv_size;	// NAME 1 neutral
-				vertex->V1 = v;
-				vertex->V2 = v * detail_v;
-				float u = (float)xi * inv_size;	// NAME 1 neutral
-				vertex->U1 = u;
-				vertex->U2 = u * detail_u;
+				vertex->U1 = (float)(i + x) * inv_size;
+				vertex->V1 = (float)(j + y) * inv_size;
+				vertex->U2 = (float)(i + x) * inv_size * detail_u;
+				vertex->V2 = (float)(j + y) * inv_size * detail_v;
 				vertex++;
 			}
 		}
