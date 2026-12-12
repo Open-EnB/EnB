@@ -328,7 +328,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 
 
 
-	ClientObjectClass *pship = Client->Get_Ship();
+	ClientObjectClass *pship = Client->Get_Ship();	// NAME 2 builder: the player's ship
 	FAIL_IF(!pship) return;
 
 	// the camera, relative to the main view's
