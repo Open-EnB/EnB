@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14037 | 2928 |
+| 2 | one namer's description of what it is or does | 14039 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16188 | 4203 |
 
 ## For review (score 3 and below)
@@ -27878,19 +27878,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child` | `app/shared/expr/expr_math_builder.h:161` | builder: child eval |
 | 2 | `left` | `app/shared/expr/expr_math_builder.h:179` | builder: left eval |
 | 2 | `right` | `app/shared/expr/expr_math_builder.h:180` | builder: right eval |
-| 2 | `token` | `app/shared/expr/expr_math_builder.h:187` | builder: operator token |
-| 2 | `token` | `app/shared/expr/expr_math_builder.h:204` | builder: leaf token |
-| 2 | `tree` | `app/shared/expr/expr_math_builder.h:222` | builder: parsed tree |
-| 2 | `visitor` | `app/shared/expr/expr_math_builder.h:230` | builder: tree visitor |
-| 2 | `collector` | `app/shared/expr/expr_math_builder.h:233` | builder: the tree's variable names |
-| 2 | `count` | `app/shared/expr/expr_math_builder.h:235` | builder: collected count |
-| 2 | `for` | `app/shared/expr/expr_math_builder.h:236` | builder: loop index |
+| 2 | `token` | `app/shared/expr/expr_math_builder.h:191` | builder: operator token |
+| 2 | `token` | `app/shared/expr/expr_math_builder.h:206` | builder: leaf token |
+| 2 | `tree` | `app/shared/expr/expr_math_builder.h:224` | builder: parsed tree |
+| 2 | `visitor` | `app/shared/expr/expr_math_builder.h:232` | builder: tree visitor |
+| 2 | `collector` | `app/shared/expr/expr_math_builder.h:235` | builder: the tree's variable names |
+| 2 | `count` | `app/shared/expr/expr_math_builder.h:237` | builder: collected count |
+| 2 | `for` | `app/shared/expr/expr_math_builder.h:238` | builder: loop index |
 | 2 | `ExprMathArithmeticOpsClass` | `app/shared/expr/expr_math_eval_impl.h:297` | builder: flag 1 |
 | 2 | `ExprMathFunctionOpsClass` | `app/shared/expr/expr_math_eval_impl.h:328` | builder: flag 0x10 |
 | 2 | `ExprMathCompareOpsClass` | `app/shared/expr/expr_math_eval_impl.h:353` | builder: flag 2 |
 | 2 | `ExprMathLogicOpsClass` | `app/shared/expr/expr_math_eval_impl.h:381` | builder: flag 8 |
 | 2 | `ExprMathBitwiseOpsClass` | `app/shared/expr/expr_math_eval_impl.h:421` | builder: flag 4 |
+| 2 | `Visit_Binary` | `app/shared/expr/expr_math_float.cpp:10` | builder: binary visitor |
 | 2 | `expr_math_float.h` | `app/shared/expr/expr_math_float.h:16` | d24: header name assumed from the client's expr_math_float.cpp |
+| 2 | `Visit_Binary` | `app/shared/expr/expr_math_int.cpp:9` | builder: binary visitor |
 | 2 | `expr_math_int.h` | `app/shared/expr/expr_math_int.h:16` | d24: header name assumed from the client's expr_math_int.cpp |
 | 2 | `expr_math_lexer.h` | `app/shared/expr/expr_math_lexer.h:13` | builder: interim header, named after expr_math_lexer_factory.cpp |
 | 2 | `TokenType` | `app/shared/expr/expr_math_lexer.h:22` | builder: the values of Type |
@@ -35614,11 +35616,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `node` | `app/shared/expr/expr_math_builder.h:159` | out-of-class order |
 | 3 | `Visit_Binary` | `app/shared/expr/expr_math_builder.h:177` | out-of-class order |
 | 3 | `node` | `app/shared/expr/expr_math_builder.h:177` | out-of-class order |
-| 3 | `Visit_Leaf` | `app/shared/expr/expr_math_builder.h:202` | out-of-class order |
-| 3 | `node` | `app/shared/expr/expr_math_builder.h:202` | out-of-class order |
-| 3 | `Build` | `app/shared/expr/expr_math_builder.h:219` | out-of-class order |
-| 3 | `source` | `app/shared/expr/expr_math_builder.h:219` | out-of-class order |
-| 3 | `names` | `app/shared/expr/expr_math_builder.h:219` | out-of-class order |
+| 3 | `Visit_Leaf` | `app/shared/expr/expr_math_builder.h:204` | out-of-class order |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:204` | out-of-class order |
+| 3 | `Build` | `app/shared/expr/expr_math_builder.h:221` | out-of-class order |
+| 3 | `source` | `app/shared/expr/expr_math_builder.h:221` | out-of-class order |
+| 3 | `names` | `app/shared/expr/expr_math_builder.h:221` | out-of-class order |
 | 3 | `~ExprMathEvalClass` | `app/shared/expr/expr_math_eval_impl.h:42` | explicit dtor order |
 | 3 | `Is_Valid` | `app/shared/expr/expr_math_lexer.h:37` | agree qwen+sonnet: type != -1 and the text differs from EmptyString |
 | 3 | `EmptyString` | `app/shared/expr/expr_math_lexer.h:41` | agree qwen+sonnet; was Invalid_Text: the default token's text |
