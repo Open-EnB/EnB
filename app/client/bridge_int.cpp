@@ -20,7 +20,7 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\shared\auth_product.h"
 #include "..\main\unknown_4441e0.h"
-
+static const float BridgeLeanScale = 50.0f;	// 0xAEEA40: the turn rates to the bridge's lean; its own .rdata after the prime list, not the shared literal  // NAME 2 builder: what it scales
 // 0xB78CD4: the mesh's camera bone for each view (a fifth, empty entry follows the four)
 static const char *CameraBoneNames[BridgeInterface::NUM_VIEWS + 1] = {	// NAME 1: what it holds
 	"cam_main",
@@ -307,7 +307,7 @@ void BridgeInterface::Set_Scene(const RefCountPtr<SceneClass> &scene)	// NAME 2 
 // One frame, while the bridge is in a scene. The camera goes onto the view's bone of the mesh (in the main view turned
 // by Yaw and Pitch, which decay unless the pointer set them this frame) and is moved by the last hit's offset; the
 // bridge model leans by the ship's turn rates, smoothed.
-// (exact; one Peek_Client() call before lean matches VC6's inline-symbol numbering for lean.Row[1][0]'s x87 products)
+// (exact; with BridgeLeanScale's symbol the plain Client->Get_Ship() gives VC6's symbol numbering for lean.Row[1][0]'s x87 products)
 //
 // 0x53BD40
 void BridgeInterface::Do_Frame(CameraClass *camera)
@@ -328,7 +328,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 
 
 
-	ClientObjectClass *pship = Peek_Client()->Get_Ship();
+	ClientObjectClass *pship = Client->Get_Ship();
 	FAIL_IF(!pship) return;
 
 	// the camera, relative to the main view's
@@ -352,7 +352,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 	// the bridge leans with the ship's turn (not while the PDA is open)
 	Vector3 turn = pship->PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 2 builder: the rotation rate now
 	if (View == VIEW_MAIN) {
-		turn *= 50.0f;
+		turn *= BridgeLeanScale;
 	} else {
 		turn.Set(0.0f, 0.0f, 0.0f);
 	}
