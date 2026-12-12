@@ -55,7 +55,7 @@ IMAGE_REL_I386_REL32 = 0x14
 
 
 # ---------------------------------------------------------------------------------------------- our objects
-def coff_edges(path):
+def coff_edges(path, names=None):
     """[(caller symbol, callee symbol, kind, offset in the caller)] of one object's code sections."""
     with open(path, 'rb') as f:
         d = f.read()
@@ -83,6 +83,8 @@ def coff_edges(path):
         i += 1 + naux
     for v in defs.values():
         v.sort()
+    if names is not None:
+        names.update(nm for k, v in defs.items() for _, nm in v)
     out = []
     for k in range(nsec):
         h = 20 + opt + 40 * k
@@ -119,7 +121,8 @@ def our_graph(objdirs):
     for od in objdirs:
         for p in sorted(glob.glob(os.path.join(od, '*.obj'))):
             try:
-                edges = coff_edges(p)
+                defined = set()
+                edges = coff_edges(p, defined)
             except (struct.error, ValueError):
                 continue
             obj = os.path.relpath(p, os.path.join(ROOT, 'build'))
@@ -128,8 +131,8 @@ def our_graph(objdirs):
             for c, n, kind, off in edges:
                 local[c][(n, kind)] += 1
                 sites[c].append((n, kind, off))
-            for c, cnt in local.items():
-                graph.setdefault(c, []).append((obj, cnt, sites[c]))
+            for c in defined | set(local):      # a copy with no edges competes too (it inlines every callee)
+                graph.setdefault(c, []).append((obj, local.get(c, collections.Counter()), sites.get(c, [])))
     return graph
 
 
@@ -155,17 +158,22 @@ def client_graph(img, starts, thunks, dec):
     g = collections.defaultdict(collections.Counter)
     text_s, text_e, _ = img.section('.text')
     nxt = {s: (fstarts[i + 1] if i + 1 < len(fstarts) else text_e) for i, s in enumerate(fstarts)}
+    relocs = [r for r in U.reloc_sites(img) if text_s <= r < text_e]
+    in_dword = {r + k for r in relocs for k in range(4)}
+    reloc_set = set(relocs)
     for s, d in dec.items():
         e = nxt.get(s, s)
+        if d.get('last'):
+            e = min(e, d['last'][1])    # the body ends at its int3 padding: an atexit helper after it has no start
         for site, tgt, m in d['branches']:
             if site >= e:
-                continue            # past a start the cached sweep did not know: the next function's
+                continue            # past the body, or past a start the cached sweep did not know
+            if site in in_dword:
+                continue            # a "branch" decoded inside a switch's jump table (a .reloc dword)
             t = thunks.get(tgt, tgt)
             if text_s <= t < text_e and not s <= t < e:
                 g[s][(t, 'rel')] += 1
-    for site in U.reloc_sites(img):
-        if not text_s <= site < text_e:
-            continue
+    for site in relocs:
         i = bisect.bisect_right(fstarts, site) - 1
         if i < 0:
             continue
@@ -175,6 +183,8 @@ def client_graph(img, starts, thunks, dec):
         except Exception:
             continue
         t = thunks.get(v, v)
+        if t in reloc_set or (t not in fset and any(t - k in reloc_set for k in range(0, 36, 4))):
+            continue                # a switch's jump table (or the byte index table after one): data, not code
         if text_s <= t < text_e and not s <= t < nxt[s] and not ehstub(img, t):
             g[s][(t, 'abs')] += 1
     return g, nxt
