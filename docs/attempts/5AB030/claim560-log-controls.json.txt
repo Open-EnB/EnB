@@ -1,0 +1,57 @@
+{
+  "address": "0x5AB030",
+  "basis": "Each patch below applies independently to the submitted source for claim #560. VC6 SP4 app build. Raw rows ignore relocations. Masked rows also ignore stack offsets.",
+  "sha256": {
+    "app/client/ui_log.cpp": "40288ae993e469fa66b8871c9684d73010061a7d5cd2db81fda237653344fd31"
+  },
+  "controls": [
+    {
+      "test": "Drop the named editor.",
+      "raw": 42,
+      "masked": 68,
+      "edits": [
+        {
+          "file": "app/client/ui_log.cpp",
+          "sha256": "744ce713e496eeef1d2522b8b4770b723bae7d6f2dfbcabcbd1cdfd18111efa4",
+          "patch": "--- a/app/client/ui_log.cpp\n+++ b/app/client/ui_log.cpp\n@@ -113,6 +113,6 @@\n \t\tGadgetClass::Set_Tooltip(Editor, \"UI_LOG\", \"DETAILS\");\n \t\tSpaceClientClass *space_client = Client->As_Space_Client();\t// NAME 2 builder: the client assigned to the log editor\n-\t\tTextEditorGadget *details_editor = Editor;\t// NAME 2 builder: the DETAILS gadget\n-\t\tdetails_editor->Client = space_client;\n+\t\tEditor->Client = space_client;\n+\n \t\tRefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(\"Entry_Field00\"));\n \t\tPageEntry = new FontSysEditGadget(this, 3, \"PAGE_EDIT_log00a\", entry.Peek(), Unknown_B08C98 | Unknown_B08CA8, 0);\n"
+        }
+      ]
+    },
+    {
+      "test": "Read the editor before the virtual client lookup. Diagnostic only.",
+      "raw": 16,
+      "masked": 16,
+      "edits": [
+        {
+          "file": "app/client/ui_log.cpp",
+          "sha256": "cf5d5c2fc66078dccfaa8e8afd7cffec9bcaca43035808080088c97ef31f4695",
+          "patch": "--- a/app/client/ui_log.cpp\n+++ b/app/client/ui_log.cpp\n@@ -112,7 +112,7 @@\n \t\tEditor = new TextEditorGadget(this, message, \"UI_LOG_FONT\", Slider, 0x400, \"\");\n \t\tGadgetClass::Set_Tooltip(Editor, \"UI_LOG\", \"DETAILS\");\n-\t\tSpaceClientClass *space_client = Client->As_Space_Client();\t// NAME 2 builder: the client assigned to the log editor\n \t\tTextEditorGadget *details_editor = Editor;\t// NAME 2 builder: the DETAILS gadget\n-\t\tdetails_editor->Client = space_client;\n+\t\tdetails_editor->Client = Client->As_Space_Client();\n+\n \t\tRefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(\"Entry_Field00\"));\n \t\tPageEntry = new FontSysEditGadget(this, 3, \"PAGE_EDIT_log00a\", entry.Peek(), Unknown_B08C98 | Unknown_B08CA8, 0);\n"
+        }
+      ]
+    },
+    {
+      "test": "Read the slider view through Get_View().",
+      "raw": 28,
+      "masked": 54,
+      "edits": [
+        {
+          "file": "app/client/ui_log.cpp",
+          "sha256": "d9d601fcc6e0437fb789ad8050555ba707cc9d532131b8bfaea77cc8d9794782",
+          "patch": "--- a/app/client/ui_log.cpp\n+++ b/app/client/ui_log.cpp\n@@ -120,5 +120,5 @@\n \t\tPageEntry->Set_Unknown58(0.95f);\n \t\tGadgetClass::Set_Tooltip(PageEntry, \"UI_LOG\", \"PAGE\");\n-\t\tUnknown64.Unknown_6870E0(Slider, 9, View, 1, 1);\n+\t\tUnknown64.Unknown_6870E0(Slider, 9, Get_View(), 1, 1);\n \t\tUnknown64.Unknown_6870E0(Editor, 7, View, 1, 1);\n \t\tUnknown64.Unknown_6870E0(PageEntry, 8, View, 1, 1);\n"
+        }
+      ]
+    },
+    {
+      "test": "Reverse the flag operands. The zero-row masked result loads 0xB08C98 before 0xB08CA8. The client loads 0xB08CA8 first.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/ui_log.cpp",
+          "sha256": "d003787ae2a30ddfa1e614d312e8ce79bfa64f0fc365f7c236cd48dbe72ff723",
+          "patch": "--- a/app/client/ui_log.cpp\n+++ b/app/client/ui_log.cpp\n@@ -116,5 +116,5 @@\n \t\tdetails_editor->Client = space_client;\n \t\tRefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(\"Entry_Field00\"));\n-\t\tPageEntry = new FontSysEditGadget(this, 3, \"PAGE_EDIT_log00a\", entry.Peek(), Unknown_B08C98 | Unknown_B08CA8, 0);\n+\t\tPageEntry = new FontSysEditGadget(this, 3, \"PAGE_EDIT_log00a\", entry.Peek(), Unknown_B08CA8 | Unknown_B08C98, 0);\n \t\tPageEntry->Set_String(\"\", 0);\n \t\tPageEntry->Set_Unknown58(0.95f);\n"
+        }
+      ]
+    }
+  ]
+}
