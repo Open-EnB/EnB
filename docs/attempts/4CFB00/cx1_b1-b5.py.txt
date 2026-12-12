@@ -1,0 +1,334 @@
+# ---- cx1_b1
+HYPOTHESIS = "CX1 b1: three early returns (client: three inline cleanups, end calls left dtor) measured to read our blocks; explicit std::string temp as Visit_Unary"
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+TOK = "\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+CB = "\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+CONST = "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+RET = "\tif (m_result == NULL) {\n\t\treturn;\n\t}\n"
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+def ret_form(tok=TOK, cb=CB, const=CONST, left_test=RET, right_test=RET, third=RET, tail=""):
+    return f("\tnode->Get_Left()->Accept(this);\n" + left_test +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + right_test +
+             "\tright = m_result;\n" + tok + cb + third +
+             "\tif (m_result->Is_Constant()) {\n" + const +
+             "\t}\n" + tail +
+             "}\n")
+
+
+FORMS = {
+    'r0_ret': ret_form(),
+    'r_str': ret_form(cb="\tm_result = m_factory->Create_Binary(std::string(token.Text.c_str()), left, right);\n"),
+}
+
+# ---- cx1_b2
+HYPOTHESIS = "CX1 b2: the client's fail 3 is the function's fall-through end (its cleanup sits right before the return label, so fail 1 / fail 2 returns cross-jump into it, fail 2 whole into fail 1) and the success path returns from inside if (m_result != NULL) { fold; return; } (its own cleanup: right inline, left called, own epilogue)"
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+TOK = "\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+CB = "\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+CONST = "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+RET = "\tif (m_result == NULL) {\n\t\treturn;\n\t}\n"
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+def ret_form(tok=TOK, cb=CB, const=CONST, left_test=RET, right_test=RET, third=RET, tail=""):
+    return f("\tnode->Get_Left()->Accept(this);\n" + left_test +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + right_test +
+             "\tright = m_result;\n" + tok + cb + third +
+             "\tif (m_result->Is_Constant()) {\n" + const +
+             "\t}\n" + tail +
+             "}\n")
+
+
+
+SUCC = ("\tif (m_result != NULL) {\n"
+        "\t\tif (m_result->Is_Constant()) {\n" + CONST.replace("\t\t", "\t\t\t", 1) +
+        "\t\t}\n"
+        "\t\treturn;\n"
+        "\t}\n")
+NEST = ("\tnode->Get_Left()->Accept(this);\n"
+        "\tif (m_result != NULL) {\n"
+        "\t\tleft = m_result;\n"
+        "\t\tnode->Get_Right()->Accept(this);\n"
+        "\t\tif (m_result != NULL) {\n"
+        "\t\t\tright = m_result;\n"
+        "\t" + TOK + "\t" + CB +
+        "\t\t\tif (m_result != NULL) {\n"
+        "\t\t\t\tif (m_result->Is_Constant()) {\n"
+        "\t\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+        "\t\t\t\t}\n"
+        "\t\t\t\treturn;\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t}\n"
+        "}\n")
+FORMS = {
+    's1_succ_ret': f("\tnode->Get_Left()->Accept(this);\n" + RET +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + RET +
+             "\tright = m_result;\n" + TOK + CB + SUCC + "}\n"),
+    's2_nest_succ_ret': f(NEST),
+    's3_succ_ret_not': f("\tnode->Get_Left()->Accept(this);\n" + "\tif (!m_result) {\n\t\treturn;\n\t}\n" +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + "\tif (!m_result) {\n\t\treturn;\n\t}\n" +
+             "\tright = m_result;\n" + TOK + CB + SUCC.replace("m_result != NULL", "m_result") + "}\n"),
+}
+
+# ---- cx1_b3
+HYPOTHESIS = "CX1 b3: the client's fail 2 merged whole into fail 1 means one return site reached twice: the right visit inside the left test, one joint if (m_result == NULL) return after it (fail 1 threads into it), then fail 3 a return"
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+TOK = "\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+CB = "\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+CONST = "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+RET = "\tif (m_result == NULL) {\n\t\treturn;\n\t}\n"
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+def ret_form(tok=TOK, cb=CB, const=CONST, left_test=RET, right_test=RET, third=RET, tail=""):
+    return f("\tnode->Get_Left()->Accept(this);\n" + left_test +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + right_test +
+             "\tright = m_result;\n" + tok + cb + third +
+             "\tif (m_result->Is_Constant()) {\n" + const +
+             "\t}\n" + tail +
+             "}\n")
+
+
+
+TAIL = ("\tright = m_result;\n" + TOK + CB + RET +
+        "\tif (m_result->Is_Constant()) {\n" + CONST + "\t}\n}\n")
+FORMS = {
+    'j1_joint': f("\tnode->Get_Left()->Accept(this);\n"
+                  "\tif (m_result != NULL) {\n"
+                  "\t\tleft = m_result;\n"
+                  "\t\tnode->Get_Right()->Accept(this);\n"
+                  "\t}\n" + RET + TAIL),
+    'j2_joint_not': f("\tnode->Get_Left()->Accept(this);\n"
+                  "\tif (m_result) {\n"
+                  "\t\tleft = m_result;\n"
+                  "\t\tnode->Get_Right()->Accept(this);\n"
+                  "\t}\n" + "\tif (!m_result) {\n\t\treturn;\n\t}\n" + TAIL),
+    'j3_joint_nest3': f("\tnode->Get_Left()->Accept(this);\n"
+                  "\tif (m_result != NULL) {\n"
+                  "\t\tleft = m_result;\n"
+                  "\t\tnode->Get_Right()->Accept(this);\n"
+                  "\t}\n" + RET +
+                  "\tright = m_result;\n" + TOK + CB +
+                  "\tif (m_result != NULL && m_result->Is_Constant()) {\n" + CONST + "\t}\n}\n"),
+}
+
+# ---- cx1_b4
+HYPOTHESIS = "CX1 b4: the client has two ret blocks (fail 3 falls into its own epilogue, fail 1 cross-jumps into fail 3, the end has the other): look for the source that gives the three-return form (r0, right inline budget) a second return block: right in an inner block, a return inside the fold, a return when not constant"
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+TOK = "\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+CB = "\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+CONST = "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+RET = "\tif (m_result == NULL) {\n\t\treturn;\n\t}\n"
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+def ret_form(tok=TOK, cb=CB, const=CONST, left_test=RET, right_test=RET, third=RET, tail=""):
+    return f("\tnode->Get_Left()->Accept(this);\n" + left_test +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + right_test +
+             "\tright = m_result;\n" + tok + cb + third +
+             "\tif (m_result->Is_Constant()) {\n" + const +
+             "\t}\n" + tail +
+             "}\n")
+
+
+
+R0 = ("\tnode->Get_Left()->Accept(this);\n" + RET +
+      "\tleft = m_result;\n"
+      "\tnode->Get_Right()->Accept(this);\n" + RET +
+      "\tright = m_result;\n" + TOK + CB + RET)
+OLD2 = ("\tPtrType left;  // NAME 2 builder: left eval\n"
+        "\tPtrType right;  // NAME 2 builder: right eval\n")
+FORMS = {
+    'k1_block': [NOP, (FILE, OLD2 + OLD, "\tPtrType left;  // NAME 2 builder: left eval\n\t{\n\tPtrType right;  // NAME 2 builder: right eval\n" + R0 +
+                  "\tif (m_result->Is_Constant()) {\n" + CONST + "\t}\n\t}\n}\n")],
+    'k4_fold_ret': f(R0 + "\tif (m_result->Is_Constant()) {\n" + CONST + "\t\treturn;\n\t}\n}\n"),
+    'k5_notconst_ret': f(R0 + "\tif (!m_result->Is_Constant()) {\n\t\treturn;\n\t}\n" + CONST.replace("\t\t", "\t", 1) + "}\n"),
+    'k6_fold_else_ret': f(R0 + "\tif (m_result->Is_Constant()) {\n" + CONST + "\t} else {\n\t\treturn;\n\t}\n}\n"),
+}
+
+# ---- cx1_b5
+HYPOTHESIS = "CX1 b5: F3 must be the first jumper to the return block (the client moves the epilogue behind F3 and F1 cross-jumps into it), so the child failures come after F3 in source: nested child visits with else-return arms"
+FILE = 'app/shared/expr/expr_math_builder.h'
+UNIT = 'app/shared/expr/expr_math_int.cpp'
+SYMBOL = 'ExprMathBuildVisitorClass<int>::Visit_Binary'
+ADDRESS = 0x4CFB00
+
+OLD = ("\tnode->Get_Left()->Accept(this);\n"
+       "\tif (m_result != NULL) {\n"
+       "\t\tleft = m_result;\n"
+       "\t\tnode->Get_Right()->Accept(this);\n"
+       "\t\tif (m_result != NULL) {\n"
+       "\t\t\tright = m_result;\n"
+       "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+       "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+       "\t\t\tif (m_result == NULL) {\n"
+       "\t\t\t\treturn;\n"
+       "\t\t\t}\n"
+       "\t\t\tif (m_result->Is_Constant()) {\n"
+       "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
+       "\t}\n"
+       "}\n")
+NOP = ('app/shared/expr/expr_math_int.h', '#include "expr_math_builder.h"\n', '#include "expr_math_builder.h"\n\n')
+
+TOK = "\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+CB = "\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+CONST = "\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+RET = "\tif (m_result == NULL) {\n\t\treturn;\n\t}\n"
+
+
+def f(new):
+    return [NOP, (FILE, OLD, new)]
+
+
+def ret_form(tok=TOK, cb=CB, const=CONST, left_test=RET, right_test=RET, third=RET, tail=""):
+    return f("\tnode->Get_Left()->Accept(this);\n" + left_test +
+             "\tleft = m_result;\n"
+             "\tnode->Get_Right()->Accept(this);\n" + right_test +
+             "\tright = m_result;\n" + tok + cb + third +
+             "\tif (m_result->Is_Constant()) {\n" + const +
+             "\t}\n" + tail +
+             "}\n")
+
+
+
+INNER = ("\t\t\tright = m_result;\n"
+         "\t\t\tconst ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token\n"
+         "\t\t\tm_result = m_factory->Create_Binary(token.Text.c_str(), left, right);\n"
+         "\t\t\tif (m_result == NULL) {\n"
+         "\t\t\t\treturn;\n"
+         "\t\t\t}\n"
+         "\t\t\tif (m_result->Is_Constant()) {\n"
+         "\t\t\t\tm_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));\n"
+         "\t\t\t}\n")
+def nest(e2, e1):
+    return f("\tnode->Get_Left()->Accept(this);\n"
+             "\tif (m_result != NULL) {\n"
+             "\t\tleft = m_result;\n"
+             "\t\tnode->Get_Right()->Accept(this);\n"
+             "\t\tif (m_result != NULL) {\n" + INNER +
+             "\t\t}" + e2 + "\n"
+             "\t}" + e1 + "\n"
+             "}\n")
+ER2 = " else {\n\t\t\treturn;\n\t\t}"
+ER1 = " else {\n\t\treturn;\n\t}"
+FORMS = {
+    'u1_else_ret_both': nest(ER2, ER1),
+    'u2_else_ret_left': nest("", ER1),
+    'u3_else_ret_right': nest(ER2, ""),
+}
+
