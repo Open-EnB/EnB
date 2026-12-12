@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13958 | 2927 |
+| 2 | one namer's description of what it is or does | 13977 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16188 | 4204 |
 
 ## For review (score 3 and below)
@@ -16039,9 +16039,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `s` | `app/shared/unknown_46c730.cpp:699` | neutral |
 | 1 | `for` | `app/shared/unknown_46c730.cpp:701` | neutral |
 | 1 | `n` | `app/shared/unknown_46c730.cpp:708` | neutral: parameter of LandClass::Quantize_Normal |
-| 1 | `i` | `app/shared/unknown_46c730.cpp:1244` | neutral |
-| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1299` | untagged neutral name |
-| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1301` | untagged neutral name |
+| 1 | `i` | `app/shared/unknown_46c730.cpp:1272` | neutral |
+| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1327` | untagged neutral name |
+| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1329` | untagged neutral name |
 | 1 | `?` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:52` | neutral: unknown; draws triangles of the land under a projector (its vector by value) |
 | 1 | `x` | `app/shared/unknown_474530.cpp:146` | neutral: parameter of LandPatchClass::Init |
@@ -29620,31 +29620,50 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `area` | `app/shared/unknown_46c730.cpp:700` | builder |
 | 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:733` | 0x46F167 stores X from a by-value spacing vector for the terrain normal builder. |
 | 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:951` | builder |
-| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:967` | builder |
-| 2 | `scales` | `app/shared/unknown_46c730.cpp:1229` | builder |
-| 2 | `n` | `app/shared/unknown_46c730.cpp:1230` | builder |
-| 2 | `nx` | `app/shared/unknown_46c730.cpp:1231` | builder |
-| 2 | `dirs` | `app/shared/unknown_46c730.cpp:1234` | builder |
-| 2 | `direction` | `app/shared/unknown_46c730.cpp:1246` | builder |
-| 2 | `cross` | `app/shared/unknown_46c730.cpp:1247` | builder |
-| 2 | `vertical` | `app/shared/unknown_46c730.cpp:1248` | builder |
-| 2 | `dir` | `app/shared/unknown_46c730.cpp:1249` | builder |
-| 2 | `rise` | `app/shared/unknown_46c730.cpp:1253` | builder |
-| 2 | `run` | `app/shared/unknown_46c730.cpp:1254` | builder |
-| 2 | `slope` | `app/shared/unknown_46c730.cpp:1255` | builder |
-| 2 | `code` | `app/shared/unknown_46c730.cpp:1256` | builder |
-| 2 | `sum` | `app/shared/unknown_46c730.cpp:1261` | builder |
-| 2 | `horizon` | `app/shared/unknown_46c730.cpp:1263` | builder |
-| 2 | `sky` | `app/shared/unknown_46c730.cpp:1266` | builder |
-| 2 | `r` | `app/shared/unknown_46c730.cpp:1270` | builder |
-| 2 | `g` | `app/shared/unknown_46c730.cpp:1271` | builder |
-| 2 | `b` | `app/shared/unknown_46c730.cpp:1272` | builder |
-| 2 | `clamped_r` | `app/shared/unknown_46c730.cpp:1274` | builder |
-| 2 | `clamped_g` | `app/shared/unknown_46c730.cpp:1275` | builder |
-| 2 | `clamped_b` | `app/shared/unknown_46c730.cpp:1276` | builder |
-| 2 | `packed_r` | `app/shared/unknown_46c730.cpp:1277` | builder |
-| 2 | `packed_g` | `app/shared/unknown_46c730.cpp:1278` | builder |
-| 2 | `packed_b` | `app/shared/unknown_46c730.cpp:1279` | builder |
+| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:966` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:977` | builder |
+| 2 | `last` | `app/shared/unknown_46c730.cpp:978` | builder |
+| 2 | `mask` | `app/shared/unknown_46c730.cpp:979` | builder |
+| 2 | `last_row` | `app/shared/unknown_46c730.cpp:980` | builder |
+| 2 | `log_size` | `app/shared/unknown_46c730.cpp:981` | builder |
+| 2 | `wrapped_row` | `app/shared/unknown_46c730.cpp:982` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1002` | builder |
+| 2 | `top_end` | `app/shared/unknown_46c730.cpp:1023` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1030` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1062` | builder |
+| 2 | `row_end` | `app/shared/unknown_46c730.cpp:1080` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1093` | builder |
+| 2 | `middle_end` | `app/shared/unknown_46c730.cpp:1111` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1113` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1139` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1175` | builder |
+| 2 | `bottom_end` | `app/shared/unknown_46c730.cpp:1195` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1202` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1234` | builder |
+| 2 | `scales` | `app/shared/unknown_46c730.cpp:1257` | builder |
+| 2 | `n` | `app/shared/unknown_46c730.cpp:1258` | builder |
+| 2 | `nx` | `app/shared/unknown_46c730.cpp:1259` | builder |
+| 2 | `dirs` | `app/shared/unknown_46c730.cpp:1262` | builder |
+| 2 | `direction` | `app/shared/unknown_46c730.cpp:1274` | builder |
+| 2 | `cross` | `app/shared/unknown_46c730.cpp:1275` | builder |
+| 2 | `vertical` | `app/shared/unknown_46c730.cpp:1276` | builder |
+| 2 | `dir` | `app/shared/unknown_46c730.cpp:1277` | builder |
+| 2 | `rise` | `app/shared/unknown_46c730.cpp:1281` | builder |
+| 2 | `run` | `app/shared/unknown_46c730.cpp:1282` | builder |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:1283` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:1284` | builder |
+| 2 | `sum` | `app/shared/unknown_46c730.cpp:1289` | builder |
+| 2 | `horizon` | `app/shared/unknown_46c730.cpp:1291` | builder |
+| 2 | `sky` | `app/shared/unknown_46c730.cpp:1294` | builder |
+| 2 | `r` | `app/shared/unknown_46c730.cpp:1298` | builder |
+| 2 | `g` | `app/shared/unknown_46c730.cpp:1299` | builder |
+| 2 | `b` | `app/shared/unknown_46c730.cpp:1300` | builder |
+| 2 | `clamped_r` | `app/shared/unknown_46c730.cpp:1302` | builder |
+| 2 | `clamped_g` | `app/shared/unknown_46c730.cpp:1303` | builder |
+| 2 | `clamped_b` | `app/shared/unknown_46c730.cpp:1304` | builder |
+| 2 | `packed_r` | `app/shared/unknown_46c730.cpp:1305` | builder |
+| 2 | `packed_g` | `app/shared/unknown_46c730.cpp:1306` | builder |
+| 2 | `packed_b` | `app/shared/unknown_46c730.cpp:1307` | builder |
 | 2 | `verts` | `app/shared/unknown_474530.cpp:52` | builder: parameter of Unknown_477E20 |
 | 2 | `vertex_count` | `app/shared/unknown_474530.cpp:54` | builder: vertices drawn (at most 30000) |
 | 2 | `polygon_count` | `app/shared/unknown_474530.cpp:55` | builder: triangles drawn |
