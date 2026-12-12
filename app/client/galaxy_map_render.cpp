@@ -1696,7 +1696,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 	return(Line);
 }
 
-// NOT EXACT: masked 48, frame 0x64 against the client's 0x68 (47 and 0x68 with the client's Peek_RObj() call before line, removed under D302; attempts.py 0x7AD090); inline-budget (the named scene and colour results give the client's inline else Set_Justify, called Change_Color and cross-jumped 0x6CE7D0 tails; the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's
+// 0x7AD090 (exact: the client's discarded Peek_RObj() call at 0x7AD0B3, robj unused as in this file's other Peek_RObj() locals; the line through Get_Line()'s reference and its scene through line->Peek_Scene(), with FontSys::Change_Color copying TargetColor member by member (fontsys.h; 0x7A8350's bytes are the same): name's ~RefCountPtr then inlines, the two 0x6CE7D0 tails cross-jump)
 
 
 
@@ -1704,7 +1704,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra, bool place)
 {
 	float angle = 0.0f;
-	GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();	// NAME 2 builder: the gate's line render object
+	RenderObjClass *robj = Peek_RObj(); RefCountPtr<GalaxyMapLineRObj> &line = Get_Line();	// NAME 2 builder [robj 2, line 2]: client virtual call at 0x7AD0B3 and the gate's line render object
 	FAIL_IF(!line) { return(angle); }
 	if (Intra) { line->Hidden = (show_intra == false); } else { line->Hidden = (show_inter == false); }
 
@@ -1729,7 +1729,7 @@ float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra,
 		}
 		name->Set_Transform(tm);
 		Vector3 color; const Vector3 &to_color = To->Get_Color(color, false); name->Change_Color(to_color);	// NAME 2 builder [color 2, to_color 2]: the far sector's colour
-		if (!name->Peek_Scene()) { SceneClass *scene = Line->Peek_Scene(); name->Add(scene); }	// NAME 2 builder
+		if (!name->Peek_Scene()) { name->Add(line->Peek_Scene()); }
 		name->Unknown_6CE7D0(0);
 	} else {
 		name->Unknown_6CE7D0(2);

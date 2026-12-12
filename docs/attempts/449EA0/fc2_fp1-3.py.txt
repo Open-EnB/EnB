@@ -1,0 +1,110 @@
+HYPOTHESIS = ('FC2 fp1 on 0x449EA0: the dead AGY FC2 WIP (base, residue 2) hunk by hunk: revert each of its five hunks '
+              '(obj_pos temp, dir.X in !inside, dir in inside, x_axis reuse + Cross_Product as Steer, tp/bmax/bmin pointers) '
+              'to keep only the hunks that cut residue 6')
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+
+H1 = [('\t\t\tconst Vector3 &obj_pos = obj->Get_Position();\t// NAME 2 builder: obstacle position temporary before subtracting pos\n'
+       '\t\t\tVector3 d = obj_pos - pos;\t// NAME 2 builder: displacement from current position to obstacle\n',
+       '\t\t\tVector3 d = obj->Get_Position();\t// NAME 2 builder: displacement from current position to obstacle\n'
+       '\t\t\td -= pos;\n')]
+H2 = [('\t\t\tdir.X = -away.Y;\n\t\t\tfloat len2 = dir.X * dir.X + away.X * away.X;\n',
+       '\t\t\tfloat sx = -away.Y;\n\t\t\tfloat len2 = sx * sx + away.X * away.X;\n'),
+      ('\t\t\t\tdir.X = inv * dir.X;\n\t\t\t\tdir.Y = inv * away.X;\n',
+       '\t\t\t\tdir.X = inv * sx;\n\t\t\t\tdir.Y = inv * away.X;\n')]
+H3 = [('\t\t\tdir.X = -away.X;\n\t\t\tdir.Y = -away.Y;\n\t\t\tfloat len2 = dir.X * dir.X + dir.Y * dir.Y;\n',
+       '\t\t\tfloat fx = -away.X;\n\t\t\tfloat fy = -away.Y;\n\t\t\tfloat len2 = fx * fx + fy * fy;\n'),
+      ('\t\t\t\tdir.X = inv * dir.X;\n\t\t\t\tdir.Y = inv * dir.Y;\n',
+       '\t\t\t\tdir.X = inv * fx;\n\t\t\t\tdir.Y = inv * fy;\n')]
+H4 = [('\t\tx_axis.X = climb.X * heading.X; x_axis.Y = climb.X * heading.Y; x_axis.Z = climb.Y;\n'
+       '\t\tpos += x_axis * dist;\n',
+       '\t\tVector3 x; x.X = climb.X * heading.X; x.Y = climb.X * heading.Y; x.Z = climb.Y;\n'
+       '\t\tpos += x * dist;\n'),
+      ('\t\tVector3 z;\n\t\tVector3::Cross_Product(x_axis, y, &z);\n',
+       '\t\tVector3 z(-(climb.Y * heading.X), y.X * climb.Y, heading.X * x.X - y.X * x.Y);\n\n'),
+      ('\t\ttransforms[Frame_Toggle].Set(x_axis, y, z, pos);\n', '\t\ttransforms[Frame_Toggle].Set(x, y, z, pos);\n')]
+H5 = [('\tconst float *tp = &target.X;\t// NAME 2 builder: target coordinates for axis loop\n'
+       '\tfloat *bmax = &box_max.X;\t// NAME 2 builder: box_max coordinates for axis loop\n'
+       '\tfloat *bmin = &box_min.X;\t// NAME 2 builder: box_min coordinates for axis loop\n', ''),
+      ('\t\tfloat over = tp[axis] - bmax[axis];\n', '\t\tfloat over = target[axis] - box_max[axis];\n'),
+      ('\t\t\tbmax[axis] += over;\n', '\t\t\tbox_max[axis] += over;\n'),
+      ('\t\t\tover = bmin[axis] - tp[axis];\n', '\t\t\tover = box_min[axis] - target[axis];\n'),
+      ('\t\t\t\tbmin[axis] -= over;\n', '\t\t\t\tbox_min[axis] -= over;\n')]
+
+FORMS = {
+    'no_h1': H1,
+    'no_h2': H2,
+    'no_h3': H3,
+    'no_h4': H4,
+    'no_h5': H5,
+    'head': H1 + H2 + H3 + H4 + H5,
+    'only_h5': H1 + H2 + H3 + H4,
+    'only_h4': H1 + H2 + H3 + H5,
+}
+HYPOTHESIS = ('FC2 fp2 on 0x449EA0 (base = WIP, residue 2: the client addresses target[axis] as [ecx+esi], ecx = &box_max[axis], '
+              'ours [esi+ecx]): which of the loop\'s three arrays is spelled through a pointer and in what order the '
+              'pointers are declared decides the base / index order of the SIB')
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+
+TP = '\tconst float *tp = &target.X;\t// NAME 2 builder: target coordinates for axis loop\n'
+BMAX = '\tfloat *bmax = &box_max.X;\t// NAME 2 builder: box_max coordinates for axis loop\n'
+BMIN = '\tfloat *bmin = &box_min.X;\t// NAME 2 builder: box_min coordinates for axis loop\n'
+DECL = TP + BMAX + BMIN
+
+USE_OVER1 = '\t\tfloat over = tp[axis] - bmax[axis];\n'
+USE_OVER2 = '\t\t\tover = bmin[axis] - tp[axis];\n'
+USE_MAX = '\t\t\tbmax[axis] += over;\n'
+USE_MIN = '\t\t\t\tbmin[axis] -= over;\n'
+
+def tgt():
+    return [(USE_OVER1, '\t\tfloat over = target[axis] - bmax[axis];\n'),
+            (USE_OVER2, '\t\t\tover = bmin[axis] - target[axis];\n')]
+
+def box():
+    return [(USE_OVER1, '\t\tfloat over = tp[axis] - box_max[axis];\n'),
+            (USE_OVER2, '\t\t\tover = box_min[axis] - tp[axis];\n'),
+            (USE_MAX, '\t\t\tbox_max[axis] += over;\n'),
+            (USE_MIN, '\t\t\t\tbox_min[axis] -= over;\n')]
+
+FORMS = {
+    'target_op': [(DECL, BMAX + BMIN + '\n')] + tgt(),
+    'box_op': [(DECL, TP + '\n\n')] + box(),
+    'order_max_min_tp': [(DECL, BMAX + BMIN + TP)],
+    'order_max_tp_min': [(DECL, BMAX + TP + BMIN)],
+    'order_min_max_tp': [(DECL, BMIN + BMAX + TP)],
+    'tp_index0': [(TP, '\tconst float *tp = &target[0];\t// NAME 2 builder: target coordinates for axis loop\n')],
+    'all_index0': [(DECL, '\tconst float *tp = &target[0];\t// NAME 2 builder: target coordinates for axis loop\n'
+                          '\tfloat *bmax = &box_max[0];\t// NAME 2 builder: box_max coordinates for axis loop\n'
+                          '\tfloat *bmin = &box_min[0];\t// NAME 2 builder: box_min coordinates for axis loop\n')],
+}
+HYPOTHESIS = ('FC2 fp3 on 0x449EA0 (base residue 2, SIB [esi+ecx] vs client [ecx+esi] for target[axis]): the loop walks '
+              'the pointers (tp++, bmax++, bmin++) instead of indexing, or indexes through *(p + axis): does the induction '
+              'form flip the base / index order')
+FILE = 'app/shared/fp_tt.cpp'
+SYMBOL = 'FpTTClass::Unknown_08'
+ADDRESS = 0x449EA0
+
+LOOP = '\tfor (int axis = 0; axis < 3; axis++) {\n'
+USE_OVER1 = '\t\tfloat over = tp[axis] - bmax[axis];\n'
+USE_OVER2 = '\t\t\tover = bmin[axis] - tp[axis];\n'
+USE_MAX = '\t\t\tbmax[axis] += over;\n'
+USE_MIN = '\t\t\t\tbmin[axis] -= over;\n'
+
+def walk(loop):
+    return [(LOOP, loop),
+            (USE_OVER1, '\t\tfloat over = *tp - *bmax;\n'),
+            (USE_OVER2, '\t\t\tover = *bmin - *tp;\n'),
+            (USE_MAX, '\t\t\t*bmax += over;\n'),
+            (USE_MIN, '\t\t\t\t*bmin -= over;\n')]
+
+FORMS = {
+    'walk_all': walk('\tfor (int axis = 0; axis < 3; axis++, tp++, bmax++, bmin++) {\n'),
+    'walk_order2': walk('\tfor (int axis = 0; axis < 3; axis++, bmax++, bmin++, tp++) {\n'),
+    'deref_add': [(USE_OVER1, '\t\tfloat over = *(tp + axis) - *(bmax + axis);\n'),
+                  (USE_OVER2, '\t\t\tover = *(bmin + axis) - *(tp + axis);\n')],
+    'idx_first': [(USE_OVER1, '\t\tfloat over = axis[tp] - axis[bmax];\n'),
+                  (USE_OVER2, '\t\t\tover = axis[bmin] - axis[tp];\n')],
+}
