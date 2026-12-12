@@ -1,0 +1,85 @@
+HYPOTHESIS = (
+    'FA4 batch 1 on 0x7AD090: (1) restore client virtual call Peek_RObj() at 0x7AD0B3 (required client instruction, '
+    'fixes frame 0x64->0x68 and r0) paired with RefCountPtr<GalaxyMapLineRObj> &line = Get_Line() (sibling 0x7AD850 '
+    'form, never tested on 0x7AD090) and line->Peek_Scene() vs Line->Peek_Scene(), '
+    '(2) test return structure (two returns, early return on !place) and Matrix3D::Make_Identity(), '
+    '(3) diagnostic-only budget probe (s12/s20/s30, never committed) to learn whether ~RefCountPtr<FontSys> EVER '
+    'inlines via total budget or is blocked by something structural.'
+)
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderGateClass::Unknown_7AD090'
+ADDRESS = 0x7AD090
+
+LINE_OLD = '\tGalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();\t// NAME 2 builder: the gate\'s line render object\n'
+P_ONLY = (LINE_OLD, '\tRenderObjClass *robj = Peek_RObj(); GalaxyMapLineRObj *line = (GalaxyMapLineRObj *)Line.Peek();\n')
+P_GL   = (LINE_OLD, '\tRenderObjClass *robj = Peek_RObj(); RefCountPtr<GalaxyMapLineRObj> &line = Get_Line();\n')
+GL_ONLY = (LINE_OLD, '\tRefCountPtr<GalaxyMapLineRObj> &line = Get_Line();\n')
+P_GL_V = (LINE_OLD, '\tPeek_RObj(); RefCountPtr<GalaxyMapLineRObj> &line = Get_Line();\n')
+
+# Undo FO3's sc2_co to test plain form with Get_Line
+SC2_OLD = '\t\tif (!name->Peek_Scene()) { SceneClass *scene = Line->Peek_Scene(); name->Add(scene); }\t// NAME 2 builder\n'
+SC_PLAIN_LINE = (SC2_OLD, '\t\tif (!name->Peek_Scene()) { name->Add(line->Peek_Scene()); }\n')
+SC_PLAIN_CAP  = (SC2_OLD, '\t\tif (!name->Peek_Scene()) { name->Add(Line->Peek_Scene()); }\n')
+SC2_LINE      = (SC2_OLD, '\t\tif (!name->Peek_Scene()) { SceneClass *scene = line->Peek_Scene(); name->Add(scene); }\n')
+
+CO_OLD = '\t\tVector3 color; const Vector3 &to_color = To->Get_Color(color, false); name->Change_Color(to_color);\t// NAME 2 builder [color 2, to_color 2]: the far sector\'s colour\n'
+CO_PLAIN = (CO_OLD, '\t\tVector3 color; name->Change_Color(To->Get_Color(color, false));\n')
+
+TM_OLD = '\t\tMatrix3D tm(true); tm.Set_Translation(a);\n'
+TM_ID  = (TM_OLD, '\t\tMatrix3D tm; tm.Make_Identity(); tm.Set_Translation(a);\n')
+TM_TR  = (TM_OLD, '\t\tMatrix3D tm(true); tm.Translate(a);\n')
+
+RET_OLD = (
+    '\t\tname->Unknown_6CE7D0(0);\n'
+    '\t} else {\n'
+    '\t\tname->Unknown_6CE7D0(2);\n'
+    '\t}\n'
+    '\treturn(angle);\n'
+)
+RET_TWO = (
+    RET_OLD,
+    '\t\tname->Unknown_6CE7D0(0); return(angle);\n'
+    '\t} else {\n'
+    '\t\tname->Unknown_6CE7D0(2); return(angle);\n'
+    '\t}\n\n'
+)
+
+EARLY_OLD = (
+    '\tRefCountPtr<FontSys> name = To->Name;\n'
+    '\tif (place) {\n'
+)
+EARLY_TAIL_OLD = (
+    '\t\tname->Unknown_6CE7D0(0);\n'
+    '\t} else {\n'
+    '\t\tname->Unknown_6CE7D0(2);\n'
+    '\t}\n'
+    '\treturn(angle);\n'
+)
+EARLY_FORM = [
+    (EARLY_OLD, '\tRefCountPtr<FontSys> name = To->Name;\n\tif (!place) { name->Unknown_6CE7D0(2); return(angle); }\n'),
+    (EARLY_TAIL_OLD, '\t\tname->Unknown_6CE7D0(0);\n\treturn(angle);\n\n\n\n'),
+]
+
+# Diagnostic-only high-budget probe (never committed)
+NAME_OLD = '\tRefCountPtr<FontSys> name = To->Name;\n'
+def diag_sums(n):
+    return (NAME_OLD, NAME_OLD[:-1] + ''.join(' (void)(place + %d);' % k for k in range(n)) + '\n')
+
+FORMS = {
+    'p_only': [P_ONLY],
+    'p_gl': [P_GL],
+    'gl_only': [GL_ONLY],
+    'p_gl_v': [P_GL_V],
+    'p_gl_line': [P_GL, SC2_LINE],
+    'p_gl_plain': [P_GL, SC_PLAIN_LINE, CO_PLAIN],
+    'p_gl_plain_cap': [P_GL, SC_PLAIN_CAP, CO_PLAIN],
+    'p_gl_scplain': [P_GL, SC_PLAIN_LINE],
+    'p_gl_coplain': [P_GL, CO_PLAIN],
+    'p_gl_tmid': [P_GL, TM_ID],
+    'p_gl_tmtr': [P_GL, TM_TR],
+    'p_gl_rettwo': [P_GL, RET_TWO],
+    'p_gl_early': [P_GL] + EARLY_FORM,
+    'diag_s12': [P_ONLY, diag_sums(12)],
+    'diag_s20': [P_ONLY, diag_sums(20)],
+    'diag_s30': [P_ONLY, diag_sums(30)],
+}
