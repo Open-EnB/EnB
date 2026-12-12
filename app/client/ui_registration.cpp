@@ -170,7 +170,7 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 // 0xB8139C: the account site's address, a literal in 0x5F2280 (it pushes the address; a static pointer is a load)
 
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60), keyed by kernel.h's KernelEventClass
-namespace std { template<> __forceinline long *copy(long *_F, long *_L, long *_X) { for (; _F != _L; ++_X, ++_F) *_X = *_F; return (_X); } }  // stage 1 only: the old object had no std::copy<long *> (client 0x60A060: one caller, On_Error 0x5FBC4C; its thunk 0x41964B the update's last); On_Complete's inlined pop_back no longer instantiates it
+namespace std { template<> __forceinline long *copy(long *_F, long *_L, long *_X) { for (; _F != _L; ++_X, ++_F) *_X = *_F; return (_X); } }  // NAME 2 builder [_F 2, _L 2, _X 2]: VC6 xutility's copy and its parameter names; stage 1 only: the old object had no std::copy<long *> (client 0x60A060: one caller, On_Error 0x5FBC4C; its thunk 0x41964B the update's last); On_Complete's inlined pop_back no longer instantiates it
 
 
 
