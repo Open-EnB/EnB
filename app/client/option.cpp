@@ -12,11 +12,11 @@
 
 OptionManagerClass *OptionManagerClass::Instance;
 
-template <class K, class T, class H, class E, class A> T Find_Option(std::hash_map<K, T, H, E, A> &options, const char *name)	// 0x7FCBF0, 0x7FCD10, 0x7FCE30, 0x7FCF50, 0x7FD070  // NAME 3 agree qwen+sonnet: what it does
+template <class K, class T, class H, class E, class A> T Find_Option(const std::hash_map<K, T, H, E, A> &options, const char *name)	// 0x7FCBF0, 0x7FCD10, 0x7FCE30, 0x7FCF50, 0x7FD070  // NAME 3 agree qwen+sonnet [options 2, name 2]: what it does
 {
-	std::hash_map<K, T, H, E, A>::iterator it = options.find(name);
+	const std::hash_map<K, T, H, E, A>::const_iterator &it = options.find(name);  // NAME 2 builder: matching option
 	if (it == options.end()) return(NULL);
-	return((*it).second);
+	return(it->second);
 }
 
 template <class K, class T, class H, class E, class A> void Free_Option_Map(std::hash_map<K, T, H, E, A> &options)	// 0x7FC600, 0x7FC730, 0x7FC860, 0x7FC990, 0x7FCAC0  // NAME 2: what it does
@@ -807,14 +807,14 @@ Vector3 OptionManagerClass::Get_Vector3(const char *name)
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
 
-// 0x7F9700: three dead size() reads (D272, a budget device, no bytes): two after the copy, one after the "" return (notes)
+// 0x7F9700
 std::string OptionManagerClass::Get_String(const char *name)
 {
 	OptionStringClass *option = Find_String(name);  // NAME 2 builder
 	if (option != NULL) {
-		return(option->Value); option->Value.size(); option->Value.size();
+		return(option->Value);
 	}
-	return(""); option->Value.size();
+	return("");
 }
 
 bool OptionManagerClass::Get_Default_Bool(const char *name)
@@ -853,14 +853,14 @@ Vector3 OptionManagerClass::Get_Default_Vector3(const char *name)
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
 
-// 0x7F9970: the dead reads as Get_String's
+// 0x7F9970
 std::string OptionManagerClass::Get_Default_String(const char *name)
 {
 	OptionStringClass *option = Find_String(name);  // NAME 2 builder
 	if (option != NULL) {
-		return(option->Default); option->Default.size(); option->Default.size();
+		return(option->Default);
 	}
-	return(""); option->Default.size();
+	return("");
 }
 
 
@@ -885,11 +885,10 @@ std::string OptionManagerClass::Get_Default_String(const char *name)
 **	section without OptionName is skipped without advancing the index (as the client).
 **	Forms: Load's sets go through the structs' inline Set_Value (that spends the inline budget so
 **	the bool and int finds stay calls, as the client's); Save reads through the inline Get_Value, a
-**	Vector3 local and a plain float local. Get_String / Get_Default_String: the copy first (the client's
-**	block order) with two dead size() reads after the copy and one after the "" return (N13, run 2026-12-02;
-**	swept: 0-3 inside x 0-3 after, max_size mixes; only 2 + 1 keeps _Tidy / _Eos inline and _Grow called).
-**	Load's STRING find (2026-12-11): the client calls hash_map::find 0x7FD890 at +0x6A9 (as for the float and
-**	vector finds); ours inlines it there and calls hashtable::find, an out-of-line instance whose thunk the
-**	client's table lacks (stage 1's surplus). Unchanged by: Find_Option(Strings, name) at the site, `if (option)`,
-**	a dead size() before it; a dead read after it or at the end changes Load's bytes.
+**	Vector3 local and a plain float local.
+**	Load 0x7F8B99 and both string getters at 0x7F9761 and 0x7F99D1 call the same thunk
+**	0x40FE11 -> 0x7FD890. The two find bodies match the same bytes. With OptionStringClass
+**	as a class, const hashtable::find fits the thunk order (bucket 8712 in 8711-8712),
+**	const hash_map::find misses (10756). Binding the const_iterator by reference in Find_Option
+**	keeps that single body after both new_node instances and the getters' _Grow calls.
 */

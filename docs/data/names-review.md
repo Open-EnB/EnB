@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 13932 | 2928 |
+| 2 | one namer's description of what it is or does | 13935 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4203 |
 
 ## For review (score 3 and below)
@@ -19725,6 +19725,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `set` | `app/client/object_watch.h:21` | builder: sets the watched object |
 | 2 | `object` | `app/client/object_watch.h:21` | builder: parameter of set |
 | 2 | `Node` | `app/client/object_watch.h:24` | eff_o.h's watch nodes' |
+| 2 | `options` | `app/client/option.cpp:15` | builder: parameter of Find_Option |
+| 2 | `name` | `app/client/option.cpp:15` | builder: parameter of Find_Option |
+| 2 | `it` | `app/client/option.cpp:17` | builder: matching option |
 | 2 | `Free_Option_Map` | `app/client/option.cpp:22` | what it does |
 | 2 | `bool_option` | `app/client/option.cpp:58` | builder |
 | 2 | `float_option` | `app/client/option.cpp:59` | builder |
