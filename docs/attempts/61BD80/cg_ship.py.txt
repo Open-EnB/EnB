@@ -1,0 +1,62 @@
+FILE='app/client/ui_ship_cust.cpp'
+SYMBOL='StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS=0x61BD80
+HYPOTHESIS='61CC8E and 61CCC6 go directly through _Tree::insert (callgraph); spelling out map::insert with value_type(key, T()) on those lookups changes depth from their siblings. Compare explicit .first and dereferenced/iterator forms, as in VC6 map.'
+src=open(FILE).read()
+ac=src[src.index('// @0x61BAC0'):src.index('// @0x61BC50')]
+bd=src[src.index('// @0x61BD80'):src.index('// @0x61D180')]
+pn=bd.replace('if (Unknown300) { delete Unknown300; }','delete Unknown300;').replace('Unknown64.Unknown_6870E0(NameGadget','Get_Unknown64().Unknown_6870E0(NameGadget').replace('Get_Interface_Mesh()->Peek_Object()', 'InterfaceMesh->Peek_Object()')
+def fit(a,b):
+    while a.count('\n')<b.count('\n'):
+        assert '\n\n' in b
+        b=b.replace('\n\n','\n',1)
+    return b+'\n'*(a.count('\n')-b.count('\n'))
+def form(a,d):
+    return [(x,fit(x,y)) for x,y in [(ac,a),(bd,d)] if x!=y]
+FORMS={}
+T='StarbaseShipCustGadgetStruct'
+M='std::map<int, '+T+'>'
+ins='Gadgets.insert('+M+'::value_type(id, '+T+'())).first'
+for k in ['both','flash','selected','setbit','all','group']:
+    for op in ['arrow','star','it']:
+        j=0
+        lines=[]
+        for line in ac.splitlines(True):
+            if 'Gadgets[id]' in line:
+                j+=1
+                if k=='all' or (k=='both' and j>=3) or k==['group','setbit','flash','selected'][j-1]:
+                    val={'arrow':ins+'->second','star':'(*'+ins+').second','it':'it%d->second'%j}[op]
+                    if op=='it':lines.append('\t'+M+'::iterator it%d = '%j+ins+';\n')
+                    line=line.replace('Gadgets[id]',val)
+            lines.append(line)
+        for v,d in [('bd',bd),('pn',pn)]:
+            FORMS[k+'_'+op+'_'+v]=form(''.join(lines),d)
+
+HYPOTHESIS += " " + 'Case 0 requires operator[] out of line twice at the same source sites. Preserve that spelling but bind the returned member(s) by reference (the 7F84F0 solution), or use the same selected bool on the button bit and map record. 61CC56 reloads Gadget after insert, 61CC93 does so again after the bit write.'
+g='Unknown_61BCE0(Gadgets[id].Group);'
+s='Gadgets[id].Gadget->IsSelected = 1;'
+f='Gadgets[id].Gadget->Start_Flashing(false, NULL);'
+e='Gadgets[id].Selected = true;'
+forms={
+'bitref':ac.replace(s,'GadgetClass *const &button = Gadgets[id].Gadget;\n\tbutton->IsSelected = 1;'),
+'bitmut':ac.replace(s,'GadgetClass *&button = Gadgets[id].Gadget;\n\tbutton->IsSelected = 1;'),
+'cref':ac.replace(s,'const '+T+' &entry = Gadgets[id];\n\tentry.Gadget->IsSelected = 1;'),
+'cp':ac.replace(s,'const '+T+' *entry = &Gadgets[id];\n\tentry->Gadget->IsSelected = 1;'),
+'flashref':ac.replace(f,'GadgetClass *const &button = Gadgets[id].Gadget;\n\tbutton->Start_Flashing(false, NULL);'),
+'flashentry':ac.replace(f,'const '+T+' &entry = Gadgets[id];\n\tentry.Gadget->Start_Flashing(false, NULL);'),
+'groupref':ac.replace(g,'const short &group = Gadgets[id].Group;\n\tUnknown_61BCE0(group);'),
+'groupentry':ac.replace(g,'const '+T+' &entry = Gadgets[id];\n\tUnknown_61BCE0(entry.Group);'),
+'endreload':ac.replace(e,'bool &selected = Gadgets[id].Selected;\n\tselected = true;'),
+'bitkey':ac.replace(s,'const int &key = id;\n\t'+s.replace('[id]','[key]')).replace(f,f.replace('[id]','[key]')).replace(e,e.replace('[id]','[key]')),
+'separate':ac.replace(s,'GadgetClass *button;\n\tbutton = Gadgets[id].Gadget;\n\tbutton->IsSelected = 1;'),
+'after':ac.replace(s,'GadgetClass *button;\n\tbutton = Gadgets[id].Gadget;\n\tbutton->IsSelected = 1;').replace(f,'button = Gadgets[id].Gadget;\n\tbutton->Start_Flashing(false, NULL);'),
+'blocks':ac.replace(s,'{\n\t\t'+s+'\n\t}').replace(f,'{\n\t\t'+f+'\n\t}'),
+'join':ac.replace(s,s[:-1]+','),
+}
+for t in ['bool','const bool','const unsigned','int']:
+    for pos in [g,s]:
+        a=ac.replace(pos,t+' selected = true;\n\t'+pos).replace('IsSelected = 1;', 'IsSelected = selected;').replace('.Selected = true;', '.Selected = selected;')
+        forms['sel'+t.replace(' ','')+pos[0]]=a
+for k,a in forms.items():
+    for v,d in [('base',bd),('early',pn),('mesh',bd.replace('Get_Interface_Mesh()->Peek_Object()', 'InterfaceMesh->Peek_Object()'))]:
+        FORMS[k+'_'+v]=form(a,d)

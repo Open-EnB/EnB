@@ -1166,7 +1166,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 }
 
 
-// NOT EXACT: inline budget (residue 1386 -> 5 masked / 6 raw, score 1.00, rows 1274/1274, zero dead reads or stores since 0x61BCE0's guarded do loop replaced its dead found store; D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; left: the client inlines map::insert at 0x61BAC0(3)'s last two lookups (0x61CC93, 0x61CCCB read .first from the stack), ours calls it, so the body is 4 bytes short of the client's 4,096-byte slot; attempts.csv 0x61BD80)
+// NOT EXACT: shape (5 masked rows, 1274/1274 instructions). In Unknown_61BAC0(3) the client calls _Tree::insert (0x61FC00) at 0x61CC8E and 0x61CCC6 and reads .first from [esp+0x20]. Our two calls to map::insert (0x61F8E0) read .first via eax, leaving the code four bytes short. Explicit insert changes the earlier pages' operator[] calls (attempts.csv 0x61BD80).
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
