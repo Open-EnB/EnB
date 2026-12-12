@@ -1,0 +1,26 @@
+exec(open('.work/cx2_b3.py').read().split('\nFORMS={}')[0])
+HYPOTHESIS=('CX2 (Opus) b5: on the guarded do loop in 61BCE0 (no found store), the client inlines map::insert at the last two 61BAC0(3) lookups (_Tree::insert, result .first from the stack at 0x61CC93 / 0x61CCCB); ours calls map::insert there. Random products of the real member-vs-getter and statement choices of 0x61BD80 (plain delete, InterfaceMesh vs Get_Interface_Mesh at both sites, View vs Get_View, Get_Unknown64, Load_Model vs 61E880, Clear, ship name local, nested style test, model locals, default / last break, chained metal stores) to find the mix whose budget reaches those two sites.')
+import random, itertools
+random.seed(61)
+flips={'del':delplain,'gm':gm,'u64':u64,'view':view,'mesh':lambda d:mesh(d) if 'InterfaceMesh->Peek_Object(), TEXT' in d else d,
+ 'clr':clear,'raw':raw,'name':lambda d:braces(name(d),'3'),'sc':sc,'mdl2':mdl2,'top':top,'deflt':deflt,'last':last,'chain':chain}
+keys=list(flips)
+FORMS={}
+seen=set()
+cands=[]
+for r in (1,2):
+    cands+=list(itertools.combinations(keys,r))
+random.shuffle(cands)
+three=[tuple(random.sample(keys,3)) for _ in range(60)]
+for combo in [c for c in cands if len(c)==2]+three:
+    d=bd
+    for k in combo:
+        try: d=flips[k](d)
+        except Exception: d=None;break
+    if d is None or d==bd: continue
+    key=d
+    if key in seen: continue
+    seen.add(key)
+    FORMS['_'.join(combo)]=form(ac,guarded('do'),d)
+    if len(FORMS)>=88: break
+FORMS['do_only']=form(ac,guarded('do'),bd)
