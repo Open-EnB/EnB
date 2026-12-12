@@ -1099,7 +1099,7 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         objs1 = [os.path.basename(f) for _, f in pairs]
         lines += [f'cd /d "{work}\\libs"', 'mkdir s2'] + [f'move /y {b} s2\\{b} >nul' for b in objs1] + \
                  [f'copy /y s1\\{b} {b} >nul' for b in objs1] + \
-                 [f'cd /d "{work}"', 'link @link.rsp > link1.log 2>&1', f'copy /y {name}.map stage1.map >nul',
+                 [f'cd /d "{work}"', 'link @link.rsp > link1.log 2>&1', f'copy /y {name}.map stage1.map >nul', f'copy /y {name}.exe stage1.exe >nul',
                   f'cd /d "{work}\\libs"'] + \
                  [f'copy /y s2\\{b} {b} >nul && copy /b {b} +,, >nul' for b in objs1] + [f'cd /d "{work}"']
     lines += [f'link @link.rsp > link.log 2>&1']

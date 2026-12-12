@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13901 | 2927 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16187 | 4204 |
+| 2 | one namer's description of what it is or does | 13914 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16190 | 4203 |
 
 ## For review (score 3 and below)
 
@@ -458,8 +458,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/camctrl_tractor.cpp:23` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_tractor.cpp:49` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_tractor.cpp:57` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_tractor.cpp:85` | untagged neutral name |
-| 1 | `Unknown_79B6B0` | `app/client/camctrl_tractor.cpp:88` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/camctrl_tractor.cpp:92` | untagged neutral name |
+| 1 | `Unknown_79B6B0` | `app/client/camctrl_tractor.cpp:95` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_tractor.h:17` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/camctrl_tractor.h:23` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/camctrl_tractor.h:24` | untagged neutral name |
@@ -5076,10 +5076,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SpaceClientClass::Unknown_7456B0` | `app/client/sclient.cpp:2297` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_513600` | `app/client/sclient.cpp:2301` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/sclient.cpp:2303` | untagged neutral name |
-| 1 | `Unknown_Delete_Records` | `app/client/sclient.cpp:2315` | neutral: (D10) |
-| 1 | `SpaceClientClass::Unknown_745750` | `app/client/sclient.cpp:2327` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
-| 1 | `Unknown_79B2B0` | `app/client/sclient.cpp:2331` | untagged neutral name |
-| 1 | `Unknown_755600` | `app/client/sclient.cpp:2348` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_745750` | `app/client/sclient.cpp:2328` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
+| 1 | `Unknown_79B2B0` | `app/client/sclient.cpp:2332` | untagged neutral name |
+| 1 | `Unknown_755600` | `app/client/sclient.cpp:2356` | untagged neutral name |
+| 1 | `Unknown_74C690` | `app/client/sclient.cpp:2357` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_745AA0` | `app/client/sclient.cpp:2364` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_717430` | `app/client/sclient.cpp:2368` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_745B20` | `app/client/sclient.cpp:2373` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
@@ -5143,7 +5143,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74C370` | `app/client/sclient.cpp:4245` | untagged neutral name |
 | 1 | `Unknown_74C3B0` | `app/client/sclient.cpp:4257` | untagged neutral name |
 | 1 | `Unknown_74C530` | `app/client/sclient.cpp:4267` | untagged neutral name |
-| 1 | `Unknown_74C690` | `app/client/sclient.cpp:4278` | untagged neutral name |
 | 1 | `object` | `app/client/sclient.cpp:4295` | neutral |
 | 1 | `Unknown_74C840` | `app/client/sclient.cpp:4303` | untagged neutral name |
 | 1 | `object` | `app/client/sclient.cpp:4307` | neutral |
@@ -5459,22 +5458,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `URL` | `app/client/sclient_views.h:190` | what 0x7CAD00 gets |
 | 1 | `BrowserDelay` | `app/client/sclient_views.h:191` | what it counts |
 | 1 | `MaxLines` | `app/client/sclient_views.h:192` | the headers' count |
-| 1 | `arg` | `app/client/sclient_views.h:208` | neutral: parameter of On_Focus |
-| 1 | `Unknown_1C` | `app/client/sclient_views.h:209` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/sclient_views.h:210` | neutral: the view as an UIClientViewClass, or 0 (a cast slot; its class unnamed) |
-| 1 | `Unknown_28` | `app/client/sclient_views.h:212` | neutral: the character view or 0 |
-| 1 | `Unknown_2C` | `app/client/sclient_views.h:213` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/sclient_views.h:214` | neutral: the starbase view or 0 |
-| 1 | `Unknown_34` | `app/client/sclient_views.h:215` | neutral: the 3-D movie view or 0 |
-| 1 | `Unknown_38` | `app/client/sclient_views.h:216` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/sclient_views.h:217` | neutral: a scene, 0 here |
-| 1 | `ini` | `app/client/sclient_views.h:218` | what 0x745080 passes |
-| 1 | `Unknown_6B4900` | `app/client/sclient_views.h:218` | untagged neutral name |
-| 1 | `Get_Unknown04` | `app/client/sclient_views.h:222` | neutral (D10): the member it returns |
-| 1 | `Unknown04` | `app/client/sclient_views.h:222` | untagged neutral name |
 | 1 | `task` | `app/client/sclient_views.h:237` | what the callers pass |
 | 1 | `arg` | `app/client/sclient_views.h:237` | what the callers pass |
 | 1 | `on` | `app/client/sclient_views.h:241` | neutral: parameter of Render |
+| 1 | `Unknown_1C` | `app/client/sclient_views.h:244` | untagged neutral name |
 | 1 | `Unknown_40` | `app/client/sclient_views.h:245` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/sclient_views.h:246` | neutral: the client's software mouse, 0 here |
 | 1 | `Unknown_48` | `app/client/sclient_views.h:247` | neutral: the +0x24 scene, as +0x3C |
@@ -5510,6 +5497,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_20` | `app/client/sclient_views.h:286` | neutral: the view as an UIClientViewClass, or 0 (a cast slot; its class unnamed) |
 | 1 | `Unknown_44` | `app/client/sclient_views.h:287` | neutral: the client's software mouse |
 | 1 | `task` | `app/client/sclient_views.h:307` | what SpaceClientClass::Init passes |
+| 1 | `Unknown_2C` | `app/client/sclient_views.h:310` | untagged neutral name |
 | 1 | `Unknown4C` | `app/client/sclient_views.h:312` | untagged neutral name |
 | 1 | `MainViewUnknown13CClass` | `app/client/sclient_views.h:350` | neutral (D10) |
 | 1 | `Get_Unknown90` | `app/client/sclient_views.h:353` | neutral (D10): the member it returns |
@@ -5517,6 +5505,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown00` | `app/client/sclient_views.h:355` | untagged neutral name |
 | 1 | `view` | `app/client/sclient_views.h:379` | what the main view passes |
 | 1 | `client` | `app/client/sclient_views.h:379` | what the main view passes |
+| 1 | `Unknown_34` | `app/client/sclient_views.h:380` | untagged neutral name |
 | 1 | `type` | `app/client/sclient_views.h:381` | neutral: parameter of Add_Effect |
 | 1 | `amount` | `app/client/sclient_views.h:381` | neutral: parameter of Add_Effect |
 | 1 | `time` | `app/client/sclient_views.h:381` | neutral: parameter of Add_Effect |
@@ -12760,6 +12749,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6C` | `app/client/view.cpp:99` | untagged neutral name |
 | 1 | `ViewClass::Unknown_6B4940` | `app/client/view.cpp:104` | neutral |
 | 1 | `ViewClass::Unknown_6B4990` | `app/client/view.cpp:111` | neutral |
+| 1 | `on` | `app/client/view.h:36` | neutral: parameter of Render |
+| 1 | `arg` | `app/client/view.h:39` | neutral: parameter of On_Focus |
+| 1 | `Unknown_1C` | `app/client/view.h:40` | neutral: cast slot to UIViewClass (placeholder kept from sclient_views.h) |
+| 1 | `Unknown_20` | `app/client/view.h:41` | neutral: the view as an UIClientViewClass, or 0 (a cast slot; its class unnamed) |
+| 1 | `Unknown_28` | `app/client/view.h:43` | neutral: the character view or 0 |
+| 1 | `Unknown_2C` | `app/client/view.h:44` | neutral: cast slot to MenuViewClass (placeholder kept from sclient_views.h) |
+| 1 | `Unknown_30` | `app/client/view.h:45` | neutral: the starbase view or 0 |
+| 1 | `Unknown_34` | `app/client/view.h:46` | neutral: the 3-D movie view or 0 |
+| 1 | `Unknown_38` | `app/client/view.h:47` | neutral: placeholder kept from sclient_views.h |
+| 1 | `Unknown_3C` | `app/client/view.h:48` | neutral: a scene, 0 here |
+| 1 | `Unknown_6B4900` | `app/client/view.h:49` | neutral: what 0x745080 passes (placeholder kept from sclient_views.h) |
+| 1 | `ini` | `app/client/view.h:49` | neutral: parameter of Unknown_6B4900 |
+| 1 | `Get_Unknown04` | `app/client/view.h:53` | neutral (D10): the member it returns |
+| 1 | `Unknown04` | `app/client/view.h:55` | neutral: placeholder kept from sclient_views.h |
 | 1 | `Unknown144` | `app/client/viewbttn.cpp:17` | untagged neutral name |
 | 1 | `UnknownAFE0B8Class::UnknownAFE0B8Class` | `app/client/viewbttn.cpp:18` | neutral (D10): the class's |
 | 1 | `Unknown04` | `app/client/viewbttn.cpp:18` | untagged neutral name |
@@ -14995,12 +14998,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C` | `app/shared/fp_tt.cpp:15` | untagged neutral name |
 | 1 | `Unknown38` | `app/shared/fp_tt.cpp:17` | untagged neutral name |
 | 1 | `Unknown39` | `app/shared/fp_tt.cpp:18` | untagged neutral name |
-| 1 | `Unknown_08` | `app/shared/fp_tt.cpp:324` | untagged neutral name |
-| 1 | `Unknown_4568E0` | `app/shared/fp_tt.cpp:329` | untagged neutral name |
-| 1 | `Unknown04` | `app/shared/fp_tt.cpp:341` | untagged neutral name |
-| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:402` | untagged neutral name |
-| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:404` | untagged neutral name |
-| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:405` | untagged neutral name |
+| 1 | `Unknown_08` | `app/shared/fp_tt.cpp:321` | untagged neutral name |
+| 1 | `Unknown_4568E0` | `app/shared/fp_tt.cpp:326` | untagged neutral name |
+| 1 | `Unknown04` | `app/shared/fp_tt.cpp:338` | untagged neutral name |
+| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:400` | untagged neutral name |
+| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:402` | untagged neutral name |
+| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:403` | untagged neutral name |
 | 1 | `all` | `app/shared/fp_tt.h:25` | what it does with them |
 | 1 | `unknown38` | `app/shared/fp_tt.h:25` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/fp_tt.h:28` | untagged neutral name |
@@ -16801,6 +16804,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `module` | `app/client/camctrl_takeoff.cpp:268` | builder: parameter of camera_position |
 | 2 | `camctrl_takeoff.h` | `app/client/camctrl_takeoff.h:3` | d24: header name from camctrl_takeoff.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_takeoff.h:17` | d24: override of the NAME 5 virtual |
+| 2 | `target` | `app/client/camctrl_tractor.cpp:81` | builder: the tractored target object |
+| 2 | `ship` | `app/client/camctrl_tractor.cpp:82` | builder: the player's ship |
+| 2 | `target_pos` | `app/client/camctrl_tractor.cpp:92` | builder: target world position |
+| 2 | `delta` | `app/client/camctrl_tractor.cpp:93` | builder: offset from ship to target |
+| 2 | `radius` | `app/client/camctrl_tractor.cpp:94` | builder: target bounding radius |
+| 2 | `distance` | `app/client/camctrl_tractor.cpp:95` | builder: camera reach distance |
 | 2 | `angle` | `app/client/camctrl_tractor.cpp:179` | builder |
 | 2 | `camctrl_tractor.h` | `app/client/camctrl_tractor.h:3` | d24: header name from camctrl_tractor.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_tractor.h:16` | d24: override of the NAME 5 virtual |
@@ -18515,6 +18524,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `data` | `app/client/galaxy_map_render.cpp:33` | builder: parameter of New_Item |
 | 2 | `New_Item` | `app/client/galaxy_map_render.cpp:34` | builder: as the other overloads |
 | 2 | `data` | `app/client/galaxy_map_render.cpp:34` | builder: parameter of New_Item |
+| 2 | `scene` | `app/client/galaxy_map_render.cpp:885` | builder: sector loop's scene reference |
 | 2 | `attached` | `app/client/galaxy_map_render.cpp:894` | builder |
 | 2 | `item` | `app/client/galaxy_map_render.cpp:909` | builder |
 | 2 | `GalaxyMapRenderLineClass::Peek_RObj` | `app/client/galaxy_map_render.cpp:1179` | builder: the base's |
@@ -20206,18 +20216,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `cockpit` | `app/client/sclient.cpp:2159` | builder |
 | 2 | `SpaceClientClass::Set_Avatar_ID` | `app/client/sclient.cpp:2307` | builder: ClientClass's slot |
 | 2 | `id` | `app/client/sclient.cpp:2307` | builder: parameter of SpaceClientClass::Set_Avatar_ID |
-| 2 | `list` | `app/client/sclient.cpp:2315` | builder: parameter of Unknown_Delete_Records |
-| 2 | `node` | `app/client/sclient.cpp:2317` | builder |
-| 2 | `next` | `app/client/sclient.cpp:2319` | builder |
-| 2 | `record` | `app/client/sclient.cpp:2320` | builder |
-| 2 | `node` | `app/client/sclient.cpp:2330` | builder |
-| 2 | `next` | `app/client/sclient.cpp:2333` | builder |
-| 2 | `object` | `app/client/sclient.cpp:2334` | builder |
-| 2 | `enode` | `app/client/sclient.cpp:2339` | builder |
-| 2 | `next` | `app/client/sclient.cpp:2341` | builder |
-| 2 | `effect` | `app/client/sclient.cpp:2342` | builder |
-| 2 | `it` | `app/client/sclient.cpp:2349` | builder |
-| 2 | `object` | `app/client/sclient.cpp:2351` | builder |
+| 2 | `node` | `app/client/sclient.cpp:2331` | builder |
+| 2 | `next` | `app/client/sclient.cpp:2334` | builder |
+| 2 | `object` | `app/client/sclient.cpp:2335` | builder |
+| 2 | `enode` | `app/client/sclient.cpp:2340` | builder |
+| 2 | `next` | `app/client/sclient.cpp:2342` | builder |
+| 2 | `effect` | `app/client/sclient.cpp:2343` | builder |
+| 2 | `rnode` | `app/client/sclient.cpp:2348` | builder |
+| 2 | `next` | `app/client/sclient.cpp:2350` | builder |
+| 2 | `record` | `app/client/sclient.cpp:2351` | builder |
 | 2 | `avatar` | `app/client/sclient.cpp:2366` | builder |
 | 2 | `state` | `app/client/sclient.cpp:2368` | builder |
 | 2 | `avatar` | `app/client/sclient.cpp:2375` | builder |
@@ -20391,13 +20398,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/sclient_views.h:163` | d24: override of the NAME 5 virtual |
 | 2 | `Layer` | `app/client/sclient_views.h:176` | what it is |
 | 2 | `Type` | `app/client/sclient_views.h:187` | what 0x74F5C0 compares |
-| 2 | `ViewClass` | `app/client/sclient_views.h:198` | d24: class-from-file (D24) for view.cpp |
-| 2 | `As_Main_View` | `app/client/sclient_views.h:211` | builder: ui_cpit.cpp's G_ASSERT 'View->As_Main_View()' |
-| 2 | `Unknown_6B4940` | `app/client/sclient_views.h:219` | builder: the FAIL_IF's |
-| 2 | `inter` | `app/client/sclient_views.h:219` | builder: parameter of Unknown_6B4940 |
-| 2 | `Unknown_6B4990` | `app/client/sclient_views.h:220` | builder: the FAIL_IF's |
-| 2 | `inter` | `app/client/sclient_views.h:220` | builder: parameter of Unknown_6B4990 |
-| 2 | `InterfaceObjects` | `app/client/sclient_views.h:225` | builder: the assert's |
 | 2 | `coords` | `app/client/sclient_views.h:256` | the FAIL_IF's |
 | 2 | `norm` | `app/client/sclient_views.h:257` | the FAIL_IF's |
 | 2 | `Unknown34` | `app/client/sclient_views.h:271` | builder |
@@ -22260,6 +22260,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `button` | `app/client/ui_manu.cpp:297` | builder: parameter of for |
 | 2 | `components` | `app/client/ui_manu.cpp:493` | builder: the changed ManufactureComponents field |
 | 2 | `validity` | `app/client/ui_manu.cpp:510` | builder |
+| 2 | `value` | `app/client/ui_manu.cpp:511` | builder: the Validity field's enum value |
+| 2 | `now` | `app/client/ui_manu.cpp:536` | builder: current client time |
 | 2 | `list` | `app/client/ui_manu.cpp:677` | builder: the target's 'KnownFormula' list, when set |
 | 2 | `validity` | `app/client/ui_manu.cpp:801` | builder: the 'Validity' field, when set |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder |
@@ -23747,6 +23749,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/view.cpp:84` | builder |
 | 2 | `inter` | `app/client/view.cpp:85` | builder |
 | 2 | `for` | `app/client/view.cpp:98` | builder |
+| 2 | `view.h` | `app/client/view.h:12` | d24: the header of view.cpp (its __FILE__ 'e:\build\beta\G\app\Client\view.cpp') |
+| 2 | `ViewClass` | `app/client/view.h:29` | d24: class-from-file (D24) for view.cpp |
+| 2 | `ViewClass` | `app/client/view.h:32` | d24: class-from-file (D24) for view.cpp |
+| 2 | `ViewClass` | `app/client/view.h:33` | d24: class-from-file (D24) for view.cpp |
+| 2 | `As_Main_View` | `app/client/view.h:42` | builder: ui_cpit.cpp's G_ASSERT 'View->As_Main_View()' |
+| 2 | `Unknown_6B4940` | `app/client/view.h:50` | builder: the FAIL_IF's |
+| 2 | `inter` | `app/client/view.h:50` | builder: parameter of Unknown_6B4940 |
+| 2 | `Unknown_6B4990` | `app/client/view.h:51` | builder: the FAIL_IF's |
+| 2 | `inter` | `app/client/view.h:51` | builder: parameter of Unknown_6B4990 |
+| 2 | `InterfaceObjects` | `app/client/view.h:56` | builder: the assert's |
 | 2 | `option` | `app/client/viewbttn.cpp:35` | builder |
 | 2 | `turn` | `app/client/viewbttn.cpp:176` | builder: the view turns (right button held, or pressed off the hover) |
 | 2 | `result` | `app/client/viewbttn.cpp:253` | builder |
@@ -24140,14 +24152,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Next` | `app/common/galaxy_map.h:320` | what it does |
 | 2 | `First` | `app/common/galaxy_map.h:321` | what it does |
 | 2 | `Reset` | `app/common/galaxy_map.h:322` | what it does |
+| 2 | `Get_Current` | `app/common/galaxy_map.h:323` | builder: iterator's current item accessor |
 | 2 | `Map` | `app/common/galaxy_map.h:324` | what it walks |
 | 2 | `Next` | `app/common/galaxy_map.h:334` | what it does |
 | 2 | `First` | `app/common/galaxy_map.h:335` | what it does |
 | 2 | `Reset` | `app/common/galaxy_map.h:336` | what it does |
+| 2 | `Get_Current` | `app/common/galaxy_map.h:337` | builder: iterator's current item accessor |
 | 2 | `Map` | `app/common/galaxy_map.h:338` | what it walks |
 | 2 | `Next` | `app/common/galaxy_map.h:348` | what it does |
 | 2 | `First` | `app/common/galaxy_map.h:349` | what it does |
 | 2 | `Reset` | `app/common/galaxy_map.h:350` | what it does |
+| 2 | `Get_Current` | `app/common/galaxy_map.h:351` | builder: iterator's current item accessor |
 | 2 | `Map` | `app/common/galaxy_map.h:352` | what it walks |
 | 2 | `Next` | `app/common/galaxy_map.h:362` | what it does |
 | 2 | `First` | `app/common/galaxy_map.h:363` | what it does |
@@ -27892,11 +27907,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `z` | `app/shared/fp_tt.cpp:151` | builder: up axis (cross product of x_axis and y) |
 | 2 | `d` | `app/shared/fp_tt.cpp:156` | builder: remaining horizontal vector to target after moving |
 | 2 | `inv` | `app/shared/fp_tt.cpp:159` | builder: reciprocal remaining horizontal distance |
-| 2 | `other` | `app/shared/fp_tt.cpp:330` | builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it) |
-| 2 | `nearest` | `app/shared/fp_tt.cpp:332` | builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead) |
-| 2 | `reach` | `app/shared/fp_tt.cpp:341` | builder: combined obstacle and self avoidance radius |
-| 2 | `climb` | `app/shared/fp_tt.cpp:439` | builder: current (xy_len, z) pitch-plane unit vector |
-| 2 | `target_climb` | `app/shared/fp_tt.cpp:442` | builder: desired unit vector in pitch plane |
+| 2 | `nearest` | `app/shared/fp_tt.cpp:328` | builder: the obstacle chosen (the nearest inside its reach, else the nearest ahead) |
+| 2 | `other` | `app/shared/fp_tt.cpp:329` | builder: the obstacle again, in the client's second slot (0x54; only Unknown_44AFD0 is called on it) |
+| 2 | `reach` | `app/shared/fp_tt.cpp:338` | builder: combined obstacle and self avoidance radius |
+| 2 | `d` | `app/shared/fp_tt.cpp:341` | builder: displacement from current position to obstacle |
+| 2 | `climb` | `app/shared/fp_tt.cpp:437` | builder: current (xy_len, z) pitch-plane unit vector |
+| 2 | `target_climb` | `app/shared/fp_tt.cpp:440` | builder: desired unit vector in pitch plane |
 | 2 | `fp_tt.h` | `app/shared/fp_tt.h:16` | d24: the header of fp_tt.cpp |
 | 2 | `FpTTClass` | `app/shared/fp_tt.h:22` | d24: class-from-file (D24) for fp_tt.cpp |
 | 2 | `g_assert.h` | `app/shared/g_assert.h:30` | chosen file name (D198): the object has no __FILE__ |
@@ -36130,7 +36146,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2679 |
+| thunk confirmed | 2680 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |

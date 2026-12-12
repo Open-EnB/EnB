@@ -92,8 +92,8 @@ bool SplineDatabaseClass::Open_Database(const char *database_filename)  // NAME 
 	return true;
 }
 
-// NOT EXACT: inline-budget (Save_Chunks inlined as the client, but GenericList::First_Valid called out of line in its entries loop)
 // @0x484D00 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+
 bool SplineDatabaseClass::Save(const char *database_filename)
 {
 	if (!HasSplines) {
@@ -1721,17 +1721,17 @@ bool SplineDatabaseClass::Save_File_Header(ChunkSaveClass &csave)  // NAME 5 thu
 	header.Version = 0x100;
 	header.Count = Entries.Num_Records();
 	header.Reserved[0] = header.Reserved[1] = 0;
-	if (!csave.Begin_Chunk(0x800)) {
+	if (!csave.Begin_Chunk(0x800))
 		return false;
-	}
-	if (csave.Write(&header, sizeof(header)) < sizeof(header)) {
+	if (csave.Write(&header, sizeof(header)) < sizeof(header))
 		return false;
-	}
-	if (csave.End_Chunk()) {
+	if (csave.End_Chunk())
 		return true;
-	}
 	return false;
 }
+
+
+
 
 static bool Save_Key_Names(ChunkSaveClass &csave, DynamicVectorClass<char *> &names)	// NAME 2 builder [csave 2, names 2]
 {

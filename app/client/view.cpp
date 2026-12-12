@@ -1,6 +1,8 @@
 // Earth & Beyond client (reconstruction)
-#include "sclient.h"
-#include "tasks\tsk_login.h"
+#include "view.h"
+#include "..\input\inpdsp.h"
+#include "intrface.h"
+#include "ref_ptr.h"
 #include "..\shared\g_assert.h"
 #include <vector>
 
@@ -21,12 +23,10 @@
 
 
 
-
-
 // (RefCountPtr<InterfaceMemberClass> instantiated here, so that its friend Create_Peek is found)
 enum { VIEW_INTERFACE_PTR_SIZE = sizeof(RefCountPtr<InterfaceMemberClass>) };	// NAME 1: neutral (D10)
 
-// 0x6B4480 NOT EXACT (D64): not byte-exact (attempts.py show 0x6B4480); the input dispatcher (0x18 bytes) to +0x04
+// 0x6B4480: the input dispatcher (0x18 bytes) to +0x04
 ViewClass::ViewClass()
 {
 	Unknown04 = new InputDispatcherClass;

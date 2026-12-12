@@ -320,7 +320,7 @@ public:
 	bool Next();																		// 0x839220 (false at the end)  // NAME 2: what it does
 	void First();																		// 0x839310 (no caller)  // NAME 2: what it does
 	void Reset() { It = Map->Systems.begin(); if (It == Map->Systems.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
-
+	const RefCountPtr<GalaxyMapSystemClass> &Get_Current() const { return(Current); }	// NAME 2 builder: iterator's current item accessor
 	GalaxyMapClass *Map;																// +0x00  // NAME 2: what it walks
 	std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> >::const_iterator It;				// +0x04  // NAME 1: the position
 	RefCountPtr<GalaxyMapSystemClass> Current;										// +0x0C  // NAME 1: the entry at It, NULL at the end
@@ -334,7 +334,7 @@ public:
 	bool Next();																		// 0x8394B0 (false at the end)  // NAME 2: what it does
 	void First();																		// 0x8395A0 (no caller)  // NAME 2: what it does
 	void Reset() { It = Map->Sectors.begin(); if (It == Map->Sectors.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
-
+	const RefCountPtr<GalaxyMapSectorClass> &Get_Current() const { return(Current); }	// NAME 2 builder: iterator's current item accessor
 	GalaxyMapClass *Map;																// +0x00  // NAME 2: what it walks
 	std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> >::const_iterator It;				// +0x04  // NAME 1: the position
 	RefCountPtr<GalaxyMapSectorClass> Current;										// +0x0C  // NAME 1: the entry at It, NULL at the end
@@ -348,7 +348,7 @@ public:
 	bool Next();																		// 0x839740 (false at the end)  // NAME 2: what it does
 	void First();																		// 0x839830 (no caller)  // NAME 2: what it does
 	void Reset() { It = Map->Gates.begin(); if (It == Map->Gates.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
-
+	const RefCountPtr<GalaxyMapGateClass> &Get_Current() const { return(Current); }	// NAME 2 builder: iterator's current item accessor
 	GalaxyMapClass *Map;																// +0x00  // NAME 2: what it walks
 	std::hash_map<int, RefCountPtr<GalaxyMapGateClass> >::const_iterator It;				// +0x04  // NAME 1: the position
 	RefCountPtr<GalaxyMapGateClass> Current;										// +0x0C  // NAME 1: the entry at It, NULL at the end
