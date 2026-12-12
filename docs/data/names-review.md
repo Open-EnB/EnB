@@ -23137,6 +23137,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `savatar` | `app/client/ui_starbase.cpp:2321` | builder |
 | 2 | `tm` | `app/client/ui_starbase.cpp:2366` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:2384` | builder |
+| 2 | `distance` | `app/client/ui_starbase.cpp:2465` | builder |
 | 2 | `tm` | `app/client/ui_starbase.cpp:2479` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:2625` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:2710` | builder |
@@ -23172,12 +23173,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3691` | builder |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
 | 2 | `group` | `app/client/ui_starbase.cpp:3916` | builder: the set GroupInfo field |
-| 2 | `Sort_Gadget_By_Distance` | `app/client/ui_starbase.cpp:3938` | builder |
-| 2 | `iface` | `app/client/ui_starbase.cpp:3938` | builder: parameter of Sort_Gadget_By_Distance |
-| 2 | `gadget` | `app/client/ui_starbase.cpp:3938` | builder: parameter of Sort_Gadget_By_Distance |
-| 2 | `pos` | `app/client/ui_starbase.cpp:3941` | builder |
-| 2 | `apos` | `app/client/ui_starbase.cpp:3942` | builder |
-| 2 | `distance` | `app/client/ui_starbase.cpp:3943` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:3992` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3994` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:4011` | builder |

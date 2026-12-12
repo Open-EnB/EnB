@@ -2462,8 +2462,8 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 {
 	if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) {
 		Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();
-		Vector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos;
-		int distance = (int)diff.Length();
+		int distance = (int)Vector3::Distance(UnknownC0.D->Avatar->Get_Transform().Get_Translation(), pos);	// NAME 2 builder
+
 		if (distance > 999) {
 			distance = 999;
 		} else if (distance < 1) {
@@ -3935,36 +3935,36 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAM
 
 
 
-static inline void Sort_Gadget_By_Distance(StarbaseInterface *iface, GadgetClass *gadget)	// 0x641FA0's first four copies (the same code at each): the gadget's sort order by its model's distance from the avatar, 1..999  // NAME 2 builder [iface 2, gadget 2]
-{
-	if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && iface->UnknownC0.D->Avatar) {
-		Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();	// NAME 2 builder
-		Vector3 apos = iface->UnknownC0.D->Avatar->Get_Transform().Get_Translation();	// NAME 2 builder
-		int distance = (int)(apos - pos).Length();	// NAME 2 builder
-		if (distance > 999) {
-			distance = 999;
-		} else if (distance < 1) {
-			distance = 1;
-		}
-		gadget->Set_Sort_Order(distance);
-	}
-}
 
-// The same through a difference vector (the hash table's copy: its own x87 order)
-#define UNKNOWN_DISTANCE_2(gadget) \
-	if ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \
-		Vector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \
-		Vector3 diff = UnknownC0.D->Avatar->Get_Transform().Get_Translation() - pos; \
-		int distance = (int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z); \
-		if (distance > 999) { \
-			distance = 999; \
-		} else if (distance < 1) { \
-			distance = 1; \
-		} \
-		(gadget)->Set_Sort_Order(distance); \
-	}
 
-// NOT EXACT: 0x641FA0, register (FO1 2026-12-11: the four identical copies through Sort_Gadget_By_Distance and ++it give hashtable::begin out of line as the client, residue 38 -> 26; left: the D4 walk keeps this in ebx and the table in a slot where the client keeps the iterator in edi / ebx and reloads this, frame 0x34 against 0x30; an iterator in place of the const_iterator gives the frame but 29; docs/attempts/641FA0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // 0x641FA0
 void StarbaseInterface::Unknown_641FA0()
 {
@@ -3972,33 +3972,33 @@ void StarbaseInterface::Unknown_641FA0()
 	if (UnknownC0.D->Avatar) {
 		MeshInterfaceClass::Deactivate();
 		for (i = 0; i < 4; i++) {
-			GadgetClass *gadget = Unknown118[i];
-			Sort_Gadget_By_Distance(this, gadget);
+			if (Unknown118[i]) {
+				Unknown_63BB10(Unknown118[i]);
+			}
 		}
 		if (Room == 0) {
-			GadgetClass *gadget = Unknown180;
-			Sort_Gadget_By_Distance(this, gadget);
+			Unknown_63BB10(Unknown180);
 		}
 		for (i = 0; i < 4; i++) {
-			GadgetClass *gadget = UnknownF8[i];
-			Sort_Gadget_By_Distance(this, gadget);
+			if (UnknownF8[i]) {
+				Unknown_63BB10(UnknownF8[i]);
+			}
 		}
 		for (i = 0; i < 14; i++) {
 			if (Unknown13C[i]) {
-				GadgetClass *gadget = Unknown13C[i]->Unknown14;
-				Sort_Gadget_By_Distance(this, gadget);
+				Unknown_63BB10(Unknown13C[i]->Unknown14);
 			}
 		}
-		UIStarbaseUnknownD4Map::const_iterator it;	// NAME 2 builder
+		UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 		for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
-			GadgetClass *gadget = savatar->Unknown14;
-			UNKNOWN_DISTANCE_2(gadget)
+			Unknown_63BB10(savatar->Unknown14);
 		}
 		MeshInterfaceClass::Activate();
 	}
 }
+
 
 
 
