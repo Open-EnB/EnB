@@ -399,22 +399,19 @@ LandClass::~LandClass(void)
 	Unknown_466F10();
 }
 
-// NOT EXACT 0x46AA40: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second
-// neighbour ecx / edx are swapped, in the third the client keeps cell.I in ebp across the push). A std::queue and the
-// patches indexed at each use give the client's frame 0x7C and inlining: the seed push_back 0x46BF70 out of line, the
-// queue's first iterator constructor called and the second inlined, _Freefront inlined (attempts.csv 0x46AA40)
 void LandClass::Limit_Levels(int x, int y)
 {
-	std::queue<Vector2i> queue;
+	std::queue<Vector2i> queue;	// NAME 2 builder
 	queue.push(Vector2i(x, y));
-	Vector2i next;
+	Vector2i next;	// NAME 2 builder
+	unsigned int next_level;	// NAME 2 builder
 	while (!queue.empty()) {
-		Vector2i &cell = queue.front();
+		Vector2i &cell = queue.front();	// NAME 2 builder
 		if (Patches[cell.J * GridWidth + cell.I]->Visited) {
 			queue.pop();
 		} else {
 			Patches[cell.J * GridWidth + cell.I]->Visited = true;
-			unsigned int level = Patches[cell.J * GridWidth + cell.I]->Level + 1;
+			unsigned int level = Patches[cell.J * GridWidth + cell.I]->Level + 1;	// NAME 2 builder
 			if (level > 4) {
 				level = 4;
 			}
@@ -422,14 +419,16 @@ void LandClass::Limit_Levels(int x, int y)
 			next.I = cell.I + 1;
 			if (next.I < GridWidth && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
 			next.I = cell.I - 1;
 			if (next.I >= 0 && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
@@ -437,14 +436,16 @@ void LandClass::Limit_Levels(int x, int y)
 			next.J = cell.J + 1;
 			if (next.J < GridWidth && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
 			next.J = cell.J - 1;
 			if (next.J >= 0 && !Patches[next.J * GridWidth + next.I]->Visited) {
 				queue.push(next);
-				if ((unsigned int)Patches[next.J * GridWidth + next.I]->Level > level) {
+				next_level = Patches[next.J * GridWidth + next.I]->Level;
+				if (next_level > level) {
 					Patches[next.J * GridWidth + next.I]->Level = level;
 				}
 			}
@@ -453,24 +454,24 @@ void LandClass::Limit_Levels(int x, int y)
 	}
 }
 
-// NOT EXACT 0x46B3C0: shape (7 masked rows, B10 2026-11-28: the matrix from its 16 floats, max as size += corner, the distance written out under WWMath::Sqrt, the field scale read by value per expression (Get_Scale), the size scaled by it, the corner copied into min after the size; left: the client consumes inv_extent at the last cell product, ours pops it after the change test; attempts.csv 0x46B3C0)
 void LandClass::Update_Patches(CameraClass &camera, int lod)
 {
-	Vector3 campos = camera.Get_Position(); Vector3 pos = campos;
-	float extent = Field->Get_Spacing_Vector().X * (float)(unsigned int)PatchSize;
-	float half = extent * 0.5f;
-	float inv_extent = 1.0f / extent;
-	float inv_spacing = 1.0f / Field->Get_Spacing_Vector().X;
-	int cell_x = (int)(inv_extent * campos.X);
-	int cell_y = (int)(inv_extent * campos.Y);
-	int cell_z = (int)(inv_extent * campos.Z);
-	int i, j;
+	Vector3 campos = camera.Get_Position();	// NAME 2 builder
+	float pos_x = campos.X, pos_y = campos.Y, pos_z = campos.Z;	// NAME 2 builder [pos_x, pos_y, pos_z]
+	float extent = Field->Get_Spacing_Vector().X * (float)(unsigned int)PatchSize;	// NAME 2 builder
+	float half = extent * 0.5f;	// NAME 2 builder
+	double inv_extent = 1.0f / extent;	// NAME 2 builder: cast back to float at each product so the third consumes the x87 reciprocal
+	float inv_spacing = 1.0f / Field->Get_Spacing_Vector().X;	// NAME 2 builder
+	int cell_x = (int)((float)inv_extent * campos.X);	// NAME 2 builder
+	int cell_y = (int)((float)inv_extent * campos.Y);	// NAME 2 builder
+	int cell_z = (int)((float)inv_extent * campos.Z);	// NAME 2 builder
+	int i, j;	// NAME 1 neutral [i, j]
 	if ((Dirty == true) | (CameraCellX ^ cell_x) | (cell_z ^ CameraCellZ) | (cell_y ^ CameraCellY)) {
 		Dirty = false;
 		for (i = 0; i < GridWidth; i++) {
 			for (j = 0; j < GridWidth; j++) {
-				LandPatchClass *patch = Patches[j * GridWidth + i];
-				float px, py;
+				LandPatchClass *patch = Patches[j * GridWidth + i];	// NAME 2 builder
+				float px, py;	// NAME 2 builder [px, py]
 				if (Field->Is_Wrapping()) {
 					px = (float)(((i - cell_x) & GridMask) - HalfGridWidth + cell_x) * extent;
 					py = (float)(((j - cell_y) & GridMask) - HalfGridWidth + cell_y) * extent;
@@ -481,12 +482,12 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 				patch->X = px;
 				patch->Y = py;
 				patch->Z = 0.0f;
-				Vector3 delta(pos.X - (px + half), pos.Y - (py + half), pos.Z - Field->Get_VScale() * patch->MidHeight);
-				float distance = WWMath::Sqrt(delta.X * delta.X + delta.Y * delta.Y + delta.Z * delta.Z);
-				int cells = (int)(distance * inv_spacing);
-				int threshold = LandLodDistances[lod];
-				int level = 4;
-				for (int l = 0; l < 4; l++) {
+				Vector3 delta(pos_x - (px + half), pos_y - (py + half), pos_z - Field->Get_VScale() * patch->MidHeight);	// NAME 2 builder
+				float distance = WWMath::Sqrt(delta.X * delta.X + delta.Y * delta.Y + delta.Z * delta.Z);	// NAME 2 builder
+				int cells = (int)(distance * inv_spacing);	// NAME 2 builder
+				int threshold = LandLodDistances[lod];	// NAME 2 builder
+				int level = 4;	// NAME 2 builder
+				for (int l = 0; l < 4; l++) {	// NAME 1 neutral
 					if (cells < threshold) {
 						level = l; break;
 					}
@@ -500,8 +501,8 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 		Limit_Levels((HalfGridWidth + cell_x) & GridMask, (HalfGridWidth + cell_y) & GridMask);
 		for (i = 0; i < GridWidth; i++) {
 			for (j = 0; j < GridWidth; j++) {
-				LandPatchClass *patch = Patches[j * GridWidth + i];
-				int level = patch->Level;
+				LandPatchClass *patch = Patches[j * GridWidth + i];	// NAME 2 builder
+				int level = patch->Level;	// NAME 2 builder
 				if (level != 0) {
 					if (Patches[((i - 1) & GridMask) + j * GridWidth]->Level < level) {
 						patch->Quarters |= 1;
@@ -524,15 +525,19 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 	}
 	for (i = 0; i < GridWidth; i++) {
 		for (j = 0; j < GridWidth; j++) {
-			int index = j * GridWidth + i;
-			LandPatchClass *patch = Patches[index];
-			LandPatchRecordClass *record = &PatchRecords[index];
+			int index = j * GridWidth + i;	// NAME 2 builder
+			LandPatchClass *patch = Patches[index];	// NAME 2 builder
+			LandPatchRecordClass *record = &PatchRecords[index];	// NAME 2 builder
 			Vector3 size((float)(unsigned int)PatchSize, (float)(unsigned int)PatchSize,
-				(float)Field->Get_Max_Value()); size.Scale(Field->Get_Spacing_Vector());
-			Vector3 min = *(const Vector3 *)&patch->X;
-			Vector3 max = size; max += *(const Vector3 *)&patch->X;
-			AABoxClass box(MinMaxAABoxClass(min, max));
-			bool visible = !camera.Cull_Box(box);
+				(float)Field->Get_Max_Value());	// NAME 2 builder
+			size.Scale(Field->Get_Spacing_Vector());
+			Vector3 min;	// NAME 2 builder
+			min.X = patch->X;
+			min.Y = patch->Y;
+			min.Z = patch->Z;
+			size += *(const Vector3 *)&patch->X;
+			AABoxClass box(MinMaxAABoxClass(min, size));	// NAME 2 builder
+			bool visible = !camera.Cull_Box(box);	// NAME 2 builder
 			patch->Visible = visible;
 			record->Visible = visible;
 			record->Level = patch->Level;
@@ -540,7 +545,7 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 	}
 	if (TheDisplacementMapLand->Unknown11) {
 		Matrix4 scale(Field->Get_Spacing(), 0.0f, 0.0f, 0.0f, 0.0f, Field->Get_YSpacing(), 0.0f, 0.0f,
-			0.0f, 0.0f, Field->Get_VScale(), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+			0.0f, 0.0f, Field->Get_VScale(), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);	// NAME 2 builder
 		TheDisplacementMapLand->Unknown_466F40(camera, lod, scale);
 	}
 }
