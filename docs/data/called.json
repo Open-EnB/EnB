@@ -2222,6 +2222,9 @@
 "?strtrim@@YAPADPAD@Z": [
 "0x9DB030"
 ],
+"?toLower@Wstring@@QAEXXZ": [
+"0x8B79E0"
+],
 "?truncate@Wstring@@QAEDK@Z": [
 "0x8B7AC0"
 ],

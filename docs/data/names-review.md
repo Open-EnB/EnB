@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13981 | 2927 |
+| 2 | one namer's description of what it is or does | 13982 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4204 |
 
 ## For review (score 3 and below)
@@ -18947,6 +18947,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `inset` | `app/client/html/htmlview.cpp:829` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:893` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:971` | builder |
+| 2 | `bytes` | `app/client/html/htmlview.cpp:979` | builder: first byte of the image data |
 | 2 | `for` | `app/client/html/htmlview.cpp:1034` | builder |
 | 2 | `item` | `app/client/html/htmlview.cpp:1035` | builder |
 | 2 | `pad` | `app/client/html/htmlview.cpp:1040` | builder |
