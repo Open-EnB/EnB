@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 13933 | 2928 |
+| 2 | one namer's description of what it is or does | 13932 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4203 |
 
 ## For review (score 3 and below)
@@ -29862,18 +29862,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
 | 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
 | 2 | `flags` | `app/wwudp/cordcon.cpp:991` | builder: the header flags byte (CordHeader::FLAGS) |
-| 2 | `ackcount` | `app/wwudp/cordcon.cpp:998` | builder; was ab: the ack count byte as read |
-| 2 | `resends` | `app/wwudp/cordcon.cpp:1001` | builder: the header byte kept in HeaderIn_ |
-| 2 | `seq` | `app/wwudp/cordcon.cpp:1008` | builder: the entry's sequence number |
+| 2 | `ackcount` | `app/wwudp/cordcon.cpp:999` | builder; was ab: the ack count byte as read |
+| 2 | `resends` | `app/wwudp/cordcon.cpp:1002` | builder: the header byte kept in HeaderIn_ |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:1009` | builder: the entry's sequence number |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1170` | builder: the block's sequence number |
 | 2 | `size` | `app/wwudp/cordcon.cpp:1172` | builder: the block length as read, before the fragment cut |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1175` | builder: the first fragment's seq |
 | 2 | `isfrag` | `app/wwudp/cordcon.cpp:1185` | builder: the block is one fragment of a message |
 | 2 | `frag` | `app/wwudp/cordcon.cpp:1186` | builder: the fragment index |
 | 2 | `fragindex` | `app/wwudp/cordcon.cpp:1187` | builder; was fb: the fragment index byte as read |
-| 2 | `active` | `app/wwudp/cordcon.cpp:1211` | builder: the active channels of this connection |
-| 2 | `for` | `app/wwudp/cordcon.cpp:1222` | builder: a missing sequence number |
-| 2 | `s` | `app/wwudp/cordcon.cpp:1222` | builder: parameter of for |
+| 2 | `for` | `app/wwudp/cordcon.cpp:1221` | builder: a missing sequence number |
+| 2 | `s` | `app/wwudp/cordcon.cpp:1221` | builder: parameter of for |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
 | 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
