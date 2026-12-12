@@ -956,8 +956,7 @@ void LandClass::Get_Vertex_Color(unsigned int x, unsigned int y, Vector3 &color)
 	color.Set((float)rgb[2] * OneOver255, (float)rgb[1] * OneOver255, (float)rgb[0] * OneOver255);
 }
 
-// NOT EXACT: field-offset (289 masked rows, from 293: the corners' zero-offset byte sums load j2 j0 j3 j1, the client j1 j2 j0 j3; the inner
-// rows run on the k1 set with k2 as partner (the client's registers in the row loops); attempts.csv 0x470F80)
+// 0x470F80. Average the horizon samples at the seams before computing each vertex's sky light.
 void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char *c)
 {
 	// the client: three copies of 65535 / (pi / 2) = 41720.875 (float 0xAE9AD0 in the four corners'
@@ -965,10 +964,6 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	static const float HORIZON_SCALE_4 = 41720.875f;
 	static const float HORIZON_SCALE_2 = 41720.875f;
 	const double HORIZON_SCALE_1 = 41720.875;	// NAME 2 builder
-	unsigned int mask = Field->Get_Mask();
-	unsigned int size = Field->Get_Size();
-	unsigned int wrap = mask & size;				// the row (column) after the last, wrapped: 0
-	unsigned int last_row = mask & (size - 1);	// the last row (column), wrapped
 	unsigned short *hz = (unsigned short *)c;	// per cell: the horizons towards -x and +x (log-coded tangents)
 	unsigned char h[8];
 	Vector3 color;
@@ -978,11 +973,19 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	unsigned int k0, k1, k2, k3;
 	unsigned int i2, j2, i3, j3;
 	unsigned int i0, j0, i1, j1;	// running indices of the rows' vertices: x 2 into the horizons, x 3 into a and b
-	// the first row: its vertices average with the last row's (the field wraps); the corners with all four corners
-	k0 = 0 << Field->Get_Log2();
+
+	unsigned int size = Field->Get_Size();	// NAME 2 builder
+	unsigned int last = size - 1;	// NAME 2 builder
+	unsigned int mask = Field->Get_Mask();	// NAME 2 builder
+	unsigned int last_row = mask & last;	// NAME 2 builder
+	int log_size = Field->Get_Log2();	// NAME 2 builder
+	unsigned int wrapped_row = mask & size;	// NAME 2 builder
+
+	// Average the first row with the last, and each corner with all four corners.
+	k0 = 0 << log_size;
 	i0 = k0 * 2;
 	j0 = i0 + k0;
-	k1 = mask << Field->Get_Log2();
+	k1 = mask << log_size;
 	i1 = k1 * 2;
 	j1 = i1 + k1;
 	k2 = k0 + mask;
@@ -996,8 +999,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
-		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
+		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		angle = atan(Unpack_Slope16(avg[1]));
+		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);
@@ -1014,14 +1019,18 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	j0 += 3;
 	i1 += 2;
 	j1 += 3;
-	for (x = 1; x < size - 1; x++) {
+	// Each loop has its own bound. VC6 orders the final row's loads differently with a shared bound.
+	unsigned int top_end = last;	// NAME 2 builder
+	for (x = 1; x < top_end; x++) {
 		{
 			unsigned short avg[2];
 			unsigned short *ec = HorizonEast;
 			avg[0] = (unsigned short)(((unsigned int)hz[i0] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i0 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
-			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
+			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			angle = atan(Unpack_Slope16(avg[1]));
+			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
 			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
@@ -1039,10 +1048,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		i1 += 2;
 		j1 += 3;
 	}
-	k2 = (0 << Field->Get_Log2()) + wrap;
+	k2 = (0 << Field->Get_Log2()) + (mask & size);
 	i2 = k2 * 2;
 	j2 = i2 + k2;
-	k3 = (mask << Field->Get_Log2()) + wrap;
+	k3 = (mask << Field->Get_Log2()) + (mask & size);
 	i3 = k3 * 2;
 	j3 = i3 + k3;
 	{
@@ -1050,8 +1059,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
-		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
+		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		angle = atan(Unpack_Slope16(avg[1]));
+		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);
@@ -1064,80 +1075,90 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 		n++;
 	}
-	// the inner rows: the first and last columns average with each other, the rest is the cell's own
-	for (y = 1; y < size - 1; y++) {
-		k1 = y << Field->Get_Log2();
+
+	// Average the outside columns together and use each interior cell directly.
+	unsigned int row_end = size - 1;	// NAME 2 builder
+	for (y = 1; y < row_end; y++) {
+		k0 = y << Field->Get_Log2();
+		i0 = k0 * 2;
+		j0 = i0 + k0;
+		k1 = k0 + mask;
 		i1 = k1 * 2;
 		j1 = i1 + k1;
-		k2 = k1 + mask;
-		i2 = k2 * 2;
-		j2 = i2 + k2;
 		{
 			unsigned short avg[2];
 			unsigned short *ec = HorizonEast;
-			avg[0] = (unsigned short)(((unsigned int)hz[i2] + (unsigned int)hz[i1]) >> 1);
-			avg[1] = (unsigned short)(((unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
-			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
+			avg[0] = (unsigned short)(((unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 1);
+			avg[1] = (unsigned short)(((unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 1);
+			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			angle = atan(Unpack_Slope16(avg[1]));
+			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
-			h[2] = (unsigned char)(((unsigned int)a[j2 + 1] + (unsigned int)a[j1 + 1]) >> 1);
-			h[3] = (unsigned char)(((unsigned int)b[j2 + 1] + (unsigned int)b[j1 + 1]) >> 1);
-			h[4] = (unsigned char)(((unsigned int)a[j2] + (unsigned int)a[j1]) >> 1);
-			h[5] = (unsigned char)(((unsigned int)b[j2 + 2] + (unsigned int)b[j1 + 2]) >> 1);
-			h[6] = (unsigned char)(((unsigned int)b[j2] + (unsigned int)b[j1]) >> 1);
-			h[7] = (unsigned char)(((unsigned int)a[j2 + 2] + (unsigned int)a[j1 + 2]) >> 1);
+			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
+			h[3] = (unsigned char)(((unsigned int)b[j1 + 1] + (unsigned int)b[j0 + 1]) >> 1);
+			h[4] = (unsigned char)(((unsigned int)a[j1] + (unsigned int)a[j0]) >> 1);
+			h[5] = (unsigned char)(((unsigned int)b[j1 + 2] + (unsigned int)b[j0 + 2]) >> 1);
+			h[6] = (unsigned char)(((unsigned int)b[j1] + (unsigned int)b[j0]) >> 1);
+			h[7] = (unsigned char)(((unsigned int)a[j1 + 2] + (unsigned int)a[j0 + 2]) >> 1);
 			Get_Vertex_Color(0, y, color);
 			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
 		}
-		i1 += 2;
-		j1 += 3;
-		for (x = 1; x < size - 1; x++) {
-			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(hz[i1])) * HORIZON_SCALE_1);
-			HorizonEast[n] = (unsigned short)(atan(Unpack_Slope16(hz[i1 + 1])) * HORIZON_SCALE_1);
-			h[0] = (unsigned char)(hz[i1] >> 8);
-			h[1] = (unsigned char)(hz[i1 + 1] >> 8);
-			h[2] = a[j1 + 1];
-			h[3] = b[j1 + 1];
-			h[4] = a[j1];
-			h[5] = b[j1 + 2];
-			h[6] = b[j1];
-			h[7] = a[j1 + 2];
+		i0 += 2;
+		j0 += 3;
+		unsigned int middle_end = size - 1;	// NAME 2 builder
+		for (x = 1; x < middle_end; x++) {
+			double angle = atan(Unpack_Slope16(hz[i0]));	// NAME 2 builder
+			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_1);
+			angle = atan(Unpack_Slope16(hz[i0 + 1]));
+			HorizonEast[n] = (unsigned short)((float)angle * HORIZON_SCALE_1);
+			h[0] = (unsigned char)(hz[i0] >> 8);
+			h[1] = (unsigned char)(hz[i0 + 1] >> 8);
+			h[2] = a[j0 + 1];
+			h[3] = b[j0 + 1];
+			h[4] = a[j0];
+			h[5] = b[j0 + 2];
+			h[6] = b[j0];
+			h[7] = a[j0 + 2];
 			Get_Vertex_Color(x, y, color);
 			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
-			i1 += 2;
-			j1 += 3;
+			i0 += 2;
+			j0 += 3;
 		}
-		k2 = (y << Field->Get_Log2()) + wrap;
-		i2 = k2 * 2;
-		j2 = i2 + k2;
+		k1 = (y << Field->Get_Log2()) + (mask & size);
+		i1 = k1 * 2;
+		j1 = i1 + k1;
 		{
 			unsigned short avg[2];
 			unsigned short *ec = HorizonEast;
-			avg[0] = (unsigned short)(((unsigned int)hz[i2] + (unsigned int)hz[i1]) >> 1);
-			avg[1] = (unsigned short)(((unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
-			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
+			avg[0] = (unsigned short)(((unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 1);
+			avg[1] = (unsigned short)(((unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 1);
+			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			angle = atan(Unpack_Slope16(avg[1]));
+			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
-			h[2] = (unsigned char)(((unsigned int)a[j2 + 1] + (unsigned int)a[j1 + 1]) >> 1);
-			h[3] = (unsigned char)(((unsigned int)b[j2 + 1] + (unsigned int)b[j1 + 1]) >> 1);
-			h[4] = (unsigned char)(((unsigned int)a[j2] + (unsigned int)a[j1]) >> 1);
-			h[5] = (unsigned char)(((unsigned int)b[j2 + 2] + (unsigned int)b[j1 + 2]) >> 1);
-			h[6] = (unsigned char)(((unsigned int)b[j2] + (unsigned int)b[j1]) >> 1);
-			h[7] = (unsigned char)(((unsigned int)a[j2 + 2] + (unsigned int)a[j1 + 2]) >> 1);
+			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
+			h[3] = (unsigned char)(((unsigned int)b[j1 + 1] + (unsigned int)b[j0 + 1]) >> 1);
+			h[4] = (unsigned char)(((unsigned int)a[j1] + (unsigned int)a[j0]) >> 1);
+			h[5] = (unsigned char)(((unsigned int)b[j1 + 2] + (unsigned int)b[j0 + 2]) >> 1);
+			h[6] = (unsigned char)(((unsigned int)b[j1] + (unsigned int)b[j0]) >> 1);
+			h[7] = (unsigned char)(((unsigned int)a[j1 + 2] + (unsigned int)a[j0 + 2]) >> 1);
 			Get_Vertex_Color(size - 1, y, color);
 			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
 		}
 	}
-	// the last row: averages with the first
+
+	// Average the last row with the first.
 	k0 = last_row << Field->Get_Log2();
 	i0 = k0 * 2;
 	j0 = i0 + k0;
-	k1 = wrap << Field->Get_Log2();
+	k1 = wrapped_row << Field->Get_Log2();
 	i1 = k1 * 2;
 	j1 = i1 + k1;
 	k2 = k0 + mask;
@@ -1151,8 +1172,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
-		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
+		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		angle = atan(Unpack_Slope16(avg[1]));
+		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);
@@ -1169,14 +1192,17 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	j0 += 3;
 	i1 += 2;
 	j1 += 3;
-	for (x = 1; x < size - 1; x++) {
+	unsigned int bottom_end = size - 1;	// NAME 2 builder
+	for (x = 1; x < bottom_end; x++) {
 		{
 			unsigned short avg[2];
 			unsigned short *ec = HorizonEast;
 			avg[0] = (unsigned short)(((unsigned int)hz[i0] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i0 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
-			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
+			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			angle = atan(Unpack_Slope16(avg[1]));
+			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
 			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
@@ -1194,10 +1220,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		i1 += 2;
 		j1 += 3;
 	}
-	k2 = (last_row << Field->Get_Log2()) + wrap;
+	k2 = (last_row << Field->Get_Log2()) + (mask & size);
 	i2 = k2 * 2;
 	j2 = i2 + k2;
-	k3 = (wrap << Field->Get_Log2()) + wrap;
+	k3 = (wrapped_row << Field->Get_Log2()) + (mask & size);
 	i3 = k3 * 2;
 	j3 = i3 + k3;
 	{
@@ -1205,8 +1231,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
-		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
+		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
+		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		angle = atan(Unpack_Slope16(avg[1]));
+		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);
