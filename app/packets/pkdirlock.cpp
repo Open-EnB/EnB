@@ -1,9 +1,10 @@
+// Stage 1 (build/2004-02-05) only: the base without Unknown20's handling and five functions keeping it in their own bodies, so the full link gives the client's pkdirlock slots 0x8816D0-0x882630 (Base ctors 0xC0 / 0xC0, Unknown_28 0x50, Request raw 0xC0 / Encode 0xE0, Sector ctor 0xD0 / Encode 0xF0, Global raw 0xE0, Release raw 0xC0 / Encode 0xE0); the update grew them in place. Stage 2 replaces the code.
 // Earth & Beyond client (reconstruction): app\packets\pkdirlock.cpp. Notes at the end of the file.
 #include "pkdirlock.h"
 #include "..\..\wwlib\nstrdup.h"
 #include <stdio.h>
 #include "..\shared\auth_product.h"
-DirLockBasePacketClass::DirLockBasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : Unknown0C(a), Unknown10(0), Unknown18(b), Unknown20(c), Unknown28(d)  // NAME 2 builder [a 1, name 2, b 1, c 1, d 1]
+DirLockBasePacketClass::DirLockBasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : Unknown0C(a), Unknown10(0), Unknown18(b), Unknown28(d)  // NAME 2 builder [a 1, name 2, b 1, c 1, d 1]
 {
 	if (name != 0) {
 		Unknown10 = nstrdup(name);
@@ -15,7 +16,6 @@ DirLockBasePacketClass::DirLockBasePacketClass(PacketClass *raw)  // NAME 2 buil
 	raw->Get_Data(&Unknown0C);
 	Unknown10 = raw->Get_String();
 	raw->Get_Data(&Unknown18);
-	raw->Get_Data(&Unknown20, sizeof(Unknown20));
 	raw->Get_Data(&Unknown28);
 }
 
@@ -30,7 +30,6 @@ void DirLockBasePacketClass::Unknown_28(PacketClass *raw)  // NAME 1 neutral [ra
 	raw->Add_Data(Unknown0C);
 	raw->Add_String(Unknown10);
 	raw->Add_Data(Unknown18);
-	raw->Add_Data(&Unknown20, sizeof(Unknown20));
 	raw->Add_Data(Unknown28);
 }
 
@@ -41,6 +40,7 @@ int DirLockBasePacketClass::Get_Data_Size()  // NAME 2 builder
 
 DirLockRequestPacketClass::DirLockRequestPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockBasePacketClass(a, name, b, c, d)  // NAME 3 agree qwen+sonnet [a 1, name 2, b 1, c 1, d 1]
 {
+	Unknown20 = c;
 }
 
 DirLockRequestPacketClass::DirLockRequestPacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
@@ -75,6 +75,7 @@ DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(int x, int a,
 
 DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
 {
+	raw->Get_Data(&Unknown20, sizeof(Unknown20));
 	raw->Get_Data(&Unknown30);
 }
 
@@ -102,6 +103,7 @@ int DirLockResponseSectorPacketClass::Get_Debug_String(char *buffer, int)  // NA
 
 DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int y, int d) : DirLockBasePacketClass(a, name, b, c, d), Unknown30(x), Unknown34(y)  // NAME 3 agree qwen+sonnet [x 1, a 1, name 2, b 1, c 1, y 1, d 1]
 {
+	Unknown20 = c;
 }
 
 DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
@@ -118,6 +120,7 @@ PacketClass *DirLockResponseGlobalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(224, Get_Data_Size());
 	DirLockBasePacketClass::Unknown_28(raw);
+	raw->Add_Data(&Unknown20, sizeof(Unknown20));
 	raw->Add_Data(Unknown30);
 	raw->Add_Data(Unknown34);
 	return(raw);
@@ -135,6 +138,7 @@ int DirLockResponseGlobalPacketClass::Get_Debug_String(char *buffer, int)  // NA
 
 DirLockReleasePacketClass::DirLockReleasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d) : DirLockBasePacketClass(a, name, b, c, d)  // NAME 3 agree qwen+sonnet [a 1, name 2, b 1, c 1, d 1]
 {
+	Unknown20 = c;
 }
 
 DirLockReleasePacketClass::DirLockReleasePacketClass(PacketClass *raw) : DirLockBasePacketClass(raw)  // NAME 3 agree qwen+sonnet [raw 1]
