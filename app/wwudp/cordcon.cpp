@@ -990,9 +990,10 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 	pos += sizeof(CordHeader);
 	unsigned char flags = hdr->Flags;	// NAME 2 builder: the header flags byte (CordHeader::FLAGS)
 	if (flags & CordHeader::FLAG_CLOSING) {
-		(State == CLOSE_ASKED || State == CLOSE_SENT)
-			? (State = CLOSED)
-			: (State = PEER_CLOSING);
+		if (State == CLOSE_ASKED || State == CLOSE_SENT)
+			State = CLOSED;
+		else
+			State = PEER_CLOSING;
 	}
 	if (flags & CordHeader::FLAG_ACKS) {
 		unsigned char ackcount = data[pos++];	// NAME 2 builder; was ab: the ack count byte as read
@@ -1013,7 +1014,6 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 			if ((kind == ACK && CloseSeq_ == seq) || (kind == ACK_THROUGH && CloseSeq_ <= seq)) {
 				State = CLOSED;
 			} else
-
 
 
 
@@ -1164,7 +1164,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 				return false;
 			}
 		} else {
-			break;
+			return true;
 		}
 		unsigned short len, channel;
 		uint32 seq;	// NAME 2 builder: the block's sequence number
@@ -1208,8 +1208,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 			}
 		}
 		if (mode != c->Mode && c->Mode == CordChannel::MODE_UNUSED) {
-			std::vector<CordChannel *> &active = Active_;	// NAME 2 builder: the active channels of this connection
-			active.insert(active.end(), c);
+			Active_.push_back(c);
 		}
 		c->Mode = mode;
 		if ((unsigned short)len != 0) {
@@ -1358,6 +1357,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		pos += len;
 	}
 	return true;
+
 
 
 
