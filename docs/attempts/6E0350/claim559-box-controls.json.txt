@@ -1,0 +1,48 @@
+{
+  "base": "0f29a15eb6a8613b11c4c7594234d314ace96bd2",
+  "file": "app/client/linebox.cpp",
+  "address": "0x6E0350",
+  "instructions": "Each patch is independent. Run git apply from the base, build the indicated translation unit with stock VC6 SP4, then compare it with the retail address using objdiff. The raw and stack-masked figures are instruction residues.",
+  "controls": [
+    {
+      "test": "Use Vector3::Add only for p0 through p3.",
+      "source_sha256": {
+        "app/client/linebox.cpp": "c032ebe815eb868d8fb4ae21fc41fb6a5b0e5e6ca2e83bcaa61951912b2e5463"
+      },
+      "raw": 7,
+      "masked": 7,
+      "frame": "0xbc",
+      "patch": "--- a/app/client/linebox.cpp\n+++ b/app/client/linebox.cpp\n@@ -80,7 +80,7 @@\n }\n \n // @0x6E0350\n-// NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+\n void LineBoxClass::Render(RenderInfoClass &rinfo)\n {\n \tVector3 center;\n@@ -114,10 +114,10 @@\n \t\t}\n \t}\n \n-\tVector3 p0 = Vector3(-extent.X, -extent.Y, extent.Z) + center;\n-\tVector3 p1 = Vector3(extent.X, -extent.Y, extent.Z) + center;\n-\tVector3 p2 = Vector3(extent.X, extent.Y, extent.Z) + center;\n-\tVector3 p3 = Vector3(-extent.X, extent.Y, extent.Z) + center;\n+\tVector3 p0; Vector3::Add(Vector3(-extent.X, -extent.Y, extent.Z), center, &p0);\n+\tVector3 p1; Vector3::Add(Vector3(extent.X, -extent.Y, extent.Z), center, &p1);\n+\tVector3 p2; Vector3::Add(Vector3(extent.X, extent.Y, extent.Z), center, &p2);\n+\tVector3 p3; Vector3::Add(Vector3(-extent.X, extent.Y, extent.Z), center, &p3);\n \tVector3 p4 = Vector3(-extent.X, -extent.Y, -extent.Z) + center;\n \tVector3 p5 = Vector3(extent.X, -extent.Y, -extent.Z) + center;\n \tVector3 p6 = Vector3(extent.X, extent.Y, -extent.Z) + center;\n"
+    },
+    {
+      "test": "Use Vector3::Add only for p4 through p7.",
+      "source_sha256": {
+        "app/client/linebox.cpp": "5da26def3f5d4574f9f0868842b54297a54371664781dd628c7ddef952a4549f"
+      },
+      "raw": 15,
+      "masked": 15,
+      "frame": "0xbc",
+      "patch": "--- a/app/client/linebox.cpp\n+++ b/app/client/linebox.cpp\n@@ -80,7 +80,7 @@\n }\n \n // @0x6E0350\n-// NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+\n void LineBoxClass::Render(RenderInfoClass &rinfo)\n {\n \tVector3 center;\n@@ -118,10 +118,10 @@\n \tVector3 p1 = Vector3(extent.X, -extent.Y, extent.Z) + center;\n \tVector3 p2 = Vector3(extent.X, extent.Y, extent.Z) + center;\n \tVector3 p3 = Vector3(-extent.X, extent.Y, extent.Z) + center;\n-\tVector3 p4 = Vector3(-extent.X, -extent.Y, -extent.Z) + center;\n-\tVector3 p5 = Vector3(extent.X, -extent.Y, -extent.Z) + center;\n-\tVector3 p6 = Vector3(extent.X, extent.Y, -extent.Z) + center;\n-\tVector3 p7 = Vector3(-extent.X, extent.Y, -extent.Z) + center;\n+\tVector3 p4; Vector3::Add(Vector3(-extent.X, -extent.Y, -extent.Z), center, &p4);\n+\tVector3 p5; Vector3::Add(Vector3(extent.X, -extent.Y, -extent.Z), center, &p5);\n+\tVector3 p6; Vector3::Add(Vector3(extent.X, extent.Y, -extent.Z), center, &p6);\n+\tVector3 p7; Vector3::Add(Vector3(-extent.X, extent.Y, -extent.Z), center, &p7);\n \n \tfloat width = dist * Width;\n \tLines[0]->Reset(p0, p1, width);\n"
+    },
+    {
+      "test": "Use a single named offset with Set and Add. Correct operations with misplaced stack slots.",
+      "source_sha256": {
+        "app/client/linebox.cpp": "9b276842cd6bd91acd190f8e840c1949639951294759d62eb0f6c1a16ce9cd84"
+      },
+      "raw": 163,
+      "masked": 0,
+      "frame": "0xbc",
+      "patch": "--- a/app/client/linebox.cpp\n+++ b/app/client/linebox.cpp\n@@ -114,14 +114,14 @@\n \t\t}\n \t}\n \n-\tVector3 p0 = Vector3(-extent.X, -extent.Y, extent.Z) + center;\n-\tVector3 p1 = Vector3(extent.X, -extent.Y, extent.Z) + center;\n-\tVector3 p2 = Vector3(extent.X, extent.Y, extent.Z) + center;\n-\tVector3 p3 = Vector3(-extent.X, extent.Y, extent.Z) + center;\n-\tVector3 p4 = Vector3(-extent.X, -extent.Y, -extent.Z) + center;\n-\tVector3 p5 = Vector3(extent.X, -extent.Y, -extent.Z) + center;\n-\tVector3 p6 = Vector3(extent.X, extent.Y, -extent.Z) + center;\n-\tVector3 p7 = Vector3(-extent.X, extent.Y, -extent.Z) + center;\n+\tVector3 corner; corner.Set(-extent.X, -extent.Y, extent.Z); Vector3 p0; Vector3::Add(corner, center, &p0);\n+\tcorner.Set(extent.X, -extent.Y, extent.Z); Vector3 p1; Vector3::Add(corner, center, &p1);\n+\tcorner.Set(extent.X, extent.Y, extent.Z); Vector3 p2; Vector3::Add(corner, center, &p2);\n+\tcorner.Set(-extent.X, extent.Y, extent.Z); Vector3 p3; Vector3::Add(corner, center, &p3);\n+\tcorner.Set(-extent.X, -extent.Y, -extent.Z); Vector3 p4; Vector3::Add(corner, center, &p4);\n+\tcorner.Set(extent.X, -extent.Y, -extent.Z); Vector3 p5; Vector3::Add(corner, center, &p5);\n+\tcorner.Set(extent.X, extent.Y, -extent.Z); Vector3 p6; Vector3::Add(corner, center, &p6);\n+\tcorner.Set(-extent.X, extent.Y, -extent.Z); Vector3 p7; Vector3::Add(corner, center, &p7);\n \n \tfloat width = dist * Width;\n \tLines[0]->Reset(p0, p1, width);\n"
+    },
+    {
+      "test": "Use Vector3::Add with a temporary for each offset.",
+      "source_sha256": {
+        "app/client/linebox.cpp": "bb3f50b28e327d37818dac215db1bf45a928e3f2ae15a5abd35bd9717dc0b790"
+      },
+      "raw": 0,
+      "masked": 0,
+      "frame": "0xbc",
+      "patch": "--- a/app/client/linebox.cpp\n+++ b/app/client/linebox.cpp\n@@ -80,7 +80,7 @@\n }\n \n // @0x6E0350\n-// NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+\n void LineBoxClass::Render(RenderInfoClass &rinfo)\n {\n \tVector3 center;\n@@ -113,15 +113,15 @@\n \t\t\textent[i] = (min < extent[i]) ? extent[i] : min;\n \t\t}\n \t}\n-\n-\tVector3 p0 = Vector3(-extent.X, -extent.Y, extent.Z) + center;\n-\tVector3 p1 = Vector3(extent.X, -extent.Y, extent.Z) + center;\n-\tVector3 p2 = Vector3(extent.X, extent.Y, extent.Z) + center;\n-\tVector3 p3 = Vector3(-extent.X, extent.Y, extent.Z) + center;\n-\tVector3 p4 = Vector3(-extent.X, -extent.Y, -extent.Z) + center;\n-\tVector3 p5 = Vector3(extent.X, -extent.Y, -extent.Z) + center;\n-\tVector3 p6 = Vector3(extent.X, extent.Y, -extent.Z) + center;\n-\tVector3 p7 = Vector3(-extent.X, extent.Y, -extent.Z) + center;\n+\tVector3 p0, p1, p2, p3, p4, p5, p6, p7;\t// NAME 2 builder [p0, p1, p2, p3, p4, p5, p6, p7]: box corners\n+\tVector3::Add(Vector3(-extent.X, -extent.Y, extent.Z), center, &p0);\n+\tVector3::Add(Vector3(extent.X, -extent.Y, extent.Z), center, &p1);\n+\tVector3::Add(Vector3(extent.X, extent.Y, extent.Z), center, &p2);\n+\tVector3::Add(Vector3(-extent.X, extent.Y, extent.Z), center, &p3);\n+\tVector3::Add(Vector3(-extent.X, -extent.Y, -extent.Z), center, &p4);\n+\tVector3::Add(Vector3(extent.X, -extent.Y, -extent.Z), center, &p5);\n+\tVector3::Add(Vector3(extent.X, extent.Y, -extent.Z), center, &p6);\n+\tVector3::Add(Vector3(-extent.X, extent.Y, -extent.Z), center, &p7);\n \n \tfloat width = dist * Width;\n \tLines[0]->Reset(p0, p1, width);\n"
+    }
+  ]
+}
