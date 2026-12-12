@@ -1,0 +1,121 @@
+HYPOTHESIS = 'Batch 6: retin_if achieved res 0 (1649/1649, fnorder 0) with Active_.push_back(c) differing only in 3 return-false branch targets (0x00ad vs 0x852fac), while break+return true gets the exact 0x852fac targets. Test (A) retin_if with trailing return / goto / for(;;) / do-while / FALSE-TRUE to flip the 3 branch targets to 0x852fac, and (B) break+return true with if/else + memcpy(&type/resends/ackcount/kind) + for(;;) + do-while + FALSE-TRUE to flip ??_G=1 -> ??_G=2.'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::handlePacket'
+ADDRESS = 0x851AE0
+
+OLD_ACTIVE = (
+    '\t\tif (mode != c->Mode && c->Mode == CordChannel::MODE_UNUSED) {\n'
+    '\t\t\tstd::vector<CordChannel *> &active = Active_;\t// NAME 2 builder: the active channels of this connection\n'
+    '\t\t\tactive.insert(active.end(), c);\n'
+    '\t\t}'
+)
+NEW_PUSH = (
+    '\t\tif (mode != c->Mode && c->Mode == CordChannel::MODE_UNUSED) {\n'
+    '\t\t\tActive_.push_back(c);\n'
+    '\n'
+    '\t\t}'
+)
+
+OLD_BREAK = '\t\t} else {\n\t\t\tbreak;\n\t\t}'
+NEW_RET_IN = '\t\t} else {\n\t\t\treturn true;\n\t\t}'
+OLD_RET_OUT = '\t\tpos += len;\n\t}\n\treturn true;'
+NEW_NO_RET_OUT = '\t\tpos += len;\n\t}\n'
+
+OLD_CLOSE = (
+    '\tif (flags & CordHeader::FLAG_CLOSING) {\n'
+    '\t\t(State == CLOSE_ASKED || State == CLOSE_SENT)\n'
+    '\t\t\t? (State = CLOSED)\n'
+    '\t\t\t: (State = PEER_CLOSING);\n'
+    '\t}'
+)
+NEW_CLOSE_IF = (
+    '\tif (flags & CordHeader::FLAG_CLOSING) {\n'
+    '\t\tif (State == CLOSE_ASKED || State == CLOSE_SENT) State = CLOSED;\n'
+    '\t\telse State = PEER_CLOSING;\n'
+    '\n'
+    '\t}'
+)
+
+OLD_TYPE = '\t\ttype = data[pos++];'
+NEW_TYPE_MC = '\t\tmemcpy(&type, data + pos, sizeof(type)); pos += sizeof(type);'
+
+OLD_RESENDS = '\tunsigned char resends = data[pos++];\t// NAME 2 builder: the header byte kept in HeaderIn_'
+NEW_RESENDS_MC = '\tunsigned char resends; memcpy(&resends, data + pos, sizeof(resends)); pos += sizeof(resends);'
+
+OLD_ACKCNT = '\t\tunsigned char ackcount = data[pos++];\t// NAME 2 builder; was ab: the ack count byte as read'
+NEW_ACKCNT_MC = '\t\tunsigned char ackcount; memcpy(&ackcount, data + pos, sizeof(ackcount)); pos += sizeof(ackcount);'
+
+OLD_KIND = '\t\tunsigned char kind = data[pos];\n\t\tunsigned short channel;\n\t\tuint32 seq;\t// NAME 2 builder: the entry\'s sequence number\n\t\tpos++;'
+NEW_KIND_MC = '\t\tunsigned char kind; memcpy(&kind, data + pos, sizeof(kind)); pos += sizeof(kind);\n\t\tunsigned short channel;\n\t\tuint32 seq;\n'
+
+OLD_WHILE = '\tCordMessage m;\n\twhile (true) {'
+NEW_FOR = '\tCordMessage m;\n\tfor (;;) {'
+NEW_DOWHILE_TOP = '\tCordMessage m;\n\tdo {'
+NEW_DOWHILE_BOT_BRK = '\t\tpos += len;\n\t} while (true);\n\treturn true;'
+NEW_DOWHILE_BOT_RETIN = '\t\tpos += len;\n\t} while (true);\n'
+
+BASE = [(OLD_ACTIVE, NEW_PUSH)]
+RETIN_IF = BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_RET_OUT, NEW_NO_RET_OUT), (OLD_CLOSE, NEW_CLOSE_IF)]
+BRK_IF = BASE + [(OLD_CLOSE, NEW_CLOSE_IF)]
+
+FORMS = {
+    # --- Group A: variants on retin_if (which is already res 0, BRANCH 3s/3t) ---
+    'retin_if_trail_true': BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_CLOSE, NEW_CLOSE_IF)],
+    'retin_if_trail_false': BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_RET_OUT, '\t\tpos += len;\n\t}\n\treturn false;'), (OLD_CLOSE, NEW_CLOSE_IF)],
+    'retin_if_for': RETIN_IF + [(OLD_WHILE, NEW_FOR)],
+    'retin_if_for_trail': BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_CLOSE, NEW_CLOSE_IF), (OLD_WHILE, NEW_FOR)],
+    'retin_if_dowhile': BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_CLOSE, NEW_CLOSE_IF), (OLD_WHILE, NEW_DOWHILE_TOP), (OLD_RET_OUT, NEW_DOWHILE_BOT_RETIN)],
+    'retin_if_dowhile_trail': BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_CLOSE, NEW_CLOSE_IF), (OLD_WHILE, NEW_DOWHILE_TOP), (OLD_RET_OUT, NEW_DOWHILE_BOT_BRK)],
+    'retin_if_goto': BASE + [(OLD_BREAK, '\t\t} else {\n\t\t\tgoto done;\n\t\t}'), (OLD_RET_OUT, '\t\tpos += len;\n\t}\ndone:\treturn true;'), (OLD_CLOSE, NEW_CLOSE_IF)],
+    'retin_if_FALSE': RETIN_IF + [
+        ('\tFAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return false;', '\tFAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return FALSE;'),
+        ('\t\tCORD_HARNESS_COUNT(this, Rejected);\n\t\treturn false;', '\t\tCORD_HARNESS_COUNT(this, Rejected);\n\t\treturn FALSE;'),
+        ('\t\t\tif (pos >= datalen) {\n\t\t\t\treturn false;\n\t\t\t}', '\t\t\tif (pos >= datalen) {\n\t\t\t\treturn FALSE;\n\t\t\t}'),
+        (NEW_RET_IN, '\t\t} else {\n\t\t\treturn TRUE;\n\t\t}'),
+    ],
+    'retin_if_break_false': BASE + [
+        ('\t\tif (pos != datalen) {\n\t\t\tif (pos >= datalen) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t} else {\n\t\t\tbreak;\n\t\t}',
+         '\t\tif (pos != datalen) {\n\t\t\tif (pos >= datalen) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t} else {\n\t\t\treturn true;\n\t\t}'),
+        (OLD_RET_OUT, '\t\tpos += len;\n\t}\n\treturn false;'),
+        (OLD_CLOSE, NEW_CLOSE_IF),
+    ],
+    'retin_tern_mctype_trail': BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_TYPE, NEW_TYPE_MC)],
+    'retin_tern_mctype_goto': BASE + [(OLD_BREAK, '\t\t} else {\n\t\t\tgoto done;\n\t\t}'), (OLD_RET_OUT, '\t\tpos += len;\n\t}\ndone:\treturn true;'), (OLD_TYPE, NEW_TYPE_MC)],
+    'retin_if_mctype_trail': BASE + [(OLD_BREAK, NEW_RET_IN), (OLD_CLOSE, NEW_CLOSE_IF), (OLD_TYPE, NEW_TYPE_MC)],
+
+    # --- Group B: variants on break + return true (which already has exact 0x852fac branch targets!) ---
+    'brk_if_mctype': BRK_IF + [(OLD_TYPE, NEW_TYPE_MC)],
+    'brk_if_for': BRK_IF + [(OLD_WHILE, NEW_FOR)],
+    'brk_tern_for': BASE + [(OLD_WHILE, NEW_FOR)],
+    'brk_if_dowhile': BRK_IF + [(OLD_WHILE, NEW_DOWHILE_TOP), (OLD_RET_OUT, NEW_DOWHILE_BOT_BRK)],
+    'brk_tern_dowhile': BASE + [(OLD_WHILE, NEW_DOWHILE_TOP), (OLD_RET_OUT, NEW_DOWHILE_BOT_BRK)],
+    'brk_if_mctype_for': BRK_IF + [(OLD_TYPE, NEW_TYPE_MC), (OLD_WHILE, NEW_FOR)],
+    'brk_if_mc_resends': BRK_IF + [(OLD_RESENDS, NEW_RESENDS_MC)],
+    'brk_tern_mc_resends': BASE + [(OLD_RESENDS, NEW_RESENDS_MC)],
+    'brk_if_mc_ackcnt': BRK_IF + [(OLD_ACKCNT, NEW_ACKCNT_MC)],
+    'brk_if_mc_kind': BRK_IF + [(OLD_KIND, NEW_KIND_MC)],
+    'brk_if_mc_all4': BRK_IF + [(OLD_TYPE, NEW_TYPE_MC), (OLD_RESENDS, NEW_RESENDS_MC), (OLD_ACKCNT, NEW_ACKCNT_MC), (OLD_KIND, NEW_KIND_MC)],
+    'brk_tern_mc_all4': BASE + [(OLD_TYPE, NEW_TYPE_MC), (OLD_RESENDS, NEW_RESENDS_MC), (OLD_ACKCNT, NEW_ACKCNT_MC), (OLD_KIND, NEW_KIND_MC)],
+    'brk_if_FALSE': BRK_IF + [
+        ('\tFAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return false;', '\tFAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return FALSE;'),
+        ('\t\tCORD_HARNESS_COUNT(this, Rejected);\n\t\treturn false;', '\t\tCORD_HARNESS_COUNT(this, Rejected);\n\t\treturn FALSE;'),
+        ('\t\t\tif (pos >= datalen) {\n\t\t\t\treturn false;\n\t\t\t}', '\t\t\tif (pos >= datalen) {\n\t\t\t\treturn FALSE;\n\t\t\t}'),
+        (OLD_RET_OUT, '\t\tpos += len;\n\t}\n\treturn TRUE;'),
+    ],
+    'brk_tern_FALSE': BASE + [
+        ('\tFAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return false;', '\tFAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return FALSE;'),
+        ('\t\tCORD_HARNESS_COUNT(this, Rejected);\n\t\treturn false;', '\t\tCORD_HARNESS_COUNT(this, Rejected);\n\t\treturn FALSE;'),
+        ('\t\t\tif (pos >= datalen) {\n\t\t\t\treturn false;\n\t\t\t}', '\t\t\tif (pos >= datalen) {\n\t\t\t\treturn FALSE;\n\t\t\t}'),
+        (OLD_RET_OUT, '\t\tpos += len;\n\t}\n\treturn TRUE;'),
+    ],
+    'brk_if_mctype_enc': BRK_IF + [(OLD_TYPE, NEW_TYPE_MC), ('\tDecrypt_Data(data + PACKET_ENCRYPTION_OFFSET, datalen - PACKET_ENCRYPTION_OFFSET, counter);', '\tEncrypt_Data(data + PACKET_ENCRYPTION_OFFSET, datalen - PACKET_ENCRYPTION_OFFSET, counter);')],
+    'brk_if_close_4line': BASE + [
+        (OLD_CLOSE,
+         '\tif (flags & CordHeader::FLAG_CLOSING) {\n'
+         '\t\tif (State == CLOSE_ASKED || State == CLOSE_SENT) {\n'
+         '\t\t\tState = CLOSED;\n'
+         '\t\t} else { State = PEER_CLOSING; }\n'
+         '\t}'),
+        (OLD_TYPE, NEW_TYPE_MC),
+    ],
+}
