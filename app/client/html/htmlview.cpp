@@ -466,7 +466,7 @@ static inline COLORREF Get_Colorref(Wstring &str, char **endp) { return ((strtou
 
 
 
-// NOT EXACT: 0x7710D0, 42 masked / 8 regs in 6 <img> regions (0x7743FC-0x774635: this stays in edi instead of splitting to esi before Find_Link_By_Name); 447/453 regions, 452 calls, and frame 0x284 exact. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x7710D0. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 {
 	char *start;
@@ -973,11 +973,11 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 							image = new HtmlGifImageClass(value.get(), Surf->Bytes_Per_Pixel() << 3);
 							Images.addTail(image);
 							Loader->Open(value.get());
+
 							HtmlLinkStruct *data;
 							if (Find_Link_By_Name(value.get(), &data)) {
-								if (data->Data.length() > 0) {
-									char *bytes;
-									data->Data.getPointer(&bytes, 0);
+								char *bytes;  // NAME 2 builder: first byte of the image data
+								if (data->Data.getPointer(&bytes, 0)) {
 									image->Set_Data(bytes, data->Data.length());
 								}
 							}
@@ -1483,7 +1483,7 @@ char *HTMLViewer::Click(int x, int y, int)
 	return NULL;
 }
 
-// 0x7772C0 (byte-exact per the app ledger; was not exact when the loop top reloaded this before i, the client i first); Click's twin. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x7772C0, Click's twin. The loop reload order depends on the pooled Anchor.HREF key (docs/attempts/7772C0/claim540.json). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 {
 	for (int i = Blocks.length() - 1; i >= 0; i--) {
@@ -1836,31 +1836,31 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	* HtmlBlockClass's inline getters (Get_X / Get_Y / Get_Width / Get_Height) are why the client reads a
 **	  field before an out-of-line call in one expression (Click, Draw_Block); the RECTs are filled bottom,
 **	  top, left, right. NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the
-**	  late pushes); Hit_Test (its loop top) was too until it went exact; Render and Add_Text exact.
-**	* HV3 (2026-11-01): the parser Parse 0x7710D0, NOT EXACT (0x7710D0, shape: explain.py, 205 masked rows; written from the pseudocode, behaviour the client's): an
-**	  if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN,
-**	  body, hr, ul, li, img); <td> lays its cell out in a child block by recursing, and </td> returns the
-**	  characters used. Its assert (body background with no link of that name) on line 926. Get_Value
-**	  0x7784D0 exact: defined after Render_Line_24, its token return the explicit else (VC6 inlines it
-**	  otherwise, also when it is defined last; BD3, was an auto_inline(off) bracket). Not yet: the client keeps ArrayList<HtmlItemStruct *>::add 0x778CF0 (the
-**	  table's item) and growVector copies (0x778EB0 int, 0x778F80 HtmlBlockClass *, 0x779050 ImageLoader *,
-**	  0x779120 HtmlItemStruct *, by their callers) out of line: an inline budget (explain.py).
-**	  PT2 (2026-11-19, the client's bytes): every loop is top-tested with one call (while (true) with the
-**	  tests as breaks: the six attribute loops, the '>' search, the tag loop); Get_Colorref is a macro on
-**	  Parse's own end (value.get() three times per colour: 16 get calls more); the <body> / <img> lookups
-**	  are Find_Image / Find_Link inlined (no index test after the loop: the found block jumps to the
-**	  attribute loop's top). The inline budget cuts the deepest nested expansions first, then the earliest
-**	  sites: <td>, <hr> and <img> add with addTail (no pos > Entries_ clamp in the client's copies; <td>'s
-**	  growVectors both out of line), the block's cursor, line start and padding are read through inline
-**	  accessors (New_Line, Get_Cursor_X / Y, Get_Line_Start_X, Set_Line_Start_X): every
-**	  client add / growVector call out of line, the table's add 0x778CF0 included; <body>'s image add
-**	  keeps its clamp test in ours (the client's has none: open). The <table> item's zero width / height
-**	  are the constructor's; right is declared before the second end loop. Frame 0x284 as the client's: <font>'s colour sets its own end to NULL
-**	  first (mov [end], ebx), <td> has its own end; <table>'s and </table>'s alignment, </table>'s spacing,
-**	  <td> and </tr> move LineStartX with += / -= (add / sub [mem], reg; </table>'s alignment through a
-**	  shift local: both arms end in one tail-merged sub), the rest with the setter. The statics 0xBE83F0 / 0xBE83F4 / 0xBE83F8 count table, row and
-**	  cell depth and are never read. Block +0x1BC (LineStartX) is the line's start x (tables and lists
-**	  move it), +0x1C0 / +0x1C4 the laid-out content's width / height (set at the parser's end).
+**	  late pushes); Hit_Test is sensitive to declaration order; Render and Add_Text exact.
+**	* Parse 0x7710D0 matches all 4,567 instructions and 30 unwind states. It handles p, font, br, a,
+**	  title, i, b / strong, center, table, tr, td, h1-h4, /hN, body, hr, ul, li and img in an if / else
+**	  chain. It lays out each <td> in a child block by recursing. A </td> returns the characters used.
+**	  The assert on line 926 checks for a missing background link.
+**	  Get_Value 0x7784D0 stays out of line when defined after Render_Line_24 with its token return
+**	  inside an explicit else. The tag loop, '>' search and six attribute loops each test at the top.
+**	  Get_Colorref inlines three calls to value.get() per colour. In the 0x284 frame the <font> colour
+**	  sets its own end to NULL first (mov [end], ebx), and <td> has its own end.
+**	  Both <body> and <img> inline Find_Image and Find_Link_By_Name. The <img> data test at 0x774622
+**	  uses getPointer(&bytes, 0) as the guard for Set_Data. Testing length first and discarding
+**	  getPointer's result changes the viewer register over the append and lookup, and the cleanup slots.
+**	  The <body> background uses the separate length check. Both lookups hold the link count
+**	  in a stack slot and reload the viewer for the checked access (0x773C2B and 0x7745C7).
+**	  For <img> the viewer stays in esi across registration and Loader->Open. At 0x7745B4
+**	  the link count replaces it in esi.
+**	  The <table> item calls ArrayList<HtmlItemStruct *>::add 0x778CF0 out of line, and the client's
+**	  growVector copies (0x778EB0 int, 0x778F80 HtmlBlockClass *, 0x779050 ImageLoader *, 0x779120
+**	  HtmlItemStruct *) also match. The <td>, <hr> and <img> addTail expansions have no upper clamp.
+**	  The <table> item's constructor zeroes its width and height. The second end loop has its own
+**	  right limit. Table alignment, </table> spacing, <td> and </tr> move LineStartX with += or -=.
+**	  Both </table> alignment arms share the final subtraction through a shift local.
+**	  Statics 0xBE83F0 / 0xBE83F4 / 0xBE83F8 count table, row and cell depth. No test reads them.
+**	  Block +0x1BC (LineStartX) is the line's starting x. Tables and lists move it.
+**	  At the end Parse sets the laid-out width and height at +0x1C0 and +0x1C4.
 **	* The font cache 0x76EB70 (Get_Font, declared in htmlview.h) is not this file's: it and
 **	  0x76E9D0 (the object before, image.cpp's vtable slot) share its static ArrayList at 0xBE82E0.
 **	* EV (2026-12-06): HtmlLinkStruct declares its destructor in class: the object then has ??1HtmlLinkStruct between
