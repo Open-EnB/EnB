@@ -990,8 +990,8 @@ int RegistrationInterface::Unknown_5F33E0(unsigned short group)
 {
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
-		if ((*button).second.Group == group && (*button).second.Selected) {
-			return((*button).second.Id);
+		if (button->second.Group == group) {
+			if (button->second.Selected) { return(button->second.Id); }
 		}
 		button++;
 	}
@@ -1882,13 +1882,13 @@ void RegistrationInterface::Unknown_5F8520(const char *name, const char *text)
 // @0x5F8560 (0x5F86F0, 0x5F89F0 inlined; 0x5F1A10's case 7 inlines this)
 void RegistrationInterface::Unknown_5F8560()
 {
-	if ((UnknownD4 == 1 && Unknown11B) || (UnknownD4 == 0 && Unknown11D) || UnknownD4 == 0x17) {
+	if ((UnknownD4 == 1 && Unknown11B) || (UnknownD4 == 0 && Unknown11D) || UnknownD4 == 0x17)
 		Unknown_5F86F0();
-	} else {
-		Unknown_5F3770(Unknown_5F89F0());
+	else {
+		int prev = Unknown_5F89F0();  // NAME 2 builder
+		Unknown_5F3770(prev);
 	}
 }
-
 
 
 
@@ -1934,11 +1934,11 @@ void RegistrationInterface::Unknown_5F87D0()
 int RegistrationInterface::Unknown_5F89F0()
 {
 	int state = Unknown_5F8A90();
-	if (UnknownD8.size()) {	// no != 0: the function costs the inliner two nodes less, and the client inlines it into 0x5F8560's copies where ours called it (0x5FBD30 cases 1 / 3, 0x600000 case 4)
+	if (!UnknownD8.empty())	// unbraced !empty() matches the client's 0x5F89F0 inlining depth and budget in 0x5FBD30 and 0x600000
 		UnknownD8.pop_back();
-	}
 	return(state);
 }
+
 
 // @0x5F8A90
 int RegistrationInterface::Unknown_5F8A90()
@@ -2972,9 +2972,9 @@ void RegistrationInterface::On_Error()
 
 
 
-// NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's field-offset row is a misalignment past string assigns ours inlines; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
-// email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through ComboboxInterface::Get_Selected
-// (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); the wait texts of cases 7 / 8 / 1 / 4 through 0x5FAFF0 as cases 0x11 / 0x14, where the client calls it: its only out-of-line callers 0x5FEDE4 / 0x5FEF2B sit after the point the inliner stops (P1); left: two map::insert the client calls (case 4's 2nd text 0x5FC9CD, case 0xC's text 5 0x5FD982) and the stop point, five string stores of case 0xD early (0x5FEA70); case 8 ends in return as its siblings: the back-out block in line at 0x5FC0D6 as the client's (F6); masked residue 318, 189 with the three calls written out and eight insert sites off)
+// NOT EXACT: inline-budget (behaviour the client's, FB3 2026-12-12; 0x5F33E0 button->second + nested if, 0x5F8560 unbraced if + prev local, 0x5F89F0 unbraced !empty() cut 0x5FBD30 res 318 -> 45, raw 594 -> 45, score 0.99, d=0+0 and remove the surplus char_traits<char>::copy thunk;
+// all 79 back-out, map::insert, payment operator= (0x5FEA70), and late Get_Unknown34 calls match client's inlining; 0x600000 res 353 -> 289;
+// 4 regions left: r104 @0x5FC927 (case 3 back-out cross-jump), r182 @0x5FD24C (this_year/flag schedule), r343/r344 @0x5FE85E/@0x5FE9AD (case 0xD arms 5-8 call Get_Unknown34 instead of inlining))
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
 { __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop

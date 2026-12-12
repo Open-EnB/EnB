@@ -17,7 +17,6 @@ WarpCameraModuleClass::WarpCameraModuleClass(SpaceClientClass *client) :
 }
 
 // 0x79C970
-// NOT EXACT: shape (14 masked rows, raw 157, was 16/165: tm * Vector3(1,0,0) fixes r2 Length2 (x^2+z^2)+y^2 and named dot cuts r6 6->4; left: first product after Inv_Sqrt in r3/r8/r9, r5 Cross_Product(dir,x) order, r6 Dot_Product order, r7 store schedule; attempts.csv)
 void WarpCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
 {
 	ClientObjectClass *obj = Client->Find_Object(TargetID);
@@ -25,7 +24,10 @@ void WarpCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat
 		Vector3 pos = Position;
 		SphereClass sphere;
 		obj->Get_Bounding_Sphere(&sphere);
-		Vector3 dir = Normalize(sphere.Center - pos);
+		Vector3 center = sphere.Center;	// NAME 2 builder: the target's bounding-sphere centre
+		Vector3 dir;	// NAME 2 builder: unit direction from Position to center
+		dir = center - pos;
+		dir.Normalize();
 		Vector3 up;
 		if (WorldUp) {
 			up.Set(0.0f, 0.0f, 1.0f);
@@ -49,9 +51,12 @@ void WarpCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat
 				up.Normalize();
 			}
 		}
-		Vector3 right = Normalize(Vector3::Cross_Product(dir, up));
-		Vector3 cam_up = Normalize(Vector3::Cross_Product(right, dir));
-		Matrix3D cam(right, cam_up, -dir, Position);
+		Vector3 right;	// NAME 2 builder: camera right axis (dir x up)
+		right = Vector3::Cross_Product(dir, up);
+		right.Normalize();
+		up = Vector3::Cross_Product(right, dir);
+		up.Normalize();
+		Matrix3D cam(right, up, -dir, Position);	// NAME 2 builder: camera transform matrix
 		*des_pos = cam.Get_Translation();
 		*des_quat = Build_Quaternion(cam);
 	}
