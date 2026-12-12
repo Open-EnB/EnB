@@ -820,7 +820,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local, the update insert as insert(end(), render) (one inline layer below push_back: 42 -> 39; the client calls insert 0x7AF200); left: the insert's converting constructor (inline in the client, 0x7A9078) and the sector render's release at the continue (0x7A9054), the stale loops' eax / ecx / edx naming (see attempts.csv)
+// NOT EXACT: raw 48 (down from 189), regs-masked 10 (down from 23), masked 46, frame 0x60/0x60 exact, UNWIND 0 exact, 79/79 calls exact, 0 surplus thunks (sector insert converting ctor inlined at 0x7A9078, continue release inlined at 0x7A9047), 0-byte image extent delta (1623/1628 -> 0x660); no dead code (unused map local dropped): GalaxyMap*IteratorClass::Get_Current() inline accessors, sector const RefCountPtr<SceneClass> &scene = Scene, Remove_Item(Sectors, render), UpdateList.push_back(render); left: gate loop reuses edi from sector scene ref (~10 regs-masked rows), stale loops' eax/ecx/edx naming (15 rows; see attempts.csv)
 
 
 
@@ -861,7 +861,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 {
 
 
-	GalaxyMapClient *map = GalaxyMap;
+	
 	FAIL_IF(!GalaxyMap) { return; }
 	Unknown_7A9840();
 	UpdateList.clear();
@@ -869,9 +869,9 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 	Remove_Stale_Items(Systems);
 	Remove_Stale_Items(Gates);
 	GalaxyMapSystemIteratorClass systems(GalaxyMap);
-	for (; systems.Current; systems.Next()) {
+	for (; systems.Get_Current(); systems.Next()) {
 		RefCountPtr<GalaxyMapRenderSystemClass> render;
-		if (!Create_Item(render, Systems, systems.Current, Scene)) {
+		if (!Create_Item(render, Systems, systems.Get_Current(), Scene)) {
 			render->Clear_Sectors();
 		}
 
@@ -882,29 +882,29 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 	}
 	GalaxyMapSectorIteratorClass sectors(GalaxyMap);
-	for (; sectors.Current; sectors.Next()) {
+	const RefCountPtr<SceneClass> &scene = Scene;	// NAME 2 builder: sector loop's scene reference
+	for (; sectors.Get_Current(); sectors.Next()) {
 		RefCountPtr<GalaxyMapRenderSectorClass> render;
-		if (!Create_Item(render, Sectors, sectors.Current, Scene)) {
+		if (!Create_Item(render, Sectors, sectors.Get_Current(), scene)) {
 			render->Clear_Gates();
 		}
 
 
 
-
-		bool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));	// NAME 2 builder
+		bool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Get_Current()));	// NAME 2 builder
 		if (!attached) {
-			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
+			Remove_Item(Sectors, render); continue;
 		}
 		if (render->Needs_Update()) {
-			UpdateList.insert(UpdateList.end(), render);
+			UpdateList.push_back(render);
 		}
 
 
 	}
 	GalaxyMapGateIteratorClass gates(GalaxyMap);
-	for (; gates.Current; gates.Next()) {
+	for (; gates.Get_Current(); gates.Next()) {
 		RefCountPtr<GalaxyMapRenderGateClass> render;
-		Create_Item(render, Gates, gates.Current, Scene);
+		Create_Item(render, Gates, gates.Get_Current(), Scene);
 		if (!render->Link_Sectors(Sectors)) {
 			RefCountPtr<GalaxyMapRenderItemClass> item(render);	// NAME 2 builder
 			Remove_Item(Gates, item);
