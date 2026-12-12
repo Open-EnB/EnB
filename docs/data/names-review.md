@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13984 | 2927 |
+| 2 | one namer's description of what it is or does | 13989 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4204 |
 
 ## For review (score 3 and below)
@@ -8740,10 +8740,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownAD` | `app/client/ui_line_display.h:108` | untagged neutral name |
 | 1 | `UnknownB0` | `app/client/ui_line_display.h:109` | untagged neutral name |
 | 1 | `UnknownB4` | `app/client/ui_line_display.h:110` | untagged neutral name |
-| 1 | `Unknown0C9` | `app/client/ui_log.cpp:77` | untagged neutral name |
-| 1 | `Unknown_B08CA8` | `app/client/ui_log.cpp:117` | untagged neutral name |
-| 1 | `Unknown_B08C98` | `app/client/ui_log.cpp:117` | untagged neutral name |
-| 1 | `Set_Unknown58` | `app/client/ui_log.cpp:119` | untagged neutral name |
+| 1 | `Unknown0C9` | `app/client/ui_log.cpp:76` | untagged neutral name |
+| 1 | `Unknown_B08C98` | `app/client/ui_log.cpp:118` | untagged neutral name |
+| 1 | `Unknown_B08CA8` | `app/client/ui_log.cpp:118` | untagged neutral name |
+| 1 | `Set_Unknown58` | `app/client/ui_log.cpp:120` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_log.cpp:122` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_log.cpp:122` | untagged neutral name |
 | 1 | `Unknown_6732A0` | `app/client/ui_log.cpp:144` | untagged neutral name |
@@ -8756,31 +8756,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8111C` | `app/client/ui_login.cpp:285` | neutral (D10) |
 | 1 | `Unknown0AC` | `app/client/ui_login.cpp:297` | untagged neutral name |
 | 1 | `Unknown0B0` | `app/client/ui_login.cpp:298` | untagged neutral name |
-| 1 | `Unknown0C8` | `app/client/ui_login.cpp:299` | untagged neutral name |
-| 1 | `Unknown0C9` | `app/client/ui_login.cpp:300` | untagged neutral name |
-| 1 | `Unknown0CA` | `app/client/ui_login.cpp:301` | untagged neutral name |
-| 1 | `Unknown0CB` | `app/client/ui_login.cpp:302` | untagged neutral name |
-| 1 | `Unknown0CC` | `app/client/ui_login.cpp:303` | untagged neutral name |
-| 1 | `Unknown0CD` | `app/client/ui_login.cpp:304` | untagged neutral name |
-| 1 | `Unknown0D8` | `app/client/ui_login.cpp:308` | untagged neutral name |
-| 1 | `Unknown0D9` | `app/client/ui_login.cpp:309` | untagged neutral name |
-| 1 | `Unknown_7CA2D0` | `app/client/ui_login.cpp:318` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/ui_login.cpp:319` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/ui_login.cpp:320` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_login.cpp:322` | untagged neutral name |
-| 1 | `Unknown_67A250` | `app/client/ui_login.cpp:324` | untagged neutral name |
-| 1 | `Unknown_67AB20` | `app/client/ui_login.cpp:325` | untagged neutral name |
-| 1 | `Unknown_67C440` | `app/client/ui_login.cpp:329` | untagged neutral name |
-| 1 | `Unknown_67B4F0` | `app/client/ui_login.cpp:332` | untagged neutral name |
-| 1 | `Unknown_BE67BC` | `app/client/ui_login.cpp:333` | untagged neutral name |
-| 1 | `Unknown_496AE0` | `app/client/ui_login.cpp:337` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_login.cpp:339` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/ui_login.cpp:339` | untagged neutral name |
-| 1 | `Unknown5C` | `app/client/ui_login.cpp:346` | untagged neutral name |
+| 1 | `Unknown0D8` | `app/client/ui_login.cpp:303` | untagged neutral name |
+| 1 | `Unknown0D9` | `app/client/ui_login.cpp:304` | untagged neutral name |
+| 1 | `Unknown_7CA2D0` | `app/client/ui_login.cpp:314` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/ui_login.cpp:315` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/ui_login.cpp:316` | untagged neutral name |
+| 1 | `Unknown_64` | `app/client/ui_login.cpp:318` | untagged neutral name |
+| 1 | `Unknown_67A250` | `app/client/ui_login.cpp:321` | untagged neutral name |
+| 1 | `Unknown_67AB20` | `app/client/ui_login.cpp:322` | untagged neutral name |
+| 1 | `Unknown_67C440` | `app/client/ui_login.cpp:326` | untagged neutral name |
+| 1 | `Unknown_67B4F0` | `app/client/ui_login.cpp:329` | untagged neutral name |
+| 1 | `Unknown_BE67BC` | `app/client/ui_login.cpp:330` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/ui_login.cpp:335` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/ui_login.cpp:337` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/ui_login.cpp:337` | untagged neutral name |
+| 1 | `Unknown5C` | `app/client/ui_login.cpp:345` | untagged neutral name |
 | 1 | `Unknown_6D2700` | `app/client/ui_login.cpp:353` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/ui_login.cpp:355` | untagged neutral name |
 | 1 | `Unknown_67AD30` | `app/client/ui_login.cpp:362` | untagged neutral name |
 | 1 | `Unknown_67AE20` | `app/client/ui_login.cpp:363` | untagged neutral name |
+| 1 | `Unknown0CA` | `app/client/ui_login.cpp:365` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/ui_login.cpp:367` | untagged neutral name |
 | 1 | `Unknown_5AE9D0` | `app/client/ui_login.cpp:368` | untagged neutral name |
 | 1 | `Unknown_Resume_All` | `app/client/ui_login.cpp:370` | untagged neutral name |
@@ -8788,6 +8783,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5ADA50` | `app/client/ui_login.cpp:408` | untagged neutral name |
 | 1 | `Unknown_5AE390` | `app/client/ui_login.cpp:413` | untagged neutral name |
 | 1 | `Unknown_5AE450` | `app/client/ui_login.cpp:430` | untagged neutral name |
+| 1 | `Unknown0C8` | `app/client/ui_login.cpp:438` | untagged neutral name |
+| 1 | `Unknown0C9` | `app/client/ui_login.cpp:439` | untagged neutral name |
+| 1 | `Unknown0CB` | `app/client/ui_login.cpp:441` | untagged neutral name |
+| 1 | `Unknown0CC` | `app/client/ui_login.cpp:442` | untagged neutral name |
+| 1 | `Unknown0CD` | `app/client/ui_login.cpp:443` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_login.cpp:465` | untagged neutral name |
 | 1 | `Unknown_5AE590` | `app/client/ui_login.cpp:471` | untagged neutral name |
 | 1 | `Unknown_5AE7F0` | `app/client/ui_login.cpp:486` | untagged neutral name |
@@ -8810,29 +8810,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5AE8E0` | `app/client/ui_login.cpp:659` | untagged neutral name |
 | 1 | `Unknown_6CE7D0` | `app/client/ui_login.cpp:714` | untagged neutral name |
 | 1 | `Unknown_4C` | `app/client/ui_login.cpp:754` | untagged neutral name |
-| 1 | `view` | `app/client/ui_login.h:23` | what 0x679160 passes |
-| 1 | `layer` | `app/client/ui_login.h:23` | what 0x679160 passes |
-| 1 | `Unknown_5ADA50` | `app/client/ui_login.h:27` | neutral |
-| 1 | `Unknown_5AEA60` | `app/client/ui_login.h:28` | neutral |
-| 1 | `Unknown_5AE120` | `app/client/ui_login.h:29` | neutral |
-| 1 | `Unknown_5AE320` | `app/client/ui_login.h:32` | neutral |
-| 1 | `Unknown_5AE390` | `app/client/ui_login.h:33` | neutral |
-| 1 | `Unknown_5AE450` | `app/client/ui_login.h:34` | neutral |
-| 1 | `Unknown_5AE590` | `app/client/ui_login.h:35` | neutral |
-| 1 | `Unknown_5AE7F0` | `app/client/ui_login.h:36` | neutral |
-| 1 | `Unknown_5AE8E0` | `app/client/ui_login.h:37` | neutral: parameter of on |
-| 1 | `sender` | `app/client/ui_login.h:38` | neutral: parameter of event |
-| 1 | `Unknown_5AE9D0` | `app/client/ui_login.h:38` | neutral: parameter of event |
-| 1 | `Unknown0AC` | `app/client/ui_login.h:49` | neutral |
-| 1 | `Unknown0B0` | `app/client/ui_login.h:50` | neutral |
-| 1 | `Unknown0C8` | `app/client/ui_login.h:52` | neutral |
-| 1 | `Unknown0C9` | `app/client/ui_login.h:53` | neutral |
-| 1 | `Unknown0CA` | `app/client/ui_login.h:54` | neutral |
-| 1 | `Unknown0CB` | `app/client/ui_login.h:55` | neutral |
-| 1 | `Unknown0CC` | `app/client/ui_login.h:56` | neutral |
-| 1 | `Unknown0CD` | `app/client/ui_login.h:57` | neutral |
-| 1 | `Unknown0D8` | `app/client/ui_login.h:61` | neutral |
-| 1 | `Unknown0D9` | `app/client/ui_login.h:62` | neutral |
+| 1 | `view` | `app/client/ui_login.h:21` | what 0x679160 passes |
+| 1 | `layer` | `app/client/ui_login.h:21` | what 0x679160 passes |
+| 1 | `Unknown_5ADA50` | `app/client/ui_login.h:25` | neutral |
+| 1 | `Unknown_5AEA60` | `app/client/ui_login.h:26` | neutral |
+| 1 | `Unknown_5AE120` | `app/client/ui_login.h:27` | neutral |
+| 1 | `Unknown_5AE320` | `app/client/ui_login.h:30` | neutral |
+| 1 | `Unknown_5AE390` | `app/client/ui_login.h:31` | neutral |
+| 1 | `Unknown_5AE450` | `app/client/ui_login.h:32` | neutral |
+| 1 | `Unknown_5AE590` | `app/client/ui_login.h:33` | neutral |
+| 1 | `Unknown_5AE7F0` | `app/client/ui_login.h:34` | neutral |
+| 1 | `Unknown_5AE8E0` | `app/client/ui_login.h:35` | neutral: parameter of on |
+| 1 | `sender` | `app/client/ui_login.h:36` | neutral: parameter of event |
+| 1 | `Unknown_5AE9D0` | `app/client/ui_login.h:36` | neutral: parameter of event |
+| 1 | `Unknown0AC` | `app/client/ui_login.h:47` | neutral |
+| 1 | `Unknown0B0` | `app/client/ui_login.h:48` | neutral |
+| 1 | `Unknown0C8` | `app/client/ui_login.h:52` | neutral: tested at 0x5AD610, never set here |
+| 1 | `Unknown0C9` | `app/client/ui_login.h:53` | neutral: set on login or an active message box |
+| 1 | `Unknown0CA` | `app/client/ui_login.h:54` | neutral: waits for FE01A-1 to finish |
+| 1 | `Unknown0CB` | `app/client/ui_login.h:55` | neutral: waits for FE01A-2 and the narrator |
+| 1 | `Unknown0CC` | `app/client/ui_login.h:56` | neutral: tested at 0x5AD610, never set here |
+| 1 | `Unknown0CD` | `app/client/ui_login.h:57` | neutral: tested at 0x5AD610, never set here |
+| 1 | `Unknown0D8` | `app/client/ui_login.h:62` | neutral |
+| 1 | `Unknown0D9` | `app/client/ui_login.h:63` | neutral |
 | 1 | `Unknown_BE5C20` | `app/client/ui_manu.cpp:89` | neutral: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim) |
 | 1 | `Unknown_Filter_Seconds` | `app/client/ui_manu.cpp:89` | neutral: the initialiser's interim forwarder |
 | 1 | `Unknown_B81840` | `app/client/ui_manu.cpp:90` | neutral (D10) |
@@ -22216,8 +22216,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HistoryMode` | `app/client/ui_line_display.h:107` | describes what it holds |
 | 2 | `Strings` | `app/client/ui_line_display.h:113` | describes what it holds |
 | 2 | `Style` | `app/client/ui_line_display.h:114` | describes what it holds |
-| 2 | `LogEntryButtonNames` | `app/client/ui_log.cpp:67` | builder: what it holds; was Unknown_B80F58 |
-| 2 | `LogEntryTextNames` | `app/client/ui_log.cpp:68` | builder: what it holds; was Unknown_B80F74 |
+| 2 | `LogEntryButtonNames` | `app/client/ui_log.cpp:66` | builder: what it holds; was Unknown_B80F58 |
+| 2 | `LogEntryTextNames` | `app/client/ui_log.cpp:67` | builder: what it holds; was Unknown_B80F74 |
+| 2 | `space_client` | `app/client/ui_log.cpp:114` | builder: the client assigned to the log editor |
+| 2 | `details_editor` | `app/client/ui_log.cpp:115` | builder: the DETAILS gadget |
 | 2 | `page` | `app/client/ui_log.cpp:162` | builder |
 | 2 | `option` | `app/client/ui_log.cpp:180` | builder |
 | 2 | `ui_log.h` | `app/client/ui_log.h:4` | builder: named after ui_log.cpp, the file that defines its class |
@@ -22229,7 +22231,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Page` | `app/client/ui_log.h:37` | what it holds |
 | 2 | `LoginGadgetNames` | `app/client/ui_login.cpp:282` | builder: what it holds; was Unknown_B810DC |
 | 2 | `LoginTextNames` | `app/client/ui_login.cpp:283` | builder: what it holds; was Unknown_B810F4 |
-| 2 | `model` | `app/client/ui_login.cpp:326` | builder: the render object it peeks |
+| 2 | `model` | `app/client/ui_login.cpp:323` | builder: the render object it peeks |
 | 2 | `text` | `app/client/ui_login.cpp:665` | builder |
 | 2 | `text` | `app/client/ui_login.cpp:686` | builder |
 | 2 | `name` | `app/client/ui_login.cpp:747` | builder |
@@ -22237,10 +22239,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/ui_login.cpp:911` | builder |
 | 2 | `box` | `app/client/ui_login.cpp:911` | builder: parameter of box |
 | 2 | `ui_login.h` | `app/client/ui_login.h:4` | builder: named after ui_login.cpp, the file that defines its class |
-| 2 | `LoginInterface` | `app/client/ui_login.h:24` | builder |
-| 2 | `Process_Input` | `app/client/ui_login.h:26` | d24: override of the NAME 5 virtual |
-| 2 | `key` | `app/client/ui_login.h:26` | builder: parameter of Process_Input |
-| 2 | `AccountMenu` | `app/client/ui_login.h:41` | builder: the G_ASSERT's |
+| 2 | `LoginInterface` | `app/client/ui_login.h:22` | builder |
+| 2 | `Process_Input` | `app/client/ui_login.h:24` | d24: override of the NAME 5 virtual |
+| 2 | `key` | `app/client/ui_login.h:24` | builder: parameter of Process_Input |
+| 2 | `AccountMenu` | `app/client/ui_login.h:39` | builder: the G_ASSERT's |
+| 2 | `LoginInputFlagsStruct` | `app/client/ui_login.h:50` | builder: +0xC8..0xCD block input together at 0x5AD610, like ClassSelectInterface::Flags at 0x575660 |
+| 2 | `LoginInputFlagsStruct` | `app/client/ui_login.h:51` | builder: 0x5ACB80 schedules button setup on either side of these stores |
+| 2 | `InputFlags` | `app/client/ui_login.h:58` | builder: the six Process_Input guards |
 | 2 | `NoQuality` | `app/client/ui_manu.cpp:91` | builder |
 | 2 | `tech_level` | `app/client/ui_manu.cpp:215` | builder: parameter of UIManuTechLevelButtonClass |
 | 2 | `Action` | `app/client/ui_manu.cpp:216` | builder; was Unknown_2C |
@@ -33223,25 +33228,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DateInserted` | `app/client/ui_log.h:38` | agree qwen+sonnet; was Unknown0C8 |
 | 3 | `LoginViewClass` | `app/client/ui_login.cpp:132` | agree qwen+sonnet: neutral (D10) |
 | 3 | `AccountButtonNames` | `app/client/ui_login.cpp:284` | agree qwen+sonnet; was Unknown_B8110C: neutral (D10) |
-| 3 | `settings` | `app/client/ui_login.cpp:318` | agree qwen+sonnet; was store: neutral (D10) |
-| 3 | `robj` | `app/client/ui_login.cpp:336` | agree qwen+sonnet |
+| 3 | `settings` | `app/client/ui_login.cpp:314` | agree qwen+sonnet; was store: neutral (D10) |
+| 3 | `robj` | `app/client/ui_login.cpp:334` | agree qwen+sonnet |
 | 3 | `robj` | `app/client/ui_login.cpp:792` | agree qwen+sonnet |
-| 3 | `LoginViewClass` | `app/client/ui_login.h:18` | agree qwen+sonnet: neutral (D10) |
-| 3 | `on` | `app/client/ui_login.h:37` | agree qwen+sonnet: neutral |
-| 3 | `event` | `app/client/ui_login.h:38` | agree qwen+sonnet: the FAIL_IF's / the callback's type |
-| 3 | `AccountButtons` | `app/client/ui_login.h:40` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Get_Character_View` | `app/client/ui_login.h:42` | agree qwen+sonnet: neutral (D10) |
-| 3 | `CharacterView` | `app/client/ui_login.h:43` | agree qwen+sonnet: tsk_login.h's |
-| 3 | `Get_Task` | `app/client/ui_login.h:44` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Task` | `app/client/ui_login.h:45` | agree qwen+sonnet: neutral (D10) |
-| 3 | `AccountMenuStep` | `app/client/ui_login.h:46` | agree qwen+sonnet; was Unknown0A0 |
-| 3 | `NameGadget` | `app/client/ui_login.h:47` | agree qwen+sonnet: its model's name |
-| 3 | `PasswordGadget` | `app/client/ui_login.h:48` | agree qwen+sonnet: its model's name |
-| 3 | `Buttons` | `app/client/ui_login.h:51` | agree qwen+sonnet: neutral (D10) |
-| 3 | `NarratorSpeaking` | `app/client/ui_login.h:58` | agree qwen+sonnet; was Unknown0CE |
-| 3 | `Focus` | `app/client/ui_login.h:59` | agree qwen+sonnet: what it holds |
-| 3 | `Layer` | `app/client/ui_login.h:60` | agree qwen+sonnet: what it holds |
-| 3 | `AccountExpiryShown` | `app/client/ui_login.h:63` | agree qwen+sonnet; was Unknown0DA |
+| 3 | `LoginViewClass` | `app/client/ui_login.h:16` | agree qwen+sonnet: neutral (D10) |
+| 3 | `on` | `app/client/ui_login.h:35` | agree qwen+sonnet: neutral |
+| 3 | `event` | `app/client/ui_login.h:36` | agree qwen+sonnet: the FAIL_IF's / the callback's type |
+| 3 | `AccountButtons` | `app/client/ui_login.h:38` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Get_Character_View` | `app/client/ui_login.h:40` | agree qwen+sonnet: neutral (D10) |
+| 3 | `CharacterView` | `app/client/ui_login.h:41` | agree qwen+sonnet: tsk_login.h's |
+| 3 | `Get_Task` | `app/client/ui_login.h:42` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Task` | `app/client/ui_login.h:43` | agree qwen+sonnet: neutral (D10) |
+| 3 | `AccountMenuStep` | `app/client/ui_login.h:44` | agree qwen+sonnet; was Unknown0A0 |
+| 3 | `NameGadget` | `app/client/ui_login.h:45` | agree qwen+sonnet: its model's name |
+| 3 | `PasswordGadget` | `app/client/ui_login.h:46` | agree qwen+sonnet: its model's name |
+| 3 | `Buttons` | `app/client/ui_login.h:49` | agree qwen+sonnet: neutral (D10) |
+| 3 | `NarratorSpeaking` | `app/client/ui_login.h:59` | agree qwen+sonnet; was Unknown0CE |
+| 3 | `Focus` | `app/client/ui_login.h:60` | agree qwen+sonnet: what it holds |
+| 3 | `Layer` | `app/client/ui_login.h:61` | agree qwen+sonnet: what it holds |
+| 3 | `AccountExpiryShown` | `app/client/ui_login.h:64` | agree qwen+sonnet; was Unknown0DA |
 | 3 | `MaxFilterRequests` | `app/client/ui_manu.cpp:88` | agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed |
 | 3 | `Owner` | `app/client/ui_manu.cpp:225` | agree qwen+sonnet: what it holds |
 | 3 | `TechLevel` | `app/client/ui_manu.cpp:226` | agree qwen+sonnet: the FAIL_IF's |
@@ -36482,7 +36487,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `DeltaString::Add_Pairs` | `app/shared/auxdata/delta_string.cpp:160` |
 | probable | `Destroy_All_Connections` | `app/common/connect.h:189` |
 | probable | `Detach_Connection` | `app/common/connect.h:186` |
-| probable | `Disable_Buttons` | `app/client/ui_login.h:31` |
+| probable | `Disable_Buttons` | `app/client/ui_login.h:29` |
 | probable | `Disconnect_Global` | `app/client/tasks/tsk_login.h:124` |
 | probable | `Display_Confirmation` | `app/client/ui_avatar_cust.h:107` |
 | probable | `Do_Dock` | `app/client/camera_manager.h:36` |
@@ -36496,7 +36501,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `DynamicWindowMultiLineTextClass::On_Child_Modified` | `app/client/dynamic_window_multi_line_text.cpp:253` |
 | probable | `DynamicWindowMultiLineTextClass::Remove_All` | `app/client/dynamic_window_multi_line_text.cpp:272` |
 | probable | `ENBAssetManager::Remove_Textures` | `app/shared/enbassetmgr.cpp:644` |
-| probable | `Enable_Buttons` | `app/client/ui_login.h:30` |
+| probable | `Enable_Buttons` | `app/client/ui_login.h:28` |
 | probable | `Enable_Filter_Buttons` | `app/client/ui_manu.h:127` |
 | probable | `Encode` | `app/common/unknown_navlist.h:37` |
 | probable | `Encode` | `app/packets/pkgloballock.h:46` |

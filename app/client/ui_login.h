@@ -3,10 +3,8 @@
 // (audit 2026-11-29, item #2).
 #ifndef UI_LOGIN_H  // NAME 2 builder [ui_login.h]: named after ui_login.cpp, the file that defines its class
 #define UI_LOGIN_H
-
 #include "intrface.h"
 #include "..\..\wwlib\ref_ptr.h"
-
 class UIViewClass;
 class LayerClass;
 class RenderObjClass;
@@ -49,12 +47,15 @@ public:
 	bool Unknown0AC;									// +0xAC	// NAME 1 neutral
 	int Unknown0B0;										// +0xB0 (the rejections: 'RejectedOnce', 'RejectedTwice')	// NAME 1 neutral
 	GadgetClass *Buttons[5];							// +0xB4 ('BUTTON_NAME' ..)  // NAME 3 agree qwen+sonnet: neutral (D10)
-	bool Unknown0C8;									// +0xC8	// NAME 1 neutral
-	bool Unknown0C9;									// +0xC9	// NAME 1 neutral
-	bool Unknown0CA;									// +0xCA	// NAME 1 neutral
-	bool Unknown0CB;									// +0xCB	// NAME 1 neutral
-	bool Unknown0CC;									// +0xCC	// NAME 1 neutral
-	bool Unknown0CD;									// +0xCD	// NAME 1 neutral
+	struct LoginInputFlagsStruct {	// NAME 2 builder: +0xC8..0xCD block input together at 0x5AD610, like ClassSelectInterface::Flags at 0x575660
+		LoginInputFlagsStruct() : Unknown0C8(false), Unknown0C9(false), Unknown0CA(false), Unknown0CB(false), Unknown0CC(false), Unknown0CD(false) {}	// NAME 2 builder: 0x5ACB80 schedules button setup on either side of these stores
+		bool Unknown0C8;									// +0xC8	// NAME 1 neutral: tested at 0x5AD610, never set here
+		bool Unknown0C9;									// +0xC9	// NAME 1 neutral: set on login or an active message box
+		bool Unknown0CA;									// +0xCA	// NAME 1 neutral: waits for FE01A-1 to finish
+		bool Unknown0CB;									// +0xCB	// NAME 1 neutral: waits for FE01A-2 and the narrator
+		bool Unknown0CC;									// +0xCC	// NAME 1 neutral: tested at 0x5AD610, never set here
+		bool Unknown0CD;									// +0xCD	// NAME 1 neutral: tested at 0x5AD610, never set here
+	} InputFlags;										// NAME 2 builder: the six Process_Input guards
 	bool NarratorSpeaking;									// +0xCE	// NAME 3 agree qwen+sonnet; was Unknown0CE
 	int Focus;											// +0xD0 (0 the name, 1 the password, -1 none)  // NAME 3 agree qwen+sonnet: what it holds
 	LayerClass *Layer;									// +0xD4  // NAME 3 agree qwen+sonnet: what it holds
@@ -62,5 +63,4 @@ public:
 	bool Unknown0D9;									// +0xD9	// NAME 1 neutral
 	bool AccountExpiryShown;									// +0xDA	// NAME 3 agree qwen+sonnet; was Unknown0DA
 };
-
 #endif // UI_LOGIN_H
