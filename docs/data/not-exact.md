@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-60 entries in 49 files.
+57 entries in 46 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -39,9 +39,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_chat_panel.cpp:1209` | `ChatPanelInterface::Unknown_567520` | marker | NOT EXACT 0x567540: frame (the two list-clear iterator temps at 0x30 / 0x10, the client's 0x10 / 0x30; attempts.py show 0x567540). (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments) |
 | `app/client/ui_combobox.cpp:72` | `ComboboxTextGadget::Init` | marker | NOT EXACT: shape (3 rows: the client adds pos.Y onto the height left on the FPU stack, ours loads pos.Y and pops the height after) 0x578350 |
 | `app/client/ui_inv.cpp:469` | `InventoryInterface::Unknown_98` | marker | NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield) 0x59FE30 |
-| `app/client/ui_manu.cpp:135` | `ManufacturingInterface::~ManufacturingInterface` | marker | NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round) |
-| `app/client/ui_mfd.cpp:983` | `TargetMFDInterface::Unknown_90` | marker | NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv) |
-| `app/client/ui_petition_entry.cpp:44` | `PetitionEntryInterface::One_Time` | marker | NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3) 0x5D4890 |
 | `app/client/ui_registration.cpp:2347` | `RegistrationInterface::Unknown_5FA0B0` | marker | NOT EXACT: register (340 instructions each, no layout difference: the inlined vector operator= calls x.size() before size() in the client; eax/ecx/edx in the +0x2CC copy and the 'EB' compare) @0x5FA0B0 |
 | `app/client/ui_registration.cpp:2970` | `RegistrationInterface::Unknown_5FBD30` | marker | NOT EXACT: inline-budget (behaviour the client's, FB3 2026-12-12; 0x5F33E0 button->second + nested if, 0x5F8560 unbraced if + prev local, 0x5F89F0 unbraced !empty() cut 0x5FBD30 res 318 -> 45, raw 594 -> 45, score 0.99, d=0+0 and remove the surplus char_traits<char>::copy thunk; all 79 back-out, map::insert, payment operator= (0x5FEA70), and late Get_Unknown34 calls match client's inlining; 0x6000... |
 | `app/client/ui_registration.cpp:3680` | `RegistrationInterface::On_Complete` | marker | NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's relocation row is ~basic_string through its thunk 0x4134FD; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, th... |

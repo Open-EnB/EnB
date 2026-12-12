@@ -1,0 +1,33 @@
+{
+  "address": "0x5AFCD0",
+  "basis": "Each patch below applies independently to the submitted source for claim #570. VC6 SP4 app build. Raw rows ignore relocations. Masked rows also ignore stack offsets.",
+  "sha256": {
+    "app/client/ui_manu.cpp": "a6a31f290db6925b0f3dda070f37a5f9c6702691f84b73ce6eee734ff7d43339"
+  },
+  "controls": [
+    {
+      "test": "Guard only the category delete. The null icon path stores zero again and the loop registers are reversed.",
+      "raw": 8,
+      "masked": 8,
+      "edits": [
+        {
+          "file": "app/client/ui_manu.cpp",
+          "sha256": "76a498af040e4301d72451b6d5acce22f9226749c902d8c90063e2b1b26e5757",
+          "patch": "--- a/app/client/ui_manu.cpp\n+++ b/app/client/ui_manu.cpp\n@@ -141,7 +141,7 @@\n \t\t\tdelete CategoryColumns[i];\n \t\t}\n-\t\tif (ColumnIcons[i] != NULL) {\n-\t\t\tColumnIcons[i] = NULL;\n-\t\t}\n+\t\tColumnIcons[i] = NULL;\n+\n+\n \t}\n \tif (ListSlider) {\n"
+        }
+      ]
+    },
+    {
+      "test": "Guard only the icon reset. The null path skips the store, but VC6 still selects EDI for the array and EBP for the column.",
+      "raw": 8,
+      "masked": 8,
+      "edits": [
+        {
+          "file": "app/client/ui_manu.cpp",
+          "sha256": "86edfecea1b0fadbfa472543834515628f294e8752cf3085744a79471fc71bf3",
+          "patch": "--- a/app/client/ui_manu.cpp\n+++ b/app/client/ui_manu.cpp\n@@ -138,7 +138,7 @@\n \tG_ASSERT(State == UI_CLOSED);\n \tfor (int i = 0; i < 3; i++) {\n-\t\tif (CategoryColumns[i] != NULL) {\n-\t\t\tdelete CategoryColumns[i];\n-\t\t}\n+\t\tdelete CategoryColumns[i];\n+\n+\n \t\tif (ColumnIcons[i] != NULL) {\n \t\t\tColumnIcons[i] = NULL;\n"
+        }
+      ]
+    }
+  ]
+}
