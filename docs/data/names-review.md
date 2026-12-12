@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 14033 | 2928 |
+| 2 | one namer's description of what it is or does | 14053 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16188 | 4203 |
 
 ## For review (score 3 and below)
@@ -1495,23 +1495,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/client/cpacket.cpp:2404` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/cpacket.cpp:2423` | untagged neutral name |
 | 1 | `Unknown_597080` | `app/client/cpacket.cpp:2486` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/cpacket.cpp:2495` | untagged neutral name |
-| 1 | `UnknownE4` | `app/client/cpacket.cpp:2513` | untagged neutral name |
-| 1 | `UnknownE8` | `app/client/cpacket.cpp:2514` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/cpacket.cpp:2518` | untagged neutral name |
-| 1 | `UnknownD8` | `app/client/cpacket.cpp:2518` | untagged neutral name |
-| 1 | `UnknownDC` | `app/client/cpacket.cpp:2518` | untagged neutral name |
-| 1 | `Unknown_750F70` | `app/client/cpacket.cpp:2540` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/cpacket.cpp:2497` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/cpacket.cpp:2502` | untagged neutral name |
+| 1 | `UnknownDC` | `app/client/cpacket.cpp:2503` | untagged neutral name |
+| 1 | `UnknownE4` | `app/client/cpacket.cpp:2504` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/cpacket.cpp:2505` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/cpacket.cpp:2511` | untagged neutral name |
+| 1 | `Unknown_750F70` | `app/client/cpacket.cpp:2538` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/cpacket.cpp:2578` | untagged neutral name |
-| 1 | `Unknown74` | `app/client/cpacket.cpp:2579` | untagged neutral name |
-| 1 | `Unknown_5679A0` | `app/client/cpacket.cpp:2604` | untagged neutral name |
-| 1 | `Get_Unknown14` | `app/client/cpacket.cpp:2606` | untagged neutral name |
-| 1 | `Unknown_5E8FF0` | `app/client/cpacket.cpp:2608` | untagged neutral name |
-| 1 | `Unknown_5E9160` | `app/client/cpacket.cpp:2617` | untagged neutral name |
-| 1 | `UnknownE0` | `app/client/cpacket.cpp:2621` | untagged neutral name |
-| 1 | `Unknown_5DA780` | `app/client/cpacket.cpp:2634` | untagged neutral name |
-| 1 | `Get_Unknown54` | `app/client/cpacket.cpp:2634` | untagged neutral name |
-| 1 | `Get_Unknown64` | `app/client/cpacket.cpp:2648` | untagged neutral name |
+| 1 | `Unknown74` | `app/client/cpacket.cpp:2581` | untagged neutral name |
+| 1 | `Unknown_5679A0` | `app/client/cpacket.cpp:2607` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/client/cpacket.cpp:2609` | untagged neutral name |
+| 1 | `Unknown_5E8FF0` | `app/client/cpacket.cpp:2610` | untagged neutral name |
+| 1 | `UnknownE0` | `app/client/cpacket.cpp:2612` | untagged neutral name |
+| 1 | `Unknown_5E9160` | `app/client/cpacket.cpp:2622` | untagged neutral name |
+| 1 | `Unknown_5DA780` | `app/client/cpacket.cpp:2630` | untagged neutral name |
+| 1 | `Get_Unknown54` | `app/client/cpacket.cpp:2630` | untagged neutral name |
+| 1 | `Get_Unknown64` | `app/client/cpacket.cpp:2642` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/cpacket.cpp:2772` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/cpacket.cpp:2853` | untagged neutral name |
 | 1 | `Unknown_5913E0` | `app/client/cpacket.cpp:2856` | untagged neutral name |
@@ -17449,17 +17449,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `line` | `app/client/cpacket.cpp:2422` | builder |
 | 2 | `text` | `app/client/cpacket.cpp:2423` | builder |
 | 2 | `pos` | `app/client/cpacket.cpp:2424` | builder |
+| 2 | `Is_Chat_Event_Flag_Set` | `app/client/cpacket.cpp:2484` | builder: the +0x10 flag passed to the chat panel |
+| 2 | `event` | `app/client/cpacket.cpp:2484` | builder: parameter of Is_Chat_Event_Flag_Set |
 | 2 | `Group_Status` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `sclient` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `message` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `index` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `end` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `name` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `e4` | `app/client/cpacket.cpp:2513` | builder |
-| 2 | `e8` | `app/client/cpacket.cpp:2514` | builder |
-| 2 | `from` | `app/client/cpacket.cpp:2518` | builder: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC) |
-| 2 | `d8` | `app/client/cpacket.cpp:2518` | builder: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC) |
-| 2 | `dc` | `app/client/cpacket.cpp:2518` | builder: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2493` | builder |
+| 2 | `event_type` | `app/client/cpacket.cpp:2496` | builder |
+| 2 | `panel` | `app/client/cpacket.cpp:2500` | builder |
+| 2 | `options` | `app/client/cpacket.cpp:2502` | builder |
+| 2 | `friends` | `app/client/cpacket.cpp:2503` | builder |
+| 2 | `radio_list` | `app/client/cpacket.cpp:2504` | builder |
+| 2 | `radio_admin` | `app/client/cpacket.cpp:2505` | builder |
+| 2 | `channel` | `app/client/cpacket.cpp:2507` | builder |
+| 2 | `pos` | `app/client/cpacket.cpp:2508` | builder |
+| 2 | `from` | `app/client/cpacket.cpp:2511` | builder |
+| 2 | `name` | `app/client/cpacket.cpp:2512` | builder |
+| 2 | `target` | `app/client/cpacket.cpp:2513` | builder |
+| 2 | `chan` | `app/client/cpacket.cpp:2514` | builder |
+| 2 | `text` | `app/client/cpacket.cpp:2515` | builder |
+| 2 | `buffer` | `app/client/cpacket.cpp:2517` | builder |
+| 2 | `avatar` | `app/client/cpacket.cpp:2575` | builder |
+| 2 | `object` | `app/client/cpacket.cpp:2576` | builder |
+| 2 | `id` | `app/client/cpacket.cpp:2577` | builder |
+| 2 | `length` | `app/client/cpacket.cpp:2580` | builder |
+| 2 | `stream` | `app/client/cpacket.cpp:2581` | builder |
+| 2 | `guild` | `app/client/cpacket.cpp:2612` | builder |
+| 2 | `guild` | `app/client/cpacket.cpp:2624` | builder |
+| 2 | `line` | `app/client/cpacket.cpp:2717` | builder |
 | 2 | `friends` | `app/client/cpacket.cpp:2856` | builder |
 | 2 | `e4` | `app/client/cpacket.cpp:2862` | builder |
 | 2 | `e4` | `app/client/cpacket.cpp:2865` | builder |
