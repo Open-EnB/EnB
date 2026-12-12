@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-67 entries in 55 files.
+64 entries in 53 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -43,9 +43,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_chat_panel.cpp:1209` | `ChatPanelInterface::Unknown_567520` | marker | NOT EXACT 0x567540: frame (the two list-clear iterator temps at 0x30 / 0x10, the client's 0x10 / 0x30; attempts.py show 0x567540). (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments) |
 | `app/client/ui_combobox.cpp:72` | `ComboboxTextGadget::Init` | marker | NOT EXACT: shape (3 rows: the client adds pos.Y onto the height left on the FPU stack, ours loads pos.Y and pops the height after) 0x578350 |
 | `app/client/ui_inv.cpp:469` | `InventoryInterface::Unknown_98` | marker | NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield) 0x59FE30 |
-| `app/client/ui_log.cpp:98` | `LogEntryInterface::One_Time` | marker | NOT EXACT: register (the loop by id to < 6, the page entry through textgadg.h's setter and the first view through Get_View() as 0x5D4890; left: the entry Create_Get's vtable / return-slot registers, the flags' registers, the reload before Set_Tooltip; GV4) 0x5AB030 |
-| `app/client/ui_login.cpp:288` | `LoginInterface::LoginInterface` | marker | NOT EXACT 0x5ACB80: scheduling (the client clears the buttons in the member stores' run, ours before it, and loads the model's address before the font manager for Add) |
-| `app/client/ui_login.cpp:930` | `LoginInterface::Unknown_5AEA60` | mention | NOT EXACT (0x5ACB80, its note above it). 0x5ADA50 (slot +0x60's first call: the welcome speech and the step changes) reads the view's and the task's members through inline getters: they spend the inline budget, so the string's _Tidy and _Eos stay out of line as in the client. Slot +0x68 takes its block order from if / else plus break in the account cases (the shared box last); the account expiry b... |
 | `app/client/ui_manu.cpp:135` | `ManufacturingInterface::~ManufacturingInterface` | marker | NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round) |
 | `app/client/ui_mfd.cpp:983` | `TargetMFDInterface::Unknown_90` | marker | NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv) |
 | `app/client/ui_petition_entry.cpp:44` | `PetitionEntryInterface::One_Time` | marker | NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3) 0x5D4890 |

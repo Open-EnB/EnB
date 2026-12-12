@@ -62,7 +62,6 @@
 
 
 
-
 // The buttons' models and their texts (0xB80F58, 0xB80F74)
 static const char *LogEntryButtonNames[7] = { NULL, "exit2", "previous", "next", "date_stamp", "Entry_Field00" };	// 0xB80F54: by the button's id, entries 0 and 6 empty  // NAME 2 builder: what it holds; was Unknown_B80F58
 static const char *LogEntryTextNames[7] = { NULL, NULL, "PREV_log00a", "NEXT_log00a", "DATESTAMP_log00a" };	// 0xB80F70: by the button's id  // NAME 2 builder: what it holds; was Unknown_B80F74
@@ -95,7 +94,7 @@ LogEntryInterface::~LogEntryInterface()
 	Slider = NULL;
 }
 
-// NOT EXACT: register (the loop by id to < 6, the page entry through textgadg.h's setter and the first view through Get_View() as 0x5D4890; left: the entry Create_Get's vtable / return-slot registers, the flags' registers, the reload before Set_Tooltip; GV4)
+
 // 0x5AB030
 void LogEntryInterface::One_Time()
 {
@@ -112,14 +111,15 @@ void LogEntryInterface::One_Time()
 		RefCountPtr<RenderObjClass> message = Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("message"));
 		Editor = new TextEditorGadget(this, message, "UI_LOG_FONT", Slider, 0x400, "");
 		GadgetClass::Set_Tooltip(Editor, "UI_LOG", "DETAILS");
-		Editor->Client = Client->As_Space_Client();
+		SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 2 builder: the client assigned to the log editor
+		TextEditorGadget *details_editor = Editor;	// NAME 2 builder: the DETAILS gadget
+		details_editor->Client = space_client;
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
-		PageEntry = new FontSysEditGadget(this, 3, "PAGE_EDIT_log00a", entry.Peek(), Unknown_B08CA8 | Unknown_B08C98, 0);
+		PageEntry = new FontSysEditGadget(this, 3, "PAGE_EDIT_log00a", entry.Peek(), Unknown_B08C98 | Unknown_B08CA8, 0);
 		PageEntry->Set_String("", 0);
 		PageEntry->Set_Unknown58(0.95f);
-
 		GadgetClass::Set_Tooltip(PageEntry, "UI_LOG", "PAGE");
-		Unknown64.Unknown_6870E0(Slider, 9, Get_View(), 1, 1);
+		Unknown64.Unknown_6870E0(Slider, 9, View, 1, 1);
 		Unknown64.Unknown_6870E0(Editor, 7, View, 1, 1);
 		Unknown64.Unknown_6870E0(PageEntry, 8, View, 1, 1);
 		Initialize();
