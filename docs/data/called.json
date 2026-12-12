@@ -1556,6 +1556,9 @@
 "?Reset@Line3DClass@@QAEXABVVector3@@0@Z": [
 "0x943870"
 ],
+"?Reset@Line3DClass@@QAEXABVVector3@@0M@Z": [
+"0x943990"
+],
 "?Reset@WWProfileManager@@SAXXZ": [
 "0x9EAB50"
 ],

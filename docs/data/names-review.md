@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13984 | 2927 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4204 |
+| 2 | one namer's description of what it is or does | 14002 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16185 | 4198 |
 
 ## For review (score 3 and below)
 
@@ -2178,41 +2178,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `object` | `app/client/fontmanager.h:84` | neutral: parameter of Unknown_6D2AE0 |
 | 1 | `fontstring.h` | `app/client/fontstring.h:11` | neutral, what it declares (D10) |
 | 1 | `Unknown04` | `app/client/fontstring.h:63` | neutral (D10) |
-| 1 | `Unknown_6D5170` | `app/client/fontsys.cpp:33` | untagged neutral name |
-| 1 | `Unknown_6D6390` | `app/client/fontsys.cpp:34` | untagged neutral name |
-| 1 | `Unknown_6D5140` | `app/client/fontsys.cpp:58` | untagged neutral name |
-| 1 | `UnknownFontSys2B4Struct` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `Init` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `Unknown10` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `Unknown14` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `UnknownFontSys430Struct` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Set` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown00` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown10` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown95` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown4DC` | `app/client/fontsys.cpp:70` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/fontsys.cpp:71` | untagged neutral name |
-| 1 | `Unknown301` | `app/client/fontsys.cpp:74` | untagged neutral name |
-| 1 | `Unknown402` | `app/client/fontsys.cpp:75` | untagged neutral name |
-| 1 | `Unknown406` | `app/client/fontsys.cpp:79` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/fontsys.cpp:82` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/fontsys.cpp:84` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/fontsys.cpp:85` | untagged neutral name |
-| 1 | `Unknown410` | `app/client/fontsys.cpp:86` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/fontsys.cpp:87` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/fontsys.cpp:88` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/fontsys.cpp:91` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/fontsys.cpp:92` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/fontsys.cpp:96` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/fontsys.cpp:102` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/fontsys.cpp:105` | untagged neutral name |
-| 1 | `Unknown4C8` | `app/client/fontsys.cpp:106` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/fontsys.cpp:114` | untagged neutral name |
-| 1 | `Unknown430` | `app/client/fontsys.cpp:115` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/fontsys.cpp:118` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/fontsys.cpp:119` | untagged neutral name |
+| 1 | `Unknown_6D5170` | `app/client/fontsys.cpp:34` | untagged neutral name |
+| 1 | `Unknown_6D6390` | `app/client/fontsys.cpp:35` | untagged neutral name |
+| 1 | `Unknown_6D5140` | `app/client/fontsys.cpp:59` | untagged neutral name |
+| 1 | `UnknownFontSys2B4Struct` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `Init` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `Unknown10` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `Unknown14` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `UnknownFontSys430Struct` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Set` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown00` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown10` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown95` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown4DC` | `app/client/fontsys.cpp:71` | untagged neutral name |
+| 1 | `Unknown4E0` | `app/client/fontsys.cpp:72` | untagged neutral name |
+| 1 | `Unknown301` | `app/client/fontsys.cpp:75` | untagged neutral name |
+| 1 | `Unknown402` | `app/client/fontsys.cpp:76` | untagged neutral name |
+| 1 | `Unknown406` | `app/client/fontsys.cpp:80` | untagged neutral name |
+| 1 | `Unknown440` | `app/client/fontsys.cpp:83` | untagged neutral name |
+| 1 | `Unknown450` | `app/client/fontsys.cpp:85` | untagged neutral name |
+| 1 | `Unknown250` | `app/client/fontsys.cpp:86` | untagged neutral name |
+| 1 | `Unknown410` | `app/client/fontsys.cpp:87` | untagged neutral name |
+| 1 | `Unknown444` | `app/client/fontsys.cpp:88` | untagged neutral name |
+| 1 | `Unknown2F4` | `app/client/fontsys.cpp:89` | untagged neutral name |
+| 1 | `Unknown448` | `app/client/fontsys.cpp:92` | untagged neutral name |
+| 1 | `Unknown454` | `app/client/fontsys.cpp:93` | untagged neutral name |
+| 1 | `Unknown418` | `app/client/fontsys.cpp:97` | untagged neutral name |
+| 1 | `Unknown488` | `app/client/fontsys.cpp:103` | untagged neutral name |
+| 1 | `Unknown430` | `app/client/fontsys.cpp:106` | untagged neutral name |
+| 1 | `Unknown4C8` | `app/client/fontsys.cpp:108` | untagged neutral name |
+| 1 | `Unknown470` | `app/client/fontsys.cpp:117` | untagged neutral name |
+| 1 | `UnknownFontSys254Struct` | `app/client/fontsys.cpp:120` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/fontsys.cpp:120` | untagged neutral name |
 | 1 | `Unknown_6D8DC0` | `app/client/fontsys.cpp:169` | untagged neutral name |
+| 1 | `Unknown4C5` | `app/client/fontsys.cpp:171` | untagged neutral name |
 | 1 | `Unknown4E4` | `app/client/fontsys.cpp:172` | untagged neutral name |
 | 1 | `Unknown4E6` | `app/client/fontsys.cpp:173` | untagged neutral name |
 | 1 | `Unknown_6D5A80` | `app/client/fontsys.cpp:222` | untagged neutral name |
@@ -2220,6 +2219,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D5EF0` | `app/client/fontsys.cpp:295` | untagged neutral name |
 | 1 | `Unknown_6D5F40` | `app/client/fontsys.cpp:303` | untagged neutral name |
 | 1 | `Unknown_6D60C0` | `app/client/fontsys.cpp:347` | untagged neutral name |
+| 1 | `Unknown274` | `app/client/fontsys.cpp:349` | untagged neutral name |
+| 1 | `Unknown270` | `app/client/fontsys.cpp:354` | untagged neutral name |
 | 1 | `Unknown4C4` | `app/client/fontsys.cpp:395` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontsys.cpp:426` | untagged neutral name |
 | 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:448` | untagged neutral name |
@@ -12198,15 +12199,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown301` | `app/client/unknown_6ca0c0.cpp:873` | untagged neutral name |
 | 1 | `Unknown_42EC60` | `app/client/unknown_6ca0c0.cpp:879` | untagged neutral name |
 | 1 | `FontSys::Unknown_6CDAB0` | `app/client/unknown_6ca0c0.cpp:943` | neutral: fontsys.h names the function |
-| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Reset` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown00` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown18` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown1C` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown20` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
 | 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:995` | neutral: parameter of FontSys::Change_Text |
+| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:1046` | untagged neutral name |
 | 1 | `FontSys::Unknown_6CE7D0` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: fontsys.h names the function |
 | 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: parameter of FontSys::Unknown_6CE7D0 |
+| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.h:47` | neutral: the client's name for this part of FontSys is unknown |
+| 1 | `Unknown00` | `app/client/unknown_6ca0c0.h:49` | neutral: effect states at +0x254 |
+| 1 | `Unknown18` | `app/client/unknown_6ca0c0.h:50` | neutral: ShowDelay at +0x26C |
+| 1 | `Unknown1C` | `app/client/unknown_6ca0c0.h:51` | neutral: elapsed time at +0x270 |
+| 1 | `Unknown20` | `app/client/unknown_6ca0c0.h:52` | neutral: clocks and flags at +0x274, then four timers at +0x2A4 |
 | 1 | `unknown_6e1ab0.h` | `app/client/unknown_6e1ab0.h:19` | neutral (D10): the object's file is not known |
 | 1 | `color` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
 | 1 | `position` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
@@ -18268,6 +18269,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Initial` | `app/client/fontstring.h:121` | the ini key |
 | 2 | `Speed` | `app/client/fontstring.h:123` | the ini key |
 | 2 | `Time` | `app/client/fontstring.h:124` | the ini key |
+| 2 | `rect` | `app/client/fontsys.cpp:106` | builder: screen rectangle and its flag |
+| 2 | `offset` | `app/client/fontsys.cpp:114` | builder: offset from the string definition |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: the ini colour read |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: parameter of info |
 | 2 | `width` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
@@ -19475,10 +19478,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `all` | `app/client/item_timer_gauge.h:27` | what it does |
 | 2 | `TimerBone` | `app/client/item_timer_gauge.h:31` | what it holds |
 | 2 | `Last` | `app/client/item_timer_gauge.h:32` | what it holds |
+| 2 | `x0` | `app/client/line2d.cpp:18` | builder: start X in view space |
+| 2 | `y0` | `app/client/line2d.cpp:19` | builder: start Y in view space |
+| 2 | `x1` | `app/client/line2d.cpp:20` | builder: end X in view space |
+| 2 | `y1` | `app/client/line2d.cpp:21` | builder: end Y in view space |
+| 2 | `adx` | `app/client/line2d.cpp:23` | builder: absolute X difference |
+| 2 | `ady` | `app/client/line2d.cpp:24` | builder: absolute Y difference |
+| 2 | `unused_coord` | `app/client/line2d.cpp:40` | builder: Get_Vertex also writes Y and Z |
 | 2 | `line2d.h` | `app/client/line2d.h:16` | builder: the client's __FILE__ |
 | 2 | `Line2DClass` | `app/client/line2d.h:22` | the header's name, Westwood's Class suffix (as Rectangle3DClass) |
 | 2 | `line` | `app/client/line2d.h:39` | builder |
 | 2 | `size` | `app/client/line2d.h:39` | builder: parameter of line |
+| 2 | `p0` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p1` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p2` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p3` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p4` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p5` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p6` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p7` | `app/client/linebox.cpp:116` | builder: box corners |
 | 2 | `linebox.h` | `app/client/linebox.h:19` | d24: the header of linebox.cpp |
 | 2 | `Class_ID` | `app/client/linebox.h:37` | E&B's class id |
 | 2 | `view` | `app/client/loadingview.cpp:78` | builder: parameter of Release_Screen |
@@ -23521,7 +23539,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:907` | builder |
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:943` | builder: parameter of FontSys::Unknown_6CDAB0 |
 | 2 | `for` | `app/client/unknown_6ca0c0.cpp:968` | builder |
-| 2 | `k` | `app/client/unknown_6ca0c0.cpp:989` | builder: parameter of UnknownFontSys254Struct |
 | 2 | `c` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
 | 2 | `r` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
 | 2 | `g` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
@@ -23541,6 +23558,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `old` | `app/client/unknown_6ca0c0.cpp:1189` | builder |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
+| 2 | `Reset` | `app/client/unknown_6ca0c0.h:54` | builder: clears the clocks and effect state |
+| 2 | `k` | `app/client/unknown_6ca0c0.h:70` | builder: timer index |
 | 2 | `Rectangle2DClass::Rectangle2DClass` | `app/client/unknown_6e1ab0.cpp:8` | builder |
 | 2 | `position` | `app/client/unknown_6e1ab0.cpp:48` | builder: parameter of Rectangle2DClass::Set_Screen_Position |
 | 2 | `size` | `app/client/unknown_6e1ab0.cpp:57` | builder: parameter of Rectangle2DClass::Set_Size |
@@ -31026,7 +31045,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Intensity` | `app/client/fontstring.h:122` | agree qwen+sonnet: the ini key |
 | 3 | `Direction` | `app/client/fontstring.h:125` | agree qwen+sonnet: the ini key |
 | 3 | `Offset` | `app/client/fontstring.h:126` | agree qwen+sonnet: the ini key |
-| 3 | `Scale` | `app/client/fontsys.cpp:64` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 3 | `Scale` | `app/client/fontsys.cpp:65` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
 | 3 | `Color` | `app/client/fontsys.h:27` | agree qwen+sonnet: what 0x6D1010 stores |
 | 3 | `Texture` | `app/client/fontsys.h:56` | agree qwen+sonnet: what it holds |
 | 3 | `Count` | `app/client/fontsys.h:58` | agree qwen+sonnet: what 0x6D8B90 / 0x6D8C50 do with it |
