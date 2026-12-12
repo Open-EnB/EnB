@@ -666,9 +666,7 @@ struct DecorationVertexStruct	// NAME 3 agree qwen+sonnet; was LandDecorationVer
 	float						UV[2];
 };
 
-// NOT EXACT 0x479D00: residue 7 (raw 27; D240): the decorations' destructor leaves its _Destroy out of line, the client inlines it;
-// the decoration added as push_back(x) puts vector<LandDecorationStruct>::insert 0x47D930 where client.exe's instance emission
-// order has it (the unit 0 of 96 out of order; insert(end(), 1, x) left 6); attempts.csv 0x479D00
+// Taking the cosine before the sine (0x47A06A, 0x47A099) and passing both to Rotate_Z keeps the client's inlined vector cleanup and push_back's instance order.
 // 0x479D00. The names pushed as names.push_back(name) (the string built by the implicit conversion: the client re-leas
 // the temporary for insert). Read from the client: Load_Prototypes 0x478970 inlined, the prototype count in a local, a counted loop, the
 // transform as an identity Matrix3D turned by Rotate_Z (c + 0, 0 - s, s + 0, c - 0 sign for sign) and copied, the sea
@@ -704,7 +702,9 @@ void LandClass::Generate_Decorations(int set)
 		} while (Has_Sea() && pos.Z <= Get_Sea_Level());
 		float angle = random.Get_Float() * (2.0f * WWMATH_PI);
 		Matrix3D tm(true);
-		tm.Rotate_Z(angle);
+		float c = cosf(angle);	// NAME 2 builder
+		float s = sinf(angle);	// NAME 2 builder
+		tm.Rotate_Z(s, c);
 		tm.Set_Translation(pos);
 		decoration.Transform = tm;
 		decorations.push_back(decoration);
