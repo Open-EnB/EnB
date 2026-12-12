@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-80 entries in 61 files.
+79 entries in 60 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -61,7 +61,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_registration.cpp:3680` | `RegistrationInterface::On_Complete` | marker | NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's relocation row is ~basic_string through its thunk 0x4134FD; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, th... |
 | `app/client/ui_ship_cust.cpp:1169` | `StarbaseShipCustomizeInterface::Unknown_61BD80` | marker | NOT EXACT: inline budget (residue 1386 -> 13 masked / 15 raw, score 0.99, zero dead reads, D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; 161/164 regions exact, only case 3 #3 pair ctor out of line; attempts.csv 0x61BD80) @0x61BD80 |
 | `app/client/ui_ship_cust.cpp:2153` | `StarbaseShipCustomizeInterface::Start_Recustomize` | marker | NOT EXACT: register-only (residue 5: the first style loop's esi / edi swapped; the environment map's client read through UIClientViewClass::Get_Client() spends the one unit after the second copy that sends its ShipCustPartClass::operator= 0x619320 out of line, as D6's removed dead read did; IB 2026-12-04) @0x61F250 |
-| `app/client/ui_starbase.cpp:678` | `StarbaseInterface::One_Time` | marker | NOT EXACT: 0x634140, shape (explain.py, 22 masked rows; behaviour the client's, from the pseudocode, SU1): the window's set-up (slot +0x54): the full-screen gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the '%s_%dmd' animated... |
 | `app/client/ui_talkt.cpp:68` | `TalkTreeInterface::TalkTreeInterface` | marker | NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup) |
 | `app/client/unknown_62a7c0.cpp:43` | `ShieldGadgetClass::Set_Object` | marker | NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/client/unknown_62a7c0.cpp:99` | `ShieldGadgetClass::Set_Shield_Fill` | mention | NOT EXACT: 0x62AA20 (0x62ADE0 inlined with 0.0f; the client keeps the folded -0.29f in one float temporary, ours stores immediates; tried a local offset, a float-returning helper: both exact elsewhere, no change here). |

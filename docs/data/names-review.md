@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4939 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13981 | 2927 |
+| 2 | one namer's description of what it is or does | 13979 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4204 |
 
 ## For review (score 3 and below)
@@ -11431,10 +11431,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6FFFF0` | `app/client/ui_starbase.cpp:707` | untagged neutral name |
 | 1 | `Unknown_700670` | `app/client/ui_starbase.cpp:709` | untagged neutral name |
 | 1 | `i` | `app/client/ui_starbase.cpp:721` | neutral: the loops' slot counter |
-| 1 | `Get_Unknown80` | `app/client/ui_starbase.cpp:730` | untagged neutral name |
-| 1 | `Unknown2C_0A` | `app/client/ui_starbase.cpp:731` | untagged neutral name |
-| 1 | `Unknown_496AE0` | `app/client/ui_starbase.cpp:743` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/ui_starbase.cpp:752` | untagged neutral name |
+| 1 | `Get_Unknown80` | `app/client/ui_starbase.cpp:729` | untagged neutral name |
+| 1 | `Unknown2C_0A` | `app/client/ui_starbase.cpp:730` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/ui_starbase.cpp:740` | untagged neutral name |
+| 1 | `Unknown330` | `app/client/ui_starbase.cpp:749` | untagged neutral name |
 | 1 | `Unknown_6A24C0` | `app/client/ui_starbase.cpp:900` | untagged neutral name |
 | 1 | `Unknown_6A2500` | `app/client/ui_starbase.cpp:910` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:939` | untagged neutral name |
@@ -23116,6 +23116,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/ui_starbase.cpp:450` | builder |
 | 2 | `robj` | `app/client/ui_starbase.cpp:509` | builder |
 | 2 | `robj` | `app/client/ui_starbase.cpp:515` | builder |
+| 2 | `npc` | `app/client/ui_starbase.cpp:724` | builder |
+| 2 | `desc` | `app/client/ui_starbase.cpp:746` | builder |
+| 2 | `tm` | `app/client/ui_starbase.cpp:749` | builder |
 | 2 | `icon` | `app/client/ui_starbase.cpp:795` | builder |
 | 2 | `if` | `app/client/ui_starbase.cpp:853` | builder: holds Client->Get_Ship() |
 | 2 | `leads_to` | `app/client/ui_starbase.cpp:955` | builder: the room door i leads to (the room the avatar came from) |
