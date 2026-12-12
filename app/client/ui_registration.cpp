@@ -2969,7 +2969,7 @@ void RegistrationInterface::On_Error()
 
 // NOT EXACT: inline-budget (behaviour the client's, FB3 2026-12-12; 0x5F33E0 button->second + nested if, 0x5F8560 unbraced if + prev local, 0x5F89F0 unbraced !empty() cut 0x5FBD30 res 318 -> 45, raw 594 -> 45, score 0.99, d=0+0 and remove the surplus char_traits<char>::copy thunk;
 // all 79 back-out, map::insert, payment operator= (0x5FEA70), and late Get_Unknown34 calls match client's inlining; 0x600000 res 353 -> 289;
-// 4 regions left: r104 @0x5FC927 (case 3 back-out cross-jump), r182 @0x5FD24C (this_year/flag schedule), r343/r344 @0x5FE85E/@0x5FE9AD (case 0xD arms 5-8 call Get_Unknown34 instead of inlining))
+// cg-reg 2026-12-12: case 10's flag before this_year as the client's schedule (r182 gone, res 45 -> 39); 3 regions left: r104 @0x5FC927 (case 3 back-out cross-jump: the client keeps case 3's erase + 5F3770, ours jumps into case 4's: callgraph's two rows), r343/r344 @0x5FE85E/@0x5FE9AD (case 0xD arms 5-8 call Get_Unknown34 instead of inlining))
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
 {
@@ -3312,8 +3312,8 @@ bad_login:
 
 
 
-			int this_year = (Unknown124.tm_year - year) + 1900;
 			int flag = (selected == 0x18);
+			int this_year = (Unknown124.tm_year - year) + 1900;
 			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
 			if (this_year == 0 || !Unknown_5F8EA0(month, day, year)) {
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid birth date.", 0x140, 0, 0);
@@ -3679,7 +3679,7 @@ bad_login:
 
 // NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's relocation row is ~basic_string through its thunk 0x4134FD; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
 // branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
-// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; the last case (0x10) ends in break: one more back-out copy kept apart as the client's 0x600305 (F6); left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 353)
+// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; the last case (0x10) ends in break: one more back-out copy kept apart as the client's 0x600305 (F6); case 0xD's first two reply boxes through the member Unknown34 (cg-reg: res 289 -> 241, back-out sites 28/28, callgraph rows 12 -> 8); left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 241)
 // @0x600000
 void RegistrationInterface::On_Complete()
 {
@@ -3696,10 +3696,10 @@ void RegistrationInterface::On_Complete()
 				case 0:
 					Unknown_5F3770(0x18);
 					Unknown119 = true;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Your Member Names and Passwords have been sent.  Earth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
+					UnknownBC->Unknown34->Unknown_588A70("OK", 0, "Your Member Names and Passwords have been sent.  Earth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
 					return;
 				case 0x6B:
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
+					UnknownBC->Unknown34->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
 					Unknown_5F8560();
 					return;
 				case 0x6C:
