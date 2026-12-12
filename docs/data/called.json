@@ -939,12 +939,6 @@
 "?Get_Bounding_Sphere@MeshGeometryClass@@QAEXPAVSphereClass@@@Z": [
 "0x92A8E0"
 ],
-"?Get_Category_Count@WWMemoryLogClass@@SAHXZ": [
-"0x9ED6E0"
-],
-"?Get_Category_Name@WWMemoryLogClass@@SAPBDH@Z": [
-"0x9ED6F0"
-],
 "?Get_Clip_Planes@CameraClass@@QBEXAAM0@Z": [
 "0x945950"
 ],
@@ -953,9 +947,6 @@
 ],
 "?Get_Culling_System@CullableClass@@QBEPAVCullSystemClass@@XZ": [
 "0x8C8E60"
-],
-"?Get_Current_Allocated_Memory@WWMemoryLogClass@@SAHH@Z": [
-"0x9ED700"
 ],
 "?Get_DX8_Polygons@Debug_Statistics@@YAHXZ": [
 "0x993330"
@@ -998,9 +989,6 @@
 ],
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
-],
-"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
-"0x926E60"
 ],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
@@ -1115,29 +1103,6 @@
 ],
 "?Get_Time_Since_Reset@WWProfileManager@@SAMXZ": [
 "0x9EAD70"
-],
-"?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94F000",
-"0x950DF0"
-],
-"?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
-"0x94F000",
-"0x950DF0"
-],
-"?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DAD20"
-],
-"?Get_Total_Allocation_Count@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DAD60"
-],
-"?Get_Total_Buffer_Count@IndexBufferClass@@SAIXZ": [
-"0x94EFE0"
-],
-"?Get_Total_Buffer_Count@VertexBufferClass@@SAIXZ": [
-"0x950DD0"
-],
-"?Get_Total_Heap_Size@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DACE0"
 ],
 "?Get_UV_Offset_Rate@SegmentedLineClass@@QAE?AVVector2@@XZ": [
 "0x969200"
@@ -1574,9 +1539,6 @@
 "?Reset_Colors@ParticleBufferClass@@QAEXAAU?$ParticlePropertyStruct@VVector3@@@@@Z": [
 "0x95EF40"
 ],
-"?Reset_Counters@WWMemoryLogClass@@SAXXZ": [
-"0x9EDEF0"
-],
 "?Reset_Current_Static_Sort_Lists_To_Default@WW3D@@SAXXZ": [
 "0x919080"
 ],
@@ -2000,12 +1962,6 @@
 "?Unknown_8B4560@@YA_K_K@Z": [
 "0x8B4560"
 ],
-"?Unknown_Get_Textures_Applied_Last_Frame@TextureBaseClass@@SAIXZ": [
-"0x94B910"
-],
-"?Unknown_Reset_Statistics@FastAllocatorGeneral@@QAEXXZ": [
-"0x9DADA0"
-],
 "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
 "0x9179D0"
 ],
@@ -2059,18 +2015,6 @@
 ],
 "?_Get_DX8_Back_Buffer@DX8Wrapper@@SAPAVSurfaceClass@@I@Z": [
 "0x926720"
-],
-"?_Get_Total_Locked_Surface_Count@TextureBaseClass@@SAHXZ": [
-"0x94C980"
-],
-"?_Get_Total_Locked_Surface_Size@TextureBaseClass@@SAHXZ": [
-"0x94C280"
-],
-"?_Get_Total_Texture_Count@TextureBaseClass@@SAHXZ": [
-"0x94C7B0"
-],
-"?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2743,6 +2687,9 @@
 ],
 "data:??_R0?AVGadgetEvent@@@8": [
 "0xB76FF0"
+],
+"data:??_R0?AVGadgetGroupToFrontEvent@@@8": [
+"0xB794F0"
 ],
 "data:??_R0?AVGadgetSlider@@@8": [
 "0xB8D5C8"
@@ -3619,6 +3566,9 @@
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
 ],
+"data:?Unknown_BE5F30@@3PAVGadgetClass@@A": [
+"0xBE5F30"
+],
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"
 ],
@@ -4069,9 +4019,6 @@
 "data:__real@4@3fe995217d0000000000": [
 "0xAED02C"
 ],
-"data:__real@4@3feb8000000000000000": [
-"0xAEEDD0"
-],
 "data:__real@4@3feb8637bd0000000000": [
 "0xAE7928"
 ],
@@ -4306,6 +4253,9 @@
 ],
 "data:__real@4@3ffea0d97c0000000000": [
 "0xB007C4"
+],
+"data:__real@4@3ffea8f5c30000000000": [
+"0xB07EB4"
 ],
 "data:__real@4@3ffeaaaaab0000000000": [
 "0xAF7AD8"

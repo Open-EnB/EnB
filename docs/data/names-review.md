@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6008 | 25 |
-| 2 | one namer's description of what it is or does | 13916 | 2927 |
+| 3 | two models agree, and the name follows the conventions | 6009 | 25 |
+| 2 | one namer's description of what it is or does | 13925 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16191 | 4203 |
 
 ## For review (score 3 and below)
@@ -5918,15 +5918,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78` | `app/client/ship_pip.cpp:380` | untagged neutral name |
 | 1 | `Unknown_80E7A0` | `app/client/ship_pip.cpp:419` | untagged neutral name |
 | 1 | `Unknown_80E020` | `app/client/ship_pip.cpp:439` | untagged neutral name |
-| 1 | `LoginUnknown18Class` | `app/client/ship_pip.cpp:470` | untagged neutral name |
-| 1 | `Unknown_80E7D0` | `app/client/ship_pip.cpp:470` | untagged neutral name |
-| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:550` | untagged neutral name |
-| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:551` | untagged neutral name |
-| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:551` | untagged neutral name |
-| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:562` | untagged neutral name |
-| 1 | `h` | `app/client/ship_pip.cpp:626` | neutral |
-| 1 | `Unknown14` | `app/client/ship_pip.cpp:686` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/ship_pip.cpp:689` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/ship_pip.cpp:469` | untagged neutral name |
+| 1 | `Unknown_80E7D0` | `app/client/ship_pip.cpp:469` | untagged neutral name |
+| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:549` | untagged neutral name |
+| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:550` | untagged neutral name |
+| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:550` | untagged neutral name |
+| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:561` | untagged neutral name |
+| 1 | `h` | `app/client/ship_pip.cpp:625` | neutral |
+| 1 | `Get_Unknown14` | `app/client/ship_pip.cpp:685` | untagged neutral name |
+| 1 | `Unknown_30` | `app/client/ship_pip.cpp:688` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/ship_pip.h:33` | untagged neutral name |
 | 1 | `x` | `app/client/ship_pip.h:42` | neutral: parameter of Is_Over |
 | 1 | `y` | `app/client/ship_pip.h:42` | neutral: parameter of Is_Over |
@@ -12390,7 +12390,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown11` | `app/client/unknown_798ae0.h:21` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/unknown_79c4a0.cpp:10` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/unknown_79c4a0.cpp:11` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/unknown_79c8e0.cpp:33` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/unknown_79c8e0.cpp:35` | untagged neutral name |
 | 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.cpp:11` | neutral: the callback (0x7CEF30 stores its last argument) |
 | 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.cpp:12` | untagged neutral name |
 | 1 | `Unknown_7CF190` | `app/client/unknown_7cef30.cpp:23` | untagged neutral name |
@@ -20356,6 +20356,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Update_Sector_Sound` | `app/client/sclient.h:147` | builder; was Unknown_750B30 |
 | 2 | `elevation` | `app/client/sclient.h:147` | builder: parameter of Update_Sector_Sound |
 | 2 | `Get_Avatar_Description` | `app/client/sclient.h:151` | builder: what it returns |
+| 2 | `Mouse` | `app/client/sclient.h:158` | builder |
+| 2 | `Mouse` | `app/client/sclient.h:158` | builder : the software mouse: parameter of Mouse |
+| 2 | `Get_Mouse` | `app/client/sclient.h:158` | builder : what it returns: parameter of Mouse |
 | 2 | `GadgetList` | `app/client/sclient.h:159` | builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278 |
 | 2 | `ChatPanel` | `app/client/sclient.h:160` | d24: its file's |
 | 2 | `LineDisplay` | `app/client/sclient.h:161` | d24: its file's |
@@ -20574,11 +20577,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `clamped` | `app/client/ship_pip.cpp:339` | builder: the distance clamped to the range |
 | 2 | `q` | `app/client/ship_pip.cpp:386` | builder |
 | 2 | `inverse` | `app/client/ship_pip.cpp:387` | builder |
-| 2 | `ShipPIPClass::Action` | `app/client/ship_pip.cpp:461` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/ship_pip.cpp:461` | builder: parameter of ShipPIPClass::Action |
-| 2 | `mask` | `app/client/ship_pip.cpp:461` | builder: parameter of ShipPIPClass::Action |
-| 2 | `x` | `app/client/ship_pip.cpp:461` | builder: parameter of ShipPIPClass::Action |
-| 2 | `y` | `app/client/ship_pip.cpp:461` | builder: parameter of ShipPIPClass::Action |
+| 2 | `ShipPIPClass::Action` | `app/client/ship_pip.cpp:460` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/ship_pip.cpp:460` | builder: parameter of ShipPIPClass::Action |
+| 2 | `mask` | `app/client/ship_pip.cpp:460` | builder: parameter of ShipPIPClass::Action |
+| 2 | `x` | `app/client/ship_pip.cpp:460` | builder: parameter of ShipPIPClass::Action |
+| 2 | `y` | `app/client/ship_pip.cpp:460` | builder: parameter of ShipPIPClass::Action |
 | 2 | `ship_pip.h` | `app/client/ship_pip.h:17` | d24: header name assumed from the client's ship_pip.cpp |
 | 2 | `Action` | `app/client/ship_pip.h:41` | builder; was Unknown_2C |
 | 2 | `event` | `app/client/ship_pip.h:41` | builder: parameter of Action |
@@ -21013,6 +21016,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/tasks/tsk_login.h:120` | builder: parameter of Set_Login_Name |
 | 2 | `characters` | `app/client/tasks/tsk_login.h:131` | builder: parameter of Unknown_768CB0 |
 | 2 | `galaxies` | `app/client/tasks/tsk_login.h:132` | builder: parameter of Set_Galaxies |
+| 2 | `Get_Mouse` | `app/client/tasks/tsk_login.h:142` | builder : what it returns: parameter of Mouse |
 | 2 | `Ticket` | `app/client/tasks/tsk_login.h:151` | builder |
 | 2 | `Characters` | `app/client/tasks/tsk_login.h:152` | builder |
 | 2 | `MainMenuTaskClass::Process_Input` | `app/client/tasks/tsk_menu.cpp:48` | builder |
@@ -22831,6 +22835,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder: parameter of box |
 | 2 | `gadget` | `app/client/ui_registration.cpp:1012` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:1862` | builder |
+| 2 | `prev` | `app/client/ui_registration.cpp:1883` | builder |
 | 2 | `Selected_Number` | `app/client/ui_registration.cpp:2080` | builder: what it returns: the selected item read as a number (the day and year combos); was Selected_Year |
 | 2 | `box` | `app/client/ui_registration.cpp:2080` | builder: parameter of Selected_Number |
 | 2 | `month` | `app/client/ui_registration.cpp:2084` | builder: the month combo's selected index (0-based, DaysInMonth's) |
@@ -23616,8 +23621,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WorldUp` | `app/client/unknown_7979a0.h:21` | builder: what 0x79C970 does with it; was Unknown14 |
 | 2 | `Start` | `app/client/unknown_7979a0.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/unknown_7979a0.h:33` | d24: override of the NAME 5 virtual |
-| 2 | `x` | `app/client/unknown_79c8e0.cpp:35` | builder: the object's X axis |
-| 2 | `dot` | `app/client/unknown_79c8e0.cpp:42` | builder: alignment of up and dir |
+| 2 | `center` | `app/client/unknown_79c8e0.cpp:27` | builder: the target's bounding-sphere centre |
+| 2 | `dir` | `app/client/unknown_79c8e0.cpp:28` | builder: unit direction from Position to center |
+| 2 | `x` | `app/client/unknown_79c8e0.cpp:37` | builder: the object's X axis |
+| 2 | `dot` | `app/client/unknown_79c8e0.cpp:44` | builder: alignment of up and dir |
+| 2 | `right` | `app/client/unknown_79c8e0.cpp:54` | builder: camera right axis (dir x up) |
+| 2 | `cam` | `app/client/unknown_79c8e0.cpp:59` | builder: camera transform matrix |
 | 2 | `Instance` | `app/client/unknown_79d250.cpp:32` | builder |
 | 2 | `binder` | `app/client/unknown_79d250.cpp:34` | builder |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:356` | builder: parameter of SubsInterfaceClass::Unknown_7D47F0 |
@@ -29690,23 +29699,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rotation` | `app/shared/unknown_474530.cpp:649` | builder |
 | 2 | `pos` | `app/shared/unknown_474530.cpp:650` | builder |
 | 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:661` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
-| 2 | `scale` | `app/shared/unknown_474530.cpp:751` | after what it does |
-| 2 | `x` | `app/shared/unknown_474530.cpp:923` | builder: wrapped patch x coordinate |
-| 2 | `y` | `app/shared/unknown_474530.cpp:924` | builder: wrapped patch y coordinate |
-| 2 | `geometry` | `app/shared/unknown_474530.cpp:933` | builder: source transform for this decoration |
-| 2 | `shadow` | `app/shared/unknown_474530.cpp:934` | builder: transform aligned to the terrain normal |
-| 2 | `x` | `app/shared/unknown_474530.cpp:936` | builder: wrapped patch x coordinate |
-| 2 | `y` | `app/shared/unknown_474530.cpp:937` | builder: wrapped patch y coordinate |
-| 2 | `xv` | `app/shared/unknown_474530.cpp:955` | builder |
-| 2 | `yv` | `app/shared/unknown_474530.cpp:956` | builder |
-| 2 | `zv` | `app/shared/unknown_474530.cpp:957` | builder |
-| 2 | `nv` | `app/shared/unknown_474530.cpp:970` | builder: vertex count for this patch |
-| 2 | `ni` | `app/shared/unknown_474530.cpp:971` | builder: index count for this patch |
-| 2 | `records` | `app/shared/unknown_474530.cpp:972` | builder: patch records receiving the mesh buffers |
-| 2 | `lock` | `app/shared/unknown_474530.cpp:979` | builder: locks the tree vertex buffer for writing |
-| 2 | `lock` | `app/shared/unknown_474530.cpp:986` | builder: locks the tree index buffer for writing |
-| 2 | `lock` | `app/shared/unknown_474530.cpp:1006` | builder: locks the shadow vertex buffer for writing |
-| 2 | `lock` | `app/shared/unknown_474530.cpp:1013` | builder: locks the shadow index buffer for writing |
+| 2 | `scale` | `app/shared/unknown_474530.cpp:753` | after what it does |
+| 2 | `x` | `app/shared/unknown_474530.cpp:925` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:926` | builder: wrapped patch y coordinate |
+| 2 | `geometry` | `app/shared/unknown_474530.cpp:935` | builder: source transform for this decoration |
+| 2 | `shadow` | `app/shared/unknown_474530.cpp:936` | builder: transform aligned to the terrain normal |
+| 2 | `x` | `app/shared/unknown_474530.cpp:938` | builder: wrapped patch x coordinate |
+| 2 | `y` | `app/shared/unknown_474530.cpp:939` | builder: wrapped patch y coordinate |
+| 2 | `xv` | `app/shared/unknown_474530.cpp:957` | builder |
+| 2 | `yv` | `app/shared/unknown_474530.cpp:958` | builder |
+| 2 | `zv` | `app/shared/unknown_474530.cpp:959` | builder |
+| 2 | `nv` | `app/shared/unknown_474530.cpp:972` | builder: vertex count for this patch |
+| 2 | `ni` | `app/shared/unknown_474530.cpp:973` | builder: index count for this patch |
+| 2 | `records` | `app/shared/unknown_474530.cpp:974` | builder: patch records receiving the mesh buffers |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:981` | builder: locks the tree vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:988` | builder: locks the tree index buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1008` | builder: locks the shadow vertex buffer for writing |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:1015` | builder: locks the shadow index buffer for writing |
 | 2 | `type` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `ini` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `name` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
@@ -32160,7 +32169,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `distance` | `app/client/ship_pip.cpp:365` | agree qwen+sonnet |
 | 3 | `distance` | `app/client/ship_pip.cpp:369` | agree qwen+sonnet |
 | 3 | `distance` | `app/client/ship_pip.cpp:419` | agree qwen+sonnet |
-| 3 | `distance` | `app/client/ship_pip.cpp:561` | agree qwen+sonnet |
+| 3 | `distance` | `app/client/ship_pip.cpp:560` | agree qwen+sonnet |
 | 3 | `type` | `app/client/ship_pip.h:38` | agree qwen+sonnet: neutral |
 | 3 | `race` | `app/client/ship_pip.h:44` | agree qwen+sonnet: what ui_avatr.cpp passes (its +0x108) |
 | 3 | `model` | `app/client/ship_pip.h:46` | agree qwen+sonnet: what it holds |
@@ -32480,6 +32489,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Kill_Kernel` | `app/client/tasks/tsk_login.h:137` | agree qwen+sonnet: what it does |
 | 3 | `InputDispatcher` | `app/client/tasks/tsk_login.h:139` | agree qwen+sonnet; was Unknown000C |
 | 3 | `Mouse` | `app/client/tasks/tsk_login.h:142` | agree qwen+sonnet; was Unknown0018 |
+| 3 | `Mouse` | `app/client/tasks/tsk_login.h:142` | agree: parameter of Mouse |
 | 3 | `Connected` | `app/client/tasks/tsk_login.h:149` | agree qwen+sonnet; was Unknown0030 |
 | 3 | `AvatarDescs` | `app/client/tasks/tsk_login.h:153` | agree qwen+sonnet; was Unknown0350 |
 | 3 | `ShipDescs` | `app/client/tasks/tsk_login.h:154` | agree qwen+sonnet; was Unknown088C |
@@ -36018,7 +36028,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:136` | agree qwen+sonnet |
 | 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:652` | agree qwen+sonnet |
 | 3 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:662` | agree qwen+sonnet; was LandDecorationVertexStruct |
-| 3 | `Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:715` | agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does |
+| 3 | `Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:717` | agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:27` | agree qwen+sonnet |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:30` | agree qwen+sonnet: what they are |
 | 3 | `Update_Light` | `app/shared/unknown_480b10.h:34` | agree qwen+sonnet; was Update: what it does |
