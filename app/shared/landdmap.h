@@ -30,7 +30,7 @@ public:
 	virtual ~DisplacementMapLandClass(void); public:  // NAME 5 thunk confirmed
 	void							Unknown_466F40(CameraClass &camera, int lod, const Matrix4 &scale);	// NAME 1: unknown; empty
 	void							Render(RenderInfoClass &rinfo);	// NAME 3 agree qwen+sonnet; was Unknown_466F60: unknown; called first by Render 0x474B30
-	void							Create_DMap(void);  // NAME 5 thunk probable; was Create_Displacement_Map
+	private: void							Create_DMap(void); public:  // NAME 5 thunk probable; was Create_Displacement_Map
 	void							Create_Height_Texture(void);	// NAME 3 agree qwen+sonnet: D3DXCreateTexture into +0x34 (0x467710; inlined in the ctor)
 	void							Release_Displacement_Map(void);	// NAME 2: (0x467750; inlined in the dtor)
 	void							Release_Height_Texture(void);	// NAME 2: (0x467780; inlined in the dtor)
