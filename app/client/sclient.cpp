@@ -1215,10 +1215,10 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 
 	// the third list's records against the main view's camera position: those that refuse go
 	Vector3 position = (MainView->Unknown_7C())->Get_Position();	// NAME 2 builder: the main view camera's position
-	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
+	HashNodeClass<InfluenceRegionClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
 	while (rnode && rnode->Next()) {
-		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();	// NAME 2 builder
-		Unknown86CRecordClass *record = rnode->Get_Record();	// NAME 2 builder
+		HashNodeClass<InfluenceRegionClass *> *next = rnode->Next();	// NAME 2 builder
+		InfluenceRegionClass *record = rnode->Get_Record();	// NAME 2 builder
 		if (!record->Unknown_08(position)) {
 			InfluenceList.Remove(rnode);
 			delete record;
@@ -2345,10 +2345,10 @@ void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (s
 		Unknown_6E6A90(effect);
 		enode = next;
 	}
-	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
+	HashNodeClass<InfluenceRegionClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
 	while (rnode && rnode->Next()) {
-		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();	// NAME 2 builder
-		Unknown86CRecordClass *record = rnode->Get_Record();	// NAME 2 builder
+		HashNodeClass<InfluenceRegionClass *> *next = rnode->Next();	// NAME 2 builder
+		InfluenceRegionClass *record = rnode->Get_Record();	// NAME 2 builder
 		InfluenceList.Remove(rnode);
 		delete record;
 		rnode = next;

@@ -8,7 +8,7 @@
 class ClientObjectClass;
 
 // An object watcher: vtable 0xAF0DD0 (its deleting destructor 0x57DBC0 first emitted in ui_cpit.cpp; slot +0x04 is
-// _purecall). The base of eff_o.h's effects, client.h's Unknown86CRecordClass and ui_cpit.h's ObjectWatchClass.
+// _purecall). The base of eff_o.h's effects, client.h's InfluenceRegionClass and ui_cpit.h's ObjectWatchClass.
 class UnknownAF0DD0Class								// NAME 1: neutral (D10), vtable 0xAF0DD0
 {
 public:

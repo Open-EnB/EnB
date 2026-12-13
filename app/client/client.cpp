@@ -79,9 +79,9 @@ ClientClass::~ClientClass()
 		object->Unknown_08();
 		delete object;
 	}
-	HashNodeClass<Unknown86CRecordClass *> *record = InfluenceList.First_Valid();
+	HashNodeClass<InfluenceRegionClass *> *record = InfluenceList.First_Valid();
 	while (record) {
-		HashNodeClass<Unknown86CRecordClass *> *next = record->Next_Valid();
+		HashNodeClass<InfluenceRegionClass *> *next = record->Next_Valid();
 		InfluenceList.Remove(record);
 		delete record->Get_Record();
 		record = next;
@@ -199,9 +199,9 @@ EffectClass *ClientClass::Find_Effect(unsigned id)
 }
 
 // 0x727460
-Unknown86CRecordClass *ClientClass::Find_Unknown86C(unsigned id)
+InfluenceRegionClass *ClientClass::Find_Unknown86C(unsigned id)
 {
-	HashNodeClass<Unknown86CRecordClass *> *node = InfluenceList.Find(id);
+	HashNodeClass<InfluenceRegionClass *> *node = InfluenceList.Find(id);
 	if (node) {
 		return(node->Get_Record());
 	}
@@ -270,17 +270,17 @@ EffectClass *ClientClass::Get_Effect(unsigned id)
 }
 
 // 0x727B40
-void ClientClass::Add_Unknown86C(Unknown86CRecordClass *record)
+void ClientClass::Add_Unknown86C(InfluenceRegionClass *record)
 {
 	record->Node.Set_Key(record->ID);
 	InfluenceList.Add(&record->Node);
 }
 
 // 0x727CA0
-Unknown86CRecordClass *ClientClass::Remove_Unknown86C(unsigned id)
+InfluenceRegionClass *ClientClass::Remove_Unknown86C(unsigned id)
 {
-	Unknown86CRecordClass *record = NULL;
-	HashNodeClass<Unknown86CRecordClass *> *node = InfluenceList.Find(id);
+	InfluenceRegionClass *record = NULL;
+	HashNodeClass<InfluenceRegionClass *> *node = InfluenceList.Find(id);
 	if (node) {
 		record = node->Get_Record();
 		InfluenceList.Remove(node);

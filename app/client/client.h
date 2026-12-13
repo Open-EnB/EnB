@@ -43,16 +43,16 @@ class ItemInfoClass; class SimpleSceneClass;
 
 // The objects of ClientClass's third list: influence.cpp's base (vtable 0xB07730, 0x28 bytes; NebulaInfluenceClass in influence.h
 // derives from it through UnknownObjectInfluenceClass)
-class Unknown86CRecordClass : public UnknownAF0DD0Class	// NAME 1: neutral (D10)
+class InfluenceRegionClass : public UnknownAF0DD0Class	// NAME 5 thunk confirmed: 9 of 14 contained slots land near (IM8 ccs.py, 6e-6 expected false names); was Unknown86CRecordClass
 {
 public:
-	Unknown86CRecordClass(ClientClass *client, unsigned id);	// 0x7E81B0 (influence.cpp; inlined by its subclasses)  // NAME 1 [client, id]: what CREATE passes
-	virtual ~Unknown86CRecordClass();					// +0x00 0x7E8270 (ClientClass's destructor deletes through it)
+	InfluenceRegionClass(ClientClass *client, unsigned id);	// 0x7E81B0 (influence.cpp; inlined by its subclasses)  // NAME 1 [client, id]: what CREATE passes
+	virtual ~InfluenceRegionClass();					// +0x00 0x7E8270 (ClientClass's destructor deletes through it)
 	virtual void Unknown_04(int arg) {}					// +0x04 0x7E8200 (empty: the watcher's notice)  // NAME 1 [Unknown_04, arg]: neutral
 	virtual bool Unknown_08(const Vector3 &position) = 0;	// +0x08 (SpaceClientClass::Process_AI passes the main view camera's position; false: the record goes)  // NAME 3 agree qwen+sonnet [position]: what it gets
 	virtual class UnknownObjectInfluenceClass *Unknown_0C() { return(NULL); }	// +0x0C 0x7E8220 (NULL; the object's influence returns itself)  // NAME 1 [Unknown_0C, return]: neutral
 
-	HashNodeClass<Unknown86CRecordClass *> Node;		// +0x04 the list's node  // NAME 2: what it is
+	HashNodeClass<InfluenceRegionClass *> Node;		// +0x04 the list's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x20  // NAME 3 agree qwen+sonnet: what it holds
 	unsigned ID;										// +0x24 the list's key  // NAME 2: what it is
 };
@@ -130,8 +130,8 @@ public:
 	virtual void Add_Effect(EffectClass *effect, SimpleSceneClass *scene, CameraClass *camera);	// +0x48 0x727780  // NAME 2 builder [effect 2, scene 2, camera 2]: what it does; the effect's scene / camera setters (0x6E74B0 stores +0x4C, 0x6E6ED0 +0x50) get them, the callers pass the views' scene / camera slots
 	virtual EffectClass *Remove_Effect(unsigned id);	// +0x4C 0x7278F0: every one with the id; returns the last	// NAME 5 thunk probable; was Remove_Effects
 	virtual EffectClass *Get_Effect(unsigned id);	// +0x50 0x727AD0  // NAME 2: what it does
-	virtual void Add_Unknown86C(Unknown86CRecordClass *record);	// +0x54 0x727B40
-	virtual Unknown86CRecordClass *Remove_Unknown86C(unsigned id);	// +0x58 0x727CA0
+	virtual void Add_Unknown86C(InfluenceRegionClass *record);	// +0x54 0x727B40
+	virtual InfluenceRegionClass *Remove_Unknown86C(unsigned id);	// +0x58 0x727CA0
 
 	DurationClass Get_Time() { return(DurationClass(CurrentTime)); }	// (inline: the main view's Update 0x50F1B0, ui_scan's 0x60E6A0)  // NAME 2 builder: what it returns
 	DurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }	// (inline: Update 0x50F1B0 calls the sum 0x514B00 out of line)  // NAME 2 builder: what it returns
@@ -141,7 +141,7 @@ public:
 	ClientObjectClass *Find_Object(unsigned id);		// 0x727070: the hash, then a check of the whole list (assert l.165)  // NAME 2: what it does
 	ClientObjectClass *Find_Object(const char *name);	// 0x727130  // NAME 2 builder [name 3 agree]: what it does
 	EffectClass *Find_Effect(unsigned id);		// 0x7273F0  // NAME 2: what it does
-	Unknown86CRecordClass *Find_Unknown86C(unsigned id);	// 0x727460
+	InfluenceRegionClass *Find_Unknown86C(unsigned id);	// 0x727460
 	void Connect();								// 0x727E10: network.ini's SectorServer (no caller in the client)	// NAME 5 thunk probable; was Open_Connection
 	void Connect(unsigned long ip, unsigned short port);	// 0x727F00: ClientTaskClass's redirect	// NAME 5 thunk probable; was Open_Connection
 	bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// 0x728100: the connection's  // NAME 2: what it does
@@ -164,7 +164,7 @@ public:
 	RSLRegistryClass *RSLRegistry;					// +0x18  // NAME 3 agree qwen+sonnet: mclient.cpp's G_ASSERT 'RSLRegistry' (l.83)
 	HashListClass<ClientObjectClass *> ObjectList;		// +0x1C (the assert's name)
 	HashListClass<EffectClass *> EffectList;		// +0x444  // NAME 3 agree qwen+sonnet: what it holds
-	HashListClass<Unknown86CRecordClass *> InfluenceList;	// +0x86C	// NAME 3 agree qwen+sonnet; was Unknown86CList
+	HashListClass<InfluenceRegionClass *> InfluenceList;	// +0x86C	// NAME 3 agree qwen+sonnet; was Unknown86CList
 	HashListClass<ItemTemplateClass *> ItemTemplateList;	// +0xC94 (the constructor adds the 'Null Item')	// NAME 3 agree qwen+sonnet; was Unknown831340List
 	unsigned int CurrentTime;								// +0x10BC (unsigned: 0x6A6550 / 0x6A6840 zero-extend it)	// NAME 3 agree qwen+sonnet; was Unknown10BC
 	DurationClass ServerTimeOffset;							// +0x10C0 the server clock's offset (the packets' TimeStamp minus it; 0x728180 takes LagAccumulator / Unknown10CC from it)	// NAME 3 agree qwen+sonnet; was Unknown10C0

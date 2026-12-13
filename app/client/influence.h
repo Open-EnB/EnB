@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\client\influence.h (name assumed from influence.cpp)
 **
 **	influence.cpp's records of ClientClass's third list (+0x86C, keyed by +0x24): the base
-**	(client.h's Unknown86CRecordClass, vtable 0xB07730), the influence that follows an object's
+**	(client.h's InfluenceRegionClass, vtable 0xB07730), the influence that follows an object's
 **	model or one of its sub-objects (vtable 0xB07748, 0x50 bytes) and the nebula CREATE 4 makes
 **	for a type 10 object (vtable 0xB07778, 0xB8 bytes): its rooms in an AABTree, the fog of the
 **	room the camera is in or of the space between them (nebula.ini).
@@ -27,7 +27,7 @@
 
 
 // The influence that follows an object (vtable 0xB07748, 0x50 bytes; constructor 0x7E82E0)
-class UnknownObjectInfluenceClass : public Unknown86CRecordClass	// NAME 1: neutral (D10)
+class UnknownObjectInfluenceClass : public InfluenceRegionClass	// NAME 1: neutral (D10)
 {
 public:
 	UnknownObjectInfluenceClass(ClientClass *client, unsigned id);	// 0x7E82E0  // NAME 1 [client, id]: the base's
