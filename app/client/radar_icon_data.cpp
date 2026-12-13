@@ -81,7 +81,7 @@ bool RadarIconDataClass::Remove_From_Scene()
 }
 
 // @0x7BC2B0
-RefCountPtr<RenderObjClass> RadarIconDataClass::Get_RObj()
+RefCountPtr<RenderObjClass> RadarIconDataClass::Get_RObj() const
 {
 	return(NULL);
 }

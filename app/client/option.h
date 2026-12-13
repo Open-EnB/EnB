@@ -43,7 +43,7 @@ struct OptionBoolClass  // NAME 5 thunk confirmed; was BoolOptionStruct
 struct OptionIntClass  // NAME 5 thunk confirmed; was IntOptionStruct
 {
 	OptionIntClass(const char *name, int value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F7F50
-	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F8070  // NAME 5 thunk probable; was Get_Name
+	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F8070  // NAME 5 thunk probable; was Get_Name
 	int Get_Value() { return(Value); }		// inlined into Save  // NAME 2: what it does
 	void Set_Value(int value) { Value = value; }		// inlined into Load  // NAME 2: what it does
 
@@ -79,7 +79,7 @@ struct Vector3OptionStruct  // NAME 2: what it holds (0x28 bytes)
 struct OptionStringClass  // NAME 5 thunk confirmed; was StringOptionStruct
 {
 	OptionStringClass(const char *name, const char *value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F8260
-	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F83F0  // NAME 5 thunk probable; was Get_Name
+	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F83F0  // NAME 5 thunk probable; was Get_Name
 	const char * Get_Value() { return(Value.c_str()); }		// inlined into Save  // NAME 2: what it does
 	void Set_Value(const char *value) { Value = value; }		// inlined into Load  // NAME 2: what it does
 
