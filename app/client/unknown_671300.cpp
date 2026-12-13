@@ -22,7 +22,7 @@ Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, RenderObjClass *b
 	}
 }
 // @0x6714F0
-Unknown_671300Class::~Unknown_671300Class()
+Unknown_671300Class::~Unknown_671300Class()	// NAME 2 builder: the class's destructor
 {
 	if (UVController) {
 		delete UVController;
@@ -65,7 +65,7 @@ void Unknown_671300Class::Set_Alpha(float speed)
 	Unknown70 = speed;
 }
 // @0x671670
-void Unknown_671300Class::Unknown_A8()
+void Unknown_671300Class::Unknown_A8()	// NAME 1 neutral: stops the texture scroll (IsScrolling off, time and offset zeroed); slot +0xA8, interim header (rename proposed: Stop_Scrolling)
 {
 	IsScrolling = false;
 	ScrollTime = 0;
@@ -77,12 +77,12 @@ void Unknown_671300Class::On_Frame_Update()
 {
 	if (UVController && IsScrolling) {
 		ScrollTime += WW3D::Get_Frame_Time() * 0.001f;
-		float offset = ScrollTime * Unknown70;
+		float offset = ScrollTime * Unknown70;	// NAME 2 builder
 		UVController->Set_UV_Offset(Vector2(Unknown78 * offset, ScrollV * offset));
 	}
 }
 // @0x671740
-void Unknown_671300Class::Unknown_671740(bool on, float speed)
+void Unknown_671300Class::Unknown_671740(bool on, float speed)	// NAME 1 neutral [on 2, speed 2]: starts (slot +0xA4, 0x66C2D0) or stops (slot +0xA8, 0x66C360) the scroll; interim header (rename proposed: Set_Scrolling)
 {
 	if (on) {
 		Set_Alpha(speed);
