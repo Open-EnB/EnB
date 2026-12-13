@@ -56,6 +56,28 @@ typedef interface IGameDispatch IGameDispatch;	// NAME 5 string: client TYPELIB 
 void __RPC_FAR * __RPC_USER MIDL_user_allocate(size_t);	// NAME 2 gen: MIDL-generated from gamedispatch.idl
 void __RPC_USER MIDL_user_free( void __RPC_FAR * ); 	// NAME 2 gen: MIDL-generated from gamedispatch.idl
 
+/* interface __MIDL_itf_gamedispatch_0000 */
+/* [local] */ 
+
+
+
+
+extern RPC_IF_HANDLE __MIDL_itf_gamedispatch_0000_v0_0_c_ifspec;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
+extern RPC_IF_HANDLE __MIDL_itf_gamedispatch_0000_v0_0_s_ifspec;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
+
+
+#ifndef __GAMEDISPATCHLib_LIBRARY_DEFINED__
+#define __GAMEDISPATCHLib_LIBRARY_DEFINED__
+
+/* library GAMEDISPATCHLib */
+/* [helpstring][version][uuid] */ 
+
+
+
+EXTERN_C const IID LIBID_GAMEDISPATCHLib;	// NAME 5 string: client TYPELIB 1 (MIDL-generated)
+#endif /* __GAMEDISPATCHLib_LIBRARY_DEFINED__ */
+
+
 #ifndef __IGameDispatch_INTERFACE_DEFINED__
 #define __IGameDispatch_INTERFACE_DEFINED__
 
@@ -132,18 +154,6 @@ void __RPC_STUB IGameDispatch_get_AudioInfo_Stub( IRpcStubBuffer *This, IRpcChan
 
 #endif 	/* __IGameDispatch_INTERFACE_DEFINED__ */
 
-
-
-#ifndef __GAMEDISPATCHLib_LIBRARY_DEFINED__
-#define __GAMEDISPATCHLib_LIBRARY_DEFINED__
-
-/* library GAMEDISPATCHLib */
-/* [helpstring][version][uuid] */ 
-
-
-
-EXTERN_C const IID LIBID_GAMEDISPATCHLib;	// NAME 5 string: client TYPELIB 1 (MIDL-generated)
-#endif /* __GAMEDISPATCHLib_LIBRARY_DEFINED__ */
 
 /* Additional Prototypes for ALL interfaces */
 

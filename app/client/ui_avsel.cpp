@@ -1035,7 +1035,7 @@ void AvatarSelectionInterface::Disable_Buttons()
 
 
 
-// NOT EXACT: register (0.78; the profession index: the client adds race * 2 to the profession, then race)
+// (named prof and total locals give the client's profession index and level sum registers)
 // 0x55F140
 void AvatarSelectionInterface::Update_Character_Info()
 {
@@ -1051,14 +1051,15 @@ void AvatarSelectionInterface::Update_Character_Info()
 
 	textptr = TheFontManager->Get_Style("fe12_Prof_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	textptr->Change_Text(Unknown_B7B934[Avatars[SelectedSlot]->Get_Desc()->Profession + race * 3], 0);
-
+	int prof = Avatars[SelectedSlot]->Get_Desc()->Profession;	// NAME 2 builder: the avatar description's Profession
+	textptr->Change_Text(Unknown_B7B934[prof + race * 3], 0);
 
 
 	textptr = TheFontManager->Get_Style("fe12_Level_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	char level[64];
-	sprintf(level, "Level: %d", chars[SelectedSlot].Level_Combat + chars[SelectedSlot].Level_Explore + chars[SelectedSlot].Level_Trade);
+	int total = chars[SelectedSlot].Level_Combat + chars[SelectedSlot].Level_Explore + chars[SelectedSlot].Level_Trade;	// NAME 2 builder: total character level
+	sprintf(level, "Level: %d", total);
 	textptr->Change_Text(level, 0);
 
 	FontGroup *font = TheFontManager->Find(CharacterView->Peek_Model());  // NAME 2 builder
@@ -1072,7 +1073,6 @@ void AvatarSelectionInterface::Update_Character_Info()
 			font->Unknown_6D0A70("WRAP_fe12_Location_Title", "");
 		}
 	}
-
 
 
 
@@ -1292,7 +1292,7 @@ void AvatarSelectionInterface::Show_Referral_Button(bool enabled)
 **	through charview.h's setter, so ShipCustomizationDesc's implicit operator= is called out of line
 **	(0x55D8A0) as the client does (three dead reads hold the budget); 0x55F140 (the selected character's
 **	texts: race, profession, level, location, galaxy; FAIL_IFs 1047 / 1053 / 1059 / 1088; the
-**	galaxies' list copied) NOT EXACT (0x55F140, register, 0.78). The class is declared in ui_avsel.h (a
+**	galaxies' list copied) exact. The class is declared in ui_avsel.h (a
 **	provisional name: with it in this file the functions before line 769 do not fit above it), the
 **	other types only as far as these functions use them; the character view, its avatars and the env maps are
 **	charview.h's, avatar.h's and env_map_manager.h's (S1, run 2026-11-14).

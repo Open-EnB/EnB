@@ -1,0 +1,20 @@
+# ===== c1 =====
+HYPOTHESIS = ('FO1 c1 (0x75FB00): 0x6F0D40 tonight: member stores through Vector3::operator[] (an inline layer) re-ordered the x87 '
+              'terms of LATER inlined products; the Compute_Point sites follow a function-wide tie-break (W6g): '
+              'operator[] in the obj_box.Extent updates and the params forms')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+import itertools
+E = ['\t\t\t\tobj_box.Extent.X += radius;\n', '\t\t\t\tobj_box.Extent.Y += radius;\n', '\t\t\t\tobj_box.Extent.Z += radius;\n']
+EI = ['\t\t\t\tobj_box.Extent[0] += radius;\n', '\t\t\t\tobj_box.Extent[1] += radius;\n', '\t\t\t\tobj_box.Extent[2] += radius;\n']
+FORMS = {}
+for n in (1, 2, 3):
+    for c in itertools.combinations(range(3), n):
+        new = ''.join(EI[i] if i in c else E[i] for i in range(3))
+        FORMS['ext' + ''.join(str(i) for i in c)] = [(''.join(E), new)]
+PR = '\t\t\t\tfloat params[3] = { (float)i, (float)j, (float)k };\t// NAME 2 builder\n'
+FORMS['asg_idx'] = [(PR, '\t\t\t\tfloat params[3];\t// NAME 2 builder\n\t\t\t\tparams[0] = (float)i;\n\t\t\t\tparams[1] = (float)j;\n\t\t\t\tparams[2] = (float)k;\n')]
+FORMS['v3_idx'] = [(PR, '\t\t\t\tVector3 params;\t// NAME 2 builder\n\t\t\t\tparams[0] = (float)i;\n\t\t\t\tparams[1] = (float)j;\n\t\t\t\tparams[2] = (float)k;\n'),
+                   ('to.Compute_Point(params,', 'to.Compute_Point(&params[0],'), ('from.Compute_Point(params,', 'from.Compute_Point(&params[0],')]
+FORMS['v3_idx_ext'] = FORMS['v3_idx'] + [(''.join(E), ''.join(EI))]

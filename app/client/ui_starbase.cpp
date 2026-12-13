@@ -2958,28 +2958,6 @@ void StarbaseInterface::Unknown_63DCD0(int facility)
 	}
 }
 
-// (0x63E2B0: the matrix in its own block gives the flag test's own load of the avatar; the position through a Matrix3D copy gives the client's y / z int copies into its Row[1][3] / Row[2][3])
-// 0x63E2B0
-void StarbaseInterface::Unknown_63E2B0()
-{
-	if (!Unknown21C) {
-		int flags = UnknownC0.E;
-		if (UnknownC0.D->Avatar->Unknown2F4) {
-			flags |= 1;
-		}
-		float orient; { Matrix3D tm = UnknownC0.D->Avatar->Unknown330;
-		orient = tm.Get_Z_Rotation(); }
-		Vector3 position = Matrix3D(UnknownC0.D->Avatar->Unknown330).Get_Translation();
-		SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
-		int room = -1;
-		if (Room >= 0) {
-			room = Room;
-		}
-		client->Send_Packet(&Starbase_Avatar_ChangePacketClass(Client->Get_Avatar_ID(), room, orient, &position, flags));
-		Unknown_641FA0();
-	}
-}
-
 // (0x63DFE0: the avatar through the inline layer 0x63D280 (no caller in the client): its find 0x643E60 and both const_iterator conversions 0x6439B0 out of line as the client, FO1 2026-12-11)
 // 0x63DFE0 (0x638390's frame: the symbol chat menu's chosen option for the avatar UnknownC0.C: 2 a chat to it, 3 a trade
 // (ACTION 20), 4 ACTION 10)
@@ -3025,6 +3003,28 @@ void StarbaseInterface::Unknown_63DFE0()
 			Unknown1F8->Deactivate();
 			Unknown_641B00();
 		}
+	}
+}
+
+// (0x63E2B0: the matrix in its own block gives the flag test's own load of the avatar; the position through a Matrix3D copy gives the client's y / z int copies into its Row[1][3] / Row[2][3])
+// 0x63E2B0
+void StarbaseInterface::Unknown_63E2B0()	// NAME 1 neutral: sends the own avatar's Starbase_Avatar_Change packet; no thunk name to test (sbaseview.h's declaration)
+{
+	if (!Unknown21C) {
+		int flags = UnknownC0.E;	// NAME 2 builder: the packet's flags
+		if (UnknownC0.D->Avatar->Unknown2F4) {
+			flags |= 1;
+		}
+		float orient; { Matrix3D tm = UnknownC0.D->Avatar->Unknown330;	// NAME 2 builder [orient 2, tm 2]: the avatar's heading and transform
+		orient = tm.Get_Z_Rotation(); }
+		Vector3 position = Matrix3D(UnknownC0.D->Avatar->Unknown330).Get_Translation();	// NAME 2 builder: the avatar's position
+		SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
+		int room = -1;	// NAME 2 builder: the room sent (-1 outside)
+		if (Room >= 0) {
+			room = Room;
+		}
+		client->Send_Packet(&Starbase_Avatar_ChangePacketClass(Client->Get_Avatar_ID(), room, orient, &position, flags));
+		Unknown_641FA0();
 	}
 }
 
@@ -3098,6 +3098,34 @@ void StarbaseInterface::Unknown_63E5C0(int avatar_id, float orient, Vector3 *pos
 		} else {
 			Unknown_63D1F0(avatar_id, tm, action);
 		}
+	}
+}
+
+// (0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)
+// (0x63E770: earlier rounds' forms (a file-static find layer, dead size() reads, inline_depth, statement shapes) in docs/attempts/63E770)
+// 0x63E770
+void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
+{
+	float time = WW3D::Get_Frame_Time();	// NAME 2 builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx)
+	time *= 0.001f;
+	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();	// NAME 1 neutral
+	while (it != UnknownEC.end()) {
+		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder
+		entry->Time += time;
+		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(entry->ID);	// NAME 2 builder
+		if (savatar) {
+			if (savatar->Avatar->Unknown318.size() && entry->Time <= 10.0f) {
+				++it;
+				continue;
+			}
+			if (savatar->Avatar->TeleportMode && entry->Time <= 10.0f) {
+				++it;
+				continue;
+			}
+		}
+		Unknown_63D060(entry->ID);
+		delete entry;
+		it = UnknownEC.erase(it);
 	}
 }
 
@@ -3438,34 +3466,6 @@ void StarbaseInterface::Unknown_640150()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // (0x640360: the ship block through Unknown_63C4B0 gives the client's ??_H, the out-of-line Vector4 constructor 0x468E70, at its first copy only)
 // 0x640360
 void StarbaseInterface::Unknown_640360()
@@ -3677,33 +3677,33 @@ void StarbaseInterface::Unknown_6415B0()
 static inline EnvironmentMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 
 
-// (0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)
-// (0x63E770: earlier rounds' forms (a file-static find layer, dead size() reads, inline_depth, statement shapes) in docs/attempts/63E770)
-// 0x63E770
-void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
-{
-	float time = WW3D::Get_Frame_Time();	// NAME 2 builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx)
-	time *= 0.001f;
-	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();	// NAME 1 neutral
-	while (it != UnknownEC.end()) {
-		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder
-		entry->Time += time;
-		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(entry->ID);	// NAME 2 builder
-		if (savatar) {
-			if (savatar->Avatar->Unknown318.size() && entry->Time <= 10.0f) {
-				++it;
-				continue;
-			}
-			if (savatar->Avatar->TeleportMode && entry->Time <= 10.0f) {
-				++it;
-				continue;
-			}
-		}
-		Unknown_63D060(entry->ID);
-		delete entry;
-		it = UnknownEC.erase(it);
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

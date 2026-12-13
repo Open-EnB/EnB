@@ -36,20 +36,28 @@ struct BrowserInfoStruct								// NAME 3 agree qwen+sonnet; was Unknown_7C9F00S
 
 // The object the browsers get as their game dispatch (window.external): ATL's CComObject<GameDispatchClass>
 // aggregating CreateStdDispatch over the embedded type library (table 0xB07350; base 0xB07368).
-class GameDispatchBaseClass :							// NAME 2 builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class)
+template <class T> class GameDispatchBaseClass :							// NAME 2 builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class); a class template over its derived class (ATL style): the client emits its deleting destructor 0x7CD730 in the template pass
 	public CComObjectRootEx<CComSingleThreadModel>,
 	public IGameDispatch
 {
 public:
-	GameDispatchBaseClass();							// 0x7C9CD0 (inline, in settings_store.cpp)  // NAME 2 builder: constructor
-	virtual ~GameDispatchBaseClass();					// +0x10: 0x7CD730 (inline, in settings_store.cpp)  // NAME 2 builder: destructor
+	GameDispatchBaseClass();							// 0x7C9CD0 (inline, in settings_store.cpp; inlined into GameDispatchClass's constructor)  // NAME 2 builder: constructor
+	virtual ~GameDispatchBaseClass()	// NAME 2 builder: destructor
+	{
+		if (TypeInfo != NULL) {
+			TypeInfo->Release();
+		}
+		if (Dispatch != NULL) {
+			Dispatch->Release();
+		}
+	}					// +0x10: 0x7CD730 (the deleting destructor, among CComObject<GameDispatchClass>'s template instances)  // NAME 2 builder: destructor
 
 	IUnknown *Dispatch;									// +0x08 (CreateStdDispatch's)  // NAME 3 agree qwen+sonnet: what it holds
 	ITypeInfo *TypeInfo;								// +0x0C (the client's own type library's, IID_IGameDispatch)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 class ATL_NO_VTABLE GameDispatchClass :					// NAME 3 agree qwen+sonnet; was Unknown_7CD500Class: neutral (D10)
-	public GameDispatchBaseClass
+	public GameDispatchBaseClass<GameDispatchClass>
 {
 public:
 	GameDispatchClass() {}								// 0x7C9CD0 (out of line, called by 0x7C97B0: the client emits it right after its caller, with ~_bstr_t, as a user-declared inline; the implicit one comes among the template instances)  // NAME 2 builder: constructor

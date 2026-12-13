@@ -17,9 +17,9 @@
 #ifndef __INI_MANAGER_H  // NAME 2 d24 [ini_manager.h]: header name assumed from the client's ini_manager.cpp
 #define __INI_MANAGER_H
 
+#include "..\..\wwlib\ini.h"
 #include "definition_manager.h"
 #include "definition_auto_ptr.h"
-#include "..\..\wwlib\ini.h"
 
 // vtable 0xAEC6CC (0x24 bytes)
 class INIManager : public DefinitionManagerClass<INIClass>  // NAME 5 thunk confirmed

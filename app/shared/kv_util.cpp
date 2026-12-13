@@ -5,7 +5,7 @@
 #include "g_assert.h"
 #include "ini.h"
 #include "inisup.h"
-static char buffer[0x200];		// 0xBE509C  // NAME 5 assert: G_ASSERT 'strlen(buffer) > base_len' (0xB73B74); was KeyBuffer
+static char buffer[0x400];		// 0xBE509C (0x400: kv_util's .bss slot 0xBE4E98-0xBE55D0 is up4(1540 + 1540 / 5))  // NAME 5 assert: G_ASSERT 'strlen(buffer) > base_len' (0xB73B74); was KeyBuffer
 #include "kv_list.h"
 #include "kv_pair.h"
 #include <stdio.h>

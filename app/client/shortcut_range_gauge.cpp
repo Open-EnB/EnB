@@ -12,15 +12,15 @@
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0
 
 
-// 0x6A4500 (no callers: the functions below inline it; the client emits it last)
-void ShortcutRangeGauge::Stop_Sound()
-{
-	if (Sound) {
-		Sound->Stop(1);
-		Sound = NULL;
-		SoundMode = 0;
-	}
-}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -121,6 +121,16 @@ void ShortcutRangeGauge::Unknown_6A43D0(int mode)
 			Sound = Create_Get(SoundLibrary::Play_2D_Sound("weapon_range_green_1.wav", 1));
 		}
 		SoundMode = mode;
+	}
+}
+
+// 0x6A4500 (no callers: the functions above inline it; defined last, the client emits it last)
+void ShortcutRangeGauge::Stop_Sound()
+{
+	if (Sound) {
+		Sound->Stop(1);
+		Sound = NULL;
+		SoundMode = 0;
 	}
 }
 
