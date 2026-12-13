@@ -47,7 +47,7 @@ public:
 	AuxDataPlayerVarPacketClass(PacketClass *raw);	// 0x877230
 	virtual ~AuxDataPlayerVarPacketClass();	// NAME 2: derived from NAME 5 AuxDataPacketClass
 	virtual bool Process_Packet(void *client);	// +0x08 0x736650 (cpacket.cpp)
-	virtual int Packet_Type() { return(28); }	// +0x28 0x8771C0  // NAME 5 thunk confirmed; was Get_Type
+	protected: virtual int Packet_Type() { return(28); } public:	// +0x28 0x8771C0  // NAME 5 thunk confirmed; was Get_Type
 	virtual const char *Get_Name() { return("PlayerVar_Aux_Data"); }	// +0x2C 0x8771E0
 };
 
