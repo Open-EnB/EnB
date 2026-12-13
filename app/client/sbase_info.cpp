@@ -5,7 +5,7 @@
 #include "..\shared\message.h"
 #include "..\packets\pkloungenpc.h"
 const char *FacilityNames[13] = { "Refining", "Analyze", "Manufacturing", "Jobs", "Intergalactic Net", "Customize Ship", "Customize Avatar", "Training", "SolSec", "Bank", "Bar", "Pool Table", "Dressing Room" }; const char *FacilityIcons[13] = { "ico_refinery", "ico_analyze", "ico_manufacture", "ico_jobs", "ico_browser", "ico_ship_con", "ico_ava_con", "ico_encyclo", "ico_encyclo", "ico_encyclo", "ico_encyclo", "ico_encyclo", "ico_encyclo" }; int Unknown_B90C60[13] = { 5, 6, 7, 8, 9, 13, 14, -1, -1, -1, -1, -1, -1 };	// the facilities' tables (client .data 0xB90BF8 / 0xB90C2C / 0xB90C60), ui_starbase.cpp's readers: this object's by the client's literals; NAME 2 builder: tags per name in sbase_info.h
-// @0x006974F0 NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// @0x006974F0 (no retail caller or reference, kept by the incremental link. The optional copy terminates at [ecx + eax], 0x69763A.)
 StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, int unknown1c, const AvatarDescriptionClass &desc, const char *name) :
 	Slot(slot),
 	Unknown04(unknown04),
@@ -14,8 +14,8 @@ StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, int unkno
 	Unknown1C(unknown1c),
 	Desc(desc)
 {
-	if (name) {
-		Name = name;
+	if (const char *const &text = name) {  // NAME 2 builder [text]: the optional NPC text at 0x69759D
+		Name = text;
 	}
 }
 

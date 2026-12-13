@@ -62,7 +62,7 @@ def sync_tree(projs):
     n = vc6.sync(sorted(dirs))
     missing = [p for p in PREBUILT if not os.path.exists(p)]
     if missing:
-        raise SystemExit('missing prebuilt libraries (mkmss32.py lib; mkauthlogin.py; the SDKs, docs/build-your-own.md): '
+        raise SystemExit('missing prebuilt libraries (mkmss32.py lib; mkauthlogin.py; mkbinkw32.py lib; the SDKs, docs/build-your-own.md): '
                          + ', '.join(missing))
     tag = vc6._tag()
     local = os.path.join(os.environ.get('TEMP', '.'), f'enb_msdev_libs_{tag}.tar')

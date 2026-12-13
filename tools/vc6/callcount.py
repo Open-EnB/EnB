@@ -190,6 +190,7 @@ def cmd_build(a):
         env['ENB_VC6_HOSTS'] = os.environ['ENB_VC6_HOSTS']
         run([py, os.path.join(HERE, 'mkmss32.py'), 'lib', '--out', out], log, env)
         run([py, os.path.join(HERE, 'mkauthlogin.py'), '--out', out], log, env)
+        run([py, os.path.join(HERE, 'mkbinkw32.py'), 'lib', '--out', out], log, env)
         run([py, os.path.join(HERE, 'build.py'), '--out', out, '--report', os.path.join(out, 'unresolved.txt')]
             + (['--listings'] if a.listings else []), log, env)
         run([py, os.path.join(HERE, 'build.py'), 'link', '--program', 'client', '--out', out], log, env)

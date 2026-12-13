@@ -1,0 +1,101 @@
+{
+  "address": "0x64B6E0",
+  "basis": "Each patch applies independently to the submitted files. Build the named translation unit with stock VC6 SP4. Raw and stack-masked instruction differences compare with the retail address.",
+  "sha256": {
+    "app/client/ui_talkt.cpp": "324bfc70f58417f5d333cfee4279a41acc4e8144153361cf2f4884ca7670e55a",
+    "app/client/ui_talkt.h": "a1ea74da6172e6baacf7999368180b626da61edc6f97feb7db7d6f2dec8cbef3"
+  },
+  "submitted": {
+    "raw": 0,
+    "masked": 0
+  },
+  "controls": [
+    {
+      "test": "Use sizeof in the two fills, keeping the Vector2i constructor.",
+      "raw": 16,
+      "masked": 16,
+      "edits": [
+        {
+          "file": "app/client/ui_talkt.cpp",
+          "sha256": "e5687497c4d08313b3e98ae537b3092e8c1e7db96d7531e562828dd3b91ed45d",
+          "patch": "--- a/app/client/ui_talkt.cpp\n+++ b/app/client/ui_talkt.cpp\n@@ -66,4 +66,5 @@\n \n \n+\n // 0x64B6E0 (Unknown178's two stores precede the fill setup with Vector2i, follow it with separate scalars)\n TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :\n@@ -82,7 +83,6 @@\n \tUnknown178(0, 0)\n {\n-\tsize_t buttons_size = sizeof(Buttons), answers_size = sizeof(Unknown16C);\t// NAME 2 builder [buttons_size, answers_size]\n-\tmemset(Buttons, 0, buttons_size);\n-\tmemset(Unknown16C, 0, answers_size);\n+\tmemset(Buttons, 0, sizeof(Buttons));\n+\tmemset(Unknown16C, 0, sizeof(Unknown16C));\n }\n \n"
+        }
+      ]
+    },
+    {
+      "test": "Initialize the two slots separately with both byte counts still named.",
+      "raw": 6,
+      "masked": 6,
+      "edits": [
+        {
+          "file": "app/client/ui_talkt.cpp",
+          "sha256": "bf6911c6c5eded93760d1c5a9825a7c810e9b99f56fb52aaa52a160977a48f7c",
+          "patch": "--- a/app/client/ui_talkt.cpp\n+++ b/app/client/ui_talkt.cpp\n@@ -65,5 +65,4 @@\n \n \n-\n // 0x64B6E0 (Unknown178's two stores precede the fill setup with Vector2i, follow it with separate scalars)\n TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :\n@@ -80,5 +79,6 @@\n \tUnknown164(false),\n \tUnknown174(-1),\n-\tUnknown178(0, 0)\n+\tUnknown178(0),\n+\tUnknown17C(0)\n {\n \tsize_t buttons_size = sizeof(Buttons), answers_size = sizeof(Unknown16C);\t// NAME 2 builder [buttons_size, answers_size]\n"
+        },
+        {
+          "file": "app/client/ui_talkt.h",
+          "sha256": "6cff714de73126fc060b9dd949af1d518e99bdb74db36bf653e2800f2b34b1d9",
+          "patch": "--- a/app/client/ui_talkt.h\n+++ b/app/client/ui_talkt.h\n@@ -5,6 +5,4 @@\n #ifndef UI_TALKT_H\n #define UI_TALKT_H\n-\n-#include \"vector2i.h\"\n \n class TalkTreePacketClass;\n@@ -73,6 +71,6 @@\n \tbool Unknown16C[5];\t\t\t\t\t\t\t// +0x16C: the answer was cut, by answer\n \tint Unknown174;\t\t\t\t\t\t\t\t// +0x174: the answer shown in +0x168, -1 for none\n-\tVector2i Unknown178;\t\t\t\t\t\t\t// +0x178, +0x17C  // NAME 1 neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found\n-\t// Inferred from the store order. Vector2i keeps both ints, as in dynamic_window_background.h.\n+\tint Unknown178;\t\t\t\t\t\t\t\t// +0x178\n+\tint Unknown17C;\t\t\t\t\t\t\t\t// +0x17C\n };\n \n"
+        }
+      ]
+    },
+    {
+      "test": "Only name the length of the first fill.",
+      "raw": 16,
+      "masked": 16,
+      "edits": [
+        {
+          "file": "app/client/ui_talkt.cpp",
+          "sha256": "6d664c45654e5cae4c99133a73d3a94636505a2eadd73b63ee2f51650870da13",
+          "patch": "--- a/app/client/ui_talkt.cpp\n+++ b/app/client/ui_talkt.cpp\n@@ -82,7 +82,7 @@\n \tUnknown178(0, 0)\n {\n-\tsize_t buttons_size = sizeof(Buttons), answers_size = sizeof(Unknown16C);\t// NAME 2 builder [buttons_size, answers_size]\n+\tsize_t buttons_size = sizeof(Buttons);\t// NAME 2 builder [buttons_size]\n \tmemset(Buttons, 0, buttons_size);\n-\tmemset(Unknown16C, 0, answers_size);\n+\tmemset(Unknown16C, 0, sizeof(Unknown16C));\n }\n \n"
+        }
+      ]
+    },
+    {
+      "test": "Only name the length of the second fill.",
+      "raw": 16,
+      "masked": 16,
+      "edits": [
+        {
+          "file": "app/client/ui_talkt.cpp",
+          "sha256": "92431209d5331d684bb56f195109a2e69b0e7baf41e3e6908c5710a81a4ecdba",
+          "patch": "--- a/app/client/ui_talkt.cpp\n+++ b/app/client/ui_talkt.cpp\n@@ -82,6 +82,6 @@\n \tUnknown178(0, 0)\n {\n-\tsize_t buttons_size = sizeof(Buttons), answers_size = sizeof(Unknown16C);\t// NAME 2 builder [buttons_size, answers_size]\n-\tmemset(Buttons, 0, buttons_size);\n+\tsize_t answers_size = sizeof(Unknown16C);\t// NAME 2 builder [answers_size]\n+\tmemset(Buttons, 0, sizeof(Buttons));\n \tmemset(Unknown16C, 0, answers_size);\n }\n"
+        }
+      ]
+    },
+    {
+      "test": "Use the earlier float vector layout. The constructor matches but the original two integer components are no longer represented as integers.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/ui_talkt.cpp",
+          "sha256": "4a53ba0500a941278199471cc5f20acf04e1cd6ced37496bc27f9dfacb8787aa",
+          "patch": "--- a/app/client/ui_talkt.cpp\n+++ b/app/client/ui_talkt.cpp\n@@ -66,5 +66,5 @@\n \n \n-// 0x64B6E0 (Unknown178's two stores precede the fill setup with Vector2i, follow it with separate scalars)\n+// 0x64B6E0 (Unknown178's two stores precede the fill setup with Vector2, follow it with separate scalars)\n TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :\n \tMeshInterfaceClass(new UIMeshClass(Mesh_Names[mode], 1), client),\n@@ -80,5 +80,5 @@\n \tUnknown164(false),\n \tUnknown174(-1),\n-\tUnknown178(0, 0)\n+\tUnknown178(0.0f, 0.0f)\n {\n \tsize_t buttons_size = sizeof(Buttons), answers_size = sizeof(Unknown16C);\t// NAME 2 builder [buttons_size, answers_size]\n"
+        },
+        {
+          "file": "app/client/ui_talkt.h",
+          "sha256": "9cf628c383fafde1df9e8269e0053f0a95f033e5db28b1ab0b33a696535562b6",
+          "patch": "--- a/app/client/ui_talkt.h\n+++ b/app/client/ui_talkt.h\n@@ -5,6 +5,4 @@\n #ifndef UI_TALKT_H\n #define UI_TALKT_H\n-\n-#include \"vector2i.h\"\n \n class TalkTreePacketClass;\n@@ -73,6 +71,6 @@\n \tbool Unknown16C[5];\t\t\t\t\t\t\t// +0x16C: the answer was cut, by answer\n \tint Unknown174;\t\t\t\t\t\t\t\t// +0x174: the answer shown in +0x168, -1 for none\n-\tVector2i Unknown178;\t\t\t\t\t\t\t// +0x178, +0x17C  // NAME 1 neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found\n-\t// Inferred from the store order. Vector2i keeps both ints, as in dynamic_window_background.h.\n+\tVector2 Unknown178;\t\t\t\t\t\t\t// +0x178, +0x17C  // NAME 1 neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found\n+\t// Inferred from the store order. 0x64E7A0 uses a separate Vector2 to center the window at +0x168.\n };\n \n"
+        }
+      ]
+    },
+    {
+      "test": "Control with original unit source at 6f3d18b05.",
+      "raw": 6,
+      "masked": 6,
+      "edits": [
+        {
+          "file": "app/client/ui_talkt.cpp",
+          "sha256": "7fdeb3c7d2434f86916cf211e8a22997b8c1abb174d54afbcc746c4f4da790da",
+          "patch": "--- a/app/client/ui_talkt.cpp\n+++ b/app/client/ui_talkt.cpp\n@@ -66,5 +66,5 @@\n \n \n-// 0x64B6E0 (Unknown178's two stores precede the fill setup with Vector2i, follow it with separate scalars)\n+// NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup)\n TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :\n \tMeshInterfaceClass(new UIMeshClass(Mesh_Names[mode], 1), client),\n@@ -80,9 +80,9 @@\n \tUnknown164(false),\n \tUnknown174(-1),\n-\tUnknown178(0, 0)\n-{\n-\tsize_t buttons_size = sizeof(Buttons), answers_size = sizeof(Unknown16C);\t// NAME 2 builder [buttons_size, answers_size]\n-\tmemset(Buttons, 0, buttons_size);\n-\tmemset(Unknown16C, 0, answers_size);\n+\tUnknown178(0),\n+\tUnknown17C(0)\n+{\n+\tmemset(Buttons, 0, sizeof(Buttons));\n+\tmemset(Unknown16C, 0, sizeof(Unknown16C));\n }\n \n"
+        },
+        {
+          "file": "app/client/ui_talkt.h",
+          "sha256": "6cff714de73126fc060b9dd949af1d518e99bdb74db36bf653e2800f2b34b1d9",
+          "patch": "--- a/app/client/ui_talkt.h\n+++ b/app/client/ui_talkt.h\n@@ -5,6 +5,4 @@\n #ifndef UI_TALKT_H\n #define UI_TALKT_H\n-\n-#include \"vector2i.h\"\n \n class TalkTreePacketClass;\n@@ -73,6 +71,6 @@\n \tbool Unknown16C[5];\t\t\t\t\t\t\t// +0x16C: the answer was cut, by answer\n \tint Unknown174;\t\t\t\t\t\t\t\t// +0x174: the answer shown in +0x168, -1 for none\n-\tVector2i Unknown178;\t\t\t\t\t\t\t// +0x178, +0x17C  // NAME 1 neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found\n-\t// Inferred from the store order. Vector2i keeps both ints, as in dynamic_window_background.h.\n+\tint Unknown178;\t\t\t\t\t\t\t\t// +0x178\n+\tint Unknown17C;\t\t\t\t\t\t\t\t// +0x17C\n };\n \n"
+        }
+      ]
+    }
+  ]
+}

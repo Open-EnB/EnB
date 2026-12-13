@@ -1,0 +1,49 @@
+{
+  "address": "0x67F7F0",
+  "basis": "Each patch applies independently to the submitted files. Build the named translation unit with stock VC6 SP4. Raw and stack-masked instruction differences compare with the retail address.",
+  "sha256": {
+    "app/client/chat_window.cpp": "188f1dc3321b28285a0b72a6ec05c36fc69bfaade0c91ca5c5961a5cc8c3c5f5"
+  },
+  "submitted": {
+    "raw": 0,
+    "masked": 0
+  },
+  "controls": [
+    {
+      "test": "Access font->Line twice with the same local naming changes.",
+      "raw": 46,
+      "masked": 46,
+      "edits": [
+        {
+          "file": "app/client/chat_window.cpp",
+          "sha256": "602b47ea5639fae05eba5e3aee3baf2f65438e63460072de63003d4e375f06d3",
+          "patch": "--- a/app/client/chat_window.cpp\n+++ b/app/client/chat_window.cpp\n@@ -297,4 +297,5 @@\n }\n \n+\n bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)\n {\n@@ -318,7 +319,6 @@\n \t\tRefCountPtr<ChatWindowFont> &font = old_fonts[i];  // NAME 2 builder\n \t\tif (font.Peek()) {\n-\t\t\tconst RefCountPtr<ChatLineData> &line = font->Line;  // NAME 2 builder\n-\t\t\tif (line.Peek()) {\n-\t\t\t\tunsigned int index = line->ID % max_lines;  // NAME 2 builder\n+\t\t\tif (font->Line.Peek()) {\n+\t\t\t\tunsigned int index = font->Line->ID % max_lines;  // NAME 2 builder\n \t\t\t\tif (!Fonts[index].Peek()) {\n \t\t\t\t\tFonts[index] = font;\n"
+        }
+      ]
+    },
+    {
+      "test": "Keep the old name for the swapped vector.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/chat_window.cpp",
+          "sha256": "fde9a7e1d3152a64a22e4f8270348126ded1f645a5ebf9b7b37e4de606e17781",
+          "patch": "--- a/app/client/chat_window.cpp\n+++ b/app/client/chat_window.cpp\n@@ -312,9 +312,9 @@\n \t\treturn false;\n \t}\n-\tstd::vector< RefCountPtr<ChatWindowFont> > old_fonts;  // NAME 2 builder; was old\n-\told_fonts.swap(Fonts);\n+\tstd::vector< RefCountPtr<ChatWindowFont> > old;  // NAME 1 neutral: placeholder or filler name, not examined in the class rename\n+\told.swap(Fonts);\n \tFonts.resize(max_lines);\n \tfor (unsigned int i = 0; i < old_size; i++) {\n-\t\tRefCountPtr<ChatWindowFont> &font = old_fonts[i];  // NAME 2 builder\n+\t\tRefCountPtr<ChatWindowFont> &font = old[i];  // NAME 2 builder\n \t\tif (font.Peek()) {\n \t\t\tconst RefCountPtr<ChatLineData> &line = font->Line;  // NAME 2 builder\n"
+        }
+      ]
+    },
+    {
+      "test": "Control with original unit source at 6f3d18b05.",
+      "raw": 46,
+      "masked": 46,
+      "edits": [
+        {
+          "file": "app/client/chat_window.cpp",
+          "sha256": "1251aec3ac8446cdccdde9c5353cb7273887e52e233aae9a1648f3dcce55e849",
+          "patch": "--- a/app/client/chat_window.cpp\n+++ b/app/client/chat_window.cpp\n@@ -297,4 +297,5 @@\n }\n \n+// NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first])\n bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)\n {\n@@ -312,13 +313,12 @@\n \t\treturn false;\n \t}\n-\tstd::vector< RefCountPtr<ChatWindowFont> > old_fonts;  // NAME 2 builder; was old\n-\told_fonts.swap(Fonts);\n+\tstd::vector< RefCountPtr<ChatWindowFont> > old;  // NAME 1 neutral: placeholder or filler name, not examined in the class rename\n+\told.swap(Fonts);\n \tFonts.resize(max_lines);\n \tfor (unsigned int i = 0; i < old_size; i++) {\n-\t\tRefCountPtr<ChatWindowFont> &font = old_fonts[i];  // NAME 2 builder\n+\t\tRefCountPtr<ChatWindowFont> &font = old[i];  // NAME 2 builder\n \t\tif (font.Peek()) {\n-\t\t\tconst RefCountPtr<ChatLineData> &line = font->Line;  // NAME 2 builder\n-\t\t\tif (line.Peek()) {\n-\t\t\t\tunsigned int index = line->ID % max_lines;  // NAME 2 builder\n+\t\t\tif (font->Line.Peek()) {\n+\t\t\t\tunsigned int index = font->Line->ID % max_lines;\n \t\t\t\tif (!Fonts[index].Peek()) {\n \t\t\t\t\tFonts[index] = font;\n"
+        }
+      ]
+    }
+  ]
+}

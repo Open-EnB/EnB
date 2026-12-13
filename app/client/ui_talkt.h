@@ -5,6 +5,8 @@
 #ifndef UI_TALKT_H
 #define UI_TALKT_H
 
+#include "vector2i.h"
+
 class TalkTreePacketClass;
 struct TalkTreeResponseStruct;
 class UIMeshBttnClass;
@@ -70,8 +72,8 @@ public:
 	RefCountPtr<DynamicWindowClass> Unknown168;	// +0x168 ('TALK_TREE_WINDOW')
 	bool Unknown16C[5];							// +0x16C: the answer was cut, by answer
 	int Unknown174;								// +0x174: the answer shown in +0x168, -1 for none
-	int Unknown178;								// +0x178
-	int Unknown17C;								// +0x17C
+	Vector2i Unknown178;							// +0x178, +0x17C  // NAME 1 neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found
+	// Inferred from the store order. Vector2i keeps both ints, as in dynamic_window_background.h.
 };
 
 #endif

@@ -169,7 +169,7 @@ template <class CONTAINER>
 static void Remove_Stale_Items(CONTAINER &container)	// NAME 3 agree qwen+sonnet: what it does
 {
 	for (CONTAINER::iterator it = container.begin(); it != container.end(); ) {
-		RefCountPtr<GalaxyMapDataClass> data = (*it).second->Get_Data();
+		const RefCountPtr<GalaxyMapDataClass> &data = (*it).second->Get_Data();	// NAME 2 builder: map data for this item
 		if (data->Is_In_Galaxy_Map()) {
 			++it;
 		} else {
@@ -820,7 +820,6 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 	return(false);
 }
 
-// NOT EXACT: raw 48 (down from 189), regs-masked 10 (down from 23), masked 46, frame 0x60/0x60 exact, UNWIND 0 exact, 79/79 calls exact, 0 surplus thunks (sector insert converting ctor inlined at 0x7A9078, continue release inlined at 0x7A9047), 0-byte image extent delta (1623/1628 -> 0x660); no dead code (unused map local dropped): GalaxyMap*IteratorClass::Get_Current() inline accessors, sector const RefCountPtr<SceneClass> &scene = Scene, Remove_Item(Sectors, render), UpdateList.push_back(render); left: gate loop reuses edi from sector scene ref (~10 regs-masked rows), stale loops' eax/ecx/edx naming (15 rows; see attempts.csv)
 
 
 
@@ -857,61 +856,62 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 
 
 
+// 0x7A8B70: rebuild the links between the systems, sectors and gates on the map.
 void GalaxyMapRendererClass::Unknown_7A8B70()
 {
 
 
-	
+
 	FAIL_IF(!GalaxyMap) { return; }
 	Unknown_7A9840();
 	UpdateList.clear();
 	Remove_Stale_Items(Sectors);
 	Remove_Stale_Items(Systems);
 	Remove_Stale_Items(Gates);
-	GalaxyMapSystemIteratorClass systems(GalaxyMap);
+
+	GalaxyMapSystemIteratorClass systems(GalaxyMap);	// NAME 2 builder: system iterator
 	for (; systems.Get_Current(); systems.Next()) {
-		RefCountPtr<GalaxyMapRenderSystemClass> render;
-		if (!Create_Item(render, Systems, systems.Get_Current(), Scene)) {
+		RefCountPtr<GalaxyMapRenderSystemClass> render;	// NAME 2 builder: system render item
+		bool created = Create_Item(render, Systems, systems.Get_Current(), Scene);	// NAME 2 builder: true for a new system
+		if (created == false) {
 			render->Clear_Sectors();
 		}
-
-
-
-
-
-
 	}
-	GalaxyMapSectorIteratorClass sectors(GalaxyMap);
-	const RefCountPtr<SceneClass> &scene = Scene;	// NAME 2 builder: sector loop's scene reference
+
+	GalaxyMapSectorIteratorClass sectors(GalaxyMap);	// NAME 2 builder: sector iterator
 	for (; sectors.Get_Current(); sectors.Next()) {
-		RefCountPtr<GalaxyMapRenderSectorClass> render;
-		if (!Create_Item(render, Sectors, sectors.Get_Current(), scene)) {
+		RefCountPtr<GalaxyMapRenderSectorClass> render;	// NAME 2 builder: sector render item
+		bool created = Create_Item(render, Sectors, sectors.Get_Current(), Scene);	// NAME 2 builder: true for a new sector
+		if (created == false) {
 			render->Clear_Gates();
 		}
 
-
-
-		bool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Get_Current()));	// NAME 2 builder
-		if (!attached) {
-			Remove_Item(Sectors, render); continue;
+		if (render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Get_Current())) == false) {
+			Remove_Item(Sectors, render);
+			continue;
 		}
 		if (render->Needs_Update()) {
 			UpdateList.push_back(render);
 		}
-
-
 	}
-	GalaxyMapGateIteratorClass gates(GalaxyMap);
+
+	GalaxyMapGateIteratorClass gates(GalaxyMap);	// NAME 2 builder: gate iterator
 	for (; gates.Get_Current(); gates.Next()) {
-		RefCountPtr<GalaxyMapRenderGateClass> render;
+		RefCountPtr<GalaxyMapRenderGateClass> render;	// NAME 2 builder: gate render item
 		Create_Item(render, Gates, gates.Get_Current(), Scene);
-		if (!render->Link_Sectors(Sectors)) {
+		if (render->Link_Sectors(Sectors) == false) {
 			RefCountPtr<GalaxyMapRenderItemClass> item(render);	// NAME 2 builder
 			Remove_Item(Gates, item);
 		}
 	}
 	Unknown_7A9500();
 }
+
+
+
+
+
+
 
 
 
@@ -2016,8 +2016,6 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	its instances); the destructors call Release_Item, which reaches Remove_From_Scene through
 **	the table just stored; New_Item 0x7A9370 / 0x7A93F0 are static (called without a thunk);
 **	0x7ABA70, 0x7A83D0 and 0x7A89A0 write their results through references (ret without eax).
-**	What stays NOT EXACT (0x7A8B70 and others) is listed in docs/data/attempts.csv (inline budgets in the long members,
-**	0x7A8B70 above all, and three order-only residues).
 **	GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller,
 **	Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma
 **	(BD5: identical object without it); Create_Item returns false after the creating branch (the client's epilogue
@@ -2026,12 +2024,10 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	0x7B14A0 / 0x7B0D70, New_Item and operator[] stay calls, one level deeper), the found branch through
 **	the uncalled members 0x7AA8C0 / 0x7ABFE0 (their clear stays a call), the remove branch first;
 **	Create_Item calls New_Item; Find_Item tests it != end() first (the client's one return-false tail).
-**	0x7A8B70 without dead code (F4, run 2026-12-03-night; residue 303 -> 39): the sector loop's Attach_To_System result
-**	in a named bool before its test (one named result gives the function the inline budget the seven dead sums
-**	gave: the remove branch and its item temporary inline as the client's), the gate loop's item a named local (the
-**	client leas it again after 0x7B1060), the Needs_Update block in the client's polarity. Left: the insert's
-**	converting constructor (inline in the client; ours is an out-of-line instance whose thunk the client's table lacks, stage 1's surplus 2026-12-11) and the sector render's release at the continue, the stale loops'
-**	eax / ecx / edx naming; three named results reach the client's calls but a frame of 0x68 (attempts.csv).
+**	Remove_Stale_Items binds Get_Data()'s temporary by const reference through the erase.
+**	At 0x7A8B70 the two Create_Item results and the four comparisons to false let VC6 inline
+**	the conversion for push_back at 0x7A9078 and the release at 0x7A9047. Passing Scene
+**	directly leaves the gate loop to take its own address of Scene.
 **	GalaxyMapRenderMeshClass's constructor is a .cpp function: the
 **	client keeps an uncalled copy at 0x7A9B20, its derived constructors inline it.
 */

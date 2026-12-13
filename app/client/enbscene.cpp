@@ -199,7 +199,7 @@ void ENBSceneClass::Apply_Projectors(CameraClass & camera)  // NAME 5 thunk conf
 #include "..\..\wwmath\colmathinlines.h"
 
 // @0x75FB00
-// NOT EXACT: res 28 (explain.py: field-offset; x87 operand order only): the two inlined Compute_Point sites; the client's first site has the row order our second gets (sig.py, attempts.py show 0x75FB00). AABoxClass(points, 16) temporary + params initialised cuts 34 -> 28 with frame 0x13c and r7 exact
+
 void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship)
 {
 	Vector3 points[16];
@@ -207,7 +207,9 @@ void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const
 	for (int i = -1; i <= 1; i += 2) {
 		for (int j = -1; j <= 1; j += 2) {
 			for (int k = -1; k <= 1; k += 2) {
-				float params[3] = { (float)i, (float)j, (float)k };	// NAME 2 builder
+				float x = (float)i;	// NAME 2 builder
+				float y = (float)j;	// NAME 2 builder
+				float params[3] = { x, y, (float)k };	// NAME 2 builder
 				to.Compute_Point(params, &points[count]);
 				count++;
 				from.Compute_Point(params, &points[count]);
@@ -235,9 +237,7 @@ void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const
 				float radius = from.Extent.Length();
 				AABoxClass obj_box;
 				obj->Get_Obj_Space_Bounding_Box(obj_box);
-				obj_box.Extent.X += radius;
-				obj_box.Extent.Y += radius;
-				obj_box.Extent.Z += radius;
+				obj_box.Extent += Vector3(radius, radius, radius);
 				if (obj_box.Contains(center)) {
 					obj->Cast_OBBox(obbox_test);
 				}

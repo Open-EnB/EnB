@@ -36,16 +36,13 @@ static const float NAV_LINE_Z = 0.05f;			// 0xB062E8 (read from memory by 0x7B99
 class NavLineClass : public Unknown_466920Class  // NAME 3 agree qwen+sonnet: neutral (D10): what it draws
 {
 public:
-	NavLineClass(int sort, float width, const Vector3 &color, float opacity) :	// NAME 1 [sort, width, color, opacity]: the base's (sort first: 0x7B99C0 loads Sort after Color.X)
-		Unknown_466920Class(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, NAV_LINE_Z), width, color.X, color.Y, color.Z, opacity)
+	NavLineClass(int sort, const Vector3 &start, const Vector3 &end, float width, const Vector3 &color, float opacity) :	// NAME 2 builder [sort 2, start 2, end 2, width 2, color 2, opacity 2]: 0x7B9B44 passes both points to the base, 0x7B9B5D stores Sort
+		Unknown_466920Class(start, end, width, color.X, color.Y, color.Z, opacity)
 	{
 		SortLevel = sort;
 	}
 };
 
-
-
-// NOT EXACT: (masked 45, attempts.py 0x7B99C0; 1 with two dead Lines.end() after Clear(), removed under D302: they sent Scene = NULL 0x7BA340 out of line as the client): the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe)
 // @0x7B99C0
 void NavListLineDrawClass::Set_Path(ClientObjectClass *avatar, NavigationListBuilder *path, const RefCountPtr<SceneClass> &scene, bool arg)
 {
@@ -55,12 +52,15 @@ void NavListLineDrawClass::Set_Path(ClientObjectClass *avatar, NavigationListBui
 		Scene = scene;
 		*List = *path;
 		List->Set_Current(0);
-		unsigned int count = List->List.size();
-		if (count) {
+		unsigned int count = List->List.size();	// NAME 2 builder: one line per path entry
+		if (0 < count) {
 			Unknown20 = 0.0f;
 			CurLine = arg ? count : 0;
-			while (count-- > 0) {
-				RefCountPtr<Unknown_466920Class> line = Create_NEW((Unknown_466920Class *)new NavLineClass(Sort, Width, Color, Opacity)); Lines.push_back(line);
+			while (count--) {
+				RefCountPtr<Unknown_466920Class> line = Create_NEW(	// NAME 2 builder: new path segment
+					(Unknown_466920Class *)new NavLineClass(Sort, Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, NAV_LINE_Z),
+						Width, Color, Opacity));
+				Lines.push_back(line);
 			}
 		}
 	}
@@ -233,10 +233,8 @@ void NavListLineDrawClass::Update(int index)
 **
 **	+0x0C is the vector's allocator byte: the constructor copies a stack byte into it (VC6's vector(const A &)).
 **
-**	Exact: 0x7B97F0, 0x7B98E0, 0x7B9CD0, 0x7B9C80, 0x7B9CB0, 0x7B9DC0 (it expands 0x7B9CD0 at each bail-out). NOT
-**	EXACT: 0x7B99C0 (it expands 0x7B9CD0, so that is defined first; the size test and the loop are separate
-**	statements: the client tests the count twice; its line's constructor takes the width, the colour, the opacity
-**	and the sort, the two points its own). Both read the line's height 0.05 from memory
-**	(0xB062E8: mov / fld, never an immediate), so it is a const float, not a literal. Not rebuilt: what follows
-**	(0x7BA2C0, 0x7BA340, 0x7BA380, ...: the POC and clienttest get them from generated stubs).
+**	Exact: 0x7B97F0, 0x7B98E0, 0x7B99C0, 0x7B9C80, 0x7B9CB0, 0x7B9CD0, 0x7B9DC0.
+**	Set_Path and Update both expand Clear. In Set_Path the two Vector3 arguments leave Clear's Scene reset
+**	as a call (0x7B9A20). The client tests the size at 0x7B9A94 and the countdown at 0x7B9AB3.
+**	Set_Path and Update both read the line's height 0.05 from memory (0xB062E8).
 */
