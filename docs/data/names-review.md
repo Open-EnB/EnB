@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14523 | 2923 |
+| 2 | one namer's description of what it is or does | 14524 | 2923 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16082 | 4157 |
 
 ## For review (score 3 and below)
@@ -15221,7 +15221,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownD8` | `app/shared/orbitalmanager.h:71` | untagged neutral name |
 | 1 | `Unknown114` | `app/shared/orbitalmanager.h:72` | untagged neutral name |
 | 1 | `Unknown2C` | `app/shared/proj_man.cpp:188` | untagged neutral name |
-| 1 | `Unknown08` | `app/shared/proj_man.cpp:581` | untagged neutral name |
+| 1 | `Unknown08` | `app/shared/proj_man.cpp:580` | untagged neutral name |
 | 1 | `Unknown09` | `app/shared/proj_man.cpp:637` | untagged neutral name |
 | 1 | `Unknown140` | `app/shared/proj_man.cpp:791` | untagged neutral name |
 | 1 | `Unknown08` | `app/shared/proj_man.h:58` | neutral (D10) |
@@ -28927,6 +28927,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ShadowTextures` | `app/shared/proj_man.cpp:56` | builder: Renegade's member |
 | 2 | `StaticShadowTexMgrClass::ShadowTexClass::operator` | `app/shared/proj_man.cpp:62` | builder: the copy |
 | 2 | `that` | `app/shared/proj_man.cpp:62` | builder: parameter of StaticShadowTexMgrClass::ShadowTexClass::operator |
+| 2 | `cast_shadow` | `app/shared/proj_man.cpp:580` | builder |
 | 2 | `texmgr` | `app/shared/proj_man.cpp:591` | builder |
 | 2 | `texmgr` | `app/shared/proj_man.cpp:653` | builder |
 | 2 | `ProjectionDefClass` | `app/shared/proj_man.h:49` | the asserts' ProjectionDef |
