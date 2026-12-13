@@ -15,7 +15,7 @@
 #ifndef SOUND_MANAGER_H  // NAME 2 builder [sound_manager.h]: beside the client's sound_manager.cpp
 #define SOUND_MANAGER_H
 
-#include <deque>
+#include <queue>
 
 class AudibleSoundClass;
 class SoundManagerClass;
@@ -44,7 +44,7 @@ public:
 	void Stop_Sound(int channel);												// 0x75B2B0  // NAME 5 thunk probable [channel 2] ; was Unknown_75B2B0
 	void Unknown_75B320();															// 0x75B320
 
-	std::deque<SoundManagerQueueEntryStruct *> Queues[NUM_CHANNELS];				// +0x000 (0x30 bytes each; 0x75AB50 / 0x75AB70)  // NAME 2: what they hold
+	std::queue<SoundManagerQueueEntryStruct *> Queues[NUM_CHANNELS];				// +0x000 (0x30 bytes each; 0x75AB50 / 0x75AB70: queue's closure and implicit destructor)  // NAME 2: what they hold
 	AudibleSoundClass *Sounds[NUM_CHANNELS];										// +0x300 (Play_2D_Sound's, 0x75B0D0)  // NAME 2: what they hold
 };
 
