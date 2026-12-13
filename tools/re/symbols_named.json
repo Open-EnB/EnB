@@ -36430,59 +36430,59 @@
  },
  {
   "address": "0x655AA0",
-  "symbol": "?Prev@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "symbol": "?Prev@TreeMenuInterface@@QAEPAUItemStruct@1@PAU21@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Prev@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+  "replaces": "?Prev@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
  },
  {
   "address": "0x655AD0",
-  "symbol": "?Next@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "symbol": "?Next@TreeMenuInterface@@QAEPAUItemStruct@1@PAU21@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Next@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+  "replaces": "?Next@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
  },
  {
   "address": "0x655B10",
-  "symbol": "?Next_Shown@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "symbol": "?Next_Shown@TreeMenuInterface@@QAEPAUItemStruct@1@PAU21@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Next_Shown@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+  "replaces": "?Next_Shown@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
  },
  {
   "address": "0x655D40",
-  "symbol": "?Parent@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "symbol": "?Parent@TreeMenuInterface@@QAEPAUItemStruct@1@PAU21@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Parent@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+  "replaces": "?Parent@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
  },
  {
   "address": "0x655DE0",
-  "symbol": "?Next_Sibling@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "symbol": "?Next_Sibling@TreeMenuInterface@@QAEPAUItemStruct@1@PAU21@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Next_Sibling@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+  "replaces": "?Next_Sibling@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
  },
  {
   "address": "0x655E50",
-  "symbol": "?Open@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z",
+  "symbol": "?Open@TreeMenuInterface@@QAEXPAUItemStruct@1@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Open@UITreeMClass@@QAEXPAUUITreeMItemStruct@@@Z"
+  "replaces": "?Open@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z"
  },
  {
   "address": "0x655F70",
-  "symbol": "?Close@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z",
+  "symbol": "?Close@TreeMenuInterface@@QAEXPAUItemStruct@1@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Close@UITreeMClass@@QAEXPAUUITreeMItemStruct@@@Z"
+  "replaces": "?Close@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z"
  },
  {
   "address": "0x6560A0",
-  "symbol": "?Toggle@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z",
+  "symbol": "?Toggle@TreeMenuInterface@@QAEXPAUItemStruct@1@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Toggle@UITreeMClass@@QAEXPAUUITreeMItemStruct@@@Z"
+  "replaces": "?Toggle@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z"
  },
  {
   "address": "0x656300",
@@ -40829,5 +40829,257 @@
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was ForwardingConnectionClass",
   "kind": "vtable",
   "replaces": "??_7ForwardingConnectionClass@@6B@"
+ },
+ {
+  "address": "0x654DB0",
+  "symbol": "??1?$DynamicVectorClass@UItemStruct@TreeMenuInterface@@@@UAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1?$DynamicVectorClass@UUITreeMItemStruct@@@@UAE@XZ"
+ },
+ {
+  "address": "0x6563D0",
+  "symbol": "?Clear@?$DynamicVectorClass@UItemStruct@TreeMenuInterface@@@@UAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Clear@?$DynamicVectorClass@UUITreeMItemStruct@@@@UAEXXZ"
+ },
+ {
+  "address": "0x656410",
+  "symbol": "?ID@?$DynamicVectorClass@UItemStruct@TreeMenuInterface@@@@UAEHPBUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$DynamicVectorClass@UUITreeMItemStruct@@@@UAEHPBUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x6564C0",
+  "symbol": "??8?$VectorClass@UItemStruct@TreeMenuInterface@@@@UBE_NABV0@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??8?$VectorClass@UUITreeMItemStruct@@@@UBE_NABV0@@Z"
+ },
+ {
+  "address": "0x656510",
+  "symbol": "?Resize@?$VectorClass@UItemStruct@TreeMenuInterface@@@@UAE_NHPBUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Resize@?$VectorClass@UUITreeMItemStruct@@@@UAE_NHPBUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x656620",
+  "symbol": "?Clear@?$VectorClass@UItemStruct@TreeMenuInterface@@@@UAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Clear@?$VectorClass@UUITreeMItemStruct@@@@UAEXXZ"
+ },
+ {
+  "address": "0x656660",
+  "symbol": "?ID@?$VectorClass@UItemStruct@TreeMenuInterface@@@@UAEHABUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$VectorClass@UUITreeMItemStruct@@@@UAEHABUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x6566B0",
+  "symbol": "?ID@?$VectorClass@UItemStruct@TreeMenuInterface@@@@UAEHPBUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$VectorClass@UUITreeMItemStruct@@@@UAEHPBUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x6566E0",
+  "symbol": "?Resize@?$DynamicVectorClass@UItemStruct@TreeMenuInterface@@@@UAE_NHPBUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Resize@?$DynamicVectorClass@UUITreeMItemStruct@@@@UAE_NHPBUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x656800",
+  "symbol": "?ID@?$DynamicVectorClass@UItemStruct@TreeMenuInterface@@@@UAEHABUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$DynamicVectorClass@UUITreeMItemStruct@@@@UAEHABUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x656BC0",
+  "symbol": "??1?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@UAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1?$VectorClass@PAUUITreeMItemStruct@@@@UAE@XZ"
+ },
+ {
+  "address": "0x656C00",
+  "symbol": "??8?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@UBE_NABV0@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??8?$VectorClass@PAUUITreeMItemStruct@@@@UBE_NABV0@@Z"
+ },
+ {
+  "address": "0x656C50",
+  "symbol": "?Resize@?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@UAE_NHPBQAUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Resize@?$VectorClass@PAUUITreeMItemStruct@@@@UAE_NHPBQAUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x656D30",
+  "symbol": "?Clear@?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@UAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Clear@?$VectorClass@PAUUITreeMItemStruct@@@@UAEXXZ"
+ },
+ {
+  "address": "0x656D70",
+  "symbol": "?ID@?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@UAEHABQAUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$VectorClass@PAUUITreeMItemStruct@@@@UAEHABQAUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x656DC0",
+  "symbol": "?ID@?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@UAEHPBQAUItemStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$VectorClass@PAUUITreeMItemStruct@@@@UAEHPBQAUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x656DF0",
+  "symbol": "??_G?$VectorClass@UItemStruct@TreeMenuInterface@@@@UAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_G?$VectorClass@UUITreeMItemStruct@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x656E60",
+  "symbol": "??_G?$DynamicVectorClass@UItemStruct@TreeMenuInterface@@@@UAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_G?$DynamicVectorClass@UUITreeMItemStruct@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x656F30",
+  "symbol": "??_G?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@UAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMItemStruct is nested in the client (ItemStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_G?$VectorClass@PAUUITreeMItemStruct@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x654DF0",
+  "symbol": "??1?$DynamicVectorClass@ULineStruct@TreeMenuInterface@@@@UAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1?$DynamicVectorClass@UUITreeMLineStruct@@@@UAE@XZ"
+ },
+ {
+  "address": "0x656440",
+  "symbol": "?Clear@?$DynamicVectorClass@ULineStruct@TreeMenuInterface@@@@UAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Clear@?$DynamicVectorClass@UUITreeMLineStruct@@@@UAEXXZ"
+ },
+ {
+  "address": "0x656480",
+  "symbol": "?ID@?$DynamicVectorClass@ULineStruct@TreeMenuInterface@@@@UAEHPBULineStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$DynamicVectorClass@UUITreeMLineStruct@@@@UAEHPBUUITreeMLineStruct@@@Z"
+ },
+ {
+  "address": "0x656840",
+  "symbol": "??8?$VectorClass@ULineStruct@TreeMenuInterface@@@@UBE_NABV0@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??8?$VectorClass@UUITreeMLineStruct@@@@UBE_NABV0@@Z"
+ },
+ {
+  "address": "0x656890",
+  "symbol": "?Resize@?$VectorClass@ULineStruct@TreeMenuInterface@@@@UAE_NHPBULineStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Resize@?$VectorClass@UUITreeMLineStruct@@@@UAE_NHPBUUITreeMLineStruct@@@Z"
+ },
+ {
+  "address": "0x6569A0",
+  "symbol": "?Clear@?$VectorClass@ULineStruct@TreeMenuInterface@@@@UAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Clear@?$VectorClass@UUITreeMLineStruct@@@@UAEXXZ"
+ },
+ {
+  "address": "0x6569E0",
+  "symbol": "?ID@?$VectorClass@ULineStruct@TreeMenuInterface@@@@UAEHABULineStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$VectorClass@UUITreeMLineStruct@@@@UAEHABUUITreeMLineStruct@@@Z"
+ },
+ {
+  "address": "0x656A30",
+  "symbol": "?ID@?$VectorClass@ULineStruct@TreeMenuInterface@@@@UAEHPBULineStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$VectorClass@UUITreeMLineStruct@@@@UAEHPBUUITreeMLineStruct@@@Z"
+ },
+ {
+  "address": "0x656A70",
+  "symbol": "?Resize@?$DynamicVectorClass@ULineStruct@TreeMenuInterface@@@@UAE_NHPBULineStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Resize@?$DynamicVectorClass@UUITreeMLineStruct@@@@UAE_NHPBUUITreeMLineStruct@@@Z"
+ },
+ {
+  "address": "0x656B80",
+  "symbol": "?ID@?$DynamicVectorClass@ULineStruct@TreeMenuInterface@@@@UAEHABULineStruct@TreeMenuInterface@@@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?ID@?$DynamicVectorClass@UUITreeMLineStruct@@@@UAEHABUUITreeMLineStruct@@@Z"
+ },
+ {
+  "address": "0x656E90",
+  "symbol": "??_G?$VectorClass@ULineStruct@TreeMenuInterface@@@@UAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_G?$VectorClass@UUITreeMLineStruct@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x656F00",
+  "symbol": "??_G?$DynamicVectorClass@ULineStruct@TreeMenuInterface@@@@UAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): UITreeMLineStruct is nested in the client (LineStruct@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_G?$DynamicVectorClass@UUITreeMLineStruct@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0xAF91C4",
+  "symbol": "??_7?$VectorClass@PAUItemStruct@TreeMenuInterface@@@@6B@",
+  "evidence": "IM8 (run 2026-12-13): the tree item / line structs are nested in TreeMenuInterface in the client (the thunk order)",
+  "kind": "vtable",
+  "replaces": "??_7?$VectorClass@PAUUITreeMItemStruct@@@@6B@"
+ },
+ {
+  "address": "0xAF91E0",
+  "symbol": "??_7?$DynamicVectorClass@ULineStruct@TreeMenuInterface@@@@6B@",
+  "evidence": "IM8 (run 2026-12-13): the tree item / line structs are nested in TreeMenuInterface in the client (the thunk order)",
+  "kind": "vtable",
+  "replaces": "??_7?$DynamicVectorClass@UUITreeMLineStruct@@@@6B@"
+ },
+ {
+  "address": "0xAF91FC",
+  "symbol": "??_7?$VectorClass@ULineStruct@TreeMenuInterface@@@@6B@",
+  "evidence": "IM8 (run 2026-12-13): the tree item / line structs are nested in TreeMenuInterface in the client (the thunk order)",
+  "kind": "vtable",
+  "replaces": "??_7?$VectorClass@UUITreeMLineStruct@@@@6B@"
+ },
+ {
+  "address": "0xAF9218",
+  "symbol": "??_7?$DynamicVectorClass@UItemStruct@TreeMenuInterface@@@@6B@",
+  "evidence": "IM8 (run 2026-12-13): the tree item / line structs are nested in TreeMenuInterface in the client (the thunk order)",
+  "kind": "vtable",
+  "replaces": "??_7?$DynamicVectorClass@UUITreeMItemStruct@@@@6B@"
+ },
+ {
+  "address": "0xAF9234",
+  "symbol": "??_7?$VectorClass@UItemStruct@TreeMenuInterface@@@@6B@",
+  "evidence": "IM8 (run 2026-12-13): the tree item / line structs are nested in TreeMenuInterface in the client (the thunk order)",
+  "kind": "vtable",
+  "replaces": "??_7?$VectorClass@UUITreeMItemStruct@@@@6B@"
  }
 ]
