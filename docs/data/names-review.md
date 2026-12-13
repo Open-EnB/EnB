@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4977 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4978 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5993 | 25 |
-| 2 | one namer's description of what it is or does | 14433 | 2923 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16149 | 4176 |
+| 2 | one namer's description of what it is or does | 14441 | 2923 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16148 | 4175 |
 
 ## For review (score 3 and below)
 
@@ -1958,7 +1958,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/eff_seek.cpp:63` | untagged neutral name |
 | 1 | `Unknown_82ECB0` | `app/client/eff_seek.cpp:66` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_seek.cpp:85` | untagged neutral name |
-| 1 | `Unknown_BE6CC8` | `app/client/eff_seek.cpp:137` | neutral (D10) |
+| 1 | `Unknown_BE6CC8` | `app/client/eff_seek.cpp:140` | neutral (D10) |
 | 1 | `Unknown_6F1590` | `app/client/eff_seek.cpp:207` | untagged neutral name |
 | 1 | `Unknown_BE6CD0` | `app/client/eff_seek.cpp:268` | neutral (D10) |
 | 1 | `Unknown_6F1C40` | `app/client/eff_seek.cpp:319` | untagged neutral name |
@@ -11698,7 +11698,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64B2C0` | `app/client/ui_symbolchat.cpp:266` | untagged neutral name |
 | 1 | `ui_symbolchat.h` | `app/client/ui_symbolchat.h:4` | provisional header name for ui_symbolchat.cpp |
 | 1 | `Unknown51C800Class` | `app/client/ui_symbolchat.h:13` | untagged neutral name |
-| 1 | `UISymbolChatOptionStruct` | `app/client/ui_symbolchat.h:17` | neutral (D10) |
 | 1 | `Unknown0C` | `app/client/ui_symbolchat.h:24` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/ui_symbolchat.h:25` | untagged neutral name |
 | 1 | `key` | `app/client/ui_symbolchat.h:39` | InterfaceMemberClass's |
@@ -17944,6 +17943,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `track` | `app/client/eff_rs.cpp:41` | builder |
 | 2 | `RenderStateID` | `app/client/eff_rs.h:28` | builder: effect.ini's 'RenderStateID' |
 | 2 | `ActionType` | `app/client/eff_rs.h:29` | builder: effect.ini's 'ActionType' |
+| 2 | `length` | `app/client/eff_seek.cpp:128` | builder: the source-to-target distance |
+| 2 | `l` | `app/client/eff_seek.cpp:130` | builder: the length's copy the client stores as rate.X (FO1's fcx_tv) |
 | 2 | `AngleScale` | `app/client/eff_seek.cpp:259` | builder |
 | 2 | `angle` | `app/client/eff_seek.cpp:259` | builder |
 | 2 | `AngleScale` | `app/client/eff_seek.cpp:372` | builder |
@@ -23478,9 +23479,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `b` | `app/client/ui_stringentry.h:13` | builder: parameter of StringEntryInterface |
 | 2 | `Activate` | `app/client/ui_stringentry.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_stringentry.h:19` | d24: override of the NAME 5 virtual |
+| 2 | `option` | `app/client/ui_symbolchat.cpp:169` | builder |
+| 2 | `for` | `app/client/ui_symbolchat.cpp:190` | builder |
+| 2 | `option` | `app/client/ui_symbolchat.cpp:191` | builder |
+| 2 | `SymbolOptionClass` | `app/client/ui_symbolchat.h:19` | builder |
+| 2 | `SymbolOptionClass` | `app/client/ui_symbolchat.h:20` | builder |
 | 2 | `client` | `app/client/ui_symbolchat.h:34` | builder: parameter of SymbolChatInterface |
 | 2 | `Activate` | `app/client/ui_symbolchat.h:36` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_symbolchat.h:39` | d24: override of the NAME 5 virtual |
+| 2 | `Options` | `app/client/ui_symbolchat.h:49` | builder |
 | 2 | `Quit_Talk_Tree` | `app/client/ui_talkt.cpp:61` | builder: the FAIL_IF's |
 | 2 | `button` | `app/client/ui_talkt.cpp:179` | builder |
 | 2 | `sclient` | `app/client/ui_talkt.cpp:336` | builder |
@@ -31284,7 +31291,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `client .. cycle_time 1 neutral 3 agree qwen+sonnet` | `app/client/eff_rs.h:24` | agree qwen+sonnet: the base's; render_state .. action_time: effect.ini's RenderStateID, ActionType, ActionTime (ms) |
 | 3 | `position` | `app/client/eff_rs.h:25` | agree qwen+sonnet: the base's |
 | 3 | `ActionTime` | `app/client/eff_rs.h:30` | agree qwen+sonnet: effect.ini's 'ActionTime' |
-| 3 | `position` | `app/client/eff_seek.cpp:131` | agree qwen+sonnet |
+| 3 | `position` | `app/client/eff_seek.cpp:133` | agree qwen+sonnet |
 | 3 | `position` | `app/client/eff_seek.cpp:232` | agree qwen+sonnet |
 | 3 | `position` | `app/client/eff_seek.cpp:341` | agree qwen+sonnet |
 | 3 | `position` | `app/client/eff_seek.h:32` | agree qwen+sonnet: the base's |
@@ -36609,7 +36616,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2709 |
+| thunk confirmed | 2710 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |

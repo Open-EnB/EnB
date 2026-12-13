@@ -41873,5 +41873,33 @@
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SlashCommandStruct",
   "kind": "function",
   "replaces": "?_Construct@std@@YAXPAUSlashCommandStruct@@ABU2@@Z"
+ },
+ {
+  "address": "0x64A330",
+  "symbol": "??0SymbolOptionClass@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UISymbolChatOptionStruct",
+  "kind": "function",
+  "replaces": "??0UISymbolChatOptionStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x64A360",
+  "symbol": "??1SymbolOptionClass@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UISymbolChatOptionStruct",
+  "kind": "function",
+  "replaces": "??1UISymbolChatOptionStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x64B3B0",
+  "symbol": "??1?$vector@PAVSymbolOptionClass@@V?$allocator@PAVSymbolOptionClass@@@std@@@std@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UISymbolChatOptionStruct",
+  "kind": "function",
+  "replaces": "??1?$vector@PAUUISymbolChatOptionStruct@@V?$allocator@PAUUISymbolChatOptionStruct@@@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x64B3F0",
+  "symbol": "?insert@?$vector@PAVSymbolOptionClass@@V?$allocator@PAVSymbolOptionClass@@@std@@@std@@QAEXPAPAVSymbolOptionClass@@IABQAU3@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UISymbolChatOptionStruct",
+  "kind": "function",
+  "replaces": "?insert@?$vector@PAUUISymbolChatOptionStruct@@V?$allocator@PAUUISymbolChatOptionStruct@@@std@@@std@@QAEXPAPAUUISymbolChatOptionStruct@@IABQAU3@@Z"
  }
 ]

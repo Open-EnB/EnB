@@ -67,7 +67,7 @@ static const char *UISymbolChatSections[4] = { "GENERIC", "TEAM", "CONTEXT", NUL
 
 
 // 0x64A330
-UISymbolChatOptionStruct::UISymbolChatOptionStruct() :
+SymbolOptionClass::SymbolOptionClass() :
 	Window(NULL),
 	Text(NULL),
 	Gadget(NULL),
@@ -77,7 +77,7 @@ UISymbolChatOptionStruct::UISymbolChatOptionStruct() :
 }
 
 // 0x64A360
-UISymbolChatOptionStruct::~UISymbolChatOptionStruct()
+SymbolOptionClass::~SymbolOptionClass()
 {
 	if (Window) {
 		Window->Remove_All_Objects(false);
@@ -166,7 +166,7 @@ void SymbolChatInterface::Unknown_64A9B0()
 				ini.Get_String(symbol_asset, section, "SymbolAsset", "");
 				RefCountPtr<FontSys> text = Create_NEW(new FontSys("Symbol_Chat_Default", NULL, NULL));
 				text->Change_Text(symbol_string, 0);
-				UISymbolChatOptionStruct *option = new UISymbolChatOptionStruct;
+				SymbolOptionClass *option = new SymbolOptionClass;	// NAME 2 builder
 				option->Window = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_OPTION", 1));
 				Sections[category]->Add_Object(option->Window.Peek(), i + 1);
 				option->Text = Create_NEW(new Unknown51C800Class(text.Peek(), 6));
@@ -187,8 +187,8 @@ void SymbolChatInterface::Unknown_64A9B0()
 // 0x64AF80
 void SymbolChatInterface::Unknown_64AF80()
 {
-	for (std::vector<UISymbolChatOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
-		UISymbolChatOptionStruct *option = *it;
+	for (std::vector<SymbolOptionClass *>::iterator it = Options.begin(); it != Options.end(); it++) {	// NAME 2 builder
+		SymbolOptionClass *option = *it;	// NAME 2 builder
 		Unknown64.Remove_Gadget(option->Gadget);
 		delete option;
 	}
