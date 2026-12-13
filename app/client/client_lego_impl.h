@@ -101,8 +101,8 @@ public:
 	virtual void On_Radius_Changed(void);								// 0x72CB90	// NAME 5 thunk confirmed; was Notify_Parent
 	virtual const Matrix3D &Get_Transform(void) const;				// 0x72CBD0
 
-	virtual void On_Child_Transform_Changed(const LegoBoneNameClass &id);  // NAME 5 thunk probable [id 1]; was Child_Moved
-	virtual void On_Child_Radius_Changed(const LegoBoneNameClass &id);  // NAME 5 thunk probable [id 1]; was Child_Changed
+	protected: virtual void On_Child_Transform_Changed(const LegoBoneNameClass &id); public:  // NAME 5 thunk probable [id 1]; was Child_Moved
+	protected: virtual void On_Child_Radius_Changed(const LegoBoneNameClass &id); public:  // NAME 5 thunk probable [id 1]; was Child_Changed
 
 	void Attach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D0E0  // NAME 3 agree qwen+sonnet; was Attach: what it does
 	void Detach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D2A0  // NAME 3 agree qwen+sonnet; was Detach: what it does

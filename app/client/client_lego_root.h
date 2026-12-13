@@ -31,7 +31,7 @@ public:
 	virtual void On_Radius_Changed(void);								// +0x48 0x732750: the object gets the radius (its slot +0x34)	// NAME 5 thunk confirmed; was Notify_Parent
 
 	void Unknown_732690(void);									// 0x732690 (co.cpp's destructor): every lego off the root  // NAME 1: neutral (D10)
-	void Process_Aux_Data(void);												// 0x732790: the client's asserts '!AuxData', '!AuxData->Is_Valid()'  // NAME 5 thunk probable; was On_Aux_Data_Changed
+	private: void Process_Aux_Data(void); public:												// 0x732790: the client's asserts '!AuxData', '!AuxData->Is_Valid()'  // NAME 5 thunk probable; was On_Aux_Data_Changed
 	void Update_Attachment(unsigned int aux_data_index);			// 0x732880: the client's assert 'aux_data_index >= ...'  // NAME 3 agree qwen+sonnet: what it does
 
 	ClientObjectClass *Object;										// +0xA0: the constructor's client_object  // NAME 2: what it holds
