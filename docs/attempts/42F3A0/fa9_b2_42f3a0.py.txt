@@ -1,0 +1,22 @@
+HYPOTHESIS = ('FA9 0x42F3A0 b2: the inline-accessor lever that made 0x493620 exact tonight (a field test through an inline '
+              'Peek_/Get_): State and Active tests through inline accessors against ours ebx zero register')
+FILE = 'app/input/unknown_42f360.cpp'
+SYMBOL = 'InputUnknownAE71D0Class::Handle_Event'
+ADDRESS = 0x42F3A0
+
+H = 'app/input/unknown_42f360.h'
+D = '\tunsigned short Button;\t\t\t// +0x04'
+ACC = (H, D, '\tint Get_State(void) const { return State; } bool Is_Active(void) const { return Active; } unsigned short Button;\t\t\t// +0x04')
+OPEN = '\t} else {\n\t\tif (State == 0) {\n\t\t\treturn false;\n'
+O = (OPEN, '\t} else {\n\t\tif (Get_State() == 0) {\n\t\t\treturn false;\n')
+C0 = '\t\tcase 0:\n\t\t\tif (State == 0) {\n'
+C = (C0, '\t\tcase 0:\n\t\t\tif (Get_State() == 0) {\n')
+A = ('\t\t\tif (!Active) {\n', '\t\t\tif (!Is_Active()) {\n')
+S1 = ('\t\tcase 1:\n\t\t\tswitch (State) {\n', '\t\tcase 1:\n\t\t\tswitch (Get_State()) {\n')
+S2 = ('\t\tcase 2:\n\t\t\tswitch (State) {\n', '\t\tcase 2:\n\t\t\tswitch (Get_State()) {\n')
+M = ('\tbool mine = (event->Key == Button);\n', '\tbool mine = (event->Key == Button);\n')
+
+FORMS = {
+    'O': [ACC, O], 'C': [ACC, C], 'A': [ACC, A], 'S1': [ACC, S1], 'S2': [ACC, S2],
+    'OC': [ACC, O, C], 'OA': [ACC, O, A], 'OCA': [ACC, O, C, A], 'all': [ACC, O, C, A, S1, S2], 'CA': [ACC, C, A],
+}
