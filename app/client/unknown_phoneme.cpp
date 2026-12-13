@@ -198,7 +198,6 @@ int Unknown_791310Class::Get_Phonemes(const char *text, int *phonemes, int max)
 }
 
 // 0x7917B0
-
 int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, int *shapes)	// NAME 3 agree qwen+sonnet [original]: neutral; unused formal, pointer type inferred from client 0x791486 argument
 {
 	int letter = (char)tolower(*text) - 'a';
@@ -206,7 +205,7 @@ int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, 
 		int first = Unknown_BE8570[letter].First;	// NAME 2 builder: first group for the letter at 0x7917D8
 		PersonalityClass::IndexEntryStruct *index = &Unknown_BE8570[letter];	// NAME 2 builder: Count reloaded at 0x79181A
 		PhonemeGroupStruct *group = &PhonemeGroups[first + index->Count - 1];	// NAME 3 agree qwen+sonnet
-		for (int i = 0; i < index->Count; i++, group--) {
+		for (int i = 0; i < index->Count; i++, group--) {	// NAME 1 neutral [i]: group counter
 			int len = strlen(group->Text);
 			if (strnicmp(text, group->Text, len) == 0) {
 				shapes[0] = group->Shapes[0];

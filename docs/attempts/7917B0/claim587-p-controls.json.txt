@@ -147,6 +147,19 @@
       "raw_sha256": "3a1fc3c8cc950b8c5ca3d8ef083345b7e753eeae05ffc9be5f0a692a860a0c1e",
       "masked_sha256": "80694e5cf915d9fecede78335cb638b6e2ef59948936589f61b81d6665727d42",
       "frame": null
+    },
+    "submitted": {
+      "source_sha256": "a1c8216f1f01349f04893889d67c2d6df67dac35461707ee6448d40743ae3915",
+      "token_sha256": "04aaaf1ebf09839de45913e5187aadfc3597898edfca38f399b187e9ebd12258",
+      "patch": "--- a/app/client/unknown_phoneme.cpp\n+++ b/app/client/unknown_phoneme.cpp\n@@ -54,7 +54,7 @@\n };\n \n // 0xBE8570: the groups by first letter a-z\n-static struct { int First; int Count; } Unknown_BE8570[26];\t// NAME 1 [Unknown_BE8570]: neutral (D10)\n+static PersonalityClass::IndexEntryStruct Unknown_BE8570[26];\t// NAME 1 neutral [Unknown_BE8570]: provisional (D10)\n \n // 0x7913B0\n static int __cdecl Compare_Phoneme_Groups(const void *a, const void *b)\t// NAME 3 agree qwen+sonnet; was Unknown_7913B0: neutral (D10)\n@@ -198,14 +198,14 @@\n }\n \n // 0x7917B0\n-// NOT EXACT: shape, register (explain.py: 4 masked rows; behaviour the client's, FN 2026-12-04; First and Count loaded into the other registers; 6 index forms tried)\n int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, int *shapes)\t// NAME 3 agree qwen+sonnet [original]: neutral; unused formal, pointer type inferred from client 0x791486 argument\n {\n \tint letter = (char)tolower(*text) - 'a';\n \tif (letter >= 0 && letter < 26) {\n-\t\tint count = Unknown_BE8570[letter].Count;\n-\t\tPhonemeGroupStruct *group = &PhonemeGroups[Unknown_BE8570[letter].First + count - 1];\t// NAME 3 agree qwen+sonnet\n-\t\tfor (int i = 0; i < Unknown_BE8570[letter].Count; i++, group--) {\n+\t\tint first = Unknown_BE8570[letter].First;\t// NAME 2 builder: first group for the letter at 0x7917D8\n+\t\tPersonalityClass::IndexEntryStruct *index = &Unknown_BE8570[letter];\t// NAME 2 builder: Count reloaded at 0x79181A\n+\t\tPhonemeGroupStruct *group = &PhonemeGroups[first + index->Count - 1];\t// NAME 3 agree qwen+sonnet\n+\t\tfor (int i = 0; i < index->Count; i++, group--) {\t// NAME 1 neutral [i]: group counter\n \t\t\tint len = strlen(group->Text);\n \t\t\tif (strnicmp(text, group->Text, len) == 0) {\n \t\t\t\tshapes[0] = group->Shapes[0];\n",
+      "object_sha256": "4914c7cdee1773a108872d736c9702a20f4950410ef146a51e1f68cf48e9b114",
+      "raw_rows": 1,
+      "masked_rows": 1,
+      "code_sha256": "a030ab0a39263aaa449246ba74e6a8bf003e815ba15f64cb0d5db6d5f528b4d2",
+      "raw_sha256": "3a1fc3c8cc950b8c5ca3d8ef083345b7e753eeae05ffc9be5f0a692a860a0c1e",
+      "masked_sha256": "80694e5cf915d9fecede78335cb638b6e2ef59948936589f61b81d6665727d42",
+      "frame": null
     }
-  }
+  },
+  "integration": "The submitted form adds declaration evidence and removes an empty line. An additional cold rebuild matches final-reuse except for the object timestamp. It is excluded from the trial counts."
 }

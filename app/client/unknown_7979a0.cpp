@@ -175,7 +175,6 @@ void WarpCameraControllerClass::Stop()
 	}
 }
 
-
 // 0x7981B0
 void WarpCameraControllerClass::Unknown_7981B0()
 {
@@ -193,10 +192,10 @@ void WarpCameraControllerClass::Unknown_7981B0()
 	float range = CameraManagerClass::Unknown_79B6B0();
 	float s = WWMath::Sin(angle);
 	float c = WWMath::Cos(angle);
-	Vector3 one(range, c * range, s * range);
+	Vector3 one(range, c * range, s * range);	// NAME 1 neutral [one]: camera offset
 	s = WWMath::Sin(back);
 	c = WWMath::Cos(back);
-	Vector3 two(range, c * range, s * range);
+	Vector3 two(range, c * range, s * range);	// NAME 1 neutral [two]: camera offset
 
 	one.Scale(Vector3(2.0f, 1.25f, 1.25f));
 	two.Scale(Vector3(2.0f, 1.25f, 1.25f));

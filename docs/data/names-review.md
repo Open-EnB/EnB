@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
 | 2 | one namer's description of what it is or does | 14114 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16185 | 4190 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16188 | 4190 |
 
 ## For review (score 3 and below)
 
@@ -12364,8 +12364,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_2C` | `app/client/unknown_7979a0.cpp:86` | untagged neutral name |
 | 1 | `Unknown_7987F0` | `app/client/unknown_7979a0.cpp:94` | untagged neutral name |
 | 1 | `Unknown_798570` | `app/client/unknown_7979a0.cpp:110` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/unknown_7979a0.cpp:182` | untagged neutral name |
-| 1 | `Unknown_82ECB0` | `app/client/unknown_7979a0.cpp:204` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/unknown_7979a0.cpp:181` | untagged neutral name |
+| 1 | `one` | `app/client/unknown_7979a0.cpp:195` | neutral: camera offset |
+| 1 | `two` | `app/client/unknown_7979a0.cpp:198` | neutral: camera offset |
+| 1 | `Unknown_82ECB0` | `app/client/unknown_7979a0.cpp:203` | untagged neutral name |
 | 1 | `unknown_7979a0.h` | `app/client/unknown_7979a0.h:3` | PROVISIONAL (D137) |
 | 1 | `Unknown_08` | `app/client/unknown_7979a0.h:32` | untagged neutral name |
 | 1 | `Unknown_7981B0` | `app/client/unknown_7979a0.h:34` | untagged neutral name |
@@ -12685,7 +12687,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_791310Class` | `app/client/unknown_phoneme.cpp:66` | untagged neutral name |
 | 1 | `count` | `app/client/unknown_phoneme.cpp:74` | neutral |
 | 1 | `Unknown_7917B0` | `app/client/unknown_phoneme.cpp:100` | untagged neutral name |
-| 1 | `next` | `app/client/unknown_phoneme.cpp:398` | neutral |
+| 1 | `i` | `app/client/unknown_phoneme.cpp:208` | neutral: group counter |
+| 1 | `next` | `app/client/unknown_phoneme.cpp:397` | neutral |
 | 1 | `unknown_robj_hash.h` | `app/client/unknown_robj_hash.h:4` | ours (D137 interim): no client file holds it alone |
 | 1 | `Unknown0C` | `app/client/unknown_screenfade.cpp:17` | untagged neutral name |
 | 1 | `UnknownBE8BA0` | `app/client/unknown_screenfade.cpp:47` | untagged neutral name |
@@ -23808,8 +23811,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `index` | `app/client/unknown_personality_manager.cpp:93` | builder: parameter of PersonalityManagerClass::Unknown_790DE0 |
 | 2 | `personality` | `app/client/unknown_personality_manager.cpp:104` | builder |
 | 2 | `personality` | `app/client/unknown_personality_manager.cpp:126` | builder |
-| 2 | `first` | `app/client/unknown_phoneme.cpp:206` | builder: first group for the letter at 0x7917D8 |
-| 2 | `index` | `app/client/unknown_phoneme.cpp:207` | builder: Count reloaded at 0x79181A |
+| 2 | `first` | `app/client/unknown_phoneme.cpp:205` | builder: first group for the letter at 0x7917D8 |
+| 2 | `index` | `app/client/unknown_phoneme.cpp:206` | builder: Count reloaded at 0x79181A |
 | 2 | `Set` | `app/client/unknown_screenfade.cpp:11` | what it does |
 | 2 | `Rate` | `app/client/unknown_screenfade.cpp:16` | what it holds |
 | 2 | `Red` | `app/client/unknown_screenfade.cpp:44` | Set_Screen_Fade_Color's first (0x7FFA30) |
@@ -34503,8 +34506,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `PhonemeGroups` | `app/client/unknown_phoneme.cpp:18` | agree qwen+sonnet; was Unknown_B9DAB8: neutral (D10) |
 | 3 | `Compare_Phoneme_Groups` | `app/client/unknown_phoneme.cpp:60` | agree qwen+sonnet; was Unknown_7913B0: neutral (D10) |
 | 3 | `group` | `app/client/unknown_phoneme.cpp:70` | agree qwen+sonnet: neutral |
-| 3 | `original` | `app/client/unknown_phoneme.cpp:202` | agree qwen+sonnet: neutral; unused formal, pointer type inferred from client 0x791486 argument |
-| 3 | `group` | `app/client/unknown_phoneme.cpp:208` | agree qwen+sonnet |
+| 3 | `original` | `app/client/unknown_phoneme.cpp:201` | agree qwen+sonnet: neutral; unused formal, pointer type inferred from client 0x791486 argument |
+| 3 | `group` | `app/client/unknown_phoneme.cpp:207` | agree qwen+sonnet |
 | 3 | `ScreenFadeValueClass` | `app/client/unknown_screenfade.cpp:7` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Update` | `app/client/unknown_screenfade.cpp:12` | agree qwen+sonnet: what it does |
 | 3 | `Current` | `app/client/unknown_screenfade.cpp:14` | agree qwen+sonnet; was Value: what it holds |
