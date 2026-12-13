@@ -65,15 +65,15 @@ public:
 	void Unknown_801860();								// 0x801860 (G_ASSERT 'ScriptedCamera', l.548): the +0x120 scene's pass
 	void Unknown_8019A0();								// 0x8019A0 (G_ASSERT 'ScriptedCamera', l.589): the stars' pass
 	bool Unknown_804A70(ScriptedMovieLineClass *params);	// 0x804A70 (G_ASSERTs 'StarsScene == NULL' / 'Stars == NULL', l.1598 / 1599): the star field (its system, 800, and polygon budget, 1000)  // NAME 1 [params]: neutral
-	void Render_Orbitals(float znear, float zfar);		// 0x801AE0 (G_ASSERTs 'OrbitalScene' / 'ScriptedCamera', l.624 / 625; the render 0x8012C0): the orbital scene's pass  // NAME 5 thunk probable [znear 2, zfar 2] ; was Unknown_801AE0
+	private: void Render_Orbitals(float znear, float zfar); public:		// 0x801AE0 (G_ASSERTs 'OrbitalScene' / 'ScriptedCamera', l.624 / 625; the render 0x8012C0): the orbital scene's pass  // NAME 5 thunk probable [znear 2, zfar 2] ; was Unknown_801AE0
 	void Unknown_801C40(float znear, float zfar);		// 0x801C40 (G_ASSERTs 'ScriptedCamera' / 'BackgroundDazzleLayer', l.661 / 662): the background dazzle's pass  // NAME 2 [znear, zfar]: Set_Clip_Planes'
 	private: void Get_Orbital_Clip_Planes(float *znear, float *zfar); public:		// 0x801D70 (G_ASSERTs 'ScriptedCamera' / 'OrbitalManager', l.702 / 703): the orbitals' clip planes for the camera's FOV (as the main view's 0x50CCF0)	// NAME 5 thunk probable [znear 2, zfar 2]; was Unknown_801D70
 	ClientClass *Get_Client() { return(ClientInterface->Unknown_00()); }	// (inline: 0x807520's G_ASSERT 'Get_Client()')  // NAME 2 builder: the assert's
 	void Unknown_807520(unsigned int time);				// 0x807520 (G_ASSERT 'Get_Client()', l.2546): the effects whose time is up ended  // NAME 1 [time]: neutral
 	bool Unknown_803310(ScriptedMovieLineClass *line);	// 0x803310: one line's command run (false: not a command)  // NAME 1 [line]: neutral
 	void Unknown_802B20();								// 0x802B20 (G_ASSERTs '*itor' l.1142, '!"Invalid command.  Ending Movie"' 1149): the script run up to the movie's time
-	void Update_Ambient_Light(float time);					// 0x8022C0 (FAIL_IF 'ScriptedScene == NULL', l.832): the ambient light's fade one step on  // NAME 5 thunk probable [time 2] ; was Unknown_8022C0
-	void Update_Fog(float time);					// 0x802330 (FAIL_IF 'ScriptedScene == NULL', l.855): the fog colour's fade one step on  // NAME 5 thunk probable [time 2] ; was Unknown_802330
+	private: void Update_Ambient_Light(float time); public:					// 0x8022C0 (FAIL_IF 'ScriptedScene == NULL', l.832): the ambient light's fade one step on  // NAME 5 thunk probable [time 2] ; was Unknown_8022C0
+	private: void Update_Fog(float time); public:					// 0x802330 (FAIL_IF 'ScriptedScene == NULL', l.855): the fog colour's fade one step on  // NAME 5 thunk probable [time 2] ; was Unknown_802330
 	virtual void On_Focus(bool on);					// +0x18 0x8023A0 (the client's table 0xB07C84 holds it at ViewClass's +0x18; G_ASSERT 'ClientInterface', l.877)  // NAME 5 thunk confirmed [on 1] ; was Unknown_18
 	void Set_Done();								// 0x802900: +0x6D set once +0x6C is  // NAME 2 builder; was Unknown_802900
 	void Unknown_802AD0(int arg);						// 0x802AD0: every sound of +0xF0 gets arg twice (0x7ED6C0)  // NAME 1 [arg]: neutral
