@@ -17,7 +17,7 @@
 static Vector3 *_Points = NULL;		// 0xBE82C0: 16 sample directions on the unit sphere  // NAME 1: neutral (D10)
 static int _Instances = 0;			// 0xBE82C4  // NAME 2 builder: the FAIL_IF's
 
-struct DazzleOccluderStruct			// NAME 1: neutral (D10): what 0x75DEE0 collects from the scene (8 bytes)
+struct ObjectTrackerStruct  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 6 of 6 slots, 1e-12 expected false; was DazzleOccluderStruct
 {
 	RenderObjClass *Object;			// +0x00  // NAME 3 agree qwen+sonnet; was Obj: neutral
 	float Dist2;					// +0x04 (the squared distance from the camera; 0 for the land)  // NAME 1: neutral
@@ -81,7 +81,7 @@ MainViewDazzleHandlerClass::~MainViewDazzleHandlerClass()
 }
 
 // @0x75DEB0
-bool operator < (const DazzleOccluderStruct &a, const DazzleOccluderStruct &b)
+bool operator < (const ObjectTrackerStruct &a, const ObjectTrackerStruct &b)
 {
 	return(a.Dist2 < b.Dist2);
 }
@@ -115,7 +115,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 
 	SceneClass *scene = view->Unknown_64();
 	SceneIterator *it = scene->Create_Iterator();
-	static std::vector<DazzleOccluderStruct> occluders;
+	static std::vector<ObjectTrackerStruct> occluders;
 	occluders.clear();
 	for (it->First(); !it->Is_Done(); it->Next()) {
 		RenderObjClass *obj = it->Current_Item();
@@ -144,7 +144,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 		} else {
 			dist2 = 0.0f;
 		}
-		DazzleOccluderStruct occ;
+		ObjectTrackerStruct occ;
 		occ.Object = obj;
 		occ.Dist2 = dist2;
 		occluders.push_back(occ);
@@ -165,7 +165,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 			CastResultStruct result;
 			LineSegClass ray(campos, p);
 			RayCollisionTestClass test(ray, &result, COLLISION_TYPE_3);
-			for (std::vector<DazzleOccluderStruct>::iterator o = occluders.begin(); o != occluders.end(); o++) {
+			for (std::vector<ObjectTrackerStruct>::iterator o = occluders.begin(); o != occluders.end(); o++) {
 				o->Object->Cast_Ray(test);
 				if (result.Fraction < 1.0f) {
 					hidden++;
