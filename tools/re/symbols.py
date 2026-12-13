@@ -157,6 +157,8 @@ def main(argv=None):
         if length:
             syms[addr]['length'] = length
 
+    objs_exact = {}     # address -> symbols our objects match exactly there (step 1 fills it; empty for --apply-named)
+
     def put_named():
         rows = json.load(open(NAMED))
         final = {int(m['address'], 16): m['symbol'] for m in rows}   # an address's last row is its name
@@ -170,7 +172,10 @@ def main(argv=None):
                 del syms[addr]      # a hand-given name replaces a weaker one in place
             elif e and e['symbol'] == m.get('replaces'):
                 del syms[addr]      # a correction of a stronger proof's name, stated with the name it replaces
-            put(addr, m['symbol'], m.get('kind', 'function'), 'named')
+            # our objects prove the corrected name exact here (a bytematch report's collision named the address
+            # first, cg-shd 2026-12-12: 0xA0B9B0): the name keeps its exact source
+            proven = m['symbol'] in objs_exact.get(addr, ())
+            put(addr, m['symbol'], m.get('kind', 'function'), 'exact' if proven else 'named')
 
     def put_thunks():
         in_data = img.data_refs(thunks)
@@ -218,6 +223,7 @@ def main(argv=None):
                 continue
             exact_at.add(addr)
             at.setdefault(addr, set()).add(r['symbol'])
+            objs_exact.setdefault(addr, set()).add(r['symbol'])
             put(addr, r['symbol'], 'function', 'exact', r['length'])
             known.setdefault(r['symbol'], addr)
     for addr, e in syms.items():
