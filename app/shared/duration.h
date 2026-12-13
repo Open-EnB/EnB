@@ -226,7 +226,7 @@ public:
 	bool operator<(const DurationClass &that) const { return Time < that.Time; }
 	bool operator>=(const DurationClass &that) const { return Time >= that.Time; }
 	DurationClass operator-(const DurationClass &that) const { return DurationClass(Time - that.Time); }
-	DurationClass &operator+=(const DurationClass &that) { Time += that.Time; return *this; }	// NAME 2 builder [that 2]
+	DurationClass &operator+=(const MillisecondsClass &that) { Time += that.Time; return *this; }	// NAME 2 builder [that 2]
 	template<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }	// 0x514B00 (out of line in MainViewClass::Update, a template instance)  // NAME 2 builder [that 2, result 2]
 };
 
@@ -268,6 +268,9 @@ inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }
 **	It is a member template over operator+= (N17, run 2026-12-05): the client places 0x514B00 among mainview.obj's
 **	template instances, and VC6 keeps it out of line under ClientClass::Get_Server_Time only with its own nested
 **	inline call (a plain sum inlines, res 70).
+**	The millisecond operand of operator+= is inferred from InventoryRenderClass::Update_Render (0x68C6B0).
+**	Passing a SecondsClass to the sum uses the conversion above (0x4FFA30). The client multiplies by 1000
+**	at 0x68C9C5 and adds both halves to Get_Time(). A DurationClass argument already has the right base.
 **
 **	Clamp_Int is the client's: MessageLinePacketClass's value constructor (0x89D760, pkmessageline's
 **	object) inlines a clamp whose FAIL_IF ('t > INT_MAX') reports ..\shared\duration.h, line 205
