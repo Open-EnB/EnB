@@ -146,13 +146,13 @@ SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
 	Status = 2;
 	return(empty.Value);
 }
-// NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return)
+
 // 0x6A5730
 std::string SkillDataPeekClass::Get_Affiliations(int skill)
 {
-	DeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]
-	if (d) {
-		if (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));
+	if (DeltaItem *const &affiliations = Get_Field(skill, 4)) {	// NAME 2 builder [affiliations]; was d
+		if (affiliations->Unknown04 == DeltaString::UnknownGlobal)
+			return(std::string(((DeltaString *)affiliations)->Get()));
 		G_ASSERT(false);
 	}
 	Status = 2;
