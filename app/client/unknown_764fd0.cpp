@@ -43,7 +43,7 @@ void Unknown764FD0Class::Load_From_Options()
 // @0x765540
 void Unknown764FD0Class::Unknown_765540()
 {
-	Vector3OptionStruct *option;
+	OptionVec3Class *option;
 
 	option = OptionManagerClass::Instance->Find_Vector3("Color_Context");
 	if (option != NULL) {
@@ -197,7 +197,7 @@ void Unknown764FD0Class::Set_Color(int index, const Vector3 &color)
 **	Reconstruction notes (GS1, 2026-11-10). The object at SpaceClientClass +0x13CC: 24 chat line colours, one per channel
 **	type, from the options' 'Color_*' entries (0x765010, SpaceClientClass::Init) and read by the chat window and SpaceClientClass
 **	0x750F70 (0x765DF0, white out of range). The client's object also holds 0x765540 (the colours back into the
-**	options: Find_Vector3 / Vector3OptionStruct::Set_Value 0x765BB0), 0x765BE0 (the default colours) and 0x765E40
+**	options: Find_Vector3 / OptionVec3Class::Set_Value 0x765BB0), 0x765BE0 (the default colours) and 0x765E40
 **	(one colour set, clamped to 0..1 through WWMath::Clamp; the three parts clamped into a local Vector3 first, in order),
 **	all three called by SpaceClientClass 0x747FA0 ('/resetcolor', '/setcolor'; B9-2, 2026-11-13). Interim placement (D137):
 **	the file name is the constructor's address; move the functions when the client's file is known.

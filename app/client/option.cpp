@@ -58,7 +58,7 @@ void OptionManagerClass::Set_Defaults(SpaceClientClass *client)
 	OptionBoolClass *bool_option;  // NAME 2 builder
 	OptionFloatClass *float_option;  // NAME 2 builder
 	OptionIntClass *int_option;  // NAME 2 builder
-	Vector3OptionStruct *vector_option;
+	OptionVec3Class *vector_option;
 	OptionStringClass *string_option;  // NAME 2 builder
 	bool_option = new OptionBoolClass("Chat_Tell", true);
 	Bools[bool_option->Get_Option_Name()] = bool_option;
@@ -251,53 +251,53 @@ void OptionManagerClass::Set_Defaults(SpaceClientClass *client)
 	int_option = new OptionIntClass("Inv_Sort_Vault", 0);
 	Ints[int_option->Get_Option_Name()] = int_option;
 
-	vector_option = new Vector3OptionStruct("Color_Context", Vector3(0.31f, 1.0f, 0.0f));
+	vector_option = new OptionVec3Class("Color_Context", Vector3(0.31f, 1.0f, 0.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_OOC", Vector3(0.9f, 0.9f, 0.9f));
+	vector_option = new OptionVec3Class("Color_OOC", Vector3(0.9f, 0.9f, 0.9f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Broadcast", Vector3(1.0f, 0.6f, 0.0f));
+	vector_option = new OptionVec3Class("Color_Broadcast", Vector3(1.0f, 0.6f, 0.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Tell", Vector3(0.99f, 0.33f, 0.99f));
+	vector_option = new OptionVec3Class("Color_Tell", Vector3(0.99f, 0.33f, 0.99f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Group", Vector3(0.8f, 0.2f, 0.8f));
+	vector_option = new OptionVec3Class("Color_Group", Vector3(0.8f, 0.2f, 0.8f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_NPC", Vector3(0.31f, 1.0f, 0.0f));
+	vector_option = new OptionVec3Class("Color_NPC", Vector3(0.31f, 1.0f, 0.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Tip", Vector3(0.31f, 1.0f, 0.0f));
+	vector_option = new OptionVec3Class("Color_Tip", Vector3(0.31f, 1.0f, 0.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Local", Vector3(1.0f, 0.6f, 0.0f));
+	vector_option = new OptionVec3Class("Color_Local", Vector3(1.0f, 0.6f, 0.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Guild", Vector3(0.7f, 0.7f, 1.0f));
+	vector_option = new OptionVec3Class("Color_Guild", Vector3(0.7f, 0.7f, 1.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_General_Channel", Vector3(1.0f, 0.1f, 0.3f));
+	vector_option = new OptionVec3Class("Color_General_Channel", Vector3(1.0f, 0.1f, 0.3f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_OOC_Channel", Vector3(0.33f, 0.99f, 0.99f));
+	vector_option = new OptionVec3Class("Color_OOC_Channel", Vector3(0.33f, 0.99f, 0.99f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Newbie_Channel", Vector3(0.5f, 0.5f, 1.0f));
+	vector_option = new OptionVec3Class("Color_Newbie_Channel", Vector3(0.5f, 0.5f, 1.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Market_Channel", Vector3(0.5f, 1.0f, 0.5f));
+	vector_option = new OptionVec3Class("Color_Market_Channel", Vector3(0.5f, 1.0f, 0.5f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Private_Channel", Vector3(1.0f, 1.0f, 1.0f));
+	vector_option = new OptionVec3Class("Color_Private_Channel", Vector3(1.0f, 1.0f, 1.0f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Race_Channel", Vector3(0.8f, 0.8f, 0.8f));
+	vector_option = new OptionVec3Class("Color_Race_Channel", Vector3(0.8f, 0.8f, 0.8f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Class_Channel", Vector3(0.9f, 0.9f, 0.5f));
+	vector_option = new OptionVec3Class("Color_Class_Channel", Vector3(0.9f, 0.9f, 0.5f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Echo", Vector3(0.9f, 0.9f, 0.9f));
+	vector_option = new OptionVec3Class("Color_Echo", Vector3(0.9f, 0.9f, 0.9f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Error_Context", Vector3(0.99f, 0.33f, 0.33f));
+	vector_option = new OptionVec3Class("Color_Error_Context", Vector3(0.99f, 0.33f, 0.33f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Error_OOC", Vector3(0.9f, 0.9f, 0.9f));
+	vector_option = new OptionVec3Class("Color_Error_OOC", Vector3(0.9f, 0.9f, 0.9f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Error_System", Vector3(0.9f, 0.9f, 0.9f));
+	vector_option = new OptionVec3Class("Color_Error_System", Vector3(0.9f, 0.9f, 0.9f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Combat", Vector3(0.9f, 0.9f, 0.9f));
+	vector_option = new OptionVec3Class("Color_Combat", Vector3(0.9f, 0.9f, 0.9f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Warning", Vector3(0.99f, 0.33f, 0.33f));
+	vector_option = new OptionVec3Class("Color_Warning", Vector3(0.99f, 0.33f, 0.33f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Attention", Vector3(0.9f, 0.9f, 0.9f));
+	vector_option = new OptionVec3Class("Color_Attention", Vector3(0.9f, 0.9f, 0.9f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
-	vector_option = new Vector3OptionStruct("Color_Debug", Vector3(0.33f, 0.99f, 0.99f));
+	vector_option = new OptionVec3Class("Color_Debug", Vector3(0.33f, 0.99f, 0.99f));
 	Vectors[vector_option->Get_Option_Name()] = vector_option;
 
 	string_option = new OptionStringClass("Channel_Label", "Broadcast");
@@ -637,7 +637,7 @@ void OptionManagerClass::Load_Options(__int64 character_id, SpaceClientClass *cl
 					continue;
 				}
 				TPoint3D<float> value = ini.Get_Point(section, "OptionValue", TPoint3D<float>(0.0f, 0.0f, 0.0f));
-				Vector3OptionStruct *option = Find_Vector3(name);
+				OptionVec3Class *option = Find_Vector3(name);
 				if (option != NULL) {
 					option->Set_Value(Vector3(value.X, value.Y, value.Z));
 				} else {
@@ -720,9 +720,9 @@ void OptionManagerClass::Save_Options()
 
 	index = 0;
 	{
-		std::hash_map<std::string, Vector3OptionStruct *>::iterator it;
+		std::hash_map<std::string, OptionVec3Class *>::iterator it;
 		for (it = Vectors.begin(); it != Vectors.end(); ++it) {
-			Vector3OptionStruct *option = (*it).second;
+			OptionVec3Class *option = (*it).second;
 			_snprintf(section, 64, "%s-%03d", "VECTOR3", index);
 			ini.Put_String(section, "OptionName", option->Get_Option_Name());
 			Vector3 value = option->Get_Value();
@@ -761,7 +761,7 @@ OptionFloatClass *OptionManagerClass::Find_Float(const char *name)  // NAME 3 ag
 	return(Find_Option(Floats, name));
 }
 
-Vector3OptionStruct *OptionManagerClass::Find_Vector3(const char *name)
+OptionVec3Class *OptionManagerClass::Find_Vector3(const char *name)
 {
 	return(Find_Option(Vectors, name));
 }
@@ -800,7 +800,7 @@ float OptionManagerClass::Get_Float(const char *name)
 
 Vector3 OptionManagerClass::Get_Vector3(const char *name)
 {
-	Vector3OptionStruct *option = Find_Vector3(name);
+	OptionVec3Class *option = Find_Vector3(name);
 	if (option != NULL) {
 		return(option->Value);
 	}
@@ -846,7 +846,7 @@ float OptionManagerClass::Get_Default_Float(const char *name)
 
 Vector3 OptionManagerClass::Get_Default_Vector3(const char *name)
 {
-	Vector3OptionStruct *option = Find_Vector3(name);
+	OptionVec3Class *option = Find_Vector3(name);
 	if (option != NULL) {
 		return(option->Default);
 	}
