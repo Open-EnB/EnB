@@ -19,10 +19,10 @@ class JobDescriptionPacketClass;
 class JobAcceptReplyPacketClass;
 
 // One job as the window keeps it (0x48 bytes; made from a JOB_LIST 147 JobStruct by 0x5A3BC0, copied by 0x5A2C50)
-struct UIJobsInfoStruct	// NAME 1: neutral (D10)
-{
-	UIJobsInfoStruct() : Category(0), Unknown04(""), Unknown14(""), Unknown24(""), Unknown34(""), Unknown44(0) {}	// (inline: 0x5A2C50, 0x5A3BC0)
-	~UIJobsInfoStruct() { Unknown04.erase(); Unknown24.erase(); Unknown34.erase(); }	// 0x5A2250 (out of line after slot +0x58, the first caller)
+class JobInfoClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 6 of 8 slots, 8e-12 expected false; was UIJobsInfoStruct
+{ public:
+	JobInfoClass() : Category(0), Unknown04(""), Unknown14(""), Unknown24(""), Unknown34(""), Unknown44(0) {}	// (inline: 0x5A2C50, 0x5A3BC0)
+	~JobInfoClass() { Unknown04.erase(); Unknown24.erase(); Unknown34.erase(); }	// 0x5A2250 (out of line after slot +0x58, the first caller)
 
 	int Category;										// +0x00: the category (JobStruct +0x04; 0 combat, 1 trade, 2 explore: what +0xD4 picks)	// NAME 3 agree qwen+sonnet; was Unknown00
 	std::string Unknown04;								// +0x04: the first column's text (JobStruct +0x10)
@@ -61,7 +61,7 @@ public:
 	protected: void Process_Selection(int row); public:						// 0x5A2730: row picked (FAIL_IFs l.358 / l.359), its description asked for	// NAME 5 thunk confirmed [row 3]; was Select_Row (Unknown_5A2730): Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Set_Description_Text(int index, bool show, const char *text);	// 0x5A2900 (FAIL_IF '!font', l.380; no caller)  // NAME 3 agree qwen+sonnet [index 1 neutral, show 1 neutral, text 1 neutral]; was Unknown_5A2900: as ui_manu.cpp's 0x5B1AF0
 	void Set_Sort_Column(int column);					// 0x5A2A30: the sort column picked (again: the order turned round)  // NAME 3 agree qwen+sonnet [column 3 agree]; was Unknown_5A2A30: neutral
-	int Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column);	// 0x5A2AA0: a against b on column  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, column 3 agree]; was Unknown_5A2AA0: neutral
+	int Compare_Jobs(JobInfoClass *a, JobInfoClass *b, int column);	// 0x5A2AA0: a against b on column  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, column 3 agree]; was Unknown_5A2AA0: neutral
 	void Unknown_5A2C50();								// 0x5A2C50: the jobs of the category, sorted, into JobInfo  // NAME 1 neutral
 	void Highlight_Row(int row);						// 0x5A2FB0: the row's texts highlighted when it is the pick  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5A2FB0: neutral
 	protected: void Update_Slots(); public:								// 0x5A3090: the rows refilled	// NAME 5 thunk confirmed; was Refresh_Rows (Unknown_5A3090): Update_Slots family, 4/4 Refresh_Rows 8.3e-7 over 10,594 candidates, 5/5 with CommandsInterface 1.1e-4 over 766k (MH 2026-12-04); protected
@@ -94,8 +94,8 @@ public:
 	int SelectedJobId;										// +0x0D0 the pick's job id (0 for none)	// NAME 3 agree qwen+sonnet; was Unknown0D0
 	int CurrentCategory;										// +0x0D4 the category shown (-1 for none)	// NAME 3 agree qwen+sonnet; was Unknown0D4
 	bool SortReversed;									// +0x0D8 the order turned round	// NAME 3 agree qwen+sonnet; was Unknown0D8
-	std::vector<UIJobsInfoStruct *> JobInfo;			// +0x0DC the category's jobs, sorted  // NAME 2 builder: the FAIL_IF's
-	std::list<UIJobsInfoStruct *> Unknown0EC;			// +0x0EC every job (JOB_LIST 147 adds, JOB_DELETE 149 takes out)
+	std::vector<JobInfoClass *> JobInfo;			// +0x0DC the category's jobs, sorted  // NAME 2 builder: the FAIL_IF's
+	std::list<JobInfoClass *> Unknown0EC;			// +0x0EC every job (JOB_LIST 147 adds, JOB_DELETE 149 takes out)
 	UIMeshBttnClass *Unknown0F8[11];  // NAME 1 neutral: +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept')
 	UIMeshBttnClass *RowButtons[10];					// +0x124 the rows' buttons ('name%02d')	// NAME 3 agree qwen+sonnet; was Unknown124
 	UIJobsRowStruct RowTexts[10];						// +0x14C the rows' texts	// NAME 3 agree qwen+sonnet; was Unknown14C
