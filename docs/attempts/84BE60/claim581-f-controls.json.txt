@@ -1,0 +1,109 @@
+{
+  "base": "b664ad1e1951cdb297438836645233bb7b04458b",
+  "file": "app/common/target_generator_summary.cpp",
+  "base_sha256": "4497beb0901610a7954d303822290060d8bdd622477ee86048df4e74f820cfec",
+  "address": "0x84be60",
+  "counts": {
+    "launches": 47,
+    "successful": 47,
+    "failed": 0,
+    "distinct_sources": 46,
+    "compiled_changed_forms": 44,
+    "unchanged": 2,
+    "code_groups": 13,
+    "raw_groups": 13,
+    "masked_groups": 13,
+    "passive_recompilations": 8
+  },
+  "method": "Each independent unified diff applies to the stated base. Raw and masked counts are instruction rows after normalization with explain.py. A zero requires separate relocation, branch, unwind and file/address verification. Control patches only, omit the rejected forms.",
+  "findings": [
+    "VC6 SP4 13 rows to exact. Remove Unknown_Pass. Compare it->c_str() in the inner loop, save the entry flag and a separate match bit (none is zero), then OR after the loop. The guarded do/while keeps the _Eos call. A for loop with deferred OR leaves 8 rows. The guarded loop with immediate OR leaves 25 raw / 23 masked. All 28 previous pairs survive.",
+    "At _Eos the size is 46. The for loop provides 57 and inlines it. In the guarded loop the two end checks are each live and the budget is 42. A diagnostic sibling operator|= also matched but was unnecessary. No new helper in the proposed source."
+  ],
+  "inputs": {
+    "master": {
+      "source_sha256": "4497beb0901610a7954d303822290060d8bdd622477ee86048df4e74f820cfec",
+      "token_sha256": "0848d201869377feb2a265a0ba2a087552dda20af77a227c39230360319aef1e",
+      "patch": "",
+      "object_sha256": "213458f4233d7504037f1aa50a1db20746d6587931fb5e1225ee68e2e0b3a2ce",
+      "raw_rows": 13,
+      "masked_rows": 13,
+      "code_sha256": "ccc53eee4a841b4ec440b2da0b231f36d394ce8a03de707d93e4c449520675ce",
+      "raw_sha256": "f17b771ed6587f595304b90af7c44a01094e4a6f84ab2b2ae50bd39c71741fed",
+      "masked_sha256": "5c1b650f26402c3c601ecd309309a36840a576c3b9ff278c2532ef687757de62",
+      "frame": "0x20"
+    },
+    "ctl-key": {
+      "source_sha256": "e0691728e0c8fcdb2b6f1c5a45c63bf61c8e91201b3e1690c4136f8c8345b337",
+      "token_sha256": "11a8a98fbe30d792ea5f6325d01b586e9d999615ee382574c9bafe75fb658225",
+      "patch": "--- a/app/common/target_generator_summary.cpp\n+++ b/app/common/target_generator_summary.cpp\n@@ -87,14 +87,14 @@\n {\n \treturn(\"TargetGeneratorSummaryBF\");\n }\n-static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }\t// device (D302): inline-helper, holds 0x84BE60 (not exact, residue 23; without the layer 33: it holds the temporary's _Eos call, N35; DV5)\t// NAME 1 neutral [Unknown_Pass 1, s 2]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client\n+\n // @0x84BE60\n // NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop)\n bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)\n {\n \t*value = TARGET_SUMMARY_NONE;\n \tstd::vector<std::string> list;\n-\tSplit_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);\n+\tSplit_String(list, std::string(text), The_Flag_Separator);\n \tbool found = false;\n \tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n \t\tconst char *word = it->c_str();\t// NAME 2 builder: the current split token\n",
+      "object_sha256": "25bf5e9a2e942a3391df4ce8ed1bd2f304c2b8a88c3cd141a92980cf98e641a8",
+      "raw_rows": 41,
+      "masked_rows": 44,
+      "code_sha256": "a984db5a45293b7b78a1684d8bfa389f8656e77856cff0118a2547d34076cb9f",
+      "raw_sha256": "8eadabe1bddb77fddb0f51aafeefae1de55f699ece64cbcd82b2d38541d9eb97",
+      "masked_sha256": "f0a68ed3a82f13dbca7dd9d98258e03a492bd8bc4d13896a6895848024d2e95a",
+      "frame": "0x20"
+    },
+    "ctl-no_or": {
+      "source_sha256": "96d8e73b9582ea000abe6b0c26ee801bed8d527ad84a919e24143bf36391cf50",
+      "token_sha256": "4ecb8981ce323122f1d39e148087811d92d4aed777e1964d1a5f2142afa9d5a5",
+      "patch": "--- a/app/common/target_generator_summary.cpp\n+++ b/app/common/target_generator_summary.cpp\n@@ -87,26 +87,25 @@\n {\n \treturn(\"TargetGeneratorSummaryBF\");\n }\n-static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }\t// device (D302): inline-helper, holds 0x84BE60 (not exact, residue 23; without the layer 33: it holds the temporary's _Eos call, N35; DV5)\t// NAME 1 neutral [Unknown_Pass 1, s 2]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client\n+\n // @0x84BE60\n // NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop)\n bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)\n {\n \t*value = TARGET_SUMMARY_NONE;\n \tstd::vector<std::string> list;\n-\tSplit_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);\n+\tSplit_String(list, std::string(text), The_Flag_Separator);\n \tbool found = false;\n-\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n-\t\tconst char *word = it->c_str();\t// NAME 2 builder: the current split token\n+\tstd::vector<std::string>::iterator it = list.begin(); if (it != list.end()) do {\n \t\tfor (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n \t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n-\t\t\tif (_stricmp(entry.Name.c_str(), word) == 0) {\n+\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n \t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n \t\t\t\tfound = true;\n \t\t\t\tbreak;\n \t\t\t}\n \t\t}\n-\t}\n+\t} while (++it != list.end());\n \treturn(found);\n }\n \n",
+      "object_sha256": "ba16bc206b68d63bff5181de32760fe2177fb2bb8302bbee07f05d19eafa9c04",
+      "raw_rows": 25,
+      "masked_rows": 23,
+      "code_sha256": "80d71fa56024519b08f63df46e284469d4c2866b886e36f142d809392389b386",
+      "raw_sha256": "55d887b13107b58cf7ef02b7131ce7f9d1b726d1c19370a51485ba9d50bb0765",
+      "masked_sha256": "e48472c036e482c911b35aa6ee985c8f52ac1ee876690ba565e093334e352d90",
+      "frame": "0x20"
+    },
+    "3-matched": {
+      "source_sha256": "6c2501bcfe277f505e1f28741b3321e6333113eac0d3ce369a71e38901291a77",
+      "token_sha256": "f0ef448e25e30e25193a55b2953c0dcc2f65497add16f10a03a7fb5cde310dd0",
+      "patch": "--- a/app/common/target_generator_summary.cpp\n+++ b/app/common/target_generator_summary.cpp\n@@ -97,15 +97,14 @@\n \tSplit_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);\n \tbool found = false;\n \tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n-\t\tconst char *word = it->c_str();\t// NAME 2 builder: the current split token\n-\t\tfor (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n+\t\tbool match; unsigned int flag; for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n \t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n-\t\t\tif (_stricmp(entry.Name.c_str(), word) == 0) {\n-\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n-\t\t\t\tfound = true;\n+\t\t\tif (match = (_stricmp(entry.Name.c_str(), it->c_str()) == 0)) {\n+\t\t\t\tflag = entry.Flag; \n \t\t\t\tbreak;\n \t\t\t}\n \t\t}\n+\t\tif (match) { *value = (TargetGeneratorSummaryBF)(*value | flag); found = true; }\n \t}\n \treturn(found);\n }\n",
+      "object_sha256": "8740346b126cc5f19713e828c5c46efff2603bfc8812cd5085e16b224a6c7a7f",
+      "raw_rows": 24,
+      "masked_rows": 22,
+      "code_sha256": "bc86f5e5be48fb53c55fb424e60b256bc68e91168ba7a340bcce58c30fb53301",
+      "raw_sha256": "74950d20b6e77e2539858e6220644855f4db33b79388c7e0d8a89396ebb995c8",
+      "masked_sha256": "0b852103dc01f98c095f53740af404c9aa4a6effdc70ad77c566556228a9baca",
+      "frame": "0x20"
+    },
+    "4-clear": {
+      "source_sha256": "b734a80666634ee2d4d4782d904a5a807635c5e4befb2a5d2abc8cc5cef481bb",
+      "token_sha256": "3a23967a85f03385ff7ec91f3266add2fab11af5e871a3d5d26509a52c391377",
+      "patch": "--- a/app/common/target_generator_summary.cpp\n+++ b/app/common/target_generator_summary.cpp\n@@ -87,25 +87,24 @@\n {\n \treturn(\"TargetGeneratorSummaryBF\");\n }\n-static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }\t// device (D302): inline-helper, holds 0x84BE60 (not exact, residue 23; without the layer 33: it holds the temporary's _Eos call, N35; DV5)\t// NAME 1 neutral [Unknown_Pass 1, s 2]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client\n+\n // @0x84BE60\n // NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop)\n bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)\n {\n \t*value = TARGET_SUMMARY_NONE;\n \tstd::vector<std::string> list;\n-\tSplit_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);\n+\tSplit_String(list, std::string(text), The_Flag_Separator);\n \tbool found = false;\n \tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n-\t\tconst char *word = it->c_str();\t// NAME 2 builder: the current split token\n-\t\tfor (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n+\t\tbool match = false; unsigned int flag; for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n \t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n-\t\t\tif (_stricmp(entry.Name.c_str(), word) == 0) {\n-\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n-\t\t\t\tfound = true;\n+\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n+\t\t\t\tflag = entry.Flag; match = true;\n \t\t\t\tbreak;\n \t\t\t}\n \t\t}\n+\t\tif (match) { *value = (TargetGeneratorSummaryBF)(*value | flag); found = true; }\n \t}\n \treturn(found);\n }\n",
+      "object_sha256": "a10bf3f57922b6678b4c2f99198dd74465529dfea2bc06fb1a1025b934e95bb5",
+      "raw_rows": 8,
+      "masked_rows": 8,
+      "code_sha256": "9ed6e1dae55cde98f681df51006761b6977f824508989816cee78e359be0499d",
+      "raw_sha256": "96c5277285865ade0b9ac5cf9c6dee010b276e020e24cb8b7fae30e421cc8118",
+      "masked_sha256": "3fded5db1a96b9ed4c5b2baa3ebc672dbeff3d2bd4faa93692b8e3ceb5863fad",
+      "frame": "0x20"
+    },
+    "5-iterfirst": {
+      "source_sha256": "c525ac8e52ed476d2483926aace01a81d9622bf2d7c087d76c022ac81aaad245",
+      "token_sha256": "b55d6eb7174d7f092f333934ddaaedb74f12025aef847768566ec38d117d7b89",
+      "patch": "--- a/app/common/target_generator_summary.cpp\n+++ b/app/common/target_generator_summary.cpp\n@@ -87,26 +87,25 @@\n {\n \treturn(\"TargetGeneratorSummaryBF\");\n }\n-static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }\t// device (D302): inline-helper, holds 0x84BE60 (not exact, residue 23; without the layer 33: it holds the temporary's _Eos call, N35; DV5)\t// NAME 1 neutral [Unknown_Pass 1, s 2]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client\n+\n // @0x84BE60\n // NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop)\n bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)\n {\n \t*value = TARGET_SUMMARY_NONE;\n \tstd::vector<std::string> list;\n-\tSplit_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);\n+\tSplit_String(list, std::string(text), The_Flag_Separator);\n \tbool found = false;\n-\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n-\t\tconst char *word = it->c_str();\t// NAME 2 builder: the current split token\n-\t\tfor (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n+\tstd::vector<std::string>::iterator it = list.begin(); if (!list.empty()) do {\n+\t\tbool match = false; unsigned int flag; for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n \t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n-\t\t\tif (_stricmp(entry.Name.c_str(), word) == 0) {\n-\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n-\t\t\t\tfound = true;\n+\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n+\t\t\t\tflag = entry.Flag; match = true;\n \t\t\t\tbreak;\n \t\t\t}\n \t\t}\n-\t}\n+\t\tif (match) { *value = (TargetGeneratorSummaryBF)(*value | flag); found = true; }\n+\t} while (++it != list.end());\n \treturn(found);\n }\n \n",
+      "object_sha256": "cc3c6d45c0362ba2b401092ad820257937a4c2c38794cbf382c71cffc88400de",
+      "raw_rows": 27,
+      "masked_rows": 33,
+      "code_sha256": "2d8b3978338ddb59a2233a3ffb98097e85a3df1b034772da8e8f2b8ce294357b",
+      "raw_sha256": "0b15ffcd97786e00607989607dac3d5a2ca2ff5e3b56bc6c4379d1b70807e5d9",
+      "masked_sha256": "7f4ad0823b22e75ee642ba0a403984f47b2f8e40fbf227735cd3daabb83d770e",
+      "frame": "0x20"
+    },
+    "final": {
+      "source_sha256": "9c702fbcd2735d4e8d31f3ddaefcf73e867084a1416da4e1c6e20aea2471348e",
+      "token_sha256": "0ae889d5fbb847a271571cdc9c0a21887393a0cc5956106f477b36af21546fcf",
+      "patch": "--- a/app/common/target_generator_summary.cpp\n+++ b/app/common/target_generator_summary.cpp\n@@ -87,25 +87,32 @@\n {\n \treturn(\"TargetGeneratorSummaryBF\");\n }\n-static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }\t// device (D302): inline-helper, holds 0x84BE60 (not exact, residue 23; without the layer 33: it holds the temporary's _Eos call, N35; DV5)\t// NAME 1 neutral [Unknown_Pass 1, s 2]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client\n+\n // @0x84BE60\n-// NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop)\n bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)\n {\n \t*value = TARGET_SUMMARY_NONE;\n \tstd::vector<std::string> list;\n-\tSplit_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);\n+\tSplit_String(list, std::string(text), The_Flag_Separator);\n \tbool found = false;\n-\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n-\t\tconst char *word = it->c_str();\t// NAME 2 builder: the current split token\n-\t\tfor (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n-\t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n-\t\t\tif (_stricmp(entry.Name.c_str(), word) == 0) {\n-\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n+\tstd::vector<std::string>::iterator it = list.begin();\t// NAME 2 builder: the current token\n+\tif (it != list.end()) {\n+\t\tdo {\n+\t\t\tbool matched = false;\t// NAME 2 builder: this token names a flag, including \"none\"\n+\t\t\tunsigned int flag;\t// NAME 2 builder: the matched entry's bits\n+\t\t\tfor (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\t// NAME 1 neutral [i]: flag table index\n+\t\t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\t// NAME 2 builder: the flag being checked\n+\t\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n+\t\t\t\t\tflag = entry.Flag;\n+\t\t\t\t\tmatched = true;\n+\t\t\t\t\tbreak;\n+\t\t\t\t}\n+\t\t\t}\n+\t\t\tif (matched) {\n+\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | flag);\n \t\t\t\tfound = true;\n-\t\t\t\tbreak;\n \t\t\t}\n-\t\t}\n+\t\t} while (++it != list.end());\n \t}\n \treturn(found);\n }\n",
+      "object_sha256": "2fce360eb785022837f1c4fa38493c719091a6234c6876710a8d2a7e373caefa",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "a7696648bbcaa4edbdc1103f5ae327b96708bfcced18eef42c32580f61378175",
+      "raw_sha256": "6c6911ef11e10e6041837f2e2b58d2e498e841a1e3ec157f0e3459c24bbe445a",
+      "masked_sha256": "c4e73bc33d60d62a6f2c380c29f6ca85f83527e92a7d82784709815d30146852",
+      "frame": "0x20"
+    }
+  }
+}
