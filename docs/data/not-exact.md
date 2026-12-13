@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-60 entries in 49 files.
+57 entries in 48 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -42,9 +42,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_manu.cpp:135` | `ManufacturingInterface::~ManufacturingInterface` | marker | NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round) |
 | `app/client/ui_mfd.cpp:983` | `TargetMFDInterface::Unknown_90` | marker | NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv) |
 | `app/client/ui_petition_entry.cpp:44` | `PetitionEntryInterface::One_Time` | marker | NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3) 0x5D4890 |
-| `app/client/ui_registration.cpp:2347` | `RegistrationInterface::Unknown_5FA0B0` | marker | NOT EXACT: register (340 instructions each, no layout difference: the inlined vector operator= calls x.size() before size() in the client; eax/ecx/edx in the +0x2CC copy and the 'EB' compare) @0x5FA0B0 |
-| `app/client/ui_registration.cpp:2970` | `RegistrationInterface::Unknown_5FBD30` | marker | NOT EXACT: inline-budget (behaviour the client's, FB3 2026-12-12; 0x5F33E0 button->second + nested if, 0x5F8560 unbraced if + prev local, 0x5F89F0 unbraced !empty() cut 0x5FBD30 res 318 -> 45, raw 594 -> 45, score 0.99, d=0+0 and remove the surplus char_traits<char>::copy thunk; all 79 back-out, map::insert, payment operator= (0x5FEA70), and late Get_Unknown34 calls match client's inlining; 0x6000... |
-| `app/client/ui_registration.cpp:3680` | `RegistrationInterface::On_Complete` | marker | NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's relocation row is ~basic_string through its thunk 0x4134FD; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, th... |
 | `app/client/ui_ship_cust.cpp:1169` | `StarbaseShipCustomizeInterface::Unknown_61BD80` | marker | NOT EXACT: inline budget (residue 1386 -> 5 masked / 6 raw, score 1.00, rows 1274/1274, zero dead reads or stores since 0x61BCE0's guarded do loop replaced its dead found store; D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; left: the client inlines map::insert at 0x61BAC0(3)'s last two lookups (0x61CC93, 0x61CCCB read .first from the stack), ours calls it, so the ... |
 | `app/client/ui_talkt.cpp:68` | `TalkTreeInterface::TalkTreeInterface` | marker | NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup) |
 | `app/client/unknown_62a7c0.cpp:43` | `ShieldGadgetClass::Set_Object` | marker | NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
