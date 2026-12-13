@@ -175,7 +175,6 @@ void WarpCameraControllerClass::Stop()
 	}
 }
 
-// NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only)
 // 0x7981B0
 void WarpCameraControllerClass::Unknown_7981B0()
 {
@@ -193,13 +192,13 @@ void WarpCameraControllerClass::Unknown_7981B0()
 	float range = CameraManagerClass::Unknown_79B6B0();
 	float s = WWMath::Sin(angle);
 	float c = WWMath::Cos(angle);
-	Vector3 one(0.0f, c * range, s * range);
+	Vector3 one(range, c * range, s * range);	// NAME 1 neutral [one]: camera offset
 	s = WWMath::Sin(back);
 	c = WWMath::Cos(back);
-	Vector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;
-	one.Y *= 1.25f;
-	one.Z *= 1.25f;
-	two.Scale(Vector3(1.0f, 1.25f, 1.25f));
+	Vector3 two(range, c * range, s * range);	// NAME 1 neutral [two]: camera offset
+
+	one.Scale(Vector3(2.0f, 1.25f, 1.25f));
+	two.Scale(Vector3(2.0f, 1.25f, 1.25f));
 
 	Matrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());
 	Vector3 first = frame * one;
@@ -282,6 +281,6 @@ void WarpCameraControllerClass::Unknown_7987F0()
 ** The object 0x7979A0-0x798ACF: after camctrl_tractor.cpp's (its <string> initialiser 0x797970), ending with its own at
 ** 0x798AB0. No __FILE__ or assert: the name is PROVISIONAL (D137). In the slot +0x08 0x797B50 phase 1 has its own copy
 ** of phase 3's body (the client keeps one copy, after phase 2's: its jump table sends 1 and 3 to 0x797BDC / 0x797BEB). The module's
-** placement 0x7981B0 remains NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2).
+** placement at 0x7981B0 scales both offsets by (2, 1.25, 1.25). VC6 doubles the shared range with one fadd.
 ** 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order.
 */

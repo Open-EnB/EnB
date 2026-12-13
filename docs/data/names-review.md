@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14482 | 2923 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16084 | 4162 |
+| 2 | one namer's description of what it is or does | 14491 | 2923 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16087 | 4161 |
 
 ## For review (score 3 and below)
 
@@ -2545,8 +2545,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7AAED0` | `app/client/galaxy_map_render.cpp:563` | untagged neutral name |
 | 1 | `Unknown_7A83D0` | `app/client/galaxy_map_render.cpp:720` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/galaxy_map_render.cpp:803` | untagged neutral name |
-| 1 | `Unknown_7A5400` | `app/client/galaxy_map_render.cpp:894` | untagged neutral name |
-| 1 | `Unknown_7A9500` | `app/client/galaxy_map_render.cpp:913` | untagged neutral name |
+| 1 | `Unknown_7A5400` | `app/client/galaxy_map_render.cpp:889` | untagged neutral name |
+| 1 | `Unknown_7A9500` | `app/client/galaxy_map_render.cpp:907` | untagged neutral name |
 | 1 | `Unknown_7AAB60` | `app/client/galaxy_map_render.cpp:955` | untagged neutral name |
 | 1 | `Unknown_7A97A0` | `app/client/galaxy_map_render.cpp:956` | untagged neutral name |
 | 1 | `Unknown_7ACEF0` | `app/client/galaxy_map_render.cpp:968` | untagged neutral name |
@@ -12292,8 +12292,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_2C` | `app/client/unknown_7979a0.cpp:86` | untagged neutral name |
 | 1 | `Unknown_7987F0` | `app/client/unknown_7979a0.cpp:94` | untagged neutral name |
 | 1 | `Unknown_798570` | `app/client/unknown_7979a0.cpp:110` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/unknown_7979a0.cpp:182` | untagged neutral name |
-| 1 | `Unknown_82ECB0` | `app/client/unknown_7979a0.cpp:204` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/unknown_7979a0.cpp:181` | untagged neutral name |
+| 1 | `one` | `app/client/unknown_7979a0.cpp:195` | neutral: camera offset |
+| 1 | `two` | `app/client/unknown_7979a0.cpp:198` | neutral: camera offset |
+| 1 | `Unknown_82ECB0` | `app/client/unknown_7979a0.cpp:203` | untagged neutral name |
 | 1 | `unknown_7979a0.h` | `app/client/unknown_7979a0.h:3` | PROVISIONAL (D137) |
 | 1 | `Unknown_08` | `app/client/unknown_7979a0.h:32` | untagged neutral name |
 | 1 | `Unknown_7981B0` | `app/client/unknown_7979a0.h:34` | untagged neutral name |
@@ -12608,10 +12610,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `DialogBoxInterface::Unknown_5898F0` | `app/client/unknown_msgbox.cpp:446` | neutral |
 | 1 | `unknown_msgbox.h` | `app/client/unknown_msgbox.h:3` | named after unknown_msgbox.cpp, whose name is provisional |
 | 1 | `Unknown_790940` | `app/client/unknown_personality_manager.cpp:31` | untagged neutral name |
-| 1 | `Unknown_BE8570` | `app/client/unknown_phoneme.cpp:57` | neutral (D10) |
+| 1 | `Unknown_BE8570` | `app/client/unknown_phoneme.cpp:57` | neutral: provisional (D10) |
 | 1 | `Unknown_791310Class` | `app/client/unknown_phoneme.cpp:66` | untagged neutral name |
 | 1 | `count` | `app/client/unknown_phoneme.cpp:74` | neutral |
 | 1 | `Unknown_7917B0` | `app/client/unknown_phoneme.cpp:100` | untagged neutral name |
+| 1 | `i` | `app/client/unknown_phoneme.cpp:208` | neutral: group counter |
 | 1 | `next` | `app/client/unknown_phoneme.cpp:397` | neutral |
 | 1 | `unknown_robj_hash.h` | `app/client/unknown_robj_hash.h:4` | ours (D137 interim): no client file holds it alone |
 | 1 | `Unknown0C` | `app/client/unknown_screenfade.cpp:17` | untagged neutral name |
@@ -18518,9 +18521,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `data` | `app/client/galaxy_map_render.cpp:33` | builder: parameter of New_Item |
 | 2 | `New_Item` | `app/client/galaxy_map_render.cpp:34` | builder: as the other overloads |
 | 2 | `data` | `app/client/galaxy_map_render.cpp:34` | builder: parameter of New_Item |
-| 2 | `scene` | `app/client/galaxy_map_render.cpp:885` | builder: sector loop's scene reference |
-| 2 | `attached` | `app/client/galaxy_map_render.cpp:894` | builder |
-| 2 | `item` | `app/client/galaxy_map_render.cpp:909` | builder |
+| 2 | `data` | `app/client/galaxy_map_render.cpp:172` | builder: map data for this item |
+| 2 | `systems` | `app/client/galaxy_map_render.cpp:872` | builder: system iterator |
+| 2 | `render` | `app/client/galaxy_map_render.cpp:874` | builder: system render item |
+| 2 | `created` | `app/client/galaxy_map_render.cpp:875` | builder: true for a new system |
+| 2 | `sectors` | `app/client/galaxy_map_render.cpp:881` | builder: sector iterator |
+| 2 | `render` | `app/client/galaxy_map_render.cpp:883` | builder: sector render item |
+| 2 | `created` | `app/client/galaxy_map_render.cpp:884` | builder: true for a new sector |
+| 2 | `gates` | `app/client/galaxy_map_render.cpp:898` | builder: gate iterator |
+| 2 | `render` | `app/client/galaxy_map_render.cpp:900` | builder: gate render item |
+| 2 | `item` | `app/client/galaxy_map_render.cpp:903` | builder |
 | 2 | `GalaxyMapRenderLineClass::Peek_RObj` | `app/client/galaxy_map_render.cpp:1179` | builder: the base's |
 | 2 | `pos` | `app/client/galaxy_map_render.cpp:1410` | builder |
 | 2 | `robj` | `app/client/galaxy_map_render.cpp:1707` | builder: client virtual call at 0x7AD0B3 and the gate's line render object |
@@ -23949,6 +23959,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `index` | `app/client/unknown_personality_manager.cpp:93` | builder: parameter of PersonalityManagerClass::Unknown_790DE0 |
 | 2 | `personality` | `app/client/unknown_personality_manager.cpp:104` | builder |
 | 2 | `personality` | `app/client/unknown_personality_manager.cpp:126` | builder |
+| 2 | `first` | `app/client/unknown_phoneme.cpp:205` | builder: first group for the letter at 0x7917D8 |
+| 2 | `index` | `app/client/unknown_phoneme.cpp:206` | builder: Count reloaded at 0x79181A |
 | 2 | `Set` | `app/client/unknown_screenfade.cpp:11` | what it does |
 | 2 | `Rate` | `app/client/unknown_screenfade.cpp:16` | what it holds |
 | 2 | `Red` | `app/client/unknown_screenfade.cpp:44` | Set_Screen_Fade_Color's first (0x7FFA30) |
@@ -34754,7 +34766,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `PhonemeGroups` | `app/client/unknown_phoneme.cpp:18` | agree qwen+sonnet; was Unknown_B9DAB8: neutral (D10) |
 | 3 | `Compare_Phoneme_Groups` | `app/client/unknown_phoneme.cpp:60` | agree qwen+sonnet; was Unknown_7913B0: neutral (D10) |
 | 3 | `group` | `app/client/unknown_phoneme.cpp:70` | agree qwen+sonnet: neutral |
-| 3 | `original` | `app/client/unknown_phoneme.cpp:202` | agree qwen+sonnet: neutral; unused formal, pointer type inferred from client 0x791486 argument |
+| 3 | `original` | `app/client/unknown_phoneme.cpp:201` | agree qwen+sonnet: neutral; unused formal, pointer type inferred from client 0x791486 argument |
 | 3 | `group` | `app/client/unknown_phoneme.cpp:207` | agree qwen+sonnet |
 | 3 | `ScreenFadeValueClass` | `app/client/unknown_screenfade.cpp:7` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Update` | `app/client/unknown_screenfade.cpp:12` | agree qwen+sonnet: what it does |
