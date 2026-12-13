@@ -2008,9 +2008,9 @@ void CockpitInterface::Unknown_5845A0()
 	if (style) {
 		FontSys *font;
 		if (WarpButton->Is_Enabled()) {
-			(font = style.Peek())->Unknown2F4[2] = 1.0f;
+			(font = style.Peek())->ScaleRotationAlpha[2] = 1.0f;
 		} else {
-			(font = style.Peek())->Unknown2F4[2] = 0.5f;
+			(font = style.Peek())->ScaleRotationAlpha[2] = 0.5f;
 		}
 		font->Unknown4C5 = false;
 	}

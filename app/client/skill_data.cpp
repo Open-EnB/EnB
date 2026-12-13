@@ -145,7 +145,7 @@ bool SkillDataClass::Unknown_18()
 // 0x6A4F40
 bool SkillDataClass::Unknown_20()
 {
-	if (!Unknown40.empty()) {
+	if (!ShownSlots.empty()) {
 		return(false);
 	}
 	SlotDataClass::Clear_Data();
@@ -157,12 +157,12 @@ bool SkillDataClass::Unknown_20()
 		SkillLevelAvailabilityStruct &available = Skills.Get_Availability(skill);
 		int index;  // NAME 2 builder
 		if (available.Qualification != CLASS_QUALIFICATION_NOT_FOUND && available.Qualification != CLASS_QUALIFICATION_NOT_AVAILABLE) {
-			index = Unknown40.size();
-			Unknown30.push_back(index);
-			Unknown40.push_back(skill);
+			index = ShownSlots.size();
+			ShownIndices.push_back(index);
+			ShownSlots.push_back(skill);
 		} else {
 			index = -1;
-			Unknown30.push_back(index);
+			ShownIndices.push_back(index);
 		}
 	}
 	return(true);

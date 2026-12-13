@@ -2,7 +2,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
-#include <deque>
+#include <stack>
 #include "wwdebug.h"
 #include "wwmemlog.h"
 #include "..\shared\g_assert.h"
@@ -20,7 +20,7 @@ struct DbgStepStruct {			// NAME 3 agree qwen+sonnet: a step of the step log, 0x
 	int Depth;					// +0x58 Step_Depth at Begin_Step
 };
 
-struct DbgStepDeque : public std::deque<DbgStepStruct> { DbgStepDeque(const std::allocator<DbgStepStruct> &alloc = std::allocator<DbgStepStruct>()); static DbgStepDeque Steps; }; DbgStepDeque DbgStepDeque::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1; notes)  // NAME 3 agree qwen+sonnet [Steps, DbgStepDeque, alloc]: Begin_Step pushes, End_Step pops / the wrapper
+struct DbgStepLog { static std::stack<DbgStepStruct> Steps; }; std::stack<DbgStepStruct> DbgStepLog::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1: a class static member; notes)  // NAME 3 agree qwen+sonnet [Steps]: Begin_Step pushes, End_Step pops  // NAME 1 neutral [DbgStepLog]: the holder of the class static member, its name not known; was DbgStepDeque
 static bool Timing = true;					// 0xB761D8  // NAME 3 agree qwen+sonnet: End_Step prints the milliseconds
 static int Step_Depth;					// 0xBE59C4, cleared by Unknown_509E70	// NAME 3 agree qwen+sonnet; was Unknown_BE59C4
 
@@ -151,7 +151,7 @@ void Unknown_Debug_Begin_Step(const char *buf)
 	}
 	step.End = 0;
 	step.Depth = Step_Depth;
-	DbgStepDeque::Steps.push_back(step);
+	DbgStepLog::Steps.push(step);
 }
 
 
@@ -160,8 +160,8 @@ void Unknown_Debug_Begin_Step(const char *buf)
 void Debug_End_Step(const char *buf)
 {
 	G_ASSERT(buf);
-	DbgStepStruct step = DbgStepDeque::Steps.back();
-	DbgStepDeque::Steps.pop_back();
+	DbgStepStruct step = DbgStepLog::Steps.top();	// NAME 2 builder [step 2]: the step End_Step closes
+	DbgStepLog::Steps.pop();
 	if (Timing) {
 		step.End = Get_Milliseconds();
 	}
@@ -176,23 +176,23 @@ void Unknown_50A540()  // NAME 1 neutral: empty, no caller, no data reference (i
 {
 }
 
-DbgStepDeque::DbgStepDeque(const std::allocator<DbgStepStruct> &alloc) : std::deque<DbgStepStruct>(alloc) {}  // NAME 2 builder [DbgStepDeque, alloc]: out-of-line ctor
+
 
 /*
 ** Notes (D25: the client's assert lines 36, 40/43/46, 128, 142 and 162 hold through the layout above).
 **
 ** The file is e:\build\beta\G\app\dbgmgr\dbgmgr.cpp: every assert and reporter call of 0x509C40-0x50A1E0 names it.
-** Its functions in client order: the static deque's initializer 0x509AD0 and atexit destructor 0x509B00 (compiler
-** generated), the wrapper's implicit destructor 0x509B30, WWDebug's message handler 0x509C10, the output 0x509C40
+** Its functions in client order: the static stack's initializer 0x509AD0 and atexit destructor 0x509B00 (compiler
+** generated), std::stack's implicit destructor 0x509B30, WWDebug's message handler 0x509C10, the output 0x509C40
 ** (reporter by WWDebug type, then OutputDebugString of an empty 80-byte prefix, the text and a newline), the print forms
 ** 0x509D50 / 0x509DC0 / 0x509E30, the empty 0x509E50, the start 0x509E70 (installs 0x509C10, prints
 ** "Earth and Beyond"), the end 0x509EB0 (asserts the memory log's counts, then WWMemoryLogClass::Release_Log),
 ** WinMain's step log 0x509EF0 / 0x50A1E0, the empty 0x50A540 (its own thunk 0x4153E3, no caller, no name
-** the thunk order confirms: Unknown_50A540), then the wrapper's constructor 0x50A560 and the deque's out-of-line members
+** the thunk order confirms: Unknown_50A540), then std::stack's constructor 0x50A560 and the deque's out-of-line members
 ** 0x50A5A0-0x50A810. Steps' initialiser calls the constructor out of line with an allocator temporary (ret 4) and
-** its atexit stub is guarded (0xBE59C0 bit 1) and tail-jumps to the out-of-line destructor: a class over the deque
-** (workflow 3.1.2) held as a class static member, not a file static (whose stub is unguarded). DbgStepDeque and
-** its holding Steps as its own member are provisional: the client names neither class.
+** its atexit stub is guarded (0xBE59C0 bit 1) and tail-jumps to the out-of-line destructor: std::stack's explicit
+** allocator constructor, held as a class static member (a file static or a global gives an unguarded stub). The
+** holder DbgStepLog is provisional: the client names no class here.
 **
 ** 0x509EB0's assert text is 'Get_Allocate_Count() == Get_Free_Count()' with no class, and it calls the protected
 ** WWMemoryLogClass::Release_Log: E&B's code probably sat in a WWMemoryLogClass-derived scope. The forwarders above

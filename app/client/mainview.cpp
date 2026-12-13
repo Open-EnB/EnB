@@ -21,7 +21,7 @@
 #include "ui_group.h"
 #include "ui_buff.h"
 #include <stdio.h>
-#include "..\..\wwaudio\Sound3D.h"	// Sound3DClass::_UnknownDopplerFlag (0xC404F8): 0x514480 copies 'Doppler_Enabled' to it
+#include "..\..\wwaudio\Sound3D.h"	// Sound3DClass::_DopplerEnabled (0xC404F8): 0x514480 copies 'Doppler_Enabled' to it
 #include "enbscene.h"	// the +0x10C scene (0x75ECF0, 0xF4 bytes)
 #include "ui_starmap.h"	// StarmapInterface, the PDA's +0xA8 object (0x512A00 calls its Get_Starmap_PIP)
 #include "..\shared\auth_product.h"
@@ -2313,7 +2313,7 @@ void MainViewClass::Unknown_514480()
 		GraphicsTextureSize = texture_size;
 		GraphicsChanged = true;
 	}
-	Sound3DClass::_UnknownDopplerFlag = OptionManagerClass::Instance->Get_Bool("Doppler_Enabled");
+	Sound3DClass::_DopplerEnabled = OptionManagerClass::Instance->Get_Bool("Doppler_Enabled");
 }
 
 // 0x5146A0: reloads the Graphics_* options, marks both flags dirty and applies them

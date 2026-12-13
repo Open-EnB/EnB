@@ -218,7 +218,7 @@ void AvatarDialogInterface::Select_Answer(int answer)
 {
 	Answer = answer;
 	for (int i = 0; i < NUM_ANSWERS; i++) {
-		Buttons[i + 5]->Unknown34->Change_Text("", 0);
+		Buttons[i + 5]->FontStyle->Change_Text("", 0);
 		Buttons[i + 5]->Enable(false);
 		Buttons[i + 5]->RObj->Set_Hidden(true);
 	}

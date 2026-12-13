@@ -513,11 +513,11 @@ void ClassSelectInterface::Unknown_576270()
 {
 	for (int i = 0; i < 8; i++) {
 		if (SliderValue + i < (int)Descriptions.size()) {
-			((RenderObjGadgetClass *)SkillGadgets[i])->Unknown34->Change_Text(Descriptions[SliderValue + i].c_str(), 0);
+			((RenderObjGadgetClass *)SkillGadgets[i])->FontStyle->Change_Text(Descriptions[SliderValue + i].c_str(), 0);
 			SkillGadgets[i]->Set_ToolTip(SkillDescriptions[SliderValue + i].c_str());
 			SkillGadgets[i]->Unknown2C_06 = 0;
 		} else {
-			((RenderObjGadgetClass *)SkillGadgets[i])->Unknown34->Change_Text("", 0);
+			((RenderObjGadgetClass *)SkillGadgets[i])->FontStyle->Change_Text("", 0);
 			SkillGadgets[i]->Set_ToolTip("");
 			SkillGadgets[i]->Unknown2C_06 = 0;
 		}

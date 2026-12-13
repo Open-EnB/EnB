@@ -86,7 +86,7 @@
 
 // The names of the window's texts (0xB81868)
 static unsigned int MaxFilterRequests = 9;					// NAME 3 agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed
-static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// device (D302): interim-forwarder, holds 0x5AF9D0 0x5AF980 0x5AF9B0 0x5B5FF0 0x5B6FD0 0x5B71A0 (= 5.0f, (__int64)5.0 and 5i64 fold to static data: the $E and the five initialisers after it move, DV1)	// NAME 1 neutral [Unknown_BE5C20]: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)	// NAME 1 neutral [Unknown_Filter_Seconds]: the initialiser's interim forwarder
+static SecondsClass FilterDelay(5);						// 0xBE5C20: the time before a filter request is given back (initialised at run time by its inline constructor, 0x5AF9D0; 0x5B1230 turns the seconds into milliseconds, times 1000)	// NAME 2 builder; was Unknown_BE5C20 (with the interim forwarder Unknown_Filter_Seconds)
 static const char *Unknown_B81840[] = { "item", "cat", "sub", "not used" };	// NAME 1: neutral (D10)
 static const float NoQuality = -1.0f;					// 0xAF2D14: the quality sliders' "no value" (0x5B4B10 compares with it three times, read from .rdata)  // NAME 2 builder
 static const float Unknown_AF2D18 = 1.0f;				// NAME 1: neutral (D10): what 0x5B3A70 stores (read from .rdata)
@@ -535,7 +535,7 @@ slider:
 	}
 	DurationClass now = Client->Get_Time();	// NAME 2 builder: current client time
 	if (now.Time > NextFilterTime.Time && FilterRequestCount > 0) {
-		NextFilterTime = DurationClass(Unknown_BE5C20 * 1000 + now.Time);
+		NextFilterTime = DurationClass(FilterDelay.Time * 1000 + now.Time);
 		if (--FilterRequestCount < MaxFilterRequests) {
 			Enable_Filter_Buttons();
 		}
@@ -1062,7 +1062,7 @@ void ManufacturingInterface::Start_Manufacture()
 		}
 		Unknown0CC[6]->Enable(false);
 		FontSys *style = TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());
-		style->Unknown2F4[2] = 0.33f;
+		style->ScaleRotationAlpha[2] = 0.33f;
 		style->Unknown4C5 = false;
 	}
 }

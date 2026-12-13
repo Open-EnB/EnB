@@ -196,7 +196,7 @@ void GroupOptionsInterface::Update_Render()
 		LastAvatarID = avatar->Get_Game_ID();
 	}
 	if (!GroupFindWindow->Is_Active()) {
-		((RenderObjGadgetClass *)Buttons[2])->Unknown34->Change_Text(Find_Button_Texts[0], 0);
+		((RenderObjGadgetClass *)Buttons[2])->FontStyle->Change_Text(Find_Button_Texts[0], 0);
 		GadgetClass::Set_Tooltip(Buttons[2], "UI_FIND_LEAVE", "AVAILABLE_RECRUITS");
 	}
 }
@@ -215,7 +215,7 @@ bool GroupOptionsInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0A0 = !Unknown0A0;
 			Client->Send_Packet(&OptionPacketClass(Client->Get_Avatar_ID(), 0, Unknown0A0));
-			((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
+			((RenderObjGadgetClass *)Buttons[1])->FontStyle->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
 			if (Unknown0A0) {
 				GadgetClass::Set_Tooltip(Buttons[1], "UI_FIND_LEAVE", "STOP_LOOKING");
 			} else {
@@ -229,7 +229,7 @@ bool GroupOptionsInterface::Process_Input(int key)
 			} else {
 				Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 16, Client->AvatarID, 0));
 				GroupFindWindow->Activate();
-				((RenderObjGadgetClass *)Buttons[2])->Unknown34->Change_Text(Find_Button_Texts[1], 0);
+				((RenderObjGadgetClass *)Buttons[2])->FontStyle->Change_Text(Find_Button_Texts[1], 0);
 				GadgetClass::Set_Tooltip(Buttons[2], "UI_FIND_LEAVE", "CLOSE_LIST");
 			}
 			return(true);
@@ -415,7 +415,7 @@ void GroupOptionsInterface::Update_From_Group_Info()
 	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>((AuxDataClass *)sclient->AuxData, "GroupInfo");	// NAME 2 builder: the GroupInfo field when set
 	if (group) {
 		Unknown0A0 = group->LookingForGroup.Get_Value();
-		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
+		((RenderObjGadgetClass *)Buttons[1])->FontStyle->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
 		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Get_Value());
 		CheckButtons[1]->Set_Checked(group->ForceAutoSplit.Get_Value());
 		CheckButtons[2]->Set_Checked(group->RestrictedLootingRights.Get_Value());

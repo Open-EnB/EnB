@@ -222,7 +222,7 @@ void TradeInterface::One_Time()
 		if (tutorial) {
 			tutorial->Set_Hidden(true);
 		}
-		UIMeshBttnClass *sort = Unknown0D4[11]; if (sort) { bool by_name = OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name"); FontSys *text = sort->Unknown34; if (by_name) { text->Change_Text("Price sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_PRICE"); } else { text->Change_Text("Name sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_NAME"); } }  // NAME 2 builder [sort 2, by_name 2, text 2]: the sort set-up of 0x653A80 in place: the client copy loads the font after Get_Bool and shares the Set_Tooltip tail, unlike 0x653A80 (F2, measured)
+		UIMeshBttnClass *sort = Unknown0D4[11]; if (sort) { bool by_name = OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name"); FontSys *text = sort->FontStyle; if (by_name) { text->Change_Text("Price sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_PRICE"); } else { text->Change_Text("Name sort", 0); GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_NAME"); } }  // NAME 2 builder [sort 2, by_name 2, text 2]: the sort set-up of 0x653A80 in place: the client copy loads the font after Get_Bool and shares the Set_Tooltip tail, unlike 0x653A80 (F2, measured)
 	} else {
 		InterfaceMesh.Clear();
 		InterfaceMesh = NULL;
@@ -676,7 +676,7 @@ void TradeInterface::Update_Category_Buttons()
 
 
 
-		FontSys *font = bttn->Unknown34;
+		FontSys *font = bttn->FontStyle;	// NAME 2 builder [font 2]: the button's text
 		FAIL_IF(!font) continue;
 		font->Change_Text(Trade_Category_Names[Unknown120[i]], 0);
 		font->Set_Has_Focus(selected);
@@ -977,11 +977,11 @@ void TradeInterface::Update_Sort_Button()
 	UIMeshBttnClass *sort = Unknown0D4[11];  // NAME 2 builder
 	if (sort) {
 		if (OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name")) {
-			sort->Unknown34->Change_Text("Price sort", 0);
+			sort->FontStyle->Change_Text("Price sort", 0);
 			GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_PRICE");
 			return;
 		}
-		sort->Unknown34->Change_Text("Name sort", 0);
+		sort->FontStyle->Change_Text("Name sort", 0);
 		GadgetClass::Set_Tooltip(sort, "UI_TRADE", "SORT_NAME");
 	}
 }
