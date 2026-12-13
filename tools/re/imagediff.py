@@ -8,7 +8,7 @@ are set. The second, masked figure leaves out what no build can give, Net-7's UR
 against retail (249f8524) and EA's client. The third figure (D318) is the masked one without lane A as well
 (lanes.py, the split imageresidue.py prints): the thunk table 0x401000-0x429630 and every byte of a reference into it,
 left out of the equal bytes and of the total. Those wait on the function names, not on the build. When the exe was
-linked in two stages (link1.log beside it), the report says whether stage 2 was an incremental link. The default client is EA's (clientimage.IMAGE_CLIENT, ClientPOC_EA): the
+linked in two stages (link1.log beside it), the report says whether stage 2 was an incremental link (link_state). The default client is EA's (clientimage.IMAGE_CLIENT, ClientPOC_EA): the
 source holds EA's URL and host strings (the user, 2026-12-10), so the plain figure counts them; --client for the other.
 
     python tools/re/imagediff.py                    compare build/programs/client/client.exe (as it stands)
@@ -148,7 +148,10 @@ def lane_bytes(client, ours, rvas):
     return count, equal
 
 
-# LINK 6.00's words for a link that did not update the .ilk's image (seen with /nologo too: LNK6004, LNK4076).
+# LINK 6.00's words for a link that did not update the .ilk's image (LNK6004, LNK4076). Most of its reasons for a
+# full link print nothing (synthetic VC6 links 2026-12-13: a .bss change, .data growth and used-up padding), so the
+# stamps decide: an incremental update rewrites the file header's TimeDateStamp and keeps the debug entry's (retail:
+# 2004-03-17 over 2004-02-05), a full link rewrites both.
 FULL_LINK = re.compile(r'performing (?:a )?full (?:re)?link|linking nonincrementally', re.I)
 
 
@@ -157,18 +160,48 @@ def full_link(log):
     return next((line.strip() for line in log.splitlines() if FULL_LINK.search(line)), None)
 
 
+def link_stamps(path):
+    """(the file header's TimeDateStamp, the debug directory entry's or None)."""
+    img = Image(path)
+    rva, size = img.fields.get('dir debug', (0, 0))
+    debug = struct.unpack('<I', img.at_rva(rva + 4, 4)[0])[0] if size else None
+    return img.fields['TimeDateStamp'], debug
+
+
+def link_line(link):
+    """The report's line for link_state's result."""
+    words = {'incremental': 'incremental', 'full': 'a FULL link, not an incremental update', 'unknown': 'unknown'}
+    return f"link     two-stage, stage 2 {words[link['stage2']]}" + (f": {link['why']}" if link['why'] else '')
+
+
 def link_state(exe):
-    """A two-stage link's outcome, from the logs build.py leaves beside the exe (link1.log: stage 1, link.log:
-    stage 2); None for any other exe."""
+    """A two-stage link's outcome, from what build.py leaves beside the exe (link1.log and stage1.exe: stage 1,
+    link.log: stage 2); None for any other exe. stage2: 'incremental', 'full', or 'unknown' when neither the stamps
+    nor the log can tell; why: what says it was not incremental."""
     d = os.path.dirname(os.path.abspath(exe))
     if not os.path.exists(os.path.join(d, 'link1.log')):
         return None
-    try:
-        with open(os.path.join(d, 'link.log'), encoding='latin-1') as f:
-            why = full_link(f.read())
-    except OSError:
-        return None
-    return {'stages': 2, 'stage2': 'full' if why else 'incremental', 'why': why}
+
+    def state(stage2, why=None):
+        return {'stages': 2, 'stage2': stage2, 'why': why}
+
+    log, first = os.path.join(d, 'link.log'), os.path.join(d, 'stage1.exe')
+    if os.path.exists(log):
+        with open(log, encoding='latin-1') as f:
+            said = full_link(f.read())
+        if said:
+            return state('full', said)
+    if not os.path.exists(first) or not os.path.exists(exe):
+        return state('unknown', 'no stage1.exe beside the exe')
+    (_, was), (header, debug) = link_stamps(first), link_stamps(exe)
+    if was is None or debug is None:
+        return state('unknown', 'no debug entry')
+    if debug != was:
+        return state('full', f"the debug entry's stamp was rewritten (stage 1 {was:08X}, stage 2 {debug:08X})")
+    if header == was:
+        return state('unknown', 'both links carry one stamp (the same second)')
+    return state('incremental')
+
 
 
 Section = collections.namedtuple('Section', 'name rva vsize raw rsize flags')
@@ -460,8 +493,7 @@ def main():
           f"without lane A: {lane_n:,} more bytes, the thunk table (0x{lanes.THUNKS[0]:X}-0x{lanes.CODE_START:X}) and "
           f"the references into it{full}")
     if link:
-        print('link     two-stage, stage 2 ' + (f"a FULL link, not an incremental update: {link['why']}"
-                                               if full else 'incremental'))
+        print(link_line(link))
     bad = [(k, x, y) for k, x, y, same in rows if not same]
     print(f'headers  {head_equal:,} of {hn:,} bytes equal; {len(bad)} of {len(rows)} fields differ'
           + (' (headers.tsv):' if bad else ''))

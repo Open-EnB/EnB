@@ -109,8 +109,7 @@ def figure_lines(s, prev):
     out = [line('raw', s, prev), line('masked', s['masked'], (prev or {}).get('masked')),
            line('no-thunk', s['nothunk'], (prev or {}).get('nothunk'))]
     if link:
-        out.append('link     two-stage, stage 2 ' + (f"a FULL link, not an incremental update: {link['why']}"
-                                                    if full else 'incremental'))
+        out.append(imagediff.link_line(link))
     return out
 
 

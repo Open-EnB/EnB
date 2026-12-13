@@ -54,22 +54,49 @@ class LaneA(unittest.TestCase):
         self.assertEqual(got, (4, 2))
 
 
+def pe(header, debug):
+    """The smallest PE32 Image reads: one section holding a debug directory entry."""
+    d = bytearray(0x600)
+    d[:2] = b'MZ'
+    struct.pack_into('<I', d, 0x3C, 0x80)
+    d[0x80:0x84] = b'PE\0\0'
+    struct.pack_into('<HHIIIHH', d, 0x84, 0x14C, 1, header, 0, 0, 224, 0x102)
+    opt = 0x84 + 20
+    struct.pack_into('<I', d, opt + 92, 16)                    # NumberOfRvaAndSizes
+    struct.pack_into('<II', d, opt + 96 + 8 * 6, 0x1000, 28)   # the debug directory
+    struct.pack_into('<8sIIII', d, opt + 224, b'.rdata', 0x200, 0x1000, 0x200, 0x400)
+    struct.pack_into('<I', d, 0x400 + 4, debug)
+    return bytes(d)
+
+
 class Link(unittest.TestCase):
     FULL = 'LINK : LNK6004: t.exe not found or not built by the last incremental link; performing full link'
     BAD = 'LINK : warning LNK4076: invalid incremental status file "t.ilk"; linking nonincrementally'
 
-    def state(self, **logs):
+    def state(self, exe=None, first=None, **logs):
         with tempfile.TemporaryDirectory() as d:
             for name, text in logs.items():
                 with open(os.path.join(d, name + '.log'), 'w') as f:
                     f.write(text)
-            return imagediff.link_state(os.path.join(d, 'client-exact.exe'))
+            for name, stamps in (('client-exact.exe', exe), ('stage1.exe', first)):
+                if stamps:
+                    with open(os.path.join(d, name), 'wb') as f:
+                        f.write(pe(*stamps))
+            got = imagediff.link_state(os.path.join(d, 'client-exact.exe'))
+        return got and (got['stage2'], got['why'])
 
-    def test_states(self):
+    def test_stamps(self):
+        logs = {'link1': '', 'link': ''}
+        self.assertEqual(self.state(exe=(20, 10), first=(10, 10), **logs), ('incremental', None))
+        stage2, why = self.state(exe=(20, 20), first=(10, 10), **logs)
+        self.assertEqual((stage2, 'stamp was rewritten' in why), ('full', True))
+        self.assertEqual(self.state(exe=(10, 10), first=(10, 10), **logs)[0], 'unknown')    # one second
+        self.assertEqual(self.state(**logs)[0], 'unknown')                                  # no stage1.exe
+
+    def test_log_words(self):
         self.assertIsNone(self.state(link=self.FULL))          # one link: nothing to say
-        self.assertEqual(self.state(link1=self.FULL, link=''), {'stages': 2, 'stage2': 'incremental', 'why': None})
         for line in (self.FULL, self.BAD):
-            self.assertEqual(self.state(link1='', link=line + '\n'), {'stages': 2, 'stage2': 'full', 'why': line})
+            self.assertEqual(self.state(exe=(20, 10), first=(10, 10), link1='', link=line + '\n'), ('full', line))
 
     def test_figure_lines(self):
         fig = {'equal_bytes': 5, 'client_bytes': 10, 'percent': 50.0}
