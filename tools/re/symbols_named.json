@@ -354,14 +354,15 @@
  },
  {
   "address": "0x6DADE0",
-  "symbol": "??1?$hash_map@PAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@U?$hash@PAVInterfaceMemberClass@@@std@@U?$equal_to@PAVInterfaceMemberClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@4@@std@@QAE@XZ",
+  "symbol": "??1?$hash_map@PAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@U?$hash@PAVInterfaceMemberClass@@@std@@U?$equal_to@PAVInterfaceMemberClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@4@@std@@QAE@XZ",
   "evidence": "the static sort list's constructor 0x6DA930 unwinds its InterfaceMap (+0x20, interface_static_sort_list.h) through it: the funclets 0xAC39AA / 0xAC3ABA are `mov ecx, [ebp-N]; add ecx, 0x20; jmp` to it (IS 2026-11-01); thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
-  "replaces": "??1?$hash_map@PAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@U?$hash@PAVInterfaceClass@@@std@@U?$equal_to@PAVInterfaceClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@4@@std@@QAE@XZ"
+  "replaces": "??1?$hash_map@PAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@U?$hash@PAVInterfaceMemberClass@@@std@@U?$equal_to@PAVInterfaceMemberClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@4@@std@@QAE@XZ"
  },
  {
   "address": "0x6DAEB0",
-  "symbol": "??1?$hash_map@PAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@U?$hash@PAVRenderObjClass@@@std@@U?$equal_to@PAVRenderObjClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@4@@std@@QAE@XZ",
-  "evidence": "the static sort list's constructor 0x6DA930 unwinds its RenderObjMap (+0x38, interface_static_sort_list.h) through it: the funclets 0xAC39B5 / 0xAC3AC5 are `mov ecx, [ebp-N]; add ecx, 0x38; jmp` to it (IS 2026-11-01)"
+  "symbol": "??1?$hash_map@PAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@U?$hash@PAVRenderObjClass@@@std@@U?$equal_to@PAVRenderObjClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@4@@std@@QAE@XZ",
+  "evidence": "the static sort list's constructor 0x6DA930 unwinds its RenderObjMap (+0x38, interface_static_sort_list.h) through it: the funclets 0xAC39B5 / 0xAC3AC5 are `mov ecx, [ebp-N]; add ecx, 0x38; jmp` to it (IS 2026-11-01)",
+  "replaces": "??1?$hash_map@PAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@U?$hash@PAVRenderObjClass@@@std@@U?$equal_to@PAVRenderObjClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@4@@std@@QAE@XZ"
  },
  {
   "address": "0x6DAF80",
@@ -31308,87 +31309,87 @@
  },
  {
   "address": "0x6DD120",
-  "symbol": "??1?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@QAE@XZ",
+  "symbol": "??1?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@QAE@XZ",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "??1?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@QAE@XZ"
+  "replaces": "??1?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@QAE@XZ"
  },
  {
   "address": "0x6DD4F0",
-  "symbol": "??0?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE@IABU?$hash@PAVInterfaceMemberClass@@@1@ABU?$equal_to@PAVInterfaceMemberClass@@@1@@Z",
+  "symbol": "??0?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAE@IABU?$hash@PAVInterfaceMemberClass@@@1@ABU?$equal_to@PAVInterfaceMemberClass@@@1@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "??0?$hashtable@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE@IABU?$hash@PAVInterfaceClass@@@1@ABU?$equal_to@PAVInterfaceClass@@@1@@Z"
+  "replaces": "??0?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE@IABU?$hash@PAVInterfaceMemberClass@@@1@ABU?$equal_to@PAVInterfaceMemberClass@@@1@@Z"
  },
  {
   "address": "0x6DD6C0",
-  "symbol": "?find@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@2@ABQAVInterfaceMemberClass@@@Z",
+  "symbol": "?find@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@2@ABQAVInterfaceMemberClass@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?find@?$hashtable@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@2@ABQAVInterfaceClass@@@Z"
+  "replaces": "?find@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@2@ABQAVInterfaceMemberClass@@@Z"
  },
  {
   "address": "0x6DD730",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "??1?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAE@XZ"
+  "replaces": "??1?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x6DE400",
-  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@@2@@std@@QBEIXZ",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?size@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QBEIXZ"
+  "replaces": "?size@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x6DE430",
-  "symbol": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@IABQAU32@@Z",
+  "symbol": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@IABQAU32@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@IABQAU32@@Z"
+  "replaces": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x6DEC70",
-  "symbol": "?find_or_insert@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEAAU?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@ABU32@@Z",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAEAAU?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@ABU32@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?find_or_insert@?$hashtable@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEAAU?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@ABU32@@Z"
+  "replaces": "?find_or_insert@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEAAU?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@ABU32@@Z"
  },
  {
   "address": "0x6DED40",
-  "symbol": "?erase@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@2@@Z",
+  "symbol": "?erase@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@2@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?erase@?$hashtable@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@2@@Z"
+  "replaces": "?erase@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@2@@Z"
  },
  {
   "address": "0x6DEE00",
-  "symbol": "?clear@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXXZ",
+  "symbol": "?clear@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?clear@?$hashtable@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXXZ"
+  "replaces": "?clear@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXXZ"
  },
  {
   "address": "0x6DF160",
-  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@1@ABQAU21@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@1@ABQAU21@@Z"
+  "replaces": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x6DF240",
-  "symbol": "?resize@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXI@Z",
+  "symbol": "?resize@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAEXI@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?resize@?$hashtable@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$select1st@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXI@Z"
+  "replaces": "?resize@?$hashtable@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVInterfaceMemberClass@@U?$hash@PAVInterfaceMemberClass@@@2@U?$select1st@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVInterfaceMemberClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXI@Z"
  },
  {
   "address": "0x6DF7B0",
-  "symbol": "?_Construct@std@@YAXPAU?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@1@ABU21@@Z",
+  "symbol": "?__construct@std@@YAXPAU?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@1@ABU21@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?_Construct@std@@YAXPAU?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@1@ABU21@@Z"
+  "replaces": "?__construct@std@@YAXPAU?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@1@ABU21@@Z"
  },
  {
   "address": "0x6E0E80",
@@ -38984,10 +38985,10 @@
  },
  {
   "address": "0x6DC8F0",
-  "symbol": "?Render@InterfaceRenderClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "symbol": "?Render@InterfaceRenderClass@InterfaceStaticSortListClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
   "evidence": "0x6DB330 passes its RefCountPtr<SimpleSceneClass> reference straight through (no conversion temporary); the method name is not on the thunk order in either type (TO1 2026-12-11)",
   "kind": "function",
-  "replaces": "?Render@InterfaceRenderClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
+  "replaces": "?Render@InterfaceRenderClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
  },
  {
   "address": "0x6DC7C0",
@@ -41382,5 +41383,250 @@
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was DecorationVertexStruct",
   "kind": "function",
   "replaces": "??1?$vector@UDecorationVertexStruct@@V?$allocator@UDecorationVertexStruct@@@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x6DAD10",
+  "symbol": "??_GInterfaceRenderClass@InterfaceStaticSortListClass@@UAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_GInterfaceRenderClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x6DAD40",
+  "symbol": "??1InterfaceRenderClass@InterfaceStaticSortListClass@@UAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1InterfaceRenderClass@@UAE@XZ"
+ },
+ {
+  "address": "0x6DC2F0",
+  "symbol": "??0PIPSceneStruct@@QAE@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@ABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@MI@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??0PIPSceneStruct@@QAE@V?$RefCountPtr@VInterfaceRenderClass@@@@ABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@MI@Z"
+ },
+ {
+  "address": "0x6DC8B0",
+  "symbol": "?Add_To_List@InterfaceRenderClass@InterfaceStaticSortListClass@@UAEXPAVRenderObjClass@@I@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Add_To_List@InterfaceRenderClass@@UAEXPAVRenderObjClass@@I@Z"
+ },
+ {
+  "address": "0x6DCAD0",
+  "symbol": "?Add_PIP@InterfaceRenderClass@InterfaceStaticSortListClass@@QAEXPAUPIPSceneStruct@@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Add_PIP@InterfaceRenderClass@@QAEXPAUPIPSceneStruct@@@Z"
+ },
+ {
+  "address": "0x6DCD50",
+  "symbol": "?Remove_PIP@InterfaceRenderClass@InterfaceStaticSortListClass@@QAEXPAUPIPSceneStruct@@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Remove_PIP@InterfaceRenderClass@@QAEXPAUPIPSceneStruct@@@Z"
+ },
+ {
+  "address": "0x6DCE20",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@PAVInterfaceRenderClass@InterfaceStaticSortListClass@@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VInterfaceRenderClass@@@@PAVInterfaceRenderClass@@@Z"
+ },
+ {
+  "address": "0x6DCE50",
+  "symbol": "??0?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@QAE@ABV0@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??0?$RefCountPtr@VInterfaceRenderClass@@@@QAE@ABV0@@Z"
+ },
+ {
+  "address": "0x6DCE80",
+  "symbol": "??4?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@QAEABV0@ABV0@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??4?$RefCountPtr@VInterfaceRenderClass@@@@QAEABV0@ABV0@@Z"
+ },
+ {
+  "address": "0x6DCED0",
+  "symbol": "??1?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VInterfaceRenderClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x6DCF10",
+  "symbol": "??1?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x6DCF90",
+  "symbol": "??A?$hash_map@PAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@U?$hash@PAVRenderObjClass@@@std@@U?$equal_to@PAVRenderObjClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@4@@std@@QAEAAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@ABQAVRenderObjClass@@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??A?$hash_map@PAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@U?$hash@PAVRenderObjClass@@@std@@U?$equal_to@PAVRenderObjClass@@@4@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@4@@std@@QAEAAV?$RefCountPtr@VInterfaceRenderClass@@@@ABQAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6DD160",
+  "symbol": "??1?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x6DD1A0",
+  "symbol": "?insert@?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@QAEPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@PAV3@ABV3@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?insert@?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@QAEPAV?$RefCountPtr@VInterfaceRenderClass@@@@PAV3@ABV3@@Z"
+ },
+ {
+  "address": "0x6DD3A0",
+  "symbol": "?size@?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@QBEIXZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?size@?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@QBEIXZ"
+ },
+ {
+  "address": "0x6DD3D0",
+  "symbol": "?erase@?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@QAEPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@PAV3@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?erase@?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@QAEPAV?$RefCountPtr@VInterfaceRenderClass@@@@PAV3@@Z"
+ },
+ {
+  "address": "0x6DD4A0",
+  "symbol": "?_Destroy@?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@0@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?_Destroy@?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VInterfaceRenderClass@@@@0@Z"
+ },
+ {
+  "address": "0x6DD770",
+  "symbol": "??0?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAE@IABU?$hash@PAVRenderObjClass@@@1@ABU?$equal_to@PAVRenderObjClass@@@1@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??0?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE@IABU?$hash@PAVRenderObjClass@@@1@ABU?$equal_to@PAVRenderObjClass@@@1@@Z"
+ },
+ {
+  "address": "0x6DD940",
+  "symbol": "?find@?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@2@ABQAVRenderObjClass@@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?find@?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@2@ABQAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6DD9B0",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??1?$vector@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x6DDF60",
+  "symbol": "?insert@?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@QAEXPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@IABV3@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?insert@?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@QAEXPAV?$RefCountPtr@VInterfaceRenderClass@@@@IABV3@@Z"
+ },
+ {
+  "address": "0x6DE370",
+  "symbol": "?_Ucopy@?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@IAEPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@PBV3@0PAV3@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?_Ucopy@?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@IAEPAV?$RefCountPtr@VInterfaceRenderClass@@@@PBV3@0PAV3@@Z"
+ },
+ {
+  "address": "0x6DE3C0",
+  "symbol": "?_Ufill@?$vector@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@IABV3@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?_Ufill@?$vector@V?$RefCountPtr@VInterfaceRenderClass@@@@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VInterfaceRenderClass@@@@IABV3@@Z"
+ },
+ {
+  "address": "0x6DE6D0",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@@2@@std@@QBEIXZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?size@?$vector@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QBEIXZ"
+ },
+ {
+  "address": "0x6DE700",
+  "symbol": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@IABQAU32@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?insert@?$vector@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAEXPAPAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@IABQAU32@@Z"
+ },
+ {
+  "address": "0x6DEE80",
+  "symbol": "?clear@?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?clear@?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXXZ"
+ },
+ {
+  "address": "0x6DF010",
+  "symbol": "?fill@std@@YAXPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@0ABV2@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?fill@std@@YAXPAV?$RefCountPtr@VInterfaceRenderClass@@@@0ABV2@@Z"
+ },
+ {
+  "address": "0x6DF080",
+  "symbol": "?copy_backward@std@@YAPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@PAV2@00@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?copy_backward@std@@YAPAV?$RefCountPtr@VInterfaceRenderClass@@@@PAV2@00@Z"
+ },
+ {
+  "address": "0x6DF130",
+  "symbol": "?_Construct@std@@YAXPAV?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@ABV2@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAV?$RefCountPtr@VInterfaceRenderClass@@@@ABV2@@Z"
+ },
+ {
+  "address": "0x6DF190",
+  "symbol": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@1@ABQAU21@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@1@ABQAU21@@Z"
+ },
+ {
+  "address": "0x6DF1F0",
+  "symbol": "??_G?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@QAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_G?$RefCountPtr@VInterfaceRenderClass@@@@QAEPAXI@Z"
+ },
+ {
+  "address": "0x6DF410",
+  "symbol": "?resize@?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@2@@std@@QAEXI@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "?resize@?$hashtable@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@PAVRenderObjClass@@U?$hash@PAVRenderObjClass@@@2@U?$select1st@U?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@2@U?$equal_to@PAVRenderObjClass@@@2@V?$allocator@V?$RefCountPtr@VInterfaceRenderClass@@@@@2@@std@@QAEXI@Z"
+ },
+ {
+  "address": "0x6DF850",
+  "symbol": "??0?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@@std@@QAE@ABU01@@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??0?$pair@QAVRenderObjClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@QAE@ABU01@@Z"
+ },
+ {
+  "address": "0x6DF880",
+  "symbol": "??_EInterfaceRenderClass@InterfaceStaticSortListClass@@WDCE@AEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
+  "kind": "function",
+  "replaces": "??_EInterfaceRenderClass@@WDCE@AEPAXI@Z"
+ },
+ {
+  "address": "0xAFF304",
+  "symbol": "??_7InterfaceRenderClass@InterfaceStaticSortListClass@@6BDefaultStaticSortListClass@@@",
+  "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass is nested in InterfaceStaticSortListClass in the client (the thunk order)",
+  "kind": "vtable",
+  "replaces": "??_7InterfaceRenderClass@@6BDefaultStaticSortListClass@@@"
  }
 ]

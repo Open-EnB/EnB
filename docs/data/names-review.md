@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4972 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4973 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5994 | 25 |
-| 2 | one namer's description of what it is or does | 14396 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16151 | 4180 |
+| 2 | one namer's description of what it is or does | 14401 | 2924 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16151 | 4178 |
 
 ## For review (score 3 and below)
 
@@ -3344,9 +3344,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `robj` | `app/client/interface_static_sort_list.h:63` | neutral: parameter of Add_To_List |
 | 1 | `robj` | `app/client/interface_static_sort_list.h:73` | neutral: parameter of Add_Render_Object |
 | 1 | `robj` | `app/client/interface_static_sort_list.h:74` | neutral: parameter of Remove_Render_Object |
-| 1 | `Render` | `app/client/interface_static_sort_list.h:106` | neutral: the method name misses the thunk order in either scene type |
-| 1 | `owner` | `app/client/interface_static_sort_list.h:120` | neutral |
-| 1 | `scene` | `app/client/interface_static_sort_list.h:120` | neutral |
+| 1 | `Render` | `app/client/interface_static_sort_list.h:105` | neutral: the method name misses the thunk order in either scene type |
+| 1 | `owner` | `app/client/interface_static_sort_list.h:120` | neutral: parameter of PIPSceneStruct |
+| 1 | `scene` | `app/client/interface_static_sort_list.h:120` | neutral: parameter of PIPSceneStruct |
 | 1 | `camera` | `app/client/interface_static_sort_list.h:121` | neutral |
 | 1 | `poly_budget` | `app/client/interface_static_sort_list.h:121` | neutral |
 | 1 | `sort_level` | `app/client/interface_static_sort_list.h:121` | neutral |
@@ -19233,14 +19233,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scene` | `app/client/interface_static_sort_list.h:76` | builder: parameter of Remove_PIP_Scene |
 | 2 | `robj` | `app/client/interface_static_sort_list.h:77` | builder: parameter of Find_Interface |
 | 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:87` | the asserts' |
-| 2 | `InterfaceRenderClass` | `app/client/interface_static_sort_list.h:92` | the asserts' ui_render |
-| 2 | `InterfaceRenderClass` | `app/client/interface_static_sort_list.h:95` | builder: the asserts' |
-| 2 | `ui` | `app/client/interface_static_sort_list.h:95` | builder: parameter of InterfaceRenderClass |
-| 2 | `index` | `app/client/interface_static_sort_list.h:95` | builder: parameter of InterfaceRenderClass |
-| 2 | `scene` | `app/client/interface_static_sort_list.h:106` | builder: parameter of Render |
-| 2 | `camera` | `app/client/interface_static_sort_list.h:106` | builder: parameter of Render |
-| 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:111` | the asserts' 'find == PIPScenes.end()' |
+| 2 | `InterfaceRenderClass` | `app/client/interface_static_sort_list.h:94` | builder: the asserts' |
+| 2 | `ui` | `app/client/interface_static_sort_list.h:94` | builder: parameter of InterfaceRenderClass |
+| 2 | `index` | `app/client/interface_static_sort_list.h:94` | builder: parameter of InterfaceRenderClass |
+| 2 | `Add_To_List` | `app/client/interface_static_sort_list.h:103` | builder |
+| 2 | `robj` | `app/client/interface_static_sort_list.h:103` | builder: parameter of Add_To_List |
+| 2 | `sort_level` | `app/client/interface_static_sort_list.h:103` | builder: parameter of Add_To_List |
+| 2 | `scene` | `app/client/interface_static_sort_list.h:105` | builder: parameter of Render |
+| 2 | `camera` | `app/client/interface_static_sort_list.h:105` | builder: parameter of Render |
+| 2 | `ps` | `app/client/interface_static_sort_list.h:106` | builder: parameter of Add_PIP |
+| 2 | `ps` | `app/client/interface_static_sort_list.h:107` | builder: parameter of Remove_PIP |
+| 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:110` | the asserts' 'find == PIPScenes.end()' |
 | 2 | `PIPSceneStruct` | `app/client/interface_static_sort_list.h:118` | the asserts' pip_scene |
+| 2 | `PIPSceneStruct` | `app/client/interface_static_sort_list.h:120` | builder: the parameters neutral |
 | 2 | `scene` | `app/client/interface_static_sort_list.h:130` | builder: parameter of Render |
 | 2 | `camera` | `app/client/interface_static_sort_list.h:130` | builder: parameter of Render |
 | 2 | `manager` | `app/client/intrface.cpp:197` | builder |
@@ -31917,12 +31922,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CurrentInterface` | `app/client/interface_static_sort_list.h:79` | agree qwen+sonnet: the asserts' |
 | 3 | `BackInterface` | `app/client/interface_static_sort_list.h:81` | agree qwen+sonnet: neutral (FrontInterface's opposite) |
 | 3 | `LastRenderObj` | `app/client/interface_static_sort_list.h:85` | agree qwen+sonnet: neutral |
-| 3 | `Add_PIP` | `app/client/interface_static_sort_list.h:107` | agree qwen+sonnet: neutral |
-| 3 | `Remove_PIP` | `app/client/interface_static_sort_list.h:108` | agree qwen+sonnet: neutral |
-| 3 | `Interface` | `app/client/interface_static_sort_list.h:110` | agree qwen+sonnet: neutral |
-| 3 | `Index` | `app/client/interface_static_sort_list.h:112` | agree qwen+sonnet: neutral |
-| 3 | `MinSortLevel` | `app/client/interface_static_sort_list.h:113` | agree qwen+sonnet: neutral |
-| 3 | `MaxSortLevel` | `app/client/interface_static_sort_list.h:114` | agree qwen+sonnet: neutral |
+| 3 | `Add_PIP` | `app/client/interface_static_sort_list.h:106` | agree qwen+sonnet: neutral |
+| 3 | `Remove_PIP` | `app/client/interface_static_sort_list.h:107` | agree qwen+sonnet: neutral |
+| 3 | `Interface` | `app/client/interface_static_sort_list.h:109` | agree qwen+sonnet: neutral |
+| 3 | `Index` | `app/client/interface_static_sort_list.h:111` | agree qwen+sonnet: neutral |
+| 3 | `MinSortLevel` | `app/client/interface_static_sort_list.h:112` | agree qwen+sonnet: neutral |
+| 3 | `MaxSortLevel` | `app/client/interface_static_sort_list.h:113` | agree qwen+sonnet: neutral |
 | 3 | `Owner` | `app/client/interface_static_sort_list.h:132` | agree qwen+sonnet: neutral |
 | 3 | `Scene` | `app/client/interface_static_sort_list.h:133` | agree qwen+sonnet: neutral |
 | 3 | `Camera` | `app/client/interface_static_sort_list.h:134` | agree qwen+sonnet: neutral |
@@ -36575,7 +36580,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2704 |
+| thunk confirmed | 2705 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
