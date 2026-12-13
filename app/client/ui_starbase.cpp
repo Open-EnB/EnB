@@ -3008,18 +3008,18 @@ void StarbaseInterface::Unknown_63DFE0()
 
 // (0x63E2B0: the matrix in its own block gives the flag test's own load of the avatar; the position through a Matrix3D copy gives the client's y / z int copies into its Row[1][3] / Row[2][3])
 // 0x63E2B0
-void StarbaseInterface::Unknown_63E2B0()
+void StarbaseInterface::Unknown_63E2B0()	// NAME 1 neutral: sends the own avatar's Starbase_Avatar_Change packet; no thunk name to test (sbaseview.h's declaration)
 {
 	if (!Unknown21C) {
-		int flags = UnknownC0.E;
+		int flags = UnknownC0.E;	// NAME 2 builder: the packet's flags
 		if (UnknownC0.D->Avatar->Unknown2F4) {
 			flags |= 1;
 		}
-		float orient; { Matrix3D tm = UnknownC0.D->Avatar->Unknown330;
+		float orient; { Matrix3D tm = UnknownC0.D->Avatar->Unknown330;	// NAME 2 builder [orient 2, tm 2]: the avatar's heading and transform
 		orient = tm.Get_Z_Rotation(); }
-		Vector3 position = Matrix3D(UnknownC0.D->Avatar->Unknown330).Get_Translation();
+		Vector3 position = Matrix3D(UnknownC0.D->Avatar->Unknown330).Get_Translation();	// NAME 2 builder: the avatar's position
 		SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
-		int room = -1;
+		int room = -1;	// NAME 2 builder: the room sent (-1 outside)
 		if (Room >= 0) {
 			room = Room;
 		}

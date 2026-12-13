@@ -57,7 +57,7 @@ static bool Is_Prime(int number)  // device (D302): inline-helper, holds 0x4ADC5
 
 
 
-static void Create_Table()
+static void Create_Table()	// NAME 2 builder: makes the table on the first PermStringInit (the asserts on lines 63 / 76); inlined, no thunk
 {
 	if (s_Init_Count++ == 0) {
 		G_ASSERT(s_Table == 0);
@@ -79,7 +79,7 @@ static void Create_Table()
 	}
 }
 
-static void Destroy_Table()
+static void Destroy_Table()	// NAME 2 builder: frees the table on the last PermStringInit (the assert on line 85); inlined, no thunk
 {
 	if (--s_Init_Count == 0) {
 		G_ASSERT(s_Table != 0);
@@ -219,12 +219,12 @@ PermStringEntryClass::~PermStringEntryClass()
 	String = 0;
 }
 
-PermStringInit::PermStringInit()
+PermStringInit::PermStringInit()	// NAME 5 thunk confirmed (permstr.h)
 {
 	Create_Table();
 }
 
-PermStringInit::~PermStringInit()
+PermStringInit::~PermStringInit()	// NAME 5 thunk confirmed (permstr.h)
 {
 	Destroy_Table();
 }
