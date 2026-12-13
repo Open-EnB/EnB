@@ -2470,12 +2470,12 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 
 
 
-
-
-
-
-
-
+static inline int Get_Unknown0C_Of(ClientChatEventPacketClass *p) { return p->Unknown0C; }  // NAME 1 neutral [Get_Unknown0C_Of, p]: file-local inline accessor for ClientChatEventPacketClass::Unknown0C (header form hdr_real_lg matches equally; kept file-local to avoid co.cpp/sclient.cpp pad shifts)  // device (D302): inline-helper, holds 0x73F680 0x73B150
+static inline char *Get_Unknown74_Of(ClientChatEventPacketClass *p) { return p->Unknown74; }  // NAME 1 neutral [Get_Unknown74_Of, p]: file-local inline accessor for ClientChatEventPacketClass::Unknown74  // device (D302): inline-helper, holds 0x73F680 0x73B150
+static inline int Get_Unknown78_Of(ClientChatEventPacketClass *p) { return p->Unknown78; }  // NAME 1 neutral [Get_Unknown78_Of, p]: file-local inline accessor for ClientChatEventPacketClass::Unknown78  // device (D302): inline-helper, holds 0x73F680 0x73B150
+static inline GuildInterface *Get_Guild_Of(ChatPanelInterface *p) { return p->UnknownE0; }  // NAME 1 neutral [Get_Guild_Of, p]: file-local inline accessor for ChatPanelInterface::UnknownE0  // device (D302): inline-helper, holds 0x73F680 0x73B150
+static inline int Get_State_Of(RadioListInterface *r) { return r->State; }  // NAME 1 neutral [Get_State_Of, r]: file-local inline accessor for RadioListInterface::State  // device (D302): inline-helper, holds 0x73F680 0x73B150
+static inline ChatPanelInterface *Get_Chat_Panel_Of(SpaceClientClass *s) { return s->ChatPanel.Peek(); }  // NAME 1 neutral [Get_Chat_Panel_Of, s]: file-local inline accessor for SpaceClientClass::ChatPanel  // device (D302): inline-helper, holds 0x73F680 0x73B150
 
 // The chat panel's +0xF8 window FIND_MEMBER 83 reaches through slot +0x90: ui_groupopt.cpp's (0x59AE90 returns it), whose GroupFindWindow is ui_groupfind.cpp's list
 
@@ -2485,14 +2485,14 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 // A group member's status line ('<S>' then the member index 0 / 1, the name up to '`', the status after it) handed to the group window; true when the message was one (the client calls the name's range constructor 0x73F680 out of line: this layer, written in place, inlines it)
 static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy)
 
-// NOT EXACT: inline-budget (masked residue 134, was 287: five snprintf arguments read through their members' inline c_str() in place of the from / text locals, cases 1, 4 (else), 6, 22 and 19 (OH2: 153 -> 134): the client's inline budget (SB2 2026-12-04, IB's argument-position lever); the cases in the client's jump-table target order; the group status parse (the <S>N test, strchr, the name, the group call) as one inline layer returning whether it handled the line: the client calls the name's range constructor 0x73F680 out of line (a missing source layer, workflow 3.1.1) and its copy in case 22 calls _Tidy as the client's (OH2 2026-12-04, 158 -> 153: it replaces the name-and-call layer and its 16 dead reads, which held 0x73F680 but kept case 22's _Tidy inline); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy (on the from line: 287) give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: the 19-22 / 27 snprintf tail (the client's home is case 27's, ours case 22's own through its c_str() sender), case 4's private snprintf tail, the panel test's early d8 / dc loads; OH2 2026-12-04: the five c_str() sites are not the client's reads (it loads the from / text slots there): they stand in for the register choices that stop the client's cross-jumps, and without them 0x73F680 inlines again; case 4's Unknown_74D990 written in both branches is the client's (each branch's own lea before the join at push 3) but tips the frame (a zero register); attempts.py show 0x73B150)
+// NOT EXACT: register-only (explain.py prints stale relocation name Play_Chat_Stream vs Unknown_784B80; actual diff is masked residue 7, regs 2, raw 21, 1606/1606 instructions, 5384/5383 bytes, 28/28 jump table, unwind maps agree, 21/21 snprintf / 0 callgraph rows: 173/177 regions byte-exact; only case 8 else if (e4) r91..r94 spills e4 to eax + stack reload and puts Get_Unknown14() in edi instead of e4 in edi / Get_Unknown14() in ebp, swapping panel/e4 frame slots +0x38/+0x3c; goto guild puts the spill in case 8, if(0)/for-break flips it to case 7, dup_guild fixes both but tail-merges into case 7 and overspends case 27 _Tidy; all five fake c_str() reads removed, d8/dc/e4/e8 moved before channel, case 4 Unknown_74D990+Unknown_750F70 written in both branches restoring the 21st snprintf, six file-local inline accessors match the header-method form hdr_real_lg without shifting co.cpp/sclient.cpp pads; attempts.py show 0x73B150)
 // 0x73B150
 bool ClientChatEventPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ClientChatEventPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
-	if (Unknown0C == 3 && !strnicmp(Unknown44.c_str(), "group", 5)) {
+	if (Get_Unknown0C_Of(this) == 3 && !strnicmp(Unknown44.c_str(), "group", 5)) {
 		if (Group_Status(sclient, Unknown54.c_str())) {
 			return(true);
 		}
@@ -2506,16 +2506,16 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 
 
 
-	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+	ChatPanelInterface *panel = Get_Chat_Panel_Of(sclient);  // NAME 2 builder [panel]: sclient->ChatPanel
 	if (!panel) return(true);
 
 
-	RadioListInterface *e4 = panel->UnknownE4;  // NAME 2 builder
-	RadioAdminInterface *e8 = panel->UnknownE8;  // NAME 2 builder
+	PlayerOptionsInterface *d8 = panel->UnknownD8; FriendsInterface *dc = panel->UnknownDC;  // NAME 2 builder [d8, dc]: the panel members they copy (+0xD8, +0xDC)
+	RadioListInterface *e4 = panel->UnknownE4; RadioAdminInterface *e8 = panel->UnknownE8;  // NAME 2 builder [e4, e8]: the panel members they copy (+0xE4, +0xE8)
 	std::string channel(Unknown44);
 	unsigned pos = channel.find('`');
 	if (pos != std::string::npos) channel.resize(pos);
-	const char *from = Unknown24.c_str(); PlayerOptionsInterface *d8 = panel->UnknownD8; FriendsInterface *dc = panel->UnknownDC;  // NAME 2 builder [from, d8, dc]: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC)
+	const char *from = Unknown24.c_str();  // NAME 2 builder [from]: the sender (Unknown24)
 	const char *name = Unknown14.c_str();
 	const char *target = Unknown34.c_str();
 	const char *chan = channel.c_str();
@@ -2524,7 +2524,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	buffer[0] = 0;
 	switch (Unknown0C) {
 		case 1:
-			_snprintf(buffer, sizeof(buffer), "%s logged in.", Unknown24.c_str());
+			_snprintf(buffer, sizeof(buffer), "%s logged in.", from);
 			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 2:
@@ -2575,29 +2575,29 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				AvatarClass *avatar;
 				ClientObjectClass *object;
 				unsigned id;
-				if (Unknown78 && (object = sclient->Find_Object(name)) != NULL && (avatar = sclient->Unknown_74C840(id = object->GameID)) != NULL) {
-					avatar->Play_Chat_Stream(Unknown74, Unknown78, true);
-					if (sclient->AvatarID == id) return(true);
-					if (sclient->ChatPanel) {
-						sclient->ChatPanel->Unknown_563910(id, false);
+				if (Get_Unknown78_Of(this) && (object = sclient->Find_Object(name)) != NULL && (avatar = sclient->Unknown_74C840(id = object->Get_Game_ID())) != NULL) {
+					avatar->Play_Chat_Stream(Get_Unknown74_Of(this), Get_Unknown78_Of(this), true);
+					if (sclient->Get_Avatar_ID() == id) return(true);
+					if (Get_Chat_Panel_Of(sclient)) {
+						Get_Chat_Panel_Of(sclient)->Unknown_563910(id, false);
 					}
-					if (sclient->AvatarID == id) return(true);
+					if (sclient->Get_Avatar_ID() == id) return(true);
 					if (!avatar->Get_Chat_Stream()->Has_Text()) return(true);
-					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);
+					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text); sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0); sclient->Unknown_750F70(name, 3);
 				} else {
 					panel->Unknown_565D80(Unknown14.c_str());
-					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, Unknown54.c_str());
+					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text); sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0);
+					sclient->Unknown_750F70(name, 3);
 				}
-				sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0);
-				sclient->Unknown_750F70(name, 3);
+
 				SoundLibrary::Play_2D_Sound("private_message_beep", 2);
-				if (sclient->ChatPanel) {
-					sclient->ChatPanel->Unknown_565D80(name);
+				if (Get_Chat_Panel_Of(sclient)) {
+					Get_Chat_Panel_Of(sclient)->Unknown_565D80(name);
 				}
 			}
 			return(true);
 		case 6:
-			_snprintf(buffer, sizeof(buffer), "[system] %s: %s", from, Unknown54.c_str());
+			_snprintf(buffer, sizeof(buffer), "[system] %s: %s", from, text);
 			break;
 		case 7:
 			if (!strnicmp(chan, "Sector", 6)) return(true);
@@ -2618,8 +2618,8 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			}
 		guild:
 			if (!stricmp(chan, "guild")) {
-				if (sclient->Is_Guilded() && sclient->ChatPanel && sclient->ChatPanel->UnknownE0 && sclient->ChatPanel->UnknownE0->Active) {
-					sclient->ChatPanel->UnknownE0->Request_Member_List();
+				if (sclient->Is_Guilded() && Get_Chat_Panel_Of(sclient)) {
+					GuildInterface *guild = Get_Guild_Of(Get_Chat_Panel_Of(sclient)); if (guild && guild->Active) guild->Request_Member_List();  // NAME 2 builder [guild]: the chat panel's guild window (+0xE0)
 				}
 			}
 			return(true);
@@ -2633,7 +2633,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			if (d8) {
 				d8->Unknown_5DA780(Get_Unknown54());
 			}
-			_snprintf(buffer, sizeof(buffer), "%s is now ignoring %s.", from, Unknown54.c_str());
+			_snprintf(buffer, sizeof(buffer), "%s is now ignoring %s.", from, text);
 			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 20:
@@ -2654,7 +2654,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			if (dc) {
 				dc->Remove_Player(Get_Unknown54());
 			}
-			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", Unknown24.c_str(), text);
+			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", from, text);
 			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 27:
@@ -2672,7 +2672,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			_snprintf(buffer, sizeof(buffer), "[%s] %s uninvited %s.", chan, from, text);
 			break;
 		case 16:
-			if (e4 && e4->State == 1) {
+			if (e4 && Get_State_Of(e4) == 1) {
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
@@ -2684,7 +2684,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			_snprintf(buffer, sizeof(buffer), "[%s] %s unbanned %s.", chan, from, text);
 			break;
 		case 18:
-			if (e4 && e4->State == 1) {
+			if (e4 && Get_State_Of(e4) == 1) {
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
