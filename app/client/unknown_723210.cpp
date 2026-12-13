@@ -6,7 +6,7 @@
 #include "sclient.h"
 #include "co.h"
 #include "random.h"
-#include "..\packets\pkrequesttarget.h"
+#include "..\packets\pktarget.h"
 #include "..\packets\pkturn.h"
 #include "..\packets\pktilt.h"
 #include "..\packets\pkmove.h"

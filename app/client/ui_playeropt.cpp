@@ -12,7 +12,7 @@
 #include "fontmanager.h"
 #include "client.h"
 #include "..\input\input.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "co.h"
 #include "gd_robj.h"
 #include "local_interface_sort.h"

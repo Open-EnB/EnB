@@ -18,7 +18,7 @@
 #include "..\fontdatabase.h"	// FontDatabaseClass at 0xBE67B8 (P-H12-3)
 #include "..\..\packets\pkmasterjoin.h"	// opcode 53: 0x8974C0, 0x897650
 #include "..\..\packets\pklogin.h"	// opcode 2: 0x89A740, 0x89A940
-#include "..\..\packets\pkserverredirect.h"	// ClientRedirectPacketClass (opcode 54: factory 0x869790 news 0x18 bytes; vtable 0xB0B6B4)
+#include "..\..\packets\pkredirect.h"	// ClientRedirectPacketClass (opcode 54: factory 0x869790 news 0x18 bytes; vtable 0xB0B6B4)
 // 0x765F80
 ClientTaskClass::ClientTaskClass(const std::string &username, const std::string &password) :
 	Ticket(0),

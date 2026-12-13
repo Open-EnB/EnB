@@ -64,7 +64,7 @@ int LoginPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confi
 **
 **	* Client 0x89A740-0x89AB00 (each object ends with <string>'s guarded static 0xC416FC): LOGIN 2, written
 **	  by hand (builder P9, 2026-10-27): the login ticket (unknown_login_data.h's CharacterTicketClass) through
-**	  PacketClass's Get / Add of its wire interface, a time stamp as pkrequesttime.cpp's, a 0x41-byte name
+**	  PacketClass's Get / Add of its wire interface, a time stamp as pktime.cpp's, a 0x41-byte name
 **	  and an int. The destructor is declared (the client's 0x89A940 stores the class's own vtable first).
 **	* The file name is provisional (no assert names it).
 */

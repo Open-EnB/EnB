@@ -7,7 +7,7 @@
 #include <vector>
 #include "vector3.h"
 #include "..\packets\pkcolorization.h"
-#include "..\packets\pknamedecal.h"
+#include "..\packets\pkdecal.h"
 
 class RenderObjClass;
 class EnvironmentMapManagerClass;

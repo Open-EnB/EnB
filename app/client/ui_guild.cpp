@@ -17,7 +17,7 @@
 #include "fontmanager.h"
 #include "client.h"
 #include "..\input\input.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "gd_robj.h"
 #include "rendobj.h"
 #include "..\audio\soundlib.h"

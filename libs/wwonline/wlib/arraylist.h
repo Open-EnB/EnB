@@ -607,7 +607,7 @@ bit8 ArrayList<T>::getPointer(OUT T **node,sint32 pos) RO
 {
   if ((pos < 0)||(pos >= Entries_))
   {
-    *node=NULL;  // E&B: NULL on a miss (every inlined call: tcpmgr.cpp 0x8BCD10, 0x8BDF80, cordmgr.cpp, unknown_htmlattrib.cpp)
+    *node=NULL;  // E&B: NULL on a miss (every inlined call: tcpmgr.cpp 0x8BCD10, 0x8BDF80, cordmgr.cpp, tagset.cpp)
     return(FALSE);
   }
   *node=&(Vector_[pos]);
@@ -751,7 +751,7 @@ bit8 ArrayList<T>::shrinkVector(void)
 //       growVector(howmany) while Entries_+howmany >= Slots_, memmove, placement new at Vector_+(pos+i), TRUE
 // EnB: Line 609 at the freeze: E&B's ArrayList::getPointer sets *node to NULL on a miss: every inlined call selects 0
 //       for an index out of range (`xor eax, eax`: removeListener 0x8BCD10, getListener 0x8BCE70, getConnection
-//       0x8BDF80, pumpConnections 0x8BE270, cordmgr.cpp, unknown_htmlattrib.cpp's Get / Pop), formerly written at each
+//       0x8BDF80, pumpConnections 0x8BE270, cordmgr.cpp, tagset.cpp's Get / Pop), formerly written at each
 //       call site; pairs unchanged (D66's neutral-fidelity clause)
 // EnB: growVector (line 665 at the freeze): E&B's ArrayList grows by a count: growVector(howmany) makes room for
 //       Entries_+howmany ((Entries_+howmany)*2 slots); TCPMgr's ArrayList<PendingConn>::growVector 0x8BE7A0 is out of

@@ -3,7 +3,7 @@
 #include <string.h>
 #include "ui_group.h"
 #include "client.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "..\packets\pkaction.h"
 #include "..\audio\soundlib.h"
 #include "rendobj.h"
@@ -13,7 +13,7 @@
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\nstrdup.h"
 #include "..\packets\pkcta_request.h"
-#include "..\packets\pkrequesttarget.h"
+#include "..\packets\pktarget.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "ui_power.h"		// UIPowerClass (the members' +0x2C)
 #include "..\shared\auth_product.h"

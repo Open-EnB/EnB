@@ -7,7 +7,7 @@
 #include "gd_uimesh.h"
 #include "rendobj.h"
 #include "..\audio\soundlib.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0
 

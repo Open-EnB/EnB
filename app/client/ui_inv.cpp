@@ -9,7 +9,7 @@
 #include "gadget.h"
 #include "ui_scut_gadgets.h"
 #include "ui_talkt.h"
-#include "..\packets\pkequipuse.h"
+#include "..\packets\pkuseinventory.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"

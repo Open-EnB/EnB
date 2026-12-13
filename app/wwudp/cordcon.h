@@ -104,7 +104,7 @@ struct CordGoAwayPacket	// NAME 2 [CordGoAwayPacket]: what it is
 class CordMessage  // NAME 5 thunk confirmed
 {
 public:
-	CordMessage();				// 0x85BE00 (another object, 0x85AEC0-0x85C600: unknown_cordmsg.cpp)
+	CordMessage();				// 0x85BE00 (another object, 0x85AEC0-0x85C600: cordmsg.cpp)  // NAME 5 thunk confirmed: its class's constructor
 	~CordMessage();			// 0x85BEA0
 	void Free();					// 0x85BEC0: deletes Data and Fragments
 

@@ -86,7 +86,7 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 #include "..\..\..\app\packets\pknotelist.h"
 #include "..\..\..\app\packets\pkmessagechatstream.h"
 #include "..\..\..\app\packets\pkfindmember.h"
-#include "..\..\..\app\packets\pkclientchat.h"
+#include "..\..\..\app\packets\pkchat.h"
 #include "..\..\..\app\packets\pkguildranknamesrequestclient.h"
 #include "..\..\..\app\shared\auxdata\aux_roots_types.h"
 #include "..\..\..\app\client\co_subtypes.h"
@@ -874,7 +874,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 				started++;
 			}
 		} else if (opcode == 52 && next.size() >= 4 + 12) {
-			// CLIENT_SET_TIME (pkrequesttime.cpp: ClientSent, ServerReceived, ServerSent; ClientReceived the clock):
+			// CLIENT_SET_TIME (pktime.cpp: ClientSent, ServerReceived, ServerSent; ClientReceived the clock):
 			// +0x10C0 = ((SR + SS) - (CS + CR)) / 2, +0x10C8 / +0x10D0 cleared, 0xBE71D4 = (CR - CS) - (SS - SR)
 			__int64 cs = *(unsigned *)&next[4], sr = *(unsigned *)&next[8], ss = *(unsigned *)&next[12], cr = Get_Milliseconds();
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
@@ -1182,7 +1182,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 // object's +0x04); SET_TARGET 25 (0x7363E0) calls type 28's 0x70E750; REMOVE 7 deletes both through their destructors.
 static std::vector<unsigned char> Set_Target_Message(int target_id, int object_id)
 {
-	std::vector<unsigned char> p(8, 0);	// TargetID, the object's id (pkrequesttarget.cpp's raw constructor)
+	std::vector<unsigned char> p(8, 0);	// TargetID, the object's id (pktarget.cpp's raw constructor)
 	memcpy(&p[0], &target_id, 4);
 	memcpy(&p[4], &object_id, 4);
 	return(Message_Bytes(25, p));

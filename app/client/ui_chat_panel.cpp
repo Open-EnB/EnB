@@ -9,7 +9,7 @@
 #include "..\audio\soundlib.h"
 #include "rendobj.h"
 #include "option.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "texture.h"
 #include "..\shared\g_assert.h"
 #include "control_keys_manager.h"

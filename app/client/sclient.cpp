@@ -115,7 +115,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // (InterfaceMemberClass, their base, is in intrface.h; pdaint.cpp's PDAInterface in sclient.h: the main view reads the PDA)
 
 #include "camera_manager.h"
-#include "..\packets\pktriggeremote.h"			// TriggerEmotePacketClass (TRIGGER_EMOTE 161): the emotes (0x747C70)
+#include "..\packets\pkemote.h"			// TriggerEmotePacketClass (TRIGGER_EMOTE 161): the emotes (0x747C70)
 
 
 
@@ -726,7 +726,7 @@ void SpaceClientClass::Process_Messages()
 
 
 
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 
 
 

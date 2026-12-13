@@ -48,5 +48,5 @@ int ChatBasicRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAM
 **	  0xC416FC, atexit 0x42B320). Drafted from the client by the packet decoder (tools/re/pkdecode.py,
 **	  pkemit.py): members from the raw message's Get / Build's Add (sizes) and Print (types,
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
-**	* The file name is by convention from its class ChatBasicRequestPacketClass (thunk order) and its place in retail's object order (after pkclientchat), NAME 3; no assert names it.
+**	* The file name is by convention from its class ChatBasicRequestPacketClass (thunk order) and its place in retail's object order (after pkchat), NAME 3; no assert names it.
 */

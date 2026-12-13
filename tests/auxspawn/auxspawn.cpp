@@ -21,14 +21,14 @@
 #include "pkauxdata.h"	// (with app/packets/pk.h: a plain "pk.h" here is wwlib's)
 #include "pkcreate.h"
 #include "pkstart.h"
-#include "pkclientship.h"
-#include "pkclientavatar.h"
+#include "pkship.h"
+#include "pkavatar.h"
 #include "pk_player_object_relationship.h"
 #include "pk_sub_parts.h"
 #include "pkcolorization.h"
-#include "pknamedecal.h"
+#include "pkdecal.h"
 #include "pkserverparameters.h"
-#include "pkunknown_877640.h"	// AVATAR_DESCRIPTION
+#include "pkavatardesc.h"	// AVATAR_DESCRIPTION
 #include "pkupdate.h"
 
 // ------------------------------------------------------------------------- checks
