@@ -2393,6 +2393,9 @@
 "__isnan": [
 "0xA27617"
 ],
+"__itoa": [
+"0xA2ABAE"
+],
 "__makepath": [
 "0xA28C6C"
 ],
@@ -2407,9 +2410,6 @@
 ],
 "__stat": [
 "0xA2AEAD"
-],
-"__strdup": [
-"0xA2BA1C"
 ],
 "__stricmp": [
 "0xA2A9A0"
@@ -2585,9 +2585,6 @@
 "_realloc": [
 "0xA286F5"
 ],
-"_remove": [
-"0xA41DCE"
-],
 "_socket@12": [
 "0x8C1BBE"
 ],
@@ -2599,6 +2596,9 @@
 ],
 "_sscanf": [
 "0xA28059"
+],
+"_stat": [
+"0xA2AEAD"
 ],
 "_strchr": [
 "0xA26EA0"
@@ -2659,6 +2659,9 @@
 ],
 "_toupper": [
 "0xA2850B"
+],
+"_unlink": [
+"0xA41DCE"
 ],
 "_vfprintf": [
 "0xA2ADBA"
