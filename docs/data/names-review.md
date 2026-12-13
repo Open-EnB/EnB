@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14522 | 2923 |
+| 2 | one namer's description of what it is or does | 14523 | 2923 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16082 | 4157 |
 
 ## For review (score 3 and below)
@@ -16171,6 +16171,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Component` | `app/audio/musictheme.h:18` | what it does |
 | 2 | `LevelAvailable` | `app/audio/musictheme.h:24` | the ini's LevelAvailable |
 | 2 | `Race` | `app/audio/musictheme.h:25` | the ini's Race (TERRAN, JENQUAI, PROGEN, OTHER) |
+| 2 | `section_name` | `app/audio/sectorsound.cpp:79` | builder |
 | 2 | `sectorsound.h` | `app/audio/sectorsound.h:5` | sectorsound.cpp is the client's; header name assumed |
 | 2 | `SectorSoundClass` | `app/audio/sectorsound.h:15` | d24: class-from-file (D24) for audio/sectorsound.cpp |
 | 2 | `Reset` | `app/audio/sectorsound.h:28` | as BridgeSoundManagerClass's |
