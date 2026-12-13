@@ -153,11 +153,13 @@ void EmoteDataClass::Unknown_7E6860()
 
 }
 
-// NOT EXACT 0x7E70A0: frame (0 masked rows, 128 raw: 337/337 insns match; client frame is 0x68 vs 0x64 because case 2 keeps c at -0xc apart from angle -8; attempts.py show 0x7E70A0)
+// @0x7E70A0
 Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 {
 	Matrix3D tm(true);
 	Vector3 pos, x, y, z;	// NAME 2 builder [pos, x, y, z]: loop position and basis axes passed to Matrix3D::Set
+	float radius;	// NAME 2 builder: scaled orbit radius for the loop and dive
+	float phase;	// NAME 2 builder: position along the orbit in turns
 
 	switch (CurrentEmote) {
 		case EMOTE_WAVE:
@@ -165,9 +167,10 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 			break;
 		case EMOTE_LOOP:
 		{
-			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
-			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
-			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+			radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
+			phase = t - 0.25f;
+			float s = WWMath::Sin(phase * 6.2831855f);	// NAME 2 builder: sine of the orbit angle
+			float c = WWMath::Cos(phase * 6.2831855f);	// NAME 2 builder: cosine of the orbit angle
 
 			pos.Set(c * radius, 0.0f, (s + 1.0f) * radius);
 			float xs = WWMath::Sin(t * 6.2831855f);
@@ -184,9 +187,10 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 		}
 		case EMOTE_DIVE:
 		{
-			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
-			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
-			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+			radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
+			phase = 0.25f - t;
+			float s = WWMath::Sin(phase * 6.2831855f);	// NAME 2 builder: sine of the orbit angle
+			float c = WWMath::Cos(phase * 6.2831855f);	// NAME 2 builder: cosine of the orbit angle
 
 			pos.Set(c * radius, 0.0f, (s - 1.0f) * radius);
 			float xs = WWMath::Sin(t * -6.2831855f);
@@ -238,10 +242,6 @@ void EmoteDataClass::Disable()
 	CurrentEmote = EMOTE_NONE;
 	Unknown_7E79D0();
 }
-
-
-
-
 
 
 
@@ -337,7 +337,9 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	0x7E70A0: case 1 jumps into case 2 at x's Normalize (0x7E7269 jmp 0x7E731E), so the two cases' tails are
 **	one code: VC6 merges tails on symbols (two byte-identical tails on block-scoped vectors stay apart), so
 **	pos / x / y / z are one set of function-scope vectors, set per case. Direct component stores x.X = xc;
-**	x.Y = 0.0f; x.Z = xs; (instead of x.Set) make x.Normalize load 1/len first for both X and Z (337/337, res 0).
+**	x.Y = 0.0f; x.Z = xs; (instead of x.Set) make x.Normalize load 1/len first for both X and Z in both cases.
+**	A shared radius and quarter-turn phase give VC6 the client's 0x68 frame. The loop and dive
+**	use the same slots for the radius and the angle passed to Sin and Cos.
 **
 **	The asserts' text names co.h's positional state: 'Peek_Client_Object()->PositionalState' and
 **	'Peek_Client_Object()->PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'
