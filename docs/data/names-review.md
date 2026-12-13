@@ -21686,7 +21686,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Number` | `app/client/ui_chat_panel.cpp:766` | what 0x565390 passes to atoi |
 | 2 | `ChatChannelTable` | `app/client/ui_chat_panel.cpp:768` | builder: what it holds (tagged 3 at its definition, line 1398) |
 | 2 | `size` | `app/client/ui_chat_panel.cpp:1005` | builder: the Channel_Label string option |
-| 2 | `sclient` | `app/client/ui_chat_panel.cpp:1229` | builder |
+| 2 | `sclient` | `app/client/ui_chat_panel.cpp:1228` | builder |
 | 2 | `index` | `app/client/ui_chat_panel.cpp:1240` | builder |
 | 2 | `option` | `app/client/ui_chat_panel.cpp:1274` | builder |
 | 2 | `id` | `app/client/ui_chat_panel.cpp:1429` | builder: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id) |
