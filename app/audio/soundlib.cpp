@@ -176,7 +176,7 @@ SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 
 	NextCallTime(0)
 {
 	if (*section != 0) {
-		char name[64]; if (0) { ini.Get_Int(section, "x", 0); } if (0) { ini.Get_Int(section, "x", 0); }	// device (D302): dead-read x2, holds 0x43D3E0 0x4406E0 (G1 2026-12-13: budgetdev measure; attempts.csv 0x43D3E0)
+		char name[64]; if (0) { ini.Get_Int(section, "x", 0); } if (0) { ini.Get_Int(section, "x", 0); }	// device (D302): dead-read x2, holds 0x43D3E0 0x4406E0 (G1 2026-12-13: budgetdev measure; attempts.csv 0x43D3E0)  // NAME 2 builder [name]: the section name, upper-cased
 		strncpy(name, section, sizeof(name) - 1);
 		name[sizeof(name) - 1] = 0;
 		strupr(name);

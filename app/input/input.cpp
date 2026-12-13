@@ -47,7 +47,7 @@ static inline KeyQueueClass *New_Key_Queue_Raw()	// device (D302): inline-helper
 	return new KeyQueueClass;
 }
 
-static inline KeyQueueClass *New_Key_Queue()		// NAME 1 [New_Key_Queue]: as New_Key_Queue_Raw	// device (D302): inline-helper, holds 0x42ED50 0x42E4A0 (the second of the two layers New_Key_Queue_Raw names)
+static inline KeyQueueClass *New_Key_Queue()	// device (D302): inline-helper, holds 0x42ED50 0x42E4A0 (the second of the two layers New_Key_Queue_Raw names)  // NAME 1 [New_Key_Queue]: as New_Key_Queue_Raw
 {
 	return New_Key_Queue_Raw();
 }
