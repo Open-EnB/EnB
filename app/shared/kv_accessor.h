@@ -18,7 +18,7 @@ template<class T> class KVAccessorClass  // NAME 3 agree qwen+sonnet: after the 
 {
 public:
 	virtual ~KVAccessorClass() {}
-	virtual const T &Get() = 0;  // NAME 2: describes what it does
+	virtual const T &Get() const = 0;  // NAME 5 thunk confirmed: const
 	virtual void Set(const T &value) = 0;  // NAME 2: describes what it does
 	virtual KVAccessorClass<T> *Clone() const = 0;  // NAME 3 agree qwen+sonnet: describes what it does
 };

@@ -119,7 +119,7 @@ template<class T> class KVDeltaAccessorClass : public KVAccessorClass<T>  // NAM
 {
 public:
 	KVDeltaAccessorClass(DeltaTemplate<T> *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
-	virtual const T &Get() { return Owner->Value; }								// float: 0x4A6EE0
+	virtual const T &Get() const { return Owner->Value; }							// float: 0x4A6EE0
 	virtual void Set(const T &value) { Owner->Set_Value(value); }			// float: 0x4A6F00
 	virtual KVAccessorClass<T> *Clone() const { return new KVDeltaAccessorClass<T>(Owner); }	// float: 0x4A6F40
 

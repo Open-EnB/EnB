@@ -17,12 +17,12 @@ inline const char *Type_Name(const Matrix3D &) { return "Matrix3D"; }	// NAME 2 
 inline const char *Type_Name(const AccelClass &) { return "AccelClass"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 
 // A pair's accessor over a member kept twice, one per frame (the frame toggle 0xBE350C)
-template<class T> class KVFrameAccessorClass : public KVAccessorClass<T>	// NAME 3 agree qwen+sonnet: what it does
+template<class T> class KVPingPongAccessorClass : public KVAccessorClass<T>	// NAME 5 thunk probable; was KVFrameAccessorClass: 15 of its 18 slots land (??1 / ??_G / ??_E / Set / Clone / Get const)
 {
 public:
-	KVFrameAccessorClass(T &other, T &current);	// NAME 2 builder [other 2, current 2]: the other and the current frame's value
-	KVFrameAccessorClass(T *value0, T *value1) : Value0(value0), Value1(value1) {}
-	virtual const T &Get() { return *(Frame_Toggle ? Value1 : Value0); }
+	KVPingPongAccessorClass(T &other, T &current);	// NAME 2 builder [other 2, current 2]: the other and the current frame's value
+	KVPingPongAccessorClass(T *value0, T *value1) : Value0(value0), Value1(value1) {}  // NAME 5 thunk probable [value0 2, value1 2]: the class's name
+	virtual const T &Get() const { return *(Frame_Toggle ? Value1 : Value0); }  // NAME 5 thunk confirmed: lands as const
 	virtual void Set(const T &value) { *Value0 = *Value1 = value; }
 	virtual KVAccessorClass<T> *Clone() const;	// NAME 2 builder: the base's slot
 
@@ -30,15 +30,15 @@ public:
 	T *Value1;	// +0x08  // NAME 2: what it holds
 };
 
-template<class T> KVFrameAccessorClass<T>::KVFrameAccessorClass(T &other, T &current) :	// NAME 2 builder [other 2, current 2]: as declared
+template<class T> KVPingPongAccessorClass<T>::KVPingPongAccessorClass(T &other, T &current) :	// NAME 2 builder [other 2, current 2]: as declared
 	Value0(Frame_Toggle ? &other : &current),
 	Value1(Frame_Toggle ? &current : &other)
 {
 }
 
-template<class T> KVAccessorClass<T> *KVFrameAccessorClass<T>::Clone() const	// NAME 2 builder: as declared
+template<class T> KVAccessorClass<T> *KVPingPongAccessorClass<T>::Clone() const	// NAME 2 builder: as declared
 {
-	return new KVFrameAccessorClass<T>(Value0, Value1);
+	return new KVPingPongAccessorClass<T>(Value0, Value1);
 }
 
 // the matrix elements' keys, 0xB737A4: by column (0x4B1D40, 0x4B2210)
@@ -93,7 +93,7 @@ void KVFilterEncoderClass::Add_Vector3_Frame(int mask, const char *name, Vector3
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Vector3>(Make_Key(name), new KVFrameAccessorClass<Vector3>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
+		List->Add(new KVPairTemplateClass<Vector3>(Make_Key(name), new KVPingPongAccessorClass<Vector3>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
 	}
 }
 
@@ -104,7 +104,7 @@ void KVFilterEncoderClass::Add_Matrix3D_Frame(int mask, const char *name, Matrix
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Matrix3D>(Make_Key(name), new KVFrameAccessorClass<Matrix3D>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
+		List->Add(new KVPairTemplateClass<Matrix3D>(Make_Key(name), new KVPingPongAccessorClass<Matrix3D>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
 	}
 }
 
@@ -153,9 +153,9 @@ void KVEncoderClass::Add_Vector3_Elements_Frame(int mask, const char *name, Vect
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
 		Push_Prefix_String(name);
-		List->Add(new KVPairTemplateClass<float>(Make_Key("X"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].X, value[Frame_Toggle].X), even, odd));
-		List->Add(new KVPairTemplateClass<float>(Make_Key("Y"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].Y, value[Frame_Toggle].Y), even, odd));
-		List->Add(new KVPairTemplateClass<float>(Make_Key("Z"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].Z, value[Frame_Toggle].Z), even, odd));
+		List->Add(new KVPairTemplateClass<float>(Make_Key("X"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].X, value[Frame_Toggle].X), even, odd));
+		List->Add(new KVPairTemplateClass<float>(Make_Key("Y"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].Y, value[Frame_Toggle].Y), even, odd));
+		List->Add(new KVPairTemplateClass<float>(Make_Key("Z"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].Z, value[Frame_Toggle].Z), even, odd));
 		Prefix_Pop();
 	}
 }
@@ -171,7 +171,7 @@ void KVEncoderClass::Add_Matrix3D_Elements_Frame(int mask, const char *name, Mat
 		for (int column = 0; column < 4; column++) {
 			for (int row = 0; row < 3; row++) {
 				const char *key = MatrixElementKeys[column * 3 + row];
-				List->Add(new KVPairTemplateClass<float>(Make_Key(key), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1][row][column], value[Frame_Toggle][row][column]), even, odd));
+				List->Add(new KVPairTemplateClass<float>(Make_Key(key), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1][row][column], value[Frame_Toggle][row][column]), even, odd));
 			}
 		}
 		Prefix_Pop();
@@ -190,11 +190,11 @@ void KVEncoderClass::Add_Matrix3D_Elements_Frame(int mask, const char *name, Mat
 **	and AccelClass, each over one value or over a value kept per frame (the frame toggle 0xBE350C); KVEncoderClass's own
 **	five (0x4B1CC0-0x4B2210) add one float pair per element. The typed pairs, the pointer adds
 **	(Add_Pointer 0x4B2BB0-0x4B2E80) and the accessors this object instantiates follow them: 0x4B2420-0x4B3760.
-**	KVFrameAccessorClass has Get and Set in the class, its typed adds' constructor and Clone out of it: the client emits Clone
+**	KVPingPongAccessorClass has Get and Set in the class, its typed adds' constructor and Clone out of it: the client emits Clone
 **	with the pairs' Set_Value and the deleting destructors behind them (0x4B2FE0-0x4B3210). KVFilterEncoderClass's constructor, Add_Child, Add_Filter_Prefix
 **	and Clear_Filter_Prefixes (0x4B5AD0-0x4B5D70) are an object of their own by the CRT table (permstr.h's static 0x4B5A80 opens it,
 **	<string>'s initialiser 0x4B5E80 closes it): kv_filter_encoder.cpp (PS, run 2026-11-18).
-**	KVFrameAccessorClass has two constructors (QC, 2026-11-16): the typed adds' takes the two values by reference and
+**	KVPingPongAccessorClass has two constructors (QC, 2026-11-16): the typed adds' takes the two values by reference and
 **	picks the order by the frame toggle (after the base's vtable store, as the client's callers do); Clone's 0x4B3030 /
 **	0x4B30C0 / 0x4B3100 take the two pointers as they are: the client copies them with no base vtable store and the
 **	vtable last, which a copy constructor (src may alias this) does not give.

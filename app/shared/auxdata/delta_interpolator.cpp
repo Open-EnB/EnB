@@ -179,11 +179,11 @@ class ValueAccessor : public KVAccessorClass<float>  // NAME 5 thunk probable; w
 public:
 	ValueAccessor(DeltaInterpolator *owner) : Owner(owner) {}  // NAME 5 thunk probable [owner 2]
 	virtual KVAccessorClass<float> *Clone() const { return new ValueAccessor(Owner); }	// NAME 2 builder
-	virtual const float &Get() { Value = Owner->Get_Value(DurationClass(Get_Milliseconds())); return Value; }	// NAME 2 builder
+	virtual const float &Get() const { Value = Owner->Get_Value(DurationClass(Get_Milliseconds())); return Value; }	// NAME 2 builder
 	virtual void Set(const float &) {}
 
 	DeltaInterpolator *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
-	float Value;								// +0x08 the value Get read last  // NAME 3 agree qwen+sonnet: describes what it does
+	mutable float Value;						// +0x08 the value Get read last (Get is const)  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 void DeltaInterpolator::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4

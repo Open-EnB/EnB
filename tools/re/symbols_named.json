@@ -18144,9 +18144,9 @@
  },
  {
   "address": "0x4A6B30",
-  "symbol": "?Get@ValueAccessor@@UAEABMXZ",
+  "symbol": "?Get@ValueAccessor@@UBEABMXZ",
   "evidence": "thunk order (FS, run 2026-12-04): 4 of 5 slots land under the name, chance 7.8e-6 (probable)",
-  "replaces": "?Get@CurrentValueAccessorClass@@UAEABMXZ"
+  "replaces": "?Get@ValueAccessor@@UAEABMXZ"
  },
  {
   "address": "0x4A6BF0",
@@ -18168,9 +18168,9 @@
  },
  {
   "address": "0x4A6EE0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@M@@UAEABMXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@M@@UBEABMXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@M@@UAEABMXZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@M@@UAEABMXZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@M@@UAEABMXZ"
  },
  {
   "address": "0x4A6F00",
@@ -18198,9 +18198,9 @@
  },
  {
   "address": "0x4A7340",
-  "symbol": "?Get@?$KVDeltaAccessorClass@VMoneyType@@@@UAEABVMoneyType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@VMoneyType@@@@UBEABVMoneyType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@VMoneyClass@@@@UAEABVMoneyClass@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@VMoneyType@@@@UAEABVMoneyType@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@VMoneyType@@@@UAEABVMoneyType@@XZ"
  },
  {
   "address": "0x4A7360",
@@ -18384,9 +18384,9 @@
  },
  {
   "address": "0x4B11E0",
-  "symbol": "?Get@KVTickSecondsClass@@UAEABIXZ",
+  "symbol": "?Get@KVTickSecondsClass@@UBEABIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTickSecondsAccessorClass::Get",
-  "replaces": "?Get@KVTickSecondsAccessorClass@@UAEABIXZ"
+  "replaces": "?Get@KVTickSecondsClass@@UAEABIXZ"
  },
  {
   "address": "0x4B1270",
@@ -18420,9 +18420,9 @@
  },
  {
   "address": "0x4B13C0",
-  "symbol": "?Get@KVTenthsSecondsClass@@UAEABIXZ",
+  "symbol": "?Get@KVTenthsSecondsClass@@UBEABIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTenthsSecondsAccessorClass::Get",
-  "replaces": "?Get@KVTenthsSecondsAccessorClass@@UAEABIXZ"
+  "replaces": "?Get@KVTenthsSecondsClass@@UAEABIXZ"
  },
  {
   "address": "0x4B14B0",
@@ -18438,39 +18438,39 @@
  },
  {
   "address": "0x4B15E0",
-  "symbol": "??0KVTenthsSpanClass@@QAE@PAI@Z",
+  "symbol": "??0KVTickAccessor@@QAE@PAI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTenthsSpanAccessorClass::KVTenthsSpanAccessorClass",
-  "replaces": "??0KVTenthsSpanAccessorClass@@QAE@PAI@Z"
+  "replaces": "??0KVTenthsSpanClass@@QAE@PAI@Z"
  },
  {
   "address": "0x4B1610",
-  "symbol": "??_GKVTenthsSpanClass@@UAEPAXI@Z",
+  "symbol": "??_GKVTickAccessor@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTenthsSpanAccessorClass::scalar deleting dtor",
-  "replaces": "??_GKVTenthsSpanAccessorClass@@UAEPAXI@Z"
+  "replaces": "??_GKVTenthsSpanClass@@UAEPAXI@Z"
  },
  {
   "address": "0x4B1640",
-  "symbol": "??1KVTenthsSpanClass@@UAE@XZ",
+  "symbol": "??1KVTickAccessor@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTenthsSpanAccessorClass::~KVTenthsSpanAccessorClass",
-  "replaces": "??1KVTenthsSpanAccessorClass@@UAE@XZ"
+  "replaces": "??1KVTenthsSpanClass@@UAE@XZ"
  },
  {
   "address": "0x4B1660",
-  "symbol": "?Get@KVTenthsSpanClass@@UAEABIXZ",
+  "symbol": "?Get@KVTickAccessor@@UBEABIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTenthsSpanAccessorClass::Get",
-  "replaces": "?Get@KVTenthsSpanAccessorClass@@UAEABIXZ"
+  "replaces": "?Get@KVTenthsSpanClass@@UAEABIXZ"
  },
  {
   "address": "0x4B16B0",
-  "symbol": "?Set@KVTenthsSpanClass@@UAEXABI@Z",
+  "symbol": "?Set@KVTickAccessor@@UAEXABI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTenthsSpanAccessorClass::Set",
-  "replaces": "?Set@KVTenthsSpanAccessorClass@@UAEXABI@Z"
+  "replaces": "?Set@KVTenthsSpanClass@@UAEXABI@Z"
  },
  {
   "address": "0x4B1700",
-  "symbol": "?Clone@KVTenthsSpanClass@@UBEPAV?$KVAccessorClass@I@@XZ",
+  "symbol": "?Clone@KVTickAccessor@@UBEPAV?$KVAccessorClass@I@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KVTenthsSpanAccessorClass::Clone",
-  "replaces": "?Clone@KVTenthsSpanAccessorClass@@UBEPAV?$KVAccessorClass@I@@XZ"
+  "replaces": "?Clone@KVTenthsSpanClass@@UBEPAV?$KVAccessorClass@I@@XZ"
  },
  {
   "address": "0x4B43E0",
@@ -18666,9 +18666,9 @@
  },
  {
   "address": "0x705B50",
-  "symbol": "?Get@?$KVDeltaAccessorClass@H@@UAEABHXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@H@@UBEABHXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@H@@UAEABHXZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@H@@UAEABHXZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@H@@UAEABHXZ"
  },
  {
   "address": "0x705B70",
@@ -18684,9 +18684,9 @@
  },
  {
   "address": "0x705BF0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UBEABW4EffectGeneratorUsageBF@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ"
  },
  {
   "address": "0x705C10",
@@ -18702,9 +18702,9 @@
  },
  {
   "address": "0x705C90",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UBEABW4TargetGeneratorSummaryBF@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ"
  },
  {
   "address": "0x705CB0",
@@ -18720,9 +18720,9 @@
  },
  {
   "address": "0x705D30",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UBEABW4GameActionValidityBitFlag@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ"
  },
  {
   "address": "0x705D50",
@@ -18738,9 +18738,9 @@
  },
  {
   "address": "0x705DD0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UBEABW4ItemStateEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ"
  },
  {
   "address": "0x705DF0",
@@ -18756,9 +18756,9 @@
  },
  {
   "address": "0x705E70",
-  "symbol": "?Get@?$KVDeltaAccessorClass@_N@@UAEAB_NXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@_N@@UBEAB_NXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@_N@@UAEAB_NXZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@_N@@UAEAB_NXZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@_N@@UAEAB_NXZ"
  },
  {
   "address": "0x705E90",
@@ -18774,9 +18774,9 @@
  },
  {
   "address": "0x705F10",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4GuildRankType@@@@UBEABW4GuildRankType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ"
  },
  {
   "address": "0x705F30",
@@ -18792,9 +18792,9 @@
  },
  {
   "address": "0x705FB0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@VVector3@@@@UAEABVVector3@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@VVector3@@@@UBEABVVector3@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@VVector3@@@@UAEABVVector3@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@VVector3@@@@UAEABVVector3@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@VVector3@@@@UAEABVVector3@@XZ"
  },
  {
   "address": "0x705FD0",
@@ -18810,9 +18810,9 @@
  },
  {
   "address": "0x706090",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4InterruptStateType@@@@UBEABW4InterruptStateType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ"
  },
  {
   "address": "0x7060B0",
@@ -18828,9 +18828,9 @@
  },
  {
   "address": "0x706130",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UBEABW4WW3DLightAttenuationType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ"
  },
  {
   "address": "0x706150",
@@ -18846,9 +18846,9 @@
  },
  {
   "address": "0x7061D0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UAEABW4MfgSubCategoryEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UBEABW4MfgSubCategoryEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@UAEABW4UnknownB0122CEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAEABW4MfgSubCategoryEnum@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UAEABW4MfgSubCategoryEnum@@XZ"
  },
  {
   "address": "0x7061F0",
@@ -18864,9 +18864,9 @@
  },
  {
   "address": "0x706270",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UAEABW4ManufacturingModeEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UBEABW4ManufacturingModeEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@UAEABW4UnknownB013ECEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAEABW4ManufacturingModeEnum@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UAEABW4ManufacturingModeEnum@@XZ"
  },
  {
   "address": "0x706290",
@@ -18882,9 +18882,9 @@
  },
  {
   "address": "0x706310",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UAEABW4ManufacturingValidityEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UBEABW4ManufacturingValidityEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB01394Enum@@@@UAEABW4UnknownB01394Enum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAEABW4ManufacturingValidityEnum@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UAEABW4ManufacturingValidityEnum@@XZ"
  },
  {
   "address": "0x706330",
@@ -18900,9 +18900,9 @@
  },
  {
   "address": "0x7063B0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEABW4ManufacturingDifficultyEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UBEABW4ManufacturingDifficultyEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB0133CEnum@@@@UAEABW4UnknownB0133CEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEABW4ManufacturingDifficultyEnum@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEABW4ManufacturingDifficultyEnum@@XZ"
  },
  {
   "address": "0x7063D0",
@@ -18918,9 +18918,9 @@
  },
  {
   "address": "0x706450",
-  "symbol": "?Get@?$KVDeltaAccessorClass@I@@UAEABIXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@I@@UBEABIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@I@@UAEABIXZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@I@@UAEABIXZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@I@@UAEABIXZ"
  },
  {
   "address": "0x706470",
@@ -18936,9 +18936,9 @@
  },
  {
   "address": "0x7064F0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UBEABUProjectedDecalClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ"
  },
  {
   "address": "0x706510",
@@ -19146,9 +19146,9 @@
  },
  {
   "address": "0x7080A0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@UInvSlotStruct@@@@UBEABUInvSlotStruct@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ"
  },
  {
   "address": "0x7080C0",
@@ -19182,9 +19182,9 @@
  },
  {
   "address": "0x759070",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UBEABW4HullPreviewStatusEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ"
  },
  {
   "address": "0x759090",
@@ -19200,9 +19200,9 @@
  },
  {
   "address": "0x759110",
-  "symbol": "?Get@?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UBEABUSkillLevelAvailabilityStruct@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ"
  },
  {
   "address": "0x759130",
@@ -19218,9 +19218,9 @@
  },
  {
   "address": "0x759200",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4RaceType@@@@UBEABW4RaceType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ"
  },
  {
   "address": "0x759220",
@@ -19236,9 +19236,9 @@
  },
  {
   "address": "0x7592A0",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ProfessionType@@@@UBEABW4ProfessionType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ"
  },
  {
   "address": "0x7592C0",
@@ -19254,9 +19254,9 @@
  },
  {
   "address": "0x759340",
-  "symbol": "?Get@?$KVDeltaAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4FormationState@@@@UBEABW4FormationState@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ"
+  "replaces": "?Get@?$KVDeltaAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ"
  },
  {
   "address": "0x759360",
@@ -19395,9 +19395,9 @@
  },
  {
   "address": "0xAEB3C4",
-  "symbol": "??_7KVTenthsSpanClass@@6B@",
+  "symbol": "??_7KVTickAccessor@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7KVTenthsSpanAccessorClass@@6B@",
-  "replaces": "??_7KVTenthsSpanAccessorClass@@6B@",
+  "replaces": "??_7KVTenthsSpanClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -41901,5 +41901,649 @@
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UISymbolChatOptionStruct",
   "kind": "function",
   "replaces": "?insert@?$vector@PAUUISymbolChatOptionStruct@@V?$allocator@PAUUISymbolChatOptionStruct@@@std@@@std@@QAEXPAPAUUISymbolChatOptionStruct@@IABQAU3@@Z"
+ },
+ {
+  "address": "0x448640",
+  "symbol": "?Get@?$KVAccessorImplClass@M@@UBEABMXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@M@@UAEABMXZ"
+ },
+ {
+  "address": "0x448660",
+  "symbol": "?Set@?$KVAccessorImplClass@M@@UAEXABM@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@M@@UAEXABM@Z"
+ },
+ {
+  "address": "0x448680",
+  "symbol": "?Clone@?$KVAccessorImplClass@M@@UBEPAV?$KVAccessorClass@M@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ"
+ },
+ {
+  "address": "0x448830",
+  "symbol": "?Get@?$KVAccessorImplClass@_N@@UBEAB_NXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@_N@@UAEAB_NXZ"
+ },
+ {
+  "address": "0x448850",
+  "symbol": "?Set@?$KVAccessorImplClass@_N@@UAEXAB_N@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@_N@@UAEXAB_N@Z"
+ },
+ {
+  "address": "0x448870",
+  "symbol": "?Clone@?$KVAccessorImplClass@_N@@UBEPAV?$KVAccessorClass@_N@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@_N@@UBEPAV?$KVAccessorClass@_N@@XZ"
+ },
+ {
+  "address": "0x448960",
+  "symbol": "??_G?$KVAccessorImplClass@M@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@M@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x448A40",
+  "symbol": "??_G?$KVAccessorImplClass@_N@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@_N@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x448A70",
+  "symbol": "??1?$KVAccessorImplClass@M@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@M@@UAE@XZ"
+ },
+ {
+  "address": "0x448AC0",
+  "symbol": "??1?$KVAccessorImplClass@_N@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@_N@@UAE@XZ"
+ },
+ {
+  "address": "0x4A83B0",
+  "symbol": "?Get@DurationAccessorClass@@UBEABIXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was ",
+  "kind": "function",
+  "replaces": "?Get@DurationAccessorClass@@UAEABIXZ"
+ },
+ {
+  "address": "0x4A8590",
+  "symbol": "?zero@?1??Get@DurationAccessorClass@@UBEABIXZ@$AVDurationClass@@A",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was ",
+  "kind": "function",
+  "replaces": "?zero@?1??Get@DurationAccessorClass@@UAEABIXZ@$AVDurationClass@@A"
+ },
+ {
+  "address": "0x4B25C0",
+  "symbol": "?Get@?$KVPingPongAccessorClass@VVector3@@@@UBEABVVector3@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVFrameAccessorClass@VVector3@@@@UAEABVVector3@@XZ"
+ },
+ {
+  "address": "0x4B25F0",
+  "symbol": "?Set@?$KVPingPongAccessorClass@VVector3@@@@UAEXABVVector3@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVFrameAccessorClass@VVector3@@@@UAEXABVVector3@@@Z"
+ },
+ {
+  "address": "0x4B2890",
+  "symbol": "?Get@?$KVPingPongAccessorClass@VMatrix3D@@@@UBEABVMatrix3D@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVFrameAccessorClass@VMatrix3D@@@@UAEABVMatrix3D@@XZ"
+ },
+ {
+  "address": "0x4B28C0",
+  "symbol": "?Set@?$KVPingPongAccessorClass@VMatrix3D@@@@UAEXABVMatrix3D@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVFrameAccessorClass@VMatrix3D@@@@UAEXABVMatrix3D@@@Z"
+ },
+ {
+  "address": "0x4B2990",
+  "symbol": "?Get@?$KVPingPongAccessorClass@M@@UBEABMXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVFrameAccessorClass@M@@UAEABMXZ"
+ },
+ {
+  "address": "0x4B29C0",
+  "symbol": "?Set@?$KVPingPongAccessorClass@M@@UAEXABM@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVFrameAccessorClass@M@@UAEXABM@Z"
+ },
+ {
+  "address": "0x4B3030",
+  "symbol": "?Clone@?$KVPingPongAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVFrameAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ"
+ },
+ {
+  "address": "0x4B30C0",
+  "symbol": "?Clone@?$KVPingPongAccessorClass@VMatrix3D@@@@UBEPAV?$KVAccessorClass@VMatrix3D@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVFrameAccessorClass@VMatrix3D@@@@UBEPAV?$KVAccessorClass@VMatrix3D@@@@XZ"
+ },
+ {
+  "address": "0x4B3100",
+  "symbol": "?Clone@?$KVPingPongAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVFrameAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ"
+ },
+ {
+  "address": "0x4B3140",
+  "symbol": "??_G?$KVPingPongAccessorClass@VVector3@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVFrameAccessorClass@VVector3@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4B3170",
+  "symbol": "??_G?$KVPingPongAccessorClass@VMatrix3D@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVFrameAccessorClass@VMatrix3D@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4B31A0",
+  "symbol": "??_G?$KVPingPongAccessorClass@M@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVFrameAccessorClass@M@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4B31D0",
+  "symbol": "??1?$KVPingPongAccessorClass@VVector3@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVFrameAccessorClass@VVector3@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4B31F0",
+  "symbol": "??1?$KVPingPongAccessorClass@VMatrix3D@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVFrameAccessorClass@VMatrix3D@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4B3210",
+  "symbol": "??1?$KVPingPongAccessorClass@M@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVFrameAccessorClass@M@@UAE@XZ"
+ },
+ {
+  "address": "0x4B3230",
+  "symbol": "?Get@?$KVAccessorImplClass@VVector3@@@@UBEABVVector3@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@VVector3@@@@UAEABVVector3@@XZ"
+ },
+ {
+  "address": "0x4B3250",
+  "symbol": "?Set@?$KVAccessorImplClass@VVector3@@@@UAEXABVVector3@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@VVector3@@@@UAEXABVVector3@@@Z"
+ },
+ {
+  "address": "0x4B3280",
+  "symbol": "?Clone@?$KVAccessorImplClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ"
+ },
+ {
+  "address": "0x4B32C0",
+  "symbol": "?Get@?$KVAccessorImplClass@VMatrix3D@@@@UBEABVMatrix3D@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@VMatrix3D@@@@UAEABVMatrix3D@@XZ"
+ },
+ {
+  "address": "0x4B32E0",
+  "symbol": "?Set@?$KVAccessorImplClass@VMatrix3D@@@@UAEXABVMatrix3D@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@VMatrix3D@@@@UAEXABVMatrix3D@@@Z"
+ },
+ {
+  "address": "0x4B3350",
+  "symbol": "?Clone@?$KVAccessorImplClass@VMatrix3D@@@@UBEPAV?$KVAccessorClass@VMatrix3D@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@VMatrix3D@@@@UBEPAV?$KVAccessorClass@VMatrix3D@@@@XZ"
+ },
+ {
+  "address": "0x4B3510",
+  "symbol": "?Get@?$KVAccessorImplClass@VAccelClass@@@@UBEABVAccelClass@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@VAccelClass@@@@UAEABVAccelClass@@XZ"
+ },
+ {
+  "address": "0x4B3530",
+  "symbol": "?Set@?$KVAccessorImplClass@VAccelClass@@@@UAEXABVAccelClass@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@VAccelClass@@@@UAEXABVAccelClass@@@Z"
+ },
+ {
+  "address": "0x4B3550",
+  "symbol": "?Clone@?$KVAccessorImplClass@VAccelClass@@@@UBEPAV?$KVAccessorClass@VAccelClass@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@VAccelClass@@@@UBEPAV?$KVAccessorClass@VAccelClass@@@@XZ"
+ },
+ {
+  "address": "0x4B3590",
+  "symbol": "??_G?$KVAccessorImplClass@VVector3@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@VVector3@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4B35C0",
+  "symbol": "??_G?$KVAccessorImplClass@VMatrix3D@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@VMatrix3D@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4B36A0",
+  "symbol": "??_G?$KVAccessorImplClass@VAccelClass@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@VAccelClass@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4B36D0",
+  "symbol": "??1?$KVAccessorImplClass@VVector3@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@VVector3@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4B36F0",
+  "symbol": "??1?$KVAccessorImplClass@VMatrix3D@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@VMatrix3D@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4B3710",
+  "symbol": "??1?$KVAccessorImplClass@VAccelClass@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@VAccelClass@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4C3DC0",
+  "symbol": "?Get@?$KVAccessorImplClass@H@@UBEABHXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@H@@UAEABHXZ"
+ },
+ {
+  "address": "0x4C3DE0",
+  "symbol": "?Set@?$KVAccessorImplClass@H@@UAEXABH@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@H@@UAEXABH@Z"
+ },
+ {
+  "address": "0x4C3E00",
+  "symbol": "?Clone@?$KVAccessorImplClass@H@@UBEPAV?$KVAccessorClass@H@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@H@@UBEPAV?$KVAccessorClass@H@@XZ"
+ },
+ {
+  "address": "0x4C3FB0",
+  "symbol": "?Get@?$KVAccessorImplClass@D@@UBEABDXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@D@@UAEABDXZ"
+ },
+ {
+  "address": "0x4C3FD0",
+  "symbol": "?Set@?$KVAccessorImplClass@D@@UAEXABD@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@D@@UAEXABD@Z"
+ },
+ {
+  "address": "0x4C3FF0",
+  "symbol": "?Clone@?$KVAccessorImplClass@D@@UBEPAV?$KVAccessorClass@D@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@D@@UBEPAV?$KVAccessorClass@D@@XZ"
+ },
+ {
+  "address": "0x4C40E0",
+  "symbol": "??_G?$KVAccessorImplClass@H@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@H@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4C41C0",
+  "symbol": "??_G?$KVAccessorImplClass@D@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@D@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4C41F0",
+  "symbol": "??1?$KVAccessorImplClass@H@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@H@@UAE@XZ"
+ },
+ {
+  "address": "0x4C4240",
+  "symbol": "??1?$KVAccessorImplClass@D@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@D@@UAE@XZ"
+ },
+ {
+  "address": "0x4F6F80",
+  "symbol": "?Get@?$KVAccessorImplClass@W4ProfessionType@@@@UBEABW4ProfessionType@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ"
+ },
+ {
+  "address": "0x4F6FA0",
+  "symbol": "?Set@?$KVAccessorImplClass@W4ProfessionType@@@@UAEXABW4ProfessionType@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@W4ProfessionType@@@@UAEXABW4ProfessionType@@@Z"
+ },
+ {
+  "address": "0x4F6FC0",
+  "symbol": "?Clone@?$KVAccessorImplClass@W4ProfessionType@@@@UBEPAV?$KVAccessorClass@W4ProfessionType@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@W4ProfessionType@@@@UBEPAV?$KVAccessorClass@W4ProfessionType@@@@XZ"
+ },
+ {
+  "address": "0x4F7170",
+  "symbol": "?Get@?$KVAccessorImplClass@W4RaceType@@@@UBEABW4RaceType@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ"
+ },
+ {
+  "address": "0x4F7190",
+  "symbol": "?Set@?$KVAccessorImplClass@W4RaceType@@@@UAEXABW4RaceType@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@W4RaceType@@@@UAEXABW4RaceType@@@Z"
+ },
+ {
+  "address": "0x4F71B0",
+  "symbol": "?Clone@?$KVAccessorImplClass@W4RaceType@@@@UBEPAV?$KVAccessorClass@W4RaceType@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@W4RaceType@@@@UBEPAV?$KVAccessorClass@W4RaceType@@@@XZ"
+ },
+ {
+  "address": "0x4F73C0",
+  "symbol": "?Get@?$KVAccessorImplClass@W4ShipCustomizationMetal@@@@UBEABW4ShipCustomizationMetal@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@W4ShipCustomizationMetal@@@@UAEABW4ShipCustomizationMetal@@XZ"
+ },
+ {
+  "address": "0x4F73E0",
+  "symbol": "?Set@?$KVAccessorImplClass@W4ShipCustomizationMetal@@@@UAEXABW4ShipCustomizationMetal@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@W4ShipCustomizationMetal@@@@UAEXABW4ShipCustomizationMetal@@@Z"
+ },
+ {
+  "address": "0x4F7400",
+  "symbol": "?Clone@?$KVAccessorImplClass@W4ShipCustomizationMetal@@@@UBEPAV?$KVAccessorClass@W4ShipCustomizationMetal@@@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@W4ShipCustomizationMetal@@@@UBEPAV?$KVAccessorClass@W4ShipCustomizationMetal@@@@XZ"
+ },
+ {
+  "address": "0x4F74F0",
+  "symbol": "??_G?$KVAccessorImplClass@W4ProfessionType@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@W4ProfessionType@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4F75D0",
+  "symbol": "??_G?$KVAccessorImplClass@W4RaceType@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@W4RaceType@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4F76B0",
+  "symbol": "??_G?$KVAccessorImplClass@W4ShipCustomizationMetal@@@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@W4ShipCustomizationMetal@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4F76E0",
+  "symbol": "??1?$KVAccessorImplClass@W4ProfessionType@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@W4ProfessionType@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4F7730",
+  "symbol": "??1?$KVAccessorImplClass@W4RaceType@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@W4RaceType@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4F7780",
+  "symbol": "??1?$KVAccessorImplClass@W4ShipCustomizationMetal@@@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@W4ShipCustomizationMetal@@@@UAE@XZ"
+ },
+ {
+  "address": "0x8C1040",
+  "symbol": "?Get@?$KVAccessorImplClass@_J@@UBEAB_JXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@_J@@UAEAB_JXZ"
+ },
+ {
+  "address": "0x8C1060",
+  "symbol": "?Set@?$KVAccessorImplClass@_J@@UAEXAB_J@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@_J@@UAEXAB_J@Z"
+ },
+ {
+  "address": "0x8C1090",
+  "symbol": "?Clone@?$KVAccessorImplClass@_J@@UBEPAV?$KVAccessorClass@_J@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@_J@@UBEPAV?$KVAccessorClass@_J@@XZ"
+ },
+ {
+  "address": "0x8C1240",
+  "symbol": "?Get@?$KVAccessorImplClass@J@@UBEABJXZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Get@?$KVPointerAccessorClass@J@@UAEABJXZ"
+ },
+ {
+  "address": "0x8C1260",
+  "symbol": "?Set@?$KVAccessorImplClass@J@@UAEXABJ@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Set@?$KVPointerAccessorClass@J@@UAEXABJ@Z"
+ },
+ {
+  "address": "0x8C1280",
+  "symbol": "?Clone@?$KVAccessorImplClass@J@@UBEPAV?$KVAccessorClass@J@@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "?Clone@?$KVPointerAccessorClass@J@@UBEPAV?$KVAccessorClass@J@@XZ"
+ },
+ {
+  "address": "0x8C1370",
+  "symbol": "??_G?$KVAccessorImplClass@_J@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@_J@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x8C1450",
+  "symbol": "??_G?$KVAccessorImplClass@J@@UAEPAXI@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??_G?$KVPointerAccessorClass@J@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x8C1480",
+  "symbol": "??1?$KVAccessorImplClass@_J@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@_J@@UAE@XZ"
+ },
+ {
+  "address": "0x8C14D0",
+  "symbol": "??1?$KVAccessorImplClass@J@@UAE@XZ",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "function",
+  "replaces": "??1?$KVPointerAccessorClass@J@@UAE@XZ"
+ },
+ {
+  "address": "0xAE7884",
+  "symbol": "??_7?$KVAccessorImplClass@M@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@M@@6B@"
+ },
+ {
+  "address": "0xAE78BC",
+  "symbol": "??_7?$KVAccessorImplClass@_N@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@_N@@6B@"
+ },
+ {
+  "address": "0xAEB4A8",
+  "symbol": "??_7?$KVPingPongAccessorClass@VVector3@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVFrameAccessorClass@VVector3@@@@6B@"
+ },
+ {
+  "address": "0xAEB4F4",
+  "symbol": "??_7?$KVPingPongAccessorClass@VMatrix3D@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVFrameAccessorClass@VMatrix3D@@@@6B@"
+ },
+ {
+  "address": "0xAEB51C",
+  "symbol": "??_7?$KVPingPongAccessorClass@M@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVFrameAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVFrameAccessorClass@M@@6B@"
+ },
+ {
+  "address": "0xAEB530",
+  "symbol": "??_7?$KVAccessorImplClass@VVector3@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@VVector3@@@@6B@"
+ },
+ {
+  "address": "0xAEB544",
+  "symbol": "??_7?$KVAccessorImplClass@VMatrix3D@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@VMatrix3D@@@@6B@"
+ },
+ {
+  "address": "0xAEB57C",
+  "symbol": "??_7?$KVAccessorImplClass@VAccelClass@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@VAccelClass@@@@6B@"
+ },
+ {
+  "address": "0xAEBA20",
+  "symbol": "??_7?$KVAccessorImplClass@H@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@H@@6B@"
+ },
+ {
+  "address": "0xAEBA58",
+  "symbol": "??_7?$KVAccessorImplClass@D@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@D@@6B@"
+ },
+ {
+  "address": "0xAEC944",
+  "symbol": "??_7?$KVAccessorImplClass@W4ProfessionType@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@W4ProfessionType@@@@6B@"
+ },
+ {
+  "address": "0xAEC97C",
+  "symbol": "??_7?$KVAccessorImplClass@W4RaceType@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@W4RaceType@@@@6B@"
+ },
+ {
+  "address": "0xAEC9B4",
+  "symbol": "??_7?$KVAccessorImplClass@W4ShipCustomizationMetal@@@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@W4ShipCustomizationMetal@@@@6B@"
+ },
+ {
+  "address": "0xB0C594",
+  "symbol": "??_7?$KVAccessorImplClass@_J@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@_J@@6B@"
+ },
+ {
+  "address": "0xB0C5CC",
+  "symbol": "??_7?$KVAccessorImplClass@J@@6B@",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
+  "kind": "vtable",
+  "replaces": "??_7?$KVPointerAccessorClass@J@@6B@"
  }
 ]

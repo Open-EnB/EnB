@@ -42,7 +42,7 @@ template<> class KVDeltaAccessorClass<MoneyType> : public KVAccessorClass<MoneyT
 {
 public:
 	KVDeltaAccessorClass(DeltaMoney *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
-	virtual const MoneyType &Get() { return Owner->Value; }						// 0x4A7340  // NAME 2 builder: KVAccessorClass's slot, the owner's value
+	virtual const MoneyType &Get() const { return Owner->Value; }						// 0x4A7340  // NAME 2 builder: KVAccessorClass's slot, the owner's value
 	virtual void Set(const MoneyType &value) { Owner->Set_Value(value); }	// 0x4A7360  // NAME 2 builder [value 2]: KVAccessorClass's slot
 	virtual KVAccessorClass<MoneyType> *Clone() const { return new KVDeltaAccessorClass<MoneyType>(Owner); }	// 0x4A73B0  // NAME 2 builder: KVAccessorClass's slot
 
