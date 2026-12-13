@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\intrlist.h, intrlist.cpp's lists of an interface's render
 // objects and gadgets (intrlist.cpp's __FILE__ 0xB8FD5C; this header's name is provisional, D137). intrface.h includes it for
-// InterfaceMemberClass +0x58 and +0x64. The render objects' class first: intrlist.obj emits SList<InterfaceRenderObjEntryStruct>'s members
+// InterfaceMemberClass +0x58 and +0x64. The render objects' class first: intrlist.obj emits SList<InterfaceRenderObjClass>'s members
 // (0x687430, 0x6875B0-0x687C70) before SList<InterfaceGadgetClass>'s (0x687480, 0x687CA0-0x688360).
 #ifndef INTRLIST_H  // NAME 1 [intrlist.h]: named after intrlist.cpp (D137)
 #define INTRLIST_H
@@ -9,7 +9,7 @@
 
 class RenderObjClass;
 class SceneClass; template<class T> class RefCountPtr;
-struct InterfaceRenderObjEntryStruct;
+class InterfaceRenderObjClass;
 class RefCountClass;
 class GadgetClass;
 class InputDispatcherClass;
@@ -31,7 +31,7 @@ public:
 	void Unknown_686F10(SceneClass *scene);													// 0x686F10 (onto a new view: its scene)  // NAME 1 neutral [scene 3 agree]: what intrface.cpp passes
 
 
-	SList<InterfaceRenderObjEntryStruct> List;												// +0x00 (0x0C bytes)  // NAME 1 neutral: its type
+	SList<InterfaceRenderObjClass> List;												// +0x00 (0x0C bytes)  // NAME 1 neutral: its type
 };
 
 // What InterfaceMemberClass holds at +0x64 (0x0C bytes, constructor 0x686FA0; intrlist.cpp's functions), as far as ui_group.cpp calls it

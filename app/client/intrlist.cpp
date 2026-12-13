@@ -10,12 +10,12 @@
 #include "..\kernel\kernel.h"
 #include "..\shared\g_assert.h"
 // What InterfaceUnknown58Class's list holds (8 bytes): a render object and the scene it goes into
-struct InterfaceRenderObjEntryStruct  // NAME 3 agree qwen+sonnet; was InterfaceUnknown58EntryStruct: neutral (D10)
-{
+class InterfaceRenderObjClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 15 of 20 slots (dictionary, 1.8e6 names), 1e-42 expected false; was InterfaceRenderObjEntryStruct
+{ public:
 	RenderObjClass *RObj;		// +0x00 (G_ASSERT 'RObj'; FAIL_IF 'RObj->Peek_Scene()')
 	SceneClass *Scene;			// +0x04 (FAIL_IF '!Scene')
-	InterfaceRenderObjEntryStruct(RenderObjClass *robj, SceneClass *scene);	// 0x686740
-	~InterfaceRenderObjEntryStruct();											// 0x6867C0
+	InterfaceRenderObjClass(RenderObjClass *robj, SceneClass *scene);	// 0x686740  // NAME 2 builder [robj 2, scene 2]
+	~InterfaceRenderObjClass();											// 0x6867C0  // NAME 2 builder
 	void Add();																	// 0x686840: the object into its scene  // NAME 2: RenderObjClass::Add's
 	void Remove();																// 0x686880  // NAME 2: RenderObjClass::Remove's
 	void Set_Scene(SceneClass *scene);											// 0x6868A0  // NAME 3 agree qwen+sonnet: what it does
@@ -34,17 +34,17 @@ class InterfaceGadgetClass  // NAME 5 thunk confirmed: contained-type search (IM
 	void Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent);	// 0x686A60: Unknown_6872A0's step  // NAME 3 agree qwen+sonnet [dispatcher 2, parent 2]; was Unknown_686A60: neutral (D10)
 	void Set_View(UIViewClass *view, LayerClass *layer);						// 0x686B20: Unknown_687360's step  // NAME 3 agree qwen+sonnet: what it does
 };
-InterfaceRenderObjEntryStruct::InterfaceRenderObjEntryStruct(RenderObjClass *robj, SceneClass *scene) : RObj(NULL), Scene(NULL) { REF_PTR_SET(RObj, robj); REF_PTR_SET(Scene, scene); }
-InterfaceRenderObjEntryStruct::~InterfaceRenderObjEntryStruct()
+InterfaceRenderObjClass::InterfaceRenderObjClass(RenderObjClass *robj, SceneClass *scene) : RObj(NULL), Scene(NULL) { REF_PTR_SET(RObj, robj); REF_PTR_SET(Scene, scene); }	// NAME 2 builder [robj 2, scene 2]
+InterfaceRenderObjClass::~InterfaceRenderObjClass()	// NAME 2 builder
 { G_ASSERT(RObj); REF_PTR_RELEASE(RObj); REF_PTR_RELEASE(Scene); }
 struct InterfaceUnknown64NodeStruct  // the list node (wwlib's SLNode: next, data; the SList's table 0xAFC8DC, head +0x04)  // NAME 1: neutral (D10)
 {
 	InterfaceUnknown64NodeStruct *Next;
 	InterfaceGadgetClass *Data;	// NAME 2 builder
 };
-void InterfaceRenderObjEntryStruct::Add()
+void InterfaceRenderObjClass::Add()
 { FAIL_IF(!Scene) return; RObj->Add(Scene); }
-void InterfaceRenderObjEntryStruct::Remove() { RObj->Remove(); }
+void InterfaceRenderObjClass::Remove() { RObj->Remove(); }
 
 
 
@@ -54,7 +54,7 @@ void InterfaceRenderObjEntryStruct::Remove() { RObj->Remove(); }
 
 
 
-void InterfaceRenderObjEntryStruct::Set_Scene(SceneClass *scene)
+void InterfaceRenderObjClass::Set_Scene(SceneClass *scene)	// NAME 2 builder [scene 2]
 { FAIL_IF(RObj->Peek_Scene()) RObj->Remove(); REF_PTR_SET(Scene, scene); }
 
 InterfaceGadgetClass::InterfaceGadgetClass(GadgetClass *gadget, int data, UIViewClass *view, bool active, bool unknown) :	// NAME 2 builder [gadget 2, data 2, view 2, active 2, unknown 2]
@@ -113,22 +113,22 @@ void InterfaceGadgetClass::Set_View(UIViewClass *view, LayerClass *layer)	// NAM
 }
 
 InterfaceUnknown58Class::InterfaceUnknown58Class() {}
-InterfaceUnknown58Class::~InterfaceUnknown58Class() { SLNode<InterfaceRenderObjEntryStruct> *next; for (SLNode<InterfaceRenderObjEntryStruct> *n = List.Head(); n; n = next) { InterfaceRenderObjEntryStruct *e = n->Data(); next = n->Next(); List.Remove(e); delete e; } }
-void InterfaceUnknown58Class::Add_Render_Object(RenderObjClass *r, SceneClass *s) { List.Add_Head(new InterfaceRenderObjEntryStruct(r, s)); }
+InterfaceUnknown58Class::~InterfaceUnknown58Class() { SLNode<InterfaceRenderObjClass> *next; for (SLNode<InterfaceRenderObjClass> *n = List.Head(); n; n = next) { InterfaceRenderObjClass *e = n->Data(); next = n->Next(); List.Remove(e); delete e; } }	// NAME 2 builder [next 2, n 2, e 2]
+void InterfaceUnknown58Class::Add_Render_Object(RenderObjClass *r, SceneClass *s) { List.Add_Head(new InterfaceRenderObjClass(r, s)); }	// NAME 2 builder [r 2, s 2]
 void InterfaceUnknown58Class::Unknown_686DA0(const RefCountPtr<RenderObjClass> &robj, SceneClass *scene) { Add_Render_Object(robj.Peek(), scene); }
-void InterfaceUnknown58Class::Unknown_686DD0(RenderObjClass *r) { SLNode<InterfaceRenderObjEntryStruct> *next; for (SLNode<InterfaceRenderObjEntryStruct> *n = List.Head(); n; n = next) { InterfaceRenderObjEntryStruct *e = n->Data(); next = n->Next(); if (r == e->RObj) List.Remove(e); delete e; } }
+void InterfaceUnknown58Class::Unknown_686DD0(RenderObjClass *r) { SLNode<InterfaceRenderObjClass> *next; for (SLNode<InterfaceRenderObjClass> *n = List.Head(); n; n = next) { InterfaceRenderObjClass *e = n->Data(); next = n->Next(); if (r == e->RObj) List.Remove(e); delete e; } }	// NAME 2 builder [r 2, next 2, n 2, e 2]
 // @0x686E90
-void InterfaceUnknown58Class::Activate() { for (SLNode<InterfaceRenderObjEntryStruct> *n = List.Head(); n; n = n->Next()) { n->Data()->Add(); } }
+void InterfaceUnknown58Class::Activate() { for (SLNode<InterfaceRenderObjClass> *n = List.Head(); n; n = n->Next()) { n->Data()->Add(); } }	// NAME 2 builder [n 2]
 // @0x686EE0
 void InterfaceUnknown58Class::Deactivate()
 {
-	for (SLNode<InterfaceRenderObjEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) {
+	for (SLNode<InterfaceRenderObjClass> *node = List.Head(); node != NULL; node = node->Next()) {	// NAME 2 builder
 		node->Data()->Remove();
 	}
 }
 // @0x686F10
 void InterfaceUnknown58Class::Unknown_686F10(SceneClass *s)
-{ for (SLNode<InterfaceRenderObjEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) { node->Data()->Set_Scene(s); } }
+{ for (SLNode<InterfaceRenderObjClass> *node = List.Head(); node != NULL; node = node->Next()) { node->Data()->Set_Scene(s); } }	// NAME 2 builder
 // @0x686FA0
 InterfaceUnknown64Class::InterfaceUnknown64Class() {}
 // @0x686FD0
