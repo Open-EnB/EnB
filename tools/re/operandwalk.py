@@ -19,6 +19,8 @@ library region. Each unequal byte gets one class:
 
 Commands:
   classify [--out TSV]     the table: class, bytes, sites, the levels that cover most bytes
+  objects [--top N]        the objects by moved bytes, each with its functions out of the client's order (the
+                           complement of the longest run in the client's order; our map's publics)
   levels SECTION           the classes `abs SECTION` / `rel32 SECTION` in the client target's address order: one
                            row per run of one level (target from..to, level, sites, bytes, our map's name at the
                            first target), so a level that starts at one object's contribution shows as one step
@@ -226,6 +228,46 @@ def summary(rows):
     return sorted(by.items(), key=lambda kv: -kv[1]['bytes'])
 
 
+def out_of_order(names, client_at):
+    """Our functions (in our order) whose client addresses leave the longest increasing run: the ones to move."""
+    seq = [(n, client_at[n]) for n in names if n in client_at]
+    tails, idx, prev = [], [], [None] * len(seq)
+    for i, (_, x) in enumerate(seq):
+        j = bisect.bisect_left(tails, x)
+        if j == len(tails):
+            tails.append(x)
+            idx.append(i)
+        else:
+            tails[j] = x
+            idx[j] = i
+        prev[i] = idx[j - 1] if j else None
+    keep, i = set(), idx[-1] if idx else None
+    while i is not None:
+        keep.add(i)
+        i = prev[i]
+    return [seq[i] for i in range(len(seq)) if i not in keep]
+
+
+def objects(rows, client_functions, our_map):
+    """[(object, moved bytes, [(name, client address, our address)])] by moved bytes: each object's functions out
+    of the client's order (publics of our map; statics are not in it)."""
+    om = sorted((v, n, o) for v, n, o in our_map)
+    ok = [v for v, _, _ in om]
+    moved = collections.Counter()
+    for va, n, cls, _, _ in rows:
+        if cls == 'moved':
+            moved[om[bisect.bisect_right(ok, va) - 1][2]] += n
+    cat = {}
+    for v, n in client_functions:
+        cat.setdefault(n, v)
+    oat = {n: v for v, n, _ in om}
+    out = []
+    for o, b in moved.most_common():
+        names = [n for _, n, ob in om if ob == o]
+        out.append((o, b, [(n, c, oat[n]) for n, c in out_of_order(names, cat)]))
+    return out
+
+
 def level_runs(rows, cls):
     """Rows of one class in target order, merged while the level stays: [lo, hi, level, sites, bytes]."""
     pts = sorted((tc, level, n) for _, n, c, tc, level in rows if c == cls and tc is not None)
@@ -243,7 +285,7 @@ def level_runs(rows, cls):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=('classify', 'levels'))
+    ap.add_argument('cmd', choices=('classify', 'levels', 'objects'))
     ap.add_argument('section', nargs='?', help='levels: .bss, .data, .rdata, thunks, app, lib')
     ap.add_argument('--ours', default=EXACT)
     ap.add_argument('--map')
@@ -252,6 +294,7 @@ def main(argv=None):
     ap.add_argument('--hi', type=lambda x: int(x, 0), default=APP_HI)
     ap.add_argument('--out', help='classify: every site as TSV')
     ap.add_argument('--min-sites', type=int, default=1, help='levels: leave out runs with fewer sites')
+    ap.add_argument('--top', type=int, default=30, help='objects: how many objects')
     a = ap.parse_args(argv)
     client, ours = Image(a.client), Image(a.ours)
     rows = classify(client, ours, a.lo, a.hi, function_starts(), capstone_decoder())
@@ -270,6 +313,11 @@ def main(argv=None):
                 for va, n, cls, tc, level in rows:
                     f.write(f'0x{va:X}\t{n}\t{cls}\t{"" if tc is None else f"0x{tc:X}"}\t'
                             f'{"" if level is None else level}\n')
+        return 0
+    if a.cmd == 'objects':
+        for o, b, bad in objects(rows, client_functions(), our_map)[:a.top]:
+            print(f'{b:7,} {o}: ' + (', '.join(f'{n} (client 0x{c:X}, ours 0x{v:X})' for n, c, v in bad[:4])
+                                       or 'no public function out of order (statics, extents or names)'))
         return 0
     if not a.section:
         ap.error('levels needs a section')

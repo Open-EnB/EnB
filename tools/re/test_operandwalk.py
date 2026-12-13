@@ -107,6 +107,21 @@ class Classify(unittest.TestCase):
         self.assertEqual([r[2] for r in shifted], ['moved'])
 
 
+class Objects(unittest.TestCase):
+    def test_out_of_order(self):
+        cat = {'a': 1, 'b': 2, 'c': 3, 'd': 4}
+        self.assertEqual(W.out_of_order(['a', 'd', 'b', 'c'], cat), [('d', 4)])
+        self.assertEqual(W.out_of_order(['a', 'x', 'b'], cat), [])
+
+    def test_objects(self):
+        rows = [(0x10, 4, 'moved', None, None), (0x30, 2, 'moved', None, None), (0x50, 1, 'code', None, None)]
+        cf = [(0x10, 'f'), (0x20, 'g'), (0x30, 'h')]
+        om = [(0x10, 'g', 'x.obj'), (0x20, 'h', 'x.obj'), (0x30, 'f', 'x.obj')]
+        (o, b, bad), = W.objects(rows, cf, om)
+        self.assertEqual((o, b), ('x.obj', 6))
+        self.assertEqual(bad, [('f', 0x10, 0x30)])
+
+
 class Levels(unittest.TestCase):
     def test_runs_merge_while_the_level_stays(self):
         rows = [(1, 4, 'abs .bss', 0x100, -8), (2, 4, 'abs .bss', 0x104, -8), (3, 2, 'abs .bss', 0x200, -16),
