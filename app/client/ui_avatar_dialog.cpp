@@ -137,7 +137,7 @@ void AvatarDialogInterface::One_Time()
 	Initialize();
 }
 
-// NOT EXACT: register (the client keeps this in edi and the button pointer / the space client in esi, ours the other way round; tried: an early return, a 5-based loop, a button pointer, the space client declared first)
+// (Peek_Font_Style() gives the client's esi/edi ranking and ecx load)
 // 0x552980
 void AvatarDialogInterface::Activate()
 {
@@ -146,11 +146,11 @@ void AvatarDialogInterface::Activate()
 		State = UI_OPEN;
 		for (int i = 0; i < NUM_ANSWERS; i++) {
 			if (Answers[i].length()) {
-				Buttons[i + 5]->Unknown34->Change_Text(Answers[i].c_str(), 0);
+				Buttons[i + 5]->Peek_Font_Style()->Change_Text(Answers[i].c_str(), 0);
 				Buttons[i + 5]->Enable(true);
 				Buttons[i + 5]->RObj->Set_Hidden(false);
 			} else {
-				Buttons[i + 5]->Unknown34->Change_Text("", 0);
+				Buttons[i + 5]->Peek_Font_Style()->Change_Text("", 0);
 				Buttons[i + 5]->Enable(false);
 				Buttons[i + 5]->RObj->Set_Hidden(true);
 			}
