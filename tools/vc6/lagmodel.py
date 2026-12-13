@@ -5,6 +5,7 @@ fit for real units. Host VC6 only (vc6config's vc6_root); plain cl runs in .work
     python tools/vc6/lagmodel.py order UNIT.cpp               the unit's object order with client addresses
     python tools/vc6/lagmodel.py sweep UNIT.cpp K1,K2,.. [--before LINE] [--watch S1,S2]
     python tools/vc6/lagmodel.py weigh UNIT.cpp 'inc1|inc2,inc3' [--watch SYMBOL]
+    python tools/vc6/lagmodel.py reorder UNIT.cpp [--all]  each own #include moved to each earlier slot: fewer out of order?
 
 THE MODEL (image builder IM7, run 2026-12-13; every rule measured on VC6 SP4 with `check`'s cases):
 * Mass. Every function body the front end parses has a mass: its IL (statements and expressions; dead code such
@@ -31,8 +32,15 @@ THE MODEL (image builder IM7, run 2026-12-13; every rule measured on VC6 SP4 wit
   pad weight of include lines moved first. One K window for every lagging inline means a uniform deficit ahead
   of them (an include missing or in another order); disjoint windows for two inlines of one class mean the mass
   BETWEEN them differs (another text of that header), which no include order supplies.
-Not modelled here: the template-instance waves (front-end reference rounds; workflow.md 3.1 rules 4, 6, 7) and
-the creation order of compiler-generated members in a unit without a .pch.
+Template instances (measured, not a predictor): they come out after the unit's functions in rounds; inside a round
+class-template members follow the order their classes were instantiated, then declaration order, whatever order the
+code references them in (`check` tests it); member-template instances of a non-template class come after the
+class-template members of their round. Not modelled: what puts a template constructor's callees a round early
+(unique_design_id_lookup's basic_ios() / basic_iostream(sb*)), the per-type place of a class template's member
+template (unknown_79d250's Get_Value_Map<T> before, in the client after, its hashtable<T>'s find_or_insert / erase:
+neither member order nor completing hash_map<T> early moves it) and the creation order of a no-PCH unit's virtual
+groups (encode: in-class constructors give ~R ??_GR U4 U8 ??_GLeaf ~Leaf ??_GComp ~Comp, ours, in every placement
+of the constructors and ~R; only implicit constructors give the client's ??_GLeaf ??_GComp ~Leaf ~Comp).
 """
 import argparse
 import bisect
@@ -214,6 +222,16 @@ def check():
     t('??_G lags with the in-class virtuals; an unused in-class copy constructor moves it later',
       emitted_after(g1, '?_GC') > emitted_after(g0, '?_GC') and emitted_after(g0, '?_GC') >= emitted_after(g0, 'g@C'),
       (emitted_after(g0, 'g@C'), emitted_after(g0, '?_GC'), emitted_after(g1, '?_GC')))
+    big = 'ext(v+%d)+ext(2)+ext(3)+ext(4)+ext(5)+ext(6)+ext(7)+ext(8)+ext(9)'
+    tw = ('int ext(int);\n#pragma inline_depth(0)\n'
+          'template <class T> struct A { T v; int a1(){ return %s; } int a2(){ return %s; } };\n'
+          'template <class T> struct B { T v; int b1(){ return %s; } int b2(){ return %s; } };\n'
+          % (big % 1, big % 2, big % 3, big % 4))
+    use = 'int f0(int x){ return gb.b2() + ga.a2() + gb.b1() + ga.a1(); }\n'
+    oa = [short(n)[:2] for n in compile_files('waveA', {'a.cpp': tw + 'A<int> ga; B<int> gb;\n' + use}, 'a.cpp', '')]
+    ob = [short(n)[:2] for n in compile_files('waveB', {'a.cpp': tw + 'B<int> gb; A<int> ga;\n' + use}, 'a.cpp', '')]
+    t('inside a round, class-template members follow class instantiation order, then declaration order',
+      oa[-4:] == ['a1', 'a2', 'b1', 'b2'] and ob[-4:] == ['b1', 'b2', 'a1', 'a2'], (oa[-4:], ob[-4:]))
     # the pure model against the compiler: masses fitted from two runs predict a third
     f_mass = 1.0
     p_mass = (at[80] - at[0]) / 80.0
@@ -227,17 +245,18 @@ def check():
 
 
 # ------------------------------------------------------------------------------------------------- real units
-def unit_flags(path):
+def unit_flags(path, first_includes=()):
     import libdefs
     f = libdefs.FILE_FLAGS.get(('app', os.path.basename(path).lower()), libdefs.LIB_FLAGS['app'])
     d = ' '.join('/D ' + x for x in libdefs.APP_LIBS['app']['defines'])
-    inc = [os.path.dirname(path)] + libdefs.tree_includes() + [os.path.join(REPO, 'app')]
+    inc = list(first_includes) + [os.path.dirname(path)] + libdefs.tree_includes() + [os.path.join(REPO, 'app')]
     return f + ' ' + d + ' ' + ' '.join('/I"%s"' % p for p in inc)
 
 
-def compile_unit(path, text, tag, extra=''):
+def compile_unit(path, text, tag, extra='', first_includes=()):
     """Compile a variant text of an app unit beside a copy (its quoted includes resolve from the unit's folder,
-    which is on /I first); return the object path. __FILE__ differs from the build's: read the order only."""
+    which is on /I first, after first_includes: folders of header variants); return the object path. __FILE__
+    differs from the build's: read the order only."""
     d = os.path.join(WORK, 'units')
     os.makedirs(d, exist_ok=True)
     src = os.path.join(d, tag + '.cpp')
@@ -246,7 +265,7 @@ def compile_unit(path, text, tag, extra=''):
     for p in (obj, os.path.join(d, tag + '.pch')):
         if os.path.exists(p):
             os.remove(p)
-    cmd = 'cl %s %s /Fo"%s" /Fp"%s" "%s"' % (unit_flags(path), extra, obj, os.path.join(d, tag + '.pch'), src)
+    cmd = 'cl %s %s /Fo"%s" /Fp"%s" "%s"' % (unit_flags(path, first_includes), extra, obj, os.path.join(d, tag + '.pch'), src)
     r = subprocess.run(cmd, cwd=d, env=cl_env(), capture_output=True, text=True, shell=True)
     if not os.path.exists(obj):
         raise RuntimeError(r.stdout[-2000:] + r.stderr[-1000:])
@@ -369,6 +388,37 @@ def cmd_weigh(a):
               ' '.join(b[:40] for b in bad[:6]), flush=True)
 
 
+def include_moves(text):
+    """(label, text) for every one of the unit's own leading #include lines moved to every earlier include slot."""
+    lines = text.split('\n')
+    inc = [i for i, l in enumerate(lines) if l.startswith('#include')]
+    out = []
+    for a in range(len(inc)):
+        for b in range(a):
+            L = list(lines)
+            moved = L.pop(inc[a])
+            L.insert(inc[b], moved)
+            out.append(('%s before %s' % (lines[inc[a]][9:].strip(), lines[inc[b]][9:].strip()), '\n'.join(L)))
+    return out
+
+
+def cmd_reorder(a):
+    addrs = client_addresses()
+    path = os.path.abspath(a.unit)
+    text = open(path).read()
+    stem = os.path.basename(path)[:-4]
+    base = out_of_order(object_order(compile_unit(path, text, f'{stem}__r')), addrs)
+    print('as is: %d out of order' % len(base), flush=True)
+    for i, (label, t) in enumerate(include_moves(text)):
+        try:
+            bad = out_of_order(object_order(compile_unit(path, t, f'{stem}__r{i}')), addrs)
+        except RuntimeError:
+            print('%-60s does not compile' % label)
+            continue
+        if len(bad) < len(base) or a.all:
+            print('%-60s %d %s' % (label, len(bad), ' '.join(b[:40] for b in bad[:4])), flush=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest='cmd', required=True)
@@ -384,6 +434,9 @@ def main():
     g.add_argument('unit')
     g.add_argument('groups', help="include groups to move first: 'a.h|b.h,c.h' (an empty group: as is)")
     g.add_argument('--watch')
+    r = s.add_parser('reorder')
+    r.add_argument('unit')
+    r.add_argument('--all', action='store_true', help='print every move, not only those with fewer out of order')
     a = p.parse_args()
     if a.cmd == 'check':
         bad = 0
@@ -391,7 +444,7 @@ def main():
             bad += not ok
             print('%-4s %s  %s' % ('ok' if ok else 'FAIL', rule, detail))
         sys.exit(1 if bad else 0)
-    {'order': cmd_order, 'sweep': cmd_sweep, 'weigh': cmd_weigh}[a.cmd](a)
+    {'order': cmd_order, 'sweep': cmd_sweep, 'weigh': cmd_weigh, 'reorder': cmd_reorder}[a.cmd](a)
 
 
 if __name__ == '__main__':
