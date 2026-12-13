@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14491 | 2923 |
+| 2 | one namer's description of what it is or does | 14493 | 2923 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16087 | 4161 |
 
 ## For review (score 3 and below)
@@ -17933,8 +17933,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camera` | `app/client/enbscene.cpp:171` | builder: parameter of ENBSceneClass::Apply_Projectors |
 | 2 | `dynamic_it` | `app/client/enbscene.cpp:178` | builder |
 | 2 | `static_it` | `app/client/enbscene.cpp:185` | builder |
-| 2 | `params` | `app/client/enbscene.cpp:210` | builder |
-| 2 | `aabox_test` | `app/client/enbscene.cpp:218` | builder |
+| 2 | `x` | `app/client/enbscene.cpp:210` | builder |
+| 2 | `y` | `app/client/enbscene.cpp:211` | builder |
+| 2 | `params` | `app/client/enbscene.cpp:212` | builder |
+| 2 | `aabox_test` | `app/client/enbscene.cpp:220` | builder |
 | 2 | `camera` | `app/client/enbscene.h:35` | builder: parameter of Apply_Projectors |
 | 2 | `to` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
 | 2 | `from` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
