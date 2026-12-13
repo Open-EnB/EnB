@@ -58,7 +58,7 @@ void OptionManagerClass::Set_Defaults(SpaceClientClass *client)
 	OptionBoolClass *bool_option;  // NAME 2 builder
 	OptionFloatClass *float_option;  // NAME 2 builder
 	OptionIntClass *int_option;  // NAME 2 builder
-	OptionVec3Class *vector_option;
+	OptionVec3Class *vector_option;	// NAME 2 builder
 	OptionStringClass *string_option;  // NAME 2 builder
 	bool_option = new OptionBoolClass("Chat_Tell", true);
 	Bools[bool_option->Get_Option_Name()] = bool_option;
@@ -637,7 +637,7 @@ void OptionManagerClass::Load_Options(__int64 character_id, SpaceClientClass *cl
 					continue;
 				}
 				TPoint3D<float> value = ini.Get_Point(section, "OptionValue", TPoint3D<float>(0.0f, 0.0f, 0.0f));
-				OptionVec3Class *option = Find_Vector3(name);
+				OptionVec3Class *option = Find_Vector3(name);	// NAME 2 builder
 				if (option != NULL) {
 					option->Set_Value(Vector3(value.X, value.Y, value.Z));
 				} else {
@@ -720,9 +720,9 @@ void OptionManagerClass::Save_Options()
 
 	index = 0;
 	{
-		std::hash_map<std::string, OptionVec3Class *>::iterator it;
+		std::hash_map<std::string, OptionVec3Class *>::iterator it;	// NAME 2 builder
 		for (it = Vectors.begin(); it != Vectors.end(); ++it) {
-			OptionVec3Class *option = (*it).second;
+			OptionVec3Class *option = (*it).second;	// NAME 2 builder
 			_snprintf(section, 64, "%s-%03d", "VECTOR3", index);
 			ini.Put_String(section, "OptionName", option->Get_Option_Name());
 			Vector3 value = option->Get_Value();
@@ -761,7 +761,7 @@ OptionFloatClass *OptionManagerClass::Find_Float(const char *name)  // NAME 3 ag
 	return(Find_Option(Floats, name));
 }
 
-OptionVec3Class *OptionManagerClass::Find_Vector3(const char *name)
+OptionVec3Class *OptionManagerClass::Find_Vector3(const char *name)	// NAME 2 builder [name 2]
 {
 	return(Find_Option(Vectors, name));
 }
@@ -800,7 +800,7 @@ float OptionManagerClass::Get_Float(const char *name)
 
 Vector3 OptionManagerClass::Get_Vector3(const char *name)
 {
-	OptionVec3Class *option = Find_Vector3(name);
+	OptionVec3Class *option = Find_Vector3(name);	// NAME 2 builder
 	if (option != NULL) {
 		return(option->Value);
 	}
@@ -846,7 +846,7 @@ float OptionManagerClass::Get_Default_Float(const char *name)
 
 Vector3 OptionManagerClass::Get_Default_Vector3(const char *name)
 {
-	OptionVec3Class *option = Find_Vector3(name);
+	OptionVec3Class *option = Find_Vector3(name);	// NAME 2 builder
 	if (option != NULL) {
 		return(option->Default);
 	}

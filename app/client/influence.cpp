@@ -15,7 +15,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 
-InfluenceRegionClass::InfluenceRegionClass(ClientClass *client, unsigned id) :
+InfluenceRegionClass::InfluenceRegionClass(ClientClass *client, unsigned id) :	// NAME 2 builder
 	Client(client),
 	ID(id)
 {

@@ -40,7 +40,7 @@ class PositionalAdapterClass : public PositionalStateClass	// NAME 5 thunk confi
 {
 public:
 	PositionalAdapterClass(PositionalStateClass *state);	// 0x714870  // NAME 1 [state]: neutral
-	virtual ~PositionalAdapterClass();				// 0x714940 (scalar deleting 0x714910)
+	virtual ~PositionalAdapterClass();				// 0x714940 (scalar deleting 0x714910)  // NAME 2 builder
 	virtual int Get_Type();					// 0x7149D0
 	virtual Matrix3D Get_Current_Transform(unsigned int time);	// 0x714A10  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);	// 0x714A60  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's

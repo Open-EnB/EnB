@@ -417,7 +417,7 @@ VirtualPacketClass *ConnectionAdapter::Receive_Packet()
 	return(packet);
 }
 
-bool ConnectionAdapter::Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g)
+bool ConnectionAdapter::Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g)	// NAME 2 builder [a 2, b 2, c 2, d 2, e 2, f 2, g 2]
 {
 	if (Connection == 0) return(false);
 	return(Connection->Get_Stats(a, b, c, d, e, f, g));

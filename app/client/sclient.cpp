@@ -5435,7 +5435,7 @@ void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 }
 
 // 0x751850 (cpacket.cpp: GUILD_RANK_NAMES_SECTOR 211): the guild window's rank names, as 0x7517E0
-void SpaceClientClass::Unknown_751850(std::vector<RankNamesStruct> &ranks)
+void SpaceClientClass::Unknown_751850(std::vector<RankNamesStruct> &ranks)	// NAME 1 neutral: the placeholder kept (IM8 renamed only its type)
 {
 	if (ChatPanel) {
 		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder

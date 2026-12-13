@@ -33,8 +33,8 @@ public:
 	// One item of the tree (16 bytes; the vector instances compare items by address)
 	struct ItemStruct  // NAME 5 thunk confirmed: nested, 19 of 30 slots land as TreeMenuInterface::ItemStruct (IM8 ccs.py --owner, 1e-48 expected false); was UITreeMItemStruct
 	{
-		bool operator == (const ItemStruct &that) const { return(&that == this); }
-		bool operator != (const ItemStruct &that) const { return(&that != this); }
+		bool operator == (const ItemStruct &that) const { return(&that == this); }	// NAME 2 builder [that 2]
+		bool operator != (const ItemStruct &that) const { return(&that != this); }	// NAME 2 builder [that 2]
 
 		int Id;												// +0x00 (what Find looks up)  // NAME 3 agree qwen+sonnet: neutral
 		char *String;										// +0x04 (copied when the tree owns its strings)  // NAME 1: neutral
@@ -45,8 +45,8 @@ public:
 	// One shown line (12 bytes)
 	struct LineStruct  // NAME 5 thunk confirmed: nested, 12 of 14 slots land as TreeMenuInterface::LineStruct (IM8 subchk.py, its sibling's owner); was UITreeMLineStruct
 	{
-		bool operator == (const LineStruct &that) const { return(&that == this); }
-		bool operator != (const LineStruct &that) const { return(&that != this); }
+		bool operator == (const LineStruct &that) const { return(&that == this); }	// NAME 2 builder [that 2]
+		bool operator != (const LineStruct &that) const { return(&that != this); }	// NAME 2 builder [that 2]
 
 		UIMeshBttnClass *Desc;							// +0x00 ('DESC%02d')  // NAME 3 agree qwen+sonnet: the bone's
 		UIMeshBttnClass *PlusMinus;						// +0x04 ('PM%02d')  // NAME 3 agree qwen+sonnet: the bone's

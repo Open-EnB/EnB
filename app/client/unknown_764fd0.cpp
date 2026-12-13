@@ -43,7 +43,7 @@ void Unknown764FD0Class::Load_From_Options()
 // @0x765540
 void Unknown764FD0Class::Unknown_765540()
 {
-	OptionVec3Class *option;
+	OptionVec3Class *option;	// NAME 2 builder
 
 	option = OptionManagerClass::Instance->Find_Vector3("Color_Context");
 	if (option != NULL) {

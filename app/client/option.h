@@ -66,7 +66,7 @@ class OptionFloatClass  // NAME 5 thunk confirmed: a class (the key flip lands 1
 
 class OptionVec3Class  // NAME 5 thunk confirmed: 13 of its 23 contained slots land near as a class (IM8 ccs.py / ccheck.py, its siblings' Option<Type>Class); was Vector3OptionStruct (0x28 bytes)
 { public:
-	OptionVec3Class(const char *name, Vector3 value) : Name(name), Value(value), Default(value) {}	// 0x7F81A0
+	OptionVec3Class(const char *name, Vector3 value) : Name(name), Value(value), Default(value) {}	// 0x7F81A0  // NAME 2 builder [name 2, value 2]
 	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F8240  // NAME 5 thunk probable; was Get_Name
 	Vector3 Get_Value() { return(Value); }		// inlined into Save  // NAME 2: what it does
 	void Set_Value(Vector3 value) { Value = value; }		// 0x765BB0 (the linker's one copy)  // NAME 2: what it does
@@ -105,7 +105,7 @@ public:
 	OptionBoolClass *Find_Bool(const char *name);			// 0x7F9520  // NAME 2 [name 2] : what it does
 	OptionIntClass *Find_Int(const char *name);			// 0x7F9550  // NAME 3 agree qwen+sonnet [name 2] : what it does
 	OptionFloatClass *Find_Float(const char *name);		// 0x7F9580  // NAME 3 agree qwen+sonnet [name 2] : what it does
-	OptionVec3Class *Find_Vector3(const char *name);	// 0x7F95B0  // NAME 3 agree qwen+sonnet: what it does
+	OptionVec3Class *Find_Vector3(const char *name);	// 0x7F95B0  // NAME 3 agree qwen+sonnet [name 2]: what it does
 	OptionStringClass *Find_String(const char *name);		// 0x7F95E0  // NAME 3 agree qwen+sonnet [name 2] : what it does
 
 	bool Get_Bool(const char *name);						// 0x7F9610  // NAME 3 agree qwen+sonnet: what it does

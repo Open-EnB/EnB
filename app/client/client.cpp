@@ -79,9 +79,9 @@ ClientClass::~ClientClass()
 		object->Unknown_08();
 		delete object;
 	}
-	HashNodeClass<InfluenceRegionClass *> *record = InfluenceList.First_Valid();
+	HashNodeClass<InfluenceRegionClass *> *record = InfluenceList.First_Valid();	// NAME 2 builder
 	while (record) {
-		HashNodeClass<InfluenceRegionClass *> *next = record->Next_Valid();
+		HashNodeClass<InfluenceRegionClass *> *next = record->Next_Valid();	// NAME 2 builder
 		InfluenceList.Remove(record);
 		delete record->Get_Record();
 		record = next;
@@ -199,9 +199,9 @@ EffectClass *ClientClass::Find_Effect(unsigned id)
 }
 
 // 0x727460
-InfluenceRegionClass *ClientClass::Find_Unknown86C(unsigned id)
+InfluenceRegionClass *ClientClass::Find_Unknown86C(unsigned id)	// NAME 1 neutral [id 2, id 2]: the placeholder kept (IM8 renamed only its type)
 {
-	HashNodeClass<InfluenceRegionClass *> *node = InfluenceList.Find(id);
+	HashNodeClass<InfluenceRegionClass *> *node = InfluenceList.Find(id);	// NAME 2 builder
 	if (node) {
 		return(node->Get_Record());
 	}
@@ -270,17 +270,17 @@ EffectClass *ClientClass::Get_Effect(unsigned id)
 }
 
 // 0x727B40
-void ClientClass::Add_Unknown86C(InfluenceRegionClass *record)
+void ClientClass::Add_Unknown86C(InfluenceRegionClass *record)	// NAME 1 neutral [record 2, record 2]: the placeholder kept (IM8 renamed only its type)
 {
 	record->Node.Set_Key(record->ID);
 	InfluenceList.Add(&record->Node);
 }
 
 // 0x727CA0
-InfluenceRegionClass *ClientClass::Remove_Unknown86C(unsigned id)
+InfluenceRegionClass *ClientClass::Remove_Unknown86C(unsigned id)	// NAME 1 neutral [id 2, id 2]: the placeholder kept (IM8 renamed only its type)
 {
-	InfluenceRegionClass *record = NULL;
-	HashNodeClass<InfluenceRegionClass *> *node = InfluenceList.Find(id);
+	InfluenceRegionClass *record = NULL;	// NAME 2 builder
+	HashNodeClass<InfluenceRegionClass *> *node = InfluenceList.Find(id);	// NAME 2 builder
 	if (node) {
 		record = node->Get_Record();
 		InfluenceList.Remove(node);

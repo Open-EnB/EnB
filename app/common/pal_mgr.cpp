@@ -13,7 +13,7 @@ struct ImageStruct {  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.
 	int Height;					// NAME 3 agree qwen+sonnet: what it holds
 	unsigned char *Data;		// NAME 2: what it holds
 
-	ImageStruct(int width, int height) : Width(width), Height(height), Data(NULL)
+	ImageStruct(int width, int height) : Width(width), Height(height), Data(NULL)	// NAME 2 builder [width 2, height 2]
 	{
 		Data = new unsigned char[Width * Height * 3];
 	}
@@ -61,7 +61,7 @@ void PaletteManagerClass::Init(void)
 
 
 
-static void Load_Palette_Image(const char *filename, std::vector<ImageStruct *> &palettes)
+static void Load_Palette_Image(const char *filename, std::vector<ImageStruct *> &palettes)	// NAME 2 builder [filename 2, palettes 2]
 {
 	Targa targa;
 
@@ -69,7 +69,7 @@ static void Load_Palette_Image(const char *filename, std::vector<ImageStruct *> 
 	FAIL_IF(TARGA_ERROR_HANDLER(targa.Load(filename, TGAF_IMAGE, false),filename)) return;
 	FAIL_IF(targa.Header.PixelDepth != 24) return;
 	targa.YFlip();
-	ImageStruct *image = new ImageStruct(targa.Header.Width, targa.Header.Height);
+	ImageStruct *image = new ImageStruct(targa.Header.Width, targa.Header.Height);	// NAME 2 builder
 
 	FAIL_IF(!image) return;
 	memcpy(image->Data, targa.GetImage(), targa.Header.Width * targa.Header.Height * 3);

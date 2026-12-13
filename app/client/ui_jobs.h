@@ -21,8 +21,8 @@ class JobAcceptReplyPacketClass;
 // One job as the window keeps it (0x48 bytes; made from a JOB_LIST 147 JobStruct by 0x5A3BC0, copied by 0x5A2C50)
 class JobInfoClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 6 of 8 slots, 8e-12 expected false; was UIJobsInfoStruct
 { public:
-	JobInfoClass() : Category(0), Unknown04(""), Unknown14(""), Unknown24(""), Unknown34(""), Unknown44(0) {}	// (inline: 0x5A2C50, 0x5A3BC0)
-	~JobInfoClass() { Unknown04.erase(); Unknown24.erase(); Unknown34.erase(); }	// 0x5A2250 (out of line after slot +0x58, the first caller)
+	JobInfoClass() : Category(0), Unknown04(""), Unknown14(""), Unknown24(""), Unknown34(""), Unknown44(0) {}	// (inline: 0x5A2C50, 0x5A3BC0)  // NAME 2 builder
+	~JobInfoClass() { Unknown04.erase(); Unknown24.erase(); Unknown34.erase(); }	// 0x5A2250 (out of line after slot +0x58, the first caller)  // NAME 2 builder
 
 	int Category;										// +0x00: the category (JobStruct +0x04; 0 combat, 1 trade, 2 explore: what +0xD4 picks)	// NAME 3 agree qwen+sonnet; was Unknown00
 	std::string Unknown04;								// +0x04: the first column's text (JobStruct +0x10)
@@ -95,7 +95,7 @@ public:
 	int CurrentCategory;										// +0x0D4 the category shown (-1 for none)	// NAME 3 agree qwen+sonnet; was Unknown0D4
 	bool SortReversed;									// +0x0D8 the order turned round	// NAME 3 agree qwen+sonnet; was Unknown0D8
 	std::vector<JobInfoClass *> JobInfo;			// +0x0DC the category's jobs, sorted  // NAME 2 builder: the FAIL_IF's
-	std::list<JobInfoClass *> Unknown0EC;			// +0x0EC every job (JOB_LIST 147 adds, JOB_DELETE 149 takes out)
+	std::list<JobInfoClass *> Unknown0EC;			// +0x0EC every job (JOB_LIST 147 adds, JOB_DELETE 149 takes out)  // NAME 1 neutral: the placeholder kept (IM8 renamed only its type)
 	UIMeshBttnClass *Unknown0F8[11];  // NAME 1 neutral: +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept')
 	UIMeshBttnClass *RowButtons[10];					// +0x124 the rows' buttons ('name%02d')	// NAME 3 agree qwen+sonnet; was Unknown124
 	UIJobsRowStruct RowTexts[10];						// +0x14C the rows' texts	// NAME 3 agree qwen+sonnet; was Unknown14C

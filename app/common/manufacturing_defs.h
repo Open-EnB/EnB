@@ -113,14 +113,14 @@ enum ManufacturingModeEnum	// vtable 0xB013EC, 4 bytes  // NAME 5 thunk confirme
 	MODE_COUNT				// String_To_Value's bound (it reads one past the table)  // NAME 1: by analogy with MANUFACTURING_VALIDITY_COUNT
 };
 
-bool String_To_Value(const char *text, MfgSubCategoryEnum *value);				// 0x8456C0
-char *Value_To_String(char *buf, int size, MfgSubCategoryEnum value);			// 0x845780
-bool String_To_Value(const char *text, ManufacturingDifficultyEnum *value);				// 0x846110
-char *Value_To_String(char *buf, int size, ManufacturingDifficultyEnum value);			// 0x846160
-bool String_To_Value(const char *text, ManufacturingValidityEnum *value);				// 0x846040
-char *Value_To_String(char *buf, int size, ManufacturingValidityEnum value);			// 0x846090
-bool String_To_Value(const char *text, ManufacturingModeEnum *value);				// 0x8458C0
-char *Value_To_String(char *buf, int size, ManufacturingModeEnum value);			// 0x845910
+bool String_To_Value(const char *text, MfgSubCategoryEnum *value);				// 0x8456C0  // NAME 2 builder
+char *Value_To_String(char *buf, int size, MfgSubCategoryEnum value);			// 0x845780  // NAME 2 builder
+bool String_To_Value(const char *text, ManufacturingDifficultyEnum *value);				// 0x846110  // NAME 2 builder
+char *Value_To_String(char *buf, int size, ManufacturingDifficultyEnum value);			// 0x846160  // NAME 2 builder
+bool String_To_Value(const char *text, ManufacturingValidityEnum *value);				// 0x846040  // NAME 2 builder
+char *Value_To_String(char *buf, int size, ManufacturingValidityEnum value);			// 0x846090  // NAME 2 builder
+bool String_To_Value(const char *text, ManufacturingModeEnum *value);				// 0x8458C0  // NAME 2 builder
+char *Value_To_String(char *buf, int size, ManufacturingModeEnum value);			// 0x845910  // NAME 2 builder
 
 
 

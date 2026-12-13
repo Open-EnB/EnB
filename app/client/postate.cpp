@@ -47,7 +47,7 @@ const float Unknown_B026D0 = 150.0f;	// (0x716400 squares it)  // NAME 1: neutra
 
 
 
-PositionalAdapterClass::PositionalAdapterClass(PositionalStateClass *state) :
+PositionalAdapterClass::PositionalAdapterClass(PositionalStateClass *state) :	// NAME 2 builder
 	PositionState(state)
 {
 	G_ASSERT(PositionState);
@@ -61,7 +61,7 @@ PositionalAdapterClass::~PositionalAdapterClass()
 
 }
 
-int PositionalAdapterClass::Get_Type()
+int PositionalAdapterClass::Get_Type()	// NAME 2 builder
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Get_Type());

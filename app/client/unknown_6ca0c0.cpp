@@ -28,7 +28,7 @@ char Random_Letter()	// NAME 2: random ASCII alphanumeric for FONT_EFFECT_RANDLE
 
 
 // 0x6CA0C0 FontSys::Update_Effect
-void FontSys::Update_Effect(EffectsInfo *effect)
+void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 {
 	FontSys *style = this;
 	if (effect == NULL) {
@@ -488,8 +488,8 @@ void FontSys::Update_Effect(EffectsInfo *effect)
 		if (first_step) {
 			style->Unknown274[3] = 0;
 		}
-		const ColorInfo *second = style->Colors[1];
-		const ColorInfo *current = style->Colors[style->ColorIndex];
+		const ColorInfo *second = style->Colors[1];	// NAME 2 builder
+		const ColorInfo *current = style->Colors[style->ColorIndex];	// NAME 2 builder
 		float wave = sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f);
 		TPoint3D<int> half = (second->RGB - current->RGB) / 2;
 		TPoint3D<int> mid = (second->RGB + current->RGB) / 2;	// NAME 2 builder: midpoint RGB between second and current color
@@ -503,7 +503,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)
 	case FONT_EFFECT_TOGGLE: {
 		// toward the second color
 		style->Unknown4C5 = false;
-		const ColorInfo *second = style->Colors[1];
+		const ColorInfo *second = style->Colors[1];	// NAME 2 builder
 		float step = (float)delta * effect->Speed * 0.01f;
 		style->TargetColor.Color.X = Approach(style->TargetColor.Color.X, (float)second->RGB.X * 0.00392156f, step);
 		style->TargetColor.Color.Y = Approach(style->TargetColor.Color.Y, (float)second->RGB.Y * 0.00392156f, step);

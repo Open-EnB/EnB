@@ -53,7 +53,7 @@ public:
 class ConnectionAdapter : public ConnectionClass	// NAME 5 thunk confirmed: combosearch 9 of 10 sure slots, 3e-22 expected false; was ForwardingConnectionClass
 {
 public:
-	virtual ~ConnectionAdapter() { delete Connection; Connection = 0; }	// +0x00 0x821E40 / 0x821E70 (inline: dbgconn.cpp's destructors inline it, 0x825170 / 0x8251A0)
+	virtual ~ConnectionAdapter() { delete Connection; Connection = 0; }	// +0x00 0x821E40 / 0x821E70 (inline: dbgconn.cpp's destructors inline it, 0x825170 / 0x8251A0)  // NAME 2 builder
 	virtual VirtualPacketClass *Receive_Packet();									// +0x0C 0x821BB0: the packet's connection is the wrapper  // NAME 5 thunk confirmed; was Receive
 	virtual bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// +0x2C 0x821BE0
 	virtual bool Send_Packet(PacketClass *packet) { return(Connection->Send_Packet(packet)); }				// +0x04 0x821CD0  // NAME 5 thunk confirmed [packet 2]; was Send_Message
@@ -69,7 +69,7 @@ public:
 
 	ConnectionClass *Connection;	// +0x08 the wrapped connection  // NAME 2: what it holds (the assert names the argument)
 
-	ConnectionAdapter(ConnectionClass *connection)			// inlined in every wrapper's constructor (assert l.74)
+	ConnectionAdapter(ConnectionClass *connection)			// inlined in every wrapper's constructor (assert l.74)  // NAME 2 builder [connection 2]
 	{
 		G_ASSERT(connection);
 		Connection = connection;

@@ -14,7 +14,7 @@ class ProxyRenderObjClass : public RenderObjClass  // NAME 5 thunk confirmed: th
 public:
 	ProxyRenderObjClass(bool render_particles);									// 0x47FA70  // NAME 3 agree qwen+sonnet [render_particles]; was arg: neutral
 	ProxyRenderObjClass(const ProxyRenderObjClass &src);						// 0x47FB60
-	ProxyRenderObjClass &operator=(const ProxyRenderObjClass &src);		// 0x47FC90
+	ProxyRenderObjClass &operator=(const ProxyRenderObjClass &src);		// 0x47FC90  // NAME 2 builder [src 2]
 	virtual ~ProxyRenderObjClass(void);								// 0x47FCD0
 
 	virtual RenderObjClass *Clone(void) const;				// 0x47FDE0

@@ -442,11 +442,11 @@ void JobsInterface::Unknown_5A2C50()
 {
 	Clear_Job_Info();
 	for (std::list<JobInfoClass *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {  // NAME 2 builder: the loop iterator
-		JobInfoClass *job = *it;
+		JobInfoClass *job = *it;	// NAME 2 builder
 		if (CurrentCategory == job->Category) {
-			std::vector<JobInfoClass *>::iterator pos;
+			std::vector<JobInfoClass *>::iterator pos;	// NAME 2 builder
 			for (pos = JobInfo.begin(); pos != JobInfo.end(); pos++) {
-				JobInfoClass *other = *pos;
+				JobInfoClass *other = *pos;	// NAME 2 builder
 				int result = Compare_Jobs(job, other, SortColumns[0]);
 				if (result == 0) {
 					result = Compare_Jobs(job, other, SortColumns[1]);
@@ -458,7 +458,7 @@ void JobsInterface::Unknown_5A2C50()
 					break;
 				}
 			}
-			JobInfoClass *copy = new JobInfoClass;
+			JobInfoClass *copy = new JobInfoClass;	// NAME 2 builder
 			copy->Unknown04 = job->Unknown04;
 			copy->Unknown14 = job->Unknown14;
 			copy->Unknown24 = job->Unknown24;
@@ -470,7 +470,7 @@ void JobsInterface::Unknown_5A2C50()
 	if (SelectedJobId > 0) {
 		SelectedIndex = -1;
 		int index = 0;
-		for (std::vector<JobInfoClass *>::iterator v = JobInfo.begin(); v != JobInfo.end(); v++, index++) {
+		for (std::vector<JobInfoClass *>::iterator v = JobInfo.begin(); v != JobInfo.end(); v++, index++) {	// NAME 2 builder
 			if (SelectedJobId == (*v)->Unknown44) {
 				SelectedIndex = index;
 			}
@@ -605,7 +605,7 @@ void JobsInterface::Accept_Job()
 // @0x5A37D0
 void JobsInterface::Clear_Job_Info()
 {
-	for (std::vector<JobInfoClass *>::iterator it = JobInfo.begin(); it != JobInfo.end(); it++) {
+	for (std::vector<JobInfoClass *>::iterator it = JobInfo.begin(); it != JobInfo.end(); it++) {	// NAME 2 builder
 		delete *it;
 	}
 	JobInfo.clear();
@@ -659,7 +659,7 @@ void JobsInterface::Unknown_5A3BC0(JobListPacketClass *packet)  // NAME 1 neutra
 {
 	for (std::vector<JobStruct *>::iterator it = packet->JobList.begin(); it != packet->JobList.end(); it++) {
 		JobStruct *job = *it;
-		JobInfoClass *info = new JobInfoClass;
+		JobInfoClass *info = new JobInfoClass;	// NAME 2 builder
 		info->Category = job->Unknown04;
 		info->Unknown04 = job->Title;
 		char buffer[16];

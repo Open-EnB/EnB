@@ -47,7 +47,7 @@ class InfluenceRegionClass : public UnknownAF0DD0Class	// NAME 5 thunk confirmed
 {
 public:
 	InfluenceRegionClass(ClientClass *client, unsigned id);	// 0x7E81B0 (influence.cpp; inlined by its subclasses)  // NAME 1 [client, id]: what CREATE passes
-	virtual ~InfluenceRegionClass();					// +0x00 0x7E8270 (ClientClass's destructor deletes through it)
+	virtual ~InfluenceRegionClass();					// +0x00 0x7E8270 (ClientClass's destructor deletes through it)  // NAME 2 builder
 	virtual void Unknown_04(int arg) {}					// +0x04 0x7E8200 (empty: the watcher's notice)  // NAME 1 [Unknown_04, arg]: neutral
 	virtual bool Unknown_08(const Vector3 &position) = 0;	// +0x08 (SpaceClientClass::Process_AI passes the main view camera's position; false: the record goes)  // NAME 3 agree qwen+sonnet [position]: what it gets
 	virtual class UnknownObjectInfluenceClass *Unknown_0C() { return(NULL); }	// +0x0C 0x7E8220 (NULL; the object's influence returns itself)  // NAME 1 [Unknown_0C, return]: neutral
@@ -130,8 +130,8 @@ public:
 	virtual void Add_Effect(EffectClass *effect, SimpleSceneClass *scene, CameraClass *camera);	// +0x48 0x727780  // NAME 2 builder [effect 2, scene 2, camera 2]: what it does; the effect's scene / camera setters (0x6E74B0 stores +0x4C, 0x6E6ED0 +0x50) get them, the callers pass the views' scene / camera slots
 	virtual EffectClass *Remove_Effect(unsigned id);	// +0x4C 0x7278F0: every one with the id; returns the last	// NAME 5 thunk probable; was Remove_Effects
 	virtual EffectClass *Get_Effect(unsigned id);	// +0x50 0x727AD0  // NAME 2: what it does
-	virtual void Add_Unknown86C(InfluenceRegionClass *record);	// +0x54 0x727B40
-	virtual InfluenceRegionClass *Remove_Unknown86C(unsigned id);	// +0x58 0x727CA0
+	virtual void Add_Unknown86C(InfluenceRegionClass *record);	// +0x54 0x727B40  // NAME 1 neutral [record 2, record 2]: the placeholder kept (IM8 renamed only its type)
+	virtual InfluenceRegionClass *Remove_Unknown86C(unsigned id);	// +0x58 0x727CA0  // NAME 1 neutral [id 2, id 2]: the placeholder kept (IM8 renamed only its type)
 
 	DurationClass Get_Time() { return(DurationClass(CurrentTime)); }	// (inline: the main view's Update 0x50F1B0, ui_scan's 0x60E6A0)  // NAME 2 builder: what it returns
 	DurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }	// (inline: Update 0x50F1B0 calls the sum 0x514B00 out of line)  // NAME 2 builder: what it returns
@@ -141,7 +141,7 @@ public:
 	ClientObjectClass *Find_Object(unsigned id);		// 0x727070: the hash, then a check of the whole list (assert l.165)  // NAME 2: what it does
 	ClientObjectClass *Find_Object(const char *name);	// 0x727130  // NAME 2 builder [name 3 agree]: what it does
 	EffectClass *Find_Effect(unsigned id);		// 0x7273F0  // NAME 2: what it does
-	InfluenceRegionClass *Find_Unknown86C(unsigned id);	// 0x727460
+	InfluenceRegionClass *Find_Unknown86C(unsigned id);	// 0x727460  // NAME 1 neutral [id 2, id 2]: the placeholder kept (IM8 renamed only its type)
 	void Connect();								// 0x727E10: network.ini's SectorServer (no caller in the client)	// NAME 5 thunk probable; was Open_Connection
 	void Connect(unsigned long ip, unsigned short port);	// 0x727F00: ClientTaskClass's redirect	// NAME 5 thunk probable; was Open_Connection
 	bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// 0x728100: the connection's  // NAME 2: what it does

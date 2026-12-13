@@ -81,7 +81,7 @@ MainViewDazzleHandlerClass::~MainViewDazzleHandlerClass()
 }
 
 // @0x75DEB0
-bool operator < (const ObjectTrackerStruct &a, const ObjectTrackerStruct &b)
+bool operator < (const ObjectTrackerStruct &a, const ObjectTrackerStruct &b)	// NAME 2 builder
 {
 	return(a.Dist2 < b.Dist2);
 }
@@ -115,7 +115,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 
 	SceneClass *scene = view->Unknown_64();
 	SceneIterator *it = scene->Create_Iterator();
-	static std::vector<ObjectTrackerStruct> occluders;
+	static std::vector<ObjectTrackerStruct> occluders;	// NAME 2 builder
 	occluders.clear();
 	for (it->First(); !it->Is_Done(); it->Next()) {
 		RenderObjClass *obj = it->Current_Item();
@@ -144,7 +144,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 		} else {
 			dist2 = 0.0f;
 		}
-		ObjectTrackerStruct occ;
+		ObjectTrackerStruct occ;	// NAME 2 builder
 		occ.Object = obj;
 		occ.Dist2 = dist2;
 		occluders.push_back(occ);
@@ -165,7 +165,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 			CastResultStruct result;
 			LineSegClass ray(campos, p);
 			RayCollisionTestClass test(ray, &result, COLLISION_TYPE_3);
-			for (std::vector<ObjectTrackerStruct>::iterator o = occluders.begin(); o != occluders.end(); o++) {
+			for (std::vector<ObjectTrackerStruct>::iterator o = occluders.begin(); o != occluders.end(); o++) {	// NAME 2 builder
 				o->Object->Cast_Ray(test);
 				if (result.Fraction < 1.0f) {
 					hidden++;

@@ -301,7 +301,7 @@ void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
 		sprintf(section, "COLOR-%d", index);
 		TPoint3D<int> black(0, 0, 0);
 		if (ini.Find_Section(section)->Is_Valid()) {
-			ColorInfo *color = new ColorInfo;
+			ColorInfo *color = new ColorInfo;	// NAME 2 builder
 			ini.Get_String(color->Name, section, "ColorID", "");
 			color->RGB = ini.Get_Point(section, "RGB", black);
 			Add_Color(color);
@@ -317,7 +317,7 @@ void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
 		sprintf(section, "EFFECT-%d", index);
 		TPoint2D<float> origin(0, 0);
 		if (ini.Find_Section(section)->Is_Valid()) {
-			EffectsInfo *effect = new EffectsInfo;
+			EffectsInfo *effect = new EffectsInfo;	// NAME 2 builder
 			ini.Get_String(effect->Name, section, "EffectID", "");
 			effect->Intensity = ini.Get_Float(section, "Intensity", 0);
 			effect->Speed = ini.Get_Float(section, "Speed", 0);
@@ -727,16 +727,16 @@ FontInitStruct *FontDatabaseClass::Get_Current_Info(int width, int height)
 }
 
 
-ColorInfo *FontDatabaseClass::Find_Color(const char *name)
+ColorInfo *FontDatabaseClass::Find_Color(const char *name)	// NAME 2 builder [name 2]
 {
-	std::hash_map<std::string, ColorInfo *>::const_iterator it = Colors.find(std::string(name));
+	std::hash_map<std::string, ColorInfo *>::const_iterator it = Colors.find(std::string(name));	// NAME 2 builder
 	return it == Colors.end() ? NULL : (*it).second;
 }
 
 
-EffectsInfo *FontDatabaseClass::Find_Effect(const char *name)
+EffectsInfo *FontDatabaseClass::Find_Effect(const char *name)	// NAME 2 builder [name 2]
 {
-	std::hash_map<std::string, EffectsInfo *>::const_iterator it = Effects.find(std::string(name));
+	std::hash_map<std::string, EffectsInfo *>::const_iterator it = Effects.find(std::string(name));	// NAME 2 builder
 	return it == Effects.end() ? NULL : (*it).second;
 }
 
@@ -887,7 +887,7 @@ void FontDatabaseClass::Add_String(StringInfo *str)
 
 
 
-void FontDatabaseClass::Add_Effect(EffectsInfo *effect)
+void FontDatabaseClass::Add_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 {
 	if (effect && effect->Name) {
 		std::string name(effect->Name);
@@ -901,7 +901,7 @@ void FontDatabaseClass::Add_Effect(EffectsInfo *effect)
 
 
 
-void FontDatabaseClass::Add_Color(ColorInfo *color)
+void FontDatabaseClass::Add_Color(ColorInfo *color)	// NAME 2 builder [color 2]
 {
 	if (color && color->Name) {
 		std::string name(color->Name);
@@ -1139,18 +1139,18 @@ FontStringFilesClass::FontStringFilesClass()
 FontStringFilesClass::~FontStringFilesClass()
 {
 	Unload("fc_default.ini");
-	std::hash_map<std::string, LoadedDatabase *>::iterator it;
+	std::hash_map<std::string, LoadedDatabase *>::iterator it;	// NAME 2 builder
 	for (it = Files.begin(); it != Files.end(); ++it) {
-		LoadedDatabase *file = (*it).second;
+		LoadedDatabase *file = (*it).second;	// NAME 2 builder
 		fontDatabase->Unload_String_File(file->Name.c_str());
 		delete file;
 	}
 	Files.clear();
 }
 
-LoadedDatabase *FontStringFilesClass::Find(const char *name)
+LoadedDatabase *FontStringFilesClass::Find(const char *name)	// NAME 2 builder [name 2]
 {
-	std::hash_map<std::string, LoadedDatabase *>::const_iterator it = Files.find(std::string(name));
+	std::hash_map<std::string, LoadedDatabase *>::const_iterator it = Files.find(std::string(name));	// NAME 2 builder
 	if (it == Files.end()) return NULL; return (*it).second;
 }
 
@@ -1159,7 +1159,7 @@ void FontStringFilesClass::Load(const char *name)
 {
 	if (name == NULL || *name == 0) return;
 	std::string key = Lower(name);
-	LoadedDatabase *file = Find(key.c_str());
+	LoadedDatabase *file = Find(key.c_str());	// NAME 2 builder
 	if (file != NULL) {
 		file->Count++;
 	} else {
@@ -1175,9 +1175,9 @@ void FontStringFilesClass::Unload(const char *name)
 {
 	if (name == NULL) return;
 	std::string key = Lower(name);
-	std::hash_map<std::string, LoadedDatabase *>::iterator it = Files.find(key);
+	std::hash_map<std::string, LoadedDatabase *>::iterator it = Files.find(key);	// NAME 2 builder
 	if (it == Files.end()) return;
-	LoadedDatabase *file = (*it).second;
+	LoadedDatabase *file = (*it).second;	// NAME 2 builder
 	if (--file->Count == 0) {
 		delete file;
 		Files.erase(key);

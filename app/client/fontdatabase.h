@@ -117,13 +117,13 @@ public:
 	void Split_Four(const char *text, StringClass *values);				// 0x6C2A10: four comma-separated fields  // NAME 2: what it does
 	FontStruct *Find_Font(const StringClass &name, float &scale);			// 0x6C2BF0  // NAME 3 agree qwen+sonnet: what it does
 	FontInitStruct *Get_Current_Info(int width, int height);						// 0x6C2CB0  // NAME 3 agree qwen+sonnet; was Get_Info: as Get_Info, for a given resolution
-	ColorInfo *Find_Color(const char *name);							// 0x6C2D00  // NAME 3 agree qwen+sonnet: what it does
-	EffectsInfo *Find_Effect(const char *name);						// 0x6C2E10  // NAME 3 agree qwen+sonnet: what it does
+	ColorInfo *Find_Color(const char *name);							// 0x6C2D00  // NAME 3 agree qwen+sonnet [name 2]: what it does
+	EffectsInfo *Find_Effect(const char *name);						// 0x6C2E10  // NAME 3 agree qwen+sonnet [name 2]: what it does
 	StringInfo *Find_String(const char *name);						// 0x6C2F20  // NAME 3 agree qwen+sonnet: what it does
 	void Remove_String(const char *name);									// 0x6C3030  // NAME 3 agree qwen+sonnet: what it does
 	void Add_String(StringInfo *str);									// 0x6C3380  // NAME 3 agree qwen+sonnet: what it does
-	void Add_Effect(EffectsInfo *effect);								// 0x6C3550  // NAME 3 agree qwen+sonnet: what it does
-	void Add_Color(ColorInfo *color);									// 0x6C3720  // NAME 3 agree qwen+sonnet: what it does
+	void Add_Effect(EffectsInfo *effect);								// 0x6C3550  // NAME 3 agree qwen+sonnet [effect 2]: what it does
+	void Add_Color(ColorInfo *color);									// 0x6C3720  // NAME 3 agree qwen+sonnet [color 2]: what it does
 	void Clear_Infos();													// 0x6BEE60  // NAME 2: what it does
 	void Clear_Tables();													// 0x6BEFD0: Colors and Effects  // NAME 2: what it does
 	void Clear_Strings();												// 0x6BF1F0  // NAME 3 agree qwen+sonnet: what it does
@@ -153,7 +153,7 @@ extern FontDatabaseClass *fontDatabase;									// 0xBE67B8, created by 0x526DE0
 
 class LoadedDatabase  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 13 of 18 slots, 7e-34 expected false; was StringFileEntryStruct
 { public:
-	LoadedDatabase() : Name(""), Count(0) {}
+	LoadedDatabase() : Name(""), Count(0) {}	// NAME 2 builder
 
 	std::string Name;														// +0x00: the file name in lower case  // NAME 2: what it holds
 	int Count;															// +0x10: Load / Unload references  // NAME 2: what it counts

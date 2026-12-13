@@ -291,7 +291,7 @@ PacketClass *GuildRankNamesSectorPacket::Encode()
 	PacketClass *raw = new PacketClass(211, Get_Data_Size());
 	int count = Ranks.size();
 	raw->Add_Data(count);
-	for (std::vector<RankNamesStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
+	for (std::vector<RankNamesStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {	// NAME 2 builder
 		raw->Add_String(it->Name.c_str());
 		raw->Add_Data(it->Rank);
 	}
@@ -301,7 +301,7 @@ PacketClass *GuildRankNamesSectorPacket::Encode()
 int GuildRankNamesSectorPacket::Get_Data_Size()
 {
 	int size = sizeof(int);
-	for (std::vector<RankNamesStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
+	for (std::vector<RankNamesStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {	// NAME 2 builder
 		size += sizeof(it->Rank) + PacketClass::Get_Size(it->Name.c_str());
 	}
 	return(size);
@@ -314,7 +314,7 @@ int GuildRankNamesSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME
 
 void GuildRankNamesSectorPacket::Add_Rank_Name(const std::string &name, int rank)  // NAME 5 thunk probable [name 2, rank 2]
 {
-	RankNamesStruct entry;
+	RankNamesStruct entry;	// NAME 2 builder
 	entry.Name = name;
 	entry.Rank = rank;
 	Ranks.push_back(entry);

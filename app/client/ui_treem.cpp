@@ -75,7 +75,7 @@ TreeMenuInterface::TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, Layer
 		if (!mesh.Get_Bone_Index(name)) {
 			break;
 		}
-		TreeMenuInterface::LineStruct *line = Lines.Uninitialized_Add();
+		TreeMenuInterface::LineStruct *line = Lines.Uninitialized_Add();	// NAME 2 builder
 		line->Desc = new UIMeshBttnClass(&mesh, name, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);
 		Unknown64.Unknown_6870E0(line->Desc, id++, view, 1, 0);
 
@@ -115,7 +115,7 @@ TreeMenuInterface::~TreeMenuInterface()  // NAME 5 thunk confirmed
 		}
 	}
 	for (int j = 0; j < Lines.Count(); j++) {
-		TreeMenuInterface::LineStruct &line = Lines[j];
+		TreeMenuInterface::LineStruct &line = Lines[j];	// NAME 2 builder
 		line.String->Release_Ref();
 	}
 	NoneTexture->Release_Ref();
@@ -126,7 +126,7 @@ TreeMenuInterface::~TreeMenuInterface()  // NAME 5 thunk confirmed
 
 void TreeMenuInterface::Add(int id, const char *string)  // NAME 2 builder [id 2, string 2]
 {
-	TreeMenuInterface::ItemStruct *item = Items.Uninitialized_Add();
+	TreeMenuInterface::ItemStruct *item = Items.Uninitialized_Add();	// NAME 2 builder
 	item->Id = id;
 	if (OwnsStrings) {
 		string = strdup(string);
@@ -146,9 +146,9 @@ void TreeMenuInterface::Add(int id, const char *string)  // NAME 2 builder [id 2
 void TreeMenuInterface::Add_Child(int id, const char *string, int parent)  // NAME 2 builder [id 2, string 2, parent 2]
 {
 	int index = Find(parent);
-	TreeMenuInterface::ItemStruct &item = Items[index];
+	TreeMenuInterface::ItemStruct &item = Items[index];	// NAME 2 builder
 	item.Flags |= 1;
-	TreeMenuInterface::ItemStruct child;
+	TreeMenuInterface::ItemStruct child;	// NAME 2 builder
 	if (OwnsStrings) {
 		child.String = strdup(string);
 	} else {
@@ -200,7 +200,7 @@ bool TreeMenuInterface::Process_Input(int key)  // NAME 2 builder [key 2]
 			bool plus_minus = (key % 2) == 1;
 			int index = key / 2;
 			if (index < Lines.Count()) {
-				TreeMenuInterface::ItemStruct *item = Shown[index];
+				TreeMenuInterface::ItemStruct *item = Shown[index];	// NAME 2 builder
 				if (!plus_minus && Selected != item) {
 					Selected = item;
 				}
@@ -273,7 +273,7 @@ bool TreeMenuInterface::Refresh()
 	if (Dirty) {
 	Shown.Clear();
 	Shown.Resize(Lines.Count());
-	TreeMenuInterface::ItemStruct *item = &Items[0];
+	TreeMenuInterface::ItemStruct *item = &Items[0];	// NAME 2 builder
 	int i;
 	for (i = 0; i < TopIndex; i++) {
 		item = Next_Sibling(item);
@@ -281,7 +281,7 @@ bool TreeMenuInterface::Refresh()
 	}
 
 	for (i = 0; i < Lines.Count(); i++) {
-		TreeMenuInterface::LineStruct *line = &Lines[i];
+		TreeMenuInterface::LineStruct *line = &Lines[i];	// NAME 2 builder
 		if (item != NULL) {
 			char text[256];
 			memset(text, ' ', sizeof(text));
@@ -365,7 +365,7 @@ TreeMenuInterface::ItemStruct *TreeMenuInterface::Next(TreeMenuInterface::ItemSt
 
 TreeMenuInterface::ItemStruct *TreeMenuInterface::Next_Shown(TreeMenuInterface::ItemStruct *item)  // NAME 2 builder [item 2]
 {
-	TreeMenuInterface::ItemStruct *next;
+	TreeMenuInterface::ItemStruct *next;	// NAME 2 builder
 	if (item->Flags & 2) {
 		next = Next(item);
 		G_ASSERT(item->Level + 1 == next->Level);
@@ -380,7 +380,7 @@ TreeMenuInterface::ItemStruct *TreeMenuInterface::Next_Shown(TreeMenuInterface::
 		return(next);
 	}
 
-	TreeMenuInterface::ItemStruct *parent = item;
+	TreeMenuInterface::ItemStruct *parent = item;	// NAME 2 builder
 	next = NULL;
 	while ((parent = Parent(parent)) != NULL) {
 		next = Next_Sibling(parent);
@@ -400,7 +400,7 @@ TreeMenuInterface::ItemStruct *TreeMenuInterface::Parent(TreeMenuInterface::Item
 	if (item->Level == 0) {
 		return(NULL);
 	}
-	for (TreeMenuInterface::ItemStruct *prev = Prev(item); prev != NULL; prev = Prev(prev)) {
+	for (TreeMenuInterface::ItemStruct *prev = Prev(item); prev != NULL; prev = Prev(prev)) {	// NAME 2 builder
 		if (prev->Level < item->Level) {
 			G_ASSERT(prev->Level + 1 == item->Level);
 			return(prev);
@@ -414,7 +414,7 @@ TreeMenuInterface::ItemStruct *TreeMenuInterface::Parent(TreeMenuInterface::Item
 
 TreeMenuInterface::ItemStruct *TreeMenuInterface::Next_Sibling(TreeMenuInterface::ItemStruct *item)  // NAME 2 builder [item 2]
 {
-	bool valid = item != NULL && item < &Items[Items.Count() - 1]; TreeMenuInterface::ItemStruct *next = valid ? item + 1 : NULL;
+	bool valid = item != NULL && item < &Items[Items.Count() - 1]; TreeMenuInterface::ItemStruct *next = valid ? item + 1 : NULL;	// NAME 2 builder [valid 2, next 2]
 	while (next != NULL) {
 		if (next->Level == item->Level) { return(next); }
 		if (next->Level < item->Level) { break; }
@@ -436,7 +436,7 @@ void TreeMenuInterface::Open(TreeMenuInterface::ItemStruct *item)  // NAME 2 bui
 	if (item->Flags & 1) {
 		item->Flags |= 2;
 		Opened = item;
-		for (TreeMenuInterface::ItemStruct *next = Next(item); next != NULL; next = Next_Sibling(next)) {
+		for (TreeMenuInterface::ItemStruct *next = Next(item); next != NULL; next = Next_Sibling(next)) {	// NAME 2 builder
 			G_ASSERT(item->Level + 1 == next->Level);
 			ShownCount++;
 			next->Flags |= 0x10;
@@ -454,7 +454,7 @@ void TreeMenuInterface::Close(TreeMenuInterface::ItemStruct *item)  // NAME 2 bu
 {
 	if (item->Flags & 1) {
 		item->Flags &= ~2;
-		for (TreeMenuInterface::ItemStruct *next = Next(item); next != NULL; next = Next_Sibling(next)) {
+		for (TreeMenuInterface::ItemStruct *next = Next(item); next != NULL; next = Next_Sibling(next)) {	// NAME 2 builder
 			G_ASSERT(item->Level + 1 == next->Level);
 			Close(next);
 			ShownCount--;

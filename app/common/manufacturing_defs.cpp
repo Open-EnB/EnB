@@ -60,7 +60,7 @@ struct MfgCategoryStruct
 struct MfgSubCategoryStruct
 {
 	char *Name;
-	MfgSubCategoryEnum Value;
+	MfgSubCategoryEnum Value;	// NAME 2 builder
 };
 
 static MfgTypeStruct _TypeDef[] = {
@@ -282,7 +282,7 @@ char *Value_To_String(char *buf, int size, MfgCategoryEnum value)
 }
 
 // 0x8456C0
-bool String_To_Value(const char *buf, MfgSubCategoryEnum *value)
+bool String_To_Value(const char *buf, MfgSubCategoryEnum *value)	// NAME 2 builder [buf 2]
 {
 
 
@@ -306,7 +306,7 @@ bool String_To_Value(const char *buf, MfgSubCategoryEnum *value)
 }
 
 // 0x845780
-char *Value_To_String(char *buf, int size, MfgSubCategoryEnum value)
+char *Value_To_String(char *buf, int size, MfgSubCategoryEnum value)	// NAME 2 builder
 {
 
 
@@ -341,7 +341,7 @@ char *Value_To_String(char *buf, int size, MfgSubCategoryEnum value)
 }
 
 // 0x8458C0
-bool String_To_Value(const char *text, ManufacturingModeEnum *value)
+bool String_To_Value(const char *text, ManufacturingModeEnum *value)	// NAME 2 builder
 {
 	for (int i = MODE_NONE; i <= MODE_COUNT; i++) {
 		if (stricmp(_ModeNames[i], text) == 0) {
@@ -353,7 +353,7 @@ bool String_To_Value(const char *text, ManufacturingModeEnum *value)
 }
 
 // 0x845910
-char *Value_To_String(char *buf, int size, ManufacturingModeEnum mode)
+char *Value_To_String(char *buf, int size, ManufacturingModeEnum mode)	// NAME 2 builder [mode 2]
 {
 
 
@@ -374,7 +374,7 @@ char *Value_To_String(char *buf, int size, ManufacturingModeEnum mode)
 }
 
 // 0x845990
-ManufacturingModeBitFlag Mode_To_Bit_Flag(ManufacturingModeEnum mode)
+ManufacturingModeBitFlag Mode_To_Bit_Flag(ManufacturingModeEnum mode)	// NAME 2 builder [mode 2]
 {
 	switch (mode) {
 		case MODE_NONE:			return(MODE_NONE_BF);
@@ -391,7 +391,7 @@ ManufacturingModeBitFlag Mode_To_Bit_Flag(ManufacturingModeEnum mode)
 }
 
 // 0x845A10
-ManufacturingModeEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag)
+ManufacturingModeEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag)	// NAME 2 builder [flag 2]
 {
 	switch (flag) {
 		case MODE_NONE_BF:	return(MODE_NONE);
@@ -419,7 +419,7 @@ bool String_To_Value(const char *text, ManufacturingModeBitFlag *value)
 	String_Tokenize(text, "|", list);
 	if (list.size() == 0) return(false);
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); it++) {
-		ManufacturingModeEnum mode;
+		ManufacturingModeEnum mode;	// NAME 2 builder
 		bool ok = String_To_Value(it->c_str(), &mode);
 
 		FAIL_IF(!ok) return(false);
@@ -455,7 +455,7 @@ char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value) {
 }
 
 // 0x846040
-bool String_To_Value(const char *text, ManufacturingValidityEnum *value)
+bool String_To_Value(const char *text, ManufacturingValidityEnum *value)	// NAME 2 builder
 {
 	for (int i = MANUFACTURING_VALIDITY_START; i <= MANUFACTURING_VALIDITY_COUNT; i++) {
 		if (stricmp(_ModeNames[i], text) == 0) {
@@ -467,7 +467,7 @@ bool String_To_Value(const char *text, ManufacturingValidityEnum *value)
 }
 
 // 0x846090
-char *Value_To_String(char *buf, int size, ManufacturingValidityEnum validity)
+char *Value_To_String(char *buf, int size, ManufacturingValidityEnum validity)	// NAME 2 builder [validity 2]
 {
 
 
@@ -504,7 +504,7 @@ char *Value_To_String(char *buf, int size, ManufacturingValidityEnum validity)
 }
 
 // 0x846110
-bool String_To_Value(const char *text, ManufacturingDifficultyEnum *value)
+bool String_To_Value(const char *text, ManufacturingDifficultyEnum *value)	// NAME 2 builder
 {
 	for (int i = MANUFACTURING_DIFFICULTY_INVALID; i <= NUM_MANUFACTURING_DIFFICULTY; i++) {
 		if (stricmp(_DifficultyNames[i], text) == 0) {
@@ -516,7 +516,7 @@ bool String_To_Value(const char *text, ManufacturingDifficultyEnum *value)
 }
 
 // 0x846160
-char *Value_To_String(char *buf, int size, ManufacturingDifficultyEnum difficulty)
+char *Value_To_String(char *buf, int size, ManufacturingDifficultyEnum difficulty)	// NAME 2 builder [difficulty 2]
 {
 
 
@@ -536,21 +536,21 @@ char *Value_To_String(char *buf, int size, ManufacturingDifficultyEnum difficult
 }
 
 // 0x8461E0
-bool Is_Validity_Failure(ManufacturingValidityEnum validity)
+bool Is_Validity_Failure(ManufacturingValidityEnum validity)	// NAME 2 builder [validity 2]
 {
 	if (validity >= MANUFACTURING_VALIDITY_START && validity <= MANUFACTURING_VALIDITY_DUPLICATE_UNIQUE_ITEM) return(true);
 	return(false);
 }
 
 // 0x846210
-bool Is_Validity_Attempt(ManufacturingValidityEnum validity)
+bool Is_Validity_Attempt(ManufacturingValidityEnum validity)	// NAME 2 builder
 {
 	if (validity >= MANUFACTURING_VALIDITY_ATTEMPT_TOTAL_FAILURE && validity <= MANUFACTURING_VALIDITY_ATTEMPT_CRITICAL_SUCCESS) return(true);
 	return(false);
 }
 
 // 0x846240
-bool Is_Validity_Success(ManufacturingValidityEnum validity)
+bool Is_Validity_Success(ManufacturingValidityEnum validity)	// NAME 2 builder [validity 2]
 {
 	if (validity >= MANUFACTURING_VALIDITY_ATTEMPT_NORMAL_SUCCESS && validity <= MANUFACTURING_VALIDITY_ATTEMPT_CRITICAL_SUCCESS) return(true);
 	return(false);

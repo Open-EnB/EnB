@@ -19,7 +19,7 @@ class ShipStatsDisplayClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-fi
 {
 public:
 	enum { NUM_FIELDS = 15 };							// NAME 3 agree qwen+sonnet: SSDC::NUM_SHIP_DISPLAY_FIELDS's value (the FAIL_IF text)
-	ShipStatsDisplayClass(SpaceClientClass *client, const RefCountPtr<RenderObjClass> &display);	// 0x6A2ED0 (FAIL_IF '!Display' l.113, G_ASSERT 'Client' l.114, FAIL_IF '!ChangeArrows[lp]' l.128)  // NAME 3 agree qwen+sonnet [client 3 agree]: what the window passes
+	ShipStatsDisplayClass(SpaceClientClass *client, const RefCountPtr<RenderObjClass> &display);	// 0x6A2ED0 (FAIL_IF '!Display' l.113, G_ASSERT 'Client' l.114, FAIL_IF '!ChangeArrows[lp]' l.128)  // NAME 3 agree qwen+sonnet [client 3 agree, display 2]: what the window passes
 	~ShipStatsDisplayClass();							// 0x6A33B0
 	void Unknown_6A34E0(bool on);						// 0x6A34E0 (FAIL_IFs '!ship' l.155, '!font' l.217; the window's slot +0x58 passes true, +0x60 false): the texts and arrows from the ship's 'HullPoints' / 'MaxHullPoints' and 'BaseStats.' / 'CurrentStats.' fields  // NAME 1 [Unknown_6A34E0, on]: neutral (D10)
 	void Unknown_6A3C10();								// 0x6A3C10 (the window's key 16): the next update keeps the values again  // NAME 1: neutral (D10)

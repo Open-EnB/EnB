@@ -104,7 +104,7 @@ static SSDC ShipDisplayFields;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 // 0x6A2ED0
-ShipStatsDisplayClass::ShipStatsDisplayClass(SpaceClientClass *client, const RefCountPtr<RenderObjClass> &display) :
+ShipStatsDisplayClass::ShipStatsDisplayClass(SpaceClientClass *client, const RefCountPtr<RenderObjClass> &display) :	// NAME 2 builder [display 2]
 	Client(client),
 	Display(display),
 	UnknownC8(true)

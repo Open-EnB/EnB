@@ -109,7 +109,7 @@ public:
 	bool Unknown_6CD6F0();													// 0x6CD6F0: Update_Text runs the click effects while true  // NAME 1 [Unknown_6CD6F0]: neutral (D10)
 	void Unknown_6CCE60();													// 0x6CCE60: Update_Text's step after the timers  // NAME 1 [Unknown_6CCE60]: neutral (D10)
 	void Unknown_6CDAB0(EffectsInfo *effect);						// 0x6CDAB0: an EffectOn effect's starting state (ROTATE, FADE, RANDLETTER, SCROLL, SCALE; Change_Text)  // NAME 1 [Unknown_6CDAB0]: neutral (D10)
-	void Update_Effect(EffectsInfo *effect);						// 0x6CA0C0 (unknown_6ca0c0.cpp): one step of one effect (Update_Text's only callee for them)  // NAME 3 agree qwen+sonnet; was Unknown_6CA0C0: neutral (D10)
+	void Update_Effect(EffectsInfo *effect);						// 0x6CA0C0 (unknown_6ca0c0.cpp): one step of one effect (Update_Text's only callee for them)  // NAME 3 agree qwen+sonnet [effect 2]; was Unknown_6CA0C0: neutral (D10)
 	void Unknown_6D5B10(float &width, float &height) const;				// 0x6D5B10: the text rectangle (+0x420) in 640 x 480 screen units  // NAME 1 neutral [width 2 builder, height 2 builder]: neutral (D10)
 	void Switch_Font();													// 0x6CE4B0: FontIndex = 1 - FontIndex, then 0x6CE4E0 with it (no caller in the client)  // NAME 5 thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried)
 	void Unknown_6CE4E0(int font_index);								// 0x6CE4E0: the font set to Info.FontType[font_index] (clamped to 0..1) and the text rebuilt (SWITCH / REVERT; not yet reconstructed)  // NAME 1 [Unknown_6CE4E0, font_index]: neutral (D10)
