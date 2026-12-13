@@ -37,7 +37,7 @@ class Font32Bit : public FontClass, public RefCountClass  // NAME 5 thunk confir
 
 	friend class FontSys; protected:	// (FontSys stores XSpacing itself: Change_Text 0x6CDBC0's written-out print sites)
 		private: void Minimize_Font_Image(SurfaceClass * surface); protected:								// 0x6BBE20, no caller (font3d.cpp's name, NAME 4)  // NAME 5 thunk confirmed [surface 2]
-		void Make_Proportional(SurfaceClass * surface);							// 0x6BC120 (font3d.cpp's name, NAME 4)
+		private: void Make_Proportional(SurfaceClass * surface); protected:							// 0x6BC120  // NAME 5 thunk probable [surface 2]: font3d.cpp's name
 		private: bool Load_Font_Image(const char * filename); protected:								// 0x6BC3A0 (font3d.cpp's name, NAME 4)  // NAME 5 thunk confirmed [filename 2]
 
 		RefCountPtr<SurfaceClass> FontSurface;											// +0x0C  // NAME 3 agree qwen+sonnet; was Surface: the font image
