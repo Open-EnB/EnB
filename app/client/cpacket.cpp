@@ -2287,7 +2287,7 @@ bool WarpIndexPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	MainViewClass *mainview = sclient->MainView;
 	FAIL_IF(!mainview) return(true);
-	RadarSystemClass *radar = mainview->Radar;
+	RadarSystem *radar = mainview->Radar;  // NAME 2 builder
 
 	FAIL_IF(!radar) return(true);
 	radar->Unknown_7BD920(Index);

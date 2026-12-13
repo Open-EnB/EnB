@@ -1610,7 +1610,7 @@ void CockpitInterface::Unknown_583250()
 					Client->Send_Packet(&IncapacitanceDetailsRequestPacket(Client->Get_Avatar_ID()));
 				}
 			} else if (sclient->ViewMode == 0) {
-				RadarSystemClass *radar = sclient->MainView->Radar;
+				RadarSystem *radar = sclient->MainView->Radar;  // NAME 2 builder
 
 				FAIL_IF(!radar) return;
 				if (radar->Unknown_7BD980()) {

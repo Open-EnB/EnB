@@ -234,7 +234,7 @@ public:
 };
 
 
-#include "radar_system.h"	// RadarSystemClass (the main view's +0x80)
+#include "radar_system.h"	// RadarSystem (the main view's +0x80)
 #include "pdaint.h"	// PDAInterface (SpaceClientClass +0x1284)
 
 #endif

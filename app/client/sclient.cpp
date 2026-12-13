@@ -3555,7 +3555,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/art name") == 0 && (ship = Get_Ship()) != NULL) {
 		std::string name;	// NAME 2 builder
 		ship->Get_Display_Name(name);
-		RadarSystemClass *radar;	// NAME 2 builder
+		RadarSystem *radar;	// NAME 2 builder
 		if (strstr(name.c_str(), "[DEV]") && MainView && (radar = MainView->Radar) != NULL) {
 			radar->ShowObjectNames = !radar->ShowObjectNames;
 			if (radar->ShowObjectNames) {

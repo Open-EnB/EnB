@@ -7,7 +7,7 @@
 #include "item\client_item_property_description.h"
 #include "ui_item_examination_description.h"
 
-UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass(ItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description) :
+UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass(UIItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description) :
 	Title(title),
 	Attributes(attributes),
 	Specials(specials),
