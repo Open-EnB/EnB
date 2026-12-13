@@ -45,7 +45,7 @@ inline BrowserInfoStruct::~BrowserInfoStruct()
 }
 
 // @0x7C9CD0
-inline GameDispatchBaseClass::GameDispatchBaseClass()
+template <class T> inline GameDispatchBaseClass<T>::GameDispatchBaseClass()
 {
 	TypeInfo = NULL;
 	Dispatch = NULL;
@@ -60,17 +60,6 @@ inline GameDispatchBaseClass::GameDispatchBaseClass()
 			CreateStdDispatch((IUnknown *)this, this, TypeInfo, &Dispatch);
 			Dispatch->AddRef();
 		}
-	}
-}
-
-// @0x7CD730 (the deleting destructor)
-inline GameDispatchBaseClass::~GameDispatchBaseClass()
-{
-	if (TypeInfo != NULL) {
-		TypeInfo->Release();
-	}
-	if (Dispatch != NULL) {
-		Dispatch->Release();
 	}
 }
 
