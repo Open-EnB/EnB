@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 14071 | 2928 |
+| 2 | one namer's description of what it is or does | 14082 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16189 | 4197 |
 
 ## For review (score 3 and below)
@@ -15003,9 +15003,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/shared/fp_tt.cpp:321` | untagged neutral name |
 | 1 | `Unknown_4568E0` | `app/shared/fp_tt.cpp:326` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/fp_tt.cpp:338` | untagged neutral name |
-| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:400` | untagged neutral name |
-| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:402` | untagged neutral name |
-| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:403` | untagged neutral name |
+| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:401` | untagged neutral name |
+| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:404` | untagged neutral name |
+| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:405` | untagged neutral name |
 | 1 | `all` | `app/shared/fp_tt.h:25` | what it does with them |
 | 1 | `unknown38` | `app/shared/fp_tt.h:25` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/fp_tt.h:28` | untagged neutral name |
@@ -15939,7 +15939,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.cpp:5` | untagged neutral name |
 | 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.h:25` | neutral: what the other two mean is not shown; was UniqueDesignIDLookupClass::INVALID_ID |
 | 1 | `Unknown_4568E0` | `app/shared/unknown_445740.cpp:94` | untagged neutral name |
-| 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:107` | untagged neutral name |
+| 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:106` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/unknown_445740.cpp:112` | untagged neutral name |
 | 1 | `unknown_445740.h` | `app/shared/unknown_445740.h:6` | provisional header name (D137: the client names neither file) |
 | 1 | `SteeringVehicleStruct` | `app/shared/unknown_445740.h:17` | what the behaviours read of it |
@@ -27974,11 +27974,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `reach` | `app/shared/fp_tt.cpp:338` | builder: combined obstacle and self avoidance radius |
 | 2 | `obj_pos` | `app/shared/fp_tt.cpp:341` | builder: obstacle position temporary before subtracting pos |
 | 2 | `d` | `app/shared/fp_tt.cpp:342` | builder: displacement from current position to obstacle |
-| 2 | `len2` | `app/shared/fp_tt.cpp:389` | builder: squared length of the sideways direction |
-| 2 | `len2` | `app/shared/fp_tt.cpp:414` | builder: squared length of the away direction |
-| 2 | `climb` | `app/shared/fp_tt.cpp:437` | builder: current (xy_len, z) pitch-plane unit vector |
-| 2 | `target_climb` | `app/shared/fp_tt.cpp:440` | builder: desired unit vector in pitch plane |
-| 2 | `z` | `app/shared/fp_tt.cpp:456` | builder: up axis (cross product of x_axis and y), as Steer |
+| 2 | `closer_ahead` | `app/shared/fp_tt.cpp:356` | builder |
+| 2 | `len2` | `app/shared/fp_tt.cpp:390` | builder: squared length of the sideways direction |
+| 2 | `moving_together` | `app/shared/fp_tt.cpp:402` | builder |
+| 2 | `choose_side` | `app/shared/fp_tt.cpp:405` | builder |
+| 2 | `len2` | `app/shared/fp_tt.cpp:417` | builder: squared length of the away direction |
+| 2 | `yaw_aligned` | `app/shared/fp_tt.cpp:431` | builder |
+| 2 | `climb` | `app/shared/fp_tt.cpp:441` | builder: current (xy_len, z) pitch-plane unit vector |
+| 2 | `adjust_pitch` | `app/shared/fp_tt.cpp:443` | builder |
+| 2 | `target_climb` | `app/shared/fp_tt.cpp:445` | builder: desired unit vector in pitch plane |
+| 2 | `pitch_aligned` | `app/shared/fp_tt.cpp:448` | builder |
+| 2 | `z` | `app/shared/fp_tt.cpp:462` | builder: up axis (cross product of x_axis and y), as Steer |
+| 2 | `extent` | `app/shared/fp_tt.cpp:482` | builder: half-size of the initial avoidance box |
+| 2 | `box_max` | `app/shared/fp_tt.cpp:483` | builder |
+| 2 | `box_min` | `app/shared/fp_tt.cpp:484` | builder |
 | 2 | `tp` | `app/shared/fp_tt.cpp:489` | builder: target coordinates for axis loop |
 | 2 | `bmax` | `app/shared/fp_tt.cpp:490` | builder: box_max coordinates for axis loop |
 | 2 | `bmin` | `app/shared/fp_tt.cpp:491` | builder: box_min coordinates for axis loop |
@@ -29619,6 +29628,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `unique_design_id_lookup.h` | `app/shared/unique_design_id_lookup.h:19` | d24: header name assumed from the client's unique_design_id_lookup.cpp |
 | 2 | `Add_Identifier` | `app/shared/unique_design_id_lookup.h:31` | describes what it does |
 | 2 | `Get_Identifier` | `app/shared/unique_design_id_lookup.h:34` | describes what it does |
+| 2 | `lookahead` | `app/shared/unknown_445740.cpp:100` | builder |
+| 2 | `avoid` | `app/shared/unknown_445740.cpp:102` | builder: nearest obstacle's front edge and lateral offset |
 | 2 | `dist` | `app/shared/unknown_445740.cpp:253` | builder: what it holds |
 | 2 | `result` | `app/shared/unknown_445740.cpp:350` | builder: steering accumulator |
 | 2 | `result` | `app/shared/unknown_445740.cpp:358` | builder: steering accumulator |
