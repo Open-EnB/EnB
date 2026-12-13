@@ -843,6 +843,7 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D315 | 2026-12-12 | The user: **Codex CLI gpt-6.3-astra is the highest escalation step, low effort by default.** A stuck item gets an Opus round first, then Astra (low) if Opus does not solve it; LIMIT REACHED marks do not bar it. Headless through `.work/coord/codex_launch.sh ID [MODEL] [EFFORT] [TIMEOUT]` (the user's allow rule; unsandboxed like agy's launcher, since the builder commits and reaches the VMs); the ChatGPT account's Codex limit is shared by all Codex builders. |
 | D316 | 2026-12-12 | coordinator (D246, run C7): **ww3d2 compiles with /Z7.** The client keeps aabtree's unread `sign[2]` at 0xB14328, which VC6 keeps only with debug info; Zero Hour's and Renegade's ww3d2.dsp build /Zi (a shared pdb fails parallel cl, so /Z7). A project option, as wwshade's /YX. |
 | D317 | 2026-12-13 | The user (P-IM13-2): **the client links an import library made from the game's own binkw32.dll**, not the SDK's: `tools/vc6/mkbinkw32.py` (as mkmss32.py: a stub DLL's import library, converted to the long format). The SDK's binkw32.lib was made from a DLL without `_BinkDX8SurfaceType@4`, so 7 of the 9 hints were one low; the game's DLL (8a7afe9b, 82 exports) gives all 9 of retail's, and the long format keeps the Rich header's LIB 8447 count (96). Two-stage image +7 masked bytes (8,248,901 -> 8,248,908). Bink 1.8r (a 2006 SDK the user found) does not fit. P-IM13-1 closed with it: retail's Rich header counts 3 objects of compiler 12.00.8798, exactly SP4's COMSUPP.LIB members (VC6 RTM's are 8168, and their `_com_invoke_helper` is 0x4A9 bytes against retail's 0x4E5), so retail linked the library we use; the 7 bytes of int3 before `_com_issue_error` 0xA401F0 have another cause (section 4) | the hints are the DLL's export-table indexes; the Rich header names the compiler build of every linked object |
+| D318 | 2026-12-13 | The user (P-TH1, the thunk table): **(a) and (c)**. (a) `imagediff.py` reports a second masked figure without the thunk table and the references into it (a measure, no code change), and the Windows lane works the rest of section 4 (B, C, E, G; D is the contributors' unless it blocks); (c) the real names by search is the main line for lane A, worked on the Mac (more memory and cores for `combosearch.py` at scale) through section 4 item A until only the combination search is left. (b) (a count pad) and (d) (hash-matched placeholder names) are not taken | lane A is 71 % of the unequal bytes and moves only with the client's names |
 
 ## 3. Open decisions
 
@@ -853,17 +854,6 @@ a branch the loss valve stopped. Anything else a builder proposes is the coordin
 
 - **P-AP1** (AntaresProxy-Rust, the user's project): antprox's RS21 input placement reads the client's frame tick and MovementID only for a build it knows (retail); our builds get "the wire's estimate", which made ours jump at a warp's start in 15 / 33 runs against retail's 3 / 32 (B-31; placed alike by a diagnostic clone, ours 0 / 11). Proposal: give our builds RS21 placement, e.g. by reading our client.map at start (tools/harness/antprox_frames_patch.py has the nine addresses for one build). Until then live retail-against-ours comparisons that depend on the ship's position need the diagnostic build (test plan SP-06).
 - **P-AP2** (AntaresProxy-Rust): a payload-dump switch (the live antprox logs opcodes only; tools/harness/antprox_dump_patch.py patches a local clone to append the bytes of chosen opcodes).
-
-- **P-TH1** (the user, 2026-12-13): how to treat the thunk table (lane A, 275,013 of 386,677 unequal bytes; 35 of
-  19,983 slots in place). Facts: the table has one slot per function in client.exe, all of which the tree has; functions
-  Westwood never linked leave no trace; what the unseen tree adds is a count (232 publics with no bytes, which set the
-  split pointer: only their number matters, not their names) and the stage-1 link's history. Options: (a) imagediff
-  reports a second masked figure without the table and the references into it (a measure, no code change); (b) the 232
-  as a count of unreferenced externals (a pad by another name: the hard rule "no symbol pads" would need an exception);
-  (c) the real names, the main line: wider vocabularies for `combosearch.py` (the oracle rejects a wrong name at about
-  1 / 16,384, so guesses are cheap and safe); (d) for method slots no vocabulary names, a marked placeholder name that
-  hashes into the client's bucket (exact bytes without claiming the real name; impossible for class names, which fix
-  many slots at once).
 
 ## 4. Next steps
 
