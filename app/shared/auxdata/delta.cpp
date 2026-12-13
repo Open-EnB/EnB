@@ -59,7 +59,7 @@ bool DeltaItem::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)  // 
 bool DeltaItem::Unknown_0C(LinearBuffer &buf)  // NAME 1 neutral [buf 2]
 {
 	On_Encode(this);
-	if (Write(buf)) {
+	if (Write(&buf)) {
 		return true;
 	}
 	return false;

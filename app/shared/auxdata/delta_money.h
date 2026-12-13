@@ -29,7 +29,7 @@ public:
 
 	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A7470
-	virtual bool Write(LinearBuffer &buf);				// +0x30 0x4A74F0
+protected: virtual bool Write(LinearBuffer *buf) const; public:				// +0x30 0x4A74F0  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 
 	void Set(const MoneyType &value);	// 0x4A7120 (no caller; DeltaString::Assign's form)  // NAME 5 thunk [value 2]: thunk order 2026-12-03 (money_names.py), `?Set@DeltaMoney@@QAEXABVMoneyType@@@Z`; was Assign
 	void Set_Value(const MoneyType &value);	// 0x4A7150  // NAME 2 builder [value 2]: describes what it does

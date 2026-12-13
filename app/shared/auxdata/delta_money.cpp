@@ -80,9 +80,9 @@ bool DeltaMoney::Read(LinearBuffer &buf, const DurationClass &)	// NAME 2 builde
 
 
 
-bool DeltaMoney::Write(LinearBuffer &buf)	// NAME 2 builder [buf 2]
+bool DeltaMoney::Write(LinearBuffer *buf) const  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 {
-	if (buf.Write(&Value, sizeof(Value)) != sizeof(Value)) {
+	if (buf->Write(&Value, sizeof(Value)) != sizeof(Value)) {
 		G_ASSERT(0);
 		return false;
 	}

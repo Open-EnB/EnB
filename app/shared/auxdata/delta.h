@@ -89,8 +89,8 @@ public:
 	virtual DeltaContainer *As_Container() { return 0; }							// +0x28 0x4A4E30  // NAME 5 thunk probable; was As_Compound
 	virtual bool Read(LinearBuffer &, const DurationClass &) { return true; }	// +0x2C 0x4A3C70 (the leaves read their value;
 																								// the time field subtracts the 8-byte base from its value, 0x4A81D0)
-	virtual bool Write(LinearBuffer &) { return true; }				// +0x30 0x4A3C90 (the leaves write it)  // NAME 3 agree qwen+sonnet: describes what it does
 protected:
+	virtual bool Write(LinearBuffer *) const { return true; }		// +0x30 0x4A3C90 (the leaves write it)  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 	// each one up the parents: delta is the field the notice started at
 	virtual void On_Change(DeltaItem *delta);									// +0x34 0x4A4EF0 ChangeState++, a local edit counted on past DELTA_CHANGED (the leaves' Set_Value)  // NAME 5 thunk probable [delta 2]; was Unknown_34: protected (MAE)
 	virtual void On_Encode(DeltaItem *delta);									// +0x38 0x4A4FB0 before Write (Unknown_0C)  // NAME 5 thunk probable [delta 2]; was On_Write

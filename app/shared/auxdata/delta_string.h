@@ -30,7 +30,7 @@ public:
 	virtual ~DeltaString();														// +0x04 0x4A79E0
 	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 0x4A7E60  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A7CA0
-	virtual bool Write(LinearBuffer &buf);									// +0x30 0x4A7BB0
+protected: virtual bool Write(LinearBuffer *buf) const; public:									// +0x30 0x4A7BB0  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 
 	void Assign(const char *s);														// 0x4A7A10  // NAME 2: describes what it does
 	void Set(const char *s);															// 0x4A7AA0 (Assign if it differs)  // NAME 2: describes what it does

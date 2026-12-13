@@ -50,10 +50,10 @@ bool DeltaTemplate<DurationClass>::Read(LinearBuffer &buf, const DurationClass &
 
 
 
-bool DeltaTemplate<DurationClass>::Write(LinearBuffer &buf)  // NAME 2 builder: DeltaItem's Write
+bool DeltaTemplate<DurationClass>::Write(LinearBuffer *buf) const  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 {
 	int value = Value.Get();
-	if (buf.Write(&value, sizeof(value)) != sizeof(value)) {
+	if (buf->Write(&value, sizeof(value)) != sizeof(value)) {
 
 		G_ASSERT(0);
 		return false;

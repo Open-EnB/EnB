@@ -33,7 +33,7 @@ public:
 
 	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 (float: 0x4A6C90)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C (float: 0x4A6DF0)
-	virtual bool Write(LinearBuffer &buf);				// +0x30 (float: 0x4A6E60)
+protected: virtual bool Write(LinearBuffer *buf) const; public:				// +0x30 (float: 0x4A6E60)  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 
 	// stores the value and reports the change through On_Change (inlined in 0x4A6590)
 	void Set_Value(const T &value)  // NAME 3 agree qwen+sonnet: describes what it does
@@ -60,7 +60,7 @@ public:
 
 	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A81D0
-	virtual bool Write(LinearBuffer &buf);				// +0x30 0x4A8270
+protected: virtual bool Write(LinearBuffer *buf) const; public:				// +0x30 0x4A8270  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 
 	void Set_Value(const DurationClass &value)  // NAME 3 agree qwen+sonnet: describes what it does
 	{
@@ -85,9 +85,9 @@ inline const DurationClass &DeltaTemplate<DurationClass>::Get_Value() const { re
 
 
 
-template<class T> bool DeltaTemplate<T>::Write(LinearBuffer &buf)  // NAME 2 builder: DeltaItem's Write (thunk order not testable)
+template<class T> bool DeltaTemplate<T>::Write(LinearBuffer *buf) const  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 {
-	if (buf.Write(&Value, sizeof(Value)) != sizeof(Value)) {
+	if (buf->Write(&Value, sizeof(Value)) != sizeof(Value)) {
 		G_ASSERT(0);
 		return false;
 	}

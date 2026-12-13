@@ -55,9 +55,9 @@
  },
  {
   "address": "0x705710",
-  "symbol": "?Write@?$DeltaTemplate@UProjectedDecalClass@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@UProjectedDecalClass@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string (tools/re/auxroots.py CLIENT_TYPES, AR2 2026-10-31)",
-  "replaces": "?Write@?$DeltaTemplate@UUnknownB01A40Type@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@UProjectedDecalClass@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x705AD0",
@@ -738,9 +738,9 @@
  },
  {
   "address": "0x757BA0",
-  "symbol": "?Write@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "?Write@?$DeltaTemplate@UUnknownB03694Type@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x759110",
@@ -1204,15 +1204,15 @@
  },
  {
   "address": "0x703F40",
-  "symbol": "?Write@?$DeltaTemplate@VVector3@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@VVector3@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "leaf vtable 0xB00A00's value type is Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (0xAEB484) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (C5, AR run 2026-11-16)",
-  "replaces": "?Write@?$DeltaTemplate@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@VVector3@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x706FF0",
-  "symbol": "?Write@?$DeltaTemplate@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@UInvSlotStruct@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "leaf vtable 0xB016DC's value type is InvSlotStruct: its slot +0x00 0x706DF0 builds KVPairTemplateClass<InvSlotStruct> (0xB01E28, Get_Type_Name 0x709C80 'InvSlotStruct') with the accessor 0xB01E4C, whose Set 0x7080C0 compares ints (C5, AR run 2026-11-16)",
-  "replaces": "?Write@?$DeltaTemplate@UUnknownB016DCType@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@UInvSlotStruct@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x700CB0",
@@ -3323,9 +3323,9 @@
  },
  {
   "address": "0x7587E0",
-  "symbol": "?Write@?$DeltaTemplate@W4FormationState@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4FormationState@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB03970Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4FormationState@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x759340",
@@ -5193,10 +5193,10 @@
  },
  {
   "address": "0x705400",
-  "symbol": "?Write@?$DeltaTemplate@I@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@I@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB011D4Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@I@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x706450",
@@ -5270,10 +5270,10 @@
  },
  {
   "address": "0x757DC0",
-  "symbol": "?Write@?$DeltaTemplate@W4RaceType@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4RaceType@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB035E0Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4RaceType@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x757F70",
@@ -5284,10 +5284,10 @@
  },
  {
   "address": "0x757FE0",
-  "symbol": "?Write@?$DeltaTemplate@W4ProfessionType@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4ProfessionType@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "the value type renamed with the client's shared KVAccessorClass tables: 0xAEC9C8 is stored by both ~KVPointerAccessorClass<ProfessionType> 0x4F76E0 and ~DeltaTemplateAccessorClass 0x7595F0, 0xAEC9DC by ~KVPointerAccessorClass<RaceType> 0x4F7730 and 0x7595D0, 0xAEB258's slot 0 is KVAccessorClass<unsigned int>'s ??_G 0x4A8600 and 0x706D80 stores it (KV, 2026-11-17)",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB03588Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4ProfessionType@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x759200",
@@ -21557,9 +21557,9 @@
  },
  {
   "address": "0x4A74F0",
-  "symbol": "?Write@DeltaMoney@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@DeltaMoney@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
-  "replaces": "?Write@?$DeltaTemplate@VMoneyType@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@DeltaMoney@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0xAEAFB8",
@@ -39223,10 +39223,10 @@
  },
  {
   "address": "0x7045A0",
-  "symbol": "?Write@?$DeltaTemplate@W4MfgSubCategoryEnum@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4MfgSubCategoryEnum@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UnknownB0122CEnum",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB0122CEnum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4MfgSubCategoryEnum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x704BF0",
@@ -39237,10 +39237,10 @@
  },
  {
   "address": "0x704C60",
-  "symbol": "?Write@?$DeltaTemplate@W4ManufacturingModeEnum@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4ManufacturingModeEnum@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UnknownB013ECEnum",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB013ECEnum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4ManufacturingModeEnum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x704E10",
@@ -39251,10 +39251,10 @@
  },
  {
   "address": "0x704E80",
-  "symbol": "?Write@?$DeltaTemplate@W4ManufacturingValidityEnum@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4ManufacturingValidityEnum@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UnknownB01394Enum",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB01394Enum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4ManufacturingValidityEnum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x705030",
@@ -39265,10 +39265,10 @@
  },
  {
   "address": "0x7050A0",
-  "symbol": "?Write@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@UAE_NAAVLinearBuffer@@@Z",
+  "symbol": "?Write@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@MBE_NPAVLinearBuffer@@@Z",
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was UnknownB0133CEnum",
   "kind": "function",
-  "replaces": "?Write@?$DeltaTemplate@W4UnknownB0133CEnum@@@@UAE_NAAVLinearBuffer@@@Z"
+  "replaces": "?Write@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@UAE_NAAVLinearBuffer@@@Z"
  },
  {
   "address": "0x706C60",
@@ -42545,5 +42545,103 @@
   "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const); was KVPointerAccessorClass",
   "kind": "vtable",
   "replaces": "??_7?$KVPointerAccessorClass@J@@6B@"
+ },
+ {
+  "address": "0x4A3C90",
+  "symbol": "?Write@DeltaItem@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@DeltaItem@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x4A6E60",
+  "symbol": "?Write@?$DeltaTemplate@M@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@M@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x4A7BB0",
+  "symbol": "?Write@DeltaString@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@DeltaString@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x4A8270",
+  "symbol": "?Write@?$DeltaTemplate@VDurationClass@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@VDurationClass@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x701460",
+  "symbol": "?Write@?$DeltaTemplate@H@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@H@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x702BE0",
+  "symbol": "?Write@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x702E00",
+  "symbol": "?Write@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x703020",
+  "symbol": "?Write@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x703240",
+  "symbol": "?Write@?$DeltaTemplate@W4ItemStateEnum@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4ItemStateEnum@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x703500",
+  "symbol": "?Write@?$DeltaTemplate@_N@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@_N@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x703D00",
+  "symbol": "?Write@?$DeltaTemplate@W4GuildRankType@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4GuildRankType@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x704160",
+  "symbol": "?Write@?$DeltaTemplate@W4InterruptStateType@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4InterruptStateType@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x704380",
+  "symbol": "?Write@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x757940",
+  "symbol": "?Write@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@MBE_NPAVLinearBuffer@@@Z",
+  "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
+  "kind": "function",
+  "replaces": "?Write@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAE_NAAVLinearBuffer@@@Z"
  }
 ]

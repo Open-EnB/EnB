@@ -79,7 +79,7 @@ void DeltaString::Set(const char *s)
 
 
 
-bool DeltaString::Write(LinearBuffer &buf)
+bool DeltaString::Write(LinearBuffer *buf) const  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 {
 	G_ASSERT(String);
 	const char *s = String;
@@ -90,13 +90,13 @@ bool DeltaString::Write(LinearBuffer &buf)
 
 
 
-	if (buf.Write(&length, sizeof(length)) != sizeof(length)) {
+	if (buf->Write(&length, sizeof(length)) != sizeof(length)) {
 		G_ASSERT(0);
 		return false;
 	}
 
 
-	if (buf.Write(s, length) != length) {
+	if (buf->Write(s, length) != length) {
 		G_ASSERT(0);
 		return false;
 	}
