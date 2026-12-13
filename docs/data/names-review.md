@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14114 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16185 | 4191 |
+| 2 | one namer's description of what it is or does | 14116 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4191 |
 
 ## For review (score 3 and below)
 
@@ -13179,8 +13179,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `flags` | `app/common/target_generator_summary.cpp:17` | neutral |
 | 1 | `radius` | `app/common/target_generator_summary.cpp:17` | neutral |
 | 1 | `Unknown_BF3F90` | `app/common/target_generator_summary.cpp:75` | neutral (D10) |
-| 1 | `Unknown_Pass` | `app/common/target_generator_summary.cpp:90` | neutral: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client |
-| 1 | `Unknown_Pass` | `app/common/target_generator_summary.cpp:90` | neutral: parameter of Unknown_Pass |
+| 1 | `i` | `app/common/target_generator_summary.cpp:103` | neutral: flag table index |
 | 1 | `target_generator_summary.h` | `app/common/target_generator_summary.h:4` | named after target_generator_summary.cpp |
 | 1 | `value` | `app/common/target_generator_summary.h:18` | neutral: parameter of Type_Name |
 | 1 | `value` | `app/common/target_generator_summary.h:19` | neutral: parameter of String_To_Value |
@@ -24710,8 +24709,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/common/target_generator_summary.cpp:68` | what they hold |
 | 2 | `Flag` | `app/common/target_generator_summary.cpp:70` | what it holds |
 | 2 | `Name` | `app/common/target_generator_summary.cpp:71` | what it holds |
-| 2 | `s` | `app/common/target_generator_summary.cpp:90` | builder: parameter of Unknown_Pass |
-| 2 | `word` | `app/common/target_generator_summary.cpp:100` | builder: the current split token |
+| 2 | `it` | `app/common/target_generator_summary.cpp:98` | builder: the current token |
+| 2 | `matched` | `app/common/target_generator_summary.cpp:101` | builder: this token names a flag, including "none" |
+| 2 | `flag` | `app/common/target_generator_summary.cpp:102` | builder: the matched entry's bits |
+| 2 | `entry` | `app/common/target_generator_summary.cpp:104` | builder: the flag being checked |
 | 2 | `TARGET_SUMMARY_NONE` | `app/common/target_generator_summary.h:10` | builder: 'none' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_SELF` | `app/common/target_generator_summary.h:11` | builder: 'self' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_GROUP` | `app/common/target_generator_summary.h:12` | builder: 'group' of 0xBF3F90 |
