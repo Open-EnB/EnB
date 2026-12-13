@@ -50,10 +50,10 @@ public:
 
 // The forwarding wrapper (vtable 0xB08590, 0x0C bytes; slots in connect.cpp): passes every slot to
 // the connection it wraps and owns (+0x08); the peek connection and dbgconn.cpp's wrappers derive
-class ForwardingConnectionClass : public ConnectionClass	// NAME 1: describes what it is
+class ConnectionAdapter : public ConnectionClass	// NAME 5 thunk confirmed: combosearch 9 of 10 sure slots, 3e-22 expected false; was ForwardingConnectionClass
 {
 public:
-	virtual ~ForwardingConnectionClass() { delete Connection; Connection = 0; }	// +0x00 0x821E40 / 0x821E70 (inline: dbgconn.cpp's destructors inline it, 0x825170 / 0x8251A0)
+	virtual ~ConnectionAdapter() { delete Connection; Connection = 0; }	// +0x00 0x821E40 / 0x821E70 (inline: dbgconn.cpp's destructors inline it, 0x825170 / 0x8251A0)
 	virtual VirtualPacketClass *Receive_Packet();									// +0x0C 0x821BB0: the packet's connection is the wrapper  // NAME 5 thunk confirmed; was Receive
 	virtual bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// +0x2C 0x821BE0
 	virtual bool Send_Packet(PacketClass *packet) { return(Connection->Send_Packet(packet)); }				// +0x04 0x821CD0  // NAME 5 thunk confirmed [packet 2]; was Send_Message
@@ -69,7 +69,7 @@ public:
 
 	ConnectionClass *Connection;	// +0x08 the wrapped connection  // NAME 2: what it holds (the assert names the argument)
 
-	ForwardingConnectionClass(ConnectionClass *connection)			// inlined in every wrapper's constructor (assert l.74)
+	ConnectionAdapter(ConnectionClass *connection)			// inlined in every wrapper's constructor (assert l.74)
 	{
 		G_ASSERT(connection);
 		Connection = connection;
@@ -102,7 +102,7 @@ public:
 // The peek connection (vtable 0xB0854C, 0x10 bytes; connect.cpp): the manager's wrapper round each
 // connection (Add_Connection 0x822CC0). +0x34 gives the next message without taking it (the
 // manager's Peek_Packet 0x8223D0 and Mark 0x8225C0 call it; Receive_Packet 0x822490 then takes it with +0x0C)
-class BufferedConnectionClass : public ForwardingConnectionClass  // NAME 5 thunk confirmed
+class BufferedConnectionClass : public ConnectionAdapter  // NAME 5 thunk confirmed
 {
 public:
 	BufferedConnectionClass(ConnectionClass *connection);				// 0x821C30

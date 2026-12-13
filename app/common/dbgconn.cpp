@@ -30,7 +30,7 @@ static FILE *Open_Log(const char *name)	// device (D302): inline-helper, holds 0
 
 // DebugConnection (vtable 0xB086C4)
 DebugConnection::DebugConnection(ConnectionClass *connection, const char *name) :
-	ForwardingConnectionClass(connection),
+	ConnectionAdapter(connection),
 	File(0),
 	Buffer(0)
 {
@@ -73,7 +73,7 @@ bool DebugConnection::Send_Packet(VirtualPacketClass *packet)
 
 VirtualPacketClass *DebugConnection::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
+	VirtualPacketClass *packet = ConnectionAdapter::Receive_Packet();  // NAME 2 builder
 	if (packet != 0 && File != 0) {
 		Describe(packet, "Received");
 		fprintf(File, "%s\n", Buffer);
@@ -141,7 +141,7 @@ int TimedLogConnectionClass::Format_Time(char *buffer, unsigned int ms)	// NAME 
 
 // RateConnectionClass (vtable 0xB08754)
 RateConnectionClass::RateConnectionClass(ConnectionClass *connection) :
-	ForwardingConnectionClass(connection),
+	ConnectionAdapter(connection),
 	In(4),
 	Out(4)
 {
@@ -172,7 +172,7 @@ bool RateConnectionClass::Send_Packet(VirtualPacketClass *packet)
 
 VirtualPacketClass *RateConnectionClass::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
+	VirtualPacketClass *packet = ConnectionAdapter::Receive_Packet();  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}
@@ -197,7 +197,7 @@ void RateConnectionClass::Count(int bytes, RateCounterStruct &counter)
 
 bool RateConnectionClass::Get_Stats(float *out_rate, float *in_rate, float *c, float *d, float *e, float *f, int *g)
 {
-	if (ForwardingConnectionClass::Get_Stats(out_rate, in_rate, c, d, e, f, g)) {
+	if (ConnectionAdapter::Get_Stats(out_rate, in_rate, c, d, e, f, g)) {
 		return(true);
 	}
 	Count(0, Out);
@@ -212,7 +212,7 @@ void Record_Sent(const char *name, int bytes);		// 0x8255B0  // NAME 2: what it 
 void Record_Received(const char *name, int bytes);	// 0x825390  // NAME 2: what it does
 
 PacketStatsConnection::PacketStatsConnection(ConnectionClass *connection) :
-	ForwardingConnectionClass(connection)
+	ConnectionAdapter(connection)
 {
 
 
@@ -324,7 +324,7 @@ bool PacketStatsConnection::Send_Packet(VirtualPacketClass *packet)
 
 VirtualPacketClass *PacketStatsConnection::Receive_Packet()
 {
-	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
+	VirtualPacketClass *packet = ConnectionAdapter::Receive_Packet();  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}
@@ -393,7 +393,7 @@ void Record_Sent(const char *name, int bytes)
 **	  takes `ms %= 60000` after the minutes; the timed Describe adds the text's length to len
 **	  before the last sprintf; the raw one reads Header.Size first.
 **	* The destructors 0x8241B0 / 0x8247A0 have the same bytes (the client inlines
-**	  ~ForwardingConnectionClass in both: it is inline in the client's connect.h, ours is in
+**	  ~ConnectionAdapter in both: it is inline in the client's connect.h, ours is in
 **	  connect.cpp: moving it there makes dbgconn.cpp's copy take 0x8251A0's twin and costs connect's
 **	  0x821E40), so they count as ambiguous either way.
 */
