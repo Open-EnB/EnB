@@ -9,46 +9,46 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\shared\g_assert.h"
 
-// @0x673EE0
-ThrustButtonClass::ThrustButtonClass(RenderObjClass *robj, RenderObjClass *bar_model, LayerClass &layer, int scroll_x, int scroll_y) :
-	Unknown_671300Class(robj, bar_model, layer, scroll_x, scroll_y, 3), Unknown80(0), Unknown84(0) {}
-// @0x673F60
-ThrustButtonClass::~ThrustButtonClass() {}
-// @0x673F80
-bool ThrustButtonClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
-{
-	if (Is_Enabled()) {
-		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			UIMeshBttnClass::Action(event, x, y, mask);
-			Unknown84 = 0;
-			if (Unknown80 == 0 || Unknown80 == 2) Unknown64 = true;
-			return(true);
-		}
-		if (mask & (LEFTHELD | RIGHTHELD)) {
-			UIMeshBttnClass::Action(event, x, y, mask);
-			if (Unknown80 == 1) Unknown84 += WW3D::Get_Frame_Time() * 0.001f;
-			return(true);
-		}
-		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-			UIMeshBttnClass::Action(event, x, y, mask);
-			Unknown84 = 0;
-			if (Unknown80 == 0 || Unknown80 == 1) MiddleButtonHeld = true;
-			return(true);
-		}
-		Unknown84 = 0;
-	}
-	return(false);
-}
-// @0x6740E0
-bool ThrustButtonClass::Unknown_6740E0(float seconds)
-{
-	if (Unknown80 == 1 && Unknown84 > seconds) { Unknown84 = 0; return(true); }
-	return(false);
-}
-// @0x674120
-void ThrustButtonClass::Unknown_674120(bool on) { if (on) { Unknown80 = 1; } else { Unknown80 = 0; } }
-// @0x674160
-void ThrustButtonClass::Unknown_674160(bool on) { if (on) { Unknown80 = 2; } else { Unknown80 = 0; } }
+// ThrustButtonClass 0x673EE0-0x6741A0 is its own object: unknown_673ee0.cpp (see the notes below).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // @0x6741A0
 UIBackGadget::UIBackGadget(UIMeshClass *mesh, char *name) : UIMeshGadgetClass(mesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
 // @0x674260
@@ -231,10 +231,10 @@ bool BoundedUIBackGadget::Is_Over(float x, float y)
 **	D25: the compact top and the blank lines keep them there).
 **
 **	The object's bounds: <string>'s initialiser (workflow.md 3.3) ends the object before at 0x673EB0 and this one at 0x674F60, with
-**	none between. Its first function is the thrust button 0x673EE0, which has no string or assert of its own: it is here
-**	because of those bounds, and because .rdata agrees: every gadget object's .rdata runs [first table][the 0xAC-byte block of primes]
-**	[its other tables], and here that is 0xAFB498 (the button), the block 0xAFB548, then 0xAFB5F4, 0xAFB6B8, 0xAFB77C, 0xAFB794,
-**	0xAFB7AC with no second block. The next block belongs to gd_uimesh.cpp's table 0xAFB870.
+**	none between. The thrust button 0x673EE0-0x6741A0 is not in it: its table 0xAFB498 lies before this object's
+**	__stl_prime_list copy 0xAFB56C, and VC6 puts an object's plain .rdata (the copy) before every vtable it emits, so the
+**	table is an earlier object's: unknown_673ee0.cpp, with neither <string> nor a prime copy. This object's .rdata: the copy
+**	0xAFB56C, then 0xAFB5F4, 0xAFB6B8, 0xAFB77C, 0xAFB794, 0xAFB7AC.
 **
 **	The client's 0x6744E0 has line 65, before everything else with a line, and sits behind its only caller 0x674310: a static's
 **	place in .text says nothing of its place in the source.
