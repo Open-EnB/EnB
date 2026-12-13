@@ -19954,9 +19954,9 @@
  },
  {
   "address": "0x47DE10",
-  "symbol": "?insert@?$vector@UDecorationVertexStruct@@V?$allocator@UDecorationVertexStruct@@@std@@@std@@QAEXPAUDecorationVertexStruct@@IABU3@@Z",
+  "symbol": "?insert@?$vector@UVertexFormatXYZNUV1@@V?$allocator@UVertexFormatXYZNUV1@@@std@@@std@@QAEXPAUVertexFormatXYZNUV1@@IABU3@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?insert@?$vector@ULandDecorationVertexStruct@@V?$allocator@ULandDecorationVertexStruct@@@std@@@std@@QAEXPAULandDecorationVertexStruct@@IABU3@@Z",
-  "replaces": "?insert@?$vector@ULandDecorationVertexStruct@@V?$allocator@ULandDecorationVertexStruct@@@std@@@std@@QAEXPAULandDecorationVertexStruct@@IABU3@@Z"
+  "replaces": "?insert@?$vector@UDecorationVertexStruct@@V?$allocator@UDecorationVertexStruct@@@std@@@std@@QAEXPAUDecorationVertexStruct@@IABU3@@Z"
  },
  {
   "address": "0x4929C0",
@@ -41354,5 +41354,33 @@
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
   "kind": "vtable",
   "replaces": "??_7?$SList@VCameraEffectClass@@@@6B@"
+ },
+ {
+  "address": "0x47C6A0",
+  "symbol": "?Land_Append_Decoration_Mesh@@YAGPAVMeshClass@@AAV?$vector@UVertexFormatXYZNUV1@@V?$allocator@UVertexFormatXYZNUV1@@@std@@@std@@AAV?$vector@GV?$allocator@G@std@@@3@GABVMatrix3D@@M@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was DecorationVertexStruct",
+  "kind": "function",
+  "replaces": "?Land_Append_Decoration_Mesh@@YAGPAVMeshClass@@AAV?$vector@UDecorationVertexStruct@@V?$allocator@UDecorationVertexStruct@@@std@@@std@@AAV?$vector@GV?$allocator@G@std@@@3@GABVMatrix3D@@M@Z"
+ },
+ {
+  "address": "0x47CCE0",
+  "symbol": "??_E?$vector@UVertexFormatXYZNUV1@@V?$allocator@UVertexFormatXYZNUV1@@@std@@@std@@QAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was DecorationVertexStruct",
+  "kind": "function",
+  "replaces": "??_E?$vector@UDecorationVertexStruct@@V?$allocator@UDecorationVertexStruct@@@std@@@std@@QAEPAXI@Z"
+ },
+ {
+  "address": "0x47CD70",
+  "symbol": "??_F?$vector@UVertexFormatXYZNUV1@@V?$allocator@UVertexFormatXYZNUV1@@@std@@@std@@QAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was DecorationVertexStruct",
+  "kind": "function",
+  "replaces": "??_F?$vector@UDecorationVertexStruct@@V?$allocator@UDecorationVertexStruct@@@std@@@std@@QAEXXZ"
+ },
+ {
+  "address": "0x47D1B0",
+  "symbol": "??1?$vector@UVertexFormatXYZNUV1@@V?$allocator@UVertexFormatXYZNUV1@@@std@@@std@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was DecorationVertexStruct",
+  "kind": "function",
+  "replaces": "??1?$vector@UDecorationVertexStruct@@V?$allocator@UDecorationVertexStruct@@@std@@@std@@QAE@XZ"
  }
 ]

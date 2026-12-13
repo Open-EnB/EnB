@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4972 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5995 | 25 |
-| 2 | one namer's description of what it is or does | 14388 | 2925 |
+| 3 | two models agree, and the name follows the conventions | 5994 | 25 |
+| 2 | one namer's description of what it is or does | 14396 | 2925 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16151 | 4180 |
 
 ## For review (score 3 and below)
@@ -30106,10 +30106,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `record` | `app/shared/unknown_474530.cpp:642` | builder |
 | 2 | `rotation` | `app/shared/unknown_474530.cpp:644` | builder |
 | 2 | `pos` | `app/shared/unknown_474530.cpp:645` | builder |
-| 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:656` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
+| 2 | `?` | `app/shared/unknown_474530.cpp:656` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
 | 2 | `c` | `app/shared/unknown_474530.cpp:700` | builder |
 | 2 | `s` | `app/shared/unknown_474530.cpp:701` | builder |
+| 2 | `Land_Append_Decoration_Mesh` | `app/shared/unknown_474530.cpp:747` | builder: after what it does |
+| 2 | `mesh` | `app/shared/unknown_474530.cpp:747` | builder: parameter of Land_Append_Decoration_Mesh |
+| 2 | `vertices` | `app/shared/unknown_474530.cpp:747` | builder: parameter of Land_Append_Decoration_Mesh |
 | 2 | `scale` | `app/shared/unknown_474530.cpp:748` | after what it does |
+| 2 | `vertex` | `app/shared/unknown_474530.cpp:762` | builder |
+| 2 | `tree_vertices` | `app/shared/unknown_474530.cpp:902` | builder |
+| 2 | `shadow_vertices` | `app/shared/unknown_474530.cpp:904` | builder |
 | 2 | `x` | `app/shared/unknown_474530.cpp:920` | builder: wrapped patch x coordinate |
 | 2 | `y` | `app/shared/unknown_474530.cpp:921` | builder: wrapped patch y coordinate |
 | 2 | `geometry` | `app/shared/unknown_474530.cpp:930` | builder: source transform for this decoration |
@@ -30123,8 +30129,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ni` | `app/shared/unknown_474530.cpp:968` | builder: index count for this patch |
 | 2 | `records` | `app/shared/unknown_474530.cpp:969` | builder: patch records receiving the mesh buffers |
 | 2 | `lock` | `app/shared/unknown_474530.cpp:976` | builder: locks the tree vertex buffer for writing |
+| 2 | `out` | `app/shared/unknown_474530.cpp:977` | builder |
 | 2 | `lock` | `app/shared/unknown_474530.cpp:983` | builder: locks the tree index buffer for writing |
 | 2 | `lock` | `app/shared/unknown_474530.cpp:1003` | builder: locks the shadow vertex buffer for writing |
+| 2 | `out` | `app/shared/unknown_474530.cpp:1004` | builder |
 | 2 | `lock` | `app/shared/unknown_474530.cpp:1010` | builder: locks the shadow index buffer for writing |
 | 2 | `type` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `ini` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
@@ -36436,7 +36444,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SortLevel` | `app/shared/unknown_466920.h:32` | agree qwen+sonnet: Get_Sort_Level's |
 | 3 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:136` | agree qwen+sonnet |
 | 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:648` | agree qwen+sonnet |
-| 3 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:657` | agree qwen+sonnet; was LandDecorationVertexStruct |
 | 3 | `Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:712` | agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:27` | agree qwen+sonnet |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:30` | agree qwen+sonnet: what they are |
