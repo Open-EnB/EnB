@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 14082 | 2928 |
+| 2 | one namer's description of what it is or does | 14084 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16189 | 4197 |
 
 ## For review (score 3 and below)
@@ -8836,8 +8836,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0CC` | `app/client/ui_manu.cpp:115` | untagged neutral name |
 | 1 | `Unknown98C` | `app/client/ui_manu.cpp:121` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_manu.cpp:123` | untagged neutral name |
-| 1 | `Unknown_5B9930` | `app/client/ui_manu.cpp:146` | untagged neutral name |
-| 1 | `Unknown0B4` | `app/client/ui_manu.cpp:147` | untagged neutral name |
+| 1 | `Unknown_5B9930` | `app/client/ui_manu.cpp:150` | untagged neutral name |
+| 1 | `Unknown0B4` | `app/client/ui_manu.cpp:151` | untagged neutral name |
 | 1 | `Unknown_B81850` | `app/client/ui_manu.cpp:176` | neutral (D10) |
 | 1 | `Unknown_B81868` | `app/client/ui_manu.cpp:177` | neutral (D10) |
 | 1 | `Unknown_B81880` | `app/client/ui_manu.cpp:178` | neutral (D10) |
@@ -9151,7 +9151,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5C3030Class` | `app/client/ui_mfd.cpp:948` | untagged neutral name |
 | 1 | `PlayerMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:956` | neutral |
 | 1 | `Unknown5C2CD0Class` | `app/client/ui_mfd.cpp:975` | untagged neutral name |
-| 1 | `TargetMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:985` | neutral |
+| 1 | `TargetMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:984` | neutral |
 | 1 | `ui_mfd.h` | `app/client/ui_mfd.h:4` | provisional header name for ui_mfd.cpp |
 | 1 | `UIMFDValueStruct` | `app/client/ui_mfd.h:17` | neutral (D10) |
 | 1 | `Unknown0` | `app/client/ui_mfd.h:29` | untagged neutral name |
@@ -9580,10 +9580,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ui_petition_avatar_pip.h` | `app/client/ui_petition_avatar_pip.h:4` | provisional header name for ui_petition_avatar_pip.cpp |
 | 1 | `Unknown_B83EC4` | `app/client/ui_petition_entry.cpp:20` | neutral (D10) |
 | 1 | `Unknown_B83ED8` | `app/client/ui_petition_entry.cpp:21` | neutral (D10) |
-| 1 | `Unknown_B08CB0` | `app/client/ui_petition_entry.cpp:62` | untagged neutral name |
-| 1 | `Set_Unknown58` | `app/client/ui_petition_entry.cpp:65` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name |
+| 1 | `Unknown_B08CB0` | `app/client/ui_petition_entry.cpp:64` | untagged neutral name |
+| 1 | `Set_Unknown58` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/ui_petition_entry.cpp:69` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/ui_petition_entry.cpp:69` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_entry.cpp:165` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_petition_entry.cpp:172` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_petition_entry.cpp:195` | untagged neutral name |
@@ -22667,6 +22667,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Page` | `app/client/ui_petition.h:26` | what it holds |
 | 2 | `Activate` | `app/client/ui_petition_avatar_pip.h:21` | d24: override of the NAME 5 virtual |
 | 2 | `Pip` | `app/client/ui_petition_avatar_pip.h:26` | what it holds |
+| 2 | `space_client` | `app/client/ui_petition_entry.cpp:60` | builder: the client assigned to the petition editor |
+| 2 | `details_editor` | `app/client/ui_petition_entry.cpp:61` | builder: the DETAILS gadget |
 | 2 | `USER_SELECT_NO` | `app/client/ui_petition_entry.h:17` | builder: the asserts' |
 | 2 | `USER_SELECT_OK` | `app/client/ui_petition_entry.h:17` | builder: the asserts' |
 | 2 | `Activate` | `app/client/ui_petition_entry.h:29` | d24: override of the NAME 5 virtual |

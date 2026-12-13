@@ -1,0 +1,45 @@
+{
+  "address": "0x5BECF0",
+  "basis": "Each patch below applies independently to the submitted source for claim #570. VC6 SP4 app build. Raw rows ignore relocations. Masked rows also ignore stack offsets.",
+  "sha256": {
+    "app/client/ui_mfd.cpp": "e1758fd84b133979a75086173f78847e23686fc94f3ea5eeebe7957a756ef62a"
+  },
+  "controls": [
+    {
+      "test": "Merge ShipAuxDataClass targets with the rest. The two Font loads move above the stores and switch to ESI-relative addressing.",
+      "raw": 4,
+      "masked": 4,
+      "edits": [
+        {
+          "file": "app/client/ui_mfd.cpp",
+          "sha256": "7208bef3b051fb83a6b35259b307b68ef22f77cad040d3f27bb0e52cef23eec8",
+          "patch": "--- a/app/client/ui_mfd.cpp\n+++ b/app/client/ui_mfd.cpp\n@@ -987,7 +987,7 @@\n \t\tswitch (Object->Type) {\n \t\t\tcase OBJECT_TYPE_NPC: case OBJECT_TYPE_PC:\n-\t\t\t\tSet_Type(InfoLines[0], 1);\n-\t\t\t\tSet_Type(InfoLines[1], 3);\n-\t\t\t\tbreak;\n+\n+\n+\n \t\t\tcase OBJECT_TYPE_CAPITAL:\n \t\t\tcase OBJECT_TYPE_PLANET:\n"
+        }
+      ]
+    },
+    {
+      "test": "Set_Type diagnostic only. Referencing the Font pointer matches the target but drops five existing pairs.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/ui_mfd.cpp",
+          "sha256": "88a6bd49a5dba98f6b2958c99ffb1f150530ddeb316c303e17a021916dc8e48a",
+          "patch": "--- a/app/client/ui_mfd.cpp\n+++ b/app/client/ui_mfd.cpp\n@@ -471,10 +471,10 @@\n \tline.Type = type;\n \t*(int *)line.Text = -1;\n-\tif (type == 0) {\n-\t\tline.Font->Set_Hidden(true);\n+\tFontSys *&font = line.Font; if (type == 0) {\n+\t\tfont->Set_Hidden(true);\n \t} else {\n-\t\tline.Font->Set_Hidden(false);\n-\t}\n-\tline.Font->Change_Text(\" \", 0);\n+\t\tfont->Set_Hidden(false);\n+\t}\n+\tfont->Change_Text(\" \", 0);\n \tUpdate_Line(line, true);\n }\n@@ -981,23 +981,22 @@\n }\n \n-// 0x5BECF0\n+// NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client\n+// loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv)\n void TargetMFDInterface::Unknown_90()  // NAME 1 neutral\n {\n \tif (Object != NULL) {\n \t\tswitch (Object->Type) {\n-\t\t\tcase OBJECT_TYPE_NPC: case OBJECT_TYPE_PC:\n-\t\t\t\tSet_Type(InfoLines[0], 1);\n-\t\t\t\tSet_Type(InfoLines[1], 3);\n-\t\t\t\tbreak;\n-\t\t\tcase OBJECT_TYPE_CAPITAL:\n-\t\t\tcase OBJECT_TYPE_PLANET:\n-\t\t\tcase OBJECT_TYPE_ITEM:\n-\t\t\tcase OBJECT_TYPE_MISSILE:\n-\t\t\tcase OBJECT_TYPE_NEBULA:\n-\t\t\tcase OBJECT_TYPE_GATE:\n-\t\t\tcase OBJECT_TYPE_STARBASE:\n-\t\t\tcase OBJECT_TYPE_HULK:\n-\t\t\tcase OBJECT_TYPE_DECO:\n-\t\t\tcase OBJECT_TYPE_HARVESTABLE:\n+\t\t\tcase 0:\n+\t\t\tcase 1:\n+\t\t\tcase 2:\n+\t\t\tcase 3:\n+\t\t\tcase 4:\n+\t\t\tcase 9:\n+\t\t\tcase 10:\n+\t\t\tcase 11:\n+\t\t\tcase 12:\n+\t\t\tcase 0x19:\n+\t\t\tcase 0x25:\n+\t\t\tcase 0x26:\n \t\t\t\tSet_Type(InfoLines[0], 1);\n \t\t\t\tSet_Type(InfoLines[1], 3);\n@@ -1013,4 +1012,5 @@\n \t}\n }\n+\n \n /*\n"
+        }
+      ]
+    },
+    {
+      "test": "Set_Type diagnostic only. Using memset for the sentinel also drops five existing pairs.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/ui_mfd.cpp",
+          "sha256": "3dc3e5546d38b3bf25383a5f94d03868f070637f21f0cca640c7fa845bb89b3c",
+          "patch": "--- a/app/client/ui_mfd.cpp\n+++ b/app/client/ui_mfd.cpp\n@@ -470,5 +470,5 @@\n {\n \tline.Type = type;\n-\t*(int *)line.Text = -1;\n+\tmemset(line.Text, 0xFF, sizeof(int));\n \tif (type == 0) {\n \t\tline.Font->Set_Hidden(true);\n@@ -981,23 +981,22 @@\n }\n \n-// 0x5BECF0\n+// NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client\n+// loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv)\n void TargetMFDInterface::Unknown_90()  // NAME 1 neutral\n {\n \tif (Object != NULL) {\n \t\tswitch (Object->Type) {\n-\t\t\tcase OBJECT_TYPE_NPC: case OBJECT_TYPE_PC:\n-\t\t\t\tSet_Type(InfoLines[0], 1);\n-\t\t\t\tSet_Type(InfoLines[1], 3);\n-\t\t\t\tbreak;\n-\t\t\tcase OBJECT_TYPE_CAPITAL:\n-\t\t\tcase OBJECT_TYPE_PLANET:\n-\t\t\tcase OBJECT_TYPE_ITEM:\n-\t\t\tcase OBJECT_TYPE_MISSILE:\n-\t\t\tcase OBJECT_TYPE_NEBULA:\n-\t\t\tcase OBJECT_TYPE_GATE:\n-\t\t\tcase OBJECT_TYPE_STARBASE:\n-\t\t\tcase OBJECT_TYPE_HULK:\n-\t\t\tcase OBJECT_TYPE_DECO:\n-\t\t\tcase OBJECT_TYPE_HARVESTABLE:\n+\t\t\tcase 0:\n+\t\t\tcase 1:\n+\t\t\tcase 2:\n+\t\t\tcase 3:\n+\t\t\tcase 4:\n+\t\t\tcase 9:\n+\t\t\tcase 10:\n+\t\t\tcase 11:\n+\t\t\tcase 12:\n+\t\t\tcase 0x19:\n+\t\t\tcase 0x25:\n+\t\t\tcase 0x26:\n \t\t\t\tSet_Type(InfoLines[0], 1);\n \t\t\t\tSet_Type(InfoLines[1], 3);\n@@ -1013,4 +1012,5 @@\n \t}\n }\n+\n \n /*\n"
+        }
+      ]
+    }
+  ]
+}

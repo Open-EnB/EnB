@@ -980,24 +980,25 @@ TargetMFDInterface::~TargetMFDInterface()  // NAME 5 thunk confirmed
 {
 }
 
-// NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client
-// loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv)
+// 0x5BECF0
 void TargetMFDInterface::Unknown_90()  // NAME 1 neutral
 {
 	if (Object != NULL) {
 		switch (Object->Type) {
-			case 0:
-			case 1:
-			case 2:
-			case 3:
-			case 4:
-			case 9:
-			case 10:
-			case 11:
-			case 12:
-			case 0x19:
-			case 0x25:
-			case 0x26:
+			case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC:
+				Set_Type(InfoLines[0], 1);
+				Set_Type(InfoLines[1], 3);
+				break;
+			case OBJECT_TYPE_CAPITAL:
+			case OBJECT_TYPE_PLANET:
+			case OBJECT_TYPE_ITEM:
+			case OBJECT_TYPE_MISSILE:
+			case OBJECT_TYPE_NEBULA:
+			case OBJECT_TYPE_GATE:
+			case OBJECT_TYPE_STARBASE:
+			case OBJECT_TYPE_HULK:
+			case OBJECT_TYPE_DECO:
+			case OBJECT_TYPE_HARVESTABLE:
 				Set_Type(InfoLines[0], 1);
 				Set_Type(InfoLines[1], 3);
 				break;
@@ -1011,7 +1012,6 @@ void TargetMFDInterface::Unknown_90()  // NAME 1 neutral
 		Set_Type(InfoLines[1], 0);
 	}
 }
-
 
 /*
 **	Notes (MF1, 2026-11-06)

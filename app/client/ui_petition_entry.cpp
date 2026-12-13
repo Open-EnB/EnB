@@ -41,7 +41,7 @@ PetitionEntryInterface::~PetitionEntryInterface()
 	Slider = NULL;
 }
 
-// NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3)
+
 // 0x5D4890
 void PetitionEntryInterface::One_Time()
 {
@@ -57,14 +57,16 @@ void PetitionEntryInterface::One_Time()
 		RefCountPtr<RenderObjClass> message = Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("message"));
 		DetailsEditor = new TextEditorGadget(this, message, "UI_PETITION_STUCK_EDIT_FONT", Slider, 0x400, "Click here and enter description of problem, then press Submit to send...");
 		GadgetClass::Set_Tooltip(DetailsEditor, "UI_PETITION_ENTRY", "DETAILS");
-		DetailsEditor->Client = Client->As_Space_Client();
+		SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 2 builder: the client assigned to the petition editor
+		TextEditorGadget *details_editor = DetailsEditor;	// NAME 2 builder: the DETAILS gadget
+		details_editor->Client = space_client;
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
 		SubjectEditor = new FontSysEditGadget(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
 		SubjectEditor->Set_String("Enter Subject Here", 0);
 		SubjectEditor->Set_Has_Text(false);
 		SubjectEditor->Set_Unknown58(0.95f);
 
-		Unknown64.Unknown_6870E0(Slider, 7, Get_View(), 1, 1);
+		Unknown64.Unknown_6870E0(Slider, 7, View, 1, 1);
 		Unknown64.Unknown_6870E0(DetailsEditor, 6, View, 1, 1);
 		Unknown64.Unknown_6870E0(SubjectEditor, 8, View, 1, 1);
 		Initialize();
@@ -83,8 +85,6 @@ void PetitionEntryInterface::Deactivate()
 {
 	InterfaceMemberClass::Deactivate();
 }
-
-
 
 
 

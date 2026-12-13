@@ -132,13 +132,17 @@ ManufacturingInterface::ManufacturingInterface(StarbaseViewClass *view, LayerCla
 
 
 
-// NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round)
+// 0x5AFCD0
 ManufacturingInterface::~ManufacturingInterface()
 {
 	G_ASSERT(State == UI_CLOSED);
 	for (int i = 0; i < 3; i++) {
-		delete CategoryColumns[i];
-		ColumnIcons[i] = NULL;
+		if (CategoryColumns[i] != NULL) {
+			delete CategoryColumns[i];
+		}
+		if (ColumnIcons[i] != NULL) {
+			ColumnIcons[i] = NULL;
+		}
 	}
 	if (ListSlider) {
 		ListSlider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
@@ -152,10 +156,6 @@ ManufacturingInterface::~ManufacturingInterface()
 
 // The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceMemberClass +0x4C is, as far as this file calls it
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
-
-
-
-
 
 
 
