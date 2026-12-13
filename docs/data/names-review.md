@@ -6672,7 +6672,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Init` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
 | 1 | `login_key` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
 | 1 | `address` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
-| 1 | `ip` | `app/client/tasks/tsk_game.h:54` | neutral: parameter of Redirect_To |
+| 1 | `ip` | `app/client/tasks/tsk_game.h:54` | neutral: parameter of it |
 | 1 | `Unknown0C` | `app/client/tasks/tsk_game.h:59` | untagged neutral name |
 | 1 | `Unknown7C` | `app/client/tasks/tsk_game.h:67` | untagged neutral name |
 | 1 | `UnknownA4` | `app/client/tasks/tsk_game.h:71` | untagged neutral name |
@@ -21169,7 +21169,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `password` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
 | 2 | `kernel` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
 | 2 | `ticket` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
-| 2 | `port` | `app/client/tasks/tsk_game.h:54` | builder: parameter of Redirect_To |
+| 2 | `port` | `app/client/tasks/tsk_game.h:54` | builder: parameter of it |
 | 2 | `Ticket` | `app/client/tasks/tsk_game.h:60` | builder |
 | 2 | `LoginTaskClass::Process_Input` | `app/client/tasks/tsk_login.cpp:221` | builder |
 | 2 | `packet` | `app/client/tasks/tsk_login.cpp:448` | builder |
@@ -24815,7 +24815,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `vp` | `app/common/memconn.h:51` | builder: parameter of Send_Packet |
 | 2 | `packet` | `app/common/memconn.h:52` | builder: parameter of Send_Packet |
 | 2 | `delay` | `app/common/memconn.h:60` | builder: parameter of Set_Send_Latency |
-| 2 | `delay` | `app/common/memconn.h:61` | builder: parameter of Set_Incoming_Delay |
+| 2 | `delay` | `app/common/memconn.h:61` | builder: parameter of x826CB0 |
 | 2 | `Clear_Pipe` | `app/common/memconn.h:62` | what it does |
 | 2 | `Connect` | `app/common/memconn.h:74` | what it does |
 | 2 | `Get_Port` | `app/common/memconn.h:83` | builder: what it returns |
@@ -36919,7 +36919,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `FontGroup::Trigger_Effects` | `app/client/fontmanager.cpp:160` |
 | probable | `FormationNode` | `app/client/extrap.h:289` |
 | probable | `FormationNode::Set_Motion` | `app/client/extrap.cpp:1975` |
-| probable | `Free_Fonts` | `app/client/chat_window.h:79` |
 | probable | `GMDestroyItemRequestPacketClass` | `app/packets/pkgmdestroyitem.h:24` |
 | probable | `GMEditInvInterfaceClass::Remove_All` | `app/client/ui_gm_edit_inv.cpp:296` |
 | probable | `GMEditInvInterfaceClass::Remove_Item` | `app/client/ui_gm_edit_inv.cpp:284` |
@@ -37096,7 +37095,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Initialize` | `app/shared/gclass.h:68` |
 | probable | `Initialize` | `app/shared/lookup_table.h:42` |
 | probable | `Initialize` | `app/shared/message/msgserv.h:37` |
-| probable | `Initialize` | `app/wwudp/cordmgr.h:148` |
 | probable | `Insert` | `app/shared/px_process.h:45` |
 | probable | `Insert` | `app/shared/px_wrapper.h:43` |
 | probable | `Insert` | `app/shared/unknown_px_callbacks.h:31` |
@@ -37295,7 +37293,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Recolor_Texture_One_Time` | `app/shared/enbassetmgr.h:34` |
 | probable | `Recolor_Vertex_Material` | `app/shared/enbassetmgr.h:32` |
 | probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:33` |
-| probable | `Redirect_To` | `app/client/tasks/tsk_game.h:54` |
 | probable | `Refresh` | `app/client/gd_slider.h:40` |
 | probable | `RegistrationInterface::Strip_Dashes` | `app/client/ui_registration.cpp:2565` |
 | probable | `Remove` | `app/client/dynamic_window_class.h:47` |
@@ -37396,7 +37393,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Head_Morph` | `app/client/avatar.h:221` |
 | probable | `Set_Highlight` | `app/client/galaxy_map_robj.h:40` |
 | probable | `Set_Icon_Position` | `app/client/starmap_data.h:37` |
-| probable | `Set_Incoming_Delay` | `app/common/memconn.h:61` |
 | probable | `Set_Interest` | `app/shared/px.h:60` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:37` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:50` |
@@ -37599,6 +37595,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ini` | `app/client/inv_trade_render.h:25` |
 | probable | `it` | `app/client/slot_data_render.h:67` |
 | probable | `it` | `app/client/target_find.h:52` |
+| probable | `it` | `app/client/tasks/tsk_game.h:54` |
 | probable | `l` | `app/client/ui_slot_scut.h:29` |
 | probable | `l` | `app/client/ui_slot_scut.h:31` |
 | probable | `layer` | `app/client/sclient_views.h:548` |
@@ -37665,6 +37662,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `public:` | `app/shared/safe_ptr.h:19` |
 | probable | `public:` | `app/shared/spln_db.h:111` |
 | probable | `public:` | `app/wwudp/cordcon.h:249` |
+| probable | `public:` | `app/wwudp/cordmgr.h:148` |
 | probable | `recursive` | `app/client/dynamic_window_class.h:32` |
 | probable | `released` | `app/audio/musiclist.h:30` |
 | probable | `reset` | `app/wwudp/cordcon.h:141` |
@@ -37722,6 +37720,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x65EDD0` | `app/client/gadget.h:81` |
 | probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
 | probable | `x66ADA0` | `app/client/gd_pip_scene.h:33` |
+| probable | `x67F680` | `app/client/chat_window.h:79` |
 | probable | `x68` | `app/client/ui_shard.h:32` |
 | probable | `x68` | `app/client/ui_shard.h:33` |
 | probable | `x680790` | `app/client/chat_window.h:76` |
@@ -37739,6 +37738,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x783B50` | `app/client/avatar.h:166` |
 | probable | `x7B50D0` | `app/client/gutter_data.h:51` |
 | probable | `x7B5BF0` | `app/client/gutter_data.h:43` |
+| probable | `x826CB0` | `app/common/memconn.h:61` |
 | probable | `x83CA30` | `app/common/game_action_validity.h:39` |
 | probable | `x83F7E0` | `app/common/item_info.h:93` |
 | probable | `x84D180` | `app/wwudp/bandwidthaccounting.cpp:69` |

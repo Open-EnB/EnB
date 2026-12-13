@@ -42643,5 +42643,33 @@
   "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *)); was ",
   "kind": "function",
   "replaces": "?Write@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0x67F680",
+  "symbol": "?Free_Fonts@ChatWindowClass@@AAEXXZ",
+  "evidence": "IM9 (run 2026-12-13): private by the client's anchored thunk name (the thunk order); was ?Free_Fonts@ChatWindowClass@@QAEXXZ",
+  "kind": "function",
+  "replaces": "?Free_Fonts@ChatWindowClass@@QAEXXZ"
+ },
+ {
+  "address": "0x766AB0",
+  "symbol": "?Redirect_To@ClientTaskClass@@AAEXKG@Z",
+  "evidence": "IM9 (run 2026-12-13): private by the client's anchored thunk name (the thunk order); was ?Redirect_To@ClientTaskClass@@QAEXKG@Z",
+  "kind": "function",
+  "replaces": "?Redirect_To@ClientTaskClass@@QAEXKG@Z"
+ },
+ {
+  "address": "0x826CB0",
+  "symbol": "?Set_Incoming_Delay@MemoryConnectionClass@@AAEXH@Z",
+  "evidence": "IM9 (run 2026-12-13): private by the client's anchored thunk name (the thunk order); was ?Set_Incoming_Delay@MemoryConnectionClass@@QAEXH@Z",
+  "kind": "function",
+  "replaces": "?Set_Incoming_Delay@MemoryConnectionClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x8570C0",
+  "symbol": "?Initialize@CordMgr@@AAEXXZ",
+  "evidence": "IM9 (run 2026-12-13): private by the client's anchored thunk name (the thunk order); was ?Initialize@CordMgr@@QAEXXZ",
+  "kind": "function",
+  "replaces": "?Initialize@CordMgr@@QAEXXZ"
  }
 ]

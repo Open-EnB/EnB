@@ -51,7 +51,7 @@ public:
 	void Join();										// 0x7667F0 (MODE_JOIN)  // NAME 3 agree qwen+sonnet: what it does
 	private: void Connect_To_Master(); public:								// 0x7668E0 ('Connecting to master server....')  // NAME 5 thunk probable; was Connect_Master
 	void Wait_For_Redirect();							// 0x7669F0 (MODE_WAIT_FOR_REDIRECT)  // NAME 3 agree qwen+sonnet: what it does
-	void Redirect_To(unsigned long ip, unsigned short port);	// 0x766AB0 (the redirect packet's handler calls it)  // NAME 5 thunk probable [ip 1, port 2] ; was Redirect
+	private: friend class ClientRedirectPacketClass; void Redirect_To(unsigned long ip, unsigned short port); public:	// 0x766AB0 (the redirect packet's handler calls it)  // NAME 5 thunk probable [ip 1, port 2] ; was Redirect
 	private: void Process_Sector(); public:										// 0x766BD0 (MODE_SECTOR)  // NAME 5 thunk probable; was Sector
 	void Leave_Sector();								// 0x767030 (inlined in Sector)  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Mode(int mode);							// 0x7670A0 (the assert 'RedirectCount <= 50')  // NAME 3 agree qwen+sonnet: what it does
