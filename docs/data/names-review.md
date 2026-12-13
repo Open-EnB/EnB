@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14491 | 2923 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16087 | 4161 |
+| 2 | one namer's description of what it is or does | 14493 | 2923 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16086 | 4161 |
 
 ## For review (score 3 and below)
 
@@ -6052,7 +6052,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/client/skill_data_peek.cpp:128` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/client/skill_data_peek.cpp:128` | untagged neutral name |
 | 1 | `d` | `app/client/skill_data_peek.cpp:140` | neutral |
-| 1 | `d` | `app/client/skill_data_peek.cpp:153` | neutral |
 | 1 | `Unknown_6A5440` | `app/client/skill_data_peek.h:33` | neutral (D10) |
 | 1 | `Unknown_6A5470` | `app/client/skill_data_peek.h:34` | neutral: neutral (D10) |
 | 1 | `d` | `app/client/skill_data_peek.h:52` | neutral |
@@ -17888,8 +17887,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `track` | `app/client/eff_rs.cpp:41` | builder |
 | 2 | `RenderStateID` | `app/client/eff_rs.h:28` | builder: effect.ini's 'RenderStateID' |
 | 2 | `ActionType` | `app/client/eff_rs.h:29` | builder: effect.ini's 'ActionType' |
+| 2 | `spin` | `app/client/eff_seek.cpp:116` | builder: total angle over the effect's duration |
 | 2 | `length` | `app/client/eff_seek.cpp:128` | builder: the source-to-target distance |
-| 2 | `l` | `app/client/eff_seek.cpp:130` | builder: the length's copy the client stores as rate.X (FO1's fcx_tv) |
+| 2 | `axial_rate` | `app/client/eff_seek.cpp:130` | builder; was l: derivative of point.X with respect to t |
 | 2 | `AngleScale` | `app/client/eff_seek.cpp:259` | builder |
 | 2 | `angle` | `app/client/eff_seek.cpp:259` | builder |
 | 2 | `AngleScale` | `app/client/eff_seek.cpp:372` | builder |
@@ -20836,6 +20836,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UnknownEmptyAvailability` | `app/client/skill_data_peek.cpp:12` | describes what it does |
 | 2 | `lookup` | `app/client/skill_data_peek.cpp:41` | builder |
 | 2 | `skill` | `app/client/skill_data_peek.cpp:73` | builder: parameter of SkillDataPeekClass::Level |
+| 2 | `affiliations` | `app/client/skill_data_peek.cpp:153` | builder; was d |
 | 2 | `dskill` | `app/client/skill_data_peek.cpp:182` | builder |
 | 2 | `skill` | `app/client/skill_data_peek.cpp:197` | builder |
 | 2 | `field` | `app/client/skill_data_peek.cpp:197` | builder |
