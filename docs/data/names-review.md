@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4942 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6004 | 25 |
-| 2 | one namer's description of what it is or does | 14159 | 2928 |
+| 2 | one namer's description of what it is or does | 14163 | 2927 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16183 | 4188 |
 
 ## For review (score 3 and below)
@@ -13332,19 +13332,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `InputActionClass` | `app/input/inpdsp.h:30` | neutral (D10): the record's 'Action' (inpdsp.cpp's assert) |
 | 1 | `Unknown_08` | `app/input/inpdsp.h:33` | neutral (D10) |
 | 1 | `InputRecordStruct` | `app/input/inpdsp.h:37` | neutral (D10): the client's asserts call one 'rec' |
-| 1 | `Unknown_429AF0` | `app/input/inpdsp.h:54` | neutral (D10) |
-| 1 | `Unknown_429D90` | `app/input/inpdsp.h:55` | neutral (D10) |
-| 1 | `Unknown_429E50` | `app/input/inpdsp.h:56` | neutral (D10) |
-| 1 | `Unknown_429F60` | `app/input/inpdsp.h:57` | neutral (D10) |
-| 1 | `Unknown_42A1A0` | `app/input/inpdsp.h:68` | neutral (D10) |
-| 1 | `Unknown00` | `app/input/inpdsp.h:72` | untagged neutral name |
-| 1 | `Unknown08` | `app/input/inpdsp.h:73` | untagged neutral name |
-| 1 | `Unknown09` | `app/input/inpdsp.h:74` | untagged neutral name |
-| 1 | `Unknown0A` | `app/input/inpdsp.h:75` | untagged neutral name |
-| 1 | `Unknown0B` | `app/input/inpdsp.h:76` | untagged neutral name |
-| 1 | `Is_08` | `app/input/inpdsp.h:78` | neutral (D10) |
-| 1 | `Is_0A` | `app/input/inpdsp.h:80` | neutral (D10) |
-| 1 | `Unknown_42A410` | `app/input/inpdsp.h:84` | neutral (D10) |
+| 1 | `Unknown_429AF0` | `app/input/inpdsp.h:55` | neutral (D10) |
+| 1 | `Unknown_429D90` | `app/input/inpdsp.h:56` | neutral (D10) |
+| 1 | `Unknown_429E50` | `app/input/inpdsp.h:57` | neutral (D10) |
+| 1 | `Unknown_429F60` | `app/input/inpdsp.h:58` | neutral (D10) |
+| 1 | `Unknown_42A1A0` | `app/input/inpdsp.h:69` | neutral (D10) |
+| 1 | `Unknown00` | `app/input/inpdsp.h:73` | untagged neutral name |
+| 1 | `Unknown08` | `app/input/inpdsp.h:74` | untagged neutral name |
+| 1 | `Unknown09` | `app/input/inpdsp.h:75` | untagged neutral name |
+| 1 | `Unknown0A` | `app/input/inpdsp.h:76` | untagged neutral name |
+| 1 | `Unknown0B` | `app/input/inpdsp.h:77` | untagged neutral name |
+| 1 | `Is_08` | `app/input/inpdsp.h:79` | neutral (D10) |
+| 1 | `Is_0A` | `app/input/inpdsp.h:81` | neutral (D10) |
+| 1 | `Unknown_42A410` | `app/input/inpdsp.h:85` | neutral (D10) |
 | 1 | `Unknown_42B610` | `app/input/inpkeys.cpp:10` | untagged neutral name |
 | 1 | `Unknown_42BC90` | `app/input/inpkeys.cpp:13` | untagged neutral name |
 | 1 | `Unknown_42B6A0` | `app/input/inpkeys.cpp:22` | untagged neutral name |
@@ -15826,25 +15826,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `message` | `app/shared/rs_track.h:192` | the key |
 | 1 | `arg` | `app/shared/rs_track.h:276` | neutral |
 | 1 | `Unknown_1C4` | `app/shared/rs_track.h:276` | untagged neutral name |
-| 1 | `state` | `app/shared/rs_track.h:279` | neutral: parameter of Set_Current_State |
-| 1 | `robj` | `app/shared/rs_track.h:279` | neutral: parameter of Set_Current_State |
-| 1 | `Unknown_1D0` | `app/shared/rs_track.h:280` | neutral: unknown_458710.cpp passes the bone state, this (state was int arg) |
-| 1 | `arg2` | `app/shared/rs_track.h:280` | neutral: parameter of Unknown_1D0 |
-| 1 | `Unknown_1D4` | `app/shared/rs_track.h:281` | neutral: what rs_sound.cpp passes (this, Message, Sound; were int a, b, c) |
-| 1 | `Unknown_1D8` | `app/shared/rs_track.h:282` | neutral: what unknown_45d840.cpp passes (this, Message; were int a, b) |
-| 1 | `robj` | `app/shared/rs_track.h:284` | neutral: parameter of Set_Render_Object |
-| 1 | `Unknown_4605A0` | `app/shared/rs_track.h:288` | neutral: neutral |
-| 1 | `seconds` | `app/shared/rs_track.h:288` | neutral: parameter of Unknown_4605A0 |
-| 1 | `Unknown_4605E0` | `app/shared/rs_track.h:289` | neutral: neutral |
-| 1 | `seconds` | `app/shared/rs_track.h:289` | neutral: parameter of Unknown_4605E0 |
-| 1 | `Unknown_460880` | `app/shared/rs_track.h:294` | neutral |
-| 1 | `Unknown_460BC0` | `app/shared/rs_track.h:295` | neutral (D10) |
-| 1 | `Unknown_462530` | `app/shared/rs_track.h:299` | neutral: neutral |
-| 1 | `a` | `app/shared/rs_track.h:299` | neutral: parameter of Unknown_462530 |
-| 1 | `UnknownC8` | `app/shared/rs_track.h:314` | neutral (D10) |
-| 1 | `Unknown45DC80Class` | `app/shared/rs_track.h:315` | untagged neutral name |
-| 1 | `Unknown462690Class` | `app/shared/rs_track.h:327` | neutral (D10) |
-| 1 | `Unknown462690Class` | `app/shared/rs_track.h:330` | neutral: the class is a placeholder |
+| 1 | `state` | `app/shared/rs_track.h:280` | neutral: parameter of Set_Current_State |
+| 1 | `robj` | `app/shared/rs_track.h:280` | neutral: parameter of Set_Current_State |
+| 1 | `Unknown_1D0` | `app/shared/rs_track.h:281` | neutral: unknown_458710.cpp passes the bone state, this (state was int arg) |
+| 1 | `arg2` | `app/shared/rs_track.h:281` | neutral: parameter of Unknown_1D0 |
+| 1 | `Unknown_1D4` | `app/shared/rs_track.h:282` | neutral: what rs_sound.cpp passes (this, Message, Sound; were int a, b, c) |
+| 1 | `Unknown_1D8` | `app/shared/rs_track.h:283` | neutral: what unknown_45d840.cpp passes (this, Message; were int a, b) |
+| 1 | `robj` | `app/shared/rs_track.h:285` | neutral: parameter of Set_Render_Object |
+| 1 | `Unknown_4605A0` | `app/shared/rs_track.h:289` | neutral: neutral |
+| 1 | `seconds` | `app/shared/rs_track.h:289` | neutral: parameter of Unknown_4605A0 |
+| 1 | `Unknown_4605E0` | `app/shared/rs_track.h:290` | neutral: neutral |
+| 1 | `seconds` | `app/shared/rs_track.h:290` | neutral: parameter of Unknown_4605E0 |
+| 1 | `Unknown_460880` | `app/shared/rs_track.h:295` | neutral |
+| 1 | `Unknown_460BC0` | `app/shared/rs_track.h:296` | neutral (D10) |
+| 1 | `Unknown_462530` | `app/shared/rs_track.h:300` | neutral: neutral |
+| 1 | `a` | `app/shared/rs_track.h:300` | neutral: parameter of Unknown_462530 |
+| 1 | `UnknownC8` | `app/shared/rs_track.h:315` | neutral (D10) |
+| 1 | `Unknown45DC80Class` | `app/shared/rs_track.h:316` | untagged neutral name |
+| 1 | `Unknown462690Class` | `app/shared/rs_track.h:328` | neutral (D10) |
+| 1 | `Unknown462690Class` | `app/shared/rs_track.h:331` | neutral: the class is a placeholder |
 | 1 | `hsv_shift` | `app/shared/segline_create.h:21` | neutral: parameter of Load_From_INI |
 | 1 | `Unknown_BE56D8` | `app/shared/shipcust_desc.cpp:15` | 0xBE56D8, each race's two default settings (filled at run time) |
 | 1 | `Unknown_B75D28` | `app/shared/shipcust_desc.cpp:17` | 0xB75D28, the hull style per race and profession |
@@ -20878,7 +20878,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SoundManagerClass` | `app/client/sound_manager.h:35` | d24: class-from-file (D24) for app\client\sound_manager.cpp |
 | 2 | `Get_Instance` | `app/client/sound_manager.h:40` | builder: option.h's and tutorial_manager.h's name |
 | 2 | `channel` | `app/client/sound_manager.h:44` | builder: parameter of Stop_Sound |
-| 2 | `Queues` | `app/client/sound_manager.h:47` | what they hold |
+| 2 | `Queues` | `app/client/sound_manager.h:47` | builder: what they hold |
 | 2 | `Sounds` | `app/client/sound_manager.h:48` | what they hold |
 | 2 | `splash.h` | `app/client/splash.h:15` | builder: after the class name 'Splash' (0x6A9E40's profile string) |
 | 2 | `starbase_lights.h` | `app/client/starbase_lights.h:16` | builder: its INI file's name |
@@ -24940,7 +24940,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `inpdsp.h` | `app/input/inpdsp.h:20` | d24: header name assumed from the client's inpdsp.cpp |
 | 2 | `Data` | `app/input/inpdsp.h:43` | what it holds |
 | 2 | `Next` | `app/input/inpdsp.h:45` | what it holds |
-| 2 | `Stacks` | `app/input/inpdsp.h:63` | what it holds |
+| 2 | `InputDispatcherClass` | `app/input/inpdsp.h:53` | builder: the copy constructor |
+| 2 | `src` | `app/input/inpdsp.h:53` | builder: parameter of InputDispatcherClass |
+| 2 | `Stacks` | `app/input/inpdsp.h:64` | what it holds |
 | 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:8` | what it holds |
 | 2 | `inpkeys.h` | `app/input/inpkeys.h:19` | provisional: the object has no __FILE__ (it sits between inpdsp.cpp and input.cpp) |
 | 2 | `Queue` | `app/input/input.h:39` | what it holds |
@@ -29180,30 +29182,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scalex` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
 | 2 | `scaley` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
 | 2 | `scalez` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
-| 2 | `state` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
-| 2 | `bone_path` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
-| 2 | `robj` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
-| 2 | `state` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D4 |
-| 2 | `message` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D4 |
-| 2 | `sound` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D4 |
-| 2 | `state` | `app/shared/rs_track.h:282` | builder: parameter of Unknown_1D8 |
-| 2 | `message` | `app/shared/rs_track.h:282` | builder: parameter of Unknown_1D8 |
-| 2 | `depth` | `app/shared/rs_track.h:286` | builder: parameter of Activate_Render_State |
-| 2 | `render_state_id` | `app/shared/rs_track.h:287` | builder: parameter of Activate_Render_State |
-| 2 | `render_state_id` | `app/shared/rs_track.h:288` | builder: parameter of Unknown_4605A0 |
-| 2 | `render_state_id` | `app/shared/rs_track.h:289` | builder: parameter of Unknown_4605E0 |
-| 2 | `depth` | `app/shared/rs_track.h:290` | builder: parameter of Deactivate_Render_State |
-| 2 | `render_state_id` | `app/shared/rs_track.h:291` | builder: parameter of Deactivate_Render_State |
-| 2 | `render_state_id` | `app/shared/rs_track.h:292` | builder: parameter of Is_Render_State_Activated |
-| 2 | `render_state_id` | `app/shared/rs_track.h:293` | builder: parameter of Activate_Next_Render_State |
-| 2 | `render_state_id` | `app/shared/rs_track.h:294` | builder: parameter of Unknown_460880 |
-| 2 | `link_id` | `app/shared/rs_track.h:294` | builder: parameter of Unknown_460880 |
-| 2 | `obj` | `app/shared/rs_track.h:296` | builder: parameter of Remove_Sub_Object |
-| 2 | `bone_path` | `app/shared/rs_track.h:296` | builder: parameter of Remove_Sub_Object |
-| 2 | `def` | `app/shared/rs_track.h:298` | builder: parameter of Create_Projection_Source |
-| 2 | `manager` | `app/shared/rs_track.h:298` | builder: parameter of Create_Projection_Source |
-| 2 | `Remove_Culling_Object` | `app/shared/rs_track.h:303` | builder |
-| 2 | `owner` | `app/shared/rs_track.h:330` | builder: parameter of Unknown462690Class |
+| 2 | `RenderStateTrackerClass` | `app/shared/rs_track.h:278` | builder: the copy constructor |
+| 2 | `src` | `app/shared/rs_track.h:278` | builder: parameter of RenderStateTrackerClass |
+| 2 | `state` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D0 |
+| 2 | `bone_path` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D0 |
+| 2 | `robj` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D0 |
+| 2 | `state` | `app/shared/rs_track.h:282` | builder: parameter of Unknown_1D4 |
+| 2 | `message` | `app/shared/rs_track.h:282` | builder: parameter of Unknown_1D4 |
+| 2 | `sound` | `app/shared/rs_track.h:282` | builder: parameter of Unknown_1D4 |
+| 2 | `state` | `app/shared/rs_track.h:283` | builder: parameter of Unknown_1D8 |
+| 2 | `message` | `app/shared/rs_track.h:283` | builder: parameter of Unknown_1D8 |
+| 2 | `depth` | `app/shared/rs_track.h:287` | builder: parameter of Activate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:288` | builder: parameter of Activate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:289` | builder: parameter of Unknown_4605A0 |
+| 2 | `render_state_id` | `app/shared/rs_track.h:290` | builder: parameter of Unknown_4605E0 |
+| 2 | `depth` | `app/shared/rs_track.h:291` | builder: parameter of Deactivate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:292` | builder: parameter of Deactivate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:293` | builder: parameter of Is_Render_State_Activated |
+| 2 | `render_state_id` | `app/shared/rs_track.h:294` | builder: parameter of Activate_Next_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:295` | builder: parameter of Unknown_460880 |
+| 2 | `link_id` | `app/shared/rs_track.h:295` | builder: parameter of Unknown_460880 |
+| 2 | `obj` | `app/shared/rs_track.h:297` | builder: parameter of Remove_Sub_Object |
+| 2 | `bone_path` | `app/shared/rs_track.h:297` | builder: parameter of Remove_Sub_Object |
+| 2 | `def` | `app/shared/rs_track.h:299` | builder: parameter of Create_Projection_Source |
+| 2 | `manager` | `app/shared/rs_track.h:299` | builder: parameter of Create_Projection_Source |
+| 2 | `Remove_Culling_Object` | `app/shared/rs_track.h:304` | builder |
+| 2 | `owner` | `app/shared/rs_track.h:331` | builder: parameter of Unknown462690Class |
 | 2 | `SafePtrBase::Set` | `app/shared/safe_ptr.cpp:26` | builder |
 | 2 | `target` | `app/shared/safe_ptr.cpp:26` | builder: parameter of SafePtrBase::Set |
 | 2 | `m_prev` | `app/shared/safe_ptr.h:26` | builder |
@@ -31074,7 +31078,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Enable` | `app/client/emote_data.h:34` | agree qwen+sonnet; was Unknown_7E76E0 |
 | 3 | `Disable` | `app/client/emote_data.h:35` | agree qwen+sonnet; was Unknown_7E7700 |
 | 3 | `Has_Pending_Emote` | `app/client/emote_data.h:38` | agree qwen+sonnet; was Unknown_7E7A40 |
-| 3 | `EmoteType` | `app/client/emote_data.h:41` | agree qwen+sonnet: assumed; the client's deque copies 0x7E6570, 0x7E7B10, 0x7E7CD0, 0x7E7D70 are this file's own, not deque<int>'s 0x756xxx |
+| 3 | `EmoteType` | `app/client/emote_data.h:41` | agree qwen+sonnet: assumed; the client's deque copies 0x7E7B10, 0x7E7CD0, 0x7E7D70 are this file's own, not deque<int>'s 0x756xxx |
 | 3 | `EmoteQueue` | `app/client/emote_data.h:42` | agree qwen+sonnet; was Queue: what it holds |
 | 3 | `StartTime` | `app/client/emote_data.h:43` | agree qwen+sonnet: what it holds |
 | 3 | `CurrentEmote` | `app/client/emote_data.h:44` | agree qwen+sonnet; was Emote: what it holds |
@@ -34897,11 +34901,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Display_Window` | `app/display/display.h:9` | agree qwen+sonnet; was Unknown_BDADB8: as main_client.cpp |
 | 3 | `Owner` | `app/input/inpdsp.h:42` | agree qwen+sonnet: what it holds |
 | 3 | `InputDispatcherClass` | `app/input/inpdsp.h:48` | agree qwen+sonnet; was LoginUnknown0CClass: neutral (D10): what LoginTaskClass +0x0C points to (inpdsp.cpp) |
-| 3 | `Process_Event` | `app/input/inpdsp.h:53` | agree qwen+sonnet; was Unknown_429A20: neutral (D10) |
-| 3 | `Get_Key` | `app/input/inpdsp.h:59` | agree qwen+sonnet; was Unknown_42A170: neutral (D10) |
-| 3 | `Set_Stack` | `app/input/inpdsp.h:61` | agree qwen+sonnet: describes what it does |
-| 3 | `InputFlagsStruct` | `app/input/inpdsp.h:70` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Is_Ctrl` | `app/input/inpdsp.h:79` | agree qwen+sonnet; was Is_09: neutral (D10) |
+| 3 | `Process_Event` | `app/input/inpdsp.h:54` | agree qwen+sonnet; was Unknown_429A20: neutral (D10) |
+| 3 | `Get_Key` | `app/input/inpdsp.h:60` | agree qwen+sonnet; was Unknown_42A170: neutral (D10) |
+| 3 | `Set_Stack` | `app/input/inpdsp.h:62` | agree qwen+sonnet: describes what it does |
+| 3 | `InputFlagsStruct` | `app/input/inpdsp.h:71` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Is_Ctrl` | `app/input/inpdsp.h:80` | agree qwen+sonnet; was Is_09: neutral (D10) |
 | 3 | `KeyNameToCodeMap` | `app/input/inpkeys.cpp:6` | agree qwen+sonnet; was NameToKey: what it holds |
 | 3 | `KeyCodeToNameMap` | `app/input/inpkeys.cpp:7` | agree qwen+sonnet; was KeyToName: what it holds |
 | 3 | `key` | `app/input/input.cpp:178` | agree qwen+sonnet: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1 |
@@ -36138,26 +36142,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `EffectPassTypeNames` | `app/shared/rs_track.h:186` | agree qwen+sonnet; was Unknown_B70E40: neutral (D10) |
 | 3 | `RenderStateMessageClass` | `app/shared/rs_track.h:189` | agree qwen+sonnet; was Unknown45D840Class: neutral (D10); rs.ini TYPE 'message' |
 | 3 | `Message` | `app/shared/rs_track.h:199` | agree qwen+sonnet: rs.ini's MESSAGE |
-| 3 | `Update_Animation` | `app/shared/rs_track.h:278` | agree qwen+sonnet; was Unknown_1C8: neutral (D10) |
-| 3 | `Set_Current_State` | `app/shared/rs_track.h:279` | agree qwen+sonnet; was Unknown_1CC: neutral |
-| 3 | `Set_Render_Object` | `app/shared/rs_track.h:284` | agree qwen+sonnet; was Unknown_460260: neutral |
-| 3 | `Clone_Render_Object` | `app/shared/rs_track.h:285` | agree qwen+sonnet; was Unknown_460410: neutral (D10) |
-| 3 | `Activate_Next_Render_State` | `app/shared/rs_track.h:293` | agree qwen+sonnet; was Unknown_460850 |
-| 3 | `Add_Anim_Combo_Data` | `app/shared/rs_track.h:297` | agree qwen+sonnet; was Unknown_462180: neutral |
-| 3 | `data` | `app/shared/rs_track.h:297` | agree: parameter of Add_Anim_Combo_Data |
-| 3 | `Create_Projection_Source` | `app/shared/rs_track.h:298` | agree qwen+sonnet; was Unknown_462470: the caster's |
-| 3 | `Remove_Projection_Source` | `app/shared/rs_track.h:300` | agree qwen+sonnet; was Unknown_462610: neutral (D10) |
-| 3 | `Remove_Projection_Target` | `app/shared/rs_track.h:301` | agree qwen+sonnet; was Unknown_462650: neutral (D10) |
-| 3 | `Create_Culling_Object` | `app/shared/rs_track.h:302` | agree qwen+sonnet; was Unknown_462690: neutral (D10) |
-| 3 | `Flags` | `app/shared/rs_track.h:310` | agree qwen+sonnet; was Unknown8C: neutral (D10) |
-| 3 | `StateChanged` | `app/shared/rs_track.h:312` | agree qwen+sonnet; was UnknownC0: neutral (D10) |
-| 3 | `AnimCombo` | `app/shared/rs_track.h:313` | agree qwen+sonnet; was UnknownC4: neutral (D10) |
-| 3 | `ProjectionTarget` | `app/shared/rs_track.h:315` | agree qwen+sonnet; was UnknownCC: neutral (D10) |
-| 3 | `TransformDirty` | `app/shared/rs_track.h:317` | agree qwen+sonnet; was UnknownD4: neutral (D10) |
-| 3 | `ObjSpaceBoundingSphere` | `app/shared/rs_track.h:318` | agree qwen+sonnet; was UnknownD8: neutral (D10) |
-| 3 | `ObjSpaceBoundingBox` | `app/shared/rs_track.h:319` | agree qwen+sonnet; was UnknownE8: neutral (D10) |
-| 3 | `Owner` | `app/shared/rs_track.h:331` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Flags` | `app/shared/rs_track.h:332` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
+| 3 | `Update_Animation` | `app/shared/rs_track.h:279` | agree qwen+sonnet; was Unknown_1C8: neutral (D10) |
+| 3 | `Set_Current_State` | `app/shared/rs_track.h:280` | agree qwen+sonnet; was Unknown_1CC: neutral |
+| 3 | `Set_Render_Object` | `app/shared/rs_track.h:285` | agree qwen+sonnet; was Unknown_460260: neutral |
+| 3 | `Clone_Render_Object` | `app/shared/rs_track.h:286` | agree qwen+sonnet; was Unknown_460410: neutral (D10) |
+| 3 | `Activate_Next_Render_State` | `app/shared/rs_track.h:294` | agree qwen+sonnet; was Unknown_460850 |
+| 3 | `Add_Anim_Combo_Data` | `app/shared/rs_track.h:298` | agree qwen+sonnet; was Unknown_462180: neutral |
+| 3 | `data` | `app/shared/rs_track.h:298` | agree: parameter of Add_Anim_Combo_Data |
+| 3 | `Create_Projection_Source` | `app/shared/rs_track.h:299` | agree qwen+sonnet; was Unknown_462470: the caster's |
+| 3 | `Remove_Projection_Source` | `app/shared/rs_track.h:301` | agree qwen+sonnet; was Unknown_462610: neutral (D10) |
+| 3 | `Remove_Projection_Target` | `app/shared/rs_track.h:302` | agree qwen+sonnet; was Unknown_462650: neutral (D10) |
+| 3 | `Create_Culling_Object` | `app/shared/rs_track.h:303` | agree qwen+sonnet; was Unknown_462690: neutral (D10) |
+| 3 | `Flags` | `app/shared/rs_track.h:311` | agree qwen+sonnet; was Unknown8C: neutral (D10) |
+| 3 | `StateChanged` | `app/shared/rs_track.h:313` | agree qwen+sonnet; was UnknownC0: neutral (D10) |
+| 3 | `AnimCombo` | `app/shared/rs_track.h:314` | agree qwen+sonnet; was UnknownC4: neutral (D10) |
+| 3 | `ProjectionTarget` | `app/shared/rs_track.h:316` | agree qwen+sonnet; was UnknownCC: neutral (D10) |
+| 3 | `TransformDirty` | `app/shared/rs_track.h:318` | agree qwen+sonnet; was UnknownD4: neutral (D10) |
+| 3 | `ObjSpaceBoundingSphere` | `app/shared/rs_track.h:319` | agree qwen+sonnet; was UnknownD8: neutral (D10) |
+| 3 | `ObjSpaceBoundingBox` | `app/shared/rs_track.h:320` | agree qwen+sonnet; was UnknownE8: neutral (D10) |
+| 3 | `Owner` | `app/shared/rs_track.h:332` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Flags` | `app/shared/rs_track.h:333` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
 | 3 | `Set` | `app/shared/safe_ptr.h:21` | agree qwen+sonnet: 0x4F5ED0 unlinks the old target, links the new one |
 | 3 | `m_next` | `app/shared/safe_ptr.h:25` | agree qwen+sonnet: beside the client's m_prev |
 | 3 | `SafePtrTargetClass` | `app/shared/safe_ptr.h:34` | agree qwen+sonnet: vtable 0xAEC890, the head of the pointers' list at +4 |
@@ -36492,8 +36496,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Activate` | `app/client/ui_starbase_light.cpp:175` |
 | probable | `Activate` | `app/client/ui_starmap.h:38` |
 | probable | `Activate` | `app/client/ui_verb.h:45` |
-| probable | `Activate_Render_State` | `app/shared/rs_track.h:286` |
 | probable | `Activate_Render_State` | `app/shared/rs_track.h:287` |
+| probable | `Activate_Render_State` | `app/shared/rs_track.h:288` |
 | probable | `Add_Accessor` | `app/shared/kv_encoder_base.h:73` |
 | probable | `Add_Camera_Mode` | `app/client/soptions.h:49` |
 | probable | `Add_Child` | `app/shared/auxdata/delta.h:136` |
@@ -36639,8 +36643,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create_Render_Obj` | `app/shared/enbassetmgr.h:25` |
 | probable | `Create_Shortcut_Gadget` | `app/client/ui_scut_gadgets.h:45` |
 | probable | `Create_Windows` | `app/client/ui_chat_window.h:56` |
-| probable | `Deactivate_Render_State` | `app/shared/rs_track.h:290` |
 | probable | `Deactivate_Render_State` | `app/shared/rs_track.h:291` |
+| probable | `Deactivate_Render_State` | `app/shared/rs_track.h:292` |
 | probable | `DebrisInt` | `app/client/debrsint.h:56` |
 | probable | `Debug_Dump` | `app/common/circbuff.h:35` |
 | probable | `Delete_Definition` | `app/shared/ini_manager.h:36` |
@@ -36929,7 +36933,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Planet_Rover` | `app/client/co.h:245` |
 | probable | `Is_Planet_Structure` | `app/client/co.h:246` |
 | probable | `Is_Planet_Vehicle` | `app/client/co.h:242` |
-| probable | `Is_Render_State_Activated` | `app/shared/rs_track.h:292` |
+| probable | `Is_Render_State_Activated` | `app/shared/rs_track.h:293` |
 | probable | `Is_Ship` | `app/client/co.h:223` |
 | probable | `Is_Starbase` | `app/client/co.h:234` |
 | probable | `Is_Subject` | `app/shared/event.h:28` |
@@ -37131,7 +37135,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_Scene` | `app/client/dynamic_window_render_object.h:94` |
 | probable | `Remove_Scene` | `app/client/dynamic_window_vertical.h:45` |
 | probable | `Remove_Sub_Object` | `app/client/slot_data_render.h:67` |
-| probable | `Remove_Sub_Object` | `app/shared/rs_track.h:296` |
+| probable | `Remove_Sub_Object` | `app/shared/rs_track.h:297` |
 | probable | `Render` | `app/client/interface_static_sort_list.h:66` |
 | probable | `Render` | `app/client/sclient.h:67` |
 | probable | `RenderObjGadgetClass` | `app/client/gd_robj.h:32` |
