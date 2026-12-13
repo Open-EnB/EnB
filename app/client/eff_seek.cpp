@@ -125,9 +125,9 @@ void SpiralSeekEffectClass::Unknown_1C()
 	rate[1] = radius_rate * s + radius * c * spin;
 	rate[2] = radius_rate * c - radius * s * spin;
 	Vector3 direction = TargetPosition - SourcePosition;
-	float length = direction.Length();
+	float length = direction.Length();	// NAME 2 builder [length]: the source-to-target distance
 	point[0] = length * t;
-	float l = length;
+	float l = length;	// NAME 2 builder [l]: the length's copy the client stores as rate.X (FO1's fcx_tv)
 	rate[0] = l;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
 	Vector3 position;	// NAME 3 agree qwen+sonnet
