@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4974 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4976 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5993 | 25 |
-| 2 | one namer's description of what it is or does | 14413 | 2924 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16151 | 4178 |
+| 2 | one namer's description of what it is or does | 14431 | 2923 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16150 | 4177 |
 
 ## For review (score 3 and below)
 
@@ -6268,7 +6268,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_75B0D0` | `app/client/sound_manager.cpp:68` | untagged neutral name |
 | 1 | `Unknown_75B170` | `app/client/sound_manager.cpp:79` | untagged neutral name |
 | 1 | `Unknown_75B320` | `app/client/sound_manager.cpp:97` | untagged neutral name |
-| 1 | `SoundManagerQueueEntryStruct` | `app/client/sound_manager.h:27` | neutral (D10) |
 | 1 | `name` | `app/client/sound_manager.h:41` | neutral: parameter of channel |
 | 1 | `Unknown_75AE30` | `app/client/sound_manager.h:41` | untagged neutral name |
 | 1 | `name` | `app/client/sound_manager.h:42` | neutral: parameter of channel |
@@ -20974,7 +20973,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GlobalZ` | `app/client/soptions.h:59` | builder: the INI entry 0x745080 writes |
 | 2 | `LastCameraMode` | `app/client/soptions.h:65` | what it holds |
 | 2 | `channel` | `app/client/sound_manager.cpp:88` | builder: parameter of SoundManagerClass::Stop_Sound |
+| 2 | `entry` | `app/client/sound_manager.cpp:104` | builder |
 | 2 | `sound_manager.h` | `app/client/sound_manager.h:15` | builder: beside the client's sound_manager.cpp |
+| 2 | `SoundInfoClass` | `app/client/sound_manager.h:29` | builder |
+| 2 | `name` | `app/client/sound_manager.h:29` | builder: parameter of SoundInfoClass |
+| 2 | `SoundInfoClass` | `app/client/sound_manager.h:30` | builder |
 | 2 | `Name` | `app/client/sound_manager.h:32` | what 0x75AE30 stores (nstrdup of its name) |
 | 2 | `SoundManagerClass` | `app/client/sound_manager.h:35` | d24: class-from-file (D24) for app\client\sound_manager.cpp |
 | 2 | `Get_Instance` | `app/client/sound_manager.h:40` | builder: option.h's and tutorial_manager.h's name |
@@ -21257,15 +21260,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
 | 2 | `skip_blend` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
 | 2 | `TutorialLineStruct::~TutorialLineStruct` | `app/client/tutorial_manager.cpp:34` | builder |
-| 2 | `TutorialStepStruct::TutorialStepStruct` | `app/client/tutorial_manager.cpp:41` | builder |
-| 2 | `name` | `app/client/tutorial_manager.cpp:41` | builder: parameter of TutorialStepStruct::TutorialStepStruct |
+| 2 | `TutorialInfoClass::TutorialInfoClass` | `app/client/tutorial_manager.cpp:41` | builder |
+| 2 | `name` | `app/client/tutorial_manager.cpp:41` | builder: parameter of TutorialInfoClass::TutorialInfoClass |
 | 2 | `for` | `app/client/tutorial_manager.cpp:49` | builder |
+| 2 | `TutorialInfoClass::Add_Line` | `app/client/tutorial_manager.cpp:54` | builder |
+| 2 | `speech` | `app/client/tutorial_manager.cpp:54` | builder: parameter of TutorialInfoClass::Add_Line |
+| 2 | `text` | `app/client/tutorial_manager.cpp:54` | builder: parameter of TutorialInfoClass::Add_Line |
+| 2 | `skip_blend` | `app/client/tutorial_manager.cpp:54` | builder: parameter of TutorialInfoClass::Add_Line |
+| 2 | `TutorialInfoClass::Get_Line` | `app/client/tutorial_manager.cpp:58` | builder |
+| 2 | `index` | `app/client/tutorial_manager.cpp:58` | builder: parameter of TutorialInfoClass::Get_Line |
+| 2 | `step` | `app/client/tutorial_manager.cpp:111` | builder |
+| 2 | `i` | `app/client/tutorial_manager.cpp:145` | builder |
 | 2 | `name` | `app/client/tutorial_manager.cpp:186` | builder: parameter of TutorialManagerClass::Set_Tutorial |
+| 2 | `i` | `app/client/tutorial_manager.cpp:188` | builder |
+| 2 | `TutorialManagerClass::Find` | `app/client/tutorial_manager.cpp:229` | builder |
+| 2 | `name` | `app/client/tutorial_manager.cpp:229` | builder: parameter of TutorialManagerClass::Find |
+| 2 | `i` | `app/client/tutorial_manager.cpp:231` | builder |
 | 2 | `Completed_Text` | `app/client/tutorial_manager.cpp:252` | builder: what it is |
+| 2 | `i` | `app/client/tutorial_manager.cpp:367` | builder |
+| 2 | `step` | `app/client/tutorial_manager.cpp:399` | builder |
 | 2 | `tutorial_manager.h` | `app/client/tutorial_manager.h:19` | d24: header name assumed from the client's tutorial_manager.cpp |
 | 2 | `TutorialLineStruct` | `app/client/tutorial_manager.h:28` | what it holds (one Speech%d / Text%d pair, 0xC bytes) |
 | 2 | `Text` | `app/client/tutorial_manager.h:34` | the ini key |
-| 2 | `TutorialStepStruct` | `app/client/tutorial_manager.h:38` | what it holds (one TUTORIAL-n section, 0x14 bytes) |
+| 2 | `TutorialInfoClass` | `app/client/tutorial_manager.h:41` | builder |
 | 2 | `Name` | `app/client/tutorial_manager.h:46` | the ini key |
 | 2 | `name` | `app/client/tutorial_manager.h:57` | builder: parameter of Set_Tutorial |
 | 2 | `Set_Completed` | `app/client/tutorial_manager.h:59` | describes what it does |
@@ -36591,7 +36608,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2706 |
+| thunk confirmed | 2708 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
