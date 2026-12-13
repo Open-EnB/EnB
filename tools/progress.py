@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The progress card: how much of client.exe is rebuilt, and how readable the names are.
 
-    python tools/progress.py                      # measure the working tree, write the three SVGs
+    python tools/progress.py                      # measure the working tree, write the four SVGs
     python tools/progress.py --history --today    # also backfill / extend docs/data/progress-history.csv
     python tools/progress.py --print              # numbers only, no files written
     python tools/progress.py --history --rebuild  # recompute every day of the history
+    python tools/progress.py --image summary.json --kind two-stage   # record an image measurement
 
 Reads committed data only (never client.exe, the VMs or the toolchain): the ledger docs/data/imports,
 app-functions.json, symbols.json, bytematch-*.json, gaps-*.json, not-exact.md, docs/binary.md,
@@ -82,6 +83,16 @@ only in a relocation target are now told apart), so earlier days under-count. Ev
 today's rules otherwise (fill charged, sizes from today's tables): the history was rebuilt with
 `--history --rebuild` on 2026-11-18, which removed the step the fill accounting had left at 2026-11-17.
 
+EXACT IMAGE (docs/progress_image.svg). How much of EA's client.exe the built image equals byte for byte,
+masked (tools/re/imagediff.py; NET7_EDITS and the link time stamps excluded; D286), as three figures:
+the two-stage exact image (D313, D314: the main one, with its equal bytes per section), the one-link
+exact build and the one client build. The card reads docs/data/image-history.csv only (one row per
+measurement, in measurement order; the last row of a kind is its current figure). This tool alone writes
+that file: `--image SUMMARY_JSON --kind two-stage|one-link|client` appends imagediff's summary.json
+(then writes the image card and the README's image line, nothing else). Rows before 2026-12-13 were
+backfilled from the log entries of docs/progress.md: the entry's date and time, only the figures it states
+(an empty `masked` with a `percent` means the entry gave no byte count).
+
 The look of the SVGs follows Open-BFME's progress card (a card, a daily history, a code map), written
 from scratch for this project's ledger. Standard library only.
 """
@@ -102,6 +113,14 @@ import declcensus  # noqa: E402
 
 DATA = 'docs/data'
 HISTORY_CSV = os.path.join(ROOT, DATA, 'progress-history.csv')
+IMAGE_CSV = os.path.join(ROOT, DATA, 'image-history.csv')
+IMAGE_TOTAL = 8641881                    # EA's client.exe less imagediff's mask
+IMAGE_SECTIONS = (('.text', 7231709), ('.rdata', 543553), ('.data', 454656), ('.idata', 14553),
+                  ('.reloc', 379694))    # the client's bytes per section, as imagediff counts them
+IMAGE_KINDS = (('two-stage', 'Two-stage exact image'), ('one-link', 'One-link exact build'),
+               ('client', 'The one client build'))
+IMAGE_FIELDS = ['date', 'commit', 'kind', 'masked', 'total', 'percent'] + [n[1:] for n, _ in IMAGE_SECTIONS]
+IMAGE_README = '![Exact image progress](docs/progress_image.svg)'
 SVG_DIR = os.path.join(ROOT, 'docs')
 APP_START = 0x401000                   # E&B's own objects start here
 LIB_START = 0x8C1B50                  # E&B's own objects end here (docs/binary.md section 2)
@@ -1091,11 +1110,153 @@ def render_map(r):
     return head + ''.join(body) + '  </g>\n</svg>\n'
 
 
+# ------------------------------------------------------------------------------------ exact image
+
+def read_image_history(path=None):
+    try:
+        with open(path or IMAGE_CSV, encoding='utf-8', newline='') as f:
+            return list(csv.DictReader(f))
+    except OSError:
+        return []
+
+
+def image_row(date, commit, kind, masked=None, percent=None, sections=None, total=IMAGE_TOTAL):
+    """One measurement. masked None: only the percentage is known. sections: {'.text': equal bytes, ...}."""
+    if percent is None:
+        percent = pct(masked, total)
+    row = {'date': date, 'commit': commit, 'kind': kind, 'masked': '' if masked is None else str(masked),
+           'total': str(total), 'percent': '%.2f' % percent}
+    for name, _ in IMAGE_SECTIONS:
+        v = (sections or {}).get(name)
+        row[name[1:]] = '' if v is None else str(v)
+    return row
+
+
+def append_image(row, path=None):
+    """Append a row; a row of the same date, commit (when known) and kind, or an identical one, is replaced."""
+    rows = [x for x in read_image_history(path)
+            if x != row and not (row['commit'] and all(x[k] == row[k] for k in ('date', 'commit', 'kind')))]
+    rows.append(row)
+    with open(path or IMAGE_CSV, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, IMAGE_FIELDS, lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
+
+
+def row_of_summary(path, date, commit, kind):
+    """imagediff.py's summary.json as a history row."""
+    with open(path, encoding='utf-8') as f:
+        d = json.load(f)
+    secs = {s['name']: s['equal'] for s in d['sections']}
+    return image_row(date, commit, kind, d['masked']['equal_bytes'], sections=secs,
+                     total=d['masked']['client_bytes'])
+
+
+def render_image(rows):
+    W, H = 880, 512
+    latest = {x['kind']: x for x in rows}
+    main = latest.get('two-stage')
+    main_p = float(main['percent']) if main else 0.0
+    o = [svg_open(W, H, 'Earth & Beyond client rebuild, exact image: %.2f%% of client.exe equal byte for byte' % main_p,
+                  'Bytes of the built image equal to EA\'s client.exe at the same place (masked of %s bytes): the '
+                  'two-stage exact image per section, the one-link exact build and the one client build, and the '
+                  'two-stage figure over time.' % fmt(IMAGE_TOTAL))]
+    o.append('    <text x="28" y="30" class="muted" font-size="13" font-weight="600" letter-spacing="1.3">'
+             'EARTH &amp; BEYOND CLIENT · EXACT IMAGE</text>\n')
+
+    def bar(x, y, w, h, p):
+        return '    ' + stacked(x, y, w, h, [('exact', p), ('unattr', 100 - p)]) + '\n'
+
+    def figure(kind, label, y):
+        x = latest.get(kind)
+        p = float(x['percent']) if x else 0.0
+        o.append('    <text x="28" y="%d" class="strong" font-size="15" font-weight="600">%s</text>\n' % (y, esc(label)))
+        o.append('    <text x="852" y="%d" class="strong" font-size="20" font-weight="700" text-anchor="end">%s</text>\n'
+                 % (y, '%.2f%%' % p if x else 'not measured'))
+        o.append(bar(28, y + 9, 824, 12, p))
+        if not x:
+            return
+        n = ('%s of %s bytes' % (fmt(int(x['masked'])), fmt(int(x['total']))) if x['masked']
+             else 'byte count not recorded')
+        o.append('    <text x="28" y="%d" class="muted" font-size="11.5">%s, measured %s%s</text>\n'
+                 % (y + 37, n, x['date'][:10], ' at ' + x['commit'] if x['commit'] else ''))
+
+    figure(*IMAGE_KINDS[0], 64)
+    secs = main or {}
+    for i, (name, size) in enumerate(IMAGE_SECTIONS):
+        y = 124 + i * 19
+        v = secs.get(name[1:]) or ''
+        p = pct(int(v), size) if v else 0.0
+        o.append('    <text x="44" y="%d" class="strong" font-size="12">%s</text>\n' % (y, name))
+        o.append(bar(110, y - 8, 420, 8, p))
+        o.append('    <text x="852" y="%d" class="muted" font-size="11.5" text-anchor="end">%s</text>\n'
+                 % (y, '%s of %s bytes · %.2f%%' % (fmt(int(v)), fmt(size), p) if v else 'not recorded'))
+    figure(*IMAGE_KINDS[1], 232)
+    figure(*IMAGE_KINDS[2], 290)
+
+    # history: the two-stage figure
+    pts = [x for x in rows if x['kind'] == 'two-stage']
+    o.append('    <text x="28" y="354" class="strong" font-size="15" font-weight="600">Two-stage image over time</text>\n')
+    px, py, pw, ph = 70, 364, 770, 90
+    if pts:
+        def when(x):
+            return datetime.datetime.fromisoformat(x['date']).timestamp()
+        t0, t1 = when(pts[0]), max(when(x) for x in pts)
+
+        def X(x):
+            return px + pw * ((when(x) - t0) / (t1 - t0) if t1 > t0 else 0.5)
+
+        def Y(v):
+            return py + ph * (1 - v / 100.0)
+        for v in (0, 50, 100):
+            o.append('    <line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="grid"/><text x="%d" y="%.1f" class="muted" '
+                     'font-size="11" text-anchor="end">%d%%</text>\n' % (px, px + pw, Y(v), Y(v), px - 8, Y(v) + 4, v))
+        day = datetime.date.fromisoformat(pts[0]['date'][:10])
+        while True:
+            t = datetime.datetime(day.year, day.month, day.day).timestamp()
+            if t > t1:
+                break
+            if t >= t0:
+                o.append('    <text x="%.1f" y="%d" class="muted" font-size="11" text-anchor="middle">%s %d</text>\n'
+                         % (px + pw * (t - t0) / max(t1 - t0, 1), py + ph + 17, day.strftime('%b'), day.day))
+            day += datetime.timedelta(days=1)
+        o.append('    <polyline points="%s" fill="none" class="l-exact" stroke-width="2.5" stroke-linejoin="round"/>\n'
+                 % ' '.join('%.1f,%.1f' % (X(x), Y(float(x['percent']))) for x in pts))
+        for x in pts:
+            o.append('    <circle cx="%.1f" cy="%.1f" r="3.2" class="l-exact" fill="none" stroke-width="2">'
+                     '<title>%s: %s%%</title></circle>\n' % (X(x), Y(float(x['percent'])), x['date'], x['percent']))
+    o.append('    <text x="28" y="%d" class="muted" font-size="11">tools/re/imagediff.py against EA\'s client.exe, '
+             'masked (D286); two-stage is D313 / D314. From docs/data/image-history.csv.</text>\n' % (H - 14))
+    o.append('  </g>\n</svg>\n')
+    return ''.join(o)
+
+
 # ------------------------------------------------------------------------------------ driver
 
 def write_text(path, text):
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
+
+
+def readme_images(body):
+    """The card lines of README.md's progress block, the image card among them."""
+    imgs = [l for l in body.split('\n') if l.startswith(('[![', '!['))]
+    if IMAGE_README not in imgs:
+        imgs.append(IMAGE_README)
+    return '\n\n'.join(imgs)
+
+
+def add_image_card():
+    """Put the image card into README.md's progress block, leaving the status line alone."""
+    path = os.path.join(ROOT, 'README.md')
+    try:
+        t = open(path, encoding='utf-8', newline='').read()
+    except OSError:
+        return
+    end = '<!-- progress:end -->'
+    j = t.find(end)
+    if j >= 0 and IMAGE_README not in t:
+        write_text(path, t[:j].rstrip('\n') + '\n\n' + IMAGE_README + '\n' + t[j:])
 
 
 def update_readme(r, names):
@@ -1122,7 +1283,7 @@ def update_readme(r, names):
     if i < 0 or j < 0:
         return
     body = t[i + len(a):j]
-    imgs = '\n\n'.join(l for l in body.split('\n') if l.startswith(('[![', '![')))
+    imgs = readme_images(body)
     new = t[:i + len(a)] + '\n' + line + '\n\n' + imgs + '\n' + t[j:]
     if new != t:
         write_text(path, new)
@@ -1137,7 +1298,25 @@ def main():
     ap.add_argument('--no-names', action='store_true', help='skip the declaration census (slow)')
     ap.add_argument('--readme', action='store_true', help='rewrite the status line in README.md')
     ap.add_argument('--fill-table', action='store_true', help='rewrite %s from client.exe and stop' % FILL_TABLE)
+    ap.add_argument('--image', metavar='SUMMARY_JSON', help="append imagediff's summary.json to %s, write the "
+                    'image card and stop' % (DATA + '/image-history.csv'))
+    ap.add_argument('--kind', choices=[k for k, _ in IMAGE_KINDS], help='with --image: what was measured')
+    ap.add_argument('--date', help='with --image: the measurement date (default today)')
+    ap.add_argument('--commit', help='with --image: the measured commit (default HEAD)')
     a = ap.parse_args()
+    if a.image:
+        if not a.kind:
+            ap.error('--image needs --kind')
+        commit = a.commit or git('rev-parse', '--short=9', 'HEAD').decode().strip()
+        row = row_of_summary(a.image, a.date or datetime.date.today().isoformat(), commit, a.kind)
+        print('%s %s %s: %s%% (%s of %s)' % (row['date'], row['kind'], commit, row['percent'], row['masked'], row['total']))
+        if a.show:
+            return
+        append_image(row)
+        write_text(os.path.join(SVG_DIR, 'progress_image.svg'), render_image(read_image_history()))
+        add_image_card()
+        print('wrote docs/data/image-history.csv, docs/progress_image.svg')
+        return
     if a.fill_table:
         print('%s: %d fill runs' % (FILL_TABLE, build_fill_table(os.path.join(ROOT, FILL_TABLE))))
         return
@@ -1184,9 +1363,10 @@ def main():
     write_text(os.path.join(SVG_DIR, 'progress.svg'), render_card(r, names, hist, today))
     write_text(os.path.join(SVG_DIR, 'progress_chart.svg'), render_chart(hist))
     write_text(os.path.join(SVG_DIR, 'progress_map.svg'), render_map(r))
+    write_text(os.path.join(SVG_DIR, 'progress_image.svg'), render_image(read_image_history()))
     if a.readme:
         update_readme(r, names)
-    print('wrote docs/progress.svg, docs/progress_chart.svg, docs/progress_map.svg')
+    print('wrote docs/progress.svg, docs/progress_chart.svg, docs/progress_map.svg, docs/progress_image.svg')
 
 
 if __name__ == '__main__':

@@ -22,6 +22,8 @@ As of 2026-12-12, **98.48%** of client.exe's `.text` is rebuilt: 82.28% byte for
 ![Progress over time](docs/progress_chart.svg)
 
 ![Map of client.exe](docs/progress_map.svg)
+
+![Exact image progress](docs/progress_image.svg)
 <!-- progress:end -->
 
 The card is regenerated with each run's pull request by [tools/progress.py](tools/progress.py) from the data
