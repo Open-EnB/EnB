@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14127 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4190 |
+| 3 | two models agree, and the name follows the conventions | 6004 | 25 |
+| 2 | one namer's description of what it is or does | 14143 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16183 | 4188 |
 
 ## For review (score 3 and below)
 
@@ -3930,7 +3930,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_50` | `app/client/local_interface_sort.cpp:131` | untagged neutral name |
 | 1 | `sort_list` | `app/client/local_interface_sort.h:33` | neutral: parameter of front |
 | 1 | `Unknown_74` | `app/client/mainview.cpp:51` | untagged neutral name |
-| 1 | `BridgeFar` | `app/client/mainview.cpp:83` | neutral: parameter of BridgeNear |
 | 1 | `Unknown110` | `app/client/mainview.cpp:162` | untagged neutral name |
 | 1 | `Unknown118` | `app/client/mainview.cpp:162` | untagged neutral name |
 | 1 | `Unknown11C` | `app/client/mainview.cpp:162` | untagged neutral name |
@@ -3948,27 +3947,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/client/mainview.cpp:308` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/mainview.cpp:311` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/mainview.cpp:313` | untagged neutral name |
-| 1 | `Unknown110Near` | `app/client/mainview.cpp:410` | neutral (D10): the +0x110 scene's clip planes (client 0xAECF38 / 0xAECF34) |
-| 1 | `Unknown110Far` | `app/client/mainview.cpp:411` | neutral (D10) |
-| 1 | `Unknown_AECEE8` | `app/client/mainview.cpp:414` | neutral (D10): the depth ranges, by client address |
-| 1 | `Unknown_AECEEC` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECEF0` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECEF4` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECEF8` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECEFC` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF00` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF04` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF08` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF0C` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF10` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF14` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF18` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF1C` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF20` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF24` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF28` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF2C` | `app/client/mainview.cpp:414` | untagged neutral name |
-| 1 | `Unknown_AECF30` | `app/client/mainview.cpp:414` | untagged neutral name |
+| 1 | `Unknown_AECEE8` | `app/client/mainview.cpp:410` | neutral (D10): the depth ranges, by client address |
+| 1 | `Unknown_AECEEC` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECEF0` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECEF4` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECEF8` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECEFC` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF00` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF04` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF08` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF0C` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF10` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF14` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF18` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF1C` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF20` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF24` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF28` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF2C` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown_AECF30` | `app/client/mainview.cpp:410` | untagged neutral name |
+| 1 | `Unknown110Far` | `app/client/mainview.cpp:411` | neutral: the +0x110 scene's clip planes (client 0xAECF34 / 0xAECF38), the scene's role not shown |
+| 1 | `Unknown110Near` | `app/client/mainview.cpp:411` | neutral: the +0x110 scene's clip planes (client 0xAECF34 / 0xAECF38), the scene's role not shown |
 | 1 | `Unknown_50CC10` | `app/client/mainview.cpp:416` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/mainview.cpp:427` | untagged neutral name |
 | 1 | `Get_Unknown50` | `app/client/mainview.cpp:451` | untagged neutral name |
@@ -6598,29 +6597,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `co` | `app/client/targeting.h:25` | neutral: parameter of already |
 | 1 | `Unknown0C` | `app/client/targeting.h:34` | neutral (D10) |
 | 1 | `Unknown10` | `app/client/targeting.h:35` | neutral (D10) |
-| 1 | `IUnknown` | `app/client/tasks/gamedispatch.h:71` | untagged neutral name |
+| 1 | `IUnknown` | `app/client/tasks/gamedispatch.h:93` | untagged neutral name |
 | 1 | `Unknown_BE8A08` | `app/client/tasks/settings_store.cpp:20` | neutral (D10) |
-| 1 | `Unknown_B07328` | `app/client/tasks/settings_store.cpp:33` | neutral: never read |
-| 1 | `result` | `app/client/tasks/settings_store.cpp:59` | neutral (D10) |
-| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:62` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:81` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:82` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:84` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:85` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:86` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:87` | untagged neutral name |
-| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:88` | untagged neutral name |
-| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:90` | untagged neutral name |
-| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.cpp:104` | untagged neutral name |
-| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:116` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:119` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:142` | untagged neutral name |
-| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:158` | untagged neutral name |
-| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:190` | untagged neutral name |
-| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:207` | untagged neutral name |
-| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:216` | untagged neutral name |
-| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:245` | untagged neutral name |
-| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:249` | untagged neutral name |
+| 1 | `Unknown_B07328` | `app/client/tasks/settings_store.cpp:31` | neutral: never read |
+| 1 | `result` | `app/client/tasks/settings_store.cpp:57` | neutral (D10) |
+| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:60` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:79` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:80` | untagged neutral name |
+| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:82` | untagged neutral name |
+| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:83` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:84` | untagged neutral name |
+| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:85` | untagged neutral name |
+| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:86` | untagged neutral name |
+| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:88` | untagged neutral name |
+| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.cpp:102` | untagged neutral name |
+| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:114` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:117` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:140` | untagged neutral name |
+| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:156` | untagged neutral name |
+| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:188` | untagged neutral name |
+| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:205` | untagged neutral name |
+| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:214` | untagged neutral name |
+| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:243` | untagged neutral name |
+| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:247` | untagged neutral name |
 | 1 | `id` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `name` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `url` | `app/client/tasks/settings_store.h:27` | the fields they set |
@@ -16036,9 +16035,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `s` | `app/shared/unknown_46c730.cpp:695` | neutral |
 | 1 | `for` | `app/shared/unknown_46c730.cpp:697` | neutral |
 | 1 | `n` | `app/shared/unknown_46c730.cpp:704` | neutral: parameter of LandClass::Quantize_Normal |
-| 1 | `i` | `app/shared/unknown_46c730.cpp:1268` | neutral |
-| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1323` | untagged neutral name |
-| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1325` | untagged neutral name |
+| 1 | `i` | `app/shared/unknown_46c730.cpp:1279` | neutral |
+| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1334` | untagged neutral name |
+| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1336` | untagged neutral name |
 | 1 | `?` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:52` | neutral: unknown; draws triangles of the land under a projector (its vector by value) |
 | 1 | `x` | `app/shared/unknown_474530.cpp:146` | neutral: parameter of LandPatchClass::Init |
@@ -19557,6 +19556,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui` | `app/client/local_interface_sort.h:52` | builder: parameter of InterfaceSortScopeClass |
 | 2 | `MainViewOrbitalCallbackClass::Get_Orbital_Scene` | `app/client/mainview.cpp:51` | builder; was Unknown_00 |
 | 2 | `MainViewOrbitalCallbackClass::Get_Sector` | `app/client/mainview.cpp:52` | builder; was Unknown_04 |
+| 2 | `BackdropFar` | `app/client/mainview.cpp:412` | builder; was Unknown114Far / Unknown114Near: the +0x114 backdrop scene's clip planes (0xAECF3C / 0xAECF40) |
+| 2 | `BackdropNear` | `app/client/mainview.cpp:412` | builder; was Unknown114Far / Unknown114Near: the +0x114 backdrop scene's clip planes (0xAECF3C / 0xAECF40) |
+| 2 | `BridgeFar` | `app/client/mainview.cpp:413` | builder: the bridge scene's clip planes (0xAECF44 / 0xAECF48) |
+| 2 | `BridgeNear` | `app/client/mainview.cpp:413` | builder: the bridge scene's clip planes (0xAECF44 / 0xAECF48) |
 | 2 | `Uses_Space_Backdrop` | `app/client/mainview.cpp:487` | builder; was Unknown_50D060_Helper: what it tests (space mode, or planet mode with the swapped backdrop) |
 | 2 | `client` | `app/client/mainview.cpp:487` | builder: parameter of Uses_Space_Backdrop |
 | 2 | `sclient` | `app/client/mainview.cpp:552` | builder: the space client (As_Space_Client) |
@@ -21011,26 +21014,34 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Select_Prev_Target_Filtered` | `app/client/targeting.h:32` | what it does |
 | 2 | `MIDL_user_allocate` | `app/client/tasks/gamedispatch.h:56` | gen: MIDL-generated from gamedispatch.idl |
 | 2 | `MIDL_user_free` | `app/client/tasks/gamedispatch.h:57` | gen: MIDL-generated from gamedispatch.idl |
-| 2 | `IGameDispatchVtbl` | `app/client/tasks/gamedispatch.h:81` | gen: MIDL-generated from gamedispatch.idl |
-| 2 | `HRESULT` | `app/client/tasks/gamedispatch.h:85` | gen: MIDL-generated |
-| 2 | `QueryInterface` | `app/client/tasks/gamedispatch.h:85` | gen: parameter of HRESULT |
-| 2 | `riid` | `app/client/tasks/gamedispatch.h:85` | gen: parameter of HRESULT |
-| 2 | `ppvObject` | `app/client/tasks/gamedispatch.h:85` | gen: parameter of HRESULT |
-| 2 | `ULONG` | `app/client/tasks/gamedispatch.h:87` | gen: MIDL-generated |
-| 2 | `AddRef` | `app/client/tasks/gamedispatch.h:87` | gen: parameter of ULONG |
-| 2 | `ULONG` | `app/client/tasks/gamedispatch.h:89` | gen: MIDL-generated |
-| 2 | `Release` | `app/client/tasks/gamedispatch.h:89` | gen: parameter of ULONG |
-| 2 | `IGameDispatch_get_AudioInfo_Proxy` | `app/client/tasks/gamedispatch.h:126` | gen: MIDL-generated |
-| 2 | `This` | `app/client/tasks/gamedispatch.h:126` | gen: parameter of IGameDispatch_get_AudioInfo_Proxy |
-| 2 | `IGameDispatch_get_AudioInfo_Stub` | `app/client/tasks/gamedispatch.h:129` | gen: MIDL-generated |
-| 2 | `This` | `app/client/tasks/gamedispatch.h:129` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
-| 2 | `_pRpcChannelBuffer` | `app/client/tasks/gamedispatch.h:129` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
-| 2 | `_pRpcMessage` | `app/client/tasks/gamedispatch.h:129` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
-| 2 | `_pdwStubPhase` | `app/client/tasks/gamedispatch.h:129` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
-| 2 | `BSTR_UserSize` | `app/client/tasks/gamedispatch.h:150` | gen: MIDL-generated |
-| 2 | `BSTR_UserMarshal` | `app/client/tasks/gamedispatch.h:151` | gen: MIDL-generated |
-| 2 | `BSTR_UserUnmarshal` | `app/client/tasks/gamedispatch.h:152` | gen: MIDL-generated |
-| 2 | `BSTR_UserFree` | `app/client/tasks/gamedispatch.h:153` | gen: MIDL-generated |
+| 2 | `__MIDL_itf_gamedispatch_0000_v0_0_c_ifspec` | `app/client/tasks/gamedispatch.h:65` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `__MIDL_itf_gamedispatch_0000_v0_0_s_ifspec` | `app/client/tasks/gamedispatch.h:66` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `IGameDispatchVtbl` | `app/client/tasks/gamedispatch.h:103` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `HRESULT` | `app/client/tasks/gamedispatch.h:107` | gen: MIDL-generated |
+| 2 | `QueryInterface` | `app/client/tasks/gamedispatch.h:107` | gen: parameter of HRESULT |
+| 2 | `riid` | `app/client/tasks/gamedispatch.h:107` | gen: parameter of HRESULT |
+| 2 | `ppvObject` | `app/client/tasks/gamedispatch.h:107` | gen: parameter of HRESULT |
+| 2 | `ULONG` | `app/client/tasks/gamedispatch.h:109` | gen: MIDL-generated |
+| 2 | `AddRef` | `app/client/tasks/gamedispatch.h:109` | gen: parameter of ULONG |
+| 2 | `ULONG` | `app/client/tasks/gamedispatch.h:111` | gen: MIDL-generated |
+| 2 | `Release` | `app/client/tasks/gamedispatch.h:111` | gen: parameter of ULONG |
+| 2 | `IGameDispatch_get_AudioInfo_Proxy` | `app/client/tasks/gamedispatch.h:148` | gen: MIDL-generated |
+| 2 | `This` | `app/client/tasks/gamedispatch.h:148` | gen: parameter of IGameDispatch_get_AudioInfo_Proxy |
+| 2 | `IGameDispatch_get_AudioInfo_Stub` | `app/client/tasks/gamedispatch.h:151` | gen: MIDL-generated |
+| 2 | `This` | `app/client/tasks/gamedispatch.h:151` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
+| 2 | `_pRpcChannelBuffer` | `app/client/tasks/gamedispatch.h:151` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
+| 2 | `_pRpcMessage` | `app/client/tasks/gamedispatch.h:151` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
+| 2 | `_pdwStubPhase` | `app/client/tasks/gamedispatch.h:151` | gen: parameter of IGameDispatch_get_AudioInfo_Stub |
+| 2 | `BSTR_UserSize` | `app/client/tasks/gamedispatch.h:160` | gen: MIDL-generated |
+| 2 | `BSTR_UserMarshal` | `app/client/tasks/gamedispatch.h:161` | gen: MIDL-generated |
+| 2 | `BSTR_UserUnmarshal` | `app/client/tasks/gamedispatch.h:162` | gen: MIDL-generated |
+| 2 | `BSTR_UserFree` | `app/client/tasks/gamedispatch.h:163` | gen: MIDL-generated |
+| 2 | `_IID` | `app/client/tasks/gamedispatch_i.cpp:27` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `x` | `app/client/tasks/gamedispatch_i.cpp:29` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `s1` | `app/client/tasks/gamedispatch_i.cpp:30` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `s2` | `app/client/tasks/gamedispatch_i.cpp:31` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `c` | `app/client/tasks/gamedispatch_i.cpp:32` | gen: MIDL-generated from gamedispatch.idl |
+| 2 | `CLSID` | `app/client/tasks/gamedispatch_i.cpp:39` | gen: MIDL-generated from gamedispatch.idl |
 | 2 | `settings_store.h` | `app/client/tasks/settings_store.h:7` | builder: header guard for settings_store.cpp |
 | 2 | `_Module` | `app/client/tasks/settings_store.h:13` | builder: ATL module instance |
 | 2 | `BrowserInfoStruct` | `app/client/tasks/settings_store.h:28` | builder: destructor |
@@ -29751,50 +29762,54 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `area` | `app/shared/unknown_46c730.cpp:696` | builder |
 | 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:729` | 0x46F167 stores X from a by-value spacing vector for the terrain normal builder. |
 | 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:947` | builder |
-| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:962` | builder |
-| 2 | `size` | `app/shared/unknown_46c730.cpp:973` | builder |
-| 2 | `last` | `app/shared/unknown_46c730.cpp:974` | builder |
-| 2 | `mask` | `app/shared/unknown_46c730.cpp:975` | builder |
-| 2 | `last_row` | `app/shared/unknown_46c730.cpp:976` | builder |
-| 2 | `log_size` | `app/shared/unknown_46c730.cpp:977` | builder |
-| 2 | `wrapped_row` | `app/shared/unknown_46c730.cpp:978` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:998` | builder |
-| 2 | `top_end` | `app/shared/unknown_46c730.cpp:1019` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1026` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1058` | builder |
-| 2 | `row_end` | `app/shared/unknown_46c730.cpp:1076` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1089` | builder |
-| 2 | `middle_end` | `app/shared/unknown_46c730.cpp:1107` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1109` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1135` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1171` | builder |
-| 2 | `bottom_end` | `app/shared/unknown_46c730.cpp:1191` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1198` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1230` | builder |
-| 2 | `scales` | `app/shared/unknown_46c730.cpp:1253` | builder |
-| 2 | `n` | `app/shared/unknown_46c730.cpp:1254` | builder |
-| 2 | `nx` | `app/shared/unknown_46c730.cpp:1255` | builder |
-| 2 | `dirs` | `app/shared/unknown_46c730.cpp:1258` | builder |
-| 2 | `direction` | `app/shared/unknown_46c730.cpp:1270` | builder |
-| 2 | `cross` | `app/shared/unknown_46c730.cpp:1271` | builder |
-| 2 | `vertical` | `app/shared/unknown_46c730.cpp:1272` | builder |
-| 2 | `dir` | `app/shared/unknown_46c730.cpp:1273` | builder |
-| 2 | `rise` | `app/shared/unknown_46c730.cpp:1277` | builder |
-| 2 | `run` | `app/shared/unknown_46c730.cpp:1278` | builder |
-| 2 | `slope` | `app/shared/unknown_46c730.cpp:1279` | builder |
-| 2 | `code` | `app/shared/unknown_46c730.cpp:1280` | builder |
-| 2 | `sum` | `app/shared/unknown_46c730.cpp:1285` | builder |
-| 2 | `horizon` | `app/shared/unknown_46c730.cpp:1287` | builder |
-| 2 | `sky` | `app/shared/unknown_46c730.cpp:1290` | builder |
-| 2 | `r` | `app/shared/unknown_46c730.cpp:1294` | builder |
-| 2 | `g` | `app/shared/unknown_46c730.cpp:1295` | builder |
-| 2 | `b` | `app/shared/unknown_46c730.cpp:1296` | builder |
-| 2 | `clamped_r` | `app/shared/unknown_46c730.cpp:1298` | builder |
-| 2 | `clamped_g` | `app/shared/unknown_46c730.cpp:1299` | builder |
-| 2 | `clamped_b` | `app/shared/unknown_46c730.cpp:1300` | builder |
-| 2 | `packed_r` | `app/shared/unknown_46c730.cpp:1301` | builder |
-| 2 | `packed_g` | `app/shared/unknown_46c730.cpp:1302` | builder |
-| 2 | `packed_b` | `app/shared/unknown_46c730.cpp:1303` | builder |
+| 2 | `Corner_Horizon_Scale` | `app/shared/unknown_46c730.cpp:956` | builder |
+| 2 | `scale` | `app/shared/unknown_46c730.cpp:958` | builder |
+| 2 | `Edge_Horizon_Scale` | `app/shared/unknown_46c730.cpp:962` | builder |
+| 2 | `scale` | `app/shared/unknown_46c730.cpp:964` | builder |
+| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:973` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:984` | builder |
+| 2 | `last` | `app/shared/unknown_46c730.cpp:985` | builder |
+| 2 | `mask` | `app/shared/unknown_46c730.cpp:986` | builder |
+| 2 | `last_row` | `app/shared/unknown_46c730.cpp:987` | builder |
+| 2 | `log_size` | `app/shared/unknown_46c730.cpp:988` | builder |
+| 2 | `wrapped_row` | `app/shared/unknown_46c730.cpp:989` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1009` | builder |
+| 2 | `top_end` | `app/shared/unknown_46c730.cpp:1030` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1037` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1069` | builder |
+| 2 | `row_end` | `app/shared/unknown_46c730.cpp:1087` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1100` | builder |
+| 2 | `middle_end` | `app/shared/unknown_46c730.cpp:1118` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1120` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1146` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1182` | builder |
+| 2 | `bottom_end` | `app/shared/unknown_46c730.cpp:1202` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1209` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1241` | builder |
+| 2 | `scales` | `app/shared/unknown_46c730.cpp:1264` | builder |
+| 2 | `n` | `app/shared/unknown_46c730.cpp:1265` | builder |
+| 2 | `nx` | `app/shared/unknown_46c730.cpp:1266` | builder |
+| 2 | `dirs` | `app/shared/unknown_46c730.cpp:1269` | builder |
+| 2 | `direction` | `app/shared/unknown_46c730.cpp:1281` | builder |
+| 2 | `cross` | `app/shared/unknown_46c730.cpp:1282` | builder |
+| 2 | `vertical` | `app/shared/unknown_46c730.cpp:1283` | builder |
+| 2 | `dir` | `app/shared/unknown_46c730.cpp:1284` | builder |
+| 2 | `rise` | `app/shared/unknown_46c730.cpp:1288` | builder |
+| 2 | `run` | `app/shared/unknown_46c730.cpp:1289` | builder |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:1290` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:1291` | builder |
+| 2 | `sum` | `app/shared/unknown_46c730.cpp:1296` | builder |
+| 2 | `horizon` | `app/shared/unknown_46c730.cpp:1298` | builder |
+| 2 | `sky` | `app/shared/unknown_46c730.cpp:1301` | builder |
+| 2 | `r` | `app/shared/unknown_46c730.cpp:1305` | builder |
+| 2 | `g` | `app/shared/unknown_46c730.cpp:1306` | builder |
+| 2 | `b` | `app/shared/unknown_46c730.cpp:1307` | builder |
+| 2 | `clamped_r` | `app/shared/unknown_46c730.cpp:1309` | builder |
+| 2 | `clamped_g` | `app/shared/unknown_46c730.cpp:1310` | builder |
+| 2 | `clamped_b` | `app/shared/unknown_46c730.cpp:1311` | builder |
+| 2 | `packed_r` | `app/shared/unknown_46c730.cpp:1312` | builder |
+| 2 | `packed_g` | `app/shared/unknown_46c730.cpp:1313` | builder |
+| 2 | `packed_b` | `app/shared/unknown_46c730.cpp:1314` | builder |
 | 2 | `verts` | `app/shared/unknown_474530.cpp:52` | builder: parameter of Unknown_477E20 |
 | 2 | `vertex_count` | `app/shared/unknown_474530.cpp:54` | builder: vertices drawn (at most 30000) |
 | 2 | `polygon_count` | `app/shared/unknown_474530.cpp:55` | builder: triangles drawn |
@@ -31950,9 +31965,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SortList` | `app/client/local_interface_sort.h:42` | agree qwen+sonnet: the asserts' '!SortList' |
 | 3 | `Previous` | `app/client/local_interface_sort.h:43` | agree qwen+sonnet: neutral |
 | 3 | `InterfaceSortScopeClass` | `app/client/local_interface_sort.h:48` | agree qwen+sonnet: neutral (D10) |
-| 3 | `BridgeNear` | `app/client/mainview.cpp:83` | agree qwen+sonnet: neutral (D10): the bridge scene's clip planes (0xAECF48 / 0xAECF44) |
-| 3 | `BackdropNear` | `app/client/mainview.cpp:412` | agree qwen+sonnet; was Unknown114Near: neutral (D10): the +0x114 scene's (0xAECF40 / 0xAECF3C) |
-| 3 | `BackdropFar` | `app/client/mainview.cpp:413` | agree qwen+sonnet; was Unknown114Far: neutral (D10) |
 | 3 | `view` | `app/client/mainview.cpp:1047` | agree qwen+sonnet |
 | 3 | `view` | `app/client/mainview.cpp:1231` | agree qwen+sonnet |
 | 3 | `MainViewOrbitalCallbackClass` | `app/client/mainview_orbital_callback.h:14` | agree qwen+sonnet: neutral (D10) |
