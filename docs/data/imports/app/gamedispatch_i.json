@@ -1,0 +1,9 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "RECONSTRUCTED: MIDL 5.01's _i.c output for gamedispatch.idl (LIBID_GAMEDISPATCHLib 0xB07290, IID_IGameDispatch 0xB072A0), compiled as C++ (retail's Rich header: one C object, as ours without it): a code-less object of its own right before settings_store.obj (its 40-byte .rdata slot leaves 8 zero bytes at 0xB072B0)",
+ "expected": {},
+ "in_tree": [],
+ "merged": [],
+ "name": "client/tasks/gamedispatch_i.cpp"
+}

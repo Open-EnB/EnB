@@ -819,6 +819,10 @@ APP_REGION = (0x429630, 0x8C1B64)                      # retail's app slots (bin
 # like app-region objects but are not retail's: every address the ledger credits them is a generic small body also
 # credited to app files, inside app objects' runs; on the line they only add their 41 KB.
 EXACT_PICKS = (('app', None), ('wlib', None), ('wnet', None), ('wwlib', {'rawfile'}))
+# Code-less objects (no code address to key them by): the object retail's data puts each right before. MIDL's
+# gamedispatch_i.c: LIBID_GAMEDISPATCHLib 0xB07290 and IID_IGameDispatch 0xB072A0 in a 40-byte .rdata slot of their own
+# (8 zero bytes 0xB072B0), then settings_store's own .rdata from its prime list 0xB072B8.
+EXACT_DATA_BEFORE = {('app', 'gamedispatch_i'): 'settings_store'}
 
 
 def exact_order():
@@ -842,7 +846,13 @@ def exact_order():
             vs = [int(a, 16) for a in v.get('in_tree', []) if a not in shared and APP_REGION[0] <= int(a, 16) < APP_REGION[1]]
             (keyed if vs else rest).append((statistics.median(vs) if vs else 0, (lib, stem)))
     keyed.sort()
-    return [k for _, k in keyed] + [k for _, k in rest]
+    order = [k for _, k in keyed] + [k for _, k in rest]
+    for (lib, stem), anchor in EXACT_DATA_BEFORE.items():
+        order = [k for k in order if k != (lib, stem)]
+        at = [i for i, k in enumerate(order) if k[1].lower() == anchor]
+        if at:
+            order.insert(at[0], (lib, stem))
+    return order
 
 
 def exact_objects(out):
