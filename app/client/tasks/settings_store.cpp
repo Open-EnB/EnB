@@ -45,7 +45,7 @@ inline BrowserInfoStruct::~BrowserInfoStruct()
 }
 
 // @0x7C9CD0
-template <class T> inline GameDispatchBaseClass<T>::GameDispatchBaseClass()
+template <class T> inline GameDispatchBaseClass<T>::GameDispatchBaseClass()	// NAME 2 builder [T 2]: constructor; T the derived ATL class
 {
 	TypeInfo = NULL;
 	Dispatch = NULL;

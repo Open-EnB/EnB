@@ -42,7 +42,7 @@ template <class T> class GameDispatchBaseClass :							// NAME 2 builder: base o
 {
 public:
 	GameDispatchBaseClass();							// 0x7C9CD0 (inline, in settings_store.cpp; inlined into GameDispatchClass's constructor)  // NAME 2 builder: constructor
-	virtual ~GameDispatchBaseClass()
+	virtual ~GameDispatchBaseClass()	// NAME 2 builder: destructor
 	{
 		if (TypeInfo != NULL) {
 			TypeInfo->Release();
