@@ -6630,10 +6630,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ip` | `app/client/tasks/tsk_game.cpp:236` | neutral: parameter of ClientTaskClass::Redirect_To |
 | 1 | `Unknown_7CB6F0` | `app/client/tasks/tsk_game.cpp:267` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/tasks/tsk_game.cpp:290` | untagged neutral name |
-| 1 | `Init` | `app/client/tasks/tsk_game.h:50` | neutral: what they are |
-| 1 | `Init` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
-| 1 | `login_key` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
-| 1 | `address` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
+| 1 | `Init` | `app/client/tasks/tsk_game.h:49` | neutral: what they are |
+| 1 | `Init` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
+| 1 | `login_key` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
+| 1 | `address` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
 | 1 | `ip` | `app/client/tasks/tsk_game.h:54` | neutral: parameter of it |
 | 1 | `Unknown0C` | `app/client/tasks/tsk_game.h:59` | untagged neutral name |
 | 1 | `Unknown7C` | `app/client/tasks/tsk_game.h:67` | untagged neutral name |
@@ -20587,8 +20587,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Land` | `app/client/sclient_views.h:628` | builder: the FAIL_IF's name |
 | 2 | `Orbitals` | `app/client/sclient_views.h:629` | its class's (OrbitalManager::Update) |
 | 2 | `Lighting` | `app/client/sclient_views.h:635` | what it holds |
-| 2 | `SeaFogNear` | `app/client/sclient_views.h:636` | its ini key |
-| 2 | `SeaFogFar` | `app/client/sclient_views.h:637` | its ini key |
+| 2 | `SeaFogRange` | `app/client/sclient_views.h:636` | builder: 0x5137F0 reads SEAFOGNEAR and SEAFOGFAR into X and Y for Set_Fog_Range |
 | 2 | `SeaColor` | `app/client/sclient_views.h:638` | its ini keys |
 | 2 | `Wind` | `app/client/sclient_views.h:639` | its ini keys |
 | 2 | `Cpit` | `app/client/sclient_views.h:642` | d24: its file's (ui_cpit.cpp) |
@@ -21149,8 +21148,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientTaskClass` | `app/client/tasks/tsk_game.h:29` | d24: the client's 'ClientTask' (its profile label) in LoginTaskClass's form (D24) |
 | 2 | `username` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
 | 2 | `password` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
-| 2 | `kernel` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
-| 2 | `ticket` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
+| 2 | `kernel` | `app/client/tasks/tsk_game.h:49` | builder: parameter of Init |
+| 2 | `ticket` | `app/client/tasks/tsk_game.h:49` | builder: parameter of Init |
+| 2 | `Get_Client` | `app/client/tasks/tsk_game.h:50` | builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47) |
 | 2 | `port` | `app/client/tasks/tsk_game.h:54` | builder: parameter of it |
 | 2 | `Ticket` | `app/client/tasks/tsk_game.h:60` | builder |
 | 2 | `LoginTaskClass::Process_Input` | `app/client/tasks/tsk_login.cpp:221` | builder |
