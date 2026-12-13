@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-39 entries in 33 files.
+34 entries in 29 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -28,11 +28,6 @@ edit the comments in the code, not this file.
 | `app/client/sbase_info.cpp:8` | `StarbaseNPCClass::StarbaseNPCClass` | mention | NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/client/skill_data_peek.cpp:149` | `SkillDataPeekClass::Get_Affiliations` | marker | NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return) 0x6A5730 |
 | `app/client/starmap_pip.cpp:278` | `StarmapPIPClass::Unknown_7C0440` | marker | NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client; a named layer (the client re-takes its address) and Position through a reference (X read through the address) @0x7C0440 |
-| `app/client/ui_avatar_dialog.cpp:140` | `AvatarDialogInterface::Activate` | marker | NOT EXACT: register (the client keeps this in edi and the button pointer / the space client in esi, ours the other way round; tried: an early return, a 5-based loop, a button pointer, the space client declared first) 0x552980 |
-| `app/client/ui_avsel.cpp:1038` | `AvatarSelectionInterface::Update_Character_Info` | marker | NOT EXACT: register (0.78; the profession index: the client adds race * 2 to the profession, then race) 0x55F140 |
-| `app/client/ui_avsel.cpp:1295` | `AvatarSelectionInterface::Show_Referral_Button` | mention | NOT EXACT (0x55F140, register, 0.78). The class is declared in ui_avsel.h (a provisional name: with it in this file the functions before line 769 do not fit above it), the other types only as far as these functions use them; the character view, its avatars and the env maps are charview.h's, avatar.h's and env_map_manager.h's (S1, run 2026-11-14). |
-| `app/client/ui_chat_panel.cpp:1209` | `ChatPanelInterface::Unknown_567520` | marker | NOT EXACT 0x567540: frame (the two list-clear iterator temps at 0x30 / 0x10, the client's 0x10 / 0x30; attempts.py show 0x567540). (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments) |
-| `app/client/ui_combobox.cpp:72` | `ComboboxTextGadget::Init` | marker | NOT EXACT: shape (3 rows: the client adds pos.Y onto the height left on the FPU stack, ours loads pos.Y and pops the height after) 0x578350 |
 | `app/client/ui_inv.cpp:469` | `InventoryInterface::Unknown_98` | marker | NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield) 0x59FE30 |
 | `app/client/ui_talkt.cpp:68` | `TalkTreeInterface::TalkTreeInterface` | marker | NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup) |
 | `app/client/unknown_62a7c0.cpp:43` | `ShieldGadgetClass::Set_Object` | marker | NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |

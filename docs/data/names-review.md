@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4942 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6004 | 25 |
-| 2 | one namer's description of what it is or does | 14152 | 2928 |
+| 2 | one namer's description of what it is or does | 14156 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16183 | 4188 |
 
 ## For review (score 3 and below)
@@ -2925,11 +2925,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `style` | `app/client/gd_robj.h:51` | neutral: parameter of Set_Font_Style |
 | 1 | `Unknown_9C` | `app/client/gd_robj.h:52` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/gd_robj.h:53` | untagged neutral name |
-| 1 | `Unknown_66C2D0` | `app/client/gd_robj.h:59` | untagged neutral name |
-| 1 | `Unknown_66C360` | `app/client/gd_robj.h:60` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/gd_robj.h:65` | untagged neutral name |
-| 1 | `Layer` | `app/client/gd_robj.h:66` | its type |
-| 1 | `Unknown5C_03` | `app/client/gd_robj.h:70` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/gd_robj.h:56` | untagged neutral name |
+| 1 | `Unknown_66C2D0` | `app/client/gd_robj.h:60` | untagged neutral name |
+| 1 | `Unknown_66C360` | `app/client/gd_robj.h:61` | untagged neutral name |
+| 1 | `Layer` | `app/client/gd_robj.h:67` | its type |
+| 1 | `Unknown5C_03` | `app/client/gd_robj.h:71` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/gd_scut_proxy.cpp:25` | untagged neutral name |
 | 1 | `Unknown_66CB50` | `app/client/gd_scut_proxy.cpp:45` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/gd_scut_proxy.cpp:48` | untagged neutral name |
@@ -7126,7 +7126,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6870E0` | `app/client/ui_avatar_dialog.cpp:113` | untagged neutral name |
 | 1 | `Unknown_5BB4F0` | `app/client/ui_avatar_dialog.cpp:114` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_avatar_dialog.cpp:125` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_avatar_dialog.cpp:149` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/ui_avatar_dialog.cpp:221` | untagged neutral name |
 | 1 | `AvatarDialogInterface::Unknown_552FC0` | `app/client/ui_avatar_dialog.cpp:301` | neutral |
 | 1 | `ui_avatar_dialog.h` | `app/client/ui_avatar_dialog.h:5` | provisional header name for ui_avatar_dialog.cpp |
 | 1 | `desc` | `app/client/ui_avatar_dialog.h:44` | what 0x584690 passes |
@@ -7264,7 +7264,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_0A` | `app/client/ui_avsel.cpp:810` | untagged neutral name |
 | 1 | `descs` | `app/client/ui_avsel.cpp:829` | neutral (D10) |
 | 1 | `Unknown_67AE60` | `app/client/ui_avsel.cpp:884` | untagged neutral name |
-| 1 | `Unknown_6D0A70` | `app/client/ui_avsel.cpp:1070` | untagged neutral name |
+| 1 | `Unknown_6D0A70` | `app/client/ui_avsel.cpp:1071` | untagged neutral name |
 | 1 | `Unknown58` | `app/client/ui_avsel.cpp:1092` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/ui_avsel.cpp:1096` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
@@ -18735,10 +18735,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/gd_robj.h:41` | builder: parameter of Get_Bounding_Box |
 | 2 | `robj` | `app/client/gd_robj.h:50` | builder: parameter of Change_Render_Obj |
 | 2 | `Peek_Render_Obj` | `app/client/gd_robj.h:55` | builder: the FAIL_IF's |
-| 2 | `r` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
-| 2 | `g` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
-| 2 | `b` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
-| 2 | `RObj` | `app/client/gd_robj.h:64` | builder: the assert's |
+| 2 | `Peek_Font_Style` | `app/client/gd_robj.h:56` | builder: Set_Font_Style's pair |
+| 2 | `r` | `app/client/gd_robj.h:57` | builder: parameter of Set_Emissive |
+| 2 | `g` | `app/client/gd_robj.h:57` | builder: parameter of Set_Emissive |
+| 2 | `b` | `app/client/gd_robj.h:57` | builder: parameter of Set_Emissive |
+| 2 | `RObj` | `app/client/gd_robj.h:65` | builder: the assert's |
 | 2 | `gd_screen.h` | `app/client/gd_screen.h:11` | after its one class, ScreenGadget; the link order puts the file between gd_robj.cpp and gd_scut_proxy.cpp |
 | 2 | `arg` | `app/client/gd_screen.h:20` | builder: parameter of ScreenGadget |
 | 2 | `UIScutProxyGadgetClass::Action` | `app/client/gd_scut_proxy.cpp:21` | builder; was Unknown_2C |
@@ -21609,7 +21610,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `chars` | `app/client/ui_avsel.cpp:780` | builder |
 | 2 | `chars` | `app/client/ui_avsel.cpp:1042` | builder |
 | 2 | `race` | `app/client/ui_avsel.cpp:1048` | builder: the avatar description's Race |
-| 2 | `font` | `app/client/ui_avsel.cpp:1064` | builder |
+| 2 | `prof` | `app/client/ui_avsel.cpp:1054` | builder: the avatar description's Profession |
+| 2 | `total` | `app/client/ui_avsel.cpp:1061` | builder: total character level |
+| 2 | `font` | `app/client/ui_avsel.cpp:1065` | builder |
 | 2 | `galaxies` | `app/client/ui_avsel.cpp:1084` | builder |
 | 2 | `it` | `app/client/ui_avsel.cpp:1085` | builder (N14 2026-12-05: the walk's const_iterator declared here stands for the dead size() read that held 0x560160 0x5601B0, D302; code identical) |
 | 2 | `MAX_CHARACTER_SLOTS` | `app/client/ui_avsel.h:21` | builder |
@@ -21782,6 +21785,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ComboboxTextGadget::ComboboxTextGadget` | `app/client/ui_combobox.cpp:37` | builder |
 | 2 | `ComboboxTextGadget::ComboboxTextGadget` | `app/client/ui_combobox.cpp:51` | builder |
 | 2 | `ComboboxTextGadget::~ComboboxTextGadget` | `app/client/ui_combobox.cpp:64` | builder |
+| 2 | `box` | `app/client/ui_combobox.cpp:82` | builder |
 | 2 | `ComboboxTextGadget::Is_Over` | `app/client/ui_combobox.cpp:88` | d24 |
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:124` | builder |
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:155` | builder |
@@ -31483,11 +31487,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `hidden` | `app/client/gd_robj.h:48` | agree qwen+sonnet; was on: neutral |
 | 3 | `texture` | `app/client/gd_robj.h:49` | agree: parameter of Set_Texture |
 | 3 | `Set_Font_Style` | `app/client/gd_robj.h:51` | agree qwen+sonnet; was Unknown_98: its type |
-| 3 | `color` | `app/client/gd_robj.h:57` | agree: parameter of Set_Emissive |
-| 3 | `opacity` | `app/client/gd_robj.h:58` | agree: parameter of Set_Opacity |
-| 3 | `Highlighted` | `app/client/gd_robj.h:67` | agree qwen+sonnet; was Unknown5C_00 |
-| 3 | `InScene` | `app/client/gd_robj.h:68` | agree qwen+sonnet; was Unknown5C_01 |
-| 3 | `Hidden` | `app/client/gd_robj.h:69` | agree qwen+sonnet; was Unknown5C_02 |
+| 3 | `color` | `app/client/gd_robj.h:58` | agree: parameter of Set_Emissive |
+| 3 | `opacity` | `app/client/gd_robj.h:59` | agree: parameter of Set_Opacity |
+| 3 | `Highlighted` | `app/client/gd_robj.h:68` | agree qwen+sonnet; was Unknown5C_00 |
+| 3 | `InScene` | `app/client/gd_robj.h:69` | agree qwen+sonnet; was Unknown5C_01 |
+| 3 | `Hidden` | `app/client/gd_robj.h:70` | agree qwen+sonnet; was Unknown5C_02 |
 | 3 | `UIScutProxyGadgetClass` | `app/client/gd_scut_proxy.h:24` | agree qwen+sonnet: neutral (D10): after ui_scut.cpp, its maker |
 | 3 | `UIScutProxyGadgetClass` | `app/client/gd_scut_proxy.h:27` | agree qwen+sonnet: the assert's 'Owner' / the base's / 0x611BD0's asserts |
 | 3 | `ButtonIndex` | `app/client/gd_scut_proxy.h:37` | agree qwen+sonnet; was BttnIdx: 0x611BD0's asserts' 'bttn_idx' |
@@ -36823,7 +36827,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Target` | `app/shared/gclass.h:82` |
 | probable | `Get_Target_Object` | `app/client/sclient_views.h:528` |
 | probable | `Get_Token` | `app/shared/expr/expr_lexer_impl.h:30` |
-| probable | `Get_Transform` | `app/client/gd_robj.h:62` |
+| probable | `Get_Transform` | `app/client/gd_robj.h:63` |
 | probable | `Get_Type` | `app/client/co_subtypes.h:38` |
 | probable | `Get_Type` | `app/client/skillnam.h:38` |
 | probable | `Get_Type` | `app/shared/dynamic_obj.h:40` |
@@ -37025,7 +37029,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Peek_Skill_Data` | `app/client/skill_render.h:44` |
 | probable | `Peek_Skill_Data` | `app/client/ui_skill_info.h:30` |
 | probable | `Peek_Slot_Data` | `app/client/ui_item_examination.h:36` |
-| probable | `Peek_Texture` | `app/client/gd_robj.h:61` |
+| probable | `Peek_Texture` | `app/client/gd_robj.h:62` |
 | probable | `PersonalityClass::Get_Mood` | `app/client/personality.cpp:38` |
 | probable | `PersonalityClass::Load_Data` | `app/client/personality.cpp:63` |
 | probable | `PersonalityEntry` | `app/client/personality.h:79` |
@@ -37182,8 +37186,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Current_Transform` | `app/client/postate.h:245` |
 | probable | `Set_Cursor_Position` | `app/common/stredit.h:39` |
 | probable | `Set_Debris_Mode` | `app/client/sclient_views.h:573` |
-| probable | `Set_Emissive` | `app/client/gd_robj.h:56` |
 | probable | `Set_Emissive` | `app/client/gd_robj.h:57` |
+| probable | `Set_Emissive` | `app/client/gd_robj.h:58` |
 | probable | `Set_Emissive` | `app/client/ui_mesh.h:37` |
 | probable | `Set_Eye_Color` | `app/client/avatar.h:219` |
 | probable | `Set_Filter` | `app/client/ui_slot_data.h:70` |
@@ -37213,7 +37217,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Old_State` | `app/client/postate.h:214` |
 | probable | `Set_Old_State` | `app/client/postate.h:238` |
 | probable | `Set_Old_State` | `app/client/postate.h:304` |
-| probable | `Set_Opacity` | `app/client/gd_robj.h:58` |
+| probable | `Set_Opacity` | `app/client/gd_robj.h:59` |
 | probable | `Set_Peer` | `app/client/gadget.h:99` |
 | probable | `Set_Pos` | `app/input/w32mouse.h:33` |
 | probable | `Set_Position` | `app/client/dynamic_window_render_object.h:98` |
