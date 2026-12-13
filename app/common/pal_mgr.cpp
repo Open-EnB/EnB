@@ -145,7 +145,7 @@ void PaletteManagerClass::Sample_Secret_Palette(int palette, float u, float v, V
 /*
 **	Reconstruction notes:
 **	- Client object: e:\build\beta\G\app\Common\pal_mgr.cpp (0x848130-0x848C61), after
-**	  unknown_847d20.cpp's <string> ctype guard (0x848100) and before relationship.cpp (0x848C80) and prof.cpp (0x848CA0-0x848FA0).
+**	  optdlg.cpp's <string> ctype guard (the EULA dialog's, C15) (0x848100) and before relationship.cpp (0x848C80) and prof.cpp (0x848CA0-0x848FA0).
 **	- 0x848130 / 0x8481C0: Public_Palettes / Secret_Palettes static initialisers (.CRT$XCU).
 **	- 0x848250: PaletteManagerClass::Init (was Load_Palettes; reads palette_public.ini and palette_secret.ini PAL%02d Image entries).
 **	- 0x848450: Load_Palette_Image (static helper; asserts on lines 68, 69, 70, 74).
