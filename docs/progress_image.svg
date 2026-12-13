@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="512" viewBox="0 0 880 512" role="img" aria-labelledby="title desc">
+  <title id="title">Earth &amp; Beyond client rebuild, exact image: 82.16% of client.exe equal byte for byte</title>
+  <desc id="desc">Bytes of the built image equal to EA&#x27;s client.exe at the same place (masked of 8,641,881 bytes): the two-stage exact image per section, the one-link exact build and the one client build, and the two-stage figure over time.</desc>
+  <style>
+    .card { fill: #0d1117; stroke: #30363d; } .strong { fill: #f0f6fc; } .muted { fill: #8b949e; }
+    .grid { stroke: #30363d; } .up { fill: #3fb950; } .down { fill: #f85149; }
+    .s-exact { fill: #3fb950; } .s-padheld { fill: #7ee787; } .s-notexact { fill: #d29922; } .s-stub { fill: #a371f7; }
+    .s-third { fill: #238636; } .s-linker { fill: #1b4d2b; } .s-unattr { fill: #30363d; }
+    .l-exact { stroke: #3fb950; } .l-written { stroke: #58a6ff; }
+    @media (prefers-color-scheme: light) {
+      .card { fill: #ffffff; stroke: #d0d7de; } .strong { fill: #1f2328; } .muted { fill: #59636e; }
+      .grid { stroke: #d0d7de; } .up { fill: #1a7f37; } .down { fill: #cf222e; }
+      .s-exact { fill: #1a7f37; } .s-padheld { fill: #2da44e; } .s-third { fill: #4ac26b; } .s-linker { fill: #aceebb; } .s-unattr { fill: #d0d7de; }
+      .l-exact { stroke: #1a7f37; } .l-written { stroke: #0969da; }
+    }
+  </style>
+  <rect class="card" x="0.5" y="0.5" width="879" height="511" rx="12"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+    <text x="28" y="30" class="muted" font-size="13" font-weight="600" letter-spacing="1.3">EARTH &amp; BEYOND CLIENT · EXACT IMAGE</text>
+    <text x="28" y="64" class="strong" font-size="15" font-weight="600">Two-stage exact image</text>
+    <text x="852" y="64" class="strong" font-size="20" font-weight="700" text-anchor="end">82.16%</text>
+    <clipPath id="clip73"><rect x="28" y="73" width="824" height="12" rx="6.0"/></clipPath><g clip-path="url(#clip73)"><rect x="28.00" y="73" width="677.00" height="12" class="s-exact"/><rect x="705.00" y="73" width="147.00" height="12" class="s-unattr"/></g>
+    <text x="28" y="101" class="muted" font-size="11.5">7,099,803 of 8,641,881 bytes, measured 2026-12-13 at 312d4391d</text>
+    <text x="44" y="124" class="strong" font-size="12">.text</text>
+    <clipPath id="clip116"><rect x="110" y="116" width="420" height="8" rx="4.0"/></clipPath><g clip-path="url(#clip116)"><rect x="110.00" y="116" width="346.05" height="8" class="s-exact"/><rect x="456.05" y="116" width="73.95" height="8" class="s-unattr"/></g>
+    <text x="852" y="124" class="muted" font-size="11.5" text-anchor="end">5,958,471 of 7,231,709 bytes · 82.39%</text>
+    <text x="44" y="143" class="strong" font-size="12">.rdata</text>
+    <clipPath id="clip135"><rect x="110" y="135" width="420" height="8" rx="4.0"/></clipPath><g clip-path="url(#clip135)"><rect x="110.00" y="135" width="362.37" height="8" class="s-exact"/><rect x="472.37" y="135" width="57.63" height="8" class="s-unattr"/></g>
+    <text x="852" y="143" class="muted" font-size="11.5" text-anchor="end">468,968 of 543,553 bytes · 86.28%</text>
+    <text x="44" y="162" class="strong" font-size="12">.data</text>
+    <clipPath id="clip154"><rect x="110" y="154" width="420" height="8" rx="4.0"/></clipPath><g clip-path="url(#clip154)"><rect x="110.00" y="154" width="419.44" height="8" class="s-exact"/><rect x="529.44" y="154" width="0.56" height="8" class="s-unattr"/></g>
+    <text x="852" y="162" class="muted" font-size="11.5" text-anchor="end">454,053 of 454,656 bytes · 99.87%</text>
+    <text x="44" y="181" class="strong" font-size="12">.idata</text>
+    <clipPath id="clip173"><rect x="110" y="173" width="420" height="8" rx="4.0"/></clipPath><g clip-path="url(#clip173)"><rect x="110.00" y="173" width="384.88" height="8" class="s-exact"/><rect x="494.88" y="173" width="35.12" height="8" class="s-unattr"/></g>
+    <text x="852" y="181" class="muted" font-size="11.5" text-anchor="end">13,336 of 14,553 bytes · 91.64%</text>
+    <text x="44" y="200" class="strong" font-size="12">.reloc</text>
+    <clipPath id="clip192"><rect x="110" y="192" width="420" height="8" rx="4.0"/></clipPath><g clip-path="url(#clip192)"><rect x="110.00" y="192" width="214.11" height="8" class="s-exact"/><rect x="324.11" y="192" width="205.89" height="8" class="s-unattr"/></g>
+    <text x="852" y="200" class="muted" font-size="11.5" text-anchor="end">193,559 of 379,694 bytes · 50.98%</text>
+    <text x="28" y="232" class="strong" font-size="15" font-weight="600">One-link exact build</text>
+    <text x="852" y="232" class="strong" font-size="20" font-weight="700" text-anchor="end">22.60%</text>
+    <clipPath id="clip241"><rect x="28" y="241" width="824" height="12" rx="6.0"/></clipPath><g clip-path="url(#clip241)"><rect x="28.00" y="241" width="186.22" height="12" class="s-exact"/><rect x="214.22" y="241" width="637.78" height="12" class="s-unattr"/></g>
+    <text x="28" y="269" class="muted" font-size="11.5">byte count not recorded, measured 2026-12-12</text>
+    <text x="28" y="290" class="strong" font-size="15" font-weight="600">The one client build</text>
+    <text x="852" y="290" class="strong" font-size="20" font-weight="700" text-anchor="end">1.37%</text>
+    <clipPath id="clip299"><rect x="28" y="299" width="824" height="12" rx="6.0"/></clipPath><g clip-path="url(#clip299)"><rect x="28.00" y="299" width="11.29" height="12" class="s-exact"/><rect x="39.29" y="299" width="812.71" height="12" class="s-unattr"/></g>
+    <text x="28" y="327" class="muted" font-size="11.5">118,795 of 8,641,881 bytes, measured 2026-12-12</text>
+    <text x="28" y="354" class="strong" font-size="15" font-weight="600">Two-stage image over time</text>
+    <line x1="70" x2="840" y1="454.0" y2="454.0" class="grid"/><text x="62" y="458.0" class="muted" font-size="11" text-anchor="end">0%</text>
+    <line x1="70" x2="840" y1="409.0" y2="409.0" class="grid"/><text x="62" y="413.0" class="muted" font-size="11" text-anchor="end">50%</text>
+    <line x1="70" x2="840" y1="364.0" y2="364.0" class="grid"/><text x="62" y="368.0" class="muted" font-size="11" text-anchor="end">100%</text>
+    <text x="142.6" y="471" class="muted" font-size="11" text-anchor="middle">Dec 11</text>
+    <text x="491.3" y="471" class="muted" font-size="11" text-anchor="middle">Dec 12</text>
+    <text x="840.0" y="471" class="muted" font-size="11" text-anchor="middle">Dec 13</text>
+    <polyline points="70.0,433.8 244.3,429.4 244.3,429.6 317.0,427.0 676.6,425.0 789.2,379.8 789.2,380.1 840.0,380.1" fill="none" class="l-exact" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="70.0" cy="433.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-10 19:00: 22.50%</title></circle>
+    <circle cx="244.3" cy="429.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-11 07:00: 27.35%</title></circle>
+    <circle cx="244.3" cy="429.6" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-11 07:00: 27.09%</title></circle>
+    <circle cx="317.0" cy="427.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-11 12:00: 29.95%</title></circle>
+    <circle cx="676.6" cy="425.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-12 12:45: 32.26%</title></circle>
+    <circle cx="789.2" cy="379.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-12 20:30: 82.39%</title></circle>
+    <circle cx="789.2" cy="380.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-12 20:30: 82.15%</title></circle>
+    <circle cx="840.0" cy="380.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-12-13: 82.16%</title></circle>
+    <text x="28" y="498" class="muted" font-size="11">tools/re/imagediff.py against EA's client.exe, masked (D286); two-stage is D313 / D314. From docs/data/image-history.csv.</text>
+  </g>
+</svg>

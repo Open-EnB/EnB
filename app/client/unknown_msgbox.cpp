@@ -297,7 +297,7 @@ bool DialogBoxInterface::Process_Input(int key)
 // 0x588A70
 void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush)  // NAME 1 neutral
 {
-	if (_stricmp(type, "HTML") == 0) {
+	if (stricmp(type, "HTML") == 0) {	// the OLDNAMES spelling: LIBCMT pulls stricmp.obj at its first direct reference (client 0xA2A9A0: after ctime.obj)
 		HTML = true;
 		URL = "about:<html><body onload=\"window.external.EnableNavigation=false;\" onselectstart=\"return false;\" style=\"color:#FFFFFF;background-color:#1b2546\"><table width=\"100%\" height=\"100%\"><td align=\"middle\" style=\"font-family:Arial;font-size:12pt\">";
 		URL += text;

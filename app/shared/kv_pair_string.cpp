@@ -42,7 +42,7 @@ KVStringPairClass::KVStringPairClass(const KVStringPairClass &that) : KVPairClas
 {
 	Accessor = that.Accessor->Clone();
 	G_ASSERT(Accessor);
-	Unknown10 = _strdup(that.Unknown10);
+	Unknown10 = strdup(that.Unknown10);	// the OLDNAMES spelling: LIBCMT pulls strdup.obj at its first direct reference (client 0xA2BA1C: after calloc.obj, ww3d2's _strdup)
 }
 
 KVPairClass *KVStringPairClass::Clone() const

@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -223,6 +223,7 @@ public:
 
 	static	void								Begin_Collecting();
 	static	void								End_Collecting(const char* filename);
+	static	bool								Is_Collecting( void );
 
 	static	void								Load_Profile_Log(const char* filename, WWProfileHierachyInfoClass**& array, unsigned& count);
 
@@ -340,3 +341,6 @@ struct WWMemoryAndTimeLog
 };
 
 #endif	// WWPROFILE_H
+
+// Earth & Beyond client (reconstruction): changes to Zero Hour's wwprofile.h (frozen 2026-11-07 from importer.py)
+// EnB: WWProfileManager::Is_Collecting: declared (E&B's, wwprofile.cpp 0x9EAD60)

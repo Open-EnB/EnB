@@ -54,7 +54,7 @@ bool String_To_Value(const char *text, ValidityRequirementBitFlag *value)
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
 		for (int i = 0; i < sizeof(ValidityRequirementNames) / sizeof(ValidityRequirementNames[0]); i++) {
 			const ValidityRequirementNameStruct &entry = ValidityRequirementNames[i];
-			if (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {
+			if (stricmp(entry.Name.c_str(), it->c_str()) == 0) {	// the OLDNAMES spelling: LIBCMT pulls stricmp.obj at its first direct reference (client 0xA2A9A0: after ctime.obj)
 				*value |= entry.Flag;
 				found = true;
 				break;

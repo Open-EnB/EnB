@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14112 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16185 | 4191 |
+| 2 | one namer's description of what it is or does | 14127 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4190 |
 
 ## For review (score 3 and below)
 
@@ -16071,8 +16071,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `x` | `app/shared/unknown_4914c0.h:19` | neutral (D10) |
 | 1 | `y` | `app/shared/unknown_4914c0.h:19` | neutral (D10) |
 | 1 | `Unknown_499180` | `app/shared/unknown_499180.cpp:10` | neutral (D10) |
-| 1 | `Unknown_4991F0` | `app/shared/unknown_499180.cpp:21` | neutral (D10) |
-| 1 | `Unknown_4995C0` | `app/shared/unknown_499180.cpp:67` | neutral (D10) |
+| 1 | `Unknown_4995C0` | `app/shared/unknown_499180.cpp:68` | neutral (D10) |
 | 1 | `unknown_4a1590.h` | `app/shared/unknown_4a1590.h:19` | neutral header name (D10) |
 | 1 | `GClassRelationNode` | `app/shared/unknown_4a2690.cpp:5` | neutral (D10): 0x28 bytes, the other entry's number and the value |
 | 1 | `GClassRelationEntryClass` | `app/shared/unknown_4a2690.cpp:7` | neutral (D10): 0x30 bytes, table 0xAEAB80 |
@@ -26943,6 +26942,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `base` | `app/shared/attrib_dir.cpp:642` | builder: attribute base after lower bound |
 | 2 | `value` | `app/shared/attrib_dir.cpp:661` | builder: clamped attribute value |
 | 2 | `adjustment` | `app/shared/attrib_dir.cpp:662` | builder: percentage and flat modifiers |
+| 2 | `for` | `app/shared/attrib_dir.cpp:702` | builder |
 | 2 | `AttribModValueClass::Get_Type` | `app/shared/attrib_dir.cpp:790` | builder |
 | 2 | `AttribModValueClass::Get_Value` | `app/shared/attrib_dir.cpp:791` | builder |
 | 2 | `AttribModValueClass::Get_Owner` | `app/shared/attrib_dir.cpp:792` | builder |
@@ -29914,6 +29914,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `windowed` | `app/shared/unknown_4914c0.cpp:16` | builder |
 | 2 | `x` | `app/shared/unknown_4914c0.cpp:26` | builder: parameter of Unknown_491550 |
 | 2 | `y` | `app/shared/unknown_4914c0.cpp:26` | builder: parameter of Unknown_491550 |
+| 2 | `Check_Edge_Slope` | `app/shared/unknown_499180.cpp:20` | builder; was Unknown_4991F0 |
+| 2 | `origin` | `app/shared/unknown_499180.cpp:20` | builder: parameter of Check_Edge_Slope |
+| 2 | `target` | `app/shared/unknown_499180.cpp:20` | builder: parameter of Check_Edge_Slope |
+| 2 | `max_slope` | `app/shared/unknown_499180.cpp:20` | builder: parameter of Check_Edge_Slope |
+| 2 | `max_dist_sq` | `app/shared/unknown_499180.cpp:20` | builder: parameter of Check_Edge_Slope |
+| 2 | `plane_normal` | `app/shared/unknown_499180.cpp:20` | builder: parameter of Check_Edge_Slope |
+| 2 | `p1` | `app/shared/unknown_499180.cpp:20` | builder: parameter of Check_Edge_Slope |
+| 2 | `p2` | `app/shared/unknown_499180.cpp:20` | builder: parameter of Check_Edge_Slope |
+| 2 | `edge_start` | `app/shared/unknown_499180.cpp:22` | builder |
+| 2 | `edge_end` | `app/shared/unknown_499180.cpp:23` | builder |
+| 2 | `dir` | `app/shared/unknown_499180.cpp:24` | builder |
+| 2 | `intersection` | `app/shared/unknown_499180.cpp:27` | builder |
+| 2 | `result` | `app/shared/unknown_499180.cpp:31` | builder |
+| 2 | `d2_xy_sq` | `app/shared/unknown_499180.cpp:50` | builder |
 | 2 | `IDManagerClass` | `app/shared/unknown_4a2690.cpp:20` | builder: 0x4A26E0 (in the body: the client stores it after the table) |
 | 2 | `IDManagerClass` | `app/shared/unknown_4a2690.cpp:21` | builder: 0x4A27B0 |
 | 2 | `IDManagerClass::Remove_ID` | `app/shared/unknown_4a2690.cpp:43` | builder |
