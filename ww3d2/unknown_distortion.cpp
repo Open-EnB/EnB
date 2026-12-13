@@ -220,8 +220,8 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 		for (j = 0; j < ny; j++) {
 			for (i = 0; i < nx; i++) {
 				Vector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));
-				Vector2 offset(uv.X * dx, uv.Y * dy);
-				verts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));
+				Vector3 offset(uv.X * dx, uv.Y * dy, 0.0f);
+				verts.Add(screen0 + offset);
 				uvs.Add(uv);
 			}
 		}
@@ -270,7 +270,7 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 		DX8Wrapper::Draw_Triangles(0, index_count / 3, 0, vertex_count);
 		DX8Wrapper::Set_Transform(D3DTS_VIEW, view);
 		DX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);
-		int dead = indices.Count();	// device (D302): dead-read x1, holds no pair (0x9961E0 is not exact): the one inline unit the client has after the view restore (its Transpose's Vector4() out of line, 0x9979A3); moved here from the end of the function, where the block form no longer holds it
+		int dead = indices.Count();	// device (D302): dead-read x1, holds 0x9961E0: the one inline unit the client has after the view restore (its Transpose's Vector4() out of line, 0x9979A3); moved here from the end of the function, where the block form no longer holds it
 	}
 	REF_PTR_RELEASE(surface);
 	texture->Release_Ref();
@@ -324,8 +324,7 @@ void UnknownRippleClass::Unknown_Distort(Vector2 & uv, UnknownDistortionClass * 
 // EnB: written from the client (RECONSTRUCTED): E&B's screen-distortion module (D19; client 0x995D20-0x998200, between
 //       dx8texman.cpp and boxrobj.cpp), written from the client: the per-frame list, the distortion render object and
 //       the ripple function; names neutral (D10)
-// EnB: Unknown_Render_Distortion (NOT EXACT 0x9961E0, run 2026-12-13 FA4 on FB1's form: every instruction the client's,
-//       frame 0x208, 324 rows with another frame slot, 6,750 bytes for 6,759): the index loop's third and fourth Add
+// EnB: Unknown_Render_Distortion (0x9961E0, exact since run 2026-12-13 FO2 on FA4's and FB1's form): the index loop's third and fourth Add
 //       take a named int (next = j * nx + i + 1: VC6 re-materialises it at each store, lea ecx, [ebx + ebp] twice
 //       after the grow check, and keeps the row base it strength-reduces in ebp); index_count after the three
 //       Reset_Active (the client's store order at 0x99729A); uv0 / uv1 are built in place and divided with /= (the
@@ -338,6 +337,8 @@ void UnknownRippleClass::Unknown_Distort(Vector2 & uv, UnknownDistortionClass * 
 //       releases, frame 0x208); corner0's translation first (the client writes [esp+0x13c] first and sums and
 //       projects it first) and uvs[i].Set. The dead indices.Count() (D302 device, marked) sits in the block after
 //       the projection restore: the one inline unit the client has after the view restore (its Transpose's
-//       Vector4() out of line, ??_H at 0x9979A3). Left: the slots that tie in reference density come out the other
-//       way round (corner0 / corner1, the third / fourth Transpose temporaries and with them left / up / offset:
-//       see attempts.csv)
+//       Vector4() out of line, ??_H at 0x9979A3). The grid offset is a Vector3 with Z 0 added to screen0 (the
+//       client keeps offset.X on the FPU, stores offset.Y at [esp+0x28] and copies screen0.Z without an add at
+//       0x997351); as a 12-byte object it takes the frame slot the client gives it (-500 with the fourth Transpose
+//       temporaries), and with it left / up / scale / pixel1 / uv1 and corner0 / corner1 land on the client's slots
+//       (a Vector2 offset: 324 rows in another slot, 9 bytes short)

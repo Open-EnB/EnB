@@ -1,0 +1,121 @@
+# FO2, run 2026-12-13 (Opus 5.5, medium): UnknownDistortionClass::Unknown_Render_Distortion 0x9961E0 made exact.
+# lab1: 48 population forms (pixel1 / clip0 / scale / offset / uv as scalars or aggregates): offset as two floats
+#   put nearly every slot on the client's (lab raw 347 -> 61) but kept offset.Y on the FPU (1559 insns).
+# lab2: offset spellings that keep it in memory: a Vector3 offset with Z 0 (with or without screen0 + offset) =
+#   lab raw 23 (all relocation masking), 1561 insns; every Vector2 spelling = base.
+# v1 (trybatch): v3_add res 0 raw 0 FRAME-ROWS 0/666 (KEPT); v3 (Vector3 offset, Vector3(screen0.X + offset.X, ..)) 1547 insns.
+# ---- lab1
+# FO2 lab 1: population forms (aggregate vs scalar pairs) for 0x9961E0's frame-slot ties; lab-only SNAPSHOT_SAY stand-in
+import itertools, os
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+SUBST = [('\t\tint dead = indices.Count();', '\t\tSNAPSHOT_SAY(("x\\n"));\n\t\tint dead = indices.Count();')]
+_W = r'C:\EnBDevelopment\EnB\.work\wt\FO2'
+_s = open(os.path.join(_W, FILE), encoding='latin-1').read().replace('\r\n', '\n')
+_a = _s.index('\tVector3 screen0, screen1;\n'); _e = _s.index('\tif (w <= 8 || h <= 8) return;\n')
+MID = _s[_a:_e]
+_a2 = _s.index('\t\t\t\tVector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));\n'); _e2 = _s.index('\t\t\t\tuvs.Add(uv);\n')
+LOOP = _s[_a2:_e2]
+_a3 = _s.index('\t\t\tfloat u = uv.X < uv0.X'); _e3 = _s.index('\t\t\tuvs[i].Set(u, v);\n')
+DIST = _s[_a3:_e3]
+
+def rp(t, *pp):
+    for o, n in pp:
+        assert o in t, o
+        t = t.replace(o, n)
+    return t
+
+def mid(A, B, C):
+    t = MID
+    if A: t = rp(t, ('\tint pixel1[2];\n', '\tint x1, y1;\n'), ('pixel1[0]', 'x1'), ('pixel1[1]', 'y1'))
+    if B: t = rp(t, ('\tint clip0[2];\n', '\tint cx0, cy0;\n'), ('clip0[0]', 'cx0'), ('clip0[1]', 'cy0'))
+    if C: t = rp(t, ('\tVector2 scale((float)sw / w, (float)sh / h);\n', '\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n'))
+    return t
+
+def loop(D, E):
+    t = LOOP
+    if E: t = rp(t, ('\t\t\t\tVector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));\n', '\t\t\t\tfloat u = i / (nx - 1.0f);\n\t\t\t\tfloat v = j / (ny - 1.0f);\n'),
+                 ('uv.X', 'u'), ('uv.Y', 'v'))
+    if D == 1: t = rp(t, ('\t\t\t\tVector2 offset(', '\t\t\t\tfloat ox = '), (' * dx, ', ' * dx;\n\t\t\t\tfloat oy = '), (' * dy);', ' * dy;'),
+                      ('offset.X', 'ox'), ('offset.Y', 'oy'))
+    if D == 2:
+        X = 'u' if E else 'uv.X'; Y = 'v' if E else 'uv.Y'
+        lines = t.split('\n'); lines = [l for l in lines if 'offset(' not in l]
+        t = '\n'.join(lines)
+        t = rp(t, ('offset.X', X + ' * dx'), ('offset.Y', Y + ' * dy'))
+    return t
+
+def tail(E):
+    return '\t\t\t\tuvs.Add(Vector2(u, v));\n' if E else '\t\t\t\tuvs.Add(uv);\n'
+
+FORMS = {}
+for A, B, C, D, E in [(0,0,0,1,0)]:
+    pp = []
+    m = mid(A, B, C)
+    if m != MID: pp.append((MID, m))
+    l = loop(D, E)
+    if E: pp.append((LOOP + '\t\t\t\tuvs.Add(uv);\n', l + tail(E)))
+    elif l != LOOP: pp.append((LOOP, l))
+    if B: pp.append(('\tsurface->Copy(0, 0, clip0[0], clip0[1], w, h, back_buffer);\n', '\tsurface->Copy(0, 0, cx0, cy0, w, h, back_buffer);\n'))
+    if C: pp.append((DIST, rp(DIST, ('scale.X', 'su'), ('scale.Y', 'sv'))))
+    FORMS[f'A{A}B{B}C{C}D{D}E{E}'] = pp
+# ---- lab2
+# FO2 lab 2: spellings of the grid loop's offset that keep it in memory (lab-only SNAPSHOT_SAY stand-in)
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+SUBST = [('\t\tint dead = indices.Count();', '\t\tSNAPSHOT_SAY(("x\\n"));\n\t\tint dead = indices.Count();')]
+T = '\t\t\t\t'
+UV = T + 'Vector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));\n'
+OFF = T + 'Vector2 offset(uv.X * dx, uv.Y * dy);\n'
+ADD = T + 'verts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));\n'
+IJ = '\t\tint i, j;\n'
+LOOPJ = '\t\tfor (j = 0; j < ny; j++) {\n'
+FORMS = {
+    'o_eqctor': [(OFF, T + 'Vector2 offset = Vector2(uv.X * dx, uv.Y * dy);\n')],
+    'o_v3': [(OFF, T + 'Vector3 offset(uv.X * dx, uv.Y * dy, 0.0f);\n')],
+    'o_v3_add': [(OFF, T + 'Vector3 offset(uv.X * dx, uv.Y * dy, 0.0f);\n'), (ADD, T + 'verts.Add(screen0 + offset);\n')],
+    'o_v3_sum': [(OFF, T + 'Vector3 offset(uv.X * dx, uv.Y * dy, 0.0f);\n'), (ADD, T + 'Vector3 v = screen0 + offset;\n' + T + 'verts.Add(v);\n')],
+    'o_top_set': [(IJ, IJ + '\t\tVector2 offset;\n'), (OFF, T + 'offset.Set(uv.X * dx, uv.Y * dy);\n')],
+    'o_top_asg': [(IJ, IJ + '\t\tVector2 offset;\n'), (OFF, T + 'offset = Vector2(uv.X * dx, uv.Y * dy);\n')],
+    'o_top_xy': [(IJ, IJ + '\t\tVector2 offset;\n'), (OFF, T + 'offset.X = uv.X * dx;\n' + T + 'offset.Y = uv.Y * dy;\n')],
+    'o_jscope_set': [(LOOPJ, LOOPJ + '\t\t\tVector2 offset;\n'), (OFF, T + 'offset.Set(uv.X * dx, uv.Y * dy);\n')],
+    'o_arr': [(OFF, T + 'float offset[2];\n' + T + 'offset[0] = uv.X * dx;\n' + T + 'offset[1] = uv.Y * dy;\n'),
+              (ADD, T + 'verts.Add(Vector3(screen0.X + offset[0], screen0.Y + offset[1], screen0.Z));\n')],
+    'o_copy': [(OFF, T + 'Vector2 offset(uv);\n' + T + 'offset.X *= dx;\n' + T + 'offset.Y *= dy;\n')],
+    'o_dxdy': [(OFF, T + 'Vector2 offset(dx, dy);\n' + T + 'offset.X *= uv.X;\n' + T + 'offset.Y *= uv.Y;\n')],
+    'o_v3pos': [(OFF, ''), (ADD, T + 'Vector3 pos(screen0.X + uv.X * dx, screen0.Y + uv.Y * dy, screen0.Z);\n' + T + 'verts.Add(pos);\n')],
+    'o_v3pos2': [(ADD, T + 'Vector3 pos(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z);\n' + T + 'verts.Add(pos);\n')],
+    'o_v3pos3': [(ADD, T + 'Vector3 pos = screen0;\n' + T + 'pos.X += offset.X;\n' + T + 'pos.Y += offset.Y;\n' + T + 'verts.Add(pos);\n')],
+    'o_uvtop': [(IJ, IJ + '\t\tVector2 uv, offset;\n'), (UV, T + 'uv.Set(i / (nx - 1.0f), j / (ny - 1.0f));\n'), (OFF, T + 'offset.Set(uv.X * dx, uv.Y * dy);\n')],
+    'o_uvtop2': [(IJ, IJ + '\t\tVector2 uv;\n'), (UV, T + 'uv.Set(i / (nx - 1.0f), j / (ny - 1.0f));\n')],
+    'o_mul': [(OFF, T + 'Vector2 offset = Vector2(uv.X * dx, uv.Y * dy);\n')],
+    'o_scale': [(OFF, T + 'Vector2 offset = uv;\n' + T + 'offset.Scale(dx, dy);\n')],
+}
+# ---- v1
+HYPOTHESIS = ('0x9961E0 slots: the grid offset is a Vector3 (Z 0) added to screen0: lab 347 -> 23 raw rows (all relocation '
+              'masking), 1561 insns; the client stores offset.Y at [esp+0x28] and copies screen0.Z without an add')
+FILE = 'ww3d2/unknown_distortion.cpp'
+SYMBOL = ''
+ADDRESS = 0x9961E0
+import os
+_W = r'C:\EnBDevelopment\EnB\.work\wt\FO2'
+_s = open(os.path.join(_W, FILE), encoding='latin-1').read().replace('\r\n', '\n')
+_a = _s.index('void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)\n{')
+_e = _s.index('\n}\n', _a) + 3
+BODY = _s[_a:_e]
+def rep(b, *pairs):
+    for old, new in pairs:
+        assert b.count(old) == 1, old
+        b = b.replace(old, new)
+    return b
+T = '\t\t\t\t'
+OFF = T + 'Vector2 offset(uv.X * dx, uv.Y * dy);\n'
+ADD = T + 'verts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));\n'
+FORMS = {
+    'v3_add': rep(BODY, (OFF, T + 'Vector3 offset(uv.X * dx, uv.Y * dy, 0.0f);\n'), (ADD, T + 'verts.Add(screen0 + offset);\n')),
+    'v3': rep(BODY, (OFF, T + 'Vector3 offset(uv.X * dx, uv.Y * dy, 0.0f);\n')),
+}
