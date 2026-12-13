@@ -60,8 +60,8 @@ public:
 
 	virtual void Process();								// 0x44F2F0 (node slot +0x04)
 	virtual bool Test(PxObject *object) = 0;			// node slot +0x08  // NAME 2: what Process asks
-	virtual void On_Enter(PxObject *object);				// 0x44F370 (PX_EVENT_ENTER)	// NAME 5 thunk probable; was Enter: what it reports
-	virtual void On_Exit(PxObject *object);				// 0x44F3A0 (PX_EVENT_EXIT)  // NAME 5 thunk probable [object 1] ; was Exit
+	protected: virtual void On_Enter(PxObject *object); public:				// 0x44F370 (PX_EVENT_ENTER)	// NAME 5 thunk probable; was Enter: what it reports
+	protected: virtual void On_Exit(PxObject *object); public:				// 0x44F3A0 (PX_EVENT_EXIT)  // NAME 5 thunk probable [object 1] ; was Exit
 
 	void Overlap(PxBox *box, bool enter);				// 0x44E470 (no caller; PxAccurateBox's On_Enter / On_Exit inline it)  // NAME 1 [box, enter]: what it does
 	void Tight_Enter(PxObject *object);					// 0x44E780 (no caller; a box with Self bit 2, a wrapper's tight box)  // NAME 1: what it does

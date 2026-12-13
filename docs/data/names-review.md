@@ -8947,7 +8947,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B2F20` | `app/client/ui_manu.h:104` | neutral |
 | 1 | `Unknown_5B3260` | `app/client/ui_manu.h:105` | neutral: (D10); not testable against the thunk order (the class has no anchor) |
 | 1 | `list` | `app/client/ui_manu.h:105` | neutral: parameter of Unknown_5B3260 |
-| 1 | `force` | `app/client/ui_manu.h:106` | neutral: parameter of Redraw_Previous_Attempts |
+| 1 | `force` | `app/client/ui_manu.h:106` | neutral: parameter of listed |
 | 1 | `all` | `app/client/ui_manu.h:107` | neutral: parameter of Show_Previous_Attempts |
 | 1 | `Unknown_5B3850` | `app/client/ui_manu.h:108` | neutral |
 | 1 | `Unknown_5B5320` | `app/client/ui_manu.h:109` | neutral |
@@ -15339,7 +15339,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `px_callback_accurate.h` | `app/shared/px_callback_accurate.h:13` | provisional header name (px_callback_accurate.cpp's) |
 | 1 | `PxAccurateOverlapStruct` | `app/shared/px_callback_accurate.h:32` | Overlaps' value (the overlap handling 0x44E470-0x44F200) |
 | 1 | `State` | `app/shared/px_callback_accurate.h:36` | what it holds |
-| 1 | `object` | `app/shared/px_callback_accurate.h:64` | neutral: parameter of On_Exit |
+| 1 | `object` | `app/shared/px_callback_accurate.h:64` | neutral: parameter of PX_EVENT_EXIT |
 | 1 | `box` | `app/shared/px_callback_accurate.h:66` | what it does |
 | 1 | `enter` | `app/shared/px_callback_accurate.h:66` | what it does |
 | 1 | `Tight_Enter` | `app/shared/px_callback_accurate.h:67` | what it does |
@@ -36674,7 +36674,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `DynamicWindowMultiLineTextClass::Remove_All` | `app/client/dynamic_window_multi_line_text.cpp:272` |
 | probable | `ENBAssetManager::Remove_Textures` | `app/shared/enbassetmgr.cpp:644` |
 | probable | `Enable_Buttons` | `app/client/ui_login.h:28` |
-| probable | `Enable_Filter_Buttons` | `app/client/ui_manu.h:127` |
 | probable | `Encode` | `app/common/unknown_navlist.h:37` |
 | probable | `Encode` | `app/packets/pkgloballock.h:46` |
 | probable | `Encode` | `app/packets/pkgroupserver.h:90` |
@@ -37004,8 +37003,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `On_Destroy_Gadget` | `app/client/tooltip.h:40` |
 | probable | `On_Detach` | `app/client/co.h:94` |
 | probable | `On_Encode` | `app/shared/auxdata/delta.h:96` |
-| probable | `On_Enter` | `app/shared/px_callback_accurate.h:63` |
-| probable | `On_Exit` | `app/shared/px_callback_accurate.h:64` |
 | probable | `On_Frame_Update` | `app/audio/soundlib.h:59` |
 | probable | `On_Invalidate` | `app/shared/auxdata/delta.h:99` |
 | probable | `On_Validate` | `app/shared/auxdata/delta.h:98` |
@@ -37016,6 +37013,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `OrbitalManagerClass` | `app/shared/orbitalmanager.h:38` |
 | probable | `OrbitalManagerViewInterfaceClass` | `app/shared/orbitalmanager.h:25` |
 | probable | `PIPSceneGadget` | `app/client/gd_pip_scene.h:29` |
+| probable | `PX_EVENT_ENTER` | `app/shared/px_callback_accurate.h:63` |
+| probable | `PX_EVENT_EXIT` | `app/shared/px_callback_accurate.h:64` |
 | probable | `PaletteManagerClass` | `app/common/pal_mgr.h:24` |
 | probable | `Peek_Client` | `app/client/co_data.h:41` |
 | probable | `Peek_Client_Object` | `app/client/co_data.h:38` |
@@ -37094,7 +37093,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Recolor_Vertex_Material` | `app/shared/enbassetmgr.h:32` |
 | probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:33` |
 | probable | `Redirect_To` | `app/client/tasks/tsk_game.h:54` |
-| probable | `Redraw_Previous_Attempts` | `app/client/ui_manu.h:106` |
 | probable | `Refresh` | `app/client/gd_slider.h:40` |
 | probable | `Refresh_Database` | `app/shared/spln_db.h:111` |
 | probable | `Refresh_Verb` | `app/client/ui_verb.h:57` |
@@ -37419,6 +37417,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `lines` | `app/client/ui_chat_window.h:65` |
 | probable | `list` | `app/client/ui_gm_edit_inv.h:38` |
 | probable | `list` | `app/client/ui_gm_view_missions.h:36` |
+| probable | `listed` | `app/client/ui_manu.h:106` |
 | probable | `lit` | `app/client/ui_avsel.h:77` |
 | probable | `lit` | `app/client/ui_gm_edit_inv.h:34` |
 | probable | `lit` | `app/client/ui_gm_view_missions.h:32` |
@@ -37444,6 +37443,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `pages` | `app/client/ui_chat_window.h:66` |
 | probable | `parent` | `app/client/co_subtypes.h:78` |
 | probable | `parent` | `app/client/co_subtypes.h:79` |
+| probable | `pending` | `app/client/ui_manu.h:127` |
 | probable | `pipes` | `app/common/memconn.h:59` |
 | probable | `played` | `app/client/eff_o.h:71` |
 | probable | `public:` | `app/client/co.h:237` |
