@@ -285,11 +285,11 @@ inline void JPEGWriterClass::Write_DC(int component, const short * block, short 
 }
 
 
-// NOT EXACT 0x9E3BD0: register (the outer loop bound: the client counts blocks_y - 1 from a copy, lea eax, [esi-1], ours decrements esi; the row / column pointer slots swapped; attempts.py show 0x9E3BD0)
+// NOT EXACT 0x9E3BD0: register, residue 2/13, 739/738 bytes (752-byte slot; short blocks_y gives the client's separate count register eax with one extra movsx; row / column pointer slots swapped; attempts.py show 0x9E3BD0)
 void JPEGWriterClass::Encode_Component(int component, const unsigned char * pixels, int width, int height, int pitch)
 {
 	int blocks_x = width / 8 + 1;
-	int blocks_y = height / 8 + 1;
+	short blocks_y = height / 8 + 1;
 	short last_dc = 0;
 	JPEGBitBufferClass bits;
 
