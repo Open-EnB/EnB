@@ -1223,7 +1223,7 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	
 		case OBJECT_TYPE_PLANET:
 			return new PlanetAuxDataClass(unknown);
 		case OBJECT_TYPE_STARBASE:
-			return new DeltaStarbaseClass(unknown);
+			return new StarBaseAuxDataClass(unknown);
 		case OBJECT_TYPE_LIGHT:
 			return new LightAuxDataClass(unknown);
 		case OBJECT_TYPE_RESOURCE:

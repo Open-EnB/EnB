@@ -20,10 +20,10 @@
 
 // vtable 0xB00838
 // NAME 2 d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order))
-class DeltaStarbaseClass : public AuxDataClass
+class StarBaseAuxDataClass : public AuxDataClass	// NAME 5 thunk confirmed: class-renames.tsv keep (3 of 3 slots, 3.5e-7 alone); was DeltaStarbaseClass
 {
 public:
-	DeltaStarbaseClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
+	StarBaseAuxDataClass(int unknown) :	// NAME 2 d24 [unknown 1]: the class's (the client's root string); the base's argument
 		AuxDataClass(unknown, "Starbase"),
 		Name("Name", "")
 	{

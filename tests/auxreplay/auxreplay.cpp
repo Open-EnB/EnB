@@ -156,7 +156,7 @@ static AuxDataClass *Create(int type, const char **name)
 			return new Tracked<GateAuxDataClass>(0);
 		case 12:
 			*name = "Starbase";
-			return new Tracked<DeltaStarbaseClass>(0);
+			return new Tracked<StarBaseAuxDataClass>(0);
 		case 25:
 			*name = "Hulk";
 			return new Tracked<HulkAuxDataClass>(0);
