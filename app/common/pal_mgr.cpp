@@ -8,21 +8,21 @@
 #include "..\..\wwlib\targa.h"
 #include "..\shared\g_assert.h"
 
-struct PaletteImageClass {	// NAME 3 agree qwen+sonnet; was Unknown848450Struct: neutral (D10): palette image width, height and BGR pixel buffer
+struct ImageStruct {  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 4 of 5 slots, 4e-6 expected false; was PaletteImageClass
 	int Width;					// NAME 3 agree qwen+sonnet: what it holds
 	int Height;					// NAME 3 agree qwen+sonnet: what it holds
 	unsigned char *Data;		// NAME 2: what it holds
 
-	PaletteImageClass(int width, int height) : Width(width), Height(height), Data(NULL)
+	ImageStruct(int width, int height) : Width(width), Height(height), Data(NULL)
 	{
 		Data = new unsigned char[Width * Height * 3];
 	}
 };
 
-std::vector<PaletteImageClass *> PaletteManagerClass::Public_Palettes;  // NAME 2 builder: palette_public.ini's PAL%02d images
-std::vector<PaletteImageClass *> PaletteManagerClass::Secret_Palettes;  // NAME 2 builder: palette_secret.ini's PAL%02d images
+std::vector<ImageStruct *> PaletteManagerClass::Public_Palettes;  // NAME 2 builder: palette_public.ini's PAL%02d images
+std::vector<ImageStruct *> PaletteManagerClass::Secret_Palettes;  // NAME 2 builder: palette_secret.ini's PAL%02d images
 
-static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes);	// NAME 3 agree qwen+sonnet; was Unknown_848450: neutral (D10)
+static void Load_Palette_Image(const char *filename, std::vector<ImageStruct *> &palettes);	// NAME 3 agree qwen+sonnet; was Unknown_848450: neutral (D10)
 
 void PaletteManagerClass::Init(void)
 {
@@ -61,7 +61,7 @@ void PaletteManagerClass::Init(void)
 
 
 
-static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes)
+static void Load_Palette_Image(const char *filename, std::vector<ImageStruct *> &palettes)
 {
 	Targa targa;
 
@@ -69,7 +69,7 @@ static void Load_Palette_Image(const char *filename, std::vector<PaletteImageCla
 	FAIL_IF(TARGA_ERROR_HANDLER(targa.Load(filename, TGAF_IMAGE, false),filename)) return;
 	FAIL_IF(targa.Header.PixelDepth != 24) return;
 	targa.YFlip();
-	PaletteImageClass *image = new PaletteImageClass(targa.Header.Width, targa.Header.Height);
+	ImageStruct *image = new ImageStruct(targa.Header.Width, targa.Header.Height);
 
 	FAIL_IF(!image) return;
 	memcpy(image->Data, targa.GetImage(), targa.Header.Width * targa.Header.Height * 3);
@@ -82,7 +82,7 @@ void PaletteManagerClass::Shutdown(void)
 	Secret_Palettes.clear();
 }
 
-static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, Vector3 *rgb)	// NAME 2 builder [pal 2, u 2, v 2, rgb 2]: what it does (was a 3 agree qwen+sonnet)
+static inline void Sample_Palette(ImageStruct *pal, float u, float v, Vector3 *rgb)	// NAME 2 builder [pal 2, u 2, v 2, rgb 2]: what it does (was a 3 agree qwen+sonnet)
 {
 	int x = (int)(pal->Width * u);
 	int y = (int)(pal->Height * v);
@@ -152,6 +152,6 @@ void PaletteManagerClass::Sample_Secret_Palette(int palette, float u, float v, V
 **	- 0x848810: PaletteManagerClass::Shutdown (clears Public_Palettes and Secret_Palettes).
 **	- 0x8488A0 / 0x848A10: Unknown_8488A0 / Unknown_848A10 (sample RGB from Public_Palettes /
 **	  Secret_Palettes; asserts on lines 130-132, 139-141).
-**	- 0x848B80, 0x848BB0, 0x848BD0, 0x848C10, 0x848C50: std::vector<PaletteImageClass *>
+**	- 0x848B80, 0x848BB0, 0x848BD0, 0x848C10, 0x848C50: std::vector<ImageStruct *>
 **	  instantiations (size, _Destroy, _Ucopy, _Ufill, std::_Construct).
 */
