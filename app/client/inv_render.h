@@ -28,7 +28,7 @@ class SlotDataInterface;
 class InventoryRenderClass : public SlotDataRenderClass  // NAME 5 thunk confirmed
 {
 public:
-	protected: InventoryRenderClass(bool arg); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); friend void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item); public:	// 0x68BF10  // NAME 5 thunk confirmed [arg 1 neutral]: protected constructor (IAE), the factory 0x6A90A0 a friend; Unknown_Refresh (Update_Render's helper, marked in inv_render.cpp) a friend for the protected Set_Count
+	protected: InventoryRenderClass(bool arg); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); public:	// 0x68BF10  // NAME 5 thunk confirmed [InventoryRenderClass, arg 1 neutral]: protected constructor (IAE), the factory 0x6A90A0 a friend
 	virtual ~InventoryRenderClass();												// +0x04 0x68C190 (deleting 0x68C160)
 	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5 thunk confirmed [sd 1, robj 2]
 	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
@@ -42,7 +42,7 @@ public:
 	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 2 builder: the assert '!Peek_Inv_Data()->Get_Client()'
 	void Set_Level(int value);											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
-	protected: void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj); friend void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable); public:	// 0x68EAE0 (onto or off the container; protected, with Set_Cannot_Use_Indicator a friend)  // NAME 5 thunk probable [on 1, robj 1]; was Unknown_68EAE0
+	protected: void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj); public:	// 0x68EAE0 (onto or off the container)  // NAME 5 thunk probable [Set_Indicator, on 1, robj 1]; was Unknown_68EAE0
 	void Unknown_68EB10(ItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
 
 	FontSys *LevelFont;														// +0x2C ('INVENTORY_LEVEL')  // NAME 3 agree qwen+sonnet; was LevelText: its string template

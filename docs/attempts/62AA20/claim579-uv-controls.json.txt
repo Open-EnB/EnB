@@ -1,0 +1,61 @@
+{
+  "address": "0x62AA20",
+  "basis": "Each patch applies independently to the submitted files. Build the named translation unit with stock VC6 SP4. Raw and stack-masked instruction differences compare with the retail address.",
+  "sha256": {
+    "app/client/unknown_62a7c0.cpp": "bf676f37c23ada8e9f626450f850a6ad40b724fc2c5c1a241762cfa7ac6bd9b1"
+  },
+  "submitted": {
+    "raw": 0,
+    "masked": 0
+  },
+  "controls": [
+    {
+      "test": "Keep the helper and casts, expand the named third at every use.",
+      "raw": 18,
+      "masked": 18,
+      "edits": [
+        {
+          "file": "app/client/unknown_62a7c0.cpp",
+          "sha256": "5bc456b50bed69429b00d71c0150a085324f1f5074ec7be5e072bacc21c3b425",
+          "patch": "--- a/app/client/unknown_62a7c0.cpp\n+++ b/app/client/unknown_62a7c0.cpp\n@@ -70,8 +70,7 @@\n {\n \tif (percent != Percent) {\n-\t\tconst float third = 1.0f / 3.0f;\t// NAME 2 builder: the fraction of the shield shown by each mesh\n-\t\tSet_Shield_Fill(Shield[2], (float)(WWMath::Clamp(percent, 0.0f, third) / third));\n-\t\tSet_Shield_Fill(Shield[1], (float)((WWMath::Clamp(percent, third, 2.0f / 3.0f) - third) / third));\n-\t\tSet_Shield_Fill(Shield[0], (float)((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / third));\n+\t\tSet_Shield_Fill(Shield[2], (float)(WWMath::Clamp(percent, 0.0f, (1.0f / 3.0f)) / (1.0f / 3.0f)));\n+\t\tSet_Shield_Fill(Shield[1], (float)((WWMath::Clamp(percent, (1.0f / 3.0f), 2.0f / 3.0f) - (1.0f / 3.0f)) / (1.0f / 3.0f)));\n+\t\tSet_Shield_Fill(Shield[0], (float)((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / (1.0f / 3.0f)));\n \t\tPercent = percent;\n \t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Remove the three casts. Set_Object matches, while 0x62ADE0 and 0x62AAE0 lose their two separate multiplies on all three meshes.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/unknown_62a7c0.cpp",
+          "sha256": "b9140cdf0f2e0ac2d38893934fe8a023fe701a814279a27ab85ba9eca26d433d",
+          "patch": "--- a/app/client/unknown_62a7c0.cpp\n+++ b/app/client/unknown_62a7c0.cpp\n@@ -71,7 +71,7 @@\n \tif (percent != Percent) {\n \t\tconst float third = 1.0f / 3.0f;\t// NAME 2 builder: the fraction of the shield shown by each mesh\n-\t\tSet_Shield_Fill(Shield[2], (float)(WWMath::Clamp(percent, 0.0f, third) / third));\n-\t\tSet_Shield_Fill(Shield[1], (float)((WWMath::Clamp(percent, third, 2.0f / 3.0f) - third) / third));\n-\t\tSet_Shield_Fill(Shield[0], (float)((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / third));\n+\t\tSet_Shield_Fill(Shield[2], WWMath::Clamp(percent, 0.0f, third) / third);\n+\t\tSet_Shield_Fill(Shield[1], (WWMath::Clamp(percent, third, 2.0f / 3.0f) - third) / third);\n+\t\tSet_Shield_Fill(Shield[0], (WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / third);\n \t\tPercent = percent;\n \t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Keep the named third and all casts with direct UV updates.",
+      "raw": 34,
+      "masked": 34,
+      "edits": [
+        {
+          "file": "app/client/unknown_62a7c0.cpp",
+          "sha256": "07dab2b2219d585340d13c839944598d88fc1d1582cc0e1e8873068afda0c9b2",
+          "patch": "--- a/app/client/unknown_62a7c0.cpp\n+++ b/app/client/unknown_62a7c0.cpp\n@@ -71,7 +71,7 @@\n \tif (percent != Percent) {\n \t\tconst float third = 1.0f / 3.0f;\t// NAME 2 builder: the fraction of the shield shown by each mesh\n-\t\tSet_Shield_Fill(Shield[2], (float)(WWMath::Clamp(percent, 0.0f, third) / third));\n-\t\tSet_Shield_Fill(Shield[1], (float)((WWMath::Clamp(percent, third, 2.0f / 3.0f) - third) / third));\n-\t\tSet_Shield_Fill(Shield[0], (float)((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / third));\n+\t\tShield[2]->Set_UV_Offset(Vector2(0.0f, -0.71f * (float)(WWMath::Clamp(percent, 0.0f, third) / third) - 0.29f));\n+\t\tShield[1]->Set_UV_Offset(Vector2(0.0f, -0.71f * (float)((WWMath::Clamp(percent, third, 2.0f / 3.0f) - third) / third) - 0.29f));\n+\t\tShield[0]->Set_UV_Offset(Vector2(0.0f, -0.71f * (float)((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / third) - 0.29f));\n \t\tPercent = percent;\n \t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Control with original unit source at 6f3d18b05.",
+      "raw": 18,
+      "masked": 18,
+      "edits": [
+        {
+          "file": "app/client/unknown_62a7c0.cpp",
+          "sha256": "08f17d701d6e310cc155e19148e0a0c9c745521ff2bf284a0eecca351230b60a",
+          "patch": "--- a/app/client/unknown_62a7c0.cpp\n+++ b/app/client/unknown_62a7c0.cpp\n@@ -41,5 +41,5 @@\n \n // @0x62AA20\n-// DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n+// NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n void ShieldGadgetClass::Set_Object(ClientObjectClass *object)\n {\n@@ -70,8 +70,7 @@\n {\n \tif (percent != Percent) {\n-\t\tconst float third = 1.0f / 3.0f;\t// NAME 2 builder: the fraction of the shield shown by each mesh\n-\t\tSet_Shield_Fill(Shield[2], (float)(WWMath::Clamp(percent, 0.0f, third) / third));\n-\t\tSet_Shield_Fill(Shield[1], (float)((WWMath::Clamp(percent, third, 2.0f / 3.0f) - third) / third));\n-\t\tSet_Shield_Fill(Shield[0], (float)((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / third));\n+\t\tShield[2]->Set_UV_Offset(Vector2(0.0f, -0.71f * (WWMath::Clamp(percent, 0.0f, 1.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));\n+\t\tShield[1]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 1.0f / 3.0f, 2.0f / 3.0f) - 1.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));\n+\t\tShield[0]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));\n \t\tPercent = percent;\n \t}\n@@ -92,10 +91,11 @@\n ** - Each shield shows a third: shield03 (+0x0C) 0 to 1/3, shield02 1/3 to 2/3, shield01 2/3 to 1, each its third times 3\n **   as a V offset from -0.29 (empty) to -1.0 (full).\n-** - VC6 inlines 0x62ADE0 into 0x62AA20 and 0x62AAE0. The named third and Set_Shield_Fill give 0x62AA20 one\n-**   folded -0.29f (fld 0xAF7AD4, fst / fstp). Casting each fraction to float keeps the two multiplies in\n-**   0x62AAE0 and 0x62ADE0 (the reciprocal 3.0f at 0xAF7AE4, then -0.71f).\n+** - The offset's form: -0.71f * (third / (1.0f / 3.0f)) - 0.29f keeps the client's two multiplies (fmul 3.0 by the reciprocal's own copy 0xAF7AE4, fmul -0.71);\n+**   third * 3.0f * -0.71f (or 3.0 as a double) has VC6 fold the constants into one. 0x62ADE0 is defined last (the\n+**   client's order); VC6 still inlines it into 0x62AA20 (with 0) and 0x62AAE0.\n ** - 0x62AFA0 (after an int3 run, before the guarded initialiser 0x62AFF0; no caller or reference): one shield's V\n **   offset, -0.71 * fill - 0.29 with the file's literals 0xAF7ADC / 0xAF7AE0; 'ret 8' with ecx unused: a member\n **   that does not read this (interim placement in this file, D137).\n-**   Its offset calculation occurs three times in both nonconstant paths.\n+** - NOT EXACT: 0x62AA20 (0x62ADE0 inlined with 0.0f; the client keeps the folded -0.29f in one float temporary, ours\n+**   stores immediates; tried a local offset, a float-returning helper: both exact elsewhere, no change here).\n */\n"
+        }
+      ]
+    }
+  ]
+}

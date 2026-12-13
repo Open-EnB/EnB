@@ -40,7 +40,7 @@ static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 3 agree qwen+sonnet
 	" ", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"
 };
 
-static DurationClass _Unknown_BE6588(3);	// 0xBE6588 ($E 0x68C130)  // NAME 1: neutral (D10)
+static SecondsClass RefreshInterval(3);	// 0xBE6588 ($E 0x68C130)  // NAME 2 builder; was _Unknown_BE6588: added to the current time at 0x68C9AD
 
 class ItemPropertyVisitorBaseClass	// NAME 3 agree qwen+sonnet; was Unknown68C5D0Class: neutral (D10): table 0xAFCC74, the visitor with empty slots
 {
@@ -139,8 +139,8 @@ void Unknown68C5A0Class::Clear()
 {
 	Usable = true;
 }
-inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
-inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
+
+
 
 
 
@@ -175,17 +175,17 @@ void Unknown68C5A0Class::Visit(ClientItemSpecialProperty *property)	// NAME 1 ne
 	if (!usable) Usable = usable;
 }
 
-// NOT EXACT: 0x68C6B0, masked residue 8 (was 27): Get_Roman_Numeral and 0x68EAE0 out of line as the client's through the two layers and one dead read (D272); left: the client releases inv_data through lea ecx,[eax+0x18] and loads level after the release
+
 // 0x68C6B0
 void InventoryRenderClass::Update_Render(bool force)
 {
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
 	SpaceClientClass *space_client = Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
 	int slot = Get_Slot();
-	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now]: neutral
-	bool usable = true;
+	int count = 0;	// NAME 2 builder: the stack count
+	bool usable = true;	// NAME 2 builder: the visitor result
 	ItemTemplateClass *item = 0;	// NAME 3 agree qwen+sonnet
-	int level = 0;
+	int level = 0;	// NAME 2 builder: the item's tech level
 	if (slot != -1) {
 		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 		item = data->Get_Item(slot, false);
@@ -208,22 +208,22 @@ void InventoryRenderClass::Update_Render(bool force)
 					force = true;
 				}
 			}
-			int item_level = item->TechLevel;	// NAME 2 builder
-			DurationClass now(space_client->CurrentTime);  // NAME 2 builder
-			if (force || NextRefreshTime.Time > now.Time) {
+			level = item->TechLevel;
+
+			DurationClass now = space_client->Get_Time();  // NAME 2 builder
+			if (force || NextRefreshTime > now) {
 				RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());	// NAME 2 builder: the inventory data, held for the usable test
 				usable = Unknown_68C3E0(space_client, item, inv_data, slot);
-				NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;
-				level = item_level;
+				NextRefreshTime = now + RefreshInterval;
 			}
-
 		}
 	}
+
 	if (force) {
-		Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();	// device (D302): dead read, holds near miss 0x68C6B0 (res 8; 18 without it: Set_Indicator 0x68EAE0 inlines; N5 2026-12-05)
-
-
-
+		Set_Level(level);
+		Set_Count(count);
+		Set_Indicator(!usable, CannotUseIndicator);
+		Unknown_68EB10(item);
 	}
 
 	SlotDataRenderClass::Update_Render(force);
@@ -1118,6 +1118,9 @@ const char *Get_Roman_Numeral(int value)
 **	Unknown38 and Unknown78 are DurationClass: as a __int64 member 0x68BF10's store hoists; Unknown78 at +0x78 keeps +0x74's store in order at 0x68DC20.
 **	0x68C3E0 has no caller: 0x68C6B0 inlines it. ItemPropertyVisitorBaseClass: the visitor's table 0xAFCC74 has empty slots, 0xAEE6DC's forward; its
 **	declared base (D137) is not ClientItemPropertyVisitorClass, whose table 0x68C5A0 does not store: hence the cast in Route.
+**	0x68C6B0 adds a three-second interval to Get_Time(). The multiply by 1000 at 0x68C9C5 is the seconds conversion.
+**	The level is read once at 0x68C8CD and reloaded after the release at 0x68CA00. On a failed timer test both
+**	branches bypass that reload and the force block. Get_Roman_Numeral and Set_Indicator stay out of line.
 **	Accessors matter here: VC6's inline budget in the long functions moved to the client's only with Get_Slot, Get_Type, Get_Name (0x68CCC0)
 **	and Get_Filter (0x68EB10, exact): without them the early compares and appends inline where the client calls them.
 **	The statics with the empty destructors 0x68EAC0, 0x68FA10: ZeroDurationClass. 0x68FAA0 and 0x68FAE0 are another header's initialisers, not rebuilt

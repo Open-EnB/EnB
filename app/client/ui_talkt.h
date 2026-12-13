@@ -70,8 +70,8 @@ public:
 	RefCountPtr<DynamicWindowClass> Unknown168;	// +0x168 ('TALK_TREE_WINDOW')
 	bool Unknown16C[5];							// +0x16C: the answer was cut, by answer
 	int Unknown174;								// +0x174: the answer shown in +0x168, -1 for none
-	int Unknown178;								// +0x178
-	int Unknown17C;								// +0x17C
+	Vector2 Unknown178;							// +0x178, +0x17C  // NAME 1 neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found
+	// Inferred from the store order. 0x64E7A0 uses a separate Vector2 to center the window at +0x168.
 };
 
 #endif

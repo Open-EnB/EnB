@@ -744,17 +744,17 @@ void PDAInterface::Unknown_695F40()
 	}
 }
 
-// 0x695FE0 (NOT EXACT: block order (the client puts the off branch's own return first: 0.59))
+// 0x695FE0
 void PDAInterface::Unknown_695FE0(bool on)
 {
 	if (UnknownBC != on) {
 		UnknownBC = on;
-		if (!on) {
-			Unknown_695F40();
+		if (!on) Unknown_695F40();
+		if (on) {
+			Activate();
+		} else {
 			Deactivate();
-			return;
 		}
-		Activate();
 	}
 }
 

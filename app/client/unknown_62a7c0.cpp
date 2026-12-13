@@ -40,7 +40,7 @@ ShieldGadgetClass::~ShieldGadgetClass()
 }
 
 // @0x62AA20
-// NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void ShieldGadgetClass::Set_Object(ClientObjectClass *object)
 {
 	if (object != Object) {
@@ -69,9 +69,10 @@ void ShieldGadgetClass::Unknown_00()
 void ShieldGadgetClass::Unknown_62ADE0(float percent)
 {
 	if (percent != Percent) {
-		Shield[2]->Set_UV_Offset(Vector2(0.0f, -0.71f * (WWMath::Clamp(percent, 0.0f, 1.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));
-		Shield[1]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 1.0f / 3.0f, 2.0f / 3.0f) - 1.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));
-		Shield[0]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / (1.0f / 3.0f)) - 0.29f));
+		const float third = 1.0f / 3.0f;	// NAME 2 builder: the fraction of the shield shown by each mesh
+		Set_Shield_Fill(Shield[2], (float)(WWMath::Clamp(percent, 0.0f, third) / third));
+		Set_Shield_Fill(Shield[1], (float)((WWMath::Clamp(percent, third, 2.0f / 3.0f) - third) / third));
+		Set_Shield_Fill(Shield[0], (float)((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) / third));
 		Percent = percent;
 	}
 }
@@ -90,12 +91,11 @@ void ShieldGadgetClass::Set_Shield_Fill(UVControllerClass *shield, float fill)
 **   'shield03' of a model scrolled by UVControllerClass (uvcontrl.cpp) after the object's ShieldPercent.
 ** - Each shield shows a third: shield03 (+0x0C) 0 to 1/3, shield02 1/3 to 2/3, shield01 2/3 to 1, each its third times 3
 **   as a V offset from -0.29 (empty) to -1.0 (full).
-** - The offset's form: -0.71f * (third / (1.0f / 3.0f)) - 0.29f keeps the client's two multiplies (fmul 3.0 by the reciprocal's own copy 0xAF7AE4, fmul -0.71);
-**   third * 3.0f * -0.71f (or 3.0 as a double) has VC6 fold the constants into one. 0x62ADE0 is defined last (the
-**   client's order); VC6 still inlines it into 0x62AA20 (with 0) and 0x62AAE0.
+** - VC6 inlines 0x62ADE0 into 0x62AA20 and 0x62AAE0. The named third and Set_Shield_Fill give 0x62AA20 one
+**   folded -0.29f (fld 0xAF7AD4, fst / fstp). Casting each fraction to float keeps the two multiplies in
+**   0x62AAE0 and 0x62ADE0 (the reciprocal 3.0f at 0xAF7AE4, then -0.71f).
 ** - 0x62AFA0 (after an int3 run, before the guarded initialiser 0x62AFF0; no caller or reference): one shield's V
 **   offset, -0.71 * fill - 0.29 with the file's literals 0xAF7ADC / 0xAF7AE0; 'ret 8' with ecx unused: a member
 **   that does not read this (interim placement in this file, D137).
-** - NOT EXACT: 0x62AA20 (0x62ADE0 inlined with 0.0f; the client keeps the folded -0.29f in one float temporary, ours
-**   stores immediates; tried a local offset, a float-returning helper: both exact elsewhere, no change here).
+**   Its offset calculation occurs three times in both nonconstant paths.
 */

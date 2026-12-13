@@ -1,0 +1,75 @@
+{
+  "address": "0x68C6B0",
+  "basis": "Each patch applies independently to the submitted files. Build the named translation unit with stock VC6 SP4. Raw and stack-masked instruction differences compare with the retail address.",
+  "sha256": {
+    "app/client/inv_render.cpp": "59b4c40b7fac7f0373e2cb5a6462f7f1999fca2ebe4c4462cbff241c5b879172",
+    "app/client/inv_render.h": "e7b337b1c8c414205196e53d176529baea0fe5a6ee63714cdfe698c1997dac6a",
+    "app/shared/duration.h": "416f78bc3d6cb016acbcee337dff5d2529e4694422a58eab5102bd7668393df4"
+  },
+  "submitted": {
+    "raw": 0,
+    "masked": 0
+  },
+  "controls": [
+    {
+      "test": "Copy the level while inv_data is live. This restores the original early reload and release mismatch.",
+      "raw": 8,
+      "masked": 8,
+      "edits": [
+        {
+          "file": "app/client/inv_render.cpp",
+          "sha256": "8af88d563e84c30d79f6e5df95818af59ec7ab1ad141e5c9174cdb5e212b16b0",
+          "patch": "--- a/app/client/inv_render.cpp\n+++ b/app/client/inv_render.cpp\n@@ -209,5 +209,5 @@\n \t\t\t\t}\n \t\t\t}\n-\t\t\tlevel = item->TechLevel;\n+\t\t\tint item_level = item->TechLevel;\n \n \t\t\tDurationClass now = space_client->Get_Time();  // NAME 2 builder\n@@ -215,5 +215,5 @@\n \t\t\t\tRefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());\t// NAME 2 builder: the inventory data, held for the usable test\n \t\t\t\tusable = Unknown_68C3E0(space_client, item, inv_data, slot);\n-\t\t\t\tNextRefreshTime = now + RefreshInterval;\n+\t\t\t\tNextRefreshTime = now + RefreshInterval; level = item_level;\n \t\t\t}\n \t\t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Copy the level after the refresh block. The instruction summary masks destinations. The low and high timer exits at 0x68C8F8 and 0x68C8EB now land at 0x68CA00 instead of 0x68CA76. This is not an exact match.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/inv_render.cpp",
+          "sha256": "139582430de2f35fa592de1de860becdcd5a9bace38b0233768ebfbb5064adb4",
+          "patch": "--- a/app/client/inv_render.cpp\n+++ b/app/client/inv_render.cpp\n@@ -209,5 +209,5 @@\n \t\t\t\t}\n \t\t\t}\n-\t\t\tlevel = item->TechLevel;\n+\t\t\tint item_level = item->TechLevel;\n \n \t\t\tDurationClass now = space_client->Get_Time();  // NAME 2 builder\n@@ -216,5 +216,5 @@\n \t\t\t\tusable = Unknown_68C3E0(space_client, item, inv_data, slot);\n \t\t\t\tNextRefreshTime = now + RefreshInterval;\n-\t\t\t}\n+\t\t\t} level = item_level;\n \t\t}\n \t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Expand the multiplication and sum directly in Update_Render.",
+      "raw": 90,
+      "masked": 66,
+      "edits": [
+        {
+          "file": "app/client/inv_render.cpp",
+          "sha256": "41d3e86a9d2486914ef9cbdeaf4ded107c6757d5468829bb4387e0ecf9412640",
+          "patch": "--- a/app/client/inv_render.cpp\n+++ b/app/client/inv_render.cpp\n@@ -215,5 +215,5 @@\n \t\t\t\tRefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());\t// NAME 2 builder: the inventory data, held for the usable test\n \t\t\t\tusable = Unknown_68C3E0(space_client, item, inv_data, slot);\n-\t\t\t\tNextRefreshTime = now + RefreshInterval;\n+\t\t\t\tNextRefreshTime = now.Time + RefreshInterval.Time * 1000;\n \t\t\t}\n \t\t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Keep the addition operator and convert the seconds explicitly as a scalar product.",
+      "raw": 124,
+      "masked": 105,
+      "edits": [
+        {
+          "file": "app/client/inv_render.cpp",
+          "sha256": "10cd477c81a8f536f8b9668d544ae8d7be71780c6d7d7252de521bf14383eb9f",
+          "patch": "--- a/app/client/inv_render.cpp\n+++ b/app/client/inv_render.cpp\n@@ -215,5 +215,5 @@\n \t\t\t\tRefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());\t// NAME 2 builder: the inventory data, held for the usable test\n \t\t\t\tusable = Unknown_68C3E0(space_client, item, inv_data, slot);\n-\t\t\t\tNextRefreshTime = now + RefreshInterval;\n+\t\t\t\tNextRefreshTime = now + DurationClass(RefreshInterval.Time * 1000);\n \t\t\t}\n \t\t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Delegate the conversion to the corresponding base template constructor.",
+      "raw": 90,
+      "masked": 67,
+      "edits": [
+        {
+          "file": "app/shared/duration.h",
+          "sha256": "08401c43b8b66f8a55453f3c3035fcebc835473247acd86d558a946f753555b7",
+          "patch": "--- a/app/shared/duration.h\n+++ b/app/shared/duration.h\n@@ -222,7 +222,5 @@\n \tDurationClass(__int64 time) : MillisecondsClass(time) {}\n \ttemplate<int FROM> DurationClass(const DurationTemplateClass<FROM> &that)\t// NAME 2 builder [FROM 2, that 2]: same conversion to milliseconds as the base template\n-\t{\n-\t\tTime = that.Time * FROM;\n-\t}\n+\t: MillisecondsClass(that) {}\n \n \tbool operator==(const DurationClass &that) const { return Time == that.Time; }\n"
+        }
+      ]
+    }
+  ]
+}

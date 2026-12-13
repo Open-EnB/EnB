@@ -65,7 +65,7 @@ inline void Unknown_Empty(std::string &text) { text.erase(); }	// device (D302):
 
 
 
-// NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup)
+// 0x64B6E0 (Unknown178's two stores precede the fill setup with Vector2, follow it with separate scalars)
 TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
 	MeshInterfaceClass(new UIMeshClass(Mesh_Names[mode], 1), client),
 	Mode(mode),
@@ -79,11 +79,11 @@ TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
 	QuitAction(0),
 	Unknown164(false),
 	Unknown174(-1),
-	Unknown178(0),
-	Unknown17C(0)
+	Unknown178(0.0f, 0.0f)
 {
-	memset(Buttons, 0, sizeof(Buttons));
-	memset(Unknown16C, 0, sizeof(Unknown16C));
+	size_t buttons_size = sizeof(Buttons), answers_size = sizeof(Unknown16C);	// NAME 2 builder [buttons_size, answers_size]
+	memset(Buttons, 0, buttons_size);
+	memset(Unknown16C, 0, answers_size);
 }
 
 // 0x64B940
