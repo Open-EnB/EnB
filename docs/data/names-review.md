@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4947 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4949 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6004 | 25 |
+| 3 | two models agree, and the name follows the conventions | 6003 | 25 |
 | 2 | one namer's description of what it is or does | 14163 | 2927 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4188 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16183 | 4187 |
 
 ## For review (score 3 and below)
 
@@ -12834,7 +12834,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Create_Packet` | `app/common/connect.cpp:1105` | untagged neutral name |
 | 1 | `ConnectionClass` | `app/common/connect.h:30` | describes what it is (the client's name not found) |
 | 1 | `Unknown04` | `app/common/connect.h:43` | untagged neutral name |
-| 1 | `ForwardingConnectionClass` | `app/common/connect.h:53` | describes what it is |
 | 1 | `Set_Unknown04` | `app/common/connect.h:62` | neutral: forwarded, the base's +0x04 flag |
 | 1 | `Unknown_30` | `app/common/connect.h:68` | neutral: forwarded |
 | 1 | `data` | `app/common/connect.h:68` | neutral: parameter of Unknown_30 |
@@ -32195,7 +32194,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Camera` | `app/client/pip_scene.h:46` | agree qwen+sonnet: neutral (D10): what it holds |
 | 3 | `Rect` | `app/client/pip_scene.h:48` | agree qwen+sonnet: neutral (D10): what it holds |
 | 3 | `State_Blend_Time` | `app/client/postate.cpp:19` | agree qwen+sonnet; was Unknown_BE71D4: neutral (D10) |
-| 3 | `ForwardingPositionalStateClass` | `app/client/postate.h:39` | agree qwen+sonnet; was UnknownB026ECClass: neutral (D10), named by its vtable |
 | 3 | `ComponentPositionalStateClass` | `app/client/postate.h:111` | agree qwen+sonnet; was Unknown717EF0Class: neutral (D10) |
 | 3 | `TractorID` | `app/client/postate.h:119` | agree qwen+sonnet: the packet's TractorID |
 | 3 | `TractorEffectID` | `app/client/postate.h:120` | agree qwen+sonnet: the packet's TractorEffectID |
@@ -36385,7 +36383,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2680 |
+| thunk confirmed | 2682 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
