@@ -1,0 +1,97 @@
+{
+  "base": "b664ad1e1951cdb297438836645233bb7b04458b",
+  "file": "app/wwudp/cordmgr.cpp",
+  "base_sha256": "ab970c8fa4ef0a9745721adc7f6181de7f291a265c25632e72145b7ab54a3d28",
+  "address": "0x8586d0",
+  "counts": {
+    "launches": 44,
+    "successful": 42,
+    "failed": 2,
+    "distinct_sources": 43,
+    "compiled_changed_forms": 39,
+    "unchanged": 2,
+    "code_groups": 26,
+    "raw_groups": 26,
+    "masked_groups": 26,
+    "passive_recompilations": 5
+  },
+  "method": "Each independent unified diff applies to the stated base. Raw and masked counts are instruction rows after normalization with explain.py. A zero requires separate relocation, branch, unwind and file/address verification. Control patches only, omit the rejected forms.",
+  "findings": [
+    "VC6 SP4 2 rows to exact. Keep con in the CORD_FROM_SERVER / CORD_FROM_CLIENT arm and name the sender IP from ntohl before comparing with cip. The pointer move alone leaves 41 rows, the named result alone 20. With both, EBP holds zero and ESI is cleared after the dispatch at 0x858781. Verified 512 code bytes, six table entries and the WWPROFILE unwind action. All 52 old pairs survive.",
+    "C2 allocation ranking in the case-only control put this at 25 versus 24 for the connection IP and port locals. The named result puts this at 23 and the connection IP at 32. Resetting con inside the loop still clears ESI once per iteration. Guarding the pending loop adds another length check."
+  ],
+  "inputs": {
+    "master": {
+      "source_sha256": "ab970c8fa4ef0a9745721adc7f6181de7f291a265c25632e72145b7ab54a3d28",
+      "token_sha256": "def63d81c101e2e355c7cb2f127264263950516b1296e7a6b4a4e49e8ec168b2",
+      "patch": "",
+      "object_sha256": "2601ab446f37a4a7257458cc8cd44e75a15e6df88a4ce177ca9c616cacba7101",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "dfee6b540aacb3377ecf4d0cd2befef638224f91126238834c27de6e865eab40",
+      "raw_sha256": "1e4fbeb458b49b345643386e21da721d78597fc8c8baa3c8b75b9a7716006725",
+      "masked_sha256": "223db0627e00eca2dc2291ca771c3daa6621300c54e95d1ab57e1726aefc5a65",
+      "frame": "0xc"
+    },
+    "1-case": {
+      "source_sha256": "30ae51f6c564716b1450e0b731350052716971f706031bf20fb6f97768441136",
+      "token_sha256": "49ac665ffa2abfdb89f346c8cfaa77665d5242c830fd66feffcc39074c67f775",
+      "patch": "--- a/app/wwudp/cordmgr.cpp\n+++ b/app/wwudp/cordmgr.cpp\n@@ -681,11 +681,11 @@\n \tuint8 type = pkt->Answers;\t// NAME 2 builder\n \tuint16 session = pkt->Session;\t// NAME 2 builder\n \tsession = ntohs(session);\n-\tCordCon *con = NULL;\n \tswitch (type) {\n \t\tcase CORD_FROM_SERVER:\n \t\tcase CORD_FROM_CLIENT:\n \t\t{\n+\t\t\tCordCon *con = NULL;\n \t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n \t\t\t\tConnections_.get(con, i);\n \t\t\t\tuint32 lip = 0;\n",
+      "object_sha256": "35b5a289f9a2133df9e0eaa3d9b081e3bc1b9100fca66608dd4f3f4fce67d847",
+      "raw_rows": 41,
+      "masked_rows": 41,
+      "code_sha256": "551be168c6d7f2aff0ddc097e5069a28e0a132d4a58b9c611f923410ce03bff3",
+      "raw_sha256": "55da18ee9a9981841c0caf77f95930d129a8745e5774f78d9ef629706e03163f",
+      "masked_sha256": "c2e00e4784a0f0e68c22578722e44b6abf3de6ffc1459bf11e63bc2ae6c9f87e",
+      "frame": "0xc"
+    },
+    "3-local": {
+      "source_sha256": "ad63c1f95c1ac2930b9e9a680988c45bef6f17f5b27970674669462e638dd52f",
+      "token_sha256": "c951c9a312610ea2df5d9378e5ba698ecd7999b3aceff38b293eecda63790557",
+      "patch": "--- a/app/wwudp/cordmgr.cpp\n+++ b/app/wwudp/cordmgr.cpp\n@@ -681,12 +681,11 @@\n \tuint8 type = pkt->Answers;\t// NAME 2 builder\n \tuint16 session = pkt->Session;\t// NAME 2 builder\n \tsession = ntohs(session);\n-\tCordCon *con = NULL;\n \tswitch (type) {\n \t\tcase CORD_FROM_SERVER:\n \t\tcase CORD_FROM_CLIENT:\n \t\t{\n-\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n+\t\t\tfor (int i = 0; i < Connections_.length(); i++) { CordCon *con = NULL;\n \t\t\t\tConnections_.get(con, i);\n \t\t\t\tuint32 lip = 0;\n \t\t\t\tunsigned short lport = 0;\n@@ -724,6 +723,7 @@\n \t}\n \treturn false;\n }\n+\n \n // 0x858980: the connections to that address and port go away; the connecting records to it age 5 s.\n void CordMgr::Process_Zero_Read(sockaddr_in *from)\n",
+      "object_sha256": "6aaec641ca21b88acc229212c78064a4366d8d212ad102d82467cb9fab1156b9",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "556f66d2c92413fe6ee4b522bc1cd3f3f721dca5f3d5b9e020b7c0f43c6d5de3",
+      "raw_sha256": "ea4d37e553893d918a620822fcb5b986f66b9a9440f6025cf356392f5c55e4e1",
+      "masked_sha256": "133f39d557525a7b79df47791c052de5200a3465f3a6f902ccf5103ea057ed7b",
+      "frame": "0xc"
+    },
+    "4-pg": {
+      "source_sha256": "3c75815475713d70623306e561fd7d3effaa0d19dc9208907a7d06b741ce4570",
+      "token_sha256": "d03297819a78156dc609cf3a2805fb640f6215d61bbe05e402ea78f9d5dd517e",
+      "patch": "--- a/app/wwudp/cordmgr.cpp\n+++ b/app/wwudp/cordmgr.cpp\n@@ -681,11 +681,11 @@\n \tuint8 type = pkt->Answers;\t// NAME 2 builder\n \tuint16 session = pkt->Session;\t// NAME 2 builder\n \tsession = ntohs(session);\n-\tCordCon *con = NULL;\n \tswitch (type) {\n \t\tcase CORD_FROM_SERVER:\n \t\tcase CORD_FROM_CLIENT:\n \t\t{\n+\t\t\tCordCon *con = NULL;\n \t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n \t\t\t\tConnections_.get(con, i);\n \t\t\t\tuint32 lip = 0;\n@@ -710,7 +710,7 @@\n \t\tcase CORD_SYN1:\n \t\tcase CORD_SYN2:\n \t\t{\n-\t\t\tCordConnectingClass *c = NULL; for (int p = 0; p < Pending_.length(); p++) {\n+\t\t\tCordConnectingClass *c = NULL; if (Pending_.length() <= 0) break; for (int p = 0; p < Pending_.length(); p++) {\n \t\t\t\tPending_.get(c, p);\n \t\t\t\tuint32 lip = 0;\n \t\t\t\tunsigned short lport = 0;\n",
+      "object_sha256": "560228c7b762e72d28435defa721c4856980970612507433d76144ba1891a42d",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "7a605d9a4fd8cf05385f35d13966bf23aa805b5dc789ad3117e3b3defdf3098d",
+      "raw_sha256": "cbd2183ce3f7755cc101b8fc6e8f59d37c3a6604991e02a062a5f136e0a09c20",
+      "masked_sha256": "9cfd75b1869a7430b1a97a622ac322a69f1079b354e26aeeabcbf849acfc4341",
+      "frame": "0xc"
+    },
+    "holdip": {
+      "source_sha256": "e5f4417649e4a3b72cc21fee7cf227ed4d44d9c1591963be4c02f2bf25907531",
+      "token_sha256": "15e25ef6bce3f6f5c493809163e4e3a927d8b36c9761746a316fd770010bb6dc",
+      "patch": "--- a/app/wwudp/cordmgr.cpp\n+++ b/app/wwudp/cordmgr.cpp\n@@ -693,7 +693,7 @@\n \t\t\t\tcon->Udp_->getLocalAddr(lip, lport);\n \t\t\t\tif (lport == port) {\n \t\t\t\t\tunsigned int cip = con->Ip_;\n-\t\t\t\t\tif (ntohl(from.sin_addr.s_addr) == cip) {\n+\t\t\t\t\tunsigned int sender = ntohl(from.sin_addr.s_addr); if (sender == cip) {\n \t\t\t\t\t\tunsigned short cport = con->Port_;\n \t\t\t\t\t\tif (ntohs(from.sin_port) == cport) {\n \t\t\t\t\t\t\tint csession = con->Session_;\t// NAME 2 builder: the connection's session id\n",
+      "object_sha256": "b1d42d56aaae68351e0310a40bf71d2715737d91ae15b7904b194ebfc22fac7b",
+      "raw_rows": 20,
+      "masked_rows": 20,
+      "code_sha256": "8d42c466f9d400631a8494fa73c1c70518cabf86e896d59ab03fc9d99a2f360b",
+      "raw_sha256": "76b1e5f447ca5626ca2684912e5e1a7d6d6f78214040bec86ffa70fa4e693bb1",
+      "masked_sha256": "45f747c30e68240ca5b0e8cbbc6bd61b8c3bac42be071fcbb83842acec97521f",
+      "frame": "0xc"
+    },
+    "submit": {
+      "source_sha256": "30f9aafff2569eee5369e5b20fae054a077ad3ddac59ab44c78406d650580586",
+      "token_sha256": "d279d7404622ce9fe278b98544f76ae170f2c2badf9ff1f973991c48aaf1e9ef",
+      "patch": "--- a/app/wwudp/cordmgr.cpp\n+++ b/app/wwudp/cordmgr.cpp\n@@ -665,8 +665,7 @@\n \n \n \n-\n-// 0x8586D0 NOT EXACT: order (residue 2: the client zeroes con after the switch's jump, in case 4 / 5; ours before it). 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Each field is read, then swapped in place (Kettler's idiom, ip too: its value is not used), and each of the connection's three values is read into a local before its compare, as Process_Zero_Read does.\n+// 0x8586D0: 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Each field is read, then swapped in place (Kettler's idiom, ip too: its value is not used), and each of the connection's three values is read into a local before its compare, as Process_Zero_Read does.\n bit8 CordMgr::Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)\n {\n \tWWPROFILE(\"CordMgr::Process_Go_Away_Packet\");\n@@ -681,11 +680,11 @@\n \tuint8 type = pkt->Answers;\t// NAME 2 builder\n \tuint16 session = pkt->Session;\t// NAME 2 builder\n \tsession = ntohs(session);\n-\tCordCon *con = NULL;\n \tswitch (type) {\n \t\tcase CORD_FROM_SERVER:\n \t\tcase CORD_FROM_CLIENT:\n \t\t{\n+\t\t\tCordCon *con = NULL;\t// NAME 2 builder: the connection being checked\n \t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n \t\t\t\tConnections_.get(con, i);\n \t\t\t\tuint32 lip = 0;\n@@ -693,7 +692,8 @@\n \t\t\t\tcon->Udp_->getLocalAddr(lip, lport);\n \t\t\t\tif (lport == port) {\n \t\t\t\t\tunsigned int cip = con->Ip_;\n-\t\t\t\t\tif (ntohl(from.sin_addr.s_addr) == cip) {\n+\t\t\t\t\tunsigned int sender = ntohl(from.sin_addr.s_addr);\t// NAME 2 builder: the sender's address in host order\n+\t\t\t\t\tif (sender == cip) {\n \t\t\t\t\t\tunsigned short cport = con->Port_;\n \t\t\t\t\t\tif (ntohs(from.sin_port) == cport) {\n \t\t\t\t\t\t\tint csession = con->Session_;\t// NAME 2 builder: the connection's session id\n",
+      "object_sha256": "c3c5c513e53dd56f0284eb2a58038f5cb6d71dd6fbc9b65f4f5a220b5cdbd34a",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "db78cea601a8e5465381a16a8cb2fc0e9424f7278a64085bc839c1c84705e3dd",
+      "raw_sha256": "3f378b8ac2146bf3d7ed5a89a0104dcd9465b7b20514aefc9748857392aca7bc",
+      "masked_sha256": "dbe04ef5a85cab124676e9ae098b7916cbf65f3bdbccf4a3ec878c4d1ebf7fe3",
+      "frame": "0xc"
+    }
+  }
+}

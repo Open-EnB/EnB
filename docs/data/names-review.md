@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5983 | 25 |
-| 2 | one namer's description of what it is or does | 14472 | 2921 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16099 | 4171 |
+| 2 | one namer's description of what it is or does | 14478 | 2923 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16098 | 4171 |
 
 ## For review (score 3 and below)
 
@@ -13114,8 +13114,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `flags` | `app/common/target_generator_summary.cpp:17` | neutral |
 | 1 | `radius` | `app/common/target_generator_summary.cpp:17` | neutral |
 | 1 | `Unknown_BF3F90` | `app/common/target_generator_summary.cpp:75` | neutral (D10) |
-| 1 | `Unknown_Pass` | `app/common/target_generator_summary.cpp:90` | neutral: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client |
-| 1 | `Unknown_Pass` | `app/common/target_generator_summary.cpp:90` | neutral: parameter of Unknown_Pass |
+| 1 | `i` | `app/common/target_generator_summary.cpp:103` | neutral: flag table index |
 | 1 | `target_generator_summary.h` | `app/common/target_generator_summary.h:4` | named after target_generator_summary.cpp |
 | 1 | `value` | `app/common/target_generator_summary.h:18` | neutral: parameter of Type_Name |
 | 1 | `value` | `app/common/target_generator_summary.h:19` | neutral: parameter of String_To_Value |
@@ -24914,8 +24913,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/common/target_generator_summary.cpp:68` | what they hold |
 | 2 | `Flag` | `app/common/target_generator_summary.cpp:70` | what it holds |
 | 2 | `Name` | `app/common/target_generator_summary.cpp:71` | what it holds |
-| 2 | `s` | `app/common/target_generator_summary.cpp:90` | builder: parameter of Unknown_Pass |
-| 2 | `word` | `app/common/target_generator_summary.cpp:100` | builder: the current split token |
+| 2 | `it` | `app/common/target_generator_summary.cpp:98` | builder: the current token |
+| 2 | `matched` | `app/common/target_generator_summary.cpp:101` | builder: this token names a flag, including "none" |
+| 2 | `flag` | `app/common/target_generator_summary.cpp:102` | builder: the matched entry's bits |
+| 2 | `entry` | `app/common/target_generator_summary.cpp:104` | builder: the flag being checked |
 | 2 | `TARGET_SUMMARY_NONE` | `app/common/target_generator_summary.h:10` | builder: 'none' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_SELF` | `app/common/target_generator_summary.h:11` | builder: 'self' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_GROUP` | `app/common/target_generator_summary.h:12` | builder: 'group' of 0xBF3F90 |
@@ -30322,8 +30323,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/wwudp/cordcon.cpp:1221` | builder: a missing sequence number |
 | 2 | `s` | `app/wwudp/cordcon.cpp:1221` | builder: parameter of for |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
-| 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
-| 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
+| 2 | `expiry_profile` | `app/wwudp/cordcon.cpp:1447` | profile label at 0xBB1A34 |
+| 2 | `current` | `app/wwudp/cordcon.cpp:1455` | the copy of now the expiry loop compares |
+| 2 | `if` | `app/wwudp/cordcon.cpp:1807` | sent: a stand-in for the folded object |
+| 2 | `it` | `app/wwudp/cordcon.cpp:1836` | the sent record to move to the back |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1850` | sent: a stand-in for the folded object |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1949` | builder; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
@@ -30462,11 +30465,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `taken` | `app/wwudp/cordmgr.cpp:368` | builder: a Process_* took the datagram |
 | 2 | `local` | `app/wwudp/cordmgr.cpp:392` | builder: the socket's own address |
 | 2 | `answered` | `app/wwudp/cordmgr.cpp:624` | builder: the type the go-away answers |
-| 2 | `pkt` | `app/wwudp/cordmgr.cpp:676` | builder |
-| 2 | `ip` | `app/wwudp/cordmgr.cpp:677` | builder |
-| 2 | `port` | `app/wwudp/cordmgr.cpp:679` | builder |
-| 2 | `type` | `app/wwudp/cordmgr.cpp:681` | builder |
-| 2 | `session` | `app/wwudp/cordmgr.cpp:682` | builder |
+| 2 | `pkt` | `app/wwudp/cordmgr.cpp:675` | builder |
+| 2 | `ip` | `app/wwudp/cordmgr.cpp:676` | builder |
+| 2 | `port` | `app/wwudp/cordmgr.cpp:678` | builder |
+| 2 | `type` | `app/wwudp/cordmgr.cpp:680` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:681` | builder |
+| 2 | `con` | `app/wwudp/cordmgr.cpp:687` | builder: the connection being checked |
+| 2 | `sender` | `app/wwudp/cordmgr.cpp:695` | builder: the sender's address in host order |
 | 2 | `csession` | `app/wwudp/cordmgr.cpp:699` | builder: the connection's session id |
 | 2 | `syn1` | `app/wwudp/cordmgr.cpp:775` | builder |
 | 2 | `session` | `app/wwudp/cordmgr.cpp:778` | builder |
