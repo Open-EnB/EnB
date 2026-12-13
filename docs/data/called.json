@@ -3290,7 +3290,7 @@
 "data:?State_Blend_Time@@3IA": [
 "0xBE71D4"
 ],
-"data:?Steps@DbgStepDeque@@2U1@A": [
+"data:?Steps@DbgStepLog@@2V?$stack@UDbgStepStruct@@V?$deque@UDbgStepStruct@@V?$allocator@UDbgStepStruct@@@std@@@std@@@std@@A": [
 "0xBE5990"
 ],
 "data:?SyncTime@WW3D@@0IA": [
@@ -3739,6 +3739,9 @@
 "data:?_DirtyList@GClass@@2V?$DynamicVectorClass@PAVGClass@@@@A": [
 "0xBE3A18"
 ],
+"data:?_DopplerEnabled@Sound3DClass@@2_NA": [
+"0xC404F8"
+],
 "data:?_EnableTriangleDraw@DX8Wrapper@@1_NA": [
 "0xBB9C40"
 ],
@@ -3984,9 +3987,6 @@
 ],
 "data:?_TheWritingFileFactory@@3PAVFileFactoryClass@@A": [
 "0xBC77E4"
-],
-"data:?_UnknownDopplerFlag@Sound3DClass@@2_NA": [
-"0xC404F8"
 ],
 "data:?_UnknownInvalidationTime@TextureLoader@@2IA": [
 "0xC01290"
@@ -7414,6 +7414,9 @@
 "data:?_AudibleSoundPersistFactory@@3V?$SimplePersistFactoryClass@VAudibleSoundClass@@$0DAAAB@@@A": [
 "0xC40578"
 ],
+"data:?_DopplerEnabled@Sound3DClass@@2_NA": [
+"0xC404F8"
+],
 "data:?_FastSinTable@@3PAMA": [
 "0xBF52CC"
 ],
@@ -7443,9 +7446,6 @@
 ],
 "data:?_TimerSyncEvent@WWAudioClass@@0PAXA": [
 "0xC404DC"
-],
-"data:?_UnknownDopplerFlag@Sound3DClass@@2_NA": [
-"0xC404F8"
 ],
 "data:?_theInstance@WWAudioClass@@0PAV1@A": [
 "0xC404D8"
