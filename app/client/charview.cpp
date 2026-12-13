@@ -260,7 +260,7 @@ void CharacterViewClass::Init_Interface()
 			CurrentInterface = new Unknown5DB670InterfaceClass(this, Unknown074);
 			break;
 		case 1:
-			CurrentInterface = new LoginInterface(this, Unknown074);
+			CurrentInterface = new LoginInterface(this, *Unknown074);
 			break;
 		case 2:
 			CurrentInterface = new AvatarSelectionInterface(this, *Unknown074);

@@ -287,8 +287,8 @@ static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUT
 
 
 // 0x5ACB80
-LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceMemberClass(view, layer->Peek_Scene()),
+LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	CharacterView(NULL),
 	Task(NULL),
 	AccountMenuStep(0),
@@ -299,7 +299,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	InputFlags(),
 	NarratorSpeaking(false),
 	Focus(-1),
-	Layer(layer),
+	Layer(&layer),
 	Unknown0D8(false),
 	Unknown0D9(false),
 	AccountExpiryShown(false)
@@ -333,7 +333,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	for (int n = 0; n < 5; n++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(model->Get_Sub_Object_By_Name(LoginGadgetNames[n]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[n] = new UIMeshBttnClass(robj.Peek(), *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[n] = new UIMeshBttnClass(robj.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[n], n + 1, View, 1, 1);
 	}
 
