@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-44 entries in 37 files.
+43 entries in 36 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -44,7 +44,6 @@ edit the comments in the code, not this file.
 | `app/common/target_generator_summary.cpp:92` | `String_To_Value` | marker | NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop) |
 | `app/input/unknown_42f360.cpp:15` | `InputUnknownAE71D0Class::Handle_Event` | marker | NOT EXACT (0.49, attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/attrib_dir.cpp:690` | `AttributeInfo::Notify` | marker | NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /increment... |
-| `app/shared/boolpars.cpp:488` | `BoolParserClass::Parse_Param_List` | marker | NOT EXACT 0x49AE30: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/proj_man.cpp:627` | `ProjectionManagerClass::Generate_Static_Shadow` | marker | NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Texture_Manager (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/time_string_format.cpp:36` | `TimeStringFormatClass::Add_Unit` | marker | NOT EXACT: shape (residue 17): with Append's appends arm written first, assign, append(ptr, n) and append(str, 0, npos) are all called out of line as in the client, but the appends block is laid out before the assign block (the client: assign first); the assign-first source keeps append(ptr, n) inline (inline budget) @0x4FEDB0 DEAD in retail: nothing that runs in client.exe calls or references it ... |
 | `app/shared/timer_manager.cpp:78` | `Unknown_4A0F90` | marker | NOT EXACT 0x4A0F90: unproven, a D99 short the matcher cannot prove (after the template and inline copies, before uvcontrl.cpp's object 0x4A0FB0) |
