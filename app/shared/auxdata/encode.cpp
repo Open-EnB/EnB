@@ -579,7 +579,7 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 					record->Cleared.Set_All();
 					break;
 			}
-			Records[id] = record; record->Compound->Items.size(); record->Compound->Items.size();
+			Records[id] = record; record->Compound->Items.size(); record->Compound->Items.size();	// device (D302): dead-read x2, holds 0x4A58C0 0x4A9C30 (budgetdev measure)
 		} else {
 			Records[id] = new LeafRecordClass(delta, kind == 0);
 		}

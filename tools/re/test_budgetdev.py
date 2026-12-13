@@ -123,6 +123,17 @@ class ScanTest(unittest.TestCase):
         self.assertEqual([(r['lines'], r['found']) for r in rows], [([4], 'code: if (0) x2')])
         self.assertEqual(rows[0]['items'], ['if (0) { ini.Get_Int(s, "x", 0); }', 'if (false) { g(); h(); }'])
 
+    def test_if0_block_with_a_label_is_live(self):
+        # expr_math_parser_impl.cpp: `if (0) { null_out: return NULL; }` is a goto target, reached: not a device
+        src = ('// 0x401000\nint *f(int a)\n{\n\tif (a) { goto null_out; }\n\tif (0) {\nnull_out:\n\t\treturn NULL;\n\t}\n'
+               '\tif (0) { g(); }\n\tswitch (a) { case 1: if (0) { h(); } default: break; }\n\treturn &a;\n}\n')
+        td = tempfile.mkdtemp(prefix='budgetdev_')
+        p = os.path.join(td, 'b.cpp')
+        with open(p, 'w', newline='\n') as f:
+            f.write(src)
+        rows = [r for r in B.scan_file(p, 'app/b.cpp', {0x401000}, set(), {}) if r['kind'] == 'dead-read']
+        self.assertEqual([r['items'] for r in rows], [['if (0) { g(); }', 'if (0) { h(); }']])
+
     def test_near_misses_group_a_pragma_pair(self):
         rows = [{'kind': 'auto-inline', 'file': 'a.cpp', 'address': '0x401000', 'function': 'f', 'lines': [3],
                  'spans': [[10, 30], [90, 110]], 'held': ['0x402000']},
@@ -476,6 +487,19 @@ class AccuracyTest(unittest.TestCase):
         with open(os.path.splitext(p)[0] + '.h', 'w', newline='\n') as f:
             f.write(hdr)
         self.assertEqual(B.scan_file(p, 'app/g.cpp', known, set(), {}), [])
+
+    def test_overloaded_constructor_slot_in_the_header(self):
+        # soundlib.cpp: two SoundDefinition constructors in the header (0x43D3E0 / 0x43DF90); the definition's
+        # parameter types pick its slot, so the if (0) device in the first is in 0x43D3E0, not in "not exact"
+        hdr = ('class S\n{\npublic:\n\tS(INIClass &ini, const char *section);\t// 0x401100\n'
+               '\tS(const char *filename);\t// 0x401200\n};\n')
+        src = ('S::S(INIClass &ini, const char *section) :\n\tX(0)\n{\n\tif (0) { ini.Get_Int(section, "x", 0); }\n}\n'
+               'S::S(const char *name) :\n\tX(1)\n{\n}\n')
+        known = {0x401100, 0x401200}
+        rows = [r for r in self.scan(src, known, header=hdr) if r['kind'] == 'dead-read']
+        self.assertEqual([(r['address'], r['lines']) for r in rows], [('0x401100', [4])])
+        self.assertEqual(B.param_types('void f(const std::pair<int, char> &p, int n = 3, unsigned int, char *const v)'),
+                         ['conststd::pair<int,char>&', 'int', 'unsignedint', 'char*const'])
 
     def test_volatile_read(self):
         src = ('// 0x401000\nvoid A::f()\n{\n\tbool b = x > now && !(*(volatile bool *)&was);\n'

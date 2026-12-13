@@ -727,7 +727,7 @@ static inline void Land_Normalize(Vector3 &v, const Vector3 &s)
 }
 
 // NAME 2: 0x46F167 stores X from a by-value spacing vector for the terrain normal builder.
-static inline Vector3 Land_Copy_Spacing(const HeightMapClass &field)
+static inline Vector3 Land_Copy_Spacing(const HeightMapClass &field)	// device (D302): inline-helper, holds 0x46F120 (G1 2026-12-13: Vector3(Field->Get_Spacing_Vector_Ref()).X res 0 but 0x46F120 lost, .X by reference res 10)
 {
 	return field.Get_Spacing_Vector_Ref();
 }

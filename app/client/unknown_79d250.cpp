@@ -44,7 +44,7 @@ void ClientObjectDataClass::Remove_All(ClientObjectClass *co)
 	Remove_Starmap_Data(co);
 	Remove_Navigation_Data(co);
 	Remove_Emote_Data(co);
-	co->Get_Game_ID();
+	co->Get_Game_ID();	// device (D302): dead-read, holds 0x79D390 0x7A0250 0x7A05A0 (budgetdev measure)
 }
 
 RadarDataClass *Get_Radar_Data(ClientObjectClass *co, bool create)

@@ -176,7 +176,7 @@ SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 
 	NextCallTime(0)
 {
 	if (*section != 0) {
-		char name[64]; if (0) { ini.Get_Int(section, "x", 0); } if (0) { ini.Get_Int(section, "x", 0); }
+		char name[64]; if (0) { ini.Get_Int(section, "x", 0); } if (0) { ini.Get_Int(section, "x", 0); }	// device (D302): dead-read x2, holds 0x43D3E0 0x4406E0 (G1 2026-12-13: budgetdev measure; attempts.csv 0x43D3E0)
 		strncpy(name, section, sizeof(name) - 1);
 		name[sizeof(name) - 1] = 0;
 		strupr(name);
@@ -478,7 +478,7 @@ SoundDefinition *SoundLibrary::Find(const std::string &name)  // NAME 2 builder 
 }
 
 
-// The dialog test reads Type through the inline Get_Type: its budget leaves the name's assign out of line as the client's (HL2, 2026-10-29)
+// The dialog test reads Type through the inline Get_Type: its budget leaves the name's assign out of line as the client's (HL2, 2026-10-29)	// device (D302): budget-other, holds 0x43ED30 (G1 2026-12-13: def->Type read directly res 80)
 AudibleSoundClass *SoundLibrary::Play_2D_Sound(const char *name, int mode)
 {
 	SoundDefinition *def = Find(std::string(name));  // NAME 2 builder

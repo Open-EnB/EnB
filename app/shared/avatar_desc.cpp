@@ -196,7 +196,7 @@ bool AvatarDescriptionClass::Read(LinearBuffer *buffer) {
 	char *text = buffer->Read_String();
 	Skeleton = text;
 	delete text;
-	Skeleton.c_str(); int i;
+	Skeleton.c_str(); int i;	// device (D302): dead-read, holds 0x4BF550 (budgetdev measure; with the size() reads below)
 	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Read(&Body_Weight[i], 4);
 	}

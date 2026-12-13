@@ -325,10 +325,49 @@ def drop_borrowed(funcs):
                 f['address'], f['addr_from'] = None, None
 
 
-def header_slot(hdr_code, hdr_lines, name, known):
+def param_types(header):
+    """The parameter types of a function header or declaration, names and default values dropped, spaces removed
+    (`(INIClass &ini, const char *section = 0)` -> ['INIClass&', 'constchar*']); None when it has no list."""
+    k = first_paren(header)
+    if k < 0:
+        return None
+    depth, j = 0, k
+    while j < len(header):
+        depth += {'(': 1, ')': -1}.get(header[j], 0)
+        if not depth:
+            break
+        j += 1
+    inner, parts, depth, cur = header[k + 1:j], [], 0, ''
+    for c in inner:
+        if c in '(<[':
+            depth += 1
+        elif c in ')>]':
+            depth -= 1
+        if c == ',' and not depth:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += c
+    parts.append(cur)
+    out = []
+    for a in parts:
+        a = a.split('=', 1)[0].strip()
+        if not a or a == 'void':
+            continue
+        m = re.match(r'^(.*[\s*&>])([A-Za-z_]\w*)$', a)
+        if m and m.group(2) not in ('int', 'char', 'short', 'long', 'float', 'double', 'bool', 'unsigned', 'signed',
+                                    'const', 'volatile') and m.group(1).strip() not in (
+                '', 'const', 'unsigned', 'signed', 'struct', 'class', 'enum', 'volatile'):
+            a = m.group(1)                       # the parameter's name
+        out.append(re.sub(r'\s+', '', a))
+    return out
+
+
+def header_slot(hdr_code, hdr_lines, name, known, params=None):
     """The client address a class's header declaration names for a member defined in a .cpp (`virtual void
     Release_Item();  // +0x08 0x7AA7E0`, D18): the declarations of the method inside the class's body, when their
-    comments name exactly one known function start."""
+    comments name exactly one known function start. Overloads (soundlib.h's two SoundDefinition constructors,
+    0x43D3E0 / 0x43DF90) are told apart by params, the definition's parameter types (param_types)."""
     parts = re.sub(r'\s+', '', name).split('::')
     if len(parts) < 2 or parts[-1].startswith(('operator', '~')):
         return None
@@ -354,8 +393,11 @@ def header_slot(hdr_code, hdr_lines, name, known):
         if '//' in l and (re.search(r'\bvirtual\b', c) or re.match(r'\s*(?:\+0x[0-9A-Fa-f]+\s+)?@?0x[0-9A-Fa-f]{6}\b',
                                                                   l.split('//', 1)[1])):
             first = [int(x, 16) for x in ADDR.findall(MARK_TEXT.sub('', l.split('//', 1)[1])) if int(x, 16) in known]
-            got |= set(first[:1])
-    return got.pop() if len(got) == 1 else None
+            got |= {(a, tuple(param_types(c) or ())) for a in first[:1]}
+    if len({a for a, _ in got}) > 1 and params is not None:
+        got = {g for g in got if list(g[1]) == params}
+    addrs = {a for a, _ in got}
+    return addrs.pop() if len(addrs) == 1 else None
 
 
 # ---------------------------------------------------------------- devices
@@ -373,6 +415,7 @@ DEAD_CMP = re.compile(r'^[\w.\->\[\]()*]+\s*(?:==|!=)\s*[\w.\->\[\]()*"\' ]+$')
 # a never-taken block (`if (0) { f(); }`, soundlib.cpp's two INI calls in 0x43D3E0): no code, but its calls spend the
 # inline budget whatever they are (item 0b (c)); the whole block is the device
 IF0 = re.compile(r'\bif\s*\(\s*(?:0|false)\s*\)\s*\{')
+LABEL = re.compile(r'(?:^|[;{}])\s*(?!default\b)[A-Za-z_]\w*\s*:(?!:)')   # `name:` as a statement label
 
 
 def if0_blocks(code, lo, hi):
@@ -385,6 +428,8 @@ def if0_blocks(code, lo, hi):
             if not depth:
                 break
             j += 1
+        if j < hi and LABEL.search(code, m.end() - 1, j):
+            continue        # a goto target inside: the block is reached (expr_math_parser_impl.cpp's null_out), not dead
         if j < hi and not any(a <= m.start() < b for a, b in out):
             out.append((m.start(), j + 1))
     return out
@@ -663,7 +708,7 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
         hcode, hlines = code_of(header), header.splitlines()
         for f in funcs:
             if not f['address'] and '::' in f['name'] and not f['scope'] and not f.get('in_class'):
-                f['address'] = header_slot(hcode, hlines, f['name'], known)
+                f['address'] = header_slot(hcode, hlines, f['name'], known, param_types(f['header']))
                 f['addr_from'] = 'header' if f['address'] else None
     if sink is not None:
         sink[rel] = (funcs, code)
@@ -1661,7 +1706,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     # 'local static' (a function-local static's guard inlined)
     ('app/shared/unknown_46c730.cpp', 'Land_Normalize'): ('client bytes',
         "the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)"),
-    ('app/audio/unknown_431e30.cpp', 'Unknown431E30Class::Unknown431E30Class'): ('client bytes',
+    ('app/audio/unknown_431e30.cpp', 'AmbientSoundClass::AmbientSoundClass'): ('client bytes',
         "the client's own inlined Is_Active() (the _Instance test and store at 0x431F61; the same inline in 0x432080 / "
         "0x432610 / 0x4327D0 / 0x4328B0), its result unused (C16, run 2026-12-03-night)"),
     ('app/client/fontsys.cpp', 'FontSys::Reset_Effects'): ('client bytes',
@@ -1670,7 +1715,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     # real calls whose result the client drops (DR, run 2026-12-06, each read with client.py): not dead reads
     ('app/client/starmap_data.cpp', 'StarmapDataClass::Update'): ('client bytes',
         "the client's own call to RadarIconDataClass::Get_Color at 0x7BEA41 and 0x7BEA72"),
-    ('app/client/radar_system.cpp', 'RadarSystemClass::Unknown_7BCA70'): ('client bytes',
+    ('app/client/radar_system.cpp', 'RadarSystem::Unknown_7BCA70'): ('client bytes',
         "the client's own virtual call +0x30 (Get_Radius) at 0x7BCB4C"),
     ('app/client/ui_attrb_skills.cpp', 'AttributeSkillsInterface::Unknown_54A900'): ('client bytes',
         "the client's own call to Get_Skill_Data at 0x54A92F"),
@@ -1769,7 +1814,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/spln_db.cpp', 'Load_Linear'): ('out of line', "VIDTEST.EXE's own copy 0x41FCB0"),
     ('app/shared/spln_db.cpp', 'Load_Color'): ('out of line', "VIDTEST.EXE's own copy 0x41FF00"),
     ('app/shared/spln_db.cpp', 'Load_Blend'): ('out of line', "VIDTEST.EXE's own copy 0x41FFE0"),
-    ('app/client/avatar.cpp', 'AvatarClass::Unknown_781C50'): ('out of line',
+    ('app/client/avatar.cpp', 'AvatarClass::Clear_Animation_Queue'): ('out of line',
         "the client's own body at 0x781C50 (no direct callers: its callers inline it, as the comment says)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Init'): ('accessor',
         "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"),
@@ -1919,7 +1964,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/cpacket.cpp', 'StarbaseAvatarUpdatePacketClass::Process_Packet', 'dead-store'): ('source (D303)',
         "room is read: `(room = starbase->Room) != Room`, a named result, not a dead store (the scan misses an assignment "
         "used as a value)"),
-    ('app/client/unknown_signalbase.h', '', 'class-view'): ('not a view',
+    ('app/shared/signal_base.h', '', 'class-view'): ('not a view',
         "SignalBaseClass::CallbackClass, a nested class (the RTTI scope of MemberCallback, vtable 0xAEDB58), not "
         "callback_manager.h's global CallbackClass (vtable 0xAEAA08): the name test ignores the scope"),
     ('app/shared/callback_manager.h', '', 'class-view'): ('not a view',
@@ -1930,12 +1975,50 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/timer_manager.h', '', 'class-view'): ('not a view',
         "the global MemberCallbackClass<T, F, A> template (table 0xAEA9F8), not AttribDirCollective's nested "
         "MemberCallbackClass (vtable 0xAEC344)"),
-    ('app/shared/auxdata/name.cpp', 'AuxDataName::Wildcard'): ('identical code',
-        "a class member, not a budget layer: Match 0x4AD7D0 compiles identical with the static written in Match itself "
+    ('app/shared/auxdata/name.cpp', 'Wildcard'): ('identical code',
+        "not a budget layer: Match 0x4AD7D0 compiles identical with the static written in Match itself "
         "(trybatch, DEV 2026-12-09); the member's function-local static gives 0x4AD870 (ret) its name"),
     ('app/client/ui_option_font.cpp', 'OptionFontInterface::One_Time', 'dead-read'): ('client bytes',
         "the client's unwind map of 0x5CC9D0 keeps a NULL-action state (4 -> 0) for the compiled-out block's "
         "RefCountPtr local (OptionSliderInterface::One_Time hides a track the same way): the source had the block"),
+    # G1, run 2026-12-13 (section 4 G): rows of the register settled by the client's own code
+    ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect', 'dead-read'): ('client bytes',
+        "the client's own head / tail Get_Length() statements: a whole Get_Length (empty test, [buffer - 4], strlen, the "
+        "length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD; without both the full verify loses 0x6CA0C0 "
+        "(trybatch's 'not needed' did not hold)"),
+    ('app/client/avatar.cpp', 'AvatarClass::Clear_Walk_Paths'): ('client bytes',
+        "both clear() calls emit code in 0x7885D0 (exact): the first calls the iterator's ++ 0x78A7F0 and erase "
+        "0x78A730, the second inlines the erase; two real statements, no dead code"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63DFE0'): ('out of line',
+        "the layer is the client's own StarbaseInterface::Unknown_63D280 (its body at 0x63D280, no caller), inlined here"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63E770'): ('out of line',
+        "the layer is the client's own StarbaseInterface::Unknown_63D280 (its body at 0x63D280, no caller), inlined here"),
+    ('app/shared/unknown_46c730.cpp', 'Corner_Horizon_Scale'): ('client data',
+        "two copies of the scale in 0x470F80 (exact), each read at eight sites (fmul [0xAE9AD0] / [0xAE9ACC]): VC6 "
+        "folds equal float literals, so each is its own function-local static"),
+    ('app/shared/unknown_46c730.cpp', 'Edge_Horizon_Scale'): ('client data',
+        "two copies of the scale in 0x470F80 (exact), each read at eight sites (fmul [0xAE9AD0] / [0xAE9ACC]): VC6 "
+        "folds equal float literals, so each is its own function-local static"),
+    ('app/client/cpacket.cpp', 'Is_Chat_Event_Flag_Set'): ('shape at 5 sites',
+        "the +0x10 flag as a bool at 0x73B8DA / 0x73BAAB / 0x73C03C / 0x73C172 / 0x73C2D2 in 0x73B150 (exact)"),
+    ('app/client/html/htmlview.cpp', 'Get_Colorref'): ('shape at 8 sites',
+        "the three strtoul reads of #RRGGBB at eight sites of 0x7710D0 (exact)"),
+    ('app/shared/auxdata/permstr.cpp', 'Create_Table'): ('client strings',
+        "the asserts' line numbers 63 / 76 put the table's creation in its own definition above PermStringInit's "
+        "constructor (line 224), inlined there (0x4AE1E0, exact)"),
+    ('app/shared/auxdata/permstr.cpp', 'Destroy_Table'): ('client strings',
+        "the assert's line number 85 puts the table's release in its own definition above PermStringInit's "
+        "destructor (line 229)"),
+    ('app/shared/unknown_474530.cpp', 'Set_Decoration_Surface'): ('shape at 2 sites',
+        "Set_Shader + Set_Material inlined for the trees and the shadows in 0x474B30 (exact)"),
+    ('app/client/co.cpp', 'ClientObjectClass::Unknown_6FD310', 'dead-read'): ('not a device',
+        "the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"),
+    ('app/client/option.h', 'Get_Instance'): ('accessor',
+        "the getter of the client's own Set_Instance 0x7F1840 (the instance 0xBE8B38); the comment's 'dead read' "
+        "says there is none"),
+    ('app/shared/definition_auto_ptr.h', 'operator='): ('class semantics',
+        "the pair of the user copy constructor (both re-acquire through Set): the implicit memberwise copy would "
+        "share Pointer without an Acquire; no instance calls it in the client"),
 }
 
 
