@@ -34,14 +34,14 @@ struct BrowserInfoStruct								// NAME 3 agree qwen+sonnet; was Unknown_7C9F00S
 	std::string Url;									// +0x1C  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-// The object the browsers get as their game dispatch (window.external): ATL's CComObject<GameDispatchClass>
+// The object the browsers get as their game dispatch (window.external): ATL's CComObject<GameDispatch>
 // aggregating CreateStdDispatch over the embedded type library (table 0xB07350; base 0xB07368).
 template <class T> class GameDispatchBaseClass :							// NAME 2 builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class); a class template over its derived class (ATL style): the client emits its deleting destructor 0x7CD730 in the template pass
 	public CComObjectRootEx<CComSingleThreadModel>,
 	public IGameDispatch
 {
 public:
-	GameDispatchBaseClass();							// 0x7C9CD0 (inline, in settings_store.cpp; inlined into GameDispatchClass's constructor)  // NAME 2 builder: constructor
+	GameDispatchBaseClass();							// 0x7C9CD0 (inline, in settings_store.cpp; inlined into GameDispatch's constructor)  // NAME 2 builder: constructor
 	virtual ~GameDispatchBaseClass()	// NAME 2 builder: destructor
 	{
 		if (TypeInfo != NULL) {
@@ -50,18 +50,18 @@ public:
 		if (Dispatch != NULL) {
 			Dispatch->Release();
 		}
-	}					// +0x10: 0x7CD730 (the deleting destructor, among CComObject<GameDispatchClass>'s template instances)  // NAME 2 builder: destructor
+	}					// +0x10: 0x7CD730 (the deleting destructor, among CComObject<GameDispatch>'s template instances)  // NAME 2 builder: destructor
 
 	IUnknown *Dispatch;									// +0x08 (CreateStdDispatch's)  // NAME 3 agree qwen+sonnet: what it holds
 	ITypeInfo *TypeInfo;								// +0x0C (the client's own type library's, IID_IGameDispatch)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class ATL_NO_VTABLE GameDispatchClass :					// NAME 3 agree qwen+sonnet; was Unknown_7CD500Class: neutral (D10)
-	public GameDispatchBaseClass<GameDispatchClass>
+class ATL_NO_VTABLE GameDispatch :					// NAME 5 thunk confirmed: 7 of its 10 off slots land near (ctor 0x7C9CD0, get_AudioInfo, the CComObject members; IM8 subchk.py); was GameDispatchClass, Unknown_7CD500Class
+	public GameDispatchBaseClass<GameDispatch>
 {
 public:
-	GameDispatchClass() {}								// 0x7C9CD0 (out of line, called by 0x7C97B0: the client emits it right after its caller, with ~_bstr_t, as a user-declared inline; the implicit one comes among the template instances)  // NAME 2 builder: constructor
-BEGIN_COM_MAP(GameDispatchClass)	// NAME 2 builder: ATL COM map
+	GameDispatch() {}								// 0x7C9CD0 (out of line, called by 0x7C97B0: the client emits it right after its caller, with ~_bstr_t, as a user-declared inline; the implicit one comes among the template instances)  // NAME 2 builder: constructor
+BEGIN_COM_MAP(GameDispatch)	// NAME 2 builder: ATL COM map
 	COM_INTERFACE_ENTRY(IGameDispatch)
 	COM_INTERFACE_ENTRY_AGGREGATE(IID_IDispatch, Dispatch)
 END_COM_MAP()
@@ -96,7 +96,7 @@ public:
 	const char *Get_Dispatch_Text();					// 0x7CB4E0 (the text the browsers' pages read through the dispatch object)  // NAME 3 agree qwen+sonnet; was Unknown_7CB4E0: neutral (D10)
 
 	std::map<int, BrowserInfoStruct> Unknown04;			// +0x04: the browsers by id  // NAME 1: neutral (D10)
-	CComObject<GameDispatchClass> Unknown14;			// +0x14: the browsers' game dispatch  // NAME 1: neutral (D10)
+	CComObject<GameDispatch> Unknown14;			// +0x14: the browsers' game dispatch  // NAME 1: neutral (D10)
 	std::string Unknown24;								// +0x24: the URL 0x7CB3D0 opens at exit (its length at +0x2C: LoginTaskClass::Quit tests it)  // NAME 1: neutral (D10)
 	bool Unknown34;										// +0x34 (the chat panel's slot +0x68 0x563280: set, no Online Manual): a browser is open  // NAME 1: neutral (D10)
 	bool Get_Unknown34() { return(Unknown34); }			// the chat panel's tests read it through an inline getter (0x563280, 0x569A00: the flag in al)  // NAME 1 [Get_Unknown34]: neutral (D10)
