@@ -1075,8 +1075,8 @@ void UIScanThreatClass::Set_Sort_Level(int sort_level)
 **	Notes (WE9, 2026-11-07)
 **
 **	The client's object runs 0x60D750-~0x610560 (__FILE__ 0xB8899C). Rebuilt for the POC's scanner (the radar panel and
-**	the target box at the lower right): the constructor, the slots and 0x60E540; the threat object's 0x60ED60 / 0x60FEE0
-**	and 0x60E6A0 are not rebuilt yet (TL1 added 0x60ED10, 0x60ED60). Blank lines keep the asserts on their client lines.
+**	the target box at the lower right): the constructor, the slots and 0x60E540; the threat object's 0x60ED10 / 0x60ED60 /
+**	0x60FEE0 and 0x60E6A0 are rebuilt too (all exact). Blank lines keep the asserts on their client lines.
 **
 **	TL1 (2026-11-08): 0x60EFE0 (the con line's colour: exact only with the gutter set named and its Target copied) and
 **	0x60F1A0 (the threat's interrupt message, the faction and tech-level lines; exact, claim 312) are rebuilt between

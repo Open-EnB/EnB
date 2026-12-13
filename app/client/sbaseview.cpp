@@ -1415,7 +1415,7 @@ void StarbaseViewClass::Unknown_6A1180()
 				"Frame: %d\n\n"
 				"VBs: %d (%3.3fMb)\n"
 				"IBs: %d (%3.3fMb)\n",
-				(float)(FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() + TextureClass::_Get_Total_Texture_Size() + VertexBufferClass::Get_Total_Allocated_Memory() + IndexBufferClass::Get_Total_Allocated_Memory()) / (1024.0f * 1024.0f),
+				(float)(FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() + TextureClass::_Get_Total_Texture_Size() + IndexBufferClass::Get_Total_Allocated_Memory() + VertexBufferClass::Get_Total_Allocated_Memory()) / (1024.0f * 1024.0f),
 				FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocation_Count(),
 				(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() / (1024.0f * 1024.0f),
 				(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Heap_Size() / (1024.0f * 1024.0f),
