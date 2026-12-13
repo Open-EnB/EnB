@@ -178,9 +178,9 @@ static unsigned Calculate_Processor_Speed(__int64& ticks_per_second)
 		mov Time.timer0_l,edx
 	}
 
-	unsigned start=TIMEGETTIME();
+	unsigned start=SystemTime();
 	unsigned elapsed;
-	while ((elapsed=TIMEGETTIME()-start)<200) {
+	while ((elapsed=SystemTime()-start)<200) {
 		__asm {
 			ASM_RDTSC;
 			mov Time.timer1_h,eax
@@ -1325,3 +1325,6 @@ void Get_OS_Info(
 //       above this line (conventions.md, Inline assembly; was annotations.py)
 // EnB: CPUDetectClass::CPUID (line 950 at the freeze): C-equivalent comment for the inline assembly above this line
 //       (conventions.md, Inline assembly; was annotations.py)
+// EnB: Calculate_Processor_Speed: both timer reads call SysTimeClass::operator() (SystemTime()) instead of the
+//       TIMEGETTIME macro (SystemTime.Get): the extra inline layer gives the client's lea esi, [eax + ecx] in
+//       the second inlined copy at 0x9D4AE8 (Init_Processor_Speed 0x9D49B0 exact)
