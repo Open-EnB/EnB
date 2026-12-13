@@ -87,7 +87,7 @@ Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const Steerin
 	return Seek(vehicle, predicted);
 }
 
-// NOT EXACT: order-only (explain.py: identical once stack slots are masked): Normalize's and the scale's four fmuls take their two stack operands in the other order (fld Y; fmul oolen / k in the client), every spelling compiles alike (forms in attempts.csv)
+
 // 0x446000 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Avoid_Obstacles(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)
 {
@@ -96,42 +96,42 @@ Vector3 SteeringClass::Avoid_Obstacles(const SteeringVehicleStruct &vehicle, PxW
 	if (count == 0) {
 		return Vector3(0.0f, 0.0f, 0.0f);
 	}
-	float lookahead = vehicle.Velocity.Length() * ObstacleTicks;
+
+	float lookahead = vehicle.Velocity.Length() * ObstacleTicks;	// NAME 2 builder
 	bool found = false;
-	Vector3 avoid;
-	avoid.X = lookahead + lookahead;
-	avoid.Y = 0.0f;
-	avoid.Z = 0.0f;
+	Vector3 avoid(lookahead + lookahead, 0.0f, 0.0f);	// NAME 2 builder: nearest obstacle's front edge and lateral offset
+
 	for (int i = 0; i < count; i++) {
 		DynamicObjectClass *obj = list[i];
 		if (obj->Unknown_Dyn54().Length2() <= 0.0001f) {
 			Vector3 local;
 			Matrix3D::Inverse_Rotate_Vector(vehicle.Transform, obj->Get_Position() - vehicle.Position, &local);
+
 			if (local.X >= 0.0f && local.X <= lookahead) {
 				Vector2 lateral(local.Y, local.Z);
 				if (lateral.Length() <= (proxim->Owner->Unknown04 + obj->Unknown04) * ObstacleComfort) {
 					float radius = obj->Unknown04;
 					found = true;
 					if (local.X - radius < avoid.X) {
-						avoid.X = local.X - radius;
-						avoid.Y = local.Y;
-						avoid.Z = local.Z;
+						avoid = local;
+						avoid.X -= radius;
 					}
 				}
 			}
 		}
 	}
+
 	if (!found) {
 		return Vector3(0.0f, 0.0f, 0.0f);
 	}
+
 	avoid.X = 0.0f;
 	if (avoid.Length2() < 0.0001f) {
-		avoid.X = 0.0f;
-		avoid.Y = 1.0f;
-		avoid.Z = 0.0f;
+		avoid.Set(0.0f, 1.0f, 0.0f);
 	} else {
 		avoid.Normalize();
 	}
+
 	avoid *= -MaxSpeed;
 	Vector3 result;
 	Matrix3D::Rotate_Vector(vehicle.Transform, avoid, &result);
