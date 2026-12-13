@@ -2036,7 +2036,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | audio/sectorsound.cpp | reconstructed | 11 | 0 | - | - | - |  |
 | shared/segline_create.cpp | reconstructed | 15 | 0 | - | - | - |  |
 | shared/selector.cpp | reconstructed | 26 | 0 | - | - | - |  |
-| client/tasks/settings_store.cpp | reconstructed | 99 | 0 | - | - | - |  |
+| client/tasks/settings_store.cpp | reconstructed | 100 | 0 | - | - | - |  |
 | client/ship_equip_pip.cpp | reconstructed | 14 | 0 | - | - | - |  |
 | client/ship_pip.cpp | reconstructed | 63 | 0 | - | - | - |  |
 | client/ship_stats_display.cpp | reconstructed | 29 | 0 | - | - | - |  |
@@ -2188,7 +2188,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/ui_radio_list.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | client/ui_radio_main.cpp | reconstructed | 55 | 0 | - | - | - |  |
 | client/ui_refinery.cpp | reconstructed | 97 | 0 | - | - | - |  |
-| client/ui_registration.cpp | reconstructed | 321 | 0 | - | - | - |  |
+| client/ui_registration.cpp | reconstructed | 320 | 0 | - | - | - |  |
 | client/ui_scan.cpp | reconstructed | 93 | 0 | - | - | - |  |
 | client/ui_scut.cpp | reconstructed | 91 | 0 | - | - | - |  |
 | client/ui_scut_gadgets.cpp | reconstructed | 49 | 0 | - | - | - |  |
