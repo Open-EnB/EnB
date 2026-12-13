@@ -512,7 +512,7 @@ void WWProfileManager::Increment_Frame_Counter( void )
 
 }
 
-
+bool WWProfileManager::Is_Collecting( void ) { return ProfileCollecting; }
 /***********************************************************************************************
  * WWProfileManager::Get_Time_Since_Reset -- returns the elapsed time since last reset         *
  *                                                                                             *
@@ -1148,3 +1148,5 @@ WWProfileHierachyInfoClass::~WWProfileHierachyInfoClass( void )
 // EnB: Read_Frame (line 805 at the freeze): E&B's Read_Frame (inlined in WWProfileManager::Load_Profile_Log 0x9EB4C0)
 //       returns pos after the frame loop: the client stores the loop index (0x9EB90D mov [esp+0x14], ebp) with no
 //       Read_Line call; Renegade calls Read_Line
+// EnB: WWProfileManager::Is_Collecting (0x9EAD60, after Increment_Frame_Counter): E&B's; returns
+//       ProfileCollecting (mov al, [0xC40450]; ret); nothing in the client calls it

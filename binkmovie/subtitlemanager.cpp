@@ -45,8 +45,8 @@
 #include <stdlib.h>
 
 static int SubTitleFontSize = 14;					// NAME 2 [SubTitleFontSize]: Get_FontChars' point size (0xBCEBB8)
-static StringClass SubTitleFileName("subtitle.txt");	// NAME 2 [SubTitleFileName]: the file Load_Sub_Titles opens (0xC40B20)
-static StringClass SubTitleFontName("arial");			// NAME 2 [SubTitleFontName]: Get_FontChars' name (0xC40B1C)
+StringClass SubTitleManagerClass::SubTitleFileName("subtitle.txt");	// NAME 2 [SubTitleFileName]: the file Load_Sub_Titles opens (0xC40B20)
+StringClass SubTitleManagerClass::SubTitleFontName("arial");			// NAME 2 [SubTitleFontName]: Get_FontChars' name (0xC40B1C)
 
 
 /******************************************************************************
@@ -363,3 +363,5 @@ void SubTitleManagerClass::Render()
 // EnB: SubTitleManagerClass::Process (0xA170E0): an expired subtitle is not erased (no Renderer.Reset)
 // EnB: SubTitleManagerClass::Draw_Sub_Title (0xA17160) and Render (0xA17240): through the renderer pointer,
 //       nothing when it is NULL
+// EnB: SubTitleManagerClass::SubTitleFileName / SubTitleFontName (lines 48-49 at the freeze): defined as the class's
+//       static data members (subtitlemanager.h): their atexit helpers test and set the guard byte 0xC40B24 (0xA16D50, 0xA16E00)

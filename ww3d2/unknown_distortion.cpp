@@ -27,17 +27,18 @@
 
 /*
 ** The objects to draw this frame (0xC0BAA8), and whether the hardware can draw them (0xC0BAD8).
-** The list has external linkage: as a file static, VC6 loads the inlined Add's vtable before the
-** growth sum (0x995E20, 0x996180 differ); SoundSceneObjClass's global list has the client's order.
+** The list is a static data member: its atexit helper 0x995D60 tests and sets bit 1 of the guard byte
+** 0xC0BA68 (VC6's form for a class's static data member; a global's or a file static's has no guard).
+** As a file static, VC6 loads the inlined Add's vtable before the growth sum (0x995E20, 0x996180 differ).
 */
-DynamicVectorClass<UnknownDistortionClass *>			DistortionList;
+DynamicVectorClass<UnknownDistortionClass *>			UnknownDistortionClass::DistortionList;
 static bool														DistortionEnabled;
 
 
 // Called when a render device is set (0x995DC0): the back buffer must fit in a texture
 void Unknown_Reset_Distortion_List(void)
 {
-	DistortionList.Reset_Active();
+	UnknownDistortionClass::DistortionList.Reset_Active();
 	DistortionEnabled = false;
 
 	const DX8Caps * caps = DX8Wrapper::Get_Current_Caps();
@@ -55,18 +56,18 @@ void Unknown_Reset_Distortion_List(void)
 // 0x995E20
 void Unknown_Add_To_Distortion_List(UnknownDistortionClass * obj)
 {
-	DistortionList.Add(obj);
+	UnknownDistortionClass::DistortionList.Add(obj);
 }
 
 // Draws this frame's objects and empties the list (0x995E80)
 void Unknown_Render_Distortion_List(CameraClass & camera)
 {
 	if (DistortionEnabled) {
-		for (int i = 0; i < DistortionList.Count(); i++) {
-			DistortionList[i]->Unknown_Render_Distortion(camera);
+		for (int i = 0; i < UnknownDistortionClass::DistortionList.Count(); i++) {
+			UnknownDistortionClass::DistortionList[i]->Unknown_Render_Distortion(camera);
 		}
 	}
-	DistortionList.Reset_Active();
+	UnknownDistortionClass::DistortionList.Reset_Active();
 }
 
 
