@@ -4,10 +4,10 @@ Functions named so far, by region and by the kind of evidence. "Exact" means pro
 
 | Region | Functions found | Named | Exact | vtable | strings | Named bytes (approx.) |
 |---|---|---|---|---|---|---|
-| app (E&B, 0x401000-0x8C1B50) | 19887 | 18680 | 18661 | 14 | 5 | 3420 KB |
+| app (E&B, 0x401000-0x8C1B50) | 19887 | 18686 | 18673 | 8 | 5 | 3433 KB |
 | libraries (0x8C1B50-end) | 8031 | 7327 | 7322 | 1 | 4 | 1336 KB |
 
-Functions first named through vtables in this run: 15.
+Functions first named through vtables in this run: 9.
 
 | Compiler / linker output in the library region | Starts | Bytes |
 |---|---|---|
