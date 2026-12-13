@@ -54,7 +54,7 @@ void TractorCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 	}
 	Unknown0C->Update_Camera(pos, rot);
 	if (Phase == 3) {
-		Client->CameraManager->Unknown_79B2B0(0x10);
+		Client->CameraManager->Set_Bit(0x10);
 		Client->TractorTargetID = 0;
 		*mode = 1;
 		return;
@@ -124,7 +124,7 @@ void TractorCameraControllerClass::Place_Module()
 {
 	int id = Client->TractorTargetID; ClientObjectClass *target = Client->Find_Object(id);
 	if (!target) {
-		Client->CameraManager->Unknown_79B2B0(0x10);
+		Client->CameraManager->Set_Bit(0x10);
 		return;
 	}
 	ClientObjectClass *ship = Client->Get_Avatar();

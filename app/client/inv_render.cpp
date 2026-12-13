@@ -895,7 +895,7 @@ void InventoryRenderClass::Unknown_68EB10(ItemTemplateClass *item)
 			break;
 		}
 	}
-	Unknown_6A8A40(texture.Peek());
+	Delete_Texture(texture.Peek());
 }
 
 

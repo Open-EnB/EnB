@@ -162,7 +162,7 @@ bool VerbInterface::Process_Input(int event)
 				break;
 			case VERB_LAND:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1D, Get_Object()->Get_Game_ID(), 0));
-				client->CameraManager->Unknown_79B2B0(8);
+				client->CameraManager->Set_Bit(8);
 				client->LandTargetID = Get_Object()->Get_Game_ID();
 				SoundLibrary::Play_2D_Sound("Landing_Init", 2);
 				client->Get_Ship()->Unknown_6FC950(true);

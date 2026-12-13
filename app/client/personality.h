@@ -35,7 +35,7 @@ public:
 
 	PersonalityClass();	// 0x78F700
 	~PersonalityClass();							// 0x78F850
-	virtual void Unknown_78F9F0();					// +0x00 0x78F9F0: frees the name, moods and body animations  // NAME 1: neutral (D10)
+	virtual void Release();					// +0x00 0x78F9F0: frees the name, moods and body animations  // NAME 5 thunk confirmed: the client's anchored thunk 0x409B7E; was Unknown_78F9F0
 	virtual bool Load_Data(const char *filename);		// +0x04 0x78FCB0  // NAME 5 thunk probable [filename 2] ; was Load
 	virtual int Get_Gender() { return(Gender); }				// +0x08 0x78F730  // NAME 2: what it returns
 	virtual const char *Get_Name() const { return(Name); }			// +0x0C 0x78F750  // NAME 5 thunk confirmed

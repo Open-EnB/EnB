@@ -526,7 +526,7 @@ void ClassSelectInterface::Unknown_576270()
 static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// device (D302): inline-helper, holds 0x576AC0 (N36 2026-12-06: written out at the site residue 19, with the reads gone too 67)  // NAME 1 neutral [c 1]: (D10)
 // 0xBDA908 (the description's "") is the pooled empty string literal
 // @0x576360
-void ClassSelectInterface::Unknown_576360()
+void ClassSelectInterface::Update_Skill_Info()
 {
 	char section[64];
 	char entry[64];
@@ -694,7 +694,7 @@ void ClassSelectInterface::Unknown_5779D0()
 {
 	Unknown_576A60();
 	Unknown_5761D0();
-	Unknown_576360();
+	Update_Skill_Info();
 	Unknown_5767F0();
 	CharacterView->Unknown_67C440(ClassSelectClasses[CurrentClassIndex][0], false);
 	int angle = ClassSelectClasses[CurrentClassIndex][2];  // NAME 2 builder
@@ -983,7 +983,7 @@ void ClassSelectInterface::Unknown_577DA0(FlashingGadgetEvent *event, GadgetClas
 }
 
 
-// Unknown_576360 inlines it
+// Update_Skill_Info inlines it
 // @0x577E70
 void ClassSelectInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_577E70
 {

@@ -566,7 +566,7 @@ bool ChatPanelInterface::Process_Input(int key)
 			return(true);
 		case 5:
 		case 6:
-			Unknown_56BEF0();
+			Chat_With_Target();
 			return(true);
 		case 16:
 			if (!Unknown_7CA2D0()->Get_Unknown34()) {
@@ -2159,7 +2159,7 @@ void ChatPanelInterface::Unknown_569A00()
 				return;
 			}
 		}
-	} else if (sclient->CameraManager && !sclient->CameraManager->Unknown_79B600()) {
+	} else if (sclient->CameraManager && !sclient->CameraManager->Is_Camera_State_Valid()) {
 		for (i = 0; i < 7; i++) {
 			if (!strcmp(ShipEmoteTable[i][0], text.c_str())) {
 				Client->Handle_Command(ShipEmoteTable[i][1]);
@@ -2281,7 +2281,7 @@ void ChatPanelInterface::Set_Lag_Flag(bool on)
 }
 
 // 0x56BA80
-bool ChatPanelInterface::Unknown_56BA80()
+bool ChatPanelInterface::Is_Focused()
 {
 	return(LagFlag);
 }
@@ -2320,7 +2320,7 @@ void ChatPanelInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 // 0x56BEF0
-void ChatPanelInterface::Unknown_56BEF0()
+void ChatPanelInterface::Chat_With_Target()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;

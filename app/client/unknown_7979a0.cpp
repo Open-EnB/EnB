@@ -47,7 +47,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 	switch (Unknown10) {
 		case 0:
 			if (Get_Flag(1)) {
-				Client->CameraManager->Unknown_79B2B0(5);
+				Client->CameraManager->Set_Bit(5);
 				Clear_Flag(1);
 			} else if ((Flags & 1) || Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 1;
@@ -60,7 +60,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 				Clear_Flag(0);
 			}
 			if (Get_Flag(1)) {
-				Client->CameraManager->Unknown_79B2B0(5);
+				Client->CameraManager->Set_Bit(5);
 				Clear_Flag(1);
 			} else if (Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
@@ -73,7 +73,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			break;
 		case 2:
 			if (Get_Flag(1)) {
-				Client->CameraManager->Unknown_79B2B0(5);
+				Client->CameraManager->Set_Bit(5);
 				Clear_Flag(1);
 			} else if (Client->CurrentTime > (unsigned)Unknown14) {
 				NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Get_Target_Path();
@@ -115,7 +115,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			break;
 		case 3:
 			if (Get_Flag(1)) {
-				Client->CameraManager->Unknown_79B2B0(5);
+				Client->CameraManager->Set_Bit(5);
 				Clear_Flag(1);
 			} else if (Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
@@ -131,7 +131,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 				Unknown14 = Client->CurrentTime + 2000;
 				Clear_Flag(1);
 			} else if (Client->CurrentTime > (unsigned)Unknown14) {
-				Client->CameraManager->Unknown_79B2B0(5);
+				Client->CameraManager->Set_Bit(5);
 			}
 			break;
 	}

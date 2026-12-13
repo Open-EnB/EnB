@@ -237,7 +237,7 @@ void RenderStateListClass::Unknown_45A9F0(RenderStateTrackerClass *owner)
 }
 
 // 0x45AA40
-void RenderStateListClass::Unknown_45AA40(void *value, bool recursive)
+void RenderStateListClass::Notify_Callbacks(void *value, bool recursive)  // NAME 5 thunk confirmed [value 2, recursive 2]
 {
 	for (RenderStateClass *state = Head; state != NULL; state = state->Next) {
 		state->Set_User_Data(value, recursive);

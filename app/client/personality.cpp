@@ -14,11 +14,11 @@ PersonalityClass::PersonalityClass() { Moods = NULL; Name = NULL; BAnims = NULL;
 // The Text member is destroyed after this body (the client inlines its destructor).
 PersonalityClass::~PersonalityClass()
 {
-	Unknown_78F9F0();
+	Release();
 }
 
 // 0x78F9F0
-void PersonalityClass::Unknown_78F9F0()
+void PersonalityClass::Release()
 {
 	if (Name) {
 		delete [] Name;
@@ -172,7 +172,7 @@ PersonalityClass *PersonalityEntry::Get_Data()
 		if (Data == NULL) {
 			Data = new PersonalityClass;
 		} else {
-			Data->Unknown_78F9F0();
+			Data->Release();
 		}
 		if (!Data->Load_Data(Filename) && !Data->Load_Data("personalities\\Personality00.ini")) {
 			delete Data;

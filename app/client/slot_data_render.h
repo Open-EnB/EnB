@@ -54,7 +54,7 @@ public:
 
 	int Get_Slot() { return(Unknown20); }									// (0x6A6EA0's register)  // NAME 3 agree qwen+sonnet: the accessor of Unknown20, the slot
 	protected: void Set_Texture(TextureClass *texture); public:								// 0x6A89D0  // NAME 5 thunk [texture 3 agree]: neutral / thunk order probable, binary.md 5.11
-	void Unknown_6A8A40(TextureClass *texture);								// 0x6A8A40 (Unknown10's)  // NAME 3 agree qwen+sonnet [texture]: neutral
+	void Delete_Texture(TextureClass *texture);								// 0x6A8A40 (Unknown10's)  // NAME 5 thunk confirmed [texture 2]: the client's anchored thunk 0x409E3A; was Unknown_6A8A40
 	protected: void Set_Mask(bool on); public:											// 0x6A8AB0 (Mask on or off the container; inv_render.cpp's)	// NAME 5 thunk probable [on 3 agree]; was Unknown_6A8AB0
 	int Unknown_6A8B30();													// 0x6A8B30 (the sort level, or 8)
 	void Add_To_Scene(SceneClass *scene);									// 0x6A8B60 (AddedToScene)  // NAME 5 thunk [scene 3 agree]: its FAIL_IF / thunk order probable, binary.md 5.11

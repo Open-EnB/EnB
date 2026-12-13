@@ -233,7 +233,7 @@ void RenderStateHAnimClass::Set_Render_State(RenderStateTrackerClass *owner)
 
 void RenderStateHAnimClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
-	Unknown_457E90();
+	Delete_Render_State();
 	Unknown58 = -1.0f;
 	Combo.Set_Frame(0.0f);
 	owner->Flags &= ~2;

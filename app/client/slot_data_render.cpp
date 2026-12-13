@@ -165,7 +165,7 @@ SlotDataRenderClass::~SlotDataRenderClass()
 		Remove_From_Scene();
 	}
 	Unknown_495FD0(Mesh, Unknown24, 0);
-	Unknown_6A8A40(0);
+	Delete_Texture(0);
 	if (Unknown10) Container->Remove_Sub_Object(Unknown10.Peek());
 	Unknown10 = NULL;
 	Mask = NULL;
@@ -268,7 +268,7 @@ void SlotDataRenderClass::Set_Texture(TextureClass *texture)
 }
 
 // 0x6A8A40
-void SlotDataRenderClass::Unknown_6A8A40(TextureClass *texture)
+void SlotDataRenderClass::Delete_Texture(TextureClass *texture)  // NAME 5 thunk confirmed [texture 2]
 {
 	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	// device (D302): dead-read x7, holds 0x6A80D0 (see the notes: seven dead reads keep this out of line in the destructor)
 	if (Unknown10) {

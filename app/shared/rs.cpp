@@ -54,7 +54,7 @@ RenderStateClass::RenderStateClass(const RenderStateListClass *list, const Rende
 // 0x457D20
 RenderStateClass::~RenderStateClass()
 {
-	Unknown_457E90();
+	Delete_Render_State();
 	if (Next != NULL) {
 		delete Next;
 	}
@@ -74,7 +74,7 @@ void RenderStateClass::Unknown_457E10()
 }
 
 // 0x457E90: flag 4 off, unlinked
-void RenderStateClass::Unknown_457E90()
+void RenderStateClass::Delete_Render_State()
 {
 	Flags &= ~0x10;
 	Unlink();
@@ -187,7 +187,7 @@ void RenderStateClass::Set_User_Data(void *value, bool recursive)
 // 0x4582E0
 void RenderStateClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
-	Unknown_457E90();
+	Delete_Render_State();
 }
 
 // 0x458330
