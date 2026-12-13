@@ -1,0 +1,73 @@
+{
+  "base": "b664ad1e1951cdb297438836645233bb7b04458b",
+  "file": "app/client/extrap.cpp",
+  "base_sha256": "b2d8532eea1d3032748ad230271ebb92e36527592604fde5f0ea52c1b2053b25",
+  "address": "0x713D70",
+  "instructions": "Apply each patch separately at the base with git apply, build the indicated unit with VC6 SP4 and compare it at the given address. Raw and stack-masked figures count instruction differences. Exactness also requires relocation and branch checks.",
+  "controls": [
+    {
+      "test": "Use the three separate translation setters.",
+      "source_sha256": "c84fddc5d7cc6419c4e70c0ea0b794fa5e0438e977e810fe503a50371964d7eb",
+      "raw": 8,
+      "masked": 8,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1823,7 +1823,9 @@\n {\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n-\tTransform.Set_Translation(packet->Position);\n+\tTransform.Set_X_Translation(packet->Position.X);\n+\tTransform.Set_Y_Translation(packet->Position.Y);\n+\tTransform.Set_Z_Translation(packet->Position.Z);\n \tTractorSpeed = packet->TractorSpeed * 0.1f;\n \tVelocity = packet->Velocity * 0.1f;\n \tImpartedDecay = packet->ImpartedDecay * 0.1f;\n"
+    },
+    {
+      "test": "Name both unscaled inputs and omit the casts.",
+      "source_sha256": "e6cbf9849f31e1f67c8638299874fd5bcb2aa413f2d975ad65db453390b64666",
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1824,9 +1824,11 @@\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n \tTransform.Set_Translation(packet->Position);\n-\tTractorSpeed = packet->TractorSpeed * 0.1f;\n+\tfloat speed = packet->TractorSpeed;\n+\tTractorSpeed = speed * 0.1f;\n \tVelocity = packet->Velocity * 0.1f;\n-\tImpartedDecay = packet->ImpartedDecay * 0.1f;\n+\tfloat decay = packet->ImpartedDecay;\n+\tImpartedDecay = decay * 0.1f;\n \tTractorID = packet->TractorID;\n \tClient = client;\n }\n"
+    },
+    {
+      "test": "Cast both scaled products and read the packet directly.",
+      "source_sha256": "7fd8d9f44aaf8a45a490db53f51d3d0001cadc8cb93d669d72f3406c44b31ee6",
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1824,9 +1824,9 @@\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n \tTransform.Set_Translation(packet->Position);\n-\tTractorSpeed = packet->TractorSpeed * 0.1f;\n+\tTractorSpeed = (float)(packet->TractorSpeed * 0.1f);\n \tVelocity = packet->Velocity * 0.1f;\n-\tImpartedDecay = packet->ImpartedDecay * 0.1f;\n+\tImpartedDecay = (float)(packet->ImpartedDecay * 0.1f);\n \tTractorID = packet->TractorID;\n \tClient = client;\n }\n"
+    },
+    {
+      "test": "Omit the decay cast.",
+      "source_sha256": "b254829d7e5156217848d7ce8fe1095ae9541ad9fd3fd211c0e0c241177b7136",
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1824,9 +1824,11 @@\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n \tTransform.Set_Translation(packet->Position);\n-\tTractorSpeed = packet->TractorSpeed * 0.1f;\n+\tfloat speed = packet->TractorSpeed;\n+\tTractorSpeed = (float)(speed * 0.1f);\n \tVelocity = packet->Velocity * 0.1f;\n-\tImpartedDecay = packet->ImpartedDecay * 0.1f;\n+\tfloat decay = packet->ImpartedDecay;\n+\tImpartedDecay = decay * 0.1f;\n \tTractorID = packet->TractorID;\n \tClient = client;\n }\n"
+    },
+    {
+      "test": "Omit the speed cast.",
+      "source_sha256": "adb49d40f5f063d660f1bc8af4bb620cc3bb59ab074635c2e62a9cc2f715dbb6",
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1824,9 +1824,11 @@\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n \tTransform.Set_Translation(packet->Position);\n-\tTractorSpeed = packet->TractorSpeed * 0.1f;\n+\tfloat speed = packet->TractorSpeed;\n+\tTractorSpeed = speed * 0.1f;\n \tVelocity = packet->Velocity * 0.1f;\n-\tImpartedDecay = packet->ImpartedDecay * 0.1f;\n+\tfloat decay = packet->ImpartedDecay;\n+\tImpartedDecay = (float)(decay * 0.1f);\n \tTractorID = packet->TractorID;\n \tClient = client;\n }\n"
+    },
+    {
+      "test": "Read the decay directly.",
+      "source_sha256": "d2725e8c8fb9bc949f90f713a0145bf3c2c269e5eba94816eb71e7c92efc4b12",
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1824,9 +1824,10 @@\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n \tTransform.Set_Translation(packet->Position);\n-\tTractorSpeed = packet->TractorSpeed * 0.1f;\n+\tfloat speed = packet->TractorSpeed;\n+\tTractorSpeed = (float)(speed * 0.1f);\n \tVelocity = packet->Velocity * 0.1f;\n-\tImpartedDecay = packet->ImpartedDecay * 0.1f;\n+\tImpartedDecay = (float)(packet->ImpartedDecay * 0.1f);\n \tTractorID = packet->TractorID;\n \tClient = client;\n }\n"
+    },
+    {
+      "test": "Read the speed directly.",
+      "source_sha256": "2c594eb8505a2fdcd964ecda0ddc227ccccf37ccf9b0c84fde5003ea604608d7",
+      "raw": 2,
+      "masked": 2,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1824,9 +1824,10 @@\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n \tTransform.Set_Translation(packet->Position);\n-\tTractorSpeed = packet->TractorSpeed * 0.1f;\n+\tTractorSpeed = (float)(packet->TractorSpeed * 0.1f);\n \tVelocity = packet->Velocity * 0.1f;\n-\tImpartedDecay = packet->ImpartedDecay * 0.1f;\n+\tfloat decay = packet->ImpartedDecay;\n+\tImpartedDecay = (float)(decay * 0.1f);\n \tTractorID = packet->TractorID;\n \tClient = client;\n }\n"
+    },
+    {
+      "test": "Keep both packet floats and convert the two products to float.",
+      "source_sha256": "36530eb4850d0869368806ecc53f4cf15a6daf07da619e048b8666724416266c",
+      "raw": 0,
+      "masked": 0,
+      "frame": "0x40",
+      "patch": "--- a/app/client/extrap.cpp\n+++ b/app/client/extrap.cpp\n@@ -1817,20 +1817,20 @@\n \tCurrent = new ComponentState(packet, client);\n }\n \n-\n-// NOT EXACT: 0x713D70 scheduling: the epilogue's load of the saved EH link comes after `pop edi` in the client, before the last stores here\n+// 0x713D70\n ComponentState::ComponentState(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)\n {\n \tTime = packet->TimeStamp;\n \tTransform = Build_Matrix3D(packet->Orientation);\n \tTransform.Set_Translation(packet->Position);\n-\tTractorSpeed = packet->TractorSpeed * 0.1f;\n+\tfloat speed = packet->TractorSpeed;\t// NAME 2 builder: tractor speed before scaling to one tick\n+\tTractorSpeed = (float)(speed * 0.1f);\n \tVelocity = packet->Velocity * 0.1f;\n-\tImpartedDecay = packet->ImpartedDecay * 0.1f;\n+\tfloat decay = packet->ImpartedDecay;\t// NAME 2 builder: imparted decay before scaling to one tick\n+\tImpartedDecay = (float)(decay * 0.1f);\n \tTractorID = packet->TractorID;\n \tClient = client;\n }\n-\n \n ComponentState::ComponentState(const ComponentState &other) :\n \tSimState(other)\n"
+    }
+  ]
+}

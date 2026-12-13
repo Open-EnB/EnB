@@ -1,0 +1,41 @@
+{
+  "base": "b664ad1e1951cdb297438836645233bb7b04458b",
+  "file": "app/client/sclient.cpp",
+  "base_sha256": "57b65395ca5717a8b606172daa43c8769fd8476518871b6cfb48448892b58de6",
+  "address": "0x749590",
+  "instructions": "Apply each patch separately at the base with git apply, build the indicated unit with VC6 SP4 and compare it at the given address. Raw and stack-masked figures count instruction differences. Exactness also requires relocation and branch checks.",
+  "controls": [
+    {
+      "test": "Name the start of the arguments before constructing the words vector.",
+      "source_sha256": "7ed2d05bbe33b70bea4e2106f3fc3b01a6c9eb51645193c6a81a286c3f340076",
+      "raw": 40,
+      "masked": 40,
+      "frame": "0x2a4",
+      "patch": "--- a/app/client/sclient.cpp\n+++ b/app/client/sclient.cpp\n@@ -3265,8 +3265,9 @@\n \t\t}\n \t\treturn(true);\n \t}\n+\tchar *rest = buffer + skip;\n \tstd::vector<std::string> words;\n-\tUnknown_740050(buffer + skip, \" \", 2, words);\n+\tUnknown_740050(rest, \" \", 2, words);\n \tif (words.size() != 2) {\n \t\tif (skip == 6) Unknown_74D990(CHAT_TYPE_TIP, \"Usage: /tell <player> <message>.\", 0);\n \t\telse Unknown_74D990(CHAT_TYPE_TIP, \"Usage: /t <player> <message>.\", 0);\n@@ -3287,7 +3288,6 @@\n \tchat_panel->Unknown_5658B0(name.c_str());\n \treturn(true);\n }\n-\n \n \n \n"
+    },
+    {
+      "test": "Store the comparison result in an int and leave the argument address in the call.",
+      "source_sha256": "0546bc068be1c579e5524bbc50b1ed7aa9e2658fbae9938e98d4656fbd20807a",
+      "raw": 3,
+      "masked": 3,
+      "frame": "0x2a4",
+      "patch": "--- a/app/client/sclient.cpp\n+++ b/app/client/sclient.cpp\n@@ -3247,7 +3247,7 @@\n bool SpaceClientClass::Unknown_749590(const char *text)\n {\n \tint skip = 0;\n-\tif (strncmp(text, \"/tell\", 5) == 0) {\n+\tint tell = strncmp(text, \"/tell\", 5); if (tell == 0) {\n \t\tskip = 6;\n \t} else if (strncmp(text, \"/t\", 2) == 0 && (strlen(text) == 2 || text[2] == ' ')) {\n \t\tskip = 3;\n"
+    },
+    {
+      "test": "Use a bool for the /tell test alongside the argument pointer.",
+      "source_sha256": "03769dc21cd5240b8faf4a806ee584a30b9977482c1ff3ed92e8eba60ea18f90",
+      "raw": 3,
+      "masked": 3,
+      "frame": "0x2a4",
+      "patch": "--- a/app/client/sclient.cpp\n+++ b/app/client/sclient.cpp\n@@ -3247,7 +3247,7 @@\n bool SpaceClientClass::Unknown_749590(const char *text)\n {\n \tint skip = 0;\n-\tif (strncmp(text, \"/tell\", 5) == 0) {\n+\tbool tell = strncmp(text, \"/tell\", 5) == 0; if (tell) {\n \t\tskip = 6;\n \t} else if (strncmp(text, \"/t\", 2) == 0 && (strlen(text) == 2 || text[2] == ' ')) {\n \t\tskip = 3;\n@@ -3265,8 +3265,9 @@\n \t\t}\n \t\treturn(true);\n \t}\n+\tchar *rest = buffer + skip;\n \tstd::vector<std::string> words;\n-\tUnknown_740050(buffer + skip, \" \", 2, words);\n+\tUnknown_740050(rest, \" \", 2, words);\n \tif (words.size() != 2) {\n \t\tif (skip == 6) Unknown_74D990(CHAT_TYPE_TIP, \"Usage: /tell <player> <message>.\", 0);\n \t\telse Unknown_74D990(CHAT_TYPE_TIP, \"Usage: /t <player> <message>.\", 0);\n@@ -3287,7 +3288,6 @@\n \tchat_panel->Unknown_5658B0(name.c_str());\n \treturn(true);\n }\n-\n \n \n \n"
+    },
+    {
+      "test": "Name both the int comparison result and the argument pointer.",
+      "source_sha256": "34ca1e8dceb81d1fcbb61839ecdfc0f71b64a55fa4ee46e12f5bd05f50ab734b",
+      "raw": 0,
+      "masked": 0,
+      "frame": "0x2a4",
+      "patch": "--- a/app/client/sclient.cpp\n+++ b/app/client/sclient.cpp\n@@ -3242,12 +3242,12 @@\n \n \n \n-// NOT EXACT: order-only (explain.py): 296 instructions as the client's; `buffer + skip` and the EH state are scheduled after the vector's members (the client computes buffer + skip first); a rest local before the vector gives the client's order but swaps text / skip between ebp / ebx\n // 0x749590 (0x74ABC0): '/tell <player> <message>' ('/t'): the avatar's chat stream and the line to the server\n bool SpaceClientClass::Unknown_749590(const char *text)\n {\n \tint skip = 0;\n-\tif (strncmp(text, \"/tell\", 5) == 0) {\n+\tint tell_compare = strncmp(text, \"/tell\", 5);\t// NAME 2 builder: result of comparing the long command\n+\tif (tell_compare == 0) {\n \t\tskip = 6;\n \t} else if (strncmp(text, \"/t\", 2) == 0 && (strlen(text) == 2 || text[2] == ' ')) {\n \t\tskip = 3;\n@@ -3265,8 +3265,9 @@\n \t\t}\n \t\treturn(true);\n \t}\n+\tchar *rest = buffer + skip;\t// NAME 2 builder: name and message after the command\n \tstd::vector<std::string> words;\n-\tUnknown_740050(buffer + skip, \" \", 2, words);\n+\tUnknown_740050(rest, \" \", 2, words);\n \tif (words.size() != 2) {\n \t\tif (skip == 6) Unknown_74D990(CHAT_TYPE_TIP, \"Usage: /tell <player> <message>.\", 0);\n \t\telse Unknown_74D990(CHAT_TYPE_TIP, \"Usage: /t <player> <message>.\", 0);\n@@ -3287,7 +3288,6 @@\n \tchat_panel->Unknown_5658B0(name.c_str());\n \treturn(true);\n }\n-\n \n \n \n"
+    }
+  ]
+}
