@@ -41081,5 +41081,131 @@
   "evidence": "IM8 (run 2026-12-13): the tree item / line structs are nested in TreeMenuInterface in the client (the thunk order)",
   "kind": "vtable",
   "replaces": "??_7?$VectorClass@UUITreeMItemStruct@@@@6B@"
+ },
+ {
+  "address": "0x431E30",
+  "symbol": "??0AmbientSoundClass@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "??0Unknown431E30Class@@QAE@XZ"
+ },
+ {
+  "address": "0x432080",
+  "symbol": "??1AmbientSoundClass@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "??1Unknown431E30Class@@QAE@XZ"
+ },
+ {
+  "address": "0x4322B0",
+  "symbol": "?Load_INI@AmbientSoundClass@@QAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Load_INI@Unknown431E30Class@@QAEXXZ"
+ },
+ {
+  "address": "0x4325F0",
+  "symbol": "?Set_Paused@AmbientSoundClass@@QAEX_N@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Set_Paused@Unknown431E30Class@@QAEX_N@Z"
+ },
+ {
+  "address": "0x432610",
+  "symbol": "?Play@AmbientSoundClass@@QAEXH_N@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Play@Unknown431E30Class@@QAEXH_N@Z"
+ },
+ {
+  "address": "0x4327D0",
+  "symbol": "?Stop@AmbientSoundClass@@QAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Stop@Unknown431E30Class@@QAEXXZ"
+ },
+ {
+  "address": "0x432840",
+  "symbol": "?Resume@AmbientSoundClass@@QAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Resume@Unknown431E30Class@@QAEXXZ"
+ },
+ {
+  "address": "0x432880",
+  "symbol": "?Is_Playing@AmbientSoundClass@@QAEHXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Is_Playing@Unknown431E30Class@@QAEHXZ"
+ },
+ {
+  "address": "0x4328B0",
+  "symbol": "?Update@AmbientSoundClass@@QAEX_N@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Update@Unknown431E30Class@@QAEX_N@Z"
+ },
+ {
+  "address": "0x432B00",
+  "symbol": "?Get_Default_Music@AmbientSoundClass@@QAEH_N@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown431E30Class",
+  "kind": "function",
+  "replaces": "?Get_Default_Music@Unknown431E30Class@@QAEH_N@Z"
+ },
+ {
+  "address": "0x78AF80",
+  "symbol": "??1AmbientActionsClass@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "??1Unknown78A910AnimStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x78BF30",
+  "symbol": "??1?$vector@VAmbientActionsClass@@V?$allocator@VAmbientActionsClass@@@std@@@std@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "??1?$vector@UUnknown78A910AnimStruct@@V?$allocator@UUnknown78A910AnimStruct@@@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x78BFC0",
+  "symbol": "?_Destroy@?$vector@VAmbientActionsClass@@V?$allocator@VAmbientActionsClass@@@std@@@std@@IAEXPAVAmbientActionsClass@@0@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "?_Destroy@?$vector@UUnknown78A910AnimStruct@@V?$allocator@UUnknown78A910AnimStruct@@@std@@@std@@IAEXPAUUnknown78A910AnimStruct@@0@Z"
+ },
+ {
+  "address": "0x78C020",
+  "symbol": "?insert@?$vector@VAmbientActionsClass@@V?$allocator@VAmbientActionsClass@@@std@@@std@@QAEXPAVAmbientActionsClass@@IABU3@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "?insert@?$vector@UUnknown78A910AnimStruct@@V?$allocator@UUnknown78A910AnimStruct@@@std@@@std@@QAEXPAUUnknown78A910AnimStruct@@IABU3@@Z"
+ },
+ {
+  "address": "0x78C4B0",
+  "symbol": "?copy@std@@YAPAVAmbientActionsClass@@PAU2@00@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "?copy@std@@YAPAUUnknown78A910AnimStruct@@PAU2@00@Z"
+ },
+ {
+  "address": "0x78C940",
+  "symbol": "?_Construct@std@@YAXPAVAmbientActionsClass@@ABU2@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAUUnknown78A910AnimStruct@@ABU2@@Z"
+ },
+ {
+  "address": "0x78CB90",
+  "symbol": "??4AmbientActionsClass@@QAEAAU0@ABU0@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "??4Unknown78A910AnimStruct@@QAEAAU0@ABU0@@Z"
+ },
+ {
+  "address": "0x78CE60",
+  "symbol": "??_GAmbientActionsClass@@QAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
+  "kind": "function",
+  "replaces": "??_GUnknown78A910AnimStruct@@QAEPAXI@Z"
  }
 ]

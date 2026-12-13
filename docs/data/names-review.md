@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4968 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4970 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5997 | 25 |
-| 2 | one namer's description of what it is or does | 14349 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16153 | 4182 |
+| 2 | one namer's description of what it is or does | 14358 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16149 | 4180 |
 
 ## For review (score 3 and below)
 
@@ -41,9 +41,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `table` | `app/audio/surfacetypes.cpp:132` | neutral (D10); 0x442980, no callers |
 | 1 | `Unknown_442650` | `app/audio/surfacetypes.h:6` | neutral (D10) |
 | 1 | `Unknown_442870` | `app/audio/surfacetypes.h:7` | neutral (D10) |
-| 1 | `Unknown431E30Class` | `app/audio/unknown_431e30.cpp:10` | untagged neutral name |
 | 1 | `unknown_431e30.h` | `app/audio/unknown_431e30.h:5` | PROVISIONAL, the object's first address (no __FILE__ in it) |
-| 1 | `Unknown431E30Class` | `app/audio/unknown_431e30.h:17` | neutral (D10), the constructor's address |
 | 1 | `flag` | `app/audio/unknown_431e30.h:33` | neutral: parameter of Update |
 | 1 | `id` | `app/client/acticon.h:28` | neutral: parameter of ActionIconClass |
 | 1 | `ini` | `app/client/acticon.h:28` | neutral: parameter of ActionIconClass |
@@ -12286,7 +12284,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78B660` | `app/client/unknown_78a910.cpp:114` | untagged neutral name |
 | 1 | `Unknown_78AD20` | `app/client/unknown_78a910.cpp:121` | untagged neutral name |
 | 1 | `entry` | `app/client/unknown_78a910.cpp:123` | neutral |
-| 1 | `Unknown78A910AnimStruct` | `app/client/unknown_78a910.cpp:123` | untagged neutral name |
 | 1 | `Unknown_78B010` | `app/client/unknown_78a910.cpp:131` | untagged neutral name |
 | 1 | `Unknown398` | `app/client/unknown_78a910.cpp:133` | untagged neutral name |
 | 1 | `Unknown_78B290` | `app/client/unknown_78a910.cpp:138` | untagged neutral name |
@@ -12295,11 +12292,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78BA20` | `app/client/unknown_78a910.cpp:179` | untagged neutral name |
 | 1 | `Unknown0C0` | `app/client/unknown_78a910.cpp:270` | untagged neutral name |
 | 1 | `unknown_78a910.h` | `app/client/unknown_78a910.h:5` | named after unknown_78a910.cpp, whose name is provisional |
-| 1 | `Unknown78A910AnimStruct` | `app/client/unknown_78a910.h:20` | neutral (D10) |
 | 1 | `anim` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
 | 1 | `model` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
 | 1 | `motion` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
-| 1 | `Unknown78A910AnimStruct` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
+| 1 | `AmbientActionsClass` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
 | 1 | `a` | `app/client/unknown_78a910.h:44` | neutral |
 | 1 | `Unknown_1C4` | `app/client/unknown_78a910.h:46` | neutral |
 | 1 | `Unknown_78AD20` | `app/client/unknown_78a910.h:48` | neutral: neutral |
@@ -16328,8 +16324,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SoundRunning` | `app/audio/surfacetypes.cpp:20` | what it holds |
 | 2 | `ini` | `app/audio/surfacetypes.cpp:29` | builder |
 | 2 | `volume` | `app/audio/unknown_431e30.cpp:65` | builder |
+| 2 | `AmbientSoundClass::Set_Paused` | `app/audio/unknown_431e30.cpp:70` | builder |
+| 2 | `paused` | `app/audio/unknown_431e30.cpp:70` | builder: parameter of AmbientSoundClass::Set_Paused |
+| 2 | `AmbientSoundClass::Play` | `app/audio/unknown_431e30.cpp:76` | builder |
+| 2 | `track` | `app/audio/unknown_431e30.cpp:76` | builder: parameter of AmbientSoundClass::Play |
+| 2 | `loop` | `app/audio/unknown_431e30.cpp:76` | builder: parameter of AmbientSoundClass::Play |
+| 2 | `AmbientSoundClass::Get_Default_Music` | `app/audio/unknown_431e30.cpp:167` | builder |
+| 2 | `flag` | `app/audio/unknown_431e30.cpp:167` | builder: parameter of AmbientSoundClass::Get_Default_Music |
 | 2 | `MUSIC_SECTOR` | `app/audio/unknown_431e30.h:21` | State 4 plays the sector's DefaultMusic (Update 0x4328B0) |
 | 2 | `MUSIC_PAUSED` | `app/audio/unknown_431e30.h:22` | CurrentTrack once the fade-out of a pause ends |
+| 2 | `AmbientSoundClass` | `app/audio/unknown_431e30.h:25` | builder |
+| 2 | `AmbientSoundClass` | `app/audio/unknown_431e30.h:26` | builder |
 | 2 | `Load_INI` | `app/audio/unknown_431e30.h:27` | what it does |
 | 2 | `Play` | `app/audio/unknown_431e30.h:29` | what it does |
 | 2 | `Stop` | `app/audio/unknown_431e30.h:30` | what it does |
@@ -36533,7 +36538,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2700 |
+| thunk confirmed | 2702 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
