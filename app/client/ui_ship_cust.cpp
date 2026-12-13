@@ -1132,7 +1132,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)
 
 
 
-	Gadgets[id].Gadget->IsSelected = 1;
+	Gadgets[id].Gadget->Set_Selected(true);
 	Gadgets[id].Gadget->Start_Flashing(false, NULL);
 	Gadgets[id].Selected = true;
 }
@@ -1157,7 +1157,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 	if (it == Gadgets.end()) return;
 	do {
 		if (it->second.Group == group) {
-			it->second.Gadget->IsSelected = 0;
+			it->second.Gadget->Set_Selected(false);
 			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
 		}
@@ -1166,7 +1166,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 }
 
 
-// NOT EXACT: shape (5 masked rows, 1274/1274 instructions). In Unknown_61BAC0(3) the client calls _Tree::insert (0x61FC00) at 0x61CC8E and 0x61CCC6 and reads .first from [esp+0x20]. Our two calls to map::insert (0x61F8E0) read .first via eax, leaving the code four bytes short. Explicit insert changes the earlier pages' operator[] calls (attempts.csv 0x61BD80).
+
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
@@ -1323,11 +1323,11 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
-			Unknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
+			Get_Unknown64().Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
 			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());	// NAME 2 builder
+				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());	// NAME 2 builder
 				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}

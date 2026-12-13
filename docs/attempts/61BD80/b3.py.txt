@@ -1,0 +1,97 @@
+HYPOTHESIS = (
+    'cg-ship2 b3 (18 forms, --vms 1): fix overlay gadget.h include order (move #include "gadget.h" above "sclient.h" '
+    'so trybatch overlay gadget.h wins over tree sclient.h -> gadget.h) and test real GadgetClass inline member '
+    'Set_Selected(bool/int) / Select()/Deselect() (matching GadgetClass 10 existing inline bitfield accessors) on '
+    'gmu64, pn, base, gm (with/without RELOOK and at 61BAC0 only vs both 61BAC0+61BCE0), plus control & Clamp_Int cast.'
+)
+FILE = 'app/client/ui_ship_cust.cpp'
+HDR = 'app/client/gadget.h'
+SYMBOL = '?Unknown_61BD80@StarbaseShipCustomizeInterface@@QAEXH@Z'
+ADDRESS = 0x61BD80
+
+src = open(FILE, 'r').read()
+ghdr = open(HDR, 'r').read()
+
+def blk(a, b):
+    i = src.index(a)
+    return src[i:src.index(b, i)]
+
+ac = blk('// @0x61BAC0', '// @0x61BC50')
+ce = blk('// @0x61BCE0', '// NOT EXACT:')
+bd = blk('// @0x61BD80', '// @0x61D180')
+
+def fit(orig, new):
+    d = new.count('\n') - orig.count('\n')
+    if d > 0:
+        for _ in range(d):
+            if '\n\n' in new:
+                new = new.replace('\n\n', '\n', 1)
+            else:
+                raise AssertionError('cannot trim %d lines' % d)
+    elif d < 0:
+        new = new + '\n' * (-d)
+    assert orig.count('\n') == new.count('\n'), (orig.count('\n'), new.count('\n'))
+    return new
+
+# Move #include "gadget.h" above #include "sclient.h" (line-neutral!) so trybatch's overlay gadget.h is included first
+INC_OLD = '#include "sclient.h"\n#include "sbaseview.h"\n#include "client.h"\n#include "rendobj.h"\n#include "texture.h"\n#include "vertmaterial.h"\n#include "..\\..\\wwlib\\ref_ptr.h"\n#include "..\\shared\\g_assert.h"\n#include "..\\shared\\shipcust_desc.h"\n#include "ui_shipcust.h"\n#include "ui_ship_cust.h"\n#include "decal.h"\n#include "gadget.h"\n'
+INC_NEW = '#include "gadget.h"\n#include "sclient.h"\n#include "sbaseview.h"\n#include "client.h"\n#include "rendobj.h"\n#include "texture.h"\n#include "vertmaterial.h"\n#include "..\\..\\wwlib\\ref_ptr.h"\n#include "..\\shared\\g_assert.h"\n#include "..\\shared\\shipcust_desc.h"\n#include "ui_shipcust.h"\n#include "ui_ship_cust.h"\n#include "decal.h"\n'
+assert src.count(INC_OLD) == 1
+assert INC_OLD.count('\n') == INC_NEW.count('\n')
+INC_SWAP = [(FILE, INC_OLD, INC_NEW)]
+
+def edits(extra=None, **kw):
+    mp = {'ac': ac, 'ce': ce, 'bd': bd}
+    out = []
+    if extra:
+        out.extend(extra)
+    for k, v in kw.items():
+        orig = mp[k]
+        if v != orig:
+            out.append((FILE, orig, fit(orig, v)))
+    return out
+
+def gm(d): return d.replace('Get_Interface_Mesh()->Peek_Object()', 'InterfaceMesh->Peek_Object()')
+def u64(d): return d.replace('Unknown64.Unknown_6870E0(NameGadget', 'Get_Unknown64().Unknown_6870E0(NameGadget')
+def delplain(d): return d.replace('if (Unknown300) { delete Unknown300; }', 'delete Unknown300;')
+def gmu64(d): return gm(u64(d))
+def pn(d): return gm(u64(delplain(d)))
+
+G_ANCHOR = '\tbool Is_Last_Sort_Group() { return(LastSortGroup); }'
+assert ghdr.count(G_ANCHOR) == 1
+
+G_BOOL = INC_SWAP + [(HDR, G_ANCHOR, G_ANCHOR + ' void Set_Selected(bool on) { IsSelected = on; }')]
+G_INT  = INC_SWAP + [(HDR, G_ANCHOR, G_ANCHOR + ' void Set_Selected(int on) { IsSelected = on; }')]
+G_VOID = INC_SWAP + [(HDR, G_ANCHOR, G_ANCHOR + ' void Select() { IsSelected = 1; } void Deselect() { IsSelected = 0; }')]
+
+ac_sb = ac.replace('\tGadgets[id].Gadget->IsSelected = 1;', '\tGadgets[id].Gadget->Set_Selected(true);')
+ac_si = ac.replace('\tGadgets[id].Gadget->IsSelected = 1;', '\tGadgets[id].Gadget->Set_Selected(1);')
+ac_sv = ac.replace('\tGadgets[id].Gadget->IsSelected = 1;', '\tGadgets[id].Gadget->Select();')
+
+ac_sb_r4 = ac_sb.replace('\tGadgets[id].Selected = true;', '\tStarbaseShipCustGadgetStruct &entry = Gadgets[id];\n\tentry.Selected = true;')
+ac_si_r4 = ac_si.replace('\tGadgets[id].Selected = true;', '\tStarbaseShipCustGadgetStruct &entry = Gadgets[id];\n\tentry.Selected = true;')
+
+ce_sb = ce.replace('\t\t\tit->second.Gadget->IsSelected = 0;', '\t\t\tit->second.Gadget->Set_Selected(false);')
+ce_si = ce.replace('\t\t\tit->second.Gadget->IsSelected = 0;', '\t\t\tit->second.Gadget->Set_Selected(0);')
+ce_sv = ce.replace('\t\t\tit->second.Gadget->IsSelected = 0;', '\t\t\tit->second.Gadget->Deselect();')
+
+FORMS = {
+    'ctrl_incswap': edits(extra=INC_SWAP),
+    'gset_bool_gmu64_ac': edits(extra=G_BOOL, ac=ac_sb, bd=gmu64(bd)),
+    'gset_bool_gmu64_both': edits(extra=G_BOOL, ac=ac_sb, ce=ce_sb, bd=gmu64(bd)),
+    'gset_bool_pn_ac': edits(extra=G_BOOL, ac=ac_sb, bd=pn(bd)),
+    'gset_bool_pn_both': edits(extra=G_BOOL, ac=ac_sb, ce=ce_sb, bd=pn(bd)),
+    'gset_bool_base_ac': edits(extra=G_BOOL, ac=ac_sb),
+    'gset_bool_base_both': edits(extra=G_BOOL, ac=ac_sb, ce=ce_sb),
+    'gset_bool_gm_both': edits(extra=G_BOOL, ac=ac_sb, ce=ce_sb, bd=gm(bd)),
+    'gset_int_gmu64_ac': edits(extra=G_INT, ac=ac_si, bd=gmu64(bd)),
+    'gset_int_gmu64_both': edits(extra=G_INT, ac=ac_si, ce=ce_si, bd=gmu64(bd)),
+    'gset_int_pn_ac': edits(extra=G_INT, ac=ac_si, bd=pn(bd)),
+    'gset_int_pn_both': edits(extra=G_INT, ac=ac_si, ce=ce_si, bd=pn(bd)),
+    'gset_void_gmu64_ac': edits(extra=G_VOID, ac=ac_sv, bd=gmu64(bd)),
+    'gset_void_gmu64_both': edits(extra=G_VOID, ac=ac_sv, ce=ce_sv, bd=gmu64(bd)),
+    'gset_bool_gmu64_ac_r4': edits(extra=G_BOOL, ac=ac_sb_r4, bd=gmu64(bd)),
+    'gset_bool_gmu64_both_r4': edits(extra=G_BOOL, ac=ac_sb_r4, ce=ce_sb, bd=gmu64(bd)),
+    'gset_bool_pn_both_r4': edits(extra=G_BOOL, ac=ac_sb_r4, ce=ce_sb, bd=pn(bd)),
+    'gset_int_gmu64_both_r4': edits(extra=G_INT, ac=ac_si_r4, ce=ce_si, bd=gmu64(bd)),
+}
