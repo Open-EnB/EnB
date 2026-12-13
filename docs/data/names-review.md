@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14039 | 2928 |
+| 2 | one namer's description of what it is or does | 14040 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16188 | 4203 |
 
 ## For review (score 3 and below)
@@ -22876,6 +22876,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `email` | `app/client/ui_registration.cpp:3302` | builder |
 | 2 | `day` | `app/client/ui_registration.cpp:3304` | builder: the day combo's number |
 | 2 | `year` | `app/client/ui_registration.cpp:3306` | builder: the year combo's number |
+| 2 | `age` | `app/client/ui_registration.cpp:3316` | builder: the years from the birth year to the clock's; was this_year |
 | 2 | `first_name` | `app/client/ui_registration.cpp:3392` | builder |
 | 2 | `last_name` | `app/client/ui_registration.cpp:3393` | builder |
 | 2 | `address` | `app/client/ui_registration.cpp:3394` | builder |
