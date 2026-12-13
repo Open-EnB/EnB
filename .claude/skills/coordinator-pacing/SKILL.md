@@ -154,9 +154,6 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
   (the log stops; the VMs show no compile). Recognise it by an idle host and a log with no new line for 10+ minutes.
   It stops itself when HEAD moves ("the tree moved off the measured commit"): commit nothing and land nothing until it
   ends (about 32 minutes on seven VMs), then `residue.py write` and commit pad-held.json.
-- A pad sweep is good only for the co.cpp / sclient.cpp source it measured: a later landing that edits co.cpp can move
-  co's window (57..59 became 2..4 after one function's rework). Sweep after the last landing that touches either file,
-  or sweep again after it.
 - **Measure the handoff figures alone on the host:** a main-tree build that runs beside another host compile (a
   checker's) can hit a VC6 internal compiler error (C1001) that build.py still counts as "0 failed" (the object is
   simply missing): the link then refuses unresolved symbols of a sound head. grep the build's cl*.log for C1001,
@@ -227,18 +224,12 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   shards (after a D119 move master's `in_tree_total` is one high until the next verify).
 - **docs/imports.md on HEAD can be stale:** `report.py` regenerates ~100 unrelated lines; builders leave it out,
   you regenerate it.
-- **The pads are tuned once, at the handoff (D279):** pairs_cmp prints the nine pairs of `docs/data/pad-held.json` as
-  `pad-held`, never lost; no landing retunes (`wt.py bring-over --sendpad` is off), no builder sweeps, no
-  accepted-corrections entry during the run. When draining, with no builder running: `tools/vc6/keyshift.py sweep
-  both --pool 2` (both pads at once, lock-free and with no tree edit, so from the main tree too; it prints per pad the
-  windows where every watched and pad-held address of co.cpp / sclient.cpp is exact, whether the current value is in
-  one, and the value to set; FAITHFUL MISMATCH means its text disagreed with the real compile: fall back to
-  `auxpad.py sweep --lockfree` / `sendpad.py --lockfree` in a worktree), then `keyshift.py set co|send N` only for a
-  pad outside every window, one verify, commit. Before the sweep, re-measure the list (D294): `tools/vc6/residue.py run
+- **Both symbol pads are gone (D279, D294):** pairs_cmp prints the pairs of `docs/data/pad-held.json` as
+  `pad-held`, never lost; nobody sets or sweeps a pad, and no accepted-corrections entry is filed for them during the
+  run. At the handoff, with no builder running, re-measure the list once (D294): `tools/vc6/residue.py run
   --pool 7 --match-jobs 10`, `report`, `write` (35-45 min; the pool must be quiet: no builder, no verify service
   run; it aborts if HEAD moves, so commit nothing meanwhile), then drop each accepted-corrections entry the list
-  now holds. The pad bullets below predate D279 and apply only
-  to that one sweep or to a landing run with `--sendpad`.
+  now holds. The pad bullets below are history.
 - **A branch that commits its own SEND_SYMBOL_PAD cannot land once that value does not hold on the run head:** the
   landing's retune leaves tools/re/auxroots.py dirty and wt.py's regen_and_commit refuses ("regenerating changed other
   files as well"). Repair: `wt.py rebase ID`, commit in the branch the pad that holds on the run head, land. Briefs
