@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4942 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6004 | 25 |
-| 2 | one namer's description of what it is or does | 14143 | 2928 |
+| 2 | one namer's description of what it is or does | 14152 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16183 | 4188 |
 
 ## For review (score 3 and below)
@@ -11469,7 +11469,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_69E6E0` | `app/client/ui_starbase.cpp:1503` | untagged neutral name |
 | 1 | `Unknown_5B9830` | `app/client/ui_starbase.cpp:1504` | untagged neutral name |
 | 1 | `Unknown_69CBE0` | `app/client/ui_starbase.cpp:1514` | untagged neutral name |
-| 1 | `Unknown_63E2B0` | `app/client/ui_starbase.cpp:1516` | untagged neutral name |
 | 1 | `Unknown_63E4B0` | `app/client/ui_starbase.cpp:1517` | untagged neutral name |
 | 1 | `Unknown_641B00` | `app/client/ui_starbase.cpp:1522` | untagged neutral name |
 | 1 | `Unknown_6A23E0` | `app/client/ui_starbase.cpp:1523` | untagged neutral name |
@@ -11524,22 +11523,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_63D1F0` | `app/client/ui_starbase.cpp:2851` | untagged neutral name |
 | 1 | `Unknown_63D280` | `app/client/ui_starbase.cpp:2869` | untagged neutral name |
 | 1 | `Unknown_78A080` | `app/client/ui_starbase.cpp:2894` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/ui_starbase.cpp:2967` | untagged neutral name |
-| 1 | `Unknown_641FA0` | `app/client/ui_starbase.cpp:2979` | untagged neutral name |
-| 1 | `Unknown_645DC0` | `app/client/ui_starbase.cpp:3004` | untagged neutral name |
-| 1 | `Unknown_5658B0` | `app/client/ui_starbase.cpp:3020` | untagged neutral name |
-| 1 | `Unknown_744E70` | `app/client/ui_starbase.cpp:3021` | untagged neutral name |
+| 1 | `Unknown_645DC0` | `app/client/ui_starbase.cpp:2982` | untagged neutral name |
+| 1 | `Unknown_5658B0` | `app/client/ui_starbase.cpp:2998` | untagged neutral name |
+| 1 | `Unknown_744E70` | `app/client/ui_starbase.cpp:2999` | untagged neutral name |
+| 1 | `StarbaseInterface::Unknown_63E2B0` | `app/client/ui_starbase.cpp:3011` | neutral: sends the own avatar's Starbase_Avatar_Change packet; no thunk name to test (sbaseview.h's declaration) |
+| 1 | `Unknown2F4` | `app/client/ui_starbase.cpp:3015` | untagged neutral name |
+| 1 | `Unknown_641FA0` | `app/client/ui_starbase.cpp:3027` | untagged neutral name |
 | 1 | `Unknown_63E5C0` | `app/client/ui_starbase.cpp:3080` | untagged neutral name |
 | 1 | `Unknown_74C960` | `app/client/ui_starbase.cpp:3095` | untagged neutral name |
-| 1 | `Unknown_63F0D0` | `app/client/ui_starbase.cpp:3145` | untagged neutral name |
-| 1 | `Unknown_69CC10` | `app/client/ui_starbase.cpp:3173` | untagged neutral name |
-| 1 | `Unknown_585FD0` | `app/client/ui_starbase.cpp:3186` | untagged neutral name |
-| 1 | `Unknown6C` | `app/client/ui_starbase.cpp:3186` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/ui_starbase.cpp:3223` | untagged neutral name |
-| 1 | `Unknown_69F460` | `app/client/ui_starbase.cpp:3271` | untagged neutral name |
-| 1 | `Unknown1E0` | `app/client/ui_starbase.cpp:3274` | untagged neutral name |
-| 1 | `Unknown_640110` | `app/client/ui_starbase.cpp:3310` | untagged neutral name |
-| 1 | `Unknown_640150` | `app/client/ui_starbase.cpp:3319` | untagged neutral name |
+| 1 | `StarbaseInterface::Unknown_63E770` | `app/client/ui_starbase.cpp:3107` | neutral |
+| 1 | `it` | `app/client/ui_starbase.cpp:3111` | neutral |
+| 1 | `Unknown_63F0D0` | `app/client/ui_starbase.cpp:3173` | untagged neutral name |
+| 1 | `Unknown_69CC10` | `app/client/ui_starbase.cpp:3201` | untagged neutral name |
+| 1 | `Unknown_585FD0` | `app/client/ui_starbase.cpp:3214` | untagged neutral name |
+| 1 | `Unknown6C` | `app/client/ui_starbase.cpp:3214` | untagged neutral name |
+| 1 | `Unknown4C5` | `app/client/ui_starbase.cpp:3251` | untagged neutral name |
+| 1 | `Unknown_69F460` | `app/client/ui_starbase.cpp:3299` | untagged neutral name |
+| 1 | `Unknown1E0` | `app/client/ui_starbase.cpp:3302` | untagged neutral name |
+| 1 | `Unknown_640110` | `app/client/ui_starbase.cpp:3338` | untagged neutral name |
+| 1 | `Unknown_640150` | `app/client/ui_starbase.cpp:3347` | untagged neutral name |
 | 1 | `name` | `app/client/ui_starbase.cpp:3523` | neutral |
 | 1 | `Unknown_764EA0` | `app/client/ui_starbase.cpp:3538` | untagged neutral name |
 | 1 | `Unknown_640D80` | `app/client/ui_starbase.cpp:3571` | untagged neutral name |
@@ -11553,8 +11555,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown13C1` | `app/client/ui_starbase.cpp:3653` | untagged neutral name |
 | 1 | `Unknown_6417D0` | `app/client/ui_starbase.cpp:3659` | untagged neutral name |
 | 1 | `Unknown_Env_Maps` | `app/client/ui_starbase.cpp:3677` | neutral: neutral (D10) |
-| 1 | `StarbaseInterface::Unknown_63E770` | `app/client/ui_starbase.cpp:3683` | neutral |
-| 1 | `it` | `app/client/ui_starbase.cpp:3687` | neutral |
 | 1 | `Unknown_6418F0` | `app/client/ui_starbase.cpp:3818` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/ui_starbase.cpp:3820` | untagged neutral name |
 | 1 | `view` | `app/client/ui_starbase.cpp:3826` | neutral: restates StarbaseViewClass |
@@ -22411,6 +22411,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `category` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
 | 2 | `track` | `app/client/ui_mesh.cpp:41` | builder: the track model made of the render-state list |
+| 2 | `UIMeshClass::~UIMeshClass` | `app/client/ui_mesh.cpp:61` | builder: the destructor (the model released through Load_Model) |
 | 2 | `proc` | `app/client/ui_mesh.cpp:197` | builder |
 | 2 | `Peek_Object` | `app/client/ui_mesh.h:34` | builder: the assert's |
 | 2 | `anim_name` | `app/client/ui_mesh.h:40` | 0x5DCD20's FAIL_IF |
@@ -23252,26 +23253,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `savatar` | `app/client/ui_starbase.cpp:2855` | builder |
 | 2 | `found` | `app/client/ui_starbase.cpp:2871` | builder |
 | 2 | `MAX_FACILITY` | `app/client/ui_starbase.cpp:2911` | builder: the FAIL_IF's |
-| 2 | `client` | `app/client/ui_starbase.cpp:2973` | builder |
-| 2 | `sclient` | `app/client/ui_starbase.cpp:2992` | builder |
-| 2 | `savatar` | `app/client/ui_starbase.cpp:2994` | builder |
-| 2 | `target` | `app/client/ui_starbase.cpp:3006` | builder: the avatar the chosen option acts on |
+| 2 | `sclient` | `app/client/ui_starbase.cpp:2970` | builder |
+| 2 | `savatar` | `app/client/ui_starbase.cpp:2972` | builder |
+| 2 | `target` | `app/client/ui_starbase.cpp:2984` | builder: the avatar the chosen option acts on |
+| 2 | `flags` | `app/client/ui_starbase.cpp:3014` | builder: the packet's flags |
+| 2 | `orient` | `app/client/ui_starbase.cpp:3018` | builder: the avatar's heading and transform |
+| 2 | `orient` | `app/client/ui_starbase.cpp:3018` | builder: parameter of orient |
+| 2 | `tm` | `app/client/ui_starbase.cpp:3018` | builder: parameter of orient |
+| 2 | `position` | `app/client/ui_starbase.cpp:3020` | builder: the avatar's position |
+| 2 | `client` | `app/client/ui_starbase.cpp:3021` | builder |
+| 2 | `room` | `app/client/ui_starbase.cpp:3022` | builder: the room sent (-1 outside) |
 | 2 | `client` | `app/client/ui_starbase.cpp:3074` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3087` | builder |
 | 2 | `found` | `app/client/ui_starbase.cpp:3089` | builder |
 | 2 | `tm` | `app/client/ui_starbase.cpp:3089` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3093` | builder |
-| 2 | `tag` | `app/client/ui_starbase.cpp:3223` | builder: the avatar's name tag |
-| 2 | `text` | `app/client/ui_starbase.cpp:3225` | builder: the second name text (+0x10) |
+| 2 | `time` | `app/client/ui_starbase.cpp:3109` | builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx) |
+| 2 | `entry` | `app/client/ui_starbase.cpp:3113` | builder |
+| 2 | `savatar` | `app/client/ui_starbase.cpp:3115` | builder |
+| 2 | `tag` | `app/client/ui_starbase.cpp:3251` | builder: the avatar's name tag |
+| 2 | `text` | `app/client/ui_starbase.cpp:3253` | builder: the second name text (+0x10) |
 | 2 | `ship_object` | `app/client/ui_starbase.cpp:3484` | builder: holds Client->Get_Ship() |
 | 2 | `light` | `app/client/ui_starbase.cpp:3529` | builder |
 | 2 | `color` | `app/client/ui_starbase.cpp:3536` | builder |
 | 2 | `fill` | `app/client/ui_starbase.cpp:3538` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3645` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3677` | builder: parameter of Unknown_Env_Maps |
-| 2 | `time` | `app/client/ui_starbase.cpp:3685` | builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx) |
-| 2 | `entry` | `app/client/ui_starbase.cpp:3689` | builder |
-| 2 | `savatar` | `app/client/ui_starbase.cpp:3691` | builder |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
 | 2 | `group` | `app/client/ui_starbase.cpp:3916` | builder: the set GroupInfo field |
 | 2 | `it` | `app/client/ui_starbase.cpp:3992` | builder |
@@ -27522,6 +27529,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Hash` | `app/shared/auxdata/permstr.cpp:18` | describes what it does |
 | 2 | `Next` | `app/shared/auxdata/permstr.cpp:19` | describes what it does |
 | 2 | `number` | `app/shared/auxdata/permstr.cpp:26` | builder: parameter of Is_Prime |
+| 2 | `Create_Table` | `app/shared/auxdata/permstr.cpp:60` | builder: makes the table on the first PermStringInit (the asserts on lines 63 / 76); inlined, no thunk |
+| 2 | `Destroy_Table` | `app/shared/auxdata/permstr.cpp:82` | builder: frees the table on the last PermStringInit (the assert on line 85); inlined, no thunk |
 | 2 | `permstr.h` | `app/shared/auxdata/permstr.h:18` | d24: header name assumed from the client's permstr.cpp |
 | 2 | `Find` | `app/shared/auxdata/permstr.h:36` | describes what it does |
 | 2 | `Print_Statistics` | `app/shared/auxdata/permstr.h:37` | describes what it does |
@@ -36366,6 +36375,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk C | 21 |
 | thunk confirmed | 2680 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
+| thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1041 |
@@ -36439,6 +36449,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | C | `VaultInterface` | `app/client/ui_vault.h:24` |
 | C | `VaultInterface::~VaultInterface` | `app/client/ui_vault.cpp:80` |
 | confirmed (its functions 0x491680-0x491830) | `ShadowTexClass` | `app/shared/proj_man.cpp:39` |
+| confirmed (permstr.h) | `PermStringInit::PermStringInit` | `app/shared/auxdata/permstr.cpp:222` |
+| confirmed (permstr.h) | `PermStringInit::~PermStringInit` | `app/shared/auxdata/permstr.cpp:227` |
 | confirmed agree qwen+sonnet | `end` | `app/client/ui_group.h:106` |
 | confirmed builder | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` |
 | confirmed builder | `LineDisplayInterface` | `app/client/ui_line_display.h:79` |
