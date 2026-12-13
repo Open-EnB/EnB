@@ -163,7 +163,7 @@ public:
 	void Update_Walk_State();							// 0x7826A0 (state 2: the walk / run animation)  // NAME 2 builder; was Unknown_7826A0
 	void Update_Posture_State();						// 0x782850 (state 3: sit down / stand up)  // NAME 2 builder; was Unknown_782850
 	bool Load_Face_Keys_From_INI(const char *name);		// 0x7829B0 (the animation's face keys from its ini; false: none)  // NAME 2 builder [name 2]; was Unknown_7829B0
-	bool Process_Tutorial();						// 0x7860C0 (a narrator's next tutorial line spoken; inlined in 0x783B50)  // NAME 5 thunk probable; was Update_Tutorial_Speech
+	protected: bool Process_Tutorial(); public:						// 0x7860C0 (a narrator's next tutorial line spoken; inlined in 0x783B50)  // NAME 5 thunk probable; was Update_Tutorial_Speech
 	protected: void Play_Sound(const char *speech); public:			// 0x7861B0 (the speech sound into +0x2E8)  // NAME 5 thunk probable [speech 1]
 	void Start_Tutorial(const char *name, bool a);		// 0x784C90 ('Idle0', 1; ui_login.cpp's 'RejectedOnce', 1)  // NAME 2 builder [name 2, a 1 neutral]; was Unknown_784C90
 	void Stop_Tutorial();								// 0x784E00  // NAME 5 thunk probable; was Unknown_784E00

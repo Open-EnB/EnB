@@ -48,7 +48,7 @@ public:
 	UserClickIndicatorClass *ClickIndicator;				// +0x28  // NAME 3 agree qwen+sonnet; was Indicator: what it holds
 
 private:
-	void Update_Name(ClientObjectClass *co);	// 0x7B50D0  // NAME 5 thunk probable [co 1] ; was Update_Name_Label
+	protected: void Update_Name(ClientObjectClass *co); private:	// 0x7B50D0  // NAME 5 thunk probable [co 1] ; was Update_Name_Label
 	void Update_Guild_Label(ClientObjectClass *co);	// 0x7B54E0  // NAME 2: what it does
 	void Update_Labels();							// 0x7B63C0  // NAME 3 agree qwen+sonnet: what it does
 };
