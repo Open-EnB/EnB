@@ -1,0 +1,26 @@
+HYPOTHESIS = ('FA10 (0x59FE30): tonight\'s levers on the gadget-vs-event register ranking: goto-separated inliner order '
+              '(if (c) goto first; A; return; first: B), named-local parity, the return statements\' parse order, an inline accessor '
+              'for SlotDrag / Client')
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'InventoryInterface::Unknown_98'
+ADDRESS = 0x59FE30
+TAIL = "\tif (down) {\n\t\tTry_Drop(slot_gadget);\n\n\n\t} else {\n\t\tUnknown_5A05B0(slot_gadget, event, button);\n\t}\n\treturn(false);\n}\n"
+SEND = "unsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));"
+DOWN = "\tbool down = event->Flags >> 12 & 1;"
+BTN = "\tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;"
+SLOT = "\tint slot = slot_gadget->Get_Slot();\n"
+WH = "\tif (mask & GadgetClass::WHEEL) {\n"
+TR = "\tif (DropTractors) {\n\t\tif (!down) return(true);\n\t\tif (slot < 0) return(true);\n"
+FORMS = {
+    'goto_up': [(TAIL, "\tif (!down) goto up;\n\tTry_Drop(slot_gadget);\n\treturn(false);\nup:\n\tUnknown_5A05B0(slot_gadget, event, button);\n\treturn(false);\n}\n")],
+    'goto_dn': [(TAIL, "\tif (down) goto dn;\n\tUnknown_5A05B0(slot_gadget, event, button);\n\treturn(false);\ndn:\n\tTry_Drop(slot_gadget);\n\treturn(false);\n}\n")],
+    'ret_each': [(TAIL, "\tif (down) {\n\t\tTry_Drop(slot_gadget);\n\t\treturn(false);\n\t}\n\tUnknown_5A05B0(slot_gadget, event, button);\n\treturn(false);\n}\n")],
+    'ret_else': [(TAIL, "\tif (down) {\n\t\tTry_Drop(slot_gadget);\n\t\treturn(false);\n\t} else {\n\t\tUnknown_5A05B0(slot_gadget, event, button);\n\t\treturn(false);\n\t}\n}\n")],
+    'wh_goto': [(WH, "\tif (!(mask & GadgetClass::WHEEL)) goto not_wheel;\n\t{\n"), ("\t\treturn(true);\n\t}\n\tif (DropTractors) {", "\t\treturn(true);\n\t}\nnot_wheel:\n\tif (DropTractors) {")],
+    'tr_goto': [(TR, "\tif (DropTractors) {\n\t\tif (!down) return(true);\n\t\tif (slot >= 0) goto tractor;\n\t\treturn(true);\ntractor:\n")],
+    'tr_or': [(TR, "\tif (DropTractors) {\n\t\tif (!down || slot < 0) return(true);\n")],
+    'send_plain1': [(SEND, "int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, inventory, slot));")],
+    'send_3loc': [(SEND, "unsigned game_id = Client->ShipID; int inventory = InvType; int s = slot; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, s));")],
+    'btn_first': [(DOWN + "\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n" + BTN, BTN + "\n" + DOWN + "\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)")],
+    'slot_first': [(SLOT + "\tif (down", "\tif (down"), (DOWN, SLOT + DOWN)],
+}
