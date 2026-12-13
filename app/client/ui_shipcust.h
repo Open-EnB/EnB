@@ -103,7 +103,7 @@ public:
 	void Randomize();							// 0x627200 (RANDOM)	// NAME 3 agree qwen+sonnet; was Unknown_627200
 	protected: void Set_Current_Color(Vector3 color); public:				// 0x627730 (the colour; its callers copy a Vector3 onto the stack)	// NAME 5 thunk probable [color 3 agree]; was Unknown_627730
 	void Unknown_6277A0();							// 0x6277A0 (the page's buttons from the description)
-	void Init_Decal_Gadgets();							// 0x627FA0 (the insignia buttons; inlined in 0x625A60)  // NAME 5 thunk probable; was Unknown_627FA0
+	protected: void Init_Decal_Gadgets(); public:							// 0x627FA0 (the insignia buttons; inlined in 0x625A60)  // NAME 5 thunk probable; was Unknown_627FA0
 	protected: void Update_Decal_Textures(); public:							// 0x6280E0 (the insignia list's textures)	// NAME 5 thunk probable; was Unknown_6280E0
 	void Unknown_628420();							// 0x628420 (the metal models turned)
 	void Unknown_628900(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x628900 (FAIL_IFs '!event', '!gadget')  // NAME 3 agree qwen+sonnet [event, sender 1 neutral]: the FAIL_IF's / the callback's type

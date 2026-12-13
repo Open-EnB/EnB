@@ -7315,7 +7315,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_560BC0` | `app/client/ui_buff.h:25` | untagged neutral name |
 | 1 | `type` | `app/client/ui_buff.h:26` | neutral: parameter of Add_Buff |
 | 1 | `info` | `app/client/ui_buff.h:26` | neutral: parameter of Add_Buff |
-| 1 | `good` | `app/client/ui_buff.h:28` | neutral: parameter of Play_Buff_Sound |
+| 1 | `good` | `app/client/ui_buff.h:28` | neutral: parameter of others |
 | 1 | `UnknownD8` | `app/client/ui_chat_panel.cpp:195` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/ui_chat_panel.cpp:196` | untagged neutral name |
 | 1 | `UnknownE0` | `app/client/ui_chat_panel.cpp:197` | untagged neutral name |
@@ -23206,7 +23206,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `slot` | `app/client/ui_slot_scut.h:29` | builder: parameter of l |
 | 2 | `gadget` | `app/client/ui_slot_scut.h:30` | the base's |
 | 2 | `key` | `app/client/ui_slot_scut.h:30` | the base's |
-| 2 | `key` | `app/client/ui_slot_scut.h:31` | builder: parameter of Create_Gadget_From_Key |
+| 2 | `key` | `app/client/ui_slot_scut.h:31` | builder: parameter of l |
 | 2 | `Slot_Data_Changed` | `app/client/ui_slot_scut.h:34` | what it does |
 | 2 | `event` | `app/client/ui_slot_scut.h:34` | the callback's types |
 | 2 | `slot_data` | `app/client/ui_slot_scut.h:34` | the callback's types |
@@ -32873,7 +32873,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Slider` | `app/client/ui_bio.h:25` | agree qwen+sonnet; was UnknownAC |
 | 3 | `MAX_BUFFS` | `app/client/ui_buff.h:17` | agree qwen+sonnet: the ship's BuffArray's count (the loops' 15) |
 | 3 | `Add_Buff` | `app/client/ui_buff.h:26` | agree qwen+sonnet; was Unknown_560D20: neutral / the asserts' |
-| 3 | `Play_Buff_Sound` | `app/client/ui_buff.h:28` | agree qwen+sonnet; was Unknown_561B40: what it tells (BuffInfoClass::IsGoodBuff) |
+| 3 | `others` | `app/client/ui_buff.h:28` | agree qwen+sonnet; was Unknown_561B40: what it tells (BuffInfoClass::IsGoodBuff) |
 | 3 | `Update_Buffs` | `app/client/ui_buff.h:29` | agree qwen+sonnet; was Unknown_561030 |
 | 3 | `IsShown` | `app/client/ui_buff.h:31` | agree qwen+sonnet; was UnknownAC |
 | 3 | `ChatPrompts` | `app/client/ui_chat_panel.cpp:499` | agree qwen+sonnet; was Unknown_B7C2B8: neutral (D10)  // 0xB7C2B8 |
@@ -36634,7 +36634,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create_Buttons` | `app/client/ui_slot_data.h:57` |
 | probable | `Create_DMap` | `app/shared/landdmap.h:33` |
 | probable | `Create_Definition` | `app/shared/definition_manager.h:49` |
-| probable | `Create_Gadget_From_Key` | `app/client/ui_slot_scut.h:31` |
 | probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
 | probable | `Create_Narrator` | `app/client/charview.h:134` |
@@ -36869,7 +36868,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Init` | `app/client/nlp.h:54` |
 | probable | `Init` | `app/client/skillnam.h:30` |
 | probable | `Init` | `app/common/pal_mgr.h:27` |
-| probable | `Init_Decal_Gadgets` | `app/client/ui_shipcust.h:106` |
 | probable | `Init_NLP` | `app/client/avatar.h:118` |
 | probable | `Initialize` | `app/client/client_lego_impl.h:80` |
 | probable | `Initialize` | `app/client/tasks/tsk_smovie.h:40` |
@@ -36899,7 +36897,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:54` |
 | probable | `Is_Focused_Task` | `app/kernel/kernel.h:105` |
 | probable | `Is_Group_Leader` | `app/client/sclient.h:111` |
-| probable | `Is_Group_Leader` | `app/client/ui_group.h:118` |
 | probable | `Is_Guilded` | `app/client/client.h:151` |
 | probable | `Is_Harvestable` | `app/client/co.h:250` |
 | probable | `Is_In_Group` | `app/client/sclient.h:110` |
@@ -37397,6 +37394,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ini` | `app/client/inv_trade_render.h:25` |
 | probable | `it` | `app/client/target_find.h:52` |
 | probable | `l` | `app/client/ui_slot_scut.h:29` |
+| probable | `l` | `app/client/ui_slot_scut.h:31` |
 | probable | `layer` | `app/client/sclient_views.h:548` |
 | probable | `len` | `app/shared/auxdata/linearbu.h:40` |
 | probable | `line` | `app/client/ui_group.h:98` |
@@ -37449,6 +37447,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `s` | `app/kernel/kernel.h:107` |
 | probable | `s` | `app/shared/auxdata/name.h:36` |
 | probable | `scene` | `app/client/sclient_views.h:547` |
+| probable | `sclient` | `app/client/ui_group.h:118` |
 | probable | `selected` | `app/client/ui_playeropt.h:40` |
 | probable | `set` | `app/client/sclient_views.h:546` |
 | probable | `size` | `app/client/dynamic_window_toggle.h:51` |
@@ -37485,6 +37484,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x5760C0` | `app/client/ui_class.h:34` |
 | probable | `x588A70` | `app/client/sclient_views.h:171` |
 | probable | `x598370` | `app/client/ui_group.h:122` |
+| probable | `x625A60` | `app/client/ui_shipcust.h:106` |
 | probable | `x6277A0` | `app/client/ui_ship_cust.h:72` |
 | probable | `x65EDD0` | `app/client/gadget.h:81` |
 | probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
