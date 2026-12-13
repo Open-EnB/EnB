@@ -42734,5 +42734,12 @@
   "evidence": "IM9 (run 2026-12-13): the accessor template renamed to the client's name by the thunk order (the accessor family: KVDeltaAccessorClass, KVAccessorImplClass, KVPingPongAccessorClass, KVTickAccessor; KVAccessorClass<T>::Get const; DeltaItem::Write protected const (LinearBuffer *); four private members by their anchors); was RadarSystemClass",
   "kind": "function",
   "replaces": "?Unknown_7BDD50@RadarSystemClass@@QAEXAAVRadarSystemDataCacheClass@@ABV?$RefCountPtr@VSceneClass@@@@@Z"
+ },
+ {
+  "address": "0x58A640",
+  "symbol": "?Get_Center@DynamicWindowInterface@@QAEXAAVVector2@@@Z",
+  "evidence": "G3 (run 2026-12-13): ledger-exact in ui_dynamicwindow.cpp; its body loads +0x88 (MainWindow) and calls DynamicWindowClass::Get_Center (0x40A123), its callers 0x51A980 / 0x630070 pass a Vector2; MeshClass::Set_Name was an identical-bytes name of another object",
+  "kind": "function",
+  "replaces": "?Set_Name@MeshClass@@UAEXPBD@Z"
  }
 ]
