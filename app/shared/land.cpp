@@ -270,7 +270,7 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 	// the horizons: from the height map's .pld when it is newer than the map, the colour map and the ini
 	char name[100];
 	strcpy(name, Field->Get_Name());
-	_strlwr(name);
+	strlwr(name);	// the OLDNAMES spelling: LIBCMT pulls strlwr.obj at its first direct reference (client 0xA27F25: after clock.obj, enbassetmgr's _strlwr)
 	char *ext = strchr(name, '.');
 	file_auto_ptr pgm(_TheFileFactory, Field->Get_Name());
 	if (ext != NULL && ext[1] == 'p' && ext[2] == 'g' && ext[3] == 'm' && pgm->Is_Available()) {

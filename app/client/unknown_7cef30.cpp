@@ -741,7 +741,7 @@ void SubsRequestClass::Add_Param(const char *name, const char *value)
 void SubsRequestClass::Add_Param(const char *name, int value)
 {
 	char buffer[52];
-	Add_Param(name, std::string(itoa(value, buffer, 10)));
+	Add_Param(name, std::string(_itoa(value, buffer, 10))	/* LIBCMT's xtoa.obj stands after typname.obj (client 0xA2ABAE): this object's direct _itoa is the first */);
 }
 
 void SubsRequestClass::Add_Param(const char *name, bool value)

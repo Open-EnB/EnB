@@ -104,7 +104,7 @@ bool StandardFileClass::Open( const char *file_name, int open_mode )
 		return( false );
 	}
 
-	test = _stat( file_name, &File_Statistics );
+	test = stat( file_name, &File_Statistics );	// the OLDNAMES spelling: LIBCMT pulls stat.obj at its first direct reference (client 0xA2ADF5: after wcslen.obj, dbgconn's _stat)
 
 
 

@@ -9,7 +9,7 @@
 // 0x7E5F70
 void Unknown_7E5F70()											// NAME 1 [Unknown_7E5F70]: neutral (D10)
 {
-	remove("enb_client.log");
+	unlink("enb_client.log");	// 0xA41DCE: unlink.obj's _unlink (push; call remove), pulled late through OLDNAMES
 }
 
 // 0x7E5F90
