@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14044 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16201 | 4203 |
+| 2 | one namer's description of what it is or does | 14107 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16185 | 4191 |
 
 ## For review (score 3 and below)
 
@@ -1494,36 +1494,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/client/cpacket.cpp:2404` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/cpacket.cpp:2404` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/cpacket.cpp:2423` | untagged neutral name |
-| 1 | `Get_Unknown0C_Of` | `app/client/cpacket.cpp:2473` | neutral: file-local inline accessor for ClientChatEventPacketClass::Unknown0C (header form hdr_real_lg matches equally; kept file-local to avoid co.cpp/sclient.cpp pad shifts)  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `p` | `app/client/cpacket.cpp:2473` | neutral: file-local inline accessor for ClientChatEventPacketClass::Unknown0C (header form hdr_real_lg matches equally; kept file-local to avoid co.cpp/sclient.cpp pad shifts)  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `Get_Unknown74_Of` | `app/client/cpacket.cpp:2474` | neutral: file-local inline accessor for ClientChatEventPacketClass::Unknown74  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `p` | `app/client/cpacket.cpp:2474` | neutral: file-local inline accessor for ClientChatEventPacketClass::Unknown74  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `Unknown74` | `app/client/cpacket.cpp:2474` | untagged neutral name |
-| 1 | `Get_Unknown78_Of` | `app/client/cpacket.cpp:2475` | neutral: file-local inline accessor for ClientChatEventPacketClass::Unknown78  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `p` | `app/client/cpacket.cpp:2475` | neutral: file-local inline accessor for ClientChatEventPacketClass::Unknown78  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `Unknown78` | `app/client/cpacket.cpp:2475` | untagged neutral name |
-| 1 | `Get_Guild_Of` | `app/client/cpacket.cpp:2476` | neutral: file-local inline accessor for ChatPanelInterface::UnknownE0  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `p` | `app/client/cpacket.cpp:2476` | neutral: file-local inline accessor for ChatPanelInterface::UnknownE0  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `UnknownE0` | `app/client/cpacket.cpp:2476` | untagged neutral name |
-| 1 | `Get_State_Of` | `app/client/cpacket.cpp:2477` | neutral: file-local inline accessor for RadioListInterface::State  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `r` | `app/client/cpacket.cpp:2477` | neutral: file-local inline accessor for RadioListInterface::State  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `Get_Chat_Panel_Of` | `app/client/cpacket.cpp:2478` | neutral: file-local inline accessor for SpaceClientClass::ChatPanel  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
-| 1 | `s` | `app/client/cpacket.cpp:2478` | neutral: file-local inline accessor for SpaceClientClass::ChatPanel  // device (D302): inline-helper, holds 0x73F680 0x73B150 |
 | 1 | `Unknown_597080` | `app/client/cpacket.cpp:2486` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/cpacket.cpp:2495` | untagged neutral name |
-| 1 | `UnknownD8` | `app/client/cpacket.cpp:2513` | untagged neutral name |
-| 1 | `UnknownDC` | `app/client/cpacket.cpp:2513` | untagged neutral name |
-| 1 | `UnknownE4` | `app/client/cpacket.cpp:2514` | untagged neutral name |
-| 1 | `UnknownE8` | `app/client/cpacket.cpp:2514` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/cpacket.cpp:2518` | untagged neutral name |
-| 1 | `Unknown_750F70` | `app/client/cpacket.cpp:2540` | untagged neutral name |
-| 1 | `Unknown_5679A0` | `app/client/cpacket.cpp:2604` | untagged neutral name |
-| 1 | `Get_Unknown14` | `app/client/cpacket.cpp:2606` | untagged neutral name |
-| 1 | `Unknown_5E8FF0` | `app/client/cpacket.cpp:2608` | untagged neutral name |
-| 1 | `Unknown_5E9160` | `app/client/cpacket.cpp:2617` | untagged neutral name |
-| 1 | `Unknown_5DA780` | `app/client/cpacket.cpp:2634` | untagged neutral name |
-| 1 | `Get_Unknown54` | `app/client/cpacket.cpp:2634` | untagged neutral name |
-| 1 | `Get_Unknown64` | `app/client/cpacket.cpp:2648` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/cpacket.cpp:2497` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/cpacket.cpp:2502` | untagged neutral name |
+| 1 | `UnknownDC` | `app/client/cpacket.cpp:2503` | untagged neutral name |
+| 1 | `UnknownE4` | `app/client/cpacket.cpp:2504` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/cpacket.cpp:2505` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/cpacket.cpp:2511` | untagged neutral name |
+| 1 | `Unknown_750F70` | `app/client/cpacket.cpp:2538` | untagged neutral name |
+| 1 | `Unknown78` | `app/client/cpacket.cpp:2578` | untagged neutral name |
+| 1 | `Unknown74` | `app/client/cpacket.cpp:2581` | untagged neutral name |
+| 1 | `Unknown_5679A0` | `app/client/cpacket.cpp:2607` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/client/cpacket.cpp:2609` | untagged neutral name |
+| 1 | `Unknown_5E8FF0` | `app/client/cpacket.cpp:2610` | untagged neutral name |
+| 1 | `UnknownE0` | `app/client/cpacket.cpp:2612` | untagged neutral name |
+| 1 | `Unknown_5E9160` | `app/client/cpacket.cpp:2622` | untagged neutral name |
+| 1 | `Unknown_5DA780` | `app/client/cpacket.cpp:2630` | untagged neutral name |
+| 1 | `Get_Unknown54` | `app/client/cpacket.cpp:2630` | untagged neutral name |
+| 1 | `Get_Unknown64` | `app/client/cpacket.cpp:2642` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/cpacket.cpp:2772` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/cpacket.cpp:2853` | untagged neutral name |
 | 1 | `Unknown_5913E0` | `app/client/cpacket.cpp:2856` | untagged neutral name |
@@ -2190,41 +2178,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `object` | `app/client/fontmanager.h:84` | neutral: parameter of Unknown_6D2AE0 |
 | 1 | `fontstring.h` | `app/client/fontstring.h:11` | neutral, what it declares (D10) |
 | 1 | `Unknown04` | `app/client/fontstring.h:63` | neutral (D10) |
-| 1 | `Unknown_6D5170` | `app/client/fontsys.cpp:33` | untagged neutral name |
-| 1 | `Unknown_6D6390` | `app/client/fontsys.cpp:34` | untagged neutral name |
-| 1 | `Unknown_6D5140` | `app/client/fontsys.cpp:58` | untagged neutral name |
-| 1 | `UnknownFontSys2B4Struct` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `Init` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `Unknown10` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `Unknown14` | `app/client/fontsys.cpp:64` | neutral: parameter of Scale |
-| 1 | `UnknownFontSys430Struct` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Set` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown00` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown10` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown95` | `app/client/fontsys.cpp:65` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown4DC` | `app/client/fontsys.cpp:70` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/fontsys.cpp:71` | untagged neutral name |
-| 1 | `Unknown301` | `app/client/fontsys.cpp:74` | untagged neutral name |
-| 1 | `Unknown402` | `app/client/fontsys.cpp:75` | untagged neutral name |
-| 1 | `Unknown406` | `app/client/fontsys.cpp:79` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/fontsys.cpp:82` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/fontsys.cpp:84` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/fontsys.cpp:85` | untagged neutral name |
-| 1 | `Unknown410` | `app/client/fontsys.cpp:86` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/fontsys.cpp:87` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/fontsys.cpp:88` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/fontsys.cpp:91` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/fontsys.cpp:92` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/fontsys.cpp:96` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/fontsys.cpp:102` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/fontsys.cpp:105` | untagged neutral name |
-| 1 | `Unknown4C8` | `app/client/fontsys.cpp:106` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/fontsys.cpp:114` | untagged neutral name |
-| 1 | `Unknown430` | `app/client/fontsys.cpp:115` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/fontsys.cpp:118` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/fontsys.cpp:119` | untagged neutral name |
+| 1 | `Unknown_6D5170` | `app/client/fontsys.cpp:34` | untagged neutral name |
+| 1 | `Unknown_6D6390` | `app/client/fontsys.cpp:35` | untagged neutral name |
+| 1 | `Unknown_6D5140` | `app/client/fontsys.cpp:59` | untagged neutral name |
+| 1 | `UnknownFontSys2B4Struct` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `Init` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `Unknown10` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `Unknown14` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
+| 1 | `UnknownFontSys430Struct` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Set` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown00` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown10` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown95` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 1 | `Unknown4DC` | `app/client/fontsys.cpp:71` | untagged neutral name |
+| 1 | `Unknown4E0` | `app/client/fontsys.cpp:72` | untagged neutral name |
+| 1 | `Unknown301` | `app/client/fontsys.cpp:75` | untagged neutral name |
+| 1 | `Unknown402` | `app/client/fontsys.cpp:76` | untagged neutral name |
+| 1 | `Unknown406` | `app/client/fontsys.cpp:80` | untagged neutral name |
+| 1 | `Unknown440` | `app/client/fontsys.cpp:83` | untagged neutral name |
+| 1 | `Unknown450` | `app/client/fontsys.cpp:85` | untagged neutral name |
+| 1 | `Unknown250` | `app/client/fontsys.cpp:86` | untagged neutral name |
+| 1 | `Unknown410` | `app/client/fontsys.cpp:87` | untagged neutral name |
+| 1 | `Unknown444` | `app/client/fontsys.cpp:88` | untagged neutral name |
+| 1 | `Unknown2F4` | `app/client/fontsys.cpp:89` | untagged neutral name |
+| 1 | `Unknown448` | `app/client/fontsys.cpp:92` | untagged neutral name |
+| 1 | `Unknown454` | `app/client/fontsys.cpp:93` | untagged neutral name |
+| 1 | `Unknown418` | `app/client/fontsys.cpp:97` | untagged neutral name |
+| 1 | `Unknown488` | `app/client/fontsys.cpp:103` | untagged neutral name |
+| 1 | `Unknown430` | `app/client/fontsys.cpp:106` | untagged neutral name |
+| 1 | `Unknown4C8` | `app/client/fontsys.cpp:108` | untagged neutral name |
+| 1 | `Unknown470` | `app/client/fontsys.cpp:117` | untagged neutral name |
+| 1 | `UnknownFontSys254Struct` | `app/client/fontsys.cpp:120` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/fontsys.cpp:120` | untagged neutral name |
 | 1 | `Unknown_6D8DC0` | `app/client/fontsys.cpp:169` | untagged neutral name |
+| 1 | `Unknown4C5` | `app/client/fontsys.cpp:171` | untagged neutral name |
 | 1 | `Unknown4E4` | `app/client/fontsys.cpp:172` | untagged neutral name |
 | 1 | `Unknown4E6` | `app/client/fontsys.cpp:173` | untagged neutral name |
 | 1 | `Unknown_6D5A80` | `app/client/fontsys.cpp:222` | untagged neutral name |
@@ -2232,6 +2219,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D5EF0` | `app/client/fontsys.cpp:295` | untagged neutral name |
 | 1 | `Unknown_6D5F40` | `app/client/fontsys.cpp:303` | untagged neutral name |
 | 1 | `Unknown_6D60C0` | `app/client/fontsys.cpp:347` | untagged neutral name |
+| 1 | `Unknown274` | `app/client/fontsys.cpp:349` | untagged neutral name |
+| 1 | `Unknown270` | `app/client/fontsys.cpp:354` | untagged neutral name |
 | 1 | `Unknown4C4` | `app/client/fontsys.cpp:395` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontsys.cpp:426` | untagged neutral name |
 | 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:448` | untagged neutral name |
@@ -8847,8 +8836,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0CC` | `app/client/ui_manu.cpp:115` | untagged neutral name |
 | 1 | `Unknown98C` | `app/client/ui_manu.cpp:121` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_manu.cpp:123` | untagged neutral name |
-| 1 | `Unknown_5B9930` | `app/client/ui_manu.cpp:146` | untagged neutral name |
-| 1 | `Unknown0B4` | `app/client/ui_manu.cpp:147` | untagged neutral name |
+| 1 | `Unknown_5B9930` | `app/client/ui_manu.cpp:150` | untagged neutral name |
+| 1 | `Unknown0B4` | `app/client/ui_manu.cpp:151` | untagged neutral name |
 | 1 | `Unknown_B81850` | `app/client/ui_manu.cpp:176` | neutral (D10) |
 | 1 | `Unknown_B81868` | `app/client/ui_manu.cpp:177` | neutral (D10) |
 | 1 | `Unknown_B81880` | `app/client/ui_manu.cpp:178` | neutral (D10) |
@@ -9162,7 +9151,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5C3030Class` | `app/client/ui_mfd.cpp:948` | untagged neutral name |
 | 1 | `PlayerMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:956` | neutral |
 | 1 | `Unknown5C2CD0Class` | `app/client/ui_mfd.cpp:975` | untagged neutral name |
-| 1 | `TargetMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:985` | neutral |
+| 1 | `TargetMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:984` | neutral |
 | 1 | `ui_mfd.h` | `app/client/ui_mfd.h:4` | provisional header name for ui_mfd.cpp |
 | 1 | `UIMFDValueStruct` | `app/client/ui_mfd.h:17` | neutral (D10) |
 | 1 | `Unknown0` | `app/client/ui_mfd.h:29` | untagged neutral name |
@@ -9591,10 +9580,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ui_petition_avatar_pip.h` | `app/client/ui_petition_avatar_pip.h:4` | provisional header name for ui_petition_avatar_pip.cpp |
 | 1 | `Unknown_B83EC4` | `app/client/ui_petition_entry.cpp:20` | neutral (D10) |
 | 1 | `Unknown_B83ED8` | `app/client/ui_petition_entry.cpp:21` | neutral (D10) |
-| 1 | `Unknown_B08CB0` | `app/client/ui_petition_entry.cpp:62` | untagged neutral name |
-| 1 | `Set_Unknown58` | `app/client/ui_petition_entry.cpp:65` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name |
+| 1 | `Unknown_B08CB0` | `app/client/ui_petition_entry.cpp:64` | untagged neutral name |
+| 1 | `Set_Unknown58` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/ui_petition_entry.cpp:69` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/ui_petition_entry.cpp:69` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_entry.cpp:165` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_petition_entry.cpp:172` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_petition_entry.cpp:195` | untagged neutral name |
@@ -10161,42 +10150,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0AFC` | `app/client/ui_refinery.h:65` | untagged neutral name |
 | 1 | `Unknown0B04` | `app/client/ui_refinery.h:68` | untagged neutral name |
 | 1 | `Unknown0B05` | `app/client/ui_refinery.h:69` | untagged neutral name |
-| 1 | `Unknown_BE5DC8` | `app/client/ui_registration.cpp:47` | 0xBE5DC8 |
-| 1 | `Unknown_B08CAC` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_B08CA0` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_B08CB8` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_B08CB4` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_BE5DC4` | `app/client/ui_registration.cpp:48` | 0xBE5DC4 |
-| 1 | `Unknown_BE5DE4` | `app/client/ui_registration.cpp:49` | 0xBE5DE4 |
-| 1 | `Unknown_B08CB0` | `app/client/ui_registration.cpp:49` | untagged neutral name |
-| 1 | `Unknown_BE5DCC` | `app/client/ui_registration.cpp:50` | 0xBE5DCC |
-| 1 | `Unknown_B08C98` | `app/client/ui_registration.cpp:50` | untagged neutral name |
-| 1 | `Unknown_BE5DA8` | `app/client/ui_registration.cpp:51` | 0xBE5DA8 |
-| 1 | `Unknown_BE5DB4` | `app/client/ui_registration.cpp:52` | 0xBE5DB4 |
-| 1 | `Unknown_B08C90` | `app/client/ui_registration.cpp:52` | untagged neutral name |
-| 1 | `Unknown_BE5DA4` | `app/client/ui_registration.cpp:53` | 0xBE5DA4 |
-| 1 | `Unknown_BE5DBC` | `app/client/ui_registration.cpp:54` | 0xBE5DBC |
-| 1 | `Unknown_BE5DD4` | `app/client/ui_registration.cpp:55` | 0xBE5DD4 |
-| 1 | `Unknown_BE5DD8` | `app/client/ui_registration.cpp:56` | 0xBE5DD8 |
-| 1 | `Unknown_BE5DB8` | `app/client/ui_registration.cpp:57` | 0xBE5DB8 |
-| 1 | `Unknown_BE5DAC` | `app/client/ui_registration.cpp:58` | 0xBE5DAC |
-| 1 | `Unknown_B08C94` | `app/client/ui_registration.cpp:58` | untagged neutral name |
-| 1 | `Unknown_BE5DD0` | `app/client/ui_registration.cpp:59` | 0xBE5DD0 |
-| 1 | `Unknown_BE5DC0` | `app/client/ui_registration.cpp:60` | 0xBE5DC0 |
-| 1 | `Unknown_BE5DB0` | `app/client/ui_registration.cpp:61` | 0xBE5DB0 |
-| 1 | `Unknown_BE5DE0` | `app/client/ui_registration.cpp:62` | 0xBE5DE0 |
-| 1 | `Unknown_BE5DDC` | `app/client/ui_registration.cpp:63` | 0xBE5DDC |
-| 1 | `Unknown_B85ECC` | `app/client/ui_registration.cpp:64` | client .data 0xB85ECC |
-| 1 | `Unknown_B85ED0` | `app/client/ui_registration.cpp:65` | client .data 0xB85ED0 |
-| 1 | `Unknown_B85ED4` | `app/client/ui_registration.cpp:66` | client .data 0xB85ED4 |
-| 1 | `Unknown_B85ED8` | `app/client/ui_registration.cpp:67` | client .data 0xB85ED8 |
-| 1 | `Unknown_B85EDC` | `app/client/ui_registration.cpp:68` | client .data 0xB85EDC |
-| 1 | `ProductEB` | `app/client/ui_registration.cpp:70` | client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it) |
-| 1 | `ProductBeta` | `app/client/ui_registration.cpp:70` | 0xB85EE4 (0x600000 compares the bundle ids with it) |
-| 1 | `ProductMonthly` | `app/client/ui_registration.cpp:71` | client .data 0xB85EE8 (unread) |
-| 1 | `Unknown_B85EEC` | `app/client/ui_registration.cpp:71` | 0xB85EEC (unread) |
-| 1 | `RegistrationGameId` | `app/client/ui_registration.cpp:71` | 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids) |
-| 1 | `ProductTrial` | `app/client/ui_registration.cpp:71` | 0xB85EF4 (0x5FA0B0) |
+| 1 | `Unknown_BE5DC8` | `app/client/ui_registration.cpp:45` | 0xBE5DC8 |
+| 1 | `Unknown_B08CAC` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_B08CA0` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_B08CB8` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_B08CB4` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_BE5DC4` | `app/client/ui_registration.cpp:46` | 0xBE5DC4 |
+| 1 | `Unknown_BE5DE4` | `app/client/ui_registration.cpp:47` | 0xBE5DE4 |
+| 1 | `Unknown_B08CB0` | `app/client/ui_registration.cpp:47` | untagged neutral name |
+| 1 | `Unknown_BE5DCC` | `app/client/ui_registration.cpp:48` | 0xBE5DCC |
+| 1 | `Unknown_B08C98` | `app/client/ui_registration.cpp:48` | untagged neutral name |
+| 1 | `Unknown_BE5DA8` | `app/client/ui_registration.cpp:49` | 0xBE5DA8 |
+| 1 | `Unknown_BE5DB4` | `app/client/ui_registration.cpp:50` | 0xBE5DB4 |
+| 1 | `Unknown_B08C90` | `app/client/ui_registration.cpp:50` | untagged neutral name |
+| 1 | `Unknown_BE5DA4` | `app/client/ui_registration.cpp:51` | 0xBE5DA4 |
+| 1 | `Unknown_BE5DBC` | `app/client/ui_registration.cpp:52` | 0xBE5DBC |
+| 1 | `Unknown_BE5DD4` | `app/client/ui_registration.cpp:53` | 0xBE5DD4 |
+| 1 | `Unknown_BE5DD8` | `app/client/ui_registration.cpp:54` | 0xBE5DD8 |
+| 1 | `Unknown_BE5DB8` | `app/client/ui_registration.cpp:55` | 0xBE5DB8 |
+| 1 | `Unknown_BE5DAC` | `app/client/ui_registration.cpp:56` | 0xBE5DAC |
+| 1 | `Unknown_B08C94` | `app/client/ui_registration.cpp:56` | untagged neutral name |
+| 1 | `Unknown_BE5DD0` | `app/client/ui_registration.cpp:57` | 0xBE5DD0 |
+| 1 | `Unknown_BE5DC0` | `app/client/ui_registration.cpp:58` | 0xBE5DC0 |
+| 1 | `Unknown_BE5DB0` | `app/client/ui_registration.cpp:59` | 0xBE5DB0 |
+| 1 | `Unknown_BE5DE0` | `app/client/ui_registration.cpp:60` | 0xBE5DE0 |
+| 1 | `Unknown_BE5DDC` | `app/client/ui_registration.cpp:61` | 0xBE5DDC |
+| 1 | `Unknown_B85ECC` | `app/client/ui_registration.cpp:62` | client .data 0xB85ECC |
+| 1 | `Unknown_B85ED0` | `app/client/ui_registration.cpp:63` | client .data 0xB85ED0 |
+| 1 | `Unknown_B85ED4` | `app/client/ui_registration.cpp:64` | client .data 0xB85ED4 |
+| 1 | `Unknown_B85ED8` | `app/client/ui_registration.cpp:65` | client .data 0xB85ED8 |
+| 1 | `Unknown_B85EDC` | `app/client/ui_registration.cpp:66` | client .data 0xB85EDC |
+| 1 | `Unknown_B85EEC` | `app/client/ui_registration.cpp:70` | neutral: 0xB85EEC (unread) |
 | 1 | `RegDataFile` | `app/client/ui_registration.cpp:72` | client .data 0xB85EF8 (0x5F8FD0's INIClass) |
 | 1 | `RegistrationKey` | `app/client/ui_registration.cpp:73` | client .data 0xB85EFC |
 | 1 | `RegistrationServerError` | `app/client/ui_registration.cpp:74` | client .data 0xB85F00 |
@@ -10346,7 +10330,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5F9C90` | `app/client/ui_registration.cpp:1761` | untagged neutral name |
 | 1 | `Unknown_5FAC90` | `app/client/ui_registration.cpp:1787` | untagged neutral name |
 | 1 | `Unknown_6D0A70` | `app/client/ui_registration.cpp:1864` | untagged neutral name |
-| 1 | `Unknown_5F89F0` | `app/client/ui_registration.cpp:1883` | untagged neutral name |
+| 1 | `Unknown_5F89F0` | `app/client/ui_registration.cpp:1884` | untagged neutral name |
 | 1 | `Unknown_67A8D0` | `app/client/ui_registration.cpp:1912` | untagged neutral name |
 | 1 | `Unknown_5F8A90` | `app/client/ui_registration.cpp:1931` | untagged neutral name |
 | 1 | `Unknown4E4` | `app/client/ui_registration.cpp:1993` | untagged neutral name |
@@ -10379,21 +10363,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5FB890` | `app/client/ui_registration.cpp:2897` | untagged neutral name |
 | 1 | `Unknown_5F00E0` | `app/client/ui_registration.cpp:2909` | untagged neutral name |
 | 1 | `Unknown_7D1AC0` | `app/client/ui_registration.cpp:2921` | untagged neutral name |
-| 1 | `Unknown_7D47F0` | `app/client/ui_registration.cpp:3126` | untagged neutral name |
+| 1 | `Unknown_7D47F0` | `app/client/ui_registration.cpp:3127` | untagged neutral name |
 | 1 | `Unknown_603A60` | `app/client/ui_registration.cpp:3333` | untagged neutral name |
 | 1 | `Unknown_603820` | `app/client/ui_registration.cpp:3420` | untagged neutral name |
 | 1 | `Unknown_603B20` | `app/client/ui_registration.cpp:3646` | untagged neutral name |
-| 1 | `Unknown_7D21C0` | `app/client/ui_registration.cpp:3740` | untagged neutral name |
-| 1 | `Unknown_7DA760` | `app/client/ui_registration.cpp:3769` | untagged neutral name |
-| 1 | `Unknown_7D28B0` | `app/client/ui_registration.cpp:3777` | untagged neutral name |
-| 1 | `Unknown568` | `app/client/ui_registration.cpp:3802` | untagged neutral name |
-| 1 | `Unknown_7D3CC0` | `app/client/ui_registration.cpp:3802` | untagged neutral name |
-| 1 | `RegistrationUnknown568Struct` | `app/client/ui_registration.cpp:3803` | untagged neutral name |
-| 1 | `Unknown_7D5CE0` | `app/client/ui_registration.cpp:3845` | untagged neutral name |
-| 1 | `Unknown_7DB850` | `app/client/ui_registration.cpp:3871` | untagged neutral name |
-| 1 | `Unknown_7D4530` | `app/client/ui_registration.cpp:3894` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/ui_registration.cpp:3910` | untagged neutral name |
-| 1 | `RegistrationUnknown3C4Struct` | `app/client/ui_registration.cpp:3982` | untagged neutral name |
+| 1 | `Unknown_7D21C0` | `app/client/ui_registration.cpp:3743` | untagged neutral name |
+| 1 | `Unknown_7DA760` | `app/client/ui_registration.cpp:3773` | untagged neutral name |
+| 1 | `Unknown_7D28B0` | `app/client/ui_registration.cpp:3783` | untagged neutral name |
+| 1 | `Unknown568` | `app/client/ui_registration.cpp:3808` | untagged neutral name |
+| 1 | `Unknown_7D3CC0` | `app/client/ui_registration.cpp:3808` | untagged neutral name |
+| 1 | `RegistrationUnknown568Struct` | `app/client/ui_registration.cpp:3809` | untagged neutral name |
+| 1 | `Unknown_7D5CE0` | `app/client/ui_registration.cpp:3852` | untagged neutral name |
+| 1 | `Unknown_7DB850` | `app/client/ui_registration.cpp:3886` | untagged neutral name |
+| 1 | `Unknown_7D4530` | `app/client/ui_registration.cpp:3910` | untagged neutral name |
+| 1 | `Unknown20` | `app/client/ui_registration.cpp:3926` | untagged neutral name |
+| 1 | `RegistrationUnknown3C4Struct` | `app/client/ui_registration.cpp:4008` | untagged neutral name |
 | 1 | `Unknown_6039E0` | `app/client/ui_registration.cpp:4346` | untagged neutral name |
 | 1 | `Unknown_5FAD50` | `app/client/ui_registration.h:20` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/ui_registration.h:23` | untagged neutral name |
@@ -12200,15 +12184,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown301` | `app/client/unknown_6ca0c0.cpp:873` | untagged neutral name |
 | 1 | `Unknown_42EC60` | `app/client/unknown_6ca0c0.cpp:879` | untagged neutral name |
 | 1 | `FontSys::Unknown_6CDAB0` | `app/client/unknown_6ca0c0.cpp:943` | neutral: fontsys.h names the function |
-| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Reset` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown00` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown18` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown1C` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
-| 1 | `Unknown20` | `app/client/unknown_6ca0c0.cpp:989` | neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it |
 | 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:995` | neutral: parameter of FontSys::Change_Text |
+| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:1046` | untagged neutral name |
 | 1 | `FontSys::Unknown_6CE7D0` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: fontsys.h names the function |
 | 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: parameter of FontSys::Unknown_6CE7D0 |
+| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.h:47` | neutral: the client's name for this part of FontSys is unknown |
+| 1 | `Unknown00` | `app/client/unknown_6ca0c0.h:49` | neutral: effect states at +0x254 |
+| 1 | `Unknown18` | `app/client/unknown_6ca0c0.h:50` | neutral: ShowDelay at +0x26C |
+| 1 | `Unknown1C` | `app/client/unknown_6ca0c0.h:51` | neutral: elapsed time at +0x270 |
+| 1 | `Unknown20` | `app/client/unknown_6ca0c0.h:52` | neutral: clocks and flags at +0x274, then four timers at +0x2A4 |
 | 1 | `unknown_6e1ab0.h` | `app/client/unknown_6e1ab0.h:19` | neutral (D10): the object's file is not known |
 | 1 | `color` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
 | 1 | `position` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
@@ -15015,9 +14999,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/shared/fp_tt.cpp:321` | untagged neutral name |
 | 1 | `Unknown_4568E0` | `app/shared/fp_tt.cpp:326` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/fp_tt.cpp:338` | untagged neutral name |
-| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:400` | untagged neutral name |
-| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:402` | untagged neutral name |
-| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:403` | untagged neutral name |
+| 1 | `Unknown_Dyn4C` | `app/shared/fp_tt.cpp:401` | untagged neutral name |
+| 1 | `Unknown_Dyn58` | `app/shared/fp_tt.cpp:404` | untagged neutral name |
+| 1 | `Unknown_44AFD0` | `app/shared/fp_tt.cpp:405` | untagged neutral name |
 | 1 | `all` | `app/shared/fp_tt.h:25` | what it does with them |
 | 1 | `unknown38` | `app/shared/fp_tt.h:25` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/fp_tt.h:28` | untagged neutral name |
@@ -15951,7 +15935,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.cpp:5` | untagged neutral name |
 | 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.h:25` | neutral: what the other two mean is not shown; was UniqueDesignIDLookupClass::INVALID_ID |
 | 1 | `Unknown_4568E0` | `app/shared/unknown_445740.cpp:94` | untagged neutral name |
-| 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:107` | untagged neutral name |
+| 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:106` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/unknown_445740.cpp:112` | untagged neutral name |
 | 1 | `unknown_445740.h` | `app/shared/unknown_445740.h:6` | provisional header name (D137: the client names neither file) |
 | 1 | `SteeringVehicleStruct` | `app/shared/unknown_445740.h:17` | what the behaviours read of it |
@@ -17462,19 +17446,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `line` | `app/client/cpacket.cpp:2422` | builder |
 | 2 | `text` | `app/client/cpacket.cpp:2423` | builder |
 | 2 | `pos` | `app/client/cpacket.cpp:2424` | builder |
+| 2 | `Is_Chat_Event_Flag_Set` | `app/client/cpacket.cpp:2484` | builder: the +0x10 flag passed to the chat panel |
+| 2 | `event` | `app/client/cpacket.cpp:2484` | builder: parameter of Is_Chat_Event_Flag_Set |
 | 2 | `Group_Status` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `sclient` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `message` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `index` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `end` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `name` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `panel` | `app/client/cpacket.cpp:2509` | builder: sclient->ChatPanel |
-| 2 | `d8` | `app/client/cpacket.cpp:2513` | builder: the panel members they copy (+0xD8, +0xDC) |
-| 2 | `dc` | `app/client/cpacket.cpp:2513` | builder: the panel members they copy (+0xD8, +0xDC) |
-| 2 | `e4` | `app/client/cpacket.cpp:2514` | builder: the panel members they copy (+0xE4, +0xE8) |
-| 2 | `e8` | `app/client/cpacket.cpp:2514` | builder: the panel members they copy (+0xE4, +0xE8) |
-| 2 | `from` | `app/client/cpacket.cpp:2518` | builder: the sender (Unknown24) |
-| 2 | `guild` | `app/client/cpacket.cpp:2622` | builder: the chat panel's guild window (+0xE0) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2493` | builder |
+| 2 | `event_type` | `app/client/cpacket.cpp:2496` | builder |
+| 2 | `panel` | `app/client/cpacket.cpp:2500` | builder |
+| 2 | `options` | `app/client/cpacket.cpp:2502` | builder |
+| 2 | `friends` | `app/client/cpacket.cpp:2503` | builder |
+| 2 | `radio_list` | `app/client/cpacket.cpp:2504` | builder |
+| 2 | `radio_admin` | `app/client/cpacket.cpp:2505` | builder |
+| 2 | `channel` | `app/client/cpacket.cpp:2507` | builder |
+| 2 | `pos` | `app/client/cpacket.cpp:2508` | builder |
+| 2 | `from` | `app/client/cpacket.cpp:2511` | builder |
+| 2 | `name` | `app/client/cpacket.cpp:2512` | builder |
+| 2 | `target` | `app/client/cpacket.cpp:2513` | builder |
+| 2 | `chan` | `app/client/cpacket.cpp:2514` | builder |
+| 2 | `text` | `app/client/cpacket.cpp:2515` | builder |
+| 2 | `buffer` | `app/client/cpacket.cpp:2517` | builder |
+| 2 | `avatar` | `app/client/cpacket.cpp:2575` | builder |
+| 2 | `object` | `app/client/cpacket.cpp:2576` | builder |
+| 2 | `id` | `app/client/cpacket.cpp:2577` | builder |
+| 2 | `length` | `app/client/cpacket.cpp:2580` | builder |
+| 2 | `stream` | `app/client/cpacket.cpp:2581` | builder |
+| 2 | `guild` | `app/client/cpacket.cpp:2612` | builder |
+| 2 | `guild` | `app/client/cpacket.cpp:2624` | builder |
+| 2 | `line` | `app/client/cpacket.cpp:2717` | builder |
 | 2 | `friends` | `app/client/cpacket.cpp:2856` | builder |
 | 2 | `e4` | `app/client/cpacket.cpp:2862` | builder |
 | 2 | `e4` | `app/client/cpacket.cpp:2865` | builder |
@@ -18297,6 +18299,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Initial` | `app/client/fontstring.h:121` | the ini key |
 | 2 | `Speed` | `app/client/fontstring.h:123` | the ini key |
 | 2 | `Time` | `app/client/fontstring.h:124` | the ini key |
+| 2 | `rect` | `app/client/fontsys.cpp:106` | builder: screen rectangle and its flag |
+| 2 | `offset` | `app/client/fontsys.cpp:114` | builder: offset from the string definition |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: the ini colour read |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: parameter of info |
 | 2 | `width` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
@@ -19509,10 +19513,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `all` | `app/client/item_timer_gauge.h:27` | what it does |
 | 2 | `TimerBone` | `app/client/item_timer_gauge.h:31` | what it holds |
 | 2 | `Last` | `app/client/item_timer_gauge.h:32` | what it holds |
+| 2 | `x0` | `app/client/line2d.cpp:18` | builder: start X in view space |
+| 2 | `y0` | `app/client/line2d.cpp:19` | builder: start Y in view space |
+| 2 | `x1` | `app/client/line2d.cpp:20` | builder: end X in view space |
+| 2 | `y1` | `app/client/line2d.cpp:21` | builder: end Y in view space |
+| 2 | `adx` | `app/client/line2d.cpp:23` | builder: absolute X difference |
+| 2 | `ady` | `app/client/line2d.cpp:24` | builder: absolute Y difference |
+| 2 | `unused_coord` | `app/client/line2d.cpp:40` | builder: Get_Vertex also writes Y and Z |
 | 2 | `line2d.h` | `app/client/line2d.h:16` | builder: the client's __FILE__ |
 | 2 | `Line2DClass` | `app/client/line2d.h:22` | the header's name, Westwood's Class suffix (as Rectangle3DClass) |
 | 2 | `line` | `app/client/line2d.h:39` | builder |
 | 2 | `size` | `app/client/line2d.h:39` | builder: parameter of line |
+| 2 | `p0` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p1` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p2` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p3` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p4` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p5` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p6` | `app/client/linebox.cpp:116` | builder: box corners |
+| 2 | `p7` | `app/client/linebox.cpp:116` | builder: box corners |
 | 2 | `linebox.h` | `app/client/linebox.h:19` | d24: the header of linebox.cpp |
 | 2 | `Class_ID` | `app/client/linebox.h:37` | E&B's class id |
 | 2 | `view` | `app/client/loadingview.cpp:78` | builder: parameter of Release_Screen |
@@ -22650,6 +22669,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Page` | `app/client/ui_petition.h:26` | what it holds |
 | 2 | `Activate` | `app/client/ui_petition_avatar_pip.h:21` | d24: override of the NAME 5 virtual |
 | 2 | `Pip` | `app/client/ui_petition_avatar_pip.h:26` | what it holds |
+| 2 | `space_client` | `app/client/ui_petition_entry.cpp:60` | builder: the client assigned to the petition editor |
+| 2 | `details_editor` | `app/client/ui_petition_entry.cpp:61` | builder: the DETAILS gadget |
 | 2 | `USER_SELECT_NO` | `app/client/ui_petition_entry.h:17` | builder: the asserts' |
 | 2 | `USER_SELECT_OK` | `app/client/ui_petition_entry.h:17` | builder: the asserts' |
 | 2 | `Activate` | `app/client/ui_petition_entry.h:29` | d24: override of the NAME 5 virtual |
@@ -22855,6 +22876,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `layer` | `app/client/ui_refinery.h:23` | builder: parameter of RefineryInterface |
 | 2 | `Activate` | `app/client/ui_refinery.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_refinery.h:29` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `ProductEB` | `app/client/ui_registration.cpp:68` | builder: client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it) |
+| 2 | `ProductBeta` | `app/client/ui_registration.cpp:69` | builder: 0xB85EE4 (0x600000 compares the bundle ids with it) |
+| 2 | `ProductMonthly` | `app/client/ui_registration.cpp:70` | builder: client .data 0xB85EE8 (unread) |
+| 2 | `RegistrationGameId` | `app/client/ui_registration.cpp:70` | builder: 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids) |
+| 2 | `ProductTrial` | `app/client/ui_registration.cpp:71` | builder: 0xB85EF4 (0x5FA0B0) |
 | 2 | `for` | `app/client/ui_registration.cpp:417` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder: parameter of open |
@@ -22866,7 +22892,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder: parameter of box |
 | 2 | `gadget` | `app/client/ui_registration.cpp:1012` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:1862` | builder |
-| 2 | `prev` | `app/client/ui_registration.cpp:1883` | builder |
 | 2 | `Selected_Number` | `app/client/ui_registration.cpp:2080` | builder: what it returns: the selected item read as a number (the day and year combos); was Selected_Year |
 | 2 | `box` | `app/client/ui_registration.cpp:2080` | builder: parameter of Selected_Number |
 | 2 | `month` | `app/client/ui_registration.cpp:2084` | builder: the month combo's selected index (0-based, DaysInMonth's) |
@@ -22890,10 +22915,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `retype` | `app/client/ui_registration.cpp:3150` | builder |
 | 2 | `username` | `app/client/ui_registration.cpp:3191` | builder |
 | 2 | `password` | `app/client/ui_registration.cpp:3192` | builder |
+| 2 | `selected` | `app/client/ui_registration.cpp:3250` | builder: selected button in group 1 |
 | 2 | `email` | `app/client/ui_registration.cpp:3302` | builder |
 | 2 | `day` | `app/client/ui_registration.cpp:3304` | builder: the day combo's number |
 | 2 | `year` | `app/client/ui_registration.cpp:3306` | builder: the year combo's number |
-| 2 | `age` | `app/client/ui_registration.cpp:3316` | builder: the years from the birth year to the clock's; was this_year |
+| 2 | `flag` | `app/client/ui_registration.cpp:3315` | builder: choice from group 1 |
+| 2 | `this_year` | `app/client/ui_registration.cpp:3316` | builder: calendar year minus birth year |
 | 2 | `first_name` | `app/client/ui_registration.cpp:3392` | builder |
 | 2 | `last_name` | `app/client/ui_registration.cpp:3393` | builder |
 | 2 | `address` | `app/client/ui_registration.cpp:3394` | builder |
@@ -22918,6 +22945,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `code` | `app/client/ui_registration.cpp:3554` | builder |
 | 2 | `code` | `app/client/ui_registration.cpp:3578` | builder |
 | 2 | `email` | `app/client/ui_registration.cpp:3650` | builder |
+| 2 | `registration` | `app/client/ui_registration.cpp:3686` | builder: the complete object in ebp on pricing failure (0x6022A4) |
+| 2 | `sent` | `app/client/ui_registration.cpp:3773` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3852` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3865` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3886` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3935` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3987` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:4125` | builder: whether the request started |
 | 2 | `ui_registration.h` | `app/client/ui_registration.h:16` | d24: header name assumed from ui_registration.cpp |
 | 2 | `Gadget` | `app/client/ui_registration.h:79` | builder: +0x00 |
 | 2 | `RegistrationInterface` | `app/client/ui_registration.h:89` | builder |
@@ -23564,7 +23599,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:907` | builder |
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:943` | builder: parameter of FontSys::Unknown_6CDAB0 |
 | 2 | `for` | `app/client/unknown_6ca0c0.cpp:968` | builder |
-| 2 | `k` | `app/client/unknown_6ca0c0.cpp:989` | builder: parameter of UnknownFontSys254Struct |
 | 2 | `c` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
 | 2 | `r` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
 | 2 | `g` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
@@ -23584,6 +23618,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `old` | `app/client/unknown_6ca0c0.cpp:1189` | builder |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
+| 2 | `Reset` | `app/client/unknown_6ca0c0.h:54` | builder: clears the clocks and effect state |
+| 2 | `k` | `app/client/unknown_6ca0c0.h:70` | builder: timer index |
 | 2 | `Rectangle2DClass::Rectangle2DClass` | `app/client/unknown_6e1ab0.cpp:8` | builder |
 | 2 | `position` | `app/client/unknown_6e1ab0.cpp:48` | builder: parameter of Rectangle2DClass::Set_Screen_Position |
 | 2 | `size` | `app/client/unknown_6e1ab0.cpp:57` | builder: parameter of Rectangle2DClass::Set_Size |
@@ -27959,11 +27995,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `reach` | `app/shared/fp_tt.cpp:338` | builder: combined obstacle and self avoidance radius |
 | 2 | `obj_pos` | `app/shared/fp_tt.cpp:341` | builder: obstacle position temporary before subtracting pos |
 | 2 | `d` | `app/shared/fp_tt.cpp:342` | builder: displacement from current position to obstacle |
-| 2 | `len2` | `app/shared/fp_tt.cpp:389` | builder: squared length of the sideways direction |
-| 2 | `len2` | `app/shared/fp_tt.cpp:414` | builder: squared length of the away direction |
-| 2 | `climb` | `app/shared/fp_tt.cpp:437` | builder: current (xy_len, z) pitch-plane unit vector |
-| 2 | `target_climb` | `app/shared/fp_tt.cpp:440` | builder: desired unit vector in pitch plane |
-| 2 | `z` | `app/shared/fp_tt.cpp:456` | builder: up axis (cross product of x_axis and y), as Steer |
+| 2 | `closer_ahead` | `app/shared/fp_tt.cpp:356` | builder |
+| 2 | `len2` | `app/shared/fp_tt.cpp:390` | builder: squared length of the sideways direction |
+| 2 | `moving_together` | `app/shared/fp_tt.cpp:402` | builder |
+| 2 | `choose_side` | `app/shared/fp_tt.cpp:405` | builder |
+| 2 | `len2` | `app/shared/fp_tt.cpp:417` | builder: squared length of the away direction |
+| 2 | `yaw_aligned` | `app/shared/fp_tt.cpp:431` | builder |
+| 2 | `climb` | `app/shared/fp_tt.cpp:441` | builder: current (xy_len, z) pitch-plane unit vector |
+| 2 | `adjust_pitch` | `app/shared/fp_tt.cpp:443` | builder |
+| 2 | `target_climb` | `app/shared/fp_tt.cpp:445` | builder: desired unit vector in pitch plane |
+| 2 | `pitch_aligned` | `app/shared/fp_tt.cpp:448` | builder |
+| 2 | `z` | `app/shared/fp_tt.cpp:462` | builder: up axis (cross product of x_axis and y), as Steer |
+| 2 | `extent` | `app/shared/fp_tt.cpp:482` | builder: half-size of the initial avoidance box |
+| 2 | `box_max` | `app/shared/fp_tt.cpp:483` | builder |
+| 2 | `box_min` | `app/shared/fp_tt.cpp:484` | builder |
 | 2 | `tp` | `app/shared/fp_tt.cpp:489` | builder: target coordinates for axis loop |
 | 2 | `bmax` | `app/shared/fp_tt.cpp:490` | builder: box_max coordinates for axis loop |
 | 2 | `bmin` | `app/shared/fp_tt.cpp:491` | builder: box_min coordinates for axis loop |
@@ -29604,6 +29649,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `unique_design_id_lookup.h` | `app/shared/unique_design_id_lookup.h:19` | d24: header name assumed from the client's unique_design_id_lookup.cpp |
 | 2 | `Add_Identifier` | `app/shared/unique_design_id_lookup.h:31` | describes what it does |
 | 2 | `Get_Identifier` | `app/shared/unique_design_id_lookup.h:34` | describes what it does |
+| 2 | `lookahead` | `app/shared/unknown_445740.cpp:100` | builder |
+| 2 | `avoid` | `app/shared/unknown_445740.cpp:102` | builder: nearest obstacle's front edge and lateral offset |
 | 2 | `dist` | `app/shared/unknown_445740.cpp:253` | builder: what it holds |
 | 2 | `result` | `app/shared/unknown_445740.cpp:350` | builder: steering accumulator |
 | 2 | `result` | `app/shared/unknown_445740.cpp:358` | builder: steering accumulator |
@@ -31103,7 +31150,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Intensity` | `app/client/fontstring.h:122` | agree qwen+sonnet: the ini key |
 | 3 | `Direction` | `app/client/fontstring.h:125` | agree qwen+sonnet: the ini key |
 | 3 | `Offset` | `app/client/fontstring.h:126` | agree qwen+sonnet: the ini key |
-| 3 | `Scale` | `app/client/fontsys.cpp:64` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 3 | `Scale` | `app/client/fontsys.cpp:65` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
 | 3 | `Color` | `app/client/fontsys.h:27` | agree qwen+sonnet: what 0x6D1010 stores |
 | 3 | `Texture` | `app/client/fontsys.h:56` | agree qwen+sonnet: what it holds |
 | 3 | `Count` | `app/client/fontsys.h:58` | agree qwen+sonnet: what 0x6D8B90 / 0x6D8C50 do with it |
