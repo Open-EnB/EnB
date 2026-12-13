@@ -281,6 +281,23 @@ def run(args):
         return None
     mismatch = sum(1 for n, c in learned.items() if n in addr_of and c.most_common(1)[0][0] != addr_of[n])
 
+    # placements: a function we define that no map places, whose exact callers' positions name one client address
+    # (a lead for the ledger / symbols_named.json; `contested` when the votes disagree)
+    defined = {c: copies[0][0] for c, copies in og.items()}
+    nplace = 0
+    with open(os.path.join(args.out, 'placements.tsv'), 'w', encoding='utf-8', newline='') as f:
+        f.write('symbol\tobject\taddress\tvotes\tof\tverdict\tclient_name\n')
+        for n in sorted(set(learned) & set(defined)):
+            if n in addr_of or n.startswith(('_$E', '??_C', '__')):
+                continue
+            c = learned[n]
+            t, k = c.most_common(1)[0]
+            tot = sum(c.values())
+            verdict = 'placed' if k == tot else 'contested'
+            nplace += verdict == 'placed'
+            f.write('%s\t%s\t0x%X\t%d\t%d\t%s\t%s\n' % (n, defined[n], t, k, tot, verdict,
+                                                          info.get(t, ('', ''))[0]))
+
     tokens = {s: tuple(d['tokens']) for s, d in dec.items()}
     edges, callers, callee_tot = [], [], collections.defaultdict(lambda: [0, 0])
     totals = collections.Counter()
@@ -383,6 +400,7 @@ def run(args):
         'diffed callers %d: equal %d, fold only %d, differing %d; edges client %d, ours %d' % (
             totals['callers'], totals['callers-equal'], totals['callers-fold-only'], totals['callers-differ'],
             totals['client-edges'], totals['our-edges']),
+        'placement leads (unplaced functions we define, placed by exact callers\' positions): %d' % nplace,
         'rows: ' + ', '.join('%s %d' % (k[5:], v) for k, v in sorted(totals.items()) if k.startswith('rows-')),
         'written: %s/{edges,callers,callees}.tsv' % os.path.relpath(args.out, ROOT),
     ]
