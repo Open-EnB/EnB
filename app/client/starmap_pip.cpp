@@ -275,8 +275,8 @@ void StarmapPIPClass::Unknown_24(bool modified)
 
 
 
-// NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client;
-// a named layer (the client re-takes its address) and Position through a reference (X read through the address)
+
+
 // @0x7C0440
 void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *mouse_target)
 {
@@ -293,18 +293,18 @@ void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *m
 		MouseTarget = mouse_target;
 	}
 	if (MouseTarget) {
-		float size = Unknown_7BF630();
-		LayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;
+		float size = Unknown_7BF630();	// NAME 2 builder: extent before scaling to the viewport
+		LayerClass layer(Scene.Peek(), Camera.Peek());	// NAME 2 builder: scene and camera for targeting
+		const Vector2 &pos = ViewportGadget->Position;	// NAME 2 builder: viewport origin
 		MouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);
 	}
-	if (Unknown60) {
-		ClientObjectClass *co = Client->Find_Object(Unknown60);
-		if (co) {
-			Vector3 pos = co->Unknown_24();
-			Set_Center(pos.X, pos.Y);
-		}
-	} else {
+	unsigned int id = Unknown60;	// NAME 2 builder: ID of the object followed on the map
+	ClientObjectClass *co = id ? Client->Find_Object(id) : NULL;	// NAME 2 builder: object to centre on
+	if (!id) {
 		Unknown60 = 0;
+	} else if (co) {
+		Vector3 pos = co->Unknown_24();	// NAME 2 builder: centre in world coordinates
+		Set_Center(pos.X, pos.Y);
 	}
 }
 
