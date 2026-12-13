@@ -42741,5 +42741,33 @@
   "evidence": "G3 (run 2026-12-13): ledger-exact in ui_dynamicwindow.cpp; its body loads +0x88 (MainWindow) and calls DynamicWindowClass::Get_Center (0x40A123), its callers 0x51A980 / 0x630070 pass a Vector2; MeshClass::Set_Name was an identical-bytes name of another object",
   "kind": "function",
   "replaces": "?Set_Name@MeshClass@@UAEXPBD@Z"
+ },
+ {
+  "address": "0x80A570",
+  "symbol": "??0ScriptedMovieFadeClass@@QAE@XZ",
+  "evidence": "IM2 (run 2026-12-13): scriptedmovie.cpp's ScriptedMovieFadeClass() (0x80A570, all members zero), byte-equal in the exact image at the client's address inside scriptedmovie's range; IDBufferClass::IDBufferClass was an identical-bytes name of another object",
+  "kind": "function",
+  "replaces": "??0IDBufferClass@@QAE@XZ"
+ },
+ {
+  "address": "0x969330",
+  "symbol": "?Set_Opacity@SegmentedLineClass@@QAEXM@Z",
+  "evidence": "IM2 (run 2026-12-13): segline.obj's SegmentedLineClass::Set_Opacity (stores the float at +0xBC) between Set_Color 0x969300 and Set_Noise_Amplitude 0x969340, byte-equal in the exact image; its caller SegmentedLineCreatorClass::Load_From_INI 0x498937; ParticleEmitterClass::Set_Velocity_Inheritance_Factor was an identical-bytes name of another object",
+  "kind": "function",
+  "replaces": "?Set_Velocity_Inheritance_Factor@ParticleEmitterClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x9141A0",
+  "symbol": "?Add@?$SimpleDynVecClass@VKeyClass@?$PrimitiveAnimationChannelClass@VVector2@@@@@@QAE_NABVKeyClass@?$PrimitiveAnimationChannelClass@VVector2@@@@H@Z",
+  "evidence": "IM2 (run 2026-12-13): ringobj.obj's SimpleDynVecClass<KeyClass<PrimitiveAnimationChannelClass<Vector2>>>::Add among that container's instances (0x914100-0x914210), byte-equal in the exact image; called by RingRenderObjClass::operator= 0x911190; SimpleDynVecClass<Vector3>::Add was an identical-bytes name of another object",
+  "kind": "function",
+  "replaces": "?Add@?$SimpleDynVecClass@VVector3@@@@QAE_NABVVector3@@H@Z"
+ },
+ {
+  "address": "0x9F9360",
+  "symbol": "??_ESound3DClass@@W7AEPAXI@Z",
+  "evidence": "IM2 (run 2026-12-13): Sound3D.obj's adjustor thunk (sub ecx, 8; jmp Sound3DClass's ??_G 0x9F7C50), before ??_ESound3DClass@@WBA 0x9F9370, byte-equal in the exact image; FilteredSoundClass's thunk was an identical-bytes name",
+  "kind": "function",
+  "replaces": "??_EFilteredSoundClass@@W7AEPAXI@Z"
  }
 ]
