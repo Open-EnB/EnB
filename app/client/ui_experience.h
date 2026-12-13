@@ -20,7 +20,7 @@ class UnknownExperienceParentClass { public: UnknownExperienceParentClass(Interf
 class ExperienceDisplayClass : public UnknownExperienceParentClass, public ObjectWatchClass  // NAME 5 thunk confirmed; was ExperienceBarsClass
 {
 public:
-	ExperienceDisplayClass(RenderObjClass *mesh, InterfaceMemberClass *parent);	// 0x58C450 ('combat_bar', 'trade_bar', 'explore_bar'; tooltips UI_EXPERIENCE)  // NAME 1 neutral [mesh 1, parent 1]: what its callers pass
+	ExperienceDisplayClass(RenderObjClass *mesh, InterfaceMemberClass &parent);	// 0x58C450 ('combat_bar', 'trade_bar', 'explore_bar'; tooltips UI_EXPERIENCE)  // NAME 1 neutral [mesh 1, parent 1]: what its callers pass
 	virtual ~ExperienceDisplayClass();  // NAME 2 builder: +0x00 0x58C6E0 (deleting 0x58C6B0)
 	virtual void Unknown_08(ClientObjectClass *object);	// +0x08 0x58CA10 (the bars emptied, then the base's)  // NAME 1 [object]: the base's
 	virtual void Unknown_Watch_0C();					// +0x0C 0x58C8E0 (the bars emptied)
