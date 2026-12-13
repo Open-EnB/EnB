@@ -41,7 +41,7 @@ public:
 	void Unknown_670230(const AABoxClass &box, bool force);	// 0x670230 (the wheel box set, then 0x66FD80)  // NAME 1 [box, force]: neutral
 	bool Flash_Min_Arrow();								// 0x6702A0 (the flash on the up arrow)	// NAME 5 thunk probable; was Unknown_6702A0
 	bool Flash_Max_Arrow();								// 0x6702D0 (the flash on the down arrow)	// NAME 5 thunk probable; was Unknown_6702D0
-	void Position_Thumb();								// 0x670300 (the thumb animated and placed; FAIL_IF '!Thumb')  // NAME 5 thunk probable; was Unknown_670300
+	private: void Position_Thumb(); public:								// 0x670300 (the thumb animated and placed; FAIL_IF '!Thumb')  // NAME 5 thunk probable; was Unknown_670300
 	float Get_Thumb_Frame();								// 0x6705A0  // NAME 2 builder; was Unknown_6705A0: thumb animation frame, clamped at zero
 	void Unknown_670440();								// 0x670440 (the value from the dragged thumb)
 

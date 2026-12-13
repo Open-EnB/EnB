@@ -705,7 +705,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67AED0` | `app/client/charview.h:117` | untagged neutral name |
 | 1 | `Unknown_67B090` | `app/client/charview.h:118` | untagged neutral name |
 | 1 | `Unknown_67B120` | `app/client/charview.h:119` | untagged neutral name |
-| 1 | `name` | `app/client/charview.h:120` | neutral: parameter of Play_Music |
+| 1 | `name` | `app/client/charview.h:120` | neutral: parameter of looped |
 | 1 | `Unknown_67B320` | `app/client/charview.h:122` | untagged neutral name |
 | 1 | `race` | `app/client/charview.h:123` | the cache's indices |
 | 1 | `profession` | `app/client/charview.h:123` | the cache's indices |
@@ -37032,10 +37032,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `PersonalityEntry` | `app/client/personality.h:83` |
 | probable | `PersonalityEntry::PersonalityEntry` | `app/client/personality.cpp:145` |
 | probable | `PersonalityEntry::~PersonalityEntry` | `app/client/personality.cpp:158` |
-| probable | `Play_Music` | `app/client/charview.h:120` |
 | probable | `Play_Sound` | `app/client/ui_mesh.h:67` |
 | probable | `PlayerOptionsInterface::Update_Players` | `app/client/ui_playeropt.cpp:222` |
-| probable | `Position_Thumb` | `app/client/gd_slider.h:44` |
 | probable | `Prefix_Pop` | `app/shared/kv_encoder_base.h:62` |
 | probable | `Prefix_Set` | `app/shared/kv_encoder_base.h:63` |
 | probable | `Print_String` | `app/client/font32bit.h:35` |
@@ -37310,6 +37308,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `TagSet::~TagSet` | `app/client/html/unknown_htmlattrib.cpp:20` |
 | probable | `Targets` | `app/client/skill_ability_data_peek.h:37` |
 | probable | `TaskPongPacketClass` | `app/packets/pktask.h:148` |
+| probable | `Thumb` | `app/client/gd_slider.h:44` |
 | probable | `Trigger_Effects` | `app/client/fontmanager.h:41` |
 | probable | `Trim` | `app/shared/auxdata/linearbu.h:36` |
 | probable | `Turn_Left` | `app/client/avatar.h:181` |
@@ -37409,6 +37408,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `lit` | `app/client/ui_gm_edit_inv.h:34` |
 | probable | `lit` | `app/client/ui_gm_view_missions.h:32` |
 | probable | `lit` | `app/client/ui_playeropt.h:37` |
+| probable | `looped` | `app/client/charview.h:120` |
 | probable | `manager` | `app/client/dynamic_window_toggle.h:50` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
 | probable | `name` | `app/client/ui_guild.h:39` |
