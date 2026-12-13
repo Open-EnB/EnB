@@ -1628,7 +1628,7 @@ void ShipCustomizeInterface::Unknown_6257A0(int id)
 
 
 
-	Gadgets[id].Gadget->IsSelected = 1;
+	Gadgets[id].Gadget->Set_Selected(true);
 	Gadgets[id].Gadget->Start_Flashing(false, NULL);
 	Gadgets[id].Selected = true;
 }
@@ -1656,7 +1656,7 @@ void ShipCustomizeInterface::Unknown_6259C0(short group)
 	std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
 		if (it->second.Group == group) {
-			it->second.Gadget->IsSelected = 0;
+			it->second.Gadget->Set_Selected(false);
 			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
 			found = true;

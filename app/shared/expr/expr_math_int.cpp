@@ -6,7 +6,7 @@
 #include "expr_math_parser_factory.h"
 #include "..\g_assert.h"
 
-
+template void ExprMathBuildVisitorClass<int>::Visit_Binary(ExprMathTreeBinary *);  // 0x4CFB00  // NAME 2 builder: binary visitor
 // @0x4CBAF0
 RefCountPtr<ExprMathEvalClass<int> > Expr_Math_Int(unsigned int flags, const char *s)
 {

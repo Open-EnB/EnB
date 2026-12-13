@@ -67,7 +67,7 @@ public:
 
 
 
-	// NOT EXACT: 0x4CB260 (float), 0x4CFB00 (int): shape (residue 43 int / 46 float, child visits nested): the client keeps a failure-1 copy after the left test that the right test jumps to and that jumps into failure 3's tail (its own epilogue), and calls ExprMathEvalClass's ctor and left's ~RefCountPtr at the end; ours sends both child failures to the end and inlines those two. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+
 	virtual void Visit_Binary(ExprMathTreeBinary *node);  // NAME 3 [Visit_Binary, node]: visitor method
 
 
@@ -179,20 +179,22 @@ void ExprMathBuildVisitorClass<T>::Visit_Binary(ExprMathTreeBinary *node)  // NA
 	PtrType left;  // NAME 2 builder: left eval
 	PtrType right;  // NAME 2 builder: right eval
 	node->Get_Left()->Accept(this);
-	if (m_result != NULL) {
-		left = m_result;
-		node->Get_Right()->Accept(this);
-		if (m_result != NULL) {
-			right = m_result;
-			const ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token
-			m_result = m_factory->Create_Binary(token.Text.c_str(), left, right);
-			if (m_result == NULL) {
-				return;
-			}
-			if (m_result->Is_Constant()) {
-				m_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));
-			}
-		}
+	if (m_result == NULL) {
+		return;
+	}
+	left = m_result;
+	node->Get_Right()->Accept(this);
+	if (m_result == NULL) {
+		return;
+	}
+	right = m_result;
+	const ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: operator token
+	m_result = m_factory->Create_Binary(token.Text.c_str(), left, right);
+	if (m_result == NULL) {
+		return;
+	}
+	if (m_result->Is_Constant()) {
+		m_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));
 	}
 }
 
@@ -242,4 +244,3 @@ typename ExprMathBuilderClass<T>::PtrType ExprMathBuilderClass<T>::Build(const c
 }
 
 #endif
-// NOT EXACT 0x4CFB00: ExprMathBuildVisitorClass<int>::Visit_Binary, the instance of the template above (as 0x4CB260)

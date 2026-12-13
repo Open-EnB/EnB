@@ -15,8 +15,6 @@ lit	0x5458B0	lit-missing	b't'		codegen	session 0 (R6 mset): classed codegen / no
 lit	0x596770	lit-missing	b'e:\\build\\beta\\G\\app\\client\\..\\shared\\auxdata\\auxdata.h'		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 lit	0x596770	lit-missing	b't'		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
 lit	0x5A0740	lit-missing	b'slot == InvDataClass::NO_SLOT'		codegen	session 0 (R6 mset): classed codegen / noise / names, or fixed elsewhere
-rel	0x56E7F0	call	DynamicWindowClass::Add_Object	0x5175B0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
-rel	0x645510	call	DynamicWindowClass::Add_Object	0x5175B0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x6FCB70	call	Unknown_Find_Field	0x705450	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x6FCB70	sym-missing	Unknown_Find_Field		codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
 rel	0x6FDBD0	call	Unknown_Find_Valid	0x7079B0	codegen	session 0 (R6): classed codegen / noise / names, or fixed elsewhere
