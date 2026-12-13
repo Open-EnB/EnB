@@ -173,9 +173,14 @@ def main(argv=None):
             elif e and e['symbol'] == m.get('replaces'):
                 del syms[addr]      # a correction of a stronger proof's name, stated with the name it replaces
             # our objects prove the corrected name exact here (a bytematch report's collision named the address
-            # first, cg-shd 2026-12-12: 0xA0B9B0): the name keeps its exact source
-            proven = m['symbol'] in objs_exact.get(addr, ())
-            put(addr, m['symbol'], m.get('kind', 'function'), 'exact' if proven else 'named')
+            # first, cg-shd 2026-12-12: 0xA0B9B0): the name keeps its exact source. Only where the row's
+            # `replaces` deleted the entry: an exact entry still in place takes the row as its `proof` (D114(c))
+            if addr not in syms and m['symbol'] in objs_exact.get(addr, ()):
+                put(addr, m['symbol'], m.get('kind', 'function'), 'exact')
+                if addr in syms:
+                    syms[addr]['proof'] = 'named'
+            else:
+                put(addr, m['symbol'], m.get('kind', 'function'), 'named')
 
     def put_thunks():
         in_data = img.data_refs(thunks)

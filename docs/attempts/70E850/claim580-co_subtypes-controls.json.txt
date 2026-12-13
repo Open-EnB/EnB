@@ -1,0 +1,57 @@
+{
+  "base": "b664ad1e1951cdb297438836645233bb7b04458b",
+  "file": "app/client/co_subtypes.cpp",
+  "base_sha256": "9f6469d45ab972e2e2ced8bb352c7f8928850d3425103366fa3ddb14535e5a98",
+  "address": "0x70E850",
+  "instructions": "Apply each patch separately at the base with git apply, build the indicated unit with VC6 SP4 and compare it at the given address. Raw and stack-masked figures count instruction differences. Exactness also requires relocation and branch checks.",
+  "controls": [
+    {
+      "test": "Keep the free Normalize and use the output Cross_Product.",
+      "source_sha256": "e104352b6e549a5b4f5a3f961f2dd3305d2018c65defc277aadab0f265375d66",
+      "raw": 6,
+      "masked": 4,
+      "frame": "0x128",
+      "patch": "--- a/app/client/co_subtypes.cpp\n+++ b/app/client/co_subtypes.cpp\n@@ -81,7 +81,7 @@\n \tMatrix3D::Inverse_Transform_Vector(bone, target_pos, &local);\n \tVector3 dir; dir = Normalize(local);\t// NAME 2 builder: the unit direction to the target in the bone's frame\n \tVector3 y_axis(-dir.Y, dir.X, 0.0f);\n-\tVector3 z_axis = Vector3::Cross_Product(dir, y_axis);\n+\tVector3 z_axis; Vector3::Cross_Product(dir, y_axis, &z_axis);\n \tMatrix3D aim;\n \taim = Matrix3D(dir, y_axis, z_axis, Vector3(0.0f, 0.0f, 0.0f));\n \tfloat x_rotation = (float)fabs(aim.Get_X_Rotation());\n"
+    },
+    {
+      "test": "Normalize the copy in place and return the cross product by value.",
+      "source_sha256": "aa478972d9556247878f4ea19fcde7dc117633555d2ee837dc0cbfd2b2add998",
+      "raw": 7,
+      "masked": 6,
+      "frame": "0x128",
+      "patch": "--- a/app/client/co_subtypes.cpp\n+++ b/app/client/co_subtypes.cpp\n@@ -79,7 +79,8 @@\n \tbone = Matrix3D(base);\n \tVector3 local;\n \tMatrix3D::Inverse_Transform_Vector(bone, target_pos, &local);\n-\tVector3 dir; dir = Normalize(local);\t// NAME 2 builder: the unit direction to the target in the bone's frame\n+\tVector3 dir = local;\n+\tdir.Normalize();\n \tVector3 y_axis(-dir.Y, dir.X, 0.0f);\n \tVector3 z_axis = Vector3::Cross_Product(dir, y_axis);\n \tMatrix3D aim;\n"
+    },
+    {
+      "test": "Normalize the inverse transform result in place without the copy.",
+      "source_sha256": "96f47e27f29ce36945967fb67502abbe77e5609462974b4e25ae5e8046de5178",
+      "raw": 233,
+      "masked": 64,
+      "frame": "0x128",
+      "patch": "--- a/app/client/co_subtypes.cpp\n+++ b/app/client/co_subtypes.cpp\n@@ -77,11 +77,11 @@\n \tMatrix3D base(true);\n \tMatrix3D::Multiply(bone, inverse, &base);\n \tbone = Matrix3D(base);\n-\tVector3 local;\n-\tMatrix3D::Inverse_Transform_Vector(bone, target_pos, &local);\n-\tVector3 dir; dir = Normalize(local);\t// NAME 2 builder: the unit direction to the target in the bone's frame\n+\tVector3 dir;\n+\tMatrix3D::Inverse_Transform_Vector(bone, target_pos, &dir);\n+\tdir.Normalize();\n \tVector3 y_axis(-dir.Y, dir.X, 0.0f);\n-\tVector3 z_axis = Vector3::Cross_Product(dir, y_axis);\n+\tVector3 z_axis; Vector3::Cross_Product(dir, y_axis, &z_axis);\n \tMatrix3D aim;\n \taim = Matrix3D(dir, y_axis, z_axis, Vector3(0.0f, 0.0f, 0.0f));\n \tfloat x_rotation = (float)fabs(aim.Get_X_Rotation());\n"
+    },
+    {
+      "test": "Compute the squared length as a dot product, scale the copy and return the cross product by value.",
+      "source_sha256": "73bed9b9144bfe3b8a5995250edd4e15961f3e922ab97cf9185726c26983d3e1",
+      "raw": 4,
+      "masked": 4,
+      "frame": "0x128",
+      "patch": "--- a/app/client/co_subtypes.cpp\n+++ b/app/client/co_subtypes.cpp\n@@ -79,7 +79,12 @@\n \tbone = Matrix3D(base);\n \tVector3 local;\n \tMatrix3D::Inverse_Transform_Vector(bone, target_pos, &local);\n-\tVector3 dir; dir = Normalize(local);\t// NAME 2 builder: the unit direction to the target in the bone's frame\n+\tVector3 dir = local;\n+\tfloat len2 = dir * dir;\n+\tif (len2 != 0.0f) {\n+\t\tfloat factor = WWMath::Inv_Sqrt(len2);\n+\t\tdir *= factor;\n+\t}\n \tVector3 y_axis(-dir.Y, dir.X, 0.0f);\n \tVector3 z_axis = Vector3::Cross_Product(dir, y_axis);\n \tMatrix3D aim;\n"
+    },
+    {
+      "test": "Use the same dot product and scaling with the output Cross_Product.",
+      "source_sha256": "8722e2550b94e8194b93eea03c4b8aaee63bbe47331d5d8a3632fe577858c1fe",
+      "raw": 0,
+      "masked": 0,
+      "frame": "0x128",
+      "patch": "--- a/app/client/co_subtypes.cpp\n+++ b/app/client/co_subtypes.cpp\n@@ -79,9 +79,14 @@\n \tbone = Matrix3D(base);\n \tVector3 local;\n \tMatrix3D::Inverse_Transform_Vector(bone, target_pos, &local);\n-\tVector3 dir; dir = Normalize(local);\t// NAME 2 builder: the unit direction to the target in the bone's frame\n+\tVector3 dir = local;\n+\tfloat len2 = dir * dir;\n+\tif (len2 != 0.0f) {\n+\t\tfloat factor = WWMath::Inv_Sqrt(len2);\n+\t\tdir *= factor;\n+\t}\n \tVector3 y_axis(-dir.Y, dir.X, 0.0f);\n-\tVector3 z_axis = Vector3::Cross_Product(dir, y_axis);\n+\tVector3 z_axis; Vector3::Cross_Product(dir, y_axis, &z_axis);\n \tMatrix3D aim;\n \taim = Matrix3D(dir, y_axis, z_axis, Vector3(0.0f, 0.0f, 0.0f));\n \tfloat x_rotation = (float)fabs(aim.Get_X_Rotation());\n"
+    },
+    {
+      "test": "Copy the inverse transform result, call its Normalize member and use the output Cross_Product.",
+      "source_sha256": "3ed0793ec1947801f22a4ad130e01c2efc8eb6b9b86579e027567b6da02d4c96",
+      "raw": 0,
+      "masked": 0,
+      "frame": "0x128",
+      "patch": "--- a/app/client/co_subtypes.cpp\n+++ b/app/client/co_subtypes.cpp\n@@ -57,7 +57,7 @@\n \tBone = -1;\n }\n \n-// NOT EXACT: order (masked 0, raw 2: the cross product's z.Y = dir.Z * y.X loads y.X first, the client dir.Z; the frame, 0x128, the temporaries and the sums are the client's; attempts.py show 0x70E850)\n+\n // 0x70E850\n void ClientTurretClass::Unknown_20()  // NAME 1 neutral\n {\n@@ -79,9 +79,11 @@\n \tbone = Matrix3D(base);\n \tVector3 local;\n \tMatrix3D::Inverse_Transform_Vector(bone, target_pos, &local);\n-\tVector3 dir; dir = Normalize(local);\t// NAME 2 builder: the unit direction to the target in the bone's frame\n+\tVector3 dir = local;\t// NAME 2 builder: direction to the target in the bone's frame\n+\tdir.Normalize();\n \tVector3 y_axis(-dir.Y, dir.X, 0.0f);\n-\tVector3 z_axis = Vector3::Cross_Product(dir, y_axis);\n+\tVector3 z_axis;\t// NAME 2 builder: up axis of the aim matrix\n+\tVector3::Cross_Product(dir, y_axis, &z_axis);\n \tMatrix3D aim;\n \taim = Matrix3D(dir, y_axis, z_axis, Vector3(0.0f, 0.0f, 0.0f));\n \tfloat x_rotation = (float)fabs(aim.Get_X_Rotation());\n@@ -117,10 +119,8 @@\n ** turns the bone towards the target (rotation limits of a quarter turn about each axis) and remembers the target's\n ** position while +0x1D0 is still 1; detaching (+0x18 0x70E7D0) and the destructor release the bone.\n **\n-** 0x70E850 is NOT EXACT (shape): Inverse_Transform_Vector gives the client's subtractions from memory; the client\n-** normalises with vector3.h's free Normalize (one Length2, the result copied first; NF: the same bytes as the\n-** member-wise copy-and-scale S9A wrote out), builds the aim\n-** in a Matrix3D temporary and takes the CRT's fabs (the fabs instruction, not WWMath::Fabs's and): frame 0x128 as\n-** the client's; z is Vector3::Cross_Product(dir, y) (the same bytes as the terms written out). X1 (2026-12-03): the\n-** sums follow the client once bone = Matrix3D(base), the transform reads bone and dir is assigned (scheduler pieces).\n+** 0x70E850 transforms the target into bone space, copies the result and normalises the copy. The member\n+** Normalize and the output form of Cross_Product give the client's operand order at 0x70EC2F and 0x70EC44.\n+** The frame (0x128) includes a Matrix3D temporary for the aim. The rotation tests use the CRT's fabs.\n+** The inverse rotation reads bone after the Matrix3D copy of base, as required for the client's sum order.\n */\n"
+    }
+  ]
+}
