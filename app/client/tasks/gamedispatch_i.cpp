@@ -24,25 +24,25 @@ extern "C"{
 #ifndef __IID_DEFINED__
 #define __IID_DEFINED__
 
-typedef struct _IID
+typedef struct _IID	// NAME 2 gen: MIDL-generated from gamedispatch.idl
 {
-    unsigned long x;
-    unsigned short s1;
-    unsigned short s2;
-    unsigned char  c[8];
+    unsigned long x;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
+    unsigned short s1;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
+    unsigned short s2;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
+    unsigned char  c[8];	// NAME 2 gen: MIDL-generated from gamedispatch.idl
 } IID;
 
 #endif // __IID_DEFINED__
 
 #ifndef CLSID_DEFINED
 #define CLSID_DEFINED
-typedef IID CLSID;
+typedef IID CLSID;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
 #endif // CLSID_DEFINED
 
-const IID LIBID_GAMEDISPATCHLib = {0xB361E6D5,0xFC4E,0x4F45,{0x88,0x76,0x11,0x48,0x31,0xD8,0x8D,0x51}};
+const IID LIBID_GAMEDISPATCHLib = {0xB361E6D5,0xFC4E,0x4F45,{0x88,0x76,0x11,0x48,0x31,0xD8,0x8D,0x51}};	// NAME 5 string: client TYPELIB 1 (MIDL-generated)
 
 
-const IID IID_IGameDispatch = {0x12FE6B61,0x2669,0x4F9B,{0xA8,0x6C,0xBD,0xF0,0x27,0xB6,0xC8,0x22}};
+const IID IID_IGameDispatch = {0x12FE6B61,0x2669,0x4F9B,{0xA8,0x6C,0xBD,0xF0,0x27,0xB6,0xC8,0x22}};	// NAME 5 string: client TYPELIB 1 (MIDL-generated)
 
 
 #ifdef __cplusplus

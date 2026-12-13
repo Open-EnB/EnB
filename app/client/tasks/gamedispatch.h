@@ -62,8 +62,8 @@ void __RPC_USER MIDL_user_free( void __RPC_FAR * ); 	// NAME 2 gen: MIDL-generat
 
 
 
-extern RPC_IF_HANDLE __MIDL_itf_gamedispatch_0000_v0_0_c_ifspec;
-extern RPC_IF_HANDLE __MIDL_itf_gamedispatch_0000_v0_0_s_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_gamedispatch_0000_v0_0_c_ifspec;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
+extern RPC_IF_HANDLE __MIDL_itf_gamedispatch_0000_v0_0_s_ifspec;	// NAME 2 gen: MIDL-generated from gamedispatch.idl
 
 
 #ifndef __GAMEDISPATCHLib_LIBRARY_DEFINED__
