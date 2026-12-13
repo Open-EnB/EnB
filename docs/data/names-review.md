@@ -3280,14 +3280,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/client/html/htmlview.h:38` | untagged neutral name |
 | 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:46` | untagged neutral name |
 | 1 | `Get_Unknown138` | `app/client/html/htmlview.h:47` | untagged neutral name |
-| 1 | `x1` | `app/client/html/htmlview.h:51` | neutral: parameter of Render_Line |
-| 1 | `y1` | `app/client/html/htmlview.h:51` | neutral: parameter of Render_Line |
-| 1 | `x2` | `app/client/html/htmlview.h:51` | neutral: parameter of Render_Line |
-| 1 | `y2` | `app/client/html/htmlview.h:51` | neutral: parameter of Render_Line |
-| 1 | `x1` | `app/client/html/htmlview.h:53` | neutral: parameter of Render_Line_24 |
-| 1 | `y1` | `app/client/html/htmlview.h:53` | neutral: parameter of Render_Line_24 |
-| 1 | `x2` | `app/client/html/htmlview.h:53` | neutral: parameter of Render_Line_24 |
-| 1 | `y2` | `app/client/html/htmlview.h:53` | neutral: parameter of Render_Line_24 |
+| 1 | `x1` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
+| 1 | `y1` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
+| 1 | `x2` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
+| 1 | `y2` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
+| 1 | `x1` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
+| 1 | `y1` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
+| 1 | `x2` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
+| 1 | `y2` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
 | 1 | `Unknown138` | `app/client/html/htmlview.h:65` | untagged neutral name |
 | 1 | `Unknown13C` | `app/client/html/htmlview.h:66` | untagged neutral name |
 | 1 | `ret` | `app/client/html/image/gifload.cpp:19` | reconstructed decoder word accumulator; zero initialization preserves retail BSS ordering |
@@ -19014,23 +19014,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Parse` | `app/client/html/htmlview.h:37` | lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>) |
 | 2 | `Render` | `app/client/html/htmlview.h:39` | draws every block clipped to the rectangle |
 | 2 | `Click` | `app/client/html/htmlview.h:42` | opens the 'Anchor.HREF' of the item under x, y |
-| 2 | `name` | `app/client/html/htmlview.h:44` | builder: parameter of Find_Link_By_Name |
-| 2 | `link` | `app/client/html/htmlview.h:44` | builder: parameter of Find_Link_By_Name |
+| 2 | `name` | `app/client/html/htmlview.h:44` | builder: parameter of x777420 |
+| 2 | `link` | `app/client/html/htmlview.h:44` | builder: parameter of x777420 |
 | 2 | `Find_Image` | `app/client/html/htmlview.h:45` | builder: 0x7774F0 |
 | 2 | `name` | `app/client/html/htmlview.h:45` | builder: parameter of Find_Image |
 | 2 | `image` | `app/client/html/htmlview.h:45` | builder: parameter of Find_Image |
-| 2 | `clipx` | `app/client/html/htmlview.h:51` | builder: parameter of Render_Line |
-| 2 | `clipy` | `app/client/html/htmlview.h:51` | builder: parameter of Render_Line |
-| 2 | `clipw` | `app/client/html/htmlview.h:51` | builder: parameter of Render_Line |
-| 2 | `cliph` | `app/client/html/htmlview.h:51` | builder: parameter of Render_Line |
-| 2 | `color` | `app/client/html/htmlview.h:51` | builder: parameter of Render_Line |
-| 2 | `alpha` | `app/client/html/htmlview.h:51` | builder: parameter of Render_Line |
-| 2 | `clipx` | `app/client/html/htmlview.h:53` | builder: parameter of Render_Line_24 |
-| 2 | `clipy` | `app/client/html/htmlview.h:53` | builder: parameter of Render_Line_24 |
-| 2 | `clipw` | `app/client/html/htmlview.h:53` | builder: parameter of Render_Line_24 |
-| 2 | `cliph` | `app/client/html/htmlview.h:53` | builder: parameter of Render_Line_24 |
-| 2 | `color` | `app/client/html/htmlview.h:53` | builder: parameter of Render_Line_24 |
-| 2 | `alpha` | `app/client/html/htmlview.h:53` | builder: parameter of Render_Line_24 |
+| 2 | `clipx` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
+| 2 | `clipy` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
+| 2 | `clipw` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
+| 2 | `cliph` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
+| 2 | `color` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
+| 2 | `alpha` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
+| 2 | `clipx` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
+| 2 | `clipy` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
+| 2 | `clipw` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
+| 2 | `cliph` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
+| 2 | `color` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
+| 2 | `alpha` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
 | 2 | `Surf` | `app/client/html/htmlview.h:56` | Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass) |
 | 2 | `Dirty` | `app/client/html/htmlview.h:61` | Update returns and clears it (a byte tested, not a bool) |
 | 2 | `Url` | `app/client/html/htmlview.h:62` | Open's strcpy; 259 bytes up to +0x130 |
@@ -36662,8 +36662,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Disable_Buttons` | `app/client/ui_login.h:29` |
 | probable | `Disconnect_Global` | `app/client/tasks/tsk_login.h:124` |
 | probable | `Display_Confirmation` | `app/client/ui_avatar_cust.h:107` |
-| probable | `Do_Dock` | `app/client/camera_manager.h:36` |
-| probable | `Do_Takeoff` | `app/client/camera_manager.h:39` |
 | probable | `DynamicObjectClass::Set_Collision` | `app/shared/dynamic_obj.cpp:139` |
 | probable | `DynamicWindowClass::Remove` | `app/client/dynamic_window_class.cpp:226` |
 | probable | `DynamicWindowClass::Remove_All` | `app/client/dynamic_window_class.cpp:183` |
@@ -36683,7 +36681,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ExprLexerMatchList::Add_Tokens` | `app/shared/expr/expr_lexer_match_list.cpp:36` |
 | probable | `FindPrev` | `app/client/target_find.h:57` |
 | probable | `Find_Gadget` | `app/client/gadget_list_manager.h:46` |
-| probable | `Find_Link_By_Name` | `app/client/html/htmlview.h:44` |
 | probable | `Find_Static_Sort_List` | `app/client/intrface.h:77` |
 | probable | `First` | `app/common/chartemplate.h:40` |
 | probable | `First` | `app/shared/auxdata/name.h:39` |
@@ -37151,8 +37148,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:17` |
 | probable | `RenderStateListClass` | `app/shared/rs_track.h:30` |
 | probable | `RenderStateRenderObjClass` | `app/shared/rs_track.h:99` |
-| probable | `Render_Line` | `app/client/html/htmlview.h:51` |
-| probable | `Render_Line_24` | `app/client/html/htmlview.h:53` |
 | probable | `Render_Orbitals` | `app/client/scriptedmovie.h:68` |
 | probable | `Reset` | `app/shared/stars.h:58` |
 | probable | `Reset_Stats` | `app/wwudp/bandwidthaccounting.cpp:70` |
@@ -37377,6 +37372,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Write_At` | `app/shared/auxdata/linearbu.h:32` |
 | probable | `Write_Str` | `app/shared/auxdata/linearbu.h:33` |
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
+| probable | `avatar` | `app/client/camera_manager.h:39` |
 | probable | `avatar` | `app/client/ui_ship_cust.h:83` |
 | probable | `bytes` | `app/packets/pkflag.h:29` |
 | probable | `changed` | `app/client/radar_data.h:37` |
@@ -37476,6 +37472,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `unreferenced` | `app/client/avatar.h:148` |
 | probable | `update` | `app/client/camctrl_tractor.h:20` |
 | probable | `value` | `app/shared/dynamic_obj.h:81` |
+| probable | `x13AC` | `app/client/camera_manager.h:36` |
 | probable | `x2E8` | `app/client/avatar.h:167` |
 | probable | `x458AE0` | `app/shared/rs_track.h:135` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
@@ -37503,6 +37500,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x71A300` | `app/client/control_keys_manager.h:135` |
 | probable | `x71A3F0` | `app/client/control_keys_manager.h:148` |
 | probable | `x72DDA0` | `app/client/client_lego_impl.h:161` |
+| probable | `x777420` | `app/client/html/htmlview.h:44` |
+| probable | `x7777C0` | `app/client/html/htmlview.h:51` |
+| probable | `x777EC0` | `app/client/html/htmlview.h:53` |
 | probable | `x7B5BF0` | `app/client/gutter_data.h:43` |
 | probable | `x83CA30` | `app/common/game_action_validity.h:39` |
 | probable | `x83F7E0` | `app/common/item_info.h:93` |
