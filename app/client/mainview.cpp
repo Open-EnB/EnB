@@ -2145,7 +2145,7 @@ void MainViewClass::Unknown_513FC0()
 
 // 0x514010: the view mode changed (SpaceClientClass 0x745F30): between the space modes 0, 1 and 5 the +0x10C scene is emptied
 // (+0x138 paused around it when its +0x7C is set); then each mode's off and on (cockpit, +0x138, mode 1's camera and land)
-// NOT EXACT: shape (the second switch's case 0 / 5 block sits after the dispatch in the client); attempts.csv 0x514010
+// (0x514010 exact: separate case 0 and case 5 bodies with break, case 1 ending in return; VC6 tail-merges case 0 into case 5 before canonical EXIT 0x51410c and places case 1 after it)
 void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 {
 	if ((oldmode == 5 || oldmode == 0 || oldmode == 1) && (newmode == 5 || newmode == 0 || newmode == 1)) {
@@ -2170,6 +2170,9 @@ void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 	}
 	switch (newmode) {
 		case 0:
+			Cpit->Activate();
+			Debris->Activate();
+			break;
 		case 5:
 			Cpit->Activate();
 			Debris->Activate();
@@ -2178,12 +2181,9 @@ void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 			Cpit->Activate();
 			Debris->Deactivate();
 			if (Land) Scene->Add_Render_Object(Land);
-			break;
+			return;
 	}
 }
-
-
-
 
 
 
