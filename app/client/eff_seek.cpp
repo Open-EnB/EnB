@@ -107,7 +107,7 @@ void SpiralSeekEffectClass::Unknown_0C(unsigned duration)
 	InvDuration = 1.0f / Duration;
 }
 
-// NOT EXACT: shape (the frame 0xB0, the sine's slot and the kept product radius * s are the client's; the client has point above rate above direction where this has rate, direction, point, and it stores point.X before rate.X from the FPU stack, 0x6F0E3D); attempts.py show 0x6F0D40
+// NOT EXACT: order (residue 4, raw 4, frame 0xB0 and 165 rows the client's: FO1's fcx_tv form, member stores through operator[], position by Transform_Vector, the length's named copy; left: the client pushes &facing after the Rotate_Vector products where this pushes it before, region 0x6F0E56); attempts.py show 0x6F0D40
 // 0x6F0D40
 void SpiralSeekEffectClass::Unknown_1C()
 {
@@ -120,24 +120,24 @@ void SpiralSeekEffectClass::Unknown_1C()
 	float radius_rate = (1.0f - (t + t)) * Radius * 4.0f;
 	Vector3 point;
 	Vector3 rate;
-	point.Y = radius * s;
-	point.Z = radius * c;
-	rate.Y = radius_rate * s + radius * c * spin;
-	rate.Z = radius_rate * c - radius * s * spin;
+	point[1] = radius * s;
+	point[2] = radius * c;
+	rate[1] = radius_rate * s + radius * c * spin;
+	rate[2] = radius_rate * c - radius * s * spin;
 	Vector3 direction = TargetPosition - SourcePosition;
-	rate.X = direction.Length();
-	point.X = rate.X * t;
+	float length = direction.Length();
+	point[0] = length * t;
+	float l = length;
+	rate[0] = l;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
-	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 position;	// NAME 3 agree qwen+sonnet
+	Matrix3D::Transform_Vector(tm, point, &position);
 	Vector3 facing;
 	Matrix3D::Rotate_Vector(tm, rate, &facing);
 	RObj->Set_Transform(Unknown_82ECB0(facing, position));
 }
 
 static Random3Class Unknown_BE6CC8;	// 0xBE6CC8 (its initialiser 0x6F0FB0)  // NAME 1: neutral (D10)
-
-
-
 
 
 
