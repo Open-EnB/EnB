@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\intrlist.h, intrlist.cpp's lists of an interface's render
 // objects and gadgets (intrlist.cpp's __FILE__ 0xB8FD5C; this header's name is provisional, D137). intrface.h includes it for
 // InterfaceMemberClass +0x58 and +0x64. The render objects' class first: intrlist.obj emits SList<InterfaceRenderObjEntryStruct>'s members
-// (0x687430, 0x6875B0-0x687C70) before SList<InterfaceGadgetEntryStruct>'s (0x687480, 0x687CA0-0x688360).
+// (0x687430, 0x6875B0-0x687C70) before SList<InterfaceGadgetClass>'s (0x687480, 0x687CA0-0x688360).
 #ifndef INTRLIST_H  // NAME 1 [intrlist.h]: named after intrlist.cpp (D137)
 #define INTRLIST_H
 
@@ -15,7 +15,7 @@ class GadgetClass;
 class InputDispatcherClass;
 class InterfaceMemberClass;
 class UIViewClass;
-struct InterfaceGadgetEntryStruct;  // intrlist.cpp's list entry
+class InterfaceGadgetClass;  // intrlist.cpp's list entry
 
 // intrlist.cpp's (InterfaceMemberClass +0x58, 0x0C bytes)
 class InterfaceUnknown58Class  // NAME 1: neutral (D10)
@@ -45,7 +45,7 @@ public:
 	void Unknown_687360(UIViewClass *view);													// 0x687360 (onto a new view)  // NAME 1 neutral [view 2]: what intrface.cpp passes
 	void Unknown_6870E0(GadgetClass *gadget, int id, UIViewClass *view, bool active, bool unknown);	// 0x6870E0: the gadget put in (ui_group.cpp: an id, the view, 1, 1)  // NAME 1 neutral [gadget 2, id 2, view 2, active 2, unknown 1]: the entry's members (stored as bytes)
 	void Remove_Gadget(GadgetClass *gadget);												// 0x687150: the gadget taken out (before its delete)  // NAME 3 agree qwen+sonnet [gadget 1 neutral]; was Unknown_687150: what ui_group.cpp passes
-	SList<InterfaceGadgetEntryStruct> List;								// +0x00 (table 0xAFC8DC: 0x6870E0 Add_Head, 0x687150 Remove)  // NAME 1: its type
+	SList<InterfaceGadgetClass> List;								// +0x00 (table 0xAFC8DC: 0x6870E0 Add_Head, 0x687150 Remove)  // NAME 1: its type
 };
 
 #endif // INTRLIST_H

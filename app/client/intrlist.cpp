@@ -21,15 +21,15 @@ struct InterfaceRenderObjEntryStruct  // NAME 3 agree qwen+sonnet; was Interface
 	void Set_Scene(SceneClass *scene);											// 0x6868A0  // NAME 3 agree qwen+sonnet: what it does
 };
 // What InterfaceUnknown64Class's list holds (0x10 bytes, 0x6870E0 fills it): a gadget, its key's data, its view
-struct InterfaceGadgetEntryStruct  // NAME 3 agree qwen+sonnet; was InterfaceUnknown64EntryStruct: neutral (D10)
-{
+class InterfaceGadgetClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 14 of 15 slots, 5e-39 expected false; was InterfaceGadgetEntryStruct
+{ public:
 	GadgetClass *Gadget;		// +0x00 (slot +0x54 onto the view's manager; slot +0x5C its id, the key)
 	int Data;					// +0x04 (non-zero: a key record pushed with it)
 	UIViewClass *View;			// +0x08 (FAIL_IF '!View')  // NAME 2 builder: the FAIL_IF's
 	bool Active;				// +0x0C  // NAME 3 agree qwen+sonnet: describes what it gates
 	bool OwnsGadget;				// +0x0D	// NAME 3 agree qwen+sonnet; was Unknown0D
-	InterfaceGadgetEntryStruct(GadgetClass *gadget, int data, UIViewClass *view, bool active, bool unknown);	// 0x686920
-	~InterfaceGadgetEntryStruct();											// 0x686960: the gadget destroyed unless Unknown0D
+	InterfaceGadgetClass(GadgetClass *gadget, int data, UIViewClass *view, bool active, bool unknown);	// 0x686920
+	~InterfaceGadgetClass();											// 0x686960: the gadget destroyed unless Unknown0D
 	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent);	// 0x686990: InterfaceUnknown64Class::Activate's step  // NAME 3 agree qwen+sonnet [dispatcher 2, handler 2, parent 2]; was Unknown_686990: neutral (D10)
 	void Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent);	// 0x686A60: Unknown_6872A0's step  // NAME 3 agree qwen+sonnet [dispatcher 2, parent 2]; was Unknown_686A60: neutral (D10)
 	void Set_View(UIViewClass *view, LayerClass *layer);						// 0x686B20: Unknown_687360's step  // NAME 3 agree qwen+sonnet: what it does
@@ -40,7 +40,7 @@ InterfaceRenderObjEntryStruct::~InterfaceRenderObjEntryStruct()
 struct InterfaceUnknown64NodeStruct  // the list node (wwlib's SLNode: next, data; the SList's table 0xAFC8DC, head +0x04)  // NAME 1: neutral (D10)
 {
 	InterfaceUnknown64NodeStruct *Next;
-	InterfaceGadgetEntryStruct *Data;
+	InterfaceGadgetClass *Data;
 };
 void InterfaceRenderObjEntryStruct::Add()
 { FAIL_IF(!Scene) return; RObj->Add(Scene); }
@@ -57,10 +57,10 @@ void InterfaceRenderObjEntryStruct::Remove() { RObj->Remove(); }
 void InterfaceRenderObjEntryStruct::Set_Scene(SceneClass *scene)
 { FAIL_IF(RObj->Peek_Scene()) RObj->Remove(); REF_PTR_SET(Scene, scene); }
 
-InterfaceGadgetEntryStruct::InterfaceGadgetEntryStruct(GadgetClass *gadget, int data, UIViewClass *view, bool active, bool unknown) :
+InterfaceGadgetClass::InterfaceGadgetClass(GadgetClass *gadget, int data, UIViewClass *view, bool active, bool unknown) :
 	Gadget(gadget), Data(data), View(view), Active(active), OwnsGadget(unknown) {}
 
-InterfaceGadgetEntryStruct::~InterfaceGadgetEntryStruct()
+InterfaceGadgetClass::~InterfaceGadgetClass()
 {
 	if (!OwnsGadget) { GadgetClass::Destroy(Gadget); Gadget = NULL; }
 }
@@ -84,7 +84,7 @@ InterfaceGadgetEntryStruct::~InterfaceGadgetEntryStruct()
 
 
 
-void InterfaceGadgetEntryStruct::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent)  // NAME 2 builder [dispatcher 2, handler 2, parent 2]
+void InterfaceGadgetClass::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent)  // NAME 2 builder [dispatcher 2, handler 2, parent 2]
 { FAIL_IF(!View) return; if (Active) { Gadget->Unknown_54(View->Unknown2C, parent); if (Data != 0) { KernelEventClass event((unsigned short)Gadget->Get_ID()); dispatcher->Unknown_429AF0(&event, (InputActionClass *)handler, Data, parent); } } }  // NAME 2 builder [event]: the event carrying the gadget's id
 
 
@@ -94,7 +94,7 @@ void InterfaceGadgetEntryStruct::Activate(InputDispatcherClass *dispatcher, RefC
 
 
 
-void InterfaceGadgetEntryStruct::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent)  // NAME 2 builder [dispatcher 2, parent 2]
+void InterfaceGadgetClass::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent)  // NAME 2 builder [dispatcher 2, parent 2]
 {
 	FAIL_IF(!View) return;
 	if (Active) {
@@ -106,7 +106,7 @@ void InterfaceGadgetEntryStruct::Deactivate(InputDispatcherClass *dispatcher, In
 	}
 }
 
-void InterfaceGadgetEntryStruct::Set_View(UIViewClass *view, LayerClass *layer)
+void InterfaceGadgetClass::Set_View(UIViewClass *view, LayerClass *layer)
 {
 	View = view;
 	Gadget->Unknown_28(layer);
@@ -134,23 +134,23 @@ InterfaceUnknown64Class::InterfaceUnknown64Class() {}
 // @0x686FD0
 InterfaceUnknown64Class::~InterfaceUnknown64Class()
 {
-	SLNode<InterfaceGadgetEntryStruct> *next;
-	for (SLNode<InterfaceGadgetEntryStruct> *node = List.Head(); node != NULL; node = next) {
-		InterfaceGadgetEntryStruct *entry = node->Data(); next = node->Next(); List.Remove(entry);
+	SLNode<InterfaceGadgetClass> *next;
+	for (SLNode<InterfaceGadgetClass> *node = List.Head(); node != NULL; node = next) {
+		InterfaceGadgetClass *entry = node->Data(); next = node->Next(); List.Remove(entry);
 		delete entry;
 	}
 }
 // @0x6870E0
 void InterfaceUnknown64Class::Unknown_6870E0(GadgetClass *gadget, int id, UIViewClass *view, bool active, bool unknown)
 {
-	List.Add_Head(new InterfaceGadgetEntryStruct(gadget, id, view, active, unknown));
+	List.Add_Head(new InterfaceGadgetClass(gadget, id, view, active, unknown));
 }
 // @0x687150
 void InterfaceUnknown64Class::Remove_Gadget(GadgetClass *gadget)
 {
-	SLNode<InterfaceGadgetEntryStruct> *next;
-	for (SLNode<InterfaceGadgetEntryStruct> *node = List.Head(); node != NULL; node = next) {
-		InterfaceGadgetEntryStruct *entry = node->Data(); next = node->Next();
+	SLNode<InterfaceGadgetClass> *next;
+	for (SLNode<InterfaceGadgetClass> *node = List.Head(); node != NULL; node = next) {
+		InterfaceGadgetClass *entry = node->Data(); next = node->Next();
 		if (gadget == entry->Gadget) {
 			List.Remove(entry);
 			delete entry;
