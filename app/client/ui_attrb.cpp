@@ -110,7 +110,7 @@
 
 
 // @0x546A80
-AttributesInterface::AttributesInterface(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :  // NAME 5 thunk confirmed
+AttributesInterface::AttributesInterface(SpaceClientClass *client, const RefCountPtr<RenderObjClass> &mesh) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass(client),
 	TabMesh(mesh),
 	Experience(NULL),
