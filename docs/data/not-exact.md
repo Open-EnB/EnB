@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-17 entries in 15 files.
+15 entries in 14 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -15,8 +15,6 @@ edit the comments in the code, not this file.
 | `app/client/co_player_relationship.cpp:351` | `Unknown_70CD50` | mention | NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30 (through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData +0x12C0; rtti.h's DeltaGroupContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60), Player 0x70C2A0 and the reaction colours 0x70C5D0; the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) ... |
 | `app/client/eff_seek.cpp:110` | `SpiralSeekEffectClass::Unknown_1C` | marker | NOT EXACT: order (residue 4, raw 4, frame 0xB0 and 165 rows the client's: FO1's fcx_tv form, member stores through operator[], position by Transform_Vector, the length's named copy; left: the client pushes &facing after the Rotate_Vector products where this pushes it before, region 0x6F0E56); attempts.py show 0x6F0D40 0x6F0D40 |
 | `app/client/emote_data.cpp:156` | `EmoteDataClass::Get_Emote_Transform` | marker | NOT EXACT 0x7E70A0: frame (0 masked rows, 128 raw: 337/337 insns match; client frame is 0x68 vs 0x64 because case 2 keeps c at -0xc apart from angle -8; attempts.py show 0x7E70A0) |
-| `app/client/html/htmlview.cpp:1331` | `HTMLViewer::Draw_Item` | marker | NOT EXACT: 0x7767A0, the text loop's setup loads are scheduled differently (the client holds item in esi before strlen). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
-| `app/client/html/htmlview.cpp:1838` | `Get_Value` | mention | NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the late pushes); Hit_Test is sensitive to declaration order; Render and Add_Text exact. * Parse 0x7710D0 matches all 4,567 instructions and 30 unwind states. It handles p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN, body, hr, ul, li and img in an if / else chain. It lays out each <td> in a child block by ... |
 | `app/client/mainview.cpp:157` | `MainViewClass::MainViewClass` | marker | NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360 |
 | `app/client/nav_list_line_draw.cpp:48` | `NavListLineDrawClass::Set_Path` | marker | NOT EXACT: (masked 45, attempts.py 0x7B99C0; 1 with two dead Lines.end() after Clear(), removed under D302: they sent Scene = NULL 0x7BA340 out of line as the client): the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe) @0x7B99C0 |
 | `app/client/skill_data_peek.cpp:149` | `SkillDataPeekClass::Get_Affiliations` | marker | NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return) 0x6A5730 |

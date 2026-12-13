@@ -1328,8 +1328,8 @@ bool HTMLViewer::Draw_Block(HtmlBlockClass *block, int x, int y, int width, int 
 	return true;
 }
 
-// NOT EXACT: 0x7767A0, the text loop's setup loads are scheduled differently (the client holds item
-// in esi before strlen). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// @0x7767A0
+// DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx, int offy, int clipx, int clipy, int clipw, int cliph)
 {
 	if (Surf == NULL)
@@ -1371,18 +1371,22 @@ bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx
 		SelectClipRgn(hdc, region);
 		DeleteObject(region);
 
+		const LONG &top = item->Y;  // NAME 2 builder
 		int length = strlen(text);
 		int itemh = item->Height;
+		char *line = text;  // NAME 2 builder
+		const LONG draw_top = top - offy;  // NAME 2 builder
+		const LONG &width = item->Width;  // NAME 2 builder
+		const int y = draw_top;  // NAME 2 builder
 		int x = item->X - offx;
-		int y = item->Y - offy;
 		int widest = 0;
 		int dy = 0;
-		int right = item->Width + x;
+		int right = width + x;  // NAME 2 builder
 		while (length != 0) {
 			SIZE size;
 			int n = 1;
 			while (true) {
-				GetTextExtentPoint32(hdc, text, n, &size);
+				GetTextExtentPoint32(hdc, line, n, &size);
 				if (size.cx > widest && size.cx + x < right)
 					widest = size.cx;
 				if (size.cx + x > right || n >= length)
@@ -1395,7 +1399,7 @@ bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx
 				n = 1;
 			int found = -1;
 			for (int k = n; k > 1 && n != length; k--) {
-				if (!isgraph(text[k - 1])) {
+				if (!isgraph(line[k - 1])) {
 					found = k;
 					break;
 				}
@@ -1403,9 +1407,9 @@ bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx
 			if (found != -1)
 				n = found;
 			SetTextAlign(hdc, TA_BASELINE);
-			TextOut(hdc, x, dy + y - 2 + itemh, text, n);
+			TextOut(hdc, x, dy + y - 2 + itemh, line, n);
 			dy += height;
-			text += n;
+			line += n;
 			length -= n;
 		}
 		Surf->ReleaseDC(hdc);
@@ -1835,8 +1839,10 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  (unsigned short)c, which alone puts that term first (an unsigned short c instead adds and 0xffff).
 **	* HtmlBlockClass's inline getters (Get_X / Get_Y / Get_Width / Get_Height) are why the client reads a
 **	  field before an out-of-line call in one expression (Click, Draw_Block); the RECTs are filled bottom,
-**	  top, left, right. NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the
-**	  late pushes); Hit_Test is sensitive to declaration order; Render and Add_Text exact.
+**	  top, left, right. Draw_Item 0x7767A0 binds the converted LONG coordinates, advances a separate
+**	  line cursor and gives TextOut an int base Y. These lifetimes let VC6 keep item in ESI across
+**	  strlen and read Y into EDX before the scan. One exit gives the late pushes. Hit_Test is
+**	  sensitive to declaration order. Render and Add_Text match.
 **	* Parse 0x7710D0 matches all 4,567 instructions and 30 unwind states. It handles p, font, br, a,
 **	  title, i, b / strong, center, table, tr, td, h1-h4, /hN, body, hr, ul, li and img in an if / else
 **	  chain. It lays out each <td> in a child block by recursing. A </td> returns the characters used.
