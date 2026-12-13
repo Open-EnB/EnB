@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4942 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4947 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6004 | 25 |
 | 2 | one namer's description of what it is or does | 14163 | 2927 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16183 | 4188 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4188 |
 
 ## For review (score 3 and below)
 
@@ -955,8 +955,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/client_lego_impl.h:94` | neutral: parameter of Get_Lego_Transform |
 | 1 | `id` | `app/client/client_lego_impl.h:96` | neutral: parameter of Remove |
 | 1 | `Unknown_3C` | `app/client/client_lego_impl.h:98` | neutral: empty |
-| 1 | `id` | `app/client/client_lego_impl.h:104` | neutral: parameter of On_Child_Transform_Changed |
-| 1 | `id` | `app/client/client_lego_impl.h:105` | neutral: parameter of On_Child_Radius_Changed |
+| 1 | `id` | `app/client/client_lego_impl.h:104` | neutral: parameter of public: |
+| 1 | `id` | `app/client/client_lego_impl.h:105` | neutral: parameter of public: |
 | 1 | `Unknown50` | `app/client/client_lego_impl.h:129` | neutral (D10) |
 | 1 | `Unknown64` | `app/client/client_lego_impl.h:134` | neutral (D10) |
 | 1 | `Unknown65` | `app/client/client_lego_impl.h:135` | neutral (D10) |
@@ -3262,7 +3262,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Set_Sort_Group` | `app/client/gutter_data.h:38` | what it does; the first is never read |
 | 1 | `unused` | `app/client/gutter_data.h:38` | what it does; the first is never read |
 | 1 | `group` | `app/client/gutter_data.h:38` | what it does; the first is never read |
-| 1 | `co` | `app/client/gutter_data.h:51` | neutral: parameter of Update_Name |
+| 1 | `co` | `app/client/gutter_data.h:51` | neutral: parameter of x7B50D0 |
 | 1 | `Unknown_64` | `app/client/gutter_radar.cpp:108` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/gutter_radar.cpp:108` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/gutter_radar.cpp:142` | untagged neutral name |
@@ -3600,7 +3600,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_34` | `app/client/inv_render.h:38` | untagged neutral name |
 | 1 | `count` | `app/client/inv_render.h:39` | neutral: parameter of text |
 | 1 | `Unknown44` | `app/client/inv_render.h:41` | untagged neutral name |
-| 1 | `value` | `app/client/inv_render.h:43` | neutral: parameter of Set_Level |
+| 1 | `value` | `app/client/inv_render.h:43` | neutral: parameter of text |
 | 1 | `slot` | `app/client/inv_render.h:44` | neutral |
 | 1 | `Unknown_68D7E0` | `app/client/inv_render.h:44` | untagged neutral name |
 | 1 | `on` | `app/client/inv_render.h:45` | neutral: parameter of friend |
@@ -11264,9 +11264,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `format` | `app/client/ui_slot_data.h:56` | neutral |
 | 1 | `count` | `app/client/ui_slot_data.h:56` | neutral |
 | 1 | `Unknown_C0` | `app/client/ui_slot_data.h:56` | untagged neutral name |
-| 1 | `robj` | `app/client/ui_slot_data.h:57` | neutral: parameter of Create_Buttons |
-| 1 | `format` | `app/client/ui_slot_data.h:57` | neutral: parameter of Create_Buttons |
-| 1 | `count` | `app/client/ui_slot_data.h:57` | neutral: parameter of Create_Buttons |
+| 1 | `robj` | `app/client/ui_slot_data.h:57` | neutral: parameter of object |
+| 1 | `format` | `app/client/ui_slot_data.h:57` | neutral: parameter of object |
+| 1 | `count` | `app/client/ui_slot_data.h:57` | neutral: parameter of object |
 | 1 | `Unknown_CC` | `app/client/ui_slot_data.h:59` | untagged neutral name |
 | 1 | `Unknown_D0` | `app/client/ui_slot_data.h:60` | untagged neutral name |
 | 1 | `notches` | `app/client/ui_slot_data.h:63` | neutral: parameter of Scroll_To_Notch |
@@ -11845,7 +11845,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B4` | `app/client/ui_trade.cpp:952` | untagged neutral name |
 | 1 | `ui_trade.h` | `app/client/ui_trade.h:5` | provisional header name for ui_trade.cpp |
 | 1 | `Unknown_B0` | `app/client/ui_trade.h:35` | neutral |
-| 1 | `Highlight_Selected` | `app/client/ui_trade.h:36` | neutral |
+| 1 | `textures` | `app/client/ui_trade.h:36` | neutral |
 | 1 | `Unknown_CC` | `app/client/ui_trade.h:37` | neutral |
 | 1 | `Unknown_D0` | `app/client/ui_trade.h:38` | neutral |
 | 1 | `index` | `app/client/ui_trade.h:40` | neutral: parameter of none |
@@ -13522,8 +13522,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `y` | `app/input/w32mouse.cpp:313` | neutral: parameter of Win32MouseHandlerClass::Set_Pos |
 | 1 | `Unknown_04` | `app/input/w32mouse.h:28` | untagged neutral name |
 | 1 | `Unknown_08` | `app/input/w32mouse.h:29` | untagged neutral name |
-| 1 | `x` | `app/input/w32mouse.h:30` | neutral: parameter of Get_Pixel_Pos |
-| 1 | `y` | `app/input/w32mouse.h:30` | neutral: parameter of Get_Pixel_Pos |
+| 1 | `x` | `app/input/w32mouse.h:30` | neutral: parameter of x431900 |
+| 1 | `y` | `app/input/w32mouse.h:30` | neutral: parameter of x431900 |
 | 1 | `x` | `app/input/w32mouse.h:33` | neutral: parameter of Set_Pos |
 | 1 | `y` | `app/input/w32mouse.h:33` | neutral: parameter of Set_Pos |
 | 1 | `Unknown_431DE0` | `app/input/w32window.cpp:5` | neutral (D10) |
@@ -15143,7 +15143,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_473290` | `app/shared/land.h:216` | untagged neutral name |
 | 1 | `Unknown_470F80` | `app/shared/land.h:217` | untagged neutral name |
 | 1 | `Compute_Sky_Light` | `app/shared/land.h:218` | unknown; the sky's share per vertex in R, G, B from eight horizon codes, the normal's index and the colour (0x472F80, called by 0x470F80) |
-| 1 | `n` | `app/shared/land.h:222` | neutral: parameter of Quantize_Normal |
+| 1 | `n` | `app/shared/land.h:222` | neutral: parameter of protected: |
 | 1 | `Unknown_4733C0` | `app/shared/land.h:224` | unknown; one height-field row each into Unknown_473290's buffers, with VScale / Spacing (0x4733C0: 4 bytes a vertex, 0x473780 and 0x473BC0: 3) |
 | 1 | `Unknown_473780` | `app/shared/land.h:226` | untagged neutral name |
 | 1 | `Unknown120` | `app/shared/land.h:258` | untagged neutral name |
@@ -15339,6 +15339,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `px_callback_accurate.h` | `app/shared/px_callback_accurate.h:13` | provisional header name (px_callback_accurate.cpp's) |
 | 1 | `PxAccurateOverlapStruct` | `app/shared/px_callback_accurate.h:32` | Overlaps' value (the overlap handling 0x44E470-0x44F200) |
 | 1 | `State` | `app/shared/px_callback_accurate.h:36` | what it holds |
+| 1 | `object` | `app/shared/px_callback_accurate.h:63` | neutral: parameter of PX_EVENT_ENTER |
 | 1 | `object` | `app/shared/px_callback_accurate.h:64` | neutral: parameter of PX_EVENT_EXIT |
 | 1 | `box` | `app/shared/px_callback_accurate.h:66` | what it does |
 | 1 | `enter` | `app/shared/px_callback_accurate.h:66` | what it does |
@@ -16319,8 +16320,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Init` | `app/audio/soundlib.h:41` | what it does |
 | 2 | `Init_Definitions` | `app/audio/soundlib.h:42` | what it does |
 | 2 | `Free_Definitions` | `app/audio/soundlib.h:44` | what it does |
-| 2 | `Find` | `app/audio/soundlib.h:46` | builder: what it does |
-| 2 | `name` | `app/audio/soundlib.h:46` | builder: parameter of Find |
+| 2 | `name` | `app/audio/soundlib.h:46` | builder: parameter of x43EBD0 |
 | 2 | `Play_2D_Sound` | `app/audio/soundlib.h:47` | what it does |
 | 2 | `def` | `app/audio/soundlib.h:50` | builder: parameter of Play_Dialog |
 | 2 | `Set_Listener_Position` | `app/audio/soundlib.h:54` | net7: SoundSceneClass's |
@@ -18175,6 +18175,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Peek_Surface` | `app/client/font32bit.h:34` | Westwood's Peek_ style |
 | 2 | `dest` | `app/client/font32bit.h:35` | builder: parameter of Print_String |
 | 2 | `surface` | `app/client/font32bit.h:39` | builder: parameter of NAME |
+| 2 | `surface` | `app/client/font32bit.h:40` | builder: parameter of x6BC120 |
 | 2 | `filename` | `app/client/font32bit.h:41` | builder: parameter of NAME |
 | 2 | `for` | `app/client/fontdatabase.cpp:143` | builder |
 | 2 | `for` | `app/client/fontdatabase.cpp:152` | builder |
@@ -18510,7 +18511,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `address` | `app/client/gadget_list_manager.h:32` | builder |
 | 2 | `iface` | `app/client/gadget_list_manager.h:33` | builder: parameter of iface |
 | 2 | `name` | `app/client/gadget_list_manager.h:46` | builder: parameter of Find_Gadget |
-| 2 | `add` | `app/client/gadget_list_manager.h:49` | builder: parameter of Get_Gadget_Group |
+| 2 | `add` | `app/client/gadget_list_manager.h:49` | builder: parameter of list |
 | 2 | `Unknown0C` | `app/client/gadget_list_manager.h:54` | builder |
 | 2 | `option` | `app/client/galaxy_map_client.cpp:27` | builder |
 | 2 | `galaxy_map_client.h` | `app/client/galaxy_map_client.h:13` | d24: header name assumed from the client's galaxy_map_client.cpp |
@@ -19524,7 +19525,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `unused_coord` | `app/client/line2d.cpp:40` | builder: Get_Vertex also writes Y and Z |
 | 2 | `line2d.h` | `app/client/line2d.h:16` | builder: the client's __FILE__ |
 | 2 | `Line2DClass` | `app/client/line2d.h:22` | the header's name, Westwood's Class suffix (as Rectangle3DClass) |
-| 2 | `line` | `app/client/line2d.h:39` | builder |
 | 2 | `size` | `app/client/line2d.h:39` | builder: parameter of line |
 | 2 | `p0` | `app/client/linebox.cpp:116` | builder: box corners |
 | 2 | `p1` | `app/client/linebox.cpp:116` | builder: box corners |
@@ -20573,15 +20573,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `task` | `app/client/scriptedmovie.h:61` | builder: parameter of ScriptedMovieViewClass |
 | 2 | `filename` | `app/client/scriptedmovie.h:61` | builder: parameter of ScriptedMovieViewClass |
 | 2 | `callback` | `app/client/scriptedmovie.h:61` | builder: parameter of ScriptedMovieViewClass |
-| 2 | `znear` | `app/client/scriptedmovie.h:68` | builder: parameter of Render_Orbitals |
-| 2 | `zfar` | `app/client/scriptedmovie.h:68` | builder: parameter of Render_Orbitals |
+| 2 | `znear` | `app/client/scriptedmovie.h:68` | builder: parameter of pass |
+| 2 | `zfar` | `app/client/scriptedmovie.h:68` | builder: parameter of pass |
 | 2 | `znear` | `app/client/scriptedmovie.h:69` | Set_Clip_Planes' |
 | 2 | `zfar` | `app/client/scriptedmovie.h:69` | Set_Clip_Planes' |
 | 2 | `znear` | `app/client/scriptedmovie.h:70` | builder: parameter of x50CCF0 |
 | 2 | `zfar` | `app/client/scriptedmovie.h:70` | builder: parameter of x50CCF0 |
 | 2 | `Get_Client` | `app/client/scriptedmovie.h:71` | builder: the assert's |
-| 2 | `time` | `app/client/scriptedmovie.h:75` | builder: parameter of Update_Ambient_Light |
-| 2 | `time` | `app/client/scriptedmovie.h:76` | builder: parameter of Update_Fog |
+| 2 | `time` | `app/client/scriptedmovie.h:75` | builder: parameter of on |
+| 2 | `time` | `app/client/scriptedmovie.h:76` | builder: parameter of on |
 | 2 | `Set_Done` | `app/client/scriptedmovie.h:78` | builder; was Unknown_802900 |
 | 2 | `filename` | `app/client/scriptedmovie.h:80` | the assert's |
 | 2 | `Attach_Camera` | `app/client/scriptedmovie.h:84` | the user error's 'Attach_Camera' |
@@ -20852,8 +20852,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `render` | `app/client/slot_data_render.h:51` | builder: its FAIL_IF |
 | 2 | `icon` | `app/client/slot_data_render.h:63` | builder: its FAIL_IF |
 | 2 | `icon` | `app/client/slot_data_render.h:64` | builder: its FAIL_IF |
-| 2 | `robj` | `app/client/slot_data_render.h:66` | builder: parameter of Add_Sub_Object |
-| 2 | `robj` | `app/client/slot_data_render.h:67` | builder: parameter of Remove_Sub_Object |
+| 2 | `robj` | `app/client/slot_data_render.h:66` | builder: parameter of container |
+| 2 | `robj` | `app/client/slot_data_render.h:67` | builder: parameter of it |
 | 2 | `AddedToScene` | `app/client/slot_data_render.h:77` | builder: 0x6A80D0's FAIL_IF |
 | 2 | `IsSubIcon` | `app/client/slot_data_render.h:78` | builder: 0x6A8D00's assert |
 | 2 | `old` | `app/client/smouse.cpp:110` | builder |
@@ -21794,7 +21794,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:155` | builder |
 | 2 | `row` | `app/client/ui_combobox.cpp:248` | builder |
 | 2 | `ui_combobox.h` | `app/client/ui_combobox.h:5` | d24: header name by convention (D24) from the client's ui_combobox.cpp |
-| 2 | `ComboboxTextGadget` | `app/client/ui_combobox.h:30` | builder: +0x00 0x5782B0 (deleting 0x5781E0) |
 | 2 | `Is_Over` | `app/client/ui_combobox.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `Init` | `app/client/ui_combobox.h:33` | describes what it does |
 | 2 | `Selected` | `app/client/ui_combobox.h:38` | what Update_Rows sets |
@@ -23478,7 +23477,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `drops` | `app/client/ui_verb.h:53` | builder: parameter of Update_Verbs |
 | 2 | `Get_Object` | `app/client/ui_verb.h:54` | builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type |
 | 2 | `verb` | `app/client/ui_verb.h:56` | builder: parameter of none |
-| 2 | `verb` | `app/client/ui_verb.h:57` | builder: parameter of Refresh_Verb |
+| 2 | `verb` | `app/client/ui_verb.h:57` | builder: parameter of vb |
 | 2 | `ui_web.h` | `app/client/ui_web.h:4` | builder; was unknown_65a020.h: by convention from its class WebInterface (thunk order) and its place in retail's object order (between ui_verb and uiview) |
 | 2 | `client` | `app/client/ui_web.h:17` | builder: parameter of WebInterface |
 | 2 | `Activate` | `app/client/ui_web.h:20` | d24: override of the NAME 5 virtual |
@@ -23936,8 +23935,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/common/circbuff.h:27` | builder: parameter of Write |
 | 2 | `Get_Contiguous_Used` | `app/common/circbuff.h:31` | what it returns |
 | 2 | `Get_Contiguous_Free` | `app/common/circbuff.h:32` | what it returns |
-| 2 | `offset` | `app/common/circbuff.h:33` | builder: parameter of Get_Pointer |
-| 2 | `len` | `app/common/circbuff.h:33` | builder: parameter of Get_Pointer |
+| 2 | `offset` | `app/common/circbuff.h:33` | builder: parameter of caller |
+| 2 | `len` | `app/common/circbuff.h:33` | builder: parameter of caller |
 | 2 | `Is_Valid` | `app/common/circbuff.h:34` | what it checks |
 | 2 | `title` | `app/common/circbuff.h:35` | builder: parameter of Debug_Dump |
 | 2 | `row` | `app/common/circbuff.h:35` | builder: parameter of Debug_Dump |
@@ -24790,11 +24789,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Lock` | `app/common/udpconn.h:57` | what it guards |
 | 2 | `source` | `app/common/udpconn.h:60` | builder: parameter of Send_Packet |
 | 2 | `packet` | `app/common/udpconn.h:61` | builder: parameter of Send_Packet |
-| 2 | `len` | `app/common/udpconn.h:72` | builder: parameter of Send |
-| 2 | `channel` | `app/common/udpconn.h:72` | builder: parameter of Send |
-| 2 | `priority` | `app/common/udpconn.h:72` | builder: parameter of Send |
-| 2 | `reliable` | `app/common/udpconn.h:72` | builder: parameter of Send |
-| 2 | `close` | `app/common/udpconn.h:72` | builder: parameter of Send |
+| 2 | `len` | `app/common/udpconn.h:72` | builder: parameter of public: |
+| 2 | `channel` | `app/common/udpconn.h:72` | builder: parameter of public: |
+| 2 | `priority` | `app/common/udpconn.h:72` | builder: parameter of public: |
+| 2 | `reliable` | `app/common/udpconn.h:72` | builder: parameter of public: |
+| 2 | `close` | `app/common/udpconn.h:72` | builder: parameter of public: |
 | 2 | `InRate` | `app/common/udpconn.h:78` | builder: the bytes in (Receive_Packet's samples) |
 | 2 | `Is_Listening` | `app/common/udpconn.h:111` | builder: what it returns |
 | 2 | `Get_Port` | `app/common/udpconn.h:112` | builder: what it returns |
@@ -27303,7 +27302,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `slot` | `app/shared/auxdata/delta.h:129` | builder: parameter of Set_Parent |
 | 2 | `index` | `app/shared/auxdata/delta.h:129` | builder: parameter of Set_Parent |
 | 2 | `Clear_Changed` | `app/shared/auxdata/delta.h:132` | builder: +0x20 0x4A53A0 |
-| 2 | `child` | `app/shared/auxdata/delta.h:136` | builder: parameter of Add_Child |
+| 2 | `child` | `app/shared/auxdata/delta.h:136` | builder: parameter of x4A5670 |
 | 2 | `name` | `app/shared/auxdata/delta_array.h:29` | builder: parameter of DeltaArray |
 | 2 | `count` | `app/shared/auxdata/delta_array.h:29` | builder: parameter of DeltaArray |
 | 2 | `value` | `app/shared/auxdata/delta_array.h:29` | builder: parameter of DeltaArray |
@@ -27323,7 +27322,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get` | `app/shared/auxdata/delta_interpolator.cpp:182` | builder |
 | 2 | `visitor` | `app/shared/auxdata/delta_interpolator.cpp:189` | builder: parameter of DeltaInterpolator::Add_Pairs |
 | 2 | `visitor` | `app/shared/auxdata/delta_interpolator.h:29` | builder: parameter of Add_Pairs |
-| 2 | `delta` | `app/shared/auxdata/delta_interpolator.h:30` | builder: parameter of On_Decode |
+| 2 | `delta` | `app/shared/auxdata/delta_interpolator.h:30` | builder: parameter of x4A68E0 |
 | 2 | `Get_Change` | `app/shared/auxdata/delta_interpolator.h:32` | describes what it does |
 | 2 | `Update` | `app/shared/auxdata/delta_interpolator.h:33` | builder: describes what it does (const: provisional, C29; the thunk order has neither form of this name) |
 | 2 | `time` | `app/shared/auxdata/delta_interpolator.h:33` | builder: parameter of Update |
@@ -27921,8 +27920,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hsv_shift` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Ring |
 | 2 | `robj` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
 | 2 | `hsv_shift` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
-| 2 | `textures` | `app/shared/enbassetmgr.h:44` | builder: parameter of count |
-| 2 | `count` | `app/shared/enbassetmgr.h:44` | builder: parameter of count |
+| 2 | `textures` | `app/shared/enbassetmgr.h:44` | builder: parameter of public: |
+| 2 | `count` | `app/shared/enbassetmgr.h:44` | builder: parameter of public: |
 | 2 | `AssetManager` | `app/shared/enbassetmgr.h:46` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `Subjects` | `app/shared/event.cpp:9` | builder |
 | 2 | `Listeners` | `app/shared/event.cpp:14` | builder |
@@ -28417,10 +28416,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Has_Sea` | `app/shared/land.h:192` | the sea's (mainview's Render_Planet_Mode 0x50E6E0 reads +0xE8 and +0x160: the camera under the sea level) |
 | 2 | `Prepare_Lighting` | `app/shared/land.h:197` | after what they do (0x46C730, 0x46CAE0 (not rebuilt), 0x46D410, 0x46D6B0, 0x46D8B0, 0x46D880) |
 | 2 | `Apply_Colors` | `app/shared/land.h:201` | the lit rectangle times the colour map, plus +0x1214 when there is one (0x46D410) |
+| 2 | `min` | `app/shared/land.h:202` | builder: parameter of protected: |
+| 2 | `max` | `app/shared/land.h:202` | builder: parameter of protected: |
 | 2 | `Limit_Levels` | `app/shared/land.h:204` | limits the patches' levels outwards from the camera's patch, one level per patch (0x46AA40, called by Update_Patches 0x46B3C0) |
 | 2 | `Load_PLD` | `app/shared/land.h:206` | the height map's horizon tables (+0x1E4..+0x1F8, the normals +0x1FC) in a .pld beside the .pgm (0x46EB60, 0x46ECF0), computed from the ini (0x46E670, not rebuilt) |
 | 2 | `Init_Horizon_Tables` | `app/shared/land.h:210` | the reciprocal table and the shared horizon table (0x46EF60, called by Compute_Horizons 0x46E670) |
-| 2 | `Quantize_Normal` | `app/shared/land.h:220` | the index of the table normal nearest n (0x46F0A0) and the colour map's colour of a grid vertex (0x470EF0): both inlined |
+| 2 | `Nearest_Normal` | `app/shared/land.h:220` | the index of the table normal nearest n (0x46F0A0) and the colour map's colour of a grid vertex (0x470EF0): both inlined |
 | 2 | `Set_Lighting` | `app/shared/land.h:229` | a one-line inline setter: its extra inline depth is what keeps the record's operator= out of line inside the inlined |
 | 2 | `LightmapSwapCount` | `app/shared/land.h:237` | members after what the ctor 0x468E90, the dtor 0x46A480 and Load_Assets 0x4691D0 do with them; UnknownXX: use not known |
 | 2 | `StripCounts` | `app/shared/land.h:241` | its index count less 2 |
@@ -29509,7 +29510,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SplineDatabaseClass` | `app/shared/spln_db.h:92` | after the mailslot "\\.\mailslot\G\SplineDatabaseUpdate"; the class name is not in the client |
 | 2 | `database_filename` | `app/shared/spln_db.h:107` | builder: parameter of Open_Database |
 | 2 | `Save` | `app/shared/spln_db.h:108` | writes the database to database_filename, or Filename (0x484D00) |
-| 2 | `Refresh_Database` | `app/shared/spln_db.h:110` | loads Filename again (0x487900, assert 'database_filename'; the mailslot's reload) |
+| 2 | `Reload` | `app/shared/spln_db.h:110` | loads Filename again (0x487900, assert 'database_filename'; the mailslot's reload) |
 | 2 | `Print` | `app/shared/spln_db.h:115` | prints "name description" or "name <not present>" (0x485020, assert 'SplineName') |
 | 2 | `Get_Type` | `app/shared/spln_db.h:117` | an entry's type (0x485110, assert 'spline_name') |
 | 2 | `Get_Blend_Names` | `app/shared/spln_db.h:119` | a blend entry's two entries' names, resolved once (0x4851D0, assert 'spline_name') |
@@ -31292,7 +31293,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `gadget` | `app/client/gadget_list_manager.h:44` | agree: parameter of Add_Gadget |
 | 3 | `gadget` | `app/client/gadget_list_manager.h:45` | agree: parameter of Remove_Gadget |
 | 3 | `Add_Group_List` | `app/client/gadget_list_manager.h:48` | agree qwen+sonnet; was Unknown_661B40: neutral |
-| 3 | `gadget` | `app/client/gadget_list_manager.h:49` | agree: parameter of Get_Gadget_Group |
+| 3 | `gadget` | `app/client/gadget_list_manager.h:49` | agree: parameter of list |
 | 3 | `GadgetsUnderPointer` | `app/client/gadget_list_manager.h:57` | agree qwen+sonnet; was Unknown3C |
 | 3 | `GadgetListIteratorClass` | `app/client/gadget_list_manager.h:61` | agree qwen+sonnet: neutral (D10) |
 | 3 | `GadgetListIteratorClass` | `app/client/gadget_list_manager.h:64` | agree qwen+sonnet: the member's |
@@ -32518,7 +32519,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Slot` | `app/client/slot_data_render.h:55` | agree qwen+sonnet: the accessor of Unknown20, the slot |
 | 3 | `texture` | `app/client/slot_data_render.h:56` | agree: parameter of x6A89D0 |
 | 3 | `texture` | `app/client/slot_data_render.h:57` | agree qwen+sonnet: neutral |
-| 3 | `on` | `app/client/slot_data_render.h:58` | agree: parameter of Set_Mask |
+| 3 | `on` | `app/client/slot_data_render.h:58` | agree: parameter of s |
 | 3 | `scene` | `app/client/slot_data_render.h:60` | agree: parameter of Add_To_Scene |
 | 3 | `position` | `app/client/slot_data_render.h:62` | agree: parameter of Set_Position |
 | 3 | `BoneIndex` | `app/client/slot_data_render.h:74` | agree qwen+sonnet; was Unknown1C |
@@ -36389,7 +36390,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1041 |
+| thunk probable | 1046 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -36498,9 +36499,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Activate` | `app/client/ui_verb.h:45` |
 | probable | `Activate_Render_State` | `app/shared/rs_track.h:287` |
 | probable | `Activate_Render_State` | `app/shared/rs_track.h:288` |
+| probable | `Active` | `app/client/ui_talkt_space.h:20` |
 | probable | `Add_Accessor` | `app/shared/kv_encoder_base.h:73` |
 | probable | `Add_Camera_Mode` | `app/client/soptions.h:49` |
-| probable | `Add_Child` | `app/shared/auxdata/delta.h:136` |
 | probable | `Add_Gadget` | `app/client/gadget_list_manager.h:44` |
 | probable | `Add_Gadget` | `app/client/ui_mesh.h:57` |
 | probable | `Add_Layer` | `app/client/gd_robj.h:42` |
@@ -36535,7 +36536,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Add_Scene` | `app/client/dynamic_window_render_object.h:64` |
 | probable | `Add_Scene` | `app/client/dynamic_window_render_object.h:93` |
 | probable | `Add_Scene` | `app/client/dynamic_window_vertical.h:44` |
-| probable | `Add_Sub_Object` | `app/client/slot_data_render.h:66` |
 | probable | `Add_Sub_Part` | `app/packets/pk_sub_parts.h:44` |
 | probable | `Add_To_List` | `app/shared/rs.h:57` |
 | probable | `Add_To_Scene` | `app/client/gutter_data.h:36` |
@@ -36619,9 +36619,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Confine_Mouse` | `app/input/w32mouse.h:34` |
 | probable | `Connect` | `app/client/client.h:145` |
 | probable | `Connect` | `app/client/client.h:146` |
-| probable | `Connect_Nonblocking` | `app/common/tcpconn.h:47` |
-| probable | `Connect_Nonblocking` | `app/common/udpconn.h:70` |
-| probable | `Connect_To_Master` | `app/client/tasks/tsk_game.h:52` |
 | probable | `ConnectionManagerClass::Close_Connection` | `app/common/connect.cpp:759` |
 | probable | `ConnectionManagerClass::Detach_Connection` | `app/common/connect.cpp:724` |
 | probable | `ConnectionManagerClass::Set_Source` | `app/common/connect.cpp:533` |
@@ -36631,8 +36628,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create` | `app/common/memconn.h:63` |
 | probable | `Create` | `app/shared/lookup_table.cpp:318` |
 | probable | `Create` | `app/shared/lookup_table.h:58` |
-| probable | `Create_Buttons` | `app/client/ui_slot_data.h:57` |
-| probable | `Create_DMap` | `app/shared/landdmap.h:33` |
 | probable | `Create_Definition` | `app/shared/definition_manager.h:49` |
 | probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
@@ -36716,7 +36711,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:30` |
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:35` |
 | probable | `GameActionValidity::~GameActionValidity` | `app/common/game_action_validity.cpp:51` |
-| probable | `Generate_Index_Buffers` | `app/shared/land.h:200` |
 | probable | `Get_Avatar_Height` | `app/client/avatar.h:119` |
 | probable | `Get_Avatar_Object` | `app/client/sclient.h:120` |
 | probable | `Get_Body_Morph_Target` | `app/shared/avatar_desc.h:94` |
@@ -36759,7 +36753,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Flags` | `app/shared/rs_track.h:46` |
 | probable | `Get_Focus_Task` | `app/kernel/kernel.h:106` |
 | probable | `Get_Free_Space` | `app/common/circbuff.h:28` |
-| probable | `Get_Gadget_Group` | `app/client/gadget_list_manager.h:49` |
 | probable | `Get_Guild_Name` | `app/client/client.h:152` |
 | probable | `Get_Guild_Name` | `app/client/co.h:195` |
 | probable | `Get_Guild_Rank` | `app/client/client.h:153` |
@@ -36791,8 +36784,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Option_Name` | `app/client/option.h:58` |
 | probable | `Get_Option_Name` | `app/client/option.h:70` |
 | probable | `Get_Option_Name` | `app/client/option.h:82` |
-| probable | `Get_Pixel_Pos` | `app/input/w32mouse.h:30` |
-| probable | `Get_Pointer` | `app/common/circbuff.h:33` |
 | probable | `Get_Position` | `app/shared/auxdata/linearbu.h:37` |
 | probable | `Get_Powerup_End` | `app/client/skill_data.h:35` |
 | probable | `Get_Radius` | `app/client/co_subtypes.h:29` |
@@ -36864,7 +36855,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Init` | `app/client/avatar_pip.h:42` |
 | probable | `Init` | `app/client/env_map_manager.h:45` |
 | probable | `Init` | `app/client/fontstring.h:60` |
-| probable | `Init` | `app/client/inv_render.h:77` |
 | probable | `Init` | `app/client/nlp.h:54` |
 | probable | `Init` | `app/client/skillnam.h:30` |
 | probable | `Init` | `app/common/pal_mgr.h:27` |
@@ -36929,6 +36919,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Targetable` | `app/client/co.h:222` |
 | probable | `Is_Turret` | `app/client/co.h:201` |
 | probable | `Is_Tutorial_Done` | `app/client/avatar.h:171` |
+| probable | `Is_Valid` | `app/client/client_lego_root.h:34` |
 | probable | `ItemPositionalStateClass::Update` | `app/client/postate.cpp:301` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:22` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:26` |
@@ -36963,6 +36954,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `LookupTableSetClass::Create` | `app/shared/lookup_table.cpp:86` |
 | probable | `LookupTableSetClass::Get_Table` | `app/shared/lookup_table.cpp:129` |
 | probable | `MISSIONS_PER_PAGE` | `app/client/ui_missn.h:37` |
+| probable | `MODE_SECTOR` | `app/client/tasks/tsk_game.h:55` |
 | probable | `MainViewClass::Profile_Child` | `app/client/mainview.cpp:1132` |
 | probable | `Match` | `app/shared/expr/expr_lexer_match_list.h:41` |
 | probable | `MemoryConnectionClass::Create` | `app/common/memconn.cpp:110` |
@@ -36984,11 +36976,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `On_Child_Modified` | `app/client/dynamic_window_render_object.h:40` |
 | probable | `On_Child_Modified` | `app/client/dynamic_window_vertical.h:51` |
 | probable | `On_Child_Radius_Changed` | `app/client/client_lego_impl.h:71` |
-| probable | `On_Child_Radius_Changed` | `app/client/client_lego_impl.h:105` |
 | probable | `On_Child_Transform_Changed` | `app/client/client_lego_impl.h:70` |
-| probable | `On_Child_Transform_Changed` | `app/client/client_lego_impl.h:104` |
 | probable | `On_Decode` | `app/shared/auxdata/delta.h:97` |
-| probable | `On_Decode` | `app/shared/auxdata/delta_interpolator.h:30` |
 | probable | `On_Destroy_Gadget` | `app/client/tooltip.h:40` |
 | probable | `On_Detach` | `app/client/co.h:94` |
 | probable | `On_Encode` | `app/shared/auxdata/delta.h:96` |
@@ -37041,11 +37030,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Process` | `app/client/client_lego_impl.h:90` |
 | probable | `Process` | `app/client/client_lego_root.h:30` |
 | probable | `Process` | `app/client/ui_mesh.h:51` |
-| probable | `Process_Aux_Data` | `app/client/client_lego_root.h:34` |
 | probable | `Process_Messages` | `app/client/sclient.h:49` |
-| probable | `Process_Sector` | `app/client/tasks/tsk_game.h:55` |
 | probable | `Process_Speech` | `app/client/charview.h:148` |
-| probable | `Process_Tutorial` | `app/client/avatar.h:166` |
 | probable | `Profile_Child` | `app/client/sclient_views.h:551` |
 | probable | `ProjectionTargetClass` | `app/shared/proj_man.h:98` |
 | probable | `Pump_Releases` | `app/wwudp/cordmgr.h:200` |
@@ -37058,7 +37044,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `PxCallbackAccurate::On_Exit` | `app/shared/px_callback_accurate.cpp:202` |
 | probable | `PxProcessList::Insert` | `app/shared/px_process.cpp:47` |
 | probable | `PxWrapper::Insert` | `app/shared/px_wrapper.cpp:126` |
-| probable | `Quantize_Normal` | `app/shared/land.h:222` |
 | probable | `Queue_Play_Sound` | `app/client/ui_mesh.h:66` |
 | probable | `Queue_Set_Hidden` | `app/client/ui_mesh.h:63` |
 | probable | `Queue_Speech` | `app/client/charview.h:147` |
@@ -37081,8 +37066,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:33` |
 | probable | `Redirect_To` | `app/client/tasks/tsk_game.h:54` |
 | probable | `Refresh` | `app/client/gd_slider.h:40` |
-| probable | `Refresh_Database` | `app/shared/spln_db.h:111` |
-| probable | `Refresh_Verb` | `app/client/ui_verb.h:57` |
 | probable | `RegistrationInterface::Strip_Dashes` | `app/client/ui_registration.cpp:2565` |
 | probable | `Remove` | `app/client/dynamic_window_class.h:47` |
 | probable | `Remove` | `app/client/dynamic_window_horizontal.h:53` |
@@ -37099,7 +37082,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_All` | `app/client/dynamic_window_vertical.h:52` |
 | probable | `Remove_All` | `app/shared/proj_man.h:152` |
 | probable | `Remove_Avatar` | `app/client/avatar_pip.h:44` |
-| probable | `Remove_Buttons` | `app/client/ui_slot_data.h:55` |
 | probable | `Remove_Dead_Connections` | `app/common/connect.h:190` |
 | probable | `Remove_Effect` | `app/client/client.h:131` |
 | probable | `Remove_From_Scene` | `app/client/slot_data_render.h:61` |
@@ -37119,7 +37101,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_Scene` | `app/client/dynamic_window_render_object.h:65` |
 | probable | `Remove_Scene` | `app/client/dynamic_window_render_object.h:94` |
 | probable | `Remove_Scene` | `app/client/dynamic_window_vertical.h:45` |
-| probable | `Remove_Sub_Object` | `app/client/slot_data_render.h:67` |
 | probable | `Remove_Sub_Object` | `app/shared/rs_track.h:297` |
 | probable | `Render` | `app/client/interface_static_sort_list.h:66` |
 | probable | `Render` | `app/client/sclient.h:67` |
@@ -37138,7 +37119,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:17` |
 | probable | `RenderStateListClass` | `app/shared/rs_track.h:30` |
 | probable | `RenderStateRenderObjClass` | `app/shared/rs_track.h:99` |
-| probable | `Render_Orbitals` | `app/client/scriptedmovie.h:68` |
 | probable | `Reset` | `app/shared/stars.h:58` |
 | probable | `Rest` | `app/shared/auxdata/name.h:38` |
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
@@ -37158,7 +37138,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ScriptedMovieViewClass::Update_Ambient_Light` | `app/client/scriptedmovie.cpp:830` |
 | probable | `ScriptedMovieViewClass::Update_Fog` | `app/client/scriptedmovie.cpp:853` |
 | probable | `Select_Self_Avatar` | `app/client/target_find.h:67` |
-| probable | `Send` | `app/common/udpconn.h:72` |
 | probable | `Send_Packet_To_All` | `app/common/connect.h:177` |
 | probable | `Send_Public_Key` | `app/common/tcpconn.h:80` |
 | probable | `Set` | `app/shared/accel.h:16` |
@@ -37193,12 +37172,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Key_Repeat` | `app/input/w32kbd.h:31` |
 | probable | `Set_Last_Name` | `app/client/avatar.h:132` |
 | probable | `Set_Last_Name` | `app/shared/avatar_desc.h:93` |
-| probable | `Set_Level` | `app/client/inv_render.h:43` |
 | probable | `Set_Link` | `app/shared/rs.h:37` |
 | probable | `Set_Link` | `app/shared/unknown_45a090.h:20` |
 | probable | `Set_Login_Name` | `app/client/tasks/tsk_login.h:120` |
 | probable | `Set_Mapper` | `app/shared/rs_track.h:157` |
-| probable | `Set_Mask` | `app/client/slot_data_render.h:58` |
 | probable | `Set_Motion` | `app/client/extrap.h:46` |
 | probable | `Set_Motion` | `app/client/extrap.h:291` |
 | probable | `Set_NPC_Name` | `app/client/ui_talkt.h:37` |
@@ -37297,7 +37274,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Stop_Warp_Effects` | `app/client/co.h:261` |
 | probable | `Strip_Dashes` | `app/client/ui_registration.h:228` |
 | probable | `SubPartsPacket::Add_Sub_Part` | `app/packets/pk_sub_parts.cpp:49` |
-| probable | `Swap_Textures` | `app/shared/land.h:203` |
 | probable | `Switch_Gender` | `app/client/ui_avatr.h:96` |
 | probable | `SymbolTableClass::Get_Value` | `app/shared/symbol_substitution.cpp:21` |
 | probable | `TCPListenerClass::Send_Public_Key` | `app/common/tcpconn.cpp:788` |
@@ -37321,20 +37297,15 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update` | `app/client/postate.h:58` |
 | probable | `Update` | `app/client/postate.h:103` |
 | probable | `Update` | `app/client/postate.h:164` |
-| probable | `Update_Ambient_Light` | `app/client/scriptedmovie.h:75` |
 | probable | `Update_Avatar` | `app/client/avatar_pip.h:43` |
-| probable | `Update_Avatar` | `app/client/ui_talkt_space.h:20` |
 | probable | `Update_Avoidance` | `app/shared/px_wrapper.h:49` |
 | probable | `Update_Camera` | `app/client/camctrl_land.h:18` |
 | probable | `Update_Camera` | `app/client/cammod.h:26` |
 | probable | `Update_Camera` | `app/client/cammod_chase.h:21` |
 | probable | `Update_Camera` | `app/client/unknown_7979a0.h:17` |
 | probable | `Update_Flash_Transform` | `app/client/gadget.h:125` |
-| probable | `Update_Fog` | `app/client/scriptedmovie.h:76` |
-| probable | `Update_Name` | `app/client/gutter_data.h:51` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.cpp:471` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.h:27` |
-| probable | `Update_Position` | `app/client/tooltip.h:44` |
 | probable | `Update_Radar` | `app/client/sclient_views.h:564` |
 | probable | `Update_Radius` | `app/client/co.h:183` |
 | probable | `Update_Render` | `app/client/gd_slot_data.h:61` |
@@ -37363,7 +37334,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
 | probable | `avatar` | `app/client/camera_manager.h:39` |
 | probable | `avatar` | `app/client/ui_ship_cust.h:83` |
+| probable | `box` | `app/client/tooltip.h:44` |
 | probable | `bytes` | `app/packets/pkflag.h:29` |
+| probable | `caller` | `app/common/circbuff.h:33` |
 | probable | `changed` | `app/client/radar_data.h:37` |
 | probable | `changed` | `app/client/ui_scan.h:65` |
 | probable | `changes` | `app/client/debris.h:41` |
@@ -37378,29 +37351,34 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `client` | `app/client/postate.h:191` |
 | probable | `closed` | `app/client/ui_gm_edit_inv.h:39` |
 | probable | `closed` | `app/client/ui_gm_view_missions.h:37` |
-| probable | `count` | `app/shared/enbassetmgr.h:44` |
+| probable | `container` | `app/client/slot_data_render.h:66` |
 | probable | `deactivated` | `app/client/sclient_views.h:444` |
 | probable | `default` | `app/packets/pkupdate.h:123` |
 | probable | `dest_mesh` | `app/client/avatar.h:211` |
+| probable | `destroyed` | `app/client/ui_slot_data.h:55` |
 | probable | `dimmed` | `app/client/ui_avsel.h:78` |
 | probable | `dimmed` | `app/client/ui_shard.h:35` |
 | probable | `else` | `app/client/ui_group.h:109` |
 | probable | `friend` | `app/client/inv_render.h:45` |
 | probable | `gadget` | `app/client/dynamic_window_move.cpp:34` |
 | probable | `galaxy` | `app/client/ui_shard.h:34` |
+| probable | `handshake` | `app/common/udpconn.h:70` |
 | probable | `id` | `app/shared/unknown_4a2690.cpp:24` |
 | probable | `in` | `app/audio/musicmanager.h:35` |
 | probable | `ini` | `app/client/inv_trade_render.h:25` |
+| probable | `it` | `app/client/slot_data_render.h:67` |
 | probable | `it` | `app/client/target_find.h:52` |
 | probable | `l` | `app/client/ui_slot_scut.h:29` |
 | probable | `l` | `app/client/ui_slot_scut.h:31` |
 | probable | `layer` | `app/client/sclient_views.h:548` |
 | probable | `len` | `app/shared/auxdata/linearbu.h:40` |
+| probable | `line` | `app/client/line2d.h:39` |
 | probable | `line` | `app/client/ui_group.h:98` |
 | probable | `line` | `app/client/ui_group.h:117` |
 | probable | `lines` | `app/client/ui_chat_window.h:63` |
 | probable | `lines` | `app/client/ui_chat_window.h:64` |
 | probable | `lines` | `app/client/ui_chat_window.h:65` |
+| probable | `list` | `app/client/gadget_list_manager.h:49` |
 | probable | `list` | `app/client/ui_gm_edit_inv.h:38` |
 | probable | `list` | `app/client/ui_gm_view_missions.h:36` |
 | probable | `listed` | `app/client/ui_manu.h:106` |
@@ -37417,9 +37395,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `name` | `app/shared/rs_sound.h:27` |
 | probable | `none` | `app/client/ui_trade.h:40` |
 | probable | `none` | `app/client/ui_verb.h:56` |
+| probable | `object` | `app/client/ui_slot_data.h:57` |
 | probable | `off` | `app/client/scriptedmovie.h:95` |
 | probable | `off` | `app/client/ui_shard.h:31` |
 | probable | `on` | `app/client/map_pip.h:51` |
+| probable | `on` | `app/client/scriptedmovie.h:75` |
+| probable | `on` | `app/client/scriptedmovie.h:76` |
 | probable | `on` | `app/client/starmap_pip.h:71` |
 | probable | `on` | `app/client/ui_guild_list.h:33` |
 | probable | `orbitals` | `app/client/sclient_views.h:542` |
@@ -37430,25 +37411,39 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `pages` | `app/client/ui_chat_window.h:66` |
 | probable | `parent` | `app/client/co_subtypes.h:78` |
 | probable | `parent` | `app/client/co_subtypes.h:79` |
+| probable | `pass` | `app/client/scriptedmovie.h:68` |
 | probable | `pending` | `app/client/ui_manu.h:127` |
 | probable | `pipes` | `app/common/memconn.h:59` |
 | probable | `played` | `app/client/eff_o.h:71` |
+| probable | `protected:` | `app/shared/land.h:200` |
+| probable | `protected:` | `app/shared/land.h:202` |
+| probable | `protected:` | `app/shared/land.h:203` |
+| probable | `protected:` | `app/shared/land.h:222` |
+| probable | `public:` | `app/client/client_lego_impl.h:104` |
+| probable | `public:` | `app/client/client_lego_impl.h:105` |
 | probable | `public:` | `app/client/co.h:237` |
+| probable | `public:` | `app/client/ui_combobox.h:30` |
 | probable | `public:` | `app/client/ui_registration.h:215` |
 | probable | `public:` | `app/client/ui_registration.h:216` |
 | probable | `public:` | `app/client/ui_registration.h:229` |
+| probable | `public:` | `app/common/udpconn.h:72` |
+| probable | `public:` | `app/shared/enbassetmgr.h:44` |
+| probable | `public:` | `app/shared/landdmap.h:33` |
 | probable | `public:` | `app/shared/referral.h:25` |
 | probable | `public:` | `app/shared/safe_ptr.h:18` |
 | probable | `public:` | `app/shared/safe_ptr.h:19` |
+| probable | `public:` | `app/shared/spln_db.h:111` |
 | probable | `public:` | `app/wwudp/cordcon.h:249` |
 | probable | `recursive` | `app/client/dynamic_window_class.h:32` |
 | probable | `released` | `app/audio/musiclist.h:30` |
 | probable | `reset` | `app/wwudp/cordcon.h:141` |
+| probable | `s` | `app/client/slot_data_render.h:58` |
 | probable | `s` | `app/kernel/kernel.h:107` |
 | probable | `s` | `app/shared/auxdata/name.h:36` |
 | probable | `scene` | `app/client/sclient_views.h:547` |
 | probable | `sclient` | `app/client/ui_group.h:118` |
 | probable | `selected` | `app/client/ui_playeropt.h:40` |
+| probable | `server` | `app/client/tasks/tsk_game.h:52` |
 | probable | `set` | `app/client/sclient_views.h:546` |
 | probable | `size` | `app/client/dynamic_window_toggle.h:51` |
 | probable | `slot` | `app/client/co.h:87` |
@@ -37460,16 +37455,23 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `src` | `app/common/lego_identifier.h:38` |
 | probable | `stack` | `app/client/ui_shipcust.h:104` |
 | probable | `stopped` | `app/client/charview.h:121` |
+| probable | `text` | `app/client/inv_render.h:43` |
 | probable | `text` | `app/client/ui_avatr.h:125` |
 | probable | `textures` | `app/client/ui_shipcust.h:107` |
 | probable | `unreferenced` | `app/client/avatar.h:148` |
 | probable | `update` | `app/client/camctrl_tractor.h:20` |
 | probable | `value` | `app/shared/dynamic_obj.h:81` |
+| probable | `vb` | `app/client/ui_verb.h:57` |
+| probable | `waiting` | `app/common/tcpconn.h:47` |
 | probable | `x13AC` | `app/client/camera_manager.h:36` |
 | probable | `x2E8` | `app/client/avatar.h:167` |
+| probable | `x431900` | `app/input/w32mouse.h:30` |
+| probable | `x43EBD0` | `app/audio/soundlib.h:46` |
 | probable | `x458AE0` | `app/shared/rs_track.h:135` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
 | probable | `x4A4A30` | `app/shared/auxdata/bitset.h:28` |
+| probable | `x4A5670` | `app/shared/auxdata/delta.h:136` |
+| probable | `x4A68E0` | `app/shared/auxdata/delta_interpolator.h:30` |
 | probable | `x4B40F0` | `app/shared/kv_encoder_base.h:61` |
 | probable | `x4D5F10` | `app/shared/attrib_dir.h:110` |
 | probable | `x4D6FC0` | `app/shared/attrib_dir.h:140` |
@@ -37492,7 +37494,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x68` | `app/client/ui_shard.h:32` |
 | probable | `x68` | `app/client/ui_shard.h:33` |
 | probable | `x680790` | `app/client/chat_window.h:76` |
+| probable | `x68DCC0` | `app/client/inv_render.h:77` |
 | probable | `x6A5EA0` | `app/client/skill_render.h:28` |
+| probable | `x6BC120` | `app/client/font32bit.h:40` |
 | probable | `x6C` | `app/client/gadget.h:109` |
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
 | probable | `x71A300` | `app/client/control_keys_manager.h:135` |
@@ -37501,6 +37505,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x777420` | `app/client/html/htmlview.h:44` |
 | probable | `x7777C0` | `app/client/html/htmlview.h:51` |
 | probable | `x777EC0` | `app/client/html/htmlview.h:53` |
+| probable | `x783B50` | `app/client/avatar.h:166` |
+| probable | `x7B50D0` | `app/client/gutter_data.h:51` |
 | probable | `x7B5BF0` | `app/client/gutter_data.h:43` |
 | probable | `x83CA30` | `app/common/game_action_validity.h:39` |
 | probable | `x83F7E0` | `app/common/item_info.h:93` |
