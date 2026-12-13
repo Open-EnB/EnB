@@ -779,7 +779,7 @@ void SpaceClientClass::Unknown_7429B0()
 
 #include "..\shared\observer.h"					// Frame_Toggle
 
-#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds 0x4A3B40
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 
 
 

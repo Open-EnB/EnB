@@ -4,7 +4,7 @@
 **	views, the trade window), out of sclient.h: the client's sbaseview.cpp sees StarbaseViewClass before SpaceClientClass
 **	(it emits ~RefCountPtr<TalkTreeInterface> 0x6A28E0 between ManufacturingInterface's 0x6A2870 and JobsInterface's 0x6A2920,
 **	StarbaseViewClass's member order), so sbaseview.h cannot include SpaceClientClass. One header until evidence splits
-**	it by view file (D137).
+**	it by view file. PLACEMENT: provisional (D137): a view file's own object (its __FILE__ or emission order) would split it.
 */
 #if defined(_MSC_VER)
 #pragma once

@@ -61,7 +61,7 @@ public:
 	virtual void					Unknown_Render_Distortion(CameraClass & camera);
 
 	// The objects to draw this frame (0xC0BAA8)
-	static DynamicVectorClass<UnknownDistortionClass *>	DistortionList;
+	static DynamicVectorClass<UnknownDistortionClass *>	DistortionList;	// PLACEMENT: provisional (D137): a class static by its guarded atexit 0x995D60; which class is not shown (library code, no thunk)
 
 protected:
 	RefCountPtr<UnknownRippleClass>	Unknown8C;	// the distortion function: a smart pointer (the destructor

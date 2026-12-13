@@ -32,7 +32,7 @@ void UIItemExaminationDescriptionClass::Set_Description(const std::string &text)
 }
 
 /*
-**	Reconstruction notes (from the retail client.exe, SHA-256 249f8524...51c4).
+**	Reconstruction notes (from the retail client.exe, SHA-256 249f8524...51c4). PLACEMENT: provisional (D137): a __FILE__ or assert of the object would name the file (named from its window section).
 **	Original location: assumed e:\build\beta\G\app\Client\ui_item_examination_description.cpp (interim, D137: the client
 **	holds no string of this file; named after its window section 'ITEM_EXAMINATION_DESCRIPTION', as
 **	ui_item_examination_attributes.cpp). The object 0x534CA0-0x5352BF, between the attributes panel and

@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "shared\duration.h"
 #include "sclient.h"
-#include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950)
+#include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950); PLACEMENT: provisional (D137): by emission order alone, the client's include list would settle it
 #include "fontmanager.h"	// FontSys: ui_line_display.h's text objects
 #include "co_data.h"
 #include "co_subtypes.h"

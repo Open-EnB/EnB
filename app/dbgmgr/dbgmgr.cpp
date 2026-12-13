@@ -10,7 +10,7 @@
 #include "..\shared\message.h"	// Message_Info / Message_Warn / Message_Error 0x4BC000 / 0x4BC130 / 0x4BC260
 
 
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 
 
 struct DbgStepStruct {			// NAME 3 agree qwen+sonnet: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0)

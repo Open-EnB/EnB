@@ -67,7 +67,7 @@ void ItemEffectClass::Set_Summary(const std::string &summary)
 **	names' separator '|' and table (their initialisers 0x835040 / 0x835170, the entry's constructor 0x8351E0) and
 **	EffectGeneratorUsageBF's converters Type_Name 0x835370, String_To_Value 0x835390 and Value_To_String 0x835590,
 **	in target_generator_summary.cpp's pattern (its LV2 form, operator|= with i < sizeof / sizeof, is the client's
-**	String_To_Value here). The file name is assumed: no assert names it.
+**	String_To_Value here). PLACEMENT: provisional (D137): the file name is assumed; an assert or __FILE__ of the object would name it.
 **	Last, an 8-byte bit field's four functions 0x835770 (cleared), 0x835790 (both words), 0x8357C0 (|=) and
 **	0x8357F0 (|), uncalled: they lie between Value_To_String 0x835590 and the <string> initialiser 0x835830
 **	that closes this object (faction_and_reputation.cpp's notes), so they are this file's; which bits they

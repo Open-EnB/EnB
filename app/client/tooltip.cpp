@@ -17,7 +17,7 @@
 #include "..\packets\pkgadget.h"
 #include "..\shared\g_assert.h"
 #include "aabox.h"
-#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's tooltip.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's tooltip.obj has no _PermStringInit initialiser (auxdata.h's permstr.h); PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 #include "..\input\input.h"	// Unknown_42EC60
 
 

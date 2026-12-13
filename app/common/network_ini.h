@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): network.ini's holder (connect.cpp's; no client file of its own known)
+// Earth & Beyond client (reconstruction): network.ini's holder (connect.cpp's; no client file of its own known). PLACEMENT: provisional (D137): an interim holder class; a client header or class name for Network_INI would place it
 #ifndef NETWORK_INI_H
 #define NETWORK_INI_H
 

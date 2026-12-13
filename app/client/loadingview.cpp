@@ -5,7 +5,7 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\ww3d2\render2d.h"
-#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's loadingview.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's loadingview.obj has no _PermStringInit initialiser (auxdata.h's permstr.h); PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 #include "mss.h"
 #include <string.h>
 #include "..\shared\auth_product.h"

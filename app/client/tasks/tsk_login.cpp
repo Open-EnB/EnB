@@ -12,7 +12,7 @@
 #include "..\..\packets\pkversionrequest.h"
 #include "..\..\packets\pkglobalsetreferrer.h"
 #include "..\..\shared\g_assert.h"
-#include "..\..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "..\..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 #include "ww3d.h"
 #include "wwprofile.h"
 #include "nstrdup.h"

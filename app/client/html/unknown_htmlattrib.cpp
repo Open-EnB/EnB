@@ -8,7 +8,7 @@ char *Get_Mime_Type(char *filename)
 	char *ext = filename + strlen(filename) - 1;
 	while ((*ext != '.') && (ext != filename))
 		ext--;
-	if (_stricmp(ext, ".gif") == 0)	// LIBCMT's stricmp.obj stands after ctime.obj (client 0xA2A9A0): a direct _stricmp after cpacket's ctime; which file is not settled (cpacket, sclient, tsk_login or this one)
+	if (_stricmp(ext, ".gif") == 0)	// LIBCMT's stricmp.obj stands after ctime.obj (client 0xA2A9A0): PLACEMENT: provisional (D137): the first direct _stricmp after cpacket's ctime; which file is not settled (cpacket, sclient, tsk_login or this one)
 		return("image/gif");
 	return("text/html");
 }

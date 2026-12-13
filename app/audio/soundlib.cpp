@@ -15,7 +15,7 @@
 #include "..\..\ww3d2\soundlibrarybridge.h"
 #include "..\..\ww3d2\animatedsoundmgr.h"
 #include "..\..\wwlib\ffactory.h"
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 #include "surfacetypes.h"
 #include "..\main\unknown_4441e0.h"
 

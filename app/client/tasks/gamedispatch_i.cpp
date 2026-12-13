@@ -1,4 +1,4 @@
-// MIDL 5.01's gamedispatch_i.c for gamedispatch.idl, compiled as C++ after its header (as an ATL project includes it):
+// MIDL 5.01's gamedispatch_i.c for gamedispatch.idl, compiled as C++ after its header (as an ATL project includes it): PLACEMENT: provisional (D137): C++ by the object's place and linkage; the client's build of it is not shown
 // the header's EXTERN_C declarations give the const GUIDs below external linkage.
 #include "gamedispatch.h"
 
