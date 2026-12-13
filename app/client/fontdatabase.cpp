@@ -149,11 +149,11 @@ void FontDatabaseClass::Clear_Infos()
 
 void FontDatabaseClass::Clear_Tables()
 {
-	for (std::hash_map<std::string, ColorInfoStruct *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {	// NAME 2 builder
+	for (std::hash_map<std::string, ColorInfo *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {	// NAME 2 builder
 		delete (*color).second;
 	}
 	Colors.clear();
-	for (std::hash_map<std::string, EffectInfoStruct *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {	// NAME 2 builder
+	for (std::hash_map<std::string, EffectsInfo *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {	// NAME 2 builder
 		delete (*effect).second;
 	}
 	Effects.clear();
@@ -254,7 +254,7 @@ void FontDatabaseClass::Unknown_6BF910()
 	}
 }
 
-// (ColorInfoStruct / EffectInfoStruct: fontdatabase.h's; these blank lines keep the asserts' __LINE__ values)
+// (ColorInfo / EffectsInfo: fontdatabase.h's; these blank lines keep the asserts' __LINE__ values)
 
 
 
@@ -301,7 +301,7 @@ void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
 		sprintf(section, "COLOR-%d", index);
 		TPoint3D<int> black(0, 0, 0);
 		if (ini.Find_Section(section)->Is_Valid()) {
-			ColorInfoStruct *color = new ColorInfoStruct;
+			ColorInfo *color = new ColorInfo;
 			ini.Get_String(color->Name, section, "ColorID", "");
 			color->RGB = ini.Get_Point(section, "RGB", black);
 			Add_Color(color);
@@ -317,7 +317,7 @@ void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
 		sprintf(section, "EFFECT-%d", index);
 		TPoint2D<float> origin(0, 0);
 		if (ini.Find_Section(section)->Is_Valid()) {
-			EffectInfoStruct *effect = new EffectInfoStruct;
+			EffectsInfo *effect = new EffectsInfo;
 			ini.Get_String(effect->Name, section, "EffectID", "");
 			effect->Intensity = ini.Get_Float(section, "Intensity", 0);
 			effect->Speed = ini.Get_Float(section, "Speed", 0);
@@ -727,16 +727,16 @@ FontInitStruct *FontDatabaseClass::Get_Current_Info(int width, int height)
 }
 
 
-ColorInfoStruct *FontDatabaseClass::Find_Color(const char *name)
+ColorInfo *FontDatabaseClass::Find_Color(const char *name)
 {
-	std::hash_map<std::string, ColorInfoStruct *>::const_iterator it = Colors.find(std::string(name));
+	std::hash_map<std::string, ColorInfo *>::const_iterator it = Colors.find(std::string(name));
 	return it == Colors.end() ? NULL : (*it).second;
 }
 
 
-EffectInfoStruct *FontDatabaseClass::Find_Effect(const char *name)
+EffectsInfo *FontDatabaseClass::Find_Effect(const char *name)
 {
-	std::hash_map<std::string, EffectInfoStruct *>::const_iterator it = Effects.find(std::string(name));
+	std::hash_map<std::string, EffectsInfo *>::const_iterator it = Effects.find(std::string(name));
 	return it == Effects.end() ? NULL : (*it).second;
 }
 
@@ -887,7 +887,7 @@ void FontDatabaseClass::Add_String(StringInfo *str)
 
 
 
-void FontDatabaseClass::Add_Effect(EffectInfoStruct *effect)
+void FontDatabaseClass::Add_Effect(EffectsInfo *effect)
 {
 	if (effect && effect->Name) {
 		std::string name(effect->Name);
@@ -901,7 +901,7 @@ void FontDatabaseClass::Add_Effect(EffectInfoStruct *effect)
 
 
 
-void FontDatabaseClass::Add_Color(ColorInfoStruct *color)
+void FontDatabaseClass::Add_Color(ColorInfo *color)
 {
 	if (color && color->Name) {
 		std::string name(color->Name);
@@ -1139,18 +1139,18 @@ FontStringFilesClass::FontStringFilesClass()
 FontStringFilesClass::~FontStringFilesClass()
 {
 	Unload("fc_default.ini");
-	std::hash_map<std::string, StringFileEntryStruct *>::iterator it;
+	std::hash_map<std::string, LoadedDatabase *>::iterator it;
 	for (it = Files.begin(); it != Files.end(); ++it) {
-		StringFileEntryStruct *file = (*it).second;
+		LoadedDatabase *file = (*it).second;
 		fontDatabase->Unload_String_File(file->Name.c_str());
 		delete file;
 	}
 	Files.clear();
 }
 
-StringFileEntryStruct *FontStringFilesClass::Find(const char *name)
+LoadedDatabase *FontStringFilesClass::Find(const char *name)
 {
-	std::hash_map<std::string, StringFileEntryStruct *>::const_iterator it = Files.find(std::string(name));
+	std::hash_map<std::string, LoadedDatabase *>::const_iterator it = Files.find(std::string(name));
 	if (it == Files.end()) return NULL; return (*it).second;
 }
 
@@ -1159,11 +1159,11 @@ void FontStringFilesClass::Load(const char *name)
 {
 	if (name == NULL || *name == 0) return;
 	std::string key = Lower(name);
-	StringFileEntryStruct *file = Find(key.c_str());
+	LoadedDatabase *file = Find(key.c_str());
 	if (file != NULL) {
 		file->Count++;
 	} else {
-		file = new StringFileEntryStruct;
+		file = new LoadedDatabase;
 		file->Name = key;
 		file->Count = 1;
 		Files[file->Name.c_str()] = file;
@@ -1175,9 +1175,9 @@ void FontStringFilesClass::Unload(const char *name)
 {
 	if (name == NULL) return;
 	std::string key = Lower(name);
-	std::hash_map<std::string, StringFileEntryStruct *>::iterator it = Files.find(key);
+	std::hash_map<std::string, LoadedDatabase *>::iterator it = Files.find(key);
 	if (it == Files.end()) return;
-	StringFileEntryStruct *file = (*it).second;
+	LoadedDatabase *file = (*it).second;
 	if (--file->Count == 0) {
 		delete file;
 		Files.erase(key);
@@ -1373,7 +1373,7 @@ bool FontInitStruct::Load_Saved_Font(unsigned int idx, FontDatabaseClass *fdb)
 **	Forms that mattered: chat_index unsigned with the search loop's bound signed (`jl` in the loop, `jb` in
 **	the FAIL_IF); the ALL_FONTS loop as while (true) (a for loop is rotated), the section tests with the
 **	found branch first and the ini loader's buffers at function scope (else they share slots); the table loops step with ++it (it++ spends the budget that inlines the vector's size()
-**	in operator++); ColorInfoStruct and EffectInfoStruct (TPoint3D<int> / TPoint2D<float> members, assigned
+**	in operator++); ColorInfo and EffectsInfo (TPoint3D<int> / TPoint2D<float> members, assigned
 **	from INIClass::Get_Point) were defined in this file after the INIT loaders: instantiating the TPoints in the
 **	header moves Load_Init's registers (the section pointer reloaded in its font loop); since the audit 2026-11-29
 **	(item #2, D293) they are defined once, in fontdatabase.h; Find_Font_File_Index's counter stepped in the body after the test, not in the for header

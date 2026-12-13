@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_6ca0c0.cpp. Notes at the end of the file.
 #include "unknown_6ca0c0.h"
 #include "fontsys.h"
-#include "fontstring.h"	// ColorInfoStruct, EffectInfoStruct
+#include "fontstring.h"	// ColorInfo, EffectsInfo
 #include "font32bit.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\..\wwlib\wwstring.h"
@@ -28,7 +28,7 @@ char Random_Letter()	// NAME 2: random ASCII alphanumeric for FONT_EFFECT_RANDLE
 
 
 // 0x6CA0C0 FontSys::Update_Effect
-void FontSys::Update_Effect(EffectInfoStruct *effect)
+void FontSys::Update_Effect(EffectsInfo *effect)
 {
 	FontSys *style = this;
 	if (effect == NULL) {
@@ -488,8 +488,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		if (first_step) {
 			style->Unknown274[3] = 0;
 		}
-		const ColorInfoStruct *second = style->Colors[1];
-		const ColorInfoStruct *current = style->Colors[style->ColorIndex];
+		const ColorInfo *second = style->Colors[1];
+		const ColorInfo *current = style->Colors[style->ColorIndex];
 		float wave = sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f);
 		TPoint3D<int> half = (second->RGB - current->RGB) / 2;
 		TPoint3D<int> mid = (second->RGB + current->RGB) / 2;	// NAME 2 builder: midpoint RGB between second and current color
@@ -503,7 +503,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_TOGGLE: {
 		// toward the second color
 		style->Unknown4C5 = false;
-		const ColorInfoStruct *second = style->Colors[1];
+		const ColorInfo *second = style->Colors[1];
 		float step = (float)delta * effect->Speed * 0.01f;
 		style->TargetColor.Color.X = Approach(style->TargetColor.Color.X, (float)second->RGB.X * 0.00392156f, step);
 		style->TargetColor.Color.Y = Approach(style->TargetColor.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
@@ -726,7 +726,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 #include <string.h>
 #include "..\input\input.h"	// Unknown_42EC60, Unknown_42ECF0
 
-// (ColorInfoStruct / EffectInfoStruct: fontdatabase.h's; blank lines keep the assert's __LINE__)
+// (ColorInfo / EffectsInfo: fontdatabase.h's; blank lines keep the assert's __LINE__)
 
 
 
@@ -763,7 +763,7 @@ void FontSys::Unknown_6CCE60()
 		Unknown274[2] = 0;
 	}
 	if (Unknown254[1] > 0 && --Unknown254[1] == 0) {
-		ColorInfoStruct *&color = Colors[ColorIndex];	// NAME 2 builder
+		ColorInfo *&color = Colors[ColorIndex];	// NAME 2 builder
 		// the target colour: the current ini colour, 0..255 as 0..1
 		TargetColor.Color.X = (float)color->RGB.X * 0.00392156f;
 		TargetColor.Color.Y = (float)color->RGB.Y * 0.00392156f;
@@ -904,7 +904,7 @@ void FontSys::Trigger_Effect(int index, float time)
 {
 	int slot; if (index < 0) { slot = 0; } else { int clamped = index; if (index > 3) { clamped = 3; } slot = clamped; }	// NAME 2 builder [slot, clamped]: the effect's slot and the index clamped to 0..3
 	Unknown274[12 + slot] = (int)(time * 1000.0f);
-	EffectInfoStruct *effect = Effects[5][index];	// NAME 2 builder
+	EffectsInfo *effect = Effects[5][index];	// NAME 2 builder
 	if (effect == NULL) {
 		return;
 	}
@@ -940,7 +940,7 @@ void FontSys::Trigger_Effect(int index, float time)
 
 // 0x6CDAB0: an EffectOn effect's starting state, for Change_Text (ROTATE turns the y scale over, FADE starts at its
 // Initial alpha, RANDLETTER clears the shown letters, SCROLL puts the text back at Info.Offset, SCALE starts at Initial).
-void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)	// NAME 1 neutral [effect 2]: fontsys.h names the function
+void FontSys::Unknown_6CDAB0(EffectsInfo *effect)	// NAME 1 neutral [effect 2]: fontsys.h names the function
 {
 	if (effect == NULL) {
 		return;
@@ -1205,7 +1205,7 @@ void FontSys::Set_Has_Focus(bool on)
 **	Interim file (D137): the function before 0x6CA0C0 is fontdatabase.cpp's, the next one avatar_file's; no known file
 **	fits. Both are FontSys members, as in the client (__thiscall over the style; PF, run 2026-11-02-night; 0x6D5B10
 **	sits just before fontsys.cpp's Get_Obj_Space_Bounding_Sphere 0x6D5B90, so its file is probably fontsys.cpp).
-**	ColorInfoStruct / EffectInfoStruct are fontstring.h's (defined once since the audit 2026-11-29, item #2; out of fontdatabase.h since IMD2, 2026-12-09: retail's object has no <string> initialiser, so it never included fontdatabase.h).
+**	ColorInfo / EffectsInfo are fontstring.h's (defined once since the audit 2026-11-29, item #2; out of fontdatabase.h since IMD2, 2026-12-09: retail's object has no <string> initialiser, so it never included fontdatabase.h).
 **
 **	The switch is the client's: EffectType 1..20 through the jump table 0x6CC4BC; the names are the ini words of
 **	FontDatabaseClass::Get_Effect_Type 0x6C25A0 (PULSE ... STRETCH), the directions Get_Direction 0x6C2460's.

@@ -117,13 +117,13 @@ public:
 	void Split_Four(const char *text, StringClass *values);				// 0x6C2A10: four comma-separated fields  // NAME 2: what it does
 	FontStruct *Find_Font(const StringClass &name, float &scale);			// 0x6C2BF0  // NAME 3 agree qwen+sonnet: what it does
 	FontInitStruct *Get_Current_Info(int width, int height);						// 0x6C2CB0  // NAME 3 agree qwen+sonnet; was Get_Info: as Get_Info, for a given resolution
-	ColorInfoStruct *Find_Color(const char *name);							// 0x6C2D00  // NAME 3 agree qwen+sonnet: what it does
-	EffectInfoStruct *Find_Effect(const char *name);						// 0x6C2E10  // NAME 3 agree qwen+sonnet: what it does
+	ColorInfo *Find_Color(const char *name);							// 0x6C2D00  // NAME 3 agree qwen+sonnet: what it does
+	EffectsInfo *Find_Effect(const char *name);						// 0x6C2E10  // NAME 3 agree qwen+sonnet: what it does
 	StringInfo *Find_String(const char *name);						// 0x6C2F20  // NAME 3 agree qwen+sonnet: what it does
 	void Remove_String(const char *name);									// 0x6C3030  // NAME 3 agree qwen+sonnet: what it does
 	void Add_String(StringInfo *str);									// 0x6C3380  // NAME 3 agree qwen+sonnet: what it does
-	void Add_Effect(EffectInfoStruct *effect);								// 0x6C3550  // NAME 3 agree qwen+sonnet: what it does
-	void Add_Color(ColorInfoStruct *color);									// 0x6C3720  // NAME 3 agree qwen+sonnet: what it does
+	void Add_Effect(EffectsInfo *effect);								// 0x6C3550  // NAME 3 agree qwen+sonnet: what it does
+	void Add_Color(ColorInfo *color);									// 0x6C3720  // NAME 3 agree qwen+sonnet: what it does
 	void Clear_Infos();													// 0x6BEE60  // NAME 2: what it does
 	void Clear_Tables();													// 0x6BEFD0: Colors and Effects  // NAME 2: what it does
 	void Clear_Strings();												// 0x6BF1F0  // NAME 3 agree qwen+sonnet: what it does
@@ -142,8 +142,8 @@ public:
 	void Unknown_6C49C0();													// 0x6C49C0  // NAME 1 [Unknown_6C49C0]: neutral (D10)
 
 	std::vector<FontInitStruct *> Infos;									// +0x00  // NAME 3 agree qwen+sonnet: the INIT sections, by resolution
-	std::hash_map<std::string, ColorInfoStruct *> Colors;					// +0x10  // NAME 3 agree qwen+sonnet: what it holds
-	std::hash_map<std::string, EffectInfoStruct *> Effects;					// +0x28  // NAME 3 agree qwen+sonnet: what it holds
+	std::hash_map<std::string, ColorInfo *> Colors;					// +0x10  // NAME 3 agree qwen+sonnet: what it holds
+	std::hash_map<std::string, EffectsInfo *> Effects;					// +0x28  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<std::string, StringInfo *> Strings;					// +0x40  // NAME 3 agree qwen+sonnet: what it holds
 	std::vector<std::string> AllFonts;										// +0x58, the client's name (its assert)
 	FontStruct Font[MAXFONTS];												// +0x68, the client's name (its assert)
@@ -151,9 +151,9 @@ public:
 
 extern FontDatabaseClass *fontDatabase;									// 0xBE67B8, created by 0x526DE0  // NAME 5: the client's FAIL_IF '!::fontDatabase' (ui_option_font.cpp 0x5CD780; P-CP2-1)
 
-struct StringFileEntryStruct  // NAME 3 agree qwen+sonnet; was FontStringFileStruct: one loaded string file (0x14 bytes)
-{
-	StringFileEntryStruct() : Name(""), Count(0) {}
+class LoadedDatabase  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 13 of 18 slots, 7e-34 expected false; was StringFileEntryStruct
+{ public:
+	LoadedDatabase() : Name(""), Count(0) {}
 
 	std::string Name;														// +0x00: the file name in lower case  // NAME 2: what it holds
 	int Count;															// +0x10: Load / Unload references  // NAME 2: what it counts
@@ -166,11 +166,11 @@ public:
 	~FontStringFilesClass();											// 0x6C4F50
 
 	static std::string Lower(const char *name);							// 0x6C4A80  // NAME 2: what it does
-	StringFileEntryStruct *Find(const char *name);							// 0x6C51A0  // NAME 2: what it does
+	LoadedDatabase *Find(const char *name);							// 0x6C51A0  // NAME 2: what it does
 	void Load(const char *name);											// 0x6C52B0  // NAME 2: what it does
 	void Unload(const char *name);											// 0x6C55B0  // NAME 2: what it does
 
-	std::hash_map<std::string, StringFileEntryStruct *> Files;				// +0x00  // NAME 2: what it holds
+	std::hash_map<std::string, LoadedDatabase *> Files;				// +0x00  // NAME 2: what it holds
 };
 extern FontStringFilesClass *Unknown_BE67BC;							// 0xBE67BC (fontdatabase.cpp's; main_client.cpp creates it)  // NAME 1: neutral (D10)
 #endif //__FONTDATABASE_H
