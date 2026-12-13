@@ -7,10 +7,10 @@
 #include "..\client\option.h"
 #include "..\..\wwlib\argv.h"
 
-Unknown431E30Class *Unknown431E30Class::_Instance = NULL;
+AmbientSoundClass *AmbientSoundClass::_Instance = NULL;
 
 // @0x431E30
-Unknown431E30Class::Unknown431E30Class() :
+AmbientSoundClass::AmbientSoundClass() :
 	Sound(NULL),
 	Track(0),
 	State(1),
@@ -23,7 +23,7 @@ Unknown431E30Class::Unknown431E30Class() :
 }
 
 // @0x432080
-Unknown431E30Class::~Unknown431E30Class()
+AmbientSoundClass::~AmbientSoundClass()
 {
 	Stop();
 	if (_Instance == this) {
@@ -34,7 +34,7 @@ Unknown431E30Class::~Unknown431E30Class()
 }
 
 // @0x4322B0
-void Unknown431E30Class::Load_INI()
+void AmbientSoundClass::Load_INI()
 {
 	char entry[32];
 	char section[32];
@@ -67,13 +67,13 @@ void Unknown431E30Class::Load_INI()
 }
 
 // @0x4325F0
-void Unknown431E30Class::Set_Paused(bool paused)
+void AmbientSoundClass::Set_Paused(bool paused)	// NAME 2 builder [paused 2]
 {
 	Paused = paused;
 }
 
 // @0x432610
-void Unknown431E30Class::Play(int track, bool loop)
+void AmbientSoundClass::Play(int track, bool loop)	// NAME 2 builder [track 2, loop 2]
 {
 	ArgvClass args(false, false);
 	if (args.Find("-NOMUSIC") == NULL && Is_Active()) {
@@ -95,7 +95,7 @@ void Unknown431E30Class::Play(int track, bool loop)
 }
 
 // @0x4327D0
-void Unknown431E30Class::Stop()
+void AmbientSoundClass::Stop()
 {
 	if (Sound != NULL) {
 		if (Is_Active()) {
@@ -108,7 +108,7 @@ void Unknown431E30Class::Stop()
 }
 
 // @0x432840
-void Unknown431E30Class::Resume()
+void AmbientSoundClass::Resume()
 {
 	if (Sound != NULL && !Sound->Is_Playing()) {
 		Sound->Play(true);
@@ -116,7 +116,7 @@ void Unknown431E30Class::Resume()
 }
 
 // @0x432880
-int Unknown431E30Class::Is_Playing()
+int AmbientSoundClass::Is_Playing()
 {
 	if (Sound != NULL && Sound->Is_Playing()) {
 		return 1;
@@ -126,7 +126,7 @@ int Unknown431E30Class::Is_Playing()
 
 // @0x4328B0
 // The lookup's const_iterator: the client converts end() through __hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; ours calls it out of line only with the three dead size() reads after the Get_Default_Music call (D302 devices: the client's real form for that budget not found)
-void Unknown431E30Class::Update(bool flag)
+void AmbientSoundClass::Update(bool flag)
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Music_Volume();
 	if (Paused) {
@@ -164,7 +164,7 @@ void Unknown431E30Class::Update(bool flag)
 }
 
 // @0x432B00
-int Unknown431E30Class::Get_Default_Music(bool flag)
+int AmbientSoundClass::Get_Default_Music(bool flag)	// NAME 2 builder [flag 2]
 {
 	std::hash_map<int, int>::const_iterator it = SectorMusicMap.find(Sector);
 	if (it == SectorMusicMap.end()) {
