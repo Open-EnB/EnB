@@ -41831,5 +41831,47 @@
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SoundManagerQueueEntryStruct",
   "kind": "function",
   "replaces": "??0const_iterator@?$deque@PAUSoundManagerQueueEntryStruct@@V?$allocator@PAUSoundManagerQueueEntryStruct@@@std@@@std@@QAE@PAPAUSoundManagerQueueEntryStruct@@PAPAPAU3@@Z"
+ },
+ {
+  "address": "0x57C820",
+  "symbol": "??1CommandPairClass@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SlashCommandStruct",
+  "kind": "function",
+  "replaces": "??1SlashCommandStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x57CC00",
+  "symbol": "??1?$vector@VCommandPairClass@@V?$allocator@VCommandPairClass@@@std@@@std@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SlashCommandStruct",
+  "kind": "function",
+  "replaces": "??1?$vector@USlashCommandStruct@@V?$allocator@USlashCommandStruct@@@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x57CC50",
+  "symbol": "?_Destroy@?$vector@VCommandPairClass@@V?$allocator@VCommandPairClass@@@std@@@std@@IAEXPAVCommandPairClass@@0@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SlashCommandStruct",
+  "kind": "function",
+  "replaces": "?_Destroy@?$vector@USlashCommandStruct@@V?$allocator@USlashCommandStruct@@@std@@@std@@IAEXPAUSlashCommandStruct@@0@Z"
+ },
+ {
+  "address": "0x57CC90",
+  "symbol": "?insert@?$vector@VCommandPairClass@@V?$allocator@VCommandPairClass@@@std@@@std@@QAEXPAVCommandPairClass@@IABU3@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SlashCommandStruct",
+  "kind": "function",
+  "replaces": "?insert@?$vector@USlashCommandStruct@@V?$allocator@USlashCommandStruct@@@std@@@std@@QAEXPAUSlashCommandStruct@@IABU3@@Z"
+ },
+ {
+  "address": "0x57D070",
+  "symbol": "?copy@std@@YAPAVCommandPairClass@@PAU2@00@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SlashCommandStruct",
+  "kind": "function",
+  "replaces": "?copy@std@@YAPAUSlashCommandStruct@@PAU2@00@Z"
+ },
+ {
+  "address": "0x57D340",
+  "symbol": "?_Construct@std@@YAXPAVCommandPairClass@@ABU2@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was SlashCommandStruct",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAUSlashCommandStruct@@ABU2@@Z"
  }
 ]

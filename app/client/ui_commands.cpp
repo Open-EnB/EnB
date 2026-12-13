@@ -142,7 +142,7 @@ void CommandsInterface::Load_Commands()
 			if (ini.Find_Section(section) == NULL) {
 				return;
 			}
-			SlashCommandStruct command;
+			CommandPairClass command;	// NAME 2 builder
 			StringClass value;
 			ini.Get_String(value, section, "Command", "Undefined");
 			if ((const char *)value != NULL) {
@@ -230,8 +230,8 @@ void CommandsInterface::Process_Selection(int row)	// NAME 5 thunk confirmed; wa
 **	thunks 0x57D520 / 0x57D530 (the second and third tables' deleting destructor) last; ui_combobox.cpp's thunks
 **	0x57BAB0 / 0x57BAC0 before it, the next object's PermStringInit initialiser 0x57D540 after (the function
 **	records start it at 0x57D530, size 0x165: the thunk and the initialiser as one). 0x57CC00 (the vector's destructor, the
-**	constructor's unwind), 0x57CC50, 0x57CC90, 0x57D070, 0x57D340 are the std::vector<SlashCommandStruct> instances
-**	its code makes; 0x57C820 SlashCommandStruct's destructor.
+**	constructor's unwind), 0x57CC50, 0x57CC90, 0x57D070, 0x57D340 are the std::vector<CommandPairClass> instances
+**	its code makes; 0x57C820 CommandPairClass's destructor.
 **	Forms the bytes settle (appfile.py match, every function exact): clear() in the destructor and in 0x57C480 (an
 **	explicit erase inlines std::copy, the client calls 0x57D070 from 0x57C480); 0x57C480's loop body in its own block
 **	with the index counted after it (the entry's strings freed before the increment), the index declared before the

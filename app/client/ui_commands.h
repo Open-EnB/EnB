@@ -15,9 +15,9 @@ class GadgetSlider;
 class UIViewClass;
 
 // One entry of slash_commands.ini (0x20 bytes: a section 'SLASH-%03d', its keys 'Command' and 'Desc'; destructor 0x57C820)
-struct SlashCommandStruct  // NAME 1: neutral, after the file it is read from
-{
-	SlashCommandStruct() : Command(""), Desc("") {}		// (0x57C480 builds each with two empty strings)
+class CommandPairClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 4 of 6 slots (all-slot search, 2.6e7 names), 6e-6 expected false; was SlashCommandStruct
+{ public:
+	CommandPairClass() : Command(""), Desc("") {}		// (0x57C480 builds each with two empty strings)  // NAME 2 builder
 	std::string Command;								// +0x00 (the key 'Command', default 'Undefined')  // NAME 3 agree qwen+sonnet: the ini key
 	std::string Desc;									// +0x10 (the key 'Desc', default 'No Description available')  // NAME 2 builder: the ini key
 };
@@ -49,7 +49,7 @@ public:
 	GadgetClass *Buttons[2];							// +0xAC 'exit', 'add'  // NAME 3 agree qwen+sonnet: what they are
 	GadgetClass *Rows[7];								// +0xB4 'name00'-'name06' (ids 4-10)  // NAME 2: what they are
 	RefCountPtr<FontSys> RowFonts[7];						// +0xD0 the rows' font styles 'name%02d_tsi29a'  // NAME 3 agree qwen+sonnet; was Texts: what they are
-	std::vector<SlashCommandStruct> Commands;			// +0xEC (slash_commands.ini's entries)  // NAME 3 agree qwen+sonnet: what it holds
+	std::vector<CommandPairClass> Commands;			// +0xEC (slash_commands.ini's entries)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif // UI_COMMANDS_H

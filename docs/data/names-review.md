@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4976 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4977 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5993 | 25 |
-| 2 | one namer's description of what it is or does | 14431 | 2923 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16150 | 4177 |
+| 2 | one namer's description of what it is or does | 14433 | 2923 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16149 | 4176 |
 
 ## For review (score 3 and below)
 
@@ -7841,7 +7841,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `font` | `app/client/ui_commands.cpp:220` | neutral (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_commands.cpp:222` | untagged neutral name |
 | 1 | `ui_commands.h` | `app/client/ui_commands.h:5` | provisional header name |
-| 1 | `SlashCommandStruct` | `app/client/ui_commands.h:18` | neutral, after the file it is read from |
 | 1 | `key` | `app/client/ui_commands.h:36` | InterfaceMemberClass's |
 | 1 | `view` | `app/client/ui_commands.h:37` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_commands.h:37` | neutral: parameter of Change_View |
@@ -21945,6 +21944,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Rows` | `app/client/ui_combobox.h:106` | what they are |
 | 2 | `ArrowHidden` | `app/client/ui_combobox.h:108` | what Hide_Arrow sets |
 | 2 | `CommandsButtonNames` | `app/client/ui_commands.cpp:21` | builder: what it holds; was Unknown_B7E4D4 |
+| 2 | `command` | `app/client/ui_commands.cpp:145` | builder |
+| 2 | `CommandPairClass` | `app/client/ui_commands.h:20` | builder |
 | 2 | `Desc` | `app/client/ui_commands.h:22` | builder: the ini key |
 | 2 | `client` | `app/client/ui_commands.h:30` | builder: parameter of CommandsInterface |
 | 2 | `Activate` | `app/client/ui_commands.h:33` | d24: override of the NAME 5 virtual |
@@ -36608,7 +36609,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2708 |
+| thunk confirmed | 2709 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
