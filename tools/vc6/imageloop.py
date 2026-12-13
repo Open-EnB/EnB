@@ -9,9 +9,10 @@
    stage 1 with the objects of a built checkout of the branch build/2004-02-05);
 3. `tools/re/imagediff.py --exact --ours DIR/programs/client-exact/client-exact.exe --out .work/imageloop/<T>`.
 
-Then one summary: seconds per step, our .text vsize and section starts against the client's, raw and masked equal
-bytes, equal bytes per section (with the change against the previous run of the same --tag), and with --anchors a
-met / missed line per anchor. ENB_VC6_LOCAL=1 is set for the children (workstation only). Logs:
+Then one summary: seconds per step, our .text vsize and section starts against the client's, raw, masked and
+no-thunk (without lane A, D318) equal bytes, with --stage1 whether stage 2 was an incremental link, equal bytes
+per section (with the change against the previous run of the same --tag), and with --anchors a met / missed line
+per anchor. ENB_VC6_LOCAL=1 is set for the children (workstation only). Logs:
 .work/log/imageloop-<T>-{build,link,imagediff}.log. Exit 0 when every step ran (anchors missed or not), 1 when one failed.
 
 Anchors file: one per line, `ADDRESS NAME` (a linker name of our client-exact.map, exact; else the one map name
@@ -94,6 +95,25 @@ def check_anchors(anchors, exe, mapfile):
     return met, lines
 
 
+def figure_lines(s, prev):
+    """The raw, masked and no-thunk lines of an imagediff summary, each with its change against PREV's (a summary,
+    or None; one from before the no-thunk figure has none for it), and the two-stage link's outcome."""
+    link = s.get('link')
+    full = ' [stage 2 a FULL link]' if link and link['stage2'] == 'full' else ''
+
+    def line(name, now, old):
+        delta = '' if old is None else f" ({now['equal_bytes'] - old['equal_bytes']:+,})"
+        return (f"{name:8s} {now['equal_bytes']:,} of {now['client_bytes']:,} equal ({now['percent']:.4f} %)"
+                f"{delta}{full}")
+
+    out = [line('raw', s, prev), line('masked', s['masked'], (prev or {}).get('masked')),
+           line('no-thunk', s['nothunk'], (prev or {}).get('nothunk'))]
+    if link:
+        out.append('link     two-stage, stage 2 ' + (f"a FULL link, not an incremental update: {link['why']}"
+                                                    if full else 'incremental'))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--lib', action='append', help='libraries to build (default app)')
@@ -149,13 +169,7 @@ def main():
         return 1
     print('seconds  ' + ', '.join(f'{k} {v:.1f}' for k, v in times.items()) + f'; total {sum(times.values()):.1f}')
 
-    def d(new, key):
-        return '' if prev is None else f' ({new - key(prev):+,})'
-    m = s['masked']
-    print(f"raw      {s['equal_bytes']:,} of {s['client_bytes']:,} equal ({s['percent']:.4f} %)"
-          + d(s['equal_bytes'], lambda p: p['equal_bytes']))
-    print(f"masked   {m['equal_bytes']:,} of {m['client_bytes']:,} equal ({m['percent']:.4f} %)"
-          + d(m['equal_bytes'], lambda p: p['masked']['equal_bytes']))
+    print('\n'.join(figure_lines(s, prev)))
     psec = {x['name']: x for x in (prev or {}).get('sections', [])}
     print('section  client VA  ours VA    client vsize  ours vsize   equal bytes')
     for x in s['sections']:

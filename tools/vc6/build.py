@@ -60,6 +60,8 @@ import importer as I  # noqa: E402
 import vc6  # noqa: E402
 import rootguard  # noqa: E402
 import incbuild  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(HERE), 're'))
+import imagediff  # noqa: E402
 
 ORDER = I.LIBS + list(I.APP_LIBS)
 BS = chr(92)
@@ -1137,7 +1139,7 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     os.remove(tar)
     if pairs and os.path.exists(os.path.join(dst, name + '.exe')):
         log2 = open(os.path.join(dst, 'link.log'), encoding='latin-1').read()
-        kind = 'a FULL link (the .ilk was not used)' if 'full link' in log2.lower() else 'incremental'
+        kind = 'a FULL link (the .ilk was not used)' if imagediff.full_link(log2) else 'incremental'
         print(f'{name}: two-stage link, stage 1 with {len(pairs)} object(s) of {stage1} '
               f'({", ".join(os.path.basename(f) for _, f in pairs[:6])}); stage 2 {kind}')
     if exact and os.path.exists(os.path.join(dst, 'mss32_long.lib')):

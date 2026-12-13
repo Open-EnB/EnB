@@ -10,8 +10,9 @@ Compares our exact image (default build/programs/client-exact/client-exact.exe, 
   2. per function of symbols.json (.text), the unequal bytes outside thunk references: a body that differs or one
      displaced by an order or size difference before it in its object (a displaced body counts whole);
   3. the rest per section (.rdata, .data, .idata, .reloc).
-Unlike imagediff.py's masked figure this is raw (the 11 Net-7 URL ranges of .data count when --client is the
-Net-7-era image; the default is EA's client, D312). --tsv writes every function with residue (residue, size,
+Lane A here is lanes.py's (imagediff.py's figure without it takes the same bytes). Unlike imagediff.py's masked
+figure this is raw (the 11 Net-7 URL ranges of .data count when --client is the Net-7-era image; the default is
+EA's client, D312). --tsv writes every function with residue (residue, size,
 address, the residue's bytes inside absolute address operands (base-relocated dwords: data or code placed at
 another address, not a code difference), name), worst first. No VM.
 """
@@ -19,18 +20,16 @@ import argparse
 import bisect
 import json
 import os
-import struct
 import sys
 
 import pefile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from lanes import REGIONS, THUNKS, thunk_refs  # noqa: E402  (lane A, shared with imagediff.py)
+
 REPO = os.path.dirname(os.path.dirname(HERE))
 EA_CLIENT = r'C:\EnBDevelopment\ClientPOC_EA\release\client.exe'
-THUNKS = (0x401000, 0x419650)
-REGIONS = [('app code', 0x419650, 0x8C1B64), ('libraries', 0x8C1B64, 0xA420AC),
-           ('.text tail (CRT asm, EH funclets)', 0xA420AC, 0xAE7000), ('.rdata', 0xAE7000, 0xB6C000),
-           ('.data', 0xB6C000, 0xC43000), ('.idata', 0xC43000, 0xC47000), ('.reloc', 0xC49000, 0xCA6000)]
 
 
 def image(path):
@@ -47,21 +46,6 @@ def relocated(path):
         for e in block.entries:
             if e.type == 3:
                 out.update(range(e.rva, e.rva + 4))
-    return out
-
-
-def thunk_refs(c, base, lo, hi):
-    """Offsets (into the image) of bytes that hold a reference into the thunk table in the client."""
-    t0, t1 = THUNKS
-    out = set()
-    for i in range(lo - base, hi - base - 4):
-        if c[i] in (0xE8, 0xE9):
-            t = base + i + 5 + struct.unpack_from('<i', c, i + 1)[0]
-            if t0 <= t < t1:
-                out.update(range(i + 1, i + 5))
-                continue
-        if t0 <= struct.unpack_from('<I', c, i)[0] < t1:
-            out.update(range(i, i + 4))
     return out
 
 

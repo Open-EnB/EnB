@@ -5,6 +5,13 @@ the Net-7-era install (the tools' default) and EA's shipped client. Net-7 change
 `.data`; the code, headers, `.rdata` and `.rsrc` are the same bytes, so every address in these docs holds in both.
 A comparison that reaches those strings (imagediff) masks them, so its result is the same for either.
 
+`imagediff.py` prints two masked figures. **masked** leaves out what no build can give: those URL strings and the
+three link time stamps (D286). **no-thunk** (D318) is masked and also without **lane A**, from the equal bytes and
+from the total: the thunk table with its int3 reserve (0x401000-0x429630) and every byte of a reference into it
+(a rel32 call / jmp operand, a vtable slot, an EH / unwind pointer; `tools/re/lanes.py`, the split
+`imageresidue.py` prints; 588,161 bytes, the same from either client). Lane A waits on the function names (§5.11),
+so no-thunk measures the rest of the build. Quote it by its name, never as the image's figure.
+
 | | |
 |---|---|
 | Path | `C:\Program Files (x86)\EA GAMES\Earth & Beyond\release\client.exe` (Net-7-era install); `C:\EnBDevelopment\ClientPOC_EA\release\client.exe` (EA's) |
