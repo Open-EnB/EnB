@@ -46,7 +46,7 @@ inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) { dest |= bi
 class DynamicWindowElement : public RefCountClass  // NAME 5 thunk confirmed
 {
 public:
-	virtual ~DynamicWindowElement() {}														// +0x04
+	// +0x04: the destructor, implicit (RefCountClass's is virtual): the client emits its ??_G behind the derived classes' (0x51B370 after 0x51B340)
 	virtual void Set_Min_Size(const Vector2 &min_size) = 0;									// +0x08  // NAME 1 [Set_Min_Size, min_size]: 0x5168F0's 'contents_min_size'
 	virtual void Set_Flags(unsigned int flags) = 0;												// +0x0C  // NAME 1 [Set_Flags, flags]: ORs into +0x3C
 	virtual void Clear_Flags(unsigned int flags) = 0;											// +0x10  // NAME 1 [Clear_Flags, flags]: clears bits of +0x3C
