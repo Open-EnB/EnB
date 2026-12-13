@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 14099 | 2928 |
+| 2 | one namer's description of what it is or does | 14104 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4191 |
 
 ## For review (score 3 and below)
@@ -5114,9 +5114,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_749020` | `app/client/sclient.cpp:3050` | untagged neutral name |
 | 1 | `object` | `app/client/sclient.cpp:3204` | neutral |
 | 1 | `env` | `app/client/sclient.cpp:3205` | neutral |
-| 1 | `Unknown_749590` | `app/client/sclient.cpp:3247` | untagged neutral name |
-| 1 | `Unknown_878D90` | `app/client/sclient.cpp:3282` | untagged neutral name |
-| 1 | `Unknown_5658B0` | `app/client/sclient.cpp:3287` | untagged neutral name |
+| 1 | `Unknown_749590` | `app/client/sclient.cpp:3246` | untagged neutral name |
+| 1 | `Unknown_878D90` | `app/client/sclient.cpp:3283` | untagged neutral name |
+| 1 | `Unknown_5658B0` | `app/client/sclient.cpp:3288` | untagged neutral name |
 | 1 | `Unknown_749A70` | `app/client/sclient.cpp:3298` | untagged neutral name |
 | 1 | `Unknown1D8` | `app/client/sclient.cpp:3310` | untagged neutral name |
 | 1 | `Unknown_567540` | `app/client/sclient.cpp:3326` | untagged neutral name |
@@ -17297,7 +17297,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientTurretClass::ClientTurretClass` | `app/client/co_subtypes.cpp:8` | builder |
 | 2 | `ClientTurretClass::~ClientTurretClass` | `app/client/co_subtypes.cpp:20` | builder |
 | 2 | `owner` | `app/client/co_subtypes.cpp:40` | builder |
-| 2 | `dir` | `app/client/co_subtypes.cpp:82` | builder: the unit direction to the target in the bone's frame |
+| 2 | `dir` | `app/client/co_subtypes.cpp:82` | builder: direction to the target in the bone's frame |
+| 2 | `z_axis` | `app/client/co_subtypes.cpp:85` | builder: up axis of the aim matrix |
 | 2 | `As_Dynamic_Object` | `app/client/co_subtypes.h:27` | builder |
 | 2 | `ClientSurfaceObjectClass` | `app/client/co_subtypes.h:56` | builder: parameter of client |
 | 2 | `ClientSurfaceObjectClass` | `app/client/co_subtypes.h:57` | builder: +0x00 0x70E380 (scalar deleting 0x70E350; thunks 0x70E580, 0x70E590) |
@@ -18027,6 +18028,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `found` | `app/client/extrap.cpp:1689` | builder |
 | 2 | `offset` | `app/client/extrap.cpp:1713` | builder: from the orbit point to the centre |
 | 2 | `tangent` | `app/client/extrap.cpp:1716` | builder; was v |
+| 2 | `speed` | `app/client/extrap.cpp:1826` | builder: tractor speed before scaling to one tick |
+| 2 | `decay` | `app/client/extrap.cpp:1829` | builder: imparted decay before scaling to one tick |
 | 2 | `Negate_Float` | `app/client/extrap.cpp:1858` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `transform` | `app/client/extrap.cpp:1940` | builder: the leader's transform |
 | 2 | `move` | `app/client/extrap.cpp:1961` | builder: the leader's velocity |
@@ -20278,6 +20281,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CampCommands` | `app/client/sclient.cpp:2504` | the command 0x74ABC0 refuses (client .data 0xB98138, one entry: 244 + 244/5 up to the literals) |
 | 2 | `red` | `app/client/sclient.cpp:2903` | builder |
 | 2 | `Unknown_Player_Avatar` | `app/client/sclient.cpp:3201` | what it does (the callers pass Get_Avatar_ID()) |
+| 2 | `tell_compare` | `app/client/sclient.cpp:3249` | builder: result of comparing the long command |
+| 2 | `rest` | `app/client/sclient.cpp:3268` | builder: name and message after the command |
 | 2 | `packet` | `app/client/sclient.cpp:3417` | builder |
 | 2 | `reason` | `app/client/sclient.cpp:3442` | builder |
 | 2 | `quit` | `app/client/sclient.cpp:3443` | builder |
