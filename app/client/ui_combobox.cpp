@@ -69,7 +69,7 @@ ComboboxTextGadget::~ComboboxTextGadget()  // NAME 2 builder
 	RObj = NULL;
 }
 
-// NOT EXACT: shape (3 rows: the client adds pos.Y onto the height left on the FPU stack, ours loads pos.Y and pops the height after)
+
 // 0x578350
 void ComboboxTextGadget::Init()
 {
@@ -79,9 +79,9 @@ void ComboboxTextGadget::Init()
 	Mesh->Peek_Object()->Add_Sub_Object_To_Bone(Text, Bone);
 	Unknown_497240(Mesh->Peek_Object(), false);
 	Vector3 pos = Text->Get_Position();
-	float height = Text->Get_Bounding_Box().Extent.Y;
+	AABoxClass box = Text->Get_Bounding_Box();  // NAME 2 builder
 	Text->Unknown4E4 = false;
-	Text->Unknown_6D88F0((int)pos.X, (int)(height + pos.Y), (int)(Width + pos.X), (int)(pos.Y - height));
+	Text->Unknown_6D88F0((int)pos.X, (int)(pos.Y + box.Extent.Y), (int)(Width + pos.X), (int)(pos.Y - box.Extent.Y));
 }
 
 // 0x578490: the pointer (0..1 across the screen) in the 640 x 480 layout the text sits in
