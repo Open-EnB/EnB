@@ -1,0 +1,45 @@
+{
+  "address": "0x5D4890",
+  "basis": "Each patch below applies independently to the submitted source for claim #570. VC6 SP4 app build. Raw rows ignore relocations. Masked rows also ignore stack offsets.",
+  "sha256": {
+    "app/client/ui_petition_entry.cpp": "e18da0c4c05a44d0d688a0674d38e8d14660fdc0c161828ffa4cfe56422f59c8"
+  },
+  "controls": [
+    {
+      "test": "Drop the named details editor.",
+      "raw": 53,
+      "masked": 53,
+      "edits": [
+        {
+          "file": "app/client/ui_petition_entry.cpp",
+          "sha256": "ca3613ddfa0a23d61ee4ed1626112e64e3fc1fd73ddf6d3456e9a902c45c8ba5",
+          "patch": "--- a/app/client/ui_petition_entry.cpp\n+++ b/app/client/ui_petition_entry.cpp\n@@ -59,6 +59,6 @@\n \t\tGadgetClass::Set_Tooltip(DetailsEditor, \"UI_PETITION_ENTRY\", \"DETAILS\");\n \t\tSpaceClientClass *space_client = Client->As_Space_Client();\t// NAME 2 builder: the client assigned to the petition editor\n-\t\tTextEditorGadget *details_editor = DetailsEditor;\t// NAME 2 builder: the DETAILS gadget\n-\t\tdetails_editor->Client = space_client;\n+\t\tDetailsEditor->Client = space_client;\n+\n \t\tRefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(\"Entry_Field00\"));\n \t\tSubjectEditor = new FontSysEditGadget(this, 0xFA, \"SUBJECT_EDIT_hsi02a\", entry.Peek(), Unknown_B08CB0, 0);\n"
+        }
+      ]
+    },
+    {
+      "test": "Load DetailsEditor before calling As_Space_Client. Order diagnostic only.",
+      "raw": 15,
+      "masked": 13,
+      "edits": [
+        {
+          "file": "app/client/ui_petition_entry.cpp",
+          "sha256": "641eba09cdfbf2d9dd2bed25914fb3eecbea183296aae6be106059b5d3d81917",
+          "patch": "--- a/app/client/ui_petition_entry.cpp\n+++ b/app/client/ui_petition_entry.cpp\n@@ -58,7 +58,7 @@\n \t\tDetailsEditor = new TextEditorGadget(this, message, \"UI_PETITION_STUCK_EDIT_FONT\", Slider, 0x400, \"Click here and enter description of problem, then press Submit to send...\");\n \t\tGadgetClass::Set_Tooltip(DetailsEditor, \"UI_PETITION_ENTRY\", \"DETAILS\");\n-\t\tSpaceClientClass *space_client = Client->As_Space_Client();\t// NAME 2 builder: the client assigned to the petition editor\n \t\tTextEditorGadget *details_editor = DetailsEditor;\t// NAME 2 builder: the DETAILS gadget\n-\t\tdetails_editor->Client = space_client;\n+\t\tdetails_editor->Client = Client->As_Space_Client();\n+\n \t\tRefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(\"Entry_Field00\"));\n \t\tSubjectEditor = new FontSysEditGadget(this, 0xFA, \"SUBJECT_EDIT_hsi02a\", entry.Peek(), Unknown_B08CB0, 0);\n"
+        }
+      ]
+    },
+    {
+      "test": "Use Get_View() for the slider.",
+      "raw": 23,
+      "masked": 23,
+      "edits": [
+        {
+          "file": "app/client/ui_petition_entry.cpp",
+          "sha256": "510f2305cc1674b1c708f7cd614385c06cac79537b721150806bfdb25800a252",
+          "patch": "--- a/app/client/ui_petition_entry.cpp\n+++ b/app/client/ui_petition_entry.cpp\n@@ -67,5 +67,5 @@\n \t\tSubjectEditor->Set_Unknown58(0.95f);\n \n-\t\tUnknown64.Unknown_6870E0(Slider, 7, View, 1, 1);\n+\t\tUnknown64.Unknown_6870E0(Slider, 7, Get_View(), 1, 1);\n \t\tUnknown64.Unknown_6870E0(DetailsEditor, 6, View, 1, 1);\n \t\tUnknown64.Unknown_6870E0(SubjectEditor, 8, View, 1, 1);\n"
+        }
+      ]
+    }
+  ]
+}
