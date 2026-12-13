@@ -100,6 +100,8 @@ class Classify(unittest.TestCase):
         self.assertEqual([r[2] for r in moved], ['moved'])
         kept = W.split_moved(rows, [(TEXT, '?f@@YAXXZ')], [(TEXT, '?f@@YAXXZ', 'x.obj')])
         self.assertEqual([r[2] for r in kept], ['code'])
+        shifted = W.split_moved(rows, [(TEXT, '?f@@YAXXZ')], [(TEXT - 0x10, '?f@@YAXXZ', 'x.obj')])
+        self.assertEqual([r[2] for r in shifted], ['moved'])
 
 
 class Levels(unittest.TestCase):

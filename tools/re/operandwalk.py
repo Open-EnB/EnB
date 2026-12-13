@@ -9,8 +9,8 @@ library region. Each unequal byte gets one class:
   abs <section>    inside a 4-byte fixup of the client's .reloc (target = the client's dword; .bss is .data past
                    its file-backed bytes); `level` = our dword - the client's
   rel32 <region>   inside the rel32 of a call / jmp / jcc decoded from the containing function's start
-  moved            any byte in a client function whose address holds another function in our map (by name): the
-                   function sits elsewhere in its object (any class: its operands move with it)
+  moved            any byte in a client function whose bytes our map gives to another function, or to the same one at
+                   another start: the function sits elsewhere in its object (any class: its operands move with it)
   code             a client fixup our image lacks, or any other byte of a decoded instruction (an immediate, a displacement, an opcode: a body that is
                    not exact, or a fixup we lack)
   fill             outside every decoded instruction (alignment fill, data in code without a fixup)
@@ -182,7 +182,8 @@ def capstone_decoder():
 
 
 def split_moved(rows, client_functions, our_map):
-    """Rows inside a client function whose address holds another function in our map (by mangled name) become
+    """Rows inside a client function whose bytes our map gives to another function (by mangled name) or to the same
+    one at another start become
     `moved`: a function emitted at another place in its object, not an operand or a body difference."""
     cf = sorted(client_functions)
     ck = [v for v, _ in cf]
@@ -192,7 +193,7 @@ def split_moved(rows, client_functions, our_map):
     for va, n, cls, tc, level in rows:
         i = bisect.bisect_right(ck, va) - 1
         j = bisect.bisect_right(ok, va) - 1
-        if i >= 0 and j >= 0 and cf[i][1] != om[j][1]:
+        if i >= 0 and j >= 0 and (cf[i][1] != om[j][1] or cf[i][0] != om[j][0]):
             cls, tc, level = 'moved', None, None
         out.append((va, n, cls, tc, level))
     return out
