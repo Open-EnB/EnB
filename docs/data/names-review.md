@@ -8425,10 +8425,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_690D20` | `app/client/ui_inv.cpp:399` | untagged neutral name |
 | 1 | `Unknown_59FE10` | `app/client/ui_inv.cpp:407` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_98` | `app/client/ui_inv.cpp:471` | neutral |
-| 1 | `down` | `app/client/ui_inv.cpp:473` | neutral: bit 12 of the event's Flags (kernel.h calls the bit Up) |
-| 1 | `Unknown1C` | `app/client/ui_inv.cpp:477` | untagged neutral name |
-| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:496` | untagged neutral name |
-| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:500` | untagged neutral name |
+| 1 | `Unknown1C` | `app/client/ui_inv.cpp:478` | untagged neutral name |
+| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:497` | untagged neutral name |
+| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:501` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_5A00C0` | `app/client/ui_inv.cpp:541` | neutral |
 | 1 | `InventoryInterface::Unknown_5A03B0` | `app/client/ui_inv.cpp:600` | neutral |
 | 1 | `InventoryInterface::Unknown_5A0450` | `app/client/ui_inv.cpp:627` | neutral |
@@ -8436,6 +8435,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `InventoryInterface::Unknown_5A05B0` | `app/client/ui_inv.cpp:651` | neutral |
 | 1 | `Unknown_44` | `app/client/ui_inv.cpp:653` | untagged neutral name |
 | 1 | `Unknown_685500` | `app/client/ui_inv.cpp:670` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/ui_inv.cpp:679` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/ui_inv.cpp:762` | untagged neutral name |
 | 1 | `Unknown1298` | `app/client/ui_inv.cpp:810` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/ui_inv.cpp:810` | untagged neutral name |
@@ -22215,12 +22215,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `kind` | `app/client/ui_inv.cpp:127` | builder: parameter of InventoryInterface::InventoryInterface |
 | 2 | `item` | `app/client/ui_inv.cpp:336` | builder: the slot's item template |
 | 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
-| 2 | `button` | `app/client/ui_inv.cpp:474` | builder: a right-button event (any RIGHT* flag) |
-| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries |
-| 2 | `inventory` | `app/client/ui_inv.cpp:488` | builder: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries |
+| 2 | `flags` | `app/client/ui_inv.cpp:473` | builder: the event flags at +0x02 |
+| 2 | `up` | `app/client/ui_inv.cpp:474` | builder: bit 12, KernelEventClass::Up |
+| 2 | `button` | `app/client/ui_inv.cpp:475` | builder: a right-button event (any RIGHT* flag) |
+| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship ID for the use packet |
 | 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
 | 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
+| 2 | `mouse` | `app/client/ui_inv.cpp:679` | builder: the view's software mouse |
 | 2 | `InventoryInterface::Handle_Drop` | `app/client/ui_inv.cpp:741` | builder |
 | 2 | `slot_gadget` | `app/client/ui_inv.cpp:741` | builder: parameter of InventoryInterface::Handle_Drop |
 | 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
