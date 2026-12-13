@@ -1,0 +1,140 @@
+{
+  "base": "75c57c2fbfcd65db7d7a5d96c9476c29413647f1",
+  "file": "app/client/starmap_pip.cpp",
+  "base_sha256": "8c850327f23f119c9a392c586816234afa9e6c0bdc25e280a08c057637f08329",
+  "address": "0x7c0440",
+  "counts": {
+    "launches": 43,
+    "successful": 42,
+    "failed": 1,
+    "distinct_sources": 35,
+    "compiled_changed_forms": 31,
+    "unchanged": 1,
+    "repeat_source": 8,
+    "format_or_comment": 2,
+    "code_groups": 8,
+    "raw_groups": 8,
+    "masked_groups": 8,
+    "passive_recompilations": 5,
+    "guard_failures": 0,
+    "changed_semantics_diagnostics": 5,
+    "launch_failures": 0,
+    "fresh_control_repeats": 7,
+    "exact_body_token_forms": 1
+  },
+  "method": "Each selected patch applies independently to the stated revision with git apply. Source hashes cover the complete file. Trial totals include all launches, with fresh replays counted in repeats. Changed forms count distinct compiled token streams after removing comments and whitespace. Code groups use the object body through the last return, before relocation. Raw and masked groups use explain.py normalization. Passive trace compiles are counted separately and reproduced the normal objects apart from the COFF timestamp. Lane setup checks and final preflight are separate.",
+  "findings": [
+    "Claim #595, VC6 SP4. §3.1.2 separate exits and arm order (lines 972–981). Save Unknown60 before the conditional Find_Object call. Test the saved ID for the zero store and the returned pointer for Set_Center. The exits at 0x7C0496 and 0x7C0567 both reach 0x7C0586 in place of 0x7C059F. Raw rows drop from 2 to 0. A guard leaves 13 and && with a saved ID leaves 2.",
+    "The client tests +0x60 at 0x7C055A and stores zero at 0x7C059C only on the zero arm. A lookup returning NULL runs neither the store nor Set_Center. Saving the ID avoids a second member read after the call.",
+    "The base placed a jump after Set_Center. Passive VC6 traces at 0x10726A33 show a duplicated exit at the jump. With the saved ID ternary, Set_Center falls through to the shared return and the other return follows the zero store. The named Layer survives through MouseTarget->Set as before. The FAIL_IF text, line and target and the Layer cleanup match.",
+    "The five forms using the member again could observe a changed ID and are diagnostics. The member ternary leaves 17 rows. One goto variant failed with C2362 because it skipped the object pointer initialization.",
+    "Both investigation lanes are included. The p- prefix marks inputs compiled in the other lane. One trace script failed on import and one caught no decisions. All five trace runs emitted the same objects as ordinary compiles apart from timestamps."
+  ],
+  "proof": {
+    "body_length": 369,
+    "fixed": 305,
+    "instructions": 106,
+    "branches": 8,
+    "states": 1,
+    "frame": "0x3c",
+    "before": 69,
+    "after": 70,
+    "full_relocated_equal": true,
+    "source_sha": "0bafede2818276b6ca14d668d02f15bd2c2ccac5ba29be19703323756ff194d2",
+    "calls": 10,
+    "relocations": 16
+  },
+  "inputs": {
+    "master": {
+      "source_sha256": "8c850327f23f119c9a392c586816234afa9e6c0bdc25e280a08c057637f08329",
+      "token_sha256": "7417de0114cc1e2156f24353dab67a448893b04140dde6a8b1cc6e086d404764",
+      "patch": "",
+      "object_sha256": "55ff218340dc2f936ee7c6879234617365f99d4ca635ea57eb992fd086cd553d",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "21fe3a8ea62d3476b4cce187bd0824a0800a0fb9d82114ee2a03a007776d4f4e",
+      "raw_sha256": "31d1f0533b61b1a8b1515260f20fa4650f7d3da6521e25b8d858e673ba996677",
+      "masked_sha256": "5a4b3d58e22b3bc1bc8196847e7f7bc24bafeb3d57bea3698e49fe4a89efd4f6",
+      "frame": "0x3c"
+    },
+    "p-guard": {
+      "source_sha256": "54fa45504fe94341e916f027e19924cf3620203a73c2e8f9d02413e8b6f75faa",
+      "token_sha256": "30c77800ca79cf64e3a3247789a03b3acf91cd2c7e01b81c5de415dae7ee43a5",
+      "patch": "--- a/app/client/starmap_pip.cpp\n+++ b/app/client/starmap_pip.cpp\n@@ -297,14 +297,14 @@\n \t\tLayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;\n \t\tMouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);\n \t}\n-\tif (Unknown60) {\n-\t\tClientObjectClass *co = Client->Find_Object(Unknown60);\n-\t\tif (co) {\n-\t\t\tVector3 pos = co->Unknown_24();\n-\t\t\tSet_Center(pos.X, pos.Y);\n-\t\t}\n-\t} else {\n+\tif (!Unknown60) {\n \t\tUnknown60 = 0;\n+\t\treturn;\n+\t}\n+\tClientObjectClass *co = Client->Find_Object(Unknown60);\n+\tif (co) {\n+\t\tVector3 pos = co->Unknown_24();\n+\t\tSet_Center(pos.X, pos.Y);\n \t}\n }\n \n",
+      "object_sha256": "2168aa9f5947ec07e02bfbf2b407adb13387041b15c6a5b079a0668322b8f08a",
+      "raw_rows": 13,
+      "masked_rows": 13,
+      "code_sha256": "2dac102d6ac8b796a2a5a4b728ae26e0e9bc27439889d9cfeda948c83363ebd0",
+      "raw_sha256": "b2a857ef8a42520ed34382ee4812ae5cc850472af49b4baffe633e6ac9a3ed8f",
+      "masked_sha256": "1d722c75fcc62f643a30e2d96775aa3c5ecbb74bc3bece814ab02e4850f15da0",
+      "frame": "0x3c"
+    },
+    "p-clearlab": {
+      "source_sha256": "8512d34f2deadf5287f3be6606fc947eb145a2054d81182014dc16d4d12b76f1",
+      "token_sha256": "5960bbda0180c9f1ee5e8b0148dcfad25cf9de7fc8a4b97b09e4905d621bff5b",
+      "patch": "--- a/app/client/starmap_pip.cpp\n+++ b/app/client/starmap_pip.cpp\n@@ -297,15 +297,15 @@\n \t\tLayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;\n \t\tMouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);\n \t}\n-\tif (Unknown60) {\n-\t\tClientObjectClass *co = Client->Find_Object(Unknown60);\n-\t\tif (co) {\n-\t\t\tVector3 pos = co->Unknown_24();\n-\t\t\tSet_Center(pos.X, pos.Y);\n-\t\t}\n-\t} else {\n-\t\tUnknown60 = 0;\n-\t}\n+\tif (!Unknown60) goto clear;\n+\tClientObjectClass *co = Client->Find_Object(Unknown60);\n+\tif (co) {\n+\t\tVector3 pos = co->Unknown_24();\n+\t\tSet_Center(pos.X, pos.Y);\n+\t}\n+\treturn;\n+clear:\n+\tUnknown60 = 0;\n }\n \n \n",
+      "error": "C2362"
+    },
+    "p-afterthen": {
+      "source_sha256": "f12f6eb2948ab9d22f9c61a653217107775810a38eb9d8131affb39c929af925",
+      "token_sha256": "072bb40409ab629e8f71280c9e4d8d6a817ac340d1cae5c3fe0658c117d75f55",
+      "patch": "--- a/app/client/starmap_pip.cpp\n+++ b/app/client/starmap_pip.cpp\n@@ -303,9 +303,9 @@\n \t\t\tVector3 pos = co->Unknown_24();\n \t\t\tSet_Center(pos.X, pos.Y);\n \t\t}\n-\t} else {\n-\t\tUnknown60 = 0;\n-\t}\n+\t\treturn;\n+\t}\n+\tUnknown60 = 0;\n }\n \n \n",
+      "object_sha256": "6f98bc03d2eab6c7d5c418416f746ddf32292175a08747a4cd52d67598b406a7",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "21fe3a8ea62d3476b4cce187bd0824a0800a0fb9d82114ee2a03a007776d4f4e",
+      "raw_sha256": "31d1f0533b61b1a8b1515260f20fa4650f7d3da6521e25b8d858e673ba996677",
+      "masked_sha256": "5a4b3d58e22b3bc1bc8196847e7f7bc24bafeb3d57bea3698e49fe4a89efd4f6",
+      "frame": "0x3c"
+    },
+    "p-idand": {
+      "source_sha256": "597bf8e6b3d762e935fb2be8e72a7d81bed2d554fcd4687b144c4a92bb0f8fe1",
+      "token_sha256": "441a9d3c6fb2ed3caa6185672f77a7a55013c0bde4410b8a4f7de09b7c6f5a53",
+      "patch": "--- a/app/client/starmap_pip.cpp\n+++ b/app/client/starmap_pip.cpp\n@@ -297,16 +297,16 @@\n \t\tLayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;\n \t\tMouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);\n \t}\n-\tif (Unknown60) {\n-\t\tClientObjectClass *co = Client->Find_Object(Unknown60);\n-\t\tif (co) {\n-\t\t\tVector3 pos = co->Unknown_24();\n-\t\t\tSet_Center(pos.X, pos.Y);\n-\t\t}\n+\tunsigned int id = Unknown60;\n+\tClientObjectClass *co;\n+\tif (id && (co = Client->Find_Object(id)) != NULL) {\n+\t\tVector3 pos = co->Unknown_24();\n+\t\tSet_Center(pos.X, pos.Y);\n \t} else {\n-\t\tUnknown60 = 0;\n-\t}\n-}\n+\t\tif (!id) Unknown60 = 0;\n+\t}\n+}\n+\n \n \n \n",
+      "object_sha256": "9a0994f1977a74f104b43e6027f984f9339fe9925ea4dab9a3657553400f66a1",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "21fe3a8ea62d3476b4cce187bd0824a0800a0fb9d82114ee2a03a007776d4f4e",
+      "raw_sha256": "31d1f0533b61b1a8b1515260f20fa4650f7d3da6521e25b8d858e673ba996677",
+      "masked_sha256": "5a4b3d58e22b3bc1bc8196847e7f7bc24bafeb3d57bea3698e49fe4a89efd4f6",
+      "frame": "0x3c"
+    },
+    "p-idternary": {
+      "source_sha256": "308533a2495d25f4f111b84eab84b526f649c90667105cdaf03a69ead4452566",
+      "token_sha256": "e607a5ac2a159e3803f1b9ec8804db7b621745377d2dc281877bd645e42d4330",
+      "patch": "--- a/app/client/starmap_pip.cpp\n+++ b/app/client/starmap_pip.cpp\n@@ -297,16 +297,16 @@\n \t\tLayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;\n \t\tMouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);\n \t}\n-\tif (Unknown60) {\n-\t\tClientObjectClass *co = Client->Find_Object(Unknown60);\n-\t\tif (co) {\n-\t\t\tVector3 pos = co->Unknown_24();\n-\t\t\tSet_Center(pos.X, pos.Y);\n-\t\t}\n-\t} else {\n+\tunsigned int id = Unknown60;\n+\tClientObjectClass *co = id ? Client->Find_Object(id) : NULL;\n+\tif (!id) {\n \t\tUnknown60 = 0;\n-\t}\n-}\n+\t} else if (co) {\n+\t\tVector3 pos = co->Unknown_24();\n+\t\tSet_Center(pos.X, pos.Y);\n+\t}\n+}\n+\n \n \n \n",
+      "object_sha256": "61f9cce8e63479250972e999c3811d951c6e5fb6729894fedc5d4d2f9bdca703",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "ceae00b7fb6af910c78678b5d7d04b997ed251a6b0594fc1c1f0baf49d2dd759",
+      "raw_sha256": "5eaf93f5b8672a7550407a584726be380cc937597d715ef7060fba07203988c2",
+      "masked_sha256": "c70354a21771d3a7bd0463e54f4e84ce0602608c6584b13da02dcf46f4794a4a",
+      "frame": "0x3c"
+    },
+    "p-memberternary": {
+      "source_sha256": "8afeaabf03e16645da0f5eae59f128ce1ca665980de606f728663e4256462078",
+      "token_sha256": "182a992e9be7f5826795daa91a08e874be8e06d641160b4213941fad366754f0",
+      "patch": "--- a/app/client/starmap_pip.cpp\n+++ b/app/client/starmap_pip.cpp\n@@ -297,16 +297,16 @@\n \t\tLayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;\n \t\tMouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);\n \t}\n-\tif (Unknown60) {\n-\t\tClientObjectClass *co = Client->Find_Object(Unknown60);\n-\t\tif (co) {\n-\t\t\tVector3 pos = co->Unknown_24();\n-\t\t\tSet_Center(pos.X, pos.Y);\n-\t\t}\n-\t} else {\n+\tClientObjectClass *co = Unknown60 ? Client->Find_Object(Unknown60) : NULL;\n+\tif (!Unknown60) {\n \t\tUnknown60 = 0;\n-\t}\n-}\n+\t} else if (co) {\n+\t\tVector3 pos = co->Unknown_24();\n+\t\tSet_Center(pos.X, pos.Y);\n+\t}\n+}\n+\n+\n \n \n \n",
+      "object_sha256": "14c6edbee461646d841d5ae23382fc9d2efd9289e1b2a445cbb675033604720e",
+      "raw_rows": 17,
+      "masked_rows": 17,
+      "code_sha256": "2f306ea070b64088fb24442a1805f16beca4c662068030705f53e97641c3a72f",
+      "raw_sha256": "4d4e3f1bab8164311cd2c6fd6c31e5bf2d3490644e783a25812cb208333df69f",
+      "masked_sha256": "73d3fcf893ff9b468174efd4fa135ccddf5fee31bf9a718afbc2814e6d6c4a83",
+      "frame": "0x3c",
+      "diagnostic": "The member is read again after Find_Object, which might have changed it."
+    },
+    "final": {
+      "source_sha256": "0bafede2818276b6ca14d668d02f15bd2c2ccac5ba29be19703323756ff194d2",
+      "token_sha256": "e607a5ac2a159e3803f1b9ec8804db7b621745377d2dc281877bd645e42d4330",
+      "patch": "--- a/app/client/starmap_pip.cpp\n+++ b/app/client/starmap_pip.cpp\n@@ -275,8 +275,8 @@\n \n \n \n-// NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client;\n-// a named layer (the client re-takes its address) and Position through a reference (X read through the address)\n+\n+\n // @0x7C0440\n void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *mouse_target)\n {\n@@ -293,18 +293,18 @@\n \t\tMouseTarget = mouse_target;\n \t}\n \tif (MouseTarget) {\n-\t\tfloat size = Unknown_7BF630();\n-\t\tLayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;\n+\t\tfloat size = Unknown_7BF630();\t// NAME 2 builder: extent before scaling to the viewport\n+\t\tLayerClass layer(Scene.Peek(), Camera.Peek());\t// NAME 2 builder: scene and camera for targeting\n+\t\tconst Vector2 &pos = ViewportGadget->Position;\t// NAME 2 builder: viewport origin\n \t\tMouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);\n \t}\n-\tif (Unknown60) {\n-\t\tClientObjectClass *co = Client->Find_Object(Unknown60);\n-\t\tif (co) {\n-\t\t\tVector3 pos = co->Unknown_24();\n-\t\t\tSet_Center(pos.X, pos.Y);\n-\t\t}\n-\t} else {\n+\tunsigned int id = Unknown60;\t// NAME 2 builder: ID of the object followed on the map\n+\tClientObjectClass *co = id ? Client->Find_Object(id) : NULL;\t// NAME 2 builder: object to centre on\n+\tif (!id) {\n \t\tUnknown60 = 0;\n+\t} else if (co) {\n+\t\tVector3 pos = co->Unknown_24();\t// NAME 2 builder: centre in world coordinates\n+\t\tSet_Center(pos.X, pos.Y);\n \t}\n }\n \n",
+      "object_sha256": "b280d37578ab079bc87771010386dff37ef54ab8254dec4e4211dc848a971eff",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "ceae00b7fb6af910c78678b5d7d04b997ed251a6b0594fc1c1f0baf49d2dd759",
+      "raw_sha256": "5eaf93f5b8672a7550407a584726be380cc937597d715ef7060fba07203988c2",
+      "masked_sha256": "c70354a21771d3a7bd0463e54f4e84ce0602608c6584b13da02dcf46f4794a4a",
+      "frame": "0x3c"
+    }
+  }
+}

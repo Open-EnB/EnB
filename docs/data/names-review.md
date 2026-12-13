@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14491 | 2923 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16087 | 4161 |
+| 2 | one namer's description of what it is or does | 14512 | 2923 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16083 | 4157 |
 
 ## For review (score 3 and below)
 
@@ -1976,7 +1976,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7E7780` | `app/client/emote_data.cpp:101` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/emote_data.cpp:105` | untagged neutral name |
 | 1 | `Unknown_7E7620` | `app/client/emote_data.cpp:132` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/emote_data.cpp:225` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/emote_data.cpp:229` | untagged neutral name |
 | 1 | `Unknown_7E7A70` | `app/client/emote_data.cpp:312` | untagged neutral name |
 | 1 | `Unknown_7E6860` | `app/client/emote_data.h:31` | untagged neutral name |
 | 1 | `Unknown_7E7620` | `app/client/emote_data.h:33` | untagged neutral name |
@@ -4145,10 +4145,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/client/nav_list_builder.h:37` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/nav_list_line_draw.cpp:15` | untagged neutral name |
 | 1 | `Unknown_466920Class` | `app/client/nav_list_line_draw.cpp:36` | untagged neutral name |
-| 1 | `sort` | `app/client/nav_list_line_draw.cpp:39` | the base's (sort first: 0x7B99C0 loads Sort after Color.X) |
-| 1 | `width` | `app/client/nav_list_line_draw.cpp:39` | the base's (sort first: 0x7B99C0 loads Sort after Color.X) |
-| 1 | `color` | `app/client/nav_list_line_draw.cpp:39` | the base's (sort first: 0x7B99C0 loads Sort after Color.X) |
-| 1 | `opacity` | `app/client/nav_list_line_draw.cpp:39` | the base's (sort first: 0x7B99C0 loads Sort after Color.X) |
 | 1 | `Unknown_In_Scene` | `app/client/nav_list_line_draw.cpp:74` | untagged neutral name |
 | 1 | `Unknown_466920Class` | `app/client/nav_list_line_draw.h:27` | untagged neutral name |
 | 1 | `width` | `app/client/nav_list_line_draw.h:35` | neutral: parameter of NavListLineDrawClass |
@@ -17910,8 +17906,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
 | 2 | `y` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
 | 2 | `z` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
-| 2 | `xc` | `app/client/emote_data.cpp:174` | builder: cosine component of x axis |
-| 2 | `xc` | `app/client/emote_data.cpp:193` | builder: cosine component of x axis |
+| 2 | `radius` | `app/client/emote_data.cpp:161` | builder: scaled orbit radius for the loop and dive |
+| 2 | `phase` | `app/client/emote_data.cpp:162` | builder: position along the orbit in turns |
+| 2 | `s` | `app/client/emote_data.cpp:172` | builder: sine of the orbit angle |
+| 2 | `c` | `app/client/emote_data.cpp:173` | builder: cosine of the orbit angle |
+| 2 | `xc` | `app/client/emote_data.cpp:177` | builder: cosine component of x axis |
+| 2 | `s` | `app/client/emote_data.cpp:192` | builder: sine of the orbit angle |
+| 2 | `c` | `app/client/emote_data.cpp:193` | builder: cosine of the orbit angle |
+| 2 | `xc` | `app/client/emote_data.cpp:197` | builder: cosine component of x axis |
 | 2 | `emote_data.h` | `app/client/emote_data.h:14` | d24: header name assumed from the client's emote_data.cpp |
 | 2 | `EMOTE_WAVE` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
 | 2 | `EMOTE_LOOP` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
@@ -19733,6 +19735,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Path` | `app/client/nav_list_builder.h:33` | what it does |
 | 2 | `path` | `app/client/nav_list_builder.h:33` | what it does |
 | 2 | `Delete_Nodes` | `app/client/nav_list_builder.h:34` | what it does |
+| 2 | `NavLineClass` | `app/client/nav_list_line_draw.cpp:39` | builder: 0x7B9B44 passes both points to the base, 0x7B9B5D stores Sort |
+| 2 | `sort` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
+| 2 | `start` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
+| 2 | `end` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
+| 2 | `width` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
+| 2 | `color` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
+| 2 | `opacity` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
+| 2 | `count` | `app/client/nav_list_line_draw.cpp:55` | builder: one line per path entry |
+| 2 | `line` | `app/client/nav_list_line_draw.cpp:60` | builder: new path segment |
 | 2 | `for` | `app/client/nav_list_line_draw.cpp:73` | builder: vector iterator |
 | 2 | `count` | `app/client/nav_list_line_draw.cpp:139` | builder: the path's object count |
 | 2 | `start` | `app/client/nav_list_line_draw.cpp:153` | builder |
@@ -20972,6 +20983,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Radius` | `app/client/starmap_data.h:43` | the object's slot +0x30 |
 | 2 | `option` | `app/client/starmap_pip.cpp:80` | builder |
 | 2 | `option` | `app/client/starmap_pip.cpp:148` | builder |
+| 2 | `size` | `app/client/starmap_pip.cpp:296` | builder: extent before scaling to the viewport |
+| 2 | `layer` | `app/client/starmap_pip.cpp:297` | builder: scene and camera for targeting |
+| 2 | `pos` | `app/client/starmap_pip.cpp:298` | builder: viewport origin |
+| 2 | `id` | `app/client/starmap_pip.cpp:301` | builder: ID of the object followed on the map |
+| 2 | `co` | `app/client/starmap_pip.cpp:302` | builder: object to centre on |
+| 2 | `pos` | `app/client/starmap_pip.cpp:306` | builder: centre in world coordinates |
 | 2 | `StarmapPIPClass::Activate` | `app/client/starmap_pip.cpp:407` | builder |
 | 2 | `radar` | `app/client/starmap_pip.cpp:677` | builder |
 | 2 | `radar` | `app/client/starmap_pip.cpp:713` | builder |
