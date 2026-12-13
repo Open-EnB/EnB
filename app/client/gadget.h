@@ -44,7 +44,6 @@ class UIScutProxyGadgetClass;
 
 
 
-
 // A gadget's flash (+0x20, 0x10 bytes): the model, its clone in the scene and the click indicator
 struct GadgetFlashStruct  // NAME 1: neutral (D10)
 {
@@ -134,6 +133,7 @@ public:
 	bool Is_Unknown2C_08() { return(Unknown2C_08); } inline bool Is_Held();	// (inline: gd_slot_data.cpp's 0x671150; Is_Held: inline, below: gd_text_editor.cpp 0x6720A0)  // NAME 1: neutral (D10); Is_Held: what it answers
 	bool Is_First_Sort_Group() { return(FirstSortGroup); }				// (inline: 0x661BB0)  // NAME 2: as Set_First_Sort_Group
 	bool Is_Last_Sort_Group() { return(LastSortGroup); }				// (inline: 0x661BB0)  // NAME 2: as Set_Last_Sort_Group
+	void Set_Selected(bool on) { IsSelected = on; }						// (inline: +0x2C bit 11; 0x61BD80 exact at 0x61BAC0/0x61BCE0, twin ui_shipcust.cpp exact at 0x6257A0/0x6259C0)  // NAME 2 builder [on 2]: sets IsSelected
 	void Toggle_Unknown2C_00();											// 0x660960 (bit 0, with +0x28's half second)  // NAME 1: neutral (D10)
 	void Update_Flash();												// 0x6609A0 (FAIL_IF '!Flash': the flash's frame)	// NAME 3 agree qwen+sonnet; was Unknown_6609A0
 

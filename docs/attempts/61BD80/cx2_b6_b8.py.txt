@@ -1,0 +1,96 @@
+FILE='app/client/ui_ship_cust.cpp'
+SYMBOL='StarbaseShipCustomizeInterface::Unknown_61BD80'
+ADDRESS=0x61BD80
+src=open(FILE).read()
+def block(a,b):
+    i=src.index(a)
+    return src[i:src.index(b,i)]
+ac=block('// @0x61BAC0','// @0x61BC50')
+ce=block('// @0x61BCE0','// NOT EXACT: inline budget')
+bd=block('// @0x61BD80','// @0x61D180')
+pn=bd.replace('if (Unknown300) { delete Unknown300; }','delete Unknown300;').replace('Unknown64.Unknown_6870E0(NameGadget','Get_Unknown64().Unknown_6870E0(NameGadget').replace('Get_Interface_Mesh()->Peek_Object()', 'InterfaceMesh->Peek_Object()')
+def fit(a,b):
+    n=a.count('\n')-b.count('\n')
+    if n<0:
+        for _ in range(-n):
+            assert '\n\n' in b
+            b=b.replace('\n\n','\n',1)
+    else: b+='\n'*n
+    assert a.count('\n')==b.count('\n')
+    return b
+def ref4(a):
+    return fit(ac,a.replace('Gadgets[id].Selected = true;', 'StarbaseShipCustGadgetStruct &entry = Gadgets[id];\n\tentry.Selected = true;'))
+def form(a,c,d):
+    return [(x,fit(x,y)) for x,y in [(ac,a),(ce,c),(bd,d)] if x!=y]
+def delplain(d):return d.replace('if (Unknown300) { delete Unknown300; }','delete Unknown300;')
+def tag(d):
+    i=d.index('FontSys *style =')
+    j=d.index('NameGadget->Set_String',i)
+    return d[:i]+'Unknown_61AD30("NAME_buy_ship04", false);\n\t\t\t\t'+d[j:]
+def view(d): return d.replace('0x35, View,','0x35, Get_View(),')
+def mesh(d): return d.replace('04", InterfaceMesh->Peek_Object(), TEXT','04", Get_Interface_Mesh()->Peek_Object(), TEXT')
+def gm(d): return d.replace('04", Get_Interface_Mesh()->Peek_Object());','04", InterfaceMesh->Peek_Object());')
+def show(d): return d.replace('style->Is_Shown()', 'style->SoundEnabled')
+def u64(d):return d.replace('Unknown64.Unknown_6870E0(NameGadget','Get_Unknown64().Unknown_6870E0(NameGadget')
+def raw(d):return d.replace('Unknown_61E880(Unknown_B894A0[page].Mesh);','InterfaceMesh->Load_Model(Unknown_B894A0[page].Mesh, 1);')
+def clear(d):return d.replace('Unknown240 = NULL;', 'Unknown240.Clear();')
+sites={}
+
+FORMS={}
+HYPOTHESIS=""
+
+HYPOTHESIS+=' '+'CX2 b6: CCe7 mesh load and CD07 visibility byte can be direct or getter, with mesh or object evaluated separately and style declared in the null test. Measure the nested insert threshold after CCc6.'
+def add(k,d):
+    if d!=bd and d not in sites.values() and d not in seen:
+        seen.add(d)
+        FORMS[k]=form(ac,ce,d)
+seen=set()
+for i,m in enumerate(['Get_Interface_Mesh()', 'InterfaceMesh']):
+    for j,test in enumerate(['style->Is_Shown()', 'style->SoundEnabled']):
+        for n in range(3):
+            for t in range(3):
+                d=bd.replace('style->Is_Shown()',test)
+                a='FontSys *style = '
+                b='Get_Interface_Mesh()->Peek_Object()'
+                p=m+'->Peek_Object()'
+                if n==1:d=d.replace(a,'UIMeshClass *mesh = '+m+'; '+a);p='mesh->Peek_Object()'
+                if n==2:d=d.replace(a,'RenderObjClass *obj = '+p+'; '+a);p='obj'
+                d=d.replace(b,p)
+                if t==1:
+                    d=d.replace(a,'if ('+a).replace(');\t// NAME 2 builder', ')) {\t// NAME 2 builder').replace('style != NULL && ','').replace('NameGadget->Set_String','} NameGadget->Set_String')
+                if t==2:
+                    d=d.replace('if (strlen(Desc.Ship_Name) != 0) {','if (!strlen(Desc.Ship_Name)) break;').replace('NameGadget->Set_String(Desc.Ship_Name, 0);\n\t\t\t}', 'NameGadget->Set_String(Desc.Ship_Name, 0);').replace('case 3:\n\t\t\tUnknown_61ADA0','case 3: {\n\t\t\tUnknown_61ADA0').replace('\n\t}\n\tTheDX8','\n\t}\n\t}\n\tTheDX8')
+                if n+t==0 and j==0:continue
+                add('tail%d%d%d%d'%(i,j,n,t),d)
+
+
+HYPOTHESIS+=' '+'CX2 b7: BE9A and BEEA join at one delete, allowing one explicit guard like the destructor and one plain delete. Measure this intermediate cleanup size with the confirmed helper used at 619470 and with CD07 as a named byte consumed directly.'
+def vis(d):
+    return d.replace('if (style != NULL && style->Is_Shown()) {','if (style != NULL) { bool shown = style->Is_Shown(); if (shown) {').replace('style->Set_Hidden(1);','style->Set_Hidden(1); }')
+def one(d,side):
+    old='if (Unknown300) { delete Unknown300; }'
+    a,b,c=d.split(old)
+    return a+('delete Unknown300;' if side==1 else old)+b+('delete Unknown300;' if side==3 else old)+c
+for side in [1,3,0,4]:
+    x=one(bd,side) if side!=4 else delplain(bd)
+    for t,y in [('ad',tag(x)),('shown',vis(x)),('flag',show(vis(x))),('direct',gm(x)),('both',x)]:
+        for k,f in [('none',lambda a:a),('mgr',u64),('mesh',mesh),('view',view)]:
+            if side in [0,4] and t in ['direct','both','ad']:continue
+            d=f(y)
+            FORMS[t+str(side)+k]=form(ac,ce,d)
+
+
+HYPOTHESIS+=' '+'CX2 b8: CC93 feeds a Gadget pointer to Start_Flashing and CCCB an entry to Selected, while CBB8 and CC56 go through pair constructors. Name just these reloaded values in the guarded-do version, including reassigning the button after IsSelected; check the inlining split against the direct and getter style paths.'
+def flash(a):
+    return a.replace('Gadgets[id].Gadget->Start_Flashing','GadgetClass *button = Gadgets[id].Gadget;\n\tbutton->Start_Flashing')
+def entry(a):
+    return a.replace('Gadgets[id].Gadget->Start_Flashing','StarbaseShipCustGadgetStruct &item = Gadgets[id];\n\titem.Gadget->Start_Flashing')
+def again(a):
+    return flash(a).replace('GadgetClass *button =','button =').replace('Gadgets[id].Gadget->IsSelected','GadgetClass *button = Gadgets[id].Gadget;\n\tbutton->IsSelected')
+def ptr(a):
+    return a.replace('Gadgets[id].Selected = true;', 'StarbaseShipCustGadgetStruct *selected = &Gadgets[id];\n\tselected->Selected = true;')
+for k,f in [('flash',flash),('item',entry),('again',again),('plain',lambda a:a)]:
+    for j,g in [('ref',ref4),('ptr',ptr),('direct',lambda a:a)]:
+        for h,d in [('getter',bd),('member',gm(bd)),('mgr',gm(u64(bd))),('helper',tag(bd)),('del',pn)]:
+            if k=='plain' and (j=='direct' or (j=='ref' and h=='del')):continue
+            FORMS[k+'_'+j+'_'+h]=form(f(g(ac)),ce,d)

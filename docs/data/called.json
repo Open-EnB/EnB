@@ -729,6 +729,9 @@
 "?Copy@HAnimComboDataClass@@QAEXPBV1@@Z": [
 "0x9313B0"
 ],
+"?Copy@SurfaceClass@@QAEXAAVVector2i@@0PBE@Z": [
+"0x94DA30"
+],
 "?Copy@SurfaceClass@@QAEXIIIIIIPBV1@@Z": [
 "0x94DD30"
 ],
@@ -764,6 +767,9 @@
 ],
 "?Create_Sound_Effect@WWAudioClass@@QAEPAVAudibleSoundClass@@PBD@Z": [
 "0x9EFEC0"
+],
+"?Cull_Box@CameraClass@@QBE_NABVAABoxClass@@@Z": [
+"0x944E80"
 ],
 "?Cur_Chunk_ID@ChunkLoadClass@@QAEKXZ": [
 "0x9D43C0"
@@ -2075,6 +2081,9 @@
 "?_Iscloc@locale@std@@QBE_NXZ": [
 "0xA1A439"
 ],
+"?_Update_Texture@DX8Wrapper@@SAXPAVTextureClass@@0@Z": [
+"0x926110"
+],
 "?_Xlen@std@@YAXXZ": [
 "0xA17E50"
 ],
@@ -2212,6 +2221,9 @@
 ],
 "?strtrim@@YAPADPAD@Z": [
 "0x9DB030"
+],
+"?toLower@Wstring@@QAEXXZ": [
+"0x8B79E0"
 ],
 "?truncate@Wstring@@QAEDK@Z": [
 "0x8B7AC0"
@@ -3008,6 +3020,9 @@
 "data:?ExitButtonText@@3PAPBDA": [
 "0xBE5D70"
 ],
+"data:?FacilityIcons@@3PAPBDA": [
+"0xB90C2C"
+],
 "data:?FacilityNames@@3PAPBDA": [
 "0xB90BF8"
 ],
@@ -3082,6 +3097,9 @@
 ],
 "data:?LandHorizonTable@@3PAY0BAA@VVector3@@A": [
 "0xBDC0E8"
+],
+"data:?LandLodDistances@@3PAHA": [
+"0xB7188C"
 ],
 "data:?LastEventGadget@@3PAVGadgetClass@@A": [
 "0xBE5F2C"
@@ -4562,6 +4580,9 @@
 "data:__real@4@400dfa00000000000000": [
 "0xAED088"
 ],
+"data:__real@4@400e8000000000000000": [
+"0xAE9AD4"
+],
 "data:__real@4@400effff000000000000": [
 "0xAE8734"
 ],
@@ -4698,6 +4719,9 @@
 "data:__real@8@3ff583126f0000000000": [
 "0xAFFF98"
 ],
+"data:__real@8@3ff68000406caca69000": [
+"0xAE9AD8"
+],
 "data:__real@8@3ff783126f0000000000": [
 "0xB07F48"
 ],
@@ -4826,6 +4850,9 @@
 ],
 "data:__real@8@4009b400000000000000": [
 "0xAF3620"
+],
+"data:__real@8@400ea2f8e00000000000": [
+"0xAE9AC0"
 ],
 "data:__real@8@bffe8000000000000000": [
 "0xAFE478"

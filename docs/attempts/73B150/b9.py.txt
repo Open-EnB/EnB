@@ -1,0 +1,326 @@
+HYPOTHESIS = "B9: crack res 7 -> 0! In B6, goto guild gave Case 7 edi & Case 8 eax, if(0){case 8} flipped it to Case 8 edi & Case 7 eax, and dup_guild gave BOTH Case 7 & Case 8 edi! Sweep Case 7/8 CFG/block/goto/if/switch/do-while forms + real class headers (with ui_playeropt.h overlay)"
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = 'ClientChatEventPacketClass::Process_Packet'
+ADDRESS = 0x73B150
+
+NL = chr(10)
+T = chr(9)
+
+src = open(FILE, 'r').read()
+lines = src.splitlines()
+
+def get_slice(start_1, end_1):
+    return NL.join(lines[start_1 - 1 : end_1])
+
+ORIG_ALL = get_slice(2486, 2774)
+ORIG_NLINES = ORIG_ALL.count(NL) + 1
+
+def make_form(body, extra_hunks=None):
+    cur = body.split(NL)
+    assert 'FAIL_IF(!sclient)' in cur[8], f"FAIL_IF moved! line 8 is: {cur[8]!r}"
+    assert len(cur) == ORIG_NLINES, f"line count mismatch: {len(cur)} != {ORIG_NLINES}"
+    h = list(extra_hunks) if extra_hunks else []
+    h.append((FILE, ORIG_ALL, body))
+    return h
+
+def remove_5_fake_cstr(txt):
+    t = txt
+    t = t.replace('"%s logged in.", Unknown24.c_str()', '"%s logged in.", from')
+    t = t.replace('"%s (private): %s", from, Unknown54.c_str()', '"%s (private): %s", from, text')
+    t = t.replace('"[system] %s: %s", from, Unknown54.c_str()', '"[system] %s: %s", from, text')
+    t = t.replace('"%s is now ignoring %s.", from, Unknown54.c_str()', '"%s is now ignoring %s.", from, text')
+    t = t.replace('"%s is no longer friends with %s.", Unknown24.c_str(), text', '"%s is no longer friends with %s.", from, text')
+    return t
+
+def add_helper(txt, code):
+    return txt.replace('static inline bool Group_Status(', code + 'static inline bool Group_Status(', 1)
+
+OLD_PROLOG = (
+    T + 'RadioListInterface *e4 = panel->UnknownE4;  // NAME 2 builder' + NL +
+    T + 'RadioAdminInterface *e8 = panel->UnknownE8;  // NAME 2 builder' + NL +
+    T + 'std::string channel(Unknown44);' + NL +
+    T + "unsigned pos = channel.find('`');" + NL +
+    T + 'if (pos != std::string::npos) channel.resize(pos);' + NL +
+    T + 'const char *from = Unknown24.c_str(); PlayerOptionsInterface *d8 = panel->UnknownD8; FriendsInterface *dc = panel->UnknownDC;  // NAME 2 builder [from, d8, dc]: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC)'
+)
+
+OLD_C4 = (
+    T*5 + 'if (!avatar->Get_Chat_Stream()->Has_Text()) return(true);' + NL +
+    T*5 + '_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);' + NL +
+    T*4 + '} else {' + NL +
+    T*5 + 'panel->Unknown_565D80(Unknown14.c_str());' + NL +
+    T*5 + '_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);' + NL +
+    T*4 + '}' + NL +
+    T*4 + 'sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0);' + NL +
+    T*4 + 'sclient->Unknown_750F70(name, 3);'
+)
+
+NEW_C4 = (
+    T*5 + 'if (!avatar->Get_Chat_Stream()->Has_Text()) return(true);' + NL +
+    T*5 + '_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text); sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0); sclient->Unknown_750F70(name, 3);' + NL +
+    T*4 + '} else {' + NL +
+    T*5 + 'panel->Unknown_565D80(Unknown14.c_str());' + NL +
+    T*5 + '_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text); sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0);' + NL +
+    T*5 + 'sclient->Unknown_750F70(name, 3);' + NL +
+    T*4 + '}' + NL
+)
+
+OLD_C78_FULL = (
+    T*2 + 'case 7:' + NL +
+    T*3 + 'if (!strnicmp(chan, "Sector", 6)) return(true);' + NL +
+    T*3 + 'panel->Unknown_5679A0(7, std::string(chan), std::string(name), Unknown10 != 0);' + NL +
+    T*3 + 'if (e8) {' + NL +
+    T*4 + 'e8->Add_Member(Get_Unknown14());' + NL +
+    T*3 + '} else if (e4) {' + NL +
+    T*4 + 'e4->Unknown_5E8FF0(1, Get_Unknown14());' + NL +
+    T*3 + '}' + NL +
+    T*3 + 'goto guild;' + NL +
+    T*2 + 'case 8:' + NL +
+    T*3 + 'if (!strnicmp(chan, "Sector", 6)) return(true);' + NL +
+    T*3 + 'panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0);' + NL +
+    T*3 + 'if (e8) {' + NL +
+    T*4 + 'e8->Remove_Player(Get_Unknown14());' + NL +
+    T*3 + '} else if (e4) {' + NL +
+    T*4 + 'e4->Unknown_5E9160(1, Get_Unknown14());' + NL +
+    T*3 + '}' + NL +
+    T*2 + 'guild:' + NL +
+    T*3 + 'if (!stricmp(chan, "guild")) {' + NL +
+    T*4 + 'if (sclient->Is_Guilded() && sclient->ChatPanel && sclient->ChatPanel->UnknownE0 && sclient->ChatPanel->UnknownE0->Active) {' + NL +
+    T*5 + 'sclient->ChatPanel->UnknownE0->Request_Member_List();' + NL +
+    T*4 + '}' + NL +
+    T*3 + '}' + NL +
+    T*3 + 'return(true);'
+)
+C78_NL = OLD_C78_FULL.count(NL)
+
+def pad_c78(s):
+    d = C78_NL - s.count(NL)
+    assert d >= 0, f"too many lines in c78: {-d}"
+    return s + NL * d
+
+GUILD_STMT = 'if (!stricmp(chan, "guild")) { if (sclient->Is_Guilded() && _gcp(sclient)) { GuildInterface *g = _ge0(_gcp(sclient)); if (g && g->Active) g->Request_Member_List(); } }'
+GUILD_STMT_DIRECT = 'if (!stricmp(chan, "guild")) { if (sclient->Is_Guilded() && sclient->ChatPanel.Peek()) { GuildInterface *g = sclient->ChatPanel.Peek()->UnknownE0; if (g && g->Active) g->Request_Member_List(); } }'
+C7_BODY = 'if (!strnicmp(chan, "Sector", 6)) return(true); panel->Unknown_5679A0(7, std::string(chan), std::string(name), Unknown10 != 0); if (e8) { e8->Add_Member(Get_Unknown14()); } else if (e4) { e4->Unknown_5E8FF0(1, Get_Unknown14()); }'
+C8_BODY = 'if (!strnicmp(chan, "Sector", 6)) return(true); panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0); if (e8) { e8->Remove_Player(Get_Unknown14()); } else if (e4) { e4->Unknown_5E9160(1, Get_Unknown14()); }'
+
+def build_static_base(c78_code):
+    t = remove_5_fake_cstr(ORIG_ALL)
+    new_p = (
+        T + 'PlayerOptionsInterface *d8 = panel->UnknownD8; FriendsInterface *dc = panel->UnknownDC;' + NL +
+        T + 'RadioListInterface *e4 = panel->UnknownE4; RadioAdminInterface *e8 = panel->UnknownE8;' + NL +
+        T + 'std::string channel(Unknown44);' + NL +
+        T + "unsigned pos = channel.find('`');" + NL +
+        T + 'if (pos != std::string::npos) channel.resize(pos);' + NL +
+        T + 'const char *from = Unknown24.c_str();'
+    )
+    t = t.replace(OLD_PROLOG, new_p, 1)
+    t = t.replace(OLD_C4, NEW_C4, 1)
+    t = t.replace('sclient->AvatarID', 'sclient->Get_Avatar_ID()')
+    t = t.replace('object->GameID', 'object->Get_Game_ID()')
+    defs = (
+        'static inline int _g0c(ClientChatEventPacketClass *p) { return p->Unknown0C; } '
+        'static inline char *_g74(ClientChatEventPacketClass *p) { return p->Unknown74; } '
+        'static inline int _g78(ClientChatEventPacketClass *p) { return p->Unknown78; } '
+        'static inline GuildInterface *_ge0(ChatPanelInterface *p) { return p->UnknownE0; } '
+        'static inline int _gst(RadioListInterface *r) { return r->State; } '
+        'static inline ChatPanelInterface *_gcp(SpaceClientClass *s) { return s->ChatPanel.Peek(); } '
+    )
+    t = t.replace('if (Unknown0C == 3', 'if (_g0c(this) == 3')
+    t = t.replace('if (Unknown78 &&', 'if (_g78(this) &&')
+    t = t.replace('Play_Chat_Stream(Unknown74, Unknown78, true)', 'Play_Chat_Stream(_g74(this), _g78(this), true)')
+    t = t.replace('e4->State == 1', '_gst(e4) == 1')
+    t = t.replace('sclient->ChatPanel.Peek()', '_gcp(sclient)')
+    t = t.replace('if (sclient->ChatPanel)', 'if (_gcp(sclient))')
+    t = t.replace('sclient->ChatPanel->Unknown_563910', '_gcp(sclient)->Unknown_563910')
+    t = t.replace('sclient->ChatPanel->Unknown_565D80', '_gcp(sclient)->Unknown_565D80')
+    assert OLD_C78_FULL in t
+    t = t.replace(OLD_C78_FULL, pad_c78(c78_code), 1)
+    t = add_helper(t, defs)
+    return t
+
+FORMS = {}
+
+FORMS['both_goto'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tcase 8: {C8_BODY} goto guild;\n\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['if0_c7_goto'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tif (0) {{\n\t\tcase 8: {C8_BODY}\n\t\t}}\n\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['c8_brace'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tcase 8: {{ {C8_BODY} }}\n\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['both_brace_goto'] = make_form(build_static_base(
+    f'\t\tcase 7: {{ {C7_BODY} goto guild; }}\n\t\tcase 8: {{ {C8_BODY} goto guild; }}\n\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['c8_if1'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tcase 8: if (1) {{ {C8_BODY} }}\n\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['both_if1'] = make_form(build_static_base(
+    f'\t\tcase 7: if (1) {{ {C7_BODY} }} goto guild;\n\t\tcase 8: if (1) {{ {C8_BODY} }}\n\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['c8_branch_gotos'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n'
+    f'\t\tcase 8: if (!strnicmp(chan, "Sector", 6)) return(true); panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0); '
+    f'if (e8) {{ e8->Remove_Player(Get_Unknown14()); goto guild; }} else if (e4) {{ e4->Unknown_5E9160(1, Get_Unknown14()); goto guild; }} goto guild;\n'
+    f'\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['c78_branch_gotos'] = make_form(build_static_base(
+    f'\t\tcase 7: if (!strnicmp(chan, "Sector", 6)) return(true); panel->Unknown_5679A0(7, std::string(chan), std::string(name), Unknown10 != 0); '
+    f'if (e8) {{ e8->Add_Member(Get_Unknown14()); goto guild; }} else if (e4) {{ e4->Unknown_5E8FF0(1, Get_Unknown14()); goto guild; }} goto guild;\n'
+    f'\t\tcase 8: if (!strnicmp(chan, "Sector", 6)) return(true); panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0); '
+    f'if (e8) {{ e8->Remove_Player(Get_Unknown14()); goto guild; }} else if (e4) {{ e4->Unknown_5E9160(1, Get_Unknown14()); goto guild; }} goto guild;\n'
+    f'\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['c78_if_type'] = make_form(build_static_base(
+    f'\t\tcase 7:\n\t\tcase 8:\n\t\t\tif (Unknown0C == 7) {{ {C7_BODY} }} else {{ {C8_BODY} }}\n\t\t\t{GUILD_STMT} return(true);'
+))
+FORMS['c78_if_g0c'] = make_form(build_static_base(
+    f'\t\tcase 7:\n\t\tcase 8:\n\t\t\tif (_g0c(this) == 7) {{ {C7_BODY} }} else {{ {C8_BODY} }}\n\t\t\t{GUILD_STMT} return(true);'
+))
+FORMS['c78_inner_sw'] = make_form(build_static_base(
+    f'\t\tcase 7:\n\t\tcase 8:\n\t\t\tswitch (Unknown0C) {{ case 7: {C7_BODY} break; case 8: {C8_BODY} break; }}\n\t\t\t{GUILD_STMT} return(true);'
+))
+FORMS['c78_do_while'] = make_form(build_static_base(
+    f'\t\tdo {{\n\t\tcase 7: {C7_BODY} break;\n\t\tcase 8: {C8_BODY} break;\n\t\t}} while (0);\n\t\t{GUILD_STMT} return(true);'
+))
+FORMS['c78_for_break'] = make_form(build_static_base(
+    f'\t\tfor (;;) {{\n\t\tcase 7: {C7_BODY} break;\n\t\tcase 8: {C8_BODY} break;\n\t\t}}\n\t\t{GUILD_STMT} return(true);'
+))
+FORMS['c78_if0_else_goto'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY}\n\t\tif (0) {{\n\t\tcase 8: {C8_BODY}\n\t\t}} else {{ goto guild; }}\n\t\tguild: {GUILD_STMT} return(true);'
+))
+FORMS['c78_guild_block'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tcase 8: {C8_BODY}\n\t\t{{ guild: {GUILD_STMT} return(true); }}'
+))
+FORMS['c78_dup_c7direct'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} {GUILD_STMT_DIRECT} return(true);\n\t\tcase 8: {C8_BODY} {GUILD_STMT} return(true);'
+))
+FORMS['c78_dup_bothdir'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} {GUILD_STMT_DIRECT} return(true);\n\t\tcase 8: {C8_BODY} {GUILD_STMT_DIRECT} return(true);'
+))
+FORMS['c7_no_else_c8_else'] = make_form(build_static_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n'
+    f'\t\tcase 8: if (!strnicmp(chan, "Sector", 6)) return(true); panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0); '
+    f'if (e8) {{ e8->Remove_Player(Get_Unknown14()); }} else {{ if (e4) {{ e4->Unknown_5E9160(1, Get_Unknown14()); }} }} goto guild;\n'
+    f'\t\tguild: {GUILD_STMT} return(true);'
+))
+
+# Real class header forms (with BOTH pk_classes.h AND ui_playeropt.h + ui_friends.h in overlay so headers resolve!)
+PK_HDR = 'app/packets/pkclientchat.h'
+PK_CLS = 'app/packets/pk_classes.h'
+SC_HDR = 'app/client/sclient.h'
+CP_HDR = 'app/client/ui_chat_panel.h'
+PO_HDR = 'app/client/ui_playeropt.h'
+FR_HDR = 'app/client/ui_friends.h'
+RL_HDR = 'app/client/ui_radio_list.h'
+
+PK_OLD_BLOCK = (
+    '\tvirtual int Get_Debug_String(char *buffer, int len);\t// +0x10 0x8795F0 (the class name: \'ClientChatEventPacketClass\')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print\n'
+    '\n'
+    '\tint Unknown0C;\t// +0x0C\n'
+    '\tint Unknown10;\t// +0x10\n'
+    '\tstd::string Unknown14;\t// +0x14\n'
+    '\tstd::string Unknown24;\t// +0x24\n'
+    '\tstd::string Unknown34;\t// +0x34\n'
+    '\tstd::string Unknown44;\t// +0x44\n'
+    '\tstd::string Unknown54;\t// +0x54\n'
+    '\tstd::string Unknown64;\t// +0x64\n'
+    '\tchar *Unknown74;\t// +0x74 (new[] Unknown78 bytes when Unknown78 isn\'t 0)\n'
+    '\tint Unknown78;\t// +0x78 (the bytes at Unknown74)\n'
+    '\tbool Unknown7C;\t// +0x7C (Unknown74 is the packet\'s: the destructor deletes it)\n'
+    '\n'
+    '\tconst std::string &Get_Unknown14();\t// 0x73CC30 (cpacket.cpp, out of line)  // NAME 1: neutral (D10): the member it returns\n'
+    '\tconst std::string &Get_Unknown54();\t// 0x73CC50 (cpacket.cpp, out of line)  // NAME 1: neutral (D10): the member it returns\n'
+    '\tconst std::string &Get_Unknown64();\t// 0x73CC70 (cpacket.cpp, out of line)  // NAME 1: neutral (D10): the member it returns'
+)
+
+PK_NEW_BLOCK = NL.join([
+    '\tvirtual int Get_Debug_String(char *buffer, int len);',
+    '',
+    '\tint Unknown0C; int Get_Unknown0C() const { return(Unknown0C); }',
+    '\tint Unknown10;',
+    '\tstd::string Unknown14;',
+    '\tstd::string Unknown24;',
+    '\tstd::string Unknown34;',
+    '\tstd::string Unknown44;',
+    '\tstd::string Unknown54;',
+    '\tstd::string Unknown64;',
+    '\tchar *Unknown74; char *Get_Unknown74() const { return(Unknown74); }',
+    '\tint Unknown78; int Get_Unknown78() const { return(Unknown78); }',
+    '\tbool Unknown7C;',
+    '',
+    '\tconst std::string &Get_Unknown14();',
+    '\tconst std::string &Get_Unknown54();',
+    '\tconst std::string &Get_Unknown64();',
+])
+
+PK_NEW_BLOCK_INLINE14 = PK_NEW_BLOCK.replace(
+    '\tconst std::string &Get_Unknown14();\n\tconst std::string &Get_Unknown54();\n\tconst std::string &Get_Unknown64();',
+    '\tconst std::string &Get_Unknown14() const { return(Unknown14); }\n\tconst std::string &Get_Unknown54() const { return(Unknown54); }\n\tconst std::string &Get_Unknown64() const { return(Unknown64); }'
+)
+
+HDR_OVERLAY = [
+    (PK_CLS, '#include "pkclientchat.h"\t// rebuilt', '#include "pkclientchat.h" // rebuilt'),
+    (PO_HDR, '#include "ui_chat_panel.h"', '#include "ui_chat_panel.h" '),
+    (FR_HDR, '#include "ui_chat_panel.h"', '#include "ui_chat_panel.h" '),
+    (SC_HDR, '\tRefCountPtr<ChatPanelInterface> ChatPanel;\t\t\t// +0x127C Init (the reference count at +0x3C)  // NAME 2 d24: its file\'s',
+             '\tRefCountPtr<ChatPanelInterface> ChatPanel; ChatPanelInterface *Get_Chat_Panel() { return(ChatPanel.Peek()); }'),
+    (CP_HDR, '\tGuildInterface *UnknownE0;\t\t\t\t\t\t\t\t\t// +0xE0  // NAME 2 builder',
+             '\tGuildInterface *UnknownE0; GuildInterface *Get_Guild() { return(UnknownE0); }'),
+    (RL_HDR, '\tint State;\t\t\t\t\t\t\t\t\t\t\t// +0xA0 (0 the public channels, 1 the channel\'s members)  // NAME 1: neutral (D10)',
+             '\tint State; int Get_State() const { return(State); }'),
+]
+
+def build_hdr_base(c78_code, inline_14=False):
+    t = remove_5_fake_cstr(ORIG_ALL)
+    new_p = (
+        T + 'PlayerOptionsInterface *d8 = panel->UnknownD8; FriendsInterface *dc = panel->UnknownDC;' + NL +
+        T + 'RadioListInterface *e4 = panel->UnknownE4; RadioAdminInterface *e8 = panel->UnknownE8;' + NL +
+        T + 'std::string channel(Unknown44);' + NL +
+        T + "unsigned pos = channel.find('`');" + NL +
+        T + 'if (pos != std::string::npos) channel.resize(pos);' + NL +
+        T + 'const char *from = Unknown24.c_str();'
+    )
+    t = t.replace(OLD_PROLOG, new_p, 1)
+    t = t.replace(OLD_C4, NEW_C4, 1)
+    t = t.replace('if (Unknown0C == 3', 'if (Get_Unknown0C() == 3')
+    t = t.replace('if (Unknown78 &&', 'if (Get_Unknown78() &&')
+    t = t.replace('Play_Chat_Stream(Unknown74, Unknown78, true)', 'Play_Chat_Stream(Get_Unknown74(), Get_Unknown78(), true)')
+    t = t.replace('sclient->AvatarID', 'sclient->Get_Avatar_ID()')
+    t = t.replace('object->GameID', 'object->Get_Game_ID()')
+    t = t.replace('e4->State == 1', 'e4->Get_State() == 1')
+    t = t.replace('sclient->ChatPanel.Peek()', 'sclient->Get_Chat_Panel()')
+    t = t.replace('if (sclient->ChatPanel)', 'if (sclient->Get_Chat_Panel())')
+    t = t.replace('sclient->ChatPanel->Unknown_563910', 'sclient->Get_Chat_Panel()->Unknown_563910')
+    t = t.replace('sclient->ChatPanel->Unknown_565D80', 'sclient->Get_Chat_Panel()->Unknown_565D80')
+    assert OLD_C78_FULL in t
+    t = t.replace(OLD_C78_FULL, pad_c78(c78_code), 1)
+    if inline_14:
+        old_tail = get_slice(2757, 2774)
+        t = t.replace(old_tail, NL * old_tail.count(NL), 1)
+    return t
+
+GUILD_HDR = 'if (!stricmp(chan, "guild")) { if (sclient->Is_Guilded() && sclient->Get_Chat_Panel()) { GuildInterface *g = sclient->Get_Chat_Panel()->Get_Guild(); if (g && g->Active) g->Request_Member_List(); } }'
+
+FORMS['hdr_real_lg'] = make_form(build_hdr_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tcase 8: {C8_BODY}\n\t\tguild: {GUILD_HDR} return(true);'
+), [(PK_HDR, PK_OLD_BLOCK, PK_NEW_BLOCK)] + HDR_OVERLAY)
+
+FORMS['hdr_real_both_goto'] = make_form(build_hdr_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tcase 8: {C8_BODY} goto guild;\n\t\tguild: {GUILD_HDR} return(true);'
+), [(PK_HDR, PK_OLD_BLOCK, PK_NEW_BLOCK)] + HDR_OVERLAY)
+
+FORMS['hdr_real_do_while'] = make_form(build_hdr_base(
+    f'\t\tdo {{\n\t\tcase 7: {C7_BODY} break;\n\t\tcase 8: {C8_BODY} break;\n\t\t}} while (0);\n\t\t{GUILD_HDR} return(true);'
+), [(PK_HDR, PK_OLD_BLOCK, PK_NEW_BLOCK)] + HDR_OVERLAY)
+
+FORMS['hdr_real_145464'] = make_form(build_hdr_base(
+    f'\t\tcase 7: {C7_BODY} goto guild;\n\t\tcase 8: {C8_BODY}\n\t\tguild: {GUILD_HDR} return(true);',
+    inline_14=True
+), [(PK_HDR, PK_OLD_BLOCK, PK_NEW_BLOCK_INLINE14)] + HDR_OVERLAY)
+
+for name, hlist in FORMS.items():
+    for path, old, new in hlist:
+        if path != FILE:
+            txt = open(path, 'r').read()
+            assert txt.count(old) == 1, f"{name}: {path} count={txt.count(old)} for {old[:60]!r}"

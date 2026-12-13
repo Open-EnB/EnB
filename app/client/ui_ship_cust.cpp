@@ -762,9 +762,14 @@ void StarbaseShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk con
 // @0x61AD30
 void StarbaseShipCustomizeInterface::Unknown_61AD30(const char *style, bool on)
 {
-	RenderObjClass *model = InterfaceMesh->Peek_Object(); FontSys *font = TheFontManager->Get_Style(style, model);
-	if (font != NULL) { int hidden = !on; bool now = !font->SoundEnabled; if (now != hidden) {
-		font->Set_Hidden(hidden); }
+	FontSys *font = TheFontManager->Get_Style(style, InterfaceMesh->Peek_Object());	// NAME 2 builder
+	if (font != NULL) {
+		const int hidden = !on;	// NAME 2 builder
+		const bool shown = font->Is_Shown();	// NAME 2 builder
+		const bool was_hidden = !shown;	// NAME 2 builder
+		if ((int)was_hidden != hidden) {
+			font->Set_Hidden(hidden);
+		}
 	}
 }
 
@@ -1089,11 +1094,6 @@ void StarbaseShipCustomizeInterface::Unknown_61B580()
 
 
 
-
-
-
-
-
 // @0x61B760
 void StarbaseShipCustomizeInterface::Unknown_61B760()
 {
@@ -1132,7 +1132,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)
 
 
 
-	Gadgets[id].Gadget->IsSelected = 1;
+	Gadgets[id].Gadget->Set_Selected(true);
 	Gadgets[id].Gadget->Start_Flashing(false, NULL);
 	Gadgets[id].Selected = true;
 }
@@ -1157,7 +1157,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 	if (it == Gadgets.end()) return;
 	do {
 		if (it->second.Group == group) {
-			it->second.Gadget->IsSelected = 0;
+			it->second.Gadget->Set_Selected(false);
 			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
 		}
@@ -1166,7 +1166,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 }
 
 
-// NOT EXACT: inline budget (residue 1386 -> 5 masked / 6 raw, score 1.00, rows 1274/1274, zero dead reads or stores since 0x61BCE0's guarded do loop replaced its dead found store; D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; left: the client inlines map::insert at 0x61BAC0(3)'s last two lookups (0x61CC93, 0x61CCCB read .first from the stack), ours calls it, so the body is 4 bytes short of the client's 4,096-byte slot; attempts.csv 0x61BD80)
+
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
@@ -1323,11 +1323,11 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
-			Unknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
+			Get_Unknown64().Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
 			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());	// NAME 2 builder
+				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());	// NAME 2 builder
 				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}
@@ -2150,7 +2150,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 	client->Send_Packet(&StarbaseReqPacketClass(id, 11, 0));
 }
 
-// NOT EXACT: register-only (residue 5: the first style loop's esi / edi swapped; the environment map's client read through UIClientViewClass::Get_Client() spends the one unit after the second copy that sends its ShipCustPartClass::operator= 0x619320 out of line, as D6's removed dead read did; IB 2026-12-04)
+
 // @0x61F250
 void StarbaseShipCustomizeInterface::Start_Recustomize(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int hull, int wing, int profession, int engine)
 {

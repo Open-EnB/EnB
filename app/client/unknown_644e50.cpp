@@ -256,7 +256,7 @@ void StarbaseActionInterface::Create_Options()
 		option->Window = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_OPTION", 1));
 		Section->Add_Object(option->Window.Peek(), i);
 		option->Text = Create_NEW(new Unknown51C800Class(text.Peek(), 6));
-		option->Window->Add_Object(option->Text.Peek(), 0);
+		option->Window->Add_Object((DynamicWindowElement *)option->Text.Peek(), 0);
 		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
 		option->Gadget->Set_Sort_Order(-1);
