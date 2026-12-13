@@ -529,7 +529,7 @@ public:
 	virtual ClientObjectClass *Unknown_60(float x, float y, bool skip_avatar, int arg4);	// +0x60 0x512BB0 (the object under a screen point; arg4 unused) (asserts 'cam_dist_idx < InfoCount', 'cos_occluder_size > 0.0f')  // NAME 1 [x, y, skip_avatar, arg4]: what the body does with them
 	virtual SimpleSceneClass *Unknown_64();			// +0x64 0x514430 (Scene; SpaceClientClass 0x7456B0 calls its slot +0x24, SceneClass::Set_Fog_Enable)
 	virtual SimpleSceneClass *Unknown_68() { return(Unknown110); }	// +0x68 0x50B820
-	virtual SimpleSceneClass *Get_Stars() { return(StarScene); }	// +0x6C 0x50B840  // NAME 5 thunk probable; was Unknown_6C
+	private: virtual SimpleSceneClass *Get_Stars() { return(StarScene); } public:	// +0x6C 0x50B840  // NAME 5 thunk probable; was Unknown_6C
 	virtual SimpleSceneClass *Unknown_70() { return(Unknown118); }	// +0x70 0x50B860
 	virtual SimpleSceneClass *Unknown_74() { return(Unknown11C); }	// +0x74 0x50B880
 	virtual SimpleSceneClass *Unknown_78() { return(BridgeScene); }	// +0x78 0x50B8A0

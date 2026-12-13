@@ -33,7 +33,7 @@ public:
 	}
 
 	private: virtual INIClass *Create_Definition(const std::string &name); public:			// 0x4E9D40	// NAME 5 thunk probable; was Create
-	virtual void Delete_Definition(INIClass *ini);								// 0x4E9DD0  // NAME 5 thunk probable; was Destroy
+	private: virtual void Delete_Definition(INIClass *ini); public:								// 0x4E9DD0  // NAME 5 thunk probable; was Destroy
 
 	static DefinitionAutoPtr<INIClass> Get_INI(const std::string &name);	// 0x4E9E00  // NAME 2: what it does
 	static bool Split_Name(const std::string &name, std::string *ini_name, std::string *ini_section);	// 0x4EA5A0  // NAME 2: what it does

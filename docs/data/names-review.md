@@ -27530,7 +27530,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name.h` | `app/shared/auxdata/name.h:18` | d24: header name assumed from the client's name.cpp |
 | 2 | `that` | `app/shared/auxdata/name.h:34` | builder: parameter of Contains |
 | 2 | `Is_Parent_Or_Same` | `app/shared/auxdata/name.h:35` | describes what it does (D38) |
-| 2 | `that` | `app/shared/auxdata/name.h:36` | builder: parameter of Match |
+| 2 | `that` | `app/shared/auxdata/name.h:36` | builder: parameter of s |
 | 2 | `Append` | `app/shared/auxdata/name.h:37` | describes what it does |
 | 2 | `Get_String` | `app/shared/auxdata/name.h:42` | describes what it does |
 | 2 | `Name` | `app/shared/auxdata/name.h:47` | describes what it does |
@@ -36561,7 +36561,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `BackgroundDynamicWindow::On_Child_Modified` | `app/client/dynamic_window_background.cpp:310` |
 | probable | `BackgroundDynamicWindow::Remove_All` | `app/client/dynamic_window_background.cpp:316` |
 | probable | `Build_Path` | `app/client/nav_list_builder.h:29` |
-| probable | `Calc_Content_Size` | `app/client/dynamic_window_vertical.h:56` |
 | probable | `Can_Be_Used_While_Incapacitated` | `app/client/skill_ability_data_peek.h:41` |
 | probable | `Change_Color` | `app/client/fontmanager.h:45` |
 | probable | `Change_Color` | `app/client/fontsys.h:84` |
@@ -36617,7 +36616,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Close_Connection` | `app/common/connect.h:188` |
 | probable | `ComboboxTextGadget` | `app/client/ui_combobox.h:28` |
 | probable | `ComboboxTextGadget` | `app/client/ui_combobox.h:29` |
-| probable | `Compute_Value` | `app/shared/attrib_dir.h:140` |
 | probable | `Confine_Mouse` | `app/input/w32mouse.h:34` |
 | probable | `Connect` | `app/client/client.h:145` |
 | probable | `Connect` | `app/client/client.h:146` |
@@ -36647,7 +36645,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Deactivate_Render_State` | `app/shared/rs_track.h:292` |
 | probable | `DebrisInt` | `app/client/debrsint.h:56` |
 | probable | `Debug_Dump` | `app/common/circbuff.h:35` |
-| probable | `Delete_Definition` | `app/shared/ini_manager.h:36` |
 | probable | `Delete_Spline` | `app/shared/spln_db.h:140` |
 | probable | `DeltaContainer::Add_Pairs` | `app/shared/auxdata/delta.cpp:233` |
 | probable | `DeltaInterpolator::Add_Pairs` | `app/shared/auxdata/delta_interpolator.cpp:189` |
@@ -36813,7 +36810,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Sort_Level` | `app/client/dynamic_window_render_object.h:97` |
 | probable | `Get_Sort_Level` | `app/client/dynamic_window_vertical.h:48` |
 | probable | `Get_Spline` | `app/client/postate.h:306` |
-| probable | `Get_Stars` | `app/client/sclient_views.h:532` |
 | probable | `Get_State` | `app/client/extrap.h:45` |
 | probable | `Get_State` | `app/client/extrap.h:57` |
 | probable | `Get_State` | `app/client/extrap.h:157` |
@@ -36971,7 +36967,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `LookupTableSetClass::Get_Table` | `app/shared/lookup_table.cpp:129` |
 | probable | `MISSIONS_PER_PAGE` | `app/client/ui_missn.h:37` |
 | probable | `MainViewClass::Profile_Child` | `app/client/mainview.cpp:1132` |
-| probable | `Match` | `app/shared/auxdata/name.h:36` |
 | probable | `Match` | `app/shared/expr/expr_lexer_match_list.h:41` |
 | probable | `MemoryConnectionClass::Create` | `app/common/memconn.cpp:110` |
 | probable | `MemoryConnectionClass::Set_Incoming_Delay` | `app/common/memconn.cpp:173` |
@@ -37452,6 +37447,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `released` | `app/audio/musiclist.h:30` |
 | probable | `reset` | `app/wwudp/cordcon.h:141` |
 | probable | `s` | `app/kernel/kernel.h:107` |
+| probable | `s` | `app/shared/auxdata/name.h:36` |
 | probable | `scene` | `app/client/sclient_views.h:547` |
 | probable | `selected` | `app/client/ui_playeropt.h:40` |
 | probable | `set` | `app/client/sclient_views.h:546` |
@@ -37477,10 +37473,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x4A4A30` | `app/shared/auxdata/bitset.h:28` |
 | probable | `x4B40F0` | `app/shared/kv_encoder_base.h:61` |
 | probable | `x4D5F10` | `app/shared/attrib_dir.h:110` |
+| probable | `x4D6FC0` | `app/shared/attrib_dir.h:140` |
 | probable | `x4E9D40` | `app/shared/ini_manager.h:35` |
+| probable | `x4E9DD0` | `app/shared/ini_manager.h:36` |
 | probable | `x4ED0B0` | `app/shared/lookup_table.h:55` |
+| probable | `x50B840` | `app/client/sclient_views.h:532` |
 | probable | `x50CCF0` | `app/client/scriptedmovie.h:70` |
 | probable | `x51CFD0` | `app/client/dynamic_window_render_object.h:99` |
+| probable | `x51F850` | `app/client/dynamic_window_vertical.h:56` |
 | probable | `x55E8E0` | `app/client/ui_avsel.h:76` |
 | probable | `x5760C0` | `app/client/ui_class.h:34` |
 | probable | `x588A70` | `app/client/sclient_views.h:171` |
