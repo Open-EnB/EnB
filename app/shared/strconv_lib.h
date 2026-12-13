@@ -52,7 +52,7 @@ class Vector3;
 class Matrix3D;
 char *Value_To_String(char *buf, int size, const Vector3 &value);		// 0x4A3750  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 bool String_To_Value(const char *text, Vector3 *value);					// 0x4A3810 (sscanf "%f,%f,%f")  // NAME 2 [text 2 builder, value 2 builder]: as the pairs'
-inline const char *Type_Name(const Vector3 &) { return "Vector3"; }	// KVPairTemplateClass<Vector3>::Get_Type_Name 0x4B24F0  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(const Vector3 &) { return "Vector3"; }	// KVTemplatePairClass<Vector3>::Get_Type 0x4B24F0  // NAME 2 builder: the pairs' type-name overload
 char *Value_To_String(char *buf, int size, const Matrix3D &value);		// 0x4A3850  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 bool String_To_Value(const char *text, Matrix3D *value);					// 0x4A3990  // NAME 2 builder [text 2, value 1]: as the pairs'
 char *Value_To_String(char *buf, int size, __int64 value);				// 0x4A3A80 (the "quad" pairs)  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
@@ -62,13 +62,13 @@ bool String_To_Value(const char *text, unsigned __int64 *value);		// 0x4A3B10 (u
 
 // (the money pair's are money.h's: money.cpp defines them)
 
-// The pairs' type names (KVPairTemplateClass<T>::Get_Type_Name: float 0x448580, char 0x4C3F00, long 0x8C1190,
+// The pairs' type names (KVTemplatePairClass<T>::Get_Type: float 0x448580, char 0x4C3F00, long 0x8C1190,
 // unsigned int 0x4A8830, __int64 0x8C0F70)
-inline const char *Type_Name(bool) { return "bool"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
-inline const char *Type_Name(float) { return "float"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(bool) { return "bool"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
+inline const char *Type_Name(float) { return "float"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 inline const char *Type_Name(char) { return "char"; }					// 0x4C3F00 (avatar_desc.cpp's pairs)  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(int) { return "int"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(int) { return "int"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 inline const char *Type_Name(long) { return "long"; }					// 0x8C1190  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(unsigned int) { return "unsigned int"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(unsigned int) { return "unsigned int"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 inline const char *Type_Name(__int64) { return "quad"; }				// 0x8C0F70  // NAME 2 builder: the pairs' type-name overload
 #endif //__STRCONV_LIB_H

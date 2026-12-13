@@ -5,7 +5,7 @@
 #ifndef ITEM_STATE_H
 #define ITEM_STATE_H
 
-// NAME 5: the client's Get_Type_Name string 'ItemStateEnum' (KVPair vtable 0xB019F4, 0x707FF0 inline), leaf vtable 0xB017EC
+// NAME 5: the client's Get_Type string 'ItemStateEnum' (KVPair vtable 0xB019F4, 0x707FF0 inline), leaf vtable 0xB017EC
 enum ItemStateEnum	// vtable 0xB017EC, 4 bytes (its one declaration: aux_roots_types.h includes this header); the values are the cases of 0x842A60
 {
 	ITEM_STATE_NONE = 0,	// NAME 2 builder: 'No State'

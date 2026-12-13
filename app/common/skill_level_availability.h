@@ -21,10 +21,10 @@
 
 // 16 bytes, no vtable: 0x6A5640's static default is four zero stores and 0x757B00 zeroes 0x10 bytes; 0xB03694 is the
 // vtable of DeltaTemplate<SkillLevelAvailabilityStruct>, the delta that holds it (DeltaSkill 0x753520 stores it).
-// NAME 5: the client's Get_Type_Name string 'SkillLevelAvailabilityStruct' (KVPair vtable 0xB03AB4, 0x759CE0 inline)
+// NAME 5: the client's Get_Type string 'SkillLevelAvailabilityStruct' (KVPair vtable 0xB03AB4, 0x759CE0 inline)
 struct SkillLevelAvailabilityStruct
 {
-	SkillLevelAvailabilityStruct() : Qualification(0), Restrictions(0), RequiredLevel(0), SkillPointCost(0) {}  // NAME 5 string: its class's Get_Type_Name
+	SkillLevelAvailabilityStruct() : Qualification(0), Restrictions(0), RequiredLevel(0), SkillPointCost(0) {}  // NAME 5 string: its class's Get_Type
 	int Qualification;										// +0x00: a ClassQualification (below): 0x6A4F40 hides 0 and 1, the panel reads 3 as only a quest gives the next level, the gadget upgrades at 4  // NAME 2 builder; was I00
 	union {
 		unsigned int Restrictions;							// +0x04 (0: the upgrade allowed; 0x663CA7 / 0x663C99 read it)  // NAME 2 builder: the bits below as one word; was I04
@@ -50,7 +50,7 @@ struct SkillLevelAvailabilityStruct
 	bool Is_Affiliation_Only() const { return(AffiliationOnly); }			// NAME 3 agree qwen+sonnet; was Is_Bit07: a bool accessor (the client's word load, shr, test 1)
 };
 inline bool operator!=(const SkillLevelAvailabilityStruct &a, const SkillLevelAvailabilityStruct &b) { return a.Qualification != b.Qualification || a.Restrictions != b.Restrictions || a.RequiredLevel != b.RequiredLevel || a.SkillPointCost != b.SkillPointCost; }  // NAME 2 builder
-inline const char *Type_Name(const SkillLevelAvailabilityStruct &) { return "SkillLevelAvailabilityStruct"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(const SkillLevelAvailabilityStruct &) { return "SkillLevelAvailabilityStruct"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 bool String_To_Value(const char *text, SkillLevelAvailabilityStruct *value);	// 0x84A600
 char *Value_To_String(char *buf, int size, const SkillLevelAvailabilityStruct &value);	// 0x84A560
 

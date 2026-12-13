@@ -24,11 +24,11 @@
 // 0x20 bytes: a string with a 2-byte length and two __int64 in network order. GroupServerLogin 173 holds one
 // at +0x10, GroupServerUpdate 177 at +0x18, GroupServerCreate 176 two vectors of them; the packets' base
 // reads and writes them (0x888E10-0x8891A8)
-struct GroupServerEntryStruct  // NAME 1: neutral (D10): what it holds
+struct GroupMemberInfo  // NAME 5 thunk A: binary.md 5.11
 {
-	GroupServerEntryStruct();	// 0x888B60
-	GroupServerEntryStruct(const std::string &unknown00, __int64 unknown10, __int64 unknown18);	// 0x888C90
-	~GroupServerEntryStruct();	// 0x889230
+	GroupMemberInfo();	// 0x888B60  // NAME 5 thunk confirmed
+	GroupMemberInfo(const std::string &unknown00, __int64 unknown10, __int64 unknown18);	// 0x888C90  // NAME 5 thunk confirmed [unknown00 1, unknown10 1, unknown18 1]
+	~GroupMemberInfo();	// 0x889230  // NAME 5 thunk confirmed
 
 	std::string Unknown00;	// +0x00  // NAME 1: neutral (D10)
 	__int64 Unknown10;	// +0x10  // NAME 1: neutral (D10)
@@ -41,12 +41,12 @@ struct GroupServerEntryStruct  // NAME 1: neutral (D10): what it holds
 class GroupServerBasePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was Unknown_B0A794PacketClass: its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK); neutral (D10): its vtable
 {
 public:
-	int Get_Size(const GroupServerEntryStruct &entry);	// 0x888E10  // NAME 2: what it returns
-	bool Write(const GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E40  // NAME 3 agree qwen+sonnet: what it does
-	bool Read(GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E80  // NAME 2: what it does
-	int Get_Size(const std::vector<GroupServerEntryStruct> &list);	// 0x888EC0 (a 1-byte count, then the entries)
-	bool Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888F10	// NAME 3 agree qwen+sonnet
-	bool Read(std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888FB0
+	int Get_Size(const GroupMemberInfo &entry);	// 0x888E10  // NAME 2: what it returns
+	bool Write(const GroupMemberInfo &entry, PacketClass *raw);	// 0x888E40  // NAME 3 agree qwen+sonnet: what it does
+	bool Read(GroupMemberInfo &entry, PacketClass *raw);	// 0x888E80  // NAME 2: what it does
+	int Get_Size(const std::vector<GroupMemberInfo> &list);	// 0x888EC0 (a 1-byte count, then the entries)
+	bool Write(const std::vector<GroupMemberInfo> &list, PacketClass *raw);	// 0x888F10	// NAME 3 agree qwen+sonnet
+	bool Read(std::vector<GroupMemberInfo> &list, PacketClass *raw);	// 0x888FB0
 };
 
 // opcode 173 (0x00AD, ?): vtable 0xB0A764, constructor 0x8895E0, 0x30 bytes
@@ -61,7 +61,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x889840  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (network order)
-	GroupServerEntryStruct Unknown10;	// +0x10
+	GroupMemberInfo Unknown10;	// +0x10  // NAME 1 neutral: placeholder, its use not shown
 };
 
 // opcode 174 (0x00AE, ?): vtable 0xB0A7C4, constructor 0x889940, 0x28 bytes
@@ -107,12 +107,12 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x88A4B0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88A530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
-	void Add_Unknown18(const GroupServerEntryStruct &entry);	// 0x88A560 (push_back)  // NAME 1: neutral (D10)
-	void Add_Unknown28(const GroupServerEntryStruct &entry);	// 0x88A780 (push_back)  // NAME 1: neutral (D10)
+	void Add_Unknown18(const GroupMemberInfo &entry);	// 0x88A560 (push_back)  // NAME 1 neutral [entry 2]: D10
+	void Add_Unknown28(const GroupMemberInfo &entry);	// 0x88A780 (push_back)  // NAME 1 neutral [entry 2]: D10
 
 	__int64 Unknown10;	// +0x10 (network order)
-	std::vector<GroupServerEntryStruct> Unknown18;	// +0x18
-	std::vector<GroupServerEntryStruct> Unknown28;	// +0x28
+	std::vector<GroupMemberInfo> Unknown18;	// +0x18  // NAME 1 neutral: placeholder, its use not shown
+	std::vector<GroupMemberInfo> Unknown28;	// +0x28  // NAME 1 neutral: placeholder, its use not shown
 	bool Unknown38;	// +0x38 (true by default; 1 byte as it is)
 	int Unknown3C;	// +0x3C (network order)
 };
@@ -128,10 +128,10 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x88AE50
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88AE70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
-	void Set_Unknown18(const GroupServerEntryStruct &entry);	// 0x88AEA0 (no caller left in the client)  // NAME 1: neutral (D10)
+	void Set_Unknown18(const GroupMemberInfo &entry);	// 0x88AEA0 (no caller left in the client)  // NAME 1 neutral [entry 2]: D10
 
 	__int64 Unknown10;	// +0x10 (network order)
-	GroupServerEntryStruct Unknown18;	// +0x18
+	GroupMemberInfo Unknown18;	// +0x18  // NAME 1 neutral: placeholder, its use not shown
 	int Unknown38;	// +0x38 (4 bytes as they are)
 	int Unknown3C;	// +0x3C (network order)
 };

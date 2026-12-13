@@ -4,9 +4,9 @@
 
 #include <string>
 
-// NAME 5: the client's Get_Type_Name string 'GameActionValidityBitFlag' (KVPair vtable 0xB019BC, 0x707E80, Type_Name 0x83D270), leaf vtable 0xB018F4
+// NAME 5: the client's Get_Type string 'GameActionValidityBitFlag' (KVPair vtable 0xB019BC, 0x707E80, Type_Name 0x83D270), leaf vtable 0xB018F4
 // (one declaration of the type and its converters, game_action_validity.cpp's; aux_roots_types.h held a copy)
-enum GameActionValidityBitFlag	// vtable 0xB018F4, 4 bytes  // NAME 5 string: the client's Get_Type_Name string
+enum GameActionValidityBitFlag	// vtable 0xB018F4, 4 bytes  // NAME 5 string: the client's Get_Type string
 {
 	GAME_ACTION_VALIDITY_OK = 0,	// NAME 2 builder: 'ok' of 0xBF3390
 	GAME_ACTION_VALIDITY_RANGE = 1,	// NAME 2 builder: 'range' of 0xBF3390

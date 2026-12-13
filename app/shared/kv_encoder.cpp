@@ -11,10 +11,10 @@
 
 
 // (Vector3's Type_Name: strconv_lib.h, beside its converters)
-inline const char *Type_Name(const Matrix3D &) { return "Matrix3D"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(const Matrix3D &) { return "Matrix3D"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 
 // accel.cpp's conversions (accel.h)
-inline const char *Type_Name(const AccelClass &) { return "AccelClass"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(const AccelClass &) { return "AccelClass"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 
 // A pair's accessor over a member kept twice, one per frame (the frame toggle 0xBE350C)
 template<class T> class KVPingPongAccessorClass : public KVAccessorClass<T>	// NAME 5 thunk probable; was KVFrameAccessorClass: 15 of its 18 slots land (??1 / ??_G / ??_E / Set / Clone / Get const)
@@ -93,7 +93,7 @@ void KVFilterEncoderClass::Add_Vector3_Frame(int mask, const char *name, Vector3
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Vector3>(Make_Key(name), new KVPingPongAccessorClass<Vector3>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
+		List->Add(new KVTemplatePairClass<Vector3>(Make_Key(name), new KVPingPongAccessorClass<Vector3>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
 	}
 }
 
@@ -104,7 +104,7 @@ void KVFilterEncoderClass::Add_Matrix3D_Frame(int mask, const char *name, Matrix
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Matrix3D>(Make_Key(name), new KVPingPongAccessorClass<Matrix3D>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
+		List->Add(new KVTemplatePairClass<Matrix3D>(Make_Key(name), new KVPingPongAccessorClass<Matrix3D>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
 	}
 }
 
@@ -153,9 +153,9 @@ void KVEncoderClass::Add_Vector3_Elements_Frame(int mask, const char *name, Vect
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
 		Push_Prefix_String(name);
-		List->Add(new KVPairTemplateClass<float>(Make_Key("X"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].X, value[Frame_Toggle].X), even, odd));
-		List->Add(new KVPairTemplateClass<float>(Make_Key("Y"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].Y, value[Frame_Toggle].Y), even, odd));
-		List->Add(new KVPairTemplateClass<float>(Make_Key("Z"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].Z, value[Frame_Toggle].Z), even, odd));
+		List->Add(new KVTemplatePairClass<float>(Make_Key("X"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].X, value[Frame_Toggle].X), even, odd));
+		List->Add(new KVTemplatePairClass<float>(Make_Key("Y"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].Y, value[Frame_Toggle].Y), even, odd));
+		List->Add(new KVTemplatePairClass<float>(Make_Key("Z"), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1].Z, value[Frame_Toggle].Z), even, odd));
 		Prefix_Pop();
 	}
 }
@@ -171,7 +171,7 @@ void KVEncoderClass::Add_Matrix3D_Elements_Frame(int mask, const char *name, Mat
 		for (int column = 0; column < 4; column++) {
 			for (int row = 0; row < 3; row++) {
 				const char *key = MatrixElementKeys[column * 3 + row];
-				List->Add(new KVPairTemplateClass<float>(Make_Key(key), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1][row][column], value[Frame_Toggle][row][column]), even, odd));
+				List->Add(new KVTemplatePairClass<float>(Make_Key(key), new KVPingPongAccessorClass<float>(value[Frame_Toggle ^ 1][row][column], value[Frame_Toggle][row][column]), even, odd));
 			}
 		}
 		Prefix_Pop();

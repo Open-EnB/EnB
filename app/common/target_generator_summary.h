@@ -4,8 +4,8 @@
 #ifndef TARGET_GENERATOR_SUMMARY_H  // NAME 1 [target_generator_summary.h]: named after target_generator_summary.cpp
 #define TARGET_GENERATOR_SUMMARY_H
 
-// NAME 5: the client's Get_Type_Name string 'TargetGeneratorSummaryBF' (KVPair vtable 0xB01984, 0x707D10, Type_Name 0x84BE40), leaf vtable 0xB0189C
-enum TargetGeneratorSummaryBF	// vtable 0xB0189C, 4 bytes  // NAME 5 string: the client's Get_Type_Name string
+// NAME 5: the client's Get_Type string 'TargetGeneratorSummaryBF' (KVPair vtable 0xB01984, 0x707D10, Type_Name 0x84BE40), leaf vtable 0xB0189C
+enum TargetGeneratorSummaryBF	// vtable 0xB0189C, 4 bytes  // NAME 5 string: the client's Get_Type string
 {
 	TARGET_SUMMARY_NONE = 0,	// NAME 2 builder: 'none' of 0xBF3F90
 	TARGET_SUMMARY_SELF = 1,	// NAME 2 builder: 'self' of 0xBF3F90

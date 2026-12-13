@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5031 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5060 | 206 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5975 | 25 |
-| 2 | one namer's description of what it is or does | 14636 | 2924 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16030 | 4118 |
+| 3 | two models agree, and the name follows the conventions | 5973 | 25 |
+| 2 | one namer's description of what it is or does | 14685 | 2919 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16047 | 4124 |
 
 ## For review (score 3 and below)
 
@@ -12532,11 +12532,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.cpp:33` | untagged neutral name |
 | 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.cpp:61` | untagged neutral name |
 | 1 | `unknown_82ecb0.h` | `app/client/unknown_82ecb0.h:2` | provisional header name (D10, D137) |
+| 1 | `unknown_82ecb0.h` | `app/client/unknown_82ecb0.h:2` | provisional header name (D10, D137) |
+| 1 | `unknown_82ecb0.h` | `app/client/unknown_82ecb0.h:2` | provisional header name (D10, D137) |
+| 1 | `all` | `app/client/unknown_82ecb0.h:14` | neutral (D10) |
+| 1 | `Unknown_82ECB0` | `app/client/unknown_82ecb0.h:14` | untagged neutral name |
+| 1 | `all` | `app/client/unknown_82ecb0.h:14` | neutral (D10) |
+| 1 | `Unknown_82ECB0` | `app/client/unknown_82ecb0.h:14` | untagged neutral name |
 | 1 | `all` | `app/client/unknown_82ecb0.h:14` | neutral (D10) |
 | 1 | `Unknown_82ECB0` | `app/client/unknown_82ecb0.h:14` | untagged neutral name |
 | 1 | `Unknown_82EF50` | `app/client/unknown_82ecb0.h:15` | neutral (D10) |
+| 1 | `Unknown_82EF50` | `app/client/unknown_82ecb0.h:15` | neutral (D10) |
+| 1 | `Unknown_82EF50` | `app/client/unknown_82ecb0.h:15` | neutral (D10) |
 | 1 | `all` | `app/client/unknown_82ecb0.h:16` | neutral (D10) |
 | 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
+| 1 | `all` | `app/client/unknown_82ecb0.h:16` | neutral (D10) |
+| 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
+| 1 | `all` | `app/client/unknown_82ecb0.h:16` | neutral (D10) |
+| 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
+| 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
+| 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
+| 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
+| 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
 | 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
 | 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/unknown_authlogin.cpp:51` | untagged neutral name |
@@ -12922,10 +12938,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `_ModeNames` | `app/common/manufacturing_defs.cpp:136` | what it holds |
 | 1 | `_ValidityNames` | `app/common/manufacturing_defs.cpp:137` | what it holds |
 | 1 | `_DifficultyNames` | `app/common/manufacturing_defs.cpp:143` | what it holds |
-| 1 | `MfgSubCategoryEnum` | `app/common/manufacturing_defs.h:22` | the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type_Name 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0) |
-| 1 | `ManufacturingDifficultyEnum` | `app/common/manufacturing_defs.h:68` | the value type of the leaf vtable 0xB0133C (its KVPair's Get_Type_Name 0x708AE0 says 'int'; no name in Net-7 or C#): a formula's difficulty (names 0xBAEF8C) |
-| 1 | `ManufacturingValidityEnum` | `app/common/manufacturing_defs.h:80` | the value type of the leaf vtable 0xB01394 (its KVPair's Get_Type_Name 0x708970 says 'int'; no name in Net-7 or C#): an attempt's validity (names 0xBAEF44) |
-| 1 | `ManufacturingModeEnum` | `app/common/manufacturing_defs.h:104` | the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type_Name 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30) |
+| 1 | `MfgSubCategoryEnum` | `app/common/manufacturing_defs.h:22` | the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0) |
+| 1 | `ManufacturingDifficultyEnum` | `app/common/manufacturing_defs.h:68` | the value type of the leaf vtable 0xB0133C (its KVPair's Get_Type 0x708AE0 says 'int'; no name in Net-7 or C#): a formula's difficulty (names 0xBAEF8C) |
+| 1 | `ManufacturingValidityEnum` | `app/common/manufacturing_defs.h:80` | the value type of the leaf vtable 0xB01394 (its KVPair's Get_Type 0x708970 says 'int'; no name in Net-7 or C#): an attempt's validity (names 0xBAEF44) |
+| 1 | `ManufacturingModeEnum` | `app/common/manufacturing_defs.h:104` | the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30) |
 | 1 | `bound` | `app/common/manufacturing_defs.h:113` | by analogy with MANUFACTURING_VALIDITY_COUNT |
 | 1 | `Unknown_869790` | `app/common/memconn.cpp:53` | untagged neutral name |
 | 1 | `c1` | `app/common/memconn.cpp:110` | neutral: parameter of MemoryConnectionClass::Create |
@@ -14075,8 +14091,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown00` | `app/packets/pkgroupserver.cpp:6` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkgroupserver.cpp:7` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkgroupserver.cpp:8` | untagged neutral name |
-| 1 | `unknown00` | `app/packets/pkgroupserver.cpp:12` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pkgroupserver.cpp:12` | untagged neutral name |
+| 1 | `unknown00` | `app/packets/pkgroupserver.cpp:12` | neutral: parameter of GroupMemberInfo::GroupMemberInfo |
+| 1 | `unknown10` | `app/packets/pkgroupserver.cpp:12` | neutral: parameter of GroupMemberInfo::GroupMemberInfo |
+| 1 | `unknown18` | `app/packets/pkgroupserver.cpp:12` | neutral: parameter of GroupMemberInfo::GroupMemberInfo |
 | 1 | `unknown0c` | `app/packets/pkgroupserver.cpp:76` | neutral: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
 | 1 | `unknown10` | `app/packets/pkgroupserver.cpp:76` | neutral: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
 | 1 | `unknown20` | `app/packets/pkgroupserver.cpp:76` | neutral: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
@@ -14087,13 +14104,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown38` | `app/packets/pkgroupserver.cpp:179` | untagged neutral name |
 | 1 | `Unknown3C` | `app/packets/pkgroupserver.cpp:180` | untagged neutral name |
 | 1 | `Unknown28` | `app/packets/pkgroupserver.cpp:191` | untagged neutral name |
-| 1 | `Add_Unknown18` | `app/packets/pkgroupserver.cpp:217` | untagged neutral name |
-| 1 | `Add_Unknown28` | `app/packets/pkgroupserver.cpp:222` | untagged neutral name |
 | 1 | `unknown38` | `app/packets/pkgroupserver.cpp:227` | untagged neutral name |
-| 1 | `Set_Unknown18` | `app/packets/pkgroupserver.cpp:265` | untagged neutral name |
-| 1 | `GroupServerEntryStruct` | `app/packets/pkgroupserver.h:27` | neutral (D10): what it holds |
-| 1 | `unknown00` | `app/packets/pkgroupserver.h:30` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pkgroupserver.h:30` | untagged neutral name |
+| 1 | `unknown00` | `app/packets/pkgroupserver.h:30` | neutral: parameter of GroupMemberInfo |
+| 1 | `unknown10` | `app/packets/pkgroupserver.h:30` | neutral: parameter of GroupMemberInfo |
+| 1 | `unknown18` | `app/packets/pkgroupserver.h:30` | neutral: parameter of GroupMemberInfo |
 | 1 | `Unknown00` | `app/packets/pkgroupserver.h:33` | neutral (D10) |
 | 1 | `Unknown10` | `app/packets/pkgroupserver.h:34` | neutral (D10) |
 | 1 | `Unknown18` | `app/packets/pkgroupserver.h:35` | neutral (D10) |
@@ -14102,15 +14116,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown20` | `app/packets/pkgroupserver.h:56` | neutral: parameter of GroupServerLoginPacketClass |
 | 1 | `unknown28` | `app/packets/pkgroupserver.h:56` | neutral: parameter of GroupServerLoginPacketClass |
 | 1 | `Unknown0C` | `app/packets/pkgroupserver.h:63` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkgroupserver.h:64` | neutral: placeholder, its use not shown |
 | 1 | `Unknown20` | `app/packets/pkgroupserver.h:81` | untagged neutral name |
 | 1 | `unknown0_c` | `app/packets/pkgroupserver.h:88` | untagged neutral name |
-| 1 | `Add_Unknown18` | `app/packets/pkgroupserver.h:110` | neutral (D10) |
-| 1 | `Add_Unknown28` | `app/packets/pkgroupserver.h:111` | neutral (D10) |
-| 1 | `Unknown28` | `app/packets/pkgroupserver.h:115` | untagged neutral name |
+| 1 | `Add_Unknown18` | `app/packets/pkgroupserver.h:110` | neutral: D10 |
+| 1 | `Add_Unknown28` | `app/packets/pkgroupserver.h:111` | neutral: D10 |
+| 1 | `Unknown18` | `app/packets/pkgroupserver.h:114` | neutral: placeholder, its use not shown |
+| 1 | `Unknown28` | `app/packets/pkgroupserver.h:115` | neutral: placeholder, its use not shown |
 | 1 | `Unknown38` | `app/packets/pkgroupserver.h:116` | untagged neutral name |
 | 1 | `Unknown3C` | `app/packets/pkgroupserver.h:117` | untagged neutral name |
 | 1 | `unknown38` | `app/packets/pkgroupserver.h:124` | untagged neutral name |
-| 1 | `Set_Unknown18` | `app/packets/pkgroupserver.h:131` | neutral (D10) |
+| 1 | `Set_Unknown18` | `app/packets/pkgroupserver.h:131` | neutral: D10 |
+| 1 | `Unknown18` | `app/packets/pkgroupserver.h:134` | neutral: placeholder, its use not shown |
 | 1 | `unknown0c` | `app/packets/pkguild.cpp:207` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkguild.cpp:207` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkguild.cpp:207` | untagged neutral name |
@@ -22339,9 +22356,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_jobs.h:59` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `Clear_Selection` | `app/client/ui_jobs.h:81` | builder: resets SelectedIndex and SelectedJobId |
 | 2 | `JobInfo` | `app/client/ui_jobs.h:97` | builder: the FAIL_IF's |
+| 2 | `index` | `app/client/ui_line_display.cpp:95` | builder: parameter of LineDisplayInfo::LineDisplayInfo |
+| 2 | `ini` | `app/client/ui_line_display.cpp:95` | builder: parameter of LineDisplayInfo::LineDisplayInfo |
 | 2 | `roll` | `app/client/ui_line_display.cpp:132` | builder |
 | 2 | `LineDisplayInterface::LineDisplayInterface` | `app/client/ui_line_display.cpp:160` | builder: the class's constructor |
 | 2 | `client` | `app/client/ui_line_display.cpp:160` | builder: parameter of LineDisplayInterface::LineDisplayInterface |
+| 2 | `e` | `app/client/ui_line_display.cpp:189` | builder |
+| 2 | `ephemeral` | `app/client/ui_line_display.cpp:213` | builder |
 | 2 | `manager` | `app/client/ui_line_display.cpp:281` | builder: parameter of LineDisplayInterface::Install_Control_Keys |
 | 2 | `sclient` | `app/client/ui_line_display.cpp:408` | builder: the client as its SpaceClientClass |
 | 2 | `panel` | `app/client/ui_line_display.cpp:409` | builder: the client's chat panel and its chat window (what the texts are moved by) |
@@ -22349,14 +22370,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `offset` | `app/client/ui_line_display.cpp:411` | builder: what Set_Position takes |
 | 2 | `sort` | `app/client/ui_line_display.cpp:415` | builder |
 | 2 | `wrap` | `app/client/ui_line_display.cpp:482` | builder |
+| 2 | `e` | `app/client/ui_line_display.cpp:524` | builder |
 | 2 | `sclient` | `app/client/ui_line_display.cpp:594` | builder: the client as its SpaceClientClass |
 | 2 | `sclient` | `app/client/ui_line_display.cpp:657` | builder: the client as its SpaceClientClass |
 | 2 | `ad_player` | `app/client/ui_line_display.cpp:660` | builder |
 | 2 | `missions` | `app/client/ui_line_display.cpp:664` | builder |
 | 2 | `delta_item` | `app/client/ui_line_display.cpp:668` | builder |
 | 2 | `stage_item` | `app/client/ui_line_display.cpp:737` | builder |
+| 2 | `LineDisplayInterface::Find_Ephemeral` | `app/client/ui_line_display.cpp:757` | builder |
+| 2 | `type` | `app/client/ui_line_display.cpp:757` | builder: parameter of LineDisplayInterface::Find_Ephemeral |
+| 2 | `i` | `app/client/ui_line_display.cpp:759` | builder |
 | 2 | `ui_line_display.h` | `app/client/ui_line_display.h:20` | d24: header name assumed from the client's ui_line_display.cpp |
-| 2 | `EphemeralStruct` | `app/client/ui_line_display.h:39` | what it holds (the ini's section name) |
+| 2 | `index` | `app/client/ui_line_display.h:41` | builder: parameter of LineDisplayInfo |
+| 2 | `ini` | `app/client/ui_line_display.h:41` | builder: parameter of LineDisplayInfo |
 | 2 | `Get_Text` | `app/client/ui_line_display.h:44` | describes what it does |
 | 2 | `Type` | `app/client/ui_line_display.h:46` | the ini key |
 | 2 | `Text` | `app/client/ui_line_display.h:47` | the ini key |
@@ -22381,6 +22407,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Flush_Lines` | `app/client/ui_line_display.h:95` | describes what it does |
 | 2 | `Clear` | `app/client/ui_line_display.h:96` | describes what it does |
 | 2 | `Skip` | `app/client/ui_line_display.h:97` | describes what it does |
+| 2 | `type` | `app/client/ui_line_display.h:99` | builder: parameter of Find_Ephemeral |
 | 2 | `Find_Text` | `app/client/ui_line_display.h:100` | describes what it does |
 | 2 | `HistoryMode` | `app/client/ui_line_display.h:107` | describes what it holds |
 | 2 | `Strings` | `app/client/ui_line_display.h:113` | describes what it holds |
@@ -23943,14 +23970,44 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
 | 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
 | 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `LIGHT_ATTENUATION_NONE` | `app/client/unknown_82ecb0.h:25` | builder: 'None' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_NONE` | `app/client/unknown_82ecb0.h:25` | builder: 'None' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_NONE` | `app/client/unknown_82ecb0.h:25` | builder: 'None' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/client/unknown_82ecb0.h:26` | builder: '3DSMAX' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/client/unknown_82ecb0.h:26` | builder: '3DSMAX' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/client/unknown_82ecb0.h:26` | builder: '3DSMAX' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/client/unknown_82ecb0.h:27` | builder: 'OpenGLSimple' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/client/unknown_82ecb0.h:27` | builder: 'OpenGLSimple' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/client/unknown_82ecb0.h:27` | builder: 'OpenGLSimple' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/client/unknown_82ecb0.h:28` | builder: 'OpenGLFull' of 0xBA89C8 |
-| 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/client/unknown_82ecb0.h:28` | builder: 'OpenGLFull' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/client/unknown_82ecb0.h:28` | builder: 'OpenGLFull' of 0xBA89C8 |
+| 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
+| 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
+| 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `String_To_Value` | `app/client/unknown_82ecb0.h:31` | builder: the aux value types' converter family (strconv_lib.h); not testable in the thunk order |
 | 2 | `text` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
 | 2 | `value` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
+| 2 | `String_To_Value` | `app/client/unknown_82ecb0.h:31` | builder: the aux value types' converter family (strconv_lib.h); not testable in the thunk order |
+| 2 | `text` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
+| 2 | `value` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
+| 2 | `String_To_Value` | `app/client/unknown_82ecb0.h:31` | builder: the aux value types' converter family (strconv_lib.h); not testable in the thunk order |
+| 2 | `text` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
+| 2 | `value` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/client/unknown_82ecb0.h:32` | builder: the converter family (strconv_lib.h); not testable in the thunk order |
+| 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
+| 2 | `value` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
+| 2 | `Value_To_String` | `app/client/unknown_82ecb0.h:32` | builder: the converter family (strconv_lib.h); not testable in the thunk order |
+| 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
+| 2 | `value` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `Value_To_String` | `app/client/unknown_82ecb0.h:32` | builder: the converter family (strconv_lib.h); not testable in the thunk order |
 | 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
@@ -24494,7 +24551,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `INTERRUPT_STATE_INTERRUPT_FAILED` | `app/common/interrupt_defs.h:25` | builder: 'Interrupt Failed' of 0xBAE0B8 |
 | 2 | `INTERRUPT_STATE_ACTIVATED` | `app/common/interrupt_defs.h:26` | builder: 'Activated' of 0xBAE0B8 |
 | 2 | `INTERRUPT_STATE_DEACTIVATED` | `app/common/interrupt_defs.h:27` | builder: 'Deactivated' of 0xBAE0B8 |
-| 2 | `Type_Name` | `app/common/interrupt_defs.h:29` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/common/interrupt_defs.h:29` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `ItemEffectClass::ItemEffectClass` | `app/common/item_effect.cpp:18` | builder: the members they fill |
 | 2 | `description` | `app/common/item_effect.cpp:18` | builder: parameter of ItemEffectClass::ItemEffectClass |
 | 2 | `usage` | `app/common/item_effect.cpp:18` | builder: parameter of ItemEffectClass::ItemEffectClass |
@@ -24906,7 +24963,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RequiredLevel` | `app/common/skill_level_availability.h:42` | builder; was I08 |
 | 2 | `SkillPointCost` | `app/common/skill_level_availability.h:43` | builder; was I0C |
 | 2 | `SkillPointCost` | `app/common/skill_level_availability.h:52` | builder |
-| 2 | `Type_Name` | `app/common/skill_level_availability.h:53` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/common/skill_level_availability.h:53` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `CLASS_QUALIFICATION_NOT_FOUND` | `app/common/skill_level_availability.h:63` | builder: 'NotFound' of 0xBB0B80 |
 | 2 | `CLASS_QUALIFICATION_NOT_AVAILABLE` | `app/common/skill_level_availability.h:64` | builder: 'NotAvailable' of 0xBB0B80 |
 | 2 | `CLASS_QUALIFICATION_AUTOMATIC` | `app/common/skill_level_availability.h:65` | builder: 'Automatic' of 0xBB0B80 |
@@ -25043,10 +25100,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/common/unknown_835040.h:17` | builder: as strconv_lib.h's overloads |
 | 2 | `buf` | `app/common/unknown_835040.h:17` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/unknown_835040.h:17` | builder: parameter of Value_To_String |
-| 2 | `Type_Name` | `app/common/unknown_835cf0.cpp:35` | builder: strconv_lib.h's overload, which KVPairTemplateClass<FormationState> calls (0x759E80) |
-| 2 | `String_To_Value` | `app/common/unknown_835cf0.cpp:41` | builder: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x75A200) |
+| 2 | `Type_Name` | `app/common/unknown_835cf0.cpp:35` | builder: strconv_lib.h's overload, which KVTemplatePairClass<FormationState> calls (0x759E80) |
+| 2 | `String_To_Value` | `app/common/unknown_835cf0.cpp:41` | builder: strconv_lib.h's overload (KVTemplatePairClass<FormationState>, 0x75A200) |
 | 2 | `text` | `app/common/unknown_835cf0.cpp:41` | builder: parameter of String_To_Value |
-| 2 | `Value_To_String` | `app/common/unknown_835cf0.cpp:53` | builder: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x759EA0) |
+| 2 | `Value_To_String` | `app/common/unknown_835cf0.cpp:53` | builder: strconv_lib.h's overload (KVTemplatePairClass<FormationState>, 0x759EA0) |
 | 2 | `buf` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
 | 2 | `MemoryServerRegistryClass` | `app/common/unknown_memregistry.cpp:12` | what it holds; the holder's name provisional |
@@ -26165,18 +26222,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `raw` | `app/packets/pkgroupserver.cpp:32` | builder: parameter of GroupServerBasePacketClass::Read |
 | 2 | `GroupServerBasePacketClass::Get_Size` | `app/packets/pkgroupserver.cpp:40` | builder |
 | 2 | `list` | `app/packets/pkgroupserver.cpp:40` | builder: parameter of GroupServerBasePacketClass::Get_Size |
+| 2 | `for` | `app/packets/pkgroupserver.cpp:43` | builder |
 | 2 | `GroupServerBasePacketClass::Write` | `app/packets/pkgroupserver.cpp:49` | builder |
 | 2 | `list` | `app/packets/pkgroupserver.cpp:49` | builder: parameter of GroupServerBasePacketClass::Write |
 | 2 | `raw` | `app/packets/pkgroupserver.cpp:49` | builder: parameter of GroupServerBasePacketClass::Write |
+| 2 | `for` | `app/packets/pkgroupserver.cpp:53` | builder |
 | 2 | `GroupServerBasePacketClass::Read` | `app/packets/pkgroupserver.cpp:59` | builder |
 | 2 | `list` | `app/packets/pkgroupserver.cpp:59` | builder: parameter of GroupServerBasePacketClass::Read |
 | 2 | `raw` | `app/packets/pkgroupserver.cpp:59` | builder: parameter of GroupServerBasePacketClass::Read |
+| 2 | `entry` | `app/packets/pkgroupserver.cpp:65` | builder |
 | 2 | `raw` | `app/packets/pkgroupserver.cpp:84` | builder: parameter of GroupServerLoginPacketClass::GroupServerLoginPacketClass |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:104` | builder: parameter of GroupServerLoginPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:144` | builder: parameter of GroupServerRequestPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:172` | builder: parameter of GroupServerResponsePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:212` | builder: parameter of GroupServerCreatePacketClass::Get_Debug_String |
+| 2 | `GroupServerCreatePacketClass::Add_Unknown18` | `app/packets/pkgroupserver.cpp:217` | builder |
+| 2 | `entry` | `app/packets/pkgroupserver.cpp:217` | builder: parameter of GroupServerCreatePacketClass::Add_Unknown18 |
+| 2 | `GroupServerCreatePacketClass::Add_Unknown28` | `app/packets/pkgroupserver.cpp:222` | builder |
+| 2 | `entry` | `app/packets/pkgroupserver.cpp:222` | builder: parameter of GroupServerCreatePacketClass::Add_Unknown28 |
 | 2 | `buffer` | `app/packets/pkgroupserver.cpp:260` | builder: parameter of GroupServerUpdatePacketClass::Get_Debug_String |
+| 2 | `GroupServerUpdatePacketClass::Set_Unknown18` | `app/packets/pkgroupserver.cpp:265` | builder |
+| 2 | `entry` | `app/packets/pkgroupserver.cpp:265` | builder: parameter of GroupServerUpdatePacketClass::Set_Unknown18 |
 | 2 | `pkgroupserver.h` | `app/packets/pkgroupserver.h:16` | d24: by convention from its class GroupServer... (4) (thunk order) and its place in retail's object order (between pkgroup and the guild packets) |
 | 2 | `Get_Size` | `app/packets/pkgroupserver.h:44` | what it returns |
 | 2 | `Read` | `app/packets/pkgroupserver.h:46` | what it does |
@@ -26190,8 +26256,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkgroupserver.h:93` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.h:108` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkgroupserver.h:108` | builder: parameter of Get_Debug_String |
+| 2 | `entry` | `app/packets/pkgroupserver.h:110` | builder: parameter of Add_Unknown18 |
+| 2 | `entry` | `app/packets/pkgroupserver.h:111` | builder: parameter of Add_Unknown28 |
 | 2 | `buffer` | `app/packets/pkgroupserver.h:129` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkgroupserver.h:129` | builder: parameter of Get_Debug_String |
+| 2 | `entry` | `app/packets/pkgroupserver.h:131` | builder: parameter of Set_Unknown18 |
 | 2 | `buffer` | `app/packets/pkguild.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
 | 2 | `len` | `app/packets/pkguild.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkguild.cpp:69` | builder: parameter of GuildSimpleClientSectorPacket::Get_Debug_String |
@@ -27415,7 +27484,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `window` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: the field's changed test |
 | 2 | `a` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: parameter of window |
 | 2 | `b` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: parameter of window |
-| 2 | `Type_Name` | `app/shared/auxdata/aux_projected_decal.h:13` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_projected_decal.h:13` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `Value_To_String` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: the converter family (strconv_lib.h) |
 | 2 | `buf` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: parameter of Value_To_String |
 | 2 | `value` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: parameter of Value_To_String |
@@ -27439,7 +27508,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/aux_roots_faction.h:20` | builder: parameter of DeltaFaction |
 | 2 | `name` | `app/shared/auxdata/aux_roots_group.h:24` | builder: parameter of DeltaGroupMember |
 | 2 | `name` | `app/shared/auxdata/aux_roots_group.h:37` | builder: parameter of DeltaGroupContainer |
-| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_hull.h:20` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_hull.h:20` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `name` | `app/shared/auxdata/aux_roots_item.h:22` | builder: parameter of DeltaItemContainer |
 | 2 | `name` | `app/shared/auxdata/aux_roots_item.h:41` | builder: parameter of DeltaItemEffectContainer |
 | 2 | `DeltaEquipItemClass` | `app/shared/auxdata/aux_roots_item.h:50` | net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem |
@@ -27462,7 +27531,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:73` | builder: the pairs' type-name overload |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:74` | builder: the pairs' type-name overload |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:75` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:94` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:94` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:98` | builder: strconv_lib.h's type-name overload |
 | 2 | `DeltaShakeContainer::DeltaShakeContainer` | `app/shared/auxdata/aux_shake.h:36` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
 | 2 | `name` | `app/shared/auxdata/aux_shake.h:36` | builder: parameter of DeltaShakeContainer::DeltaShakeContainer |
@@ -28488,8 +28557,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value` | `app/shared/kv_acc_time.h:47` | what it holds |
 | 2 | `Seconds` | `app/shared/kv_acc_time.h:48` | what it holds |
 | 2 | `Set` | `app/shared/kv_accessor.h:22` | describes what it does |
-| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:14` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:17` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:14` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
+| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:17` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `KVPingPongAccessorClass` | `app/shared/kv_encoder.cpp:23` | builder: the other and the current frame's value |
 | 2 | `other` | `app/shared/kv_encoder.cpp:23` | builder: parameter of KVPingPongAccessorClass |
 | 2 | `current` | `app/shared/kv_encoder.cpp:23` | builder: parameter of KVPingPongAccessorClass |
@@ -28545,21 +28614,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Index` | `app/shared/kv_list_core.h:58` | describes what it does |
 | 2 | `Pair_Value_Buffer` | `app/shared/kv_pair.cpp:27` | builder: kv_pair_value.h's shared conversion buffer (0xBE3B60) |
 | 2 | `kv_pair.h` | `app/shared/kv_pair.h:18` | d24: header name assumed from the client's kv_pair.cpp |
-| 2 | `Get_Value` | `app/shared/kv_pair.h:34` | descriptive name of the vtable slot (D57) |
 | 2 | `size` | `app/shared/kv_pair.h:34` | builder: parameter of Get_Value |
-| 2 | `Is_Changed` | `app/shared/kv_pair.h:36` | descriptive name of the vtable slot (D57) |
-| 2 | `Update_Saved` | `app/shared/kv_pair.h:37` | descriptive name of the vtable slot (D57) |
 | 2 | `Key` | `app/shared/kv_pair.h:39` | builder: after the assert's parameter key (kv_pair.cpp) |
-| 2 | `KVPairTemplateClass` | `app/shared/kv_pair.h:52` | after KVPairClass (D24) and its template role |
-| 2 | `KVPairTemplateClass` | `app/shared/kv_pair.h:72` | builder: the class name |
-| 2 | `Get_Value` | `app/shared/kv_pair.h:81` | builder: the slot's (D57) |
+| 2 | `key` | `app/shared/kv_pair.h:55` | builder: parameter of KVTemplatePairClass |
+| 2 | `accessor` | `app/shared/kv_pair.h:55` | builder: parameter of KVTemplatePairClass |
+| 2 | `even` | `app/shared/kv_pair.h:55` | builder: parameter of KVTemplatePairClass |
+| 2 | `odd` | `app/shared/kv_pair.h:55` | builder: parameter of KVTemplatePairClass |
+| 2 | `that` | `app/shared/kv_pair.h:62` | builder: parameter of KVTemplatePairClass |
 | 2 | `buf` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value |
 | 2 | `size` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value |
 | 2 | `current` | `app/shared/kv_pair.h:83` | builder |
 | 2 | `current` | `app/shared/kv_pair.h:83` | builder: parameter of current |
-| 2 | `Is_Changed` | `app/shared/kv_pair.h:87` | builder: the slot's (D57) |
-| 2 | `Update_Saved` | `app/shared/kv_pair.h:91` | builder: the slot's (D57) |
 | 2 | `Value` | `app/shared/kv_pair.h:97` | describes what it does |
+| 2 | `text` | `app/shared/kv_pair.h:107` | builder: parameter of Set_Value |
 | 2 | `KVStringPairClass::KVStringPairClass` | `app/shared/kv_pair_string.cpp:17` | builder |
 | 2 | `key` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
 | 2 | `accessor` | `app/shared/kv_pair_string.cpp:17` | builder: parameter of KVStringPairClass::KVStringPairClass |
@@ -28575,7 +28642,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `even` | `app/shared/kv_pair_string.h:29` | builder: parameter of KVStringPairClass |
 | 2 | `odd` | `app/shared/kv_pair_string.h:29` | builder: parameter of KVStringPairClass |
 | 2 | `that` | `app/shared/kv_pair_string.h:30` | builder: parameter of line |
-| 2 | `Get_Type_Name` | `app/shared/kv_pair_string.h:33` | builder |
 | 2 | `size` | `app/shared/kv_pair_string.h:34` | builder: parameter of Get_Value |
 | 2 | `kv_pair_value.h` | `app/shared/kv_pair_value.h:1` | builder: inferred private conversion-header name |
 | 2 | `Pair_Value_Buffer` | `app/shared/kv_pair_value.h:5` | builder: the shared conversion buffer (0xBE3B60, in kv_pair.obj's .bss run before its PermStringInit 0xBE4B60); was Pair_Value_String's static buf |
@@ -29939,12 +30005,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `size` | `app/shared/strconv_lib.h:60` | builder: parameter of Value_To_String |
 | 2 | `String_To_Value` | `app/shared/strconv_lib.h:61` | builder: as the pairs' |
 | 2 | `text` | `app/shared/strconv_lib.h:61` | builder: parameter of String_To_Value |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:67` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:68` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:67` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:68` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `Type_Name` | `app/shared/strconv_lib.h:69` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:70` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:70` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `Type_Name` | `app/shared/strconv_lib.h:71` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:72` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:72` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `Type_Name` | `app/shared/strconv_lib.h:73` | builder: the pairs' type-name overload |
 | 2 | `Get` | `app/shared/string_value.h:20` | describes what it does |
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
@@ -34831,6 +34897,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Texture` | `app/client/unknown_7e7e00.h:31` | agree qwen+sonnet; was Unknown_7E8050 |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.cpp:47` | agree qwen+sonnet: the score of the header line |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
+| 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
+| 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
 | 3 | `LightAttenuationTypeNames` | `app/client/unknown_82f180.cpp:6` | agree qwen+sonnet; was Unknown_BA89C8: neutral (D10) |
 | 3 | `AuthLoginErrorStruct` | `app/client/unknown_authlogin.cpp:14` | agree qwen+sonnet: what it holds |
 | 3 | `AuthLoginUnknownError` | `app/client/unknown_authlogin.cpp:20` | agree qwen+sonnet: its text |
@@ -36103,12 +36171,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `KeyEqual` | `app/shared/kv_list_core.h:52` | agree qwen+sonnet: describes what it does (the SGI documentation's eqstr) |
 | 3 | `KVPairClass` | `app/shared/kv_pair.h:25` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_pair.cpp |
 | 3 | `KVPairClass` | `app/shared/kv_pair.h:28` | agree qwen+sonnet |
-| 3 | `Clone` | `app/shared/kv_pair.h:32` | agree qwen+sonnet: descriptive name of the vtable slot (D57) |
-| 3 | `Get_Type_Name` | `app/shared/kv_pair.h:33` | agree qwen+sonnet: descriptive name of the vtable slot (D57) |
 | 3 | `Get_Even` | `app/shared/kv_pair.h:44` | agree qwen+sonnet; was Get_Unknown08: neutral (D10) |
 | 3 | `Get_Odd` | `app/shared/kv_pair.h:45` | agree qwen+sonnet; was Get_Unknown09: neutral (D10) |
-| 3 | `Clone` | `app/shared/kv_pair.h:73` | agree qwen+sonnet |
-| 3 | `Get_Type_Name` | `app/shared/kv_pair.h:77` | agree qwen+sonnet |
 | 3 | `Accessor` | `app/shared/kv_pair.h:96` | agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp) |
 | 3 | `Add_Tick_Seconds` | `app/shared/kv_time_adds.cpp:14` | agree qwen+sonnet: what it does |
 | 3 | `Add_Tenths_Seconds` | `app/shared/kv_time_adds.cpp:20` | agree qwen+sonnet: what it does |
@@ -36668,14 +36732,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 426 |
-| kind not stated (old form) | 204 |
+| kind not stated (old form) | 206 |
 | rtti | 6 |
 | string | 333 |
 | thunk | 37 |
-| thunk A | 159 |
+| thunk A | 162 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2756 |
+| thunk confirmed | 2780 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
