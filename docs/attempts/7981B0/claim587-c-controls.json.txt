@@ -1,0 +1,152 @@
+{
+  "base": "6a01745926366779437235761c53d77a4552a21a",
+  "file": "app/client/unknown_7979a0.cpp",
+  "base_sha256": "e1ab3cd6904817bde03b39a6cdcd1f2c0c08978b3e5183ff198508f5bf6b96ca",
+  "address": "0x7981b0",
+  "counts": {
+    "launches": 28,
+    "successful": 28,
+    "failed": 0,
+    "distinct_sources": 18,
+    "compiled_changed_forms": 16,
+    "unchanged": 3,
+    "code_groups": 7,
+    "raw_groups": 7,
+    "masked_groups": 6,
+    "repeats": 10,
+    "formatting_only_changes": 1,
+    "exact_body_token_forms": 5,
+    "guard_failures": 0,
+    "semantic_rejections": 0,
+    "untested_proposals": 0
+  },
+  "method": "Apply each independent unified diff to the stated revision. Raw and masked differences are instruction rows from explain.py normalization. Counts include the unchanged build, the repeat baseline and nine fresh control replays. Confirmed the proposed source by byte and relocation comparison against the retail image.",
+  "findings": [
+    "Claim #587. VC6 SP4 raw 4 to 0, stack-masked 0 to 0. Build each offset with X = range and apply Scale(Vector3(2.0f, 1.25f, 1.25f)). The stargate camera at 0x795C80 also scales a vector built with X = distance. The adjacent 0x798570 and 0x7987F0 both use Scale. VC6 doubles range with one fadd. At 0x798373 it loads one.Z before M22 and one.Y before M21. Changing the first offset alone matches. Changing the second alone leaves 4 rows. Two Scale calls after explicit X doubling leave 8 rows with separate assignments or 16 with a chain. Verified all 764 bytes, 14 relocation operands and 10 calls. All 16 previous pairs preserved.",
+    "A temporary scale vector or a shared scale value gives the same code. Using Set in place of the two offset constructors also gives the same code. The proposed source follows the constructor and Scale pattern in the two neighboring camera routines.",
+    "Both the proposed and baseline source double the range with one fadd st(0), st(0). Only the four stack displacements for the first product at 0x798373 differ. Sibling references independently identify The_Camera_Random at 0xBDB1C0."
+  ],
+  "inputs": {
+    "master": {
+      "source_sha256": "e1ab3cd6904817bde03b39a6cdcd1f2c0c08978b3e5183ff198508f5bf6b96ca",
+      "token_sha256": "6d625b1cc963e89bb611ac05e736e1a818afb6065699435851300f4b2567f036",
+      "patch": "",
+      "object_sha256": "11de7468e0d814d90b6d6b13322330eb151acc010a1436019d7f7bcf5495a716",
+      "raw_rows": 4,
+      "masked_rows": 0,
+      "code_sha256": "7b2151bf485fca1074c48576cbfc59f239b2bf9b9c45b98553d0c67f35c7a9f7",
+      "raw_sha256": "771c2d3ee45104b14df85745786ec56cfe35c8229287e30ad96ff12a07b4a374",
+      "masked_sha256": "908f68c2a32a834280ff9fe16630427434110806095f25c84144f30b2b0479df",
+      "frame": "0xb0"
+    },
+    "scale": {
+      "source_sha256": "38ec6393ff2ca5ce95bbd39f1834b4447bef838ac2376bd999a2e4f159c8b73b",
+      "token_sha256": "235b7d6352e155ecb4ae1fd82cb6f9ab91fac4bd194f57fde2231a46be3e724e",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -197,8 +197,7 @@\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n \tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n+\tone.Scale(Vector3(1.0f, 1.25f, 1.25f));\n \ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n",
+      "object_sha256": "4a8e2955cf04a9296c2ae8517e8bbce23a015b2a8a1f6cc34b76c85b80fdb79a",
+      "raw_rows": 16,
+      "masked_rows": 16,
+      "code_sha256": "1e3695a52904a8bfe4e9dc06e3d9689e3177aac1be72f9d6fc6922b578481486",
+      "raw_sha256": "778b22afdc362a392e9d6e4c9108fc41f4eb765e71e44b92f464167681122072",
+      "masked_sha256": "d97ab75e803e37fd4948d5f5e853ee6743e0c6ceeb944a07eb057a8d66c559ca",
+      "frame": "0xb0"
+    },
+    "cse": {
+      "source_sha256": "fc00f166d26825941d71d5b596590311476d43e3666c6927334a6e6643d0f66c",
+      "token_sha256": "e39357c87511a17bae429b4634cceb944d576022c6f3f6f2aed2b41caeb6d045",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -196,9 +196,8 @@\n \tVector3 one(0.0f, c * range, s * range);\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n+\tVector3 two(0.0f, c * range, s * range); one.X = range + range; two.X = range + range;\n+\tone.Scale(Vector3(1.0f, 1.25f, 1.25f));\n \ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n",
+      "object_sha256": "0e5cacd3cf4775fa2e83fc9aa1da6cbc80ef261f75e93953176530df572388c7",
+      "raw_rows": 8,
+      "masked_rows": 8,
+      "code_sha256": "212a76f4d6874e8d6f4110d3311d161408bd28258d6f2ae451efab2a519e9462",
+      "raw_sha256": "8c9209a15ad017a966e82adedcd6dd3fdcf2f3164370fe933f494b7b9ee6a4b9",
+      "masked_sha256": "9f3e3f5178654e032fcd636fc4cfa5603c2f756e2f1f8de4703c105a25571e4f",
+      "frame": "0xb0"
+    },
+    "one-only": {
+      "source_sha256": "8803bcefdf0833f2c712f0b6b7ede9ee7ba7324bce670414ab768845fce6493c",
+      "token_sha256": "f5aa379bb0d3e4be52871b420b8becfa7305608931383402e5e63702076c369c",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -193,12 +193,11 @@\n \tfloat range = CameraManagerClass::Unknown_79B6B0();\n \tfloat s = WWMath::Sin(angle);\n \tfloat c = WWMath::Cos(angle);\n-\tVector3 one(0.0f, c * range, s * range);\n+\tVector3 one(range, c * range, s * range);\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n+\tVector3 two(0.0f, c * range, s * range); two.X = range + range;\n+\tone.Scale(Vector3(2.0f, 1.25f, 1.25f));\n \ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n",
+      "object_sha256": "e48a7d6d1d4d56eef5c0b03dda533bbaf2ae3436651d489cfce9d0eed46fde00",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "98656c7dfe7b4e2350c3b7d3ac6ae68ae857f4aff7f24d46886c7ad88b7c6650",
+      "raw_sha256": "cbd3707a3173e14ed22a1d71f30e2e001196974d829efc41c9d9e46f0d0d99da",
+      "masked_sha256": "908f68c2a32a834280ff9fe16630427434110806095f25c84144f30b2b0479df",
+      "frame": "0xb0"
+    },
+    "two-only": {
+      "source_sha256": "a6962d20ce15002e1d14c82d840216f9ab59273bb6315ed1cb830ecad5e73d84",
+      "token_sha256": "2991de96eefeb70bcbadb4e0d1fce6b6aecb788652ea06f992ec4331a786e7a7",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -196,10 +196,11 @@\n \tVector3 one(0.0f, c * range, s * range);\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n+\tVector3 two(range, c * range, s * range);\n+\tone.X = range + range;\n \tone.Y *= 1.25f;\n \tone.Z *= 1.25f;\n-\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n+\ttwo.Scale(Vector3(2.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n \tVector3 first = frame * one;\n",
+      "object_sha256": "c74c75d453e58045231093bab751fb5902d42197be5920a295b630e286329281",
+      "raw_rows": 4,
+      "masked_rows": 0,
+      "code_sha256": "7b2151bf485fca1074c48576cbfc59f239b2bf9b9c45b98553d0c67f35c7a9f7",
+      "raw_sha256": "771c2d3ee45104b14df85745786ec56cfe35c8229287e30ad96ff12a07b4a374",
+      "masked_sha256": "908f68c2a32a834280ff9fe16630427434110806095f25c84144f30b2b0479df",
+      "frame": "0xb0"
+    },
+    "one-double": {
+      "source_sha256": "4d54878d2e9f83050e356f380df99d7689e889c7075142e0bfc63c0c2ab8df50",
+      "token_sha256": "babfeed00e478c670299bbc0e89ec666edd40cd9d9379d9eed9906b9b982a27b",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -193,13 +193,12 @@\n \tfloat range = CameraManagerClass::Unknown_79B6B0();\n \tfloat s = WWMath::Sin(angle);\n \tfloat c = WWMath::Cos(angle);\n-\tVector3 one(0.0f, c * range, s * range);\n+\tVector3 one(range + range, c * range, s * range);\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n-\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n+\tVector3 two(range, c * range, s * range);\n+\tone.Scale(Vector3(1.0f, 1.25f, 1.25f));\n+\ttwo.Scale(Vector3(2.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n \tVector3 first = frame * one;\n",
+      "object_sha256": "5c301587e390a8983b66620c5e0e8e8154fbbb581b91230274bf62a883998366",
+      "raw_rows": 189,
+      "masked_rows": 35,
+      "code_sha256": "13dd03fb2ee5ef2b1a2d6d72be82805e937d3c8c9972deacb8c25acd67fa8b1f",
+      "raw_sha256": "b19d90cd59caf7bee8191a993198a63b10e9fa35ca653cbe6b14354907041d80",
+      "masked_sha256": "830f0f14f98cde4f79dc6fa46fa19e629c98c3ca80803680d3201f6dce8ea28a",
+      "frame": "0xb0"
+    },
+    "two-double": {
+      "source_sha256": "fc216a642a33d87d9eab31a078aa02bbc4f89242e66a86bcd49e3d765e830757",
+      "token_sha256": "2041fb3a467286cfd3dab1f960753d7d360a84f522e19a45e69f3b53ad2edd8f",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -193,12 +193,11 @@\n \tfloat range = CameraManagerClass::Unknown_79B6B0();\n \tfloat s = WWMath::Sin(angle);\n \tfloat c = WWMath::Cos(angle);\n-\tVector3 one(0.0f, c * range, s * range);\n+\tVector3 one(range, c * range, s * range);\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n+\tVector3 two(range + range, c * range, s * range);\n+\tone.Scale(Vector3(2.0f, 1.25f, 1.25f));\n \ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n",
+      "object_sha256": "126b8034e271008f0b63d86705857cce252b2938c28e234d071966b9a1fd142f",
+      "raw_rows": 159,
+      "masked_rows": 47,
+      "code_sha256": "90f8bd5eecdf2924bd55313a8b698274faf7de289eaa0a3ab76f5053bad0a41f",
+      "raw_sha256": "a96fec8869782ecab7d7640961addf9796fa9121c3a62b56f07758c144c47152",
+      "masked_sha256": "d2de8eb0bf4cbf42f84e64ceaee20e6feb677f4ffeae0765258e9fdec929da13",
+      "frame": "0xb0"
+    },
+    "forward-ctor-1": {
+      "source_sha256": "61e9d395a7996bff977ac64dd1537d410ff366dea83d73e90bba24bff99eebc8",
+      "token_sha256": "e80187747b1f92614b106d9ee5a0ce12e8818d1edf478c2d700bc5b46a151d8b",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -193,13 +193,13 @@\n \tfloat range = CameraManagerClass::Unknown_79B6B0();\n \tfloat s = WWMath::Sin(angle);\n \tfloat c = WWMath::Cos(angle);\n-\tVector3 one(0.0f, c * range, s * range);\n+\tVector3 one(range, c * range, s * range);\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n-\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n+\tVector3 two(range, c * range, s * range);\n+\tVector3 scale(2.0f, 1.25f, 1.25f);\n+\tone.Scale(scale);\n+\ttwo.Scale(scale);\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n \tVector3 first = frame * one;\n",
+      "object_sha256": "b1a6c08b6be5571de8c2b3f17437df8b5f366ad6129d2c2f08a899c1b54a016b",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "98656c7dfe7b4e2350c3b7d3ac6ae68ae857f4aff7f24d46886c7ad88b7c6650",
+      "raw_sha256": "cbd3707a3173e14ed22a1d71f30e2e001196974d829efc41c9d9e46f0d0d99da",
+      "masked_sha256": "908f68c2a32a834280ff9fe16630427434110806095f25c84144f30b2b0479df",
+      "frame": "0xb0"
+    },
+    "final": {
+      "source_sha256": "81f417f4b7e9c0a756246ce8814f72be12a068c498323e1512c1785421ec9b18",
+      "token_sha256": "5619a0e0fb526b595e46b026751a9539c364ef6c2290308bc156b0f673cb3151",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -175,7 +175,7 @@\n \t}\n }\n \n-// NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only)\n+\n // 0x7981B0\n void WarpCameraControllerClass::Unknown_7981B0()\n {\n@@ -193,13 +193,13 @@\n \tfloat range = CameraManagerClass::Unknown_79B6B0();\n \tfloat s = WWMath::Sin(angle);\n \tfloat c = WWMath::Cos(angle);\n-\tVector3 one(0.0f, c * range, s * range);\n+\tVector3 one(range, c * range, s * range);\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n-\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n+\tVector3 two(range, c * range, s * range);\n+\n+\tone.Scale(Vector3(2.0f, 1.25f, 1.25f));\n+\ttwo.Scale(Vector3(2.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n \tVector3 first = frame * one;\n@@ -282,6 +282,6 @@\n ** The object 0x7979A0-0x798ACF: after camctrl_tractor.cpp's (its <string> initialiser 0x797970), ending with its own at\n ** 0x798AB0. No __FILE__ or assert: the name is PROVISIONAL (D137). In the slot +0x08 0x797B50 phase 1 has its own copy\n ** of phase 3's body (the client keeps one copy, after phase 2's: its jump table sends 1 and 3 to 0x797BDC / 0x797BEB). The module's\n-** placement 0x7981B0 remains NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2).\n+** placement at 0x7981B0 scales both offsets by (2, 1.25, 1.25). VC6 doubles the shared range with one fadd.\n ** 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order.\n */\n",
+      "object_sha256": "ac2e789162e96d717d9d9ae8c865006b843a59ce6aabf554b469a67c8b4bd1bf",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "98656c7dfe7b4e2350c3b7d3ac6ae68ae857f4aff7f24d46886c7ad88b7c6650",
+      "raw_sha256": "cbd3707a3173e14ed22a1d71f30e2e001196974d829efc41c9d9e46f0d0d99da",
+      "masked_sha256": "908f68c2a32a834280ff9fe16630427434110806095f25c84144f30b2b0479df",
+      "frame": "0xb0"
+    },
+    "submitted": {
+      "source_sha256": "e785a6308b3b064fd51ca0a6529b4081e4974b9aa7e8799190c03eb3b98b4e6d",
+      "token_sha256": "5619a0e0fb526b595e46b026751a9539c364ef6c2290308bc156b0f673cb3151",
+      "patch": "--- a/app/client/unknown_7979a0.cpp\n+++ b/app/client/unknown_7979a0.cpp\n@@ -175,7 +175,6 @@\n \t}\n }\n \n-// NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only)\n // 0x7981B0\n void WarpCameraControllerClass::Unknown_7981B0()\n {\n@@ -193,13 +192,13 @@\n \tfloat range = CameraManagerClass::Unknown_79B6B0();\n \tfloat s = WWMath::Sin(angle);\n \tfloat c = WWMath::Cos(angle);\n-\tVector3 one(0.0f, c * range, s * range);\n+\tVector3 one(range, c * range, s * range);\t// NAME 1 neutral [one]: camera offset\n \ts = WWMath::Sin(back);\n \tc = WWMath::Cos(back);\n-\tVector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;\n-\tone.Y *= 1.25f;\n-\tone.Z *= 1.25f;\n-\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n+\tVector3 two(range, c * range, s * range);\t// NAME 1 neutral [two]: camera offset\n+\n+\tone.Scale(Vector3(2.0f, 1.25f, 1.25f));\n+\ttwo.Scale(Vector3(2.0f, 1.25f, 1.25f));\n \n \tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n \tVector3 first = frame * one;\n@@ -282,6 +281,6 @@\n ** The object 0x7979A0-0x798ACF: after camctrl_tractor.cpp's (its <string> initialiser 0x797970), ending with its own at\n ** 0x798AB0. No __FILE__ or assert: the name is PROVISIONAL (D137). In the slot +0x08 0x797B50 phase 1 has its own copy\n ** of phase 3's body (the client keeps one copy, after phase 2's: its jump table sends 1 and 3 to 0x797BDC / 0x797BEB). The module's\n-** placement 0x7981B0 remains NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2).\n+** placement at 0x7981B0 scales both offsets by (2, 1.25, 1.25). VC6 doubles the shared range with one fadd.\n ** 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order.\n */\n",
+      "object_sha256": "cc3b3197d9765433db44fb6d8f09f4ae5700ceff054d9b1880336006dc4d435e",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "98656c7dfe7b4e2350c3b7d3ac6ae68ae857f4aff7f24d46886c7ad88b7c6650",
+      "raw_sha256": "cbd3707a3173e14ed22a1d71f30e2e001196974d829efc41c9d9e46f0d0d99da",
+      "masked_sha256": "908f68c2a32a834280ff9fe16630427434110806095f25c84144f30b2b0479df",
+      "frame": "0xb0"
+    }
+  },
+  "integration": "The submitted form adds declaration evidence and removes an empty line. An additional cold rebuild matches final except for the object timestamp. It is excluded from the trial counts."
+}
