@@ -15450,9 +15450,9 @@
  },
  {
   "address": "0x687430",
-  "symbol": "??1?$SList@UInterfaceRenderObjEntryStruct@@@@UAE@XZ",
+  "symbol": "??1?$SList@VInterfaceRenderObjClass@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$SList@UInterfaceUnknown58EntryStruct@@@@UAE@XZ",
-  "replaces": "??1?$SList@UInterfaceUnknown58EntryStruct@@@@UAE@XZ"
+  "replaces": "??1?$SList@UInterfaceRenderObjEntryStruct@@@@UAE@XZ"
  },
  {
   "address": "0x687480",
@@ -15462,9 +15462,9 @@
  },
  {
   "address": "0x6874D0",
-  "symbol": "??_G?$SList@UInterfaceRenderObjEntryStruct@@@@UAEPAXI@Z",
+  "symbol": "??_G?$SList@VInterfaceRenderObjClass@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$SList@UInterfaceUnknown58EntryStruct@@@@UAEPAXI@Z",
-  "replaces": "??_G?$SList@UInterfaceUnknown58EntryStruct@@@@UAEPAXI@Z"
+  "replaces": "??_G?$SList@UInterfaceRenderObjEntryStruct@@@@UAEPAXI@Z"
  },
  {
   "address": "0x687540",
@@ -15474,75 +15474,75 @@
  },
  {
   "address": "0x6875B0",
-  "symbol": "?Add_Head@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NAAV1@@Z",
+  "symbol": "?Add_Head@?$SList@VInterfaceRenderObjClass@@@@UAE_NAAV1@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Add_Head@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NAAV1@@Z",
-  "replaces": "?Add_Head@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NAAV1@@Z"
+  "replaces": "?Add_Head@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NAAV1@@Z"
  },
  {
   "address": "0x687640",
-  "symbol": "?Add_Head@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@@Z",
+  "symbol": "?Add_Head@?$SList@VInterfaceRenderObjClass@@@@UAE_NPAVInterfaceRenderObjClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Add_Head@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@@Z",
-  "replaces": "?Add_Head@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@@Z"
+  "replaces": "?Add_Head@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@@Z"
  },
  {
   "address": "0x6877C0",
-  "symbol": "?Add_Tail@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NAAV1@@Z",
+  "symbol": "?Add_Tail@?$SList@VInterfaceRenderObjClass@@@@UAE_NAAV1@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Add_Tail@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NAAV1@@Z",
-  "replaces": "?Add_Tail@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NAAV1@@Z"
+  "replaces": "?Add_Tail@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NAAV1@@Z"
  },
  {
   "address": "0x687800",
-  "symbol": "?Add_Tail@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@@Z",
+  "symbol": "?Add_Tail@?$SList@VInterfaceRenderObjClass@@@@UAE_NPAVInterfaceRenderObjClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Add_Tail@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@@Z",
-  "replaces": "?Add_Tail@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@@Z"
+  "replaces": "?Add_Tail@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@@Z"
  },
  {
   "address": "0x687980",
-  "symbol": "?Remove_Head@?$SList@UInterfaceRenderObjEntryStruct@@@@UAEPAUInterfaceRenderObjEntryStruct@@XZ",
+  "symbol": "?Remove_Head@?$SList@VInterfaceRenderObjClass@@@@UAEPAVInterfaceRenderObjClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Remove_Head@?$SList@UInterfaceUnknown58EntryStruct@@@@UAEPAUInterfaceUnknown58EntryStruct@@XZ",
-  "replaces": "?Remove_Head@?$SList@UInterfaceUnknown58EntryStruct@@@@UAEPAUInterfaceUnknown58EntryStruct@@XZ"
+  "replaces": "?Remove_Head@?$SList@UInterfaceRenderObjEntryStruct@@@@UAEPAUInterfaceRenderObjEntryStruct@@XZ"
  },
  {
   "address": "0x6879C0",
-  "symbol": "?Remove_Tail@?$SList@UInterfaceRenderObjEntryStruct@@@@UAEPAUInterfaceRenderObjEntryStruct@@XZ",
+  "symbol": "?Remove_Tail@?$SList@VInterfaceRenderObjClass@@@@UAEPAVInterfaceRenderObjClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Remove_Tail@?$SList@UInterfaceUnknown58EntryStruct@@@@UAEPAUInterfaceUnknown58EntryStruct@@XZ",
-  "replaces": "?Remove_Tail@?$SList@UInterfaceUnknown58EntryStruct@@@@UAEPAUInterfaceUnknown58EntryStruct@@XZ"
+  "replaces": "?Remove_Tail@?$SList@UInterfaceRenderObjEntryStruct@@@@UAEPAUInterfaceRenderObjEntryStruct@@XZ"
  },
  {
   "address": "0x6879F0",
-  "symbol": "?Remove@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@@Z",
+  "symbol": "?Remove@?$SList@VInterfaceRenderObjClass@@@@UAE_NPAVInterfaceRenderObjClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Remove@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@@Z",
-  "replaces": "?Remove@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@@Z"
+  "replaces": "?Remove@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@@Z"
  },
  {
   "address": "0x687A80",
-  "symbol": "?Remove_All@?$SList@UInterfaceRenderObjEntryStruct@@@@UAEXXZ",
+  "symbol": "?Remove_All@?$SList@VInterfaceRenderObjClass@@@@UAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Remove_All@?$SList@UInterfaceUnknown58EntryStruct@@@@UAEXXZ",
-  "replaces": "?Remove_All@?$SList@UInterfaceUnknown58EntryStruct@@@@UAEXXZ"
+  "replaces": "?Remove_All@?$SList@UInterfaceRenderObjEntryStruct@@@@UAEXXZ"
  },
  {
   "address": "0x687AD0",
-  "symbol": "?Insert_Before@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@0@Z",
+  "symbol": "?Insert_Before@?$SList@VInterfaceRenderObjClass@@@@UAE_NPAVInterfaceRenderObjClass@@0@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Insert_Before@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@0@Z",
-  "replaces": "?Insert_Before@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@0@Z"
+  "replaces": "?Insert_Before@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@0@Z"
  },
  {
   "address": "0x687B90",
-  "symbol": "?Insert_After@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@0@Z",
+  "symbol": "?Insert_After@?$SList@VInterfaceRenderObjClass@@@@UAE_NPAVInterfaceRenderObjClass@@0@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Insert_After@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@0@Z",
-  "replaces": "?Insert_After@?$SList@UInterfaceUnknown58EntryStruct@@@@UAE_NPAUInterfaceUnknown58EntryStruct@@0@Z"
+  "replaces": "?Insert_After@?$SList@UInterfaceRenderObjEntryStruct@@@@UAE_NPAUInterfaceRenderObjEntryStruct@@0@Z"
  },
  {
   "address": "0x687C50",
-  "symbol": "?Is_Empty@?$SList@UInterfaceRenderObjEntryStruct@@@@UBE_NXZ",
+  "symbol": "?Is_Empty@?$SList@VInterfaceRenderObjClass@@@@UBE_NXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Is_Empty@?$SList@UInterfaceUnknown58EntryStruct@@@@UBE_NXZ",
-  "replaces": "?Is_Empty@?$SList@UInterfaceUnknown58EntryStruct@@@@UBE_NXZ"
+  "replaces": "?Is_Empty@?$SList@UInterfaceRenderObjEntryStruct@@@@UBE_NXZ"
  },
  {
   "address": "0x687C70",
-  "symbol": "?Get_Count@?$SList@UInterfaceRenderObjEntryStruct@@@@UBEJXZ",
+  "symbol": "?Get_Count@?$SList@VInterfaceRenderObjClass@@@@UBEJXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get_Count@?$SList@UInterfaceUnknown58EntryStruct@@@@UBEJXZ",
-  "replaces": "?Get_Count@?$SList@UInterfaceUnknown58EntryStruct@@@@UBEJXZ"
+  "replaces": "?Get_Count@?$SList@UInterfaceRenderObjEntryStruct@@@@UBEJXZ"
  },
  {
   "address": "0x687CA0",
@@ -15674,9 +15674,9 @@
  },
  {
   "address": "0xAFC89C",
-  "symbol": "??_7?$SList@UInterfaceRenderObjEntryStruct@@@@6B@",
+  "symbol": "??_7?$SList@VInterfaceRenderObjClass@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$SList@UInterfaceUnknown58EntryStruct@@@@6B@",
-  "replaces": "??_7?$SList@UInterfaceUnknown58EntryStruct@@@@6B@",
+  "replaces": "??_7?$SList@UInterfaceRenderObjEntryStruct@@@@6B@",
   "kind": "vtable"
  },
  {
@@ -20654,9 +20654,9 @@
  },
  {
   "address": "0xAFFE6C",
-  "symbol": "??_7CameraEffectClass@@6B@",
+  "symbol": "??_7CameraEffectsBase@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7UnknownAFFE6CClass@@6B@",
-  "replaces": "??_7UnknownAFFE6CClass@@6B@",
+  "replaces": "??_7CameraEffectClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -41207,5 +41207,152 @@
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was Unknown78A910AnimStruct",
   "kind": "function",
   "replaces": "??_GUnknown78A910AnimStruct@@QAEPAXI@Z"
+ },
+ {
+  "address": "0x686740",
+  "symbol": "??0InterfaceRenderObjClass@@QAE@PAVRenderObjClass@@PAVSceneClass@@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was InterfaceRenderObjEntryStruct",
+  "kind": "function",
+  "replaces": "??0InterfaceRenderObjEntryStruct@@QAE@PAVRenderObjClass@@PAVSceneClass@@@Z"
+ },
+ {
+  "address": "0x6867C0",
+  "symbol": "??1InterfaceRenderObjClass@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was InterfaceRenderObjEntryStruct",
+  "kind": "function",
+  "replaces": "??1InterfaceRenderObjEntryStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x686840",
+  "symbol": "?Add@InterfaceRenderObjClass@@QAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was InterfaceRenderObjEntryStruct",
+  "kind": "function",
+  "replaces": "?Add@InterfaceRenderObjEntryStruct@@QAEXXZ"
+ },
+ {
+  "address": "0x686880",
+  "symbol": "?Remove@InterfaceRenderObjClass@@QAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was InterfaceRenderObjEntryStruct",
+  "kind": "function",
+  "replaces": "?Remove@InterfaceRenderObjEntryStruct@@QAEXXZ"
+ },
+ {
+  "address": "0x6868A0",
+  "symbol": "?Set_Scene@InterfaceRenderObjClass@@QAEXPAVSceneClass@@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was InterfaceRenderObjEntryStruct",
+  "kind": "function",
+  "replaces": "?Set_Scene@InterfaceRenderObjEntryStruct@@QAEXPAVSceneClass@@@Z"
+ },
+ {
+  "address": "0x6E3530",
+  "symbol": "??0CameraEffectsBase@@QAE@PAVCameraEffectsClass@@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "??0CameraEffectClass@@QAE@PAVCameraEffectsClass@@@Z"
+ },
+ {
+  "address": "0x6E3560",
+  "symbol": "??1CameraEffectsBase@@QAE@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "??1CameraEffectClass@@QAE@XZ"
+ },
+ {
+  "address": "0x6E3F90",
+  "symbol": "??_G?$SList@VCameraEffectsBase@@@@UAEPAXI@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "??_G?$SList@VCameraEffectClass@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x6E4000",
+  "symbol": "?Add_Head@?$SList@VCameraEffectsBase@@@@UAE_NAAV1@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Add_Head@?$SList@VCameraEffectClass@@@@UAE_NAAV1@@Z"
+ },
+ {
+  "address": "0x6E4090",
+  "symbol": "?Add_Head@?$SList@VCameraEffectsBase@@@@UAE_NPAVCameraEffectsBase@@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Add_Head@?$SList@VCameraEffectClass@@@@UAE_NPAVCameraEffectClass@@@Z"
+ },
+ {
+  "address": "0x6E4210",
+  "symbol": "?Add_Tail@?$SList@VCameraEffectsBase@@@@UAE_NAAV1@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Add_Tail@?$SList@VCameraEffectClass@@@@UAE_NAAV1@@Z"
+ },
+ {
+  "address": "0x6E4250",
+  "symbol": "?Add_Tail@?$SList@VCameraEffectsBase@@@@UAE_NPAVCameraEffectsBase@@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Add_Tail@?$SList@VCameraEffectClass@@@@UAE_NPAVCameraEffectClass@@@Z"
+ },
+ {
+  "address": "0x6E43D0",
+  "symbol": "?Remove_Head@?$SList@VCameraEffectsBase@@@@UAEPAVCameraEffectsBase@@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Remove_Head@?$SList@VCameraEffectClass@@@@UAEPAVCameraEffectClass@@XZ"
+ },
+ {
+  "address": "0x6E4410",
+  "symbol": "?Remove_Tail@?$SList@VCameraEffectsBase@@@@UAEPAVCameraEffectsBase@@XZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Remove_Tail@?$SList@VCameraEffectClass@@@@UAEPAVCameraEffectClass@@XZ"
+ },
+ {
+  "address": "0x6E4440",
+  "symbol": "?Remove@?$SList@VCameraEffectsBase@@@@UAE_NPAVCameraEffectsBase@@@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Remove@?$SList@VCameraEffectClass@@@@UAE_NPAVCameraEffectClass@@@Z"
+ },
+ {
+  "address": "0x6E44D0",
+  "symbol": "?Remove_All@?$SList@VCameraEffectsBase@@@@UAEXXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Remove_All@?$SList@VCameraEffectClass@@@@UAEXXZ"
+ },
+ {
+  "address": "0x6E4520",
+  "symbol": "?Insert_Before@?$SList@VCameraEffectsBase@@@@UAE_NPAVCameraEffectsBase@@0@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Insert_Before@?$SList@VCameraEffectClass@@@@UAE_NPAVCameraEffectClass@@0@Z"
+ },
+ {
+  "address": "0x6E45E0",
+  "symbol": "?Insert_After@?$SList@VCameraEffectsBase@@@@UAE_NPAVCameraEffectsBase@@0@Z",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Insert_After@?$SList@VCameraEffectClass@@@@UAE_NPAVCameraEffectClass@@0@Z"
+ },
+ {
+  "address": "0x6E46A0",
+  "symbol": "?Is_Empty@?$SList@VCameraEffectsBase@@@@UBE_NXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Is_Empty@?$SList@VCameraEffectClass@@@@UBE_NXZ"
+ },
+ {
+  "address": "0x6E46C0",
+  "symbol": "?Get_Count@?$SList@VCameraEffectsBase@@@@UBEJXZ",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "function",
+  "replaces": "?Get_Count@?$SList@VCameraEffectClass@@@@UBEJXZ"
+ },
+ {
+  "address": "0xAFFE20",
+  "symbol": "??_7?$SList@VCameraEffectsBase@@@@6B@",
+  "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was CameraEffectClass",
+  "kind": "vtable",
+  "replaces": "??_7?$SList@VCameraEffectClass@@@@6B@"
  }
 ]

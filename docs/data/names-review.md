@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4970 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4972 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5997 | 25 |
-| 2 | one namer's description of what it is or does | 14358 | 2925 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16149 | 4180 |
+| 3 | two models agree, and the name follows the conventions | 5995 | 25 |
+| 2 | one namer's description of what it is or does | 14388 | 2925 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16151 | 4180 |
 
 ## For review (score 3 and below)
 
@@ -548,6 +548,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54` | `app/client/cameraeffects.cpp:134` | untagged neutral name |
 | 1 | `Unknown_491550` | `app/client/cameraeffects.cpp:139` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/cameraeffects.cpp:260` | untagged neutral name |
+| 1 | `UnknownAFFE64Class::UnknownAFFE64Class` | `app/client/cameraeffects.cpp:275` | neutral: the placeholder kept (IM8 renamed only its type) |
+| 1 | `UnknownAFFE84Class::UnknownAFFE84Class` | `app/client/cameraeffects.cpp:306` | neutral: the placeholder kept (IM8 renamed only its type) |
+| 1 | `UnknownAFFE70Class::UnknownAFFE70Class` | `app/client/cameraeffects.cpp:365` | neutral: the placeholder kept (IM8 renamed only its type) |
 | 1 | `cammod.h` | `app/client/cammod.h:3` | PROVISIONAL (D137) |
 | 1 | `on` | `app/client/cammod.h:15` | neutral |
 | 1 | `Unknown14` | `app/client/cammod_chase.cpp:14` | untagged neutral name |
@@ -3394,7 +3397,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_28` | `app/client/intrlist.cpp:112` | untagged neutral name |
 | 1 | `InterfaceUnknown58Class` | `app/client/intrlist.cpp:115` | untagged neutral name |
 | 1 | `Unknown_686DA0` | `app/client/intrlist.cpp:118` | untagged neutral name |
-| 1 | `Unknown_686DD0` | `app/client/intrlist.cpp:119` | untagged neutral name |
 | 1 | `Unknown_686F10` | `app/client/intrlist.cpp:130` | untagged neutral name |
 | 1 | `InterfaceUnknown64Class` | `app/client/intrlist.cpp:133` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/intrlist.cpp:144` | untagged neutral name |
@@ -16794,20 +16796,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `fov` | `app/client/camera_manager.h:59` | builder: parameter of Set_FOV |
 | 2 | `Get_FOV` | `app/client/camera_manager.h:60` | builder: what it returns |
 | 2 | `FOV` | `app/client/camera_manager.h:73` | sclient.cpp's |
-| 2 | `CameraEffectClass` | `app/client/cameraeffects.cpp:24` | builder: the class's name |
+| 2 | `CameraEffectsBase` | `app/client/cameraeffects.cpp:24` | builder: the class's name |
 | 2 | `Get_Accel_Value` | `app/client/cameraeffects.cpp:69` | builder; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float) |
 | 2 | `accel` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `time` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `client` | `app/client/cameraeffects.cpp:95` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/cameraeffects.cpp:97` | builder |
 | 2 | `field` | `app/client/cameraeffects.cpp:99` | builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal) |
+| 2 | `node` | `app/client/cameraeffects.cpp:120` | builder |
+| 2 | `done` | `app/client/cameraeffects.cpp:127` | builder |
 | 2 | `camera` | `app/client/cameraeffects.cpp:134` | builder: the view's camera (slot +0x54) |
 | 2 | `self` | `app/client/cameraeffects.cpp:258` | builder: the space client (As_Space_Client) |
-| 2 | `CameraEffectClass::~CameraEffectClass` | `app/client/cameraeffects.cpp:273` | builder: the class's name |
+| 2 | `CameraEffectsBase::CameraEffectsBase` | `app/client/cameraeffects.cpp:269` | builder |
+| 2 | `CameraEffectsBase::~CameraEffectsBase` | `app/client/cameraeffects.cpp:273` | builder: the class's name |
 | 2 | `self` | `app/client/cameraeffects.cpp:314` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/cameraeffects.cpp:318` | builder |
 | 2 | `max_power` | `app/client/cameraeffects.cpp:323` | builder: the 'MaxShieldPower' field |
 | 2 | `percent` | `app/client/cameraeffects.cpp:325` | builder: the 'ShieldPercent' field |
+| 2 | `TimedShakeEffectClass::TimedShakeEffectClass` | `app/client/cameraeffects.cpp:391` | builder |
 | 2 | `des_pos` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
 | 2 | `des_quat` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
 | 2 | `y` | `app/client/cammod_chase.cpp:159` | builder: the flattened frame's Y axis (Matrix3D::Set's y) and the translation kept |
@@ -19262,6 +19268,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Active` | `app/client/intrface.h:98` | builder: the FAIL_IF's |
 | 2 | `PartialDeactivatedGadget` | `app/client/intrface.h:99` | builder: the assert's |
 | 2 | `owner` | `app/client/intrface.h:107` | builder: parameter of InterfaceKeyHandlerClass |
+| 2 | `InterfaceRenderObjClass` | `app/client/intrlist.cpp:17` | builder |
+| 2 | `robj` | `app/client/intrlist.cpp:17` | builder: parameter of InterfaceRenderObjClass |
+| 2 | `scene` | `app/client/intrlist.cpp:17` | builder: parameter of InterfaceRenderObjClass |
+| 2 | `InterfaceRenderObjClass` | `app/client/intrlist.cpp:18` | builder |
 | 2 | `Add` | `app/client/intrlist.cpp:19` | RenderObjClass::Add's |
 | 2 | `Remove` | `app/client/intrlist.cpp:20` | RenderObjClass::Remove's |
 | 2 | `View` | `app/client/intrlist.cpp:28` | builder: the FAIL_IF's |
@@ -19277,7 +19287,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `parent` | `app/client/intrlist.cpp:33` | builder: parameter of Activate |
 | 2 | `dispatcher` | `app/client/intrlist.cpp:34` | builder: parameter of Deactivate |
 | 2 | `parent` | `app/client/intrlist.cpp:34` | builder: parameter of Deactivate |
+| 2 | `InterfaceRenderObjClass::InterfaceRenderObjClass` | `app/client/intrlist.cpp:37` | builder |
+| 2 | `robj` | `app/client/intrlist.cpp:37` | builder: parameter of InterfaceRenderObjClass::InterfaceRenderObjClass |
+| 2 | `scene` | `app/client/intrlist.cpp:37` | builder: parameter of InterfaceRenderObjClass::InterfaceRenderObjClass |
+| 2 | `InterfaceRenderObjClass::~InterfaceRenderObjClass` | `app/client/intrlist.cpp:38` | builder |
 | 2 | `Data` | `app/client/intrlist.cpp:43` | builder |
+| 2 | `InterfaceRenderObjClass::Set_Scene` | `app/client/intrlist.cpp:57` | builder |
+| 2 | `scene` | `app/client/intrlist.cpp:57` | builder: parameter of InterfaceRenderObjClass::Set_Scene |
 | 2 | `InterfaceGadgetClass::InterfaceGadgetClass` | `app/client/intrlist.cpp:60` | builder |
 | 2 | `gadget` | `app/client/intrlist.cpp:60` | builder: parameter of InterfaceGadgetClass::InterfaceGadgetClass |
 | 2 | `data` | `app/client/intrlist.cpp:60` | builder: parameter of InterfaceGadgetClass::InterfaceGadgetClass |
@@ -19297,6 +19313,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InterfaceGadgetClass::Set_View` | `app/client/intrlist.cpp:109` | builder |
 | 2 | `view` | `app/client/intrlist.cpp:109` | builder: parameter of InterfaceGadgetClass::Set_View |
 | 2 | `layer` | `app/client/intrlist.cpp:109` | builder: parameter of InterfaceGadgetClass::Set_View |
+| 2 | `InterfaceUnknown58Class::~InterfaceUnknown58Class` | `app/client/intrlist.cpp:116` | builder |
+| 2 | `next` | `app/client/intrlist.cpp:116` | builder: parameter of InterfaceUnknown58Class::~InterfaceUnknown58Class |
+| 2 | `n` | `app/client/intrlist.cpp:116` | builder: parameter of InterfaceUnknown58Class::~InterfaceUnknown58Class |
+| 2 | `e` | `app/client/intrlist.cpp:116` | builder: parameter of InterfaceUnknown58Class::~InterfaceUnknown58Class |
+| 2 | `InterfaceUnknown58Class::Add_Render_Object` | `app/client/intrlist.cpp:117` | builder |
+| 2 | `r` | `app/client/intrlist.cpp:117` | builder: parameter of InterfaceUnknown58Class::Add_Render_Object |
+| 2 | `s` | `app/client/intrlist.cpp:117` | builder: parameter of InterfaceUnknown58Class::Add_Render_Object |
+| 2 | `InterfaceUnknown58Class::Unknown_686DD0` | `app/client/intrlist.cpp:119` | builder |
+| 2 | `r` | `app/client/intrlist.cpp:119` | builder: parameter of InterfaceUnknown58Class::Unknown_686DD0 |
+| 2 | `next` | `app/client/intrlist.cpp:119` | builder: parameter of InterfaceUnknown58Class::Unknown_686DD0 |
+| 2 | `n` | `app/client/intrlist.cpp:119` | builder: parameter of InterfaceUnknown58Class::Unknown_686DD0 |
+| 2 | `e` | `app/client/intrlist.cpp:119` | builder: parameter of InterfaceUnknown58Class::Unknown_686DD0 |
+| 2 | `InterfaceUnknown58Class::Activate` | `app/client/intrlist.cpp:121` | builder |
+| 2 | `n` | `app/client/intrlist.cpp:121` | builder: parameter of InterfaceUnknown58Class::Activate |
+| 2 | `for` | `app/client/intrlist.cpp:125` | builder |
+| 2 | `for` | `app/client/intrlist.cpp:131` | builder |
 | 2 | `next` | `app/client/intrlist.cpp:137` | builder |
 | 2 | `for` | `app/client/intrlist.cpp:138` | builder |
 | 2 | `entry` | `app/client/intrlist.cpp:139` | builder |
@@ -30785,7 +30817,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ChaseModule` | `app/client/camera_manager.h:64` | agree qwen+sonnet; was Module: neutral |
 | 3 | `Position` | `app/client/camera_manager.h:71` | agree qwen+sonnet: neutral |
 | 3 | `Orientation` | `app/client/camera_manager.h:72` | agree qwen+sonnet: neutral |
-| 3 | `CameraEffectClass` | `app/client/cameraeffects.cpp:20` | agree qwen+sonnet; was UnknownAFFE6CClass: neutral (D10) |
 | 3 | `TimedShakeEffectClass` | `app/client/cameraeffects.cpp:60` | agree qwen+sonnet; was UnknownAFFE74Class: neutral (D10) |
 | 3 | `Get_Camera_Effects` | `app/client/cameraeffects.cpp:256` | agree qwen+sonnet; was Unknown_6E34F0: neutral (D10) |
 | 3 | `On` | `app/client/cammod.h:16` | agree qwen+sonnet: neutral (D10) |
@@ -31908,7 +31939,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Is_Active` | `app/client/intrface.h:85` | agree qwen+sonnet: the asserts' |
 | 3 | `SortMode` | `app/client/intrface.h:96` | agree qwen+sonnet; was Unknown74 |
 | 3 | `InterfaceKeyHandlerClass` | `app/client/intrface.h:107` | agree qwen+sonnet: neutral |
-| 3 | `InterfaceRenderObjEntryStruct` | `app/client/intrlist.cpp:13` | agree qwen+sonnet; was InterfaceUnknown58EntryStruct: neutral (D10) |
 | 3 | `Set_Scene` | `app/client/intrlist.cpp:21` | agree qwen+sonnet: what it does |
 | 3 | `Active` | `app/client/intrlist.cpp:29` | agree qwen+sonnet: describes what it gates |
 | 3 | `OwnsGadget` | `app/client/intrlist.cpp:30` | agree qwen+sonnet; was Unknown0D |
@@ -36538,7 +36568,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2702 |
+| thunk confirmed | 2704 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
