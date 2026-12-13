@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6005 | 25 |
-| 2 | one namer's description of what it is or does | 14119 | 2928 |
+| 2 | one namer's description of what it is or does | 14116 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16171 | 4182 |
 
 ## For review (score 3 and below)
@@ -11750,32 +11750,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown34` | `app/client/ui_talkt.cpp:919` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/ui_talkt.cpp:931` | untagged neutral name |
 | 1 | `Unknown_64EED0` | `app/client/ui_talkt.cpp:940` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_talkt.h:25` | untagged neutral name |
-| 1 | `arg` | `app/client/ui_talkt.h:27` | neutral: parameter of Change_View |
-| 1 | `Unknown_64CF90` | `app/client/ui_talkt.h:30` | untagged neutral name |
-| 1 | `Unknown_64CFC0` | `app/client/ui_talkt.h:31` | untagged neutral name |
-| 1 | `Unknown_64CFF0` | `app/client/ui_talkt.h:32` | untagged neutral name |
-| 1 | `Unknown_64D3E0` | `app/client/ui_talkt.h:33` | untagged neutral name |
-| 1 | `Unknown_64EEA0` | `app/client/ui_talkt.h:34` | untagged neutral name |
-| 1 | `Unknown_64EED0` | `app/client/ui_talkt.h:35` | untagged neutral name |
-| 1 | `Unknown_64D230` | `app/client/ui_talkt.h:36` | untagged neutral name |
-| 1 | `name` | `app/client/ui_talkt.h:37` | neutral: parameter of Set_NPC_Name |
-| 1 | `Unknown_64D360` | `app/client/ui_talkt.h:38` | untagged neutral name |
-| 1 | `Unknown_64D100` | `app/client/ui_talkt.h:39` | untagged neutral name |
-| 1 | `Unknown_64DB20` | `app/client/ui_talkt.h:40` | untagged neutral name |
-| 1 | `Unknown_64DD50` | `app/client/ui_talkt.h:41` | untagged neutral name |
-| 1 | `Unknown_64DF80` | `app/client/ui_talkt.h:42` | untagged neutral name |
-| 1 | `ui` | `app/client/ui_talkt.h:43` | neutral: parameter of Unknown_64E370 |
-| 1 | `Unknown_64E430` | `app/client/ui_talkt.h:44` | untagged neutral name |
-| 1 | `Unknown_64E640` | `app/client/ui_talkt.h:45` | untagged neutral name |
-| 1 | `Unknown_64E7A0` | `app/client/ui_talkt.h:46` | untagged neutral name |
-| 1 | `Unknown_64EDC0` | `app/client/ui_talkt.h:47` | untagged neutral name |
-| 1 | `Unknown150` | `app/client/ui_talkt.h:64` | untagged neutral name |
-| 1 | `Unknown164` | `app/client/ui_talkt.h:69` | untagged neutral name |
-| 1 | `Unknown168` | `app/client/ui_talkt.h:70` | untagged neutral name |
-| 1 | `Unknown16C` | `app/client/ui_talkt.h:71` | untagged neutral name |
-| 1 | `Unknown174` | `app/client/ui_talkt.h:72` | untagged neutral name |
-| 1 | `Unknown178` | `app/client/ui_talkt.h:73` | neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found |
+| 1 | `Unknown_64` | `app/client/ui_talkt.h:27` | untagged neutral name |
+| 1 | `arg` | `app/client/ui_talkt.h:29` | neutral: parameter of Change_View |
+| 1 | `Unknown_64CF90` | `app/client/ui_talkt.h:32` | untagged neutral name |
+| 1 | `Unknown_64CFC0` | `app/client/ui_talkt.h:33` | untagged neutral name |
+| 1 | `Unknown_64CFF0` | `app/client/ui_talkt.h:34` | untagged neutral name |
+| 1 | `Unknown_64D3E0` | `app/client/ui_talkt.h:35` | untagged neutral name |
+| 1 | `Unknown_64EEA0` | `app/client/ui_talkt.h:36` | untagged neutral name |
+| 1 | `Unknown_64EED0` | `app/client/ui_talkt.h:37` | untagged neutral name |
+| 1 | `Unknown_64D230` | `app/client/ui_talkt.h:38` | untagged neutral name |
+| 1 | `name` | `app/client/ui_talkt.h:39` | neutral: parameter of Set_NPC_Name |
+| 1 | `Unknown_64D360` | `app/client/ui_talkt.h:40` | untagged neutral name |
+| 1 | `Unknown_64D100` | `app/client/ui_talkt.h:41` | untagged neutral name |
+| 1 | `Unknown_64DB20` | `app/client/ui_talkt.h:42` | untagged neutral name |
+| 1 | `Unknown_64DD50` | `app/client/ui_talkt.h:43` | untagged neutral name |
+| 1 | `Unknown_64DF80` | `app/client/ui_talkt.h:44` | untagged neutral name |
+| 1 | `ui` | `app/client/ui_talkt.h:45` | neutral: parameter of Unknown_64E370 |
+| 1 | `Unknown_64E430` | `app/client/ui_talkt.h:46` | untagged neutral name |
+| 1 | `Unknown_64E640` | `app/client/ui_talkt.h:47` | untagged neutral name |
+| 1 | `Unknown_64E7A0` | `app/client/ui_talkt.h:48` | untagged neutral name |
+| 1 | `Unknown_64EDC0` | `app/client/ui_talkt.h:49` | untagged neutral name |
+| 1 | `Unknown150` | `app/client/ui_talkt.h:66` | untagged neutral name |
+| 1 | `Unknown164` | `app/client/ui_talkt.h:71` | untagged neutral name |
+| 1 | `Unknown168` | `app/client/ui_talkt.h:72` | untagged neutral name |
+| 1 | `Unknown16C` | `app/client/ui_talkt.h:73` | untagged neutral name |
+| 1 | `Unknown174` | `app/client/ui_talkt.h:74` | untagged neutral name |
+| 1 | `Unknown178` | `app/client/ui_talkt.h:75` | neutral: paired zero stores at 0x64B843 / 0x64B849, no later use found |
 | 1 | `Unknown_64CF90` | `app/client/ui_talkt_space.cpp:134` | untagged neutral name |
 | 1 | `Unknown_64CFF0` | `app/client/ui_talkt_space.cpp:142` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_test.cpp:52` | untagged neutral name |
@@ -23326,15 +23326,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `response` | `app/client/ui_talkt.cpp:887` | builder |
 | 2 | `split` | `app/client/ui_talkt.cpp:887` | builder: parameter of response |
 | 2 | `element` | `app/client/ui_talkt.cpp:899` | builder: the line's text element |
-| 2 | `mode` | `app/client/ui_talkt.h:19` | builder: parameter of client |
-| 2 | `Activate` | `app/client/ui_talkt.h:22` | d24: override of the NAME 5 virtual |
-| 2 | `event_id` | `app/client/ui_talkt.h:26` | builder: the FAIL_IFs' |
-| 2 | `Process_Input` | `app/client/ui_talkt.h:26` | d24: override of the NAME 5 virtual |
-| 2 | `view` | `app/client/ui_talkt.h:27` | builder: parameter of Change_View |
-| 2 | `quit` | `app/client/ui_talkt.h:43` | builder: parameter of Unknown_64E370 |
-| 2 | `NextLine` | `app/client/ui_talkt.h:55` | what it holds |
-| 2 | `NPCLines` | `app/client/ui_talkt.h:56` | builder: the G_ASSERT's 'NPCLines[lp]' |
-| 2 | `NPCText` | `app/client/ui_talkt.h:62` | what it holds |
+| 2 | `mode` | `app/client/ui_talkt.h:21` | builder: parameter of client |
+| 2 | `Activate` | `app/client/ui_talkt.h:24` | d24: override of the NAME 5 virtual |
+| 2 | `event_id` | `app/client/ui_talkt.h:28` | builder: the FAIL_IFs' |
+| 2 | `Process_Input` | `app/client/ui_talkt.h:28` | d24: override of the NAME 5 virtual |
+| 2 | `view` | `app/client/ui_talkt.h:29` | builder: parameter of Change_View |
+| 2 | `quit` | `app/client/ui_talkt.h:45` | builder: parameter of Unknown_64E370 |
+| 2 | `NextLine` | `app/client/ui_talkt.h:57` | what it holds |
+| 2 | `NPCLines` | `app/client/ui_talkt.h:58` | builder: the G_ASSERT's 'NPCLines[lp]' |
+| 2 | `NPCText` | `app/client/ui_talkt.h:64` | what it holds |
 | 2 | `view` | `app/client/ui_test.h:22` | builder: parameter of TestInterfaceClass |
 | 2 | `layer` | `app/client/ui_test.h:22` | builder: parameter of TestInterfaceClass |
 | 2 | `Activate` | `app/client/ui_test.h:25` | d24: override of the NAME 5 virtual |
@@ -27819,17 +27819,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HoursClass` | `app/shared/duration.h:215` | the unit (" hour") |
 | 2 | `DaysClass` | `app/shared/duration.h:216` | the unit (" day") |
 | 2 | `DurationClass` | `app/shared/duration.h:218` | d24: by convention (D24) from the client's file duration.h (D37) |
-| 2 | `DurationClass` | `app/shared/duration.h:223` | builder: same conversion to milliseconds as the base template |
-| 2 | `FROM` | `app/shared/duration.h:223` | builder: parameter of DurationClass |
-| 2 | `that` | `app/shared/duration.h:223` | builder: parameter of DurationClass |
-| 2 | `Time` | `app/shared/duration.h:233` | builder |
-| 2 | `that` | `app/shared/duration.h:233` | builder: parameter of Time |
-| 2 | `instance` | `app/shared/duration.h:234` | builder |
-| 2 | `that` | `app/shared/duration.h:234` | builder: parameter of instance |
-| 2 | `result` | `app/shared/duration.h:234` | builder: parameter of instance |
-| 2 | `a` | `app/shared/duration.h:237` | builder: parameter of Time |
-| 2 | `b` | `app/shared/duration.h:237` | builder: parameter of Time |
-| 2 | `ms` | `app/shared/duration.h:238` | builder: parameter of Millisecond |
+| 2 | `Time` | `app/shared/duration.h:229` | builder |
+| 2 | `that` | `app/shared/duration.h:229` | builder: parameter of Time |
+| 2 | `instance` | `app/shared/duration.h:230` | builder |
+| 2 | `that` | `app/shared/duration.h:230` | builder: parameter of instance |
+| 2 | `result` | `app/shared/duration.h:230` | builder: parameter of instance |
+| 2 | `a` | `app/shared/duration.h:233` | builder: parameter of Time |
+| 2 | `b` | `app/shared/duration.h:233` | builder: parameter of Time |
+| 2 | `ms` | `app/shared/duration.h:234` | builder: parameter of Millisecond |
 | 2 | `DynamicObjectClass::Set_Avoidance` | `app/shared/dynamic_obj.cpp:133` | builder |
 | 2 | `Get_Proximity_Object` | `app/shared/dynamic_obj.h:86` | builder: what it returns |
 | 2 | `AABoxClass` | `app/shared/dynamic_obj.h:89` | builder: 6 dwords returned by value; type a guess |
@@ -34155,28 +34152,28 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `action` | `app/client/ui_talkt.cpp:61` | agree: parameter of Quit_Talk_Tree |
 | 3 | `text` | `app/client/ui_talkt.cpp:62` | agree: parameter of Unknown_Empty |
 | 3 | `text` | `app/client/ui_talkt.cpp:781` | agree qwen+sonnet |
-| 3 | `client` | `app/client/ui_talkt.h:19` | agree qwen+sonnet: neutral / indexes the meshes 'TLI00A' / 'TLI02A' |
-| 3 | `packet` | `app/client/ui_talkt.h:28` | agree: parameter of Process_Packet |
-| 3 | `action` | `app/client/ui_talkt.h:36` | agree qwen+sonnet: the FAIL_IF's |
-| 3 | `text` | `app/client/ui_talkt.h:38` | agree qwen+sonnet: what it edits |
-| 3 | `restart` | `app/client/ui_talkt.h:40` | agree qwen+sonnet: what it does |
-| 3 | `clear` | `app/client/ui_talkt.h:42` | agree qwen+sonnet: what it does |
-| 3 | `Unknown_64E370` | `app/client/ui_talkt.h:43` | agree qwen+sonnet: what +0x160, +0x164 get |
-| 3 | `quit` | `app/client/ui_talkt.h:44` | agree qwen+sonnet: what +0x164 gets |
-| 3 | `more_text` | `app/client/ui_talkt.h:47` | agree qwen+sonnet: what it does |
-| 3 | `Mode` | `app/client/ui_talkt.h:49` | agree qwen+sonnet: neutral (D10): indexes the mesh and style suffixes |
-| 3 | `Responses` | `app/client/ui_talkt.h:50` | agree qwen+sonnet: the FAIL_IF's 'Responses.size()' |
-| 3 | `Buttons` | `app/client/ui_talkt.h:51` | agree qwen+sonnet: the FAIL_IF's 'Buttons[BTTN_MORE]' |
-| 3 | `IniFileName` | `app/client/ui_talkt.h:52` | agree qwen+sonnet; was FontFile: what it holds |
-| 3 | `NPCLineWidth` | `app/client/ui_talkt.h:53` | agree qwen+sonnet: what it holds |
-| 3 | `AnswerLineWidth` | `app/client/ui_talkt.h:54` | agree qwen+sonnet; was PlayerLineWidth: what it holds |
-| 3 | `ReplyFont` | `app/client/ui_talkt.h:58` | agree qwen+sonnet; was Reply: the style's name |
-| 3 | `NPCTextSplit` | `app/client/ui_talkt.h:59` | agree qwen+sonnet; was NPCSplit: what it holds |
-| 3 | `NpcSoundFileName` | `app/client/ui_talkt.h:60` | agree qwen+sonnet; was SpeechFile: what it holds |
-| 3 | `PlayerReplyText` | `app/client/ui_talkt.h:63` | agree qwen+sonnet; was PlayerText: what it holds |
-| 3 | `SelectedResponse` | `app/client/ui_talkt.h:65` | agree qwen+sonnet; was Unknown154 |
-| 3 | `QuitAction` | `app/client/ui_talkt.h:66` | agree qwen+sonnet; was Unknown158 |
-| 3 | `TradeWindow` | `app/client/ui_talkt.h:67` | agree qwen+sonnet; was TradeUI: what it holds (0x650560) |
+| 3 | `client` | `app/client/ui_talkt.h:21` | agree qwen+sonnet: neutral / indexes the meshes 'TLI00A' / 'TLI02A' |
+| 3 | `packet` | `app/client/ui_talkt.h:30` | agree: parameter of Process_Packet |
+| 3 | `action` | `app/client/ui_talkt.h:38` | agree qwen+sonnet: the FAIL_IF's |
+| 3 | `text` | `app/client/ui_talkt.h:40` | agree qwen+sonnet: what it edits |
+| 3 | `restart` | `app/client/ui_talkt.h:42` | agree qwen+sonnet: what it does |
+| 3 | `clear` | `app/client/ui_talkt.h:44` | agree qwen+sonnet: what it does |
+| 3 | `Unknown_64E370` | `app/client/ui_talkt.h:45` | agree qwen+sonnet: what +0x160, +0x164 get |
+| 3 | `quit` | `app/client/ui_talkt.h:46` | agree qwen+sonnet: what +0x164 gets |
+| 3 | `more_text` | `app/client/ui_talkt.h:49` | agree qwen+sonnet: what it does |
+| 3 | `Mode` | `app/client/ui_talkt.h:51` | agree qwen+sonnet: neutral (D10): indexes the mesh and style suffixes |
+| 3 | `Responses` | `app/client/ui_talkt.h:52` | agree qwen+sonnet: the FAIL_IF's 'Responses.size()' |
+| 3 | `Buttons` | `app/client/ui_talkt.h:53` | agree qwen+sonnet: the FAIL_IF's 'Buttons[BTTN_MORE]' |
+| 3 | `IniFileName` | `app/client/ui_talkt.h:54` | agree qwen+sonnet; was FontFile: what it holds |
+| 3 | `NPCLineWidth` | `app/client/ui_talkt.h:55` | agree qwen+sonnet: what it holds |
+| 3 | `AnswerLineWidth` | `app/client/ui_talkt.h:56` | agree qwen+sonnet; was PlayerLineWidth: what it holds |
+| 3 | `ReplyFont` | `app/client/ui_talkt.h:60` | agree qwen+sonnet; was Reply: the style's name |
+| 3 | `NPCTextSplit` | `app/client/ui_talkt.h:61` | agree qwen+sonnet; was NPCSplit: what it holds |
+| 3 | `NpcSoundFileName` | `app/client/ui_talkt.h:62` | agree qwen+sonnet; was SpeechFile: what it holds |
+| 3 | `PlayerReplyText` | `app/client/ui_talkt.h:65` | agree qwen+sonnet; was PlayerText: what it holds |
+| 3 | `SelectedResponse` | `app/client/ui_talkt.h:67` | agree qwen+sonnet; was Unknown154 |
+| 3 | `QuitAction` | `app/client/ui_talkt.h:68` | agree qwen+sonnet; was Unknown158 |
+| 3 | `TradeWindow` | `app/client/ui_talkt.h:69` | agree qwen+sonnet; was TradeUI: what it holds (0x650560) |
 | 3 | `name` | `app/client/ui_talkt_space.cpp:134` | agree qwen+sonnet: what 0x7E3A20 takes |
 | 3 | `avatar` | `app/client/ui_talkt_space.cpp:136` | agree qwen+sonnet: the PIP's +0x2C avatar |
 | 3 | `full_name` | `app/client/ui_talkt_space.cpp:137` | agree qwen+sonnet: what Get_Full_Name fills |
@@ -37162,7 +37159,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Mask` | `app/client/slot_data_render.h:58` |
 | probable | `Set_Motion` | `app/client/extrap.h:46` |
 | probable | `Set_Motion` | `app/client/extrap.h:291` |
-| probable | `Set_NPC_Name` | `app/client/ui_talkt.h:37` |
+| probable | `Set_NPC_Name` | `app/client/ui_talkt.h:39` |
 | probable | `Set_Old_State` | `app/client/co.h:364` |
 | probable | `Set_Old_State` | `app/client/postate.h:214` |
 | probable | `Set_Old_State` | `app/client/postate.h:238` |

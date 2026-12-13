@@ -4,7 +4,7 @@
   "sha256": {
     "app/client/inv_render.cpp": "59b4c40b7fac7f0373e2cb5a6462f7f1999fca2ebe4c4462cbff241c5b879172",
     "app/client/inv_render.h": "e7b337b1c8c414205196e53d176529baea0fe5a6ee63714cdfe698c1997dac6a",
-    "app/shared/duration.h": "416f78bc3d6cb016acbcee337dff5d2529e4694422a58eab5102bd7668393df4"
+    "app/shared/duration.h": "c0e0892cbbfc261d1a9a18a41e21a6980a0ff1432e2d6f3d1526db50d51cfd33"
   },
   "submitted": {
     "raw": 0,
@@ -60,14 +60,31 @@
       ]
     },
     {
-      "test": "Delegate the conversion to the corresponding base template constructor.",
-      "raw": 90,
-      "masked": 67,
+      "test": "Replace the millisecond argument with a DurationClass argument plus a new templated converting constructor. Inventory matches with this diagnostic too. The proposed parameter change uses the existing client conversion and preserves the previously exact app consumers.",
+      "raw": 0,
+      "masked": 0,
       "edits": [
         {
           "file": "app/shared/duration.h",
-          "sha256": "08401c43b8b66f8a55453f3c3035fcebc835473247acd86d558a946f753555b7",
-          "patch": "--- a/app/shared/duration.h\n+++ b/app/shared/duration.h\n@@ -222,7 +222,5 @@\n \tDurationClass(__int64 time) : MillisecondsClass(time) {}\n \ttemplate<int FROM> DurationClass(const DurationTemplateClass<FROM> &that)\t// NAME 2 builder [FROM 2, that 2]: same conversion to milliseconds as the base template\n-\t{\n-\t\tTime = that.Time * FROM;\n-\t}\n+\t: MillisecondsClass(that) {}\n \n \tbool operator==(const DurationClass &that) const { return Time == that.Time; }\n"
+          "sha256": "416f78bc3d6cb016acbcee337dff5d2529e4694422a58eab5102bd7668393df4",
+          "patch": "--- a/app/shared/duration.h\n+++ b/app/shared/duration.h\n@@ -221,4 +221,8 @@\n \tDurationClass() {}\n \tDurationClass(__int64 time) : MillisecondsClass(time) {}\n+\ttemplate<int FROM> DurationClass(const DurationTemplateClass<FROM> &that)\t// NAME 2 builder [FROM 2, that 2]: same conversion to milliseconds as the base template\n+\t{\n+\t\tTime = that.Time * FROM;\n+\t}\n \n \tbool operator==(const DurationClass &that) const { return Time == that.Time; }\n@@ -227,5 +231,5 @@\n \tbool operator>=(const DurationClass &that) const { return Time >= that.Time; }\n \tDurationClass operator-(const DurationClass &that) const { return DurationClass(Time - that.Time); }\n-\tDurationClass &operator+=(const MillisecondsClass &that) { Time += that.Time; return *this; }\t// NAME 2 builder [that 2]\n+\tDurationClass &operator+=(const DurationClass &that) { Time += that.Time; return *this; }\t// NAME 2 builder [that 2]\n \ttemplate<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }\t// 0x514B00 (out of line in MainViewClass::Update, a template instance)  // NAME 2 builder [that 2, result 2]\n };\n@@ -269,7 +273,7 @@\n **\ttemplate instances, and VC6 keeps it out of line under ClientClass::Get_Server_Time only with its own nested\n **\tinline call (a plain sum inlines, res 70).\n-**\tThe millisecond operand of operator+= is inferred from InventoryRenderClass::Update_Render (0x68C6B0).\n-**\tPassing a SecondsClass to the sum uses the conversion above (0x4FFA30). The client multiplies by 1000\n-**\tat 0x68C9C5 and adds both halves to Get_Time(). A DurationClass argument already has the right base.\n+**\tThe conversion to DurationClass is inferred from the sum in InventoryRenderClass::Update_Render (0x68C6B0).\n+**\tThe right operand is in seconds. The client multiplies it by 1000 and adds both halves to Get_Time(). This\n+**\tis the same unit conversion as 0x4FF940..0x4FFA30 above. The derived constructor has no known standalone copy.\n **\n **\tClamp_Int is the client's: MessageLinePacketClass's value constructor (0x89D760, pkmessageline's\n"
+        }
+      ]
+    },
+    {
+      "test": "Use the previous DurationClass argument and convert the elapsed seconds explicitly with the same multiplication.",
+      "raw": 124,
+      "masked": 105,
+      "edits": [
+        {
+          "file": "app/client/inv_render.cpp",
+          "sha256": "10cd477c81a8f536f8b9668d544ae8d7be71780c6d7d7252de521bf14383eb9f",
+          "patch": "--- a/app/client/inv_render.cpp\n+++ b/app/client/inv_render.cpp\n@@ -215,5 +215,5 @@\n \t\t\t\tRefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());\t// NAME 2 builder: the inventory data, held for the usable test\n \t\t\t\tusable = Unknown_68C3E0(space_client, item, inv_data, slot);\n-\t\t\t\tNextRefreshTime = now + RefreshInterval;\n+\t\t\t\tNextRefreshTime = now + DurationClass(RefreshInterval.Time * 1000);\n \t\t\t}\n \t\t}\n"
+        },
+        {
+          "file": "app/shared/duration.h",
+          "sha256": "03c6093774f4d4b061ccbf2bd5d7101a840d5fc9f3c0b72d970bd349e59586c9",
+          "patch": "--- a/app/shared/duration.h\n+++ b/app/shared/duration.h\n@@ -227,5 +227,5 @@\n \tbool operator>=(const DurationClass &that) const { return Time >= that.Time; }\n \tDurationClass operator-(const DurationClass &that) const { return DurationClass(Time - that.Time); }\n-\tDurationClass &operator+=(const MillisecondsClass &that) { Time += that.Time; return *this; }\t// NAME 2 builder [that 2]\n+\tDurationClass &operator+=(const DurationClass &that) { Time += that.Time; return *this; }\t// NAME 2 builder [that 2]\n \ttemplate<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }\t// 0x514B00 (out of line in MainViewClass::Update, a template instance)  // NAME 2 builder [that 2, result 2]\n };\n@@ -269,7 +269,4 @@\n **\ttemplate instances, and VC6 keeps it out of line under ClientClass::Get_Server_Time only with its own nested\n **\tinline call (a plain sum inlines, res 70).\n-**\tThe millisecond operand of operator+= is inferred from InventoryRenderClass::Update_Render (0x68C6B0).\n-**\tPassing a SecondsClass to the sum uses the conversion above (0x4FFA30). The client multiplies by 1000\n-**\tat 0x68C9C5 and adds both halves to Get_Time(). A DurationClass argument already has the right base.\n **\n **\tClamp_Int is the client's: MessageLinePacketClass's value constructor (0x89D760, pkmessageline's\n"
         }
       ]
     }
