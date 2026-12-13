@@ -115,20 +115,20 @@ template<class T> bool DeltaTemplate<T>::Read(LinearBuffer &buf, const DurationC
 }
 
 // The field's value for the encoder (float: vtable 0xAEAF1C)
-template<class T> class DeltaValueAccessorClass : public KVAccessorClass<T>  // NAME 3 agree qwen+sonnet; was DeltaTemplateAccessorClass: describes what it does
+template<class T> class KVDeltaAccessorClass : public KVAccessorClass<T>  // NAME 5 thunk confirmed; was DeltaValueAccessorClass: 92 slots land (??1 / ??_G / ??_E / Clone / Set of every T)
 {
 public:
-	DeltaValueAccessorClass(DeltaTemplate<T> *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
+	KVDeltaAccessorClass(DeltaTemplate<T> *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
 	virtual const T &Get() { return Owner->Value; }								// float: 0x4A6EE0
 	virtual void Set(const T &value) { Owner->Set_Value(value); }			// float: 0x4A6F00
-	virtual KVAccessorClass<T> *Clone() const { return new DeltaValueAccessorClass<T>(Owner); }	// float: 0x4A6F40
+	virtual KVAccessorClass<T> *Clone() const { return new KVDeltaAccessorClass<T>(Owner); }	// float: 0x4A6F40
 
 	DeltaTemplate<T> *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 template<class T> void DeltaTemplate<T>::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
-	visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
+	visitor->Add_Accessor(EncoderMask, Name.Get_String(), new KVDeltaAccessorClass<T>(this));
 }
 
 #endif //__DELTA_TEMPLATE_H

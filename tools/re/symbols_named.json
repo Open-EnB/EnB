@@ -18168,63 +18168,63 @@
  },
  {
   "address": "0x4A6EE0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@M@@UAEABMXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@M@@UAEABMXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@M@@UAEABMXZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@M@@UAEABMXZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@M@@UAEABMXZ"
  },
  {
   "address": "0x4A6F00",
-  "symbol": "?Set@?$DeltaValueAccessorClass@M@@UAEXABM@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@M@@UAEXABM@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@M@@UAEXABM@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@M@@UAEXABM@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@M@@UAEXABM@Z"
  },
  {
   "address": "0x4A6F40",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@M@@UBEPAV?$KVAccessorClass@M@@XZ"
  },
  {
   "address": "0x4A6F80",
-  "symbol": "??_G?$DeltaValueAccessorClass@M@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@M@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@M@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@M@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@M@@UAEPAXI@Z"
  },
  {
   "address": "0x4A6FB0",
-  "symbol": "??1?$DeltaValueAccessorClass@M@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@M@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@M@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@M@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@M@@UAE@XZ"
  },
  {
   "address": "0x4A7340",
-  "symbol": "?Get@?$DeltaValueAccessorClass@VMoneyType@@@@UAEABVMoneyType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@VMoneyType@@@@UAEABVMoneyType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@VMoneyClass@@@@UAEABVMoneyClass@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@VMoneyType@@@@UAEABVMoneyType@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@VMoneyType@@@@UAEABVMoneyType@@XZ"
  },
  {
   "address": "0x4A7360",
-  "symbol": "?Set@?$DeltaValueAccessorClass@VMoneyType@@@@UAEXABVMoneyType@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@VMoneyType@@@@UAEXABVMoneyType@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@VMoneyClass@@@@UAEXABVMoneyClass@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@VMoneyType@@@@UAEXABVMoneyType@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@VMoneyType@@@@UAEXABVMoneyType@@@Z"
  },
  {
   "address": "0x4A73B0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@VMoneyType@@@@UBEPAV?$KVAccessorClass@VMoneyType@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@VMoneyType@@@@UBEPAV?$KVAccessorClass@VMoneyType@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@VMoneyClass@@@@UBEPAV?$KVAccessorClass@VMoneyClass@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@VMoneyType@@@@UBEPAV?$KVAccessorClass@VMoneyType@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@VMoneyType@@@@UBEPAV?$KVAccessorClass@VMoneyType@@@@XZ"
  },
  {
   "address": "0x4A73F0",
-  "symbol": "??_G?$DeltaValueAccessorClass@VMoneyType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@VMoneyType@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@VMoneyClass@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@VMoneyType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@VMoneyType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x4A7420",
-  "symbol": "??1?$DeltaValueAccessorClass@VMoneyType@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@VMoneyType@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@VMoneyClass@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@VMoneyType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@VMoneyType@@@@UAE@XZ"
  },
  {
   "address": "0x4A8AF0",
@@ -18666,513 +18666,513 @@
  },
  {
   "address": "0x705B50",
-  "symbol": "?Get@?$DeltaValueAccessorClass@H@@UAEABHXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@H@@UAEABHXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@H@@UAEABHXZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@H@@UAEABHXZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@H@@UAEABHXZ"
  },
  {
   "address": "0x705B70",
-  "symbol": "?Set@?$DeltaValueAccessorClass@H@@UAEXABH@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@H@@UAEXABH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@H@@UAEXABH@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@H@@UAEXABH@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@H@@UAEXABH@Z"
  },
  {
   "address": "0x705BB0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@H@@UBEPAV?$KVAccessorClass@H@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@H@@UBEPAV?$KVAccessorClass@H@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@H@@UBEPAV?$KVAccessorClass@H@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@H@@UBEPAV?$KVAccessorClass@H@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@H@@UBEPAV?$KVAccessorClass@H@@XZ"
  },
  {
   "address": "0x705BF0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAEABW4EffectGeneratorUsageBF@@XZ"
  },
  {
   "address": "0x705C10",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAEXABW4EffectGeneratorUsageBF@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UAEXABW4EffectGeneratorUsageBF@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAEXABW4EffectGeneratorUsageBF@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAEXABW4EffectGeneratorUsageBF@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAEXABW4EffectGeneratorUsageBF@@@Z"
  },
  {
   "address": "0x705C50",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UBEPAV?$KVAccessorClass@W4EffectGeneratorUsageBF@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UBEPAV?$KVAccessorClass@W4EffectGeneratorUsageBF@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UBEPAV?$KVAccessorClass@W4EffectGeneratorUsageBF@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UBEPAV?$KVAccessorClass@W4EffectGeneratorUsageBF@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UBEPAV?$KVAccessorClass@W4EffectGeneratorUsageBF@@@@XZ"
  },
  {
   "address": "0x705C90",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEABW4TargetGeneratorSummaryBF@@XZ"
  },
  {
   "address": "0x705CB0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEXABW4TargetGeneratorSummaryBF@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEXABW4TargetGeneratorSummaryBF@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEXABW4TargetGeneratorSummaryBF@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEXABW4TargetGeneratorSummaryBF@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEXABW4TargetGeneratorSummaryBF@@@Z"
  },
  {
   "address": "0x705CF0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UBEPAV?$KVAccessorClass@W4TargetGeneratorSummaryBF@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UBEPAV?$KVAccessorClass@W4TargetGeneratorSummaryBF@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UBEPAV?$KVAccessorClass@W4TargetGeneratorSummaryBF@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UBEPAV?$KVAccessorClass@W4TargetGeneratorSummaryBF@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UBEPAV?$KVAccessorClass@W4TargetGeneratorSummaryBF@@@@XZ"
  },
  {
   "address": "0x705D30",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAEABW4GameActionValidityBitFlag@@XZ"
  },
  {
   "address": "0x705D50",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAEXABW4GameActionValidityBitFlag@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UAEXABW4GameActionValidityBitFlag@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEXABW4GameActionValidityBitFlag@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEXABW4GameActionValidityBitFlag@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAEXABW4GameActionValidityBitFlag@@@Z"
  },
  {
   "address": "0x705D90",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UBEPAV?$KVAccessorClass@W4GameActionValidityBitFlag@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UBEPAV?$KVAccessorClass@W4GameActionValidityBitFlag@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UBEPAV?$KVAccessorClass@W4GameActionValidityBitFlag@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UBEPAV?$KVAccessorClass@W4GameActionValidityBitFlag@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UBEPAV?$KVAccessorClass@W4GameActionValidityBitFlag@@@@XZ"
  },
  {
   "address": "0x705DD0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAEABW4ItemStateEnum@@XZ"
  },
  {
   "address": "0x705DF0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAEXABW4ItemStateEnum@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UAEXABW4ItemStateEnum@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEXABW4ItemStateEnum@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEXABW4ItemStateEnum@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAEXABW4ItemStateEnum@@@Z"
  },
  {
   "address": "0x705E30",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UBEPAV?$KVAccessorClass@W4ItemStateEnum@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UBEPAV?$KVAccessorClass@W4ItemStateEnum@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UBEPAV?$KVAccessorClass@W4ItemStateEnum@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UBEPAV?$KVAccessorClass@W4ItemStateEnum@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UBEPAV?$KVAccessorClass@W4ItemStateEnum@@@@XZ"
  },
  {
   "address": "0x705E70",
-  "symbol": "?Get@?$DeltaValueAccessorClass@_N@@UAEAB_NXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@_N@@UAEAB_NXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@_N@@UAEAB_NXZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@_N@@UAEAB_NXZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@_N@@UAEAB_NXZ"
  },
  {
   "address": "0x705E90",
-  "symbol": "?Set@?$DeltaValueAccessorClass@_N@@UAEXAB_N@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@_N@@UAEXAB_N@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@_N@@UAEXAB_N@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@_N@@UAEXAB_N@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@_N@@UAEXAB_N@Z"
  },
  {
   "address": "0x705ED0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@_N@@UBEPAV?$KVAccessorClass@_N@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@_N@@UBEPAV?$KVAccessorClass@_N@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@_N@@UBEPAV?$KVAccessorClass@_N@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@_N@@UBEPAV?$KVAccessorClass@_N@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@_N@@UBEPAV?$KVAccessorClass@_N@@XZ"
  },
  {
   "address": "0x705F10",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4GuildRankType@@@@UAEABW4GuildRankType@@XZ"
  },
  {
   "address": "0x705F30",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4GuildRankType@@@@UAEXABW4GuildRankType@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4GuildRankType@@@@UAEXABW4GuildRankType@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEXABW4GuildRankType@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEXABW4GuildRankType@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4GuildRankType@@@@UAEXABW4GuildRankType@@@Z"
  },
  {
   "address": "0x705F70",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4GuildRankType@@@@UBEPAV?$KVAccessorClass@W4GuildRankType@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4GuildRankType@@@@UBEPAV?$KVAccessorClass@W4GuildRankType@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UBEPAV?$KVAccessorClass@W4GuildRankType@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UBEPAV?$KVAccessorClass@W4GuildRankType@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4GuildRankType@@@@UBEPAV?$KVAccessorClass@W4GuildRankType@@@@XZ"
  },
  {
   "address": "0x705FB0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@VVector3@@@@UAEABVVector3@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@VVector3@@@@UAEABVVector3@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@VVector3@@@@UAEABVVector3@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@VVector3@@@@UAEABVVector3@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@VVector3@@@@UAEABVVector3@@XZ"
  },
  {
   "address": "0x705FD0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@VVector3@@@@UAEXABVVector3@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@VVector3@@@@UAEXABVVector3@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@VVector3@@@@UAEXABVVector3@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@VVector3@@@@UAEXABVVector3@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@VVector3@@@@UAEXABVVector3@@@Z"
  },
  {
   "address": "0x706050",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@VVector3@@@@UBEPAV?$KVAccessorClass@VVector3@@@@XZ"
  },
  {
   "address": "0x706090",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAEABW4InterruptStateType@@XZ"
  },
  {
   "address": "0x7060B0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAEXABW4InterruptStateType@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4InterruptStateType@@@@UAEXABW4InterruptStateType@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAEXABW4InterruptStateType@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAEXABW4InterruptStateType@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAEXABW4InterruptStateType@@@Z"
  },
  {
   "address": "0x7060F0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4InterruptStateType@@@@UBEPAV?$KVAccessorClass@W4InterruptStateType@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4InterruptStateType@@@@UBEPAV?$KVAccessorClass@W4InterruptStateType@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UBEPAV?$KVAccessorClass@W4InterruptStateType@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UBEPAV?$KVAccessorClass@W4InterruptStateType@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4InterruptStateType@@@@UBEPAV?$KVAccessorClass@W4InterruptStateType@@@@XZ"
  },
  {
   "address": "0x706130",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAEABW4WW3DLightAttenuationType@@XZ"
  },
  {
   "address": "0x706150",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAEXABW4WW3DLightAttenuationType@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UAEXABW4WW3DLightAttenuationType@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAEXABW4WW3DLightAttenuationType@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAEXABW4WW3DLightAttenuationType@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAEXABW4WW3DLightAttenuationType@@@Z"
  },
  {
   "address": "0x706190",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UBEPAV?$KVAccessorClass@W4WW3DLightAttenuationType@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UBEPAV?$KVAccessorClass@W4WW3DLightAttenuationType@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UBEPAV?$KVAccessorClass@W4WW3DLightAttenuationType@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UBEPAV?$KVAccessorClass@W4WW3DLightAttenuationType@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UBEPAV?$KVAccessorClass@W4WW3DLightAttenuationType@@@@XZ"
  },
  {
   "address": "0x7061D0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAEABW4MfgSubCategoryEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UAEABW4MfgSubCategoryEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@UAEABW4UnknownB0122CEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4UnknownB0122CEnum@@@@UAEABW4UnknownB0122CEnum@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAEABW4MfgSubCategoryEnum@@XZ"
  },
  {
   "address": "0x7061F0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAEXABW4MfgSubCategoryEnum@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UAEXABW4MfgSubCategoryEnum@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@UAEXABW4UnknownB0122CEnum@@@Z",
-  "replaces": "?Set@?$DeltaValueAccessorClass@W4UnknownB0122CEnum@@@@UAEXABW4UnknownB0122CEnum@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAEXABW4MfgSubCategoryEnum@@@Z"
  },
  {
   "address": "0x706230",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UBEPAV?$KVAccessorClass@W4MfgSubCategoryEnum@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UBEPAV?$KVAccessorClass@W4MfgSubCategoryEnum@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@UBEPAV?$KVAccessorClass@W4UnknownB0122CEnum@@@@XZ",
-  "replaces": "?Clone@?$DeltaValueAccessorClass@W4UnknownB0122CEnum@@@@UBEPAV?$KVAccessorClass@W4UnknownB0122CEnum@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UBEPAV?$KVAccessorClass@W4MfgSubCategoryEnum@@@@XZ"
  },
  {
   "address": "0x706270",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAEABW4ManufacturingModeEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UAEABW4ManufacturingModeEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@UAEABW4UnknownB013ECEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4UnknownB013ECEnum@@@@UAEABW4UnknownB013ECEnum@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAEABW4ManufacturingModeEnum@@XZ"
  },
  {
   "address": "0x706290",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAEXABW4ManufacturingModeEnum@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UAEXABW4ManufacturingModeEnum@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@UAEXABW4UnknownB013ECEnum@@@Z",
-  "replaces": "?Set@?$DeltaValueAccessorClass@W4UnknownB013ECEnum@@@@UAEXABW4UnknownB013ECEnum@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAEXABW4ManufacturingModeEnum@@@Z"
  },
  {
   "address": "0x7062D0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingModeEnum@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingModeEnum@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@UBEPAV?$KVAccessorClass@W4UnknownB013ECEnum@@@@XZ",
-  "replaces": "?Clone@?$DeltaValueAccessorClass@W4UnknownB013ECEnum@@@@UBEPAV?$KVAccessorClass@W4UnknownB013ECEnum@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingModeEnum@@@@XZ"
  },
  {
   "address": "0x706310",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAEABW4ManufacturingValidityEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UAEABW4ManufacturingValidityEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB01394Enum@@@@UAEABW4UnknownB01394Enum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4UnknownB01394Enum@@@@UAEABW4UnknownB01394Enum@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAEABW4ManufacturingValidityEnum@@XZ"
  },
  {
   "address": "0x706330",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAEXABW4ManufacturingValidityEnum@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UAEXABW4ManufacturingValidityEnum@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4UnknownB01394Enum@@@@UAEXABW4UnknownB01394Enum@@@Z",
-  "replaces": "?Set@?$DeltaValueAccessorClass@W4UnknownB01394Enum@@@@UAEXABW4UnknownB01394Enum@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAEXABW4ManufacturingValidityEnum@@@Z"
  },
  {
   "address": "0x706370",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingValidityEnum@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingValidityEnum@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4UnknownB01394Enum@@@@UBEPAV?$KVAccessorClass@W4UnknownB01394Enum@@@@XZ",
-  "replaces": "?Clone@?$DeltaValueAccessorClass@W4UnknownB01394Enum@@@@UBEPAV?$KVAccessorClass@W4UnknownB01394Enum@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingValidityEnum@@@@XZ"
  },
  {
   "address": "0x7063B0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEABW4ManufacturingDifficultyEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEABW4ManufacturingDifficultyEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4UnknownB0133CEnum@@@@UAEABW4UnknownB0133CEnum@@XZ",
-  "replaces": "?Get@?$DeltaValueAccessorClass@W4UnknownB0133CEnum@@@@UAEABW4UnknownB0133CEnum@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEABW4ManufacturingDifficultyEnum@@XZ"
  },
  {
   "address": "0x7063D0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEXABW4ManufacturingDifficultyEnum@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEXABW4ManufacturingDifficultyEnum@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4UnknownB0133CEnum@@@@UAEXABW4UnknownB0133CEnum@@@Z",
-  "replaces": "?Set@?$DeltaValueAccessorClass@W4UnknownB0133CEnum@@@@UAEXABW4UnknownB0133CEnum@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEXABW4ManufacturingDifficultyEnum@@@Z"
  },
  {
   "address": "0x706410",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingDifficultyEnum@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingDifficultyEnum@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4UnknownB0133CEnum@@@@UBEPAV?$KVAccessorClass@W4UnknownB0133CEnum@@@@XZ",
-  "replaces": "?Clone@?$DeltaValueAccessorClass@W4UnknownB0133CEnum@@@@UBEPAV?$KVAccessorClass@W4UnknownB0133CEnum@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UBEPAV?$KVAccessorClass@W4ManufacturingDifficultyEnum@@@@XZ"
  },
  {
   "address": "0x706450",
-  "symbol": "?Get@?$DeltaValueAccessorClass@I@@UAEABIXZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@I@@UAEABIXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@I@@UAEABIXZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@I@@UAEABIXZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@I@@UAEABIXZ"
  },
  {
   "address": "0x706470",
-  "symbol": "?Set@?$DeltaValueAccessorClass@I@@UAEXABI@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@I@@UAEXABI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@I@@UAEXABI@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@I@@UAEXABI@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@I@@UAEXABI@Z"
  },
  {
   "address": "0x7064B0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@I@@UBEPAV?$KVAccessorClass@I@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@I@@UBEPAV?$KVAccessorClass@I@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@I@@UBEPAV?$KVAccessorClass@I@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@I@@UBEPAV?$KVAccessorClass@I@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@I@@UBEPAV?$KVAccessorClass@I@@XZ"
  },
  {
   "address": "0x7064F0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAEABUProjectedDecalClass@@XZ"
  },
  {
   "address": "0x706510",
-  "symbol": "?Set@?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAEXABUProjectedDecalClass@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UAEXABUProjectedDecalClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAEXABUProjectedDecalClass@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAEXABUProjectedDecalClass@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAEXABUProjectedDecalClass@@@Z"
  },
  {
   "address": "0x7065D0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UBEPAV?$KVAccessorClass@UProjectedDecalClass@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UBEPAV?$KVAccessorClass@UProjectedDecalClass@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UBEPAV?$KVAccessorClass@UProjectedDecalClass@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UBEPAV?$KVAccessorClass@UProjectedDecalClass@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UBEPAV?$KVAccessorClass@UProjectedDecalClass@@@@XZ"
  },
  {
   "address": "0x706640",
-  "symbol": "??_G?$DeltaValueAccessorClass@H@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@H@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@H@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@H@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@H@@UAEPAXI@Z"
  },
  {
   "address": "0x706670",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7066A0",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7066D0",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706700",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706760",
-  "symbol": "??_G?$DeltaValueAccessorClass@_N@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@_N@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@_N@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@_N@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@_N@@UAEPAXI@Z"
  },
  {
   "address": "0x706790",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4GuildRankType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4GuildRankType@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4GuildRankType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7067C0",
-  "symbol": "??_G?$DeltaValueAccessorClass@VVector3@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@VVector3@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@VVector3@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@VVector3@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@VVector3@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7067F0",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4InterruptStateType@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706820",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706850",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaValueAccessorClass@W4UnknownB0122CEnum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706880",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaValueAccessorClass@W4UnknownB013ECEnum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7068B0",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4UnknownB01394Enum@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaValueAccessorClass@W4UnknownB01394Enum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7068E0",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4UnknownB0133CEnum@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaValueAccessorClass@W4UnknownB0133CEnum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706910",
-  "symbol": "??_G?$DeltaValueAccessorClass@I@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@I@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@I@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@I@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@I@@UAEPAXI@Z"
  },
  {
   "address": "0x706940",
-  "symbol": "??_G?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAEPAXI@Z"
  },
  {
   "address": "0x706990",
-  "symbol": "??1?$DeltaValueAccessorClass@H@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@H@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@H@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@H@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@H@@UAE@XZ"
  },
  {
   "address": "0x7069B0",
-  "symbol": "??1?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@UAE@XZ"
  },
  {
   "address": "0x706A00",
-  "symbol": "??1?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@UAE@XZ"
  },
  {
   "address": "0x706A50",
-  "symbol": "??1?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@UAE@XZ"
  },
  {
   "address": "0x706AA0",
-  "symbol": "??1?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4ItemStateEnum@@@@UAE@XZ"
  },
  {
   "address": "0x706B10",
-  "symbol": "??1?$DeltaValueAccessorClass@_N@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@_N@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@_N@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@_N@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@_N@@UAE@XZ"
  },
  {
   "address": "0x706B30",
-  "symbol": "??1?$DeltaValueAccessorClass@W4GuildRankType@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4GuildRankType@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4GuildRankType@@@@UAE@XZ"
  },
  {
   "address": "0x706B80",
-  "symbol": "??1?$DeltaValueAccessorClass@VVector3@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@VVector3@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@VVector3@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@VVector3@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@VVector3@@@@UAE@XZ"
  },
  {
   "address": "0x706BA0",
-  "symbol": "??1?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4InterruptStateType@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4InterruptStateType@@@@UAE@XZ"
  },
  {
   "address": "0x706BF0",
-  "symbol": "??1?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@UAE@XZ"
  },
  {
   "address": "0x706C40",
-  "symbol": "??1?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@UAE@XZ",
-  "replaces": "??1?$DeltaValueAccessorClass@W4UnknownB0122CEnum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@UAE@XZ"
  },
  {
   "address": "0x706C90",
-  "symbol": "??1?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@UAE@XZ",
-  "replaces": "??1?$DeltaValueAccessorClass@W4UnknownB013ECEnum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@UAE@XZ"
  },
  {
   "address": "0x706CE0",
-  "symbol": "??1?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4UnknownB01394Enum@@@@UAE@XZ",
-  "replaces": "??1?$DeltaValueAccessorClass@W4UnknownB01394Enum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@UAE@XZ"
  },
  {
   "address": "0x706D30",
-  "symbol": "??1?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4UnknownB0133CEnum@@@@UAE@XZ",
-  "replaces": "??1?$DeltaValueAccessorClass@W4UnknownB0133CEnum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@UAE@XZ"
  },
  {
   "address": "0x706D80",
-  "symbol": "??1?$DeltaValueAccessorClass@I@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@I@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@I@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@I@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@I@@UAE@XZ"
  },
  {
   "address": "0x706DA0",
-  "symbol": "??1?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@UProjectedDecalClass@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@UProjectedDecalClass@@@@UAE@XZ"
  },
  {
   "address": "0x7080A0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAEABUInvSlotStruct@@XZ"
  },
  {
   "address": "0x7080C0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAEXABUInvSlotStruct@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@UInvSlotStruct@@@@UAEXABUInvSlotStruct@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAEXABUInvSlotStruct@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAEXABUInvSlotStruct@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAEXABUInvSlotStruct@@@Z"
  },
  {
   "address": "0x708140",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@UInvSlotStruct@@@@UBEPAV?$KVAccessorClass@UInvSlotStruct@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@UInvSlotStruct@@@@UBEPAV?$KVAccessorClass@UInvSlotStruct@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UBEPAV?$KVAccessorClass@UInvSlotStruct@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UBEPAV?$KVAccessorClass@UInvSlotStruct@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@UInvSlotStruct@@@@UBEPAV?$KVAccessorClass@UInvSlotStruct@@@@XZ"
  },
  {
   "address": "0x709080",
-  "symbol": "??_G?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@UInvSlotStruct@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAEPAXI@Z"
  },
  {
   "address": "0x709630",
-  "symbol": "??1?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@UInvSlotStruct@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@UInvSlotStruct@@@@UAE@XZ"
  },
  {
   "address": "0x70DE80",
@@ -19182,153 +19182,153 @@
  },
  {
   "address": "0x759070",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAEABW4HullPreviewStatusEnum@@XZ"
  },
  {
   "address": "0x759090",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAEXABW4HullPreviewStatusEnum@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UAEXABW4HullPreviewStatusEnum@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAEXABW4HullPreviewStatusEnum@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAEXABW4HullPreviewStatusEnum@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAEXABW4HullPreviewStatusEnum@@@Z"
  },
  {
   "address": "0x7590D0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UBEPAV?$KVAccessorClass@W4HullPreviewStatusEnum@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UBEPAV?$KVAccessorClass@W4HullPreviewStatusEnum@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UBEPAV?$KVAccessorClass@W4HullPreviewStatusEnum@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UBEPAV?$KVAccessorClass@W4HullPreviewStatusEnum@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UBEPAV?$KVAccessorClass@W4HullPreviewStatusEnum@@@@XZ"
  },
  {
   "address": "0x759110",
-  "symbol": "?Get@?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAEABUSkillLevelAvailabilityStruct@@XZ"
  },
  {
   "address": "0x759130",
-  "symbol": "?Set@?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAEXABUSkillLevelAvailabilityStruct@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UAEXABUSkillLevelAvailabilityStruct@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAEXABUSkillLevelAvailabilityStruct@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAEXABUSkillLevelAvailabilityStruct@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAEXABUSkillLevelAvailabilityStruct@@@Z"
  },
  {
   "address": "0x7591C0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UBEPAV?$KVAccessorClass@USkillLevelAvailabilityStruct@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UBEPAV?$KVAccessorClass@USkillLevelAvailabilityStruct@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UBEPAV?$KVAccessorClass@USkillLevelAvailabilityStruct@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UBEPAV?$KVAccessorClass@USkillLevelAvailabilityStruct@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UBEPAV?$KVAccessorClass@USkillLevelAvailabilityStruct@@@@XZ"
  },
  {
   "address": "0x759200",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4RaceType@@@@UAEABW4RaceType@@XZ"
  },
  {
   "address": "0x759220",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4RaceType@@@@UAEXABW4RaceType@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4RaceType@@@@UAEXABW4RaceType@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4RaceType@@@@UAEXABW4RaceType@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4RaceType@@@@UAEXABW4RaceType@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4RaceType@@@@UAEXABW4RaceType@@@Z"
  },
  {
   "address": "0x759260",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4RaceType@@@@UBEPAV?$KVAccessorClass@W4RaceType@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4RaceType@@@@UBEPAV?$KVAccessorClass@W4RaceType@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4RaceType@@@@UBEPAV?$KVAccessorClass@W4RaceType@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4RaceType@@@@UBEPAV?$KVAccessorClass@W4RaceType@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4RaceType@@@@UBEPAV?$KVAccessorClass@W4RaceType@@@@XZ"
  },
  {
   "address": "0x7592A0",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ"
  },
  {
   "address": "0x7592C0",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4ProfessionType@@@@UAEXABW4ProfessionType@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4ProfessionType@@@@UAEXABW4ProfessionType@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEXABW4ProfessionType@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEXABW4ProfessionType@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4ProfessionType@@@@UAEXABW4ProfessionType@@@Z"
  },
  {
   "address": "0x759300",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4ProfessionType@@@@UBEPAV?$KVAccessorClass@W4ProfessionType@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4ProfessionType@@@@UBEPAV?$KVAccessorClass@W4ProfessionType@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UBEPAV?$KVAccessorClass@W4ProfessionType@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UBEPAV?$KVAccessorClass@W4ProfessionType@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4ProfessionType@@@@UBEPAV?$KVAccessorClass@W4ProfessionType@@@@XZ"
  },
  {
   "address": "0x759340",
-  "symbol": "?Get@?$DeltaValueAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ",
+  "symbol": "?Get@?$KVDeltaAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Get@?$DeltaTemplateAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ",
-  "replaces": "?Get@?$DeltaTemplateAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ"
+  "replaces": "?Get@?$DeltaValueAccessorClass@W4FormationState@@@@UAEABW4FormationState@@XZ"
  },
  {
   "address": "0x759360",
-  "symbol": "?Set@?$DeltaValueAccessorClass@W4FormationState@@@@UAEXABW4FormationState@@@Z",
+  "symbol": "?Set@?$KVDeltaAccessorClass@W4FormationState@@@@UAEXABW4FormationState@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Set@?$DeltaTemplateAccessorClass@W4FormationState@@@@UAEXABW4FormationState@@@Z",
-  "replaces": "?Set@?$DeltaTemplateAccessorClass@W4FormationState@@@@UAEXABW4FormationState@@@Z"
+  "replaces": "?Set@?$DeltaValueAccessorClass@W4FormationState@@@@UAEXABW4FormationState@@@Z"
  },
  {
   "address": "0x7593A0",
-  "symbol": "?Clone@?$DeltaValueAccessorClass@W4FormationState@@@@UBEPAV?$KVAccessorClass@W4FormationState@@@@XZ",
+  "symbol": "?Clone@?$KVDeltaAccessorClass@W4FormationState@@@@UBEPAV?$KVAccessorClass@W4FormationState@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clone@?$DeltaTemplateAccessorClass@W4FormationState@@@@UBEPAV?$KVAccessorClass@W4FormationState@@@@XZ",
-  "replaces": "?Clone@?$DeltaTemplateAccessorClass@W4FormationState@@@@UBEPAV?$KVAccessorClass@W4FormationState@@@@XZ"
+  "replaces": "?Clone@?$DeltaValueAccessorClass@W4FormationState@@@@UBEPAV?$KVAccessorClass@W4FormationState@@@@XZ"
  },
  {
   "address": "0x759440",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAEPAXI@Z"
  },
  {
   "address": "0x759470",
-  "symbol": "??_G?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7594A0",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4RaceType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4RaceType@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4RaceType@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4RaceType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4RaceType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x7594D0",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4ProfessionType@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4ProfessionType@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4ProfessionType@@@@UAEPAXI@Z"
  },
  {
   "address": "0x759500",
-  "symbol": "??_G?$DeltaValueAccessorClass@W4FormationState@@@@UAEPAXI@Z",
+  "symbol": "??_G?$KVDeltaAccessorClass@W4FormationState@@@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DeltaTemplateAccessorClass@W4FormationState@@@@UAEPAXI@Z",
-  "replaces": "??_G?$DeltaTemplateAccessorClass@W4FormationState@@@@UAEPAXI@Z"
+  "replaces": "??_G?$DeltaValueAccessorClass@W4FormationState@@@@UAEPAXI@Z"
  },
  {
   "address": "0x759530",
-  "symbol": "??1?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@UAE@XZ"
  },
  {
   "address": "0x759580",
-  "symbol": "??1?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@UAE@XZ"
  },
  {
   "address": "0x7595D0",
-  "symbol": "??1?$DeltaValueAccessorClass@W4RaceType@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4RaceType@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4RaceType@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4RaceType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4RaceType@@@@UAE@XZ"
  },
  {
   "address": "0x7595F0",
-  "symbol": "??1?$DeltaValueAccessorClass@W4ProfessionType@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4ProfessionType@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4ProfessionType@@@@UAE@XZ"
  },
  {
   "address": "0x759610",
-  "symbol": "??1?$DeltaValueAccessorClass@W4FormationState@@@@UAE@XZ",
+  "symbol": "??1?$KVDeltaAccessorClass@W4FormationState@@@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DeltaTemplateAccessorClass@W4FormationState@@@@UAE@XZ",
-  "replaces": "??1?$DeltaTemplateAccessorClass@W4FormationState@@@@UAE@XZ"
+  "replaces": "??1?$DeltaValueAccessorClass@W4FormationState@@@@UAE@XZ"
  },
  {
   "address": "0xAEAC9C",
@@ -19353,16 +19353,16 @@
  },
  {
   "address": "0xAEAF1C",
-  "symbol": "??_7?$DeltaValueAccessorClass@M@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@M@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@M@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@M@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@M@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xAEB034",
-  "symbol": "??_7?$DeltaValueAccessorClass@VMoneyType@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@VMoneyType@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@VMoneyClass@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@VMoneyType@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@VMoneyType@@@@6B@",
   "kind": "vtable"
  },
  {
@@ -19423,156 +19423,156 @@
  },
  {
   "address": "0xB0166C",
-  "symbol": "??_7?$DeltaValueAccessorClass@H@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@H@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@H@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@H@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@H@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01970",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4EffectGeneratorUsageBF@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4EffectGeneratorUsageBF@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4EffectGeneratorUsageBF@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB019A8",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4TargetGeneratorSummaryBF@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4TargetGeneratorSummaryBF@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4TargetGeneratorSummaryBF@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB019E0",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4GameActionValidityBitFlag@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4GameActionValidityBitFlag@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01A18",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4ItemStateEnum@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4ItemStateEnum@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4ItemStateEnum@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01A2C",
-  "symbol": "??_7?$DeltaValueAccessorClass@_N@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@_N@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@_N@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@_N@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@_N@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01B18",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4GuildRankType@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4GuildRankType@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4GuildRankType@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4GuildRankType@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4GuildRankType@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01B2C",
-  "symbol": "??_7?$DeltaValueAccessorClass@VVector3@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@VVector3@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@VVector3@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@VVector3@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@VVector3@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01B64",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4InterruptStateType@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4InterruptStateType@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4InterruptStateType@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4InterruptStateType@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01B9C",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4WW3DLightAttenuationType@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4WW3DLightAttenuationType@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4WW3DLightAttenuationType@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01BD4",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4MfgSubCategoryEnum@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@6B@",
-  "replaces": "??_7?$DeltaValueAccessorClass@W4UnknownB0122CEnum@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4MfgSubCategoryEnum@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01C68",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4ManufacturingModeEnum@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@6B@",
-  "replaces": "??_7?$DeltaValueAccessorClass@W4UnknownB013ECEnum@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4ManufacturingModeEnum@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01CA0",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4ManufacturingValidityEnum@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4UnknownB01394Enum@@@@6B@",
-  "replaces": "??_7?$DeltaValueAccessorClass@W4UnknownB01394Enum@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4ManufacturingValidityEnum@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01CD8",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4ManufacturingDifficultyEnum@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4UnknownB0133CEnum@@@@6B@",
-  "replaces": "??_7?$DeltaValueAccessorClass@W4UnknownB0133CEnum@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4ManufacturingDifficultyEnum@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01CEC",
-  "symbol": "??_7?$DeltaValueAccessorClass@I@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@I@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@I@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@I@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@I@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01D24",
-  "symbol": "??_7?$DeltaValueAccessorClass@UProjectedDecalClass@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@UProjectedDecalClass@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@UProjectedDecalClass@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@UProjectedDecalClass@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB01E4C",
-  "symbol": "??_7?$DeltaValueAccessorClass@UInvSlotStruct@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@UInvSlotStruct@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@UInvSlotStruct@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@UInvSlotStruct@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB03AA0",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4HullPreviewStatusEnum@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4HullPreviewStatusEnum@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4HullPreviewStatusEnum@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB03AD8",
-  "symbol": "??_7?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@USkillLevelAvailabilityStruct@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@USkillLevelAvailabilityStruct@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB03AEC",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4RaceType@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4RaceType@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4RaceType@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4RaceType@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4RaceType@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB03B00",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4ProfessionType@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4ProfessionType@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4ProfessionType@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4ProfessionType@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4ProfessionType@@@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xB03B94",
-  "symbol": "??_7?$DeltaValueAccessorClass@W4FormationState@@@@6B@",
+  "symbol": "??_7?$KVDeltaAccessorClass@W4FormationState@@@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DeltaTemplateAccessorClass@W4FormationState@@@@6B@",
-  "replaces": "??_7?$DeltaTemplateAccessorClass@W4FormationState@@@@6B@",
+  "replaces": "??_7?$DeltaValueAccessorClass@W4FormationState@@@@6B@",
   "kind": "vtable"
  },
  {

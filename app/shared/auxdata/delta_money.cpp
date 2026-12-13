@@ -38,18 +38,18 @@ DeltaMoney &DeltaMoney::operator=(const DeltaMoney &that) { Value = that.Value; 
 // The money accessor (vtable 0xAEB034): a whole-class specialisation, its bodies in the class. The client emits
 // its members 0x4A7340-0x4A7440 right after Unknown_00 and before Read / Write, as a class that is no template
 // instance does (delta_template.h's generic accessor would be emitted at the end of the object, after Read / Write)
-template<> class DeltaValueAccessorClass<MoneyType> : public KVAccessorClass<MoneyType>  // NAME 3 agree qwen+sonnet; was DeltaTemplateAccessorClass: describes what it does
+template<> class KVDeltaAccessorClass<MoneyType> : public KVAccessorClass<MoneyType>  // NAME 5 thunk confirmed; was DeltaValueAccessorClass: the template's 92 slots land (delta_template.h)
 {
 public:
-	DeltaValueAccessorClass(DeltaMoney *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
+	KVDeltaAccessorClass(DeltaMoney *owner) : Owner(owner) {}  // NAME 2 builder [owner 2]
 	virtual const MoneyType &Get() { return Owner->Value; }						// 0x4A7340  // NAME 2 builder: KVAccessorClass's slot, the owner's value
 	virtual void Set(const MoneyType &value) { Owner->Set_Value(value); }	// 0x4A7360  // NAME 2 builder [value 2]: KVAccessorClass's slot
-	virtual KVAccessorClass<MoneyType> *Clone() const { return new DeltaValueAccessorClass<MoneyType>(Owner); }	// 0x4A73B0  // NAME 2 builder: KVAccessorClass's slot
+	virtual KVAccessorClass<MoneyType> *Clone() const { return new KVDeltaAccessorClass<MoneyType>(Owner); }	// 0x4A73B0  // NAME 2 builder: KVAccessorClass's slot
 
 	DeltaMoney *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-void DeltaMoney::Add_Pairs(KVEncoderClass *visitor) { visitor->Add_Accessor(EncoderMask, Name.Get_String(), new DeltaValueAccessorClass<MoneyType>(this)); }	// NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
+void DeltaMoney::Add_Pairs(KVEncoderClass *visitor) { visitor->Add_Accessor(EncoderMask, Name.Get_String(), new KVDeltaAccessorClass<MoneyType>(this)); }	// NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 
 
 
@@ -101,7 +101,7 @@ bool DeltaMoney::Write(LinearBuffer &buf)	// NAME 2 builder [buf 2]
 **	specialisations (slots 0x2C and 0x30; the generic ones are delta_template.h's, e.g. the float
 **	field's 0x4A6DF0/0x4A6E60). The value is 8 bytes at +0x88. The asserts' expression is "0"
 **	(0xB6E944), on the client's lines 69 and 86. The accessor 0x4A7340-0x4A7440 (vtable 0xAEB034,
-**	its abstract base 0xAEB048) is a whole-class specialisation of DeltaValueAccessorClass in this file
+**	its abstract base 0xAEB048) is a whole-class specialisation of KVDeltaAccessorClass in this file
 **	(D27, 2026-12-03): the client emits its members after Unknown_00 and before Read / Write, as an
 **	in-class body of a class that is no template instance is emitted (after the function that first
 **	uses its vtable); the generic accessor, a template instance, is emitted at the end of the object,
