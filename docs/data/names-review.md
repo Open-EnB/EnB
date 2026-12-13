@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14116 | 2928 |
+| 2 | one namer's description of what it is or does | 14118 | 2930 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4191 |
 
 ## For review (score 3 and below)
@@ -30049,8 +30049,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/wwudp/cordcon.cpp:1221` | builder: a missing sequence number |
 | 2 | `s` | `app/wwudp/cordcon.cpp:1221` | builder: parameter of for |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:1414` | builder: an acked sequence number |
-| 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
-| 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
+| 2 | `expiry_profile` | `app/wwudp/cordcon.cpp:1447` | profile label at 0xBB1A34 |
+| 2 | `current` | `app/wwudp/cordcon.cpp:1455` | the copy of now the expiry loop compares |
+| 2 | `if` | `app/wwudp/cordcon.cpp:1807` | sent: a stand-in for the folded object |
+| 2 | `it` | `app/wwudp/cordcon.cpp:1836` | the sent record to move to the back |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1850` | sent: a stand-in for the folded object |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:1949` | builder; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |

@@ -1,0 +1,133 @@
+{
+  "base": "b664ad1e1951cdb297438836645233bb7b04458b",
+  "file": "app/wwudp/cordcon.cpp",
+  "base_sha256": "a5a2c27841bd9597e178469398c587a37362e31336cfed62dd64f19ca13e7426",
+  "address": "0x853a30",
+  "counts": {
+    "launches": 201,
+    "successful": 201,
+    "failed": 0,
+    "distinct_sources": 201,
+    "compiled_changed_forms": 198,
+    "unchanged": 1,
+    "code_groups": 73,
+    "raw_groups": 73,
+    "masked_groups": 66,
+    "passive_recompilations": 29
+  },
+  "method": "Each independent unified diff applies to the stated base. Raw and masked counts are instruction rows after normalization with explain.py. A zero requires separate relocation, branch, unwind and file/address verification. Control patches only, omit the rejected forms.",
+  "findings": [
+    "VC6 SP4 27 differing rows to exact. Bind the RemoveExpired profile label at 0xBB1A34 just after the outer WWPROFILE, then initialize the resend iterator from Sent.begin() and advance it with += index. Reverting just the iterator extraction leaves 23 rows. Inlining just the caption leaves 4. The separate pos/hlen initializers preserve the reload order at 0x853D74 and 0x8543E7. Retaining the iterator returned by the expiry erase avoids reusing an invalidated iterator and is byte neutral. All 2929 bytes, 122 references, 14 unwind states and 66 prior matches verified.",
+    "Stock SP4 traces compare the literal profile caption against the named live caption. The outer profile key stays 0x7CD8. RemoveExpired moves from 0x7CE9 to 0x7CDA. Its key modulo 64 goes from 41 to 26, crossing the bucket for 100. The reload IDs for now, pos and i go from 149, 23 and 145 to 16, 23 and 145. At 0x854337 a separate advancing iterator lets the compiler merge both channel lookups while keeping the 0x59C frame. No helper or pad was added. The pre-existing folded branches retain unknown object types."
+  ],
+  "inputs": {
+    "master": {
+      "source_sha256": "a5a2c27841bd9597e178469398c587a37362e31336cfed62dd64f19ca13e7426",
+      "token_sha256": "c82c8529a2908059bb1298c9db53ed0b1dc7aa41a2ee7e087c0246b2e482f856",
+      "patch": "",
+      "object_sha256": "8fc29a81d2b672314213b473a1e0f9d94dd76c7cacf46445d2928c16d94389aa",
+      "raw_rows": 27,
+      "masked_rows": 27,
+      "code_sha256": "5942aafeaffa7d404406a36a3cd6929520358eab72265c76b276a33acaf2909e",
+      "raw_sha256": "8a30166b8f20f9f2ead466ff1a3fd2a87de3d08fb419094f5adcf7659f96c5ea",
+      "masked_sha256": "a2608d64087f04ad8c23c93a3cd40430cbc0a49815efce573c292bcbdb6a25db",
+      "frame": "0x59c"
+    },
+    "1-old": {
+      "source_sha256": "5b0a170a503a699dc00bf93316dabc72f62c1ea776df70534426d8769685aac0",
+      "token_sha256": "4835d55b65332ccebc7b024649f9ff2737be9632aeedd373010fffc39c94eab8",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1444,8 +1444,8 @@\n \tWWPROFILE(\"CordCon::pumpInternal\");\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n-\tint pos = 0;\n-\tint hlen = 0;\n+\tint pos, hlen; hlen = pos = 0;\n+\n \tXtime threshold(now);\n \tXtime timeout(now);\n \tXtime expiry(now);\n@@ -1835,7 +1835,7 @@\n \t\t\t\tChannels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);\n \t\t\t} else if (m != &Channels_[channel]->Sent.back()) {\n \t\t\t\tCordMessage copy = *m;\n-\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n+\t\t\t\tstd::vector<CordMessage> &sent = Channels_[channel]->Sent; std::vector<CordMessage> &again = Channels_[channel]->Sent; again.erase(sent.begin() + index);\n \t\t\t\tChannels_[channel]->Sent.push_back(copy);\n \t\t\t}\n \t\t}\n",
+      "object_sha256": "c6ee760735fb197e0c41e1149912ec40cc72dd59b2cad16001aab3316b4b5d1a",
+      "raw_rows": 12,
+      "masked_rows": 12,
+      "code_sha256": "c832c4f4e331f0fd83a0248ab9ef4a586e6757bd5a29d2eb0431d0427107f129",
+      "raw_sha256": "38b6e9a411b19be558acaf20ad01bad726e93a806bb3b974f7e6212ceea4b4a8",
+      "masked_sha256": "d5a8f43808daaef431b2c51d8a7c3128f7af00b379fb5c76d6ba5ca11aea520f",
+      "frame": "0x59c"
+    },
+    "4-adv": {
+      "source_sha256": "6efe3041715128384003da63d7108c7254afabcc176b983ae5d2ad31c89c62d3",
+      "token_sha256": "2fc93756940e860fe8715c2f86eb525073dc85ef6a0c2d471d0c7f7accb53be8",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1444,8 +1444,8 @@\n \tWWPROFILE(\"CordCon::pumpInternal\");\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n-\tint pos = 0;\n-\tint hlen = 0;\n+\tint pos, hlen; hlen = pos = 0;\n+\n \tXtime threshold(now);\n \tXtime timeout(now);\n \tXtime expiry(now);\n@@ -1835,7 +1835,7 @@\n \t\t\t\tChannels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);\n \t\t\t} else if (m != &Channels_[channel]->Sent.back()) {\n \t\t\t\tCordMessage copy = *m;\n-\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n+\t\t\t\tstd::vector<CordMessage> &sent = Channels_[channel]->Sent; std::vector<CordMessage>::iterator msg = sent.begin(); std::advance(msg, index); sent.erase(msg);\n \t\t\t\tChannels_[channel]->Sent.push_back(copy);\n \t\t\t}\n \t\t}\n",
+      "object_sha256": "c64c1564e9d8edeed4668c01d7e197881e373b1c276ce64682522326947886f0",
+      "raw_rows": 17,
+      "masked_rows": 17,
+      "code_sha256": "66f8c12cb22b81b374d3013b946b29543c6c3a90828101f59af0bb3aa8bafcf2",
+      "raw_sha256": "1cd7965428a1d874181b0e10056deab3c21103af9d24e9f35d73d22066e1d067",
+      "masked_sha256": "795202b08aadd544315ea5c2bef5c55afcb84f77c41d77bd5f292caece3c060a",
+      "frame": "0x59c"
+    },
+    "15-direct": {
+      "source_sha256": "92aa49badd6cf7d69fff37676e0837095dd41b4b5807793f51e92ae349c8dc58",
+      "token_sha256": "651d138096c4f7599c2375d3814dba59091b4acd59badbe6716f7881179e549e",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1444,8 +1444,8 @@\n \tWWPROFILE(\"CordCon::pumpInternal\");\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n-\tint pos = 0;\n-\tint hlen = 0;\n+\tint pos, hlen; hlen = pos = 0;\n+\n \tXtime threshold(now);\n \tXtime timeout(now);\n \tXtime expiry(now);\n@@ -1835,7 +1835,7 @@\n \t\t\t\tChannels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);\n \t\t\t} else if (m != &Channels_[channel]->Sent.back()) {\n \t\t\t\tCordMessage copy = *m;\n-\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n+\t\t\t\tstd::vector<CordMessage>::iterator it = Channels_[channel]->Sent.begin(); it += index; Channels_[channel]->Sent.erase(it);\n \t\t\t\tChannels_[channel]->Sent.push_back(copy);\n \t\t\t}\n \t\t}\n",
+      "object_sha256": "d12b8a6466298e6429780df0ae09946f8c7ffe994c64eba94b9a4e8157878e3f",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "249d36b31f378cc95d630500fc9acfc89c180d926604853d48cb705ae884c591",
+      "raw_sha256": "d11e5c3c17e88755502008f534fb1761c13d0bce477ba152f64b074b0a36bebf",
+      "masked_sha256": "7defeb20ff9a7e113f1951bbec8e0bea5cd501c9f9d5d6a74519317ce6c9fd2a",
+      "frame": "0x59c"
+    },
+    "ctl-label": {
+      "source_sha256": "8e5d77c84c3757ce69b7ecf883f29054497870bc3c1594d04d1c5098507ee906",
+      "token_sha256": "060bcae1e589b9d49b4e4ea99ab929ebbd9dc411ded79bb0332e6ada5dadaeeb",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1431,7 +1431,9 @@\n }\n \n \n-// NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional\n+// 0x853A30. FuncInfo 0xB56678 has 14 states. States 9 and 13 have no cleanup action after\n+// each Write profile. Unknown_850200 folds to false. The two Xtimes in those branches stand\n+// in for objects whose types the code and the unwind map do not identify.\n // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are\n // dropped (the client logs 'Removing unreliable'); then the records by priority\n // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into\n@@ -1442,6 +1444,7 @@\n bit8 CordCon::pumpInternal(const Xtime &now)\n {\n \tWWPROFILE(\"CordCon::pumpInternal\");\n+\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n \tint pos = 0;\n@@ -1475,10 +1478,7 @@\n \t\t\t\t\t\tStats_->BytesInFlight -= it->Length;\n \t\t\t\t\t\tStats_->On_Loss(it->Length, true);\n \t\t\t\t\t\t(*it).Free();\n-\t\t\t\t\t\tc->Sent.erase(it);\n-\n-\n-\n+\t\t\t\t\t\tit = c->Sent.erase(it);\n \n \n \n@@ -1835,7 +1835,9 @@\n \t\t\t\tChannels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);\n \t\t\t} else if (m != &Channels_[channel]->Sent.back()) {\n \t\t\t\tCordMessage copy = *m;\n-\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n+\t\t\t\tstd::vector<CordMessage>::iterator it = Channels_[channel]->Sent.begin();\t// NAME 2: the sent record to move to the back\n+\t\t\t\tit += index;\n+\t\t\t\tChannels_[channel]->Sent.erase(it);\n \t\t\t\tChannels_[channel]->Sent.push_back(copy);\n \t\t\t}\n \t\t}\n",
+      "object_sha256": "91052610f9dc3039521332ed6b92f8e429828bcadf18d2c1135f675f6a24ddd5",
+      "raw_rows": 4,
+      "masked_rows": 4,
+      "code_sha256": "6849a1bf7d818b8a42304036840d675043894dcb2512484bc8f01e6babca0b5a",
+      "raw_sha256": "65799a329d026b3876c5c5b670f9cdcd90f8b2abce94418b00ff0ac1952c3cbd",
+      "masked_sha256": "d7d0b3e1e80a08fdb1ad1f75ba9d2e15c58c19da5509d96e4b40d25371780cba",
+      "frame": "0x59c"
+    },
+    "ctl-scan": {
+      "source_sha256": "6af4372066c1283fbbd6d0077aed526c513a1fe1d59e624091bfaee9f93b35f2",
+      "token_sha256": "d8ab75a2f9e0b1c43ddb1901c156caa8550a5afaaf4c95086c1658836f00f660",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1431,7 +1431,9 @@\n }\n \n \n-// NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional\n+// 0x853A30. FuncInfo 0xB56678 has 14 states. States 9 and 13 have no cleanup action after\n+// each Write profile. Unknown_850200 folds to false. The two Xtimes in those branches stand\n+// in for objects whose types the code and the unwind map do not identify.\n // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are\n // dropped (the client logs 'Removing unreliable'); then the records by priority\n // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into\n@@ -1442,6 +1444,7 @@\n bit8 CordCon::pumpInternal(const Xtime &now)\n {\n \tWWPROFILE(\"CordCon::pumpInternal\");\n+\tconst char *const expiry_profile = \"CordCon::pumpInternal RemoveExpired\";\t// NAME 2: profile label at 0xBB1A34\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n \tint pos = 0;\n@@ -1463,7 +1466,7 @@\n \tStats_->Get_Resend_Timeout(timeout);\n \tthreshold -= timeout;\n \tif (--ExpireCountdown_ <= 0) {\n-\t\tWWPROFILE(\"CordCon::pumpInternal RemoveExpired\");\n+\t\tWWPROFILE(expiry_profile);\n \t\tExpireCountdown_ = 8;\n \t\tint count = Active_.size();\n \t\tfor (int i = 0; i < count; i++) {\n@@ -1475,10 +1478,7 @@\n \t\t\t\t\t\tStats_->BytesInFlight -= it->Length;\n \t\t\t\t\t\tStats_->On_Loss(it->Length, true);\n \t\t\t\t\t\t(*it).Free();\n-\t\t\t\t\t\tc->Sent.erase(it);\n-\n-\n-\n+\t\t\t\t\t\tit = c->Sent.erase(it);\n \n \n \n",
+      "object_sha256": "e8c8f14ee499d7b215918e5da8a54748c0c2be6ff1dbf50e103dd4e45842d79d",
+      "raw_rows": 23,
+      "masked_rows": 23,
+      "code_sha256": "ff54a536ef40491d562ccf8bf367784caeed1d045b37e00c64e49c0c2ed5b09b",
+      "raw_sha256": "b262a2779f85bd286e864a3de40f54180c8e1ed24fb8a54651c614d5c015b24b",
+      "masked_sha256": "9000e7e1b033d6cbaca245441dd7d6555d2ac9357175673a7503da9509d94122",
+      "frame": "0x59c"
+    },
+    "ctl-expiry": {
+      "source_sha256": "4029de935dc0a16a3a030819ed116cad2486abca9217dc45d2bd60af60e8635c",
+      "token_sha256": "dec51a48f85880d487833d7bd00da8215cb1c8c50fd83dc5d4f3a991f8e376c5",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1088,7 +1088,7 @@\n \t\t\t\tBytesAcked_ += it->Length;\n \t\t\t\tCORD_HARNESS_COUNT(this, AcksMatched);\n \t\t\t\t(*it).Free();\n-\t\t\t\tit = c->Sent.erase(it);\n+\t\t\t\tc->Sent.erase(it);\n \t\t\t\tif (kind == ACK) {\n \t\t\t\t\tbreak;\n \t\t\t\t}\n@@ -1431,7 +1431,9 @@\n }\n \n \n-// NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional\n+// 0x853A30. FuncInfo 0xB56678 has 14 states. States 9 and 13 have no cleanup action after\n+// each Write profile. Unknown_850200 folds to false. The two Xtimes in those branches stand\n+// in for objects whose types the code and the unwind map do not identify.\n // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are\n // dropped (the client logs 'Removing unreliable'); then the records by priority\n // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into\n@@ -1442,6 +1444,7 @@\n bit8 CordCon::pumpInternal(const Xtime &now)\n {\n \tWWPROFILE(\"CordCon::pumpInternal\");\n+\tconst char *const expiry_profile = \"CordCon::pumpInternal RemoveExpired\";\t// NAME 2: profile label at 0xBB1A34\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n \tint pos = 0;\n@@ -1463,7 +1466,7 @@\n \tStats_->Get_Resend_Timeout(timeout);\n \tthreshold -= timeout;\n \tif (--ExpireCountdown_ <= 0) {\n-\t\tWWPROFILE(\"CordCon::pumpInternal RemoveExpired\");\n+\t\tWWPROFILE(expiry_profile);\n \t\tExpireCountdown_ = 8;\n \t\tint count = Active_.size();\n \t\tfor (int i = 0; i < count; i++) {\n@@ -1743,9 +1746,6 @@\n \n \n \n-\n-\n-\n \t\t\t\t\t\tINFMSG(\"Removing unreliable\");\n \t\t\t\t\t} else {\n \t\t\t\t\t\t++it;\n@@ -1835,7 +1835,9 @@\n \t\t\t\tChannels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);\n \t\t\t} else if (m != &Channels_[channel]->Sent.back()) {\n \t\t\t\tCordMessage copy = *m;\n-\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n+\t\t\t\tstd::vector<CordMessage>::iterator it = Channels_[channel]->Sent.begin();\t// NAME 2: the sent record to move to the back\n+\t\t\t\tit += index;\n+\t\t\t\tChannels_[channel]->Sent.erase(it);\n \t\t\t\tChannels_[channel]->Sent.push_back(copy);\n \t\t\t}\n \t\t}\n",
+      "object_sha256": "6c004c5a80a386e218b122a22b2e6dd2f1678bf7eb72a4808931ff2b50610aff",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "6d39bc19c1fad60e4336bc24d6a55481ff6dc9b954470a7b28410539f6feb7c2",
+      "raw_sha256": "f2a21764c689c02ae4ac38a13ae4f64a73fccaf18cc8b8a5164ea7119a5ce097",
+      "masked_sha256": "5a67609d5381aa4e7213199332de45af2869352f87eb09e53fd2f3731670d4af",
+      "frame": "0x59c"
+    },
+    "ctl-init": {
+      "source_sha256": "e623bec2567e2fddf64f9f71983cbb276aaee75a1d373067c09069df5e99fc36",
+      "token_sha256": "92e12bcce4fe4792bbde630e90a3f81a228516de83449611291b5e421ab0cdeb",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1431,7 +1431,9 @@\n }\n \n \n-// NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional\n+// 0x853A30. FuncInfo 0xB56678 has 14 states. States 9 and 13 have no cleanup action after\n+// each Write profile. Unknown_850200 folds to false. The two Xtimes in those branches stand\n+// in for objects whose types the code and the unwind map do not identify.\n // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are\n // dropped (the client logs 'Removing unreliable'); then the records by priority\n // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into\n@@ -1442,10 +1444,11 @@\n bit8 CordCon::pumpInternal(const Xtime &now)\n {\n \tWWPROFILE(\"CordCon::pumpInternal\");\n+\tconst char *const expiry_profile = \"CordCon::pumpInternal RemoveExpired\";\t// NAME 2: profile label at 0xBB1A34\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n-\tint pos = 0;\n-\tint hlen = 0;\n+\tint pos, hlen;\n+\thlen = pos = 0;\n \tXtime threshold(now);\n \tXtime timeout(now);\n \tXtime expiry(now);\n@@ -1463,7 +1466,7 @@\n \tStats_->Get_Resend_Timeout(timeout);\n \tthreshold -= timeout;\n \tif (--ExpireCountdown_ <= 0) {\n-\t\tWWPROFILE(\"CordCon::pumpInternal RemoveExpired\");\n+\t\tWWPROFILE(expiry_profile);\n \t\tExpireCountdown_ = 8;\n \t\tint count = Active_.size();\n \t\tfor (int i = 0; i < count; i++) {\n@@ -1475,10 +1478,7 @@\n \t\t\t\t\t\tStats_->BytesInFlight -= it->Length;\n \t\t\t\t\t\tStats_->On_Loss(it->Length, true);\n \t\t\t\t\t\t(*it).Free();\n-\t\t\t\t\t\tc->Sent.erase(it);\n-\n-\n-\n+\t\t\t\t\t\tit = c->Sent.erase(it);\n \n \n \n@@ -1835,7 +1835,9 @@\n \t\t\t\tChannels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);\n \t\t\t} else if (m != &Channels_[channel]->Sent.back()) {\n \t\t\t\tCordMessage copy = *m;\n-\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n+\t\t\t\tstd::vector<CordMessage>::iterator it = Channels_[channel]->Sent.begin();\t// NAME 2: the sent record to move to the back\n+\t\t\t\tit += index;\n+\t\t\t\tChannels_[channel]->Sent.erase(it);\n \t\t\t\tChannels_[channel]->Sent.push_back(copy);\n \t\t\t}\n \t\t}\n",
+      "object_sha256": "f1124c48ceedf1156ffa8322839a1b95eaebbada021d8106056268fb87d7b8bb",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "ba87ef5b76599d2f393db33ced0744b54d936b2090bb4b6c5727179141a47934",
+      "raw_sha256": "f505dd4392c1b91d2c72160ffe95b805d475a37a057704a87755c3fbb2de742a",
+      "masked_sha256": "7d8615813778832c3c10c3b8c1d2acdccbe4ea52a9489ff5327699555fc6ea70",
+      "frame": "0x59c"
+    },
+    "final": {
+      "source_sha256": "6171ed5ffc923ace7ca27a9f0bb9a7cb59ae545e9a6dd3f7733f9872fa202ef4",
+      "token_sha256": "ba586b944fa8bae21f8b98ed2100360a7f6c0a60d43f629498b3ed05788b8eb4",
+      "patch": "--- a/app/wwudp/cordcon.cpp\n+++ b/app/wwudp/cordcon.cpp\n@@ -1431,7 +1431,9 @@\n }\n \n \n-// NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional\n+// 0x853A30. FuncInfo 0xB56678 has 14 states. States 9 and 13 have no cleanup action after\n+// each Write profile. Unknown_850200 folds to false. The two Xtimes in those branches stand\n+// in for objects whose types the code and the unwind map do not identify.\n // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are\n // dropped (the client logs 'Removing unreliable'); then the records by priority\n // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into\n@@ -1442,6 +1444,7 @@\n bit8 CordCon::pumpInternal(const Xtime &now)\n {\n \tWWPROFILE(\"CordCon::pumpInternal\");\n+\tconst char *const expiry_profile = \"CordCon::pumpInternal RemoveExpired\";\t// NAME 2: profile label at 0xBB1A34\n \tunsigned char head[0x100];\n \tunsigned char buf[0x400];\n \tint pos = 0;\n@@ -1463,7 +1466,7 @@\n \tStats_->Get_Resend_Timeout(timeout);\n \tthreshold -= timeout;\n \tif (--ExpireCountdown_ <= 0) {\n-\t\tWWPROFILE(\"CordCon::pumpInternal RemoveExpired\");\n+\t\tWWPROFILE(expiry_profile);\n \t\tExpireCountdown_ = 8;\n \t\tint count = Active_.size();\n \t\tfor (int i = 0; i < count; i++) {\n@@ -1475,10 +1478,7 @@\n \t\t\t\t\t\tStats_->BytesInFlight -= it->Length;\n \t\t\t\t\t\tStats_->On_Loss(it->Length, true);\n \t\t\t\t\t\t(*it).Free();\n-\t\t\t\t\t\tc->Sent.erase(it);\n-\n-\n-\n+\t\t\t\t\t\tit = c->Sent.erase(it);\n \n \n \n@@ -1754,8 +1754,6 @@\n \t\t\t}\n \t\t}\n \t}\n-\n-\n \n \twhile (getHighestPriorityMessage(channel, index, threshold, &m, now)) {\n \t\tif (!Stats_->Allow(channel, m->Length, m->SendCount, now)) {\n@@ -1835,7 +1833,9 @@\n \t\t\t\tChannels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);\n \t\t\t} else if (m != &Channels_[channel]->Sent.back()) {\n \t\t\t\tCordMessage copy = *m;\n-\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n+\t\t\t\tstd::vector<CordMessage>::iterator it = Channels_[channel]->Sent.begin();\t// NAME 2: the sent record to move to the back\n+\t\t\t\tit += index;\n+\t\t\t\tChannels_[channel]->Sent.erase(it);\n \t\t\t\tChannels_[channel]->Sent.push_back(copy);\n \t\t\t}\n \t\t}\n",
+      "object_sha256": "bd6f628340596502d6f683555d667968014823207ee3c44c1859d07ea98f692d",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "6d39bc19c1fad60e4336bc24d6a55481ff6dc9b954470a7b28410539f6feb7c2",
+      "raw_sha256": "f2a21764c689c02ae4ac38a13ae4f64a73fccaf18cc8b8a5164ea7119a5ce097",
+      "masked_sha256": "5a67609d5381aa4e7213199332de45af2869352f87eb09e53fd2f3731670d4af",
+      "frame": "0x59c"
+    }
+  }
+}
