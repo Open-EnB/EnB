@@ -12,10 +12,10 @@
 
 
 
-#include <windows.h>
 #include <process.h>
 #include <string.h>
 #include "rs_track.h"
+#include <windows.h>
 #include "..\..\wwlib\nstrdup.h"
 #include "..\shared\g_assert.h"
 
@@ -333,5 +333,9 @@ void RenderStateClass::Unknown_458540(const char *text)
 **	Not here yet: the render-object state from 0x458710 (vtable 0xAE7D58: its constructors 0x458710 /
 **	0x458810 / 0x4588A0, clone 0x458970, destructor 0x458A60, 0x458AE0 and its virtuals 0x458B20 /
 **	0x458B70 / 0x458BC0), derived from rs_robj.cpp's class (0x45E5F0 / 0x45E880 / 0x45E9F0, 0x45EC00).
+**	Include order (IM4, run 2026-12-13): <windows.h> after rs_track.h. rs.cpp creates the render stretch's
+**	/YX .pch; GenericNode (listnode.h, through rendobj.h and refcount.h) lags by the inline code ahead of
+**	it: with <windows.h> first its deleting destructor came after the loader thread, here it is 0x457FA0,
+**	right after Add_To_List, as the client has it.
 **	IMB (run 2026-12-09): the loader thread 0x458150 has external linkage: the client's thunk table holds a slot for it (0x40E4C1), and a file static gets none.
 */

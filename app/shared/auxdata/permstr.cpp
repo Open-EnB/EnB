@@ -57,7 +57,7 @@ static bool Is_Prime(int number)  // device (D302): inline-helper, holds 0x4ADC5
 
 
 
-PermStringInit::PermStringInit()
+static void Create_Table()
 {
 	if (s_Init_Count++ == 0) {
 		G_ASSERT(s_Table == 0);
@@ -79,7 +79,7 @@ PermStringInit::PermStringInit()
 	}
 }
 
-PermStringInit::~PermStringInit()
+static void Destroy_Table()
 {
 	if (--s_Init_Count == 0) {
 		G_ASSERT(s_Table != 0);
@@ -219,6 +219,16 @@ PermStringEntryClass::~PermStringEntryClass()
 	String = 0;
 }
 
+PermStringInit::PermStringInit()
+{
+	Create_Table();
+}
+
+PermStringInit::~PermStringInit()
+{
+	Destroy_Table();
+}
+
 // no file-scope PermStringInit of its own: the client's object has one CRT entry (0x4ADC50,
 // the header's); 0x4AE3B0 (0xBE3B40) is policy.obj's header initialiser, past the int3 padding
 
@@ -230,7 +240,10 @@ PermStringEntryClass::~PermStringEntryClass()
 **	client's lines 63 and 76; the prime search is an inlined helper, Is_Prime here) and destructor
 **	0x4AE2D0 (line 85), Find 0x4ADE20 (line 128; the entry's constructor, line 213, inlined),
 **	Print_Statistics 0x4ADFF0, operator+= 0x4AE070, PermStringEntryClass's constructor 0x4AE140 and
-**	destructor 0x4AE1B0. The header's initialiser is this object's first (0x4ADC50, with both
+**	destructor 0x4AE1B0. The table code (asserts on lines 63, 76, 85) is in two file-static helpers that
+**	/Ob2 inlines; PermStringInit's constructor / destructor are defined last, so VC6 emits them after
+**	~PermStringEntryClass as the client has them (defined at the helpers' place they come right after
+**	the initialiser's atexit, IM4). The header's initialiser is this object's first (0x4ADC50, with both
 **	PermStringInit functions inlined, and its atexit 0x4ADD40).
 **	0x4ADBB0 (the part of a name after its first dot, as a PermString) lies between name.cpp's last
 **	function and 0x4ADC50: probably name.cpp's, not rebuilt yet.
