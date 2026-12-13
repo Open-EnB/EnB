@@ -296,7 +296,6 @@ void ChatWindowClass::Free_Fonts()
 	Fonts.clear();
 }
 
-// NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first])
 bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 {
 	max_lines += ExtraLines * 2;
@@ -312,14 +311,15 @@ bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 	} else if (max_lines + 4 > old_size) {
 		return false;
 	}
-	std::vector< RefCountPtr<ChatWindowFont> > old;  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
-	old.swap(Fonts);
+	std::vector< RefCountPtr<ChatWindowFont> > old_fonts;  // NAME 2 builder; was old
+	old_fonts.swap(Fonts);
 	Fonts.resize(max_lines);
 	for (unsigned int i = 0; i < old_size; i++) {
-		RefCountPtr<ChatWindowFont> &font = old[i];  // NAME 2 builder
+		RefCountPtr<ChatWindowFont> &font = old_fonts[i];  // NAME 2 builder
 		if (font.Peek()) {
-			if (font->Line.Peek()) {
-				unsigned int index = font->Line->ID % max_lines;
+			const RefCountPtr<ChatLineData> &line = font->Line;  // NAME 2 builder
+			if (line.Peek()) {
+				unsigned int index = line->ID % max_lines;  // NAME 2 builder
 				if (!Fonts[index].Peek()) {
 					Fonts[index] = font;
 				} else {

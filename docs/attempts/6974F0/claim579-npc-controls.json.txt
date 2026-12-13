@@ -1,0 +1,37 @@
+{
+  "address": "0x6974F0",
+  "basis": "Each patch applies independently to the submitted files. Build the named translation unit with stock VC6 SP4. Raw and stack-masked instruction differences compare with the retail address.",
+  "sha256": {
+    "app/client/sbase_info.cpp": "d515eabbeaf277544a8997d5434645606d6881537584efacf9faa922e0e045e9"
+  },
+  "submitted": {
+    "raw": 0,
+    "masked": 0
+  },
+  "controls": [
+    {
+      "test": "Declare the optional text by value. The generated address of the terminator changes from [ecx + eax] to [eax + ecx].",
+      "raw": 1,
+      "masked": 1,
+      "edits": [
+        {
+          "file": "app/client/sbase_info.cpp",
+          "sha256": "f1aa6ffd4e5462b7d4931e3bb6db058861183c309595e2a88c941456111befe1",
+          "patch": "--- a/app/client/sbase_info.cpp\n+++ b/app/client/sbase_info.cpp\n@@ -15,5 +15,5 @@\n \tDesc(desc)\n {\n-\tif (const char *const &text = name) {  // NAME 2 builder [text]: the optional NPC text at 0x69759D\n+\tif (const char *const text = name) {  // NAME 2 builder [text]: the optional NPC text at 0x69759D\n \t\tName = text;\n \t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Control with original unit source at 6f3d18b05.",
+      "raw": 1,
+      "masked": 1,
+      "edits": [
+        {
+          "file": "app/client/sbase_info.cpp",
+          "sha256": "bcdcbca5cbb142e77f93b22f66c756619491c84735c79354671a2fca25e08626",
+          "patch": "--- a/app/client/sbase_info.cpp\n+++ b/app/client/sbase_info.cpp\n@@ -6,5 +6,5 @@\n #include \"..\\packets\\pkloungenpc.h\"\n const char *FacilityNames[13] = { \"Refining\", \"Analyze\", \"Manufacturing\", \"Jobs\", \"Intergalactic Net\", \"Customize Ship\", \"Customize Avatar\", \"Training\", \"SolSec\", \"Bank\", \"Bar\", \"Pool Table\", \"Dressing Room\" }; const char *FacilityIcons[13] = { \"ico_refinery\", \"ico_analyze\", \"ico_manufacture\", \"ico_jobs\", \"ico_browser\", \"ico_ship_con\", \"ico_ava_con\", \"ico_encyclo\", \"ico_encyclo\", \"ico_encyclo\", \"ico_encyclo\", \"ico_encyclo\", \"ico_encyclo\" }; int Unknown_B90C60[13] = { 5, 6, 7, 8, 9, 13, 14, -1, -1, -1, -1, -1, -1 };\t// the facilities' tables (client .data 0xB90BF8 / 0xB90C2C / 0xB90C60), ui_starbase.cpp's readers: this object's by the client's literals; NAME 2 builder: tags per name in sbase_info.h\n-// @0x006974F0 (no retail caller or reference, kept by the incremental link. The optional copy terminates at [ecx + eax], 0x69763A.)\n+// @0x006974F0 NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.\n StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, int unknown1c, const AvatarDescriptionClass &desc, const char *name) :\n \tSlot(slot),\n@@ -15,6 +15,6 @@\n \tDesc(desc)\n {\n-\tif (const char *const &text = name) {  // NAME 2 builder [text]: the optional NPC text at 0x69759D\n-\t\tName = text;\n+\tif (name) {\n+\t\tName = name;\n \t}\n }\n"
+        }
+      ]
+    }
+  ]
+}

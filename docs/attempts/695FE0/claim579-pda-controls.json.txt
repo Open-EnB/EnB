@@ -1,0 +1,49 @@
+{
+  "address": "0x695FE0",
+  "basis": "Each patch applies independently to the submitted files. Build the named translation unit with stock VC6 SP4. Raw and stack-masked instruction differences compare with the retail address.",
+  "sha256": {
+    "app/client/pdaint.cpp": "7578771aeb9312596804b4ab2141a066655b8781e6173003e7278b120e73e3b3"
+  },
+  "submitted": {
+    "raw": 0,
+    "masked": 0
+  },
+  "controls": [
+    {
+      "test": "Put the off case first in the dispatch and keep its separate cleanup. Both virtual call registers flip and the unchanged branch lands on the last return.",
+      "raw": 11,
+      "masked": 11,
+      "edits": [
+        {
+          "file": "app/client/pdaint.cpp",
+          "sha256": "277eb3629b12e02996268abdbdc5d7d2c35b362d9560b1c542eb87febdd82f0b",
+          "patch": "--- a/app/client/pdaint.cpp\n+++ b/app/client/pdaint.cpp\n@@ -751,8 +751,8 @@\n \t\tUnknownBC = on;\n \t\tif (!on) Unknown_695F40();\n-\t\tif (on) {\n+\t\tif (!on) {\n+\t\t\tDeactivate();\n+\t\t} else {\n \t\t\tActivate();\n-\t\t} else {\n-\t\t\tDeactivate();\n \t\t}\n \t}\n"
+        }
+      ]
+    },
+    {
+      "test": "Place braces around the single cleanup statement.",
+      "raw": 0,
+      "masked": 0,
+      "edits": [
+        {
+          "file": "app/client/pdaint.cpp",
+          "sha256": "9b99e64a59f0bb1f8fce7adc8123fe38d917fa3f1c7de89d7e46d1a900618ac0",
+          "patch": "--- a/app/client/pdaint.cpp\n+++ b/app/client/pdaint.cpp\n@@ -750,5 +750,7 @@\n \tif (UnknownBC != on) {\n \t\tUnknownBC = on;\n-\t\tif (!on) Unknown_695F40();\n+\t\tif (!on) {\n+\t\t\tUnknown_695F40();\n+\t\t}\n \t\tif (on) {\n \t\t\tActivate();\n@@ -758,5 +760,4 @@\n \t}\n }\n-\n /*\n **\tReconstruction notes (PD1, 2026-11-08).\n"
+        }
+      ]
+    },
+    {
+      "test": "Control with original unit source at 6f3d18b05.",
+      "raw": 11,
+      "masked": 11,
+      "edits": [
+        {
+          "file": "app/client/pdaint.cpp",
+          "sha256": "5ccf6054655b47ccc9c7f1800371ea2528cafeea094c5828d2f3243c6258ddbe",
+          "patch": "--- a/app/client/pdaint.cpp\n+++ b/app/client/pdaint.cpp\n@@ -745,15 +745,15 @@\n }\n \n-// 0x695FE0\n+// 0x695FE0 (NOT EXACT: block order (the client puts the off branch's own return first: 0.59))\n void PDAInterface::Unknown_695FE0(bool on)\n {\n \tif (UnknownBC != on) {\n \t\tUnknownBC = on;\n-\t\tif (!on) Unknown_695F40();\n-\t\tif (on) {\n-\t\t\tActivate();\n-\t\t} else {\n+\t\tif (!on) {\n+\t\t\tUnknown_695F40();\n \t\t\tDeactivate();\n-\t\t}\n+\t\t\treturn;\n+\t\t}\n+\t\tActivate();\n \t}\n }\n"
+        }
+      ]
+    }
+  ]
+}
