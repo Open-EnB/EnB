@@ -7,13 +7,13 @@
 #include "..\shared\g_assert.h"
 
 // 0x75AAB0
-SoundManagerQueueEntryStruct::SoundManagerQueueEntryStruct(const char *name) :
+SoundInfoClass::SoundInfoClass(const char *name) :
 	Name(nstrdup(name))
 {
 }
 
 // @0x75AAE0
-SoundManagerQueueEntryStruct::~SoundManagerQueueEntryStruct()
+SoundInfoClass::~SoundInfoClass()
 {
 	if (Name) {
 		delete [] Name;
@@ -58,7 +58,7 @@ SoundManagerClass::~SoundManagerClass()
 void SoundManagerClass::Unknown_75AE30(const char *name, int channel)
 {
 	FAIL_IF(channel >= NUM_CHANNELS) return;
-	Queues[channel].push(new SoundManagerQueueEntryStruct(name));
+	Queues[channel].push(new SoundInfoClass(name));
 }
 
 
@@ -101,7 +101,7 @@ void SoundManagerClass::Unknown_75B320()
 			Sounds[i]->Release_Ref(); Sounds[i] = NULL;
 		}
 		if (Sounds[i] == NULL && !Queues[i].empty()) {
-			SoundManagerQueueEntryStruct *entry = Queues[i].front();
+			SoundInfoClass *entry = Queues[i].front();	// NAME 2 builder
 			Sounds[i] = SoundLibrary::Play_2D_Sound(entry->Name, 1);
 			delete entry;
 			Queues[i].pop();
