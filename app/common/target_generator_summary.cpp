@@ -87,25 +87,32 @@ const char *Type_Name(TargetGeneratorSummaryBF)
 {
 	return("TargetGeneratorSummaryBF");
 }
-static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }	// device (D302): inline-helper, holds 0x84BE60 (not exact, residue 23; without the layer 33: it holds the temporary's _Eos call, N35; DV5)	// NAME 1 neutral [Unknown_Pass 1, s 2]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client
+
 // @0x84BE60
-// NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop)
 bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 {
 	*value = TARGET_SUMMARY_NONE;
 	std::vector<std::string> list;
-	Split_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);
+	Split_String(list, std::string(text), The_Flag_Separator);
 	bool found = false;
-	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
-		const char *word = it->c_str();	// NAME 2 builder: the current split token
-		for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {
-			const TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];
-			if (_stricmp(entry.Name.c_str(), word) == 0) {
-				*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);
-				found = true;
-				break;
+	std::vector<std::string>::iterator it = list.begin();	// NAME 2 builder: the current token
+	if (it != list.end()) {
+		do {
+			bool matched = false;	// NAME 2 builder: this token names a flag, including "none"
+			unsigned int flag;	// NAME 2 builder: the matched entry's bits
+			for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {	// NAME 1 neutral [i]: flag table index
+				const TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];	// NAME 2 builder: the flag being checked
+				if (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {
+					flag = entry.Flag;
+					matched = true;
+					break;
+				}
 			}
-		}
+			if (matched) {
+				*value = (TargetGeneratorSummaryBF)(*value | flag);
+				found = true;
+			}
+		} while (++it != list.end());
 	}
 	return(found);
 }

@@ -1431,7 +1431,9 @@ bit8 CordCon::pump(const Xtime &now)
 }
 
 
-// NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional
+// 0x853A30. FuncInfo 0xB56678 has 14 states. States 9 and 13 have no cleanup action after
+// each Write profile. Unknown_850200 folds to false. The two Xtimes in those branches stand
+// in for objects whose types the code and the unwind map do not identify.
 // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are
 // dropped (the client logs 'Removing unreliable'); then the records by priority
 // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into
@@ -1442,6 +1444,7 @@ bit8 CordCon::pump(const Xtime &now)
 bit8 CordCon::pumpInternal(const Xtime &now)
 {
 	WWPROFILE("CordCon::pumpInternal");
+	const char *const expiry_profile = "CordCon::pumpInternal RemoveExpired";	// NAME 2: profile label at 0xBB1A34
 	unsigned char head[0x100];
 	unsigned char buf[0x400];
 	int pos = 0;
@@ -1463,7 +1466,7 @@ bit8 CordCon::pumpInternal(const Xtime &now)
 	Stats_->Get_Resend_Timeout(timeout);
 	threshold -= timeout;
 	if (--ExpireCountdown_ <= 0) {
-		WWPROFILE("CordCon::pumpInternal RemoveExpired");
+		WWPROFILE(expiry_profile);
 		ExpireCountdown_ = 8;
 		int count = Active_.size();
 		for (int i = 0; i < count; i++) {
@@ -1475,10 +1478,7 @@ bit8 CordCon::pumpInternal(const Xtime &now)
 						Stats_->BytesInFlight -= it->Length;
 						Stats_->On_Loss(it->Length, true);
 						(*it).Free();
-						c->Sent.erase(it);
-
-
-
+						it = c->Sent.erase(it);
 
 
 
@@ -1755,8 +1755,6 @@ bit8 CordCon::pumpInternal(const Xtime &now)
 		}
 	}
 
-
-
 	while (getHighestPriorityMessage(channel, index, threshold, &m, now)) {
 		if (!Stats_->Allow(channel, m->Length, m->SendCount, now)) {
 			break;
@@ -1835,7 +1833,9 @@ bit8 CordCon::pumpInternal(const Xtime &now)
 				Channels_[channel]->Queue.erase(Channels_[channel]->Queue.begin() + index);
 			} else if (m != &Channels_[channel]->Sent.back()) {
 				CordMessage copy = *m;
-				Channels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);
+				std::vector<CordMessage>::iterator it = Channels_[channel]->Sent.begin();	// NAME 2: the sent record to move to the back
+				it += index;
+				Channels_[channel]->Sent.erase(it);
 				Channels_[channel]->Sent.push_back(copy);
 			}
 		}
