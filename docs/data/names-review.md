@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6009 | 25 |
-| 2 | one namer's description of what it is or does | 14084 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16189 | 4197 |
+| 2 | one namer's description of what it is or does | 14099 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16184 | 4191 |
 
 ## For review (score 3 and below)
 
@@ -10150,42 +10150,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0AFC` | `app/client/ui_refinery.h:65` | untagged neutral name |
 | 1 | `Unknown0B04` | `app/client/ui_refinery.h:68` | untagged neutral name |
 | 1 | `Unknown0B05` | `app/client/ui_refinery.h:69` | untagged neutral name |
-| 1 | `Unknown_BE5DC8` | `app/client/ui_registration.cpp:47` | 0xBE5DC8 |
-| 1 | `Unknown_B08CAC` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_B08CA0` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_B08CB8` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_B08CB4` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_BE5DC4` | `app/client/ui_registration.cpp:48` | 0xBE5DC4 |
-| 1 | `Unknown_BE5DE4` | `app/client/ui_registration.cpp:49` | 0xBE5DE4 |
-| 1 | `Unknown_B08CB0` | `app/client/ui_registration.cpp:49` | untagged neutral name |
-| 1 | `Unknown_BE5DCC` | `app/client/ui_registration.cpp:50` | 0xBE5DCC |
-| 1 | `Unknown_B08C98` | `app/client/ui_registration.cpp:50` | untagged neutral name |
-| 1 | `Unknown_BE5DA8` | `app/client/ui_registration.cpp:51` | 0xBE5DA8 |
-| 1 | `Unknown_BE5DB4` | `app/client/ui_registration.cpp:52` | 0xBE5DB4 |
-| 1 | `Unknown_B08C90` | `app/client/ui_registration.cpp:52` | untagged neutral name |
-| 1 | `Unknown_BE5DA4` | `app/client/ui_registration.cpp:53` | 0xBE5DA4 |
-| 1 | `Unknown_BE5DBC` | `app/client/ui_registration.cpp:54` | 0xBE5DBC |
-| 1 | `Unknown_BE5DD4` | `app/client/ui_registration.cpp:55` | 0xBE5DD4 |
-| 1 | `Unknown_BE5DD8` | `app/client/ui_registration.cpp:56` | 0xBE5DD8 |
-| 1 | `Unknown_BE5DB8` | `app/client/ui_registration.cpp:57` | 0xBE5DB8 |
-| 1 | `Unknown_BE5DAC` | `app/client/ui_registration.cpp:58` | 0xBE5DAC |
-| 1 | `Unknown_B08C94` | `app/client/ui_registration.cpp:58` | untagged neutral name |
-| 1 | `Unknown_BE5DD0` | `app/client/ui_registration.cpp:59` | 0xBE5DD0 |
-| 1 | `Unknown_BE5DC0` | `app/client/ui_registration.cpp:60` | 0xBE5DC0 |
-| 1 | `Unknown_BE5DB0` | `app/client/ui_registration.cpp:61` | 0xBE5DB0 |
-| 1 | `Unknown_BE5DE0` | `app/client/ui_registration.cpp:62` | 0xBE5DE0 |
-| 1 | `Unknown_BE5DDC` | `app/client/ui_registration.cpp:63` | 0xBE5DDC |
-| 1 | `Unknown_B85ECC` | `app/client/ui_registration.cpp:64` | client .data 0xB85ECC |
-| 1 | `Unknown_B85ED0` | `app/client/ui_registration.cpp:65` | client .data 0xB85ED0 |
-| 1 | `Unknown_B85ED4` | `app/client/ui_registration.cpp:66` | client .data 0xB85ED4 |
-| 1 | `Unknown_B85ED8` | `app/client/ui_registration.cpp:67` | client .data 0xB85ED8 |
-| 1 | `Unknown_B85EDC` | `app/client/ui_registration.cpp:68` | client .data 0xB85EDC |
-| 1 | `ProductEB` | `app/client/ui_registration.cpp:70` | client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it) |
-| 1 | `ProductBeta` | `app/client/ui_registration.cpp:70` | 0xB85EE4 (0x600000 compares the bundle ids with it) |
-| 1 | `ProductMonthly` | `app/client/ui_registration.cpp:71` | client .data 0xB85EE8 (unread) |
-| 1 | `Unknown_B85EEC` | `app/client/ui_registration.cpp:71` | 0xB85EEC (unread) |
-| 1 | `RegistrationGameId` | `app/client/ui_registration.cpp:71` | 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids) |
-| 1 | `ProductTrial` | `app/client/ui_registration.cpp:71` | 0xB85EF4 (0x5FA0B0) |
+| 1 | `Unknown_BE5DC8` | `app/client/ui_registration.cpp:45` | 0xBE5DC8 |
+| 1 | `Unknown_B08CAC` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_B08CA0` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_B08CB8` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_B08CB4` | `app/client/ui_registration.cpp:45` | untagged neutral name |
+| 1 | `Unknown_BE5DC4` | `app/client/ui_registration.cpp:46` | 0xBE5DC4 |
+| 1 | `Unknown_BE5DE4` | `app/client/ui_registration.cpp:47` | 0xBE5DE4 |
+| 1 | `Unknown_B08CB0` | `app/client/ui_registration.cpp:47` | untagged neutral name |
+| 1 | `Unknown_BE5DCC` | `app/client/ui_registration.cpp:48` | 0xBE5DCC |
+| 1 | `Unknown_B08C98` | `app/client/ui_registration.cpp:48` | untagged neutral name |
+| 1 | `Unknown_BE5DA8` | `app/client/ui_registration.cpp:49` | 0xBE5DA8 |
+| 1 | `Unknown_BE5DB4` | `app/client/ui_registration.cpp:50` | 0xBE5DB4 |
+| 1 | `Unknown_B08C90` | `app/client/ui_registration.cpp:50` | untagged neutral name |
+| 1 | `Unknown_BE5DA4` | `app/client/ui_registration.cpp:51` | 0xBE5DA4 |
+| 1 | `Unknown_BE5DBC` | `app/client/ui_registration.cpp:52` | 0xBE5DBC |
+| 1 | `Unknown_BE5DD4` | `app/client/ui_registration.cpp:53` | 0xBE5DD4 |
+| 1 | `Unknown_BE5DD8` | `app/client/ui_registration.cpp:54` | 0xBE5DD8 |
+| 1 | `Unknown_BE5DB8` | `app/client/ui_registration.cpp:55` | 0xBE5DB8 |
+| 1 | `Unknown_BE5DAC` | `app/client/ui_registration.cpp:56` | 0xBE5DAC |
+| 1 | `Unknown_B08C94` | `app/client/ui_registration.cpp:56` | untagged neutral name |
+| 1 | `Unknown_BE5DD0` | `app/client/ui_registration.cpp:57` | 0xBE5DD0 |
+| 1 | `Unknown_BE5DC0` | `app/client/ui_registration.cpp:58` | 0xBE5DC0 |
+| 1 | `Unknown_BE5DB0` | `app/client/ui_registration.cpp:59` | 0xBE5DB0 |
+| 1 | `Unknown_BE5DE0` | `app/client/ui_registration.cpp:60` | 0xBE5DE0 |
+| 1 | `Unknown_BE5DDC` | `app/client/ui_registration.cpp:61` | 0xBE5DDC |
+| 1 | `Unknown_B85ECC` | `app/client/ui_registration.cpp:62` | client .data 0xB85ECC |
+| 1 | `Unknown_B85ED0` | `app/client/ui_registration.cpp:63` | client .data 0xB85ED0 |
+| 1 | `Unknown_B85ED4` | `app/client/ui_registration.cpp:64` | client .data 0xB85ED4 |
+| 1 | `Unknown_B85ED8` | `app/client/ui_registration.cpp:65` | client .data 0xB85ED8 |
+| 1 | `Unknown_B85EDC` | `app/client/ui_registration.cpp:66` | client .data 0xB85EDC |
+| 1 | `Unknown_B85EEC` | `app/client/ui_registration.cpp:70` | neutral: 0xB85EEC (unread) |
 | 1 | `RegDataFile` | `app/client/ui_registration.cpp:72` | client .data 0xB85EF8 (0x5F8FD0's INIClass) |
 | 1 | `RegistrationKey` | `app/client/ui_registration.cpp:73` | client .data 0xB85EFC |
 | 1 | `RegistrationServerError` | `app/client/ui_registration.cpp:74` | client .data 0xB85F00 |
@@ -10335,7 +10330,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5F9C90` | `app/client/ui_registration.cpp:1761` | untagged neutral name |
 | 1 | `Unknown_5FAC90` | `app/client/ui_registration.cpp:1787` | untagged neutral name |
 | 1 | `Unknown_6D0A70` | `app/client/ui_registration.cpp:1864` | untagged neutral name |
-| 1 | `Unknown_5F89F0` | `app/client/ui_registration.cpp:1883` | untagged neutral name |
+| 1 | `Unknown_5F89F0` | `app/client/ui_registration.cpp:1884` | untagged neutral name |
 | 1 | `Unknown_67A8D0` | `app/client/ui_registration.cpp:1912` | untagged neutral name |
 | 1 | `Unknown_5F8A90` | `app/client/ui_registration.cpp:1931` | untagged neutral name |
 | 1 | `Unknown4E4` | `app/client/ui_registration.cpp:1993` | untagged neutral name |
@@ -10368,21 +10363,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5FB890` | `app/client/ui_registration.cpp:2897` | untagged neutral name |
 | 1 | `Unknown_5F00E0` | `app/client/ui_registration.cpp:2909` | untagged neutral name |
 | 1 | `Unknown_7D1AC0` | `app/client/ui_registration.cpp:2921` | untagged neutral name |
-| 1 | `Unknown_7D47F0` | `app/client/ui_registration.cpp:3126` | untagged neutral name |
+| 1 | `Unknown_7D47F0` | `app/client/ui_registration.cpp:3127` | untagged neutral name |
 | 1 | `Unknown_603A60` | `app/client/ui_registration.cpp:3333` | untagged neutral name |
 | 1 | `Unknown_603820` | `app/client/ui_registration.cpp:3420` | untagged neutral name |
 | 1 | `Unknown_603B20` | `app/client/ui_registration.cpp:3646` | untagged neutral name |
-| 1 | `Unknown_7D21C0` | `app/client/ui_registration.cpp:3740` | untagged neutral name |
-| 1 | `Unknown_7DA760` | `app/client/ui_registration.cpp:3769` | untagged neutral name |
-| 1 | `Unknown_7D28B0` | `app/client/ui_registration.cpp:3777` | untagged neutral name |
-| 1 | `Unknown568` | `app/client/ui_registration.cpp:3802` | untagged neutral name |
-| 1 | `Unknown_7D3CC0` | `app/client/ui_registration.cpp:3802` | untagged neutral name |
-| 1 | `RegistrationUnknown568Struct` | `app/client/ui_registration.cpp:3803` | untagged neutral name |
-| 1 | `Unknown_7D5CE0` | `app/client/ui_registration.cpp:3845` | untagged neutral name |
-| 1 | `Unknown_7DB850` | `app/client/ui_registration.cpp:3871` | untagged neutral name |
-| 1 | `Unknown_7D4530` | `app/client/ui_registration.cpp:3894` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/ui_registration.cpp:3910` | untagged neutral name |
-| 1 | `RegistrationUnknown3C4Struct` | `app/client/ui_registration.cpp:3982` | untagged neutral name |
+| 1 | `Unknown_7D21C0` | `app/client/ui_registration.cpp:3743` | untagged neutral name |
+| 1 | `Unknown_7DA760` | `app/client/ui_registration.cpp:3773` | untagged neutral name |
+| 1 | `Unknown_7D28B0` | `app/client/ui_registration.cpp:3783` | untagged neutral name |
+| 1 | `Unknown568` | `app/client/ui_registration.cpp:3808` | untagged neutral name |
+| 1 | `Unknown_7D3CC0` | `app/client/ui_registration.cpp:3808` | untagged neutral name |
+| 1 | `RegistrationUnknown568Struct` | `app/client/ui_registration.cpp:3809` | untagged neutral name |
+| 1 | `Unknown_7D5CE0` | `app/client/ui_registration.cpp:3852` | untagged neutral name |
+| 1 | `Unknown_7DB850` | `app/client/ui_registration.cpp:3886` | untagged neutral name |
+| 1 | `Unknown_7D4530` | `app/client/ui_registration.cpp:3910` | untagged neutral name |
+| 1 | `Unknown20` | `app/client/ui_registration.cpp:3926` | untagged neutral name |
+| 1 | `RegistrationUnknown3C4Struct` | `app/client/ui_registration.cpp:4008` | untagged neutral name |
 | 1 | `Unknown_6039E0` | `app/client/ui_registration.cpp:4346` | untagged neutral name |
 | 1 | `Unknown_5FAD50` | `app/client/ui_registration.h:20` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/ui_registration.h:23` | untagged neutral name |
@@ -22874,6 +22869,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `layer` | `app/client/ui_refinery.h:23` | builder: parameter of RefineryInterface |
 | 2 | `Activate` | `app/client/ui_refinery.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_refinery.h:29` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `ProductEB` | `app/client/ui_registration.cpp:68` | builder: client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it) |
+| 2 | `ProductBeta` | `app/client/ui_registration.cpp:69` | builder: 0xB85EE4 (0x600000 compares the bundle ids with it) |
+| 2 | `ProductMonthly` | `app/client/ui_registration.cpp:70` | builder: client .data 0xB85EE8 (unread) |
+| 2 | `RegistrationGameId` | `app/client/ui_registration.cpp:70` | builder: 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids) |
+| 2 | `ProductTrial` | `app/client/ui_registration.cpp:71` | builder: 0xB85EF4 (0x5FA0B0) |
 | 2 | `for` | `app/client/ui_registration.cpp:417` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder: parameter of open |
@@ -22885,7 +22885,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder: parameter of box |
 | 2 | `gadget` | `app/client/ui_registration.cpp:1012` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:1862` | builder |
-| 2 | `prev` | `app/client/ui_registration.cpp:1883` | builder |
 | 2 | `Selected_Number` | `app/client/ui_registration.cpp:2080` | builder: what it returns: the selected item read as a number (the day and year combos); was Selected_Year |
 | 2 | `box` | `app/client/ui_registration.cpp:2080` | builder: parameter of Selected_Number |
 | 2 | `month` | `app/client/ui_registration.cpp:2084` | builder: the month combo's selected index (0-based, DaysInMonth's) |
@@ -22909,9 +22908,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `retype` | `app/client/ui_registration.cpp:3150` | builder |
 | 2 | `username` | `app/client/ui_registration.cpp:3191` | builder |
 | 2 | `password` | `app/client/ui_registration.cpp:3192` | builder |
+| 2 | `selected` | `app/client/ui_registration.cpp:3250` | builder: selected button in group 1 |
 | 2 | `email` | `app/client/ui_registration.cpp:3302` | builder |
 | 2 | `day` | `app/client/ui_registration.cpp:3304` | builder: the day combo's number |
 | 2 | `year` | `app/client/ui_registration.cpp:3306` | builder: the year combo's number |
+| 2 | `flag` | `app/client/ui_registration.cpp:3315` | builder: choice from group 1 |
+| 2 | `this_year` | `app/client/ui_registration.cpp:3316` | builder: calendar year minus birth year |
 | 2 | `first_name` | `app/client/ui_registration.cpp:3392` | builder |
 | 2 | `last_name` | `app/client/ui_registration.cpp:3393` | builder |
 | 2 | `address` | `app/client/ui_registration.cpp:3394` | builder |
@@ -22936,6 +22938,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `code` | `app/client/ui_registration.cpp:3554` | builder |
 | 2 | `code` | `app/client/ui_registration.cpp:3578` | builder |
 | 2 | `email` | `app/client/ui_registration.cpp:3650` | builder |
+| 2 | `registration` | `app/client/ui_registration.cpp:3686` | builder: the complete object in ebp on pricing failure (0x6022A4) |
+| 2 | `sent` | `app/client/ui_registration.cpp:3773` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3852` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3865` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3886` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3935` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:3987` | builder: whether the request started |
+| 2 | `sent` | `app/client/ui_registration.cpp:4125` | builder: whether the request started |
 | 2 | `ui_registration.h` | `app/client/ui_registration.h:16` | d24: header name assumed from ui_registration.cpp |
 | 2 | `Gadget` | `app/client/ui_registration.h:79` | builder: +0x00 |
 | 2 | `RegistrationInterface` | `app/client/ui_registration.h:89` | builder |
