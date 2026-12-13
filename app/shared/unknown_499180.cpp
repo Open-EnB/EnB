@@ -16,18 +16,19 @@ bool Unknown_499180(Vector3 a, float slope, const Vector3 *b)	// NAME 1: neutral
 	return ((a.Z / dist) < slope);
 }
 
-// NOT EXACT: x87 operand order (masked residue 2, registers only: the divisor's first product loads (*RayDirection)[0] and multiplies by PlaneNormal[0] at 0x4992D3, the client the other way round; equal values); every sum's association and every other load is the client's; attempts.csv 0x4991F0
 // @0x4991F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool Unknown_4991F0(Vector3 *a, const Vector3 *b, float *out_val, float dist_sq, Vector3 *normal, Vector3 *p1, Vector3 *p2)	// NAME 1: neutral (D10)
 {
-	Vector3 dir = *p2 - *p1;
+	Vector3 &edge_start = *p1;  // NAME 2 builder
+	Vector3 &edge_end = *p2;  // NAME 2 builder
+	Vector3 dir = edge_end - edge_start;  // NAME 2 builder
 	float len_sq = dir.Length2();
 	dir.Normalize();
-	IntersectionClass intersection(p1, &dir, NULL);
-	IntersectionResultClass *result = &intersection.Result;
-	if (!intersection.Intersect_Plane_Quick(result, *normal, *a)) {
+	IntersectionClass intersection(&edge_start, &dir, NULL);  // NAME 2 builder
+	if (!intersection.Intersect_Plane_Quick(&intersection.Result, *normal, *a)) {
 		return true;
 	}
+	IntersectionResultClass *result = &intersection.Result;  // NAME 2 builder
 	float range = result->Range;
 	if (range < 0.0f) {
 		return true;
@@ -94,6 +95,6 @@ bool Unknown_4995C0(Vector3 *a, const Vector3 *b, float *slope, float dist_sq, V
 **	Hence the interim file name (D137, PROVISIONAL) between accel and boolpars.
 **
 **	Unknown_4991F0 uses Vector2(...).Length2() to push IntersectionResultClass::IntersectionResultClass
-**	(0x4995A0) out of line while keeping the exact 0x98 frame; its locals (delta declared then assigned, range,
-**	result, dist) set VC6's x87 operand order: all but one commuted product (0x4992D3) is the client's.
+**	(0x4995A0) out of line while keeping the exact 0x98 frame; its locals (edge_start / edge_end, delta
+**	declared then assigned, range, result declared after Intersect_Plane_Quick, dist) match VC6's x87 order.
 */
