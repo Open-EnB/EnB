@@ -38,11 +38,11 @@ TutorialLineStruct::~TutorialLineStruct()	// NAME 2 builder
 	Speech = 0;
 	Text = 0;
 }
-TutorialStepStruct::TutorialStepStruct(const char *name)	// NAME 2 builder [name 2]
+TutorialInfoClass::TutorialInfoClass(const char *name)	// NAME 2 builder [name 2]
 {
 	Name = nstrdup(name);
 }
-TutorialStepStruct::~TutorialStepStruct()
+TutorialInfoClass::~TutorialInfoClass()
 {
 	delete [] Name;
 	Name = 0;
@@ -51,11 +51,11 @@ TutorialStepStruct::~TutorialStepStruct()
 	}
 	Lines.clear();
 }
-void TutorialStepStruct::Add_Line(const char *speech, const char *text, bool skip_blend)
+void TutorialInfoClass::Add_Line(const char *speech, const char *text, bool skip_blend)	// NAME 2 builder [speech 2, text 2, skip_blend 2]
 {
 	Lines.push_back(new TutorialLineStruct(speech, text, skip_blend));
 }
-TutorialLineStruct *TutorialStepStruct::Get_Line(int index)
+TutorialLineStruct *TutorialInfoClass::Get_Line(int index)	// NAME 2 builder [index 2]
 {
 	if (index < (int)Lines.size()) {
 		return Lines[index];
@@ -108,7 +108,7 @@ TutorialManagerClass::TutorialManagerClass() : Steps(100), CurrentStep(0), Curre
 				}
 				StringClass name;
 				ini.Get_String(name, section, "Step", "");
-				TutorialStepStruct *step = new TutorialStepStruct(name);
+				TutorialInfoClass *step = new TutorialInfoClass(name);	// NAME 2 builder
 				if (Find(step->Name) != 0) {
 					delete step;
 					Message_Info("Tutorial Manager", "", __FILE__, __LINE__, "Duplicate tutorial step definition encountered");
@@ -142,7 +142,7 @@ TutorialManagerClass::TutorialManagerClass() : Steps(100), CurrentStep(0), Curre
 // The hash_map iterator declared before the loop and assigned from begin() keeps it in registers as the client (0x5A7E80, 0x5A8100, 0x677410, 0x6ACD10) (one padding line below removed for Set_Tutorial's __LINE__)
 TutorialManagerClass::~TutorialManagerClass()
 {
-	std::hash_map<std::string, TutorialStepStruct *>::iterator i;
+	std::hash_map<std::string, TutorialInfoClass *>::iterator i;	// NAME 2 builder
 	for (i = Steps.begin(); i != Steps.end(); ++i) {
 		delete (*i).second;
 	}
@@ -185,7 +185,7 @@ void TutorialManagerClass::Set_Instance(TutorialManagerClass *manager)
 
 void TutorialManagerClass::Set_Tutorial(const char *name)  // NAME 5 thunk probable [name 2]
 {
-	std::hash_map<std::string, TutorialStepStruct *>::const_iterator i = Steps.find(std::string(name));
+	std::hash_map<std::string, TutorialInfoClass *>::const_iterator i = Steps.find(std::string(name));	// NAME 2 builder
 	if (i == Steps.end()) {
 		Message_Error("Tutorial Manager", "", __FILE__, __LINE__, "Tutorial step %s not found!", name);
 		CurrentStep = 0;
@@ -226,9 +226,9 @@ bool TutorialManagerClass::Was_Just_Finished(const char *name)
 	return false;
 }
 
-TutorialStepStruct *TutorialManagerClass::Find(const char *name)
+TutorialInfoClass *TutorialManagerClass::Find(const char *name)	// NAME 2 builder [name 2]
 {
-	std::hash_map<std::string, TutorialStepStruct *>::iterator i = Steps.find(name);
+	std::hash_map<std::string, TutorialInfoClass *>::iterator i = Steps.find(name);	// NAME 2 builder
 	if (i == Steps.end()) return 0;
 	return (*i).second;
 }
@@ -364,7 +364,7 @@ bool TutorialManagerClass::Read_Completed_File(bool ignore)
 void TutorialManagerClass::Reload()
 {
 	Stop_Tutorial();
-	std::hash_map<std::string, TutorialStepStruct *>::iterator i;
+	std::hash_map<std::string, TutorialInfoClass *>::iterator i;	// NAME 2 builder
 	for (i = Steps.begin(); i != Steps.end(); ++i) {
 		delete (*i).second;
 	}
@@ -396,7 +396,7 @@ void TutorialManagerClass::Reload()
 				}
 				StringClass name;
 				ini.Get_String(name, section, "Step", "");
-				TutorialStepStruct *step = new TutorialStepStruct(name);
+				TutorialInfoClass *step = new TutorialInfoClass(name);	// NAME 2 builder
 				if (Find(step->Name) != 0) {
 					delete step;
 					Message_Info("Tutorial Manager", "", __FILE__, __LINE__, "Duplicate tutorial step definition encountered");
@@ -431,7 +431,7 @@ void TutorialManagerClass::Reload()
 **	Reconstruction notes
 **
 **	client.exe 0x6AC280-0x6AD7B0 (then the table's and the list's instances to about 0x6AEE60):
-**	TutorialLineStruct's ctor/dtor 0x6AC180 / 0x6AC1C0, TutorialStepStruct's ctor 0x6AC200,
+**	TutorialLineStruct's ctor/dtor 0x6AC180 / 0x6AC1C0, TutorialInfoClass's ctor 0x6AC200,
 **	destructor 0x6AC280, Add_Line 0x6AC340 and Get_Line 0x6AC5C0 (both without a
 **	caller, inlined where used), the manager's constructor 0x6AC600 (the table built as Steps(100)), the
 **	destructor 0x6ACD10, Set_Instance 0x6ACF30 (0xBE66C8), Set_Tutorial 0x6ACF50, Stop_Tutorial 0x6AD080,

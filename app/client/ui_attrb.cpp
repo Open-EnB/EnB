@@ -110,7 +110,7 @@
 
 
 // @0x546A80
-AttributesInterface::AttributesInterface(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :  // NAME 5 thunk confirmed
+AttributesInterface::AttributesInterface(SpaceClientClass *client, const RefCountPtr<RenderObjClass> &mesh) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass(client),
 	TabMesh(mesh),
 	Experience(NULL),
@@ -146,7 +146,7 @@ void AttributesInterface::One_Time()
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12A"));
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
-	Experience = new ExperienceDisplayClass(InterfaceMesh.Peek(), this);
+	Experience = new ExperienceDisplayClass(InterfaceMesh.Peek(), *this);
 	if (Experience) {
 		Experience->Unknown_08(Client->Get_Avatar());
 	}

@@ -17,17 +17,17 @@ static Random2Class CameraEffectsRandom(rand());	// NAME 1: neutral (D10)
 #include "shared/auxdata/aux_shake.h"	// the shake's fields: T<float> numbered after CameraEffectsRandom (CRT entry 533)
 // The effects' base (table 0xAFFE6C, one slot: _purecall 0x9CCD10, wwlib's Except.cpp); each effect
 // registers itself with the camera effects object it gets (that object's slot +0x10)
-class CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE6CClass: neutral (D10)
+class CameraEffectsBase  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 14 of 16 slots (dictionary, 1.8e6 names), 2e-39 expected false; was CameraEffectClass
 {
 public:
-	CameraEffectClass(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
-	~CameraEffectClass();							// 0x6E3560 (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)  // NAME 2 builder: the class's name
+	CameraEffectsBase(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
+	~CameraEffectsBase();							// 0x6E3560 (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)  // NAME 2 builder: the class's name
 	virtual bool Unknown_00() = 0;					// +0x00 (true while the effect still moves the camera)  // NAME 1 neutral: the effects' per-frame step, its meaning only from the overrides
 	CameraEffectsClass *Owner;						// +0x04
 };
 
 // The shake 0x6E2CC0 makes (0x24 bytes, table 0xAFFE64): the shake's force, ramped up and down
-class UnknownAFFE64Class : public CameraEffectClass	// NAME 1: neutral (D10)
+class UnknownAFFE64Class : public CameraEffectsBase	// NAME 1: neutral (D10)
 {
 public:
 	UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force);	// 0x6E3590 (inline in 0x6E2CC0)  // NAME 1 [owner, force]: neutral
@@ -37,7 +37,7 @@ public:
 };
 
 // The shield hit's jitter (0x1C bytes, table 0xAFFE84): its strength from the ship's shield
-class UnknownAFFE84Class : public CameraEffectClass	// NAME 1: neutral (D10)
+class UnknownAFFE84Class : public CameraEffectsBase	// NAME 1: neutral (D10)
 {
 public:
 	UnknownAFFE84Class(CameraEffectsClass *owner, float damage);	// 0x6E37F0  // NAME 1 [owner, damage]: neutral
@@ -47,7 +47,7 @@ public:
 };
 
 // The kick 0x6E32E0 makes for type 2 (0x1C bytes, table 0xAFFE70): the amount, ramped up over a second
-class UnknownAFFE70Class : public CameraEffectClass	// NAME 1: neutral (D10)
+class UnknownAFFE70Class : public CameraEffectsBase	// NAME 1: neutral (D10)
 {
 public:
 	UnknownAFFE70Class(CameraEffectsClass *owner, float amount);	// 0x6E3C70 (inline in 0x6E32E0)  // NAME 1 [owner, amount]: neutral
@@ -57,7 +57,7 @@ public:
 };
 
 // The timed shake 0x6E32E0 makes for type 3 (0x10 bytes, table 0xAFFE74): the amount until the end time
-class TimedShakeEffectClass : public CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE74Class: neutral (D10)
+class TimedShakeEffectClass : public CameraEffectsBase	// NAME 3 agree qwen+sonnet; was UnknownAFFE74Class: neutral (D10)
 {
 public:
 	TimedShakeEffectClass(CameraEffectsClass *owner, float amount, float time);	// 0x6E3E40 (inline in 0x6E32E0; +0x15 cleared)  // NAME 1 [owner, amount, time]: neutral
@@ -117,14 +117,14 @@ void CameraEffectsClass::Unknown_34()
 			}
 		}
 	}
-	SLNode<CameraEffectClass> *node = Head();
+	SLNode<CameraEffectsBase> *node = Head();	// NAME 2 builder
 	if (node) {
 		float *move = &Unknown18.X;
 		Unknown18.Set(0.0f, 0.0f, 0.0f);
 		Unknown24 = false;
 		do {
 			if (!node->Data()->Unknown_00()) {
-				SLNode<CameraEffectClass> *done = node;
+				SLNode<CameraEffectsBase> *done = node;	// NAME 2 builder
 				node = node->Next();
 				delete done->Data();
 			} else {
@@ -266,13 +266,13 @@ CameraEffectsClass *Get_Camera_Effects(SpaceClientClass *client)	// NAME 3 agree
 }
 
 // 0x6E3530
-CameraEffectClass::CameraEffectClass(CameraEffectsClass *owner) : Owner(owner)
+CameraEffectsBase::CameraEffectsBase(CameraEffectsClass *owner) : Owner(owner)	// NAME 2 builder
 {
 	Owner->Add_Tail(this);
 }
-CameraEffectClass::~CameraEffectClass() { Owner->Remove(this); }	// 0x6E3560  // NAME 2 builder: the class's name
+CameraEffectsBase::~CameraEffectsBase() { Owner->Remove(this); }	// 0x6E3560  // NAME 2 builder: the class's name
 // 0x6E3590
-UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force) : CameraEffectClass(owner), Unknown08(force)
+UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force) : CameraEffectsBase(owner), Unknown08(force)	// NAME 1 neutral: the placeholder kept (IM8 renamed only its type)
 {
 	if (Unknown08.X > 12.0f || Unknown08.Y > 12.0f) {
 		Unknown08.Normalize();
@@ -303,7 +303,7 @@ bool UnknownAFFE64Class::Unknown_00()
 }
 
 // 0x6E37F0
-UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) : CameraEffectClass(owner)
+UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) : CameraEffectsBase(owner)	// NAME 1 neutral: the placeholder kept (IM8 renamed only its type)
 {
 
 	if (damage <= 0.0f) {
@@ -362,7 +362,7 @@ bool UnknownAFFE84Class::Unknown_00()
 }
 
 // 0x6E3C70
-UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) : CameraEffectClass(owner), Unknown08(amount)
+UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) : CameraEffectsBase(owner), Unknown08(amount)	// NAME 1 neutral: the placeholder kept (IM8 renamed only its type)
 {
 	Unknown0C.Set(0.0f, true);
 	Unknown0C.Set_Desired(1.0f, 0.001f);
@@ -388,7 +388,7 @@ bool UnknownAFFE70Class::Unknown_00()
 }
 
 // 0x6E3E40
-TimedShakeEffectClass::TimedShakeEffectClass(CameraEffectsClass *owner, float amount, float time) : CameraEffectClass(owner), Unknown08(amount)
+TimedShakeEffectClass::TimedShakeEffectClass(CameraEffectsClass *owner, float amount, float time) : CameraEffectsBase(owner), Unknown08(amount)	// NAME 2 builder
 {
 	owner->Unknown15 = false;
 	Unknown0C = Get_Milliseconds() + time * 1000.0f;
@@ -421,7 +421,7 @@ bool TimedShakeEffectClass::Unknown_00()
 **	0x6E3F00), their constructors inline in it. U3 (2026-11-17): the effects' constructors are .cpp definitions
 **	after 0x6E32E0 (VC6 inlines them into 0x6E2CC0 / 0x6E32E0 and keeps the uncalled out-of-line copies the client
 **	has, with thunks: the base's 0x6E3530, the shake's 0x6E3590, the kick's 0x6E3C70, the timed shake's 0x6E3E40),
-**	and 0x6E34F0, a free function no client code calls: the client's current view's CameraEffects. Then: CameraEffectsClass is an SList<CameraEffectClass> (its table
+**	and 0x6E34F0, a free function no client code calls: the client's current view's CameraEffects. Then: CameraEffectsClass is an SList<CameraEffectsBase> (its table
 **	0xAFFDDC: SList's slots 0x6E4000-0x6E46C0 in this object, slot +0x34 0x6E2CC0); the effects' base adds itself
 **	with Add_Tail and its inline destructor (out of line 0x6E3560) takes itself off with Remove. The constructor
 **	0x6E2BD0, SList's destructor 0x6E2C40 and the implicit deleting copy 0x6E2C10 exact; 0x6E2CC0 (the shake fields,

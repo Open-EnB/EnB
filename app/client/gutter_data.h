@@ -32,7 +32,7 @@ public:
 	virtual ~GutterDataClass();						// +0x04 0x7B50A0 (0x7B57D0)
 
 	virtual bool Remove_From_Scene();				// +0x10 0x7B5A60  // NAME 2: what it does
-	virtual RefCountPtr<RenderObjClass> Get_RObj();	// +0x14 0x7B5AD0: the object's model  // NAME 5 thunk confirmed; was Get_Render_Obj
+	virtual RefCountPtr<RenderObjClass> Get_RObj() const;	// +0x14 0x7B5AD0: the object's model  // NAME 5 thunk confirmed; was Get_Render_Obj
 	virtual bool Add_To_Scene(const RefCountPtr<InterfaceSceneClass> &scene);	// +0x18 0x7B58F0 (a new slot: the base's +0x0C takes a SceneClass; slot 0x411554 NEAR with RefCountPtr<InterfaceSceneClass>)  // NAME 5 thunk probable [scene 2]: the scene it adds its icon to
 
 	void Set_Sort_Group(int unused, int group);		// 0x7B5B50 (0x7BB8E7)  // NAME 1 [Set_Sort_Group, unused, group]: what it does; the first is never read
@@ -48,7 +48,7 @@ public:
 	UserClickIndicatorClass *ClickIndicator;				// +0x28  // NAME 3 agree qwen+sonnet; was Indicator: what it holds
 
 private:
-	void Update_Name(ClientObjectClass *co);	// 0x7B50D0  // NAME 5 thunk probable [co 1] ; was Update_Name_Label
+	protected: void Update_Name(ClientObjectClass *co); private:	// 0x7B50D0  // NAME 5 thunk probable [co 1] ; was Update_Name_Label
 	void Update_Guild_Label(ClientObjectClass *co);	// 0x7B54E0  // NAME 2: what it does
 	void Update_Labels();							// 0x7B63C0  // NAME 3 agree qwen+sonnet: what it does
 };

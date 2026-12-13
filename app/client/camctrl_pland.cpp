@@ -85,7 +85,7 @@ void PLandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *
 {
 	Unknown0C->Update_Camera(pos, rot);
 	if (Client->CurrentTime - Unknown10 > 4000) {
-		Client->CameraManager->Unknown_79B2B0(0x0E);
+		Client->CameraManager->Set_Bit(0x0E);
 		*mode = 2;
 		return;
 	}

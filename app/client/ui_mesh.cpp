@@ -58,8 +58,8 @@ UIMeshClass::UIMeshClass(const char *name, ClientClass *client) : ObserverSubjec
 
 
 
-
-// @0x5B8850: exact with the destructor defined after it (the shared FAIL_IF epilogue; claim259 stash)
+UIMeshClass::~UIMeshClass() { Load_Model(NULL, 0); }	// NAME 2 builder: the destructor (the model released through Load_Model)
+// @0x5B8850: exact with the destructor (0x5B8640) defined before it, the order the client emits them (IM4)
 void UIMeshClass::Load_Model(const char *name, int count)
 {
 	if (InterfaceMesh != NULL) {
@@ -111,7 +111,7 @@ void UIMeshClass::Load_Model(const char *name, int count)
 		}
 	}
 }
-UIMeshClass::~UIMeshClass() { Load_Model(NULL, 0); }
+
 RenderObjClass *UIMeshClass::Peek_Object()
 {
 	return(InterfaceMesh);

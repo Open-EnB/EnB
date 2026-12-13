@@ -507,8 +507,8 @@ void ManufacturingInterface::Update_Render()
 			}
 		}
 		if (Unknown0BA4 == 2) {
-			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
-			UnknownB01394Enum value = validity->Get_Value();	// NAME 2 builder: the Validity field's enum value
+			const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder
+			ManufacturingValidityEnum value = validity->Get_Value();	// NAME 2 builder: the Validity field's enum value
 			if (Is_Validity_Attempt(value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
@@ -798,7 +798,7 @@ void ManufacturingInterface::Update_Buttons()
 	}
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 
-	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when set
+	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when set
 	bool valid = (validity && validity->Get_Value() == MANUFACTURING_VALIDITY_VALID) ? true : false;	// NAME 2 builder [valid 2]
 	if (Unknown0BA4 == 0 && valid) {
 		Unknown0CC[6]->Enable(true);
@@ -1252,7 +1252,7 @@ void ManufacturingInterface::Update_Category_Icon(int level)
 // The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through ManufacturingInterface's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
 void ManufacturingInterface::Unknown_5B4680()
 {
-	const DeltaTemplate<UnknownB0122CEnum> *current = Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
+	const DeltaTemplate<MfgSubCategoryEnum> *current = Find_Valid<DeltaTemplate<MfgSubCategoryEnum> >(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
 		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		if (categories) {
@@ -1561,7 +1561,7 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 
 // @0x5B5320
 void ManufacturingInterface::Unknown_5B5320()
-{	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when changed
+{	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Changed<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when changed
 	if (validity) {
 		int value = validity->Get_Value(); std::string reason = Get_Validity_Message(value);	// NAME 2 builder [value, reason]
 		if (reason.length() && !Unknown0BB4) {

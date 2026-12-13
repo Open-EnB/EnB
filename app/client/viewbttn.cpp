@@ -172,7 +172,7 @@ bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int 
 	} else if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
 		Sticky_Release();
 	}
-	RadarSystemClass *radar = View->Radar; ClientObjectClass *hover = radar->Hover;	// NAME 3 agree qwen+sonnet [radar]: the view's Radar
+	RadarSystem *radar = View->Radar; ClientObjectClass *hover = radar->Hover;	// NAME 2 builder [radar 2, hover 2]: the view's Radar and its Hover
 	bool turn = (!shift && ((mask & RIGHTHELD) || ((mask & RIGHTPRESS) && hover == NULL)));  // NAME 2 builder: the view turns (right button held, or pressed off the hover)
 	bool lock_speed = false;
 	bool lock_orient = false;

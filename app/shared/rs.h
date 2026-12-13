@@ -52,7 +52,7 @@ public:
 	virtual void Unknown_44(float seconds) {}						// +0x44 0x4586D0 (rs_hanim.cpp's 0x459A30 fades out over seconds)  // NAME 3 agree qwen+sonnet [seconds]: neutral
 	virtual void Unknown_48(float seconds) {}						// +0x48 0x4586F0 (rs_hanim.cpp's 0x459AA0 fades in over seconds)  // NAME 3 agree qwen+sonnet [seconds]: neutral
 	void Unknown_457E10();											// 0x457E10 (flag 4 on, into the list's +0x20 chain)  // NAME 1: neutral (D10)
-	void Unknown_457E90();											// 0x457E90 (flag 4 off, unlinked)  // NAME 1: neutral (D10)
+	void Delete_Render_State();											// 0x457E90 (flag 4 off, unlinked)  // NAME 5 thunk confirmed: the client's anchored thunk 0x4042CD; was Unknown_457E90
 	void Set_Source_Filename(const char *text);							// 0x457EE0 (copies text into Unknown14)	// NAME 5 thunk probable [text 3 agree]; was Unknown_457EE0
 	void Add_To_List(RenderStateListClass *list);				// 0x457F60 (pushes the chain onto list's Head)	// NAME 5 thunk probable [list 3 agree]; was Unknown_457F60
 	void Unknown_458010();											// 0x458010 (resolves Link from LinkID)  // NAME 1: neutral (D10)

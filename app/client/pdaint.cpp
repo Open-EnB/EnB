@@ -93,7 +93,7 @@ void PDAInterface::One_Time()
 	}
 
 	Unknown64.Unknown_6870E0(new UIBackGadget(InterfaceMesh), 0xE, View, 1, 0);
-	Experience = new ExperienceDisplayClass(InterfaceMesh.Peek(), this);
+	Experience = new ExperienceDisplayClass(InterfaceMesh.Peek(), *this);
 	Initialize();
 }
 

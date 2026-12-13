@@ -81,7 +81,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 				Unknown14 = 1;
 				Unknown0C->Stop();
 				Place_Camera(1);
-				Client->CameraManager->Unknown_79B2B0(0x18);
+				Client->CameraManager->Set_Bit(0x18);
 			}
 			break;
 		}

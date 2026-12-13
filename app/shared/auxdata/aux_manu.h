@@ -37,7 +37,7 @@ public:
 	}
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<UnknownB0122CEnum> ID;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<MfgSubCategoryEnum> ID;	// +0x124  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<bool> Visible;	// +0x1AC  // NAME 5 string: the aux tree's field name
 };
 
@@ -93,10 +93,10 @@ public:
 	ManufacturingLabAuxData(int unknown);  // NAME 5 thunk A [unknown 2]
 
 	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<UnknownB013ECEnum> Mode;	// +0x128  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<UnknownB01394Enum> Validity;	// +0x1B0  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<ManufacturingModeEnum> Mode;	// +0x128  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<ManufacturingValidityEnum> Validity;	// +0x1B0  // NAME 5 string: the aux tree's field name
 	DeltaString FailureMessage;	// +0x238  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<UnknownB0133CEnum> Difficulty;	// +0x2C0  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<ManufacturingDifficultyEnum> Difficulty;	// +0x2C0  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> ManufactureTarget;	// +0x348  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> ManufactureComponents;	// +0x3E4  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> ManufactureOverride;	// +0x480  // NAME 5 string: the aux tree's field name
@@ -105,7 +105,7 @@ public:
 	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<UnknownB0122CEnum> CurrentItemCategory;	// +0x814  // NAME 5 string: the aux tree's field name
+	DeltaTemplate<MfgSubCategoryEnum> CurrentItemCategory;	// +0x814  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> SuccessProbability;	// +0x89C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> CriticalSuccessProbability;	// +0x924  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> ExpectedQuality;	// +0x9AC  // NAME 5 string: the aux tree's field name

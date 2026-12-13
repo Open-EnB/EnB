@@ -42,7 +42,7 @@ const char *Get_Log_Directory();	// NAME 3 agree qwen+sonnet: what it does
 
 // The packet log ('netlog': a 'Sent' / 'Received' line per message into <LogPath>nnn\<name>-nnn.log;
 // vtable 0xB086C4, constructor 0x823F70, 0x14 bytes)
-class DebugConnection : public ForwardingConnectionClass	// NAME 5 thunk confirmed; was LogConnectionClass: 6 of its 8 slots land, alone among 1.86M dictionary names (9e-14 expected by chance; run 2026-12-04 TA)
+class DebugConnection : public ConnectionAdapter	// NAME 5 thunk confirmed; was LogConnectionClass: 6 of its 8 slots land, alone among 1.86M dictionary names (9e-14 expected by chance; run 2026-12-04 TA)
 {
 public:
 	DebugConnection(ConnectionClass *connection, const char *name);	// 0x823F70  // NAME 5 thunk confirmed [connection 2, name 2]
@@ -82,7 +82,7 @@ struct RateCounterStruct	// NAME 2: what it holds
 	AverageClass Average;	// +0x08  // NAME 2: what it holds
 };
 
-class RateConnectionClass : public ForwardingConnectionClass	// NAME 3 agree qwen+sonnet: what it does
+class RateConnectionClass : public ConnectionAdapter	// NAME 3 agree qwen+sonnet: what it does
 {
 public:
 	RateConnectionClass(ConnectionClass *connection);					// 0x824A90	// NAME 3 agree qwen+sonnet
@@ -99,7 +99,7 @@ public:
 };
 
 // The statistics wrapper (vtable 0xB08794, constructor 0x8250B0, 0x0C bytes): with -PACKET_STATS
-class PacketStatsConnection : public ForwardingConnectionClass  // NAME 5 thunk confirmed
+class PacketStatsConnection : public ConnectionAdapter  // NAME 5 thunk confirmed
 {
 public:
 	PacketStatsConnection(ConnectionClass *connection);					// 0x8250B0

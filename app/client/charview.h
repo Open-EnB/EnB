@@ -117,7 +117,7 @@ public:
 	void Unknown_67AED0(int type, bool first);			// 0x67AED0 (the animation set at its first frame, or its last)  // NAME 2 [type]: as 0x67AB20's; NAME 1 [first]: what it selects
 	void Unknown_67B090();								// 0x67B090 (the narrator's walk; inlined in the frame)
 	void Unknown_67B120();								// 0x67B120 (the narrator's idle; inlined in the frame)
-	void Play_Music(const char *name);				// 0x67B1A0 (the music: the old one stopped, name looped)	// NAME 5 thunk probable [name 1]; was Unknown_67B1A0
+	protected: void Play_Music(const char *name); public:				// 0x67B1A0 (the music: the old one stopped, name looped)	// NAME 5 thunk probable [name 1]; was Unknown_67B1A0
 	protected: void Stop_Music(); public:								// 0x67B220 (the music stopped)	// NAME 5 thunk probable; was Unknown_67B220
 	void Unknown_67B320();								// 0x67B320 (the two avatars of +0x1A4 off the platform and released)
 	void Unknown_67B390(int race, int profession);		// 0x67B390 (the cached male and female avatars of +0x3B8 onto the platform)  // NAME 1 [race, profession]: the cache's indices

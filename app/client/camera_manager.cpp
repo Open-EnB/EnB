@@ -610,7 +610,7 @@ void CameraManagerClass::Unknown_799E40()
 
 
 // 0x79B2B0
-void CameraManagerClass::Unknown_79B2B0(int request)
+void CameraManagerClass::Set_Bit(int request)  // NAME 5 thunk confirmed [request 2]
 {
 	switch (request) {
 		case 0:
@@ -680,7 +680,7 @@ bool CameraManagerClass::Is_State_Allowed(int state)
 }
 
 // 0x79B600
-bool CameraManagerClass::Unknown_79B600()
+bool CameraManagerClass::Is_Camera_State_Valid()
 {
 	if (State == 5 || State == 6 || State == 7 || State == 9) {
 		return(true);

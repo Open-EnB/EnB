@@ -1,0 +1,34 @@
+HYPOTHESIS = ('FA9 0x43C780 Load_INI: tonight\'s named-local parity lever (one more / one fewer named local) against '
+              'r16 / r17 (the client loads this / max at the block start before the pushes)')
+FILE = 'app/audio/sectorsound.cpp'
+SYMBOL = 'SectorSoundClass::Load_INI'
+ADDRESS = 0x43C780
+
+FADE = ('\t\tFadeOut = (int)(ini.Get_Float("General", "FadeOut", 0.5f) * 1000.0f);\n',
+        '\t\tfloat fade_out = ini.Get_Float("General", "FadeOut", 0.5f);\n\t\tFadeOut = (int)(fade_out * 1000.0f);\n')
+MINL = ('\t\tfloat min_elevation = -9999.999f;\n',
+        '\t\tfloat max_elevation = ElevationBands[index].MaxElevation;\n\t\tfloat min_elevation = -9999.999f;\n')
+MINC = ('ElevationBands[other].MaxElevation < ElevationBands[index].MaxElevation &&',
+        'ElevationBands[other].MaxElevation < max_elevation &&')
+BAND = ('\t\t\tif (index != other && ElevationBands[other].MaxElevation < ElevationBands[index].MaxElevation && min_elevation < ElevationBands[other].MaxElevation) {\n'
+        '\t\t\t\tmin_elevation = ElevationBands[other].MaxElevation;\n',
+        '\t\t\tconst ElevationBandStruct &band = ElevationBands[other];\n'
+        '\t\t\tif (index != other && band.MaxElevation < ElevationBands[index].MaxElevation && min_elevation < band.MaxElevation) {\n'
+        '\t\t\t\tmin_elevation = band.MaxElevation;\n')
+CNT = ('\tint num_channels = 0;\n\tINISection *section;\n', '\tint num_channels = 0;\n\tINISection *section;\n\tfloat elevation_value;\n')
+CNT2 = ('\t\tif (ini.Get_Float(section->Section, "MaxElevation", -9999.999f) != -9999.999f) {\n\t\t\tnum_channels++;\n',
+        '\t\televation_value = ini.Get_Float(section->Section, "MaxElevation", -9999.999f);\n\t\tif (elevation_value != -9999.999f) {\n\t\t\tnum_channels++;\n')
+CNT3 = ('\t\tconst char *section_name = section->Section;\n\t\tfloat max_elevation = ini.Get_Float(section_name, "MaxElevation", -9999.999f);\n'
+        '\t\tif (max_elevation != -9999.999f) {\n',
+        '\t\tconst char *section_name = section->Section;\n\t\televation_value = ini.Get_Float(section_name, "MaxElevation", -9999.999f);\n'
+        '\t\tif (elevation_value != -9999.999f) {\n')
+CNT4 = ('\t\t\televation.MaxElevation = max_elevation;\n', '\t\t\televation.MaxElevation = elevation_value;\n')
+NAME = ('\t\tconst char *section_name = section->Section;\n\t\tfloat max_elevation = ini.Get_Float(section_name, "MaxElevation", -9999.999f);\n',
+        '\t\tfloat max_elevation = ini.Get_Float(section->Section, "MaxElevation", -9999.999f);\n\t\tconst char *section_name = section->Section;\n')
+SELF = ('\t\t\tLoad_Section(&ini, section_name, channel);\n', '\t\t\tint band_channel = channel;\n\t\t\tLoad_Section(&ini, section_name, band_channel);\n')
+
+FORMS = {
+    'fade': [FADE], 'minl': [MINL, MINC], 'band': [BAND], 'shared': [CNT, CNT3, CNT4], 'shared2': [CNT, CNT2, CNT3, CNT4],
+    'cntv': [CNT, CNT2], 'name': [NAME], 'self': [SELF],
+    'fade_band': [FADE, BAND], 'fade_minl': [FADE, MINL, MINC], 'band_minl': [BAND, MINL, MINC],
+}

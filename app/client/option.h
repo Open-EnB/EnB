@@ -28,8 +28,8 @@
 
 class SpaceClientClass;
 
-struct OptionBoolClass  // NAME 5 thunk confirmed; was BoolOptionStruct
-{
+class OptionBoolClass  // NAME 5 thunk confirmed: a class (the key flip lands 10 of 16 of the four classes' contained slots); was BoolOptionStruct
+{ public:
 	OptionBoolClass(const char *name, bool value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F7E10
 	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F7F30  // NAME 5 thunk probable; was Get_Name
 	bool Get_Value() { return(Value); }		// inlined into Save  // NAME 2: what it does
@@ -40,10 +40,10 @@ struct OptionBoolClass  // NAME 5 thunk confirmed; was BoolOptionStruct
 	bool Default;											// +0x11  // NAME 2: what it holds
 };
 
-struct OptionIntClass  // NAME 5 thunk confirmed; was IntOptionStruct
-{
+class OptionIntClass  // NAME 5 thunk confirmed: a class (the key flip lands 10 of 16 of the four classes' contained slots); was IntOptionStruct
+{ public:
 	OptionIntClass(const char *name, int value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F7F50
-	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F8070  // NAME 5 thunk probable; was Get_Name
+	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F8070  // NAME 5 thunk probable; was Get_Name
 	int Get_Value() { return(Value); }		// inlined into Save  // NAME 2: what it does
 	void Set_Value(int value) { Value = value; }		// inlined into Load  // NAME 2: what it does
 
@@ -52,8 +52,8 @@ struct OptionIntClass  // NAME 5 thunk confirmed; was IntOptionStruct
 	int Default;											// +0x14  // NAME 2: what it holds
 };
 
-struct OptionFloatClass  // NAME 5 thunk confirmed; was FloatOptionStruct
-{
+class OptionFloatClass  // NAME 5 thunk confirmed: a class (the key flip lands 10 of 16 of the four classes' contained slots); was FloatOptionStruct
+{ public:
 	OptionFloatClass(const char *name, float value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F8090
 	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F8180  // NAME 5 thunk probable; was Get_Name
 	float Get_Value() { return(Value); }		// inline: ui_option_slider.cpp copies it through the FPU (fld / fstp)  // NAME 2: what it does
@@ -64,9 +64,9 @@ struct OptionFloatClass  // NAME 5 thunk confirmed; was FloatOptionStruct
 	float Default;											// +0x14  // NAME 2: what it holds
 };
 
-struct Vector3OptionStruct  // NAME 2: what it holds (0x28 bytes)
-{
-	Vector3OptionStruct(const char *name, Vector3 value) : Name(name), Value(value), Default(value) {}	// 0x7F81A0
+class OptionVec3Class  // NAME 5 thunk confirmed: 13 of its 23 contained slots land near as a class (IM8 ccs.py / ccheck.py, its siblings' Option<Type>Class); was Vector3OptionStruct (0x28 bytes)
+{ public:
+	OptionVec3Class(const char *name, Vector3 value) : Name(name), Value(value), Default(value) {}	// 0x7F81A0  // NAME 2 builder [name 2, value 2]
 	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F8240  // NAME 5 thunk probable; was Get_Name
 	Vector3 Get_Value() { return(Value); }		// inlined into Save  // NAME 2: what it does
 	void Set_Value(Vector3 value) { Value = value; }		// 0x765BB0 (the linker's one copy)  // NAME 2: what it does
@@ -76,10 +76,10 @@ struct Vector3OptionStruct  // NAME 2: what it holds (0x28 bytes)
 	Vector3 Default;										// +0x1C  // NAME 2: what it holds
 };
 
-struct OptionStringClass  // NAME 5 thunk confirmed; was StringOptionStruct
-{
+class OptionStringClass  // NAME 5 thunk confirmed: a class (the key flip lands 10 of 16 of the four classes' contained slots); was StringOptionStruct
+{ public:
 	OptionStringClass(const char *name, const char *value) : Name(name), Value(value), Default(value) {}  // NAME 2 builder [name 2, value 1]: 0x7F8260
-	const char *Get_Option_Name() { return(Name.c_str()); }		// 0x7F83F0  // NAME 5 thunk probable; was Get_Name
+	const char *Get_Option_Name() const { return(Name.c_str()); }		// 0x7F83F0  // NAME 5 thunk probable; was Get_Name
 	const char * Get_Value() { return(Value.c_str()); }		// inlined into Save  // NAME 2: what it does
 	void Set_Value(const char *value) { Value = value; }		// inlined into Load  // NAME 2: what it does
 
@@ -105,7 +105,7 @@ public:
 	OptionBoolClass *Find_Bool(const char *name);			// 0x7F9520  // NAME 2 [name 2] : what it does
 	OptionIntClass *Find_Int(const char *name);			// 0x7F9550  // NAME 3 agree qwen+sonnet [name 2] : what it does
 	OptionFloatClass *Find_Float(const char *name);		// 0x7F9580  // NAME 3 agree qwen+sonnet [name 2] : what it does
-	Vector3OptionStruct *Find_Vector3(const char *name);	// 0x7F95B0  // NAME 3 agree qwen+sonnet: what it does
+	OptionVec3Class *Find_Vector3(const char *name);	// 0x7F95B0  // NAME 3 agree qwen+sonnet [name 2]: what it does
 	OptionStringClass *Find_String(const char *name);		// 0x7F95E0  // NAME 3 agree qwen+sonnet [name 2] : what it does
 
 	bool Get_Bool(const char *name);						// 0x7F9610  // NAME 3 agree qwen+sonnet: what it does
@@ -126,7 +126,7 @@ private:
 	std::hash_map<std::string, OptionBoolClass *> Bools;			// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<std::string, OptionIntClass *> Ints;				// +0x18  // NAME 2: what it holds
 	std::hash_map<std::string, OptionFloatClass *> Floats;			// +0x30  // NAME 3 agree qwen+sonnet: what it holds
-	std::hash_map<std::string, Vector3OptionStruct *> Vectors;		// +0x48  // NAME 3 agree qwen+sonnet; was Vector3s: what it holds
+	std::hash_map<std::string, OptionVec3Class *> Vectors;		// +0x48  // NAME 3 agree qwen+sonnet; was Vector3s: what it holds
 	std::hash_map<std::string, OptionStringClass *> Strings;		// +0x60  // NAME 3 agree qwen+sonnet: what it holds
 	int CharacterID;										// +0x78: the character's id modulo 1000000000 (the file name; ui_log.cpp's 0x5ABCC0 / 0x5AC0D0 read it inline, through Get_Character_ID)  // NAME 3 agree qwen+sonnet: what it holds
 };

@@ -4,6 +4,7 @@
 
 Standard library only; the two data tests read the committed docs/data of this checkout.
 """
+import tempfile
 import os
 import sys
 import unittest
@@ -67,6 +68,20 @@ class CensusTests(unittest.TestCase):
 
 
 class ProgressTests(unittest.TestCase):
+    def test_image_history_appends_and_replaces(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'image.csv')
+            progress.append_image(progress.image_row('2026-12-12 20:30', '', 'two-stage', 100), path)
+            progress.append_image(progress.image_row('2026-12-12 20:30', '', 'two-stage', 200), path)
+            progress.append_image(progress.image_row('2026-12-13', 'abc', 'two-stage', 300), path)
+            progress.append_image(progress.image_row('2026-12-13', 'abc', 'two-stage', 400), path)
+            progress.append_image(progress.image_row('2026-12-13', '', 'one-link', percent=22.6), path)
+            rows = progress.read_image_history(path)
+            self.assertEqual([x['masked'] for x in rows], ['100', '200', '400', ''])
+            svg = progress.render_image(rows)
+            self.assertIn('byte count not recorded', svg)
+            self.assertIn('not measured', svg)
+
     def test_dense_span_ignores_strays(self):
         addrs = [0x100] + [0x900000 + 0x40 * k for k in range(20)] + [0xF00000]
         self.assertEqual(progress.dense_span(addrs), (0x900000, 0x900000 + 0x40 * 19))

@@ -50,10 +50,10 @@ bool DeltaTemplate<DurationClass>::Read(LinearBuffer &buf, const DurationClass &
 
 
 
-bool DeltaTemplate<DurationClass>::Write(LinearBuffer &buf)  // NAME 2 builder: DeltaItem's Write
+bool DeltaTemplate<DurationClass>::Write(LinearBuffer *buf) const  // NAME 5 thunk confirmed [buf 2]: protected, const, LinearBuffer * by the thunk order
 {
 	int value = Value.Get();
-	if (buf.Write(&value, sizeof(value)) != sizeof(value)) {
+	if (buf->Write(&value, sizeof(value)) != sizeof(value)) {
 
 		G_ASSERT(0);
 		return false;
@@ -76,7 +76,7 @@ public:
 	// the zero time is a function-local static (atexit 0x4A8590). The three bodies are in-class
 	// inlines: the client emits Get, Set, Clone, then the static's atexit stub 0x4A8590, then the
 	// ??_G / destructor trio 0x4A85B0-0x4A8600, the order VC6 gives only to inlines the vtable flushes
-	virtual const unsigned int &Get()	// NAME 2 builder: KVAccessorClass's getter
+	virtual const unsigned int &Get() const	// NAME 2 builder: KVAccessorClass's getter
 	{
 		static DurationClass zero(0);	// NAME 2 builder: the zero time compared against
 		if (*Duration == zero) {
@@ -101,7 +101,7 @@ public:
 	}
 
 	DurationClass *Duration;			// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
-	unsigned int Result;				// +0x08 Get's result  // NAME 3 agree qwen+sonnet; was Seconds: describes what it does
+	mutable unsigned int Result;		// +0x08 Get's result (Get is const)  // NAME 3 agree qwen+sonnet; was Seconds: describes what it does
 };
 
 KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2 builder [duration 2]: what it does

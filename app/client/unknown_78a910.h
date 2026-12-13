@@ -17,9 +17,9 @@ class RenderObjClass;
 class HAnimClass;
 
 // One of the avatar's idle animations (0x2C bytes; 0x78BB60 picks the one whose range holds a roll)
-struct Unknown78A910AnimStruct	// NAME 1: neutral (D10)
-{
-	Unknown78A910AnimStruct(int anim, int min, int max, const char *model, const char *motion)	// (0x78AD20 inlines it)  // NAME 3 agree qwen+sonnet [min, max, anim 1 neutral, model 1 neutral, motion 1 neutral, Unknown78A910AnimStruct 1 neutral]: neutral
+class AmbientActionsClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 5 of 8 slots (all-slot search), 6e-9 expected false; was Unknown78A910AnimStruct
+{ public:
+	AmbientActionsClass(int anim, int min, int max, const char *model, const char *motion)	// (0x78AD20 inlines it)  // NAME 3 agree qwen+sonnet [min, max, anim 1 neutral, model 1 neutral, motion 1 neutral, AmbientActionsClass 1 neutral]: neutral
 		: Anim(anim), Min(min), Max(max), Model(""), Motion("")
 	{
 		if (model) {
@@ -58,7 +58,7 @@ public:
 	void Play_Idle_Animation();								// 0x78BB60 (0x78B660: an idle animation by a roll)	// NAME 3 agree qwen+sonnet; was Unknown_78BB60
 
 	int Unknown384;										// +0x384 (the constructor's first argument; 3: 0x78ACE0 runs 0x78B660)	// NAME 1 neutral
-	std::vector<Unknown78A910AnimStruct> Unknown388;	// +0x388 (the idle animations)	// NAME 1 neutral
+	std::vector<AmbientActionsClass> Unknown388;	// +0x388 (the idle animations)	// NAME 1 neutral
 	std::vector<Matrix3D> Unknown398;					// +0x398 (walk points)  // NAME 1: neutral
 	std::vector<Matrix3D> Unknown3A8;					// +0x3A8 (walk points)  // NAME 1: neutral
 	bool Unknown3B8;									// +0x3B8	// NAME 1 neutral

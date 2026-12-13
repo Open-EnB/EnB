@@ -71,7 +71,7 @@ void RenderStateEffectPassClass::Set_Render_State(RenderStateTrackerClass *owner
 // @0x459060
 void RenderStateEffectPassClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
-	Unknown_457E90();
+	Delete_Render_State();
 }
 
 // @0x459080
@@ -147,7 +147,7 @@ RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderS
 // @0x459440
 void RenderStateScrollingEffectPassClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
-	Unknown_457E90();
+	Delete_Render_State();
 	CurrentTime = 0.0f;
 }
 

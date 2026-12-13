@@ -46,7 +46,7 @@ public:
 	GadgetClass *Find_Gadget(const char *name);						// 0x661940 (FAIL_IF '!name': by the gadget's +0x24; cpacket.cpp)  // NAME 5 thunk probable [name 2 builder]; was Find_Gadget_By_Name
 	GadgetClass *Unknown_661AA0(bool shown, bool flag);					// 0x661AA0 (FAIL_IF '!gadget': the first of +0x3C under the pointer)  // NAME 1 neutral [shown 1, flag 1]
 	void Add_Group_List(GadgetListType *list);							// 0x661B40 (a list into GroupLists, after the first)  // NAME 3 agree qwen+sonnet [list 1 neutral]; was Unknown_661B40: neutral
-	GadgetListType *Get_Gadget_Group(GadgetClass *gadget, bool add);		// 0x661BB0 (FAIL_IF '!gadget', G_ASSERT 'add': the gadget's list)  // NAME 5 thunk probable [add 2 builder, gadget 3 agree]; was Get_Gadget_List
+	private: GadgetListType *Get_Gadget_Group(GadgetClass *gadget, bool add); public:		// 0x661BB0 (FAIL_IF '!gadget', G_ASSERT 'add': the gadget's list)  // NAME 5 thunk probable [add 2 builder, gadget 3 agree]; was Get_Gadget_List
 	std::list<GadgetListType *>::iterator Unknown_661CE0();				// 0x661CE0 (GroupLists.begin())  // NAME 1 neutral
 	std::list<GadgetListType *>::iterator Unknown_661D00();				// 0x661D00 (GroupLists.end())  // NAME 1 neutral
 

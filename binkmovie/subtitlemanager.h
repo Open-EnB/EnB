@@ -48,6 +48,7 @@
 #include "render2dsentence.h"
 
 class SubTitleClass;
+class StringClass;
 class Surface;
 
 class SubTitleManagerClass
@@ -80,6 +81,9 @@ private:
 	int mSubTitleIndex;
 	SubTitleClass* mActiveSubTitle;
 	Render2DSentenceClass* Renderer;
+
+	static StringClass SubTitleFileName;
+	static StringClass SubTitleFontName;
 };
 
 #endif // _SUBTITLEMANAGER_H_
@@ -92,3 +96,6 @@ private:
 // EnB: SubTitleManagerClass::Load_Sub_Titles: one argument (0xA16FE0 ends ret 4)
 // EnB: SubTitleManagerClass::Renderer: a pointer, newed by the constructor (0xA16F10: new 0x140, Render2DSentenceClass's
 //       constructor, stored at +0xC; the object is 0x10 bytes, Create's new 0x10)
+// EnB: SubTitleManagerClass::SubTitleFileName / SubTitleFontName: static data members (were subtitlemanager.cpp's
+//       file statics): their atexit helpers 0xA16D50 / 0xA16E00 test and set bits 1 / 2 of the guard byte
+//       0xC40B24, VC6's form for a class's static data member (a file static's helper has no guard)

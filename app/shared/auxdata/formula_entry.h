@@ -17,7 +17,7 @@ public:
 	int Unknown1A8;										// +0x1A8: the item id (ui_manu.cpp's 0x5B39B0, ui_refinery.cpp's 0x5ED530)	// NAME 1 neutral
 };
 
-#include "aux_manu.h"				// (after auxdata.h, as ui_cpit.cpp): 'Validity' is ManufacturingLabAuxData's DeltaTemplate<UnknownB01394Enum> (0xC41640)
+#include "aux_manu.h"				// (after auxdata.h, as ui_cpit.cpp): 'Validity' is ManufacturingLabAuxData's DeltaTemplate<ManufacturingValidityEnum> (0xC41640)
 
 // 'KnownFormula'
 class UIManuListClass : public DeltaItemArrayClass<KnownFormulaData>	// NAME 1: neutral (D10)

@@ -53,7 +53,7 @@ public:
 	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child);		// +0x08 +0x08  // NAME 5 thunk probable [child 2] ; was Remove_Child
 
 protected:
-	void Calc_Content_Size();																// 0x51F850  // NAME 5 thunk probable; was Update_Content_Size
+	public: void Calc_Content_Size(); protected:																// 0x51F850  // NAME 5 thunk probable; was Update_Content_Size
 
 	std::vector< RefCountPtr<DynamicWindowElement> > Elements;						// +0x0C  // NAME 1 [Elements]
 	Vector2 MinSize;																		// +0x1C  // NAME 3 agree qwen+sonnet: Set_Min_Size's

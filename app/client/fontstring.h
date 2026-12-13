@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
-**	Interim placement (D137): the fonts in use, the string templates and the ini colours / effects (ColorInfoStruct, EffectInfoStruct), out of fontdatabase.h: the client's fonttexture, unknown_51c800 and unknown_6ca0c0 objects have no
+**	Interim placement (D137): the fonts in use, the string templates and the ini colours / effects (ColorInfo, EffectsInfo), out of fontdatabase.h: the client's fonttexture, unknown_51c800 and unknown_6ca0c0 objects have no
 **	<string> initialiser, so the header they took FontSys and its structs from reaches neither <string> nor hash_map.h.
 */
 #if defined(_MSC_VER)
@@ -93,17 +93,17 @@ public:
 // One COLOR-n / EFFECT-n section of the font ini files (FontDatabaseClass::Colors / Effects; FontSys's effects
 // read them, unknown_6ca0c0.cpp). Defined once (audit 2026-11-29, item #2), here and not in fontdatabase.h:
 // retail's unknown_6ca0c0 object, which reads both, has no <string> initialiser (IMD2, 2026-12-09).
-struct ColorInfoStruct  // NAME 3 agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes)
-{
-	ColorInfoStruct() { Name = ""; RGB.X = RGB.Y = RGB.Z = 0; }	// NAME 2 builder: the struct's constructor (inline in fontdatabase.cpp's loaders)
+class ColorInfo  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 13 of 20 slots, 5e-32 expected false; was ColorInfoStruct
+{ public:
+	ColorInfo() { Name = ""; RGB.X = RGB.Y = RGB.Z = 0; }	// NAME 2 builder: the struct's constructor (inline in fontdatabase.cpp's loaders)
 
 	StringClass Name;														// +0x00, ColorID (the table's key; the destructor 0x6BF1B0 is its)  // NAME 2: the ini key
 	TPoint3D<int> RGB;														// +0x04, RGB  // NAME 2: the ini key
 };
 
-struct EffectInfoStruct  // NAME 3 agree qwen+sonnet; was FontEffectStruct: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes)
-{
-	EffectInfoStruct()	// NAME 2 builder: the struct's constructor (inline in fontdatabase.cpp's loaders)
+class EffectsInfo  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 12 of 21 slots, 3e-27 expected false; was EffectInfoStruct
+{ public:
+	EffectsInfo()	// NAME 2 builder: the struct's constructor (inline in fontdatabase.cpp's loaders)
 	{
 		Name = "";
 		EffectType = 0;

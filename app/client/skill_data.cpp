@@ -56,7 +56,7 @@ SkillDataClass::~SkillDataClass()
 
 
 // 0x6A47E0
-int SkillDataClass::Get_Skill_Points()
+int SkillDataClass::Get_Skill_Points() const
 {
 
 	FAIL_IF(!Peek_Aux_Data()) return(0);
@@ -75,7 +75,7 @@ int SkillDataClass::Get_Skill_Powerup_Start()
 	return(time_ptr->Value.Get());
 }
 // 0x6A4A00
-int SkillDataClass::Get_Powerup_End()
+int SkillDataClass::Get_Powerup_End() const
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
 	const DeltaTemplate<DurationClass> *time_ptr = Find_Valid<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupEnd");	// NAME 2 builder [time_ptr]

@@ -41,8 +41,6 @@
 #define SHDRENDERER_H
 
 #include "multilist.h"
-#include "refcount.h"
-#include "shdinterface.h"
 
 class ShdSubMeshClass;
 class ShdMeshClass;
@@ -77,6 +75,9 @@ public:
 	virtual void Apply_Shared_Shader_Settings(int pass)=0;
 };
 
+
+#include "refcount.h"
+#include "shdinterface.h"
 
 /**
 ** ShdRenderer
@@ -151,3 +152,6 @@ private:
 // EnB: class ShdRendererNodeClass (line 77 at the freeze): E&B's earlier renderer node: MultiListObjectClass only
 //       (node ctor 0xA082D0 sets the list node at +4 and vtable 0xB16AA8; no reference count, list containers or
 //       sorting), virtuals Render/Flush/Apply_Shared_Shader_Settings(pass) (vtable 0xB16A98)
+// EnB: Includes (lines 43-45 at the freeze): refcount.h and shdinterface.h come after ShdRendererNodeClass: wwshade /YX;
+//       with less inline code ahead of the node class its destructor and ??_G (0xA085F0 / 0xA08600) follow
+//       ShdDX8RendererNodeClass's constructor as in the client instead of trailing the MultiListClass instances

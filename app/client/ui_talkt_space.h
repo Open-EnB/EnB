@@ -17,7 +17,7 @@ public:
 	virtual void Update_Render();							// +0x60 0x64F600  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64F520  // NAME 5 thunk [packet 3 agree]: the base's / thunk order probable, binary.md 5.11
 
-	void Update_Avatar();								// 0x64F630 (0x64F600, while Active)	// NAME 5 thunk probable; was Unknown_64F630
+	private: void Update_Avatar(); public:								// 0x64F630 (0x64F600, while Active)	// NAME 5 thunk probable; was Unknown_64F630
 
 	AvatarPIPClass *AvatarPIP;							// +0x180  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'AvatarPIP' (0x64F430, l.102)
 };

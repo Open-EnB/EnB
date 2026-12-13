@@ -952,13 +952,24 @@ void LandClass::Get_Vertex_Color(unsigned int x, unsigned int y, Vector3 &color)
 	color.Set((float)rgb[2] * OneOver255, (float)rgb[1] * OneOver255, (float)rgb[0] * OneOver255);
 }
 
+// 65535 / (pi / 2): a horizon angle to its 16-bit code; the corners' and the edges' blocks each read their own copy
+inline float Corner_Horizon_Scale()	// NAME 2 builder
+{
+	static const float scale = 41720.875f;	// NAME 2 builder
+	return scale;
+}
+
+inline float Edge_Horizon_Scale()	// NAME 2 builder
+{
+	static const float scale = 41720.875f;	// NAME 2 builder
+	return scale;
+}
+
 // 0x470F80. Average the horizon samples at the seams before computing each vertex's sky light.
 void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char *c)
 {
 	// the client: three copies of 65535 / (pi / 2) = 41720.875 (float 0xAE9AD0 in the four corners'
 	// blocks, float 0xAE9ACC in the edges', double 0xAE9AC0 inside): likely one inline helper or macro per kind
-	static const float HORIZON_SCALE_4 = 41720.875f;
-	static const float HORIZON_SCALE_2 = 41720.875f;
 	const double HORIZON_SCALE_1 = 41720.875;	// NAME 2 builder
 	unsigned short *hz = (unsigned short *)c;	// per cell: the horizons towards -x and +x (log-coded tangents)
 	unsigned char h[8];
@@ -996,9 +1007,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
 		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(angle * Corner_Horizon_Scale());
 		angle = atan(Unpack_Slope16(avg[1]));
-		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
+		ec[n] = (unsigned short)((float)angle * Corner_Horizon_Scale());
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);
@@ -1024,9 +1035,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			avg[0] = (unsigned short)(((unsigned int)hz[i0] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i0 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
 			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(angle * Edge_Horizon_Scale());
 			angle = atan(Unpack_Slope16(avg[1]));
-			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
+			ec[n] = (unsigned short)((float)angle * Edge_Horizon_Scale());
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
 			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
@@ -1056,9 +1067,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
 		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(angle * Corner_Horizon_Scale());
 		angle = atan(Unpack_Slope16(avg[1]));
-		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
+		ec[n] = (unsigned short)((float)angle * Corner_Horizon_Scale());
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);
@@ -1087,9 +1098,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			avg[0] = (unsigned short)(((unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 1);
 			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(angle * Edge_Horizon_Scale());
 			angle = atan(Unpack_Slope16(avg[1]));
-			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
+			ec[n] = (unsigned short)((float)angle * Edge_Horizon_Scale());
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
 			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
@@ -1133,9 +1144,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			avg[0] = (unsigned short)(((unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 1);
 			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(angle * Edge_Horizon_Scale());
 			angle = atan(Unpack_Slope16(avg[1]));
-			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
+			ec[n] = (unsigned short)((float)angle * Edge_Horizon_Scale());
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
 			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
@@ -1169,9 +1180,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
 		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(angle * Corner_Horizon_Scale());
 		angle = atan(Unpack_Slope16(avg[1]));
-		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
+		ec[n] = (unsigned short)((float)angle * Corner_Horizon_Scale());
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);
@@ -1196,9 +1207,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			avg[0] = (unsigned short)(((unsigned int)hz[i0] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i0 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
 			double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-			HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(angle * Edge_Horizon_Scale());
 			angle = atan(Unpack_Slope16(avg[1]));
-			ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_2);
+			ec[n] = (unsigned short)((float)angle * Edge_Horizon_Scale());
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
 			h[2] = (unsigned char)(((unsigned int)a[j1 + 1] + (unsigned int)a[j0 + 1]) >> 1);
@@ -1228,9 +1239,9 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
 		double angle = atan(Unpack_Slope16(avg[0]));	// NAME 2 builder
-		HorizonWest[n] = (unsigned short)(angle * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(angle * Corner_Horizon_Scale());
 		angle = atan(Unpack_Slope16(avg[1]));
-		ec[n] = (unsigned short)((float)angle * HORIZON_SCALE_4);
+		ec[n] = (unsigned short)((float)angle * Corner_Horizon_Scale());
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
 		h[2] = (unsigned char)(((unsigned int)a[j0 + 1] + (unsigned int)a[j1 + 1] + (unsigned int)a[j2 + 1] + (unsigned int)a[j3 + 1]) >> 2);

@@ -69,10 +69,10 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 
 // leaf vtable 0xB011D4's value type is unsigned int: its KVAccessorClass table 0xAEB258 (slot 0 KVAccessorClass<unsigned int>'s ??_G) is stored by 0x706D80
 #include "..\..\common\manufacturing_defs.h"	// the subcategory, mode, validity and difficulty types (vtables 0xB0122C, 0xB013EC, 0xB01394, 0xB0133C) and their converters
-inline const char *Type_Name(UnknownB0122CEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708690 says 'int'  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(UnknownB0133CEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708AE0 says 'int'  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(UnknownB01394Enum) { return "int"; }	// the KVPair's Get_Type_Name 0x708970 says 'int'  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(UnknownB013ECEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708800 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(MfgSubCategoryEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708690 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(ManufacturingDifficultyEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708AE0 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(ManufacturingValidityEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708970 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(ManufacturingModeEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708800 says 'int'  // NAME 2 builder: the pairs' type-name overload
 
 
 

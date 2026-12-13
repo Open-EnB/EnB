@@ -176,7 +176,7 @@ void ToolTipClass::Update() {
 
 
 
-bool ToolTipClass::Unknown_6AB850()
+bool ToolTipClass::Show()
 {
 	FAIL_IF(!Hides) {
 		return(false);
@@ -185,7 +185,7 @@ bool ToolTipClass::Unknown_6AB850()
 }
 
 
-bool ToolTipClass::Unknown_6AB890()
+bool ToolTipClass::Hide()
 {
 	Hides++;
 	Set_Current_Gadget(NULL);

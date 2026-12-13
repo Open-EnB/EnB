@@ -566,7 +566,7 @@ bool ChatPanelInterface::Process_Input(int key)
 			return(true);
 		case 5:
 		case 6:
-			Unknown_56BEF0();
+			Chat_With_Target();
 			return(true);
 		case 16:
 			if (!Unknown_7CA2D0()->Get_Unknown34()) {
@@ -1206,7 +1206,7 @@ void ChatPanelInterface::Unknown_566AF0()
 	UnknownFC = 0;
 }
 
-// NOT EXACT 0x567540: frame (the two list-clear iterator temps at 0x30 / 0x10, the client's 0x10 / 0x30; attempts.py show 0x567540). (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments)
+// 0x567540: return(false) inside else and return(true) after if/else emits the failure ~list first so its erase temp takes slot 0x30 and the success temp takes 0x10. (push_back and the sclient local, as the client: insert's _Buynode out of line, the constructor's inline; the reply failure calls As_Space_Client before its arguments)
 void ChatPanelInterface::Unknown_567520() {}	// 0x567520 (empty, no caller in the client); then 0x567540:
 bool ChatPanelInterface::Unknown_567540(int arg)
 {
@@ -1222,11 +1222,11 @@ bool ChatPanelInterface::Unknown_567540(int arg)
 				count++;
 			}
 			if (count) {
-				((ChatReplyInterface *)ReplyList.Peek())->Unknown_56EED0(names, ReplyListMode);
+				ReplyList->Unknown_56EED0(names, ReplyListMode);
 				ReplyList->Activate();
-				return(true);
-			}
-			SpaceClientClass *sclient = Client->As_Space_Client(); sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to reply - no one to reply to.", 0);	// NAME 2 builder
+			} else {
+				SpaceClientClass *sclient = Client->As_Space_Client(); sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to reply - no one to reply to.", 0); return(false);	// NAME 2 builder
+			} return(true);
 		}
 	}
 	return(false);
@@ -2159,7 +2159,7 @@ void ChatPanelInterface::Unknown_569A00()
 				return;
 			}
 		}
-	} else if (sclient->CameraManager && !sclient->CameraManager->Unknown_79B600()) {
+	} else if (sclient->CameraManager && !sclient->CameraManager->Is_Camera_State_Valid()) {
 		for (i = 0; i < 7; i++) {
 			if (!strcmp(ShipEmoteTable[i][0], text.c_str())) {
 				Client->Handle_Command(ShipEmoteTable[i][1]);
@@ -2281,7 +2281,7 @@ void ChatPanelInterface::Set_Lag_Flag(bool on)
 }
 
 // 0x56BA80
-bool ChatPanelInterface::Unknown_56BA80()
+bool ChatPanelInterface::Is_Focused()
 {
 	return(LagFlag);
 }
@@ -2320,7 +2320,7 @@ void ChatPanelInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 // 0x56BEF0
-void ChatPanelInterface::Unknown_56BEF0()
+void ChatPanelInterface::Chat_With_Target()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;

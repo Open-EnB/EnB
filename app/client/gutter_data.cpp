@@ -183,7 +183,7 @@ bool GutterDataClass::Remove_From_Scene()
 }
 
 // @0x7B5AD0
-RefCountPtr<RenderObjClass> GutterDataClass::Get_RObj()
+RefCountPtr<RenderObjClass> GutterDataClass::Get_RObj() const
 {
 	ClientObjectClass *co = Peek_Client_Object();
 

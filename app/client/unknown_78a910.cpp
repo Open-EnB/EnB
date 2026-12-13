@@ -39,7 +39,7 @@ static const char *Unknown_B9D55C[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// 
 
 
 
-#include "unknown_78a910.h"	// Unknown78A910AnimStruct, StarbaseAvatarClass
+#include "unknown_78a910.h"	// AmbientActionsClass, StarbaseAvatarClass
 
 
 
@@ -120,7 +120,7 @@ void AvatarAmbientClass::Unknown_1C4()
 // 0x78AD20
 void AvatarAmbientClass::Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion)
 {
-	Unknown78A910AnimStruct entry(anim, min, max, model, motion);	// NAME 1 [entry]: neutral
+	AmbientActionsClass entry(anim, min, max, model, motion);	// NAME 1 [entry]: neutral
 	Unknown388.push_back(entry);
 	if (Unknown3C0 < max) {
 		Unknown3C0 = max;
@@ -304,7 +304,7 @@ void AvatarAmbientClass::Unknown_78BEA0()
 **	* 0x78A910-0x78B660 exact (OD1), with the compiler's own 0x78AA50, 0x78AF80 and the template copies after
 **	  0x78BEA0. The constructor initialises every member in its list (all stores precede the vtables), so
 **	  +0x3C4..+0x3D0 are four members, not an array. 0x78AD20 keeps its entry in a named local (+0x3C0 is
-**	  compared before the entry dies). The destructor keeps std::copy<Unknown78A910AnimStruct *> out of
+**	  compared before the entry dies). The destructor keeps std::copy<AmbientActionsClass *> out of
 **	  line (0x78C4B0, operator= inlined in it) only when the release of +0x3DC / +0x3E0 is an inline helper
 **	  (Unknown_78BEA0, also inlined by 0x78B570 and 0x78B660); written out, copy inlines.
 */

@@ -54,8 +54,8 @@ public:
 
 	int Get_Slot() { return(Unknown20); }									// (0x6A6EA0's register)  // NAME 3 agree qwen+sonnet: the accessor of Unknown20, the slot
 	protected: void Set_Texture(TextureClass *texture); public:								// 0x6A89D0  // NAME 5 thunk [texture 3 agree]: neutral / thunk order probable, binary.md 5.11
-	void Unknown_6A8A40(TextureClass *texture);								// 0x6A8A40 (Unknown10's)  // NAME 3 agree qwen+sonnet [texture]: neutral
-	void Set_Mask(bool on);											// 0x6A8AB0 (Mask on or off the container; inv_render.cpp's)	// NAME 5 thunk probable [on 3 agree]; was Unknown_6A8AB0
+	void Delete_Texture(TextureClass *texture);								// 0x6A8A40 (Unknown10's)  // NAME 5 thunk confirmed [texture 2]: the client's anchored thunk 0x409E3A; was Unknown_6A8A40
+	protected: void Set_Mask(bool on); public:											// 0x6A8AB0 (Mask on or off the container; inv_render.cpp's)	// NAME 5 thunk probable [on 3 agree]; was Unknown_6A8AB0
 	int Unknown_6A8B30();													// 0x6A8B30 (the sort level, or 8)
 	void Add_To_Scene(SceneClass *scene);									// 0x6A8B60 (AddedToScene)  // NAME 5 thunk [scene 3 agree]: its FAIL_IF / thunk order probable, binary.md 5.11
 	void Remove_From_Scene();													// 0x6A8C40 (off the scene)	// NAME 5 thunk probable; was Unknown_6A8C40
@@ -63,8 +63,8 @@ public:
 	void Unknown_6A8D00(SlotDataRenderClass *icon);							// 0x6A8D00 (IsSubIcon on)  // NAME 2 builder [icon]: its FAIL_IF
 	void Unknown_6A8DF0(SlotDataRenderClass *icon);							// 0x6A8DF0 (IsSubIcon off)  // NAME 2 builder [icon]: its FAIL_IF
 	void Unknown_6A8EC0();													// 0x6A8EC0 (Unknown10 off the scene)
-	void Add_Sub_Object(RenderObjClass *robj);								// 0x6A8F00 (onto the container)	// NAME 5 thunk probable [robj 2]; was Unknown_6A8F00
-	void Remove_Sub_Object(RenderObjClass *robj);								// 0x6A8FE0 (off it)	// NAME 5 thunk probable [robj 2]; was Unknown_6A8FE0
+	protected: void Add_Sub_Object(RenderObjClass *robj); public:								// 0x6A8F00 (onto the container)	// NAME 5 thunk probable [robj 2]; was Unknown_6A8F00
+	protected: void Remove_Sub_Object(RenderObjClass *robj); public:								// 0x6A8FE0 (off it)	// NAME 5 thunk probable [robj 2]; was Unknown_6A8FE0
 
 	SlotDataClass *SlotData;												// +0x08  // NAME 5 assert: slot_data_render.cpp l.89
 	RenderObjClass *Mesh;													// +0x0C  // NAME 5 assert: slot_data_render.cpp l.110

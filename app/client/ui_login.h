@@ -18,7 +18,7 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 class LoginInterface : public InterfaceMemberClass	// NAME 5: the client's RTTI (0xB817A8: SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>)
 {
 public:
-	LoginInterface(UIViewClass *view, LayerClass *layer);	// 0x5ACB80 (charview.cpp's 0x679160: the view and its +0x74)  // NAME 1 [view, layer, LoginInterface 5 rtti]: what 0x679160 passes
+	LoginInterface(UIViewClass *view, LayerClass &layer);	// 0x5ACB80 (charview.cpp's 0x679160: the view and its +0x74)  // NAME 1 [view, layer, LoginInterface 5 rtti]: what 0x679160 passes
 	virtual ~LoginInterface();							// 0x5AD380 (slot 0x5AD350)	// NAME 2 builder
 	virtual void Update_Render();							// 0x5AD540 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5AD610 (the buttons)  // NAME 2 d24 [key 2 builder]: override of the NAME 5 virtual

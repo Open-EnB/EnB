@@ -53,7 +53,7 @@ public:
 	void Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A8F0	// NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_45A8F0: every active state's Pre_Render
 	void Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A970	// NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_45A970: every active state's Post_Render
 	void Unknown_45A9F0(RenderStateTrackerClass *owner);						// 0x45A9F0	// NAME 1 neutral [owner 1]: neutral
-	void Unknown_45AA40(void *value, bool recursive);				// 0x45AA40  // NAME 1 [value, recursive]: Set_User_Data's
+	void Notify_Callbacks(void *value, bool recursive);				// 0x45AA40  // NAME 5 thunk confirmed [value 2, recursive 2]: the client's anchored thunk 0x403265; was Unknown_45AA40
 	// the state makers, one pair per rs.ini TYPE (0x45C430's dispatch)
 	RenderStateClass *Add_Render_State_Render_Obj(int id, int link_id, unsigned int flags, char *name, int next_id, float duration);	// 0x45AA80 ('object': rs_robj.cpp's state)	// NAME 5 thunk confirmed [id 1, link_id 1, flags 1, name 1, next_id 1, duration 1]; was Unknown_45AA80: the overload of the INI maker's name, char *name
 	RenderStateClass *Add_Render_State_Render_Obj(INIClass &ini, const char *section, int id);	// 0x45AB20 ('object')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45AB20: the seven INI makers land together (Add_Render_State_<type>)
@@ -275,6 +275,7 @@ public:
 
 	virtual void Unknown_1C4(int arg) {}							// +0x1C4 0x4633A0  // NAME 1 [arg]: neutral
 	virtual int Class_ID(void) const { return(0x10001); }			// 0x4633C0  // NAME 5 thunk confirmed
+	RenderStateTrackerClass(const RenderStateTrackerClass &src) : RenderObjClass(src), RenderStateList(src.RenderStateList) {}	// in class, never called: the client emits the deleting destructor 0x4633E0 right after Class_ID, among the .pch's lagged header inlines, where an in-class constructor puts it  // NAME 2 builder [src 2]: the copy constructor
 	virtual bool Update_Animation();										// +0x1C8 0x460E80 (On_Frame_Update: the animation step)  // NAME 3 agree qwen+sonnet; was Unknown_1C8: neutral (D10)
 	virtual void Set_Current_State(RenderStateClass *state, RenderObjClass *robj);	// +0x1CC 0x460940 (the state switch)  // NAME 3 agree qwen+sonnet [state 1 neutral, robj 1 neutral]; was Unknown_1CC: neutral
 	virtual bool Unknown_1D0(RenderStateClass *state, const char *bone_path, RenderObjClass *robj, int arg2);	// +0x1D0 0x4609C0 (adds robj on a bone path; ret 0x10)  // NAME 1 neutral [state 2, bone_path 2, robj 2, arg2 1]: unknown_458710.cpp passes the bone state, this (state was int arg)

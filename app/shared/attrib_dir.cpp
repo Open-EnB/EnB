@@ -639,7 +639,7 @@ void AttributeInfo::Apply_Mod(AttribModClass *mod)
 // device (D302): inline layer, holds 0x4D4810; ordinary inline outlines the base clamp in Notify (0x4D71D0).
 static WWINLINE float Get_Clamped_Base(const AttributeInfo *info)  // NAME 2 builder [info 2]
 {
-	float base = std::_cpp_max(info->Sums.BaseMin, 0.0f);  // NAME 2 builder: attribute base after lower bound
+	float base = 0.0f; base = std::_cpp_max(info->Sums.BaseMin, base);  // NAME 2 builder: attribute base after lower bound
 	base = std::_cpp_min(info->Sums.BaseMax, base);
 	return base;
 }
@@ -687,7 +687,7 @@ inline int AttributeInfo::Update_Value()
 	return false;
 }
 
-// NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (its one apparent reference is a call operand whose bytes equal Value_Changed's thunk).
+// 0x4D71D0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (its one apparent reference is a call operand whose bytes equal Value_Changed's thunk).
 void AttributeInfo::Notify()
 {
 	float value = Value;
@@ -699,11 +699,11 @@ void AttributeInfo::Notify()
 		bool ok = ActiveCallbackIterators.Pop();
 		G_ASSERT(ok);
 	}
-	std::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator end = Updates.end();
-	for (std::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator u = Updates.begin(); u != end; ++u) {
+	for (std::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator u = Updates.begin(); u != Updates.end(); ++u) {  // NAME 2 builder
 		(*u).first->Recalculate();
 	}
 }
+
 
 
 

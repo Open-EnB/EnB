@@ -5,7 +5,7 @@
 #include "..\shared\heightfield.h"
 
 // 0x70E5A0
-ClientTurretClass::ClientTurretClass(ClientClass *client, unsigned id) :  // NAME 2 builder
+ClientTurretClass::ClientTurretClass(ClientClass *client, int id) :  // NAME 2 builder
 	ClientObjectClass(client, 28, id),
 	TargetID(-1),
 	ParentID(-1),

@@ -76,7 +76,7 @@ public:
 	private: void Update_Slider(); public:  // 0x680790	// NAME 5 thunk probable; was Unknown_680790: (D10)
 	void Unknown_6809B0();  // 0x6809B0  // NAME 1: neutral (D10)
 	const RefCountPtr<ChatWindowFont> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
-	void Free_Fonts();  // 0x67F680  // NAME 5 thunk probable; was Clear_Fonts
+	private: void Free_Fonts(); public:  // 0x67F680  // NAME 5 thunk probable; was Clear_Fonts
 	void Unknown_680BD0(int arg); void Unknown_680BF0(int arg); void Unknown_680C30(int arg); // NAME 1: neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30
 	RefCountPtr<SceneClass> Scene;  // +0x60: passed to the fonts' Add  // NAME 3 agree qwen+sonnet: what it holds
 	RectClass Rect;  // +0x64: 0x6804E0 copies it; left, top, right, bottom  // NAME 2: what it holds

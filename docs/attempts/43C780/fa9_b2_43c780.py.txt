@@ -1,0 +1,24 @@
+HYPOTHESIS = ('FA9 0x43C780 b2: goto layout (if (c) goto first; A; first: B) for the fill loop\'s test, and the '
+              'refslot / accessor pair that made 0x493620 exact (this reached through a reference)')
+FILE = 'app/audio/sectorsound.cpp'
+SYMBOL = 'SectorSoundClass::Load_INI'
+ADDRESS = 0x43C780
+
+T = ('\t\tif (max_elevation != -9999.999f) {\n\t\t\tLoad_Section(&ini, section_name, channel);\n')
+BODY_END = ('\t\t\tElevationBands.push_back(elevation);\n\t\t\tchannel++;\n\t\t}\n\t}\n')
+G1 = [(T, '\t\tif (max_elevation == -9999.999f) goto next;\n\t\t{\n\t\t\tLoad_Section(&ini, section_name, channel);\n'),
+      (BODY_END, '\t\t\tElevationBands.push_back(elevation);\n\t\t\tchannel++;\n\t\t}\nnext:\n\t\t;\n\t}\n')]
+SELF = ('\t\t\tLoad_Section(&ini, section_name, channel);\n',
+        '\t\t\tSectorSoundClass &self = *this; self.Load_Section(&ini, section_name, channel);\n')
+PB = ('\t\t\tElevationBands.push_back(elevation);\n',
+      '\t\t\tstd::vector<ElevationBandStruct> &bands = ElevationBands; bands.push_back(elevation);\n')
+CH = ('\t\t\tLoad_Section(&ini, section_name, channel);\n', '\t\t\tLoad_Section(&ini, section_name, channel); ')
+ORD = ('\t\t\televation.MaxElevation = max_elevation;\n\t\t\televation.MinElevation = -9999.0f;\n\t\t\televation.Channel = channel;\n',
+       '\t\t\televation.Channel = channel;\n\t\t\televation.MaxElevation = max_elevation;\n\t\t\televation.MinElevation = -9999.0f;\n')
+LS = ('\t\t\tLoad_Section(&ini, section_name, channel);\n\t\t\tElevationBandStruct elevation;\n',
+      '\t\t\tElevationBandStruct elevation;\n\t\t\tLoad_Section(&ini, section_name, channel);\n')
+
+FORMS = {
+    'g1': G1, 'self': [SELF], 'pb': [PB], 'self_pb': [SELF, PB], 'g1_self': G1 + [SELF], 'g1_pb': G1 + [PB],
+    'ord_pb': [ORD, PB], 'ls_pb': [LS, PB],
+}

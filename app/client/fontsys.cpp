@@ -138,7 +138,7 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 	// the colours as floats 0..1 from the ini's 0..255 (Update_Text and the effects read them so); 10 with none
 
 	if (Colors[0] != NULL) {
-		const ColorInfoStruct *info = Colors[0];	// NAME 2 builder [info 2]: the ini colour read
+		const ColorInfo *info = Colors[0];	// NAME 2 builder [info 2]: the ini colour read
 		CurrentColor.Color.X = (float)info->RGB.X * 0.00392156f;
 		CurrentColor.Color.Y = (float)info->RGB.Y * 0.00392156f;
 		CurrentColor.Color.Z = (float)info->RGB.Z * 0.00392156f;

@@ -43,7 +43,7 @@ public:
 	static void Shutdown();														// 0x43E9E0  // NAME 3 agree qwen+sonnet: what it does
 	static void Free_Definitions();											// 0x43EA10  // NAME 2: what it does
 	static void Reload();														// 0x43EB90  // NAME 3 agree qwen+sonnet: what it does
-	static SoundDefinition *Find(const std::string &name);				// 0x43EBD0  // NAME 2 builder [name 2]: what it does
+	private: static SoundDefinition *Find(const std::string &name); public:				// 0x43EBD0  // NAME 5 thunk probable [name 2]: what it does
 	static AudibleSoundClass *Play_2D_Sound(const char *name, int mode);	// 0x43ED30  // NAME 2: what it does
 	static Sound3DClass *Play_3D_Sound(const char *name, const Matrix3D &tm, int mode, float scale);	// 0x43EFE0  // NAME 3 agree qwen+sonnet: what it does
 	static AudibleSoundClass *Play_Dialog(const char *name, int mode);	// 0x43F2A0  // NAME 3 agree qwen+sonnet: what it does

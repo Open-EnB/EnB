@@ -39,9 +39,9 @@ void SpaceClientOptionsClass::Add_Camera_Mode(INIClass &, const char *section) {
 // ------------------------------------------------------------------------- the main view's radar (mainview.cpp's 0x512A00)
 
 // the radar's 0x7BCA70: written by hand for its trace (whether the scene is set); gen_stubs.py writes the +0x84 object's 0x7B6BD0
-void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *, StarmapPIPClass *arg, const RefCountPtr<SceneClass> &scene)
+void RadarSystem::Unknown_7BCA70(GutterRadarClass *, StarmapPIPClass *arg, const RefCountPtr<SceneClass> &scene)
 {
-	Trace("stub RadarSystemClass::Unknown_7BCA70 %s, scene %s", arg ? "an object" : "NULL", scene.Peek() ? "set" : "NULL");
+	Trace("stub RadarSystem::Unknown_7BCA70 %s, scene %s", arg ? "an object" : "NULL", scene.Peek() ? "set" : "NULL");
 }
 
 // ------------------------------------------------------------------------- SpaceClientClass's methods the handlers call (sclient.cpp, not rebuilt)
@@ -96,7 +96,7 @@ void ClientLegoRootClass::Unknown_732690() {}
 // ------------------------------------------------------------------------- eff_o.cpp's effect, the third list's records
 
 // eff_o.cpp (app.lib) defines EffectClass's members and BinaryEffectClass's Unknown_28 / _30 / _38 since EF1; no stand-ins here
-// influence.cpp (app.lib) defines Unknown86CRecordClass, the third list's records, since O5b (2026-11-13b): no stand-in here
+// influence.cpp (app.lib) defines InfluenceRegionClass, the third list's records, since O5b (2026-11-13b): no stand-in here
 
 // ------------------------------------------------------------------------- ClientClass's members (client.h)
 

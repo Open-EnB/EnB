@@ -1,0 +1,48 @@
+HYPOTHESIS = ('FA9 0x42F3A0 Handle_Event: tonight\'s levers (named-local parity, goto layout, inline layer) against '
+              'ours ebx zero register (the client\'s zero lives in edi, set after the mine test)')
+FILE = 'app/input/unknown_42f360.cpp'
+SYMBOL = 'InputUnknownAE71D0Class::Handle_Event'
+ADDRESS = 0x42F3A0
+
+OPEN = ('\tbool mine = (event->Key == Button);\n\tint action;\n\tif (mine) {\n\t\taction = (event->Flags != 0);\n'
+        '\t} else {\n\t\tif (State == 0) {\n\t\t\treturn false;\n\t\t}\n\t\taction = 2;\n\t}\n')
+# goto layout: the not-mine block first in the source, the mine block reached by goto
+G1 = (OPEN, '\tbool mine = (event->Key == Button);\n\tint action;\n\tif (mine) goto press;\n'
+            '\tif (State == 0) {\n\t\treturn false;\n\t}\n\taction = 2;\n\tgoto dispatch;\npress:\n'
+            '\taction = (event->Flags != 0);\ndispatch:\n')
+G2 = (OPEN, '\tbool mine = (event->Key == Button);\n\tint action;\n\tif (!mine) goto other;\n'
+            '\taction = (event->Flags != 0);\n\tgoto dispatch;\nother:\n'
+            '\tif (State == 0) {\n\t\treturn false;\n\t}\n\taction = 2;\ndispatch:\n')
+# parity: one more named local in the opening (the event's flags)
+P1 = (OPEN, '\tbool mine = (event->Key == Button);\n\tint action;\n\tif (mine) {\n\t\tunsigned short flags = event->Flags;\n\t\taction = (flags != 0);\n'
+            '\t} else {\n\t\tif (State == 0) {\n\t\t\treturn false;\n\t\t}\n\t\taction = 2;\n\t}\n')
+# parity: the state read into a named local for the idle test
+P2 = (OPEN, '\tbool mine = (event->Key == Button);\n\tint action;\n\tif (mine) {\n\t\taction = (event->Flags != 0);\n'
+            '\t} else {\n\t\tint state = State;\n\t\tif (state == 0) {\n\t\t\treturn false;\n\t\t}\n\t\taction = 2;\n\t}\n')
+# parity: the drag distance named
+DD = '\t\t\t\tif (dx * dx + dy * dy > DragThresholdSquared) {\n'
+P3 = (DD, '\t\t\t\tfloat distance = dx * dx + dy * dy;\n\t\t\t\tif (distance > DragThresholdSquared) {\n')
+# parity: case 1 / 4's two swaps share one temporary
+SW1 = ('\t\t\t\t\tVector2 min = PressPosition;\n\t\t\t\t\tif (min.X > pos.X) {\n\t\t\t\t\t\tfloat t = min.X;\n'
+       '\t\t\t\t\t\tmin.X = pos.X;\n\t\t\t\t\t\tpos.X = t;\n\t\t\t\t\t}\n\t\t\t\t\tif (min.Y > pos.Y) {\n'
+       '\t\t\t\t\t\tfloat t = min.Y;\n\t\t\t\t\t\tmin.Y = pos.Y;\n\t\t\t\t\t\tpos.Y = t;\n\t\t\t\t\t}\n\t\t\t\t\tState = 0;\n')
+P4 = (SW1, '\t\t\t\t\tVector2 min = PressPosition;\n\t\t\t\t\tfloat t;\n\t\t\t\t\tif (min.X > pos.X) {\n\t\t\t\t\t\tt = min.X;\n'
+           '\t\t\t\t\t\tmin.X = pos.X;\n\t\t\t\t\t\tpos.X = t;\n\t\t\t\t\t}\n\t\t\t\t\tif (min.Y > pos.Y) {\n'
+           '\t\t\t\t\t\tt = min.Y;\n\t\t\t\t\t\tmin.Y = pos.Y;\n\t\t\t\t\t\tpos.Y = t;\n\t\t\t\t\t}\n\t\t\t\t\tState = 0;\n')
+# case 3's time named
+CT = '\t\t\t\t\tState = 0;\n\t\t\t\t\tif (event->Unknown0C - PressTime < ClickTime) {\n'
+P5 = (CT, '\t\t\t\t\tState = 0;\n\t\t\t\t\tunsigned int held = event->Unknown0C - PressTime;\n\t\t\t\t\tif (held < ClickTime) {\n')
+# the position local declared before the opening (no code: the loads stay after the branch?)
+P6 = (OPEN + '\tVector2 pos(event->Unknown04, event->Unknown08);\n',
+      OPEN.replace('\tint action;\n', '\tint action;\n\tVector2 pos;\n') + '\tpos.Set(event->Unknown04, event->Unknown08);\n')
+# the action switch's case 0 tested as !State
+C0 = '\t\tcase 0:\n\t\t\tif (State == 0) {\n'
+P7 = (C0, '\t\tcase 0:\n\t\t\tif (!State) {\n')
+# break to the trailing return instead of return mine in case 0
+R0 = '\t\t\t\tActive = true;\n\t\t\t\treturn mine;\n\t\t\t}\n\t\t\tState = 3;\n\t\t\tActive = true;\n\t\t\tbreak;\n'
+B1 = (R0, '\t\t\t\tActive = true;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tState = 3;\n\t\t\tActive = true;\n\t\t\tbreak;\n')
+
+FORMS = {
+    'G1': [G1], 'G2': [G2], 'P1': [P1], 'P2': [P2], 'P3': [P3], 'P4': [P4], 'P5': [P5], 'P6': [P6],
+    'P7': [P7], 'B1': [B1], 'P1P3': [P1, P3], 'G1P3': [G1, P3], 'P2P4': [P2, P4], 'P3P4': [P3, P4],
+}

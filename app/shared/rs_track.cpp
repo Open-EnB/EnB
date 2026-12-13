@@ -682,7 +682,7 @@ void RenderStateTrackerClass::Set_User_Data(void *value, bool recursive)
 {
 	User_Data = value;
 	if (recursive) {
-		RenderStateList.Unknown_45AA40(value, true);
+		RenderStateList.Notify_Callbacks(value, true);
 	}
 }
 

@@ -15,7 +15,7 @@ KVTickSecondsClass::KVTickSecondsClass(unsigned int *value) : Value(value), Seco
 }
 
 // @0x4B11E0
-const unsigned int &KVTickSecondsClass::Get()
+const unsigned int &KVTickSecondsClass::Get() const  // NAME 5 thunk confirmed: KVAccessorClass<T>::Get, const by the thunk order
 {
 	if (*Value == 0) {
 		Seconds = 0;
@@ -81,7 +81,7 @@ KVTenthsSecondsClass::KVTenthsSecondsClass(unsigned int *value) : Value(value), 
 }
 
 // @0x4B13C0
-const unsigned int &KVTenthsSecondsClass::Get()
+const unsigned int &KVTenthsSecondsClass::Get() const  // NAME 5 thunk confirmed: KVAccessorClass<T>::Get, const by the thunk order
 {
 	if (*Value == 0) {
 		Seconds = 0;
@@ -142,27 +142,27 @@ KVAccessorClass<unsigned int> *KVTenthsSecondsClass::Clone() const
 }
 
 // @0x4B15E0
-KVTenthsSpanClass::KVTenthsSpanClass(unsigned int *value) : Value(value)
+KVTickAccessor::KVTickAccessor(unsigned int *value) : Value(value)  // NAME 5 thunk probable [value 2]: the class's name
 {
 }
 
 // @0x4B1660
-const unsigned int &KVTenthsSpanClass::Get()
+const unsigned int &KVTickAccessor::Get() const  // NAME 5 thunk confirmed: lands as const
 {
 	Seconds = Round_Tenths(*Value / 10);
 	return Seconds;
 }
 
 // @0x4B16B0
-void KVTenthsSpanClass::Set(const unsigned int &value)
+void KVTickAccessor::Set(const unsigned int &value)  // NAME 5 thunk confirmed [value 2]: lands
 {
 	*Value = Round_Tenths(value * 10);
 }
 
 // @0x4B1700
-KVAccessorClass<unsigned int> *KVTenthsSpanClass::Clone() const
+KVAccessorClass<unsigned int> *KVTickAccessor::Clone() const
 {
-	return new KVTenthsSpanClass(Value);
+	return new KVTickAccessor(Value);
 }
 
 /*

@@ -17,9 +17,9 @@
 #ifndef __INI_MANAGER_H  // NAME 2 d24 [ini_manager.h]: header name assumed from the client's ini_manager.cpp
 #define __INI_MANAGER_H
 
+#include "..\..\wwlib\ini.h"
 #include "definition_manager.h"
 #include "definition_auto_ptr.h"
-#include "..\..\wwlib\ini.h"
 
 // vtable 0xAEC6CC (0x24 bytes)
 class INIManager : public DefinitionManagerClass<INIClass>  // NAME 5 thunk confirmed
@@ -33,7 +33,7 @@ public:
 	}
 
 	private: virtual INIClass *Create_Definition(const std::string &name); public:			// 0x4E9D40	// NAME 5 thunk probable; was Create
-	virtual void Delete_Definition(INIClass *ini);								// 0x4E9DD0  // NAME 5 thunk probable; was Destroy
+	private: virtual void Delete_Definition(INIClass *ini); public:								// 0x4E9DD0  // NAME 5 thunk probable; was Destroy
 
 	static DefinitionAutoPtr<INIClass> Get_INI(const std::string &name);	// 0x4E9E00  // NAME 2: what it does
 	static bool Split_Name(const std::string &name, std::string *ini_name, std::string *ini_section);	// 0x4EA5A0  // NAME 2: what it does

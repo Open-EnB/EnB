@@ -14,10 +14,10 @@ class Unknown51C800Class;	// unknown_51c800.h's
 class GadgetClass;			// gadget.h's
 
 // A symbol of the menu (0x14 bytes: 0x64A9B0 news it)
-struct UISymbolChatOptionStruct	// NAME 1: neutral (D10)
-{
-	UISymbolChatOptionStruct();							// 0x64A330 (uncalled out of line: 0x64A9B0 inlines it)
-	~UISymbolChatOptionStruct();						// 0x64A360
+class SymbolOptionClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 4 of 4 slots (all-slot search, 2.6e7 names), 5e-7 expected false; was UISymbolChatOptionStruct
+{ public:
+	SymbolOptionClass();							// 0x64A330 (uncalled out of line: 0x64A9B0 inlines it)  // NAME 2 builder
+	~SymbolOptionClass();						// 0x64A360  // NAME 2 builder
 	RefCountPtr<DynamicWindowClass> Window;				// +0x00 (SYMBOL_CHAT_OPTION)
 	RefCountPtr<Unknown51C800Class> Text;				// +0x04 (the SymbolString)
 	GadgetClass *Gadget;								// +0x08 (a DynamicWindowGadgetClass over Window; its id the symbol, from 1)
@@ -46,7 +46,7 @@ public:
 	RefCountPtr<DynamicWindowClass> Window;				// +0x88 (SYMBOL_CHAT_WINDOW)
 	RefCountPtr<DynamicWindowClass> Sections[3];		// +0x8C (SYMBOL_CHAT_SECTION: GENERIC, TEAM, CONTEXT)
 	GadgetClass *Gadget;								// +0x98 (a DynamicWindowGadgetClass over Window)
-	std::vector<UISymbolChatOptionStruct *> Options;	// +0x9C
+	std::vector<SymbolOptionClass *> Options;	// +0x9C  // NAME 2 builder
 };
 
 #endif

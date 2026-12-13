@@ -39,14 +39,14 @@ void NullCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			return;
 		}
 		if ((unsigned)(Client->CurrentTime - Unknown0C) > 15000 || Unknown11) {
-			Client->CameraManager->Unknown_79B2B0(0x16);
+			Client->CameraManager->Set_Bit(0x16);
 		}
 		*mode = 0;
 		return;
 	}
 	if (Client->Get_Avatar()) {
 		if (Unknown11) {
-			Client->CameraManager->Unknown_79B2B0(0x16);
+			Client->CameraManager->Set_Bit(0x16);
 			*mode = 0;
 			return;
 		}

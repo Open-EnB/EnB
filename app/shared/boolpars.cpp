@@ -485,7 +485,7 @@ BoolNodeClass *BoolParserClass::Parse_Function(const char **p)
 
 
 
-// NOT EXACT 0x49AE30: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x49AE30 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int BoolParserClass::Parse_Param_List(const char **p, BoolValueStruct **&param_list)
 {
 	param_list = new BoolValueStruct *[4];
@@ -509,12 +509,12 @@ int BoolParserClass::Parse_Param_List(const char **p, BoolValueStruct **&param_l
 		count++;
 		SKIP_WHITE(p);
 		if (**p != ',') {
-			return count;
+			break;
 		}
 		(*p)++;
 	}
+	return count;
 }
-
 
 
 
@@ -657,5 +657,5 @@ BoolEvaluatorClass *BoolParserClass::Find_Evaluator(char *name)
 **	their '_Rest' spelled out, as VC6 inlines it) and the Skip_White / Is_End helpers: with them the
 **	second Parse_And goes out of line as in the client (0x49A900) while the first Parse_And_Rest
 **	level stays inline (inline-budget devices, not the client's names; run 2026-11-28 night, W4a).
-**	not exact: Parse_Param_List 0x49AE30 (shape).
+**	every function in boolpars.cpp is byte-exact (Parse_Param_List 0x49AE30 breaks out of while (true) to return count).
 */

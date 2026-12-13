@@ -45,7 +45,7 @@ public:
 	virtual void Unknown_64();							// 0x563260 (empty)
 	virtual bool Process_Input(int key);					// 0x563280  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
-	protected: virtual void Install_Control_Keys(ControlKeysManager *manager); public:	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	private: virtual void Install_Control_Keys(ControlKeysManager *manager); public:	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	private: virtual void Remove_Control_Keys(ControlKeysManager *manager); public:	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual; private (EAE)
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes
@@ -91,9 +91,9 @@ public:
 	void Unknown_569A00();								// 0x569A00 (slot +0x68's key 15: the options combo)
 	void Send_Chat_Requests();								// 0x56B700: the chat requests sent ('RestrictedStatus'), once	// NAME 3 agree qwen+sonnet; was Unknown_56B700
 	void Set_Lag_Flag(bool on);						// 0x56BA40 (SpaceClientClass's Do_Frame, when the lag changes)  // NAME 2 builder [on 2]: the lag flag Do_Frame passes when it changes; was Unknown_56BA40
-	bool Unknown_56BA80();								// 0x56BA80
+	bool Is_Focused();								// 0x56BA80  // NAME 5 thunk confirmed: the client's anchored thunk 0x412F5D; was Unknown_56BA80
 	void Show_Message_Button(bool show, const char *text);	// 0x56BAA0 (FAIL_IF '!font' l.2297; 0x74E710: 1 and the message)	// NAME 5 thunk probable [show 1, text 1]; was Unknown_56BAA0
-	void Unknown_56BEF0();								// 0x56BEF0 (FAIL_IF '!sclient' l.2326): talk to the main view's target
+	void Chat_With_Target();								// 0x56BEF0 (FAIL_IF '!sclient' l.2326): talk to the main view's target  // NAME 5 thunk confirmed: the client's anchored thunk 0x40F196; was Unknown_56BEF0
 	void Unknown_56C0C0();								// 0x56C0C0 (G_ASSERT 'false' l.2377: 'DefaultChatWindow')
 	void Set_Chat_Window(int window);					// 0x56C180  // NAME 3 agree qwen+sonnet [window 1 neutral]; was Unknown_56C180: neutral
 	void Unknown_56C6A0();								// 0x56C6A0: the chat window's handler removed, the window released

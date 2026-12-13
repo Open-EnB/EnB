@@ -49,7 +49,7 @@ ProxyRenderObjClass::ProxyRenderObjClass(const ProxyRenderObjClass &src) :
 
 
 // 0x47FC90
-const ProxyRenderObjClass &ProxyRenderObjClass::operator=(const ProxyRenderObjClass &src)
+ProxyRenderObjClass &ProxyRenderObjClass::operator=(const ProxyRenderObjClass &src)
 {
 	RenderObjClass::operator=(src);
 	if (this != &src) {

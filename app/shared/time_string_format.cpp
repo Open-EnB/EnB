@@ -33,7 +33,7 @@ std::string TimeStringFormatClass::Format(const MillisecondsClass &time)
 }
 
 // false: stop (the last unit, or the FAIL_IF)
-// NOT EXACT: shape (residue 17): with Append's appends arm written first, assign, append(ptr, n) and append(str, 0, npos) are all called out of line as in the client, but the appends block is laid out before the assign block (the client: assign first); the assign-first source keeps append(ptr, n) inline (inline budget)
+// (0x4FEDB0 exact: Append's goto separates lexical inliner order from CFG block layout, cutting assign and both appends out of line while laying assign first)
 // @0x4FEDB0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool TimeStringFormatClass::Add_Unit(const MillisecondsClass &portion, int count, const std::string &name, bool plural)
 {

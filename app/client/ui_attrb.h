@@ -19,7 +19,7 @@ template<class T> class DeltaTemplate; class DeltaContainer; class MoneyType;
 class AttributesInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was AttributesPanelClass: 8 of 13 slots land, chance 2.8e-15 (FS 2026-12-04)
 {
 public:
-	AttributesInterface(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh);	// 0x546A80 (the client to 0x540D30)  // NAME 5 thunk confirmed [client 2, mesh 2]
+	AttributesInterface(SpaceClientClass *client, const RefCountPtr<RenderObjClass> &mesh);	// 0x546A80 (the client to 0x540D30)  // NAME 5 thunk confirmed [client 2, mesh 2]
 	virtual ~AttributesInterface();						// 0x546B50 (deleting 0x546B20)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// +0x54 0x546DD0 (the mesh, the experience display, the picture, the styles)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5472C0 (the base's)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)

@@ -1309,7 +1309,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 		}
 	}
 	CameraManagerClass *camera = Client->As_Space_Client()->CameraManager;	// NAME 2 builder: the space client's CameraManager
-	if (camera && camera->Unknown_79B600()) {
+	if (camera && camera->Is_Camera_State_Valid()) {
 		if (WarpButton->Is_Enabled()) {
 			WarpButton->Enable(0);
 			GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "CANNOT_WARP");
@@ -1439,7 +1439,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 	} else {
 		Unknown170->Set_Hidden(true);
 	}
-	if (camera && camera->Unknown_79B600()) {
+	if (camera && camera->Is_Camera_State_Valid()) {
 		SpeedDisplay->Change_Text("100", 0);
 		Unknown130 = 100;
 	} else {
@@ -1610,7 +1610,7 @@ void CockpitInterface::Unknown_583250()
 					Client->Send_Packet(&IncapacitanceDetailsRequestPacket(Client->Get_Avatar_ID()));
 				}
 			} else if (sclient->ViewMode == 0) {
-				RadarSystemClass *radar = sclient->MainView->Radar;
+				RadarSystem *radar = sclient->MainView->Radar;  // NAME 2 builder
 
 				FAIL_IF(!radar) return;
 				if (radar->Unknown_7BD980()) {
@@ -1627,7 +1627,7 @@ void CockpitInterface::Unknown_583250()
 				}
 				ReverseButton->Unknown_671740(false, 0);
 			} else if (sclient->ViewMode == 1) {
-				sclient->As_Space_Client()->CameraManager->Unknown_79B2B0(17);
+				sclient->As_Space_Client()->CameraManager->Set_Bit(17);
 			}
 		}
 	}

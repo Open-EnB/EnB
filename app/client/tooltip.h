@@ -34,14 +34,14 @@ public:
 	ToolTipClass(UIViewClass *view);			// 0x6AB320 (Init 0x65A820 passes the view)  // NAME 1 [view]: what Init passes
 	~ToolTipClass();							// 0x6AB4D0
 	void Update();								// 0x6AB5B0 (UIViewClass's +0x14 0x65B470: every frame; the gadget under the pointer)	// NAME 3 agree qwen+sonnet; was Unknown_6AB5B0
-	bool Unknown_6AB850();								// 0x6AB850 (FAIL_IF '!Hides': one hide less, true when none is left)
-	bool Unknown_6AB890();								// 0x6AB890 (one hide more, the gadget dropped; true for the first)
+	bool Show();								// 0x6AB850 (FAIL_IF '!Hides': one hide less, true when none is left)  // NAME 5 thunk confirmed: the client's anchored thunk 0x41190F; was Unknown_6AB850
+	bool Hide();								// 0x6AB890 (one hide more, the gadget dropped; true for the first)  // NAME 5 thunk confirmed: the client's anchored thunk 0x40D607; was Unknown_6AB890
 	void Play_Hover_Sound();								// 0x6AB8C0 (the delay restarted, +0x0D set; inlined in 0x6AB930)	// NAME 3 agree qwen+sonnet; was Unknown_6AB8C0
 	void On_Destroy_Gadget(DestroyGadgetEvent *event, GadgetClass *gadget);	// 0x6AB8F0 (FAIL_IF 'CurGadget != gadget': the gadget destroyed)  // NAME 5 thunk probable [gadget 3 agree, event 1 neutral]; was On_Gadget_Destroyed
 	void Set_Current_Gadget(GadgetClass *gadget);			// 0x6AB930 (the gadget under the pointer changed; the destructor passes NULL)  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_6AB930: what 0x6AB5B0 passes
 	void Hide_Window();								// 0x6ABC10 (the window hidden; inline, in 0x6AB5B0 / 0x6AB930)	// NAME 3 agree qwen+sonnet; was Unknown_6ABC10
 	void Show_Window();								// 0x6ABC60 (the window shown: the text split into Lines, FAIL_IF 'lines > MAX_LINES')	// NAME 3 agree qwen+sonnet; was Unknown_6ABC60
-	void Update_Position();								// 0x6ABE90 (the window placed: at the pointer, or under the gadget's box)  // NAME 5 thunk probable; was Unknown_6ABE90
+	protected: void Update_Position(); public:								// 0x6ABE90 (the window placed: at the pointer, or under the gadget's box)  // NAME 5 thunk probable; was Unknown_6ABE90
 
 	UIViewClass *View;									// +0x00  // NAME 3 agree qwen+sonnet: what the constructor stores
 	GadgetClass *CurGadget;								// +0x04 (0x6AB8F0's assert 'CurGadget != gadget')

@@ -108,16 +108,16 @@ public:
 	bool Is_Mouse_Over();													// 0x6CD180: Update_Text runs the mouse-over effects while true  // NAME 3 agree qwen+sonnet; was Unknown_6CD180: neutral (D10)
 	bool Unknown_6CD6F0();													// 0x6CD6F0: Update_Text runs the click effects while true  // NAME 1 [Unknown_6CD6F0]: neutral (D10)
 	void Unknown_6CCE60();													// 0x6CCE60: Update_Text's step after the timers  // NAME 1 [Unknown_6CCE60]: neutral (D10)
-	void Unknown_6CDAB0(EffectInfoStruct *effect);						// 0x6CDAB0: an EffectOn effect's starting state (ROTATE, FADE, RANDLETTER, SCROLL, SCALE; Change_Text)  // NAME 1 [Unknown_6CDAB0]: neutral (D10)
-	void Update_Effect(EffectInfoStruct *effect);						// 0x6CA0C0 (unknown_6ca0c0.cpp): one step of one effect (Update_Text's only callee for them)  // NAME 3 agree qwen+sonnet; was Unknown_6CA0C0: neutral (D10)
+	void Unknown_6CDAB0(EffectsInfo *effect);						// 0x6CDAB0: an EffectOn effect's starting state (ROTATE, FADE, RANDLETTER, SCROLL, SCALE; Change_Text)  // NAME 1 [Unknown_6CDAB0]: neutral (D10)
+	void Update_Effect(EffectsInfo *effect);						// 0x6CA0C0 (unknown_6ca0c0.cpp): one step of one effect (Update_Text's only callee for them)  // NAME 3 agree qwen+sonnet [effect 2]; was Unknown_6CA0C0: neutral (D10)
 	void Unknown_6D5B10(float &width, float &height) const;				// 0x6D5B10: the text rectangle (+0x420) in 640 x 480 screen units  // NAME 1 neutral [width 2 builder, height 2 builder]: neutral (D10)
 	void Switch_Font();													// 0x6CE4B0: FontIndex = 1 - FontIndex, then 0x6CE4E0 with it (no caller in the client)  // NAME 5 thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried)
 	void Unknown_6CE4E0(int font_index);								// 0x6CE4E0: the font set to Info.FontType[font_index] (clamped to 0..1) and the text rebuilt (SWITCH / REVERT; not yet reconstructed)  // NAME 1 [Unknown_6CE4E0, font_index]: neutral (D10)
 	void __cdecl Set_Text(int unknown, const char *format, ...);	// 0x6CE420: the text from a format (ui_missn.cpp's 0x5C5AC0 passes 0, ui_line_display.cpp's slot +0x60 2)  // NAME 3 agree qwen+sonnet [unknown 1 neutral, format 1 neutral]; was Unknown_6CE420: neutral (D10)
 	int Get_Justify(int i) { return(Info.Justify[i]); }					// (inline: target_reticle.cpp's 0x7C5690 copies a label's two into Set_Justify)  // NAME 2 builder [Get_Justify, i]: Set_Justify's pair, one at a time
 	StringInfo Info;	// +0xF4: its string template (0x6D0A70 copies it; +0xF4 its name, what 0x6D10B0 compares)  // NAME 2 [Info]: what it holds
-	ColorInfoStruct *Colors[2];											// +0x1E0: Info.Color's two (FontDatabaseClass::Find_Color; the second defaults to the first, 0x6D5170)  // NAME 2: what 0x6D5170 stores
-	EffectInfoStruct *Effects[6][4];									// +0x1E8: Info's six effect lists (EffectOn ... EffectTriggered) found by name (0x6D5170)  // NAME 3 agree qwen+sonnet: what 0x6D5170 stores
+	ColorInfo *Colors[2];											// +0x1E0: Info.Color's two (FontDatabaseClass::Find_Color; the second defaults to the first, 0x6D5170)  // NAME 2: what 0x6D5170 stores
+	EffectsInfo *Effects[6][4];									// +0x1E8: Info's six effect lists (EffectOn ... EffectTriggered) found by name (0x6D5170)  // NAME 3 agree qwen+sonnet: what 0x6D5170 stores
 	RenderObjClass *Object;												// +0x248: the constructors' object, the model the text attaches to (Info.Attach: 0x6D5D40, 0x6D6390)  // NAME 2: what the constructors pass
 	RefCountPtr<Font32Bit> Font;										// +0x24C (textgadg.cpp's G_ASSERT 'font'; its widths at 640; a member with a destructor: 0x67F230's EH state 1)  // NAME 2 builder: the assert's
 	int Unknown250;														// +0x250: 0x6D28C0 sets it in every style of a font  // NAME 1: neutral (D10)

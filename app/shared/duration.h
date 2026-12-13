@@ -185,7 +185,7 @@ public:
 
 
 	// Time as an int, clamped (0x4A8270 inlines it; the FAIL_IF reports the upper clamp only)
-	int Get() const  // the client's name (time_string_format.cpp's FAIL_IF, 'RemainingTime.Get() < 0')
+	long Get() const  // NAME 5 assert: time_string_format.cpp's FAIL_IF 'RemainingTime.Get() < 0'; long by the thunk order (0x4FFA80's thunk name ...QBEJXZ lands near)
 	{
 		FAIL_IF(Time > INT_MAX) return INT_MAX;
 		if (Time < INT_MIN) {

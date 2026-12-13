@@ -73,7 +73,7 @@ public:
 class ClientTurretClass : public ClientObjectClass  // NAME 5 thunk confirmed; was Unknown70E5A0Class
 {
 public:
-	ClientTurretClass(ClientClass *client, unsigned id);	// 0x70E5A0 (CREATE 4 passes its SpaceClientClass and the packet's GameID)  // NAME 1 [client, id, ClientTurretClass 2]: as the base's
+	ClientTurretClass(ClientClass *client, int id);	// 0x70E5A0 (CREATE 4 passes its SpaceClientClass and the packet's GameID)  // NAME 1 [client, id, ClientTurretClass 2]: as the base's
 	virtual ~ClientTurretClass();  // NAME 2 builder: +0x00 0x70E6B0 (scalar deleting 0x70E680; thunk 0x70F030): releases the parent's bone
 	virtual void On_Attach(ClientLegoClass *parent, int slot, int child_slot);	// +0x14 0x70E780 (attached: the parent's id, its slot's bone, captured)  // NAME 5 thunk probable [parent, slot, child_slot]; was Unknown_14
 	virtual void On_Detach(ClientLegoClass *parent, int slot, int child_slot);	// +0x18 0x70E7D0 (detached: the bone released)  // NAME 5 thunk probable [parent, slot, child_slot]; was Unknown_18

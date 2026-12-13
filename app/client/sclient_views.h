@@ -92,7 +92,7 @@ class AvatarClass;	// avatar.h: the values of SpaceClientClass +0x1394 (0x77B870
 
 
 class AvatarDescriptionClass;				// avatar_desc.h
-struct GuildRankNameStruct;			// pkguildranknamesrequestclient.h
+struct RankNamesStruct;			// pkguildranknamesrequestclient.h
 
 // verbmanager.h's verb manager (0x14 bytes): SpaceClientClass::Init creates it, the verb packets update it
 // (blank lines: the class moved to verbmanager.h, the lines below keep their numbers)
@@ -312,7 +312,7 @@ public:
 	MenuInterfaceClass *Unknown4C;						// +0x4C (0x514E70 makes it; the destructor releases it)
 };
 
-class RadarSystemClass;
+class RadarSystem;
 
 
 // ui_scan.cpp's scanner (the cockpit's +0xD4): ui_scan.h
@@ -372,8 +372,8 @@ public:
 // what the main view's +0x48 points to (0x28 bytes, constructor 0x6E2BD0; slot +0x14 calls its +0x34): the camera
 // effects, an SList of them (its table 0xAFFDDC: SList's slots 0x6E4000-0x6E46C0, then +0x34; the implicit
 // destructor's deleting copy 0x6E2C10 calls SList's 0x6E2C40)
-class CameraEffectClass;
-class CameraEffectsClass : public SList<CameraEffectClass>	// NAME 2 d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects)
+class CameraEffectsBase;
+class CameraEffectsClass : public SList<CameraEffectsBase>	// NAME 2 d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects)
 {
 public:
 	CameraEffectsClass(MainViewClass *view, SpaceClientClass *client);	// 0x6E2BD0  // NAME 1 [view, client]: what the main view passes
@@ -529,7 +529,7 @@ public:
 	virtual ClientObjectClass *Unknown_60(float x, float y, bool skip_avatar, int arg4);	// +0x60 0x512BB0 (the object under a screen point; arg4 unused) (asserts 'cam_dist_idx < InfoCount', 'cos_occluder_size > 0.0f')  // NAME 1 [x, y, skip_avatar, arg4]: what the body does with them
 	virtual SimpleSceneClass *Unknown_64();			// +0x64 0x514430 (Scene; SpaceClientClass 0x7456B0 calls its slot +0x24, SceneClass::Set_Fog_Enable)
 	virtual SimpleSceneClass *Unknown_68() { return(Unknown110); }	// +0x68 0x50B820
-	virtual SimpleSceneClass *Get_Stars() { return(StarScene); }	// +0x6C 0x50B840  // NAME 5 thunk probable; was Unknown_6C
+	private: virtual SimpleSceneClass *Get_Stars() { return(StarScene); } public:	// +0x6C 0x50B840  // NAME 5 thunk probable; was Unknown_6C
 	virtual SimpleSceneClass *Unknown_70() { return(Unknown118); }	// +0x70 0x50B860
 	virtual SimpleSceneClass *Unknown_74() { return(Unknown11C); }	// +0x74 0x50B880
 	virtual SimpleSceneClass *Unknown_78() { return(BridgeScene); }	// +0x78 0x50B8A0
@@ -610,7 +610,7 @@ public:
 	int LandLOD;										// +0x74 (the options' LandLOD, 0..7)  // NAME 2 builder: the registry value's (soptions.h)
 	int PolyBudget;									// +0x78 (the options' PolyBudget, 8000..40000; Render_Space_Mode's / Gas_Giant's budget)  // NAME 2 builder: the registry value's (soptions.h)
 	int TextureReduction;							// +0x7C (the options' TextureReduction, 0..3; WW3D::Set_Texture_Reduction)  // NAME 2 builder: the registry value's (soptions.h)
-	RadarSystemClass *Radar;							// +0x80 (cpacket.cpp: WARP_INDEX 156's FAIL_IF '!radar'; 0x50BA60 makes it, 0x7BC770)  // NAME 2 builder: the FAIL_IF's name
+	RadarSystem *Radar;							// +0x80 (cpacket.cpp: WARP_INDEX 156's FAIL_IF '!radar'; 0x50BA60 makes it, 0x7BC770)  // NAME 2 builder: the FAIL_IF's name
 	GutterRadarClass *GutterRadar;					// +0x84 (0x50BA60 makes it: 0x24 bytes, 0x7B6BD0, with the base's +0x1C scene)	// NAME 3 agree qwen+sonnet; was Unknown84
 	IntersectionClass Intersection;						// +0x88 (vtable 0xAEA8A0 and its statics in the constructor)  // NAME 2: what it is
 	SimpleSceneClass *Scene;							// +0x10C (0x5137F0 adds the land to it through slot +0x0C, Add_Render_Object; 0x50BA60 makes it, 0xF4 bytes, 0x75ECF0)  // NAME 2: what it is

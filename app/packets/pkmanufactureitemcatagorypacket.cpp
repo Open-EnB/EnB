@@ -28,7 +28,7 @@ int ManufactureSetModePacketClass::Get_Data_Size()  // NAME 2 builder
 int ManufactureSetModePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char mode[128];
-	return(sprintf(buffer, "Manufacture Item Category request {player=%d} Mode = %s", player, Value_To_String(mode, sizeof(mode) - 1, (UnknownB013ECEnum)Mode)));
+	return(sprintf(buffer, "Manufacture Item Category request {player=%d} Mode = %s", player, Value_To_String(mode, sizeof(mode) - 1, (ManufacturingModeEnum)Mode)));
 }
 
 

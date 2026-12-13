@@ -60,6 +60,9 @@ public:
 	// Draws the distortion (0x9961E0; called once a frame through the list)
 	virtual void					Unknown_Render_Distortion(CameraClass & camera);
 
+	// The objects to draw this frame (0xC0BAA8)
+	static DynamicVectorClass<UnknownDistortionClass *>	DistortionList;
+
 protected:
 	RefCountPtr<UnknownRippleClass>	Unknown8C;	// the distortion function: a smart pointer (the destructor
 															// 0x996040 releases it twice: its own NULL assignment, then ~RefCountPtr)

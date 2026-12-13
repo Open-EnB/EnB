@@ -1,0 +1,641 @@
+# ===== s1 =====
+HYPOTHESIS = ('FO1 s1 (0x6F0D40): tonight lever "an extra inline layer changes the operand order of commutative products '
+              'in LATER inlined copies only": on f_copy_float (frame, r1 exact) add real-API layers to the earlier copies '
+              '(direction, the length, tm, position) to flip the later tm*point rows 1-2 and Rotate_Vector term loads')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+L = "\tfloat length = direction.Length();\n"
+FC = L + "\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+BL = L + "\tpoint.X = length * t;\n\trate.X = length;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+RV = "\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n"
+FCS = FC.replace('direction.Length()', 'WWMath::Sqrt(direction.Length2())')
+FORMS = {
+ 'fc': [(OLD, FC)],
+ 'bl': [(OLD, BL)],
+ 'fc_sub': [(OLD, FC), (DIR, "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n")],
+ 'bl_sub': [(OLD, BL), (DIR, "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n")],
+ 'fc_sqrt': [(OLD, FCS)],
+ 'fc_tmref': [(OLD, FC), (TM, "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n")],
+ 'bl_tmref': [(OLD, BL), (TM, "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n")],
+ 'fc_tmctor': [(OLD, FC), (TM, "\tMatrix3D tm(Unknown_82ECB0(direction, SourcePosition));\n")],
+ 'fc_posctor': [(OLD, FC), (POS, "\tVector3 position(tm * point);\t// NAME 3 agree qwen+sonnet\n")],
+ 'fc_posasg': [(OLD, FC), (POS, "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tposition = tm * point;\n")],
+ 'fc_rvtmp': [(OLD, FC), (RV, "\tMatrix3D::Rotate_Vector(tm, Vector3(rate), &facing);\n")],
+ 'fc_dirctor': [(OLD, FC), (DIR, "\tVector3 direction(TargetPosition - SourcePosition);\n")],
+ 'fc_tmrefpos': [(OLD, FC), (TM, "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"), (POS, "\tVector3 position(tm * point);\t// NAME 3 agree qwen+sonnet\n")],
+}
+
+# ===== s2 =====
+HYPOTHESIS = ('FO1 s2 (0x6F0D40): f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+FORMS = {
+ 'fc': v(),
+ 'pzy': v((PY + PZ, PZ + PY)),
+ 'rzy': v((RY + RZ, RZ + RY)),
+ 'decl_rp': v(("\tVector3 point;\n\tVector3 rate;\n", "\tVector3 rate;\n\tVector3 point;\n")),
+ 'sub': v((DIR, "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n")),
+ 'tmref': v((TM, "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n")),
+ 'tmasg': v((TM, "\tMatrix3D tm;\n\ttm = Unknown_82ECB0(direction, SourcePosition);\n")),
+ 'facing_early': v(("\tVector3 facing;\n", ""), (POS, "\tVector3 facing;\n" + POS)),
+ 'px_last': v(("\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n", "\tfloat l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n")),
+ 'dir_top': v((DIR, ""), ("\tVector3 point;\n", DIR + "\tVector3 point;\n")),
+ 'pos_tv': v((POS, "\tVector3 position;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n")),
+ 'rv_tmp': v(("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")),
+ 'tm_ctor': v((TM, "\tMatrix3D tm(Unknown_82ECB0(direction, SourcePosition));\n")),
+}
+
+# ===== s3 =====
+HYPOTHESIS = ('FO1 s3 (0x6F0D40): s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+FORMS = {
+ 'sub': v((DIR, SUB)),
+ 'sub_tmr': v((DIR, SUB), (TM, TMR)),
+ 'sub_rvt': v((DIR, SUB), RVT),
+ 'sub_tmr_rvt': v((DIR, SUB), (TM, TMR), RVT),
+ 'sub_pxl': v((DIR, SUB), ("\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n", "\tfloat l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n")),
+ 'sub_tv': v((DIR, SUB), (POS, "\tVector3 position;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n")),
+ 'dirm': v((DIR, "\tVector3 direction = TargetPosition;\n\tdirection -= SourcePosition;\n")),
+ 'dirm_tmr': v((DIR, "\tVector3 direction = TargetPosition;\n\tdirection -= SourcePosition;\n"), (TM, TMR)),
+ 'dirneg': v((DIR, "\tVector3 direction = -SourcePosition + TargetPosition;\n")),
+ 'dircopy': v((DIR, "\tVector3 direction = Vector3(TargetPosition) - SourcePosition;\n")),
+ 'sub_dirdecl_top': v((DIR, "\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"), ("\tVector3 rate;\n", "\tVector3 rate;\n\tVector3 direction;\n")),
+ 'sub_bl': v((DIR, SUB), ("\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n", "\tpoint.X = length * t;\n\trate.X = length;\n")),
+ 'sub_orig': v((DIR, SUB), (FCT, OLD)),
+ 'sub_sqrt': v((DIR, SUB), ("direction.Length()", "WWMath::Sqrt(direction.Length2())")),
+}
+
+# ===== s4 =====
+HYPOTHESIS = ('FO1 s4 (0x6F0D40): on sub_pxl (Subtract; raw 31; position row 2 and facing row 2 X first, facing matrix loaded first, push schedule) more layers / orders: s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+PXL = ("\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n", "\tfloat l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n")
+B = [(DIR, SUB), PXL]
+def w(*subs):
+    return v(*(B + list(subs)))
+FORMS = {
+ 'sp': w(),
+ 'sp_tl': w(("\tpoint.X = length * t;\n", "\tpoint.X = t * length;\n")),
+ 'sp_xf': w(("Unknown_82ECB0(facing, position)", "Unknown_82ECB0(facing, position)")),
+ 'sp_trans': w(("\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n", "\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n")),
+ 'sp_lr': w(("\tfloat l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n", "\trate.X = length;\n\tpoint.X = rate.X * t;\n")),
+ 'sp_ll': w(("\tfloat l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n", "\tfloat l = length;\n\trate.X = length;\n\tpoint.X = l * t;\n")),
+ 'sp_sq': w(("direction.Length()", "(float)sqrt(direction.Length2())")),
+ 'sp_wsq': w(("direction.Length()", "WWMath::Sqrt(direction.Length2())")),
+ 'sp_rvt': w(RVT),
+ 'sp_facing_rate': w(("\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n", "\tVector3 facing = rate;\n\tMatrix3D::Rotate_Vector(tm, facing, &facing);\n")),
+ 'sp_pos_ctor': w((POS, "\tVector3 position(tm * point);\t// NAME 3 agree qwen+sonnet\n")),
+ 'sp_tmref': w((TM, TMR)),
+ 'sp_rate_first': w(("\tVector3 direction;\n", "")," ", ) if False else w(("\tVector3 point;\n\tVector3 rate;\n", "\tVector3 point;\n\tVector3 rate;\n\tVector3 direction;\n"), ("\tVector3 direction;\n\tVector3::Subtract", "\tVector3::Subtract")),
+}
+
+# ===== s5 =====
+HYPOTHESIS = ('FO1 s5 (0x6F0D40): operator[] (an inline layer) at each member store, every subset, on sub_pxl (Subtract; raw 31; position row 2 and facing row 2 X first, facing matrix loaded first, push schedule) more layers / orders: s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+PXL = ("\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n", "\tfloat l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n")
+B = [(DIR, SUB), PXL]
+def w(*subs):
+    return v(*(B + list(subs)))
+import itertools
+SITES = [('pY', "\tpoint.Y = ", "\tpoint[1] = "), ('pZ', "\tpoint.Z = ", "\tpoint[2] = "),
+         ('rY', "\trate.Y = ", "\trate[1] = "), ('rZ', "\trate.Z = ", "\trate[2] = "),
+         ('pX', "\tpoint.X = ", "\tpoint[0] = "), ('rX', "\trate.X = ", "\trate[0] = ")]
+FORMS = {}
+for n in range(1, 7):
+    for combo in itertools.combinations(SITES, n):
+        FORMS['ix_' + '_'.join(c[0] for c in combo)] = w(*[(c[1], c[2]) for c in combo])
+
+# ===== s6 =====
+HYPOTHESIS = ('FO1 s6 (0x6F0D40): s5 best ix_pY_pZ_rY_rZ (Y/Z stores through Vector3::operator[], Subtract, pxl: raw 11) crossed with the X-tail forms (fc, pxl, bl, orig) and with / without Subtract (Subtract; raw 31; position row 2 and facing row 2 X first, facing matrix loaded first, push schedule) more layers / orders: s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+IX = [("\tpoint.Y = ", "\tpoint[1] = "), ("\tpoint.Z = ", "\tpoint[2] = "), ("\trate.Y = ", "\trate[1] = "), ("\trate.Z = ", "\trate[2] = ")]
+FCT2 = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+TAILS = {
+ 'fc': FCT2,
+ 'pxl': "\tfloat length = direction.Length();\n\tfloat l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n",
+ 'bl': "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\trate.X = length;\n",
+ 'blr': "\tfloat length = direction.Length();\n\trate.X = length;\n\tpoint.X = length * t;\n",
+ 'orig': OLD,
+ 'fcx': "\tfloat length = direction.Length();\n\tpoint[0] = length * t;\n\tfloat l = length;\n\trate[0] = l;\n",
+ 'blx': "\tfloat length = direction.Length();\n\tpoint[0] = length * t;\n\trate[0] = length;\n",
+ 'origx': "\trate[0] = direction.Length();\n\tpoint[0] = rate[0] * t;\n",
+ 'origx2': "\trate.X = direction.Length();\n\tpoint[0] = rate.X * t;\n",
+}
+FORMS = {}
+for sub in (0, 1):
+    for k, tail in TAILS.items():
+        subs = list(IX) + [(FCT2, tail)]
+        if sub:
+            subs.append((DIR, SUB))
+        FORMS[('s_' if sub else 'n_') + k] = v(*subs)
+
+# ===== s7 =====
+HYPOTHESIS = ('FO1 s6 (0x6F0D40): s5 best ix_pY_pZ_rY_rZ (Y/Z stores through Vector3::operator[], Subtract, pxl: raw 11) crossed with the X-tail forms (fc, pxl, bl, orig) and with / without Subtract (Subtract; raw 31; position row 2 and facing row 2 X first, facing matrix loaded first, push schedule) more layers / orders: s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+IX = [("\tpoint.Y = ", "\tpoint[1] = "), ("\tpoint.Z = ", "\tpoint[2] = "), ("\trate.Y = ", "\trate[1] = "), ("\trate.Z = ", "\trate[2] = ")]
+FCT2 = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+L = "\tfloat length = direction.Length();\n"
+TAILS = {
+ 'fcx': L + "\tpoint[0] = length * t;\n\tfloat l = length;\n\trate[0] = l;\n",
+ 'chain': "\tpoint[0] = (rate[0] = direction.Length()) * t;\n",
+ 'chain2': "\tpoint[0] = t * (rate[0] = direction.Length());\n",
+ 'tl': L + "\tpoint[0] = t * length;\n\trate[0] = length;\n",
+ 'rl': L + "\trate[0] = length;\n\tpoint[0] = t * length;\n",
+ 'rr': "\trate[0] = direction.Length();\n\tpoint[0] = t * rate[0];\n",
+}
+TM_ = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n"
+ENDS = {
+ 'e0': TM_,
+ 'tv': "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'fe': "\tVector3 facing;\n\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'arg': "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, tm * point));\n",
+ 'tmr': TM_,
+ 'tr': "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n",
+}
+FORMS = {}
+for k, tail in TAILS.items():
+    for e, end in ENDS.items():
+        subs = list(IX) + [(FCT2, tail), (TM_, end)]
+        if e == 'tmr':
+            subs.append((TM, TMR))
+        FORMS[k + '_' + e] = v(*subs)
+
+# ===== s8 =====
+HYPOTHESIS = ('FO1 s8 (0x6F0D40): s7 fcx_tv raw 4 (every member store through operator[], position by Transform_Vector; left the facing push scheduled early) facing forms and copy-free X tails with tv; s7 header text follows: s5 best ix_pY_pZ_rY_rZ (Y/Z stores through Vector3::operator[], Subtract, pxl: raw 11) crossed with the X-tail forms (fc, pxl, bl, orig) and with / without Subtract (Subtract; raw 31; position row 2 and facing row 2 X first, facing matrix loaded first, push schedule) more layers / orders: s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+IX = [("\tpoint.Y = ", "\tpoint[1] = "), ("\tpoint.Z = ", "\tpoint[2] = "), ("\trate.Y = ", "\trate[1] = "), ("\trate.Z = ", "\trate[2] = ")]
+FCT2 = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+L = "\tfloat length = direction.Length();\n"
+TAILS = {
+ 'fcx': L + "\tpoint[0] = length * t;\n\tfloat l = length;\n\trate[0] = l;\n",
+ 'chain': "\tpoint[0] = (rate[0] = direction.Length()) * t;\n",
+ 'chain2': "\tpoint[0] = t * (rate[0] = direction.Length());\n",
+ 'tl': L + "\tpoint[0] = t * length;\n\trate[0] = length;\n",
+ 'rl': L + "\trate[0] = length;\n\tpoint[0] = t * length;\n",
+ 'rr': "\trate[0] = direction.Length();\n\tpoint[0] = t * rate[0];\n",
+}
+TM_ = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n"
+ENDS = {
+ 'e0': TM_,
+ 'tv': "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'fe': "\tVector3 facing;\n\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'arg': "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, tm * point));\n",
+ 'tmr': TM_,
+ 'tr': "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n",
+}
+TVP = "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Transform_Vector(tm, point, &position);\n"
+ENDS2 = {
+ 'tv': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvfe': "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvrvt': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, Vector3(rate), &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvfr': TVP + "\tVector3 facing = rate;\n\tMatrix3D::Rotate_Vector(tm, facing, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvtr': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n",
+ 'tvtmr': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvsub': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+}
+FORMS = {}
+for k, tail in TAILS.items():
+    if k in ('chain', 'chain2'):
+        continue
+    for e, end in ENDS2.items():
+        if k != 'fcx' and e not in ('tv', 'tvfe'):
+            continue
+        subs = list(IX) + [(FCT2, tail), (TM_, end)]
+        if e == 'tvtmr':
+            subs.append((TM, TMR))
+        if e == 'tvsub':
+            subs.append((DIR, SUB))
+        FORMS[k + '_' + e] = v(*subs)
+
+# ===== s9 =====
+HYPOTHESIS = ('FO1 s9 (0x6F0D40): on s8 fcx_tv (raw 4; the facing push scheduled before the products, the client after): declaration places of position / facing (top, before tm, at use) (every member store through operator[], position by Transform_Vector; left the facing push scheduled early) facing forms and copy-free X tails with tv; s7 header text follows: s5 best ix_pY_pZ_rY_rZ (Y/Z stores through Vector3::operator[], Subtract, pxl: raw 11) crossed with the X-tail forms (fc, pxl, bl, orig) and with / without Subtract (Subtract; raw 31; position row 2 and facing row 2 X first, facing matrix loaded first, push schedule) more layers / orders: s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+IX = [("\tpoint.Y = ", "\tpoint[1] = "), ("\tpoint.Z = ", "\tpoint[2] = "), ("\trate.Y = ", "\trate[1] = "), ("\trate.Z = ", "\trate[2] = ")]
+FCT2 = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+L = "\tfloat length = direction.Length();\n"
+TAILS = {
+ 'fcx': L + "\tpoint[0] = length * t;\n\tfloat l = length;\n\trate[0] = l;\n",
+ 'chain': "\tpoint[0] = (rate[0] = direction.Length()) * t;\n",
+ 'chain2': "\tpoint[0] = t * (rate[0] = direction.Length());\n",
+ 'tl': L + "\tpoint[0] = t * length;\n\trate[0] = length;\n",
+ 'rl': L + "\trate[0] = length;\n\tpoint[0] = t * length;\n",
+ 'rr': "\trate[0] = direction.Length();\n\tpoint[0] = t * rate[0];\n",
+}
+TM_ = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n"
+ENDS = {
+ 'e0': TM_,
+ 'tv': "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'fe': "\tVector3 facing;\n\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'arg': "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, tm * point));\n",
+ 'tmr': TM_,
+ 'tr': "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n",
+}
+TVP = "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Transform_Vector(tm, point, &position);\n"
+ENDS2 = {
+ 'tv': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvfe': "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvrvt': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, Vector3(rate), &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvfr': TVP + "\tVector3 facing = rate;\n\tMatrix3D::Rotate_Vector(tm, facing, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvtr': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n",
+ 'tvtmr': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvsub': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+}
+END = ENDS2['tv']
+TOP = "\tVector3 point;\n\tVector3 rate;\n"
+FORMS = {}
+for pp in ('top', 'tm', 'use'):
+    for fp in ('top', 'tm', 'use', 'last'):
+        end = "\tMatrix3D::Transform_Vector(tm, point, &position);\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n"
+        decl_top = ''; decl_tm = ''
+        PD = "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n"; FD = "\tVector3 facing;\n"
+        if pp == 'top': decl_top += PD
+        elif pp == 'tm': decl_tm += PD
+        else: end = PD + end
+        if fp == 'top': decl_top += FD
+        elif fp == 'tm': decl_tm += FD
+        elif fp == 'use': end = end.replace("\tMatrix3D::Rotate_Vector", FD + "\tMatrix3D::Rotate_Vector")
+        else: end = FD + end
+        subs = list(IX) + [(FCT2, TAILS['fcx']), (TM_, end)]
+        if decl_top: subs.append((TOP, TOP + decl_top))
+        if decl_tm: subs.append((TM, decl_tm + TM))
+        FORMS['p%s_f%s' % (pp, fp)] = v(*subs)
+
+# ===== s10 =====
+HYPOTHESIS = ('FO1 s10 (0x6F0D40): on fcx_tv (raw 4): the call / RObj forms for the facing push (every member store through operator[], position by Transform_Vector; left the facing push scheduled early) facing forms and copy-free X tails with tv; s7 header text follows: s5 best ix_pY_pZ_rY_rZ (Y/Z stores through Vector3::operator[], Subtract, pxl: raw 11) crossed with the X-tail forms (fc, pxl, bl, orig) and with / without Subtract (Subtract; raw 31; position row 2 and facing row 2 X first, facing matrix loaded first, push schedule) more layers / orders: s2 found Vector3::Subtract for direction flips position row 1 and facing rows 0-1 to the client term order (a later-copies shift); sweep layer counts / combos on direction, tm, rate, facing. Base s2: f_copy_float (frame, r1 exact, raw 40) leaves only r2: tm*point rows 1-2 and every '
+              'Rotate_Vector row take X first (client Z, Y, X; rate.Y / rate.Z loaded before the matrix). Night lever 3 + '
+              'tonight\'s extra-layer lever: definition order of point / rate members and declarations, real-API layers '
+              'on direction / tm / position (whole-body anchors)')
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+BODY = '''	Vector3 point;
+	Vector3 rate;
+	point.Y = radius * s;
+	point.Z = radius * c;
+	rate.Y = radius_rate * s + radius * c * spin;
+	rate.Z = radius_rate * c - radius * s * spin;
+	Vector3 direction = TargetPosition - SourcePosition;
+	rate.X = direction.Length();
+	point.X = rate.X * t;
+	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
+	Vector3 facing;
+	Matrix3D::Rotate_Vector(tm, rate, &facing);
+	RObj->Set_Transform(Unknown_82ECB0(facing, position));
+'''
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+FCT = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+FCB = BODY.replace(OLD, FCT)
+def v(*subs):
+    b = FCB
+    for a, n in subs:
+        assert a in b, a
+        b = b.replace(a, n)
+    return [(BODY, b)]
+PY = "\tpoint.Y = radius * s;\n"; PZ = "\tpoint.Z = radius * c;\n"
+RY = "\trate.Y = radius_rate * s + radius * c * spin;\n"; RZ = "\trate.Z = radius_rate * c - radius * s * spin;\n"
+DIR = "\tVector3 direction = TargetPosition - SourcePosition;\n"
+TM = "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n"
+POS = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n"
+SUB = "\tVector3 direction;\n\tVector3::Subtract(TargetPosition, SourcePosition, &direction);\n"
+TMR = "\tconst Matrix3D &tm = Unknown_82ECB0(direction, SourcePosition);\n"
+RVT = ("Matrix3D::Rotate_Vector(tm, rate, &facing)", "Matrix3D::Rotate_Vector(tm, Vector3(rate), &facing)")
+IX = [("\tpoint.Y = ", "\tpoint[1] = "), ("\tpoint.Z = ", "\tpoint[2] = "), ("\trate.Y = ", "\trate[1] = "), ("\trate.Z = ", "\trate[2] = ")]
+FCT2 = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+L = "\tfloat length = direction.Length();\n"
+TAILS = {
+ 'fcx': L + "\tpoint[0] = length * t;\n\tfloat l = length;\n\trate[0] = l;\n",
+ 'chain': "\tpoint[0] = (rate[0] = direction.Length()) * t;\n",
+ 'chain2': "\tpoint[0] = t * (rate[0] = direction.Length());\n",
+ 'tl': L + "\tpoint[0] = t * length;\n\trate[0] = length;\n",
+ 'rl': L + "\trate[0] = length;\n\tpoint[0] = t * length;\n",
+ 'rr': "\trate[0] = direction.Length();\n\tpoint[0] = t * rate[0];\n",
+}
+TM_ = "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n"
+ENDS = {
+ 'e0': TM_,
+ 'tv': "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'fe': "\tVector3 facing;\n\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'arg': "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, tm * point));\n",
+ 'tmr': TM_,
+ 'tr': "\tVector3 position = tm * point;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n",
+}
+TVP = "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tMatrix3D::Transform_Vector(tm, point, &position);\n"
+ENDS2 = {
+ 'tv': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvfe': "\tVector3 position;\t// NAME 3 agree qwen+sonnet\n\tVector3 facing;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvrvt': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, Vector3(rate), &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvfr': TVP + "\tVector3 facing = rate;\n\tMatrix3D::Rotate_Vector(tm, facing, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvtr': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D transform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n",
+ 'tvtmr': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+ 'tvsub': TVP + "\tVector3 facing;\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n",
+}
+END = ENDS2['tv']
+TOP = "\tVector3 point;\n\tVector3 rate;\n"
+CALL = "\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n"
+B = list(IX) + [(FCT2, TAILS['fcx']), (TM_, END)]
+FORMS = {
+ 'tv': v(*B),
+ 'robj': v(*(B + [(CALL, "\tRenderObjClass *robj = RObj;\n\trobj->Set_Transform(Unknown_82ECB0(facing, position));\n")])),
+ 'robj_top': v(*(B + [(CALL, "\trobj->Set_Transform(Unknown_82ECB0(facing, position));\n"), (TM, "\tRenderObjClass *robj = RObj;\n" + TM)])),
+ 'trtop': v(*(B + [(CALL, "\ttransform = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(transform);\n"), (TOP, TOP + "\tMatrix3D transform;\n")])),
+ 'cpos': v(*(B + [(CALL, "\tRObj->Set_Transform(Unknown_82ECB0(facing, Vector3(position)));\n")])),
+ 'fp': v(*(B + [("\tMatrix3D::Transform_Vector(tm, point, &position);\n", ""), (CALL, "\tMatrix3D::Transform_Vector(tm, point, &position);\n" + CALL), ("\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n", ""), ("\tMatrix3D::Transform_Vector(tm, point, &position);\n" + CALL, "\tMatrix3D::Transform_Vector(tm, point, &position);\n\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n" + CALL)])),
+}
+

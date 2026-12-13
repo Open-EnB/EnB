@@ -33,7 +33,7 @@ public:
 	void Unknown_5779D0();							// 0x5779D0
 	private: void Enable_Buttons(bool arg); public:					// 0x5760C0	// NAME 5 thunk probable [arg 1]; was Unknown_5760C0
 	void Unknown_576270();							// 0x576270
-	void Unknown_576360();							// 0x576360 (0x5779D0 calls it)
+	private: void Update_Skill_Info(); public: // 0x576360 (0x5779D0 calls it)  // NAME 5 thunk confirmed: the client's anchored thunk 0x414DD0; was Unknown_576360
 	void Unknown_5767F0();							// 0x5767F0 (0x5779D0 calls it)
 	void Update_Planet_Rotation();							// 0x576AC0 (Unknown_60: the planet and moons turned)	// NAME 3 agree qwen+sonnet; was Unknown_576AC0
 	void Unknown_575D50();							// 0x575D50
@@ -44,7 +44,7 @@ public:
 	void Unknown_576A60();							// 0x576A60 (Unknown_5779D0 inlines it)
 	void Unknown_576A80();							// 0x576A80
 	void Unknown_577D30();							// 0x577D30 (Unknown_60 inlines it)
-	private: void Setup_List_Slider(int count); public:					// 0x577E70 (Unknown_576360 inlines it: the skills' count)	// NAME 5 thunk confirmed [count 2]; was Unknown_577E70: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Setup_List_Slider(int count); public:					// 0x577E70 (Update_Skill_Info inlines it: the skills' count)	// NAME 5 thunk confirmed [count 2]; was Unknown_577E70: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
 	private: void Update_List_Slider(); public:							// 0x577EE0 (Unknown_60 inlines it)	// NAME 5 thunk confirmed; was Unknown_577EE0: Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Unknown_577F20();							// 0x577F20 (Unknown_60 inlines it)
 	void Unknown_Dialog(const char *name);			// inline (ui_class.cpp): the layer the constructor's four dialog calls go through (0x574710: _Grow out of line with no dead read)  // NAME 1: neutral (no client name; provisional placement: an inline of CharacterViewClass would do the same); NAME 1 [name]: 0x67C920's

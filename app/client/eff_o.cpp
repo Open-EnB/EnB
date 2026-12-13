@@ -875,7 +875,7 @@ void BinaryEffectClass::Unknown_6E9190()
 }
 
 // 0x6E9230
-SoundEffectClass::SoundEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :  // NAME 2 builder [client 2, id 1, start_time 2, duration 2, cycle_time 2]
+SoundEffectClass::SoundEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :  // NAME 2 builder [client 2, id 1, start_time 2, duration 2, cycle_time 2]
 	UnaryEffectClass(client, id, start_time, duration, cycle_time)
 {
 	Set_Flag(0x80, true);

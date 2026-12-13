@@ -33,15 +33,15 @@ public:
 
 	CameraManagerClass(SpaceClientClass *client);				// 0x798D20	// NAME 3 agree qwen+sonnet
 	~CameraManagerClass();								// 0x799220
-	void Do_Dock();								// 0x7992F0 (ACTION 7 for SpaceClientClass +0x13AC)  // NAME 5 thunk probable; was Unknown_7992F0
+	protected: void Do_Dock(); public:								// 0x7992F0 (ACTION 7 for SpaceClientClass +0x13AC)  // NAME 5 thunk probable; was Unknown_7992F0
 	void Unknown_7993E0();								// 0x7993E0 (ACTION 19 for SpaceClientClass +0x13BC)
 	void Unknown_7994D0();								// 0x7994D0 (ACTION 8 for SpaceClientClass +0x13B8)
-	void Do_Takeoff();								// 0x799590 (ACTION 27 for the avatar)  // NAME 5 thunk probable; was Unknown_799590
+	protected: void Do_Takeoff(); public:								// 0x799590 (ACTION 27 for the avatar)  // NAME 5 thunk probable; was Unknown_799590
 	void Unknown_799610(const Vector3 &pos, const Quaternion &rot);	// 0x799610 (eases Position / Orientation toward them)  // NAME 1 [pos, rot]: what they are
 	void Unknown_7998B0(int id);						// 0x7998B0 (pulls the camera in front of the object whose ID the controller gave)  // NAME 1 [id]: Find_Object's
 	bool Unknown_799DA0(int *new_state, int state);		// 0x799DA0  // NAME 3 agree qwen+sonnet [state, new_state]: its FAIL_IF / neutral
 	void Unknown_799E40();								// 0x799E40 (SpaceClientClass's Process_AI: the requests' state changes, the controller's placement, the camera)
-	void Unknown_79B2B0(int request);					// 0x79B2B0 (sets the request's bit in Requests)  // NAME 3 agree qwen+sonnet [request]: neutral
+	void Set_Bit(int request);					// 0x79B2B0 (sets the request's bit in Requests)  // NAME 5 thunk confirmed [request 2]: the client's anchored thunk 0x402392; was Unknown_79B2B0
 	bool Unknown_79B330(int request);					// 0x79B330 (tests and clears it)  // NAME 3 agree qwen+sonnet [request]: neutral
 	void Set_Heading(float heading); float Get_Heading();	// 0x79B370, 0x79B390  // NAME 3 agree qwen+sonnet: sclient.cpp's
 	void Set_Distance(float distance); float Get_Distance();	// 0x79B3B0, 0x79B3D0  // NAME 3 agree qwen+sonnet: sclient.cpp's
@@ -50,7 +50,7 @@ public:
 	void Set_Elevation_Offset(float offset); float Get_Elevation_Offset();	// 0x79B470, 0x79B490  // NAME 3 agree qwen+sonnet: sclient.cpp's
 	void Unknown_79B4B0(bool first_person); bool Unknown_79B4D0();	// 0x79B4B0, 0x79B4D0  // NAME 3 agree qwen+sonnet [first_person]; was first_mode: sclient.cpp's
 	bool Is_State_Allowed(int state);						// 0x79B4F0 (the option allowing the state)  // NAME 3 agree qwen+sonnet [state 3 agree]; was Unknown_79B4F0: neutral
-	bool Unknown_79B600();								// 0x79B600 (state 5, 6, 7 or 9)
+	bool Is_Camera_State_Valid();								// 0x79B600 (state 5, 6, 7 or 9)  // NAME 5 thunk confirmed: the client's anchored thunk 0x40E5F7; was Unknown_79B600
 	bool Unknown_79B630();								// 0x79B630 (state 6)
 	bool Unknown_79B650();								// 0x79B650 (state 3)
 	bool Unknown_79B670();								// 0x79B670 (state 1)

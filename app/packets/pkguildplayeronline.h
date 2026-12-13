@@ -230,7 +230,7 @@ public:
 class GuildRankNamesGuildPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	GuildRankNamesGuildPacket(__int64 player_id, const std::vector<GuildRankNameStruct> &ranks);	// 0x892340  // NAME 1 [player_id, ranks]: the members'
+	GuildRankNamesGuildPacket(__int64 player_id, const std::vector<RankNamesStruct> &ranks);	// 0x892340  // NAME 1 [player_id, ranks]: the members'
 	GuildRankNamesGuildPacket(PacketClass *raw);	// 0x892670
 	virtual PacketClass *Encode();	// +0x04 0x8928E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869210 (clientstub.cpp)
@@ -240,7 +240,7 @@ public:
 	void Add_Rank_Name(const std::string &name, int rank);	// 0x892AE0  // NAME 5 thunk probable [name 2, rank 2] ; was Add
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
-	std::vector<GuildRankNameStruct> Ranks;	// +0x18 (a network-order count, then name and rank each)  // NAME 3 agree qwen+sonnet: as GuildRankNamesSectorPacket's
+	std::vector<RankNamesStruct> Ranks;	// +0x18 (a network-order count, then name and rank each)  // NAME 3 agree qwen+sonnet: as GuildRankNamesSectorPacket's
 };
 
 // opcode 214 (0x00D6, ?): vtable 0xB0AC74, constructor 0x892180, 0x18 bytes

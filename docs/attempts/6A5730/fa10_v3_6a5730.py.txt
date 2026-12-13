@@ -1,0 +1,25 @@
+HYPOTHESIS = 'FA10 (0x6A5730): an extra inline layer around the text / the string construction (cpudetect: SystemTime() over SystemTime.Get() flipped one operand order)'
+FILE = 'app/client/skill_data_peek.cpp'
+SYMBOL = 'SkillDataPeekClass::Get_Affiliations'
+ADDRESS = 0x6A5730
+H = 'app/shared/auxdata/delta_string.h'
+OLD = "return(std::string(((DeltaString *)d)->Get()));"
+GET = "\tconst char *Get() const { return String; }"
+def f(new, hdr=None):
+    r = [(FILE, OLD, new)]
+    if hdr:
+        r.append((H, GET, GET + "\n" + hdr))
+    return r
+FORMS = {
+    'opcc': f("return(std::string(*(DeltaString *)d));", "\toperator const char *() const { return Get(); }"),
+    'opcc_s': f("return(std::string(*(DeltaString *)d));", "\toperator const char *() const { return String; }"),
+    'opcall': f("return(std::string((*(DeltaString *)d)()));", "\tconst char *operator()() const { return Get(); }"),
+    'getstr': f("return(((DeltaString *)d)->Get_String());", "\tstd::string Get_String() const { return std::string(Get()); }"),
+    'getstr2': f("return(((DeltaString *)d)->Get_String());", "\tstd::string Get_String() const { return Get(); }"),
+    'ref': f("{ const DeltaString &ds = *(DeltaString *)d; return(std::string(ds.Get())); }"),
+    'sc': f("return(std::string(static_cast<DeltaString *>(d)->Get()));"),
+    'strlen': f("{ const char *p = ((DeltaString *)d)->Get(); return(std::string(p, strlen(p))); }"),
+    'traits': f("{ const char *p = ((DeltaString *)d)->Get(); return(std::string(p, std::char_traits<char>::length(p))); }"),
+    'noparen': f("return std::string(((DeltaString *)d)->Get());"),
+    'implicit': f("return(((DeltaString *)d)->Get());"),
+}

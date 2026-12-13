@@ -82,7 +82,7 @@ void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 {
 	Unknown0C->Update_Camera(pos, rot);
 	if (Client->CurrentTime - Unknown10 > 4000) {
-		Client->CameraManager->Unknown_79B2B0(9);
+		Client->CameraManager->Set_Bit(9);
 		*mode = 2;
 		return;
 	}

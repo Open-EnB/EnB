@@ -15,7 +15,7 @@
 #ifndef SOUND_MANAGER_H  // NAME 2 builder [sound_manager.h]: beside the client's sound_manager.cpp
 #define SOUND_MANAGER_H
 
-#include <deque>
+#include <queue>
 
 class AudibleSoundClass;
 class SoundManagerClass;
@@ -24,10 +24,10 @@ extern SoundManagerClass *TheSoundManager;	// 0xBE82A4 (sound_manager.cpp)  // N
 #define NUM_CHANNELS	16	// the asserts' name; the constructor's array counts
 
 // A queued sound (4 bytes, new'd by 0x75AE30): its name, nstrdup'd
-struct SoundManagerQueueEntryStruct  // NAME 1: neutral (D10)
-{
-	SoundManagerQueueEntryStruct(const char *name);									// 0x75AAB0 (uncalled; inlined in 0x75AE30)
-	~SoundManagerQueueEntryStruct();												// 0x75AAE0 (uncalled; inlined in 0x75AC50 / 0x75AB70)
+class SoundInfoClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 6 of 6 slots as a class (dictionary, 1.8e6 names), 7e-11 expected false; was SoundManagerQueueEntryStruct
+{ public:
+	SoundInfoClass(const char *name);									// 0x75AAB0 (uncalled; inlined in 0x75AE30)  // NAME 2 builder [name 2]
+	~SoundInfoClass();												// 0x75AAE0 (uncalled; inlined in 0x75AC50 / 0x75AB70)  // NAME 2 builder
 
 	char *Name;																		// +0x00  // NAME 2: what 0x75AE30 stores (nstrdup of its name)
 };
@@ -44,7 +44,7 @@ public:
 	void Stop_Sound(int channel);												// 0x75B2B0  // NAME 5 thunk probable [channel 2] ; was Unknown_75B2B0
 	void Unknown_75B320();															// 0x75B320
 
-	std::deque<SoundManagerQueueEntryStruct *> Queues[NUM_CHANNELS];				// +0x000 (0x30 bytes each; 0x75AB50 / 0x75AB70)  // NAME 2: what they hold
+	std::queue<SoundInfoClass *> Queues[NUM_CHANNELS];				// +0x000 (0x30 bytes each; 0x75AB50 / 0x75AB70: queue's closure and implicit destructor)  // NAME 2 builder: what they hold
 	AudibleSoundClass *Sounds[NUM_CHANNELS];										// +0x300 (Play_2D_Sound's, 0x75B0D0)  // NAME 2: what they hold
 };
 

@@ -811,7 +811,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 		int g = 0;
 		Connection->Get_Stats(&a, &b, &c, &d, &e, &f, &g);
 		bool lagging = false; if (g > 15) lagging = true;
-		if (lagging != ChatPanel->Unknown_56BA80()) {
+		if (lagging != ChatPanel->Is_Focused()) {
 			ChatPanel->Set_Lag_Flag(lagging);
 		}
 	}
@@ -1215,10 +1215,10 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 
 	// the third list's records against the main view's camera position: those that refuse go
 	Vector3 position = (MainView->Unknown_7C())->Get_Position();	// NAME 2 builder: the main view camera's position
-	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
+	HashNodeClass<InfluenceRegionClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
 	while (rnode && rnode->Next()) {
-		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();	// NAME 2 builder
-		Unknown86CRecordClass *record = rnode->Get_Record();	// NAME 2 builder
+		HashNodeClass<InfluenceRegionClass *> *next = rnode->Next();	// NAME 2 builder
+		InfluenceRegionClass *record = rnode->Get_Record();	// NAME 2 builder
 		if (!record->Unknown_08(position)) {
 			InfluenceList.Remove(rnode);
 			delete record;
@@ -2329,7 +2329,7 @@ void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (s
 {
 	TheDX8MeshRenderer.Invalidate();
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
-	CameraManager->Unknown_79B2B0(true);
+	CameraManager->Set_Bit(true);
 	while (node && node->Next()) {
 		HashNodeClass<ClientObjectClass *> *next = node->Next();	// NAME 2 builder
 		ClientObjectClass *object = node->Get_Record();	// NAME 2 builder
@@ -2345,10 +2345,10 @@ void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (s
 		Unknown_6E6A90(effect);
 		enode = next;
 	}
-	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
+	HashNodeClass<InfluenceRegionClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
 	while (rnode && rnode->Next()) {
-		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();	// NAME 2 builder
-		Unknown86CRecordClass *record = rnode->Get_Record();	// NAME 2 builder
+		HashNodeClass<InfluenceRegionClass *> *next = rnode->Next();	// NAME 2 builder
+		InfluenceRegionClass *record = rnode->Get_Record();	// NAME 2 builder
 		InfluenceList.Remove(rnode);
 		delete record;
 		rnode = next;
@@ -3555,7 +3555,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/art name") == 0 && (ship = Get_Ship()) != NULL) {
 		std::string name;	// NAME 2 builder
 		ship->Get_Display_Name(name);
-		RadarSystemClass *radar;	// NAME 2 builder
+		RadarSystem *radar;	// NAME 2 builder
 		if (strstr(name.c_str(), "[DEV]") && MainView && (radar = MainView->Radar) != NULL) {
 			radar->ShowObjectNames = !radar->ShowObjectNames;
 			if (radar->ShowObjectNames) {
@@ -5435,7 +5435,7 @@ void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 }
 
 // 0x751850 (cpacket.cpp: GUILD_RANK_NAMES_SECTOR 211): the guild window's rank names, as 0x7517E0
-void SpaceClientClass::Unknown_751850(std::vector<GuildRankNameStruct> &ranks)
+void SpaceClientClass::Unknown_751850(std::vector<RankNamesStruct> &ranks)	// NAME 1 neutral: the placeholder kept (IM8 renamed only its type)
 {
 	if (ChatPanel) {
 		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder

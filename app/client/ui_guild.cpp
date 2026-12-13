@@ -609,7 +609,7 @@ void GuildInterface::Set_Rank_Rights(int rights, int unknown1, int unknown2, int
 }
 
 // 0x81C630 (sclient.cpp 0x751850: GUILD_RANK_NAMES_SECTOR 211's rank names; vector::operator= inline)
-void GuildInterface::Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks)
+void GuildInterface::Set_Rank_Names(std::vector<RankNamesStruct> &ranks)
 {
 	RankNames = ranks;
 	Enable_Buttons(true);

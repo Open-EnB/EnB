@@ -14,11 +14,11 @@ PersonalityClass::PersonalityClass() { Moods = NULL; Name = NULL; BAnims = NULL;
 // The Text member is destroyed after this body (the client inlines its destructor).
 PersonalityClass::~PersonalityClass()
 {
-	Unknown_78F9F0();
+	Release();
 }
 
 // 0x78F9F0
-void PersonalityClass::Unknown_78F9F0()
+void PersonalityClass::Release()
 {
 	if (Name) {
 		delete [] Name;
@@ -35,7 +35,7 @@ void PersonalityClass::Unknown_78F9F0()
 }
 
 // 0x78FBB0
-int PersonalityClass::Get_Mood(const char *name)  // NAME 5 thunk probable [name 2]
+int PersonalityClass::Get_Mood(const char *name) const  // NAME 5 thunk probable [name 2]
 {
 	for (int i = 0; i < 4; i++) {
 		if (_stricmp(name, Moods[i].MoodName) == 0) {
@@ -172,7 +172,7 @@ PersonalityClass *PersonalityEntry::Get_Data()
 		if (Data == NULL) {
 			Data = new PersonalityClass;
 		} else {
-			Data->Unknown_78F9F0();
+			Data->Release();
 		}
 		if (!Data->Load_Data(Filename) && !Data->Load_Data("personalities\\Personality00.ini")) {
 			delete Data;

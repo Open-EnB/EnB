@@ -157,6 +157,10 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
 - A pad sweep is good only for the co.cpp / sclient.cpp source it measured: a later landing that edits co.cpp can move
   co's window (57..59 became 2..4 after one function's rework). Sweep after the last landing that touches either file,
   or sweep again after it.
+- **Measure the handoff figures alone on the host:** a main-tree build that runs beside another host compile (a
+  checker's) can hit a VC6 internal compiler error (C1001) that build.py still counts as "0 failed" (the object is
+  simply missing): the link then refuses unresolved symbols of a sound head. grep the build's cl*.log for C1001,
+  rebuild alone and measure again.
 - Also at the drain, on a fresh build of the final head (the checker's worktree): `python tools/re/budgetdev.py scan`
   then `nearmiss` (the register, committed), and `python tools/re/unwind.py audit --named --by-lib` (the unwind-map
   differences per library: log the count; a new difference is a §4 item).
@@ -474,6 +478,11 @@ Gemini 3.8 Flash (high) through the Antigravity CLI runs on the user's Google su
   `bash.exe -lc` with the whole command as one quoted argument (`'"cd /c/... && RUN_DIR=... sh tools/agy/launch.sh ID
   MODEL 100m"'`): unquoted, the shell starts and does nothing. Read a finished builder's report with
   `.work/coord/agy_report.py RUN_DIR ID`. A stream's final `status: ERROR` with a complete report is not a failure.
+- **agy's Claude / GPT bucket (Opus through agy) burns far faster than Gemini's:** two Opus builders took 44 points of
+  its 5-hour window in 20 minutes and its whole week in about two windows. A builder cut off at the quota hands back
+  without a report and can leave uncommitted rows or edits: read `git log run..wt/ID` and `git status` in its
+  worktree, commit its attempts rows yourself, save an unverified source diff under the run folder and remove the
+  worktree, release its claims.
 - **A 429** (`RESOURCE_EXHAUSTED`, "Individual quota reached", with a reset time) in a stream stops agy launches until the
   reset. Quotas are per model: Flash only (Opus through agy ran out in one short item).
 - **A hung shell background task holds an agy builder to its print timeout** (a grep left running kept one for over an hour; exit 3): its committed work survives, so read its branch and report before declaring the item lost; with the stream silent for hours and its commits already final, read `git log run..wt/ID` before waiting on the timeout, land the commits and stop its `agy.exe` (the process you started); briefs say to run long commands in the foreground with a timeout.

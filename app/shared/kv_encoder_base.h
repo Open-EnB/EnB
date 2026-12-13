@@ -27,13 +27,13 @@ class KVStringAccessorClass;
 
 // (D104: the login objects' accessor; aux_roots.cpp's symbol pad keeps its constructors in place, workflow.md 3.3)
 // A pair's accessor over a member (the character slot's: vtables 0xB0C594 quad, 0xB0C5CC long)
-template<class T> class KVPointerAccessorClass : public KVAccessorClass<T>	// NAME 3 agree qwen+sonnet: what it does
+template<class T> class KVAccessorImplClass : public KVAccessorClass<T>	// NAME 5 thunk probable; was KVPointerAccessorClass
 {
 public:
-	KVPointerAccessorClass(T *value) : Value(value) {}
-	virtual const T &Get() { return *Value; }
+	KVAccessorImplClass(T *value) : Value(value) {}  // NAME 5 thunk probable [value 2]: the class's name
+	virtual const T &Get() const { return *Value; }  // NAME 5 thunk confirmed: lands as const
 	virtual void Set(const T &value) { *Value = value; }
-	virtual KVAccessorClass<T> *Clone() const { return new KVPointerAccessorClass<T>(Value); }
+	virtual KVAccessorClass<T> *Clone() const { return new KVAccessorImplClass<T>(Value); }  // NAME 5 thunk confirmed: lands
 
 	T *Value;
 };
@@ -97,7 +97,7 @@ public:
 		bool odd;
 		Unknown_Test(mask, even, odd);
 		if (even || odd) {
-			List->Add(new KVPairTemplateClass<T>(Make_Key(name), new KVPointerAccessorClass<T>(value), even, odd));
+			List->Add(new KVPairTemplateClass<T>(Make_Key(name), new KVAccessorImplClass<T>(value), even, odd));
 		}
 	}
 

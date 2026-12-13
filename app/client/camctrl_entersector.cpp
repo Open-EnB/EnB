@@ -44,7 +44,7 @@ void EnterSectorCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot,
 {
 	Unknown0C->Update_Camera(pos, rot);
 	if (Client->CurrentTime - Unknown10 > 5000) {
-		Client->CameraManager->Unknown_79B2B0(7);
+		Client->CameraManager->Set_Bit(7);
 		*mode = 2;
 		return;
 	}

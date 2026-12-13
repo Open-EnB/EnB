@@ -180,7 +180,7 @@ void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v
 	MidHeight = (highest + lowest) * 0.5f;
 }
 
-LandPatchRecordClass::LandPatchRecordClass(void) :	// NAME 2 builder
+DecorationStruct::DecorationStruct(void) :	// NAME 2 builder
 	TreeVertexCount(0),
 	TreeIndexCount(0),
 	ShadowVertexCount(0),
@@ -193,7 +193,7 @@ LandPatchRecordClass::LandPatchRecordClass(void) :	// NAME 2 builder
 // The client releases the four pointers in the body, then again as members (0x4749D0); the land's destructor keeps
 // the client's EH states without an auto_inline pragma here (BD1, 2026-11-30; nor does the patch's above)
 
-LandPatchRecordClass::~LandPatchRecordClass(void)
+DecorationStruct::~DecorationStruct(void)
 {
 	TreeVertexBuffer = NULL;
 	TreeIndexBuffer = NULL;
@@ -654,12 +654,12 @@ void LandClass::Save_Decorations(std::vector<std::string> &names, std::vector<La
 }
 
 // NAME 2: a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block
-struct DecorationVertexStruct	// NAME 3 agree qwen+sonnet; was LandDecorationVertexStruct
-{
-	float						Position[3];
-	float						Normal[3];
-	float						UV[2];
-};
+// The decorations' vertices are ww3d2's VertexFormatXYZNUV1 (dx8fvf.h): the thunk order spells their vector
+// instances with it (4 of 4 off slots land, a dictionary search over 1.8e6 names, 8e-8 expected false; IM8);
+// was DecorationVertexStruct { float Position[3]; float Normal[3]; float UV[2]; }, the same layout. Its fields
+// are written by index from the first of each triple / pair, as the arrays were: a member-by-member form moves
+// vector<unsigned short>::_Destroy out of line (one more thunk, the app region 16 bytes on).
+
 
 // Taking the cosine before the sine (0x47A06A, 0x47A099) and passing both to Rotate_Z keeps the client's inlined vector cleanup and push_back's instance order.
 // 0x479D00. The names pushed as names.push_back(name) (the string built by the implicit conversion: the client re-leas
@@ -744,7 +744,7 @@ static RenderObjClass *Find_Decoration_Mesh(RenderObjClass *robj, bool tree)	// 
 // Each index read into its own unsigned short before its maximum (the client loads tri.J / tri.K into di before the previous
 // maximum's ftol); the triangle through a reference, the two returns, `polys && points`, the plain normals / uv tests and the
 // uncast pushed sums give the client's inlining of the third push_back (attempts.csv 0x47C6A0)
-static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<DecorationVertexStruct> &vertices,
+static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<VertexFormatXYZNUV1> &vertices,	// NAME 2 builder [mesh 2, vertices 2]: after what it does
 	std::vector<unsigned short> &indices, unsigned short base, const Matrix3D &tm, float scale)	// NAME 2: after what it does
 {
 	unsigned short largest = 0;
@@ -759,23 +759,23 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<D
 		int poly_count = model->Get_Polygon_Count();
 		for (i = 0; i < vertex_count; i++) {
 			Vector3 pos = tm * (scale * points[i]);
-			DecorationVertexStruct vertex;
-			vertex.Position[0] = pos.X;
-			vertex.Position[1] = pos.Y;
-			vertex.Position[2] = pos.Z;
+			VertexFormatXYZNUV1 vertex;	// NAME 2 builder
+			(&vertex.x)[0] = pos.X;
+			(&vertex.x)[1] = pos.Y;
+			(&vertex.x)[2] = pos.Z;
 			Vector3 normal(0.0f, 0.0f, 0.0f);
 			if (normals) {
 				normal = tm.Rotate_Vector(normals[i]);
 			}
-			vertex.Normal[0] = normal.X;
-			vertex.Normal[1] = normal.Y;
-			vertex.Normal[2] = normal.Z;
+			(&vertex.nx)[0] = normal.X;
+			(&vertex.nx)[1] = normal.Y;
+			(&vertex.nx)[2] = normal.Z;
 			Vector2 tex(0.0f, 0.0f);
 			if (uv) {
 				tex = uv[i];
 			}
-			vertex.UV[0] = tex.X;
-			vertex.UV[1] = tex.Y;
+			(&vertex.u1)[0] = tex.X;
+			(&vertex.u1)[1] = tex.Y;
 			vertices.push_back(vertex);
 		}
 		for (i = 0; i < poly_count; i++) {
@@ -899,9 +899,9 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		}
 		HasTrees = has_trees;
 		HasShadows = has_shadows;
-		std::vector<DecorationVertexStruct> *tree_vertices = new std::vector<DecorationVertexStruct>[PatchCount];
+		std::vector<VertexFormatXYZNUV1> *tree_vertices = new std::vector<VertexFormatXYZNUV1>[PatchCount];	// NAME 2 builder
 		std::vector<unsigned short> *tree_indices = new std::vector<unsigned short>[PatchCount];
-		std::vector<DecorationVertexStruct> *shadow_vertices = new std::vector<DecorationVertexStruct>[PatchCount];
+		std::vector<VertexFormatXYZNUV1> *shadow_vertices = new std::vector<VertexFormatXYZNUV1>[PatchCount];	// NAME 2 builder
 		std::vector<unsigned short> *shadow_indices = new std::vector<unsigned short>[PatchCount];
 		unsigned short *tree_counts = new unsigned short[PatchCount];
 		unsigned short *shadow_counts = new unsigned short[PatchCount];
@@ -966,7 +966,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		for (i = 0; i < PatchCount; i++) {
 			int nv = tree_vertices[i].size();	// NAME 2 builder: vertex count for this patch
 			int ni = tree_indices[i].size();	// NAME 2 builder: index count for this patch
-			LandPatchRecordClass *&records = PatchRecords;	// NAME 2 builder: patch records receiving the mesh buffers
+			DecorationStruct *&records = PatchRecords;	// NAME 2 builder: patch records receiving the mesh buffers
 			if (nv > 0) {
 				records[i].TreeVertexCount = nv;
 				records[i].TreeIndexCount = ni;
@@ -974,7 +974,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 				records[i].TreeIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
 				{
 					VertexBufferClass::WriteLockClass lock(records[i].TreeVertexBuffer.Peek());	// NAME 2 builder: locks the tree vertex buffer for writing
-					DecorationVertexStruct *out = (DecorationVertexStruct *)lock.Get_Vertex_Array();
+					VertexFormatXYZNUV1 *out = (VertexFormatXYZNUV1 *)lock.Get_Vertex_Array();	// NAME 2 builder
 					for (int v = 0; v < nv; v++) {
 						out[v] = tree_vertices[i][v];
 					}
@@ -1001,7 +1001,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 				records[i].ShadowIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
 				{
 					VertexBufferClass::WriteLockClass lock(records[i].ShadowVertexBuffer.Peek());	// NAME 2 builder: locks the shadow vertex buffer for writing
-					DecorationVertexStruct *out = (DecorationVertexStruct *)lock.Get_Vertex_Array();
+					VertexFormatXYZNUV1 *out = (VertexFormatXYZNUV1 *)lock.Get_Vertex_Array();	// NAME 2 builder
 					for (int v = 0; v < nv; v++) {
 						out[v] = shadow_vertices[i][v];
 					}

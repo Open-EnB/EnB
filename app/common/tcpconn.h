@@ -44,7 +44,7 @@ public:
 	virtual int Transport_Write(const void *data, int len);			// +0x34 0x829A30: RC4, then TCPCon::write
 	virtual int Transport_Read(void *buffer, int len);				// +0x38 0x829BC0: TCPCon::read, then RC4
 
-	bool Connect_Nonblocking();												// 0x8290A0: Connect without waiting  // NAME 5 thunk probable; was Try_Connect
+	private: bool Connect_Nonblocking(); public:												// 0x8290A0: Connect without waiting  // NAME 5 thunk probable; was Try_Connect
 	bool Key_Exchange(bool wait, int *error);						// 0x829180: the RSA exchange, 'CONNECT RSA EXCH FAILED: %d : %d'  // NAME 2: what it does
 	void Close_Connection();										// 0x829A10: Close through the vtable (uncalled)  // NAME 2 builder; was Close: the virtual +0x1C is Close on the thunk order; 210 candidate names for this slot missed
 	void Set_Name_Unknown();										// 0x829E00 (no caller): Name = "unknown"  // NAME 1: what it does

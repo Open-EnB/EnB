@@ -25,7 +25,7 @@ public:
 	void Unknown_560BC0(const BuffDataClass &info, int slot);	// 0x560BC0 (the slot's gadget updated)  // NAME 1 [info]: neutral; NAME 2 builder [slot]: the asserts' 'BuffTable[slot]'
 	void Add_Buff(const char *type, const BuffDataClass &info, int slot);	// 0x560D20 (the slot's gadget made: 'buff%02d')  // NAME 3 agree qwen+sonnet [type 1 neutral, info 1 neutral, slot 2 builder]; was Unknown_560D20: neutral / the asserts'
 	private: void Remove_Buff(int slot); public:						// 0x560FA0 (the slot's gadget taken off; inlined into the others)  // NAME 5 thunk probable [slot 2]: the asserts'
-	void Play_Buff_Sound(bool good);					// 0x561B40 (click1c.wav for a good buff, else cost.wav; inlined into the others)  // NAME 3 agree qwen+sonnet [good 1 neutral]; was Unknown_561B40: what it tells (BuffInfoClass::IsGoodBuff)
+	private: void Play_Buff_Sound(bool good); public:					// 0x561B40 (click1c.wav for a good buff, else cost.wav; inlined into the others)  // NAME 3 agree qwen+sonnet [good 1 neutral]; was Unknown_561B40: what it tells (BuffInfoClass::IsGoodBuff)
 	void Update_Buffs();								// 0x561030 (the ship's BuffArray to the slots; 'frame' hidden without buffs)	// NAME 3 agree qwen+sonnet; was Unknown_561030
 
 	int IsShown;										// +0xAC: 1 while slot +0x58 has run (slot +0x5C clears it)	// NAME 3 agree qwen+sonnet; was UnknownAC

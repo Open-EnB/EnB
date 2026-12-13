@@ -134,8 +134,8 @@ void ExperienceGaugeClass::Set_Value_Clamped(float value)  // NAME 2 builder [va
 
 
 // @0x58C450  (Parent through the plain base first; the bars' flag and the parent's view and gadgets through their inline accessors: GenericNode() goes out of line as the client's)
-ExperienceDisplayClass::ExperienceDisplayClass(RenderObjClass *mesh, InterfaceMemberClass *parent) :  // NAME 2 builder
-	UnknownExperienceParentClass(parent),
+ExperienceDisplayClass::ExperienceDisplayClass(RenderObjClass *mesh, InterfaceMemberClass &parent) :  // NAME 2 builder
+	UnknownExperienceParentClass(&parent),
 	CombatBar(NULL),
 	TradeBar(NULL),
 	ExploreBar(NULL)
