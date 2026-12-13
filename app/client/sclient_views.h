@@ -92,7 +92,7 @@ class AvatarClass;	// avatar.h: the values of SpaceClientClass +0x1394 (0x77B870
 
 
 class AvatarDescriptionClass;				// avatar_desc.h
-struct GuildRankNameStruct;			// pkguildranknamesrequestclient.h
+struct RankNamesStruct;			// pkguildranknamesrequestclient.h
 
 // verbmanager.h's verb manager (0x14 bytes): SpaceClientClass::Init creates it, the verb packets update it
 // (blank lines: the class moved to verbmanager.h, the lines below keep their numbers)

@@ -157,13 +157,13 @@ public:
 	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
 };
 
-#include "guild_rank_name.h"	// GuildRankNameStruct
+#include "guild_rank_name.h"	// RankNamesStruct
 
 // opcode 211 (0x00D3, GUILD_RANK_NAMES_SECTOR): vtable 0xB0AA04, constructor 0x88DE10, 0x1C bytes
 class GuildRankNamesSectorPacket : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}'
 {
 public:
-	GuildRankNamesSectorPacket(const std::vector<GuildRankNameStruct> &ranks);	// 0x88DA60  // NAME 3 agree qwen+sonnet [ranks 3 agree]: its field
+	GuildRankNamesSectorPacket(const std::vector<RankNamesStruct> &ranks);	// 0x88DA60  // NAME 3 agree qwen+sonnet [ranks 3 agree]: its field
 	GuildRankNamesSectorPacket(PacketClass *raw);	// 0x88DE10
 	virtual PacketClass *Encode();	// +0x04 0x88E080  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73EE20 (cpacket.cpp)
@@ -172,7 +172,7 @@ public:
 
 	void Add_Rank_Name(const std::string &name, int rank);	// 0x88E250  // NAME 5 thunk probable [name 2, rank 2] ; was Add
 
-	std::vector<GuildRankNameStruct> Ranks;	// +0x0C (a network-order count, then name and rank each)  // NAME 3 agree qwen+sonnet: what it holds
+	std::vector<RankNamesStruct> Ranks;	// +0x0C (a network-order count, then name and rank each)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // opcode 216 (0x00D8, ?): vtable 0xB0AA34, constructor 0x88E580, 0x2C bytes

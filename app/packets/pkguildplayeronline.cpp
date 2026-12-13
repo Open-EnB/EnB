@@ -486,7 +486,7 @@ int GuildRankNamesRequestSectorPacket::Get_Debug_String(char *buffer, int len)  
 	return(_snprintf(buffer, len, "GuildRankNamesRequestSector {PlayerID=%s}", Unknown_8B44E0(PlayerID, id)));
 }
 
-GuildRankNamesGuildPacket::GuildRankNamesGuildPacket(__int64 player_id, const std::vector<GuildRankNameStruct> &ranks) :
+GuildRankNamesGuildPacket::GuildRankNamesGuildPacket(__int64 player_id, const std::vector<RankNamesStruct> &ranks) :
 	PlayerID(player_id),
 	Ranks(ranks)
 {
@@ -512,7 +512,7 @@ PacketClass *GuildRankNamesGuildPacket::Encode()
 	raw->Add_Data(PlayerID);
 	int count = Ranks.size();
 	raw->Add_Data(count);
-	for (std::vector<GuildRankNameStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
+	for (std::vector<RankNamesStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
 		raw->Add_String(it->Name.c_str());
 		raw->Add_Data(it->Rank);
 	}
@@ -522,7 +522,7 @@ PacketClass *GuildRankNamesGuildPacket::Encode()
 int GuildRankNamesGuildPacket::Get_Data_Size()
 {
 	int size = sizeof(PlayerID) + sizeof(int);
-	for (std::vector<GuildRankNameStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
+	for (std::vector<RankNamesStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
 		size += sizeof(it->Rank) + PacketClass::Get_Size(it->Name.c_str());
 	}
 	return(size);
@@ -536,7 +536,7 @@ int GuildRankNamesGuildPacket::Get_Debug_String(char *buffer, int len)  // NAME 
 
 void GuildRankNamesGuildPacket::Add_Rank_Name(const std::string &name, int rank)  // NAME 5 thunk probable [name 2, rank 2]
 {
-	GuildRankNameStruct entry;
+	RankNamesStruct entry;
 	entry.Name = name;
 	entry.Rank = rank;
 	Ranks.push_back(entry);
