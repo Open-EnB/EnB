@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5031 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5979 | 25 |
-| 2 | one namer's description of what it is or does | 14560 | 2924 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16047 | 4143 |
+| 2 | one namer's description of what it is or does | 14563 | 2924 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16048 | 4143 |
 
 ## For review (score 3 and below)
 
@@ -14656,6 +14656,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, auxdata.cpp's stem and the clock it declares |
 | 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:20` | neutral: a description in unknown_4be9d0.h, no client name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:69` | untagged neutral name |
+| 1 | `i` | `app/shared/avatar_desc.cpp:199` | neutral: a loop index |
 | 1 | `Unknown_PacketDataClass` | `app/shared/avatar_desc.h:70` | untagged neutral name |
 | 1 | `convert` | `app/shared/avatar_desc.h:92` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:109` | untagged neutral name |
@@ -16151,6 +16152,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `VectorINIClass` | `app/audio/sound_ini.h:14` | builder: parameter of file |
 | 2 | `ini` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
 | 2 | `section` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `name` | `app/audio/soundlib.cpp:179` | builder: the section name, upper-cased |
 | 2 | `filename` | `app/audio/soundlib.cpp:241` | builder: parameter of SoundDefinition::SoundDefinition |
 | 2 | `SoundDefinition::Create_Sound` | `app/audio/soundlib.cpp:302` | builder |
 | 2 | `mode` | `app/audio/soundlib.cpp:302` | builder: parameter of SoundDefinition::Create_Sound |
@@ -30017,6 +30019,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `angle` | `app/shared/unknown_46c730.cpp:694` | builder |
 | 2 | `area` | `app/shared/unknown_46c730.cpp:696` | builder |
 | 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:729` | 0x46F167 stores X from a by-value spacing vector for the terrain normal builder. |
+| 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:730` | builder: copies the field's spacing vector by value |
+| 2 | `field` | `app/shared/unknown_46c730.cpp:730` | builder: parameter of Land_Copy_Spacing |
 | 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:947` | builder |
 | 2 | `Corner_Horizon_Scale` | `app/shared/unknown_46c730.cpp:956` | builder |
 | 2 | `scale` | `app/shared/unknown_46c730.cpp:958` | builder |
