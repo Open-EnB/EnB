@@ -199,3 +199,4 @@ void CategoryColumnClass::Unknown_5B7880()
 **	JD (2026-11-15): the destructor clears Unknown14[i] inside its NULL test (the client's je at +0x23 skips the
 **	store; REF_PTR_RELEASE stores unconditionally), on one line to keep the asserts' lines.
 */
+static int Unknown_BE5C4C[13];  // NAME 1 [Unknown_BE5C4C]: unreferenced; client 0xBE5C4C in ui_manu_util.obj's .bss slot 0xBE5C48-0xBE5C8C (S 55-57). PLACEMENT: provisional (D137): ui_manu_util, unknown_5b7ab0, ui_mesh or ui_mesh_interface (the objects before ui_mfd) could own it

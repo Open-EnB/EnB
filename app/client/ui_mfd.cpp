@@ -1021,3 +1021,4 @@ void TargetMFDInterface::Unknown_90()  // NAME 1 neutral
 **	0x5BF1D0 / 0x5BF280, the COMDATs that follow 0x5BE4F0-0x5BEE60: a second object's functions could not sit before the
 **	first object's COMDATs, so the two subclasses are this file's. Blank lines keep the asserts on their client lines.
 */
+static int Unknown_BE5C90[2];  // NAME 1 [Unknown_BE5C90]: unreferenced; client 0xBE5C90 in ui_mfd.obj's .bss slot 0xBE5C8C-0xBE5C9C (S 11-14). PLACEMENT: provisional (D137): ui_mfd is the only object before ui_mfd_extended_context
