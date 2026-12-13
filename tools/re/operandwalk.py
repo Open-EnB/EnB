@@ -10,7 +10,9 @@ library region. Each unequal byte gets one class:
                    its file-backed bytes); `level` = our dword - the client's
   rel32 <region>   inside the rel32 of a call / jmp / jcc decoded from the containing function's start
   moved            any byte in a client function whose bytes our map gives to another function, or to the same one at
-                   another start: the function sits elsewhere in its object (any class: its operands move with it)
+                   another start, when one of the two sits at another address on the other side: the function is
+                   emitted elsewhere in its object (any class: its operands move with it). A function one side lacks
+                   (no client symbol at its start) stays `code`
   code             a client fixup our image lacks, or any other byte of a decoded instruction (an immediate, a displacement, an opcode: a body that is
                    not exact, or a fixup we lack)
   fill             outside every decoded instruction (alignment fill, data in code without a fixup)
@@ -189,11 +191,17 @@ def split_moved(rows, client_functions, our_map):
     ck = [v for v, _ in cf]
     om = sorted((v, n) for v, n, _ in our_map)
     ok = [v for v, _ in om]
+    cat, oat = {}, {}
+    for v, n in cf:
+        cat.setdefault(n, v)
+    for v, n in om:
+        oat.setdefault(n, v)
     out = []
     for va, n, cls, tc, level in rows:
         i = bisect.bisect_right(ck, va) - 1
         j = bisect.bisect_right(ok, va) - 1
-        if i >= 0 and j >= 0 and (cf[i][1] != om[j][1] or cf[i][0] != om[j][0]):
+        if i >= 0 and j >= 0 and (cf[i][1] != om[j][1] or cf[i][0] != om[j][0]) and \
+                (oat.get(cf[i][1], cf[i][0]) != cf[i][0] or cat.get(om[j][1], om[j][0]) != om[j][0]):
             cls, tc, level = 'moved', None, None
         out.append((va, n, cls, tc, level))
     return out

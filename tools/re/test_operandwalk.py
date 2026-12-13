@@ -96,11 +96,14 @@ class Classify(unittest.TestCase):
         a = bytes([0xB8, 1, 0, 0, 0, 0xC3])
         b = bytes([0xB8, 2, 0, 0, 0, 0xC3])
         rows = self.run_case(a, b)
-        moved = W.split_moved(rows, [(TEXT, '?f@@YAXXZ')], [(TEXT, '?g@@YAXXZ', 'x.obj')])
+        moved = W.split_moved(rows, [(TEXT, '?f@@YAXXZ'), (TEXT + 0x40, '?g@@YAXXZ')],
+                              [(TEXT, '?g@@YAXXZ', 'x.obj'), (TEXT + 0x40, '?f@@YAXXZ', 'x.obj')])
         self.assertEqual([r[2] for r in moved], ['moved'])
+        unknown = W.split_moved(rows, [(TEXT, '?f@@YAXXZ')], [(TEXT, '?h@@YAXXZ', 'x.obj')])
+        self.assertEqual([r[2] for r in unknown], ['code'])     # ?h has no client address, ?f none of ours
         kept = W.split_moved(rows, [(TEXT, '?f@@YAXXZ')], [(TEXT, '?f@@YAXXZ', 'x.obj')])
         self.assertEqual([r[2] for r in kept], ['code'])
-        shifted = W.split_moved(rows, [(TEXT, '?f@@YAXXZ')], [(TEXT - 0x10, '?f@@YAXXZ', 'x.obj')])
+        shifted = W.split_moved(rows, [(TEXT, '?f@@YAXXZ')], [(TEXT - 0x10, '?f@@YAXXZ', 'x.obj')])  # same, earlier
         self.assertEqual([r[2] for r in shifted], ['moved'])
 
 
