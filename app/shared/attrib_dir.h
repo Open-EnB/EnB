@@ -123,8 +123,8 @@ struct AttributeInfoHash  // NAME 2: what it does
 class AttributeInfo
 {
 public:
-	typedef std::list<AttribModClass *> ModList;
-	typedef std::list<AttribCallbackClass *> CallbackList;
+	typedef std::list<AttribModClass *> ModList;	typedef ModList::iterator ModIterator;	// NAME 2 builder [ModList, ModIterator]: the mods and a position in them
+	typedef std::list<AttribCallbackClass *> CallbackList;	typedef CallbackList::iterator CallbackIterator;	// NAME 2 builder [CallbackList, CallbackIterator]: the callbacks and a position in them
 
 	AttributeInfo(const char *name);												// 0x4D6360
 	~AttributeInfo();																	// 0x4D6620

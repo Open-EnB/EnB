@@ -22,7 +22,7 @@
 #include "..\shared\split_string_font.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-
+#include "ui_talkt.h"
 
 
 
@@ -916,7 +916,7 @@ void TalkTreeInterface::Unknown_64EDC0(bool more_text)
 
 
 	FAIL_IF(!Buttons[BTTN_MORE]) return;
-	FontSys *more = Buttons[BTTN_MORE]->Unknown34;
+	FontSys *more = Buttons[BTTN_MORE]->FontStyle;	// NAME 2 builder [more 2]: the More button's text
 	FAIL_IF(!more) return;
 	if (more_text) {
 		more->Change_Text("More", 0);

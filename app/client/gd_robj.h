@@ -53,7 +53,7 @@ public:
 	virtual Vector3 Unknown_A0();										// +0xA0 0x66C890 (white: the colour without it)
 
 	RenderObjClass *Peek_Render_Obj() { return(RObj); }					// (inline: gd_resize.cpp's FAIL_IF '!Peek_Render_Obj()')  // NAME 2 builder: the FAIL_IF's
-	FontSys *Peek_Font_Style() { return(Unknown34); }					// (inline: ui_avatar_dialog.cpp's 0x552980 reads +0x34 through it)  // NAME 2 builder: Set_Font_Style's pair
+	FontSys *Peek_Font_Style() { return(FontStyle); }					// (inline: ui_avatar_dialog.cpp's 0x552980 reads +0x34 through it)  // NAME 2 builder: Set_Font_Style's pair
 	void Set_Emissive(float r, float g, float b);						// 0x66C220 (ro_funcs.cpp's 0x496110 on the model, unless bit 10; floats, not Vector3: the thunk name is ?Set_Emissive@RenderObjGadgetClass@@QAEXMMM@Z and the caller 0x6762B0 pushes each channel)  // NAME 5 thunk probable [r 2 builder, g 2 builder, b 2 builder]; was Unknown_66C220: ?Set_Emissive@RenderObjGadgetClass@@QAEXMMM@Z, chance 0.00037; with its Vector3 overload 0x66C260, VertexMaterialClass::Set_Emissive's pair
 	void Set_Emissive(const Vector3 &color);							// 0x66C260 (the same from a vector)  // NAME 5 thunk probable [color 3 agree]; was Unknown_66C260: ?Set_Emissive@RenderObjGadgetClass@@QAEXABVVector3@@@Z, chance 0.0015
 	void Set_Opacity(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)	// NAME 5 thunk probable [opacity 3 agree]; was Unknown_66C2A0
@@ -63,7 +63,7 @@ public:
 	const Matrix3D &Get_Transform() const;									// 0x66C6C0 (the model's transform, or a static identity)  // NAME 5 thunk probable
 
 	RenderObjClass *RObj;												// +0x30 (G_ASSERT 'RObj' l.250)  // NAME 2 builder: the assert's
-	FontSys *Unknown34;											// +0x34 (slot +0x98; hidden and highlighted with the model)
+	FontSys *FontStyle;											// +0x34 (slot +0x98; hidden and highlighted with the model)  // NAME 2 builder; was Unknown34: the style Set_Font_Style (+0x98) stores
 	LayerClass Layer;													// +0x38 (0x24 bytes; slot +0x28 sets it)  // NAME 1: its type
 	unsigned char Highlighted : 1;										// +0x5C bit 0: highlighted (0x66C2D0 / 0x66C360)	// NAME 3 agree qwen+sonnet; was Unknown5C_00
 	unsigned char InScene : 1;										// +0x5C bit 1: in the layer's scene (slots +0x74 / +0x78)	// NAME 3 agree qwen+sonnet; was Unknown5C_01

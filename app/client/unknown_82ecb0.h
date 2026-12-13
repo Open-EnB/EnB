@@ -20,7 +20,7 @@ RenderObjClass *Unknown_82F090(IntersectionClass *inter, float screen_x, float s
 // (one declaration of the type and its converters, unknown_82ecb0.cpp's; aux_roots_types.h held it: its delta_template.h
 // reaches permstr.h and <string>, whose initialisers the client's unknown_82ecb0 object lacks)
 // NAME 5: the client's Get_Type_Name string 'WW3DLightAttenuationType' (KVPair vtable 0xB01B78, 0x708520 inline), leaf vtable 0xB0100C
-enum WW3DLightAttenuationType	// vtable 0xB0100C, 4 bytes
+enum WW3DLightAttenuationType	// vtable 0xB0100C, 4 bytes  // PLACEMENT: provisional (D137): retail's object has no _PermStringInit or <string> initialiser, so not an aux header's; its own header's name would place it
 {
 	LIGHT_ATTENUATION_NONE = 0,	// NAME 2 builder: 'None' of 0xBA89C8
 	LIGHT_ATTENUATION_3DSMAX,	// NAME 2 builder: '3DSMAX' of 0xBA89C8

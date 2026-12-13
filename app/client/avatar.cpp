@@ -2574,7 +2574,7 @@ void AvatarClass::Unknown_1C4()
 }
 extern const float ANIMATION_BLEND_TIME = 0.5f;	// 0xB04494, after 0x783B50's five  // NAME 2 builder
 // 0x784700
-// (the queue emptied by 0x781C50, cases 4-7 by 0x784FF0 / 0x785040 / 0x784ED0 / 0x784F20 and the Value reads through an inline helper: the budget they spend leaves 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line, as the client calls them)
+// (the queue emptied by 0x781C50, cases 4-7 by 0x784FF0 / 0x785040 / 0x784ED0 / 0x784F20 and the Value reads through an inline helper: the budget they spend leaves 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line, as the client calls them)	// device (D302): inline-layer, holds 0x784700 (G1 2026-12-13: avatar.h's Unknown_Block_Value; block->Value res 63)
 void AvatarClass::Process_Chat_Stream()
 {
 	const Unknown_ChatBlockStruct *block = (const Unknown_ChatBlockStruct *)Stream.Unknown_00();	// NAME 2 builder

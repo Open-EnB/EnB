@@ -11,7 +11,7 @@
 #include "option.h"
 #include "control_keys_manager.h"
 #include "local_interface_sort.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
 // The chat channels' names (.data 0xBA8C20-0xBA8C50, also read by ui_chat_panel.cpp's initialiser 0x568700)

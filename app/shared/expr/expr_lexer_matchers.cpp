@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): app\shared\expr\expr_lexer_matchers.cpp (interim name, D137). Notes at the end of the file.
+// Earth & Beyond client (reconstruction): app\shared\expr\expr_lexer_matchers.cpp Notes at the end of the file. PLACEMENT: provisional (D137): interim name; a __FILE__ or assert of the object would name it.
 #include <ctype.h>
 #include "expr_lexer_matchers.h"
 

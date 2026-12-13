@@ -9,7 +9,7 @@
 #include "gadget.h"
 #include "ui_scut_gadgets.h"
 #include "ui_talkt.h"
-#include "..\packets\pkequipuse.h"
+#include "..\packets\pkuseinventory.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
@@ -466,7 +466,7 @@ InvDataClass *InventoryInterface::Unknown_59FE10()
 
 
 
-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)
+// NOT EXACT: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)
 // 0x59FE30
 bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral
 {

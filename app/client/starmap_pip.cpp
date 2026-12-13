@@ -130,19 +130,19 @@ void StarmapPIPClass::Unknown_24(bool modified)
 	switch (LabelMode) {
 		case 0:
 			LabelMode = 1;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
 			break;
 		case 1:
 			LabelMode = 2;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of all visible ships.", 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of all visible ships.", 0);
 			break;
 		case 2:
 			LabelMode = 3;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display all visible labels in the sector.", 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display all visible labels in the sector.", 0);
 			break;
 		case 3:
 			LabelMode = 0;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now not display any labels.", 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now not display any labels.", 0);
 			break;
 	}
 	OptionIntClass *option = OptionManagerClass::Instance->Find_Int("Starmap_Label");  // NAME 2 builder
@@ -1245,7 +1245,7 @@ void StarmapPIPClass::Unknown_7C2280()
 // @0x7C2340
 void StarmapPIPClass::Add_Label(unsigned id, std::string name, int type)
 {
-	ClientObjectClass *co = ((SpaceClientClass *)Client->As_Space_Client())->Find_Object(id);
+	ClientObjectClass *co = Client->As_Space_Client()->Find_Object(id);	// NAME 2 builder [co 2]: the object of the label's id
 	if (!co) {
 		return;
 	}
@@ -1275,7 +1275,7 @@ static const DeltaGroupContainer *Get_Group_Info(AuxDataClass *aux) { return(Fin
 bool StarmapPIPClass::Is_Group_Member(ClientObjectClass *co)
 {
 	if (co->Unknown_6F5A40()) {
-		AuxDataClass *aux = (AuxDataClass *)((SpaceClientClass *)Client->As_Space_Client())->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
+		AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 		if (aux) {
 			const DeltaGroupContainer *group = Get_Group_Info(aux);  // NAME 2 builder
 			if (group) {
@@ -1302,7 +1302,7 @@ void StarmapPIPClass::Update_Labels(bool force)
 	}
 	if (!Client->Get_Objects_Changed() && Labels.size() && !force) {
 		for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
-			Unknown_7C3220Class *label = *it; unsigned id = label->ObjectID; ClientObjectClass *co = ((SpaceClientClass *)Client->As_Space_Client())->Find_Object(id);
+			Unknown_7C3220Class *label = *it; unsigned id = label->ObjectID; ClientObjectClass *co = Client->As_Space_Client()->Find_Object(id);	// NAME 2 builder [label 2, id 2, co 2]: the label, its object id, that object
 			if (co) {
 				label->Set_Object(co);
 			}

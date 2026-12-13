@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_dynamicwindow.cpp (__FILE__ 0xB7EF24). Notes at the end of the file.
 
-#include "gd_dynamicwindow.h"
 #include "ui_dynamicwindow.h"
+#include "gd_dynamicwindow.h"
 #include "sclient.h"
 #include "dynamic_window_class.h"
 #include "dynamic_window_text.h"

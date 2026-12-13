@@ -1,0 +1,11 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "RelationshipClass's constructor 0x848C80, an object of its own between pal_mgr.cpp and prof.cpp (file PROVISIONAL, D137; was packets/relationship.cpp)",
+ "expected": {},
+ "in_tree": [
+  "0x848C80"
+ ],
+ "merged": [],
+ "name": "common/player_relationship.cpp"
+}

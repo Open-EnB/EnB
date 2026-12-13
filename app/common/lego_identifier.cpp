@@ -2,7 +2,7 @@
 // A lego identifier is a bone path: the bone names from the root down, written as one string with
 // '/' between them. Notes at the end of the file.
 //
-// What uses it: the object-to-object effects (pkpointeffect.cpp, opcodes 11-14) carry a lego
+// What uses it: the object-to-object effects (pkeffect.cpp, opcodes 11-14) carry a lego
 // identifier: the received string sets it (operator=, Set_Name), Build and Get_Data_Size write its
 // name (Get_Name). The string is split at Separator by 0x4FC2F0 (another object's helper).
 //
@@ -227,6 +227,6 @@ bool LegoSplitStruct::Is_Invalid(void) const
 **	  136 and 175 (the constructor 0x843970 inlines Set_Name: its FAIL_IF is line 175 too).
 **	* 0x844ED0 is LegoSplitStruct's constructor (WE6, exact); its Is_Invalid 0x8451A0 (exact) is
 **	  placed here provisionally (D137): the 20-byte function at this object's end, before manufacturing_defs.cpp.
-**	* MessageCount by builder P4 (2026-10-26) for the object-to-object effects (pkpointeffect.cpp, opcodes
+**	* MessageCount by builder P4 (2026-10-26) for the object-to-object effects (pkeffect.cpp, opcodes
 **	  11-14), which send an identifier's name and set one from the received string.
 */

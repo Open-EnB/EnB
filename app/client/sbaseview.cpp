@@ -31,7 +31,7 @@
 #include "avatar.h"	// CharacterViewAvatarClass (0x69DC80 / 0x69DFC0)
 #include "ui_manu.h"	// ManufacturingInterface (+0x18C, 0x69F8F0)
 #include "ui_chat_panel.h"	// SClient's ChatPanel (0x69F8F0)
-#include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x69F8F0)
+#include "..\packets\pksbase.h"	// StarbaseRequestPacketClass (0x69F8F0)
 #include "ini.h"	// INIClass (the lights loader 0x6A0590)
 // the +0x70 scene (0xC8 bytes, constructor 0x761C80; 0x69B5E0 sets its ambient light)
 #include "unknown_761c80.h"	// LightSceneClass
@@ -1415,7 +1415,7 @@ void StarbaseViewClass::Unknown_6A1180()
 				"Frame: %d\n\n"
 				"VBs: %d (%3.3fMb)\n"
 				"IBs: %d (%3.3fMb)\n",
-				(float)(FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() + TextureClass::_Get_Total_Texture_Size() + VertexBufferClass::Get_Total_Allocated_Memory() + IndexBufferClass::Get_Total_Allocated_Memory()) / (1024.0f * 1024.0f),
+				(float)(FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() + TextureClass::_Get_Total_Texture_Size() + IndexBufferClass::Get_Total_Allocated_Memory() + VertexBufferClass::Get_Total_Allocated_Memory()) / (1024.0f * 1024.0f),
 				FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocation_Count(),
 				(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() / (1024.0f * 1024.0f),
 				(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Heap_Size() / (1024.0f * 1024.0f),

@@ -9,7 +9,7 @@
 #include "..\audio\soundlib.h"
 #include "rendobj.h"
 #include "option.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "texture.h"
 #include "..\shared\g_assert.h"
 #include "control_keys_manager.h"
@@ -450,8 +450,8 @@ void ChatPanelInterface::One_Time()
 		if (tips[i]) {
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_CHAT_PANEL", tips[i]);
 		}
-		if (Buttons[i]->Unknown34) {
-			Buttons[i]->Unknown34->Get_Sort_Level();
+		if (Buttons[i]->FontStyle) {
+			Buttons[i]->FontStyle->Get_Sort_Level();
 		}
 	}
 	if (Buttons[6] && Buttons[5]) {

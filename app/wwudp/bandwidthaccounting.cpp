@@ -28,7 +28,7 @@
 #include "..\shared\message.h"	// Message_Stat: the client's WWPROFILE label (D198)
 
 
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 
 class BandwidthAccountingClass : public KernelTaskClass	// NAME 3 agree qwen+sonnet: after its windows' titles
 {

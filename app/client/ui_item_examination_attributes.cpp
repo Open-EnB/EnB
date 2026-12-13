@@ -84,7 +84,7 @@ UIItemExaminationAttributeClass::~UIItemExaminationAttributeClass()
 }
 
 /*
-**	Reconstruction notes (from the retail client.exe, SHA-256 249f8524...51c4).
+**	Reconstruction notes (from the retail client.exe, SHA-256 249f8524...51c4). PLACEMENT: provisional (D137): a __FILE__ or assert of the object would name the file (named from its window section).
 **	Original location: unknown, assumed e:\build\beta\G\app\Client\ui_item_examination_attributes.cpp (interim,
 **	D137): the client holds no __FILE__ of it; its code runs from the panel's constructor 0x532BA0 (after
 **	ui_item_examination.cpp's adjustor thunks 0x532B70-0x532B90) to the row's and the sort's copies before

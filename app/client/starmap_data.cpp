@@ -371,7 +371,7 @@ int MeshVertexCount = 4;	// NAME 2 builder: the mesh's vertices; was Unknown_B9F
 **	constructor's unwind of +0x28) and Create_NEW<StarmapRenderObject> 0x7BF770. The derived type's derived-to-base
 **	conversions at every Mesh-> call grow Set_Icon_Position's inline budget by about two brace pairs: written with
 **	braced Mesh == NULL guards, the 4th Vertex inlines its UV where the client calls 0x6B71E0; any two unbraced
-**	one-statement ifs in the function give the client's code (SM1, run 2026-12-09).
+**	one-statement ifs in the function give the client's code (SM1, run 2026-12-09). PLACEMENT: provisional (D137): which two guards the client leaves unbraced is not shown.
 **	Update_Transform's shader is _PresetAdditive2DShader: 0x7BEC81 copies the preset at 0xC01180, whose bits
 **	ShaderClass's initialiser 0x93B2B0 sets to 0x94037 (source and destination blend ONE: SC_ADD_2D; retail's draw
 **	dump shows SRCBLEND=DESTBLEND=ONE). The picture is RObj2Texture's R5G6B5 texture, which has no alpha: drawn

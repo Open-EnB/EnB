@@ -66,7 +66,7 @@ class Sound3DClass : public AudibleSoundClass
 		//////////////////////////////////////////////////////////////////////
 		friend class SoundSceneClass;
 
-		static bool			_UnknownDopplerFlag;	// E&B: enables the auto-velocity (Doppler) update in On_Frame_Update; the app sets it from its "Doppler_Enabled" setting (0x51461C)
+		static bool			_DopplerEnabled;	// E&B: enables the auto-velocity (Doppler) update in On_Frame_Update; the app sets it from its "Doppler_Enabled" setting (0x51461C)
 
 		//////////////////////////////////////////////////////////////////////
 		//	Public constructors/destructors
@@ -209,7 +209,7 @@ class Sound3DClass : public AudibleSoundClass
 #endif //__SOUND3DOBJ_H
 
 // Earth & Beyond client (reconstruction): changes to Renegade's Sound3D.h (frozen 2026-11-07 from importer.py)
-// EnB: class Sound3DClass (line 68 at the freeze): Sound3DClass::_UnknownDopplerFlag (name not known, D10): the byte
+// EnB: class Sound3DClass (line 68 at the freeze): Sound3DClass::_DopplerEnabled (after the app's 'Doppler_Enabled' setting): the byte
 //       at 0xC404F8, tested by On_Frame_Update (0x9F7EFD) and Set_Listener_Transform (0x9F84C5), written by the app
 //       from 'Doppler_Enabled' (0x51461C)
 // EnB: class Sound3DClass (line 130 at the freeze): Sound3DClass::Set_Velocity 0x9F8920 takes a second float (ret 8;

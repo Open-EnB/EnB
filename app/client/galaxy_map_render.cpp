@@ -21,7 +21,7 @@
 #include "..\shared\ro_funcs.h"
 
 
-#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's galaxy_map_render.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's galaxy_map_render.obj has no _PermStringInit initialiser (auxdata.h's permstr.h); PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 
 static int SectorNameSortLevel = 9;	// .data 0xB9E934: the sector name's sort level  // NAME 3 agree qwen+sonnet; was Unknown_B9E934: neutral (D10)
 static int Unknown_B9E938 = 9;			// .data 0xB9E938: a second 9, which nothing reads  // NAME 1 [Unknown_B9E938]: neutral (D10)

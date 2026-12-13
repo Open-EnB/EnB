@@ -5,6 +5,7 @@
 #include <list>
 #include <string>
 #include "sclient.h"
+#include "ui_shard.h"
 #include "tasks\tsk_login.h"
 #include "rendobj.h"
 #include "camera.h"
@@ -16,7 +17,6 @@
 #include "..\shared\avatar_desc.h"
 #include "..\audio\soundlib.h"
 #include "tutorial_manager.h"
-#include "ui_shard.h"
 #include "charview.h"
 #include "avatar.h"
 #include "gadget.h"

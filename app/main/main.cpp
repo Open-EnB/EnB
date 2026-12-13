@@ -118,7 +118,7 @@ static int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was 
 **	S2 (run 2026-11-18): the file is main.cpp, by its own log texts ('Main.cpp: activating / deactivating
 **	kernel rendering.' in 0x445420; client wins, CLAUDE.md); it was unknown_4441e0.cpp in app\kernel. The
 **	object after it (0x445560-0x445725, the build texts and versions), which held the name before, is
-**	unknown_445560.cpp. The directory stays app\main, beside main_client.cpp (interim, D137).
+**	version.cpp. The directory stays app\main, beside main_client.cpp (interim, D137).
 **	IM8 (run 2026-11-26): main.cpp compiles main_client.cpp (WinMain) inside this object. The client's run of
 **	this object holds WinMain's full-link slot: 0x444390-0x444F60 is 3,024 bytes of int3 after ios_base::Init's
 **	atexit 0x444380, 16 bytes short of the 3,040-byte WinMain the 2004-03-17 update moved to 0x526DE0 (binary.md

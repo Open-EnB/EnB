@@ -175,6 +175,6 @@ public:
 // intrface.cpp InterfaceMemberClass), included after LoginTaskClass (which holds only a pointer to it): its
 // in-class Set_Ship_Desc defines ShipCustomizationDesc's implicit operator= after LoginTaskClass's getters
 // are complete, the wave order of ui_avsel.obj (Get_Selected 0x55D860, Get_Avatar_Descs 0x55D880, then 0x55D8A0)
-#include "..\charview.h"
+#include "..\charview.h"	// PLACEMENT: provisional (D137): at the end by ui_avsel.obj's emission order alone (ShipCustomizationDesc's operator= behind LoginTaskClass's getters, 0x55D860-0x55D8A0)
 
 #endif

@@ -4,7 +4,7 @@
 #include <vector>
 #include <map>
 #include <string>
-#include "..\packets\pknamedecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalStruct>, the gadget map and vector<ColorizationRegionStruct> (0x628A30, 0x628A70, 0x628EC0)
+#include "..\packets\pkdecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalStruct>, the gadget map and vector<ColorizationRegionStruct> (0x628A30, 0x628A70, 0x628EC0)
 #include "ui_shipcust.h"
 #include "sclient.h"
 #include "tasks\tsk_login.h"

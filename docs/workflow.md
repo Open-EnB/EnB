@@ -1594,8 +1594,9 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   file (3.4).
 * **Check Renegade's Commando / wwphys for E&B debug code before rebuilding it by hand:** a profile display
   matched console.cpp byte for byte (0x510440); the sea tint is phys.cpp's `#if 0` quad (0x510D40).
-* **The symbol pads (SYMBOL_PAD, SEND_SYMBOL_PAD) are in 3.4:** source comments and tools that cite
-  "workflow.md 3.3" for the pad rule mean 3.4's two pad bullets (co.cpp's aux pad: `auxpad.py`; the send pad: `sendpad.py`).
+* **The symbol pads (SYMBOL_PAD, SEND_SYMBOL_PAD) are gone (D279, D294):** source comments and tools that cite
+  "workflow.md 3.3" for the pad rule mean 3.4's two pad bullets (co.cpp's aux pad: `auxpad.py`; the send pad: `sendpad.py`),
+  now history: nobody sets or sweeps a pad.
 
 #### 3.3.2 Look up
 
@@ -2001,10 +2002,8 @@ are in 3.0.
   pair's loss as `pad-held`, never as lost, names the measuring commit and warns when it is stale. Residue losses go to
   pad-held by measurement, not to D240 / D246 / D293 entries: builders and landers do not sweep, do not set a pad and
   do not file them. A pair exact at no shift is a real loss (never listed). The coordinator, once at the handoff with no
-  builder running: `residue.py run --pool 7`, `report` (twin and shift-0 checks), `write`, commit pad-held.json; then,
-  if a pad-held pair is out of the ledger, the sweeps (`python tools/vc6/auxpad.py sweep --lockfree`, `auxpad.py set
-  N`, `python tools/vc6/sendpad.py --lockfree`) and the verify. The two bullets below describe the pads and the sweeps;
-  where they say "after any landing", read "at the handoff".
+  builder running: `residue.py run --pool 7`, `report` (twin and shift-0 checks), `write`, commit pad-held.json. Both
+  pads are gone (D279, D294): no sweep follows; the two pad bullets below are history.
   residue.py (2026-11-30): a function's fingerprint must strip `$gen$NNN` (else D1's count of 33 changed functions is inflated); a hard-killed parent leaves Popen workers holding claim files. Two residue-shifting changes in one header can cancel (I11: "residue changes cancel").
 * **Key probes and pad edits:** tokens after an `#include` on its own line are ignored (C4067), so a probe or pad token anchored on an include line does nothing: anchor on the next line or force-include; a pad placed after the includes does not move header-symbol ties; an inline accessor adds 3 keys. Removing a line in a pad file (co.cpp, sclient.cpp, a header they include) shifts later `__LINE__` of G_ASSERTs and the keys: turn it into a comment line (deleting co.cpp's dead find lost 11 pairs). `tools/vc6/keyshift.py sweep co|send|both` (lock-free, no tree edit, FAITHFUL MISMATCH check) finds the windows; its shift 0 needs `--keep-pads` and its `obj/` holds the last batch only. One guard alone can differ per file against the whole app.
 * **Include order moves key parity:** including `fastallocator.h` / `wwmemlog.h` before the dx8 headers closed FrameInterfaceClass::Update_Render's key parity; probe a candidate order with `keyshift.py` and `verify.compile_objects` before editing. A key tie is told from a real form difference by an enum shift: add a leading enum of n values, sweep n, and a residue that stays the same at every n is not a key tie (0x84BE60 stayed at 23).

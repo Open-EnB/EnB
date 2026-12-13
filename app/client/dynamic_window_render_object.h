@@ -41,12 +41,12 @@ public:
 	virtual void Remove_All(bool recursive) = 0;										// +0x04 (0x516CF0)  // NAME 5 thunk probable [recursive 1]; was Remove_All_Children
 	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child) = 0;		// +0x08 (0x516D70: FAIL_IF '!child')  // NAME 5 thunk probable [child 2] ; was Remove_Child
 };
-inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) { dest |= bits; return(dest); }	// the four elements' Set_Flags / Set_Alignment share it (one shape in four units, DV5)  // NAME 2 builder [dest 2, bits 2]: ORs bits in, returns the result
+inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) { dest |= bits; return(dest); }	// the four elements' Set_Flags / Set_Alignment share it (one shape in four units, DV5)  // NAME 2 builder [dest 2, bits 2]: ORs bits in, returns the result  // PLACEMENT: provisional (D137): one inline for the four elements (DV5); the client's header for it is not shown
 // A piece of a window (abstract: 22 slots; the render-object elements add +0x58 / +0x5C)
 class DynamicWindowElement : public RefCountClass  // NAME 5 thunk confirmed
 {
 public:
-	virtual ~DynamicWindowElement() {}														// +0x04
+	// +0x04: the destructor, implicit (RefCountClass's is virtual): the client emits its ??_G behind the derived classes' (0x51B370 after 0x51B340)
 	virtual void Set_Min_Size(const Vector2 &min_size) = 0;									// +0x08  // NAME 1 [Set_Min_Size, min_size]: 0x5168F0's 'contents_min_size'
 	virtual void Set_Flags(unsigned int flags) = 0;												// +0x0C  // NAME 1 [Set_Flags, flags]: ORs into +0x3C
 	virtual void Clear_Flags(unsigned int flags) = 0;											// +0x10  // NAME 1 [Clear_Flags, flags]: clears bits of +0x3C

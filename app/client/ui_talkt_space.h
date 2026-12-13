@@ -4,7 +4,7 @@
 #define UI_TALKT_SPACE_H
 
 #include "sclient.h"
-
+#include "ui_talkt.h"
 class AvatarPIPClass;
 
 class SpaceTalkTreeInterface : public TalkTreeInterface  // NAME 5 thunk confirmed

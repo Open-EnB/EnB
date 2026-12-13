@@ -13,7 +13,7 @@
 #include "gd_robj.h"
 #include "gd_slider.h"
 #include "local_interface_sort.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"

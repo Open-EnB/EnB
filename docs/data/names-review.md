@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5031 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14522 | 2923 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16082 | 4157 |
+| 3 | two models agree, and the name follows the conventions | 5979 | 25 |
+| 2 | one namer's description of what it is or does | 14597 | 2924 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16042 | 4127 |
 
 ## For review (score 3 and below)
 
@@ -455,6 +455,38 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/camctrl_tractor.h:23` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/camctrl_tractor.h:24` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_tractor.h:25` | untagged neutral name |
+| 1 | `Unknown0C` | `app/client/camctrl_warp.cpp:18` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/camctrl_warp.cpp:19` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/camctrl_warp.cpp:20` | untagged neutral name |
+| 1 | `Unknown18` | `app/client/camctrl_warp.cpp:21` | untagged neutral name |
+| 1 | `Unknown_7981B0` | `app/client/camctrl_warp.cpp:39` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/camctrl_warp.cpp:44` | untagged neutral name |
+| 1 | `Unknown_79B6B0` | `app/client/camctrl_warp.cpp:46` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/camctrl_warp.cpp:83` | untagged neutral name |
+| 1 | `Unknown_2C` | `app/client/camctrl_warp.cpp:86` | untagged neutral name |
+| 1 | `Unknown_7987F0` | `app/client/camctrl_warp.cpp:94` | untagged neutral name |
+| 1 | `Unknown_798570` | `app/client/camctrl_warp.cpp:110` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/camctrl_warp.cpp:181` | untagged neutral name |
+| 1 | `one` | `app/client/camctrl_warp.cpp:195` | neutral: camera offset |
+| 1 | `two` | `app/client/camctrl_warp.cpp:198` | neutral: camera offset |
+| 1 | `Unknown_82ECB0` | `app/client/camctrl_warp.cpp:203` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/camctrl_warp.h:32` | untagged neutral name |
+| 1 | `Unknown_7981B0` | `app/client/camctrl_warp.h:34` | untagged neutral name |
+| 1 | `Unknown_798570` | `app/client/camctrl_warp.h:35` | untagged neutral name |
+| 1 | `Unknown_7987F0` | `app/client/camctrl_warp.h:36` | untagged neutral name |
+| 1 | `Unknown0C` | `app/client/camctrl_warp.h:38` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/camctrl_warp.h:39` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/camctrl_warp.h:40` | untagged neutral name |
+| 1 | `Unknown18` | `app/client/camctrl_warp.h:41` | untagged neutral name |
+| 1 | `Unknown0C` | `app/client/camera_controller_null.cpp:10` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/camera_controller_null.cpp:11` | untagged neutral name |
+| 1 | `Unknown11` | `app/client/camera_controller_null.cpp:25` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/camera_controller_null.cpp:30` | untagged neutral name |
+| 1 | `camera_controller_null.h` | `app/client/camera_controller_null.h:3` | PROVISIONAL (D137): NullCameraControllerClass's words in a stem that sorts between camctrl_tractor / camctrl_warp and camera_manager (camctrl_null and nullcamera* do not); was unknown_798ae0 |
+| 1 | `Unknown_08` | `app/client/camera_controller_null.h:16` | untagged neutral name |
+| 1 | `Unknown0C` | `app/client/camera_controller_null.h:19` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/camera_controller_null.h:20` | untagged neutral name |
+| 1 | `Unknown11` | `app/client/camera_controller_null.h:21` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/camera_manager.cpp:55` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/camera_manager.cpp:56` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/camera_manager.cpp:57` | untagged neutral name |
@@ -2183,7 +2215,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown250` | `app/client/fontsys.cpp:86` | untagged neutral name |
 | 1 | `Unknown410` | `app/client/fontsys.cpp:87` | untagged neutral name |
 | 1 | `Unknown444` | `app/client/fontsys.cpp:88` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/fontsys.cpp:89` | untagged neutral name |
 | 1 | `Unknown448` | `app/client/fontsys.cpp:92` | untagged neutral name |
 | 1 | `Unknown454` | `app/client/fontsys.cpp:93` | untagged neutral name |
 | 1 | `Unknown418` | `app/client/fontsys.cpp:97` | untagged neutral name |
@@ -2266,7 +2297,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown254` | `app/client/fontsys.h:124` | neutral (D10) |
 | 1 | `Unknown270` | `app/client/fontsys.h:126` | neutral (D10) |
 | 1 | `Unknown274` | `app/client/fontsys.h:127` | neutral (D10) |
-| 1 | `Unknown2F4` | `app/client/fontsys.h:138` | neutral (D10) |
 | 1 | `Unknown301` | `app/client/fontsys.h:140` | neutral (D10) |
 | 1 | `Unknown402` | `app/client/fontsys.h:143` | neutral (D10) |
 | 1 | `Unknown403` | `app/client/fontsys.h:144` | neutral (D10) |
@@ -2868,7 +2898,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown70` | `app/client/gd_resize.h:38` | neutral (D10) |
 | 1 | `Unknown78` | `app/client/gd_resize.h:39` | neutral (D10) |
 | 1 | `Unknown88` | `app/client/gd_resize.h:41` | neutral (D10) |
-| 1 | `Unknown34` | `app/client/gd_robj.cpp:20` | untagged neutral name |
 | 1 | `Unknown5C_03` | `app/client/gd_robj.cpp:25` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/gd_robj.cpp:61` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_robj.cpp:67` | untagged neutral name |
@@ -2908,7 +2937,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `style` | `app/client/gd_robj.h:51` | neutral: parameter of Set_Font_Style |
 | 1 | `Unknown_9C` | `app/client/gd_robj.h:52` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/gd_robj.h:53` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/gd_robj.h:56` | untagged neutral name |
 | 1 | `Unknown_66C2D0` | `app/client/gd_robj.h:60` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/gd_robj.h:61` | untagged neutral name |
 | 1 | `Layer` | `app/client/gd_robj.h:67` | its type |
@@ -3053,16 +3081,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7B4BD0` | `app/client/gd_starmap.h:31` | untagged neutral name |
 | 1 | `Unknown_7B4C50` | `app/client/gd_starmap.h:32` | untagged neutral name |
 | 1 | `Unknown_7B4D80` | `app/client/gd_starmap.h:33` | untagged neutral name |
-| 1 | `Unknown_671300Class` | `app/client/gd_text_editor.cpp:28` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/gd_text_editor.cpp:30` | untagged neutral name |
-| 1 | `Unknown65` | `app/client/gd_text_editor.cpp:30` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/gd_text_editor.cpp:30` | untagged neutral name |
-| 1 | `Unknown78` | `app/client/gd_text_editor.cpp:31` | untagged neutral name |
-| 1 | `Unknown_A8` | `app/client/gd_text_editor.cpp:91` | untagged neutral name |
-| 1 | `Unknown_671740` | `app/client/gd_text_editor.cpp:108` | untagged neutral name |
-| 1 | `Unknown_66C2D0` | `app/client/gd_text_editor.cpp:112` | untagged neutral name |
-| 1 | `Unknown_66C360` | `app/client/gd_text_editor.cpp:116` | untagged neutral name |
 | 1 | `Unknown60` | `app/client/gd_text_editor.cpp:121` | untagged neutral name |
+| 1 | `Unknown_A8` | `app/client/gd_text_editor.cpp:131` | untagged neutral name |
 | 1 | `Unknown5C_03` | `app/client/gd_text_editor.cpp:137` | untagged neutral name |
 | 1 | `Unknown_65FFC0` | `app/client/gd_text_editor.cpp:141` | untagged neutral name |
 | 1 | `Unknown_685680` | `app/client/gd_text_editor.cpp:143` | untagged neutral name |
@@ -3100,20 +3120,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown60` | `app/client/gd_text_editor.h:60` | untagged neutral name |
 | 1 | `Unknown_A8` | `app/client/gd_text_editor.h:74` | untagged neutral name |
 | 1 | `Unknown_B4` | `app/client/gd_text_editor.h:78` | untagged neutral name |
-| 1 | `Unknown_671300Class` | `app/client/gd_uiback.cpp:14` | untagged neutral name |
-| 1 | `Unknown80` | `app/client/gd_uiback.cpp:14` | untagged neutral name |
-| 1 | `Unknown84` | `app/client/gd_uiback.cpp:14` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/gd_uiback.cpp:24` | untagged neutral name |
-| 1 | `Unknown_6740E0` | `app/client/gd_uiback.cpp:43` | untagged neutral name |
-| 1 | `Unknown_674120` | `app/client/gd_uiback.cpp:49` | untagged neutral name |
-| 1 | `Unknown_674160` | `app/client/gd_uiback.cpp:51` | untagged neutral name |
 | 1 | `Unknown5C_03` | `app/client/gd_uiback.cpp:53` | untagged neutral name |
 | 1 | `position` | `app/client/gd_uiback.cpp:58` | neutral: parameter of RenderObjTargetClass |
 | 1 | `Object` | `app/client/gd_uiback.cpp:58` | neutral: parameter of RenderObjTargetClass |
 | 1 | `Unknown_AFB794Class` | `app/client/gd_uiback.cpp:58` | untagged neutral name |
 | 1 | `Unknown_6744E0` | `app/client/gd_uiback.cpp:63` | neutral: what the target is for is not shown (D10); external, not inlined: the constructor calls it through the thunk 0x418886 |
+| 1 | `Unknown64` | `app/client/gd_uiback.cpp:74` | untagged neutral name |
 | 1 | `Unknown68` | `app/client/gd_uiback.cpp:75` | untagged neutral name |
 | 1 | `Unknown74` | `app/client/gd_uiback.cpp:76` | untagged neutral name |
+| 1 | `Unknown80` | `app/client/gd_uiback.cpp:77` | untagged neutral name |
 | 1 | `Unknown8C` | `app/client/gd_uiback.cpp:78` | untagged neutral name |
 | 1 | `Unknown94` | `app/client/gd_uiback.cpp:79` | untagged neutral name |
 | 1 | `Unknown60` | `app/client/gd_uiback.cpp:82` | untagged neutral name |
@@ -3259,6 +3274,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `y1` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `x2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `y2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
+| 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1876` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:14` | element of the view's +0x14 list |
 | 1 | `unknown` | `app/client/html/htmlview.h:38` | untagged neutral name |
 | 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:46` | untagged neutral name |
@@ -3422,8 +3438,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/inv_data.cpp:155` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/inv_data.cpp:165` | untagged neutral name |
 | 1 | `Unknown_688F70` | `app/client/inv_data.cpp:167` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/inv_data.cpp:198` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/inv_data.cpp:199` | untagged neutral name |
 | 1 | `inv_data.h` | `app/client/inv_data.h:4` | provisional header name for inv_data.cpp |
 | 1 | `inv_type` | `app/client/inv_data.h:20` | what 0x59FA00 passes |
 | 1 | `client` | `app/client/inv_data.h:20` | what 0x59FA00 passes |
@@ -3988,7 +4002,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_514220` | `app/client/mainview.cpp:2204` | untagged neutral name |
 | 1 | `Unknown_514400` | `app/client/mainview.cpp:2267` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/mainview.cpp:2269` | untagged neutral name |
-| 1 | `_UnknownDopplerFlag` | `app/client/mainview.cpp:2316` | untagged neutral name |
 | 1 | `arg` | `app/client/mainview.cpp:2365` | neutral: parameter of MainViewClass::On_Focus |
 | 1 | `mainview_orbital_callback.h` | `app/client/mainview_orbital_callback.h:5` | provisional, after the class it declares |
 | 1 | `view` | `app/client/mainview_orbital_callback.h:17` | neutral: parameter of MainViewOrbitalCallbackClass |
@@ -6034,8 +6047,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A5440` | `app/client/skill_data.cpp:128` | untagged neutral name |
 | 1 | `Unknown_813B00` | `app/client/skill_data.cpp:128` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/skill_data.cpp:146` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/skill_data.cpp:148` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/skill_data.cpp:161` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/skill_data.h:27` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/skill_data.h:28` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/skill_data.h:30` | untagged neutral name |
@@ -6104,8 +6115,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8182A0` | `app/client/skillnam.h:34` | neutral (D10) |
 | 1 | `Unknown_8185C0` | `app/client/skillnam.h:41` | neutral (D10) |
 | 1 | `Unknown_818640` | `app/client/skillnam.h:42` | neutral: neutral (D10) |
-| 1 | `Unknown30` | `app/client/slot_data.cpp:9` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/slot_data.cpp:10` | untagged neutral name |
 | 1 | `Unknown_Watch_0C` | `app/client/slot_data.cpp:24` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/slot_data.cpp:27` | untagged neutral name |
 | 1 | `Unknown_6A7730` | `app/client/slot_data.cpp:34` | untagged neutral name |
@@ -6122,12 +6131,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_20` | `app/client/slot_data.h:44` | untagged neutral name |
 | 1 | `Unknown_6A7730` | `app/client/slot_data.h:47` | untagged neutral name |
 | 1 | `Unknown_6A7860` | `app/client/slot_data.h:48` | untagged neutral name |
-| 1 | `Unknown_6A7990` | `app/client/slot_data.h:49` | untagged neutral name |
+| 1 | `Unknown_6A7990` | `app/client/slot_data.h:49` | neutral: the shown slots' count; its name is the thunk order's |
 | 1 | `Unknown_6A79C0` | `app/client/slot_data.h:50` | untagged neutral name |
 | 1 | `Unknown_6A7A00` | `app/client/slot_data.h:51` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/slot_data.h:60` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/slot_data.h:61` | neutral: each slot's index among the shown slots, -1 not shown (0x688B90) |
-| 1 | `Unknown40` | `app/client/slot_data.h:62` | neutral: the shown slots, in order (0x688B90) |
 | 1 | `Unknown20` | `app/client/slot_data_render.cpp:42` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/slot_data_render.cpp:43` | untagged neutral name |
 | 1 | `Unknown_48` | `app/client/slot_data_render.cpp:93` | untagged neutral name |
@@ -7073,7 +7080,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6870E0` | `app/client/ui_avatar_dialog.cpp:113` | untagged neutral name |
 | 1 | `Unknown_5BB4F0` | `app/client/ui_avatar_dialog.cpp:114` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_avatar_dialog.cpp:125` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_avatar_dialog.cpp:221` | untagged neutral name |
 | 1 | `AvatarDialogInterface::Unknown_552FC0` | `app/client/ui_avatar_dialog.cpp:301` | neutral |
 | 1 | `ui_avatar_dialog.h` | `app/client/ui_avatar_dialog.h:5` | provisional header name for ui_avatar_dialog.cpp |
 | 1 | `desc` | `app/client/ui_avatar_dialog.h:44` | what 0x584690 passes |
@@ -7296,7 +7302,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown158` | `app/client/ui_chat_panel.cpp:241` | untagged neutral name |
 | 1 | `Unknown_56C6A0` | `app/client/ui_chat_panel.cpp:281` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/ui_chat_panel.cpp:286` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_chat_panel.cpp:453` | untagged neutral name |
 | 1 | `Unknown_65FFC0` | `app/client/ui_chat_panel.cpp:458` | untagged neutral name |
 | 1 | `Unknown_56C0C0` | `app/client/ui_chat_panel.cpp:469` | untagged neutral name |
 | 1 | `Unknown_5689D0` | `app/client/ui_chat_panel.cpp:472` | untagged neutral name |
@@ -7357,6 +7362,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_568950` | `app/client/ui_chat_panel.cpp:1414` | untagged neutral name |
 | 1 | `Unknown_74C840` | `app/client/ui_chat_panel.cpp:1429` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_chat_panel.cpp:2262` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/ui_chat_panel.cpp:2263` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/ui_chat_panel.cpp:2332` | untagged neutral name |
 | 1 | `Unknown_56C730` | `app/client/ui_chat_panel.cpp:2410` | untagged neutral name |
 | 1 | `Unknown00` | `app/client/ui_chat_panel.cpp:2442` | untagged neutral name |
@@ -7871,7 +7877,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_583DC0` | `app/client/ui_cpit.cpp:1867` | untagged neutral name |
 | 1 | `Unknown_75B0D0` | `app/client/ui_cpit.cpp:1885` | untagged neutral name |
 | 1 | `t` | `app/client/ui_cpit.cpp:1925` | neutral: the field the aux lookup found (named by its type) |
-| 1 | `Unknown2F4` | `app/client/ui_cpit.cpp:2011` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/ui_cpit.cpp:2015` | untagged neutral name |
 | 1 | `Unknown_552FC0` | `app/client/ui_cpit.cpp:2036` | untagged neutral name |
 | 1 | `Unknown128` | `app/client/ui_cpit.cpp:2037` | untagged neutral name |
@@ -8056,7 +8061,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_58DC20` | `app/client/ui_faction.cpp:164` | untagged neutral name |
 | 1 | `Unknown_Select` | `app/client/ui_faction.cpp:197` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_faction.cpp:379` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_faction.cpp:389` | untagged neutral name |
 | 1 | `ui_faction.h` | `app/client/ui_faction.h:4` | provisional header name for ui_faction.cpp |
 | 1 | `Unknown58E210Class` | `app/client/ui_faction.h:12` | untagged neutral name |
 | 1 | `view` | `app/client/ui_faction.h:26` | neutral: parameter of Change_View |
@@ -8307,7 +8311,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B7FD64` | `app/client/ui_groupopt.cpp:33` | neutral (D10) |
 | 1 | `Unknown_B7FD7C` | `app/client/ui_groupopt.cpp:35` | neutral (D10) |
 | 1 | `Unknown0A0` | `app/client/ui_groupopt.cpp:44` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_groupopt.cpp:199` | untagged neutral name |
 | 1 | `GroupOptionsInterface::Change_View` | `app/client/ui_groupopt.cpp:275` | neutral |
 | 1 | `GroupOptionsInterface::Unknown_59B910` | `app/client/ui_groupopt.cpp:284` | neutral |
 | 1 | `Unknown_59BBC0` | `app/client/ui_groupopt.cpp:305` | untagged neutral name |
@@ -8758,8 +8761,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0CD` | `app/client/ui_login.h:57` | neutral: tested at 0x5AD610, never set here |
 | 1 | `Unknown0D8` | `app/client/ui_login.h:62` | neutral |
 | 1 | `Unknown0D9` | `app/client/ui_login.h:63` | neutral |
-| 1 | `Unknown_BE5C20` | `app/client/ui_manu.cpp:89` | neutral: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim) |
-| 1 | `Unknown_Filter_Seconds` | `app/client/ui_manu.cpp:89` | neutral: the initialiser's interim forwarder |
 | 1 | `Unknown_B81840` | `app/client/ui_manu.cpp:90` | neutral (D10) |
 | 1 | `Unknown_AF2D18` | `app/client/ui_manu.cpp:92` | neutral (D10): what 0x5B3A70 stores (read from .rdata) |
 | 1 | `Unknown0BA4` | `app/client/ui_manu.cpp:103` | untagged neutral name |
@@ -8829,7 +8830,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
 | 1 | `for` | `app/client/ui_manu.cpp:1018` | neutral |
 | 1 | `ManufacturingInterface::Unknown_5B39B0` | `app/client/ui_manu.cpp:1042` | neutral |
-| 1 | `Unknown2F4` | `app/client/ui_manu.cpp:1065` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1066` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B3D70` | `app/client/ui_manu.cpp:1101` | neutral |
 | 1 | `a` | `app/client/ui_manu.cpp:1130` | neutral: existing primary-category scan index |
@@ -8924,6 +8924,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_06` | `app/client/ui_manu_util.cpp:119` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ui_manu_util.cpp:127` | untagged neutral name |
 | 1 | `Unknown_5B7880` | `app/client/ui_manu_util.cpp:159` | untagged neutral name |
+| 1 | `Unknown_BE5C4C` | `app/client/ui_manu_util.cpp:202` | neutral: unreferenced, nothing shows its use; client 0xBE5C4C in ui_manu_util.obj's .bss slot 0xBE5C48-0xBE5C8C (S 55-57). PLACEMENT: provisional (D137): ui_manu_util, unknown_5b7ab0, ui_mesh or ui_mesh_interface (the objects before ui_mfd) could own it |
 | 1 | `ui_manu_util.h` | `app/client/ui_manu_util.h:3` | provisional header name for ui_manu_util.cpp (D137) |
 | 1 | `on` | `app/client/ui_manu_util.h:18` | neutral: parameter of Set_Visible |
 | 1 | `disabled` | `app/client/ui_manu_util.h:19` | neutral |
@@ -9085,6 +9086,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `PlayerMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:956` | neutral |
 | 1 | `Unknown5C2CD0Class` | `app/client/ui_mfd.cpp:975` | untagged neutral name |
 | 1 | `TargetMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:984` | neutral |
+| 1 | `Unknown_BE5C90` | `app/client/ui_mfd.cpp:1024` | neutral: unreferenced, nothing shows its use; client 0xBE5C90 in ui_mfd.obj's .bss slot 0xBE5C8C-0xBE5C9C (S 11-14). PLACEMENT: provisional (D137): ui_mfd is the only object before ui_mfd_extended_context |
 | 1 | `ui_mfd.h` | `app/client/ui_mfd.h:4` | provisional header name for ui_mfd.cpp |
 | 1 | `UIMFDValueStruct` | `app/client/ui_mfd.h:17` | neutral (D10) |
 | 1 | `Unknown0` | `app/client/ui_mfd.h:29` | untagged neutral name |
@@ -9319,7 +9321,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `lp` | `app/client/ui_option_control_keys.cpp:262` | neutral (D10) |
 | 1 | `count` | `app/client/ui_option_control_keys.cpp:291` | neutral (D10) |
 | 1 | `font` | `app/client/ui_option_control_keys.cpp:300` | what it holds |
-| 1 | `Unknown34` | `app/client/ui_option_control_keys.cpp:300` | untagged neutral name |
 | 1 | `name` | `app/client/ui_option_control_keys.cpp:336` | neutral (D10) |
 | 1 | `Unknown_42B6A0` | `app/client/ui_option_control_keys.cpp:336` | untagged neutral name |
 | 1 | `combo` | `app/client/ui_option_control_keys.cpp:348` | neutral (D10) |
@@ -11690,7 +11691,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64DD50` | `app/client/ui_talkt.cpp:713` | untagged neutral name |
 | 1 | `TalkTreeInterface::Unknown_64E370` | `app/client/ui_talkt.cpp:801` | neutral |
 | 1 | `Unknown51C800Class` | `app/client/ui_talkt.cpp:899` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_talkt.cpp:919` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/ui_talkt.cpp:931` | untagged neutral name |
 | 1 | `Unknown_64EED0` | `app/client/ui_talkt.cpp:940` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_talkt.h:27` | untagged neutral name |
@@ -11742,7 +11742,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown64` | `app/client/ui_trade.cpp:178` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_trade.cpp:178` | untagged neutral name |
 | 1 | `Unknown_66A300` | `app/client/ui_trade.cpp:215` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_trade.cpp:225` | untagged neutral name |
 | 1 | `Unknown_695DC0` | `app/client/ui_trade.cpp:248` | untagged neutral name |
 | 1 | `Unknown_652FF0` | `app/client/ui_trade.cpp:270` | untagged neutral name |
 | 1 | `Unknown_695680` | `app/client/ui_trade.cpp:273` | untagged neutral name |
@@ -11768,6 +11767,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5A00C0` | `app/client/ui_trade.cpp:741` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_trade.cpp:745` | untagged neutral name |
 | 1 | `Unknown_695630` | `app/client/ui_trade.cpp:785` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/ui_trade.cpp:815` | untagged neutral name |
 | 1 | `Unknown_652EB0` | `app/client/ui_trade.cpp:823` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_trade.cpp:850` | untagged neutral name |
 | 1 | `Unknown_5A03B0` | `app/client/ui_trade.cpp:859` | untagged neutral name |
@@ -12018,6 +12018,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `flags` | `app/client/unknown_66b770.h:24` | neutral: parameter of RenderObjButtonClass |
 | 1 | `on` | `app/client/unknown_66b770.h:27` | the base's |
 | 1 | `Unknown60` | `app/client/unknown_66b770.h:29` | neutral (D10) |
+| 1 | `Unknown_671300Class` | `app/client/unknown_671300.cpp:5` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/unknown_671300.cpp:7` | untagged neutral name |
+| 1 | `Unknown65` | `app/client/unknown_671300.cpp:7` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/unknown_671300.cpp:7` | untagged neutral name |
+| 1 | `Unknown78` | `app/client/unknown_671300.cpp:8` | untagged neutral name |
+| 1 | `Unknown_671300Class::Unknown_A8` | `app/client/unknown_671300.cpp:68` | neutral: stops the texture scroll (IsScrolling off, time and offset zeroed); slot +0xA8, interim header (rename proposed: Stop_Scrolling) |
+| 1 | `Unknown_671300Class::Unknown_671740` | `app/client/unknown_671300.cpp:85` | neutral: starts (slot +0xA4, 0x66C2D0) or stops (slot +0xA8, 0x66C360) the scroll; interim header (rename proposed: Set_Scrolling) |
+| 1 | `Unknown_66C2D0` | `app/client/unknown_671300.cpp:89` | untagged neutral name |
+| 1 | `Unknown_66C360` | `app/client/unknown_671300.cpp:93` | untagged neutral name |
 | 1 | `unknown_671300.h` | `app/client/unknown_671300.h:13` | neutral (D137) |
 | 1 | `Unknown_671300Class` | `app/client/unknown_671300.h:21` | neutral (D10) |
 | 1 | `robj` | `app/client/unknown_671300.h:24` | neutral: parameter of bar_model |
@@ -12030,6 +12039,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown65` | `app/client/unknown_671300.h:36` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/unknown_671300.h:40` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/unknown_671300.h:42` | untagged neutral name |
+| 1 | `Unknown_671300Class` | `app/client/unknown_673ee0.cpp:6` | untagged neutral name |
+| 1 | `Unknown80` | `app/client/unknown_673ee0.cpp:6` | untagged neutral name |
+| 1 | `Unknown84` | `app/client/unknown_673ee0.cpp:6` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/unknown_673ee0.cpp:16` | untagged neutral name |
+| 1 | `ThrustButtonClass::Unknown_6740E0` | `app/client/unknown_673ee0.cpp:35` | neutral: true (and the hold time reset) once mode 1 has been held longer than seconds; header shared (rename proposed: Is_Hold_Repeat_Due) |
+| 1 | `ThrustButtonClass::Unknown_674120` | `app/client/unknown_673ee0.cpp:41` | neutral: mode 1 on / off (Unknown80); what mode 1 means not shown here |
+| 1 | `ThrustButtonClass::Unknown_674160` | `app/client/unknown_673ee0.cpp:43` | neutral: mode 2 on / off (Unknown80); what mode 2 means not shown here |
 | 1 | `Unknown67D430EntryStruct` | `app/client/unknown_67d430.cpp:12` | untagged neutral name |
 | 1 | `Unknown_67D780` | `app/client/unknown_67d430.cpp:51` | untagged neutral name |
 | 1 | `Unknown_67D980` | `app/client/unknown_67d430.cpp:60` | untagged neutral name |
@@ -12080,7 +12096,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pass` | `app/client/unknown_6bb7e0.h:31` | neutral: parameter of Remove_Pass |
 | 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:42` | untagged neutral name |
 | 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:43` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:55` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:56` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:58` | untagged neutral name |
 | 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
@@ -12276,39 +12291,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `CameraController01Class` | `app/client/unknown_794510.h:10` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/unknown_794510.h:16` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/unknown_794510.h:19` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/unknown_7979a0.cpp:18` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/unknown_7979a0.cpp:19` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/unknown_7979a0.cpp:20` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/unknown_7979a0.cpp:21` | untagged neutral name |
-| 1 | `Unknown_7981B0` | `app/client/unknown_7979a0.cpp:39` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/unknown_7979a0.cpp:44` | untagged neutral name |
-| 1 | `Unknown_79B6B0` | `app/client/unknown_7979a0.cpp:46` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/unknown_7979a0.cpp:83` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/unknown_7979a0.cpp:86` | untagged neutral name |
-| 1 | `Unknown_7987F0` | `app/client/unknown_7979a0.cpp:94` | untagged neutral name |
-| 1 | `Unknown_798570` | `app/client/unknown_7979a0.cpp:110` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/unknown_7979a0.cpp:181` | untagged neutral name |
-| 1 | `one` | `app/client/unknown_7979a0.cpp:195` | neutral: camera offset |
-| 1 | `two` | `app/client/unknown_7979a0.cpp:198` | neutral: camera offset |
-| 1 | `Unknown_82ECB0` | `app/client/unknown_7979a0.cpp:203` | untagged neutral name |
-| 1 | `unknown_7979a0.h` | `app/client/unknown_7979a0.h:3` | PROVISIONAL (D137) |
-| 1 | `Unknown_08` | `app/client/unknown_7979a0.h:32` | untagged neutral name |
-| 1 | `Unknown_7981B0` | `app/client/unknown_7979a0.h:34` | untagged neutral name |
-| 1 | `Unknown_798570` | `app/client/unknown_7979a0.h:35` | untagged neutral name |
-| 1 | `Unknown_7987F0` | `app/client/unknown_7979a0.h:36` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/unknown_7979a0.h:38` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/unknown_7979a0.h:39` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/unknown_7979a0.h:40` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/unknown_7979a0.h:41` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/unknown_798ae0.cpp:10` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/unknown_798ae0.cpp:11` | untagged neutral name |
-| 1 | `Unknown11` | `app/client/unknown_798ae0.cpp:25` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/unknown_798ae0.cpp:30` | untagged neutral name |
-| 1 | `unknown_798ae0.h` | `app/client/unknown_798ae0.h:3` | PROVISIONAL (D137) |
-| 1 | `Unknown_08` | `app/client/unknown_798ae0.h:16` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/unknown_798ae0.h:19` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/unknown_798ae0.h:20` | untagged neutral name |
-| 1 | `Unknown11` | `app/client/unknown_798ae0.h:21` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/unknown_79c4a0.cpp:10` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/unknown_79c4a0.cpp:11` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/unknown_79c8e0.cpp:35` | untagged neutral name |
@@ -12703,6 +12685,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_745DD0` | `app/client/viewbttn.cpp:222` | untagged neutral name |
 | 1 | `Unknown_6B5E90` | `app/client/viewbttn.cpp:261` | untagged neutral name |
 | 1 | `Unknown_6B5FD0` | `app/client/viewbttn.cpp:404` | untagged neutral name |
+| 1 | `Unknown_BE66D4` | `app/client/viewbttn.cpp:471` | neutral: unreferenced, nothing shows its use; client 0xBE66D4-0xBE66F0 in viewbttn.obj's .bss slot 0xBE66D0-0xBE66F0 (32: S 25-27). PLACEMENT: provisional (D137): viewbttn, wnd_file, bar2d, bar3d ... (the objects before debris) could own it |
 | 1 | `UnknownAFE0B8Class` | `app/client/viewbttn.h:27` | neutral (D10) |
 | 1 | `UnknownAFE0B8Class` | `app/client/viewbttn.h:30` | neutral (D10): the class's |
 | 1 | `time` | `app/client/viewbttn.h:31` | what the gadget passes (the client's +0x10BC) |
@@ -13031,7 +13014,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_847CD0` | `app/common/optdlg.cpp:622` | neutral (D10), a page's control by its dialog item (NULL past the table's end) |
 | 1 | `id` | `app/common/optdlg.cpp:622` | neutral |
 | 1 | `controls` | `app/common/optdlg.cpp:622` | neutral |
+| 1 | `Unknown_847D20` | `app/common/optdlg.cpp:645` | the text file in a dialog (EULA, ROC); false when declined |
+| 1 | `filename` | `app/common/optdlg.cpp:645` | what WinMain passes |
 | 1 | `Unknown_846C90` | `app/common/optdlg.h:6` | neutral (D10) |
+| 1 | `player_relationship.cpp` | `app/common/player_relationship.cpp:1` | a stem that sorts between pal_mgr and prof (RelationshipClass does not), what it holds |
 | 1 | `ProfessionNames` | `app/common/prof.cpp:10` | what it holds |
 | 1 | `Unknown_BB0704` | `app/common/race.cpp:11` | neutral (D10) |
 | 1 | `Unknown_BB0834` | `app/common/recustomization_cost.cpp:42` | neutral (D10) |
@@ -13165,8 +13151,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `i` | `app/common/unknown_835cf0.cpp:43` | neutral: a loop index |
 | 1 | `value` | `app/common/unknown_835cf0.cpp:53` | neutral: parameter of Value_To_String |
 | 1 | `i` | `app/common/unknown_835cf0.cpp:55` | neutral: a loop index |
-| 1 | `Unknown_847D20` | `app/common/unknown_847d20.cpp:14` | the text file in a dialog (EULA, ROC); false when declined |
-| 1 | `filename` | `app/common/unknown_847d20.cpp:14` | what WinMain passes |
 | 1 | `Unknown_847D20` | `app/common/unknown_847d20.h:5` | the text file in a dialog (EULA, ROC); false when declined |
 | 1 | `filename` | `app/common/unknown_847d20.h:5` | what WinMain passes |
 | 1 | `Unknown50` | `app/common/unknown_galaxy.cpp:18` | untagged neutral name |
@@ -13197,6 +13181,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `VerbNameStruct` | `app/common/unknown_verb.cpp:7` | what it holds |
 | 1 | `unknown_verb.h` | `app/common/unknown_verb.h:12` | provisional (D10) |
 | 1 | `WeaponTypeNames` | `app/common/weapontype.cpp:9` | what it holds |
+| 1 | `DbgStepLog` | `app/dbgmgr/dbgmgr.cpp:23` | neutral: the holder of the class static member, its name not known; was DbgStepDeque |
 | 1 | `Unknown_509C10` | `app/dbgmgr/dbgmgr.cpp:27` | WWDebug's message handler |
 | 1 | `type` | `app/dbgmgr/dbgmgr.cpp:27` | WWDebug's message handler |
 | 1 | `message` | `app/dbgmgr/dbgmgr.cpp:27` | WWDebug's message handler |
@@ -13387,7 +13372,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/input/unknown_42f360.cpp:33` | untagged neutral name |
 | 1 | `unknown_42f360.h` | `app/input/unknown_42f360.h:6` | neutral (D137) |
 | 1 | `InputUnknownAE71D0Class` | `app/input/unknown_42f360.h:14` | neutral (D10) |
-| 1 | `Unknown_BDAAE8` | `app/input/w32kbd.cpp:9` | neutral (D10) |
+| 1 | `Unknown_BDAAE8` | `app/input/w32kbd.cpp:9` | neutral: the table's use is shown, its name not (D10); Unknown_BDABEC unreferenced, client 0xBDABEC in w32kbd.obj's .bss slot (Key_Table_Initialized at +0x108). PLACEMENT: provisional (D137) |
+| 1 | `Unknown_BDAAE8` | `app/input/w32kbd.cpp:9` | neutral: parameter of Unknown_BDAAE8 |
+| 1 | `Unknown_BDABEC` | `app/input/w32kbd.cpp:9` | neutral: parameter of Unknown_BDAAE8 |
 | 1 | `Unknown_4307A0` | `app/input/w32kbd.cpp:12` | neutral (D10) |
 | 1 | `message` | `app/input/w32kbd.cpp:12` | neutral (D10) |
 | 1 | `wparam` | `app/input/w32kbd.cpp:12` | neutral (D10) |
@@ -13489,7 +13476,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_1C` | `app/kernel/kernel.h:65` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
 | 1 | `Unknown_20` | `app/kernel/kernel.h:66` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
 | 1 | `Unknown_24` | `app/kernel/kernel.h:67` | neutral: returns 0 here as the As_ casts around it do; no override rebuilt says which task it answers for |
-| 1 | `Unknown_443D70` | `app/kernel/kernel.h:109` | neutral: no caller shows what it answers; a KernelClass member only by its place between Set_Focus and Process_Input |
+| 1 | `Unknown_443D70` | `app/kernel/kernel.h:109` | neutral: no caller shows what it answers; a KernelClass member only by its place between Set_Focus and Process_Input  // PLACEMENT: provisional (D137): a KernelClass member by its position alone |
 | 1 | `Unknown_BDBE50` | `app/main/main.cpp:16` | neutral (D10) |
 | 1 | `Unknown_445330` | `app/main/main.cpp:19` | untagged neutral name |
 | 1 | `Unknown_445420` | `app/main/main.cpp:36` | neutral: the WM_ACTIVATEAPP handler (main.h) |
@@ -13545,22 +13532,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BDB1B8` | `app/main/unknown_4441e0.cpp:7` | neutral (D10) |
 | 1 | `unknown_4441e0.h` | `app/main/unknown_4441e0.h:4` | named after unknown_4441e0.cpp, whose name is provisional |
 | 1 | `Unknown_BDADC8` | `app/main/unknown_4441e0.h:10` | neutral (D10) |
-| 1 | `Unknown_BDBE4C` | `app/main/unknown_445560.cpp:31` | neutral (D10) |
-| 1 | `Unknown_BDBE90` | `app/main/unknown_445560.cpp:33` | neutral (D10) |
-| 1 | `Unknown_BDBF10` | `app/main/unknown_445560.cpp:34` | neutral (D10) |
-| 1 | `Unknown_BDBF90` | `app/main/unknown_445560.cpp:35` | neutral (D10) |
-| 1 | `Unknown_BDBE80` | `app/main/unknown_445560.cpp:73` | neutral (D10) |
-| 1 | `Unknown_BDBE88` | `app/main/unknown_445560.cpp:74` | neutral (D10) |
-| 1 | `Unknown_BDBE70` | `app/main/unknown_445560.cpp:75` | neutral (D10) |
-| 1 | `Unknown_4456C0` | `app/main/unknown_445560.cpp:78` | untagged neutral name |
-| 1 | `Unknown_4456E0` | `app/main/unknown_445560.cpp:84` | untagged neutral name |
-| 1 | `Unknown_445700` | `app/main/unknown_445560.cpp:90` | untagged neutral name |
-| 1 | `Unknown_445720` | `app/main/unknown_445560.cpp:96` | untagged neutral name |
-| 1 | `unknown_445560.h` | `app/main/unknown_445560.h:4` | named after unknown_445560.cpp, whose name is provisional |
-| 1 | `major` | `app/main/unknown_445560.h:9` | its members |
-| 1 | `minor` | `app/main/unknown_445560.h:9` | its members |
-| 1 | `Unknown_BDBE4C` | `app/main/unknown_445560.h:14` | neutral (D10) |
-| 1 | `Unknown_4456C0` | `app/main/unknown_445560.h:18` | neutral (D10) |
+| 1 | `Unknown_BDBE4C` | `app/main/version.cpp:31` | neutral (D10) |
+| 1 | `Unknown_BDBE90` | `app/main/version.cpp:33` | neutral (D10) |
+| 1 | `Unknown_BDBF10` | `app/main/version.cpp:34` | neutral (D10) |
+| 1 | `Unknown_BDBF90` | `app/main/version.cpp:35` | neutral (D10) |
+| 1 | `Unknown_BDBE80` | `app/main/version.cpp:73` | neutral (D10) |
+| 1 | `Unknown_BDBE88` | `app/main/version.cpp:74` | neutral (D10) |
+| 1 | `Unknown_BDBE70` | `app/main/version.cpp:75` | neutral (D10) |
+| 1 | `Unknown_4456C0` | `app/main/version.cpp:78` | untagged neutral name |
+| 1 | `Unknown_4456E0` | `app/main/version.cpp:84` | untagged neutral name |
+| 1 | `Unknown_445700` | `app/main/version.cpp:90` | untagged neutral name |
+| 1 | `Unknown_445720` | `app/main/version.cpp:96` | untagged neutral name |
+| 1 | `major` | `app/main/version.h:9` | its members |
+| 1 | `minor` | `app/main/version.h:9` | its members |
+| 1 | `Unknown_BDBE4C` | `app/main/version.h:14` | neutral (D10) |
+| 1 | `Unknown_4456C0` | `app/main/version.h:18` | neutral (D10) |
 | 1 | `Unknown_28` | `app/packets/clientstub.cpp:106` | untagged neutral name |
 | 1 | `Packet_7535Class` | `app/packets/gameedit/pkgekv.h:22` | neutral (D10): opcode 0x7535 (Print 'GameEditorRequestKeyValues') |
 | 1 | `Packet_7536Class` | `app/packets/gameedit/pkgekv.h:41` | neutral (D10): opcode 0x7536 |
@@ -13602,16 +13588,71 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/packets/pkaction.h:35` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkaction.h:36` | untagged neutral name |
 | 1 | `raw` | `app/packets/pkaction.h:44` | neutral: parameter of ActionStringPacketClass |
+| 1 | `unknown0c` | `app/packets/pkattachment.cpp:6` | untagged neutral name |
+| 1 | `unknown18` | `app/packets/pkattachment.cpp:6` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkattachment.cpp:8` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pkattachment.cpp:11` | untagged neutral name |
+| 1 | `Unknown1C` | `app/packets/pkattachment.cpp:12` | untagged neutral name |
+| 1 | `unknown0c` | `app/packets/pkattachment.h:25` | untagged neutral name |
+| 1 | `unknown18` | `app/packets/pkattachment.h:25` | untagged neutral name |
+| 1 | `Unknown1C` | `app/packets/pkattachment.h:31` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkattachment.h:33` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pkattachment.h:36` | untagged neutral name |
 | 1 | `raw` | `app/packets/pkauxdata.cpp:31` | neutral |
 | 1 | `pkauxdata` | `app/packets/pkauxdata.h:16` | provisional, pk + its first named class's name |
+| 1 | `Unknown_PacketDataClass` | `app/packets/pkavatardesc.cpp:17` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkbroadcast.cpp:7` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkbroadcast.cpp:8` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkbroadcast.h:24` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkbroadcast.h:35` | untagged neutral name |
 | 1 | `pkcameracontrol` | `app/packets/pkcameracontrol.h:16` | provisional, pk + its first named class's name |
-| 1 | `Unknown24` | `app/packets/pkchangebaseasset.cpp:9` | untagged neutral name |
-| 1 | `pkchangebaseasset` | `app/packets/pkchangebaseasset.h:16` | provisional, pk + its first named class's name |
-| 1 | `Unknown24` | `app/packets/pkchangebaseasset.h:32` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pkchat.cpp:94` | untagged neutral name |
+| 1 | `unknown0c` | `app/packets/pkchat.cpp:94` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkchat.cpp:95` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkchat.cpp:96` | untagged neutral name |
+| 1 | `Unknown44` | `app/packets/pkchat.cpp:97` | untagged neutral name |
+| 1 | `Unknown48` | `app/packets/pkchat.cpp:98` | untagged neutral name |
+| 1 | `Unknown4C` | `app/packets/pkchat.cpp:99` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pkchat.cpp:112` | untagged neutral name |
+| 1 | `Unknown24` | `app/packets/pkchat.cpp:113` | untagged neutral name |
+| 1 | `Unknown34` | `app/packets/pkchat.cpp:114` | untagged neutral name |
+| 1 | `ClientChatRequestPacketClass::Unknown_878D90` | `app/packets/pkchat.cpp:131` | neutral |
+| 1 | `Unknown04` | `app/packets/pkchat.cpp:134` | untagged neutral name |
+| 1 | `Unknown74` | `app/packets/pkchat.cpp:169` | untagged neutral name |
+| 1 | `Unknown78` | `app/packets/pkchat.cpp:170` | untagged neutral name |
+| 1 | `Unknown7C` | `app/packets/pkchat.cpp:171` | untagged neutral name |
+| 1 | `Unknown54` | `app/packets/pkchat.cpp:189` | untagged neutral name |
+| 1 | `Unknown64` | `app/packets/pkchat.cpp:190` | untagged neutral name |
+| 1 | `Unknown20` | `app/packets/pkchat.cpp:255` | untagged neutral name |
+| 1 | `Unknown30` | `app/packets/pkchat.cpp:264` | untagged neutral name |
+| 1 | `Add_Unknown20` | `app/packets/pkchat.cpp:305` | untagged neutral name |
+| 1 | `Add_Unknown30` | `app/packets/pkchat.cpp:310` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pkchat.h:58` | untagged neutral name |
+| 1 | `unknown0c` | `app/packets/pkchat.h:58` | untagged neutral name |
+| 1 | `Unknown_878D90` | `app/packets/pkchat.h:66` | neutral: what 0x65CCD0 passes |
+| 1 | `stream` | `app/packets/pkchat.h:66` | neutral: parameter of Unknown_878D90 |
+| 1 | `Unknown0C` | `app/packets/pkchat.h:69` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkchat.h:70` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pkchat.h:71` | untagged neutral name |
+| 1 | `Unknown24` | `app/packets/pkchat.h:72` | untagged neutral name |
+| 1 | `Unknown34` | `app/packets/pkchat.h:73` | untagged neutral name |
+| 1 | `Unknown44` | `app/packets/pkchat.h:74` | untagged neutral name |
+| 1 | `Unknown48` | `app/packets/pkchat.h:75` | untagged neutral name |
+| 1 | `Unknown4C` | `app/packets/pkchat.h:76` | untagged neutral name |
+| 1 | `Unknown54` | `app/packets/pkchat.h:97` | untagged neutral name |
+| 1 | `Unknown64` | `app/packets/pkchat.h:98` | untagged neutral name |
+| 1 | `Unknown74` | `app/packets/pkchat.h:99` | untagged neutral name |
+| 1 | `Unknown78` | `app/packets/pkchat.h:100` | untagged neutral name |
+| 1 | `Unknown7C` | `app/packets/pkchat.h:101` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/packets/pkchat.h:103` | neutral (D10): the member it returns |
+| 1 | `Get_Unknown54` | `app/packets/pkchat.h:104` | neutral (D10): the member it returns |
+| 1 | `Get_Unknown64` | `app/packets/pkchat.h:105` | neutral (D10): the member it returns |
+| 1 | `Unknown20` | `app/packets/pkchat.h:121` | untagged neutral name |
+| 1 | `Unknown30` | `app/packets/pkchat.h:122` | untagged neutral name |
+| 1 | `Add_Unknown20` | `app/packets/pkchat.h:124` | neutral (D10), as pkgroupserver's Add_Unknown18 |
+| 1 | `name` | `app/packets/pkchat.h:124` | neutral (D10), as pkgroupserver's Add_Unknown18 |
+| 1 | `Add_Unknown30` | `app/packets/pkchat.h:125` | neutral (D10) |
+| 1 | `name` | `app/packets/pkchat.h:125` | neutral (D10) |
 | 1 | `Unknown0C` | `app/packets/pkchatbasicrequest.cpp:6` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkchatbasicrequest.cpp:13` | untagged neutral name |
 | 1 | `Unknown20` | `app/packets/pkchatbasicrequest.cpp:14` | untagged neutral name |
@@ -13670,58 +13711,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown70` | `app/packets/pkchatproxy.h:130` | untagged neutral name |
 | 1 | `Unknown_BB3844` | `app/packets/pkchatstream.cpp:5` | neutral (D10) |
 | 1 | `Unknown04` | `app/packets/pkchatstream.cpp:17` | untagged neutral name |
+| 1 | `Unknown24` | `app/packets/pkchgbaseasset.cpp:9` | untagged neutral name |
+| 1 | `Unknown24` | `app/packets/pkchgbaseasset.h:32` | untagged neutral name |
 | 1 | `pkclickindicator` | `app/packets/pkclickindicator.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown0D` | `app/packets/pkclickindicator.h:33` | untagged neutral name |
-| 1 | `pkclientavatar` | `app/packets/pkclientavatar.h:16` | provisional, pk + its first named class's name |
-| 1 | `unknown10` | `app/packets/pkclientchat.cpp:94` | untagged neutral name |
-| 1 | `unknown0c` | `app/packets/pkclientchat.cpp:94` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkclientchat.cpp:96` | untagged neutral name |
-| 1 | `Unknown44` | `app/packets/pkclientchat.cpp:97` | untagged neutral name |
-| 1 | `Unknown48` | `app/packets/pkclientchat.cpp:98` | untagged neutral name |
-| 1 | `Unknown4C` | `app/packets/pkclientchat.cpp:99` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkclientchat.cpp:112` | untagged neutral name |
-| 1 | `Unknown24` | `app/packets/pkclientchat.cpp:113` | untagged neutral name |
-| 1 | `Unknown34` | `app/packets/pkclientchat.cpp:114` | untagged neutral name |
-| 1 | `ClientChatRequestPacketClass::Unknown_878D90` | `app/packets/pkclientchat.cpp:131` | neutral |
-| 1 | `Unknown04` | `app/packets/pkclientchat.cpp:134` | untagged neutral name |
-| 1 | `Unknown74` | `app/packets/pkclientchat.cpp:169` | untagged neutral name |
-| 1 | `Unknown78` | `app/packets/pkclientchat.cpp:170` | untagged neutral name |
-| 1 | `Unknown7C` | `app/packets/pkclientchat.cpp:171` | untagged neutral name |
-| 1 | `Unknown54` | `app/packets/pkclientchat.cpp:189` | untagged neutral name |
-| 1 | `Unknown64` | `app/packets/pkclientchat.cpp:190` | untagged neutral name |
-| 1 | `Unknown20` | `app/packets/pkclientchat.cpp:255` | untagged neutral name |
-| 1 | `Unknown30` | `app/packets/pkclientchat.cpp:264` | untagged neutral name |
-| 1 | `Add_Unknown20` | `app/packets/pkclientchat.cpp:305` | untagged neutral name |
-| 1 | `Add_Unknown30` | `app/packets/pkclientchat.cpp:310` | untagged neutral name |
-| 1 | `pkclientchat` | `app/packets/pkclientchat.h:16` | provisional, pk + the object's chat classes (CLIENT_CHAT 51 first) |
-| 1 | `unknown10` | `app/packets/pkclientchat.h:58` | untagged neutral name |
-| 1 | `unknown0c` | `app/packets/pkclientchat.h:58` | untagged neutral name |
-| 1 | `Unknown_878D90` | `app/packets/pkclientchat.h:66` | neutral: what 0x65CCD0 passes |
-| 1 | `stream` | `app/packets/pkclientchat.h:66` | neutral: parameter of Unknown_878D90 |
-| 1 | `Unknown0C` | `app/packets/pkclientchat.h:69` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkclientchat.h:70` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkclientchat.h:71` | untagged neutral name |
-| 1 | `Unknown24` | `app/packets/pkclientchat.h:72` | untagged neutral name |
-| 1 | `Unknown34` | `app/packets/pkclientchat.h:73` | untagged neutral name |
-| 1 | `Unknown44` | `app/packets/pkclientchat.h:74` | untagged neutral name |
-| 1 | `Unknown48` | `app/packets/pkclientchat.h:75` | untagged neutral name |
-| 1 | `Unknown4C` | `app/packets/pkclientchat.h:76` | untagged neutral name |
-| 1 | `Unknown54` | `app/packets/pkclientchat.h:97` | untagged neutral name |
-| 1 | `Unknown64` | `app/packets/pkclientchat.h:98` | untagged neutral name |
-| 1 | `Unknown74` | `app/packets/pkclientchat.h:99` | untagged neutral name |
-| 1 | `Unknown78` | `app/packets/pkclientchat.h:100` | untagged neutral name |
-| 1 | `Unknown7C` | `app/packets/pkclientchat.h:101` | untagged neutral name |
-| 1 | `Get_Unknown14` | `app/packets/pkclientchat.h:103` | neutral (D10): the member it returns |
-| 1 | `Get_Unknown54` | `app/packets/pkclientchat.h:104` | neutral (D10): the member it returns |
-| 1 | `Get_Unknown64` | `app/packets/pkclientchat.h:105` | neutral (D10): the member it returns |
-| 1 | `Unknown20` | `app/packets/pkclientchat.h:121` | untagged neutral name |
-| 1 | `Unknown30` | `app/packets/pkclientchat.h:122` | untagged neutral name |
-| 1 | `Add_Unknown20` | `app/packets/pkclientchat.h:124` | neutral (D10), as pkgroupserver's Add_Unknown18 |
-| 1 | `name` | `app/packets/pkclientchat.h:124` | neutral (D10), as pkgroupserver's Add_Unknown18 |
-| 1 | `Add_Unknown30` | `app/packets/pkclientchat.h:125` | neutral (D10) |
-| 1 | `name` | `app/packets/pkclientchat.h:125` | neutral (D10) |
-| 1 | `pkclientship` | `app/packets/pkclientship.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown00` | `app/packets/pkcolorization.cpp:20` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pkcolorization.cpp:21` | untagged neutral name |
 | 1 | `pkcolorization` | `app/packets/pkcolorization.h:15` | provisional, pk + its class's name |
@@ -13737,17 +13730,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/packets/pkcreate.h:26` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pkcreate.h:32` | untagged neutral name |
 | 1 | `Unknown17` | `app/packets/pkcreate.h:38` | untagged neutral name |
-| 1 | `unknown0c` | `app/packets/pkcreateattachment.cpp:6` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pkcreateattachment.cpp:6` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkcreateattachment.cpp:8` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pkcreateattachment.cpp:11` | untagged neutral name |
-| 1 | `Unknown1C` | `app/packets/pkcreateattachment.cpp:12` | untagged neutral name |
-| 1 | `pkcreateattachment` | `app/packets/pkcreateattachment.h:16` | provisional, pk + its first named class's name |
-| 1 | `unknown0c` | `app/packets/pkcreateattachment.h:25` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pkcreateattachment.h:25` | untagged neutral name |
-| 1 | `Unknown1C` | `app/packets/pkcreateattachment.h:31` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkcreateattachment.h:33` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pkcreateattachment.h:36` | untagged neutral name |
 | 1 | `Unknown2D4` | `app/packets/pkcreatecharacter.cpp:7` | untagged neutral name |
 | 1 | `Unknown2D8` | `app/packets/pkcreatecharacter.cpp:8` | untagged neutral name |
 | 1 | `Unknown2DC` | `app/packets/pkcreatecharacter.cpp:9` | untagged neutral name |
@@ -13776,6 +13758,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2DC` | `app/packets/pkcreatecharacter.h:44` | neutral (D10) |
 | 1 | `pkcta_request` | `app/packets/pkcta_request.h:15` | provisional, pk + its first named class's name |
 | 1 | `pkdamage` | `app/packets/pkdamage.h:16` | provisional, pk + its first named class's name |
+| 1 | `Unknown00` | `app/packets/pkdecal.cpp:21` | untagged neutral name |
+| 1 | `Unknown04` | `app/packets/pkdecal.cpp:22` | untagged neutral name |
+| 1 | `Unknown08` | `app/packets/pkdecal.cpp:23` | untagged neutral name |
+| 1 | `Unknown3C` | `app/packets/pkdecal.cpp:56` | untagged neutral name |
+| 1 | `DecalStruct` | `app/packets/pkdecal.h:27` | neutral (D10), the packet's 'NumDecals' |
+| 1 | `Unknown00` | `app/packets/pkdecal.h:29` | untagged neutral name |
+| 1 | `Unknown04` | `app/packets/pkdecal.h:30` | untagged neutral name |
+| 1 | `Unknown08` | `app/packets/pkdecal.h:31` | untagged neutral name |
+| 1 | `Unknown3C` | `app/packets/pkdecal.h:61` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |
 | 1 | `unknown60` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |
@@ -13849,7 +13840,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown28` | `app/packets/pkdirlock.h:46` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkdirlock.h:74` | untagged neutral name |
 | 1 | `Unknown34` | `app/packets/pkdirlock.h:90` | untagged neutral name |
-| 1 | `pkequipuse` | `app/packets/pkequipuse.h:16` | provisional, pk + its first named class's name |
+| 1 | `unknown34` | `app/packets/pkeffect.cpp:157` | neutral: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 1 | `unknown36` | `app/packets/pkeffect.cpp:157` | neutral: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 1 | `Unknown34` | `app/packets/pkeffect.cpp:165` | untagged neutral name |
+| 1 | `Unknown36` | `app/packets/pkeffect.cpp:166` | untagged neutral name |
+| 1 | `unknown34` | `app/packets/pkeffect.cpp:294` | neutral: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 1 | `unknown36` | `app/packets/pkeffect.cpp:294` | neutral: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 1 | `unknown34` | `app/packets/pkeffect.cpp:427` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 1 | `unknown36` | `app/packets/pkeffect.cpp:427` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 1 | `unknown34` | `app/packets/pkeffect.h:73` | neutral: parameter of ObjectToObjectEffectPacketClass |
+| 1 | `unknown36` | `app/packets/pkeffect.h:73` | neutral: parameter of ObjectToObjectEffectPacketClass |
+| 1 | `Unknown34` | `app/packets/pkeffect.h:92` | untagged neutral name |
+| 1 | `Unknown36` | `app/packets/pkeffect.h:93` | untagged neutral name |
+| 1 | `unknown34` | `app/packets/pkeffect.h:106` | neutral: parameter of ObjectToEffectEffectPacketClass |
+| 1 | `unknown36` | `app/packets/pkeffect.h:106` | neutral: parameter of ObjectToEffectEffectPacketClass |
+| 1 | `unknown34` | `app/packets/pkeffect.h:159` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 1 | `unknown36` | `app/packets/pkeffect.h:159` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
 | 1 | `unknown00` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
 | 1 | `unknown04` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
 | 1 | `unknown08` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
@@ -14117,6 +14123,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown3C` | `app/packets/pkgroupserver.h:117` | untagged neutral name |
 | 1 | `unknown38` | `app/packets/pkgroupserver.h:124` | untagged neutral name |
 | 1 | `Set_Unknown18` | `app/packets/pkgroupserver.h:131` | neutral (D10) |
+| 1 | `unknown0c` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `unknown14` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `unknown18` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pkguild.cpp:207` | untagged neutral name |
+| 1 | `type` | `app/packets/pkguild.h:49` | its fields |
+| 1 | `player_id` | `app/packets/pkguild.h:49` | its fields |
+| 1 | `optional_param` | `app/packets/pkguild.h:49` | its fields |
+| 1 | `inviter_name` | `app/packets/pkguild.h:83` | its fields |
+| 1 | `guild_name` | `app/packets/pkguild.h:83` | its fields |
+| 1 | `message_type` | `app/packets/pkguild.h:115` | its fields |
+| 1 | `other_name` | `app/packets/pkguild.h:115` | its fields |
+| 1 | `guild_name` | `app/packets/pkguild.h:115` | its fields |
+| 1 | `unknown0c` | `app/packets/pkguild.h:132` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pkguild.h:132` | untagged neutral name |
+| 1 | `unknown14` | `app/packets/pkguild.h:132` | untagged neutral name |
+| 1 | `unknown18` | `app/packets/pkguild.h:132` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkguild.h:140` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkguild.h:141` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pkguild.h:142` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pkguild.h:143` | untagged neutral name |
+| 1 | `old_guild_name` | `app/packets/pkguild.h:182` | its fields |
+| 1 | `new_guild_name` | `app/packets/pkguild.h:182` | its fields |
 | 1 | `Unknown_8B44E0` | `app/packets/pkguildplayeronline.cpp:41` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkguildplayeronline.cpp:364` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkguildplayeronline.cpp:366` | untagged neutral name |
@@ -14144,33 +14176,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ranks` | `app/packets/pkguildplayeronline.h:233` | the members' |
 | 1 | `Unknown68` | `app/packets/pkguildplayeronline.h:328` | untagged neutral name |
 | 1 | `Unknown6C` | `app/packets/pkguildplayeronline.h:329` | untagged neutral name |
-| 1 | `unknown0c` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `unknown10` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `unknown14` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pkguildranknamesrequestclient.cpp:207` | untagged neutral name |
-| 1 | `pkguildranknamesrequestclient` | `app/packets/pkguildranknamesrequestclient.h:16` | provisional, pk + its first named class's name |
-| 1 | `type` | `app/packets/pkguildranknamesrequestclient.h:49` | its fields |
-| 1 | `player_id` | `app/packets/pkguildranknamesrequestclient.h:49` | its fields |
-| 1 | `optional_param` | `app/packets/pkguildranknamesrequestclient.h:49` | its fields |
-| 1 | `inviter_name` | `app/packets/pkguildranknamesrequestclient.h:83` | its fields |
-| 1 | `guild_name` | `app/packets/pkguildranknamesrequestclient.h:83` | its fields |
-| 1 | `message_type` | `app/packets/pkguildranknamesrequestclient.h:115` | its fields |
-| 1 | `other_name` | `app/packets/pkguildranknamesrequestclient.h:115` | its fields |
-| 1 | `guild_name` | `app/packets/pkguildranknamesrequestclient.h:115` | its fields |
-| 1 | `unknown0c` | `app/packets/pkguildranknamesrequestclient.h:132` | untagged neutral name |
-| 1 | `unknown10` | `app/packets/pkguildranknamesrequestclient.h:132` | untagged neutral name |
-| 1 | `unknown14` | `app/packets/pkguildranknamesrequestclient.h:132` | untagged neutral name |
-| 1 | `unknown18` | `app/packets/pkguildranknamesrequestclient.h:132` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkguildranknamesrequestclient.h:140` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkguildranknamesrequestclient.h:141` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkguildranknamesrequestclient.h:142` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pkguildranknamesrequestclient.h:143` | untagged neutral name |
-| 1 | `old_guild_name` | `app/packets/pkguildranknamesrequestclient.h:182` | its fields |
-| 1 | `new_guild_name` | `app/packets/pkguildranknamesrequestclient.h:182` | its fields |
+| 1 | `Unknown_PacketDataClass` | `app/packets/pkhandoff.cpp:18` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pkhandoff.cpp:45` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkhandoff.h:34` | neutral (D10) |
 | 1 | `pkhullupgrade` | `app/packets/pkhullupgrade.h:16` | provisional, pk + its first named class's name |
 | 1 | `raw` | `app/packets/pkincapacitancerequest.cpp:68` | neutral: parameter of IncapacitanceRequestRescuePacket::IncapacitanceRequestRescuePacket |
 | 1 | `unknown0C` | `app/packets/pkincapacitancerequest.cpp:91` | neutral: parameter of IncapacitanceDetailsPacket::IncapacitanceDetailsPacket |
@@ -14186,18 +14194,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkincapacitancerequest.h:77` | neutral (D10) |
 | 1 | `Unknown128` | `app/packets/pkincapacitancerequest.h:79` | neutral (D10) |
 | 1 | `unknown` | `app/packets/pkincapacitancerequest.h:92` | neutral (D10) |
-| 1 | `Unknown14` | `app/packets/pkinitrenderstate.cpp:38` | untagged neutral name |
-| 1 | `pkinitrenderstate` | `app/packets/pkinitrenderstate.h:16` | provisional, pk + its first named class's name |
-| 1 | `game_id` | `app/packets/pkinitrenderstate.h:25` | its fields |
-| 1 | `render_state_id` | `app/packets/pkinitrenderstate.h:25` | its fields |
-| 1 | `link_id` | `app/packets/pkinitrenderstate.h:25` | its fields |
-| 1 | `game_id` | `app/packets/pkinitrenderstate.h:43` | its fields |
-| 1 | `render_state_id` | `app/packets/pkinitrenderstate.h:43` | its fields |
-| 1 | `Unknown14` | `app/packets/pkinitrenderstate.h:49` | untagged neutral name |
-| 1 | `game_id` | `app/packets/pkinitrenderstate.h:60` | its fields |
-| 1 | `render_state_id` | `app/packets/pkinitrenderstate.h:60` | its fields |
-| 1 | `game_id` | `app/packets/pkinitrenderstate.h:77` | its fields |
-| 1 | `render_state_id` | `app/packets/pkinitrenderstate.h:77` | its fields |
 | 1 | `pkinventorymove` | `app/packets/pkinventorymove.h:15` | provisional, pk + its first class's name |
 | 1 | `InventoryEnum` | `app/packets/pkinventorymove.h:21` | neutral placeholder (D10) |
 | 1 | `INVENTORY_NONE` | `app/packets/pkinventorymove.h:23` | neutral placeholder (D10) |
@@ -14223,6 +14219,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/packets/pkjoblist.h:30` | untagged neutral name |
 | 1 | `Unknown30` | `app/packets/pkjoblist.h:31` | untagged neutral name |
 | 1 | `unknown08` | `app/packets/pkjoblist.h:46` | untagged neutral name |
+| 1 | `Unknown58` | `app/packets/pkjoin.cpp:7` | untagged neutral name |
+| 1 | `Unknown_PacketDataClass` | `app/packets/pkjoin.cpp:15` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkjoin.h:33` | neutral (D10) |
+| 1 | `Unknown58` | `app/packets/pkjoin.h:35` | neutral (D10) |
+| 1 | `Unknown5C` | `app/packets/pkjoin.h:36` | neutral (D10) |
 | 1 | `unknown` | `app/packets/pklogin.cpp:7` | untagged neutral name |
 | 1 | `UnknownA4` | `app/packets/pklogin.cpp:9` | untagged neutral name |
 | 1 | `UnknownA8` | `app/packets/pklogin.cpp:13` | untagged neutral name |
@@ -14253,16 +14254,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkmanufactureitemcatagorypacket` | `app/packets/pkmanufactureitemcatagorypacket.h:15` | provisional, pk + its first named class's name |
 | 1 | `raw` | `app/packets/pkmanufactureitemcatagorypacket.h:28` | neutral: parameter of ManufactureSetModePacketClass |
 | 1 | `Packet_007DClass` | `app/packets/pkmanufactureitemcatagorypacket.h:84` | neutral (D10): opcode 0x007D |
-| 1 | `Unknown58` | `app/packets/pkmasterjoin.cpp:7` | untagged neutral name |
-| 1 | `Unknown_PacketDataClass` | `app/packets/pkmasterjoin.cpp:15` | untagged neutral name |
-| 1 | `pkmasterjoin` | `app/packets/pkmasterjoin.h:15` | provisional, pk + its first named class's name |
-| 1 | `Unknown0C` | `app/packets/pkmasterjoin.h:33` | neutral (D10) |
-| 1 | `Unknown58` | `app/packets/pkmasterjoin.h:35` | neutral (D10) |
-| 1 | `Unknown5C` | `app/packets/pkmasterjoin.h:36` | neutral (D10) |
-| 1 | `pkmessagechatstream` | `app/packets/pkmessagechatstream.h:15` | provisional, pk + its class's name |
-| 1 | `pkmessageline` | `app/packets/pkmessageline.h:16` | provisional, pk + the object's MessageLinePacketClass |
-| 1 | `pkmessagestring` | `app/packets/pkmessagestring.h:15` | provisional, pk + its class's name |
-| 1 | `pkmessagetime` | `app/packets/pkmessagetime.h:15` | provisional, pk + its Print text 'Message_Time' |
 | 1 | `pkmissionforfeit` | `app/packets/pkmissionforfeit.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown0c` | `app/packets/pkmodechange.cpp:7` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmodechange.cpp:8` | untagged neutral name |
@@ -14275,16 +14266,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown0c` | `app/packets/pkmoderequest.h:24` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmoderequest.h:32` | untagged neutral name |
 | 1 | `pkmove` | `app/packets/pkmove.h:15` | provisional, pk + its class's name |
-| 1 | `Unknown00` | `app/packets/pknamedecal.cpp:21` | untagged neutral name |
-| 1 | `Unknown04` | `app/packets/pknamedecal.cpp:22` | untagged neutral name |
-| 1 | `Unknown08` | `app/packets/pknamedecal.cpp:23` | untagged neutral name |
-| 1 | `Unknown3C` | `app/packets/pknamedecal.cpp:56` | untagged neutral name |
-| 1 | `pknamedecal` | `app/packets/pknamedecal.h:16` | provisional, pk + its first named class's name |
-| 1 | `DecalStruct` | `app/packets/pknamedecal.h:27` | neutral (D10), the packet's 'NumDecals' |
-| 1 | `Unknown00` | `app/packets/pknamedecal.h:29` | untagged neutral name |
-| 1 | `Unknown04` | `app/packets/pknamedecal.h:30` | untagged neutral name |
-| 1 | `Unknown08` | `app/packets/pknamedecal.h:31` | untagged neutral name |
-| 1 | `Unknown3C` | `app/packets/pknamedecal.h:61` | untagged neutral name |
 | 1 | `pknavdelete` | `app/packets/pknavdelete.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown10` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
 | 1 | `unknown18` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
@@ -14327,23 +14308,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkoption` | `app/packets/pkoption.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown15` | `app/packets/pkoption.h:35` | untagged neutral name |
 | 1 | `pkpetitionstuck` | `app/packets/pkpetitionstuck.h:15` | provisional, pk + its class's name |
-| 1 | `unknown34` | `app/packets/pkpointeffect.cpp:157` | neutral: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 1 | `unknown36` | `app/packets/pkpointeffect.cpp:157` | neutral: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 1 | `Unknown34` | `app/packets/pkpointeffect.cpp:165` | untagged neutral name |
-| 1 | `Unknown36` | `app/packets/pkpointeffect.cpp:166` | untagged neutral name |
-| 1 | `unknown34` | `app/packets/pkpointeffect.cpp:294` | neutral: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 1 | `unknown36` | `app/packets/pkpointeffect.cpp:294` | neutral: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 1 | `unknown34` | `app/packets/pkpointeffect.cpp:427` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 1 | `unknown36` | `app/packets/pkpointeffect.cpp:427` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 1 | `pkpointeffect` | `app/packets/pkpointeffect.h:15` | provisional, pk + its first named class's name |
-| 1 | `unknown34` | `app/packets/pkpointeffect.h:73` | neutral: parameter of ObjectToObjectEffectPacketClass |
-| 1 | `unknown36` | `app/packets/pkpointeffect.h:73` | neutral: parameter of ObjectToObjectEffectPacketClass |
-| 1 | `Unknown34` | `app/packets/pkpointeffect.h:92` | untagged neutral name |
-| 1 | `Unknown36` | `app/packets/pkpointeffect.h:93` | untagged neutral name |
-| 1 | `unknown34` | `app/packets/pkpointeffect.h:106` | neutral: parameter of ObjectToEffectEffectPacketClass |
-| 1 | `unknown36` | `app/packets/pkpointeffect.h:106` | neutral: parameter of ObjectToEffectEffectPacketClass |
-| 1 | `unknown34` | `app/packets/pkpointeffect.h:159` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 1 | `unknown36` | `app/packets/pkpointeffect.h:159` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
 | 1 | `Unknown1A0` | `app/packets/pkrecustomize.cpp:6` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkrecustomize.cpp:8` | untagged neutral name |
 | 1 | `Unknown1A4` | `app/packets/pkrecustomize.cpp:11` | untagged neutral name |
@@ -14383,6 +14347,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown118` | `app/packets/pkrecustomize.h:81` | untagged neutral name |
 | 1 | `Unknown118` | `app/packets/pkrecustomize.h:89` | neutral (D10) |
 | 1 | `Unknown118` | `app/packets/pkrecustomize.h:105` | neutral (D10) |
+| 1 | `ip` | `app/packets/pkredirect.cpp:6` | neutral: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
+| 1 | `ip` | `app/packets/pkredirect.h:25` | neutral: parameter of ClientRedirectPacketClass |
 | 1 | `pkreferralpointsavailable` | `app/packets/pkreferralpointsavailable.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown0c` | `app/packets/pkregistrationresult.cpp:6` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkregistrationresult.cpp:6` | untagged neutral name |
@@ -14397,29 +14363,45 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/packets/pkregistrationresult.h:33` | untagged neutral name |
 | 1 | `Unknown58` | `app/packets/pkregistrationresult.h:34` | untagged neutral name |
 | 1 | `pkremove` | `app/packets/pkremove.h:16` | provisional, pk + its first named class's name |
-| 1 | `unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
-| 1 | `pkrequesttarget` | `app/packets/pkrequesttarget.h:16` | provisional, pk + its first named class's name |
-| 1 | `unknown10` | `app/packets/pkrequesttarget.h:57` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkrequesttarget.h:65` | untagged neutral name |
-| 1 | `pkrequesttime` | `app/packets/pkrequesttime.h:15` | provisional, pk + its first class's name |
+| 1 | `Unknown14` | `app/packets/pkrenderstate.cpp:38` | untagged neutral name |
+| 1 | `game_id` | `app/packets/pkrenderstate.h:25` | its fields |
+| 1 | `render_state_id` | `app/packets/pkrenderstate.h:25` | its fields |
+| 1 | `link_id` | `app/packets/pkrenderstate.h:25` | its fields |
+| 1 | `game_id` | `app/packets/pkrenderstate.h:43` | its fields |
+| 1 | `render_state_id` | `app/packets/pkrenderstate.h:43` | its fields |
+| 1 | `Unknown14` | `app/packets/pkrenderstate.h:49` | untagged neutral name |
+| 1 | `game_id` | `app/packets/pkrenderstate.h:60` | its fields |
+| 1 | `render_state_id` | `app/packets/pkrenderstate.h:60` | its fields |
+| 1 | `game_id` | `app/packets/pkrenderstate.h:77` | its fields |
+| 1 | `render_state_id` | `app/packets/pkrenderstate.h:77` | its fields |
+| 1 | `raw` | `app/packets/pkrequestinfo.cpp:10` | neutral: parameter of RequestInfoPacketClass::RequestInfoPacketClass |
+| 1 | `raw` | `app/packets/pkrequestinfo.h:26` | neutral: parameter of RequestInfoPacketClass |
 | 1 | `pkrequesttransformchange` | `app/packets/pkrequesttransformchange.h:16` | provisional, pk + its first named class's name |
-| 1 | `Unknown_PacketDataClass` | `app/packets/pkserverhandoff.cpp:18` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pkserverhandoff.cpp:45` | untagged neutral name |
-| 1 | `pkserverhandoff` | `app/packets/pkserverhandoff.h:15` | provisional, pk + its first named class's name |
-| 1 | `Unknown0C` | `app/packets/pkserverhandoff.h:34` | neutral (D10) |
-| 1 | `pkserverparameters` | `app/packets/pkserverparameters.h:15` | provisional, pk + its class's name |
-| 1 | `pkserverready` | `app/packets/pkserverready.h:15` | provisional, pk + its Print text 'Server_Ready' |
-| 1 | `ip` | `app/packets/pkserverready.h:24` | neutral: parameter of ServerReadyPacketClass |
-| 1 | `ip` | `app/packets/pkserverredirect.cpp:6` | neutral: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
-| 1 | `pkserverredirect` | `app/packets/pkserverredirect.h:15` | provisional, pk + its first named class's name |
-| 1 | `ip` | `app/packets/pkserverredirect.h:25` | neutral: parameter of ClientRedirectPacketClass |
+| 1 | `player_id` | `app/packets/pksbase.h:27` | after the members they set |
+| 1 | `action` | `app/packets/pksbase.h:27` | after the members they set |
+| 1 | `starbase_id` | `app/packets/pksbase.h:27` | after the members they set |
+| 1 | `Unknown15` | `app/packets/pksbase.h:37` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pksbaseavatar.cpp:8` | untagged neutral name |
+| 1 | `Unknown1C` | `app/packets/pksbaseavatar.cpp:8` | untagged neutral name |
+| 1 | `Unknown20` | `app/packets/pksbaseavatar.cpp:8` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pksbaseavatar.cpp:47` | untagged neutral name |
+| 1 | `avatar_id` | `app/packets/pksbaseavatar.h:26` | the fields' |
+| 1 | `room_type` | `app/packets/pksbaseavatar.h:26` | the fields' |
+| 1 | `orient` | `app/packets/pksbaseavatar.h:26` | the fields' |
+| 1 | `position` | `app/packets/pksbaseavatar.h:26` | the fields' |
+| 1 | `action_flag` | `app/packets/pksbaseavatar.h:26` | the fields' |
+| 1 | `Unknown18` | `app/packets/pksbaseavatar.h:36` | untagged neutral name |
+| 1 | `Unknown1C` | `app/packets/pksbaseavatar.h:37` | untagged neutral name |
+| 1 | `Unknown20` | `app/packets/pksbaseavatar.h:38` | untagged neutral name |
+| 1 | `avatar_id` | `app/packets/pksbaseavatar.h:46` | the fields' |
+| 1 | `orient` | `app/packets/pksbaseavatar.h:46` | the fields' |
+| 1 | `position` | `app/packets/pksbaseavatar.h:46` | the fields' |
+| 1 | `action_flag` | `app/packets/pksbaseavatar.h:46` | the fields' |
+| 1 | `room` | `app/packets/pksbaseavatar.h:46` | the fields' |
+| 1 | `Unknown14` | `app/packets/pksbaseavatar.h:56` | untagged neutral name |
 | 1 | `pksetclienttype` | `app/packets/pksetclienttype.h:15` | provisional, pk + its class's name |
 | 1 | `pksetzband` | `app/packets/pksetzband.h:16` | provisional, pk + its first named class's name |
 | 1 | `pkskill` | `app/packets/pkskill.h:16` | provisional, pk + its first named class's name |
-| 1 | `raw` | `app/packets/pkskillstringrq.cpp:10` | neutral: parameter of RequestInfoPacketClass::RequestInfoPacketClass |
-| 1 | `pkskillstringrq` | `app/packets/pkskillstringrq.h:16` | provisional, pk + its first named class's name |
-| 1 | `raw` | `app/packets/pkskillstringrq.h:26` | neutral: parameter of RequestInfoPacketClass |
 | 1 | `pksoundcommand` | `app/packets/pksoundcommand.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown0_c` | `app/packets/pkspendreferralpoint.cpp:6` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkspendreferralpoint.cpp:6` | untagged neutral name |
@@ -14428,30 +14410,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkspendreferralpoint.h:34` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkspendreferralpoint.h:35` | untagged neutral name |
 | 1 | `pkspline` | `app/packets/pkspline.h:15` | provisional, pk + its class's name |
-| 1 | `Unknown18` | `app/packets/pkstarbase_avatar_change.cpp:8` | untagged neutral name |
-| 1 | `Unknown1C` | `app/packets/pkstarbase_avatar_change.cpp:8` | untagged neutral name |
-| 1 | `Unknown20` | `app/packets/pkstarbase_avatar_change.cpp:8` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkstarbase_avatar_change.cpp:47` | untagged neutral name |
-| 1 | `pkstarbase_avatar_change` | `app/packets/pkstarbase_avatar_change.h:16` | provisional, pk + its first named class's name |
-| 1 | `avatar_id` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
-| 1 | `room_type` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
-| 1 | `orient` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
-| 1 | `position` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
-| 1 | `action_flag` | `app/packets/pkstarbase_avatar_change.h:26` | the fields' |
-| 1 | `Unknown18` | `app/packets/pkstarbase_avatar_change.h:36` | untagged neutral name |
-| 1 | `Unknown1C` | `app/packets/pkstarbase_avatar_change.h:37` | untagged neutral name |
-| 1 | `Unknown20` | `app/packets/pkstarbase_avatar_change.h:38` | untagged neutral name |
-| 1 | `avatar_id` | `app/packets/pkstarbase_avatar_change.h:46` | the fields' |
-| 1 | `orient` | `app/packets/pkstarbase_avatar_change.h:46` | the fields' |
-| 1 | `position` | `app/packets/pkstarbase_avatar_change.h:46` | the fields' |
-| 1 | `action_flag` | `app/packets/pkstarbase_avatar_change.h:46` | the fields' |
-| 1 | `room` | `app/packets/pkstarbase_avatar_change.h:46` | the fields' |
-| 1 | `Unknown14` | `app/packets/pkstarbase_avatar_change.h:56` | untagged neutral name |
-| 1 | `pkstarbasetow` | `app/packets/pkstarbasetow.h:16` | provisional, pk + its first named class's name |
-| 1 | `player_id` | `app/packets/pkstarbasetow.h:27` | after the members they set |
-| 1 | `action` | `app/packets/pkstarbasetow.h:27` | after the members they set |
-| 1 | `starbase_id` | `app/packets/pkstarbasetow.h:27` | after the members they set |
-| 1 | `Unknown15` | `app/packets/pkstarbasetow.h:37` | untagged neutral name |
+| 1 | `ip` | `app/packets/pksrvready.h:24` | neutral: parameter of ServerReadyPacketClass |
 | 1 | `pkstart` | `app/packets/pkstart.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown` | `app/packets/pkstart.h:25` | untagged neutral name |
 | 1 | `unknown00` | `app/packets/pktalktreeaction.cpp:11` | untagged neutral name |
@@ -14460,6 +14419,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown00` | `app/packets/pktalktreeaction.h:26` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktalktreeaction.h:28` | neutral (D10) |
 | 1 | `Unknown11` | `app/packets/pktalktreeaction.h:83` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pktarget.cpp:62` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pktarget.cpp:62` | untagged neutral name |
+| 1 | `unknown10` | `app/packets/pktarget.h:57` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pktarget.h:65` | untagged neutral name |
 | 1 | `Unknown1388Struct` | `app/packets/pktask.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktask.cpp:11` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pktask.cpp:12` | untagged neutral name |
@@ -14509,7 +14472,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pktilt` | `app/packets/pktilt.h:16` | provisional, pk + its first named class's name |
 | 1 | `pktrade` | `app/packets/pktrade.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown11` | `app/packets/pktrade.h:36` | untagged neutral name |
-| 1 | `pktriggeremote` | `app/packets/pktriggeremote.h:15` | provisional, pk + its first class's name |
 | 1 | `pkturn` | `app/packets/pkturn.h:16` | provisional, pk + its first named class's name |
 | 1 | `pkuitrigger` | `app/packets/pkuitrigger.h:16` | provisional, pk + its first named class's name |
 | 1 | `pkunknown_861760` | `app/packets/pkunknown_861760.h:15` | provisional, neutral (D10): the object's first address |
@@ -14521,8 +14483,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/packets/pkunknown_867010.h:36` | untagged neutral name |
 | 1 | `pkunknown_873a00` | `app/packets/pkunknown_873a00.h:15` | provisional, neutral (D10): the object's first address |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkunknown_873a00.h:23` | untagged neutral name |
-| 1 | `Unknown_PacketDataClass` | `app/packets/pkunknown_877640.cpp:17` | untagged neutral name |
-| 1 | `pkunknown_877640` | `app/packets/pkunknown_877640.h:15` | provisional, neutral (D10): the object's first address |
 | 1 | `pkverbrequest` | `app/packets/pkverbrequest.h:16` | provisional, pk + its first named class's name |
 | 1 | `game_id` | `app/packets/pkverbrequest.h:62` | the members' |
 | 1 | `drops` | `app/packets/pkverbrequest.h:62` | the members' |
@@ -14690,6 +14650,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, auxdata.cpp's stem and the clock it declares |
 | 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:20` | neutral: a description in unknown_4be9d0.h, no client name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:69` | untagged neutral name |
+| 1 | `i` | `app/shared/avatar_desc.cpp:199` | neutral: a loop index |
 | 1 | `Unknown_PacketDataClass` | `app/shared/avatar_desc.h:70` | untagged neutral name |
 | 1 | `convert` | `app/shared/avatar_desc.h:92` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:109` | untagged neutral name |
@@ -15984,7 +15945,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get` | `app/shared/unknown_4a2690.cpp:27` | neutral (D10) |
 | 1 | `_Relations` | `app/shared/unknown_4a2690.cpp:33` | neutral (D10) |
 | 1 | `Unknown_B72F54` | `app/shared/unknown_4a2690.cpp:34` | neutral (D10): its address |
-| 1 | `id` | `app/shared/unknown_4a2690.cpp:62` | neutral: parameter of IDManagerClass::Find |
+| 1 | `id` | `app/shared/unknown_4a2690.cpp:67` | neutral: parameter of IDManagerClass::Find |
 | 1 | `unknown_4be9d0.h` | `app/shared/unknown_4be9d0.h:15` | neutral (D137) |
 | 1 | `Unknown_4BE9D0` | `app/shared/unknown_4be9d0.h:20` | neutral (D10); callers avatar_desc.cpp's 0x4C1460 / 0x4C15F0 / Convert_Names, 0x5D6DC0, 0x616220, 0x649FE0 |
 | 1 | `unknown_4dfbf0.h` | `app/shared/unknown_4dfbf0.h:19` | provisional file name (D137) |
@@ -16098,7 +16059,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/wwudp/cordmgr.h:160` | neutral: parameter of Process_ACK1_Packet |
 | 1 | `unknown` | `app/wwudp/cordmgr.h:161` | neutral: parameter of Process_ACK2_Packet |
 | 1 | `unknown` | `app/wwudp/cordmgr.h:172` | neutral: parameter of Process_Go_Away_Packet |
-| 1 | `unknown_cordmsg.cpp` | `app/wwudp/unknown_cordmsg.cpp:12` | PROVISIONAL file name (no assert or __FILE__ names the object) |
 | 2 | `ambientsoundmanager.h` | `app/audio/ambientsoundmanager.h:5` | ambientsoundmanager.cpp is the client's; header name assumed |
 | 2 | `AmbientSoundManagerClass` | `app/audio/ambientsoundmanager.h:23` | d24: class-from-file (D24) for audio/ambientsoundmanager.cpp (P-L18-2) |
 | 2 | `RandomSoundStruct` | `app/audio/ambientsoundmanager.h:27` | what it holds (the channel array's name is the client's RandomSounds) |
@@ -16186,6 +16146,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `VectorINIClass` | `app/audio/sound_ini.h:14` | builder: parameter of file |
 | 2 | `ini` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
 | 2 | `section` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `name` | `app/audio/soundlib.cpp:179` | builder: the section name, upper-cased |
 | 2 | `filename` | `app/audio/soundlib.cpp:241` | builder: parameter of SoundDefinition::SoundDefinition |
 | 2 | `SoundDefinition::Create_Sound` | `app/audio/soundlib.cpp:302` | builder |
 | 2 | `mode` | `app/audio/soundlib.cpp:302` | builder: parameter of SoundDefinition::Create_Sound |
@@ -16718,6 +16679,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camctrl_tractor.h` | `app/client/camctrl_tractor.h:3` | d24: header name from camctrl_tractor.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_tractor.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_tractor.h:18` | d24: override of the NAME 5 virtual |
+| 2 | `camctrl_warp.h` | `app/client/camctrl_warp.h:3` | d24: camctrl_ + WarpCameraControllerClass's stem, after camctrl_tractor and before camera_manager in retail's object order (D289; call C12); was unknown_7979a0 |
+| 2 | `Set_World_Up` | `app/client/camctrl_warp.h:19` | builder: what it stores |
+| 2 | `on` | `app/client/camctrl_warp.h:19` | builder: parameter of Set_World_Up |
+| 2 | `Set_Target_ID` | `app/client/camctrl_warp.h:20` | builder: what it stores |
+| 2 | `id` | `app/client/camctrl_warp.h:20` | builder: parameter of Set_Target_ID |
+| 2 | `WorldUp` | `app/client/camctrl_warp.h:21` | builder: what 0x79C970 does with it; was Unknown14 |
+| 2 | `Start` | `app/client/camctrl_warp.h:31` | d24: override of the NAME 5 virtual |
+| 2 | `Stop` | `app/client/camctrl_warp.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `cam` | `app/client/camera_manager.cpp:189` | builder |
 | 2 | `target` | `app/client/camera_manager.cpp:361` | builder: the tractor target |
 | 2 | `cam` | `app/client/camera_manager.cpp:534` | builder |
@@ -17642,7 +17611,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `height` | `app/client/dynamic_window_render_object.cpp:257` | builder: the natural height |
 | 2 | `dynamic_window_render_object.h` | `app/client/dynamic_window_render_object.h:23` | d24: header name assumed from the client's dynamic_window_render_object.cpp |
 | 2 | `child` | `app/client/dynamic_window_render_object.h:42` | builder: parameter of Remove |
-| 2 | `Or_Flags` | `app/client/dynamic_window_render_object.h:44` | builder: ORs bits in, returns the result |
+| 2 | `Or_Flags` | `app/client/dynamic_window_render_object.h:44` | builder: ORs bits in, returns the result  // PLACEMENT: provisional (D137): one inline for the four elements (DV5); the client's header for it is not shown |
 | 2 | `dest` | `app/client/dynamic_window_render_object.h:44` | builder: parameter of Or_Flags |
 | 2 | `bits` | `app/client/dynamic_window_render_object.h:44` | builder: parameter of Or_Flags |
 | 2 | `box` | `app/client/dynamic_window_render_object.h:60` | builder: parameter of Get_Bounding_Box |
@@ -18328,6 +18297,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `qy` | `app/client/fontsys.cpp:637` | builder |
 | 2 | `vt` | `app/client/fontsys.cpp:638` | builder |
 | 2 | `rows` | `app/client/fontsys.cpp:639` | builder |
+| 2 | `xs` | `app/client/fontsys.cpp:648` | builder: the cell's x / y scale |
+| 2 | `xs` | `app/client/fontsys.cpp:648` | builder: parameter of xs |
+| 2 | `ys` | `app/client/fontsys.cpp:648` | builder: parameter of xs |
+| 2 | `lift` | `app/client/fontsys.cpp:660` | builder: how far the cell's corners rise and fall (the rotation) |
+| 2 | `lift` | `app/client/fontsys.cpp:660` | builder: parameter of lift |
 | 2 | `cell` | `app/client/fontsys.cpp:683` | builder: the underline cell's size as read and as a float (the client copies +0x2E0 to a slot before the fild, 0x6D7639: an int local; converted straight from the member the residue is 78) |
 | 2 | `cell` | `app/client/fontsys.cpp:683` | builder: parameter of cell |
 | 2 | `size2` | `app/client/fontsys.cpp:683` | builder: parameter of cell |
@@ -18360,6 +18334,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/fontsys.h:82` | builder: parameter of Append_Ellipsis |
 | 2 | `Update_Text` | `app/client/fontsys.h:83` | builder: the client's label |
 | 2 | `color` | `app/client/fontsys.h:84` | builder: parameter of Change_Color |
+| 2 | `value` | `app/client/fontsys.h:85` | builder: parameter of Set_Alpha |
 | 2 | `Set_Complete` | `app/client/fontsys.h:86` | builder: what it sets |
 | 2 | `on` | `app/client/fontsys.h:86` | builder: parameter of Set_Complete |
 | 2 | `Clear_Revealed_Letters` | `app/client/fontsys.h:87` | builder: what it clears |
@@ -18381,6 +18356,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Height` | `app/client/fontsys.h:129` | what it holds |
 | 2 | `Bits` | `app/client/fontsys.h:130` | what it holds |
 | 2 | `Windowed` | `app/client/fontsys.h:131` | what it holds |
+| 2 | `ScaleRotationAlpha` | `app/client/fontsys.h:138` | builder; was Unknown2F4 |
 | 2 | `FontSysCursor::FontSysCursor` | `app/client/fontsys_cursor.cpp:24` | builder |
 | 2 | `fontsys_cursor.h` | `app/client/fontsys_cursor.h:18` | d24: the header of fontsys_cursor.cpp |
 | 2 | `iface` | `app/client/fontsys_cursor.h:31` | builder: parameter of FontSysCursor |
@@ -18724,6 +18700,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `g` | `app/client/gd_robj.h:57` | builder: parameter of Set_Emissive |
 | 2 | `b` | `app/client/gd_robj.h:57` | builder: parameter of Set_Emissive |
 | 2 | `RObj` | `app/client/gd_robj.h:65` | builder: the assert's |
+| 2 | `FontStyle` | `app/client/gd_robj.h:66` | builder; was Unknown34: the style Set_Font_Style (+0x98) stores |
 | 2 | `gd_screen.h` | `app/client/gd_screen.h:11` | after its one class, ScreenGadget; the link order puts the file between gd_robj.cpp and gd_scut_proxy.cpp |
 | 2 | `arg` | `app/client/gd_screen.h:20` | builder: parameter of ScreenGadget |
 | 2 | `UIScutProxyGadgetClass::Action` | `app/client/gd_scut_proxy.cpp:21` | builder; was Unknown_2C |
@@ -18813,11 +18790,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `slot_render` | `app/client/gd_slot_data.h:76` | builder: parameter of SlotDataShortcutGadget |
 | 2 | `gd_starmap.h` | `app/client/gd_starmap.h:17` | d24: header name assumed from the client's gd_starmap.cpp |
 | 2 | `pip` | `app/client/gd_starmap.h:27` | builder: parameter of StarmapGadgetClass |
-| 2 | `Unknown_671300Class::Action` | `app/client/gd_text_editor.cpp:56` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/gd_text_editor.cpp:56` | builder: parameter of Unknown_671300Class::Action |
-| 2 | `mask` | `app/client/gd_text_editor.cpp:56` | builder: parameter of Unknown_671300Class::Action |
-| 2 | `x` | `app/client/gd_text_editor.cpp:56` | builder: parameter of Unknown_671300Class::Action |
-| 2 | `y` | `app/client/gd_text_editor.cpp:56` | builder: parameter of Unknown_671300Class::Action |
 | 2 | `TextEditorGadget::TextEditorGadget` | `app/client/gd_text_editor.cpp:119` | builder |
 | 2 | `slider` | `app/client/gd_text_editor.cpp:119` | builder: parameter of TextEditorGadget::TextEditorGadget |
 | 2 | `robj` | `app/client/gd_text_editor.cpp:165` | builder: parameter of TextEditorGadget::Change_Render_Obj |
@@ -18854,11 +18826,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Split` | `app/client/gd_text_editor.h:66` | what it holds |
 | 2 | `LineCount` | `app/client/gd_text_editor.h:69` | what it holds |
 | 2 | `Client` | `app/client/gd_text_editor.h:79` | its type |
-| 2 | `ThrustButtonClass::Action` | `app/client/gd_uiback.cpp:18` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/gd_uiback.cpp:18` | builder: parameter of ThrustButtonClass::Action |
-| 2 | `mask` | `app/client/gd_uiback.cpp:18` | builder: parameter of ThrustButtonClass::Action |
-| 2 | `x` | `app/client/gd_uiback.cpp:18` | builder: parameter of ThrustButtonClass::Action |
-| 2 | `y` | `app/client/gd_uiback.cpp:18` | builder: parameter of ThrustButtonClass::Action |
 | 2 | `UIBackGadget::UIBackGadget` | `app/client/gd_uiback.cpp:53` | builder |
 | 2 | `UIBackGadget::UIBackGadget` | `app/client/gd_uiback.cpp:55` | builder |
 | 2 | `render_object` | `app/client/gd_uiback.cpp:58` | builder: parameter of RenderObjTargetClass |
@@ -19072,30 +19039,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Loaded` | `app/client/html/image/image.h:50` | set by Open, cleared by Update |
 | 2 | `Path` | `app/client/html/image/image.h:51` | the directory sprintf puts before the url (size not settled: nothing after it) |
 | 2 | `Face` | `app/client/html/image/image.h:57` | compared with Get_Font's face |
-| 2 | `TagSet::Add_All` | `app/client/html/unknown_htmlattrib.cpp:24` | builder |
-| 2 | `other` | `app/client/html/unknown_htmlattrib.cpp:24` | builder: parameter of TagSet::Add_All |
-| 2 | `TagSet::Set` | `app/client/html/unknown_htmlattrib.cpp:35` | builder |
-| 2 | `key` | `app/client/html/unknown_htmlattrib.cpp:35` | builder: parameter of TagSet::Set |
-| 2 | `value` | `app/client/html/unknown_htmlattrib.cpp:35` | builder: parameter of TagSet::Set |
-| 2 | `length` | `app/client/html/unknown_htmlattrib.cpp:35` | builder: parameter of TagSet::Set |
-| 2 | `TagSet::Get` | `app/client/html/unknown_htmlattrib.cpp:52` | builder |
-| 2 | `key` | `app/client/html/unknown_htmlattrib.cpp:52` | builder: parameter of TagSet::Get |
-| 2 | `TagSet::Push` | `app/client/html/unknown_htmlattrib.cpp:66` | builder |
-| 2 | `key` | `app/client/html/unknown_htmlattrib.cpp:66` | builder: parameter of TagSet::Push |
-| 2 | `value` | `app/client/html/unknown_htmlattrib.cpp:66` | builder: parameter of TagSet::Push |
-| 2 | `length` | `app/client/html/unknown_htmlattrib.cpp:66` | builder: parameter of TagSet::Push |
-| 2 | `TagSet::Pop` | `app/client/html/unknown_htmlattrib.cpp:86` | builder |
-| 2 | `key` | `app/client/html/unknown_htmlattrib.cpp:86` | builder: parameter of TagSet::Pop |
-| 2 | `value` | `app/client/html/unknown_htmlattrib.cpp:86` | builder: parameter of TagSet::Pop |
-| 2 | `length` | `app/client/html/unknown_htmlattrib.cpp:86` | builder: parameter of TagSet::Pop |
-| 2 | `TagSet::Remove` | `app/client/html/unknown_htmlattrib.cpp:123` | builder |
-| 2 | `key` | `app/client/html/unknown_htmlattrib.cpp:123` | builder: parameter of TagSet::Remove |
-| 2 | `Add_All` | `app/client/html/unknown_htmlattrib.h:18` | builder: every key of other, added here (no result, not an operator=) |
-| 2 | `other` | `app/client/html/unknown_htmlattrib.h:18` | builder: parameter of Add_All |
-| 2 | `Set` | `app/client/html/unknown_htmlattrib.h:19` | the key's stack becomes value alone |
-| 2 | `Get` | `app/client/html/unknown_htmlattrib.h:20` | the top of the key's stack, or NULL |
-| 2 | `Push` | `app/client/html/unknown_htmlattrib.h:21` | value added on top of the key's stack |
-| 2 | `Pop` | `app/client/html/unknown_htmlattrib.h:22` | removes the top (or the topmost equal to value) |
+| 2 | `TagSet::Add_All` | `app/client/html/tagset.cpp:24` | builder |
+| 2 | `other` | `app/client/html/tagset.cpp:24` | builder: parameter of TagSet::Add_All |
+| 2 | `TagSet::Set` | `app/client/html/tagset.cpp:35` | builder |
+| 2 | `key` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
+| 2 | `value` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
+| 2 | `length` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
+| 2 | `TagSet::Get` | `app/client/html/tagset.cpp:52` | builder |
+| 2 | `key` | `app/client/html/tagset.cpp:52` | builder: parameter of TagSet::Get |
+| 2 | `TagSet::Push` | `app/client/html/tagset.cpp:66` | builder |
+| 2 | `key` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
+| 2 | `value` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
+| 2 | `length` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
+| 2 | `TagSet::Pop` | `app/client/html/tagset.cpp:86` | builder |
+| 2 | `key` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
+| 2 | `value` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
+| 2 | `length` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
+| 2 | `TagSet::Remove` | `app/client/html/tagset.cpp:123` | builder |
+| 2 | `key` | `app/client/html/tagset.cpp:123` | builder: parameter of TagSet::Remove |
+| 2 | `tagset.h` | `app/client/html/tagset.h:2` | d24: TagSet's (thunk probable), the last of client\html in retail's object order, after htmlview (D289); was unknown_htmlattrib |
+| 2 | `Add_All` | `app/client/html/tagset.h:18` | builder: every key of other, added here (no result, not an operator=) |
+| 2 | `other` | `app/client/html/tagset.h:18` | builder: parameter of Add_All |
+| 2 | `Set` | `app/client/html/tagset.h:19` | the key's stack becomes value alone |
+| 2 | `Get` | `app/client/html/tagset.h:20` | the top of the key's stack, or NULL |
+| 2 | `Push` | `app/client/html/tagset.h:21` | value added on top of the key's stack |
+| 2 | `Pop` | `app/client/html/tagset.h:22` | removes the top (or the topmost equal to value) |
 | 2 | `HtmlBlockClass::HtmlBlockClass` | `app/client/html/unknown_htmlblock.cpp:7` | builder |
 | 2 | `owner` | `app/client/html/unknown_htmlblock.cpp:7` | builder: parameter of HtmlBlockClass::HtmlBlockClass |
 | 2 | `width` | `app/client/html/unknown_htmlblock.cpp:7` | builder: parameter of HtmlBlockClass::HtmlBlockClass |
@@ -20618,7 +20586,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DAMAGE_PARTICLES_3` | `app/client/scriptedmovie.cpp:3279` | builder: the FAIL_IF's text (0x808FD0); values from its tests |
 | 2 | `color` | `app/client/scriptedmovie.cpp:3362` | builder |
 | 2 | `DEFAULT_STRING_SIZE` | `app/client/scriptedmovie.cpp:3625` | builder: the assert's 'count < DEFAULT_STRING_SIZE' (0x200) |
-| 2 | `scriptedmovie.h` | `app/client/scriptedmovie.h:4` | d24: by convention (D24) from the client's scriptedmovie.cpp |
+| 2 | `scriptedmovie.h` | `app/client/scriptedmovie.h:4` | d24: by convention (D24) from the client's scriptedmovie.cpp; PLACEMENT: provisional (D137): no string names the header; its classes left sclient.h by sclient's emission order |
 | 2 | `ID` | `app/client/scriptedmovie.h:14` | what Unknown_50 gets |
 | 2 | `EndTime` | `app/client/scriptedmovie.h:15` | what 0x807520 compares |
 | 2 | `Current` | `app/client/scriptedmovie.h:37` | what it holds |
@@ -20913,6 +20881,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Signal` | `app/client/slot_data.h:52` | builder: what it returns |
 | 2 | `Peek_Aux_Data` | `app/client/slot_data.h:56` | builder: skill_data.cpp's FAIL_IF |
 | 2 | `AuxData` | `app/client/slot_data.h:59` | builder: Peek_Aux_Data() |
+| 2 | `ShownIndices` | `app/client/slot_data.h:61` | builder; was Unknown30: each slot's index among the shown slots, -1 not shown (0x688B90) |
+| 2 | `ShownSlots` | `app/client/slot_data.h:62` | builder; was Unknown40: the shown slots, in order (0x688B90) |
 | 2 | `texture` | `app/client/slot_data_render.cpp:271` | builder: parameter of SlotDataRenderClass::Delete_Texture |
 | 2 | `kind` | `app/client/slot_data_render.cpp:445` | builder: parameter of Unknown_6A90A0 |
 | 2 | `iface` | `app/client/slot_data_render.cpp:445` | builder: parameter of Unknown_6A90A0 |
@@ -21004,12 +20974,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `radar` | `app/client/starmap_pip.cpp:734` | builder |
 | 2 | `Delete_Labels` | `app/client/starmap_pip.cpp:1228` | builder: deletes the view's labels and clears the list |
 | 2 | `pip` | `app/client/starmap_pip.cpp:1228` | builder: parameter of Delete_Labels |
+| 2 | `co` | `app/client/starmap_pip.cpp:1248` | builder: the object of the label's id |
+| 2 | `co` | `app/client/starmap_pip.cpp:1248` | builder: parameter of co |
 | 2 | `aux` | `app/client/starmap_pip.cpp:1273` | builder: parameter of Get_Group_Info |
 | 2 | `aux` | `app/client/starmap_pip.cpp:1278` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/starmap_pip.cpp:1280` | builder |
 | 2 | `id` | `app/client/starmap_pip.cpp:1282` | builder: the object's game id, the member slot |
 | 2 | `i` | `app/client/starmap_pip.cpp:1282` | builder: the object's game id, the member slot |
 | 2 | `member` | `app/client/starmap_pip.cpp:1283` | builder: the group member in slot i |
+| 2 | `label` | `app/client/starmap_pip.cpp:1305` | builder: the label, its object id, that object |
+| 2 | `label` | `app/client/starmap_pip.cpp:1305` | builder: parameter of label |
+| 2 | `id` | `app/client/starmap_pip.cpp:1305` | builder: parameter of label |
+| 2 | `co` | `app/client/starmap_pip.cpp:1305` | builder: parameter of label |
 | 2 | `grouped` | `app/client/starmap_pip.cpp:1322` | builder: the object is in the avatar's group |
 | 2 | `starmap_pip.h` | `app/client/starmap_pip.h:16` | d24: header name assumed from the client's starmap_pip.cpp |
 | 2 | `co` | `app/client/starmap_pip.h:56` | builder: parameter of Set_Object |
@@ -21134,7 +21110,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `settings_store.h` | `app/client/tasks/settings_store.h:7` | builder: header guard for settings_store.cpp |
 | 2 | `_Module` | `app/client/tasks/settings_store.h:13` | builder: ATL module instance |
 | 2 | `BrowserInfoStruct` | `app/client/tasks/settings_store.h:28` | builder: destructor |
-| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:39` | builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class); a class template over its derived class (ATL style): the client emits its deleting destructor 0x7CD730 in the template pass |
+| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:39` | builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class); a class template over its derived class (ATL style): the client emits its deleting destructor 0x7CD730 in the template pass  // PLACEMENT: provisional (D137): a class template for 0x7C9CD0 / 0x7CD730 by the ??_G in the template pass; the client's ATL base would place it |
 | 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:44` | builder: constructor |
 | 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:45` | builder: destructor |
 | 2 | `x10` | `app/client/tasks/settings_store.h:53` | builder: destructor |
@@ -22405,7 +22381,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HistoryMode` | `app/client/ui_line_display.h:107` | describes what it holds |
 | 2 | `Strings` | `app/client/ui_line_display.h:113` | describes what it holds |
 | 2 | `Style` | `app/client/ui_line_display.h:114` | describes what it holds |
-| 2 | `LogEntryButtonNames` | `app/client/ui_log.cpp:66` | builder: what it holds; was Unknown_B80F58 |
+| 2 | `LogEntryButtonNames` | `app/client/ui_log.cpp:66` | builder: what it holds; was Unknown_B80F58  // PLACEMENT: provisional (D137): both tables ui_log.cpp's by .data position alone (0xB80F54, 0xB80F70) |
 | 2 | `LogEntryTextNames` | `app/client/ui_log.cpp:67` | builder: what it holds; was Unknown_B80F74 |
 | 2 | `space_client` | `app/client/ui_log.cpp:114` | builder: the client assigned to the log editor |
 | 2 | `details_editor` | `app/client/ui_log.cpp:115` | builder: the DETAILS gadget |
@@ -22435,6 +22411,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LoginInputFlagsStruct` | `app/client/ui_login.h:50` | builder: +0xC8..0xCD block input together at 0x5AD610, like ClassSelectInterface::Flags at 0x575660 |
 | 2 | `LoginInputFlagsStruct` | `app/client/ui_login.h:51` | builder: 0x5ACB80 schedules button setup on either side of these stores |
 | 2 | `InputFlags` | `app/client/ui_login.h:58` | builder: the six Process_Input guards |
+| 2 | `FilterDelay` | `app/client/ui_manu.cpp:89` | builder; was Unknown_BE5C20 (with the interim forwarder Unknown_Filter_Seconds) |
 | 2 | `NoQuality` | `app/client/ui_manu.cpp:91` | builder |
 | 2 | `tech_level` | `app/client/ui_manu.cpp:215` | builder: parameter of UIManuTechLevelButtonClass |
 | 2 | `Action` | `app/client/ui_manu.cpp:216` | builder; was Unknown_2C |
@@ -22733,6 +22710,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `OptionControlKeysInterface::Show_Dialog_Box` | `app/client/ui_option_control_keys.cpp:584` | builder |
 | 2 | `sclient` | `app/client/ui_option_control_keys.cpp:588` | builder: holds Client ? Client->As_Space_Client() : NULL |
 | 2 | `OptionControlKeysInterface::Set_Key_Text` | `app/client/ui_option_control_keys.cpp:604` | builder |
+| 2 | `font` | `app/client/ui_option_control_keys.cpp:608` | builder: the button's text |
+| 2 | `font` | `app/client/ui_option_control_keys.cpp:608` | builder: parameter of font |
 | 2 | `Activate` | `app/client/ui_option_control_keys.h:27` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_option_control_keys.h:30` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `dialog_name` | `app/client/ui_option_control_keys.h:36` | builder: the FAIL_IF's |
@@ -23483,6 +23462,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `response` | `app/client/ui_talkt.cpp:887` | builder |
 | 2 | `split` | `app/client/ui_talkt.cpp:887` | builder: parameter of response |
 | 2 | `element` | `app/client/ui_talkt.cpp:899` | builder: the line's text element |
+| 2 | `more` | `app/client/ui_talkt.cpp:919` | builder: the More button's text |
+| 2 | `more` | `app/client/ui_talkt.cpp:919` | builder: parameter of more |
 | 2 | `mode` | `app/client/ui_talkt.h:21` | builder: parameter of client |
 | 2 | `Activate` | `app/client/ui_talkt.h:24` | d24: override of the NAME 5 virtual |
 | 2 | `event_id` | `app/client/ui_talkt.h:28` | builder: the FAIL_IFs' |
@@ -23507,6 +23488,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/client/ui_trade.cpp:300` | builder: the slider's position, set back after the refilter |
 | 2 | `item` | `app/client/ui_trade.cpp:315` | builder: the slot's item template |
 | 2 | `bttn` | `app/client/ui_trade.cpp:673` | builder |
+| 2 | `font` | `app/client/ui_trade.cpp:679` | builder: the button's text |
+| 2 | `font` | `app/client/ui_trade.cpp:679` | builder: parameter of font |
 | 2 | `aux` | `app/client/ui_trade.cpp:692` | builder |
 | 2 | `money` | `app/client/ui_trade.cpp:695` | builder |
 | 2 | `price` | `app/client/ui_trade.cpp:738` | builder |
@@ -23682,12 +23665,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x` | `app/client/unknown_66b770.h:26` | builder: parameter of Action |
 | 2 | `y` | `app/client/unknown_66b770.h:26` | builder: parameter of Action |
 | 2 | `Enable` | `app/client/unknown_66b770.h:27` | d24: override of the NAME 5 virtual |
+| 2 | `Unknown_671300Class::~Unknown_671300Class` | `app/client/unknown_671300.cpp:25` | builder: the class's destructor |
+| 2 | `Unknown_671300Class::Action` | `app/client/unknown_671300.cpp:33` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/unknown_671300.cpp:33` | builder: parameter of Unknown_671300Class::Action |
+| 2 | `mask` | `app/client/unknown_671300.cpp:33` | builder: parameter of Unknown_671300Class::Action |
+| 2 | `x` | `app/client/unknown_671300.cpp:33` | builder: parameter of Unknown_671300Class::Action |
+| 2 | `y` | `app/client/unknown_671300.cpp:33` | builder: parameter of Unknown_671300Class::Action |
+| 2 | `offset` | `app/client/unknown_671300.cpp:80` | builder |
+| 2 | `on` | `app/client/unknown_671300.cpp:85` | builder: parameter of Unknown_671300Class::Unknown_671740 |
+| 2 | `speed` | `app/client/unknown_671300.cpp:85` | builder: parameter of Unknown_671300Class::Unknown_671740 |
 | 2 | `Action` | `app/client/unknown_671300.h:27` | builder; was Unknown_2C |
 | 2 | `event` | `app/client/unknown_671300.h:27` | builder: parameter of Action |
 | 2 | `mask` | `app/client/unknown_671300.h:27` | builder: parameter of Action |
 | 2 | `x` | `app/client/unknown_671300.h:27` | builder: parameter of Action |
 | 2 | `y` | `app/client/unknown_671300.h:27` | builder: parameter of Action |
 | 2 | `Is_Left_Held` | `app/client/unknown_671300.h:31` | builder |
+| 2 | `ThrustButtonClass::~ThrustButtonClass` | `app/client/unknown_673ee0.cpp:8` | builder: the class's destructor |
+| 2 | `ThrustButtonClass::Action` | `app/client/unknown_673ee0.cpp:10` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/unknown_673ee0.cpp:10` | builder: parameter of ThrustButtonClass::Action |
+| 2 | `mask` | `app/client/unknown_673ee0.cpp:10` | builder: parameter of ThrustButtonClass::Action |
+| 2 | `x` | `app/client/unknown_673ee0.cpp:10` | builder: parameter of ThrustButtonClass::Action |
+| 2 | `y` | `app/client/unknown_673ee0.cpp:10` | builder: parameter of ThrustButtonClass::Action |
+| 2 | `seconds` | `app/client/unknown_673ee0.cpp:35` | builder: parameter of ThrustButtonClass::Unknown_6740E0 |
+| 2 | `on` | `app/client/unknown_673ee0.cpp:41` | builder: parameter of ThrustButtonClass::Unknown_674120 |
+| 2 | `on` | `app/client/unknown_673ee0.cpp:43` | builder: parameter of ThrustButtonClass::Unknown_674160 |
 | 2 | `Type` | `app/client/unknown_67d430.h:23` | 0x67DB40 switches on it |
 | 2 | `Text` | `app/client/unknown_67d430.h:24` | 0x67D780's second argument |
 | 2 | `capacity` | `app/client/unknown_67d430.h:30` | builder: parameter of ChatHistoryManager |
@@ -23865,13 +23866,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AvatarAmbientClass` | `app/client/unknown_78a910.h:45` | builder |
 | 2 | `Start` | `app/client/unknown_794510.h:15` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/unknown_794510.h:17` | d24: override of the NAME 5 virtual |
-| 2 | `Set_World_Up` | `app/client/unknown_7979a0.h:19` | builder: what it stores |
-| 2 | `on` | `app/client/unknown_7979a0.h:19` | builder: parameter of Set_World_Up |
-| 2 | `Set_Target_ID` | `app/client/unknown_7979a0.h:20` | builder: what it stores |
-| 2 | `id` | `app/client/unknown_7979a0.h:20` | builder: parameter of Set_Target_ID |
-| 2 | `WorldUp` | `app/client/unknown_7979a0.h:21` | builder: what 0x79C970 does with it; was Unknown14 |
-| 2 | `Start` | `app/client/unknown_7979a0.h:31` | d24: override of the NAME 5 virtual |
-| 2 | `Stop` | `app/client/unknown_7979a0.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `center` | `app/client/unknown_79c8e0.cpp:27` | builder: the target's bounding-sphere centre |
 | 2 | `dir` | `app/client/unknown_79c8e0.cpp:28` | builder: unit direction from Position to center |
 | 2 | `x` | `app/client/unknown_79c8e0.cpp:37` | builder: the object's X axis |
@@ -24289,7 +24283,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Read` | `app/common/effect_description.h:74` | as the packets' |
 | 2 | `Get_Summary` | `app/common/effect_description.h:75` | the client's 'summary_strings' |
 | 2 | `Set_Summary` | `app/common/effect_description.h:76` | the client's 'summary_strings' |
-| 2 | `Is_Group` | `app/common/effect_description.h:77` | builder; was Is_Unknown1 |
+| 2 | `Is_Group` | `app/common/effect_description.h:77` | builder; was Is_Unknown1  // PLACEMENT: provisional (D137): Is_Group / Is_AOE / Is_Pointblank / Has_Target as one-member accessors (lever 3); an out-of-line copy or a name would settle them |
 | 2 | `Is_AOE` | `app/common/effect_description.h:78` | builder; was Is_Unknown2 |
 | 2 | `Is_Pointblank` | `app/common/effect_description.h:79` | builder; was Is_Unknown3 |
 | 2 | `Has_Target` | `app/common/effect_description.h:80` | builder; was Is_Unknown4 |
@@ -24832,6 +24826,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `uMsg` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
 | 2 | `wParam` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
 | 2 | `lParam` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
+| 2 | `hDlg` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `uMsg` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `wParam` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `lParam` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `text` | `app/common/optdlg.cpp:647` | builder: the file's whole text |
+| 2 | `fp` | `app/common/optdlg.cpp:649` | builder |
+| 2 | `buf` | `app/common/optdlg.cpp:651` | builder: one line of the file |
+| 2 | `len` | `app/common/optdlg.cpp:653` | builder |
+| 2 | `for` | `app/common/optdlg.cpp:654` | builder: counts back from the line's end |
+| 2 | `hDlg` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `uMsg` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `wParam` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `lParam` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
 | 2 | `optdlg.h` | `app/common/optdlg.h:3` | builder: named after optdlg.cpp, the file that defines it |
 | 2 | `Data` | `app/common/pal_mgr.cpp:14` | what it holds |
 | 2 | `ImageStruct` | `app/common/pal_mgr.cpp:16` | builder |
@@ -25031,14 +25038,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/common/unknown_835cf0.cpp:53` | builder: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x759EA0) |
 | 2 | `buf` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
-| 2 | `hDlg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `uMsg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `wParam` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `lParam` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `hDlg` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `uMsg` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `wParam` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `lParam` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
 | 2 | `MemoryServerRegistryClass` | `app/common/unknown_memregistry.cpp:12` | what it holds; the holder's name provisional |
 | 2 | `id` | `app/common/unknown_navlist.cpp:43` | builder |
 | 2 | `for` | `app/common/unknown_navlist.cpp:57` | builder |
@@ -25136,8 +25135,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WEAPON_TYPE_AREA_EFFECT` | `app/common/weapontype.h:25` | builder: 'Area Effect' of 0xBB1358 |
 | 2 | `End` | `app/dbgmgr/dbgmgr.cpp:19` | its use |
 | 2 | `DbgMgrMemoryLogClass` | `app/dbgmgr/dbgmgr.cpp:122` | access only |
-| 2 | `DbgStepDeque` | `app/dbgmgr/dbgmgr.cpp:179` | builder: out-of-line ctor |
-| 2 | `alloc` | `app/dbgmgr/dbgmgr.cpp:179` | builder: out-of-line ctor |
+| 2 | `step` | `app/dbgmgr/dbgmgr.cpp:163` | builder: the step End_Step closes |
+| 2 | `step` | `app/dbgmgr/dbgmgr.cpp:163` | builder: parameter of step |
 | 2 | `dbgmgr.h` | `app/dbgmgr/dbgmgr.h:4` | builder: named after dbgmgr.cpp, the file that defines these |
 | 2 | `format` | `app/dbgmgr/dbgmgr.h:8` | builder: parameter of Unknown_Debug_Printf |
 | 2 | `text` | `app/dbgmgr/dbgmgr.h:9` | builder: parameter of Unknown_Debug_Print |
@@ -25149,7 +25148,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `inpdsp.h` | `app/input/inpdsp.h:20` | d24: header name assumed from the client's inpdsp.cpp |
 | 2 | `Data` | `app/input/inpdsp.h:43` | what it holds |
 | 2 | `Next` | `app/input/inpdsp.h:45` | what it holds |
-| 2 | `InputDispatcherClass` | `app/input/inpdsp.h:53` | builder: the copy constructor |
+| 2 | `InputDispatcherClass` | `app/input/inpdsp.h:53` | builder: the copy constructor  // PLACEMENT: provisional (D137): uncalled copy constructor by emission order alone |
 | 2 | `src` | `app/input/inpdsp.h:53` | builder: parameter of InputDispatcherClass |
 | 2 | `Stacks` | `app/input/inpdsp.h:64` | what it holds |
 | 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:8` | what it holds |
@@ -25177,6 +25176,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InputQueueClass::Add` | `app/input/input.h:124` | builder |
 | 2 | `event` | `app/input/input.h:124` | builder: parameter of InputQueueClass::Add |
 | 2 | `next` | `app/input/input.h:126` | builder |
+| 2 | `KeyboardHandlerClass::Queue` | `app/input/unknown_42f360.cpp:140` | builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name |
+| 2 | `MouseHandlerClass::Queue` | `app/input/unknown_42f360.cpp:141` | builder: the mouse handler's event queue; client 0xBDAAC8 |
 | 2 | `button` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `threshold` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `click_time` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
@@ -25217,7 +25218,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/main/main_client.cpp:371` | builder |
 | 2 | `size` | `app/main/main_client.cpp:371` | builder |
 | 2 | `result` | `app/main/main_client.cpp:374` | builder |
-| 2 | `VersionStruct` | `app/main/unknown_445560.h:9` | builder: parameter of major |
+| 2 | `version.h` | `app/main/version.h:4` | builder: what it holds (VersionStruct, the build texts), after main in retail's object order (D289); was unknown_445560.h |
+| 2 | `VersionStruct` | `app/main/version.h:9` | builder: parameter of major |
 | 2 | `LogoffEndConnectionPacketClass::Process_Packet` | `app/packets/clientstub.cpp:25` | builder: 0x867B60 |
 | 2 | `ActionStringPacketClass::Process_Packet` | `app/packets/clientstub.cpp:67` | builder: 0x867E00 |
 | 2 | `RequestInfoPacketClass::Process_Packet` | `app/packets/clientstub.cpp:97` | builder: 0x867FE0 |
@@ -25489,6 +25491,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Encode` | `app/packets/pkaction.h:45` | d24: override of the NAME 5 virtual Encode |
 | 2 | `buffer` | `app/packets/pkaction.h:48` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkaction.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkattachment.cpp:36` | builder: parameter of CreateAttachmentPacketClass::Get_Debug_String |
+| 2 | `pkattachment.h` | `app/packets/pkattachment.h:16` | d24: pk + the stem of CreateAttachmentPacketClass, between pkaction and pkauxdata in retail's object order (D289); was pkcreateattachment |
+| 2 | `buffer` | `app/packets/pkattachment.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkattachment.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkauxdata.cpp:43` | builder: parameter of AuxDataPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkauxdata.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkauxdata.h:31` | builder: parameter of Get_Debug_String |
@@ -25496,6 +25502,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Size` | `app/packets/pkauxdata.h:37` | gen: the client's Print text 'Size=' |
 | 2 | `Data` | `app/packets/pkauxdata.h:38` | what it holds |
 | 2 | `AuxDataPlayerVarPacketClass` | `app/packets/pkauxdata.h:48` | derived from NAME 5 AuxDataPacketClass |
+| 2 | `buffer` | `app/packets/pkavatar.cpp:28` | builder: parameter of ClientAvatarPacketClass::Get_Debug_String |
+| 2 | `pkavatar.h` | `app/packets/pkavatar.h:16` | d24: pk + the stem of ClientAvatarPacketClass, between pkauxdata and pkavatardesc in retail's object order (D289); was pkclientavatar |
+| 2 | `buffer` | `app/packets/pkavatar.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkavatar.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkavatardesc.cpp:33` | builder: parameter of AvatarDescPacketClass::Get_Debug_String |
+| 2 | `pkavatardesc.h` | `app/packets/pkavatardesc.h:15` | d24: pk + the stem of AvatarDescPacketClass, between pkavatar and pkbroadcast in retail's object order (D289); was pkunknown_877640 |
+| 2 | `buffer` | `app/packets/pkavatardesc.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkavatardesc.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `Desc` | `app/packets/pkavatardesc.h:34` | what it holds |
 | 2 | `buffer` | `app/packets/pkbroadcast.cpp:42` | builder: parameter of BroadcastPacketClass::Get_Debug_String |
 | 2 | `pkbroadcast.h` | `app/packets/pkbroadcast.h:15` | d24: by convention from its class BroadcastPacketClass (thunk order) and its place in retail's object order (between the avatar packets and pkcameracontrol) |
 | 2 | `buffer` | `app/packets/pkbroadcast.h:30` | builder: parameter of Get_Debug_String |
@@ -25506,12 +25521,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkcameracontrol.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkcameracontrol.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkcameracontrol.h:32` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
-| 2 | `buffer` | `app/packets/pkchangebaseasset.cpp:35` | builder: parameter of ChangeBaseAssetPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkchangebaseasset.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkchangebaseasset.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.cpp:82` | builder: parameter of ClientChatPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.cpp:161` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.cpp:161` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.cpp:237` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.cpp:237` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.cpp:315` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.cpp:315` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.cpp:361` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.cpp:361` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
+| 2 | `pkchat.h` | `app/packets/pkchat.h:16` | d24: pk + the stem of the ClientChat*PacketClass family, between pkcameracontrol and pkchatbasicrequest in retail's object order (D289); was pkclientchat |
+| 2 | `ClientChatTypeEnum` | `app/packets/pkchat.h:22` | builder: the name table 0xBB363C (ClientChatPacketClass::Type) |
+| 2 | `CLIENT_CHAT_TO_TARGET` | `app/packets/pkchat.h:24` | builder: 'To_Target' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_GROUP` | `app/packets/pkchat.h:25` | builder: 'To_Group' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_GUILD` | `app/packets/pkchat.h:26` | builder: 'To_Guild' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_LOCAL_AREA` | `app/packets/pkchat.h:27` | builder: 'To_Local_Area' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_ENTIRE_SECTOR` | `app/packets/pkchat.h:28` | builder: 'To_Entire_Sector' of 0xBB363C |
+| 2 | `buffer` | `app/packets/pkchat.h:41` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.h:41` | builder: parameter of Get_Debug_String |
+| 2 | `String` | `app/packets/pkchat.h:46` | gen: the client's Print text 'String=' |
+| 2 | `Size` | `app/packets/pkchat.h:47` | gen: the client's Print text 'Size=' |
+| 2 | `Type` | `app/packets/pkchat.h:48` | gen: the client's Print text 'Type=' |
+| 2 | `Target` | `app/packets/pkchat.h:49` | gen: the client's Print text 'Target=' |
+| 2 | `Owned` | `app/packets/pkchat.h:51` | what it means |
+| 2 | `buffer` | `app/packets/pkchat.h:64` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.h:64` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.h:117` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.h:117` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkchat.h:137` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchat.h:137` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkchatbasicrequest.cpp:38` | builder: parameter of ChatBasicRequestPacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkchatbasicrequest.cpp:38` | builder: parameter of ChatBasicRequestPacketClass::Get_Debug_String |
-| 2 | `pkchatbasicrequest.h` | `app/packets/pkchatbasicrequest.h:16` | d24: by convention from its class ChatBasicRequestPacketClass (thunk order) and its place in retail's object order (after pkclientchat) |
+| 2 | `pkchatbasicrequest.h` | `app/packets/pkchatbasicrequest.h:16` | d24: by convention from its class ChatBasicRequestPacketClass (thunk order) and its place in retail's object order (after pkchat) |
 | 2 | `buffer` | `app/packets/pkchatbasicrequest.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkchatbasicrequest.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Read_Strings` | `app/packets/pkchatproxy.cpp:17` | builder: what it does |
@@ -25564,47 +25607,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ChatSize` | `app/packets/pkchatstream.h:38` | gen: the client's Print text 'ChatSize=' |
 | 2 | `TargetNameSize` | `app/packets/pkchatstream.h:40` | what it holds |
 | 2 | `Owned` | `app/packets/pkchatstream.h:41` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/pkchgbaseasset.cpp:35` | builder: parameter of ChangeBaseAssetPacketClass::Get_Debug_String |
+| 2 | `pkchgbaseasset.h` | `app/packets/pkchgbaseasset.h:16` | d24: pk + the stem of ChangeBaseAssetPacketClass, chg as the window needs, between pkchatstream and pkclickindicator in retail's object order (D289); was pkchangebaseasset |
+| 2 | `buffer` | `app/packets/pkchgbaseasset.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkchgbaseasset.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkclickindicator.cpp:29` | builder: parameter of ClickIndicatorPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkclickindicator.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkclickindicator.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `ObjID` | `app/packets/pkclickindicator.h:34` | gen: the client's Print text 'ObjID=' |
-| 2 | `buffer` | `app/packets/pkclientavatar.cpp:28` | builder: parameter of ClientAvatarPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientavatar.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientavatar.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:82` | builder: parameter of ClientChatPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:161` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:161` | builder: parameter of ClientChatRequestPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:237` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:237` | builder: parameter of ClientChatEventPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:315` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:315` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.cpp:361` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.cpp:361` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
-| 2 | `ClientChatTypeEnum` | `app/packets/pkclientchat.h:22` | builder: the name table 0xBB363C (ClientChatPacketClass::Type) |
-| 2 | `CLIENT_CHAT_TO_TARGET` | `app/packets/pkclientchat.h:24` | builder: 'To_Target' of 0xBB363C |
-| 2 | `CLIENT_CHAT_TO_GROUP` | `app/packets/pkclientchat.h:25` | builder: 'To_Group' of 0xBB363C |
-| 2 | `CLIENT_CHAT_TO_GUILD` | `app/packets/pkclientchat.h:26` | builder: 'To_Guild' of 0xBB363C |
-| 2 | `CLIENT_CHAT_TO_LOCAL_AREA` | `app/packets/pkclientchat.h:27` | builder: 'To_Local_Area' of 0xBB363C |
-| 2 | `CLIENT_CHAT_TO_ENTIRE_SECTOR` | `app/packets/pkclientchat.h:28` | builder: 'To_Entire_Sector' of 0xBB363C |
-| 2 | `buffer` | `app/packets/pkclientchat.h:41` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:41` | builder: parameter of Get_Debug_String |
-| 2 | `String` | `app/packets/pkclientchat.h:46` | gen: the client's Print text 'String=' |
-| 2 | `Size` | `app/packets/pkclientchat.h:47` | gen: the client's Print text 'Size=' |
-| 2 | `Type` | `app/packets/pkclientchat.h:48` | gen: the client's Print text 'Type=' |
-| 2 | `Target` | `app/packets/pkclientchat.h:49` | gen: the client's Print text 'Target=' |
-| 2 | `Owned` | `app/packets/pkclientchat.h:51` | what it means |
-| 2 | `buffer` | `app/packets/pkclientchat.h:64` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:64` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.h:89` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:89` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.h:117` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:117` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.h:137` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:137` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientship.cpp:27` | builder: parameter of ClientShipPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientship.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientship.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `ShipID` | `app/packets/pkclientship.h:32` | gen: the client's Print text 'ShipID=' |
 | 2 | `buffer` | `app/packets/pkcolorization.cpp:48` | builder: parameter of ColorizationPacketClass::Get_Debug_String |
 | 2 | `ColorizationRegionStruct` | `app/packets/pkcolorization.h:38` | builder: 0x780810 passes Shirt_Primary_* and Shirt_Secondary_* |
 | 2 | `primary` | `app/packets/pkcolorization.h:38` | builder: parameter of ColorizationRegionStruct |
@@ -25636,9 +25646,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkcreate.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pkcreate.h:37` | gen: the client's Print text 'Type=' |
 | 2 | `HSV` | `app/packets/pkcreate.h:39` | gen: the client's Print text 'HSV=' |
-| 2 | `buffer` | `app/packets/pkcreateattachment.cpp:36` | builder: parameter of CreateAttachmentPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkcreateattachment.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkcreateattachment.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `name` | `app/packets/pkcreatecharacter.cpp:22` | builder: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
 | 2 | `desc` | `app/packets/pkcreatecharacter.cpp:22` | builder: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
 | 2 | `ship` | `app/packets/pkcreatecharacter.cpp:22` | builder: parameter of CreateCharacterPacketClass::CreateCharacterPacketClass |
@@ -25679,6 +25686,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DEBUG_COMMAND_SET_SUPER_CLIENT` | `app/packets/pkdebug.h:28` | builder: 'Set_super_client' of 0xBB3A74, what 0x728010 sends |
 | 2 | `buffer` | `app/packets/pkdebug.h:40` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkdebug.h:40` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdecal.cpp:47` | builder: parameter of DecalPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdecal.cpp:80` | builder: parameter of NameDecalPacketClass::Get_Debug_String |
+| 2 | `pkdecal.h` | `app/packets/pkdecal.h:16` | d24: pk + the stem of DecalPacketClass / NameDecalPacketClass, between pkdebug and pkdialog in retail's object order (D289); was pknamedecal |
+| 2 | `buffer` | `app/packets/pkdecal.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdecal.h:43` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pkdecal.h:46` | gen: the client's Print text 'GameID=' |
+| 2 | `buffer` | `app/packets/pkdecal.h:60` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdecal.h:60` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pkdecal.h:63` | gen: the client's Print text 'GameID=' |
+| 2 | `Name` | `app/packets/pkdecal.h:64` | gen: the client's Print text 'Name=' |
+| 2 | `ColorRGB` | `app/packets/pkdecal.h:65` | the client's Print text 'RGB=' (RGB itself is windows.h's macro: udpreplay's one-TU build) |
 | 2 | `buffer` | `app/packets/pkdeletecharacter.cpp:41` | builder: parameter of DeleteCharacterPacketClass::Get_Debug_String |
 | 2 | `pkdeletecharacter.h` | `app/packets/pkdeletecharacter.h:16` | d24: by convention from its class DeleteCharacterPacketClass (thunk order) and its place in retail's object order (after pkcreatecharacter) |
 | 2 | `buffer` | `app/packets/pkdeletecharacter.h:31` | builder: parameter of Get_Debug_String |
@@ -25717,14 +25735,200 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkdirlock.h:87` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkdirlock.h:103` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkdirlock.h:103` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkequipuse.cpp:31` | builder: parameter of UseInventoryPacketClass::Get_Debug_String |
-| 2 | `game_id` | `app/packets/pkequipuse.h:26` | builder: the Print text's fields |
-| 2 | `inventory` | `app/packets/pkequipuse.h:26` | builder: the Print text's fields |
-| 2 | `slot` | `app/packets/pkequipuse.h:26` | builder: the Print text's fields |
-| 2 | `buffer` | `app/packets/pkequipuse.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkequipuse.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pkequipuse.h:33` | gen: the client's Print text 'GameID=' |
-| 2 | `Slot` | `app/packets/pkequipuse.h:35` | gen: the client's Print text 'Slot=' |
+| 2 | `buffer` | `app/packets/pkeffect.cpp:102` | builder: parameter of ObjectEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkeffect.cpp:151` | builder: parameter of PointEffectPacketClass::Get_Debug_String |
+| 2 | `ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass` | `app/packets/pkeffect.cpp:157` | builder |
+| 2 | `effect_id` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `target_game_id` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `duration` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `target_offset` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `outside_target_radius` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.cpp:287` | builder: parameter of ObjectToObjectEffectPacketClass::Get_Debug_String |
+| 2 | `ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass` | `app/packets/pkeffect.cpp:294` | builder |
+| 2 | `effect_id` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `target_game_id` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `duration` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `target_offset` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.cpp:358` | builder: parameter of ObjectToEffectEffectPacketClass::Get_Debug_String |
+| 2 | `ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass` | `app/packets/pkeffect.cpp:365` | builder |
+| 2 | `effect_id` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `target_point` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `duration` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.cpp:420` | builder: parameter of ObjectToPointEffectPacketClass::Get_Debug_String |
+| 2 | `ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass` | `app/packets/pkeffect.cpp:427` | builder |
+| 2 | `effect_id` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `target_game_id` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `duration_linked_effect_desc_id` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `target_offset` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `outside_target_radius` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.cpp:494` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkeffect.cpp:522` | builder: parameter of RemoveEffectPacketClass::Get_Debug_String |
+| 2 | `pkeffect.h` | `app/packets/pkeffect.h:15` | d24: pk + the stem of the *EffectPacketClass family, between pkdirlock and pkemote in retail's object order (D289); was pkpointeffect |
+| 2 | `buffer` | `app/packets/pkeffect.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkeffect.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `Get_Size` | `app/packets/pkeffect.h:36` | what it returns |
+| 2 | `sent` | `app/packets/pkeffect.h:37` | what it returns |
+| 2 | `EffectID` | `app/packets/pkeffect.h:39` | gen: the client's Print text 'EffectID=' |
+| 2 | `TimeStamp` | `app/packets/pkeffect.h:40` | gen: the client's Print text 'TimeStamp=' |
+| 2 | `Duration` | `app/packets/pkeffect.h:42` | gen: the client's Print text 'Duration=' |
+| 2 | `EffectDescID` | `app/packets/pkeffect.h:43` | gen: the client's Print text 'EffectDescID=' |
+| 2 | `Scale` | `app/packets/pkeffect.h:44` | gen: the client's Print text 'Scale=' |
+| 2 | `HSVShift` | `app/packets/pkeffect.h:45` | gen: the client's Print text 'HSVShift=' |
+| 2 | `Channel` | `app/packets/pkeffect.h:46` | Get_Channel returns it |
+| 2 | `buffer` | `app/packets/pkeffect.h:58` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkeffect.h:58` | builder: parameter of Get_Debug_String |
+| 2 | `EffectID` | `app/packets/pkeffect.h:60` | gen: the client's Print text 'EffectID=' |
+| 2 | `TimeStamp` | `app/packets/pkeffect.h:61` | gen: the client's Print text 'TimeStamp=' |
+| 2 | `Duration` | `app/packets/pkeffect.h:63` | gen: the client's Print text 'Duration=' |
+| 2 | `EffectDescID` | `app/packets/pkeffect.h:64` | gen: the client's Print text 'EffectDescID=' |
+| 2 | `Scale` | `app/packets/pkeffect.h:65` | gen: the client's Print text 'Scale=' |
+| 2 | `HSVShift` | `app/packets/pkeffect.h:66` | gen: the client's Print text 'HSVShift=' |
+| 2 | `ObjectToObjectEffectPacketClass` | `app/packets/pkeffect.h:73` | builder: 0x883790 |
+| 2 | `effect_id` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `target_game_id` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `duration` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `target_offset` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `outside_target_radius` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.h:78` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkeffect.h:78` | builder: parameter of Get_Debug_String |
+| 2 | `Get_Size` | `app/packets/pkeffect.h:82` | what it returns |
+| 2 | `Get_Flags` | `app/packets/pkeffect.h:83` | what it returns |
+| 2 | `EffectID` | `app/packets/pkeffect.h:85` | gen: the client's Print text 'EffectID=' |
+| 2 | `TimeStamp` | `app/packets/pkeffect.h:86` | gen: the client's Print text 'TimeStamp=' |
+| 2 | `SourceGameID` | `app/packets/pkeffect.h:87` | gen: the client's Print text 'SourceGameID=' |
+| 2 | `SourceLego` | `app/packets/pkeffect.h:88` | what it holds |
+| 2 | `TargetGameID` | `app/packets/pkeffect.h:89` | gen: the client's Print text 'TargetGameID=' |
+| 2 | `Duration` | `app/packets/pkeffect.h:90` | gen: the client's Print text 'Duration=' |
+| 2 | `EffectDescID` | `app/packets/pkeffect.h:91` | gen: the client's Print text 'EffectDescID=' |
+| 2 | `OutsideTargetRadius` | `app/packets/pkeffect.h:94` | gen: the client's Print text 'OutsideTargetRadius=' |
+| 2 | `TargetOffset` | `app/packets/pkeffect.h:95` | gen: the client's Print text 'TargetOffset=' |
+| 2 | `Scale` | `app/packets/pkeffect.h:96` | gen: the client's Print text 'Scale=' |
+| 2 | `HSVShift` | `app/packets/pkeffect.h:97` | gen: the client's Print text 'HSVShift=' |
+| 2 | `Speedup` | `app/packets/pkeffect.h:98` | gen: the client's Print text 'Speedup=' |
+| 2 | `Channel` | `app/packets/pkeffect.h:99` | Get_Channel returns it |
+| 2 | `ObjectToEffectEffectPacketClass` | `app/packets/pkeffect.h:106` | builder: 0x8844D0 |
+| 2 | `effect_id` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `target_game_id` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `duration` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `target_offset` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.h:111` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkeffect.h:111` | builder: parameter of Get_Debug_String |
+| 2 | `EffectID` | `app/packets/pkeffect.h:114` | gen: the client's Print text 'EffectID=' |
+| 2 | `TimeStamp` | `app/packets/pkeffect.h:115` | gen: the client's Print text 'TimeStamp=' |
+| 2 | `SourceGameID` | `app/packets/pkeffect.h:116` | gen: the client's Print text 'SourceGameID=' |
+| 2 | `SourceLego` | `app/packets/pkeffect.h:117` | what it holds |
+| 2 | `TargetGameID` | `app/packets/pkeffect.h:118` | gen: the client's Print text 'TargetGameID=' |
+| 2 | `Duration` | `app/packets/pkeffect.h:119` | gen: the client's Print text 'Duration=' |
+| 2 | `EffectDescID` | `app/packets/pkeffect.h:120` | gen: the client's Print text 'EffectDescID=' |
+| 2 | `TargetOffset` | `app/packets/pkeffect.h:123` | gen: the client's Print text 'TargetOffset=' |
+| 2 | `Scale` | `app/packets/pkeffect.h:124` | gen: the client's Print text 'Scale=' |
+| 2 | `HSVShift` | `app/packets/pkeffect.h:125` | gen: the client's Print text 'HSVShift=' |
+| 2 | `Speedup` | `app/packets/pkeffect.h:126` | gen: the client's Print text 'Speedup=' |
+| 2 | `Channel` | `app/packets/pkeffect.h:127` | Get_Channel returns it |
+| 2 | `ObjectToPointEffectPacketClass` | `app/packets/pkeffect.h:134` | builder: 0x884D20 |
+| 2 | `effect_id` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `target_point` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `duration` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.h:139` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkeffect.h:139` | builder: parameter of Get_Debug_String |
+| 2 | `EffectID` | `app/packets/pkeffect.h:142` | gen: the client's Print text 'EffectID=' |
+| 2 | `TimeStamp` | `app/packets/pkeffect.h:143` | gen: the client's Print text 'TimeStamp=' |
+| 2 | `SourceGameID` | `app/packets/pkeffect.h:144` | gen: the client's Print text 'SourceGameID=' |
+| 2 | `SourceLego` | `app/packets/pkeffect.h:145` | what it holds |
+| 2 | `Duration` | `app/packets/pkeffect.h:147` | gen: the client's Print text 'Duration=' |
+| 2 | `EffectDescID` | `app/packets/pkeffect.h:148` | gen: the client's Print text 'EffectDescID=' |
+| 2 | `Scale` | `app/packets/pkeffect.h:149` | gen: the client's Print text 'Scale=' |
+| 2 | `HSVShift` | `app/packets/pkeffect.h:150` | gen: the client's Print text 'HSVShift=' |
+| 2 | `Speedup` | `app/packets/pkeffect.h:151` | gen: the client's Print text 'Speedup=' |
+| 2 | `Channel` | `app/packets/pkeffect.h:152` | Get_Channel returns it |
+| 2 | `ObjectToObjectDurationLinkedEffectPacketClass` | `app/packets/pkeffect.h:159` | builder: 0x8854E0 |
+| 2 | `effect_id` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `time_stamp` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `source_game_id` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `source_lego` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `target_game_id` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `duration_linked_effect_desc_id` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `effect_desc_id` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `target_offset` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `outside_target_radius` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `scale` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `hsv_shift` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `speedup` | `app/packets/pkeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 2 | `buffer` | `app/packets/pkeffect.h:164` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkeffect.h:164` | builder: parameter of Get_Debug_String |
+| 2 | `EffectID` | `app/packets/pkeffect.h:167` | gen: the client's Print text 'EffectID=' |
+| 2 | `TimeStamp` | `app/packets/pkeffect.h:168` | gen: the client's Print text 'TimeStamp=' |
+| 2 | `SourceGameID` | `app/packets/pkeffect.h:169` | gen: the client's Print text 'SourceGameID=' |
+| 2 | `SourceLego` | `app/packets/pkeffect.h:170` | what it holds |
+| 2 | `TargetGameID` | `app/packets/pkeffect.h:171` | gen: the client's Print text 'TargetGameID=' |
+| 2 | `EffectDescID` | `app/packets/pkeffect.h:173` | gen: the client's Print text 'EffectDescID=' |
+| 2 | `OutsideTargetRadius` | `app/packets/pkeffect.h:176` | gen: the client's Print text 'OutsideTargetRadius=' |
+| 2 | `TargetOffset` | `app/packets/pkeffect.h:177` | gen: the client's Print text 'TargetOffset=' |
+| 2 | `Scale` | `app/packets/pkeffect.h:178` | gen: the client's Print text 'Scale=' |
+| 2 | `HSVShift` | `app/packets/pkeffect.h:179` | gen: the client's Print text 'HSVShift=' |
+| 2 | `Speedup` | `app/packets/pkeffect.h:180` | gen: the client's Print text 'Speedup=' |
+| 2 | `Channel` | `app/packets/pkeffect.h:181` | Get_Channel returns it |
+| 2 | `buffer` | `app/packets/pkeffect.h:193` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkeffect.h:193` | builder: parameter of Get_Debug_String |
+| 2 | `EffectID` | `app/packets/pkeffect.h:196` | gen: the client's Print text 'EffectID=' |
+| 2 | `buffer` | `app/packets/pkemote.cpp:40` | builder: parameter of TriggerEmotePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkemote.cpp:74` | builder: parameter of NotifyEmotePacketClass::Get_Debug_String |
+| 2 | `pkemote.h` | `app/packets/pkemote.h:15` | d24: pk + the stem of TriggerEmotePacketClass / NotifyEmotePacketClass, between pkeffect and pkfindmember in retail's object order (D289); was pktriggeremote |
+| 2 | `buffer` | `app/packets/pkemote.h:52` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkemote.h:52` | builder: parameter of Get_Debug_String |
+| 2 | `Emote` | `app/packets/pkemote.h:56` | gen: the client's Print text 'Emote=' |
+| 2 | `buffer` | `app/packets/pkemote.h:68` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkemote.h:68` | builder: parameter of Get_Debug_String |
+| 2 | `Emote` | `app/packets/pkemote.h:72` | gen: the client's Print text 'Emote=' |
 | 2 | `for` | `app/packets/pkfindmember.cpp:50` | builder: the loop iterator |
 | 2 | `for` | `app/packets/pkfindmember.cpp:63` | builder: the loop iterator |
 | 2 | `buffer` | `app/packets/pkfindmember.cpp:69` | builder: parameter of FindMemberPacketClass::Get_Debug_String |
@@ -25963,6 +26167,69 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkgroupserver.h:108` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkgroupserver.h:129` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkgroupserver.h:129` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:69` | builder: parameter of GuildSimpleClientSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:69` | builder: parameter of GuildSimpleClientSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:104` | builder: parameter of GuildLeaderAcceptClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:104` | builder: parameter of GuildLeaderAcceptClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:136` | builder: parameter of GuildRecruitConfirmSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:136` | builder: parameter of GuildRecruitConfirmSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:168` | builder: parameter of GuildRecruitAcceptClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:168` | builder: parameter of GuildRecruitAcceptClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:241` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:241` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.cpp:267` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:267` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
+| 2 | `for` | `app/packets/pkguild.cpp:294` | builder |
+| 2 | `for` | `app/packets/pkguild.cpp:304` | builder |
+| 2 | `buffer` | `app/packets/pkguild.cpp:310` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:310` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
+| 2 | `name` | `app/packets/pkguild.cpp:315` | builder: parameter of GuildRankNamesSectorPacket::Add_Rank_Name |
+| 2 | `rank` | `app/packets/pkguild.cpp:315` | builder: parameter of GuildRankNamesSectorPacket::Add_Rank_Name |
+| 2 | `entry` | `app/packets/pkguild.cpp:317` | builder |
+| 2 | `buffer` | `app/packets/pkguild.cpp:350` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.cpp:350` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
+| 2 | `pkguild.h` | `app/packets/pkguild.h:16` | d24: pk + the stem of the family of its ten Guild*Packet classes, between pkgroupserver and pkguildplayeronline in retail's object order (D289); was pkguildranknamesrequestclient |
+| 2 | `GuildSimpleSectorClientPacket` | `app/packets/pkguild.h:33` | the stores (no caller left) |
+| 2 | `buffer` | `app/packets/pkguild.h:39` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:39` | builder: parameter of Get_Debug_String |
+| 2 | `Type` | `app/packets/pkguild.h:41` | gen: the client's Print text 'Type=' |
+| 2 | `OptionalParam` | `app/packets/pkguild.h:42` | gen: the client's Print text 'OptionalParam=' |
+| 2 | `buffer` | `app/packets/pkguild.h:55` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:55` | builder: parameter of Get_Debug_String |
+| 2 | `Type` | `app/packets/pkguild.h:57` | gen: the client's Print text 'Type=' |
+| 2 | `PlayerID` | `app/packets/pkguild.h:58` | gen: the client's Print text 'PlayerID=' |
+| 2 | `OptionalParam` | `app/packets/pkguild.h:59` | gen: the client's Print text 'OptionalParam=' |
+| 2 | `buffer` | `app/packets/pkguild.h:72` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:72` | builder: parameter of Get_Debug_String |
+| 2 | `PlayerID` | `app/packets/pkguild.h:74` | gen: the client's Print text 'PlayerID=' |
+| 2 | `GuildName` | `app/packets/pkguild.h:75` | gen: the client's Print text 'GuildName=' |
+| 2 | `Accept` | `app/packets/pkguild.h:76` | gen: the client's Print text 'Accept=' |
+| 2 | `buffer` | `app/packets/pkguild.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `GuildName` | `app/packets/pkguild.h:92` | gen: the client's Print text 'GuildName=' |
+| 2 | `buffer` | `app/packets/pkguild.h:105` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:105` | builder: parameter of Get_Debug_String |
+| 2 | `PlayerID` | `app/packets/pkguild.h:107` | gen: the client's Print text 'PlayerID=' |
+| 2 | `Accept` | `app/packets/pkguild.h:108` | gen: the client's Print text 'Accept=' |
+| 2 | `buffer` | `app/packets/pkguild.h:121` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:121` | builder: parameter of Get_Debug_String |
+| 2 | `OtherName` | `app/packets/pkguild.h:124` | gen: the client's Print text 'OtherName=' |
+| 2 | `GuildName` | `app/packets/pkguild.h:125` | gen: the client's Print text 'GuildName=' |
+| 2 | `buffer` | `app/packets/pkguild.h:138` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:138` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguild.h:155` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:155` | builder: parameter of Get_Debug_String |
+| 2 | `PlayerID` | `app/packets/pkguild.h:157` | gen: the client's Print text 'PlayerID=' |
+| 2 | `buffer` | `app/packets/pkguild.h:171` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:171` | builder: parameter of Get_Debug_String |
+| 2 | `name` | `app/packets/pkguild.h:173` | builder: parameter of Add_Rank_Name |
+| 2 | `rank` | `app/packets/pkguild.h:173` | builder: parameter of Add_Rank_Name |
+| 2 | `buffer` | `app/packets/pkguild.h:188` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguild.h:188` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:37` | builder: parameter of GuildPlayerOnlineSectorPacket::Get_Debug_String |
 | 2 | `len` | `app/packets/pkguildplayeronline.cpp:37` | builder: parameter of GuildPlayerOnlineSectorPacket::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkguildplayeronline.cpp:76` | builder: parameter of GuildSimpleGuildSectorPacket::Get_Debug_String |
@@ -26107,68 +26374,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkguildplayeronline.h:342` | builder: parameter of Get_Debug_String |
 | 2 | `PlayerID` | `app/packets/pkguildplayeronline.h:344` | gen: the client's Print text 'PlayerID=' |
 | 2 | `NumCredits` | `app/packets/pkguildplayeronline.h:345` | gen: the client's Print text 'NumCredits=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:35` | builder: parameter of GuildSimpleSectorClientPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:69` | builder: parameter of GuildSimpleClientSectorPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:69` | builder: parameter of GuildSimpleClientSectorPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:104` | builder: parameter of GuildLeaderAcceptClientPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:104` | builder: parameter of GuildLeaderAcceptClientPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:136` | builder: parameter of GuildRecruitConfirmSectorPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:136` | builder: parameter of GuildRecruitConfirmSectorPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:168` | builder: parameter of GuildRecruitAcceptClientPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:168` | builder: parameter of GuildRecruitAcceptClientPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:241` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:241` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:267` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:267` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
-| 2 | `for` | `app/packets/pkguildranknamesrequestclient.cpp:294` | builder |
-| 2 | `for` | `app/packets/pkguildranknamesrequestclient.cpp:304` | builder |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:310` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:310` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
-| 2 | `name` | `app/packets/pkguildranknamesrequestclient.cpp:315` | builder: parameter of GuildRankNamesSectorPacket::Add_Rank_Name |
-| 2 | `rank` | `app/packets/pkguildranknamesrequestclient.cpp:315` | builder: parameter of GuildRankNamesSectorPacket::Add_Rank_Name |
-| 2 | `entry` | `app/packets/pkguildranknamesrequestclient.cpp:317` | builder |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:350` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:350` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
-| 2 | `GuildSimpleSectorClientPacket` | `app/packets/pkguildranknamesrequestclient.h:33` | the stores (no caller left) |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:39` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:39` | builder: parameter of Get_Debug_String |
-| 2 | `Type` | `app/packets/pkguildranknamesrequestclient.h:41` | gen: the client's Print text 'Type=' |
-| 2 | `OptionalParam` | `app/packets/pkguildranknamesrequestclient.h:42` | gen: the client's Print text 'OptionalParam=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:55` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:55` | builder: parameter of Get_Debug_String |
-| 2 | `Type` | `app/packets/pkguildranknamesrequestclient.h:57` | gen: the client's Print text 'Type=' |
-| 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:58` | gen: the client's Print text 'PlayerID=' |
-| 2 | `OptionalParam` | `app/packets/pkguildranknamesrequestclient.h:59` | gen: the client's Print text 'OptionalParam=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:72` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:72` | builder: parameter of Get_Debug_String |
-| 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:74` | gen: the client's Print text 'PlayerID=' |
-| 2 | `GuildName` | `app/packets/pkguildranknamesrequestclient.h:75` | gen: the client's Print text 'GuildName=' |
-| 2 | `Accept` | `app/packets/pkguildranknamesrequestclient.h:76` | gen: the client's Print text 'Accept=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:89` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:89` | builder: parameter of Get_Debug_String |
-| 2 | `GuildName` | `app/packets/pkguildranknamesrequestclient.h:92` | gen: the client's Print text 'GuildName=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:105` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:105` | builder: parameter of Get_Debug_String |
-| 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:107` | gen: the client's Print text 'PlayerID=' |
-| 2 | `Accept` | `app/packets/pkguildranknamesrequestclient.h:108` | gen: the client's Print text 'Accept=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:121` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:121` | builder: parameter of Get_Debug_String |
-| 2 | `OtherName` | `app/packets/pkguildranknamesrequestclient.h:124` | gen: the client's Print text 'OtherName=' |
-| 2 | `GuildName` | `app/packets/pkguildranknamesrequestclient.h:125` | gen: the client's Print text 'GuildName=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:138` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:138` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:155` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:155` | builder: parameter of Get_Debug_String |
-| 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:157` | gen: the client's Print text 'PlayerID=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:171` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:171` | builder: parameter of Get_Debug_String |
-| 2 | `name` | `app/packets/pkguildranknamesrequestclient.h:173` | builder: parameter of Add_Rank_Name |
-| 2 | `rank` | `app/packets/pkguildranknamesrequestclient.h:173` | builder: parameter of Add_Rank_Name |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:188` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:188` | builder: parameter of Get_Debug_String |
+| 2 | `ServerHandoffPacketClass::ServerHandoffPacketClass` | `app/packets/pkhandoff.cpp:5` | builder |
+| 2 | `ticket` | `app/packets/pkhandoff.cpp:5` | builder: parameter of ServerHandoffPacketClass::ServerHandoffPacketClass |
+| 2 | `source_sector` | `app/packets/pkhandoff.cpp:5` | builder: parameter of ServerHandoffPacketClass::ServerHandoffPacketClass |
+| 2 | `buffer` | `app/packets/pkhandoff.cpp:42` | builder: parameter of ServerHandoffPacketClass::Get_Debug_String |
+| 2 | `pkhandoff.h` | `app/packets/pkhandoff.h:15` | d24: pk + the stem of ServerHandoffPacketClass, between pkguildplayeronline and pkhullupgrade in retail's object order (D289); was pkserverhandoff |
+| 2 | `ServerHandoffPacketClass` | `app/packets/pkhandoff.h:26` | builder |
+| 2 | `ticket` | `app/packets/pkhandoff.h:26` | builder: parameter of ServerHandoffPacketClass |
+| 2 | `source_sector` | `app/packets/pkhandoff.h:26` | builder: parameter of ServerHandoffPacketClass |
+| 2 | `source_system` | `app/packets/pkhandoff.h:26` | builder: parameter of ServerHandoffPacketClass |
+| 2 | `buffer` | `app/packets/pkhandoff.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkhandoff.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `Name` | `app/packets/pkhandoff.h:38` | gen: the client's Print text 'Name=' |
 | 2 | `buffer` | `app/packets/pkhullupgrade.cpp:29` | builder: parameter of HullUpgradePacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkhullupgrade.cpp:29` | builder: parameter of HullUpgradePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkhullupgrade.h:30` | builder: parameter of Get_Debug_String |
@@ -26228,26 +26445,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Reply3` | `app/packets/pkincapacitancerequest.h:85` | builder: 0x584690 gives it to Set_Replies; was Unknown188 |
 | 2 | `buffer` | `app/packets/pkincapacitancerequest.h:97` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkincapacitancerequest.h:97` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:31` | builder: parameter of InitRenderStatePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:60` | builder: parameter of ActivateRenderStatePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:89` | builder: parameter of ActivateNextRenderStateOncePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.cpp:118` | builder: parameter of DeactivateRenderStatePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkinitrenderstate.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pkinitrenderstate.h:33` | gen: the client's Print text 'GameID=' |
-| 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:34` | gen: the client's Print text 'RenderStateID=' |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.h:48` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkinitrenderstate.h:48` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pkinitrenderstate.h:51` | gen: the client's Print text 'GameID=' |
-| 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:52` | gen: the client's Print text 'RenderStateID=' |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.h:65` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkinitrenderstate.h:65` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pkinitrenderstate.h:68` | gen: the client's Print text 'GameID=' |
-| 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:69` | gen: the client's Print text 'RenderStateID=' |
-| 2 | `buffer` | `app/packets/pkinitrenderstate.h:82` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkinitrenderstate.h:82` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pkinitrenderstate.h:85` | gen: the client's Print text 'GameID=' |
-| 2 | `RenderStateID` | `app/packets/pkinitrenderstate.h:86` | gen: the client's Print text 'RenderStateID=' |
 | 2 | `buffer` | `app/packets/pkinventorymove.cpp:47` | builder: parameter of InvPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkinventorymove.cpp:93` | builder: parameter of InvSortPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkinventorymove.h:35` | builder: parameter of Get_Debug_String |
@@ -26306,6 +26503,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkjoblist.h:93` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkjoblist.h:93` | builder: parameter of Get_Debug_String |
 | 2 | `JobID` | `app/packets/pkjoblist.h:95` | gen: the client's Print text 'JobID=' |
+| 2 | `MasterJoinPacketClass::MasterJoinPacketClass` | `app/packets/pkjoin.cpp:5` | builder |
+| 2 | `ticket` | `app/packets/pkjoin.cpp:5` | builder: parameter of MasterJoinPacketClass::MasterJoinPacketClass |
+| 2 | `buffer` | `app/packets/pkjoin.cpp:34` | builder: parameter of MasterJoinPacketClass::Get_Debug_String |
+| 2 | `pkjoin.h` | `app/packets/pkjoin.h:15` | d24: pk + the stem of MasterJoinPacketClass, between pkjoblist and pkloungenpc in retail's object order (D289); was pkmasterjoin |
+| 2 | `ticket` | `app/packets/pkjoin.h:25` | builder: parameter of MasterJoinPacketClass |
+| 2 | `buffer` | `app/packets/pkjoin.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkjoin.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `ticket` | `app/packets/pklogin.cpp:7` | builder: parameter of LoginPacketClass::LoginPacketClass |
 | 2 | `buffer` | `app/packets/pklogin.cpp:56` | builder: parameter of LoginPacketClass::Get_Debug_String |
 | 2 | `ticket` | `app/packets/pklogin.h:25` | builder: parameter of LoginPacketClass |
@@ -26404,45 +26608,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkmanufactureitemcatagorypacket.h:137` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkmanufactureitemcatagorypacket.h:137` | builder: parameter of Get_Debug_String |
 | 2 | `Mode` | `app/packets/pkmanufactureitemcatagorypacket.h:140` | gen: the client's Print text 'Mode = ' |
-| 2 | `MasterJoinPacketClass::MasterJoinPacketClass` | `app/packets/pkmasterjoin.cpp:5` | builder |
-| 2 | `ticket` | `app/packets/pkmasterjoin.cpp:5` | builder: parameter of MasterJoinPacketClass::MasterJoinPacketClass |
-| 2 | `buffer` | `app/packets/pkmasterjoin.cpp:34` | builder: parameter of MasterJoinPacketClass::Get_Debug_String |
-| 2 | `ticket` | `app/packets/pkmasterjoin.h:25` | builder: parameter of MasterJoinPacketClass |
-| 2 | `buffer` | `app/packets/pkmasterjoin.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmasterjoin.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessagechatstream.cpp:46` | builder: parameter of MessageChatstreamPacketClass::Get_Debug_String |
-| 2 | `stream` | `app/packets/pkmessagechatstream.cpp:48` | builder |
-| 2 | `buffer` | `app/packets/pkmessagechatstream.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessagechatstream.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `Owned` | `app/packets/pkmessagechatstream.h:39` | what it means, as MessageStringPacketClass's |
-| 2 | `buffer` | `app/packets/pkmessageline.cpp:56` | builder: parameter of MessageLinePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessageline.cpp:89` | builder: parameter of ClearMessageLinePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessageline.cpp:123` | builder: parameter of SuperLinePacketClass::Get_Debug_String |
-| 2 | `MessageLinePacketClass` | `app/packets/pkmessageline.h:24` | d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass |
-| 2 | `buffer` | `app/packets/pkmessageline.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessageline.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `Get_Type` | `app/packets/pkmessageline.h:35` | what the derived classes' return (their opcode) |
-| 2 | `Get_String` | `app/packets/pkmessageline.h:37` | what it returns |
-| 2 | `Get_Time_MS` | `app/packets/pkmessageline.h:38` | what it returns |
-| 2 | `String` | `app/packets/pkmessageline.h:42` | gen: the client's Print text 'String=' |
-| 2 | `TimeMS` | `app/packets/pkmessageline.h:44` | gen: the client's Print text 'TimeMS=' |
-| 2 | `buffer` | `app/packets/pkmessageline.h:91` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessageline.h:91` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessageline.h:106` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessageline.h:106` | builder: parameter of Get_Debug_String |
-| 2 | `Get_Type` | `app/packets/pkmessageline.h:109` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
-| 2 | `Get_String` | `app/packets/pkmessageline.h:110` | what it returns |
-| 2 | `String` | `app/packets/pkmessageline.h:112` | gen: the client's Print text 'String=' |
-| 2 | `buffer` | `app/packets/pkmessagestring.cpp:53` | builder: parameter of MessageStringPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessagestring.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessagestring.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `String` | `app/packets/pkmessagestring.h:35` | gen: the client's Print text 'String=' |
-| 2 | `Size` | `app/packets/pkmessagestring.h:36` | gen: the client's Print text 'Size=' |
-| 2 | `Owned` | `app/packets/pkmessagestring.h:38` | what it means |
-| 2 | `buffer` | `app/packets/pkmessagetime.cpp:34` | builder: parameter of MessageTimePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessagetime.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessagetime.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `Time` | `app/packets/pkmessagetime.h:35` | gen: the client's Print text 'Time=' |
 | 2 | `buffer` | `app/packets/pkmissionforfeit.cpp:29` | builder: parameter of MissionForfeitPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkmissionforfeit.cpp:57` | builder: parameter of MissionDismissPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkmissionforfeit.h:30` | builder: parameter of Get_Debug_String |
@@ -26480,16 +26645,43 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MOVE_TYPE_AUTOLEVEL_TOGGLE` | `app/packets/pkmove.h:37` | builder: 'Autolevel toggle' of 0xBB56F4 |
 | 2 | `buffer` | `app/packets/pkmove.h:49` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkmove.h:49` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pknamedecal.cpp:47` | builder: parameter of DecalPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pknamedecal.cpp:80` | builder: parameter of NameDecalPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pknamedecal.h:43` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pknamedecal.h:43` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pknamedecal.h:46` | gen: the client's Print text 'GameID=' |
-| 2 | `buffer` | `app/packets/pknamedecal.h:60` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pknamedecal.h:60` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pknamedecal.h:63` | gen: the client's Print text 'GameID=' |
-| 2 | `Name` | `app/packets/pknamedecal.h:64` | gen: the client's Print text 'Name=' |
-| 2 | `ColorRGB` | `app/packets/pknamedecal.h:65` | the client's Print text 'RGB=' (RGB itself is windows.h's macro: udpreplay's one-TU build) |
+| 2 | `buffer` | `app/packets/pkmsgchatstream.cpp:46` | builder: parameter of MessageChatstreamPacketClass::Get_Debug_String |
+| 2 | `stream` | `app/packets/pkmsgchatstream.cpp:48` | builder |
+| 2 | `pkmsgchatstream.h` | `app/packets/pkmsgchatstream.h:15` | d24: pk + the stem of MessageChatstreamPacketClass, msg as the window needs, between pkmove and pkmsgline in retail's object order (D289); was pkmessagechatstream |
+| 2 | `buffer` | `app/packets/pkmsgchatstream.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmsgchatstream.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `Owned` | `app/packets/pkmsgchatstream.h:39` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/pkmsgline.cpp:56` | builder: parameter of MessageLinePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmsgline.cpp:89` | builder: parameter of ClearMessageLinePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmsgline.cpp:123` | builder: parameter of SuperLinePacketClass::Get_Debug_String |
+| 2 | `pkmsgline.h` | `app/packets/pkmsgline.h:16` | d24: pk + the stem of the MessageLinePacketClass family, msg as the window needs, between pkmsgchatstream and pkmsgstring in retail's object order (D289); was pkmessageline |
+| 2 | `MessageLinePacketClass` | `app/packets/pkmsgline.h:24` | d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass |
+| 2 | `buffer` | `app/packets/pkmsgline.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmsgline.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `Get_Type` | `app/packets/pkmsgline.h:35` | what the derived classes' return (their opcode) |
+| 2 | `Get_String` | `app/packets/pkmsgline.h:37` | what it returns |
+| 2 | `Get_Time_MS` | `app/packets/pkmsgline.h:38` | what it returns |
+| 2 | `String` | `app/packets/pkmsgline.h:42` | gen: the client's Print text 'String=' |
+| 2 | `TimeMS` | `app/packets/pkmsgline.h:44` | gen: the client's Print text 'TimeMS=' |
+| 2 | `buffer` | `app/packets/pkmsgline.h:91` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmsgline.h:91` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmsgline.h:106` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmsgline.h:106` | builder: parameter of Get_Debug_String |
+| 2 | `Get_Type` | `app/packets/pkmsgline.h:109` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `Get_String` | `app/packets/pkmsgline.h:110` | what it returns |
+| 2 | `String` | `app/packets/pkmsgline.h:112` | gen: the client's Print text 'String=' |
+| 2 | `buffer` | `app/packets/pkmsgstring.cpp:53` | builder: parameter of MessageStringPacketClass::Get_Debug_String |
+| 2 | `pkmsgstring.h` | `app/packets/pkmsgstring.h:15` | d24: pk + the stem of MessageStringPacketClass, msg as the window needs, between pkmsgline and pkmsgtime in retail's object order (D289); was pkmessagestring |
+| 2 | `buffer` | `app/packets/pkmsgstring.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmsgstring.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `String` | `app/packets/pkmsgstring.h:35` | gen: the client's Print text 'String=' |
+| 2 | `Size` | `app/packets/pkmsgstring.h:36` | gen: the client's Print text 'Size=' |
+| 2 | `Owned` | `app/packets/pkmsgstring.h:38` | what it means |
+| 2 | `buffer` | `app/packets/pkmsgtime.cpp:34` | builder: parameter of MessageTimePacketClass::Get_Debug_String |
+| 2 | `pkmsgtime.h` | `app/packets/pkmsgtime.h:15` | d24: pk + the stem of MessageTimePacketClass, msg as the window needs, between pkmsgstring and pknavdelete in retail's object order (D289); was pkmessagetime |
+| 2 | `buffer` | `app/packets/pkmsgtime.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmsgtime.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `Time` | `app/packets/pkmsgtime.h:35` | gen: the client's Print text 'Time=' |
 | 2 | `buffer` | `app/packets/pknavdelete.cpp:48` | builder: parameter of NavigationPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknavdelete.cpp:75` | builder: parameter of NavDeletePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknavdelete.h:30` | builder: parameter of Get_Debug_String |
@@ -26528,190 +26720,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkpetitionstuck.cpp:54` | builder: parameter of PetitionPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkpetitionstuck.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkpetitionstuck.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkpointeffect.cpp:102` | builder: parameter of ObjectEffectPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkpointeffect.cpp:151` | builder: parameter of PointEffectPacketClass::Get_Debug_String |
-| 2 | `ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass` | `app/packets/pkpointeffect.cpp:157` | builder |
-| 2 | `effect_id` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `target_game_id` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `duration` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `target_offset` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `outside_target_radius` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.cpp:157` | builder: parameter of ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.cpp:287` | builder: parameter of ObjectToObjectEffectPacketClass::Get_Debug_String |
-| 2 | `ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass` | `app/packets/pkpointeffect.cpp:294` | builder |
-| 2 | `effect_id` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `target_game_id` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `duration` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `target_offset` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.cpp:294` | builder: parameter of ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.cpp:358` | builder: parameter of ObjectToEffectEffectPacketClass::Get_Debug_String |
-| 2 | `ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass` | `app/packets/pkpointeffect.cpp:365` | builder |
-| 2 | `effect_id` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `target_point` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `duration` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.cpp:365` | builder: parameter of ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.cpp:420` | builder: parameter of ObjectToPointEffectPacketClass::Get_Debug_String |
-| 2 | `ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass` | `app/packets/pkpointeffect.cpp:427` | builder |
-| 2 | `effect_id` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `target_game_id` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `duration_linked_effect_desc_id` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `target_offset` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `outside_target_radius` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.cpp:427` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.cpp:494` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkpointeffect.cpp:522` | builder: parameter of RemoveEffectPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkpointeffect.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkpointeffect.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `Get_Size` | `app/packets/pkpointeffect.h:36` | what it returns |
-| 2 | `sent` | `app/packets/pkpointeffect.h:37` | what it returns |
-| 2 | `EffectID` | `app/packets/pkpointeffect.h:39` | gen: the client's Print text 'EffectID=' |
-| 2 | `TimeStamp` | `app/packets/pkpointeffect.h:40` | gen: the client's Print text 'TimeStamp=' |
-| 2 | `Duration` | `app/packets/pkpointeffect.h:42` | gen: the client's Print text 'Duration=' |
-| 2 | `EffectDescID` | `app/packets/pkpointeffect.h:43` | gen: the client's Print text 'EffectDescID=' |
-| 2 | `Scale` | `app/packets/pkpointeffect.h:44` | gen: the client's Print text 'Scale=' |
-| 2 | `HSVShift` | `app/packets/pkpointeffect.h:45` | gen: the client's Print text 'HSVShift=' |
-| 2 | `Channel` | `app/packets/pkpointeffect.h:46` | Get_Channel returns it |
-| 2 | `buffer` | `app/packets/pkpointeffect.h:58` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkpointeffect.h:58` | builder: parameter of Get_Debug_String |
-| 2 | `EffectID` | `app/packets/pkpointeffect.h:60` | gen: the client's Print text 'EffectID=' |
-| 2 | `TimeStamp` | `app/packets/pkpointeffect.h:61` | gen: the client's Print text 'TimeStamp=' |
-| 2 | `Duration` | `app/packets/pkpointeffect.h:63` | gen: the client's Print text 'Duration=' |
-| 2 | `EffectDescID` | `app/packets/pkpointeffect.h:64` | gen: the client's Print text 'EffectDescID=' |
-| 2 | `Scale` | `app/packets/pkpointeffect.h:65` | gen: the client's Print text 'Scale=' |
-| 2 | `HSVShift` | `app/packets/pkpointeffect.h:66` | gen: the client's Print text 'HSVShift=' |
-| 2 | `ObjectToObjectEffectPacketClass` | `app/packets/pkpointeffect.h:73` | builder: 0x883790 |
-| 2 | `effect_id` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `target_game_id` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `duration` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `target_offset` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `outside_target_radius` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.h:73` | builder: parameter of ObjectToObjectEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.h:78` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkpointeffect.h:78` | builder: parameter of Get_Debug_String |
-| 2 | `Get_Size` | `app/packets/pkpointeffect.h:82` | what it returns |
-| 2 | `Get_Flags` | `app/packets/pkpointeffect.h:83` | what it returns |
-| 2 | `EffectID` | `app/packets/pkpointeffect.h:85` | gen: the client's Print text 'EffectID=' |
-| 2 | `TimeStamp` | `app/packets/pkpointeffect.h:86` | gen: the client's Print text 'TimeStamp=' |
-| 2 | `SourceGameID` | `app/packets/pkpointeffect.h:87` | gen: the client's Print text 'SourceGameID=' |
-| 2 | `SourceLego` | `app/packets/pkpointeffect.h:88` | what it holds |
-| 2 | `TargetGameID` | `app/packets/pkpointeffect.h:89` | gen: the client's Print text 'TargetGameID=' |
-| 2 | `Duration` | `app/packets/pkpointeffect.h:90` | gen: the client's Print text 'Duration=' |
-| 2 | `EffectDescID` | `app/packets/pkpointeffect.h:91` | gen: the client's Print text 'EffectDescID=' |
-| 2 | `OutsideTargetRadius` | `app/packets/pkpointeffect.h:94` | gen: the client's Print text 'OutsideTargetRadius=' |
-| 2 | `TargetOffset` | `app/packets/pkpointeffect.h:95` | gen: the client's Print text 'TargetOffset=' |
-| 2 | `Scale` | `app/packets/pkpointeffect.h:96` | gen: the client's Print text 'Scale=' |
-| 2 | `HSVShift` | `app/packets/pkpointeffect.h:97` | gen: the client's Print text 'HSVShift=' |
-| 2 | `Speedup` | `app/packets/pkpointeffect.h:98` | gen: the client's Print text 'Speedup=' |
-| 2 | `Channel` | `app/packets/pkpointeffect.h:99` | Get_Channel returns it |
-| 2 | `ObjectToEffectEffectPacketClass` | `app/packets/pkpointeffect.h:106` | builder: 0x8844D0 |
-| 2 | `effect_id` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `target_game_id` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `duration` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `target_offset` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.h:106` | builder: parameter of ObjectToEffectEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.h:111` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkpointeffect.h:111` | builder: parameter of Get_Debug_String |
-| 2 | `EffectID` | `app/packets/pkpointeffect.h:114` | gen: the client's Print text 'EffectID=' |
-| 2 | `TimeStamp` | `app/packets/pkpointeffect.h:115` | gen: the client's Print text 'TimeStamp=' |
-| 2 | `SourceGameID` | `app/packets/pkpointeffect.h:116` | gen: the client's Print text 'SourceGameID=' |
-| 2 | `SourceLego` | `app/packets/pkpointeffect.h:117` | what it holds |
-| 2 | `TargetGameID` | `app/packets/pkpointeffect.h:118` | gen: the client's Print text 'TargetGameID=' |
-| 2 | `Duration` | `app/packets/pkpointeffect.h:119` | gen: the client's Print text 'Duration=' |
-| 2 | `EffectDescID` | `app/packets/pkpointeffect.h:120` | gen: the client's Print text 'EffectDescID=' |
-| 2 | `TargetOffset` | `app/packets/pkpointeffect.h:123` | gen: the client's Print text 'TargetOffset=' |
-| 2 | `Scale` | `app/packets/pkpointeffect.h:124` | gen: the client's Print text 'Scale=' |
-| 2 | `HSVShift` | `app/packets/pkpointeffect.h:125` | gen: the client's Print text 'HSVShift=' |
-| 2 | `Speedup` | `app/packets/pkpointeffect.h:126` | gen: the client's Print text 'Speedup=' |
-| 2 | `Channel` | `app/packets/pkpointeffect.h:127` | Get_Channel returns it |
-| 2 | `ObjectToPointEffectPacketClass` | `app/packets/pkpointeffect.h:134` | builder: 0x884D20 |
-| 2 | `effect_id` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `target_point` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `duration` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.h:134` | builder: parameter of ObjectToPointEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.h:139` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkpointeffect.h:139` | builder: parameter of Get_Debug_String |
-| 2 | `EffectID` | `app/packets/pkpointeffect.h:142` | gen: the client's Print text 'EffectID=' |
-| 2 | `TimeStamp` | `app/packets/pkpointeffect.h:143` | gen: the client's Print text 'TimeStamp=' |
-| 2 | `SourceGameID` | `app/packets/pkpointeffect.h:144` | gen: the client's Print text 'SourceGameID=' |
-| 2 | `SourceLego` | `app/packets/pkpointeffect.h:145` | what it holds |
-| 2 | `Duration` | `app/packets/pkpointeffect.h:147` | gen: the client's Print text 'Duration=' |
-| 2 | `EffectDescID` | `app/packets/pkpointeffect.h:148` | gen: the client's Print text 'EffectDescID=' |
-| 2 | `Scale` | `app/packets/pkpointeffect.h:149` | gen: the client's Print text 'Scale=' |
-| 2 | `HSVShift` | `app/packets/pkpointeffect.h:150` | gen: the client's Print text 'HSVShift=' |
-| 2 | `Speedup` | `app/packets/pkpointeffect.h:151` | gen: the client's Print text 'Speedup=' |
-| 2 | `Channel` | `app/packets/pkpointeffect.h:152` | Get_Channel returns it |
-| 2 | `ObjectToObjectDurationLinkedEffectPacketClass` | `app/packets/pkpointeffect.h:159` | builder: 0x8854E0 |
-| 2 | `effect_id` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `time_stamp` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `source_game_id` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `source_lego` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `target_game_id` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `duration_linked_effect_desc_id` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `effect_desc_id` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `target_offset` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `outside_target_radius` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `scale` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `hsv_shift` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `speedup` | `app/packets/pkpointeffect.h:159` | builder: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
-| 2 | `buffer` | `app/packets/pkpointeffect.h:164` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkpointeffect.h:164` | builder: parameter of Get_Debug_String |
-| 2 | `EffectID` | `app/packets/pkpointeffect.h:167` | gen: the client's Print text 'EffectID=' |
-| 2 | `TimeStamp` | `app/packets/pkpointeffect.h:168` | gen: the client's Print text 'TimeStamp=' |
-| 2 | `SourceGameID` | `app/packets/pkpointeffect.h:169` | gen: the client's Print text 'SourceGameID=' |
-| 2 | `SourceLego` | `app/packets/pkpointeffect.h:170` | what it holds |
-| 2 | `TargetGameID` | `app/packets/pkpointeffect.h:171` | gen: the client's Print text 'TargetGameID=' |
-| 2 | `EffectDescID` | `app/packets/pkpointeffect.h:173` | gen: the client's Print text 'EffectDescID=' |
-| 2 | `OutsideTargetRadius` | `app/packets/pkpointeffect.h:176` | gen: the client's Print text 'OutsideTargetRadius=' |
-| 2 | `TargetOffset` | `app/packets/pkpointeffect.h:177` | gen: the client's Print text 'TargetOffset=' |
-| 2 | `Scale` | `app/packets/pkpointeffect.h:178` | gen: the client's Print text 'Scale=' |
-| 2 | `HSVShift` | `app/packets/pkpointeffect.h:179` | gen: the client's Print text 'HSVShift=' |
-| 2 | `Speedup` | `app/packets/pkpointeffect.h:180` | gen: the client's Print text 'Speedup=' |
-| 2 | `Channel` | `app/packets/pkpointeffect.h:181` | Get_Channel returns it |
-| 2 | `buffer` | `app/packets/pkpointeffect.h:193` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkpointeffect.h:193` | builder: parameter of Get_Debug_String |
-| 2 | `EffectID` | `app/packets/pkpointeffect.h:196` | gen: the client's Print text 'EffectID=' |
 | 2 | `desc` | `app/packets/pkrecustomize.cpp:18` | builder: parameter of RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass |
 | 2 | `cost` | `app/packets/pkrecustomize.cpp:18` | builder: parameter of RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass |
 | 2 | `buffer` | `app/packets/pkrecustomize.cpp:50` | builder: parameter of RecustomizeShipStartPacketClass::Get_Debug_String |
@@ -26739,6 +26747,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkrecustomize.h:102` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkrecustomize.h:102` | builder: parameter of Get_Debug_String |
 | 2 | `Desc` | `app/packets/pkrecustomize.h:104` | what it holds |
+| 2 | `sector` | `app/packets/pkredirect.cpp:6` | builder: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
+| 2 | `port` | `app/packets/pkredirect.cpp:6` | builder: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
+| 2 | `buffer` | `app/packets/pkredirect.cpp:21` | builder: parameter of ClientRedirectPacketClass::Get_Debug_String |
+| 2 | `pkredirect.h` | `app/packets/pkredirect.h:15` | d24: pk + the stem of ClientRedirectPacketClass, between pkrecustomize and pkremove in retail's object order (D289); was pkserverredirect |
+| 2 | `sector` | `app/packets/pkredirect.h:25` | builder: parameter of ClientRedirectPacketClass |
+| 2 | `port` | `app/packets/pkredirect.h:25` | builder: parameter of ClientRedirectPacketClass |
+| 2 | `buffer` | `app/packets/pkredirect.h:28` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkredirect.h:28` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkreferralpointsavailable.cpp:25` | builder: parameter of ReferralPointsAvailablePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkreferralpointsavailable.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkreferralpointsavailable.h:29` | builder: parameter of Get_Debug_String |
@@ -26751,32 +26767,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkremove.cpp:28` | builder: parameter of RemovePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkremove.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkremove.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkrequesttarget.cpp:29` | builder: parameter of RequestTargetPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkrequesttarget.cpp:57` | builder: parameter of RequestTargetTargetPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkrequesttarget.cpp:85` | builder: parameter of SetTargetPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkrequesttarget.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkrequesttarget.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pkrequesttarget.h:33` | gen: the client's Print text 'GameID=' |
-| 2 | `TargetID` | `app/packets/pkrequesttarget.h:34` | gen: the client's Print text 'TargetID=' |
-| 2 | `buffer` | `app/packets/pkrequesttarget.h:46` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkrequesttarget.h:46` | builder: parameter of Get_Debug_String |
-| 2 | `GameID` | `app/packets/pkrequesttarget.h:49` | gen: the client's Print text 'GameID=' |
-| 2 | `TargetID` | `app/packets/pkrequesttarget.h:50` | gen: the client's Print text 'TargetID=' |
-| 2 | `buffer` | `app/packets/pkrequesttarget.h:62` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkrequesttarget.h:62` | builder: parameter of Get_Debug_String |
-| 2 | `TargetID` | `app/packets/pkrequesttarget.h:64` | gen: the client's Print text 'TargetID=' |
-| 2 | `buffer` | `app/packets/pkrequesttime.cpp:31` | builder: parameter of RequestTimePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkrequesttime.cpp:67` | builder: parameter of SetClientTimePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkrequesttime.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkrequesttime.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `TimeSent` | `app/packets/pkrequesttime.h:32` | gen: the client's Print text 'TimeSent=' |
-| 2 | `TimeReceived` | `app/packets/pkrequesttime.h:33` | gen: the client's Print text 'TimeReceived=' |
-| 2 | `buffer` | `app/packets/pkrequesttime.h:45` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkrequesttime.h:45` | builder: parameter of Get_Debug_String |
-| 2 | `ClientSent` | `app/packets/pkrequesttime.h:48` | gen: the client's Print text 'ClientSent=' |
-| 2 | `ServerReceived` | `app/packets/pkrequesttime.h:49` | gen: the client's Print text 'ServerReceived=' |
-| 2 | `ServerSent` | `app/packets/pkrequesttime.h:50` | gen: the client's Print text 'ServerSent=' |
-| 2 | `ClientReceived` | `app/packets/pkrequesttime.h:51` | gen: the client's Print text 'ClientReceived=' |
+| 2 | `buffer` | `app/packets/pkrenderstate.cpp:31` | builder: parameter of InitRenderStatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrenderstate.cpp:60` | builder: parameter of ActivateRenderStatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrenderstate.cpp:89` | builder: parameter of ActivateNextRenderStateOncePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkrenderstate.cpp:118` | builder: parameter of DeactivateRenderStatePacketClass::Get_Debug_String |
+| 2 | `pkrenderstate.h` | `app/packets/pkrenderstate.h:16` | d24: pk + the stem of the Init / Activate / Deactivate RenderStatePacketClass family, between pkremove and pkrequestinfo in retail's object order (D289); was pkinitrenderstate |
+| 2 | `buffer` | `app/packets/pkrenderstate.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrenderstate.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pkrenderstate.h:33` | gen: the client's Print text 'GameID=' |
+| 2 | `RenderStateID` | `app/packets/pkrenderstate.h:34` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `buffer` | `app/packets/pkrenderstate.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrenderstate.h:48` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pkrenderstate.h:51` | gen: the client's Print text 'GameID=' |
+| 2 | `RenderStateID` | `app/packets/pkrenderstate.h:52` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `buffer` | `app/packets/pkrenderstate.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrenderstate.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pkrenderstate.h:68` | gen: the client's Print text 'GameID=' |
+| 2 | `RenderStateID` | `app/packets/pkrenderstate.h:69` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `buffer` | `app/packets/pkrenderstate.h:82` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrenderstate.h:82` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pkrenderstate.h:85` | gen: the client's Print text 'GameID=' |
+| 2 | `RenderStateID` | `app/packets/pkrenderstate.h:86` | gen: the client's Print text 'RenderStateID=' |
+| 2 | `RequestInfoPacketClass::RequestInfoPacketClass` | `app/packets/pkrequestinfo.cpp:6` | builder |
+| 2 | `player_id` | `app/packets/pkrequestinfo.cpp:6` | builder: parameter of RequestInfoPacketClass::RequestInfoPacketClass |
+| 2 | `request` | `app/packets/pkrequestinfo.cpp:6` | builder: parameter of RequestInfoPacketClass::RequestInfoPacketClass |
+| 2 | `RequestInfoPacketClass::RequestInfoPacketClass` | `app/packets/pkrequestinfo.cpp:10` | builder |
+| 2 | `RequestInfoPacketClass::Get_Data_Size` | `app/packets/pkrequestinfo.cpp:24` | builder |
+| 2 | `buffer` | `app/packets/pkrequestinfo.cpp:29` | builder: parameter of RequestInfoPacketClass::Get_Debug_String |
+| 2 | `pkrequestinfo.h` | `app/packets/pkrequestinfo.h:16` | d24: pk + the stem of RequestInfoPacketClass, between pkrenderstate and pkrequesttransformchange in retail's object order (D289); was pkskillstringrq |
+| 2 | `RequestInfoPacketClass` | `app/packets/pkrequestinfo.h:25` | builder: 0x8A2530 |
+| 2 | `player_id` | `app/packets/pkrequestinfo.h:25` | builder: parameter of RequestInfoPacketClass |
+| 2 | `request` | `app/packets/pkrequestinfo.h:25` | builder: parameter of RequestInfoPacketClass |
+| 2 | `RequestInfoPacketClass` | `app/packets/pkrequestinfo.h:26` | builder: 0x8A25B0 |
+| 2 | `Encode` | `app/packets/pkrequestinfo.h:27` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkrequestinfo.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkrequestinfo.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkrequesttransformchange.cpp:36` | builder: parameter of RequestTransformChangePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkrequesttransformchange.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkrequesttransformchange.h:32` | builder: parameter of Get_Debug_String |
@@ -26784,41 +26809,52 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pkrequestversion.h` | `app/packets/pkrequestversion.h:16` | d24: by convention from its class RequestVersionPacketClass (thunk order) and its place in retail's object order (after pkrequesttransformchange) |
 | 2 | `buffer` | `app/packets/pkrequestversion.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkrequestversion.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `ServerHandoffPacketClass::ServerHandoffPacketClass` | `app/packets/pkserverhandoff.cpp:5` | builder |
-| 2 | `ticket` | `app/packets/pkserverhandoff.cpp:5` | builder: parameter of ServerHandoffPacketClass::ServerHandoffPacketClass |
-| 2 | `source_sector` | `app/packets/pkserverhandoff.cpp:5` | builder: parameter of ServerHandoffPacketClass::ServerHandoffPacketClass |
-| 2 | `buffer` | `app/packets/pkserverhandoff.cpp:42` | builder: parameter of ServerHandoffPacketClass::Get_Debug_String |
-| 2 | `ServerHandoffPacketClass` | `app/packets/pkserverhandoff.h:26` | builder |
-| 2 | `ticket` | `app/packets/pkserverhandoff.h:26` | builder: parameter of ServerHandoffPacketClass |
-| 2 | `source_sector` | `app/packets/pkserverhandoff.h:26` | builder: parameter of ServerHandoffPacketClass |
-| 2 | `source_system` | `app/packets/pkserverhandoff.h:26` | builder: parameter of ServerHandoffPacketClass |
-| 2 | `buffer` | `app/packets/pkserverhandoff.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkserverhandoff.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `Name` | `app/packets/pkserverhandoff.h:38` | gen: the client's Print text 'Name=' |
-| 2 | `buffer` | `app/packets/pkserverparameters.cpp:81` | builder: parameter of ServerParametersPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkserverparameters.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkserverparameters.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `Min` | `app/packets/pkserverparameters.h:34` | gen: the client's Print text 'XMin= / YMin =' |
-| 2 | `Max` | `app/packets/pkserverparameters.h:35` | gen: the client's Print text 'XMax = / YMax =' |
-| 2 | `buffer` | `app/packets/pkserverready.cpp:38` | builder: parameter of ServerReadyPacketClass::Get_Debug_String |
-| 2 | `sector` | `app/packets/pkserverready.h:24` | builder: parameter of ServerReadyPacketClass |
-| 2 | `port` | `app/packets/pkserverready.h:24` | builder: parameter of ServerReadyPacketClass |
-| 2 | `buffer` | `app/packets/pkserverready.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkserverready.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `Sector` | `app/packets/pkserverready.h:32` | gen: the client's Print text 'Sector=' |
-| 2 | `IP` | `app/packets/pkserverready.h:33` | gen: the client's Print text 'IP=' |
-| 2 | `Port` | `app/packets/pkserverready.h:34` | gen: the client's Print text 'Port=' |
-| 2 | `sector` | `app/packets/pkserverredirect.cpp:6` | builder: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
-| 2 | `port` | `app/packets/pkserverredirect.cpp:6` | builder: parameter of ClientRedirectPacketClass::ClientRedirectPacketClass |
-| 2 | `buffer` | `app/packets/pkserverredirect.cpp:21` | builder: parameter of ClientRedirectPacketClass::Get_Debug_String |
-| 2 | `sector` | `app/packets/pkserverredirect.h:25` | builder: parameter of ClientRedirectPacketClass |
-| 2 | `port` | `app/packets/pkserverredirect.h:25` | builder: parameter of ClientRedirectPacketClass |
-| 2 | `buffer` | `app/packets/pkserverredirect.h:28` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkserverredirect.h:28` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkserverstop.cpp:25` | builder: parameter of ServerStopPacketClass::Get_Debug_String |
-| 2 | `pkserverstop.h` | `app/packets/pkserverstop.h:16` | d24: by convention from its class ServerStopPacketClass (thunk order) and its place in retail's object order (between pkserverready and pkstart) |
-| 2 | `buffer` | `app/packets/pkserverstop.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkserverstop.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksbase.cpp:33` | builder: parameter of StarbaseReqPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksbase.cpp:66` | builder: parameter of StarbaseSetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksbase.cpp:102` | builder: parameter of StarbaseTowPacketClass::Get_Debug_String |
+| 2 | `pksbase.h` | `app/packets/pksbase.h:16` | d24: pk + the stem of the StarbaseReq / Set / Tow family, sbase as the client's sbaseview.cpp / sbase_info.cpp, between pkrequestversion and pksbaseavatar in retail's object order (D289); was pkstarbasetow |
+| 2 | `buffer` | `app/packets/pksbase.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksbase.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `StarbaseID` | `app/packets/pksbase.h:35` | gen: the client's Print text 'StarbaseID=' |
+| 2 | `Action` | `app/packets/pksbase.h:36` | gen: the client's Print text 'Action=' (callers pass 0..11) |
+| 2 | `buffer` | `app/packets/pksbase.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksbase.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `StarbaseID` | `app/packets/pksbase.h:51` | gen: the client's Print text 'StarbaseID=' |
+| 2 | `Action` | `app/packets/pksbase.h:52` | gen: the client's Print text 'Action=' |
+| 2 | `buffer` | `app/packets/pksbase.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksbase.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksbaseavatar.cpp:41` | builder: parameter of Starbase_Avatar_ChangePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.cpp:41` | builder: parameter of Starbase_Avatar_ChangePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksbaseavatar.cpp:80` | builder: parameter of StarbaseAvatarUpdatePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.cpp:80` | builder: parameter of StarbaseAvatarUpdatePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksbaseavatar.cpp:110` | builder: parameter of StarbaseAvatarRoomChangePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.cpp:110` | builder: parameter of StarbaseAvatarRoomChangePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksbaseavatar.cpp:140` | builder: parameter of StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.cpp:140` | builder: parameter of StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String |
+| 2 | `pksbaseavatar.h` | `app/packets/pksbaseavatar.h:16` | d24: pk + the stem of the starbase avatar family, sbase as the client's sbaseview.cpp / sbase_info.cpp, between pksbase and pksetzband in retail's object order (D289); was pkstarbase_avatar_change |
+| 2 | `Starbase_Avatar_ChangePacketClass` | `app/packets/pksbaseavatar.h:23` | gen: the client's Print text 'Starbase_Avatar_Change {' and the VirtualPacketClass convention |
+| 2 | `Encode` | `app/packets/pksbaseavatar.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pksbaseavatar.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `AvatarID` | `app/packets/pksbaseavatar.h:33` | gen: the client's Print text 'AvatarID=' |
+| 2 | `Orient` | `app/packets/pksbaseavatar.h:35` | gen: the client's Print text 'Orient=' |
+| 2 | `ActionFlag` | `app/packets/pksbaseavatar.h:39` | gen: the client's Print text 'ActionFlag=' |
+| 2 | `buffer` | `app/packets/pksbaseavatar.h:51` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.h:51` | builder: parameter of Get_Debug_String |
+| 2 | `AvatarID` | `app/packets/pksbaseavatar.h:54` | gen: the client's Print text 'AvatarID=' |
+| 2 | `Orient` | `app/packets/pksbaseavatar.h:55` | gen: the client's Print text 'Orient=' |
+| 2 | `ActionFlag` | `app/packets/pksbaseavatar.h:59` | gen: the client's Print text 'ActionFlag=' |
+| 2 | `Room` | `app/packets/pksbaseavatar.h:60` | gen: the client's Print text 'Room=' |
+| 2 | `buffer` | `app/packets/pksbaseavatar.h:72` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.h:72` | builder: parameter of Get_Debug_String |
+| 2 | `AvatarID` | `app/packets/pksbaseavatar.h:74` | gen: the client's Print text 'AvatarID=' |
+| 2 | `NewRoom` | `app/packets/pksbaseavatar.h:75` | gen: the client's Print text 'NewRoom=' |
+| 2 | `OldRoom` | `app/packets/pksbaseavatar.h:76` | gen: the client's Print text 'OldRoom=' |
+| 2 | `buffer` | `app/packets/pksbaseavatar.h:88` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksbaseavatar.h:88` | builder: parameter of Get_Debug_String |
+| 2 | `AvatarID` | `app/packets/pksbaseavatar.h:91` | gen: the client's Print text 'AvatarID=' |
+| 2 | `NewRoom` | `app/packets/pksbaseavatar.h:92` | gen: the client's Print text 'NewRoom=' |
+| 2 | `OldRoom` | `app/packets/pksbaseavatar.h:93` | gen: the client's Print text 'OldRoom=' |
 | 2 | `buffer` | `app/packets/pksetclienttype.cpp:27` | builder: parameter of SetClientTypePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pksetclienttype.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pksetclienttype.h:31` | builder: parameter of Get_Debug_String |
@@ -26833,6 +26869,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pksetzband.h:46` | builder: parameter of Get_Debug_String |
 | 2 | `XMin` | `app/packets/pksetzband.h:48` | gen: the client's Print text 'XMin=' |
 | 2 | `XMax` | `app/packets/pksetzband.h:49` | gen: the client's Print text 'XMax=' |
+| 2 | `buffer` | `app/packets/pkship.cpp:27` | builder: parameter of ClientShipPacketClass::Get_Debug_String |
+| 2 | `pkship.h` | `app/packets/pkship.h:16` | d24: pk + the stem of ClientShipPacketClass, between pksetzband and pkskill in retail's object order (D289); was pkclientship |
+| 2 | `buffer` | `app/packets/pkship.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkship.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `ShipID` | `app/packets/pkship.h:32` | gen: the client's Print text 'ShipID=' |
 | 2 | `buffer` | `app/packets/pkskill.cpp:31` | builder: parameter of SkillPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkskill.cpp:61` | builder: parameter of SkillAbilityPacketClass::Get_Debug_String |
 | 2 | `SkillPacketClass` | `app/packets/pkskill.h:22` | gen: the client's Print text 'Skill {' and the VirtualPacketClass convention |
@@ -26844,19 +26885,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkskill.h:46` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkskill.h:48` | gen: the client's Print text 'GameID=' |
 | 2 | `Action` | `app/packets/pkskill.h:49` | gen: the client's Print text 'Action=' |
-| 2 | `RequestInfoPacketClass::RequestInfoPacketClass` | `app/packets/pkskillstringrq.cpp:6` | builder |
-| 2 | `player_id` | `app/packets/pkskillstringrq.cpp:6` | builder: parameter of RequestInfoPacketClass::RequestInfoPacketClass |
-| 2 | `request` | `app/packets/pkskillstringrq.cpp:6` | builder: parameter of RequestInfoPacketClass::RequestInfoPacketClass |
-| 2 | `RequestInfoPacketClass::RequestInfoPacketClass` | `app/packets/pkskillstringrq.cpp:10` | builder |
-| 2 | `RequestInfoPacketClass::Get_Data_Size` | `app/packets/pkskillstringrq.cpp:24` | builder |
-| 2 | `buffer` | `app/packets/pkskillstringrq.cpp:29` | builder: parameter of RequestInfoPacketClass::Get_Debug_String |
-| 2 | `RequestInfoPacketClass` | `app/packets/pkskillstringrq.h:25` | builder: 0x8A2530 |
-| 2 | `player_id` | `app/packets/pkskillstringrq.h:25` | builder: parameter of RequestInfoPacketClass |
-| 2 | `request` | `app/packets/pkskillstringrq.h:25` | builder: parameter of RequestInfoPacketClass |
-| 2 | `RequestInfoPacketClass` | `app/packets/pkskillstringrq.h:26` | builder: 0x8A25B0 |
-| 2 | `Encode` | `app/packets/pkskillstringrq.h:27` | d24: override of the NAME 5 virtual Encode |
-| 2 | `buffer` | `app/packets/pkskillstringrq.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkskillstringrq.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pksoundcommand.cpp:51` | builder: parameter of SoundPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pksoundcommand.cpp:79` | builder: parameter of SoundCommandPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pksoundcommand.h:31` | builder: parameter of Get_Debug_String |
@@ -26877,50 +26905,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkspline.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Blocksize` | `app/packets/pkspline.h:34` | gen: the client's Print text 'Blocksize=' |
 | 2 | `Block` | `app/packets/pkspline.h:35` | what it holds |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:41` | builder: parameter of Starbase_Avatar_ChangePacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:41` | builder: parameter of Starbase_Avatar_ChangePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:80` | builder: parameter of StarbaseAvatarUpdatePacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:80` | builder: parameter of StarbaseAvatarUpdatePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:110` | builder: parameter of StarbaseAvatarRoomChangePacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:110` | builder: parameter of StarbaseAvatarRoomChangePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.cpp:140` | builder: parameter of StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.cpp:140` | builder: parameter of StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String |
-| 2 | `Starbase_Avatar_ChangePacketClass` | `app/packets/pkstarbase_avatar_change.h:23` | gen: the client's Print text 'Starbase_Avatar_Change {' and the VirtualPacketClass convention |
-| 2 | `Encode` | `app/packets/pkstarbase_avatar_change.h:28` | d24: override of the NAME 5 virtual Encode |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:31` | builder: parameter of Get_Debug_String |
-| 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:33` | gen: the client's Print text 'AvatarID=' |
-| 2 | `Orient` | `app/packets/pkstarbase_avatar_change.h:35` | gen: the client's Print text 'Orient=' |
-| 2 | `ActionFlag` | `app/packets/pkstarbase_avatar_change.h:39` | gen: the client's Print text 'ActionFlag=' |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:51` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:51` | builder: parameter of Get_Debug_String |
-| 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:54` | gen: the client's Print text 'AvatarID=' |
-| 2 | `Orient` | `app/packets/pkstarbase_avatar_change.h:55` | gen: the client's Print text 'Orient=' |
-| 2 | `ActionFlag` | `app/packets/pkstarbase_avatar_change.h:59` | gen: the client's Print text 'ActionFlag=' |
-| 2 | `Room` | `app/packets/pkstarbase_avatar_change.h:60` | gen: the client's Print text 'Room=' |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:72` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:72` | builder: parameter of Get_Debug_String |
-| 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:74` | gen: the client's Print text 'AvatarID=' |
-| 2 | `NewRoom` | `app/packets/pkstarbase_avatar_change.h:75` | gen: the client's Print text 'NewRoom=' |
-| 2 | `OldRoom` | `app/packets/pkstarbase_avatar_change.h:76` | gen: the client's Print text 'OldRoom=' |
-| 2 | `buffer` | `app/packets/pkstarbase_avatar_change.h:88` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbase_avatar_change.h:88` | builder: parameter of Get_Debug_String |
-| 2 | `AvatarID` | `app/packets/pkstarbase_avatar_change.h:91` | gen: the client's Print text 'AvatarID=' |
-| 2 | `NewRoom` | `app/packets/pkstarbase_avatar_change.h:92` | gen: the client's Print text 'NewRoom=' |
-| 2 | `OldRoom` | `app/packets/pkstarbase_avatar_change.h:93` | gen: the client's Print text 'OldRoom=' |
-| 2 | `buffer` | `app/packets/pkstarbasetow.cpp:33` | builder: parameter of StarbaseReqPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkstarbasetow.cpp:66` | builder: parameter of StarbaseSetPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkstarbasetow.cpp:102` | builder: parameter of StarbaseTowPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkstarbasetow.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbasetow.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `StarbaseID` | `app/packets/pkstarbasetow.h:35` | gen: the client's Print text 'StarbaseID=' |
-| 2 | `Action` | `app/packets/pkstarbasetow.h:36` | gen: the client's Print text 'Action=' (callers pass 0..11) |
-| 2 | `buffer` | `app/packets/pkstarbasetow.h:49` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbasetow.h:49` | builder: parameter of Get_Debug_String |
-| 2 | `StarbaseID` | `app/packets/pkstarbasetow.h:51` | gen: the client's Print text 'StarbaseID=' |
-| 2 | `Action` | `app/packets/pkstarbasetow.h:52` | gen: the client's Print text 'Action=' |
-| 2 | `buffer` | `app/packets/pkstarbasetow.h:65` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkstarbasetow.h:65` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pksrvparameters.cpp:81` | builder: parameter of ServerParametersPacketClass::Get_Debug_String |
+| 2 | `pksrvparameters.h` | `app/packets/pksrvparameters.h:15` | d24: pk + the stem of ServerParametersPacketClass, srv as the window needs, between pkspline and pksrvready in retail's object order (D289); was pkserverparameters |
+| 2 | `buffer` | `app/packets/pksrvparameters.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksrvparameters.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `Min` | `app/packets/pksrvparameters.h:34` | gen: the client's Print text 'XMin= / YMin =' |
+| 2 | `Max` | `app/packets/pksrvparameters.h:35` | gen: the client's Print text 'XMax = / YMax =' |
+| 2 | `buffer` | `app/packets/pksrvready.cpp:38` | builder: parameter of ServerReadyPacketClass::Get_Debug_String |
+| 2 | `pksrvready.h` | `app/packets/pksrvready.h:15` | d24: pk + the stem of ServerReadyPacketClass, srv as the window needs, between pksrvparameters and pksrvstop in retail's object order (D289); was pkserverready |
+| 2 | `sector` | `app/packets/pksrvready.h:24` | builder: parameter of ServerReadyPacketClass |
+| 2 | `port` | `app/packets/pksrvready.h:24` | builder: parameter of ServerReadyPacketClass |
+| 2 | `buffer` | `app/packets/pksrvready.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksrvready.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `Sector` | `app/packets/pksrvready.h:32` | gen: the client's Print text 'Sector=' |
+| 2 | `IP` | `app/packets/pksrvready.h:33` | gen: the client's Print text 'IP=' |
+| 2 | `Port` | `app/packets/pksrvready.h:34` | gen: the client's Print text 'Port=' |
+| 2 | `buffer` | `app/packets/pksrvstop.cpp:25` | builder: parameter of ServerStopPacketClass::Get_Debug_String |
+| 2 | `pksrvstop.h` | `app/packets/pksrvstop.h:16` | d24: pk + the stem of ServerStopPacketClass, srv as the window needs, between pksrvready and pkstart in retail's object order (D289); was pkserverstop |
+| 2 | `buffer` | `app/packets/pksrvstop.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pksrvstop.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkstart.cpp:27` | builder: parameter of StartPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkstart.cpp:53` | builder: parameter of StartAckPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkstart.h:30` | builder: parameter of Get_Debug_String |
@@ -26949,6 +26952,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `selection` | `app/packets/pktalktreeaction.h:74` | the members |
 | 2 | `buffer` | `app/packets/pktalktreeaction.h:79` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktalktreeaction.h:79` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktarget.cpp:29` | builder: parameter of RequestTargetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktarget.cpp:57` | builder: parameter of RequestTargetTargetPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktarget.cpp:85` | builder: parameter of SetTargetPacketClass::Get_Debug_String |
+| 2 | `pktarget.h` | `app/packets/pktarget.h:16` | d24: pk + the stem of RequestTarget / SetTargetPacketClass, between pktalktreeaction and pktask in retail's object order (D289); was pkrequesttarget |
+| 2 | `buffer` | `app/packets/pktarget.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktarget.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pktarget.h:33` | gen: the client's Print text 'GameID=' |
+| 2 | `TargetID` | `app/packets/pktarget.h:34` | gen: the client's Print text 'TargetID=' |
+| 2 | `buffer` | `app/packets/pktarget.h:46` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktarget.h:46` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pktarget.h:49` | gen: the client's Print text 'GameID=' |
+| 2 | `TargetID` | `app/packets/pktarget.h:50` | gen: the client's Print text 'TargetID=' |
+| 2 | `buffer` | `app/packets/pktarget.h:62` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktarget.h:62` | builder: parameter of Get_Debug_String |
+| 2 | `TargetID` | `app/packets/pktarget.h:64` | gen: the client's Print text 'TargetID=' |
 | 2 | `Unknown1388Struct::operator` | `app/packets/pktask.cpp:45` | builder: the copy |
 | 2 | `that` | `app/packets/pktask.cpp:45` | builder: parameter of Unknown1388Struct::operator |
 | 2 | `Unknown1389Struct::operator` | `app/packets/pktask.cpp:74` | builder: the copy |
@@ -27012,19 +27030,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pktilt.cpp:29` | builder: parameter of TiltPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktilt.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktilt.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktime.cpp:31` | builder: parameter of RequestTimePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktime.cpp:67` | builder: parameter of SetClientTimePacketClass::Get_Debug_String |
+| 2 | `pktime.h` | `app/packets/pktime.h:15` | d24: pk + the stem of RequestTimePacketClass / SetClientTimePacketClass, between pktilt and pktrade in retail's object order (D289); was pkrequesttime |
+| 2 | `buffer` | `app/packets/pktime.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktime.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `TimeSent` | `app/packets/pktime.h:32` | gen: the client's Print text 'TimeSent=' |
+| 2 | `TimeReceived` | `app/packets/pktime.h:33` | gen: the client's Print text 'TimeReceived=' |
+| 2 | `buffer` | `app/packets/pktime.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktime.h:45` | builder: parameter of Get_Debug_String |
+| 2 | `ClientSent` | `app/packets/pktime.h:48` | gen: the client's Print text 'ClientSent=' |
+| 2 | `ServerReceived` | `app/packets/pktime.h:49` | gen: the client's Print text 'ServerReceived=' |
+| 2 | `ServerSent` | `app/packets/pktime.h:50` | gen: the client's Print text 'ServerSent=' |
+| 2 | `ClientReceived` | `app/packets/pktime.h:51` | gen: the client's Print text 'ClientReceived=' |
 | 2 | `buffer` | `app/packets/pktrade.cpp:29` | builder: parameter of TradePacketClass::Get_Debug_String |
 | 2 | `TradePacketClass` | `app/packets/pktrade.h:25` | the stores (no caller left) |
 | 2 | `buffer` | `app/packets/pktrade.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktrade.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Type` | `app/packets/pktrade.h:35` | gen: the client's Print text 'Type=' |
-| 2 | `buffer` | `app/packets/pktriggeremote.cpp:40` | builder: parameter of TriggerEmotePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pktriggeremote.cpp:74` | builder: parameter of NotifyEmotePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pktriggeremote.h:52` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pktriggeremote.h:52` | builder: parameter of Get_Debug_String |
-| 2 | `Emote` | `app/packets/pktriggeremote.h:56` | gen: the client's Print text 'Emote=' |
-| 2 | `buffer` | `app/packets/pktriggeremote.h:68` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pktriggeremote.h:68` | builder: parameter of Get_Debug_String |
-| 2 | `Emote` | `app/packets/pktriggeremote.h:72` | gen: the client's Print text 'Emote=' |
 | 2 | `buffer` | `app/packets/pkturn.cpp:29` | builder: parameter of TurnPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkturn.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkturn.h:30` | builder: parameter of Get_Debug_String |
@@ -27050,10 +27073,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MoneyPacketDataClass` | `app/packets/pkunknown_873a00.h:26` | builder |
 | 2 | `money` | `app/packets/pkunknown_873a00.h:26` | builder: parameter of MoneyPacketDataClass |
 | 2 | `Money` | `app/packets/pkunknown_873a00.h:31` | what it points at |
-| 2 | `buffer` | `app/packets/pkunknown_877640.cpp:33` | builder: parameter of AvatarDescPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkunknown_877640.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkunknown_877640.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `Desc` | `app/packets/pkunknown_877640.h:34` | what it holds |
 | 2 | `FLAG_EPSILON` | `app/packets/pkupdate.cpp:7` | what it is |
 | 2 | `buffer` | `app/packets/pkupdate.cpp:42` | builder: parameter of ConstantPositionalUpdatePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkupdate.cpp:121` | builder: parameter of SimplePositionalUpdatePacketClass::Get_Debug_String |
@@ -27118,6 +27137,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GameID` | `app/packets/pkupdate.h:170` | gen: the client's Print text 'GameID=' |
 | 2 | `TimeStamp` | `app/packets/pkupdate.h:171` | gen: the client's Print text 'TimeStamp=' |
 | 2 | `Position` | `app/packets/pkupdate.h:172` | AdvancedPositionalUpdatePacketClass's Position at the same offset |
+| 2 | `buffer` | `app/packets/pkuseinventory.cpp:31` | builder: parameter of UseInventoryPacketClass::Get_Debug_String |
+| 2 | `pkuseinventory.h` | `app/packets/pkuseinventory.h:16` | d24: pk + the stem of UseInventoryPacketClass, between pkupdate and pkverbrequest in retail's object order (D289); was pkequipuse |
+| 2 | `game_id` | `app/packets/pkuseinventory.h:26` | builder: the Print text's fields |
+| 2 | `inventory` | `app/packets/pkuseinventory.h:26` | builder: the Print text's fields |
+| 2 | `slot` | `app/packets/pkuseinventory.h:26` | builder: the Print text's fields |
+| 2 | `buffer` | `app/packets/pkuseinventory.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkuseinventory.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `GameID` | `app/packets/pkuseinventory.h:33` | gen: the client's Print text 'GameID=' |
+| 2 | `Slot` | `app/packets/pkuseinventory.h:35` | gen: the client's Print text 'Slot=' |
 | 2 | `buffer` | `app/packets/pkverbrequest.cpp:35` | builder: parameter of VerbRequestPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkverbrequest.cpp:111` | builder: parameter of VerbListPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkverbrequest.cpp:152` | builder: parameter of VerbUpdatePacketClass::Get_Debug_String |
@@ -27248,6 +27276,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Make_Key` | `app/shared/attrib_dir.h:112` | what it does |
 | 2 | `name` | `app/shared/attrib_dir.h:112` | builder: parameter of Make_Key |
 | 2 | `AttributeInfoHash` | `app/shared/attrib_dir.h:117` | what it does |
+| 2 | `ModList` | `app/shared/attrib_dir.h:126` | builder: the mods and a position in them |
+| 2 | `ModIterator` | `app/shared/attrib_dir.h:126` | builder: the mods and a position in them |
+| 2 | `CallbackList` | `app/shared/attrib_dir.h:127` | builder: the callbacks and a position in them |
+| 2 | `CallbackIterator` | `app/shared/attrib_dir.h:127` | builder: the callbacks and a position in them |
 | 2 | `Attach_Mod` | `app/shared/attrib_dir.h:132` | as AttributeDirectory's |
 | 2 | `Detach_Mod` | `app/shared/attrib_dir.h:133` | as AttributeDirectory's |
 | 2 | `Attach_Callback` | `app/shared/attrib_dir.h:134` | as AttributeDirectory's |
@@ -29416,7 +29448,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scalex` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
 | 2 | `scaley` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
 | 2 | `scalez` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
-| 2 | `RenderStateTrackerClass` | `app/shared/rs_track.h:278` | builder: the copy constructor |
+| 2 | `RenderStateTrackerClass` | `app/shared/rs_track.h:278` | builder: the copy constructor  // PLACEMENT: provisional (D137): uncalled copy constructor by emission order alone |
 | 2 | `src` | `app/shared/rs_track.h:278` | builder: parameter of RenderStateTrackerClass |
 | 2 | `state` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D0 |
 | 2 | `bone_path` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D0 |
@@ -30015,6 +30047,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `angle` | `app/shared/unknown_46c730.cpp:694` | builder |
 | 2 | `area` | `app/shared/unknown_46c730.cpp:696` | builder |
 | 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:729` | 0x46F167 stores X from a by-value spacing vector for the terrain normal builder. |
+| 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:730` | builder: copies the field's spacing vector by value |
+| 2 | `field` | `app/shared/unknown_46c730.cpp:730` | builder: parameter of Land_Copy_Spacing |
 | 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:947` | builder |
 | 2 | `Corner_Horizon_Scale` | `app/shared/unknown_46c730.cpp:956` | builder |
 | 2 | `scale` | `app/shared/unknown_46c730.cpp:958` | builder |
@@ -30207,8 +30241,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `d2_xy_sq` | `app/shared/unknown_499180.cpp:50` | builder |
 | 2 | `IDManagerClass` | `app/shared/unknown_4a2690.cpp:20` | builder: 0x4A26E0 (in the body: the client stores it after the table) |
 | 2 | `IDManagerClass` | `app/shared/unknown_4a2690.cpp:21` | builder: 0x4A27B0 |
-| 2 | `IDManagerClass::Remove_ID` | `app/shared/unknown_4a2690.cpp:43` | builder |
-| 2 | `IDManagerClass::Find` | `app/shared/unknown_4a2690.cpp:62` | builder |
+| 2 | `IDManagerClass::Remove_ID` | `app/shared/unknown_4a2690.cpp:48` | builder |
+| 2 | `IDManagerClass::Find` | `app/shared/unknown_4a2690.cpp:67` | builder |
 | 2 | `AttribLinkModClass` | `app/shared/unknown_4dfbf0.h:26` | what it is |
 | 2 | `Src` | `app/shared/unknown_4dfbf0.h:37` | what it holds |
 | 2 | `Dst` | `app/shared/unknown_4dfbf0.h:39` | what it holds |
@@ -30618,6 +30652,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Protocol_` | `app/wwudp/cordmgr.h:209` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
 | 2 | `NextSession_` | `app/wwudp/cordmgr.h:211` | builder: +0x08 the next session id (+0x1337 each time) |
 | 2 | `Releases_` | `app/wwudp/cordmgr.h:214` | +0x1C connections to free (Release, Pump_Releases) |
+| 2 | `cordmsg.cpp` | `app/wwudp/cordmsg.cpp:12` | PROVISIONAL file name (no assert or __FILE__ names the object); after cordmgr in retail's object order; was unknown_cordmsg.cpp |
 | 2 | `AckGrowth` | `app/wwudp/unknown_85bf30.cpp:84` | builder: 0xBF411C the window growth this round, all connections |
 | 2 | `grow` | `app/wwudp/unknown_85bf30.cpp:93` | builder: congestion-avoidance window increment |
 | 2 | `RoundTripRound` | `app/wwudp/unknown_85bf30.cpp:112` | builder: 0xBB1DB8 |
@@ -30864,6 +30899,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Place_Module` | `app/client/camctrl_tractor.h:21` | agree qwen+sonnet; was Unknown_797770 |
 | 3 | `TargetID` | `app/client/camctrl_tractor.h:26` | agree qwen+sonnet; was Unknown18 |
 | 3 | `Phase` | `app/client/camctrl_tractor.h:27` | agree qwen+sonnet; was Unknown1C |
+| 3 | `WarpCameraModuleClass` | `app/client/camctrl_warp.h:12` | agree qwen+sonnet; was CameraModule79C8E0Class: neutral (D10) |
+| 3 | `Position` | `app/client/camctrl_warp.h:18` | agree qwen+sonnet: what 0x798570 stores |
+| 3 | `TargetID` | `app/client/camctrl_warp.h:22` | agree qwen+sonnet; was Unknown18 |
+| 3 | `WarpCameraControllerClass` | `app/client/camctrl_warp.h:26` | agree qwen+sonnet; was CameraController02Class: neutral (D10) |
 | 3 | `new_state` | `app/client/camera_manager.cpp:256` | agree qwen+sonnet |
 | 3 | `CameraManagerClass` | `app/client/camera_manager.h:27` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for camera_manager.cpp |
 | 3 | `CameraManagerClass` | `app/client/camera_manager.h:34` | agree qwen+sonnet |
@@ -31891,10 +31930,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `HtmlFileLoaderClass` | `app/client/html/image/image.h:43` | agree qwen+sonnet |
 | 3 | `HtmlFontStruct` | `app/client/html/image/image.h:55` | agree qwen+sonnet: Get_Font's cache entry |
 | 3 | `Get_Font` | `app/client/html/image/image.h:64` | agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout |
-| 3 | `Remove` | `app/client/html/unknown_htmlattrib.h:23` | agree qwen+sonnet: the key and its whole stack |
-| 3 | `Clear` | `app/client/html/unknown_htmlattrib.h:24` | agree qwen+sonnet: Dictionary::clear |
-| 3 | `Attributes` | `app/client/html/unknown_htmlattrib.h:27` | agree qwen+sonnet; was Values: the stacks by key |
-| 3 | `Get_Mime_Type` | `app/client/html/unknown_htmlattrib.h:30` | agree qwen+sonnet: 'image/gif' for a .gif, else 'text/html' |
+| 3 | `Remove` | `app/client/html/tagset.h:23` | agree qwen+sonnet: the key and its whole stack |
+| 3 | `Clear` | `app/client/html/tagset.h:24` | agree qwen+sonnet: Dictionary::clear |
+| 3 | `Attributes` | `app/client/html/tagset.h:27` | agree qwen+sonnet; was Values: the stacks by key |
+| 3 | `Get_Mime_Type` | `app/client/html/tagset.h:30` | agree qwen+sonnet: 'image/gif' for a .gif, else 'text/html' |
 | 3 | `Width` | `app/client/html/unknown_htmlblock.h:15` | agree qwen+sonnet: summed over a line for its alignment |
 | 3 | `Height` | `app/client/html/unknown_htmlblock.h:16` | agree qwen+sonnet: the line's tallest sets its height |
 | 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:18` | agree qwen+sonnet: read by Get_Font_Height in place of the block's styles |
@@ -33575,7 +33614,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear` | `app/client/ui_item_examination_specials.h:50` | agree qwen+sonnet: as the options panel's |
 | 3 | `Clear` | `app/client/ui_item_examination_title.h:26` | agree qwen+sonnet: as the options panel's |
 | 3 | `Icon` | `app/client/ui_item_examination_title.h:32` | agree qwen+sonnet: what it holds |
-| 3 | `Text_Names` | `app/client/ui_jobs.cpp:53` | agree qwen+sonnet; was Unknown_B807A8: neutral (D10) |
+| 3 | `Text_Names` | `app/client/ui_jobs.cpp:53` | agree qwen+sonnet; was Unknown_B807A8: neutral (D10)  // PLACEMENT: provisional (D137): "Job Accepted" as the table's third entry by .data position alone (0xB807B0, unread) |
 | 3 | `job_id` | `app/client/ui_jobs.cpp:360` | agree qwen+sonnet |
 | 3 | `Category` | `app/client/ui_jobs.h:27` | agree qwen+sonnet; was Unknown00 |
 | 3 | `Level` | `app/client/ui_jobs.h:43` | agree qwen+sonnet: its style's name |
@@ -34697,10 +34736,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `IdleTimer` | `app/client/unknown_78a910.h:74` | agree qwen+sonnet; was Unknown3D4 |
 | 3 | `IdleModel` | `app/client/unknown_78a910.h:76` | agree qwen+sonnet; was Unknown3DC |
 | 3 | `IdleAnim` | `app/client/unknown_78a910.h:77` | agree qwen+sonnet; was Unknown3E0 |
-| 3 | `WarpCameraModuleClass` | `app/client/unknown_7979a0.h:12` | agree qwen+sonnet; was CameraModule79C8E0Class: neutral (D10) |
-| 3 | `Position` | `app/client/unknown_7979a0.h:18` | agree qwen+sonnet: what 0x798570 stores |
-| 3 | `TargetID` | `app/client/unknown_7979a0.h:22` | agree qwen+sonnet; was Unknown18 |
-| 3 | `WarpCameraControllerClass` | `app/client/unknown_7979a0.h:26` | agree qwen+sonnet; was CameraController02Class: neutral (D10) |
 | 3 | `SubsInterfaceClass::Update_Billing_Info` | `app/client/unknown_7cef30.cpp:436` | agree qwen+sonnet: the header's |
 | 3 | `SubsInterfaceClass::Change_Password` | `app/client/unknown_7cef30.cpp:470` | agree qwen+sonnet: the header's |
 | 3 | `SubsInterfaceClass::Send_Password` | `app/client/unknown_7cef30.cpp:485` | agree qwen+sonnet: the header's |
@@ -35008,7 +35043,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Account_Page_Proc` | `app/common/optdlg.cpp:42` | agree qwen+sonnet; was Unknown_847630: the Account page's procedure |
 | 3 | `Option_Pages` | `app/common/optdlg.cpp:44` | agree qwen+sonnet; was Unknown_BAF730: neutral (D10), the page table |
 | 3 | `Account_Page_Controls` | `app/common/optdlg.cpp:50` | agree qwen+sonnet; was Unknown_BAF748: neutral (D10), the Account page's controls |
-| 3 | `Server_Choices` | `app/common/optdlg.cpp:56` | agree qwen+sonnet; was Unknown_BF35AC: neutral (D10), the servers from servers.ini (0x8476C0) |
+| 3 | `Server_Choices` | `app/common/optdlg.cpp:56` | agree qwen+sonnet; was Unknown_BF35AC: neutral (D10), the servers from servers.ini (0x8476C0); a flat char *[] of 257 Display / Value pairs: the client's .bss slot is 4-aligned (0xBF35AC; VC6 aligns a struct array to 8) and Eula_Background_Brush follows at +0x808 (the 257th pair, the terminator, unreferenced), as WM_DESTROY frees it |
 | 3 | `Server_Page_Controls` | `app/common/optdlg.cpp:58` | agree qwen+sonnet; was Unknown_BAF838: neutral (D10), the server page's controls (0x8476C0) |
 | 3 | `Protocol_Choices` | `app/common/optdlg.cpp:81` | agree qwen+sonnet; was Unknown_BAFD88: neutral (D10), -PROTOCOL's choices |
 | 3 | `Load_Control` | `app/common/optdlg.cpp:103` | agree qwen+sonnet; was Unknown_846D10: neutral (D10), one control set from startup.arg's options / neutral |
@@ -35019,9 +35054,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Account_Page_Proc` | `app/common/optdlg.cpp:323` | agree qwen+sonnet: the prototype's tag (line 42) |
 | 3 | `Server_Page_Proc` | `app/common/optdlg.cpp:491` | agree qwen+sonnet; was Unknown_8476C0: neutral (D10), the server page's procedure (servers.ini's list for -SERVER_ADDR) |
 | 3 | `browse_info` | `app/common/optdlg.cpp:550` | agree qwen+sonnet; was info: neutral |
+| 3 | `Eula_Background_Brush` | `app/common/optdlg.cpp:640` | agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4) |
+| 3 | `Eula_Dialog_Proc` | `app/common/optdlg.cpp:642` | agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0) |
+| 3 | `Eula_Dialog_Proc` | `app/common/optdlg.cpp:674` | agree qwen+sonnet: the prototype's tag (line 11) |
 | 3 | `Width` | `app/common/pal_mgr.cpp:12` | agree qwen+sonnet: what it holds |
 | 3 | `Height` | `app/common/pal_mgr.cpp:13` | agree qwen+sonnet: what it holds |
 | 3 | `Load_Palette_Image` | `app/common/pal_mgr.cpp:25` | agree qwen+sonnet; was Unknown_848450: neutral (D10) |
+| 3 | `RelationshipClass::RelationshipClass` | `app/common/player_relationship.cpp:5` | agree qwen+sonnet: the class's |
 | 3 | `ProfessionType` | `app/common/prof.h:20` | agree qwen+sonnet: the client's Type_Name 'ProfessionType' |
 | 3 | `RaceNames` | `app/common/race.cpp:10` | agree qwen+sonnet: what it holds |
 | 3 | `RaceType` | `app/common/race.h:20` | agree qwen+sonnet: the client's Type_Name 'RaceType' |
@@ -35091,9 +35130,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `secret_ini` | `app/common/unknown_831cf0.cpp:15` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Value` | `app/common/unknown_835040.cpp:19` | agree qwen+sonnet: what it holds |
 | 3 | `Name` | `app/common/unknown_835040.cpp:20` | agree qwen+sonnet: what it holds |
-| 3 | `Eula_Background_Brush` | `app/common/unknown_847d20.cpp:9` | agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4) |
-| 3 | `Eula_Dialog_Proc` | `app/common/unknown_847d20.cpp:11` | agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0) |
-| 3 | `Eula_Dialog_Proc` | `app/common/unknown_847d20.cpp:43` | agree qwen+sonnet: the prototype's tag (line 11) |
 | 3 | `MusicTypeNames` | `app/common/unknown_navlist.cpp:7` | agree qwen+sonnet: what it holds |
 | 3 | `NavigationListClass` | `app/common/unknown_navlist.h:28` | agree qwen+sonnet: WARP's Print text 'NavigationListSize=' |
 | 3 | `NavigationListClass` | `app/common/unknown_navlist.h:31` | agree qwen+sonnet |
@@ -35128,9 +35164,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `VendorTypeNames` | `app/common/vendor_defs.cpp:10` | agree qwen+sonnet: what it holds |
 | 3 | `AmbientTypeNames` | `app/common/vendor_defs.cpp:11` | agree qwen+sonnet: what it holds |
 | 3 | `DbgStepStruct` | `app/dbgmgr/dbgmgr.cpp:16` | agree qwen+sonnet: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0) |
-| 3 | `Steps` | `app/dbgmgr/dbgmgr.cpp:23` | agree qwen+sonnet: Begin_Step pushes, End_Step pops / the wrapper |
-| 3 | `DbgStepDeque` | `app/dbgmgr/dbgmgr.cpp:23` | agree qwen+sonnet: Begin_Step pushes, End_Step pops / the wrapper |
-| 3 | `alloc` | `app/dbgmgr/dbgmgr.cpp:23` | agree qwen+sonnet: Begin_Step pushes, End_Step pops / the wrapper |
+| 3 | `Steps` | `app/dbgmgr/dbgmgr.cpp:23` | agree qwen+sonnet: Begin_Step pushes, End_Step pops |
 | 3 | `Timing` | `app/dbgmgr/dbgmgr.cpp:24` | agree qwen+sonnet: End_Step prints the milliseconds |
 | 3 | `Step_Depth` | `app/dbgmgr/dbgmgr.cpp:25` | agree qwen+sonnet; was Unknown_BE59C4 |
 | 3 | `Debug_End_Step` | `app/dbgmgr/dbgmgr.h:13` | agree qwen+sonnet; was Unknown_Debug_End_Step |
@@ -35218,11 +35252,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `The_Camera_Random` | `app/main/unknown_4441e0.cpp:8` | agree qwen+sonnet; was Unknown_BDB1C0: neutral (D10) |
 | 3 | `TheRandom` | `app/main/unknown_4441e0.h:9` | agree qwen+sonnet; was Unknown_BDBB84: neutral (D10) |
 | 3 | `The_Camera_Random` | `app/main/unknown_4441e0.h:11` | agree qwen+sonnet; was Unknown_BDB1C0: neutral (D10) |
-| 3 | `Build_Type` | `app/main/unknown_445560.cpp:64` | agree qwen+sonnet; was Unknown_B704A0: neutral (D10) |
-| 3 | `Client_Version` | `app/main/unknown_445560.cpp:72` | agree qwen+sonnet; was Unknown_BDBE78: neutral (D10) |
-| 3 | `VersionStruct` | `app/main/unknown_445560.h:7` | agree qwen+sonnet; was Unknown_VersionStruct: two ints (tsk_login.cpp reads Major / Minor of 0x4456C0's) |
-| 3 | `Major` | `app/main/unknown_445560.h:10` | agree qwen+sonnet: tsk_login.cpp's |
-| 3 | `Minor` | `app/main/unknown_445560.h:11` | agree qwen+sonnet: tsk_login.cpp's |
+| 3 | `Build_Type` | `app/main/version.cpp:64` | agree qwen+sonnet; was Unknown_B704A0: neutral (D10) |
+| 3 | `Client_Version` | `app/main/version.cpp:72` | agree qwen+sonnet; was Unknown_BDBE78: neutral (D10) |
+| 3 | `VersionStruct` | `app/main/version.h:7` | agree qwen+sonnet; was Unknown_VersionStruct: two ints (tsk_login.cpp reads Major / Minor of 0x4456C0's) |
+| 3 | `Major` | `app/main/version.h:10` | agree qwen+sonnet: tsk_login.cpp's |
+| 3 | `Minor` | `app/main/version.h:11` | agree qwen+sonnet: tsk_login.cpp's |
 | 3 | `GameID` | `app/packets/gameedit/pkgeadd.h:31` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Radius` | `app/packets/gameedit/pkgeadd.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Radius=' |
 | 3 | `GameID` | `app/packets/gameedit/pkgeclon.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
@@ -35259,36 +35293,42 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Action` | `app/packets/pkaction.h:51` | agree qwen+sonnet: (2 gen) / the client's Print text 'Action=' |
 | 3 | `Target` | `app/packets/pkaction.h:52` | agree qwen+sonnet: (2 gen) / the client's Print text 'Target' |
 | 3 | `OptionalVar` | `app/packets/pkaction.h:53` | agree qwen+sonnet: (2 gen) / the client's Print text 'OptionalVar' |
+| 3 | `CreateAttachmentPacketClass` | `app/packets/pkattachment.h:22` | agree qwen+sonnet |
+| 3 | `CreateAttachmentPacketClass` | `app/packets/pkattachment.h:25` | agree qwen+sonnet: the stores (no caller left) |
+| 3 | `Parent_ID` | `app/packets/pkattachment.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Parent_ID=' |
+| 3 | `Child_ID` | `app/packets/pkattachment.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'Child_ID=' |
 | 3 | `GameID` | `app/packets/pkauxdata.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Channel` | `app/packets/pkauxdata.h:39` | agree qwen+sonnet: Get_Channel returns it |
+| 3 | `ClientAvatarPacketClass` | `app/packets/pkavatar.h:22` | agree qwen+sonnet |
+| 3 | `ClientAvatarPacketClass` | `app/packets/pkavatar.h:25` | agree qwen+sonnet: the stores (no caller left) |
+| 3 | `AvatarID` | `app/packets/pkavatar.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'AvatarID=' |
+| 3 | `Channel` | `app/packets/pkavatar.h:34` | agree qwen+sonnet; was Unknown10 |
+| 3 | `GameID` | `app/packets/pkavatardesc.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `Channel` | `app/packets/pkavatardesc.h:35` | agree qwen+sonnet: Get_Channel returns it |
 | 3 | `CameraControlPacketClass` | `app/packets/pkcameracontrol.h:22` | agree qwen+sonnet |
 | 3 | `CameraControlPacketClass` | `app/packets/pkcameracontrol.h:25` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `Message` | `app/packets/pkcameracontrol.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Message=' |
 | 3 | `GameID` | `app/packets/pkcameracontrol.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Channel` | `app/packets/pkcameracontrol.h:36` | agree qwen+sonnet; was Unknown14 |
-| 3 | `ChangeBaseAssetPacketClass` | `app/packets/pkchangebaseasset.h:23` | agree qwen+sonnet |
-| 3 | `ChangeBaseAssetPacketClass` | `app/packets/pkchangebaseasset.h:26` | agree qwen+sonnet: the stores (no caller left) |
-| 3 | `GameID` | `app/packets/pkchangebaseasset.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `BaseAsset` | `app/packets/pkchangebaseasset.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'BaseAsset=' |
-| 3 | `Scale` | `app/packets/pkchangebaseasset.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Scale=' |
-| 3 | `HSVShift` | `app/packets/pkchangebaseasset.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'HSVShift=' |
+| 3 | `ChatTypeNames` | `app/packets/pkchat.cpp:8` | agree qwen+sonnet: what it holds |
+| 3 | `ClientChatPacketClass` | `app/packets/pkchat.h:32` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check) |
+| 3 | `ClientChatPacketClass` | `app/packets/pkchat.h:35` | agree qwen+sonnet |
+| 3 | `GameID` | `app/packets/pkchat.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `TargetSize` | `app/packets/pkchat.h:50` | agree qwen+sonnet: Target's Size |
+| 3 | `ClientChatRequestPacketClass` | `app/packets/pkchat.h:55` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check) |
+| 3 | `ClientChatRequestPacketClass` | `app/packets/pkchat.h:58` | agree qwen+sonnet |
 | 3 | `Add_NPC` | `app/packets/pkchatproxy.h:99` | agree qwen+sonnet: neutral (D10) |
 | 3 | `GameID` | `app/packets/pkchatstream.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `TargetName` | `app/packets/pkchatstream.h:39` | agree qwen+sonnet: (2 gen) / the client's Print text 'TargetName=' |
+| 3 | `ChangeBaseAssetPacketClass` | `app/packets/pkchgbaseasset.h:23` | agree qwen+sonnet |
+| 3 | `ChangeBaseAssetPacketClass` | `app/packets/pkchgbaseasset.h:26` | agree qwen+sonnet: the stores (no caller left) |
+| 3 | `GameID` | `app/packets/pkchgbaseasset.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `BaseAsset` | `app/packets/pkchgbaseasset.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'BaseAsset=' |
+| 3 | `Scale` | `app/packets/pkchgbaseasset.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Scale=' |
+| 3 | `HSVShift` | `app/packets/pkchgbaseasset.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'HSVShift=' |
 | 3 | `ClickIndicatorPacketClass` | `app/packets/pkclickindicator.h:22` | agree qwen+sonnet |
 | 3 | `ClickIndicatorPacketClass` | `app/packets/pkclickindicator.h:25` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `TurnOn` | `app/packets/pkclickindicator.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'TurnOn=' |
-| 3 | `ClientAvatarPacketClass` | `app/packets/pkclientavatar.h:22` | agree qwen+sonnet |
-| 3 | `ClientAvatarPacketClass` | `app/packets/pkclientavatar.h:25` | agree qwen+sonnet: the stores (no caller left) |
-| 3 | `AvatarID` | `app/packets/pkclientavatar.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'AvatarID=' |
-| 3 | `Channel` | `app/packets/pkclientavatar.h:34` | agree qwen+sonnet; was Unknown10 |
-| 3 | `ChatTypeNames` | `app/packets/pkclientchat.cpp:8` | agree qwen+sonnet: what it holds |
-| 3 | `ClientChatPacketClass` | `app/packets/pkclientchat.h:32` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check) |
-| 3 | `ClientChatPacketClass` | `app/packets/pkclientchat.h:35` | agree qwen+sonnet |
-| 3 | `GameID` | `app/packets/pkclientchat.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `TargetSize` | `app/packets/pkclientchat.h:50` | agree qwen+sonnet: Target's Size |
-| 3 | `ClientChatRequestPacketClass` | `app/packets/pkclientchat.h:55` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check) |
-| 3 | `ClientChatRequestPacketClass` | `app/packets/pkclientchat.h:58` | agree qwen+sonnet |
 | 3 | `ColorizationHalfStruct` | `app/packets/pkcolorization.h:26` | agree qwen+sonnet: neutral (D10), half of a region |
 | 3 | `GameID` | `app/packets/pkcolorization.h:57` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Regions` | `app/packets/pkcolorization.h:58` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumRegions=' |
@@ -35300,10 +35340,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GameID` | `app/packets/pkcreate.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Scale` | `app/packets/pkcreate.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'Scale=' |
 | 3 | `BaseAsset` | `app/packets/pkcreate.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'BaseAsset=' |
-| 3 | `CreateAttachmentPacketClass` | `app/packets/pkcreateattachment.h:22` | agree qwen+sonnet |
-| 3 | `CreateAttachmentPacketClass` | `app/packets/pkcreateattachment.h:25` | agree qwen+sonnet: the stores (no caller left) |
-| 3 | `Parent_ID` | `app/packets/pkcreateattachment.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Parent_ID=' |
-| 3 | `Child_ID` | `app/packets/pkcreateattachment.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'Child_ID=' |
 | 3 | `CreateCharacterPacketClass` | `app/packets/pkcreatecharacter.h:23` | agree qwen+sonnet: (2 gen) / the client's Print text 'Create Character' (opcode 0x0048) |
 | 3 | `CreateCharacterPacketClass` | `app/packets/pkcreatecharacter.h:26` | agree qwen+sonnet |
 | 3 | `Name` | `app/packets/pkcreatecharacter.h:38` | agree qwen+sonnet: what the value constructor copies into it (a string) |
@@ -35318,6 +35354,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DebugPacketClass` | `app/packets/pkdebug.h:35` | agree qwen+sonnet |
 | 3 | `GameID` | `app/packets/pkdebug.h:42` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `UserData` | `app/packets/pkdebug.h:44` | agree qwen+sonnet: (2 gen) / the client's Print text 'UserData=' |
+| 3 | `Decals` | `app/packets/pkdecal.h:47` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals=' |
+| 3 | `Channel` | `app/packets/pkdecal.h:48` | agree qwen+sonnet: Get_Channel returns it |
+| 3 | `NameDecalPacketClass` | `app/packets/pkdecal.h:52` | agree qwen+sonnet |
+| 3 | `NameDecalPacketClass` | `app/packets/pkdecal.h:55` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `name` | `app/packets/pkdeletecharacter.h:25` | agree qwen+sonnet; was unknown1c |
 | 3 | `DirLockRequestPacketClass::DirLockRequestPacketClass` | `app/packets/pkdirlock.cpp:42` | agree qwen+sonnet |
 | 3 | `DirLockRequestPacketClass::DirLockRequestPacketClass` | `app/packets/pkdirlock.cpp:46` | agree qwen+sonnet |
@@ -35339,8 +35379,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DirLockReleasePacketClass` | `app/packets/pkdirlock.h:94` | agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockRelease' |
 | 3 | `DirLockReleasePacketClass` | `app/packets/pkdirlock.h:97` | agree qwen+sonnet |
 | 3 | `DirLockReleasePacketClass` | `app/packets/pkdirlock.h:99` | agree qwen+sonnet |
-| 3 | `Inventory` | `app/packets/pkequipuse.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Inventory=' |
-| 3 | `Wireframe` | `app/packets/pkequipuse.h:36` | agree qwen+sonnet; was UnaryNextLinkToTarget |
+| 3 | `DefaultScale` | `app/packets/pkeffect.cpp:5` | agree qwen+sonnet: what it holds |
+| 3 | `DefaultHSVShift` | `app/packets/pkeffect.cpp:6` | agree qwen+sonnet: what it holds |
+| 3 | `DefaultTargetOffset` | `app/packets/pkeffect.cpp:7` | agree qwen+sonnet: what it holds |
+| 3 | `DefaultSpeedup` | `app/packets/pkeffect.cpp:8` | agree qwen+sonnet: what it holds |
+| 3 | `GameID` | `app/packets/pkeffect.h:41` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `Location` | `app/packets/pkeffect.h:62` | agree qwen+sonnet: (2 gen) / the client's Print text 'Location=' |
+| 3 | `TargetPoint` | `app/packets/pkeffect.h:146` | agree qwen+sonnet: (2 gen) / the client's Print text 'TargetPoint=' |
+| 3 | `DurationLinkedEffectDescID` | `app/packets/pkeffect.h:172` | agree qwen+sonnet: (2 gen) / the client's Print text 'DurationLinkedEffectDescID=' |
+| 3 | `RemoveEffectPacketClass` | `app/packets/pkeffect.h:185` | agree qwen+sonnet |
+| 3 | `RemoveEffectPacketClass` | `app/packets/pkeffect.h:188` | agree qwen+sonnet: the stores (no caller left) |
+| 3 | `Channel` | `app/packets/pkeffect.h:197` | agree qwen+sonnet; was Unknown10 |
+| 3 | `EmoteNames` | `app/packets/pkemote.h:23` | agree qwen+sonnet: what it holds (Print's Emote) |
+| 3 | `EmoteSounds` | `app/packets/pkemote.h:33` | agree qwen+sonnet: what it holds (EmoteDataClass plays them) |
+| 3 | `TriggerEmotePacketClass` | `app/packets/pkemote.h:44` | agree qwen+sonnet: Net-7's opcode name TRIGGER_EMOTE (the Net-7 opcode table; no structure check) |
+| 3 | `TriggerEmotePacketClass` | `app/packets/pkemote.h:47` | agree qwen+sonnet |
+| 3 | `GameID` | `app/packets/pkemote.h:55` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `NotifyEmotePacketClass` | `app/packets/pkemote.h:60` | agree qwen+sonnet: Net-7's opcode name NOTIFY_EMOTE (the Net-7 opcode table; no structure check) |
+| 3 | `NotifyEmotePacketClass` | `app/packets/pkemote.h:63` | agree qwen+sonnet |
+| 3 | `GameID` | `app/packets/pkemote.h:71` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `Channel` | `app/packets/pkemote.h:73` | agree qwen+sonnet: Get_Channel returns it |
 | 3 | `ObjectID` | `app/packets/pkfindmember.h:24` | agree qwen+sonnet; was Unknown00: neutral (D10) |
 | 3 | `FindMemberPacketClass` | `app/packets/pkfindmember.h:31` | agree qwen+sonnet: (2 net7) / the client's file pkfindmember.cpp and Net-7's opcode name FIND_MEMBER |
 | 3 | `FindMemberPacketClass` | `app/packets/pkfindmember.h:34` | agree qwen+sonnet |
@@ -35392,6 +35450,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MissionName` | `app/packets/pkgmresetmission.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Mission Name =' |
 | 3 | `Write` | `app/packets/pkgroupserver.h:45` | agree qwen+sonnet: what it does |
 | 3 | `Write` | `app/packets/pkgroupserver.h:48` | agree qwen+sonnet |
+| 3 | `GuildPermissionEnum` | `app/packets/pkguild.h:24` | agree qwen+sonnet: neutral placeholder (D10) |
+| 3 | `GUILD_PERMISSION_NONE` | `app/packets/pkguild.h:26` | agree qwen+sonnet: neutral placeholder (D10) |
+| 3 | `InviterName` | `app/packets/pkguild.h:91` | agree qwen+sonnet: (2 gen) / the client's Print text 'InviterName=' |
+| 3 | `MessageType` | `app/packets/pkguild.h:123` | agree qwen+sonnet: (2 gen) / the client's Print text 'MessageType=' |
+| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguild.h:163` | agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}' |
+| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguild.h:166` | agree qwen+sonnet: its field |
+| 3 | `ranks` | `app/packets/pkguild.h:166` | agree: parameter of GuildRankNamesSectorPacket |
+| 3 | `Ranks` | `app/packets/pkguild.h:175` | agree qwen+sonnet: what it holds |
+| 3 | `OldGuildName` | `app/packets/pkguild.h:190` | agree qwen+sonnet: (2 gen) / the client's Print text 'OldGuildName=' |
+| 3 | `NewGuildName` | `app/packets/pkguild.h:191` | agree qwen+sonnet: (2 gen) / the client's Print text 'NewGuildName=' |
 | 3 | `PlayerName` | `app/packets/pkguildplayeronline.h:48` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerName=' |
 | 3 | `RankName` | `app/packets/pkguildplayeronline.h:66` | agree qwen+sonnet: (2 gen) / the client's Print text 'RankName=' |
 | 3 | `SameGuildTagColor` | `app/packets/pkguildplayeronline.h:67` | agree qwen+sonnet: (2 gen) / the client's Print text 'SameGuildTagColor=' |
@@ -35404,22 +35472,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `OtherName` | `app/packets/pkguildplayeronline.h:206` | agree qwen+sonnet: (2 gen) / the client's Print text 'OtherName=' |
 | 3 | `Ranks` | `app/packets/pkguildplayeronline.h:243` | agree qwen+sonnet: as GuildRankNamesSectorPacket's |
 | 3 | `Description` | `app/packets/pkguildplayeronline.h:346` | agree qwen+sonnet: (2 gen) / the client's Print text 'Description=' |
-| 3 | `GuildPermissionEnum` | `app/packets/pkguildranknamesrequestclient.h:24` | agree qwen+sonnet: neutral placeholder (D10) |
-| 3 | `GUILD_PERMISSION_NONE` | `app/packets/pkguildranknamesrequestclient.h:26` | agree qwen+sonnet: neutral placeholder (D10) |
-| 3 | `InviterName` | `app/packets/pkguildranknamesrequestclient.h:91` | agree qwen+sonnet: (2 gen) / the client's Print text 'InviterName=' |
-| 3 | `MessageType` | `app/packets/pkguildranknamesrequestclient.h:123` | agree qwen+sonnet: (2 gen) / the client's Print text 'MessageType=' |
-| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguildranknamesrequestclient.h:163` | agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}' |
-| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguildranknamesrequestclient.h:166` | agree qwen+sonnet: its field |
-| 3 | `ranks` | `app/packets/pkguildranknamesrequestclient.h:166` | agree: parameter of GuildRankNamesSectorPacket |
-| 3 | `Ranks` | `app/packets/pkguildranknamesrequestclient.h:175` | agree qwen+sonnet: what it holds |
-| 3 | `OldGuildName` | `app/packets/pkguildranknamesrequestclient.h:190` | agree qwen+sonnet: (2 gen) / the client's Print text 'OldGuildName=' |
-| 3 | `NewGuildName` | `app/packets/pkguildranknamesrequestclient.h:191` | agree qwen+sonnet: (2 gen) / the client's Print text 'NewGuildName=' |
+| 3 | `ServerHandoffPacketClass` | `app/packets/pkhandoff.h:23` | agree qwen+sonnet: (2 gen) / the client's Print text 'Server_Handoff' |
+| 3 | `x8943C0` | `app/packets/pkhandoff.h:27` | agree qwen+sonnet |
+| 3 | `Ticket` | `app/packets/pkhandoff.h:35` | agree qwen+sonnet: what it holds |
+| 3 | `Source_Sector` | `app/packets/pkhandoff.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Source Sector=' |
+| 3 | `Source_System` | `app/packets/pkhandoff.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Source System=' |
+| 3 | `System` | `app/packets/pkhandoff.h:39` | agree qwen+sonnet: (2 gen) / the client's Print text 'System=' |
 | 3 | `ShipID` | `app/packets/pkhullupgrade.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'ShipID=' |
 | 3 | `HullUpgradeLevel` | `app/packets/pkhullupgrade.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'HullUpgradeLevel=' |
 | 3 | `IncapacitanceDetailsPacket` | `app/packets/pkincapacitancerequest.h:66` | agree qwen+sonnet: (2 gen) / the client's Print text 'Incapacitance Details' (kept from pk_classes.h) |
 | 3 | `IncapacitanceDetailsPacket` | `app/packets/pkincapacitancerequest.h:69` | agree qwen+sonnet |
-| 3 | `LinkID` | `app/packets/pkinitrenderstate.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'LinkID=' |
-| 3 | `Channel` | `app/packets/pkinitrenderstate.h:36` | agree qwen+sonnet; was Unknown18 |
 | 3 | `FromSlot` | `app/packets/pkinventorymove.h:39` | agree qwen+sonnet: (2 gen) / the client's Print text 'FromSlot=' |
 | 3 | `ToSlot` | `app/packets/pkinventorymove.h:41` | agree qwen+sonnet: (2 gen) / the client's Print text 'ToSlot=' |
 | 3 | `Sort1` | `app/packets/pkinventorymove.h:58` | agree qwen+sonnet: (2 gen) / the client's Print text 'Sort1=' |
@@ -35458,6 +35520,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Title` | `app/packets/pkjoblist.h:66` | agree qwen+sonnet: the client's FAIL_IF and Print text 'Title:' |
 | 3 | `AcceptStatus` | `app/packets/pkjoblist.h:96` | agree qwen+sonnet: (2 gen) / the client's Print text 'AcceptStatus=' |
 | 3 | `SecondsRemaining` | `app/packets/pkjoblist.h:97` | agree qwen+sonnet: (2 gen) / the client's Print text 'SecondsRemaining=' |
+| 3 | `MasterJoinPacketClass` | `app/packets/pkjoin.h:22` | agree qwen+sonnet: Net-7's opcode name MASTER_JOIN (the Net-7 opcode table), the client's Print text 'Master Join' |
+| 3 | `MasterJoinPacketClass` | `app/packets/pkjoin.h:25` | agree qwen+sonnet |
+| 3 | `Ticket` | `app/packets/pkjoin.h:34` | agree qwen+sonnet: what it holds |
 | 3 | `LoginPacketClass` | `app/packets/pklogin.h:22` | agree qwen+sonnet: Net-7's opcode name LOGIN (the Net-7 opcode table), the client's Print text 'Login' |
 | 3 | `Ticket` | `app/packets/pklogin.h:34` | agree qwen+sonnet: what it holds |
 | 3 | `Name` | `app/packets/pklogin.h:37` | agree qwen+sonnet: neutral (D10) |
@@ -35485,29 +35550,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ManufactureID` | `app/packets/pkmanufactureitemcatagorypacket.h:125` | agree qwen+sonnet: (2 gen) / the client's Print text 'ManufactureID=' |
 | 3 | `Player` | `app/packets/pkmanufactureitemcatagorypacket.h:139` | agree qwen+sonnet: (2 gen) / the client's Print text 'player=' |
 | 3 | `BitField` | `app/packets/pkmanufactureitemcatagorypacket.h:141` | agree qwen+sonnet: (2 gen) / the client's Print text 'BitField = ' |
-| 3 | `MasterJoinPacketClass` | `app/packets/pkmasterjoin.h:22` | agree qwen+sonnet: Net-7's opcode name MASTER_JOIN (the Net-7 opcode table), the client's Print text 'Master Join' |
-| 3 | `MasterJoinPacketClass` | `app/packets/pkmasterjoin.h:25` | agree qwen+sonnet |
-| 3 | `Ticket` | `app/packets/pkmasterjoin.h:34` | agree qwen+sonnet: what it holds |
-| 3 | `ChatString` | `app/packets/pkmessagechatstream.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'ChatString=' |
-| 3 | `Chatsize` | `app/packets/pkmessagechatstream.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Chatsize=' |
-| 3 | `ShipID` | `app/packets/pkmessagechatstream.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'ShipID=' |
-| 3 | `Color` | `app/packets/pkmessagechatstream.h:38` | agree qwen+sonnet: (2 gen) / the client's Print text 'Color=' |
-| 3 | `Get_Ephemeral_Type` | `app/packets/pkmessageline.h:39` | agree qwen+sonnet: what it returns |
-| 3 | `Get_Display_Priority` | `app/packets/pkmessageline.h:40` | agree qwen+sonnet: what it returns |
-| 3 | `Ephemeral_Type` | `app/packets/pkmessageline.h:43` | agree qwen+sonnet: (2 gen) / the client's Print text 'Ephemeral_Type=' |
-| 3 | `Display_Priority` | `app/packets/pkmessageline.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'Display_Priority=' |
-| 3 | `Color` | `app/packets/pkmessagestring.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Color=' |
-| 3 | `Color` | `app/packets/pkmessagetime.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Color=' |
 | 3 | `MissionForfeitPacketClass` | `app/packets/pkmissionforfeit.h:22` | agree qwen+sonnet: Net-7's opcode name MISSION_FORFEIT (the Net-7 opcode table; no structure check) |
 | 3 | `MissionForfeitPacketClass` | `app/packets/pkmissionforfeit.h:25` | agree qwen+sonnet |
 | 3 | `ModeNames` | `app/packets/pkmodechange.cpp:5` | agree qwen+sonnet; was ModeChangeNames: what it holds |
 | 3 | `MoveTypeNames` | `app/packets/pkmove.cpp:5` | agree qwen+sonnet: what it holds |
 | 3 | `GameID` | `app/packets/pkmove.h:52` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `MoveType` | `app/packets/pkmove.h:53` | agree qwen+sonnet: (2 gen) / the client's Print text 'MoveType=' |
-| 3 | `Decals` | `app/packets/pknamedecal.h:47` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals=' |
-| 3 | `Channel` | `app/packets/pknamedecal.h:48` | agree qwen+sonnet: Get_Channel returns it |
-| 3 | `NameDecalPacketClass` | `app/packets/pknamedecal.h:52` | agree qwen+sonnet |
-| 3 | `NameDecalPacketClass` | `app/packets/pknamedecal.h:55` | agree qwen+sonnet: the stores (no caller left) |
+| 3 | `ChatString` | `app/packets/pkmsgchatstream.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'ChatString=' |
+| 3 | `Chatsize` | `app/packets/pkmsgchatstream.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Chatsize=' |
+| 3 | `ShipID` | `app/packets/pkmsgchatstream.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'ShipID=' |
+| 3 | `Color` | `app/packets/pkmsgchatstream.h:38` | agree qwen+sonnet: (2 gen) / the client's Print text 'Color=' |
+| 3 | `Get_Ephemeral_Type` | `app/packets/pkmsgline.h:39` | agree qwen+sonnet: what it returns |
+| 3 | `Get_Display_Priority` | `app/packets/pkmsgline.h:40` | agree qwen+sonnet: what it returns |
+| 3 | `Ephemeral_Type` | `app/packets/pkmsgline.h:43` | agree qwen+sonnet: (2 gen) / the client's Print text 'Ephemeral_Type=' |
+| 3 | `Display_Priority` | `app/packets/pkmsgline.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'Display_Priority=' |
+| 3 | `Color` | `app/packets/pkmsgstring.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Color=' |
+| 3 | `Color` | `app/packets/pkmsgtime.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Color=' |
 | 3 | `Signature` | `app/packets/pknavdelete.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Signature=' |
 | 3 | `NavType` | `app/packets/pknavdelete.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'NavType=' |
 | 3 | `IsHuge` | `app/packets/pknavdelete.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'IsHuge=' |
@@ -35526,17 +35584,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Subject` | `app/packets/pkpetitionstuck.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Subject =' |
 | 3 | `Complaint` | `app/packets/pkpetitionstuck.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'Complaint =' |
 | 3 | `PlayerList` | `app/packets/pkpetitionstuck.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerList =' |
-| 3 | `DefaultScale` | `app/packets/pkpointeffect.cpp:5` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultHSVShift` | `app/packets/pkpointeffect.cpp:6` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultTargetOffset` | `app/packets/pkpointeffect.cpp:7` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultSpeedup` | `app/packets/pkpointeffect.cpp:8` | agree qwen+sonnet: what it holds |
-| 3 | `GameID` | `app/packets/pkpointeffect.h:41` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `Location` | `app/packets/pkpointeffect.h:62` | agree qwen+sonnet: (2 gen) / the client's Print text 'Location=' |
-| 3 | `TargetPoint` | `app/packets/pkpointeffect.h:146` | agree qwen+sonnet: (2 gen) / the client's Print text 'TargetPoint=' |
-| 3 | `DurationLinkedEffectDescID` | `app/packets/pkpointeffect.h:172` | agree qwen+sonnet: (2 gen) / the client's Print text 'DurationLinkedEffectDescID=' |
-| 3 | `RemoveEffectPacketClass` | `app/packets/pkpointeffect.h:185` | agree qwen+sonnet |
-| 3 | `RemoveEffectPacketClass` | `app/packets/pkpointeffect.h:188` | agree qwen+sonnet: the stores (no caller left) |
-| 3 | `Channel` | `app/packets/pkpointeffect.h:197` | agree qwen+sonnet; was Unknown10 |
 | 3 | `RecustomizeShipStartPacketClass` | `app/packets/pkrecustomize.h:24` | agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_SHIP_START (the Net-7 opcode table), the client's Print text 'Recustomize Ship Start' |
 | 3 | `RecustomizeShipStartPacketClass` | `app/packets/pkrecustomize.h:27` | agree qwen+sonnet |
 | 3 | `RecustomizeShipDonePacketClass` | `app/packets/pkrecustomize.h:45` | agree qwen+sonnet: Net-7's opcode name RECUSTOMIZE_SHIP_DONE (the Net-7 opcode table), the client's Print text 'Recustomize Ship Done' |
@@ -35551,10 +35598,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RemovePacketClass` | `app/packets/pkremove.h:25` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `GameID` | `app/packets/pkremove.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Channel` | `app/packets/pkremove.h:35` | agree qwen+sonnet; was Unknown10 |
-| 3 | `RequestTargetPacketClass` | `app/packets/pkrequesttarget.h:22` | agree qwen+sonnet: Net-7's opcode name REQUEST_TARGET (the Net-7 opcode table; no structure check) |
-| 3 | `RequestTargetPacketClass` | `app/packets/pkrequesttarget.h:25` | agree qwen+sonnet |
-| 3 | `RequestTimePacketClass` | `app/packets/pkrequesttime.h:21` | agree qwen+sonnet: Net-7's opcode name REQUEST_TIME (the Net-7 opcode table; no structure check) |
-| 3 | `RequestTimePacketClass` | `app/packets/pkrequesttime.h:24` | agree qwen+sonnet |
+| 3 | `LinkID` | `app/packets/pkrenderstate.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'LinkID=' |
+| 3 | `Channel` | `app/packets/pkrenderstate.h:36` | agree qwen+sonnet; was Unknown18 |
+| 3 | `PlayerID` | `app/packets/pkrequestinfo.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
+| 3 | `Request` | `app/packets/pkrequestinfo.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Request=' |
 | 3 | `RequestTransformChangePacketClass` | `app/packets/pkrequesttransformchange.h:24` | agree qwen+sonnet: Net-7's opcode name REQUEST_TRANSFORM_CHANGE (the Net-7 opcode table; no structure check) |
 | 3 | `RequestTransformChangePacketClass` | `app/packets/pkrequesttransformchange.h:27` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `PlayerID` | `app/packets/pkrequesttransformchange.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
@@ -35562,50 +35609,42 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Position` | `app/packets/pkrequesttransformchange.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Position=' |
 | 3 | `Orientation` | `app/packets/pkrequesttransformchange.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Orientation=' |
 | 3 | `Velocity` | `app/packets/pkrequesttransformchange.h:38` | agree qwen+sonnet: (2 gen) / the client's Print text 'Velocity=' |
-| 3 | `ServerHandoffPacketClass` | `app/packets/pkserverhandoff.h:23` | agree qwen+sonnet: (2 gen) / the client's Print text 'Server_Handoff' |
-| 3 | `x8943C0` | `app/packets/pkserverhandoff.h:27` | agree qwen+sonnet |
-| 3 | `Ticket` | `app/packets/pkserverhandoff.h:35` | agree qwen+sonnet: what it holds |
-| 3 | `Source_Sector` | `app/packets/pkserverhandoff.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Source Sector=' |
-| 3 | `Source_System` | `app/packets/pkserverhandoff.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Source System=' |
-| 3 | `System` | `app/packets/pkserverhandoff.h:39` | agree qwen+sonnet: (2 gen) / the client's Print text 'System=' |
-| 3 | `ZBandMin` | `app/packets/pkserverparameters.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'ZBandMin=' |
-| 3 | `ZBandMax` | `app/packets/pkserverparameters.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'ZBandMax=' |
-| 3 | `FogNear` | `app/packets/pkserverparameters.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'FogNear=' |
-| 3 | `FogFar` | `app/packets/pkserverparameters.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'FogFar=' |
-| 3 | `DebrisMode` | `app/packets/pkserverparameters.h:38` | agree qwen+sonnet: (2 gen) / the client's Print text 'DebrisMode=' |
-| 3 | `LightBackdrop` | `app/packets/pkserverparameters.h:39` | agree qwen+sonnet: (2 gen) / the client's Print text 'LightBackdrop=' |
-| 3 | `FogBackdrop` | `app/packets/pkserverparameters.h:40` | agree qwen+sonnet: (2 gen) / the client's Print text 'FogBackdrop=' |
-| 3 | `SwapBackdrop` | `app/packets/pkserverparameters.h:41` | agree qwen+sonnet: (2 gen) / the client's Print text 'SwapBackdrop=' |
-| 3 | `BackdropFogNear` | `app/packets/pkserverparameters.h:42` | agree qwen+sonnet: (2 gen) / the client's Print text 'BackdropFogNear=' |
-| 3 | `BackdropFogFar` | `app/packets/pkserverparameters.h:43` | agree qwen+sonnet: (2 gen) / the client's Print text 'BackdropFogFar=' |
-| 3 | `MaxTilt` | `app/packets/pkserverparameters.h:44` | agree qwen+sonnet: (2 gen) / the client's Print text 'MaxTilt=' |
-| 3 | `AutoLevel` | `app/packets/pkserverparameters.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'AutoLevel=' |
-| 3 | `ImpulseRate` | `app/packets/pkserverparameters.h:46` | agree qwen+sonnet: (2 gen) / the client's Print text 'ImpulseRate=' |
-| 3 | `DecayVelocity` | `app/packets/pkserverparameters.h:47` | agree qwen+sonnet: (2 gen) / the client's Print text 'DecayVelocity=' |
-| 3 | `DecaySpin` | `app/packets/pkserverparameters.h:48` | agree qwen+sonnet: (2 gen) / the client's Print text 'DecaySpin=' |
-| 3 | `BackdropBaseAsset` | `app/packets/pkserverparameters.h:49` | agree qwen+sonnet: (2 gen) / the client's Print text 'BackdropBaseAsset=' |
-| 3 | `SectorNum` | `app/packets/pkserverparameters.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'SectorNum=' |
-| 3 | `Get_Type` | `app/packets/pkserverready.h:30` | agree qwen+sonnet: what it returns (the opcode Build sends), as SuperLinePacketClass's |
+| 3 | `PlayerID` | `app/packets/pksbase.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
+| 3 | `ExitMode` | `app/packets/pksbase.h:53` | agree qwen+sonnet: (2 gen) / the client's Print text 'ExitMode=' |
+| 3 | `StarbaseID1` | `app/packets/pksbase.h:67` | agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID1=' |
+| 3 | `StarbaseID2` | `app/packets/pksbase.h:68` | agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID2=' |
+| 3 | `StarbaseID3` | `app/packets/pksbase.h:69` | agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID3=' |
+| 3 | `TowCost1` | `app/packets/pksbase.h:70` | agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost1=' |
+| 3 | `TowCost2` | `app/packets/pksbase.h:71` | agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost2=' |
+| 3 | `TowCost3` | `app/packets/pksbase.h:72` | agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost3=' |
+| 3 | `RoomType` | `app/packets/pksbaseavatar.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'RoomType=' |
 | 3 | `SetBBoxPacketClass` | `app/packets/pksetzband.h:38` | agree qwen+sonnet |
 | 3 | `SetBBoxPacketClass` | `app/packets/pksetzband.h:41` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `SkillIndex` | `app/packets/pkskill.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'SkillIndex=' |
 | 3 | `AbilityIndex` | `app/packets/pkskill.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'AbilityIndex=' |
-| 3 | `PlayerID` | `app/packets/pkskillstringrq.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
-| 3 | `Request` | `app/packets/pkskillstringrq.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Request=' |
 | 3 | `SoundName` | `app/packets/pksoundcommand.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'SoundName=' |
 | 3 | `Queue` | `app/packets/pksoundcommand.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Queue=' |
 | 3 | `Command` | `app/packets/pksoundcommand.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'Command=' |
 | 3 | `SplinePacketClass` | `app/packets/pkspline.h:23` | agree qwen+sonnet: (2 gen) / the client's Print text 'Spline {' |
 | 3 | `SplinePacketClass` | `app/packets/pkspline.h:26` | agree qwen+sonnet |
-| 3 | `RoomType` | `app/packets/pkstarbase_avatar_change.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'RoomType=' |
-| 3 | `PlayerID` | `app/packets/pkstarbasetow.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
-| 3 | `ExitMode` | `app/packets/pkstarbasetow.h:53` | agree qwen+sonnet: (2 gen) / the client's Print text 'ExitMode=' |
-| 3 | `StarbaseID1` | `app/packets/pkstarbasetow.h:67` | agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID1=' |
-| 3 | `StarbaseID2` | `app/packets/pkstarbasetow.h:68` | agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID2=' |
-| 3 | `StarbaseID3` | `app/packets/pkstarbasetow.h:69` | agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID3=' |
-| 3 | `TowCost1` | `app/packets/pkstarbasetow.h:70` | agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost1=' |
-| 3 | `TowCost2` | `app/packets/pkstarbasetow.h:71` | agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost2=' |
-| 3 | `TowCost3` | `app/packets/pkstarbasetow.h:72` | agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost3=' |
+| 3 | `ZBandMin` | `app/packets/pksrvparameters.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'ZBandMin=' |
+| 3 | `ZBandMax` | `app/packets/pksrvparameters.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'ZBandMax=' |
+| 3 | `FogNear` | `app/packets/pksrvparameters.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'FogNear=' |
+| 3 | `FogFar` | `app/packets/pksrvparameters.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'FogFar=' |
+| 3 | `DebrisMode` | `app/packets/pksrvparameters.h:38` | agree qwen+sonnet: (2 gen) / the client's Print text 'DebrisMode=' |
+| 3 | `LightBackdrop` | `app/packets/pksrvparameters.h:39` | agree qwen+sonnet: (2 gen) / the client's Print text 'LightBackdrop=' |
+| 3 | `FogBackdrop` | `app/packets/pksrvparameters.h:40` | agree qwen+sonnet: (2 gen) / the client's Print text 'FogBackdrop=' |
+| 3 | `SwapBackdrop` | `app/packets/pksrvparameters.h:41` | agree qwen+sonnet: (2 gen) / the client's Print text 'SwapBackdrop=' |
+| 3 | `BackdropFogNear` | `app/packets/pksrvparameters.h:42` | agree qwen+sonnet: (2 gen) / the client's Print text 'BackdropFogNear=' |
+| 3 | `BackdropFogFar` | `app/packets/pksrvparameters.h:43` | agree qwen+sonnet: (2 gen) / the client's Print text 'BackdropFogFar=' |
+| 3 | `MaxTilt` | `app/packets/pksrvparameters.h:44` | agree qwen+sonnet: (2 gen) / the client's Print text 'MaxTilt=' |
+| 3 | `AutoLevel` | `app/packets/pksrvparameters.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'AutoLevel=' |
+| 3 | `ImpulseRate` | `app/packets/pksrvparameters.h:46` | agree qwen+sonnet: (2 gen) / the client's Print text 'ImpulseRate=' |
+| 3 | `DecayVelocity` | `app/packets/pksrvparameters.h:47` | agree qwen+sonnet: (2 gen) / the client's Print text 'DecayVelocity=' |
+| 3 | `DecaySpin` | `app/packets/pksrvparameters.h:48` | agree qwen+sonnet: (2 gen) / the client's Print text 'DecaySpin=' |
+| 3 | `BackdropBaseAsset` | `app/packets/pksrvparameters.h:49` | agree qwen+sonnet: (2 gen) / the client's Print text 'BackdropBaseAsset=' |
+| 3 | `SectorNum` | `app/packets/pksrvparameters.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'SectorNum=' |
+| 3 | `Get_Type` | `app/packets/pksrvready.h:30` | agree qwen+sonnet: what it returns (the opcode Build sends), as SuperLinePacketClass's |
 | 3 | `StartPacketClass` | `app/packets/pkstart.h:22` | agree qwen+sonnet |
 | 3 | `StartPacketClass` | `app/packets/pkstart.h:25` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `PlayerID` | `app/packets/pkstart.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
@@ -35616,6 +35655,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Responses` | `app/packets/pktalktreeaction.h:52` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumResponses=' |
 | 3 | `PlayerID` | `app/packets/pktalktreeaction.h:81` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
 | 3 | `Selection` | `app/packets/pktalktreeaction.h:82` | agree qwen+sonnet: (2 gen) / the client's Print text 'Selection=' |
+| 3 | `RequestTargetPacketClass` | `app/packets/pktarget.h:22` | agree qwen+sonnet: Net-7's opcode name REQUEST_TARGET (the Net-7 opcode table; no structure check) |
+| 3 | `RequestTargetPacketClass` | `app/packets/pktarget.h:25` | agree qwen+sonnet |
 | 3 | `String` | `app/packets/pktask.h:140` | agree qwen+sonnet: what it holds |
 | 3 | `AccountID` | `app/packets/pktask.h:171` | agree qwen+sonnet: (2 gen) / the client's Print text 'AccountID=' |
 | 3 | `Status` | `app/packets/pktask.h:175` | agree qwen+sonnet: (2 gen) / the client's Print text 'Status=' |
@@ -35623,16 +35664,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TiltPacketClass` | `app/packets/pktilt.h:25` | agree qwen+sonnet |
 | 3 | `GameID` | `app/packets/pktilt.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Intensity` | `app/packets/pktilt.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Intensity=' |
+| 3 | `RequestTimePacketClass` | `app/packets/pktime.h:21` | agree qwen+sonnet: Net-7's opcode name REQUEST_TIME (the Net-7 opcode table; no structure check) |
+| 3 | `RequestTimePacketClass` | `app/packets/pktime.h:24` | agree qwen+sonnet |
 | 3 | `PartnerID` | `app/packets/pktrade.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'PartnerID=' |
-| 3 | `EmoteNames` | `app/packets/pktriggeremote.h:23` | agree qwen+sonnet: what it holds (Print's Emote) |
-| 3 | `EmoteSounds` | `app/packets/pktriggeremote.h:33` | agree qwen+sonnet: what it holds (EmoteDataClass plays them) |
-| 3 | `TriggerEmotePacketClass` | `app/packets/pktriggeremote.h:44` | agree qwen+sonnet: Net-7's opcode name TRIGGER_EMOTE (the Net-7 opcode table; no structure check) |
-| 3 | `TriggerEmotePacketClass` | `app/packets/pktriggeremote.h:47` | agree qwen+sonnet |
-| 3 | `GameID` | `app/packets/pktriggeremote.h:55` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `NotifyEmotePacketClass` | `app/packets/pktriggeremote.h:60` | agree qwen+sonnet: Net-7's opcode name NOTIFY_EMOTE (the Net-7 opcode table; no structure check) |
-| 3 | `NotifyEmotePacketClass` | `app/packets/pktriggeremote.h:63` | agree qwen+sonnet |
-| 3 | `GameID` | `app/packets/pktriggeremote.h:71` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `Channel` | `app/packets/pktriggeremote.h:73` | agree qwen+sonnet: Get_Channel returns it |
 | 3 | `TurnPacketClass` | `app/packets/pkturn.h:22` | agree qwen+sonnet: Net-7's opcode name TURN (the Net-7 opcode table; no structure check) |
 | 3 | `TurnPacketClass` | `app/packets/pkturn.h:25` | agree qwen+sonnet |
 | 3 | `GameID` | `app/packets/pkturn.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
@@ -35642,8 +35676,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GameID` | `app/packets/pkunknown_861760.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Transform` | `app/packets/pkunknown_861760.h:34` | agree qwen+sonnet: what it holds |
 | 3 | `MoneyPacketDataClass` | `app/packets/pkunknown_873a00.h:23` | agree qwen+sonnet: what it wraps |
-| 3 | `GameID` | `app/packets/pkunknown_877640.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `Channel` | `app/packets/pkunknown_877640.h:35` | agree qwen+sonnet: Get_Channel returns it |
 | 3 | `DEFAULT_UPDATE_PERIOD` | `app/packets/pkupdate.cpp:6` | agree qwen+sonnet: what it holds |
 | 3 | `ComponentPositionalUpdatePacketClass` | `app/packets/pkupdate.h:69` | agree qwen+sonnet: (2 gen) / the client's Print text 'Component_Positional_Update' |
 | 3 | `ComponentPositionalUpdatePacketClass` | `app/packets/pkupdate.h:72` | agree qwen+sonnet |
@@ -35671,6 +35703,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RotateAngle` | `app/packets/pkupdate.h:177` | agree qwen+sonnet: (2 gen) / the client's Print text 'RotateAngle=' |
 | 3 | `RotateRate` | `app/packets/pkupdate.h:178` | agree qwen+sonnet: (2 gen) / the client's Print text 'RotateRate=' |
 | 3 | `TiltAngle` | `app/packets/pkupdate.h:179` | agree qwen+sonnet: (2 gen) / the client's Print text 'TiltAngle=' |
+| 3 | `Inventory` | `app/packets/pkuseinventory.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'Inventory=' |
+| 3 | `Wireframe` | `app/packets/pkuseinventory.h:36` | agree qwen+sonnet; was UnaryNextLinkToTarget |
 | 3 | `VerbRequestPacketClass` | `app/packets/pkverbrequest.h:25` | agree qwen+sonnet: Net-7's opcode name VERB_REQUEST (the Net-7 opcode table; no structure check) |
 | 3 | `VerbRequestPacketClass` | `app/packets/pkverbrequest.h:28` | agree qwen+sonnet |
 | 3 | `SubjectID` | `app/packets/pkverbrequest.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'SubjectID=' |
@@ -35691,7 +35725,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `WarpPacketClass` | `app/packets/pkwarpindex.h:26` | agree qwen+sonnet |
 | 3 | `PlayerID` | `app/packets/pkwarpindex.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
 | 3 | `Index` | `app/packets/pkwarpindex.h:49` | agree qwen+sonnet: (2 gen) / the client's Print text 'Index=' |
-| 3 | `RelationshipClass::RelationshipClass` | `app/packets/relationship.cpp:5` | agree qwen+sonnet: the class's |
 | 3 | `RelationshipClass` | `app/packets/relationship.h:20` | agree qwen+sonnet: what it holds (the packet's Print names both members) |
 | 3 | `Reaction` | `app/packets/relationship.h:25` | agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction=' |
 | 3 | `AccelClass` | `app/shared/accel.h:10` | agree qwen+sonnet: the pair's type name "AccelClass" (kv_encoder.cpp's string) |
@@ -36619,7 +36652,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2755 |
+| thunk confirmed | 2756 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
@@ -36763,8 +36796,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Add_Pairs` | `app/shared/shipcust_desc.h:92` |
 | probable | `Add_Pairs` | `app/shared/unknown_login_data.h:73` |
 | probable | `Add_Projector` | `app/shared/land.h:174` |
+| probable | `Add_Rank_Name` | `app/packets/pkguild.h:173` |
 | probable | `Add_Rank_Name` | `app/packets/pkguildplayeronline.h:240` |
-| probable | `Add_Rank_Name` | `app/packets/pkguildranknamesrequestclient.h:173` |
 | probable | `Add_Recipient` | `app/packets/pkchatproxy.h:121` |
 | probable | `Add_Scene` | `app/client/dynamic_window_horizontal.h:44` |
 | probable | `Add_Scene` | `app/client/dynamic_window_render_object.h:64` |
@@ -36841,8 +36874,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ClientObjectClass::Is_Planet_Structure` | `app/client/co.cpp:1158` |
 | probable | `ClientObjectClass::Is_Starbase` | `app/client/co.cpp:1090` |
 | probable | `ClientObjectClass::Is_Turret` | `app/client/co.cpp:1173` |
-| probable | `ClientRedirectPacketClass` | `app/packets/pkserverredirect.h:25` |
-| probable | `ClientRedirectPacketClass::ClientRedirectPacketClass` | `app/packets/pkserverredirect.cpp:6` |
+| probable | `ClientRedirectPacketClass` | `app/packets/pkredirect.h:25` |
+| probable | `ClientRedirectPacketClass::ClientRedirectPacketClass` | `app/packets/pkredirect.cpp:6` |
 | probable | `ClientTaskClass::Redirect_To` | `app/client/tasks/tsk_game.cpp:236` |
 | probable | `ClientTurretClass::On_Attach` | `app/client/co_subtypes.cpp:38` |
 | probable | `ClientTurretClass::On_Detach` | `app/client/co_subtypes.cpp:47` |
@@ -37059,7 +37092,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Velocity` | `app/client/extrap.h:41` |
 | probable | `GuildInterface::Update_Players` | `app/client/ui_guild.cpp:404` |
 | probable | `GuildRankNamesGuildPacket::Add_Rank_Name` | `app/packets/pkguildplayeronline.cpp:537` |
-| probable | `GuildRankNamesSectorPacket::Add_Rank_Name` | `app/packets/pkguildranknamesrequestclient.cpp:315` |
+| probable | `GuildRankNamesSectorPacket::Add_Rank_Name` | `app/packets/pkguild.cpp:315` |
 | probable | `GutterDataClass::Update_Name` | `app/client/gutter_data.cpp:82` |
 | probable | `HTMLViewer::Find_Link_By_Name` | `app/client/html/htmlview.cpp:1517` |
 | probable | `HTMLViewer::Render_Line` | `app/client/html/htmlview.cpp:1582` |
@@ -37515,11 +37548,11 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Switch_Gender` | `app/client/ui_avatr.h:96` |
 | probable | `SymbolTableClass::Get_Value` | `app/shared/symbol_substitution.cpp:21` |
 | probable | `TCPListenerClass::Send_Public_Key` | `app/common/tcpconn.cpp:788` |
-| probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:12` |
-| probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:15` |
-| probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:16` |
-| probable | `TagSet::TagSet` | `app/client/html/unknown_htmlattrib.cpp:16` |
-| probable | `TagSet::~TagSet` | `app/client/html/unknown_htmlattrib.cpp:20` |
+| probable | `TagSet` | `app/client/html/tagset.h:12` |
+| probable | `TagSet` | `app/client/html/tagset.h:15` |
+| probable | `TagSet` | `app/client/html/tagset.h:16` |
+| probable | `TagSet::TagSet` | `app/client/html/tagset.cpp:16` |
+| probable | `TagSet::~TagSet` | `app/client/html/tagset.cpp:20` |
 | probable | `Targets` | `app/client/skill_ability_data_peek.h:37` |
 | probable | `TaskPongPacketClass` | `app/packets/pktask.h:148` |
 | probable | `Thumb` | `app/client/gd_slider.h:44` |
@@ -37538,9 +37571,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Avatar` | `app/client/avatar_pip.h:43` |
 | probable | `Update_Avoidance` | `app/shared/px_wrapper.h:49` |
 | probable | `Update_Camera` | `app/client/camctrl_land.h:18` |
+| probable | `Update_Camera` | `app/client/camctrl_warp.h:17` |
 | probable | `Update_Camera` | `app/client/cammod.h:26` |
 | probable | `Update_Camera` | `app/client/cammod_chase.h:21` |
-| probable | `Update_Camera` | `app/client/unknown_7979a0.h:17` |
 | probable | `Update_Flash_Transform` | `app/client/gadget.h:125` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.cpp:471` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.h:27` |

@@ -439,7 +439,7 @@ SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const S
 /*
 **	Reconstruction notes (2026-11-13, builder O17)
 **
-**	* The object: client 0x445740-0x448BD0 (no __FILE__, assert or RTTI names it; D137's interim name). It
+**	* The object: client 0x445740-0x448BD0 (no __FILE__, assert or RTTI names it; PLACEMENT: provisional (D137): a name sorting between main and fp_ita). It
 **	  follows main.cpp's object (whose notes put its end at 0x445725) and ends with <string>'s guarded
 **	  std::ctype<unsigned short>::id initialiser 0x448BB0 ($E37 here); fp_ita.cpp's object follows (0x448C30's
 **	  constructor; its FAIL_IF 'y_axis.Z < 0.0001f' sits in 0x448D00). Objects link in name order, so the

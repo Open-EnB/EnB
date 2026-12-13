@@ -23,7 +23,7 @@
 #include "avatar.h"
 #include "tasks\tsk_login.h"
 #include "..\shared\g_assert.h"
-#include "..\packets\pkstarbase_avatar_change.h"
+#include "..\packets\pksbaseavatar.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
 #include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)

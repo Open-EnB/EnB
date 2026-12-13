@@ -5,7 +5,10 @@ same place. A byte counts only when our image holds the same value at the same R
 offset). Nothing is masked in the first figure: the link's time stamp and the checksum count as differences until they
 are set. The second, masked figure leaves out what no build can give, Net-7's URL edits and the three link time stamps
 (NET7_EDITS below), so it is the same
-against retail (249f8524) and EA's client. The default client is EA's (clientimage.IMAGE_CLIENT, ClientPOC_EA): the
+against retail (249f8524) and EA's client. The third figure (D318) is the masked one without lane A as well
+(lanes.py, the split imageresidue.py prints): the thunk table 0x401000-0x429630 and every byte of a reference into it,
+left out of the equal bytes and of the total. Those wait on the function names, not on the build. When the exe was
+linked in two stages (link1.log beside it), the report says whether stage 2 was an incremental link (link_state). The default client is EA's (clientimage.IMAGE_CLIENT, ClientPOC_EA): the
 source holds EA's URL and host strings (the user, 2026-12-10), so the plain figure counts them; --client for the other.
 
     python tools/re/imagediff.py                    compare build/programs/client/client.exe (as it stands)
@@ -38,6 +41,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clientimage  # noqa: E402
+import lanes  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OURS = os.path.join(REPO, 'build', 'programs', 'client', 'client.exe')
@@ -112,6 +116,92 @@ def masked(client, ours):
     """(masked client bytes, of them equal in ours at the same place): NET7_EDITS and the link time stamps."""
     ranges = [(rva_to_file(client, va - client.base), n) for va, n in NET7_EDITS] + stamp_ranges(client)
     return sum(n for _, n in ranges), sum(equal_at(client, ours, o, n) for o, n in ranges)
+
+
+def lane_a_rvas(client):
+    """lanes.lane_a over the client's sections as the file maps them."""
+    size = max(s.rva + client.backed(s) for s in client.sections)
+    return lanes.lane_a(client.at_rva(0, size)[0], client.base)
+
+
+def lane_bytes(client, ours, rvas):
+    """(section bytes of the client at `rvas` that the masked figure does not already leave out, of them equal in
+    ours at the same place)."""
+    flags = bytearray(max([s.rva + client.backed(s) for s in client.sections] + [0]))
+    for r in rvas:
+        if r < len(flags):
+            flags[r] = 1
+    ranges = [(rva_to_file(client, va - client.base), n) for va, n in NET7_EDITS] + stamp_ranges(client)
+    count = equal = 0
+    for s in client.sections:
+        n = client.backed(s)
+        take = flags[s.rva:s.rva + n]
+        for off, length in ranges:
+            lo, hi = max(off, s.raw), min(off + length, s.raw + n)
+            if lo < hi:
+                take[lo - s.raw:hi - s.raw] = bytes(hi - lo)
+        count += take.count(1)
+        b, have = ours.at_rva(s.rva, n)
+        for st, e in diff_ranges(client.data[s.raw:s.raw + n], b, have):
+            take[st:e] = bytes(e - st)
+        equal += take.count(1)
+    return count, equal
+
+
+# LINK 6.00's words for a link that did not update the .ilk's image (LNK6004, LNK4076). Most of its reasons for a
+# full link print nothing (synthetic VC6 links 2026-12-13: a .bss change, .data growth and used-up padding), so the
+# stamps decide: an incremental update rewrites the file header's TimeDateStamp and keeps the debug entry's (retail:
+# 2004-03-17 over 2004-02-05), a full link rewrites both.
+FULL_LINK = re.compile(r'performing (?:a )?full (?:re)?link|linking nonincrementally', re.I)
+
+
+def full_link(log):
+    """The line of a link log that says LINK linked anew, else None."""
+    return next((line.strip() for line in log.splitlines() if FULL_LINK.search(line)), None)
+
+
+def link_stamps(path):
+    """(the file header's TimeDateStamp, the debug directory entry's or None)."""
+    img = Image(path)
+    rva, size = img.fields.get('dir debug', (0, 0))
+    debug = struct.unpack('<I', img.at_rva(rva + 4, 4)[0])[0] if size else None
+    return img.fields['TimeDateStamp'], debug
+
+
+def link_line(link):
+    """The report's line for link_state's result."""
+    words = {'incremental': 'incremental', 'full': 'a FULL link, not an incremental update', 'unknown': 'unknown'}
+    return f"link     two-stage, stage 2 {words[link['stage2']]}" + (f": {link['why']}" if link['why'] else '')
+
+
+def link_state(exe):
+    """A two-stage link's outcome, from what build.py leaves beside the exe (link1.log and stage1.exe: stage 1,
+    link.log: stage 2); None for any other exe. stage2: 'incremental', 'full', or 'unknown' when neither the stamps
+    nor the log can tell; why: what says it was not incremental."""
+    d = os.path.dirname(os.path.abspath(exe))
+    if not os.path.exists(os.path.join(d, 'link1.log')):
+        return None
+
+    def state(stage2, why=None):
+        return {'stages': 2, 'stage2': stage2, 'why': why}
+
+    log, first = os.path.join(d, 'link.log'), os.path.join(d, 'stage1.exe')
+    if os.path.exists(log):
+        with open(log, encoding='latin-1') as f:
+            said = full_link(f.read())
+        if said:
+            return state('full', said)
+    if not os.path.exists(first) or not os.path.exists(exe):
+        return state('unknown', 'no stage1.exe beside the exe')
+    (_, was), (header, debug) = link_stamps(first), link_stamps(exe)
+    if was is None or debug is None:
+        return state('unknown', 'no debug entry')
+    if debug != was:
+        return state('full', f"the debug entry's stamp was rewritten (stage 1 {was:08X}, stage 2 {debug:08X})")
+    if header == was:
+        return state('unknown', 'both links carry one stamp (the same second)')
+    return state('incremental')
+
 
 
 Section = collections.namedtuple('Section', 'name rva vsize raw rsize flags')
@@ -351,6 +441,8 @@ def main():
     counted = hn + sum(s['bytes'] for s in secs) + len(client.overlay)
     equal = head_equal + sum(s['equal'] for s in secs) + over_equal
     mask_n, mask_eq = masked(client, ours)
+    lane_n, lane_eq = lane_bytes(client, ours, lane_a_rvas(client))
+    link = link_state(a.ours)
 
     our_map = read_map(a.map or os.path.splitext(a.ours)[0] + '.map')
     csyms = client_symbols()
@@ -377,6 +469,11 @@ def main():
         'masked': {'bytes': mask_n, 'equal_in_mask': mask_eq, 'equal_bytes': equal - mask_eq,
                    'client_bytes': total - mask_n, 'percent': round(100.0 * (equal - mask_eq) / (total - mask_n), 4),
                    'what': 'NET7_EDITS (11 .data ranges) and the three link time stamps'},
+        'nothunk': {'lane_a_bytes': lane_n, 'lane_a_equal': lane_eq, 'equal_bytes': equal - mask_eq - lane_eq,
+                    'client_bytes': total - mask_n - lane_n,
+                    'percent': round(100.0 * (equal - mask_eq - lane_eq) / (total - mask_n - lane_n), 4),
+                    'what': 'masked, and without lane A (lanes.py): the thunk table and the references into it'},
+        'link': link,
         'headers': {'bytes': hn, 'equal': head_equal,
                     'different_fields': [k for k, _, _, same in rows if not same]},
         'overlay': {'client': len(client.overlay), 'ours': len(ours.overlay), 'equal': over_equal},
@@ -385,11 +482,18 @@ def main():
     }
     json.dump(summary, open(os.path.join(a.out, 'summary.json'), 'w'), indent=1)
 
+    full = ' [stage 2 a FULL link]' if link and link['stage2'] == 'full' else ''
     print(f"image    {'IDENTICAL' if summary['identical'] else 'differs'}: {equal:,} of {total:,} client bytes equal "
-          f"at the same place ({summary['percent']:.2f} %); ours is {len(ours.data):,} bytes")
+          f"at the same place ({summary['percent']:.2f} %); ours is {len(ours.data):,} bytes{full}")
     m = summary['masked']
     print(f"masked   {m['equal_bytes']:,} of {m['client_bytes']:,} bytes equal ({m['percent']:.2f} %) without the "
-          f"{mask_n:,} bytes of Net-7's 11 URL edits and the 3 link time stamps (the same figure against EA's client)")
+          f"{mask_n:,} bytes of Net-7's 11 URL edits and the 3 link time stamps (the same figure against EA's client){full}")
+    t = summary['nothunk']
+    print(f"no-thunk {t['equal_bytes']:,} of {t['client_bytes']:,} bytes equal ({t['percent']:.2f} %) masked and "
+          f"without lane A: {lane_n:,} more bytes, the thunk table (0x{lanes.THUNKS[0]:X}-0x{lanes.CODE_START:X}) and "
+          f"the references into it{full}")
+    if link:
+        print(link_line(link))
     bad = [(k, x, y) for k, x, y, same in rows if not same]
     print(f'headers  {head_equal:,} of {hn:,} bytes equal; {len(bad)} of {len(rows)} fields differ'
           + (' (headers.tsv):' if bad else ''))

@@ -71,7 +71,7 @@
 #include "..\..\..\app\packets\pkgadget.h"
 #include "..\..\..\app\packets\pkincapacitancerequest.h"
 #include "..\..\..\app\packets\pkverbrequest.h"
-#include "..\..\..\app\packets\pkstarbase_avatar_change.h"
+#include "..\..\..\app\packets\pksbaseavatar.h"
 #include "..\..\..\app\packets\pkrecustomize.h"
 #include "..\..\..\app\packets\pkgmviewmissionlog.h"
 #include "..\..\..\app\packets\pkgmeditplayerinventory.h"
@@ -84,10 +84,10 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 #include "..\..\..\app\packets\pkcta_request.h"
 #include "..\..\..\app\packets\pktrade.h"
 #include "..\..\..\app\packets\pknotelist.h"
-#include "..\..\..\app\packets\pkmessagechatstream.h"
+#include "..\..\..\app\packets\pkmsgchatstream.h"
 #include "..\..\..\app\packets\pkfindmember.h"
-#include "..\..\..\app\packets\pkclientchat.h"
-#include "..\..\..\app\packets\pkguildranknamesrequestclient.h"
+#include "..\..\..\app\packets\pkchat.h"
+#include "..\..\..\app\packets\pkguild.h"
 #include "..\..\..\app\shared\auxdata\aux_roots_types.h"
 #include "..\..\..\app\client\co_subtypes.h"
 #include "..\..\..\app\client\postate.h"
@@ -874,7 +874,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 				started++;
 			}
 		} else if (opcode == 52 && next.size() >= 4 + 12) {
-			// CLIENT_SET_TIME (pkrequesttime.cpp: ClientSent, ServerReceived, ServerSent; ClientReceived the clock):
+			// CLIENT_SET_TIME (pktime.cpp: ClientSent, ServerReceived, ServerSent; ClientReceived the clock):
 			// +0x10C0 = ((SR + SS) - (CS + CR)) / 2, +0x10C8 / +0x10D0 cleared, 0xBE71D4 = (CR - CS) - (SS - SR)
 			__int64 cs = *(unsigned *)&next[4], sr = *(unsigned *)&next[8], ss = *(unsigned *)&next[12], cr = Get_Milliseconds();
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
@@ -1006,7 +1006,7 @@ static int Frame(SpaceClientClass *client, unsigned ticks, bool focused)
 	return(result);
 }
 
-// The server's messages (pkcreate.cpp, pkchangebaseasset.cpp, pkremove.cpp: the raw constructors' order)
+// The server's messages (pkcreate.cpp, pkchgbaseasset.cpp, pkremove.cpp: the raw constructors' order)
 static std::vector<unsigned char> Create_Message(unsigned id, float scale, short base_asset, char type)
 {
 	std::vector<unsigned char> p(4 + 4 + 2 + 1 + 12, 0);	// GameID, Scale, BaseAsset, Type, HSV (0, 0, 0)
@@ -1182,7 +1182,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 // object's +0x04); SET_TARGET 25 (0x7363E0) calls type 28's 0x70E750; REMOVE 7 deletes both through their destructors.
 static std::vector<unsigned char> Set_Target_Message(int target_id, int object_id)
 {
-	std::vector<unsigned char> p(8, 0);	// TargetID, the object's id (pkrequesttarget.cpp's raw constructor)
+	std::vector<unsigned char> p(8, 0);	// TargetID, the object's id (pktarget.cpp's raw constructor)
 	memcpy(&p[0], &target_id, 4);
 	memcpy(&p[4], &object_id, 4);
 	return(Message_Bytes(25, p));
@@ -1458,7 +1458,7 @@ void StarbaseInterface::Clienttest_Unknown_63E5C0(int avatar_id, float orient, V
 }
 static std::vector<unsigned char> Starbase_Avatar_Message(int avatar, float orient, float x, float y, float z, int action, int room)
 {
-	std::vector<unsigned char> p(4 * 7, 0);	// AvatarID, Orient, the three floats, ActionFlag, Room (pkstarbase_avatar_change.cpp)
+	std::vector<unsigned char> p(4 * 7, 0);	// AvatarID, Orient, the three floats, ActionFlag, Room (pksbaseavatar.cpp)
 	memcpy(&p[0], &avatar, 4);
 	memcpy(&p[4], &orient, 4);
 	memcpy(&p[8], &x, 4);

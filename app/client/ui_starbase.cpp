@@ -23,7 +23,7 @@
 #include "avatar.h"
 #include "tasks\tsk_login.h"
 #include "..\shared\g_assert.h"
-#include "..\packets\pkstarbase_avatar_change.h"
+#include "..\packets\pksbaseavatar.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
 #include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
@@ -3248,9 +3248,9 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 	Matrix3D camera_tm = UnknownB0->Unknown6C->Get_Transform();
 	float distance = (tm.Get_Translation() - camera_tm.Get_Translation()).Length();
 	float scale = WWMath::Min(2.0f, 25.0f / distance);
-	FontSys *tag = savatar->NameTag.Peek(); tag->Unknown2F4[0] = scale; tag->Unknown4C5 = false;	// NAME 2 builder: the avatar's name tag
+	FontSys *tag = savatar->NameTag.Peek(); tag->ScaleRotationAlpha[0] = scale; tag->Unknown4C5 = false;	// NAME 2 builder: the avatar's name tag
 	if (savatar->Unknown10) {
-		FontSys *text = savatar->Unknown10.Peek(); text->Unknown2F4[0] = scale; text->Unknown4C5 = false;	// NAME 2 builder: the second name text (+0x10)
+		FontSys *text = savatar->Unknown10.Peek(); text->ScaleRotationAlpha[0] = scale; text->Unknown4C5 = false;	// NAME 2 builder: the second name text (+0x10)
 	}
 	bool hidden = Unknown_63F0D0(camera_tm.Get_Translation(), tm.Get_Translation());
 	if (scale < 0.5f || hidden) {

@@ -1812,7 +1812,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  0x7759E0 lines 1114 / 1115): its own functions from after image.cpp's (that object's vtable 0xB043F0
 **	  holds 0x76E910 / 0x76E9D0 / 0x76E990) to 0x7778E0's line drawer, then its template copies
 **	  0x778590-0x779120 (DynamicVectorClass instances called by 0x770860 / 0x7710D0); 0x7791F0 starts the
-**	  next object, unknown_htmlattrib.cpp. Literals 0xB9C9A4-0xB9CD20 ('%s\%s' and 'Vertical_Padding' first
+**	  next object, tagset.cpp. Literals 0xB9C9A4-0xB9CD20 ('%s\%s' and 'Vertical_Padding' first
 **	  used by 0x76E9D0 / 0x76F0F0, before the __FILE__ string) sit in this run of .rdata too.
 **	* So far: the frame drawing the client calls from 0x7767A0, on an object whose +0 is a wwlib Surface
 **	  (slots +0x34 Lock, +0x38 Unlock, +0x40 Bytes_Per_Pixel, +0x44 Stride): Draw_Bevel 0x777630 and
@@ -1873,3 +1873,4 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  Clear and Open, as the client (0x770430); the implicit one is emitted after Add_Data. Its key makes 0x7772C0
 **	  exact (+1; a prototype with an out-of-line definition gives the same order but +3, and misses it).
 */
+static int Unknown_BE83FC[61];  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it

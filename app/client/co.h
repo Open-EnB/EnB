@@ -124,7 +124,7 @@ public:
 
 
 // An object's type (CREATE's, ClientObjectClass +0x94): every value the client's code tests it for. The names are the radar icons' (gutter_data.cpp) and the aux data roots' (the factory 0x6F6000).
-// PROVISIONAL place (D137): the server sends the type, so the client's enum was in a shared header.
+// PLACEMENT: provisional (D137): the server sends the type, so the client's enum was in a shared header; its name would place it.
 enum ObjectTypeEnum	// NAME 2 builder: what it lists
 {
 	OBJECT_TYPE_NPC = 0,	// NAME 2 builder: 'g_npc.tga'

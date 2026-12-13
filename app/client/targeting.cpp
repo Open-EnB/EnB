@@ -3,7 +3,7 @@
 #include "sclient.h"
 #include "client.h"
 #include "co.h"
-#include "..\packets\pkrequesttarget.h"
+#include "..\packets\pktarget.h"
 #include "..\shared\auth_product.h"
 // @0x7C6120
 TargetSelectClass::TargetSelectClass(SpaceClientClass *client) :

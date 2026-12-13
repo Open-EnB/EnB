@@ -1131,9 +1131,8 @@ G. **Source faithfulness without image bytes** (at each file's next edit; none b
      stl_hashtable.h's `_M_destroy_val` stays a marked layer.
 
 H. **Tools that serve A-E or the landings** (candidates for GitHub issues).
-   * imageloop.py / imagediff.py do not show a stage 2 that went to a full link (IM6): make the figure say so; dsp.py's
-     exact workspace lacks the wwmath repeat on the link line (build.py has it); the IDE projects list app\client and
-     app\packets first since the include-order change: not regenerated or tested.
+   * dsp.py's exact workspace lacks the wwmath repeat on the link line (build.py has it); the IDE projects list
+     app\client and app\packets first since the include-order change: not regenerated or tested.
    * Landing: wt.py's record commit takes the target's newest Co-Authored-By (D71: require `--trailer`, or take the
      branch's); bring-over accepting named D119 ambiguous addresses and D66 moves; the budget gate reads the target's
      EVIDENCE table (a branch carrying its own row needs `--skip-budget`); `rebase` of a worktree whose parent dropped a

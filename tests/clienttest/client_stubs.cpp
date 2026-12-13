@@ -19,8 +19,8 @@
 #include "..\..\..\app\client\ui_chat_panel.h"
 #undef Unknown_563760
 #include "..\..\..\app\common\connect.h"
-#include "..\..\..\app\packets\pknamedecal.h"
-#include "..\..\..\app\packets\pkguildranknamesrequestclient.h"
+#include "..\..\..\app\packets\pkdecal.h"
+#include "..\..\..\app\packets\pkguild.h"
 #include "..\..\..\app\packets\pkupdate.h"
 #include "..\..\..\app\packets\pkcolorization.h"
 #include "rect.h"

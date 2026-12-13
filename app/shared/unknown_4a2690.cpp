@@ -17,8 +17,8 @@ public:
 class IDManagerClass  // NAME 5 thunk confirmed; was GClassRelationTableClass
 {
 public:
-	IDManagerClass() { NextId = 1; }  // NAME 2 builder: 0x4A26E0 (in the body: the client stores it after the table)
-	virtual ~IDManagerClass() {}  // NAME 2 builder: 0x4A27B0
+	IDManagerClass();  // NAME 2 builder: 0x4A26E0 (in the body: the client stores it after the table)
+	virtual ~IDManagerClass();  // NAME 2 builder: 0x4A27B0
 
 	int Add();										// 0x4A2890 (a new entry; its number)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	void Remove_ID(int id);							// 0x4A2A40 (the entry's relations deleted)  // NAME 5 thunk probable [id]; was Remove
@@ -32,6 +32,11 @@ public:
 
 static IDManagerClass _Relations;			// 0xBE3A40  // NAME 1: neutral (D10)
 IDManagerClass *Unknown_B72F54 = &_Relations;	// 0xB72F54  // NAME 1: neutral (D10): its address
+
+// The constructor and destructor are defined after _Relations: VC6 then emits the static's atexit stub right
+// behind its initializer and these where they are parsed, as the client (0x4A2690, 0x4A26C0, then 0x4A26E0)
+inline IDManagerClass::IDManagerClass() { NextId = 1; }
+inline IDManagerClass::~IDManagerClass() {}
 
 int IDManagerClass::Add()
 {

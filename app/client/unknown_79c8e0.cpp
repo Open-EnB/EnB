@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_79c8e0.cpp, PROVISIONAL file name (D137; notes at the end)
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 #include "sclient.h"
 #include "client.h"
 #include "co.h"

@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "RECONSTRUCTED: CordStatsClass (client 0x85BF30-0x85C5E0) out of unknown_cordmsg.cpp; its own object by the CRT initialiser table (unknown_cordmsg.cpp's object ends with <string>'s guard 0x85BF00, entry 793, this one with 0x85C5C0, entry 794); provisional name (D137)",
+ "description": "RECONSTRUCTED: CordStatsClass (client 0x85BF30-0x85C5E0) out of cordmsg.cpp; its own object by the CRT initialiser table (cordmsg.cpp's object ends with <string>'s guard 0x85BF00, entry 793, this one with 0x85C5C0, entry 794); provisional name (D137)",
  "expected": {},
  "in_tree": [
   "0x42B320",

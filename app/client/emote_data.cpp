@@ -326,7 +326,7 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	The four durations 0xB07598-0xB075A4 (2000, 3000, 2000, 1000 ms, each its own float: the client
 **	divides by them, fdiv, where a literal divisor compiles to a multiply) are this file's. The emote
 **	sounds it reads, 0xBA13D8 (wave, loop, roll, spin: two of each but the wave), are this object's copy
-**	of pktriggeremote.h's static EmoteSounds, after its EmoteNames 0xBA13BC (emote_data.h includes it;
+**	of pkemote.h's static EmoteSounds, after its EmoteNames 0xBA13BC (emote_data.h includes it;
 **	retail's .data has the 9 copies of both, binary.md 5.10).
 **	std::queue<EmoteType>'s implicit destructor 0x7E6570 follows its first user ~EmoteDataClass (a deque's own
 **	destructor would be a template member, emitted with the instances). The template instances after the file's functions:

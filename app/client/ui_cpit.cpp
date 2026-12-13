@@ -5,7 +5,7 @@
 #include "ui_scan.h"	// ScannerInterface (0x60D800): +0x88 is UIMFDClass's watched Object (ObjectWatchClass at +0x84)
 #include "client.h"
 #include "..\packets\pkaction.h"
-#include "..\packets\pkskillstringrq.h"
+#include "..\packets\pkrequestinfo.h"
 #include "..\packets\pkturn.h"
 #include "..\packets\pktilt.h"
 #include "..\packets\pkmove.h"
@@ -204,7 +204,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
 #include "viewbttn.h"	// ViewButton, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
 #include "ctrngadg.h"	// CockpitCameraGadgetClass (0x50A850, 0x50 bytes)
-
+#include "ui_avatar_dialog.h"	// AvatarDialogInterface (+0xE0, 0x551FB0)
 
 
 // 0x57D830
@@ -2008,9 +2008,9 @@ void CockpitInterface::Unknown_5845A0()
 	if (style) {
 		FontSys *font;
 		if (WarpButton->Is_Enabled()) {
-			(font = style.Peek())->Unknown2F4[2] = 1.0f;
+			(font = style.Peek())->ScaleRotationAlpha[2] = 1.0f;
 		} else {
-			(font = style.Peek())->Unknown2F4[2] = 0.5f;
+			(font = style.Peek())->ScaleRotationAlpha[2] = 0.5f;
 		}
 		font->Unknown4C5 = false;
 	}

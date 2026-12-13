@@ -272,8 +272,8 @@ inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }
 **	Passing a SecondsClass to the sum uses the conversion above (0x4FFA30). The client multiplies by 1000
 **	at 0x68C9C5 and adds both halves to Get_Time(). A DurationClass argument already has the right base.
 **
-**	Clamp_Int is the client's: MessageLinePacketClass's value constructor (0x89D760, pkmessageline's
+**	Clamp_Int is the client's: MessageLinePacketClass's value constructor (0x89D760, pkmsgline's
 **	object) inlines a clamp whose FAIL_IF ('t > INT_MAX') reports ..\shared\duration.h, line 205
-**	(A10, run 2026-11-26-night; it sat at the end of pkmessageline.cpp before). The lines after it
+**	(A10, run 2026-11-26-night; it sat at the end of pkmsgline.cpp before). The lines after it
 **	moved down; nothing below it uses __LINE__, and an includer's own __LINE__s don't depend on them.
 */

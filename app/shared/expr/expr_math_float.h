@@ -2,7 +2,7 @@
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\expr\expr_math_float.h (name assumed from
-**	expr_math_float.cpp, whose __FILE__ is 'e:\build\beta\G\app\shared\expr\expr_math_float.cpp')
+**	expr_math_float.cpp, whose __FILE__ is 'e:\build\beta\G\app\shared\expr\expr_math_float.cpp') PLACEMENT: provisional (D137): no string names the header.
 **
 **	Float expressions: Expr_Math_Float builds an evaluation tree from a source with the operator
 **	groups the flags select (as ExprMathParserFactoryClass::Create's), optionally listing the names

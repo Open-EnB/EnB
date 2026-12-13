@@ -16,7 +16,7 @@
 #define PKCHATSTREAM_H
 
 #include "pk.h"
-#include "pkmessagechatstream.h"
+#include "pkmsgchatstream.h"
 
 // opcode 94 (0x005E, AVATAR_EMOTE): vtable 0xB0A020, constructor 0x87E010, 0x24 bytes
 class ChatstreamPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed

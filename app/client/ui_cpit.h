@@ -64,7 +64,7 @@ class PowerDisplayClass;	// ui_power.h's power gauges (+0xD0, constructor 0x5DBF
 
 
 
-#include "ui_avatar_dialog.h"	// AvatarDialogInterface: what +0xE0 holds (0x1B4 bytes, constructor 0x551FB0; the incapacitance question)
+class AvatarDialogInterface;	// what +0xE0 holds (ui_avatar_dialog.h: 0x1B4 bytes, constructor 0x551FB0; the incapacitance question)
 
 
 

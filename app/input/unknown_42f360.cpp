@@ -12,7 +12,7 @@ InputUnknownAE71D0Class::InputUnknownAE71D0Class(unsigned short button, float th
 }
 
 // @0x42F3A0
-// NOT EXACT (0.49, attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT (attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 {
 	bool mine = (event->Key == Button);
@@ -137,3 +137,5 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 **	The event: Key against Button, Flags non-zero for the release, Unknown04 / Unknown08 the position and
 **	Unknown0C the time (unsigned arithmetic against ClickTime: jbe / jae).
 */
+KeyQueueClass *KeyboardHandlerClass::Queue;  // NAME 2 builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name
+KeyQueueClass *MouseHandlerClass::Queue;  // NAME 2 builder: the mouse handler's event queue; client 0xBDAAC8

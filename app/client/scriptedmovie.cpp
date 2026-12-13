@@ -3382,7 +3382,7 @@ bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
 
 
 
-#include "..\packets\pknamedecal.h"
+#include "..\packets\pkdecal.h"
 
 
 
