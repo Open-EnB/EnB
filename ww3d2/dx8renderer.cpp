@@ -73,8 +73,8 @@ static DynamicVectorClass<Vector3>				_TempVertexBuffer;
 static DynamicVectorClass<Vector3>				_TempNormalBuffer;
 
 static TextureCategoryList							texture_category_delete_list;
-static FVFCategoryList								fvf_category_container_delete_list;
 static MultiListClass<MeshModelClass>			_RegisteredMeshList;
+static FVFCategoryList								fvf_category_container_delete_list;
 
 
 // helper data structure
@@ -2165,3 +2165,6 @@ void DX8MeshRendererClass::Invalidate()
 // EnB: DX8MeshRendererClass::Init: from Zero Hour's dx8renderer.cpp (byte match)
 // EnB: Textures_Material_And_Shader_Booking_Struct::Add_Textures_Material_And_Shader: from Zero Hour's dx8renderer.cpp
 //       (byte match)
+// EnB: _RegisteredMeshList (2026-12-13): defined before fvf_category_container_delete_list, the two lines
+//       swapped: the client emits MultiListClass<MeshModelClass>'s ??_G 0x97B410 before
+//       MultiListClass<DX8FVFCategoryContainer>'s 0x97B450 (template instances follow class completion)
