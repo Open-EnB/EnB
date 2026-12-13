@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-45 entries in 38 files.
+42 entries in 36 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -38,9 +38,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_talkt.cpp:68` | `TalkTreeInterface::TalkTreeInterface` | marker | NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup) |
 | `app/client/unknown_62a7c0.cpp:43` | `ShieldGadgetClass::Set_Object` | marker | NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/client/unknown_62a7c0.cpp:99` | `ShieldGadgetClass::Set_Shield_Fill` | mention | NOT EXACT: 0x62AA20 (0x62ADE0 inlined with 0.0f; the client keeps the folded -0.29f in one float temporary, ours stores immediates; tried a local offset, a float-returning helper: both exact elsewhere, no change here). |
-| `app/client/unknown_7979a0.cpp:178` | `WarpCameraControllerClass::Unknown_7981B0` | marker | NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only) 0x7981B0 |
-| `app/client/unknown_7979a0.cpp:285` | `WarpCameraControllerClass::Unknown_7987F0` | mention | NOT EXACT (0x7981B0); WWMath::Sin / Cos, matrix * vector and member reloads follow the client (P2). 0x798570 and 0x7987F0 exact: Vector3::Scale(Vector3(1,2,2)) / (1,1.25,1.25) gives the client's matrix product order. |
-| `app/client/unknown_phoneme.cpp:201` | `Unknown_791310Class::Unknown_7917B0` | marker | NOT EXACT: shape, register (explain.py: 4 masked rows; behaviour the client's, FN 2026-12-04; First and Count loaded into the other registers; 6 index forms tried) |
 | `app/common/target_generator_summary.cpp:92` | `String_To_Value` | marker | NOT EXACT: register-only (res 13, was 23; value in ebx and found in value's slot; left: it in ebp vs edi, word hoisted before inner loop) |
 | `app/input/unknown_42f360.cpp:15` | `InputUnknownAE71D0Class::Handle_Event` | marker | NOT EXACT (0.49, attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/attrib_dir.cpp:690` | `AttributeInfo::Notify` | marker | NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /increment... |

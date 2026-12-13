@@ -54,7 +54,7 @@ static PhonemeGroupStruct PhonemeGroups[0x23] = {	// NAME 3 agree qwen+sonnet; w
 };
 
 // 0xBE8570: the groups by first letter a-z
-static struct { int First; int Count; } Unknown_BE8570[26];	// NAME 1 [Unknown_BE8570]: neutral (D10)
+static PersonalityClass::IndexEntryStruct Unknown_BE8570[26];	// NAME 1 neutral [Unknown_BE8570]: provisional (D10)
 
 // 0x7913B0
 static int __cdecl Compare_Phoneme_Groups(const void *a, const void *b)	// NAME 3 agree qwen+sonnet; was Unknown_7913B0: neutral (D10)
@@ -198,14 +198,15 @@ int Unknown_791310Class::Get_Phonemes(const char *text, int *phonemes, int max)
 }
 
 // 0x7917B0
-// NOT EXACT: shape, register (explain.py: 4 masked rows; behaviour the client's, FN 2026-12-04; First and Count loaded into the other registers; 6 index forms tried)
+
 int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, int *shapes)	// NAME 3 agree qwen+sonnet [original]: neutral; unused formal, pointer type inferred from client 0x791486 argument
 {
 	int letter = (char)tolower(*text) - 'a';
 	if (letter >= 0 && letter < 26) {
-		int count = Unknown_BE8570[letter].Count;
-		PhonemeGroupStruct *group = &PhonemeGroups[Unknown_BE8570[letter].First + count - 1];	// NAME 3 agree qwen+sonnet
-		for (int i = 0; i < Unknown_BE8570[letter].Count; i++, group--) {
+		int first = Unknown_BE8570[letter].First;	// NAME 2 builder: first group for the letter at 0x7917D8
+		PersonalityClass::IndexEntryStruct *index = &Unknown_BE8570[letter];	// NAME 2 builder: Count reloaded at 0x79181A
+		PhonemeGroupStruct *group = &PhonemeGroups[first + index->Count - 1];	// NAME 3 agree qwen+sonnet
+		for (int i = 0; i < index->Count; i++, group--) {
 			int len = strlen(group->Text);
 			if (strnicmp(text, group->Text, len) == 0) {
 				shapes[0] = group->Shapes[0];
