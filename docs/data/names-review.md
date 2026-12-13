@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14491 | 2923 |
+| 2 | one namer's description of what it is or does | 14499 | 2923 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16087 | 4161 |
 
 ## For review (score 3 and below)
@@ -3253,12 +3253,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Reticle08` | `app/client/gutter_radar.h:45` | neutral (D10) |
 | 1 | `Unknown13C` | `app/client/html/htmlview.cpp:1326` | untagged neutral name |
 | 1 | `Unknown138` | `app/client/html/htmlview.cpp:1327` | untagged neutral name |
-| 1 | `Get_Unknown13C` | `app/client/html/htmlview.cpp:1538` | untagged neutral name |
-| 1 | `Get_Unknown138` | `app/client/html/htmlview.cpp:1543` | untagged neutral name |
-| 1 | `x1` | `app/client/html/htmlview.cpp:1578` | neutral: parameter of HTMLViewer::Render_Line |
-| 1 | `y1` | `app/client/html/htmlview.cpp:1578` | neutral: parameter of HTMLViewer::Render_Line |
-| 1 | `x2` | `app/client/html/htmlview.cpp:1578` | neutral: parameter of HTMLViewer::Render_Line |
-| 1 | `y2` | `app/client/html/htmlview.cpp:1578` | neutral: parameter of HTMLViewer::Render_Line |
+| 1 | `Get_Unknown13C` | `app/client/html/htmlview.cpp:1542` | untagged neutral name |
+| 1 | `Get_Unknown138` | `app/client/html/htmlview.cpp:1547` | untagged neutral name |
+| 1 | `x1` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
+| 1 | `y1` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
+| 1 | `x2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
+| 1 | `y2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:14` | element of the view's +0x14 list |
 | 1 | `unknown` | `app/client/html/htmlview.h:38` | untagged neutral name |
 | 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:46` | untagged neutral name |
@@ -17933,8 +17933,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camera` | `app/client/enbscene.cpp:171` | builder: parameter of ENBSceneClass::Apply_Projectors |
 | 2 | `dynamic_it` | `app/client/enbscene.cpp:178` | builder |
 | 2 | `static_it` | `app/client/enbscene.cpp:185` | builder |
-| 2 | `params` | `app/client/enbscene.cpp:210` | builder |
-| 2 | `aabox_test` | `app/client/enbscene.cpp:218` | builder |
+| 2 | `x` | `app/client/enbscene.cpp:210` | builder |
+| 2 | `y` | `app/client/enbscene.cpp:211` | builder |
+| 2 | `params` | `app/client/enbscene.cpp:212` | builder |
+| 2 | `aabox_test` | `app/client/enbscene.cpp:220` | builder |
 | 2 | `camera` | `app/client/enbscene.h:35` | builder: parameter of Apply_Projectors |
 | 2 | `to` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
 | 2 | `from` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
@@ -18972,19 +18974,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `item` | `app/client/html/htmlview.cpp:1035` | builder |
 | 2 | `pad` | `app/client/html/htmlview.cpp:1040` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:1288` | builder |
-| 2 | `image` | `app/client/html/htmlview.cpp:1451` | builder |
-| 2 | `name` | `app/client/html/htmlview.cpp:1513` | builder: parameter of HTMLViewer::Find_Link_By_Name |
-| 2 | `link` | `app/client/html/htmlview.cpp:1513` | builder: parameter of HTMLViewer::Find_Link_By_Name |
-| 2 | `HTMLViewer::Find_Image` | `app/client/html/htmlview.cpp:1524` | builder |
-| 2 | `name` | `app/client/html/htmlview.cpp:1524` | builder: parameter of HTMLViewer::Find_Image |
-| 2 | `image` | `app/client/html/htmlview.cpp:1524` | builder: parameter of HTMLViewer::Find_Image |
-| 2 | `entry` | `app/client/html/htmlview.cpp:1527` | builder |
-| 2 | `clipx` | `app/client/html/htmlview.cpp:1578` | builder: parameter of HTMLViewer::Render_Line |
-| 2 | `clipy` | `app/client/html/htmlview.cpp:1578` | builder: parameter of HTMLViewer::Render_Line |
-| 2 | `clipw` | `app/client/html/htmlview.cpp:1578` | builder: parameter of HTMLViewer::Render_Line |
-| 2 | `cliph` | `app/client/html/htmlview.cpp:1578` | builder: parameter of HTMLViewer::Render_Line |
-| 2 | `color` | `app/client/html/htmlview.cpp:1578` | builder: parameter of HTMLViewer::Render_Line |
-| 2 | `alpha` | `app/client/html/htmlview.cpp:1578` | builder: parameter of HTMLViewer::Render_Line |
+| 2 | `top` | `app/client/html/htmlview.cpp:1374` | builder |
+| 2 | `line` | `app/client/html/htmlview.cpp:1377` | builder |
+| 2 | `draw_top` | `app/client/html/htmlview.cpp:1378` | builder |
+| 2 | `width` | `app/client/html/htmlview.cpp:1379` | builder |
+| 2 | `y` | `app/client/html/htmlview.cpp:1380` | builder |
+| 2 | `right` | `app/client/html/htmlview.cpp:1384` | builder |
+| 2 | `image` | `app/client/html/htmlview.cpp:1455` | builder |
+| 2 | `name` | `app/client/html/htmlview.cpp:1517` | builder: parameter of HTMLViewer::Find_Link_By_Name |
+| 2 | `link` | `app/client/html/htmlview.cpp:1517` | builder: parameter of HTMLViewer::Find_Link_By_Name |
+| 2 | `HTMLViewer::Find_Image` | `app/client/html/htmlview.cpp:1528` | builder |
+| 2 | `name` | `app/client/html/htmlview.cpp:1528` | builder: parameter of HTMLViewer::Find_Image |
+| 2 | `image` | `app/client/html/htmlview.cpp:1528` | builder: parameter of HTMLViewer::Find_Image |
+| 2 | `entry` | `app/client/html/htmlview.cpp:1531` | builder |
+| 2 | `clipx` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
+| 2 | `clipy` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
+| 2 | `clipw` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
+| 2 | `cliph` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
+| 2 | `color` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
+| 2 | `alpha` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
 | 2 | `Data` | `app/client/html/htmlview.h:16` | Add_Data appends to it and keeps it NUL-terminated |
 | 2 | `Name` | `app/client/html/htmlview.h:17` | 0x770860 compares it with its first argument |
 | 2 | `HtmlLinkStruct` | `app/client/html/htmlview.h:19` | builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data |
@@ -31816,10 +31824,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RowDepth` | `app/client/html/htmlview.cpp:457` | agree qwen+sonnet: 0xBE83F4, the same for <tr> |
 | 3 | `CellDepth` | `app/client/html/htmlview.cpp:458` | agree qwen+sonnet: 0xBE83F8, the same for <td> |
 | 3 | `Get_Value` | `app/client/html/htmlview.cpp:460` | agree qwen+sonnet |
-| 3 | `Alpha32` | `app/client/html/htmlview.cpp:1590` | agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products) |
-| 3 | `InvAlpha32` | `app/client/html/htmlview.cpp:1591` | agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first) |
-| 3 | `Alpha16` | `app/client/html/htmlview.cpp:1691` | agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF |
-| 3 | `InvAlpha16` | `app/client/html/htmlview.cpp:1692` | agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first) |
+| 3 | `Alpha32` | `app/client/html/htmlview.cpp:1594` | agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products) |
+| 3 | `InvAlpha32` | `app/client/html/htmlview.cpp:1595` | agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first) |
+| 3 | `Alpha16` | `app/client/html/htmlview.cpp:1695` | agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF |
+| 3 | `InvAlpha16` | `app/client/html/htmlview.cpp:1696` | agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first) |
 | 3 | `MimeType` | `app/client/html/htmlview.h:18` | agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte) |
 | 3 | `Update` | `app/client/html/htmlview.h:31` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
 | 3 | `Set_Surface` | `app/client/html/htmlview.h:32` | agree qwen+sonnet: Surf = surface, then Layout |
@@ -37035,8 +37043,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GuildRankNamesGuildPacket::Add_Rank_Name` | `app/packets/pkguildplayeronline.cpp:537` |
 | probable | `GuildRankNamesSectorPacket::Add_Rank_Name` | `app/packets/pkguildranknamesrequestclient.cpp:315` |
 | probable | `GutterDataClass::Update_Name` | `app/client/gutter_data.cpp:82` |
-| probable | `HTMLViewer::Find_Link_By_Name` | `app/client/html/htmlview.cpp:1513` |
-| probable | `HTMLViewer::Render_Line` | `app/client/html/htmlview.cpp:1578` |
+| probable | `HTMLViewer::Find_Link_By_Name` | `app/client/html/htmlview.cpp:1517` |
+| probable | `HTMLViewer::Render_Line` | `app/client/html/htmlview.cpp:1582` |
 | probable | `Handle_Chat_Command` | `app/client/chat_window_history.h:69` |
 | probable | `Handle_Command` | `app/client/sclient.h:53` |
 | probable | `Has_Ability` | `app/client/skill_ability_data_peek.h:35` |
