@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4940 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6007 | 25 |
-| 2 | one namer's description of what it is or does | 14114 | 2928 |
+| 2 | one namer's description of what it is or does | 14121 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16188 | 4190 |
 
 ## For review (score 3 and below)
@@ -2562,8 +2562,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7AAED0` | `app/client/galaxy_map_render.cpp:563` | untagged neutral name |
 | 1 | `Unknown_7A83D0` | `app/client/galaxy_map_render.cpp:720` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/galaxy_map_render.cpp:803` | untagged neutral name |
-| 1 | `Unknown_7A5400` | `app/client/galaxy_map_render.cpp:894` | untagged neutral name |
-| 1 | `Unknown_7A9500` | `app/client/galaxy_map_render.cpp:913` | untagged neutral name |
+| 1 | `Unknown_7A5400` | `app/client/galaxy_map_render.cpp:889` | untagged neutral name |
+| 1 | `Unknown_7A9500` | `app/client/galaxy_map_render.cpp:907` | untagged neutral name |
 | 1 | `Unknown_7AAB60` | `app/client/galaxy_map_render.cpp:955` | untagged neutral name |
 | 1 | `Unknown_7A97A0` | `app/client/galaxy_map_render.cpp:956` | untagged neutral name |
 | 1 | `Unknown_7ACEF0` | `app/client/galaxy_map_render.cpp:968` | untagged neutral name |
@@ -18553,9 +18553,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `data` | `app/client/galaxy_map_render.cpp:33` | builder: parameter of New_Item |
 | 2 | `New_Item` | `app/client/galaxy_map_render.cpp:34` | builder: as the other overloads |
 | 2 | `data` | `app/client/galaxy_map_render.cpp:34` | builder: parameter of New_Item |
-| 2 | `scene` | `app/client/galaxy_map_render.cpp:885` | builder: sector loop's scene reference |
-| 2 | `attached` | `app/client/galaxy_map_render.cpp:894` | builder |
-| 2 | `item` | `app/client/galaxy_map_render.cpp:909` | builder |
+| 2 | `data` | `app/client/galaxy_map_render.cpp:172` | builder: map data for this item |
+| 2 | `systems` | `app/client/galaxy_map_render.cpp:872` | builder: system iterator |
+| 2 | `render` | `app/client/galaxy_map_render.cpp:874` | builder: system render item |
+| 2 | `created` | `app/client/galaxy_map_render.cpp:875` | builder: true for a new system |
+| 2 | `sectors` | `app/client/galaxy_map_render.cpp:881` | builder: sector iterator |
+| 2 | `render` | `app/client/galaxy_map_render.cpp:883` | builder: sector render item |
+| 2 | `created` | `app/client/galaxy_map_render.cpp:884` | builder: true for a new sector |
+| 2 | `gates` | `app/client/galaxy_map_render.cpp:898` | builder: gate iterator |
+| 2 | `render` | `app/client/galaxy_map_render.cpp:900` | builder: gate render item |
+| 2 | `item` | `app/client/galaxy_map_render.cpp:903` | builder |
 | 2 | `GalaxyMapRenderLineClass::Peek_RObj` | `app/client/galaxy_map_render.cpp:1179` | builder: the base's |
 | 2 | `pos` | `app/client/galaxy_map_render.cpp:1410` | builder |
 | 2 | `robj` | `app/client/galaxy_map_render.cpp:1707` | builder: client virtual call at 0x7AD0B3 and the gate's line render object |
