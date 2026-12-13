@@ -78,7 +78,7 @@ bool StarmapDataClass::Remove_From_Scene()
 }
 
 // @0x7BE940
-RefCountPtr<RenderObjClass> StarmapDataClass::Get_RObj()
+RefCountPtr<RenderObjClass> StarmapDataClass::Get_RObj() const
 {
 	return(Mesh);
 }

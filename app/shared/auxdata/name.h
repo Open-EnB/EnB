@@ -33,7 +33,7 @@ public:
 	bool operator==(const AuxDataName &that) const;					// 0x4AD500
 	bool Contains(const AuxDataName &that) const;					// 0x4AD610 (fewer parts, all matching)  // NAME 5 thunk probable [that 2] ; was Is_Parent_Of
 	bool Is_Parent_Or_Same(const AuxDataName &that) const;			// 0x4AD6F0  // NAME 2: describes what it does (D38)
-	bool Match(const AuxDataName &that) const;					// 0x4AD7D0 (this name's parts against that's)  // NAME 5 thunk probable [that 2] ; was Match_Parts
+	private: bool Match(const AuxDataName &that) const; public:					// 0x4AD7D0 (this name's parts against that's)  // NAME 5 thunk probable [that 2] ; was Match_Parts
 	AuxDataName &Append(const AuxDataName &rhs);							// 0x4AD9F0 ("this.rhs")  // NAME 2: describes what it does
 	PermString Rest() const;											// 0x4ADBB0 (after the first dot, or "")  // NAME 5 thunk probable; was Get_Rest
 	PermString First() const;											// 0x4ADB80  // NAME 5 thunk probable; was Get_First

@@ -275,6 +275,7 @@ public:
 
 	virtual void Unknown_1C4(int arg) {}							// +0x1C4 0x4633A0  // NAME 1 [arg]: neutral
 	virtual int Class_ID(void) const { return(0x10001); }			// 0x4633C0  // NAME 5 thunk confirmed
+	RenderStateTrackerClass(const RenderStateTrackerClass &src) : RenderObjClass(src), RenderStateList(src.RenderStateList) {}	// in class, never called: the client emits the deleting destructor 0x4633E0 right after Class_ID, among the .pch's lagged header inlines, where an in-class constructor puts it  // NAME 2 builder [src 2]: the copy constructor
 	virtual bool Update_Animation();										// +0x1C8 0x460E80 (On_Frame_Update: the animation step)  // NAME 3 agree qwen+sonnet; was Unknown_1C8: neutral (D10)
 	virtual void Set_Current_State(RenderStateClass *state, RenderObjClass *robj);	// +0x1CC 0x460940 (the state switch)  // NAME 3 agree qwen+sonnet [state 1 neutral, robj 1 neutral]; was Unknown_1CC: neutral
 	virtual bool Unknown_1D0(RenderStateClass *state, const char *bone_path, RenderObjClass *robj, int arg2);	// +0x1D0 0x4609C0 (adds robj on a bone path; ret 0x10)  // NAME 1 neutral [state 2, bone_path 2, robj 2, arg2 1]: unknown_458710.cpp passes the bone state, this (state was int arg)

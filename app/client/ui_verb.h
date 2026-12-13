@@ -54,7 +54,7 @@ public:
 	ClientObjectClass *Get_Object() { return(Object); }	// NAME 2 builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type
 	UIVerbButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 3 agree qwen+sonnet: what it does
 	protected: void Add_Verb_Button(VerbEnum verb); public:						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable [verb 2] ; was Add_Verb
-	void Refresh_Verb(VerbEnum verb);					// 0x659710 (G_ASSERT 'vb')  // NAME 5 thunk probable [verb 2] ; was Update_Verb
+	private: void Refresh_Verb(VerbEnum verb); public:					// 0x659710 (G_ASSERT 'vb')  // NAME 5 thunk probable [verb 2] ; was Update_Verb
 	void Clear_Buttons();								// 0x659870  // NAME 3 agree qwen+sonnet: what it does
 
 	UIMeshClass *Mesh;							// +0x9C (the 0x60D8D0's +0x188)  // NAME 3 agree qwen+sonnet; was InterfaceMesh: ui_group.cpp's

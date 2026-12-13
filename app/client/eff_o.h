@@ -187,7 +187,7 @@ public:
 class SoundEffectClass : public UnaryEffectClass  // NAME 5 thunk confirmed; was TrackingUnaryEffectClass
 {
 public:
-	SoundEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E9230 (flag 0x80 set)  // NAME 1 [client .. cycle_time, SoundEffectClass 2, id 1, start_time 2, duration 2, cycle_time 2]: the base's
+	SoundEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E9230 (flag 0x80 set)  // NAME 1 [client .. cycle_time, SoundEffectClass 2, id 1, start_time 2, duration 2, cycle_time 2]: the base's
 	virtual Vector3 Unknown_08(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 1 neutral [position 2]: the base's
 };
 

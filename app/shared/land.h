@@ -197,10 +197,10 @@ protected:
 // NAME 2: after what they do (0x46C730, 0x46CAE0 (not rebuilt), 0x46D410, 0x46D6B0, 0x46D8B0, 0x46D880)
 	void							Prepare_Lighting(void);
 	void							Compute_Lighting(void);
-	void							Generate_Index_Buffers(int size);  // NAME 5 thunk probable; was Build_Index_Buffers
+	private: void							Generate_Index_Buffers(int size); protected:  // NAME 5 thunk probable; was Build_Index_Buffers
 	void							Apply_Colors(void);		// NAME 2: the lit rectangle times the colour map, plus +0x1214 when there is one (0x46D410)
-	void							Upload_Lightmap(Vector2i &min, Vector2i &max);
-	void							Swap_Textures(void);  // NAME 5 thunk probable; was Swap_Lightmaps
+	private: void							Upload_Lightmap(Vector2i &min, Vector2i &max); protected:  // NAME 5 thunk probable [min 2, max 2]
+	private: void							Swap_Textures(void); protected:  // NAME 5 thunk probable; was Swap_Lightmaps
 // NAME 2: limits the patches' levels outwards from the camera's patch, one level per patch (0x46AA40, called by Update_Patches 0x46B3C0)
 	void							Limit_Levels(int x, int y);
 // NAME 2: the height map's horizon tables (+0x1E4..+0x1F8, the normals +0x1FC) in a .pld beside the .pgm (0x46EB60, 0x46ECF0), computed from the ini (0x46E670, not rebuilt)
@@ -219,7 +219,7 @@ protected:
 	void							Compute_Sky_Light(unsigned char *red, unsigned char *green, unsigned char *blue, unsigned char *horizons, unsigned char normal, const Vector3 &color);	// NAME 3 agree qwen+sonnet; was Unknown_472F80
 // NAME 2: the index of the table normal nearest n (0x46F0A0) and the colour map's colour of a grid vertex (0x470EF0): both inlined
 // by their callers (0x46F120, 0x470F80); the out-of-line copies are unreferenced
-	unsigned char					Quantize_Normal(const Vector3 &n);  // NAME 5 thunk probable [n 1] ; was Nearest_Normal
+	private: unsigned char					Quantize_Normal(const Vector3 &n); protected:  // NAME 5 thunk probable [n 1] ; was Nearest_Normal
 	void							Get_Vertex_Color(unsigned int x, unsigned int y, Vector3 &color);
 // NAME 1: unknown; one height-field row each into Unknown_473290's buffers, with VScale / Spacing (0x4733C0: 4 bytes a vertex, 0x473780 and 0x473BC0: 3)
 	void							Unknown_4733C0(int row, float ratio, unsigned short *out);

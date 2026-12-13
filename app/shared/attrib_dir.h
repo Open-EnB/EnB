@@ -137,7 +137,7 @@ public:
 	bool Detach_Update(AttributeInfo *dst);									// 0x4D6D10  // NAME 2: as AttributeDirectory's
 	void Apply_Mod(AttribModClass *mod);										// 0x4D6DF0
 	float Get_Base();																	// 0x4D6F70  // NAME 2: as AttributeDirectory's
-	float Compute_Value();																// 0x4D6FC0  // NAME 5 thunk probable; was Calculate
+	private: float Compute_Value(); public:																// 0x4D6FC0  // NAME 5 thunk probable; was Calculate
 	int Recalculate();																// 0x4D7060  // NAME 2: as AttributeDirectory's
 	void Notify();																		// 0x4D71D0  // NAME 2: what it does
 	int Update_Value();																// inline: Compute_Value, Notify when it changed  // NAME 2: what it does

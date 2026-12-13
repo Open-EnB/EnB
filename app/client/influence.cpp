@@ -15,7 +15,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 
-Unknown86CRecordClass::Unknown86CRecordClass(ClientClass *client, unsigned id) :
+InfluenceRegionClass::InfluenceRegionClass(ClientClass *client, unsigned id) :	// NAME 2 builder
 	Client(client),
 	ID(id)
 {
@@ -34,13 +34,13 @@ Unknown86CRecordClass::Unknown86CRecordClass(ClientClass *client, unsigned id) :
 
 
 
-Unknown86CRecordClass::~Unknown86CRecordClass()
+InfluenceRegionClass::~InfluenceRegionClass()
 {
 }
 
 
 UnknownObjectInfluenceClass::UnknownObjectInfluenceClass(ClientClass *client, unsigned id) :
-	Unknown86CRecordClass(client, id),
+	InfluenceRegionClass(client, id),
 	Object(NULL),
 	ObjectNode(NULL),
 	Sphere(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
@@ -415,9 +415,9 @@ bool NebulaInfluenceClass::Unknown_08(const Vector3 &position)
 **
 **	The client's object (0x7E81B0-0x7E9B20, __FILE__ 'e:\build\beta\G\app\Client\influence.cpp',
 **	asserts on lines 203, 217, 221, 281 and 354): the base of ClientClass's third list (client.h's
-**	Unknown86CRecordClass, vtable 0xB07730), the influence that follows an object (vtable 0xB07748),
+**	InfluenceRegionClass, vtable 0xB07730), the influence that follows an object (vtable 0xB07748),
 **	the nebula (vtable 0xB07778) with its rooms (vtable 0xB0776C) in a TypedAABTreeCullSystemClass
-**	(vtable 0xB0779C), then the template copies this object emits: HashNodeClass<Unknown86CRecordClass *>
+**	(vtable 0xB0779C), then the template copies this object emits: HashNodeClass<InfluenceRegionClass *>
 **	0x7E9940 / 0x7E99D0 / 0x7E9A00, DataNode<UnknownAF0DD0Class *> 0x7E9910, the tree's Add_Object /
 **	Remove_Object 0x7E9980 / 0x7E99B0 and ProxyClass's destructors 0x7E9A50 / 0x7E9AD0 (collect.h).
 **	The base's slot +0x08 and UnknownAF0DD0Class's slot +0x04 are the client's pure-virtual function

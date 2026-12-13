@@ -67,9 +67,9 @@ public:
 	virtual bool Is_Dead();												// +0x20 0x82D390
 	virtual bool Get_Stats(float *out_rate, float *in_rate, float *round_trip, float *window, float *in_flight, float *quality, int *idle);	// +0x2C 0x82D060
 
-	bool Connect_Nonblocking();													// 0x82D240: one step of the handshake  // NAME 5 thunk probable; was Try_Connect
+	private: bool Connect_Nonblocking(); public:													// 0x82D240: one step of the handshake  // NAME 5 thunk probable; was Try_Connect
 	// The send core: Buffer's message (len bytes) on the channel channel names (0x82D420).
-	bool Send(int len, int channel, int priority, bool reliable, bool close);  // NAME 5 thunk probable [len 2, channel 2, priority 2, reliable 2, close 2] ; was Send_Data
+	private: bool Send(int len, int channel, int priority, bool reliable, bool close); public:  // NAME 5 thunk probable [len 2, channel 2, priority 2, reliable 2, close 2] ; was Send_Data
 	void Open_Fixed_Channel(int channel);								// 0x82D8C0 (channel -2 .. -15)  // NAME 3 agree qwen+sonnet: what it does
 	bool Is_Fixed_Channel(unsigned int channel);						// 0x82D940: the default or one of the 16  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_82DCB0();											// 0x82DCB0: no caller (Name = "unknown")  // NAME 1 [Unknown_82DCB0]: no caller, no string

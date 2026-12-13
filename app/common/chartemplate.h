@@ -38,7 +38,7 @@ public:
 	static void Shutdown();							// 0x82F740  // NAME 3 agree qwen+sonnet: frees the templates with the last reference
 	static CharTemplateClass *Get_Template(int index);	// 0x82FF90  // NAME 3 agree qwen+sonnet: what it returns
 	static CharTemplateClass *First();			// 0x830000  // NAME 5 thunk probable; was Get_First
-	CharTemplateClass *Next() const;			// 0x830040  // NAME 5 thunk probable; was Get_Next
+	CharTemplateClass *Next();			// 0x830040  // NAME 5 thunk probable; was Get_Next
 	void Get_Reputation(std::hash_map<std::string, unsigned int> &reputation) const;	// 0x82FD40  // NAME 2: copies Reputation
 
 	const char *Name;								// +0x00: 0xBA8A08's entry  // NAME 2: what it holds

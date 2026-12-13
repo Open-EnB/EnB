@@ -5,7 +5,7 @@
 #include "settings_store.h"
 
 // @0x7C96F0
-STDMETHODIMP GameDispatchClass::get_AudioInfo(BSTR *pVal)	// NAME 5 string [pVal 5 string]: client TYPELIB 1 (was Unknown_0C)
+STDMETHODIMP GameDispatch::get_AudioInfo(BSTR *pVal)	// NAME 5 string [pVal 5 string]: client TYPELIB 1 (was Unknown_0C)
 {
 	CComBSTR value(Unknown_7CA2D0()->Get_Dispatch_Text());
 	*pVal = value.Copy();
@@ -19,6 +19,6 @@ STDMETHODIMP GameDispatchClass::get_AudioInfo(BSTR *pVal)	// NAME 5 string [pVal
 **	(settings_store.cpp, from 0x7C97B0): this one function and <string>'s guarded initialiser 0x7C9780, which closes
 **	every object that includes <string>. The store's accessor 0x7CA2D0 and 0x7CB4E0 are calls here (in the store's
 **	own file VC6 would expand them), so the method is not in the store's file: the class (tsk_game.h's
-**	GameDispatchClass, an ATL object in the client) had its own source file for its one out-of-line method; its
+**	GameDispatch, an ATL object in the client) had its own source file for its one out-of-line method; its
 **	inline members are COMDATs in the store's object. ATL's CComBSTR(LPCSTR) and Copy() are inline in it.
 */

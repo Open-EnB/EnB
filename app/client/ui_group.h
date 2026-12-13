@@ -115,7 +115,7 @@ public:
 	void Unknown_597820(unsigned id);					// 0x597820 (a ClientGroupEvent of true)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
 	void Unknown_5978A0(unsigned id);					// 0x5978A0 (the same)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
 	protected: void Emit_Group_Event(unsigned id, bool value); public:		// 0x597920: a ClientGroupEvent for the object (FAIL_IF '!client', line 1594)	// NAME 5 thunk probable [id 3 agree, value 3 agree]; was Unknown_597920
-	bool Is_Group_Leader();								// 0x597B00: GroupInfo's +0x120 (FAIL_IFs '!client', '!sclient')	// NAME 5 thunk probable; was Unknown_597B00
+	private: bool Is_Group_Leader(); public:								// 0x597B00: GroupInfo's +0x120 (FAIL_IFs '!client', '!sclient')	// NAME 5 thunk probable; was Unknown_597B00
 	void Unknown_597B70(bool value);					// 0x597B70: SpaceClientClass +0x13C0  // NAME 3 agree qwen+sonnet [value]: neutral
 	void Unknown_597D10();								// 0x597D10 (FAIL_IF '!SymbolChatUI' on +0xAC)
 	void Set_Formation_Buttons_Visible(bool value);						// 0x597E40  // NAME 3 agree qwen+sonnet [value 3 agree]; was Unknown_597E40: stored in +0xF0 (false while +0xF1)

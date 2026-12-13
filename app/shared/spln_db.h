@@ -108,7 +108,7 @@ public:
 // NAME 2: writes the database to database_filename, or Filename (0x484D00)
 	bool						Save(const char *database_filename);
 // NAME 2: loads Filename again (0x487900, assert 'database_filename'; the mailslot's reload)
-	bool						Refresh_Database(void);  // NAME 5 thunk probable; was Reload
+	protected: bool						Refresh_Database(void); public:  // NAME 5 thunk probable; was Reload
 	bool						Has_Splines(void) const		{ return HasSplines; }
 	int						Get_Count(void)				{ return Entries.Num_Records(); }
 

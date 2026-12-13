@@ -33,10 +33,10 @@ public:
 
 	CameraManagerClass(SpaceClientClass *client);				// 0x798D20	// NAME 3 agree qwen+sonnet
 	~CameraManagerClass();								// 0x799220
-	void Do_Dock();								// 0x7992F0 (ACTION 7 for SpaceClientClass +0x13AC)  // NAME 5 thunk probable; was Unknown_7992F0
+	protected: void Do_Dock(); public:								// 0x7992F0 (ACTION 7 for SpaceClientClass +0x13AC)  // NAME 5 thunk probable; was Unknown_7992F0
 	void Unknown_7993E0();								// 0x7993E0 (ACTION 19 for SpaceClientClass +0x13BC)
 	void Unknown_7994D0();								// 0x7994D0 (ACTION 8 for SpaceClientClass +0x13B8)
-	void Do_Takeoff();								// 0x799590 (ACTION 27 for the avatar)  // NAME 5 thunk probable; was Unknown_799590
+	protected: void Do_Takeoff(); public:								// 0x799590 (ACTION 27 for the avatar)  // NAME 5 thunk probable; was Unknown_799590
 	void Unknown_799610(const Vector3 &pos, const Quaternion &rot);	// 0x799610 (eases Position / Orientation toward them)  // NAME 1 [pos, rot]: what they are
 	void Unknown_7998B0(int id);						// 0x7998B0 (pulls the camera in front of the object whose ID the controller gave)  // NAME 1 [id]: Find_Object's
 	bool Unknown_799DA0(int *new_state, int state);		// 0x799DA0  // NAME 3 agree qwen+sonnet [state, new_state]: its FAIL_IF / neutral

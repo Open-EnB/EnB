@@ -53,7 +53,7 @@ public:
 	protected: static SignalMap &Get_Signal_Map(); friend class SlotDataInterface; friend class GadgetInvSlider; public:	// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 5 thunk probable; was Unknown_6A7AB0
 
 	SpaceClientClass *Get_Client() { return(Client); }					// NAME 3 agree qwen+sonnet: skill_data.cpp's FAIL_IF
-	AuxDataClass *Peek_Aux_Data() { return(AuxData); }	// NAME 2 builder: skill_data.cpp's FAIL_IF
+	AuxDataClass *Peek_Aux_Data() const { return(AuxData); }	// NAME 2 builder: skill_data.cpp's FAIL_IF
 
 	SpaceClientClass *Client;													// +0x20  // NAME 3 agree qwen+sonnet: Get_Client()
 	AuxDataClass *AuxData;									// +0x24  // NAME 2 builder: Peek_Aux_Data()

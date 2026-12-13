@@ -41,7 +41,7 @@ public:
 	void Set_Current_Gadget(GadgetClass *gadget);			// 0x6AB930 (the gadget under the pointer changed; the destructor passes NULL)  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_6AB930: what 0x6AB5B0 passes
 	void Hide_Window();								// 0x6ABC10 (the window hidden; inline, in 0x6AB5B0 / 0x6AB930)	// NAME 3 agree qwen+sonnet; was Unknown_6ABC10
 	void Show_Window();								// 0x6ABC60 (the window shown: the text split into Lines, FAIL_IF 'lines > MAX_LINES')	// NAME 3 agree qwen+sonnet; was Unknown_6ABC60
-	void Update_Position();								// 0x6ABE90 (the window placed: at the pointer, or under the gadget's box)  // NAME 5 thunk probable; was Unknown_6ABE90
+	protected: void Update_Position(); public:								// 0x6ABE90 (the window placed: at the pointer, or under the gadget's box)  // NAME 5 thunk probable; was Unknown_6ABE90
 
 	UIViewClass *View;									// +0x00  // NAME 3 agree qwen+sonnet: what the constructor stores
 	GadgetClass *CurGadget;								// +0x04 (0x6AB8F0's assert 'CurGadget != gadget')

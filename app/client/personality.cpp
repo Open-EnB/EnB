@@ -35,7 +35,7 @@ void PersonalityClass::Unknown_78F9F0()
 }
 
 // 0x78FBB0
-int PersonalityClass::Get_Mood(const char *name)  // NAME 5 thunk probable [name 2]
+int PersonalityClass::Get_Mood(const char *name) const  // NAME 5 thunk probable [name 2]
 {
 	for (int i = 0; i < 4; i++) {
 		if (_stricmp(name, Moods[i].MoodName) == 0) {

@@ -1,0 +1,34 @@
+HYPOTHESIS = ('FA10 (0x59FE30) b: the unsigned flags local (client xor ebx / mov bx, FX5 / AN2) crossed with named-local parity '
+              '(game_id / inventory / gadget shadow present or not) and the goto / return-order forms of batch a')
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'InventoryInterface::Unknown_98'
+ADDRESS = 0x59FE30
+DOWN = "\tbool down = event->Flags >> 12 & 1;"
+UF = "\tunsigned flags = event->Flags; bool down = flags >> 12 & 1;"
+UF2 = "\tunsigned flags = event->Flags;\n\tbool down = flags >> 12 & 1;"
+TAIL = "\tif (down) {\n\t\tTry_Drop(slot_gadget);\n\n\n\t} else {\n\t\tUnknown_5A05B0(slot_gadget, event, button);\n\t}\n\treturn(false);\n}\n"
+GDN = "\tif (down) goto dn;\n\tUnknown_5A05B0(slot_gadget, event, button);\n\treturn(false);\ndn:\n\tTry_Drop(slot_gadget);\n\treturn(false);\n}\n"
+REACH = "\tif (down) {\n\t\tTry_Drop(slot_gadget);\n\t\treturn(false);\n\t}\n\tUnknown_5A05B0(slot_gadget, event, button);\n\treturn(false);\n}\n"
+SEND = "unsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));"
+SEND_G = "unsigned game_id = Client->ShipID; Client->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));"
+SEND_I = "int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, inventory, slot));"
+SEND_0 = "Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));"
+SH = ("\t\tSlotDataGadget *gadget = slot_gadget;", "\t\tSlotDataGadget *gadget = slot_gadget;"), 
+NOSH = [("\t\tSlotDataGadget *gadget = slot_gadget;", "\t\t"), ("FAIL_IF(!gadget->As_SlotDataShortcutGadget())", "FAIL_IF(!slot_gadget->As_SlotDataShortcutGadget())")]
+U = [(DOWN, UF)]
+FORMS = {
+    'u': U,
+    'u2': [(DOWN, UF2)],
+    'u_g': U + [(SEND, SEND_G)],
+    'u_i': U + [(SEND, SEND_I)],
+    'u_0': U + [(SEND, SEND_0)],
+    'u_nosh': U + NOSH,
+    'u_nosh_g': U + NOSH + [(SEND, SEND_G)],
+    'u_nosh_i': U + NOSH + [(SEND, SEND_I)],
+    'u_nosh_0': U + NOSH + [(SEND, SEND_0)],
+    'u_gdn': U + [(TAIL, GDN)],
+    'u_reach': U + [(TAIL, REACH)],
+    'u_nosh_gdn': U + NOSH + [(TAIL, GDN)],
+    'u_nosh_0_gdn': U + NOSH + [(SEND, SEND_0), (TAIL, GDN)],
+    'u_0_gdn': U + [(SEND, SEND_0), (TAIL, GDN)],
+}

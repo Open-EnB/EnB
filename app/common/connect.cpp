@@ -408,8 +408,8 @@ INIClass &NetworkINIClass::Get_Network_INI()
 
 
 
-// ForwardingConnectionClass (vtable 0xB08590): every slot passes to the wrapped connection
-VirtualPacketClass *ForwardingConnectionClass::Receive_Packet()
+// ConnectionAdapter (vtable 0xB08590): every slot passes to the wrapped connection
+VirtualPacketClass *ConnectionAdapter::Receive_Packet()
 {
 	if (Connection == 0) return(0);
 	VirtualPacketClass *packet = Connection->Receive_Packet();  // NAME 2 builder
@@ -417,7 +417,7 @@ VirtualPacketClass *ForwardingConnectionClass::Receive_Packet()
 	return(packet);
 }
 
-bool ForwardingConnectionClass::Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g)
+bool ConnectionAdapter::Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g)	// NAME 2 builder [a 2, b 2, c 2, d 2, e 2, f 2, g 2]
 {
 	if (Connection == 0) return(false);
 	return(Connection->Get_Stats(a, b, c, d, e, f, g));
@@ -425,7 +425,7 @@ bool ForwardingConnectionClass::Get_Stats(float *a, float *b, float *c, float *d
 
 // BufferedConnectionClass (vtable 0xB0854C)
 BufferedConnectionClass::BufferedConnectionClass(ConnectionClass *connection) :
-	ForwardingConnectionClass(connection),
+	ConnectionAdapter(connection),
 	Last_Packet(0)
 {
 }
@@ -441,7 +441,7 @@ BufferedConnectionClass::BufferedConnectionClass(ConnectionClass *connection) :
 
 
 
-// ~ForwardingConnectionClass 0x821E40 is inline in connect.h (P1)
+// ~ConnectionAdapter 0x821E40 is inline in connect.h (P1)
 
 
 
@@ -458,7 +458,7 @@ BufferedConnectionClass::~BufferedConnectionClass()
 VirtualPacketClass *BufferedConnectionClass::Peek_Packet()
 {
 	if (Last_Packet != 0) return(Last_Packet);
-	Last_Packet = ForwardingConnectionClass::Receive_Packet();
+	Last_Packet = ConnectionAdapter::Receive_Packet();
 	return(Last_Packet);
 
 }
@@ -474,7 +474,7 @@ VirtualPacketClass *BufferedConnectionClass::Receive_Packet()
 
 bool BufferedConnectionClass::Is_Dead()
 {
-	return(Last_Packet == 0 && ForwardingConnectionClass::Is_Dead());
+	return(Last_Packet == 0 && ConnectionAdapter::Is_Dead());
 }
 
 

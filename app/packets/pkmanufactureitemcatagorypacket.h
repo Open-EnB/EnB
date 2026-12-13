@@ -18,7 +18,7 @@
 #include "pk.h"
 #include "..\shared\strconv_lib.h"
 
-#include "..\common\manufacturing_defs.h"	// Value_To_String(UnknownB013ECEnum) 0x845910, the mode's name
+#include "..\common\manufacturing_defs.h"	// Value_To_String(ManufacturingModeEnum) 0x845910, the mode's name
 
 // opcode 121 (0x0079, MANUFACTURE_ITEM_CATAGORY): vtable 0xB0B104, constructor 0x89B3C0, 0x14 bytes
 class ManufactureSetModePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was ManufactureItemCatagoryPacketClass
@@ -32,7 +32,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89B550  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int player;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'player='
-	int Mode;	// +0x10 (network order; UnknownB013ECEnum, manufacturing_defs.h)  // NAME 2 gen: the client's Print text 'Mode = '
+	int Mode;	// +0x10 (network order; ManufacturingModeEnum, manufacturing_defs.h)  // NAME 2 gen: the client's Print text 'Mode = '
 };
 
 // opcode 122 (0x007A, MANUFACTURE_ITEM_CATAGORY): vtable 0xB0B134, constructor 0x89B620, 0x14 bytes

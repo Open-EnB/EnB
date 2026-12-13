@@ -30,7 +30,7 @@ public:
 	bool Unread(int len);						// 0x830EF0: the last len bytes read are back in front  // NAME 3 agree qwen+sonnet: what it does
 	int Get_Contiguous_Used() const;			// 0x830F60: the used bytes from ReadPtr before the wrap (no caller)  // NAME 2: what it returns
 	int Get_Contiguous_Free() const;			// 0x830F90: the free bytes from WritePtr before the wrap (no caller)  // NAME 2: what it returns
-	char *Get_Pointer(int offset, int *len);			// 0x830FD0: the byte offset bytes past ReadPtr and the contiguous run there (no caller)  // NAME 5 thunk probable [offset 2, len 2] ; was Peek
+	private: char *Get_Pointer(int offset, int *len); public:			// 0x830FD0: the byte offset bytes past ReadPtr and the contiguous run there (no caller)  // NAME 5 thunk probable [offset 2, len 2] ; was Peek
 	bool Is_Valid() const;						// 0x831060: the pointers agree with BytesUsed (no caller)  // NAME 2: what it checks
 	void Debug_Dump(const char *title, int row);		// 0x8310D0: the state and contents to the console at row (no caller)  // NAME 5 thunk probable [title 2, row 2] ; was Dump
 

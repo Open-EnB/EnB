@@ -52,9 +52,9 @@ public:
 	virtual void Unknown_B0();							// +0xB0 0x62ED40 (every button's slot from UnknownA8 on)
 	virtual void Unknown_B4(int slot, int index);		// +0xB4 0x62EB90 (FAIL_IF '!gadget' l.565: one button's slot and tooltip)  // NAME 1 [slot, index]: neutral
 	virtual void Set_Buttons_Enabled(bool arg);					// +0xB8 0x62EE10 (FAIL_IF '!gadget' l.655: every button's +0xA8)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_B8: neutral
-	virtual void Remove_Buttons();							// +0xBC 0x62EEA0 (the buttons destroyed)  // NAME 5 thunk probable; was Unknown_BC
+	protected: virtual void Remove_Buttons(); public:							// +0xBC 0x62EEA0 (the buttons destroyed)  // NAME 5 thunk probable; was Unknown_BC
 	virtual bool Unknown_C0(RefCountPtr<RenderObjClass> &robj, const char *format, int count);	// +0xC0 0x62F260 (+0xC4's)  // NAME 1 [robj, format, count]: neutral
-	virtual bool Create_Buttons(RenderObjClass *robj, const char *format, int count);	// +0xC4 0x62F190 (FAIL_IF '!bttn' l.761: a button for each named sub-object)  // NAME 5 thunk probable [robj 1 neutral, format 1 neutral, count 1 neutral]; was Create_Slots
+	protected: virtual bool Create_Buttons(RenderObjClass *robj, const char *format, int count); public:	// +0xC4 0x62F190 (FAIL_IF '!bttn' l.761: a button for each named sub-object)  // NAME 5 thunk probable [robj 1 neutral, format 1 neutral, count 1 neutral]; was Create_Slots
 	virtual void Highlight_Selected();							// +0xC8 0x62F300 (the selection's highlight; the trade window calls it after setting +0xB4 to -1)  // NAME 5 thunk probable; was Unknown_C8
 	virtual void Unknown_CC();							// +0xCC 0x62E580 (the slots changed: from the top)
 	virtual void Unknown_D0();							// +0xD0 0x62E5B0 (+0xB8(false))

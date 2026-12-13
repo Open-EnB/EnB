@@ -44,9 +44,9 @@ public:
 	virtual int Get_Speech_Delay() const { return(SpeechDelay); }	// +0x18 0x78F7B0  // NAME 5 thunk confirmed
 	protected: virtual int Get_Blink_Delay() { return(BlinkDelay); } friend class AvatarClass; public:		// +0x1C 0x78F7D0  // NAME 5 thunk confirmed
 	virtual int Get_Fidget_Delay() const { return(FidgetDelay); }	// +0x20 0x78F7F0  // NAME 5 thunk confirmed
-	virtual int Get_Num_Moods() { return(4); }				// +0x24 0x78F810  // NAME 5 thunk probable; was Get_Mood_Count
-	virtual int Get_Mood(const char *name);				// +0x28 0x78FBB0 (-1: none)  // NAME 5 thunk probable [name 2] ; was Get_Mood_Number
-	virtual int Get_Num_Body_Anims() { return(BAnimCount); }		// +0x2C 0x78F830  // NAME 5 thunk probable; was Get_BAnim_Count
+	virtual int Get_Num_Moods() const { return(4); }				// +0x24 0x78F810  // NAME 5 thunk probable; was Get_Mood_Count
+	virtual int Get_Mood(const char *name) const;				// +0x28 0x78FBB0 (-1: none)  // NAME 5 thunk probable [name 2] ; was Get_Mood_Number
+	virtual int Get_Num_Body_Anims() const { return(BAnimCount); }		// +0x2C 0x78F830  // NAME 5 thunk probable; was Get_BAnim_Count
 	virtual BAnimStruct *Find_BAnim(const char *tag);			// +0x30 0x78FC20  // NAME 2: what it does
 	void Unknown_7901C0();							// 0x7901C0: sort and index the body animations  // NAME 1: neutral (D10)
 

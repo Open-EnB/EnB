@@ -30,9 +30,9 @@ public:
 	virtual bool Unknown_20();										// +0x20 0x6A4F40
 	virtual void Clear_Data();										// +0x24 0x6A4EA0	// NAME 5 thunk confirmed; was Unknown_24
 
-	int Get_Skill_Points();											// 0x6A47E0  // NAME 3 agree qwen+sonnet: the client's field name 'RPGInfo.SkillPoints'
+	int Get_Skill_Points() const;											// 0x6A47E0  // NAME 3 agree qwen+sonnet: the client's field name 'RPGInfo.SkillPoints'
 	int Get_Skill_Powerup_Start();								// 0x6A48C0  // NAME 2: the client's field name 'RPGInfo.SkillPowerupStart'
-	int Get_Powerup_End();									// 0x6A4A00  // NAME 5 thunk probable; was Get_Skill_Powerup_End
+	int Get_Powerup_End() const;									// 0x6A4A00  // NAME 5 thunk probable; was Get_Skill_Powerup_End
 	int Get_Skill_Powerup_Ability_Number();					// 0x6A4B40  // NAME 3 agree qwen+sonnet: the client's field name 'RPGInfo.SkillPowerupAbilityNumber'
 	int Get_Level(int skill) { return(Skills.Level(skill)); }	// (inline: skill_render.cpp's 0x6A6EC0 / 0x6A7150 call 0x6A54B0 with `add ecx, 0x50` after the argument)  // NAME 2 builder [skill 1 neutral]: what it forwards to
 	float Unknown_6A4C20();											// how far the powerup has run, 0 to 1  // NAME 1: neutral (D10)

@@ -33,7 +33,7 @@ public:
 	virtual void Update_Render();							// +0x60 0x651510 (every frame: the credits, the box's answer, the buttons)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x651830 (G_ASSERT 'false' l.466: the buttons' keys)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual void Unknown_B0();							// +0xB0 0x6538E0 (every button's slot from UnknownA8 on, through +0x17C)  // NAME 1 neutral
-	virtual void Highlight_Selected();							// +0xC8 0x651DB0 (the selection's highlight: +0x108's textures)  // NAME 1 neutral
+	protected: virtual void Highlight_Selected(); public:							// +0xC8 0x651DB0 (the selection's highlight: +0x108's textures)  // NAME 1 neutral
 	virtual void Unknown_CC();							// +0xCC 0x651C30 (the categories again, then the base's)  // NAME 1 neutral
 	virtual void Unknown_D0();							// +0xD0 0x651D10 (the categories again, then the base's +0xCC)  // NAME 1 neutral
 	bool Update_Categories();								// 0x651EC0 (the categories from the inventory's item types; inline in 0x651C30 / 0x651D10)	// NAME 3 agree qwen+sonnet; was Unknown_651EC0

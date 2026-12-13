@@ -40,7 +40,7 @@ class SimpleSceneClass;
 class SceneClass;
 class CameraClass;
 struct PIPSceneStruct;
-class InterfaceRenderClass;
+// InterfaceRenderClass: InterfaceStaticSortListClass's (nested, the thunk order)
 
 __STL_BEGIN_NAMESPACE
 __STL_TEMPLATE_NULL struct hash<SimpleSceneClass *> {  // the key's address (as co_data.h's)
@@ -52,7 +52,7 @@ __STL_END_NAMESPACE
 // ahead of InterfaceRenderClass's destructor 0x6DAD10 and its PIPScenes vector (0x6DD0F0, 0x6DDC70)
 class InterfaceStaticSortListClass : public StaticSortListClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\interface_static_sort_list.cpp
 {
-public:
+public: class InterfaceRenderClass;
 	typedef std::hash_map<InterfaceMemberClass *, RefCountPtr<InterfaceRenderClass> > InterfaceMapType;	// NAME 3 agree qwen+sonnet: neutral
 	typedef std::hash_map<RenderObjClass *, RefCountPtr<InterfaceRenderClass> > RenderObjMapType;	// NAME 3 agree qwen+sonnet: neutral
 	typedef std::hash_map<SimpleSceneClass *, PIPSceneStruct *> PIPSceneMapType;					// NAME 3 agree qwen+sonnet: neutral
@@ -86,38 +86,38 @@ public:
 	RefCountPtr<InterfaceRenderClass> LastInterface;		// +0x54  // NAME 5 assert: interface_static_sort_list.cpp l.237
 	PIPSceneMapType PIPScenes;								// +0x58  // NAME 2: the asserts'
 	float PIPPolyBudget;									// +0x70  // NAME 5 assert: interface_static_sort_list.cpp l.214
-};
-
-// One interface's sort list (the asserts' 'ui_render'; 0x34C bytes)
-class InterfaceRenderClass : public DefaultStaticSortListClass, public RefCountClass  // NAME 2: the asserts' ui_render
-{
 public:
-	InterfaceRenderClass(InterfaceMemberClass *ui, int index) :	// inline (0x6DA930, 0x6DB380)  // NAME 2 builder [ui 2, index 2]: the asserts'
-		Interface(ui),
-		Index(index),
-		MinSortLevel(MAX_SORT_LEVEL),
-		MaxSortLevel(0)
+	// One interface's sort list (the asserts' 'ui_render'; 0x34C bytes)
+	class InterfaceRenderClass : public DefaultStaticSortListClass, public RefCountClass  // NAME 5 thunk confirmed: nested in InterfaceStaticSortListClass, 5 of 16 contained slots land (IM8 ccs.py, owner forced, 3e-7 expected false); was the global InterfaceRenderClass; the asserts' ui_render
 	{
-	}
-	// Implicit destructor: 0x6DAD40 (scalar deleting 0x6DAD10).
+	public:
+		InterfaceRenderClass(InterfaceMemberClass *ui, int index) :	// inline (0x6DA930, 0x6DB380)  // NAME 2 builder [ui 2, index 2]: the asserts'
+			Interface(ui),
+			Index(index),
+			MinSortLevel(MAX_SORT_LEVEL),
+			MaxSortLevel(0)
+		{
+		}
+		// Implicit destructor: 0x6DAD40 (scalar deleting 0x6DAD10).
 
-	virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DC8B0 (the levels used)
+		virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DC8B0 (the levels used)  // NAME 2 builder [robj 2, sort_level 2]
 
-	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC8F0 (the levels used, around the PIP scenes; 0x6DB330 passes its scene reference through)  // NAME 1 neutral [scene 2, camera 2]: the method name misses the thunk order in either scene type
-	void Add_PIP(PIPSceneStruct *ps);						// 0x6DCAD0 (FAIL_IF '!ps', by the sort level)  // NAME 3 agree qwen+sonnet: neutral
-	void Remove_PIP(PIPSceneStruct *ps);					// 0x6DCD50 (FAIL_IF '!ps', 'find == PIPScenes.end()')  // NAME 3 agree qwen+sonnet: neutral
+		void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC8F0 (the levels used, around the PIP scenes; 0x6DB330 passes its scene reference through)  // NAME 1 neutral [scene 2, camera 2]: the method name misses the thunk order in either scene type
+		void Add_PIP(PIPSceneStruct *ps);						// 0x6DCAD0 (FAIL_IF '!ps', by the sort level)  // NAME 3 agree qwen+sonnet [ps 2]: neutral
+		void Remove_PIP(PIPSceneStruct *ps);					// 0x6DCD50 (FAIL_IF '!ps', 'find == PIPScenes.end()')  // NAME 3 agree qwen+sonnet [ps 2]: neutral
 
-	InterfaceMemberClass *Interface;								// +0x32C (the key of InterfaceMap)  // NAME 3 agree qwen+sonnet: neutral
-	std::vector<PIPSceneStruct *> PIPScenes;				// +0x330 (by the sort level, highest first)  // NAME 2: the asserts' 'find == PIPScenes.end()'
-	int Index;												// +0x340 (the place in InterfaceVector)  // NAME 3 agree qwen+sonnet: neutral
-	unsigned int MinSortLevel;								// +0x344 (the lowest level added since the last render)  // NAME 3 agree qwen+sonnet: neutral
-	unsigned int MaxSortLevel;								// +0x348 (the highest)  // NAME 3 agree qwen+sonnet: neutral
+		InterfaceMemberClass *Interface;								// +0x32C (the key of InterfaceMap)  // NAME 3 agree qwen+sonnet: neutral
+		std::vector<PIPSceneStruct *> PIPScenes;				// +0x330 (by the sort level, highest first)  // NAME 2: the asserts' 'find == PIPScenes.end()'
+		int Index;												// +0x340 (the place in InterfaceVector)  // NAME 3 agree qwen+sonnet: neutral
+		unsigned int MinSortLevel;								// +0x344 (the lowest level added since the last render)  // NAME 3 agree qwen+sonnet: neutral
+		unsigned int MaxSortLevel;								// +0x348 (the highest)  // NAME 3 agree qwen+sonnet: neutral
+	};
 };
 
 // A picture-in-picture scene (the asserts' 'pip_scene', 'ps'; 0x14 bytes)
 struct PIPSceneStruct  // NAME 2: the asserts' pip_scene
 {
-	PIPSceneStruct(RefCountPtr<InterfaceRenderClass> owner, const RefCountPtr<SimpleSceneClass> &scene,	// 0x6DC2F0  // NAME 1 [owner, scene]: neutral
+	PIPSceneStruct(RefCountPtr<InterfaceStaticSortListClass::InterfaceRenderClass> owner, const RefCountPtr<SimpleSceneClass> &scene,	// 0x6DC2F0  // NAME 2 builder [owner 1, scene 1]: the parameters neutral
 		const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level) :	// NAME 1 [camera, poly_budget, sort_level]: neutral
 		Owner(owner),
 		Scene(scene),
@@ -129,7 +129,7 @@ struct PIPSceneStruct  // NAME 2: the asserts' pip_scene
 
 	void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC7C0 (InterfaceRenderClass::Render's arguments, unused; passed through as 0x6DB330's)  // NAME 1 neutral [scene 2, camera 2]: the method name misses the thunk order in either scene type
 
-	RefCountPtr<InterfaceRenderClass> Owner;				// +0x00  // NAME 3 agree qwen+sonnet: neutral
+	RefCountPtr<InterfaceStaticSortListClass::InterfaceRenderClass> Owner;				// +0x00  // NAME 3 agree qwen+sonnet: neutral
 	RefCountPtr<SimpleSceneClass> Scene;					// +0x04  // NAME 3 agree qwen+sonnet: neutral
 	RefCountPtr<CameraClass> Camera;						// +0x08  // NAME 3 agree qwen+sonnet: neutral
 	float PolyBudget;										// +0x0C (summed in PIPPolyBudget)  // NAME 3 agree qwen+sonnet: neutral

@@ -180,7 +180,7 @@ CharTemplateClass *CharTemplateClass::First()
 }
 
 // @0x830040
-CharTemplateClass *CharTemplateClass::Next() const
+CharTemplateClass *CharTemplateClass::Next()
 {
 	unsigned int next = Index + 1;
 	if (next >= Templates.size()) {

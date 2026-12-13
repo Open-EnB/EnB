@@ -9,7 +9,7 @@
 #include <vector>
 #include <list>
 #include "ui_chat_panel_base.h"	// ChatPanelUIBase (not ui_chat_panel.h: sclient.cpp declares its own view of the chat panel)
-#include "..\packets\guild_rank_name.h"	// GuildRankNameStruct (the window's +0x180)
+#include "..\packets\guild_rank_name.h"	// RankNamesStruct (the window's +0x180)
 
 class GadgetClass;			// gadget.cpp's
 class GadgetSlider;			// gd_slider.h's
@@ -41,7 +41,7 @@ public:
 	private: void Process_Selection(int index); public:						// 0x81B3F0 (a row clicked: its name copied, the buttons updated)	// NAME 5 thunk confirmed [index 3]; was Select_Row (Unknown_81B3F0): Process_Selection 5 of 11 role slots land, chance 6.6e-11 (LX 2026-12-04)
 	void Unknown_81B610(int key);						// 0x81B610 (the selected member's /gc remove, promote, demote, contributions)  // NAME 3 agree qwen+sonnet [key]: slot +0x68's
 	private: void Enable_Buttons(bool on); public:						// 0x81BA60 (the buttons' slot +0x40 and tooltips by the rank's rights)	// NAME 5 thunk confirmed [on 1]; was Update_Buttons (Unknown_81BA60): Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
-	void Request_Member_List(); void Unknown_81C380(std::vector<std::string> lines); void Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks);	// 0x81BF40 ('/gc list all'); 0x81C380 (sclient.cpp 0x74DFF0, message type 3: the members rebuilt from the lines); 0x81C630 (sclient.cpp 0x751850: Unknown180 = ranks, then 0x81BA60(true); not rebuilt)  // NAME 3 agree qwen+sonnet [lines, Request_Member_List, Unknown_81C380, Set_Rank_Names, ranks 1 neutral]: as 0x81C060's; what it copies
+	void Request_Member_List(); void Unknown_81C380(std::vector<std::string> lines); void Set_Rank_Names(std::vector<RankNamesStruct> &ranks);	// 0x81BF40 ('/gc list all'); 0x81C380 (sclient.cpp 0x74DFF0, message type 3: the members rebuilt from the lines); 0x81C630 (sclient.cpp 0x751850: Unknown180 = ranks, then 0x81BA60(true); not rebuilt)  // NAME 3 agree qwen+sonnet [lines, Request_Member_List, Unknown_81C380, Set_Rank_Names, ranks 1 neutral]: as 0x81C060's; what it copies
 	private: int Find_Rank_Number(std::string rank); public:				// 0x81C930 (a rank name's number: the rank names' vector; private: only Enable_Buttons calls it, 1 of 1 slot)  // NAME 5 thunk probable [rank 1 neutral]; was Unknown_81C930: neutral  // NAME 5 thunk probable (sigpass 2026-12-05): access Q>A
 	void Request_Rank_Names();								// 0x81BFD0 (the rank names requested)	// NAME 3 agree qwen+sonnet; was Unknown_81BFD0
 	void Add_List_Lines(std::vector<std::string> lines);	// 0x81C060 (sclient.cpp 0x74DFF0: lines added to the list window while it is active)  // NAME 3 agree qwen+sonnet [lines 3 agree]; was Unknown_81C060: neutral
@@ -69,7 +69,7 @@ public:
 	int PromoteLimit;										// +0x174 (-1 from the constructor)	// NAME 3 agree qwen+sonnet; was Unknown174
 	int RemoveLimit;										// +0x178 (-1 from the constructor)	// NAME 3 agree qwen+sonnet; was Unknown178
 	int DemoteLimit;										// +0x17C (-1 from the constructor)	// NAME 3 agree qwen+sonnet; was Unknown17C
-	std::vector<GuildRankNameStruct> RankNames;		// +0x180 the rank names	// NAME 3 agree qwen+sonnet; was Unknown180
+	std::vector<RankNamesStruct> RankNames;		// +0x180 the rank names	// NAME 3 agree qwen+sonnet; was Unknown180
 };
 
 std::string Format_String(const char *format, ...);	// 0x8192C0: ui_log.cpp and the guild windows' printf into a std::string  // NAME 3 agree qwen+sonnet [format 2 builder]; was Unknown_8192C0: neutral (D10)

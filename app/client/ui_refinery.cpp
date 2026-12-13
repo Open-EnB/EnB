@@ -261,9 +261,9 @@ void RefineryInterface::Update_Render()
 		}
 		if (Unknown0AF0 == 3) {
 
-			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+			const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder
 			int value = validity->Get_Value();	// NAME 2 builder
-			if (Is_Validity_Attempt((UnknownB01394Enum)value)) {
+			if (Is_Validity_Attempt((ManufacturingValidityEnum)value)) {
 				Unknown0AF0 = 0;
 				Set_Text(4, true, Unknown_B85C60[1]);
 				SoundLibrary::Play_2D_Sound("success_1.wav", 2);
@@ -438,7 +438,7 @@ void RefineryInterface::Update_Buttons()
 	RefCountPtr<FontSys> go;
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 	RefCountPtr<FontSys> stack = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
-	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder
 
 	const UIManuTechLevelFilterClass *iterations = Find_Valid<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");	// NAME 2 builder
 
@@ -637,7 +637,7 @@ static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *clie
 
 void RefineryInterface::Unknown_5EDFD0()
 {
-	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Changed<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
 		int value = validity->Get_Value(); std::string reason = Unknown_5EE7F0(value);	// NAME 2 builder [value, reason]
 		if (reason.length()) {

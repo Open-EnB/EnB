@@ -7,20 +7,20 @@
 #include "..\shared\g_assert.h"
 
 // 0x75AAB0
-SoundManagerQueueEntryStruct::SoundManagerQueueEntryStruct(const char *name) :
+SoundInfoClass::SoundInfoClass(const char *name) :
 	Name(nstrdup(name))
 {
 }
 
 // @0x75AAE0
-SoundManagerQueueEntryStruct::~SoundManagerQueueEntryStruct()
+SoundInfoClass::~SoundInfoClass()
 {
 	if (Name) {
 		delete [] Name;
 		Name = NULL;
 	}
 }
-#pragma inline_depth(0)	// the closure 0x75AB50 calls deque(const allocator &) 0x75B4B0 out of line (the notes at the end)
+
 // 0x75AB10
 SoundManagerClass::SoundManagerClass()
 {
@@ -28,7 +28,7 @@ SoundManagerClass::SoundManagerClass()
 		Sounds[i] = NULL;
 	}
 }
-#pragma inline_depth()
+
 // 0x75AC50
 SoundManagerClass::~SoundManagerClass()
 {
@@ -39,7 +39,7 @@ SoundManagerClass::~SoundManagerClass()
 		}
 		while (!Queues[i].empty()) {
 			delete Queues[i].front();
-			Queues[i].pop_front();
+			Queues[i].pop();
 		}
 	}
 }
@@ -58,7 +58,7 @@ SoundManagerClass::~SoundManagerClass()
 void SoundManagerClass::Unknown_75AE30(const char *name, int channel)
 {
 	FAIL_IF(channel >= NUM_CHANNELS) return;
-	Queues[channel].push_back(new SoundManagerQueueEntryStruct(name));
+	Queues[channel].push(new SoundInfoClass(name));
 }
 
 
@@ -80,7 +80,7 @@ void SoundManagerClass::Unknown_75B170(int channel)
 {
 	while (!Queues[channel].empty()) {
 		delete Queues[channel].front();
-		Queues[channel].pop_front();
+		Queues[channel].pop();
 	}
 }
 
@@ -101,10 +101,10 @@ void SoundManagerClass::Unknown_75B320()
 			Sounds[i]->Release_Ref(); Sounds[i] = NULL;
 		}
 		if (Sounds[i] == NULL && !Queues[i].empty()) {
-			SoundManagerQueueEntryStruct *entry = Queues[i].front();
+			SoundInfoClass *entry = Queues[i].front();	// NAME 2 builder
 			Sounds[i] = SoundLibrary::Play_2D_Sound(entry->Name, 1);
 			delete entry;
-			Queues[i].pop_front();
+			Queues[i].pop();
 		}
 	}
 }
@@ -113,7 +113,7 @@ void SoundManagerClass::Unknown_75B320()
 **	Reconstruction notes
 **
 **	client.exe: SoundManagerClass 0x75AB10-0x75B460 (its deque instances after it). The constructor runs
-**	the eh vector constructor over Queues (0x75AB50 / 0x75AB70: std::deque's) and zeroes Sounds; the
+**	the eh vector constructor over Queues (0x75AB50 / 0x75AB70: std::queue's) and zeroes Sounds; the
 **	destructor stops and releases each channel's sound and deletes its queued entries.
 **	All seven byte-exact (appfile.py match): 0x75AB10, 0x75AC50, 0x75AE30, 0x75B0D0, 0x75B170 (the channel's
 **	queue emptied), 0x75B2B0 (the channel's sound stopped), 0x75B320 (finished sounds released, the next
@@ -122,10 +122,10 @@ void SoundManagerClass::Unknown_75B320()
 **	(main_client.cpp, sclient.cpp, cpacket.cpp, ui_cpit.cpp: char Unknown00[0x340]) are left as they are.
 **	The object starts with the queued entry's constructor 0x75AAB0 and destructor 0x75AAE0: out of line and
 **	uncalled (soptions.cpp ends at 0x75AAB0), inlined in 0x75AE30 and 0x75AC50 / 0x75AB70.
-**	Queues' default-constructor closure 0x75AB50 calls deque(const allocator &) 0x75B4B0 out of line: the
-**	closure is compiled with the constructor that needs it and takes its pragma state, so 0x75AB10 sits
-**	inside #pragma inline_depth(0) (its own code has no inline call; the closure inlines the deque
-**	constructor without it, as the deque<int> closure 0x740AE0 does).
+**	Queues are std::queue: queue's implicit destructor 0x75AB70 follows its first user (the constructor's eh
+**	vector constructor, after the closure 0x75AB50), where deque's own destructor, a template member, came with
+**	the instances; the closure calls queue(const allocator &) 0x75B4B0 out of line (closure -> queue -> deque),
+**	which an earlier deque form needed #pragma inline_depth(0) around 0x75AB10 for.
 */
 
 // The sound manager WinMain makes (.bss 0xBE82A4, before enbdazzle.cpp's 0xBE82A8)

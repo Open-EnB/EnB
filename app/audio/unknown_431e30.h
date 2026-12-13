@@ -14,7 +14,7 @@ class AudibleSoundClass;
 // An early music player nobody constructs in the retail client (its constructor 0x431E30 has no caller): the
 // tracks of ambient.ini's [General] SOUND_<n> and, per [Music-NNN], a sector's DefaultMusic; one track plays at a
 // time through WWAudio, faded out before the next one starts. 0x40 bytes (the constructor's stores).
-class Unknown431E30Class  // NAME 1: neutral (D10), the constructor's address
+class AmbientSoundClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 4 of 10 slots (ctor, dtor, Stop, Play; all-slot search), 2e-5 expected false; was Unknown431E30Class
 {
 public:
 	enum {
@@ -22,8 +22,8 @@ public:
 		MUSIC_PAUSED = 5,	// NAME 2: CurrentTrack once the fade-out of a pause ends
 	};
 
-	Unknown431E30Class();					// 0x431E30 (no caller): Load_INI, the first one made is _Instance
-	~Unknown431E30Class();					// 0x432080 (no caller)
+	AmbientSoundClass();					// 0x431E30 (no caller): Load_INI, the first one made is _Instance  // NAME 2 builder
+	~AmbientSoundClass();					// 0x432080 (no caller)  // NAME 2 builder
 	void Load_INI();						// 0x4322B0 ('ambient.ini')  // NAME 2: what it does
 	void Set_Paused(bool paused);			// 0x4325F0  // NAME 3 agree qwen+sonnet: what it does
 	void Play(int track, bool loop);		// 0x432610 ('-NOMUSIC'): Tracks[track] played as music  // NAME 2: what it does
@@ -44,7 +44,7 @@ public:
 	std::vector<std::string> Tracks;		// +0x18: [General] SOUND_<n> (default 'Destination.MP3')  // NAME 2: what it holds
 	std::hash_map<int, int> SectorMusicMap;	// +0x28: [Music-NNN] Sector -> DefaultMusic  // NAME 3 agree qwen+sonnet; was SectorMusic: what it holds
 
-	static Unknown431E30Class *_Instance;	// 0xBDAC38  // NAME 2: what it holds
+	static AmbientSoundClass *_Instance;	// 0xBDAC38  // NAME 2: what it holds
 };
 
 #endif // __UNKNOWN_431E30_H

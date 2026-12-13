@@ -50,7 +50,7 @@ class RenderObjClass;
 class UIBackGadget : public UIMeshGadgetClass	// NAME 2 builder: MovableUIBackGadget's base (RTTI); gd_uiback.cpp (D208)
 {
 public:
-	UIBackGadget(UIMeshClass *mesh, const char *name);	// 0x6741A0 (nothing calls it)  // NAME 1 [mesh, name]: the base's
+	UIBackGadget(UIMeshClass *mesh, char *name);	// 0x6741A0 (nothing calls it)  // NAME 1 [mesh, name]: the base's
 	UIBackGadget(const RefCountPtr<RenderObjClass> &model);	// 0x674260 (0x60 bytes)  // NAME 1 [model]: what the windows pass
 	virtual ~UIBackGadget();										// 0x6742F0 (deleting 0x674230; out of line next to the constructor: ui_ptrade.cpp's credits button 0x5E4040 calls it)  // NAME 5 thunk confirmed: public virtual destructor (??1UIBackGadget@@UAE)
 };

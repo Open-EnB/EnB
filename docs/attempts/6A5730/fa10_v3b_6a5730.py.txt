@@ -1,0 +1,26 @@
+HYPOTHESIS = ('FA10 (0x6A5730) b: the goto lever (if (c) goto first; A; return; first: B: the inliner order apart from the block layout) '
+              'so the static empty\'s inlined string(const char *) is parsed before the success return\'s (or after), and return order forms')
+FILE = 'app/client/skill_data_peek.cpp'
+SYMBOL = 'SkillDataPeekClass::Get_Affiliations'
+ADDRESS = 0x6A5730
+OLD = ("\tif (d) {\n\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));\n"
+       "\t\tG_ASSERT(false);\n\t}\n\tStatus = 2;\n\tstatic std::string empty(\"\");\n\treturn(empty);\n}\n")
+RET = "return(std::string(((DeltaString *)d)->Get()));"
+def f(new):
+    return [(OLD, new)]
+FORMS = {
+    'found_end': f("\tif (d) {\n\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) goto found;\n\t\tG_ASSERT(false);\n\t}\n"
+                   "\tStatus = 2;\n\tstatic std::string empty(\"\");\n\treturn(empty);\nfound:\n\t" + RET + "\n}\n"),
+    'found_end2': f("\tif (d) {\n\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) goto found;\n\t\tG_ASSERT(false);\n\t}\n"
+                   "\t{\n\t\tStatus = 2;\n\t\tstatic std::string empty(\"\");\n\t\treturn(empty);\n\t}\nfound:\n\t" + RET + "\n}\n"),
+    'fail_goto': f("\tif (!d) goto fail;\n\tif (d->Unknown04 == DeltaString::UnknownGlobal) " + RET + "\n\tG_ASSERT(false);\n"
+                   "fail:\n\tStatus = 2;\n\tstatic std::string empty(\"\");\n\treturn(empty);\n}\n"),
+    'ne_goto': f("\tif (d) {\n\t\tif (d->Unknown04 != DeltaString::UnknownGlobal) goto bad;\n\t\t" + RET + "\nbad:\n\t\tG_ASSERT(false);\n\t}\n"
+                 "\tStatus = 2;\n\tstatic std::string empty(\"\");\n\treturn(empty);\n}\n"),
+    'empty_top_goto': f("\tif (d) {\n\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) goto found;\n\t\tG_ASSERT(false);\n\t}\n"
+                   "\tStatus = 2;\n\t{\n\t\tstatic std::string empty(\"\");\n\t\treturn(empty);\n\t}\nfound:\n\treturn(std::string(((DeltaString *)d)->Get()));\n}\n"),
+    'and': f("\tif (d && d->Unknown04 == DeltaString::UnknownGlobal) " + RET + "\n\tif (d) G_ASSERT(false);\n"
+             "\tStatus = 2;\n\tstatic std::string empty(\"\");\n\treturn(empty);\n}\n"),
+    'else': f("\tif (d) {\n\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) {\n\t\t\t" + RET + "\n\t\t} else {\n\t\t\tG_ASSERT(false);\n\t\t}\n\t}\n"
+              "\tStatus = 2;\n\tstatic std::string empty(\"\");\n\treturn(empty);\n}\n"),
+}

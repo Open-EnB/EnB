@@ -669,7 +669,7 @@ void PIPSceneStruct::Render(const RefCountPtr<SimpleSceneClass> &scene, const Re
 	Scene->Destroy_Iterator(it);
 }
 
-void InterfaceRenderClass::Add_To_List(RenderObjClass *robj, unsigned int sort_level)
+void InterfaceStaticSortListClass::InterfaceRenderClass::Add_To_List(RenderObjClass *robj, unsigned int sort_level)
 {
 	if (sort_level < MinSortLevel) {
 		MinSortLevel = sort_level;
@@ -681,7 +681,7 @@ void InterfaceRenderClass::Add_To_List(RenderObjClass *robj, unsigned int sort_l
 }
 
 // 0x6DC8F0
-void InterfaceRenderClass::Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera)	// NAME 1 neutral [scene 2, camera 2] (interface_static_sort_list.h)
+void InterfaceStaticSortListClass::InterfaceRenderClass::Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera)	// NAME 1 neutral [scene 2, camera 2] (interface_static_sort_list.h)
 {
 	if (!PIPScenes.empty()) {
 		int max_sort = MaxSortLevel;
@@ -785,7 +785,7 @@ void InterfaceRenderClass::Render(const RefCountPtr<SimpleSceneClass> &scene, co
 
 
 // 0x6DCAD0
-void InterfaceRenderClass::Add_PIP(PIPSceneStruct *ps)
+void InterfaceStaticSortListClass::InterfaceRenderClass::Add_PIP(PIPSceneStruct *ps)
 {
 	FAIL_IF(!ps) return;
 	for (std::vector<PIPSceneStruct *>::iterator it = PIPScenes.begin(); it != PIPScenes.end(); ++it) {
@@ -799,7 +799,7 @@ void InterfaceRenderClass::Add_PIP(PIPSceneStruct *ps)
 
 
 
-void InterfaceRenderClass::Remove_PIP(PIPSceneStruct *ps)
+void InterfaceStaticSortListClass::InterfaceRenderClass::Remove_PIP(PIPSceneStruct *ps)
 {
 	FAIL_IF(!ps) return;
 	std::vector<PIPSceneStruct *>::iterator find = std::find(PIPScenes.begin(), PIPScenes.end(), ps);

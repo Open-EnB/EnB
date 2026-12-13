@@ -103,7 +103,7 @@ public:
 	void Update_Category_Icon(int level);						// 0x5B42F0: the icon of a category column  // NAME 3 agree qwen+sonnet [level 1 neutral]; was Unknown_5B42F0: neutral
 	void Unknown_5B2F20();								// 0x5B2F20: the known formulas listed (level 3)  // NAME 1 neutral
 	void Unknown_5B3260(const UIManuListClass *list);			// 0x5B3260: the list filled from a formula list  // NAME 1 neutral [list 1]: (D10); not testable against the thunk order (the class has no anchor)
-	void Redraw_Previous_Attempts(bool force);					// 0x5B3580: the previous attempts listed  // NAME 5 thunk probable [force 1 neutral]; was Unknown_5B3580: neutral
+	protected: void Redraw_Previous_Attempts(bool force); public:					// 0x5B3580: the previous attempts listed  // NAME 5 thunk probable [force 1 neutral]; was Unknown_5B3580: neutral
 	void Show_Previous_Attempts(bool all);						// 0x5B3640: to the previous attempts  // NAME 3 agree qwen+sonnet [all 1 neutral]; was Unknown_5B3640: neutral
 	void Unknown_5B3850();								// 0x5B3850: the level 3 pick's item id asked for  // NAME 1 neutral
 	void Unknown_5B5320();								// 0x5B5320: the target's texts (lines 1517-1646)  // NAME 1 neutral
@@ -124,7 +124,7 @@ public:
 
 	void Set_Tech_Level_Filter(int tech_level, bool on, int source);	// 0x5B67C0: a tech level filter set (FAIL_IF l.1746, G_ASSERT 'source != USER_INPUT' l.1755)  // NAME 3 agree qwen+sonnet [tech_level 2 builder, source 3 agree, on 1 neutral]; was Unknown_5B67C0: the asserts' / neutral
 	void Unknown_5B6A80(bool on, int source);			// 0x5B6A80: every tech level filter set (G_ASSERT l.1808)  // NAME 3 agree qwen+sonnet [source, on 1 neutral]: the assert's / neutral
-	void Enable_Filter_Buttons();								// 0x5B6CA0: the rows enabled at level 3 when nothing is pending  // NAME 5 thunk probable; was Update_Filter_Buttons
+	protected: void Enable_Filter_Buttons(); public:								// 0x5B6CA0: the rows enabled at level 3 when nothing is pending  // NAME 5 thunk probable; was Update_Filter_Buttons
 	void Unknown_5B6D30();								// 0x5B6D30: the filter request warning (FAIL_IFs '!Client' l.1834, '!Client->As_Space_Client()' l.1835)  // NAME 1 neutral
 	void Update_Category_Icons() { Update_Category_Icon(0); Update_Category_Icon(1); Update_Category_Icon(2); }	// (inline in 0x5B4680) the three columns' icons  // NAME 2 builder: what it does
 	StarbaseViewClass *StarbaseView;							// +0x0AC (the constructor's view)	// NAME 3 agree qwen+sonnet; was Unknown0AC

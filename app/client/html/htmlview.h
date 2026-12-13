@@ -41,16 +41,16 @@ public:
 	bool Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx, int offy, int clipx, int clipy, int clipw, int cliph);  // 0x7767A0  // NAME 3 agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image
 	char *Click(int x, int y, int unknown);  // 0x776FC0  // NAME 2: opens the 'Anchor.HREF' of the item under x, y
 	char *Hit_Test(int x, int y, int *type, int *index);  // 0x7772C0  // NAME 3 agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1)
-	bool Find_Link_By_Name(char *name, HtmlLinkStruct **link);  // 0x777420  // NAME 5 thunk probable [name 2, link 2] ; was Find_Link
+	private: bool Find_Link_By_Name(char *name, HtmlLinkStruct **link); public:  // 0x777420  // NAME 5 thunk probable [name 2, link 2] ; was Find_Link
 	bool Find_Image(char *name, ImageLoader **image);  // NAME 2 builder [name 2, image 2]: 0x7774F0
 	int Get_Unknown13C(void);  // 0x7775B0
 	int Get_Unknown138(void);  // 0x7775D0
 	char *Get_Title(void);  // 0x7775F0  // NAME 3 agree qwen+sonnet: the first block's 'Title' attribute, else ""
 
 	void Draw_Bevel(int x, int y, int width, int height, int clipx, int clipy, int clipw, int cliph, int thickness, bool raised);  // 0x777630
-	void Render_Line(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x7777C0  // NAME 5 thunk probable [x1 1, y1 1, x2 1, y2 1, clipx 2, clipy 2, clipw 2, cliph 2, color 2, alpha 2] ; was Draw_Line
+	private: void Render_Line(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha); public:  // 0x7777C0  // NAME 5 thunk probable [x1 1, y1 1, x2 1, y2 1, clipx 2, clipy 2, clipw 2, cliph 2, color 2, alpha 2] ; was Draw_Line
 	void Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x7778E0
-	void Render_Line_24(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x777EC0  // NAME 5 thunk probable [x1 1, y1 1, x2 1, y2 1, clipx 2, clipy 2, clipw 2, cliph 2, color 2, alpha 2] ; was Draw_Line_24
+	private: void Render_Line_24(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha); public:  // 0x777EC0  // NAME 5 thunk probable [x1 1, y1 1, x2 1, y2 1, clipx 2, clipy 2, clipw 2, cliph 2, color 2, alpha 2] ; was Draw_Line_24
 	void Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x777EE0
 
 	DSurface *Surf;  // +0x000  // NAME 2: Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass)
