@@ -793,7 +793,7 @@ EXACT_LIB_ORDER = ['ws2_32.lib', 'winmm.lib', 'advapi32.lib', 'kernel32.lib', 'u
                    'wwmath.lib', 'd3dx8.lib', 'ww3d2.lib', 'd3d8.lib', 'dxguid.lib', 'wwlib.lib', 'wwdebug.lib',
                    'vfw32.lib', 'wwaudio.lib', 'mss32.lib', 'wwsaveload.lib', 'comctl32.lib', 'shell32.lib',
                    'authlogin.lib', 'wwshade.lib', 'wininet.lib', 'binkmovie.lib', 'libcpmt.lib',
-                   'libcmt.lib', 'comsupp.lib', 'libcimt.lib', 'oleaut32.lib', 'urlmon.lib']
+                   'libcmt.lib', 'comsupp.lib', 'oleaut32.lib', 'libcimt.lib', 'urlmon.lib']
 # a library searched again right after another (2026-12-10, TX2): retail's v3_rnd.obj (wwmath; only ww3d2's
 # part_ldr / part_emt reference it) sits between WININET's import stubs 0xA159A0 and binkmovie's members 0xA16250
 # (code 0xA159C0, .rdata 0xB170F4): wwmath.lib was named again after wininet.lib (LINK's second pass put it after
