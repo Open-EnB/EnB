@@ -1,0 +1,37 @@
+{
+  "base": "75c57c2fbfcd65db7d7a5d96c9476c29413647f1",
+  "base_sha256": "86a3cb3d54db59d01cc6a7c268f2e54ee969d6e8f92bf668901599f7e152b094",
+  "file": "app/client/eff_seek.cpp",
+  "address": "0x6F0D40",
+  "method": "Apply each patch independently to the base. Rows are instruction differences against retail using VC6 SP4. Rebuild the submitted source with the normal compiler for proof.",
+  "inputs": {
+    "control": {
+      "test": "Casting Duration leaves both pushes out of order after the first call to 0x82ECB0.",
+      "raw_rows": 4,
+      "masked_rows": 4,
+      "source_sha256": "57bbd3a883393ae141c72123dd3d5e01d9c51980efd91355fd3db42de26e5ed3",
+      "patch": "--- a/app/client/eff_seek.cpp\n+++ b/app/client/eff_seek.cpp\n@@ -107,13 +107,13 @@\n \tInvDuration = 1.0f / Duration;\n }\n \n-// NOT EXACT: order (residue 4, raw 4, frame 0xB0 and 165 rows the client's: FO1's fcx_tv form, member stores through operator[], position by Transform_Vector, the length's named copy; left: the client pushes &facing after the Rotate_Vector products where this pushes it before, region 0x6F0E56); attempts.py show 0x6F0D40\n+\n // 0x6F0D40\n void SpiralSeekEffectClass::Unknown_1C()\n {\n \tUnknown6F0580EffectClass::Unknown_1C();\n \tfloat t = (float)(Client->CurrentTime - StartTime) * InvDuration;\n-\tfloat spin = (float)Duration * SpinRate;\n+\tfloat spin = (float)Duration * SpinRate;\t// NAME 2 builder [spin]: total angle over the effect's duration\n \tfloat s = (float)sin(spin * t);\n \tfloat c = (float)cos(spin * t);\n \tfloat radius = (t - t * t) * Radius * 4.0f;\n@@ -127,8 +127,8 @@\n \tVector3 direction = TargetPosition - SourcePosition;\n \tfloat length = direction.Length();\t// NAME 2 builder [length]: the source-to-target distance\n \tpoint[0] = length * t;\n-\tfloat l = length;\t// NAME 2 builder [l]: the length's copy the client stores as rate.X (FO1's fcx_tv)\n-\trate[0] = l;\n+\tfloat axial_rate = length;\t// NAME 2 builder [axial_rate]; was l: derivative of point.X with respect to t\n+\trate[0] = axial_rate;\n \tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n \tVector3 position;\t// NAME 3 agree qwen+sonnet\n \tMatrix3D::Transform_Vector(tm, point, &position);\n"
+    },
+    "last": {
+      "test": "Casting length * t fixes those pushes, but moves the push at 0x6F0E4A across a store before the first call.",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "source_sha256": "0b312b54fabaa7c6c7f258e9fe10b9f70fbea90c99b9958240db73b4dc5d16c4",
+      "patch": "--- a/app/client/eff_seek.cpp\n+++ b/app/client/eff_seek.cpp\n@@ -107,13 +107,13 @@\n \tInvDuration = 1.0f / Duration;\n }\n \n-// NOT EXACT: order (residue 4, raw 4, frame 0xB0 and 165 rows the client's: FO1's fcx_tv form, member stores through operator[], position by Transform_Vector, the length's named copy; left: the client pushes &facing after the Rotate_Vector products where this pushes it before, region 0x6F0E56); attempts.py show 0x6F0D40\n+\n // 0x6F0D40\n void SpiralSeekEffectClass::Unknown_1C()\n {\n \tUnknown6F0580EffectClass::Unknown_1C();\n \tfloat t = (float)(Client->CurrentTime - StartTime) * InvDuration;\n-\tfloat spin = (float)Duration * SpinRate;\n+\tfloat spin = (float)Duration * SpinRate;\t// NAME 2 builder [spin]: total angle over the effect's duration\n \tfloat s = (float)sin(spin * t);\n \tfloat c = (float)cos(spin * t);\n \tfloat radius = (t - t * t) * Radius * 4.0f;\n@@ -126,9 +126,9 @@\n \trate[2] = radius_rate * c - radius * s * spin;\n \tVector3 direction = TargetPosition - SourcePosition;\n \tfloat length = direction.Length();\t// NAME 2 builder [length]: the source-to-target distance\n-\tpoint[0] = length * t;\n-\tfloat l = length;\t// NAME 2 builder [l]: the length's copy the client stores as rate.X (FO1's fcx_tv)\n-\trate[0] = l;\n+\tpoint[0] = (float)(length * t);\n+\tfloat axial_rate = length;\t// NAME 2 builder [axial_rate]; was l: derivative of point.X with respect to t\n+\trate[0] = axial_rate;\n \tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n \tVector3 position;\t// NAME 3 agree qwen+sonnet\n \tMatrix3D::Transform_Vector(tm, point, &position);\n"
+    },
+    "r1-frr": {
+      "test": "Casting the complete rate[1] expression instead also matches.",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "source_sha256": "5926f6a2d4c6b85ac152ee5d8ad9c23656b37a8244ca8603ed95530024bd058d",
+      "patch": "--- a/app/client/eff_seek.cpp\n+++ b/app/client/eff_seek.cpp\n@@ -122,7 +122,7 @@\n \tVector3 rate;\n \tpoint[1] = radius * s;\n \tpoint[2] = radius * c;\n-\trate[1] = radius_rate * s + radius * c * spin;\n+\trate[1] = (float)(radius_rate * s + radius * c * spin);\n \trate[2] = radius_rate * c - radius * s * spin;\n \tVector3 direction = TargetPosition - SourcePosition;\n \tfloat length = direction.Length();\t// NAME 2 builder [length]: the source-to-target distance\n"
+    },
+    "submit": {
+      "test": "Casting Duration * SpinRate puts the position push before the facing address calculation and the facing push after the last product.",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "source_sha256": "c4c53e4aaf5c7db45d6d8703eef5344fba172947e1902d7d3538974a98a0cd2a",
+      "patch": "--- a/app/client/eff_seek.cpp\n+++ b/app/client/eff_seek.cpp\n@@ -107,13 +107,13 @@\n \tInvDuration = 1.0f / Duration;\n }\n \n-// NOT EXACT: order (residue 4, raw 4, frame 0xB0 and 165 rows the client's: FO1's fcx_tv form, member stores through operator[], position by Transform_Vector, the length's named copy; left: the client pushes &facing after the Rotate_Vector products where this pushes it before, region 0x6F0E56); attempts.py show 0x6F0D40\n+\n // 0x6F0D40\n void SpiralSeekEffectClass::Unknown_1C()\n {\n \tUnknown6F0580EffectClass::Unknown_1C();\n \tfloat t = (float)(Client->CurrentTime - StartTime) * InvDuration;\n-\tfloat spin = (float)Duration * SpinRate;\n+\tfloat spin = (float)(Duration * SpinRate);\t// NAME 2 builder [spin]: total angle over the effect's duration\n \tfloat s = (float)sin(spin * t);\n \tfloat c = (float)cos(spin * t);\n \tfloat radius = (t - t * t) * Radius * 4.0f;\n@@ -127,8 +127,8 @@\n \tVector3 direction = TargetPosition - SourcePosition;\n \tfloat length = direction.Length();\t// NAME 2 builder [length]: the source-to-target distance\n \tpoint[0] = length * t;\n-\tfloat l = length;\t// NAME 2 builder [l]: the length's copy the client stores as rate.X (FO1's fcx_tv)\n-\trate[0] = l;\n+\tfloat axial_rate = length;\t// NAME 2 builder [axial_rate]; was l: derivative of point.X with respect to t\n+\trate[0] = axial_rate;\n \tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n \tVector3 position;\t// NAME 3 agree qwen+sonnet\n \tMatrix3D::Transform_Vector(tm, point, &position);\n"
+    }
+  }
+}

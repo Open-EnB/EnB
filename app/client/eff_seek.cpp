@@ -107,13 +107,13 @@ void SpiralSeekEffectClass::Unknown_0C(unsigned duration)
 	InvDuration = 1.0f / Duration;
 }
 
-// NOT EXACT: order (residue 4, raw 4, frame 0xB0 and 165 rows the client's: FO1's fcx_tv form, member stores through operator[], position by Transform_Vector, the length's named copy; left: the client pushes &facing after the Rotate_Vector products where this pushes it before, region 0x6F0E56); attempts.py show 0x6F0D40
+
 // 0x6F0D40
 void SpiralSeekEffectClass::Unknown_1C()
 {
 	Unknown6F0580EffectClass::Unknown_1C();
 	float t = (float)(Client->CurrentTime - StartTime) * InvDuration;
-	float spin = (float)Duration * SpinRate;
+	float spin = (float)(Duration * SpinRate);	// NAME 2 builder [spin]: total angle over the effect's duration
 	float s = (float)sin(spin * t);
 	float c = (float)cos(spin * t);
 	float radius = (t - t * t) * Radius * 4.0f;
@@ -127,8 +127,8 @@ void SpiralSeekEffectClass::Unknown_1C()
 	Vector3 direction = TargetPosition - SourcePosition;
 	float length = direction.Length();	// NAME 2 builder [length]: the source-to-target distance
 	point[0] = length * t;
-	float l = length;	// NAME 2 builder [l]: the length's copy the client stores as rate.X (FO1's fcx_tv)
-	rate[0] = l;
+	float axial_rate = length;	// NAME 2 builder [axial_rate]; was l: derivative of point.X with respect to t
+	rate[0] = axial_rate;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
 	Vector3 position;	// NAME 3 agree qwen+sonnet
 	Matrix3D::Transform_Vector(tm, point, &position);
