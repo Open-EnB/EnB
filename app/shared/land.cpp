@@ -143,7 +143,7 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 	Unknown1F4 = new unsigned char[Field->Get_Count()];
 	Unknown1F8 = new unsigned char[Field->Get_Count()];
 	LightmapPixels = new unsigned int[Field->Get_Count()];
-	PatchRecords = new LandPatchRecordClass[PatchCount];
+	PatchRecords = new DecorationStruct[PatchCount];
 	Patches = new LandPatchClass *[PatchCount];
 	int i;
 	for (i = 0; i < PatchCount; i++) {
@@ -527,7 +527,7 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 		for (j = 0; j < GridWidth; j++) {
 			int index = j * GridWidth + i;	// NAME 2 builder
 			LandPatchClass *patch = Patches[index];	// NAME 2 builder
-			LandPatchRecordClass *record = &PatchRecords[index];	// NAME 2 builder
+			DecorationStruct *record = &PatchRecords[index];	// NAME 2 builder
 			Vector3 size((float)(unsigned int)PatchSize, (float)(unsigned int)PatchSize,
 				(float)Field->Get_Max_Value());	// NAME 2 builder
 			size.Scale(Field->Get_Spacing_Vector());

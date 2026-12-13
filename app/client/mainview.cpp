@@ -195,7 +195,7 @@ void MainViewClass::Init()
 	DazzleLayer = new DazzleLayerClass;
 	DazzleHandler = new MainViewDazzleHandlerClass(Client);
 	DazzleRenderObjClass::Install_Dazzle_Visibility_Handler(DazzleHandler);
-	Radar = new RadarSystemClass(Client->As_Space_Client());
+	Radar = new RadarSystem(Client->As_Space_Client());
 	GutterRadar = new GutterRadarClass(Client->As_Space_Client(), Create_Peek((InterfaceSceneClass *)Unknown_50()));
 	Unknown110->Set_Fog_Enable(false);
 	StarScene->Set_Fog_Enable(false);

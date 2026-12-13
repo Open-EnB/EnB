@@ -180,7 +180,7 @@ void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v
 	MidHeight = (highest + lowest) * 0.5f;
 }
 
-LandPatchRecordClass::LandPatchRecordClass(void) :	// NAME 2 builder
+DecorationStruct::DecorationStruct(void) :	// NAME 2 builder
 	TreeVertexCount(0),
 	TreeIndexCount(0),
 	ShadowVertexCount(0),
@@ -193,7 +193,7 @@ LandPatchRecordClass::LandPatchRecordClass(void) :	// NAME 2 builder
 // The client releases the four pointers in the body, then again as members (0x4749D0); the land's destructor keeps
 // the client's EH states without an auto_inline pragma here (BD1, 2026-11-30; nor does the patch's above)
 
-LandPatchRecordClass::~LandPatchRecordClass(void)
+DecorationStruct::~DecorationStruct(void)
 {
 	TreeVertexBuffer = NULL;
 	TreeIndexBuffer = NULL;
@@ -966,7 +966,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		for (i = 0; i < PatchCount; i++) {
 			int nv = tree_vertices[i].size();	// NAME 2 builder: vertex count for this patch
 			int ni = tree_indices[i].size();	// NAME 2 builder: index count for this patch
-			LandPatchRecordClass *&records = PatchRecords;	// NAME 2 builder: patch records receiving the mesh buffers
+			DecorationStruct *&records = PatchRecords;	// NAME 2 builder: patch records receiving the mesh buffers
 			if (nv > 0) {
 				records[i].TreeVertexCount = nv;
 				records[i].TreeIndexCount = ni;

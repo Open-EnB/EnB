@@ -58,7 +58,7 @@ public:
 
 	private: void Release_Pipes(); public:													// 0x826870: leaves both pipes	// NAME 5 thunk probable; was Release
 	void Set_Send_Latency(int delay);									// 0x826C60  // NAME 5 thunk probable [delay 2] ; was Set_Send_Delay
-	void Set_Incoming_Delay(int delay);									// 0x826CB0  // NAME 5 thunk probable [delay 2] ; was Set_Recv_Delay
+	private: void Set_Incoming_Delay(int delay); public:									// 0x826CB0  // NAME 5 thunk probable [delay 2] ; was Set_Recv_Delay
 	void Clear_Pipe(MemoryPipeClass *pipe);					// 0x8267E0: frees its messages (no caller)  // NAME 2: what it does
 	static void Create(MemoryConnectionClass *&c1, MemoryConnectionClass *&c2);	// 0x826A50  // NAME 5 thunk probable [c1 1, c2 1] ; was Create_Pair
 

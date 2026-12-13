@@ -811,7 +811,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 		int g = 0;
 		Connection->Get_Stats(&a, &b, &c, &d, &e, &f, &g);
 		bool lagging = false; if (g > 15) lagging = true;
-		if (lagging != ChatPanel->Unknown_56BA80()) {
+		if (lagging != ChatPanel->Is_Focused()) {
 			ChatPanel->Set_Lag_Flag(lagging);
 		}
 	}
@@ -2329,7 +2329,7 @@ void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (s
 {
 	TheDX8MeshRenderer.Invalidate();
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
-	CameraManager->Unknown_79B2B0(true);
+	CameraManager->Set_Bit(true);
 	while (node && node->Next()) {
 		HashNodeClass<ClientObjectClass *> *next = node->Next();	// NAME 2 builder
 		ClientObjectClass *object = node->Get_Record();	// NAME 2 builder
@@ -3555,7 +3555,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/art name") == 0 && (ship = Get_Ship()) != NULL) {
 		std::string name;	// NAME 2 builder
 		ship->Get_Display_Name(name);
-		RadarSystemClass *radar;	// NAME 2 builder
+		RadarSystem *radar;	// NAME 2 builder
 		if (strstr(name.c_str(), "[DEV]") && MainView && (radar = MainView->Radar) != NULL) {
 			radar->ShowObjectNames = !radar->ShowObjectNames;
 			if (radar->ShowObjectNames) {

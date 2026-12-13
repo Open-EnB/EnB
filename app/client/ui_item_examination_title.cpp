@@ -4,7 +4,7 @@
 
 static Vector2 IconSize(32.0f, 32.0f);	// 0xBE5A90 (0x539950)  // NAME 1: what it sizes
 
-ItemExaminationTitleClass::ItemExaminationTitleClass() :
+UIItemExaminationTitleClass::UIItemExaminationTitleClass() :  // NAME 5 thunk confirmed: anchored 0x4020D1
 	HorizontalDynamicWindow(6)
 {
 	std::string icon_name = Unknown_7EA190(100);	// NAME 1 [icon_name]: neutral
@@ -19,23 +19,23 @@ ItemExaminationTitleClass::ItemExaminationTitleClass() :
 	Insert_Element(column, 1);
 }
 
-ItemExaminationTitleClass::~ItemExaminationTitleClass()
+UIItemExaminationTitleClass::~UIItemExaminationTitleClass()  // NAME 2 builder
 {
 	Remove_All(true);
 }
 
-void ItemExaminationTitleClass::Clear()
+void UIItemExaminationTitleClass::Clear()
 {
 	Text->Set_Text("");
 	Subtitles->Remove_All(true);
 }
 
-void ItemExaminationTitleClass::Set_Name(const ClientItemPropertyNameClass &name)
+void UIItemExaminationTitleClass::Set_Name(const ClientItemPropertyNameClass &name)
 {
 	Text->Set_Text(name.Get_Name());
 }
 
-void ItemExaminationTitleClass::Set_Icon(const ClientItemPropertyIconClass &icon)
+void UIItemExaminationTitleClass::Set_Icon(const ClientItemPropertyIconClass &icon)
 {
 	Icon->Set_Texture(icon.IconTexture);
 }
@@ -78,7 +78,7 @@ void ItemExaminationTitleClass::Set_Icon(const ClientItemPropertyIconClass &icon
 
 
 
-void ItemExaminationTitleClass::Set_Subtitles(const ClientItemPropertyTypeClass &info)
+void UIItemExaminationTitleClass::Set_Subtitles(const ClientItemPropertyTypeClass &info)
 {
 	Subtitles->Remove_All(true);
 	char level[32];

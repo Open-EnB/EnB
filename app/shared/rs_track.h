@@ -53,7 +53,7 @@ public:
 	void Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A8F0	// NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_45A8F0: every active state's Pre_Render
 	void Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo);	// 0x45A970	// NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_45A970: every active state's Post_Render
 	void Unknown_45A9F0(RenderStateTrackerClass *owner);						// 0x45A9F0	// NAME 1 neutral [owner 1]: neutral
-	void Unknown_45AA40(void *value, bool recursive);				// 0x45AA40  // NAME 1 [value, recursive]: Set_User_Data's
+	void Notify_Callbacks(void *value, bool recursive);				// 0x45AA40  // NAME 5 thunk confirmed [value 2, recursive 2]: the client's anchored thunk 0x403265; was Unknown_45AA40
 	// the state makers, one pair per rs.ini TYPE (0x45C430's dispatch)
 	RenderStateClass *Add_Render_State_Render_Obj(int id, int link_id, unsigned int flags, char *name, int next_id, float duration);	// 0x45AA80 ('object': rs_robj.cpp's state)	// NAME 5 thunk confirmed [id 1, link_id 1, flags 1, name 1, next_id 1, duration 1]; was Unknown_45AA80: the overload of the INI maker's name, char *name
 	RenderStateClass *Add_Render_State_Render_Obj(INIClass &ini, const char *section, int id);	// 0x45AB20 ('object')	// NAME 5 thunk confirmed [ini 1, section 1, id 1]; was Unknown_45AB20: the seven INI makers land together (Add_Render_State_<type>)

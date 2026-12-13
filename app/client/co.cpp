@@ -377,7 +377,7 @@ void ClientObjectClass::Unknown_20()
 	if (emote) {
 		if (GameID == Client->AvatarID && emote->Has_Pending_Emote()) {
 			if (Client->As_Space_Client()->CameraManager->Unknown_79B670()) {
-				Client->As_Space_Client()->CameraManager->Unknown_79B2B0(0x14);
+				Client->As_Space_Client()->CameraManager->Set_Bit(0x14);
 				emote->Enable();
 			}
 		}
@@ -1560,7 +1560,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 				Unknown11C->Attach_To_Object(RenderObject, -1);
 			}
 			if (player) {
-				((SpaceClientClass *)Get_Client())->CameraManager->Unknown_79B2B0(2);
+				((SpaceClientClass *)Get_Client())->CameraManager->Set_Bit(2);
 			}
 			if (Unknown_6F5A40() && Unknown184) {
 				Play_State_Animation(RenderObject, 1, 0);
@@ -1590,7 +1590,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 		case 2: {
 			_snprintf(sound, sizeof(sound), "warp_enter_%d", level);
 			if (player) {
-				((SpaceClientClass *)Get_Client())->CameraManager->Unknown_79B2B0(3);
+				((SpaceClientClass *)Get_Client())->CameraManager->Set_Bit(3);
 				SoundLibrary::Play_2D_Sound(sound, 2);
 			} else {
 				SoundLibrary::Play_3D_Sound(sound, Unknown_28(true), 2, 1.0f);
@@ -1626,7 +1626,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 		case 3: case 7: case 8: case 9: case 11:	// (the lines after l.1620 are short: 0x6FC880 follows)
 			_snprintf(sound, sizeof(sound), "warp_exit_%d", level);
 			if (player) {
-				((SpaceClientClass *)Get_Client())->CameraManager->Unknown_79B2B0(4); SoundLibrary::Play_2D_Sound(sound, 2);
+				((SpaceClientClass *)Get_Client())->CameraManager->Set_Bit(4); SoundLibrary::Play_2D_Sound(sound, 2);
 			} else {
 				SoundLibrary::Play_3D_Sound(sound, Unknown_28(true), 2, 1.0f);
 			}

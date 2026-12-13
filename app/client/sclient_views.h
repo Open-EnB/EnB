@@ -312,7 +312,7 @@ public:
 	MenuInterfaceClass *Unknown4C;						// +0x4C (0x514E70 makes it; the destructor releases it)
 };
 
-class RadarSystemClass;
+class RadarSystem;
 
 
 // ui_scan.cpp's scanner (the cockpit's +0xD4): ui_scan.h
@@ -610,7 +610,7 @@ public:
 	int LandLOD;										// +0x74 (the options' LandLOD, 0..7)  // NAME 2 builder: the registry value's (soptions.h)
 	int PolyBudget;									// +0x78 (the options' PolyBudget, 8000..40000; Render_Space_Mode's / Gas_Giant's budget)  // NAME 2 builder: the registry value's (soptions.h)
 	int TextureReduction;							// +0x7C (the options' TextureReduction, 0..3; WW3D::Set_Texture_Reduction)  // NAME 2 builder: the registry value's (soptions.h)
-	RadarSystemClass *Radar;							// +0x80 (cpacket.cpp: WARP_INDEX 156's FAIL_IF '!radar'; 0x50BA60 makes it, 0x7BC770)  // NAME 2 builder: the FAIL_IF's name
+	RadarSystem *Radar;							// +0x80 (cpacket.cpp: WARP_INDEX 156's FAIL_IF '!radar'; 0x50BA60 makes it, 0x7BC770)  // NAME 2 builder: the FAIL_IF's name
 	GutterRadarClass *GutterRadar;					// +0x84 (0x50BA60 makes it: 0x24 bytes, 0x7B6BD0, with the base's +0x1C scene)	// NAME 3 agree qwen+sonnet; was Unknown84
 	IntersectionClass Intersection;						// +0x88 (vtable 0xAEA8A0 and its statics in the constructor)  // NAME 2: what it is
 	SimpleSceneClass *Scene;							// +0x10C (0x5137F0 adds the land to it through slot +0x0C, Add_Render_Object; 0x50BA60 makes it, 0xF4 bytes, 0x75ECF0)  // NAME 2: what it is

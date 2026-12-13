@@ -163,7 +163,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 
 		}
 	} else {
-		Client->CameraManager->Unknown_79B2B0(0x12);
+		Client->CameraManager->Set_Bit(0x12);
 	}
 	*mode = 2;
 }

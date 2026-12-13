@@ -461,7 +461,7 @@ SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const S
 **	  in the tail of their first caller's object (N34, 2026-12-05: before, a plain float overload and a bool
 **	  Add_Typed defined here out of the class, the same body each; one plain bool overload in the header had
 **	  flipped ui_group.cpp's symbol-table sensitive 0x597080 and the send pad, verify 2026-11-13). This object's template instances follow, KVPairTemplateClass<float> / <bool> 0x4484C0-
-**	  0x448800, 0x4488B0-0x4489C0, 0x448B10 / 0x448B60, and KVPointerAccessorClass<float> / <bool> 0x448640-
+**	  0x448800, 0x4488B0-0x4489C0, 0x448B10 / 0x448B60, and KVAccessorImplClass<float> / <bool> 0x448640-
 **	  0x448870, 0x448960 / 0x448A40, 0x448A70-0x448AE0.
 **	* SteeringTurnClass (0x447DD0, 0x447E20): the constructor stores the three angles and cos() of each (the
 **	  double result straight into the member); Turn's yaw and pitch come from acos of the clamped cosine.

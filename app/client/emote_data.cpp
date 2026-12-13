@@ -223,7 +223,7 @@ void EmoteDataClass::Unknown_7E7620()
 	Unknown_7E79D0();
 	unsigned id = Peek_Client_Object()->GameID;
 	if (id == ((SpaceClientClass *)Unknown_18())->AvatarID) {
-		((SpaceClientClass *)Unknown_18())->CameraManager->Unknown_79B2B0(0x15);
+		((SpaceClientClass *)Unknown_18())->CameraManager->Set_Bit(0x15);
 	}
 }
 

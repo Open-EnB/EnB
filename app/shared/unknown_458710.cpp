@@ -90,7 +90,7 @@ void RenderStateBoneClass::Set_Render_State(RenderStateTrackerClass *owner)
 // 0x458B70: deactivation: hidden, off the bone path
 void RenderStateBoneClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
-	Unknown_457E90();
+	Delete_Render_State();
 	RenderObjClass *robj = Peek_Render_Object();
 	if (robj != NULL) {
 		robj->Set_Hidden(true);

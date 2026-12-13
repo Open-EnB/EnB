@@ -1718,7 +1718,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/fonttexture.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | shared/fp_ita.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | shared/fp_tt.cpp | reconstructed | 9 | 0 | - | - | - |  |
-| client/frameint.cpp | reconstructed | 36 | 0 | - | - | - |  |
+| client/frameint.cpp | reconstructed | 37 | 0 | - | - | - |  |
 | shared/g_assert.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | client/gadget.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/gadget_collection_interface.cpp | reconstructed | 0 | 0 | - | - | - |  |
@@ -2028,7 +2028,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | shared/rs_track.cpp | reconstructed | 191 | 0 | - | - | - |  |
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 66 | 0 | - | - | - |  |
-| client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
+| client/sbaseview.cpp | reconstructed | 159 | 0 | - | - | - |  |
 | client/sclient.cpp | reconstructed | 627 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 175 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 6 | 0 | - | - | - |  |

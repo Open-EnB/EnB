@@ -476,7 +476,7 @@ void ScannerInterface::Update_Render()
 	Client->As_Space_Client();
 	SpaceClientClass *sclient = Get_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient != NULL) {
-		RadarSystemClass *radar = sclient->MainView->Radar;
+		RadarSystem *radar = sclient->MainView->Radar;  // NAME 2 builder
 		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount)
 			if (Buttons[2]->Is_Unknown2C_08()) {
 				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[2], radar->GutterCount);

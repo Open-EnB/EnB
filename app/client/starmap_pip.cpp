@@ -674,7 +674,7 @@ NavigationListClass *StarmapPIPClass::Unknown_7C0EE0()
 bool StarmapPIPClass::Unknown_7C0FA0()
 {
 	if (Unknown50) {
-		RadarSystemClass *radar = ((SpaceClientClass *)Client)->MainView->Radar;
+		RadarSystem *radar = ((SpaceClientClass *)Client)->MainView->Radar;  // NAME 2 builder
 		FAIL_IF(!radar) return(false);
 		ClientObjectClass *hover = radar->Hover;
 		if (hover && hover->Get_Game_ID() != Client->AvatarID) {
@@ -710,7 +710,7 @@ bool StarmapPIPClass::Unknown_7C1060()
 	if (!Unknown50) {
 		return(false);
 	}
-	RadarSystemClass *radar = ((SpaceClientClass *)Client)->MainView->Radar;
+	RadarSystem *radar = ((SpaceClientClass *)Client)->MainView->Radar;  // NAME 2 builder
 	FAIL_IF(!radar) return(false);
 	return((ClientObjectClass *)radar->Hover != NULL);
 }
@@ -731,7 +731,7 @@ bool StarmapPIPClass::Unknown_7C1060()
 // @0x7C10D0
 bool StarmapPIPClass::Unknown_7C10D0()
 {
-	RadarSystemClass *radar = ((SpaceClientClass *)Client)->MainView->Radar;
+	RadarSystem *radar = ((SpaceClientClass *)Client)->MainView->Radar;  // NAME 2 builder
 	FAIL_IF(!radar) return(false);
 	ClientObjectClass *hover = radar->Hover;
 	if (hover) {

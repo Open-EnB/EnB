@@ -36,7 +36,7 @@
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 
 // @0x7BC770
-RadarSystemClass::RadarSystemClass(SpaceClientClass *client) :
+RadarSystem::RadarSystem(SpaceClientClass *client) :  // NAME 5 thunk confirmed: anchored ??0
 	Client(client),
 	Hover(this),
 	Target(this),
@@ -67,7 +67,7 @@ RadarSystemClass::RadarSystemClass(SpaceClientClass *client) :
 }
 
 // @0x7BC930
-RadarSystemClass::~RadarSystemClass()
+RadarSystem::~RadarSystem()  // NAME 5 thunk confirmed: anchored ??1
 {
 	delete WarpPath;
 	WarpPath = NULL;
@@ -77,7 +77,7 @@ RadarSystemClass::~RadarSystemClass()
 }
 
 // @0x7BCA40
-void RadarSystemClass::Clear_Paths(bool arg)
+void RadarSystem::Clear_Paths(bool arg)
 {
 	WarpPath->Clear();
 	TargetPath->Clear();
@@ -85,7 +85,7 @@ void RadarSystemClass::Clear_Paths(bool arg)
 
 // Loop 2 holds the client's three advance copies (0x7BCD22 invalid position, 0x7BCE96 !rdata, 0x7BCF0E loop end): the validity test is a bool local; tested directly in the if, VC6 keeps a zero register in ebx (N15)
 // @0x7BCA70
-void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *starmap, const RefCountPtr<SceneClass> &scene)	// NAME 1 neutral [gutter 2, starmap 2, scene 2]
+void RadarSystem::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *starmap, const RefCountPtr<SceneClass> &scene)	// NAME 1 neutral [gutter 2, starmap 2, scene 2]
 {
 	GutterCount = 0;
 	if (!gutter && !starmap) {
@@ -264,7 +264,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 }
 
 // @0x7BD4C0
-ClientObjectClass *RadarSystemClass::Get_Next_Gutter_Object()
+ClientObjectClass *RadarSystem::Get_Next_Gutter_Object()
 {
 	HashNodeClass<ClientObjectClass *> *node;
 	if (Target) {
@@ -309,7 +309,7 @@ ClientObjectClass *RadarSystemClass::Get_Next_Gutter_Object()
 }
 
 // @0x7BD5D0
-ClientObjectClass *RadarSystemClass::Get_Previous_Gutter_Object()
+ClientObjectClass *RadarSystem::Get_Previous_Gutter_Object()
 {
 	HashNodeClass<ClientObjectClass *> *node;
 	if (Target) {
@@ -340,7 +340,7 @@ ClientObjectClass *RadarSystemClass::Get_Previous_Gutter_Object()
 
 
 // @0x7BD6E0
-void RadarSystemClass::Set_Target(ClientObjectClass *target)
+void RadarSystem::Set_Target(ClientObjectClass *target)
 {
 	if (target == Target) {
 		return;
@@ -395,7 +395,7 @@ void RadarSystemClass::Set_Target(ClientObjectClass *target)
 }
 
 // @0x7BD860
-void RadarSystemClass::Set_Hover(ClientObjectClass *hover)
+void RadarSystem::Set_Hover(ClientObjectClass *hover)
 {
 	if (hover == Hover) {
 		return;
@@ -431,7 +431,7 @@ void RadarSystemClass::Set_Hover(ClientObjectClass *hover)
 }
 
 // @0x7BD920
-void RadarSystemClass::Unknown_7BD920(int index)
+void RadarSystem::Unknown_7BD920(int index)  // NAME 1 neutral [index 2]: placeholder, not this item's
 {
 	SoundLibrary::Play_2D_Sound("starmap_pass_buoy_1.wav", 2);
 	if (!TargetPath->Set_Current(index)) {
@@ -440,13 +440,13 @@ void RadarSystemClass::Unknown_7BD920(int index)
 }
 
 // @0x7BD960
-const NavigationListClass &RadarSystemClass::Get_Target_Path()
+const NavigationListClass &RadarSystem::Get_Target_Path()
 {
 	return(*TargetPath);
 }
 
 // @0x7BD980
-bool RadarSystemClass::Unknown_7BD980()
+bool RadarSystem::Unknown_7BD980()  // NAME 1 neutral: placeholder, not this item's
 {
 	TargetSelectClass *targeting = Client->Targeting;
 	if (targeting) {
@@ -469,7 +469,7 @@ bool RadarSystemClass::Unknown_7BD980()
 }
 
 // @0x7BDBF0
-bool RadarSystemClass::Should_Show_In_Gutter(RadarSystemDataCacheClass &data_cache)
+bool RadarSystem::Should_Show_In_Gutter(RadarSystemDataCacheClass &data_cache)
 {
 	if (Unknown4C && ((ClientObjectClass *)Hover == data_cache.ClientObject)) {
 		return(true);
@@ -484,7 +484,7 @@ bool RadarSystemClass::Should_Show_In_Gutter(RadarSystemDataCacheClass &data_cac
 }
 
 // @0x7BDC70
-bool RadarSystemClass::Should_Show_On_Starmap(RadarSystemDataCacheClass &data_cache)
+bool RadarSystem::Should_Show_On_Starmap(RadarSystemDataCacheClass &data_cache)
 {
 	ClientObjectClass *co = data_cache.ClientObject;
 
@@ -531,7 +531,7 @@ bool RadarSystemClass::Should_Show_On_Starmap(RadarSystemDataCacheClass &data_ca
 }
 
 // @0x7BDD50
-void RadarSystemClass::Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<SceneClass> &scene)	// NAME 1 neutral [data_cache 2, scene 2]
+void RadarSystem::Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<SceneClass> &scene)	// NAME 1 neutral [data_cache 2, scene 2]
 {
 	if (data_cache.Get_Navigation_Data()) {
 

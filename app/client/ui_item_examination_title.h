@@ -17,11 +17,11 @@
 #include "item\client_item_property_icon.h"
 #include "item\client_item_property_type.h"	// ClientItemPropertyTypeClass: the subtitles (slot +0x10 of the filler passes it)
 
-class ItemExaminationTitleClass : public HorizontalDynamicWindow  // NAME 3 agree qwen+sonnet; was UIItemExaminationTitleClass: its text 'TITLE_IEI00' and ui_item_examination_title.cpp
+class UIItemExaminationTitleClass : public HorizontalDynamicWindow  // NAME 5 thunk confirmed: the client's anchored thunks 0x4020D1 ??0; was ItemExaminationTitleClass
 {
 public:
-	ItemExaminationTitleClass();															// 0x539980
-	virtual ~ItemExaminationTitleClass();													// +0x04 0x539E80 (deleting 0x539E50)
+	UIItemExaminationTitleClass();															// 0x539980  // NAME 5 thunk confirmed: anchored 0x4020D1
+	virtual ~UIItemExaminationTitleClass();													// +0x04 0x539E80 (deleting 0x539E50)  // NAME 2 builder
 
 	void Clear();																			// 0x539F70 (the name emptied, the subtitles removed)  // NAME 3 agree qwen+sonnet: as the options panel's
 	void Set_Name(const ClientItemPropertyNameClass &name);								// 0x53A0A0  // NAME 1 [Set_Name, name]: what it does

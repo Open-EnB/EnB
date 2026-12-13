@@ -66,7 +66,7 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 	}
 	if (done) {
 		if (Get_Flag(0)) {
-			Client->CameraManager->Unknown_79B2B0(0x0B);
+			Client->CameraManager->Set_Bit(0x0B);
 			if (ship) {
 				ship->Unknown100 = 3;
 			}
@@ -74,7 +74,7 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			return;
 		}
 		if (Get_Flag(1)) {
-			Client->CameraManager->Unknown_79B2B0(0x13);
+			Client->CameraManager->Set_Bit(0x13);
 			*mode = 2;
 			return;
 		}
@@ -138,12 +138,12 @@ void DockCameraControllerClass::Unknown_792750()
 	}
 	if (failed) {
 		if (Get_Flag(0)) {
-			Client->CameraManager->Unknown_79B2B0(0x0B);
+			Client->CameraManager->Set_Bit(0x0B);
 			if (ship) {
 				ship->Unknown100 = 3;
 			}
 		} else if (Get_Flag(1)) {
-			Client->CameraManager->Unknown_79B2B0(0x13);
+			Client->CameraManager->Set_Bit(0x13);
 		}
 		return;
 	}

@@ -11,7 +11,7 @@
 
 class ClientItemPropertyOptionClass;
 class ClientItemPropertyAttributeClass;
-class ItemExaminationTitleClass;
+class UIItemExaminationTitleClass;
 class UIItemExaminationAttributesClass;
 class UIItemExaminationSpecialsClass;
 class UIItemExaminationOptionsClass;
@@ -61,7 +61,7 @@ public:
 class UIItemExaminationPropertyRouterClass : public UIItemExaminationPropertyRouterBaseClass, public ClientItemPropertyVisitorClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_item_examination_property_router.cpp
 {
 public:
-	UIItemExaminationPropertyRouterClass(ItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description);	// 0x537830  // NAME 3 agree qwen+sonnet [title 1 neutral, attributes 1 neutral, specials 1 neutral, options 1 neutral, description 1 neutral]: the panels
+	UIItemExaminationPropertyRouterClass(UIItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description);	// 0x537830  // NAME 3 agree qwen+sonnet [title 1 neutral, attributes 1 neutral, specials 1 neutral, options 1 neutral, description 1 neutral]: the panels
 	virtual ~UIItemExaminationPropertyRouterClass();										// +0x08 0x5378C0 (deleting 0x537880)
 	virtual void Clear();																	// 0x5378E0 (the title and description cleared)
 	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property);				// 0x537910
@@ -76,7 +76,7 @@ public:
 	virtual void Visit(ClientItemPropertyOptionClass *property);		// 0x537A80 (the options panel)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_00
 
 protected:
-	ItemExaminationTitleClass &Title;														// +0x08  // NAME 1: the panel
+	UIItemExaminationTitleClass &Title;														// +0x08  // NAME 1: the panel
 	UIItemExaminationAttributesClass &Attributes;											// +0x0C  // NAME 1: the panel
 	UIItemExaminationSpecialsClass &Specials;												// +0x10  // NAME 1: the panel
 	UIItemExaminationOptionsClass &Options;													// +0x14  // NAME 1: the panel

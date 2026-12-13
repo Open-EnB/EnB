@@ -24,7 +24,7 @@ class GutterRadarClass;
 class NavigationListBuilder;
 class NavigationListClass;
 class StarmapPIPClass;
-class RadarSystemClass;
+class RadarSystem;
 class RadarSystemDataCacheClass;
 class SceneClass;
 
@@ -32,18 +32,18 @@ class SceneClass;
 class RadarSystemWatchClass : public ObjectWatchClass	// NAME 1: neutral (D10)
 {
 public:
-	RadarSystemWatchClass(RadarSystemClass *owner) : Owner(owner) {}	// (inline: 0x7BC770)  // NAME 2 [owner]: what it holds
+	RadarSystemWatchClass(RadarSystem *owner) : Owner(owner) {}	// (inline: 0x7BC770)  // NAME 2 builder [owner 2]: what it holds
 	virtual void Unknown_Watch_0C();					// +0x0C 0x7BDDF0: the object goes
 	void operator = (ClientObjectClass *object) { Unknown_08(object); }	// (the base's: the implicit copy assignment hides it)
 
-	RadarSystemClass *Owner;							// +0x18  // NAME 2: what it holds
+	RadarSystem *Owner;							// +0x18  // NAME 2: what it holds
 };
 
-class RadarSystemClass	// NAME 2 d24: class-from-file (D24) for radar_system.cpp
+class RadarSystem  // NAME 5 thunk confirmed: the client's anchored thunks 0x409679 ??0 / 0x407775 ??1; was RadarSystemClass
 {
 public:
-	RadarSystemClass(SpaceClientClass *client);					// 0x7BC770 (the main view's 0x50BA60)  // NAME 2 [client]: what it stores
-	~RadarSystemClass();								// 0x7BC930 (the main view's Shutdown 0x50C2F0)
+	RadarSystem(SpaceClientClass *client);					// 0x7BC770 (the main view's 0x50BA60)  // NAME 5 thunk confirmed: anchored 0x409679; NAME 2 [client]: what it stores
+	~RadarSystem();								// 0x7BC930 (the main view's Shutdown 0x50C2F0)  // NAME 5 thunk confirmed: anchored 0x407775
 	void Unknown_7BD920(int index);						// 0x7BD920 (cpacket.cpp: WARP_INDEX 156)  // NAME 3 agree qwen+sonnet [index]: the packet's Index
 	void Set_Target(ClientObjectClass *target);		// 0x7BD6E0 (the main view's 0x513630 / 0x512400: the target)  // NAME 3 agree qwen+sonnet [target 2 builder]; was Unknown_7BD6E0: what 0x512400 passes
 	void Clear_Paths(bool arg);						// 0x7BCA40 (the main view's slot +0x18): both paths cleared  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_7BCA40: never read

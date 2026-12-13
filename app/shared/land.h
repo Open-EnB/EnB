@@ -102,11 +102,11 @@ public:
 };
 
 // NAME 1: one record per patch, 0x28 bytes (new[]'d by Load_Assets 0x4691D0; ctor 0x474990, dtor 0x4749D0)
-class LandPatchRecordClass
+class DecorationStruct  // NAME 5 thunk confirmed: the client's anchored thunks 0x40CCD4 ??0 / 0x403A17 ??1; was LandPatchRecordClass
 {
 public:
-	LandPatchRecordClass(void);
-	~LandPatchRecordClass(void);
+	DecorationStruct(void);
+	~DecorationStruct(void);
 
 // NAME 1: members after their offsets (ctor 0x474990)
 // +0x00 / +0x08 the decorations' and their shadows' vertex buffers, +0x04 / +0x0C their index buffers: Build_Decorations
@@ -277,7 +277,7 @@ protected:
 	RefCountPtr<VertexMaterialClass>	TreeMaterial;				// +0x180, the trees' material (released by 0x46BEC0, Render's Set_Material)	// NAME 3 agree qwen+sonnet; was Unknown180
 	ShaderClass					ShadowShader;	// NAME 3 agree qwen+sonnet; was Unknown184
 	RefCountPtr<VertexMaterialClass>	ShadowMaterial;				// +0x188, the shadows' material (0x46BEC0)	// NAME 3 agree qwen+sonnet; was Unknown188
-	LandPatchRecordClass *	PatchRecords;							// +0x18C, PatchCount
+	DecorationStruct *	PatchRecords;							// +0x18C, PatchCount  // NAME 2 builder: the patches' records
 	bool							HasTrees;	// NAME 3 agree qwen+sonnet; was Unknown190
 	bool							HasShadows;	// NAME 3 agree qwen+sonnet; was Unknown191
 	bool							DecorationsEnabled;	// NAME 3 agree qwen+sonnet; was Unknown192

@@ -144,7 +144,7 @@ void RenderStateSoundClass::Unknown_30(RenderStateTrackerClass *owner, float sec
 				Unknown_4584B0(owner, 0, Link);
 				Unknown_45FA30();
 			} else {
-				Unknown_457E90();
+				Delete_Render_State();
 			}
 		} else if (!Test_Flag(14)) {
 			Sound->Set_Transform(owner->Get_Transform());

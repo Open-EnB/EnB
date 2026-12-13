@@ -2049,7 +2049,7 @@ bool IncapacitanceDetailsPacket::Process_Packet(void *instance)
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return(true);
-	sclient->CameraManager->Unknown_79B2B0(0x19);
+	sclient->CameraManager->Set_Bit(0x19);
 	sclient->MainView->Cpit->On_Incapacitance_Details(this);
 	return(true);
 }
@@ -2105,28 +2105,28 @@ bool CameraControlPacketClass::Process_Packet(void *instance)  // NAME 5 [instan
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();  // NAME 2 builder
 	switch (Message) {
 		case 0:
-			sclient->CameraManager->Unknown_79B2B0(0x0C);
+			sclient->CameraManager->Set_Bit(0x0C);
 			{ int id = GameID; sclient->DockTargetID = id; }  // NAME 2 builder
 			break;
 		case 1:
-			sclient->CameraManager->Unknown_79B2B0(0x0D);
+			sclient->CameraManager->Set_Bit(0x0D);
 			{ int id = GameID; sclient->Unknown13B0 = id; }  // NAME 2 builder
 			break;
 		case 2:
-			sclient->CameraManager->Unknown_79B2B0(0);
+			sclient->CameraManager->Set_Bit(0);
 			break;
 		case 3:
-			sclient->CameraManager->Unknown_79B2B0(0x0F);
+			sclient->CameraManager->Set_Bit(0x0F);
 			{ int id = GameID; sclient->TractorTargetID = id; }  // NAME 2 builder
 			break;
 		case 4:
-			sclient->CameraManager->Unknown_79B2B0(6);
+			sclient->CameraManager->Set_Bit(6);
 			{ int id = GameID; sclient->Unknown13BC = id; }  // NAME 2 builder
 			sclient->Get_Ship()->Unknown_6FC950(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
 			break;
 		case 5:
-			sclient->CameraManager->Unknown_79B2B0(0x0A);
+			sclient->CameraManager->Set_Bit(0x0A);
 			{ int id = GameID; sclient->DockTargetID = id; }  // NAME 2 builder
 			sclient->Get_Ship()->Unknown_6FC950(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
@@ -2136,14 +2136,14 @@ bool CameraControlPacketClass::Process_Packet(void *instance)  // NAME 5 [instan
 			}
 			break;
 		case 6:
-			sclient->CameraManager->Unknown_79B2B0(0x17);
+			sclient->CameraManager->Set_Bit(0x17);
 			break;
 		case 7:
 			sclient->TractorTargetID = 0;
-			sclient->CameraManager->Unknown_79B2B0(0x10);
+			sclient->CameraManager->Set_Bit(0x10);
 			break;
 		case 8:
-			sclient->CameraManager->Unknown_79B2B0(0x19);
+			sclient->CameraManager->Set_Bit(0x19);
 			break;
 	}
 	return(true);
@@ -2287,7 +2287,7 @@ bool WarpIndexPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	MainViewClass *mainview = sclient->MainView;
 	FAIL_IF(!mainview) return(true);
-	RadarSystemClass *radar = mainview->Radar;
+	RadarSystem *radar = mainview->Radar;  // NAME 2 builder
 
 	FAIL_IF(!radar) return(true);
 	radar->Unknown_7BD920(Index);

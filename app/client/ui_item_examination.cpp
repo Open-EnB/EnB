@@ -81,7 +81,7 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	GadgetClass *main_gadget = Peek_Main_Gadget();	// NAME 2 builder
 	FAIL_IF(!main_gadget) return;
 
-	Title = Create_NEW(new ItemExaminationTitleClass());
+	Title = Create_NEW(new UIItemExaminationTitleClass());
 	Add_Element(Title, 0);
 
 	CloseButton = DynamicWindowIconClass::Create("if_x.tga", CloseButtonSize, 0x60);

@@ -999,6 +999,9 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
+"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
+"0x926E60"
+],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -1111,10 +1114,11 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94C390",
-"0x94F000"
+"0x94F000",
+"0x950DF0"
 ],
 "?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
+"0x94F000",
 "0x950DF0"
 ],
 "?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
@@ -2066,8 +2070,7 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390",
-"0x94F000"
+"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2702,7 +2705,7 @@
 "data:??_B?1???id@?$numpunct@D@std@@$D@@9@51": [
 "0xC416C7"
 ],
-"data:??_B?1??Get@DurationAccessorClass@@UAEABIXZ@51": [
+"data:??_B?1??Get@DurationAccessorClass@@UBEABIXZ@51": [
 "0xC416DC"
 ],
 "data:??_B?1??Get_Unknown1AC@@YAPAVSubsInterfaceClass@@XZ@51": [
@@ -3017,7 +3020,7 @@
 "data:?Enabled@BandwidthAccountingClass@@2_NA": [
 "0xBF40A8"
 ],
-"data:?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UAddressStatsClass@@@@A": [
+"data:?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UBandwidthStatsStruct@BandwidthAccountingClass@@@@A": [
 "0xBF4048"
 ],
 "data:?Error@?$Int@$0EA@@@2HA": [
@@ -3227,7 +3230,7 @@
 "data:?ProgramInstance@@3PAUHINSTANCE__@@A": [
 "0xC1E1B8"
 ],
-"data:?Public_Palettes@PaletteManagerClass@@2V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
+"data:?Public_Palettes@PaletteManagerClass@@2V?$vector@PAUImageStruct@@V?$allocator@PAUImageStruct@@@std@@@std@@A": [
 "0xBF3F58"
 ],
 "data:?Queue@KeyboardHandlerClass@@2PAVKeyQueueClass@@A": [
@@ -3260,7 +3263,7 @@
 "data:?ScreenResolution@Render2DClass@@1VRectClass@@A": [
 "0xC07550"
 ],
-"data:?Secret_Palettes@PaletteManagerClass@@2V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
+"data:?Secret_Palettes@PaletteManagerClass@@2V?$vector@PAUImageStruct@@V?$allocator@PAUImageStruct@@@std@@@std@@A": [
 "0xBF3F68"
 ],
 "data:?SectorTypeNames@@3PAPADA": [
@@ -3480,6 +3483,18 @@
 "data:?UnknownGlobal@?$DeltaTemplate@W4ItemStateEnum@@@@2HA": [
 "0xC41690"
 ],
+"data:?UnknownGlobal@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@2HA": [
+"0xC41638"
+],
+"data:?UnknownGlobal@?$DeltaTemplate@W4ManufacturingModeEnum@@@@2HA": [
+"0xC41634"
+],
+"data:?UnknownGlobal@?$DeltaTemplate@W4ManufacturingValidityEnum@@@@2HA": [
+"0xC41640"
+],
+"data:?UnknownGlobal@?$DeltaTemplate@W4MfgSubCategoryEnum@@@@2HA": [
+"0xC41630"
+],
 "data:?UnknownGlobal@?$DeltaTemplate@W4ProfessionType@@@@2HA": [
 "0xC41674"
 ],
@@ -3488,18 +3503,6 @@
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@2HA": [
 "0xC41688"
-],
-"data:?UnknownGlobal@?$DeltaTemplate@W4UnknownB0122CEnum@@@@2HA": [
-"0xC41630"
-],
-"data:?UnknownGlobal@?$DeltaTemplate@W4UnknownB0133CEnum@@@@2HA": [
-"0xC41638"
-],
-"data:?UnknownGlobal@?$DeltaTemplate@W4UnknownB01394Enum@@@@2HA": [
-"0xC41640"
-],
-"data:?UnknownGlobal@?$DeltaTemplate@W4UnknownB013ECEnum@@@@2HA": [
-"0xC41634"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@2HA": [
 "0xC41564"
@@ -3763,7 +3766,7 @@
 "data:?_Id_cnt@id@locale@std@@0HA": [
 "0xC40F6C"
 ],
-"data:?_Instance@Unknown431E30Class@@2PAV1@A": [
+"data:?_Instance@AmbientSoundClass@@2PAV1@A": [
 "0xBDAC38"
 ],
 "data:?_Instances@ControlKeysRegistry@@2V?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@A": [
@@ -3985,7 +3988,7 @@
 "data:?_UnknownInvalidationTime@TextureLoader@@2IA": [
 "0xC01290"
 ],
-"data:?_entries@?1??_GetEntries@GameDispatchClass@@SGPBU_ATL_INTMAP_ENTRY@ATL@@XZ@4QBU34@B": [
+"data:?_entries@?1??_GetEntries@GameDispatch@@SGPBU_ATL_INTMAP_ENTRY@ATL@@XZ@4QBU34@B": [
 "0xB07380"
 ],
 "data:?_theInstance@WWAudioClass@@0PAV1@A": [
@@ -4042,7 +4045,7 @@
 "data:?scale@?1??Edge_Horizon_Scale@@YAMXZ@4MB": [
 "0xAE9ACC"
 ],
-"data:?zero@?1??Get@DurationAccessorClass@@UAEABIXZ@4VDurationClass@@A": [
+"data:?zero@?1??Get@DurationAccessorClass@@UBEABIXZ@4VDurationClass@@A": [
 "0xC416E8"
 ],
 "data:_IID_IBindStatusCallback": [
