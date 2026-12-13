@@ -50,7 +50,7 @@ void ThrustButtonClass::Unknown_674120(bool on) { if (on) { Unknown80 = 1; } els
 // @0x674160
 void ThrustButtonClass::Unknown_674160(bool on) { if (on) { Unknown80 = 2; } else { Unknown80 = 0; } }
 // @0x6741A0
-UIBackGadget::UIBackGadget(UIMeshClass *mesh, const char *name) : UIMeshGadgetClass(mesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
+UIBackGadget::UIBackGadget(UIMeshClass *mesh, char *name) : UIMeshGadgetClass(mesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
 // @0x674260
 UIBackGadget::UIBackGadget(const RefCountPtr<RenderObjClass> &model) : UIMeshGadgetClass(model.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
 // @0x6742F0
