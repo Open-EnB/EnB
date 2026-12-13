@@ -66,8 +66,8 @@ public:
 	static void Print_Address(int index, int row);												// 0x84CB80  // NAME 2: what it does
 	static void Print();																		// 0x84CC50  // NAME 2: what it does
 	static int Compare(void const *a, void const *b);											// 0x84D150  // NAME 2: what it does
-	static void Sort_Stats();																			// 0x84D180  // NAME 5 thunk probable; was Sort
-	static void Reset_Stats();																		// 0x84D1C0  // NAME 5 thunk probable; was Reset
+	private: static void Sort_Stats(); public:																			// 0x84D180  // NAME 5 thunk probable; was Sort
+	private: static void Reset_Stats(); public:																		// 0x84D1C0  // NAME 5 thunk probable; was Reset
 	static int Find(unsigned int ip, unsigned short port, bool add);							// 0x84D240  // NAME 2: what it does
 	static void Record_In(unsigned int ip, unsigned short port, int extra, unsigned int bytes);	// 0x84D380  // NAME 2: what it does
 	static void Record_Out(unsigned int ip, unsigned short port, int extra, unsigned int bytes);	// 0x84D510  // NAME 2: what it does

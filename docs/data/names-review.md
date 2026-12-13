@@ -37150,7 +37150,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `RenderStateRenderObjClass` | `app/shared/rs_track.h:99` |
 | probable | `Render_Orbitals` | `app/client/scriptedmovie.h:68` |
 | probable | `Reset` | `app/shared/stars.h:58` |
-| probable | `Reset_Stats` | `app/wwudp/bandwidthaccounting.cpp:70` |
 | probable | `Rest` | `app/shared/auxdata/name.h:38` |
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
 | probable | `Restore_User_Keys` | `app/client/control_keys_manager.h:143` |
@@ -37277,7 +37276,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `SlotDataGadget::Update_Render` | `app/client/gd_slot_data.cpp:237` |
 | probable | `SlotDataShortcutGadget` | `app/client/gd_slot_data.h:76` |
 | probable | `SlotDataShortcutInterface::Create_Gadget_From_Key` | `app/client/ui_slot_scut.cpp:263` |
-| probable | `Sort_Stats` | `app/wwudp/bandwidthaccounting.cpp:69` |
 | probable | `SoundManagerClass::Stop_Sound` | `app/client/sound_manager.cpp:88` |
 | probable | `SpaceClientOptionsClass::Add_Camera_Mode` | `app/client/soptions.cpp:91` |
 | probable | `SplineDatabaseClass::Delete_Spline` | `app/shared/spln_db.cpp:963` |
@@ -37506,6 +37504,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x7B5BF0` | `app/client/gutter_data.h:43` |
 | probable | `x83CA30` | `app/common/game_action_validity.h:39` |
 | probable | `x83F7E0` | `app/common/item_info.h:93` |
+| probable | `x84D180` | `app/wwudp/bandwidthaccounting.cpp:69` |
+| probable | `x84D1C0` | `app/wwudp/bandwidthaccounting.cpp:70` |
 | probable | `xBE6688` | `app/client/slot_data.h:53` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:194` |
 | probable (TCP slot 0x8299D0 | `TCPConnectionClass::Get_Remote_IP` | `app/common/tcpconn.cpp:389` |
