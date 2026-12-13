@@ -2,8 +2,8 @@
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Interim header (D137): the client holds no string of the header that declares this gadget. Its code, 0x671300-0x671790,
-**	opens the object of gd_text_editor.cpp (see the notes there), but ui_avatr.cpp, ui_cpit.cpp, gd_buffgadg.h and others
-**	use the class without the editor.
+**	is its own object, unknown_671300.cpp (its table 0xAFB278 precedes gd_text_editor.cpp's .rdata); ui_avatr.cpp,
+**	ui_cpit.cpp, gd_buffgadg.h and others use the class.
 */
 
 #if defined(_MSC_VER)

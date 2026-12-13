@@ -24,97 +24,97 @@
 #include "..\..\wwmath\vector2.h"
 #include "..\shared\auth_product.h"
 #include "gadget.h"
-// @0x671300
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, LayerClass &layer, int scroll_x, int scroll_y, int flags) :
-	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
-	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
-	Unknown78(scroll_x), ScrollV(scroll_y)
-{
-	if (bar_model) {
-		UVController = new UVControllerClass(bar_model, 0, 0);
-	}
-}
-// @0x671410
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, int scroll_x, int scroll_y, int flags) :
-	UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
-	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
-	Unknown78(scroll_x), ScrollV(scroll_y)
-{
-	if (bar_model) {
-		UVController = new UVControllerClass(bar_model, 0, 0);
-	}
-}
-// @0x6714F0
-Unknown_671300Class::~Unknown_671300Class()
-{
-	if (UVController) {
-		delete UVController;
-		UVController = NULL;
-	}
-}
-// @0x671570
-bool Unknown_671300Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
-{
-	if (Is_Enabled()) {
-		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			RenderObjButtonClass::Action(event, x, y, mask);
-			Unknown64 = true;
-			return true;
-		}
-		if (mask & (LEFTHELD | RIGHTHELD)) {
-			RenderObjButtonClass::Action(event, x, y, mask);
-			Unknown65 = true;
-			return true;
-		}
-		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-			RenderObjButtonClass::Action(event, x, y, mask);
-			MiddleButtonHeld = true;
-			return true;
-		}
-	}
-	return false;
-}
-// @0x671630
-void Unknown_671300Class::Clear_Button_Flags()
-{
-	Unknown64 = false;
-	Unknown65 = false;
-	MiddleButtonHeld = false;
-}
-// @0x671650
-void Unknown_671300Class::Set_Alpha(float speed)
-{
-	IsScrolling = true;
-	Unknown70 = speed;
-}
-// @0x671670
-void Unknown_671300Class::Unknown_A8()
-{
-	IsScrolling = false;
-	ScrollTime = 0;
-	Unknown70 = 0;
-	UVController->Set_UV_Offset(Vector2(0, 0));
-}
-// @0x6716B0
-void Unknown_671300Class::On_Frame_Update()
-{
-	if (UVController && IsScrolling) {
-		ScrollTime += WW3D::Get_Frame_Time() * 0.001f;
-		float offset = ScrollTime * Unknown70;
-		UVController->Set_UV_Offset(Vector2(Unknown78 * offset, ScrollV * offset));
-	}
-}
-// @0x671740
-void Unknown_671300Class::Unknown_671740(bool on, float speed)
-{
-	if (on) {
-		Set_Alpha(speed);
-		Unknown_66C2D0();
-		return;
-	}
-	Unknown_A8();
-	Unknown_66C360();
-}
+// Unknown_671300Class 0x671300-0x671790 is its own object: unknown_671300.cpp (see the notes below).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // @0x671790
 TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text) :  // NAME 2 builder [slider 2]
 	RenderObjGadgetClass(NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::KEYBOARD),
@@ -642,9 +642,10 @@ bool TextEditorGadget::Unknown_6735A0(float x, float y)
 **	client's line 361, D25: blank lines keep it there).
 **
 **	The object's bounds: <string>'s initialiser (workflow.md 3.3) ends the object before at 0x6712D0 and this one at
-**	0x673EB0, with none between, and every gadget object of the range carries one. So Unknown_671300Class (0x671300-0x671790,
-**	table 0xAFB278, no string of its own) sits in this object: D137, the placement is evidence of bounds only, the header
-**	unknown_671300.h is interim. The table 0xAFB3D4 follows 0xAFB278 in .rdata.
+**	0x673EB0, with none between. Unknown_671300Class (0x671300-0x671790) is not in it: its table 0xAFB278 lies before
+**	this object's __stl_prime_list copy 0xAFB34C in .rdata, and VC6 puts an object's plain .rdata (the copy) before every
+**	vtable it emits, so the table is an earlier object's: unknown_671300.cpp, which has neither <string> nor a prime
+**	copy. The line of the block it held is kept blank (the FAIL_IF on line 361).
 **
 **	The rest of the object: std::vector<RefCountPtr<FontSys> >'s instances 0x673620-0x673E80 and the initialiser.
 */
