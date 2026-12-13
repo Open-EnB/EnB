@@ -20,7 +20,7 @@
 #define MANUFACTURING_DEFS_H
 
 // NAME 1: the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type_Name 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0)
-enum UnknownB0122CEnum	// vtable 0xB0122C, 4 bytes
+enum MfgSubCategoryEnum	// vtable 0xB0122C, 4 bytes  // NAME 5 thunk confirmed: 4 of 15 contained slots (5 names tried; MFG_SUBCATEGORY_*); was UnknownB0122CEnum
 {
 	MFG_SUBCATEGORY_NONE = -1,	// NAME 2 builder: 'None' of 0xBAEDD0
 	MFG_SUBCATEGORY_BEAM = 100,	// NAME 2 builder: 'Beam' of 0xBAEDD0
@@ -66,7 +66,7 @@ enum UnknownB0122CEnum	// vtable 0xB0122C, 4 bytes
 	MFG_SUBCATEGORY_REFINED_ENGINE_CORE_METALS = 211	// NAME 2 builder: 'Refined Engine COre Mtls' of 0xBAEDD0
 };
 // NAME 1: the value type of the leaf vtable 0xB0133C (its KVPair's Get_Type_Name 0x708AE0 says 'int'; no name in Net-7 or C#): a formula's difficulty (names 0xBAEF8C)
-enum UnknownB0133CEnum	// vtable 0xB0133C, 4 bytes
+enum ManufacturingDifficultyEnum	// vtable 0xB0133C, 4 bytes  // NAME 5 thunk confirmed: 3 of 14 contained slots (MANUFACTURING_DIFFICULTY_*); was UnknownB0133CEnum
 {
 	MANUFACTURING_DIFFICULTY_INVALID = 0,	// NAME 5 assert: the FAIL_IF of 0x846160, 'Invalid' of 0xBAEF8C
 	MANUFACTURING_DIFFICULTY_AUTOMATIC,	// NAME 2 builder: 'Automatic' of 0xBAEF8C
@@ -78,7 +78,7 @@ enum UnknownB0133CEnum	// vtable 0xB0133C, 4 bytes
 	NUM_MANUFACTURING_DIFFICULTY	// NAME 5 assert: the FAIL_IF of 0x846160 (7)
 };
 // NAME 1: the value type of the leaf vtable 0xB01394 (its KVPair's Get_Type_Name 0x708970 says 'int'; no name in Net-7 or C#): an attempt's validity (names 0xBAEF44)
-enum UnknownB01394Enum	// vtable 0xB01394, 4 bytes
+enum ManufacturingValidityEnum	// vtable 0xB01394, 4 bytes  // NAME 5 thunk confirmed: 5 of 19 contained slots, the search's best of 5.3e7 names (5e-8; MANUFACTURING_VALIDITY_*); was UnknownB01394Enum
 {
 	MANUFACTURING_VALIDITY_START = 0,	// NAME 5 assert: the FAIL_IF of 0x846090
 	MANUFACTURING_VALIDITY_NO_TARGET = MANUFACTURING_VALIDITY_START,	// NAME 2 builder: 'NoTarget' of 0xBAEF44
@@ -103,7 +103,7 @@ enum UnknownB01394Enum	// vtable 0xB01394, 4 bytes
 };
 // NAME 1: the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type_Name 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30)
 // (the client's FAIL_IF 'mode < MODE_NONE || mode > MODE_DISMANTLE')
-enum UnknownB013ECEnum	// vtable 0xB013EC, 4 bytes  // NAME 1 neutral: the lab's mode, no client text names the type
+enum ManufacturingModeEnum	// vtable 0xB013EC, 4 bytes  // NAME 5 thunk confirmed: 5 of 18 contained slots, the search's best of 5.3e7 names (2e-7; the lab's mode); was UnknownB013ECEnum
 {
 	MODE_NONE = 0,  // NAME 5 assert: 'mode < MODE_NONE || mode > MODE_DISMANTLE'
 	MODE_MANUFACTURE,		// NAME 3 agree qwen+sonnet: the name table
@@ -113,14 +113,14 @@ enum UnknownB013ECEnum	// vtable 0xB013EC, 4 bytes  // NAME 1 neutral: the lab's
 	MODE_COUNT				// String_To_Value's bound (it reads one past the table)  // NAME 1: by analogy with MANUFACTURING_VALIDITY_COUNT
 };
 
-bool String_To_Value(const char *text, UnknownB0122CEnum *value);				// 0x8456C0
-char *Value_To_String(char *buf, int size, UnknownB0122CEnum value);			// 0x845780
-bool String_To_Value(const char *text, UnknownB0133CEnum *value);				// 0x846110
-char *Value_To_String(char *buf, int size, UnknownB0133CEnum value);			// 0x846160
-bool String_To_Value(const char *text, UnknownB01394Enum *value);				// 0x846040
-char *Value_To_String(char *buf, int size, UnknownB01394Enum value);			// 0x846090
-bool String_To_Value(const char *text, UnknownB013ECEnum *value);				// 0x8458C0
-char *Value_To_String(char *buf, int size, UnknownB013ECEnum value);			// 0x845910
+bool String_To_Value(const char *text, MfgSubCategoryEnum *value);				// 0x8456C0
+char *Value_To_String(char *buf, int size, MfgSubCategoryEnum value);			// 0x845780
+bool String_To_Value(const char *text, ManufacturingDifficultyEnum *value);				// 0x846110
+char *Value_To_String(char *buf, int size, ManufacturingDifficultyEnum value);			// 0x846160
+bool String_To_Value(const char *text, ManufacturingValidityEnum *value);				// 0x846040
+char *Value_To_String(char *buf, int size, ManufacturingValidityEnum value);			// 0x846090
+bool String_To_Value(const char *text, ManufacturingModeEnum *value);				// 0x8458C0
+char *Value_To_String(char *buf, int size, ManufacturingModeEnum value);			// 0x845910
 
 
 
@@ -161,14 +161,14 @@ bool String_To_Value(const char *buf, MfgTypeEnum *value);						// 0x8452C0
 char *Value_To_String(char *buf, int size, MfgTypeEnum value);					// 0x845380
 bool String_To_Value(const char *buf, MfgCategoryEnum *value);					// 0x8454C0
 char *Value_To_String(char *buf, int size, MfgCategoryEnum value);				// 0x845580
-ManufacturingModeBitFlag Mode_To_Bit_Flag(UnknownB013ECEnum mode);				// 0x845990  // NAME 2: what it does
-UnknownB013ECEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag);				// 0x845A10  // NAME 2: what it does
+ManufacturingModeBitFlag Mode_To_Bit_Flag(ManufacturingModeEnum mode);				// 0x845990  // NAME 2: what it does
+ManufacturingModeEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag);				// 0x845A10  // NAME 2: what it does
 bool String_To_Value(const char *text, ManufacturingModeBitFlag *value);		// 0x845AA0
 char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value);		// 0x845D40
-bool Is_Validity_Failure(UnknownB01394Enum validity);							// 0x8461E0 (0..12)  // NAME 2: what it does
+bool Is_Validity_Failure(ManufacturingValidityEnum validity);							// 0x8461E0 (0..12)  // NAME 2: what it does
 
-bool Is_Validity_Success(UnknownB01394Enum validity);							// 0x846240 (16..17)  // NAME 2: what it does
+bool Is_Validity_Success(ManufacturingValidityEnum validity);							// 0x846240 (16..17)  // NAME 2: what it does
 
 
-bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; outside the guard: ui_manu.cpp and ui_refinery.cpp call it)  // NAME 2 builder [validity 2]: what it does
+bool Is_Validity_Attempt(ManufacturingValidityEnum validity);							// 0x846210 (14..17: an attempt's result; outside the guard: ui_manu.cpp and ui_refinery.cpp call it)  // NAME 2 builder [validity 2]: what it does
 #endif

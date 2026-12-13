@@ -63,14 +63,14 @@ static const char *Unknown_B796E4[] = { " ", "Very Easy", "Easy", "Moderate", "H
 
 
 // The item's fields this file reads (as ui_manu.cpp's)
-// 'Validity': ManufacturingLabAuxData's DeltaTemplate<UnknownB01394Enum> (aux_roots.h; its per-class global 0xC41640)
+// 'Validity': ManufacturingLabAuxData's DeltaTemplate<ManufacturingValidityEnum> (aux_roots.h; its per-class global 0xC41640)
 
 
 
 
 
 
-// 'Mode': ManufacturingLabAuxData's DeltaTemplate<UnknownB013ECEnum> (aux_roots.h; its per-class global 0xC41634)
+// 'Mode': ManufacturingLabAuxData's DeltaTemplate<ManufacturingModeEnum> (aux_roots.h; its per-class global 0xC41634)
 
 
 
@@ -330,7 +330,7 @@ void AnalyzeDismantleInterface::Update_Render()
 					OverStrip->Set_Drag_Enabled(true);
 				}
 			}
-			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder
+			const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");  // NAME 2 builder
 			if (validity != NULL && validity->Get_Value() == MANUFACTURING_VALIDITY_ATTEMPT_NEAR_SUCCESS) {
 				int player = Client->Get_Player_ID(); ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
 			}
@@ -340,12 +340,12 @@ void AnalyzeDismantleInterface::Update_Render()
 
 
 
-		const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder [name, validity]
+		const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");  // NAME 2 builder [name, validity]
 		if (validity != NULL && validity->Get_Value() != MANUFACTURING_VALIDITY_VALID) {
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
-			const DeltaTemplate<UnknownB013ECEnum> *mode = Find_Valid<DeltaTemplate<UnknownB013ECEnum> >(TargetAuxData, "Mode");  // NAME 2 builder [mode_name, mode]
+			const DeltaTemplate<ManufacturingModeEnum> *mode = Find_Valid<DeltaTemplate<ManufacturingModeEnum> >(TargetAuxData, "Mode");  // NAME 2 builder [mode_name, mode]
 			if (mode != NULL) {
 				bool analyze = mode->Get_Value() == MODE_ANALYZE;	// NAME 2 builder: whether the item's Mode is analysis (2)
 				const char *result = NULL;
@@ -392,7 +392,7 @@ void AnalyzeDismantleInterface::Update_Render()
 			}
 		}
 	} else if (TargetAuxData->Is_Changed()) { Unknown_545610(); }
-	{ const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder [validity]
+	{ const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Changed<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");  // NAME 2 builder [validity]
 	if (validity != NULL) {
 		Unknown_545610();
 		Show_Failure_Message();
@@ -533,7 +533,7 @@ void AnalyzeDismantleInterface::Update_Changed_Texts()
 		sprintf(text, "%1.0f%%", critical_probability->Get_Value() * 100.0f);
 		Unknown_544C50(5, true, text);
 	}
-	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder
+	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Changed<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");  // NAME 2 builder
 	if (validity) {
 		const char *message = NULL;
 		switch (validity->Get_Value()) {
@@ -577,14 +577,14 @@ void AnalyzeDismantleInterface::Unknown_545610()  // NAME 1 neutral
 
 
 
-	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder
+	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");  // NAME 2 builder
 	if (!validity) {
 		Disable_Go();
 
 		return;
 	}
 	const char *go = NULL;
-	const DeltaTemplate<UnknownB013ECEnum> *mode = Find_Valid<DeltaTemplate<UnknownB013ECEnum> >(TargetAuxData, "Mode");  // NAME 2 builder
+	const DeltaTemplate<ManufacturingModeEnum> *mode = Find_Valid<DeltaTemplate<ManufacturingModeEnum> >(TargetAuxData, "Mode");  // NAME 2 builder
 	bool analyze = (mode && mode->Get_Value() == 2);	// NAME 2 builder: whether the item's Mode is analysis (2)
 	if (analyze) {
 		Unknown_544C50(8, true, Unknown_B796A8[11]);
@@ -622,7 +622,7 @@ void AnalyzeDismantleInterface::Start_Analysis()
 	if (OverStrip) {
 		OverStrip->Set_Drag_Enabled(false);
 	}
-	const DeltaTemplate<UnknownB013ECEnum> *mode = Find_Valid<DeltaTemplate<UnknownB013ECEnum> >(TargetAuxData, "Mode");  // NAME 2 builder
+	const DeltaTemplate<ManufacturingModeEnum> *mode = Find_Valid<DeltaTemplate<ManufacturingModeEnum> >(TargetAuxData, "Mode");  // NAME 2 builder
 	if (mode) {
 		if (mode->Get_Value() == 2) {
 			Unknown_544C50(6, true, Unknown_B796A8[0]);
@@ -657,7 +657,7 @@ void AnalyzeDismantleInterface::Unknown_545D30()
 // @0x545E40
 void AnalyzeDismantleInterface::Unknown_545E40()  // NAME 1 neutral
 {
-	const DeltaTemplate<UnknownB0122CEnum> *current = Find_Valid<DeltaTemplate<UnknownB0122CEnum> >(TargetAuxData, "CurrentItemCategory");  // NAME 2 builder
+	const DeltaTemplate<MfgSubCategoryEnum> *current = Find_Valid<DeltaTemplate<MfgSubCategoryEnum> >(TargetAuxData, "CurrentItemCategory");  // NAME 2 builder
 	if (current) {
 		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the PrimaryCategories field
 		if (categories) {
