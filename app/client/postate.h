@@ -36,11 +36,11 @@ class SpaceClientClass;
 
 
 // A state that forwards every slot to a second one (vtable 0xB026EC; no constructor call found in the client)
-class ForwardingPositionalStateClass : public PositionalStateClass	// NAME 3 agree qwen+sonnet; was UnknownB026ECClass: neutral (D10), named by its vtable
+class PositionalAdapterClass : public PositionalStateClass	// NAME 5 thunk confirmed: combosearch 8 of 9 sure slots, 7e-20 expected false; was ForwardingPositionalStateClass, UnknownB026ECClass
 {
 public:
-	ForwardingPositionalStateClass(PositionalStateClass *state);	// 0x714870  // NAME 1 [state]: neutral
-	virtual ~ForwardingPositionalStateClass();				// 0x714940 (scalar deleting 0x714910)
+	PositionalAdapterClass(PositionalStateClass *state);	// 0x714870  // NAME 1 [state]: neutral
+	virtual ~PositionalAdapterClass();				// 0x714940 (scalar deleting 0x714910)
 	virtual int Get_Type();					// 0x7149D0
 	virtual Matrix3D Get_Current_Transform(unsigned int time);	// 0x714A10  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);	// 0x714A60  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's

@@ -47,13 +47,13 @@ const float Unknown_B026D0 = 150.0f;	// (0x716400 squares it)  // NAME 1: neutra
 
 
 
-ForwardingPositionalStateClass::ForwardingPositionalStateClass(PositionalStateClass *state) :
+PositionalAdapterClass::PositionalAdapterClass(PositionalStateClass *state) :
 	PositionState(state)
 {
 	G_ASSERT(PositionState);
 }
 
-ForwardingPositionalStateClass::~ForwardingPositionalStateClass()
+PositionalAdapterClass::~PositionalAdapterClass()
 {
 
 	G_ASSERT(PositionState);
@@ -61,31 +61,31 @@ ForwardingPositionalStateClass::~ForwardingPositionalStateClass()
 
 }
 
-int ForwardingPositionalStateClass::Get_Type()
+int PositionalAdapterClass::Get_Type()
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Get_Type());
 }
 
-Matrix3D ForwardingPositionalStateClass::Get_Current_Transform(unsigned int time)
+Matrix3D PositionalAdapterClass::Get_Current_Transform(unsigned int time)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Get_Current_Transform(time));
 }
 
-Vector3 ForwardingPositionalStateClass::Get_Current_Position(unsigned int time)
+Vector3 PositionalAdapterClass::Get_Current_Position(unsigned int time)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Get_Current_Position(time));
 }
 
-Vector3 ForwardingPositionalStateClass::Get_Current_Velocity(unsigned int time)
+Vector3 PositionalAdapterClass::Get_Current_Velocity(unsigned int time)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Get_Current_Velocity(time));
 }
 
-Vector3 ForwardingPositionalStateClass::Get_Current_Rotation_Rate(unsigned int time)
+Vector3 PositionalAdapterClass::Get_Current_Rotation_Rate(unsigned int time)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Get_Current_Rotation_Rate(time));
