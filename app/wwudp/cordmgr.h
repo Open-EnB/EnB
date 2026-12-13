@@ -9,7 +9,7 @@
 **	CordCon), 4 / 5 CORD data 0x85A000 (to CordCon::handlePacket), 6 go-away 0x8586D0; anything
 **	else is logged ('Unexpected packet: ...') and answered with a 10-byte type-6 datagram.
 **	Rebuilt: the constructors, Init, destructor, Set_Buffers, Listen, Unlisten, Wait, Pump,
-**	Send_Go_Away, Process_Go_Away_Packet (NOT EXACT), Process_Zero_Read, Pump_Connections,
+**	Send_Go_Away, Process_Go_Away_Packet, Process_Zero_Read, Pump_Connections,
 **	Connect, Find_Connection, Cancel_Connect, Release, Pending_Messages, Pump_Releases,
 **	Get_Data_Socket, Find_Data_Socket, Process_CORD_Packet, Compute_Ticks, and the handshake
 **	handlers (Process_SYN1_Packet / Process_ACK1_Packet / Process_SYN2_Packet / Process_ACK2_Packet).
