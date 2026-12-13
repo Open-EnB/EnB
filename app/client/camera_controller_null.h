@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camera_controller_null.h. PROVISIONAL file name (D137): the camera
 // controller of state 0 (the object 0x798AE0-0x798D0F has no __FILE__, assert or string) (CM1, 2026-11-07).
-#ifndef CAMERA_CONTROLLER_NULL_H  // NAME 1 [camera_controller_null.h]: PROVISIONAL (D137): NullCameraControllerClass's words in a stem that sorts between camctrl_tractor / unknown_7979a0 and camera_manager (camctrl_null and nullcamera* do not); was unknown_798ae0
+#ifndef CAMERA_CONTROLLER_NULL_H  // NAME 1 [camera_controller_null.h]: PROVISIONAL (D137): NullCameraControllerClass's words in a stem that sorts between camctrl_tractor / camctrl_warp and camera_manager (camctrl_null and nullcamera* do not); was unknown_798ae0
 #define CAMERA_CONTROLLER_NULL_H
 
 #include "camctrl.h"

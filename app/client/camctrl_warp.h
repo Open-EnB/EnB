@@ -1,7 +1,7 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_7979a0.h. PROVISIONAL file name (D137): the camera
+// Earth & Beyond client (reconstruction): app\client\camctrl_warp.h. PROVISIONAL file name (D137): the camera
 // controller of state 2 (the object 0x7979A0-0x798ACF has no __FILE__ or assert) (CM1, 2026-11-07).
-#ifndef UNKNOWN_7979A0_H  // NAME 1 [unknown_7979a0.h]: PROVISIONAL (D137)
-#define UNKNOWN_7979A0_H
+#ifndef CAMCTRL_WARP_H  // NAME 2 d24 [camctrl_warp.h]: camctrl_ + WarpCameraControllerClass's stem, after camctrl_tractor and before camera_manager in retail's object order (D289; call C12); was unknown_7979a0
+#define CAMCTRL_WARP_H
 
 #include "camctrl.h"
 #include "vector3.h"
@@ -41,4 +41,4 @@ public:
 	int Unknown18;										// +0x18
 };
 
-#endif // UNKNOWN_7979A0_H
+#endif // CAMCTRL_WARP_H

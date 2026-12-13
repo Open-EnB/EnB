@@ -21,7 +21,7 @@ its own statics, no __FILE__; NAME 1); from the 2026-11-02 runs: unknown_6ca0c0.
 layout), unknown_msgbox.cpp, unknown_51c800.cpp, unknown_515640.cpp, unknown_458710.cpp, unknown_45e3f0.cpp,
 unknown_message.cpp / _record / _server / _filter (and Unknown_4BE9D0 in the filter's), mousetbl.h, enbassetmgr.h.
 Added by later runs: delta_visitor.cpp (KV2), unknown_45d840.cpp, unknown_763e00.cpp/.h (RS1), cammod.cpp, camctrl.h,
-camera_controller_null.cpp, unknown_7979a0.cpp (CM1), ui_proc.h, observer.h (UP1; the .cpp names are the client's),
+camera_controller_null.cpp, camctrl_warp.cpp (CM1), ui_proc.h, observer.h (UP1; the .cpp names are the client's),
 TimeMgrClass (SN1, D24 NAME 3), DeltaVisitorClass::Visit_Children 0x4B0860 left in unknown_root.cpp (moving it loses
 0x4A46F0), kv_encoder.cpp, kv_acc.cpp, kv_acc_string.h, kv_acc_time.h, kv_time_adds.cpp (no `__FILE__`;
 KVFilterEncoderClass's 0x4B5AD0-0x4B5D70 belong in kv_encoder_base.cpp's object by position, `<string>` initialiser

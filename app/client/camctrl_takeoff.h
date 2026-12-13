@@ -4,7 +4,7 @@
 #define CAMCTRL_TAKEOFF_H
 
 #include "camctrl.h"
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 #include "quat.h"
 
 // The camera manager's tenth controller (state 9; vtable 0xB05100, 0x60 bytes): the take-off, with effect 0x170 on the

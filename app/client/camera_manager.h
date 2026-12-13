@@ -10,7 +10,7 @@
 #include "cammod_chase.h"
 #include "camctrl.h"
 #include "camera_controller_null.h"
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 #include "camctrl_dock.h"
 #include "camctrl_emote.h"
 #include "camctrl_entersector.h"

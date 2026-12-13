@@ -4,7 +4,7 @@
 #define CAMCTRL_EMOTE_H
 
 #include "camctrl.h"
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 
 // The camera manager's eleventh controller (state 10; vtable 0xB04BEC, 0x10 bytes): holds the camera where it is,
 // at least four times 0x79B6B0's distance from the avatar
