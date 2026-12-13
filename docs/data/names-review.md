@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5031 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5979 | 25 |
-| 2 | one namer's description of what it is or does | 14590 | 2924 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16036 | 4128 |
+| 2 | one namer's description of what it is or does | 14597 | 2924 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16042 | 4127 |
 
 ## For review (score 3 and below)
 
@@ -3274,6 +3274,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `y1` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `x2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `y2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
+| 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1876` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:14` | element of the view's +0x14 list |
 | 1 | `unknown` | `app/client/html/htmlview.h:38` | untagged neutral name |
 | 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:46` | untagged neutral name |
@@ -8923,6 +8924,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_06` | `app/client/ui_manu_util.cpp:119` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ui_manu_util.cpp:127` | untagged neutral name |
 | 1 | `Unknown_5B7880` | `app/client/ui_manu_util.cpp:159` | untagged neutral name |
+| 1 | `Unknown_BE5C4C` | `app/client/ui_manu_util.cpp:202` | neutral: unreferenced, nothing shows its use; client 0xBE5C4C in ui_manu_util.obj's .bss slot 0xBE5C48-0xBE5C8C (S 55-57). PLACEMENT: provisional (D137): ui_manu_util, unknown_5b7ab0, ui_mesh or ui_mesh_interface (the objects before ui_mfd) could own it |
 | 1 | `ui_manu_util.h` | `app/client/ui_manu_util.h:3` | provisional header name for ui_manu_util.cpp (D137) |
 | 1 | `on` | `app/client/ui_manu_util.h:18` | neutral: parameter of Set_Visible |
 | 1 | `disabled` | `app/client/ui_manu_util.h:19` | neutral |
@@ -9084,6 +9086,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `PlayerMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:956` | neutral |
 | 1 | `Unknown5C2CD0Class` | `app/client/ui_mfd.cpp:975` | untagged neutral name |
 | 1 | `TargetMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:984` | neutral |
+| 1 | `Unknown_BE5C90` | `app/client/ui_mfd.cpp:1024` | neutral: unreferenced, nothing shows its use; client 0xBE5C90 in ui_mfd.obj's .bss slot 0xBE5C8C-0xBE5C9C (S 11-14). PLACEMENT: provisional (D137): ui_mfd is the only object before ui_mfd_extended_context |
 | 1 | `ui_mfd.h` | `app/client/ui_mfd.h:4` | provisional header name for ui_mfd.cpp |
 | 1 | `UIMFDValueStruct` | `app/client/ui_mfd.h:17` | neutral (D10) |
 | 1 | `Unknown0` | `app/client/ui_mfd.h:29` | untagged neutral name |
@@ -12682,6 +12685,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_745DD0` | `app/client/viewbttn.cpp:222` | untagged neutral name |
 | 1 | `Unknown_6B5E90` | `app/client/viewbttn.cpp:261` | untagged neutral name |
 | 1 | `Unknown_6B5FD0` | `app/client/viewbttn.cpp:404` | untagged neutral name |
+| 1 | `Unknown_BE66D4` | `app/client/viewbttn.cpp:471` | neutral: unreferenced, nothing shows its use; client 0xBE66D4-0xBE66F0 in viewbttn.obj's .bss slot 0xBE66D0-0xBE66F0 (32: S 25-27). PLACEMENT: provisional (D137): viewbttn, wnd_file, bar2d, bar3d ... (the objects before debris) could own it |
 | 1 | `UnknownAFE0B8Class` | `app/client/viewbttn.h:27` | neutral (D10) |
 | 1 | `UnknownAFE0B8Class` | `app/client/viewbttn.h:30` | neutral (D10): the class's |
 | 1 | `time` | `app/client/viewbttn.h:31` | what the gadget passes (the client's +0x10BC) |
@@ -13010,6 +13014,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_847CD0` | `app/common/optdlg.cpp:622` | neutral (D10), a page's control by its dialog item (NULL past the table's end) |
 | 1 | `id` | `app/common/optdlg.cpp:622` | neutral |
 | 1 | `controls` | `app/common/optdlg.cpp:622` | neutral |
+| 1 | `Unknown_847D20` | `app/common/optdlg.cpp:645` | the text file in a dialog (EULA, ROC); false when declined |
+| 1 | `filename` | `app/common/optdlg.cpp:645` | what WinMain passes |
 | 1 | `Unknown_846C90` | `app/common/optdlg.h:6` | neutral (D10) |
 | 1 | `player_relationship.cpp` | `app/common/player_relationship.cpp:1` | a stem that sorts between pal_mgr and prof (RelationshipClass does not), what it holds |
 | 1 | `ProfessionNames` | `app/common/prof.cpp:10` | what it holds |
@@ -13145,8 +13151,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `i` | `app/common/unknown_835cf0.cpp:43` | neutral: a loop index |
 | 1 | `value` | `app/common/unknown_835cf0.cpp:53` | neutral: parameter of Value_To_String |
 | 1 | `i` | `app/common/unknown_835cf0.cpp:55` | neutral: a loop index |
-| 1 | `Unknown_847D20` | `app/common/unknown_847d20.cpp:14` | the text file in a dialog (EULA, ROC); false when declined |
-| 1 | `filename` | `app/common/unknown_847d20.cpp:14` | what WinMain passes |
 | 1 | `Unknown_847D20` | `app/common/unknown_847d20.h:5` | the text file in a dialog (EULA, ROC); false when declined |
 | 1 | `filename` | `app/common/unknown_847d20.h:5` | what WinMain passes |
 | 1 | `Unknown50` | `app/common/unknown_galaxy.cpp:18` | untagged neutral name |
@@ -13368,7 +13372,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/input/unknown_42f360.cpp:33` | untagged neutral name |
 | 1 | `unknown_42f360.h` | `app/input/unknown_42f360.h:6` | neutral (D137) |
 | 1 | `InputUnknownAE71D0Class` | `app/input/unknown_42f360.h:14` | neutral (D10) |
-| 1 | `Unknown_BDAAE8` | `app/input/w32kbd.cpp:9` | neutral (D10) |
+| 1 | `Unknown_BDAAE8` | `app/input/w32kbd.cpp:9` | neutral: the table's use is shown, its name not (D10); Unknown_BDABEC unreferenced, client 0xBDABEC in w32kbd.obj's .bss slot (Key_Table_Initialized at +0x108). PLACEMENT: provisional (D137) |
+| 1 | `Unknown_BDAAE8` | `app/input/w32kbd.cpp:9` | neutral: parameter of Unknown_BDAAE8 |
+| 1 | `Unknown_BDABEC` | `app/input/w32kbd.cpp:9` | neutral: parameter of Unknown_BDAAE8 |
 | 1 | `Unknown_4307A0` | `app/input/w32kbd.cpp:12` | neutral (D10) |
 | 1 | `message` | `app/input/w32kbd.cpp:12` | neutral (D10) |
 | 1 | `wparam` | `app/input/w32kbd.cpp:12` | neutral (D10) |
@@ -24820,6 +24826,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `uMsg` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
 | 2 | `wParam` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
 | 2 | `lParam` | `app/common/optdlg.cpp:323` | builder: parameter of Account_Page_Proc |
+| 2 | `hDlg` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `uMsg` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `wParam` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `lParam` | `app/common/optdlg.cpp:642` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `text` | `app/common/optdlg.cpp:647` | builder: the file's whole text |
+| 2 | `fp` | `app/common/optdlg.cpp:649` | builder |
+| 2 | `buf` | `app/common/optdlg.cpp:651` | builder: one line of the file |
+| 2 | `len` | `app/common/optdlg.cpp:653` | builder |
+| 2 | `for` | `app/common/optdlg.cpp:654` | builder: counts back from the line's end |
+| 2 | `hDlg` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `uMsg` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `wParam` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
+| 2 | `lParam` | `app/common/optdlg.cpp:674` | builder: parameter of Eula_Dialog_Proc |
 | 2 | `optdlg.h` | `app/common/optdlg.h:3` | builder: named after optdlg.cpp, the file that defines it |
 | 2 | `Data` | `app/common/pal_mgr.cpp:14` | what it holds |
 | 2 | `ImageStruct` | `app/common/pal_mgr.cpp:16` | builder |
@@ -25019,14 +25038,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/common/unknown_835cf0.cpp:53` | builder: strconv_lib.h's overload (KVPairTemplateClass<FormationState>, 0x759EA0) |
 | 2 | `buf` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/unknown_835cf0.cpp:53` | builder: parameter of Value_To_String |
-| 2 | `hDlg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `uMsg` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `wParam` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `lParam` | `app/common/unknown_847d20.cpp:11` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `hDlg` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `uMsg` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `wParam` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
-| 2 | `lParam` | `app/common/unknown_847d20.cpp:43` | builder: parameter of Eula_Dialog_Proc |
 | 2 | `MemoryServerRegistryClass` | `app/common/unknown_memregistry.cpp:12` | what it holds; the holder's name provisional |
 | 2 | `id` | `app/common/unknown_navlist.cpp:43` | builder |
 | 2 | `for` | `app/common/unknown_navlist.cpp:57` | builder |
@@ -25165,6 +25176,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InputQueueClass::Add` | `app/input/input.h:124` | builder |
 | 2 | `event` | `app/input/input.h:124` | builder: parameter of InputQueueClass::Add |
 | 2 | `next` | `app/input/input.h:126` | builder |
+| 2 | `KeyboardHandlerClass::Queue` | `app/input/unknown_42f360.cpp:140` | builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name |
+| 2 | `MouseHandlerClass::Queue` | `app/input/unknown_42f360.cpp:141` | builder: the mouse handler's event queue; client 0xBDAAC8 |
 | 2 | `button` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `threshold` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `click_time` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
@@ -35030,7 +35043,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Account_Page_Proc` | `app/common/optdlg.cpp:42` | agree qwen+sonnet; was Unknown_847630: the Account page's procedure |
 | 3 | `Option_Pages` | `app/common/optdlg.cpp:44` | agree qwen+sonnet; was Unknown_BAF730: neutral (D10), the page table |
 | 3 | `Account_Page_Controls` | `app/common/optdlg.cpp:50` | agree qwen+sonnet; was Unknown_BAF748: neutral (D10), the Account page's controls |
-| 3 | `Server_Choices` | `app/common/optdlg.cpp:56` | agree qwen+sonnet; was Unknown_BF35AC: neutral (D10), the servers from servers.ini (0x8476C0) |
+| 3 | `Server_Choices` | `app/common/optdlg.cpp:56` | agree qwen+sonnet; was Unknown_BF35AC: neutral (D10), the servers from servers.ini (0x8476C0); a flat char *[] of 257 Display / Value pairs: the client's .bss slot is 4-aligned (0xBF35AC; VC6 aligns a struct array to 8) and Eula_Background_Brush follows at +0x808 (the 257th pair, the terminator, unreferenced), as WM_DESTROY frees it |
 | 3 | `Server_Page_Controls` | `app/common/optdlg.cpp:58` | agree qwen+sonnet; was Unknown_BAF838: neutral (D10), the server page's controls (0x8476C0) |
 | 3 | `Protocol_Choices` | `app/common/optdlg.cpp:81` | agree qwen+sonnet; was Unknown_BAFD88: neutral (D10), -PROTOCOL's choices |
 | 3 | `Load_Control` | `app/common/optdlg.cpp:103` | agree qwen+sonnet; was Unknown_846D10: neutral (D10), one control set from startup.arg's options / neutral |
@@ -35041,6 +35054,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Account_Page_Proc` | `app/common/optdlg.cpp:323` | agree qwen+sonnet: the prototype's tag (line 42) |
 | 3 | `Server_Page_Proc` | `app/common/optdlg.cpp:491` | agree qwen+sonnet; was Unknown_8476C0: neutral (D10), the server page's procedure (servers.ini's list for -SERVER_ADDR) |
 | 3 | `browse_info` | `app/common/optdlg.cpp:550` | agree qwen+sonnet; was info: neutral |
+| 3 | `Eula_Background_Brush` | `app/common/optdlg.cpp:640` | agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4) |
+| 3 | `Eula_Dialog_Proc` | `app/common/optdlg.cpp:642` | agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0) |
+| 3 | `Eula_Dialog_Proc` | `app/common/optdlg.cpp:674` | agree qwen+sonnet: the prototype's tag (line 11) |
 | 3 | `Width` | `app/common/pal_mgr.cpp:12` | agree qwen+sonnet: what it holds |
 | 3 | `Height` | `app/common/pal_mgr.cpp:13` | agree qwen+sonnet: what it holds |
 | 3 | `Load_Palette_Image` | `app/common/pal_mgr.cpp:25` | agree qwen+sonnet; was Unknown_848450: neutral (D10) |
@@ -35114,9 +35130,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `secret_ini` | `app/common/unknown_831cf0.cpp:15` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Value` | `app/common/unknown_835040.cpp:19` | agree qwen+sonnet: what it holds |
 | 3 | `Name` | `app/common/unknown_835040.cpp:20` | agree qwen+sonnet: what it holds |
-| 3 | `Eula_Background_Brush` | `app/common/unknown_847d20.cpp:9` | agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4) |
-| 3 | `Eula_Dialog_Proc` | `app/common/unknown_847d20.cpp:11` | agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0) |
-| 3 | `Eula_Dialog_Proc` | `app/common/unknown_847d20.cpp:43` | agree qwen+sonnet: the prototype's tag (line 11) |
 | 3 | `MusicTypeNames` | `app/common/unknown_navlist.cpp:7` | agree qwen+sonnet: what it holds |
 | 3 | `NavigationListClass` | `app/common/unknown_navlist.h:28` | agree qwen+sonnet: WARP's Print text 'NavigationListSize=' |
 | 3 | `NavigationListClass` | `app/common/unknown_navlist.h:31` | agree qwen+sonnet |
