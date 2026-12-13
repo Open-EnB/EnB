@@ -342,7 +342,7 @@ class UIMeshClass;
 
 #include "ui_cpit.h"		// ui_cpit.cpp's cockpit interface (the main view's +0x1D0)
 class CockpitInterface;		// (for ui_cpit.h included first: its own include of sclient.h reaches this before the class)
-#include "ui_talkt.h"		// ui_talkt.cpp's talk tree (needs MeshInterfaceClass)
+// ui_talkt.h is not included here: its RefCountPtr<AudibleSoundClass> member came before sbaseview.h's channels
 
 
 

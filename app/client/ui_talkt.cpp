@@ -22,7 +22,7 @@
 #include "..\shared\split_string_font.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-
+#include "ui_talkt.h"
 
 
 

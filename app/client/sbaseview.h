@@ -253,7 +253,7 @@ struct SBaseViewChannelStruct	// NAME 1: neutral (D10)
 	bool Backward;	// +0x10: played from the last frame down  // NAME 2: what it does
 };
 #include "..\audio\starbasesound.h"	// StarbaseSoundManagerClass: the starbase view's +0x1F4 (0x4C bytes: the view is 0x240, SClient 0x74B680)
-
+#include "ui_talkt.h"	// TalkTreeInterface: the starbase view's +0x190 (0x69F8F0); its RefCountPtr<AudibleSoundClass> after the channels' RefCountPtr<HAnimClass> (0x6A25B0, 0x6A25E0)
 
 
 
