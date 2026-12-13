@@ -6,7 +6,7 @@
 #include "..\shared\message.h"
 
 static bool Key_Repeat_Enabled = true;					// Set_Repeat's flag: auto-repeated presses are kept  // NAME 3 agree qwen+sonnet; was Unknown_B6EA58: neutral (D10)
-static unsigned char Unknown_BDAAE8[INPUT_KEY_COUNT];	// 1: a letter, 2: a key of the numeric pad's second meaning  // NAME 1 [Unknown_BDAAE8]: neutral (D10)
+static unsigned char Unknown_BDAAE8[INPUT_KEY_COUNT]; static int Unknown_BDABEC;	// 1: a letter, 2: a key of the numeric pad's second meaning  // NAME 1 [Unknown_BDAAE8]: neutral (D10)
 static int Key_Table_Initialized;							// the table is filled  // NAME 3 agree qwen+sonnet; was Unknown_BDABF0: neutral (D10)
 
 int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam);	// NAME 1 [Unknown_4307A0, message, wparam, lparam]: neutral (D10)
