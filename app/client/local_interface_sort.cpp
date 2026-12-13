@@ -139,7 +139,7 @@ LocalInterfaceSort::LocalInterfaceSort(UIViewClass *uiview, bool front) :
 }
 
 // 0x6E1730
-LocalInterfaceSort::LocalInterfaceSort(const RefCountPtr<RenderObjClass> &robj) :
+LocalInterfaceSort::LocalInterfaceSort(RefCountPtr<RenderObjClass> &robj) :
 	SortList(NULL)
 {
 	SceneClass *scene = robj->Peek_Scene();

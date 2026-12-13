@@ -34,7 +34,7 @@ public:
 	LocalInterfaceSort(InterfaceSceneClass *ui_scene, bool front);		// 0x6E1200 (FAIL_IF '!ui_scene')  // NAME 3 agree qwen+sonnet [front, ui_scene 2 builder]: the FAIL_IF's / neutral
 	LocalInterfaceSort(SceneClass *castable_ui_scene, bool front);		// 0x6E1390 (FAIL_IF '!castable_ui_scene')  // NAME 3 agree qwen+sonnet [front, castable_ui_scene 2 builder]: the FAIL_IF's / neutral
 	LocalInterfaceSort(UIViewClass *uiview, bool front);				// 0x6E1560 (FAIL_IF '!uiview')  // NAME 3 agree qwen+sonnet [front, uiview 2 builder]: the FAIL_IF's / neutral
-	LocalInterfaceSort(const RefCountPtr<RenderObjClass> &robj);		// 0x6E1730 (the interface the object was sorted into)  // NAME 3 agree qwen+sonnet [robj]: neutral
+	LocalInterfaceSort(RefCountPtr<RenderObjClass> &robj);		// 0x6E1730 (the interface the object was sorted into)  // NAME 3 agree qwen+sonnet [robj]: neutral
 	~LocalInterfaceSort();									// 0x6E18B0
 
 	protected: void Change_Current_Position(bool front); public:						// 0x6E1940 (onto the front or the back list; the previous one kept)  // NAME 5 thunk [front 3 agree]: as the constructors' / thunk order probable, binary.md 5.11
