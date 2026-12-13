@@ -372,8 +372,8 @@ public:
 // what the main view's +0x48 points to (0x28 bytes, constructor 0x6E2BD0; slot +0x14 calls its +0x34): the camera
 // effects, an SList of them (its table 0xAFFDDC: SList's slots 0x6E4000-0x6E46C0, then +0x34; the implicit
 // destructor's deleting copy 0x6E2C10 calls SList's 0x6E2C40)
-class CameraEffectClass;
-class CameraEffectsClass : public SList<CameraEffectClass>	// NAME 2 d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects)
+class CameraEffectsBase;
+class CameraEffectsClass : public SList<CameraEffectsBase>	// NAME 2 d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects)
 {
 public:
 	CameraEffectsClass(MainViewClass *view, SpaceClientClass *client);	// 0x6E2BD0  // NAME 1 [view, client]: what the main view passes
