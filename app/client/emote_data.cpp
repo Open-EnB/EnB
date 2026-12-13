@@ -43,7 +43,7 @@ EmoteDataClass::~EmoteDataClass()
 
 void EmoteDataClass::Queue_Emote(int emote)
 {
-	EmoteQueue.push_back((EmoteType)emote);
+	EmoteQueue.push((EmoteType)emote);
 }
 
 
@@ -100,7 +100,7 @@ void EmoteDataClass::Unknown_7E6860()
 		}
 		Unknown_7E7780();
 		CurrentEmote = EmoteQueue.front();
-		EmoteQueue.pop_front();
+		EmoteQueue.pop();
 		StartTime = Peek_Client()->CurrentTime;
 		if (Peek_Client_Object() != 0 && Peek_Client_Object()->Unknown_6F5A40()) {
 			SoundLibrary::Play_2D_Sound(EmoteSounds[CurrentEmote], 2);
@@ -328,7 +328,8 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	sounds it reads, 0xBA13D8 (wave, loop, roll, spin: two of each but the wave), are this object's copy
 **	of pktriggeremote.h's static EmoteSounds, after its EmoteNames 0xBA13BC (emote_data.h includes it;
 **	retail's .data has the 9 copies of both, binary.md 5.10).
-**	The template instances after the file's functions: std::deque<EmoteType>'s destructor 0x7E6570,
+**	std::queue<EmoteType>'s implicit destructor 0x7E6570 follows its first user ~EmoteDataClass (a deque's own
+**	destructor would be a template member, emitted with the instances). The template instances after the file's functions:
 **	operator*(Matrix3D, Matrix3D) 0x7E6E40, Create_NEW 0x7E7AA0 and ~RefCountPtr<Sound3DClass>
 **	0x7E7AD0, deque's _Buyback 0x7E7B10, _Freefront 0x7E7CD0, _Growmap 0x7E7D70 and its iterator's
 **	constructor 0x7E7E00. 0x7E79D0 is inlined by the destructor, 0x7E6860, 0x7E7620 and 0x7E7700;
