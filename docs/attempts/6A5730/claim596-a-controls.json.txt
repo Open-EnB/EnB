@@ -1,0 +1,37 @@
+{
+  "base": "75c57c2fbfcd65db7d7a5d96c9476c29413647f1",
+  "base_sha256": "9e78177c85ebb3026adaf2a3a62ddba25754b36bf50101b1f7a349cdc3702f3d",
+  "file": "app/client/skill_data_peek.cpp",
+  "address": "0x6A5730",
+  "method": "Apply each patch independently to the base. Rows are instruction differences against retail using VC6 SP4. Rebuild the submitted source with the normal compiler for proof.",
+  "inputs": {
+    "control": {
+      "test": "Binding the field pointer by value changes just the byte at 0x6A57B7 from 0B to 19. The indexed address at 0x6A57B5 uses [ecx + ebx].",
+      "raw_rows": 1,
+      "masked_rows": 1,
+      "source_sha256": "b2991d111f267cdb112f9699f93abba585af320616467c96e02e49cab1796430",
+      "patch": "--- a/app/client/skill_data_peek.cpp\n+++ b/app/client/skill_data_peek.cpp\n@@ -146,13 +146,13 @@\n \tStatus = 2;\n \treturn(empty.Value);\n }\n-// NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return)\n+\n // 0x6A5730\n std::string SkillDataPeekClass::Get_Affiliations(int skill)\n {\n-\tDeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]\n-\tif (d) {\n-\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));\n+\tif (DeltaItem *affiliations = Get_Field(skill, 4)) {\t// NAME 2 builder [affiliations]; was d\n+\t\tif (affiliations->Unknown04 == DeltaString::UnknownGlobal)\n+\t\t\treturn(std::string(((DeltaString *)affiliations)->Get()));\n \t\tG_ASSERT(false);\n \t}\n \tStatus = 2;\n"
+    },
+    "last": {
+      "test": "A reference to the character pointer inside the return still leaves [ecx + ebx].",
+      "raw_rows": 1,
+      "masked_rows": 1,
+      "source_sha256": "5245cb787db7e39ad4ec5b2231c2b6782045221113bef58c132203ff72b7ff6a",
+      "patch": "--- a/app/client/skill_data_peek.cpp\n+++ b/app/client/skill_data_peek.cpp\n@@ -146,13 +146,13 @@\n \tStatus = 2;\n \treturn(empty.Value);\n }\n-// NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return)\n+\n // 0x6A5730\n std::string SkillDataPeekClass::Get_Affiliations(int skill)\n {\n-\tDeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]\n-\tif (d) {\n-\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));\n+\tif (DeltaItem *affiliations = Get_Field(skill, 4)) {\t// NAME 2 builder [affiliations]; was d\n+\t\tif (affiliations->Unknown04 == DeltaString::UnknownGlobal)\n+\t\t\t{ const char *const &text = ((DeltaString *)affiliations)->Get(); return(std::string(text)); }\n \t\tG_ASSERT(false);\n \t}\n \tStatus = 2;\n"
+    },
+    "r1-dref": {
+      "test": "Binding the field by reference before the if statement also gives [ebx + ecx].",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "source_sha256": "c0919804e24a9e55fcb1853ad4f9165c6b7f6b19c83d153ebfa4e23541f61a00",
+      "patch": "--- a/app/client/skill_data_peek.cpp\n+++ b/app/client/skill_data_peek.cpp\n@@ -150,7 +150,7 @@\n // 0x6A5730\n std::string SkillDataPeekClass::Get_Affiliations(int skill)\n {\n-\tDeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]\n+\tDeltaItem *const &d = Get_Field(skill, 4);  // NAME 1 neutral [d]\n \tif (d) {\n \t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));\n \t\tG_ASSERT(false);\n"
+    },
+    "submit": {
+      "test": "Binding the Get_Field result to a const pointer reference in the guard gives [ebx + ecx]. The same reference serves both the type check and string access.",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "source_sha256": "7cd85e3bafd25f43eb659b3e711c46cee28a65d57d6cf05266597b42f7483216",
+      "patch": "--- a/app/client/skill_data_peek.cpp\n+++ b/app/client/skill_data_peek.cpp\n@@ -146,13 +146,13 @@\n \tStatus = 2;\n \treturn(empty.Value);\n }\n-// NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return)\n+\n // 0x6A5730\n std::string SkillDataPeekClass::Get_Affiliations(int skill)\n {\n-\tDeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]\n-\tif (d) {\n-\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));\n+\tif (DeltaItem *const &affiliations = Get_Field(skill, 4)) {\t// NAME 2 builder [affiliations]; was d\n+\t\tif (affiliations->Unknown04 == DeltaString::UnknownGlobal)\n+\t\t\treturn(std::string(((DeltaString *)affiliations)->Get()));\n \t\tG_ASSERT(false);\n \t}\n \tStatus = 2;\n"
+    }
+  }
+}
