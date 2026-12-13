@@ -4036,6 +4036,12 @@
 "data:?render_state_changes@DX8Wrapper@@1IA": [
 "0xC00690"
 ],
+"data:?scale@?1??Corner_Horizon_Scale@@YAMXZ@4MB": [
+"0xAE9AD0"
+],
+"data:?scale@?1??Edge_Horizon_Scale@@YAMXZ@4MB": [
+"0xAE9ACC"
+],
 "data:?zero@?1??Get@DurationAccessorClass@@UAEABIXZ@4VDurationClass@@A": [
 "0xC416E8"
 ],
