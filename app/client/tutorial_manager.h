@@ -35,10 +35,10 @@ struct TutorialLineStruct  // NAME 2: what it holds (one Speech%d / Text%d pair,
 	bool SkipBlend;																		// +0x08, SkipBlend  // NAME 3 agree qwen+sonnet: the ini key
 };
 
-struct TutorialStepStruct  // NAME 2: what it holds (one TUTORIAL-n section, 0x14 bytes)
-{
-	TutorialStepStruct(const char *name);											// 0x6AC200
-	~TutorialStepStruct();																// 0x6AC280
+class TutorialInfoClass  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 12 of 17 slots as a class (dictionary, 1.8e6 names), 1e-4 on the key-blind pass expected false; was TutorialStepStruct
+{ public:
+	TutorialInfoClass(const char *name);											// 0x6AC200
+	~TutorialInfoClass();																// 0x6AC280  // NAME 2 builder
 
 	void Add_Line(const char *speech, const char *text, bool skip_blend);	// 0x6AC340 (no caller; inlined in the loaders)  // NAME 3 agree qwen+sonnet: describes what it does
 	TutorialLineStruct *Get_Line(int index);										// 0x6AC5C0 (no caller; inlined in Get_Next_Line)  // NAME 3 agree qwen+sonnet: describes what it does
@@ -59,7 +59,7 @@ public:
 	void Set_Completed(const char *name);											// 0x6AD0A0  // NAME 2: describes what it does
 	bool Is_Completed(const char *name);											// 0x6AD120  // NAME 3 agree qwen+sonnet: describes what it does
 	bool Was_Just_Finished(const char *name);										// 0x6AD1A0  // NAME 2: describes what it does
-	TutorialStepStruct *Find(const char *name);									// 0x6AD230 (no caller)  // NAME 2: describes what it does
+	TutorialInfoClass *Find(const char *name);									// 0x6AD230 (no caller)  // NAME 2: describes what it does
 	TutorialLineStruct *Get_Next_Line();													// 0x6AD350  // NAME 3 agree qwen+sonnet; was Next_Line: describes what it does
 	void Write_Completed_File();														// 0x6AD3E0: writes tutorial.dat  // NAME 2: describes what it does
 	bool Read_Completed_File(bool ignore);											// 0x6AD4B0: reads tutorial.dat  // NAME 2: describes what it does
@@ -69,9 +69,9 @@ public:
 	static TutorialManagerClass *TheTutorialManager;											// 0xBE66C8  // NAME 3 agree qwen+sonnet; was Instance: describes what it holds
 
 private:
-	std::hash_map<std::string, TutorialStepStruct *> Steps;					// +0x00  // NAME 3 agree qwen+sonnet: describes what it holds
+	std::hash_map<std::string, TutorialInfoClass *> Steps;					// +0x00  // NAME 3 agree qwen+sonnet: describes what it holds
 	std::list<char *> Completed;														// +0x18  // NAME 2: describes what it holds
-	TutorialStepStruct *CurrentStep;													// +0x24  // NAME 3 agree qwen+sonnet: describes what it holds
+	TutorialInfoClass *CurrentStep;													// +0x24  // NAME 3 agree qwen+sonnet: describes what it holds
 	int CurrentLine;																		// +0x28  // NAME 2: describes what it holds
 	char *LastFinished;																	// +0x2C  // NAME 2: describes what it holds
 };
