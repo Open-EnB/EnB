@@ -756,9 +756,11 @@ def unresolved(out, report):
 # something references it; the map file shows which were.
 #
 # client: the client alone. WinMain (app\main\main_client.cpp) from app.lib, every library (all their
-# files, as `build` makes them), authlogin.lib (mkauthlogin.py) and RAD's binkw32.lib; no program sources
+# files, as `build` makes them), authlogin.lib (mkauthlogin.py) and binkw32.lib (mkbinkw32.py: made from the game's
+# binkw32.dll, retail's 9 Bink hints; RAD's SDK library gave 7 of them one low, P-IM13-2); no program sources
 # ('dir' None), no stubs.lib ('stubs' False). The link fails on any unresolved symbol (link_program).
-BINKW32_LIB = r'C:\EnBDevelopment\SDK\radtools\lib\binkw32.lib'
+BINKW32 = os.path.join('binkw32', 'binkw32.lib')
+BINKW32_LIB = os.path.join(REPO, 'build', BINKW32)
 PROGRAMS = {
     # app.lib's message*.obj (Message_*, D198) reach wlib / wnet (Wstring, Wtime, ConfigFile), as the client's link
     'vidtest': {'dir': os.path.join('programs', 'vidtest'), 'flags': I.LIB_FLAGS['ww3d2'],
@@ -769,7 +771,7 @@ PROGRAMS = {
                'defines': I.APP_LIBS['app']['defines'], 'subsystem': 'windows', 'runtime': [],
                'libs': ['app', 'wnet', 'wlib', 'binkmovie', 'wwshade', 'ww3d2', 'wwaudio', 'wwsaveload',
                         'wwmath', 'wwlib', 'wwdebug'],
-               'need': [os.path.join('authlogin', 'authlogin.lib')], 'extra_libs': [BINKW32_LIB],
+               'need': [os.path.join('authlogin', 'authlogin.lib'), BINKW32],
                'sys': ['LIBCIMT.LIB', 'WININET.LIB', 'SHELL32.LIB', 'COMCTL32.LIB'],   # comctl32: InitCommonControls (0x847D20, 0x846C90);      # WinInet: settings_store.cpp's lkey thread; shell32: its ShellExecuteExA (0x7CB3D0); the old iostreams (ostream, streambuf) some app files use
                'stubs': False, 'strict': True},
 }
@@ -1036,7 +1038,7 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     if os.path.exists(os.path.join(out, AUTHLOGIN)) and os.path.join(out, AUTHLOGIN) not in libs:
         libs.append(os.path.join(out, AUTHLOGIN))
     if missing:
-        raise SystemExit('build the libraries first (build.py; mkmss32.py lib; mkauthlogin.py): missing '
+        raise SystemExit('build the libraries first (build.py; mkmss32.py lib; mkauthlogin.py; mkbinkw32.py lib): missing '
                          + ', '.join(missing))
     app_dirs = [d for d, _, _ in os.walk(I.dest('app'))]
     # app\packets ahead of the tree's list, as the app compile has it (vc6.ALIAS_PACKETS): a program that includes

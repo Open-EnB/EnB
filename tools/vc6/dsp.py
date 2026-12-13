@@ -249,7 +249,7 @@ def projects():
     lib_paths = [rel(os.path.join(REPO, L.LIB_TREE.get(l, l) if l in ea else os.path.join('app', l), CONFIG, l + '.lib'),
                      MAIN_DIR) for l in lib_order]
     extra = [rel(os.path.join(REPO, 'build', B.MSS32), MAIN_DIR), rel(os.path.join(REPO, 'build', B.AUTHLOGIN), MAIN_DIR),
-             B.BINKW32_LIB]
+             rel(B.BINKW32_LIB, MAIN_DIR)]
     sys_libs = [n.split(':')[-1] for n in B.LINK_SYS] + prog.get('sys', [])
     common = ['/nologo', '/subsystem:windows', '/machine:I386', '/incremental:no', '/nodefaultlib',
               f'/libpath:"{SDK_LIB}"']
@@ -285,7 +285,7 @@ def exact_project(incs):
     libs = [rel(os.path.join(REPO, L.LIB_TREE.get(l, l), CONFIG, l + '.lib'), EXACT_DIR)
             for l in prog.get('libs', B.LINK_LIBS) if l in ea]
     libs += [rel(os.path.join(REPO, 'build', 'mss32', 'exact', 'mss32.lib'), EXACT_DIR),
-             rel(os.path.join(REPO, 'build', B.AUTHLOGIN), EXACT_DIR), B.BINKW32_LIB]
+             rel(os.path.join(REPO, 'build', B.AUTHLOGIN), EXACT_DIR), rel(B.BINKW32_LIB, EXACT_DIR)]
     libs += [B.EXACT_SYS_REPLACE.get(n, n).split(':')[-1] for n in B.LINK_SYS] + prog.get('sys', [])
 
     def key(t):
