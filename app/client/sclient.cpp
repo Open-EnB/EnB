@@ -3242,12 +3242,12 @@ static inline AvatarClass *Unknown_Player_Avatar(SpaceClientClass *client, unsig
 
 
 
-// NOT EXACT: order-only (explain.py): 296 instructions as the client's; `buffer + skip` and the EH state are scheduled after the vector's members (the client computes buffer + skip first); a rest local before the vector gives the client's order but swaps text / skip between ebp / ebx
 // 0x749590 (0x74ABC0): '/tell <player> <message>' ('/t'): the avatar's chat stream and the line to the server
 bool SpaceClientClass::Unknown_749590(const char *text)
 {
 	int skip = 0;
-	if (strncmp(text, "/tell", 5) == 0) {
+	int tell_compare = strncmp(text, "/tell", 5);	// NAME 2 builder: result of comparing the long command
+	if (tell_compare == 0) {
 		skip = 6;
 	} else if (strncmp(text, "/t", 2) == 0 && (strlen(text) == 2 || text[2] == ' ')) {
 		skip = 3;
@@ -3265,8 +3265,9 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 		}
 		return(true);
 	}
+	char *rest = buffer + skip;	// NAME 2 builder: name and message after the command
 	std::vector<std::string> words;
-	Unknown_740050(buffer + skip, " ", 2, words);
+	Unknown_740050(rest, " ", 2, words);
 	if (words.size() != 2) {
 		if (skip == 6) Unknown_74D990(CHAT_TYPE_TIP, "Usage: /tell <player> <message>.", 0);
 		else Unknown_74D990(CHAT_TYPE_TIP, "Usage: /t <player> <message>.", 0);
@@ -3287,7 +3288,6 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 	chat_panel->Unknown_5658B0(name.c_str());
 	return(true);
 }
-
 
 
 

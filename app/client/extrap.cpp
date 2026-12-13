@@ -1817,20 +1817,20 @@ ComponentNode::ComponentNode(ComponentPositionalUpdatePacketClass *packet, Clien
 	Current = new ComponentState(packet, client);
 }
 
-
-// NOT EXACT: 0x713D70 scheduling: the epilogue's load of the saved EH link comes after `pop edi` in the client, before the last stores here
+// 0x713D70
 ComponentState::ComponentState(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
 {
 	Time = packet->TimeStamp;
 	Transform = Build_Matrix3D(packet->Orientation);
 	Transform.Set_Translation(packet->Position);
-	TractorSpeed = packet->TractorSpeed * 0.1f;
+	float speed = packet->TractorSpeed;	// NAME 2 builder: tractor speed before scaling to one tick
+	TractorSpeed = (float)(speed * 0.1f);
 	Velocity = packet->Velocity * 0.1f;
-	ImpartedDecay = packet->ImpartedDecay * 0.1f;
+	float decay = packet->ImpartedDecay;	// NAME 2 builder: imparted decay before scaling to one tick
+	ImpartedDecay = (float)(decay * 0.1f);
 	TractorID = packet->TractorID;
 	Client = client;
 }
-
 
 ComponentState::ComponentState(const ComponentState &other) :
 	SimState(other)

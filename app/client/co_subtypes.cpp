@@ -57,7 +57,7 @@ void ClientTurretClass::On_Detach(ClientLegoClass *parent, int slot, int child_s
 	Bone = -1;
 }
 
-// NOT EXACT: order (masked 0, raw 2: the cross product's z.Y = dir.Z * y.X loads y.X first, the client dir.Z; the frame, 0x128, the temporaries and the sums are the client's; attempts.py show 0x70E850)
+
 // 0x70E850
 void ClientTurretClass::Unknown_20()  // NAME 1 neutral
 {
@@ -79,9 +79,11 @@ void ClientTurretClass::Unknown_20()  // NAME 1 neutral
 	bone = Matrix3D(base);
 	Vector3 local;
 	Matrix3D::Inverse_Transform_Vector(bone, target_pos, &local);
-	Vector3 dir; dir = Normalize(local);	// NAME 2 builder: the unit direction to the target in the bone's frame
+	Vector3 dir = local;	// NAME 2 builder: direction to the target in the bone's frame
+	dir.Normalize();
 	Vector3 y_axis(-dir.Y, dir.X, 0.0f);
-	Vector3 z_axis = Vector3::Cross_Product(dir, y_axis);
+	Vector3 z_axis;	// NAME 2 builder: up axis of the aim matrix
+	Vector3::Cross_Product(dir, y_axis, &z_axis);
 	Matrix3D aim;
 	aim = Matrix3D(dir, y_axis, z_axis, Vector3(0.0f, 0.0f, 0.0f));
 	float x_rotation = (float)fabs(aim.Get_X_Rotation());
@@ -117,10 +119,8 @@ void ClientTurretClass::Unknown_20()  // NAME 1 neutral
 ** turns the bone towards the target (rotation limits of a quarter turn about each axis) and remembers the target's
 ** position while +0x1D0 is still 1; detaching (+0x18 0x70E7D0) and the destructor release the bone.
 **
-** 0x70E850 is NOT EXACT (shape): Inverse_Transform_Vector gives the client's subtractions from memory; the client
-** normalises with vector3.h's free Normalize (one Length2, the result copied first; NF: the same bytes as the
-** member-wise copy-and-scale S9A wrote out), builds the aim
-** in a Matrix3D temporary and takes the CRT's fabs (the fabs instruction, not WWMath::Fabs's and): frame 0x128 as
-** the client's; z is Vector3::Cross_Product(dir, y) (the same bytes as the terms written out). X1 (2026-12-03): the
-** sums follow the client once bone = Matrix3D(base), the transform reads bone and dir is assigned (scheduler pieces).
+** 0x70E850 transforms the target into bone space, copies the result and normalises the copy. The member
+** Normalize and the output form of Cross_Product give the client's operand order at 0x70EC2F and 0x70EC44.
+** The frame (0x128) includes a Matrix3D temporary for the aim. The rotation tests use the CRT's fabs.
+** The inverse rotation reads bone after the Matrix3D copy of base, as required for the client's sum order.
 */
