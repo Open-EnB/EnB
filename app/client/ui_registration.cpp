@@ -1,7 +1,7 @@
 // Stage-1 stand-in (the 2004-02-05 link) of ui_registration.cpp for the two-stage exact build
 // (docs/binary.md 5.15, D313): written by tools/re/stage1data.py standin from the 2004-03-17 source.
 // Its .data sizes are the old object's (read from client.exe).
-// Its code is today's except the stage-1 .text sizes (tools/re/stage1data.py code: RegistrationInterface::Process_Input=45, RegistrationInterface::Unknown_5F3770=737, RegistrationInterface::On_Error=278, RegistrationInterface::Unknown_5FBD30=221, RegistrationInterface::On_Complete=441, cut RegistrationInterface::On_Error|Unknown_5F8560();): filler that stage 2 replaces.
+// Its code is today's except the stage-1 .text sizes (tools/re/stage1data.py code: RegistrationInterface::Process_Input=45, RegistrationInterface::Unknown_5F3770=737, RegistrationInterface::On_Error=278, RegistrationInterface::Unknown_5FBD30=85, RegistrationInterface::On_Complete=121, cut RegistrationInterface::On_Error|Unknown_5F8560();): filler that stage 2 replaces.
 #line 1 "`1WZZZZZZZZZZZZZZZZZZZZ"
 // Earth & Beyond client (reconstruction): app\Client\ui_registration.cpp. Notes at the end of the file.
 #include "..\..\wwlib\registry.h"
@@ -47,8 +47,6 @@
 
 
 
-
-
 static const int Unknown_BE5DC8 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08CB4;  // NAME 1 [Unknown_BE5DC8]: 0xBE5DC8
 static const int Unknown_BE5DC4 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DC4]: 0xBE5DC4
 static const int Unknown_BE5DE4 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DE4]: 0xBE5DE4
@@ -72,8 +70,10 @@ static const char *Unknown_B85ED4 = "#.-";  // NAME 1 [Unknown_B85ED4]: client .
 #define Unknown_B85ED8 Unknown_B85EDC  // NAME 1 [Unknown_B85ED8]: client .data 0xB85ED8
 static const char *Unknown_B85EDC = ",";  // NAME 1 [Unknown_B85EDC]: client .data 0xB85EDC
 
-static const char *ProductEB = "`1RZZZ", *ProductBeta = "`1Q";  // NAME 1 [ProductEB]: client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it); NAME 1 [ProductBeta]: 0xB85EE4 (0x600000 compares the bundle ids with it)
-static const char *ProductMonthly = "`1PZZZ", *Unknown_B85EEC = "62359", *RegistrationGameId = "2184", *ProductTrial = "`1NZZZZZZZZZZ";  // NAME 1 [ProductMonthly]: client .data 0xB85EE8 (unread); NAME 1 [Unknown_B85EEC]: 0xB85EEC (unread); NAME 1 [RegistrationGameId]: 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids); NAME 1 [ProductTrial]: 0xB85EF4 (0x5FA0B0)
+const char *ProductEB = "`1RZZZ";  // NAME 2 builder [ProductEB]: client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it)
+static const char *ProductBeta = "`1Q";  // NAME 2 builder [ProductBeta]: 0xB85EE4 (0x600000 compares the bundle ids with it)
+static const char *ProductMonthly = "`1PZZZ", *Unknown_B85EEC = "62359", *RegistrationGameId = "2184";  // NAME 2 builder [ProductMonthly]: client .data 0xB85EE8 (unread); NAME 1 neutral [Unknown_B85EEC]: 0xB85EEC (unread); NAME 2 builder [RegistrationGameId]: 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
+const char *ProductTrial = "`1NZZZZZZZZZZ";  // NAME 2 builder [ProductTrial]: 0xB85EF4 (0x5FA0B0)
 static const char *RegDataFile = "`1MZZZZZZ";  // NAME 1 [RegDataFile]: client .data 0xB85EF8 (0x5F8FD0's INIClass)
 static const char *RegistrationKey = "%02d";  // NAME 1 [RegistrationKey]: client .data 0xB85EFC
 static const char *RegistrationServerError = "Connection";  // NAME 1 [RegistrationServerError]: client .data 0xB85F00
@@ -991,7 +991,7 @@ int RegistrationInterface::Unknown_5F33E0(unsigned short group)
 {
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
-		if (button->second.Group == group) {
+		if ((*button).second.Group == group) {
 			if (button->second.Selected) { return(button->second.Id); }
 		}
 		button++;
@@ -1883,11 +1883,11 @@ void RegistrationInterface::Unknown_5F8520(const char *name, const char *text)
 // @0x5F8560 (0x5F86F0, 0x5F89F0 inlined; 0x5F1A10's case 7 inlines this)
 void RegistrationInterface::Unknown_5F8560()
 {
-	if ((UnknownD4 == 1 && Unknown11B) || (UnknownD4 == 0 && Unknown11D) || UnknownD4 == 0x17)
+	if ((UnknownD4 == 1 && Unknown11B != false) || (UnknownD4 == 0 && Unknown11D != false)
+			|| UnknownD4 == 0x17)
 		Unknown_5F86F0();
 	else {
-		int prev = Unknown_5F89F0();  // NAME 2 builder
-		Unknown_5F3770(prev);
+		Unknown_5F3770(Unknown_5F89F0());
 	}
 }
 
@@ -1944,11 +1944,11 @@ int RegistrationInterface::Unknown_5F89F0()
 // @0x5F8A90
 int RegistrationInterface::Unknown_5F8A90()
 {
-	if (UnknownD8.size() != 0) {
-		return(UnknownD8.back());
-	}
-	return(0);
+	return(UnknownD8.size() ? UnknownD8.back() : 0);
 }
+
+
+
 
 // @0x5F8AD0 (0x5F8CD0 inlined twice: six operator[]; 0x5F1A10's key 0x2F inlines this)
 void RegistrationInterface::Unknown_5F8AD0()
@@ -2350,7 +2350,7 @@ void RegistrationInterface::Unknown_5F9EB0()
 	}
 }
 
-// NOT EXACT: register (340 instructions each, no layout difference: the inlined vector operator= calls x.size() before size() in the client; eax/ecx/edx in the +0x2CC copy and the 'EB' compare)
+
 // @0x5FA0B0
 void RegistrationInterface::Unknown_5FA0B0()
 {
@@ -2973,12 +2973,12 @@ void RegistrationInterface::On_Error()
 
 
 
-// NOT EXACT: inline-budget (behaviour the client's, FB3 2026-12-12; 0x5F33E0 button->second + nested if, 0x5F8560 unbraced if + prev local, 0x5F89F0 unbraced !empty() cut 0x5FBD30 res 318 -> 45, raw 594 -> 45, score 0.99, d=0+0 and remove the surplus char_traits<char>::copy thunk;
-// all 79 back-out, map::insert, payment operator= (0x5FEA70), and late Get_Unknown34 calls match client's inlining; 0x600000 res 353 -> 289;
-// cg-reg 2026-12-12: case 10's flag before age (was this_year) as the client's schedule (r182 gone, res 45 -> 39); 3 regions left: r104 @0x5FC927 (case 3 back-out cross-jump: the client keeps case 3's erase + 5F3770, ours jumps into case 4's: callgraph's two rows), r343/r344 @0x5FE85E/@0x5FE9AD (case 0xD arms 5-8 call Get_Unknown34 instead of inlining))
+
+
+
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
-{ __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop
+{ __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop
 
 
 	char *password;
@@ -3111,7 +3111,8 @@ void RegistrationInterface::Unknown_5FBD30()
 			delete password;
 			Unknown1D8 = Strip_Spaces(Unknown1D8);
 			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
-				goto bad_login;
+				Unknown_5FB7A0(this, "`5HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 4, 4);
+				break;
 			}
 			if (Unknown_5FB750(Unknown1E8.c_str())) {
 				Unknown11A = true;
@@ -3133,7 +3134,6 @@ void RegistrationInterface::Unknown_5FBD30()
 				return;
 			}
 			Unknown_5FB890();
-
 
 
 
@@ -3162,34 +3162,34 @@ void RegistrationInterface::Unknown_5FBD30()
 			delete retype;
 			Unknown1D8 = Strip_Spaces(Unknown1D8);
 			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
-				goto bad_login;
+				Unknown_5FB7A0(this, "`5HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 4, 4);
+				break;
 			}
 			if (Unknown1E8 != Unknown1F8) {
 				Unknown_5FB7A0(this, "`5IZZZZZZZZZZZZZZZZZZZZZZZZZZ");
 				return;
 			}
 			Unknown_5F87D0();
-			if (!Unknown1D0) {
-				goto next_page;
-			}
-			if (Unknown_5FA900()) {
+			if (Unknown1D0) {
+				if (Unknown_5FA900()) {
+					return;
+				}
+				Unknown_5FB890();
+
+
+
+
+
+				Unknown_5F8560();
+
+
+
+
+
+
 				return;
 			}
-			Unknown_5FB890();
-
-
-
-
-
-			Unknown_5F8560();
-
-
-
-
-
-
-
-
+			Unknown_5F3770(10);
 			return;
 		}
 		case 4:
@@ -3202,7 +3202,8 @@ void RegistrationInterface::Unknown_5FBD30()
 			delete password;
 			Unknown1D8 = Strip_Spaces(Unknown1D8);
 			if (Unknown1D8.size() < 4 || Unknown208.size() < 4) {
-				goto bad_login;
+				Unknown_5FB7A0(this, "`5HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 4, 4);
+				break;
 			}
 			StatusIndex = 0xC;
 			if (Unknown1AC->Auth_AOL_Screen_Name(Unknown1D8.c_str(), Unknown208.c_str(), Unknown_BE8AD4)) {
@@ -3213,7 +3214,6 @@ void RegistrationInterface::Unknown_5FBD30()
 				return;
 			}
 			Unknown_5FB890();
-
 
 
 
@@ -3237,28 +3237,28 @@ void RegistrationInterface::Unknown_5FBD30()
 			delete password;
 			delete retype;
 			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
-				goto bad_login;
+				Unknown_5FB7A0(this, "`5HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 4, 4);
+				break;
 			}
 			if (Unknown1E8 != Unknown1F8) {
 				Unknown_5FB7A0(this, "`5IZZZZZZZZZZZZZZZZZZZZZZZZZZ");
 				return;
 			}
 			Unknown1D1 = false;
-next_page:
+
 			Unknown_5F3770(10);
 			return;
-bad_login:
-			Unknown_5FB7A0(this, "`5HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 4, 4);
-			break;
+
+
 		case 2:
 		{
 			Unknown_5F87D0();
-			if (Unknown_5F33E0(1) == 1) {
+			int selected = Unknown_5F33E0(1);  // NAME 2 builder: selected button in group 1
+			if (selected == 1) {
 				Unknown1C9 = true;
 				Unknown_5F3770(4);
 				return;
 			}
-
 
 
 
@@ -3318,10 +3318,10 @@ bad_login:
 
 
 
-			int flag = (selected == 0x18);
-			int age = (Unknown124.tm_year - year) + 1900;  // NAME 2 builder: the years from the birth year to the clock's; was this_year
+			int flag = (selected == 0x18);  // NAME 2 builder: choice from group 1
+			int this_year = (Unknown124.tm_year - year) + 1900;  // NAME 2 builder: calendar year minus birth year
 			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
-			if (age == 0 || !Unknown_5F8EA0(month, day, year)) {
+			if (this_year == 0 || !Unknown_5F8EA0(month, day, year)) {
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5DZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
 			} else if (country.size() == 0) {
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please select a country.", 0x140, 0, 0);
@@ -3409,25 +3409,25 @@ bad_login:
 
 			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
 			int type = Unknown5A8[Unknown108[0x22].Combo->Get_Selected()].Unknown00;
-			if (strlen(first_name) == 0) {
+			if (strlen(first_name) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5CZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(last_name) == 0) {
+			else if (strlen(last_name) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5BZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(address) == 0) {
+			else if (strlen(address) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5AZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(city) == 0) {
+			else if (strlen(city) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
-			} else if (strlen(state) == 0) {
+			else if (strlen(state) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`58ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(zip) < 3 && country.substr(0, 2) == "`4nZZZZZZZZZZZZZZZZZZZZ") {
+			else if (strlen(zip) < 3 && country.substr(0, 2) == "`4nZZZZZZZZZZZZZZZZZZZZ")
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Zip Code.", 0x140, 0, 0);
-			} else if (strlen(phone) == 0) {
+			else if (strlen(phone) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`56ZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (!Unknown_603820(number)) {
+			else if (!Unknown_603820(number))
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`55ZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (year < Unknown124.tm_year + 1900 || (month <= Unknown124.tm_mon && year == Unknown124.tm_year + 1900)) {
+			else if (year < Unknown124.tm_year + 1900 || (month <= Unknown124.tm_mon && year == Unknown124.tm_year + 1900))
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
-			} else {
+			else {
 				Unknown478.Unknown04 = first_name;
 				Unknown478.Unknown14 = last_name;
 				Unknown478.Unknown24 = address;
@@ -3498,27 +3498,27 @@ bad_login:
 
 			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
 			int type = Unknown5A8[Unknown108[0x22].Combo->Get_Selected()].Unknown00;
-			if (strlen(first_name) == 0) {
+			if (strlen(first_name) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5CZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(last_name) == 0) {
+			else if (strlen(last_name) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5BZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(address) == 0) {
+			else if (strlen(address) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5AZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(city) == 0) {
+			else if (strlen(city) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
-			} else if (strlen(province) == 0) {
+			else if (strlen(province) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`53ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (strlen(phone) == 0) {
+			else if (strlen(phone) == 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`56ZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (!Unknown_603820(number)) {
+			else if (!Unknown_603820(number))
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`55ZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if ((start_month < 1 || start_month > 12) && start_month != 0) {
+			else if ((start_month < 1 || start_month > 12) && start_month != 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`52ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if ((start_year > 2020 || start_year < 1900) && start_year != 0) {
+			else if ((start_year > 2020 || start_year < 1900) && start_year != 0)
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`51ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-			} else if (year < Unknown124.tm_year + 1900 || (month <= Unknown124.tm_mon && year == Unknown124.tm_year + 1900)) {
+			else if (year < Unknown124.tm_year + 1900 || (month <= Unknown124.tm_mon && year == Unknown124.tm_year + 1900))
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
-			} else {
+			else {
 				Unknown478.Unknown04 = first_name;
 				Unknown478.Unknown14 = last_name;
 				Unknown478.Unknown24 = address;
@@ -3683,12 +3683,13 @@ bad_login:
 
 
 
-// NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's relocation row is ~basic_string through its thunk 0x4134FD; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
-// branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
-// case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; the last case (0x10) ends in break: one more back-out copy kept apart as the client's 0x600305 (F6); case 0xD's first two reply boxes through the member Unknown34 (cg-reg: res 289 -> 241, back-out sites 28/28, callgraph rows 12 -> 8); left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 241)
+
+
+
 // @0x600000
 void RegistrationInterface::On_Complete()
-{ __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop
+{ __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop
+	RegistrationInterface *registration;	// NAME 2 builder: the complete object in ebp on pricing failure (0x6022A4)
 
 	Unknown390 = Unknown1AC->Unknown_7D1AC0();
 	if (Unknown390.Unknown10 == 99) {
@@ -3702,45 +3703,47 @@ void RegistrationInterface::On_Complete()
 				case 0:
 					Unknown_5F3770(0x18);
 					Unknown119 = true;
-					UnknownBC->Unknown34->Unknown_588A70("OK", 0, "`5eZZZ", 0x140, 0, 0);
-					return;
+					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5eZZZ", 0x140, 0, 0);
+					break;
 				case 0x6B:
-					UnknownBC->Unknown34->Unknown_588A70("OK", 0, "`5fZZZ", 0x140, 0, 0);
+					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5fZZZ", 0x140, 0, 0);
 					Unknown_5F8560();
-					return;
+					break;
 				case 0x6C:
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5g", 0x140, 0, 0);
 					Unknown_5F8560();
-					return;
+					break;
 				default:
 					Unknown_5FB890();
 					Unknown_5F8560();
-					return;
+					break;
 			}
+			break;
 		case 0xE:
 			switch (Unknown390.Unknown10) {
 				case 0:
 					Unknown_5F3770(0x18);
 					Unknown119 = true;
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5dZZZ", 0x140, 0, 0);
-					return;
+					break;
 				case 0x67:
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Member Name was not found.  Please double-check the Member Name you entered.", 0x140, 0, 0);
 					Unknown_5F8560();
-					return;
+					break;
 				case 0x6A:
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5fZZZ", 0x140, 0, 0);
 					Unknown_5F8560();
-					return;
+					break;
 				case 0x6D:
 					Unknown_5FB890();
 					Unknown_5F8560();
-					return;
+					break;
 				default:
 					Unknown_5FB890();
 					Unknown_5F8560();
-					return;
+					break;
 			}
+			break;
 		case 1:
 			if (Unknown390.Unknown10 == 0) {
 				Unknown3C4 = Unknown1AC->Unknown_7D21C0();
@@ -3772,12 +3775,15 @@ void RegistrationInterface::On_Complete()
 			}
 			StatusIndex = 4;
 			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Unknown_7DA760(Unknown1D8.c_str(), Unknown1E8.c_str(), NULL, NULL, Unknown_BE8AD4)) {
+			{
+				bool sent = Unknown1AC->Unknown_7DA760(Unknown1D8.c_str(), Unknown1E8.c_str(), NULL, NULL, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+				if (sent) {
+					return;
+				}
+				Unknown_5FB890();
+				Unknown_5F8560();
 				return;
 			}
-			Unknown_5FB890();
-			Unknown_5F8560();
-			return;
 		case 3:
 			if (Unknown390.Unknown10 == 0) {
 				Unknown478 = Unknown1AC->Unknown_7D28B0();
@@ -3848,20 +3854,28 @@ void RegistrationInterface::On_Complete()
 			}
 			StatusIndex = 3;
 			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Unknown_7D5CE0(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown_BE8AD4)) {
+			{
+				bool sent = Unknown1AC->Unknown_7D5CE0(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+				if (sent) {
+					return;
+				}
+				Unknown_5FB890();
+				Unknown_5F8560();
 				return;
 			}
-			Unknown_5FB890();
-			Unknown_5F8560();
-			return;
 request_7D8D60:
 			StatusIndex = 0xF;
 			Unknown11E = true;
 			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Get_Pricing_Selections_By_Bundle(Unknown1D8.c_str(), Unknown1E8.c_str(), ProductEB, Unknown_BE8AD4)) { return; }
-			Unknown_5FB890();
-			Unknown_5F8560();
-			return;
+			{
+				bool sent = Unknown1AC->Get_Pricing_Selections_By_Bundle(Unknown1D8.c_str(), Unknown1E8.c_str(), ProductEB, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+				if (sent) {
+					return;
+				}
+				Unknown_5FB890();
+				Unknown_5F8560();
+				return;
+			}
 		case 5:
 			if (Unknown390.Unknown10 == 0) {
 				Unknown_5FA0B0();
@@ -3874,22 +3888,24 @@ request_7D8D60:
 				} else if (!Unknown1CD) {
 					StatusIndex = 6;
 					Unknown_5FAE90(this, NULL);
-					if (Unknown1AC->Unknown_7DB850(Unknown1C8 ? NULL : Unknown1D8.c_str(), Unknown1C8 ? NULL : Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
+					{
+						bool sent = Unknown1AC->Unknown_7DB850(Unknown1C8 ? NULL : Unknown1D8.c_str(), Unknown1C8 ? NULL : Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+						if (sent) {
+							return;
+						}
+						Unknown_5FB890();
+						Unknown_5F8560();
 						return;
 					}
-					Unknown_5FB890();
-					Unknown_5F8560();
-					return;
 				}
-				if (Unknown1D1) {
+				if (!Unknown1D1) {
+					if (!Unknown_5FA900()) {
+						Unknown_5FB890();
+						Unknown_5F8560();
+					}
+				} else {
 					Unknown_5F3770(0x12);
-					return;
 				}
-				if (Unknown_5FA900()) {
-					return;
-				}
-				Unknown_5FB890();
-				Unknown_5F8560();   // the client calls 0x5F89F0 at this back-out (0x60158F); ours does too with the top reads (no reads here: 0-3 swept)
 				return;
 			}
 			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5YZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
@@ -3921,12 +3937,15 @@ request_7D8D60:
 						Unknown_5F3770(0x12);
 						return;
 					}
-					if (Unknown_5FA900()) {
+					{
+						bool sent = Unknown_5FA900();  // NAME 2 builder: whether the request started
+						if (sent) {
+							return;
+						}
+						Unknown_5FB890();
+						Unknown_5F8560();
 						return;
 					}
-					Unknown_5FB890();
-					Unknown_5F8560();
-					return;
 				}
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5YZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
 				Unknown_5F8560();
@@ -3954,8 +3973,12 @@ request_7D8D60:
 					Unknown_5FAE90(this, NULL);
 					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
 						Strip_Dashes(Unknown228).c_str(), Unknown328.Unknown00.c_str(), Strip_Dashes(Unknown238).c_str(), true, Unknown_BE8AD4)) {
-						Unknown_5FB890();
-						Unknown_603B20();
+						registration = this;
+						registration->Unknown_5FB890();
+						if (registration->Unknown3C4.Country == "`4nZZZZZZZZZZZZZZZZZZZZ")
+							registration->Unknown_5F3770(0xC);
+						else
+							registration->Unknown_5F3770(0xD);
 					}
 
 					return;
@@ -3966,12 +3989,15 @@ request_7D8D60:
 				if (!Unknown1CD) {
 					StatusIndex = 9;
 					Unknown_5FAE90(this, NULL);
-					if (Unknown1AC->Update_Billing_Info(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown478, false, Unknown_BE8AD4)) {
+					{
+						bool sent = Unknown1AC->Update_Billing_Info(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown478, false, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+						if (sent) {
+							return;
+						}
+						Unknown_5FB890();
+						Unknown_5F8560();
 						return;
 					}
-					Unknown_5FB890();
-					Unknown_5F8560();
-					return;
 				}
 				Unknown1D4 = true;
 				StatusIndex = 0xA;
@@ -4011,30 +4037,36 @@ request_7D8D60:
 					Unknown_5FAE90(this, NULL);
 					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
 						Strip_Dashes(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
-						Unknown_5FB890();
-						Unknown_603B20();
+						registration = this;
+						registration->Unknown_5FB890();
+						if (registration->Unknown3C4.Country == "`4nZZZZZZZZZZZZZZZZZZZZ")
+							registration->Unknown_5F3770(0xC);
+						else
+							registration->Unknown_5F3770(0xD);
 					}
 
 					return;
 				case 10:
 					Unknown1D4 = false;
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-					break;
+					Unknown_603B20();
+					return;
 				case 0x73:
 					Unknown1D4 = false;
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Credit Card number was invalid.\nPlease check the number and try again.", 0x140, 0, 0);
-					break;
+					Unknown_603B20();
+					return;
 				case 0x133:
 					Unknown1D4 = false;
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5UZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
-					break;
+					Unknown_603B20();
+					return;
 				default:
 					Unknown1D4 = false;
 					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
-					break;
+					Unknown_603B20();
+					return;
 			}
-			Unknown_603B20();
-			return;
 		case 10:
 			switch (Unknown390.Unknown10) {
 				case 0:
@@ -4085,7 +4117,7 @@ request_7D8D60:
 					break;
 				default:
 					Unknown1D5 = false;
-					UnknownBC->Unknown34->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
+					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
 					Unknown_5F3770(0x14);
 					break;
 			}
@@ -4095,14 +4127,17 @@ request_7D8D60:
 				Unknown_5FA0B0();
 				Unknown_5FAE90(this, NULL);
 				StatusIndex = 0x10;
-				if (Unknown1AC->Unknown_7DB850(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
+				{
+					bool sent = Unknown1AC->Unknown_7DB850(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+					if (sent) {
+						return;
+					}
+					Unknown_5FB890();
+					Unknown_5F8560();
 					return;
 				}
-				Unknown_5FB890();
-				Unknown_5F8560();
-				return;
 			}
-			UnknownBC->Unknown34->Unknown_588A70("OK", 0, "`5OZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
+			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5OZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
 			Unknown_5F8560();
 			return;
 		case 0x10:
@@ -4111,46 +4146,11 @@ request_7D8D60:
 				Unknown_5F3770(0xB);
 				return;
 			}
-			UnknownBC->Unknown34->Unknown_588A70("OK", 0, "`5OZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
+			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "`5OZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
 			Unknown_5F8560();
 			break;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -4440,12 +4440,13 @@ void RegistrationInterface::Unknown_603B20()
 **	  RegistrationUnknown578Struct is four strings, three ints and the id vector.
 **	- 0x5F8FD0 (byte-exact): RG_REGDATA.INI ([Connection], [Settings], [Countries] into +0xAC, [CardPrefixes]
 **	  into +0x88). The key buffer is char[15] (with [16] the INIClass and the buffer swap stack slots).
-**	- 0x5FA0B0 (functional): +0x578 = 0x7D3570's entries, +0x598 cleared, sorted; an 'EB-TRIAL' entry (taken
+**	- 0x5FA0B0 (byte-exact): +0x578 = 0x7D3570's entries, +0x598 cleared, sorted; an 'EB-TRIAL' entry (taken
 **	  while +0x1CF is clear or +0x11D set) goes to +0x270 with +0x1CD and +0x38C = 1; 'EB' entries add their
 **	  payment types with a name (0xB86048) to +0x598 (type 3's entry to +0x2CC); the others are erased; a non-empty
 **	  +0x598 gets 5 appended. The string compares are operator== (the client calls compare(const char *) 0x4CBA10
-**	  out of line); the residue is register choice in the inlined operator= into +0x2CC.
-**	- 0x600000 (not written): the reply handler, a switch on StatusIndex (+0x1B0, this at +0x84) with shared tails;
+**	  out of line). External linkage for ProductTrial and ProductEB gives both pointer loads in eax and
+**	  the client's registers in the inlined operator= into +0x2CC.
+**	- 0x600000: the reply handler, a switch on StatusIndex (+0x1B0, this at +0x84) with shared tails;
 **	  its case 1 copies 0x7D21C0's account record into +0x3C4 (five strings in a loop, so +0x3C4 starts with a
 **	  std::string[5]; ints +0x50..+0x58, strings +0x5C / +0x6C, bytes +0x7C / +0x7D, short +0x7E, +0x80, bytes
 **	  +0x90 / +0x91, two more strings).
@@ -4466,14 +4467,16 @@ void RegistrationInterface::Unknown_603B20()
 **	- A map walk that inlines _Min is `it = begin(); while (it != end()) { ...; it++; }` (workflow.md 3.1): 0x5F2990, 0x5F2A80,
 **	  0x5F33E0, 0x5F3470, 0x5F86F0. A function with the `for` form keeps the call.
 **	- Slot 0x90 of the model in 0x5F1730 is Update_Sub_Object_Transforms, not Set_Animation (0x94, case 0x16 of 0x5F3770).
-**	- 0x600000 (the reply handler, 14 KB) is still not written. Its switch is on StatusIndex with one inlined error box
+**	- The switch in 0x600000 (the reply handler, 14 KB) is on StatusIndex with one inlined error box
 **	  per reply; the 0xF4-byte entries (+0x568, destructor 0x449CC0, vectors of 0x30 and 0x4C bytes inside) come from 0x7D3CC0.
 **
 **	Builder O8, 2026-11-15:
-**	- 0x5FBD30 (Next, key 6 of 0x5F1A10; functional): a switch on the state, its cases in the client's order (the jump
+**	- 0x5FBD30 (Next, key 6 of 0x5F1A10, byte-exact): a switch on the state, its cases in the client's order (the jump
 **	  table 0x5FF228: 0x17, 0, 6, 7, 8, 1, 3, 4, 5, 2, 9, 10, 0xF, 0xC, 0xD, 0x11, 0x14, 0x12, 0xB, 0xE, 0x10, 0x13); the
-**	  shared 'Username and Password' box and the step to state 10 sit in case 5 (0x5FCD54 / 0x5FCD62), the request tail
-**	  0x5FA900 / 0x5FB890 / 0x5F8560 in case 0x12. G_ASSERT(0) line 3637 is case 0xB's unknown payment type (0xE35);
+**	  step to state 10 and the shared 'Username and Password' box sit in case 5 (0x5FCD54 / 0x5FCD62). Each
+**	  short-login error breaks out of the switch. VC6 keeps both pops at 0x5FC92F and 0x5FCBEE and branches
+**	  to 0x5FCBFC on an empty stack in cases 1, 3, 4 and 9. The request tail in case 0x12 uses
+**	  0x5FA900 / 0x5FB890 / 0x5F8560. G_ASSERT(0) line 3637 is case 0xB's unknown payment type (0xE35);
 **	  FAIL_IF line 2868 is 0x5FB750 inlined into case 1. The forms read their fields as 0x5F3770 creates them; a failed
 **	  request shows 0x5FB890's box inlined, then 0x5F86F0 or the previous state (as 0x5F1A10's key 7).
 **	- RegistrationButtonStruct +0x04 is the button's id, not its sub-object: in 0x5F2B20 the slot [esp + 0x5C] read after
@@ -4481,16 +4484,16 @@ void RegistrationInterface::Unknown_603B20()
 **	  0x12 / 0x18 and indexes +0x3C4's names with it (id - 0xD). 0x5F33E0 returns that id.
 **
 **	Builder O9, 2026-11-15:
-**	- 0x600000 (functional) is RegistrationInterface's override of RegistrationCallbackClass's slot +0x04 (table
+**	- 0x600000 (byte-exact) is RegistrationInterface's override of RegistrationCallbackClass's slot +0x04 (table
 **	  0xAF6FF4; this at +0x84, ecx - 0x84 for the members): it reads the reply into +0x390 (0x7D1AC0), then error 99
 **	  shows the server box, else a switch on StatusIndex 1..0x10 (jump table 0x602AE4; case 0xE's errors through the
 **	  byte table 0x602B38). Each request's failure shows 0x5FB890's box inlined, then 0x5F86F0 (states 1 / 0 with
 **	  +0x11B / +0x11D, or 0x17) or the previous state (0x5F89F0 inlined, or called); cases 0xB / 0xF / 0x10 go to the
 **	  next login step with 0x5F2A80 (0, 0) instead. 0xB85EE4 'EB-BETA' and 0xB85EF0 '2184' (atoi'd against the
 **	  game features' ids, and 0x7D7E10's third argument) are defined with the product ids near the top.
-**	- All 19 callers of 0x5F86F0 call it out of line; ours inlines it into 0x600000 (auto-inline). #pragma
-**	  auto_inline(off) around its definition (on the blank lines 1903 / 1921, no line moves) raised 0x600000's
-**	  similarity 0.15 -> 0.18 but lowered 0x5FBD30's 0.38 -> 0.35 and 0x5F1A10's 0.13 -> 0.11: not kept.
+**	- After pricing application fails in cases 8 and 9 the client uses the complete object in ebp.
+**	  At 0x6022A4 the country is at ebp + 0x444. The individual billing errors in case 9 each lead
+**	  to 0x603B20. The last three Get_Unknown34 calls inline, as at the earlier message boxes.
 **	ui_registration.cpp sees intrface.h's real members (every file does since AP4B dropped the __INTRFACE_MEMBERS guard):
 **	the +0x4C key list is a ControlKeyListClass, and the declarations' keys put 0x5F3770 in its tie-break window
 **	(D1, key % 64; NX1 2026-11-30: exact with them, residue 14 without).

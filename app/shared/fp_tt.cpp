@@ -318,7 +318,7 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 
 
 // 0x449EA0
-// NOT EXACT: register-only (residue 2 of 785 rows, reg-masked 0, raw 2, frame 0x94, 785/785 insns, FRAME-ROWS 0/367, 14/15 regions byte-exact): only r13's two SIB bytes [esi+ecx] vs client [ecx+esi] at 0x44A8E7 and 0x44A915 remain. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 { __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop
 	G_ASSERT(proxim.Get_Avoidance());
@@ -354,7 +354,8 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				}
 			} else if (!inside) {
 				float ahead = Vector3::Dot_Product(d, delta) * inv_len;
-				if (ahead >= 0.0f && d2 - ahead * ahead <= reach2 && ahead - reach < best_ahead) {
+				bool closer_ahead = ahead >= 0.0f && d2 - ahead * ahead <= reach2 && ahead - reach < best_ahead;	// NAME 2 builder
+				if (closer_ahead) {
 					best_ahead = ahead - reach;
 					nearest = obj;
 					other = obj;
@@ -399,9 +400,11 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				dir = -dir;
 			}
 			Vector3 fwd = nearest->Unknown_Dyn4C();
-			if (fwd.X * x_axis.X + fwd.Y * x_axis.Y + fwd.Z * x_axis.Z >= 0.70710677f && dist != 0.0f) {
+			bool moving_together = fwd[0] * x_axis[0] + fwd[1] * x_axis[1] + fwd[2] * x_axis[2] >= 0.70710677f && dist != 0.0f;	// NAME 2 builder
+			if (moving_together) {
 				float speed = nearest->Unknown_Dyn58();
-				if (speed / dist < 2.0f && speed / dist > 0.5f && (!other->Unknown_44AFD0() || (int)self < (int)nearest)) {
+				bool choose_side = speed / dist < 2.0f && speed / dist > 0.5f && (!other->Unknown_44AFD0() || (int)self < (int)nearest);	// NAME 2 builder
+				if (choose_side) {
 					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
 						AvoidState = 2; Unknown2C = nearest; AvoidHeading = heading;
 					} else {
@@ -426,7 +429,8 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 		}
 
 		bool positive;
-		if (heading.Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive)) {
+		bool yaw_aligned = heading.Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive);	// NAME 2 builder
+		if (yaw_aligned) {
 			yaw = 0.0f;
 		} else if (positive) {
 			yaw = MaxYaw;
@@ -437,11 +441,13 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 
 		Vector2 climb;	// NAME 2 builder: current (xy_len, z) pitch-plane unit vector
 		bool pos_pitch;
-		if (MaxSlope > 0.0f && (fabs(slope) >= 0.0001f || abs_z >= 0.0001f)) {
+		bool adjust_pitch = MaxSlope > 0.0f && (fabs(slope) >= 0.0001f || abs_z >= 0.0001f);	// NAME 2 builder
+		if (adjust_pitch) {
 			Vector2 target_climb = Vector2(1.0f, slope) * WWMath::Inv_Sqrt(slope * slope + 1.0f);	// NAME 2 builder: desired unit vector in pitch plane
 			climb.X = xy_len;
 			climb.Y = x_axis.Z;
-			if (climb.Rotate_Towards_Vector(target_climb, MaxPitchSin, MaxPitchCos, pos_pitch)) {
+			bool pitch_aligned = climb.Rotate_Towards_Vector(target_climb, MaxPitchSin, MaxPitchCos, pos_pitch);	// NAME 2 builder
+			if (pitch_aligned) {
 				pitch = 0.0f;
 			} else if (pos_pitch) {
 				pitch = MaxPitch;
@@ -456,13 +462,6 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 		Vector3 y; y.X = -heading.Y; y.Y = heading.X; y.Z = 0.0f;
 		Vector3 z;	// NAME 2 builder: up axis (cross product of x_axis and y), as Steer
 		Vector3::Cross_Product(x_axis, y, &z);
-
-
-
-
-
-
-
 		transforms[Frame_Toggle].Set(x_axis, y, z, pos);
 	} else {
 		result = Steer(target, transforms, dist, yaw, pitch);
@@ -477,15 +476,16 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 
 
 
-
-
 	Vector3 now = transforms[Frame_Toggle].Get_Translation();
 	aims[Frame_Toggle] = target - now;
 	aims[Frame_Toggle].Normalize();
 	float margin = radius * 3.0f;
-	Vector3 box_max(now.X + margin, now.Y + margin, now.Z + margin);
-	Vector3 box_min(now.X - margin, now.Y - margin, now.Z - margin);
-	
+	Vector3 extent(margin, margin, margin);	// NAME 2 builder: half-size of the initial avoidance box
+	Vector3 box_max = now;	// NAME 2 builder
+	Vector3 box_min = now;	// NAME 2 builder
+	box_max += extent;
+	box_min -= extent;
+
 	float reach = dist * MaxYawInv * 1.15f;
 	const float *tp = &target.X;	// NAME 2 builder: target coordinates for axis loop
 	float *bmax = &box_max.X;	// NAME 2 builder: box_max coordinates for axis loop
@@ -531,8 +531,8 @@ void FpTTClass::Get_Angles(float &yaw, float &pitch)
 **	- 0x449540 steers the heading with Vector2::Rotate_Towards_Vector (state 0) or a forced turn toward +0x30 (states 1
 **	  and 2), the climb the same way against the clamped slope, and writes this frame's transform (Frame_Toggle) from
 **	  the other one.
-**	- 0x449EA0 (2778 bytes: the obstacle pass over the proximity list 0x4568E0, then 0x449540's steer, or its own around
-**	  or away from the nearest obstacle, then the proximity box toward the target) is written not exact.
+**	- 0x449EA0 (2778 bytes) checks the proximity list at 0x4568E0, calls Steer or turns around or away from the
+**	  nearest obstacle, then extends the proximity box toward the target.
 **	- 0x449CC0 (~RegistrationUnknown568Struct: ui_registration.cpp's COMDAT, credited there) and 0x44A980
 **	  (vector<SubsCouponStruct>::operator=) lie inside this object's span: COMDAT copies of a header this file
 **	  reached (or the linker's identical-code folding); no source form here produces them yet.

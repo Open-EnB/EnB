@@ -12,16 +12,16 @@ Line2DClass::Line2DClass(const Vector4 &color, const Vector2 &from, const Vector
 }
 
 // @0x6DFA50
-// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+
 void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)
 {
-	Vector2 start(from.X * 2 - 1, 1 - from.Y * 2);
-	Vector2 end(to.X * 2 - 1, 1 - to.Y * 2);
+	float x0 = (float)(from.X * 2.0f - 1.0f);	// NAME 2 builder: start X in view space
+	float y0 = (float)(1.0f - from.Y * 2.0f);	// NAME 2 builder: start Y in view space
+	float x1 = (float)(to.X * 2.0f - 1.0f);	// NAME 2 builder: end X in view space
+	float y1 = (float)(1.0f - to.Y * 2.0f);	// NAME 2 builder: end Y in view space
 
-	float dx = end.X - start.X;
-	float adx = (float)fabs(dx);
-	float dy = end.Y - start.Y;
-	float ady = (float)fabs(dy);
+	float adx = (float)fabs(x1 - x0);	// NAME 2 builder: absolute X difference
+	float ady = (float)fabs(y1 - y0);	// NAME 2 builder: absolute Y difference
 	float length = (float)sqrt(ady * ady + adx * adx);
 
 	float thickness;
@@ -37,7 +37,8 @@ void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)
 			thickness = (width / h * ady) / (ady + adx) + (width / w * adx) / (ady + adx);
 		}
 	} else {
-		Get_Vertex(1, thickness, width, width);
+		float unused_coord;	// NAME 2 builder: Get_Vertex also writes Y and Z
+		Get_Vertex(1, thickness, unused_coord, unused_coord);
 	}
 
 	Move_Vertex(0, -thickness, 0, 0);
@@ -47,9 +48,9 @@ void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)
 
 	Matrix3D tm;
 	tm.Make_Identity();
-	tm.Rotate_Z((float)-atan2(dx, dy));
-	tm[0][3] = start.X;
-	tm[1][3] = start.Y;
+	tm.Rotate_Z((float)-atan2(x1 - x0, y1 - y0));
+	tm[0][3] = x0;
+	tm[1][3] = y0;
 	tm[2][3] = 0;
 	Set_Transform(tm);
 	Set_Dirty();
