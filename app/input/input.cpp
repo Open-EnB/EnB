@@ -13,8 +13,8 @@ InputUnknownBDAA78Class *Unknown_BDAA78;
 HWND Main_Window;
 int TrackMouseCounter;
 int KeyRepeatCount;
-KeyQueueClass *KeyboardHandlerClass::Queue;
-KeyQueueClass *MouseHandlerClass::Queue;
+// KeyboardHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
+// MouseHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 
 int Unknown_42E390(int unknown1, int unknown2)
 {
