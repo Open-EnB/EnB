@@ -19,7 +19,7 @@
 #include "pk.h"
 #include "vector3.h"
 #include "pknotelist.h"
-#include "pkguildranknamesrequestclient.h"
+#include "pkguild.h"
 #include "pkunknown_873a00.h"
 #include <string>
 #include <vector>

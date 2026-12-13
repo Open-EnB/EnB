@@ -31,7 +31,7 @@
 #include "avatar.h"	// CharacterViewAvatarClass (0x69DC80 / 0x69DFC0)
 #include "ui_manu.h"	// ManufacturingInterface (+0x18C, 0x69F8F0)
 #include "ui_chat_panel.h"	// SClient's ChatPanel (0x69F8F0)
-#include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x69F8F0)
+#include "..\packets\pksbase.h"	// StarbaseRequestPacketClass (0x69F8F0)
 #include "ini.h"	// INIClass (the lights loader 0x6A0590)
 // the +0x70 scene (0xC8 bytes, constructor 0x761C80; 0x69B5E0 sets its ambient light)
 #include "unknown_761c80.h"	// LightSceneClass

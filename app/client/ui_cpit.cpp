@@ -5,7 +5,7 @@
 #include "ui_scan.h"	// ScannerInterface (0x60D800): +0x88 is UIMFDClass's watched Object (ObjectWatchClass at +0x84)
 #include "client.h"
 #include "..\packets\pkaction.h"
-#include "..\packets\pkskillstringrq.h"
+#include "..\packets\pkrequestinfo.h"
 #include "..\packets\pkturn.h"
 #include "..\packets\pktilt.h"
 #include "..\packets\pkmove.h"

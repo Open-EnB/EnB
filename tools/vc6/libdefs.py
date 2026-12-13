@@ -197,7 +197,7 @@ APP_YX_STRETCHES = {
         'app/input/w32mouse.cpp', 'app/input/w32window.cpp',
     ),
     'fp': (      # 0x445560-0x44B760 (5 units; fnorder 18 -> 1; 0x44AC70, 0x447480 exact)
-        'app/main/unknown_445560.cpp', 'app/shared/unknown_445740.cpp',
+        'app/main/version.cpp', 'app/shared/unknown_445740.cpp',
         'app/shared/fp_ita.cpp', 'app/shared/fp_tt.cpp', 'app/shared/dynamic_obj.cpp',
     ),
     'render': (  # 0x457B60-0x498C10 (32 units; fnorder 248 -> ~85; landdmap with <d3dx8.h> first, 2026-12-09)

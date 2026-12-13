@@ -15,7 +15,7 @@
 #ifndef PKREDIRECT_H  // NAME 2 d24 [pkredirect.h]: pk + the stem of ClientRedirectPacketClass, between pkrecustomize and pkremove in retail's object order (D289); was pkserverredirect
 #define PKREDIRECT_H
 
-#include "pkserverready.h"
+#include "pksrvready.h"
 
 // Server_Ready 59's members and Build / Get_Data_Size (0x8A62A0, 0x8A63A0), its own type and Print.
 // opcode 54 (0x0036, SERVER_REDIRECT): vtable 0xB0B6B4, constructor 0x8A1590, 0x18 bytes

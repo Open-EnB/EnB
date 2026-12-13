@@ -29,7 +29,7 @@ int ClientRedirectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 th
 **
 **	* Client 0x8A1500-0x8A1630 (0x8A14D0 is the previous object's guarded static, 0xC416FC; this one's is
 **	  0x8A1630): SERVER_REDIRECT 54 written by hand (builder A-opus, 2026-10-27). The class is Server_Ready
-**	  59's (pkserverready.cpp) with its own type and Print: the constructors call 59's out of line, the
+**	  59's (pksrvready.cpp) with its own type and Print: the constructors call 59's out of line, the
 **	  destructor (0x8A1570) is the implicit one.
 **	* The file name is provisional (no assert names it).
 */

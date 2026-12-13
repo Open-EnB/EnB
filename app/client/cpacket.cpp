@@ -20,19 +20,19 @@
 #include "..\packets\pkdialog.h"
 #include "..\packets\pkgalaxymap.h"
 #include "..\packets\pkgroup.h"
-#include "..\packets\pkguildranknamesrequestclient.h"
+#include "..\packets\pkguild.h"
 #include "..\packets\pkhullupgrade.h"
 #include "..\packets\pkincapacitancerequest.h"
-#include "..\packets\pkinitrenderstate.h"
+#include "..\packets\pkrenderstate.h"
 #include "..\packets\pkjoblist.h"
 #include "..\shared\auth_product.h"
 #include "..\packets\pk_classes.h"
-#include "..\packets\pkmessageline.h"
+#include "..\packets\pkmsgline.h"
 #include "..\packets\pkloothulkpermission.h"
 #include "..\packets\pkloungenpc.h"
 #include "..\packets\pkmanufactureitemcatagorypacket.h"
-#include "..\packets\pkmessagestring.h"
-#include "..\packets\pkmessagetime.h"
+#include "..\packets\pkmsgstring.h"
+#include "..\packets\pkmsgtime.h"
 #include "..\packets\pkmodechange.h"
 #include "..\packets\pknavdelete.h"
 #include "..\packets\pknotelist.h"
@@ -42,14 +42,14 @@
 #include "..\packets\pkreferralpointsavailable.h"
 #include "..\packets\pkremove.h"
 #include "..\packets\pkhandoff.h"
-#include "..\packets\pkserverparameters.h"
+#include "..\packets\pksrvparameters.h"
 #include "..\packets\pksetclienttype.h"
 #include "..\packets\pktarget.h"
 #include "..\packets\pksetzband.h"
 #include "..\packets\pksoundcommand.h"
 #include "..\packets\pkavatardesc.h"
 #include "..\packets\pkspline.h"
-#include "..\packets\pkstarbasetow.h"
+#include "..\packets\pksbase.h"
 #include "..\packets\pktalktreeaction.h"
 #include "..\packets\pkemote.h"
 #include "..\packets\pkverbrequest.h"
@@ -148,7 +148,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 	return(true);
 }
 
-#include "..\packets\pkstarbase_avatar_change.h"
+#include "..\packets\pksbaseavatar.h"
 #include "..\packets\pkrecustomize.h"
 #include "sbaseview.h"		// the starbase view and the interfaces it holds (moved out of this file)
 #include "ui_ship_cust.h"	// its +0x1A0, StarbaseShipCustomizeInterface
@@ -300,7 +300,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 #include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): CLIENT_CHAT_EVENT 165 calls 0x81BF40 on 'guild'
 #include "ui_group.h"		// UIGroupClass (CLIENT_CHAT_EVENT 165)
 #include "..\packets\pkfindmember.h"
-#include "..\packets\pkmessagechatstream.h"
+#include "..\packets\pkmsgchatstream.h"
 #include "..\packets\pktrade.h"
 #include "ui_groupopt.h"	// GroupOptionsInterface (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's FindMembersInterface (its 0x59A400 while it is active)
 

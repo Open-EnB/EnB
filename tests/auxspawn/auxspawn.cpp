@@ -27,7 +27,7 @@
 #include "pk_sub_parts.h"
 #include "pkcolorization.h"
 #include "pkdecal.h"
-#include "pkserverparameters.h"
+#include "pksrvparameters.h"
 #include "pkavatardesc.h"	// AVATAR_DESCRIPTION
 #include "pkupdate.h"
 

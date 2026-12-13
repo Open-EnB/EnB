@@ -84,7 +84,7 @@ int ChatstreamPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk 
 **
 **	* Client 0x87DEC0-0x87E3F0 (0x87DE90 is the previous object's guarded static, 0xC416FC; this one's is
 **	  0x87E3F0): opcode 94, written by hand (builder P5, 2026-10-27), the value constructor first; the shape
-**	  of MESSAGE_CHATSTREAM 95's (pkmessagechatstream.cpp) with a target name. Print shows the name's
+**	  of MESSAGE_CHATSTREAM 95's (pkmsgchatstream.cpp) with a target name. Print shows the name's
 **	  pointer with %d, as the client does.
 **	* The file name is by convention from its class ChatstreamPacketClass (thunk order) and its place in retail's object order (after pkchatproxy), NAME 3; no assert names it.
 */

@@ -128,7 +128,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // (the stand-in SClientUnknown135CViewClass went, 2026-12-02: 0x742530 reads StarbaseViewClass::PTrade; a line keeps the asserts' __LINE__)	// NAME 1: neutral (D10)
 
 #include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
-#include "..\packets\pkguildranknamesrequestclient.h"
+#include "..\packets\pkguild.h"
 
 
 
@@ -3421,7 +3421,7 @@ invalid:
 	return(true);
 }
 
-#include "..\packets\pkmessagestring.h"
+#include "..\packets\pkmsgstring.h"
 
 #include "..\packets\pkincapacitancerequest.h"
 
@@ -3604,7 +3604,7 @@ void SpaceClientClass::Unknown_74B640()	// NAME 1 neutral: a placeholder kept (s
 	}
 }
 
-#include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x8A2D70): 0x74B680, 0x74BA30
+#include "..\packets\pksbase.h"	// StarbaseRequestPacketClass (0x8A2D70): 0x74B680, 0x74BA30
 
 // 0x74B680 (cpacket.cpp: starbase tow 80 and STARBASE_SET 79's entry, request false): the avatar stopped (0x745E40,
 // 0x745B90, 0x745C70 inline), the starbase's sector (0x750A70 inline) and its view made current; request: the

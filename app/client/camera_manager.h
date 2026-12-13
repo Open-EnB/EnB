@@ -9,7 +9,7 @@
 #include "quat.h"
 #include "cammod_chase.h"
 #include "camctrl.h"
-#include "unknown_798ae0.h"
+#include "camera_controller_null.h"
 #include "unknown_7979a0.h"
 #include "camctrl_dock.h"
 #include "camctrl_emote.h"

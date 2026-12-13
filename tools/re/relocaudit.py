@@ -39,7 +39,7 @@ avatar_desc 'FacialFeature-%02d', skill_render's operand order, gutter_data's ca
 SimpleSceneClass::Register's Add_Tail, cpacket's profile names, w32kbd's trace format; GMAP's starmap_data /
 galaxy_map_robj Alpha2D (GMAP). Left: co 0x6FD7A0 TheInstance for AssetManager (co.cpp: pad-sensitive), ui_ping
 0x5D7D60 Add_Object's overload, ui_faction 0x58E6F0 GadgetClass::Unknown_40, galaxy_map_robj 0x7B3F00 Set_Color,
-LandClass::Get_Vertex_Color 0x470EF0 (1/255 one ulp off), soundrobj's PrototypeClass vtable, pkmessageline's
+LandClass::Get_Vertex_Color 0x470EF0 (1/255 one ulp off), soundrobj's PrototypeClass vtable, pkmsgline's
 duration.h __FILE__, and symbols.json's stale VertexMaterialClass::Set_Ambient_Color_Source at 0x92F060 (that is
 Set_Emissive: it writes +0x14) behind meshmatdesc's rows.
 """

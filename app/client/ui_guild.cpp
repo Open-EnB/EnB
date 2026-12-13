@@ -34,7 +34,7 @@ public:
 };
 
 #include "ui_guild.h"	// GuildInterface, the guild window (its declaration, moved out of this file for cpacket.cpp and sclient.cpp)
-#include "..\packets\pkguildranknamesrequestclient.h"
+#include "..\packets\pkguild.h"
 
 
 
