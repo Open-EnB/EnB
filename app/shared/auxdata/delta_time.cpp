@@ -128,7 +128,7 @@ KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)	// NAME 2 
 **	client's lines 31 and 58. The constructor 0x4A8150 (vtable 0xAEB1EC) and the visitor slot
 **	0x4A8330 (Unknown_00: a key/value pair through DurationAccessorClass, vtable 0xAEB244, made by
 **	the static 0x4A8370; its Get 0x4A83B0, Set 0x4A84E0, Clone 0x4A8550), with the unsigned int
-**	pair they instantiate (KVEncoderBaseClass::Add_Accessor 0x4A8630, KVPairTemplateClass 0x4A8770-
+**	pair they instantiate (KVEncoderBaseClass::Add_Accessor 0x4A8630, KVTemplatePairClass 0x4A8770-
 **	0x4A8990, vtable 0xAEB26C). Not rebuilt yet: 0x4A8060 (vtable 0xAEB13C, statics with atexit,
 **	permstr.cpp 0x4AE1E0).
 **	IMB (run 2026-12-09): Make_Accessor 0x4A8370 has external linkage: the client's thunk table holds a slot for it (0x4039F4; Add_Pairs 0x4A833E calls through it), and a file static gets none.

@@ -79,7 +79,7 @@ public:
 			delete accessor;
 			return;
 		}
-		List->Add(new KVPairTemplateClass<T>(Make_Key(name), accessor, even, odd));
+		List->Add(new KVTemplatePairClass<T>(Make_Key(name), accessor, even, odd));
 	}
 	// (any member declared here moves aux_roots.cpp's VC6 symbol count: its pad absorbs these,
 	// workflow.md 3.3)
@@ -97,7 +97,7 @@ public:
 		bool odd;
 		Unknown_Test(mask, even, odd);
 		if (even || odd) {
-			List->Add(new KVPairTemplateClass<T>(Make_Key(name), new KVAccessorImplClass<T>(value), even, odd));
+			List->Add(new KVTemplatePairClass<T>(Make_Key(name), new KVAccessorImplClass<T>(value), even, odd));
 		}
 	}
 

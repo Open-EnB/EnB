@@ -54,5 +54,5 @@ bool String_To_Value(const char *buf, InterruptStateType *value)
 **	The object: 0x83D9E0-0x83DAD9 (after guild_strings.cpp; item_effect_description.cpp follows at
 **	0x83DB00), its data the names 0xBAE0B8, their texts, the FAIL_IF texts and the __FILE__ string
 **	0xBAE148. The FAIL_IFs pin lines 24, 28, 32 and 41. The type's name is inline (Type_Name in the
-**	header; the KVPair's Get_Type_Name 0x7083B0 holds the string), so the object has no Type_Name.
+**	header; the KVPair's Get_Type 0x7083B0 holds the string), so the object has no Type_Name.
 */

@@ -17,7 +17,7 @@
 #ifndef GUILD_DEFS_H  // NAME 2 d24 [guild_defs.h]: header name assumed from the client's guild_defs.cpp
 #define GUILD_DEFS_H
 
-// NAME 5: the client's Get_Type_Name string 'GuildRankType' (KVPair vtable 0xB01AF4, 0x708240, Type_Name 0x83D8B0), leaf vtable 0xB00A58
+// NAME 5: the client's Get_Type string 'GuildRankType' (KVPair vtable 0xB01AF4, 0x708240, Type_Name 0x83D8B0), leaf vtable 0xB00A58
 // (no names for the ranks: a guild has ten, 0-9 in '/gc rankname', and names them itself)
 enum GuildRankType	// vtable 0xB00A58, 4 bytes
 {

@@ -64,7 +64,7 @@ FIXTURE_RENAMES = {'UITalkTreeSpaceClass': 'SpaceTalkTreeInterface', 'UITalkTree
                    'Create_Get@@YA?AV?$RefCountPtr@VRenderObjClass': 'Create_NEW@@YA?AV?$RefCountPtr@VRenderObjClass',
                    'UIAnalyzeClass': 'AnalyzeDismantleInterface',
                    'Unknown_545190@UIAnalyzeClass': 'Update_Changed_Texts@AnalyzeDismantleInterface',
-                   'Get_Value_String': 'Get_Value'}                             # KVPairTemplateClass (n5, 2026-12-08)
+                   'Get_Value_String': 'Get_Value'}                             # KVTemplatePairClass (n5, 2026-12-08)
 
 
 def rename_coff(data, renames):
