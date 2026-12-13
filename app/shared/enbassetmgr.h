@@ -41,7 +41,7 @@ public:
 	void Recolor_Sphere(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: private and const Vector3 & by the thunk order (a 3 by two models before)
 	void Recolor_Ring(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: private and const Vector3 & by the thunk order (a 3 by two models before)
 	void Recolor_Asset(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
-	public: void Remove_Textures(TextureClass **textures, unsigned count);  // NAME 5 thunk probable [textures 2, count 2] ; was Unknown_48ECA0
+	private: void Remove_Textures(TextureClass **textures, unsigned count); public:  // NAME 5 thunk probable [textures 2, count 2] ; was Unknown_48ECA0
 };
 extern ENBAssetManager *AssetManager;	// NAME 2 builder [AssetManager]: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30)
 

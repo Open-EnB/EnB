@@ -133,7 +133,7 @@ public:
 	virtual DeltaContainer *As_Container() { return this; }				// +0x28 0x4A3CB0	// NAME 5 thunk probable; was As_Compound
 	virtual void Initialize();															// +0x48 0x4A5170  // NAME 5 thunk probable
 
-	void Add_Child(DeltaItem *child);														// 0x4A5670  // NAME 5 thunk probable [child 2]; was Add
+	protected: void Add_Child(DeltaItem *child); public:														// 0x4A5670  // NAME 5 thunk probable [child 2]; was Add
 	DeltaLookup *Get_Lookup();															// 0x4A5510  // NAME 3 agree qwen+sonnet: after the asserts' Lookup
 	// 0x4A3FA0: one byte picks the decoder (0 the record form, else the tree form, encode.cpp).
 	// Defined in the root's object 0x4A3B40-0x4A4780 (auxdata.cpp, AuxDataClass's, derived
