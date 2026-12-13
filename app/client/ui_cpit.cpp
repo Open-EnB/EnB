@@ -204,7 +204,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
 #include "viewbttn.h"	// ViewButton, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
 #include "ctrngadg.h"	// CockpitCameraGadgetClass (0x50A850, 0x50 bytes)
-
+#include "ui_avatar_dialog.h"	// AvatarDialogInterface (+0xE0, 0x551FB0)
 
 
 // 0x57D830
