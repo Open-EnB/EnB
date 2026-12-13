@@ -468,4 +468,4 @@ bool StarbaseViewButton::Clicked_On(KernelEventClass *event, float x, float y, u
 **	<string> (sclient.h through client.h, option.h, soundlib.h) gives the object its guarded std::ctype<unsigned short>::id
 **	initialiser at its end, 0x6B6180 (after the starbase gadget), not after 0x6B602D.
 */
-static char Unknown_BE66D4[21];  // NAME 1 [Unknown_BE66D4]: unreferenced; client 0xBE66D4-0xBE66F0 in viewbttn.obj's .bss slot 0xBE66D0-0xBE66F0 (32: S 25-27). PLACEMENT: provisional (D137): viewbttn, wnd_file, bar2d, bar3d ... (the objects before debris) could own it
+static char Unknown_BE66D4[21];  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE66D4-0xBE66F0 in viewbttn.obj's .bss slot 0xBE66D0-0xBE66F0 (32: S 25-27). PLACEMENT: provisional (D137): viewbttn, wnd_file, bar2d, bar3d ... (the objects before debris) could own it

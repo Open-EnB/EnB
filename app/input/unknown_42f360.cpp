@@ -137,5 +137,5 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 **	The event: Key against Button, Flags non-zero for the release, Unknown04 / Unknown08 the position and
 **	Unknown0C the time (unsigned arithmetic against ClickTime: jbe / jae).
 */
-KeyQueueClass *KeyboardHandlerClass::Queue;  // client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name
-KeyQueueClass *MouseHandlerClass::Queue;  // client 0xBDAAC8
+KeyQueueClass *KeyboardHandlerClass::Queue;  // NAME 2 builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name
+KeyQueueClass *MouseHandlerClass::Queue;  // NAME 2 builder: the mouse handler's event queue; client 0xBDAAC8
