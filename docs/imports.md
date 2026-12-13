@@ -2033,8 +2033,8 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | shared/rs_track.cpp | reconstructed | 191 | 0 | - | - | - |  |
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 67 | 0 | - | - | - |  |
-| client/sbaseview.cpp | reconstructed | 159 | 0 | - | - | - |  |
-| client/sclient.cpp | reconstructed | 627 | 0 | - | - | - |  |
+| client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
+| client/sclient.cpp | reconstructed | 626 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 175 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | common/sector_types.cpp | reconstructed | 7 | 0 | - | - | - |  |
@@ -2046,7 +2046,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/ship_pip.cpp | reconstructed | 63 | 0 | - | - | - |  |
 | client/ship_stats_display.cpp | reconstructed | 29 | 0 | - | - | - |  |
 | shared/shipcust_desc.cpp | reconstructed | 98 | 0 | - | - | - |  |
-| client/shiputils.cpp | reconstructed | 51 | 0 | - | - | - |  |
+| client/shiputils.cpp | reconstructed | 52 | 0 | - | - | - |  |
 | client/shortcut_range_gauge.cpp | reconstructed | 16 | 0 | - | - | - |  |
 | shared/signal_list.cpp | reconstructed | 27 | 0 | - | - | - |  |
 | shared/signal_map.cpp | reconstructed | 27 | 0 | - | - | - |  |
@@ -2108,7 +2108,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/ui_avsel.cpp | reconstructed | 67 | 0 | - | - | - |  |
 | client/ui_bio.cpp | reconstructed | 34 | 0 | - | - | - |  |
 | client/ui_buff.cpp | reconstructed | 56 | 0 | - | - | - |  |
-| client/ui_chat_panel.cpp | reconstructed | 151 | 0 | - | - | - |  |
+| client/ui_chat_panel.cpp | reconstructed | 150 | 0 | - | - | - |  |
 | client/ui_chat_panel_base.cpp | reconstructed | 60 | 0 | - | - | - |  |
 | client/ui_chat_reply.cpp | reconstructed | 55 | 0 | - | - | - |  |
 | client/ui_chat_window.cpp | reconstructed | 76 | 0 | - | - | - |  |
@@ -2166,7 +2166,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/ui_option_control_keys.cpp | reconstructed | 56 | 0 | - | - | - |  |
 | client/ui_option_font.cpp | reconstructed | 53 | 0 | - | - | - |  |
 | client/ui_option_main.cpp | reconstructed | 34 | 0 | - | - | - |  |
-| client/ui_option_quit.cpp | reconstructed | 38 | 0 | - | - | - |  |
+| client/ui_option_quit.cpp | reconstructed | 37 | 0 | - | - | - |  |
 | client/ui_option_slider.cpp | reconstructed | 41 | 0 | - | - | - |  |
 | client/ui_pda_cargo.cpp | reconstructed | 66 | 0 | - | - | - |  |
 | client/ui_pda_equip.cpp | reconstructed | 66 | 0 | - | - | - |  |
@@ -2194,7 +2194,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/ui_radio_list.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | client/ui_radio_main.cpp | reconstructed | 55 | 0 | - | - | - |  |
 | client/ui_refinery.cpp | reconstructed | 97 | 0 | - | - | - |  |
-| client/ui_registration.cpp | reconstructed | 320 | 0 | - | - | - |  |
+| client/ui_registration.cpp | reconstructed | 321 | 0 | - | - | - |  |
 | client/ui_scan.cpp | reconstructed | 93 | 0 | - | - | - |  |
 | client/ui_scut.cpp | reconstructed | 91 | 0 | - | - | - |  |
 | client/ui_scut_gadgets.cpp | reconstructed | 49 | 0 | - | - | - |  |

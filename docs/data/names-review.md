@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5031 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5979 | 25 |
-| 2 | one namer's description of what it is or does | 14586 | 2924 |
+| 2 | one namer's description of what it is or does | 14590 | 2924 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16036 | 4128 |
 
 ## For review (score 3 and below)
@@ -15939,7 +15939,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get` | `app/shared/unknown_4a2690.cpp:27` | neutral (D10) |
 | 1 | `_Relations` | `app/shared/unknown_4a2690.cpp:33` | neutral (D10) |
 | 1 | `Unknown_B72F54` | `app/shared/unknown_4a2690.cpp:34` | neutral (D10): its address |
-| 1 | `id` | `app/shared/unknown_4a2690.cpp:62` | neutral: parameter of IDManagerClass::Find |
+| 1 | `id` | `app/shared/unknown_4a2690.cpp:67` | neutral: parameter of IDManagerClass::Find |
 | 1 | `unknown_4be9d0.h` | `app/shared/unknown_4be9d0.h:15` | neutral (D137) |
 | 1 | `Unknown_4BE9D0` | `app/shared/unknown_4be9d0.h:20` | neutral (D10); callers avatar_desc.cpp's 0x4C1460 / 0x4C15F0 / Convert_Names, 0x5D6DC0, 0x616220, 0x649FE0 |
 | 1 | `unknown_4dfbf0.h` | `app/shared/unknown_4dfbf0.h:19` | provisional file name (D137) |
@@ -27263,6 +27263,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Make_Key` | `app/shared/attrib_dir.h:112` | what it does |
 | 2 | `name` | `app/shared/attrib_dir.h:112` | builder: parameter of Make_Key |
 | 2 | `AttributeInfoHash` | `app/shared/attrib_dir.h:117` | what it does |
+| 2 | `ModList` | `app/shared/attrib_dir.h:126` | builder: the mods and a position in them |
+| 2 | `ModIterator` | `app/shared/attrib_dir.h:126` | builder: the mods and a position in them |
+| 2 | `CallbackList` | `app/shared/attrib_dir.h:127` | builder: the callbacks and a position in them |
+| 2 | `CallbackIterator` | `app/shared/attrib_dir.h:127` | builder: the callbacks and a position in them |
 | 2 | `Attach_Mod` | `app/shared/attrib_dir.h:132` | as AttributeDirectory's |
 | 2 | `Detach_Mod` | `app/shared/attrib_dir.h:133` | as AttributeDirectory's |
 | 2 | `Attach_Callback` | `app/shared/attrib_dir.h:134` | as AttributeDirectory's |
@@ -30224,8 +30228,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `d2_xy_sq` | `app/shared/unknown_499180.cpp:50` | builder |
 | 2 | `IDManagerClass` | `app/shared/unknown_4a2690.cpp:20` | builder: 0x4A26E0 (in the body: the client stores it after the table) |
 | 2 | `IDManagerClass` | `app/shared/unknown_4a2690.cpp:21` | builder: 0x4A27B0 |
-| 2 | `IDManagerClass::Remove_ID` | `app/shared/unknown_4a2690.cpp:43` | builder |
-| 2 | `IDManagerClass::Find` | `app/shared/unknown_4a2690.cpp:62` | builder |
+| 2 | `IDManagerClass::Remove_ID` | `app/shared/unknown_4a2690.cpp:48` | builder |
+| 2 | `IDManagerClass::Find` | `app/shared/unknown_4a2690.cpp:67` | builder |
 | 2 | `AttribLinkModClass` | `app/shared/unknown_4dfbf0.h:26` | what it is |
 | 2 | `Src` | `app/shared/unknown_4dfbf0.h:37` | what it holds |
 | 2 | `Dst` | `app/shared/unknown_4dfbf0.h:39` | what it holds |
