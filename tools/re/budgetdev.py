@@ -1245,6 +1245,73 @@ def rename_ids(text, mapping):
     return re.sub(r'\b[A-Za-z_]\w*\b', lambda m: mapping.get(m.group(0), m.group(0)), text)
 
 
+TOKEN = re.compile(r'->|::|[A-Za-z_]\w*|\S')
+
+
+def member_diff(a, b):
+    """{old: new} when device items a and b differ only in member names (an identifier right after `.` or `->`),
+    else None."""
+    ta, tb = TOKEN.findall(a), TOKEN.findall(b)
+    if len(ta) != len(tb):
+        return None
+    out = {}
+    for i, (x, y) in enumerate(zip(ta, tb)):
+        if x == y:
+            continue
+        if not (i and ta[i - 1] in ('.', '->') and re.match(r'[A-Za-z_]\w*$', x) and re.match(r'[A-Za-z_]\w*$', y)):
+            return None
+        if out.get(x, y) != y:
+            return None
+        out[x] = y
+    return out or None
+
+
+def follow_renamed_members(old_rows, new_rows, old_text, new_text, kinds):
+    """Give old_rows' device items the new member names of a member renamed in place (G3, run 2026-12-13:
+    ui_chat_panel.cpp's Unknown34 -> FontStyle made 0x5629E0's registered dead read look added): an item the new side
+    has more of pairs with one the old side has fewer of in the same holder when the two differ only in member names
+    (member_diff) and the device's own line reads the same on both sides under that renaming (a rename moves no line
+    and adds nothing to it). Only the paired item is renamed: other classes' members of the old name stay as they
+    are. Returns the number of items followed."""
+    from collections import Counter
+    old_lines, new_lines = code_of(old_text).split('\n'), code_of(new_text).split('\n')
+
+    def line_follows(a, b, m):
+        d = member_diff(a, b)
+        return bool(d) and all(m.get(x) == y for x, y in d.items())
+    old, new = device_items(old_rows, kinds), device_items(new_rows, kinds)
+
+    def key_of(r):
+        return (r['kind'], r['file'], r['address'] or r['function'] or f'line {r["lines"][0]}')
+
+    done = 0
+    for key, items in new.items():
+        less = old.get(key, Counter()) - items
+        lines = sorted({x for r in new_rows if key_of(r) == key for x in r['lines']})
+        for it, n in (items - old.get(key, Counter())).items():
+            for jt in list(less):
+                m = member_diff(jt, it)
+                if not m or not any(0 < ln <= min(len(old_lines), len(new_lines)) and line_follows(
+                        old_lines[ln - 1], new_lines[ln - 1], m) for ln in lines):
+                    continue
+                k = min(n, less[jt])
+                for r in old_rows:
+                    if k and key_of(r) == key:
+                        if r.get('items'):
+                            for x, v in enumerate(r['items']):
+                                if k and v == jt:
+                                    r['items'][x] = it
+                                    k -= 1
+                                    done += 1
+                        elif ' '.join(r['source'].split()) == jt:
+                            r['source'] = it
+                            k -= 1
+                            done += 1
+                less[jt] -= min(n, less[jt])
+                break
+    return done
+
+
 def follow_renamed_holders(old_rows, new_rows):
     """Give old_rows' devices the new name of a function renamed in place (C29, run 2026-12-03: LookupClass::Is_Set ->
     DeltaLookup::Is_Valid read as two devices added). A holder known by name only (no address) that the new side
@@ -1299,6 +1366,8 @@ def cmd_check(a):
         old, new = rename_ids(old.replace('\r\n', '\n'), renames), rename_ids(new.replace('\r\n', '\n'), renames)
         o = scan_text(old, rel, known, set(), sizes) if old else []
         n = scan_text(new, rel, known, set(), sizes)
+        if old:         # a member renamed in place: its device is the same (as for class renames, C32a)
+            follow_renamed_members(o, n, old, new, CHECK_FAIL + CHECK_NOTE)
         follow_renamed_holders(o, n)
         for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
             (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
@@ -1732,31 +1801,17 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     # D24's rows judged real code (C22, T3, run 2026-12-03-day), each checked with client.py
     ('app/client/cameraeffects.cpp', 'Get_Accel_Value'): ('shape at 3 sites',
         "inlined in 0x6E3710, 0x6E3B60 and 0x6E3D30 (three classes' Unknown_00, all exact)"),
-    ('app/client/fontsys.cpp', 'Step_Colour'): ('shape at 3 sites',
-        "0x6D64C0's three per-channel blocks at 0x6D6BC9 / 0x6D6C23 / 0x6D6C7D (compare, fsub / fadd 1.0 [0xAE7240], "
-        "clamp to the target, store +0x494 / +0x498 / +0x49C)"),
     ('app/client/galaxy_map_robj.cpp', 'Swap_UV'): ('shape at 4 sites', "four inlined swaps in 0x7B3770 (exact)"),
-    ('app/client/shiputils.cpp', 'Clamp_01'): ('shape at 4 sites', "four inlined clamps in 0x80E8C0 (exact)"),
     ('app/client/shiputils.cpp', 'Remove_Damage_Objects'): ('shape at 4 sites',
         "inlined twice in 0x810CF0 and twice in 0x8117D0 (both exact)"),
-    ('app/client/ui_starbase.cpp', 'Unknown_Show_Ship'): ('shape at 3 sites',
-        "inlined in 0x6366A0, 0x6415B0 and 0x640360 (all exact)"),
     ('app/client/ui_starbase.cpp', 'Unknown_Is_Shown'): ('shape at 6 sites',
         "inlined in 0x63A100 (exact) and five times in 0x639630 (shr eax, 4; and eax, 1 at 0x63976E / 0x639861 / "
         "0x6399B7 / 0x639B07 / 0x639C74)"),
-    ('app/client/ui_starbase.cpp', 'Unknown_Set_2F4'): ('shape at 2 sites', "inlined twice in 0x63F490 (exact)"),
-    ('app/client/ui_group.cpp', 'Get_Group_Member'): ('shape at 5 sites',
-        "inlined five times in 0x596770 (exact); its comment says no dead read (the client's inline cut)"),
-    ('app/client/ui_ping.cpp', 'UIPing_Peek_Model'): ('shape at 3 sites', "inlined three times in 0x5D85B0 (exact)"),
-    ('app/client/ui_trade.cpp', 'TradeInterface::Close_Box'): ('shape at 10 sites',
-        "inlined in 0x651470, eight times in 0x651830 and in 0x651DB0 (all exact)"),
     # T3's rows left without evidence (D26, run 2026-12-03-day): Get_Tractor_Target_ID and Get_Ship_ID (one site each,
     # no out-of-line copy, no client name) are marked devices; Get_Slot_Data is the interface's accessor
     ('app/client/ui_slot_data.h', 'Get_Slot_Data'): ('shape at 4 sites',
         "the slot interface's +0x98 load at 0x63057C (0x630490), 0x6307E4 (0x6307B0), 0x630990 (0x630980) and "
         "0x6A92DB (0x6A90A0), two files' callers; read directly, 0x630490 and 0x6A90A0 are lost (both exact)"),
-    ('app/client/ui_manu.cpp', 'Unknown_Find_Set_List'): ('out of line',
-        "the client's own copy 0x5B6DB0, called from 0x5B1230, 0x5B16C0 and 0x5B5320"),
     # DV1 (run 2026-12-09), each read with client.py: galaxy_map_render's container templates are template instances in
     # the object's COMDAT tail (D306) or share one FAIL_IF line across their inlined sites
     ('app/client/galaxy_map_render.cpp', 'Find_Item'): ('out of line', "the client's own copies 0x7B0D70 and 0x7B14A0; inlined elsewhere with one FAIL_IF '!result' "
@@ -1787,16 +1842,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/skillnam.cpp', 'SkillNameClass::Set_Description'): ('accessor', "'level > MAX_SKILL_LEVEL+1' in the loader 0x817070 (0x8175F3)"),
     ('app/client/skillnam.cpp', 'SkillNameClass::Set_Max'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' beside 'max < 0' in 0x817070"),
     ('app/client/skillnam.cpp', 'SkillNameClass::Set_Trainer'): ('accessor', "'(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' at the trainer sites of 0x817070"),
-    ('app/client/skillnam.cpp', 'SkillNameClass::SkillNameClass'): ('client bytes', "the entry's strings, vectors and G_ASSERT(false) built by new in "
-        "0x817070: a class with std::string / vector members has its constructor"),
-    ('app/client/skillnam.cpp', 'SkillNameClass::~SkillNameClass'): ('client bytes', "delete of each entry in the database's clear: a class with "
-        "std::string / vector members has its destructor"),
     ('app/client/galaxy_map_render.cpp', 'New_Item'): ('out of line',
         "the overloads 0x7A9370 and 0x7A93F0 called from 0x7A8B70 (0x7A8E16 / 0x7A8F06); the gate's inlined in "
         "Create_Item 0x7B0E10"),
-    ('app/shared/spln_db.cpp', 'SplineDatabaseClass::Save_Chunks'): ('out of line',
-        "the client's own Save_Chunks 0x487B20: the header, key names and entries chunks inline in it, Save_Curve "
-        "0x4881F0 called out of line"),
     # spln_db's save / load helpers are file statics (no incremental-link thunk): the client keeps three out of line,
     # VIDTEST.EXE's 2002 copy of spln_db keeps the rest out of line (FOB, run 2026-12-09; the file's end notes)
     ('app/shared/spln_db.cpp', 'Load_Hermite'): ('out of line',
@@ -1818,16 +1866,10 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client's own body at 0x781C50 (no direct callers: its callers inline it, as the comment says)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Init'): ('accessor',
         "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"),
-    ('app/client/mainview.cpp', 'MainViewClass::Init'): ('accessor',
-        "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"),
     ('app/client/sclient.cpp', 'SpaceClientClass::Unknown_74DFF0'): ('accessor',
         "Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()')"),
-    ('app/client/ui_ship_cust.cpp', 'StarbaseShipCustomizeInterface::Unknown_54'): ('library layer',
-        "SignalMap's template connect: the callback's constructor 0x620BC0 called out of line from 0x61905B"),
     ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63CF30'): ('library layer',
         "the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0)"),
-    ('app/client/ui_ptrade.cpp', 'PlayerTradeInterface::Unknown_5E3340'): ('library layer',
-        "auxdata.h's Unknown_Find_Set_Field_By_String over the find 0x5466A0 (13 client callers, out of line)"),
     ('app/common/effect_description.cpp', 'Replace_Tag'): ('library layer',
         "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0"),
     # DV2's rows (run 2026-12-09), each read with client.py
@@ -1879,10 +1921,6 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/duration.h', 'operator='): ('shape at 24 sites',
         "member-wise __int64 copy through the reference: 0x4A6380 loads EndTime into edx:ecx before the test, "
         "0x4FF390 stores RemainingTime from esi, 0x737960 rereads +0x10C4 after its store; the implicit copy loses 24 (DU1)"),
-    ('app/shared/duration.h', 'DurationTemplateClass'): ('shape at 10 sites',
-        "member-wise __int64 copy construction: the static formatters 0x4FF390.. store the limits as immediates; the "
-        "implicit copy constructor builds them in registers and loses 10 (0x4FE890 0x4FF390 0x4FF490 0x4FF590 0x4FF6A0 "
-        "0x4FF940 0x60E6A0 0x60EC70 0x60ECA0 0x60ECD0) (DU1)"),
     # DV5 (run 2026-12-09): the inline-helper rows' audit. 'assert line': the helper's own assert / FAIL_IF, inlined
     # in exact callers, pushes a __LINE__ outside every caller's body (the code sat in its own body there)
     ('app/shared/damtype.cpp', 'Get_Info'): ('assert line',
@@ -1928,9 +1966,6 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the compute / compare / Notify sequence in 0x4D7060 and 0x4D9FB0 (exact)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocation_Count'): ('out of line',
         "the same bucket sum's own copy 0x53F250 (FastAllocatorGeneral::Get_Fast_Allocation_Count, frameint.cpp), "
-        "inlined in 0x6A1180 (exact)"),
-    ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocated_Size'): ('out of line',
-        "the same bucket sum's own copy 0x53F200 (FastAllocatorGeneral::Get_Fast_Allocated_Size, frameint.cpp), "
         "inlined in 0x6A1180 (exact)"),
     ('app/shared/kv_encoder.cpp', 'Type_Name'): ('library layer',
         "the per-type name KVPairTemplateClass<Matrix3D> / <AccelClass>::Get_Type_Name return (0x4B2740 / 0x4B3460, "
@@ -1982,6 +2017,12 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client's unwind map of 0x5CC9D0 keeps a NULL-action state (4 -> 0) for the compiled-out block's "
         "RefCountPtr local (OptionSliderInterface::One_Time hides a track the same way): the source had the block"),
     # G1, run 2026-12-13 (section 4 G): rows of the register settled by the client's own code
+    ('app/client/starmap_pip.cpp', 'Delete_Labels'): ('shape at 2 sites',
+        "the labels' delete loop and clear() inlined at both of 0x7C2850's sites (exact), ??_G 0x7C2D00 and erase called "
+        "there as the client (coordinator C9, run 2026-12-13)"),
+    ('app/client/cpacket.cpp', 'Lag_Add'): ('shape at 2 sites',
+        "the lag average's count++ and running mean inlined in 0x733DC0 and 0x734130 (both exact; coordinator C9, run "
+        "2026-12-13)"),
     ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect', 'dead-read'): ('client bytes',
         "the client's own head / tail Get_Length() statements: a whole Get_Length (empty test, [buffer - 4], strlen, the "
         "length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD; without both the full verify loses 0x6CA0C0 "

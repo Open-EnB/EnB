@@ -430,8 +430,8 @@ class AccuracyTest(unittest.TestCase):
                                                        {0x401000})], ['dead-read'])       # a dead read, not both
 
     def test_evidence_rows_carry_their_kind(self):
-        r = {'kind': 'inline-helper', 'file': 'app/client/fontsys.cpp', 'function': 'Step_Colour'}
-        self.assertTrue(B.evidence_of(r).startswith('shape at 3 sites: '))
+        r = {'kind': 'inline-helper', 'file': 'app/client/starmap_pip.cpp', 'function': 'Delete_Labels'}
+        self.assertTrue(B.evidence_of(r).startswith('shape at 2 sites: '))
         self.assertTrue(all(isinstance(v, tuple) and len(v) == 2 for v in B.EVIDENCE.values()))
 
     def test_helper_comment_naming_its_caller(self):
@@ -615,6 +615,23 @@ class CheckTest(unittest.TestCase):
             with open(p, 'w', newline='\n') as f:
                 f.write(old.replace('Children', 'Items'))
             self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+            # a member renamed in the file (G3: ui_chat_panel's Unknown34 -> FontStyle): its dead read is not new
+            old = ('struct P { int Unknown34; };\nstruct Q { int Unknown34; };\n// 0x401000\nvoid A::f(P *p, Q *q)\n{\n'
+                   '\tGo(); p->Unknown34; q->Unknown34;\n\tp->Unknown34 = 1;\n}\n')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old)
+            run('commit', '-qam', 'r')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old.replace('p->Unknown34', 'p->FontStyle').replace('struct P { int Unknown34', 'struct P { int FontStyle'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)   # Q's Unknown34 stays
+            with open(p, 'w', newline='\n') as f:       # renamed, and one read more of it: added
+                f.write(old.replace('p->Unknown34', 'p->FontStyle').replace('Go();', 'Go(); p->FontStyle;'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
+            with open(p, 'w', newline='\n') as f:       # a read of another member, the old one still there: added
+                f.write(old.replace('Go(); p->Unknown34;', 'Go(); p->Unknown34; p->Other;'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
+            self.assertEqual(B.member_diff('p->Unknown34;', 'p->FontStyle;'), {'Unknown34': 'FontStyle'})
+            self.assertIsNone(B.member_diff('Old::f();', 'New::f();'))     # not a member: no rename
             # a function with no address renamed in place keeps its device (C29: LookupClass::Is_Set -> DeltaLookup::Is_Valid)
             old = 'bool OldClass::Is_Set(int i)\n{\n\tGo(); List.size();\n\treturn(true);\n}\n'
             with open(p, 'w', newline='\n') as f:
