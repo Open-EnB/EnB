@@ -30,32 +30,32 @@
 
 #include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 
-// One address's counts (0x3C bytes).
-struct AddressStatsClass		// NAME 3 agree qwen+sonnet; was BandwidthEntryClass: describes what it holds
-{
-	bool operator == (AddressStatsClass const &other) const;	// 0x84D960 (defined after Compute_Rates: the client's copy)
-	bool operator != (AddressStatsClass const &other) const;	// 0x84D990
-
-	unsigned int Ip;			// NAME 2: +0x00 (host order)
-	unsigned short Port;		// NAME 2: +0x04
-	unsigned int BytesIn;		// NAME 3 agree qwen+sonnet: +0x08 since the last Run
-	unsigned int BytesOut;		// NAME 3 agree qwen+sonnet: +0x0C
-	unsigned int ExtraIn;		// NAME 1: +0x10 Record_In's third argument (0 from the callback)
-	unsigned int ExtraOut;		// NAME 1: +0x14
-	unsigned int BwIn;			// NAME 2: +0x18 bits per second
-	unsigned int BwOut;			// NAME 3 agree qwen+sonnet: +0x1C
-	unsigned int ExtraBwIn;		// NAME 1: +0x20
-	unsigned int ExtraBwOut;	// NAME 1: +0x24
-	unsigned int PacketsIn;		// NAME 3 agree qwen+sonnet: +0x28 since the last Run
-	unsigned int PacketsOut;	// NAME 3 agree qwen+sonnet: +0x2C
-	unsigned int PpsIn;			// NAME 2: +0x30 datagrams per second
-	unsigned int PpsOut;		// NAME 2: +0x34
-	int Idle;					// NAME 2: +0x38 runs without a datagram (dropped after 10)
-};
-
 class BandwidthAccountingClass : public KernelTaskClass	// NAME 3 agree qwen+sonnet: after its windows' titles
 {
 public:
+	// One address's counts (0x3C bytes).
+	struct BandwidthStatsStruct		// NAME 5 thunk confirmed: nested in BandwidthAccountingClass, 12 of 15 slots land (IM8 ccs.py, owner forced, 2e-30 expected false); was AddressStatsClass, BandwidthEntryClass
+	{
+		bool operator == (BandwidthStatsStruct const &other) const;	// 0x84D960 (defined after Compute_Rates: the client's copy)  // NAME 2 builder [other 2]
+		bool operator != (BandwidthStatsStruct const &other) const;	// 0x84D990  // NAME 2 builder [other 2]
+
+		unsigned int Ip;			// NAME 2: +0x00 (host order)
+		unsigned short Port;		// NAME 2: +0x04
+		unsigned int BytesIn;		// NAME 3 agree qwen+sonnet: +0x08 since the last Run
+		unsigned int BytesOut;		// NAME 3 agree qwen+sonnet: +0x0C
+		unsigned int ExtraIn;		// NAME 1: +0x10 Record_In's third argument (0 from the callback)
+		unsigned int ExtraOut;		// NAME 1: +0x14
+		unsigned int BwIn;			// NAME 2: +0x18 bits per second
+		unsigned int BwOut;			// NAME 3 agree qwen+sonnet: +0x1C
+		unsigned int ExtraBwIn;		// NAME 1: +0x20
+		unsigned int ExtraBwOut;	// NAME 1: +0x24
+		unsigned int PacketsIn;		// NAME 3 agree qwen+sonnet: +0x28 since the last Run
+		unsigned int PacketsOut;	// NAME 3 agree qwen+sonnet: +0x2C
+		unsigned int PpsIn;			// NAME 2: +0x30 datagrams per second
+		unsigned int PpsOut;		// NAME 2: +0x34
+		int Idle;					// NAME 2: +0x38 runs without a datagram (dropped after 10)
+	};
+
 	BandwidthAccountingClass();							// 0x84C760	// NAME 3 agree qwen+sonnet
 	virtual ~BandwidthAccountingClass();				// 0x84C830
 	virtual void Run();									// 0x84C970
@@ -73,7 +73,7 @@ public:
 	static void Record_Out(unsigned int ip, unsigned short port, int extra, unsigned int bytes);	// 0x84D510  // NAME 2: what it does
 	static void Compute_Rates(unsigned int msec);														// 0x84D730  // NAME 2: what it does
 
-	static DynamicVectorClass<AddressStatsClass> Entries;	// NAME 2: 0xBF4048
+	static DynamicVectorClass<BandwidthStatsStruct> Entries;	// NAME 2: 0xBF4048
 	static unsigned int BytesOut;			// NAME 3 agree qwen+sonnet: 0xBF4060
 	static unsigned int BytesIn;			// NAME 3 agree qwen+sonnet: 0xBF4064
 	static unsigned int PacketsOut;			// NAME 3 agree qwen+sonnet: 0xBF4068
@@ -100,7 +100,7 @@ public:
 	static int LastOutIndex;				// NAME 3 agree qwen+sonnet: 0xBB13F4
 };
 
-DynamicVectorClass<AddressStatsClass> BandwidthAccountingClass::Entries;
+DynamicVectorClass<BandwidthAccountingClass::BandwidthStatsStruct> BandwidthAccountingClass::Entries;
 unsigned int BandwidthAccountingClass::BytesOut;	// NAME 3 agree qwen+sonnet
 unsigned int BandwidthAccountingClass::BytesIn;	// NAME 3 agree qwen+sonnet
 unsigned int BandwidthAccountingClass::PacketsOut;	// NAME 3 agree qwen+sonnet
@@ -373,8 +373,8 @@ void BandwidthAccountingClass::Print()
 // 0x84D150: qsort's, the highest outgoing bandwidth first.
 int BandwidthAccountingClass::Compare(void const *a, void const *b)
 {
-	unsigned int x = ((AddressStatsClass const *)a)->BwOut;
-	unsigned int y = ((AddressStatsClass const *)b)->BwOut;
+	unsigned int x = ((BandwidthStatsStruct const *)a)->BwOut;	// NAME 2 builder
+	unsigned int y = ((BandwidthStatsStruct const *)b)->BwOut;	// NAME 2 builder
 	if (x == y) {
 		return 0;
 	}
@@ -385,7 +385,7 @@ int BandwidthAccountingClass::Compare(void const *a, void const *b)
 void BandwidthAccountingClass::Sort_Stats()
 {
 	if (Entries.Count() > 1) {
-		qsort(&Entries[0], Entries.Count(), sizeof(AddressStatsClass), Compare);
+		qsort(&Entries[0], Entries.Count(), sizeof(BandwidthStatsStruct), Compare);
 		InCacheInvalid = true;
 		OutCacheInvalid = true;
 	}
@@ -395,8 +395,8 @@ void BandwidthAccountingClass::Sort_Stats()
 void BandwidthAccountingClass::Reset_Stats()
 {
 	int size = Entries.Length();
-	((VectorClass<AddressStatsClass> &)Entries).Clear();		// virtual calls in the client
-	((VectorClass<AddressStatsClass> &)Entries).Resize(size);
+	((VectorClass<BandwidthStatsStruct> &)Entries).Clear();		// virtual calls in the client
+	((VectorClass<BandwidthStatsStruct> &)Entries).Resize(size);
 	InCacheInvalid = true;
 	OutCacheInvalid = true;
 	LastRunTime = Get_Milliseconds();
@@ -415,7 +415,7 @@ int BandwidthAccountingClass::Find(unsigned int ip, unsigned short port, bool ad
 		}
 	}
 	if (add) {
-		AddressStatsClass e;
+		BandwidthStatsStruct e;	// NAME 2 builder
 		e.Ip = ip;
 		e.Port = port;
 		e.BytesIn = 0;
@@ -510,7 +510,7 @@ void BandwidthAccountingClass::Compute_Rates(unsigned int msec)
 {
 	if (msec != 0) {
 		for (int i = 0; i < Entries.Count(); i++) {
-			AddressStatsClass &e = Entries[i];
+			BandwidthStatsStruct &e = Entries[i];	// NAME 2 builder
 			if (e.ExtraOut != 0) {
 				e.ExtraBwOut = (unsigned int)((float)(e.ExtraOut * 8000) / (float)msec);
 			} else {
@@ -558,13 +558,13 @@ void BandwidthAccountingClass::Compute_Rates(unsigned int msec)
 }
 
 // 0x84D960 (VectorClass's operator == and ID compare entries with it; out of line here, uncalled in the client)
-bool AddressStatsClass::operator == (AddressStatsClass const &other) const
+bool BandwidthAccountingClass::BandwidthStatsStruct::operator == (BandwidthStatsStruct const &other) const	// NAME 2 builder [other 2]
 {
 	return(memcmp(this, &other, sizeof(*this)) == 0);
 }
 
 // 0x84D990
-bool AddressStatsClass::operator != (AddressStatsClass const &other) const
+bool BandwidthAccountingClass::BandwidthStatsStruct::operator != (BandwidthStatsStruct const &other) const	// NAME 2 builder [other 2]
 {
 	return(memcmp(this, &other, sizeof(*this)) != 0);
 }

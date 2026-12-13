@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4973 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4974 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5994 | 25 |
-| 2 | one namer's description of what it is or does | 14401 | 2924 |
+| 3 | two models agree, and the name follows the conventions | 5993 | 25 |
+| 2 | one namer's description of what it is or does | 14413 | 2924 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16151 | 4178 |
 
 ## For review (score 3 and below)
@@ -16131,10 +16131,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4A10D0` | `app/shared/uvcontrl.h:28` | neutral |
 | 1 | `Unknown4A13F0Class` | `app/shared/uvcontrl.h:45` | neutral (D10) |
 | 1 | `Unknown_4A1550` | `app/shared/uvcontrl.h:50` | untagged neutral name |
-| 1 | `ExtraIn` | `app/wwudp/bandwidthaccounting.cpp:43` | +0x10 Record_In's third argument (0 from the callback) |
-| 1 | `ExtraOut` | `app/wwudp/bandwidthaccounting.cpp:44` | +0x14 |
-| 1 | `ExtraBwIn` | `app/wwudp/bandwidthaccounting.cpp:47` | +0x20 |
-| 1 | `ExtraBwOut` | `app/wwudp/bandwidthaccounting.cpp:48` | +0x24 |
+| 1 | `ExtraIn` | `app/wwudp/bandwidthaccounting.cpp:46` | +0x10 Record_In's third argument (0 from the callback) |
+| 1 | `ExtraOut` | `app/wwudp/bandwidthaccounting.cpp:47` | +0x14 |
+| 1 | `ExtraBwIn` | `app/wwudp/bandwidthaccounting.cpp:50` | +0x20 |
+| 1 | `ExtraBwOut` | `app/wwudp/bandwidthaccounting.cpp:51` | +0x24 |
 | 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
 | 1 | `Unknown14` | `app/wwudp/cordcon.cpp:158` | untagged neutral name |
 | 1 | `Unknown18` | `app/wwudp/cordcon.cpp:159` | untagged neutral name |
@@ -30249,12 +30249,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `emit` | `app/shared/unknown_signalbase.h:58` | the typed form Save's call expands to |
 | 2 | `uvcontrl.h` | `app/shared/uvcontrl.h:15` | builder: header-from-file (D137) for app\shared\uvcontrl.cpp |
 | 2 | `UVControllerClass` | `app/shared/uvcontrl.h:36` | d24: class-from-file (D24) for app\shared\uvcontrl.cpp |
-| 2 | `Ip` | `app/wwudp/bandwidthaccounting.cpp:39` | +0x00 (host order) |
-| 2 | `Port` | `app/wwudp/bandwidthaccounting.cpp:40` | +0x04 |
-| 2 | `BwIn` | `app/wwudp/bandwidthaccounting.cpp:45` | +0x18 bits per second |
-| 2 | `PpsIn` | `app/wwudp/bandwidthaccounting.cpp:51` | +0x30 datagrams per second |
-| 2 | `PpsOut` | `app/wwudp/bandwidthaccounting.cpp:52` | +0x34 |
-| 2 | `Idle` | `app/wwudp/bandwidthaccounting.cpp:53` | +0x38 runs without a datagram (dropped after 10) |
+| 2 | `copy` | `app/wwudp/bandwidthaccounting.cpp:39` | builder |
+| 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:39` | builder: parameter of copy |
+| 2 | `x84D990` | `app/wwudp/bandwidthaccounting.cpp:40` | builder |
+| 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:40` | builder: parameter of x84D990 |
+| 2 | `Ip` | `app/wwudp/bandwidthaccounting.cpp:42` | +0x00 (host order) |
+| 2 | `Port` | `app/wwudp/bandwidthaccounting.cpp:43` | +0x04 |
+| 2 | `BwIn` | `app/wwudp/bandwidthaccounting.cpp:48` | +0x18 bits per second |
+| 2 | `PpsIn` | `app/wwudp/bandwidthaccounting.cpp:54` | +0x30 datagrams per second |
+| 2 | `PpsOut` | `app/wwudp/bandwidthaccounting.cpp:55` | +0x34 |
+| 2 | `Idle` | `app/wwudp/bandwidthaccounting.cpp:56` | +0x38 runs without a datagram (dropped after 10) |
 | 2 | `Record` | `app/wwudp/bandwidthaccounting.cpp:65` | what it does |
 | 2 | `Print_Address` | `app/wwudp/bandwidthaccounting.cpp:66` | what it does |
 | 2 | `Print` | `app/wwudp/bandwidthaccounting.cpp:67` | what it does |
@@ -30269,6 +30273,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PpsIn` | `app/wwudp/bandwidthaccounting.cpp:84` | 0xBF407C |
 | 2 | `Sizes` | `app/wwudp/bandwidthaccounting.cpp:90` | 0xBF4094 datagrams out by size: <= 50, < 100, < 250, < 576, larger |
 | 2 | `SortCountdown` | `app/wwudp/bandwidthaccounting.cpp:98` | 0xBB13EC |
+| 2 | `x` | `app/wwudp/bandwidthaccounting.cpp:376` | builder |
+| 2 | `y` | `app/wwudp/bandwidthaccounting.cpp:377` | builder |
+| 2 | `e` | `app/wwudp/bandwidthaccounting.cpp:418` | builder |
+| 2 | `e` | `app/wwudp/bandwidthaccounting.cpp:513` | builder |
+| 2 | `BandwidthAccountingClass::BandwidthStatsStruct::operator` | `app/wwudp/bandwidthaccounting.cpp:561` | builder |
+| 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:561` | builder: parameter of BandwidthAccountingClass::BandwidthStatsStruct::operator |
+| 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:567` | builder |
+| 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:567` | builder: parameter of other |
 | 2 | `Reset_Channel` | `app/wwudp/cordchannel.cpp:17` | builder: reset's body |
 | 2 | `c` | `app/wwudp/cordchannel.cpp:17` | builder: parameter of Reset_Channel |
 | 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: the node read and its position |
@@ -36483,13 +36495,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_UV_Offset` | `app/shared/uvcontrl.h:41` | agree qwen+sonnet; was Unknown_4A13A0: what it sets |
 | 3 | `offset` | `app/shared/uvcontrl.h:41` | agree: parameter of Set_UV_Offset |
 | 3 | `frame` | `app/shared/uvcontrl.h:50` | agree qwen+sonnet: what it sets |
-| 3 | `AddressStatsClass` | `app/wwudp/bandwidthaccounting.cpp:34` | agree qwen+sonnet; was BandwidthEntryClass: describes what it holds |
-| 3 | `BytesIn` | `app/wwudp/bandwidthaccounting.cpp:41` | agree qwen+sonnet: +0x08 since the last Run |
-| 3 | `BytesOut` | `app/wwudp/bandwidthaccounting.cpp:42` | agree qwen+sonnet: +0x0C |
-| 3 | `BwOut` | `app/wwudp/bandwidthaccounting.cpp:46` | agree qwen+sonnet: +0x1C |
-| 3 | `PacketsIn` | `app/wwudp/bandwidthaccounting.cpp:49` | agree qwen+sonnet: +0x28 since the last Run |
-| 3 | `PacketsOut` | `app/wwudp/bandwidthaccounting.cpp:50` | agree qwen+sonnet: +0x2C |
-| 3 | `BandwidthAccountingClass` | `app/wwudp/bandwidthaccounting.cpp:56` | agree qwen+sonnet: after its windows' titles |
+| 3 | `BandwidthAccountingClass` | `app/wwudp/bandwidthaccounting.cpp:33` | agree qwen+sonnet: after its windows' titles |
+| 3 | `BytesIn` | `app/wwudp/bandwidthaccounting.cpp:44` | agree qwen+sonnet: +0x08 since the last Run |
+| 3 | `BytesOut` | `app/wwudp/bandwidthaccounting.cpp:45` | agree qwen+sonnet: +0x0C |
+| 3 | `BwOut` | `app/wwudp/bandwidthaccounting.cpp:49` | agree qwen+sonnet: +0x1C |
+| 3 | `PacketsIn` | `app/wwudp/bandwidthaccounting.cpp:52` | agree qwen+sonnet: +0x28 since the last Run |
+| 3 | `PacketsOut` | `app/wwudp/bandwidthaccounting.cpp:53` | agree qwen+sonnet: +0x2C |
 | 3 | `BandwidthAccountingClass` | `app/wwudp/bandwidthaccounting.cpp:59` | agree qwen+sonnet |
 | 3 | `BytesOut` | `app/wwudp/bandwidthaccounting.cpp:77` | agree qwen+sonnet: 0xBF4060 |
 | 3 | `BytesIn` | `app/wwudp/bandwidthaccounting.cpp:78` | agree qwen+sonnet: 0xBF4064 |
@@ -36580,7 +36591,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 159 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2705 |
+| thunk confirmed | 2706 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
