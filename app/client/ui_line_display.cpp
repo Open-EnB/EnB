@@ -661,7 +661,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 	FAIL_IF(!ad_player) return;
 
 
-	const DeltaItemArrayClass<DeltaMission> *missions = Find_Valid<DeltaItemArrayClass<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
+	const DeltaItemVector<DeltaMission> *missions = Find_Valid<DeltaItemVector<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
 	if (missions && missions->Is_Changed()) {
 		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {

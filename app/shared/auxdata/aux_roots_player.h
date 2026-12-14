@@ -110,14 +110,14 @@ public:
 
 	DeltaMoney Money;	// +0xB0  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> XPDebt;	// +0x140  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> SecureInventory;	// +0x1C8  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> VendorInventory;	// +0x264  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> RewardInventory;	// +0x300  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> OverflowInventory;	// +0x39C  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> SecureInventory;	// +0x1C8  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> VendorInventory;	// +0x264  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> RewardInventory;	// +0x300  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> OverflowInventory;	// +0x39C  // NAME 5 string: the aux tree's field name
 	DeltaRPGContainer RPGInfo;	// +0x438  // NAME 5 string: the aux tree's field name
 	DeltaString CommunityEventFlags;	// +0xD90  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> MusicID;	// +0xE18  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaMission> Missions;	// +0xEA0  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaMission> Missions;	// +0xEA0  // NAME 5 string: the aux tree's field name
 	DeltaReputationContainer Reputation;	// +0xF3C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> PIPAvatarID;	// +0x10FC  // NAME 5 string: the aux tree's field name
 	DeltaString RegistrationStarbase;	// +0x1184  // NAME 5 string: the aux tree's field name

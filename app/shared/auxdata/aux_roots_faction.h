@@ -31,7 +31,7 @@ class DeltaReputationContainer : public DeltaContainer
 public:
 	DeltaReputationContainer(const char *name);
 
-	DeltaItemArrayClass<DeltaFaction> Faction;	// +0x9C  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaFaction> Faction;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaString Affiliation;	// +0x138  // NAME 5 string: the aux tree's field name
 };
 

@@ -15,7 +15,7 @@ class CheckGadgetClass;	// unknown_7e7e00.h's check box (0x7E8030: checked or no
 #define OPTION_FONT_SLIDERS	5	// NAME 1: neutral (D10): 'slider_text_opt_font_%02d' / 'track%02d' 00-04 (ids 6-10)
 
 // What the page sends when a font changed (an empty type: the chat panel's 0x56C7B0 handles it)
-class OptionFontInterfaceEvent {};	// NAME 5: the client's RTTI (.?AVOptionFontInterfaceEvent@@ 0xB7D3B0, the Event_Type of the callback table 0xAEFFDC)
+class OptionFontInterfaceEvent {};	// NAME 5: the client's RTTI (.?AVOptionFontInterfaceEvent@@ 0xB7D3B0, the Get_Event_Type of the callback table 0xAEFFDC)
 
 // One font's settings as the page found them (0x10 bytes; Unknown_5C sets them back unless ok was pressed)
 struct OptionFontSettingStruct	// NAME 1: neutral (D10)

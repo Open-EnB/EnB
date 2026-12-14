@@ -314,7 +314,7 @@ int SlotDataShortcutInterface::Unknown_18()
 **	thunks 0x630460-0x630480 before it) and its literals at 0xB8A730 ('!slotdata'), and ends after the guarded initialiser 0x632DA0 and the
 **	callback's deleting destructor 0x632DD0 (ui_starbase.cpp follows at 0x632E50). The instances follow the file's own functions: set<int> /
 **	_Tree 0x630680, 0x631600, 0x631780-0x632AA0 (0xBE5E64 / 0xBE5E68 its _Nilrefs / _Nil), RefCountPtr's destructor 0x631750, Create_NEW
-**	0x631720, the callback 0x632740, 0x6328D0-0x632980 (Event_Type 0x62FBA0 folded with ui_slot_data.cpp's).
+**	0x631720, the callback 0x632740, 0x6328D0-0x632980 (Get_Event_Type 0x62FBA0 folded with ui_slot_data.cpp's).
 **	The class's name and the event's are the client's RTTI (0xB8A7C0, 0xB8A690). The set 'unused' in Update has no use the code shows: the
 **	client builds and destroys a third set around the loop (0x631780, 0x631600). Get_Slot_Data and Signal are inline layers with no code of
 **	their own: both are needed for the constructor to call _Buynode 0x632690 out of line as the client does (budget levers, not evidence).

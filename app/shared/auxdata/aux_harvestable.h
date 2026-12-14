@@ -26,7 +26,7 @@ public:
 	~HarvestableAuxDataClass() {}	// 0x6FA5E0: user-declared (it stores the vtable first)  // NAME 5 thunk A
 
 	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> HarvestableResources;	// +0x128  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> HarvestableResources;	// +0x128  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> PercentFull;	// +0x1C4  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> TechLevel;	// +0x24C  // NAME 5 string: the aux tree's field name
 };

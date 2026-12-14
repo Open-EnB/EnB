@@ -55,8 +55,8 @@ public:
 
 	DeltaTemplate<RaceType> Race;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<ProfessionType> Profession;	// +0x124  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaSkill> Skills;	// +0x1AC  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaSkillAbility> SkillAbilities;	// +0x248  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaSkill> Skills;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaSkillAbility> SkillAbilities;	// +0x248  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> SkillPoints;	// +0x2E4  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> TotalSkillPoints;	// +0x36C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> CombatExp;	// +0x3F4  // NAME 5 string: the aux tree's field name
