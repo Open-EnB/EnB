@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5092 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5102 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5964 | 25 |
-| 2 | one namer's description of what it is or does | 14689 | 2919 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4106 |
+| 2 | one namer's description of what it is or does | 14710 | 2917 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15988 | 4105 |
 
 ## For review (score 3 and below)
 
@@ -14378,28 +14378,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/packets/pktask.cpp:13` | untagged neutral name |
 | 1 | `Unknown0A` | `app/packets/pktask.cpp:15` | untagged neutral name |
 | 1 | `Unknown10A` | `app/packets/pktask.cpp:16` | untagged neutral name |
-| 1 | `unknown00` | `app/packets/pktask.cpp:19` | untagged neutral name |
-| 1 | `unknown04` | `app/packets/pktask.cpp:19` | untagged neutral name |
-| 1 | `unknown08` | `app/packets/pktask.cpp:19` | untagged neutral name |
-| 1 | `unknown0a` | `app/packets/pktask.cpp:19` | untagged neutral name |
-| 1 | `unknown10a` | `app/packets/pktask.cpp:19` | untagged neutral name |
 | 1 | `unknown20c` | `app/packets/pktask.cpp:19` | untagged neutral name |
 | 1 | `Unknown20C` | `app/packets/pktask.cpp:23` | untagged neutral name |
-| 1 | `Unknown1389Struct` | `app/packets/pktask.cpp:56` | untagged neutral name |
 | 1 | `Unknown210` | `app/packets/pktask.cpp:57` | untagged neutral name |
 | 1 | `Unknown214` | `app/packets/pktask.cpp:58` | untagged neutral name |
-| 1 | `unknown210` | `app/packets/pktask.cpp:62` | untagged neutral name |
-| 1 | `unknown214` | `app/packets/pktask.cpp:62` | untagged neutral name |
+| 1 | `unknown00` | `app/packets/pktask.cpp:62` | neutral: parameter of PacketSectorInfo::PacketSectorInfo |
+| 1 | `unknown04` | `app/packets/pktask.cpp:62` | neutral: parameter of PacketSectorInfo::PacketSectorInfo |
+| 1 | `unknown08` | `app/packets/pktask.cpp:62` | neutral: parameter of PacketSectorInfo::PacketSectorInfo |
+| 1 | `unknown0a` | `app/packets/pktask.cpp:62` | neutral: parameter of PacketSectorInfo::PacketSectorInfo |
+| 1 | `unknown10a` | `app/packets/pktask.cpp:62` | neutral: parameter of PacketSectorInfo::PacketSectorInfo |
+| 1 | `unknown210` | `app/packets/pktask.cpp:62` | neutral: parameter of PacketSectorInfo::PacketSectorInfo |
+| 1 | `unknown214` | `app/packets/pktask.cpp:62` | neutral: parameter of PacketSectorInfo::PacketSectorInfo |
 | 1 | `Unknown14` | `app/packets/pktask.cpp:215` | untagged neutral name |
 | 1 | `unknown38` | `app/packets/pktask.cpp:411` | untagged neutral name |
 | 1 | `Unknown38` | `app/packets/pktask.cpp:420` | untagged neutral name |
 | 1 | `Unknown_8B44E0` | `app/packets/pktask.cpp:480` | untagged neutral name |
 | 1 | `Unknown1388Struct` | `app/packets/pktask.h:23` | neutral (D10): opcode 0x1388's data |
-| 1 | `unknown00` | `app/packets/pktask.h:26` | untagged neutral name |
-| 1 | `unknown04` | `app/packets/pktask.h:26` | untagged neutral name |
-| 1 | `unknown08` | `app/packets/pktask.h:26` | untagged neutral name |
-| 1 | `unknown0a` | `app/packets/pktask.h:26` | untagged neutral name |
-| 1 | `unknown10a` | `app/packets/pktask.h:26` | untagged neutral name |
 | 1 | `unknown20c` | `app/packets/pktask.h:26` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktask.h:30` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pktask.h:31` | untagged neutral name |
@@ -14407,9 +14401,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0A` | `app/packets/pktask.h:33` | untagged neutral name |
 | 1 | `Unknown10A` | `app/packets/pktask.h:34` | untagged neutral name |
 | 1 | `Unknown20C` | `app/packets/pktask.h:35` | untagged neutral name |
-| 1 | `Unknown1389Struct` | `app/packets/pktask.h:39` | neutral (D10): opcode 0x1389's data |
-| 1 | `unknown210` | `app/packets/pktask.h:42` | untagged neutral name |
-| 1 | `unknown214` | `app/packets/pktask.h:42` | untagged neutral name |
+| 1 | `unknown00` | `app/packets/pktask.h:42` | neutral: parameter of PacketSectorInfo |
+| 1 | `unknown04` | `app/packets/pktask.h:42` | neutral: parameter of PacketSectorInfo |
+| 1 | `unknown08` | `app/packets/pktask.h:42` | neutral: parameter of PacketSectorInfo |
+| 1 | `unknown0a` | `app/packets/pktask.h:42` | neutral: parameter of PacketSectorInfo |
+| 1 | `unknown10a` | `app/packets/pktask.h:42` | neutral: parameter of PacketSectorInfo |
+| 1 | `unknown210` | `app/packets/pktask.h:42` | neutral: parameter of PacketSectorInfo |
+| 1 | `unknown214` | `app/packets/pktask.h:42` | neutral: parameter of PacketSectorInfo |
 | 1 | `Unknown210` | `app/packets/pktask.h:46` | untagged neutral name |
 | 1 | `Unknown214` | `app/packets/pktask.h:47` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pktask.h:122` | untagged neutral name |
@@ -16007,9 +16005,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/wwudp/cordmgr.h:160` | neutral: parameter of Process_ACK1_Packet |
 | 1 | `unknown` | `app/wwudp/cordmgr.h:161` | neutral: parameter of Process_ACK2_Packet |
 | 1 | `unknown` | `app/wwudp/cordmgr.h:172` | neutral: parameter of Process_Go_Away_Packet |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:114` | builder |
+| 2 | `sound` | `app/audio/ambientsoundmanager.cpp:273` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:372` | builder |
+| 2 | `sound` | `app/audio/ambientsoundmanager.cpp:373` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:408` | builder |
+| 2 | `sound` | `app/audio/ambientsoundmanager.cpp:409` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:454` | builder |
+| 2 | `sound` | `app/audio/ambientsoundmanager.cpp:455` | builder |
 | 2 | `ambientsoundmanager.h` | `app/audio/ambientsoundmanager.h:5` | ambientsoundmanager.cpp is the client's; header name assumed |
 | 2 | `AmbientSoundManagerClass` | `app/audio/ambientsoundmanager.h:23` | d24: class-from-file (D24) for audio/ambientsoundmanager.cpp (P-L18-2) |
-| 2 | `RandomSoundStruct` | `app/audio/ambientsoundmanager.h:27` | what it holds (the channel array's name is the client's RandomSounds) |
 | 2 | `Name` | `app/audio/ambientsoundmanager.h:31` | what Play_2D_Sound gets |
 | 2 | `MinDelay` | `app/audio/ambientsoundmanager.h:32` | the ini's MinDelay%d |
 | 2 | `MaxDelay` | `app/audio/ambientsoundmanager.h:33` | the ini's MaxDelay%d |
@@ -16021,9 +16026,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RandomSound3DStruct` | `app/audio/ambientsoundmanager.h:53` | what it holds |
 | 2 | `BoneIndex` | `app/audio/ambientsoundmanager.h:59` | what it holds |
 | 2 | `Name` | `app/audio/ambientsoundmanager.h:60` | what Play_3D_Sound gets |
-| 2 | `MinDelay` | `app/audio/ambientsoundmanager.h:61` | as RandomSoundStruct's |
-| 2 | `MaxDelay` | `app/audio/ambientsoundmanager.h:62` | as RandomSoundStruct's |
-| 2 | `NextTime` | `app/audio/ambientsoundmanager.h:63` | as RandomSoundStruct's |
+| 2 | `MinDelay` | `app/audio/ambientsoundmanager.h:61` | as RandomSoundsStruct's |
+| 2 | `MaxDelay` | `app/audio/ambientsoundmanager.h:62` | as RandomSoundsStruct's |
+| 2 | `NextTime` | `app/audio/ambientsoundmanager.h:63` | as RandomSoundsStruct's |
 | 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:70` | what it does |
 | 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:71` | what it does |
 | 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:72` | what it does |
@@ -16034,6 +16039,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Update_Playing_Sounds` | `app/audio/ambientsoundmanager.h:77` | what it does |
 | 2 | `Set_Pending_Channel` | `app/audio/ambientsoundmanager.h:78` | what it does |
 | 2 | `Stop_Sounds` | `app/audio/ambientsoundmanager.h:79` | what it does |
+| 2 | `RandomSounds` | `app/audio/ambientsoundmanager.h:83` | builder |
 | 2 | `LoopingSounds3D` | `app/audio/ambientsoundmanager.h:84` | as LoopingSounds, attached to a model |
 | 2 | `RandomSounds3D` | `app/audio/ambientsoundmanager.h:85` | as RandomSounds, attached to a model |
 | 2 | `ChannelPending` | `app/audio/ambientsoundmanager.h:88` | what it does |
@@ -16214,6 +16220,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `anims` | `app/client/avatar.cpp:1922` | builder |
 | 2 | `ANIMATION_BLEND_TIME` | `app/client/avatar.cpp:2575` | builder |
 | 2 | `block` | `app/client/avatar.cpp:2580` | builder |
+| 2 | `line` | `app/client/avatar.cpp:3125` | builder |
 | 2 | `rise` | `app/client/avatar.cpp:3375` | builder: the height from skel_reference to K_HEAD, plus 0.2 |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
 | 2 | `name` | `app/client/avatar.cpp:3902` | builder |
@@ -21196,11 +21203,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `split` | `app/client/tooltip.cpp:313` | builder |
 | 2 | `mouse` | `app/client/tooltip.cpp:359` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
 | 2 | `tooltip.h` | `app/client/tooltip.h:17` | d24: header name assumed from the client's tooltip.cpp |
-| 2 | `TutorialLineStruct::TutorialLineStruct` | `app/client/tutorial_manager.cpp:28` | builder |
-| 2 | `speech` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
-| 2 | `text` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
-| 2 | `skip_blend` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
-| 2 | `TutorialLineStruct::~TutorialLineStruct` | `app/client/tutorial_manager.cpp:34` | builder |
+| 2 | `TutorialActionClass::TutorialActionClass` | `app/client/tutorial_manager.cpp:28` | builder |
+| 2 | `speech` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialActionClass::TutorialActionClass |
+| 2 | `text` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialActionClass::TutorialActionClass |
+| 2 | `skip_blend` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialActionClass::TutorialActionClass |
+| 2 | `TutorialActionClass::~TutorialActionClass` | `app/client/tutorial_manager.cpp:34` | builder |
 | 2 | `TutorialInfoClass::TutorialInfoClass` | `app/client/tutorial_manager.cpp:41` | builder |
 | 2 | `name` | `app/client/tutorial_manager.cpp:41` | builder: parameter of TutorialInfoClass::TutorialInfoClass |
 | 2 | `for` | `app/client/tutorial_manager.cpp:49` | builder |
@@ -21217,11 +21224,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `TutorialManagerClass::Find` | `app/client/tutorial_manager.cpp:229` | builder |
 | 2 | `name` | `app/client/tutorial_manager.cpp:229` | builder: parameter of TutorialManagerClass::Find |
 | 2 | `i` | `app/client/tutorial_manager.cpp:231` | builder |
+| 2 | `line` | `app/client/tutorial_manager.cpp:241` | builder |
 | 2 | `Completed_Text` | `app/client/tutorial_manager.cpp:252` | builder: what it is |
 | 2 | `i` | `app/client/tutorial_manager.cpp:367` | builder |
 | 2 | `step` | `app/client/tutorial_manager.cpp:399` | builder |
 | 2 | `tutorial_manager.h` | `app/client/tutorial_manager.h:19` | d24: header name assumed from the client's tutorial_manager.cpp |
-| 2 | `TutorialLineStruct` | `app/client/tutorial_manager.h:28` | what it holds (one Speech%d / Text%d pair, 0xC bytes) |
 | 2 | `Text` | `app/client/tutorial_manager.h:34` | the ini key |
 | 2 | `TutorialInfoClass` | `app/client/tutorial_manager.h:41` | builder |
 | 2 | `Name` | `app/client/tutorial_manager.h:46` | the ini key |
@@ -26999,9 +27006,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `TargetID` | `app/packets/pktarget.h:64` | gen: the client's Print text 'TargetID=' |
 | 2 | `Unknown1388Struct::operator` | `app/packets/pktask.cpp:45` | builder: the copy |
 | 2 | `that` | `app/packets/pktask.cpp:45` | builder: parameter of Unknown1388Struct::operator |
-| 2 | `Unknown1389Struct::operator` | `app/packets/pktask.cpp:74` | builder: the copy |
-| 2 | `that` | `app/packets/pktask.cpp:74` | builder: parameter of Unknown1389Struct::operator |
+| 2 | `that` | `app/packets/pktask.cpp:69` | builder: parameter of PacketSectorInfo::PacketSectorInfo |
+| 2 | `PacketSectorInfo::operator` | `app/packets/pktask.cpp:74` | builder: the copy |
+| 2 | `that` | `app/packets/pktask.cpp:74` | builder: parameter of PacketSectorInfo::operator |
 | 2 | `buffer` | `app/packets/pktask.cpp:109` | builder: parameter of TaskHelloPacketClass::Get_Debug_String |
+| 2 | `SectorHelloPacketClass::SectorHelloPacketClass` | `app/packets/pktask.cpp:114` | builder |
+| 2 | `data` | `app/packets/pktask.cpp:114` | builder: parameter of SectorHelloPacketClass::SectorHelloPacketClass |
 | 2 | `buffer` | `app/packets/pktask.cpp:141` | builder: parameter of SectorHelloPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:174` | builder: parameter of TaskStartPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:207` | builder: parameter of TaskStopPacketClass::Get_Debug_String |
@@ -27009,12 +27019,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pktask.cpp:277` | builder: parameter of TaskPingPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:297` | builder: parameter of TaskPongPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:476` | builder: parameter of PlayerStatusPacketClass::Get_Debug_String |
+| 2 | `SectorListPacketClass::SectorListPacketClass` | `app/packets/pktask.cpp:485` | builder |
+| 2 | `list` | `app/packets/pktask.cpp:485` | builder: parameter of SectorListPacketClass::SectorListPacketClass |
+| 2 | `entry` | `app/packets/pktask.cpp:495` | builder |
+| 2 | `for` | `app/packets/pktask.cpp:507` | builder |
 | 2 | `buffer` | `app/packets/pktask.cpp:523` | builder: parameter of SectorListPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:552` | builder: parameter of RequestSectorListPacket::Get_Debug_String |
+| 2 | `that` | `app/packets/pktask.h:43` | builder: parameter of PacketSectorInfo |
 | 2 | `buffer` | `app/packets/pktask.h:59` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktask.h:59` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:60` | as TaskStartPacketClass's |
 | 2 | `Data` | `app/packets/pktask.h:62` | what it holds |
+| 2 | `SectorHelloPacketClass` | `app/packets/pktask.h:69` | builder |
+| 2 | `data` | `app/packets/pktask.h:69` | builder: parameter of SectorHelloPacketClass |
 | 2 | `buffer` | `app/packets/pktask.h:74` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktask.h:74` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:75` | as TaskStartPacketClass's |
@@ -27050,6 +27067,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Ip` | `app/packets/pktask.h:172` | gen: the client's Print text 'Ip=' |
 | 2 | `Port` | `app/packets/pktask.h:173` | gen: the client's Print text 'Port=' |
 | 2 | `Sector` | `app/packets/pktask.h:174` | gen: the client's Print text 'Sector=' |
+| 2 | `SectorListPacketClass` | `app/packets/pktask.h:183` | builder |
+| 2 | `list` | `app/packets/pktask.h:183` | builder: parameter of SectorListPacketClass |
 | 2 | `buffer` | `app/packets/pktask.h:188` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktask.h:188` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:189` | as TaskStartPacketClass's |
@@ -36674,10 +36693,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 6 |
 | string | 333 |
 | thunk | 37 |
-| thunk A | 166 |
-| thunk B | 2 |
+| thunk A | 168 |
+| thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2810 |
+| thunk confirmed | 2817 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
@@ -36729,6 +36748,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 |  | `safe_cast` | `app/shared/auxdata/rtti.h:30` |
 |  | `x457190` | `app/shared/dynamic_obj.h:76` |
 |  | `x6A89D0` | `app/client/slot_data_render.h:56` |
+| B | `PacketSectorInfo` | `app/packets/pktask.h:39` |
 | B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:74` |
 | B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:77` |
 | C | `DeltaFaction` | `app/shared/auxdata/aux_roots_faction.h:20` |

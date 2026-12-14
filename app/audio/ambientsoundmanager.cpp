@@ -86,7 +86,7 @@ void AmbientSoundManagerClass::Initialize(int num_channels)
 	FAIL_IF(num_channels <= 0) return;
 	NumChannels = num_channels;
 	LoopingSounds = new std::vector<std::string>[num_channels];
-	RandomSounds = new std::vector<RandomSoundStruct *>[num_channels];
+	RandomSounds = new std::vector<RandomSoundsStruct *>[num_channels];
 	LoopingSounds3D = new std::vector<LoopingSound3DStruct *>[num_channels];
 	RandomSounds3D = new std::vector<RandomSound3DStruct *>[num_channels];
 }
@@ -111,7 +111,7 @@ void AmbientSoundManagerClass::Reset()
 	}
 	if (RandomSounds != NULL) {
 		for (channel = 0; channel < NumChannels; channel++) {
-			for (std::vector<RandomSoundStruct *>::iterator itor = RandomSounds[channel].begin(); itor != RandomSounds[channel].end(); itor++) {
+			for (std::vector<RandomSoundsStruct *>::iterator itor = RandomSounds[channel].begin(); itor != RandomSounds[channel].end(); itor++) {  // NAME 2 builder
 				delete *itor;
 			}
 			RandomSounds[channel].clear();
@@ -270,7 +270,7 @@ void AmbientSoundManagerClass::Add_Random_Sound(int channel, const char *name, i
 		min_pan = max_pan;
 		max_pan = pan;
 	}
-	RandomSoundStruct *sound = new RandomSoundStruct;
+	RandomSoundsStruct *sound = new RandomSoundsStruct;  // NAME 2 builder
 	sound->MinDelay = min_delay;
 	sound->MaxDelay = max_delay;
 	sound->Name = name;
@@ -369,8 +369,8 @@ void AmbientSoundManagerClass::Play_Ambient_Sounds(int channel, int fade_out, in
 			sound->Sound = playing;
 		}
 	}
-	for (std::vector<RandomSoundStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {
-		RandomSoundStruct *sound = *random;
+	for (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
+		RandomSoundsStruct *sound = *random;  // NAME 2 builder
 		sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 	}
 	for (std::vector<RandomSound3DStruct *>::iterator random3d = RandomSounds3D[CurrentChannel].begin(); random3d != RandomSounds3D[CurrentChannel].end(); random3d++) {
@@ -405,8 +405,8 @@ void AmbientSoundManagerClass::Update(unsigned time, const Matrix3D &tm)
 	Update_Playing_Sounds(time);
 	if (ChannelPending) return;
 
-	for (std::vector<RandomSoundStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {
-		RandomSoundStruct *sound = *random;
+	for (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
+		RandomSoundsStruct *sound = *random;  // NAME 2 builder
 
 
 
@@ -451,8 +451,8 @@ void AmbientSoundManagerClass::Update(int time)
 	Update_Playing_Sounds(time);
 	if (ChannelPending) return;
 
-	for (std::vector<RandomSoundStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {
-		RandomSoundStruct *sound = *random;
+	for (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
+		RandomSoundsStruct *sound = *random;  // NAME 2 builder
 
 
 
