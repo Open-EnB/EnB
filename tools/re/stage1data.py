@@ -49,9 +49,9 @@ import sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 're'))
 import clientimage  # noqa: E402
-import pefile  # noqa: E402
 
 def data_of(path):
+    import pefile  # here, not at the top: the Checks runner has no pefile (requirements.txt)
     pe = pefile.PE(path, fast_load=True)
     for s in pe.sections:
         if s.Name.rstrip(b'\0') == b'.data':
@@ -597,6 +597,7 @@ def main_datatail(argv):
         placed.setdefault(o, set()).add(nm)
     last_line = max(x for x, _, o in syms if ':' not in o)
     lib0 = min(x for x, _, o in syms if ':' in o and x > last_line)
+    import pefile
     pe = pefile.PE(a.exe, fast_load=True)
     sec = next(s for s in pe.sections if s.Name.rstrip(b'\0') == b'.data')
     raw = sec.get_data()
