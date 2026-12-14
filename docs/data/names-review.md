@@ -28219,7 +28219,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/definition_auto_ptr.h:58` | builder: parameter of Set |
 | 2 | `DefinitionRefCount` | `app/shared/definition_manager.h:31` | builder: from the client's 'drc->RefCount' |
 | 2 | `Definition` | `app/shared/definition_manager.h:35` | what it holds |
-| 2 | `name` | `app/shared/definition_manager.h:49` | builder: parameter of Create_Definition |
+| 2 | `DefinitionIterator` | `app/shared/definition_manager.h:46` | builder: the iterator passed to Remove_Definition |
+| 2 | `name` | `app/shared/definition_manager.h:50` | builder: parameter of Create_Definition |
 | 2 | `Delete_Definition` | `app/shared/definition_manager.h:103` | what it does |
 | 2 | `definition` | `app/shared/definition_manager.h:103` | builder: parameter of Delete_Definition |
 | 2 | `DefinitionManagerClass` | `app/shared/definition_manager.h:107` | builder |
@@ -28392,14 +28393,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `prefix` | `app/shared/expr/expr_math_parser_factory.cpp:34` | builder: the prefix operators, one group at level 0 |
 | 2 | `expr_math_parser_factory.h` | `app/shared/expr/expr_math_parser_factory.h:14` | d24: header name assumed from the client's expr_math_parser_factory.cpp |
 | 2 | `Add_Operators` | `app/shared/expr/expr_math_parser_factory.h:28` | builder: 'parser' from the assert |
+| 2 | `it` | `app/shared/expr/expr_math_parser_impl.cpp:41` | builder: group at this precedence level |
+| 2 | `list` | `app/shared/expr/expr_math_parser_impl.cpp:43` | builder: operators in this group |
+| 2 | `op` | `app/shared/expr/expr_math_parser_impl.cpp:44` | builder: position of similar |
 | 2 | `tree` | `app/shared/expr/expr_math_parser_impl.cpp:96` | builder: the parenthesised subtree |
+| 2 | `ops` | `app/shared/expr/expr_math_parser_impl.cpp:180` | builder: operators at this level |
 | 2 | `expr_math_parser_impl.h` | `app/shared/expr/expr_math_parser_impl.h:17` | d24: header name assumed from the client's expr_math_parser_impl.cpp |
 | 2 | `GroupType` | `app/shared/expr/expr_math_parser_impl.h:28` | builder: the values of OperatorGroupStruct::Type; the enum is ours |
 | 2 | `GROUP_PREFIX` | `app/shared/expr/expr_math_parser_impl.h:30` | builder: Parse_Level (0x4D10E0) hands the level to Parse_Unary |
 | 2 | `GROUP_BINARY` | `app/shared/expr/expr_math_parser_impl.h:31` | builder: to Parse_Binary; the factory (0x4D0560) adds no other value |
-| 2 | `Type` | `app/shared/expr/expr_math_parser_impl.h:36` | builder: a GroupType |
-| 2 | `Ops` | `app/shared/expr/expr_math_parser_impl.h:37` | builder: from the argument 'ops' |
-| 2 | `Peek` | `app/shared/expr/expr_math_parser_impl.h:51` | builder: skips type-0 tokens |
+| 2 | `OperatorVector` | `app/shared/expr/expr_math_parser_impl.h:34` | builder: operators at one precedence level (0x4D0DF0, 0x4D19E0) |
+| 2 | `Type` | `app/shared/expr/expr_math_parser_impl.h:38` | builder: a GroupType |
+| 2 | `Ops` | `app/shared/expr/expr_math_parser_impl.h:39` | builder: from the argument 'ops' |
+| 2 | `OperatorGroupVector` | `app/shared/expr/expr_math_parser_impl.h:42` | builder: the groups walked by 0x4D0DF0 |
+| 2 | `Peek` | `app/shared/expr/expr_math_parser_impl.h:55` | builder: skips type-0 tokens |
+| 2 | `m_groups` | `app/shared/expr/expr_math_parser_impl.h:57` | builder: the operator groups in precedence order |
 | 2 | `expr_math_tree.h` | `app/shared/expr/expr_math_tree.h:17` | d24: header name assumed from the client's expr_math_tree.cpp |
 | 2 | `fp_ita.h` | `app/shared/fp_ita.h:15` | d24: the header of fp_ita.cpp |
 | 2 | `delta` | `app/shared/fp_tt.cpp:60` | builder: displacement from current position to target |
@@ -36181,7 +36189,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `lex` | `app/shared/expr/expr_math_parser_factory.cpp:13` | parser override |
 | 3 | `ExprMathParserFactoryClass` | `app/shared/expr/expr_math_parser_factory.h:20` | agree qwen+sonnet: class-from-file (D24) |
 | 3 | `ExprMathParserImplClass` | `app/shared/expr/expr_math_parser_impl.h:25` | agree qwen+sonnet: from the file name |
-| 3 | `OperatorGroupStruct` | `app/shared/expr/expr_math_parser_impl.h:34` | agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level |
+| 3 | `OperatorGroupStruct` | `app/shared/expr/expr_math_parser_impl.h:36` | agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level |
 | 3 | `m_token` | `app/shared/expr/expr_math_tree.h:36` | agree qwen+sonnet: m_ as the asserts' m_left / m_child |
 | 3 | `ExprMathTreeBinary` | `app/shared/expr/expr_math_tree.h:40` | agree: parameter of ExprMathTreeBinary |
 | 3 | `ExprMathTreeUnary` | `app/shared/expr/expr_math_tree.h:57` | agree: parameter of ExprMathTreeUnary |
@@ -37053,7 +37061,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create` | `app/common/memconn.h:63` |
 | probable | `Create` | `app/shared/lookup_table.cpp:318` |
 | probable | `Create` | `app/shared/lookup_table.h:58` |
-| probable | `Create_Definition` | `app/shared/definition_manager.h:49` |
+| probable | `Create_Definition` | `app/shared/definition_manager.h:50` |
 | probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
 | probable | `Create_Narrator` | `app/client/charview.h:134` |

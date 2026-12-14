@@ -38,10 +38,10 @@ void ExprMathParserImplClass::Add_Similar(int type, const char *ops, const char 
 	FAIL_IF(!ops) return;
 	FAIL_IF(!similar) return;
 
-	for (std::vector<OperatorGroupStruct>::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {
+	for (OperatorGroupVector::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {	// NAME 2 builder [it]: group at this precedence level
 		if (it->Type == type) {
-			std::vector<std::string> &list = it->Ops;
-			std::vector<std::string>::iterator op = std::find(list.begin(), list.end(), similar);
+			OperatorVector &list = it->Ops;	// NAME 2 builder: operators in this group
+			OperatorVector::iterator op = std::find(list.begin(), list.end(), similar);	// NAME 2 builder [op]: position of similar
 			if (op != list.end()) {
 				char *buf = strdup(ops);
 				char *token = strtok(buf, " ");
@@ -177,7 +177,7 @@ bool ExprMathParserImplClass::Is_Operator(const ExprLexerToken &token, int level
 	if (token.Type != ExprLexerToken::TYPE_OPERATOR) {
 		return false;
 	}
-	std::vector<std::string> &ops = m_groups[level].Ops;
+	OperatorVector &ops = m_groups[level].Ops;	// NAME 2 builder: operators at this level
 	return std::find(ops.begin(), ops.end(), token.Text) != ops.end();
 }
 

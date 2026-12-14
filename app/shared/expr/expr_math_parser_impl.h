@@ -31,11 +31,15 @@ public:
 		GROUP_BINARY = 1	// NAME 2 builder: to Parse_Binary; the factory (0x4D0560) adds no other value
 	};
 
+	typedef std::vector<std::string> OperatorVector;	// NAME 2 builder: operators at one precedence level (0x4D0DF0, 0x4D19E0)
+
 	struct OperatorGroupStruct	// NAME 3 agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level
 	{
 		int Type;							// NAME 2 builder [Type]: a GroupType
-		std::vector<std::string> Ops;		// NAME 2 builder [Ops]: from the argument 'ops'
+		OperatorVector Ops;				// NAME 2 builder [Ops]: from the argument 'ops'
 	};
+
+	typedef std::vector<OperatorGroupStruct> OperatorGroupVector;	// NAME 2 builder: the groups walked by 0x4D0DF0
 
 	void Add_Group(int type, const char *ops);							// 0x4D0AC0  // NAME 3 [Add_Group]
 	void Add_Similar(int type, const char *ops, const char *similar);	// 0x4D0DF0  // NAME 3 [Add_Similar]
@@ -50,7 +54,7 @@ protected:
 	bool Is_Operator(const ExprLexerToken &token, int level);		// 0x4D19E0  // NAME 3 [Is_Operator]
 	ExprLexerToken Peek(ExprLexer *lex);					// 0x4D1AC0  // NAME 2 builder [Peek]: skips type-0 tokens
 
-	std::vector<OperatorGroupStruct> m_groups;
+	OperatorGroupVector m_groups;	// NAME 2 builder: the operator groups in precedence order
 };
 
 #endif
