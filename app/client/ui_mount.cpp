@@ -279,7 +279,7 @@ void MountEquipInterface::Build_Mount_Points()
 	const DeltaArray<InvSlotStruct> *mounts = Find_Valid<DeltaArray<InvSlotStruct> >(auxdata, "Inventory.Mounts");  // NAME 2 builder
 
 	if (!mounts) return;
-	const DeltaItemArrayClass<DeltaString> *bone_names = Find_Valid<DeltaItemArrayClass<DeltaString> >(auxdata, "Inventory.MountBoneNames");	// NAME 2 builder
+	const DeltaItemVector<DeltaString> *bone_names = Find_Valid<DeltaItemVector<DeltaString> >(auxdata, "Inventory.MountBoneNames");	// NAME 2 builder
 
 	if (!bone_names) return;
 

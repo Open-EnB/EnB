@@ -20,14 +20,14 @@ public:
 #include "aux_manu.h"				// (after auxdata.h, as ui_cpit.cpp): 'Validity' is ManufacturingLabAuxData's DeltaTemplate<ManufacturingValidityEnum> (0xC41640)
 
 // 'KnownFormula'
-class UIManuListClass : public DeltaItemArrayClass<KnownFormulaData>	// NAME 1: neutral (D10)
+class UIManuListClass : public DeltaItemVector<KnownFormulaData>	// NAME 1: neutral (D10)
 {
 public:
 	// UnknownGlobal: the base's (0xC41628, numbered by 0x5B71A0, stored by 0x6FA6F0)
 };
 
 // 'ManufactureComponents', 'ManufactureTarget' (its global is the item arrays', 0xC41624)
-class UIManuComponentsClass : public DeltaItemArrayClass<DeltaItemContainer>	// NAME 1: neutral (D10)
+class UIManuComponentsClass : public DeltaItemVector<DeltaItemContainer>	// NAME 1: neutral (D10)
 {
 public:
 	// UnknownGlobal: the base's (0xC41624)

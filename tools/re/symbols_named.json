@@ -3471,7 +3471,7 @@
  },
  {
   "address": "0x759420",
-  "symbol": "?Event_Type@?$EventCallbackClass@VCameraModuleSignal@@@SignalBaseClass@@UBEABVtype_info@@XZ",
+  "symbol": "?Get_Event_Type@?$CallbackImpl@VCameraModuleSignal@@@SignalBaseClass@@UBEABVtype_info@@XZ",
   "evidence": "slot 2 of the vtable 0xB03BE4 that the exact 0x7599E0 (sclient.cpp) stores at +0x4 (the object relocates that store to this class's vtable); byte-identical copies tie it otherwise (SIB, 2026-11-17)"
  },
  {
@@ -5439,9 +5439,9 @@
  },
  {
   "address": "0x56DF70",
-  "symbol": "?Event_Type@?$EventCallbackClass@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UBEABVtype_info@@XZ",
+  "symbol": "?Get_Event_Type@?$CallbackImpl@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UBEABVtype_info@@XZ",
   "evidence": "0x56DEE0's callback retyped to the client's types: Sender_Type 0x56DF30 / Event_Type 0x56DF70 return the type descriptors 0xB7D5C0 '.?AVMovableUIBackGadget@@' / 0xB7D688 '.?AVMovableUIBackGadgetMoved@@' (RTTI 0xB7D5E8 names the callback); the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
-  "replaces": "?Event_Type@?$EventCallbackClass@VDestroyGadgetEvent@@@SignalBaseClass@@UBEABVtype_info@@XZ"
+  "replaces": "?Get_Event_Type@?$CallbackImpl@VDestroyGadgetEvent@@@SignalBaseClass@@UBEABVtype_info@@XZ"
  },
  {
   "address": "0x56DF90",
@@ -5463,27 +5463,27 @@
  },
  {
   "address": "0x56E0A0",
-  "symbol": "??0?$EventCallbackClass@VMovableUIBackGadgetMoved@@@SignalBaseClass@@QAE@XZ",
+  "symbol": "??0?$CallbackImpl@VMovableUIBackGadgetMoved@@@SignalBaseClass@@QAE@XZ",
   "evidence": "0x56DEE0's callback retyped to the client's types: Sender_Type 0x56DF30 / Event_Type 0x56DF70 return the type descriptors 0xB7D5C0 '.?AVMovableUIBackGadget@@' / 0xB7D688 '.?AVMovableUIBackGadgetMoved@@' (RTTI 0xB7D5E8 names the callback); the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
-  "replaces": "??0?$EventCallbackClass@VDestroyGadgetEvent@@@SignalBaseClass@@QAE@XZ"
+  "replaces": "??0?$CallbackImpl@VDestroyGadgetEvent@@@SignalBaseClass@@QAE@XZ"
  },
  {
   "address": "0x56E0C0",
-  "symbol": "?Is_Equal@?$EventCallbackClass@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UBE_NABVCallbackClass@2@@Z",
+  "symbol": "?Is_Equal@?$CallbackImpl@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UBE_NABVCallbackClass@2@@Z",
   "evidence": "0x56DEE0's callback retyped to the client's types: Sender_Type 0x56DF30 / Event_Type 0x56DF70 return the type descriptors 0xB7D5C0 '.?AVMovableUIBackGadget@@' / 0xB7D688 '.?AVMovableUIBackGadgetMoved@@' (RTTI 0xB7D5E8 names the callback); the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
-  "replaces": "?Is_Equal@?$EventCallbackClass@VDestroyGadgetEvent@@@SignalBaseClass@@UBE_NABVCallbackClass@2@@Z"
+  "replaces": "?Is_Equal@?$CallbackImpl@VDestroyGadgetEvent@@@SignalBaseClass@@UBE_NABVCallbackClass@2@@Z"
  },
  {
   "address": "0x56E100",
-  "symbol": "??_G?$EventCallbackClass@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UAEPAXI@Z",
+  "symbol": "??_G?$CallbackImpl@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UAEPAXI@Z",
   "evidence": "0x56DEE0's callback retyped to the client's types: Sender_Type 0x56DF30 / Event_Type 0x56DF70 return the type descriptors 0xB7D5C0 '.?AVMovableUIBackGadget@@' / 0xB7D688 '.?AVMovableUIBackGadgetMoved@@' (RTTI 0xB7D5E8 names the callback); the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
-  "replaces": "??_G?$EventCallbackClass@VDestroyGadgetEvent@@@SignalBaseClass@@UAEPAXI@Z"
+  "replaces": "??_G?$CallbackImpl@VDestroyGadgetEvent@@@SignalBaseClass@@UAEPAXI@Z"
  },
  {
   "address": "0x56E130",
-  "symbol": "??1?$EventCallbackClass@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UAE@XZ",
+  "symbol": "??1?$CallbackImpl@VMovableUIBackGadgetMoved@@@SignalBaseClass@@UAE@XZ",
   "evidence": "0x56DEE0's callback retyped to the client's types: Sender_Type 0x56DF30 / Event_Type 0x56DF70 return the type descriptors 0xB7D5C0 '.?AVMovableUIBackGadget@@' / 0xB7D688 '.?AVMovableUIBackGadgetMoved@@' (RTTI 0xB7D5E8 names the callback); the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
-  "replaces": "??1?$EventCallbackClass@VDestroyGadgetEvent@@@SignalBaseClass@@UAE@XZ"
+  "replaces": "??1?$CallbackImpl@VDestroyGadgetEvent@@@SignalBaseClass@@UAE@XZ"
  },
  {
   "address": "0xAF0174",
@@ -5494,10 +5494,10 @@
  },
  {
   "address": "0xAF0190",
-  "symbol": "??_7?$EventCallbackClass@VMovableUIBackGadgetMoved@@@SignalBaseClass@@6B@",
+  "symbol": "??_7?$CallbackImpl@VMovableUIBackGadgetMoved@@@SignalBaseClass@@6B@",
   "evidence": "0x56DEE0's callback retyped to the client's types: Sender_Type 0x56DF30 / Event_Type 0x56DF70 return the type descriptors 0xB7D5C0 '.?AVMovableUIBackGadget@@' / 0xB7D688 '.?AVMovableUIBackGadgetMoved@@' (RTTI 0xB7D5E8 names the callback); the name it replaces is the earlier guess's (P3, run 2026-11-24-night)",
   "kind": "vtable",
-  "replaces": "??_7?$EventCallbackClass@VDestroyGadgetEvent@@@SignalBaseClass@@6B@"
+  "replaces": "??_7?$CallbackImpl@VDestroyGadgetEvent@@@SignalBaseClass@@6B@"
  },
  {
   "address": "0x56C7B0",
@@ -13902,15 +13902,15 @@
  },
  {
   "address": "0x721CC0",
-  "symbol": "?Activate@InterfaceKeyEntryStruct@@QAEXPAVLoginUnknown0CClass@@PAVRefCountClass@@PAVInterfaceMemberClass@@@Z",
+  "symbol": "?Activate@KeyInfo@@QAEXPAVLoginUnknown0CClass@@PAVRefCountClass@@PAVInterfaceMemberClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InterfaceKeyEntryStruct::Unknown_721CC0; thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
-  "replaces": "?Unknown_721CC0@InterfaceKeyEntryStruct@@QAEXPAVLoginUnknown0CClass@@PAVRefCountClass@@PAVInterfaceClass@@@Z"
+  "replaces": "?Unknown_721CC0@KeyInfo@@QAEXPAVLoginUnknown0CClass@@PAVRefCountClass@@PAVInterfaceClass@@@Z"
  },
  {
   "address": "0x721CF0",
-  "symbol": "?Deactivate@InterfaceKeyEntryStruct@@QAEXPAVLoginUnknown0CClass@@PAVInterfaceMemberClass@@@Z",
+  "symbol": "?Deactivate@KeyInfo@@QAEXPAVLoginUnknown0CClass@@PAVInterfaceMemberClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InterfaceKeyEntryStruct::Unknown_721CF0; thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
-  "replaces": "?Unknown_721CF0@InterfaceKeyEntryStruct@@QAEXPAVLoginUnknown0CClass@@PAVInterfaceClass@@@Z"
+  "replaces": "?Unknown_721CF0@KeyInfo@@QAEXPAVLoginUnknown0CClass@@PAVInterfaceClass@@@Z"
  },
  {
   "address": "0x721F40",
@@ -20571,15 +20571,15 @@
  },
  {
   "address": "0x721CC0",
-  "symbol": "?Activate@InterfaceKeyEntryStruct@@QAEXPAVInputDispatcherClass@@PAVRefCountClass@@PAVInterfaceMemberClass@@@Z",
+  "symbol": "?Activate@KeyInfo@@QAEXPAVInputDispatcherClass@@PAVRefCountClass@@PAVInterfaceMemberClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InterfaceKeyEntryStruct::Activate; thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
-  "replaces": "?Activate@InterfaceKeyEntryStruct@@QAEXPAVInputDispatcherClass@@PAVRefCountClass@@PAVInterfaceClass@@@Z"
+  "replaces": "?Activate@KeyInfo@@QAEXPAVInputDispatcherClass@@PAVRefCountClass@@PAVInterfaceClass@@@Z"
  },
  {
   "address": "0x721CF0",
-  "symbol": "?Deactivate@InterfaceKeyEntryStruct@@QAEXPAVInputDispatcherClass@@PAVInterfaceMemberClass@@@Z",
+  "symbol": "?Deactivate@KeyInfo@@QAEXPAVInputDispatcherClass@@PAVInterfaceMemberClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InterfaceKeyEntryStruct::Deactivate; thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
-  "replaces": "?Deactivate@InterfaceKeyEntryStruct@@QAEXPAVInputDispatcherClass@@PAVInterfaceClass@@@Z"
+  "replaces": "?Deactivate@KeyInfo@@QAEXPAVInputDispatcherClass@@PAVInterfaceClass@@@Z"
  },
  {
   "address": "0x721F40",
@@ -21191,9 +21191,9 @@
  },
  {
   "address": "0x52F990",
-  "symbol": "?safe_cast@@YAPAV?$DeltaItemArrayClass@VDeltaSkill@@@@PAVDeltaItem@@@Z",
+  "symbol": "?safe_cast@@YAPAV?$DeltaItemVector@VDeltaSkill@@@@PAVDeltaItem@@@Z",
   "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemArrayClass@VDeltaSkill@@@@@@SAPAV?$DeltaItemArrayClass@VDeltaSkill@@@@PAVDeltaItem@@@Z"
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemVector@VDeltaSkill@@@@@@SAPAV?$DeltaItemVector@VDeltaSkill@@@@PAVDeltaItem@@@Z"
  },
  {
   "address": "0x5314D0",
@@ -21233,9 +21233,9 @@
  },
  {
   "address": "0x5467F0",
-  "symbol": "?Find@@YAPBV?$DeltaItemArrayClass@VDeltaPrimaryCategoryClass@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "symbol": "?Find@@YAPBV?$DeltaItemVector@VDeltaPrimaryCategoryClass@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
   "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaItemArrayClass@VDeltaPrimaryCategoryClass@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaItemVector@VDeltaPrimaryCategoryClass@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
  },
  {
   "address": "0x5468D0",
@@ -21311,9 +21311,9 @@
  },
  {
   "address": "0x5AA9D0",
-  "symbol": "?Find@@YAPBV?$DeltaItemArrayClass@VDeltaMission@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "symbol": "?Find@@YAPBV?$DeltaItemVector@VDeltaMission@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
   "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaItemArrayClass@VDeltaMission@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaItemVector@VDeltaMission@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
  },
  {
   "address": "0x5B3260",
@@ -21383,9 +21383,9 @@
  },
  {
   "address": "0x5C7000",
-  "symbol": "?safe_cast@@YAPAV?$DeltaItemArrayClass@VDeltaMission@@@@PAVDeltaItem@@@Z",
+  "symbol": "?safe_cast@@YAPAV?$DeltaItemVector@VDeltaMission@@@@PAVDeltaItem@@@Z",
   "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemArrayClass@VDeltaMission@@@@@@SAPAV?$DeltaItemArrayClass@VDeltaMission@@@@PAVDeltaItem@@@Z"
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemVector@VDeltaMission@@@@@@SAPAV?$DeltaItemVector@VDeltaMission@@@@PAVDeltaItem@@@Z"
  },
  {
   "address": "0x5C8780",
@@ -21395,9 +21395,9 @@
  },
  {
   "address": "0x5C87D0",
-  "symbol": "?safe_cast@@YAPAV?$DeltaItemArrayClass@VDeltaString@@@@PAVDeltaItem@@@Z",
+  "symbol": "?safe_cast@@YAPAV?$DeltaItemVector@VDeltaString@@@@PAVDeltaItem@@@Z",
   "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemArrayClass@VDeltaString@@@@@@SAPAV?$DeltaItemArrayClass@VDeltaString@@@@PAVDeltaItem@@@Z"
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemVector@VDeltaString@@@@@@SAPAV?$DeltaItemVector@VDeltaString@@@@PAVDeltaItem@@@Z"
  },
  {
   "address": "0x5EDA10",

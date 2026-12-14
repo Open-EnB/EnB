@@ -36,7 +36,7 @@ void SignalBaseClass::Emit_To(CallbackList &list, void *sender, const void *even
 	CallbackList::iterator position = list.begin();
 	while (position != list.end()) {
 		CallbackClass *callback = *position;
-		if (callback->Event_Type() == event_type) {
+		if (callback->Get_Event_Type() == event_type) {
 			++position;
 			ActiveIterators.push_back(&position);
 			callback->Execute(sender, (void *)event);

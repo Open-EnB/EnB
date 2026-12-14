@@ -46,7 +46,7 @@ public:
 	DeltaLegoClass(const char *name);
 
 	DeltaTemplate<float> Scale;	// +0x9C  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaAttachmentClass> Attachments;	// +0x124
+	DeltaItemVector<DeltaAttachmentClass> Attachments;	// +0x124  // NAME 2 builder
 };
 
 #endif //__AUX_ROOTS_LEGO_H  // PLACEMENT: provisional (D137): D307, no path string pins it

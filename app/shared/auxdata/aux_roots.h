@@ -91,8 +91,8 @@ public:
 	int Unknown420;	// +0x420  // NAME 1: neutral (D10): a member, not a field of the tree
 	int Unknown424;	// +0x424  // NAME 1: neutral (D10): a member, not a field of the tree
 	int Unknown428;	// +0x428  // NAME 1: neutral (D10): a member, not a field of the tree
-	DeltaItemArrayClass<DeltaItemContainer> Equipped;	// +0x42C  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> Cargo;	// +0x4C8  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> Equipped;	// +0x42C  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> Cargo;	// +0x4C8  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB00FB0, constructor 0x6F9870

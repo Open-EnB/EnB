@@ -4,7 +4,7 @@
 #include "..\input\inpdsp.h"
 
 // 0x721C70
-InterfaceKeyEntryStruct::InterfaceKeyEntryStruct(const KernelEventClass &event, int data) :
+KeyInfo::KeyInfo(const KernelEventClass &event, int data) :
 	Event()
 {
 	Event = event;
@@ -12,13 +12,13 @@ InterfaceKeyEntryStruct::InterfaceKeyEntryStruct(const KernelEventClass &event, 
 }
 
 // 0x721CC0
-void InterfaceKeyEntryStruct::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *iface)
+void KeyInfo::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *iface)
 {
 	dispatcher->Unknown_429AF0(&Event, (InputActionClass *)handler, Data, iface);
 }
 
 // 0x721CF0
-void InterfaceKeyEntryStruct::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *iface)
+void KeyInfo::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *iface)
 {
 	dispatcher->Unknown_429D90(&Event, iface);
 }

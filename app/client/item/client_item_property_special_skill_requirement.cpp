@@ -91,7 +91,7 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);
 
-	const DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, "RPGInfo.Skills");	// NAME 2 builder
+	const DeltaItemVector<DeltaSkill> *skills_aux_data = Find_Valid<DeltaItemVector<DeltaSkill> >(aux_data, "RPGInfo.Skills");	// NAME 2 builder
 	FAIL_IF(!skills_aux_data) return(false);
 
 	int skill_index = SkillNamesDatabase::Get_Index(Skill.c_str());  // NAME 2 builder
@@ -109,7 +109,7 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 **	0x52EBE0 / 0x52EBB0, the table's slots 0x52EC50 (Get_Lines: 'Requires ', the skill in bold, ' level ', the level
 **	in bold) and 0x52F010 (Is_Usable: FAIL_IFs at lines 92, 95, 98 and 99; true when the player's RPGInfo.Skills
 **	entry has Level or more; the client's FAIL_IF reads 'skill_index >= (int)skills_aux_data->Get_Size()',
-**	DeltaItemArrayClass's accessor in delta_item_array.h, D236), and what the compiler emits for them: Create_NEW 0x52F190, the vector's
+**	DeltaItemVector's accessor in delta_item_array.h, D236), and what the compiler emits for them: Create_NEW 0x52F190, the vector's
 **	insert(iterator, const T &) 0x52F1F0 and its helpers 0x52F450-0x52F710, and
-**	safe_cast<DeltaItemArrayClass<DeltaSkill> > 0x52F990.
+**	safe_cast<DeltaItemVector<DeltaSkill> > 0x52F990.
 */

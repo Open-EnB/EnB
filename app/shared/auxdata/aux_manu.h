@@ -59,7 +59,7 @@ public:
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> ID;	// +0x124  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<ItemSubcategoryData> Subcategories;	// +0x1AC  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<ItemSubcategoryData> Subcategories;	// +0x1AC  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB01444 (e.g. ManufacturingLab.PrimaryCategories.N)
@@ -70,7 +70,7 @@ public:
 	DeltaPrimaryCategoryClass(const char *name);	// 0x6FB1E0	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<ItemCategoryData> Categories;	// +0x124  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<ItemCategoryData> Categories;	// +0x124  // NAME 5 string: the aux tree's field name
 };
 
 // vtable 0xB015B4 (e.g. ManufacturingLab.KnownFormula.N)
@@ -97,14 +97,14 @@ public:
 	DeltaTemplate<ManufacturingValidityEnum> Validity;	// +0x1B0  // NAME 5 string: the aux tree's field name
 	DeltaString FailureMessage;	// +0x238  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<ManufacturingDifficultyEnum> Difficulty;	// +0x2C0  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> ManufactureTarget;	// +0x348  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> ManufactureComponents;	// +0x3E4  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> ManufactureOverride;	// +0x480  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> ManufactureTarget;	// +0x348  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> ManufactureComponents;	// +0x3E4  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> ManufactureOverride;	// +0x480  // NAME 5 string: the aux tree's field name
 	DeltaMoney NegotiatedCost;	// +0x520  // NAME 5 string: the aux tree's field name
 	DeltaMoney BaseCost;	// +0x5B0  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<KnownFormulaData> KnownFormula;	// +0x6DC  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<KnownFormulaData> PreviousAttempts;	// +0x778  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<MfgSubCategoryEnum> CurrentItemCategory;	// +0x814  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> SuccessProbability;	// +0x89C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> CriticalSuccessProbability;	// +0x924  // NAME 5 string: the aux tree's field name

@@ -27,14 +27,14 @@ public:
 	DeltaTemplate<int> CargoSpace;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaString EquipMountModel;	// +0x124  // NAME 5 string: the aux tree's field name
 	DeltaArray<InvSlotStruct> Mounts;	// +0x1AC  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaString> MountBoneNames;	// +0x248  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaString> MountBoneNames;	// +0x248  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> FutureWeapons;	// +0x2E4  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> FutureDevices;	// +0x36C  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> Cargo;	// +0x3F4  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaEquipItemClass> Equipped;	// +0x490  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> Ammo;	// +0x52C  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> Hull;	// +0x5C8  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaItemContainer> PlayerTrade;	// +0x664  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> Cargo;	// +0x3F4  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaEquipItemClass> Equipped;	// +0x490  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> Ammo;	// +0x52C  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> Hull;	// +0x5C8  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaItemContainer> PlayerTrade;	// +0x664  // NAME 5 string: the aux tree's field name
 };
 
 inline DeltaShipInvClass::DeltaShipInvClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument

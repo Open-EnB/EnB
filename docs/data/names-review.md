@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5060 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5066 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5973 | 25 |
-| 2 | one namer's description of what it is or does | 14685 | 2919 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16047 | 4124 |
+| 3 | two models agree, and the name follows the conventions | 5970 | 25 |
+| 2 | one namer's description of what it is or does | 14672 | 2919 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16029 | 4111 |
 
 ## For review (score 3 and below)
 
@@ -3331,8 +3331,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `position` | `app/client/influence.h:68` | what it gets |
 | 1 | `Unknown_429AF0` | `app/client/interface_key_entry.cpp:17` | untagged neutral name |
 | 1 | `Unknown_429D90` | `app/client/interface_key_entry.cpp:23` | untagged neutral name |
-| 1 | `InterfaceKeyEntryStruct` | `app/client/interface_key_entry.h:24` | neutral (D10) |
-| 1 | `data` | `app/client/interface_key_entry.h:26` | neutral : the handler id Add passes: parameter of InterfaceKeyEntryStruct |
+| 1 | `data` | `app/client/interface_key_entry.h:26` | neutral : the handler id Add passes: parameter of KeyInfo |
 | 1 | `dispatcher` | `app/client/interface_key_entry.h:27` | neutral: parameter of Activate |
 | 1 | `handler` | `app/client/interface_key_entry.h:27` | neutral: parameter of Activate |
 | 1 | `iface` | `app/client/interface_key_entry.h:27` | neutral: parameter of Activate |
@@ -12532,27 +12531,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.cpp:33` | untagged neutral name |
 | 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.cpp:61` | untagged neutral name |
 | 1 | `unknown_82ecb0.h` | `app/client/unknown_82ecb0.h:2` | provisional header name (D10, D137) |
-| 1 | `unknown_82ecb0.h` | `app/client/unknown_82ecb0.h:2` | provisional header name (D10, D137) |
-| 1 | `unknown_82ecb0.h` | `app/client/unknown_82ecb0.h:2` | provisional header name (D10, D137) |
-| 1 | `all` | `app/client/unknown_82ecb0.h:14` | neutral (D10) |
-| 1 | `Unknown_82ECB0` | `app/client/unknown_82ecb0.h:14` | untagged neutral name |
-| 1 | `all` | `app/client/unknown_82ecb0.h:14` | neutral (D10) |
-| 1 | `Unknown_82ECB0` | `app/client/unknown_82ecb0.h:14` | untagged neutral name |
 | 1 | `all` | `app/client/unknown_82ecb0.h:14` | neutral (D10) |
 | 1 | `Unknown_82ECB0` | `app/client/unknown_82ecb0.h:14` | untagged neutral name |
 | 1 | `Unknown_82EF50` | `app/client/unknown_82ecb0.h:15` | neutral (D10) |
-| 1 | `Unknown_82EF50` | `app/client/unknown_82ecb0.h:15` | neutral (D10) |
-| 1 | `Unknown_82EF50` | `app/client/unknown_82ecb0.h:15` | neutral (D10) |
 | 1 | `all` | `app/client/unknown_82ecb0.h:16` | neutral (D10) |
 | 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
-| 1 | `all` | `app/client/unknown_82ecb0.h:16` | neutral (D10) |
-| 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
-| 1 | `all` | `app/client/unknown_82ecb0.h:16` | neutral (D10) |
-| 1 | `Unknown_82EF70` | `app/client/unknown_82ecb0.h:16` | untagged neutral name |
-| 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
-| 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
-| 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
-| 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
 | 1 | `all` | `app/client/unknown_82ecb0.h:18` | neutral (D10) |
 | 1 | `Unknown_82F090` | `app/client/unknown_82ecb0.h:18` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/unknown_authlogin.cpp:51` | untagged neutral name |
@@ -14602,6 +14585,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `delta_numbering.h` | `app/shared/auxdata/delta_numbering.h:11` | provisional file name (no client string names the header) |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_numbering.h:25` | neutral: the class's type number from DeltaTypeCounter |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_numbering.h:26` | neutral: the class's type number from DeltaTypeCounter |
+| 1 | `UnknownGlobal` | `app/shared/auxdata/delta_numbering.h:27` | neutral: the per-class number from DeltaTypeCounter, its use not shown |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_string.cpp:18` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_string.cpp:23` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_string.h:42` | untagged neutral name |
@@ -15722,8 +15706,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_PacketDataClass` | `app/shared/shipcust_desc.h:74` | untagged neutral name |
 | 1 | `Unknown3C` | `app/shared/shipcust_desc.h:79` | untagged neutral name |
 | 1 | `CallbackClass` | `app/shared/signal_base.h:20` | neutral (D10) |
-| 1 | `Event_Type` | `app/shared/signal_base.h:25` | what it returns |
-| 1 | `EventCallbackClass` | `app/shared/signal_base.h:35` | neutral (D10) |
 | 1 | `that` | `app/shared/signal_base.h:50` | neutral: parameter of Is_Equal |
 | 1 | `Is_Same` | `app/shared/signal_base.h:51` | what it does |
 | 1 | `object` | `app/shared/signal_base.h:51` | neutral: parameter of Is_Same |
@@ -17221,8 +17203,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientTurretClass` | `app/client/co_subtypes.h:76` | builder: parameter of client |
 | 2 | `ClientTurretClass` | `app/client/co_subtypes.h:77` | builder: +0x00 0x70E6B0 (scalar deleting 0x70E680; thunk 0x70F030): releases the parent's bone |
 | 2 | `Bone` | `app/client/co_subtypes.h:86` | what it holds |
+| 2 | `next` | `app/client/control_key_list.cpp:14` | builder |
+| 2 | `for` | `app/client/control_key_list.cpp:15` | builder |
+| 2 | `entry` | `app/client/control_key_list.cpp:16` | builder |
+| 2 | `next` | `app/client/control_key_list.cpp:32` | builder |
+| 2 | `for` | `app/client/control_key_list.cpp:33` | builder |
+| 2 | `entry` | `app/client/control_key_list.cpp:34` | builder |
+| 2 | `for` | `app/client/control_key_list.cpp:46` | builder |
+| 2 | `for` | `app/client/control_key_list.cpp:54` | builder |
 | 2 | `control_key_list.h` | `app/client/control_key_list.h:17` | d24: header name assumed from control_key_list.cpp (PROVISIONAL) |
 | 2 | `Add` | `app/client/control_key_list.h:33` | describes what it does |
+| 2 | `List` | `app/client/control_key_list.h:38` | builder |
 | 2 | `_Empty` | `app/client/control_keys_manager.cpp:15` | 0xBE7B80, what the accessors return without a definition |
 | 2 | `ControlKeysRegistry::Create` | `app/client/control_keys_manager.cpp:62` | builder |
 | 2 | `manager` | `app/client/control_keys_manager.cpp:68` | builder |
@@ -19135,8 +19126,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
 | 2 | `BoundaryMesh` | `app/client/influence.h:58` | builder: the assert's |
 | 2 | `interface_key_entry.h` | `app/client/interface_key_entry.h:14` | d24: header name assumed from interface_key_entry.cpp (PROVISIONAL) |
-| 2 | `InterfaceKeyEntryStruct` | `app/client/interface_key_entry.h:26` | builder |
-| 2 | `event` | `app/client/interface_key_entry.h:26` | builder: parameter of InterfaceKeyEntryStruct |
+| 2 | `KeyInfo` | `app/client/interface_key_entry.h:26` | builder |
+| 2 | `event` | `app/client/interface_key_entry.h:26` | builder: parameter of KeyInfo |
 | 2 | `Event` | `app/client/interface_key_entry.h:30` | builder: the key event |
 | 2 | `scene` | `app/client/interface_scene.cpp:66` | builder: this scene, held for the sort list's render (Create_Peek 0x6DA8D0) |
 | 2 | `interface_scene.h` | `app/client/interface_scene.h:18` | d24: header name assumed from the client's interface_scene.cpp |
@@ -23970,44 +23961,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
 | 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
 | 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
-| 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
-| 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
-| 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
-| 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
-| 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
-| 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
-| 2 | `LIGHT_ATTENUATION_NONE` | `app/client/unknown_82ecb0.h:25` | builder: 'None' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_NONE` | `app/client/unknown_82ecb0.h:25` | builder: 'None' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_NONE` | `app/client/unknown_82ecb0.h:25` | builder: 'None' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/client/unknown_82ecb0.h:26` | builder: '3DSMAX' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/client/unknown_82ecb0.h:26` | builder: '3DSMAX' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/client/unknown_82ecb0.h:26` | builder: '3DSMAX' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/client/unknown_82ecb0.h:27` | builder: 'OpenGLSimple' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/client/unknown_82ecb0.h:27` | builder: 'OpenGLSimple' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/client/unknown_82ecb0.h:27` | builder: 'OpenGLSimple' of 0xBA89C8 |
 | 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/client/unknown_82ecb0.h:28` | builder: 'OpenGLFull' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/client/unknown_82ecb0.h:28` | builder: 'OpenGLFull' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/client/unknown_82ecb0.h:28` | builder: 'OpenGLFull' of 0xBA89C8 |
-| 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
-| 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
 | 2 | `String_To_Value` | `app/client/unknown_82ecb0.h:31` | builder: the aux value types' converter family (strconv_lib.h); not testable in the thunk order |
 | 2 | `text` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
 | 2 | `value` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
-| 2 | `String_To_Value` | `app/client/unknown_82ecb0.h:31` | builder: the aux value types' converter family (strconv_lib.h); not testable in the thunk order |
-| 2 | `text` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
-| 2 | `value` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
-| 2 | `String_To_Value` | `app/client/unknown_82ecb0.h:31` | builder: the aux value types' converter family (strconv_lib.h); not testable in the thunk order |
-| 2 | `text` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
-| 2 | `value` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
-| 2 | `Value_To_String` | `app/client/unknown_82ecb0.h:32` | builder: the converter family (strconv_lib.h); not testable in the thunk order |
-| 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
-| 2 | `value` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
-| 2 | `Value_To_String` | `app/client/unknown_82ecb0.h:32` | builder: the converter family (strconv_lib.h); not testable in the thunk order |
-| 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
-| 2 | `value` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `Value_To_String` | `app/client/unknown_82ecb0.h:32` | builder: the converter family (strconv_lib.h); not testable in the thunk order |
 | 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
@@ -27514,6 +27475,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaEquipItemClass` | `app/shared/auxdata/aux_roots_item.h:50` | net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem |
 | 2 | `DeltaAttachmentClass` | `app/shared/auxdata/aux_roots_lego.h:18` | net7: Net-7 AuxAttachment confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# LegoAttachment |
 | 2 | `DeltaLegoClass` | `app/shared/auxdata/aux_roots_lego.h:42` | net7: Net-7 AuxLego confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# ShipLegos |
+| 2 | `Attachments` | `app/shared/auxdata/aux_roots_lego.h:49` | builder |
 | 2 | `name` | `app/shared/auxdata/aux_roots_mission.h:22` | builder: parameter of DeltaMissionStage |
 | 2 | `name` | `app/shared/auxdata/aux_roots_mission.h:33` | builder: parameter of DeltaMission |
 | 2 | `HullPreviewAuxDataClass::HullPreviewAuxDataClass` | `app/shared/auxdata/aux_roots_send.h:21` | d24: the class's (its declaration's tag) |
@@ -27671,8 +27633,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/shared/auxdata/delta_interpolator.h:33` | builder: parameter of Update |
 | 2 | `Set` | `app/shared/auxdata/delta_interpolator.h:34` | describes what it does |
 | 2 | `time` | `app/shared/auxdata/delta_interpolator.h:39` | builder: parameter of Get_Value |
+| 2 | `name` | `app/shared/auxdata/delta_item_array.h:28` | builder: parameter of DeltaItemVector |
+| 2 | `count` | `app/shared/auxdata/delta_item_array.h:28` | builder: parameter of DeltaItemVector |
 | 2 | `Get_Item` | `app/shared/auxdata/delta_item_array.h:30` | builder: what it returns |
 | 2 | `index` | `app/shared/auxdata/delta_item_array.h:30` | builder: parameter of Get_Item |
+| 2 | `name` | `app/shared/auxdata/delta_item_array.h:49` | builder: parameter of DeltaItemVector |
+| 2 | `count` | `app/shared/auxdata/delta_item_array.h:49` | builder: parameter of DeltaItemVector |
 | 2 | `DeltaMoney::DeltaMoney` | `app/shared/auxdata/delta_money.cpp:26` | builder |
 | 2 | `name` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
 | 2 | `value` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
@@ -27713,6 +27679,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `visitor` | `app/shared/auxdata/delta_string.cpp:160` | builder: parameter of DeltaString::Add_Pairs |
 | 2 | `DeltaStringValueClass::Clone` | `app/shared/auxdata/delta_string.cpp:175` | builder |
 | 2 | `delta_string.h` | `app/shared/auxdata/delta_string.h:18` | d24: header name assumed from the client's delta_string.cpp |
+| 2 | `DeltaString` | `app/shared/auxdata/delta_string.h:29` | builder |
+| 2 | `name` | `app/shared/auxdata/delta_string.h:29` | builder: parameter of DeltaString |
+| 2 | `string` | `app/shared/auxdata/delta_string.h:29` | builder: parameter of DeltaString |
 | 2 | `visitor` | `app/shared/auxdata/delta_string.h:31` | builder: parameter of Add_Pairs |
 | 2 | `buf` | `app/shared/auxdata/delta_string.h:33` | builder: parameter of x4A7BB0 |
 | 2 | `Assign` | `app/shared/auxdata/delta_string.h:35` | describes what it does |
@@ -29625,7 +29594,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `that` | `app/shared/signal_base.h:27` | builder: parameter of Is_Equal |
 | 2 | `sender` | `app/shared/signal_base.h:28` | builder: parameter of Execute |
 | 2 | `event` | `app/shared/signal_base.h:28` | builder: parameter of Execute |
-| 2 | `Event_Type` | `app/shared/signal_base.h:38` | builder: the event's typeid |
 | 2 | `Is_Equal` | `app/shared/signal_base.h:39` | builder |
 | 2 | `that` | `app/shared/signal_base.h:39` | builder: parameter of Is_Equal |
 | 2 | `object` | `app/shared/signal_base.h:46` | builder: parameter of MemberCallback |
@@ -29654,6 +29622,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `other` | `app/shared/signal_base.h:100` | builder |
 | 2 | `sender` | `app/shared/signal_base.h:107` | builder: parameter of Execute |
 | 2 | `event` | `app/shared/signal_base.h:107` | builder: parameter of Execute |
+| 2 | `entry` | `app/shared/signal_list.cpp:42` | builder |
 | 2 | `LerpClass::LerpClass` | `app/shared/spline.cpp:6` | builder |
 | 2 | `size` | `app/shared/spline.cpp:6` | builder: parameter of LerpClass::LerpClass |
 | 2 | `size` | `app/shared/spline.cpp:27` | builder: parameter of LerpClass::Resize |
@@ -34897,8 +34866,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Texture` | `app/client/unknown_7e7e00.h:31` | agree qwen+sonnet; was Unknown_7E8050 |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.cpp:47` | agree qwen+sonnet: the score of the header line |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
-| 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
-| 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
 | 3 | `LightAttenuationTypeNames` | `app/client/unknown_82f180.cpp:6` | agree qwen+sonnet; was Unknown_BA89C8: neutral (D10) |
 | 3 | `AuthLoginErrorStruct` | `app/client/unknown_authlogin.cpp:14` | agree qwen+sonnet: what it holds |
 | 3 | `AuthLoginUnknownError` | `app/client/unknown_authlogin.cpp:20` | agree qwen+sonnet: its text |
@@ -35871,8 +35838,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Change` | `app/shared/auxdata/delta_interpolator.h:36` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Value` | `app/shared/auxdata/delta_interpolator.h:39` | agree qwen+sonnet: describes what it does |
 | 3 | `CurrentValue` | `app/shared/auxdata/delta_interpolator.h:65` | agree qwen+sonnet; was LastValue: after the assert's LastTime |
-| 3 | `DeltaItemArrayClass` | `app/shared/auxdata/delta_item_array.h:25` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file delta_item_array.h |
-| 3 | `DeltaItemArrayClass` | `app/shared/auxdata/delta_item_array.h:49` | agree qwen+sonnet |
+| 3 | `DeltaItemVector` | `app/shared/auxdata/delta_item_array.h:49` | agree qwen+sonnet |
 | 3 | `Owner` | `app/shared/auxdata/delta_money.cpp:49` | agree qwen+sonnet: describes what it does |
 | 3 | `Owner` | `app/shared/auxdata/delta_string.cpp:157` | agree qwen+sonnet: describes what it does |
 | 3 | `Set_Value` | `app/shared/auxdata/delta_template.h:39` | agree qwen+sonnet: describes what it does |
@@ -36732,14 +36698,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 426 |
-| kind not stated (old form) | 206 |
+| kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |
 | thunk | 37 |
-| thunk A | 162 |
+| thunk A | 165 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2780 |
+| thunk confirmed | 2785 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
