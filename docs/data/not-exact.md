@@ -7,13 +7,11 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-7 entries in 6 files.
+5 entries in 4 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
 | `app/client/co_player_relationship.cpp:351` | `Unknown_70CD50` | mention | NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30 (through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData +0x12C0; rtti.h's DeltaGroupContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60), Player 0x70C2A0 and the reaction colours 0x70C5D0; the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) ... |
-| `app/client/mainview.cpp:157` | `MainViewClass::MainViewClass` | marker | NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360 |
-| `app/client/ui_inv.cpp:469` | `InventoryInterface::Unknown_98` | marker | NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield) 0x59FE30 |
 | `app/shared/timer_manager.cpp:78` | `Unknown_4A0F90` | marker | NOT EXACT 0x4A0F90: unproven, a D99 short the matcher cannot prove (after the template and inline copies, before uvcontrl.cpp's object 0x4A0FB0) |
 | `ww3d2/ww3d.cpp:2080` | `WW3D::Set_Gamma` | marker | NOT EXACT 0x9182C0 (register-only: the rectangle block's load order and registers, 5 masked rows; attempts.py show 0x9182C0) EnB: WW3D::Update_Movie_Capture (line 1570 at the freeze): E&B moves the window rectangle to the origin after GetWindowRect, as in its Make_Screen_Shot (0x918B68: the size into right / bottom, left and top zeroed before |
 | `ww3d2/ww3d.cpp:2083` | `WW3D::Set_Gamma` | mention | NOT EXACT 0x918B20 (register-only: the same 5-row block as Make_Screen_Shot's 0x918403; attempts.py show 0x918B20) EnB: Line 119 at the freeze: #include "unknown_jpeg.h" (JPEGWriterClass, Make_Screen_Shot's JPG case), on a blank line EnB: Line 1688 at the freeze: Zero Hour's (0x918DA0 with _Invalidate_Textures inlined, 0x918E60), placed as the client orders them EnB: WW3D::On_Deactivate_App (line ... |
