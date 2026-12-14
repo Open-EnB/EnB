@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5031 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5975 | 25 |
-| 2 | one namer's description of what it is or does | 14632 | 2924 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16033 | 4117 |
+| 2 | one namer's description of what it is or does | 14636 | 2924 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16030 | 4118 |
 
 ## For review (score 3 and below)
 
@@ -13523,14 +13523,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_442FF0` | `app/main/main_client.cpp:657` | untagged neutral name |
 | 1 | `Unknown_458250` | `app/main/main_client.cpp:661` | untagged neutral name |
 | 1 | `Unknown_42E7B0` | `app/main/main_client.cpp:665` | untagged neutral name |
-| 1 | `UnusedRandom` | `app/main/unknown_4441e0.cpp:7` | neutral: nothing reads it, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDB1B8 |
+| 1 | `Unknown_BDB1B8` | `app/main/unknown_4441e0.cpp:7` | neutral (D10) |
 | 1 | `unknown_4441e0.h` | `app/main/unknown_4441e0.h:4` | named after unknown_4441e0.cpp, whose name is provisional |
-| 1 | `Time_String` | `app/main/version.cpp:32` | neutral (D10) |
-| 1 | `Date_String` | `app/main/version.cpp:33` | neutral (D10) |
-| 1 | `User_String` | `app/main/version.cpp:34` | neutral (D10) |
-| 1 | `Version_3` | `app/main/version.cpp:72` | neutral: its getter 0x4456E0 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE80 |
-| 1 | `Version_2` | `app/main/version.cpp:73` | neutral: its getter 0x445700 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE88 |
-| 1 | `Second_Version` | `app/main/version.cpp:74` | neutral: its getter 0x445720 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE70 |
+| 1 | `Unknown_BDBE80` | `app/main/version.cpp:72` | neutral (D10) |
+| 1 | `Unknown_BDBE88` | `app/main/version.cpp:73` | neutral (D10) |
+| 1 | `Unknown_BDBE70` | `app/main/version.cpp:74` | neutral (D10) |
 | 1 | `Unknown_4456C0` | `app/main/version.cpp:77` | untagged neutral name |
 | 1 | `Unknown_4456E0` | `app/main/version.cpp:83` | untagged neutral name |
 | 1 | `Unknown_445700` | `app/main/version.cpp:89` | untagged neutral name |
@@ -16581,7 +16578,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Rate` | `app/client/bar3d.h:57` | what it is |
 | 2 | `BridgeLeanScale` | `app/client/bridge_int.cpp:23` | builder: what it scales |
 | 2 | `AnimName` | `app/client/bridge_int.cpp:37` | builder: the FAIL_IF's '!anim.AnimName' |
-| 2 | `BridgeSceneTransform` | `app/client/bridge_int.cpp:49` | builder: the bridge model's transform in its scene; bssorder.py: the name gives bridge_int.obj's client .bss order (_PermStringInit 0xBE5AA0, it 0xBE5AA8); was BridgeTransform |
+| 2 | `BridgeSceneTransform` | `app/client/bridge_int.cpp:49` | builder: provisional, order-fit (bssorder): the bridge model's transform in its scene (_PermStringInit 0xBE5AA0, it 0xBE5AA8); was BridgeTransform |
 | 2 | `scene` | `app/client/bridge_int.cpp:209` | builder: the scene the bridge leaves meanwhile |
 | 2 | `env_maps` | `app/client/bridge_int.cpp:232` | builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager |
 | 2 | `BridgeInterface::Set_Scene` | `app/client/bridge_int.cpp:264` | builder |
@@ -25148,7 +25145,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WEAPON_TYPE_MISSILE` | `app/common/weapontype.h:24` | builder: 'Missile' of 0xBB1358 |
 | 2 | `WEAPON_TYPE_AREA_EFFECT` | `app/common/weapontype.h:25` | builder: 'Area Effect' of 0xBB1358 |
 | 2 | `End` | `app/dbgmgr/dbgmgr.cpp:19` | its use |
-| 2 | `Nesting` | `app/dbgmgr/dbgmgr.cpp:25` | builder: provisional, the debug steps' nesting depth, cleared by Unknown_509E70; bssorder.py: the name gives dbgmgr.obj's client .bss order (Steps 0xBE5990, $S6 0xBE59C0, it 0xBE59C4); was Step_Depth, Unknown_BE59C4 |
+| 2 | `Depth` | `app/dbgmgr/dbgmgr.cpp:20` | builder |
+| 2 | `Nesting` | `app/dbgmgr/dbgmgr.cpp:25` | builder: provisional, order-fit (bssorder): the debug steps' nesting depth, cleared by Unknown_509E70 (Steps 0xBE5990, $S6 0xBE59C0, it 0xBE59C4); was Step_Depth, Unknown_BE59C4 |
 | 2 | `DbgMgrMemoryLogClass` | `app/dbgmgr/dbgmgr.cpp:122` | access only |
 | 2 | `step` | `app/dbgmgr/dbgmgr.cpp:163` | builder: the step End_Step closes |
 | 2 | `step` | `app/dbgmgr/dbgmgr.cpp:163` | builder: parameter of step |
@@ -25224,8 +25222,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Run` | `app/kernel/kernel.h:104` | what it does |
 | 2 | `task` | `app/kernel/kernel.h:105` | builder: parameter of Is_Focused_Task |
 | 2 | `order` | `app/kernel/kernel.h:110` | what it does |
-| 2 | `StartupTickCount` | `app/main/main.cpp:16` | builder: WinMain's GetTickCount at start-up (C28: main.obj's .bss in the client); was Unknown_BDBE4C (in version.cpp) |
-| 2 | `InException` | `app/main/main.cpp:17` | builder: set once by Application_Exception_Callback; was Unknown_BDBE50 |
+| 2 | `StartupTickCount` | `app/main/main.cpp:16` | builder: provisional, WinMain's GetTickCount at start-up (C28: main.obj's .bss in the client); was Unknown_BDBE4C (in version.cpp) |
+| 2 | `InException` | `app/main/main.cpp:17` | builder: provisional, order-fit (bssorder): set once by Application_Exception_Callback; was Unknown_BDBE50 |
 | 2 | `active` | `app/main/main.cpp:37` | builder: parameter of Unknown_445420 |
 | 2 | `main.h` | `app/main/main.h:4` | builder: named after main.cpp, the file that defines these |
 | 2 | `Exceptions_Enabled` | `app/main/main.h:9` | builder; was Unknown_429D00 |
@@ -25235,10 +25233,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/main/main_client.cpp:371` | builder |
 | 2 | `size` | `app/main/main_client.cpp:371` | builder |
 | 2 | `result` | `app/main/main_client.cpp:374` | builder |
-| 2 | `GlobalRandom` | `app/main/unknown_4441e0.cpp:5` | builder: provisional (the header's note); was TheRandom, Unknown_BDBB84 |
-| 2 | `ClientRandom` | `app/main/unknown_4441e0.cpp:6` | builder: provisional (the header's note); was Unknown_BDADC8 |
-| 2 | `GlobalRandom` | `app/main/unknown_4441e0.h:9` | builder: provisional, the general generator (80 readers); bssorder.py: gives the client's .bss order of unknown_4441e0.obj (0xBDADC8, 0xBDB1B8, 0xBDB1C0, this 0xBDBB84: S 3520, slot 4224); was TheRandom, Unknown_BDBB84 |
-| 2 | `ClientRandom` | `app/main/unknown_4441e0.h:10` | builder: provisional, the sound picks' and ship animations' generator; bssorder.py: gives the client's .bss order; was Unknown_BDADC8 |
+| 2 | `GlobalRandom` | `app/main/unknown_4441e0.cpp:5` | builder: provisional, order-fit (bssorder) (the header's note); was TheRandom, Unknown_BDBB84 |
+| 2 | `ClientRandom` | `app/main/unknown_4441e0.cpp:6` | builder: provisional, order-fit (bssorder) (the header's note); was Unknown_BDADC8 |
+| 2 | `GlobalRandom` | `app/main/unknown_4441e0.h:9` | builder: provisional, order-fit (bssorder): the general generator (80 readers); unknown_4441e0.obj's client .bss order 0xBDADC8, 0xBDB1B8, 0xBDB1C0, this 0xBDBB84; was TheRandom, Unknown_BDBB84 |
+| 2 | `ClientRandom` | `app/main/unknown_4441e0.h:10` | builder: provisional, order-fit (bssorder): the sound picks' and ship animations' generator; was Unknown_BDADC8 |
+| 2 | `Time_String` | `app/main/version.cpp:32` | builder: Get_Build_Time's buffer; was Unknown_BDBE90 |
+| 2 | `Date_String` | `app/main/version.cpp:33` | builder: Get_Build_Date's buffer; was Unknown_BDBF10 |
+| 2 | `User_String` | `app/main/version.cpp:34` | builder: Get_Build_User's buffer; was Unknown_BDBF90 |
 | 2 | `Time_String` | `app/main/version.cpp:40` | builder: Get_Build_Time's buffer; bssorder.py: gives the client's .bss order of version.obj; was Unknown_BDBE90 |
 | 2 | `Date_String` | `app/main/version.cpp:47` | builder: Get_Build_Date's buffer; bssorder.py: gives the client's .bss order; was Unknown_BDBF10 |
 | 2 | `User_String` | `app/main/version.cpp:54` | builder: Get_Build_User's buffer; bssorder.py: gives the client's .bss order; was Unknown_BDBF90 |
@@ -28736,7 +28737,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Check_Hardware` | `app/shared/landdmap.h:46` | keeps Enabled only on a Matrox (0x102B) with pixel shader 1.3 (0x4680D0; inlined in the ctor) |
 | 2 | `box` | `app/shared/landdmap.h:51` | builder: parameter of Unknown_468BE0 |
 | 2 | `points` | `app/shared/landdmap.h:51` | builder: parameter of Unknown_468BE0 |
-| 2 | `DisplacementMapLand` | `app/shared/landdmap.h:78` | builder: provisional (C27), bssorder.py: the name gives landdmap.obj's client .bss order ($S216 0xBDC0C0, consts 0xBDC0C8, it 0xBDC0D8; slot 40), a $S guard-number cause not ruled out; was TheDisplacementMapLand, Unknown_BDC0D8 |
+| 2 | `DisplacementMapLand` | `app/shared/landdmap.h:78` | builder: provisional (C27), order-fit (bssorder): landdmap.obj's client .bss order ($S216 0xBDC0C0, consts 0xBDC0C8, it 0xBDC0D8; slot 40), a $S guard-number cause not ruled out; was TheDisplacementMapLand, Unknown_BDC0D8 |
 | 2 | `filename` | `app/shared/lookup_table.cpp:35` | builder: parameter of LookupTableClass::Initialize |
 | 2 | `~LookupTableClass` | `app/shared/lookup_table.cpp:68` | dtor order |
 | 2 | `name` | `app/shared/lookup_table.cpp:72` | builder: parameter of LookupTableClass::Lookup |

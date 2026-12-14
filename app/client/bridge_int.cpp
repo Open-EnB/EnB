@@ -46,7 +46,7 @@ static BridgeTransitionStruct Transitions[BridgeInterface::NUM_VIEWS * BridgeInt
 
 static float HitScale = 4.0f;	// 0xB78D68: a hit's direction to the camera's offset  // NAME 1: what it is
 
-static Matrix3D BridgeSceneTransform(true);	// 0xBE5AA8: the bridge model's orientation in its scene (the identity: the initialiser 0x53AFA0; the constructor sets it)  // NAME 2 builder: the bridge model's transform in its scene; bssorder.py: the name gives bridge_int.obj's client .bss order (_PermStringInit 0xBE5AA0, it 0xBE5AA8); was BridgeTransform
+static Matrix3D BridgeSceneTransform(true);	// 0xBE5AA8: the bridge model's orientation in its scene (the identity: the initialiser 0x53AFA0; the constructor sets it)  // NAME 2 builder: provisional, order-fit (bssorder): the bridge model's transform in its scene (_PermStringInit 0xBE5AA0, it 0xBE5AA8); was BridgeTransform
 #include "shared/auxdata/aux_shake.h"	// T<float> numbered after BridgeSceneTransform, before <string>'s guard (CRT entry 212)
 
 

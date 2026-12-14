@@ -22,7 +22,7 @@ struct DbgStepStruct {			// NAME 3 agree qwen+sonnet: a step of the step log, 0x
 
 struct DbgStepLog { static std::stack<DbgStepStruct> Steps; }; std::stack<DbgStepStruct> DbgStepLog::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1: a class static member; notes)  // NAME 3 agree qwen+sonnet [Steps]: Begin_Step pushes, End_Step pops  // NAME 1 neutral [DbgStepLog]: the holder of the class static member, its name not known; was DbgStepDeque
 static bool Timing = true;					// 0xB761D8  // NAME 3 agree qwen+sonnet: End_Step prints the milliseconds
-static int Nesting;					// 0xBE59C4, cleared by Unknown_509E70  // NAME 2 builder: provisional, the debug steps' nesting depth, cleared by Unknown_509E70; bssorder.py: the name gives dbgmgr.obj's client .bss order (Steps 0xBE5990, $S6 0xBE59C0, it 0xBE59C4); was Step_Depth, Unknown_BE59C4
+static int Nesting;					// 0xBE59C4, cleared by Unknown_509E70  // NAME 2 builder: provisional, order-fit (bssorder): the debug steps' nesting depth, cleared by Unknown_509E70 (Steps 0xBE5990, $S6 0xBE59C0, it 0xBE59C4); was Step_Depth, Unknown_BE59C4
 
 void Unknown_509C10(DebugType type, const char *message)	// NAME 1 [Unknown_509C10, type, message]: WWDebug's message handler
 {
