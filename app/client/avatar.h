@@ -18,7 +18,7 @@ class EnvironmentMapManagerClass;
 class NLPClass;
 class MeshClass;
 
-// 0x784700's Value reads: inline (no client copy); with 0x784700's case members the inline budget it
+// 0x784700's Value reads: inline (no client copy); with 0x784700's case members the inline budget it	// device (D302): budget-other, holds 0x784700 (G1 2026-12-13: block->Value at the six reads res 63)
 // spends is what leaves the inlined 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line there
 inline unsigned char Unknown_Block_Value(const Unknown_ChatBlockStruct *block) { return block->Value; }	// NAME 1 [block]: neutral (D10)
 

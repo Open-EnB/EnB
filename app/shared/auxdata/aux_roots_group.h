@@ -46,7 +46,7 @@ public:
 	DeltaString FormationName;	// +0x454  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<FormationState> Formation;	// +0x4DC  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> Position;	// +0x564  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaGroupMember> Members;	// +0x5EC  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaGroupMember> Members;	// +0x5EC  // NAME 5 string: the aux tree's field name
 };
 
 #endif //__AUX_ROOTS_GROUP_H  // PLACEMENT: provisional (D137): D307, no path string pins it

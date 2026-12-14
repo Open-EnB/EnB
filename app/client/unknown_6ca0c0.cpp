@@ -37,7 +37,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	// Unknown270 is the effect clock (ms), Unknown274[0] its value at the last step. Unknown274[2], [3], [4], [5], [10]
 	// are per-effect elapsed times, [7] is 1 on an effect's first step, [11] the STAY wait. Unknown254[k] = 2 marks a
-	// property changed (0 the shake offset, 1 the color, 2 the rotation (Unknown2F4[1]), 3 the alpha, 4 the scale (Unknown2F4[0]), 5 the spacing).
+	// property changed (0 the shake offset, 1 the color, 2 the rotation (ScaleRotationAlpha[1]), 3 the alpha, 4 the scale (ScaleRotationAlpha[0]), 5 the spacing).
 	// IsComplete is 'complete' (Is_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
 	int now = style->Unknown270;
 	int delta = now - style->Unknown274[0];
@@ -52,7 +52,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		if (style->Unknown274[7] == 1) {
 			style->Unknown274[3] = 0;
 		}
-		style->Unknown2F4[0] = (float)sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f) * effect->Intensity + 1.0f;
+		style->ScaleRotationAlpha[0] = (float)sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f) * effect->Intensity + 1.0f;
 		style->Unknown254[4] = 2;
 		style->IsComplete = true;
 		style->Unknown4C5 = false;
@@ -80,12 +80,12 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_ROTATE: {
 		if (style->Unknown274[7] == 1) {
-			style->Unknown2F4[1] = -1.0f;
+			style->ScaleRotationAlpha[1] = -1.0f;
 			style->Unknown274[2] = 0;
 		}
 		float angle = (float)style->Unknown274[2] * effect->Speed * 0.0062831f;
 		if (effect->Initial == effect->Intensity) {
-			style->Unknown2F4[1] = (float)-cos(angle);
+			style->ScaleRotationAlpha[1] = (float)-cos(angle);
 			style->IsComplete = true;
 		} else {
 			if (angle > 1.5707963f) {
@@ -93,9 +93,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				style->IsComplete = true;
 			}
 			if (effect->Initial < effect->Intensity) {
-				style->Unknown2F4[1] = (float)-sin(angle);
+				style->ScaleRotationAlpha[1] = (float)-sin(angle);
 			} else {
-				style->Unknown2F4[1] = (float)-cos(angle);
+				style->ScaleRotationAlpha[1] = (float)-cos(angle);
 			}
 		}
 		style->Unknown254[2] = 2;
@@ -309,23 +309,23 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		float rate = effect->Speed / 500.0f;	// NAME 2 builder
 		const bool approach_target = effect->Initial < 0.0f;	// NAME 2 builder: a negative initial scale selects Approach
 		if (approach_target) {
-			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], effect->Intensity, (float)delta * rate);
+			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], effect->Intensity, (float)delta * rate);
 		} else {
 			const bool growing = effect->Initial < effect->Intensity;	// NAME 2 builder: initial scale is below the target
 			if (growing) {
-				style->Unknown2F4[0] = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[5] + effect->Initial);
+				style->ScaleRotationAlpha[0] = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[5] + effect->Initial);
 
 
 
 			} else if (effect->Initial > effect->Intensity) {
-				style->Unknown2F4[0] = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[5]);
+				style->ScaleRotationAlpha[0] = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[5]);
 
 
 
 			}
 			style->Unknown274[5] += delta;
 		}
-		const bool at_target = style->Unknown2F4[0] == effect->Intensity;	// NAME 2 builder: current scale has reached the target
+		const bool at_target = style->ScaleRotationAlpha[0] == effect->Intensity;	// NAME 2 builder: current scale has reached the target
 		if (at_target) {
 			style->IsComplete = true;
 		}
@@ -527,9 +527,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 	case FONT_EFFECT_REVERT: {
 		// the scale, alpha and rotation back to 1, 1, -1 unless another effect drives them; the position back
 		float step = (float)delta * effect->Speed * 0.001f;
-		const int restore_scale = style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
+		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
-			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], 1.0f, step);
+			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);
 			style->Unknown4C5 = false;
 		}
 		const int restore_alpha = style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
@@ -537,9 +537,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		const int restore_rotation = style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
+		const int restore_rotation = style->Unknown254[2] == 0 && style->ScaleRotationAlpha[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
 		if (restore_rotation) {
-			style->Unknown2F4[1] = Approach(style->Unknown2F4[1], -1.0f, step);
+			style->ScaleRotationAlpha[1] = Approach(style->ScaleRotationAlpha[1], -1.0f, step);
 			style->Unknown4C5 = false;
 		}
 		const int restore_line_y = style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y;	// NAME 2 builder: the current line returns to its original Y
@@ -565,9 +565,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 	case FONT_EFFECT_SCROLL_REVERT: {
 		// as REVERT, the vertical position only
 		float step = (float)delta * effect->Speed * 0.001f;
-		const int restore_scale = style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
+		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
-			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], 1.0f, step);
+			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);
 			style->Unknown4C5 = false;
 		}
 		const int restore_alpha = style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
@@ -575,9 +575,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		const int restore_rotation = style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
+		const int restore_rotation = style->Unknown254[2] == 0 && style->ScaleRotationAlpha[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
 		if (restore_rotation) {
-			style->Unknown2F4[1] = Approach(style->Unknown2F4[1], -1.0f, step);
+			style->ScaleRotationAlpha[1] = Approach(style->ScaleRotationAlpha[1], -1.0f, step);
 			style->Unknown4C5 = false;
 		}
 		const int restore_line_y = style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y;	// NAME 2 builder: the current line returns to its original Y
@@ -691,7 +691,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 					style->TextRect[3] = style->TextHeight = style->Font->Get_Height();
 				}
 			} else {
-				style->Unknown2F4[1] = -1.0f;
+				style->ScaleRotationAlpha[1] = -1.0f;
 				style->Unknown270 -= limit;
 				style->Unknown274[0] -= limit;
 				style->Unknown440++;
@@ -947,7 +947,7 @@ void FontSys::Unknown_6CDAB0(EffectsInfo *effect)	// NAME 1 neutral [effect 2]: 
 	}
 	switch (effect->EffectType) {
 		case 3:		// ROTATE
-			Unknown2F4[1] = -1.0f;
+			ScaleRotationAlpha[1] = -1.0f;
 			break;
 		case 7:		// SCROLL
 			Position.X = Info.Offset.X * 640.0f;
@@ -958,7 +958,7 @@ void FontSys::Unknown_6CDAB0(EffectsInfo *effect)	// NAME 1 neutral [effect 2]: 
 			Unknown274[4] = 0;
 			break;
 		case 9:		// SCALE
-			Unknown2F4[0] = effect->Initial;
+			ScaleRotationAlpha[0] = effect->Initial;
 			Unknown274[5] = 0;
 			break;
 		case 5:		// RANDLETTER
@@ -1030,8 +1030,8 @@ void FontSys::Change_Text(const char *text, int unknown)	// NAME 2 builder [text
 		if ((Effects[2][0] == NULL && Effects[2][1] == NULL && Effects[2][2] == NULL) || unknown == 1) {
 			if (unknown == 1) {
 				Unknown444 = 0;
-				Unknown2F4[0] = 1.0f;
-				Unknown2F4[1] = -1.0f;
+				ScaleRotationAlpha[0] = 1.0f;
+				ScaleRotationAlpha[1] = -1.0f;
 				Unknown488[0] = 0;
 				Unknown488[1] = 0;
 				Unknown488[2] = 0;
@@ -1222,7 +1222,7 @@ void FontSys::Set_Has_Focus(bool on)
 **	4 -> 3 of 110; 107 of 110 regions 0/0 raw exact, unwind map and all 4 jump tables equal):
 **	dropped six invented locals/references (top-level alpha, scale, rotation references, RANDLETTER's source
 **	reference, GLOW's z reference, and SCROLL LEFT's box_width local): without rotation's alias-store barrier
-**	Unknown2F4[1] = -1.0f lets VC6 hoist Unknown440's load above it at 0x6CC40B (r109 2 -> 0), paired with
+**	ScaleRotationAlpha[1] = -1.0f lets VC6 hoist Unknown440's load above it at 0x6CC40B (r109 2 -> 0), paired with
 **	FontSys::Get_Effect_Phase() in STAY (matching Unknown_6D60C0 and Update_Text) to keep STRETCH's Append_Ellipsis
 **	Store_Length out of line at 0x6CBF92; without box_width VC6 CSEs (float)box across width > (float)box and
 **	width + (float)box, restoring [esp+0x18] + [esp+0x1c] at 0x6CAED6 (r63 raw 2 -> 0); CYCLE's mid restored to

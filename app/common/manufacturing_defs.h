@@ -19,7 +19,7 @@
 #ifndef MANUFACTURING_DEFS_H  // NAME 2 d24 [manufacturing_defs.h]: header name assumed from the client's manufacturing_defs.cpp
 #define MANUFACTURING_DEFS_H
 
-// NAME 1: the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type_Name 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0)
+// NAME 1: the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0)
 enum MfgSubCategoryEnum	// vtable 0xB0122C, 4 bytes  // NAME 5 thunk confirmed: 4 of 15 contained slots (5 names tried; MFG_SUBCATEGORY_*); was UnknownB0122CEnum
 {
 	MFG_SUBCATEGORY_NONE = -1,	// NAME 2 builder: 'None' of 0xBAEDD0
@@ -65,7 +65,7 @@ enum MfgSubCategoryEnum	// vtable 0xB0122C, 4 bytes  // NAME 5 thunk confirmed: 
 	MFG_SUBCATEGORY_REFINED_GASES = 210,	// NAME 2 builder: 'Refined Gases' of 0xBAEDD0
 	MFG_SUBCATEGORY_REFINED_ENGINE_CORE_METALS = 211	// NAME 2 builder: 'Refined Engine COre Mtls' of 0xBAEDD0
 };
-// NAME 1: the value type of the leaf vtable 0xB0133C (its KVPair's Get_Type_Name 0x708AE0 says 'int'; no name in Net-7 or C#): a formula's difficulty (names 0xBAEF8C)
+// NAME 1: the value type of the leaf vtable 0xB0133C (its KVPair's Get_Type 0x708AE0 says 'int'; no name in Net-7 or C#): a formula's difficulty (names 0xBAEF8C)
 enum ManufacturingDifficultyEnum	// vtable 0xB0133C, 4 bytes  // NAME 5 thunk confirmed: 3 of 14 contained slots (MANUFACTURING_DIFFICULTY_*); was UnknownB0133CEnum
 {
 	MANUFACTURING_DIFFICULTY_INVALID = 0,	// NAME 5 assert: the FAIL_IF of 0x846160, 'Invalid' of 0xBAEF8C
@@ -77,7 +77,7 @@ enum ManufacturingDifficultyEnum	// vtable 0xB0133C, 4 bytes  // NAME 5 thunk co
 	MANUFACTURING_DIFFICULTY_IMPOSSIBLE,	// NAME 2 builder: 'Impossible' of 0xBAEF8C
 	NUM_MANUFACTURING_DIFFICULTY	// NAME 5 assert: the FAIL_IF of 0x846160 (7)
 };
-// NAME 1: the value type of the leaf vtable 0xB01394 (its KVPair's Get_Type_Name 0x708970 says 'int'; no name in Net-7 or C#): an attempt's validity (names 0xBAEF44)
+// NAME 1: the value type of the leaf vtable 0xB01394 (its KVPair's Get_Type 0x708970 says 'int'; no name in Net-7 or C#): an attempt's validity (names 0xBAEF44)
 enum ManufacturingValidityEnum	// vtable 0xB01394, 4 bytes  // NAME 5 thunk confirmed: 5 of 19 contained slots, the search's best of 5.3e7 names (5e-8; MANUFACTURING_VALIDITY_*); was UnknownB01394Enum
 {
 	MANUFACTURING_VALIDITY_START = 0,	// NAME 5 assert: the FAIL_IF of 0x846090
@@ -101,7 +101,7 @@ enum ManufacturingValidityEnum	// vtable 0xB01394, 4 bytes  // NAME 5 thunk conf
 	MANUFACTURING_VALIDITY_ATTEMPT_CRITICAL_SUCCESS,	// NAME 2 builder: 'AttemptCriticalSuccess' of 0xBAEF44
 	MANUFACTURING_VALIDITY_COUNT	// NAME 5 assert: the FAIL_IF of 0x846090 (18; it lets 18 through)
 };
-// NAME 1: the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type_Name 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30)
+// NAME 1: the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30)
 // (the client's FAIL_IF 'mode < MODE_NONE || mode > MODE_DISMANTLE')
 enum ManufacturingModeEnum	// vtable 0xB013EC, 4 bytes  // NAME 5 thunk confirmed: 5 of 18 contained slots, the search's best of 5.3e7 names (2e-7; the lab's mode); was UnknownB013ECEnum
 {

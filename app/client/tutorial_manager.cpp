@@ -25,13 +25,13 @@
 
 TutorialManagerClass *TutorialManagerClass::TheTutorialManager;
 
-TutorialLineStruct::TutorialLineStruct(const char *speech, const char *text, bool skip_blend)	// NAME 2 builder [speech 2, text 2, skip_blend 2]
+TutorialActionClass::TutorialActionClass(const char *speech, const char *text, bool skip_blend)	// NAME 2 builder [speech 2, text 2, skip_blend 2]
 {
 	Speech = nstrdup(speech);
 	Text = nstrdup(text);
 	SkipBlend = skip_blend;
 }
-TutorialLineStruct::~TutorialLineStruct()	// NAME 2 builder
+TutorialActionClass::~TutorialActionClass()	// NAME 2 builder
 {
 	delete [] Speech;
 	delete [] Text;
@@ -46,16 +46,16 @@ TutorialInfoClass::~TutorialInfoClass()
 {
 	delete [] Name;
 	Name = 0;
-	for (std::vector<TutorialLineStruct *>::iterator i = Lines.begin(); i != Lines.end(); ++i) {	// NAME 2 builder
+	for (std::vector<TutorialActionClass *>::iterator i = Lines.begin(); i != Lines.end(); ++i) {	// NAME 2 builder
 		delete *i;
 	}
 	Lines.clear();
 }
 void TutorialInfoClass::Add_Line(const char *speech, const char *text, bool skip_blend)	// NAME 2 builder [speech 2, text 2, skip_blend 2]
 {
-	Lines.push_back(new TutorialLineStruct(speech, text, skip_blend));
+	Lines.push_back(new TutorialActionClass(speech, text, skip_blend));
 }
-TutorialLineStruct *TutorialInfoClass::Get_Line(int index)	// NAME 2 builder [index 2]
+TutorialActionClass *TutorialInfoClass::Get_Line(int index)	// NAME 2 builder [index 2]
 {
 	if (index < (int)Lines.size()) {
 		return Lines[index];
@@ -233,12 +233,12 @@ TutorialInfoClass *TutorialManagerClass::Find(const char *name)	// NAME 2 builde
 	return (*i).second;
 }
 
-TutorialLineStruct *TutorialManagerClass::Get_Next_Line()
+TutorialActionClass *TutorialManagerClass::Get_Next_Line()
 {
 	if (CurrentStep == 0) {
 		return 0;
 	}
-	TutorialLineStruct *line = CurrentStep->Get_Line(CurrentLine);
+	TutorialActionClass *line = CurrentStep->Get_Line(CurrentLine);  // NAME 2 builder
 	if (line != 0) {
 		CurrentLine++;
 	} else {
@@ -431,7 +431,7 @@ void TutorialManagerClass::Reload()
 **	Reconstruction notes
 **
 **	client.exe 0x6AC280-0x6AD7B0 (then the table's and the list's instances to about 0x6AEE60):
-**	TutorialLineStruct's ctor/dtor 0x6AC180 / 0x6AC1C0, TutorialInfoClass's ctor 0x6AC200,
+**	TutorialActionClass's ctor/dtor 0x6AC180 / 0x6AC1C0, TutorialInfoClass's ctor 0x6AC200,
 **	destructor 0x6AC280, Add_Line 0x6AC340 and Get_Line 0x6AC5C0 (both without a
 **	caller, inlined where used), the manager's constructor 0x6AC600 (the table built as Steps(100)), the
 **	destructor 0x6ACD10, Set_Instance 0x6ACF30 (0xBE66C8), Set_Tutorial 0x6ACF50, Stop_Tutorial 0x6AD080,

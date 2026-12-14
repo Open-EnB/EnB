@@ -21,7 +21,7 @@
 #include "ui_group.h"
 #include "ui_buff.h"
 #include <stdio.h>
-#include "..\..\wwaudio\Sound3D.h"	// Sound3DClass::_UnknownDopplerFlag (0xC404F8): 0x514480 copies 'Doppler_Enabled' to it
+#include "..\..\wwaudio\Sound3D.h"	// Sound3DClass::_DopplerEnabled (0xC404F8): 0x514480 copies 'Doppler_Enabled' to it
 #include "enbscene.h"	// the +0x10C scene (0x75ECF0, 0xF4 bytes)
 #include "ui_starmap.h"	// StarmapInterface, the PDA's +0xA8 object (0x512A00 calls its Get_Starmap_PIP)
 #include "..\shared\auth_product.h"
@@ -1228,8 +1228,8 @@ void MainViewClass::Unknown_510440()
 // 0x510D40, the sea's tint over the whole screen in the colour arg (0x50CF70 passes +0x16C), no texture
 void MainViewClass::Render_Sea_Tint(Vector3 &arg)
 {
-	Matrix4 view, proj;	// NAME 3 agree qwen+sonnet [view]
-	Matrix4 identity(true);
+	Matrix4x4 view, proj;	// NAME 2 builder [view 3 agree, proj 2]: view agreed by qwen+sonnet
+	Matrix4x4 identity(true);	// NAME 2 builder
 	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 	DX8Wrapper::Get_Transform(D3DTS_PROJECTION, proj);
 	ShaderClass shader = ShaderClass::_PresetAdditiveSolidShader;
@@ -1989,7 +1989,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	SeaColor.Y = ini.Get_Float("GENERAL", "SEACOLORG", 1.0f);
 	SeaColor.Z = ini.Get_Float("GENERAL", "SEACOLORB", 1.0f);
 	std::vector<std::string> names;
-	std::vector<LandDecorationStruct> decorations;
+	std::vector<DecorationInfoStruct> decorations;  // NAME 2 builder
 	sprintf(filename, "land%04d.dcb", sector);
 	Land->Load_Decorations(names, decorations, filename);
 	if (names.size() != 0 && decorations.size() != 0) {
@@ -2313,7 +2313,7 @@ void MainViewClass::Unknown_514480()
 		GraphicsTextureSize = texture_size;
 		GraphicsChanged = true;
 	}
-	Sound3DClass::_UnknownDopplerFlag = OptionManagerClass::Instance->Get_Bool("Doppler_Enabled");
+	Sound3DClass::_DopplerEnabled = OptionManagerClass::Instance->Get_Bool("Doppler_Enabled");
 }
 
 // 0x5146A0: reloads the Graphics_* options, marks both flags dirty and applies them

@@ -6,55 +6,55 @@
 #include <windows.h>
 #include "shared\duration.h"
 #include "sclient.h"
-#include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950)
+#include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950); PLACEMENT: provisional (D137): by emission order alone, the client's include list would settle it
 #include "fontmanager.h"	// FontSys: ui_line_display.h's text objects
 #include "co_data.h"
 #include "co_subtypes.h"
 #include "..\packets\pk_player_object_relationship.h"
 #include "..\packets\pk_sub_parts.h"
 #include "..\packets\pkclickindicator.h"
-#include "..\packets\pkclientavatar.h"
-#include "..\packets\pkclientship.h"
+#include "..\packets\pkavatar.h"
+#include "..\packets\pkship.h"
 #include "..\packets\pkconfirmedaction.h"
-#include "..\packets\pkcreateattachment.h"
+#include "..\packets\pkattachment.h"
 #include "..\packets\pkdialog.h"
 #include "..\packets\pkgalaxymap.h"
 #include "..\packets\pkgroup.h"
-#include "..\packets\pkguildranknamesrequestclient.h"
+#include "..\packets\pkguild.h"
 #include "..\packets\pkhullupgrade.h"
 #include "..\packets\pkincapacitancerequest.h"
-#include "..\packets\pkinitrenderstate.h"
+#include "..\packets\pkrenderstate.h"
 #include "..\packets\pkjoblist.h"
 #include "..\shared\auth_product.h"
 #include "..\packets\pk_classes.h"
-#include "..\packets\pkmessageline.h"
+#include "..\packets\pkmsgline.h"
 #include "..\packets\pkloothulkpermission.h"
 #include "..\packets\pkloungenpc.h"
 #include "..\packets\pkmanufactureitemcatagorypacket.h"
-#include "..\packets\pkmessagestring.h"
-#include "..\packets\pkmessagetime.h"
+#include "..\packets\pkmsgstring.h"
+#include "..\packets\pkmsgtime.h"
 #include "..\packets\pkmodechange.h"
 #include "..\packets\pknavdelete.h"
 #include "..\packets\pknotelist.h"
 #include "..\packets\pkopeninterface.h"
-#include "..\packets\pknamedecal.h"
-#include "..\packets\pkpointeffect.h"
+#include "..\packets\pkdecal.h"
+#include "..\packets\pkeffect.h"
 #include "..\packets\pkreferralpointsavailable.h"
 #include "..\packets\pkremove.h"
-#include "..\packets\pkserverhandoff.h"
-#include "..\packets\pkserverparameters.h"
+#include "..\packets\pkhandoff.h"
+#include "..\packets\pksrvparameters.h"
 #include "..\packets\pksetclienttype.h"
-#include "..\packets\pkrequesttarget.h"
+#include "..\packets\pktarget.h"
 #include "..\packets\pksetzband.h"
 #include "..\packets\pksoundcommand.h"
-#include "..\packets\pkunknown_877640.h"
+#include "..\packets\pkavatardesc.h"
 #include "..\packets\pkspline.h"
-#include "..\packets\pkstarbasetow.h"
+#include "..\packets\pksbase.h"
 #include "..\packets\pktalktreeaction.h"
-#include "..\packets\pktriggeremote.h"
+#include "..\packets\pkemote.h"
 #include "..\packets\pkverbrequest.h"
 #include "..\packets\pkwarpindex.h"
-#include "..\packets\pkrequesttime.h"
+#include "..\packets\pktime.h"
 #include "wwmath.h"
 #include "shared/auxdata/aux_roots_player.h"
 #include "shared/auxdata/linearbu.h"
@@ -148,7 +148,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 	return(true);
 }
 
-#include "..\packets\pkstarbase_avatar_change.h"
+#include "..\packets\pksbaseavatar.h"
 #include "..\packets\pkrecustomize.h"
 #include "sbaseview.h"		// the starbase view and the interfaces it holds (moved out of this file)
 #include "ui_ship_cust.h"	// its +0x1A0, StarbaseShipCustomizeInterface
@@ -156,11 +156,11 @@ bool StartPacketClass::Process_Packet(void *instance)
 
 
 #include "..\shared\message.h"	// Message_Error 0x4BC260 (g_assert.h's reporter)
-// SpaceClientClass +0x12C4's elements: the player-variable aux data roots (an UnknownSendRootClass, 0xADC bytes, made
-// in 0x7518A0), declared as far as PLAYER_VAR_AUX_DATA 28 calls them
-class SClientUnknown12C4Class : public UnknownSendRootClass  // NAME 1 neutral: D10
-{
-};
+// SpaceClientClass +0x12C4's elements are AuxDataClass pointers (the player-variable aux data roots, 0xADC bytes,
+// made in 0x7518A0); PLAYER_VAR_AUX_DATA 28 decodes into them
+
+
+
 inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }  // NAME 1 [Unknown_Set_Colorization, object, regions]: sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one)
 
 
@@ -300,7 +300,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 #include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): CLIENT_CHAT_EVENT 165 calls 0x81BF40 on 'guild'
 #include "ui_group.h"		// UIGroupClass (CLIENT_CHAT_EVENT 165)
 #include "..\packets\pkfindmember.h"
-#include "..\packets\pkmessagechatstream.h"
+#include "..\packets\pkmsgchatstream.h"
 #include "..\packets\pktrade.h"
 #include "ui_groupopt.h"	// GroupOptionsInterface (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's FindMembersInterface (its 0x59A400 while it is active)
 
@@ -715,7 +715,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		}
 		binary->Set_Target_Object_ID(0);
 		EffectClass *target = sclient->Get_Effect(TargetGameID);
-		Vector3 position = target->Unknown_08(Vector3(binary->SourcePosition));
+		Vector3 position = target->Get_Closest_Position(Vector3(binary->SourcePosition));  // NAME 2 builder
 		BinaryEffectClass *target_binary = target->As_Binary_Effect();
 		if (Unknown34 != 0 && target_binary) {
 			Vector3 other = target_binary->TargetPosition; position = position * 0.5f + other * 0.5f;

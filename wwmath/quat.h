@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -197,14 +197,14 @@ void __cdecl Slerp(Quaternion& result, const Quaternion & a,const Quaternion & b
 void __cdecl Fast_Slerp(Quaternion& result, const Quaternion & a,const Quaternion & b,float t);
 
 // Convert a rotation matrix into a quaternion
-Quaternion Build_Quaternion(const Matrix3 & matrix);
+Quaternion Build_Quaternion(const Matrix3x3 & matrix);
 Quaternion Build_Quaternion(const Matrix3D & matrix);
-Quaternion Build_Quaternion(const Matrix4 & matrix);
+Quaternion Build_Quaternion(const Matrix4x4 & matrix);
 
 // Convert a quaternion into a rotation matrix
-Matrix3	Build_Matrix3(const Quaternion & quat);
+Matrix3x3	Build_Matrix3(const Quaternion & quat);
 Matrix3D Build_Matrix3D(const Quaternion & quat);
-Matrix4  Build_Matrix4(const Quaternion & quat);
+Matrix4x4  Build_Matrix4(const Quaternion & quat);
 
 
 // Some values can be cached if you are performing multiple slerps
@@ -294,3 +294,11 @@ WWINLINE Quaternion & Quaternion::operator = (const Quaternion & source)
 
 
 
+
+// Earth & Beyond client (reconstruction): changes to Renegade's quat.h
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

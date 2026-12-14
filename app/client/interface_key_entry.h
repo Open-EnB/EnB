@@ -21,9 +21,9 @@ class RefCountClass;
 class InterfaceMemberClass;
 
 // What InterfaceKeyListClass's list holds (0x14 bytes, 0x721E60 makes it with 0x721C70): a key event and its data
-struct InterfaceKeyEntryStruct  // NAME 1: neutral (D10)
-{
-	InterfaceKeyEntryStruct(const KernelEventClass &event, int data);	// 0x721C70  // NAME 2 builder [event 2 builder, data 1 neutral: the handler id Add passes]
+class KeyInfo  // NAME 5 thunk A: binary.md 5.11
+{ public:
+	KeyInfo(const KernelEventClass &event, int data);	// 0x721C70  // NAME 2 builder [event 2 builder, data 1 neutral: the handler id Add passes]
 	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *iface);	// 0x721CC0: its key pushed on the dispatcher  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, iface 1 neutral]; was Unknown_721CC0: what 0x721F40 passes
 	void Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *iface);							// 0x721CF0: its key removed from the dispatcher	// NAME 3 agree qwen+sonnet [dispatcher 1 neutral, iface 1 neutral]; was Unknown_721CF0
 

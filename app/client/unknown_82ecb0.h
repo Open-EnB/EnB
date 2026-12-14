@@ -19,15 +19,15 @@ RenderObjClass *Unknown_82F090(IntersectionClass *inter, float screen_x, float s
 
 // (one declaration of the type and its converters, unknown_82ecb0.cpp's; aux_roots_types.h held it: its delta_template.h
 // reaches permstr.h and <string>, whose initialisers the client's unknown_82ecb0 object lacks)
-// NAME 5: the client's Get_Type_Name string 'WW3DLightAttenuationType' (KVPair vtable 0xB01B78, 0x708520 inline), leaf vtable 0xB0100C
-enum WW3DLightAttenuationType	// vtable 0xB0100C, 4 bytes
+// NAME 5: the client's Get_Type string 'WW3DLightAttenuationType' (KVPair vtable 0xB01B78, 0x708520 inline), leaf vtable 0xB0100C
+enum WW3DLightAttenuationType	// vtable 0xB0100C, 4 bytes  // PLACEMENT: provisional (D137): retail's object has no _PermStringInit or <string> initialiser, so not an aux header's; its own header's name would place it
 {
 	LIGHT_ATTENUATION_NONE = 0,	// NAME 2 builder: 'None' of 0xBA89C8
 	LIGHT_ATTENUATION_3DSMAX,	// NAME 2 builder: '3DSMAX' of 0xBA89C8
 	LIGHT_ATTENUATION_OPENGL_SIMPLE,	// NAME 2 builder: 'OpenGLSimple' of 0xBA89C8
 	LIGHT_ATTENUATION_OPENGL_FULL	// NAME 2 builder: 'OpenGLFull' of 0xBA89C8
 };
-inline const char *Type_Name(WW3DLightAttenuationType) { return "WW3DLightAttenuationType"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(WW3DLightAttenuationType) { return "WW3DLightAttenuationType"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 bool String_To_Value(const char *text, WW3DLightAttenuationType *value);	// 0x82F180	// NAME 2 builder [text 2, value 2]: the aux value types' converter family (strconv_lib.h); not testable in the thunk order
 char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value);	// 0x82F1D0	// NAME 2 builder [buf 2, size 2, value 2]: the converter family (strconv_lib.h); not testable in the thunk order
 

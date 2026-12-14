@@ -86,9 +86,9 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 	Unknown250 = 2;
 	Unknown410 = 0;
 	Unknown444 = 0;
-	Unknown2F4[0] = 1.0f;
-	Unknown2F4[1] = -1.0f;
-	Unknown2F4[2] = 1.0f;
+	ScaleRotationAlpha[0] = 1.0f;
+	ScaleRotationAlpha[1] = -1.0f;
+	ScaleRotationAlpha[2] = 1.0f;
 	Unknown448 = 0;
 	Unknown454 = 0.0f;
 	ScrollDistance = 0;
@@ -480,7 +480,7 @@ void FontSys::Update_Text(int unknown)
 			}
 		}
 		for (i = 0; i < 4; i++) {
-			if (Is_Mouse_Over() && Unknown2F4[2] >= 0.5f) {
+			if (Is_Mouse_Over() && ScaleRotationAlpha[2] >= 0.5f) {
 				Update_Effect(Effects[3][i]);
 			}
 			if (Unknown_6CD6F0()) {
@@ -569,8 +569,8 @@ void FontSys::Update_Text(int unknown)
 	color[1] = Approach(color[1], target[1], 1.0f);
 	float blue = Approach(color[2], target[2], 1.0f); int pass = Unknown444; color[2] = blue;	// NAME 2 builder [blue 2, pass 2]: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text
 	for (; pass >= 0; pass--) {
-		if (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));
-		else Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));
+		if (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], ScaleRotationAlpha[2]));
+		else Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], ScaleRotationAlpha[2]));
 		int done = 0;
 		for (int k = 0; k < strips; k++) {
 			float fheight = (float)height;
@@ -645,8 +645,8 @@ void FontSys::Update_Text(int unknown)
 
 				float va = vt * strip_v + v0;
 				float v_size = ((float)rows / fheight) * strip_v;
-				float xs = (640.0f / (float)Width * Scale) * Unknown2F4[0];
-				float ys = (480.0f / (float)Height * Scale) * Unknown2F4[0];
+				float xs = (640.0f / (float)Width * Scale) * ScaleRotationAlpha[0];	// NAME 2 builder [xs 2, ys 2]: the cell's x / y scale
+				float ys = (480.0f / (float)Height * Scale) * ScaleRotationAlpha[0];
 				if (Unknown4DC > 1.0f) xs /= Unknown4DC;
 				if (Unknown4E0 > 1.0f) ys /= Unknown4E0;
 				float x = (float)qx * xs;
@@ -657,7 +657,7 @@ void FontSys::Update_Text(int unknown)
 
 				float v_low = v_size + va;
 				float v_high = va;
-				float lift = (Unknown2F4[1] + 1.0f) * h * 0.5f;
+				float lift = (ScaleRotationAlpha[1] + 1.0f) * h * 0.5f;	// NAME 2 builder [lift 2]: how far the cell's corners rise and fall (the rotation)
 				float y_high = y - lift;
 				float y_low = (y - h) + lift;
 				if (y_low > y_high) {
@@ -996,7 +996,7 @@ void FontSys::Unknown_6D88F0(int left, int top, int right, int bottom)
 void FontSys::Set_Height(float height)
 {
 	Unknown4C5 = false;
-	Unknown2F4[0] = height;
+	ScaleRotationAlpha[0] = height;
 }
 
 void FontSys::Set_Underline(bool on)

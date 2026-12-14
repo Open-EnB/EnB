@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -173,12 +173,12 @@ CollisionMath::Overlap_Test(const PlaneClass & plane,const OBBoxClass & box)
 	Vector3 local_normal;
 	Vector3 posfarpt;
 	Vector3 negfarpt;
-	Matrix3::Transpose_Rotate_Vector(box.Basis,plane.N,&local_normal);
+	Matrix3x3::Transpose_Rotate_Vector(box.Basis,plane.N,&local_normal);
 
 	get_far_extent(local_normal,box.Extent,&posfarpt);
 
 	// transform the two extreme box coordinates into world space
-	Matrix3::Rotate_Vector(box.Basis,posfarpt,&posfarpt);
+	Matrix3x3::Rotate_Vector(box.Basis,posfarpt,&posfarpt);
 	negfarpt = -posfarpt;
 	posfarpt += box.Center;
 	negfarpt += box.Center;
@@ -192,3 +192,8 @@ CollisionMath::Overlap_Test(const PlaneClass & plane,const OBBoxClass & box)
 	}
 	return BOTH;
 }
+
+// Earth & Beyond client (reconstruction): changes to Renegade's colmathplane.cpp
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

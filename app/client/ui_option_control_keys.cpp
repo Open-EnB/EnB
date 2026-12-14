@@ -297,7 +297,7 @@ bool OptionControlKeysInterface::Process_Input(int key)
 	if (keys_it != CurrentKeys.end()) {
 		EditKey = *keys_it;
 		if (EditKey) {
-			FontSys *font = ((RenderObjGadgetClass *)bttn)->Unknown34;	KeyPress->Set_Text(Create_Peek(font));	// NAME 1 [font]: what it holds
+			FontSys *font = ((RenderObjGadgetClass *)bttn)->FontStyle;	KeyPress->Set_Text(Create_Peek(font));	// NAME 1 [font]: what it holds
 			KeyPress->Enable(true);
 			return(true);
 		}
@@ -605,7 +605,7 @@ void OptionControlKeysInterface::Set_Key_Text(GadgetClass *bttn, const std::stri
 {
 	FAIL_IF(!bttn) return;
 
-	FontSys *font = ((RenderObjGadgetClass *)bttn)->Unknown34;
+	FontSys *font = ((RenderObjGadgetClass *)bttn)->FontStyle;	// NAME 2 builder [font 2]: the button's text
 	FAIL_IF(!font) return;
 
 

@@ -56,7 +56,7 @@ float Unknown_77B760(int first, int last)	// NAME 1 [Unknown_77B760, first, last
 {
 	int i = first;
 	while (true) {
-		if ((float)TheRandom(0, 1000) * 0.001f < 0.7f) {
+		if ((float)GlobalRandom(0, 1000) * 0.001f < 0.7f) {
 			return((float)i);
 		}
 		if (++i == last) {
@@ -343,7 +343,7 @@ void AvatarClass::Init_Appearance()
 {
 	Init_NLP();
 	int delay = PlayerNLP->Personality->Get_Fidget_Delay() / 2;
-	Unknown224 = TheRandom(0, delay);
+	Unknown224 = GlobalRandom(0, delay);
 	Build_Models();
 	if (Desc.Avatar_Type == 0) {
 		Set_Body_Morph(Desc.Body_Weight);
@@ -1630,11 +1630,11 @@ void AvatarClass::Play_Idle()
 			_snprintf(name, 0x20, "bored");
 			Unknown244 = 0;
 		} else {
-			_snprintf(name, 0x20, "bored%d", TheRandom(1, 4));
+			_snprintf(name, 0x20, "bored%d", GlobalRandom(1, 4));
 			Unknown244++;
 		}
 		Unknown22C = 0.0f;
-		Unknown224 = TheRandom(0, delay / 2);
+		Unknown224 = GlobalRandom(0, delay / 2);
 		Reset_Head_Look();
 	} else if (IsHeadMode) {
 		_snprintf(name, 0x20, "stand_still");
@@ -1854,20 +1854,20 @@ void AvatarClass::Set_Default_Face_Keys()
 	}
 	int count;
 	if (frames < step) {
-		count = TheRandom(0, 1);
+		count = GlobalRandom(0, 1);
 		step = frames;
 	} else {
-		int n = TheRandom(1, frames / step);
+		int n = GlobalRandom(1, frames / step);  // NAME 2 builder
 		count = (frames / 4 < n) ? frames / 4 : n;
 		step = frames / count;
 	}
 	int brow = Desc.Mood_Type * 5;
 	if (AnimState == 1) {
-		if (TheRandom(0, 1) == 1) {
+		if (GlobalRandom(0, 1) == 1) {
 			brow += 2;
 		}
 	} else {
-		if (TheRandom(0, 3) == 1) {
+		if (GlobalRandom(0, 3) == 1) {
 			brow += 2;
 		}
 	}
@@ -1875,7 +1875,7 @@ void AvatarClass::Set_Default_Face_Keys()
 	int i;
 	for (i = 0; i < count; i++) {
 		int at = i * step + 2;
-		int key = TheRandom(at, at - 7 + step);
+		int key = GlobalRandom(at, at - 7 + step);  // NAME 2 builder
 		HeadMorph->Insert_Morph_Key(1, key, brow);
 		HeadMorph->Insert_Morph_Key(1, key + 2, brow + 1);
 		HeadMorph->Insert_Morph_Key(1, key + 4, brow);
@@ -1886,9 +1886,9 @@ void AvatarClass::Set_Default_Face_Keys()
 	HeadMorph->Insert_Morph_Key(2, 0, 0);
 	for (i = 0; i < count; i++) {
 		int at2 = i * step;
-		int shut = TheRandom(0, 1) * 2 + 1;
-		int hold = TheRandom(2, step / 4);
-		int key = TheRandom(at2 + 1, at2 - hold - 4 + step);
+		int shut = GlobalRandom(0, 1) * 2 + 1;  // NAME 2 builder
+		int hold = GlobalRandom(2, step / 4);  // NAME 2 builder
+		int key = GlobalRandom(at2 + 1, at2 - hold - 4 + step);  // NAME 2 builder
 		HeadMorph->Insert_Morph_Key(2, key, 0);
 		HeadMorph->Insert_Morph_Key(2, key + 2, shut);
 		HeadMorph->Insert_Morph_Key(2, key + 2 + hold, shut);
@@ -2574,7 +2574,7 @@ void AvatarClass::Unknown_1C4()
 }
 extern const float ANIMATION_BLEND_TIME = 0.5f;	// 0xB04494, after 0x783B50's five  // NAME 2 builder
 // 0x784700
-// (the queue emptied by 0x781C50, cases 4-7 by 0x784FF0 / 0x785040 / 0x784ED0 / 0x784F20 and the Value reads through an inline helper: the budget they spend leaves 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line, as the client calls them)
+// (the queue emptied by 0x781C50, cases 4-7 by 0x784FF0 / 0x785040 / 0x784ED0 / 0x784F20 and the Value reads through an inline helper: the budget they spend leaves 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line, as the client calls them)	// device (D302): inline-layer, holds 0x784700 (G1 2026-12-13: avatar.h's Unknown_Block_Value; block->Value res 63)
 void AvatarClass::Process_Chat_Stream()
 {
 	const Unknown_ChatBlockStruct *block = (const Unknown_ChatBlockStruct *)Stream.Unknown_00();	// NAME 2 builder
@@ -2907,9 +2907,9 @@ void AvatarClass::Update_Head_Look(float time)
 	}
 	Unknown260 -= steps * 0.05f;
 	if (Unknown26C >= Unknown270) {
-		Unknown270 = Unknown26C + TheRandom(5, 30);
-		Unknown264 = (float)TheRandom(-10, 10);
-		Unknown268 = (float)TheRandom(-5, 5);
+		Unknown270 = Unknown26C + GlobalRandom(5, 30);
+		Unknown264 = (float)GlobalRandom(-10, 10);
+		Unknown268 = (float)GlobalRandom(-5, 5);
 	}
 	Unknown26C++;
 	for (int i = steps; i > 0; i--) {
@@ -3122,7 +3122,7 @@ void AvatarClass::Unknown_7860A0()
 bool AvatarClass::Process_Tutorial()
 {
 	if (Desc.Avatar_Type != 0) {
-		TutorialLineStruct *line = TutorialManagerClass::TheTutorialManager->Get_Next_Line();
+		TutorialActionClass *line = TutorialManagerClass::TheTutorialManager->Get_Next_Line();  // NAME 2 builder
 		if (line) {
 			const char *text = line->Text;
 			Say_Text(text);

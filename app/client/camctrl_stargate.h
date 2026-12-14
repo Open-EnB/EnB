@@ -4,7 +4,7 @@
 #define CAMCTRL_STARGATE_H
 
 #include "camctrl.h"
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 
 // The camera manager's fourth controller (state 3; vtable 0xB05014, 0x1C bytes): the gate at SpaceClientClass +0x13BC; phase
 // 0 until 7 seconds have passed or the avatar is within half the gate's reach, then phase 1 and request 0x18

@@ -22,30 +22,30 @@ public:
 	public:
 		virtual ~CallbackClass() {}	// NAME 5 rtti: the class's name (.?AVCallbackClass@SignalBaseClass@@)
 		virtual const type_info &Get_Subject_Type() const = 0;		// +0x04 (typeid(GadgetClass): 0x560270, 0x5AF810)  // NAME 5 thunk confirmed; was Sender_Type
-		virtual const type_info &Event_Type() const = 0;		// +0x08 (typeid(FlashingGadgetEvent): 0x53D130, shared)  // NAME 1: what it returns
+		virtual const type_info &Get_Event_Type() const = 0;		// +0x08 (typeid(FlashingGadgetEvent): 0x53D130, shared)  // NAME 5 thunk confirmed; was Event_Type: 13 of 13 CallbackImpl slots
 		virtual const type_info &Get_Type() const = 0;			// +0x0C (typeid(this): 0x560290, 0x5AF830)  // NAME 5 thunk confirmed; was Type
 		virtual bool Is_Equal(const CallbackClass &that) const = 0;	// +0x10 (0x5602B0, 0x5AF850)  // NAME 2 builder [that 2]: what it does
 		virtual void Execute(void *sender, void *event) = 0;		// +0x14 (0x560330, 0x5AF8D0: the handler gets (event, sender))  // NAME 5 thunk confirmed [sender 2, event 2] ; was Call
 	};
 
-	// The callbacks of one event (FlashingGadgetEvent's: vtable 0xAEF788, the deleting destructor 0x551F40, Event_Type
+	// The callbacks of one event (FlashingGadgetEvent's: vtable 0xAEF788, the deleting destructor 0x551F40, Get_Event_Type
 	// 0x53D130, Is_Equal 0x551F00, the rest pure). Its constructor stays out of line, 0x551EE0, where a window's
 	// destructor takes its callback off through SignalMap::Remove (ui_avatar_cust.cpp's 0x54BAB0 and two more)
 	template <class EVENT>
-	class EventCallbackClass : public CallbackClass	// NAME 1: neutral (D10)
+	class CallbackImpl : public CallbackClass  // NAME 5 thunk A: binary.md 5.11
 	{
 	public:
-		virtual const type_info &Event_Type() const { return(typeid(EVENT)); }	// NAME 2 builder: the event's typeid
+		virtual const type_info &Get_Event_Type() const { return(typeid(EVENT)); }	// NAME 5 thunk confirmed; was Event_Type
 		virtual bool Is_Equal(const CallbackClass &that) const { return(Get_Type() == that.Get_Type()); }  // NAME 2 builder [that 2]
 	};
 	// An object and a member function (0x10 bytes: the function pointer is 8, the windows have two bases)
 	template <class SENDER, class OBJECT, class FUNC, class EVENT>
-	class MemberCallback : public EventCallbackClass<EVENT>	// NAME 5: the client's RTTI
+	class MemberCallback : public CallbackImpl<EVENT>	// NAME 5: the client's RTTI
 	{
 	public:
 		MemberCallback(OBJECT *object, FUNC function);	// NAME 5 rtti [object 2, function 2]: the class, in the client RTTI
 		virtual const type_info &Get_Subject_Type() const { return(typeid(SENDER)); }			// NAME 5 thunk confirmed; was Sender_Type
-		// (no Event_Type of its own: sclient's object holds one, EventCallbackClass's 0x759420)
+		// (no Get_Event_Type of its own: sclient's object holds one, CallbackImpl's 0x759420)
 		virtual const type_info &Get_Type() const { return(typeid(this)); }					// NAME 5 thunk confirmed; was Type
 		virtual bool Is_Equal(const CallbackClass &that) const;	// NAME 2 [that 1]: the base's slot name, what it does
 		bool Is_Same(OBJECT *object, FUNC function) const;		// NAME 1 [object 1, function 1]: what it does

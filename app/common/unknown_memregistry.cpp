@@ -8,7 +8,7 @@
 
 // The memory listeners by port (0xBE9160). Its atexit stub 0x8275A0 is guarded (0xBE9170 bit 1), which VC6 gives a class
 // static member, not a file static; the class is probably MemoryConnectionFactoryClass (its members are the users),
-// held here by a local class (interim, D137) because memconn.h reaches sclient.cpp (pad-sensitive)
+// held here by a local class. PLACEMENT: provisional (D137): a static data member has no thunk or string, so no byte names its class; the owner's name would place it
 struct MemoryServerRegistryClass { static std::map<unsigned short, MemoryServerClass *> Servers; }; std::map<unsigned short, MemoryServerClass *> MemoryServerRegistryClass::Servers;	// NAME 2: what it holds; the holder's name provisional
 
 bool MemoryConnectionFactoryClass::Register(unsigned short port, MemoryServerClass *server)

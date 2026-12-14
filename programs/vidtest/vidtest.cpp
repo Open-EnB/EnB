@@ -675,11 +675,11 @@ static void Update_Lighting(Vector3 *out, bool full)
 */
 static void Draw_Fullscreen_Quad(const Vector3 &color)
 {
-	Matrix4 world, view, proj;
+	Matrix4x4 world, view, proj;
 	DX8Wrapper::Get_Transform(D3DTS_WORLD, world);
 	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 	DX8Wrapper::Get_Transform(D3DTS_PROJECTION, proj);
-	Matrix4 identity(true);
+	Matrix4x4 identity(true);
 	DX8Wrapper::Set_Transform(D3DTS_PROJECTION, identity);
 	DX8Wrapper::Set_Transform(D3DTS_VIEW, identity);
 	DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);

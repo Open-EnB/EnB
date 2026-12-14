@@ -217,7 +217,7 @@ void MissionInterface::Update_Render()
 	FAIL_IF(!ad_player) return;
 
 	AuxDataName name("Missions");
-	const DeltaItemArrayClass<DeltaMission> *missions = ad_player->Find_Field((const DeltaItemArrayClass<DeltaMission> *)NULL, name);	// NAME 3 agree qwen+sonnet
+	const DeltaItemVector<DeltaMission> *missions = ad_player->Find_Field((const DeltaItemVector<DeltaMission> *)NULL, name);	// NAME 3 agree qwen+sonnet
 	if (missions && missions->Is_Changed()) {
 		Unknown_5C5330(false);
 	} else {
@@ -315,7 +315,7 @@ void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 	PlayerAuxDataClass *ad_player = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!ad_player) return;
 
-	const DeltaItemArrayClass<DeltaMission> *ad_missions = Find_Valid<DeltaItemArrayClass<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
+	const DeltaItemVector<DeltaMission> *ad_missions = Find_Valid<DeltaItemVector<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
 	FAIL_IF(!ad_missions) return;
 
 	missions.reserve(12);

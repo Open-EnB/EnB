@@ -33,7 +33,7 @@ indirect calls are resolved: the Delta slots over all 87 Delta vtables. Ghidra's
 | entry | 0x736650 | `AuxDataPlayerVarPacketClass::Process_Packet` (0x1C, also calls 0x4A3FA0) | 199 | cpacket.cpp | missing | opcode 0x1C |
 | entry | 0x727070 | find game object by id? (99 callers) | 137 | app\client\client.cpp | missing | id ≠ 0 |
 | entry | 0x4AABE0 / 0x4AACB0 | `LinearBufferClass` ctor / dtor | 149 / 17 | auxdata/linearbu.cpp | exact | direct |
-| select | 0x4A3FA0 | `DeltaCompoundClass::Decode(buf, base)`: the encoding byte | 58 | unattributed object 0x4A3990-0x4A4780 (also compound base ctor 0x4A3BD0) | functional, byte-exact under appfile.py match; in stubs/app_stubs.cpp until the object has a file (not counted) | direct |
+| select | 0x4A3FA0 | `DeltaCompoundClass::Decode(buf, base)`: the encoding byte | 58 | auxdata.cpp (the root's object 0x4A3B40-0x4A4780; also the root's constructor 0x4A3BD0) | exact | direct |
 | select | 0x4A9B80 | `Get_Tree_Codec` (`[0xBE3B00]`) | 6 | encode.cpp | in tree (`short`: too short to count) | direct |
 | select | 0x4A9190, 0x4A9970, 0x4A99E0 | static init: `RecordCodec`, `TreeCodecHolder`, `TreeCodecHolderClass` ctor | 11, 27, 67 | encode.cpp | 0x4A99E0 exact; the two initialisers in tree (`short`) | CRT init |
 | tree | 0x4A9350 | `TreeCodecClass::Decode` | 46 | encode.cpp | exact | 0xAEB2AC slot 0 |

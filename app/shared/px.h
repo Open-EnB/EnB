@@ -16,7 +16,7 @@
 
 #include "vector3.h"
 
-class PxBox; struct PxBoxAccess { static void Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants); static void Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants); };	// NAME 3 agree qwen+sonnet
+class PxCallback; class PxObject; class DynamicObjectClass; class PxBox; struct PxBoxAccess { static void Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants); static void Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants); };	// NAME 3 agree qwen+sonnet
 class PxList;
 
 /*
@@ -57,7 +57,7 @@ public:
 	void Remove();											// 0x44BB50 (FAIL_IF '!List' l.200)  // NAME 2: what it does
 	void Set_Self(int self);								// 0x44BB90  // NAME 2 builder: the dump's "Self"
 	void Set_Test(int test);								// 0x44BBD0  // NAME 3 agree qwen+sonnet: the dump's "Test"
-	void Set_Interest(int mask);								// 0x44BC10  // NAME 5 thunk probable [mask 2] ; was Set_Mask
+	protected: void Set_Interest(int mask); friend class PxAccurateBoxCallback; friend class PxAccurateSphereCallback; friend class PxWrapper; friend PxCallback *Unknown_452140(int type, PxObject *object, void (*callback)(DynamicObjectClass *a, DynamicObjectClass *b, int event), float radius); friend PxCallback *Unknown_452460(int type, PxObject *object, void (*callback)(DynamicObjectClass *a, DynamicObjectClass *b, int event), const Vector3 &extent); public:	// 0x44BC10: protected (?Set_Interest@PxBox@@IAEXH@Z)  // NAME 5 thunk probable [mask 2] ; was Set_Mask
 	void Set_Test_Mask(int test, int mask);					// 0x44BC50  // NAME 2 builder: as above
 	void Set_Corners(const Vector3 &low, const Vector3 &high);	// 0x44BC90 (FAIL_IFs l.244 / 245 / 252)  // NAME 2 builder: PxList::Set_Corners
 

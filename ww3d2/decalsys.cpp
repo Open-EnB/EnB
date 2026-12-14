@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -263,11 +263,11 @@ void DecalGeneratorClass::Set_Mesh_Transform(const Matrix3D & mesh_transform)
 	*/
 	Matrix3D world_to_texture;
 	Matrix3D tmp;
-	Matrix4  mesh_to_texture;
+	Matrix4x4  mesh_to_texture;
 
 	Transform.Get_Orthogonal_Inverse(world_to_texture);
 	Matrix3D::Multiply(world_to_texture,mesh_transform,&tmp);
-	Matrix4::Multiply(Projection,tmp,&mesh_to_texture);
+	Matrix4x4::Multiply(Projection,tmp,&mesh_to_texture);
 
 	/*
 	** Plug the matrix and texture size into the mapper
@@ -485,3 +485,8 @@ void MultiFixedPoolDecalSystemClass::LogicalDecalPoolClass::Initialize(uint32 si
 	assert(Size);
 	Array = new LogicalDecalClass[Size];
 }
+
+// Earth & Beyond client (reconstruction): changes to Renegade's decalsys.cpp
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

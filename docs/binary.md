@@ -5,6 +5,13 @@ the Net-7-era install (the tools' default) and EA's shipped client. Net-7 change
 `.data`; the code, headers, `.rdata` and `.rsrc` are the same bytes, so every address in these docs holds in both.
 A comparison that reaches those strings (imagediff) masks them, so its result is the same for either.
 
+`imagediff.py` prints two masked figures. **masked** leaves out what no build can give: those URL strings and the
+three link time stamps (D286). **no-thunk** (D318) is masked and also without **lane A**, from the equal bytes and
+from the total: the thunk table with its int3 reserve (0x401000-0x429630) and every byte of a reference into it
+(a rel32 call / jmp operand, a vtable slot, an EH / unwind pointer; `tools/re/lanes.py`, the split
+`imageresidue.py` prints; 588,161 bytes, the same from either client). Lane A waits on the function names (§5.11),
+so no-thunk measures the rest of the build. Quote it by its name, never as the image's figure.
+
 | | |
 |---|---|
 | Path | `C:\Program Files (x86)\EA GAMES\Earth & Beyond\release\client.exe` (Net-7-era install); `C:\EnBDevelopment\ClientPOC_EA\release\client.exe` (EA's) |
@@ -1468,8 +1475,36 @@ client's stage 1 has 19,976 thunks and puts it at 0x429630; ours may hold 19,975
 drops all `.text` by 0x10, so a thunk removal is paired with a genuine client thunk we lack. A `static` function gets no
 incremental thunk (the client thunked four such functions: make them external or inline). The stage-1 tree must carry
 every source edit (or stage 2 places the object by position); an order-only fix needs its stage-1 mirror.
+**The `.data` tail and the `.bss` start (the -48 root; image builder IM3, 2026-12-13).** The client's `.bss` started 48
+bytes after ours (0xBDA908, 1,286 references, against 0xBDA8D8) with every initialised `.data` byte in place and the zero
+tail after LIBCIMT's `_ios.obj` (0xBD3398) unreferenced. LINK 6.00's full incremental link (synthetic links with the
+workstation's LINK, `.work/IM3/syn` of the builder's tree): the line objects' `.data` contributions (plain and COMDAT)
+in place at up4(S + S/5), the library members' packed after them (L bytes), then a tail of
+**256 + floor((L + sum x(S)) / 5)** bytes, x(S) by S mod 10 over the line objects' contributions (0 -> 0, 1-4 -> 4,
+5-7 -> 2, 8-9 -> 6; additive; library members and duplicate COMDATs add none); the `.bss` group starts at the next 8,
+and an update keeps stage 1's group size. Library-only (`client-inc`) the rule gives its tail to the byte; ours
+(L 113,944, 10,439 contributions) to within 42 bytes (`stage1data.py datatail`). A slot of 12, 24, 36, ... holds
+literals of 8-10, 18-20, 28-30 bytes, x 6 or 0: the stand-in's placeholders took the longest (x 0), its sum x 930
+against 1,190 for today's ui_registration. `stage1data.py plan --short 40` gives 40 of them the shortest length (sum x
++240): stage 1's `.data` group 0x6C334 -> 0x6C364, `.bss` at 0xBDA908, masked +4,708, lane B 48,624 -> 44,510. Only
+the count is evidenced (38 to 43 give the same start); which placeholders are the tool's, and no placement changes.
+
 **Stage-1 code padding of a not-exact function** (`stage1data.py code --pad 'Class::Method=N'`, as for ui_registration's
 five bodies above): FpTTClass::Unknown_08 is padded to the client's 2784-byte slot with nops at the body's start, so
 the function after it sits at the client's address and no fill reaches the exe (0x44A960-0x44A980 stays int3). The pad is
 measured against today's fp_tt.cpp body (2752 bytes): any change to fp_tt.cpp needs it re-derived, and it goes when
 0x449EA0 is exact.
+
+**The exact link's LINK.EXE (C30, IM4D, 2026-12-13).** LINK.EXE 6.00 sorts the import address table's contributions
+(each import in pull order, each DLL's null thunk after the DLL's first run of pulls) by DLL name with MSVCRT.dll's
+`qsort` (0x40F580, comparator 0x40F630), which is not stable (`tools/vc6/idataorder.py`). Retail was linked on a machine
+whose msvcrt.dll had VC6's qsort (6.0.8168 / 6.0.8797: the middle element as the pivot); this workstation's and the
+VMs' Windows 10 / 11 msvcrt.dll 7.0 take a median of three, so the IAT order and every `call [__imp_X]` operand
+differed. The exact link (both stages, on the workstation only) therefore runs a private LINK.EXE that
+`tools/vc6/mkenbcrt.py` makes in WORK\linkq: the installed LINK.EXE (SHA-256 9672e578..., refused otherwise) with its
+import name `MSVCRT.dll` spelled `ENBCRT.dll` (three bytes at 0x68CAC, nothing else; result e4c74fdc...), beside
+ENBCRT.dll: `tools/vc6/enbcrt.c`'s qsort (VC6's algorithm) and the 114 other names LINK imports forwarded to
+msvcrt.dll. Every other link, the verify and the harness keep the installed LINK.EXE (D286); the installed VC6 files
+are only read; a VM link of client-exact keeps the installed one too and says so. Measured on the two-stage image:
+masked 8,281,427 -> 8,284,758 (+3,331: .idata 13,343 -> 14,553 of 14,553, .text +2,121), every one of the 17 DLLs'
+IAT the client's (slots and names), nothing else moved (LINK's other qsort calls change no image byte here).

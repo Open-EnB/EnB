@@ -4,10 +4,10 @@
 **	Original location: e:\build\beta\G\app\Client\item/client_item_property_attribute.h (its FAIL_IFs'
 **	__FILE__, 0xB7883C).
 **
-**	Partial (interim, D137): the class (its own code in client_item_property_attribute.cpp, 0x51F9C0-0x51FE9F)
+**	The class (its own code in client_item_property_attribute.cpp, 0x51F9C0-0x51FE9F)
 **	and operator<. An attribute property of an item: reference counted, sorted by the int at +0x08
-**	(operator< 0x5343A0, the FAIL_IFs at lines 75 and 76). The rest of the header's inline code (13
-**	functions and 18 asserts in the client) is not yet rebuilt.
+**	(operator< 0x5343A0, the FAIL_IFs at lines 75 and 76). The client's 18 asserts naming this header are
+**	operator<'s, there and inlined into std::sort's helpers 0x5345E0 / 0x534700 / 0x534AE0 (all exact).
 */
 
 #if defined(_MSC_VER)

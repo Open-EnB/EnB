@@ -46,8 +46,8 @@ static BridgeTransitionStruct Transitions[BridgeInterface::NUM_VIEWS * BridgeInt
 
 static float HitScale = 4.0f;	// 0xB78D68: a hit's direction to the camera's offset  // NAME 1: what it is
 
-static Matrix3D BridgeTransform(true);	// 0xBE5AA8: the bridge model's orientation in its scene (the identity: the initialiser 0x53AFA0; the constructor sets it)  // NAME 1: what it is
-#include "shared/auxdata/aux_shake.h"	// T<float> numbered after BridgeTransform, before <string>'s guard (CRT entry 212)
+static Matrix3D BridgeSceneTransform(true);	// 0xBE5AA8: the bridge model's orientation in its scene (the identity: the initialiser 0x53AFA0; the constructor sets it)  // NAME 2 builder: provisional, order-fit (bssorder): the bridge model's transform in its scene (_PermStringInit 0xBE5AA0, it 0xBE5AA8); was BridgeTransform
+#include "shared/auxdata/aux_shake.h"	// T<float> numbered after BridgeSceneTransform, before <string>'s guard (CRT entry 212)
 
 
 // 0x53B040
@@ -70,9 +70,9 @@ BridgeInterface::BridgeInterface(SpaceClientClass *client) :
 {
 	Mesh = new UIMeshClass(NULL, 0);
 	Mesh->Observers.Add(this);
-	BridgeTransform.Make_Identity();
-	BridgeTransform.Rotate_X(DEG_TO_RADF(-90.0f));
-	BridgeTransform.Rotate_Z(DEG_TO_RADF(90.0f));
+	BridgeSceneTransform.Make_Identity();
+	BridgeSceneTransform.Rotate_X(DEG_TO_RADF(-90.0f));
+	BridgeSceneTransform.Rotate_Z(DEG_TO_RADF(90.0f));
 }
 
 // 0x53B380
@@ -277,7 +277,7 @@ void BridgeInterface::Set_Scene(const RefCountPtr<SceneClass> &scene)	// NAME 2 
 	Scene = scene;
 	if (Scene && bridge) {
 		Mesh->Unknown_5B9290(Peek_Scene());
-		bridge->Set_Transform(BridgeTransform);
+		bridge->Set_Transform(BridgeSceneTransform);
 		if (Avatar) {
 			bridge->Add_Sub_Object_To_Bone(Avatar.Peek(), "main_chair");
 		}
@@ -316,7 +316,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 	RenderObjClass *bridge = Mesh->InterfaceMesh;
 
 	FAIL_IF(!bridge) return;
-	bridge->Set_Transform(BridgeTransform);
+	bridge->Set_Transform(BridgeSceneTransform);
 	bridge->Set_Sub_Object_Transforms_Dirty(true);
 	Mesh->Process();
 	Update_Avatar();
@@ -569,7 +569,7 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 			break;
 	}
 	if (numbered) {
-		if (variant < 1 || variant > 4) variant = TheRandom(1, 4);
+		if (variant < 1 || variant > 4) variant = GlobalRandom(1, 4);
 		sprintf(buffer, "%s%d", name, variant);
 		name = buffer;
 	}

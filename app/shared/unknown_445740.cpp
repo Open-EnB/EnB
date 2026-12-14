@@ -439,7 +439,7 @@ SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const S
 /*
 **	Reconstruction notes (2026-11-13, builder O17)
 **
-**	* The object: client 0x445740-0x448BD0 (no __FILE__, assert or RTTI names it; D137's interim name). It
+**	* The object: client 0x445740-0x448BD0 (no __FILE__, assert or RTTI names it; PLACEMENT: provisional (D137): a name sorting between main and fp_ita). It
 **	  follows main.cpp's object (whose notes put its end at 0x445725) and ends with <string>'s guarded
 **	  std::ctype<unsigned short>::id initialiser 0x448BB0 ($E37 here); fp_ita.cpp's object follows (0x448C30's
 **	  constructor; its FAIL_IF 'y_axis.Z < 0.0001f' sits in 0x448D00). Objects link in name order, so the
@@ -460,7 +460,7 @@ SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const S
 **	  adds are there: all of them are instances of kv_encoder_base.h's one member template Add_Pointer, COMDATs
 **	  in the tail of their first caller's object (N34, 2026-12-05: before, a plain float overload and a bool
 **	  Add_Typed defined here out of the class, the same body each; one plain bool overload in the header had
-**	  flipped ui_group.cpp's symbol-table sensitive 0x597080 and the send pad, verify 2026-11-13). This object's template instances follow, KVPairTemplateClass<float> / <bool> 0x4484C0-
+**	  flipped ui_group.cpp's symbol-table sensitive 0x597080 and the send pad, verify 2026-11-13). This object's template instances follow, KVTemplatePairClass<float> / <bool> 0x4484C0-
 **	  0x448800, 0x4488B0-0x4489C0, 0x448B10 / 0x448B60, and KVAccessorImplClass<float> / <bool> 0x448640-
 **	  0x448870, 0x448960 / 0x448A40, 0x448A70-0x448AE0.
 **	* SteeringTurnClass (0x447DD0, 0x447E20): the constructor stores the three angles and cos() of each (the

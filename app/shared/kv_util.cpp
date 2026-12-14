@@ -189,7 +189,7 @@ bool Unknown_4BB0E0(KVListClass &list, INIClass &ini, const char *base)  // NAME
 		char section[0x200];
 		const char *entry = Make_Section(base, pair->Key.Get_String(), section);
 		char value[0x300];
-		sprintf(value, "{%s}:{%s}", pair->Get_Type_Name(), Pair_Value_String(pair));
+		sprintf(value, "{%s}:{%s}", pair->Get_Type(), Pair_Value_String(pair));
 		if (!ini.Put_String(section, entry, value)) return false;
 	}
 	return true;

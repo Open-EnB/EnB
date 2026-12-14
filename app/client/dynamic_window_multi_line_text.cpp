@@ -82,7 +82,7 @@ void DynamicWindowMultiLineTextClass::Set_Text(const std::string &text)
 	Refresh();
 }
 
-void DynamicWindowMultiLineTextClass::Set_Min_Size(const Vector2 &min_size)
+void DynamicWindowMultiLineTextClass::Set_Desired_Size(const Vector2 &min_size)
 {
 	MinSize = min_size;
 	Refresh();
@@ -335,7 +335,7 @@ void DynamicWindowMultiLineTextClass::Split_Lines(float width)
 		Size.Y = height;
 		Vector2 min_size = Get_Min_Size();
 		min_size.Y = height;
-		Set_Min_Size(min_size);
+		Set_Desired_Size(min_size);
 	}
 
 	unsigned int shown = 0;

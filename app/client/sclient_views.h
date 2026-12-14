@@ -4,7 +4,7 @@
 **	views, the trade window), out of sclient.h: the client's sbaseview.cpp sees StarbaseViewClass before SpaceClientClass
 **	(it emits ~RefCountPtr<TalkTreeInterface> 0x6A28E0 between ManufacturingInterface's 0x6A2870 and JobsInterface's 0x6A2920,
 **	StarbaseViewClass's member order), so sbaseview.h cannot include SpaceClientClass. One header until evidence splits
-**	it by view file (D137).
+**	it by view file. PLACEMENT: provisional (D137): a view file's own object (its __FILE__ or emission order) would split it.
 */
 #if defined(_MSC_VER)
 #pragma once
@@ -79,7 +79,7 @@ class SpaceTalkTreeInterface;		// NAME 2 d24: class-from-file (D24) for ui_talkt
 class GalaxyMapClient;		// NAME 2 d24: class-from-file (D24) for galaxy_map_client.cpp (constructor 0x7A4830, 0xCC bytes)
 class TargetSelectClass;			// NAME 2: the asserts' 'targeting' (mainview.cpp, ui_mfd.cpp, ui_group.cpp); constructor 0x7C6120, 0x14 bytes
 class PlayerAuxDataClass;
-class SClientUnknown12C4Class;	// NAME 1: neutral (D10): the elements of SpaceClientClass +0x12C4
+class AuxDataClass;	// the elements of SpaceClientClass +0x12C4 (auxdata.h)
 class DecalLibraryClass;	// NAME 1: neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it
 class EnvironmentMapManagerClass;	// NAME 5 thunk confirmed; was EnvMapManagerClass
 class SClientUnknown12BCClass;	// NAME 1: neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor)
@@ -92,7 +92,7 @@ class AvatarClass;	// avatar.h: the values of SpaceClientClass +0x1394 (0x77B870
 
 
 class AvatarDescriptionClass;				// avatar_desc.h
-struct RankNamesStruct;			// pkguildranknamesrequestclient.h
+struct RankNamesStruct;			// pkguild.h
 
 // verbmanager.h's verb manager (0x14 bytes): SpaceClientClass::Init creates it, the verb packets update it
 // (blank lines: the class moved to verbmanager.h, the lines below keep their numbers)
@@ -342,7 +342,7 @@ class UIMeshClass;
 
 #include "ui_cpit.h"		// ui_cpit.cpp's cockpit interface (the main view's +0x1D0)
 class CockpitInterface;		// (for ui_cpit.h included first: its own include of sclient.h reaches this before the class)
-#include "ui_talkt.h"		// ui_talkt.cpp's talk tree (needs MeshInterfaceClass)
+// ui_talkt.h is not included here: its RefCountPtr<AudibleSoundClass> member came before sbaseview.h's channels
 
 
 
@@ -665,7 +665,7 @@ public:
 
 	int Unknown50;										// +0x50
 	int Unknown54;										// +0x54
-	RefCountPtr<RenderObjClass> Unknown58;				// +0x58 (0x691830: the asset manager's 'map_load00'; START 0x692330 removes it and its fonts, FontManagerClass::Remove_Fonts)
+	RefCountPtr<RenderObjClass> Unknown58;				// +0x58 (0x691830: the asset manager's 'map_load00'; START 0x692330 removes it and its fonts, FontManager::Remove_Fonts)  // NAME 1 neutral: placeholder, its use not shown
 	RefCountPtr<RenderObjClass> Unknown5C;				// +0x5C (0x691830: 'map_select')
 	RefCountPtr<RenderObjClass> Unknown60;				// +0x60 (0x691830: 'map_from')
 	RefCountPtr<GalaxyMapLineRObj> Unknown64;		// +0x64 (0x691830 news it, 0xFC bytes; START removes it when set)

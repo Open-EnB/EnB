@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\scriptedmovie.h, scriptedmovie.cpp's view and what it holds. Out of
 // sclient.h, where it stood above SpaceClientClass: sclient's object emits RefCountPtr<Font3DInstanceClass>'s members
 // (0x755C00, 0x755C30) after the +0x1394 hash_map's (0x755BD0), so SpaceClientClass's Font is the first to name that type
-#ifndef __SCRIPTEDMOVIE_H  // NAME 2 d24 [scriptedmovie.h]: by convention (D24) from the client's scriptedmovie.cpp
+#ifndef __SCRIPTEDMOVIE_H  // NAME 2 d24 [scriptedmovie.h]: by convention (D24) from the client's scriptedmovie.cpp; PLACEMENT: provisional (D137): no string names the header; its classes left sclient.h by sclient's emission order
 #define __SCRIPTEDMOVIE_H
 
 #include "sclient.h"

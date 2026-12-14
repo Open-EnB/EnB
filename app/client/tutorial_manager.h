@@ -25,10 +25,10 @@
 #include <hash_map.h>
 #include "..\..\wwlib\nstrdup.h"
 
-struct TutorialLineStruct  // NAME 2: what it holds (one Speech%d / Text%d pair, 0xC bytes)
-{
-	TutorialLineStruct(const char *speech, const char *text, bool skip_blend);	// 0x6AC180
-	~TutorialLineStruct();															// 0x6AC1C0
+class TutorialActionClass  // NAME 5 thunk A: binary.md 5.11
+{ public:
+	TutorialActionClass(const char *speech, const char *text, bool skip_blend);	// 0x6AC180
+	~TutorialActionClass();															// 0x6AC1C0
 
 	char *Speech;																			// +0x00, Speech%d  // NAME 3 agree qwen+sonnet: the ini key
 	char *Text;																				// +0x04, Text%d  // NAME 2: the ini key
@@ -41,10 +41,10 @@ class TutorialInfoClass  // NAME 5 thunk confirmed: contained-type search (IM8 c
 	~TutorialInfoClass();																// 0x6AC280  // NAME 2 builder
 
 	void Add_Line(const char *speech, const char *text, bool skip_blend);	// 0x6AC340 (no caller; inlined in the loaders)  // NAME 3 agree qwen+sonnet: describes what it does
-	TutorialLineStruct *Get_Line(int index);										// 0x6AC5C0 (no caller; inlined in Get_Next_Line)  // NAME 3 agree qwen+sonnet: describes what it does
+	TutorialActionClass *Get_Line(int index);										// 0x6AC5C0 (no caller; inlined in Get_Next_Line)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	char *Name;																				// +0x00, Step  // NAME 2: the ini key
-	std::vector<TutorialLineStruct *> Lines;										// +0x04  // NAME 3 agree qwen+sonnet: describes what it holds
+	std::vector<TutorialActionClass *> Lines;										// +0x04  // NAME 3 agree qwen+sonnet: describes what it holds
 };
 
 class TutorialManagerClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file tutorial_manager.cpp ('Tutorial Manager' in its messages, 'starting up Tutorial Manager system')
@@ -60,7 +60,7 @@ public:
 	bool Is_Completed(const char *name);											// 0x6AD120  // NAME 3 agree qwen+sonnet: describes what it does
 	bool Was_Just_Finished(const char *name);										// 0x6AD1A0  // NAME 2: describes what it does
 	TutorialInfoClass *Find(const char *name);									// 0x6AD230 (no caller)  // NAME 2: describes what it does
-	TutorialLineStruct *Get_Next_Line();													// 0x6AD350  // NAME 3 agree qwen+sonnet; was Next_Line: describes what it does
+	TutorialActionClass *Get_Next_Line();													// 0x6AD350  // NAME 3 agree qwen+sonnet; was Next_Line: describes what it does
 	void Write_Completed_File();														// 0x6AD3E0: writes tutorial.dat  // NAME 2: describes what it does
 	bool Read_Completed_File(bool ignore);											// 0x6AD4B0: reads tutorial.dat  // NAME 2: describes what it does
 	void Reload();																			// 0x6AD7B0 (no caller)  // NAME 3 agree qwen+sonnet: describes what it does

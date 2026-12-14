@@ -74,7 +74,7 @@ public:
 	void Read(PacketClass *raw);																		// 0x834F80  // NAME 2: as the packets'
 	std::string Get_Summary() const;																	// 0x834FC0 (one of the '#'-joined summary_strings)  // NAME 2: the client's 'summary_strings'
 	void Set_Summary(const std::string &summary);														// 0x834FF0  // NAME 2: the client's 'summary_strings'
-	bool Is_Group() const { return(Flags.Group); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown1
+	bool Is_Group() const { return(Flags.Group); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown1  // PLACEMENT: provisional (D137): Is_Group / Is_AOE / Is_Pointblank / Has_Target as one-member accessors (lever 3); an out-of-line copy or a name would settle them
 	bool Is_AOE() const { return(Flags.AOE); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown2
 	bool Is_Pointblank() const { return(Flags.Pointblank); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown3
 	bool Has_Target() const { return(Flags.Target != 0); }		// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x83DB40 / 0x83E7C0 need it: without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown4

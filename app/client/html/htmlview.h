@@ -3,7 +3,7 @@
 #define HTMLVIEW_H
 
 #include "..\..\..\wwlib\dsurface.h"
-#include "unknown_htmlattrib.h"
+#include "tagset.h"
 #include "image\gifload.h"
 
 // 0x210 bytes; the view's Links (0x770860 builds one on its stack and looks them up by Name). Its destructor

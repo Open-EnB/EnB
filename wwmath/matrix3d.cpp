@@ -146,7 +146,7 @@ const Matrix3D	Matrix3D::RotateZ270
  *                                                                                             *
  * HISTORY:                                                                                    *
  *=============================================================================================*/
-void Matrix3D::Set(const Matrix3 & rot,const Vector3 & pos)
+void Matrix3D::Set(const Matrix3x3 & rot,const Vector3 & pos)
 {
 	Row[0].Set( rot[0][0], rot[0][1], rot[0][2], pos[0]);
 	Row[1].Set( rot[1][0], rot[1][1], rot[1][2], pos[1]);
@@ -184,7 +184,7 @@ void Matrix3D::Set(const Quaternion & rot,const Vector3 & pos)
  * HISTORY:                                                                                    *
  *   5/11/98    GTH : Created.                                                                 *
  *=============================================================================================*/
-void Matrix3D::Set_Rotation(const Matrix3 & m)
+void Matrix3D::Set_Rotation(const Matrix3x3 & m)
 {
 	Row[0][0] = m[0][0];
 	Row[0][1] = m[0][1];
@@ -1186,3 +1186,6 @@ bool Matrix3D::Solve_Linear_System(Matrix3D & system)
 // Earth & Beyond client (reconstruction): changes to Renegade's matrix3d.cpp (frozen 2026-11-07 from importer.py)
 // EnB: Matrix3D::Multiply (line 644 at the freeze): C-equivalent comment for the inline assembly above this line
 //       (conventions.md, Inline assembly; was annotations.py)
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

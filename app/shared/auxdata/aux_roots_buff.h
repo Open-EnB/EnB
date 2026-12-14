@@ -47,7 +47,7 @@ DeltaBuffElementContainer::DeltaBuffElementContainer(const char *name) :  // NAM
 	Add_Child(&ExpirationTime);
 }
 
-// vtable 0xB01EBC: DeltaDerivedItemArrayClass<DeltaBuffElementContainer> on DeltaItemArrayClass<DeltaBuffElementContainer> (vtable 0xB01F18) with a vtable and per-class global of its own (e.g. Ship.BuffArray.N.Elements): the client builds the base, then stores the two
+// vtable 0xB01EBC: DeltaDerivedItemArrayClass<DeltaBuffElementContainer> on DeltaItemVector<DeltaBuffElementContainer> (vtable 0xB01F18) with a vtable and per-class global of its own (e.g. Ship.BuffArray.N.Elements): the client builds the base, then stores the two
 // NAME 2 net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5)
 typedef DeltaDerivedItemArrayClass<DeltaBuffElementContainer> DeltaElementsClass;
 
@@ -78,7 +78,7 @@ public:
 	DeltaElementsClass Elements;	// +0x2C8  // NAME 5 string: the aux tree's field name
 };
 
-// vtable 0xB00B0C: DeltaDerivedItemArrayClass<DeltaBuffContainer> on DeltaItemArrayClass<DeltaBuffContainer> (vtable 0xB01A98, constructor 0x707040) with a vtable and per-class global of its own (e.g. Ship.BuffArray): the client builds the base, then stores the two
+// vtable 0xB00B0C: DeltaDerivedItemArrayClass<DeltaBuffContainer> on DeltaItemVector<DeltaBuffContainer> (vtable 0xB01A98, constructor 0x707040) with a vtable and per-class global of its own (e.g. Ship.BuffArray): the client builds the base, then stores the two
 // NAME 2 net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15)
 typedef DeltaDerivedItemArrayClass<DeltaBuffContainer> DeltaBuffsClass;
 

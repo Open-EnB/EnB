@@ -12,7 +12,7 @@
 #include "..\..\packets\pkversionrequest.h"
 #include "..\..\packets\pkglobalsetreferrer.h"
 #include "..\..\shared\g_assert.h"
-#include "..\..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "..\..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 #include "ww3d.h"
 #include "wwprofile.h"
 #include "nstrdup.h"
@@ -33,7 +33,7 @@ static char *LOGIN_DATA = "LOGIN_DATA";			// 0xB9B9D8  // NAME 3 agree qwen+sonn
 static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+sonnet: Load_Login's second default
-#include "..\..\main\unknown_445560.h"	// VersionStruct, Unknown_4456C0 (the version 0xBDBE78)
+#include "..\..\main\version.h"	// VersionStruct, Unknown_4456C0 (the version 0xBDBE78)
 #include "settings_store.h"
 #include "..\time_mgr.h"
 

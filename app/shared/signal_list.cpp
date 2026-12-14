@@ -31,7 +31,7 @@ SignalList::~SignalList()
 void SignalList::Add(CallbackClass *callback)
 {
 	WWPROFILE("SignalList::Add");
-	Map[(unsigned int)&callback->Event_Type()].push_back(callback);
+	Map[(unsigned int)&callback->Get_Event_Type()].push_back(callback);
 }
 
 
@@ -39,7 +39,7 @@ void SignalList::Add(CallbackClass *callback)
 bool SignalList::remove(const CallbackClass &callback)
 {
 	WWPROFILE("SignalList::remove");
-	SignalHashMap::iterator entry = Map.find((unsigned int)&callback.Event_Type());
+	SignalHashMap::iterator entry = Map.find((unsigned int)&callback.Get_Event_Type());  // NAME 2 builder
 	if (entry == Map.end()) {
 		return(false);
 	}

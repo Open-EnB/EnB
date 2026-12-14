@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include <stdarg.h>
 #include <ctype.h>
-#include "..\main\unknown_4441e0.h"	// TheRandom
+#include "..\main\unknown_4441e0.h"	// GlobalRandom
 
 
 // 0xB9D668: the talk animations' levels (the first one above the value; 5 past the last)
@@ -404,7 +404,7 @@ int NLPClass::Unknown_78EE00(int value, bool sitting)
 	char name[64];
 	if (sitting) {
 		sprintf(name, "sit_talk%d", level);
-	} else if (TheRandom(0, 10) < 3) {
+	} else if (GlobalRandom(0, 10) < 3) {
 		sprintf(name, "talk%d", level);
 	} else {
 		sprintf(name, "idle_talk%d", level);
@@ -445,7 +445,7 @@ int NLPClass::Unknown_78EEF0(const char *text, int len)
 		}
 	}
 	char name[64];
-	if (TheRandom(0, 10) < 3) {
+	if (GlobalRandom(0, 10) < 3) {
 		_snprintf(name, sizeof(name), "talk%d", level);
 	} else {
 		_snprintf(name, sizeof(name), "idle_talk%d", level);

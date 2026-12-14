@@ -2,7 +2,7 @@
 // client 0x848CA0-0x848FA0: the whole object (the template copies before 0x848CA0 are the previous object's).
 // The profession names in client order: Warrior, Tradesman, Explorer, Other (0xBB05E8; 'Merchant' also reads as Tradesman).
 // Each type's Type_Name / String_To_Value / Value_To_String, as the key/value pairs call them
-// (KVPairTemplateClass<ProfessionType> in shipcust_desc.cpp); the bit field's text joins the names with '|'.
+// (KVTemplatePairClass<ProfessionType> in shipcust_desc.cpp); the bit field's text joins the names with '|'.
 #include "prof.h"
 #include <string.h>
 #include "..\shared\g_assert.h"

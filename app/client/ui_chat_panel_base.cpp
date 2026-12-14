@@ -215,6 +215,6 @@ void ChatPanelUIBase::On_Back_Gadget_Moved(MovableUIBackGadgetMoved *event, Mova
 ** The FAIL_IFs fix the lines: 94 / 97 (0x56D510), 113 / 116 (0x56D6F0), 141 (0x56D970), 162 (0x56DB20).
 ** 0x56DEE0 handles MovableUIBackGadgetMoved (the client's RTTI 0xB7D5E8 names the callback
 ** MemberCallback<MovableUIBackGadget, ChatPanelUIBase, ..., MovableUIBackGadgetMoved>); the earlier guess (DestroyGadgetEvent,
-** GadgetClass) compiled to the same bytes but its Event_Type never matched the move signal (Emit_To 0x4F7A60 compares it)
+** GadgetClass) compiled to the same bytes but its Get_Event_Type never matched the move signal (Emit_To 0x4F7A60 compares it)
 ** and matched GadgetClass::Destroy's: R6, run 2026-11-24-night (the callback's functions 0x56DF10-0x56E130 renamed).
 */

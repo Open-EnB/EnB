@@ -60,6 +60,8 @@ import importer as I  # noqa: E402
 import vc6  # noqa: E402
 import rootguard  # noqa: E402
 import incbuild  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(HERE), 're'))
+import imagediff  # noqa: E402
 
 ORDER = I.LIBS + list(I.APP_LIBS)
 BS = chr(92)
@@ -756,9 +758,11 @@ def unresolved(out, report):
 # something references it; the map file shows which were.
 #
 # client: the client alone. WinMain (app\main\main_client.cpp) from app.lib, every library (all their
-# files, as `build` makes them), authlogin.lib (mkauthlogin.py) and RAD's binkw32.lib; no program sources
+# files, as `build` makes them), authlogin.lib (mkauthlogin.py) and binkw32.lib (mkbinkw32.py: made from the game's
+# binkw32.dll, retail's 9 Bink hints; RAD's SDK library gave 7 of them one low, P-IM13-2); no program sources
 # ('dir' None), no stubs.lib ('stubs' False). The link fails on any unresolved symbol (link_program).
-BINKW32_LIB = r'C:\EnBDevelopment\SDK\radtools\lib\binkw32.lib'
+BINKW32 = os.path.join('binkw32', 'binkw32.lib')
+BINKW32_LIB = os.path.join(REPO, 'build', BINKW32)
 PROGRAMS = {
     # app.lib's message*.obj (Message_*, D198) reach wlib / wnet (Wstring, Wtime, ConfigFile), as the client's link
     'vidtest': {'dir': os.path.join('programs', 'vidtest'), 'flags': I.LIB_FLAGS['ww3d2'],
@@ -769,7 +773,7 @@ PROGRAMS = {
                'defines': I.APP_LIBS['app']['defines'], 'subsystem': 'windows', 'runtime': [],
                'libs': ['app', 'wnet', 'wlib', 'binkmovie', 'wwshade', 'ww3d2', 'wwaudio', 'wwsaveload',
                         'wwmath', 'wwlib', 'wwdebug'],
-               'need': [os.path.join('authlogin', 'authlogin.lib')], 'extra_libs': [BINKW32_LIB],
+               'need': [os.path.join('authlogin', 'authlogin.lib'), BINKW32],
                'sys': ['LIBCIMT.LIB', 'WININET.LIB', 'SHELL32.LIB', 'COMCTL32.LIB'],   # comctl32: InitCommonControls (0x847D20, 0x846C90);      # WinInet: settings_store.cpp's lkey thread; shell32: its ShellExecuteExA (0x7CB3D0); the old iostreams (ostream, streambuf) some app files use
                'stubs': False, 'strict': True},
 }
@@ -784,6 +788,10 @@ EXACT_PDB = r'e:\build\beta\G\app\main\client_release\main.pdb'     # retail's N
 EXACT_FLAGS = ['/debug', '/incremental:yes', '/fixed:no', f'/pdb:{EXACT_PDB}']
 # retail's library order (binary.md §5.3 `lo`: member order 85.6 % of retail's; `lo2`: the import descriptors in
 # retail's order); app.lib first, a library not named keeps its place after the named ones
+# oldnames right after libcmt (IM2, 2026-12-13; the /MT objects' directive order -defaultlib:LIBCMT -defaultlib:OLDNAMES):
+# every OLDNAMES member is one empty .text section with no alignment bits (16-byte default), so a pulled alias member
+# 16-aligns the code after it: retail's 7 int3 bytes 0xA401E9 put _com_issue_error at 0xA401F0 after __mbschr, and
+# retail has none at 0xA418DA (urlmon's stubs end at WINMM's second-pass 0xA418E0), where ours had OLDNAMES last
 # uuid after libcmt (IM2, 2026-12-12): retail's IID_IDispatch .. IID_IUnknown 0xB18F68-0xB18FB7 precede comraise's 0xB18FB8
 # libcimt after comsupp (2026-12-10): retail's old-iostream RTTI 0xBD3328, vtables 0xB18FF0 and .text 0xA40B38 follow comraise's
 # ddraw / binkw32 after gdi32 (IC, 2026-12-12): retail resolves DirectDrawCreate and the Bink imports in LINK's second pass
@@ -794,7 +802,7 @@ EXACT_LIB_ORDER = ['ws2_32.lib', 'winmm.lib', 'advapi32.lib', 'kernel32.lib', 'u
                    'wwmath.lib', 'd3dx8.lib', 'ww3d2.lib', 'd3d8.lib', 'dxguid.lib', 'wwlib.lib', 'wwdebug.lib',
                    'vfw32.lib', 'wwaudio.lib', 'mss32.lib', 'wwsaveload.lib', 'comctl32.lib', 'shell32.lib',
                    'authlogin.lib', 'wwshade.lib', 'wininet.lib', 'binkmovie.lib', 'libcpmt.lib',
-                   'libcmt.lib', 'uuid.lib', 'comsupp.lib', 'oleaut32.lib', 'libcimt.lib', 'urlmon.lib']
+                   'libcmt.lib', 'oldnames.lib', 'uuid.lib', 'comsupp.lib', 'oleaut32.lib', 'libcimt.lib', 'urlmon.lib']
 # a library searched again right after another (2026-12-10, TX2): retail's v3_rnd.obj (wwmath; only ww3d2's
 # part_ldr / part_emt reference it) sits between WININET's import stubs 0xA159A0 and binkmovie's members 0xA16250
 # (code 0xA159C0, .rdata 0xB170F4): wwmath.lib was named again after wininet.lib (LINK's second pass put it after
@@ -1036,7 +1044,7 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     if os.path.exists(os.path.join(out, AUTHLOGIN)) and os.path.join(out, AUTHLOGIN) not in libs:
         libs.append(os.path.join(out, AUTHLOGIN))
     if missing:
-        raise SystemExit('build the libraries first (build.py; mkmss32.py lib; mkauthlogin.py): missing '
+        raise SystemExit('build the libraries first (build.py; mkmss32.py lib; mkauthlogin.py; mkbinkw32.py lib): missing '
                          + ', '.join(missing))
     app_dirs = [d for d, _, _ in os.walk(I.dest('app'))]
     # app\packets ahead of the tree's list, as the app compile has it (vc6.ALIAS_PACKETS): a program that includes
@@ -1110,14 +1118,25 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         lines += [f'cd /d "{work}\\libs"', f'lib /nologo /convert {os.path.basename(exact_mss)} > ..\\convlib.log 2>&1',
                   f'cd /d "{work}"', 'subst E: /d >nul 2>&1',
                   'mkdir pdbroot\\' + os.path.dirname(EXACT_PDB)[3:], 'subst E: "%CD%\\pdbroot"']
+    # the exact link (both stages, on the workstation) runs mkenbcrt.py's LINK.EXE: msvcrt.dll 6.0's qsort, as retail's
+    # link machine had, gives the IAT retail's order (C30, binary.md 5.15); every other link keeps the installed one
+    linker = 'link'
+    if exact:
+        if vc6.LOCAL:
+            import mkenbcrt
+            linker = '"%s"' % mkenbcrt.linker()
+        else:
+            print(f'{name}: linked in the VM with the installed LINK.EXE (msvcrt.dll 7.0\'s qsort): the IAT order is '
+                  'not retail\'s (mkenbcrt.py makes the exact link\'s LINK.EXE on the workstation only)')
     if pairs:
         objs1 = [os.path.basename(f) for _, f in pairs]
         lines += [f'cd /d "{work}\\libs"', 'mkdir s2'] + [f'move /y {b} s2\\{b} >nul' for b in objs1] + \
                  [f'copy /y s1\\{b} {b} >nul' for b in objs1] + \
-                 [f'cd /d "{work}"', 'link @link.rsp > link1.log 2>&1', f'copy /y {name}.map stage1.map >nul', f'copy /y {name}.exe stage1.exe >nul',
+                 [f'cd /d "{work}"', f'{linker} @link.rsp > link1.log 2>&1', f'copy /y {name}.map stage1.map >nul', f'copy /y {name}.exe stage1.exe >nul',
+                  'ping -n 2 127.0.0.1 >nul',     # a second apart, so the stamps tell an update from a full link
                   f'cd /d "{work}\\libs"'] + \
                  [f'copy /y s2\\{b} {b} >nul && copy /b {b} +,, >nul' for b in objs1] + [f'cd /d "{work}"']
-    lines += [f'link @link.rsp > link.log 2>&1']
+    lines += [f'{linker} @link.rsp > link.log 2>&1']
     if exact:
         # the converted library comes back for dsp.py's exact project (out/mss32/exact/mss32.lib)
         lines += ['subst E: /d >nul 2>&1', f'copy /y libs\\{os.path.basename(exact_mss)} mss32_long.lib >nul']
@@ -1134,10 +1153,11 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         t.extractall(dst)
     os.remove(tar)
     if pairs and os.path.exists(os.path.join(dst, name + '.exe')):
-        log2 = open(os.path.join(dst, 'link.log'), encoding='latin-1').read()
-        kind = 'a FULL link (the .ilk was not used)' if 'full link' in log2.lower() else 'incremental'
+        link = imagediff.link_state(os.path.join(dst, name + '.exe'))
+        kind = {'incremental': 'incremental', 'full': 'a FULL link (the .ilk was not used)', 'unknown': 'unknown'}
         print(f'{name}: two-stage link, stage 1 with {len(pairs)} object(s) of {stage1} '
-              f'({", ".join(os.path.basename(f) for _, f in pairs[:6])}); stage 2 {kind}')
+              f'({", ".join(os.path.basename(f) for _, f in pairs[:6])}); stage 2 {kind[link["stage2"]]}'
+              + (f': {link["why"]}' if link['why'] else ''))
     if exact and os.path.exists(os.path.join(dst, 'mss32_long.lib')):
         os.replace(os.path.join(dst, 'mss32_long.lib'), exact_mss)
     vc6.ssh(f'cmd /c rmdir /s /q "{work}" & del "{vc6.WORK}\\link_{name}.tar"', check=False)

@@ -29,7 +29,7 @@ class Unknown6F0580EffectClass : public RenderObjEffectClass	// NAME 1: neutral 
 {
 public:
 	Unknown6F0580EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6F0580 (G_ASSERT 'duration != INFINITE_DURATION' l.39, 'duration != 0.0f' l.40)  // NAME 1 [client .. robj]: the base's
-	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6F06E0 (the model's position)  // NAME 3 agree qwen+sonnet [position]: the base's
+	virtual Vector3 Get_Closest_Position(const Vector3 &position);	// +0x08 0x6F06E0 (the model's position)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
 	virtual void Unknown_0C(unsigned duration);			// +0x0C 0x6F0710 (FAIL_IF 'duration == INFINITE_DURATION || duration == 0' l.56: then 1)  // NAME 1 [duration]: the base's
 	virtual void Unknown_18();							// +0x18 0x6F0760 (the model at the source, facing the target)
 };

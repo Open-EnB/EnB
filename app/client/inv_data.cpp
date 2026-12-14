@@ -195,11 +195,11 @@ bool InvDataClass::Unknown_20()
 			}
 		}
 		if (show) {
-			Unknown40.push_back(slot);
-			Unknown30.push_back(index);
+			ShownSlots.push_back(slot);
+			ShownIndices.push_back(index);
 			index++;
 		} else {
-			Unknown30.push_back(-1);
+			ShownIndices.push_back(-1);
 		}
 	}
 	return(true);

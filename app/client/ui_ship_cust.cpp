@@ -27,7 +27,7 @@
 #include "dx8renderer.h"
 #include "..\shared\unknown_signalbase.h"
 #include "..\shared\money.h"
-#include "..\packets\pkstarbasetow.h"
+#include "..\packets\pksbase.h"
 #include "gd_robj.h"
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"

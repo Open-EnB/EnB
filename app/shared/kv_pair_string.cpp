@@ -75,7 +75,7 @@ bool KVStringPairClass::Is_Changed() const
 	return strcmp(value, Unknown10) != 0;
 }
 
-void KVStringPairClass::Update_Saved()
+void KVStringPairClass::Update()
 {
 	free(Unknown10);
 	const char *value = Accessor->Get();
@@ -91,10 +91,10 @@ void KVStringPairClass::Update_Saved()
 **	client.exe 0x4B7FC0-0x4B84A0: KVStringPairClass (D24), vtable 0xAEB810, size 0x14: the string
 **	field's key/value pair. The constructor 0x4B7FC0 (assert on the client's line 22, D25) keeps a
 **	strdup copy of the value ("" for none); the copy constructor 0x4B8170 (line 44) clones the
-**	accessor, and Clone 0x4B8250 inlines it. The slots (kv_pair.h): Get_Type_Name 0x4B8090 ("char *"),
+**	accessor, and Clone 0x4B8250 inlines it. The slots (kv_pair.h): Get_Type 0x4B8090 ("char *"),
 **	Get_Value 0x4B8360 (strncpy), Set_Value_String 0x4B83A0, Is_Changed 0x4B83D0 (strcmp
-**	with the copy), Update_Saved 0x4B8450 (a new copy); the destructor 0x4B80E0 deletes the accessor.
-**	The file's last initialiser 0x4B8490 (CRT table entry 93, after Update_Saved and before kv_tripl's
+**	with the copy), Update 0x4B8450 (a new copy); the destructor 0x4B80E0 deletes the accessor.
+**	The file's last initialiser 0x4B8490 (CRT table entry 93, after Update and before kv_tripl's
 **	0x4B84C0) is std::ctype<unsigned short>::id's guarded atexit, which every file that includes the
 **	STL locale headers emits at its end (kv_list's 0x4B7DB0, kv_tripl's 0x4BB060): the client's file
 **	included one. <string> is the provisional choice (any <xlocale> includer gives the same bytes).

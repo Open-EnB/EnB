@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -726,7 +726,7 @@ void CameraClass::Apply(void)
 	vp.MaxZ = ZBufferMax;
 	DX8Wrapper::Set_Viewport(&vp);
 
-	Matrix4 d3dprojection;
+	Matrix4x4 d3dprojection;
 	Get_D3D_Projection_Matrix(&d3dprojection);
 	DX8Wrapper::Set_Projection_Transform_With_Z_Bias(d3dprojection,ZNear,ZFar);
 	DX8Wrapper::Set_Transform(D3DTS_VIEW,CameraInvTransform);
@@ -762,7 +762,7 @@ float CameraClass::Get_Aspect_Ratio(void) const
 	return AspectRatio;
 }
 
-void CameraClass::Get_Projection_Matrix(Matrix4 * set_tm)
+void CameraClass::Get_Projection_Matrix(Matrix4x4 * set_tm)
 {
 	WWASSERT(set_tm != NULL);
 	
@@ -770,7 +770,7 @@ void CameraClass::Get_Projection_Matrix(Matrix4 * set_tm)
 	*set_tm = ProjectionTransform;
 }
 
-void CameraClass::Get_D3D_Projection_Matrix(Matrix4 * set_tm)
+void CameraClass::Get_D3D_Projection_Matrix(Matrix4x4 * set_tm)
 {
 	WWASSERT(set_tm != NULL);
 	Update_Frustum();
@@ -798,7 +798,7 @@ void CameraClass::Get_View_Matrix(Matrix3D * set_tm)
 	*set_tm = CameraInvTransform;
 }
 
-const Matrix4 & CameraClass::Get_Projection_Matrix(void)
+const Matrix4x4 & CameraClass::Get_Projection_Matrix(void)
 {
 	Update_Frustum();
 	return ProjectionTransform;
@@ -823,3 +823,6 @@ float CameraClass::Compute_Projected_Sphere_Radius(float dist,float radius)
 }
 
 // EnB: CameraClass::Get_Vertical_FOV / Get_Horizontal_FOV reordered to match client 0x945970 / 0x945990.
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

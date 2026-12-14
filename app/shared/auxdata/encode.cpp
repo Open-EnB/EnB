@@ -276,7 +276,7 @@ void TreeCodecClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	switch (Mode) {
 		case 0:
-			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
+			Failed = !static_cast<DeltaItem *>(delta)->Peek_Inv_Data(*Buffer, *Base);
 			break;
 		case 1:
 			delta->Validate();
@@ -392,7 +392,7 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 	}
 	if (whole) {
 		if (updated) {
-			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
+			Failed = !static_cast<DeltaItem *>(delta)->Peek_Inv_Data(*Buffer, *Base);
 		} else if (defaulted) {
 			delta->Validate();
 		} else if (cleared) {
@@ -579,7 +579,7 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 					record->Cleared.Set_All();
 					break;
 			}
-			Records[id] = record; record->Compound->Items.size(); record->Compound->Items.size();
+			Records[id] = record; record->Compound->Items.size(); record->Compound->Items.size();	// device (D302): dead-read x2, holds 0x4A58C0 0x4A9C30 (budgetdev measure)
 		} else {
 			Records[id] = new LeafRecordClass(delta, kind == 0);
 		}

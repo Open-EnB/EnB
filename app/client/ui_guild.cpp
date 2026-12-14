@@ -17,7 +17,7 @@
 #include "fontmanager.h"
 #include "client.h"
 #include "..\input\input.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "gd_robj.h"
 #include "rendobj.h"
 #include "..\audio\soundlib.h"
@@ -34,7 +34,7 @@ public:
 };
 
 #include "ui_guild.h"	// GuildInterface, the guild window (its declaration, moved out of this file for cpacket.cpp and sclient.cpp)
-#include "..\packets\pkguildranknamesrequestclient.h"
+#include "..\packets\pkguild.h"
 
 
 

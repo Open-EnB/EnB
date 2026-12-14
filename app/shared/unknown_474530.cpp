@@ -222,8 +222,8 @@ void LandClass::Render(RenderInfoClass &rinfo)
 	sea_quads.Reset_Active();
 	float extent_x = Field->Get_Spacing() * (float)(unsigned int)PatchSize;
 	float ys = Field->Get_YSpacing(); float extent_y = (float)(unsigned int)PatchSize * ys;
-	bool companion = TheDisplacementMapLand->Unknown11;
-	TheDisplacementMapLand->Render(rinfo);
+	bool companion = DisplacementMapLand->Unknown11;  // NAME 2 builder
+	DisplacementMapLand->Render(rinfo);
 	int level, i;
 	level = 0; do {
 		LandPatchClass **patch = Patches;
@@ -293,7 +293,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 			}
 		}
 		DX8Wrapper::Set_Index_Buffer(ib, 0);
-		Matrix4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);	// NAME 2 builder: a named local (the client keeps it in a slot of its own, apart from the patch transform's Transpose result)
+		Matrix4x4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);	// NAME 2 builder: a named local (the client keeps it in a slot of its own, apart from the patch transform's Transpose result)
 		for (i = 0; i < SeaCount; i++) {
 			DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, (unsigned short)sea_quads.Count());
 			{
@@ -482,7 +482,7 @@ void LandClass::Load_Prototypes(std::vector<std::string> &names, INIClass &ini, 
 // 0x478B50: Load_Prototypes 0x478970, which nothing calls in the client, is inlined here (the level that
 // leaves the string's assign and the names' insert out of line); the two early returns give the client's frame
 // (the ini below the section counter, D252)
-void LandClass::Load_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename)
+void LandClass::Load_Decorations_Ini(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename)  // NAME 2 builder [names 2, decorations 2, filename 2]
 {
 	INIClass ini;
 	char section[256];
@@ -494,7 +494,7 @@ void LandClass::Load_Decorations_Ini(std::vector<std::string> &names, std::vecto
 	int n = 0;
 	sprintf(section, "DECO%d", n);
 	while (ini.Find_Section(section) != NULL) {
-		LandDecorationStruct decoration;
+		DecorationInfoStruct decoration;  // NAME 2 builder
 		decoration.Proto = ini.Get_Int(section, "DecID", 0);
 		if ((unsigned int)decoration.Proto >= proto_count) {
 			decoration.Proto = 0;
@@ -521,7 +521,7 @@ void LandClass::Load_Decorations_Ini(std::vector<std::string> &names, std::vecto
 
 // 0x4791D0: the prototypes and decorations as an ini (Load_Decorations_Ini's layout; M is the matrix column by column,
 // "%f" then ",%f"); nothing when either list is empty
-void LandClass::Save_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename)
+void LandClass::Save_Decorations_Ini(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename)  // NAME 2 builder [names 2, decorations 2, filename 2]
 {
 	INIClass ini;
 	unsigned int proto_count = names.size();
@@ -538,7 +538,7 @@ void LandClass::Save_Decorations_Ini(std::vector<std::string> &names, std::vecto
 	}
 	for (i = 0; i < count; i++) {
 		sprintf(section, "DECO%d", i);
-		LandDecorationStruct &decoration = decorations[i];
+		DecorationInfoStruct &decoration = decorations[i];  // NAME 2 builder
 		ini.Put_Int(section, "DecID", decoration.Proto);
 		const Matrix3D &tm = decoration.Transform;
 		std::string m;
@@ -561,7 +561,7 @@ void LandClass::Save_Decorations_Ini(std::vector<std::string> &names, std::vecto
 	ini.Save(filename);
 }
 
-void LandClass::Load_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename)
+void LandClass::Load_Decorations(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename)  // NAME 2 builder [names 2, decorations 2, filename 2]
 {
 	if (Field == NULL) {
 		return;
@@ -605,7 +605,7 @@ void LandClass::Load_Decorations(std::vector<std::string> &names, std::vector<La
 		pos.Y = record.Y;
 		pos.Z = Field->Get_Height(pos);
 		tm.Set_Translation(pos);
-		LandDecorationStruct decoration;
+		DecorationInfoStruct decoration;  // NAME 2 builder
 		decoration.Proto = record.Proto;
 		if ((unsigned int)decoration.Proto > count) {
 			decoration.Proto = 0;
@@ -619,7 +619,7 @@ void LandClass::Load_Decorations(std::vector<std::string> &names, std::vector<La
 
 // The decorations as the .dec file: the prototype names (32 bytes each), then per decoration its record (the translation through
 // Get_Translation's out-parameter form, as the client's frame shows)
-void LandClass::Save_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename)	// NAME 2 builder [names 2, decorations 2, filename 2]
+void LandClass::Save_Decorations(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename)	// NAME 2 builder [names 2, decorations 2, filename 2]
 {
 	unsigned int count = names.size();	// NAME 2 builder
 	unsigned int decoration_count = decorations.size();	// NAME 2 builder
@@ -684,10 +684,10 @@ void LandClass::Generate_Decorations(int set)
 	if (proto_count <= 0) {
 		return;
 	}
-	std::vector<LandDecorationStruct> decorations;
+	std::vector<DecorationInfoStruct> decorations;  // NAME 2 builder
 	Random4Class random(0x1105);
 	for (int i = 0; i < count; i++) {
-		LandDecorationStruct decoration;
+		DecorationInfoStruct decoration;  // NAME 2 builder
 		decoration.Proto = Pick_Random_Number(random, 0, proto_count - 1);
 		decoration.Scale = random.Get_Float() * (max_scale - min_scale) + min_scale;
 		Vector3 pos;
@@ -802,7 +802,7 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<V
 // shadow turned onto the ground's normal (the quaternion from z to the normal, its half angle not normalised) and lifted 3
 // units along it; then the patch records' vertex and index buffers. Nothing when the height field wraps. Overbright
 // modify-on-load is on while the prototypes load when the land's +0x135 is set.
-void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations)
+void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations)  // NAME 2 builder [names 2, decorations 2]
 {
 	int count = decorations.size();
 	if (count < 1) {
@@ -908,7 +908,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		memset(tree_counts, 0, PatchCount * sizeof(unsigned short));
 		memset(shadow_counts, 0, PatchCount * sizeof(unsigned short));
 		for (int d = 0; d < count; d++) {
-			LandDecorationStruct decoration;
+			DecorationInfoStruct decoration;  // NAME 2 builder
 			float gi, gj;
 			MeshClass *mesh;
 			if (HasTrees) {

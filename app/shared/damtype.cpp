@@ -186,8 +186,8 @@ float Get_Volatility_Multiplier(int dam_type)
 	float volatility = Get_Damage_Volatility(dam_type);
 	FAIL_IF(volatility < 0.0f) return 1.0f;
 	FAIL_IF(volatility > 1.0f) return 1.0f;
-	int range = TheRandom(0, (int)(volatility * 100.0f));	// NAME 1 [range]: neutral
-	if (TheRandom() % 2) {
+	int range = GlobalRandom(0, (int)(volatility * 100.0f));	// NAME 1 [range]: neutral
+	if (GlobalRandom() % 2) {
 		range = -range;
 	}
 	float volatility_multiplier = 1.0f + range * 0.01f;

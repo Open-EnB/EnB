@@ -36,7 +36,7 @@ struct BrowserInfoStruct								// NAME 3 agree qwen+sonnet; was Unknown_7C9F00S
 
 // The object the browsers get as their game dispatch (window.external): ATL's CComObject<GameDispatch>
 // aggregating CreateStdDispatch over the embedded type library (table 0xB07350; base 0xB07368).
-template <class T> class GameDispatchBaseClass :							// NAME 2 builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class); a class template over its derived class (ATL style): the client emits its deleting destructor 0x7CD730 in the template pass
+template <class T> class GameDispatchBaseClass :							// NAME 2 builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class); a class template over its derived class (ATL style): the client emits its deleting destructor 0x7CD730 in the template pass  // PLACEMENT: provisional (D137): a class template for 0x7C9CD0 / 0x7CD730 by the ??_G in the template pass; the client's ATL base would place it
 	public CComObjectRootEx<CComSingleThreadModel>,
 	public IGameDispatch
 {

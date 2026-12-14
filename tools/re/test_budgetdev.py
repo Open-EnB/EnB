@@ -123,6 +123,17 @@ class ScanTest(unittest.TestCase):
         self.assertEqual([(r['lines'], r['found']) for r in rows], [([4], 'code: if (0) x2')])
         self.assertEqual(rows[0]['items'], ['if (0) { ini.Get_Int(s, "x", 0); }', 'if (false) { g(); h(); }'])
 
+    def test_if0_block_with_a_label_is_live(self):
+        # expr_math_parser_impl.cpp: `if (0) { null_out: return NULL; }` is a goto target, reached: not a device
+        src = ('// 0x401000\nint *f(int a)\n{\n\tif (a) { goto null_out; }\n\tif (0) {\nnull_out:\n\t\treturn NULL;\n\t}\n'
+               '\tif (0) { g(); }\n\tswitch (a) { case 1: if (0) { h(); } default: break; }\n\treturn &a;\n}\n')
+        td = tempfile.mkdtemp(prefix='budgetdev_')
+        p = os.path.join(td, 'b.cpp')
+        with open(p, 'w', newline='\n') as f:
+            f.write(src)
+        rows = [r for r in B.scan_file(p, 'app/b.cpp', {0x401000}, set(), {}) if r['kind'] == 'dead-read']
+        self.assertEqual([r['items'] for r in rows], [['if (0) { g(); }', 'if (0) { h(); }']])
+
     def test_near_misses_group_a_pragma_pair(self):
         rows = [{'kind': 'auto-inline', 'file': 'a.cpp', 'address': '0x401000', 'function': 'f', 'lines': [3],
                  'spans': [[10, 30], [90, 110]], 'held': ['0x402000']},
@@ -419,8 +430,8 @@ class AccuracyTest(unittest.TestCase):
                                                        {0x401000})], ['dead-read'])       # a dead read, not both
 
     def test_evidence_rows_carry_their_kind(self):
-        r = {'kind': 'inline-helper', 'file': 'app/client/fontsys.cpp', 'function': 'Step_Colour'}
-        self.assertTrue(B.evidence_of(r).startswith('shape at 3 sites: '))
+        r = {'kind': 'inline-helper', 'file': 'app/client/starmap_pip.cpp', 'function': 'Delete_Labels'}
+        self.assertTrue(B.evidence_of(r).startswith('shape at 2 sites: '))
         self.assertTrue(all(isinstance(v, tuple) and len(v) == 2 for v in B.EVIDENCE.values()))
 
     def test_helper_comment_naming_its_caller(self):
@@ -476,6 +487,19 @@ class AccuracyTest(unittest.TestCase):
         with open(os.path.splitext(p)[0] + '.h', 'w', newline='\n') as f:
             f.write(hdr)
         self.assertEqual(B.scan_file(p, 'app/g.cpp', known, set(), {}), [])
+
+    def test_overloaded_constructor_slot_in_the_header(self):
+        # soundlib.cpp: two SoundDefinition constructors in the header (0x43D3E0 / 0x43DF90); the definition's
+        # parameter types pick its slot, so the if (0) device in the first is in 0x43D3E0, not in "not exact"
+        hdr = ('class S\n{\npublic:\n\tS(INIClass &ini, const char *section);\t// 0x401100\n'
+               '\tS(const char *filename);\t// 0x401200\n};\n')
+        src = ('S::S(INIClass &ini, const char *section) :\n\tX(0)\n{\n\tif (0) { ini.Get_Int(section, "x", 0); }\n}\n'
+               'S::S(const char *name) :\n\tX(1)\n{\n}\n')
+        known = {0x401100, 0x401200}
+        rows = [r for r in self.scan(src, known, header=hdr) if r['kind'] == 'dead-read']
+        self.assertEqual([(r['address'], r['lines']) for r in rows], [('0x401100', [4])])
+        self.assertEqual(B.param_types('void f(const std::pair<int, char> &p, int n = 3, unsigned int, char *const v)'),
+                         ['conststd::pair<int,char>&', 'int', 'unsignedint', 'char*const'])
 
     def test_volatile_read(self):
         src = ('// 0x401000\nvoid A::f()\n{\n\tbool b = x > now && !(*(volatile bool *)&was);\n'
@@ -591,6 +615,23 @@ class CheckTest(unittest.TestCase):
             with open(p, 'w', newline='\n') as f:
                 f.write(old.replace('Children', 'Items'))
             self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+            # a member renamed in the file (G3: ui_chat_panel's Unknown34 -> FontStyle): its dead read is not new
+            old = ('struct P { int Unknown34; };\nstruct Q { int Unknown34; };\n// 0x401000\nvoid A::f(P *p, Q *q)\n{\n'
+                   '\tGo(); p->Unknown34; q->Unknown34;\n\tp->Unknown34 = 1;\n}\n')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old)
+            run('commit', '-qam', 'r')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old.replace('p->Unknown34', 'p->FontStyle').replace('struct P { int Unknown34', 'struct P { int FontStyle'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)   # Q's Unknown34 stays
+            with open(p, 'w', newline='\n') as f:       # renamed, and one read more of it: added
+                f.write(old.replace('p->Unknown34', 'p->FontStyle').replace('Go();', 'Go(); p->FontStyle;'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
+            with open(p, 'w', newline='\n') as f:       # a read of another member, the old one still there: added
+                f.write(old.replace('Go(); p->Unknown34;', 'Go(); p->Unknown34; p->Other;'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
+            self.assertEqual(B.member_diff('p->Unknown34;', 'p->FontStyle;'), {'Unknown34': 'FontStyle'})
+            self.assertIsNone(B.member_diff('Old::f();', 'New::f();'))     # not a member: no rename
             # a function with no address renamed in place keeps its device (C29: LookupClass::Is_Set -> DeltaLookup::Is_Valid)
             old = 'bool OldClass::Is_Set(int i)\n{\n\tGo(); List.size();\n\treturn(true);\n}\n'
             with open(p, 'w', newline='\n') as f:

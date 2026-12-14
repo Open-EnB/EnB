@@ -2,7 +2,7 @@
 #ifndef UNKNOWN_HTMLBLOCK_H
 #define UNKNOWN_HTMLBLOCK_H
 
-#include "unknown_htmlattrib.h"
+#include "tagset.h"
 
 // One laid-out piece of a block's text: 0x50 bytes, deleted by the block's destructor.
 struct HtmlItemStruct  // NAME 2: what htmlview's parser lays out in a block (position, size, its attribute stacks)

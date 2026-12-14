@@ -53,7 +53,7 @@
 // main.cpp's (the object at 0x445330-0x445725, 'Main.cpp:' in its log texts): the exception hooks, the build texts, the
 // window-message handlers
 #include "main.h"	// main.cpp's: Unknown_445330 (Exception_Handler), Application_Exception_Callback, the WM_ACTIVATEAPP / WM_DESTROY / WM_CLOSE handlers
-#include "unknown_445560.h"	// Get_Build_Time / Get_Build_Date / Get_Build_Type (the string resources), Unknown_BDBE4C (GetTickCount at start-up)
+#include "version.h"	// Get_Build_Time / Get_Build_Date / Get_Build_Type (the string resources), StartupTickCount (GetTickCount at start-up)
 
 
 
@@ -117,7 +117,7 @@
 
 
 // The font system's four objects: fontdatabase.h's FontDatabaseClass (0xBE67B8) and FontStringFilesClass (0xBE67BC),
-#include "..\client\fontmanager.h"	// FontManagerClass (0xBE67C4) over fontdatabase.h
+#include "..\client\fontmanager.h"	// FontManager (0xBE67C4) over fontdatabase.h
 #include "..\client\unknown_fontsound.h"	// Unknown_6BCFB0Class (0xBE67B4)
 
 
@@ -428,7 +428,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	((SimpleFileFactoryClass *)_TheWritingFileFactory)->Set_Sub_Directory("..\\data\\client\\output\\;");
 
 	WWMath::Init();
-	Unknown_BDBE4C = GetTickCount();
+	StartupTickCount = GetTickCount();
 	Unknown_509E70();
 	Unknown_Debug_Printf("Build: %s %s %s\n", Get_Build_Type(), Get_Build_Date(), Get_Build_Time());
 
@@ -550,7 +550,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		Unknown_Debug_Begin_Step("starting up font system");
 		fontDatabase = new FontDatabaseClass;
-		TheFontManager = new FontManagerClass;
+		TheFontManager = new FontManager;
 		TheFontSoundManager = new Unknown_6BCFB0Class;
 		Unknown_BE67BC = new FontStringFilesClass;
 		if (!purchase) {

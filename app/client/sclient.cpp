@@ -115,7 +115,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // (InterfaceMemberClass, their base, is in intrface.h; pdaint.cpp's PDAInterface in sclient.h: the main view reads the PDA)
 
 #include "camera_manager.h"
-#include "..\packets\pktriggeremote.h"			// TriggerEmotePacketClass (TRIGGER_EMOTE 161): the emotes (0x747C70)
+#include "..\packets\pkemote.h"			// TriggerEmotePacketClass (TRIGGER_EMOTE 161): the emotes (0x747C70)
 
 
 
@@ -128,7 +128,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // (the stand-in SClientUnknown135CViewClass went, 2026-12-02: 0x742530 reads StarbaseViewClass::PTrade; a line keeps the asserts' __LINE__)	// NAME 1: neutral (D10)
 
 #include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
-#include "..\packets\pkguildranknamesrequestclient.h"
+#include "..\packets\pkguild.h"
 
 
 
@@ -257,7 +257,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 // The camera manager's callback: SignalBaseClass::MemberCallback (unknown_signalbase.h; vtable 0xB032D8 over the base's
 // 0xAEDB58, RTTI 0xB9AC18 names the object's class SpaceClientClass): its members out of line, the destructor 0x758EF0,
-// 0x7593E0, 0x759400, 0x759420 (Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Execute), 0x7599B0 (deleting destructor)
+// 0x7593E0, 0x759400, 0x759420 (Get_Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Execute), 0x7599B0 (deleting destructor)
 #include "..\shared\unknown_signalbase.h"
 typedef SignalBaseClass::CallbackClass SClientCallbackBaseClass;	// NAME 1 [SClientCallbackBaseClass]: neutral (D10)
 typedef SignalBaseClass::MemberCallback<CameraModuleClass, SpaceClientClass, void (SpaceClientClass::*)(CameraModuleSignal *, CameraModuleClass *), CameraModuleSignal> SClientCallbackClass;	// NAME 1 [SClientCallbackClass]: neutral (D10)
@@ -726,7 +726,7 @@ void SpaceClientClass::Process_Messages()
 
 
 
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 
 
 
@@ -779,7 +779,7 @@ void SpaceClientClass::Unknown_7429B0()
 
 #include "..\shared\observer.h"					// Frame_Toggle
 
-#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds 0x4A3B40
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 
 
 
@@ -2304,7 +2304,7 @@ void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (s
 }
 
 // 0x745730
-unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)	// NAME 2 builder [id 2]: ClientClass's slot
+int SpaceClientClass::Set_Avatar_ID(int id)	// NAME 5 thunk confirmed [id 2]: ClientClass's slot
 {
 	return(ClientClass::Set_Avatar_ID(id));
 }
@@ -3421,7 +3421,7 @@ invalid:
 	return(true);
 }
 
-#include "..\packets\pkmessagestring.h"
+#include "..\packets\pkmsgstring.h"
 
 #include "..\packets\pkincapacitancerequest.h"
 
@@ -3604,7 +3604,7 @@ void SpaceClientClass::Unknown_74B640()	// NAME 1 neutral: a placeholder kept (s
 	}
 }
 
-#include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x8A2D70): 0x74B680, 0x74BA30
+#include "..\packets\pksbase.h"	// StarbaseRequestPacketClass (0x8A2D70): 0x74B680, 0x74BA30
 
 // 0x74B680 (cpacket.cpp: starbase tow 80 and STARBASE_SET 79's entry, request false): the avatar stopped (0x745E40,
 // 0x745B90, 0x745C70 inline), the starbase's sector (0x750A70 inline) and its view made current; request: the
@@ -5461,10 +5461,10 @@ void SpaceClientClass::Unknown_7518A0()
 	for (int lp = 0; lp < 1; lp++) {
 		switch (lp) {
 			case 0:
-				// the element type is cpacket.cpp's stand-in for the root (SClientUnknown12C4Class, an
-				// UnknownSendRootClass); the client's is the Hull root (aux_roots.h)
+				// the elements are AuxDataClass pointers (the vector's instantiation by the thunk order); the
+				// client's is the Hull root (aux_roots.h)
 				G_ASSERT(!PlayerVarAuxData[lp]);
-				PlayerVarAuxData[lp] = (SClientUnknown12C4Class *)new HullPreviewAuxDataClass(AvatarID);
+				PlayerVarAuxData[lp] = new HullPreviewAuxDataClass(AvatarID);
 				break;
 			default:
 				G_ASSERT(false);
@@ -5491,7 +5491,7 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 	DurationClass base(0);
 	from->Unknown_0C(buf);
 	buf.Set_Position(0);
-	to->Peek_Inv_Data(buf, base);
+	static_cast<DeltaItem *>(to)->Peek_Inv_Data(buf, base);
 	to->Invalidate();
 }
 

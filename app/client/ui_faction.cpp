@@ -227,7 +227,7 @@ bool FactionInterface::Process_Input(int key)
 
 
 // 0x58DC20
-// (exact: the element reads through DeltaItemArrayClass::Get_Item, the slider through its inline Get_Value(), listed zeroed before shown; attempts.py 0x58DC20)
+// (exact: the element reads through DeltaItemVector::Get_Item, the slider through its inline Get_Value(), listed zeroed before shown; attempts.py 0x58DC20)
 void FactionInterface::Unknown_58DC20(bool arg)
 {
 	FAIL_IF(!Get_Client()) return;
@@ -386,8 +386,8 @@ void Unknown58E210Class::Set_Faction(const std::string &faction, float reaction)
 {
 	FactionName = faction;
 	const std::string &name = FactionDatabaseClass::Get_Name(faction);
-	if (Unknown34 != NULL) {
-		Unknown34->Change_Text(name.c_str(), 0);
+	if (FontStyle != NULL) {
+		FontStyle->Change_Text(name.c_str(), 0);
 	}
 
 	float value = WWMath::Clamp(reaction / 10000.0f, -1.0f, 1.0f);	// NAME 2 builder: the faction standing, -1 (hate) to 1 (love)

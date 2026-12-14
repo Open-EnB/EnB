@@ -10,7 +10,7 @@
 #include "gd_robj.h"
 #include "textgadg.h"
 #include "local_interface_sort.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"

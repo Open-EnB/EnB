@@ -9,9 +9,9 @@
 **	pushes their material passes around the track's render. Both are declared in rs_proj_sup.h
 **	(PROVISIONAL name, D137); their bases are proj_man.h's ProjectionSourceClass / ProjectionTargetClass.
 */
+#include "colmath.h"
 #include "rs_track.h"
 #include "rinfo.h"
-#include "colmath.h"
 #include "..\shared\g_assert.h"
 
 // @0x45D9E0
@@ -103,4 +103,6 @@ void *Unknown45DC80Class::Get_Projection_Object_ID(void)
 **	optimizer drops that release (the member is NULL) but keeps the unwind states it adds (state 2 before
 **	Create_Projection). The receiver's destructor is declared (the client stores its vtables first).
 **	UseBlob is bit 7 of RenderStateTrackerClass::Flags ((x & 0x80) != 0 gives the client's shr al, 7).
+**	colmath.h comes before rs_track.h (IM4, run 2026-12-13): the /YX creator's lag then puts ~RefCountClass
+**	0x45E1B0 behind the ??_E thunks 0x45E190 / 0x45E1A0 and ProjectionSourceClass's ??_E in place, as the client.
 */

@@ -9,7 +9,7 @@
 #include <string.h>
 #include "..\..\wwlib\inisup.h"
 #include "..\main\unknown_4441e0.h"
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 #include "..\..\wwlib\argv.h"
 #include <mmsystem.h>
 #include <string>	// the client object ends with <string>'s guard 0x43BFA0 (CRT entry 8)
@@ -300,7 +300,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			}
 			break;
 		case 2:
-			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			SilenceEndTime = GlobalRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}
@@ -313,7 +313,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			} else {
 				Queue_Themes(CurrentMusicType, theme_race);
 			}
-			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			SilenceEndTime = GlobalRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}
@@ -356,7 +356,7 @@ void MusicManagerClass::Queue_Themes(int type, int race)
 			}
 		}
 		while (themes.size() != 0) {
-			int pick = TheRandom(0, themes.size() - 1);
+			int pick = GlobalRandom(0, themes.size() - 1);  // NAME 2 builder
 			theme = themes[pick];
 			MusicLists[type].Queue_Random_Component(theme);
 			themes.erase(&themes[pick]);

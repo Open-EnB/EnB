@@ -4,7 +4,7 @@
 #define CAMCTRL_ENTERSECTOR_H
 
 #include "camctrl.h"
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 
 // The camera manager's fifth controller (state 4; vtable 0xB04C98, 0x14 bytes): a camera beside the avatar at a random
 // angle, for five seconds, then request 7

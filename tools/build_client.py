@@ -102,7 +102,10 @@ def ensure_import_libs(logs):
     if not os.path.exists(os.path.join(REPO, 'build', 'authlogin', 'authlogin.lib')):
         if py('tools/vc6/mkauthlogin.py', log=os.path.join(logs, 'mkauthlogin.log')):
             fail('mkauthlogin.py failed (build/client/logs/mkauthlogin.log)')
-    print('   mss32.lib and authlogin.lib ready')
+    if not os.path.exists(os.path.join(REPO, 'build', 'binkw32', 'binkw32.lib')):
+        if py('tools/vc6/mkbinkw32.py', 'lib', log=os.path.join(logs, 'mkbinkw32.log')):
+            fail('mkbinkw32.py lib failed (build/client/logs/mkbinkw32.log)')
+    print('   mss32.lib, authlogin.lib and binkw32.lib ready')
 
 
 def unresolved_count(text):

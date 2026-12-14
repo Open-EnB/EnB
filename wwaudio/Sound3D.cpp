@@ -54,7 +54,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 SimplePersistFactoryClass<Sound3DClass, CHUNKID_SOUND3D> _Sound3DPersistFactory;
 
-bool Sound3DClass::_UnknownDopplerFlag;
+bool Sound3DClass::_DopplerEnabled;
 
 
 enum
@@ -194,7 +194,7 @@ Sound3DClass::On_Frame_Update (unsigned int milliseconds)
 		prev_tm = m_Transform;
 	}
 
-	if (_UnknownDopplerFlag && m_bAutoCalcVel && Get_Class_ID () != CLASSID_LISTENER) {
+	if (_DopplerEnabled && m_bAutoCalcVel && Get_Class_ID () != CLASSID_LISTENER) {
 		Vector3 last_pos = prev_tm.Get_Translation ();
 		Vector3 curr_pos = m_Transform.Get_Translation ();
 		if (last_pos != curr_pos) {
@@ -308,7 +308,7 @@ Sound3DClass::Set_Listener_Transform (const Matrix3D &tm)
 		//
 		//	E&B: track the listener's velocity for the Doppler effect (see Set_Velocity)
 		//
-		if (_UnknownDopplerFlag && m_bAutoCalcVel) {
+		if (_DopplerEnabled && m_bAutoCalcVel) {
 			m_Unknown148 = tm.Get_Translation () - m_ListenerTransform.Get_Translation ();
 
 			unsigned int now = TIMEGETTIME ();

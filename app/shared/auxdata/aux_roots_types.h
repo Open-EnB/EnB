@@ -44,7 +44,7 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 
 
 
-// leaf vtable 0xB00A00's value type is wwmath's Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (vtable 0xAEB484, kv_encoder.cpp's) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (Vector3's operator!=)
+// leaf vtable 0xB00A00's value type is wwmath's Vector3: its slot +0x00 0x703D50 builds KVTemplatePairClass<Vector3> (vtable 0xAEB484, kv_encoder.cpp's) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (Vector3's operator!=)
 #include "vector3.h"
 // (Vector3's Type_Name: strconv_lib.h, beside its converters)
 // its writer and reader are strconv_lib.h's (strconv_lib.cpp 0x4A3750 Value_To_String,
@@ -69,10 +69,10 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 
 // leaf vtable 0xB011D4's value type is unsigned int: its KVAccessorClass table 0xAEB258 (slot 0 KVAccessorClass<unsigned int>'s ??_G) is stored by 0x706D80
 #include "..\..\common\manufacturing_defs.h"	// the subcategory, mode, validity and difficulty types (vtables 0xB0122C, 0xB013EC, 0xB01394, 0xB0133C) and their converters
-inline const char *Type_Name(MfgSubCategoryEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708690 says 'int'  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(ManufacturingDifficultyEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708AE0 says 'int'  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(ManufacturingValidityEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708970 says 'int'  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(ManufacturingModeEnum) { return "int"; }	// the KVPair's Get_Type_Name 0x708800 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(MfgSubCategoryEnum) { return "int"; }	// the KVPair's Get_Type 0x708690 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(ManufacturingDifficultyEnum) { return "int"; }	// the KVPair's Get_Type 0x708AE0 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(ManufacturingValidityEnum) { return "int"; }	// the KVPair's Get_Type 0x708970 says 'int'  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(ManufacturingModeEnum) { return "int"; }	// the KVPair's Get_Type 0x708800 says 'int'  // NAME 2 builder: the pairs' type-name overload
 
 
 
@@ -88,14 +88,14 @@ inline const char *Type_Name(ManufacturingModeEnum) { return "int"; }	// the KVP
 
 
 
-// NAME 5: the client's Get_Type_Name string 'InvSlotStruct' (KVPair vtable 0xB01E28, 0x709C80 inline, string 0xB94480), leaf vtable 0xB016DC: its slot +0x00 0x706DF0 builds that KVPair (the Mounts elements)
+// NAME 5: the client's Get_Type string 'InvSlotStruct' (KVPair vtable 0xB01E28, 0x709C80 inline, string 0xB94480), leaf vtable 0xB016DC: its slot +0x00 0x706DF0 builds that KVPair (the Mounts elements)
 struct InvSlotStruct { int I00; int I04; int I08; InvSlotStruct() : I00(-1), I04(-1), I08(-1) {} InvSlotStruct(const InvSlotStruct &v) { I00 = v.I00; I04 = v.I04; I08 = v.I08; } };	// vtable 0xB016DC, 12 bytes, constructed {-1, -1, -1} (the Mounts elements' default, Ship 0x6F6E29); the copy constructor is the client's: sclient's 0x751BE0 calls it out of line (0x752170)
 inline bool operator!=(const InvSlotStruct &a, const InvSlotStruct &b) { return a.I00 != b.I00 || a.I04 != b.I04 || a.I08 != b.I08; }	// the accessor's Set 0x7080C0 compares the three ints (cmp / jne)
-inline const char *Type_Name(const InvSlotStruct &) { return "InvSlotStruct"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(const InvSlotStruct &) { return "InvSlotStruct"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value)
 inline char *Value_To_String(char *buf, int, const InvSlotStruct &value) { sprintf(buf, "%d,%d,%d", value.I00, value.I04, value.I08); return buf; }	// Get_Value_String 0x709CA0 (the size unused)
 inline bool String_To_Value(const char *text, InvSlotStruct *value) { return sscanf(text, "%d,%d,%d", &value->I00, &value->I04, &value->I08) == 3; }	// Set_Value_String 0x709E10
 #include "..\..\common\item_state.h"	// ItemStateEnum (KVPair vtable 0xB019F4, leaf vtable 0xB017EC) and its converters 0x842930 / 0x842970
-inline const char *Type_Name(ItemStateEnum) { return "ItemStateEnum"; }	// the client's Get_Type_Name string (0x707FF0 inline)  // NAME 2 builder: strconv_lib.h's type-name overload
+inline const char *Type_Name(ItemStateEnum) { return "ItemStateEnum"; }	// the client's Get_Type string (0x707FF0 inline)  // NAME 2 builder: strconv_lib.h's type-name overload
 
 
 
@@ -125,7 +125,7 @@ inline const char *Type_Name(ItemStateEnum) { return "ItemStateEnum"; }	// the c
 
 #include "..\..\common\prof.h"	// leaf vtable 0xB03588's value type: KVAccessorClass table 0xAEC9C8 is stored by both ~KVPointerAccessor<ProfessionType> 0x4F76E0 and this accessor's destructor 0x7595F0
 #include "..\..\common\race.h"	// leaf vtable 0xB035E0's value type: KVAccessorClass table 0xAEC9DC is shared with shipcust_desc's RaceType accessor likewise
-// the profession's and race's pairs name their type from the saved value (prof.cpp 0x848CA0, race.cpp 0x848FF0: kv_pair.h's Get_Type_Name passes it)
+// the profession's and race's pairs name their type from the saved value (prof.cpp 0x848CA0, race.cpp 0x848FF0: kv_pair.h's Get_Type passes it)
 
 
 

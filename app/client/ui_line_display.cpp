@@ -92,7 +92,7 @@
 
 
 // 0x5A4B50
-EphemeralStruct::EphemeralStruct(int index, INIClass &ini) : Type(""), Text(""), TotalChance(0)
+LineDisplayInfo::LineDisplayInfo(int index, INIClass &ini) : Type(""), Text(""), TotalChance(0)  // NAME 5 thunk confirmed [index 2, ini 2]
 {
 	for (int i = 0; i < 5; i++) {
 		FontType[i] = "";
@@ -127,9 +127,9 @@ EphemeralStruct::EphemeralStruct(int index, INIClass &ini) : Type(""), Text(""),
 	}
 }
 
-std::string EphemeralStruct::Pick_Font()
+std::string LineDisplayInfo::Pick_Font()
 {
-	int roll = TheRandom(0, TotalChance);
+	int roll = GlobalRandom(0, TotalChance);  // NAME 2 builder
 	for (int i = 0; i < 5; i++) {
 		if (Chance[i] > roll && FontType[i] != "") {
 			return FontType[i];
@@ -186,7 +186,7 @@ LineDisplayInterface::~LineDisplayInterface()
 		delete *line;
 	}
 	History.clear();
-	std::hash_map<std::string, EphemeralStruct *>::iterator e;
+	std::hash_map<std::string, LineDisplayInfo *>::iterator e;  // NAME 2 builder
 	for (e = EphemeralMap.begin(); e != EphemeralMap.end(); ++e) {
 		delete (*e).second;
 	}
@@ -210,7 +210,7 @@ void LineDisplayInterface::One_Time()
 		if (!ini.Find_Section(section)) {
 			break;
 		}
-		EphemeralStruct *ephemeral = new EphemeralStruct(index, ini);
+		LineDisplayInfo *ephemeral = new LineDisplayInfo(index, ini);  // NAME 2 builder
 		EphemeralMap[ephemeral->Get_Type()] = ephemeral;
 		index++;
 	}
@@ -521,7 +521,7 @@ void LineDisplayInterface::Add_Line_3(const char *text, int display_time, const 
 void LineDisplayInterface::Show_Ephemeral(const char *type)
 {
 	if (type) {
-		EphemeralStruct *e = Find_Ephemeral(type);
+		LineDisplayInfo *e = Find_Ephemeral(type);  // NAME 2 builder
 		if (e) {
 			Add_Line(e->Get_Text().c_str(), 0, e->Pick_Font().c_str(), 2);
 		}
@@ -661,7 +661,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 	FAIL_IF(!ad_player) return;
 
 
-	const DeltaItemArrayClass<DeltaMission> *missions = Find_Valid<DeltaItemArrayClass<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
+	const DeltaItemVector<DeltaMission> *missions = Find_Valid<DeltaItemVector<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
 	if (missions && missions->Is_Changed()) {
 		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {
@@ -754,9 +754,9 @@ void LineDisplayInterface::Update_Mission_Messages()
 
 
 
-EphemeralStruct *LineDisplayInterface::Find_Ephemeral(const char *type)
+LineDisplayInfo *LineDisplayInterface::Find_Ephemeral(const char *type)  // NAME 2 builder [type 2]
 {
-	std::hash_map<std::string, EphemeralStruct *>::const_iterator i = EphemeralMap.find(std::string(type));
+	std::hash_map<std::string, LineDisplayInfo *>::const_iterator i = EphemeralMap.find(std::string(type));  // NAME 2 builder
 	if (i == EphemeralMap.end()) {
 		return NULL;
 	}

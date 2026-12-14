@@ -544,8 +544,8 @@ void Render2DClass::Render(void)
 
 
 	// save the view and projection matrices since we're nuking them
-	Matrix4 view,proj;
-	Matrix4 identity(true);
+	Matrix4x4 view,proj;
+	Matrix4x4 identity(true);
 
 	DX8Wrapper::Get_Transform(D3DTS_VIEW,view);
 	DX8Wrapper::Get_Transform(D3DTS_PROJECTION,proj);
@@ -769,3 +769,6 @@ Vector2	Render2DTextClass::Get_Text_Extents( const WCHAR * text )
 // Earth & Beyond client (reconstruction): changes to Renegade's render2d.cpp (frozen 2026-11-07 from importer.py)
 // EnB: Render2DClass::Set_Texture (line 126 at the freeze): MipCountType and MIP_LEVELS_* are global in Zero Hour's
 //       texture API (ww3dformat.h), as in Zero Hour's copy of this file
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

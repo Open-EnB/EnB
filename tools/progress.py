@@ -1147,7 +1147,12 @@ def row_of_summary(path, date, commit, kind):
     """imagediff.py's summary.json as a history row."""
     with open(path, encoding='utf-8') as f:
         d = json.load(f)
-    secs = {s['name']: s['equal'] for s in d['sections']}
+    link = d.get('link')
+    if kind == 'two-stage' and link and link.get('stage2') != 'incremental':
+        # a full or unknown stage-2 link measures another image than the two-stage build (T1, 2026-12-13)
+        sys.exit('progress.py: %s: stage 2 was a %s link, not incremental: not a two-stage figure; '
+                 'rebuild and measure again' % (path, link.get('stage2')))
+    secs ={s['name']: s['equal'] for s in d['sections']}
     return image_row(date, commit, kind, d['masked']['equal_bytes'], sections=secs,
                      total=d['masked']['client_bytes'])
 

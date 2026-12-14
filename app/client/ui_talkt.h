@@ -24,7 +24,7 @@ public:
 	virtual void Activate();					// +0x58 0x64C800  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();					// +0x5C 0x64C8D0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Update_Render();					// +0x60 0x64D770  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
-	virtual void Unknown_64();					// +0x64 0x64DA40
+	virtual void Update_Inactive();	// +0x64 0x64DA40  // NAME 5 thunk confirmed; was Unknown_64
 	virtual bool Process_Input(int event_id);		// +0x68 0x64D400  // NAME 2 builder [event_id]: the FAIL_IFs'  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x64CC40  // NAME 5 thunk confirmed [view 2, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64CC90 (TALK_TREE 84)	// NAME 5 thunk confirmed [packet 3 agree]: thunk order probable, binary.md 5.11

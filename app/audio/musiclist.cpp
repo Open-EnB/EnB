@@ -98,7 +98,7 @@ void MusicListClass::Queue_Random_Component(MusicThemeClass *musictheme)
 	G_ASSERT(musictheme->Get_Num_Components());
 
 	ThemeType theme;
-	theme.push_back(musictheme->Get_Component(TheRandom(0, musictheme->Get_Num_Components() - 1)));
+	theme.push_back(musictheme->Get_Component(GlobalRandom(0, musictheme->Get_Num_Components() - 1)));
 	Themes.push_back(theme);
 }
 

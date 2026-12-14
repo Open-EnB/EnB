@@ -327,7 +327,7 @@ void VectorProcessorClass::Transform (Vector3* dst,const Vector3 *src, const Mat
 	}
 }
 
-void VectorProcessorClass::Transform(Vector4* dst,const Vector3 *src, const Matrix4& matrix, const int count)
+void VectorProcessorClass::Transform(Vector4* dst,const Vector3 *src, const Matrix4x4& matrix, const int count)
 {
 	if (count<=0) return;
 
@@ -560,3 +560,6 @@ void VectorProcessorClass::Power(float *dst, float *src, const float pow, const 
 //       line (conventions.md, Inline assembly; was annotations.py)
 // EnB: VectorProcessorClass::Transform (line 90 at the freeze): C-equivalent comment for the inline assembly above
 //       this line (conventions.md, Inline assembly; was annotations.py)
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

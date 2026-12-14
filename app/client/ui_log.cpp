@@ -63,7 +63,7 @@
 
 
 // The buttons' models and their texts (0xB80F58, 0xB80F74)
-static const char *LogEntryButtonNames[7] = { NULL, "exit2", "previous", "next", "date_stamp", "Entry_Field00" };	// 0xB80F54: by the button's id, entries 0 and 6 empty  // NAME 2 builder: what it holds; was Unknown_B80F58
+static const char *LogEntryButtonNames[7] = { NULL, "exit2", "previous", "next", "date_stamp", "Entry_Field00" };	// 0xB80F54: by the button's id, entries 0 and 6 empty  // NAME 2 builder: what it holds; was Unknown_B80F58  // PLACEMENT: provisional (D137): both tables ui_log.cpp's by .data position alone (0xB80F54, 0xB80F70)
 static const char *LogEntryTextNames[7] = { NULL, NULL, "PREV_log00a", "NEXT_log00a", "DATESTAMP_log00a" };	// 0xB80F70: by the button's id  // NAME 2 builder: what it holds; was Unknown_B80F74
 
 // 0x5AAE40

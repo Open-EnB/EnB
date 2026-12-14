@@ -4,7 +4,7 @@
 #define CAMCTRL_DOCK_H
 
 #include "camctrl.h"
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 
 // The camera manager's seventh controller (state 6; vtable 0xB04B1C, 0x1C bytes): docking (flag 0) and undocking
 // (flag 1) at the target SpaceClientClass +0x13AC, laid out from dock.ini's section for the target's render object

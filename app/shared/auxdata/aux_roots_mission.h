@@ -48,7 +48,7 @@ public:
 	DeltaTemplate<bool> IsFullyVisible;	// +0x790  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> StageCount;	// +0x818  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> Stage;	// +0x8A0  // NAME 5 string: the aux tree's field name
-	DeltaItemArrayClass<DeltaMissionStage> Stages;	// +0x928  // NAME 5 string: the aux tree's field name
+	DeltaItemVector<DeltaMissionStage> Stages;	// +0x928  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<DurationClass> StageExpirationTime;	// +0x9C8  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<bool> HasGivenNewMissionMessage;	// +0xA58  // NAME 5 string: the aux tree's field name
 };

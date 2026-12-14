@@ -6,16 +6,16 @@
 SlotDataClass::SlotDataClass(SpaceClientClass *client) :
 	Client(client),
 	AuxData(0),
-	Unknown30(0),
-	Unknown40(0)
+	ShownIndices(0),
+	ShownSlots(0)
 {
 }
 
 // 0x6A7530
 SlotDataClass::~SlotDataClass()
 {
-	Unknown30.clear();
-	Unknown40.clear();
+	ShownIndices.clear();
+	ShownSlots.clear();
 	Client = 0;
 	AuxData = 0;
 }
@@ -66,32 +66,32 @@ void SlotDataClass::Unknown_6A7860()
 // 0x6A7990
 int SlotDataClass::Unknown_6A7990()
 {
-	return(Unknown40.size());
+	return(ShownSlots.size());
 }
 
 // 0x6A79C0
 int SlotDataClass::Unknown_6A79C0(unsigned int index)
 {
-	if (index >= Unknown30.size()) {
+	if (index >= ShownIndices.size()) {
 		return(-1);
 	}
-	return(Unknown30[index]);
+	return(ShownIndices[index]);
 }
 
 // 0x6A7A00
 int SlotDataClass::Unknown_6A7A00(unsigned int index)
 {
-	if (index >= Unknown40.size()) {
+	if (index >= ShownSlots.size()) {
 		return(-1);
 	}
-	return(Unknown40[index]);
+	return(ShownSlots[index]);
 }
 
 // 0x6A7A40
 void SlotDataClass::Clear_Data()
 {
-	Unknown30.clear();
-	Unknown40.clear();
+	ShownIndices.clear();
+	ShownSlots.clear();
 }
 
 // 0x6A7AB0

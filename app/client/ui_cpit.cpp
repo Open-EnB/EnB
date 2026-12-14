@@ -5,7 +5,7 @@
 #include "ui_scan.h"	// ScannerInterface (0x60D800): +0x88 is UIMFDClass's watched Object (ObjectWatchClass at +0x84)
 #include "client.h"
 #include "..\packets\pkaction.h"
-#include "..\packets\pkskillstringrq.h"
+#include "..\packets\pkrequestinfo.h"
 #include "..\packets\pkturn.h"
 #include "..\packets\pktilt.h"
 #include "..\packets\pkmove.h"
@@ -19,7 +19,7 @@
 #include "shared/auxdata/aux_roots_types.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 #include "..\shared\g_assert.h"
 #include "control_keys_manager.h"
-#include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "ui_power.h"		// UIPowerClass (+0xD0)
 #include "ui_cpit_inv.h"	// CockpitInventoryInterface (+0xC8 / +0xCC)
 #include "shared/auxdata/delta_numbering.h"
@@ -204,7 +204,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
 #include "viewbttn.h"	// ViewButton, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
 #include "ctrngadg.h"	// CockpitCameraGadgetClass (0x50A850, 0x50 bytes)
-
+#include "ui_avatar_dialog.h"	// AvatarDialogInterface (+0xE0, 0x551FB0)
 
 
 // 0x57D830
@@ -316,8 +316,8 @@ void CockpitInterface::One_Time()
 	IncapacitanceDialog->One_Time();
 	IncapacitanceDialog->Change_View(View, 0);
 
-	RenderObjClass *object = InterfaceMesh->Get_Sub_Object_By_Name("WARP");
-	RenderObjClass *uv = InterfaceMesh->Get_Sub_Object_By_Name("WARP_BAR");
+	RenderObjClass *object = InterfaceMesh->Get_Sub_Object("WARP");  // NAME 2 builder
+	RenderObjClass *uv = InterfaceMesh->Get_Sub_Object("WARP_BAR");  // NAME 2 builder
 	WarpButton = new WarpGadgetClass(object, uv, Layer);
 	Unknown64.Unknown_6870E0(WarpButton, 1, View, 1, 0);
 	GadgetClass::Set_Tooltip(WarpButton, "UI_CPIT", "WARP");
@@ -325,8 +325,8 @@ void CockpitInterface::One_Time()
 	uv->Release_Ref();
 	object->Release_Ref();
 
-	object = InterfaceMesh->Get_Sub_Object_By_Name("LEFT");
-	uv = InterfaceMesh->Get_Sub_Object_By_Name("LEFT_UV");
+	object = InterfaceMesh->Get_Sub_Object("LEFT");
+	uv = InterfaceMesh->Get_Sub_Object("LEFT_UV");
 	Unknown0C0 = new Unknown_671300Class(object, uv, Layer, -1, 0, 3);
 	Unknown64.Unknown_6870E0(Unknown0C0, 6, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0C0, "UI_CPIT", "LEFT");
@@ -334,8 +334,8 @@ void CockpitInterface::One_Time()
 	uv->Release_Ref();
 	object->Release_Ref();
 
-	object = InterfaceMesh->Get_Sub_Object_By_Name("RIGHT");
-	uv = InterfaceMesh->Get_Sub_Object_By_Name("RIGHT_UV");
+	object = InterfaceMesh->Get_Sub_Object("RIGHT");
+	uv = InterfaceMesh->Get_Sub_Object("RIGHT_UV");
 	Unknown0C4 = new Unknown_671300Class(object, uv, Layer, -1, 0, 3);
 	Unknown64.Unknown_6870E0(Unknown0C4, 7, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0C4, "UI_CPIT", "RIGHT");
@@ -343,8 +343,8 @@ void CockpitInterface::One_Time()
 	uv->Release_Ref();
 	object->Release_Ref();
 
-	object = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE");
-	uv = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE_UV");
+	object = InterfaceMesh->Get_Sub_Object("THROTTLE");
+	uv = InterfaceMesh->Get_Sub_Object("THROTTLE_UV");
 	ThrottleButton = new ThrustButtonClass(object, uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(ThrottleButton, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(ThrottleButton, "UI_CPIT", "THROTTLE");
@@ -352,8 +352,8 @@ void CockpitInterface::One_Time()
 	uv->Release_Ref();
 	object->Release_Ref();
 
-	object = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE");
-	uv = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE_UV");
+	object = InterfaceMesh->Get_Sub_Object("REVERSE");
+	uv = InterfaceMesh->Get_Sub_Object("REVERSE_UV");
 	ReverseButton = new ThrustButtonClass(object, uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(ReverseButton, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(ReverseButton, "UI_CPIT", "REVERSE");
@@ -2008,9 +2008,9 @@ void CockpitInterface::Unknown_5845A0()
 	if (style) {
 		FontSys *font;
 		if (WarpButton->Is_Enabled()) {
-			(font = style.Peek())->Unknown2F4[2] = 1.0f;
+			(font = style.Peek())->ScaleRotationAlpha[2] = 1.0f;
 		} else {
-			(font = style.Peek())->Unknown2F4[2] = 0.5f;
+			(font = style.Peek())->ScaleRotationAlpha[2] = 0.5f;
 		}
 		font->Unknown4C5 = false;
 	}

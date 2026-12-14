@@ -8,7 +8,7 @@
 
 class HeightMapClass;
 class CameraClass;
-class Matrix4;
+class Matrix4x4;
 class RenderInfoClass;
 
 void Unknown_466E70(HeightMapClass *field, float detail_u, float detail_v);	// NAME 1: unknown; news the global object (0x90 bytes, 0xBDC0D8) Unknown_466F10 deletes; called by Load_Assets only
@@ -28,7 +28,7 @@ class DisplacementMapLandClass  // NAME 5 thunk confirmed
 public:
 	protected: friend void Unknown_466E70(HeightMapClass *field, float detail_u, float detail_v); friend void Unknown_466F10(void); DisplacementMapLandClass(HeightMapClass *field, float detail_u, float detail_v);  // NAME 5 thunk confirmed [field 2, detail_u 2, detail_v 2]
 	virtual ~DisplacementMapLandClass(void); public:  // NAME 5 thunk confirmed
-	void							Unknown_466F40(CameraClass &camera, int lod, const Matrix4 &scale);	// NAME 1: unknown; empty
+	void							Unknown_466F40(CameraClass &camera, int lod, const Matrix4x4 &scale);	// NAME 1 neutral [camera 2, lod 2, scale 2]: empty body, use not shown
 	void							Render(RenderInfoClass &rinfo);	// NAME 3 agree qwen+sonnet; was Unknown_466F60: unknown; called first by Render 0x474B30
 	private: void							Create_DMap(void); public:  // NAME 5 thunk probable; was Create_Displacement_Map
 	void							Create_Height_Texture(void);	// NAME 3 agree qwen+sonnet: D3DXCreateTexture into +0x34 (0x467710; inlined in the ctor)
@@ -75,6 +75,6 @@ public:
 	float							Unknown8C;							// NAME 1: +0x8C, never written
 };
 
-extern DisplacementMapLandClass *TheDisplacementMapLand;	// 0xBDC0D8 (landdmap.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BDC0D8: unknown
+extern DisplacementMapLandClass *DisplacementMapLand;	// 0xBDC0D8 (landdmap.cpp)  // NAME 2 builder: provisional (C27), order-fit (bssorder): landdmap.obj's client .bss order ($S216 0xBDC0C0, consts 0xBDC0C8, it 0xBDC0D8; slot 40), a $S guard-number cause not ruled out; was TheDisplacementMapLand, Unknown_BDC0D8
 
 #endif //__LANDDMAP_H

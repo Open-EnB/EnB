@@ -541,7 +541,7 @@ models; all 202 CREATEs and 4 REMOVEs of the alex3 capture are checked too. NOT_
 10 / 24 / 28 would still crash on generated constructors; no capture sends them). Its checks: the model is at the
 packet's position + velocity x 500 ticks, turned 90 degrees about Z; a second packet updates the state in place; past
 the 2000-tick blend the model follows the second packet. Not exact yet: 0x6F4610, the roll 0x6F3FA0, Process_AI,
-0x6FD310, 0x6FDBD0, 0x6FBEF0, 0x6FE1E0, all inline budget except Process_AI (shape); see progress.md §4 item 2.
+0x6FD310, 0x6FDBD0, 0x6FBEF0, 0x6FE1E0, all inline budget except Process_AI (shape).
 
 1. Age step: `[+0x12C0]->Unknown_20()`; each existing object's slot +0x1C 0x6F5120 -> `AuxData->Unknown_20()`.
 2. `+0x10BC = Unknown_Get_Ticks()`; input.
@@ -598,7 +598,7 @@ the 2000-tick blend the model follows the second packet. Not exact yet: 0x6F4610
 **Unblock order** (most dependents first; sizes to the next function start):
 
 1. **ClientObjectClass's bases and constructor 0x6F2820** (0x430) with the destructor 0x6F2FE0 (0x410;
-   6 callers) and co.h's layout (Progress §4 item 2): unblocks CREATE 4, REMOVE 7's `delete`, the three
+   6 callers) and co.h's layout: unblocks CREATE 4, REMOVE 7's `delete`, the three
    subclass constructors 0x70DBC0 / 0x70E2E0 / 0x70E5A0, and any test program that makes real objects.
 2. **CREATE 4 0x733700** (0x350) together with the model loader 0x6F5140 (0x710, 20 callers, co.cpp),
    `Set_Model` 0x6F33F0 (0x300, 5 callers) and the base's slot +0x04 0x7251C0 (0x450): the first
@@ -614,4 +614,4 @@ the 2000-tick blend the model follows the second packet. Not exact yet: 0x6F4610
    update 0x6E6AD0 and 12 of the factory's 13 helpers; left: the factory itself (lines 950-1210), the pass
    helper 0x6EB9B0, and 0x6E7AA0 / 0x6E82A0 (they need co.h's 0x725AD0 declared).
 6. Then the small ones: START 5 0x733440 (0x110), CLIENT_SET_TIME 52 0x737960 (frame, partial row),
-   SUBPARTS' 0x6FEF70, and the Fable queue's FORMATION 0x734740 / DAMAGE 0x738970 (Progress §4 item 7).
+   SUBPARTS' 0x6FEF70, and the Fable queue's FORMATION 0x734740 / DAMAGE 0x738970.

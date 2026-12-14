@@ -50,7 +50,7 @@ public:
 	friend class BinaryEffectClass;
 	friend void Unknown_6E6A90(EffectClass *effect);
 	virtual void Unknown_04(int arg) {}  // NAME 1 neutral [arg 1 neutral]: +0x04 0x6E6850 (empty; unused)
-	virtual Vector3 Unknown_08(const Vector3 &position) { return(Vector3(0, 0, 0)); }  // NAME 1 neutral [position 1 neutral]: +0x08 0x6E6870 (zero; what 0x6E6AD0 passes)
+	virtual Vector3 Get_Closest_Position(const Vector3 &position) { return(Vector3(0, 0, 0)); }	// +0x08 0x6E6870 (zero; what 0x6E6AD0 passes)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
 	virtual void Unknown_0C(unsigned duration);		// +0x0C 0x6E6F10 (Unknown_6E6F90, then the start link's with flag 0x20)  // NAME 1 [duration]: what it sets
 	virtual UnaryEffectClass *As_Unary_Effect() { return(NULL); }	// +0x10 0x6E5420 (the unary end)	// NAME 5 thunk confirmed; was Unknown_10
 	virtual BinaryEffectClass *As_Binary_Effect() { return(NULL); }	// +0x14 0x6E4860 (the binary end)	// NAME 5 thunk confirmed; was Unknown_14
@@ -188,7 +188,7 @@ class SoundEffectClass : public UnaryEffectClass  // NAME 5 thunk confirmed; was
 {
 public:
 	SoundEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E9230 (flag 0x80 set)  // NAME 1 [client .. cycle_time, SoundEffectClass 2, id 1, start_time 2, duration 2, cycle_time 2]: the base's
-	virtual Vector3 Unknown_08(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 1 neutral [position 2]: the base's
+	virtual Vector3 Get_Closest_Position(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
 };
 
 void Unknown_6E6A90(EffectClass *effect);	// NAME 1 [effect 2]: neutral (D10)

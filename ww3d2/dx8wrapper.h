@@ -140,8 +140,8 @@ struct RenderStateStruct
 	TextureClass * Textures[MAX_TEXTURE_STAGES];
 	D3DLIGHT8 Lights[4];
 	bool LightEnable[4];
-	Matrix4 world;
-	Matrix4 view;
+	Matrix4x4 world;
+	Matrix4x4 view;
 	unsigned vertex_buffer_types[MAX_VERTEX_STREAMS];
 	unsigned index_buffer_type;
 	unsigned short vba_offset;
@@ -254,11 +254,11 @@ public:
 
 	static void Set_DX8_ZBias(int zbias);
 	static void	Set_Pseudo_ZBias(int zbias);
-	static void Set_Projection_Transform_With_Z_Bias(const Matrix4& matrix,float znear, float zfar);	// pointer to 16 matrices
+	static void Set_Projection_Transform_With_Z_Bias(const Matrix4x4& matrix,float znear, float zfar);	// pointer to 16 matrices
 
-	static void Set_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4& m);
+	static void Set_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4x4& m);
 	static void Set_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix3D& m);
-	static void Get_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4& m);
+	static void Get_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4x4& m);
 	static void	Set_World_Identity();
 	static void Set_View_Identity();
 	static bool	Is_World_Identity();
@@ -266,9 +266,9 @@ public:
 
 	// Note that *_DX8_Transform() functions take the matrix in DX8 format - transposed from Westwood convention.
 
-	static void _Set_DX8_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4& m);
+	static void _Set_DX8_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4x4& m);
 	static void _Set_DX8_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix3D& m);
-	static void _Get_DX8_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4& m);
+	static void _Get_DX8_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4x4& m);
 
 	static void Set_DX8_Light(int index,D3DLIGHT8* light);
 	static void Set_DX8_Render_State(D3DRENDERSTATETYPE state, unsigned value);
@@ -540,7 +540,7 @@ protected:
 	*/
 
 	static RenderStateStruct			render_state;
-	static Matrix4						DX8Transforms[D3DTS_WORLD+1];
+	static Matrix4x4						DX8Transforms[D3DTS_WORLD+1];
 	static unsigned						render_state_changed;
 
 	static bool								IsInitted;
@@ -618,7 +618,7 @@ protected:
 	static int								ZBias;
 	static float							ZNear;
 	static float							ZFar;
-	static Matrix4							ProjectionMatrix;
+	static Matrix4x4							ProjectionMatrix;
 
 	friend void DX8_Assert();
 	friend class WW3D;
@@ -675,7 +675,7 @@ WWINLINE void DX8Wrapper::Set_Ambient(const Vector3& color)
 // shader system updates KJM ^
 
 
-WWINLINE void DX8Wrapper::_Set_DX8_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4& m)
+WWINLINE void DX8Wrapper::_Set_DX8_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4x4& m)
 {
 	WWASSERT(transform<=D3DTS_WORLD);
 	if (m!=DX8Transforms[transform]) 
@@ -695,7 +695,7 @@ WWINLINE void DX8Wrapper::_Set_DX8_Transform(D3DTRANSFORMSTATETYPE transform,con
 	DX8CALL(SetTransform(transform,(D3DMATRIX*)&m));
 }
 
-WWINLINE void DX8Wrapper::_Get_DX8_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4& m)
+WWINLINE void DX8Wrapper::_Get_DX8_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4x4& m)
 {
 	DX8CALL(GetTransform(transform,(D3DMATRIX*)&m));
 }
@@ -1097,14 +1097,14 @@ WWINLINE void DX8Wrapper::Set_Shader(const ShaderClass& shader)
 	render_state_changed|=SHADER_CHANGED;
 }
 
-WWINLINE void DX8Wrapper::Set_Projection_Transform_With_Z_Bias(const Matrix4& matrix, float znear, float zfar)
+WWINLINE void DX8Wrapper::Set_Projection_Transform_With_Z_Bias(const Matrix4x4& matrix, float znear, float zfar)
 {
 	ZFar=zfar;
 	ZNear=znear;
 	ProjectionMatrix=matrix.Transpose();
 
 	if (!Get_Current_Caps()->Support_ZBias() && ZNear!=ZFar) {
-		Matrix4 tmp=ProjectionMatrix;
+		Matrix4x4 tmp=ProjectionMatrix;
 		float tmp_zbias=ZBias;
 		tmp_zbias*=(1.0f/16.0f);
 		tmp_zbias*=1.0f / (ZFar - ZNear);
@@ -1123,7 +1123,7 @@ WWINLINE void DX8Wrapper::Set_Pseudo_ZBias(int zbias)
 	if (zbias<0) zbias=0;
 	ZBias=zbias;
 
-	Matrix4 tmp=ProjectionMatrix;
+	Matrix4x4 tmp=ProjectionMatrix;
 	float tmp_zbias=ZBias;
 	tmp_zbias*=(1.0f/64.0f);
 	tmp_zbias*=1.0f / (ZFar - ZNear);
@@ -1139,7 +1139,7 @@ WWINLINE void DX8Wrapper::Set_DX8_ZBias(int zbias)
 	ZBias=zbias;
 
 	if (!Get_Current_Caps()->Support_ZBias() && ZNear!=ZFar) {
-		Matrix4 tmp=ProjectionMatrix;
+		Matrix4x4 tmp=ProjectionMatrix;
 		float tmp_zbias=ZBias;
 		tmp_zbias*=(1.0f/16.0f);
 		tmp_zbias*=1.0f / (ZFar - ZNear);
@@ -1151,7 +1151,7 @@ WWINLINE void DX8Wrapper::Set_DX8_ZBias(int zbias)
 	}
 }
 
-WWINLINE void DX8Wrapper::Set_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4& m)
+WWINLINE void DX8Wrapper::Set_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix4x4& m)
 {
 	switch ((int)transform) {
 	case D3DTS_WORLD:
@@ -1166,7 +1166,7 @@ WWINLINE void DX8Wrapper::Set_Transform(D3DTRANSFORMSTATETYPE transform,const Ma
 		break;
 	case D3DTS_PROJECTION:
 		{
-			Matrix4 ProjectionMatrix=m.Transpose();
+			Matrix4x4 ProjectionMatrix=m.Transpose();
 			ZFar=0.0f;
 			ZNear=0.0f;
 			DX8CALL(SetTransform(D3DTS_PROJECTION,(D3DMATRIX*)&ProjectionMatrix));
@@ -1174,7 +1174,7 @@ WWINLINE void DX8Wrapper::Set_Transform(D3DTRANSFORMSTATETYPE transform,const Ma
 		break;
 	default:
 		DX8_RECORD_MATRIX_CHANGE();
-		Matrix4 m2=m.Transpose();
+		Matrix4x4 m2=m.Transpose();
 		DX8CALL(SetTransform(transform,(D3DMATRIX*)&m2));
 		break;
 	}
@@ -1182,7 +1182,7 @@ WWINLINE void DX8Wrapper::Set_Transform(D3DTRANSFORMSTATETYPE transform,const Ma
 
 WWINLINE void DX8Wrapper::Set_Transform(D3DTRANSFORMSTATETYPE transform,const Matrix3D& m)
 {
-	Matrix4 m2(m);
+	Matrix4x4 m2(m);
 	switch ((int)transform) {
 	case D3DTS_WORLD:
 		render_state.world=m2.Transpose();
@@ -1226,7 +1226,7 @@ WWINLINE bool DX8Wrapper::Is_View_Identity()
 	return !!(render_state_changed&(unsigned)VIEW_IDENTITY);
 }
 
-WWINLINE void DX8Wrapper::Get_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4& m)
+WWINLINE void DX8Wrapper::Get_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4x4& m)
 {
 	D3DMATRIX mat;
 
@@ -1241,7 +1241,7 @@ WWINLINE void DX8Wrapper::Get_Transform(D3DTRANSFORMSTATETYPE transform, Matrix4
 		break;
 	default:
 		DX8CALL(GetTransform(transform,&mat));
-		m=*(Matrix4*)&mat;
+		m=*(Matrix4x4*)&mat;
 		m=m.Transpose();
 		break;
 	}
@@ -1496,3 +1496,6 @@ WWINLINE RenderStateStruct& RenderStateStruct::operator= (const RenderStateStruc
 // EnB: DX8Wrapper::Convert_Color(unsigned): multiplies by (1.0f/255.0f) where Zero Hour divides by 255.0f: the client's
 //       out-of-line copy 0x48FFB0 reads the float constant 0xAE8BB4 (land.cpp's (1.0f / 255.0f), 192 readers), not
 //       VC6's reciprocal constant for a division (the client's 0xAFE934, other code's)
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

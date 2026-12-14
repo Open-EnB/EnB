@@ -125,7 +125,7 @@ unsigned							DX8Wrapper::RenderStates[256];
 unsigned							DX8Wrapper::TextureStageStates[MAX_TEXTURE_STAGES][32];
 IDirect3DBaseTexture8 *		DX8Wrapper::Textures[MAX_TEXTURE_STAGES];
 RenderStateStruct				DX8Wrapper::render_state;
-Matrix4							DX8Wrapper::DX8Transforms[D3DTS_WORLD+1];
+Matrix4x4							DX8Wrapper::DX8Transforms[D3DTS_WORLD+1];
 unsigned							DX8Wrapper::render_state_changed;
 
 bool								DX8Wrapper::FogEnable									= false;
@@ -154,9 +154,9 @@ bool								DX8Wrapper::IsDeviceLost;
 int								DX8Wrapper::ZBias;
 float								DX8Wrapper::ZNear;
 float								DX8Wrapper::ZFar;
-Matrix4							DX8Wrapper::ProjectionMatrix;
+Matrix4x4							DX8Wrapper::ProjectionMatrix;
 
-DX8Caps*							DX8Wrapper::CurrentCaps;
+DX8Caps*							DX8Wrapper::CurrentCaps = 0;
 
 D3DADAPTER_IDENTIFIER8		DX8Wrapper::CurrentAdapterIdentifier;
 
@@ -4156,3 +4156,8 @@ const char* DX8Wrapper::Get_DX8_Blend_Op_Name(unsigned value)
 // EnB: DX8Wrapper::Apply_Render_State_Changes (the _light_types line, 2026-12-10): the EA copies' static
 //       _light_types[] is not in the client: its .data has no "Directional" string and dx8wrapper.obj's statics
 //       (retail 0xBB9C40..0xBB9C6F) are followed directly by "Direct3DCreate8" 0xBB9C70; the snapshot SAY passes light->Type
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
+// EnB: DX8Wrapper::CurrentCaps (line 159 at the freeze): Zero Hour's `= 0` initialiser: the client places it at
+//       0xC006A0, among the unit's zero-initialised statics (_MainThreadID 0xC0069C, FrameCount 0xC006A4)

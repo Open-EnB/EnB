@@ -22,11 +22,11 @@
 #include "delta.h"
 #include "..\g_assert.h"
 
-template<class T> class DeltaItemArrayClass : public DeltaContainer	// NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file delta_item_array.h
+template<class T> class DeltaItemVector : public DeltaContainer  // NAME 5 thunk A: binary.md 5.11
 {
 public:
-	DeltaItemArrayClass(const char *name, unsigned int count);
-	~DeltaItemArrayClass();
+	DeltaItemVector(const char *name, unsigned int count);  // NAME 5 thunk confirmed [name 2, count 2]
+	~DeltaItemVector();  // NAME 5 thunk confirmed
 	T *Get_Item(int index) const { return((T *)Items[index]); }	// (inline) the index-th item, typed; measured, not attested (an inline-only member has no thunk slot): GroupInterface 0x596770 reads the group's five members through one inline level over the element read (in place: six inline decisions wrong, res 174; an int index, unsigned res 113); identical code at the 12 exact functions measured through it, ui_faction 0x58DC20 154 -> 68  // device (D302): inline-helper, holds 0x596770 0x598920  // NAME 2 builder [index 2]: what it returns
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (0xB00F54's: 0xC41624)
@@ -37,7 +37,7 @@ public:
 // (the lines down to the constructor's assert hold code of the client's header not rebuilt yet:
 // the assert is on line 60)
 
-template<class T> DeltaItemArrayClass<T>::~DeltaItemArrayClass()
+template<class T> DeltaItemVector<T>::~DeltaItemVector()  // NAME 5 thunk confirmed
 {
 	for (unsigned int i = 0; i < Items.size(); i++) {	// NAME 1 neutral: a filler name
 		delete Items[i];
@@ -46,7 +46,7 @@ template<class T> DeltaItemArrayClass<T>::~DeltaItemArrayClass()
 
 
 
-template<class T> DeltaItemArrayClass<T>::DeltaItemArrayClass(const char *name, unsigned int count) :	// NAME 3 agree qwen+sonnet
+template<class T> DeltaItemVector<T>::DeltaItemVector(const char *name, unsigned int count) :	// NAME 3 agree qwen+sonnet [name 2, count 2]
 	DeltaContainer(name)
 {
 	Unknown04 = UnknownGlobal;
@@ -69,7 +69,7 @@ template<class T> DeltaItemArrayClass<T>::DeltaItemArrayClass(const char *name, 
 // 0xB00B0C): the client builds the base, then stores the two (0x707292, 0x6F73DA). A template: the client
 // numbers its globals (0xC416A4, 0xC41600) as template statics, at an object's end (ui_buff 0x561CB0, co
 // 0x707A20), and the bases' (0xC41694, 0xC41570) a round later (0x561D00, 0x709B80). Placement interim (D137).
-template<class T> class DeltaDerivedItemArrayClass : public DeltaItemArrayClass<T>	// NAME 1: neutral (no client name)
+template<class T> class DeltaDerivedItemArrayClass : public DeltaItemVector<T>	// NAME 1: neutral (no client name)
 {
 public:
 	DeltaDerivedItemArrayClass(const char *name, unsigned int count);
@@ -79,7 +79,7 @@ public:
 };
 
 template<class T> DeltaDerivedItemArrayClass<T>::DeltaDerivedItemArrayClass(const char *name, unsigned int count) :
-	DeltaItemArrayClass<T>(name, count)
+	DeltaItemVector<T>(name, count)
 {
 	Unknown04 = UnknownGlobal;
 }

@@ -6,7 +6,7 @@
 **
 **	A bone path in a "lego" (an assembled model): the bone names from the root down, written as one
 **	string with '/' between them (vtable 0xB08C5C, 0x14 bytes). The object-to-object effects
-**	(pkpointeffect.cpp, opcodes 11-14) send one as a string.
+**	(pkeffect.cpp, opcodes 11-14) send one as a string.
 */
 
 

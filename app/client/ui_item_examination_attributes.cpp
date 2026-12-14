@@ -12,7 +12,7 @@ UIItemExaminationAttributesClass::UIItemExaminationAttributesClass(GadgetCollect
 {
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
 	Vector2 min_size(120.0f, 40.0f);
-	contents->Set_Min_Size(min_size);
+	contents->Set_Desired_Size(min_size);
 	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("ATTRIBUTES_IEI00", "Attributes", 6);
 	contents->Add_Element(title);
 	List = Create_NEW(new VerticalDynamicWindow(6));
@@ -58,7 +58,7 @@ UIItemExaminationAttributeClass::UIItemExaminationAttributeClass(const RefCountP
 	Add_Element(label);
 	static Vector2 value_size(65.0f, 0.0f);
 	RefCountPtr<HorizontalDynamicWindow> value = Create_NEW(new HorizontalDynamicWindow(0));
-	value->Set_Min_Size(value_size);
+	value->Set_Desired_Size(value_size);
 	RefCountPtr<DynamicWindowTextClass> amount = DynamicWindowTextClass::Create("ATTRIBUTE00_VAR_IEI00", attribute->Unknown_14() + " ", 0x10);
 	value->Add_Element(amount);
 	RefCountPtr<DynamicWindowTextClass> units = DynamicWindowTextClass::Create("ATT00_UNIT_IEI00", attribute->Units, 0x10);
@@ -84,7 +84,7 @@ UIItemExaminationAttributeClass::~UIItemExaminationAttributeClass()
 }
 
 /*
-**	Reconstruction notes (from the retail client.exe, SHA-256 249f8524...51c4).
+**	Reconstruction notes (from the retail client.exe, SHA-256 249f8524...51c4). PLACEMENT: provisional (D137): a __FILE__ or assert of the object would name the file (named from its window section).
 **	Original location: unknown, assumed e:\build\beta\G\app\Client\ui_item_examination_attributes.cpp (interim,
 **	D137): the client holds no __FILE__ of it; its code runs from the panel's constructor 0x532BA0 (after
 **	ui_item_examination.cpp's adjustor thunks 0x532B70-0x532B90) to the row's and the sort's copies before

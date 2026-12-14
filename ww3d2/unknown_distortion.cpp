@@ -174,9 +174,9 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 
 	// Drawn in screen space
 	{
-		Matrix4 identity(true);
-		Matrix4 view;
-		Matrix4 projection;
+		Matrix4x4 identity(true);
+		Matrix4x4 view;
+		Matrix4x4 projection;
 		DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 		DX8Wrapper::Get_Transform(D3DTS_PROJECTION, projection);
 

@@ -13,8 +13,8 @@ InputUnknownBDAA78Class *Unknown_BDAA78;
 HWND Main_Window;
 int TrackMouseCounter;
 int KeyRepeatCount;
-KeyQueueClass *KeyboardHandlerClass::Queue;
-KeyQueueClass *MouseHandlerClass::Queue;
+// KeyboardHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
+// MouseHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 
 int Unknown_42E390(int unknown1, int unknown2)
 {
@@ -47,7 +47,7 @@ static inline KeyQueueClass *New_Key_Queue_Raw()	// device (D302): inline-helper
 	return new KeyQueueClass;
 }
 
-static inline KeyQueueClass *New_Key_Queue()		// NAME 1 [New_Key_Queue]: as New_Key_Queue_Raw
+static inline KeyQueueClass *New_Key_Queue()	// device (D302): inline-helper, holds 0x42ED50 0x42E4A0 (the second of the two layers New_Key_Queue_Raw names)  // NAME 1 [New_Key_Queue]: as New_Key_Queue_Raw
 {
 	return New_Key_Queue_Raw();
 }

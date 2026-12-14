@@ -6,7 +6,7 @@
 #include "shared/auxdata/delta_template.h"
 #include "shared/auxdata/delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "..\packets\pkrecustomize.h"
-#include "..\packets\pkstarbasetow.h"
+#include "..\packets\pksbase.h"
 #include "ww3d.h"
 #include "rendobj.h"
 #include "matrix3d.h"
@@ -168,7 +168,7 @@
 
 
 
-#include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
 
@@ -1108,8 +1108,8 @@ void StarbaseAvatarCreationInterface::Move_Head_Pull(int unused, bool random, fl
 	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
-		point.X = TheRandom(0, 100) * 0.01f;
-		point.Y = TheRandom(0, 100) * 0.01f;
+		point.X = GlobalRandom(0, 100) * 0.01f;
+		point.Y = GlobalRandom(0, 100) * 0.01f;
 	}
 	top = box.Center.Y - box.Extent.Y;
 	left = box.Center.X - box.Extent.X;
@@ -2366,7 +2366,7 @@ void StarbaseAvatarCreationInterface::Request_Recustomization_Cost()
 **	per-frame 0x54CAE0 (0x54E610 inlined), 0x54D720 (the palette texture), 0x54D8A0 / 0x54DA50 (the colour and
 **	head pulls made), 0x54DC20 (a mode's gadgets shown), 0x54EEC0 (the choosers made), 0x54FAA0 (the colour pull
 **	dragged), 0x551320 (the FlashingGadgetEvent handler) and the destructor 0x54BAB0 (the callback taken off
-**	through SignalMap::Remove, its base SignalBaseClass::EventCallbackClass<FlashingGadgetEvent>'s constructor
+**	through SignalMap::Remove, its base SignalBaseClass::CallbackImpl<FlashingGadgetEvent>'s constructor
 **	0x551EE0 out of line as the client's; 0x551EE0-0x551F70 exact with it). Exact since: 0x54DFE0 (the tab
 **	switch, once inline budget as ui_avatr.cpp's 0x556B20), 0x54F6F0 (the tattoo pull), 0x54FFC0 and 0x5502F0.
 **	Also exact: 0x54F390 (the head pull dragged; once one byte, the client re-tests +0x64). Init 0x54BD30

@@ -17,7 +17,7 @@
 RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask) :
 	GadgetClass(mask),
 	RObj(NULL),
-	Unknown34(NULL),
+	FontStyle(NULL),
 	Layer(layer),
 	Highlighted(false),
 	InScene(false),
@@ -30,7 +30,7 @@ RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, LayerClass &lay
 RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, unsigned int mask) :
 	GadgetClass(mask),
 	RObj(NULL),
-	Unknown34(NULL),
+	FontStyle(NULL),
 	Highlighted(false),
 	InScene(false),
 	Hidden(false),
@@ -42,10 +42,10 @@ RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, unsigned int ma
 RenderObjGadgetClass::~RenderObjGadgetClass()
 {
 	Change_Render_Obj(NULL);
-	if (Unknown34) {
-		Unknown34->Release_Ref();
+	if (FontStyle) {
+		FontStyle->Release_Ref();
 	}
-	Unknown34 = NULL;
+	FontStyle = NULL;
 }
 
 void RenderObjGadgetClass::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj
@@ -91,10 +91,10 @@ void RenderObjGadgetClass::Set_Font_Style(FontSys *style)
 	if (style) {
 		style->Add_Ref();
 	}
-	if (Unknown34) {
-		Unknown34->Release_Ref();
+	if (FontStyle) {
+		FontStyle->Release_Ref();
 	}
-	Unknown34 = style;
+	FontStyle = style;
 }
 
 void RenderObjGadgetClass::Set_Emissive(float r, float g, float b)
@@ -121,8 +121,8 @@ void RenderObjGadgetClass::Unknown_66C2D0()
 	if (!(bool)Unknown2C_0A && !Highlighted) {
 		Vector3 color = Unknown_9C();	// NAME 3 agree qwen+sonnet
 		Set_Emissive(color.X, color.Y, color.Z);	// channels, not Set_Emissive(color): that form loses 0x66C000, 0x66C2D0 and 0x66C360
-		if (Unknown34) {
-			Unknown34->Set_Has_Focus(true);
+		if (FontStyle) {
+			FontStyle->Set_Has_Focus(true);
 		}
 		Highlighted = true;
 	}
@@ -133,8 +133,8 @@ void RenderObjGadgetClass::Unknown_66C360()
 	if (!(bool)Unknown2C_0A && Highlighted) {
 		Vector3 color = Unknown_A0();	// NAME 3 agree qwen+sonnet
 		Set_Emissive(color.X, color.Y, color.Z);
-		if (Unknown34) {
-			Unknown34->Set_Has_Focus(false);
+		if (FontStyle) {
+			FontStyle->Set_Has_Focus(false);
 		}
 		Highlighted = false;
 	}
@@ -146,8 +146,8 @@ void RenderObjGadgetClass::Unknown_8C(bool hidden)
 		if (RObj) {
 			RObj->Set_Hidden(hidden);
 		}
-		if (Unknown34) {
-			Unknown34->Set_Hidden(hidden);
+		if (FontStyle) {
+			FontStyle->Set_Hidden(hidden);
 		}
 		Hidden = hidden;
 	}

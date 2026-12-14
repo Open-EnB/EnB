@@ -9,7 +9,7 @@
 #include "gadget.h"
 #include "ui_scut_gadgets.h"
 #include "ui_talkt.h"
-#include "..\packets\pkequipuse.h"
+#include "..\packets\pkuseinventory.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
@@ -75,7 +75,7 @@ MeshInventoryInterface::MeshInventoryInterface(SpaceClientClass *client, UIMeshC
 	for (int i = 0; i < count; i++) {	// NAME 2 builder
 		char name[32];	// NAME 2 builder: the sub-object's
 		sprintf(name, format, i);
-		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);	// NAME 1 neutral: the sub-object
+		RenderObjClass *robj = model->Get_Sub_Object(name);	// NAME 1 neutral: the sub-object
 		Add(robj);
 		REF_PTR_RELEASE(robj);
 	}

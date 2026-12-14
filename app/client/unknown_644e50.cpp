@@ -23,7 +23,7 @@
 #include "avatar.h"
 #include "tasks\tsk_login.h"
 #include "..\shared\g_assert.h"
-#include "..\packets\pkstarbase_avatar_change.h"
+#include "..\packets\pksbaseavatar.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
 #include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
@@ -92,7 +92,7 @@
 #include "coltest.h"
 #include "random.h"
 // (ui_starbase.cpp's auxdata.h left out: the client's object opens with no _PermStringInit)
-#include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
+#include "..\main\unknown_4441e0.h"	// GlobalRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 // What 0x634140 news for the starbase interface's +0xB8: StarbaseViewButton (0x44 bytes, constructor 0x6B6050,
 // table 0xAFE174), defined in viewbttn.cpp (the end of its object: 0x6B6050-0x6B619F, then the <string> guard 0x6B6180)

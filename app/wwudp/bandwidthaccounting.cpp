@@ -28,7 +28,7 @@
 #include "..\shared\message.h"	// Message_Stat: the client's WWPROFILE label (D198)
 
 
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40; PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
 
 class BandwidthAccountingClass : public KernelTaskClass	// NAME 3 agree qwen+sonnet: after its windows' titles
 {
@@ -36,8 +36,8 @@ public:
 	// One address's counts (0x3C bytes).
 	struct BandwidthStatsStruct		// NAME 5 thunk confirmed: nested in BandwidthAccountingClass, 12 of 15 slots land (IM8 ccs.py, owner forced, 2e-30 expected false); was AddressStatsClass, BandwidthEntryClass
 	{
-		bool operator == (BandwidthStatsStruct const &other) const;	// 0x84D960 (defined after Compute_Rates: the client's copy)  // NAME 2 builder [other 2]
-		bool operator != (BandwidthStatsStruct const &other) const;	// 0x84D990  // NAME 2 builder [other 2]
+		bool operator == (BandwidthStatsStruct const &other);	// 0x84D960 (not const: ??8...QAE by the thunk order) (defined after Compute_Rates: the client's copy)  // NAME 2 builder [other 2]
+		bool operator != (BandwidthStatsStruct const &other);	// 0x84D990 (not const: ??9...QAE)  // NAME 2 builder [other 2]
 
 		unsigned int Ip;			// NAME 2: +0x00 (host order)
 		unsigned short Port;		// NAME 2: +0x04
@@ -558,13 +558,13 @@ void BandwidthAccountingClass::Compute_Rates(unsigned int msec)
 }
 
 // 0x84D960 (VectorClass's operator == and ID compare entries with it; out of line here, uncalled in the client)
-bool BandwidthAccountingClass::BandwidthStatsStruct::operator == (BandwidthStatsStruct const &other) const	// NAME 2 builder [other 2]
+bool BandwidthAccountingClass::BandwidthStatsStruct::operator == (BandwidthStatsStruct const &other)	// NAME 2 builder [other 2]
 {
 	return(memcmp(this, &other, sizeof(*this)) == 0);
 }
 
 // 0x84D990
-bool BandwidthAccountingClass::BandwidthStatsStruct::operator != (BandwidthStatsStruct const &other) const	// NAME 2 builder [other 2]
+bool BandwidthAccountingClass::BandwidthStatsStruct::operator != (BandwidthStatsStruct const &other)	// NAME 2 builder [other 2]
 {
 	return(memcmp(this, &other, sizeof(*this)) != 0);
 }

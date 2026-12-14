@@ -11,9 +11,9 @@ ControlKeyListClass::ControlKeyListClass()
 // 0x721D80
 ControlKeyListClass::~ControlKeyListClass()
 {
-	SLNode<InterfaceKeyEntryStruct> *next;
-	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = next) {
-		InterfaceKeyEntryStruct *entry = node->Data();
+	SLNode<KeyInfo> *next;  // NAME 2 builder
+	for (SLNode<KeyInfo> *node = List.Head(); node != NULL; node = next) {  // NAME 2 builder
+		KeyInfo *entry = node->Data();  // NAME 2 builder
 		next = node->Next();
 		List.Remove(entry);
 		delete entry;
@@ -23,15 +23,15 @@ ControlKeyListClass::~ControlKeyListClass()
 // 0x721E60
 void ControlKeyListClass::Add(const KernelEventClass &event, void *handler)
 {
-	List.Add_Head(new InterfaceKeyEntryStruct(event, (int)handler));
+	List.Add_Head(new KeyInfo(event, (int)handler));
 }
 
 // 0x721EF0
 void ControlKeyListClass::Remove(const KernelEventClass &event)
 {
-	SLNode<InterfaceKeyEntryStruct> *next;
-	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = next) {
-		InterfaceKeyEntryStruct *entry = node->Data();
+	SLNode<KeyInfo> *next;  // NAME 2 builder
+	for (SLNode<KeyInfo> *node = List.Head(); node != NULL; node = next) {  // NAME 2 builder
+		KeyInfo *entry = node->Data();  // NAME 2 builder
 		next = node->Next();
 		if (entry->Event.Key == event.Key) {
 			List.Remove(entry);
@@ -43,7 +43,7 @@ void ControlKeyListClass::Remove(const KernelEventClass &event)
 // 0x721F40
 void ControlKeyListClass::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *iface)
 {
-	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) {
+	for (SLNode<KeyInfo> *node = List.Head(); node != NULL; node = node->Next()) {  // NAME 2 builder
 		node->Data()->Activate(dispatcher, handler, iface);
 	}
 }
@@ -51,7 +51,7 @@ void ControlKeyListClass::Activate(InputDispatcherClass *dispatcher, RefCountCla
 // 0x721F80
 void ControlKeyListClass::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *iface)
 {
-	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) {
+	for (SLNode<KeyInfo> *node = List.Head(); node != NULL; node = node->Next()) {  // NAME 2 builder
 		node->Data()->Deactivate(dispatcher, iface);
 	}
 }

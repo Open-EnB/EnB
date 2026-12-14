@@ -832,7 +832,7 @@ void PointGroupClass::Render(RenderInfoClass &rinfo, const Matrix3D &transform)
 	}
 
 	// Get the world and view matrices
-	Matrix4 view;
+	Matrix4x4 view;
 	DX8Wrapper::Get_Transform(D3DTS_VIEW,view);
 
 	// Transform the point locations from worldspace to camera space if needed
@@ -867,7 +867,7 @@ void PointGroupClass::Render(RenderInfoClass &rinfo, const Matrix3D &transform)
 	// the locations are now in view space
 	// so set world and view matrices to identity and render
 	
-	Matrix4 identity(true);
+	Matrix4x4 identity(true);
 	DX8Wrapper::Set_Transform(D3DTS_WORLD,identity);	
 	DX8Wrapper::Set_Transform(D3DTS_VIEW,identity);	
 
@@ -1489,3 +1489,6 @@ void PointGroupClass::_Shutdown(void)
 //       not the two of view[r][c]): with the 24 extra inline calls the VC6 budget still inlines Vector4() in the
 //       Transpose of the last Set_Transform, where the client calls it through ??_H (0x955DB2), and every stack slot
 //       moves (byte-exact with the member form)
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

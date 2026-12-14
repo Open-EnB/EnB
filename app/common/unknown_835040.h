@@ -4,8 +4,8 @@
 #ifndef UNKNOWN_835040_H  // NAME 1 [unknown_835040.h]: named after unknown_835040.cpp, whose name is provisional
 #define UNKNOWN_835040_H
 
-// NAME 5: the client's Get_Type_Name string 'EffectGeneratorUsageBF' (KVPair vtable 0xB0194C, 0x707BA0, Type_Name 0x835370), leaf vtable 0xB01844
-enum EffectGeneratorUsageBF	// vtable 0xB01844, 4 bytes  // NAME 5 string: the client's Get_Type_Name string
+// NAME 5: the client's Get_Type string 'EffectGeneratorUsageBF' (KVPair vtable 0xB0194C, 0x707BA0, Type_Name 0x835370), leaf vtable 0xB01844
+enum EffectGeneratorUsageBF	// vtable 0xB01844, 4 bytes  // NAME 5 string: the client's Get_Type string
 {
 	EFFECT_USAGE_NONE = 0,	// NAME 2 builder: 'none' of 0xBF3308
 	EFFECT_USAGE_ACTIVATED = 1,	// NAME 2 builder: 'activated' of 0xBF3308

@@ -46,7 +46,7 @@ public:
 
 	bool Unknown_6A7730();											// 0x6A7730
 	void Unknown_6A7860();											// 0x6A7860
-	int Unknown_6A7990();											// 0x6A7990 (Unknown40's size)
+	int Unknown_6A7990();											// 0x6A7990 (ShownSlots' size)  // NAME 1 neutral [Unknown_6A7990]: the shown slots' count; its name is the thunk order's
 	int Unknown_6A79C0(unsigned int index);					// 0x6A79C0  // NAME 3 agree qwen+sonnet [index]: neutral
 	int Unknown_6A7A00(unsigned int index);					// 0x6A7A00  // NAME 3 agree qwen+sonnet [index]: neutral
 	static SignalMap &Signal() { return(Get_Signal_Map()); }	// device (D302): inline-layer, holds 0x630490	// (ui_slot_scut.cpp: an inline layer with no code of its own)  // NAME 2 builder: what it returns
@@ -58,8 +58,8 @@ public:
 	SpaceClientClass *Client;													// +0x20  // NAME 3 agree qwen+sonnet: Get_Client()
 	AuxDataClass *AuxData;									// +0x24  // NAME 2 builder: Peek_Aux_Data()
 	char Unknown28[8];												// +0x28
-	std::vector<int> Unknown30;									// +0x30  // NAME 1 neutral: each slot's index among the shown slots, -1 not shown (0x688B90)
-	std::vector<int> Unknown40;									// +0x40  // NAME 1 neutral: the shown slots, in order (0x688B90)
+	std::vector<int> ShownIndices;									// +0x30  // NAME 2 builder; was Unknown30: each slot's index among the shown slots, -1 not shown (0x688B90)
+	std::vector<int> ShownSlots;									// +0x40  // NAME 2 builder; was Unknown40: the shown slots, in order (0x688B90)
 };
 
 #endif //__SLOT_DATA_H

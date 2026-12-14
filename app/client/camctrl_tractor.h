@@ -4,7 +4,7 @@
 #define CAMCTRL_TRACTOR_H
 
 #include "camctrl.h"
-#include "unknown_7979a0.h"
+#include "camctrl_warp.h"
 
 // The camera manager's ninth controller (state 8; vtable 0xB051BC, 0x20 bytes): follows the object SpaceClientClass +0x13B4
 // (phase 1) until it is within reach of the avatar or 15 seconds pass (phase 2 for a second, then 3: request 0x10)

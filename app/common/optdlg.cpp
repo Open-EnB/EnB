@@ -53,14 +53,14 @@ static OptionControlStruct Account_Page_Controls[] = {	// NAME 3 agree qwen+sonn
 	{ -1, "", 3, NULL },
 };
 
-static OptionChoiceStruct Server_Choices[256];	// NAME 3 agree qwen+sonnet; was Unknown_BF35AC: neutral (D10), the servers from servers.ini (0x8476C0)
+static char *Server_Choices[2 * 257];	// NAME 3 agree qwen+sonnet; was Unknown_BF35AC: neutral (D10), the servers from servers.ini (0x8476C0); a flat char *[] of 257 Display / Value pairs: the client's .bss slot is 4-aligned (0xBF35AC; VC6 aligns a struct array to 8) and Eula_Background_Brush follows at +0x808 (the 257th pair, the terminator, unreferenced), as WM_DESTROY frees it
 
 static OptionControlStruct Server_Page_Controls[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BAF838: neutral (D10), the server page's controls (0x8476C0)
 	{ 1020, "-s", 0, NULL },
 	{ 1021, "-c", 0, NULL },
 	{ 1041, "-g", 0, NULL },
 	{ 1027, "-TASK", 0, NULL },
-	{ 1022, "-SERVER_ADDR", 2, Server_Choices },
+	{ 1022, "-SERVER_ADDR", 2, (OptionChoiceStruct *)Server_Choices },
 	{ 1044, "-GLOBAL_ADDR", 1, NULL },
 	{ 1029, "-TEST_PATH", 1, NULL },
 	{ 1036, "-ENABLE_MESSAGES", 0, NULL },
@@ -520,8 +520,8 @@ BOOL CALLBACK Server_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 					char *address = strtok(NULL, ",");			// NAME 1 [address]: neutral
 					if (name != NULL && address != NULL) {
 						sprintf(entry, "%s   %s", name, address);
-						Server_Choices[i].Display = nstrdup(entry);
-						Server_Choices[i].Value = nstrdup(address);
+						((OptionChoiceStruct *)Server_Choices)[i].Display = nstrdup(entry);
+						((OptionChoiceStruct *)Server_Choices)[i].Value = nstrdup(address);
 					}
 				}
 			}
@@ -534,7 +534,7 @@ BOOL CALLBACK Server_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
 
 		case WM_DESTROY:
 		{
-			char **list = (char **)Server_Choices;			// NAME 1 [list]: neutral
+			char **list = Server_Choices;			// NAME 1 [list]: neutral
 			for (int i = 0; list[i] != NULL; i++) {
 				delete list[i];
 				list[i] = NULL;
@@ -633,6 +633,83 @@ OptionControlStruct *Unknown_847CD0(int id, OptionControlStruct *controls)	// NA
 	}
 }
 
+// The EULA / ROC dialog (0x847D20, 0x847FE0): this object's (its .bss holds Eula_Background_Brush, see the notes)
+#include <string>
+#include "unknown_847d20.h"
+
+static HBRUSH Eula_Background_Brush = NULL;		// NAME 3 agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4)
+
+BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);		// NAME 3 agree qwen+sonnet [hDlg 2, uMsg 2, wParam 2, lParam 2]; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0)
+
+// @0x847D20
+bool Unknown_847D20(const char *filename)		// NAME 1 [Unknown_847D20]: the text file in a dialog (EULA, ROC); false when declined  // NAME 1 [filename]: what WinMain passes
+{
+	std::string text;  // NAME 2 builder: the file's whole text
+	InitCommonControls();
+	FILE *fp = fopen(filename, "r");  // NAME 2 builder
+	if (fp) {
+		char buf[260];  // NAME 2 builder: one line of the file
+		while (fgets(buf, 255, fp)) {
+			int len = strlen(buf);  // NAME 2 builder
+			for (int i = 1; i <= len; i++) {  // NAME 2 builder: counts back from the line's end
+				if (buf[len - i] == '\r' || buf[len - i] == '\n') {
+					buf[len - i] = '\0';
+				} else {
+					break;
+				}
+			}
+			strcat(buf, "\r\n");
+			text += buf;
+		}
+		fclose(fp);
+	}
+	if (DialogBoxParamA(ProgramInstance, MAKEINTRESOURCE(0x70), NULL, Eula_Dialog_Proc, (LPARAM)text.c_str()) == 2) {
+		return false;
+	}
+	return true;
+}
+
+// @0x847FE0
+
+BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)	// NAME 3 agree qwen+sonnet [hDlg 2, uMsg 2, wParam 2, lParam 2]: the prototype's tag (line 11)
+{
+	switch (uMsg) {
+	case WM_DESTROY:
+		if (Eula_Background_Brush) {
+			DeleteObject(Eula_Background_Brush);
+			Eula_Background_Brush = NULL;
+		}
+		return FALSE;
+
+	case WM_ACTIVATE:
+		return FALSE;
+
+	case WM_INITDIALOG:
+		SendDlgItemMessageA(hDlg, 1037, WM_SETTEXT, 0, lParam);
+		return TRUE;
+
+	case WM_CTLCOLORSTATIC:
+		if (!Eula_Background_Brush) {
+			Eula_Background_Brush = CreateSolidBrush(RGB(255, 255, 255));
+		}
+		SetTextColor((HDC)wParam, RGB(0, 0, 0));
+		SetBkColor((HDC)wParam, RGB(255, 255, 255));
+		return (BOOL)Eula_Background_Brush;
+
+	case WM_COMMAND:
+		if (LOWORD(wParam) == 2) {
+			EndDialog(hDlg, 2);
+			return FALSE;
+		}
+		if (LOWORD(wParam) == 1) {
+			EndDialog(hDlg, 1);
+		}
+		return FALSE;
+	}
+
+	return FALSE;
+}
+
 /*
 **	Reconstruction notes (optdlg.cpp)
 **	* The file: the client's assert strings name e:\build\beta\G\app\Common\optdlg.cpp (0x8476C0's 'ini.Is_Loaded()'
@@ -655,4 +732,9 @@ OptionControlStruct *Unknown_847CD0(int id, OptionControlStruct *controls)	// NA
 **	* 0x847CD0's loop is top-tested (jmp back, the NULL return last) only as 'while (true)'; 'for (;;)', a goto
 **	  or a condition in the loop head rotate it.
 **	* 0x7E8 is the private message that makes a page write its controls (0x8472E0's IDOK, lParam the open file).
+**	* The EULA / ROC dialog 0x847D20 / 0x847FE0 is this object's, not a file of its own (coordinator call C15,
+**	  run 2026-12-13): Eula_Background_Brush 0xBF3DB4 lies inside this object's .bss slot, after the servers.ini list
+**	  0xBF35AC (0x800 bytes) at +0x808, and the slot (up4(S + S/5) with S 0x80C) ends 0xBF3F54, pal_mgr's 8-aligned
+**	  .bss following at 0xBF3F58. Its code follows 0x847CD0, its <string> ctype guard (0x848100) closes the object.
+**	  Written after the asserts' lines (498 / 514), which keep their numbers.
 */

@@ -27,7 +27,7 @@ public:
 	virtual ~PxProcessNode();				// 0x455940 (FAIL_IF 'Next || Prev' l.16; deleting 0x4558B0)
 
 	virtual void Process();					// 0x455A30 (empty)  // NAME 2: what PxProcessList::Process calls
-	void Unlink();							// 0x4559B0 (unlinks it; inlined at every use)  // NAME 5 thunk probable; was Remove
+	protected: void Unlink(); friend class PxProcessList; public:	// 0x4559B0 (unlinks it; inlined at every use): protected (?Unlink@PxProcessNode@@IAEXXZ)  // NAME 5 thunk probable; was Remove
 
 	PxProcessNode *Next;					// +0x04 (the client's name, the FAIL_IFs 'Next || Prev', 'node->Next')
 	PxProcessNode *Prev;					// +0x08 (as above)

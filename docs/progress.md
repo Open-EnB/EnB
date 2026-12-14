@@ -4,6 +4,21 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-13 (21:30 PST, day; coordinator session on run/2026-12-13, PR #607, corrections PR #614, the user at hand; a second machine, the Mac, worked section 4 item A on names/2026-12-13): the user's P-TH1 answer (D318: a figure without the thunk table here, the names by search on the Mac) and section 4's items B, C, E and G worked in order, A on the Mac; two-stage exact image 95.54 % -> 95.82 % masked (8,256,447 -> 8,280,969), no-thunk 98.62 % -> 98.93 %, raw unequal 386,677 -> 354,395; exact functions 26,808 -> 26,829; 0 lost outright
+- **Session** Opus coordinator (T3 Code, delegate_task) on the workstation; the Mac a linked T3 environment running one Opus (high) lane coordinator for item A (names/2026-12-13, pushed by it, landed here through the Windows verify). Builders: T1 (Sonnet), IM1-IM6, E1, G1-G3 (Opus medium; IM4 high). Briefs `.work/run-2026-12-13-day/brief-im-common.md`, `brief-src-common.md`; plan log `.work/run-2026-12-13-day/plan.md` (calls C1-C37). Start: `run_branch.py cleanup` (run/2026-12-12, wt/I2B, the IM4 worktree), the unpushed afternoon commit rebased onto master's #598 / #599 / #600.
+- **Landed** T1 (imagediff's no-thunk figure without lane A, D318 (a); a silent full stage-2 link told by the link stamps; progress.py refuses such a row); G1 (budget register's open rows 40 -> 12, budgetdev's overload / goto / member-rename reads); G2 / G2B (40 placements marked; 33 files renamed into retail's object order, pkmsg* among them on the user's word that abbreviations are allowed; version.cpp, camctrl_warp, camera_controller_null); G3 (field names, DbgStepDeque as std::stack, FilterDelay a SecondsClass, stale text); E1 (Unknown_671300Class and ThrustButtonClass as objects of their own: an object's plain .rdata precedes its vtables); IM1 (.bss gap fills as D137 placements, optdlg absorbs unknown_847d20, `bssorder.py`: VC6 orders an object's .bss by identifier); IM2 (OLDNAMES searched after LIBCMT in the exact link: COMSUPP's 7 bytes; eight emission-order fixes); IM3 / IM3B (the -48 .bss root was stage 1's ui_registration placeholder lengths: LINK sizes the .data group by them; `stage1data.py plan --short`, `datatail`; order-fit .bss names); IM4 / IM4B (unique_design_id_lookup by `<strstream>`, rs_list / rs_proj_sup / harvestable include orders; `lagmodel.py reorder`'s per-move report); IM4C / IM4D (the .idata order: LINK sorts the IAT with msvcrt's unstable qsort, VC6-era msvcrt gives the client's; the exact link uses a byte-checked LINK copy importing a shim with VC6's qsort, D320: .idata all equal, +3,331); IM5 / IM6 (Matrix4 -> Matrix4x4 and Matrix3 -> Matrix3x3, Zero Hour's dated change, the thunk order and the .bss order); the Mac's 18 commits (the name state synced, 9,373 -> 10,536 slots on the order; class / template names, access fixes by friend declarations, PacketTaskInfo, PlayerVarAuxData's VectorClass, FontManager with its stage-1 branch, `statesearch.py`: LINK's hash step inverted and a meet-in-the-middle word search).
+- **Image** (`imagediff.py`, EA's client, two-stage with `build/2004-02-05` at 2083c0ed7, stage 2 incremental): masked 8,256,447 -> **8,280,969 (95.82 %)**, no-thunk 7,942,172 -> **7,967,873 (98.93 %)**; .text 6,921,495, .rdata 500,242, .data 454,494, .idata 14,553 (all), .rsrc all, .reloc 378,989. Lanes (imageresidue): A 273,889 -> 275,068, B 50,833 -> 41,972, C 30,746 -> 19,718, D 23,670 -> 914 (+ about 16,700 code-region bytes outside named functions). The peak was 8,284,758 before the two matrix renames (-1,815 and -535: downstream .bss and library-pull levels set by identifier counts, both explained; C35, C37). One-link exact build 22.57 %, one client build 1.37 % (D286). strwalk +0 9,093 of 9,097.
+- **Checks** at cb176ba98: clienttest 102 / 102, udpreplay alex3 as before (7 of 8 sets, unchanged since the morning), handshake 54 / 54; linkgate passes all six programs. Pad-held re-measured (D294): 33 pairs (+cordcon 0x853A30, -intrface 0x541B50).
+- **Calls** (D246; plan log C1-C37): C7 a renamed registered device is no new device; C13 OLDNAMES order; C15 optdlg merge; C24 the unused `<strstream>` include stays (the client's emission order); C26 stage 1's placeholders at their shortest length (D321); **C29: a name chosen to fit an order oracle must describe what it names; pure fillers are D318 (d), refused (D319)**; **C30: the exact link's LINK copy and qsort shim (D320)**; C34 / C36 the matrix renames; C35 / C37 they land though masked fell; C31 friend declarations for access-blocked names; C33 PlayerVarAuxData. Refused: pkctype / pklngnpc-style names backed only by a window; the -48 fill variables as anything but placeholders.
+- **For the user:** (1) PR #614 (corrections, D268) before PR #607; `/accept-d66` on #607 for the file renames' moves (G2 240, G2B 261 + 10, E1 17, IM1 3) and their shared holders; (2) the Mac's combination search runs in the background there (59 classes, depth 3; its log in the Mac's private folder); a later Mac session lands only names the thunk order confirms; (3) unlanded branches kept: AX-parked, EX-parked, IN-server (parked), S1 (`build/2004-02-05`), and the stage-1 branches already merged into it (E1-stage1, G2B-stage1, IM1-stage1, IM3B-stage1: removable).
+
+### 2026-12-13 (afternoon; interactive session on run/2026-12-13, the user at hand): the night's two outside inputs answered (Bink's import library from the game's DLL, D317; COMSUPP needs none) and section 4 rewritten around completion: the exact image's residue measured by lane (`tools/re/imageresidue.py`); two-stage masked 8,248,901 -> 8,248,908 (+7, the Bink hints); no source change
+- **Bink (P-IM13-2, D317):** a 2006 Bink 1.8r SDK the user found does not fit (7 of the 9 hints further off; its DLL lacks BinkSetVolume). `tools/vc6/mkbinkw32.py` makes binkw32.lib from the game's binkw32.dll (82 exports) as mkmss32.py does Miles, then `lib /convert`: all 9 hints are retail's (15 17 20 33 34 35 49 52 53). The short import format first cost 267 header bytes (its members carry no @comp.id: Rich prodid 1 +9, prodid 4 -9, e_lfanew 0x138); the long format keeps retail's Rich counts. build.py (`need`), dsp.py, msdev.py, build_client.py and callcount.py take build/binkw32/binkw32.lib; copied into the S1 and verifier worktrees' build/.
+- **COMSUPP (P-IM13-1, closed in D317):** VC6 RTM's COMSUPP.LIB (1998-06-17) has build-8168 members and a 0x4A9-byte `_com_invoke_helper` (retail 0x4E5, SP4's); retail's Rich header counts exactly 3 objects of 12.00.8798, SP4's COMSUPP.LIB's three: retail linked our library. The 7 int3 bytes before 0xA401F0 have another cause (section 4 C).
+- **Where completion stands** (imageresidue.py, raw against EA's client): 386,677 unequal bytes; 275,013 (71 %) the thunk table and references into it (35 of 19,983 slots in place; 8,681 slots with a confirmed name), 51,242 code operands pointing at `.bss` placed elsewhere, 31,765 code bytes in 5,329 functions (187 with 30+ bytes hold 29,822, mostly bodies displaced by an order difference), the rest `.rdata` / `.idata` / `.reloc` / `.data` and fill. Many functions masked-exact still differ raw (LandClass::Render about 900 bytes, CollisionMath::Collide 1,220, ShaderClass::Apply 694).
+- **Section 4 rewritten** (58k -> 33k characters) as lanes A-E (bytes) and F-I (behaviour, faithfulness without bytes, tools, reminders). **Calls (D246):** removed as done by the image (each cited function's bytes equal outside thunk references at 982ba5215 + D317): the function-order units list except the ones still displaced, the /YX px and projscen cases, PxObject's placement, the Composite get-bounds and Set_Aspect copies, `.text`'s 16-byte front, Save_Entry 0x487F00, ui_manu 0x5B16C0, ui_registration 0x5FBD30 / 0x600000, the most-called leads (0x6CA0C0, 0x6D64C0 exact), htmlview's Parse test, the assert-text names, insert<LandDecorationStruct>, ControlKeyStruct (0x71CA50's caller exact), the Normalize overload, Cast_Ray, the parked near misses now exact (0x46B3C0, 0x46AA40, 0x50F1B0, 0x68E360, 0x449EA0, 0x61BD80, 0x6DFA50, 0x44C900, 0x70E850, 0x6E6030, 0x73B150, 0x850C70, 0x737960, 0x46D6B0); removed as superseded: the one-link exact build's figures (the two-stage image is the measure), imagediff's one-link best-figure comparison, item 5 (not-exact.md is the list), the callgraph surplus sweep (done 2026-12-12), imageblockers' `$E` pairing, function_starts' seeding, the Bink hints. Added: lane B's `.bss` trial (fill the nine gaps in client order, measure lane B) and the masked-exact-raw-different list.
+- **For the user:** P-TH1 in section 3 (the thunk table: a second masked figure, a publics count pad, wider name vocabularies, hash-matched placeholder names). Not pushed.
+
 ### 2026-12-13 (07:00 PST, overnight; coordinator run on run/2026-12-13, PR #584, from origin/master 6a0174592): the two-stage exact image in two lanes (image builders on the host, function builders on the pool) after the 2026-12-12 run's PR merged; two-stage image 82.16 % -> 95.45 % masked (the library region's two levels closed, emission orders, the thunk table's names), the one-link exact build 22.60 % -> 22.50 %, the one client build 1.37 %; +21 pairs, 0 D66 moves, 0 lost outright
 - **Session** Opus coordinator (T3 Code, delegate_task). Image lane (host VC6, D311, at most two at once): IM1-IM9 (Opus medium). Function lane (pool VMs): FA1-FA3, FA6-FA8 (Antigravity Gemini 4 Neon high), FA4, FA5, FA9-FA11 (Antigravity Claude Opus), FO1-FO3 (Opus medium); PC1 (Sonnet: the image progress card). Briefs `.work/run-2026-12-13/brief-im-common.md`, `brief-fn-common.md`; plan log `.work/run-2026-12-13/plan.md` (calls C1-C18). Start: `run_branch.py cleanup` (wt/hc), wt/SN1 and wt/SN2 deleted (Sonnet test replays whose items are on the head); AX-parked, EX-parked, IN-server and S1 kept.
 - **Image** (`imagediff.py`, EA's client, masked of 8,641,881; two-stage = stage 1 `build/2004-02-05` merged with the run head after every landing): **7,099,803 (82.16 %) -> 8,248,901 (95.45 %)** at 982ba5215: .text 5,958,471 -> 6,894,603, .rdata 468,968 -> 497,026, .data 454,053 -> 454,413, .reloc 193,559 -> 378,106 of 379,694; imageblockers 0 rows throughout; no stand-in fill in the exe. One-link exact build 1,944,732 (22.50 %); the one client build 118,241 (1.37 %, D286). New README card `docs/progress_image.svg` from `docs/data/image-history.csv` (`progress.py --image SUMMARY --kind two-stage|one-link|client`, PC1).
@@ -835,6 +850,11 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D314 | 2026-12-10 | The user: **the older (2004-02-05) source state is tracked in a remote branch, `build/2004-02-05`** (binary.md 5.15), replacing the user's earlier word that no older source state is reconstructed for the link (D284's note). master holds the final (2004-03-17) code; the branch holds the stand-ins of the objects the update changed, sized and filled from client.exe's evidence (no invented data). The exact build links the branch's state incrementally (stage 1), then master's objects over it (stage 2). The branch is pushed like a run branch; only the coordinator pushes it. |
 | D315 | 2026-12-12 | The user: **Codex CLI gpt-6.3-astra is the highest escalation step, low effort by default.** A stuck item gets an Opus round first, then Astra (low) if Opus does not solve it; LIMIT REACHED marks do not bar it. Headless through `.work/coord/codex_launch.sh ID [MODEL] [EFFORT] [TIMEOUT]` (the user's allow rule; unsandboxed like agy's launcher, since the builder commits and reaches the VMs); the ChatGPT account's Codex limit is shared by all Codex builders. |
 | D316 | 2026-12-12 | coordinator (D246, run C7): **ww3d2 compiles with /Z7.** The client keeps aabtree's unread `sign[2]` at 0xB14328, which VC6 keeps only with debug info; Zero Hour's and Renegade's ww3d2.dsp build /Zi (a shared pdb fails parallel cl, so /Z7). A project option, as wwshade's /YX. |
+| D317 | 2026-12-13 | The user (P-IM13-2): **the client links an import library made from the game's own binkw32.dll**, not the SDK's: `tools/vc6/mkbinkw32.py` (as mkmss32.py: a stub DLL's import library, converted to the long format). The SDK's binkw32.lib was made from a DLL without `_BinkDX8SurfaceType@4`, so 7 of the 9 hints were one low; the game's DLL (8a7afe9b, 82 exports) gives all 9 of retail's, and the long format keeps the Rich header's LIB 8447 count (96). Two-stage image +7 masked bytes (8,248,901 -> 8,248,908). Bink 1.8r (a 2006 SDK the user found) does not fit. P-IM13-1 closed with it: retail's Rich header counts 3 objects of compiler 12.00.8798, exactly SP4's COMSUPP.LIB members (VC6 RTM's are 8168, and their `_com_invoke_helper` is 0x4A9 bytes against retail's 0x4E5), so retail linked the library we use; the 7 bytes of int3 before `_com_issue_error` 0xA401F0 have another cause (section 4) | the hints are the DLL's export-table indexes; the Rich header names the compiler build of every linked object |
+| D318 | 2026-12-13 | The user (P-TH1, the thunk table): **(a) and (c)**. (a) `imagediff.py` reports a second masked figure without the thunk table and the references into it (a measure, no code change), and the Windows lane works the rest of section 4 (B, C, E, G; D is the contributors' unless it blocks); (c) the real names by search is the main line for lane A, worked on the Mac (more memory and cores for `combosearch.py` at scale) through section 4 item A until only the combination search is left. (b) (a count pad) and (d) (hash-matched placeholder names) are not taken | lane A is 71 % of the unequal bytes and moves only with the client's names |
+| D319 | 2026-12-13 | coordinator (D246, C29): **a name chosen because it fits an order oracle** (the thunk order, `bssorder.py`'s .bss order) **must describe what it names**; it lands at NAME 2 with "order-fit" in its tag. A pure filler that only hashes or sorts into place is D318's option (d), which the user did not take: refused, and the object keeps its placeholder even where that costs the order | D318 |
+| D320 | 2026-12-13 | coordinator (D246, C30): **the exact link (`build.py link --program client-exact`, both stages) runs a private byte-checked copy of LINK.EXE whose MSVCRT.dll import reads ENBCRT.dll**, a shim with VC6-era msvcrt's middle-pivot qsort that forwards everything else (`tools/vc6/mkenbcrt.py`, `enbcrt.c`). LINK sorts the IAT with msvcrt's unstable qsort, so the linking machine's msvcrt set retail's order; the VC6 media's msvcrt reproduces all 17 DLLs. The one client build, verify, the harness and the VMs keep the installed LINK (D286) | the client's .idata; LINK.EXE 0x40F580 |
+| D321 | 2026-12-13 | coordinator (D246, C26): **stage 1's stand-ins are regenerated with `stage1data.py plan --short 40`**: LINK sizes the .data group by its line objects' contributions, so the ui_registration placeholders' lengths (not only their slots) set where .bss starts; `datatail` checks the predicted tail (binary.md §5.15) | retail's .bss start 0xBDA908 |
 
 ## 3. Open decisions
 
@@ -846,228 +866,287 @@ a branch the loss valve stopped. Anything else a builder proposes is the coordin
 - **P-AP1** (AntaresProxy-Rust, the user's project): antprox's RS21 input placement reads the client's frame tick and MovementID only for a build it knows (retail); our builds get "the wire's estimate", which made ours jump at a warp's start in 15 / 33 runs against retail's 3 / 32 (B-31; placed alike by a diagnostic clone, ours 0 / 11). Proposal: give our builds RS21 placement, e.g. by reading our client.map at start (tools/harness/antprox_frames_patch.py has the nine addresses for one build). Until then live retail-against-ours comparisons that depend on the ship's position need the diagnostic build (test plan SP-06).
 - **P-AP2** (AntaresProxy-Rust): a payload-dump switch (the live antprox logs opcodes only; tools/harness/antprox_dump_patch.py patches a local clone to append the bytes of chosen opcodes).
 
-- **P-IM13-1** (outside input): the client's COMSUPP.LIB is another build than VC98's (2000-03-08): the client starts
-  comsupp.obj on a 16-byte boundary, ours 1-byte, which leaves -7 / +1 / +6 steps inside 0xA401F0-0xA41C70 of the
-  exact image. A matching library (or permission to rebuild one) is the user's input.
-- **P-IM13-2** (outside input): an import library made from the shipped binkw32.dll (ClientPOC_EA) would give retail's
-  seven Bink .idata hint values (retail = ours + 1): the DLL exports `_BinkDX8SurfaceType@4` at index 19, which the
-  SDK's binkw32.lib lacks.
-
 ## 4. Next steps
 
-Outstanding work only: what is done goes to the log entries. Order and detail of the client's own code:
-[kernel-map.md](kernel-map.md) §6 and, for step 9's dependencies, [kernel-map-step9.md](kernel-map-step9.md).
-Adding a file: [workflow.md](workflow.md) §2.1. Every function written but not byte-exact, with its cause:
-`docs/data/not-exact.md`; every abandoned attempt, its blocker and LIMIT REACHED:
-`python tools/re/attempts.py list|show` (a parked row waits for a new §3.1 lever). The items below name only the
-work items, the blocked work, the leads and the queues.
+Outstanding work only: what is done goes to the log entries. Rewritten 2026-12-13 around completion (the user: "zero in on
+what we need to do to take this to completion"): every item below either moves bytes of the exact image or keeps the
+rebuilt client correct; the items the image shows done were removed (the log entry of 2026-12-13, afternoon, lists them).
+Every function written but not byte-exact, with its cause: `docs/data/not-exact.md`; every abandoned attempt, its blocker
+and LIMIT REACHED: `python tools/re/attempts.py list|show` (a parked row waits for a new §3.1 lever). Adding a file:
+[workflow.md](workflow.md) §2.1.
 
-**Task order (the user's; risk for a planned modernization fork: OpenAL / FFmpeg, SDL):** after the in-flight items,
-the field-offset NOT EXACT entries first (`grep -i field-offset docs/data/not-exact.md`: is the `[reg+N]` difference a
-real layout / wrong-member error?), then the other functional (D64) entries; shape entries with call-count differences
-join when they share a file; D271 still applies. Already audited for both: sclient, the land family (land, landdmap,
-unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffects, avatar.
+**Where completion stands** (`python tools/re/imageresidue.py --tsv FILE`, raw bytes of the two-stage exact image against
+EA's client at the same address, 2026-12-13 evening at cb176ba98; re-measure at every handoff): **354,395 unequal bytes**
+of 8,642,625 (masked figure 8,280,969 equal, 95.82 %; without lane A, D318 (a): 7,967,873 of 8,053,720, 98.93 %).
 
-0b. **Dead-code budget devices (D302), what is left:** (a) the rows of `docs/data/budget-devices.md` without a mark: replace, remove or mark each by D303, the files with most functions held first; measure the unmeasured ones (`budgetdev.py measure`). (b) scan and measure the register at every handoff (the pacing skill's drain). (c) budgetdev.py misses a call in its own `if (0) { f(); }`, which raises the inline budget: add the kind (soundlib.cpp's two in 0x43D3E0, unmarked; no client evidence for them). (d) workflow.md §3.1.1 / §3.1.2 / §3.9: rewrite the rows and bullets that still give dead reads as the lever (§3.1.2's "Dead reads of the client's own accessors (D272)", "Sweep both axes with no cap (D272)") as diagnostics of what a missing real form spends.
+| Lane | Unequal bytes | What fixes it |
+|---|---|---|
+| A. The thunk table and every reference into it (rel32 calls, vtables, EH data) | 275,068 (78 %) | the client's decorated names (item A) |
+| B. Absolute operands in code that point at data placed elsewhere, nearly all `.bss` | 41,972 | the `.bss` layout (item B) |
+| C. Code bytes of function bodies (4,472 functions) | 19,718 | emission orders and the last bodies (items C, D) |
+| D. `.rdata` 49, `.data` 160, `.reloc` 705, `.idata` 0; plus about 16,700 code-region bytes outside named functions (fill, tail) | ~17,600 | items C, E |
 
-1. **Work items** (each at its file's next edit, unless it says otherwise):
-   * **ControlKeyStruct / ControlKeyValueStruct:** check whether they are one class (their split blocks a call of 0x71CA50 in Build_User_Keys_Map).
-   * **Function order over the whole app, then size drift** (the user's call): `python tools/re/fnorder.py --lib app --out FILE.tsv` (needs built objects) lists the placed functions out of the client's order per unit; fix the units with most first, then ww3d2's and wwshade's last few, by the COMDAT emission rules (workflow.md §3.1) and the class declaration order; then the size drift from the front of the image (`imagediff.py --exact`). Order-correct forms that cost their function (parked until regained, attempts.py rows): 0x829180 Key_Exchange (`++it` fixes `_Inc` 0x82B590's order; `_Inc` is out of line in every iterator spelling), scriptedmovie 0x80B100 (the implicit operator= gives the order and loses 5), sbaseview 0x6A25B0 Create_NEW<HAnimClass> (RefCountPtr<T> groups emit by first complete-member use along the include sequence; fixing it breaks ui_talkt's order and Read_Lights 0x646A00); KVArrayAccessorClass as a class template folds npos, which the client reads from memory (0x4C32D0, 0x4C34D0): avatar_desc uses the function template Make_Array_Accessor with the class plain. unknown_79d250's (n, hash, equal) constructor 0x79E6E0 is still out of order. Units left (93 functions out of order in 45 units at the last count): ~ExprMathEvalClass<float> 0x4C8870 (the unwind funclet 0xAA70C0 references it early), ShipCustomizationDesc::operator= 0x55D8A0, the petition entry thunks, px_callback_accurate 0x451C20, ui_mfd and ui_registration 0x60D750 (`??_E` adjustor-thunk order: no source form, workflow.md §3.1.2 rule 8), dynamic_window_multi_line_text 0x51B370, unknown_73fa60 0x73FCE0 (listnode.h GenericList in ReportList's constructor), settings_store, dbgconn (EH unwind), auxdata 0x4A4780 and skillnam 0x818B70 (class completion order, no header evidence), emote_data 0x7E6570 and sound_manager 0x75AB70 (§3's `<deque>` question), ui_analyze 0x5464B0 (the Create_NEW function template places it), timer_manager 0x4A0F90 (its own object fixes the order, but the matcher credits the short function only inside timer_manager's exact range), encode 0x4AA140 (`??_G` one wave late), kernel 0x443F30 and px 0x44C2B0 (/YX: 2 -> 2), galaxy_map_render 0x7B17E0, unknown_431e30 0x4334D0 / 0x433CE0, ui_mesh 0x5B8850, ui_manu 0x5B7300 and co 0x7099F0 (D164 explicit instantiations), sclient 0x756D60, htmlview (tied to Parse 0x7710D0), option, symbol_substitution, enbassetmgr, inpdsp, unknown_79d250, avatar 0x78A6B0 (push_back fixes the order and loses 0x78A200), soundlib, permstr, and the late GenericNode / GenericList / RefCountClass inlines of spln_db, rs_list and rs_proj_sup (the /YX item below). winmsg and fp_ita belong to the input /YX stretch.
-   * **iostream emission order, our source (P-FO5 refuted 2026-12-09):** client.exe is C++ 12.00.8799 (SP4), whose discs replace only xtree among the STL headers, so `<deque>` and the iostream headers are VC6's RTM files, the ones our VMs compile with; Dinkumware's VC6 fixes are ruled out (V2.33's deque is 0x14 bytes, the client's 0x30: sclient +0x11AC / +0x120C; the 1998-08-11 fix drops `_Freefront` / `_Freeback` and changes `_Getmap()`, which the thunk order names in RTM's form). The early basic_ios / basic_iostream instances of unique_design_id_lookup 0x500DA0 (and 0x501020, 0x501130, 0x501150, 0x5020B0, 0x5029E0) come from our source: find each instance's first use (an owning class's implicit destructor, header order, /YX state). The saved Dinkumware files (C:\EnBDevelopment\SDK\Dinkumware) are negative evidence.
-   * **/YX, unsettled:** px (0x44B760-0x457B60) stays plain: it fits only with dynamic_obj's PCH and an invented include list. A PCH-creating unit's inline lag measures as inline body code mass ahead of the lagging class (`pchorder.py` and `lagmodel.py`, workflow.md §3.1.2; item 12 lists the objects they leave open): spln_db, rs_list and rs_proj_sup would fit with about 300 pad equivalents more ahead of listnode.h / refcount.h and no header they use gives it (lead: the client's `__FILE__` / include-route evidence for a heavy first include); unknown_431e30 reuses no .pch and 0x4334D0 / 0x433CE0 stay 2 -> 2 under /YX; projscen Get_Scene_ID 0x495F60 needs ProjectionSceneClass declared before ProjectionDefClass (projscen.h without proj_man.h, forward-declared template typedefs); fp_ita, winmsg, input and enbassetmgr show the mid-file /YX pattern.
-   * **Pad-held pairs not exact (no pad, D279):** co 0x6FB1E0 0x7014B0 0x7045F0, nav_list_builder 0x7B7EF0, sclient 0x74D990, shiputils 0x812390 (current list: the rows of `docs/data/pad-held.json` without shift 0; the coordinator re-measures it at the handoff, D294). co, sclient, nav_list_builder and fontdatabase hang on key-count windows that sgistl rewrites moved (fontdatabase -42 keys, mostly sgistl). co's three: the four DeltaItemArrayClass constructors want 35..37 extra keys in all, 0x6FB1E0 wants 8..34 of them after aux_manu.h:122 (profile index >= 330), so two key counts (after aux_manu.h's constructor, and overall); the overlap broke at dcf14069c (gd_pip_scene.h's RefCountPtr member retyped); next: the client's evidence of the two counts (`keyshift.py` positional inserts test a candidate in a minute). Refused: removing Unknown_Hex_String (-13 keys, net -1), a shared FastAllocator sum (loses wwprofile 0x9EBF20), cpacket's Set_Colorization setter in co.h (loses 0x53EB00 and three pad-held pairs). Work by the client's own evidence (COMDAT order, include routes, declarations its tables show); a count that fits mod 64 is no evidence. 0x6C38F0 is exact on wt/EX-parked through an invented SplitStringClass::Get_Cursor (one caller, 0x672B00): not landed for a count; Get_Cursor_Line / _Column are refuted.
-   * **Names:** ClientObjectClass's uncalled planet-unit type tests 0x6F5C20 (types 16..18), 0x6F5C50 (17..18), 0x6F5D00 (21..23), 0x6F5D30 (22), and 0x6F5AD0 (6), 0x6F5BD0 (14). Guesses without proof: Is_Explosion (6), Is_Sector_Object (14), Is_Area_Effect (21..23). RenderObjGadgetClass::Unknown34 -> FontStyle (gd_robj.h; the setter Set_Font_Style names the field's role: accepted, apply with names.py).
-   * **LoginTaskClass::Unknown0014 -> Step_Changed** (score 2; a shared header).
-   * **Placements by link order (no `__FILE__`; objects sit in file-name order):** PxObject 0x4557F0-0x455860 (px_collision.cpp's tail): check whether it is an object of its own.
-   * **Server-side aux data (D308):** a send side for the factory's roots (wt/IN-server: AuxRootType, Create_Aux_Root, AuxDataSenderClass, two ship policies, bodies in tests/auxspawn/aux_sender.cpp; it moves co's keys by 48 at auxdata.h, so it is decided on the final tree); EA's per-viewer policy rules; the same spawn in the client: a `/spawn` command in antprox's replay server (AntaresProxy-Rust), which would also place types 28, 29, 33 and 41 for the user to name (28 a turret on a parent, 28..29 attachments, 33 has a faction colour, 41 an invisible area: all inference; EA's recordings hold no CREATE of them).
-   * **B-01 / B-02 (test-plan.md), the camctrl_pland / camctrl_takeoff fixes, never exercised:** `sp_land` does not reach them. Needed: a server that sends CAMERA_CONTROL 1 at a landing (state 7), and a planet where the cockpit's warp button is live in view mode 1 (state 9).
-   * **Devices left (D302), per file** (res = residue with the device removed; an inline-only layer has no thunk slot, so no name can be tested: only a real form the client's bytes support replaces it):
-     starmap_pip.cpp 0x7C2850, 0x7C2760, 0x7C30E0: Get_Group_Info(aux) holds the AuxDataName temporary, not a template level (res 148; with ui_group's NULL-testing member form 0x7C2850 is at res 49).
-     ui_group.h 0x597E40: Get_Group_Info() at lookups 2-4; all four as the file's own predicates (Is_In_Formation, Is_Formation_Available) res 55, about three inline units missing between tests 2 and 3 (res 13 with them).
-     delta_item_array.h 0x596770, 0x598920: Get_Item(index), one inline level over the element read (in place res 174).
-     ui_manu.h / ui_manu.cpp: Get_Target_Aux_Data 0x5B3850 / 0x5B1ED0 (one unit at the second find; res 16, res 6 via the AuxDataClass member; lever: the KnownFormula find in an inline of its own); Update_Buttons_And_Go_Button 0x5B3640 (res 27; the same code at 0x5B1C20, so no evidence there); one dead size() read in case 0 of 0x5B2BD0 (lever: an inline holding the case's checks).
-     ui_buff.cpp: Add_New_Buff 0x561030 (the else branch as an inline; res 104).
-     cpacket.cpp 0x734130 (marked, kept): two codeless identity layers Positional_State(state); a co.h Get_Positional_State() accessor loses nothing but has no client evidence (the client's asserts read ->PositionalState directly): a device swap, refused; 0x734130 is not key-sensitive.
-     sclient.cpp pragmas 0x7555B0 / 0x743380 and co.cpp 0x6F3FA0: `#pragma auto_inline(off)` around 0x6F3ED0, which the client calls out of line; without it exact only with 0x6F3ED0 one level down in an inline member that stores through `double &` (value-returning res 5, `float &` res 20); lever: a real member between the two with a job (the roll step that owns the double), or a third user of that double.
-     ui_starbase.cpp 0x6390A0: one dead read; an Avatar accessor at every reader is 6 bytes off, subsets of 2-4 sites are untried.
-     projscen.cpp 0x495990: the dead Is_Empty() stands for inline budget (VC6 cuts deepest first); the best form without it is res 39 (parked, attempts rows).
-     Marked, no form found (attempts rows 7536-7561): kv_tripl 0x4B8DC0, scriptedmovie 0x8008B0 Create_Object, symbol_substitution 0x4FD3B0, avatar 0x782200, the pragmas of ui_class 0x5746C0 / ship_equip_pip 0x542EE0 / pdaint 0x695C50 / nlp 0x78E190, 0x671CB0 and about 20 more dead-read holders, 0x5B2BD0 / 0x64D770 (res 7) / 0x64D400 / 0x64B940 / 0x574710 (its Unknown_Dialog helper layer is still needed: res 191 without) / 0x5B3850; 0x622180's dead max_size() / size() reads are now 3 + 6 (one of either can go alone, not both); the Get_Client form of 0x59FE30 is worse (parked rows); not reached: attrib_dir, unknown_431e30 and ui_registration's other layers, sclient / co / cpacket's other layers (no accessor-into-eax evidence there).
-     Open budgetdev rows: viewbttn UnknownAFE0B8Class's constructor (its G_ASSERT 'CellWidth > 0.0f' is not in client.exe; VC6 folds it, so its absence is no evidence) and unknown_new's placement new[].
-     `budgetdev.py eaxscan` leads left (lists in `.work/run-2026-12-09/tl2-eaxscan*.txt`): InterfaceMemberClass::Client's Get_Client (0x59FE30: forms worse, above), 0x5ACB80 (identical form, not exact). Check whether AuxDataClass::Find_Changed_Field in place of ClientObjectClass's fits (it moves auxdata.h's lines; not measured).
-     The other dead reads: accessors in argument and test positions at the plain member reads after each site (workflow.md §3.1.2), one Opus-medium round.
-   * **Name leads, none proven (workflow.md §3.6 for the rules):** classes: ChatHistoryClass for Unknown67D430EntryStruct (3 of 3, 4e-4), WebBrowserClass for SettingsStoreClass (3 of 4, 6e-3), UIMeshSliderClass for UISliderGadget (4 of 7, 9e-4), LoginModelInterfaceClass for Unknown5DB670InterfaceClass (0.024; every two- and three-word name of the known vocabulary misses it); UIPTMisClass / UIPTNewClass / UIPTPplClass (10 slots each, no two- or three-word name fits: a wider vocabulary); FindMemberStruct -> FindMemberPacketClass::PlayerStruct (3 of 3, 3e-5), NLPClass -> NLP (3 of 10), CompositeMatrixMapperClass -> MatrixMapperClass (3 of 3; maybe ww3d2's own), Unknown_8B4900Class -> Sem4 (IM8's leads at 1e-4 or weaker). Methods: `String_To_String` for the Value_To_String overloads (45 of 58 slots, but the hash cannot tell it from its aliases: needs other evidence); GadgetClass +0x2C (24 overrides; its parameter is the 16-byte input event KernelEventClass, NAME 1: try 3-word or nested-struct event names); the list interfaces' slots still without a thunk name (Highlight_Row 0x5A2FB0, Add_Member); StreamConnectionClass 0x823460 as a private `Send` (0.018). Signatures: Set_Avatar_ID / Set_Ship_ID hit as `int (int)`, but ClientClass's Set_Avatar_ID 0x728010 is on order as `unsigned (unsigned)` (probable): check which; the int-kind constructors of ChatWindowClass, ChatWindowHistory, ClientRedirectPacketClass and JobDeletePacketClass (I / J / K ambiguous). FontSysEditGadget's constructor 0x6AA810 is tagged NAME 1.
-   * **Thunk-order names (binary.md §5.11).** A hit is applied only when the function's own code allows it.
-     - **Name search lever:** a type off the thunk order under every name may be nested in another class and carry no Class suffix: search with the owner's scope (ClientLegoImplClass::ChildData was found so, over 39,458 names x 8 forms).
-     - **The signature audit's open rows** (docs/data/signature-audit.tsv, refreshed: 883 differing slots in 920 rows; `sigaudit.py --refresh` after a build): KVListClass::Get_Type; SlotDataClass::Get_Signal_Map protected; CordMgr::Pump_Releases and ClientRedirectPacketClass's constructor (open at the tail). Refuted by the code, not to apply: const `EmoteCameraControllerClass::Stop`, `__stdcall` on Value_To_String(RaceType) 0x849060, private RenderObjGadgetClass::Remove_Layer and SlotDataRenderClass 0x6A8A40, private ClientLegoRootClass constructor, const ValueAccessor::Get and SignalMap::Remove, public ArrayList::shrinkVector, `unsigned` on ClientLegoImplClass::Process / Get_Remote_IP / Send_Public_Key, DeltaMoney::Read, `__stdcall` on Update_Position and the RewardManager constructor.
-     - **Weak class rows** (class-renames.tsv, verdict `weak`) still under our name, each a look: LandPatchRecordClass -> DecorationStruct (it holds the decorations' buffers), NLPLexiconClass -> NLPLexicon (the client's text 'NLPLexicon not initialized!'), FontManagerClass -> FontManager, RadarSystemClass -> RadarSystem, DeltaStarbaseClass -> StarBaseAuxDataClass.
-     - **Packet classes still without their name:** Packet_7535Class, Packet_7536Class, Packet_007DClass, GMEditPlayerInventoryPacketClass, GMViewMissionLogPacketClass, GameEditorRequestSpawnDefaultsPacketClass, Starbase_Avatar_ChangePacketClass (8 to 10 sure slots each; no three-word name of the packet vocabulary fits: `combosearch.py` with more words, or four words).
-     - **The two-model vote's leftovers (D292):** (a) the parked rows in `.work/run-2026-11-29/bb3/final/` (one file per reason; many old names are gone since, so filter by the tree first): the name collisions and unresolved uses first, then the rest; the `generator-written file` rows are ordinary source now. (b) The weekly local second vote (`namevote.py jobs --since REV` on the Mac).
-     - **The hash containers (binary.md 5.14):** the buckets' allocator name (`_Bucket_allocator` is ours; every form and dictionary tried is at chance, value-type and two-argument allocators included): `allocator<T>` with T the mapped type (the hashtable's own Alloc) and 40 vector names were tried too: need new evidence, not more names.
-     - **More rounds:** `combosearch.py run` with a wider vocabulary (the open classes with 5+ sure slots first), then a blind method round over the newly named classes only (`tier2_methods.py`; the older classes are at 8 hits for 3 by chance). n5m5's 8 probable names are not in the source (over a third false). The retail names waiting for a typed pass: UIMeshClass::Get_Sub_Object_By_Name -> Get_Sub_Object (about 110 callers, RenderObjClass has the old name too); PxBoxCallback::Add_Filter -> Set_Filter (0x450A30 has that name). The payment types' enum behind `vector<PaymentTypeEnum>` (12 slots at 0x603E90-0x60BF10, no two-word name fits).
-     - **File names:** `client/unknown_798ae0` (NullCameraControllerClass: sorts between camctrl_tractor and camera_manager; no name has evidence); the packet files out of alphabetical order (`.work/run-2026-11-27-night/pkorder-proposals.md`: 13 rows marked H, a window plus a stem guess; the packets' folder groups are the user's first); the other unknown-named file stems as their classes get names (D289); the multi-class files' CRT initialiser count against binary.md §5.5's object gap.
-   * **The end-to-end harness:** (a) recordings 2 to 6 (`/list`) have no scenario: one `playN.scn` each, on retail first (the expected result), then ours. (b) Gadget positions come from a hand-kept table (tools/harness/e2e/gadgets.txt): a proxy-side lookup. (c) The in-world `wait-quiet proxy` steps pass on their minimum when a window opens no file: a draw-count-stable event from the proxy. (d) `expect-ink` for the vendor and jobs lists (sb_vendor, sb_jobs). (e) Windows no scenario names: ui_pterm / ptmis / ptnew / ptppl, ui_manu_util, ui_avatar_dialog, ui_interrupt, ui_symbolchat, ui_skill_info. (f) Check whether the target's nameplate in space still is missing on ours in play1 / play1_windows. (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
-   * **D283, the client's header strings and include spellings:** (a) the tools compile from the project folder's relative `/I` list now (vc6.alias_includes); (b) per project, the `#include` lines spelt as the client's strings show (slashes included; line-neutral, or asserts move); (c) measure with a full verify and `pairs_cmp.py`; land under D240 / D246. The client's `__FILE__` spellings against ours per function: `.work/coord/include-routes-2026-12-06.tsv` (no row proves a different include set or order for a target). First case, to check: cpacket.cpp and pkmessageline.cpp have `..\shared\duration.h` (a bare "duration.h") where ui_cpit / ui_missn / skill_data have `..\shared/duration.h`, so something in cpacket.cpp may include it before client.h does. Six pk.h / ref_ptr.h include spellings stay ambiguous.
-   * **Data and initialiser leads (image, from the .data / initialiser rounds):** `__stl_prime_list` is 336 against retail's 335 and its owner is among music* / sectorsound; the UI string tables at 0xB79680 are ui_analyze's (a function rebuild, not a placement); .data string steps per object (`datasteps.py`); v3_rnd's pull order; initialiser positions still off (46, `initpos.py`); enbassetmgr +752 bytes of .data.
-   * **Image leads (thunk / vtable rounds):** the Composite get-bounds inline copies 0x77BFA0 / 0x77BFE0 and the Set_Aspect 0x565F60 app copy are left.
-   * **Sibling leads:** rerun `python tools/re/siblings.py --all-parked` on today's parked functions (the 2026-11-21 list is used up: its tiers 0 and 1 are exact or parked again). A lead is new evidence under D271 only when attempts.py shows the form untried.
-   * **fontsys.h names:** FontSys's `Unknown2F4` [0] is the text's scale and [1] its rotation (unknown_6ca0c0.cpp): name them in fontsys.h.
-   * **fontsys.cpp:** 0x6D5170 is parked at 2 rows (the timer loop's zero register) with provisional file-scope structs for +0x2B4 and +0x430; 0x6CDBC0 needs another store form at +0x254, so the real sub-objects wait for the object's layout (font32bit.h's `friend FontSys` goes with them; measure against the font functions and a full verify). ui_starbase.cpp keeps direct `Unknown440` reads: `Get_Effect_Phase()` there loses 0x63AC60.
-   * **ui_registration.cpp 0x5FBD30 and 0x600000** (0x5FBD30 residue 39 and 0x600000 residue 241 since cg-reg, 2026-12-12; callgraph.py still lists 0x600000 with 14 calls missing and 6 extra, and 0x5FBD30 with 2 missing: 0x5FBD30's four regions r104 case 3 back-out cross-jump, r182 this_year / flag schedule, r343 / r344 case 0xD arms 5-8 calling Get_Unknown34; unbracing single-statement `if`s in the repeatedly inlined helpers 0x5F8560 / 0x5F89F0 lowers the AST cost (318 -> 137); forms in attempts.py; the `c_str()` argument lever has no site left; any ui_registration.cpp change needs stage 1's stand-in regenerated, workflow.md §3.0): Unevidenced layers to replace with the client's source: cpacket's Group_Status (the client calls 0x73F680 out of line), the `auto_inline(off)` on 0x5F8EA0 and 0x5F2950 (the client calls both out of line).
-   * **D240, the match audit:** docs/data/match-audit.md is of 2026-11-19: regenerate it (`matchaudit.py workaround`, `budget`, `history`, `table`; its pad class should read docs/data/pad-held.json, both symbol pads are gone). Left: class (3), contradicted (a client.exe form not yet applied, an assert / FAIL_IF text, RTTI or class-methods, that drops the pair when applied; batch, one compile per form); the `unstable` pairs. The dead reads are item 0b's register.
-   * **e2e (recordings 7 and 9):** `_play7` is no handoff check (the user: long idle at one starbase); the user offers a new recording without idle periods to replace it. `_play9.scn`'s header says the client sends STARBASE_AVATAR_CHANGE in sector 10701: check it in a run's log (the recording carries none). Candidate antprox item: a request-gated replay (a recorded reply held until its request).
-   * **Client item properties, slot +0x08 (`Unknown_08`):** neutral; search its callers outside 0x530000-0x570000 before naming it (low priority).
-   * **Class names still open:** UIAnalyzeClass (AnalyzeInterface, AnalysisInterface, AnalyzerInterface, DismantleInterface miss the thunk order); Unknown86CRecordClass, influence.cpp's base (InfluenceClass, ClientInfluenceClass miss: do not rename to them).
-   * **Interim file names without a `// PLACEMENT:` marker (D137; item 8):** mark them at the next edit: item_effect.cpp, unknown_445740.cpp (its name sorts between main.cpp and fp_ita.cpp), ui_item_examination_attributes / _description / _specials.cpp, expr_lexer_matchers.cpp, expr_math_token.cpp, expr_math_float.h, expr_math_int.h.
-   * **Most-called:** when a new lever turns up, try it first on the not-exact functions with the most calls in the e2e suite (`python tools/vc6/callcount.py`, tools/vc6/README.md): Update_Effect 0x6CA0C0 and Update_Text 0x6D64C0 lead.
-   * **htmlview:** a harness test for HTMLViewer::Parse 0x7710D0 (no test program covers it; the function itself is parked at residue 42).
-   * **Character creation, not covered by `ui_charcreate`** (check the .scn first): the negative swatch, the secret decals, the server's
-     error answers to GLOBAL_CREATE_CHARACTER (LoginTask +0x1090, errors 8-13).
-   * **symbols.json names 0x58A640 `MeshClass::Set_Name`**: it is DynamicWindowInterface::Get_Center (it calls DynamicWindowClass::Get_Center
-     on +0x88): a symbols_named.json row.
-   * **antprox's replay does not echo CLIENT_CHAT_REQUEST 0x00A3** (antprox repo; check it still holds).
-   * **Starbase render stalls:** check whether `_play7` still shows ours-only stalls over 5 s (starbase view into WW3D::Render).
-   * **Score snapshots in comments:** "NOT EXACT: 0.93" figures (`grep -rnE 'NOT EXACT.{0,30}0\.[0-9][0-9]' app`): re-measure or drop the
-     numbers at each file's next edit.
-   * **wlib 0x8B6FE0** (no callers, between Wstring::get(void) 0x8B6FC0 and get(uint32) 0x8B7000, same code as the first) has no symbol of
-     its own: check for a second `get` overload.
-   * **unknown_memregistry's `Servers`** sits in a local holder class (interim, D137): its guarded atexit stub shows a class static member,
-     probably MemoryConnectionFactoryClass's (memconn.h): move it there, pairs checked. Provisional names beside it: DbgStepDeque
-     (dbgmgr.cpp: check whether it is a std::queue / stack like the two dialog queues), ui_manu's Unknown_Filter_Seconds.
-   * **Image, the exact build's .text (D286):** its .text is 0x6E5C8C (retail's 0x6E58DD, under the 0x6E6000 page); the app surplus (+1,056) is all in not-exact bodies and the 2004-03-17 update's marks. Open order cases: inpdsp `??1hash_map<unsigned int, InputRecordStruct*>` 0x42B340 (the client emits it last, behind the unit's `$E` functions; not the /YX lag, mechanism open); unknown_445740 WWMath::Inv_Sqrt 0x447C40 (the client has it behind Arrive; crc.h or wwfile.h ahead of it give the order but neither is in the unit's include set); thunks ours has and the client lacks each need a not-exact body (Create_NEW<MeshClass> in LandClass::Build_Decorations, ??1CharacterViewSoundClass, delete_node of hashtable<pair<unsigned int, AvatarClass*>> in SpaceClientClass::Unknown_745750); 0x5A1060 `_Construct<RenderObjClass*>` is emitted first in ui_cpit.obj; ui_mesh ~UIMeshClass 0x5B8640 sits ahead of Load_Model 0x5B8850 (order against bytes); enbassetmgr StringClass::operator= 0x48C500 / 0x48CA70 sit behind their first users (the lag kind). More plain order fixes: `python tools/re/textwalk.py walk`. Leads not examined: extra `__stl_prime_list` copies at 0xAE73B8 and near 0xAE7504. Also in `imagediff.py --exact`: the int3 reserve, .text$x, the library members' pull order. Order fixes move few bytes while the update's marks displace the region (+151 bytes for eight confirmed corrections): see item 12 for the two-stage build.
-   * **Image, .text's front, 16 bytes:** adding unknown_8c1b50.cpp moves the app region from +0 to +16 and costs 77k masked bytes (1,562,443 -> 1,485,172, 2026-12-10): find why .text's first contribution (0001:00000000) grows 0x37 bytes with one function, and what in it is surplus against the client (`textwalk.py walk` on both builds).
-   * **Image, .data, parked (2026-12-10):**
-     - avatar_desc.obj's string order ("strchr" before "index >= Capacity"; KVArrayAccessorClass: client Get 0x4C32D0, Set 0x4C34D0, Clone 0x4C37E0), five forms: a plain class keeps npos but emits in definition order, a template folds npos and loses 0x4C32D0 / 0x4C34D0. Untried lead: /YX header-inline emission order (fnorder.py's note).
-     - Matrix4 against Zero Hour's Matrix4x4: retail's .bss order in dx8wrapper.obj fits a class named Matrix4x4. The rename gains no bytes until .bss is at the right base.
-     - A CRT difference of 8 bytes in the library .data (IM3).
-   * **Image, data (binary.md §5.9; each a VM verify):** (a) the unreferenced .bss gaps (kv_pair, kv_util or message_record, unknown_847d20 or
-     pal_mgr, the cord files, ui_mfd): check which object owns each before adding an unused variable of its size (a code-less object may sit
-     there instead); (b) the include spellings of ui_analyze, ui_avatar_cust, viewbttn, tsk_login, the first packets object and
-     co_subtype_base (the orphan `__FILE__` literals; with D283's item); (c) the CRT / STL tail's 370 unmatched functions (39,878 bytes):
-     which library members they are.
-   * **spln_db.cpp Save_Entry 0x487F00** (inline budget): the client inlines Write_String and Save_Curve and returns directly from the header
-     and name write failures; every form that changes Save_Entry's size so far loses Save_Chunks 0x487B20. Keep each function's line count
-     (later asserts' `__LINE__`).
-   * **ui_manu 0x5B16C0:** differs in its inlined 0x5B3640 (0x5B1230 is exact since 2026-12-12; check whether the same call is the whole of 0x5B16C0's residue): the client calls the first set find 0x5B6DB0 out of line there.
-     Lead: a form of 0x5B3850 / 0x5B1ED0 / 0x5B3640 that stays exact without the marked devices Get_Target_Aux_Data and
-     Update_Buttons_And_Go_Button.
-   * **Names from the client's assert texts, left:** 0x7C1770 (`!camera`) asserts a local where ours asserts a member; 0x4BB4C0 (`buffer`), 0x460780 / 0x460880 (an inlined callee's assert), 0x6BCBB0 (not looked at).
-   * **Names still off the thunk order, to search as families:** KVEncoder's Add_* slots, String_To_Value (59 slots), KVPairTemplateClass's and DeltaValueAccessorClass's methods (24 to 30 slots each miss together: the template's own name or its arguments are wrong, search that first), MemberCallback's Is_Equal (23).
-   * **Behaviour (test plan): play1, play1_windows and world_entry vary run to run:** run the default set three times at one head and compare
-     those three scenarios' verdicts and draw-log signatures before calling a difference a landing's effect.
-   * **Small fixes:**
-     - D302 marks missing: cpacket.cpp:402 and :2486, soundlib.cpp:179 / 183, unknown_7cef30.h:259; the register's 0x5615C0 row (ui_buff.cpp:190) is only a comment.
-     - ui_symbolchat 0x64A9B0: one of its Add_Object calls is the overload 0x517690 in the client, 0x5175B0 in ours (same behaviour). sbaseview.cpp:1418: the client's memory sum calls texture, index, vertex; ours index, vertex, texture.
-     - symbols_named.json lacks Split_String 0x4F9D90. accepted-corrections.json's 0x6D80A0 entry can go (fontsys and gauge3d hold the address).
-     - Stale text: workflow.md's two notes on the removed aux pad (near lines 1948, 2789), the coordinator-pacing skill's pad sweeps (SKILL.md near lines 157, 221, 261, 349), packet-flow.md and library-matching.md where they cite finished section 4 items, decode-path.md:36 and library-matching.md:346 (the root object starts at 0x4A3B40), fontsys.h:86, ui_scan.cpp:1077 (0x60D750 is not its object's start), fp_tt.cpp:530, client_item_property_attribute.h's "Partial ... not yet rebuilt".
-     - placements.py ignores its arguments (`--help` rewrites placements.md); regenerate docs/data/placements.md.
-     - Redundant `(X *)` casts on `As_...()` slots: 7 lines left in starmap_pip.cpp. slot_data.h's Unknown30 / Unknown40 can be named ShownIndices / ShownSlots.
-     - ui_registration's `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward) are at neither thunk name: 4-byte types of their own, probably enums.
-     - stl_hashtable.h's `_M_destroy_val` stays a marked layer (the one device left in the hash containers; §3's SGI source question). The bucket allocator's client name is unknown (`_Bucket_allocator` is ours; about 1,440 names tried on the thunk order).
-     - wwaudio/Sound3D.h:69 `_UnknownDopplerFlag` could be named `_DopplerEnabled` (the client's option key "Doppler_Enabled").
-     - The IDE projects (dsp.py) list app\client and app\packets first since the include-order change: not regenerated or tested.
-     - clienttest could use basset.ini BASE-1091's Width= line.
+Function state (`tools/progress.py --print`): 26,829 exact, 8 NOT EXACT located, 2 unplaced, 11 pad-held; own code 99.74 % byte-exact (with pad-held). **Task order:** A and B first (one cause, most bytes each), then C's largest displaced runs,
+then D's bodies; the user's earlier order inside D stands (field-offset NOT EXACT entries first, then the other functional
+ones, D271 applies).
 
-5. **Land and the views (M2.4, D46):** the functions still not exact are in
-   [data/not-exact.md](data/not-exact.md).
+A. **The thunk table: names (lane A, 71 %).** The table is LINK's hash order of the decorated public names (binary.md
+   §5.11): slots hashing near the client's 995 of about 19,976 (IM9); the figure moves little until most names are right
+   (the table re-sorts meanwhile), so every function-name correction counts, uncalled functions included. Field names do
+   not (item G). The state: 10,536 slots on the order (confirmed 9,856) at names/2026-12-13. A family's slots that share
+   the text before an unknown name give the exact hash state the name leaves (`thunknames/statesearch.py`): the first
+   check for any family that misses together (no shared state: a wrong tail, whatever the name).
+   * **The split pointer:** ours 45,850 publics (p 6,779), the client's 46,082 (p 6,856): 232 publics with no bytes of
+     their own (old objects' names, or a global where ours has a file static; ours has 860 single-object file statics);
+     every app thunk and target, library function, RTTI descriptor, .rdata size and import is equal. Evidence wanted:
+     23 more C++ objects for the Rich header (1,054 against our 1,032 measured 2026-12-13; 11 of the 65 header-only
+     candidates compile empty; the count matches only at exactly 1,054), global linkage for file statics.
+   * **Open names on the order** (IM6, IM9): DeltaTemplate<T>::Read (24 slots: their tails share no hash state, so
+     the signature or `DurationClass` is wrong, not only the name); `DurationClass` itself (61 slots, no anchor
+     spells it): no name of 1-3 words of the confirmed classes' words, no 2-word name of 6,700 words, no `Name@Owner`
+     (930 owners), no primitive, no `DurationTemplateClass<UNIT>` for about 3,000 UNITs (the confirmed `Get` is UNIT
+     86,400,000); the class names KVTickSecondsClass, KVTenthsSecondsClass, DurationAccessorClass and SteeringClass
+     (off the order under every name tried, `Name@Owner` too); 20 confirmed anchors our build names otherwise
+     (2026-12-13): 11 where both forms land (the hash's tail cannot tell them: int kinds, access, struct / class),
+     the rest COMDAT twins (hash_map / hashtable find, _Construct / __construct) and EffectClass's and
+     CheckGadgetClass's deleting destructors, whose access contradicts their own `??1` anchors. The 6 doubled DirLock
+     / Packet_0074 thunks (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7): their February names, blocked
+     until `Unknown_DirLockStruct` and the DirLock class names are the client's.
+   * **Families off the order:** KVEncoder's Add_Accel_Elements and Add_Child; String_To_Value (59 slots) and
+     Value_To_String (58): one state class fits 28 of 40 and 36 of 40 overloads (429 and 638 states), so their tails
+     are right and both names are wrong; `String_To_String` is in Value_To_String's class but does not say what it
+     does, and about 110 blind names of two rounds miss both; MemberCallback's Is_Equal (23): its 23 overrides share
+     no state under 72 signature variants (access, const, bool / int / void, CallbackClass by reference or pointer):
+     another part of the tail is wrong; GadgetClass +0x2C (the `Action (KernelEventClass *, float, float, unsigned)`
+     overrides share no state: `KernelEventClass` (67 slots, no anchor) has no name of 1-3 words of the confirmed
+     classes' words); the effects' virtuals +0x18 / +0x1C / +0x20 (start, every frame, end: each shares one state
+     over 6 to 9 overrides; about 100 blind names each miss), the object watchers' +0x0C, the camera controllers'
+     `Unknown_14` (bool) and the render states' `Unknown_30`; the list interfaces' slots without a thunk name
+     (Highlight_Row 0x5A2FB0, Add_Member); the hash containers' bucket allocator (`_Bucket_allocator` is ours; about
+     1,440 names tried at chance, `allocator<T>` and 40 vector names too: needs new evidence); ui_registration's
+     `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward), at neither name: 4-byte types of their
+     own, probably enums; the payment types' enum behind `vector<PaymentTypeEnum>` (12 slots at 0x603E90-0x60BF10).
+   * **Classes still open:** UIAnalyzeClass (AnalyzeInterface, AnalysisInterface, AnalyzerInterface,
+     DismantleInterface miss); Unknown86CRecordClass, influence.cpp's base (InfluenceClass, ClientInfluenceClass
+     miss); Packet_7535Class, Packet_7536Class, Packet_007DClass, GMEditPlayerInventoryPacketClass,
+     GMViewMissionLogPacketClass, GameEditorRequestSpawnDefaultsPacketClass, Starbase_Avatar_ChangePacketClass (8 to
+     10 sure slots each; no three-word name of the packet vocabulary fits: `combosearch.py` with more words, or
+     four); UIPTMisClass / UIPTNewClass / UIPTPplClass (10 slots each). Weak class rows (class-renames.tsv `weak`):
+     LandPatchRecordClass -> DecorationStruct, NLPLexiconClass -> NLPLexicon (the client's text 'NLPLexicon not
+     initialized!'), RadarSystemClass -> RadarSystem, DeltaStarbaseClass -> StarBaseAuxDataClass. Leads, none proven
+     (workflow.md §3.6): ChatHistoryClass for Unknown67D430EntryStruct (3 of 3, 4e-4), WebBrowserClass for
+     SettingsStoreClass (3 of 4), UIMeshSliderClass for UISliderGadget (4 of 7), LoginModelInterfaceClass for
+     Unknown5DB670InterfaceClass (0.024), FindMemberStruct -> FindMemberPacketClass::PlayerStruct (3 of 3, 3e-5),
+     NLPClass -> NLP (3 of 10), CompositeMatrixMapperClass -> MatrixMapperClass (3 of 3), Unknown_8B4900Class -> Sem4
+     (1e-4 or weaker). Lever: a type off the order under every name may be nested in another class without a Class
+     suffix: search with the owner's scope (ClientLegoImplClass:: ChildData was found so). The type search
+     (`statesearch.py type-run`: every 1-2 word name of a 6,700-word vocabulary as one type over all the slots
+     spelling it, scored by prefix groups) ran over all 491 open types with 4+ slots on 2026-12-13; what is still
+     open had nothing under 1e-4 there, KernelEventClass and DurationClass not at 3 words either. Leads:
+     TutorialInfoClass::Get_Line and TutorialManagerClass::Get_Next_Line return TutorialActionClass * (their names
+     miss, Get_Action / Get_Next_Action too); RandomSound3DStruct (8 slots: not RandomSounds3DStruct).
+   * **Methods and signatures:** ClientObjectClass's uncalled planet-unit type tests 0x6F5C20 (types 16..18),
+     0x6F5C50 (17..18), 0x6F5D00 (21..23), 0x6F5D30 (22), 0x6F5AD0 (6), 0x6F5BD0 (14) (single slots: a list long
+     enough to find them finds chance hits too; Is_Explosion, Is_Sector_Object, Is_Area_Effect miss); the client item
+     properties' slot +0x08 `Unknown_08` (its 8 overrides share no state: their classes are open; search its callers
+     outside 0x530000-0x570000 first); ENBAssetManager::Recolor_Texture 0x48B7B0 and World_To_Grid 0x463E00 (Vector2
+     / Vector3, float * / float & all miss): name or signature suspect; StreamConnectionClass 0x823460 as a private
+     `Send` (0.018); wlib 0x8B6FE0 (no callers, the code of Wstring::get(void) 0x8B6FC0): a second `get` overload?;
+     the int-kind constructors of ChatWindowClass, ChatWindowHistory, ClientRedirectPacketClass and
+     JobDeletePacketClass (I / J / K ambiguous); FontSysEditGadget's constructor 0x6AA810 (NAME 1). The signature
+     audit's open rows (docs/data/signature-audit.tsv, `sigaudit.py --refresh` after a build): KVListClass::Get_Type;
+     SlotDataClass::Get_Signal_Map protected; CordMgr::Pump_Releases and ClientRedirectPacketClass's constructor;
+     `sigpass.py run` at names/2026-12-13 leaves the `__stdcall` rows of Update_Position (refuted) and
+     PacketSectorInfo's constructor (the bytes say no). Refuted, not to apply: const
+     `EmoteCameraControllerClass::Stop`, `__stdcall` on Value_To_String(RaceType) 0x849060, private
+     RenderObjGadgetClass::Remove_Layer and SlotDataRenderClass 0x6A8A40, const ValueAccessor::Get and
+     SignalMap::Remove, public ArrayList::shrinkVector, `unsigned` on ClientLegoImplClass::Process / Get_Remote_IP /
+     Send_Public_Key, DeltaMoney::Read, `__stdcall` on Update_Position and the RewardManager constructor.
+   * **Rounds and their tools:** `combosearch.py run` with a wider vocabulary (running on the Mac since 2026-12-13:
+     the 60 open classes with 5+ sure slots, depth 3 over a 6,700-word vocabulary, log kept there; then the open
+     classes with 5+ sure slots first), then a blind method round over the newly named classes only
+     (`tier2_methods.py`); the two-model vote's leftovers (D292: `.work/run-2026-11-29/bb3/final/`, filtered by
+     today's tree; the weekly local vote, `namevote.py jobs --since REV` on the Mac). IM8's search scripts into
+     `tools/re/thunknames` with tests (ccs.py, acs, named_rows, ccheck, chk in `.work/wt/IM8/.work/IM8/`, and the
+     pthread shim that builds combosearch and statesearch on Windows); thunkdiff / vtslots as tools/re checks; the
+     link-order check (`.work/week-2026-11-10/map_b_ordchk.py`) in names.py's review; thunk-names.tsv's state: the
+     slots of `.work/run-2026-12-03-eve/F5/guesses6.tsv` may be missing, the 12 DataBinderClass names still
+     non-const-key: correct the state (loop.py / export.py), never the files. Blind method rounds are worth more
+     against a family's exact state than against windows (2026-12-13: 2 of 6 and 1 of 9 families named, about 1e-5
+     expected false a round): run `statesearch.py families` after each naming landing and give the families with a
+     state to a round.
 
-8. **Provisional placements (D137):** generated: `python tools/re/placements.py` lists the
-   `// PLACEMENT: provisional (D137)` markers in [data/placements.md](data/placements.md); the placements recorded
-   before the markers, not yet marked, are in [data/placements-unmarked.md](data/placements-unmarked.md) until
-   their files' next edits mark them. New placements are marked in the source only.
-   * In neither list, to be marked at their next edit: client/sclient_views.h, client/scriptedmovie.h,
-     shared/active_iterators.h, common/network_ini.h, ObjectTypeEnum in co.h, InvTypeEnum in inv_transaction.h.
-   * packets/relationship.cpp (0x848C80, an object of its own) is in the wrong folder by the object order: it links between
-     app\Common's pal_mgr.cpp and prof.cpp, so move it to app/common under a stem that sorts between them
-     (`relationship` does not).
-   * wwudp/unknown_cordmsg.cpp -> cordmsg.cpp (CordMessage; the stem sorts after cordmgr): rename with its ledger shard and dsp.
-   * client/html/unknown_htmlattrib.cpp: check the name tagset.cpp (its class TagSet is thunk-confirmed; the object links
-     after htmlview.cpp). main/unknown_445560.cpp (the build info) has no name yet.
-   * Do not rename by class (D289): ui_groupfind, ui_attrb_skill_panel, ui_petition_avatar_pip, gd_dynamicelement, backint,
-     gd_gauge (a class-derived stem breaks the object order), ui_inv (mixed classes). ui_pship's stem is a guess inside its window.
-   * ENBAssetManager::Recolor_Texture 0x48B7B0 is off the thunk order: its name or signature is suspect.
-   * Interim placements of tonight's order and initialiser evidence (D137), to mark at their next edit: tsk_login.h's include / forward-declaration placement for ui_avsel's order (charview.h, sclient.h), cpacket's sclient.h before eff_o.h, w32mouse's wwmath.h outside the PCH (exact line provisional), ProjectedDecalClass in aux_projected_decal.h and WW3DLightAttenuationType in unknown_82ecb0.h (initialiser sets), unknown_root_time.h's includers (galaxy_map_render, gd_slider, loadingview, mclient, tooltip, kv_acc_time), the one shared Or_Flags in dynamic_window_render_object.h, the names GameDispatchBaseClass for 0x7C9CD0 / 0x7CD730 / vtable 0xB07368 (interim, 0 of 3 thunk slots), effect_description.h's one-member accessors (Is_Group, Is_AOE, Is_Pointblank, Has_Target, Get_Ship_ID: unmarked as real code, provisional), and starmap_data's Set_Icon_Position braces: the two `if (Mesh == NULL)` guards are written without braces (any two of its six one-statement ifs give the same code: a formatting choice).
-   * Interim placements of the image round (D137): app/shared/unknown_4f7ef0.cpp and signal_base.h (the signal dispatchers 0x4F7EF0 / 0x4F7F60); app/shared/unknown_4914c0.cpp / .h (0x4914C0, 0x491550 out of unknown_490900; the candidate names Update_Device_Scale / Snap_To_Device_Pixels are untested, no thunk test possible); `char *Unknown_BA8C20[20]` (the chat channel names) in chat_defs.cpp; KernelClass::Unknown_443D70 a member by position; ui_log's tables indexed by id; "Job Accepted" as Text_Names' third entry (the bytes equally allow a pointer of its own).
-   * Interim placements of 2026-12-13 (D246 calls C3, C4, C7, C11): `DistortionList` is a static member of UnknownDistortionClass (0x995D60's guarded atexit helper is VC6's static-data-member form, proven synthetic; the bytes do not name the owning class); the first direct `_stricmp()` call in client/html/unknown_htmlattrib.cpp (the client links ctime.obj before stricmp.obj; candidates cpacket, sclient, tsk_login, unknown_htmlattrib); gamedispatch_i (the MIDL output, LIBID / IID 0xB072B0) compiled as C++ under that name (the Rich header counts one C object, ours already); the uncalled in-class copy constructors of RenderStateTrackerClass and InputDispatcherClass (no bytes: the client's emission order, ??_G 0x4633E0 after Class_ID and ~hash_map 0x42B340 last, is the evidence of a declaration there; revisit if a thunk or the order shows otherwise).
-   * World_To_Grid 0x463E00 misses the thunk order with Vector2 / Vector3 and float * / float &: its name or signature is not the client's.
-   * Unknown_671300Class and ThrustButtonClass in files of their own (IC's P2, 2026-12-12, about +300 image bytes each): check whether the client's object order has them as objects; gd_screen.cpp (ScreenGadget, 0xAFAB64 before its prime list) is the D137 interim placement of 08514a2c0 and could be gd_scut_proxy.cpp's head.
-   * ui_attrb_skills.cpp: check whether Process_Input's default arm is a call of Unknown_54A860 (the same three statements;
-     the client's copy 0x54A860 has no caller) with both staying exact.
-   * frameint.cpp's `Build_Memory_Statistics`: give it a budgetdev.py EVIDENCE entry or a D302 device mark (the register has
-     neither).
+B. **The `.bss` layout (lane B).** Absolute operands in code point at `.bss` objects placed elsewhere; every later operand
+   waits on the first difference. Left:
+   * Globals that wait on the publics count (item A's split pointer): Mouse 0xBDAACC, cordchannel's 40 bytes at 0xBF40F0,
+     the 616 bytes at 0xBF4174 (after pkpointeffect.obj).
+   * htmlview's four Alpha commons 0xC4153C-0xC41557 (no source form).
+   * The first nonzero level is now unknown_42f360 (-8): a 1-byte `_PermStringInit` from permstr.h would fit; no evidence.
+   * The `$S` guard-number objects (referral, unknown_474530, unknown_4f7ef0, intrface, encode, time_string_format): the
+     counter shift fits several values and no client evidence names the missing statics (the shift table is in
+     `.work/log/guardtable.log`).
+   * main.obj's ATL COMDAT order; version.obj's three unnamed variables (their order is lost: a name chosen only to
+     sort is refused, C29).
+   * The Delta templates' UnknownGlobal commons (91; item A) and dx8wrapper's statics (Matrix4x4; item A).
+   * The library / commons operands at about -752 wait on the app `.bss` total.
 
-9. **Tools.** Candidates for GitHub issues:
-   * **Exact functions that call a surplus copy:** a sweep comparing every exact function's call targets by name with the client's (a function exact by masked bytes can still call an out-of-line copy the client lacks).
-   * **imageblockers.py pairs `$E` rows by place (IC's P3, 2026-12-12; check whether it is wanted):** pair the rows of the same address and place, not by order.
-   * **clientimage.function_starts():** check whether it should seed the 13 address-only callbacks (0x442FA0 0x445420 0x4454A0 0x4454C0 0x457670 0x4AD870 0x4EDE30 0x77A710 0x78E870 0x790190 0x7913B0 0x8149C0 0x8B38D0) from .reloc.
-   * `run_branch.py claim` refuses a range whose functions are all exact ("nothing left to rebuild"): device removals on exact functions need a claim form for them. It refuses library functions too (ww3d2, wwlib: its index has no not-exact library function), so a contributor cannot claim one.
-   * **tools/re/thunknames:** IM8's search scripts (ccs.py the contained-type search, acs, named_rows, ccheck, chk; `.work/wt/IM8/.work/IM8/`) with tests, and the pthread shim that builds combosearch on Windows (`.work/wt/IM8/.work/IM8/combo/`); symbols.json's applied `replaces` rows stay for the handoff's regeneration.
-   * **imageloop.py / imagediff.py** do not show a stage 2 that went to a full link (IM6): make the figure say so.
-   * **symbols.json rows to refresh (symbols_named.json):** the `__construct` node and pair addresses (symbols.json still names `_Construct`, e.g. 0x4EB460, 0x4DA010; imageblockers.py names template copies `__construct` where symbols.json has `_Construct`), `Ref_Cast<FontSys>` at 0x589CA0 (was Unknown_589CA0), `Add_Pointer` at 0x4B2BB0 0x4B2CF0 0x4B2E80 and `Create_NEW<LookupTableClass>` at 0x4EE9F0. A check that flags a symbols_named.json row a rename leaves stale.
-   * **Image and host tools (from the 2026-12-09 evening round):** (1) clienttest on the real chat_defs.obj: drop the Value_To_String stand-in and the test's copy of Unknown_BA8C20 (clienttest.cpp ~1951), set the real is_gagged code (~2000), regenerate expected.txt and review its "(error 5)" lines. (2) wnet is compiled without the source alias: tcpqueue.cpp's `__FILE__` carries the tree's path (client `e:\build\beta\G\libs\wwonline\wnet\tcpqueue.cpp` 0xBB7500). (3) explain / trybatch: print the raw rows and "slots at client offsets N of M" beside the masked residue. (4) A per-job TMP for parallel cl on the host (the C1001 guess), only with an object-equality check (TMP's length is a compiler input). (5) verify's match: a cache of the per-object pattern search (11.7 of 47 s) keyed by object bytes, client hash, symbols.json hash, objmatch.py hash and flags, and verify taking the incremental build's objects, each with a ledger-identity check. (6) Incremental as build.py's host default after a period of `imageloop --full` cross-checks. (7) The 2-D environment sweep with `tools/vc6/lensweep.py` (INCLUDE root length x TMP class 4-18 against 19-38, with relative /I) and its thunk-order count's unexplained 4,958 reversed. (8) imagediff's layout.tsv has no .data rows; linkcheck.py cannot see statics. (9) Regenerate symbols.json's names for the ledger-exact functions it does not name (0x5BCE50, 0x5BD540, 0x6D60C0, 0x6D64C0, 0x4654E0) so the walk can pair them.
-   * **wwmath Vector3::Normalize out-param:** check EA's wwmath copies for `Normalize(const Vector3 &, Vector3 *)` (an out-param form): 0x79C970 went 14 -> 2 with it and is exact since 2026-12-12 without it (check whether any other function wants the overload); a new overload in the shared header is not taken without a client symbol or EA source attesting it.
-   * **pool.py:** `release VM --agent X` frees every lease of X: with VM names given, free only those. `lease` takes about 37 s per VM when it has to start one: make it faster.
-   * **agy_report.py** (untracked, `.work/coord/`) prints non-ASCII report text to a cp1252 console and crashes: write UTF-8.
-   * **thunk-names.tsv / thunk-name-hits.tsv:** 0x6F5BF0 still reads `Is_In_Space` (the source has `Is_Planet_Unit`), and the slots of `.work/run-2026-12-03-eve/F5/guesses6.tsv` (the hsv retype) may be missing: correct the state (loop.py / export.py), never the files.
-   * **imagediff's exact build** is below its best masked figure (1,296,330 bytes): compare the first differing ranges (`imagediff.py --exact --ranges N`) with those of a link from before 2026-12-03 against the moves between objects (unknown_root -> auxdata.cpp, the policy helpers -> policy.h) and the object order.
-   * **Unwind maps that differ from the client's** (`unwind.py audit --named --by-lib`): 0x5F0F10 (ui_registration.obj, byte-exact; only a contrived this-copy gives its funclet slot) and 0x540E90 (intrface.obj: funclet code).
-   * **Crediting:** the tied identical COMDATs no client evidence places yet; relocaudit's check inside verify, withdrawing false credits.
-   * **Crediting, a short function alone in its own object** between two objects' exact ranges (timer_manager 0x4A0F90: its own object fixes the order, but the matcher credits it only inside timer_manager's exact range): a crediting-rule check, not decided.
-   * **budgetdev.py eaxscan:** rank down hits whose register is callee-saved and read again after the call (a named local), and loads that overwrite their own base register (`mov esi,[esi+N]`, esi = this, dead after); the call column '-' is no call site.
-   * **budgetdev.py:** an 'accessor, real code' row kind for a member accessor the client rereads (a read local the client keeps); `tools/re` RegisterTest: two tests fail on the base (their fixture lacks symbols.json); thunk-names.tsv still lists the 12 DataBinderClass names as non-const-key until the next name-recovery loop run (symbols_named rows carry the const-key names).
-   * **Data** (`datacmp.py --objs build/app/obj` prints the mismatches): gd_slider's seven constants 0xB8D430-0xB8D448, starmap_data's 0xB9F38C / 0xB9F390 and bandwidthaccounting's WINDOW / WINDOW_IP are const in ours, in .data in the client; gd_buffgadg's 0xB8CEC4 / 0xB8CEC8 are float variables in the client, literals in ours; AUTH_PRODUCT in ui_avatar_cust, ui_avatr and ui_shipcust (item 1's Image (a)); the unplaced symbols (`--list-unplaced`). Check whether `vc6.py`'s source_alias gives each file the client's own `__FILE__` case (`app\Client\` or `app\client\`; `.work/r2/filecase.py`).
-   * **Builder accuracy:** clientimage's `crt_registered_starts` misses atexit registrations through incremental thunks (0x75E6B0 inside 0x75DEE0's span: 422 phantom rows); appfile's size of 0x76E9D0 includes a static initialiser; `// @0xADDR` markers on template functions; claims.py counting attempts' `exact` rows as done; budgetdev's check normalising a device's text for identity / base casts.
-   * **declcensus.py:** it reads `[all 1 neutral]` as a parameter named all; check whether a free function's definition should need a tag when its declaration has one; a rule flagging a function template whose template parameter is in neither its parameters nor its result (VC6 gives all instantiations one decorated name; a masked exact pair can hide a wrong-type cast).
-   * **castcheck.py** (`.work/run-2026-12-03-eve/F5/`) into tools/re, with typedef resolution (typedefs read as mismatches, ui_buff's DeltaBuffsClass) and a test: exit 1 on a wrong-type cast.
-   * **behaudit_known.tsv:** class the open `rel` rows of 0x53EB00 (0x6A1180 is exact since 2026-12-12; the memory totals' call order). Also to class, from 2026-12-08's run: 24 `rel` and 108 `imm` rows in functions not exact (106 of them 0x61BD80, exact since 2026-12-12: re-run behaudit before classing them), the 16 `data` rows (13 constants in .rdata where the client has .data; 3 `str` rows: ui_avatar_cust, ui_avatr, ui_shipcust) and 0x64A9B0's Add_Object overload (the same code).
-   * **tests/pklayout does not compile** (master too): its generated pk_layout.cpp names members since renamed; run `tools/re/pklayout.py gen`, then `build`.
-   * **Health:** `vc6.py`'s `current_host()` raises IndexError on an empty host list: say "lease a VM"; a bring-over verify reporting 0 client functions fails loudly; `ledger.py describe` strips a leading `headers/`.
-   * **Landing (wt.py):** the record commit's default trailer is the newest Co-Authored-By on the target, not the model that wrote the record (D71): require `--trailer`, or take the branch's; `bring-over` accepting named D119 ambiguous addresses and D66 moves; the budget gate reads the target's EVIDENCE table, so a branch carrying its own row needs `--skip-budget`: read the branch's; `rebase` of a worktree whose parent dropped a commit before landing is refused for good ("land the parent first").
-   * **notexact.py:** cross-check the NOT EXACT markers against the ledger, so a marker that outlived its function going exact is flagged.
-   * **wt.py link check:** a library-only branch skips it, although ww3d2 / wwshade changes reach the client link.
-   * **budgetdev measure cache:** it leaks unrelated rows into `budget-devices.*`; also skips uninstantiated template copy operators, reads a dead store as a value (cpacket's room), and counts class views by scope; trybatch's "free" is untrustworthy in ui_registration (a full verify lost 0x604E70 0x604F50) and budgetdev's own Namespace needs new trybatch options.
-   * **thunkdiff / vtslots** as tools/re checks (IMG's proposal; linkcheck.py covers the static / pure items only).
-   * **COMDAT order** (`fnorder.py --lib app`): one function out of order is left in co (0x7099F0) and one in sclient (0x756D60). Re-measure the pad-held list after a header change (D279).
-   * **Generators:** bytematch-ww3d2.json's stale Z / R duplicates: filter them in matchreport.py.
-   * **Harness:** clienttest.py / udpreplay.py / flagsweep.py `build` need ENB_VC6_HOSTS from a lease (a fresh worktree's default host is stale): take `--pool` as build.py does; clienttest.py's `#define` renames that match nothing in the source are refused (a rename leaves the old name there and clienttest crashes); e2e.py warns when the client has no movie library; the CLIENT_CHAT_REQUEST-after-SERVER_HANDOFF race left out of the compare; baseline leave-one-out for shots; the local Net-7 server seeds one Explore job for sb_jobs_accept; IN-01: a keyboard-faithful hold as a new opt-in step, `hold` unchanged; a disassembler for our linked exe; `.work/a12/emu.py` into tools/re as `emucmp.py` (behaviour check by execution for NOT EXACT functions).
-   * **Naming:** the link-order check (`.work/week-2026-11-10/map_b_ordchk.py`) in names.py's review.
-   * **Signatures:** `sigpass.py run` at c4c27ba15 left 5 probable and 2 probable (tail open) rows: one Sonnet applier (read the code first, D290); rerun the pass to list them.
-   * **Inline budget:** `.work/run-2026-12-04/OH2/calls.py` (per object, the calls whose targets differ from client.exe's, in layout order: it judges inline-budget functions) into tools/re with a README line; a scan for members whose only out-of-line callers sit after a function's inliner stop point (the Unknown_5FAFF0 case); a scan for hand-spelled bodies of small client functions in device-held functions (the 0x744B60 case); accessorsites.py ranking its `[Peek]` sites last (they never count a unit); lab.py's saved-register column; the inliner itself reverse engineered (lead).
+C. **Displaced bodies: emission orders (lane C's largest runs).** `imageresidue.py --tsv` lists them worst first (residue
+   close to the size = the body is displaced, not wrong). The runs and their known blockers:
+   * spln_db (Load_Entry 0x488870, SplineEntryClass::Unpack / Pack / constructors 0x489830 / 0x489660 / 0x489050 /
+     0x489480, Load_Chunks 0x488500, ~HashListClass 0x489C70, Load_Hermite 0x488DC0: about 4,000 bytes) and rs_list's
+     RefCountClass pair 0x45CC10 / 0x45CC30: the late GenericNode / GenericList / RefCountClass inlines, a /YX creator lag
+     (`pchorder.py`, `lagmodel.py`, whose `reorder` prints a per-move report; workflow.md §3.1.2). spln_db needs inline mass
+     ahead of listnode.h / refcount.h and no header they use gives it; rs_list's pair is 0x110 early, with about 20 pads
+     between ini.h and assetmgr.h (lead: the client's `__FILE__` / include-route evidence for a heavy first include).
+   * avatar_desc (KVArrayAccessorClass Get / Set / Clone 0x4C32D0 / 0x4C34D0 / 0x4C37E0, substr 0x4C39B0, about 1,500
+     bytes, and its three literals 0xB7441C-0xB74488 reversed): the emission rule is measured (a plain class keeps npos but
+     emits in definition order, a template folds npos and loses 0x4C32D0 / 0x4C34D0); the client's Get before Set needs a
+     mechanism.
+   * sclient (vector<AvatarDescriptionClass *>::insert 0x756D60 and hashtable<pair<unsigned, AvatarClass *>>::
+     initialize_buckets 0x7569D0, about 1,070 bytes: each order-correct form of the insert grows 0x7511A0 by 2 bytes
+     through the inline budget); enbassetmgr (Recolor_Vertices 0x48C590, Remove_Plt_Meshes 0x48E620, StringClass::operator=
+     0x48C500 / 0x48CA70 behind their first users: the lag kind, wwstring.h's text; about 1,450 bytes); the cord files'
+     completion order (LinkedList<CordMessage>::remove 0x856500, ArrayList<unsigned long>::remove 0x8561D0 and
+     ObjectPoolClass<CordChannel> 0x8563E0, about 1,000); PxList::Insert 0x44BFC0 (px, 525: a /YX creator lag, px is /YX in
+     the client); _Tree<TCPListenerClass *>::insert 0x82B1E0 (511) and Key_Exchange's `_Inc` 0x82B590 (`++it` fixes the
+     order, costs 0x829180); vector<string>::resize 0x8188F0 (skillnam, 431); basic_string::replace 0x4FDBE0 and
+     hash_map::operator[] 0x4FD980 (symbol_substitution, about 700); ChatWindowClass::Free_Fonts 0x67F680 and
+     InventoryRenderClass's constructor 0x68BF10 (behind the NOT EXACT Resize_Fonts / Update_Render); the five
+     DataBinderClass<ClientObjectClass const *>::Get_Value_Map copies 0x7A1050 - 0x7A1B50 and their hashtable erase copies
+     (about 1,400; behind Bind's D302 device); SteeringClass::Pursue / Arrive 0x4479F0 / 0x447B30 and WWMath::Inv_Sqrt
+     0x447C40 (unknown_445740: the client has it behind Arrive; crc.h or wwfile.h ahead of it give the order but neither is
+     in the unit's include set); KeyQueueClass::Add 0x42EEC0 and input.obj's KernelEventClass constructor 0x42ED50 (D185
+     two-layer device).
+   * Smaller known cases: auxdata 0x4A4780 and skillnam 0x818B70 (class completion order, no header evidence);
+     unknown_431e30 0x4334D0 (its __stl_next_prime one function early; reuses no .pch); timer_manager 0x4A0F90 (its own
+     object fixes the order; the matcher credits it only inside timer_manager's exact range); encode 0x4AA140 (`??_G` one
+     wave late); 0x4C8870 ~ExprMathEvalClass<float> (the unwind funclet 0xAA70C0 references it early); scriptedmovie's
+     Objects.size() 0x80AA50 (out of order at the cost of its D302 device, lines 1455-1457); w32mouse's ~MouseHandlerClass
+     (KernelTaskClass's in-class virtuals' .pch weight); winmsg, inpkeys (0x42BD38, 1,519), unknown_79d250 (a member
+     template case), fp_ita, input and enbassetmgr's mid-file /YX pattern; bridge_int's 50.0f 0xAEEA40 (each form loses
+     Do_Frame 0x53BD40); the thunks ours has and the client lacks (each needs a not-exact body: Create_NEW<MeshClass> in
+     LandClass::Build_Decorations, ??1CharacterViewSoundClass, delete_node of hashtable<pair<unsigned int, AvatarClass*>>
+     in SpaceClientClass::Unknown_745750); gd_screen.cpp (ScreenGadget, 0xAFAB64 before its prime list) could be
+     gd_scut_proxy.cpp's head.
+   * The library region: the adjustor-thunk orders (boxrobj 96 bytes, bmp2d, two HAnim): all three groups are ours rotated
+     by exactly one place.
+   * Order fixes move few bytes while a stage-1 stand-in changes: any ui_registration.cpp / fp_tt.cpp change needs stage
+     1's stand-in regenerated and its pad re-derived (workflow.md §3.0, `stage1data.py code --pad`); the FpTTClass::
+     Unknown_08 pad is provisional (binary.md §5.15): remove it when stage 1 no longer needs it.
 
-10. **Parked functions with an untried lead** (every other parked function, its blocker and its forms:
-    `python tools/re/attempts.py list|show`, [data/not-exact.md](data/not-exact.md)):
-    * Uncalled-function call forms parked for inline budget (attempts.csv rows): 0x6330E0 in 0x6425D0, 0x5136A0 in 0x512400, 0x82A990 in Key_Exchange 0x829180, 0x577EE0 in Setup_List_Slider 0x576360, 0x576A80 in 0x576AC0.
-    * Parked near misses (residue rows): Cast_Ray 0x4647C0 (masked 0, 112 raw rows, all stack slots: tmin shares range_y.X's slot in the client; VIDTEST's frame is 0xCC against our 0xC8, so one source feature is probably missing); 0x46B3C0 (7) and 0x46AA40 (58), where VIDTEST.EXE has the client's code; MainViewClass::Update 0x50F1B0 (4, the Translate / Get_Translation family); ENBSceneClass::Cast_Box 0x75FB00 (28 after 10 more forms: site 2 x first, site 1 z first); FontSys::Update_Effect 0x6CA0C0 (13: RANDLETTER's operator+=(char) SIB order); 0x6D64C0 (3); 0x68E360 (2); FpTTClass::Unknown_08 0x449EA0 (2: the two `[esi+ecx]` address-order bytes, three batches no cut; fp_tt.cpp's stage-1 pad follows any change); 0x61BD80 (5, below).
-    * Parked frame-slot and register functions (attempts.py show ADDR): 0x7E70A0, 0x6DFA50 (dead in retail; a form that fixes the frame but raises the masked residue is no cut: `end -= start`), 0x44C900 (inline budget), 0x84BE60 (13 rows; an extra loop-invariant web clears three of its rows), 0x6CA0C0 (13; float MIN / MAX macros flip r46 / r49 2 -> 0 against the client's FADE by-value call), 0x6D64C0 (3 masked rows: `mov [width],esi` before `fild [size]`), 0x68E360, 0x70E850 (raw 2), 0x6E6030 (raw 4), 0x50F1B0 (4) and LandClass::Render 0x474B30 (below).
-    * Parked after two batches (attempts.py show ADDR): 0x50B360 (62 forms; a Get_Client accessor only if r1 solves), 0x59FE30 (masked 17, 25 forms), 0x6A5730 (masked 1, 18 forms), 0x42F3A0 (0.86, 24 forms) and 0x43C780 (0.96, 19 forms), 0x6F0D40 (masked 4, raw 95 -> 4 in the fcx_tv form: operator[] member stores, Transform_Vector, a named `float l` copy; raw 4 left), 0x9E3BD0 JPEGWriterClass::Encode_Component (masked 2, raw 13 at the client's 752-byte slot: the short blocks_y form, body 739), 0x918B20 (0.96) and 0x9182C0 (untouched).
-    * LandClass::Render 0x474B30 (app/shared/unknown_474530.cpp): masked 24, frame 0x33C = client, 44 of 49 slots at the client's offsets, unwind funclets equal; 7 dead `Projectors.size()` reads still needed (D302 device). Leads: the cell -816 the client shares between the sea pass counter and the rings' column counter; r14 (the client copies this to edx and loads x into ecx before the height's fld), r18 (the rings' half: spacing read before size). LandClass::Upload_Lightmap 0x46D6B0 at 64 (the texel expression is canonicalised; setup-order forms 62-85).
-    * 0x73B150 ClientChatEventPacketClass::Process_Packet (cpacket.cpp, masked residue 7, 2 register rows, 1606 / 1606 instructions; 216 forms in attempts.py): register-only, in case 8's `else if (e4)` (r91-r94): ours spills e4 to eax and reloads it while Get_Unknown14() takes edi, so panel and e4 swap their slots +0x38 / +0x3c. The spill moves with the control flow: `goto guild` spills case 8, a for-break moves the 7 rows to case 7, and duplicating the guild block makes both exact but cross-jumps case 8 into case 7 (workflow.md §3.1.2). Its six file-local inline accessors (Get_Unknown0C/74/78_Of, Get_Chat_Panel_Of, Get_Guild_Of, Get_State_Of) belong on their classes when co.cpp / sclient.cpp's headers next change (compiled the same: b9.py.txt's hdr_real_lg).
-    * 0x68E360 Unknown68DC20Class::Update_Render: look for an exact function with `mov reg,[local]; test reg8,imm8; jne; and reg,imm32` and copy its source form.
-    * 0x850C70 CordCon::write and 0x59FE30 InventoryInterface::Unknown_98: check whether 0x5BCE50's lever (one store per arm, after the leaves) applies.
-    * Register-only parked functions ending in a debug-flag block: one batch of 0x737960's form (`bool debug = sclient->DebugMode; if (debug) {` after the zero stores).
+D. **Bodies that differ (lane C's rest).**
+   * The 27 NOT EXACT entries (not-exact.md) and the 12 pad-held pairs (docs/data/pad-held.json, not exact without a pad,
+     D279: co 0x6FB1E0 0x7014B0 0x7045F0, nav_list_builder 0x7B7EF0, sclient 0x74D990, shiputils 0x812390, ...; co's three:
+     the four DeltaItemArrayClass constructors want 35..37 extra keys, 0x6FB1E0 wants 8..34 of them after aux_manu.h:122,
+     so two key counts; next: the client's evidence of the two counts, `keyshift.py` positional inserts test a candidate in
+     a minute; refused: removing Unknown_Hex_String, a shared FastAllocator sum, cpacket's Set_Colorization setter in co.h).
+     A count that fits mod 64 is no evidence.
+   * Parked, with their leads (attempts.py show ADDR): 0x50B360 MainViewClass's constructor (62 forms; a Get_Client
+     accessor only if r1 solves); 0x59FE30 InventoryInterface::Unknown_98 (masked 17, 312 code bytes; 0x5BCE50's lever,
+     one store per arm after the leaves, untried); 0x6A5730 (masked 1); 0x42F3A0 (0.86) and 0x43C780 (0.96); 0x6F0D40
+     SpiralSeekEffectClass::Unknown_1C (raw 150 code bytes: operator[] member stores, Transform_Vector, a named `float l`
+     copy); 0x9E3BD0 JPEGWriterClass::Encode_Component (masked 2, raw 13 at the client's 752-byte slot); 0x918B20 (0.96)
+     and 0x9182C0; 0x7E70A0 EmoteDataClass::Get_Emote_Transform (frame 0x68 against 0x64); ENBSceneClass::Cast_Box
+     0x75FB00 (28: site 2 x first, site 1 z first); 0x84BE60 String_To_Value (163 code bytes; 13 rows, an extra
+     loop-invariant web clears three).
+   * Masked exact, raw different (stack slots, frame, register choice the masked figure hides): LandClass::Render
+     0x474B30 (about 900 bytes: 7 dead `Projectors.size()` reads still needed, D302; leads: the cell -816 the client shares
+     between the sea pass counter and the rings' column counter, r14, r18), and in the libraries CollisionMath::Collide
+     0x8C9BD0 (1,220) / Intersection_Test 0x8CBD30, ShaderClass::Apply 0x93B510 (694), PointGroupClass::Render /
+     Update_Arrays, UnknownDistortionClass::Unknown_Render_Distortion 0x9961E0, DazzleRenderObjClass::Render_Dazzle,
+     DX8Wrapper::Apply_Render_State_Changes, CPUDetectClass::Init_Processor_Log, Dump_Exception_Info,
+     MatrixMapperClass::Apply: first split each one's residue into address operands and code (`--tsv`'s
+     address_operand_bytes column: most of the ww3d2 mappers' 123 bytes are `.bss` operands, lane B), then work the code.
+   * Inline-budget rows parked (attempts.csv): 0x6330E0 in 0x6425D0, 0x5136A0 in 0x512400, 0x82A990 in Key_Exchange
+     0x829180, 0x577EE0 in Setup_List_Slider 0x576360, 0x576A80 in 0x576AC0; the study of VC6's /Ob2 budget (workflow.md
+     §3.1.1's model) is the shared lead; which bool-return form gives a bare `setcc al` without the `xor`.
 
-11. **Reminders:** D7 (D224: byte-exact stays the goal; check in again if it becomes too costly); which bool-return form gives a bare
-   `setcc al` without the `xor`; the inline budget blocks most parked UI rows: a study of VC6's /Ob2 budget
-   (workflow.md §3.1.1's budget model) is the shared lead.
-   AntaresProxy-Rust's build table (`crates/antprox/src/core/build.rs`): 249f8524 is labelled "the last EA client"; it is EA's 82663b2f plus Net-7's
-   URL edits: correct the label, and add 82663b2f if EA's exe should be recognised.
+E. **Data, imports, relocations (lane D).**
+   * `.rdata` (3,180 outside thunk references): `_LetterboxBarHeight` 0xBE8B90 (`.rdata` in ours, `.data` in the client:
+     unknown_screenfade); the unplaced symbols (`datacmp.py --objs build/app/obj --list-unplaced`); the unwind maps that
+     differ (`unwind.py audit --named --by-lib`: 0x5F0F10 in ui_registration.obj and 0x540E90 in intrface.obj: an
+     eliminated temp slot).
+   * `.data` (241): a CRT difference of 8 bytes in the library `.data` (IM3).
+   * `.reloc` (1,588) follows `.text`; the CRT / STL tail is now 345 bytes of non-thunk residue: which library members
+     they are.
 
-12. **The two-stage exact build** (D313, D314; binary.md §5.15; stage 1 is the remote branch `build/2004-02-05`, kept up by
-    merging the run head: only stand-in files differ). Open:
-    - The one-link exact build's .text grew 272 bytes from 0x4297A0 with the 2026-12-12 master merge (2ad493d48; 25.72 % -> 22.60 %): check whether a merged contributor function or a run file is the one that grew (`imagediff.py --exact` layout.tsv); the stage-1 pad for FpTTClass::Unknown_08 (`stage1data.py code --pad`,
-      provisional, binary.md §5.15) is tied to today's fp_tt.cpp: re-derive it on any fp_tt.cpp change, remove it when 0x449EA0
-      is exact.
-    - The thunk table's names (about 243k of the image's unequal bytes wait on them: the table, the rel32 calls into it, the vtable entries; IM6): DeltaTemplate<T>::Read (24 slots; DurationClass confirmed, parameter LinearBuffer &); the class names KVTickSecondsClass, KVTenthsSecondsClass, DurationAccessorClass and SteeringClass (off the order under every name tried); about 120 rows whose anchor differs; FontManagerClass -> FontManager (anchor 0x4039F9; needs a stage-1 branch: the main.obj and ui_registration.obj stand-ins spell it). Names the client's access blocks (IM6, IM9): ClientLegoRootClass's constructor 0x732030 (AAE; a free factory Unknown_731FA0), PxBox::Set_Interest 0x44BC10 (IAE), PxProcessNode::Unlink 0x4559B0 (IAE), DeltaContainer::Peek_Inv_Data 0x4A5300 (EAE), TextEditorGadget::Update 0x672AD0 (IBE), ConnectionClass::Get_Channel_Routing 0x726BB0 (EAE): a caller outside the class, the friend / base-typed form not shown; RegistrationInterface::Strip_Dashes (AAE) needs a stage-1 change (ui_registration is a stand-in).
-    - The split pointer: ours 45,850 publics (p 6,779), the client's 46,082 (p 6,856): 232 publics with no bytes of their own (old objects' names, or a global where ours has a file static; ours has 860 single-object file statics); every app thunk and target, library function, RTTI descriptor, .rdata size and import is equal, and the pointer alone moves nothing until the names are the client's (IM6). Evidence wanted for what is not placed: 23 more C++ objects for the Rich header (1,054 against our 1,031; 11 of the 65 header-only candidates compile empty and the count matches only at exactly 1,054); the unreferenced .bss gaps (616 bytes after pkpointeffect.obj, 288 between htmlview and personality; every later .bss operand waits on the first); global linkage for file statics; the client's .data group 48 bytes longer (zeros, no evidence where).
-    - App region (IM3's `operandwalk.py`): .bss steps without evidence (the -48 root, the pk / htmlview / ui_manu_util blocks, dx8wrapper's statics) and functions moved inside their object (rs_track 11,799 bytes ...); auxdata's instance order (Create_NEW and the RefCountPtr pair before vector<PolicyRuleClass*>'s constructor; header orders missed); the rest are not-exact bodies (function rounds).
-    - Emission orders parked (IM1, IM7): spln_db, enbassetmgr, winmsg, unknown_445740, inpkeys, unknown_431e30 (its __stl_next_prime one function early), rs_list, rs_proj_sup (its include move leaves an `??_E` thunk out of order), unique_design_id_lookup (stringbuf / iostream COMDAT order), unknown_79d250, encode: `lagmodel.py` (workflow.md §3.1.2) settles none; each needs another text of a library header or a lost E&B header. Library region: shdrenderer's base destructor / ??_G order 0xA085F0 (6 forms) and the adjustor-thunk orders (boxrobj 96 bytes, bmp2d, two HAnim); COMSUPP's 16-byte start (the client's comsupp.obj is 16-aligned: another build than VC98's 2000-03-08 COMSUPP.LIB, an outside input) leaves -7 / +1 / +6 inside 0xA401F0-0xA41C70.
-    - `.idata`'s IAT order (IM2, IM4): each DLL's IAT / ILT entry order (17 DLLs, sets equal, hint / name strings at equal addresses); neither LINK's symbol hash nor a reversal explains it (forward 227, reverse 103 of 423 in place).
-    - input.obj's KernelEventClass constructor 0x42ED50 (D185 two-layer device); w32mouse's ~MouseHandlerClass (KernelTaskClass's
-      in-class virtuals' .pch weight); unknown_474530's
-      insert<LandDecorationStruct> 0x47D930 a pass late; bridge_int's 50.0f 0xAEEA40 (each form loses Do_Frame 0x53BD40);
-      LIBCMT's in-pass order (___dtoxmode, __mbsicmp).
-    - avatar_desc's three literals 0xB7441C-0xB74488 (reversed) and kv_acc_array's Get-before-Set order.
-    - .rdata steps still open: 0x62AA20's -0.29f (dead in retail; .rdata +4 from 0xAF7AD4, 9,103 unequal bytes: the client reads the literal, ours folds it to immediates), shattersystem -1/1.
-    - Seven Bink `.idata` hint values: retail's binkw32.dll exports _BinkDX8SurfaceType@4 (index 19), which our SDK import library lacks: an import library made from the shipped DLL gives them (an outside input).
-    - The 6 doubled DirLock / Packet_0074 thunks (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7): their
-      February names, blocked until `Unknown_DirLockStruct` and the DirLock class names are the client's.
-    - dsp.py's exact workspace: the wwmath repeat on the link line (build.py has it).
+F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
+   * The e2e harness: (a) recordings 2 to 6 (`/list`) have no scenario: one `playN.scn` each, retail first; (b) gadget
+     positions from a hand-kept table (tools/harness/e2e/gadgets.txt): a proxy-side lookup; (c) the in-world `wait-quiet
+     proxy` steps pass on their minimum when a window opens no file: a draw-count-stable event from the proxy; (d)
+     `expect-ink` for the vendor and jobs lists; (e) windows no scenario names: ui_pterm / ptmis / ptnew / ptppl,
+     ui_manu_util, ui_avatar_dialog, ui_interrupt, ui_symbolchat, ui_skill_info; (f) the target's nameplate in space in
+     play1 / play1_windows; (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
+     play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
+     difference a landing's effect. `_play7` is no handoff check (long idle); the user offers a recording without idle
+     periods to replace it; check whether it still shows ours-only starbase stalls over 5 s. `_play9.scn` says the client
+     sends STARBASE_AVATAR_CHANGE in sector 10701: check it in a run's log.
+   * B-01 / B-02 (test-plan.md), the camctrl_pland / camctrl_takeoff fixes, never exercised: a server that sends
+     CAMERA_CONTROL 1 at a landing (state 7), and a planet where the cockpit's warp button is live in view mode 1.
+   * Character creation not covered by `ui_charcreate`: the negative swatch, the secret decals, the server's error answers
+     to GLOBAL_CREATE_CHARACTER (LoginTask +0x1090, errors 8-13).
+   * antprox (AntaresProxy-Rust): its replay does not echo CLIENT_CHAT_REQUEST 0x00A3 (check it still holds); a
+     request-gated replay; its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's URL
+     edits: correct the label, add 82663b2f if EA's exe should be recognised).
+   * Server-side aux data (D308): a send side for the factory's roots (wt/IN-server; it moves co's keys by 48 at
+     auxdata.h, so it is decided on the final tree); the same spawn through a `/spawn` command in antprox's replay.
+   * clienttest on the real chat_defs.obj (drop the Value_To_String stand-in and the test's copy of Unknown_BA8C20, set
+     the real is_gagged code, regenerate expected.txt); clienttest could use basset.ini BASE-1091's Width= line;
+     tests/pklayout does not compile (`tools/re/pklayout.py gen`, then `build`).
+
+G. **Source faithfulness without image bytes** (at each file's next edit; none blocks completion).
+   * Dead-code budget devices (D302): scan and measure the register at every handoff (`budgetdev.py measure`; a removal
+     needs a full verify, not trybatch alone). The per-file leads for the devices left are in the register and
+     attempts.csv; every function they hold is exact: starmap_pip 0x7C2850 / 0x7C2760 / 0x7C30E0, ui_group 0x597E40,
+     delta_item_array 0x596770 / 0x598920, ui_manu 0x5B3850 / 0x5B1ED0 / 0x5B2BD0, ui_buff 0x561030, cpacket 0x734130, the
+     sclient / co `auto_inline(off)` pragmas, ui_starbase 0x6390A0, projscen 0x495990, ui_registration's Group_Status layer
+     and its `auto_inline(off)` on 0x5F8EA0 / 0x5F2950.
+   * File names: the packet files pkregistrationresult, pkreferralpointsavailable, pknotelist, pksetclienttype and
+     pkloungenpc (their window only; no stem of the class fits, and a name with no evidence beyond the window is not
+     taken); do not rename by class (D289): ui_groupfind, ui_attrb_skill_panel, ui_petition_avatar_pip, gd_dynamicelement,
+     backint, gd_gauge, ui_inv.
+   * Field and local names: fontsys.cpp's provisional file-scope structs for +0x2B4 and +0x430 (the real sub-objects wait
+     for the object's layout).
+   * Small fixes: fp_tt.cpp:530 (a stage-1 stand-in's text: needs a stage-1 branch); stl_hashtable.h's `_M_destroy_val`
+     stays a marked layer.
+
+H. **Tools that serve A-E or the landings** (candidates for GitHub issues).
+   * dsp.py's exact workspace lacks the wwmath repeat on the link line (build.py has it); the IDE projects list
+     app\client and app\packets first since the include-order change: not regenerated or tested.
+   * Landing: wt.py's record commit takes the target's newest Co-Authored-By (D71: require `--trailer`, or take the
+     branch's); bring-over accepting named D119 ambiguous addresses and D66 moves; the budget gate reads the target's
+     EVIDENCE table (a branch carrying its own row needs `--skip-budget`); `rebase` of a worktree whose parent dropped a
+     commit before landing is refused for good; the link check is skipped on library-only branches although ww3d2 /
+     wwshade changes reach the client link; notexact.py: cross-check the NOT EXACT markers against the ledger.
+   * Health: `vc6.py`'s `current_host()` raises IndexError on an empty host list (say "lease a VM"); a bring-over verify
+     reporting 0 client functions fails loudly; `ledger.py describe` strips a leading `headers/`; clienttest.py /
+     udpreplay.py / flagsweep.py `build` take `--pool` as build.py does; clienttest.py refuses `#define` renames that match
+     nothing; pool.py `release VM --agent X` frees every lease of X; `lease` takes about 37 s per VM to start one;
+     agy_report.py (`.work/coord/`) writes UTF-8; a per-job TMP for parallel cl on the host (the C1001 guess), only with an
+     object-equality check.
+   * Crediting and audits: the tied identical COMDATs no client evidence places yet; relocaudit's check inside verify; a
+     short function alone in its own object between two exact ranges (timer_manager 0x4A0F90); D240's match audit
+     (docs/data/match-audit.md is of 2026-11-19: `matchaudit.py workaround`, `budget`, `history`, `table`, its pad class
+     reading pad-held.json); builder accuracy (clientimage's `crt_registered_starts` misses atexit registrations through
+     incremental thunks; appfile's size of 0x76E9D0 includes a static initialiser; `// @0xADDR` markers on template
+     functions; claims.py counting attempts' `exact` rows as done); declcensus.py (`[all 1 neutral]` read as a parameter;
+     a rule for a function template whose parameter is in neither its parameters nor its result); castcheck.py into
+     tools/re with typedef resolution; behaudit_known.tsv's open rows (0x53EB00's `rel` rows, the 16 `data` rows);
+     bytematch-ww3d2.json's stale Z / R duplicates (filter in matchreport.py).
+   * The inline budget: `.work/run-2026-12-04/OH2/calls.py` into tools/re; a scan for members whose only out-of-line
+     callers sit after a function's inliner stop point; a scan for hand-spelled bodies of small client functions in
+     device-held functions; accessorsites.py ranking `[Peek]` sites last; lab.py's saved-register column; budgetdev.py's
+     eaxscan ranking (callee-saved registers read again after the call, self-overwriting loads), an 'accessor, real code'
+     row kind, its measure cache leaking unrelated rows, and trybatch's "free" in ui_registration; tools/re RegisterTest's
+     two failing tests (their fixture lacks symbols.json); a disassembler for our linked exe; `.work/a12/emu.py` into
+     tools/re as `emucmp.py` (behaviour check by execution for NOT EXACT functions).
+   * Name lead: `bssorder.py` (VC6's `.bss` name order as an oracle) reproduces the order of 58 of 76 Westwood library
+     objects (135 of 135 on its audit set); the 18 it misses are the lead for a closed form of the order (a match on an
+     object of 9+ variables is name evidence, on 3-4 only a tiebreak).
+   * `run_branch.py claim` refuses a range whose functions are all exact and library functions (a contributor cannot
+     claim one): device removals and library work need a claim form.
+   * Harness: e2e.py warns when the client has no movie library; the CLIENT_CHAT_REQUEST-after-SERVER_HANDOFF race left
+     out of the compare; baseline leave-one-out for shots; the local Net-7 server seeds one Explore job for
+     sb_jobs_accept; IN-01: a keyboard-faithful hold as a new opt-in step.
+
+I. **Reminders:** D7 (D224: byte-exact stays the goal; check in again if it becomes too costly).

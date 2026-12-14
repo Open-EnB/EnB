@@ -2,26 +2,26 @@
 #include "pkgroupserver.h"
 #include <stdio.h>
 
-GroupServerEntryStruct::GroupServerEntryStruct() :
+GroupMemberInfo::GroupMemberInfo() :  // NAME 5 thunk confirmed
 	Unknown00(""),
 	Unknown10(0),
 	Unknown18(0)
 {
 }
 
-GroupServerEntryStruct::GroupServerEntryStruct(const std::string &unknown00, __int64 unknown10, __int64 unknown18) :
+GroupMemberInfo::GroupMemberInfo(const std::string &unknown00, __int64 unknown10, __int64 unknown18) :  // NAME 5 thunk confirmed [unknown00 1, unknown10 1, unknown18 1]
 	Unknown00(unknown00),
 	Unknown10(unknown10),
 	Unknown18(unknown18)
 {
 }
 
-int GroupServerBasePacketClass::Get_Size(const GroupServerEntryStruct &entry)  // NAME 2 builder [entry 2]
+int GroupServerBasePacketClass::Get_Size(const GroupMemberInfo &entry)  // NAME 2 builder [entry 2]
 {
 	return(PacketClass::Get_Size(entry.Unknown00) + sizeof(entry.Unknown10) + sizeof(entry.Unknown18));
 }
 
-bool GroupServerBasePacketClass::Write(const GroupServerEntryStruct &entry, PacketClass *raw)  // NAME 2 builder [entry 2, raw 2]
+bool GroupServerBasePacketClass::Write(const GroupMemberInfo &entry, PacketClass *raw)  // NAME 2 builder [entry 2, raw 2]
 {
 	raw->Add_Data(entry.Unknown00);
 	raw->Add_Data(entry.Unknown10);
@@ -29,7 +29,7 @@ bool GroupServerBasePacketClass::Write(const GroupServerEntryStruct &entry, Pack
 	return(true);
 }
 
-bool GroupServerBasePacketClass::Read(GroupServerEntryStruct &entry, PacketClass *raw)  // NAME 2 builder [entry 2, raw 2]
+bool GroupServerBasePacketClass::Read(GroupMemberInfo &entry, PacketClass *raw)  // NAME 2 builder [entry 2, raw 2]
 {
 	raw->Get_Data(&entry.Unknown00);
 	raw->Get_Data(&entry.Unknown10);
@@ -37,39 +37,39 @@ bool GroupServerBasePacketClass::Read(GroupServerEntryStruct &entry, PacketClass
 	return(true);
 }
 
-int GroupServerBasePacketClass::Get_Size(const std::vector<GroupServerEntryStruct> &list)  // NAME 2 builder [list 2]
+int GroupServerBasePacketClass::Get_Size(const std::vector<GroupMemberInfo> &list)  // NAME 2 builder [list 2]
 {
 	int size = sizeof(unsigned char);
-	for (std::vector<GroupServerEntryStruct>::const_iterator it = list.begin(); it != list.end(); it++) {
+	for (std::vector<GroupMemberInfo>::const_iterator it = list.begin(); it != list.end(); it++) {  // NAME 2 builder
 		size += Get_Size(*it);
 	}
 	return(size);
 }
 
-bool GroupServerBasePacketClass::Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw)  // NAME 2 builder [list 2, raw 2]
+bool GroupServerBasePacketClass::Write(const std::vector<GroupMemberInfo> &list, PacketClass *raw)  // NAME 2 builder [list 2, raw 2]
 {
 	unsigned char count = list.size();
 	raw->Add_Data(&count, sizeof(count));
-	for (std::vector<GroupServerEntryStruct>::const_iterator it = list.begin(); it != list.end(); it++) {
+	for (std::vector<GroupMemberInfo>::const_iterator it = list.begin(); it != list.end(); it++) {  // NAME 2 builder
 		Write(*it, raw);
 	}
 	return(true);
 }
 
-bool GroupServerBasePacketClass::Read(std::vector<GroupServerEntryStruct> &list, PacketClass *raw)  // NAME 2 builder [list 2, raw 2]
+bool GroupServerBasePacketClass::Read(std::vector<GroupMemberInfo> &list, PacketClass *raw)  // NAME 2 builder [list 2, raw 2]
 {
 	unsigned char count = 0;
 	raw->Get_Data(&count, sizeof(count));
 	list.reserve(count);
 	for (unsigned char i = 0; i < count; i++) {
-		GroupServerEntryStruct entry;
+		GroupMemberInfo entry;  // NAME 2 builder
 		Read(entry, raw);
 		list.push_back(entry);
 	}
 	return(true);
 }
 
-GroupServerEntryStruct::~GroupServerEntryStruct()
+GroupMemberInfo::~GroupMemberInfo()  // NAME 5 thunk confirmed
 {
 }
 
@@ -214,12 +214,12 @@ int GroupServerCreatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5
 	return(sprintf(buffer, "%s", "GroupServerCreatePacketClass"));
 }
 
-void GroupServerCreatePacketClass::Add_Unknown18(const GroupServerEntryStruct &entry)
+void GroupServerCreatePacketClass::Add_Unknown18(const GroupMemberInfo &entry)  // NAME 2 builder [entry 2]
 {
 	Unknown18.push_back(entry);
 }
 
-void GroupServerCreatePacketClass::Add_Unknown28(const GroupServerEntryStruct &entry)
+void GroupServerCreatePacketClass::Add_Unknown28(const GroupMemberInfo &entry)  // NAME 2 builder [entry 2]
 {
 	Unknown28.push_back(entry);
 }
@@ -262,7 +262,7 @@ int GroupServerUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5
 	return(sprintf(buffer, "%s", "GroupServerUpdatePacketClass"));
 }
 
-void GroupServerUpdatePacketClass::Set_Unknown18(const GroupServerEntryStruct &entry)
+void GroupServerUpdatePacketClass::Set_Unknown18(const GroupMemberInfo &entry)  // NAME 2 builder [entry 2]
 {
 	Unknown18 = entry;
 }

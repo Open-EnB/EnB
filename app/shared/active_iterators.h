@@ -3,7 +3,7 @@
 // instances behind the file's last function, and event.obj's static (0xBE5610) is the same class over its own list.
 // The walks over the vector are while loops: as for loops VC6 inlines Erasing less in 0x4D5000 and Invalidate less in
 // 0x4D6620 than the client (HL1, 2026-10-29); the other two files match both ways.
-// File PROVISIONAL (D137: no string names it).
+// PLACEMENT: provisional (D137): no string names the file; a client header name would place the template.
 #ifndef ACTIVE_ITERATORS_H	// NAME 1 [active_iterators]: provisional, what it holds (D137)
 #define ACTIVE_ITERATORS_H
 

@@ -20,7 +20,7 @@ class UIViewClass;		// sclient.h's
 class DialogBoxInterface;
 
 // An inventory's type: the cases of 0x689100 (inv_data.cpp). At file scope: two classes' asserts name its values unqualified
-// ('from_inv == INV_NONE' in InvTransactionClass, 'InvType != INV_NONE' in InventoryInterface).
+// ('from_inv == INV_NONE' in InvTransactionClass, 'InvType != INV_NONE' in InventoryInterface). PLACEMENT: provisional (D137): the client's declaring header is not shown (inv_data.h or a shared one).
 enum InvTypeEnum	// NAME 2 builder: what it lists
 {
 	INV_NONE = 0,	// NAME 5 assert: 'InvType != INV_NONE' (l.306)

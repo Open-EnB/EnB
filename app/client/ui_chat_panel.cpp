@@ -9,11 +9,11 @@
 #include "..\audio\soundlib.h"
 #include "rendobj.h"
 #include "option.h"
-#include "..\packets\pkclientchat.h"
+#include "..\packets\pkchat.h"
 #include "texture.h"
 #include "..\shared\g_assert.h"
 #include "control_keys_manager.h"
-#include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
 #include "tasks\settings_store.h"
 
@@ -450,8 +450,8 @@ void ChatPanelInterface::One_Time()
 		if (tips[i]) {
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_CHAT_PANEL", tips[i]);
 		}
-		if (Buttons[i]->Unknown34) {
-			Buttons[i]->Unknown34->Get_Sort_Level();
+		if (Buttons[i]->FontStyle) {
+			Buttons[i]->FontStyle->Get_Sort_Level();
 		}
 	}
 	if (Buttons[6] && Buttons[5]) {
@@ -535,7 +535,7 @@ void ChatPanelInterface::Update_Render()
 
 
 // 0x563260
-void ChatPanelInterface::Unknown_64() {}
+void ChatPanelInterface::Update_Inactive() {}
 
 // 0x5698F0's NULL assignment goes through the uncalled 0x568910 (RefCountPtr's operator=(NULL) 0x56CC30 out of line as the client's) and case 16 reads the browser flag through Get_Unknown34() (al, as the client)
 // 0x563280

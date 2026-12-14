@@ -279,7 +279,7 @@ void	LineGroupClass::Render(RenderInfoClass &rinfo, const Matrix3D &transform)
 	offset[2].Set(offset_c);
 
 	// Save off the view matrix
-	Matrix4 view;
+	Matrix4x4 view;
 	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 
 	// Set the world and view transforms, and bring the offsets into the lines' space
@@ -493,16 +493,16 @@ void LineGroupClass::Unknown_Fill_Vertices(DynamicVBAccessClass * vba, const Vec
 // E&B: sets the world and view transforms for Render and, when the lines are in world space,
 // turns the view-space offsets by the inverse of the view and object rotations
 // (0x97C900; name not known)
-void LineGroupClass::Unknown_Set_Transforms(const Matrix4 & view, const Matrix3D & transform, Vector3 * offset)
+void LineGroupClass::Unknown_Set_Transforms(const Matrix4x4 & view, const Matrix3D & transform, Vector3 * offset)
 {
-	static Matrix4 identity(true);
+	static Matrix4x4 identity(true);
 
 	if (Get_Flag(TRANSFORM)) {
-		Matrix3 rot = Matrix3(view) * Matrix3(transform);
+		Matrix3x3 rot = Matrix3x3(view) * Matrix3x3(transform);
 		for (int i = 0; i < 3; i++) {
-			Matrix3::Transpose_Rotate_Vector(rot, offset[i], &offset[i]);
+			Matrix3x3::Transpose_Rotate_Vector(rot, offset[i], &offset[i]);
 		}
-		DX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix4(transform));
+		DX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix4x4(transform));
 	} else {
 		DX8Wrapper::Set_Transform(D3DTS_VIEW, identity);
 		DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);
@@ -522,3 +522,9 @@ void LineGroupClass::Unknown_Set_Transforms(const Matrix4 & view, const Matrix3D
 //       8); the transform setup (0x97C900 ret 0xC) sets WORLD to the object's transform and turns the offsets by the
 //       transpose of Matrix3(view) * Matrix3(transform) (0x8C3AE0, 0x8C3AA0) for world-space lines, or sets VIEW and
 //       WORLD to a static identity; defined after Get_Polygon_Count (0x97C1B0) in the client's order
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

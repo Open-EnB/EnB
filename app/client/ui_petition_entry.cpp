@@ -192,7 +192,7 @@ void PetitionEntryInterface::Update_Render()
 }
 
 // 0x5D4DC0
-void PetitionEntryInterface::Unknown_64()
+void PetitionEntryInterface::Update_Inactive()
 {
 }
 

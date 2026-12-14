@@ -69,7 +69,7 @@ const char *KVListClass::Get_Type(const char *key) const
 		return 0;
 	}
 	KVPairClass *pair = Find(key);
-	if (pair != 0) return pair->Get_Type_Name();
+	if (pair != 0) return pair->Get_Type();
 	return 0;
 }
 

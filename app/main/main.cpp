@@ -13,7 +13,8 @@
 #include <string>	// <string>'s guard 0x445540 (CRT entry 23) closes the object
 
 #include "..\dbgmgr\dbgmgr.h"
-static bool Unknown_BDBE50;								// 0xBDBE50  // NAME 1 [Unknown_BDBE50]: neutral (D10)
+unsigned long StartupTickCount;	// 0xBDBE4C: WinMain's GetTickCount at start-up (main.obj's .bss: between _Ios_init 0xBDBE49 and 0xBDBE50)  // NAME 2 builder: provisional, WinMain's GetTickCount at start-up (C28: main.obj's .bss in the client); was Unknown_BDBE4C (in version.cpp)
+static bool InException;								// 0xBDBE50  // NAME 2 builder: provisional, order-fit (bssorder): set once by Application_Exception_Callback; was Unknown_BDBE50
 
 // 0x445330
 int Unknown_445330(EXCEPTION_POINTERS *info)
@@ -24,8 +25,8 @@ int Unknown_445330(EXCEPTION_POINTERS *info)
 // 0x445350
 void Application_Exception_Callback()	// NAME 3 agree qwen+sonnet; was Unknown_445350
 {
-	if (!Unknown_BDBE50) {
-		Unknown_BDBE50 = true;
+	if (!InException) {
+		InException = true;
 	}
 }
 
@@ -91,7 +92,7 @@ static int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was 
 **	S2 (run 2026-11-18): the file is main.cpp, by its own log texts ('Main.cpp: activating / deactivating
 **	kernel rendering.' in 0x445420; client wins, CLAUDE.md); it was unknown_4441e0.cpp in app\kernel. The
 **	object after it (0x445560-0x445725, the build texts and versions), which held the name before, is
-**	unknown_445560.cpp. The directory stays app\main, beside main_client.cpp (interim, D137).
+**	version.cpp. The directory stays app\main, beside main_client.cpp (interim, D137).
 **	IM8 (run 2026-11-26): main.cpp compiles main_client.cpp (WinMain) inside this object. The client's run of
 **	this object holds WinMain's full-link slot: 0x444390-0x444F60 is 3,024 bytes of int3 after ios_base::Init's
 **	atexit 0x444380, 16 bytes short of the 3,040-byte WinMain the 2004-03-17 update moved to 0x526DE0 (binary.md

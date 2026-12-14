@@ -82,7 +82,7 @@ class AABoxClass;
 #include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0: the pointer, 0..1)
 
 #include "..\shared\ro_funcs.h"	// 0x495FD0, 0x496AE0, 0x496C00, 0x497300
-#include "..\main\unknown_4441e0.h"	// TheRandom (0xBDBB84)
+#include "..\main\unknown_4441e0.h"	// GlobalRandom (0xBDBB84)
 
 // The +0x8C object's +0x194 is avatar.h's AvatarClass (the view's AvatarRObj)
 
@@ -261,7 +261,7 @@ class AABoxClass;
 
 
 
-#include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
 
@@ -1108,28 +1108,28 @@ void AvatarCreationInterface::Randomize_Avatar()
 	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
 	int gender = desc->Desc.Gender;
 	if (CurrentTab == 0 || CurrentTab == 1) {
-		desc->Load_Head(TheRandom(0, HeadChooser->Get_Unknown20()));
+		desc->Load_Head(GlobalRandom(0, HeadChooser->Get_Unknown20()));
 		if (gender == 1) {
-			desc->Set_Hair(TheRandom(1, HairChooser->Get_Unknown20()), true);
+			desc->Set_Hair(GlobalRandom(1, HairChooser->Get_Unknown20()), true);
 			desc->Set_Beard(0, true);
 		} else {
-			desc->Set_Hair(TheRandom(0, HairChooser->Get_Unknown20()), true);
-			desc->Set_Beard(TheRandom(0, BeardChooser->Get_Unknown20()), true);
+			desc->Set_Hair(GlobalRandom(0, HairChooser->Get_Unknown20()), true);
+			desc->Set_Beard(GlobalRandom(0, BeardChooser->Get_Unknown20()), true);
 		}
-		desc->Set_Goggles(TheRandom(0, GoggleChooser->Get_Unknown20()), true);
-		desc->Set_Ear(TheRandom(0, EarChooser->Get_Unknown20()), true);
+		desc->Set_Goggles(GlobalRandom(0, GoggleChooser->Get_Unknown20()), true);
+		desc->Set_Ear(GlobalRandom(0, EarChooser->Get_Unknown20()), true);
 		Set_Palette("fa_skin_color.tga");
 		Apply_Part_Color(2, 0, 0);
 		Set_Palette("fa_avatar_color.tga");
 		Apply_Part_Color(0, 0, 0);
 		Apply_Part_Color(1, 0, 0);
-		desc->Set_Face_Texture(TheRandom(0, FaceChooser->Get_Unknown20()));
+		desc->Set_Face_Texture(GlobalRandom(0, FaceChooser->Get_Unknown20()));
 		Randomize_Head();
 		Move_Pull(1, false, 0.0f, 0.0f);
 	}
 	if (CurrentTab == 0 || CurrentTab == 2) {
-		int body = TheRandom(0, 2);
-		int pants = TheRandom(0, 2);
+		int body = GlobalRandom(0, 2);  // NAME 2 builder
+		int pants = GlobalRandom(0, 2);  // NAME 2 builder
 		desc->Load_Body(body, pants, true);
 		Set_Palette("fa_avatar_color.tga");
 		Apply_Part_Color(3, 0, 0);
@@ -1170,8 +1170,8 @@ void AvatarCreationInterface::Apply_Part_Color(int which, bool keep, bool stored
 			case 6: if (stored) uv = ColorOffsets[6]; else uv = avatar->Desc.Get_Pants_Secondary_Offset(); break;
 		}
 	} else {
-		uv.X = TheRandom(0, 100) * 0.01f;
-		uv.Y = TheRandom(0, 100) * 0.01f;
+		uv.X = GlobalRandom(0, 100) * 0.01f;
+		uv.Y = GlobalRandom(0, 100) * 0.01f;
 	}
 
 
@@ -1182,10 +1182,10 @@ void AvatarCreationInterface::Apply_Part_Color(int which, bool keep, bool stored
 		case 1: avatar->Set_Eye_Color(color); break;
 		case 0: avatar->Set_Hair_Color(color, true); break;
 		case 2: avatar->Set_Part_Color(0, color); break;
-		case 3: avatar->Set_Part_Color(1, color); if (!keep) avatar->Set_Part_Metal(1, TheRandom(-1, 2)); break;
-		case 4: avatar->Set_Part_Color(2, color); if (!keep) avatar->Set_Part_Metal(2, TheRandom(-1, 2)); break;
-		case 5: avatar->Set_Part_Color(3, color); if (!keep) avatar->Set_Part_Metal(3, TheRandom(-1, 2)); break;
-		case 6: avatar->Set_Part_Color(4, color); if (!keep) avatar->Set_Part_Metal(4, TheRandom(-1, 2)); break;
+		case 3: avatar->Set_Part_Color(1, color); if (!keep) avatar->Set_Part_Metal(1, GlobalRandom(-1, 2)); break;
+		case 4: avatar->Set_Part_Color(2, color); if (!keep) avatar->Set_Part_Metal(2, GlobalRandom(-1, 2)); break;
+		case 5: avatar->Set_Part_Color(3, color); if (!keep) avatar->Set_Part_Metal(3, GlobalRandom(-1, 2)); break;
+		case 6: avatar->Set_Part_Color(4, color); if (!keep) avatar->Set_Part_Metal(4, GlobalRandom(-1, 2)); break;
 	}
 	ColorOffsets[which].X = uv.X;
 	ColorOffsets[which].Y = stored ? uv.Y : 1.0f - uv.Y;
@@ -1196,8 +1196,8 @@ void AvatarCreationInterface::Apply_Part_Color(int which, bool keep, bool stored
 void AvatarCreationInterface::Randomize_Body()
 {
 	Vector2 uv;
-	uv.X = TheRandom(0, 100) * 0.01f;
-	uv.Y = TheRandom(0, 100) * 0.01f;
+	uv.X = GlobalRandom(0, 100) * 0.01f;
+	uv.Y = GlobalRandom(0, 100) * 0.01f;
 	float body[5]; Unknown_5860B0(body, uv);
 	float face[5]; Unknown_5860B0(face, uv);
 	CharacterView->Peek_Unknown194()->Set_Head_Morph(body);
@@ -1209,7 +1209,7 @@ void AvatarCreationInterface::Randomize_Body()
 void AvatarCreationInterface::Randomize_Head()
 {
 	int count = TattooChooser->Get_Unknown20();	// NAME 2 builder
-	int type = TheRandom(0, count);
+	int type = GlobalRandom(0, count);  // NAME 2 builder
 	CharacterView->Peek_Unknown194()->Set_Tattoo_Texture(type);
 	Update_Facial_Feature();
 	if (type == 3) {
@@ -1219,9 +1219,9 @@ void AvatarCreationInterface::Randomize_Head()
 		Zoom_Tattoo(0);
 		return;
 	}
-	TattooOffset.X = TheRandom(0, 100) * 0.01f;
-	TattooOffset.Y = TheRandom(0, 100) * 0.01f;
-	TattooOffset.Z = TheRandom(5, (int)(MaxZoom * 10.0f)) / 10.0f;
+	TattooOffset.X = GlobalRandom(0, 100) * 0.01f;
+	TattooOffset.Y = GlobalRandom(0, 100) * 0.01f;
+	TattooOffset.Z = GlobalRandom(5, (int)(MaxZoom * 10.0f)) / 10.0f;
 	Zoom_Tattoo(0);
 }
 
@@ -1558,8 +1558,8 @@ void AvatarCreationInterface::Move_Pull(int which, bool random, float dx, float 
 	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
-		point.X = TheRandom(0, 100) * 0.01f;
-		point.Y = TheRandom(0, 100) * 0.01f;
+		point.X = GlobalRandom(0, 100) * 0.01f;
+		point.Y = GlobalRandom(0, 100) * 0.01f;
 	}
 	top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
 	width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;

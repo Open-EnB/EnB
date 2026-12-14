@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\Common\starbase_defs.h (name assumed from starbase_defs.cpp,
 **	whose __FILE__ is 0xBB0E54; no assert names the header)
 **
-**	A starbase's rooms, facilities, room decorations and art styles (the client's Get_Type_Name strings
+**	A starbase's rooms, facilities, room decorations and art styles (the client's Get_Type strings
 **	'StarbaseRoomEnum', 'StarbaseFacilityEnum', 'StarbaseRoomDecorationEnum', 'StarbaseArtEnum'), with
 **	their names and text converters (starbase_defs.cpp, 0x84A640-0x84A9E2; none has a caller in the client).
 */
