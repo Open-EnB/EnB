@@ -1431,10 +1431,10 @@ void StarbaseViewClass::Unknown_6A1180()
 				TextureClass::_Get_Total_Locked_Surface_Count(),
 				(float)(int)TextureClass::_Get_Total_Locked_Surface_Size() / (1024.0f * 1024.0f),
 				TextureBaseClass::Unknown_Get_Textures_Applied_Last_Frame(),
-				IndexBufferClass::Get_Total_Buffer_Count(),
-				(float)IndexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f),
 				VertexBufferClass::Get_Total_Buffer_Count(),
-				(float)VertexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f));
+				(float)VertexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f),
+				IndexBufferClass::Get_Total_Buffer_Count(),
+				(float)IndexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f));
 			int count = WWMemoryLogClass::Get_Category_Count();
 			for (int k = 0; k < count; k++) {
 				unsigned memory = WWMemoryLogClass::Get_Current_Allocated_Memory(k);
