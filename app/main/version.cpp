@@ -29,9 +29,9 @@
 
 
 
-static char Time_String[128];						// 0xBDBE90  // NAME 1 [Time_String]: neutral (D10)
-static char Date_String[128];						// 0xBDBF10  // NAME 1 [Date_String]: neutral (D10)
-static char User_String[128];						// 0xBDBF90  // NAME 1 [User_String]: neutral (D10)
+static char Time_String[128];						// 0xBDBE90  // NAME 2 builder: Get_Build_Time's buffer; was Unknown_BDBE90
+static char Date_String[128];						// 0xBDBF10  // NAME 2 builder: Get_Build_Date's buffer; was Unknown_BDBF10
+static char User_String[128];						// 0xBDBF90  // NAME 2 builder: Get_Build_User's buffer; was Unknown_BDBF90
 
 // 0x445560
 const char *Get_Build_Time()	// NAME 5 thunk confirmed; was Unknown_445560: the header's
@@ -69,9 +69,9 @@ const char *Get_Build_Type()	// NAME 5 thunk confirmed; was Unknown_445610: the 
 }
 
 static VersionStruct Client_Version(42);		// 0xBDBE78 (initialiser 0x445630)  // NAME 3 agree qwen+sonnet; was Unknown_BDBE78: neutral (D10)
-static VersionStruct Version_3;			// 0xBDBE80 (0x445660)  // NAME 1 neutral: its getter 0x4456E0 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE80
-static VersionStruct Version_2;			// 0xBDBE88 (0x445680)  // NAME 1 neutral: its getter 0x445700 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE88
-static VersionStruct Second_Version;			// 0xBDBE70 (0x4456A0)  // NAME 1 neutral: its getter 0x445720 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE70
+static VersionStruct Unknown_BDBE80;			// 0xBDBE80 (0x445660)  // NAME 1 [Unknown_BDBE80]: neutral (D10)
+static VersionStruct Unknown_BDBE88;			// 0xBDBE88 (0x445680)  // NAME 1 [Unknown_BDBE88]: neutral (D10)
+static VersionStruct Unknown_BDBE70;			// 0xBDBE70 (0x4456A0)  // NAME 1 [Unknown_BDBE70]: neutral (D10)
 
 // 0x4456C0
 VersionStruct *Unknown_4456C0()
@@ -82,19 +82,19 @@ VersionStruct *Unknown_4456C0()
 // 0x4456E0
 VersionStruct *Unknown_4456E0()
 {
-	return &Version_3;
+	return &Unknown_BDBE80;
 }
 
 // 0x445700
 VersionStruct *Unknown_445700()
 {
-	return &Version_2;
+	return &Unknown_BDBE88;
 }
 
 // 0x445720
 VersionStruct *Unknown_445720()
 {
-	return &Second_Version;
+	return &Unknown_BDBE70;
 }
 
 
