@@ -78,7 +78,7 @@ void PetitionInterface::Update_Render()
 }
 
 // 0x5D3800
-void PetitionInterface::Unknown_64()
+void PetitionInterface::Update_Inactive()
 {
 	Unknown_5D3F80();
 }

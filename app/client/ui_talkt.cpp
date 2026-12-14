@@ -638,7 +638,7 @@ void TalkTreeInterface::Update_Render()
 }
 
 // 0x64DA40
-void TalkTreeInterface::Unknown_64()
+void TalkTreeInterface::Update_Inactive()
 {
 	if (ActiveUI) {
 		if (QuitAction != 0) {

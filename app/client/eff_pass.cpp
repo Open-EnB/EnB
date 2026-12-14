@@ -57,7 +57,7 @@ PassEffectClass::PassEffectClass(ClientClass *client, int id, unsigned start_tim
 
 
 // 0x6EDB70
-Vector3 PassEffectClass::Unknown_08(const Vector3 &)
+Vector3 PassEffectClass::Get_Closest_Position(const Vector3 &)
 {
 	return(SourceTransform.Get_Translation());
 }

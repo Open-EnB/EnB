@@ -87,7 +87,7 @@ void ViewClass::Process()
 			InterfaceSortScopeClass sort(inter);
 			inter->Update_Render();
 		} else {
-			inter->Unknown_64();
+			inter->Update_Inactive();
 		}
 	}
 }

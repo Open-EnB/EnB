@@ -51,7 +51,7 @@ RObjEffectClass::~RObjEffectClass()
 }
 
 // 0x6EF120
-Vector3 RObjEffectClass::Unknown_08(const Vector3 &)
+Vector3 RObjEffectClass::Get_Closest_Position(const Vector3 &)
 {
 	return(SourceTransform.Get_Translation());
 }
@@ -244,7 +244,7 @@ RObjLookAtEffectClass::RObjLookAtEffectClass(ClientClass *client, int id, unsign
 }
 
 // 0x6EFF20
-Vector3 RObjLookAtEffectClass::Unknown_08(const Vector3 &)
+Vector3 RObjLookAtEffectClass::Get_Closest_Position(const Vector3 &)
 {
 	if (Is_Flag_Set(17)) {
 		return(SourcePosition);

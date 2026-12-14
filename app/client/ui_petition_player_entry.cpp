@@ -188,9 +188,9 @@ void PetitionPlayerEntryInterface::Update_Render()
 
 
 // 0x5D6530
-void PetitionPlayerEntryInterface::Unknown_64()
+void PetitionPlayerEntryInterface::Update_Inactive()
 {
-	PetitionEntryInterface::Unknown_64();
+	PetitionEntryInterface::Update_Inactive();
 }
 
 

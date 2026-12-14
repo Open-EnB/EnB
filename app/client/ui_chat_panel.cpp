@@ -535,7 +535,7 @@ void ChatPanelInterface::Update_Render()
 
 
 // 0x563260
-void ChatPanelInterface::Unknown_64() {}
+void ChatPanelInterface::Update_Inactive() {}
 
 // 0x5698F0's NULL assignment goes through the uncalled 0x568910 (RefCountPtr's operator=(NULL) 0x56CC30 out of line as the client's) and case 16 reads the browser flag through Get_Unknown34() (al, as the client)
 // 0x563280

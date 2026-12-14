@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5066 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5086 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5970 | 25 |
-| 2 | one namer's description of what it is or does | 14672 | 2919 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16029 | 4111 |
+| 3 | two models agree, and the name follows the conventions | 5964 | 25 |
+| 2 | one namer's description of what it is or does | 14685 | 2919 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15992 | 4108 |
 
 ## For review (score 3 and below)
 
@@ -1430,13 +1430,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E82A0` | `app/client/cpacket.cpp:684` | untagged neutral name |
 | 1 | `Unknown36` | `app/client/cpacket.cpp:684` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/cpacket.cpp:684` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/cpacket.cpp:718` | untagged neutral name |
 | 1 | `Unknown_38` | `app/client/cpacket.cpp:723` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/cpacket.cpp:827` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/cpacket.cpp:841` | untagged neutral name |
 | 1 | `Unknown1334` | `app/client/cpacket.cpp:841` | untagged neutral name |
 | 1 | `Unknown_80EFF0` | `app/client/cpacket.cpp:858` | untagged neutral name |
 | 1 | `Unknown_74C530` | `app/client/cpacket.cpp:888` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/cpacket.cpp:893` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/cpacket.cpp:905` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/cpacket.cpp:945` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/cpacket.cpp:980` | untagged neutral name |
@@ -1720,24 +1720,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Create` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
 | 1 | `collection` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
 | 1 | `flags` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
-| 1 | `Unknown_08` | `app/client/eff_attach.cpp:35` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_attach.cpp:41` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_attach.cpp:56` | untagged neutral name |
 | 1 | `robj` | `app/client/eff_attach.h:28` | neutral: parameter of AttachEffectClass |
 | 1 | `bone_prefix` | `app/client/eff_attach.h:28` | neutral: parameter of AttachEffectClass |
-| 1 | `position` | `app/client/eff_attach.h:30` | the base's |
-| 1 | `Unknown_08` | `app/client/eff_attach.h:30` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_attach.h:31` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_attach.h:32` | untagged neutral name |
 | 1 | `robj` | `app/client/eff_attach.h:34` | neutral: parameter of Attach_To_Bones |
-| 1 | `Unknown_08` | `app/client/eff_line.cpp:78` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_line.cpp:136` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_line.cpp:144` | untagged neutral name |
 | 1 | `Unknown_6E5E00` | `app/client/eff_line.cpp:151` | untagged neutral name |
 | 1 | `Unknown_6E6030` | `app/client/eff_line.cpp:153` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_line.cpp:178` | untagged neutral name |
 | 1 | `line` | `app/client/eff_line.h:28` | neutral: parameter of start_offset .. tiling_min_length 2 builder 3 agree qwen+sonnet |
-| 1 | `Unknown_08` | `app/client/eff_line.h:30` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_line.h:31` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_line.h:32` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_line.h:33` | untagged neutral name |
@@ -1759,7 +1754,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/eff_o.cpp:166` | untagged neutral name |
 | 1 | `Unknown_6E6FE0` | `app/client/eff_o.cpp:167` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_o.cpp:178` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/eff_o.cpp:190` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/eff_o.cpp:211` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/eff_o.cpp:236` | untagged neutral name |
 | 1 | `Unknown5` | `app/client/eff_o.cpp:239` | untagged neutral name |
@@ -1817,8 +1811,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `cycle_time` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
 | 1 | `Unknown_04` | `app/client/eff_o.h:52` | neutral: +0x04 0x6E6850 (empty; unused) |
 | 1 | `arg` | `app/client/eff_o.h:52` | neutral: parameter of Unknown_04 |
-| 1 | `Unknown_08` | `app/client/eff_o.h:53` | neutral: +0x08 0x6E6870 (zero; what 0x6E6AD0 passes) |
-| 1 | `position` | `app/client/eff_o.h:53` | neutral: parameter of Unknown_08 |
 | 1 | `duration` | `app/client/eff_o.h:54` | what it sets |
 | 1 | `Unknown_0C` | `app/client/eff_o.h:54` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_o.h:57` | neutral |
@@ -1892,7 +1884,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E9190` | `app/client/eff_o.h:173` | untagged neutral name |
 | 1 | `client .. cycle_time` | `app/client/eff_o.h:190` | the base's |
 | 1 | `id` | `app/client/eff_o.h:190` | neutral: parameter of client .. cycle_time |
-| 1 | `Unknown_08` | `app/client/eff_o.h:191` | neutral: the base's |
 | 1 | `Unknown_6E6A90` | `app/client/eff_o.h:194` | neutral (D10) |
 | 1 | `Unknown_6EA550` | `app/client/eff_o.h:195` | untagged neutral name |
 | 1 | `Unknown_6EC950` | `app/client/eff_o.h:196` | neutral: a placeholder kept; the parameters are what the factory passes |
@@ -1911,16 +1902,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `desc_id .. unknown` | `app/client/eff_o.h:211` | what the effect packets pass; linked_desc_id: their DurationLinkedEffectDescID |
 | 1 | `Unknown_6E9490` | `app/client/eff_o.h:211` | untagged neutral name |
 | 1 | `unknown` | `app/client/eff_o.h:211` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/eff_particlejet.cpp:46` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_particlejet.cpp:52` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_particlejet.cpp:136` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_particlejet.cpp:159` | untagged neutral name |
 | 1 | `emitter` | `app/client/eff_particlejet.h:27` | neutral: parameter of client .. cycle_time 1 neutral 3 agree qwen+sonnet |
-| 1 | `Unknown_08` | `app/client/eff_particlejet.h:29` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_particlejet.h:30` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_particlejet.h:31` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_particlejet.h:32` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/eff_pass.cpp:60` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_pass.cpp:74` | untagged neutral name |
 | 1 | `UnknownB007A4Class` | `app/client/eff_pass.cpp:89` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_pass.cpp:193` | untagged neutral name |
@@ -1928,11 +1916,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pass` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
 | 1 | `projection0` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
 | 1 | `projection1` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
-| 1 | `Unknown_08` | `app/client/eff_pass.h:36` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_pass.h:37` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_pass.h:38` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_pass.h:39` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/eff_robj.cpp:54` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_robj.cpp:72` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_robj.cpp:91` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_robj.cpp:119` | untagged neutral name |
@@ -1945,8 +1931,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `duration` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `cycle_time` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `robj` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
-| 1 | `position` | `app/client/eff_robj.h:30` | the base's |
-| 1 | `Unknown_08` | `app/client/eff_robj.h:30` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_robj.h:31` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_robj.h:32` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_robj.h:33` | untagged neutral name |
@@ -1958,18 +1942,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `next` | `app/client/eff_robj.h:62` | the base's |
 | 1 | `Unknown_3C` | `app/client/eff_robj.h:62` | untagged neutral name |
 | 1 | `robj` | `app/client/eff_robj.h:74` | neutral: parameter of RObjLookAtEffectClass |
-| 1 | `position` | `app/client/eff_robj.h:75` | the base's |
 | 1 | `game_id` | `app/client/eff_robj.h:77` | the base's |
 | 1 | `game_id` | `app/client/eff_robj.h:78` | the base's |
-| 1 | `Unknown_08` | `app/client/eff_rs.cpp:28` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_rs.cpp:34` | untagged neutral name |
 | 1 | `Unknown_4605A0` | `app/client/eff_rs.cpp:53` | untagged neutral name |
 | 1 | `Unknown_4605E0` | `app/client/eff_rs.cpp:59` | untagged neutral name |
 | 1 | `eff_rs.h` | `app/client/eff_rs.h:14` | PLACEMENT: provisional (D137): the object has no __FILE__; its name sorts between eff_robj and eff_seek |
-| 1 | `Unknown_08` | `app/client/eff_rs.h:25` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_rs.h:26` | neutral |
 | 1 | `Unknown6F0580EffectClass` | `app/client/eff_seek.cpp:36` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/eff_seek.cpp:46` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/eff_seek.cpp:54` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_seek.cpp:63` | untagged neutral name |
 | 1 | `Unknown_82ECB0` | `app/client/eff_seek.cpp:66` | untagged neutral name |
@@ -1980,7 +1960,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F1C40` | `app/client/eff_seek.cpp:319` | untagged neutral name |
 | 1 | `Unknown6F0580EffectClass` | `app/client/eff_seek.h:28` | neutral (D10) |
 | 1 | `client .. robj` | `app/client/eff_seek.h:31` | the base's |
-| 1 | `Unknown_08` | `app/client/eff_seek.h:32` | untagged neutral name |
 | 1 | `duration` | `app/client/eff_seek.h:33` | the base's |
 | 1 | `Unknown_0C` | `app/client/eff_seek.h:33` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_seek.h:34` | untagged neutral name |
@@ -3366,7 +3345,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C` | `app/client/intrface.cpp:323` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/intrface.cpp:330` | untagged neutral name |
 | 1 | `Unknown_58` | `app/client/intrface.cpp:338` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/intrface.h:68` | untagged neutral name |
 | 1 | `Unknown_6C` | `app/client/intrface.h:70` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/intrface.h:73` | LoginTaskClass::Handle_Global_Error 0x76B000, the only caller, passes its packet |
 | 1 | `view` | `app/client/intrface.h:74` | neutral: parameter of Change_View |
@@ -7305,7 +7283,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_565F80` | `app/client/ui_chat_panel.cpp:505` | untagged neutral name |
 | 1 | `Unknown_567760` | `app/client/ui_chat_panel.cpp:506` | untagged neutral name |
 | 1 | `Unknown_563C50` | `app/client/ui_chat_panel.cpp:507` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_chat_panel.cpp:538` | untagged neutral name |
 | 1 | `Unknown_BE5F34` | `app/client/ui_chat_panel.cpp:545` | untagged neutral name |
 | 1 | `Unknown_564030` | `app/client/ui_chat_panel.cpp:548` | untagged neutral name |
 | 1 | `Unknown_A8` | `app/client/ui_chat_panel.cpp:556` | untagged neutral name |
@@ -7368,7 +7345,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `single_names` | `app/client/ui_chat_panel.cpp:2462` | neutral (D10) |
 | 1 | `single_labels` | `app/client/ui_chat_panel.cpp:2463` | neutral (D10) |
 | 1 | `ui_chat_panel.h` | `app/client/ui_chat_panel.h:4` | provisional header name for ui_chat_panel.cpp |
-| 1 | `Unknown_64` | `app/client/ui_chat_panel.h:45` | untagged neutral name |
 | 1 | `view` | `app/client/ui_chat_panel.h:47` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_chat_panel.h:47` | neutral: parameter of Change_View |
 | 1 | `type` | `app/client/ui_chat_panel.h:51` | what 0x74D990 passes |
@@ -9495,13 +9471,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_496110` | `app/client/ui_petition.cpp:51` | untagged neutral name |
 | 1 | `PetitionInterface::Change_View` | `app/client/ui_petition.cpp:65` | neutral |
 | 1 | `Unknown_5D3F80` | `app/client/ui_petition.cpp:76` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_petition.cpp:81` | untagged neutral name |
 | 1 | `Unknown_94` | `app/client/ui_petition.cpp:93` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_petition.cpp:137` | untagged neutral name |
 | 1 | `Unknown_5D40B0` | `app/client/ui_petition.cpp:171` | untagged neutral name |
 | 1 | `PetitionInterface::Unknown_5D4070` | `app/client/ui_petition.cpp:176` | neutral |
 | 1 | `ui_petition.h` | `app/client/ui_petition.h:4` | provisional header name |
-| 1 | `Unknown_64` | `app/client/ui_petition.h:19` | neutral |
 | 1 | `view` | `app/client/ui_petition.h:21` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_petition.h:21` | neutral: parameter of Change_View |
 | 1 | `Unknown_5D3F80` | `app/client/ui_petition.h:22` | neutral |
@@ -9516,7 +9490,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6870E0` | `app/client/ui_petition_entry.cpp:69` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_entry.cpp:165` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_petition_entry.cpp:172` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_petition_entry.cpp:195` | untagged neutral name |
 | 1 | `Unknown_94` | `app/client/ui_petition_entry.cpp:217` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/ui_petition_entry.cpp:221` | untagged neutral name |
 | 1 | `Unknown_672A60` | `app/client/ui_petition_entry.cpp:233` | untagged neutral name |
@@ -9527,7 +9500,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/ui_petition_entry.cpp:287` | untagged neutral name |
 | 1 | `ui_petition_entry.h` | `app/client/ui_petition_entry.h:4` | provisional header name for ui_petition_entry.cpp |
 | 1 | `USER_SELECT_YES` | `app/client/ui_petition_entry.h:17` | neutral |
-| 1 | `Unknown_64` | `app/client/ui_petition_entry.h:32` | neutral |
 | 1 | `key` | `app/client/ui_petition_entry.h:33` | InterfaceMemberClass's |
 | 1 | `Unknown_94` | `app/client/ui_petition_entry.h:34` | neutral |
 | 1 | `Unknown_A0` | `app/client/ui_petition_entry.h:35` | untagged neutral name |
@@ -9548,14 +9520,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_496110` | `app/client/ui_petition_player.cpp:42` | untagged neutral name |
 | 1 | `offset` | `app/client/ui_petition_player.cpp:44` | neutral (D10) |
 | 1 | `Unknown_5D5F40` | `app/client/ui_petition_player.cpp:76` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_petition_player.cpp:82` | untagged neutral name |
 | 1 | `type` | `app/client/ui_petition_player.cpp:89` | neutral (D10) |
 | 1 | `Unknown_94` | `app/client/ui_petition_player.cpp:94` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_petition_player.cpp:136` | untagged neutral name |
 | 1 | `PetitionPlayerInterface::Change_View` | `app/client/ui_petition_player.cpp:143` | neutral |
 | 1 | `PetitionPlayerInterface::Unknown_5D5F00` | `app/client/ui_petition_player.cpp:152` | neutral |
 | 1 | `ui_petition_player.h` | `app/client/ui_petition_player.h:4` | provisional header name |
-| 1 | `Unknown_64` | `app/client/ui_petition_player.h:23` | neutral |
 | 1 | `view` | `app/client/ui_petition_player.h:25` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_petition_player.h:25` | neutral: parameter of Change_View |
 | 1 | `Unknown_5D5F00` | `app/client/ui_petition_player.h:26` | untagged neutral name |
@@ -9567,7 +9537,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8C` | `app/client/ui_petition_player_entry.cpp:53` | untagged neutral name |
 | 1 | `PetitionPlayerEntryInterface::Change_View` | `app/client/ui_petition_player_entry.cpp:60` | neutral |
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_player_entry.cpp:179` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_petition_player_entry.cpp:191` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/ui_petition_player_entry.cpp:198` | untagged neutral name |
 | 1 | `Unknown_B08CB0` | `app/client/ui_petition_player_entry.cpp:286` | untagged neutral name |
 | 1 | `Set_Unknown58` | `app/client/ui_petition_player_entry.cpp:289` | untagged neutral name |
@@ -9581,7 +9550,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `client` | `app/client/ui_petition_player_entry.h:15` | ChatPanelUIBase's |
 | 1 | `key` | `app/client/ui_petition_player_entry.h:19` | InterfaceMemberClass's |
 | 1 | `Get_Names` | `app/client/ui_petition_player_entry.h:21` | neutral: parameter of names |
-| 1 | `Unknown_64` | `app/client/ui_petition_player_entry.h:37` | neutral |
 | 1 | `view` | `app/client/ui_petition_player_entry.h:38` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_petition_player_entry.h:38` | neutral: parameter of Change_View |
 | 1 | `Unknown_88` | `app/client/ui_petition_player_entry.h:39` | neutral |
@@ -11140,7 +11108,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A7860` | `app/client/ui_slot_data.cpp:267` | untagged neutral name |
 | 1 | `Unknown_94` | `app/client/ui_slot_data.cpp:278` | untagged neutral name |
 | 1 | `Unknown_6A7730` | `app/client/ui_slot_data.cpp:302` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_slot_data.cpp:306` | untagged neutral name |
 | 1 | `Unknown_98` | `app/client/ui_slot_data.cpp:312` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/ui_slot_data.cpp:317` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_slot_data.cpp:320` | untagged neutral name |
@@ -11162,7 +11129,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ui_slot_data.h` | `app/client/ui_slot_data.h:5` | provisional header name for ui_slot_data.cpp |
 | 1 | `SlotDataInterface` | `app/client/ui_slot_data.h:33` | neutral: InterfaceMemberClass's (scene was int unknown) |
 | 1 | `view` | `app/client/ui_slot_data.h:33` | neutral: parameter of SlotDataInterface |
-| 1 | `Unknown_64` | `app/client/ui_slot_data.h:39` | untagged neutral name |
 | 1 | `key` | `app/client/ui_slot_data.h:40` | InterfaceMemberClass's |
 | 1 | `view` | `app/client/ui_slot_data.h:41` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_slot_data.h:41` | neutral: parameter of Change_View |
@@ -11683,13 +11649,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown00` | `app/client/ui_talkt.cpp:609` | untagged neutral name |
 | 1 | `id` | `app/client/ui_talkt.cpp:626` | neutral (D10) |
 | 1 | `Unknown_64E7A0` | `app/client/ui_talkt.cpp:637` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_talkt.cpp:641` | untagged neutral name |
 | 1 | `Unknown_64DD50` | `app/client/ui_talkt.cpp:713` | untagged neutral name |
 | 1 | `TalkTreeInterface::Unknown_64E370` | `app/client/ui_talkt.cpp:801` | neutral |
 | 1 | `Unknown51C800Class` | `app/client/ui_talkt.cpp:899` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/ui_talkt.cpp:931` | untagged neutral name |
 | 1 | `Unknown_64EED0` | `app/client/ui_talkt.cpp:940` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/ui_talkt.h:27` | untagged neutral name |
 | 1 | `arg` | `app/client/ui_talkt.h:29` | neutral: parameter of Change_View |
 | 1 | `Unknown_64CF90` | `app/client/ui_talkt.h:32` | untagged neutral name |
 | 1 | `Unknown_64CFC0` | `app/client/ui_talkt.h:33` | untagged neutral name |
@@ -12644,7 +12608,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `window` | `app/client/verbmanager.h:30` | neutral: parameter of Remove_Window |
 | 1 | `InterfaceMemberClass` | `app/client/view.cpp:27` | neutral (D10) |
 | 1 | `Unknown04` | `app/client/view.cpp:32` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/view.cpp:90` | untagged neutral name |
 | 1 | `Unknown_6B4900` | `app/client/view.cpp:96` | untagged neutral name |
 | 1 | `Unknown_6C` | `app/client/view.cpp:99` | untagged neutral name |
 | 1 | `ViewClass::Unknown_6B4940` | `app/client/view.cpp:104` | neutral |
@@ -17285,6 +17248,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/cpacket.cpp:465` | builder |
 | 2 | `state` | `app/client/cpacket.cpp:475` | builder: the state under a client-side one |
 | 2 | `state` | `app/client/cpacket.cpp:490` | builder: the state under a client-side one |
+| 2 | `position` | `app/client/cpacket.cpp:718` | builder |
 | 2 | `instance` | `app/client/cpacket.cpp:866` | builder: parameter of NameDecalPacketClass::Process_Packet |
 | 2 | `sclient` | `app/client/cpacket.cpp:869` | builder |
 | 2 | `object` | `app/client/cpacket.cpp:870` | builder |
@@ -17674,6 +17638,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `recursive` | `app/client/dynamic_window_vertical.h:52` | builder: parameter of Remove_All |
 | 2 | `child` | `app/client/dynamic_window_vertical.h:53` | builder: parameter of Remove |
 | 2 | `eff_attach.h` | `app/client/eff_attach.h:15` | d24: header name assumed from the client's eff_attach.cpp |
+| 2 | `position` | `app/client/eff_attach.h:30` | builder: parameter of Get_Closest_Position |
 | 2 | `Copies` | `app/client/eff_attach.h:36` | what it holds |
 | 2 | `RObj` | `app/client/eff_attach.h:37` | as eff_robj.h's |
 | 2 | `half` | `app/client/eff_line.cpp:277` | builder |
@@ -17681,6 +17646,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `shift` | `app/client/eff_line.cpp:306` | builder |
 | 2 | `o` | `app/client/eff_line.cpp:314` | builder |
 | 2 | `eff_line.h` | `app/client/eff_line.h:15` | d24: header name assumed from the client's eff_line.cpp |
+| 2 | `position` | `app/client/eff_line.h:30` | builder: parameter of Get_Closest_Position |
 | 2 | `start` | `app/client/eff_line.h:37` | builder: parameter of Apply_Offsets |
 | 2 | `end` | `app/client/eff_line.h:37` | builder: parameter of Apply_Offsets |
 | 2 | `start` | `app/client/eff_line.h:38` | builder: the client's FAIL_IF |
@@ -17703,6 +17669,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `duration` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
 | 2 | `cycle_time` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
 | 2 | `eff_o.h` | `app/client/eff_o.h:23` | d24: header name assumed from the client's eff_o.cpp |
+| 2 | `position` | `app/client/eff_o.h:53` | builder: parameter of Get_Closest_Position |
 | 2 | `scene` | `app/client/eff_o.h:62` | builder: parameter of Set_Scene |
 | 2 | `camera` | `app/client/eff_o.h:63` | builder: parameter of Set_Camera |
 | 2 | `duration` | `app/client/eff_o.h:66` | builder: parameter of Unknown_6E6F90 |
@@ -17725,7 +17692,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `start_time` | `app/client/eff_o.h:190` | builder: parameter of client .. cycle_time |
 | 2 | `duration` | `app/client/eff_o.h:190` | builder: parameter of client .. cycle_time |
 | 2 | `cycle_time` | `app/client/eff_o.h:190` | builder: parameter of client .. cycle_time |
-| 2 | `position` | `app/client/eff_o.h:191` | builder: parameter of Unknown_08 |
+| 2 | `position` | `app/client/eff_o.h:191` | builder: parameter of Get_Closest_Position |
 | 2 | `effect` | `app/client/eff_o.h:194` | builder: parameter of Unknown_6E6A90 |
 | 2 | `ini` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
 | 2 | `section` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
@@ -17846,16 +17813,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scale` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
 | 2 | `hsv` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
 | 2 | `eff_particlejet.h` | `app/client/eff_particlejet.h:15` | d24: header name assumed from the client's eff_particlejet.cpp |
+| 2 | `position` | `app/client/eff_particlejet.h:29` | builder: parameter of Get_Closest_Position |
 | 2 | `eff_pass.h` | `app/client/eff_pass.h:15` | d24: header name assumed from the client's eff_pass.cpp |
+| 2 | `position` | `app/client/eff_pass.h:36` | builder: parameter of Get_Closest_Position |
 | 2 | `Pass` | `app/client/eff_pass.h:44` | what it holds |
 | 2 | `Scale` | `app/client/eff_pass.h:45` | what it holds |
 | 2 | `Mapper` | `app/client/eff_pass.h:46` | what it holds |
 | 2 | `Projection` | `app/client/eff_pass.h:47` | what it holds |
 | 2 | `eff_robj.h` | `app/client/eff_robj.h:16` | d24: header name assumed from the client's eff_robj.cpp |
 | 2 | `RObjEffectClass` | `app/client/eff_robj.h:25` | builder: effect.ini's EffectClass 'RObjEffect' (0xB92F6C), which the helper 0x6EA830 makes |
+| 2 | `position` | `app/client/eff_robj.h:30` | builder: parameter of Get_Closest_Position |
 | 2 | `RObj` | `app/client/eff_robj.h:36` | builder: the constructor's FAIL_IF '!RObj' |
 | 2 | `RObj` | `app/client/eff_robj.h:64` | builder: the destructor's G_ASSERT 'RObj->Get_Scene() == NULL' |
+| 2 | `position` | `app/client/eff_robj.h:75` | builder: parameter of Get_Closest_Position |
 | 2 | `track` | `app/client/eff_rs.cpp:41` | builder |
+| 2 | `position` | `app/client/eff_rs.h:25` | builder: parameter of Get_Closest_Position |
 | 2 | `RenderStateID` | `app/client/eff_rs.h:28` | builder: effect.ini's 'RenderStateID' |
 | 2 | `ActionType` | `app/client/eff_rs.h:29` | builder: effect.ini's 'ActionType' |
 | 2 | `spin` | `app/client/eff_seek.cpp:116` | builder: total angle over the effect's duration |
@@ -17869,6 +17841,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `angle` | `app/client/eff_seek.cpp:386` | builder |
 | 2 | `eff_seek.h` | `app/client/eff_seek.h:17` | d24: header name assumed from the client's eff_seek.cpp |
 | 2 | `eff_seek.h` | `app/client/eff_seek.h:23` | builder: the asserts' 'duration != INFINITE_DURATION' (EffectClass::Duration's -1; its own header is not known, eff_o.h compares with (unsigned)-1) |
+| 2 | `position` | `app/client/eff_seek.h:32` | builder: parameter of Get_Closest_Position |
 | 2 | `InvDuration` | `app/client/eff_seek.h:46` | what it holds |
 | 2 | `InvDuration` | `app/client/eff_seek.h:58` | what it holds |
 | 2 | `ChangeTime` | `app/client/eff_seek.h:74` | builder: the constructor's FAIL_IF 'ChangeTime < 100' |
@@ -28066,6 +28039,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Parse_Function` | `app/shared/boolpars.h:178` | describes what it does |
 | 2 | `Create_Constant` | `app/shared/boolpars.h:182` | describes what it does |
 | 2 | `Parse_Or_Unrolled` | `app/shared/boolpars.h:185` | describes what it does |
+| 2 | `owner` | `app/shared/callback_manager.h:27` | builder: parameter of CallInfo |
+| 2 | `time` | `app/shared/callback_manager.h:27` | builder: parameter of CallInfo |
+| 2 | `callback` | `app/shared/callback_manager.h:27` | builder: parameter of CallInfo |
 | 2 | `Iterator` | `app/shared/callback_manager.h:42` | the assert's variable 'iter' (its member is 'Iter') |
 | 2 | `data` | `app/shared/chat_edit_stream.cpp:9` | builder: parameter of ChatEditStream::ChatEditStream |
 | 2 | `ChatEditStream::Add_Block` | `app/shared/chat_edit_stream.cpp:92` | builder |
@@ -31342,7 +31318,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LineEffectClass` | `app/client/eff_line.h:25` | agree qwen+sonnet: effect.ini's EffectClass 'LineEffect', which the helper 0x6EAC50 makes |
 | 3 | `start_offset .. tiling_min_length 2 builder 3 agree qwen+sonnet` | `app/client/eff_line.h:28` | agree qwen+sonnet: effect.ini's keys / the base's |
 | 3 | `client .. cycle_time 1 neutral 3 agree qwen+sonnet` | `app/client/eff_line.h:28` | agree qwen+sonnet: effect.ini's keys / the base's |
-| 3 | `position` | `app/client/eff_line.h:30` | agree qwen+sonnet: the base's |
 | 3 | `Apply_Offsets` | `app/client/eff_line.h:37` | agree qwen+sonnet; was Unknown_6E5BB0: the client's FAIL_IF |
 | 3 | `StartOffset` | `app/client/eff_line.h:41` | agree qwen+sonnet: effect.ini's 'StartOffset' |
 | 3 | `EndOffset` | `app/client/eff_line.h:42` | agree qwen+sonnet: effect.ini's 'EndOffset' |
@@ -31379,7 +31354,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ParticleJetEffectClass` | `app/client/eff_particlejet.h:24` | agree qwen+sonnet: effect.ini's EffectClass 'ParticleJetEffect', which the helper 0x6EC950 makes |
 | 3 | `client .. cycle_time 1 neutral 3 agree qwen+sonnet` | `app/client/eff_particlejet.h:27` | agree qwen+sonnet: effect.ini's 'MinLifetime' / the base's, the helper's |
 | 3 | `min_lifetime` | `app/client/eff_particlejet.h:27` | agree: parameter of client .. cycle_time 1 neutral 3 agree qwen+sonnet |
-| 3 | `position` | `app/client/eff_particlejet.h:29` | agree qwen+sonnet: the base's |
 | 3 | `MaxLifetime` | `app/client/eff_particlejet.h:35` | agree qwen+sonnet; was Lifetime: ParticleEmitterClass::Get_Lifetime's |
 | 3 | `MinLifetime` | `app/client/eff_particlejet.h:36` | agree qwen+sonnet: effect.ini's 'MinLifetime' |
 | 3 | `PassEffectClass` | `app/client/eff_pass.h:32` | agree qwen+sonnet: effect.ini's EffectClass 'PassEffect' (0xB92E30's list), and the helper 0x6EB9B0's "for PassEffect %d" |
@@ -31388,7 +31362,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `start_time` | `app/client/eff_pass.h:35` | agree: parameter of PassEffectClass |
 | 3 | `duration` | `app/client/eff_pass.h:35` | agree: parameter of PassEffectClass |
 | 3 | `cycle_time` | `app/client/eff_pass.h:35` | agree: parameter of PassEffectClass |
-| 3 | `position` | `app/client/eff_pass.h:36` | agree qwen+sonnet: the base's |
 | 3 | `Set_Projection_Scale` | `app/client/eff_pass.h:41` | agree qwen+sonnet; was Unknown_6EDBB0: what it sets; stage: the FAIL_IF's |
 | 3 | `scale` | `app/client/eff_pass.h:41` | agree: parameter of Set_Projection_Scale |
 | 3 | `Set_Emitters_Invisible` | `app/client/eff_pass.h:42` | agree qwen+sonnet; was Unknown_6EECD0: ParticleEmitterClass::Set_Invisible's; robj: the FAIL_IF's |
@@ -31404,12 +31377,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `cycle_time` | `app/client/eff_robj.h:74` | agree: parameter of RObjLookAtEffectClass |
 | 3 | `RenderStateEffectClass` | `app/client/eff_rs.h:21` | agree qwen+sonnet: effect.ini's EffectClass 'RenderStateEffect' (0xB92EA0), which the helper 0x6EC7D0 makes |
 | 3 | `client .. cycle_time 1 neutral 3 agree qwen+sonnet` | `app/client/eff_rs.h:24` | agree qwen+sonnet: the base's; render_state .. action_time: effect.ini's RenderStateID, ActionType, ActionTime (ms) |
-| 3 | `position` | `app/client/eff_rs.h:25` | agree qwen+sonnet: the base's |
 | 3 | `ActionTime` | `app/client/eff_rs.h:30` | agree qwen+sonnet: effect.ini's 'ActionTime' |
 | 3 | `position` | `app/client/eff_seek.cpp:133` | agree qwen+sonnet |
 | 3 | `position` | `app/client/eff_seek.cpp:232` | agree qwen+sonnet |
 | 3 | `position` | `app/client/eff_seek.cpp:341` | agree qwen+sonnet |
-| 3 | `position` | `app/client/eff_seek.h:32` | agree qwen+sonnet: the base's |
 | 3 | `StraightSeekEffectClass` | `app/client/eff_seek.h:39` | agree qwen+sonnet: effect.ini's EffectClass 'StraightSeekEffect' (0xB92E30's fifth), which the helper 0x6EAFA0 makes |
 | 3 | `client .. robj 1 neutral 3 agree qwen+sonnet` | `app/client/eff_seek.h:42` | agree qwen+sonnet: the base's |
 | 3 | `SpiralSeekEffectClass` | `app/client/eff_seek.h:51` | agree qwen+sonnet: effect.ini's EffectClass 'SpiralSeekEffect', which the helper 0x6EB150 makes |
@@ -35962,7 +35933,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Find_Evaluator` | `app/shared/boolpars.h:184` | agree qwen+sonnet; was Get_Callback: describes what it does |
 | 3 | `Delete_When_Removed` | `app/shared/callback_manager.h:17` | agree qwen+sonnet: what it does |
 | 3 | `Execute` | `app/shared/callback_manager.h:18` | agree qwen+sonnet: what it does |
-| 3 | `CallbackEntry` | `app/shared/callback_manager.h:25` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Owner` | `app/shared/callback_manager.h:29` | agree qwen+sonnet: what it holds |
 | 3 | `Time` | `app/shared/callback_manager.h:30` | agree qwen+sonnet: what it holds |
 | 3 | `Callback` | `app/shared/callback_manager.h:31` | agree qwen+sonnet: what it holds |
@@ -36702,10 +36672,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 6 |
 | string | 333 |
 | thunk | 37 |
-| thunk A | 165 |
+| thunk A | 166 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2785 |
+| thunk confirmed | 2804 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
