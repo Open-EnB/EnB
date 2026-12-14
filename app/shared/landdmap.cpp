@@ -8,7 +8,7 @@
 #include "rinfo.h"
 #include "matrix3d.h"
 
-DisplacementMapLandClass *TheDisplacementMapLand;
+DisplacementMapLandClass *DisplacementMapLand;
 
 // NAME 1: unknown; a vertex shader constant with an empty destructor (the client's function-local static registers 0x4676B0
 // through atexit)
@@ -128,15 +128,15 @@ DisplacementMapLandClass::~DisplacementMapLandClass(void)
 
 void Unknown_466E70(HeightMapClass *field, float detail_u, float detail_v)
 {
-	TheDisplacementMapLand = new DisplacementMapLandClass(field, detail_u, detail_v);
+	DisplacementMapLand = new DisplacementMapLandClass(field, detail_u, detail_v);
 }
 
 void Unknown_466F10(void)
 {
-	if (TheDisplacementMapLand != NULL) {
-		delete TheDisplacementMapLand;
+	if (DisplacementMapLand != NULL) {
+		delete DisplacementMapLand;
 	}
-	TheDisplacementMapLand = NULL;
+	DisplacementMapLand = NULL;
 }
 
 void DisplacementMapLandClass::Unknown_466F40(CameraClass &camera, int lod, const Matrix4 &scale)

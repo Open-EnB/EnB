@@ -222,8 +222,8 @@ void LandClass::Render(RenderInfoClass &rinfo)
 	sea_quads.Reset_Active();
 	float extent_x = Field->Get_Spacing() * (float)(unsigned int)PatchSize;
 	float ys = Field->Get_YSpacing(); float extent_y = (float)(unsigned int)PatchSize * ys;
-	bool companion = TheDisplacementMapLand->Unknown11;
-	TheDisplacementMapLand->Render(rinfo);
+	bool companion = DisplacementMapLand->Unknown11;  // NAME 2 builder
+	DisplacementMapLand->Render(rinfo);
 	int level, i;
 	level = 0; do {
 		LandPatchClass **patch = Patches;
