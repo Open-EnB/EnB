@@ -306,7 +306,7 @@ void ClientClass::Connect(unsigned long ip, unsigned short port)
 
 
 // 0x728010 (the packet's id through the inline Get_Avatar_ID: the client's flag in dl, id in eax)
-unsigned ClientClass::Set_Avatar_ID(unsigned id)
+int ClientClass::Set_Avatar_ID(int id)
 {
 	unsigned old = AvatarID;
 	AvatarID = id;

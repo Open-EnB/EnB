@@ -2304,7 +2304,7 @@ void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (s
 }
 
 // 0x745730
-unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)	// NAME 2 builder [id 2]: ClientClass's slot
+int SpaceClientClass::Set_Avatar_ID(int id)	// NAME 5 thunk confirmed [id 2]: ClientClass's slot
 {
 	return(ClientClass::Set_Avatar_ID(id));
 }
