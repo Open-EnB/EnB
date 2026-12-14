@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5108 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5109 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5962 | 25 |
-| 2 | one namer's description of what it is or does | 14796 | 2917 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15992 | 4103 |
+| 3 | two models agree, and the name follows the conventions | 5961 | 25 |
+| 2 | one namer's description of what it is or does | 14810 | 2917 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4103 |
 
 ## For review (score 3 and below)
 
@@ -8931,7 +8931,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_00` | `app/client/ui_mesh.h:31` | untagged neutral name |
 | 1 | `name` | `app/client/ui_mesh.h:33` | neutral: parameter of Load_Model |
 | 1 | `count` | `app/client/ui_mesh.h:33` | neutral: parameter of Load_Model |
-| 1 | `name` | `app/client/ui_mesh.h:36` | neutral: parameter of Get_Sub_Object_By_Name |
 | 1 | `robj` | `app/client/ui_mesh.h:37` | neutral: parameter of Set_Emissive |
 | 1 | `r` | `app/client/ui_mesh.h:37` | neutral: parameter of Set_Emissive |
 | 1 | `g` | `app/client/ui_mesh.h:37` | neutral: parameter of Set_Emissive |
@@ -21494,6 +21493,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `gadget` | `app/client/ui_avatar_dialog.cpp:134` | builder: the back gadget it makes |
 | 2 | `sclient` | `app/client/ui_avatar_dialog.cpp:162` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/ui_avatar_dialog.cpp:197` | builder: the space client (As_Space_Client) |
+| 2 | `talk` | `app/client/ui_avatar_dialog.cpp:327` | builder |
 | 2 | `NUM_ANSWERS` | `app/client/ui_avatar_dialog.h:32` | builder: the FAIL_IFs' |
 | 2 | `client` | `app/client/ui_avatar_dialog.h:35` | builder: parameter of AvatarDialogInterface |
 | 2 | `Activate` | `app/client/ui_avatar_dialog.h:38` | d24: override of the NAME 5 virtual |
@@ -21895,7 +21895,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ComboboxTextGadget::Is_Over` | `app/client/ui_combobox.cpp:88` | d24 |
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:124` | builder |
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:155` | builder |
+| 2 | `drop` | `app/client/ui_combobox.cpp:234` | builder |
 | 2 | `row` | `app/client/ui_combobox.cpp:248` | builder |
+| 2 | `drop` | `app/client/ui_combobox.cpp:357` | builder |
 | 2 | `ui_combobox.h` | `app/client/ui_combobox.h:5` | d24: header name by convention (D24) from the client's ui_combobox.cpp |
 | 2 | `Is_Over` | `app/client/ui_combobox.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `Init` | `app/client/ui_combobox.h:33` | describes what it does |
@@ -21943,6 +21945,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/ui_cpit.cpp:284` | builder: the cockpit's main view |
 | 2 | `gadget` | `app/client/ui_cpit.cpp:296` | builder |
 | 2 | `sclient` | `app/client/ui_cpit.cpp:300` | builder: the space client (As_Space_Client) |
+| 2 | `object` | `app/client/ui_cpit.cpp:319` | builder |
+| 2 | `uv` | `app/client/ui_cpit.cpp:320` | builder |
 | 2 | `for` | `app/client/ui_cpit.cpp:408` | builder |
 | 2 | `option` | `app/client/ui_cpit.cpp:421` | builder |
 | 2 | `loading` | `app/client/ui_cpit.cpp:1071` | builder: the space client's LoadingView |
@@ -22548,7 +22552,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `track` | `app/client/ui_mesh.cpp:41` | builder: the track model made of the render-state list |
 | 2 | `UIMeshClass::~UIMeshClass` | `app/client/ui_mesh.cpp:61` | builder: the destructor (the model released through Load_Model) |
 | 2 | `proc` | `app/client/ui_mesh.cpp:197` | builder |
+| 2 | `robj` | `app/client/ui_mesh.cpp:445` | builder |
+| 2 | `robj` | `app/client/ui_mesh.cpp:460` | builder |
+| 2 | `robj` | `app/client/ui_mesh.cpp:471` | builder |
 | 2 | `Peek_Object` | `app/client/ui_mesh.h:34` | builder: the assert's |
+| 2 | `name` | `app/client/ui_mesh.h:36` | builder: parameter of Get_Sub_Object |
 | 2 | `anim_name` | `app/client/ui_mesh.h:40` | 0x5DCD20's FAIL_IF |
 | 2 | `Queue_Animation` | `app/client/ui_mesh.h:41` | builder; was Unknown_5B8EE0: Queue_Morph_Animation's by-name twin (tryname: no thunk slot); the last four in UIAnimProcessClass's constructor order |
 | 2 | `anim_name` | `app/client/ui_mesh.h:41` | builder: parameter of Queue_Animation |
@@ -23153,12 +23161,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `num` | `app/client/ui_scut.cpp:104` | builder: parameter of Set_Group |
 | 2 | `GroupRObj` | `app/client/ui_scut.cpp:106` | builder: the FAIL_IF's |
 | 2 | `Bar` | `app/client/ui_scut.cpp:282` | builder: the assert's 'a.Bar' |
+| 2 | `object` | `app/client/ui_scut.cpp:402` | builder |
 | 2 | `view` | `app/client/ui_scut.cpp:799` | builder |
 | 2 | `sclient` | `app/client/ui_scut.cpp:801` | builder: the client as its SpaceClientClass |
 | 2 | `mouse` | `app/client/ui_scut.cpp:803` | builder: the software mouse (the view's slot +0x44) |
 | 2 | `client` | `app/client/ui_scut.cpp:849` | builder |
 | 2 | `gadget` | `app/client/ui_scut.cpp:850` | builder |
 | 2 | `mouse` | `app/client/ui_scut.cpp:905` | builder: the software mouse (the view's slot +0x44) |
+| 2 | `object` | `app/client/ui_scut.cpp:972` | builder |
 | 2 | `NUM_GROUPS` | `app/client/ui_scut.h:19` | builder: the FAIL_IF's |
 | 2 | `FIRST_AVAIL` | `app/client/ui_scut.h:21` | builder: the assert's |
 | 2 | `CURRENT_GROUP` | `app/client/ui_scut.h:22` | builder: the assert's |
@@ -23500,6 +23510,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buttons_size` | `app/client/ui_talkt.cpp:84` | builder |
 | 2 | `answers_size` | `app/client/ui_talkt.cpp:84` | builder |
 | 2 | `button` | `app/client/ui_talkt.cpp:179` | builder |
+| 2 | `frame` | `app/client/ui_talkt.cpp:200` | builder |
+| 2 | `npc_line` | `app/client/ui_talkt.cpp:203` | builder |
+| 2 | `player_line` | `app/client/ui_talkt.cpp:229` | builder |
 | 2 | `sclient` | `app/client/ui_talkt.cpp:336` | builder |
 | 2 | `split` | `app/client/ui_talkt.cpp:780` | builder |
 | 2 | `response` | `app/client/ui_talkt.cpp:887` | builder |
@@ -33901,7 +33914,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `UIMeshClass` | `app/client/ui_mesh.h:28` | agree qwen+sonnet: what Create_Object passes / what 0x5B8850 does with it |
 | 3 | `client` | `app/client/ui_mesh.h:29` | agree qwen+sonnet: the assert's |
 | 3 | `Load_Model` | `app/client/ui_mesh.h:33` | agree qwen+sonnet; was Unknown_5B8850: neutral |
-| 3 | `Get_Sub_Object_By_Name` | `app/client/ui_mesh.h:36` | agree qwen+sonnet: RenderObjClass's, as ui_inv.cpp's strip template calls both models at 0x59EA30 / 0x59EDC0 (D239) / neutral |
 | 3 | `Queue_Morph_Animation` | `app/client/ui_mesh.h:42` | agree qwen+sonnet; was Unknown_5B8FF0: 0x5DCF00's FAIL_IF / neutral |
 | 3 | `Gadgets` | `app/client/ui_mesh.h:77` | agree qwen+sonnet: what it holds |
 | 3 | `AnimCombo` | `app/client/ui_mesh.h:78` | agree qwen+sonnet; was Unknown2C |
@@ -36789,7 +36801,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1056 |
+| thunk probable | 1057 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -37213,6 +37225,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_State` | `app/client/extrap.h:290` |
 | probable | `Get_Static_Shadow_Texture_Manager` | `app/shared/proj_man.h:158` |
 | probable | `Get_String` | `app/client/textgadg.h:61` |
+| probable | `Get_Sub_Object` | `app/client/ui_mesh.h:36` |
 | probable | `Get_Sub_Object` | `app/shared/rs_track.h:225` |
 | probable | `Get_Table` | `app/shared/lookup_table.h:56` |
 | probable | `Get_Target` | `app/shared/gclass.h:82` |
