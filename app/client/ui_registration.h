@@ -225,7 +225,7 @@ public:
 	void Unknown_5FAFF0(const char *text);
 	void Unknown_5FB030();
 	void Unknown_5FB0C0();
-	std::string Strip_Dashes(std::string str);  // 0x5FB330 (0x5FA900 calls it with ecx = this)  // NAME 5 thunk probable [str 1] ; was Unknown_5FB330
+	private: std::string Strip_Dashes(std::string str); public:  // 0x5FB330 (0x5FA900 calls it with ecx = this; private: ?Strip_Dashes@RegistrationInterface@@AAE...)  // NAME 5 thunk probable [str 1] ; was Unknown_5FB330
 	private: std::string Strip_Spaces(std::string str); public:	// NAME 5 thunk probable [str 1] ; was Unknown_5FB540
 	bool Unknown_5FB750(const char *test);
 	void Unknown_5FB890();
