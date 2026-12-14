@@ -1,0 +1,235 @@
+{
+ "base": "40abb1fb95416dc4e4e5edae4d0887b89ceeb608",
+ "base_sha256": "2deafdde63277c2d149d7fb6c639d9aa02217c93fe1dd10fc96169954456ea25",
+ "file": "ww3d2/ww3d.cpp",
+ "address": "0x9182C0",
+ "symbol": "WW3D::Make_Screen_Shot",
+ "method": "VC6 SP4, ww3d2 release flags (/O2 /Ob2 /Z7). Hashes are SHA256. Raw code excludes terminal padding, masked code also clears relocated fields. Row counts use explain.py normalization. Full byte comparison masks relocations only.",
+ "replay": "Read this file at base as Latin1 with LF. Each standalone patch contains [i, j, replacement] edits applied last to first to the list of lines with endings, 0-based, j exclusive. Verify the joined source hash before compilation.",
+ "inputs": {
+  "serial": {
+   "source_sha256": "2deafdde63277c2d149d7fb6c639d9aa02217c93fe1dd10fc96169954456ea25",
+   "object_sha256": "df8f81d80c8e920c10306890bb88ec8859843f5f5ec6c62b61e3fc934e4c6978",
+   "member_group": "g00",
+   "kind": "unchanged control",
+   "patch": []
+  },
+  "parallel": {
+   "source_sha256": "2deafdde63277c2d149d7fb6c639d9aa02217c93fe1dd10fc96169954456ea25",
+   "object_sha256": "27032de8ab71e93e1670e1f589bb9fb4a94d3829258c357c0ee743ecb04fe1fe",
+   "member_group": "g00",
+   "kind": "repeat control",
+   "patch": []
+  },
+  "both": {
+   "source_sha256": "0bccde94c9983fe6af5a2da7478d4169a366934f861a0b1a282183ff98953e8e",
+   "object_sha256": "606e3de353e681c641c03f6f7e21d2e930e9f077999cf1f2e09b1fd52ed45a2a",
+   "member_group": "g01",
+   "kind": "combined",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ]
+   ]
+  },
+  "shot": {
+   "source_sha256": "f49f426e8f8aef1ef15049a53e58b12a6100ab90023054aa368f830abd4f00df",
+   "object_sha256": "0918d6534cf9e919968c9731ea907692f83836d5257e82f89a8f392b530ba692",
+   "member_group": "g01",
+   "kind": "isolated screenshot",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ]
+   ]
+  },
+  "movie": {
+   "source_sha256": "423faa2ace91414d0c19f855e30c16653f345d1d7153405b62f7f7497152a65b",
+   "object_sha256": "18651e23161f67fcd993a4e98f4682eb72a2fd0dd65378d181de5b392ad56f64",
+   "member_group": "g00",
+   "kind": "isolated movie",
+   "patch": [
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ]
+   ]
+  },
+  "final": {
+   "source_sha256": "66d487f367e281feac3c8c1c3b024123a05d07ae8198b4fffa6d0255e120c7c3",
+   "object_sha256": "d92a409056fdf8eb9d6927c1d78c6a690b2b6f0d26492bfc122bc437a1c1b9b7",
+   "member_group": "g01",
+   "kind": "combined with first notes",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     2079,
+     2080,
+     "//       One offset for both axes follows the client's reuse of eax for left and top at 0x918403 and 0x918411.\n"
+    ],
+    [
+     2082,
+     2084,
+     "//       LockRect, then width / height from the moved rectangle). At 0x918B68 and 0x918B76 the client reuses eax\n//       for left and top, as in Make_Screen_Shot. Both use the same offset local for the two axes.\n"
+    ]
+   ]
+  },
+  "candidate": {
+   "source_sha256": "75a4ffc644d08636809b7a91a3e97c071fbc9c5d9813b8b78fd9212f650be9c9",
+   "object_sha256": "a64116348593aebb92240888893adedf38071bd814f7543a6a8e97c947890812",
+   "member_group": "g01",
+   "kind": "combined with final notes",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     2079,
+     2084,
+     "//       One offset for both axes follows the client's reuse of eax for left and top at 0x918403 and 0x918411.\n// EnB: WW3D::Update_Movie_Capture (line 1570 at the freeze): E&B (0x918B20) moves the window rectangle to the\n//       origin after GetWindowRect and reads its width and height again after LockRect. As in Make_Screen_Shot,\n//       one offset for both axes follows the client's reuse of eax for left and top at 0x918B68 and 0x918B76.\n"
+    ]
+   ]
+  }
+ },
+ "code_groups": {
+  "g00": {
+   "raw_sha256": "99c596ac02bbaf4a7ab4d788977c29e869e14048797cbb7d0513eb11419eafa2",
+   "masked_sha256": "99c596ac02bbaf4a7ab4d788977c29e869e14048797cbb7d0513eb11419eafa2",
+   "bytes": 1380,
+   "masked_rows": 5,
+   "raw_rows": 6,
+   "exact": false
+  },
+  "g01": {
+   "raw_sha256": "a6ee59e11765b7c939c8f44b7db34ebc27e3714767978a2d1a1d254640c5a1b5",
+   "masked_sha256": "a6ee59e11765b7c939c8f44b7db34ebc27e3714767978a2d1a1d254640c5a1b5",
+   "bytes": 1380,
+   "masked_rows": 0,
+   "raw_rows": 0,
+   "exact": true
+  }
+ },
+ "counts": {
+  "standalone": 7,
+  "standalone_successful": 7,
+  "standalone_distinct_sources": 6,
+  "unchanged_controls_including_repeat": 2,
+  "isolated_other_function_control": 1,
+  "isolated_target": 1,
+  "combined": 1,
+  "combined_notes_only": 2,
+  "distinct_changed_member_bodies": 1,
+  "raw_groups": 2,
+  "masked_groups": 2,
+  "guard_failures": 0,
+  "launch_failures": 0,
+  "untested_proposals": 0
+ },
+ "result": "Direct transfer from the shared2 movie-capture trial reproves the 1,380-byte screenshot function in isolation and together. Save left, zero it, subtract it from right, then reuse the same local for top and bottom. The 0x918B20 record covers the diagnostic copies."
+}
