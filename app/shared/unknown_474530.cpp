@@ -293,7 +293,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 			}
 		}
 		DX8Wrapper::Set_Index_Buffer(ib, 0);
-		Matrix4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);	// NAME 2 builder: a named local (the client keeps it in a slot of its own, apart from the patch transform's Transpose result)
+		Matrix4x4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);	// NAME 2 builder: a named local (the client keeps it in a slot of its own, apart from the patch transform's Transpose result)
 		for (i = 0; i < SeaCount; i++) {
 			DynamicVBAccessClass vb(BUFFER_TYPE_DYNAMIC_DX8, 0x252, (unsigned short)sea_quads.Count());
 			{

@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -107,7 +107,7 @@ void Convert_Westwood_Matrix(const Matrix3D & wtm,srMatrix4 * set_sr_tm);
 void Convert_Westwood_Matrix(const Matrix3D & wtm,srMatrix4d * set_sr_tm);
 void Convert_Westwood_Matrix(const Matrix3D & wtm,srMatrix4x3 * set_sr_tm);
 void Convert_Westwood_Matrix(const Matrix3D & wtm,srMatrix3 * set_sr_tm,srVector3 * set_sr_translation);
-void Convert_Westwood_Matrix(const Matrix4 & wtm,srMatrix4 * set_sr_tm);
+void Convert_Westwood_Matrix(const Matrix4x4 & wtm,srMatrix4 * set_sr_tm);
 
 void Convert_Surrender_Matrix(const srMatrix4 & srtm,Matrix3D * set_w3d_tm);
 void Convert_Surrender_Matrix(const srMatrix4x3 & srtm,Matrix3D * set_w3d_tm);
@@ -207,3 +207,8 @@ public:
 };
 
 #endif
+
+// Earth & Beyond client (reconstruction): changes to Generals's sr_util.h
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

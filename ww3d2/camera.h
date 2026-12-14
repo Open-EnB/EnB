@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -90,7 +90,7 @@ public:
 ** they are render objects is so that they can be inserted onto the bone of 
 ** some animation and move with the animation...
 **
-** For all of the projection functions (Matrix4, ProjectorClass (used by 
+** For all of the projection functions (Matrix4x4, ProjectorClass (used by 
 ** decals and texture projections), and CameraClass) I followed the OpenGL 
 ** convention of passing positive distances for your clip planes even though 
 ** in a right-handed coordinate system your z values are negative after 
@@ -172,10 +172,10 @@ public:
 	float								Get_Aspect_Ratio(void) const;
 
 	// Access to the projection matrices for this camera
-	void								Get_Projection_Matrix(Matrix4 * set_tm);
-	void								Get_D3D_Projection_Matrix(Matrix4 * set_tm);
+	void								Get_Projection_Matrix(Matrix4x4 * set_tm);
+	void								Get_D3D_Projection_Matrix(Matrix4x4 * set_tm);
 	void								Get_View_Matrix(Matrix3D * set_tm);
-	const Matrix4 &				Get_Projection_Matrix(void);
+	const Matrix4x4 &				Get_Projection_Matrix(void);
 	const Matrix3D &				Get_View_Matrix(void);
 
 	// Projecting and Un-Projecting a point
@@ -244,7 +244,7 @@ protected:
 	mutable FrustumClass			Frustum;							// world-space frustum and clip planes
 	mutable FrustumClass			ViewSpaceFrustum;				// view-space frustum and clip planes
 	mutable OBBoxClass			NearClipBBox;					// obbox which bounds the near clip plane
-	mutable Matrix4				ProjectionTransform;
+	mutable Matrix4x4				ProjectionTransform;
 	mutable Matrix3D				CameraInvTransform;
 };
 
@@ -447,3 +447,8 @@ inline const Vector3 * CameraClass::Get_View_Space_Frustum_Corners(void) const
 
 
 #endif
+
+// Earth & Beyond client (reconstruction): changes to Renegade's camera.h
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

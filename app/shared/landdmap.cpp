@@ -139,7 +139,7 @@ void Unknown_466F10(void)
 	DisplacementMapLand = NULL;
 }
 
-void DisplacementMapLandClass::Unknown_466F40(CameraClass &camera, int lod, const Matrix4 &scale)
+void DisplacementMapLandClass::Unknown_466F40(CameraClass &camera, int lod, const Matrix4x4 &scale)
 {
 }
 

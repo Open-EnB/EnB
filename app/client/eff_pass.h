@@ -44,7 +44,7 @@ public:
 	RefCountPtr<MaterialPassClass> Pass;				// +0xD8  // NAME 2: what it holds
 	Vector2 Scale[2];									// +0xDC (per stage: effect.ini's Projection<n>WorldScale, or the inverse box or cylinder scale)  // NAME 2: what it holds
 	RefCountPtr<CompositeMatrixMapperClass> Mapper[2];	// +0xEC (per stage, made when the projection is present)  // NAME 2: what it holds
-	Matrix4 Projection[2];								// +0xF4 (per stage: the orthographic projection)  // NAME 2: what it holds
+	Matrix4x4 Projection[2];								// +0xF4 (per stage: the orthographic projection)  // NAME 2: what it holds
 };
 
 #endif // EFF_PASS_H

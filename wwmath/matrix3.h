@@ -70,7 +70,7 @@
 
 
 class Matrix3D;
-class Matrix4;
+class Matrix4x4;
 class Quaternion;
 
 class Matrix3
@@ -86,7 +86,7 @@ public:
 	WWINLINE explicit Matrix3(bool identity);
 	WWINLINE explicit Matrix3(const Vector3 & v0, const Vector3 & v1, const Vector3 & v2);
 	explicit Matrix3(const Matrix3D & m);
-	explicit Matrix3(const Matrix4 & m);
+	explicit Matrix3(const Matrix4x4 & m);
 	WWINLINE explicit Matrix3(
 		float m11,float m12,float m13,
 		float m21,float m22,float m23,
@@ -100,7 +100,7 @@ public:
 	** 'Set' functions
 	*/
 	void Set(const Matrix3D & m);
-	void Set(const Matrix4 & m);
+	void Set(const Matrix4x4 & m);
 	WWINLINE void Set(const Vector3 & v0, const Vector3 & v1, const Vector3 & v2);
 	WWINLINE void Set(
 		float m11,float m12,float m13,
@@ -129,7 +129,7 @@ public:
 	*/
 	WWINLINE Matrix3 & operator = (const Matrix3 & m);
 	Matrix3 & operator = (const Matrix3D & m);
-	Matrix3 & operator = (const Matrix4 & m);
+	Matrix3 & operator = (const Matrix4x4 & m);
 
 	WWINLINE Matrix3 & operator += (const Matrix3 & m);
 	WWINLINE Matrix3 & operator -= (const Matrix3 & m);
@@ -1035,3 +1035,6 @@ typedef Matrix3 Matrix3x3;
 // Earth & Beyond client (reconstruction): changes to Renegade's matrix3.h (frozen 2026-11-07 from importer.py)
 // EnB: Line 1029 at the freeze: Matrix3x3 (Zero Hour's name for Matrix3) as an alias, for the Zero Hour code imported
 //       beside Renegade's WWMath
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
