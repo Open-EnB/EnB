@@ -117,7 +117,8 @@ def out_dir():
 
 
 def source_stamp():
-    return sha256(open(SRC, 'rb').read() + open(DEF, 'rb').read())
+    # line endings aside (git may check the files out either way)
+    return sha256((open(SRC, 'rb').read() + open(DEF, 'rb').read()).replace(b'\r\n', b'\n'))
 
 
 def check(d=None):
@@ -141,14 +142,14 @@ def build(d=None):
         raise SystemExit('mkenbcrt: the exact link\'s LINK.EXE is made on the workstation only (ENB_VC6_LOCAL=1)')
     d = d or out_dir()
     names = msvcrt_imports(installed_link())
-    if open(DEF, newline='').read() != def_text(names):
+    if open(DEF, newline='').read().replace('\r\n', '\n') != def_text(names).replace('\r\n', '\n'):
         raise SystemExit('mkenbcrt: tools/vc6/enbcrt.def does not match LINK.EXE\'s MSVCRT.dll imports (mkenbcrt.py def)')
     with vc6.vm_lock():
         b = os.path.join(d, 'build')
         shutil.rmtree(b, ignore_errors=True)
         os.makedirs(b)
         shutil.copy(SRC, b)
-        shutil.copy(DEF, b)
+        open(os.path.join(b, 'enbcrt.def'), 'w', newline='').write(def_text(names))
         # an import library naming exactly the forwarded names in msvcrt.dll: VC6's LINK accepts a forwarder only
         # for a name some library on the line defines (VC98's msvcrt.lib lacks _osver)
         open(os.path.join(b, 'msvcrt_fw.def'), 'w', newline='').write(

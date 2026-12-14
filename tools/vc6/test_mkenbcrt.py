@@ -54,7 +54,8 @@ class InstalledLinkTests(unittest.TestCase):
     def test_def_matches_link_imports(self):
         names = mkenbcrt.msvcrt_imports(installed())
         self.assertIn('qsort', names)
-        self.assertEqual(open(mkenbcrt.DEF, newline='').read(), mkenbcrt.def_text(names))
+        self.assertEqual(open(mkenbcrt.DEF, newline='').read().replace('\r\n', '\n'),
+                         mkenbcrt.def_text(names).replace('\r\n', '\n'))
 
 
 def built():
