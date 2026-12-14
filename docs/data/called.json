@@ -684,12 +684,6 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
-"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
-"0x981D20"
-],
-"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
-"0x981DA0"
-],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -948,12 +942,6 @@
 "?Get_Bounding_Sphere@MeshGeometryClass@@QAEXPAVSphereClass@@@Z": [
 "0x92A8E0"
 ],
-"?Get_Category_Count@WWMemoryLogClass@@SAHXZ": [
-"0x9ED6E0"
-],
-"?Get_Category_Name@WWMemoryLogClass@@SAPBDH@Z": [
-"0x9ED6F0"
-],
 "?Get_Clip_Planes@CameraClass@@QBEXAAM0@Z": [
 "0x945950"
 ],
@@ -962,9 +950,6 @@
 ],
 "?Get_Culling_System@CullableClass@@QBEPAVCullSystemClass@@XZ": [
 "0x8C8E60"
-],
-"?Get_Current_Allocated_Memory@WWMemoryLogClass@@SAHH@Z": [
-"0x9ED700"
 ],
 "?Get_DX8_Polygons@Debug_Statistics@@YAHXZ": [
 "0x993330"
@@ -1007,9 +992,6 @@
 ],
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
-],
-"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
-"0x926E60"
 ],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
@@ -1124,30 +1106,6 @@
 ],
 "?Get_Time_Since_Reset@WWProfileManager@@SAMXZ": [
 "0x9EAD70"
-],
-"?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94C390",
-"0x94F000",
-"0x950DF0"
-],
-"?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
-"0x94F000",
-"0x950DF0"
-],
-"?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DAD20"
-],
-"?Get_Total_Allocation_Count@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DAD60"
-],
-"?Get_Total_Buffer_Count@IndexBufferClass@@SAIXZ": [
-"0x94EFE0"
-],
-"?Get_Total_Buffer_Count@VertexBufferClass@@SAIXZ": [
-"0x950DD0"
-],
-"?Get_Total_Heap_Size@FastAllocatorGeneral@@QAEIXZ": [
-"0x9DACE0"
 ],
 "?Get_UV_Offset_Rate@SegmentedLineClass@@QAE?AVVector2@@XZ": [
 "0x969200"
@@ -1587,9 +1545,6 @@
 "?Reset_Colors@ParticleBufferClass@@QAEXAAU?$ParticlePropertyStruct@VVector3@@@@@Z": [
 "0x95EF40"
 ],
-"?Reset_Counters@WWMemoryLogClass@@SAXXZ": [
-"0x9EDEF0"
-],
 "?Reset_Current_Static_Sort_Lists_To_Default@WW3D@@SAXXZ": [
 "0x919080"
 ],
@@ -2013,12 +1968,6 @@
 "?Unknown_8B4560@@YA_K_K@Z": [
 "0x8B4560"
 ],
-"?Unknown_Get_Textures_Applied_Last_Frame@TextureBaseClass@@SAIXZ": [
-"0x94B910"
-],
-"?Unknown_Reset_Statistics@FastAllocatorGeneral@@QAEXXZ": [
-"0x9DADA0"
-],
 "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
 "0x9179D0"
 ],
@@ -2072,19 +2021,6 @@
 ],
 "?_Get_DX8_Back_Buffer@DX8Wrapper@@SAPAVSurfaceClass@@I@Z": [
 "0x926720"
-],
-"?_Get_Total_Locked_Surface_Count@TextureBaseClass@@SAHXZ": [
-"0x94C980"
-],
-"?_Get_Total_Locked_Surface_Size@TextureBaseClass@@SAHXZ": [
-"0x94C280"
-],
-"?_Get_Total_Texture_Count@TextureBaseClass@@SAHXZ": [
-"0x94C7B0"
-],
-"?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390",
-"0x94F000"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2908,7 +2844,7 @@
 "data:?Actions@ActionIconClass@@2V?$VectorClass@PAVActionIconClass@@@@A": [
 "0xBE6000"
 ],
-"data:?ActiveIterators@CallbackManager@@2V?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@A": [
+"data:?ActiveIterators@CallbackManager@@2V?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@A": [
 "0xBE34E0"
 ],
 "data:?Allocator@?$AutoPoolClass@VCompoundRecordClass@@$0IA@@@0V?$ObjectPoolClass@VCompoundRecordClass@@$0IA@@@A": [
@@ -2971,6 +2907,9 @@
 "data:?ChatChannelTable@@3PAUChatChannelStruct@@A": [
 "0xB7C530"
 ],
+"data:?ClientRandom@@3VRandom2Class@@A": [
+"0xBDADC8"
+],
 "data:?Converter@@3PAVConvertClass@@A": [
 "0xBE64A4"
 ],
@@ -3012,6 +2951,9 @@
 ],
 "data:?DeltaUnknownGlobal@@3HA": [
 "0xBE3A78"
+],
+"data:?DisplacementMapLand@@3PAVDisplacementMapLandClass@@A": [
+"0xBDC0D8"
 ],
 "data:?Display_Window@@3HA": [
 "0xBDADB8"
@@ -3070,13 +3012,16 @@
 "data:?GlobalErrorStrings@@3PAPADA": [
 "0xBB25F0"
 ],
+"data:?GlobalRandom@@3VRandomClass@@A": [
+"0xBDBB84"
+],
 "data:?Glow_Colors@CharacterViewClass@@2PAVVector3@@A": [
 "0xBE6018"
 ],
 "data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
 "0xBE70E8"
 ],
-"data:?Handlers@MessageHandlerListClass@@2V?$SList@UMessageHandlerStruct@@@@A": [
+"data:?Handlers@MessageHandlerListClass@@2V?$SList@UMessageHandlerData@@@@A": [
 "0xBDAAD8"
 ],
 "data:?HasCMOVSupport@CPUDetectClass@@0_NA": [
@@ -3298,6 +3243,9 @@
 "data:?SortCountdown@BandwidthAccountingClass@@2HA": [
 "0xBB13EC"
 ],
+"data:?StartupTickCount@@3KA": [
+"0xBDBE4C"
+],
 "data:?State_Blend_Time@@3IA": [
 "0xBE71D4"
 ],
@@ -3325,10 +3273,7 @@
 "data:?TheDX8MeshRenderer@@3VDX8MeshRendererClass@@A": [
 "0xC07630"
 ],
-"data:?TheDisplacementMapLand@@3PAVDisplacementMapLandClass@@A": [
-"0xBDC0D8"
-],
-"data:?TheFontManager@@3PAVFontManagerClass@@A": [
+"data:?TheFontManager@@3PAVFontManager@@A": [
 "0xBE67C4"
 ],
 "data:?TheFontSoundManager@@3PAVUnknown_6BCFB0Class@@A": [
@@ -3342,9 +3287,6 @@
 ],
 "data:?ThePersonalityManager@@3PAVPersonalityManagerClass@@A": [
 "0xBE856C"
-],
-"data:?TheRandom@@3VRandomClass@@A": [
-"0xBDBB84"
 ],
 "data:?TheRecordCodec@@3VRecordCodecClass@@A": [
 "0xBE3AB4"
@@ -3403,52 +3345,52 @@
 "data:?UnknownGlobal@?$DeltaDerivedItemArrayClass@VDeltaBuffElementContainer@@@@2HA": [
 "0xC416A4"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaAttachmentClass@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaAttachmentClass@@@@2HA": [
 "0xC41580"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaBuffContainer@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaBuffContainer@@@@2HA": [
 "0xC41570"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaBuffElementContainer@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaBuffElementContainer@@@@2HA": [
 "0xC41694"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaEquipItemClass@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaEquipItemClass@@@@2HA": [
 "0xC415A4"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaFaction@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaFaction@@@@2HA": [
 "0xC415F8"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaGroupMember@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaGroupMember@@@@2HA": [
 "0xC41644"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaItemContainer@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaItemContainer@@@@2HA": [
 "0xC41624"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaMission@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaMission@@@@2HA": [
 "0xC415FC"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaMissionStage@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaMissionStage@@@@2HA": [
 "0xC415E8"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaPrimaryCategoryClass@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaPrimaryCategoryClass@@@@2HA": [
 "0xC4162C"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaSkill@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaSkill@@@@2HA": [
 "0xC41658"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaSkillAbility@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaSkillAbility@@@@2HA": [
 "0xC41668"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaString@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VDeltaString@@@@2HA": [
 "0xC415C8"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VItemCategoryData@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VItemCategoryData@@@@2HA": [
 "0xC41620"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VItemSubcategoryData@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VItemSubcategoryData@@@@2HA": [
 "0xC4160C"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VKnownFormulaData@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemVector@VKnownFormulaData@@@@2HA": [
 "0xC41628"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@H@@2HA": [
@@ -3458,6 +3400,7 @@
 "0xC4163C"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@M@@2HA": [
+"0xC4166C",
 "0xC416AC",
 "0xC416F0"
 ],
@@ -3468,7 +3411,8 @@
 "0xC41588"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@2HA": [
-"0xC4166C"
+"0xC4166C",
+"0xC41670"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@VDurationClass@@@@2HA": [
 "0xBE3AA4"
@@ -3477,12 +3421,14 @@
 "0xC41590"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@2HA": [
-"0xC41678"
+"0xC41678",
+"0xC416AC"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4FormationState@@@@2HA": [
 "0xC41654"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@2HA": [
+"0xC41688",
 "0xC4168C"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4GuildRankType@@@@2HA": [
@@ -3495,6 +3441,7 @@
 "0xC415A8"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4ItemStateEnum@@@@2HA": [
+"0xC4168C",
 "0xC41690"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@2HA": [
@@ -3510,18 +3457,22 @@
 "0xC41630"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4ProfessionType@@@@2HA": [
-"0xC41674"
+"0xC41674",
+"0xC41690"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4RaceType@@@@2HA": [
-"0xC41670"
+"0xC41670",
+"0xC416F0"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@2HA": [
+"0xC41678",
 "0xC41688"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@2HA": [
 "0xC41564"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@_N@@2HA": [
+"0xC41674",
 "0xC416AC",
 "0xC416F0"
 ],
@@ -3636,14 +3587,8 @@
 "data:?Unknown_BDAA78@@3PAVInputUnknownBDAA78Class@@A": [
 "0xBDAA78"
 ],
-"data:?Unknown_BDADC8@@3VRandom2Class@@A": [
-"0xBDADC8"
-],
 "data:?Unknown_BDB1B8@@3VRandom3Class@@A": [
 "0xBDB1B8"
-],
-"data:?Unknown_BDBE4C@@3KA": [
-"0xBDBE4C"
 ],
 "data:?Unknown_BE34D0@@3_NA": [
 "0xBE34D0"
@@ -4115,9 +4060,6 @@
 ],
 "data:__real@4@3fe995217d0000000000": [
 "0xAED02C"
-],
-"data:__real@4@3feb8000000000000000": [
-"0xAEEDD0"
 ],
 "data:__real@4@3feb8637bd0000000000": [
 "0xAE7928"
