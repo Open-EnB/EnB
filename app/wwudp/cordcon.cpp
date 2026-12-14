@@ -701,7 +701,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::examinePacket");
-	if (datalen > 500 || datalen < 14) {
+	if (datalen > CORD_MAX_PACKET || datalen < 14) {
 		return false;
 	}
 	CordHeader *hdr = (CordHeader *)data;
