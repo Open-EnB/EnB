@@ -1911,8 +1911,8 @@ void ShipCustomizeInterface::Randomize()
 {
 	switch (Page) {
 		case 0:
-			Desc.Hull_Style = TheRandom(0, 2);
-			Desc.Wing_Style = TheRandom(0, 2);
+			Desc.Hull_Style = GlobalRandom(0, 2);
+			Desc.Wing_Style = GlobalRandom(0, 2);
 			Unknown_621790(CharacterView->EnvironmentMapManager, Unknown264, DecalLibrary);
 			if (ShipPreview->Unknown054.Peek() == NULL) {
 				ShipPreview->Unknown_7C(HullModel);
@@ -1928,15 +1928,15 @@ void ShipCustomizeInterface::Randomize()
 			int setting = SelectedSetting;
 			for (int s = 0; s < 2; s++) {
 				SelectedSetting = s;
-				int metal_or_paint = TheRandom(0, 1);
-				int matte = TheRandom(0, 1);
-				int metal = TheRandom(0, 2);
+				int metal_or_paint = GlobalRandom(0, 1);  // NAME 2 builder
+				int matte = GlobalRandom(0, 1);  // NAME 2 builder
+				int metal = GlobalRandom(0, 2);  // NAME 2 builder
 				Vector2 uv;	// NAME 3 agree qwen+sonnet
 
 				Vector3 color;	// NAME 3 agree qwen+sonnet
 				if (metal_or_paint == 0) {
-					uv.X = (float)TheRandom(0, 100) * 0.01f;
-					uv.Y = (float)TheRandom(0, 100) * 0.01f;
+					uv.X = (float)GlobalRandom(0, 100) * 0.01f;
+					uv.Y = (float)GlobalRandom(0, 100) * 0.01f;
 					RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, &color);	// NAME 2 builder
 				}
 				for (int p = 0; p < 4; p++) {
@@ -1962,7 +1962,7 @@ void ShipCustomizeInterface::Randomize()
 		case 2:
 		{
 			int count = DecalLibrary->TextureArray.size();
-			Unknown264 = TheRandom(1, count);
+			Unknown264 = GlobalRandom(1, count);
 			count = DecalLibrary->TextureArray.size();
 			if (Unknown264 < count - 10) {
 				Unknown260 = Unknown264;
@@ -1978,7 +1978,7 @@ void ShipCustomizeInterface::Randomize()
 		case 3:
 		{
 			Vector2 *position = &Desc.Unknown3C;
-			position->X = (float)TheRandom(0, 100) * 0.01f; position->Y = (float)TheRandom(0, 100) * 0.01f;
+			position->X = (float)GlobalRandom(0, 100) * 0.01f; position->Y = (float)GlobalRandom(0, 100) * 0.01f;
 			Vector3 color;	// NAME 3 agree qwen+sonnet
 			RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);	// NAME 2 builder
 			Set_Current_Color(color);

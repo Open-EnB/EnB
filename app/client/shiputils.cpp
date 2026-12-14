@@ -574,7 +574,7 @@ void Set_Engine_Glow(RenderObjClass *robj, bool on)	// NAME 3 agree qwen+sonnet:
 #include "eff_o.h"
 #include "sclient.h"
 #include "client.h"
-#include "..\main\unknown_4441e0.h"	// Unknown_BDADC8
+#include "..\main\unknown_4441e0.h"	// ClientRandom
 enum { DAMAGE_NO_CHANGE = 0 };	// NAME 2: a level of 0 leaves the bone as it is (scriptedmovie.cpp's DAMAGE_PARTICLES_NO_CHANGE); 1 only clears it
 int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned object_id);	// 0x812210, defined after 0x8117D0 (the client's order)
 static inline void Remove_Damage_Objects(RenderObjClass *robj, int bone)	// NAME 2 [all]: what it does: a bone's 'd4m' / 'mobdam' objects taken off (inline in 0x810CF0 and 0x8117D0, twice each)
@@ -711,7 +711,7 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 					break;
 				}
 				case 3:
-					if (Unknown_BDADC8(0, 1)) {
+					if (ClientRandom(0, 1)) {
 						RefCountPtr<RenderObjClass> damage = Create_Get(AssetManager->Create_Render_Obj("d4m01_01"));
 						if (damage) {
 							robj->Add_Sub_Object_To_Bone(damage.Peek(), i);
@@ -721,7 +721,7 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 						if (damage) {
 							RefCountPtr<HAnimClass> anim = Create_Get(AssetManager->Get_HAnim("dam01_02a.dam01_02a-1"));
 							if (anim) {
-								float frame = (float)Unknown_BDADC8(0, anim->Get_Num_Frames() - 1);
+								float frame = (float)ClientRandom(0, anim->Get_Num_Frames() - 1);  // NAME 2 builder
 								damage->Set_Animation(anim.Peek(), frame, RenderObjClass::ANIM_MODE_LOOP);
 							}
 							robj->Add_Sub_Object_To_Bone(damage.Peek(), i);
@@ -734,7 +734,7 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 					if (damage) {
 						RefCountPtr<HAnimClass> anim = Create_Get(AssetManager->Get_HAnim("dam01_01a.dam01_01a-1"));
 						if (anim) {
-							float frame = (float)Unknown_BDADC8(0, anim->Get_Num_Frames() - 1);
+							float frame = (float)ClientRandom(0, anim->Get_Num_Frames() - 1);  // NAME 2 builder
 							damage->Set_Animation(anim.Peek(), frame, RenderObjClass::ANIM_MODE_LOOP);
 						}
 						robj->Add_Sub_Object_To_Bone(damage.Peek(), i);

@@ -371,11 +371,11 @@ void AmbientSoundManagerClass::Play_Ambient_Sounds(int channel, int fade_out, in
 	}
 	for (std::vector<RandomSoundStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {
 		RandomSoundStruct *sound = *random;
-		sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
+		sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 	}
 	for (std::vector<RandomSound3DStruct *>::iterator random3d = RandomSounds3D[CurrentChannel].begin(); random3d != RandomSounds3D[CurrentChannel].end(); random3d++) {
 		RandomSound3DStruct *sound = *random3d;
-		sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
+		sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 	}
 }
 
@@ -422,7 +422,7 @@ void AmbientSoundManagerClass::Update(unsigned time, const Matrix3D &tm)
 				AudibleSoundClass *playing = SoundLibrary::Play_3D_Sound(sound->Name.c_str(), tm, 1, 1.0f);
 				PlayingSounds.push_back(playing);
 			}
-			sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
+			sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 		}
 	}
 
@@ -438,7 +438,7 @@ void AmbientSoundManagerClass::Update(unsigned time, const Matrix3D &tm)
 
 			FAIL_IF(sound->RenderObj == NULL) return;
 			Sound3DClass *playing = SoundLibrary::Play_3D_Sound(sound->Name.c_str(), sound->RenderObj->Get_Bone_Transform(sound->BoneIndex), 1, 1.0f);
-			sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
+			sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 			PlayingSounds.push_back(playing);
 		}
 	}
@@ -463,7 +463,7 @@ void AmbientSoundManagerClass::Update(int time)
 				playing->Set_Pan(WWMath::Random_Float(sound->MinPan, sound->MaxPan));
 				PlayingSounds.push_back(playing);
 			}
-			sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
+			sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 		}
 	}
 }

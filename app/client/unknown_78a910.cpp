@@ -14,7 +14,7 @@
 #include "matrix3d.h"
 #include "random.h"
 #include <hash_map.h>	// its __stl_prime_list copy, the client's 0xB04764 before AvatarAmbientClass's vtables (which hash_map header: interim)
-#include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84
+#include "..\main\unknown_4441e0.h"	// GlobalRandom 0xBDBB84
 
 static const char *Unknown_B9D55C[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// NAME 1 [Unknown_B9D55C]: neutral (D10): this object's own copy of avatar.cpp's 0xB9CD28
 
@@ -160,7 +160,7 @@ void AvatarAmbientClass::Set_Sequential(bool a)
 void AvatarAmbientClass::Reset_Idle_Timer()
 {
 	IdleTimer = 0.0f;
-	Unknown3D8 = (float)TheRandom(MinWait, MaxWait);
+	Unknown3D8 = (float)GlobalRandom(MinWait, MaxWait);
 }
 
 // 0x78B660
@@ -170,7 +170,7 @@ void AvatarAmbientClass::Unknown_78B660()
 		Unknown_78BEA0();
 		IdleTimer += (float)WW3D::Get_Frame_Time() * 0.001f;
 		if (IdleTimer > Unknown3D8) {
-			int roll = TheRandom(0, RelocateChance + ActionChance);
+			int roll = GlobalRandom(0, RelocateChance + ActionChance);  // NAME 2 builder
 			if (roll > RelocateChance && (!Unknown3BB || RelocateChance <= 0)) {
 				Play_Idle_Animation();
 			} else if (HasWalkPoints) {
@@ -179,7 +179,7 @@ void AvatarAmbientClass::Unknown_78B660()
 				Unknown_78BA20();
 			}
 			IdleTimer = 0.0f;
-			Unknown3D8 = (float)TheRandom(MinWait, MaxWait);
+			Unknown3D8 = (float)GlobalRandom(MinWait, MaxWait);
 			Unknown3BB = false;
 		}
 	}
@@ -192,7 +192,7 @@ void AvatarAmbientClass::Unknown_78B810()
 		Unknown_78BA20();
 	}
 	int last = Unknown3A8.size() - 1;
-	int index = TheRandom(0, last);
+	int index = GlobalRandom(0, last);  // NAME 2 builder
 	if (Unknown3BB) {
 		index = (last > 1) ? 1 : last;
 	}
@@ -226,7 +226,7 @@ void AvatarAmbientClass::Unknown_78B810()
 void AvatarAmbientClass::Unknown_78BA20()
 {
 	int last = Unknown3A8.size() - 1;
-	int index = TheRandom(0, last);
+	int index = GlobalRandom(0, last);  // NAME 2 builder
 	if (Unknown3BB) {
 		index = (last > 1) ? 1 : last;
 	}
@@ -253,7 +253,7 @@ void AvatarAmbientClass::Unknown_78BA20()
 void AvatarAmbientClass::Play_Idle_Animation()
 {
 	int count = Unknown388.size();
-	int roll = TheRandom(0, Unknown3C0);
+	int roll = GlobalRandom(0, Unknown3C0);  // NAME 2 builder
 	for (int i = 0; i < count; i++) {
 		int min = Unknown388[i].Min;	// NAME 3 agree qwen+sonnet: neutral
 		int max = Unknown388[i].Max;	// NAME 3 agree qwen+sonnet: neutral

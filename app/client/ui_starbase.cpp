@@ -600,7 +600,7 @@ StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
 #include "random.h"
 #include "shared/auxdata/aux_group.h"
 #include "shared/auxdata/auxdata.h"
-#include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
+#include "..\main\unknown_4441e0.h"	// GlobalRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 
 
@@ -1826,11 +1826,11 @@ void StarbaseInterface::Unknown_6390A0()
 			Unknown_63E4B0(Room, -1);
 			char name[64];
 			if (ExtraBones) {
-				_snprintf(name, sizeof(name), "Spawn%02d", TheRandom(0, 0x11));
+				_snprintf(name, sizeof(name), "Spawn%02d", GlobalRandom(0, 0x11));
 				Matrix3D tm = ExtraBones->Get_Bone_Transform(name);
 				Unknown_63BDB0(tm);
 			} else {
-				_snprintf(name, sizeof(name), "Spawn%02d", TheRandom(0, 4));
+				_snprintf(name, sizeof(name), "Spawn%02d", GlobalRandom(0, 4));
 				Unknown_63C080(name, false, false);
 			}
 			UnknownC0.D->Avatar->Trigger_Teleport(2);

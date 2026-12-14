@@ -129,7 +129,7 @@ EphemeralStruct::EphemeralStruct(int index, INIClass &ini) : Type(""), Text(""),
 
 std::string EphemeralStruct::Pick_Font()
 {
-	int roll = TheRandom(0, TotalChance);
+	int roll = GlobalRandom(0, TotalChance);  // NAME 2 builder
 	for (int i = 0; i < 5; i++) {
 		if (Chance[i] > roll && FontType[i] != "") {
 			return FontType[i];

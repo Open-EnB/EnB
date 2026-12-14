@@ -156,7 +156,7 @@ void StarbaseSoundManagerClass::Update(int time, UIMeshClass *mesh)
 	RenderObjClass *obj = mesh->Peek_Object();
 	FAIL_IF(obj == NULL) return;
 	Matrix3D tm(1);
-	int bone = TheRandom(0, obj->Get_Num_Bones() - 1);
+	int bone = GlobalRandom(0, obj->Get_Num_Bones() - 1);  // NAME 2 builder
 	tm = obj->Get_Bone_Transform(bone);
 	AmbientSoundManagerClass::Update(time, tm);
 }
