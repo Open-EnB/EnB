@@ -20,12 +20,12 @@
 #include <list>
 
 // The data of opcode 5000 (Print 'Task Hello'): 0x210 bytes, sent as they are
-struct Unknown1388Struct  // NAME 1: neutral (D10): opcode 0x1388's data
+struct PacketTaskInfo  // NAME 2 builder: opcode 0x1388's data; was Unknown1388Struct: the thunk order's probable name (its subclass PacketSectorInfo's pattern, 2 of 3 slots, 2e-6), rescore weak (C32)
 {
-	Unknown1388Struct();	// 0x8A8610
-	Unknown1388Struct(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown20c);	// 0x8A8640
-	Unknown1388Struct(const Unknown1388Struct &that);	// 0x8A86D0
-	Unknown1388Struct &operator=(const Unknown1388Struct &that);	// 0x8A8750
+	PacketTaskInfo();	// 0x8A8610  // NAME 2 builder
+	PacketTaskInfo(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown20c);	// 0x8A8640  // NAME 2 builder [unknown00 1, unknown04 1, unknown08 1, unknown0a 1, unknown10a 1, unknown20c 1]
+	PacketTaskInfo(const PacketTaskInfo &that);	// 0x8A86D0  // NAME 2 builder [that 2]
+	PacketTaskInfo &operator=(const PacketTaskInfo &that);	// 0x8A8750
 
 	int Unknown00;	// +0x00
 	int Unknown04;	// +0x04
@@ -36,7 +36,7 @@ struct Unknown1388Struct  // NAME 1: neutral (D10): opcode 0x1388's data
 };
 
 // The data of opcode 5001 (Print 'Sector Hello') and of 5010's list entries: 0x218 bytes, sent as they are
-struct PacketSectorInfo : public Unknown1388Struct  // NAME 5 thunk B: binary.md 5.11
+struct PacketSectorInfo : public PacketTaskInfo  // NAME 5 thunk B: binary.md 5.11
 {
 	PacketSectorInfo();	// 0x8A87D0  // NAME 5 thunk confirmed
 	PacketSectorInfo(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown210, int unknown214);	// 0x8A8810 (unknown214 also goes to Unknown20C)  // NAME 5 thunk confirmed [unknown00 1, unknown04 1, unknown08 1, unknown0a 1, unknown10a 1, unknown210 1, unknown214 1]
@@ -51,7 +51,7 @@ struct PacketSectorInfo : public Unknown1388Struct  // NAME 5 thunk B: binary.md
 class TaskHelloPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	TaskHelloPacketClass(const Unknown1388Struct &data);	// 0x8A8A10
+	TaskHelloPacketClass(const PacketTaskInfo &data);	// 0x8A8A10  // NAME 2 builder [data 2]
 	TaskHelloPacketClass(PacketClass *raw);	// 0x8A8B20
 	virtual PacketClass *Encode();	// +0x04 0x8A8BC0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868400 (clientstub.cpp)
@@ -59,7 +59,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A8CD0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A8C90  // NAME 2: as TaskStartPacketClass's
 
-	Unknown1388Struct Data;	// +0x0C  // NAME 2: what it holds
+	PacketTaskInfo Data;	// +0x0C  // NAME 2: what it holds
 };
 
 // opcode 5001 (0x1389, ?): vtable 0xB0BDB4, constructor 0x8A8E30, 0x224 bytes

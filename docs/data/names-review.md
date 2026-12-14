@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5105 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5963 | 25 |
-| 2 | one namer's description of what it is or does | 14753 | 2917 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4105 |
+| 2 | one namer's description of what it is or does | 14766 | 2917 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15999 | 4104 |
 
 ## For review (score 3 and below)
 
@@ -14373,13 +14373,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/packets/pktarget.cpp:62` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pktarget.h:57` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pktarget.h:65` | untagged neutral name |
-| 1 | `Unknown1388Struct` | `app/packets/pktask.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktask.cpp:11` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pktask.cpp:12` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pktask.cpp:13` | untagged neutral name |
 | 1 | `Unknown0A` | `app/packets/pktask.cpp:15` | untagged neutral name |
 | 1 | `Unknown10A` | `app/packets/pktask.cpp:16` | untagged neutral name |
-| 1 | `unknown20c` | `app/packets/pktask.cpp:19` | untagged neutral name |
+| 1 | `unknown00` | `app/packets/pktask.cpp:19` | neutral: parameter of PacketTaskInfo::PacketTaskInfo |
+| 1 | `unknown04` | `app/packets/pktask.cpp:19` | neutral: parameter of PacketTaskInfo::PacketTaskInfo |
+| 1 | `unknown08` | `app/packets/pktask.cpp:19` | neutral: parameter of PacketTaskInfo::PacketTaskInfo |
+| 1 | `unknown0a` | `app/packets/pktask.cpp:19` | neutral: parameter of PacketTaskInfo::PacketTaskInfo |
+| 1 | `unknown10a` | `app/packets/pktask.cpp:19` | neutral: parameter of PacketTaskInfo::PacketTaskInfo |
+| 1 | `unknown20c` | `app/packets/pktask.cpp:19` | neutral: parameter of PacketTaskInfo::PacketTaskInfo |
 | 1 | `Unknown20C` | `app/packets/pktask.cpp:23` | untagged neutral name |
 | 1 | `Unknown210` | `app/packets/pktask.cpp:57` | untagged neutral name |
 | 1 | `Unknown214` | `app/packets/pktask.cpp:58` | untagged neutral name |
@@ -14394,8 +14398,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown38` | `app/packets/pktask.cpp:411` | untagged neutral name |
 | 1 | `Unknown38` | `app/packets/pktask.cpp:420` | untagged neutral name |
 | 1 | `Unknown_8B44E0` | `app/packets/pktask.cpp:480` | untagged neutral name |
-| 1 | `Unknown1388Struct` | `app/packets/pktask.h:23` | neutral (D10): opcode 0x1388's data |
-| 1 | `unknown20c` | `app/packets/pktask.h:26` | untagged neutral name |
+| 1 | `unknown00` | `app/packets/pktask.h:26` | neutral: parameter of PacketTaskInfo |
+| 1 | `unknown04` | `app/packets/pktask.h:26` | neutral: parameter of PacketTaskInfo |
+| 1 | `unknown08` | `app/packets/pktask.h:26` | neutral: parameter of PacketTaskInfo |
+| 1 | `unknown0a` | `app/packets/pktask.h:26` | neutral: parameter of PacketTaskInfo |
+| 1 | `unknown10a` | `app/packets/pktask.h:26` | neutral: parameter of PacketTaskInfo |
+| 1 | `unknown20c` | `app/packets/pktask.h:26` | neutral: parameter of PacketTaskInfo |
 | 1 | `Unknown00` | `app/packets/pktask.h:30` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pktask.h:31` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pktask.h:32` | untagged neutral name |
@@ -27013,11 +27021,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pktarget.h:62` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktarget.h:62` | builder: parameter of Get_Debug_String |
 | 2 | `TargetID` | `app/packets/pktarget.h:64` | gen: the client's Print text 'TargetID=' |
-| 2 | `Unknown1388Struct::operator` | `app/packets/pktask.cpp:45` | builder: the copy |
-| 2 | `that` | `app/packets/pktask.cpp:45` | builder: parameter of Unknown1388Struct::operator |
+| 2 | `PacketTaskInfo::PacketTaskInfo` | `app/packets/pktask.cpp:10` | builder |
+| 2 | `PacketTaskInfo::PacketTaskInfo` | `app/packets/pktask.cpp:19` | builder |
+| 2 | `PacketTaskInfo::PacketTaskInfo` | `app/packets/pktask.cpp:35` | builder |
+| 2 | `that` | `app/packets/pktask.cpp:35` | builder: parameter of PacketTaskInfo::PacketTaskInfo |
+| 2 | `PacketTaskInfo::operator` | `app/packets/pktask.cpp:45` | builder: the copy |
+| 2 | `that` | `app/packets/pktask.cpp:45` | builder: parameter of PacketTaskInfo::operator |
 | 2 | `that` | `app/packets/pktask.cpp:69` | builder: parameter of PacketSectorInfo::PacketSectorInfo |
 | 2 | `PacketSectorInfo::operator` | `app/packets/pktask.cpp:74` | builder: the copy |
 | 2 | `that` | `app/packets/pktask.cpp:74` | builder: parameter of PacketSectorInfo::operator |
+| 2 | `TaskHelloPacketClass::TaskHelloPacketClass` | `app/packets/pktask.cpp:82` | builder |
+| 2 | `data` | `app/packets/pktask.cpp:82` | builder: parameter of TaskHelloPacketClass::TaskHelloPacketClass |
 | 2 | `buffer` | `app/packets/pktask.cpp:109` | builder: parameter of TaskHelloPacketClass::Get_Debug_String |
 | 2 | `SectorHelloPacketClass::SectorHelloPacketClass` | `app/packets/pktask.cpp:114` | builder |
 | 2 | `data` | `app/packets/pktask.cpp:114` | builder: parameter of SectorHelloPacketClass::SectorHelloPacketClass |
@@ -27034,7 +27048,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/packets/pktask.cpp:507` | builder |
 | 2 | `buffer` | `app/packets/pktask.cpp:523` | builder: parameter of SectorListPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:552` | builder: parameter of RequestSectorListPacket::Get_Debug_String |
+| 2 | `PacketTaskInfo` | `app/packets/pktask.h:23` | builder: opcode 0x1388's data; was Unknown1388Struct: the thunk order's probable name (its subclass PacketSectorInfo's pattern, 2 of 3 slots, 2e-6), rescore weak (C32) |
+| 2 | `PacketTaskInfo` | `app/packets/pktask.h:25` | builder |
+| 2 | `PacketTaskInfo` | `app/packets/pktask.h:26` | builder |
+| 2 | `PacketTaskInfo` | `app/packets/pktask.h:27` | builder |
+| 2 | `that` | `app/packets/pktask.h:27` | builder: parameter of PacketTaskInfo |
 | 2 | `that` | `app/packets/pktask.h:43` | builder: parameter of PacketSectorInfo |
+| 2 | `TaskHelloPacketClass` | `app/packets/pktask.h:54` | builder |
+| 2 | `data` | `app/packets/pktask.h:54` | builder: parameter of TaskHelloPacketClass |
 | 2 | `buffer` | `app/packets/pktask.h:59` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pktask.h:59` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pktask.h:60` | as TaskStartPacketClass's |
