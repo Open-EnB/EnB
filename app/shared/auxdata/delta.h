@@ -125,7 +125,7 @@ public:
 	virtual ~DeltaContainer();													// +0x04 0x4A5070
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A5650
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A5270
-	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A5300	// NAME 5 thunk probable; was Unknown_10
+	private: virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base); public:	// +0x10 0x4A5300: private (?Peek_Inv_Data@DeltaContainer@@EAE...), called through DeltaItem	// NAME 5 thunk probable [buf 2, base 2]; was Unknown_10
 	virtual void Set_Parent(DeltaItem *parent, int slot, int &index);		// +0x14 0x4A51A0  // NAME 2 builder [parent 2, slot 2, index 2]
 	virtual void Validate();															// +0x18 0x4A5410	// NAME 5 thunk confirmed; was Unknown_18
 	virtual void Invalidate();															// +0x1C 0x4A5490	// NAME 5 thunk confirmed; was Unknown_1C

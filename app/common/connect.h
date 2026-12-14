@@ -41,7 +41,7 @@ public:
 	virtual bool Close() { return(true); }						// +0x1C 0x726B50  // NAME 5 thunk confirmed; was Disconnect
 	virtual bool Is_Dead() { return(false); }						// +0x20 0x726B70: closed, nothing left to read  // NAME 2: what the stream's does
 	virtual void Set_Unknown04(bool on) { Unknown04 = on; }			// +0x24 0x726B90
-	virtual bool Get_Channel_Routing() { return(Unknown04); }				// +0x28 0x726BB0 (UDP: false sends on fixed channel -4)  // NAME 5 thunk probable; was Get_Unknown04
+	private: virtual bool Get_Channel_Routing() { return(Unknown04); } friend class UDPConnectionClass; friend class ConnectionAdapter; public:				// +0x28 0x726BB0 (UDP: false sends on fixed channel -4)  // NAME 5 thunk probable; was Get_Unknown04
 	virtual bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g) { return(false); }	// +0x2C 0x726BD0  // NAME 2: what UDP's does
 	virtual bool Unknown_30(int option, int *data) { return(false); }	// +0x30 0x726BF0 (memconn's: an option get / set)
 
