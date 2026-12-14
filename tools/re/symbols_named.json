@@ -791,12 +791,6 @@
   "replaces": "?Get_Type@?$KVTemplatePairClass@UUnknownB03694Type@@@@UBEPBDXZ"
  },
  {
-  "address": "0x759D00",
-  "symbol": "?Get_Value_String@?$KVTemplatePairClass@USkillLevelAvailabilityStruct@@@@UBEPADPADH@Z",
-  "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
-  "replaces": "?Get_Value_String@?$KVTemplatePairClass@UUnknownB03694Type@@@@UBEPADPADH@Z"
- },
- {
   "address": "0x759D30",
   "symbol": "?Is_Changed@?$KVTemplatePairClass@USkillLevelAvailabilityStruct@@@@UBE_NXZ",
   "evidence": "the generated value type renamed after its KVPair's Get_Type_Name string 'SkillLevelAvailabilityStruct' (0x759CE0; tools/re/auxroots.py CLIENT_TYPES, AUXR 2026-11-04)",
@@ -3374,12 +3368,6 @@
   "symbol": "?Get_Type@?$KVTemplatePairClass@W4FormationState@@@@UBEPBDXZ",
   "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
   "replaces": "?Get_Type@?$KVTemplatePairClass@W4UnknownB03970Enum@@@@UBEPBDXZ"
- },
- {
-  "address": "0x759EA0",
-  "symbol": "?Get_Value_String@?$KVTemplatePairClass@W4FormationState@@@@UBEPADPADH@Z",
-  "evidence": "aux_roots.h's UnknownB03970Enum renamed FormationState (148276192: the KVPair's Get_Type_Name 0x759E80 returns 0x835CF0's 'FormationState', 0xBA9734); the client address keeps its earlier proof",
-  "replaces": "?Get_Value_String@?$KVTemplatePairClass@W4UnknownB03970Enum@@@@UBEPADPADH@Z"
  },
  {
   "address": "0x759ED0",
