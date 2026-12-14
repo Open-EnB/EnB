@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5112 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5114 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5960 | 25 |
-| 2 | one namer's description of what it is or does | 14811 | 2916 |
+| 3 | two models agree, and the name follows the conventions | 5959 | 25 |
+| 2 | one namer's description of what it is or does | 14812 | 2915 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4103 |
 
 ## For review (score 3 and below)
@@ -21759,7 +21759,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `selected` | `app/client/ui_avsel.h:74` | builder: parameter of Set_Slot_Text |
 | 2 | `Update_Avatars` | `app/client/ui_avsel.h:75` | builder; was Unknown_55E370 |
 | 2 | `active` | `app/client/ui_avsel.h:75` | builder: parameter of Update_Avatars |
-| 2 | `Update_Character_Info` | `app/client/ui_avsel.h:79` | builder; was Unknown_55F140 |
+| 2 | `order` | `app/client/ui_avsel.h:79` | builder; was Unknown_55F140 |
 | 2 | `Start_Exit_Animation` | `app/client/ui_avsel.h:80` | builder; was Unknown_55F680 |
 | 2 | `On_Button_Flash` | `app/client/ui_avsel.h:81` | builder; was Unknown_55F6D0 |
 | 2 | `event` | `app/client/ui_avsel.h:81` | builder: parameter of On_Button_Flash |
@@ -23636,6 +23636,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mesh` | `app/client/ui_treem.h:55` | builder: parameter of TreeMenuInterface |
 | 2 | `Activate` | `app/client/ui_treem.h:58` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_treem.h:61` | d24: override of the NAME 5 virtual |
+| 2 | `item` | `app/client/ui_treem.h:69` | builder: parameter of order |
 | 2 | `options` | `app/client/ui_vault.cpp:71` | builder: what it holds |
 | 2 | `made` | `app/client/ui_vault.cpp:118` | builder |
 | 2 | `option` | `app/client/ui_vault.cpp:243` | builder |
@@ -26241,7 +26242,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GroupServerUpdatePacketClass::Set_Unknown18` | `app/packets/pkgroupserver.cpp:265` | builder |
 | 2 | `entry` | `app/packets/pkgroupserver.cpp:265` | builder: parameter of GroupServerUpdatePacketClass::Set_Unknown18 |
 | 2 | `pkgroupserver.h` | `app/packets/pkgroupserver.h:16` | d24: by convention from its class GroupServer... (4) (thunk order) and its place in retail's object order (between pkgroup and the guild packets) |
-| 2 | `Get_Size` | `app/packets/pkgroupserver.h:44` | what it returns |
+| 2 | `entry` | `app/packets/pkgroupserver.h:44` | builder: parameter of order |
 | 2 | `Read` | `app/packets/pkgroupserver.h:46` | what it does |
 | 2 | `raw` | `app/packets/pkgroupserver.h:57` | builder: parameter of GroupServerLoginPacketClass |
 | 2 | `Encode` | `app/packets/pkgroupserver.h:58` | d24: override of the NAME 5 virtual Encode |
@@ -34709,7 +34710,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Next` | `app/client/ui_treem.h:66` | agree qwen+sonnet: what it does |
 | 3 | `Next_Shown` | `app/client/ui_treem.h:67` | agree qwen+sonnet: what it does |
 | 3 | `Parent` | `app/client/ui_treem.h:68` | agree qwen+sonnet: what it does |
-| 3 | `Next_Sibling` | `app/client/ui_treem.h:69` | agree qwen+sonnet: what it does |
 | 3 | `Open` | `app/client/ui_treem.h:70` | agree qwen+sonnet: what it does |
 | 3 | `Close` | `app/client/ui_treem.h:71` | agree qwen+sonnet: what it does |
 | 3 | `Toggle` | `app/client/ui_treem.h:72` | agree qwen+sonnet: what it does |
@@ -36801,7 +36801,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1058 |
+| thunk probable | 1060 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -37826,6 +37826,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `on` | `app/client/starmap_pip.h:71` |
 | probable | `on` | `app/client/ui_guild_list.h:33` |
 | probable | `orbitals` | `app/client/sclient_views.h:542` |
+| probable | `order` | `app/client/ui_treem.h:69` |
+| probable | `order` | `app/packets/pkgroupserver.h:44` |
 | probable | `others` | `app/client/ui_buff.h:27` |
 | probable | `packet` | `app/client/postate.h:93` |
 | probable | `packet` | `app/client/postate.h:163` |
