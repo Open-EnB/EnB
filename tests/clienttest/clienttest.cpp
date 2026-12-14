@@ -37,7 +37,8 @@
 //     MESSAGE_CHATSTREAM 95 (no avatar for the ship) and FIND_MEMBER 83 (the chat panel's group-find interface); (4k):
 //     synthetic GUILD_RECRUIT_CONFIRM_SECTOR 200, GUILD_MESSAGE_SECTOR 208 and 216 (the guild confirmations and messages);
 //     (4l): synthetic CLIENT_CHAT_LIST 164 (the chat panel's lists, or the printed list), CLIENT_CHAT_ERROR 166 (the error
-//     and success lines) and GUILD_SIMPLE_SECTOR_CLIENT 204 (the guild questions).
+//     and success lines) and GUILD_SIMPLE_SECTOR_CLIENT 204 (the guild questions); (4m): synthetic MESSAGE_TIME 96
+//     (the colour byte, then a 4-byte time_t: seconds since 1970 UTC, printed by ctime as two chat lines).
 //
 // Never: a modal dialog (asserts and FAIL_IF go to the trace), the registry (SpaceClientOptionsClass's
 // constructor is a stand-in), the network (the memory connection), the game's install folder.
@@ -88,6 +89,7 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 #include "..\..\..\app\packets\pkfindmember.h"
 #include "..\..\..\app\packets\pkchat.h"
 #include "..\..\..\app\packets\pkguild.h"
+#include "..\..\..\app\packets\pkmsgtime.h"
 #include "..\..\..\app\shared\auxdata\aux_roots_types.h"
 #include "..\..\..\app\client\co_subtypes.h"
 #include "..\..\..\app\client\postate.h"
@@ -2037,6 +2039,49 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 	Memory->Received = 0;
 }
 
+// (4m) MESSAGE_TIME 96 (MessageTimePacketClass, raw constructor 0x89E6A0, handler 0x736800). The wire form is the colour
+// byte, then the 4-byte time field as it is: VC6's 32-bit time_t, seconds since 1970-01-01 UTC (the handler prints it
+// with ctime: 'Server Time: ...', then 'Local Time: ' with time(), both chat lines of that colour through 0x74D990).
+// ctime is local time: TZ=UTC0 makes the trace the same on every host; the local-time line is masked (client_stubs.cpp).
+// 0xFFFFFFFF is -1: VC6's localtime refuses a negative time, ctime gives NULL and sprintf prints '(null)'.
+static void Test_Message_Time(SpaceClientClass *client)
+{
+	Trace("== (4m) MESSAGE_TIME 96");
+	if (Memory == 0) {
+		Check(false, "the memory connection");
+		return;
+	}
+	_putenv("TZ=UTC0");
+	_tzset();
+	time_t when = 1079481600;	// 2004-03-17 00:00:00 UTC
+	Check(strcmp(ctime(&when), "Wed Mar 17 00:00:00 2004\n") == 0, "TZ=UTC0: ctime prints UTC");
+	unsigned char color = CHAT_TYPE_CONTEXT;
+	PacketClass *raw = new PacketClass(96, 1 + 4);
+	raw->Add_Data(&color, 1);
+	raw->Add_Data(&when, 4);
+	std::vector<unsigned char> bytes = Raw_Bytes(raw);
+	MessageTimePacketClass encoded(color, when);
+	std::vector<unsigned char> mine = Raw_Bytes(encoded.Encode());
+	Check(bytes.size() == 9 && mine == bytes, "MESSAGE_TIME 96: 9 bytes, the colour byte then the 4-byte time (Encode 0x89E760 agrees)");
+	unsigned int times[3] = { 1079481600, 0, 0xFFFFFFFF };
+	int traced[3];
+	for (int t = 0; t < 3; t++) {
+		raw = new PacketClass(96, 1 + 4);
+		raw->Add_Data(&color, 1);
+		raw->Add_Data(&times[t], 4);
+		Memory->Incoming.push_back(Raw_Bytes(raw));
+		int before = Lines;
+		client->Process_Packets();
+		traced[t] = Lines - before;
+	}
+	// the trace above: 'COMPUTER: Server Time: Wed Mar 17 00:00:00 2004', 'COMPUTER: Server Time: Thu Jan 01 00:00:00 1970',
+	// 'COMPUTER: Server Time: (null)', each followed by 'COMPUTER: Local Time: (now)'
+	Check(traced[0] == 3 && traced[1] == 3 && traced[2] == 3, "MESSAGE_TIME 96: through the factory to the handler, the server's time and the local time as two chat lines a packet");
+	_putenv("TZ=");
+	_tzset();
+	Memory->Received = 0;
+}
+
 // ------------------------------------------------------------------------- main
 
 int main(int argc, char **argv)
@@ -2205,6 +2250,7 @@ int main(int argc, char **argv)
 	Test_Guild(client, &main_view);
 	Test_Main_View = &main_view;
 	Test_Chat_Lists(client);
+	Test_Message_Time(client);
 	// the client isn't deleted: its destructor reaches control_keys_manager.cpp and WWAudio
 	Trace("== done: %d checks failed", Failures);
 	fclose(Out);

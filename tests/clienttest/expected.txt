@@ -2212,4 +2212,17 @@ msg 9 GUILD_SIMPLE_SECTOR_CLIENT (204) size 14: cpacket.cpp's handler
 msg 10 GUILD_SIMPLE_SECTOR_CLIENT (204) size 14: cpacket.cpp's handler
 msg 11 GUILD_SIMPLE_SECTOR_CLIENT (204) size 14: cpacket.cpp's handler
 check GUILD_SIMPLE_SECTOR_CLIENT 204: each of the eleven types asks its question (+0x119C = the name): ok
+== (4m) MESSAGE_TIME 96
+check TZ=UTC0: ctime prints UTC: ok
+check MESSAGE_TIME 96: 9 bytes, the colour byte then the 4-byte time (Encode 0x89E760 agrees): ok
+msg 1 ? (96) size 9: cpacket.cpp's handler
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Server Time: Wed Mar 17 00:00:00 2004'
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Local Time: (now)'
+msg 2 ? (96) size 9: cpacket.cpp's handler
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Server Time: Thu Jan 01 00:00:00 1970'
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Local Time: (now)'
+msg 3 ? (96) size 9: cpacket.cpp's handler
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Server Time: (null)'
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Local Time: (now)'
+check MESSAGE_TIME 96: through the factory to the handler, the server's time and the local time as two chat lines a packet: ok
 == done: 0 checks failed
