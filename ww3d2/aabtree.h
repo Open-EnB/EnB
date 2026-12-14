@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -85,7 +85,7 @@ struct BoxRayAPTContextStruct;
 ** is in MeshGeometryClass.  I moved these out into a separate file just to reduce the
 ** size of meshmdl.cpp.
 */
-class AABTreeClass : public W3DMPO, public RefCountClass
+class AABTreeClass : public RefCountClass
 {
 	W3DMPO_GLUE(AABTreeClass)
 public:
@@ -352,3 +352,7 @@ inline void AABTreeClass::CullNodeStruct::Set_Poly_Count(uint32 count)
 }
 
 #endif
+
+// Earth & Beyond client (reconstruction): changes to Zero Hour's aabtree.h
+// EnB: AABTreeClass. Use Renegade's base declaration without W3DMPO (D9).
+//       0x9B2E60 initializes the reference count at +4. See also always.h and 0x947310.

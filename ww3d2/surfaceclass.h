@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -58,7 +58,7 @@ class Vector3;
 ** Hector Yee 2/12/01 - added in fills, blits etc for font3d class
 **
 *************************************************************************/
-class SurfaceClass : public W3DMPO, public RefCountClass
+class SurfaceClass : public RefCountClass
 {
 	W3DMPO_GLUE(SurfaceClass)
 	public:
@@ -151,4 +151,6 @@ class SurfaceClass : public W3DMPO, public RefCountClass
 
 #endif
 
-
+// Earth & Beyond client (reconstruction): changes to Zero Hour's surfaceclass.h
+// EnB: SurfaceClass. Use Renegade's base declaration without W3DMPO (D9).
+//       0x94D590 initializes the reference count at +4. See also always.h and 0x947310.

@@ -358,7 +358,7 @@ public:
 ** information needed to construct a particular instance of a dazzle.  Prototypes are
 ** stored in the asset manager and used to construct render objects when needed.
 */
-class DazzlePrototypeClass : public W3DMPO, public PrototypeClass
+class DazzlePrototypeClass : public PrototypeClass
 {
 	W3DMPO_GLUE(DazzlePrototypeClass)
 public:
@@ -402,3 +402,5 @@ extern DazzleLoaderClass		_DazzleLoader;
 //       0xB12598 has four slots (scalar deleting dtor 0x96EF00, Get_Name 0x96EEE0, Get_Class_ID 0x96EEF0, Create
 //       0x96ED00; no ZH DeleteSelf), and the scalar deleting dtor stores the class's own vptr before freeing Name (a
 //       user-declared destructor)
+// EnB: DazzlePrototypeClass. Use Renegade's base declaration without W3DMPO (D9).
+//       The four slots at 0xB12598 match Renegade. See also always.h and 0x947310.

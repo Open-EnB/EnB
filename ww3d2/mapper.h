@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -59,7 +59,7 @@ class INIClass;
 ** TextureMapperClass
 ** Base class for all texture mappers.
 */
-class TextureMapperClass : public W3DMPO, public RefCountClass
+class TextureMapperClass : public RefCountClass
 {
 	public:
 
@@ -574,3 +574,7 @@ public:
 void Reset_All_Texture_Mappers(RenderObjClass *robj, bool make_unique);
 
 #endif
+
+// Earth & Beyond client (reconstruction): changes to Zero Hour's mapper.h
+// EnB: TextureMapperClass. Use Renegade's base declaration without W3DMPO (D9).
+//       0x932150 writes the reference count at +4 and Stage at +8. See also always.h and 0x947310.
