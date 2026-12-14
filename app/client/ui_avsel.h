@@ -76,7 +76,7 @@ public:
 	protected: void Update_Selection(); public:								// 0x55E8E0	// NAME 5 thunk probable; was Unknown_55E8E0
 	protected: void Enable_Buttons(); public:								// 0x55ED20 (the buttons lit)	// NAME 5 thunk probable; was Unknown_55ED20
 	protected: void Disable_Buttons(); public:								// 0x55EF90 (the buttons dimmed)	// NAME 5 thunk probable; was Unknown_55EF90
-	void Update_Character_Info();						// 0x55F140 (the selected character's texts)  // NAME 2 builder; was Unknown_55F140
+	protected: void Update_Character_Info(); public:	// 0x55F140 (the selected character's texts): protected (IAE) by the thunk order  // NAME 2 builder; was Unknown_55F140
 	void Start_Exit_Animation();						// 0x55F680  // NAME 2 builder; was Unknown_55F680
 	void On_Button_Flash(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55F6D0 (the FlashingGadgetEvent callback: 'Login_Mouse_Over_Buttons')  // NAME 2 builder [event 2, sender 2]; was Unknown_55F6D0
 	void Open_Referral_Dialog();						// 0x55F760 (G_ASSERT 'BuddyReferralUI', line 1160)  // NAME 2 builder; was Unknown_55F760

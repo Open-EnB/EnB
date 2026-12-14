@@ -49,8 +49,8 @@ CordMessageClass	CordMessage	5	4	1	0.00033	t1c	A	0	4	4	2.2e-11	keep
 CordMgrTaskClass	CordMgrTask	9	9	1	0.00024	t1c	A	0	9	4	3.5e-28	keep
 CtrnGadgetClass	CameraTurnGadget	6	4	1	0.00024	n5c4	A	0	4	256	8.3e-09	keep
 DebrisInterfaceClass	DebrisInt	19	19	1		prop	A	0	19	1	1e-57	keep
-DeltaArrayClass	DeltaArray	11	11	1	0.00012	AXS3	A	0	11	1	1.6e-37	keep
-DeltaBuffClass	DeltaBuffContainer	3	3	1	0.00024	AXS3	A	0	3	413	2.7e-07	keep
+DeltaArrayClass	DeltaArray	11	11	1	0.00012	AXS3	A	0	11	1	6.3e-38	keep
+DeltaBuffClass	DeltaBuffContainer	3	3	1	0.00024	AXS3	A	0	3	413	1.8e-07	keep
 DeltaCategoryClass	ItemCategoryData	3	3	1	0.00024	AXS3	A	0	3	353	9.4e-07	keep
 DeltaClass	DeltaItem	36	31	1	0.00018	contained0	A	0	31	212	7e-94	keep
 DeltaComponentClass	ComponentAuxDataClass	4	4	1	0.00018	AXS3	A	0	4	341	2.2e-10	keep
@@ -489,7 +489,7 @@ Unknown_675120Class	UIMeshGadgetClass	9	9	1	0.0002	r3	A	0	9	20	1.8e-26	keep
 Unknown_685E80Class	IconClass	5	5	1		prop	A	0	4	1	4.3e-12	keep
 Unknown_78F700Class	PersonalityClass	14	11	0	0.00012	r3	A	0	11	35	1.3e-27	keep
 Unknown_790260Class	PersonalityEntry	2	2	1		prop	C	0	2	589	0.00012	weak
-Unknown_B0A794PacketClass	GroupServerBasePacketClass	2	2	1		prop	C	0	2	269	9e-05	keep
+Unknown_B0A794PacketClass	GroupServerBasePacketClass	9	4	1	0.00012	n6s2	A	0	4	269	1.2e-08	keep
 Unknown_ChatStreamClass	ChatEditStream	3	3	1		prop	A	0	3	169	5e-07	keep
 ViewButtonClass	ViewButton	3	3	1		prop	A	0	3	1	2e-10	keep
 ViewUnknown34Class	DialogBoxInterface	8	8	1		prop	A	0	8	482	1.5e-22	keep

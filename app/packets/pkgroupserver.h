@@ -41,10 +41,10 @@ struct GroupMemberInfo  // NAME 5 thunk A: binary.md 5.11
 class GroupServerBasePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was Unknown_B0A794PacketClass: its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK); neutral (D10): its vtable
 {
 public:
-	int Get_Size(const GroupMemberInfo &entry);	// 0x888E10  // NAME 2: what it returns
+	protected: int Get_Size(const GroupMemberInfo &entry); public:	// 0x888E10: protected (IAE), both overloads by the thunk order  // NAME 5 thunk probable [entry 2]
 	bool Write(const GroupMemberInfo &entry, PacketClass *raw);	// 0x888E40  // NAME 3 agree qwen+sonnet: what it does
 	bool Read(GroupMemberInfo &entry, PacketClass *raw);	// 0x888E80  // NAME 2: what it does
-	int Get_Size(const std::vector<GroupMemberInfo> &list);	// 0x888EC0 (a 1-byte count, then the entries)
+	protected: int Get_Size(const std::vector<GroupMemberInfo> &list); public:	// 0x888EC0 (a 1-byte count, then the entries): protected (IAE)
 	bool Write(const std::vector<GroupMemberInfo> &list, PacketClass *raw);	// 0x888F10	// NAME 3 agree qwen+sonnet
 	bool Read(std::vector<GroupMemberInfo> &list, PacketClass *raw);	// 0x888FB0
 };

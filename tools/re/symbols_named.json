@@ -24835,7 +24835,7 @@
  },
  {
   "address": "0x888E10",
-  "symbol": "?Get_Size@GroupServerBasePacketClass@@QAEHABUGroupMemberInfo@@@Z",
+  "symbol": "?Get_Size@GroupServerBasePacketClass@@IAEHABUGroupMemberInfo@@@Z",
   "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
   "replaces": "?Get_Size@Unknown_B0A794PacketClass@@QAEHABUGroupMemberInfo@@@Z"
  },
@@ -24853,7 +24853,7 @@
  },
  {
   "address": "0x888EC0",
-  "symbol": "?Get_Size@GroupServerBasePacketClass@@QAEHABV?$vector@UGroupMemberInfo@@V?$allocator@UGroupMemberInfo@@@std@@@std@@@Z",
+  "symbol": "?Get_Size@GroupServerBasePacketClass@@IAEHABV?$vector@UGroupMemberInfo@@V?$allocator@UGroupMemberInfo@@@std@@@std@@@Z",
   "evidence": "thunk-order class name GroupServerBasePacketClass (was Unknown_B0A794PacketClass): its 3 destructor slots land, 0.00043 expected by chance over 1.85M class names (run 2026-12-04 PK)",
   "replaces": "?Get_Size@Unknown_B0A794PacketClass@@QAEHABV?$vector@UGroupMemberInfo@@V?$allocator@UGroupMemberInfo@@@std@@@std@@@Z"
  },
@@ -36447,10 +36447,10 @@
  },
  {
   "address": "0x655DE0",
-  "symbol": "?Next_Sibling@TreeMenuInterface@@QAEPAUItemStruct@1@PAU21@@Z",
+  "symbol": "?Next_Sibling@TreeMenuInterface@@IAEPAUItemStruct@1@PAU21@@Z",
   "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Next_Sibling@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+  "replaces": "?Next_Sibling@TreeMenuInterface@@IAEPAUUITreeMItemStruct@@PAU2@@Z"
  },
  {
   "address": "0x655E50",
