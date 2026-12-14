@@ -14,7 +14,8 @@ THE RULE (measured on LINK.EXE 6.00 and synthetic links on the host; it reproduc
   the VC6-era msvcrt.dll (6.0.8168 / 6.0.8797, the VC6 media's: middle element as pivot): `--qsort vc6` gives every
   DLL the client imports by name exactly (15 of 17; WS2_32 and OLEAUT32 are imported by ordinal, without hint / name
   entries, so their pull order is not in the image). Windows 10 / 11's SysWOW64 msvcrt.dll (7.0.x) sorts with a
-  median of three: `--qsort msvcrt` gives the same 15 of 17 for the exact build linked on this workstation.
+  median of three: `--qsort msvcrt` gives the same 15 of 17 for a link with the installed LINK.EXE there. The exact
+  link runs tools/vc6/mkenbcrt.py's LINK.EXE, whose msvcrt.dll qsort is 6.0's (C30): its IAT is the client's.
 * Ordinal-only DLLs (no hint / name entries) are placed by library order: `--ordinal-after DLL=PREV` puts DLL's
   imports right after PREV's first run (PREV `-`: at the front); the defaults are the client's (ws2_32.lib first,
   comctl32.lib after mss32.lib, oleaut32.lib after wininet.lib).

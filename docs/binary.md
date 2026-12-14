@@ -1494,3 +1494,17 @@ five bodies above): FpTTClass::Unknown_08 is padded to the client's 2784-byte sl
 the function after it sits at the client's address and no fill reaches the exe (0x44A960-0x44A980 stays int3). The pad is
 measured against today's fp_tt.cpp body (2752 bytes): any change to fp_tt.cpp needs it re-derived, and it goes when
 0x449EA0 is exact.
+
+**The exact link's LINK.EXE (C30, IM4D, 2026-12-13).** LINK.EXE 6.00 sorts the import address table's contributions
+(each import in pull order, each DLL's null thunk after the DLL's first run of pulls) by DLL name with MSVCRT.dll's
+`qsort` (0x40F580, comparator 0x40F630), which is not stable (`tools/vc6/idataorder.py`). Retail was linked on a machine
+whose msvcrt.dll had VC6's qsort (6.0.8168 / 6.0.8797: the middle element as the pivot); this workstation's and the
+VMs' Windows 10 / 11 msvcrt.dll 7.0 take a median of three, so the IAT order and every `call [__imp_X]` operand
+differed. The exact link (both stages, on the workstation only) therefore runs a private LINK.EXE that
+`tools/vc6/mkenbcrt.py` makes in WORK\linkq: the installed LINK.EXE (SHA-256 9672e578..., refused otherwise) with its
+import name `MSVCRT.dll` spelled `ENBCRT.dll` (three bytes at 0x68CAC, nothing else; result e4c74fdc...), beside
+ENBCRT.dll: `tools/vc6/enbcrt.c`'s qsort (VC6's algorithm) and the 114 other names LINK imports forwarded to
+msvcrt.dll. Every other link, the verify and the harness keep the installed LINK.EXE (D286); the installed VC6 files
+are only read; a VM link of client-exact keeps the installed one too and says so. Measured on the two-stage image:
+masked 8,281,427 -> 8,284,758 (+3,331: .idata 13,343 -> 14,553 of 14,553, .text +2,121), every one of the 17 DLLs'
+IAT the client's (slots and names), nothing else moved (LINK's other qsort calls change no image byte here).
