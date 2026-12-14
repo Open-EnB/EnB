@@ -42,7 +42,7 @@ public:
 	virtual void Activate();							// 0x562F50 (the pip set, the chat window and the reply list activated)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x563060 (the combo released, the chat window deactivated)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Update_Render();							// 0x5630B0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
-	virtual void Unknown_64();							// 0x563260 (empty)
+	virtual void Update_Inactive();	// 0x563260 (empty)  // NAME 5 thunk confirmed; was Unknown_64
 	virtual bool Process_Input(int key);					// 0x563280  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	private: virtual void Install_Control_Keys(ControlKeysManager *manager); public:	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's

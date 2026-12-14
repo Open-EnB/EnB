@@ -883,129 +883,143 @@ ones, D271 applies).
 A. **The thunk table: names (lane A, 71 %).** The table is LINK's hash order of the decorated public names (binary.md
    §5.11): slots hashing near the client's 995 of about 19,976 (IM9); the figure moves little until most names are right
    (the table re-sorts meanwhile), so every function-name correction counts, uncalled functions included. Field names do
-   not (item G).
+   not (item G). The state: 10,536 slots on the order (confirmed 9,856) at names/2026-12-13. A family's slots that share
+   the text before an unknown name give the exact hash state the name leaves (`thunknames/statesearch.py`): the first
+   check for any family that misses together (no shared state: a wrong tail, whatever the name).
    * **The split pointer:** ours 45,850 publics (p 6,779), the client's 46,082 (p 6,856): 232 publics with no bytes of
      their own (old objects' names, or a global where ours has a file static; ours has 860 single-object file statics);
      every app thunk and target, library function, RTTI descriptor, .rdata size and import is equal. Evidence wanted:
      23 more C++ objects for the Rich header (1,054 against our 1,032 measured 2026-12-13; 11 of the 65 header-only
      candidates compile empty; the count matches only at exactly 1,054), global linkage for file statics.
-   * **Open names on the order** (IM6, IM9): DeltaTemplate<T>::Read (24 slots; DurationClass confirmed, parameter
-     LinearBuffer &); the class names KVTickSecondsClass, KVTenthsSecondsClass, DurationAccessorClass and SteeringClass
-     (off the order under every name tried); about 120 rows whose anchor differs; FontManagerClass -> FontManager (anchor
-     0x4039F9; needs a stage-1 branch: the main.obj and ui_registration.obj stand-ins spell it). Names the client's access
-     blocks: ClientLegoRootClass's constructor 0x732030 (AAE; a free factory Unknown_731FA0), PxBox::Set_Interest 0x44BC10
-     (IAE), PxProcessNode::Unlink 0x4559B0 (IAE), DeltaContainer::Peek_Inv_Data 0x4A5300 (EAE), TextEditorGadget::Update
-     0x672AD0 (IBE), ConnectionClass::Get_Channel_Routing 0x726BB0 (EAE): a caller outside the class, the friend /
-     base-typed form not shown; RegistrationInterface::Strip_Dashes (AAE) needs a stage-1 change. The 6 doubled DirLock /
-     Packet_0074 thunks (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7): their February names, blocked until
-     `Unknown_DirLockStruct` and the DirLock class names are the client's.
-   * **Families off the order:** KVEncoder's Add_* slots, String_To_Value (59 slots), KVPairTemplateClass's and
-     DeltaValueAccessorClass's methods (24 to 30 slots each miss together: the template's own name or its arguments are
-     wrong, search that first), MemberCallback's Is_Equal (23); `String_To_String` for the Value_To_String overloads (45 of
-     58 slots; the hash cannot tell it from its aliases); GadgetClass +0x2C (24 overrides; its parameter is the 16-byte
-     input event KernelEventClass, NAME 1: try 3-word or nested-struct event names); the list interfaces' slots without a
-     thunk name (Highlight_Row 0x5A2FB0, Add_Member); the hash containers' bucket allocator (`_Bucket_allocator` is ours;
-     about 1,440 names tried at chance, `allocator<T>` and 40 vector names too: needs new evidence); ui_registration's
-     `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward), at neither name: 4-byte types of their own,
-     probably enums; the payment types' enum behind `vector<PaymentTypeEnum>` (12 slots at 0x603E90-0x60BF10).
-   * **Classes still open:** UIAnalyzeClass (AnalyzeInterface, AnalysisInterface, AnalyzerInterface, DismantleInterface
-     miss); Unknown86CRecordClass, influence.cpp's base (InfluenceClass, ClientInfluenceClass miss); Packet_7535Class,
-     Packet_7536Class, Packet_007DClass, GMEditPlayerInventoryPacketClass, GMViewMissionLogPacketClass,
-     GameEditorRequestSpawnDefaultsPacketClass, Starbase_Avatar_ChangePacketClass (8 to 10 sure slots each; no
-     three-word name of the packet vocabulary fits: `combosearch.py` with more words, or four); UIPTMisClass / UIPTNewClass
-     / UIPTPplClass (10 slots each). Weak class rows (class-renames.tsv `weak`): LandPatchRecordClass -> DecorationStruct,
-     NLPLexiconClass -> NLPLexicon (the client's text 'NLPLexicon not initialized!'), RadarSystemClass -> RadarSystem,
-     DeltaStarbaseClass -> StarBaseAuxDataClass. Leads, none proven (workflow.md §3.6): ChatHistoryClass for
-     Unknown67D430EntryStruct (3 of 3, 4e-4), WebBrowserClass for SettingsStoreClass (3 of 4), UIMeshSliderClass for
-     UISliderGadget (4 of 7), LoginModelInterfaceClass for Unknown5DB670InterfaceClass (0.024), FindMemberStruct ->
-     FindMemberPacketClass::PlayerStruct (3 of 3, 3e-5), NLPClass -> NLP (3 of 10), CompositeMatrixMapperClass ->
-     MatrixMapperClass (3 of 3), Unknown_8B4900Class -> Sem4 (1e-4 or weaker). Lever: a type off the order under every
-     name may be nested in another class without a Class suffix: search with the owner's scope (ClientLegoImplClass::
-     ChildData was found so).
-   * **Methods and signatures:** ClientObjectClass's uncalled planet-unit type tests 0x6F5C20 (types 16..18), 0x6F5C50
-     (17..18), 0x6F5D00 (21..23), 0x6F5D30 (22), 0x6F5AD0 (6), 0x6F5BD0 (14) (guesses: Is_Explosion, Is_Sector_Object,
-     Is_Area_Effect); LoginTaskClass::Unknown0014 -> Step_Changed (score 2); the client item properties' slot +0x08
-     `Unknown_08` (search its callers outside 0x530000-0x570000 first); ENBAssetManager::Recolor_Texture 0x48B7B0 and
-     World_To_Grid 0x463E00 (Vector2 / Vector3, float * / float & all miss): name or signature suspect; StreamConnectionClass
-     0x823460 as a private `Send` (0.018); wlib 0x8B6FE0 (no callers, the code of Wstring::get(void) 0x8B6FC0): a second
-     `get` overload?; Set_Avatar_ID / Set_Ship_ID hit as `int (int)` but ClientClass's 0x728010 is on order as
-     `unsigned (unsigned)`: check which; the int-kind constructors of ChatWindowClass, ChatWindowHistory,
-     ClientRedirectPacketClass and JobDeletePacketClass (I / J / K ambiguous); FontSysEditGadget's constructor 0x6AA810
-     (NAME 1). Retail names waiting for a typed pass: UIMeshClass::Get_Sub_Object_By_Name -> Get_Sub_Object (about 110
-     callers), PxBoxCallback::Add_Filter -> Set_Filter. The signature audit's open rows (docs/data/signature-audit.tsv,
-     `sigaudit.py --refresh` after a build): KVListClass::Get_Type; SlotDataClass::Get_Signal_Map protected;
-     CordMgr::Pump_Releases and ClientRedirectPacketClass's constructor; `sigpass.py run` at c4c27ba15 left 5 + 2 probable
-     rows (one Sonnet applier, D290; rerun the pass to list them). Refuted, not to apply: const
+   * **Open names on the order** (IM6, IM9): DeltaTemplate<T>::Read (24 slots: their tails share no hash state, so
+     the signature or `DurationClass` is wrong, not only the name); `DurationClass` itself (61 slots, no anchor
+     spells it): no name of 1-3 words of the confirmed classes' words, no 2-word name of 6,700 words, no `Name@Owner`
+     (930 owners), no primitive, no `DurationTemplateClass<UNIT>` for about 3,000 UNITs (the confirmed `Get` is UNIT
+     86,400,000); the class names KVTickSecondsClass, KVTenthsSecondsClass, DurationAccessorClass and SteeringClass
+     (off the order under every name tried, `Name@Owner` too); 20 confirmed anchors our build names otherwise
+     (2026-12-13): 11 where both forms land (the hash's tail cannot tell them: int kinds, access, struct / class),
+     the rest COMDAT twins (hash_map / hashtable find, _Construct / __construct) and EffectClass's and
+     CheckGadgetClass's deleting destructors, whose access contradicts their own `??1` anchors. The 6 doubled DirLock
+     / Packet_0074 thunks (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7): their February names, blocked
+     until `Unknown_DirLockStruct` and the DirLock class names are the client's.
+   * **Families off the order:** KVEncoder's Add_Accel_Elements and Add_Child; String_To_Value (59 slots) and
+     Value_To_String (58): one state class fits 28 of 40 and 36 of 40 overloads (429 and 638 states), so their tails
+     are right and both names are wrong; `String_To_String` is in Value_To_String's class but does not say what it
+     does, and about 110 blind names of two rounds miss both; MemberCallback's Is_Equal (23): its 23 overrides share
+     no state under 72 signature variants (access, const, bool / int / void, CallbackClass by reference or pointer):
+     another part of the tail is wrong; GadgetClass +0x2C (the `Action (KernelEventClass *, float, float, unsigned)`
+     overrides share no state: `KernelEventClass` (67 slots, no anchor) has no name of 1-3 words of the confirmed
+     classes' words); the effects' virtuals +0x18 / +0x1C / +0x20 (start, every frame, end: each shares one state
+     over 6 to 9 overrides; about 100 blind names each miss), the object watchers' +0x0C, the camera controllers'
+     `Unknown_14` (bool) and the render states' `Unknown_30`; the list interfaces' slots without a thunk name
+     (Highlight_Row 0x5A2FB0, Add_Member); the hash containers' bucket allocator (`_Bucket_allocator` is ours; about
+     1,440 names tried at chance, `allocator<T>` and 40 vector names too: needs new evidence); ui_registration's
+     `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward), at neither name: 4-byte types of their
+     own, probably enums; the payment types' enum behind `vector<PaymentTypeEnum>` (12 slots at 0x603E90-0x60BF10).
+   * **Classes still open:** UIAnalyzeClass (AnalyzeInterface, AnalysisInterface, AnalyzerInterface,
+     DismantleInterface miss); Unknown86CRecordClass, influence.cpp's base (InfluenceClass, ClientInfluenceClass
+     miss); Packet_7535Class, Packet_7536Class, Packet_007DClass, GMEditPlayerInventoryPacketClass,
+     GMViewMissionLogPacketClass, GameEditorRequestSpawnDefaultsPacketClass, Starbase_Avatar_ChangePacketClass (8 to
+     10 sure slots each; no three-word name of the packet vocabulary fits: `combosearch.py` with more words, or
+     four); UIPTMisClass / UIPTNewClass / UIPTPplClass (10 slots each). Weak class rows (class-renames.tsv `weak`):
+     LandPatchRecordClass -> DecorationStruct, NLPLexiconClass -> NLPLexicon (the client's text 'NLPLexicon not
+     initialized!'), RadarSystemClass -> RadarSystem, DeltaStarbaseClass -> StarBaseAuxDataClass. Leads, none proven
+     (workflow.md §3.6): ChatHistoryClass for Unknown67D430EntryStruct (3 of 3, 4e-4), WebBrowserClass for
+     SettingsStoreClass (3 of 4), UIMeshSliderClass for UISliderGadget (4 of 7), LoginModelInterfaceClass for
+     Unknown5DB670InterfaceClass (0.024), FindMemberStruct -> FindMemberPacketClass::PlayerStruct (3 of 3, 3e-5),
+     NLPClass -> NLP (3 of 10), CompositeMatrixMapperClass -> MatrixMapperClass (3 of 3), Unknown_8B4900Class -> Sem4
+     (1e-4 or weaker). Lever: a type off the order under every name may be nested in another class without a Class
+     suffix: search with the owner's scope (ClientLegoImplClass:: ChildData was found so). The type search
+     (`statesearch.py type-run`: every 1-2 word name of a 6,700-word vocabulary as one type over all the slots
+     spelling it, scored by prefix groups) ran over all 491 open types with 4+ slots on 2026-12-13; what is still
+     open had nothing under 1e-4 there, KernelEventClass and DurationClass not at 3 words either. Leads:
+     TutorialInfoClass::Get_Line and TutorialManagerClass::Get_Next_Line return TutorialActionClass * (their names
+     miss, Get_Action / Get_Next_Action too); RandomSound3DStruct (8 slots: not RandomSounds3DStruct).
+   * **Methods and signatures:** ClientObjectClass's uncalled planet-unit type tests 0x6F5C20 (types 16..18),
+     0x6F5C50 (17..18), 0x6F5D00 (21..23), 0x6F5D30 (22), 0x6F5AD0 (6), 0x6F5BD0 (14) (single slots: a list long
+     enough to find them finds chance hits too; Is_Explosion, Is_Sector_Object, Is_Area_Effect miss); the client item
+     properties' slot +0x08 `Unknown_08` (its 8 overrides share no state: their classes are open; search its callers
+     outside 0x530000-0x570000 first); ENBAssetManager::Recolor_Texture 0x48B7B0 and World_To_Grid 0x463E00 (Vector2
+     / Vector3, float * / float & all miss): name or signature suspect; StreamConnectionClass 0x823460 as a private
+     `Send` (0.018); wlib 0x8B6FE0 (no callers, the code of Wstring::get(void) 0x8B6FC0): a second `get` overload?;
+     the int-kind constructors of ChatWindowClass, ChatWindowHistory, ClientRedirectPacketClass and
+     JobDeletePacketClass (I / J / K ambiguous); FontSysEditGadget's constructor 0x6AA810 (NAME 1). The signature
+     audit's open rows (docs/data/signature-audit.tsv, `sigaudit.py --refresh` after a build): KVListClass::Get_Type;
+     SlotDataClass::Get_Signal_Map protected; CordMgr::Pump_Releases and ClientRedirectPacketClass's constructor;
+     `sigpass.py run` at names/2026-12-13 leaves the `__stdcall` rows of Update_Position (refuted) and
+     PacketSectorInfo's constructor (the bytes say no). Refuted, not to apply: const
      `EmoteCameraControllerClass::Stop`, `__stdcall` on Value_To_String(RaceType) 0x849060, private
-     RenderObjGadgetClass::Remove_Layer and SlotDataRenderClass 0x6A8A40, private ClientLegoRootClass constructor, const
-     ValueAccessor::Get and SignalMap::Remove, public ArrayList::shrinkVector, `unsigned` on ClientLegoImplClass::Process
-     / Get_Remote_IP / Send_Public_Key, DeltaMoney::Read, `__stdcall` on Update_Position and the RewardManager constructor.
-   * **Rounds and their tools:** `combosearch.py run` with a wider vocabulary (the open classes with 5+ sure slots
-     first), then a blind method round over the newly named classes only (`tier2_methods.py`); the two-model vote's
-     leftovers (D292: `.work/run-2026-11-29/bb3/final/`, filtered by today's tree; the weekly local vote, `namevote.py
-     jobs --since REV` on the Mac). IM8's search scripts into `tools/re/thunknames` with tests (ccs.py, acs, named_rows,
-     ccheck, chk in `.work/wt/IM8/.work/IM8/`, and the pthread shim that builds combosearch on Windows); thunkdiff /
-     vtslots as tools/re checks; the link-order check (`.work/week-2026-11-10/map_b_ordchk.py`) in names.py's review;
-     thunk-names.tsv's state: 0x6F5BF0 still reads `Is_In_Space` (the source has `Is_Planet_Unit`), the slots of
-     `.work/run-2026-12-03-eve/F5/guesses6.tsv` may be missing, the 12 DataBinderClass names still non-const-key: correct
-     the state (loop.py / export.py), never the files.
+     RenderObjGadgetClass::Remove_Layer and SlotDataRenderClass 0x6A8A40, const ValueAccessor::Get and
+     SignalMap::Remove, public ArrayList::shrinkVector, `unsigned` on ClientLegoImplClass::Process / Get_Remote_IP /
+     Send_Public_Key, DeltaMoney::Read, `__stdcall` on Update_Position and the RewardManager constructor.
+   * **Rounds and their tools:** `combosearch.py run` with a wider vocabulary (running on the Mac since 2026-12-13:
+     the 60 open classes with 5+ sure slots, depth 3 over a 6,700-word vocabulary, log kept there; then the open
+     classes with 5+ sure slots first), then a blind method round over the newly named classes only
+     (`tier2_methods.py`); the two-model vote's leftovers (D292: `.work/run-2026-11-29/bb3/final/`, filtered by
+     today's tree; the weekly local vote, `namevote.py jobs --since REV` on the Mac). IM8's search scripts into
+     `tools/re/thunknames` with tests (ccs.py, acs, named_rows, ccheck, chk in `.work/wt/IM8/.work/IM8/`, and the
+     pthread shim that builds combosearch and statesearch on Windows); thunkdiff / vtslots as tools/re checks; the
+     link-order check (`.work/week-2026-11-10/map_b_ordchk.py`) in names.py's review; thunk-names.tsv's state: the
+     slots of `.work/run-2026-12-03-eve/F5/guesses6.tsv` may be missing, the 12 DataBinderClass names still
+     non-const-key: correct the state (loop.py / export.py), never the files. Blind method rounds are worth more
+     against a family's exact state than against windows (2026-12-13: 2 of 6 and 1 of 9 families named, about 1e-5
+     expected false a round): run `statesearch.py families` after each naming landing and give the families with a
+     state to a round.
 
-B. **The `.bss` layout (lane B, 51,242 bytes of code operands).** 27,811 relocated dwords in code point at `.bss` objects
-   placed elsewhere; every later `.bss` operand waits on the first difference (IM6). Known: the nine unreferenced `.bss`
-   gaps (binary.md §5.9 (c): 0xBE4B64 after kv_pair.obj 816 bytes, 0xBE5308 after kv_util.obj 712, 0xBF3DB8 after
-   unknown_847d20.obj 400, 0xBE5C4C after ui_manu_util.obj 64, 0xBF40F4 after cordchannel.obj 40, 0xBE5C90 after
-   ui_mfd.obj 12, three of 4-8 bytes; 616 bytes after pkpointeffect.obj and 288 between htmlview and personality in the
-   two-stage map), dx8wrapper's statics (retail's order fits Zero Hour's Matrix4x4; the rename gains nothing until `.bss`
-   sits at the right base) and the -48 root and the pk / htmlview / ui_manu_util blocks (`operandwalk.py`, IM3). IM6's
-   skeleton objects / gap variables were refused on 2026-12-13 for gaining no bytes then; **next: a trial that fills
-   the gaps in client order with unreferenced variables of each gap's size S in the named objects (the gap's place is the
-   evidence of its owner, binary.md §5.9), measured with imageresidue.py's lane B**, landed as D137 provisional
-   placements if lane B falls. Check first which object owns each gap (a code-less object of §5.5 may sit there instead).
+B. **The `.bss` layout (lane B).** Absolute operands in code point at `.bss` objects placed elsewhere; every later operand
+   waits on the first difference. Left:
+   * Globals that wait on the publics count (item A's split pointer): Mouse 0xBDAACC, cordchannel's 40 bytes at 0xBF40F0,
+     the 616 bytes at 0xBF4174 (after pkpointeffect.obj).
+   * htmlview's four Alpha commons 0xC4153C-0xC41557 (no source form).
+   * The first nonzero level is now unknown_42f360 (-8): a 1-byte `_PermStringInit` from permstr.h would fit; no evidence.
+   * The `$S` guard-number objects (referral, unknown_474530, unknown_4f7ef0, intrface, encode, time_string_format): the
+     counter shift fits several values and no client evidence names the missing statics (the shift table is in
+     `.work/log/guardtable.log`).
+   * main.obj's ATL COMDAT order; version.obj's three unnamed variables (their order is lost: a name chosen only to
+     sort is refused, C29).
+   * The Delta templates' UnknownGlobal commons (91; item A) and dx8wrapper's statics (Matrix4x4; item A).
+   * The library / commons operands at about -752 wait on the app `.bss` total.
 
 C. **Displaced bodies: emission orders (lane C's largest runs).** `imageresidue.py --tsv` lists them worst first (residue
    close to the size = the body is displaced, not wrong). The runs and their known blockers:
    * spln_db (Load_Entry 0x488870, SplineEntryClass::Unpack / Pack / constructors 0x489830 / 0x489660 / 0x489050 /
-     0x489480, Load_Chunks 0x488500, ~HashListClass 0x489C70, Load_Hermite 0x488DC0: about 4,000 bytes), rs_list and
-     rs_proj_sup: the late GenericNode / GenericList / RefCountClass inlines, a /YX creator lag (`pchorder.py`,
-     `lagmodel.py`, workflow.md §3.1.2): they fit with about 300 pad equivalents more ahead of listnode.h / refcount.h
-     and no header they use gives it (lead: the client's `__FILE__` / include-route evidence for a heavy first include).
-   * unique_design_id_lookup (0x500DC0-0x502600: basic_istream / basic_iostream / basic_stringbuf / hash_map instances,
-     about 3,600 bytes): the early basic_ios / basic_iostream instances come from our source (P-FO5 refuted: the client's
-     `<deque>` and iostream headers are VC6 RTM's, as ours): find each instance's first use (an owning class's implicit
-     destructor, header order, /YX state). The saved Dinkumware files are negative evidence.
+     0x489480, Load_Chunks 0x488500, ~HashListClass 0x489C70, Load_Hermite 0x488DC0: about 4,000 bytes) and rs_list's
+     RefCountClass pair 0x45CC10 / 0x45CC30: the late GenericNode / GenericList / RefCountClass inlines, a /YX creator lag
+     (`pchorder.py`, `lagmodel.py`, whose `reorder` prints a per-move report; workflow.md §3.1.2). spln_db needs inline mass
+     ahead of listnode.h / refcount.h and no header they use gives it; rs_list's pair is 0x110 early, with about 20 pads
+     between ini.h and assetmgr.h (lead: the client's `__FILE__` / include-route evidence for a heavy first include).
    * avatar_desc (KVArrayAccessorClass Get / Set / Clone 0x4C32D0 / 0x4C34D0 / 0x4C37E0, substr 0x4C39B0, about 1,500
-     bytes, and its three literals 0xB7441C-0xB74488 reversed): a plain class keeps npos but emits in definition order, a
-     template folds npos and loses 0x4C32D0 / 0x4C34D0; untried: /YX header-inline emission order.
+     bytes, and its three literals 0xB7441C-0xB74488 reversed): the emission rule is measured (a plain class keeps npos but
+     emits in definition order, a template folds npos and loses 0x4C32D0 / 0x4C34D0); the client's Get before Set needs a
+     mechanism.
    * sclient (vector<AvatarDescriptionClass *>::insert 0x756D60 and hashtable<pair<unsigned, AvatarClass *>>::
-     initialize_buckets 0x7569D0, about 1,070 bytes); enbassetmgr (Recolor_Vertices 0x48C590, Remove_Plt_Meshes 0x48E620,
-     StringClass::operator= 0x48C500 / 0x48CA70 behind their first users: the lag kind; about 1,450 bytes); the
-     GalaxyInfoClass vector's insert / erase 0x617B70 / 0x617F70 (about 900); LinkedList<CordMessage>::remove 0x856500,
-     ArrayList<unsigned long>::remove 0x8561D0 and ObjectPoolClass<CordChannel> 0x8563E0 (the cord files, about 1,000);
-     PxList::Insert 0x44BFC0 (px, 525); _Tree<TCPListenerClass *>::insert 0x82B1E0 (511) and Key_Exchange's `_Inc`
-     0x82B590 (`++it` fixes the order, costs 0x829180); vector<string>::resize 0x8188F0 (skillnam, 431); basic_string::
-     replace 0x4FDBE0 and hash_map::operator[] 0x4FD980 (symbol_substitution, about 700); vector<int>::operator= 0x5C0970
-     (372); ChatWindowClass::Free_Fonts 0x67F680 and InventoryRenderClass's constructor 0x68BF10 (behind the NOT EXACT
-     Resize_Fonts / Update_Render); the five DataBinderClass<ClientObjectClass const *>::Get_Value_Map copies 0x7A1050 -
-     0x7A1B50 and their hashtable erase copies (about 1,400); SteeringClass::Pursue / Arrive 0x4479F0 / 0x447B30 and
-     WWMath::Inv_Sqrt 0x447C40 (unknown_445740: the client has it behind Arrive; crc.h or wwfile.h ahead of it give the
-     order but neither is in the unit's include set); KeyQueueClass::Add 0x42EEC0 and input.obj's KernelEventClass
-     constructor 0x42ED50 (D185 two-layer device).
+     initialize_buckets 0x7569D0, about 1,070 bytes: each order-correct form of the insert grows 0x7511A0 by 2 bytes
+     through the inline budget); enbassetmgr (Recolor_Vertices 0x48C590, Remove_Plt_Meshes 0x48E620, StringClass::operator=
+     0x48C500 / 0x48CA70 behind their first users: the lag kind, wwstring.h's text; about 1,450 bytes); the cord files'
+     completion order (LinkedList<CordMessage>::remove 0x856500, ArrayList<unsigned long>::remove 0x8561D0 and
+     ObjectPoolClass<CordChannel> 0x8563E0, about 1,000); PxList::Insert 0x44BFC0 (px, 525: a /YX creator lag, px is /YX in
+     the client); _Tree<TCPListenerClass *>::insert 0x82B1E0 (511) and Key_Exchange's `_Inc` 0x82B590 (`++it` fixes the
+     order, costs 0x829180); vector<string>::resize 0x8188F0 (skillnam, 431); basic_string::replace 0x4FDBE0 and
+     hash_map::operator[] 0x4FD980 (symbol_substitution, about 700); ChatWindowClass::Free_Fonts 0x67F680 and
+     InventoryRenderClass's constructor 0x68BF10 (behind the NOT EXACT Resize_Fonts / Update_Render); the five
+     DataBinderClass<ClientObjectClass const *>::Get_Value_Map copies 0x7A1050 - 0x7A1B50 and their hashtable erase copies
+     (about 1,400; behind Bind's D302 device); SteeringClass::Pursue / Arrive 0x4479F0 / 0x447B30 and WWMath::Inv_Sqrt
+     0x447C40 (unknown_445740: the client has it behind Arrive; crc.h or wwfile.h ahead of it give the order but neither is
+     in the unit's include set); KeyQueueClass::Add 0x42EEC0 and input.obj's KernelEventClass constructor 0x42ED50 (D185
+     two-layer device).
    * Smaller known cases: auxdata 0x4A4780 and skillnam 0x818B70 (class completion order, no header evidence);
      unknown_431e30 0x4334D0 (its __stl_next_prime one function early; reuses no .pch); timer_manager 0x4A0F90 (its own
      object fixes the order; the matcher credits it only inside timer_manager's exact range); encode 0x4AA140 (`??_G` one
-     wave late); 0x4C8870 ~ExprMathEvalClass<float> (the unwind funclet 0xAA70C0 references it early); ui_mesh
-     ~UIMeshClass 0x5B8640 ahead of Load_Model 0x5B8850; w32mouse's ~MouseHandlerClass (KernelTaskClass's in-class
-     virtuals' .pch weight); winmsg, inpkeys (0x42BD38, 1,519), unknown_79d250, fp_ita, input and enbassetmgr's mid-file /YX
-     pattern; bridge_int's 50.0f 0xAEEA40 (each form loses Do_Frame 0x53BD40); the thunks ours has and the client lacks
-     (each needs a not-exact body: Create_NEW<MeshClass> in LandClass::Build_Decorations, ??1CharacterViewSoundClass,
-     delete_node of hashtable<pair<unsigned int, AvatarClass*>> in SpaceClientClass::Unknown_745750); Unknown_671300Class
-     and ThrustButtonClass in files of their own (about +300 image bytes each): check whether the client's object order
-     has them as objects; gd_screen.cpp (ScreenGadget, 0xAFAB64 before its prime list) could be gd_scut_proxy.cpp's head.
-   * The library region: COMSUPP's start (7 bytes of int3 before `_com_issue_error` 0xA401F0 that ours lacks; retail links
-     SP4's own COMSUPP.LIB, D317, so the cause is elsewhere: the LIBCMT member before it (`__mbschr` ends at 0xA401E9) or
-     LINK's placement; the 7 bytes displace `_com_invoke_helper` 0xA4029B and the old iostreams up to 0xA41C70, about
-     3,000 bytes); shdrenderer's base destructor / ??_G order 0xA085F0 (6 forms); the adjustor-thunk orders (boxrobj 96
-     bytes, bmp2d, two HAnim); LIBCMT's in-pass order (___dtoxmode, __mbsicmp).
+     wave late); 0x4C8870 ~ExprMathEvalClass<float> (the unwind funclet 0xAA70C0 references it early); scriptedmovie's
+     Objects.size() 0x80AA50 (out of order at the cost of its D302 device, lines 1455-1457); w32mouse's ~MouseHandlerClass
+     (KernelTaskClass's in-class virtuals' .pch weight); winmsg, inpkeys (0x42BD38, 1,519), unknown_79d250 (a member
+     template case), fp_ita, input and enbassetmgr's mid-file /YX pattern; bridge_int's 50.0f 0xAEEA40 (each form loses
+     Do_Frame 0x53BD40); the thunks ours has and the client lacks (each needs a not-exact body: Create_NEW<MeshClass> in
+     LandClass::Build_Decorations, ??1CharacterViewSoundClass, delete_node of hashtable<pair<unsigned int, AvatarClass*>>
+     in SpaceClientClass::Unknown_745750); gd_screen.cpp (ScreenGadget, 0xAFAB64 before its prime list) could be
+     gd_scut_proxy.cpp's head.
+   * The library region: the adjustor-thunk orders (boxrobj 96 bytes, bmp2d, two HAnim): all three groups are ours rotated
+     by exactly one place.
    * Order fixes move few bytes while a stage-1 stand-in changes: any ui_registration.cpp / fp_tt.cpp change needs stage
      1's stand-in regenerated and its pad re-derived (workflow.md §3.0, `stage1data.py code --pad`); the FpTTClass::
      Unknown_08 pad is provisional (binary.md §5.15): remove it when stage 1 no longer needs it.
@@ -1038,22 +1052,12 @@ D. **Bodies that differ (lane C's rest).**
      §3.1.1's model) is the shared lead; which bool-return form gives a bare `setcc al` without the `xor`.
 
 E. **Data, imports, relocations (lane D).**
-   * `.rdata` (3,180 outside thunk references): 0x62AA20's -0.29f (dead in retail; the client reads the literal, ours
-     folds it to immediates); shattersystem -1/1; the constants `datacmp.py --objs build/app/obj` prints (gd_slider's
-     seven 0xB8D430-0xB8D448, starmap_data's 0xB9F38C / 0xB9F390 and bandwidthaccounting's WINDOW / WINDOW_IP const in
-     ours, in .data in the client; gd_buffgadg's 0xB8CEC4 / 0xB8CEC8 float variables in the client, literals in ours;
-     AUTH_PRODUCT in ui_avatar_cust, ui_avatr and ui_shipcust; the unplaced symbols, `--list-unplaced`); the unwind maps
-     that differ (`unwind.py audit --named --by-lib`: 0x5F0F10 in ui_registration.obj, only a contrived this-copy gives its
-     funclet slot; 0x540E90 in intrface.obj); wnet compiled without the source alias (tcpqueue.cpp's `__FILE__` carries the
-     tree's path; the client's `e:\build\beta\G\libs\wwonline\wnet\tcpqueue.cpp` 0xBB7500); the orphan `__FILE__` literals'
-     include spellings (ui_analyze, ui_avatar_cust, viewbttn, tsk_login, the first packets object, co_subtype_base; D283:
-     the client's `__FILE__` spellings per function in `.work/coord/include-routes-2026-12-06.tsv`; cpacket.cpp and
-     pkmessageline.cpp have `..\shared\duration.h` where ui_cpit / ui_missn / skill_data have `..\shared/duration.h`).
-   * `.data` (241): `__stl_prime_list` is 336 against retail's 335 (its owner among music* / sectorsound); a CRT difference
-     of 8 bytes in the library .data (IM3); the client's .data group 48 bytes longer (zeros, no evidence where).
-   * `.idata` (1,210): each DLL's IAT / ILT entry order (17 DLLs, sets equal, hint / name strings at equal addresses since
-     D317); neither LINK's symbol hash nor a reversal explains it (forward 227, reverse 103 of 423 in place).
-   * `.reloc` (1,588) follows `.text`; the CRT / STL tail's 370 unmatched functions (39,878 bytes): which library members
+   * `.rdata` (3,180 outside thunk references): `_LetterboxBarHeight` 0xBE8B90 (`.rdata` in ours, `.data` in the client:
+     unknown_screenfade); the unplaced symbols (`datacmp.py --objs build/app/obj --list-unplaced`); the unwind maps that
+     differ (`unwind.py audit --named --by-lib`: 0x5F0F10 in ui_registration.obj and 0x540E90 in intrface.obj: an
+     eliminated temp slot).
+   * `.data` (241): a CRT difference of 8 bytes in the library `.data` (IM3).
+   * `.reloc` (1,588) follows `.text`; the CRT / STL tail is now 345 bytes of non-thunk residue: which library members
      they are.
 
 F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
@@ -1081,54 +1085,20 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      tests/pklayout does not compile (`tools/re/pklayout.py gen`, then `build`).
 
 G. **Source faithfulness without image bytes** (at each file's next edit; none blocks completion).
-   * Dead-code budget devices (D302): the rows of `docs/data/budget-devices.md` without a mark (replace, remove or mark by
-     D303, the files with most functions first; `budgetdev.py measure`); scan and measure at every handoff; budgetdev.py
-     misses a call in its own `if (0) { f(); }` (soundlib.cpp's two in 0x43D3E0); workflow.md §3.1.1 / §3.1.2 / §3.9's rows
-     that still give dead reads as the lever, rewritten as diagnostics; D302 marks missing at cpacket.cpp:402 and :2486,
-     soundlib.cpp:179 / 183, unknown_7cef30.h:259, ui_buff.cpp:190 (0x5615C0, only a comment), frameint.cpp's
-     Build_Memory_Statistics. The per-file leads for the devices left (starmap_pip 0x7C2850 / 0x7C2760 / 0x7C30E0, ui_group
-     0x597E40, delta_item_array 0x596770 / 0x598920, ui_manu 0x5B3850 / 0x5B1ED0 / 0x5B3640 / 0x5B2BD0, ui_buff 0x561030,
-     cpacket 0x734130, the sclient / co `auto_inline(off)` pragmas around 0x6F3ED0, ui_starbase 0x6390A0, projscen 0x495990,
-     ui_registration's Group_Status layer and its `auto_inline(off)` on 0x5F8EA0 / 0x5F2950, and the rows 7536-7561) are in
-     the register and attempts.csv; every function they hold is exact.
-   * Provisional placements (D137): `tools/re/placements.py` lists the marked ones in data/placements.md (placements.py
-     ignores its arguments: `--help` rewrites the file; regenerate it); the unmarked ones are in
-     data/placements-unmarked.md; to mark at their next edit: client/sclient_views.h, client/scriptedmovie.h,
-     shared/active_iterators.h, common/network_ini.h, ObjectTypeEnum in co.h, InvTypeEnum in inv_transaction.h,
-     item_effect.cpp, unknown_445740.cpp, ui_item_examination_attributes / _description / _specials.cpp,
-     expr_lexer_matchers.cpp, expr_math_token.cpp, expr_math_float.h, expr_math_int.h, and the interim placements of the
-     2026-12-10 to 2026-12-13 rounds (tsk_login.h's include placement, cpacket's sclient.h before eff_o.h, w32mouse's
-     wwmath.h, ProjectedDecalClass in aux_projected_decal.h, WW3DLightAttenuationType in unknown_82ecb0.h,
-     unknown_root_time.h's includers, the shared Or_Flags, GameDispatchBaseClass for 0x7C9CD0 / 0x7CD730, effect_description.h's
-     one-member accessors, starmap_data's unbraced guards, unknown_4f7ef0.cpp / signal_base.h, unknown_4914c0.cpp,
-     chat_defs.cpp's Unknown_BA8C20, KernelClass::Unknown_443D70, ui_log's tables, "Job Accepted", DistortionList as
-     UnknownDistortionClass's static member, the first direct `_stricmp()` in unknown_htmlattrib.cpp, gamedispatch_i as C++,
-     the uncalled copy constructors of RenderStateTrackerClass and InputDispatcherClass). unknown_memregistry's `Servers`
-     in a local holder class: probably MemoryConnectionFactoryClass's static member (memconn.h).
-   * File names: packets/relationship.cpp (0x848C80) links between app\Common's pal_mgr.cpp and prof.cpp: move it to
-     app/common under a stem that sorts between them; wwudp/unknown_cordmsg.cpp -> cordmsg.cpp; client/html/
-     unknown_htmlattrib.cpp: check tagset.cpp (TagSet is thunk-confirmed); main/unknown_445560.cpp (the build info);
-     client/unknown_798ae0 (NullCameraControllerClass); the packet files out of alphabetical order
-     (`.work/run-2026-11-27-night/pkorder-proposals.md`); do not rename by class (D289): ui_groupfind,
-     ui_attrb_skill_panel, ui_petition_avatar_pip, gd_dynamicelement, backint, gd_gauge, ui_inv.
-   * Field and local names: RenderObjGadgetClass::Unknown34 -> FontStyle (accepted, apply with names.py); FontSys's
-     `Unknown2F4` [0] scale, [1] rotation; slot_data.h's Unknown30 / Unknown40 -> ShownIndices / ShownSlots;
-     wwaudio/Sound3D.h:69 `_UnknownDopplerFlag` -> `_DopplerEnabled`; fontsys.cpp's provisional file-scope structs for
-     +0x2B4 and +0x430 (the real sub-objects wait for the object's layout); DbgStepDeque (dbgmgr.cpp: a std::queue / stack?);
-     ui_manu's Unknown_Filter_Seconds; ui_attrb_skills.cpp: is Process_Input's default arm a call of Unknown_54A860?;
-     0x6F5C20-family names above are function names (item A).
-   * Small fixes: ui_symbolchat 0x64A9B0 calls the Add_Object overload 0x5175B0 where the client calls 0x517690 (same
-     code; a call target, so image bytes); sbaseview.cpp:1418's memory sum order (texture, index, vertex in the client);
-     symbols_named.json: Split_String 0x4F9D90, 0x58A640 is DynamicWindowInterface::Get_Center (not MeshClass::Set_Name),
-     the `__construct` node and pair addresses (symbols.json still names `_Construct`, e.g. 0x4EB460, 0x4DA010),
-     `Ref_Cast<FontSys>` 0x589CA0, `Add_Pointer` 0x4B2BB0 0x4B2CF0 0x4B2E80, `Create_NEW<LookupTableClass>` 0x4EE9F0, and
-     symbols.json names for the ledger-exact 0x5BCE50, 0x5BD540, 0x6D60C0, 0x6D64C0, 0x4654E0; accepted-corrections.json's
-     0x6D80A0 entry can go; stale text: workflow.md's two notes on the removed aux pad (near lines 1948, 2789), the
-     coordinator-pacing skill's pad sweeps, packet-flow.md and library-matching.md where they cite finished section 4
-     items, decode-path.md:36 and library-matching.md:346 (the root object starts at 0x4A3B40), fontsys.h:86,
-     ui_scan.cpp:1077, fp_tt.cpp:530, client_item_property_attribute.h's "Partial ... not yet rebuilt", the "NOT EXACT:
-     0.93" score snapshots in comments; 7 redundant `(X *)` casts on `As_...()` slots in starmap_pip.cpp;
-     stl_hashtable.h's `_M_destroy_val` stays a marked layer.
+   * Dead-code budget devices (D302): scan and measure the register at every handoff (`budgetdev.py measure`; a removal
+     needs a full verify, not trybatch alone). The per-file leads for the devices left are in the register and
+     attempts.csv; every function they hold is exact: starmap_pip 0x7C2850 / 0x7C2760 / 0x7C30E0, ui_group 0x597E40,
+     delta_item_array 0x596770 / 0x598920, ui_manu 0x5B3850 / 0x5B1ED0 / 0x5B2BD0, ui_buff 0x561030, cpacket 0x734130, the
+     sclient / co `auto_inline(off)` pragmas, ui_starbase 0x6390A0, projscen 0x495990, ui_registration's Group_Status layer
+     and its `auto_inline(off)` on 0x5F8EA0 / 0x5F2950.
+   * File names: the packet files pkregistrationresult, pkreferralpointsavailable, pknotelist, pksetclienttype and
+     pkloungenpc (their window only; no stem of the class fits, and a name with no evidence beyond the window is not
+     taken); do not rename by class (D289): ui_groupfind, ui_attrb_skill_panel, ui_petition_avatar_pip, gd_dynamicelement,
+     backint, gd_gauge, ui_inv.
+   * Field and local names: fontsys.cpp's provisional file-scope structs for +0x2B4 and +0x430 (the real sub-objects wait
+     for the object's layout).
+   * Small fixes: fp_tt.cpp:530 (a stage-1 stand-in's text: needs a stage-1 branch); stl_hashtable.h's `_M_destroy_val`
+     stays a marked layer.
 
 H. **Tools that serve A-E or the landings** (candidates for GitHub issues).
    * dsp.py's exact workspace lacks the wwmath repeat on the link line (build.py has it); the IDE projects list
@@ -1160,6 +1130,9 @@ H. **Tools that serve A-E or the landings** (candidates for GitHub issues).
      row kind, its measure cache leaking unrelated rows, and trybatch's "free" in ui_registration; tools/re RegisterTest's
      two failing tests (their fixture lacks symbols.json); a disassembler for our linked exe; `.work/a12/emu.py` into
      tools/re as `emucmp.py` (behaviour check by execution for NOT EXACT functions).
+   * Name lead: `bssorder.py` (VC6's `.bss` name order as an oracle) reproduces the order of 58 of 76 Westwood library
+     objects (135 of 135 on its audit set); the 18 it misses are the lead for a closed form of the order (a match on an
+     object of 9+ variables is name evidence, on 3-4 only a tiebreak).
    * `run_branch.py claim` refuses a range whose functions are all exact and library functions (a contributor cannot
      claim one): device removals and library work need a claim form.
    * Harness: e2e.py warns when the client has no movie library; the CLIENT_CHAT_REQUEST-after-SERVER_HANDOFF race left

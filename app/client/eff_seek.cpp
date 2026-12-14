@@ -43,7 +43,7 @@ Unknown6F0580EffectClass::Unknown6F0580EffectClass(ClientClass *client, unsigned
 }
 
 // 0x6F06E0
-Vector3 Unknown6F0580EffectClass::Unknown_08(const Vector3 &)
+Vector3 Unknown6F0580EffectClass::Get_Closest_Position(const Vector3 &)
 {
 	return(RObj->Get_Position());
 }

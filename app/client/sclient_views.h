@@ -79,7 +79,7 @@ class SpaceTalkTreeInterface;		// NAME 2 d24: class-from-file (D24) for ui_talkt
 class GalaxyMapClient;		// NAME 2 d24: class-from-file (D24) for galaxy_map_client.cpp (constructor 0x7A4830, 0xCC bytes)
 class TargetSelectClass;			// NAME 2: the asserts' 'targeting' (mainview.cpp, ui_mfd.cpp, ui_group.cpp); constructor 0x7C6120, 0x14 bytes
 class PlayerAuxDataClass;
-class SClientUnknown12C4Class;	// NAME 1: neutral (D10): the elements of SpaceClientClass +0x12C4
+class AuxDataClass;	// the elements of SpaceClientClass +0x12C4 (auxdata.h)
 class DecalLibraryClass;	// NAME 1: neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it
 class EnvironmentMapManagerClass;	// NAME 5 thunk confirmed; was EnvMapManagerClass
 class SClientUnknown12BCClass;	// NAME 1: neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor)

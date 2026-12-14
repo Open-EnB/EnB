@@ -751,7 +751,7 @@ Quaternion Build_Quaternion(const Matrix3 & mat)
 	return q;
 }
 
-Quaternion Build_Quaternion(const Matrix4 & mat)
+Quaternion Build_Quaternion(const Matrix4x4 & mat)
 {
 	float tr,s;
 	int i,j,k;
@@ -848,9 +848,9 @@ Matrix3D Build_Matrix3D(const Quaternion & q)
 	return m;
 }
 
-Matrix4 Build_Matrix4(const Quaternion & q)
+Matrix4x4 Build_Matrix4(const Quaternion & q)
 {
-	Matrix4 m;
+	Matrix4x4 m;
 
 	// initialize the rotation sub-matrix
 	m[0][0] = (float)(1.0 - 2.0 * (q[1] * q[1] + q[2] * q[2]));
@@ -924,3 +924,6 @@ void Quaternion::Randomize(void)
 // Earth & Beyond client (reconstruction): changes to Renegade's quat.cpp (frozen 2026-11-07 from importer.py)
 // EnB: Fast_Slerp (line 264 at the freeze): C-equivalent comment for the inline assembly above this line
 //       (conventions.md, Inline assembly; was annotations.py)
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

@@ -49,7 +49,7 @@ public:
 	virtual void Process_Messages();							// +0x10 0x7428F0: pumps the window's message queue (the base's name kept)  // NAME 5 thunk probable
 	virtual int Do_Frame(bool focused);					// +0x14 0x742B60: ClientTaskClass::Sector, 0 .. 5
 	virtual SpaceClientClass *As_Space_Client() { return(this); }		// +0x18 0x740AC0 (the base's returns 0)  // NAME 5: the FAIL_IF '!client->As_Space_Client()' (0xBA78A0)
-	virtual unsigned Set_Avatar_ID(unsigned id);		// +0x24 0x745730: the base's
+	virtual int Set_Avatar_ID(int id);		// +0x24 0x745730: the base's
 	virtual bool Handle_Command(const char *text);			// +0x34 0x74ABC0: the chat line's '/' commands ('/group', 'Unable to camp - insufficient marshmallows.'); true when it was one  // NAME 5 thunk probable [text 1]: the chat line
 	bool Unknown_747510(const char *text);				// 0x747510 (0x74ABC0: '/group ...')  // NAME 1 [text]: the chat line
 	bool Unknown_745FF0(const char *text);				// 0x745FF0 (0x74ABC0: '/chat ...')  // NAME 1 [text]: the chat line
@@ -175,7 +175,7 @@ public:
 	RefCountClass *Unknown12B8;							// +0x12B8 (0x74C370: released, set, referenced)
 	SClientUnknown12BCClass *Unknown12BC;				// +0x12BC (Shutdown deletes it)
 	PlayerAuxDataClass *AuxData;							// +0x12C0 (0x7518A0's G_ASSERT '!AuxData' before its new; AUX_DATA 27 decodes into it)  // NAME 2 builder: the assert's name
-	VectorClass<SClientUnknown12C4Class *> PlayerVarAuxData;	// +0x12C4 vtable 0xB032BC, one entry (NULL; 0x7518A0 sets it to a new HullPreviewAuxDataClass)  // NAME 2 builder: 0x7518A0's assert '!PlayerVarAuxData[lp]'
+	VectorClass<AuxDataClass *> PlayerVarAuxData;	// +0x12C4 vtable 0xB032BC (VectorClass<AuxDataClass *> by the thunk order: 7 of 8 slots), one entry (NULL; 0x7518A0 sets it to a new HullPreviewAuxDataClass)  // NAME 2 builder: 0x7518A0's assert '!PlayerVarAuxData[lp]'
 	int Unknown12D4;									// +0x12D4
 	CharacterTicketClass Ticket;									// +0x12D8 NAME 1: ClientTaskClass::Init copies the ticket here  // NAME 2 builder
 	bool Unknown1320;	bool Get_Unknown1320() { return(Unknown1320); }	// +0x1320 (true); the getter: 0x6F5140's three inline copies in 0x6FCB70 and mainview 0x5137F0's argument slot read the flag through it  // NAME 1 neutral [Unknown1320 1 neutral, Get_Unknown1320 1 neutral]: placeholders kept: the flag turns WW3D's overbright modify on at a model's load (0x6F5140) and goes to Create_Land and the environment maps

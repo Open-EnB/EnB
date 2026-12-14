@@ -3122,7 +3122,7 @@ void AvatarClass::Unknown_7860A0()
 bool AvatarClass::Process_Tutorial()
 {
 	if (Desc.Avatar_Type != 0) {
-		TutorialLineStruct *line = TutorialManagerClass::TheTutorialManager->Get_Next_Line();
+		TutorialActionClass *line = TutorialManagerClass::TheTutorialManager->Get_Next_Line();  // NAME 2 builder
 		if (line) {
 			const char *text = line->Text;
 			Say_Text(text);

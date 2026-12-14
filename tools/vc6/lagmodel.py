@@ -5,7 +5,10 @@ fit for real units. Host VC6 only (vc6config's vc6_root); plain cl runs in .work
     python tools/vc6/lagmodel.py order UNIT.cpp               the unit's object order with client addresses
     python tools/vc6/lagmodel.py sweep UNIT.cpp K1,K2,.. [--before LINE] [--watch S1,S2]
     python tools/vc6/lagmodel.py weigh UNIT.cpp 'inc1|inc2,inc3' [--watch SYMBOL]
-    python tools/vc6/lagmodel.py reorder UNIT.cpp [--all]  each own #include moved to each earlier slot: fewer out of order?
+    python tools/vc6/lagmodel.py reorder UNIT.cpp [--all] [--partial] [--text VARIANT.cpp] [--depth 2]
+                                    each #include moved to each earlier slot: per move the out-of-order functions it
+                                    fixes (+) and breaks (-), each with its place (@own<k>: behind the unit's k-th own
+                                    function; after <the client address of the row before it>)
 
 THE MODEL (image builder IM7, run 2026-12-13; every rule measured on VC6 SP4 with `check`'s cases):
 * Mass. Every function body the front end parses has a mass: its IL (statements and expressions; dead code such
@@ -43,6 +46,7 @@ groups (encode: in-class constructors give ~R ??_GR U4 U8 ??_GLeaf ~Leaf ??_GCom
 of the constructors and ~R; only implicit constructors give the client's ??_GLeaf ??_GComp ~Leaf ~Comp).
 """
 import argparse
+import atexit
 import bisect
 import json
 import os
@@ -100,6 +104,14 @@ def cl_env():
     e['PATH'] = os.path.join(root, 'Common', 'msdev98', 'BIN') + ';' + os.path.join(root, 'VC98', 'BIN') + ';' + e['PATH']
     e['INCLUDE'] = os.path.join(root, 'VC98', 'INCLUDE') + ';' + os.path.join(root, 'VC98', 'MFC', 'INCLUDE')
     e['LIB'] = os.path.join(root, 'VC98', 'LIB')
+    # a TMP of this process's own: VC6 names its intermediate files in TMP, and these runs of cl outside the
+    # machine lock beside a build or verify in the shared TEMP failed its cl with C1083 (run 2026-12-13, IM4)
+    # (a short path: VC6 fails a long TMP with C1076 / C1001 on heavy units)
+    t = os.path.join(os.environ.get('TEMP') or os.environ.get('TMP') or WORK, 'lm%d' % os.getpid())
+    if not os.path.isdir(t):
+        os.makedirs(t)
+        atexit.register(shutil.rmtree, t, True)
+    e['TMP'] = e['TEMP'] = t
     return e
 
 
@@ -402,21 +414,75 @@ def include_moves(text):
     return out
 
 
+def landing(rows, names, addresses=None):
+    """{name: (index in object, index of the own function it follows (-1: none), the symbol just before it, the
+    client address of the nearest earlier row that has exactly one)} for each of NAMES the object holds: where a
+    symbol lands, for the reorder report."""
+    want, own, res, last_addr = set(names), -1, {}, None
+    for i, (n, o, _) in enumerate(rows):
+        if n in want and n not in res:
+            res[n] = (i, own, rows[i - 1][0] if i else None, last_addr)
+        if o:
+            own += 1
+        a = (addresses or {}).get(n, [])
+        if len(a) == 1:
+            last_addr = a[0]
+    return res
+
+
+def move_report(base_bad, bad):
+    """(fixed, broken) for one candidate: the out-of-order names a move puts in order, and those it puts out of
+    order, each in the order of the list they come from."""
+    b0, b1 = set(base_bad), set(bad)
+    return [n for n in base_bad if n not in b1], [n for n in bad if n not in b0]
+
+
+def format_move(label, base_bad, bad, rows, addresses, width=40):
+    """One report line for a move: label, fixed / broken / left counts, then each fixed or broken symbol and the
+    place it lands (`@own<k>` behind the k-th own function, `after <client address of the previous placed row>`)."""
+    fixed, broken = move_report(base_bad, bad)
+    land = landing(rows, fixed + broken, addresses)
+    parts = []
+    for tag, names in (('+', fixed), ('-', broken)):
+        for n in names:
+            i, own, _, prev = land.get(n, (None, None, None, None))
+            parts.append('%s%s@own%s%s' % (tag, short(n)[:width], own, ' after %X' % prev if prev else ''))
+    return '%-60s fixed %d broken %d left %d  %s' % (label, len(fixed), len(broken), len(bad), ' '.join(parts))
+
+
 def cmd_reorder(a):
     addrs = client_addresses()
     path = os.path.abspath(a.unit)
-    text = open(path).read()
+    text = open(a.text).read() if a.text else open(path).read()
     stem = os.path.basename(path)[:-4]
-    base = out_of_order(object_order(compile_unit(path, text, f'{stem}__r')), addrs)
-    print('as is: %d out of order' % len(base), flush=True)
+
+    def order_of(t, tag):
+        rows = object_order(compile_unit(path, t, tag))
+        return rows, out_of_order(rows, addrs)
+
+    rows0, base = order_of(text, f'{stem}__r')
+    print('as is: %d out of order %s' % (len(base), ' '.join(short(b)[:40] for b in base)), flush=True)
+    better = []
     for i, (label, t) in enumerate(include_moves(text)):
         try:
-            bad = out_of_order(object_order(compile_unit(path, t, f'{stem}__r{i}')), addrs)
+            rows, bad = order_of(t, f'{stem}__r{i}')
         except RuntimeError:
             print('%-60s does not compile' % label)
             continue
-        if len(bad) < len(base) or a.all:
-            print('%-60s %d %s' % (label, len(bad), ' '.join(b[:40] for b in bad[:4])), flush=True)
+        fixed, broken = move_report(base, bad)
+        if len(bad) < len(base):
+            better.append((label, t, bad))
+        if len(bad) < len(base) or (a.partial and fixed) or a.all:
+            print(format_move(label, base, bad, rows, addrs), flush=True)
+    if a.depth > 1:
+        for j, (label1, t1, bad1) in enumerate(better):
+            for i, (label2, t2) in enumerate(include_moves(t1)):
+                try:
+                    rows, bad = order_of(t2, f'{stem}__r{j}_{i}')
+                except RuntimeError:
+                    continue
+                if len(bad) < len(bad1):
+                    print(format_move('%s; %s' % (label1, label2), base, bad, rows, addrs), flush=True)
 
 
 def main():
@@ -437,6 +503,9 @@ def main():
     r = s.add_parser('reorder')
     r.add_argument('unit')
     r.add_argument('--all', action='store_true', help='print every move, not only those with fewer out of order')
+    r.add_argument('--partial', action='store_true', help='print also the moves that fix some and break as many')
+    r.add_argument('--text', help='start from this variant text of UNIT (its flags and folder stay UNIT\'s)')
+    r.add_argument('--depth', type=int, default=1, help='2: every move again on top of each move with fewer out of order')
     a = p.parse_args()
     if a.cmd == 'check':
         bad = 0

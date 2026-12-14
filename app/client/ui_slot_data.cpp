@@ -303,7 +303,7 @@ void SlotDataInterface::Update_Render()
 }
 
 // 0x62E890
-void SlotDataInterface::Unknown_64()
+void SlotDataInterface::Update_Inactive()
 {
 	SlotData->Unknown_6A7730();
 }
@@ -861,5 +861,5 @@ void SlotDataInterface::Set_Filter(const char *name)
 **	2026-11-17 (U1): the destructor 0x62E320 exact: the buttons' loop and clear() in a file-local inline
 **	(Unknown_Destroy_Buttons) with size() through one more layer (Get_Button_Count), and the callback taken off
 **	through SignalMap::Remove (as ui_avatar_cust.cpp's 0x54BAB0): the client's out-of-line size 0x62F7E0, copy 0x62FB00,
-**	_Destroy 0x62F840 and EventCallbackClass<SlotDataEventDataChange>'s constructor 0x62FCD0 come with it.
+**	_Destroy 0x62F840 and CallbackImpl<SlotDataEventDataChange>'s constructor 0x62FCD0 come with it.
 */

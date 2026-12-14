@@ -158,7 +158,7 @@ int Get_Item_State_Message(std::string &text, std::string &sound, const char *na
 /*
 **	Reconstruction notes (RECONSTRUCTED): the start of the client's item_state.cpp object (__FILE__ 0xBAE428),
 **	after item_info.cpp's closing initialiser 0x8428F0: ItemStateEnum's String_To_Value 0x842930 ('ItemStateEnum:%x',
-**	KVPairTemplateClass<ItemStateEnum>::Set_Value_String 0x709770 calls it) and Value_To_String 0x842970 (FAIL_IF at
+**	KVTemplatePairClass<ItemStateEnum>::Set_Value_String 0x709770 calls it) and Value_To_String 0x842970 (FAIL_IF at
 **	line 57). Then 0x842A60 (QC, 2026-11-16), the item state's message text and sound and the chat type it returns
 **	(0x11, 0 for '%s is on.'; G_ASSERT(false) at line 136 for an unknown state); no caller found in the client. Its
 **	cases are in the client's code order (VC6 lays the case bodies out in source order); case 0 and the default break

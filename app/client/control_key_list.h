@@ -23,7 +23,7 @@
 class InputDispatcherClass;
 class RefCountClass;
 class InterfaceMemberClass;
-struct InterfaceKeyEntryStruct;
+class KeyInfo;
 
 class ControlKeyListClass  // NAME 3 agree qwen+sonnet: neutral (D10): the screen's key list Add_Keys_To_List / Remove_Keys_From_List fill ('keylist')
 {
@@ -35,7 +35,7 @@ public:
 	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *iface);	// 0x721F40 (activated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, iface 1 neutral]; was Unknown_721F40: what intrface.cpp passes
 	void Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *iface);			// 0x721F80 (deactivated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, iface 1 neutral]; was Unknown_721F80: what intrface.cpp passes
 
-	SList<InterfaceKeyEntryStruct> List;													// +0x00 (0x0C bytes)
+	SList<KeyInfo> List;													// +0x00 (0x0C bytes)  // NAME 2 builder
 };
 
 

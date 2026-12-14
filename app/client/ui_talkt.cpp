@@ -197,10 +197,10 @@ void TalkTreeInterface::One_Time()
 	Buttons[BTTN_EXIT] = new UIMeshBttnClass(InterfaceMesh, "EXIT", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Unknown64.Unknown_6870E0(Buttons[BTTN_EXIT], BTTN_EXIT, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_EXIT], "UI_TALKTREE", "EXIT");
-	RefCountPtr<RenderObjClass> frame = Create_Peek(InterfaceMesh->Get_Sub_Object_By_Name("frame01"));	// 0x64C134: Create_Peek (0x497300 adds a reference)
+	RefCountPtr<RenderObjClass> frame = Create_Peek(InterfaceMesh->Get_Sub_Object("frame01"));	// 0x64C134: Create_Peek (0x497300 adds a reference)  // NAME 2 builder
 	Unknown64.Unknown_6870E0(new UIBackGadget(frame), 12, View, 1, 0);
 	KeyList.Add(KernelEventClass(0x1B), (void *)11);
-	RenderObjClass *npc_line = InterfaceMesh->Get_Sub_Object_By_Name("TALK00");
+	RenderObjClass *npc_line = InterfaceMesh->Get_Sub_Object("TALK00");  // NAME 2 builder
 	if (npc_line) {
 		float width = npc_line->Get_Bounding_Box().Extent.X * 2;
 		NPCLineWidth = (int)(width * 0.95f);
@@ -226,7 +226,7 @@ void TalkTreeInterface::One_Time()
 		G_ASSERT(npc_line);
 		NPCLineWidth = 400;
 	}
-	RenderObjClass *player_line = InterfaceMesh->Get_Sub_Object_By_Name("ANSWER00");
+	RenderObjClass *player_line = InterfaceMesh->Get_Sub_Object("ANSWER00");  // NAME 2 builder
 	if (player_line) {
 		float width = player_line->Get_Bounding_Box().Extent.X * 2;
 		AnswerLineWidth = (int)(width * 0.95f);
@@ -638,7 +638,7 @@ void TalkTreeInterface::Update_Render()
 }
 
 // 0x64DA40
-void TalkTreeInterface::Unknown_64()
+void TalkTreeInterface::Update_Inactive()
 {
 	if (ActiveUI) {
 		if (QuitAction != 0) {

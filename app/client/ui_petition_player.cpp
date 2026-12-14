@@ -79,7 +79,7 @@ void PetitionPlayerInterface::Update_Render()
 }
 
 // 0x5D5B50
-void PetitionPlayerInterface::Unknown_64()
+void PetitionPlayerInterface::Update_Inactive()
 {
 }
 

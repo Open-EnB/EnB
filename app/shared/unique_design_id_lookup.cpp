@@ -3,7 +3,7 @@
 #include <sstream>
 #include <algorithm>
 extern const int Unknown_AECC44[3] = { 0, -2, 0 };	// 0xAECC44-0xAECC4C, first in the object's .rdata (before <hash_map.h>'s prime list 0xAECC50)
-
+#include <strstream>
 
 #include "unique_design_id_lookup.h"
 #include "g_assert.h"
@@ -121,4 +121,8 @@ void UniqueDesignIDLookupClass::Add_Identifier(unsigned int id, const std::strin
 **	unsigned: operator<<(unsigned int) 0x500AB0 calls num_put's do_put(unsigned long) (slot 0x10),
 **	operator>>(unsigned int &) 0x500DC0 num_get's do_get(unsigned int &) (slot 0x1C). stringstream::str()
 **	and stringbuf::str() differ (library code); Add_Identifier calls the stringbuf's (rdbuf()->str()).
+**	<strstream> is included though nothing uses it: its non-template strstream class (in-class constructors
+**	calling iostream(streambuf *) and basic_ios()) puts basic_ios() 0x500DA0, basic_iostream(streambuf *) 0x501020,
+**	~basic_istream 0x501130 and ~basic_iostream 0x501150 in the first template round, ahead of ~basic_stringstream
+**	0x5011A0, and basic_streambuf::_Init at 0x5029E0, as the client has them; without it they come a round late.
 */

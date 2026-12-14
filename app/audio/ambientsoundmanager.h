@@ -24,9 +24,9 @@ class AmbientSoundManagerClass  // NAME 2 d24: class-from-file (D24) for audio/a
 {
 public:
 	// a sound started at random intervals (0x28 bytes, made at 0x434C60; the destructor 0x4346C0 is the compiler's)
-	struct RandomSoundStruct  // NAME 2: what it holds (the channel array's name is the client's RandomSounds)
+	struct RandomSoundsStruct  // NAME 5 thunk A: binary.md 5.11; the client's assert 'RandomSounds != NULL'
 	{
-		RandomSoundStruct() : MinDelay(0), MaxDelay(0), NextTime(0), MinPan(0.5f), MaxPan(0.5f), Positional(true) {}	// inline at 0x434C60
+		RandomSoundsStruct() : MinDelay(0), MaxDelay(0), NextTime(0), MinPan(0.5f), MaxPan(0.5f), Positional(true) {}	// inline at 0x434C60  // NAME 5 thunk confirmed
 
 		std::string Name;	// +0x00: the sound library's name  // NAME 2: what Play_2D_Sound gets
 		int MinDelay;		// +0x10: milliseconds  // NAME 2: the ini's MinDelay%d
@@ -58,9 +58,9 @@ public:
 		RenderObjClass *RenderObj;	// +0x00: a reference held (FAIL_IF 'sound->RenderObj == NULL', l.439)
 		int BoneIndex;				// +0x04  // NAME 2: what it holds
 		std::string Name;			// +0x08  // NAME 2: what Play_3D_Sound gets
-		int MinDelay;				// +0x18  // NAME 2: as RandomSoundStruct's
-		int MaxDelay;				// +0x1C  // NAME 2: as RandomSoundStruct's
-		int NextTime;				// +0x20  // NAME 2: as RandomSoundStruct's
+		int MinDelay;				// +0x18  // NAME 2: as RandomSoundsStruct's
+		int MaxDelay;				// +0x1C  // NAME 2: as RandomSoundsStruct's
+		int NextTime;				// +0x20  // NAME 2: as RandomSoundsStruct's
 	};
 
 	AmbientSoundManagerClass(int num_channels);	// 0x433D00 (0: Initialize is called later)
@@ -80,7 +80,7 @@ public:
 
 	std::vector<AudibleSoundClass *> PlayingSounds;				// +0x00: a reference held to each  // NAME 3 agree qwen+sonnet: what it holds
 	std::vector<std::string> *LoopingSounds;					// +0x10: new[NumChannels]; names of 2-D looping sounds
-	std::vector<RandomSoundStruct *> *RandomSounds;				// +0x14: new[NumChannels]
+	std::vector<RandomSoundsStruct *> *RandomSounds;				// +0x14: new[NumChannels]  // NAME 2 builder
 	std::vector<LoopingSound3DStruct *> *LoopingSounds3D;		// +0x18: new[NumChannels]  // NAME 2: as LoopingSounds, attached to a model
 	std::vector<RandomSound3DStruct *> *RandomSounds3D;			// +0x1C: new[NumChannels]  // NAME 2: as RandomSounds, attached to a model
 	int NumChannels;											// +0x20

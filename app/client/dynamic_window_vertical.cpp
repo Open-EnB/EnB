@@ -74,7 +74,7 @@ void VerticalDynamicWindow::Add_Element(const RefCountPtr<DynamicWindowElement> 
 	Insert_Element(element, Elements.size());
 }
 
-void VerticalDynamicWindow::Set_Min_Size(const Vector2 &min_size)
+void VerticalDynamicWindow::Set_Desired_Size(const Vector2 &min_size)
 {
 	MinSize = min_size;
 	Invalidate();

@@ -160,7 +160,7 @@ void AvatarDialogInterface::Activate()
 			reply->Set_Hidden(false);
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-		Pip->Init(sclient, Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), false);
+		Pip->Init(sclient, Create_Get(InterfaceMesh->Get_Sub_Object("PICTURE")), false);
 		Pip->Update_Avatar(Text.c_str(), 0, AvatarRObj.Peek());
 		Unknown0E0 = false;
 		Answer = -1;
@@ -324,7 +324,7 @@ void AvatarDialogInterface::Unknown_552FC0(AvatarDescriptionClass *desc)  // NAM
 void AvatarDialogInterface::Set_Text(std::string text)
 {
 	Text = text;
-	RefCountPtr<RenderObjClass> talk = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("TALK00"));
+	RefCountPtr<RenderObjClass> talk = Create_Get(InterfaceMesh->Get_Sub_Object("TALK00"));  // NAME 2 builder
 	if (talk) {
 		const AABoxClass &box = talk->Get_Bounding_Box();
 		float width = (box.Extent.X + box.Extent.X) * 0.95f;

@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -135,7 +135,7 @@ Matrix3::Matrix3(const Matrix3D & m)
 	Row[2].Set(m[2][0],m[2][1],m[2][2]);
 }
 
-Matrix3::Matrix3(const Matrix4 & m)
+Matrix3::Matrix3(const Matrix4x4 & m)
 {
 	Row[0].Set(m[0][0],m[0][1],m[0][2]);
 	Row[1].Set(m[1][0],m[1][1],m[1][2]);
@@ -149,7 +149,7 @@ void Matrix3::Set(const Matrix3D & m)
 	Row[2].Set(m[2][0],m[2][1],m[2][2]);
 }
 
-void Matrix3::Set(const Matrix4 & m)
+void Matrix3::Set(const Matrix4x4 & m)
 {
 	Row[0].Set(m[0][0],m[0][1],m[0][2]);
 	Row[1].Set(m[1][0],m[1][1],m[1][2]);
@@ -180,7 +180,7 @@ Matrix3 & Matrix3::operator = (const Matrix3D & m)
 	return *this; 
 }
 
-Matrix3 & Matrix3::operator = (const Matrix4 & m)
+Matrix3 & Matrix3::operator = (const Matrix4x4 & m)
 {
 	Row[0].Set(m[0][0],m[0][1],m[0][2]);
 	Row[1].Set(m[1][0],m[1][1],m[1][2]);
@@ -388,3 +388,8 @@ void Matrix3::Re_Orthogonalize(void)
 	Row[2][2] = z.Z;
 }
 
+
+// Earth & Beyond client (reconstruction): changes to Renegade's matrix3.cpp
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

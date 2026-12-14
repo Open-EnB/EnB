@@ -75,7 +75,7 @@ LineEffectClass::~LineEffectClass()
 	REF_PTR_RELEASE(SegLineRObj);
 }
 
-Vector3 LineEffectClass::Unknown_08(const Vector3 &position)
+Vector3 LineEffectClass::Get_Closest_Position(const Vector3 &position)
 {
 	LineSegClass line(SourcePosition, TargetPosition);
 	return(line.Find_Point_Closest_To(position));

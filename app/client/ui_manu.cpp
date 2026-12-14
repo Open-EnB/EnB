@@ -262,7 +262,7 @@ public:
 
 
 
-class UIManuCategoriesClass : public DeltaItemArrayClass<DeltaPrimaryCategoryClass>	// NAME 1: neutral (D10): 'PrimaryCategories' (the tree UIManuNodeClass reads)
+class UIManuCategoriesClass : public DeltaItemVector<DeltaPrimaryCategoryClass>	// NAME 1: neutral (D10): 'PrimaryCategories' (the tree UIManuNodeClass reads)
 {
 public:
 	// UnknownGlobal: the base's (0xC4162C)
@@ -890,7 +890,7 @@ void ManufacturingInterface::Clear_List()
 void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [force 2]
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
-		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		const DeltaItemVector<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemVector<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		unsigned int i;
 		if (categories && (force || categories->Is_Changed())) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
@@ -1116,8 +1116,8 @@ bool ManufacturingInterface::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b,
 // 0x5B3E00: advance through the manufacturing category levels while each has a single visible choice.
 void ManufacturingInterface::Unknown_5B3E00()
 {
-	const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories =	// NAME 2 builder: the 'PrimaryCategories' field, when set
-		Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");
+	const DeltaItemVector<DeltaPrimaryCategoryClass> *categories =	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		Find_Valid<DeltaItemVector<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");
 	if (!categories) {
 		return;
 	}
@@ -1254,7 +1254,7 @@ void ManufacturingInterface::Unknown_5B4680()
 {
 	const DeltaTemplate<MfgSubCategoryEnum> *current = Find_Valid<DeltaTemplate<MfgSubCategoryEnum> >(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
-		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		const DeltaItemVector<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemVector<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		if (categories) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			for (unsigned int a = 0; a < tree->Unknown084.size(); a++) {

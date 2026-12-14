@@ -36,7 +36,7 @@ public:
 	virtual void Activate();							// 0x62E7C0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x62E800	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// 0x62E870  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
-	virtual void Unknown_64();							// 0x62E890
+	virtual void Update_Inactive();	// 0x62E890  // NAME 5 thunk confirmed; was Unknown_64
 	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x62E660  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual SlotDataClass *Unknown_88() = 0;			// +0x88 (ui_inv.cpp's 0x59FA00: a new InvDataClass; ui_skills.cpp's 0x62D270)

@@ -61,6 +61,44 @@ class PredictTests(unittest.TestCase):
         self.assertEqual(lagmodel.with_pads(text, 0, None, 'p.h'), text)
 
 
+class ReorderReportTests(unittest.TestCase):
+    ADDRS = {'a': [0x100], 'b': [0x200], 'c': [0x300], 'x': [0x350], 'y': [0x150], 'd': [0x400]}
+
+    def rows(self, *names):
+        return [(n, n in 'abcd', 1) for n in names]
+
+    def test_move_report_fixed_and_broken(self):
+        self.assertEqual(lagmodel.move_report(['x', 'y'], ['y', 'z']), (['x'], ['z']))
+        self.assertEqual(lagmodel.move_report([], []), ([], []))
+
+    def test_landing_index_own_and_previous_address(self):
+        rows = self.rows('a', 'x', 'b', 'c', 'y', 'd')
+        land = lagmodel.landing(rows, ['x', 'y', 'missing'], self.ADDRS)
+        self.assertEqual(land['x'], (1, 0, 'a', 0x100))
+        self.assertEqual(land['y'], (4, 2, 'c', 0x300))
+        self.assertNotIn('missing', land)
+
+    def test_landing_first_row_has_no_previous(self):
+        self.assertEqual(lagmodel.landing(self.rows('x', 'a'), ['x'], self.ADDRS)['x'], (0, -1, None, None))
+
+    def test_format_move_names_both_sides(self):
+        base_rows = self.rows('a', 'x', 'b', 'c', 'd')
+        moved = self.rows('a', 'b', 'c', 'x', 'd')
+        base_bad = lagmodel.out_of_order(base_rows, self.ADDRS)
+        bad = lagmodel.out_of_order(moved, self.ADDRS)
+        self.assertEqual((base_bad, bad), (['x'], []))
+        line = lagmodel.format_move('m', base_bad, bad, moved, self.ADDRS)
+        self.assertIn('fixed 1 broken 0 left 0', line)
+        self.assertIn('+x@own2 after 300', line)
+
+    def test_include_moves_labels_and_texts(self):
+        text = '// u\n#include "a.h"\n#include "b.h"\n#include "c.h"\nint f();'
+        moves = dict(lagmodel.include_moves(text))
+        self.assertEqual(len(moves), 3)
+        self.assertEqual(moves['"c.h" before "a.h"'].split('\n')[1:4],
+                         ['#include "c.h"', '#include "a.h"', '#include "b.h"'])
+
+
 def have_vc6():
     try:
         root = lagmodel.vc6_root()

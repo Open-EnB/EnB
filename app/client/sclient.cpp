@@ -257,7 +257,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 // The camera manager's callback: SignalBaseClass::MemberCallback (unknown_signalbase.h; vtable 0xB032D8 over the base's
 // 0xAEDB58, RTTI 0xB9AC18 names the object's class SpaceClientClass): its members out of line, the destructor 0x758EF0,
-// 0x7593E0, 0x759400, 0x759420 (Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Execute), 0x7599B0 (deleting destructor)
+// 0x7593E0, 0x759400, 0x759420 (Get_Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Execute), 0x7599B0 (deleting destructor)
 #include "..\shared\unknown_signalbase.h"
 typedef SignalBaseClass::CallbackClass SClientCallbackBaseClass;	// NAME 1 [SClientCallbackBaseClass]: neutral (D10)
 typedef SignalBaseClass::MemberCallback<CameraModuleClass, SpaceClientClass, void (SpaceClientClass::*)(CameraModuleSignal *, CameraModuleClass *), CameraModuleSignal> SClientCallbackClass;	// NAME 1 [SClientCallbackClass]: neutral (D10)
@@ -2304,7 +2304,7 @@ void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (s
 }
 
 // 0x745730
-unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)	// NAME 2 builder [id 2]: ClientClass's slot
+int SpaceClientClass::Set_Avatar_ID(int id)	// NAME 5 thunk confirmed [id 2]: ClientClass's slot
 {
 	return(ClientClass::Set_Avatar_ID(id));
 }
@@ -5461,10 +5461,10 @@ void SpaceClientClass::Unknown_7518A0()
 	for (int lp = 0; lp < 1; lp++) {
 		switch (lp) {
 			case 0:
-				// the element type is cpacket.cpp's stand-in for the root (SClientUnknown12C4Class, an
-				// UnknownSendRootClass); the client's is the Hull root (aux_roots.h)
+				// the elements are AuxDataClass pointers (the vector's instantiation by the thunk order); the
+				// client's is the Hull root (aux_roots.h)
 				G_ASSERT(!PlayerVarAuxData[lp]);
-				PlayerVarAuxData[lp] = (SClientUnknown12C4Class *)new HullPreviewAuxDataClass(AvatarID);
+				PlayerVarAuxData[lp] = new HullPreviewAuxDataClass(AvatarID);
 				break;
 			default:
 				G_ASSERT(false);
@@ -5491,7 +5491,7 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 	DurationClass base(0);
 	from->Unknown_0C(buf);
 	buf.Set_Position(0);
-	to->Peek_Inv_Data(buf, base);
+	static_cast<DeltaItem *>(to)->Peek_Inv_Data(buf, base);
 	to->Invalidate();
 }
 

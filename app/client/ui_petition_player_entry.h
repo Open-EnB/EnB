@@ -34,7 +34,7 @@ public:
 	virtual void Activate();							// +0x58 0x5D6440 (with the name box)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D6480 (with the name box)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// +0x60 0x5D64C0 (the dialog's answer: G_ASSERT 'choice == USER_SELECT_OK')  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
-	virtual void Unknown_64();							// +0x64 0x5D6530 (the entry window's)  // NAME 1 neutral
+	virtual void Update_Inactive();	// +0x64 0x5D6530 (the entry window's)  // NAME 5 thunk confirmed; was Unknown_64
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5D6400 (the name box off the view first)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name);	// +0x88 0x5D6370 (the name box first)  // NAME 1 neutral [robj 1, bone_name 1]
 	virtual void Unknown_8C(const RefCountPtr<RenderObjClass> &robj);	// +0x8C 0x5D63C0 (the name box first)  // NAME 1 neutral [robj 1]

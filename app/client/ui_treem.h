@@ -66,7 +66,7 @@ public:
 	ItemStruct *Next(ItemStruct *item);			// 0x655AD0  // NAME 3 agree qwen+sonnet: what it does
 	ItemStruct *Next_Shown(ItemStruct *item);		// 0x655B10  // NAME 3 agree qwen+sonnet: what it does
 	ItemStruct *Parent(ItemStruct *item);			// 0x655D40  // NAME 3 agree qwen+sonnet: what it does
-	ItemStruct *Next_Sibling(ItemStruct *item);	// 0x655DE0  // NAME 3 agree qwen+sonnet: what it does
+	protected: ItemStruct *Next_Sibling(ItemStruct *item); public:	// 0x655DE0: protected (IAE) by the thunk order  // NAME 5 thunk probable [item 2]
 	void Open(ItemStruct *item);					// 0x655E50  // NAME 3 agree qwen+sonnet: what it does
 	void Close(ItemStruct *item);				// 0x655F70  // NAME 3 agree qwen+sonnet: what it does
 	void Toggle(ItemStruct *item);				// 0x6560A0  // NAME 3 agree qwen+sonnet: what it does

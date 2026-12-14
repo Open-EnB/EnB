@@ -131,7 +131,7 @@ char *Value_To_String(char *buf, int size, GameActionValidityBitFlag value)
 /*
 **	Reconstruction notes. The client holds no __FILE__ or assert for this object: it starts after the run of
 **	GalaxyInfoClass's wire functions (0x83C730-0x83C86F, unknown_galaxy.h) and ends before 0x83D6A0. Its last three
-**	functions are the converters of GameActionValidityBitFlag (aux_roots.h; called by its KVPair's Get_Type_Name
+**	functions are the converters of GameActionValidityBitFlag (aux_roots.h; called by its KVPair's Get_Type
 **	0x707E80, Set_Value_String 0x709720 and Get_Value_String 0x707EA0), in item_effect.cpp's and
 **	target_generator_summary.cpp's pattern: the separator '|' (initialiser 0x83CE80, its atexit 0x83CF40) and the
 **	twelve bits' names. Before them sit five out-of-line members no code calls: a 0x14-byte class of the same

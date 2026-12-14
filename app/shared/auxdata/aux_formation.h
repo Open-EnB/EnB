@@ -12,7 +12,7 @@
 
 #include "..\kv_pair.h"
 
-// NAME 5: the client's Get_Type_Name string 'FormationState' (KVPair 0x759E80 hands the saved value to Type_Name 0x835CF0; 0x759EA0 / 0x75A200 call 0x835D80 / 0x835D10), leaf vtable 0xB03970: the groups' 'Formation'
+// NAME 5: the client's Get_Type string 'FormationState' (KVPair 0x759E80 hands the saved value to Type_Name 0x835CF0; 0x759EA0 / 0x75A200 call 0x835D80 / 0x835D10), leaf vtable 0xB03970: the groups' 'Formation'
 #include "..\..\common\faction_and_reputation.h"	// FormationState and its three converters (4 bytes)
 
 

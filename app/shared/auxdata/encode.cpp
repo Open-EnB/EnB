@@ -276,7 +276,7 @@ void TreeCodecClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
 	switch (Mode) {
 		case 0:
-			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
+			Failed = !static_cast<DeltaItem *>(delta)->Peek_Inv_Data(*Buffer, *Base);
 			break;
 		case 1:
 			delta->Validate();
@@ -392,7 +392,7 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 	}
 	if (whole) {
 		if (updated) {
-			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
+			Failed = !static_cast<DeltaItem *>(delta)->Peek_Inv_Data(*Buffer, *Base);
 		} else if (defaulted) {
 			delta->Validate();
 		} else if (cleared) {

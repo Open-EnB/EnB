@@ -1118,15 +1118,25 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         lines += [f'cd /d "{work}\\libs"', f'lib /nologo /convert {os.path.basename(exact_mss)} > ..\\convlib.log 2>&1',
                   f'cd /d "{work}"', 'subst E: /d >nul 2>&1',
                   'mkdir pdbroot\\' + os.path.dirname(EXACT_PDB)[3:], 'subst E: "%CD%\\pdbroot"']
+    # the exact link (both stages, on the workstation) runs mkenbcrt.py's LINK.EXE: msvcrt.dll 6.0's qsort, as retail's
+    # link machine had, gives the IAT retail's order (C30, binary.md 5.15); every other link keeps the installed one
+    linker = 'link'
+    if exact:
+        if vc6.LOCAL:
+            import mkenbcrt
+            linker = '"%s"' % mkenbcrt.linker()
+        else:
+            print(f'{name}: linked in the VM with the installed LINK.EXE (msvcrt.dll 7.0\'s qsort): the IAT order is '
+                  'not retail\'s (mkenbcrt.py makes the exact link\'s LINK.EXE on the workstation only)')
     if pairs:
         objs1 = [os.path.basename(f) for _, f in pairs]
         lines += [f'cd /d "{work}\\libs"', 'mkdir s2'] + [f'move /y {b} s2\\{b} >nul' for b in objs1] + \
                  [f'copy /y s1\\{b} {b} >nul' for b in objs1] + \
-                 [f'cd /d "{work}"', 'link @link.rsp > link1.log 2>&1', f'copy /y {name}.map stage1.map >nul', f'copy /y {name}.exe stage1.exe >nul',
+                 [f'cd /d "{work}"', f'{linker} @link.rsp > link1.log 2>&1', f'copy /y {name}.map stage1.map >nul', f'copy /y {name}.exe stage1.exe >nul',
                   'ping -n 2 127.0.0.1 >nul',     # a second apart, so the stamps tell an update from a full link
                   f'cd /d "{work}\\libs"'] + \
                  [f'copy /y s2\\{b} {b} >nul && copy /b {b} +,, >nul' for b in objs1] + [f'cd /d "{work}"']
-    lines += [f'link @link.rsp > link.log 2>&1']
+    lines += [f'{linker} @link.rsp > link.log 2>&1']
     if exact:
         # the converted library comes back for dsp.py's exact project (out/mss32/exact/mss32.lib)
         lines += ['subst E: /d >nul 2>&1', f'copy /y libs\\{os.path.basename(exact_mss)} mss32_long.lib >nul']

@@ -36,9 +36,9 @@ class FontSys;
 typedef FontSys LineDisplayTextClass;  // NAME 1: neutral (D10): what the line display keeps per STR-n
 
 // One Ephemeral-%02d section of ephemeral.ini (0x88 bytes)
-struct EphemeralStruct  // NAME 2: what it holds (the ini's section name)
-{
-	EphemeralStruct(int index, INIClass &ini);												// 0x5A4B50
+class LineDisplayInfo  // NAME 5 thunk A: binary.md 5.11
+{ public:
+	LineDisplayInfo(int index, INIClass &ini);												// 0x5A4B50  // NAME 5 thunk confirmed [index 2, ini 2]
 	std::string Pick_Font();																// 0x5A5080: a FontType by the FontChance weights  // NAME 3 agree qwen+sonnet: describes what it does
 	std::string Get_Type() const { return Type; }											// 0x5A6200 (out of line in Load)  // NAME 3 agree qwen+sonnet: describes what it does
 	std::string Get_Text() const { return Text; }											// 0x5A7C60  // NAME 2: describes what it does
@@ -96,7 +96,7 @@ public:
 	void Clear();																			// 0x5A8100  // NAME 2: describes what it does
 	void Skip();																			// 0x5A8310  // NAME 2: describes what it does
 	void Update_Mission_Messages();																	// 0x5A8350: the mission messages	// NAME 3 agree qwen+sonnet; was Unknown_5A8350
-	EphemeralStruct *Find_Ephemeral(const char *type);										// 0x5A8B60  // NAME 3 agree qwen+sonnet: describes what it does
+	LineDisplayInfo *Find_Ephemeral(const char *type);										// 0x5A8B60  // NAME 3 agree qwen+sonnet [type 2]: describes what it does
 	RefCountPtr<LineDisplayTextClass> Find_Text(const char *name);							// 0x5A8C70  // NAME 2: describes what it does
 
 private:
@@ -109,7 +109,7 @@ private:
 	int UnknownB0;																			// +0xB0
 	int UnknownB4;																			// +0xB4
 	bool MissionsInitialized;																			// +0xB8	// NAME 3 agree qwen+sonnet; was UnknownB8
-	std::hash_map<std::string, EphemeralStruct *> EphemeralMap;								// +0xBC  // NAME 3 agree qwen+sonnet; was Ephemerals: describes what it holds
+	std::hash_map<std::string, LineDisplayInfo *> EphemeralMap;								// +0xBC  // NAME 3 agree qwen+sonnet; was Ephemerals: describes what it holds
 	std::hash_map<std::string, LineDisplayStringStruct *> Strings;							// +0xD4  // NAME 2: describes what it holds
 	std::string Style;																		// +0xEC: "Simple", "MessageLine"  // NAME 2: describes what it holds
 	bool IsPersistent;																			// +0xFC	// NAME 3 agree qwen+sonnet; was UnknownFC

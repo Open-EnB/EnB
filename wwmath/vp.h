@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -53,13 +53,13 @@ class Vector2;
 class Vector3;
 class Vector4;
 class Matrix3D;
-class Matrix4;
+class Matrix4x4;
 
 class VectorProcessorClass
 {
 public:
 	static void Transform(Vector3* dst,const Vector3 *src, const Matrix3D& matrix, const int count);
-	static void Transform(Vector4* dst,const Vector3 *src, const Matrix4& matrix, const int count);
+	static void Transform(Vector4* dst,const Vector3 *src, const Matrix4x4& matrix, const int count);
 	static void Copy(unsigned *dst,const unsigned *src, const int count);
 	static void Copy(Vector2 *dst,const Vector2 *src, const int count);
 	static void Copy(Vector3 *dst,const Vector3 *src, const int count);
@@ -88,3 +88,8 @@ public:
 };
 
 #endif // VECTORPROCESSOR_H
+
+// Earth & Beyond client (reconstruction): changes to Renegade's vp.h
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

@@ -1,11 +1,11 @@
 // Earth & Beyond client (reconstruction): app\shared\rs_list.cpp, client 0x45A2B0-0x45C9D9 and its template copies
 // to 0x45D820 (__FILE__ e:\build\beta\G\app\shared\rs_list.cpp in its asserts, lines 198 / 215 / 226 / 625 / 656).
 // The render state list: built from rs.ini's '<n>' sections (RST_ flags, then one state per '<n>\STATE<i>', made by TYPE through the state maker 0xBDC0A0). Notes at the end.
+#include "ini.h"
 #include <string.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <stdlib.h>
-#include "ini.h"
 #include "assetmgr.h"
 #include "rs_track.h"
 #include "rs_hanim.h"
@@ -869,4 +869,8 @@ void RenderStateListClass::Unknown_04(float scale, const Vector3 &hsv)
 ** subtracts 1).
 ** * Include order (IM1, IM3): ini.h and assetmgr.h ahead of rs_track.h puts the header inlines' out-of-line copies
 **   (NamedPivotMapClass's ??_G 0x45B130, RenderStateListClass's ??_G 0x45C0B0) at the unit's level in the exact build.
+** * ini.h first, ahead of the C headers (IM4): the /YX creator's lag then puts GenericList's ??_G 0x45CA00 and
+**   destructor 0x45CA30 behind Unknown_04 0x45C990, the last own function, as the client has them. RefCountClass's
+**   Delete_This 0x45CC10 / ??_G 0x45CC30 still come ahead of the first template round (the client: behind
+**   ID<WeightInfoStruct> 0x45CBE0): about 20 pad equivalents more between ini.h and assetmgr.h would place them.
 */

@@ -24,7 +24,7 @@ class DeltaLegoClass;
 class ClientLegoRootClass : public ClientLegoImplClass  // NAME 3 agree qwen+sonnet: by convention (D24) from the client's client_lego_root.cpp
 {
 public:
-	ClientLegoRootClass(ClientObjectClass &client_object);			// 0x732030: the client's assert 'client_object.AuxData'	// NAME 3 agree qwen+sonnet
+	private: ClientLegoRootClass(ClientObjectClass &client_object); friend RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object); public:	// 0x732030: the client's assert 'client_object.AuxData'; private (??0ClientLegoRootClass@@AAE), made by the factory 0x731FA0	// NAME 3 agree qwen+sonnet [client_object 2]
 	virtual ~ClientLegoRootClass(void);								// 0x7324F0 (scalar deleting 0x7324C0)
 
 	virtual void Process(void);									// +0x1C 0x732650: the aux data's changes first  // NAME 5 thunk probable; was Unknown_1C

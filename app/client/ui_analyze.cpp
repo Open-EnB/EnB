@@ -659,7 +659,7 @@ void AnalyzeDismantleInterface::Unknown_545E40()  // NAME 1 neutral
 {
 	const DeltaTemplate<MfgSubCategoryEnum> *current = Find_Valid<DeltaTemplate<MfgSubCategoryEnum> >(TargetAuxData, "CurrentItemCategory");  // NAME 2 builder
 	if (current) {
-		const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the PrimaryCategories field
+		const DeltaItemVector<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemVector<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the PrimaryCategories field
 		if (categories) {
 			for (unsigned int a = 0; a < categories->Items.size(); a++) {	// NAME 1 neutral: a filler name
 				DeltaPrimaryCategoryClass *primary = (DeltaPrimaryCategoryClass *)categories->Items[a];	// NAME 2 builder

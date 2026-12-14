@@ -77,7 +77,7 @@ protected:
 	virtual void					Update_WS_Bounding_Volume(void);
 
 	Matrix3D							Transform;
-	Matrix4							Projection;
+	Matrix4x4							Projection;
 
 	AABoxClass						LocalBoundingVolume;
 	OBBoxClass						WorldBoundingVolume;
@@ -96,3 +96,6 @@ protected:
 //       [[[mesh+0xA4]+0xC8]+0x14], 16 DWORDs (ShdMeshClass::Texture_Projector, ProjectorClass::Mapper at +0xC8,
 //       MatrixMapperClass::ViewToTexture at +0x14), as
 //       Peek_Texture_Projector()->Peek_Mapper()->Get_Texture_Transform(); inline, no other code changes
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

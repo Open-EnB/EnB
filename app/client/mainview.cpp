@@ -1228,8 +1228,8 @@ void MainViewClass::Unknown_510440()
 // 0x510D40, the sea's tint over the whole screen in the colour arg (0x50CF70 passes +0x16C), no texture
 void MainViewClass::Render_Sea_Tint(Vector3 &arg)
 {
-	Matrix4 view, proj;	// NAME 3 agree qwen+sonnet [view]
-	Matrix4 identity(true);
+	Matrix4x4 view, proj;	// NAME 2 builder [view 3 agree, proj 2]: view agreed by qwen+sonnet
+	Matrix4x4 identity(true);	// NAME 2 builder
 	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 	DX8Wrapper::Get_Transform(D3DTS_PROJECTION, proj);
 	ShaderClass shader = ShaderClass::_PresetAdditiveSolidShader;
@@ -1989,7 +1989,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	SeaColor.Y = ini.Get_Float("GENERAL", "SEACOLORG", 1.0f);
 	SeaColor.Z = ini.Get_Float("GENERAL", "SEACOLORB", 1.0f);
 	std::vector<std::string> names;
-	std::vector<LandDecorationStruct> decorations;
+	std::vector<DecorationInfoStruct> decorations;  // NAME 2 builder
 	sprintf(filename, "land%04d.dcb", sector);
 	Land->Load_Decorations(names, decorations, filename);
 	if (names.size() != 0 && decorations.size() != 0) {

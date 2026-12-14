@@ -108,7 +108,7 @@ bool DeltaMoney::Write(LinearBuffer *buf) const  // NAME 5 thunk confirmed [buf 
 **	after Read / Write. The generic DeltaTemplate<T> with member specialisations and an explicit
 **	instantiation (D26's proposal) emits Read / Write before Assign (trybatch v1-v5, D27).
 **	0x4A7540-0x4A7700: vtable 0xAEB010, a kv_pair.cpp class 0x4B7EB0.
-**	The pair's Get_Type_Name 0x4A7600 and Is_Changed 0x4A7670, Set_Value 0x4A7150 (inlined in the
+**	The pair's Get_Type 0x4A7600 and Is_Changed 0x4A7670, Set_Value 0x4A7150 (inlined in the
 **	accessor's Set 0x4A7360) call money.cpp's by-value Type_Name and free == / != (0x4F0AB0, 0x4F0600,
 **	0x4F0640). The pair's five bodies are kv_pair.h's generic ones (P4, 2026-12-03): MoneyType has no
 **	member != (0x4F0640's four callers: this pair, the trade window, the inventory render twice), so

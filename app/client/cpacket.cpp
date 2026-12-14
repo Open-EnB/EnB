@@ -156,11 +156,11 @@ bool StartPacketClass::Process_Packet(void *instance)
 
 
 #include "..\shared\message.h"	// Message_Error 0x4BC260 (g_assert.h's reporter)
-// SpaceClientClass +0x12C4's elements: the player-variable aux data roots (an UnknownSendRootClass, 0xADC bytes, made
-// in 0x7518A0), declared as far as PLAYER_VAR_AUX_DATA 28 calls them
-class SClientUnknown12C4Class : public UnknownSendRootClass  // NAME 1 neutral: D10
-{
-};
+// SpaceClientClass +0x12C4's elements are AuxDataClass pointers (the player-variable aux data roots, 0xADC bytes,
+// made in 0x7518A0); PLAYER_VAR_AUX_DATA 28 decodes into them
+
+
+
 inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }  // NAME 1 [Unknown_Set_Colorization, object, regions]: sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one)
 
 
@@ -715,7 +715,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		}
 		binary->Set_Target_Object_ID(0);
 		EffectClass *target = sclient->Get_Effect(TargetGameID);
-		Vector3 position = target->Unknown_08(Vector3(binary->SourcePosition));
+		Vector3 position = target->Get_Closest_Position(Vector3(binary->SourcePosition));  // NAME 2 builder
 		BinaryEffectClass *target_binary = target->As_Binary_Effect();
 		if (Unknown34 != 0 && target_binary) {
 			Vector3 other = target_binary->TargetPosition; position = position * 0.5f + other * 0.5f;

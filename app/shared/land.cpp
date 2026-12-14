@@ -544,8 +544,8 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 		}
 	}
 	if (DisplacementMapLand->Unknown11) {
-		Matrix4 scale(Field->Get_Spacing(), 0.0f, 0.0f, 0.0f, 0.0f, Field->Get_YSpacing(), 0.0f, 0.0f,
-			0.0f, 0.0f, Field->Get_VScale(), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);	// NAME 2 builder
+		Matrix4x4 scale(Field->Get_Spacing(), 0.0f, 0.0f, 0.0f, 0.0f, Field->Get_YSpacing(), 0.0f, 0.0f,	// NAME 2 builder
+			0.0f, 0.0f, Field->Get_VScale(), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 		DisplacementMapLand->Unknown_466F40(camera, lod, scale);
 	}
 }

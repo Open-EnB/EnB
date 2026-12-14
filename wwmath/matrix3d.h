@@ -95,7 +95,7 @@
 
 
 class Matrix3;
-class Matrix4;
+class Matrix4x4;
 class Quaternion;
 
 /*******************************************************************************
@@ -1794,3 +1794,6 @@ WWINLINE void Matrix3D::mulVector3Array(Vector3* inout, int count) const
 //       mulVector3Array), without Zero Hour's ALLOW_TEMPORARIES rework of the operators (E&B's operator code is
 //       Renegade's). Zero Hour's streak.cpp, whose functions match the client, uses them
 // EnB: submul (line 1639 at the freeze): their definitions, verbatim from Zero Hour
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

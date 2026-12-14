@@ -47,7 +47,7 @@ class DynamicWindowElement : public RefCountClass  // NAME 5 thunk confirmed
 {
 public:
 	// +0x04: the destructor, implicit (RefCountClass's is virtual): the client emits its ??_G behind the derived classes' (0x51B370 after 0x51B340)
-	virtual void Set_Min_Size(const Vector2 &min_size) = 0;									// +0x08  // NAME 1 [Set_Min_Size, min_size]: 0x5168F0's 'contents_min_size'
+	virtual void Set_Desired_Size(const Vector2 &min_size) = 0;	// +0x08  // NAME 5 thunk confirmed [min_size 2]; was Set_Min_Size
 	virtual void Set_Flags(unsigned int flags) = 0;												// +0x0C  // NAME 1 [Set_Flags, flags]: ORs into +0x3C
 	virtual void Clear_Flags(unsigned int flags) = 0;											// +0x10  // NAME 1 [Clear_Flags, flags]: clears bits of +0x3C
 	virtual void Set_Alignment(unsigned int flags) = 0;											// +0x14  // NAME 1 [Set_Alignment, flags]: replaces bits 0xF0 of +0x3C (0x516E00 reads 0x10-0x80 as alignment)
@@ -76,7 +76,7 @@ public:
 	RenderObjectDynamicWindow(unsigned int flags);											// 0x51C930  // NAME 5 thunk A [flags 1 neutral]: the class; +0x3C
 	virtual ~RenderObjectDynamicWindow();													// 0x51C9D0  // NAME 5 thunk A: ??1RenderObjectDynamicWindow@@UAE@XZ on order
 
-	virtual void Set_Min_Size(const Vector2 &min_size);										// +0x08 0x51CA50  // NAME 2 builder [min_size 2]: thunk miss at 0x51CA50
+	virtual void Set_Desired_Size(const Vector2 &min_size);	// +0x08 0x51CA50  // NAME 5 thunk confirmed [min_size 2]; was Set_Min_Size
 	virtual void Set_Flags(unsigned int flags);													// +0x0C 0x51CA80  // NAME 2 builder [flags 2]: thunk miss
 	virtual void Clear_Flags(unsigned int flags);												// +0x10 0x51CAB0  // NAME 2 builder [flags 2]: thunk miss
 	virtual void Set_Alignment(unsigned int flags);												// +0x14 0x51CAE0  // NAME 2 builder [flags 2]: thunk miss
@@ -105,7 +105,7 @@ public:
 
 protected:
 	RefCountPtr<RenderObjClass> RenderObject;													// +0x08 (FAIL_IF '!RenderObject')
-	Vector2 MinSize;																			// +0x0C  // NAME 3 agree qwen+sonnet: Set_Min_Size's
+	Vector2 MinSize;																			// +0x0C  // NAME 3 agree qwen+sonnet: Set_Desired_Size's
 	Vector2 NaturalSize;																		// +0x14  // NAME 3 agree qwen+sonnet: twice the model's box extent (0x51D0D0)
 	Vector2 Size;																				// +0x1C  // NAME 3 agree qwen+sonnet: Get_Size's
 	Vector3 Offset;																				// +0x24  // NAME 3 agree qwen+sonnet: Set_Position adds it (the model's top-left corner, 0x51D0D0)

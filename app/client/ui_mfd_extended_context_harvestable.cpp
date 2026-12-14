@@ -1,6 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mfd_extended_context_harvestable.cpp (per the client's asserts)
 #include <stdio.h>
 #include <string>
+#include "ui_mfd_extended_context_harvestable.h"
 #include "sclient.h"
 #include "client.h"
 #include "co.h"
@@ -9,7 +10,6 @@
 #include "..\shared\g_assert.h"
 #include "shared/auxdata/auxdata.h"
 #include "shared/auxdata/delta_item_array.h"
-#include "ui_mfd_extended_context_harvestable.h"
 #include "..\shared\auth_product.h"
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "skillnam.h"
@@ -57,7 +57,7 @@ RefCountPtr<UIMFDExtendedContextClass> UIMFDExtendedContextHarvestableClass::Cre
 	PlayerAuxDataClass *avatar_aux_data = player->AuxData;  // NAME 2 builder
 	FAIL_IF(0 == avatar_aux_data)
 		return(NULL);
-	const DeltaItemArrayClass<DeltaSkill> *skills = Find_Valid<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, "RPGInfo.Skills");	// NAME 2 builder [skills]
+	const DeltaItemVector<DeltaSkill> *skills = Find_Valid<DeltaItemVector<DeltaSkill> >(avatar_aux_data, "RPGInfo.Skills");	// NAME 2 builder [skills]
 
 
 	FAIL_IF(0 == skills)
@@ -71,7 +71,7 @@ RefCountPtr<UIMFDExtendedContextClass> UIMFDExtendedContextHarvestableClass::Cre
 
 	FAIL_IF(0 == co->AuxData)
 		return(NULL);
-	const DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data = Find<DeltaItemArrayClass<DeltaItemContainer> >(co->AuxData, HarvestableName);  // NAME 2 builder
+	const DeltaItemVector<DeltaItemContainer> *harvestable_aux_data = Find<DeltaItemVector<DeltaItemContainer> >(co->AuxData, HarvestableName);  // NAME 2 builder
 
 
 
@@ -258,3 +258,11 @@ void UIMFDExtendedContextHarvestableClass::Update_Index_Map()
 		}
 	}
 }
+
+/*
+**	Reconstruction notes
+**
+**	The unit's own header comes before sclient.h (IM4, run 2026-12-13): it puts vector<int>::operator= at
+**	0x5C0970 in the unit's template round, as the client has it (instances follow the order their classes are
+**	completed; with the header after auxdata.h it came 0x30 early).
+*/

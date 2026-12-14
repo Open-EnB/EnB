@@ -50,7 +50,7 @@
 
 class RenderInfoClass;
 class Matrix3D;
-class Matrix4;
+class Matrix4x4;
 class Vector3;
 class DynamicIBAccessClass;
 class DynamicVBAccessClass;
@@ -118,7 +118,7 @@ protected:
 	// E&B (names not known): Render's transform setup, index fill and vertex fill
 	void						Unknown_Fill_Indices(DynamicIBAccessClass * iba);
 	void						Unknown_Fill_Vertices(DynamicVBAccessClass * vba, const Vector3 * offset);
-	void						Unknown_Set_Transforms(const Matrix4 & view, const Matrix3D & transform, Vector3 * offset);
+	void						Unknown_Set_Transforms(const Matrix4x4 & view, const Matrix3D & transform, Vector3 * offset);
 
 
 	ShareBufferClass<Vector3> *			StartLineLoc;	// World/cameraspace point locs
@@ -156,3 +156,6 @@ protected:
 //       ParticleBufferClass::Render_Line_Group (0x95E885, &Transform) and the app (0x6BAEDF)
 // EnB: class LineGroupClass (line 118 at the freeze): LineGroupClass: E&B's Render helpers (names not known, D10):
 //       transform setup 0x97C900, index fill 0x97C1D0, vertex fill 0x97C360
+// EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
+//       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
+//       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name

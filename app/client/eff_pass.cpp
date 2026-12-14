@@ -57,7 +57,7 @@ PassEffectClass::PassEffectClass(ClientClass *client, int id, unsigned start_tim
 
 
 // 0x6EDB70
-Vector3 PassEffectClass::Unknown_08(const Vector3 &)
+Vector3 PassEffectClass::Get_Closest_Position(const Vector3 &)
 {
 	return(SourceTransform.Get_Translation());
 }
@@ -211,7 +211,7 @@ void PassEffectClass::Unknown_1C()
 		int texsize = texture->Get_Width(); Matrix3D camera = Camera->Get_Transform();
 		Matrix3D inverse;
 		Matrix3D view;
-		Matrix4 texture_tm;
+		Matrix4x4 texture_tm;	// NAME 2 builder
 		Matrix3D tm = SourceTransform;
 		if (Is_Flag_Set(12)) {
 			tm.Rotate_Z(-1.0f, 0.0f);
@@ -225,7 +225,7 @@ void PassEffectClass::Unknown_1C()
 
 		tm.Get_Orthogonal_Inverse(inverse);
 		Matrix3D::Multiply(inverse, camera, &view);
-		Matrix4::Multiply(Projection[0], view, &texture_tm);
+		Matrix4x4::Multiply(Projection[0], view, &texture_tm);
 		Mapper[0]->Set_Texture_Transform(texture_tm, (float)texsize);
 	}
 	if (Mapper[1]) {
@@ -239,7 +239,7 @@ void PassEffectClass::Unknown_1C()
 		int texsize = texture->Get_Width(); Matrix3D camera = Camera->Get_Transform();
 		Matrix3D inverse;
 		Matrix3D view;
-		Matrix4 texture_tm;
+		Matrix4x4 texture_tm;	// NAME 2 builder
 		Matrix3D tm = SourceTransform;
 		if (Is_Flag_Set(16)) {
 			tm.Rotate_Z(-1.0f, 0.0f);
@@ -253,7 +253,7 @@ void PassEffectClass::Unknown_1C()
 
 		tm.Get_Orthogonal_Inverse(inverse);
 		Matrix3D::Multiply(inverse, camera, &view);
-		Matrix4::Multiply(Projection[1], view, &texture_tm);
+		Matrix4x4::Multiply(Projection[1], view, &texture_tm);
 		Mapper[1]->Set_Texture_Transform(texture_tm, (float)texsize);
 	}
 }
