@@ -117,7 +117,7 @@
 
 
 // The font system's four objects: fontdatabase.h's FontDatabaseClass (0xBE67B8) and FontStringFilesClass (0xBE67BC),
-#include "..\client\fontmanager.h"	// FontManagerClass (0xBE67C4) over fontdatabase.h
+#include "..\client\fontmanager.h"	// FontManager (0xBE67C4) over fontdatabase.h
 #include "..\client\unknown_fontsound.h"	// Unknown_6BCFB0Class (0xBE67B4)
 
 
@@ -550,7 +550,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		Unknown_Debug_Begin_Step("starting up font system");
 		fontDatabase = new FontDatabaseClass;
-		TheFontManager = new FontManagerClass;
+		TheFontManager = new FontManager;
 		TheFontSoundManager = new Unknown_6BCFB0Class;
 		Unknown_BE67BC = new FontStringFilesClass;
 		if (!purchase) {

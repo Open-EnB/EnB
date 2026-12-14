@@ -16,7 +16,7 @@
 #include "shared/auxdata/auxdata.h"
 #include "..\shared\money.h"
 #include "..\audio\soundlib.h"
-#include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (read inline)
 #include "..\shared\auth_product.h"
 

@@ -59,11 +59,11 @@ public:
 	std::hash_map<std::string, FontSys *> Styles;				// +0x0C: its styles by name (0x6D1C10 walks them)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class FontManagerClass  // NAME 3 agree qwen+sonnet: by convention (D24) from the client's fontmanager.cpp
+class FontManager  // NAME 5 thunk probable: binary.md 5.11 (15 slots, anchor 0x4039F9; rescore weak); was FontManagerClass
 {
 public:
-	FontManagerClass();													// 0x6D16E0	// NAME 3 agree qwen+sonnet
-	~FontManagerClass();												// 0x6D1920
+	FontManager();													// 0x6D16E0	// NAME 3 agree qwen+sonnet
+	~FontManager();												// 0x6D1920  // NAME 5 thunk probable
 	void Clear();													// 0x6D1AE0  // NAME 3 agree qwen+sonnet; was Remove_All: describes what it does
 	void Unknown_6D1C10(int index, float time);					// 0x6D1C10: each font's 0x6CD950  // NAME 1 [Unknown_6D1C10]: neutral (D10)
 	FontGroup *Add(RenderObjClass *object);							// 0x6D1D80: a new font for the render object, under its address  // NAME 2 [object 1] : describes what it does
@@ -87,6 +87,6 @@ public:
 	RefCountPtr<FontSys> DebugFont;								// +0x18: "DebugFont"  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-extern FontManagerClass *TheFontManager;	// 0xBE67C4 (fontmanager.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+extern FontManager *TheFontManager;	// 0xBE67C4 (fontmanager.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 #endif //__FONTMANAGER_H
