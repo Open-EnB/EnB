@@ -4306,7 +4306,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4075EF	0x439170	??Giterator@?$deque@V?$vector@PAVMusicComponentClass@@V?$allocator@PAVMusicComponentClass@@@std@@@std@@V?$allocator@V?$vector@PAVMusicComponentClass@@V?$allocator@PAVMusicComponentClass@@@std@@@std@@@2@@std@@QBEHABV012@@Z		4344	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4075F4	0x8B7640	?set@Wstring@@QAEDABV1@@Z		4346	on		confirmed
 0x4075F9	0x8A8E10	??1SectorHelloPacketClass@@UAE@XZ	??1Packet_1389Class@@UAE@XZ	4348	on	t1c-suffix ours ??1Packet_1389Class@@UAE@XZ	confirmed
-0x4075FE	0x745730	?Set_Avatar_ID@SpaceClientClass@@UAEII@Z	?Set_Avatar_ID@SClient@@UAEII@Z	4353	off	prop	
+0x4075FE	0x745730	?Set_Avatar_ID@SpaceClientClass@@UAEHH@Z	?Set_Avatar_ID@SpaceClientClass@@UAEII@Z	4349	on	prop; n6: int (int), the only int kind that lands on all three slots	confirmed
 0x407603	0x6C75F0	?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@0@Z		7017	off	stl30 respell	
 0x40760D	0x8BCA90	??1TCPMgr@@QAE@XZ		4349	on		confirmed
 0x407612	0x886050	?Get_Priority@TriggerEmotePacketClass@@UAEHXZ		4351	on		confirmed
@@ -7366,7 +7366,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40BE7E	0x5A9040	??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLineDisplayInfo@@@std@@QAE@XZ	??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEphemeralStruct@@@std@@QAE@XZ	7145	on	t2-class EphemeralStruct->LineDisplayInfo; typesearch n6 (thunk order) 13 of 21 prefix groups, expected false 8e-32	confirmed
 0x40BE92	0x685E70	??_EFontSysCursor@@GBA@AEPAXI@Z	??_ETextCursorClass@@WBA@AEPAXI@Z	7147	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40BE97	0x8A8110	??0RequestTargetTargetPacketClass@@QAE@HH@Z	??0RequestTargetsTargetPacketClass@@QAE@HH@Z	7147	on	prop	confirmed
-0x40BE9C	0x726A00	?Set_Ship_ID@ClientClass@@UAEII@Z		7192	off		
+0x40BE9C	0x726A00	?Set_Ship_ID@ClientClass@@UAEHH@Z	?Set_Ship_ID@ClientClass@@UAEII@Z	7148	on	n6: int (int), the only int kind that lands on all three slots	confirmed
 0x40BEA1	0x7066D0	??_G?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEPAXI@Z		12715	off		
 0x40BEB0	0x80CD90	?Translate@Matrix3D@@QAEXMMM@Z		7149	on		confirmed
 0x40BEB5	0x7593A0	?Clone@?$KVDeltaAccessorClass@W4FormationState@@@@UBEPAV?$KVAccessorClass@W4FormationState@@@@XZ		7149	on	symbols run 2026-12-13: current name in near part	confirmed
@@ -12768,8 +12768,8 @@ slot	target	name	original	bucket	on_order	how	grade
 0x413F39	0x884C80	?Get_Debug_String@ObjectToEffectEffectPacketClass@@UAEHPADH@Z	?Print@ObjectToEffectEffectPacketClass@@UAEHPADH@Z	11374	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x413F43	0x4EECF0	??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLookupTableClass@@@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV?$RefCountPtr@VLookupTableClass@@@@@Z		11376	on		confirmed
 0x413F48	0x8810F0	?size@?$vector@UDecalStruct@@V?$allocator@UDecalStruct@@@std@@@std@@QBEIXZ		14563	off		
-0x413F5C	0x728010	?Set_Avatar_ID@ClientClass@@UAEII@Z		11376	on		probable: untested name outside its near part
-0x413F61	0x57BA40	?copy@std@@YAPAPAVComboboxTextGadget@@PAPAV2@00@Z		11383	on	symbols run 2026-12-08: current name in near part	probable: untested name outside its near part
+0x413F5C	0x728010	?Set_Avatar_ID@ClientClass@@UAEHH@Z	?Set_Avatar_ID@ClientClass@@UAEII@Z	11383	on	n6: int (int), the only int kind that lands on all three slots	confirmed
+0x413F61	0x57BA40	?copy@std@@YAPAPAVComboboxTextGadget@@PAPAV2@00@Z		11383	on	symbols run 2026-12-08: current name in near part	confirmed
 0x413F66	0x8B2230	?Initialize@MessageServerClass@@QAEXXZ	?Unknown_8B2230@MsgServer@@QAEXXZ	11383	on	prop; t2-lmethod ?Unknown_8B2230@MessageServerClass@@QAEXXZ -> Initialize; chance 0.011 n2m1	probable: single-slot t2-lmethod
 0x413F6B	0x84B2B0	?Set_Cursor_Position@StringEditClass@@QAE_NI@Z	?Set_Cursor@StrEditClass@@QAE_NI@Z	11384	on	prop; t2-lmethod namevote 2026-11-29 Set_Cursor -> Set_Cursor_Position (probable)	probable: single-slot t2-lmethod
 0x413F70	0x55C520	?Is_Equal@?$MemberCallback@VGadgetClass@@VAvatarCreationInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UBE_NABVCallbackClass@2@@Z		4942	off		

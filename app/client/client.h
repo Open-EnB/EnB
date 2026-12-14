@@ -118,9 +118,9 @@ public:
 	unsigned Get_Avatar_ID() { return(AvatarID); }	// (inlined: verbmanager.cpp 0x81F560 / 0x81F610 / 0x81F6A0's eax)  // NAME 3 agree qwen+sonnet: what it does
 	unsigned Get_Ship_ID() { return(ShipID); }	// (inline: client_item_property_option_auto_fire.cpp's packet reads the ship id through it)  // NAME 2 builder: what it returns, as Get_Avatar_ID
 	int Get_Player_ID() { return(PlayerID); }		// (inlined: SpaceClientClass 0x74EDB0 loads it into eax after the name's c_str() in ecx)  // NAME 2 builder: the member it returns; was Get_Unknown1138
-	virtual unsigned Set_Avatar_ID(unsigned id);		// +0x24 0x728010: returns the previous id  // NAME 2: what it does (D131: sets AvatarID, D123; sends the DEBUG packet)
+	virtual int Set_Avatar_ID(int id);		// +0x24 0x728010: returns the previous id; int (int): it and SpaceClientClass's land only so  // NAME 5 thunk confirmed [id 2]
 	virtual ClientObjectClass *Get_Avatar() { return(Find_Object(AvatarID)); }	// +0x28 0x726940 (D123)  // NAME 2: what it does
-	virtual unsigned Set_Ship_ID(unsigned id) { unsigned old = ShipID; ShipID = id; return(old); }	// +0x2C 0x726A00  // NAME 3 agree qwen+sonnet: what it does (Get_Ship's id)
+	virtual int Set_Ship_ID(int id) { int old = ShipID; ShipID = id; return(old); }	// +0x2C 0x726A00 (Get_Ship's id): int (int), the only form that lands  // NAME 5 thunk probable [id 2, old 2]
 	virtual ClientObjectClass *Get_Ship() { return(Find_Object(ShipID)); }	// +0x30 0x726A30  // NAME 5 thunk probable: on the thunk order (the windows' copy's Get_Player_Ship not taken); client.cpp's FAIL_IF '!ship' on its result
 	virtual bool Handle_Command(const char *text);			// +0x34 0x7281F0: false (SpaceClientClass 0x74ABC0: the chat line's commands)  // NAME 5 thunk [text 3 agree]: SpaceClientClass's / thunk order probable, binary.md 5.11
 	virtual bool Toggle_Debug_Mode(int unused);			// +0x38 0x728210 (ret 4: an argument it ignores)  // NAME 2: what it does  // NAME 1 [unused]: never read

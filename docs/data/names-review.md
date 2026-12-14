@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5109 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5112 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5961 | 25 |
-| 2 | one namer's description of what it is or does | 14810 | 2917 |
+| 3 | two models agree, and the name follows the conventions | 5960 | 25 |
+| 2 | one namer's description of what it is or does | 14811 | 2916 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4103 |
 
 ## For review (score 3 and below)
@@ -10462,7 +10462,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5FAFF0` | `app/client/ui_registration.h:225` | untagged neutral name |
 | 1 | `Unknown_5FB030` | `app/client/ui_registration.h:226` | untagged neutral name |
 | 1 | `Unknown_5FB0C0` | `app/client/ui_registration.h:227` | untagged neutral name |
-| 1 | `str` | `app/client/ui_registration.h:228` | neutral: parameter of Strip_Dashes |
+| 1 | `str` | `app/client/ui_registration.h:228` | neutral: parameter of AAE |
 | 1 | `str` | `app/client/ui_registration.h:229` | neutral: parameter of public: |
 | 1 | `Unknown_5FB750` | `app/client/ui_registration.h:230` | untagged neutral name |
 | 1 | `Unknown_5FB890` | `app/client/ui_registration.h:231` | untagged neutral name |
@@ -16843,8 +16843,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Do_Frame` | `app/client/client.h:114` | what SpaceClientClass's does |
 | 2 | `Get_Ship_ID` | `app/client/client.h:119` | builder: what it returns, as Get_Avatar_ID |
 | 2 | `Get_Player_ID` | `app/client/client.h:120` | builder: the member it returns; was Get_Unknown1138 |
-| 2 | `Set_Avatar_ID` | `app/client/client.h:121` | what it does (D131: sets AvatarID, D123; sends the DEBUG packet) |
+| 2 | `id` | `app/client/client.h:121` | builder: parameter of Set_Avatar_ID |
 | 2 | `Get_Avatar` | `app/client/client.h:122` | what it does |
+| 2 | `id` | `app/client/client.h:123` | builder: parameter of Set_Ship_ID |
+| 2 | `old` | `app/client/client.h:123` | builder: parameter of Set_Ship_ID |
 | 2 | `Toggle_Debug_Mode` | `app/client/client.h:126` | what it does |
 | 2 | `Set_Debug_Mode` | `app/client/client.h:127` | what it does |
 | 2 | `Add_Object` | `app/client/client.h:128` | what it does |
@@ -20324,7 +20326,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `base_asset` | `app/client/sclient.cpp:2129` | builder: parameter of SpaceClientClass::Unknown_745000 |
 | 2 | `ini` | `app/client/sclient.cpp:2146` | builder |
 | 2 | `cockpit` | `app/client/sclient.cpp:2159` | builder |
-| 2 | `SpaceClientClass::Set_Avatar_ID` | `app/client/sclient.cpp:2307` | builder: ClientClass's slot |
 | 2 | `id` | `app/client/sclient.cpp:2307` | builder: parameter of SpaceClientClass::Set_Avatar_ID |
 | 2 | `node` | `app/client/sclient.cpp:2331` | builder |
 | 2 | `next` | `app/client/sclient.cpp:2334` | builder |
@@ -31182,7 +31183,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Flags` | `app/client/client.h:89` | agree qwen+sonnet: ITEM_BASE 37's Print text 'Flags='; client_item_property_builder.h's ItemFlagsStruct reads its bits; was Unknown58 (InvDataPeekItem's) |
 | 3 | `Process_Packets` | `app/client/client.h:112` | agree qwen+sonnet: SpaceClientClass's string names its override |
 | 3 | `Get_Avatar_ID` | `app/client/client.h:118` | agree qwen+sonnet: what it does |
-| 3 | `Set_Ship_ID` | `app/client/client.h:123` | agree qwen+sonnet: what it does (Get_Ship's id) |
 | 3 | `text` | `app/client/client.h:125` | agree: parameter of Handle_Command |
 | 3 | `Next_Local_ID` | `app/client/client.h:140` | agree qwen+sonnet: what it does |
 | 3 | `name` | `app/client/client.h:142` | agree: parameter of Find_Object |
@@ -36796,12 +36796,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2818 |
+| thunk confirmed | 2820 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1057 |
+| thunk probable | 1058 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -36880,6 +36880,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | confirmed builder | `LineDisplayInterface` | `app/client/ui_line_display.h:79` |
 | confirmed builder | `PingInterface` | `app/client/ui_ping.h:22` |
 | probable | `AAE` | `app/client/starmap_pip.h:103` |
+| probable | `AAE` | `app/client/ui_registration.h:228` |
 | probable | `AAEHH` | `app/client/ui_group.h:107` |
 | probable | `AAE_NXZ` | `app/client/ui_group.h:112` |
 | probable | `AAE_NXZ` | `app/client/ui_group.h:113` |
@@ -37617,6 +37618,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Scene` | `app/client/bridge_int.h:39` |
 | probable | `Set_Scene` | `app/client/eff_o.h:62` |
 | probable | `Set_Send_Latency` | `app/common/memconn.h:60` |
+| probable | `Set_Ship_ID` | `app/client/client.h:123` |
 | probable | `Set_Size` | `app/client/unknown_6e1ab0.h:34` |
 | probable | `Set_Sort_Level` | `app/client/dynamic_window_horizontal.h:47` |
 | probable | `Set_Sort_Level` | `app/client/dynamic_window_render_object.h:67` |
@@ -37693,7 +37695,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Stop_Tutorial` | `app/client/tutorial_manager.h:58` |
 | probable | `Stop_Walk` | `app/client/avatar.h:150` |
 | probable | `Stop_Warp_Effects` | `app/client/co.h:261` |
-| probable | `Strip_Dashes` | `app/client/ui_registration.h:228` |
 | probable | `SubPartsPacket::Add_Sub_Part` | `app/packets/pk_sub_parts.cpp:49` |
 | probable | `Switch_Gender` | `app/client/ui_avatr.h:96` |
 | probable | `SymbolTableClass::Get_Value` | `app/shared/symbol_substitution.cpp:21` |
