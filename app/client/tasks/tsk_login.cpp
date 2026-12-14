@@ -44,7 +44,7 @@ static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+so
 #include "..\..\packets\pkglobalticket.h"	// opcode 111 (GLOBAL_TICKET)
 // opcode 118 (GlobalLoginPacketClass): pkgloballogin.h, included by tsk_login.h
 // opcode 119 (GlobalSetReferrerPacketClass): pkglobalsetreferrer.h, included above
-#include "..\..\packets\pkglobalavatarlist.h"	// opcode 112 (GlobalAvatarListPacketClass; Process_Packet 0x76B520 is this file's)
+
 #include "..\unknown_log.h"	// Unknown_7E5F70: once, by the first LoginTaskClass(mode)
 // Unknown_7228C0: mousetbl.h, included above
 #include "..\..\audio\soundlib.h"
@@ -1303,7 +1303,7 @@ bool GlobalErrorPacketClass::Process_Packet(void *client)
 
 
 
-
+#include "..\..\packets\pkglobalavatarlist.h"	// opcode 112, GlobalAvatarListPacketClass
 // 0x76B520
 bool GlobalAvatarListPacketClass::Process_Packet(void *client)
 {
@@ -1413,8 +1413,8 @@ bool GlobalSetReferrerResponsePacketClass::Process_Packet(void *client)
 **	Not rebuilt yet: the two constructors 0x767240 / 0x7675D0 (they inline Create_Character_View,
 **	line 947) and so the vtable's inline slots, Process_Input 0x767DA0, 0x7683F0, 0x768CB0, 0x769110 (the
 **	galaxy list's operator=), step 16 0x769E70 (Start_Game: a register-only near miss, stashed in
-**	docs/attempts/769E70), 0x76A370, the EA.Com ticket 0x76A7B0 (kcom's authFactory / iauth), 0x76AC60,
-**	and the avatar list's handler 0x76B520. Near misses in the tree: attempts.py list --lib app.
+**	docs/attempts/769E70), 0x76A370, the EA.Com ticket 0x76A7B0 (kcom's authFactory / iauth) and 0x76AC60.
+**	Near misses in the tree: attempts.py list --lib app.
 **	Go_Next_Step / Go_Back_Step store the step per case and the refresh flag after the switch, Unknown_5C
 **	inlines Show_Message(text, button), GlobalSetReferrerResponsePacketClass::Process_Packet Handle_Referrer_Response,
 **	GlobalLoginPacketClass::Process_Packet Handle_Global_Login. The packet classes declared at the top
