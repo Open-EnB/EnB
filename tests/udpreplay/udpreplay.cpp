@@ -34,6 +34,7 @@
 //
 //     udpreplay --loop N IN.txt OUT.txt [MS [WINDOW]]
 //     udpreplay --conn [--loop N] ...  (the same, read through UDPConnectionClass: M lines, conn_replay.cpp)
+//     udpreplay --cord OUT.txt          (synthetic: the connect timeout and Cancel_Connect, no input; Cord_Paths)
 //
 // The loop test: the same messages (W) and closes (Q), but each side's own datagrams go to the
 // other side over a link that drops every Nth datagram in each direction (N = 0: none); each D
@@ -516,8 +517,75 @@ static int Loop_Unacked(CordCon *c)
 	return n;
 }
 
+// --cord: the handshake's failure paths with no peer (synthetic, no capture has them). (1) A client-side CordMgr
+// connects and nobody answers: Pump_Connections 0x858A60 every 500 ms of the harness's clock sends SYN1 when more than
+// a second has passed since the last, and once the record is more than 60 s old turns it into a CordCon in
+// AllConnections_ and Connections_ (Add_Connection) and deletes it. B-35: the same pass then reads the deleted
+// record's State (and may send a SYN1 from it); the tick line's `sent` there is that read's, not checked.
+// Lines: "T ms sent N pending N connections N all N" per pump, "X session S server B" for the CordCon made.
+// (2) Cancel_Connect 0x8595B0: a handshake record is deleted but stays in Pending_ (B-37); the harness takes the
+// dangling pointer out itself before anything pumps again. A CordCon in AllConnections_ is removed and deleted
+// (it stays in Connections_: the harness takes that out too). An unknown session: false.
+// Lines: "C what result pending N connections N all N". The manager is never deleted (its lists held freed pointers).
+static void Cord_Paths(FILE *out)
+{
+	CordMgr *mgr = new CordMgr;
+	UDP *sock = new UDP();
+	Replay[sock].FromIp = 0x7F000001;
+	Replay[sock].FromPort = 3500;
+	CordDataSocketClass ds = { sock, 0, 0, 0 };
+	mgr->DataSockets_.addTail(ds);
+	mgr->MaxPerSocket_ = 8;
+	unsigned __int64 start = Replay_Time_Ms;
+	int session = mgr->Connect(0x7F000001, 3500, true);
+	fprintf(out, "S %d\n", session);
+	for (int ms = 0; ms <= 61500; ms += 500) {
+		Replay_Time_Ms = start + ms;
+		size_t before = Replay[sock].Out.size();
+		CordHarness::Pump_Connections(*mgr);
+		fprintf(out, "T %d sent %d pending %d connections %d all %d\n", ms, (int)(Replay[sock].Out.size() - before),
+			mgr->Pending_.length(), mgr->Connections_.length(), mgr->AllConnections_.length());
+	}
+	CordCon *con = 0;
+	if (mgr->AllConnections_.length() == 1) {
+		mgr->AllConnections_.get(con, 0);
+		fprintf(out, "X session %d server %d\n", con->Session_, con->IsServer_ ? 1 : 0);
+	}
+
+	int pending_session = mgr->Connect(0x7F000001, 3500, true);
+	bool result = mgr->Cancel_Connect(pending_session);
+	fprintf(out, "C pending %d pending %d connections %d all %d\n", result ? 1 : 0, mgr->Pending_.length(),
+		mgr->Connections_.length(), mgr->AllConnections_.length());
+	if (mgr->Pending_.length() == 1) {
+		mgr->Pending_.remove(0);	// the harness's: the deleted record's pointer (B-37)
+	}
+	result = mgr->Cancel_Connect(session);
+	fprintf(out, "C connected %d pending %d connections %d all %d\n", result ? 1 : 0, mgr->Pending_.length(),
+		mgr->Connections_.length(), mgr->AllConnections_.length());
+	for (int i = 0; i < mgr->Connections_.length(); i++) {
+		CordCon *left;
+		mgr->Connections_.get(left, i);
+		if (left == con) {
+			mgr->Connections_.remove(i);	// the harness's: the deleted CordCon's pointer
+			break;
+		}
+	}
+	result = mgr->Cancel_Connect(0x7FFF);
+	fprintf(out, "C unknown %d pending %d connections %d all %d\n", result ? 1 : 0, mgr->Pending_.length(),
+		mgr->Connections_.length(), mgr->AllConnections_.length());
+}
+
 int main(int argc, char **argv)
 {
+	if (argc == 3 && strcmp(argv[1], "--cord") == 0) {
+		FILE *out = fopen(argv[2], "w");
+		if (!out) {
+			return 2;
+		}
+		Cord_Paths(out);
+		fclose(out);
+		return 0;
+	}
 	if (argc > 1 && strcmp(argv[1], "--conn") == 0) {
 		Conn_Mode = true;
 		argv++;
