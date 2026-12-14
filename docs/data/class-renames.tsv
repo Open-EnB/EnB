@@ -90,11 +90,11 @@ DeltaTemplateClass	DeltaTemplate	63	63	1	6.1e-05	AXS3	A	0	63	1	5.8e-214	keep
 DirLockPacketClass	DirLockBasePacketClass	7	5	1	0.00018	n5c3	A	0	5	278	5.5e-12	keep
 DynObj	DynamicObjectClass	47	12	1	0.00012	t2fix	A	0	12	8	9.7e-24	keep
 DynamicElementGadgetClass	DynamicWindowElementGadgetClass	5	5	1		prop	A	0	5	1	1.9e-15	keep
-DynamicWindowBackgroundClass	BackgroundDynamicWindow	17	13	1	0.00018	n5c3	A	0	13	404	1.1e-32	keep
+DynamicWindowBackgroundClass	BackgroundDynamicWindow	17	14	1	0.00018	n5c3	A	0	14	404	5.6e-36	keep
 DynamicWindowElementClass	DynamicWindowElement	3	3	1	0.00033	t1c	A	0	3	4	5.9e-09	keep
-DynamicWindowHorizontalClass	HorizontalDynamicWindow	28	16	1	0.00012	n2c6	A	0	16	254	4.5e-37	keep
-DynamicWindowRenderObjectClass	RenderObjectDynamicWindow	18	5	1	0.00012	c19	A	0	5	320	2.9e-09	keep
-DynamicWindowVerticalClass	VerticalDynamicWindow	30	18	1	6.1e-05	n2c5	A	0	18	329	5.3e-44	keep
+DynamicWindowHorizontalClass	HorizontalDynamicWindow	28	17	1	0.00012	n2c6	A	0	17	254	8.1e-40	keep
+DynamicWindowRenderObjectClass	RenderObjectDynamicWindow	18	6	1	0.00012	c19	A	0	6	320	6.9e-12	keep
+DynamicWindowVerticalClass	VerticalDynamicWindow	30	19	1	6.1e-05	n2c5	A	0	19	329	6.1e-47	keep
 EffectDescriptionClass	EffectDescription	8	8	1		prop	A	0	8	1	9.7e-25	keep
 EffectObjectClass	EffectClass	24	11	1	0.00018	r3	A	0	11	26	3.6e-25	keep
 EphemeralStruct	LineDisplayInfo	16	13	1	6.1e-05	n6c1	A	0	13	304	1.2e-42	keep
@@ -287,7 +287,7 @@ PetitionStuckPacketClass	PetitionPacketClass	9	8	1	0.00027	r3	A	0	8	28	5.1e-21	k
 PipSceneClass	PIPSceneClass	7	6	1	0.00024	r3	A	0	6	20	7.3e-17	keep
 ProjSceneClass	ProjectionSceneClass	18	9	1	0.00027	t2s	A	0	9	15	1.2e-21	keep
 ProjectorCasterClass	ProjectionSourceClass	7	6	1	0.0002	r3	A	0	6	35	1.4e-16	keep
-ProjectorManagerClass	ProjectionManagerClass	23	20	1	0.00018	r1	A	0	20	291000	3.6e-50	keep
+ProjectorManagerClass	ProjectionManagerClass	23	20	1	0.00018	r1	A	0	20	291000	3.1e-50	keep
 ProjectorReceiverClass	ProjectionTargetClass	4	4	1	0.00013	r1	A	0	3	291000	0.0023	weak
 ProxyRObj	ProxyRenderObjClass	52	50	1	0.00013	t2	A	0	50	10	9.6e-143	keep
 PxAccurateCallback	PxCallbackAccurate	13	7	1	0.00024	t2fix	A	0	7	16	4.7e-17	keep

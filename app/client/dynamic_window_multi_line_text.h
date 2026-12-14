@@ -26,7 +26,7 @@ class FontSys;
 class DynamicWindowMultiLineTextClass : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 3 agree qwen+sonnet: class from file (D24)
 {
 public:
-	DynamicWindowMultiLineTextClass(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags);	// 0x51B180 (G_ASSERT 'CharacterHeight > 0')  // NAME 3 agree qwen+sonnet [font_name 1 neutral, sample_font 1 neutral, min_size 1 neutral, flags 1 neutral]: the FAIL_IFs'; Set_Min_Size's; the base's
+	DynamicWindowMultiLineTextClass(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags);	// 0x51B180 (G_ASSERT 'CharacterHeight > 0')  // NAME 3 agree qwen+sonnet [font_name 1 neutral, sample_font 1 neutral, min_size 1 neutral, flags 1 neutral]: the FAIL_IFs'; Set_Desired_Size's; the base's
 	virtual ~DynamicWindowMultiLineTextClass();													// +0x04 0x51B3A0 (deleting 0x51B340)
 
 	static RefCountPtr<DynamicWindowMultiLineTextClass> Create(const std::string &font_name, const Vector2 &min_size, unsigned int flags);	// 0x51AFA0 (FAIL_IF 'font_name.empty()', '!sample_font')  // NAME 1 [Create]
@@ -34,7 +34,7 @@ public:
 	void Scroll_Up();																			// 0x51C390 (FAIL_IF 'TopLineIndex <= 0')  // NAME 1 [Scroll_Up]
 	void Scroll_Down();																			// 0x51C470 (FAIL_IF 'Lines.size() > TopLineIndex + DisplayedLines')  // NAME 1 [Scroll_Down]
 
-	virtual void Set_Min_Size(const Vector2 &min_size);
+	virtual void Set_Desired_Size(const Vector2 &min_size);  // NAME 5 thunk confirmed [min_size 2]; was Set_Min_Size
 	virtual void Set_Flags(unsigned int flags);
 	virtual void Clear_Flags(unsigned int flags);
 	virtual void Set_Alignment(unsigned int flags);

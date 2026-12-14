@@ -10248,14 +10248,14 @@
  },
  {
   "address": "0x6F5BF0",
-  "symbol": "?Is_Planet_Unit@ClientObjectClass@@AAE_NXZ",
+  "symbol": "?Is_Planet_Unit@ClientObjectClass@@QAE_NXZ",
   "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
   "replaces": "?Is_In_Space@ClientObjectClass@@AAE_NXZ",
   "kind": "function"
  },
  {
   "address": "0x403D69",
-  "symbol": "j_?Is_Planet_Unit@ClientObjectClass@@AAE_NXZ",
+  "symbol": "j_?Is_Planet_Unit@ClientObjectClass@@QAE_NXZ",
   "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
   "replaces": "j_?Is_In_Space@ClientObjectClass@@AAE_NXZ",
   "kind": "thunk"

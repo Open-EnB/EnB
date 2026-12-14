@@ -26,7 +26,7 @@ void UIItemExaminationDescriptionClass::Set_Description(const std::string &text)
 	if (Description != text) {
 		Description = text;
 		Vector2 min_size(150.0f, 60.0f);
-		Text->Set_Min_Size(min_size);
+		Text->Set_Desired_Size(min_size);
 		Text->Set_Text(Description);
 	}
 }

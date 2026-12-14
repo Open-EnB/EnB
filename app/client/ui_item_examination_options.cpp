@@ -68,7 +68,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	textures.push_back("if_check_off.tga");
 	textures.push_back("if_check_on.tga");
 	Toggle = ToggleButtonDynamicWindow::Create(textures, button_size, listener, 0);
-	Toggle->Set_Min_Size(min_size);
+	Toggle->Set_Desired_Size(min_size);
 	Toggle->Set_State(option->Unknown_14() ? 1 : 0);
 	Unknown_4F7EF0().Add(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
 	Add_Element(Toggle);
