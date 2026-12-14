@@ -883,15 +883,20 @@ ones, D271 applies).
 A. **The thunk table: names (lane A, 71 %).** The table is LINK's hash order of the decorated public names (binary.md
    §5.11): slots hashing near the client's 995 of about 19,976 (IM9); the figure moves little until most names are right
    (the table re-sorts meanwhile), so every function-name correction counts, uncalled functions included. Field names do
-   not (item G).
+   not (item G). The state: 10,527 slots on the order (confirmed 9,846) at names/2026-12-13. A family's slots that share
+   the text before an unknown name give the exact hash state the name leaves (`thunknames/statesearch.py`): the first
+   check for any family that misses together (no shared state: a wrong tail, whatever the name).
    * **The split pointer:** ours 45,850 publics (p 6,779), the client's 46,082 (p 6,856): 232 publics with no bytes of
      their own (old objects' names, or a global where ours has a file static; ours has 860 single-object file statics);
      every app thunk and target, library function, RTTI descriptor, .rdata size and import is equal. Evidence wanted:
      23 more C++ objects for the Rich header (1,054 against our 1,032 measured 2026-12-13; 11 of the 65 header-only
      candidates compile empty; the count matches only at exactly 1,054), global linkage for file statics.
-   * **Open names on the order** (IM6, IM9): DeltaTemplate<T>::Read (24 slots; DurationClass confirmed, parameter
-     LinearBuffer &); the class names KVTickSecondsClass, KVTenthsSecondsClass, DurationAccessorClass and SteeringClass
-     (off the order under every name tried); about 120 rows whose anchor differs; FontManagerClass -> FontManager (anchor
+   * **Open names on the order** (IM6, IM9): DeltaTemplate<T>::Read (24 slots: their tails share no hash state, so
+     the signature or `DurationClass` is wrong, not only the name); `DurationClass` itself (61 slots, no anchor spells it):
+     no name of 1-3 words of the confirmed classes' words, no 2-word name of 6,700 words, no `Name@Owner` (930 owners), no
+     primitive, no `DurationTemplateClass<UNIT>` for about 3,000 UNITs (the confirmed `Get` is UNIT 86,400,000); the class
+     names KVTickSecondsClass, KVTenthsSecondsClass, DurationAccessorClass and SteeringClass (off the order under every
+     name tried, `Name@Owner` too); about 120 rows whose anchor differs; FontManagerClass -> FontManager (anchor
      0x4039F9; needs a stage-1 branch: the main.obj and ui_registration.obj stand-ins spell it). Names the client's access
      blocks: ClientLegoRootClass's constructor 0x732030 (AAE; a free factory Unknown_731FA0), PxBox::Set_Interest 0x44BC10
      (IAE), PxProcessNode::Unlink 0x4559B0 (IAE), DeltaContainer::Peek_Inv_Data 0x4A5300 (EAE), TextEditorGadget::Update
@@ -899,29 +904,42 @@ A. **The thunk table: names (lane A, 71 %).** The table is LINK's hash order of 
      base-typed form not shown; RegistrationInterface::Strip_Dashes (AAE) needs a stage-1 change. The 6 doubled DirLock /
      Packet_0074 thunks (0x40B15E, 0x40499E, 0x401294, 0x419033, 0x4181E2, 0x418AA7): their February names, blocked until
      `Unknown_DirLockStruct` and the DirLock class names are the client's.
-   * **Families off the order:** KVEncoder's Add_* slots, String_To_Value (59 slots), KVPairTemplateClass's and
-     DeltaValueAccessorClass's methods (24 to 30 slots each miss together: the template's own name or its arguments are
-     wrong, search that first), MemberCallback's Is_Equal (23); `String_To_String` for the Value_To_String overloads (45 of
-     58 slots; the hash cannot tell it from its aliases); GadgetClass +0x2C (24 overrides; its parameter is the 16-byte
-     input event KernelEventClass, NAME 1: try 3-word or nested-struct event names); the list interfaces' slots without a
-     thunk name (Highlight_Row 0x5A2FB0, Add_Member); the hash containers' bucket allocator (`_Bucket_allocator` is ours;
-     about 1,440 names tried at chance, `allocator<T>` and 40 vector names too: needs new evidence); ui_registration's
-     `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward), at neither name: 4-byte types of their own,
-     probably enums; the payment types' enum behind `vector<PaymentTypeEnum>` (12 slots at 0x603E90-0x60BF10).
-   * **Classes still open:** UIAnalyzeClass (AnalyzeInterface, AnalysisInterface, AnalyzerInterface, DismantleInterface
-     miss); Unknown86CRecordClass, influence.cpp's base (InfluenceClass, ClientInfluenceClass miss); Packet_7535Class,
-     Packet_7536Class, Packet_007DClass, GMEditPlayerInventoryPacketClass, GMViewMissionLogPacketClass,
-     GameEditorRequestSpawnDefaultsPacketClass, Starbase_Avatar_ChangePacketClass (8 to 10 sure slots each; no
-     three-word name of the packet vocabulary fits: `combosearch.py` with more words, or four); UIPTMisClass / UIPTNewClass
-     / UIPTPplClass (10 slots each). Weak class rows (class-renames.tsv `weak`): LandPatchRecordClass -> DecorationStruct,
-     NLPLexiconClass -> NLPLexicon (the client's text 'NLPLexicon not initialized!'), RadarSystemClass -> RadarSystem,
-     DeltaStarbaseClass -> StarBaseAuxDataClass. Leads, none proven (workflow.md §3.6): ChatHistoryClass for
-     Unknown67D430EntryStruct (3 of 3, 4e-4), WebBrowserClass for SettingsStoreClass (3 of 4), UIMeshSliderClass for
-     UISliderGadget (4 of 7), LoginModelInterfaceClass for Unknown5DB670InterfaceClass (0.024), FindMemberStruct ->
-     FindMemberPacketClass::PlayerStruct (3 of 3, 3e-5), NLPClass -> NLP (3 of 10), CompositeMatrixMapperClass ->
-     MatrixMapperClass (3 of 3), Unknown_8B4900Class -> Sem4 (1e-4 or weaker). Lever: a type off the order under every
-     name may be nested in another class without a Class suffix: search with the owner's scope (ClientLegoImplClass::
-     ChildData was found so).
+   * **Families off the order:** KVEncoder's Add_Accel_Elements and Add_Child; String_To_Value (59 slots) and
+     Value_To_String (58): one state class fits 28 of 40 and 36 of 40 overloads (429 and 638 states), so their tails
+     are right and both names are wrong; `String_To_String` is in Value_To_String's class but does not say what it
+     does, and about 110 blind names of two rounds miss both; MemberCallback's Is_Equal (23): its 23 overrides share
+     no state under 72 signature variants (access, const, bool / int / void, CallbackClass by reference or pointer):
+     another part of the tail is wrong; GadgetClass +0x2C (the `Action (KernelEventClass *, float, float, unsigned)`
+     overrides share no state: `KernelEventClass` (67 slots, no anchor) has no name of 1-3 words of the confirmed
+     classes' words); the effects' virtuals +0x18 / +0x1C / +0x20 (start, every frame, end: each shares one state
+     over 6 to 9 overrides; about 100 blind names each miss), the object watchers' +0x0C, the camera controllers'
+     `Unknown_14` (bool) and the render states' `Unknown_30`; the list interfaces' slots without a thunk name
+     (Highlight_Row 0x5A2FB0, Add_Member); the hash containers' bucket allocator (`_Bucket_allocator` is ours; about
+     1,440 names tried at chance, `allocator<T>` and 40 vector names too: needs new evidence); ui_registration's
+     `vector<int>` (0x603E90 onward) and `vector<long>` (0x604210 onward), at neither name: 4-byte types of their
+     own, probably enums; the payment types' enum behind `vector<PaymentTypeEnum>` (12 slots at 0x603E90-0x60BF10).
+   * **Classes still open:** UIAnalyzeClass (AnalyzeInterface, AnalysisInterface, AnalyzerInterface,
+     DismantleInterface miss); Unknown86CRecordClass, influence.cpp's base (InfluenceClass, ClientInfluenceClass
+     miss); Packet_7535Class, Packet_7536Class, Packet_007DClass, GMEditPlayerInventoryPacketClass,
+     GMViewMissionLogPacketClass, GameEditorRequestSpawnDefaultsPacketClass, Starbase_Avatar_ChangePacketClass (8 to
+     10 sure slots each; no three-word name of the packet vocabulary fits: `combosearch.py` with more words, or
+     four); UIPTMisClass / UIPTNewClass / UIPTPplClass (10 slots each). Weak class rows (class-renames.tsv `weak`):
+     LandPatchRecordClass -> DecorationStruct, NLPLexiconClass -> NLPLexicon (the client's text 'NLPLexicon not
+     initialized!'), RadarSystemClass -> RadarSystem, DeltaStarbaseClass -> StarBaseAuxDataClass. Leads, none proven
+     (workflow.md §3.6): ChatHistoryClass for Unknown67D430EntryStruct (3 of 3, 4e-4), WebBrowserClass for
+     SettingsStoreClass (3 of 4), UIMeshSliderClass for UISliderGadget (4 of 7), LoginModelInterfaceClass for
+     Unknown5DB670InterfaceClass (0.024), FindMemberStruct -> FindMemberPacketClass::PlayerStruct (3 of 3, 3e-5),
+     NLPClass -> NLP (3 of 10), CompositeMatrixMapperClass -> MatrixMapperClass (3 of 3), Unknown_8B4900Class -> Sem4
+     (1e-4 or weaker). Lever: a type off the order under every name may be nested in another class without a Class
+     suffix: search with the owner's scope (ClientLegoImplClass:: ChildData was found so). The type search
+     (`statesearch.py type-run`: every 1-2 word name of a 6,700-word vocabulary as one type over all the slots
+     spelling it, scored by prefix groups) ran over all 491 open types with 4+ slots on 2026-12-13; what is still
+     open had nothing under 1e-4 there, KernelEventClass and DurationClass not at 3 words either. Leads:
+     Unknown1388Struct -> PacketTaskInfo (in the state, rescore weak: its sibling PacketSectorInfo's pattern, 2 of 3
+     slots, 2e-6 for the one candidate); SpaceClientClass::PlayerVarAuxData is `VectorClass<AuxDataClass *>` (7 of 8
+     slots, 3e-11: cpacket.cpp's stand-in SClientUnknown12C4Class for the aux root goes, a type change for a
+     builder); TutorialInfoClass::Get_Line and TutorialManagerClass::Get_Next_Line return TutorialActionClass *
+     (their names miss, Get_Action / Get_Next_Action too); RandomSound3DStruct (8 slots: not RandomSounds3DStruct).
    * **Methods and signatures:** ClientObjectClass's uncalled planet-unit type tests 0x6F5C20 (types 16..18), 0x6F5C50
      (17..18), 0x6F5D00 (21..23), 0x6F5D30 (22), 0x6F5AD0 (6), 0x6F5BD0 (14) (guesses: Is_Explosion, Is_Sector_Object,
      Is_Area_Effect); LoginTaskClass::Unknown0014 -> Step_Changed (score 2); the client item properties' slot +0x08
@@ -944,11 +962,13 @@ A. **The thunk table: names (lane A, 71 %).** The table is LINK's hash order of 
      first), then a blind method round over the newly named classes only (`tier2_methods.py`); the two-model vote's
      leftovers (D292: `.work/run-2026-11-29/bb3/final/`, filtered by today's tree; the weekly local vote, `namevote.py
      jobs --since REV` on the Mac). IM8's search scripts into `tools/re/thunknames` with tests (ccs.py, acs, named_rows,
-     ccheck, chk in `.work/wt/IM8/.work/IM8/`, and the pthread shim that builds combosearch on Windows); thunkdiff /
-     vtslots as tools/re checks; the link-order check (`.work/week-2026-11-10/map_b_ordchk.py`) in names.py's review;
-     thunk-names.tsv's state: 0x6F5BF0 still reads `Is_In_Space` (the source has `Is_Planet_Unit`), the slots of
-     `.work/run-2026-12-03-eve/F5/guesses6.tsv` may be missing, the 12 DataBinderClass names still non-const-key: correct
-     the state (loop.py / export.py), never the files.
+     ccheck, chk in `.work/wt/IM8/.work/IM8/`, and the pthread shim that builds combosearch and statesearch on
+     Windows); thunkdiff / vtslots as tools/re checks; the link-order check (`.work/week-2026-11-10/map_b_ordchk.py`) in
+     names.py's review; thunk-names.tsv's state: the slots of `.work/run-2026-12-03-eve/F5/guesses6.tsv` may be missing,
+     the 12 DataBinderClass names still non-const-key: correct the state (loop.py / export.py), never the files. Blind
+     method rounds are worth more against a family's exact state than against windows (2026-12-13: 2 of 6 and 1 of 9
+     families named, about 1e-5 expected false a round): run `statesearch.py families` after each naming landing and
+     give the families with a state to a round.
 
 B. **The `.bss` layout (lane B, 51,242 bytes of code operands).** 27,811 relocated dwords in code point at `.bss` objects
    placed elsewhere; every later `.bss` operand waits on the first difference (IM6). Known: the nine unreferenced `.bss`
