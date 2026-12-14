@@ -114,7 +114,7 @@ void SpaceTalkTreeInterface::Deactivate()
 void SpaceTalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 	if (!Active) {
-		AvatarPIP->Init(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
+		AvatarPIP->Init(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object("PICTURE")), 0);
 	}
 	TalkTreeInterface::Process_Packet(packet);
 }

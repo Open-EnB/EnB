@@ -33,7 +33,7 @@ public:
 	void Load_Model(const char *name, int count);	// 0x5B8850: the model of that name with count channels (ui_ship_cust.cpp's 0x61BD80: the page's style name, 1)  // NAME 3 agree qwen+sonnet [name 1 neutral, count 1 neutral]; was Unknown_5B8850: neutral
 	RenderObjClass *Peek_Object();						// 0x5B8B00 (the asserts' '(*itor).Mesh->Peek_Object()')  // NAME 2 builder: the assert's
 	RenderObjClass *Get_Object();					// 0x5B8B20: the model with a reference added (Add_Camera)  // NAME 5 thunk probable
-	RenderObjClass *Get_Sub_Object_By_Name(const char *name);	// 0x5B8B40: a sub-object by name ('a.b': b inside a), a reference added  // NAME 3 agree qwen+sonnet [name 1 neutral]: RenderObjClass's, as ui_inv.cpp's strip template calls both models at 0x59EA30 / 0x59EDC0 (D239) / neutral
+	RenderObjClass *Get_Sub_Object(const char *name);	// 0x5B8B40: a sub-object by name ('a.b': b inside a), a reference added  // NAME 5 thunk probable [name 2]; was Get_Sub_Object_By_Name
 	void Set_Emissive(RenderObjClass *robj, float r, float g, float b);	// 0x5B8C10: every vertex material's emissive	// NAME 5 thunk probable [robj 1, r 1, g 1, b 1]; was Unknown_5B8C10: floats, not Vector3: the thunk order lands ...PAVRenderObjClass@@MMM@Z (slot 0x40F6DC), the Vector3 forms miss
 	void Unknown_5B8CB0(RenderObjClass *robj);			// 0x5B8CB0: the same, 0.35 grey
 	void Unknown_5B8D50(RenderObjClass *robj);			// 0x5B8D50: the same, white

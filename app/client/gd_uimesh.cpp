@@ -4,7 +4,7 @@
 #include "rendobj.h"
 
 UIMeshGadgetClass::UIMeshGadgetClass(UIMeshClass *mesh, const char *name, LayerClass &layer, unsigned int mask) :
-	RenderObjGadgetClass(mesh->Get_Sub_Object_By_Name(name), layer, mask)
+	RenderObjGadgetClass(mesh->Get_Sub_Object(name), layer, mask)
 {
 	Peek_Render_Obj()->Release_Ref();
 }
@@ -15,7 +15,7 @@ UIMeshGadgetClass::UIMeshGadgetClass(RenderObjClass *robj, LayerClass &layer, un
 }
 
 UIMeshGadgetClass::UIMeshGadgetClass(UIMeshClass *mesh, const char *name, unsigned int mask) :
-	RenderObjGadgetClass(mesh->Get_Sub_Object_By_Name(name), mask)
+	RenderObjGadgetClass(mesh->Get_Sub_Object(name), mask)
 {
 	Peek_Render_Obj()->Release_Ref();
 }
@@ -30,7 +30,7 @@ UIMeshGadgetClass::~UIMeshGadgetClass()
 }
 
 UIMeshBttnClass::UIMeshBttnClass(UIMeshClass *mesh, const char *name, LayerClass &layer, unsigned int mask, unsigned int flags) :
-	RenderObjButtonClass(mesh->Get_Sub_Object_By_Name(name), layer, mask, flags)
+	RenderObjButtonClass(mesh->Get_Sub_Object(name), layer, mask, flags)
 {
 	Peek_Render_Obj()->Release_Ref();
 }
@@ -41,7 +41,7 @@ UIMeshBttnClass::UIMeshBttnClass(RenderObjClass *robj, LayerClass &layer, unsign
 }
 
 UIMeshBttnClass::UIMeshBttnClass(UIMeshClass *mesh, const char *name, unsigned int mask, unsigned int flags) :
-	RenderObjButtonClass(mesh->Get_Sub_Object_By_Name(name), mask, flags)
+	RenderObjButtonClass(mesh->Get_Sub_Object(name), mask, flags)
 {
 	Peek_Render_Obj()->Release_Ref();
 }
