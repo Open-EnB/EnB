@@ -16417,9 +16417,9 @@
  },
  {
   "address": "0x6AD350",
-  "symbol": "?Get_Next_Line@TutorialManagerClass@@QAEPAUTutorialLineStruct@@XZ",
+  "symbol": "?Get_Next_Line@TutorialManagerClass@@QAEPAVTutorialActionClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was TutorialManagerClass::Next_Line",
-  "replaces": "?Next_Line@TutorialManagerClass@@QAEPAUTutorialLineStruct@@XZ"
+  "replaces": "?Next_Line@TutorialManagerClass@@QAEPAVTutorialActionClass@@XZ"
  },
  {
   "address": "0x75CB10",
@@ -41652,10 +41652,10 @@
  },
  {
   "address": "0x6AC5C0",
-  "symbol": "?Get_Line@TutorialInfoClass@@QAEPAUTutorialLineStruct@@H@Z",
+  "symbol": "?Get_Line@TutorialInfoClass@@QAEPAVTutorialActionClass@@H@Z",
   "evidence": "IM8 (run 2026-12-13): the type renamed to the client's name by the thunk order (contained-type / class search); was TutorialStepStruct",
   "kind": "function",
-  "replaces": "?Get_Line@TutorialStepStruct@@QAEPAUTutorialLineStruct@@H@Z"
+  "replaces": "?Get_Line@TutorialStepStruct@@QAEPAVTutorialActionClass@@H@Z"
  },
  {
   "address": "0x6ACC40",

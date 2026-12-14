@@ -36,12 +36,12 @@ struct Unknown1388Struct  // NAME 1: neutral (D10): opcode 0x1388's data
 };
 
 // The data of opcode 5001 (Print 'Sector Hello') and of 5010's list entries: 0x218 bytes, sent as they are
-struct Unknown1389Struct : public Unknown1388Struct  // NAME 1: neutral (D10): opcode 0x1389's data
+struct PacketSectorInfo : public Unknown1388Struct  // NAME 5 thunk B: binary.md 5.11
 {
-	Unknown1389Struct();	// 0x8A87D0
-	Unknown1389Struct(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown210, int unknown214);	// 0x8A8810 (unknown214 also goes to Unknown20C)
-	Unknown1389Struct(const Unknown1389Struct &that);	// 0x8A88B0
-	Unknown1389Struct &operator=(const Unknown1389Struct &that);	// 0x8A8970
+	PacketSectorInfo();	// 0x8A87D0  // NAME 5 thunk confirmed
+	PacketSectorInfo(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown210, int unknown214);	// 0x8A8810 (unknown214 also goes to Unknown20C)  // NAME 5 thunk confirmed [unknown00 1, unknown04 1, unknown08 1, unknown0a 1, unknown10a 1, unknown210 1, unknown214 1]
+	PacketSectorInfo(const PacketSectorInfo &that);	// 0x8A88B0  // NAME 5 thunk confirmed [that 2]
+	PacketSectorInfo &operator=(const PacketSectorInfo &that);	// 0x8A8970
 
 	int Unknown210;	// +0x210
 	int Unknown214;	// +0x214
@@ -66,7 +66,7 @@ public:
 class SectorHelloPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	SectorHelloPacketClass(const Unknown1389Struct &data);	// 0x8A8D00
+	SectorHelloPacketClass(const PacketSectorInfo &data);	// 0x8A8D00  // NAME 2 builder [data 2]
 	SectorHelloPacketClass(PacketClass *raw);	// 0x8A8E30
 	virtual PacketClass *Encode();	// +0x04 0x8A8EF0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868430 (clientstub.cpp)
@@ -74,7 +74,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A9000  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8A8FC0  // NAME 2: as TaskStartPacketClass's
 
-	Unknown1389Struct Data;	// +0x0C  // NAME 2: what it holds
+	PacketSectorInfo Data;	// +0x0C  // NAME 2: what it holds
 };
 
 // opcode 5002 (0x138A, ?): vtable 0xB0BDE8, constructor 0x8A90D0, 0x14 bytes
@@ -180,7 +180,7 @@ public:
 class SectorListPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	SectorListPacketClass(const std::list<Unknown1389Struct> &list);	// 0x8AA280
+	SectorListPacketClass(const std::list<PacketSectorInfo> &list);	// 0x8AA280  // NAME 2 builder [list 2]
 	SectorListPacketClass(PacketClass *raw);	// 0x8AA490
 	virtual PacketClass *Encode();	// +0x04 0x8AA670  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868580 (clientstub.cpp)
@@ -188,7 +188,7 @@ public:
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AA7B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x8AA760  // NAME 2: as TaskStartPacketClass's
 
-	std::list<Unknown1389Struct> List;	// +0x0C (a 4-byte count, then the entries as they are)  // NAME 2: what it holds
+	std::list<PacketSectorInfo> List;	// +0x0C (a 4-byte count, then the entries as they are)  // NAME 2: what it holds
 };
 
 // opcode 5011 (0x1393, ?): vtable 0xB0BF54, constructor 0x8AA870, 0xC bytes

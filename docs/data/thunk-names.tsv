@@ -388,6 +388,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x401906	0x581630	??1TurnPacketClass@@UAE@XZ		369	on		confirmed
 0x40190B	0x702E50	?Add_Pairs@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z	?Unknown_00@?$DeltaTemplateClass@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z	370	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x401910	0x6889F0	?Get_Aux_Data@InvDataClass@@MAEPAVAuxDataClass@@XZ		370	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x40191A	0x8AA9C0	??1?$list@UPacketSectorInfo@@V?$allocator@UPacketSectorInfo@@@std@@@std@@QAE@XZ		371	on	t2-class Unknown1389Struct->PacketSectorInfo; typesearch n6 (thunk order) 5 of 6 prefix groups, expected false 8e-9	confirmed
 0x40191F	0x486970	?Remove_Key_Name@SplineDatabaseClass@@QAE_NI@Z		509	off		
 0x401924	0x80FCE0	?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvironmentMapManagerClass@@PBVVector3@@@Z		2601	off		
 0x401929	0x7281D0	?Debug_Dump_Texture_Data@ClientClass@@QAEXXZ		373	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -988,6 +989,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x402743	0x728F60	??1?$List@PAV?$DataNode@PAVUnknown831340Class@@@@@@UAE@XZ		7100	off		
 0x402748	0x6C42E0	?Get_Scale@FontDatabaseClass@@QAEMPBD@Z		7864	off		
 0x40274D	0x6A2720	??1?$RefCountPtr@VStarbaseInterface@@@@QAE@XZ		970	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x402752	0x6AC1C0	??1TutorialActionClass@@QAE@XZ		971	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x402757	0x5378E0	?Clear@UIItemExaminationPropertyRouterClass@@UAEXXZ		7846	off		
 0x40275C	0x4CDD40	?Is_Constant@?$ExprMathEvalUnaryClass@H@@UAE_NXZ		12680	off		
 0x402761	0x4C44E0	?Unknown_4C44E0@Unknown_ChatStreamClass@@QAEXPBXH@Z		4993	off		
@@ -1178,6 +1180,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x402BAD	0x8A2030	??1ActivateNextRenderStateOncePacketClass@@UAE@XZ		1148	on		confirmed
 0x402BB2	0x4DDD60	?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUDestinationStruct@AttribDirCollective@@@std@@@std@@@2@@std@@QBEIXZ		3051	off	stl30 respell	
 0x402BB7	0x541D90	??_E?$MemberCallback@VControlKeysManager@@VInterfaceMemberClass@@P82@AEXPAVKeysSavedEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z	??_G?$MemberCallback@VControlKeysManager@@VInterfaceClass@@P82@AEXPAVKeysSavedEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z	1151	on	prop; t1c-gE ours ??_G?$MemberCallback@VControlKeysManager@@VInterfaceMemberClass@@P82@AEXPAVKeysSavedEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z	confirmed
+0x402BBC	0x8A8750	??4PacketTaskInfo@@QAEAAU0@ABU0@@Z		1152	on	t2-class Unknown1388Struct->PacketTaskInfo; the sibling's pattern (SectorHello / TaskHello), tryname --class 2 of 3, joint chance 2e-6	confirmed
 0x402BC1	0x4D7E60	?Lock_Next@AttribInfoModIteratorClass@@UAEXXZ		10012	off		
 0x402BC6	0x480070	?Get_Num_Polys@ProxyRenderObjClass@@UBEHXZ	?Get_Num_Polys@ProxyRObj@@UBEHXZ	1154	on	t2-class ProxyRObj->ProxyRenderObjClass chance 6.2e-109 C	confirmed
 0x402BCB	0x8A2EB0	?Encode@StarbaseReqPacketClass@@UAEPAVPacketClass@@XZ	?Build@StarbaseRequestPacketClass@@UAEPAVRawPacketClass@@XZ	1155	on	prop; prop; sigaudit Build -> Encode	confirmed
@@ -2351,6 +2354,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x404787	0x4B31D0	??1?$KVPingPongAccessorClass@VVector3@@@@UAE@XZ		2360	on	symbols run 2026-12-13: current name in near part	confirmed
 0x404796	0x568910	?Unknown_568910@ChatPanelInterface@@QAEXXZ		1161	off		
 0x40479B	0x7BE750	??_EStarmapDataClass@@UAEPAXI@Z		2363	on		confirmed
+0x4047A5	0x8A86D0	??0PacketTaskInfo@@QAE@ABU0@@Z		2364	on	t2-class Unknown1388Struct->PacketTaskInfo; the sibling's pattern (SectorHello / TaskHello), tryname --class 2 of 3, joint chance 2e-6	confirmed
 0x4047AA	0x5362F0	??1ItemOptionObject@@UAE@XZ		2364	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4047AF	0x439B40	?_Construct@std@@YAXPAPAVMusicComponentClass@@ABQAV2@@Z		2364	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4047B4	0x47F020	?fill@std@@YAXPAV?$RefCountPtr@VMeshClass@@@@0ABV2@@Z		2366	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -2477,7 +2481,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x404A84	0x74BD90	?Unknown_74BD90@SpaceClientClass@@QAEXH@Z	?Unknown_74BD90@SClient@@QAEXH@Z	9357	off	prop	
 0x404A89	0x7E1120	?getNamedItem@IXMLDOMNamedNodeMap@MSXML@@QAE?AV?$_com_ptr_t@V?$_com_IIID@UIXMLDOMNode@MSXML@@$1?_GUID_2933bf80_7b36_11d2_b20e_00c04f983e60@@3U__s_GUID@@A@@@@V_bstr_t@@@Z		2482	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x404A8E	0x797320	??0TractorCameraControllerClass@@QAE@PAVSpaceClientClass@@@Z	??0CameraController08Class@@QAE@PAVSClient@@@Z	2483	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x404A98	0x6AEDD0	?_Construct@std@@YAXPAPAUTutorialLineStruct@@ABQAU2@@Z		14927	off		
+0x404A98	0x6AEDD0	?_Construct@std@@YAXPAPAVTutorialActionClass@@ABQAV2@@Z	?_Construct@std@@YAXPAPAUTutorialLineStruct@@ABQAU2@@Z	2485	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x404A9D	0x47CDA0	??_E?$vector@GV?$allocator@G@std@@@std@@QAEPAXI@Z		2487	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x404AA2	0x5B2B40	?Unknown_5B2B40@ManufacturingInterface@@QAEXXZ	?Unknown_5B2B40@UIManuClass@@QAEXXZ	8844	off	prop	
 0x404AA7	0x8BFB70	?Bind@UDP@@QAEJKG@Z		2493	on		confirmed
@@ -3180,6 +3184,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405B00	0x8B7070	?insert@Wstring@@QAEDPADK@Z		3219	on		confirmed
 0x405B05	0x707BF0	?Is_Changed@?$KVTemplatePairClass@W4EffectGeneratorUsageBF@@@@UBE_NXZ	?Is_Changed@?$KVPairTemplateClass@W4EffectGeneratorUsageBF@@@@UBE_NXZ	3219	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x405B0A	0x6AC5C0	?Get_Line@TutorialStepStruct@@QAEPAUTutorialLineStruct@@H@Z		11978	off		
+0x405B0F	0x4346C0	??1RandomSoundsStruct@AmbientSoundManagerClass@@QAE@XZ		3220	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x405B14	0x7FCAC0	?Free_Option_Map@@YAXAAV?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionStringClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUOptionStringClass@@@2@@std@@@Z	?Free_Option_Map@@YAXAAV?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringOptionStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringOptionStruct@@@2@@std@@@Z	7664	off	prop	
 0x405B19	0x4D9490	?size@?$vector@PAU?$__hashtable_node@U?$pair@QAVAttributeInfo@@H@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVAttributeInfo@@H@std@@@std@@@2@@std@@QBEIXZ		7176	off	stl30 respell	
 0x405B1E	0x6B6050	??0StarbaseViewButton@@QAE@HHHHPAVStarbaseViewClass@@@Z		3222	on	symbols run 2026-12-13: current name in near part	confirmed
@@ -3231,7 +3236,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405C1D	0x604FC0	??1?$vector@URegistrationUnknown578Struct@@V?$allocator@URegistrationUnknown578Struct@@@std@@@std@@QAE@XZ		6212	off		
 0x405C22	0x47E8A0	?Clear@?$VectorClass@VVector3@@@@UAEXXZ		3266	on		confirmed
 0x405C27	0x8A6610	??0StartPacketClass@@QAE@HH@Z		3267	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x405C2C	0x8A8610	??0Unknown1388Struct@@QAE@XZ		14757	off		
+0x405C2C	0x8A8610	??0PacketTaskInfo@@QAE@XZ	??0Unknown1388Struct@@QAE@XZ	3268	on	t2-class Unknown1388Struct->PacketTaskInfo; the sibling's pattern (SectorHello / TaskHello), tryname --class 2 of 3, joint chance 2e-6	probable: weak class rename (rescore)
 0x405C31	0x83D290	?String_To_Value@@YA_NPBDPAW4GameActionValidityBitFlag@@@Z		13338	off		
 0x405C45	0x495750	??_G?$TypedGridCullSystemClass@VProjectorReceiverCullClass@@@@UAEPAXI@Z		8454	off		
 0x405C4A	0x440280	?Play_3D_Audio@SoundLibBridgeClass@@UAEXPBDABVMatrix3D@@@Z		3464	off		
@@ -5675,7 +5680,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40964C	0x88ABC0	??0GroupServerUpdatePacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_00B1Class@@QAE@PAVRawPacketClass@@@Z	5712	on	prop; prop	confirmed
 0x409651	0x81E9A0	?Setup_List_Slider@GuildListInterface@@AAEXH@Z	?Setup_List_Slider@UIGuildListClass@@AAEXH@Z	5713	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x40965B	0x767A20	??1LoginTaskClass@@UAE@XZ		5716	on		confirmed
-0x409660	0x8A8970	??4Unknown1389Struct@@QAEAAU0@ABU0@@Z		7130	off		
+0x409660	0x8A8970	??4PacketSectorInfo@@QAEAAU0@ABU0@@Z	??4Unknown1389Struct@@QAEAAU0@ABU0@@Z	5717	on	t2-class Unknown1389Struct->PacketSectorInfo; typesearch n6 (thunk order) 5 of 6 prefix groups, expected false 8e-9	confirmed
 0x409665	0x729220	?Clear_In_List@?$HashNodeFriendClass@PAVClientObjectClass@@VHashDefaultUserClass@@@@IAEXPAV?$HashNodeClass@PAVClientObjectClass@@VHashDefaultUserClass@@@@@Z		5717	on		confirmed
 0x40966A	0x4DB3B0	??0AttribMaxFunctionClass@@QAE@XZ		3963	off		
 0x40966F	0x4A1EC0	?Unknown_40@GClass@@UAEXXZ		5611	off		
@@ -6073,6 +6078,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x409F7F	0x72D0C0	?On_Child_Radius_Changed@ClientLegoImplClass@@MAEXABVLegoBoneNameClass@@@Z	?Child_Changed@ClientLegoImplClass@@UAEXABVLegoIdentifierClass@@@Z	6096	on	prop; t2-lmethod ?Child_Changed@ClientLegoImplClass@@UAEXABVLegoBoneNameClass@@@Z -> On_Child_Radius_Changed; chance 0.0092 n5m4	probable: single-slot t2-lmethod
 0x409F84	0x6956C0	?Unknown_6956C0@PDAInterface@@QAE?AV?$RefCountPtr@VInterfaceMemberClass@@@@H@Z	?Unknown_6956C0@PDAInterfaceClass@@QAE?AV?$RefCountPtr@VInterfaceClass@@@@H@Z	994	off	prop; prop	
 0x409F89	0x662DC0	??0AttributeSkillsGadget@@QAE@XZ	??0Unknown664500Class@@QAE@XZ	6097	on	t2-class Unknown664500Class->AttributeSkillsGadget chance 9e-08 R05	confirmed
+0x409F8E	0x436770	?size@?$vector@PAURandomSoundsStruct@AmbientSoundManagerClass@@V?$allocator@PAURandomSoundsStruct@AmbientSoundManagerClass@@@std@@@std@@QBEIXZ		6097	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x409F93	0x607510	?insert@?$vector@URegistrationCardPrefixStruct@@V?$allocator@URegistrationCardPrefixStruct@@@std@@@std@@QAEXPAURegistrationCardPrefixStruct@@IABU3@@Z		9079	off		
 0x409F98	0x870990	??_EConfirmedActionTimeoutPacket@@UAEPAXI@Z	??_GConfirmedActionTimeoutPacketClass@@UAEPAXI@Z	6099	on	prop; t1c-gE ours ??_GConfirmedActionTimeoutPacket@@UAEPAXI@Z	confirmed
 0x409F9D	0x838B50	?Set@GalaxyMapGateClass@@QAEXHHH@Z		5931	off		
@@ -6301,7 +6307,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40A538	0x4A6DF0	?Read@?$DeltaTemplateClass@M@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z	?Read@?$DeltaTemplateClass@M@@UAE_NAAVLinearBufferClass@@ABVDurationClass@@@Z	206	off	prop	
 0x40A53D	0x4CDB20	??0?$ExprMathEvalBinaryClass@H@@QAE@ABV?$RefCountPtr@V?$ExprMathEvalClass@H@@@@0@Z		8488	off		
 0x40A542	0x700A70	??1?$RefCountPtr@VClientLegoRootClass@@@@QAE@XZ		6351	on		confirmed
-0x40A547	0x8A8810	??0Unknown1389Struct@@QAE@HHFPBD0HH@Z		7505	off		
+0x40A547	0x8A8810	??0PacketSectorInfo@@QAE@HHFPBD0HH@Z	??0Unknown1389Struct@@QAE@HHFPBD0HH@Z	1935	off	prop	
 0x40A54C	0x798CD0	?Stop@NullCameraControllerClass@@UAEXXZ	?Unknown_0C@CameraController00Class@@UAEXXZ	6353	on	prop; t2-lvmethod override group 618:3:UAEXXZ -> Stop; chance 2.2e-17 n2m1	confirmed
 0x40A556	0x535BF0	?Clear@UIItemExaminationOptionsClass@@QAEXXZ		13420	off		
 0x40A560	0x755E30	??_G?$DeltaTemplate@W4FormationState@@@@UAEPAXI@Z	??_G?$DeltaTemplateClass@W4FormationState@@@@UAEPAXI@Z	6356	on	class-AX DeltaTemplateClass->DeltaTemplate	confirmed
@@ -6567,6 +6573,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40ABA5	0x66BAF0	??1ResizeGadget@@MAE@XZ	??1ResizeGadgetClass@@UAE@XZ	6640	on	cs2-own ResizeGadgetClass->ResizeGadget chance 3.8e-09	confirmed
 0x40ABAF	0x720A00	?resize@?$hashtable@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAUControlKeyDefStruct@@@2@@std@@QAEXI@Z		9627	off	stl30 respell	
 0x40ABB4	0x706700	??_G?$KVDeltaAccessorClass@W4ItemStateEnum@@@@UAEPAXI@Z		6643	on	symbols run 2026-12-13: current name in near part	confirmed
+0x40ABBE	0x4363C0	?_Destroy@?$vector@PAURandomSoundsStruct@AmbientSoundManagerClass@@V?$allocator@PAURandomSoundsStruct@AmbientSoundManagerClass@@@std@@@std@@IAEXPAPAURandomSoundsStruct@AmbientSoundManagerClass@@0@Z		6645	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x40ABC3	0x64FF10	?Deactivate@TestInterfaceClass@@UAEXXZ	?Deactivate@UITestClass@@UAEXXZ	6647	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x40ABC8	0x7186B0	?Get_Spline@ClientSideHermitePositionalStateClass@@UAEPAVHermiteSpline3DClass@@XZ	?Unknown_30@Unknown718510Class@@UAEPAVHermiteSpline3DClass@@XZ	6648	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40ABCD	0x462CF0	?Cast_AABox@RenderObjClass@@UAE_NAAVAABoxCollisionTestClass@@@Z		6648	on		confirmed
@@ -6655,7 +6662,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40ADBC	0x759550	??_E?$KVAccessorClass@W4HullPreviewStatusEnum@@@@UAEPAXI@Z		6730	on		confirmed
 0x40ADC1	0x48D850	?Recolor_ParticleEmitter@ENBAssetManager@@AAEXPAVRenderObjClass@@ABVVector3@@@Z	?Recolor_ParticleEmitter@ENBAssetManager@@QAEXPAVRenderObjClass@@PAM@Z	6730	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40ADC6	0x7C9590	?Create_NEW@@YA?AV?$RefCountPtr@VDynamicWindowInterface@@@@PAVDynamicWindowInterface@@@Z	?Create_Get@@YA?AV?$RefCountPtr@VUIDynamicWindowClass@@@@PAVUIDynamicWindowClass@@@Z	6731	on	symbols run 2026-12-08: current name in near part	confirmed
-0x40ADCB	0x8A8D00	??0SectorHelloPacketClass@@QAE@ABUUnknown1389Struct@@@Z	??0Packet_1389Class@@QAE@ABUUnknown1389Struct@@@Z	9770	off	prop	
+0x40ADCB	0x8A8D00	??0SectorHelloPacketClass@@QAE@ABUPacketSectorInfo@@@Z	??0Packet_1389Class@@QAE@ABUUnknown1389Struct@@@Z	6732	on	prop; t2-class Unknown1389Struct->PacketSectorInfo; typesearch n6 (thunk order) 5 of 6 prefix groups, expected false 8e-9	confirmed
 0x40ADD0	0x848BB0	?_Destroy@?$vector@PAUImageStruct@@V?$allocator@PAUImageStruct@@@std@@@std@@IAEXPAPAUImageStruct@@0@Z		6732	on	symbols run 2026-12-13: current name in near part	confirmed
 0x40ADD5	0x7F98E0	?Get_Default_Float@OptionManagerClass@@QAEMPBD@Z	?Get_Default_Float@OptionClass@@QAEMPBD@Z	14199	off	prop	
 0x40ADDA	0x7B7BF0	??0NavigationListBuilder@@QAE@PAVSpaceClientClass@@@Z	??0NavListBuilderClass@@QAE@PAVSClient@@@Z	6733	on	prop; prop	confirmed
@@ -8734,7 +8741,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40DF8F	0x4B2A20	??1?$KVTemplatePairClass@VVector3@@@@UAE@XZ	??1?$KVPairTemplateClass@VVector3@@@@UAE@XZ	7836	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x40DF94	0x4AE070	??YPermString@@QAEAAV0@ABV0@@Z		7836	on		confirmed
 0x40DF99	0x4410F0	?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefinition@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefinition@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVSoundDefinition@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefinition@@@2@ABU32@@Z	?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVSoundDefClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefClass@@@2@ABU32@@Z	7836	on	prop; stl30 SGI STL 3.0 compiled (VC6 SP4, explicit instantiation)	confirmed
-0x40DFA3	0x6ADE60	?size@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@QBEIXZ		6989	off		
+0x40DFA3	0x6ADE60	?size@?$vector@PAVTutorialActionClass@@V?$allocator@PAVTutorialActionClass@@@std@@@std@@QBEIXZ	?size@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@QBEIXZ	7838	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x40DFA8	0x85F480	??0GameEditorLogoutPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_7531Class@@QAE@PAVRawPacketClass@@@Z	7839	on	prop; prop	confirmed
 0x40DFAD	0x67A210	?On_Focus@CharacterViewClass@@UAEX_N@Z	?Unknown_18@CharacterViewClass@@UAEX_N@Z	7839	on	t2-lvmethod override group 298:6:UAEX_N@Z -> On_Focus; chance 5e-12 n5m1	confirmed
 0x40DFB2	0x6F2DA0	?Predict_Transform@PositionalStateClass@@UAE?AVMatrix3D@@I@Z	?Unknown_20@PositionalStateClass@@UAE?AVMatrix3D@@H@Z	7840	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
@@ -9029,6 +9036,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40E6A6	0x876610	??0ActionStringPacketClass@@QAE@HDPBDH@Z	??0Action2PacketClass@@QAE@HDPBDH@Z	7983	on	t2-class Action2PacketClass -> ActionStringPacketClass; combo 9/9, expected false 1e-25	confirmed
 0x40E6AB	0x8A8250	?Encode@RequestTargetTargetPacketClass@@UAEPAVPacketClass@@XZ	?Build@RequestTargetsTargetPacketClass@@UAEPAVRawPacketClass@@XZ	7985	on	prop; prop; sigaudit Build -> Encode	confirmed
 0x40E6BF	0x4851D0	?Get_Blend_Names@SplineDatabaseClass@@QAE_NPBDPAPAD1@Z		3424	off		
+0x40E6C4	0x434130	??_F?$vector@PAURandomSoundsStruct@AmbientSoundManagerClass@@V?$allocator@PAURandomSoundsStruct@AmbientSoundManagerClass@@@std@@@std@@QAEXXZ		7987	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x40E6C9	0x7C3F90	??1TargetFindClass@@UAE@XZ		7988	on		confirmed
 0x40E6CE	0x510440	?Unknown_510440@MainViewClass@@QAEXXZ		7216	off		
 0x40E6D8	0x758E90	??_G?$DeltaItemVector@VDeltaGroupMember@@@@UAEPAXI@Z	??_G?$DeltaItemArrayClass@VDeltaGroupMemberClass@@@@UAEPAXI@Z	7989	on	prop; t2-class DeltaItemArrayClass->DeltaItemVector; stateenum + meet-in-the-middle n6: ??1 13/16 and ??0 5/7 states	confirmed
@@ -9892,6 +9900,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40FB1E	0x6DD730	??1?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceMemberClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAE@XZ	??1?$vector@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@QAVInterfaceClass@@V?$RefCountPtr@VInterfaceRenderClass@@@@@std@@@std@@@2@@std@@QAE@XZ	7292	off	stl30 respell; prop	
 0x40FB23	0x65EDD0	??_GGadgetClass@@UAEPAXI@Z		12054	off		
 0x40FB28	0x7E10B0	?Getattributes@IXMLDOMNode@MSXML@@QAE?AV?$_com_ptr_t@V?$_com_IIID@UIXMLDOMNamedNodeMap@MSXML@@$1?_GUID_2933bf83_7b36_11d2_b20e_00c04f983e60@@3U__s_GUID@@A@@@@XZ		8601	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x40FB2D	0x436980	?copy@std@@YAPAPAURandomSoundsStruct@AmbientSoundManagerClass@@PAPAU23@00@Z		8602	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x40FB32	0x894D20	??_EInvPacketClass@@UAEPAXI@Z	??_GInventoryMovePacketClass@@UAEPAXI@Z	8603	on	t2-class InventoryMovePacketClass->InvPacketClass chance 3.7e-17 S12	confirmed
 0x40FB37	0x719380	?Unknown_2C@Unknown7192A0Class@@UAE_NXZ		14043	off		
 0x40FB3C	0x732650	?Process@ClientLegoRootClass@@UAEXXZ	?Unknown_1C@ClientLegoRootClass@@UAEXXZ	8604	on	t2-lmethod ?Unknown_1C@ClientLegoRootClass@@UAEXXZ -> Process; chance 0.025 n5m1	probable: single-slot t2-lmethod
@@ -10360,6 +10369,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41063B	0x805000	?Play_Animation@ScriptedMovieViewClass@@QAE_NPAVScriptedMovieLineClass@@@Z		2555	off		
 0x410640	0x8677E0	?Get_Data_Size@GlobalTicketPacketClass@@UAEHXZ		9063	on		confirmed
 0x410645	0x43E160	??1SoundDefinition@@QAE@XZ	??1SoundDefClass@@QAE@XZ	9063	on	t2-class SoundDefClass->SoundDefinition chance 6e-05 S12	confirmed
+0x41064A	0x4367E0	?_Ufill@?$vector@PAURandomSoundsStruct@AmbientSoundManagerClass@@V?$allocator@PAURandomSoundsStruct@AmbientSoundManagerClass@@@std@@@std@@IAEXPAPAURandomSoundsStruct@AmbientSoundManagerClass@@IABQAU34@@Z		9065	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x41064F	0x6E4860	?As_Binary_Effect@EffectClass@@UAEPAVBinaryEffectClass@@XZ	?Unknown_14@EffectObjectClass@@UAEPAVUnknownB0009CEffectClass@@XZ	9066	on	prop; prop; t2-lvmethod namevote 2026-11-29 Unknown_14 -> As_Binary_Effect (confirmed)	confirmed
 0x410654	0x66C260	?Set_Emissive@RenderObjGadgetClass@@QAEXABVVector3@@@Z	?Unknown_66C260@RObjGadgetClass@@QAEXABVVector3@@@Z	9067	on	symbols run 2026-12-08: current name in near part	confirmed
 0x410659	0x621E20	?Unknown_621E20@Unknown620D20Class@@QAEXXZ		8597	off		
@@ -10558,7 +10568,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x410ADC	0x45D4B0	?ID@?$VectorClass@UWeightInfoStruct@NamedPivotMapClass@@@@UAEHABUWeightInfoStruct@NamedPivotMapClass@@@Z		9255	on		probable: untested name outside its near part
 0x410AE1	0x89CD20	?Get_Data_Size@ModeChangePacketClass@@UAEHXZ		9260	on		confirmed
 0x410AE6	0x7E1D90	??1?$_com_ptr_t@V?$_com_IIID@UIXMLDOMDocumentType@MSXML@@$1?_GUID_2933bf8b_7b36_11d2_b20e_00c04f983e60@@3U__s_GUID@@A@@@@QAE@XZ		9260	on		confirmed
-0x410AEB	0x6AE230	?_Destroy@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@IAEXPAPAUTutorialLineStruct@@0@Z		12656	off		
+0x410AEB	0x6AE230	?_Destroy@?$vector@PAVTutorialActionClass@@V?$allocator@PAVTutorialActionClass@@@std@@@std@@IAEXPAPAVTutorialActionClass@@0@Z	?_Destroy@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@IAEXPAPAUTutorialLineStruct@@0@Z	9260	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x410AF0	0x67CEA0	??1?$vector@VUnknown67D360Class@@V?$allocator@VUnknown67D360Class@@@std@@@std@@QAE@XZ		12204	off		
 0x410AF5	0x540C70	?Update_Render@InterfaceMemberClass@@UAEXXZ	?Unknown_60@InterfaceClass@@UAEXXZ	9262	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x410AFA	0x89FB50	??0RecustomizeShipStartPacketClass@@QAE@PAVPacketClass@@@Z	??0RecustomizeShipStartPacketClass@@QAE@PAVRawPacketClass@@@Z	9263	on	prop	confirmed
@@ -11107,7 +11117,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4117CF	0x567930	?Set_Default_Channel@ChatPanelInterface@@AAEXH@Z	?Unknown_567930@ChatPanelInterface@@QAEXH@Z	9788	on	t2-lmethod ?Unknown_567930@ChatPanelInterface@@QAEXH@Z -> Set_Default_Channel; chance 0.0055 n2m1	probable: single-slot t2-lmethod
 0x4117D4	0x4D7DA0	?Get_Mod@AttribModIterator@@QAEPAVAttribModClass@@XZ		6108	off		
 0x4117D9	0x8A8590	?Get_Data_Size@SetTargetPacketClass@@UAEHXZ		9789	on		confirmed
-0x4117DE	0x6ADE20	??1?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@QAE@XZ		4484	off		
+0x4117DE	0x6ADE20	??1?$vector@PAVTutorialActionClass@@V?$allocator@PAVTutorialActionClass@@@std@@@std@@QAE@XZ	??1?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@QAE@XZ	9789	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x4117E3	0x45F4A0	??_ERenderStateSoundClass@@UAEPAXI@Z	??_GUnknown45F390Class@@UAEPAXI@Z	9791	on	t2-class Unknown45F390Class->RenderStateSoundClass chance 3.9e-05 S00	confirmed
 0x4117E8	0x5682C0	?Unknown_5682C0@ChatPanelInterface@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ		8086	off		
 0x4117ED	0x65FFA0	?Set_Sort_Order@GadgetClass@@QAEXH@Z	?Unknown_65FFA0@GadgetClass@@QAEXH@Z	9792	on	t2-lmethod namevote 2026-11-29 Unknown_65FFA0 -> Set_Sort_Order (probable)	probable: single-slot t2-lmethod
@@ -12593,6 +12603,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x413B29	0x8A96D0	?Get_Debug_String@TaskRequestPacketClass@@UAEHPADH@Z	?Print@Packet_138CClass@@UAEHPADH@Z	11187	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x413B2E	0x6E5600	??1LineEffectClass@@MAE@XZ		11187	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x413B33	0x6DA930	??0InterfaceStaticSortListClass@@QAE@XZ		11187	on		confirmed
+0x413B3D	0x4362E0	??1?$vector@PAURandomSoundsStruct@AmbientSoundManagerClass@@V?$allocator@PAURandomSoundsStruct@AmbientSoundManagerClass@@@std@@@std@@QAE@XZ		11189	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x413B42	0x6C2460	?Get_Direction@FontDatabaseClass@@QAEHAAVStringClass@@@Z		3461	off		
 0x413B47	0x6DCED0	??1?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@QAE@XZ		11191	on	symbols run 2026-12-13: current name in near part	confirmed
 0x413B4C	0x8919F0	??_GGuildStatusUpdatePacket@@UAEPAXI@Z	??_GGuildStatusUpdatePacketClass@@UAEPAXI@Z	11192	on	t1c-suffix ours ??_GGuildStatusUpdatePacketClass@@UAEPAXI@Z	confirmed
@@ -12887,7 +12898,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x414259	0x4BACA0	?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVKVTripleClass@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@2@@Z	?_M_delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVKVTripleClass@@@2@@std@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVKVTripleClass@@@std@@@2@@Z	11526	on	stl30 SGI STL 3.0 compiled (VC6 SP4, explicit instantiation)	confirmed
 0x41425E	0x89A360	?_Construct@std@@YAXPAULoungeNPCNPCStruct@@ABU2@@Z		11342	off		
 0x414268	0x493CB0	?Get_Shadow_Light_Direction@ProjectionManagerClass@@QAEXPAVVector3@@@Z	?Get_Shadow_Light_Direction@ProjectorManagerClass@@QAEXPAVVector3@@@Z	2046	off	prop	
-0x41426D	0x8A88B0	??0Unknown1389Struct@@QAE@ABU0@@Z		11846	off		
+0x41426D	0x8A88B0	??0PacketSectorInfo@@QAE@ABU0@@Z	??0Unknown1389Struct@@QAE@ABU0@@Z	11531	on	t2-class Unknown1389Struct->PacketSectorInfo; typesearch n6 (thunk order) 5 of 6 prefix groups, expected false 8e-9	confirmed
 0x414272	0x733020	?erase@?$vector@VLegoBoneNameClass@@V?$allocator@VLegoBoneNameClass@@@std@@@std@@QAEPAVLegoBoneNameClass@@PAV3@0@Z	?erase@?$vector@VLegoIdentifierClass@@V?$allocator@VLegoIdentifierClass@@@std@@@std@@QAEPAVLegoIdentifierClass@@PAV3@0@Z	11531	on	prop	confirmed
 0x414277	0x58B620	??_EDynamicWindowInterface@@WIE@AEPAXI@Z		11531	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x41427C	0x4D7CD0	??0AttribModIterator@@QAE@ABV0@@Z		7892	off		
@@ -13236,7 +13247,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x414A83	0x79F830	?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAX@std@@@1@ABQAU21@@Z		11842	on	symbols run 2026-12-13: current name in near part	confirmed
 0x414A88	0x66E1A0	??_GGadgetSlider@@MAEPAXI@Z	??_GGadgetSlider@@UAEPAXI@Z	11842	on	t1c-access ours ??_GGadgetSlider@@UAEPAXI@Z	confirmed
 0x414A8D	0x432C30	?_Destroy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@0@Z		11842	on		confirmed
-0x414A92	0x8A8640	??0Unknown1388Struct@@QAE@HHFPBD0H@Z		13543	off		
+0x414A92	0x8A8640	??0PacketTaskInfo@@QAE@HHFPBD0H@Z	??0Unknown1388Struct@@QAE@HHFPBD0H@Z	4940	off	prop	
 0x414A97	0x8814E0	??1DialogPacketClass@@UAE@XZ		11843	on		confirmed
 0x414A9C	0x451370	?_Ufill@?$vector@UPxAccurateActiveStruct@@V?$allocator@UPxAccurateActiveStruct@@@std@@@std@@IAEXPAUPxAccurateActiveStruct@@IABU3@@Z		12784	off		
 0x414AA1	0x466780	?size@?$vector@VVector3@@V?$allocator@VVector3@@@std@@@std@@QBEIXZ		11844	on		confirmed
@@ -13416,6 +13427,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x414ED4	0x57F1B0	?Deactivate@CockpitInterface@@UAEXXZ	?Unknown_5C@UICpitClass@@UAEXXZ	12000	on	prop; t2-lvmethod namevote 2026-11-29 Unknown_5C -> Deactivate (confirmed)	confirmed
 0x414ED9	0x888710	?Get_Priority@GroupPacketClass@@UAEHXZ		12002	on		confirmed
 0x414EDE	0x614660	?Delete_Shortcut@ShortcutGadgetsInterface@@QAE_NH@Z	?Delete_Shortcut@UIScutGadgetsClass@@QAE_NH@Z	12002	on	t2-class UIScutGadgetsClass->ShortcutGadgetsInterface chance 1.5e-07 S09	confirmed
+0x414EE3	0x4340A0	??_E?$vector@PAURandomSoundsStruct@AmbientSoundManagerClass@@V?$allocator@PAURandomSoundsStruct@AmbientSoundManagerClass@@@std@@@std@@QAEPAXI@Z		12002	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x414EE8	0x880770	??1DecalPacketClass@@UAE@XZ		12003	on		confirmed
 0x414EF2	0x674710	??_GMovableUIBackGadget@@UAEPAXI@Z		7270	off		
 0x414EF7	0x6B1FF0	?_Dec@const_iterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ		12004	on		confirmed
@@ -13630,7 +13642,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4153D4	0x71E020	??1KeyIdStruct@@QAE@XZ		2379	off		
 0x4153D9	0x8AE1F0	??_EComponentPositionalUpdatePacketClass@@UAEPAXI@Z		12195	on		confirmed
 0x4153DE	0x89FD60	??1RecustomizeShipStartPacketClass@@UAE@XZ		12195	on		confirmed
-0x4153E8	0x8A8A10	??0TaskHelloPacketClass@@QAE@ABUUnknown1388Struct@@@Z	??0Packet_1388Class@@QAE@ABUUnknown1388Struct@@@Z	6867	off	prop	
+0x4153E8	0x8A8A10	??0TaskHelloPacketClass@@QAE@ABUPacketTaskInfo@@@Z	??0Packet_1388Class@@QAE@ABUUnknown1388Struct@@@Z	12197	on	prop; t2-class Unknown1388Struct->PacketTaskInfo; the sibling's pattern (SectorHello / TaskHello), tryname --class 2 of 3, joint chance 2e-6	confirmed
 0x4153F2	0x87AE80	??0ChatProxyLoginPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_00A8Class@@QAE@PAVRawPacketClass@@@Z	12199	on	prop; prop	confirmed
 0x4153F7	0x462C30	?Capture_Bone@RenderObjClass@@UAEXH@Z		12199	on		confirmed
 0x4153FC	0x743330	?Set_Debug_Mode@SpaceClientClass@@UAEX_N@Z	?Set_Debug_Mode@SClient@@UAEX_N@Z	12201	on	r1 class SClient->SpaceClientClass	confirmed
@@ -13677,7 +13689,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4154E7	0x75AAB0	??0SoundInfoClass@@QAE@PBD@Z		12245	on	symbols run 2026-12-13: current name in near part	confirmed
 0x4154EC	0x715340	??1Unknown715270Class@@UAE@XZ		10659	off		
 0x4154F1	0x722550	?Remove_All@?$SList@VKeyInfo@@@@UAEXXZ	?Remove_All@?$SList@UInterfaceKeyEntryStruct@@@@UAEXXZ	12249	on	t2-class InterfaceKeyEntryStruct->KeyInfo; typesearch n6 (thunk order) 12 of 15 prefix groups, expected false 6e-29	confirmed
-0x4154F6	0x6AE750	?_Ucopy@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@IAEPAPAUTutorialLineStruct@@PBQAU3@0PAPAU3@@Z		3285	off		
+0x4154F6	0x6AE750	?_Ucopy@?$vector@PAVTutorialActionClass@@V?$allocator@PAVTutorialActionClass@@@std@@@std@@IAEPAPAVTutorialActionClass@@PBQAV3@0PAPAV3@@Z	?_Ucopy@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@IAEPAPAUTutorialLineStruct@@PBQAU3@0PAPAU3@@Z	12249	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x4154FB	0x68BDA0	?Unknown_68BDA0@InventoryManuRenderClass@@QAEXH@Z	?Unknown_68BDA0@InvManuRenderClass@@QAEXH@Z	6037	off	prop	
 0x415500	0x8A5BF0	??1ServerParametersPacketClass@@UAE@XZ		12250	on		confirmed
 0x41550A	0x7998B0	?Unknown_7998B0@CameraManagerClass@@QAEXH@Z		8169	off		
@@ -14441,6 +14453,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x416752	0x4CB8B0	?Expr_Math_Max@@YAMABM0@Z		7236	off		
 0x416757	0x43C3A0	?Get_Num_Components@MusicThemeClass@@QAEHXZ		13035	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x41675C	0x7ED300	??1MeshSoundClass@@QAE@XZ		13037	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x416761	0x6AC180	??0TutorialActionClass@@QAE@PBD0_N@Z		13037	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x416766	0x865440	??_GGlobalLockBasePacketClass@@UAEPAXI@Z	??_GGlobalLockPacketClass@@UAEPAXI@Z	13039	on	t2-class GlobalLockPacketClass->GlobalLockBasePacketClass chance 4e-15 S08	confirmed
 0x41676B	0x5A5700	??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLineDisplayInfo@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVLineDisplayInfo@@@2@@std@@QAE@XZ	??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUEphemeralStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUEphemeralStruct@@@2@@std@@QAE@XZ	13039	on	t2-class EphemeralStruct->LineDisplayInfo; typesearch n6 (thunk order) 13 of 21 prefix groups, expected false 8e-32	confirmed
 0x41677F	0x462530	?Unknown_462530@RsTrackClass@@QAEXH@Z		834	off		
@@ -14615,6 +14628,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x416B5D	0x56CD20	?Create_NEW@@YA?AV?$RefCountPtr@VChatWindowInterface@@@@PAVChatWindowInterface@@@Z		13190	on	symbols run 2026-12-08: current name in near part	confirmed
 0x416B62	0x7E04F0	?_Free@_bstr_t@@AAEXXZ		13192	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x416B67	0x6F2D70	?Predict_Position@PositionalStateClass@@UAE?AVVector3@@I@Z	?Unknown_1C@PositionalStateClass@@UAE?AVVector3@@H@Z	13193	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x416B80	0x4367A0	?_Ucopy@?$vector@PAURandomSoundsStruct@AmbientSoundManagerClass@@V?$allocator@PAURandomSoundsStruct@AmbientSoundManagerClass@@@std@@@std@@IAEPAPAURandomSoundsStruct@AmbientSoundManagerClass@@PBQAU34@0PAPAU34@@Z		13197	on	t2-class RandomSoundStruct->RandomSoundsStruct; typesearch n6 (thunk order) 9 of 9 prefix groups, expected false 1e-22; the client's assert 'RandomSounds != NULL'	confirmed
 0x416B85	0x8B6000	??9Wstring@@QBEDPBD@Z		13198	on		confirmed
 0x416B8A	0x882950	??_EFlagPacketClass@@UAEPAXI@Z		13200	on		confirmed
 0x416B8F	0x436420	?insert@?$vector@PAVAudibleSoundClass@@V?$allocator@PAVAudibleSoundClass@@@std@@@std@@QAEXPAPAVAudibleSoundClass@@IABQAV3@@Z		13200	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -14884,7 +14898,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4171E8	0x70DA40	?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@@1@ABU21@@Z		14130	off		
 0x4171ED	0x61F640	??4ShipCustSettingsClass@@QAEAAV0@ABV0@@Z		264	off		
 0x4171F2	0x7170F0	?Get_Type@Unknown717010Class@@UAEHXZ		6017	off		
-0x4171F7	0x6AE020	?insert@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@QAEPAPAUTutorialLineStruct@@PAPAU3@ABQAU3@@Z		12299	off		
+0x4171F7	0x6AE020	?insert@?$vector@PAVTutorialActionClass@@V?$allocator@PAVTutorialActionClass@@@std@@@std@@QAEPAPAVTutorialActionClass@@PAPAV3@ABQAV3@@Z	?insert@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@QAEPAPAUTutorialLineStruct@@PAPAU3@ABQAU3@@Z	13453	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x4171FC	0x60E480	?Update_Render@ScannerInterface@@UAEXXZ	?Unknown_60@UIScanClass@@UAEXXZ	13453	on	prop; symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x41720B	0x5001C0	??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@QAE@XZ		411	off		
 0x417210	0x726BD0	?Get_Stats@ConnectionClass@@UAE_NPAM00000PAH@Z		4746	off		
@@ -15151,6 +15165,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4178AF	0x5D3310	??_EPDAEquipInterface@@WDI@AEPAXI@Z	??_EUIPdaEquipClass@@WDI@AEPAXI@Z	13748	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x4178B4	0x432CA0	?find@?$hashtable@U?$pair@$$CBHH@std@@HU?$hash@H@2@U?$select1st@U?$pair@$$CBHH@std@@@2@U?$equal_to@H@2@V?$allocator@H@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBHH@std@@HU?$hash@H@2@U?$select1st@U?$pair@$$CBHH@std@@@2@U?$equal_to@H@2@V?$allocator@H@2@@2@ABH@Z		13748	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4178B9	0x763850	?Create_Get@@YA?AV?$RefCountPtr@VMaterialPassClass@@@@PAVMaterialPassClass@@@Z		13749	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x4178BE	0x8AAA30	?erase@?$list@UPacketSectorInfo@@V?$allocator@UPacketSectorInfo@@@std@@@std@@QAE?AViterator@12@V312@@Z		13750	on	t2-class Unknown1389Struct->PacketSectorInfo; typesearch n6 (thunk order) 5 of 6 prefix groups, expected false 8e-9	confirmed
 0x4178C8	0x4B58B0	??Eiterator@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AV012@H@Z		13752	on		confirmed
 0x4178CD	0x8B6D40	?removeChar@Wstring@@QAEDD@Z		13753	on		confirmed
 0x4178D2	0x6C9920	?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@1@ABU21@@Z		2524	off		
@@ -15491,7 +15506,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4180C0	0x7FBDB0	?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionStringClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionStringClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUOptionStringClass@@@std@@@2@0@Z	?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringOptionStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringOptionStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringOptionStruct@@@std@@@2@0@Z	5069	off	stl30 respell; prop	
 0x4180C5	0x85E5F0	?Process_Packet@GameEditorCloneResponsePacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_7546Class@@UAE_NPAX@Z	14069	on	t2-class Packet_7546Class->GameEditorCloneResponsePacketClass chance 6.8e-15 S00	confirmed
 0x4180CA	0x706D80	??1?$KVDeltaAccessorClass@I@@UAE@XZ		14069	on	symbols run 2026-12-13: current name in near part	confirmed
-0x4180CF	0x8A87D0	??0Unknown1389Struct@@QAE@XZ		8852	off		
+0x4180CF	0x8A87D0	??0PacketSectorInfo@@QAE@XZ	??0Unknown1389Struct@@QAE@XZ	14071	on	t2-class Unknown1389Struct->PacketSectorInfo; typesearch n6 (thunk order) 5 of 6 prefix groups, expected false 8e-9	confirmed
 0x4180D4	0x604ED0	??4?$RefCountPtr@VTextureClass@@@@QAEABV0@ABV0@@Z		14071	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4180DE	0x6A47E0	?Get_Skill_Points@SkillDataClass@@QBEHXZ	?Get_Skill_Points@SkillDataClass@@QAEHXZ	14072	on	t1c-const ours ?Get_Skill_Points@SkillDataClass@@QAEHXZ	probable: single-slot t1c-const
 0x4180F2	0x815BF0	?size@?$vector@PAUUnknown815320Struct@@V?$allocator@PAUUnknown815320Struct@@@std@@@std@@QBEIXZ		7767	off		
@@ -15725,8 +15740,8 @@ slot	target	name	original	bucket	on_order	how	grade
 0x418674	0x8ACA10	??0AdvancedPositionalUpdatePacketClass@@QAE@XZ		14318	on		confirmed
 0x418679	0x87A940	??0ChatBasicRequestPacketClass@@QAE@XZ	??0Packet_00A7Class@@QAE@XZ	14319	on	t2-class Packet_00A7Class->ChatBasicRequestPacketClass chance 6.4e-10 S08	confirmed
 0x41867E	0x6F5C50	?Unknown_6F5C50@ClientObjectClass@@QAE_NXZ		3111	off		
-0x418683	0x56F560	??1ChatWindowInterface@@UAE@XZ		14319	on		confirmed
-0x418688	0x6AE790	?_Ufill@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@IAEXPAPAUTutorialLineStruct@@IABQAU3@@Z		2319	off		
+0x418683	0x56F560	??1ChatWindowInterface@@UAE@XZ		14319	on		probable: untested name outside its near part
+0x418688	0x6AE790	?_Ufill@?$vector@PAVTutorialActionClass@@V?$allocator@PAVTutorialActionClass@@@std@@@std@@IAEXPAPAVTutorialActionClass@@IABQAV3@@Z	?_Ufill@?$vector@PAUTutorialLineStruct@@V?$allocator@PAUTutorialLineStruct@@@std@@@std@@IAEXPAPAUTutorialLineStruct@@IABQAU3@@Z	14324	on	t2-class TutorialLineStruct->TutorialActionClass; typesearch n6 (thunk order) 5 of 11 prefix groups, expected false 5e-7; a class: 9 of 11 slots re-encoded	confirmed
 0x41868D	0x683860	?Bytes_Per_Pixel@BSurface@@UBEHXZ		14324	on		confirmed
 0x418697	0x6D1C10	?Unknown_6D1C10@FontManager@@QAEXHM@Z	?Unknown_6D1C10@FontManagerClass@@QAEXHM@Z	7386	off	prop	
 0x41869C	0x57CC50	?_Destroy@?$vector@VCommandPairClass@@V?$allocator@VCommandPairClass@@@std@@@std@@IAEXPAVCommandPairClass@@0@Z		14328	on	symbols run 2026-12-13: current name in near part	confirmed
@@ -16068,7 +16083,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x418E6C	0x5C7340	??_EMissionInterface@@W3AEPAXI@Z	??_EUIMissnClass@@W3AEPAXI@Z	14696	on	t2-class UIMissnClass->MissionInterface chance 2.4e-08 S14	confirmed
 0x418E71	0x492520	?Set_Shadow_Normal_Intensity@ProjectionManagerClass@@QAEXM@Z	?Set_Shadow_Normal_Intensity@ProjectorManagerClass@@QAEXM@Z	14696	on	r1 class ProjectorManagerClass->ProjectionManagerClass	confirmed
 0x418E76	0x7C3B90	??_EStarmapIndicatorLineClass@@UAEPAXI@Z	??_GStarmapPipSupportClass@@UAEPAXI@Z	14698	on	t2-class StarmapPIPLineClass -> StarmapIndicatorLineClass; combo 6/6, expected false 3e-13	confirmed
-0x418E80	0x8AA280	??0SectorListPacketClass@@QAE@ABV?$list@UUnknown1389Struct@@V?$allocator@UUnknown1389Struct@@@std@@@std@@@Z	??0Packet_1392Class@@QAE@ABV?$list@UUnknown1389Struct@@V?$allocator@UUnknown1389Struct@@@std@@@std@@@Z	9628	off	prop	
+0x418E80	0x8AA280	??0SectorListPacketClass@@QAE@AAV?$list@UPacketSectorInfo@@V?$allocator@UPacketSectorInfo@@@std@@@std@@@Z	??0Packet_1392Class@@QAE@ABV?$list@UUnknown1389Struct@@V?$allocator@UUnknown1389Struct@@@std@@@std@@@Z	14699	on	prop; prop; t1c-ptrcv ours ??0SectorListPacketClass@@QAE@ABV?$list@UPacketSectorInfo@@V?$allocator@UPacketSectorInfo@@@std@@@std@@@Z	probable: single-slot t1c-ptrcv
 0x418E85	0x8A2DF0	??0StarbaseReqPacketClass@@QAE@PAVPacketClass@@@Z	??0StarbaseRequestPacketClass@@QAE@PAVRawPacketClass@@@Z	14700	on	prop; prop	confirmed
 0x418E8A	0x8AE790	?Get_Debug_String@FormationPositionalUpdatePacketClass@@UAEHPADH@Z	?Print@FormationPositionalUpdatePacketClass@@UAEHPADH@Z	14701	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x418E94	0x5DCB50	??0PowerGaugeClass@@QAE@PAVRenderObjClass@@PBDPAD@Z		14704	on	symbols run 2026-12-13: current name in near part	confirmed
