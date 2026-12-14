@@ -1989,7 +1989,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	SeaColor.Y = ini.Get_Float("GENERAL", "SEACOLORG", 1.0f);
 	SeaColor.Z = ini.Get_Float("GENERAL", "SEACOLORB", 1.0f);
 	std::vector<std::string> names;
-	std::vector<LandDecorationStruct> decorations;
+	std::vector<DecorationInfoStruct> decorations;  // NAME 2 builder
 	sprintf(filename, "land%04d.dcb", sector);
 	Land->Load_Decorations(names, decorations, filename);
 	if (names.size() != 0 && decorations.size() != 0) {
