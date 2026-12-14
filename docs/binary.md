@@ -1475,6 +1475,20 @@ client's stage 1 has 19,976 thunks and puts it at 0x429630; ours may hold 19,975
 drops all `.text` by 0x10, so a thunk removal is paired with a genuine client thunk we lack. A `static` function gets no
 incremental thunk (the client thunked four such functions: make them external or inline). The stage-1 tree must carry
 every source edit (or stage 2 places the object by position); an order-only fix needs its stage-1 mirror.
+**The `.data` tail and the `.bss` start (the -48 root; image builder IM3, 2026-12-13).** The client's `.bss` started 48
+bytes after ours (0xBDA908, 1,286 references, against 0xBDA8D8) with every initialised `.data` byte in place and the zero
+tail after LIBCIMT's `_ios.obj` (0xBD3398) unreferenced. LINK 6.00's full incremental link (synthetic links with the
+workstation's LINK, `.work/IM3/syn` of the builder's tree): the line objects' `.data` contributions (plain and COMDAT)
+in place at up4(S + S/5), the library members' packed after them (L bytes), then a tail of
+**256 + floor((L + sum x(S)) / 5)** bytes, x(S) by S mod 10 over the line objects' contributions (0 -> 0, 1-4 -> 4,
+5-7 -> 2, 8-9 -> 6; additive; library members and duplicate COMDATs add none); the `.bss` group starts at the next 8,
+and an update keeps stage 1's group size. Library-only (`client-inc`) the rule gives its tail to the byte; ours
+(L 113,944, 10,439 contributions) to within 42 bytes (`stage1data.py datatail`). A slot of 12, 24, 36, ... holds
+literals of 8-10, 18-20, 28-30 bytes, x 6 or 0: the stand-in's placeholders took the longest (x 0), its sum x 930
+against 1,190 for today's ui_registration. `stage1data.py plan --short 40` gives 40 of them the shortest length (sum x
++240): stage 1's `.data` group 0x6C334 -> 0x6C364, `.bss` at 0xBDA908, masked +4,708, lane B 48,624 -> 44,510. Only
+the count is evidenced (38 to 43 give the same start); which placeholders are the tool's, and no placement changes.
+
 **Stage-1 code padding of a not-exact function** (`stage1data.py code --pad 'Class::Method=N'`, as for ui_registration's
 five bodies above): FpTTClass::Unknown_08 is padded to the client's 2784-byte slot with nops at the body's start, so
 the function after it sits at the client's address and no fill reaches the exe (0x44A960-0x44A980 stays int3). The pad is
