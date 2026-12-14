@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5105 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5108 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5963 | 25 |
-| 2 | one namer's description of what it is or does | 14766 | 2917 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15994 | 4103 |
+| 3 | two models agree, and the name follows the conventions | 5962 | 25 |
+| 2 | one namer's description of what it is or does | 14796 | 2917 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15992 | 4103 |
 
 ## For review (score 3 and below)
 
@@ -2137,17 +2137,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D0890` | `app/client/fontmanager.cpp:153` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontmanager.cpp:167` | neutral: parameter of FontGroup::Change_Style_Text |
 | 1 | `for` | `app/client/fontmanager.cpp:414` | neutral |
-| 1 | `Unknown_6D1C10` | `app/client/fontmanager.cpp:420` | untagged neutral name |
 | 1 | `for` | `app/client/fontmanager.cpp:422` | neutral |
-| 1 | `object` | `app/client/fontmanager.cpp:428` | neutral: parameter of FontManagerClass::Add |
-| 1 | `object` | `app/client/fontmanager.cpp:437` | neutral: parameter of FontManagerClass::Add |
-| 1 | `object` | `app/client/fontmanager.cpp:442` | neutral: parameter of FontManagerClass::Create |
+| 1 | `object` | `app/client/fontmanager.cpp:428` | neutral: parameter of FontManager::Add |
+| 1 | `object` | `app/client/fontmanager.cpp:437` | neutral: parameter of FontManager::Add |
+| 1 | `object` | `app/client/fontmanager.cpp:442` | neutral: parameter of FontManager::Create |
 | 1 | `it` | `app/client/fontmanager.cpp:451` | neutral |
 | 1 | `it` | `app/client/fontmanager.cpp:461` | neutral |
-| 1 | `Unknown_6D2700` | `app/client/fontmanager.cpp:539` | untagged neutral name |
-| 1 | `Unknown_6D28C0` | `app/client/fontmanager.cpp:555` | untagged neutral name |
-| 1 | `object` | `app/client/fontmanager.cpp:568` | neutral: parameter of FontManagerClass::Find |
-| 1 | `object` | `app/client/fontmanager.cpp:575` | neutral: parameter of FontManagerClass::Unknown_6D2AE0 |
+| 1 | `unknown` | `app/client/fontmanager.cpp:478` | neutral: parameter of FontManager::Set_Text |
+| 1 | `object` | `app/client/fontmanager.cpp:568` | neutral: parameter of FontManager::Find |
+| 1 | `object` | `app/client/fontmanager.cpp:575` | neutral: parameter of FontManager::Unknown_6D2AE0 |
 | 1 | `object` | `app/client/fontmanager.h:39` | neutral: parameter of Create_Wrapped_Styles |
 | 1 | `Unknown_6D07D0` | `app/client/fontmanager.h:43` | neutral (D10) |
 | 1 | `unknown` | `app/client/fontmanager.h:43` | untagged neutral name |
@@ -5554,7 +5552,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_691830` | `app/client/sclient_views.h:662` | untagged neutral name |
 | 1 | `Unknown50` | `app/client/sclient_views.h:666` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/sclient_views.h:667` | untagged neutral name |
-| 1 | `Unknown58` | `app/client/sclient_views.h:668` | untagged neutral name |
+| 1 | `Unknown58` | `app/client/sclient_views.h:668` | neutral: placeholder, its use not shown |
 | 1 | `Unknown5C` | `app/client/sclient_views.h:669` | untagged neutral name |
 | 1 | `Unknown60` | `app/client/sclient_views.h:670` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/sclient_views.h:671` | untagged neutral name |
@@ -18180,15 +18178,43 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/fontmanager.cpp:368` | builder: parameter of FontGroup::Unknown_6D1480 |
 | 2 | `name` | `app/client/fontmanager.cpp:378` | builder: parameter of FontGroup::Get_Style |
 | 2 | `it` | `app/client/fontmanager.cpp:380` | builder |
+| 2 | `FontManager::Unknown_6D1C10` | `app/client/fontmanager.cpp:420` | builder |
+| 2 | `index` | `app/client/fontmanager.cpp:420` | builder: parameter of FontManager::Unknown_6D1C10 |
+| 2 | `time` | `app/client/fontmanager.cpp:420` | builder: parameter of FontManager::Unknown_6D1C10 |
 | 2 | `font` | `app/client/fontmanager.cpp:430` | builder |
-| 2 | `name` | `app/client/fontmanager.cpp:442` | builder: parameter of FontManagerClass::Create |
+| 2 | `name` | `app/client/fontmanager.cpp:442` | builder: parameter of FontManager::Create |
 | 2 | `font` | `app/client/fontmanager.cpp:444` | builder |
-| 2 | `FontManagerClass::Peek_Font` | `app/client/fontmanager.cpp:489` | builder: Find's body inline; object the render object the fonts are keyed by |
-| 2 | `object` | `app/client/fontmanager.cpp:489` | builder: parameter of FontManagerClass::Peek_Font |
+| 2 | `FontManager::Remove` | `app/client/fontmanager.cpp:449` | builder |
+| 2 | `object` | `app/client/fontmanager.cpp:449` | builder: parameter of FontManager::Remove |
+| 2 | `FontManager::Remove_Fonts` | `app/client/fontmanager.cpp:458` | builder |
+| 2 | `object` | `app/client/fontmanager.cpp:458` | builder: parameter of FontManager::Remove_Fonts |
+| 2 | `FontManager::Show_Font` | `app/client/fontmanager.cpp:468` | builder |
+| 2 | `object` | `app/client/fontmanager.cpp:468` | builder: parameter of FontManager::Show_Font |
+| 2 | `FontManager::Hide_Font` | `app/client/fontmanager.cpp:473` | builder |
+| 2 | `object` | `app/client/fontmanager.cpp:473` | builder: parameter of FontManager::Hide_Font |
+| 2 | `FontManager::Set_Text` | `app/client/fontmanager.cpp:478` | builder |
+| 2 | `name` | `app/client/fontmanager.cpp:478` | builder: parameter of FontManager::Set_Text |
+| 2 | `text` | `app/client/fontmanager.cpp:478` | builder: parameter of FontManager::Set_Text |
+| 2 | `object` | `app/client/fontmanager.cpp:478` | builder: parameter of FontManager::Set_Text |
+| 2 | `FontManager::Set_Style_Color` | `app/client/fontmanager.cpp:484` | builder |
+| 2 | `name` | `app/client/fontmanager.cpp:484` | builder: parameter of FontManager::Set_Style_Color |
+| 2 | `color` | `app/client/fontmanager.cpp:484` | builder: parameter of FontManager::Set_Style_Color |
+| 2 | `object` | `app/client/fontmanager.cpp:484` | builder: parameter of FontManager::Set_Style_Color |
+| 2 | `FontManager::Peek_Font` | `app/client/fontmanager.cpp:489` | builder: Find's body inline; object the render object the fonts are keyed by |
+| 2 | `object` | `app/client/fontmanager.cpp:489` | builder: parameter of FontManager::Peek_Font |
 | 2 | `it` | `app/client/fontmanager.cpp:491` | builder |
+| 2 | `FontManager::Get_Style` | `app/client/fontmanager.cpp:520` | builder |
+| 2 | `name` | `app/client/fontmanager.cpp:520` | builder: parameter of FontManager::Get_Style |
+| 2 | `object` | `app/client/fontmanager.cpp:520` | builder: parameter of FontManager::Get_Style |
 | 2 | `font` | `app/client/fontmanager.cpp:522` | builder |
+| 2 | `FontManager::Unknown_6D2700` | `app/client/fontmanager.cpp:539` | builder |
+| 2 | `name` | `app/client/fontmanager.cpp:539` | builder: parameter of FontManager::Unknown_6D2700 |
+| 2 | `object` | `app/client/fontmanager.cpp:539` | builder: parameter of FontManager::Unknown_6D2700 |
 | 2 | `font` | `app/client/fontmanager.cpp:543` | builder |
-| 2 | `font` | `app/client/fontmanager.cpp:560` | builder: parameter of FontManagerClass::Add |
+| 2 | `FontManager::Unknown_6D28C0` | `app/client/fontmanager.cpp:555` | builder |
+| 2 | `value` | `app/client/fontmanager.cpp:555` | builder: parameter of FontManager::Unknown_6D28C0 |
+| 2 | `object` | `app/client/fontmanager.cpp:555` | builder: parameter of FontManager::Unknown_6D28C0 |
+| 2 | `font` | `app/client/fontmanager.cpp:560` | builder: parameter of FontManager::Add |
 | 2 | `it` | `app/client/fontmanager.cpp:570` | builder |
 | 2 | `fontmanager.h` | `app/client/fontmanager.h:17` | d24: header name assumed from the client's fontmanager.cpp |
 | 2 | `FontGroup` | `app/client/fontmanager.h:37` | builder: 0x6CE990: the render object's styles from the font database |
@@ -23029,7 +23055,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `days_box` | `app/client/ui_registration.cpp:2092` | builder |
 | 2 | `days_box` | `app/client/ui_registration.cpp:2092` | builder: parameter of days_box |
 | 2 | `for` | `app/client/ui_registration.cpp:2365` | builder |
+| 2 | `fm` | `app/client/ui_registration.cpp:2478` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:2480` | builder |
+| 2 | `fm` | `app/client/ui_registration.cpp:2485` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:2487` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:2501` | builder |
 | 2 | `text` | `app/client/ui_registration.cpp:2543` | builder |
@@ -31571,12 +31599,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `FontGroup::Add_Style` | `app/client/fontmanager.cpp:345` | agree qwen+sonnet |
 | 3 | `FontGroup::Unknown_6D1480` | `app/client/fontmanager.cpp:368` | agree qwen+sonnet |
 | 3 | `FontGroup::Get_Style` | `app/client/fontmanager.cpp:378` | agree qwen+sonnet |
-| 3 | `FontManagerClass::Add` | `app/client/fontmanager.cpp:428` | agree qwen+sonnet |
-| 3 | `FontManagerClass::Add` | `app/client/fontmanager.cpp:437` | agree qwen+sonnet |
-| 3 | `FontManagerClass::Create` | `app/client/fontmanager.cpp:442` | agree qwen+sonnet |
-| 3 | `FontManagerClass::Add` | `app/client/fontmanager.cpp:560` | agree qwen+sonnet |
-| 3 | `FontManagerClass::Find` | `app/client/fontmanager.cpp:568` | agree qwen+sonnet |
-| 3 | `FontManagerClass::Unknown_6D2AE0` | `app/client/fontmanager.cpp:575` | agree qwen+sonnet |
+| 3 | `FontManager::Add` | `app/client/fontmanager.cpp:428` | agree qwen+sonnet |
+| 3 | `FontManager::Add` | `app/client/fontmanager.cpp:437` | agree qwen+sonnet |
+| 3 | `FontManager::Create` | `app/client/fontmanager.cpp:442` | agree qwen+sonnet |
+| 3 | `FontManager::Add` | `app/client/fontmanager.cpp:560` | agree qwen+sonnet |
+| 3 | `FontManager::Find` | `app/client/fontmanager.cpp:568` | agree qwen+sonnet |
+| 3 | `FontManager::Unknown_6D2AE0` | `app/client/fontmanager.cpp:575` | agree qwen+sonnet |
 | 3 | `TheFontManager` | `app/client/fontmanager.cpp:611` | agree qwen+sonnet; was Unknown_BE67C4: neutral (D10) |
 | 3 | `Create_Wrapped_Styles` | `app/client/fontmanager.h:39` | agree qwen+sonnet; was Unknown_6CF930: neutral (D10) |
 | 3 | `Add_Style` | `app/client/fontmanager.h:46` | agree qwen+sonnet; was Unknown_6D1220: neutral (D10) |
@@ -31585,8 +31613,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Change_Style_Text` | `app/client/fontmanager.h:54` | agree qwen+sonnet; was Unknown_6D0A20: neutral (D10) |
 | 3 | `IsWrapped` | `app/client/fontmanager.h:58` | agree qwen+sonnet; was Unknown08: neutral (D10) |
 | 3 | `Styles` | `app/client/fontmanager.h:59` | agree qwen+sonnet: what it holds |
-| 3 | `FontManagerClass` | `app/client/fontmanager.h:62` | agree qwen+sonnet: by convention (D24) from the client's fontmanager.cpp |
-| 3 | `FontManagerClass` | `app/client/fontmanager.h:65` | agree qwen+sonnet |
+| 3 | `FontManager` | `app/client/fontmanager.h:65` | agree qwen+sonnet |
 | 3 | `Clear` | `app/client/fontmanager.h:67` | agree qwen+sonnet; was Remove_All: describes what it does |
 | 3 | `Remove` | `app/client/fontmanager.h:72` | agree qwen+sonnet: describes what it does |
 | 3 | `Remove_Fonts` | `app/client/fontmanager.h:73` | agree qwen+sonnet; was Unknown_6D2310: neutral (D10) |
@@ -36762,7 +36789,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1053 |
+| thunk probable | 1056 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -37060,6 +37087,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `FontGroup::Set_Sort_Level` | `app/client/fontmanager.cpp:94` |
 | probable | `FontGroup::Set_State` | `app/client/fontmanager.cpp:139` |
 | probable | `FontGroup::Trigger_Effects` | `app/client/fontmanager.cpp:160` |
+| probable | `FontManager` | `app/client/fontmanager.h:62` |
+| probable | `FontManager` | `app/client/fontmanager.h:66` |
+| probable | `FontManager::~FontManager` | `app/client/fontmanager.cpp:406` |
 | probable | `FormationNode` | `app/client/extrap.h:289` |
 | probable | `FormationNode::Set_Motion` | `app/client/extrap.cpp:1975` |
 | probable | `GMDestroyItemRequestPacketClass` | `app/packets/pkgmdestroyitem.h:24` |

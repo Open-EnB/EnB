@@ -10,7 +10,7 @@
 #include "hanim.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\shared\auth_product.h"
-#include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "gd_uimesh.h"	// the gadgets
 #include "gd_slider.h"
 #include "assetmgr.h"
