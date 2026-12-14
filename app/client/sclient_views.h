@@ -633,8 +633,8 @@ public:
 	bool Unknown168;									// +0x168
 	Vector3 Unknown16C;									// +0x16C (0x50CF70 hands it to 0x510D40)
 	LandLightingStruct Lighting;						// +0x178..+0x1A4 (the constructor 0x50B360 stores its defaults; Update 0x50F1B0 fills it for LandClass::Update_Lightmap_*)  // NAME 2: what it holds
-	float SeaFogNear;									// +0x1A8 0x5137F0: land%04d.ini [GENERAL] SEAFOGNEAR (100)  // NAME 2: its ini key
-	float SeaFogFar;									// +0x1AC SEAFOGFAR (3000)  // NAME 2: its ini key
+	Vector2 SeaFogRange;							// +0x1A8, +0x1AC  // NAME 2 builder: 0x5137F0 reads SEAFOGNEAR and SEAFOGFAR into X and Y for Set_Fog_Range
+
 	Vector3 SeaColor;									// +0x1B0 SEACOLORR / G / B (1, 1, 1)  // NAME 2: its ini keys
 	Vector3 Wind;										// +0x1BC 0x513B90: gas%04d.ini [GENERAL] WINDX / Y / Z (0) times 3600  // NAME 2: its ini keys
 	unsigned Sector;								// +0x1C8 (0x513700 keeps its sector here; 0x50C2D0 returns it)	// NAME 3 agree qwen+sonnet; was Unknown1C8

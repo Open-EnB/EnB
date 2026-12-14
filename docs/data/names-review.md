@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5030 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5981 | 25 |
-| 2 | one namer's description of what it is or does | 14522 | 2923 |
+| 2 | one namer's description of what it is or does | 14524 | 2921 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16082 | 4157 |
 
 ## For review (score 3 and below)
@@ -6630,10 +6630,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ip` | `app/client/tasks/tsk_game.cpp:236` | neutral: parameter of ClientTaskClass::Redirect_To |
 | 1 | `Unknown_7CB6F0` | `app/client/tasks/tsk_game.cpp:267` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/tasks/tsk_game.cpp:290` | untagged neutral name |
-| 1 | `Init` | `app/client/tasks/tsk_game.h:50` | neutral: what they are |
-| 1 | `Init` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
-| 1 | `login_key` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
-| 1 | `address` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
+| 1 | `Init` | `app/client/tasks/tsk_game.h:49` | neutral: what they are |
+| 1 | `Init` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
+| 1 | `login_key` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
+| 1 | `address` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
 | 1 | `ip` | `app/client/tasks/tsk_game.h:54` | neutral: parameter of it |
 | 1 | `Unknown0C` | `app/client/tasks/tsk_game.h:59` | untagged neutral name |
 | 1 | `Unknown7C` | `app/client/tasks/tsk_game.h:67` | untagged neutral name |
@@ -8425,10 +8425,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_690D20` | `app/client/ui_inv.cpp:399` | untagged neutral name |
 | 1 | `Unknown_59FE10` | `app/client/ui_inv.cpp:407` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_98` | `app/client/ui_inv.cpp:471` | neutral |
-| 1 | `down` | `app/client/ui_inv.cpp:473` | neutral: bit 12 of the event's Flags (kernel.h calls the bit Up) |
-| 1 | `Unknown1C` | `app/client/ui_inv.cpp:477` | untagged neutral name |
-| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:496` | untagged neutral name |
-| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:500` | untagged neutral name |
+| 1 | `Unknown1C` | `app/client/ui_inv.cpp:478` | untagged neutral name |
+| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:497` | untagged neutral name |
+| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:501` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_5A00C0` | `app/client/ui_inv.cpp:541` | neutral |
 | 1 | `InventoryInterface::Unknown_5A03B0` | `app/client/ui_inv.cpp:600` | neutral |
 | 1 | `InventoryInterface::Unknown_5A0450` | `app/client/ui_inv.cpp:627` | neutral |
@@ -8436,6 +8435,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `InventoryInterface::Unknown_5A05B0` | `app/client/ui_inv.cpp:651` | neutral |
 | 1 | `Unknown_44` | `app/client/ui_inv.cpp:653` | untagged neutral name |
 | 1 | `Unknown_685500` | `app/client/ui_inv.cpp:670` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/ui_inv.cpp:679` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/ui_inv.cpp:762` | untagged neutral name |
 | 1 | `Unknown1298` | `app/client/ui_inv.cpp:810` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/ui_inv.cpp:810` | untagged neutral name |
@@ -20587,8 +20587,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Land` | `app/client/sclient_views.h:628` | builder: the FAIL_IF's name |
 | 2 | `Orbitals` | `app/client/sclient_views.h:629` | its class's (OrbitalManager::Update) |
 | 2 | `Lighting` | `app/client/sclient_views.h:635` | what it holds |
-| 2 | `SeaFogNear` | `app/client/sclient_views.h:636` | its ini key |
-| 2 | `SeaFogFar` | `app/client/sclient_views.h:637` | its ini key |
+| 2 | `SeaFogRange` | `app/client/sclient_views.h:636` | builder: 0x5137F0 reads SEAFOGNEAR and SEAFOGFAR into X and Y for Set_Fog_Range |
 | 2 | `SeaColor` | `app/client/sclient_views.h:638` | its ini keys |
 | 2 | `Wind` | `app/client/sclient_views.h:639` | its ini keys |
 | 2 | `Cpit` | `app/client/sclient_views.h:642` | d24: its file's (ui_cpit.cpp) |
@@ -21149,8 +21148,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientTaskClass` | `app/client/tasks/tsk_game.h:29` | d24: the client's 'ClientTask' (its profile label) in LoginTaskClass's form (D24) |
 | 2 | `username` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
 | 2 | `password` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
-| 2 | `kernel` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
-| 2 | `ticket` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
+| 2 | `kernel` | `app/client/tasks/tsk_game.h:49` | builder: parameter of Init |
+| 2 | `ticket` | `app/client/tasks/tsk_game.h:49` | builder: parameter of Init |
+| 2 | `Get_Client` | `app/client/tasks/tsk_game.h:50` | builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47) |
 | 2 | `port` | `app/client/tasks/tsk_game.h:54` | builder: parameter of it |
 | 2 | `Ticket` | `app/client/tasks/tsk_game.h:60` | builder |
 | 2 | `LoginTaskClass::Process_Input` | `app/client/tasks/tsk_login.cpp:221` | builder |
@@ -22215,12 +22215,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `kind` | `app/client/ui_inv.cpp:127` | builder: parameter of InventoryInterface::InventoryInterface |
 | 2 | `item` | `app/client/ui_inv.cpp:336` | builder: the slot's item template |
 | 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
-| 2 | `button` | `app/client/ui_inv.cpp:474` | builder: a right-button event (any RIGHT* flag) |
-| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries |
-| 2 | `inventory` | `app/client/ui_inv.cpp:488` | builder: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries |
+| 2 | `flags` | `app/client/ui_inv.cpp:473` | builder: the event flags at +0x02 |
+| 2 | `up` | `app/client/ui_inv.cpp:474` | builder: bit 12, KernelEventClass::Up |
+| 2 | `button` | `app/client/ui_inv.cpp:475` | builder: a right-button event (any RIGHT* flag) |
+| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship ID for the use packet |
 | 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
 | 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
+| 2 | `mouse` | `app/client/ui_inv.cpp:679` | builder: the view's software mouse |
 | 2 | `InventoryInterface::Handle_Drop` | `app/client/ui_inv.cpp:741` | builder |
 | 2 | `slot_gadget` | `app/client/ui_inv.cpp:741` | builder: parameter of InventoryInterface::Handle_Drop |
 | 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
