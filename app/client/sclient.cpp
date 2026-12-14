@@ -5461,10 +5461,10 @@ void SpaceClientClass::Unknown_7518A0()
 	for (int lp = 0; lp < 1; lp++) {
 		switch (lp) {
 			case 0:
-				// the element type is cpacket.cpp's stand-in for the root (SClientUnknown12C4Class, an
-				// UnknownSendRootClass); the client's is the Hull root (aux_roots.h)
+				// the elements are AuxDataClass pointers (the vector's instantiation by the thunk order); the
+				// client's is the Hull root (aux_roots.h)
 				G_ASSERT(!PlayerVarAuxData[lp]);
-				PlayerVarAuxData[lp] = (SClientUnknown12C4Class *)new HullPreviewAuxDataClass(AvatarID);
+				PlayerVarAuxData[lp] = new HullPreviewAuxDataClass(AvatarID);
 				break;
 			default:
 				G_ASSERT(false);

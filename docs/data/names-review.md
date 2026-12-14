@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5963 | 25 |
 | 2 | one namer's description of what it is or does | 14766 | 2917 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15999 | 4104 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15994 | 4103 |
 
 ## For review (score 3 and below)
 
@@ -1400,8 +1400,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B9530C` | `app/client/cpacket.cpp:82` | neutral (D10) |
 | 1 | `Unknown_743290` | `app/client/cpacket.cpp:134` | untagged neutral name |
 | 1 | `Unknown_745160` | `app/client/cpacket.cpp:144` | untagged neutral name |
-| 1 | `SClientUnknown12C4Class` | `app/client/cpacket.cpp:161` | neutral: D10 |
-| 1 | `UnknownSendRootClass` | `app/client/cpacket.cpp:161` | untagged neutral name |
 | 1 | `Unknown_Set_Colorization` | `app/client/cpacket.cpp:164` | sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one) |
 | 1 | `object` | `app/client/cpacket.cpp:164` | sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one) |
 | 1 | `regions` | `app/client/cpacket.cpp:164` | sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one) |
@@ -5150,7 +5148,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_49F300` | `app/client/sclient.cpp:5371` | untagged neutral name |
 | 1 | `Unknown_7517E0` | `app/client/sclient.cpp:5427` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_751850` | `app/client/sclient.cpp:5438` | neutral: the placeholder kept (IM8 renamed only its type) |
-| 1 | `SClientUnknown12C4Class` | `app/client/sclient.cpp:5467` | untagged neutral name |
 | 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5488` | neutral (D10) |
 | 1 | `Unknown_0C` | `app/client/sclient.cpp:5492` | untagged neutral name |
 | 1 | `Unknown764FD0Class` | `app/client/sclient.h:28` | neutral (D10) |
@@ -5322,7 +5319,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown12B8` | `app/client/sclient.h:175` | untagged neutral name |
 | 1 | `SClientUnknown12BCClass` | `app/client/sclient.h:176` | untagged neutral name |
 | 1 | `Unknown12BC` | `app/client/sclient.h:176` | untagged neutral name |
-| 1 | `SClientUnknown12C4Class` | `app/client/sclient.h:178` | untagged neutral name |
 | 1 | `Unknown12D4` | `app/client/sclient.h:179` | untagged neutral name |
 | 1 | `Unknown1320` | `app/client/sclient.h:181` | neutral: placeholders kept: the flag turns WW3D's overbright modify on at a model's load (0x6F5140) and goes to Create_Land and the environment maps |
 | 1 | `Unknown1320` | `app/client/sclient.h:181` | neutral: parameter of Unknown1320 |
@@ -5355,7 +5351,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_04` | `app/client/sclient.h:231` | untagged neutral name |
 | 1 | `sclient_views` | `app/client/sclient_views.h:12` | provisional (D137) |
 | 1 | `LoginUnknown18Class` | `app/client/sclient_views.h:34` | untagged neutral name |
-| 1 | `SClientUnknown12C4Class` | `app/client/sclient_views.h:82` | neutral (D10): the elements of SpaceClientClass +0x12C4 |
 | 1 | `DecalLibraryClass` | `app/client/sclient_views.h:83` | neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it |
 | 1 | `SClientUnknown12BCClass` | `app/client/sclient_views.h:85` | neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor) |
 | 1 | `ViewUnknown34MessageStruct` | `app/client/sclient_views.h:137` | neutral (D10): a box queued while one is shown (0x10 bytes, 0x589140) |
