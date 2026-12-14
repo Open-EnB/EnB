@@ -266,30 +266,10 @@ bool JPEGWriterClass::Write(const char * filename, const unsigned char * pixels,
 }
 
 
-// The DC difference of one block: inlined into Encode_Component, where its nested Get_DC_Code stays a call (the
-// caller's inline budget), as in the client.
-inline void JPEGWriterClass::Write_DC(int component, const short * block, short & last_dc, JPEGBitBufferClass & bits)
-{
-	short diff = block[0] - last_dc;
-	unsigned char size = (unsigned char)(Bit_Count((short)abs(diff)) + 1);
-	unsigned char length = 0;
-	last_dc = 0;
-	Get_DC_Code(component, size, &length, (unsigned short *)&last_dc);
-	bits.Write_Bits(last_dc, length);
-	int value = diff;
-	if (diff < 0) {
-		value += (1 << size) - 1;
-	}
-	bits.Write_Bits(value, size);
-	last_dc = block[0];
-}
-
-
-// NOT EXACT 0x9E3BD0: register, residue 2/13, 739/738 bytes (752-byte slot; short blocks_y gives the client's separate count register eax with one extra movsx; row / column pointer slots swapped; attempts.py show 0x9E3BD0)
 void JPEGWriterClass::Encode_Component(int component, const unsigned char * pixels, int width, int height, int pitch)
 {
 	int blocks_x = width / 8 + 1;
-	short blocks_y = height / 8 + 1;
+	int blocks_y = height / 8 + 1;
 	short last_dc = 0;
 	JPEGBitBufferClass bits;
 
@@ -310,9 +290,8 @@ void JPEGWriterClass::Encode_Component(int component, const unsigned char * pixe
 			Forward_DCT(component, ycc, coefficients);
 			Quantize(component, coefficients);
 			Zig_Zag(coefficients, zigzag);
-
-			Write_DC(component, zigzag, last_dc, bits);
-
+			Encode_DC(component, last_dc, zigzag, &bits);
+			last_dc = zigzag[0];
 			Encode_AC(component, zigzag, &bits);
 		}
 	}
@@ -384,7 +363,10 @@ void JPEGWriterClass::Encode_DC(int component, short last_dc, const short * bloc
 {
 	short diff = block[0] - last_dc;
 	unsigned char size = (unsigned char)(Bit_Count((short)abs(diff)) + 1);
-	bits->Write_Bits(JPEGDCTables[component][size].Code, JPEGDCTables[component][size].Length);
+	unsigned char length = 0;
+	unsigned short code = 0;
+	Get_DC_Code(component, size, &length, &code);
+	bits->Write_Bits(code, length);
 	int value = diff;
 	if (diff < 0) {
 		value += (1 << size) - 1;
