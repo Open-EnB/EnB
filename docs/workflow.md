@@ -2755,6 +2755,13 @@ Programs and tests (VIDTEST, kerneltest, drawcheck):
 * **tests/pklayout/pk_layout.cpp is generated and nothing checks it (2026-12-14):** a packet member or header rename
   breaks its compile unseen (761 -> 0 compiling offsets between 2026-11-27 and 2026-12-14). After renames in
   `app/packets` run `python tools/re/pklayout.py gen --check` (CI cannot: it reads pkdecode's output under `.work`).
+* **e2e: names after `run`; input times; parallel retail sessions (2026-12-14):** `e2e.py --retail --instance X run
+  NAME` (a name before `run` is an argparse error). A walk-to, face, hold or rdrag step sets its input time when it
+  ends: a check against it uses the proxy's newest input line. Two `--retail` sessions 20 s apart, or `_play3` runs
+  beside a live run, failed before the login ('Server initialized' never seen) or on the next round's file copies:
+  run retail-mode sessions one at a time. Rebuild d3d8.dll only between runs (a running session reads the new
+  proxy's answers). The exact image's .bss is not retail's: KernelClass::Instance is 0xBDADB8 there, 0xBDADBC in
+  retail (the gadget lookup reads the exact image's addresses from its .map).
 * **Clients started at the same moment can fail at the login (2026-12-14):** several e2e instances launched together
   miss 'GLOBAL_AVATAR_LIST' now and then; stagger parallel starts by about 20 s. `e2e.py compare` joins folders with
   `,`, not manifests.

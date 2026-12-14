@@ -1071,14 +1071,15 @@ E. **Data, imports, relocations (lane D).**
 F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
    * The e2e harness: (a) recording 2 (alex7) crashes retail and ours at its first starbase (StarbaseInterface::One_Time
      0x634140: the recorded starbase sends no avatar with the logged-in client's AvatarID; `_wip_play2`): antreplay would
-     have to map an EA recording's avatar to the client's (an AntaresProxy change, the user's); `_play3`'s shot
-     play3_s2_p120 (120 s in sector 1052) is brighter on ours (39 / 61) and the exact image (33) than retail (23, 4 runs):
-     run the three side by side before calling it a client difference; (b) gadget
-     positions from a hand-kept table (tools/harness/e2e/gadgets.txt): a proxy-side lookup; (c) the in-world `wait-quiet
-     proxy` steps pass on their minimum when a window opens no file: a draw-count-stable event from the proxy; (d)
-     `expect-ink` for the vendor and jobs lists; (e) windows no scenario names: ui_pterm / ptmis / ptnew / ptppl,
-     ui_manu_util, ui_avatar_dialog, ui_interrupt, ui_symbolchat, ui_skill_info; (f) the target's nameplate in space in
-     play1 / play1_windows; (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
+     have to map an EA recording's avatar to the client's (an AntaresProxy change, the user's); (a2) `_play3`'s shot
+     play3_s2_p120 (120 s in sector 1052) comes out tinted (red or green, the whole screen) in 3 of 8 runs of ours and 3
+     of 7 of the exact image, never in 11 of retail (2026-12-14); not playback timing, and the draw log (draws,
+     textures, render states) is the same in bright and normal runs: a `shot dump_*` at p120 (vertices, lights) next;
+     (b) the gadget lookup (C7) landed for the default set (64 gadgets.txt entries keyed by the client's names); the 94
+     entries only sb_* / sp_* / ui_* click have no key: run those sets with `ENB_E2E_GADGETS=check`, then
+     `.work/c7/harvest.py DIR --apply` (to move into tools/harness); `rdrag gadget` still takes the table point;
+     (e) windows no scenario names: ui_pterm / ptmis / ptnew / ptppl,
+     ui_manu_util, ui_avatar_dialog, ui_interrupt, ui_symbolchat, ui_skill_info; (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
      difference a landing's effect. `_play7` is no handoff check (long idle); the user offers a recording without idle
      periods to replace it; check whether it still shows ours-only starbase stalls over 5 s.
