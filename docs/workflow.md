@@ -2766,6 +2766,9 @@ Programs and tests (VIDTEST, kerneltest, drawcheck):
   lowest LOD without computing their size and colour (B-41), so now and then one quad of 1e21-1e29 covers the screen
   (`_play3`'s play3_s2_p120: ours and the exact image 6 / 15, retail 0 / 11 without a dump, 1 / 4 with one). Before
   calling a tint ours, run `tools/harness/dumpquads.py` on a `shot dump_*` of retail's.
+* **e2e: `expected-fail` covers stand-in failures only (2026-12-14):** a crash is always FAIL. Narrator line files
+  mix `se` and `Se` (wait-event patterns: `[sS]e`). Character select's Delete writes an empty `Avatar4.dat` into the
+  Creator folder.
 * **In a replay the target is the recording's (2026-12-14):** the recorded server's SET_TARGET picks it and neither
   antprox-rs nor antreplay answers REQUEST_TARGET, so a target-dependent window (ui_interrupt) is shot where the
   recording itself targets that object (SET_TARGET against the aux trace), not by targeting input.

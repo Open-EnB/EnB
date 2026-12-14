@@ -1082,8 +1082,13 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      periods to replace it; check whether it still shows ours-only starbase stalls over 5 s.
    * B-01 / B-02 (test-plan.md), the camctrl_pland / camctrl_takeoff fixes, never exercised: a server that sends
      CAMERA_CONTROL 1 at a landing (state 7), and a planet where the cockpit's warp button is live in view mode 1.
-   * Character creation not covered by `ui_charcreate`: the negative swatch, the secret decals, the server's error answers
-     to GLOBAL_CREATE_CHARACTER (LoginTask +0x1090, errors 8-13).
+   * Character creation: errors 9 (NameWithNumbers, Net-7 never checks characters) and 13 (NameRestricted: a
+     `forbidden_names` row through `ui_charname`'s `db-sql` header would bring it) are not driven; the new scenarios
+     (`ui_charname`, `ui_charcreator`, `ui_chardecal_swatch` / `_secret`) have no stored retail runs yet.
+   * UI-02's code_back: the narrator's head look (0x7854B0, GlobalRandom up to +-10 degrees) turns -10 degrees in all 5
+     retail / exact-image runs and 0 / 0 / -6 on the one client build, every function on the path byte-exact: the one
+     client build draws GlobalRandom in another order (unproven); have the proxy read the seed 0xBDBB84 and the
+     narrator's +0x250..+0x270 at each shot, ours against the exact image.
    * antprox (AntaresProxy-Rust): its replay never answers CLIENT_CHAT_REQUEST 0x00A3 (antreplay: "needs no answer",
      2026-12-14), and `/DUMP:` is a Net-7-profile switch antprox-rs refuses under `/REPLAY`; a request-gated replay; its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's URL
      edits: correct the label, add 82663b2f if EA's exe should be recognised).
