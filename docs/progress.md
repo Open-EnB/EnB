@@ -1069,7 +1069,11 @@ E. **Data, imports, relocations (lane D).**
      they are.
 
 F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
-   * The e2e harness: (a) recordings 2 to 6 (`/list`) have no scenario: one `playN.scn` each, retail first; (b) gadget
+   * The e2e harness: (a) recording 2 (alex7) crashes retail and ours at its first starbase (StarbaseInterface::One_Time
+     0x634140: the recorded starbase sends no avatar with the logged-in client's AvatarID; `_wip_play2`): antreplay would
+     have to map an EA recording's avatar to the client's (an AntaresProxy change, the user's); `_play3`'s shot
+     play3_s2_p120 (120 s in sector 1052) is brighter on ours (39 / 61) and the exact image (33) than retail (23, 4 runs):
+     run the three side by side before calling it a client difference; (b) gadget
      positions from a hand-kept table (tools/harness/e2e/gadgets.txt): a proxy-side lookup; (c) the in-world `wait-quiet
      proxy` steps pass on their minimum when a window opens no file: a draw-count-stable event from the proxy; (d)
      `expect-ink` for the vendor and jobs lists; (e) windows no scenario names: ui_pterm / ptmis / ptnew / ptppl,
@@ -1077,20 +1081,16 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      play1 / play1_windows; (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
      difference a landing's effect. `_play7` is no handoff check (long idle); the user offers a recording without idle
-     periods to replace it; check whether it still shows ours-only starbase stalls over 5 s. `_play9.scn` says the client
-     sends STARBASE_AVATAR_CHANGE in sector 10701: check it in a run's log.
+     periods to replace it; check whether it still shows ours-only starbase stalls over 5 s.
    * B-01 / B-02 (test-plan.md), the camctrl_pland / camctrl_takeoff fixes, never exercised: a server that sends
      CAMERA_CONTROL 1 at a landing (state 7), and a planet where the cockpit's warp button is live in view mode 1.
    * Character creation not covered by `ui_charcreate`: the negative swatch, the secret decals, the server's error answers
      to GLOBAL_CREATE_CHARACTER (LoginTask +0x1090, errors 8-13).
-   * antprox (AntaresProxy-Rust): its replay does not echo CLIENT_CHAT_REQUEST 0x00A3 (check it still holds); a
-     request-gated replay; its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's URL
+   * antprox (AntaresProxy-Rust): its replay never answers CLIENT_CHAT_REQUEST 0x00A3 (antreplay: "needs no answer",
+     2026-12-14), and `/DUMP:` is a Net-7-profile switch antprox-rs refuses under `/REPLAY`; a request-gated replay; its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's URL
      edits: correct the label, add 82663b2f if EA's exe should be recognised).
    * Server-side aux data (D308): a send side for the factory's roots (wt/IN-server; it moves co's keys by 48 at
      auxdata.h, so it is decided on the final tree); the same spawn through a `/spawn` command in antprox's replay.
-   * clienttest on the real chat_defs.obj (drop the Value_To_String stand-in and the test's copy of Unknown_BA8C20, set
-     the real is_gagged code, regenerate expected.txt); clienttest could use basset.ini BASE-1091's Width= line;
-     tests/pklayout does not compile (`tools/re/pklayout.py gen`, then `build`).
 
 G. **Source faithfulness without image bytes** (at each file's next edit; none blocks completion).
    * Dead-code budget devices (D302): scan and measure the register at every handoff (`budgetdev.py measure`; a removal
@@ -1117,8 +1117,8 @@ H. **Tools that serve A-E or the landings** (candidates for GitHub issues).
      commit before landing is refused for good; the link check is skipped on library-only branches although ww3d2 /
      wwshade changes reach the client link; notexact.py: cross-check the NOT EXACT markers against the ledger.
    * Health: `vc6.py`'s `current_host()` raises IndexError on an empty host list (say "lease a VM"); a bring-over verify
-     reporting 0 client functions fails loudly; `ledger.py describe` strips a leading `headers/`; clienttest.py /
-     udpreplay.py / flagsweep.py `build` take `--pool` as build.py does; clienttest.py refuses `#define` renames that match
+     reporting 0 client functions fails loudly; `ledger.py describe` strips a leading `headers/`; udpreplay.py /
+     flagsweep.py `build` take `--pool` as build.py and clienttest.py do; clienttest.py refuses `#define` renames that match
      nothing; pool.py `release VM --agent X` frees every lease of X; `lease` takes about 37 s per VM to start one;
      agy_report.py (`.work/coord/`) writes UTF-8; a per-job TMP for parallel cl on the host (the C1001 guess), only with an
      object-equality check.
