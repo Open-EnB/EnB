@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5031 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5976 | 25 |
-| 2 | one namer's description of what it is or does | 14630 | 2924 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16034 | 4118 |
+| 3 | two models agree, and the name follows the conventions | 5975 | 25 |
+| 2 | one namer's description of what it is or does | 14632 | 2924 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16033 | 4117 |
 
 ## For review (score 3 and below)
 
@@ -268,7 +268,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Reverse` | `app/client/bridge_int.cpp:38` | what 0x5B8EE0 does with it |
 | 1 | `Transitions` | `app/client/bridge_int.cpp:40` | what it holds |
 | 1 | `HitScale` | `app/client/bridge_int.cpp:47` | what it is |
-| 1 | `BridgeTransform` | `app/client/bridge_int.cpp:49` | what it is |
 | 1 | `Unknown79` | `app/client/bridge_int.cpp:68` | untagged neutral name |
 | 1 | `Unknown_00` | `app/client/bridge_int.cpp:91` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/bridge_int.cpp:102` | untagged neutral name |
@@ -16582,6 +16581,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Rate` | `app/client/bar3d.h:57` | what it is |
 | 2 | `BridgeLeanScale` | `app/client/bridge_int.cpp:23` | builder: what it scales |
 | 2 | `AnimName` | `app/client/bridge_int.cpp:37` | builder: the FAIL_IF's '!anim.AnimName' |
+| 2 | `BridgeSceneTransform` | `app/client/bridge_int.cpp:49` | builder: the bridge model's transform in its scene; bssorder.py: the name gives bridge_int.obj's client .bss order (_PermStringInit 0xBE5AA0, it 0xBE5AA8); was BridgeTransform |
 | 2 | `scene` | `app/client/bridge_int.cpp:209` | builder: the scene the bridge leaves meanwhile |
 | 2 | `env_maps` | `app/client/bridge_int.cpp:232` | builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager |
 | 2 | `BridgeInterface::Set_Scene` | `app/client/bridge_int.cpp:264` | builder |
@@ -25148,6 +25148,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WEAPON_TYPE_MISSILE` | `app/common/weapontype.h:24` | builder: 'Missile' of 0xBB1358 |
 | 2 | `WEAPON_TYPE_AREA_EFFECT` | `app/common/weapontype.h:25` | builder: 'Area Effect' of 0xBB1358 |
 | 2 | `End` | `app/dbgmgr/dbgmgr.cpp:19` | its use |
+| 2 | `Nesting` | `app/dbgmgr/dbgmgr.cpp:25` | builder: provisional, the debug steps' nesting depth, cleared by Unknown_509E70; bssorder.py: the name gives dbgmgr.obj's client .bss order (Steps 0xBE5990, $S6 0xBE59C0, it 0xBE59C4); was Step_Depth, Unknown_BE59C4 |
 | 2 | `DbgMgrMemoryLogClass` | `app/dbgmgr/dbgmgr.cpp:122` | access only |
 | 2 | `step` | `app/dbgmgr/dbgmgr.cpp:163` | builder: the step End_Step closes |
 | 2 | `step` | `app/dbgmgr/dbgmgr.cpp:163` | builder: parameter of step |
@@ -35191,7 +35192,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DbgStepStruct` | `app/dbgmgr/dbgmgr.cpp:16` | agree qwen+sonnet: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0) |
 | 3 | `Steps` | `app/dbgmgr/dbgmgr.cpp:23` | agree qwen+sonnet: Begin_Step pushes, End_Step pops |
 | 3 | `Timing` | `app/dbgmgr/dbgmgr.cpp:24` | agree qwen+sonnet: End_Step prints the milliseconds |
-| 3 | `Step_Depth` | `app/dbgmgr/dbgmgr.cpp:25` | agree qwen+sonnet; was Unknown_BE59C4 |
 | 3 | `Debug_End_Step` | `app/dbgmgr/dbgmgr.h:13` | agree qwen+sonnet; was Unknown_Debug_End_Step |
 | 3 | `RenderDeviceSettingsStruct` | `app/display/display.cpp:38` | agree qwen+sonnet; was UnknownDisplayStruct: neutral (D10) |
 | 3 | `Width` | `app/display/display.cpp:41` | agree qwen+sonnet: Registry_Load_Render_Device's argument |
