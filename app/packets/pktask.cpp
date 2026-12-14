@@ -7,7 +7,7 @@
 #include <stdio.h>
 
 
-Unknown1388Struct::Unknown1388Struct() :
+PacketTaskInfo::PacketTaskInfo() :  // NAME 2 builder
 	Unknown00(0),
 	Unknown04(0),
 	Unknown08(0)
@@ -16,7 +16,7 @@ Unknown1388Struct::Unknown1388Struct() :
 	Unknown10A[0] = 0;
 }
 
-Unknown1388Struct::Unknown1388Struct(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown20c) :
+PacketTaskInfo::PacketTaskInfo(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown20c) :  // NAME 2 builder [unknown00 1, unknown04 1, unknown08 1, unknown0a 1, unknown10a 1, unknown20c 1]
 	Unknown00(unknown00),
 	Unknown04(unknown04),
 	Unknown08(unknown08),
@@ -32,7 +32,7 @@ Unknown1388Struct::Unknown1388Struct(int unknown00, int unknown04, short unknown
 	}
 }
 
-Unknown1388Struct::Unknown1388Struct(const Unknown1388Struct &that)
+PacketTaskInfo::PacketTaskInfo(const PacketTaskInfo &that)  // NAME 2 builder [that 2]
 {
 	Unknown00 = that.Unknown00;
 	Unknown04 = that.Unknown04;
@@ -42,7 +42,7 @@ Unknown1388Struct::Unknown1388Struct(const Unknown1388Struct &that)
 	Unknown20C = that.Unknown20C;
 }
 
-Unknown1388Struct &Unknown1388Struct::operator=(const Unknown1388Struct &that)	// 0x8A8750	// NAME 2 builder [that 2]: the copy
+PacketTaskInfo &PacketTaskInfo::operator=(const PacketTaskInfo &that)	// 0x8A8750	// NAME 2 builder [that 2]: the copy
 {
 	Unknown00 = that.Unknown00;
 	Unknown04 = that.Unknown04;
@@ -60,7 +60,7 @@ PacketSectorInfo::PacketSectorInfo() :  // NAME 5 thunk confirmed
 }
 
 PacketSectorInfo::PacketSectorInfo(int unknown00, int unknown04, short unknown08, const char *unknown0a, const char *unknown10a, int unknown210, int unknown214) :  // NAME 5 thunk confirmed [unknown00 1, unknown04 1, unknown08 1, unknown0a 1, unknown10a 1, unknown210 1, unknown214 1]
-	Unknown1388Struct(unknown00, unknown04, unknown08, unknown0a, unknown10a, unknown214),
+	PacketTaskInfo(unknown00, unknown04, unknown08, unknown0a, unknown10a, unknown214),
 	Unknown210(unknown210),
 	Unknown214(unknown214)
 {
@@ -73,13 +73,13 @@ PacketSectorInfo::PacketSectorInfo(const PacketSectorInfo &that)  // NAME 5 thun
 
 PacketSectorInfo &PacketSectorInfo::operator=(const PacketSectorInfo &that)	// 0x8A8970	// NAME 2 builder [that 2]: the copy
 {
-	Unknown1388Struct::operator=(that);
+	PacketTaskInfo::operator=(that);
 	Unknown210 = that.Unknown210;
 	Unknown214 = that.Unknown214;
 	return(*this);
 }
 
-TaskHelloPacketClass::TaskHelloPacketClass(const Unknown1388Struct &data) :
+TaskHelloPacketClass::TaskHelloPacketClass(const PacketTaskInfo &data) :  // NAME 2 builder [data 2]
 	Data(data)
 {
 }
