@@ -3247,19 +3247,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `y2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1876` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:14` | element of the view's +0x14 list |
-| 1 | `unknown` | `app/client/html/htmlview.h:38` | untagged neutral name |
-| 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:46` | untagged neutral name |
-| 1 | `Get_Unknown138` | `app/client/html/htmlview.h:47` | untagged neutral name |
-| 1 | `x1` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `y1` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `x2` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `y2` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `x1` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `y1` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `x2` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `y2` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `Unknown138` | `app/client/html/htmlview.h:65` | untagged neutral name |
-| 1 | `Unknown13C` | `app/client/html/htmlview.h:66` | untagged neutral name |
+| 1 | `unknown` | `app/client/html/htmlview.h:43` | untagged neutral name |
+| 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:51` | untagged neutral name |
+| 1 | `Get_Unknown138` | `app/client/html/htmlview.h:52` | untagged neutral name |
+| 1 | `x1` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `y1` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `x2` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `y2` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `x1` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `y1` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `x2` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `y2` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `Unknown138` | `app/client/html/htmlview.h:71` | untagged neutral name |
+| 1 | `Unknown13C` | `app/client/html/htmlview.h:72` | untagged neutral name |
 | 1 | `ret` | `app/client/html/image/gifload.cpp:19` | reconstructed decoder word accumulator; zero initialization preserves retail BSS ordering |
 | 1 | `Unknown124` | `app/client/html/image/gifload.cpp:530` | untagged neutral name |
 | 1 | `Unknown128` | `app/client/html/image/gifload.cpp:531` | untagged neutral name |
@@ -18971,6 +18971,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Colorref` | `app/client/html/htmlview.cpp:463` | builder |
 | 2 | `str` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
 | 2 | `endp` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
+| 2 | `rowcells` | `app/client/html/htmlview.cpp:477` | builder: the blocks in one table row |
 | 2 | `tableattrs` | `app/client/html/htmlview.cpp:480` | builder |
 | 2 | `rowattrs` | `app/client/html/htmlview.cpp:481` | builder |
 | 2 | `end` | `app/client/html/htmlview.cpp:555` | builder |
@@ -19008,32 +19009,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Data` | `app/client/html/htmlview.h:16` | Add_Data appends to it and keeps it NUL-terminated |
 | 2 | `Name` | `app/client/html/htmlview.h:17` | 0x770860 compares it with its first argument |
 | 2 | `HtmlLinkStruct` | `app/client/html/htmlview.h:19` | builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data |
-| 2 | `Clear` | `app/client/html/htmlview.h:28` | Links and Blocks emptied (the blocks deleted) |
-| 2 | `Open` | `app/client/html/htmlview.h:29` | Clear, url kept, handed to the loader |
-| 2 | `Add_Data` | `app/client/html/htmlview.h:35` | appends to the link named name (made with mimetype if missing; 0x76E9D0 passes Get_Mime_Type's result); render: Layout and Render |
-| 2 | `Parse` | `app/client/html/htmlview.h:37` | lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>) |
-| 2 | `Render` | `app/client/html/htmlview.h:39` | draws every block clipped to the rectangle |
-| 2 | `Click` | `app/client/html/htmlview.h:42` | opens the 'Anchor.HREF' of the item under x, y |
-| 2 | `name` | `app/client/html/htmlview.h:44` | builder: parameter of x777420 |
-| 2 | `link` | `app/client/html/htmlview.h:44` | builder: parameter of x777420 |
-| 2 | `Find_Image` | `app/client/html/htmlview.h:45` | builder: 0x7774F0 |
-| 2 | `name` | `app/client/html/htmlview.h:45` | builder: parameter of Find_Image |
-| 2 | `image` | `app/client/html/htmlview.h:45` | builder: parameter of Find_Image |
-| 2 | `clipx` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `clipy` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `clipw` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `cliph` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `color` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `alpha` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `clipx` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `clipy` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `clipw` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `cliph` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `color` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `alpha` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `Surf` | `app/client/html/htmlview.h:56` | Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass) |
-| 2 | `Dirty` | `app/client/html/htmlview.h:61` | Update returns and clears it (a byte tested, not a bool) |
-| 2 | `Url` | `app/client/html/htmlview.h:62` | Open's strcpy; 259 bytes up to +0x130 |
+| 2 | `HitType` | `app/client/html/htmlview.h:25` | builder: values written through Hit_Test's type argument |
+| 2 | `HIT_NORMAL` | `app/client/html/htmlview.h:26` | builder: no link at the point (0x77736F and 0x7773B7) |
+| 2 | `HIT_LINK` | `app/client/html/htmlview.h:27` | builder: Anchor.HREF found (0x7773A3) |
+| 2 | `Clear` | `app/client/html/htmlview.h:33` | Links and Blocks emptied (the blocks deleted) |
+| 2 | `Open` | `app/client/html/htmlview.h:34` | Clear, url kept, handed to the loader |
+| 2 | `Add_Data` | `app/client/html/htmlview.h:40` | appends to the link named name (made with mimetype if missing; 0x76E9D0 passes Get_Mime_Type's result); render: Layout and Render |
+| 2 | `Parse` | `app/client/html/htmlview.h:42` | lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>) |
+| 2 | `Render` | `app/client/html/htmlview.h:44` | draws every block clipped to the rectangle |
+| 2 | `Click` | `app/client/html/htmlview.h:47` | opens the 'Anchor.HREF' of the item under x, y |
+| 2 | `name` | `app/client/html/htmlview.h:49` | builder: parameter of x777420 |
+| 2 | `link` | `app/client/html/htmlview.h:49` | builder: parameter of x777420 |
+| 2 | `Find_Image` | `app/client/html/htmlview.h:50` | builder: 0x7774F0 |
+| 2 | `name` | `app/client/html/htmlview.h:50` | builder: parameter of Find_Image |
+| 2 | `image` | `app/client/html/htmlview.h:50` | builder: parameter of Find_Image |
+| 2 | `clipx` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `clipy` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `clipw` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `cliph` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `color` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `alpha` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `clipx` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `clipy` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `clipw` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `cliph` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `color` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `alpha` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `Surf` | `app/client/html/htmlview.h:61` | Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass) |
+| 2 | `BlockList` | `app/client/html/htmlview.h:63` | builder: Blocks and Parse's rowcells |
+| 2 | `Dirty` | `app/client/html/htmlview.h:67` | Update returns and clears it (a byte tested, not a bool) |
+| 2 | `Url` | `app/client/html/htmlview.h:68` | Open's strcpy; 259 bytes up to +0x130 |
 | 2 | `Build_Colors` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
 | 2 | `image` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
 | 2 | `i` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
@@ -19082,22 +19087,33 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Loaded` | `app/client/html/image/image.h:50` | set by Open, cleared by Update |
 | 2 | `Path` | `app/client/html/image/image.h:51` | the directory sprintf puts before the url (size not settled: nothing after it) |
 | 2 | `Face` | `app/client/html/image/image.h:57` | compared with Get_Font's face |
+| 2 | `HtmlFontFlags` | `app/client/html/image/image.h:64` | builder: bits passed to Get_Font by Add_Text and Draw_Item |
+| 2 | `HTML_FONT_BOLD` | `app/client/html/image/image.h:65` | builder: lfWeight 700 |
+| 2 | `HTML_FONT_ITALIC` | `app/client/html/image/image.h:66` | builder: lfItalic |
+| 2 | `HTML_FONT_UNDERLINE` | `app/client/html/image/image.h:67` | builder: lfUnderline, set for Anchor.HREF in Draw_Item |
+| 2 | `HTML_FONT_STRIKEOUT` | `app/client/html/image/image.h:68` | builder: lfStrikeOut in 0x76EB70 |
 | 2 | `TagSet::Add_All` | `app/client/html/tagset.cpp:24` | builder |
 | 2 | `other` | `app/client/html/tagset.cpp:24` | builder: parameter of TagSet::Add_All |
+| 2 | `value` | `app/client/html/tagset.cpp:29` | builder: the current stack |
 | 2 | `TagSet::Set` | `app/client/html/tagset.cpp:35` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
 | 2 | `value` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
 | 2 | `length` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
+| 2 | `list` | `app/client/html/tagset.cpp:47` | builder: new stack for key |
 | 2 | `TagSet::Get` | `app/client/html/tagset.cpp:52` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:52` | builder: parameter of TagSet::Get |
+| 2 | `list` | `app/client/html/tagset.cpp:57` | builder: stack for key |
 | 2 | `TagSet::Push` | `app/client/html/tagset.cpp:66` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
 | 2 | `value` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
 | 2 | `length` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
+| 2 | `list` | `app/client/html/tagset.cpp:77` | builder: stack for key |
+| 2 | `empty` | `app/client/html/tagset.cpp:79` | builder: initial stack for a new key |
 | 2 | `TagSet::Pop` | `app/client/html/tagset.cpp:86` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
 | 2 | `value` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
 | 2 | `length` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
+| 2 | `list` | `app/client/html/tagset.cpp:99` | builder: stack for key |
 | 2 | `TagSet::Remove` | `app/client/html/tagset.cpp:123` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:123` | builder: parameter of TagSet::Remove |
 | 2 | `tagset.h` | `app/client/html/tagset.h:2` | d24: TagSet's (thunk probable), the last of client\html in retail's object order, after htmlview (D289); was unknown_htmlattrib |
@@ -19107,6 +19123,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get` | `app/client/html/tagset.h:20` | the top of the key's stack, or NULL |
 | 2 | `Push` | `app/client/html/tagset.h:21` | value added on top of the key's stack |
 | 2 | `Pop` | `app/client/html/tagset.h:22` | removes the top (or the topmost equal to value) |
+| 2 | `ValueList` | `app/client/html/tagset.h:27` | builder: the stack of values for each tag |
 | 2 | `HtmlBlockClass::HtmlBlockClass` | `app/client/html/unknown_htmlblock.cpp:7` | builder |
 | 2 | `owner` | `app/client/html/unknown_htmlblock.cpp:7` | builder: parameter of HtmlBlockClass::HtmlBlockClass |
 | 2 | `width` | `app/client/html/unknown_htmlblock.cpp:7` | builder: parameter of HtmlBlockClass::HtmlBlockClass |
@@ -32088,19 +32105,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Alpha16` | `app/client/html/htmlview.cpp:1695` | agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF |
 | 3 | `InvAlpha16` | `app/client/html/htmlview.cpp:1696` | agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first) |
 | 3 | `MimeType` | `app/client/html/htmlview.h:18` | agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte) |
-| 3 | `Update` | `app/client/html/htmlview.h:31` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
-| 3 | `Set_Surface` | `app/client/html/htmlview.h:32` | agree qwen+sonnet: Surf = surface, then Layout |
-| 3 | `Layout` | `app/client/html/htmlview.h:36` | agree qwen+sonnet: one block the surface's size for Url's link, then Parse |
-| 3 | `Add_Text` | `app/client/html/htmlview.h:38` | agree qwen+sonnet: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in') |
-| 3 | `Draw_Block` | `app/client/html/htmlview.h:40` | agree qwen+sonnet: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items |
-| 3 | `Draw_Item` | `app/client/html/htmlview.h:41` | agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image |
-| 3 | `Hit_Test` | `app/client/html/htmlview.h:43` | agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1) |
-| 3 | `Get_Title` | `app/client/html/htmlview.h:48` | agree qwen+sonnet: the first block's 'Title' attribute, else "" |
-| 3 | `Loader` | `app/client/html/htmlview.h:57` | agree qwen+sonnet: Set_Loader |
-| 3 | `Blocks` | `app/client/html/htmlview.h:58` | agree qwen+sonnet: owned (Clear deletes them) |
-| 3 | `Images` | `app/client/html/htmlview.h:60` | agree qwen+sonnet: Find_Image |
-| 3 | `ScrollX` | `app/client/html/htmlview.h:63` | agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear |
-| 3 | `ScrollY` | `app/client/html/htmlview.h:64` | agree qwen+sonnet: Render's second argument; zeroed by Clear |
+| 3 | `Update` | `app/client/html/htmlview.h:36` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
+| 3 | `Set_Surface` | `app/client/html/htmlview.h:37` | agree qwen+sonnet: Surf = surface, then Layout |
+| 3 | `Layout` | `app/client/html/htmlview.h:41` | agree qwen+sonnet: one block the surface's size for Url's link, then Parse |
+| 3 | `Add_Text` | `app/client/html/htmlview.h:43` | agree qwen+sonnet: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in') |
+| 3 | `Draw_Block` | `app/client/html/htmlview.h:45` | agree qwen+sonnet: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items |
+| 3 | `Draw_Item` | `app/client/html/htmlview.h:46` | agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image |
+| 3 | `Hit_Test` | `app/client/html/htmlview.h:48` | agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1) |
+| 3 | `Get_Title` | `app/client/html/htmlview.h:53` | agree qwen+sonnet: the first block's 'Title' attribute, else "" |
+| 3 | `Loader` | `app/client/html/htmlview.h:62` | agree qwen+sonnet: Set_Loader |
+| 3 | `Blocks` | `app/client/html/htmlview.h:64` | agree qwen+sonnet: owned (Clear deletes them) |
+| 3 | `Images` | `app/client/html/htmlview.h:66` | agree qwen+sonnet: Find_Image |
+| 3 | `ScrollX` | `app/client/html/htmlview.h:69` | agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear |
+| 3 | `ScrollY` | `app/client/html/htmlview.h:70` | agree qwen+sonnet: Render's second argument; zeroed by Clear |
 | 3 | `HtmlGifImageClass::HtmlGifImageClass` | `app/client/html/image/gifload.cpp:32` | agree qwen+sonnet |
 | 3 | `Height` | `app/client/html/image/gifload.cpp:63` | agree qwen+sonnet; was palette_bits: global color-table size exponent from the GIF descriptor |
 | 3 | `Build_Pixel` | `app/client/html/image/gifload.h:7` | agree qwen+sonnet: a pixel of surface's format (Build_Hicolor_Pixel with the surface's own shifts for 2 bytes per pixel, 0x00RRGGBB for 3 / 4); Set_Data's palette |
@@ -32131,11 +32148,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `HtmlFileLoaderClass` | `app/client/html/image/image.h:40` | agree qwen+sonnet: sprintf('%s\\%s', Path, url) and fopen 'rb' |
 | 3 | `HtmlFileLoaderClass` | `app/client/html/image/image.h:43` | agree qwen+sonnet |
 | 3 | `HtmlFontStruct` | `app/client/html/image/image.h:55` | agree qwen+sonnet: Get_Font's cache entry |
-| 3 | `Get_Font` | `app/client/html/image/image.h:64` | agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout |
+| 3 | `Get_Font` | `app/client/html/image/image.h:71` | agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout |
 | 3 | `Remove` | `app/client/html/tagset.h:23` | agree qwen+sonnet: the key and its whole stack |
 | 3 | `Clear` | `app/client/html/tagset.h:24` | agree qwen+sonnet: Dictionary::clear |
-| 3 | `Attributes` | `app/client/html/tagset.h:27` | agree qwen+sonnet; was Values: the stacks by key |
-| 3 | `Get_Mime_Type` | `app/client/html/tagset.h:30` | agree qwen+sonnet: 'image/gif' for a .gif, else 'text/html' |
+| 3 | `Attributes` | `app/client/html/tagset.h:28` | agree qwen+sonnet; was Values: the stacks by key |
+| 3 | `Get_Mime_Type` | `app/client/html/tagset.h:31` | agree qwen+sonnet: 'image/gif' for a .gif, else 'text/html' |
 | 3 | `Width` | `app/client/html/unknown_htmlblock.h:15` | agree qwen+sonnet: summed over a line for its alignment |
 | 3 | `Height` | `app/client/html/unknown_htmlblock.h:16` | agree qwen+sonnet: the line's tallest sets its height |
 | 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:18` | agree qwen+sonnet: read by Get_Font_Height in place of the block's styles |
@@ -37972,9 +37989,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x71A300` | `app/client/control_keys_manager.h:135` |
 | probable | `x71A3F0` | `app/client/control_keys_manager.h:148` |
 | probable | `x72DDA0` | `app/client/client_lego_impl.h:163` |
-| probable | `x777420` | `app/client/html/htmlview.h:44` |
-| probable | `x7777C0` | `app/client/html/htmlview.h:51` |
-| probable | `x777EC0` | `app/client/html/htmlview.h:53` |
+| probable | `x777420` | `app/client/html/htmlview.h:49` |
+| probable | `x7777C0` | `app/client/html/htmlview.h:56` |
+| probable | `x777EC0` | `app/client/html/htmlview.h:58` |
 | probable | `x783B50` | `app/client/avatar.h:166` |
 | probable | `x7B50D0` | `app/client/gutter_data.h:51` |
 | probable | `x7B5BF0` | `app/client/gutter_data.h:43` |

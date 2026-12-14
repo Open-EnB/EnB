@@ -474,7 +474,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 		start = NULL;
 	char *cptr = start;
 	int consumed = 0;
-	ArrayList<HtmlBlockClass *> rowcells;
+	BlockList rowcells;  // NAME 2 builder: the blocks in one table row
 	ArrayList<int> colwidths;
 	int column = 0;
 	TagSet tableattrs;  // NAME 2 builder
@@ -1157,9 +1157,9 @@ bool HTMLViewer::Add_Text(HtmlBlockClass *block, char *cptr_in, int maxlength, i
 	int height = block->Get_Font_Height(NULL);
 	int flags = 0;
 	if (block->Get_Style("Font.Bold") != NULL)
-		flags = 1;
+		flags = HTML_FONT_BOLD;
 	if (block->Get_Style("Font.Italic") != NULL)
-		flags |= 2;
+		flags |= HTML_FONT_ITALIC;
 	char *face = block->Get_Style("Font.Face");
 	if (face == NULL)
 		face = "Times New Roman";
@@ -1352,14 +1352,14 @@ bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx
 			char *link = block->Get_Attribute("LinkColorref");
 			if (link != NULL)
 				color = atol(link);
-			flags = 4;
+			flags = HTML_FONT_UNDERLINE;
 		}
 		SetTextColor(hdc, color);
 		SetBkMode(hdc, TRANSPARENT);
 		if (item->Attributes.Get("Font.Bold") != NULL)
-			flags |= 1;
+			flags |= HTML_FONT_BOLD;
 		if (item->Attributes.Get("Font.Italic") != NULL)
-			flags |= 2;
+			flags |= HTML_FONT_ITALIC;
 		int height = block->Get_Font_Height(item);
 		char *face = item->Attributes.Get("Font.Face");
 		if (face == NULL)
@@ -1501,15 +1501,15 @@ char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 				*index = j;
 				char *value = item->Attributes.Get("Anchor.HREF");
 				if (value != NULL) {
-					*type = 2;
+					*type = HIT_LINK;
 					return value;
 				}
-				*type = 1;
+				*type = HIT_NORMAL;
 				return NULL;
 			}
 		}
 	}
-	*type = 1;
+	*type = HIT_NORMAL;
 	*index = -1;
 	return NULL;
 }
