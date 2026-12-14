@@ -981,8 +981,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `LegoKnobClass` | `app/client/client_lego_impl.h:146` | neutral: a constructor, as its class |
 | 1 | `LegoKnobClass` | `app/client/client_lego_impl.h:147` | neutral: a destructor, as its class |
 | 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:156` | neutral (D10), the client's 'BoneMap' member |
-| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:159` | neutral: a constructor, as its class |
-| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:160` | neutral: a destructor, as its class |
+| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:161` | neutral: a constructor, as its class |
+| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:162` | neutral: a destructor, as its class |
 | 1 | `Unknown_731FA0` | `app/client/client_lego_root.cpp:22` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/client_lego_root.cpp:68` | untagged neutral name |
 | 1 | `Unknown_6FCB70` | `app/client/client_lego_root.cpp:91` | untagged neutral name |
@@ -994,7 +994,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_732690` | `app/client/client_lego_root.h:33` | neutral (D10) |
 | 1 | `client_object_events.h` | `app/client/client_object_events.h:3` | neutral header name (D10) |
 | 1 | `Value` | `app/client/client_object_events.h:29` | neutral |
-| 1 | `Unknown_B93ACC` | `app/client/co.cpp:35` | untagged neutral name |
 | 1 | `Unknown_B93AD8` | `app/client/co.cpp:36` | untagged neutral name |
 | 1 | `Unknown_B93ADC` | `app/client/co.cpp:37` | untagged neutral name |
 | 1 | `Unknown_B93AE0` | `app/client/co.cpp:38` | untagged neutral name |
@@ -14488,9 +14487,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/shared/auxdata/aux_roots_send.h:21` | neutral: parameter of HullPreviewAuxDataClass::HullPreviewAuxDataClass |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_roots_send.h:22` | untagged neutral name |
 | 1 | `aux_roots_ship.h` | `app/shared/auxdata/aux_roots_ship.h:12` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `Unknown2390` | `app/shared/auxdata/aux_roots_ship.h:166` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2394` | `app/shared/auxdata/aux_roots_ship.h:167` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2398` | `app/shared/auxdata/aux_roots_ship.h:168` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2390` | `app/shared/auxdata/aux_roots_ship.h:173` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2394` | `app/shared/auxdata/aux_roots_ship.h:174` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2398` | `app/shared/auxdata/aux_roots_ship.h:175` | neutral (D10): a member, not a field of the tree |
 | 1 | `aux_roots_skill.h` | `app/shared/auxdata/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_types.h` | `app/shared/auxdata/aux_roots_types.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `Unknown_Hex_String` | `app/shared/auxdata/aux_roots_types.h:30` | untagged neutral name |
@@ -16009,11 +16008,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/wwudp/cordmgr.h:161` | neutral: parameter of Process_ACK2_Packet |
 | 1 | `unknown` | `app/wwudp/cordmgr.h:172` | neutral: parameter of Process_Go_Away_Packet |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:114` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:134` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:273` | builder |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:372` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:373` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:376` | builder |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:408` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:409` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:429` | builder |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:454` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:455` | builder |
 | 2 | `ambientsoundmanager.h` | `app/audio/ambientsoundmanager.h:5` | ambientsoundmanager.cpp is the client's; header name assumed |
@@ -16032,20 +16034,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MinDelay` | `app/audio/ambientsoundmanager.h:61` | as RandomSoundsStruct's |
 | 2 | `MaxDelay` | `app/audio/ambientsoundmanager.h:62` | as RandomSoundsStruct's |
 | 2 | `NextTime` | `app/audio/ambientsoundmanager.h:63` | as RandomSoundsStruct's |
-| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:70` | what it does |
-| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:71` | what it does |
-| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:72` | what it does |
-| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:73` | what it does |
-| 2 | `time` | `app/audio/ambientsoundmanager.h:75` | builder: parameter of Update |
-| 2 | `tm` | `app/audio/ambientsoundmanager.h:75` | builder: parameter of Update |
-| 2 | `Update` | `app/audio/ambientsoundmanager.h:76` | what it does |
-| 2 | `Update_Playing_Sounds` | `app/audio/ambientsoundmanager.h:77` | what it does |
-| 2 | `Set_Pending_Channel` | `app/audio/ambientsoundmanager.h:78` | what it does |
-| 2 | `Stop_Sounds` | `app/audio/ambientsoundmanager.h:79` | what it does |
-| 2 | `RandomSounds` | `app/audio/ambientsoundmanager.h:83` | builder |
-| 2 | `LoopingSounds3D` | `app/audio/ambientsoundmanager.h:84` | as LoopingSounds, attached to a model |
-| 2 | `RandomSounds3D` | `app/audio/ambientsoundmanager.h:85` | as RandomSounds, attached to a model |
-| 2 | `ChannelPending` | `app/audio/ambientsoundmanager.h:88` | what it does |
+| 2 | `RandomSoundsType` | `app/audio/ambientsoundmanager.h:66` | builder: RandomSounds and its iterators |
+| 2 | `RandomSounds3DType` | `app/audio/ambientsoundmanager.h:67` | builder: RandomSounds3D and its iterators |
+| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:73` | what it does |
+| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:74` | what it does |
+| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:75` | what it does |
+| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:76` | what it does |
+| 2 | `time` | `app/audio/ambientsoundmanager.h:78` | builder: parameter of Update |
+| 2 | `tm` | `app/audio/ambientsoundmanager.h:78` | builder: parameter of Update |
+| 2 | `Update` | `app/audio/ambientsoundmanager.h:79` | what it does |
+| 2 | `Update_Playing_Sounds` | `app/audio/ambientsoundmanager.h:80` | what it does |
+| 2 | `Set_Pending_Channel` | `app/audio/ambientsoundmanager.h:81` | what it does |
+| 2 | `Stop_Sounds` | `app/audio/ambientsoundmanager.h:82` | what it does |
+| 2 | `RandomSounds` | `app/audio/ambientsoundmanager.h:86` | builder |
+| 2 | `LoopingSounds3D` | `app/audio/ambientsoundmanager.h:87` | as LoopingSounds, attached to a model |
+| 2 | `RandomSounds3D` | `app/audio/ambientsoundmanager.h:88` | builder: as RandomSounds, attached to a model |
+| 2 | `ChannelPending` | `app/audio/ambientsoundmanager.h:91` | what it does |
 | 2 | `bridgesounds.h` | `app/audio/bridgesounds.h:5` | bridgesounds.cpp is the client's; header name assumed |
 | 2 | `BridgeSoundManagerClass` | `app/audio/bridgesounds.h:12` | d24: class-from-file (D24) for audio/bridgesounds.cpp (P-L18-2) |
 | 2 | `Play_Sounds` | `app/audio/bridgesounds.h:18` | function name assumed |
@@ -16922,6 +16926,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bone` | `app/client/client_lego_impl.cpp:717` | builder |
 | 2 | `child_object` | `app/client/client_lego_impl.cpp:720` | builder |
 | 2 | `bone_index` | `app/client/client_lego_impl.cpp:748` | builder |
+| 2 | `it` | `app/client/client_lego_impl.cpp:824` | builder: entry for the given bone |
 | 2 | `client_lego_impl.h` | `app/client/client_lego_impl.h:21` | d24: header name assumed from the client's client_lego_impl.cpp |
 | 2 | `Get_Scale` | `app/client/client_lego_impl.h:45` | what it returns |
 | 2 | `Set_Scale` | `app/client/client_lego_impl.h:46` | what it does |
@@ -16956,9 +16961,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bone_name` | `app/client/client_lego_impl.h:146` | builder: parameter of LegoKnobClass |
 | 2 | `bone_index` | `app/client/client_lego_impl.h:146` | builder: parameter of LegoKnobClass |
 | 2 | `Get_Bone_Index` | `app/client/client_lego_impl.h:149` | builder: what it returns |
-| 2 | `asset_id` | `app/client/client_lego_impl.h:159` | builder: parameter of LegoBoneMapClass |
-| 2 | `bone_name` | `app/client/client_lego_impl.h:161` | builder: parameter of x72DDA0 |
-| 2 | `Radius` | `app/client/client_lego_impl.h:164` | what it holds |
+| 2 | `KnobMapType` | `app/client/client_lego_impl.h:159` | builder: Knobs and the iterator in Find_Knob |
+| 2 | `asset_id` | `app/client/client_lego_impl.h:161` | builder: parameter of LegoBoneMapClass |
+| 2 | `bone_name` | `app/client/client_lego_impl.h:163` | builder: parameter of x72DDA0 |
+| 2 | `Radius` | `app/client/client_lego_impl.h:166` | what it holds |
 | 2 | `legos` | `app/client/client_lego_root.cpp:70` | builder: holds detached legos |
 | 2 | `attachment` | `app/client/client_lego_root.cpp:109` | builder |
 | 2 | `old_id` | `app/client/client_lego_root.cpp:132` | builder |
@@ -16972,6 +16978,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
+| 2 | `DAMAGE_POOL_SPOT` | `app/client/co.cpp:23` | builder: DamageSpot at index 0 in 0x6FD310 |
+| 2 | `DAMAGE_POOL_LINE` | `app/client/co.cpp:24` | builder: DamageLine at index 1 |
+| 2 | `DAMAGE_POOL_BLOTCH` | `app/client/co.cpp:25` | builder: DamageBlotch at index 2 |
+| 2 | `DamagePoolSizes` | `app/client/co.cpp:33` | builder; was Unknown_B93ACC: the three sizes at 0xB93ACC |
 | 2 | `Attach_To_Bone` | `app/client/co.cpp:208` | builder: hangs the object on the model's named bone |
 | 2 | `model` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
 | 2 | `object` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
@@ -17006,8 +17016,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/co.cpp:1622` | builder |
 | 2 | `aux` | `app/client/co.cpp:1683` | builder: a light's aux root (CREATE type 8) |
 | 2 | `light` | `app/client/co.cpp:1684` | builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart) |
-| 2 | `co.cpp` | `app/client/co.cpp:1732` | builder: the FAIL_IF's name |
 | 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
+| 2 | `spot_changed` | `app/client/co.cpp:1797` | builder: one flag per decal slot |
+| 2 | `line_changed` | `app/client/co.cpp:1798` | builder: one flag per decal slot |
+| 2 | `blotch_changed` | `app/client/co.cpp:1799` | builder: one flag per decal slot |
 | 2 | `arrays` | `app/client/co.cpp:1800` | builder |
 | 2 | `for` | `app/client/co.cpp:1807` | builder |
 | 2 | `for` | `app/client/co.cpp:1817` | builder |
@@ -17019,6 +17031,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `points` | `app/client/co.cpp:2148` | builder: parameter of points |
 | 2 | `max` | `app/client/co.cpp:2150` | builder: the maximum hit points field |
 | 2 | `max` | `app/client/co.cpp:2150` | builder: parameter of max |
+| 2 | `quadrant` | `app/client/co.cpp:2157` | builder: damage fraction in each quadrant |
+| 2 | `i` | `app/client/co.cpp:2163` | builder: quadrant |
+| 2 | `i` | `app/client/co.cpp:2167` | builder: quadrant |
+| 2 | `level` | `app/client/co.cpp:2173` | builder: damage level in each quadrant |
+| 2 | `i` | `app/client/co.cpp:2174` | builder: quadrant |
+| 2 | `j` | `app/client/co.cpp:2202` | builder: quadrant |
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: the four quadrants' damage levels |
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: parameter of levels |
 | 2 | `for` | `app/client/co.cpp:2217` | builder |
@@ -27498,14 +27516,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/aux_item.h:64` | builder: parameter of DeltaEquipItemClass::DeltaEquipItemClass |
 | 2 | `DeltaLegoClass::DeltaLegoClass` | `app/shared/auxdata/aux_lego.h:23` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
 | 2 | `name` | `app/shared/auxdata/aux_lego.h:23` | builder: parameter of DeltaLegoClass::DeltaLegoClass |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:28` | builder: parameter of ItemSubcategoryData |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:49` | builder: parameter of ItemCategoryData |
-| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:66` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
-| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:70` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:70` | builder: parameter of DeltaPrimaryCategoryClass |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:81` | builder: parameter of KnownFormulaData |
-| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:93` | builder: parameter of ManufacturingLabAuxData |
-| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:145` | builder: parameter of ManufacturingLabAuxData::ManufacturingLabAuxData |
+| 2 | `NUM_MFG_CATEGORY_CHILDREN` | `app/shared/auxdata/aux_manu.h:23` | builder: Categories and Subcategories each have five entries |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:30` | builder: parameter of ItemSubcategoryData |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:51` | builder: parameter of ItemCategoryData |
+| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:68` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
+| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:72` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:72` | builder: parameter of DeltaPrimaryCategoryClass |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:83` | builder: parameter of KnownFormulaData |
+| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:95` | builder: parameter of ManufacturingLabAuxData |
+| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:147` | builder: parameter of ManufacturingLabAuxData::ManufacturingLabAuxData |
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:24` | builder: parameter of DeltaMissionStage::DeltaMissionStage |
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:35` | builder: parameter of DeltaMission::DeltaMission |
 | 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/shared/auxdata/aux_player.h:29` | d24: the class's (its declaration's tag) |
@@ -27550,13 +27569,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/aux_roots_mission.h:33` | builder: parameter of DeltaMission |
 | 2 | `HullPreviewAuxDataClass::HullPreviewAuxDataClass` | `app/shared/auxdata/aux_roots_send.h:21` | d24: the class's (its declaration's tag) |
 | 2 | `name` | `app/shared/auxdata/aux_roots_ship.h:50` | builder: parameter of DeltaStatsContainer |
-| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:114` | builder: parameter of ShipAuxDataClass |
-| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:115` | builder |
-| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:115` | builder: parameter of Add_Child |
-| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:116` | builder |
-| 2 | `narrow` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: parameter of Add_Child |
-| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: parameter of Add_Child |
-| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:188` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
+| 2 | `NUM_DAMAGE_QUADRANTS` | `app/shared/auxdata/aux_roots_ship.h:115` | builder: VisibleQuadrantDamagePercent in Ship and Hulk |
+| 2 | `NUM_DAMAGE_SPOTS` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: DamageSpot and the first decal pool |
+| 2 | `NUM_DAMAGE_LINES` | `app/shared/auxdata/aux_roots_ship.h:117` | builder: DamageLine and the second pool |
+| 2 | `NUM_DAMAGE_BLOTCHES` | `app/shared/auxdata/aux_roots_ship.h:118` | builder: DamageBlotch and the third pool |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:121` | builder: parameter of ShipAuxDataClass |
+| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:122` | builder |
+| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:122` | builder: parameter of Add_Child |
+| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:123` | builder |
+| 2 | `narrow` | `app/shared/auxdata/aux_roots_ship.h:123` | builder: parameter of Add_Child |
+| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:123` | builder: parameter of Add_Child |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:195` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:72` | builder: the pairs' type-name overload |
@@ -27568,8 +27591,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaShakeContainer::DeltaShakeContainer` | `app/shared/auxdata/aux_shake.h:36` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
 | 2 | `name` | `app/shared/auxdata/aux_shake.h:36` | builder: parameter of DeltaShakeContainer::DeltaShakeContainer |
 | 2 | `DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:21` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
-| 2 | `DeltaShipInvClass::DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:40` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/shared/auxdata/aux_shipinv.h:40` | builder: parameter of DeltaShipInvClass::DeltaShipInvClass |
+| 2 | `NUM_CARGO_SLOTS` | `app/shared/auxdata/aux_shipinv.h:26` | builder: Cargo in Ship.Inventory and Hulk |
+| 2 | `NUM_EQUIPMENT_SLOTS` | `app/shared/auxdata/aux_shipinv.h:27` | builder: Equipped in both, also Ammo, Mounts and MountBoneNames |
+| 2 | `DeltaShipInvClass::DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:45` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_shipinv.h:45` | builder: parameter of DeltaShipInvClass::DeltaShipInvClass |
 | 2 | `name` | `app/shared/auxdata/aux_skill.h:24` | builder: parameter of DeltaSkill::DeltaSkill |
 | 2 | `name` | `app/shared/auxdata/aux_skill.h:45` | builder: parameter of DeltaSkillAbility::DeltaSkillAbility |
 | 2 | `DeltaRPGContainer::DeltaRPGContainer` | `app/shared/auxdata/aux_skill.h:66` | net7: the class's (its declaration's tag) |
@@ -28281,40 +28306,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/shared/enbassetmgr.cpp:644` | builder: parameter of ENBAssetManager::Remove_Textures |
 | 2 | `count` | `app/shared/enbassetmgr.cpp:692` | builder |
 | 2 | `proto` | `app/shared/enbassetmgr.cpp:694` | builder |
-| 2 | `name` | `app/shared/enbassetmgr.h:25` | builder: parameter of Create_Render_Obj |
-| 2 | `scale` | `app/shared/enbassetmgr.h:25` | builder: parameter of Create_Render_Obj |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:25` | builder: parameter of Create_Render_Obj |
-| 2 | `vmat` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
-| 2 | `color` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
-| 2 | `count` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
-| 2 | `texture` | `app/shared/enbassetmgr.h:34` | builder: parameter of Recolor_Texture_One_Time |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:34` | builder: parameter of Recolor_Texture_One_Time |
-| 2 | `Get_Texture` | `app/shared/enbassetmgr.h:35` | builder: what it does; the thunk order misses with this signature (Recolor_Texture / Get_Texture, with and without mip): the name or the last parameter is not the client's |
-| 2 | `name` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
-| 2 | `mip` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
-| 2 | `name` | `app/shared/enbassetmgr.h:36` | builder: parameter of NULL |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:36` | builder: parameter of NULL |
-| 2 | `Recolor_Texture` | `app/shared/enbassetmgr.h:37` | builder; was Unknown_48CAF0: EA's WW3DAssetManager member with this job; the thunk order: in the slot's wide window only |
-| 2 | `texture` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Texture |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Texture |
-| 2 | `robj` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_Mesh |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_Mesh |
-| 2 | `robj` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_HLOD |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_HLOD |
-| 2 | `robj` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_ParticleEmitter |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_ParticleEmitter |
-| 2 | `robj` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Sphere |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Sphere |
-| 2 | `robj` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Ring |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Ring |
-| 2 | `robj` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
-| 2 | `textures` | `app/shared/enbassetmgr.h:44` | builder: parameter of public: |
-| 2 | `count` | `app/shared/enbassetmgr.h:44` | builder: parameter of public: |
-| 2 | `AssetManager` | `app/shared/enbassetmgr.h:46` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
+| 2 | `name` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
+| 2 | `scale` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
+| 2 | `vmat` | `app/shared/enbassetmgr.h:31` | builder: parameter of Recolor_Vertex_Material |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:31` | builder: parameter of Recolor_Vertex_Material |
+| 2 | `color` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertices |
+| 2 | `count` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertices |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertices |
+| 2 | `texture` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Texture_One_Time |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Texture_One_Time |
+| 2 | `Get_Texture` | `app/shared/enbassetmgr.h:34` | builder: what it does; the thunk order misses with this signature (Recolor_Texture / Get_Texture, with and without mip): the name or the last parameter is not the client's |
+| 2 | `name` | `app/shared/enbassetmgr.h:34` | builder: parameter of Get_Texture |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:34` | builder: parameter of Get_Texture |
+| 2 | `mip` | `app/shared/enbassetmgr.h:34` | builder: parameter of Get_Texture |
+| 2 | `name` | `app/shared/enbassetmgr.h:35` | builder: parameter of NULL |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:35` | builder: parameter of NULL |
+| 2 | `Recolor_Texture` | `app/shared/enbassetmgr.h:36` | builder; was Unknown_48CAF0: EA's WW3DAssetManager member with this job; the thunk order: in the slot's wide window only |
+| 2 | `texture` | `app/shared/enbassetmgr.h:36` | builder: parameter of Recolor_Texture |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:36` | builder: parameter of Recolor_Texture |
+| 2 | `robj` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Mesh |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Mesh |
+| 2 | `robj` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_HLOD |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_HLOD |
+| 2 | `robj` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_ParticleEmitter |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_ParticleEmitter |
+| 2 | `robj` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_Sphere |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_Sphere |
+| 2 | `robj` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Ring |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Ring |
+| 2 | `robj` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Asset |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Asset |
+| 2 | `textures` | `app/shared/enbassetmgr.h:43` | builder: parameter of public: |
+| 2 | `count` | `app/shared/enbassetmgr.h:43` | builder: parameter of public: |
+| 2 | `AssetManager` | `app/shared/enbassetmgr.h:45` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `Subjects` | `app/shared/event.cpp:9` | builder |
 | 2 | `Listeners` | `app/shared/event.cpp:14` | builder |
 | 2 | `EventListenerClass::EventListenerClass` | `app/shared/event.cpp:22` | builder |
@@ -30842,7 +30867,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RoundTripRound` | `app/wwudp/unknown_85bf30.cpp:112` | builder: 0xBB1DB8 |
 | 3 | `MinPan` | `app/audio/ambientsoundmanager.h:35` | agree qwen+sonnet: the ini's MinPan%d |
 | 3 | `MaxPan` | `app/audio/ambientsoundmanager.h:36` | agree qwen+sonnet: the ini's MaxPan%d |
-| 3 | `PlayingSounds` | `app/audio/ambientsoundmanager.h:81` | agree qwen+sonnet: what it holds |
+| 3 | `PlayingSounds` | `app/audio/ambientsoundmanager.h:84` | agree qwen+sonnet: what it holds |
 | 3 | `Load_Section` | `app/audio/bridgesounds.h:22` | agree qwen+sonnet: function name assumed |
 | 3 | `m_FadeOutTime` | `app/audio/bridgesounds.h:24` | agree qwen+sonnet; was m_fade_out: from bridgesounds.ini "FadeOut" |
 | 3 | `m_DefaultMinDelay` | `app/audio/bridgesounds.h:25` | agree qwen+sonnet; was m_min_delay: from bridgesounds.ini "DefaultMinDelay" |
@@ -31250,7 +31275,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Scale` | `app/client/client_lego_impl.h:132` | agree qwen+sonnet: what Set_Scale sets |
 | 3 | `BoneName` | `app/client/client_lego_impl.h:151` | agree qwen+sonnet: what it holds |
 | 3 | `BoneIndex` | `app/client/client_lego_impl.h:152` | agree qwen+sonnet: what it holds |
-| 3 | `Knobs` | `app/client/client_lego_impl.h:163` | agree qwen+sonnet: what it holds |
+| 3 | `Knobs` | `app/client/client_lego_impl.h:165` | agree qwen+sonnet: what it holds |
 | 3 | `ClientLegoRootClass` | `app/client/client_lego_root.h:24` | agree qwen+sonnet: by convention (D24) from the client's client_lego_root.cpp |
 | 3 | `x731FA0` | `app/client/client_lego_root.h:27` | agree qwen+sonnet |
 | 3 | `Update_Attachment` | `app/client/client_lego_root.h:35` | agree qwen+sonnet: what it does |
@@ -36144,7 +36169,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `callback` | `app/shared/dynamic_obj.h:77` | agree qwen+sonnet: as PxWrapper's |
 | 3 | `value` | `app/shared/dynamic_obj.h:83` | agree qwen+sonnet: as PxWrapper's |
 | 3 | `Remove_Plt_Meshes` | `app/shared/enbassetmgr.cpp:30` | agree qwen+sonnet; was Unknown_48E620: neutral (D10) |
-| 3 | `robj` | `app/shared/enbassetmgr.h:28` | agree qwen+sonnet: its profile string |
+| 3 | `robj` | `app/shared/enbassetmgr.h:27` | agree qwen+sonnet: its profile string |
 | 3 | `EventListenerData` | `app/shared/event.cpp:7` | agree qwen+sonnet; was ListenerData: the heap block behind EventListenerClass::Data (assert "Data->Subjects.size() != 0") |
 | 3 | `EventSubjectData` | `app/shared/event.cpp:12` | agree qwen+sonnet; was SubjectData: the heap block behind EventSubjectClass::Data (assert "find_result == Data->Listeners.end()") |
 | 3 | `EventListenerClass::Remove_Subject` | `app/shared/event.cpp:75` | agree qwen+sonnet |
@@ -37065,7 +37090,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
 | probable | `Create_Narrator` | `app/client/charview.h:134` |
-| probable | `Create_Render_Obj` | `app/shared/enbassetmgr.h:25` |
+| probable | `Create_Render_Obj` | `app/shared/enbassetmgr.h:24` |
 | probable | `Create_Shortcut_Gadget` | `app/client/ui_scut_gadgets.h:45` |
 | probable | `Create_Windows` | `app/client/ui_chat_window.h:56` |
 | probable | `Deactivate_Render_State` | `app/shared/rs_track.h:291` |
@@ -37408,7 +37433,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `MenuInterfaceClass` | `app/client/unknown_5b7ab0.h:19` |
 | probable | `MenuInterfaceClass::MenuInterfaceClass` | `app/client/unknown_5b7ab0.cpp:10` |
 | probable | `NLPClass::Init` | `app/client/nlp.cpp:204` |
-| probable | `NULL` | `app/shared/enbassetmgr.h:36` |
+| probable | `NULL` | `app/shared/enbassetmgr.h:35` |
 | probable | `NavigationListClass::Encode` | `app/common/unknown_navlist.cpp:53` |
 | probable | `Next` | `app/common/chartemplate.h:41` |
 | probable | `Next_Target` | `app/client/targeting.h:29` |
@@ -37499,15 +37524,15 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Read_At` | `app/shared/auxdata/linearbu.h:29` |
 | probable | `Read_Data` | `app/common/galaxy_map.h:293` |
 | probable | `Receive_Packet` | `app/common/connect.h:175` |
-| probable | `Recolor_Asset` | `app/shared/enbassetmgr.h:43` |
-| probable | `Recolor_HLOD` | `app/shared/enbassetmgr.h:39` |
-| probable | `Recolor_Mesh` | `app/shared/enbassetmgr.h:38` |
-| probable | `Recolor_ParticleEmitter` | `app/shared/enbassetmgr.h:40` |
-| probable | `Recolor_Ring` | `app/shared/enbassetmgr.h:42` |
-| probable | `Recolor_Sphere` | `app/shared/enbassetmgr.h:41` |
-| probable | `Recolor_Texture_One_Time` | `app/shared/enbassetmgr.h:34` |
-| probable | `Recolor_Vertex_Material` | `app/shared/enbassetmgr.h:32` |
-| probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:33` |
+| probable | `Recolor_Asset` | `app/shared/enbassetmgr.h:42` |
+| probable | `Recolor_HLOD` | `app/shared/enbassetmgr.h:38` |
+| probable | `Recolor_Mesh` | `app/shared/enbassetmgr.h:37` |
+| probable | `Recolor_ParticleEmitter` | `app/shared/enbassetmgr.h:39` |
+| probable | `Recolor_Ring` | `app/shared/enbassetmgr.h:41` |
+| probable | `Recolor_Sphere` | `app/shared/enbassetmgr.h:40` |
+| probable | `Recolor_Texture_One_Time` | `app/shared/enbassetmgr.h:33` |
+| probable | `Recolor_Vertex_Material` | `app/shared/enbassetmgr.h:31` |
+| probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:32` |
 | probable | `Refresh` | `app/client/gd_slider.h:40` |
 | probable | `RegistrationInterface::Strip_Dashes` | `app/client/ui_registration.cpp:2565` |
 | probable | `Remove` | `app/client/dynamic_window_class.h:47` |
@@ -37733,7 +37758,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Turn_Right` | `app/client/avatar.h:180` |
 | probable | `TutorialManagerClass::Set_Tutorial` | `app/client/tutorial_manager.cpp:186` |
 | probable | `UDPConnectionClass::Send` | `app/common/udpconn.cpp:360` |
-| probable | `Update` | `app/audio/ambientsoundmanager.h:75` |
+| probable | `Update` | `app/audio/ambientsoundmanager.h:78` |
 | probable | `Update` | `app/client/postate.h:58` |
 | probable | `Update` | `app/client/postate.h:103` |
 | probable | `Update` | `app/client/postate.h:164` |
@@ -37870,7 +37895,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `public:` | `app/client/ui_registration.h:216` |
 | probable | `public:` | `app/client/ui_registration.h:229` |
 | probable | `public:` | `app/common/udpconn.h:72` |
-| probable | `public:` | `app/shared/enbassetmgr.h:44` |
+| probable | `public:` | `app/shared/enbassetmgr.h:43` |
 | probable | `public:` | `app/shared/landdmap.h:33` |
 | probable | `public:` | `app/shared/referral.h:25` |
 | probable | `public:` | `app/shared/safe_ptr.h:18` |
@@ -37946,7 +37971,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
 | probable | `x71A300` | `app/client/control_keys_manager.h:135` |
 | probable | `x71A3F0` | `app/client/control_keys_manager.h:148` |
-| probable | `x72DDA0` | `app/client/client_lego_impl.h:161` |
+| probable | `x72DDA0` | `app/client/client_lego_impl.h:163` |
 | probable | `x777420` | `app/client/html/htmlview.h:44` |
 | probable | `x7777C0` | `app/client/html/htmlview.h:51` |
 | probable | `x777EC0` | `app/client/html/htmlview.h:53` |

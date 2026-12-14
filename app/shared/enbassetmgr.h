@@ -5,7 +5,6 @@
 
 #include "assetmgr.h"
 
-class MeshClass;
 class VertexMaterialClass;
 class Vector3;
 

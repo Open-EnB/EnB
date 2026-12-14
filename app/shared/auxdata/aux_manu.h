@@ -20,6 +20,8 @@
 #include "auxdata.h"	// a root: AuxDataClass
 #include "aux_roots_item.h"
 
+enum { NUM_MFG_CATEGORY_CHILDREN = 5 };	// NAME 2 builder: Categories and Subcategories each have five entries
+
 // vtable 0xB01BE8 (e.g. ManufacturingLab.PrimaryCategories.N.Categories.N.Subcategories.N)
 // NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 net7: Net-7 AuxSubCategory confirmed by structure (Net-7 Construct 3 = ours; AuxSubCategories holds SubCategory[5]; C# fields = ours (same names, same order)); C# ItemSubcategoryEntry
 class ItemSubcategoryData : public DeltaContainer
@@ -50,7 +52,7 @@ public:
 		DeltaContainer(name),
 		Name("Name", ""),
 		ID("ID", -1),
-		Subcategories("Subcategories", 5)
+		Subcategories("Subcategories", NUM_MFG_CATEGORY_CHILDREN)
 	{
 		Add_Child(&Name);
 		Add_Child(&Subcategories);
@@ -122,7 +124,7 @@ inline
 DeltaPrimaryCategoryClass::DeltaPrimaryCategoryClass(const char *name) :
 	DeltaContainer(name),
 	Name("Name", ""),
-	Categories("Categories", 5)
+	Categories("Categories", NUM_MFG_CATEGORY_CHILDREN)
 {
 	Add_Child(&Name);
 	Add_Child(&Categories);
