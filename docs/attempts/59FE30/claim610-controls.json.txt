@@ -1,0 +1,210 @@
+{
+  "base": "2183966c398ddb92dd107fbd94c61fe74f7f3352",
+  "address": "0x59fe30",
+  "file": "app/client/ui_inv.cpp",
+  "base_sha256": "4210830acf3fe6338801c22941cc81140df4a714242fc29387218e052345c9dc",
+  "counts": {
+    "launches": 62,
+    "successful": 62,
+    "failed": 0,
+    "distinct_sources": 54,
+    "compiled_changed_forms": 50,
+    "unchanged": 2,
+    "repeat_source": 8,
+    "format_or_comment": 3,
+    "code_groups": 21,
+    "raw_groups": 21,
+    "masked_groups": 21,
+    "passive_recompilations": 5,
+    "exact_body_token_forms": 8,
+    "corroborating_compiles": 0
+  },
+  "method": "Apply each selected patch separately against the base with git apply --whitespace=nowarn. Compile with the normal app VC6 SP4 configuration and compare with explain.py. Raw rows count instruction differences and masked rows ignore stack offsets. Counts cover all private target trials, including duplicate compiles. Changed forms exclude format, comments and source repeats. Passive observations, other consumer tests and full builds are separate.",
+  "findings": [
+    "Claim #610. Workflow 3.1.2 register weight and variable splitting applied inside the inlined Try_Drop (0x5A06C0). In passive traces, with widened event flags and the original drop test the allocator gives the gadget priority 23 and the event 22. The separate mouse result on the drop path changes the gadget score to 22. The event gets EBP, slot keeps EDI, and the right-button test uses the event home slot. The frame drops from 0x18 to 0x14. Try_Drop itself keeps its complete match.",
+    "Bit 12 is Up in KernelEventClass. Using the bit field directly leaves four raw rows. The existing InterfaceClass::Get_Client read of ShipID is necessary on this packet expression. Both receiver spellings work. Leaving both as direct Client reads gives ten raw differences. The stock use of the ship ID and the second, post-constructor read of Client are preserved.",
+    "VC6 SP4 matches 161 instructions over 492 bytes with 20 relocation operands, five virtual calls and one unwind state. The other 81 matches and their 430 references are unchanged."
+  ],
+  "inputs": {
+    "master": {
+      "source_sha": "e1cc0e23fe757eb1e2b7f2f3202f7613b499bd326b0fc2f90749f044137fa48c",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "4210830acf3fe6338801c22941cc81140df4a714242fc29387218e052345c9dc"
+      },
+      "patch": "",
+      "object_sha256": "13291797188936cbd00cd5713a052714e8e0c909bae66fcfc001c9bc66930c77",
+      "token_sha256": "504ba383f177c7b2285f380c924b7a57a9c8cda28a72e125283845fa537d1786",
+      "input_sha256": "2456e2b1d8577866c46b1bf2a1090d72d17cfb367f5322cc81d0d27f65e0d708",
+      "raw_rows": 28,
+      "masked_rows": 17,
+      "code_sha256": "698ce1c1241f1e9dbc9b78d2ee2b1bf8833ead74dfefef88a12455bc601dd06b",
+      "raw_sha256": "87469e3e7e397f3b21d70e61676c9c00fbffaa970740198d24f84aa2c9e7223c",
+      "masked_sha256": "31fd5df5dbd629598edcb3951219f377416b207042fb516c9c9c5f678a761c21",
+      "frame": "0x18",
+      "instructions": 160,
+      "kind": "baseline"
+    },
+    "a-wide": {
+      "source_sha": "1172d0bddd6d7fe455804c53ef9f44b6c067fc526c61361954aad2f4c5f238d6",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "36086df824becf85150b3062c74c00c6d808bc1273dafe46e790d7fdb42b10c9"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -470,7 +470,7 @@\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tunsigned flags = event->Flags; bool down = flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n \tif (down && button && SlotDrag->State != 2) {\n",
+      "object_sha256": "9d12c3de8d815025f980ce4d4c471e28478ee3f2cdb8aff96b7e00ddc44a6812",
+      "token_sha256": "365496fb128a6ce4ab7c778d4cd400396822d72921a75630d7b4f962e847898b",
+      "input_sha256": "df7f53caafb27bfd0a9a9db5fb32ed601fa645e45546dd500474e5d5478337fe",
+      "raw_rows": 32,
+      "masked_rows": 22,
+      "code_sha256": "0777c44ad3a5c0a9ad6e7fe6be59496acc7d3b5714adb9d22bc504c3ce7426a4",
+      "raw_sha256": "22b971bbd1b61782790f4497502f26ab47e8f32d9b2bb51d01caca4ad700d358",
+      "masked_sha256": "e5c0acfb3a3321e644ef35602ced5c07185d6541fe47e1a089c7514bff87764f",
+      "frame": "0x18",
+      "instructions": 161,
+      "kind": "changed"
+    },
+    "control-onlymouse": {
+      "source_sha": "b519c1fc5457667db1bad83e5054e896d12974145974ff5bb99ec9d8aca5d8ad",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "4196655d183f23c62e03ed45742650e499fd0c450ab0dbe6814b8057ed421ef0"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -675,10 +675,10 @@\n // 0x5A06C0\n void InventoryInterface::Try_Drop(SlotDataGadget *gadget)\n {\n-\tif (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {\n-\t\tSlotDrag->Cancel();\n-\t}\n-}\n+if (AllowDrag && !Is_Busy()) { LoginUnknown18Class *mouse = View->Unknown_44(); if (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) SlotDrag->Cancel(); }\n+}\n+\n+\n \n \n \n",
+      "object_sha256": "4a9b78d86726b25d69da3508be7b4b3af6bfc521d637eb77089c1b4b342d92e9",
+      "token_sha256": "ce959fd22e94b897510d62aa6243c0f09a7dd1b614f13792db09cfd1ba0ef20c",
+      "input_sha256": "2722ed0c742476bed7efb44cfe04d6ac6d8c63b2bb180af7177518b42ae6a169",
+      "raw_rows": 11,
+      "masked_rows": 10,
+      "code_sha256": "f0adadbef291fec0be3f4643359c50272a43bb16d9f4a774169b9a3d8d0c23a2",
+      "raw_sha256": "eb0141a43d5ac163f96ec45bfee39758aba50ea7213268339a9a024055447d74",
+      "masked_sha256": "cc956f56deae28dca1cae5b47c0bdbc89b2a6c2cc8dcb04508ccac10960d4211",
+      "frame": "0x14",
+      "instructions": 160,
+      "kind": "changed"
+    },
+    "audit-flags": {
+      "source_sha": "8b7555a50c4cfc909d373ce131296d7c9e5c3787d25b0d011d1f32ca39df4a41",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "79d6b2ed5d56e95c668b22fb9d27acd582f39524a40d13fdd1babf84dba6942a"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -466,14 +466,14 @@\n \n \n \n-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)\n+\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tbool up = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n-\tif (down && button && SlotDrag->State != 2) {\n+\tif (up && button && SlotDrag->State != 2) {\n \t\tswitch (SlotDrag->Unknown1C) {\n \t\t\tcase 0:\n \t\t\tcase 2:\n@@ -484,13 +484,14 @@\n \tif (mask & GadgetClass::WHEEL) {\n \t\tSlotDataGadget *gadget = slot_gadget;\t// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'\n \t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n-\t\tif (down) {\n-\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\t// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries\n+\t\tif (up) {\n+\t\t\tunsigned game_id = Get_Client()->ShipID;\t// NAME 2 builder: the ship ID for the use packet\n+\t\t\tGet_Client()->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));\n \t\t}\n \t\treturn(true);\n \t}\n \tif (DropTractors) {\n-\t\tif (!down) return(true);\n+\t\tif (!up) return(true);\n \t\tif (slot < 0) return(true);\n \t\tif (Is_Busy()) {\n \t\t\tClient->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, \"Unable to tractor.  Dialog open.\", 0);\n@@ -500,15 +501,14 @@\n \t\tInvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);\n \t\treturn(true);\n \t}\n-\tif (down) {\n+\tif (up) {\n \t\tTry_Drop(slot_gadget);\n-\n-\n \t} else {\n \t\tUnknown_5A05B0(slot_gadget, event, button);\n \t}\n \treturn(false);\n }\n+\n \n \n \n@@ -675,13 +675,13 @@\n // 0x5A06C0\n void InventoryInterface::Try_Drop(SlotDataGadget *gadget)\n {\n-\tif (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {\n-\t\tSlotDrag->Cancel();\n-\t}\n-}\n-\n-\n-\n+\tif (AllowDrag && !Is_Busy()) {\n+\t\tLoginUnknown18Class *mouse = View->Unknown_44();\t// NAME 2 builder: the view's software mouse\n+\t\tif (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) {\n+\t\t\tSlotDrag->Cancel();\n+\t\t}\n+\t}\n+}\n \n \n \n",
+      "object_sha256": "00e1e6e6824447d8150cd9e931ee998f224b558ca54a75779fd6e6e31cfd155e",
+      "token_sha256": "3afa1b57b899245ba961b3119585ba39def0f5907afc99e361aa104af3e56ec2",
+      "input_sha256": "ada004048ccc6495ec68cf21ccc0e690faa81b538b79f23a95669d328d15ac79",
+      "raw_rows": 4,
+      "masked_rows": 3,
+      "code_sha256": "dc1a17a466a552fc50baad96676369fea762035b80c2207197608e3277fe2a65",
+      "raw_sha256": "517d059efe7b917fcceec82024b142db1cfee00d77f6c1d8c4d85aba050e7c1b",
+      "masked_sha256": "3c14856131601d8c9f6060baacd26edeb57d9df4c1f9c6406721b05ca34bb000",
+      "frame": "0x14",
+      "instructions": 160,
+      "kind": "changed"
+    },
+    "audit-mouse": {
+      "source_sha": "b89ca15693c7825428b722f1bebb64b054f37b78474adc2333f174a0d00f9e78",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "0e0380c8f71019d4e9817272ad83581aab9b0d80ff4d46d88b231ad6a55abaf2"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -466,17 +466,17 @@\n \n \n \n-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)\n+\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tunsigned flags = event->Flags;\t// NAME 2 builder: the event flags at +0x02\n+\tbool up = flags >> 12 & 1;\t// NAME 2 builder: bit 12, KernelEventClass::Up\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n-\tif (down && button && SlotDrag->State != 2) {\n+\tif (up && button && SlotDrag->State != 2) {\n \t\tswitch (SlotDrag->Unknown1C) {\n-\t\t\tcase 0:\n-\t\t\tcase 2:\n+\t\t\tcase 0: case 2:\n \t\t\t\tSlotDrag->Cancel();\n \t\t\t\treturn(SlotDataInterface::Unknown_98(slot_gadget, event, mask));\n \t\t}\n@@ -484,13 +484,14 @@\n \tif (mask & GadgetClass::WHEEL) {\n \t\tSlotDataGadget *gadget = slot_gadget;\t// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'\n \t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n-\t\tif (down) {\n-\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\t// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries\n+\t\tif (up) {\n+\t\t\tunsigned game_id = Get_Client()->ShipID;\t// NAME 2 builder: the ship ID for the use packet\n+\t\t\tGet_Client()->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));\n \t\t}\n \t\treturn(true);\n \t}\n \tif (DropTractors) {\n-\t\tif (!down) return(true);\n+\t\tif (!up) return(true);\n \t\tif (slot < 0) return(true);\n \t\tif (Is_Busy()) {\n \t\t\tClient->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, \"Unable to tractor.  Dialog open.\", 0);\n@@ -500,15 +501,14 @@\n \t\tInvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);\n \t\treturn(true);\n \t}\n-\tif (down) {\n+\tif (up) {\n \t\tTry_Drop(slot_gadget);\n-\n-\n \t} else {\n \t\tUnknown_5A05B0(slot_gadget, event, button);\n \t}\n \treturn(false);\n }\n+\n \n \n \n",
+      "object_sha256": "31721029f90e68b7904755d2d159ecff667101b1e9f1808877c17e87dee4454d",
+      "token_sha256": "e01a719d82acd041d6c244c6deb2f40a81e40fc87e4861764b9140b6ded0d2bd",
+      "input_sha256": "097c4df920f58d128e210b639ee9dc671a2b04640d076532d53f2061d7827384",
+      "raw_rows": 32,
+      "masked_rows": 22,
+      "code_sha256": "0777c44ad3a5c0a9ad6e7fe6be59496acc7d3b5714adb9d22bc504c3ce7426a4",
+      "raw_sha256": "22b971bbd1b61782790f4497502f26ab47e8f32d9b2bb51d01caca4ad700d358",
+      "masked_sha256": "e5c0acfb3a3321e644ef35602ced5c07185d6541fe47e1a089c7514bff87764f",
+      "frame": "0x18",
+      "instructions": 161,
+      "kind": "changed"
+    },
+    "audit-client": {
+      "source_sha": "74122245ea16ef8c791c69972903e4805e8e1fd37838f8a180e59c356a0076f1",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "01723f472ee8b5e4e861d2c53c7c250134239dd3f8dc73143f96b590363376ea"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -466,17 +466,17 @@\n \n \n \n-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)\n+\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tunsigned flags = event->Flags;\t// NAME 2 builder: the event flags at +0x02\n+\tbool up = flags >> 12 & 1;\t// NAME 2 builder: bit 12, KernelEventClass::Up\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n-\tif (down && button && SlotDrag->State != 2) {\n+\tif (up && button && SlotDrag->State != 2) {\n \t\tswitch (SlotDrag->Unknown1C) {\n-\t\t\tcase 0:\n-\t\t\tcase 2:\n+\t\t\tcase 0: case 2:\n \t\t\t\tSlotDrag->Cancel();\n \t\t\t\treturn(SlotDataInterface::Unknown_98(slot_gadget, event, mask));\n \t\t}\n@@ -484,13 +484,14 @@\n \tif (mask & GadgetClass::WHEEL) {\n \t\tSlotDataGadget *gadget = slot_gadget;\t// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'\n \t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n-\t\tif (down) {\n-\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\t// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries\n+\t\tif (up) {\n+\t\t\tunsigned game_id = Client->ShipID;\t// NAME 2 builder: the ship ID for the use packet\n+\t\t\tClient->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));\n \t\t}\n \t\treturn(true);\n \t}\n \tif (DropTractors) {\n-\t\tif (!down) return(true);\n+\t\tif (!up) return(true);\n \t\tif (slot < 0) return(true);\n \t\tif (Is_Busy()) {\n \t\t\tClient->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, \"Unable to tractor.  Dialog open.\", 0);\n@@ -500,15 +501,14 @@\n \t\tInvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);\n \t\treturn(true);\n \t}\n-\tif (down) {\n+\tif (up) {\n \t\tTry_Drop(slot_gadget);\n-\n-\n \t} else {\n \t\tUnknown_5A05B0(slot_gadget, event, button);\n \t}\n \treturn(false);\n }\n+\n \n \n \n@@ -675,13 +675,13 @@\n // 0x5A06C0\n void InventoryInterface::Try_Drop(SlotDataGadget *gadget)\n {\n-\tif (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {\n-\t\tSlotDrag->Cancel();\n-\t}\n-}\n-\n-\n-\n+\tif (AllowDrag && !Is_Busy()) {\n+\t\tLoginUnknown18Class *mouse = View->Unknown_44();\t// NAME 2 builder: the view's software mouse\n+\t\tif (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) {\n+\t\t\tSlotDrag->Cancel();\n+\t\t}\n+\t}\n+}\n \n \n \n",
+      "object_sha256": "a1a308f5b5ea3d11b525909d33629b5d9944e877c16836790a6d6d3e14c9f288",
+      "token_sha256": "0c45ad2d01c32ae5144931bab494fa76d4de1a0393cd104810c708c21cdafedb",
+      "input_sha256": "99cf17a306d727a635dbc6148b0682fe7b8b94f94c9d06b744121367d535837b",
+      "raw_rows": 10,
+      "masked_rows": 10,
+      "code_sha256": "28e1d1d33205c00c92e48de1c88d48049e1f296037e5ec88e01c62c0e1f652e7",
+      "raw_sha256": "02fa9b90a0799378395ac894dcaee048c10e79dd66fbf5f290fadb032f1d13ca",
+      "masked_sha256": "84990d21a4e9312ae178d69ea94ca46cd3c0a7ad14ecb55c0cfe25044a17154c",
+      "frame": "0x14",
+      "instructions": 161,
+      "kind": "repeat source"
+    },
+    "audit-ship": {
+      "source_sha": "a3e72e5a574dff219905600bd94c50e54feed9ac7135f5f65f19857920cd23aa",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "75d30ec40d2af3d0060874fb2b1f7f5e1bb515806217657e6b841da611c3231e"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -466,17 +466,17 @@\n \n \n \n-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)\n+\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tunsigned flags = event->Flags;\t// NAME 2 builder: the event flags at +0x02\n+\tbool up = flags >> 12 & 1;\t// NAME 2 builder: bit 12, KernelEventClass::Up\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n-\tif (down && button && SlotDrag->State != 2) {\n+\tif (up && button && SlotDrag->State != 2) {\n \t\tswitch (SlotDrag->Unknown1C) {\n-\t\t\tcase 0:\n-\t\t\tcase 2:\n+\t\t\tcase 0: case 2:\n \t\t\t\tSlotDrag->Cancel();\n \t\t\t\treturn(SlotDataInterface::Unknown_98(slot_gadget, event, mask));\n \t\t}\n@@ -484,13 +484,14 @@\n \tif (mask & GadgetClass::WHEEL) {\n \t\tSlotDataGadget *gadget = slot_gadget;\t// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'\n \t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n-\t\tif (down) {\n-\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\t// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries\n+\t\tif (up) {\n+\t\t\tunsigned game_id = Get_Client()->ShipID;\t// NAME 2 builder: the ship ID for the use packet\n+\t\t\tClient->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));\n \t\t}\n \t\treturn(true);\n \t}\n \tif (DropTractors) {\n-\t\tif (!down) return(true);\n+\t\tif (!up) return(true);\n \t\tif (slot < 0) return(true);\n \t\tif (Is_Busy()) {\n \t\t\tClient->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, \"Unable to tractor.  Dialog open.\", 0);\n@@ -500,15 +501,14 @@\n \t\tInvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);\n \t\treturn(true);\n \t}\n-\tif (down) {\n+\tif (up) {\n \t\tTry_Drop(slot_gadget);\n-\n-\n \t} else {\n \t\tUnknown_5A05B0(slot_gadget, event, button);\n \t}\n \treturn(false);\n }\n+\n \n \n \n@@ -675,13 +675,13 @@\n // 0x5A06C0\n void InventoryInterface::Try_Drop(SlotDataGadget *gadget)\n {\n-\tif (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {\n-\t\tSlotDrag->Cancel();\n-\t}\n-}\n-\n-\n-\n+\tif (AllowDrag && !Is_Busy()) {\n+\t\tLoginUnknown18Class *mouse = View->Unknown_44();\t// NAME 2 builder: the view's software mouse\n+\t\tif (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) {\n+\t\t\tSlotDrag->Cancel();\n+\t\t}\n+\t}\n+}\n \n \n \n",
+      "object_sha256": "bf55f27e9768c42face82c890660971d6d232c6741278b40b45425ad17a75dc3",
+      "token_sha256": "fd9e90bf57a0fece11f8b49e9db3d9bb3ad89ac289db68d98ee2f9903c6d69a4",
+      "input_sha256": "68b1cb2e0ba87c78e73d2c2fc431621ebc0ffaa853acb805b73b3f74d56cb418",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "925e279caa6967f025eee91077e4535a995478cf62431d642fa66f17fb7ceb61",
+      "raw_sha256": "b7d715826ee43c38de747f31ec578e9144e50d34ecddfa9df81aea3fbc7b02a5",
+      "masked_sha256": "85dd2c15ea4e3f6d3ea85db81c6b100be0ac0e2ac499a136df5181c87341ac56",
+      "frame": "0x14",
+      "instructions": 161,
+      "kind": "repeat source"
+    },
+    "audit-receiver": {
+      "source_sha": "89c6db72722d6e0d2f0d040788e36423e7c217d9e60c6df62686bdd473d1b26d",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "c6b06fa8e96b55b4168dc87ba283f9365b49254892dc7f6785a9d7bd2b9ceacb"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -466,17 +466,17 @@\n \n \n \n-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)\n+\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tunsigned flags = event->Flags;\t// NAME 2 builder: the event flags at +0x02\n+\tbool up = flags >> 12 & 1;\t// NAME 2 builder: bit 12, KernelEventClass::Up\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n-\tif (down && button && SlotDrag->State != 2) {\n+\tif (up && button && SlotDrag->State != 2) {\n \t\tswitch (SlotDrag->Unknown1C) {\n-\t\t\tcase 0:\n-\t\t\tcase 2:\n+\t\t\tcase 0: case 2:\n \t\t\t\tSlotDrag->Cancel();\n \t\t\t\treturn(SlotDataInterface::Unknown_98(slot_gadget, event, mask));\n \t\t}\n@@ -484,13 +484,14 @@\n \tif (mask & GadgetClass::WHEEL) {\n \t\tSlotDataGadget *gadget = slot_gadget;\t// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'\n \t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n-\t\tif (down) {\n-\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\t// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries\n+\t\tif (up) {\n+\t\t\tunsigned game_id = Client->ShipID;\t// NAME 2 builder: the ship ID for the use packet\n+\t\t\tGet_Client()->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));\n \t\t}\n \t\treturn(true);\n \t}\n \tif (DropTractors) {\n-\t\tif (!down) return(true);\n+\t\tif (!up) return(true);\n \t\tif (slot < 0) return(true);\n \t\tif (Is_Busy()) {\n \t\t\tClient->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, \"Unable to tractor.  Dialog open.\", 0);\n@@ -500,15 +501,14 @@\n \t\tInvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);\n \t\treturn(true);\n \t}\n-\tif (down) {\n+\tif (up) {\n \t\tTry_Drop(slot_gadget);\n-\n-\n \t} else {\n \t\tUnknown_5A05B0(slot_gadget, event, button);\n \t}\n \treturn(false);\n }\n+\n \n \n \n@@ -675,13 +675,13 @@\n // 0x5A06C0\n void InventoryInterface::Try_Drop(SlotDataGadget *gadget)\n {\n-\tif (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {\n-\t\tSlotDrag->Cancel();\n-\t}\n-}\n-\n-\n-\n+\tif (AllowDrag && !Is_Busy()) {\n+\t\tLoginUnknown18Class *mouse = View->Unknown_44();\t// NAME 2 builder: the view's software mouse\n+\t\tif (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) {\n+\t\t\tSlotDrag->Cancel();\n+\t\t}\n+\t}\n+}\n \n \n \n",
+      "object_sha256": "fbd83c6532024d07a5b7d4d420f5971744d95b552ba75126408e20fc838222f7",
+      "token_sha256": "b69a3f6dadd0fee20e32d61297c54b87650759da352a08b9db9cbc30cb123920",
+      "input_sha256": "485d06cfe14376f9bf724912bdf412fae3ef355842dbc2faa4af86c774a3a0a4",
+      "raw_rows": 10,
+      "masked_rows": 10,
+      "code_sha256": "28e1d1d33205c00c92e48de1c88d48049e1f296037e5ec88e01c62c0e1f652e7",
+      "raw_sha256": "02fa9b90a0799378395ac894dcaee048c10e79dd66fbf5f290fadb032f1d13ca",
+      "masked_sha256": "84990d21a4e9312ae178d69ea94ca46cd3c0a7ad14ecb55c0cfe25044a17154c",
+      "frame": "0x14",
+      "instructions": 161,
+      "kind": "repeat source"
+    },
+    "audit-oldsend": {
+      "source_sha": "0caf6e4396e238707e0a46918b5f97ee3711576599085f56d1d780a3ff522f07",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "0fbc51f0517b9637f8cdfbc178adb74a6d20b17605a140cc3f335cf9f6a6d0b3"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -466,17 +466,17 @@\n \n \n \n-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)\n+\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tunsigned flags = event->Flags;\t// NAME 2 builder: the event flags at +0x02\n+\tbool up = flags >> 12 & 1;\t// NAME 2 builder: bit 12, KernelEventClass::Up\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n-\tif (down && button && SlotDrag->State != 2) {\n+\tif (up && button && SlotDrag->State != 2) {\n \t\tswitch (SlotDrag->Unknown1C) {\n-\t\t\tcase 0:\n-\t\t\tcase 2:\n+\t\t\tcase 0: case 2:\n \t\t\t\tSlotDrag->Cancel();\n \t\t\t\treturn(SlotDataInterface::Unknown_98(slot_gadget, event, mask));\n \t\t}\n@@ -484,13 +484,13 @@\n \tif (mask & GadgetClass::WHEEL) {\n \t\tSlotDataGadget *gadget = slot_gadget;\t// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'\n \t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n-\t\tif (down) {\n-\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\t// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries\n+\t\tif (up) {\n+\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\n \t\t}\n \t\treturn(true);\n \t}\n \tif (DropTractors) {\n-\t\tif (!down) return(true);\n+\t\tif (!up) return(true);\n \t\tif (slot < 0) return(true);\n \t\tif (Is_Busy()) {\n \t\t\tClient->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, \"Unable to tractor.  Dialog open.\", 0);\n@@ -500,15 +500,15 @@\n \t\tInvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);\n \t\treturn(true);\n \t}\n-\tif (down) {\n+\tif (up) {\n \t\tTry_Drop(slot_gadget);\n-\n-\n \t} else {\n \t\tUnknown_5A05B0(slot_gadget, event, button);\n \t}\n \treturn(false);\n }\n+\n+\n \n \n \n@@ -675,13 +675,13 @@\n // 0x5A06C0\n void InventoryInterface::Try_Drop(SlotDataGadget *gadget)\n {\n-\tif (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {\n-\t\tSlotDrag->Cancel();\n-\t}\n-}\n-\n-\n-\n+\tif (AllowDrag && !Is_Busy()) {\n+\t\tLoginUnknown18Class *mouse = View->Unknown_44();\t// NAME 2 builder: the view's software mouse\n+\t\tif (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) {\n+\t\t\tSlotDrag->Cancel();\n+\t\t}\n+\t}\n+}\n \n \n \n",
+      "object_sha256": "fba6bc03033089267789e138349794adff3d842b3e5bba0daef34c14060fe40c",
+      "token_sha256": "3f121117a65be334ca18d4c78d21bd9a7d205b339834311a468a17245e6a6d13",
+      "input_sha256": "95a8a96cbbe9d3107ef9bf68a63c434d8a2e872e031b8b9f79a46b09b4653503",
+      "raw_rows": 7,
+      "masked_rows": 7,
+      "code_sha256": "ce9b52f93bdf11a8aec4a70bbfb75705401787babfb2e48f443546ecc026d0d6",
+      "raw_sha256": "20d7797f98414ccefb7f0a1501a4842c6ac91218ce5a5e9179dc919af73b8ee8",
+      "masked_sha256": "177dee894cb724b6db3198692ff421c7afd33026d8df1fd5e5d263a661c02169",
+      "frame": "0x14",
+      "instructions": 161,
+      "kind": "changed"
+    },
+    "audit-repeat": {
+      "source_sha": "c52917a6d199f35ade6ce4d77385c85193917029815a3d9ca2d90cdcc74ba9ee",
+      "file_sha256": {
+        "app/client/ui_inv.cpp": "6fe2e9c14ed5834022fea10cf3c338d5f4adbdc4525aa8968e6508d3d24a2ec4"
+      },
+      "patch": "--- a/app/client/ui_inv.cpp\n+++ b/app/client/ui_inv.cpp\n@@ -466,17 +466,17 @@\n \n \n \n-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)\n+\n // 0x59FE30\n bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral\n {\n-\tbool down = event->Flags >> 12 & 1;\t// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)\n+\tunsigned flags = event->Flags;\t// NAME 2 builder: the event flags at +0x02\n+\tbool up = flags >> 12 & 1;\t// NAME 2 builder: bit 12, KernelEventClass::Up\n \tbool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)\n \tint slot = slot_gadget->Get_Slot();\n-\tif (down && button && SlotDrag->State != 2) {\n+\tif (up && button && SlotDrag->State != 2) {\n \t\tswitch (SlotDrag->Unknown1C) {\n-\t\t\tcase 0:\n-\t\t\tcase 2:\n+\t\t\tcase 0: case 2:\n \t\t\t\tSlotDrag->Cancel();\n \t\t\t\treturn(SlotDataInterface::Unknown_98(slot_gadget, event, mask));\n \t\t}\n@@ -484,13 +484,14 @@\n \tif (mask & GadgetClass::WHEEL) {\n \t\tSlotDataGadget *gadget = slot_gadget;\t// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'\n \t\tFAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);\n-\t\tif (down) {\n-\t\t\tunsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));\t// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries\n+\t\tif (up) {\n+\t\t\tunsigned game_id = Get_Client()->ShipID;\t// NAME 2 builder: the ship ID for the use packet\n+\t\t\tGet_Client()->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));\n \t\t}\n \t\treturn(true);\n \t}\n \tif (DropTractors) {\n-\t\tif (!down) return(true);\n+\t\tif (!up) return(true);\n \t\tif (slot < 0) return(true);\n \t\tif (Is_Busy()) {\n \t\t\tClient->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, \"Unable to tractor.  Dialog open.\", 0);\n@@ -500,15 +501,14 @@\n \t\tInvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);\n \t\treturn(true);\n \t}\n-\tif (down) {\n+\tif (up) {\n \t\tTry_Drop(slot_gadget);\n-\n-\n \t} else {\n \t\tUnknown_5A05B0(slot_gadget, event, button);\n \t}\n \treturn(false);\n }\n+\n \n \n \n@@ -675,13 +675,13 @@\n // 0x5A06C0\n void InventoryInterface::Try_Drop(SlotDataGadget *gadget)\n {\n-\tif (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {\n-\t\tSlotDrag->Cancel();\n-\t}\n-}\n-\n-\n-\n+\tif (AllowDrag && !Is_Busy()) {\n+\t\tLoginUnknown18Class *mouse = View->Unknown_44();\t// NAME 2 builder: the view's software mouse\n+\t\tif (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) {\n+\t\t\tSlotDrag->Cancel();\n+\t\t}\n+\t}\n+}\n \n \n \n",
+      "object_sha256": "cb4f75dd449921495c6cd5e92d12a438a8406fc8cf4bd6a1c9427598d68aacff",
+      "token_sha256": "2679659cfe9b961b4dcab560e24a447a7333947e40a4668f06cd158cc57326da",
+      "input_sha256": "ab85895229961f878b44196fcf22cc99ff3b17de622d14db9c46c9bc7112e06d",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "925e279caa6967f025eee91077e4535a995478cf62431d642fa66f17fb7ceb61",
+      "raw_sha256": "b7d715826ee43c38de747f31ec578e9144e50d34ecddfa9df81aea3fbc7b02a5",
+      "masked_sha256": "85dd2c15ea4e3f6d3ea85db81c6b100be0ac0e2ac499a136df5181c87341ac56",
+      "frame": "0x14",
+      "instructions": 161,
+      "kind": "repeat source"
+    }
+  }
+}

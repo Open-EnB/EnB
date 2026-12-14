@@ -1,0 +1,146 @@
+{
+  "base": "2183966c398ddb92dd107fbd94c61fe74f7f3352",
+  "address": "0x50b360",
+  "file": "app/client/mainview.cpp",
+  "base_sha256": "477bcb2be43048ded994d20395ce54b9d6d96c3c3092cb38ebe35f464e6b163e",
+  "counts": {
+    "launches": 40,
+    "successful": 40,
+    "failed": 0,
+    "distinct_sources": 35,
+    "compiled_changed_forms": 30,
+    "unchanged": 2,
+    "repeat_source": 5,
+    "format_or_comment": 4,
+    "code_groups": 6,
+    "raw_groups": 6,
+    "masked_groups": 6,
+    "passive_recompilations": 8,
+    "exact_body_token_forms": 3,
+    "corroborating_compiles": 17
+  },
+  "method": "Apply each selected patch separately against the base with git apply --whitespace=nowarn. Compile with the normal app VC6 SP4 configuration and compare with explain.py. Raw rows count instruction differences and masked rows ignore stack offsets. Counts cover all private target trials, including duplicate compiles. Changed forms exclude format, comments and source repeats. Passive observations, other consumer tests and full builds are separate.",
+  "findings": [
+    "Claim #610. Workflow 3.1.2 scheduler boundaries. Passive compiler traces locate the store dependency boundary at +0x74 with the separate fog scalars, and +0x6C when initialized as a Vector2. The paired settings at +0x1A8 and +0x1AC come from SEAFOGNEAR and SEAFOGFAR in 0x5137F0 and feed the same Set_Fog_Range. This changes all three array-constructor pushes. With no getter two register rows remain.",
+    "The client loads task+0x78 into EDI for CameraEffects at 0x50B5B6. UIClientViewClass loads the same client at 0x65B842. The inline task getter gives the pushed value a separate live range. Declaring it without using it leaves both register rows, and the getter without the fog pair leaves eight scheduling differences. With both edits there are no differing rows.",
+    "The accessor spelling is inferred. No standalone task getter was found. In separate scratch tests, the getter at 0x65B842 preserved all 42 uiview matches. Seven task reads, including Render at 0x766F37 and 0x766F47, Shutdown at 0x766FA1 and the Send_Packet receiver at 0x766B3D, also preserved all 44 tsk_game matches. The Connect receiver at 0x766AFB did not. Neither consumer file is modified.",
+    "VC6 SP4 matches the 640-byte constructor, 23 relocation operands and all seven unwind states. All 137 earlier matches in mainview keep their code and references. The generated local label referenced at 0x51333C changes number but still targets 0x512EB3."
+  ],
+  "inputs": {
+    "master": {
+      "source_sha": "14c55af4359b1aada75ba6099c558721c25344d5452c49f8167a407678295528",
+      "file_sha256": {
+        "app/client/mainview.cpp": "477bcb2be43048ded994d20395ce54b9d6d96c3c3092cb38ebe35f464e6b163e"
+      },
+      "patch": "",
+      "object_sha256": "106f42223807df8336774e941085c7dc165c7c4607cda1a2a802dff83c87c8f7",
+      "token_sha256": "efced1cbb1436c311bb962ebec205385a1b21200ec2c3d39b657090078f0cbb6",
+      "input_sha256": "69add87c5719bf51c8aeee602cf6df441ded5aaa0e7e2bd7ecde30114b8e48be",
+      "raw_rows": 10,
+      "masked_rows": 10,
+      "code_sha256": "a9f2e0a3971e0f285ad1f1dc6b18b625eb0d94290458040eb80ccacce979d844",
+      "raw_sha256": "d91ad6854734306ecac29ecf305287bb40a39fcd1c5256b18a0235951b8502b3",
+      "masked_sha256": "5c9c1849cc6a5025530c103b853b0cbb028f0e0a6136e102812c6e8dc8cdfe3f",
+      "frame": null,
+      "instructions": 142,
+      "kind": "repeat source"
+    },
+    "ctrl-fog": {
+      "source_sha": "c332e10e6c641a1d0d18385e3ba2fc249902141f2f7b5319829d4adb19ec727a",
+      "file_sha256": {
+        "app/client/mainview.cpp": "22ebcf7a5db39970b52cebc38fcfae3406002be63e14a20d58ea608138a82872",
+        "app/client/sclient_views.h": "6d0467a013366609468c5392de2765b052f9e0798cacb47a38b7bdf41871007e"
+      },
+      "patch": "--- a/app/client/sclient_views.h\n+++ b/app/client/sclient_views.h\n@@ -633,8 +633,8 @@\n \tbool Unknown168;\t\t\t\t\t\t\t\t\t// +0x168\n \tVector3 Unknown16C;\t\t\t\t\t\t\t\t\t// +0x16C (0x50CF70 hands it to 0x510D40)\n \tLandLightingStruct Lighting;\t\t\t\t\t\t// +0x178..+0x1A4 (the constructor 0x50B360 stores its defaults; Update 0x50F1B0 fills it for LandClass::Update_Lightmap_*)  // NAME 2: what it holds\n-\tfloat SeaFogNear;\t\t\t\t\t\t\t\t\t// +0x1A8 0x5137F0: land%04d.ini [GENERAL] SEAFOGNEAR (100)  // NAME 2: its ini key\n-\tfloat SeaFogFar;\t\t\t\t\t\t\t\t\t// +0x1AC SEAFOGFAR (3000)  // NAME 2: its ini key\n+\tVector2 SeaFogRange;\t\t\t\t\t\t\t// +0x1A8, +0x1AC  // NAME 2 builder: 0x5137F0 reads SEAFOGNEAR and SEAFOGFAR into X and Y for Set_Fog_Range\n+\n \tVector3 SeaColor;\t\t\t\t\t\t\t\t\t// +0x1B0 SEACOLORR / G / B (1, 1, 1)  // NAME 2: its ini keys\n \tVector3 Wind;\t\t\t\t\t\t\t\t\t\t// +0x1BC 0x513B90: gas%04d.ini [GENERAL] WINDX / Y / Z (0) times 3600  // NAME 2: its ini keys\n \tunsigned Sector;\t\t\t\t\t\t\t\t// +0x1C8 (0x513700 keeps its sector here; 0x50C2D0 returns it)\t// NAME 3 agree qwen+sonnet; was Unknown1C8\n--- a/app/client/mainview.cpp\n+++ b/app/client/mainview.cpp\n@@ -154,7 +154,7 @@\n \n \n \n-// NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n+// 0x50B360\n MainViewClass::MainViewClass(ClientTaskClass *ctask) :\n \tUIClientViewClass(ctask, 0),\n \tGraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),\n@@ -165,7 +165,7 @@\n \tUnknown168(false), Unknown16C(0.0f, 0.0f, 0.0f),\n \tLighting(),\n \n-\tSeaFogNear(0), SeaFogFar(0), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),\n+\tSeaFogRange(0.0f, 0.0f), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),\n \tCpit(NULL), Unknown1D4(NULL), Group(NULL), BackInterface(NULL), Unknown1E0(NULL), Unknown1E4(NULL), ProfileIterator(NULL)\n {\n \t// (the members above are the client's order: 0x50B360 stores them before the table)\n@@ -976,7 +976,7 @@\n \t\t\tUnknown110->Set_Fog_Color(Unknown16C);\n \t\t\tScene->Set_Fog_Enable(true);\n \t\t\tif (under) {\n-\t\t\t\tScene->Set_Fog_Range(SeaFogNear, SeaFogFar);\n+\t\t\t\tScene->Set_Fog_Range(SeaFogRange.X, SeaFogRange.Y);\n \t\t\t} else {\n \t\t\t\tScene->Set_Fog_Range(Get_Client()->FogNear, Get_Client()->FogFar);\n \t\t\t}\n@@ -1983,8 +1983,8 @@\n \tFAIL_IF(NULL==Land) {return;}\n \tScene->Add_Render_Object(Land);\n \tINIClass ini(filename);\n-\tSeaFogNear = ini.Get_Float(\"GENERAL\", \"SEAFOGNEAR\", 100.0f);\n-\tSeaFogFar = ini.Get_Float(\"GENERAL\", \"SEAFOGFAR\", 3000.0f);\n+\tSeaFogRange.X = ini.Get_Float(\"GENERAL\", \"SEAFOGNEAR\", 100.0f);\n+\tSeaFogRange.Y = ini.Get_Float(\"GENERAL\", \"SEAFOGFAR\", 3000.0f);\n \tSeaColor.X = ini.Get_Float(\"GENERAL\", \"SEACOLORR\", 1.0f);\n \tSeaColor.Y = ini.Get_Float(\"GENERAL\", \"SEACOLORG\", 1.0f);\n \tSeaColor.Z = ini.Get_Float(\"GENERAL\", \"SEACOLORB\", 1.0f);\n",
+      "object_sha256": "696c8ec552f802a4a5177cf73ec0e917540f279630dcbb3bdc5fee332d6e4f7a",
+      "token_sha256": "af9386a0641377f6f0d48fbd873b54a6e2713dfc667cb87bf52cfd653862b98b",
+      "input_sha256": "f7fd2eab8cbbe05e13a1a5c3d235956e368e343283536d92bba02f7066ef2814",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "1453720350383070be37a94b6d2d62638e00cefadcb76613408d3a08e733673e",
+      "raw_sha256": "c441a1e28a7b5d69336fa8f03276f6bce425051c30200251584af50242d4ba54",
+      "masked_sha256": "72697baad89311a0cf3d3815b216ca14bea62ef85a69b0440a4fbf2b3832eabb",
+      "frame": null,
+      "instructions": 142,
+      "kind": "format or comment"
+    },
+    "ctrl-get": {
+      "source_sha": "b49e7fbd2b4416a724f97da9300bef571ad6d6089ff69774241b5ddd7b5d5f80",
+      "file_sha256": {
+        "app/client/mainview.cpp": "f391b69b8e4553b799ef228c621985819bdaa919551f50d2efa9eaad0a9e9a1f",
+        "app/client/tasks/tsk_game.h": "ad4dc790412c86161d30128d65bff60a5efaf734dec63393dddb0ad897308cf1"
+      },
+      "patch": "--- a/app/client/tasks/tsk_game.h\n+++ b/app/client/tasks/tsk_game.h\n@@ -46,8 +46,8 @@\n \tvirtual void Render();\t\t\t\t\t\t\t\t// +0x3C 0x766F10\n \tvirtual bool Shutdown();\t\t\t\t\t\t\t// +0x40 0x766F80\n \tvirtual bool Should_Delete() { return true; }\t// +0x44 0x766170\t// NAME 5 thunk confirmed; was Delete_On_Remove\n-\n \tbool Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address);\t// 0x766350 (the assert 'kernel && ticket')  // NAME 1 neutral [Init 1, login_key 1, address 1, kernel 2, ticket 2]: what they are\n+\tinline SpaceClientClass *Get_Client();\t\t\t\t\t\t// NAME 2 builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47)\n \tvoid Join();\t\t\t\t\t\t\t\t\t\t// 0x7667F0 (MODE_JOIN)  // NAME 3 agree qwen+sonnet: what it does\n \tprivate: void Connect_To_Master(); public:\t\t\t\t\t\t\t\t// 0x7668E0 ('Connecting to master server....')  // NAME 5 thunk probable; was Connect_Master\n \tvoid Wait_For_Redirect();\t\t\t\t\t\t\t// 0x7669F0 (MODE_WAIT_FOR_REDIRECT)  // NAME 3 agree qwen+sonnet: what it does\n--- a/app/client/mainview.cpp\n+++ b/app/client/mainview.cpp\n@@ -152,9 +152,9 @@\n \n \n \n-\n-\n-// NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n+inline SpaceClientClass *ClientTaskClass::Get_Client() { return(Client); }\n+\n+// 0x50B360\n MainViewClass::MainViewClass(ClientTaskClass *ctask) :\n \tUIClientViewClass(ctask, 0),\n \tGraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),\n@@ -174,7 +174,7 @@\n \t// (0x50B360 sets the table after the members)\n \t// (line 176 next)\n \tG_ASSERT(ctask);\n-\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n+\tCameraEffects = new CameraEffectsClass(this, ctask->Get_Client());\n }\n \n MainViewClass::~MainViewClass()\n",
+      "object_sha256": "198d76f7a65f3945199245de67a294533169547a28e924b848608ecb20f78060",
+      "token_sha256": "32465e13a9ed5b035f42b94e02aaf3f1bc9ccd342d2848d8ba6ba227cafce89b",
+      "input_sha256": "b063f42f2a707486f48b6af09248e0114494159886e00837ddbd4b0c96d4b7fc",
+      "raw_rows": 8,
+      "masked_rows": 8,
+      "code_sha256": "eb04ebd69a5f1248411a1dfa0e18add39abd4622baf2af275258ba1549193b99",
+      "raw_sha256": "1f99630724436b7864a91697cd423834c19eb7885153f5bc22939c46c36c6d11",
+      "masked_sha256": "967b02fc7a03903f663c3a2a6533da369a7061330e1216fee5fcbd54821d3b4f",
+      "frame": null,
+      "instructions": 142,
+      "kind": "format or comment"
+    },
+    "ctrl-onlydecl": {
+      "source_sha": "f0589ea1f8a2775af00c735fd02a6edb1070bb57a9424c3bbbf0332f11a651d7",
+      "file_sha256": {
+        "app/client/mainview.cpp": "6895f49de111c66332770e8602a5ced31b6c534376728bee2d260aacbe021900",
+        "app/client/sclient_views.h": "6d0467a013366609468c5392de2765b052f9e0798cacb47a38b7bdf41871007e",
+        "app/client/tasks/tsk_game.h": "ad4dc790412c86161d30128d65bff60a5efaf734dec63393dddb0ad897308cf1"
+      },
+      "patch": "--- a/app/client/sclient_views.h\n+++ b/app/client/sclient_views.h\n@@ -633,8 +633,8 @@\n \tbool Unknown168;\t\t\t\t\t\t\t\t\t// +0x168\n \tVector3 Unknown16C;\t\t\t\t\t\t\t\t\t// +0x16C (0x50CF70 hands it to 0x510D40)\n \tLandLightingStruct Lighting;\t\t\t\t\t\t// +0x178..+0x1A4 (the constructor 0x50B360 stores its defaults; Update 0x50F1B0 fills it for LandClass::Update_Lightmap_*)  // NAME 2: what it holds\n-\tfloat SeaFogNear;\t\t\t\t\t\t\t\t\t// +0x1A8 0x5137F0: land%04d.ini [GENERAL] SEAFOGNEAR (100)  // NAME 2: its ini key\n-\tfloat SeaFogFar;\t\t\t\t\t\t\t\t\t// +0x1AC SEAFOGFAR (3000)  // NAME 2: its ini key\n+\tVector2 SeaFogRange;\t\t\t\t\t\t\t// +0x1A8, +0x1AC  // NAME 2 builder: 0x5137F0 reads SEAFOGNEAR and SEAFOGFAR into X and Y for Set_Fog_Range\n+\n \tVector3 SeaColor;\t\t\t\t\t\t\t\t\t// +0x1B0 SEACOLORR / G / B (1, 1, 1)  // NAME 2: its ini keys\n \tVector3 Wind;\t\t\t\t\t\t\t\t\t\t// +0x1BC 0x513B90: gas%04d.ini [GENERAL] WINDX / Y / Z (0) times 3600  // NAME 2: its ini keys\n \tunsigned Sector;\t\t\t\t\t\t\t\t// +0x1C8 (0x513700 keeps its sector here; 0x50C2D0 returns it)\t// NAME 3 agree qwen+sonnet; was Unknown1C8\n--- a/app/client/tasks/tsk_game.h\n+++ b/app/client/tasks/tsk_game.h\n@@ -46,8 +46,8 @@\n \tvirtual void Render();\t\t\t\t\t\t\t\t// +0x3C 0x766F10\n \tvirtual bool Shutdown();\t\t\t\t\t\t\t// +0x40 0x766F80\n \tvirtual bool Should_Delete() { return true; }\t// +0x44 0x766170\t// NAME 5 thunk confirmed; was Delete_On_Remove\n-\n \tbool Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address);\t// 0x766350 (the assert 'kernel && ticket')  // NAME 1 neutral [Init 1, login_key 1, address 1, kernel 2, ticket 2]: what they are\n+\tinline SpaceClientClass *Get_Client();\t\t\t\t\t\t// NAME 2 builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47)\n \tvoid Join();\t\t\t\t\t\t\t\t\t\t// 0x7667F0 (MODE_JOIN)  // NAME 3 agree qwen+sonnet: what it does\n \tprivate: void Connect_To_Master(); public:\t\t\t\t\t\t\t\t// 0x7668E0 ('Connecting to master server....')  // NAME 5 thunk probable; was Connect_Master\n \tvoid Wait_For_Redirect();\t\t\t\t\t\t\t// 0x7669F0 (MODE_WAIT_FOR_REDIRECT)  // NAME 3 agree qwen+sonnet: what it does\n--- a/app/client/mainview.cpp\n+++ b/app/client/mainview.cpp\n@@ -152,9 +152,9 @@\n \n \n \n-\n-\n-// NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n+inline SpaceClientClass *ClientTaskClass::Get_Client() { return(Client); }\n+\n+// 0x50B360\n MainViewClass::MainViewClass(ClientTaskClass *ctask) :\n \tUIClientViewClass(ctask, 0),\n \tGraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),\n@@ -165,7 +165,7 @@\n \tUnknown168(false), Unknown16C(0.0f, 0.0f, 0.0f),\n \tLighting(),\n \n-\tSeaFogNear(0), SeaFogFar(0), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),\n+\tSeaFogRange(0.0f, 0.0f), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),\n \tCpit(NULL), Unknown1D4(NULL), Group(NULL), BackInterface(NULL), Unknown1E0(NULL), Unknown1E4(NULL), ProfileIterator(NULL)\n {\n \t// (the members above are the client's order: 0x50B360 stores them before the table)\n@@ -976,7 +976,7 @@\n \t\t\tUnknown110->Set_Fog_Color(Unknown16C);\n \t\t\tScene->Set_Fog_Enable(true);\n \t\t\tif (under) {\n-\t\t\t\tScene->Set_Fog_Range(SeaFogNear, SeaFogFar);\n+\t\t\t\tScene->Set_Fog_Range(SeaFogRange.X, SeaFogRange.Y);\n \t\t\t} else {\n \t\t\t\tScene->Set_Fog_Range(Get_Client()->FogNear, Get_Client()->FogFar);\n \t\t\t}\n@@ -1983,8 +1983,8 @@\n \tFAIL_IF(NULL==Land) {return;}\n \tScene->Add_Render_Object(Land);\n \tINIClass ini(filename);\n-\tSeaFogNear = ini.Get_Float(\"GENERAL\", \"SEAFOGNEAR\", 100.0f);\n-\tSeaFogFar = ini.Get_Float(\"GENERAL\", \"SEAFOGFAR\", 3000.0f);\n+\tSeaFogRange.X = ini.Get_Float(\"GENERAL\", \"SEAFOGNEAR\", 100.0f);\n+\tSeaFogRange.Y = ini.Get_Float(\"GENERAL\", \"SEAFOGFAR\", 3000.0f);\n \tSeaColor.X = ini.Get_Float(\"GENERAL\", \"SEACOLORR\", 1.0f);\n \tSeaColor.Y = ini.Get_Float(\"GENERAL\", \"SEACOLORG\", 1.0f);\n \tSeaColor.Z = ini.Get_Float(\"GENERAL\", \"SEACOLORB\", 1.0f);\n",
+      "object_sha256": "b3aef39b585235f7f29a3f2c6fc0047fb9bc1eb9f209f10d7fa88306da3d5e51",
+      "token_sha256": "0f7232573de03de99231e90c8fd72d37e43fbd88be6f54156ab732bc37b0aff1",
+      "input_sha256": "49a20bbc101d22fa7527515675a5eeedcb805b1be51cf6b770c08e5ffa0fb93d",
+      "raw_rows": 2,
+      "masked_rows": 2,
+      "code_sha256": "1453720350383070be37a94b6d2d62638e00cefadcb76613408d3a08e733673e",
+      "raw_sha256": "c441a1e28a7b5d69336fa8f03276f6bce425051c30200251584af50242d4ba54",
+      "masked_sha256": "72697baad89311a0cf3d3815b216ca14bea62ef85a69b0440a4fbf2b3832eabb",
+      "frame": null,
+      "instructions": 142,
+      "kind": "changed"
+    },
+    "ctrl-nogain": {
+      "source_sha": "4c9c7ab3294d53875a190add1d57111ecd946e0f53541482ac7ec634454c9d92",
+      "file_sha256": {
+        "app/client/mainview.cpp": "4bfe46ee429465bcf9441b967b0e8e447dae0a4e39dba5c1caa4bb610dd04eb7",
+        "app/client/tasks/tsk_game.h": "ad4dc790412c86161d30128d65bff60a5efaf734dec63393dddb0ad897308cf1"
+      },
+      "patch": "--- a/app/client/tasks/tsk_game.h\n+++ b/app/client/tasks/tsk_game.h\n@@ -46,8 +46,8 @@\n \tvirtual void Render();\t\t\t\t\t\t\t\t// +0x3C 0x766F10\n \tvirtual bool Shutdown();\t\t\t\t\t\t\t// +0x40 0x766F80\n \tvirtual bool Should_Delete() { return true; }\t// +0x44 0x766170\t// NAME 5 thunk confirmed; was Delete_On_Remove\n-\n \tbool Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address);\t// 0x766350 (the assert 'kernel && ticket')  // NAME 1 neutral [Init 1, login_key 1, address 1, kernel 2, ticket 2]: what they are\n+\tinline SpaceClientClass *Get_Client();\t\t\t\t\t\t// NAME 2 builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47)\n \tvoid Join();\t\t\t\t\t\t\t\t\t\t// 0x7667F0 (MODE_JOIN)  // NAME 3 agree qwen+sonnet: what it does\n \tprivate: void Connect_To_Master(); public:\t\t\t\t\t\t\t\t// 0x7668E0 ('Connecting to master server....')  // NAME 5 thunk probable; was Connect_Master\n \tvoid Wait_For_Redirect();\t\t\t\t\t\t\t// 0x7669F0 (MODE_WAIT_FOR_REDIRECT)  // NAME 3 agree qwen+sonnet: what it does\n--- a/app/client/mainview.cpp\n+++ b/app/client/mainview.cpp\n@@ -152,9 +152,9 @@\n \n \n \n-\n-\n-// NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n+inline SpaceClientClass *ClientTaskClass::Get_Client() { return(Client); }\n+\n+// 0x50B360\n MainViewClass::MainViewClass(ClientTaskClass *ctask) :\n \tUIClientViewClass(ctask, 0),\n \tGraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),\n",
+      "object_sha256": "2b5b22c6030fa0e785edfea7f34d4482fda6e5971176ab0f4a0e104891f5a2f3",
+      "token_sha256": "4aacd545653bcbcb9800e6acbdf0ccc30816b72aa3c975ed02d3a79c5208ecc5",
+      "input_sha256": "95fe9171df7dab29dfb5cb7f99a69cc2299993c7b23638b12fab678d184793c3",
+      "raw_rows": 10,
+      "masked_rows": 10,
+      "code_sha256": "a9f2e0a3971e0f285ad1f1dc6b18b625eb0d94290458040eb80ccacce979d844",
+      "raw_sha256": "d91ad6854734306ecac29ecf305287bb40a39fcd1c5256b18a0235951b8502b3",
+      "masked_sha256": "5c9c1849cc6a5025530c103b853b0cbb028f0e0a6136e102812c6e8dc8cdfe3f",
+      "frame": null,
+      "instructions": 142,
+      "kind": "changed"
+    },
+    "audit-repeat": {
+      "source_sha": "9b755e3f51fceb90eaf315fa81e58d087918b8ce1678e19045c881dc13b583a2",
+      "file_sha256": {
+        "app/client/mainview.cpp": "c4c7837aa1474d2770a427cb40f1e19e476f48196bd0922571ab6343b5b04479",
+        "app/client/sclient_views.h": "6d0467a013366609468c5392de2765b052f9e0798cacb47a38b7bdf41871007e",
+        "app/client/tasks/tsk_game.h": "ad4dc790412c86161d30128d65bff60a5efaf734dec63393dddb0ad897308cf1"
+      },
+      "patch": "--- a/app/client/sclient_views.h\n+++ b/app/client/sclient_views.h\n@@ -633,8 +633,8 @@\n \tbool Unknown168;\t\t\t\t\t\t\t\t\t// +0x168\n \tVector3 Unknown16C;\t\t\t\t\t\t\t\t\t// +0x16C (0x50CF70 hands it to 0x510D40)\n \tLandLightingStruct Lighting;\t\t\t\t\t\t// +0x178..+0x1A4 (the constructor 0x50B360 stores its defaults; Update 0x50F1B0 fills it for LandClass::Update_Lightmap_*)  // NAME 2: what it holds\n-\tfloat SeaFogNear;\t\t\t\t\t\t\t\t\t// +0x1A8 0x5137F0: land%04d.ini [GENERAL] SEAFOGNEAR (100)  // NAME 2: its ini key\n-\tfloat SeaFogFar;\t\t\t\t\t\t\t\t\t// +0x1AC SEAFOGFAR (3000)  // NAME 2: its ini key\n+\tVector2 SeaFogRange;\t\t\t\t\t\t\t// +0x1A8, +0x1AC  // NAME 2 builder: 0x5137F0 reads SEAFOGNEAR and SEAFOGFAR into X and Y for Set_Fog_Range\n+\n \tVector3 SeaColor;\t\t\t\t\t\t\t\t\t// +0x1B0 SEACOLORR / G / B (1, 1, 1)  // NAME 2: its ini keys\n \tVector3 Wind;\t\t\t\t\t\t\t\t\t\t// +0x1BC 0x513B90: gas%04d.ini [GENERAL] WINDX / Y / Z (0) times 3600  // NAME 2: its ini keys\n \tunsigned Sector;\t\t\t\t\t\t\t\t// +0x1C8 (0x513700 keeps its sector here; 0x50C2D0 returns it)\t// NAME 3 agree qwen+sonnet; was Unknown1C8\n--- a/app/client/tasks/tsk_game.h\n+++ b/app/client/tasks/tsk_game.h\n@@ -46,8 +46,8 @@\n \tvirtual void Render();\t\t\t\t\t\t\t\t// +0x3C 0x766F10\n \tvirtual bool Shutdown();\t\t\t\t\t\t\t// +0x40 0x766F80\n \tvirtual bool Should_Delete() { return true; }\t// +0x44 0x766170\t// NAME 5 thunk confirmed; was Delete_On_Remove\n-\n \tbool Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address);\t// 0x766350 (the assert 'kernel && ticket')  // NAME 1 neutral [Init 1, login_key 1, address 1, kernel 2, ticket 2]: what they are\n+\tinline SpaceClientClass *Get_Client();\t\t\t\t\t\t// NAME 2 builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47)\n \tvoid Join();\t\t\t\t\t\t\t\t\t\t// 0x7667F0 (MODE_JOIN)  // NAME 3 agree qwen+sonnet: what it does\n \tprivate: void Connect_To_Master(); public:\t\t\t\t\t\t\t\t// 0x7668E0 ('Connecting to master server....')  // NAME 5 thunk probable; was Connect_Master\n \tvoid Wait_For_Redirect();\t\t\t\t\t\t\t// 0x7669F0 (MODE_WAIT_FOR_REDIRECT)  // NAME 3 agree qwen+sonnet: what it does\n--- a/app/client/mainview.cpp\n+++ b/app/client/mainview.cpp\n@@ -152,9 +152,9 @@\n \n \n \n-\n-\n-// NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360\n+inline SpaceClientClass *ClientTaskClass::Get_Client() { return(Client); }\n+\n+// 0x50B360\n MainViewClass::MainViewClass(ClientTaskClass *ctask) :\n \tUIClientViewClass(ctask, 0),\n \tGraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),\n@@ -165,7 +165,7 @@\n \tUnknown168(false), Unknown16C(0.0f, 0.0f, 0.0f),\n \tLighting(),\n \n-\tSeaFogNear(0), SeaFogFar(0), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),\n+\tSeaFogRange(0.0f, 0.0f), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),\n \tCpit(NULL), Unknown1D4(NULL), Group(NULL), BackInterface(NULL), Unknown1E0(NULL), Unknown1E4(NULL), ProfileIterator(NULL)\n {\n \t// (the members above are the client's order: 0x50B360 stores them before the table)\n@@ -174,7 +174,7 @@\n \t// (0x50B360 sets the table after the members)\n \t// (line 176 next)\n \tG_ASSERT(ctask);\n-\tCameraEffects = new CameraEffectsClass(this, ctask->Client);\n+\tCameraEffects = new CameraEffectsClass(this, ctask->Get_Client());\n }\n \n MainViewClass::~MainViewClass()\n@@ -976,7 +976,7 @@\n \t\t\tUnknown110->Set_Fog_Color(Unknown16C);\n \t\t\tScene->Set_Fog_Enable(true);\n \t\t\tif (under) {\n-\t\t\t\tScene->Set_Fog_Range(SeaFogNear, SeaFogFar);\n+\t\t\t\tScene->Set_Fog_Range(SeaFogRange.X, SeaFogRange.Y);\n \t\t\t} else {\n \t\t\t\tScene->Set_Fog_Range(Get_Client()->FogNear, Get_Client()->FogFar);\n \t\t\t}\n@@ -1983,8 +1983,8 @@\n \tFAIL_IF(NULL==Land) {return;}\n \tScene->Add_Render_Object(Land);\n \tINIClass ini(filename);\n-\tSeaFogNear = ini.Get_Float(\"GENERAL\", \"SEAFOGNEAR\", 100.0f);\n-\tSeaFogFar = ini.Get_Float(\"GENERAL\", \"SEAFOGFAR\", 3000.0f);\n+\tSeaFogRange.X = ini.Get_Float(\"GENERAL\", \"SEAFOGNEAR\", 100.0f);\n+\tSeaFogRange.Y = ini.Get_Float(\"GENERAL\", \"SEAFOGFAR\", 3000.0f);\n \tSeaColor.X = ini.Get_Float(\"GENERAL\", \"SEACOLORR\", 1.0f);\n \tSeaColor.Y = ini.Get_Float(\"GENERAL\", \"SEACOLORG\", 1.0f);\n \tSeaColor.Z = ini.Get_Float(\"GENERAL\", \"SEACOLORB\", 1.0f);\n",
+      "object_sha256": "9faddd85b8895f474205eecadcd182102dcb48fc00d00482a4dc75056059a02e",
+      "token_sha256": "700785c209e7ff45e5238f2b1dfe730951bb8dc4267baf939bce9245f3f04a1f",
+      "input_sha256": "923f551b3c201230f31c72b3e3aab9d30e234f65b9548f32b7e1bed6a3dcef1c",
+      "raw_rows": 0,
+      "masked_rows": 0,
+      "code_sha256": "4d0e650c26200ac3fc8cfe7a9fc383d033b51cef0b0640b58ce36770c74d56de",
+      "raw_sha256": "5dade178751ab81926b492043dffcba9a43467d01ab2cf27f5c6c44f5e826fcb",
+      "masked_sha256": "0698b348598ca8becb3fb2de69e70cf6b240f896e4f703c9dfb0f6e27fef1f8f",
+      "frame": null,
+      "instructions": 142,
+      "kind": "repeat source"
+    }
+  }
+}

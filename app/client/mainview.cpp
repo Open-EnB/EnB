@@ -152,9 +152,9 @@ inline unsigned MainViewOrbitalCallbackClass::Get_Sector() { return(View->Sector
 
 
 
+inline SpaceClientClass *ClientTaskClass::Get_Client() { return(Client); }
 
-
-// NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360
+// 0x50B360
 MainViewClass::MainViewClass(ClientTaskClass *ctask) :
 	UIClientViewClass(ctask, 0),
 	GraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),
@@ -165,7 +165,7 @@ MainViewClass::MainViewClass(ClientTaskClass *ctask) :
 	Unknown168(false), Unknown16C(0.0f, 0.0f, 0.0f),
 	Lighting(),
 
-	SeaFogNear(0), SeaFogFar(0), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),
+	SeaFogRange(0.0f, 0.0f), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),
 	Cpit(NULL), Unknown1D4(NULL), Group(NULL), BackInterface(NULL), Unknown1E0(NULL), Unknown1E4(NULL), ProfileIterator(NULL)
 {
 	// (the members above are the client's order: 0x50B360 stores them before the table)
@@ -174,7 +174,7 @@ MainViewClass::MainViewClass(ClientTaskClass *ctask) :
 	// (0x50B360 sets the table after the members)
 	// (line 176 next)
 	G_ASSERT(ctask);
-	CameraEffects = new CameraEffectsClass(this, ctask->Client);
+	CameraEffects = new CameraEffectsClass(this, ctask->Get_Client());
 }
 
 MainViewClass::~MainViewClass()
@@ -976,7 +976,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			Unknown110->Set_Fog_Color(Unknown16C);
 			Scene->Set_Fog_Enable(true);
 			if (under) {
-				Scene->Set_Fog_Range(SeaFogNear, SeaFogFar);
+				Scene->Set_Fog_Range(SeaFogRange.X, SeaFogRange.Y);
 			} else {
 				Scene->Set_Fog_Range(Get_Client()->FogNear, Get_Client()->FogFar);
 			}
@@ -1983,8 +1983,8 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	FAIL_IF(NULL==Land) {return;}
 	Scene->Add_Render_Object(Land);
 	INIClass ini(filename);
-	SeaFogNear = ini.Get_Float("GENERAL", "SEAFOGNEAR", 100.0f);
-	SeaFogFar = ini.Get_Float("GENERAL", "SEAFOGFAR", 3000.0f);
+	SeaFogRange.X = ini.Get_Float("GENERAL", "SEAFOGNEAR", 100.0f);
+	SeaFogRange.Y = ini.Get_Float("GENERAL", "SEAFOGFAR", 3000.0f);
 	SeaColor.X = ini.Get_Float("GENERAL", "SEACOLORR", 1.0f);
 	SeaColor.Y = ini.Get_Float("GENERAL", "SEACOLORG", 1.0f);
 	SeaColor.Z = ini.Get_Float("GENERAL", "SEACOLORB", 1.0f);
