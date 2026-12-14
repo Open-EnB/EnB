@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -329,7 +329,7 @@ public:
 /*
 ** Prototype for Ring objects
 */
-class RingPrototypeClass : public W3DMPO, public PrototypeClass
+class RingPrototypeClass : public PrototypeClass
 {
 	W3DMPO_GLUE(RingPrototypeClass)
 
@@ -372,3 +372,5 @@ extern RingLoaderClass			_RingLoader;
 // Earth & Beyond client (reconstruction): changes to Zero Hour's ringobj.h (frozen 2026-11-07 from importer.py)
 // EnB: class RingPrototypeClass (line 343 at the freeze): no DeleteSelf (Zero Hour's addition; Renegade's has none):
 //       the client's vtable 0xB10900 has 4 slots (deleting destructor 0x912970, Get_Name 0x912F30, Get_Class_ID 0x912F40, Create 0x913180); the next slot, 0x9134E0 at 0xB10910, is RingLoaderClass's Chunk_Type (mov eax, 0x742)
+// EnB: RingPrototypeClass. Use Renegade's base declaration without W3DMPO (D9).
+//       The four slots at 0xB10900 match Renegade. See also always.h and 0x947310.
