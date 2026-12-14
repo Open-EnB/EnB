@@ -1,0 +1,40 @@
+{
+ "claim": 635,
+ "function": "SpaceClientClass::Unknown_74D990",
+ "address": "0x74D990",
+ "file": "app/client/sclient.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "0x74DDC9 uses EAX for the value at stack offset 0x1C, then EDX for offset 0x18, followed by the indexed LEA. The shared bounds affect register allocation here. The direct changes are in the aux data used by co and sclient.",
+ "results": [
+  {
+   "file": "app/client/sclient.cpp",
+   "baseline": {
+    "code_bytes": 1200,
+    "padded_bytes": 1200,
+    "code_section_sha256": "63fa028e72bd6a7a2da4b4d18200b6fdbb249621730e6fb40129cd4fb64972b6",
+    "masked_sha256": "63fa028e72bd6a7a2da4b4d18200b6fdbb249621730e6fb40129cd4fb64972b6",
+    "residue_rows": 1,
+    "masked_different_bytes": 3
+   },
+   "proposed": {
+    "code_bytes": 1200,
+    "padded_bytes": 1200,
+    "code_section_sha256": "db3389cb5ef8b9949990e4433ac8842f71b1740b6f8f5ae879dc17669a83282d",
+    "masked_sha256": "db3389cb5ef8b9949990e4433ac8842f71b1740b6f8f5ae879dc17669a83282d",
+    "masked_different_bytes": 0,
+    "REL32": 25,
+    "DIR32": 36,
+    "indirect_calls": 0,
+    "cleanup_states": 1
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 54,
+    "compiler_errors": 1,
+    "distinct_code_sections": 2,
+    "distinct_masked_bodies": 2
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "shared_examples": "docs/attempts/6FD310/claim635.json"
+}

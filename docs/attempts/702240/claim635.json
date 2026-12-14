@@ -1,0 +1,64 @@
+{
+ "claim": 635,
+ "function": "DeltaItemVector<DeltaEquipItemClass>::DeltaItemVector",
+ "address": "0x702240",
+ "file": "app/client/co.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "Ship.Inventory.Equipped uses DeltaEquipItemClass. INV_SHIP_EQUIP links Equipped and Ammo in inv_data.cpp. 0x689AF0 derives SlotCount from the list, and 0x68AB80 uses it for both Mounts and item lookup. ui_mount.cpp uses the same index for the mount bone name. The sclient copy still differs by four bytes at offsets 0x2B3 and 0x2B7. Moving the asset or key includes by their users matched this copy but changed the exact DeltaFaction constructor at 0x758210.",
+ "results": [
+  {
+   "file": "app/client/co.cpp",
+   "baseline": {
+    "code_bytes": 795,
+    "padded_bytes": 800,
+    "code_section_sha256": "106ae96752ca951a3cec0dea84516959e2286b53007310f3161902947e39e6ca",
+    "masked_sha256": "724e8e036ce13ca8274d354dc64ceb2a2c9aa9e3d4b37330a1ef9bfad033d01b",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 795,
+    "padded_bytes": 800,
+    "code_section_sha256": "500ff295031b044cadc1cf49e5dad50d7aade5684ff0f4ce824ffe09b3ea6b39",
+    "masked_sha256": "72e3a3bd964966b710985226fb8b48171f1644baebea12b4ddb35007fada1ec1",
+    "masked_different_bytes": 0,
+    "REL32": 36,
+    "DIR32": 41,
+    "indirect_calls": 0,
+    "cleanup_states": 12
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 63,
+    "compiler_errors": 1,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  },
+  {
+   "file": "app/client/sclient.cpp",
+   "baseline": {
+    "code_bytes": 795,
+    "padded_bytes": 800,
+    "code_section_sha256": "106ae96752ca951a3cec0dea84516959e2286b53007310f3161902947e39e6ca",
+    "masked_sha256": "724e8e036ce13ca8274d354dc64ceb2a2c9aa9e3d4b37330a1ef9bfad033d01b",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 795,
+    "padded_bytes": 800,
+    "code_section_sha256": "106ae96752ca951a3cec0dea84516959e2286b53007310f3161902947e39e6ca",
+    "masked_sha256": "724e8e036ce13ca8274d354dc64ceb2a2c9aa9e3d4b37330a1ef9bfad033d01b",
+    "masked_different_bytes": 4
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 54,
+    "compiler_errors": 1,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "shared_examples": "docs/attempts/6FD310/claim635.json"
+}

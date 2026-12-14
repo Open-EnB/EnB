@@ -1,0 +1,71 @@
+{
+ "claim": 635,
+ "function": "ExprMathParserImplClass::Add_Similar",
+ "address": "0x4D0DF0",
+ "file": "app/shared/expr/expr_math_parser_impl.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "0x4D0ED4 restores the group iterator before the argument after searching the operator groups. Both levels have repeated uses for storage and traversal. See the collection declaration in expr_lexer_impl.cpp and its users at 0x4C4B40 and 0x4C5150.",
+ "results": [
+  {
+   "file": "app/shared/expr/expr_math_parser_impl.cpp",
+   "baseline": {
+    "code_bytes": 541,
+    "padded_bytes": 544,
+    "code_section_sha256": "ad1c9538d40e6235d4b29d23a7cd7ec8cf58a4c3aa5170bb64b8841f52742db8",
+    "masked_sha256": "a02d79492e7fb0553950b90ad66b04187e6fe278ac04c3a7cc2ea70e909bb0c2",
+    "residue_rows": 4,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 541,
+    "padded_bytes": 544,
+    "code_section_sha256": "5febd6f1d57c82ec7352129a34fa07a092fe1adaab67c029ec8f62ab151e4589",
+    "masked_sha256": "dab2a84147ac1f0966161533a0caecf73005911652a6f0444e45b84f0cf1b997",
+    "masked_different_bytes": 0,
+    "REL32": 12,
+    "DIR32": 13,
+    "indirect_calls": 0,
+    "cleanup_states": 1
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 7,
+    "compiler_errors": 0,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "examples": [
+  {
+   "input": "parser-operator",
+   "from_input": "master",
+   "note": "Only the inner collection.",
+   "sources_sha256": "38b16f424633ccc81732172b38c272330f08645cd0b49ce14a15d0aa2f93abdf",
+   "masked_different_bytes": {
+    "expr_math_parser_impl": {
+     "0x4D0DF0": 6
+    }
+   },
+   "code_bytes": 541,
+   "code_section_sha256": "706ed421c8b1c9e0add76507ae768b461561a29ad1b798e1d8c870021b511f38",
+   "masked_sha256": "8287dde5e11f46b3dc6f068889560d28c8b238614e7c92744eb965c2c2b2a757",
+   "patch": "--- a/app/shared/expr/expr_math_parser_impl.cpp\n+++ b/app/shared/expr/expr_math_parser_impl.cpp\n@@ -42,4 +42,4 @@\n \t\tif (it->Type == type) {\n-\t\t\tstd::vector<std::string> &list = it->Ops;\n-\t\t\tstd::vector<std::string>::iterator op = std::find(list.begin(), list.end(), similar);\n+\t\t\tOperatorVector &list = it->Ops;\n+\t\t\tOperatorVector::iterator op = std::find(list.begin(), list.end(), similar);\n \t\t\tif (op != list.end()) {\n@@ -179,3 +179,3 @@\n \t}\n-\tstd::vector<std::string> &ops = m_groups[level].Ops;\n+\tOperatorVector &ops = m_groups[level].Ops;\n \treturn std::find(ops.begin(), ops.end(), token.Text) != ops.end();\n--- a/app/shared/expr/expr_math_parser_impl.h\n+++ b/app/shared/expr/expr_math_parser_impl.h\n@@ -33,2 +33,4 @@\n \n+\ttypedef std::vector<std::string> OperatorVector;\t// NAME 2 builder: operators at one precedence level (0x4D0DF0, 0x4D19E0)\n+\n \tstruct OperatorGroupStruct\t// NAME 3 agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level\n@@ -36,3 +38,3 @@\n \t\tint Type;\t\t\t\t\t\t\t// NAME 2 builder [Type]: a GroupType\n-\t\tstd::vector<std::string> Ops;\t\t// NAME 2 builder [Ops]: from the argument 'ops'\n+\t\tOperatorVector Ops;\t\t// NAME 2 builder [Ops]: from the argument 'ops'\n \t};\n"
+  },
+  {
+   "input": "parser-group",
+   "from_input": "master",
+   "note": "Only the outer collection.",
+   "sources_sha256": "71e5af7d723c9a31c6af8fb9ad7c37009563175336a8ac818007233431d239f3",
+   "masked_different_bytes": {
+    "expr_math_parser_impl": {
+     "0x4D0DF0": 6
+    }
+   },
+   "code_bytes": 541,
+   "code_section_sha256": "706ed421c8b1c9e0add76507ae768b461561a29ad1b798e1d8c870021b511f38",
+   "masked_sha256": "8287dde5e11f46b3dc6f068889560d28c8b238614e7c92744eb965c2c2b2a757",
+   "patch": "--- a/app/shared/expr/expr_math_parser_impl.cpp\n+++ b/app/shared/expr/expr_math_parser_impl.cpp\n@@ -40,3 +40,3 @@\n \n-\tfor (std::vector<OperatorGroupStruct>::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {\n+\tfor (OperatorGroupVector::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {\n \t\tif (it->Type == type) {\n--- a/app/shared/expr/expr_math_parser_impl.h\n+++ b/app/shared/expr/expr_math_parser_impl.h\n@@ -39,2 +39,4 @@\n \n+\ttypedef std::vector<OperatorGroupStruct> OperatorGroupVector;\t// NAME 2 builder: the groups walked by 0x4D0DF0\n+\n \tvoid Add_Group(int type, const char *ops);\t\t\t\t\t\t\t// 0x4D0AC0  // NAME 3 [Add_Group]\n@@ -52,3 +54,3 @@\n \n-\tstd::vector<OperatorGroupStruct> m_groups;\n+\tOperatorGroupVector m_groups;\n };\n"
+  }
+ ]
+}
