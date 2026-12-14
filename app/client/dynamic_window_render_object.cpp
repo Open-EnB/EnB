@@ -24,7 +24,7 @@ RenderObjectDynamicWindow::~RenderObjectDynamicWindow()
 {
 }
 
-void RenderObjectDynamicWindow::Set_Min_Size(const Vector2 &min_size)
+void RenderObjectDynamicWindow::Set_Desired_Size(const Vector2 &min_size)
 {
 	MinSize = min_size;
 	Invalidate();

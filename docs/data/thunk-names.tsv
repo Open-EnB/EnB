@@ -1673,7 +1673,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4037AB	0x4AB180	?Append@LinearBuffer@@QAEHPBXH@Z	?Append@LinearBufferClass@@QAEHPBXH@Z	1687	on	t1c-suffix ours ?Append@LinearBufferClass@@QAEHPBXH@Z	confirmed
 0x4037B0	0x496360	?Unknown_496360@@YA_NPAVRenderObjClass@@MMM@Z		12150	off		
 0x4037B5	0x824410	?Describe@LogConnectionClass@@UAEHPAVPacketClass@@PBD@Z	?Describe@LogConnectionClass@@UAEHPAVRawPacketClass@@PBD@Z	2337	off	prop	
-0x4037BA	0x51EF20	?Set_Min_Size@VerticalDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowVerticalClass@@UAEXABVVector2@@@Z	162	off	prop	
+0x4037BA	0x51EF20	?Set_Desired_Size@VerticalDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowVerticalClass@@UAEXABVVector2@@@Z	1693	on	prop; t2-lvmethod Set_Min_Size->Set_Desired_Size: DynamicWindowElement +0x08, blind Opus round m2 (510 proposals), exact hash state of 4 of 5 overrides	confirmed
 0x4037BF	0x45A7E0	?Get_Render_State@RenderStateListClass@@QBEPBVRenderStateClass@@H@Z		1693	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4037C4	0x458A60	??1RenderStateBoneClass@@UAE@XZ	??1Unknown458710Class@@UAE@XZ	1693	on	t2-class Unknown458710Class->RenderStateBoneClass chance 4e-05 S12	confirmed
 0x4037C9	0x868070	?Unknown_28@CreateCharacterPacketClass@@UAE_NPAX@Z		10204	off		
@@ -1919,7 +1919,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x403D5A	0x532500	?Deactivate@ItemExaminationInterface@@UAEXXZ	?Unknown_5C@UIItemExaminationClass@@UAEXXZ	1930	on	prop; t2-lvmethod namevote 2026-11-29 Unknown_5C -> Deactivate (confirmed)	confirmed
 0x403D5F	0x4BDEF0	?shrinkVector@?$ArrayList@UMessageServerProtocolEntryStruct@@@@AAEDXZ		9760	off		
 0x403D64	0x7924B0	??_GDockCameraControllerClass@@UAEPAXI@Z	??_GCameraController06Class@@UAEPAXI@Z	1931	on	t2-class CameraController06Class->DockCameraControllerClass chance 5.3e-09 R15	confirmed
-0x403D69	0x6F5BF0	?Is_In_Space@ClientObjectClass@@AAE_NXZ	?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ	1931	on	t2-lmethod ?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ -> Is_In_Space; chance 0.0073 n2m1	probable: single-slot t2-lmethod
+0x403D69	0x6F5BF0	?Is_Planet_Unit@ClientObjectClass@@QAE_NXZ	?Is_In_Space@ClientObjectClass@@AAE_NXZ	1931	on	t2-lmethod ?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ -> Is_In_Space; chance 0.0073 n2m1; n6: the source name Is_Planet_Unit, public: same bucket 1931 (the code tests the planet unit types 15..24)	probable: single-slot t2-lmethod
 0x403D6E	0x877A60	??0AvatarDescPacketClass@@QAE@PAVPacketClass@@@Z	??0AvatarDescPacketClass@@QAE@PAVRawPacketClass@@@Z	1932	on	prop	confirmed
 0x403D73	0x65A760	??1UIViewClass@@UAE@XZ		1932	on		confirmed
 0x403D78	0x45E530	?Get_Name@Unknown45E3F0Class@@UBEPBDXZ		7383	off		
@@ -5726,7 +5726,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40977D	0x4F9C90	??_GSplitStringClass@@UAEPAXI@Z		5773	on		confirmed
 0x409782	0x763E30	??1RSLRegistryClass@@QAE@XZ		5774	on		confirmed
 0x40978C	0x869450	?Process_Packet@DirLockReleasePacketClass@@UAE_NPAX@Z		5775	on		confirmed
-0x40979B	0x51CA50	?Set_Min_Size@RenderObjectDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowRenderObjectClass@@UAEXABVVector2@@@Z	366	off	prop	
+0x40979B	0x51CA50	?Set_Desired_Size@RenderObjectDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowRenderObjectClass@@UAEXABVVector2@@@Z	5776	on	prop; t2-lvmethod Set_Min_Size->Set_Desired_Size: DynamicWindowElement +0x08, blind Opus round m2 (510 proposals), exact hash state of 4 of 5 overrides	confirmed
 0x4097A0	0x4B6DC0	?Keep_Only@KVListClass@@QAEXAAV?$hash_set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z		10613	off		
 0x4097A5	0x44D320	?Is_Sorted@PxList@@QAE_NXZ		846	off		
 0x4097AA	0x82B070	?erase@?$list@PAVTCPConnectionClass@@V?$allocator@PAVTCPConnectionClass@@@std@@@std@@QAE?AViterator@12@V312@@Z	?erase@?$list@PAVTCPConnection@@V?$allocator@PAVTCPConnection@@@std@@@std@@QAE?AViterator@12@V312@@Z	5777	on	prop	confirmed
@@ -11418,7 +11418,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x411F18	0x4A2180	??_G?$List@PAV?$DataNode@PAVUnknownGadgetBase00Class@@@@@@UAEPAXI@Z		6131	off		
 0x411F1D	0x493260	?Get_Static_Shadow_Texture_Manager@ProjectionManagerClass@@QAEPAVStaticShadowTexMgrClass@@XZ	?Get_Static_Shadow_Tex_Mgr@ProjectorManagerClass@@QAEPAVStaticShadowTexMgrClass@@XZ	10089	on	prop; t2-lmethod ?Get_Static_Shadow_Tex_Mgr@ProjectionManagerClass@@QAEPAVStaticShadowTexMgrClass@@XZ -> Get_Static_Shadow_Texture_Manager; chance 0.01 n5m1	probable: single-slot t2-lmethod
 0x411F22	0x588A70	?Unknown_588A70@ViewUnknown34Class@@QAEXPBD_N0H11@Z		12091	off		
-0x411F27	0x518B50	?Set_Min_Size@HorizontalDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowHorizontalClass@@UAEXABVVector2@@@Z	7533	off	prop	
+0x411F27	0x518B50	?Set_Desired_Size@HorizontalDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowHorizontalClass@@UAEXABVVector2@@@Z	10092	on	prop; t2-lvmethod Set_Min_Size->Set_Desired_Size: DynamicWindowElement +0x08, blind Opus round m2 (510 proposals), exact hash state of 4 of 5 overrides	confirmed
 0x411F2C	0x729770	?Unknown_729770@@YA?AUUnknown729990Struct@@PAVClientClass@@HM@Z		10054	off		
 0x411F31	0x4B3730	??_G?$KVAccessorClass@VAccelClass@@@@UAEPAXI@Z		10094	on		confirmed
 0x411F3B	0x659240	?Add_Verb_Button@VerbInterface@@IAEXW4VerbEnum@@@Z	?Add_Verb@UIVerbClass@@QAEXW4VerbEnum@@@Z	10097	on	prop; t2-lmethod namevote 2026-11-29 Add_Verb -> Add_Verb_Button (probable)	probable: single-slot t2-lmethod
@@ -13956,7 +13956,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x415B90	0x6B4860	?Process@ViewClass@@UAEXXZ	?Unknown_14@ViewClass@@UAEXXZ	12510	on	t2-lvmethod override group 261:5:UAEXXZ -> Process; chance 2.8e-12 n2m1	confirmed
 0x415B95	0x5906C0	?Clear_Players@FriendsInterface@@AAEXXZ	?Unknown_5906C0@UIFriendsClass@@QAEXXZ	12511	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x415B9A	0x483740	?Clone@StarFieldClass@@UBEPAVRenderObjClass@@XZ		12514	on		confirmed
-0x415B9F	0x5168F0	?Set_Min_Size@BackgroundDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowBackgroundClass@@UAEXABVVector2@@@Z	8182	off	prop	
+0x415B9F	0x5168F0	?Set_Desired_Size@BackgroundDynamicWindow@@UAEXABVVector2@@@Z	?Set_Min_Size@DynamicWindowBackgroundClass@@UAEXABVVector2@@@Z	12516	on	prop; t2-lvmethod Set_Min_Size->Set_Desired_Size: DynamicWindowElement +0x08, blind Opus round m2 (510 proposals), exact hash state of 4 of 5 overrides	confirmed
 0x415BA4	0x83BD80	?new_node@?$hashtable@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@HU?$hash@H@2@U?$select1st@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@2@U?$equal_to@H@2@V?$allocator@V?$RefCountPtr@VGalaxyMapSectorClass@@@@@2@@std@@AAEPAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@2@ABU?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@2@@Z		11557	off	stl30 respell	
 0x415BAE	0x4B29F0	??_G?$KVTemplatePairClass@VVector3@@@@UAEPAXI@Z	??_G?$KVPairTemplateClass@VVector3@@@@UAEPAXI@Z	12520	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x415BB3	0x862040	??_EGameEditorSectorSavedPacketClass@@UAEPAXI@Z		12521	on		confirmed

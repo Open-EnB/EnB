@@ -202,18 +202,18 @@ void BackgroundDynamicWindow::Set_Contents(const RefCountPtr<DynamicWindowElemen
 
 
 
-void BackgroundDynamicWindow::Set_Min_Size(const Vector2 &min_size)  // NAME 2 builder [min_size 2]
+void BackgroundDynamicWindow::Set_Desired_Size(const Vector2 &min_size)  // NAME 2 builder [min_size 2]
 {
-	RenderObjectDynamicWindow::Set_Min_Size(min_size);
+	RenderObjectDynamicWindow::Set_Desired_Size(min_size);
 	if (Contents) {
 		if (!AnimationData) {
-			Contents->Set_Min_Size(min_size);
+			Contents->Set_Desired_Size(min_size);
 			return;
 		}
 		Vector2 contents_min_size = min_size - (AnimationData->Border * 2.0f);
 		FAIL_IF(contents_min_size.X <= 0.0f) { contents_min_size.X = 0.0f; }
 		FAIL_IF(contents_min_size.Y <= 0.0f) { contents_min_size.Y = 0.0f; }
-		Contents->Set_Min_Size(contents_min_size);
+		Contents->Set_Desired_Size(contents_min_size);
 	}
 }
 

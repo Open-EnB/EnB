@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5086 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5092 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5964 | 25 |
-| 2 | one namer's description of what it is or does | 14685 | 2919 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15992 | 4108 |
+| 2 | one namer's description of what it is or does | 14689 | 2919 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4106 |
 
 ## For review (score 3 and below)
 
@@ -1690,8 +1690,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `DynamicWindowContainerClass` | `app/client/dynamic_window_render_object.h:37` | from the asserts' 'child' / 'parent' (0x516CA0, 0x51CD50) |
 | 1 | `child` | `app/client/dynamic_window_render_object.h:40` | neutral: parameter of On_Child_Modified |
 | 1 | `recursive` | `app/client/dynamic_window_render_object.h:41` | neutral: parameter of Remove_All |
-| 1 | `Set_Min_Size` | `app/client/dynamic_window_render_object.h:50` | 0x5168F0's 'contents_min_size' |
-| 1 | `min_size` | `app/client/dynamic_window_render_object.h:50` | 0x5168F0's 'contents_min_size' |
 | 1 | `Set_Flags` | `app/client/dynamic_window_render_object.h:51` | ORs into +0x3C |
 | 1 | `flags` | `app/client/dynamic_window_render_object.h:51` | ORs into +0x3C |
 | 1 | `Clear_Flags` | `app/client/dynamic_window_render_object.h:52` | clears bits of +0x3C |
@@ -17461,8 +17459,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Slot` | `app/client/drag_slot_data.h:25` | builder: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()' |
 | 2 | `BackgroundDynamicWindow::~BackgroundDynamicWindow` | `app/client/dynamic_window_background.cpp:153` | builder |
 | 2 | `level` | `app/client/dynamic_window_background.cpp:181` | builder |
-| 2 | `BackgroundDynamicWindow::Set_Min_Size` | `app/client/dynamic_window_background.cpp:205` | builder |
-| 2 | `min_size` | `app/client/dynamic_window_background.cpp:205` | builder: parameter of BackgroundDynamicWindow::Set_Min_Size |
+| 2 | `BackgroundDynamicWindow::Set_Desired_Size` | `app/client/dynamic_window_background.cpp:205` | builder |
+| 2 | `min_size` | `app/client/dynamic_window_background.cpp:205` | builder: parameter of BackgroundDynamicWindow::Set_Desired_Size |
 | 2 | `BackgroundDynamicWindow::Get_Min_Size` | `app/client/dynamic_window_background.cpp:220` | builder |
 | 2 | `BackgroundDynamicWindow::Layout` | `app/client/dynamic_window_background.cpp:237` | builder |
 | 2 | `position` | `app/client/dynamic_window_background.cpp:237` | builder: parameter of BackgroundDynamicWindow::Layout |
@@ -17484,6 +17482,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `size` | `app/client/dynamic_window_background.cpp:350` | builder: parameter of BackgroundDynamicWindow::Fit_Size |
 | 2 | `dynamic_window_background.h` | `app/client/dynamic_window_background.h:17` | d24: header name assumed from the client's dynamic_window_background.cpp |
 | 2 | `BackgroundDynamicWindow` | `app/client/dynamic_window_background.h:58` | builder: +0x04 0x516680 (deleting 0x516650) |
+| 2 | `min_size` | `app/client/dynamic_window_background.h:62` | builder: parameter of Set_Desired_Size |
 | 2 | `Add_Scene` | `app/client/dynamic_window_background.h:66` | builder: +0x40 0x516BD0 |
 | 2 | `scene` | `app/client/dynamic_window_background.h:66` | builder: parameter of Add_Scene |
 | 2 | `Remove_Scene` | `app/client/dynamic_window_background.h:67` | builder: +0x44 0x516C00 |
@@ -17516,6 +17515,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child` | `app/client/dynamic_window_horizontal.cpp:340` | builder: parameter of HorizontalDynamicWindow::Remove |
 | 2 | `dynamic_window_horizontal.h` | `app/client/dynamic_window_horizontal.h:15` | d24: header name assumed from the client's dynamic_window_horizontal.cpp |
 | 2 | `HorizontalDynamicWindow` | `app/client/dynamic_window_horizontal.h:21` | builder: parameter of HorizontalDynamicWindow |
+| 2 | `min_size` | `app/client/dynamic_window_horizontal.h:30` | builder: parameter of Set_Desired_Size |
 | 2 | `box` | `app/client/dynamic_window_horizontal.h:40` | builder: parameter of Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_horizontal.h:44` | builder: parameter of Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_horizontal.h:47` | builder: parameter of Set_Sort_Level |
@@ -17559,6 +17559,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `size` | `app/client/dynamic_window_multi_line_text.cpp:289` | builder |
 | 2 | `split` | `app/client/dynamic_window_multi_line_text.cpp:329` | builder |
 | 2 | `dynamic_window_multi_line_text.h` | `app/client/dynamic_window_multi_line_text.h:17` | d24: header name assumed from the client's dynamic_window_multi_line_text.cpp |
+| 2 | `min_size` | `app/client/dynamic_window_multi_line_text.h:37` | builder: parameter of Set_Desired_Size |
 | 2 | `Is_Modified` | `app/client/dynamic_window_multi_line_text.h:42` | builder |
 | 2 | `Get_Current_Size` | `app/client/dynamic_window_multi_line_text.h:46` | builder |
 | 2 | `Get_Bounding_Box` | `app/client/dynamic_window_multi_line_text.h:47` | builder |
@@ -17583,11 +17584,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Or_Flags` | `app/client/dynamic_window_render_object.h:44` | builder: ORs bits in, returns the result  // PLACEMENT: provisional (D137): one inline for the four elements (DV5); the client's header for it is not shown |
 | 2 | `dest` | `app/client/dynamic_window_render_object.h:44` | builder: parameter of Or_Flags |
 | 2 | `bits` | `app/client/dynamic_window_render_object.h:44` | builder: parameter of Or_Flags |
+| 2 | `min_size` | `app/client/dynamic_window_render_object.h:50` | builder: parameter of Set_Desired_Size |
 | 2 | `box` | `app/client/dynamic_window_render_object.h:60` | builder: parameter of Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_render_object.h:64` | builder: parameter of Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_render_object.h:67` | builder: parameter of Set_Sort_Level |
-| 2 | `Set_Min_Size` | `app/client/dynamic_window_render_object.h:79` | builder: thunk miss at 0x51CA50 |
-| 2 | `min_size` | `app/client/dynamic_window_render_object.h:79` | builder: parameter of Set_Min_Size |
+| 2 | `min_size` | `app/client/dynamic_window_render_object.h:79` | builder: parameter of Set_Desired_Size |
 | 2 | `Set_Flags` | `app/client/dynamic_window_render_object.h:80` | builder: thunk miss |
 | 2 | `flags` | `app/client/dynamic_window_render_object.h:80` | builder: parameter of Set_Flags |
 | 2 | `Clear_Flags` | `app/client/dynamic_window_render_object.h:81` | builder: thunk miss |
@@ -17631,6 +17632,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child` | `app/client/dynamic_window_vertical.cpp:340` | builder: parameter of VerticalDynamicWindow::Remove |
 | 2 | `dynamic_window_vertical.h` | `app/client/dynamic_window_vertical.h:15` | d24: header name assumed from the client's dynamic_window_vertical.cpp |
 | 2 | `VerticalDynamicWindow` | `app/client/dynamic_window_vertical.h:21` | builder: parameter of VerticalDynamicWindow |
+| 2 | `min_size` | `app/client/dynamic_window_vertical.h:30` | builder: parameter of Set_Desired_Size |
 | 2 | `box` | `app/client/dynamic_window_vertical.h:40` | builder: parameter of Get_Bounding_Box |
 | 2 | `scene` | `app/client/dynamic_window_vertical.h:44` | builder: parameter of Add_Scene |
 | 2 | `level` | `app/client/dynamic_window_vertical.h:47` | builder: parameter of Set_Sort_Level |
@@ -31256,7 +31258,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `flags` | `app/client/dynamic_window_horizontal.h:32` | agree qwen+sonnet |
 | 3 | `flags` | `app/client/dynamic_window_horizontal.h:33` | agree qwen+sonnet |
 | 3 | `flags` | `app/client/dynamic_window_horizontal.h:37` | agree qwen+sonnet |
-| 3 | `MinSize` | `app/client/dynamic_window_horizontal.h:59` | agree qwen+sonnet: Set_Min_Size's |
+| 3 | `MinSize` | `app/client/dynamic_window_horizontal.h:59` | agree qwen+sonnet: Set_Desired_Size's |
 | 3 | `ContentSize` | `app/client/dynamic_window_horizontal.h:60` | agree qwen+sonnet: the widths summed, the tallest child |
 | 3 | `Size` | `app/client/dynamic_window_horizontal.h:64` | agree qwen+sonnet: Layout's |
 | 3 | `Position` | `app/client/dynamic_window_horizontal.h:65` | agree qwen+sonnet: Set_Position's |
@@ -31279,8 +31281,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DynamicWindowMoveGadgetClass` | `app/client/dynamic_window_move.h:29` | agree qwen+sonnet: neutral |
 | 3 | `gadget` | `app/client/dynamic_window_move.h:29` | agree: parameter of DynamicWindowMoveGadgetClass |
 | 3 | `DynamicWindowMultiLineTextClass` | `app/client/dynamic_window_multi_line_text.h:26` | agree qwen+sonnet: class from file (D24) |
-| 3 | `DynamicWindowMultiLineTextClass` | `app/client/dynamic_window_multi_line_text.h:29` | agree qwen+sonnet: the FAIL_IFs'; Set_Min_Size's; the base's |
-| 3 | `MinSize` | `app/client/dynamic_window_render_object.h:108` | agree qwen+sonnet: Set_Min_Size's |
+| 3 | `DynamicWindowMultiLineTextClass` | `app/client/dynamic_window_multi_line_text.h:29` | agree qwen+sonnet: the FAIL_IFs'; Set_Desired_Size's; the base's |
+| 3 | `MinSize` | `app/client/dynamic_window_render_object.h:108` | agree qwen+sonnet: Set_Desired_Size's |
 | 3 | `NaturalSize` | `app/client/dynamic_window_render_object.h:109` | agree qwen+sonnet: twice the model's box extent (0x51D0D0) |
 | 3 | `Size` | `app/client/dynamic_window_render_object.h:110` | agree qwen+sonnet: Get_Size's |
 | 3 | `Offset` | `app/client/dynamic_window_render_object.h:111` | agree qwen+sonnet: Set_Position adds it (the model's top-left corner, 0x51D0D0) |
@@ -31300,7 +31302,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `flags` | `app/client/dynamic_window_vertical.h:32` | agree qwen+sonnet |
 | 3 | `flags` | `app/client/dynamic_window_vertical.h:33` | agree qwen+sonnet |
 | 3 | `flags` | `app/client/dynamic_window_vertical.h:37` | agree qwen+sonnet |
-| 3 | `MinSize` | `app/client/dynamic_window_vertical.h:59` | agree qwen+sonnet: Set_Min_Size's |
+| 3 | `MinSize` | `app/client/dynamic_window_vertical.h:59` | agree qwen+sonnet: Set_Desired_Size's |
 | 3 | `ContentSize` | `app/client/dynamic_window_vertical.h:60` | agree qwen+sonnet: the widest child, the heights summed |
 | 3 | `Size` | `app/client/dynamic_window_vertical.h:64` | agree qwen+sonnet: Layout's |
 | 3 | `Position` | `app/client/dynamic_window_vertical.h:65` | agree qwen+sonnet: Set_Position's |
@@ -36675,7 +36677,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 166 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2804 |
+| thunk confirmed | 2810 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
@@ -37199,6 +37201,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Planet_Ore` | `app/client/co.h:240` |
 | probable | `Is_Planet_Rover` | `app/client/co.h:245` |
 | probable | `Is_Planet_Structure` | `app/client/co.h:246` |
+| probable | `Is_Planet_Unit` | `app/client/co.h:237` |
 | probable | `Is_Planet_Vehicle` | `app/client/co.h:242` |
 | probable | `Is_Render_State_Activated` | `app/shared/rs_track.h:293` |
 | probable | `Is_Ship` | `app/client/co.h:223` |
@@ -37715,7 +37718,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `protected:` | `app/shared/land.h:222` |
 | probable | `public:` | `app/client/client_lego_impl.h:104` |
 | probable | `public:` | `app/client/client_lego_impl.h:105` |
-| probable | `public:` | `app/client/co.h:237` |
 | probable | `public:` | `app/client/ui_combobox.h:30` |
 | probable | `public:` | `app/client/ui_registration.h:215` |
 | probable | `public:` | `app/client/ui_registration.h:216` |

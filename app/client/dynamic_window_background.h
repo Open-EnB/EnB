@@ -59,7 +59,7 @@ public:
 
 	void Set_Contents(const RefCountPtr<DynamicWindowElement> &contents);					// 0x516810  // NAME 1 [Set_Contents, contents]: 'Contents'
 
-	virtual void Set_Min_Size(const Vector2 &min_size);										// +0x08 0x5168F0 (FAIL_IF 'contents_min_size.X <= 0.0f')
+	virtual void Set_Desired_Size(const Vector2 &min_size);	// +0x08 0x5168F0 (FAIL_IF 'contents_min_size.X <= 0.0f')  // NAME 5 thunk confirmed [min_size 2]; was Set_Min_Size
 	virtual Vector2 Get_Min_Size() const;																// +0x20 0x516A00
 	virtual void Layout(const Vector2 &position, const Vector2 &size);							// +0x28 0x516AE0
 	virtual DynamicWindowContainerClass *Get_Container();										// +0x3C 0x516BB0

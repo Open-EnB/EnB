@@ -27,7 +27,7 @@ public:
 	void Insert_Element(const RefCountPtr<DynamicWindowElement> &element, int index);	// 0x518900 (FAIL_IF '!element')  // NAME 1 [Insert_Element, element, index]
 	void Add_Element(const RefCountPtr<DynamicWindowElement> &element);				// 0x518B10 (at the end)  // NAME 1 [Add_Element, element]
 
-	virtual void Set_Min_Size(const Vector2 &min_size);
+	virtual void Set_Desired_Size(const Vector2 &min_size);  // NAME 5 thunk confirmed [min_size 2]; was Set_Min_Size
 	virtual void Set_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Clear_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Set_Alignment(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
@@ -56,7 +56,7 @@ protected:
 	void Update_Content_Size();																// 0x519460  // NAME 1 [Update_Content_Size]
 
 	std::vector< RefCountPtr<DynamicWindowElement> > Elements;						// +0x0C  // NAME 1 [Elements]
-	Vector2 MinSize;																		// +0x1C  // NAME 3 agree qwen+sonnet: Set_Min_Size's
+	Vector2 MinSize;																		// +0x1C  // NAME 3 agree qwen+sonnet: Set_Desired_Size's
 	Vector2 ContentSize;																	// +0x24  // NAME 3 agree qwen+sonnet: the widths summed, the tallest child
 	bool ContentDirty;																		// +0x2C  // NAME 1 [ContentDirty]
 	int FillXCount;																			// +0x30 (children with flag 2)  // NAME 1 [FillXCount]
