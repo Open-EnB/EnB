@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5114 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14812 | 2915 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4103 |
+| 2 | one namer's description of what it is or does | 14820 | 2915 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4102 |
 
 ## For review (score 3 and below)
 
@@ -14995,7 +14995,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_466F10` | `app/shared/landdmap.h:15` | untagged neutral name |
 | 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.h:16` | unknown; a cell of the base mesh: its bounds (0x468BE0) and its four corner vertices (0x468920) |
 | 1 | `DisplacementMapLandClass` | `app/shared/landdmap.h:23` | unknown; the object Unknown_466E70 makes (0x90 bytes, vtable 0xAE8974, ctor 0x466BE0): the land's displacement-mapped |
-| 1 | `Unknown_466F40` | `app/shared/landdmap.h:31` | unknown; empty |
+| 1 | `Unknown_466F40` | `app/shared/landdmap.h:31` | neutral: empty body, use not shown |
 | 1 | `Unknown_4677B0` | `app/shared/landdmap.h:38` | unknown; the height field into the L8 texture (+0x34) |
 | 1 | `Unknown_467910` | `app/shared/landdmap.h:39` | unknown; the L8 texture's levels into the displacement map (+0x30) |
 | 1 | `Unknown_467A50` | `app/shared/landdmap.h:40` | unknown; the base mesh's index and vertex buffers |
@@ -17829,6 +17829,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hsv` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
 | 2 | `eff_particlejet.h` | `app/client/eff_particlejet.h:15` | d24: header name assumed from the client's eff_particlejet.cpp |
 | 2 | `position` | `app/client/eff_particlejet.h:29` | builder: parameter of Get_Closest_Position |
+| 2 | `texture_tm` | `app/client/eff_pass.cpp:214` | builder |
+| 2 | `texture_tm` | `app/client/eff_pass.cpp:242` | builder |
 | 2 | `eff_pass.h` | `app/client/eff_pass.h:15` | d24: header name assumed from the client's eff_pass.cpp |
 | 2 | `position` | `app/client/eff_pass.h:36` | builder: parameter of Get_Closest_Position |
 | 2 | `Pass` | `app/client/eff_pass.h:44` | what it holds |
@@ -19603,6 +19605,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `offset` | `app/client/mainview.cpp:1055` | builder |
 | 2 | `frame` | `app/client/mainview.cpp:1084` | builder |
 | 2 | `index` | `app/client/mainview.cpp:1132` | builder: parameter of MainViewClass::Profile_Child |
+| 2 | `proj` | `app/client/mainview.cpp:1231` | builder: view agreed by qwen+sonnet |
+| 2 | `proj` | `app/client/mainview.cpp:1231` | builder: parameter of proj |
+| 2 | `identity` | `app/client/mainview.cpp:1232` | builder |
 | 2 | `target` | `app/client/mainview.cpp:1419` | builder |
 | 2 | `set` | `app/client/mainview.cpp:1422` | builder: the changed TargetGameID field (a local: the client keeps its slot, frame 0x108) |
 | 2 | `threat_data_assessment` | `app/client/mainview.cpp:1432` | builder |
@@ -28847,6 +28852,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `field` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_u` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_v` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
+| 2 | `camera` | `app/shared/landdmap.h:31` | builder: parameter of Unknown_466F40 |
+| 2 | `lod` | `app/shared/landdmap.h:31` | builder: parameter of Unknown_466F40 |
+| 2 | `scale` | `app/shared/landdmap.h:31` | builder: parameter of Unknown_466F40 |
 | 2 | `Release_Displacement_Map` | `app/shared/landdmap.h:35` | (0x467750; inlined in the dtor) |
 | 2 | `Release_Height_Texture` | `app/shared/landdmap.h:36` | (0x467780; inlined in the dtor) |
 | 2 | `Read_Registry` | `app/shared/landdmap.h:37` | reads the DMap key's four values (0x468120) |
@@ -32431,7 +32439,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Previous` | `app/client/local_interface_sort.h:43` | agree qwen+sonnet: neutral |
 | 3 | `InterfaceSortScopeClass` | `app/client/local_interface_sort.h:48` | agree qwen+sonnet: neutral (D10) |
 | 3 | `view` | `app/client/mainview.cpp:1047` | agree qwen+sonnet |
-| 3 | `view` | `app/client/mainview.cpp:1231` | agree qwen+sonnet |
+| 3 | `view` | `app/client/mainview.cpp:1231` | agree: parameter of proj |
 | 3 | `MainViewOrbitalCallbackClass` | `app/client/mainview_orbital_callback.h:14` | agree qwen+sonnet: neutral (D10) |
 | 3 | `MainViewOrbitalCallbackClass` | `app/client/mainview_orbital_callback.h:17` | agree qwen+sonnet: neutral |
 | 3 | `Get_Item_Type_Name` | `app/client/manufacturing_category_ui_util.h:16` | agree qwen+sonnet; was Unknown_7EB4D0: neutral (D10) / neutral |

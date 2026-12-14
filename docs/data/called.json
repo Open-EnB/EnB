@@ -684,6 +684,12 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
+],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -942,6 +948,12 @@
 "?Get_Bounding_Sphere@MeshGeometryClass@@QAEXPAVSphereClass@@@Z": [
 "0x92A8E0"
 ],
+"?Get_Category_Count@WWMemoryLogClass@@SAHXZ": [
+"0x9ED6E0"
+],
+"?Get_Category_Name@WWMemoryLogClass@@SAPBDH@Z": [
+"0x9ED6F0"
+],
 "?Get_Clip_Planes@CameraClass@@QBEXAAM0@Z": [
 "0x945950"
 ],
@@ -950,6 +962,9 @@
 ],
 "?Get_Culling_System@CullableClass@@QBEPAVCullSystemClass@@XZ": [
 "0x8C8E60"
+],
+"?Get_Current_Allocated_Memory@WWMemoryLogClass@@SAHH@Z": [
+"0x9ED700"
 ],
 "?Get_DX8_Polygons@Debug_Statistics@@YAHXZ": [
 "0x993330"
@@ -992,6 +1007,9 @@
 ],
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
+],
+"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
+"0x926E60"
 ],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
@@ -1106,6 +1124,30 @@
 ],
 "?Get_Time_Since_Reset@WWProfileManager@@SAMXZ": [
 "0x9EAD70"
+],
+"?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
+"0x94C390",
+"0x94F000",
+"0x950DF0"
+],
+"?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
+"0x94F000",
+"0x950DF0"
+],
+"?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
+"0x9DAD20"
+],
+"?Get_Total_Allocation_Count@FastAllocatorGeneral@@QAEIXZ": [
+"0x9DAD60"
+],
+"?Get_Total_Buffer_Count@IndexBufferClass@@SAIXZ": [
+"0x94EFE0"
+],
+"?Get_Total_Buffer_Count@VertexBufferClass@@SAIXZ": [
+"0x950DD0"
+],
+"?Get_Total_Heap_Size@FastAllocatorGeneral@@QAEIXZ": [
+"0x9DACE0"
 ],
 "?Get_UV_Offset_Rate@SegmentedLineClass@@QAE?AVVector2@@XZ": [
 "0x969200"
@@ -1281,7 +1323,7 @@
 "?Multiply@Matrix3D@@SAXABV1@0PAV1@@Z": [
 "0x8C2CD0"
 ],
-"?Multiply@Matrix4@@SAXABV1@ABVMatrix3D@@PAV1@@Z": [
+"?Multiply@Matrix4x4@@SAXABV1@ABVMatrix3D@@PAV1@@Z": [
 "0x8DECC0"
 ],
 "?Navigate@DX8WebBrowser@@SAXPBD0@Z": [
@@ -1544,6 +1586,9 @@
 ],
 "?Reset_Colors@ParticleBufferClass@@QAEXAAU?$ParticlePropertyStruct@VVector3@@@@@Z": [
 "0x95EF40"
+],
+"?Reset_Counters@WWMemoryLogClass@@SAXXZ": [
+"0x9EDEF0"
 ],
 "?Reset_Current_Static_Sort_Lists_To_Default@WW3D@@SAXXZ": [
 "0x919080"
@@ -1851,7 +1896,7 @@
 "?Set_Texture_Tile_Factor@SegmentedLineClass@@QAEXM@Z": [
 "0x9693C0"
 ],
-"?Set_Texture_Transform@MatrixMapperClass@@QAEXABVMatrix4@@M@Z": [
+"?Set_Texture_Transform@MatrixMapperClass@@QAEXABVMatrix4x4@@M@Z": [
 "0x97F7A0"
 ],
 "?Set_Transform@RenderObjClass@@UAEXABVMatrix3D@@@Z": [
@@ -1968,6 +2013,12 @@
 "?Unknown_8B4560@@YA_K_K@Z": [
 "0x8B4560"
 ],
+"?Unknown_Get_Textures_Applied_Last_Frame@TextureBaseClass@@SAIXZ": [
+"0x94B910"
+],
+"?Unknown_Reset_Statistics@FastAllocatorGeneral@@QAEXXZ": [
+"0x9DADA0"
+],
 "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
 "0x9179D0"
 ],
@@ -2021,6 +2072,19 @@
 ],
 "?_Get_DX8_Back_Buffer@DX8Wrapper@@SAPAVSurfaceClass@@I@Z": [
 "0x926720"
+],
+"?_Get_Total_Locked_Surface_Count@TextureBaseClass@@SAHXZ": [
+"0x94C980"
+],
+"?_Get_Total_Locked_Surface_Size@TextureBaseClass@@SAHXZ": [
+"0x94C280"
+],
+"?_Get_Total_Texture_Count@TextureBaseClass@@SAHXZ": [
+"0x94C7B0"
+],
+"?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
+"0x94C390",
+"0x94F000"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -4061,6 +4125,9 @@
 "data:__real@4@3fe995217d0000000000": [
 "0xAED02C"
 ],
+"data:__real@4@3feb8000000000000000": [
+"0xAEEDD0"
+],
 "data:__real@4@3feb8637bd0000000000": [
 "0xAE7928"
 ],
@@ -5305,7 +5372,7 @@
 "??0Matrix3@@QAE@ABVMatrix3D@@@Z": [
 "0x8C3AA0"
 ],
-"??0Matrix3@@QAE@ABVMatrix4@@@Z": [
+"??0Matrix3@@QAE@ABVMatrix4x4@@@Z": [
 "0x8C3AE0"
 ],
 "??0MixFileFactoryClass@@QAE@PBDPAVFileFactoryClass@@@Z": [
@@ -5398,7 +5465,7 @@
 "??4Matrix3@@QAEAAV0@ABVMatrix3D@@@Z": [
 "0x8C3C70"
 ],
-"??9@YAHABVMatrix4@@0@Z": [
+"??9@YAHABVMatrix4x4@@0@Z": [
 "0x8DEEC0"
 ],
 "??RRandom3Class@@QAEHXZ": [
@@ -5683,10 +5750,10 @@
 "?Multiply@Matrix3D@@SAXABV1@0PAV1@@Z": [
 "0x8C2CD0"
 ],
-"?Multiply@Matrix4@@SAXABV1@0PAV1@@Z": [
+"?Multiply@Matrix4x4@@SAXABV1@0PAV1@@Z": [
 "0x8DE8F0"
 ],
-"?Multiply@Matrix4@@SAXABV1@ABVMatrix3D@@PAV1@@Z": [
+"?Multiply@Matrix4x4@@SAXABV1@ABVMatrix3D@@PAV1@@Z": [
 "0x8DECC0"
 ],
 "?Next@HashTableIteratorClass@@QAEXXZ": [
@@ -5827,7 +5894,7 @@
 "?Transform@VectorProcessorClass@@SAXPAVVector3@@PBV2@ABVMatrix3D@@H@Z": [
 "0x8D3260"
 ],
-"?Transform@VectorProcessorClass@@SAXPAVVector4@@PBVVector3@@ABVMatrix4@@H@Z": [
+"?Transform@VectorProcessorClass@@SAXPAVVector4@@PBVVector3@@ABVMatrix4x4@@H@Z": [
 "0x8D3300"
 ],
 "?Transform_Center_Extent_AABox@Matrix3D@@QBEXABVVector3@@0PAV2@1@Z": [
@@ -6127,7 +6194,7 @@
 "data:?DAZZLE_TEXTURE_STRING@@3PBDB": [
 "0xBBB304"
 ],
-"data:?DX8Transforms@DX8Wrapper@@1PAVMatrix4@@A": [
+"data:?DX8Transforms@DX8Wrapper@@1PAVMatrix4x4@@A": [
 "0xBFAFB8"
 ],
 "data:?DecalIDGenerator@DecalSystemClass@@1KA": [
@@ -6358,7 +6425,7 @@
 "data:?PreviousSyncTime@WW3D@@0IA": [
 "0xBFAE40"
 ],
-"data:?ProjectionMatrix@DX8Wrapper@@1VMatrix4@@A": [
+"data:?ProjectionMatrix@DX8Wrapper@@1VMatrix4x4@@A": [
 "0xC00570"
 ],
 "data:?Quads@@3PAVDX8IndexBufferClass@@A": [
