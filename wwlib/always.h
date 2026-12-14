@@ -170,8 +170,8 @@ template <class T> T max(T a,T b)
 #endif
 /*
 **	EnB import: Zero Hour's WW libraries use these macros from its always.h. In a release build
-**	without the Generals memory pools they are plain operator new and an empty base class; these
-**	are those definitions, for the Zero Hour files imported beside Renegade's always.h.
+**	without the Generals memory pools they map to ordinary new and an empty glue macro.
+**	Keep these definitions for the Zero Hour files imported beside Renegade's always.h.
 */
 #ifndef W3DNEW
 #define MSGW3DNEW(MSG)					new
@@ -179,9 +179,11 @@ template <class T> T max(T a,T b)
 #define W3DNEW							new
 #define W3DNEWARRAY						new
 #define W3DMPO_GLUE(ARGCLASS)
-class W3DMPO { };
+
 #endif
 
 // Earth & Beyond client (reconstruction): changes to Renegade's always.h (frozen 2026-11-07 from importer.py)
 // EnB: the lines from "EnB import" to the end were appended (APPENDS): Zero Hour's allocation macros (W3DNEW,
-//       W3DMPO_GLUE, W3DMPO) in their release form, appended for the Zero Hour files built against Renegade's always.h
+//       W3DMPO_GLUE) in their release form, appended for the Zero Hour files built against Renegade's always.h
+// EnB: Omit the W3DMPO class as in Renegade (D9). The client has no pool vptr at 0x9BA5D0. Omitting the
+//       empty fallback also reproduces the argument load order in Make_UV_Array_Unique at 0x947310.

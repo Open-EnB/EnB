@@ -1,0 +1,1477 @@
+{
+ "address": "0x947310",
+ "symbol": "?Make_UV_Array_Unique@MeshMatDescClass@@QAEXHH@Z",
+ "base": "69833120bf01fe150272af668b9fe8eb312ec379",
+ "file": "ww3d2/meshmatdesc.cpp",
+ "base_sha256": "7bbc9acdd3b45eb18e4dfe2ece1167ef8bbeadd1915d00dc0ae4cf1c8316dd4d",
+ "R_source_sha256": "18626a151b3a0b44ad289b96ba704238d77fa5231dd7d264833686d61473a1c4",
+ "counts": {
+  "all": 121,
+  "stock": 78,
+  "successful_stock": 72,
+  "compiler_invalid": 6,
+  "launch_or_guard_failures": 0,
+  "generated_but_untested": 0,
+  "traced_repeats": 43,
+  "local_changed_inputs": 54,
+  "local_successful": 50,
+  "local_valid_forms": 38,
+  "local_ineligible_diagnostics": 10,
+  "local_copy_constructor_controls": 2,
+  "local_invalid": 4,
+  "local_raw_groups": 10,
+  "local_masked_groups": 9,
+  "stock_raw_groups": 11,
+  "stock_masked_groups": 10,
+  "stock_exact_diagnostic_and_proposed": 12
+ },
+ "compiler": "VC6 SP4 /nologo /c /MT /W3 [/Z7] /O2 /Ob2 /D ENABLE_WWPROFILE /D USE_WWSHADE /DWIN32 /D_WINDOWS /DWIN32_LEAN_AND_MEAN /DWINVER=0x400 /DNDEBUG. HEAD includes wwdebug wwlib wwmath wwsaveload wwaudio ww3d2 wwshade DX8 RAD libs/wwonline libs/sgistl root. R includes wwlib wwdebug WWMath wwsaveload WWAudio ww3d2 DX8 RAD. All local inputs use the HEAD source location and headers with /Z7.",
+ "method": "Use named Git trees. Overlays replace only the listed paths from the given commit. Line edits are [first,stop,new_text] on the parent bytes decoded as Latin-1 and split with splitlines(True). Apply in reverse list order and reencode Latin-1. Header values are [result SHA256,edits]. Each local input starts from base. Methods, headers, and references are diagnostics unless specifically kept by the coordinator.",
+ "header_roots": {
+  "HEAD": {
+   "commit": "69833120bf01fe150272af668b9fe8eb312ec379"
+  },
+  "R": {
+   "repository": "electronicarts/CnC_Renegade",
+   "commit": "3e00c3a1b97381bb28be89a35b856375e0629a08",
+   "subdir": "Code"
+  },
+  "before": {
+   "commit": "020ba84298ba85e8cb86bff9f5a10019e01c5e1b"
+  },
+  "after": {
+   "commit": "42ce2fe6aa504be4d17c25b3aeb7e11b47b40388"
+  },
+  "grid-before": {
+   "commit": "3026065ebc156aa4be1227bf900da2135ff1621b"
+  },
+  "grid-after": {
+   "commit": "9897010e7da033287bfff2dde8a54e352c44323c"
+  },
+  "only-matrix4": {
+   "commit": "020ba84298ba85e8cb86bff9f5a10019e01c5e1b",
+   "overlay": {
+    "wwmath/matrix4.h": "42ce2fe6aa504be4d17c25b3aeb7e11b47b40388"
+   }
+  },
+  "before-mapper": {
+   "commit": "42ce2fe6aa504be4d17c25b3aeb7e11b47b40388",
+   "overlay": {
+    "ww3d2/mapper.h": "020ba84298ba85e8cb86bff9f5a10019e01c5e1b"
+   }
+  },
+  "before-matrixmapper": {
+   "commit": "42ce2fe6aa504be4d17c25b3aeb7e11b47b40388",
+   "overlay": {
+    "ww3d2/matrixmapper.h": "020ba84298ba85e8cb86bff9f5a10019e01c5e1b"
+   }
+  },
+  "no-mpo": {
+   "parent": "HEAD",
+   "edits": {
+    "ww3d2/aabtree.h": [
+     "171bb90454c916db1c4bd2e1d5c64033c896cbfb9d1bccba6a87e3742de6b4dc",
+     [
+      [87, 88, "class AABTreeClass : public RefCountClass\n"]
+     ]
+    ],
+    "ww3d2/dazzle.h": [
+     "1bbfa292cf3ea256e1ec4e6c5ae56ec1d1893db7f4196462a902064fcafd9bf5",
+     [
+      [360, 361, "class DazzlePrototypeClass : public PrototypeClass\n"]
+     ]
+    ],
+    "ww3d2/dx8fvf.h": [
+     "039f4c7ef77f84bd3226a0a21262cdaa05c1351bf90cf18bd7a1f428e24642b8",
+     [
+      [252, 253, "class FVFInfoClass\n"]
+     ]
+    ],
+    "ww3d2/mapper.h": [
+     "910f608f15f3fccc27240ffc9514e9cf6c95bf8f669a844a3f892b5ffc9415c0",
+     [
+      [61, 62, "class TextureMapperClass : public RefCountClass\n"]
+     ]
+    ],
+    "ww3d2/part_ldr.h": [
+     "025c69860c8192072fe40e226aa0220385210c31ff61f382b7daecf7c8783c25",
+     [
+      [328, 329, "class ParticleEmitterPrototypeClass : public PrototypeClass \n"]
+     ]
+    ],
+    "ww3d2/ringobj.h": [
+     "5b862d4273570c4218c982dda0b61a6e5a53291443c2b9d61863af7a3df71705",
+     [
+      [331, 332, "class RingPrototypeClass : public PrototypeClass\n"]
+     ]
+    ],
+    "ww3d2/sphereobj.h": [
+     "b949e446ee5f1ea27a0ec958bf5d27ce6e7f3b1f1e8d1fdfb122ae1b82042bc6",
+     [
+      [442, 443, "class SpherePrototypeClass : public PrototypeClass\n"]
+     ]
+    ],
+    "ww3d2/surfaceclass.h": [
+     "de4dec588b40ae6082ac710cc5c6530acb5a142576a35f436c5848b8cc3e6b82",
+     [
+      [60, 61, "class SurfaceClass : public RefCountClass\n"]
+     ]
+    ],
+    "wwlib/always.h": [
+     "cb92a0dc99fd5ed9b4023482ec6009ba15b9df3920e552a70dd31955d38f6952",
+     [
+      [181, 182, "\n"]
+     ]
+    ]
+   }
+  },
+  "no-mpo-clean": {
+   "parent": "no-mpo",
+   "edits": {
+    "ww3d2/aabtree.h": [
+     "8123c0df3ddd6a8ab18e834e201f634089079633ab5234304a1ec88a30c03bf6",
+     [
+      [89, 90, "\n"]
+     ]
+    ],
+    "ww3d2/dazzle.h": [
+     "5d6c6fc6774356844a496dc646f5491e939f39527ca031ae8bc77c09de07b315",
+     [
+      [362, 363, "\n"]
+     ]
+    ],
+    "ww3d2/dx8fvf.h": [
+     "16539e0e25bdd8f2bc5669ed717314906237b1d0fa29a19ba202e2b4ad758c4a",
+     [
+      [254, 255, "\n"]
+     ]
+    ],
+    "ww3d2/mapper.h": [
+     "db865e7c288d637f1ae9e1894fe4bccb15acef473c1d4135f8129a0a41ae54e8",
+     [
+      [121, 122, "\n"],
+      [144, 145, "\n"],
+      [187, 188, "\n"],
+      [231, 232, "\n"],
+      [258, 259, "\n"],
+      [285, 286, "\n"],
+      [315, 316, "\n"],
+      [346, 347, "\n"],
+      [359, 360, "\n"],
+      [372, 373, "\n"],
+      [406, 407, "\n"],
+      [418, 419, "\n"],
+      [430, 431, "\n"],
+      [444, 445, "\n"],
+      [464, 465, "\n"],
+      [482, 483, "\n"],
+      [513, 514, "\n"]
+     ]
+    ],
+    "ww3d2/part_ldr.h": [
+     "88dcb6f26d9b5864648714329ac35972d11278b4a85baf80eceb62c223e462ce",
+     [
+      [330, 331, "\n"]
+     ]
+    ],
+    "ww3d2/ringobj.h": [
+     "ff6b0b4322c13d82ea6062cf33ed353abd3c4de847607c49f55fcf25285ee168",
+     [
+      [333, 334, "\n"]
+     ]
+    ],
+    "ww3d2/sphereobj.h": [
+     "dd9bae1f9a91bf79082d8ef177d503ba73cc45000b427864e40adde2151ed4e3",
+     [
+      [444, 445, "\n"]
+     ]
+    ],
+    "ww3d2/surfaceclass.h": [
+     "589fa74e50621200181542075cffd1620e36ea8de3bb19733f1bab7a6665a673",
+     [
+      [62, 63, "\n"]
+     ]
+    ],
+    "wwlib/always.h": [
+     "43167c1f97b0f1892320b8c1ff3a8768dc7376b33cb1569af6d774172c22913e",
+     [
+      [180, 181, "\n"]
+     ]
+    ]
+   }
+  },
+  "drop-bases": {
+   "parent": "no-mpo",
+   "edits": {
+    "wwlib/always.h": [
+     "14b3a0808b5fb165b5e819da1ae5c9fc348de198ee32cf249692db972128e8fb",
+     [
+      [
+       181,
+       182,
+       "class W3DMPO { };\n"
+      ]
+     ]
+    ]
+   }
+  },
+  "remove-all-glue": {
+   "parent": "no-mpo",
+   "edits": {
+    "ww3d2/aabtree.h": [
+     "8123c0df3ddd6a8ab18e834e201f634089079633ab5234304a1ec88a30c03bf6",
+     [
+      [89, 90, "\n"]
+     ]
+    ],
+    "ww3d2/dazzle.h": [
+     "5d6c6fc6774356844a496dc646f5491e939f39527ca031ae8bc77c09de07b315",
+     [
+      [362, 363, "\n"]
+     ]
+    ],
+    "ww3d2/dx8fvf.h": [
+     "16539e0e25bdd8f2bc5669ed717314906237b1d0fa29a19ba202e2b4ad758c4a",
+     [
+      [254, 255, "\n"]
+     ]
+    ],
+    "ww3d2/dynamesh.h": [
+     "0ca9bc84bc2e2b739565635fc10523f1b2b789cf5d76adbd5a71f24eeb2cfae6",
+     [
+      [60, 61, "\n"]
+     ]
+    ],
+    "ww3d2/mapper.h": [
+     "db865e7c288d637f1ae9e1894fe4bccb15acef473c1d4135f8129a0a41ae54e8",
+     [
+      [121, 122, "\n"],
+      [144, 145, "\n"],
+      [187, 188, "\n"],
+      [231, 232, "\n"],
+      [258, 259, "\n"],
+      [285, 286, "\n"],
+      [315, 316, "\n"],
+      [346, 347, "\n"],
+      [359, 360, "\n"],
+      [372, 373, "\n"],
+      [406, 407, "\n"],
+      [418, 419, "\n"],
+      [430, 431, "\n"],
+      [444, 445, "\n"],
+      [464, 465, "\n"],
+      [482, 483, "\n"],
+      [513, 514, "\n"]
+     ]
+    ],
+    "ww3d2/matrixmapper.h": [
+     "7ae74441368e65122494c5848984977bffe4934cf9f938cdd0913c6f6fdc22ca",
+     [
+      [64, 65, "\n"]
+     ]
+    ],
+    "ww3d2/part_ldr.h": [
+     "88dcb6f26d9b5864648714329ac35972d11278b4a85baf80eceb62c223e462ce",
+     [
+      [330, 331, "\n"]
+     ]
+    ],
+    "ww3d2/ringobj.h": [
+     "ff6b0b4322c13d82ea6062cf33ed353abd3c4de847607c49f55fcf25285ee168",
+     [
+      [333, 334, "\n"]
+     ]
+    ],
+    "ww3d2/sphereobj.h": [
+     "dd9bae1f9a91bf79082d8ef177d503ba73cc45000b427864e40adde2151ed4e3",
+     [
+      [444, 445, "\n"]
+     ]
+    ],
+    "ww3d2/surfaceclass.h": [
+     "589fa74e50621200181542075cffd1620e36ea8de3bb19733f1bab7a6665a673",
+     [
+      [62, 63, "\n"]
+     ]
+    ],
+    "ww3d2/texture.h": [
+     "6e6bf55d573dcedf4cc3910ea2a07f33756596cac0a5fa4a18b27dc3964d3ddf",
+     [
+      [272, 273, "\n"]
+     ]
+    ],
+    "ww3d2/texturethumbnail.h": [
+     "a73ef6514ea0639e9367dff602754764de4b0bea90acb4fd9f90a42bca9786a7",
+     [
+      [89, 90, "\n"]
+     ]
+    ],
+    "wwlib/always.h": [
+     "43167c1f97b0f1892320b8c1ff3a8768dc7376b33cb1569af6d774172c22913e",
+     [
+      [180, 181, "\n"]
+     ]
+    ],
+    "wwshade/shdsubmesh.h": [
+     "08774a2ee376de19a062471b4aed73a3e878ad7bd9441d0ca4ef0874c314639c",
+     [
+      [60, 61, "\n"]
+     ]
+    ]
+   }
+  },
+  "faithful": {
+   "parent": "no-mpo",
+   "edits": {
+    "ww3d2/aabtree.h": [
+     "b01ec5d3b23abcb74e02415664969bed5d1cafaee628ddc25da04257f2009b76",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [354, 354, "\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ],
+    "ww3d2/dazzle.h": [
+     "ab7a374bb912ff63a0571fe81f3fd9f6f740e6b6c256a8cc5dc530c775d84a97",
+     [
+      [404, 404, "\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ],
+    "ww3d2/dx8fvf.h": [
+     "0b9f1045f14feeb557cd04fd68bb63c330a25fc425c7b49c61f4486f3b7af3b8",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [290, 290, "\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ],
+    "ww3d2/mapper.h": [
+     "8628ea1287b29803e22f11a792328cb230c168ce72084d5d9a92b23fcadcd838",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [575, 576, "#endif\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ],
+    "ww3d2/part_ldr.h": [
+     "a731bbd22edcd6af80f612cc0ed64a4051854fdb48ed257d5c2a6b4f29495007",
+     [
+      [328, 329, "class ParticleEmitterPrototypeClass : public PrototypeClass\n"],
+      [391, 391, "\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ],
+    "ww3d2/ringobj.h": [
+     "6044eb7e43370db9ba80c0d6e22ade9bab80596faf8a3e85e8c7e56bd09acb74",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [374, 374, "\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ],
+    "ww3d2/sphereobj.h": [
+     "ae08b9b283698be907e38fa63aa150863e08812b5acbdfa53c1b57a48688fa27",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [483, 483, "\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ],
+    "ww3d2/surfaceclass.h": [
+     "f5141f1ee8641d46c96998e0553bb743fa32288d5af2926179927e8dda5c142d",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [154, 154, "\n// EnB: Keep Renegade's base declaration. Zero Hour's W3DMPO is for Generals memory pools (D9).\n"]
+     ]
+    ]
+   }
+  },
+  "proposed": {
+   "parent": "no-mpo",
+   "edits": {
+    "ww3d2/aabtree.h": [
+     "3955f491cb2c0ff2bbd69b5ba5dbbb50c67ad0d1c0ca265527ff0d51e9a66290",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [354, 354, "\n// Earth & Beyond client (reconstruction): changes to Zero Hour's aabtree.h\n// EnB: AABTreeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       0x9B2E60 initializes the reference count at +4. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "ww3d2/dazzle.h": [
+     "9a0b9323f8d3f8c91b37627faaf6c94c537281160b044ef5420dffa3427b7f23",
+     [
+      [404, 404, "// EnB: DazzlePrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The four slots at 0xB12598 match Renegade. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "ww3d2/dx8fvf.h": [
+     "b9b1812b97051d609d1398e58de15546b75128c50ec5513a83afe6f7f833b15a",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [290, 290, "\n// Earth & Beyond client (reconstruction): changes to Zero Hour's dx8fvf.h\n// EnB: FVFInfoClass. Use Renegade's declaration without W3DMPO (D9).\n//       0x9BA5D0 stores FVF at offset zero. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "ww3d2/mapper.h": [
+     "ac7d6ce08ea782012724f03abaede7afe86209e9d5ee66e047da61fd97e2d832",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [575, 576, "#endif\n\n// Earth & Beyond client (reconstruction): changes to Zero Hour's mapper.h\n// EnB: TextureMapperClass. Use Renegade's base declaration without W3DMPO (D9).\n//       0x932150 writes the reference count at +4 and Stage at +8. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "ww3d2/part_ldr.h": [
+     "a59288170e974c88abb6c42b18c3e8416d86c54bd7e9a8fb0bf2712ff95fab2f",
+     [
+      [328, 329, "class ParticleEmitterPrototypeClass : public PrototypeClass\n"],
+      [391, 391, "// EnB: ParticleEmitterPrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The five slots at 0xB10A60 match Renegade. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "ww3d2/ringobj.h": [
+     "72d413ca63d459df93b70fdc3e51efc19e0b575ca8819e979b94a62c2083523d",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [374, 374, "// EnB: RingPrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The four slots at 0xB10900 match Renegade. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "ww3d2/sphereobj.h": [
+     "72865084689cc45317db6958300be3e5b8efade1f166c0d69fc772deda7d17d3",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [483, 483, "// EnB: SpherePrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The four slots at 0xB106C8 match Renegade. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "ww3d2/surfaceclass.h": [
+     "37b5034affde92ef593a0bc1bfca755731fb1e72b2b5a0ab08b3206fc0c50445",
+     [
+      [3, 4, "**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],
+      [153, 154, "// Earth & Beyond client (reconstruction): changes to Zero Hour's surfaceclass.h\n// EnB: SurfaceClass. Use Renegade's base declaration without W3DMPO (D9).\n//       0x94D590 initializes the reference count at +4. See also always.h and 0x947310.\n"]
+     ]
+    ],
+    "wwlib/always.h": [
+     "c8b10e135c5ce9c181a3f1a002febf5fd60ba5763c9935984f348e73b34a04d3",
+     [
+      [172, 174, "**\twithout the Generals memory pools they map to ordinary new and an empty glue macro.\n**\tKeep these definitions for the Zero Hour files imported beside Renegade's always.h.\n"],
+      [186, 187, "//       W3DMPO_GLUE) in their release form, appended for the Zero Hour files built against Renegade's always.h\n// EnB: Omit the W3DMPO class as in Renegade (D9). The client has no pool vptr at 0x9BA5D0. Omitting the\n//       empty fallback also reproduces the argument load order in Make_UV_Array_Unique at 0x947310.\n"]
+     ]
+    ]
+   }
+  }
+ },
+ "controls_columns": ["category", "source_tree", "header_tree", "source_location", "Z7", "code"],
+ "controls": {
+  "setup-serial": ["control", "HEAD", "HEAD", "HEAD", true, "c0"],
+  "setup-parallel": ["control", "HEAD", "HEAD", "HEAD", true, "c0"],
+  "fresh": ["control", "HEAD", "HEAD", "HEAD", true, "c0"],
+  "noz": ["flag diagnostic", "HEAD", "HEAD", "HEAD", false, "c0"],
+  "EA": ["reference", "R", "R", "R", false, "c1"],
+  "EA-z7": ["reference", "R", "R", "R", true, "c1"],
+  "head-EA": ["reference", "HEAD", "R", "HEAD", true, "compile_error"],
+  "ea-HEAD": ["reference", "R", "HEAD", "HEAD", true, "c0"],
+  "head-ea2": ["reference", "HEAD", "R", "external", true, "c1"],
+  "before": ["history", "before", "before", "before", true, "c1"],
+  "after": ["history", "after", "after", "after", true, "c0"],
+  "grid-before": ["history", "grid-before", "grid-before", "grid-before", true, "c0"],
+  "grid-after": ["history", "grid-after", "grid-after", "grid-after", true, "c1"],
+  "only-matrix4": ["history", "only-matrix4", "only-matrix4", "only-matrix4", true, "c1"],
+  "before-mapper": ["history", "before-mapper", "before-mapper", "before-mapper", true, "c1"],
+  "before-matrixmapper": ["history", "before-matrixmapper", "before-matrixmapper", "before-matrixmapper", true, "c0"],
+  "repeat": ["repeat", "HEAD", "HEAD", "HEAD", true, "c0"],
+  "no-mpo": ["mpo", "HEAD", "no-mpo", "no-mpo", true, "c1"],
+  "no-mpo-clean": ["mpo", "HEAD", "no-mpo-clean", "no-mpo-clean", true, "compile_error"],
+  "drop-bases": ["mpo", "HEAD", "drop-bases", "drop-bases", true, "c0"],
+  "remove-all-glue": ["mpo", "HEAD", "remove-all-glue", "remove-all-glue", true, "c1"],
+  "faithful": ["mpo", "HEAD", "faithful", "faithful", true, "c1"],
+  "proposed": ["mpo", "HEAD", "proposed", "proposed", true, "c1"],
+  "proposed-repeat": ["repeat", "HEAD", "proposed", "proposed", true, "c1"]
+ },
+ "local_columns": ["source_sha256", "edits", "category", "code", "optional_note"],
+ "local": {
+  "pass": [
+   "652d13abb3386cc68f43f30365ed2971cdc95e4b8572f6187ed607875ae9648c",
+   [
+    [
+     580,
+     585,
+     "\tpass = UVSource[pass][stage];\n\tif (UV[pass]->Num_Refs() > 1) {\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(*UV[pass]));\n\t\tUV[pass]->Release_Ref();\n\t\tUV[pass] = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "c2"
+  ],
+  "accessor": [
+   "d4a551af7e614a18dc11f386aaf25f5aecd5e410d47f498326e6701cb0ca16fb",
+   [
+    [580, 581, "\tint uvindex = Get_UV_Source(pass,stage);\n"]
+   ],
+   "form",
+   "c0"
+  ],
+  "const": [
+   "60f4375b2da2f53d8682c39a3f25cfbe1f8d9b97bc2ad80894530554764c412f",
+   [
+    [
+     580,
+     581,
+     "\tconst int uvindex = UVSource[pass][stage];\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "signedness": [
+   "04969110b5079b591d0da2bbcdf6f361a68c763f3ae996cac4fb667d0110a83b",
+   [
+    [
+     580,
+     581,
+     "\tunsigned uvindex = UVSource[pass][stage];\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "row": [
+   "f8867261a37f45cb87a673ca8dc7021d31c61e55fe82f71ecef4afbbf65d9281",
+   [
+    [
+     580,
+     581,
+     "\tconst int * row = UVSource[pass];\n\tint uvindex = row[stage];\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "constref": [
+   "3318a6a891ae1ad9d6215784ed9854acce0956836cf98c433b8ff8df5eae38c4",
+   [
+    [
+     580,
+     581,
+     "\tconst int & index = UVSource[pass][stage];\n\tint uvindex = index;\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "buffer": [
+   "02ca0f50e9a0c9ed91a4589e6d646ab8869f3af9ec4d6b2e177c417123dbb4bf",
+   [
+    [
+     581,
+     585,
+     "\tUVBufferClass ** entry = &UV[uvindex];\n\tif ((*entry)->Num_Refs() > 1) {\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(**entry));\n\t\t(*entry)->Release_Ref();\n\t\t*entry = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "c3"
+  ],
+  "flatten": [
+   "7ec9f70099817176bd7581a947a6a525080dd596faa27398f76c2af5b1eac918",
+   [
+    [
+     580,
+     581,
+     "\tint slot = pass * MAX_TEX_STAGES;\n\tslot += stage;\n\tint uvindex = ((int *)UVSource)[slot];\n"
+    ]
+   ],
+   "diagnostic",
+   "c0",
+   "Flat array traversal can exceed the first inner array."
+  ],
+  "source-member": [
+   "7bb2e720f86e1425b1d659280cde84c151a830b5a90b2cb06ea2f570cec8f3fb",
+   [
+    [
+     580,
+     581,
+     "\tint (MeshMatDescClass::* sources)[MAX_PASSES][MAX_TEX_STAGES] = &MeshMatDescClass::UVSource;\n\tint uvindex = (this->*sources)[pass][stage];\n"
+    ]
+   ],
+   "form",
+   "compile_error"
+  ],
+  "row-reference": [
+   "a5cfb7abd640d38630c21ec551b1197dd2f72a799a994b940cf56506b7a70949",
+   [
+    [
+     580,
+     581,
+     "\tconst int (& row)[MAX_TEX_STAGES] = UVSource[pass];\n\tint uvindex = row[stage];\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "pass-reference": [
+   "ab321c0ede7fbec791edaef4e1bc2c694227169c50fa9ac9f6470578ae6e278e",
+   [
+    [
+     580,
+     581,
+     "\tconst int & row = pass;\n\tint uvindex = UVSource[row][stage];\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "stage-reference": [
+   "ae09d941ee606e56ba21c6b32a448efc4fa0c6fdabf9333685eafabf33b8e31f",
+   [
+    [
+     580,
+     581,
+     "\tconst int & column = stage;\n\tint uvindex = UVSource[pass][column];\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "index-reference": [
+   "2ff54205a82ce43c6ea640866bdf4af009821642666d950df6341f6de05853be",
+   [
+    [
+     580,
+     581,
+     "\tint & uvindex = pass;\n\tuvindex = UVSource[pass][stage];\n"
+    ]
+   ],
+   "form",
+   "c2"
+  ],
+  "index-accessor": [
+   "13a86099072d6206f6107293d8c0349e87cad78890ed77707a7707f74ed76b9c",
+   [
+    [580, 581, "\tint & uvindex = pass;\n\tuvindex = Get_UV_Source(pass,stage);\n"]
+   ],
+   "form",
+   "c2"
+  ],
+  "source-cast": [
+   "4367ecf858191c4fac2a7c5e9b032065f34b1ef5e92f1c9c495cc63225e49ecd",
+   [
+    [
+     580,
+     581,
+     "\tint uvindex = UVSource[(unsigned)pass][(unsigned)stage];\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "value-pointer": [
+   "80bdd7720f7e06f9fdf8a8558dc6ba04c8d6223648738b87faf8463af775ce44",
+   [
+    [
+     580,
+     581,
+     "\tconst int * source = &UVSource[pass][stage];\n\tint uvindex = *source;\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "pointer-member": [
+   "decf3775f490555f3d2eaa2ecd68b2fca104e330a3c5b50f0323326f3d3ad0d1",
+   [
+    [
+     580,
+     580,
+     "\tUVBufferClass * (MeshMatDescClass::* buffers)[MAX_UV_ARRAYS] = &MeshMatDescClass::UV;\n"
+    ],
+    [
+     581,
+     585,
+     "\tif ((this->*buffers)[uvindex]->Num_Refs() > 1) {\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(*(this->*buffers)[uvindex]));\n\t\t(this->*buffers)[uvindex]->Release_Ref();\n\t\t(this->*buffers)[uvindex] = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "compile_error"
+  ],
+  "descriptor-reference": [
+   "aa5244f92a9c8408f92810e757fc1efdf3ff813dd5b6eb78c59a69c0086b3008",
+   [
+    [
+     580,
+     585,
+     "\tMeshMatDescClass & desc = *this;\n\tint uvindex = desc.Get_UV_Source(pass,stage);\n\tif (desc.UV[uvindex]->Num_Refs() > 1) {\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(*desc.UV[uvindex]));\n\t\tdesc.UV[uvindex]->Release_Ref();\n\t\tdesc.UV[uvindex] = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "named-refs": [
+   "fccdeb71acd694a035e0e4e0ec6e9902721437170efd2de7bbd76402356256b9",
+   [
+    [
+     581,
+     582,
+     "\tconst int refs = UV[uvindex]->Num_Refs();\n\tif (refs > 1) {\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "named-shared": [
+   "666779ac79afcc955c239fc74cab4c1313ef159ad7706dbd6f01ea43d46bc240",
+   [
+    [
+     581,
+     582,
+     "\tconst bool shared = UV[uvindex]->Num_Refs() > 1;\n\tif (shared) {\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "guard-unsigned": [
+   "e1c91a787b753b68917e3b5513cac7570bbb2fc764c5962ef6d39d1e85c53f13",
+   [
+    [
+     581,
+     582,
+     "\tif (UV[uvindex]->Num_Refs() > 1U) {\n"
+    ]
+   ],
+   "diagnostic",
+   "c4",
+   "Changes the branch for negative reference counts."
+  ],
+  "guard-two": [
+   "3e296896638042e5590e06e9bc689747b07ce99ad00e57b00e59baabe32f7af5",
+   [
+    [
+     581,
+     582,
+     "\tif (UV[uvindex]->Num_Refs() >= 2) {\n"
+    ]
+   ],
+   "form",
+   "c5"
+  ],
+  "guard-return": [
+   "76ad8a16dd3d2d5eefd6c1bc0b38b6a21fcd58b31c6d151577ef8e3a482002a3",
+   [
+    [
+     581,
+     582,
+     "\tif (UV[uvindex]->Num_Refs() <= 1) return;\n\t{\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "guard-two-return": [
+   "b9e60c04912eaaa50be542eda07a17d8390fe49a4a649a90440b9c50dda3b790",
+   [
+    [
+     581,
+     582,
+     "\tif (UV[uvindex]->Num_Refs() < 2) return;\n\t{\n"
+    ]
+   ],
+   "form",
+   "c5"
+  ],
+  "guard-refcount": [
+   "746452146ae0f668f3691d82d137e66bef879dedcf91b1701f33b71304b4ef3d",
+   [
+    [
+     581,
+     582,
+     "\tconst RefCountClass & buffer = *UV[uvindex];\n\tif (buffer.Num_Refs() > 1) {\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "guard-buffer": [
+   "9b52cc41ceb2be3d68ff0eeacae257f63c514b028ea98be0dcdea3294c186f15",
+   [
+    [
+     581,
+     582,
+     "\tUVBufferClass * buffer = UV[uvindex];\n\tif (buffer->Num_Refs() > 1) {\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "guard-named": [
+   "68d3f64d4985bfc28ee6b2d836434a5513f671b2ab3d8f476d47dba6849345c2",
+   [
+    [
+     581,
+     582,
+     "\tint uvrefs = UV[uvindex]->Num_Refs();\n\tif (uvrefs <= 1) return;\n\t{\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "unique-result": [
+   "2a73c41da96c45e43412abce5f2a296183c8746898b87986ef58ec32d37365c7",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv;\n\t\tunique_uv = NEW_REF(UVBufferClass,(*UV[uvindex]));\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "named-release": [
+   "a5dddbc755a37027c591e0304c135fdbbf0c42c212786f541bd9f59611fe2f26",
+   [
+    [
+     583,
+     584,
+     "\t\tUVBufferClass * old_uv = UV[uvindex];\n\t\told_uv->Release_Ref();\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "release-reference": [
+   "68bc435d971d4f7d1e28de93ffcd94bc145c5fbcd58e799d1ee8135018c6c91d",
+   [
+    [
+     583,
+     584,
+     "\t\tUVBufferClass & old_uv = *UV[uvindex];\n\t\told_uv.Release_Ref();\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "release-entry": [
+   "8b370924582e50f1d804a8cddc2e356353380cf96ad2f9b99c006b6911dffc1e",
+   [
+    [
+     583,
+     585,
+     "\t\tUVBufferClass *& entry = UV[uvindex];\n\t\tentry->Release_Ref();\n\t\tentry = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "source-entry": [
+   "14b326c7f1637fd717ec971d1453490d518f5915d9f721e84ba3172c69b95608",
+   [
+    [
+     582,
+     585,
+     "\t\tUVBufferClass *& entry = UV[uvindex];\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(*entry));\n\t\tentry->Release_Ref();\n\t\tentry = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "c0"
+  ],
+  "pass-index-get": [
+   "c1acd5af761c10705b5ebbc3f9869401dc769a358533ed4f344cc991361b6dc3",
+   [
+    [
+     580,
+     585,
+     "\tpass = Get_UV_Source(pass,stage);\n\tif (UV[pass]->Num_Refs() > 1) {\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(*UV[pass]));\n\t\tUV[pass]->Release_Ref();\n\t\tUV[pass] = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "c2"
+  ],
+  "pass-assigned": [
+   "96e56633e0ae0b069bfb468032079f1387b7eb65578f298711ca1cced743ce3d",
+   [
+    [580, 581, "\tint uvindex;\n\tuvindex = Get_UV_Source(pass,stage);\n"]
+   ],
+   "form",
+   "c0"
+  ],
+  "ref-pair": [
+   "69901da8433ac70ee8c74253859bd707f416d92b77caada4a5adf0aaa4365fa3",
+   [
+    [
+     583,
+     585,
+     "\t\tREF_PTR_SET(UV[uvindex],unique_uv);\n\t\tREF_PTR_RELEASE(unique_uv);\n"
+    ]
+   ],
+   "diagnostic",
+   "c6",
+   "MeshModelClass::Make_Geometry_Unique uses both macros. Additional Add_Ref/Release_Ref observations in debug."
+  ],
+  "ref-release": [
+   "ed63416cecc628faac7930ee85de1ff63842f55f4709a0e7e08e68e5feb84a16",
+   [
+    [
+     583,
+     584,
+     "\t\tREF_PTR_RELEASE(UV[uvindex]);\n"
+    ]
+   ],
+   "diagnostic",
+   "c7",
+   "MeshMatDescClass::Reset uses this release macro. Adds a guard and clears pointer."
+  ],
+  "ref-local-release": [
+   "02d6f7c5e6741d60302c2c84a1eb94585756fb2695556b7f7e0f5576f531f47b",
+   [
+    [
+     583,
+     584,
+     "\t\tUVBufferClass * old_uv = UV[uvindex];\n\t\tREF_PTR_RELEASE(old_uv);\n"
+    ]
+   ],
+   "diagnostic",
+   "c7",
+   "Same release macro applied to a local, additional guard."
+  ],
+  "new-direct": [
+   "710e91b292ed6faeb8c46ad71c574423e2b4007a277a0a9b6d2a98b1545a1fc8",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv = new UVBufferClass(*UV[uvindex]);\n"
+    ]
+   ],
+   "diagnostic",
+   "c0",
+   "NDEBUG equivalent only, removes debug ownership."
+  ],
+  "new-global": [
+   "47c20ff186b2903a19d0f347f72dd4308b6ac65b73b23826953db389c801dd9c",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv = ::new UVBufferClass(*UV[uvindex]);\n"
+    ]
+   ],
+   "diagnostic",
+   "c0",
+   "Force global allocation. NDEBUG only."
+  ],
+  "new-owner": [
+   "6a5ddeb13ce637e9c636e46d669db8adc32d442a6c4f75ddebfd776484a43028",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv = (UVBufferClass *)SET_REF_OWNER(new UVBufferClass(*UV[uvindex]));\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Explicit reset of ownership, same expansions in release and debug."
+  ],
+  "new-arg-ref": [
+   "0356a01a6d92ec866a57a3e92a76d5a87090826250b1f7cd68afaf9646b0f765",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(static_cast<const UVBufferClass &>(*UV[uvindex])));\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Explicit const argument binding inside allocation."
+  ],
+  "new-const-pointer": [
+   "4d2144fb175a401f522f330d249c2b9d48596aa73bb1fe820df29efc6b15040b",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * const unique_uv = NEW_REF(UVBufferClass,(*UV[uvindex]));\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Copy result has const pointer lifetime."
+  ],
+  "new-pointer-source": [
+   "8f0fcfb1345ebffc3585571112bab8beca6ccb982f433d6b1b0dbac51cca676b",
+   [
+    [
+     582,
+     583,
+     "\t\tconst UVBufferClass * source = UV[uvindex];\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(*source));\n"
+    ]
+   ],
+   "diagnostic",
+   "c8",
+   "Names source earlier than new, potentially different under allocating alias."
+  ],
+  "new-reference-source": [
+   "3b3151f55bbb764eed5e5eeeb042000d85d0959d285f838e013ce92a1b2179ae",
+   [
+    [
+     582,
+     583,
+     "\t\tconst UVBufferClass & source = *UV[uvindex];\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(source));\n"
+    ]
+   ],
+   "diagnostic",
+   "c8",
+   "Names source earlier than new, potentially different under allocating alias."
+  ],
+  "new-assigned": [
+   "37e9ceb573cc357747d968b9d58e97868a981982d14cee0de15725fe5fb23b8d",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv(NEW_REF(UVBufferClass,(*UV[uvindex])));\n"
+    ]
+   ],
+   "form",
+   "compile_error",
+   "Direct-initialization of the newly allocated pointer."
+  ],
+  "new-release-base": [
+   "e88185c2802d7a54730717a76913ba5234bcb8d4bb8fcb76774ac4e6d261c207",
+   [
+    [
+     583,
+     584,
+     "\t\tconst RefCountClass * old_uv = UV[uvindex];\n\t\told_uv->Release_Ref();\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Existing const RefCount interface after allocation."
+  ],
+  "new-release-qualified": [
+   "08b98c72f4fa8de12359d18d244ee13b937de94fc3e4576dbff0c556b74219ac",
+   [
+    [
+     583,
+     584,
+     "\t\tUV[uvindex]->RefCountClass::Release_Ref();\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Qualified release through the known nonvirtual member."
+  ],
+  "new-pointer-local": [
+   "51baa07f6a6d4e25a7efc0ee88a6dced2ff9a7358a747c0a915c65e12129ddb5",
+   [
+    [
+     582,
+     585,
+     "\t\tUVBufferClass ** slot = &UV[uvindex];\n\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(**slot));\n\t\t(*slot)->Release_Ref();\n\t\t*slot = unique_uv;\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Slot pointer after the refcount guard retains allocation argument evaluation."
+  ],
+  "new-result-entry": [
+   "6710f9b6e33e9a42fff818a221b428d228e0883ae4421c1331b02ba5d240b0ff",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * const & unique_uv = NEW_REF(UVBufferClass,(*UV[uvindex]));\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Bind direct result as const reference."
+  ],
+  "ctor-init": [
+   "2af251c6b4497f009e5d04dd78761c339f2c1d8705302bc8032bebff89d6fc87",
+   [
+    [143, 144, "\tShareBufferClass<Vector2>(that), CRC(that.CRC)\n"],
+    [145, 146, ""]
+   ],
+   "constructor diagnostic",
+   "c9",
+   "Equivalent copy constructor, same CRC and base initialization."
+  ],
+  "ctor-base": [
+   "df4326a906dbfd5ed50b1fedb4fd03d3a5ed1256a598353fd7aea6908c4c2740",
+   [
+    [143, 144, "\tShareBufferClass<Vector2>(static_cast<const ShareBufferClass<Vector2> &>(that))\n"]
+   ],
+   "constructor diagnostic",
+   "c0",
+   "Equivalent copy constructor, same CRC and base initialization."
+  ],
+  "ctor-direct": [
+   "9e4a6fe467fd0839eec89a68912245f734f3808649ea20e1a509f1e673537059",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv(new UVBufferClass(*UV[uvindex]));\n"
+    ]
+   ],
+   "diagnostic",
+   "compile_error",
+   "Plain new direct-initialization check, release only."
+  ],
+  "ctor-source": [
+   "54fbb277478ffc6cb7e7964ff516ae05f503b3fdbeb4e0208cdbdc01337c0dff",
+   [
+    [
+     582,
+     583,
+     "\t\tUVBufferClass * unique_uv = NEW_REF(UVBufferClass,(UV[uvindex][0]));\n"
+    ]
+   ],
+   "form",
+   "c0",
+   "Equivalent object dereference inside allocation, direct index."
+  ],
+  "ctor-result": [
+   "ae16ac0a5624fa9a4a8e8916999d046cc1cfc5fcdaa3312b99d4221183df5a07",
+   [
+    [
+     583,
+     584,
+     "\t\tUVBufferClass * old_uv = UV[uvindex];\n"
+    ],
+    [585, 585, "\t\told_uv->Release_Ref();\n"]
+   ],
+   "diagnostic",
+   "c10",
+   "Swap before release changes observable order and is ineligible."
+  ]
+ },
+ "compile_errors": {
+  "head-EA": "C2504 mixed source and header include roots (corrected by head-ea2)",
+  "source-member": "C2440 array member pointer initialization",
+  "pointer-member": "C2440 array member pointer initialization",
+  "new-assigned": "C2059 direct initialization with NEW_REF",
+  "ctor-direct": "C2440 direct initialization with new",
+  "no-mpo-clean": "C2143 glue removed before all five additional callers were accounted for (corrected by remove-all-glue)"
+ },
+ "groups_columns": ["raw_full_slot_sha256", "raw_rows_sha256", "masked_group", "raw_diff_rows", "stack_masked_diff_rows", "slot_bytes", "all_fixed_bytes_equal"],
+ "groups": {
+  "c0": ["b710ed8edd7a594cac39df936e728cd30e305a99662b1287c27ace20e3e3a0fd", "2379e550d923772a5336199ae8023c14db4aa5a70f5a8c8b9c4e3f5a8d52cefc", "m0", 6, 1, 224, false],
+  "c1": ["8cf1de0d42e2e5476bf92b5852d0c8cc5b6258a2fbe1464e522688dcbafe68a3", "9973aaf731e0b14cd6b3d7e664c1a63d94e4620a62dec49c65936e752d9342d0", "m1", 0, 0, 224, true],
+  "c2": ["c97669a94744197971848acbe5b954f628d37481f4d8e5e88931c55b76750c37", "9c225fd98d3139fb7b9d2b4f59632f448cb305a42099da33e47ca99b9857bf3f", "m0", 3, 1, 224, false],
+  "c3": ["8b5626fe82720a7b2a5043a0b4db4b966c927d13d89629acbc59e14b79f7962d", "5ee2700ccd79206b259b883af6d8fd0d59623def4142b7d647f5f6af7ce1a6d5", "m2", 17, 16, 208, false],
+  "c4": ["3f2130d3542e1f8e1ba32ec6c504ac9822cb4548fd05f1bac8945d5ecd787ca3", "9cae13999862347abe3eb9f930eaf5979bd2ae13457f0a27383db9c799309b5f", "m3", 7, 2, 224, false],
+  "c5": ["c80f3a36a304d8aa0ffaf5cc5699a8cc62d839173c4924638f5a89f44ad640dc", "56daa28af7d97856854738bfaca5a29760db0539d1406621d3ef6c240ba4bce9", "m4", 19, 17, 224, false],
+  "c6": ["50bbd8c791edb767c5164935155884efdac70103a1bb965bcf3e6f5e647443e8", "93a69f587754a9a2032ed5392bdedd3dd1507152241424e6bbdcaa8c10dda130", "m5", 58, 56, 256, false],
+  "c7": ["788542aec2a67669bbc94c0774ad41f6558e474869d647afee33a586bc69b8dc", "594dc27b35caa9c7d8027031b1625dba4ad01c64b4c763d581a10e4ebbbdd8d8", "m6", 8, 3, 224, false],
+  "c8": ["16a77f5b516e580e43fd873c95fc5d6829c546fee23f64472b5035277c388d85", "1b02d6257ff97b7e3d55ae178676bc0325c313f52fc577ee4e8425b01195366a", "m7", 20, 17, 208, false],
+  "c9": ["006fd1950b4f3be4c75e6a5c7be8cfc5fe0823994194b482809508a456a9928c", "cba8a8eab6bd0854017e71e4681fa980347bd6e0b2c7245e8b50a9edc41b2f85", "m8", 8, 3, 224, false],
+  "c10": ["f7d8149a7c390e06dfc4d22bb5c53c87a6e533b1da0784fe4eb2a301850b8029", "8d438130582038441e36bcab10a376623763c437c2d2abe18a4bca2820cf2dbe", "m9", 10, 5, 224, false]
+ },
+ "masked_groups_sha256": {
+  "m0": "1d4856ead2c6423d639d81dbca51f9de4d8c766f525fa169ad226cc13be436fe",
+  "m1": "aa5495f40283585dd9c876e43687447a0f5fc23c4a2bdfd35ad99ba6c12f0537",
+  "m2": "78bc0291a156ff3658082aa8a5093b0b06c59b1c80d16e9244ce4176b2ba65d8",
+  "m3": "a8916eeabf8d1d02bcdf139c02ac83f3f0dc27a8e322d50dc14344fc950f30a9",
+  "m4": "0267feceef74f40a599fc33007e7c3b641029c8a14a7c641d32ca0b24a560d96",
+  "m5": "e0868d57554014ca5ccfd065efc9fa48836cc13a154704a58825ccba452e67ff",
+  "m6": "3dab15cf8e7224c2369e1acf3ed9aadc9e1418dedec839d806a466de5d026a3f",
+  "m7": "714d3f80423a0fa60f7476d1ca95938f749043c06af57383234258486122b7f3",
+  "m8": "1b86acdb34566006a29aae312b86ffa693f168c701b289d995cb9fb9c606a6a1",
+  "m9": "b4d8920152fa6e8b7f49170b824243ef83efc55956a807eb8f9fb8d8eb1b8f64"
+ },
+ "stock_code_counts": {
+  "c0": 45,
+  "c1": 12,
+  "c2": 4,
+  "c3": 1,
+  "c4": 1,
+  "c5": 2,
+  "c6": 1,
+  "c7": 2,
+  "c8": 2,
+  "c9": 1,
+  "c10": 1
+ },
+ "local_code_counts": {
+  "c2": 4,
+  "c0": 35,
+  "c3": 1,
+  "c4": 1,
+  "c5": 2,
+  "c6": 1,
+  "c7": 2,
+  "c8": 2,
+  "c9": 1,
+  "c10": 1
+ },
+ "row_digest": "SHA256 of LF-joined explain.py rows, excluding final LF. Raw rows preserve stack displacements. Masked rows also normalize them. Code hashes include alignment and COFF addends.",
+ "trace_control": "Each trace repeats the stock input using a private copy of C2 solely to observe compilation. Object code and relocation lists across all functions equaled stock. Rebuild the stock source for proof. Local observer binaries, logs and retail bytes are excluded.",
+ "trace_backend_sha256": {
+  "ir": "ad09f8e46068dfb7d5438b1c97b7ab183874738cfc4f276dd701c73a1f391d3c",
+  "ra": "e27c12ac9e10c73891a635f2c461fcb458ff95f8d09a8b82d4c5b0705b007492",
+  "rar": "5631e5419f0d3698035962c10ae16ec9b42b31d6eb79280d61477f324e450708",
+  "key": "85836225ba97b5f7edd0866e8647c0e9938430e3fe100948de696d20e0dbd56c",
+  "live": "a5a7fc33950357363d98fa9563cf08541db02646458a4e40229982485292e0f2",
+  "symbol": "cc9c2901de5ac9d41fbd41b5d4d31d7c932be903c45d1d696184c8d863cbe9f0",
+  "reference": "9f235d55c1efa0901d0a97d03981a29fee0b1cf581123da9caf865595278b830",
+  "vt": "caf2b039e0ffed9f7f650f999fe623a6be41ac38da0432e0f578ab656b7527e4",
+  "siblings": "80b02bbf1e3889da2cb6257effbfd64ff50384ef78a02d6fbabca41156af99b6"
+ },
+ "trace_inputs": {
+  "ir": ["fresh", "EA-z7"],
+  "ra": ["fresh", "EA-z7"],
+  "rar": ["fresh", "EA-z7"],
+  "key": ["fresh", "EA-z7"],
+  "live": ["fresh", "EA-z7", "pass"],
+  "symbol": ["fresh", "EA-z7"],
+  "reference": ["fresh", "EA-z7"],
+  "vt": ["fresh", "EA-z7", "before", "after", "grid-before", "grid-after", "only-matrix4", "before-mapper", "before-matrixmapper"],
+  "siblings": ["fresh", "before", "after", "EA-z7", "pass", "guard-two", "guard-unsigned", "source-entry", "index-accessor", "ctor-init", "new-owner", "ref-pair", "ref-release", "new-reference-source", "no-mpo", "drop-bases", "remove-all-glue", "faithful", "proposed"]
+ },
+ "candidate_numbers": "[RefCount,ShareBuffer<Vector2>,UVBuffer] keys modulo 64, then initial candidate release order and numbers reused by [this,stage,pass,index] where observed. Initial candidate #2 represents allocation size 20. #4 to #6 represent the vtables on the ordinary >1 path. Lower numbered stage or pass loads first. pass/index aliases share a source variable but have separate live ranges.",
+ "traces": {
+  "fresh": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "before": [
+   [6, 25, 48],
+   [4, 2, 5, 6],
+   [6, 5, 2, 4]
+  ],
+  "after": [
+   [6, 49, 8],
+   [4, 6, 2, 5],
+   [5, 2, 6, 4]
+  ],
+  "EA-z7": [
+   [62, 36, 59],
+   [2, 5, 6, 4],
+   [4, 6, 5, 2]
+  ],
+  "pass": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "guard-two": [
+   [6, 2, 25],
+   [4, 6, 1, 5, 2, 7],
+   [7, 2, 5, 1]
+  ],
+  "guard-unsigned": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "source-entry": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "index-accessor": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "ctor-init": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "new-owner": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "ref-pair": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "ref-release": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "new-reference-source": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "no-mpo": [
+   [62, 58, 17],
+   [6, 2, 5, 4],
+   [4, 5, 2, 6]
+  ],
+  "drop-bases": [
+   [6, 2, 25],
+   [5, 4, 2, 6],
+   [6, 2, 4, 5]
+  ],
+  "remove-all-glue": [
+   [62, 58, 17],
+   [6, 2, 5, 4],
+   [4, 5, 2, 6]
+  ],
+  "faithful": [
+   [62, 58, 17],
+   [6, 2, 5, 4],
+   [4, 5, 2, 6]
+  ],
+  "proposed": [
+   [62, 58, 17],
+   [6, 2, 5, 4],
+   [4, 5, 2, 6]
+  ],
+  "grid-before": [
+   [6, 17, 40]
+  ],
+  "grid-after": [
+   [6, 24, 47]
+  ],
+  "only-matrix4": [
+   [6, 25, 48]
+  ],
+  "before-mapper": [
+   [6, 25, 48]
+  ],
+  "before-matrixmapper": [
+   [6, 49, 8]
+  ]
+ },
+ "history": ["The previous three attempts reported 8, 25 and 21 forms. No matching source stashes were available. This new set of local tests is independent and includes retests for comparison.", "Every R and EnB source through the historical transitions has identical Make_UV_Array_Unique text. /Z7 has no effect on either current source tree. R headers reproduce this target but lose six present EnB bodies including both sensitive siblings.", "9897010e7 changed GridTextureMapperClass constructors and Offset. It made 0x947310 exact and lost Set_Texture 0x946EB0 and Install_UV_Array 0x947490. 42ce2fe6a reversed those outcomes. Swapping mapper.h alone back on that revision reproduced its parent. Matrix4 and MatrixMapper changes in isolation did not explain the swap.", "The branch in GeneralsMD WWLib/always.h lines 74-169 at 0a05454d8574207440a5fb15241b98ad0b435590 uses a polymorphic pool class under #if 1. Its inactive arm defines an empty base. FVF at offset zero in 0x9BA5D0 excludes the polymorphic base. The empty fallback is layout-neutral. E&B uses Renegade declarations without this class in sharebuf.h and dx8vertexbuffer.h. All eight proposed declarations have Renegade counterparts.", "Removing only the eight bases keeps the six-byte mismatch. Removing the associated unused class from always.h changes the three vtable keys before the function and restores the operand order. Stripping all 29 no-op glue calls added nothing. The nine-header D211 proposal leaves the macros alone. Neither the layout evidence nor these observations uniquely determine the original header text.", "The audit here is for meshmatdesc.obj only. A proposal affecting always.h requires broader verification before a source change can qualify."],
+ "audit": {
+  "prior_patterns": 50,
+  "new_patterns": 1,
+  "lost_patterns": 0,
+  "unchanged_bodies": 53,
+  "unchanged_relocations": 212,
+  "unchanged_noncode_sections": 14,
+  "body": "8cf1de0d42e2e5476bf92b5852d0c8cc5b6258a2fbe1464e522688dcbafe68a3",
+  "linked": "762564869376a4c5a39a06b514c16e696e9eae38ea887a9acf7f5e10a5ae0875",
+  "calls": {
+   "46": "0x41066D",
+   "95": "0x41066D"
+  },
+  "tables": {
+   "??_7RefCountClass@@6B@": ["0xAE7FB0", "0x45CC10", "0x45CC30"],
+   "??_7?$ShareBufferClass@VVector2@@@@6B@": ["0xAED57C", "0x45CC10", "0x51A780"],
+   "??_7UVBufferClass@@6B@": ["0xAED570", "0x45CC10", "0x51A5E0"]
+  }
+ },
+ "object_sha256": {
+  "setup-serial": "cc5f1a37e888cce362ef48c64ce5df30e1c2dee8e153fe91e82d4f38e1e7b48f",
+  "setup-parallel": "598e8d4335309ff95340832bacc8a13eb615637683fbbe46e2f9d84304e9629a",
+  "fresh": "ff1bb4512eea8eeba5f76120bca642dfae4166cdecdbb7e77290a91dc86aba17",
+  "noz": "3a0294f33b222a76d342c7c09e4641fff07d528b140afd68e27940ac90d58210",
+  "EA": "036ed4ee48e4187fdf420743f15c325eee6ffd538c07db2aa94c89dd2ed13d15",
+  "EA-z7": "61929fd68fd22dc320dbd005fe226e70d1b883e6e2a53a513464a48bf4e19602",
+  "trace-fresh": "e4366d107635d3c9a656e0037e14fb3411a246d85f38bd6a2026384c622cf85d",
+  "trace-EA-z7": "28c02d14799e396558c9bbf6c417208d3d33887e54ce220a395c6b0f8c71435e",
+  "trace-fresh-ra": "5177e866fb390bdde9fb4e7385140fa018adc3cc748213e36e02aa26468a1541",
+  "trace-EA-z7-ra": "97a779cf8d5bb760acf09b5d776da8bbceeb73735163c0ff5a835d4d515bf1b0",
+  "trace-fresh-rar": "1e7069551326369a305f19a7495ed88f3d9552551013b01d2092ee2642c8e335",
+  "trace-EA-z7-rar": "b96cfc44eafef3989e2a1a4df664158e309c22457e95a05c187f5a67e1c3bc6d",
+  "head-EA": "error",
+  "ea-HEAD": "f9aa70288687baa90d0a6d927fff89dad6262c992c864aa041929e5eb337b8be",
+  "pass": "2481d905daf69fb53c4ca8b429f9ace9f2d5743abd8c1100b1d8edbccdeed53c",
+  "accessor": "77a15efcb38eaf0c97ead8080befbf6379840af60388d6921bb0e6740d1751ed",
+  "const": "8797c7b344e7d8a65da65f2f00d1611fb4eb6479bfb8dd2d02e06cedd452a072",
+  "signedness": "36cdac7f597425f328981bf6f808d909f2b558573083ad653a6c0801109557ee",
+  "row": "09b7717dec76d8c9aa5c6e2f21ab67606e10c7351b716d81eb46fc3e6e7046df",
+  "constref": "acf3bb6c5ad82d6e11224c7ac99d074432f51a10dc55805e9ba59a309e445346",
+  "buffer": "ded6581f31a82faace623c12b3db632849bb1fe5f8e54372f899845637a40280",
+  "trace-fresh-key": "57b702e0a100cad8fe8150df8c0685bea1c0d4a9e70d22f695d616f3f401f43c",
+  "flatten": "4cfb1bc5278e59398891dc7c893f265b42059616e9f2419377e67bed9b69411b",
+  "trace-EA-z7-key": "96856243d6e3da21787e73cd001c19078a9eff7d3846a2367f50f5e2146dfedb",
+  "head-ea2": "8fe4cacf32acad85f149e3a87c3389cf7d964cf8cb5ebfb724c8995e49e208d9",
+  "trace-fresh-live": "d3860f7a95100fcd753b0ff70f06e28e00ff6c413f796d71678463facc94e8b6",
+  "trace-EA-z7-live": "79777b4d681b5a785667ae1d8df20f8fa42bbcd63babc54c8a46999994f294c1",
+  "trace-pass-live": "7ef12619a6259608f4fc27f4cecc24f7adbb7553c400b04ff962562a12e14715",
+  "trace-fresh-symbol": "8bfa1c5898e2ad4defa82f9ca32dc2da2afa17c6640ac04e556e1634a698238c",
+  "trace-EA-z7-symbol": "b5e3ae608169a2ce6dd2d54cda78e6e9333cbbd626ad41246df1dbd9c00657b8",
+  "trace-fresh-reference": "95724f85656f577f15d711d921c44a5b34551932d64ca1e24ce58b0e6087859a",
+  "trace-EA-z7-reference": "572dc8d49d5c6e0bc55e218b0e4b8d758e31ab4a71e9ad509e3190044348340b",
+  "trace-fresh-vt": "68bcfbefd4160a2b917e8a86a90bee013bc66b0e611864aa787b2cf8105fe0b6",
+  "trace-EA-z7-vt": "d979ec0689b34d94cdcf8cdf0c059d5b3b9fc1ace7c937c7df85896bde087762",
+  "before": "10b34c718e95d43d21db0dd621d776cbee60d4b11aba42de99a849712423a212",
+  "trace-before-vt": "edb9230a51a58fc74c861a28a39d4a894dfa5a60dc5d0a82bc883c08dc4e8e8b",
+  "after": "0b77880601d379fd6fd4046ca21f86ed043295798206bf9047b0e547f63b39af",
+  "trace-after-vt": "67bc70dbff385825b4a15b241e48f057187538910c18ed37d1936f85e9d934eb",
+  "grid-before": "f204906229747a6a7e4c9edcd140dc01afb39d6a9b94ec48fcfddc3396e2620b",
+  "trace-grid-before-vt": "49af519526f3e8df9bf8b78005b177b137c5985c398352e7ec6abfcb264e8748",
+  "grid-after": "d3abd80d8b027d0dcaa5a0f2bd1ba14601497be7c681a516c2d20261d7368613",
+  "trace-grid-after-vt": "baf81fb0e4f02de8d314072a95f565a173667d232eb5f343fb2e8ff0f71e7957",
+  "only-matrix4": "a48139b73545f1a05103aef7afe722cd94510db3fcc4056b73b10886423ed455",
+  "trace-only-matrix4-vt": "55df1c9bbfc9cdce2acd0d90722df969d4e387c5ced48999a60bad0b7cd8e7f8",
+  "before-mapper": "7437f6f46f6be826b00c3780b41c1383513a965916b4ea9663984273fcceb9b3",
+  "trace-before-mapper-vt": "1192f258e800699c7b20126652d46670cdbcb041e8a9d21df4b9bd872c6f591e",
+  "before-matrixmapper": "47ef9c3b663f210e67df5fd25322cf65b16bc59171eafa2f7c5f9f2cdce5029e",
+  "trace-before-matrixmapper-vt": "edbb07e6e464b93157cba631092bc2d5cbc4134e87c83705386f5849f49a9751",
+  "source-member": "error",
+  "row-reference": "f014fb6a3825bba7779cd998af80ce395e7dfaebbb7b0c4095f8349be503b05c",
+  "pass-reference": "2c85e64862bf6c6c7fa6b53c8b98b162ccba054564dcb710cd53af8dc88f9bcd",
+  "stage-reference": "f54bbc0d1a9c4f623cf8df63f492029536a313720097eef566bf17fe6c4bc1c6",
+  "index-reference": "becce531a674bb0045a4d9a3be1670f869a0818e6aa884d517b21232900152b3",
+  "index-accessor": "2b666590abe92f8bae45dabd15ab08e9e5825df10598e203ea987ce1e18f10ee",
+  "source-cast": "46c71e875a6779f8411e3d21ce1ff8483632c6530e1bb1cd04800dac0e8c6e2c",
+  "value-pointer": "aac82aeb8b8cf3a20b1d5259a9bed0d0ea93e94925fa5bde73f4a0e794147da4",
+  "pointer-member": "error",
+  "descriptor-reference": "8a0f721485266bc51ac6cd5a20d75a651ceef42b32b671698e6358982090544a",
+  "named-refs": "ce7c09ffdf2bab40ecec1ef1da22f0e8fbd2352161351314743a65dfeae8f52d",
+  "named-shared": "75c73ef6a8c76df9071261d406f0bbe69f8a666568fbd04ee1b1afa5def965e6",
+  "guard-unsigned": "3e5efcb717c32f45247b8bf102832215d4ae942cc318a2719b75254d90182ad6",
+  "guard-two": "bf0a3f3393f2a811adf72725cd80601af3808e9caaf7dbafe369755e1613cdd9",
+  "guard-return": "eecc5d6416073dc0e56f44b650aeb52071a856910e2436e14d858563842d1466",
+  "guard-two-return": "92075113b20e0910dab9cd10338ac0499feb593b3dc81f7fb7f043c8831f04e5",
+  "guard-refcount": "d20d57e21fa7d73f3873f05b5c0d1f4c8eede24a7a2dbe50a738aa64715406f0",
+  "guard-buffer": "39cd755454ee7e7c6f825fe446e1535341797cd3be9358719495075d7a472cc5",
+  "guard-named": "9099ca3112b54abbbb18e030a24549c872e37c0030f81d80bc9afbe26220fe9f",
+  "unique-result": "2a175295dc43da438ed45b81fb1cba0ede71bccab2a9787d7b13c2997c7c6e74",
+  "named-release": "2eea9e6e9a4ba3e8445e89851623fa624675801c804de00d03e2fffc2c909124",
+  "release-reference": "20ec5d4072d9c062cf0bd4e8017b27a5c80d430fb86231323445d7c4b0844c4d",
+  "release-entry": "b8ca84602ef840f5c7b76e8031ac3d6c23d7475375cc9a173c9894a4b3327d6f",
+  "source-entry": "c8909091c18b1fde0c5a6836f47eec778314fa0ef8555c83d7c48366bef69615",
+  "pass-index-get": "1245ea15ff60a7da8aa5f825e6c2d06e2386efd980c57f0b6f3dd10640b3b375",
+  "pass-assigned": "9ff187c6dada254eaca62991f065d528e8ef5ed324864daa94481cd73404f142",
+  "trace-fresh-siblings": "e31dfcb70f372babb6cc6c71681e0d487a7f91187b6b6a44c425d214be2323a2",
+  "trace-before-siblings": "c2d6857280a5d3e4e1282a4e5c4bd425b86734612103552dc8c1e6572fce0898",
+  "trace-after-siblings": "42d85cb11282ad177e89e510c0d069dec6e3266ed17232da6f1c9eb059c2a744",
+  "trace-EA-z7-siblings": "7b3a212965644257527c51e9fcd76048c38c47f53edb0b3494a07bda7292d5b9",
+  "trace-pass-siblings": "8eb9016f48ef3dd877040a70ee1e76f1541a765f07269c6a0d02822f4196de70",
+  "trace-guard-two-siblings": "187166b2589f84be8932d5d75c087cca6dcddf9892c92d36c7ee9e875eb079e0",
+  "trace-guard-unsigned-siblings": "9e3a770ec5a50fa5ef3e5ffe4243bbab58b80c404582506ede402b03ea51a802",
+  "trace-source-entry-siblings": "a480ab9f62e99e497526bb2bc4fe508084fc2d6776b1b51f927ba18b45c22d3f",
+  "trace-index-accessor-siblings": "a6b0d40a086d36aa5599e5319dd01c365146ef0c2ac32461b10b98dc28296ad2",
+  "ref-pair": "8c782f2964acc1e68a08c4b87d86ec623a1aecafe02f90d3b0ee799b3ffb5ead",
+  "ref-release": "d952ec1817207550faf0415aca185bdb3938503f77e7f28bc6108b5f613dc0b9",
+  "ref-local-release": "f38170904d237379c921d79ff1206ddfd7f6a43be9af65a95e93f86c03446ab5",
+  "new-direct": "c5eefa8cdccfb2e94545931b746ada0e469428644b8df80ebd2f455b7a03c9a2",
+  "new-global": "eb12a734af03623c6ec75968d8d60d3cd6a93e128a560078bc8de399e2c0efc4",
+  "new-owner": "6bc9efc53cefeec80e7c9eac85bea76ba03cfcdfcdfaf975579a02083ee9c9bd",
+  "new-arg-ref": "2ecb0db2924f5b4c6e1d854194edb4d7f23f6f2d118c1e49aa994cddf8d6254a",
+  "new-const-pointer": "778cb85b97c55c0a2a267f6250208c367f6177c38861e8ff5feab43522a23e53",
+  "new-pointer-source": "b9c9cf84c92a57cdd2894cc2d79ba37fb4f55eec4dba8bf3673dde312075ec75",
+  "new-reference-source": "414c41868ed61dd0750cd280379c366d22dce1f7c661dc5aa939b44fd0ff34db",
+  "new-assigned": "error",
+  "new-release-base": "7404b87cb22ccdb326ca95e350387cbd9ec7c65cb935ef15bb71815c6e9e8983",
+  "new-release-qualified": "763678a0aa149f03a3ba86041b392650cd9b31b9c0af2053900af2c9770993da",
+  "new-pointer-local": "6da708e35d6d46ecca273ed9ea4374adc0804fc4bfbe63e19baeaf73a1b977dd",
+  "new-result-entry": "fc42f4f74adde6116d82733f19d0d74e861ed281b20b8dd1799450f96d91741a",
+  "ctor-init": "ce8d1993228c73fd4d4f0948bdfe2a75ffa19a314afb3d4fe4afcf809cbef8ee",
+  "ctor-base": "5317abc85d70714f85818f5cc68f6d0c8e542abc4efefb605c7ce915d12e640a",
+  "ctor-direct": "error",
+  "ctor-source": "29d42a3f64f149500c750696dd270a673e27eb667d907a92eb1467eeb750c7d3",
+  "ctor-result": "d5132c456ff62953648fe49cc56d4f082e893dd1e596a3efd0409d6d5d39f9c3",
+  "repeat": "63ffc07958c84aaffd5b7913fc78a3f7ee3c20d671d4d2015ff51dc837442e94",
+  "trace-ctor-init-siblings": "6a9b6eaf5961dcc02080e79ef5f086754d0aee18bdf3152dae2dcb76f9aa803e",
+  "trace-new-owner-siblings": "682bd8c57febde9d05324ae89bd6448d3d22846354256ddece5005b27b6c323e",
+  "trace-ref-pair-siblings": "01520497da6c5e0260d237e08d0a729e30d8c0f8ac2ea3d354988e33052f416d",
+  "trace-ref-release-siblings": "59b39d24b3327132edf411b27823bbcf8a55fed70697a1872f106baf80cc9a3c",
+  "trace-new-reference-source-siblings": "43fd01c12ded0a162da1ce565771d2e44d72de00924a67489a24647b717c6282",
+  "no-mpo": "0101cc40dd3ad238db1cc00d7983f94cdab01e03018e4863dcc17477e4bfd9be",
+  "trace-no-mpo-siblings": "cb1bc187e5620fbbce17f193c6679bf32adc1ef5ede2fae3c86c2db414ec1397",
+  "no-mpo-clean": "error",
+  "drop-bases": "b97509a352c1d601c00d2f7f74463fab2f5dc3aa08e39309fa00596e1fbd30bd",
+  "trace-drop-bases-siblings": "e275089a3c8e5fb4a5e6e02cd715fc33f9951c9ff1ef263c86a23dee61b56fc4",
+  "remove-all-glue": "a7ebfb7d6490e93fbb924d5c20173171571feb3e01d8b31aa379510cc09df3dc",
+  "trace-remove-all-glue-siblings": "ce247effb1e4bb671280b4ac7730b10d9a8b7315f011bb9798f00c8ff53c87a5",
+  "faithful": "3d700eed64a2e230200f9da86c85b535548cd72ba72e18094ee8ce2a0634a72a",
+  "trace-faithful-siblings": "14d2870b82358de8270ee4bedfe04acbec9b7213706e7061ba69477c9185af5f",
+  "proposed": "a0890a0676bb5b88b94e12e8f7409f814cf04f5ee34f321ab2363c6d82a14b52",
+  "proposed-repeat": "8b0817c49becd4a93a2c130999c03be1b7faec515f747cc753e77c2550a6654b",
+  "trace-proposed-siblings": "eabe927848db562356ce7e7209032337a1d1ba3051c97be804b8581ff37ae20f"
+ }
+}
