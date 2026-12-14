@@ -466,17 +466,17 @@ InvDataClass *InventoryInterface::Unknown_59FE10()
 
 
 
-// NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)
+
 // 0x59FE30
 bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral
 {
-	bool down = event->Flags >> 12 & 1;	// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)
+	unsigned flags = event->Flags;	// NAME 2 builder: the event flags at +0x02
+	bool up = flags >> 12 & 1;	// NAME 2 builder: bit 12, KernelEventClass::Up
 	bool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)
 	int slot = slot_gadget->Get_Slot();
-	if (down && button && SlotDrag->State != 2) {
+	if (up && button && SlotDrag->State != 2) {
 		switch (SlotDrag->Unknown1C) {
-			case 0:
-			case 2:
+			case 0: case 2:
 				SlotDrag->Cancel();
 				return(SlotDataInterface::Unknown_98(slot_gadget, event, mask));
 		}
@@ -484,13 +484,14 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 	if (mask & GadgetClass::WHEEL) {
 		SlotDataGadget *gadget = slot_gadget;	// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
-		if (down) {
-			unsigned game_id = Client->ShipID; int inventory = InvType; Client->Send_Packet(&UseInventoryPacketClass(game_id, inventory, slot));	// NAME 2 builder [game_id, inventory]: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries
+		if (up) {
+			unsigned game_id = Get_Client()->ShipID;	// NAME 2 builder: the ship ID for the use packet
+			Get_Client()->Send_Packet(&UseInventoryPacketClass(game_id, InvType, slot));
 		}
 		return(true);
 	}
 	if (DropTractors) {
-		if (!down) return(true);
+		if (!up) return(true);
 		if (slot < 0) return(true);
 		if (Is_Busy()) {
 			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to tractor.  Dialog open.", 0);
@@ -500,15 +501,14 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 		InvTransaction->Unknown_690AA0(InvType, slot, -1, true, 0, -1);
 		return(true);
 	}
-	if (down) {
+	if (up) {
 		Try_Drop(slot_gadget);
-
-
 	} else {
 		Unknown_5A05B0(slot_gadget, event, button);
 	}
 	return(false);
 }
+
 
 
 
@@ -675,13 +675,13 @@ void InventoryInterface::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass
 // 0x5A06C0
 void InventoryInterface::Try_Drop(SlotDataGadget *gadget)
 {
-	if (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {
-		SlotDrag->Cancel();
+	if (AllowDrag && !Is_Busy()) {
+		LoginUnknown18Class *mouse = View->Unknown_44();	// NAME 2 builder: the view's software mouse
+		if (mouse->DragObject == SlotDrag && Handle_Drop(gadget)) {
+			SlotDrag->Cancel();
+		}
 	}
 }
-
-
-
 
 
 
