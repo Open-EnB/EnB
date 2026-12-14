@@ -94,7 +94,6 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 #include "..\..\..\app\client\extrap.h"
 #include "..\..\..\app\shared\px_wrapper.h"
 #include "rendobj.h"
-#include "segline.h"
 #include "..\..\..\app\shared\stars.h"
 
 static FILE *Out;
@@ -463,11 +462,6 @@ public:
 	{
 		std::string file = std::string(name) + ".w3d";
 		for (size_t i = 0; i < Files.size(); i++) {
-			if (stricmp(Files[i].c_str(), file.c_str()) == 0 && strncmp(name, "eff_segline", 11) == 0) {
-				SegmentedLineClass *line = new SegmentedLineClass;	// ww3d2's (a line effect's base asset: 0x6EAC50 wants CLASSID_SEGLINE)
-				Trace("asset manager +0x78 '%s' scale %g -> a segmented line", name, scale);
-				return(line);
-			}
 			if (stricmp(Files[i].c_str(), file.c_str()) == 0) {
 				FakeModelClass *model = new FakeModelClass(name);
 				Trace("asset manager +0x78 '%s' scale %g hsv (%g %g %g) -> model %d", name, scale, hsv.X, hsv.Y, hsv.Z, model->Number);
@@ -475,6 +469,13 @@ public:
 			}
 		}
 		Trace("asset manager +0x78 '%s': not loaded", name);
+		return(0);
+	}
+	// a Width= section's Texture= (segline_create.cpp's Load_From_INI through ENBAssetManager::Recolor_Texture 0x48B7B0):
+	// traced, no texture (no D3D device here)
+	virtual TextureClass *Get_Texture(const char *filename, MipCountType mip, WW3DFormat format, bool compression)
+	{
+		Trace("asset manager Get_Texture '%s'", filename);
 		return(0);
 	}
 	std::vector<std::string> Files;
@@ -1928,7 +1929,7 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 // 164: with no chat panel nothing; the list type picks the panel member that takes the names (0 the friends +0xDC
 // with both lists, 1 the ignore list +0xD8, 3 / 2 the +0xE4 channel list when its +0xA0 is 0 / 1, else 2 the +0xE8);
 // without that member the list is printed in colour 0x17 under its heading ('<none>' when empty). 166: an error code
-// (Unknown0C) gets chat_defs.cpp's text (Value_To_String 0x830AA0, written here) and a line per request type (Unknown10), the success
+// (Unknown0C) gets chat_defs.cpp's text (Value_To_String 0x830AA0, the real one) and a line per request type (Unknown10), the success
 // case (code 0) a line for types 3 / 5 / 20 / 21 / 22, both in colour 0x13. 204: a question per Type to 0x74E580.
 static FakeMainViewClass *Test_Main_View = 0;
 class Clienttest_UIPlayerOptClass { public: void Unknown_5DA600(std::vector<std::string> names); void Unknown_5DA780(std::string name); void Remove_Player(std::string name); };
@@ -1947,9 +1948,7 @@ void Clienttest_UIRadioListClass::Unknown_5E8FF0(int state, std::string name) { 
 void Clienttest_UIRadioListClass::Unknown_5E9160(int state, std::string name) { Trace("stub Clienttest_UIRadioListClass::Unknown_5E9160 %d '%s'", state, name.c_str()); }
 void Clienttest_UIRadioAdminClass::Unknown_5E5EF0(std::string name) { Trace("stub Clienttest_UIRadioAdminClass::Unknown_5E5EF0 '%s'", name.c_str()); }
 void Clienttest_UIRadioAdminClass::Unknown_5E6030(std::string name) { Trace("stub Clienttest_UIRadioAdminClass::Unknown_5E6030 '%s'", name.c_str()); }
-#include "..\..\..\app\common\chat_defs.h"	// chat_defs.cpp is not linked here: its error text stands in (cpacket.cpp calls it as Value_To_String)
-char *Value_To_String(char *buffer, int size, ChatErrorType code) { _snprintf(buffer, size, code == 99 ? "is_gagged" : "error %d", code); return(buffer); }
-char *Unknown_BA8C20[20] = { "General", "Out of Context", "Market", "New Players", "Terran", "Jenquai", "Progen", "Explorers", "Warriors", "Tradesmen", "Sentinels", "Defenders", "Enforcers" };	// chat_defs.cpp's channel names (0xBA8C20; ui_chat_panel.obj and ui_option_channel.obj read them): a copy here keeps chat_defs.obj out of the link, as its error text above
+#include "..\..\..\app\common\chat_defs.h"	// chat_defs.obj is linked (app.lib): the real error text 0x830AA0 and the channel names 0xBA8C20
 static void Test_Chat_Lists(SpaceClientClass *client)
 {
 	Trace("== (4l) CLIENT_CHAT_LIST 164, CLIENT_CHAT_ERROR 166, GUILD_SIMPLE_SECTOR_CLIENT 204");
@@ -1997,8 +1996,15 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 		error.Unknown10 = requests[r];
 		error.Process_Packet(client);
 	}
-	error.Unknown0C = 99;	// 'is_gagged'
+	// code 9 is the table's 'is gagged' (a space); cpacket.cpp's GM-gag lines compare with 'is_gagged' (both strings are
+	// the client's), so no error code reaches them: code 9 prints the request's ordinary line
+	char gagged[32];
+	Check(strcmp(Value_To_String(gagged, sizeof(gagged), (ChatErrorType)9), "is gagged") == 0,
+		"chat_defs.cpp's error 9 is 'is gagged' (not cpacket.cpp's 'is_gagged')");
+	error.Unknown0C = 9;
 	error.Unknown10 = 0;
+	error.Process_Packet(client);
+	error.Unknown10 = 2;
 	error.Process_Packet(client);
 	error.Unknown0C = 0;	// the success lines
 	int successes[] = { 3, 5, 20, 21, 22, 4 };
