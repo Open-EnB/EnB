@@ -65,7 +65,7 @@ static const int Unknown_BE5DB0 = Unknown_B08CB0 | Unknown_B08C98;  // NAME 1 [U
 static const int Unknown_BE5DE0 = Unknown_BE5DC8;  // NAME 1 [Unknown_BE5DE0]: 0xBE5DE0
 static const int Unknown_BE5DDC = (Unknown_BE5DAC & ~Unknown_B08CB0) | Unknown_B08CAC;  // NAME 1 [Unknown_BE5DDC]: 0xBE5DDC
 static const char *Unknown_B85ECC = "`1UZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ";  // NAME 1 [Unknown_B85ECC]: client .data 0xB85ECC
-static const char *Unknown_B85ED0 = "`1TZZZZZZ";  // NAME 1 [Unknown_B85ED0]: client .data 0xB85ED0
+static const char *Unknown_B85ED0 = "`1TZZZZ";  // NAME 1 [Unknown_B85ED0]: client .data 0xB85ED0
 static const char *Unknown_B85ED4 = "#.-";  // NAME 1 [Unknown_B85ED4]: client .data 0xB85ED4
 #define Unknown_B85ED8 Unknown_B85EDC  // NAME 1 [Unknown_B85ED8]: client .data 0xB85ED8
 static const char *Unknown_B85EDC = ",";  // NAME 1 [Unknown_B85EDC]: client .data 0xB85EDC
@@ -74,7 +74,7 @@ const char *ProductEB = "`1RZZZ";  // NAME 2 builder [ProductEB]: client .data 0
 static const char *ProductBeta = "`1Q";  // NAME 2 builder [ProductBeta]: 0xB85EE4 (0x600000 compares the bundle ids with it)
 static const char *ProductMonthly = "`1PZZZ", *Unknown_B85EEC = "62359", *RegistrationGameId = "2184";  // NAME 2 builder [ProductMonthly]: client .data 0xB85EE8 (unread); NAME 1 neutral [Unknown_B85EEC]: 0xB85EEC (unread); NAME 2 builder [RegistrationGameId]: 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
 const char *ProductTrial = "`1NZZZZZZZZZZ";  // NAME 2 builder [ProductTrial]: 0xB85EF4 (0x5FA0B0)
-static const char *RegDataFile = "`1MZZZZZZ";  // NAME 1 [RegDataFile]: client .data 0xB85EF8 (0x5F8FD0's INIClass)
+static const char *RegDataFile = "`1MZZZZ";  // NAME 1 [RegDataFile]: client .data 0xB85EF8 (0x5F8FD0's INIClass)
 static const char *RegistrationKey = "%02d";  // NAME 1 [RegistrationKey]: client .data 0xB85EFC
 static const char *RegistrationServerError = "Connection";  // NAME 1 [RegistrationServerError]: client .data 0xB85F00
 
@@ -85,13 +85,13 @@ struct RegistrationPageStruct  // NAME 1 [RegistrationPageStruct]: neutral (D10)
 	const char *Ini;			// NAME 1 [Ini]: 'rg_a1.ini'
 };
 static RegistrationPageStruct RegistrationPages[] = {  // NAME 1 [RegistrationPages]: client .data 0xB85F08
-	{ "`1JZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", "`1IZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ" },
+	{ "`1JZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", "`1IZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ" },
 	{ "RG_A2", "rg_a2.ini" },
 	{ "RG_A3", "rg_a3.ini" },
 	{ "RG_A5", "rg_a5.ini" },
 	{ "RG_A6", "rg_a6.ini" },
 	{ "RG_A7", "rg_a7.ini" },
-	{ "RG_A10", "`16ZZZZZZ" },
+	{ "RG_A10", "`16ZZZZ" },
 	{ "RG_A8", "`14ZZZZZZZZZZ" },
 	{ "RG_A9", "rg_a9.ini" },
 	{ "RG_B1", "rg_b1.ini" },
@@ -536,7 +536,7 @@ bool RegistrationInterface::Process_Input(int key)
 			} else if (UnknownD4 != 0x16 && UnknownD4 != 0x15 && !Flags.UnknownC6 && !Flags.UnknownC7) {
 				Flags.UnknownC5 = false;
 				Unknown119 = true;
-				UnknownBC->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "`1cZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
+				UnknownBC->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "`1cZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0x140, 0, 0);
 				return true;
 			}
 			return true;
@@ -1336,8 +1336,8 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 3:
-			Unknown_5F2D30(10,"`43ZZZZZZZZZZZZZZZZ","`3wZZZZZZZZZZZZZZZZ",0x10,Unknown1D8.c_str(),0xb,0, Unknown_BE5DC8,0); Unknown_5F2D30(0xb,"`41ZZZZZZZZZZZZZZZZ","`3vZZZZZZZZZZZZZZZZ",0x10,Unknown1E8.c_str(),0xc,1, Unknown_BE5DC4,0);
-			Unknown_5F2D30(0xc,"`3tZZZZZZ","Entry_Retype_RG_A5",0x10,Unknown1F8.c_str(),10,1, Unknown_BE5DC4,0); Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_A5",0,0,0);
+			Unknown_5F2D30(10,"`43ZZZZZZZZZZZZZZZZ","`3wZZZZZZZZZZZZZZ",0x10,Unknown1D8.c_str(),0xb,0, Unknown_BE5DC8,0); Unknown_5F2D30(0xb,"`41ZZZZZZZZZZZZZZZZ","`3vZZZZZZZZZZZZZZ",0x10,Unknown1E8.c_str(),0xc,1, Unknown_BE5DC4,0);
+			Unknown_5F2D30(0xc,"`3tZZZZ","Entry_Retype_RG_A5",0x10,Unknown1F8.c_str(),10,1, Unknown_BE5DC4,0); Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_A5",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","`3rZZZZZZZZZZZZZZZZZZZZ",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A5",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("`3pZZZZZZZZZZ")) {
 				UnknownBC->Get_Unknown198()->Start_Tutorial("`3pZZZZZZZZZZ", false); TutorialManagerClass::Get_Instance()->Set_Completed("`3pZZZZZZZZZZ");
@@ -1355,8 +1355,8 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 4:
-			Unknown_5F2D30(10,"`43ZZZZZZZZZZZZZZZZ","`3kZZZZZZZZZZZZZZZZ",0x10,Unknown1D8.c_str(),0xb,0, Unknown_BE5DC8,0); Unknown_5F2D30(0xb,"`41ZZZZZZZZZZZZZZZZ","`3jZZZZZZZZZZZZZZZZ",0x10,Unknown208.c_str(),10,1, Unknown_BE5DC4,0);
-			Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_A6",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","`3hZZZZZZ",0,0,0);
+			Unknown_5F2D30(10,"`43ZZZZZZZZZZZZZZZZ","`3kZZZZZZZZZZZZZZ",0x10,Unknown1D8.c_str(),0xb,0, Unknown_BE5DC8,0); Unknown_5F2D30(0xb,"`41ZZZZZZZZZZZZZZZZ","`3jZZZZZZZZZZZZZZ",0x10,Unknown208.c_str(),10,1, Unknown_BE5DC4,0);
+			Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_A6",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","`3hZZZZ",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A6",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("`3fZZZZZZZZZZZZZZZZZZZZ")) {
 				UnknownBC->Get_Unknown198()->Start_Tutorial("`3fZZZZZZZZZZZZZZZZZZZZ", false); TutorialManagerClass::Get_Instance()->Set_Completed("`3fZZZZZZZZZZZZZZZZZZZZ");
@@ -1366,24 +1366,24 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 5:
-			Unknown_5F2D30(0xb,"`41ZZZZZZZZZZZZZZZZ","`3eZZZZZZZZZZZZZZZZ",0x10,Unknown1E8.c_str(),0xc,1, Unknown_BE5DC4,0); Unknown_5F2D30(0xc,"`3tZZZZZZ","ENTRY_RETYPE_RG_A7",0x10,Unknown1F8.c_str(),0xb,1, Unknown_BE5DC4,0);
-			Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_A7",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","`3bZZZZZZ",0,0,0);
+			Unknown_5F2D30(0xb,"`41ZZZZZZZZZZZZZZZZ","`3eZZZZZZZZZZZZZZ",0x10,Unknown1E8.c_str(),0xc,1, Unknown_BE5DC4,0); Unknown_5F2D30(0xc,"`3tZZZZ","ENTRY_RETYPE_RG_A7",0x10,Unknown1F8.c_str(),0xb,1, Unknown_BE5DC4,0);
+			Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_A7",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","`3bZZZZ",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A7",0,0,0);
-			if (!TutorialManagerClass::Get_Instance()->Is_Completed("`3ZZZZZZZZZZZZZZZZZ")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("`3ZZZZZZZZZZZZZZZZZ", false); TutorialManagerClass::Get_Instance()->Set_Completed("`3ZZZZZZZZZZZZZZZZZ");
+			if (!TutorialManagerClass::Get_Instance()->Is_Completed("`3ZZZZZZZZZZZZZZZ")) {
+				UnknownBC->Get_Unknown198()->Start_Tutorial("`3ZZZZZZZZZZZZZZZ", false); TutorialManagerClass::Get_Instance()->Set_Completed("`3ZZZZZZZZZZZZZZZ");
 			}
 			if (Unknown1E8.empty()) {
 				Unknown_5F8CD0(0xb, true);
 			}
 			break;
 		case 9:
-			Unknown_5F2B20(0xd,"`3YZZZZZZZZZZZZZZZZ",0,0,1,0); Unknown_5F2B20(0xe,"`3XZZZZZZZZZZZZZZZZ",0,0,1,0);
-			Unknown_5F2B20(0xf,"`3WZZZZZZZZZZZZZZZZ",0,0,1,0); Unknown_5F2B20(0x10,"`3VZZZ",0,0,1,0);
+			Unknown_5F2B20(0xd,"`3YZZZZZZZZZZZZZZ",0,0,1,0); Unknown_5F2B20(0xe,"`3XZZZZZZZZZZZZZZ",0,0,1,0);
+			Unknown_5F2B20(0xf,"`3WZZZZZZZZZZZZZZ",0,0,1,0); Unknown_5F2B20(0x10,"`3VZZZ",0,0,1,0);
 			Unknown_5F2B20(0x11,"Radio_05",0,0,1,0); Unknown_5F2B20(0x12,"Radio_06",0,0,1,0);
 			Unknown_5F3250(0x12); Unknown_5F2B20(0x2d,"`4OZZZZZZ","`3SZZZ",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","`3RZZZZZZ",0,0,0); Unknown_5F8520("`3QZZZZZZ", Unknown3C4.Unknown00[0].c_str());
-			Unknown_5F8520("`3PZZZZZZ", Unknown3C4.Unknown00[1].c_str()); Unknown_5F8520("LABEL_SUGGEST03_RG_B1", Unknown3C4.Unknown00[2].c_str());
-			Unknown_5F8520("`3NZZZZZZZZZZZZZZZZ", Unknown3C4.Unknown00[3].c_str()); Unknown_5F8520("LABEL_SUGGEST05_RG_B1", Unknown3C4.Unknown00[4].c_str());
+			Unknown_5F2B20(6,"RIGHT_BUTTON","`3RZZZZ",0,0,0); Unknown_5F8520("`3QZZZZ", Unknown3C4.Unknown00[0].c_str());
+			Unknown_5F8520("`3PZZZZ", Unknown3C4.Unknown00[1].c_str()); Unknown_5F8520("LABEL_SUGGEST03_RG_B1", Unknown3C4.Unknown00[2].c_str());
+			Unknown_5F8520("`3NZZZZZZZZZZZZZZ", Unknown3C4.Unknown00[3].c_str()); Unknown_5F8520("LABEL_SUGGEST05_RG_B1", Unknown3C4.Unknown00[4].c_str());
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("`3LZZZZZZZZZZZZZZZZZZZZ")) {
 				UnknownBC->Get_Unknown198()->Start_Tutorial("`3LZZZZZZZZZZZZZZZZZZZZ", false); TutorialManagerClass::Get_Instance()->Set_Completed("`3LZZZZZZZZZZZZZZZZZZZZ");
 			}
@@ -1414,9 +1414,9 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2B20(0x2d,"`4OZZZZZZ","`3CZZZZZZZZZZ",0,0,0);
 				Unknown_5F2B20(6,"RIGHT_BUTTON","`3BZZZZZZZZZZ",0,0,0);
 				Unknown_5F2B20(7,"MIDDLE_BUTTON","`3AZZZZZZZZZZ",0,0,0);
-				if (!TutorialManagerClass::Get_Instance()->Is_Completed("`39ZZZZZZ")) {
-					UnknownBC->Get_Unknown198()->Start_Tutorial("`39ZZZZZZ", false);
-					TutorialManagerClass::Get_Instance()->Set_Completed("`39ZZZZZZ");
+				if (!TutorialManagerClass::Get_Instance()->Is_Completed("`39ZZZZ")) {
+					UnknownBC->Get_Unknown198()->Start_Tutorial("`39ZZZZ", false);
+					TutorialManagerClass::Get_Instance()->Set_Completed("`39ZZZZ");
 				}
 				if (Unknown3C4.Email.empty()) {
 					Unknown_5F8CD0(0x13, true);
@@ -1424,10 +1424,10 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 0xF:
-			Unknown_5F2B20(1, "`38ZZZZZZZZZZZZZZZZ", 0, 0, 1, false);
-			Unknown_5F2B20(2, "`37ZZZZZZZZZZZZZZZZ", 0, 0, 1, false);
+			Unknown_5F2B20(1, "`38ZZZZZZZZZZZZZZ", 0, 0, 1, false);
+			Unknown_5F2B20(2, "`37ZZZZZZZZZZZZZZ", 0, 0, 1, false);
 			Unknown_5F3250(Unknown3C4.EaEmailFlag ? 1 : 2);
-			Unknown_5F2B20(3, "`36ZZZZZZZZZZZZZZZZ", 0, 0, 2, false);
+			Unknown_5F2B20(3, "`36ZZZZZZZZZZZZZZ", 0, 0, 2, false);
 			Unknown_5F2B20(4, "`35ZZZ", 0, 0, 2, false);
 			Unknown_5F3250(Unknown3C4.ThirdPartyShareFlag ? 3 : 4);
 			Unknown_5F2B20(0x2d,"`4OZZZZZZ","`34ZZZZZZZZZZ",0,0,0);
@@ -1439,7 +1439,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 16:
-			Unknown_5F2D30(0x13,"`2zZZZZZZZZZZZZZZZZ","ENTRY_PARENT_RG_C3",0x28,Unknown3C4.ParentalEmail.c_str(),0,0, Unknown_BE5DAC,Unknown_B85ED0);
+			Unknown_5F2D30(0x13,"`2zZZZZZZZZZZZZZZ","ENTRY_PARENT_RG_C3",0x28,Unknown3C4.ParentalEmail.c_str(),0,0, Unknown_BE5DAC,Unknown_B85ED0);
 			Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_C3",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","`2xZZZ",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C3",0,0,0);
@@ -1452,7 +1452,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 0x11:
-			Unknown_5F2D30(0x2B, "`2tZZZZZZZZZZZZZZZZ", "`2uZZZZZZZZZZZZZZZZ", 0x13, Unknown228.c_str(), 0x2B, 0, Unknown_BE5DB8, 0);
+			Unknown_5F2D30(0x2B, "`2tZZZZZZZZZZZZZZ", "`2uZZZZZZZZZZZZZZ", 0x13, Unknown228.c_str(), 0x2B, 0, Unknown_BE5DB8, 0);
 			Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_E1",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","`2r",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_E1",0,0,0);
@@ -1466,30 +1466,30 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 0x14:
-			Unknown_5F2D30(0x2B, "`2tZZZZZZZZZZZZZZZZ", "`2oZZZZZZZZZZZZZZZZ", 0x13, Unknown238.c_str(), 0x2B, 0, Unknown_BE5DB8, 0);
+			Unknown_5F2D30(0x2B, "`2tZZZZZZZZZZZZZZ", "`2oZZZZZZZZZZZZZZ", 0x13, Unknown238.c_str(), 0x2B, 0, Unknown_BE5DB8, 0);
 			Unknown_5F2B20(0x2d,"`4OZZZZZZ","LEFT_BUTTON_RG_K1",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_K1",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","`2lZZZZZZZZZZ",0,0,0);
 			if (Unknown238.size() == 0 || Unknown1D0) {
 				Unknown_5F8CD0(0x2B, true);
 			}
-			if (!TutorialManagerClass::Get_Instance()->Is_Completed("`2kZZZZZZ")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("`2kZZZZZZ", false);
-				TutorialManagerClass::Get_Instance()->Set_Completed("`2kZZZZZZ");
+			if (!TutorialManagerClass::Get_Instance()->Is_Completed("`2kZZZZ")) {
+				UnknownBC->Get_Unknown198()->Start_Tutorial("`2kZZZZ", false);
+				TutorialManagerClass::Get_Instance()->Set_Completed("`2kZZZZ");
 			}
 			break;
 		case 0xC:
 			{
 
-				Unknown_5F2D30(0x1a,"`2iZZZZZZZZZZZZZZZZ","`2jZZZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown04.c_str(),0x1b,0, Unknown_BE5DA8,0);
-				Unknown_5F2D30(0x1b,"`2gZZZ","`2hZZZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown14.c_str(),0x1c,0, Unknown_BE5DA8,0);
+				Unknown_5F2D30(0x1a,"`2iZZZZZZZZZZZZZZ","`2jZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown04.c_str(),0x1b,0, Unknown_BE5DA8,0);
+				Unknown_5F2D30(0x1b,"`2gZZZ","`2hZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown14.c_str(),0x1c,0, Unknown_BE5DA8,0);
 				Unknown_5F2D30(0x1c,"`2eZZZZZZZZZZ","ENTRY_ADDRESS1_RG_D3",0x32,Unknown478.Unknown24.c_str(),0x1d,0, Unknown_BE5DE4,Unknown_B85ED4);
 				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D3",0x32,Unknown478.Unknown34.c_str(),0x1e,0, Unknown_BE5DE4,Unknown_B85ED4);
 				Unknown_5F2D30(0x1e,"`2aZZZZZZZZZZZZZ","`2bZZZZZZZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown44.c_str(),0x1f,0, Unknown_BE5DD8,0);
 				Unknown_5F2D30(0x1f,"`2YZZZZZZZZZZZZZ","`2ZZZZZZZZZZZZZZZZZZZZZ",2,Unknown478.Unknown54.c_str(),0x20,0,Unknown_BE5DB4, 0);
 				Unknown_5F2D30(0x20,"`2WZZZZZZZZZZ","ENTRY_ZIP_RG_D3",10,Unknown478.PostalCode.c_str(),0x21,0,Unknown_BE5DBC, Unknown_B85ED8);
 				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,Unknown478.Phone.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
-				Unknown_5F2D30(0x23,"`2SZZZZZZ","ENTRY_CARD_RG_D3",0x10,Unknown478.UnknownA8.c_str(),0,0, Unknown_BE5DD0,0);
+				Unknown_5F2D30(0x23,"`2SZZZZ","ENTRY_CARD_RG_D3",0x10,Unknown478.UnknownA8.c_str(),0,0, Unknown_BE5DD0,0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
 				if (!Unknown478.Country.empty()) {
@@ -1503,7 +1503,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				}
 
 
-				Unknown_5F2F90(0x22, "`2RZZZZZZZZZZZZZZZZ", 0x13, 4);
+				Unknown_5F2F90(0x22, "`2RZZZZZZZZZZZZZZ", 0x13, 4);
 				Unknown_5F9A90();
 				Unknown108[0x22].Combo->Select(0);
 				{
@@ -1680,17 +1680,17 @@ void RegistrationInterface::Unknown_5F3770(int state)
 		case 0xD:
 			{
 
-				Unknown_5F2D30(0x1a,"`2iZZZZZZZZZZZZZZZZ","`2JZZZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown04.c_str(),0x1b,0, Unknown_BE5DA8,0);
-				Unknown_5F2D30(0x1b,"`2gZZZ","`2IZZZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown14.c_str(),0x1c,0, Unknown_BE5DA8,0);
-				Unknown_5F2D30(0x1c,"`2eZZZZZZZZZZ","`2HZZZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown24.c_str(),0x1d,0, Unknown_BE5DE4,Unknown_B85ED4);
+				Unknown_5F2D30(0x1a,"`2iZZZZZZZZZZZZZZ","`2JZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown04.c_str(),0x1b,0, Unknown_BE5DA8,0);
+				Unknown_5F2D30(0x1b,"`2gZZZ","`2IZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown14.c_str(),0x1c,0, Unknown_BE5DA8,0);
+				Unknown_5F2D30(0x1c,"`2eZZZZZZZZZZ","`2HZZZZZZZZZZZZZZ",0x32,Unknown478.Unknown24.c_str(),0x1d,0, Unknown_BE5DE4,Unknown_B85ED4);
 				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","`2GZZZZZZZZZZ",0x32,Unknown478.Unknown34.c_str(),0x1e,0, Unknown_BE5DE4,Unknown_B85ED4);
 				Unknown_5F2D30(0x1e,"`2aZZZZZZZZZZZZZ","ENTRY_CITY_RG_D4",0x32,Unknown478.Unknown44.c_str(),0x1f,0, Unknown_BE5DD8,0);
 				Unknown_5F2D30(0x1f,"`2YZZZZZZZZZZZZZ","`2EZZZZZZZZZZZZZZZZZZZZ",0x14,Unknown478.Unknown54.c_str(),0x20,0, Unknown_BE5DA4,0);
 				Unknown_5F2D30(0x20,"`2WZZZZZZZZZZ","`2DZZZZZZZZZZZZZZZZZZZZ",10,Unknown478.PostalCode.c_str(),0x21,0,Unknown_BE5DD4, Unknown_B85ED8);
 				Unknown_5F2D30(0x21,"ENTRY_PHONE","`2CZZZZZZZZZZZZZZZZZZZZ",0xf,Unknown478.Phone.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
-				Unknown_5F2D30(0x23,"`2SZZZZZZ","ENTRY_CARD_RG_D4",0x14,Unknown478.UnknownA8.c_str(),0x25,0, Unknown_BE5DD0,0);
+				Unknown_5F2D30(0x23,"`2SZZZZ","ENTRY_CARD_RG_D4",0x14,Unknown478.UnknownA8.c_str(),0x25,0, Unknown_BE5DD0,0);
 				Unknown_5F2D30(0x25,"`29ZZZZZZZZZZZZZ","ENTRY_MONTH_RG_D4",2,Unknown478.StartMonth.c_str(),0x26,0,Unknown_BE5DB0, 0);
-				Unknown_5F2D30(0x26,"`27ZZZZZZZZZZZZZ","`28ZZZZZZZZZZZZZZZZ",4,Unknown478.StartYear.c_str(),0x24,0,Unknown_BE5DB0,0);
+				Unknown_5F2D30(0x26,"`27ZZZZZZZZZZZZZ","`28ZZZZZZZZZZZZZZ",4,Unknown478.StartYear.c_str(),0x24,0,Unknown_BE5DB0,0);
 				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.Issuer.c_str(),0,0,Unknown_BE5DC0, 0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
@@ -1706,7 +1706,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 
 
 
-				Unknown_5F2F90(0x22, "`2RZZZZZZZZZZZZZZZZ", 0x13, 4);
+				Unknown_5F2F90(0x22, "`2RZZZZZZZZZZZZZZ", 0x13, 4);
 				Unknown_5F9A90();
 				Unknown108[0x22].Combo->Select(0);
 				{
@@ -1802,7 +1802,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			break;
 		case 0x15:
 			Unknown1C4 = 10;
-			Unknown_5F2B20(7, "MIDDLE_BUTTON", "`1hZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0, 0, false);
+			Unknown_5F2B20(7, "MIDDLE_BUTTON", "`1hZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", 0, 0, false);
 			break;
 		case 0x16:
 			Unknown1BC = new HAnimComboClass(1);
