@@ -300,7 +300,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			}
 			break;
 		case 2:
-			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			SilenceEndTime = GlobalRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}
@@ -313,7 +313,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			} else {
 				Queue_Themes(CurrentMusicType, theme_race);
 			}
-			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			SilenceEndTime = GlobalRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}
@@ -356,7 +356,7 @@ void MusicManagerClass::Queue_Themes(int type, int race)
 			}
 		}
 		while (themes.size() != 0) {
-			int pick = TheRandom(0, themes.size() - 1);
+			int pick = GlobalRandom(0, themes.size() - 1);  // NAME 2 builder
 			theme = themes[pick];
 			MusicLists[type].Queue_Random_Component(theme);
 			themes.erase(&themes[pick]);

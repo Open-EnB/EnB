@@ -569,7 +569,7 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 			break;
 	}
 	if (numbered) {
-		if (variant < 1 || variant > 4) variant = TheRandom(1, 4);
+		if (variant < 1 || variant > 4) variant = GlobalRandom(1, 4);
 		sprintf(buffer, "%s%d", name, variant);
 		name = buffer;
 	}

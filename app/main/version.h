@@ -11,7 +11,6 @@ struct VersionStruct							// NAME 3 agree qwen+sonnet; was Unknown_VersionStruc
 	int Minor;											// NAME 3 agree qwen+sonnet: tsk_login.cpp's
 };
 
-extern unsigned long Unknown_BDBE4C;	// 0xBDBE4C: WinMain's GetTickCount at start-up  // NAME 1 [Unknown_BDBE4C]: neutral (D10)
 const char *Get_Build_Time();	// 0x445560: string resource 1  // NAME 5 thunk confirmed; was Unknown_445560: the family Get_Build_Time / _Date / _User (0x4455C0) / _Platform (0x4455F0) / _Type, each `const char *`: four slots hit only so (`char *` misses), 0x445590's bucket is the same either way; this one 1 hit of 6 names tried, chance 0.004 (AP2, run 2026-12-04)
 const char *Get_Build_Date();	// 0x445590: string resource 2  // NAME 5 thunk confirmed; was Unknown_445590: const as its family (Get_Build_Time's note)
 const char *Get_Build_Type();	// 0x445610: 'Release'  // NAME 5 thunk confirmed; was Unknown_445610: chance 0.0021 (SL, run 2026-12-04), const as its family (Get_Build_Time's note)

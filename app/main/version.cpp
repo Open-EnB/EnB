@@ -28,31 +28,30 @@
 
 
 
-unsigned long Unknown_BDBE4C;							// 0xBDBE4C: WinMain's GetTickCount at start-up  // NAME 1 [Unknown_BDBE4C]: neutral (D10)
 
-static char Unknown_BDBE90[128];						// 0xBDBE90  // NAME 1 [Unknown_BDBE90]: neutral (D10)
-static char Unknown_BDBF10[128];						// 0xBDBF10  // NAME 1 [Unknown_BDBF10]: neutral (D10)
-static char Unknown_BDBF90[128];						// 0xBDBF90  // NAME 1 [Unknown_BDBF90]: neutral (D10)
+static char Time_String[128];						// 0xBDBE90  // NAME 1 [Time_String]: neutral (D10)
+static char Date_String[128];						// 0xBDBF10  // NAME 1 [Date_String]: neutral (D10)
+static char User_String[128];						// 0xBDBF90  // NAME 1 [User_String]: neutral (D10)
 
 // 0x445560
 const char *Get_Build_Time()	// NAME 5 thunk confirmed; was Unknown_445560: the header's
 {
-	LoadString(ProgramInstance, 1, Unknown_BDBE90, sizeof(Unknown_BDBE90));
-	return Unknown_BDBE90;
+	LoadString(ProgramInstance, 1, Time_String, sizeof(Time_String));
+	return Time_String;  // NAME 2 builder: Get_Build_Time's buffer; bssorder.py: gives the client's .bss order of version.obj; was Unknown_BDBE90
 }
 
 // 0x445590
 const char *Get_Build_Date()	// NAME 5 thunk confirmed; was Unknown_445590: the header's
 {
-	LoadString(ProgramInstance, 2, Unknown_BDBF10, sizeof(Unknown_BDBF10));
-	return Unknown_BDBF10;
+	LoadString(ProgramInstance, 2, Date_String, sizeof(Date_String));
+	return Date_String;  // NAME 2 builder: Get_Build_Date's buffer; bssorder.py: gives the client's .bss order; was Unknown_BDBF10
 }
 
 // 0x4455C0
 const char *Get_Build_User()	// NAME 5 thunk confirmed; was Unknown_4455C0: string resource 3; with its four siblings (the family's note in version.h), 1 hit of 14 names tried, chance 0.0034
 {
-	LoadString(ProgramInstance, 3, Unknown_BDBF90, sizeof(Unknown_BDBF90));
-	return Unknown_BDBF90;
+	LoadString(ProgramInstance, 3, User_String, sizeof(User_String));
+	return User_String;  // NAME 2 builder: Get_Build_User's buffer; bssorder.py: gives the client's .bss order; was Unknown_BDBF90
 }
 
 // 0x4455F0
@@ -70,9 +69,9 @@ const char *Get_Build_Type()	// NAME 5 thunk confirmed; was Unknown_445610: the 
 }
 
 static VersionStruct Client_Version(42);		// 0xBDBE78 (initialiser 0x445630)  // NAME 3 agree qwen+sonnet; was Unknown_BDBE78: neutral (D10)
-static VersionStruct Unknown_BDBE80;			// 0xBDBE80 (0x445660)  // NAME 1 [Unknown_BDBE80]: neutral (D10)
-static VersionStruct Unknown_BDBE88;			// 0xBDBE88 (0x445680)  // NAME 1 [Unknown_BDBE88]: neutral (D10)
-static VersionStruct Unknown_BDBE70;			// 0xBDBE70 (0x4456A0)  // NAME 1 [Unknown_BDBE70]: neutral (D10)
+static VersionStruct Version_3;			// 0xBDBE80 (0x445660)  // NAME 1 neutral: its getter 0x4456E0 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE80
+static VersionStruct Version_2;			// 0xBDBE88 (0x445680)  // NAME 1 neutral: its getter 0x445700 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE88
+static VersionStruct Second_Version;			// 0xBDBE70 (0x4456A0)  // NAME 1 neutral: its getter 0x445720 has no caller, a filler; bssorder.py: gives the client's .bss order; was Unknown_BDBE70
 
 // 0x4456C0
 VersionStruct *Unknown_4456C0()
@@ -83,19 +82,19 @@ VersionStruct *Unknown_4456C0()
 // 0x4456E0
 VersionStruct *Unknown_4456E0()
 {
-	return &Unknown_BDBE80;
+	return &Version_3;
 }
 
 // 0x445700
 VersionStruct *Unknown_445700()
 {
-	return &Unknown_BDBE88;
+	return &Version_2;
 }
 
 // 0x445720
 VersionStruct *Unknown_445720()
 {
-	return &Unknown_BDBE70;
+	return &Second_Version;
 }
 
 

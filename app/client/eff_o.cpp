@@ -302,7 +302,7 @@ void EffectClass::Update_Repeat_SFX()
 	Vector3 camera = Camera->Get_Position();
 	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
 		Play_SFX();
-		int delay = TheRandom(Unknown40, Unknown44);
+		int delay = GlobalRandom(Unknown40, Unknown44);  // NAME 2 builder
 		Unknown48 = Client->CurrentTime + delay;
 	}
 }

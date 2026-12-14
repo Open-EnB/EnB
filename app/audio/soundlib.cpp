@@ -280,7 +280,7 @@ const char *SoundDefinition::Pick_Filename()
 {
 	if (TotalWeight != 0) {
 		int sum = 0;
-		int pick = Pick_Random_Number(Unknown_BDADC8, 1, TotalWeight);
+		int pick = Pick_Random_Number(ClientRandom, 1, TotalWeight);  // NAME 2 builder
 		for (std::vector<std::pair<std::string, int> >::iterator it = Files.begin(); it != Files.end(); ++it) {
 			sum += (*it).second;
 			if (pick <= sum) {

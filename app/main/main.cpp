@@ -40,7 +40,8 @@
 #include <string>	// <string>'s guard 0x445540 (CRT entry 23) closes the object
 
 #include "..\dbgmgr\dbgmgr.h"
-static bool Unknown_BDBE50;								// 0xBDBE50  // NAME 1 [Unknown_BDBE50]: neutral (D10)
+unsigned long StartupTickCount;	// 0xBDBE4C: WinMain's GetTickCount at start-up (main.obj's .bss: between _Ios_init 0xBDBE49 and 0xBDBE50)  // NAME 2 builder: WinMain's GetTickCount at start-up (C28: main.obj's .bss in the client); was Unknown_BDBE4C (in version.cpp)
+static bool InException;								// 0xBDBE50  // NAME 2 builder: set once by Application_Exception_Callback; was Unknown_BDBE50
 
 // 0x445330
 int Unknown_445330(EXCEPTION_POINTERS *info)
@@ -51,8 +52,8 @@ int Unknown_445330(EXCEPTION_POINTERS *info)
 // 0x445350
 void Application_Exception_Callback()	// NAME 3 agree qwen+sonnet; was Unknown_445350
 {
-	if (!Unknown_BDBE50) {
-		Unknown_BDBE50 = true;
+	if (!InException) {
+		InException = true;
 	}
 }
 

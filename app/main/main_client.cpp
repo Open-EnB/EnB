@@ -53,7 +53,7 @@
 // main.cpp's (the object at 0x445330-0x445725, 'Main.cpp:' in its log texts): the exception hooks, the build texts, the
 // window-message handlers
 #include "main.h"	// main.cpp's: Unknown_445330 (Exception_Handler), Application_Exception_Callback, the WM_ACTIVATEAPP / WM_DESTROY / WM_CLOSE handlers
-#include "version.h"	// Get_Build_Time / Get_Build_Date / Get_Build_Type (the string resources), Unknown_BDBE4C (GetTickCount at start-up)
+#include "version.h"	// Get_Build_Time / Get_Build_Date / Get_Build_Type (the string resources), StartupTickCount (GetTickCount at start-up)
 
 
 
@@ -428,7 +428,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	((SimpleFileFactoryClass *)_TheWritingFileFactory)->Set_Sub_Directory("..\\data\\client\\output\\;");
 
 	WWMath::Init();
-	Unknown_BDBE4C = GetTickCount();
+	StartupTickCount = GetTickCount();
 	Unknown_509E70();
 	Unknown_Debug_Printf("Build: %s %s %s\n", Get_Build_Type(), Get_Build_Date(), Get_Build_Time());
 

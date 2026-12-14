@@ -75,6 +75,6 @@ public:
 	float							Unknown8C;							// NAME 1: +0x8C, never written
 };
 
-extern DisplacementMapLandClass *TheDisplacementMapLand;	// 0xBDC0D8 (landdmap.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BDC0D8: unknown
+extern DisplacementMapLandClass *DisplacementMapLand;	// 0xBDC0D8 (landdmap.cpp)  // NAME 2 builder: provisional (C27), bssorder.py: the name gives landdmap.obj's client .bss order ($S216 0xBDC0C0, consts 0xBDC0C8, it 0xBDC0D8; slot 40), a $S guard-number cause not ruled out; was TheDisplacementMapLand, Unknown_BDC0D8
 
 #endif //__LANDDMAP_H
