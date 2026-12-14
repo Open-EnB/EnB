@@ -467,7 +467,7 @@ Unknown713520Class	PlanetNode	4	4	1		prop	A	0	4	391	1.3e-10	keep
 Unknown713B00Class	DelayNode	4	4	1		prop	A	0	4	243	7.6e-10	keep
 Unknown713C80Class	ComponentNode	4	4	1	0.00018	n2c2	A	0	4	208	2.2e-10	keep
 Unknown713D70Class	ComponentState	9	9	1		prop	A	0	9	583	1.8e-24	keep
-Unknown714340Class	FormationNode	7	7	1	0.00024	n2c4	A	0	7	327	3.5e-18	keep
+Unknown714340Class	FormationNode	6	6	1	0.00024	n2c4	A	0	6	327	2.4e-15	keep
 Unknown714B50Class	ConstantPositionalStateClass	10	9	1	0.00013	t2fix	A	0	9	15	1.5e-25	keep
 Unknown715AB0Class	ItemPositionalStateClass	6	5	1	0.00018	n5c3	A	0	5	308	3.5e-12	keep
 Unknown715CF0Class	PlanetPositionalStateClass	6	5	1	0.00027	r3	A	0	5	32	3.8e-13	keep

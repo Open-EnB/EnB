@@ -241,7 +241,7 @@ void StateNode::Set_Motion(unsigned int time, float *speed, float *acceleration,
 
 
 
-void StateNode::End_Tilt(int time, float rate)
+void StateNode::End_Tilt(unsigned int time, float rate)
 {
 	G_ASSERT(0);
 	Unknown_Debug_Printf("Bad function call! StateNode::End_Tilt()");
@@ -803,7 +803,7 @@ void ShipNode::Set_Motion(unsigned int time, float *speed, float *acceleration, 
 }
 
 
-void ShipNode::End_Tilt(int time, float rate)
+void ShipNode::End_Tilt(unsigned int time, float rate)
 {
 	ShipState *motion = (ShipState *)Current;	// NAME 2 builder: Current as the ship's state
 	motion->Update(time - (time - motion->Time) % 100);
@@ -1529,7 +1529,7 @@ void LerpNode::Set_Motion(unsigned int time, float *speed, float *acceleration, 
 
 
 
-void LerpNode::End_Tilt(int time, float rate)
+void LerpNode::End_Tilt(unsigned int time, float rate)
 {
 	G_ASSERT(StartState && EndState);
 	StartState->End_Tilt(time, rate);
@@ -1643,7 +1643,7 @@ void StaticLerpNode::Set_Motion(unsigned int time, float *speed, float *accelera
 }
 
 
-void StaticLerpNode::End_Tilt(int time, float rate)
+void StaticLerpNode::End_Tilt(unsigned int time, float rate)
 {
 	LerpNode::End_Tilt(time, rate);
 	Unknown_7132F0(time, EndTime);
@@ -1977,7 +1977,7 @@ void FormationNode::Set_Motion(unsigned int time, float *speed, float *accelerat
 }
 
 // 0x7147D0
-void FormationNode::End_Tilt(int time, float rate)
+void FormationNode::End_Tilt(unsigned int time, float rate)
 {
 }
 

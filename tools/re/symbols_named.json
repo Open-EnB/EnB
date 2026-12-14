@@ -14813,7 +14813,7 @@
  },
  {
   "address": "0x710410",
-  "symbol": "?End_Tilt@ShipNode@@UAEXHM@Z",
+  "symbol": "?End_Tilt@ShipNode@@UAEXIM@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::End_Tilt",
   "replaces": "?End_Tilt@AdvancedNodeClass@@UAEXIM@Z"
  },
@@ -14993,9 +14993,9 @@
  },
  {
   "address": "0x713450",
-  "symbol": "?End_Tilt@StaticLerpNode@@UAEXHM@Z",
+  "symbol": "?End_Tilt@StaticLerpNode@@UAEXIM@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::End_Tilt",
-  "replaces": "?End_Tilt@StaticLerpNode@@UAEXHM@Z"
+  "replaces": "?End_Tilt@StaticLerpNode@@UAEXIM@Z"
  },
  {
   "address": "0x713520",
@@ -22681,9 +22681,9 @@
  },
  {
   "address": "0x70F210",
-  "symbol": "?End_Tilt@StateNode@@UAEXHM@Z",
+  "symbol": "?End_Tilt@StateNode@@UAEXIM@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?End_Tilt@StateNode@@UAEXHM@Z"
+  "replaces": "?End_Tilt@StateNode@@UAEXIM@Z"
  },
  {
   "address": "0x70F2D0",
@@ -22723,7 +22723,7 @@
  },
  {
   "address": "0x712CF0",
-  "symbol": "?End_Tilt@LerpNode@@UAEXHM@Z",
+  "symbol": "?End_Tilt@LerpNode@@UAEXIM@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class)",
   "replaces": "?End_Tilt@Unknown7125F0Class@@UAEXIM@Z"
  },
@@ -22747,9 +22747,9 @@
  },
  {
   "address": "0x7147D0",
-  "symbol": "?End_Tilt@FormationNode@@UAEXHM@Z",
+  "symbol": "?End_Tilt@FormationNode@@UAEXIM@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
-  "replaces": "?End_Tilt@FormationNode@@UAEXHM@Z"
+  "replaces": "?End_Tilt@FormationNode@@UAEXIM@Z"
  },
  {
   "address": "0x6F2E50",

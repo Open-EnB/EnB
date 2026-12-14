@@ -4286,7 +4286,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x407572	0x4C7390	?resize@?$hashtable@U?$pair@$$CBDPAUExprLexerMatchNodeStruct@@@std@@DU?$hash@D@2@U?$select1st@U?$pair@$$CBDPAUExprLexerMatchNodeStruct@@@std@@@2@U?$equal_to@D@2@V?$allocator@PAUExprLexerMatchNodeStruct@@@2@@std@@QAEXI@Z		5577	off	stl30 respell	
 0x407577	0x43E360	?Create_Sound@SoundDefinition@@QAEPAVAudibleSoundClass@@H@Z	?Create_Sound@SoundDefClass@@QAEPAVAudibleSoundClass@@H@Z	4730	off	prop	
 0x40757C	0x65F640	?Unknown_40@GadgetClass@@UAEX_N@Z		11196	off		
-0x407586	0x70F210	?End_Tilt@StateNode@@UAEXHM@Z		4327	on		probable: untested name outside its near part
+0x407586	0x70F210	?End_Tilt@StateNode@@UAEXIM@Z	?End_Tilt@StateNode@@UAEXHM@Z	4330	on	n6: time unsigned, one signature for the family (ShipNode / StaticLerpNode land only unsigned)	confirmed
 0x40758B	0x6C7610	?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVEffectsInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVEffectsInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVEffectsInfo@@@2@@std@@AAEXI@Z		4331	on	symbols run 2026-12-13: current name in near part	confirmed
 0x407595	0x888E80	?Read@Unknown_B0A794PacketClass@@QAE_NAAUGroupMemberInfo@@PAVPacketClass@@@Z	?Read@Unknown_B0A794PacketClass@@QAE_NAAUGroupServerEntryStruct@@PAVRawPacketClass@@@Z	9209	off	prop; prop	
 0x40759A	0x882910	??1FlagPacketClass@@UAE@XZ		4332	on		confirmed
@@ -4901,7 +4901,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4083BE	0x5C9170	?Process_Input@OptionChannelInterface@@UAE_NH@Z	?Process_Input@UIOptionChannelClass@@UAE_NH@Z	4869	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x4083C3	0x7094D0	??_G?$KVPairTemplateClass@W4UnknownB0133CEnum@@@@UAEPAXI@Z		8154	off		
 0x4083C8	0x8462F0	?Music_Type_Name@@YAPADPADHH@Z		7637	off		
-0x4083CD	0x7147D0	?End_Tilt@FormationNode@@UAEXHM@Z	?End_Tilt@Unknown714340Class@@UAEXHM@Z	4872	on	t2-class Unknown714340Class->FormationNode chance 4.9e-08 S01	confirmed
+0x4083CD	0x7147D0	?End_Tilt@FormationNode@@UAEXIM@Z	?End_Tilt@FormationNode@@UAEXHM@Z	4872	on	t2-class Unknown714340Class->FormationNode chance 4.9e-08 S01; n6: time unsigned, one signature for the family (ShipNode / StaticLerpNode land only unsigned)	confirmed
 0x4083D2	0x69AC50	??1SBaseViewChannelStruct@@QAE@XZ		13249	off		
 0x4083D7	0x4BAC30	?copy@std@@YAPAPAVKVTripleClass@@PAPAV2@00@Z		4872	on		confirmed
 0x4083E1	0x857C00	?Unlisten@CordMgr@@QAE_NIG@Z		12276	off		
