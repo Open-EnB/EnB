@@ -1,0 +1,201 @@
+{
+ "base": "69833120bf01fe150272af668b9fe8eb312ec379",
+ "address": "0x974420",
+ "file": "ww3d2/bmp2d.cpp",
+ "base_sha256": "1ccccb3db88e1a12ec9b98c1acb9285e6b88ab7834c261d3bc791f313ae2a1da",
+ "targets": {
+  "bmp2d": [
+   "0x974420",
+   1872,
+   "??0Bitmap2DObjClass@@QAE@PBDMM_N11HH1@Z",
+   "1ccccb3db88e1a12ec9b98c1acb9285e6b88ab7834c261d3bc791f313ae2a1da"
+  ],
+  "meshmatdesc": [
+   "0x947310",
+   224,
+   "?Make_UV_Array_Unique@MeshMatDescClass@@QAEXHH@Z",
+   "7bbc9acdd3b45eb18e4dfe2ece1167ef8bbeadd1915d00dc0ae4cf1c8316dd4d"
+  ]
+ },
+ "counts": {
+  "bmp2d": {
+   "launches": 24,
+   "trees": 18,
+   "observed": 15,
+   "categories": {
+    "baseline": 2,
+    "repeat": 6,
+    "diagnostic": 7,
+    "candidate": 1,
+    "comment": 3,
+    "isolation": 5
+   },
+   "outputs": {
+    "0": 16,
+    "2": 8
+   },
+   "exact": 8
+  },
+  "meshmatdesc": {
+   "launches": 9,
+   "trees": 6,
+   "observed": 0,
+   "categories": {
+    "baseline": 2,
+    "candidate": 1,
+    "repeat": 3,
+    "comment": 2,
+    "isolation": 1
+   },
+   "outputs": {
+    "1": 7,
+    "3": 2
+   },
+   "exact": 7
+  }
+ },
+ "classification": "33 successful compilations with stock VC6 SP4. No compiler, launch or generation failure. No uncompiled proposal or intentionally invalid semantics. No synthetic declaration, device or app edit. The diagnostic flag-only uses its literal value in the surviving methods to compile independently. Observed means a read-only sample of the compiler process during that build. Each unit has two distinct raw, relocation-masked, raw-row and stack-masked outputs. The reported repeats and comment-only changes are separate from the underlying source variants.",
+ "compiler": "/nologo /c /MT /W3 /Z7 /O2 /Ob2 /D ENABLE_WWPROFILE /D USE_WWSHADE /DWIN32 /D_WINDOWS /DWIN32_LEAN_AND_MEAN /DWINVER=0x400 /DNDEBUG. Include order wwdebug wwlib wwmath wwsaveload wwaudio ww3d2 wwshade DX8 RAD libs/wwonline libs/sgistl root. Use the original tree paths for ww3d2/bmp2d.cpp and ww3d2/meshmatdesc.cpp.",
+ "replay": "Each tree starts from base. A tree lists zero-based indices into inputs. Each input is [relative path, result SHA-256, edits]. Decode that file at base with Latin-1, splitlines(True), apply [zero-based line, delete count, replacement text] in reverse list order and reencode Latin-1. Hash the resulting file. Each launch selects one tree and one unit. Object hashes include time and debug paths. Compare group digests for reproduction. The final and repeat rows are stock builds of the proposal.",
+ "input_base_sha256": {
+  "ww3d2/aabtree.h": "9da93af370353300f95816672a9d0bef495a0a017fb0998c8cee361e5f37a87a",
+  "ww3d2/dazzle.h": "a33b2a0c89e0f12a38b6f026959ee9d67dfbb38cf1f72a87920d6f84818ae544",
+  "ww3d2/dx8fvf.h": "a12dd950af74d6c3516967de52031e7386436e261a0f738faf1e37e09a6e4214",
+  "ww3d2/mapper.h": "63bb48773a008c3c9873c8429dc4b20eb837bef112df2d52d8dd29add503a038",
+  "ww3d2/part_ldr.h": "c18ab8058005bec82f79ae3f82f178e49367f9d3d9660ced0a4d2fc4a4decb89",
+  "ww3d2/ringobj.h": "a8a86bcb0a685164decee8ed35ea98f510749a614200e0cca5f2c3d17ea8b3e0",
+  "ww3d2/sphereobj.h": "0a0a862aa1f3118b3911d5581833b05abc14dbc4e30ce9cb0bc9792b320638b4",
+  "ww3d2/surfaceclass.h": "3b1fbad934656651895380050226a92e1da9ef38e9fe51b5702dfc8663ef993f",
+  "wwlib/always.h": "14b3a0808b5fb165b5e819da1ae5c9fc348de198ee32cf249692db972128e8fb",
+  "ww3d2/dx8caps.h": "a177a30381ec4c9c5fd8e1fc2e145976847a1d58ace41c91bc5e711939ab4425",
+  "ww3d2/texture.h": "dc9c1e5d7b49e4940a69fd21f91bc9206a7fb63dfb9dfc30a7d7278fd10ae6a8",
+  "ww3d2/dx8texman.h": "92c3145382a908ff405e76332fd3f1246b44faa331df387680b2d130842704df",
+  "ww3d2/dx8wrapper.h": "30892ecc5863192c6af9f16c21c1072e37ce49715bed76921ab28d85ab8a6bdc",
+  "ww3d2/rendobj.h": "1c2fe791c7b0fd0afcedc29e59655765f3c7a62e6283d40f845694786796cc56",
+  "wwlib/chunkio.h": "43c3607534e98f822d311a095bb80f86f25fa7c36502a3ee9b1283d8e907e151"
+ },
+ "analysis": "The initial control includes the nine UV proposal header changes (c1aeab9a7). Master omits them. User-light removes the compatibility declarations. Lighting-stock and lighting-repeat repeat that tree. Proposed and final revise only the D211 comment. Master-light and master-light-order omit the UV proposal and carry the respective D211 revisions. Accessors alone, either accessor and the flag alone are independent controls. All three omissions together restore bitmap only with the UV context.",
+ "discarded": {
+  "caps-majon": "Use EA Zero Hour dx8caps.h shader version group. Reject mixed Renegade/Get_Pixel_Shader_Majon and ZH/Get_Pixel_Shader_Major getters, former wrongly reads vertex. See 0xA0B9B0 for paired +0x12C reads.",
+  "texture-orphans": "No retail definition per texture.cpp 1685..1690. Remove stale ZTextureClass shadow of inherited Get_Texture_Memory_Usage and unsupported Get_Level_Description.",
+  "texture-release": "No retail definition per texture.cpp 1682. Sole call in unused TextureTrackerClass::Release, supplanted by direct D3D release in 0x995C70.",
+  "wrapper-target": "No retail definition per dx8wrapper.cpp 4153. Zero Hour also omits this overload.",
+  "chunk-peek": "No retail definition per chunkio.cpp 799. ZH has no declaration.",
+  "texture-d9": "Complete stale texture and render target removals from 2026-12-09.",
+  "stale": "Combine family cleanups attested by absent copies or duplicate imports."
+ },
+ "provenance": "Renegade Code/ww3d2/rendobj.h at 3e00c3a1 has both methods virtual. Generals and GeneralsMD WWVegas/WW3D2/rendobj.h at 0a05454d omit this family. Both use an alpha pair elsewhere, also absent from the retail slots. The 506e07513 and 4eb75a6ca imports had already removed the mesh and persistence consumers. Slots 100 through 105 in the vtables at 0xAE84F8, 0xB111A4 and 0xB12618 agree with the new source. Set_Force_Visible and Is_Translucent are adjacent at 101 and 102. Save and Load are exact. Their 0x00555040 variable chunk appears at 0x942D1F and 0x942BA3. The entire client has no literal 0x00555041, 0x02191159 through 0x0219115C or 0x07520213. This supports the family omission but cannot exclude unused nonvirtual declarations.",
+ "mechanism": "In the filename constructor VC6 assigns three vtable keys before compiling the body. Removing the two compatibility accessors and the bit together moves them by -11. The full proposal gives 54395,54397,54399 (59,61,63 modulo 64). Reuse for texture and surface becomes 13,15. This reproduces the historical tail via a different overall order than the pre-D240 control. With the master declarations and just the lighting change they receive 4,15. The 0x9CEFF0 D240 fix is unchanged throughout. No symbol pad or count sweep.",
+ "audit": "Two final builds without sampling independently match 1872 bytes including 578 instructions, both jump-table entries and 23 selectors. 54 references checked, with 42 symbol resolutions, seven earlier exact sibling witnesses, four local labels and one asset-manager address confirmed in four library call maps. Ten indirect calls include four Location dispatches through slot 117 to 0x976F30. All 106 prior bmp2d pairs and 51 meshmatdesc pairs including 0x947310 hold against the UV proposal. Only the bitmap constructor changes in the two units after numeric compiler labels are normalized.",
+ "group_fields": [
+  "unit",
+  "COFF slot SHA-256",
+  "relocation-zeroed slot SHA-256",
+  "raw normalized rows SHA-256",
+  "stack-masked rows SHA-256",
+  "instruction count",
+  "raw row residue",
+  "stack-masked residue",
+  "relocations",
+  "different bytes after relocation masking"
+ ],
+ "group_method": "Instruction digests are explain.py normalized texts without tables and padding, joined with LF without a trailing LF. Byte digests include table and padding.",
+ "launch_fields": [
+  "name",
+  "unit",
+  "tree index",
+  "category",
+  "sampled",
+  "group index",
+  "object SHA-256",
+  "vtable keys if sampled",
+  "release order if sampled",
+  "reuse order if sampled"
+ ],
+ "inputs": [
+  ["ww3d2/aabtree.h","3955f491cb2c0ff2bbd69b5ba5dbbb50c67ad0d1c0ca265527ff0d51e9a66290",[[3,1,"**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],[87,1,"class AABTreeClass : public RefCountClass\n"],[354,0,"\n// Earth & Beyond client (reconstruction): changes to Zero Hour's aabtree.h\n// EnB: AABTreeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       0x9B2E60 initializes the reference count at +4. See also always.h and 0x947310.\n"]]],
+  ["ww3d2/dazzle.h","9a0b9323f8d3f8c91b37627faaf6c94c537281160b044ef5420dffa3427b7f23",[[360,1,"class DazzlePrototypeClass : public PrototypeClass\n"],[404,0,"// EnB: DazzlePrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The four slots at 0xB12598 match Renegade. See also always.h and 0x947310.\n"]]],
+  ["ww3d2/dx8fvf.h","b9b1812b97051d609d1398e58de15546b75128c50ec5513a83afe6f7f833b15a",[[3,1,"**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],[252,1,"class FVFInfoClass\n"],[290,0,"\n// Earth & Beyond client (reconstruction): changes to Zero Hour's dx8fvf.h\n// EnB: FVFInfoClass. Use Renegade's declaration without W3DMPO (D9).\n//       0x9BA5D0 stores FVF at offset zero. See also always.h and 0x947310.\n"]]],
+  ["ww3d2/mapper.h","ac7d6ce08ea782012724f03abaede7afe86209e9d5ee66e047da61fd97e2d832",[[3,1,"**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],[61,1,"class TextureMapperClass : public RefCountClass\n"],[575,1,"#endif\n\n// Earth & Beyond client (reconstruction): changes to Zero Hour's mapper.h\n// EnB: TextureMapperClass. Use Renegade's base declaration without W3DMPO (D9).\n//       0x932150 writes the reference count at +4 and Stage at +8. See also always.h and 0x947310.\n"]]],
+  ["ww3d2/part_ldr.h","a59288170e974c88abb6c42b18c3e8416d86c54bd7e9a8fb0bf2712ff95fab2f",[[328,1,"class ParticleEmitterPrototypeClass : public PrototypeClass\n"],[391,0,"// EnB: ParticleEmitterPrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The five slots at 0xB10A60 match Renegade. See also always.h and 0x947310.\n"]]],
+  ["ww3d2/ringobj.h","72d413ca63d459df93b70fdc3e51efc19e0b575ca8819e979b94a62c2083523d",[[3,1,"**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],[331,1,"class RingPrototypeClass : public PrototypeClass\n"],[374,0,"// EnB: RingPrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The four slots at 0xB10900 match Renegade. See also always.h and 0x947310.\n"]]],
+  ["ww3d2/sphereobj.h","72865084689cc45317db6958300be3e5b8efade1f166c0d69fc772deda7d17d3",[[3,1,"**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],[442,1,"class SpherePrototypeClass : public PrototypeClass\n"],[483,0,"// EnB: SpherePrototypeClass. Use Renegade's base declaration without W3DMPO (D9).\n//       The four slots at 0xB106C8 match Renegade. See also always.h and 0x947310.\n"]]],
+  ["ww3d2/surfaceclass.h","37b5034affde92ef593a0bc1bfca755731fb1e72b2b5a0ab08b3206fc0c50445",[[3,1,"**\tModified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.\n"],[60,1,"class SurfaceClass : public RefCountClass\n"],[153,1,"// Earth & Beyond client (reconstruction): changes to Zero Hour's surfaceclass.h\n// EnB: SurfaceClass. Use Renegade's base declaration without W3DMPO (D9).\n//       0x94D590 initializes the reference count at +4. See also always.h and 0x947310.\n"]]],
+  ["wwlib/always.h","c8b10e135c5ce9c181a3f1a002febf5fd60ba5763c9935984f348e73b34a04d3",[[172,2,"**\twithout the Generals memory pools they map to ordinary new and an empty glue macro.\n**\tKeep these definitions for the Zero Hour files imported beside Renegade's always.h.\n"],[181,1,"\n"],[186,1,"//       W3DMPO_GLUE) in their release form, appended for the Zero Hour files built against Renegade's always.h\n// EnB: Omit the W3DMPO class as in Renegade (D9). The client has no pool vptr at 0x9BA5D0. Omitting the\n//       empty fallback also reproduces the argument load order in Make_UV_Array_Unique at 0x947310.\n"]]],
+  ["ww3d2/dx8caps.h","ca1abe4dbcc8d5b54572c6b937775314cdf291d3a103133aa8118844d61968cc",[[238,1,"\tint Get_Vertex_Shader_Major_Version() const { return 0xff&(VertexShaderVersion>>8); }\n"],[240,1,"\tint Get_Pixel_Shader_Major_Version() const { return 0xff&(PixelShaderVersion>>8); }\n"],[242,1,"\n"]]],
+  ["ww3d2/texture.h","cfcc51476c5f2624e43debbcba02d55ee31e58ccb0c2144584832ad5f42051dc",[[338,1,"\n"],[402,1,"\n"]]],
+  ["ww3d2/dx8texman.h","15da9b633cbf9b6e85e4dac97c72f69fced40be4e0396cbae3bd04ab9a50a5cd",[[75,4,"\n\n\n\n"]]],
+  ["ww3d2/texture.h","fbb8a9d574775f70ccde0404109b0a487acd43e6385cd394363a9fe629b6e83a",[[168,1,"\n"]]],
+  ["ww3d2/dx8wrapper.h","9ffa78deed75a5cf9bd57514d2b9b4221906ba6898ec6258147826d61c0a2fdf",[[410,1,"\n"]]],
+  ["ww3d2/rendobj.h","5e0c4dd22dee751b76a7fc9b8aa18af4d3c498376d5668242fbcb0b4545d9a3e",[[418,2,"\n\n"],[478,1,"\n"]]],
+  ["wwlib/chunkio.h","91f557f53561b8cf451d21ad49508d82b68a5d2c1a00af578543b340f4b099b2",[[213,1,"\n"]]],
+  ["ww3d2/texture.h","752aa6834c847a216067569884a62407477c07f0203015491221decd10dc4001",[[168,1,"\n"],[338,1,"\n"],[402,1,"\n"]]],
+  ["ww3d2/rendobj.h","e87ba1c3fd5caf1aa30b54df4e8679578cad0ab83629efb0712202b0ca4894c5",[[418,2,"\n\n"],[478,1,"\n"],[609,4,"// EnB: class RenderObjClass (lines 419, 420, 479 at the freeze): omit Renegade's Has_User_Lighting,\n//       Set_Has_User_Lighting and HAS_USER_LIGHTING as in Generals and Zero Hour. The vtable at 0xAE84F8 has\n//       no user-lighting slots. Their mesh and persistence callers are absent (0x93F390, 0x942CF0, 0x942B20).\n//       Removing the compatibility declarations also restores the reload order in Bitmap2DObjClass at 0x974420.\n"],[618,2,""]]],
+  ["ww3d2/rendobj.h","49e724090b55c9a838496560cca7abd359380120466fb187c28abf0d76e90915",[[418,2,"\n\n"]]],
+  ["ww3d2/rendobj.h","9554cbaf16cf5f19e73791171b3c487c5af45067531032eeb7cdbd70726939af",[[418,1,"\n"]]],
+  ["ww3d2/rendobj.h","5d5dd96bc2ec2173342ee4d672d132b96b775be90392dd313ca528d8b78f7b62",[[419,1,"\n"]]],
+  ["ww3d2/rendobj.h","e6e08aba2695aa902d2770493f9e5af966cb5a272652e5c8b284de5c3b37d3d9",[[418,2,"\tint\t\t\t\t\t\t\t\tHas_User_Lighting(void) const\t\t\t\t\t\t\t\t\t\t\t\t{ return Bits & 0x00040000; }\n\tvoid\t\t\t\t\t\t\t\tSet_Has_User_Lighting(bool onoff)\t\t\t\t\t\t\t\t\t\t{ if (onoff) { Bits |= 0x00040000; } else { Bits &= ~0x00040000; } }\n"],[478,1,"\n"]]],
+  ["ww3d2/rendobj.h","37408d12217d05eeb586cbbf91dae093d435482191dfbfedcb584570e4654b72",[[418,2,"\n\n"],[478,1,"\n"],[609,4,"// EnB: class RenderObjClass (lines 419, 420, 479 at the freeze): omit Renegade's Has_User_Lighting,\n//       Set_Has_User_Lighting and HAS_USER_LIGHTING as in Generals and Zero Hour. Slots 101 and 102 at\n//       0xAE84F8 go straight from Set_Force_Visible to Is_Translucent. Save (0x942CF0) and Load (0x942B20)\n//       only handle the variables chunk 0x00555040. Renegade's user-lighting chunk 0x00555041 is absent.\n//       Removing the compatibility declarations also restores the reload order in Bitmap2DObjClass at 0x974420.\n"],[618,2,""]]]
+ ],
+ "trees": [
+  [0,1,2,3,4,5,6,7,8],
+  [0,1,9,2,3,4,5,6,7,8],
+  [0,1,2,3,4,5,6,7,10,8],
+  [0,1,2,11,3,4,5,6,7,12,8],
+  [0,1,2,13,3,4,5,6,7,8],
+  [0,1,2,3,4,14,5,6,7,8],
+  [0,1,2,3,4,5,6,7,8,15],
+  [0,1,2,11,13,3,4,5,6,7,16,8],
+  [0,1,9,2,11,13,3,4,14,5,6,7,16,8,15],
+  [0,1,2,3,4,17,5,6,7,8],
+  [0,1,2,3,4,18,5,6,7,8],
+  [0,1,2,3,4,19,5,6,7,8],
+  [0,1,2,3,4,20,5,6,7,8],
+  [0,1,2,3,4,21,5,6,7,8],
+  [],
+  [17],
+  [0,1,2,3,4,22,5,6,7,8],
+  [22]
+ ],
+ "groups": [
+  ["bmp2d","e0da404ca7c002ccc5371ea4ab54e4fd191bd4ddc8d76b533b2f162a8418b1c9","e0da404ca7c002ccc5371ea4ab54e4fd191bd4ddc8d76b533b2f162a8418b1c9","e368111f7ff9f87429ab149be0181fbb18371a258abe9e6b4654dd56c4c51e0c","23fbf3308ea80b8b327bb3e03ae17f1bc335fbf2f7ae202fbb6807e0506ebe5f",578,6,6,54,8],
+  ["meshmatdesc","8cf1de0d42e2e5476bf92b5852d0c8cc5b6258a2fbe1464e522688dcbafe68a3","8cf1de0d42e2e5476bf92b5852d0c8cc5b6258a2fbe1464e522688dcbafe68a3","9973aaf731e0b14cd6b3d7e664c1a63d94e4620a62dec49c65936e752d9342d0","aa5495f40283585dd9c876e43687447a0f5fc23c4a2bdfd35ad99ba6c12f0537",74,0,0,5,0],
+  ["bmp2d","47ce39fc961c828fdf99795d2671475abe8dcaa9568fb4a718952935d2d7ac63","47ce39fc961c828fdf99795d2671475abe8dcaa9568fb4a718952935d2d7ac63","344b9a03fda0271cc0dc98c1720dbb75ee15bdb005b2e7ee8812fe8222780a05","80f3c3e4057a525bd9b6ceae5cacd0f829c57d420778d02e119a3f20996769a3",578,0,0,54,0],
+  ["meshmatdesc","b710ed8edd7a594cac39df936e728cd30e305a99662b1287c27ace20e3e3a0fd","b710ed8edd7a594cac39df936e728cd30e305a99662b1287c27ace20e3e3a0fd","2379e550d923772a5336199ae8023c14db4aa5a70f5a8c8b9c4e3f5a8d52cefc","1d4856ead2c6423d639d81dbca51f9de4d8c766f525fa169ad226cc13be436fe",74,6,1,5,6]
+ ],
+ "launches": [
+  ["baseline","bmp2d",0,"baseline",false,0,"8e1353c77b0f340141332a6a3307d95ad58d77733ed61b00d2ec4f3a3baf9353",null,null,null],
+  ["baseline","meshmatdesc",0,"baseline",false,1,"c5257d59bec31672725f3b4645e2d3be08e9d83f40799694460b81f5df1df757",null,null,null],
+  ["observer","bmp2d",0,"repeat",true,0,"ac744fa9c74077d1f95d2b02058a8cbcc3a7334ac32c81194ea5ea34d0c8d036",[54406,54408,54410],null,null],
+  ["caps-majon","bmp2d",1,"diagnostic",true,0,"1e35b347d4df79c5fbcda0833c1f97a99a9c945bc214550d52e9a5253a78d79a",[54403,54405,54407],null,null],
+  ["texture-orphans","bmp2d",2,"diagnostic",true,0,"c9635b4200bfbd9cd6b3a2347ed8360035442af92c944fd9aff143ecd62f1802",[54402,54404,54406],null,null],
+  ["texture-release","bmp2d",3,"diagnostic",true,0,"f6a4acb8c606f0b200039eab73c982ce14b00a44bac9f93db38617f007b4219b",[54404,54406,54408],null,null],
+  ["wrapper-target","bmp2d",4,"diagnostic",true,0,"8e4e0a4337e4d5f7c47ea6710f571ce0711914e2c8e7e0d202974d9244f40d3f",[54403,54405,54407],null,null],
+  ["user-light","bmp2d",5,"candidate",true,2,"8af2721b47312eb90ef8e54c8b08cc32ee85f216aefaff53940a6211e2e408d3",[54395,54397,54399],null,null],
+  ["chunk-peek","bmp2d",6,"diagnostic",true,0,"0caacc41e48381e5516a72170c12174b4d72b9edb5f0031f20b9b6c3a3d9370b",[54403,54405,54407],null,null],
+  ["texture-d9","bmp2d",7,"diagnostic",true,0,"eef675165a1bb8f79ea52f0b843dbaabd481dcd6c81eb494d9b02834d5e6522a",[54397,54399,54401],null,null],
+  ["stale","bmp2d",8,"diagnostic",true,0,"5db630f93c3051b89c783cedd1c2ecf5a714763d9b101e28ff6d7a7ee3857dc8",[54380,54382,54384],null,null],
+  ["lighting-stock","bmp2d",5,"repeat",false,2,"d7da8bbc618ffcefd1f1ea9e24f4c71bbbf95959b159686478fe9ed210559a60",null,null,null],
+  ["lighting-stock","meshmatdesc",5,"candidate",false,1,"1f747f82ec3d5e45150eb72fda94ce498a05df364e44b39ec6b96ee940187c8e",null,null,null],
+  ["lighting-repeat","bmp2d",5,"repeat",false,2,"e882a625f2085eb10dc6a6d2b9f5c3e64dfd9536221bdb6b7e192bca3dacb194",null,null,null],
+  ["lighting-repeat","meshmatdesc",5,"repeat",false,1,"40d3fa4a95c5cb03076207bf3e0e5bcd19a40f737dda79fe5c0f932ad8385c63",null,null,null],
+  ["proposed","bmp2d",9,"comment",false,2,"099750e256436afd235ccebf6d6aaa57e59511d0d63a04cd43f950bc50b6e2e0",null,null,null],
+  ["proposed","meshmatdesc",9,"comment",false,1,"e1ea79a00432b3e00a80a9ae2cc587fab31bbf4d4818edd1d7aa0b9b0b0806e7",null,null,null],
+  ["proposed-repeat","bmp2d",9,"repeat",false,2,"97e87d66e83c9d7412be49dd6a8cb9674b3a7d34b5d234b105851158335f3f05",null,null,null],
+  ["proposed-repeat","meshmatdesc",9,"repeat",false,1,"06a2f0c3a0028ad83bef5db4038f21049cb174b897feeea2d51d180a266482cc",null,null,null],
+  ["methods-only","bmp2d",10,"isolation",true,0,"83a46de962558709c88867827e87e84210598e6066d0a944c4d443014bce16f7",[54396,54398,54400],null,null],
+  ["getter-only","bmp2d",11,"isolation",true,0,"7037d6f28f528a0dc839df5ef82e20ad4e64c6d57972313ae08ae69d03c0737e",[54402,54404,54406],null,null],
+  ["setter-only","bmp2d",12,"isolation",true,0,"80c752dc22fb56829abaa74e9f1c39f3d8acab8706f0b891ccb40f34ed47aa17",[54400,54402,54404],null,null],
+  ["flag-only","bmp2d",13,"isolation",true,0,"5c267c4450e4cf794330180b09281a7e6606787da86e270278471a7e5f69c566",[54405,54407,54409],null,null],
+  ["master","bmp2d",14,"baseline",false,0,"162665eb64d723c9c87c8080df7086e098c78a0baccbcae714cd84e7a0e45c9f",null,null,null],
+  ["master","meshmatdesc",14,"baseline",false,3,"918654f02c24f6afc4c150e157baddcde73963750d9e09a44218335a5aa08b54",null,null,null],
+  ["master-light","bmp2d",15,"isolation",false,0,"d2194cac1479fed37c0d2d913ca6622f9c386218fa217ea31782d691bd52dc1b",null,null,null],
+  ["master-light","meshmatdesc",15,"isolation",false,3,"9d3d7cea3ee31da4d6d7218ff2140dab97fdbb4844a13828331373951d0549a6",null,null,null],
+  ["final","bmp2d",16,"comment",false,2,"5883110e1f9ac343ab33931ea13471401e25ae432aed5b419ecf7e9f73c6dae7",null,null,null],
+  ["final","meshmatdesc",16,"comment",false,1,"06961fe9966bb40bfddeb2175f797717105b262371f888b8860aaa86cda8bb1b",null,null,null],
+  ["repeat","bmp2d",16,"repeat",false,2,"b4574e4c814f703dd3de740f4054d5cf8a6d206d7706f26f570a803a0fe5ab18",null,null,null],
+  ["repeat","meshmatdesc",16,"repeat",false,1,"9853043d7892a367142d9352e427d931eecaf97da02f8c9c621e4a45dd81f736",null,null,null],
+  ["final-order","bmp2d",16,"repeat",true,2,"c4a7dcd2958d491cadf57b1c77a190a8c385719b61784860af354d0218978929",[54395,54397,54399],[15,13,16,4,5,14,6],[6,14,5,4,16,13,15]],
+  ["master-light-order","bmp2d",17,"comment",true,0,"c38f0e5757a13ae742cde139b3a5e667e0491aebad30750c15b7655aa10c8636",[54403,54405,54407],[15,4,5,6,13,16,14],[14,16,13,6,5,4,15]]
+ ]
+}

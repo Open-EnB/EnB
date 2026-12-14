@@ -416,8 +416,8 @@ public:
 	virtual void					Set_Animation_Hidden(int onoff)											{ if (onoff) { Bits &= ~IS_NOT_ANIMATION_HIDDEN; } else { Bits |= IS_NOT_ANIMATION_HIDDEN; } }
 	virtual int						Is_Force_Visible(void) const												{ return Bits & IS_FORCE_VISIBLE; }
 	virtual void					Set_Force_Visible(int onoff)          									{ if (onoff) { Bits |= IS_FORCE_VISIBLE; } else { Bits &= ~IS_FORCE_VISIBLE; } }
-	int								Has_User_Lighting(void) const												{ return Bits & HAS_USER_LIGHTING; }
-	void								Set_Has_User_Lighting(bool onoff)										{ if (onoff) { Bits |= HAS_USER_LIGHTING; } else { Bits &= ~HAS_USER_LIGHTING; } }
+
+
 
 	virtual int						Is_Translucent(void) const													{ return Bits & IS_TRANSLUCENT; }
 	virtual void					Set_Translucent(int onoff)													{ if (onoff) { Bits |= IS_TRANSLUCENT; } else { Bits &= ~IS_TRANSLUCENT; } }
@@ -476,7 +476,7 @@ protected:
 		IGNORE_LOD_COST =				0x00008000,			// used to define if we should ignore object from LOD calculations
 		SUBOBJS_MATCH_LOD =			0x00010000,			// force sub-objects to have same LOD level
 		SUBOBJ_TRANSFORMS_DIRTY =	0x00020000,			// my sub-objects need me to update their transform
-		HAS_USER_LIGHTING =			0x00040000,			// the user has installed a static lighting solve.
+
 		IS_SELF_SHADOWED =			0x00080000,			// the mesh is self shadowed
 		
 		IS_REALLY_VISIBLE =			IS_VISIBLE | IS_NOT_HIDDEN | IS_NOT_ANIMATION_HIDDEN,
@@ -607,17 +607,16 @@ WWINLINE bool RenderObjClass::Is_Transform_Identity_No_Validity_Check() const
 //       0xAE84F8; tools/re/vtables.py): Zero Hour's Remove_Sub_Objects_From_Bone(int) overload (slot 35, 0x941F90; VC6
 //       lists overloads in reverse declaration order)
 // EnB: class RenderObjClass (line 393 at the freeze): render hook accessors
-// EnB: class RenderObjClass (line 419 at the freeze): Renegade's four user-lighting functions are not virtual (Zero
-//       Hour removed them; the client's vtable has no slots for them); kept as plain functions so Renegade's mesh and
-//       renderer code still compiles
-// EnB: class RenderObjClass (line 420 at the freeze): Set_Has_User_Lighting not virtual
+// EnB: class RenderObjClass (lines 419, 420, 479 at the freeze): omit Renegade's Has_User_Lighting,
+//       Set_Has_User_Lighting and HAS_USER_LIGHTING as in Generals and Zero Hour. Slots 101 and 102 at
+//       0xAE84F8 go straight from Set_Force_Visible to Is_Translucent. Save (0x942CF0) and Load (0x942B20)
+//       only handle the variables chunk 0x00555040. Renegade's user-lighting chunk 0x00555041 is absent.
+//       Removing the compatibility declarations also restores the reload order in Bitmap2DObjClass at 0x974420.
 // EnB: class RenderObjClass (line 436 at the freeze): Zero Hour's self-shadow accessors, used by ShdMeshClass::Render
 //       (0xA09430)
 // EnB: class RenderObjClass (lines 437, 476 at the freeze): E&B's RenderObjClass has Zero Hour's IGNORE_LOD_COST bit
 //       (0x8000) and accessors: SimpleSceneClass::Visibility_Check 0x965F40 skips Prepare_LOD when Bits (+0x18) bit 15
 //       is set
-// EnB: class RenderObjClass (line 451 at the freeze): Save_User_Lighting not virtual
-// EnB: class RenderObjClass (line 451 at the freeze): Load_User_Lighting not virtual
 // EnB: class RenderObjClass (lines 451, 463 at the freeze): no user-lighting persistence in RenderObjClass (as
 //       Generals): the client has none of Save_User_Lighting, Load_User_Lighting or their sub-object helpers
 // EnB: class RenderObjClass (line 480 at the freeze): Zero Hour's IS_SELF_SHADOWED bit: ShdMeshClass::Render
