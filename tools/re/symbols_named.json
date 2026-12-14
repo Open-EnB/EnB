@@ -1306,9 +1306,9 @@
  },
  {
   "address": "0x62E890",
-  "symbol": "?Unknown_64@SlotDataInterface@@UAEXXZ",
+  "symbol": "?Update_Inactive@SlotDataInterface@@UAEXXZ",
   "evidence": "SK1 2026-11-09: ui_attrb_skills.h's flattened skill base (Unknown62D1F0Class) is ui_skills.cpp's UISkillsClass over ui_slot_data.cpp's SlotDataInterface (the client's RTTI MemberCallback<SlotDataClass, SlotDataInterface, ...>); the inline slot is the table's (0xAF7F5C / 0xAF7DBC)",
-  "replaces": "?Unknown_64@Unknown62D1F0Class@@UAEXXZ"
+  "replaces": "?Update_Inactive@Unknown62D1F0Class@@UAEXXZ"
  },
  {
   "address": "0x670760",
@@ -13262,7 +13262,7 @@
   "address": "0x744690",
   "symbol": "?Render@SpaceClientClass@@UAEXXZ",
   "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SpaceClientClass::Unknown_64",
-  "replaces": "?Unknown_64@SpaceClientClass@@UAEXXZ"
+  "replaces": "?Update_Inactive@SpaceClientClass@@UAEXXZ"
  },
  {
   "address": "0x74D570",
@@ -14741,9 +14741,9 @@
  },
  {
   "address": "0x6E9360",
-  "symbol": "?Unknown_08@SoundEffectClass@@UAE?AVVector3@@ABV2@@Z",
+  "symbol": "?Get_Closest_Position@SoundEffectClass@@UAE?AVVector3@@ABV2@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB000F0EffectClass::Unknown_08",
-  "replaces": "?Unknown_08@SoundEffectClass@@UAE?AVVector3@@ABV2@@Z"
+  "replaces": "?Get_Closest_Position@SoundEffectClass@@UAE?AVVector3@@ABV2@@Z"
  },
  {
   "address": "0x6E93A0",
@@ -25408,10 +25408,10 @@
  },
  {
   "address": "0x5156B0",
-  "symbol": "?Unknown_64@InterfaceMemberClass@@UAEXXZ",
+  "symbol": "?Update_Inactive@InterfaceMemberClass@@UAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_64@InterfaceClass@@UAEXXZ"
+  "replaces": "?Update_Inactive@InterfaceClass@@UAEXXZ"
  },
  {
   "address": "0x5156F0",
@@ -28362,10 +28362,10 @@
  },
  {
   "address": "0x5D3800",
-  "symbol": "?Unknown_64@PetitionInterface@@UAEXXZ",
+  "symbol": "?Update_Inactive@PetitionInterface@@UAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): class PetitionInterface (was UIPetitionClass) lands in 6 of 6 slots, chance 5e-15 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_64@UIPetitionClass@@UAEXXZ"
+  "replaces": "?Update_Inactive@UIPetitionClass@@UAEXXZ"
  },
  {
   "address": "0x5D38F0",
@@ -28467,10 +28467,10 @@
  },
  {
   "address": "0x5D4DC0",
-  "symbol": "?Unknown_64@PetitionEntryInterface@@UAEXXZ",
+  "symbol": "?Update_Inactive@PetitionEntryInterface@@UAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): class PetitionEntryInterface (was UIPetitionEntryClass) lands in 8 of 13 slots, chance 5.6e-18 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_64@UIPetitionEntryClass@@UAEXXZ"
+  "replaces": "?Update_Inactive@UIPetitionEntryClass@@UAEXXZ"
  },
  {
   "address": "0x5D4DE0",
@@ -28586,10 +28586,10 @@
  },
  {
   "address": "0x5D5B50",
-  "symbol": "?Unknown_64@PetitionPlayerInterface@@UAEXXZ",
+  "symbol": "?Update_Inactive@PetitionPlayerInterface@@UAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): class PetitionPlayerInterface (was UIPetitionPlayerClass) lands in 8 of 8 slots, chance 5.8e-21 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_64@UIPetitionPlayerClass@@UAEXXZ"
+  "replaces": "?Update_Inactive@UIPetitionPlayerClass@@UAEXXZ"
  },
  {
   "address": "0x5D5B70",
@@ -28719,10 +28719,10 @@
  },
  {
   "address": "0x5D6530",
-  "symbol": "?Unknown_64@PetitionPlayerEntryInterface@@UAEXXZ",
+  "symbol": "?Update_Inactive@PetitionPlayerEntryInterface@@UAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): class PetitionPlayerEntryInterface (was UIPetitionPlayerEntryClass) lands in 6 of 10 slots, chance 1.4e-11 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_64@UIPetitionPlayerEntryClass@@UAEXXZ"
+  "replaces": "?Update_Inactive@UIPetitionPlayerEntryClass@@UAEXXZ"
  },
  {
   "address": "0x5D6550",
@@ -37529,27 +37529,27 @@
  },
  {
   "address": "0x49B980",
-  "symbol": "??1?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE@XZ",
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@QAE@XZ",
   "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
   "replaces": "??1ActiveIteratorsClass@CallbackManager@@QAE@XZ"
  },
  {
   "address": "0x49B9C0",
-  "symbol": "??0?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE@XZ",
+  "symbol": "??0?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@QAE@XZ",
   "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
   "replaces": "??0ActiveIteratorsClass@CallbackManager@@QAE@XZ"
  },
  {
   "address": "0x49CBE0",
-  "symbol": "?Pop@?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE_NXZ",
+  "symbol": "?Pop@?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@QAE_NXZ",
   "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
   "replaces": "?Pop@ActiveIteratorsClass@CallbackManager@@QAE_NXZ"
  },
  {
   "address": "0x49CC60",
-  "symbol": "?Erasing@?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z",
+  "symbol": "?Erasing@?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@QAEXABViterator@?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@Z",
   "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
-  "replaces": "?Erasing@ActiveIteratorsClass@CallbackManager@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z"
+  "replaces": "?Erasing@ActiveIteratorsClass@CallbackManager@@QAEXABViterator@?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@Z"
  },
  {
   "address": "0x5BF790",

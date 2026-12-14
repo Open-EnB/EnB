@@ -43,7 +43,7 @@ ParticleJetEffectClass::~ParticleJetEffectClass()
 	REF_PTR_RELEASE(Emitter);
 }
 
-Vector3 ParticleJetEffectClass::Unknown_08(const Vector3 &position)
+Vector3 ParticleJetEffectClass::Get_Closest_Position(const Vector3 &position)
 {
 	LineSegClass line(SourcePosition, TargetPosition);
 	return(line.Find_Point_Closest_To(position));

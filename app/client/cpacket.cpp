@@ -715,7 +715,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		}
 		binary->Set_Target_Object_ID(0);
 		EffectClass *target = sclient->Get_Effect(TargetGameID);
-		Vector3 position = target->Unknown_08(Vector3(binary->SourcePosition));
+		Vector3 position = target->Get_Closest_Position(Vector3(binary->SourcePosition));  // NAME 2 builder
 		BinaryEffectClass *target_binary = target->As_Binary_Effect();
 		if (Unknown34 != 0 && target_binary) {
 			Vector3 other = target_binary->TargetPosition; position = position * 0.5f + other * 0.5f;

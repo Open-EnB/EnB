@@ -25,7 +25,7 @@ RenderStateEffectClass::RenderStateEffectClass(ClientClass *client, unsigned id,
 }
 
 // 0x6F0380
-Vector3 RenderStateEffectClass::Unknown_08(const Vector3 &)
+Vector3 RenderStateEffectClass::Get_Closest_Position(const Vector3 &)
 {
 	return(SourceTransform.Get_Translation());
 }

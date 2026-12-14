@@ -32,7 +32,7 @@ AttachEffectClass::~AttachEffectClass()
 }
 
 // 0x6E4BA0
-Vector3 AttachEffectClass::Unknown_08(const Vector3 &)
+Vector3 AttachEffectClass::Get_Closest_Position(const Vector3 &)
 {
 	return(SourceTransform.Get_Translation());
 }

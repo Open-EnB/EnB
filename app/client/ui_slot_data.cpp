@@ -303,7 +303,7 @@ void SlotDataInterface::Update_Render()
 }
 
 // 0x62E890
-void SlotDataInterface::Unknown_64()
+void SlotDataInterface::Update_Inactive()
 {
 	SlotData->Unknown_6A7730();
 }

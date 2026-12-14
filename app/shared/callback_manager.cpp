@@ -48,7 +48,7 @@ void CallbackManager::Add(void *owner, unsigned int time, CallbackClass *f)
 	CallbackList::iterator it;
 	for (it = Callbacks.begin(); it != Callbacks.end() && (*it).Time <= time; ++it) {
 	}
-	Callbacks.insert(it, CallbackEntry(owner, time, f));
+	Callbacks.insert(it, CallInfo(owner, time, f));
 }
 
 

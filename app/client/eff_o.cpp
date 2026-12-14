@@ -187,7 +187,7 @@ bool EffectClass::Unknown_6E6AD0()
 				if (Sound) {
 					Sound3DClass *sound = Sound->As_Sound3DClass();
 					if (sound) {
-						sound->Set_Position(Unknown_08(Camera->Get_Position()));
+						sound->Set_Position(Get_Closest_Position(Camera->Get_Position()));
 					}
 				}
 				break;
@@ -288,7 +288,7 @@ void EffectClass::Play_SFX()
 	if (Sound) {
 		Sound3DClass *sound = Sound->As_Sound3DClass();
 		if (sound) {
-			sound->Set_Position(Unknown_08(Camera->Get_Position()));
+			sound->Set_Position(Get_Closest_Position(Camera->Get_Position()));
 			sound->Add_To_Scene(true);
 		} else {
 			Sound->Play(true);
@@ -300,7 +300,7 @@ void EffectClass::Play_SFX()
 void EffectClass::Update_Repeat_SFX()
 {
 	Vector3 camera = Camera->Get_Position();
-	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
+	if ((Get_Closest_Position(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
 		Play_SFX();
 		int delay = GlobalRandom(Unknown40, Unknown44);  // NAME 2 builder
 		Unknown48 = Client->CurrentTime + delay;
@@ -315,7 +315,7 @@ void EffectClass::Unknown_6E7330()
 			Sound3DClass *sound = Sound->As_Sound3DClass();
 			if (sound) {
 				if (Camera) {
-					sound->Set_Position(Unknown_08(Camera->Get_Position()));
+					sound->Set_Position(Get_Closest_Position(Camera->Get_Position()));
 				}
 				sound->Remove_From_Scene();
 			} else {

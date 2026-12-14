@@ -65,7 +65,7 @@ public:
 	virtual void Activate();																// 0x541010 (activates: G_ASSERT '!PartialDeactivatedGadget')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x541210 (deactivates when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render() {}																// 0x540C70 (the views' slot +0x14 under a sort object when Active; inline: intrface.obj emits it with its first table, before 0x540C90, and no earlier object's table holds it)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
-	virtual void Unknown_64() {}															// 0x5156B0 (the views' slot +0x14 otherwise)
+	virtual void Update_Inactive() {}	// 0x5156B0 (the views' slot +0x14 otherwise)  // NAME 5 thunk confirmed; was Unknown_64
 	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 3 agree qwen+sonnet [ini]: what 0x745080 passes
 	virtual void Install_Control_Keys(ControlKeysManager *manager) {}							// 0x515710  // NAME 5 thunk probable [manager 2] ; was Add_Keys

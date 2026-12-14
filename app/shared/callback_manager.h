@@ -22,15 +22,15 @@ class CallbackManager	// NAME 5: the client's profile string 'CallbackManager::P
 {
 public:
 	// One callback and when it is due (the list's element, 0x0C bytes)
-	struct CallbackEntry	// NAME 3 agree qwen+sonnet: neutral (D10)
+	struct CallInfo	// NAME 5 thunk A: binary.md 5.11
 	{
-		CallbackEntry(void *owner, unsigned int time, CallbackClass *callback) : Owner(owner), Time(time), Callback(callback) {}
+		CallInfo(void *owner, unsigned int time, CallbackClass *callback) : Owner(owner), Time(time), Callback(callback) {}  // NAME 5 thunk confirmed [owner 2, time 2, callback 2]
 
 		void *Owner;				// +0x00: what timer_manager.cpp removes them by  // NAME 3 agree qwen+sonnet: what it holds
 		unsigned int Time;			// +0x04: timeGetTime's time it is due  // NAME 3 agree qwen+sonnet: what it holds
 		CallbackClass *Callback;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	};
-	typedef std::list<CallbackEntry> CallbackList;	// NAME 1: neutral (D10)
+	typedef std::list<CallInfo> CallbackList;	// NAME 1: neutral (D10)
 
 	// The iterators of the walks in progress, shared by every manager (the static 0xBE34E0, 0x10 bytes: its
 	// initializer 0x49B920, its atexit destructor 0x49B950 guarded by 0xBE34F0); erasing an element moves every
