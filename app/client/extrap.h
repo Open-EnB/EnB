@@ -44,7 +44,7 @@ public:
 	virtual Vector3 Get_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F2D0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: hits at 5 of the 7 slots tried (0x70F2D0 0x70F4C0 0x70FFE0 0x7120A0 0x712C10; 5 names x 2 forms: chance < 1e-12; AP2, run 2026-12-04); what SimulationNode returns is its state's Get_Desired_Rotation; unsigned as its family (Get_Position's note)
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict) = 0;	// +0x1C (pure)  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: predict: true from PositionalStateClass's Predict_Position / Predict_Transform, false from its Get_Current_* readers; FormationNode's 0x714410 hits with the unsigned time (6 names tried, 6 forms: chance 0.011; the other overrides' classes carry no retail name); the client's asserts 'position->Is_Valid()' ... (0x70F630)
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x70F1D0 (the base asserts)  // NAME 5 thunk probable [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: the client's assert text; the aux fields postate's 0x717430 reads for them
-	virtual void End_Tilt(int time, float rate);	// +0x24 0x70F210 (the base asserts)  // NAME 5 assert [time 2 builder, rate 2 builder]: the client's assert text; time, rate: what postate's 0x7179A0 passes; time is int (thunk confirmed, ??...End_Tilt@StateNode@@UAEXHM@Z; the other slots of the family keep unsigned)
+	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x70F210 (the base asserts)  // NAME 5 assert [time 2 builder, rate 2 builder]: the client's assert text; time, rate: what postate's 0x7179A0 passes; time is unsigned: one virtual, one signature; unsigned lands on all five slots (int lands here, 3 buckets off, but not for ShipNode 0x710410 or StaticLerpNode 0x713450)
 	virtual StateNode *Compact(unsigned int time) { return(this); }	// +0x28 0x70F300 (the node to use from now on: a blend returns its end node once it is over)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_28: hits here and at HermiteNode's 0x711D10 and LerpNode's 0x712D60 (82 names tried at the first slot: 0.03, then 2 of 2: joint ~1e-9; AP2, run 2026-12-04)
 };
 
@@ -169,7 +169,7 @@ public:
 	private: ShipNode(); public:	// 0x710230 (inlined in 0x710260)  // NAME 5 thunk A: the class's name
 	ShipNode(AdvancedPositionalUpdatePacketClass *packet);	// 0x710110  // NAME 5 thunk A [packet 1]: the class's name; what postate's state passes
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7102B0  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
-	virtual void End_Tilt(int time, float rate);	// +0x24 0x710410  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
+	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x710410  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's; time unsigned by the thunk order (the overrides 0x710410 and 0x713450 land only unsigned)
 	bool Unknown_7104A0();	// 0x7104A0 (Current's 0x711490)  // NAME 1 neutral
 	StateNode *Unknown_710260();	// 0x710260 (a new node on a copy of Current; postate's 0x7179A0 continues from it)  // NAME 1 neutral
 };
@@ -216,7 +216,7 @@ public:
 	virtual Vector3 Get_Desired_Rotation(unsigned int time);	// +0x18 0x712C10  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x712780  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x712C60  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
-	virtual void End_Tilt(int time, float rate);	// +0x24 0x712CF0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
+	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x712CF0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
 	virtual StateNode *Compact(unsigned int time);	// +0x28 0x712D60  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_28: the base's note
 
 	StateNode *StartState;		// +0x04  // NAME 2 builder: the client's assert 'StartState && EndState'
@@ -243,7 +243,7 @@ public:
 	virtual Vector3 Get_Desired_Rotation(unsigned int time);	// +0x18 0x7132A0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x712FA0  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x713370  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
-	virtual void End_Tilt(int time, float rate);	// +0x24 0x713450  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
+	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x713450  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's; time unsigned by the thunk order (the overrides 0x710410 and 0x713450 land only unsigned)
 	void Unknown_7132F0(unsigned int start_time, unsigned int end_time);	// 0x7132F0 (takes both states again)  // NAME 1 neutral [start_time 2, end_time 2]: the members it sets
 
 	Unknown712DB0Struct Start;	// +0x14 (StartState at StartTime)  // NAME 2: what it holds
@@ -289,7 +289,7 @@ public:
 	FormationNode(ClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x714340  // NAME 5 thunk probable [client 2 builder, packet 1 neutral]: what postate's state passes; ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2); the member stays a SpaceClientClass *, so the init casts
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x714410  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7147B0  // NAME 5 thunk probable [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
-	virtual void End_Tilt(int time, float rate);	// +0x24 0x7147D0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
+	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x7147D0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
 
 	ClientClass *Client;		// +0x04 (a ClientClass *, as the other nodes: the object includes no sclient.h, .rdata 0xB02364)  // NAME 2: what the state passes
 	int LeaderID;			// +0x08  // NAME 3 agree qwen+sonnet: the packet's LeaderID
