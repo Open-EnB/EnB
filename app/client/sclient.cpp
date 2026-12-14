@@ -5491,7 +5491,7 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 	DurationClass base(0);
 	from->Unknown_0C(buf);
 	buf.Set_Position(0);
-	to->Peek_Inv_Data(buf, base);
+	static_cast<DeltaItem *>(to)->Peek_Inv_Data(buf, base);
 	to->Invalidate();
 }
 

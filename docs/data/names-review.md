@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5105 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5963 | 25 |
-| 2 | one namer's description of what it is or does | 14750 | 2917 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15988 | 4105 |
+| 2 | one namer's description of what it is or does | 14753 | 2917 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4105 |
 
 ## For review (score 3 and below)
 
@@ -990,6 +990,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_729770` | `app/client/client_lego_root.cpp:149` | untagged neutral name |
 | 1 | `Unknown_7294D0` | `app/client/client_lego_root.cpp:176` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/client/client_lego_root.cpp:195` | untagged neutral name |
+| 1 | `Unknown_731FA0` | `app/client/client_lego_root.h:27` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/client_lego_root.h:33` | neutral (D10) |
 | 1 | `client_object_events.h` | `app/client/client_object_events.h:3` | neutral header name (D10) |
 | 1 | `Value` | `app/client/client_object_events.h:29` | neutral |
@@ -15151,6 +15152,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C` | `app/shared/px.cpp:280` | untagged neutral name |
 | 1 | `b` | `app/shared/px.h:53` | neutral: parameter of PxBox::On_Enter |
 | 1 | `b` | `app/shared/px.h:54` | neutral: parameter of On_Exit |
+| 1 | `Unknown_452140` | `app/shared/px.h:60` | untagged neutral name |
+| 1 | `Unknown_452460` | `app/shared/px.h:60` | untagged neutral name |
 | 1 | `Unknown2C` | `app/shared/px.h:95` | only the constructor sets it |
 | 1 | `px_box_list.h` | `app/shared/px_box_list.h:12` | provisional header name (px_box_list.cpp's) |
 | 1 | `px_callback.h` | `app/shared/px_callback.h:11` | provisional header name (no string) |
@@ -16961,6 +16964,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/client_lego_root.cpp:149` | builder |
 | 2 | `client` | `app/client/client_lego_root.cpp:163` | builder |
 | 2 | `client_lego_root.h` | `app/client/client_lego_root.h:16` | d24: header name assumed from the client's client_lego_root.cpp |
+| 2 | `client_object` | `app/client/client_lego_root.h:27` | builder: parameter of x731FA0 |
 | 2 | `Object` | `app/client/client_lego_root.h:37` | what it holds |
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
@@ -27601,6 +27605,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaContainer` | `app/shared/auxdata/delta.h:119` | builder |
 | 2 | `name` | `app/shared/auxdata/delta.h:119` | builder: parameter of DeltaContainer |
 | 2 | `visitor` | `app/shared/auxdata/delta.h:124` | builder: parameter of Add_Pairs |
+| 2 | `buf` | `app/shared/auxdata/delta.h:128` | builder: parameter of DeltaItem |
+| 2 | `base` | `app/shared/auxdata/delta.h:128` | builder: parameter of DeltaItem |
 | 2 | `Set_Parent` | `app/shared/auxdata/delta.h:129` | builder |
 | 2 | `parent` | `app/shared/auxdata/delta.h:129` | builder: parameter of Set_Parent |
 | 2 | `slot` | `app/shared/auxdata/delta.h:129` | builder: parameter of Set_Parent |
@@ -29122,7 +29128,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `high` | `app/shared/px.h:56` | builder: parameter of Get_Corners |
 | 2 | `Remove` | `app/shared/px.h:57` | what it does |
 | 2 | `Set_Self` | `app/shared/px.h:58` | builder: the dump's "Self" |
-| 2 | `mask` | `app/shared/px.h:60` | builder: parameter of Set_Interest |
+| 2 | `mask` | `app/shared/px.h:60` | builder: parameter of Z |
 | 2 | `Set_Test_Mask` | `app/shared/px.h:61` | builder: as above |
 | 2 | `Set_Corners` | `app/shared/px.h:62` | builder: PxList::Set_Corners |
 | 2 | `Get_Owner` | `app/shared/px.h:64` | builder: the member |
@@ -31168,7 +31174,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BoneIndex` | `app/client/client_lego_impl.h:152` | agree qwen+sonnet: what it holds |
 | 3 | `Knobs` | `app/client/client_lego_impl.h:163` | agree qwen+sonnet: what it holds |
 | 3 | `ClientLegoRootClass` | `app/client/client_lego_root.h:24` | agree qwen+sonnet: by convention (D24) from the client's client_lego_root.cpp |
-| 3 | `ClientLegoRootClass` | `app/client/client_lego_root.h:27` | agree qwen+sonnet |
+| 3 | `x731FA0` | `app/client/client_lego_root.h:27` | agree qwen+sonnet |
 | 3 | `Update_Attachment` | `app/client/client_lego_root.h:35` | agree qwen+sonnet: what it does |
 | 3 | `AttachmentIDs` | `app/client/client_lego_root.h:39` | agree qwen+sonnet; was Identifiers: what it holds |
 | 3 | `Get_World_Transform` | `app/client/co.h:91` | agree qwen+sonnet; was Unknown_725AD0 |
@@ -36349,7 +36355,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ProjectionDef` | `app/shared/projscen.h:51` | agree qwen+sonnet: as ProjectionSourceClass's |
 | 3 | `PxBoxAccess::Enter` | `app/shared/px.cpp:617` | agree qwen+sonnet: the On_Enter pair |
 | 3 | `NotifiedList` | `app/shared/px.cpp:629` | agree qwen+sonnet; was PxBoxVector: the boxes a corner change has already reported; the wrapper's name too (notes) |
-| 3 | `PxBox` | `app/shared/px.h:19` | agree qwen+sonnet |
+| 3 | `PxCallback` | `app/shared/px.h:19` | agree qwen+sonnet |
 | 3 | `EndType` | `app/shared/px.h:28` | agree qwen+sonnet: PxList's dump prints "LOW" / "HIGH" for it |
 | 3 | `Set_Test` | `app/shared/px.h:59` | agree qwen+sonnet: the dump's "Test" |
 | 3 | `PxBoxList` | `app/shared/px_box_list.h:24` | agree qwen+sonnet: px_box_list.cpp's class with the 'Boxes' asserts |
@@ -36994,6 +37000,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `DeltaContainer::Add_Pairs` | `app/shared/auxdata/delta.cpp:233` |
 | probable | `DeltaInterpolator::Add_Pairs` | `app/shared/auxdata/delta_interpolator.cpp:189` |
 | probable | `DeltaInterpolator::On_Decode` | `app/shared/auxdata/delta_interpolator.cpp:165` |
+| probable | `DeltaItem` | `app/shared/auxdata/delta.h:128` |
 | probable | `DeltaItem::On_Change` | `app/shared/auxdata/delta.cpp:69` |
 | probable | `DeltaItem::On_Invalidate` | `app/shared/auxdata/delta.cpp:96` |
 | probable | `DeltaItem::On_Validate` | `app/shared/auxdata/delta.cpp:87` |
@@ -37074,7 +37081,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Bounding_Box` | `app/client/dynamic_window_vertical.h:40` |
 | probable | `Get_Bounding_Box` | `app/client/gd_robj.h:41` |
 | probable | `Get_Bytes_Used` | `app/common/circbuff.h:29` |
-| probable | `Get_Channel_Routing` | `app/common/connect.h:44` |
 | probable | `Get_Channel_Routing` | `app/common/connect.h:63` |
 | probable | `Get_Combat_Level` | `app/client/co.h:193` |
 | probable | `Get_Current_Desired_Rotation` | `app/client/co.h:361` |
@@ -37202,6 +37208,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `HorizontalDynamicWindow::Set_Sort_Level` | `app/client/dynamic_window_horizontal.cpp:273` |
 | probable | `IAEXXZ` | `app/client/ui_scut_gadgets.h:55` |
 | probable | `IAEXXZ` | `app/kernel/kernel.h:111` |
+| probable | `IAEXXZ` | `app/shared/px_process.h:30` |
+| probable | `IBEXXZ` | `app/client/gd_text_editor.h:46` |
 | probable | `Init` | `app/client/avatar_pip.h:42` |
 | probable | `Init` | `app/client/env_map_manager.h:45` |
 | probable | `Init` | `app/client/fontstring.h:60` |
@@ -37354,7 +37362,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Peek_Client` | `app/client/co_data.h:41` |
 | probable | `Peek_Client_Object` | `app/client/co_data.h:38` |
 | probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:82` |
-| probable | `Peek_Inv_Data` | `app/shared/auxdata/delta.h:128` |
 | probable | `Peek_Main_Gadget` | `app/client/gadget_collection_interface.h:22` |
 | probable | `Peek_Main_Gadget` | `app/client/ui_dynamicwindow.h:33` |
 | probable | `Peek_Packet` | `app/common/connect.h:112` |
@@ -37522,7 +37529,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Highlight` | `app/client/galaxy_map_robj.h:40` |
 | probable | `Set_Icon_Position` | `app/client/starmap_data.h:37` |
 | probable | `Set_Indicator` | `app/client/inv_render.h:45` |
-| probable | `Set_Interest` | `app/shared/px.h:60` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:37` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:50` |
 | probable | `Set_Key_Repeat` | `app/input/w32kbd.h:31` |
@@ -37647,9 +37653,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Turn_Right` | `app/client/avatar.h:180` |
 | probable | `TutorialManagerClass::Set_Tutorial` | `app/client/tutorial_manager.cpp:186` |
 | probable | `UDPConnectionClass::Send` | `app/common/udpconn.cpp:360` |
-| probable | `Unlink` | `app/shared/px_process.h:30` |
 | probable | `Update` | `app/audio/ambientsoundmanager.h:75` |
-| probable | `Update` | `app/client/gd_text_editor.h:46` |
 | probable | `Update` | `app/client/postate.h:58` |
 | probable | `Update` | `app/client/postate.h:103` |
 | probable | `Update` | `app/client/postate.h:164` |
@@ -37687,6 +37691,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Write` | `app/common/circbuff.h:27` |
 | probable | `Write_At` | `app/shared/auxdata/linearbu.h:32` |
 | probable | `Write_Str` | `app/shared/auxdata/linearbu.h:33` |
+| probable | `Z` | `app/shared/px.h:60` |
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
 | probable | `avatar` | `app/client/camera_manager.h:39` |
 | probable | `avatar` | `app/client/ui_ship_cust.h:83` |
@@ -37696,6 +37701,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `changed` | `app/client/radar_data.h:37` |
 | probable | `changed` | `app/client/ui_scan.h:65` |
 | probable | `changes` | `app/client/debris.h:41` |
+| probable | `channel` | `app/common/connect.h:44` |
 | probable | `child` | `app/client/co.h:87` |
 | probable | `child` | `app/client/co.h:88` |
 | probable | `child_slot` | `app/client/co.h:87` |

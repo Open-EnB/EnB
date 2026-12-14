@@ -12228,7 +12228,7 @@
  },
  {
   "address": "0x4A5300",
-  "symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "symbol": "?Peek_Inv_Data@DeltaContainer@@EAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
   "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DeltaContainer::Unknown_10",
   "replaces": "?Unknown_10@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
  },
@@ -12960,7 +12960,7 @@
  },
  {
   "address": "0x672AD0",
-  "symbol": "?Update@TextEditorGadget@@QBEXXZ",
+  "symbol": "?Update@TextEditorGadget@@IBEXXZ",
   "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was TextEditorGadget::Unknown_672AD0",
   "replaces": "?Unknown_672AD0@TextEditorGadget@@QAEXXZ"
  },
