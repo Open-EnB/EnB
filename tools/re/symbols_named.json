@@ -2070,7 +2070,7 @@
  },
  {
   "address": "0x47D130",
-  "symbol": "??1?$vector@ULandDecorationStruct@@V?$allocator@ULandDecorationStruct@@@std@@@std@@QAE@XZ",
+  "symbol": "??1?$vector@UDecorationInfoStruct@@V?$allocator@UDecorationInfoStruct@@@std@@@std@@QAE@XZ",
   "evidence": "MainViewClass::Unknown_5137F0 0x5137F0 (mainview.cpp): unwind funclet 0xAAAD43 'lea ecx, [ebp - 0x94]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x47D130 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {

@@ -4,9 +4,9 @@
 #include "..\..\wwlib\slist.h"
 
 // One handler of a message (8 bytes)
-struct MessageHandlerStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
+struct MessageHandlerData  // NAME 5 thunk A: binary.md 5.11
 {
-	MessageHandlerStruct(int message, int (*handler)(int, int)) : Message(message), Handler(handler) {}
+	MessageHandlerData(int message, int (*handler)(int, int)) : Message(message), Handler(handler) {}  // NAME 5 thunk confirmed [message 2, handler 2]
 
 	int Message;					// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	int (*Handler)(int, int);		// +0x04: called with (message, wParam, lParam)  // NAME 2: what it holds
@@ -16,22 +16,22 @@ struct MessageHandlerStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 class MessageHandlerListClass	// NAME 2 builder: the holder of the handler list; the client has no name for it
 {
 public:
-	static SList<MessageHandlerStruct> Handlers;	// 0xBDAAD8  // NAME 2 builder; was Unknown_BDAAD8
+	static SList<MessageHandlerData> Handlers;	// 0xBDAAD8  // NAME 2 builder; was Unknown_BDAAD8
 };
 
-SList<MessageHandlerStruct> MessageHandlerListClass::Handlers;
+SList<MessageHandlerData> MessageHandlerListClass::Handlers;
 
 void Unknown_42F940(int message, int (*handler)(int, int))
 {
-	MessageHandlerListClass::Handlers.Add_Head(new MessageHandlerStruct(message, handler));
+	MessageHandlerListClass::Handlers.Add_Head(new MessageHandlerData(message, handler));
 }
 
 // The head read into its own local first: the client copies it into the loop register and tests the copy, so Remove's HeadNode test stays
 void Remove_Message_Handler(int message, int (*handler)(int, int))
 {
-	SLNode<MessageHandlerStruct> *head = MessageHandlerListClass::Handlers.Head();	// NAME 2 builder
-	for (SLNode<MessageHandlerStruct> *node = head; node != NULL; node = node->Next()) {
-		MessageHandlerStruct *entry = node->Data();
+	SLNode<MessageHandlerData> *head = MessageHandlerListClass::Handlers.Head();	// NAME 2 builder
+	for (SLNode<MessageHandlerData> *node = head; node != NULL; node = node->Next()) {  // NAME 2 builder
+		MessageHandlerData *entry = node->Data();  // NAME 2 builder
 		if (entry->Message == message && entry->Handler == handler) {
 			MessageHandlerListClass::Handlers.Remove(entry);
 			delete entry;
@@ -43,7 +43,7 @@ void Remove_Message_Handler(int message, int (*handler)(int, int))
 int Unknown_42FBA0(int message, int wparam, int lparam)
 {
 	int result = -1;
-	for (SLNode<MessageHandlerStruct> *node = MessageHandlerListClass::Handlers.Head(); node != NULL; node = node->Next()) {	// NAME 2 builder
+	for (SLNode<MessageHandlerData> *node = MessageHandlerListClass::Handlers.Head(); node != NULL; node = node->Next()) {	// NAME 2 builder
 		if (node->Data()->Message == message) {
 			result = ((int (*)(int, int, int))node->Data()->Handler)(message, wparam, lparam);
 		}

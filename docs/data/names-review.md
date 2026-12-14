@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5102 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5105 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5964 | 25 |
-| 2 | one namer's description of what it is or does | 14710 | 2917 |
+| 3 | two models agree, and the name follows the conventions | 5963 | 25 |
+| 2 | one namer's description of what it is or does | 14750 | 2917 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15988 | 4105 |
 
 ## For review (score 3 and below)
@@ -19586,6 +19586,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scan` | `app/client/mainview.cpp:1935` | builder: the cockpit scanner |
 | 2 | `scan` | `app/client/mainview.cpp:1935` | builder: parameter of scan |
 | 2 | `sclient` | `app/client/mainview.cpp:1979` | builder: the space client (As_Space_Client) |
+| 2 | `decorations` | `app/client/mainview.cpp:1992` | builder |
 | 2 | `Get_Orbital_Scene` | `app/client/mainview_orbital_callback.h:18` | builder; was Unknown_00 |
 | 2 | `Get_Sector` | `app/client/mainview_orbital_callback.h:19` | builder; was Unknown_04 |
 | 2 | `View` | `app/client/mainview_orbital_callback.h:20` | what it holds |
@@ -25201,10 +25202,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `w32kbd.h` | `app/input/w32kbd.h:17` | d24: header name assumed from the client's w32kbd.cpp |
 | 2 | `w32mouse.h` | `app/input/w32mouse.h:18` | d24: header name assumed from the client's w32mouse.cpp |
 | 2 | `w32window.h` | `app/input/w32window.h:3` | builder: named after w32window.cpp, the file that defines it |
+| 2 | `message` | `app/input/winmsg.cpp:9` | builder: parameter of MessageHandlerData |
+| 2 | `handler` | `app/input/winmsg.cpp:9` | builder: parameter of MessageHandlerData |
 | 2 | `lParam` | `app/input/winmsg.cpp:12` | what it holds |
 | 2 | `MessageHandlerListClass` | `app/input/winmsg.cpp:16` | builder: the holder of the handler list; the client has no name for it |
 | 2 | `Handlers` | `app/input/winmsg.cpp:19` | builder; was Unknown_BDAAD8 |
 | 2 | `head` | `app/input/winmsg.cpp:32` | builder |
+| 2 | `for` | `app/input/winmsg.cpp:33` | builder |
+| 2 | `entry` | `app/input/winmsg.cpp:34` | builder |
 | 2 | `for` | `app/input/winmsg.cpp:46` | builder |
 | 2 | `AssetManager` | `app/kernel/kernel.cpp:95` | builder: 0xBDADC0 (.bss between display.cpp's 0xBDADB8 and main.cpp's 0xBDADC8), scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `wait` | `app/kernel/kernel.cpp:293` | builder |
@@ -28696,7 +28701,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `targa` | `app/shared/land.cpp:590` | builder |
 | 2 | `file` | `app/shared/land.cpp:597` | builder |
 | 2 | `land.h` | `app/shared/land.h:36` | after LandClass; no assert or __FILE__ names the file |
-| 2 | `LandDecorationStruct` | `app/shared/land.h:63` | one decoration, 0x38 bytes (Generate_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's |
+| 2 | `DecorationInfoStruct` | `app/shared/land.h:63` | one decoration, 0x38 bytes (Generate_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's |
 | 2 | `Init` | `app/shared/land.h:81` | after what they do (0x4746C0, called by Load_Assets per patch; 0x474790) |
 | 2 | `Draw_Base` | `app/shared/land.h:84` | the patch's strip at its level: what Render 0x474B30 inlines (0x474590, its out-of-line copy is unreferenced) |
 | 2 | `Draw` | `app/shared/land.h:86` | the patch's four quarters of its level's indices (0x4745D0, called by Render 0x474B30) |
@@ -28726,8 +28731,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `names` | `app/shared/land.h:181` | builder: parameter of Load_Prototypes |
 | 2 | `ini` | `app/shared/land.h:181` | builder: parameter of Load_Prototypes |
 | 2 | `section` | `app/shared/land.h:181` | builder: parameter of Load_Prototypes |
+| 2 | `Load_Decorations` | `app/shared/land.h:182` | builder |
+| 2 | `names` | `app/shared/land.h:182` | builder: parameter of Load_Decorations |
+| 2 | `decorations` | `app/shared/land.h:182` | builder: parameter of Load_Decorations |
+| 2 | `filename` | `app/shared/land.h:182` | builder: parameter of Load_Decorations |
 | 2 | `Load_Decorations_Ini` | `app/shared/land.h:183` | the same as an ini ([Prototypes] NUM_PROTOS, PROTO%d; [DECO%d] DecID, M (the matrix, column by column), Scale): |
+| 2 | `names` | `app/shared/land.h:185` | builder: parameter of Load_Decorations_Ini |
+| 2 | `decorations` | `app/shared/land.h:185` | builder: parameter of Load_Decorations_Ini |
+| 2 | `filename` | `app/shared/land.h:185` | builder: parameter of Load_Decorations_Ini |
+| 2 | `Save_Decorations_Ini` | `app/shared/land.h:186` | builder |
+| 2 | `names` | `app/shared/land.h:186` | builder: parameter of Save_Decorations_Ini |
+| 2 | `decorations` | `app/shared/land.h:186` | builder: parameter of Save_Decorations_Ini |
+| 2 | `filename` | `app/shared/land.h:186` | builder: parameter of Save_Decorations_Ini |
 | 2 | `Generate_Decorations` | `app/shared/land.h:188` | VIDTEST's Land::Generate_Decorations (0x415C40 ~ 0x479D00): decoration.ini [set]'s NUM_DECOS trees at random on the |
+| 2 | `Build_Decorations` | `app/shared/land.h:191` | builder |
+| 2 | `names` | `app/shared/land.h:191` | builder: parameter of Build_Decorations |
+| 2 | `decorations` | `app/shared/land.h:191` | builder: parameter of Build_Decorations |
 | 2 | `Has_Sea` | `app/shared/land.h:192` | the sea's (mainview's Render_Planet_Mode 0x50E6E0 reads +0xE8 and +0x160: the camera under the sea level) |
 | 2 | `Prepare_Lighting` | `app/shared/land.h:197` | after what they do (0x46C730, 0x46CAE0 (not rebuilt), 0x46D410, 0x46D6B0, 0x46D8B0, 0x46D880) |
 | 2 | `Apply_Colors` | `app/shared/land.h:201` | the lit rectangle times the colour map, plus +0x1214 when there is one (0x46D410) |
@@ -30228,6 +30247,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `names` | `app/shared/unknown_474530.cpp:470` | builder: parameter of LandClass::Load_Prototypes |
 | 2 | `ini` | `app/shared/unknown_474530.cpp:470` | builder: parameter of LandClass::Load_Prototypes |
 | 2 | `section` | `app/shared/unknown_474530.cpp:470` | builder: parameter of LandClass::Load_Prototypes |
+| 2 | `LandClass::Load_Decorations_Ini` | `app/shared/unknown_474530.cpp:485` | builder |
+| 2 | `names` | `app/shared/unknown_474530.cpp:485` | builder: parameter of LandClass::Load_Decorations_Ini |
+| 2 | `decorations` | `app/shared/unknown_474530.cpp:485` | builder: parameter of LandClass::Load_Decorations_Ini |
+| 2 | `filename` | `app/shared/unknown_474530.cpp:485` | builder: parameter of LandClass::Load_Decorations_Ini |
+| 2 | `decoration` | `app/shared/unknown_474530.cpp:497` | builder |
+| 2 | `LandClass::Save_Decorations_Ini` | `app/shared/unknown_474530.cpp:524` | builder |
+| 2 | `names` | `app/shared/unknown_474530.cpp:524` | builder: parameter of LandClass::Save_Decorations_Ini |
+| 2 | `decorations` | `app/shared/unknown_474530.cpp:524` | builder: parameter of LandClass::Save_Decorations_Ini |
+| 2 | `filename` | `app/shared/unknown_474530.cpp:524` | builder: parameter of LandClass::Save_Decorations_Ini |
+| 2 | `decoration` | `app/shared/unknown_474530.cpp:541` | builder |
+| 2 | `LandClass::Load_Decorations` | `app/shared/unknown_474530.cpp:564` | builder |
+| 2 | `names` | `app/shared/unknown_474530.cpp:564` | builder: parameter of LandClass::Load_Decorations |
+| 2 | `decorations` | `app/shared/unknown_474530.cpp:564` | builder: parameter of LandClass::Load_Decorations |
+| 2 | `filename` | `app/shared/unknown_474530.cpp:564` | builder: parameter of LandClass::Load_Decorations |
+| 2 | `decoration` | `app/shared/unknown_474530.cpp:608` | builder |
 | 2 | `LandClass::Save_Decorations` | `app/shared/unknown_474530.cpp:622` | builder |
 | 2 | `names` | `app/shared/unknown_474530.cpp:622` | builder: parameter of LandClass::Save_Decorations |
 | 2 | `decorations` | `app/shared/unknown_474530.cpp:622` | builder: parameter of LandClass::Save_Decorations |
@@ -30241,6 +30275,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rotation` | `app/shared/unknown_474530.cpp:644` | builder |
 | 2 | `pos` | `app/shared/unknown_474530.cpp:645` | builder |
 | 2 | `?` | `app/shared/unknown_474530.cpp:656` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
+| 2 | `decorations` | `app/shared/unknown_474530.cpp:687` | builder |
+| 2 | `decoration` | `app/shared/unknown_474530.cpp:690` | builder |
 | 2 | `c` | `app/shared/unknown_474530.cpp:700` | builder |
 | 2 | `s` | `app/shared/unknown_474530.cpp:701` | builder |
 | 2 | `Land_Append_Decoration_Mesh` | `app/shared/unknown_474530.cpp:747` | builder: after what it does |
@@ -30248,8 +30284,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `vertices` | `app/shared/unknown_474530.cpp:747` | builder: parameter of Land_Append_Decoration_Mesh |
 | 2 | `scale` | `app/shared/unknown_474530.cpp:748` | after what it does |
 | 2 | `vertex` | `app/shared/unknown_474530.cpp:762` | builder |
+| 2 | `LandClass::Build_Decorations` | `app/shared/unknown_474530.cpp:805` | builder |
+| 2 | `names` | `app/shared/unknown_474530.cpp:805` | builder: parameter of LandClass::Build_Decorations |
+| 2 | `decorations` | `app/shared/unknown_474530.cpp:805` | builder: parameter of LandClass::Build_Decorations |
 | 2 | `tree_vertices` | `app/shared/unknown_474530.cpp:902` | builder |
 | 2 | `shadow_vertices` | `app/shared/unknown_474530.cpp:904` | builder |
+| 2 | `decoration` | `app/shared/unknown_474530.cpp:911` | builder |
 | 2 | `x` | `app/shared/unknown_474530.cpp:920` | builder: wrapped patch x coordinate |
 | 2 | `y` | `app/shared/unknown_474530.cpp:921` | builder: wrapped patch y coordinate |
 | 2 | `geometry` | `app/shared/unknown_474530.cpp:930` | builder: source transform for this decoration |
@@ -35267,7 +35307,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CursorVisible` | `app/input/w32mouse.cpp:18` | agree qwen+sonnet; was Unknown_BDAC2C: neutral (D10) |
 | 3 | `WheelDelta` | `app/input/w32mouse.cpp:19` | agree qwen+sonnet; was Unknown_BDAC30: neutral (D10) |
 | 3 | `On_Move` | `app/input/w32mouse.cpp:22` | agree qwen+sonnet; was Unknown_431470: neutral (D10) |
-| 3 | `MessageHandlerStruct` | `app/input/winmsg.cpp:7` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Message` | `app/input/winmsg.cpp:11` | agree qwen+sonnet: what it holds |
 | 3 | `Remove_Message_Handler` | `app/input/winmsg.h:21` | agree qwen+sonnet; was Unknown_42FAC0: as main_client.cpp |
 | 3 | `Shift` | `app/kernel/kernel.h:35` | agree qwen+sonnet: what Process_Key does with it |
@@ -36693,10 +36732,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 6 |
 | string | 333 |
 | thunk | 37 |
-| thunk A | 168 |
+| thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2817 |
+| thunk confirmed | 2818 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |

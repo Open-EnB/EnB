@@ -62,7 +62,7 @@ class CameraClass;
 
 // NAME 2: one decoration, 0x38 bytes (Generate_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's
 // prototype, its rotation about z and place on the ground, and its scale
-struct LandDecorationStruct
+struct DecorationInfoStruct  // NAME 5 thunk A: binary.md 5.11
 {
 	int							Proto;			// +0x00, an index into the prototype names (a byte in the .dcb)
 	Matrix3D						Transform;		// +0x04
@@ -179,16 +179,16 @@ public:
 // them, or makes them from decoration.ini when there is none): the prototype names of an ini section (0x478970, nothing
 // calls it), the .dcb's reader 0x4795D0 and writer 0x479A50 (nothing calls it)
 	void							Load_Prototypes(std::vector<std::string> &names, INIClass &ini, const char *section);  // NAME 5 thunk probable [names 2, ini 2, section 2] ; was Load_Prototype_Names
-	void							Load_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
+	void							Load_Decorations(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename);  // NAME 2 builder [names 2, decorations 2, filename 2]
 // NAME 2: the same as an ini ([Prototypes] NUM_PROTOS, PROTO%d; [DECO%d] DecID, M (the matrix, column by column), Scale):
 // the reader 0x478B50 and the writer 0x4791D0 (nothing calls either)
-	void							Load_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);	// NAME 3 agree qwen+sonnet
-	void							Save_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
-	void							Save_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
+	void							Load_Decorations_Ini(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename);	// NAME 3 agree qwen+sonnet [names 2, decorations 2, filename 2]
+	void							Save_Decorations_Ini(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename);  // NAME 2 builder [names 2, decorations 2, filename 2]
+	void							Save_Decorations(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations, const char *filename);
 // NAME 2: VIDTEST's Land::Generate_Decorations (0x415C40 ~ 0x479D00): decoration.ini [set]'s NUM_DECOS trees at random on the
 // land; the patch records' tree and shadow buffers from the decorations (0x47A2F0 = VIDTEST 0x416170)
 	void							Generate_Decorations(int set);	// NAME 3 agree qwen+sonnet; was Create_Decorations
-	void							Build_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations);
+	void							Build_Decorations(std::vector<std::string> &names, std::vector<DecorationInfoStruct> &decorations);  // NAME 2 builder [names 2, decorations 2]
 // NAME 2: the sea's (mainview's Render_Planet_Mode 0x50E6E0 reads +0xE8 and +0x160: the camera under the sea level)
 	bool							Has_Sea(void) const					{ return HasSea; }	// NAME 3 agree qwen+sonnet
 	float							Get_Sea_Level(void) const				{ return SeaLevel; }
