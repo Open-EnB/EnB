@@ -5314,6 +5314,9 @@
 "??0INIClass@@QAE@XZ": [
 "0x9C7C60"
 ],
+"??0JPEGWriterClass@@QAE@XZ": [
+"0x9E3850"
+],
 "??0Matrix3x3@@QAE@ABVMatrix3D@@@Z": [
 "0x8C3AA0"
 ],
@@ -5376,6 +5379,9 @@
 ],
 "??1INIClass@@UAE@XZ": [
 "0x9C7FC0"
+],
+"??1JPEGWriterClass@@QAE@XZ": [
+"0x9E3860"
 ],
 "??1MixFileFactoryClass@@UAE@XZ": [
 "0x9D7D50"
@@ -5773,6 +5779,9 @@
 "?SHD_Shutdown_Shaders@@YAXXZ": [
 "0xA07D10"
 ],
+"?Save@Targa@@QAEJPBDJ_N@Z": [
+"0x9D2FF0"
+],
 "?Section_Count@INIClass@@QBEHXZ": [
 "0x9C8F20"
 ],
@@ -5787,6 +5796,9 @@
 ],
 "?Set@Matrix3x3@@QAEXABVMatrix3D@@@Z": [
 "0x8C3B20"
+],
+"?SetImage@Targa@@QAEPADPAD@Z": [
+"0x9D3460"
 ],
 "?SetPalette@Targa@@QAEPADPAD@Z": [
 "0x9D34B0"
@@ -5853,6 +5865,12 @@
 ],
 "?Write@ChunkSaveClass@@QAEKPBXK@Z": [
 "0x9D4070"
+],
+"?Write@JPEGWriterClass@@QAE_NPBDPBEHHH@Z": [
+"0x9E3870"
+],
+"?YFlip@Targa@@QAEXXZ": [
+"0x9D33D0"
 ],
 "?_Get_Current_Thread_ID@ThreadClass@@SAIXZ": [
 "0x9DF060"
@@ -6672,6 +6690,9 @@
 ],
 "data:?_TheFileFactory@@3PAVFileFactoryClass@@A": [
 "0xBC77DC"
+],
+"data:?_TheWritingFileFactory@@3PAVFileFactoryClass@@A": [
+"0xBC77E4"
 ],
 "data:?_TriVertexLocationOrientationTable@PointGroupClass@@0PAY02VVector3@@A": [
 "0xC04508"
