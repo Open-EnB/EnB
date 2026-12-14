@@ -16,7 +16,7 @@
 #include "..\packets\pksbase.h"
 #include "..\shared\g_assert.h"
 #include "..\audio\soundlib.h"
-#include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
 
 

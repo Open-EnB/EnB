@@ -665,7 +665,7 @@ public:
 
 	int Unknown50;										// +0x50
 	int Unknown54;										// +0x54
-	RefCountPtr<RenderObjClass> Unknown58;				// +0x58 (0x691830: the asset manager's 'map_load00'; START 0x692330 removes it and its fonts, FontManagerClass::Remove_Fonts)
+	RefCountPtr<RenderObjClass> Unknown58;				// +0x58 (0x691830: the asset manager's 'map_load00'; START 0x692330 removes it and its fonts, FontManager::Remove_Fonts)  // NAME 1 neutral: placeholder, its use not shown
 	RefCountPtr<RenderObjClass> Unknown5C;				// +0x5C (0x691830: 'map_select')
 	RefCountPtr<RenderObjClass> Unknown60;				// +0x60 (0x691830: 'map_from')
 	RefCountPtr<GalaxyMapLineRObj> Unknown64;		// +0x64 (0x691830 news it, 0xFC bytes; START removes it when set)

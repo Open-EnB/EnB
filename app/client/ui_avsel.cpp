@@ -72,7 +72,7 @@
 
 
 
-// fontmanager.h's FontManagerClass at 0xBE67C4 and its text style; fontdatabase.h's FontStringFilesClass at 0xBE67BC
+// fontmanager.h's FontManager at 0xBE67C4 and its text style; fontdatabase.h's FontStringFilesClass at 0xBE67BC
 // fontmanager.h (with fontdatabase.h; its 0xBE67B8 is tsk_game.h's since P-H12-3)
 
 #include "fontmanager.h"

@@ -13,7 +13,7 @@
 #include "gd_scut_proxy.h"
 #include "matrix3d.h"
 #include "..\shared\auth_product.h"
-#include "fontmanager.h"	// FontManagerClass (0xBE67C4; Add 0x6D1D80) over fontdatabase.h's FontStringFilesClass (0xBE67BC)
+#include "fontmanager.h"	// FontManager (0xBE67C4; Add 0x6D1D80) over fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
 

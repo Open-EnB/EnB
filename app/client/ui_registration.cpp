@@ -2481,14 +2481,14 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 		va_start(args, format);
 		vsprintf(buffer, format, args);
 		va_end(args);
-		FontManagerClass *fm = TheFontManager;
+		FontManager *fm = TheFontManager;  // NAME 2 builder
 		RenderObjClass *font_id = self->DialogRenderObj.Peek();
 		FontGroup *font = fm->Find(font_id);  // NAME 2 builder
 		if (font) {
 			font->Unknown_6D0A70("`4rZZZZZZZZZZZZZ", buffer);
 		}
 	} else {
-		FontManagerClass *fm = TheFontManager;
+		FontManager *fm = TheFontManager;  // NAME 2 builder
 		const char *text = StatusStrings[self->StatusIndex];
 		FontGroup *font = fm->Find(self->DialogRenderObj.Peek());  // NAME 2 builder
 		if (font) {
@@ -4391,7 +4391,7 @@ void RegistrationInterface::Unknown_603B20()
 **	- 0x5FAE70: trivial registration predicate returning true (byte-exact, short, 3 bytes).
 **	- 0x5FAE90: wrap text formatter helper (byte-exact, 154 bytes).
 **	- 0x5FAF60: status text formatter (byte-exact, builder reg 2026-11-04: the font key read into a local
-**	  before FontManagerClass::Find, as 0x5FAE90 does; inlined into 0x5FB950).
+**	  before FontManager::Find, as 0x5FAE90 does; inlined into 0x5FB950).
 **	- 0x5FAFF0: registration window status helper (byte-exact, 37 bytes).
 **	- 0x5FB330: hyphen stripper string helper (byte-exact, 401 bytes).
 **	- 0x5FB540: space stripper string helper (byte-exact, 401 bytes).

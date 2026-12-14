@@ -397,19 +397,19 @@ FontSys *FontGroup::Get_Style(std::string name)  // NAME 3 agree qwen+sonnet [na
 
 
 
-FontManagerClass::FontManagerClass()
+FontManager::FontManager()
 {
 	Fonts.clear();
 	DebugFont = Create_NEW(new FontSys("DebugFont", 0, 0));
 }
 
-FontManagerClass::~FontManagerClass()
+FontManager::~FontManager()  // NAME 5 thunk probable
 {
 	DebugFont = NULL;
 	Clear();
 }
 
-void FontManagerClass::Clear()
+void FontManager::Clear()
 {
 	for (std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 1 neutral
 		delete it->second;
@@ -417,7 +417,7 @@ void FontManagerClass::Clear()
 	Fonts.clear();
 }
 
-void FontManagerClass::Unknown_6D1C10(int index, float time)
+void FontManager::Unknown_6D1C10(int index, float time)  // NAME 2 builder [index 2, time 2]
 {
 	for (std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 1 neutral
 		it->second->Trigger_Effects(index, time);
@@ -425,7 +425,7 @@ void FontManagerClass::Unknown_6D1C10(int index, float time)
 }
 
 // 0x6D1D80 (returns the font: ui_skill_info.cpp's FAIL_IF '!font_group' tests it)
-FontGroup *FontManagerClass::Add(RenderObjClass *object)  // NAME 3 agree qwen+sonnet [object 1]
+FontGroup *FontManager::Add(RenderObjClass *object)  // NAME 3 agree qwen+sonnet [object 1]
 {
 	FontGroup *font = new FontGroup(object);  // NAME 2 builder
 	if (font && font->Id) {
@@ -434,19 +434,19 @@ FontGroup *FontManagerClass::Add(RenderObjClass *object)  // NAME 3 agree qwen+s
 	return(font);
 }
 // 0x6D1FB0 (returns 0x6D1D80's font)
-FontGroup *FontManagerClass::Add(const RefCountPtr<RenderObjClass> &object)  // NAME 3 agree qwen+sonnet [object 1]
+FontGroup *FontManager::Add(const RefCountPtr<RenderObjClass> &object)  // NAME 3 agree qwen+sonnet [object 1]
 {
 	return(Add(object.Peek()));
 }
 
-FontGroup *FontManagerClass::Create(const char *name, RenderObjClass *object)  // NAME 3 agree qwen+sonnet [name 2, object 1]
+FontGroup *FontManager::Create(const char *name, RenderObjClass *object)  // NAME 3 agree qwen+sonnet [name 2, object 1]
 {
 	FontGroup *font = new FontGroup(name, object);  // NAME 2 builder
 	Add(font);
 	return font;
 }
 
-void FontManagerClass::Remove(RenderObjClass *object)
+void FontManager::Remove(RenderObjClass *object)  // NAME 2 builder [object 2]
 {
 	std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.find(object);  // NAME 1 neutral
 	if (it != Fonts.end()) {
@@ -455,7 +455,7 @@ void FontManagerClass::Remove(RenderObjClass *object)
 	}
 }
 
-void FontManagerClass::Remove_Fonts(const RefCountPtr<RenderObjClass> &object)
+void FontManager::Remove_Fonts(const RefCountPtr<RenderObjClass> &object)  // NAME 2 builder [object 2]
 {
 	RenderObjClass *key = object.Peek();
 	std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.find(key);  // NAME 1 neutral
@@ -465,28 +465,28 @@ void FontManagerClass::Remove_Fonts(const RefCountPtr<RenderObjClass> &object)
 	}
 }
 
-void FontManagerClass::Show_Font(RenderObjClass *object)
+void FontManager::Show_Font(RenderObjClass *object)  // NAME 2 builder [object 2]
 {
 	Peek_Font(object)->Unknown_6D0390(NULL);
 }
 
-void FontManagerClass::Hide_Font(RenderObjClass *object)
+void FontManager::Hide_Font(RenderObjClass *object)  // NAME 2 builder [object 2]
 {
 	Peek_Font(object)->Unknown_6D0550(NULL);
 }
 
-void FontManagerClass::Set_Text(const char *name, const char *text, RenderObjClass *object, int unknown)
+void FontManager::Set_Text(const char *name, const char *text, RenderObjClass *object, int unknown)  // NAME 2 builder [name 2, text 2, object 2, unknown 1]
 {
 	Peek_Font(object)->Change_Style_Text(name, text, unknown);
 }
 
 // Find 0x6D2A70 out of line here and in 0x6D2700 (auto_inline off); Peek_Font is its inlined twin elsewhere (H19)
-void FontManagerClass::Set_Style_Color(const char *name, Vector3 color, RenderObjClass *object)
+void FontManager::Set_Style_Color(const char *name, Vector3 color, RenderObjClass *object)  // NAME 2 builder [name 2, color 2, object 2]
 {
 	Find(object)->Set_Style_Color(name, color);
 }
 
-inline FontGroup *FontManagerClass::Peek_Font(RenderObjClass *object)	// device (D302): inline-helper, holds 0x6D2700 0x546510 with Find's pragma (N4 2026-12-05: Find alone, no pragma, inlines Find in 0x6D2700 (-2: 0x6D2700, 0x546510 tied); 19 0x6D2700 / Find body forms, regain none)  // NAME 2 builder [object 2]: Find's body inline; object the render object the fonts are keyed by
+inline FontGroup *FontManager::Peek_Font(RenderObjClass *object)	// device (D302): inline-helper, holds 0x6D2700 0x546510 with Find's pragma (N4 2026-12-05: Find alone, no pragma, inlines Find in 0x6D2700 (-2: 0x6D2700, 0x546510 tied); 19 0x6D2700 / Find body forms, regain none)  // NAME 2 builder [object 2]: Find's body inline; object the render object the fonts are keyed by
 {
 	std::hash_map<RenderObjClass *, FontGroup *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
 	if (it == Fonts.end()) return NULL;
@@ -517,7 +517,7 @@ inline FontGroup *FontManagerClass::Peek_Font(RenderObjClass *object)	// device 
 
 
 // 0x6D25D0 (exact once Find's inline twin reads a const_iterator: with an iterator the inlined std::string(name) stored its terminator through [eax+ebx], the client's [ebx+eax]; N4 2026-12-05)
-FontSys *FontManagerClass::Get_Style(const char *name, RenderObjClass *object)
+FontSys *FontManager::Get_Style(const char *name, RenderObjClass *object)  // NAME 2 builder [name 2, object 2]
 {
 	FontGroup *font = Peek_Font(object);  // NAME 2 builder
 	if (!font) {
@@ -536,7 +536,7 @@ FontSys *FontManagerClass::Get_Style(const char *name, RenderObjClass *object)
 	return style;
 }
 // The style test after the if (font) block (the font-less path skips it); the key copy keeps ecx = this for Find (H21)
-RefCountPtr<FontSys> FontManagerClass::Unknown_6D2700(const char *name, const RefCountPtr<RenderObjClass> &object)
+RefCountPtr<FontSys> FontManager::Unknown_6D2700(const char *name, const RefCountPtr<RenderObjClass> &object)  // NAME 2 builder [name 2, object 2]
 {
 	RefCountPtr<FontSys> style;
 	RenderObjClass *key = object.Peek();
@@ -552,12 +552,12 @@ RefCountPtr<FontSys> FontManagerClass::Unknown_6D2700(const char *name, const Re
 }
 
 // (one dead Fonts.end() after the call spends the inline budget: the styles table's begin and bucket helpers called out of line, as the client's; D272)
-void FontManagerClass::Unknown_6D28C0(int value, RenderObjClass *object)
+void FontManager::Unknown_6D28C0(int value, RenderObjClass *object)  // NAME 2 builder [value 2, object 2]
 {
 	Peek_Font(object)->Set_State(value); Fonts.end();	// device (D302): dead-read x1, holds 0x6D28C0 (a font local / this-> do not stand for it, D10; re-measured N4 2026-12-05: -1)
 }
 
-void FontManagerClass::Add(FontGroup *font)  // NAME 3 agree qwen+sonnet [font 2]
+void FontManager::Add(FontGroup *font)  // NAME 3 agree qwen+sonnet [font 2]
 {
 	if (font && font->Id) {
 		Fonts[font->Id] = font;
@@ -565,14 +565,14 @@ void FontManagerClass::Add(FontGroup *font)  // NAME 3 agree qwen+sonnet [font 2
 }
 
 #pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6D2700 0x546510 (with Peek_Font, re-measured N4 2026-12-05; one Find without the pragma loses only these two, D10)
-FontGroup *FontManagerClass::Find(RenderObjClass *object)  // NAME 3 agree qwen+sonnet [object 1]
+FontGroup *FontManager::Find(RenderObjClass *object)  // NAME 3 agree qwen+sonnet [object 1]
 {
 	std::hash_map<RenderObjClass *, FontGroup *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
 	if (it == Fonts.end()) return NULL;
 	return it->second;
 }
 #pragma auto_inline(on)
-FontGroup *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &object)  // NAME 3 agree qwen+sonnet [object 1]
+FontGroup *FontManager::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &object)  // NAME 3 agree qwen+sonnet [object 1]
 {
 	return Peek_Font(object.Peek());
 }
@@ -608,4 +608,4 @@ FontGroup *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &o
 */
 
 // The font manager WinMain makes (.bss 0xBE67C4, before fonttexture.cpp's 0xBE67C8)
-FontManagerClass *TheFontManager;  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+FontManager *TheFontManager;  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
