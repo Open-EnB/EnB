@@ -2762,6 +2762,13 @@ Programs and tests (VIDTEST, kerneltest, drawcheck):
   run retail-mode sessions one at a time. Rebuild d3d8.dll only between runs (a running session reads the new
   proxy's answers). The exact image's .bss is not retail's: KernelClass::Instance is 0xBDADB8 there, 0xBDADBC in
   retail (the gadget lookup reads the exact image's addresses from its .map).
+* **A full-screen tint can be retail's own (2026-12-14):** WW3D's ParticleBufferClass draws a group's quads at the
+  lowest LOD without computing their size and colour (B-41), so now and then one quad of 1e21-1e29 covers the screen
+  (`_play3`'s play3_s2_p120: ours and the exact image 6 / 15, retail 0 / 11 without a dump, 1 / 4 with one). Before
+  calling a tint ours, run `tools/harness/dumpquads.py` on a `shot dump_*` of retail's.
+* **Git Bash rewrites `--antprox-arg=/NOPATCHES`** into `C:/Program Files/Git/NOPATCHES` (antprox refuses it): set
+  `MSYS_NO_PATHCONV=1`. A gadgets.txt key can end in `#N`: a reader takes `#` as a comment only at a line's start or
+  after a blank.
 * **Clients started at the same moment can fail at the login (2026-12-14):** several e2e instances launched together
   miss 'GLOBAL_AVATAR_LIST' now and then; stagger parallel starts by about 20 s. `e2e.py compare` joins folders with
   `,`, not manifests.

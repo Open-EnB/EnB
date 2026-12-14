@@ -1071,15 +1071,14 @@ E. **Data, imports, relocations (lane D).**
 F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
    * The e2e harness: (a) recording 2 (alex7) crashes retail and ours at its first starbase (StarbaseInterface::One_Time
      0x634140: the recorded starbase sends no avatar with the logged-in client's AvatarID; `_wip_play2`): antreplay would
-     have to map an EA recording's avatar to the client's (an AntaresProxy change, the user's); (a2) `_play3`'s shot
-     play3_s2_p120 (120 s in sector 1052) comes out tinted (red or green, the whole screen) in 3 of 8 runs of ours and 3
-     of 7 of the exact image, never in 11 of retail (2026-12-14); not playback timing, and the draw log (draws,
-     textures, render states) is the same in bright and normal runs: a `shot dump_*` at p120 (vertices, lights) next;
-     (b) the gadget lookup (C7) landed for the default set (64 gadgets.txt entries keyed by the client's names); the 94
-     entries only sb_* / sp_* / ui_* click have no key: run those sets with `ENB_E2E_GADGETS=check`, then
-     `.work/c7/harvest.py DIR --apply` (to move into tools/harness); `rdrag gadget` still takes the table point;
-     (e) windows no scenario names: ui_pterm / ptmis / ptnew / ptppl,
-     ui_manu_util, ui_avatar_dialog, ui_interrupt, ui_symbolchat, ui_skill_info; (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
+     have to map an EA recording's avatar to the client's (an AntaresProxy change, the user's); (b) the gadget
+     lookup (C7): 19 gadgets.txt entries keep no key (11 clicked by no scenario; create.next / create.previous land on
+     another gadget on the name page, select.slot1 on the avatar's body, class.privateer / scout / seeker on none:
+     re-place those points); `rdrag gadget` still takes the table point; (e) ui_interrupt (the target ship's
+     InterruptState "powering up", which Net-7 never sets) from a recording: /play 1 session 2's "Zhen" at +187.4 s or
+     `_play4`'s session 7 "Infiniti - Stop Bot" at +177.7 s, if a scenario can target a named ship; ui_avatar_dialog needs
+     packet 0x90 (Net-7 answers 0x8D with a talk tree; no recording holds it); ui_pterm is never built (0x5DDCA0 has no
+     caller); (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
      difference a landing's effect. `_play7` is no handoff check (long idle); the user offers a recording without idle
      periods to replace it; check whether it still shows ours-only starbase stalls over 5 s.
