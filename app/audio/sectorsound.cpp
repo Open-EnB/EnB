@@ -53,7 +53,7 @@ void SectorSoundClass::Update(int time, float elevation)
 }
 
 // @0x43C780
-// NOT EXACT: register-only (explain.py, same length, 0.76): the frame is the client's since num_channels == 0 returns (D252); the client loads 'this' for Load_Section before the pushes and &ini into eax
+
 void SectorSoundClass::Load_INI()
 {
 	CurrentBand = -1;
@@ -76,7 +76,8 @@ void SectorSoundClass::Load_INI()
 	int num_channels = 0;
 	INISection *section;
 	for (section = section_list.First_Valid(); section != NULL; section = section->Next_Valid()) {
-		if (ini.Get_Float(section->Section, "MaxElevation", -9999.999f) != -9999.999f) {
+		const char *section_name = section->Section;  // NAME 2 builder
+		if (ini.Get_Float(section_name, "MaxElevation", -9999.999f) != -9999.999f) {
 			num_channels++;
 		}
 	}
@@ -108,7 +109,6 @@ void SectorSoundClass::Load_INI()
 		ElevationBands[index].MinElevation = min_elevation;
 	}
 }
-
 
 
 
