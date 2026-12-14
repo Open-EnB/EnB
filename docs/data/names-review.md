@@ -28756,7 +28756,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `min` | `app/shared/land.cpp:534` | builder |
 | 2 | `box` | `app/shared/land.cpp:539` | builder |
 | 2 | `visible` | `app/shared/land.cpp:540` | builder |
-| 2 | `Get_VScale` | `app/shared/land.cpp:548` | builder |
+| 2 | `scale` | `app/shared/land.cpp:547` | builder |
 | 2 | `LandClass::Save_Sea_Mask` | `app/shared/land.cpp:571` | builder |
 | 2 | `filename` | `app/shared/land.cpp:571` | builder: parameter of LandClass::Save_Sea_Mask |
 | 2 | `has_sea` | `app/shared/land.cpp:573` | builder |
