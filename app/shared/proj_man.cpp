@@ -305,18 +305,18 @@ bool ProjectionManagerClass::Set_Shadow_Blob_Texture(const char * name)
 	ShadowBlobTexture->Set_V_Addr_Mode(TextureClass::TEXTURE_ADDRESS_CLAMP);
 	return true;
 }
-
 TextureClass * ProjectionManagerClass::Get_Shadow_Blob_Texture(void)
 {
 	if (ShadowBlobTexture == NULL) {
 		ShadowBlobTexture = WW3DAssetManager::Get_Instance()->Get_Texture("shadow.tga");
 		ShadowBlobTexture->Set_U_Addr_Mode(TextureClass::TEXTURE_ADDRESS_CLAMP);
 		ShadowBlobTexture->Set_V_Addr_Mode(TextureClass::TEXTURE_ADDRESS_CLAMP);
-		G_ASSERT(ShadowBlobTexture != NULL);
 	}
+	G_ASSERT(ShadowBlobTexture != NULL);
 	ShadowBlobTexture->Add_Ref();
 	return ShadowBlobTexture;
 }
+
 void ProjectionManagerClass::Add_Static_Texture_Projector(TexProjectClass * newprojector)
 {
 	G_ASSERT(newprojector);
@@ -555,17 +555,15 @@ void ProjectionManagerClass::Apply_Projectors
 
 
 
-
 StaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Texture_Manager(void)
 {
 	if (StaticShadowTexMgr == NULL) {
 		StaticShadowTexMgr = new StaticShadowTexMgrClass;
-		G_ASSERT(StaticShadowTexMgr != NULL);
 	}
+	G_ASSERT(StaticShadowTexMgr != NULL);
 	StaticShadowTexMgr->Add_Ref();
 	return StaticShadowTexMgr;
 }
-
 
 void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass<ProjectionSourceClass> & list)
 {
@@ -578,7 +576,9 @@ void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass
 		ProjectionSourceClass * obj = it.Peek_Obj();
 		if (obj != NULL) {
 			ProjectionDefClass * def = obj->ProjectionDef;
-			if (def && def->Unknown08) {
+			if (def == NULL) continue;
+			bool cast_shadow = def->Unknown08;  // NAME 2 builder
+			if (cast_shadow) {
 				obj->Set_Projection(NULL);
 				shadow_gen_list.Add(obj);
 			}
@@ -624,7 +624,7 @@ void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass
 
 
 
-// NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Texture_Manager (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void ProjectionManagerClass::Generate_Static_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir)
 {
 	ProjectionDefClass * def = caster->ProjectionDef;

@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5114 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5118 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14820 | 2915 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4102 |
+| 3 | two models agree, and the name follows the conventions | 5963 | 25 |
+| 2 | one namer's description of what it is or does | 14896 | 2915 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16087 | 4102 |
 
 ## For review (score 3 and below)
 
@@ -6603,10 +6603,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ip` | `app/client/tasks/tsk_game.cpp:236` | neutral: parameter of ClientTaskClass::Redirect_To |
 | 1 | `Unknown_7CB6F0` | `app/client/tasks/tsk_game.cpp:267` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/tasks/tsk_game.cpp:290` | untagged neutral name |
-| 1 | `Init` | `app/client/tasks/tsk_game.h:50` | neutral: what they are |
-| 1 | `Init` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
-| 1 | `login_key` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
-| 1 | `address` | `app/client/tasks/tsk_game.h:50` | neutral: parameter of Init |
+| 1 | `Init` | `app/client/tasks/tsk_game.h:49` | neutral: what they are |
+| 1 | `Init` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
+| 1 | `login_key` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
+| 1 | `address` | `app/client/tasks/tsk_game.h:49` | neutral: parameter of Init |
 | 1 | `ip` | `app/client/tasks/tsk_game.h:54` | neutral: parameter of it |
 | 1 | `Unknown0C` | `app/client/tasks/tsk_game.h:59` | untagged neutral name |
 | 1 | `Unknown7C` | `app/client/tasks/tsk_game.h:67` | untagged neutral name |
@@ -8370,47 +8370,135 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown44` | `app/client/ui_interrupt.h:51` | untagged neutral name |
 | 1 | `client` | `app/client/ui_inv.cpp:72` | neutral: parameter of MeshInventoryInterface::MeshInventoryInterface |
 | 1 | `model` | `app/client/ui_inv.cpp:72` | neutral: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 1 | `client` | `app/client/ui_inv.cpp:72` | neutral: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 1 | `model` | `app/client/ui_inv.cpp:72` | neutral: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 1 | `client` | `app/client/ui_inv.cpp:72` | neutral: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 1 | `model` | `app/client/ui_inv.cpp:72` | neutral: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 1 | `robj` | `app/client/ui_inv.cpp:78` | neutral: the sub-object |
+| 1 | `robj` | `app/client/ui_inv.cpp:78` | neutral: the sub-object |
 | 1 | `robj` | `app/client/ui_inv.cpp:78` | neutral: the sub-object |
 | 1 | `client` | `app/client/ui_inv.cpp:85` | neutral: parameter of RObjInventoryInterface::RObjInventoryInterface |
 | 1 | `model` | `app/client/ui_inv.cpp:85` | neutral: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 1 | `client` | `app/client/ui_inv.cpp:85` | neutral: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 1 | `model` | `app/client/ui_inv.cpp:85` | neutral: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 1 | `client` | `app/client/ui_inv.cpp:85` | neutral: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 1 | `model` | `app/client/ui_inv.cpp:85` | neutral: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 1 | `robj` | `app/client/ui_inv.cpp:91` | neutral: the sub-object |
+| 1 | `robj` | `app/client/ui_inv.cpp:91` | neutral: the sub-object |
 | 1 | `robj` | `app/client/ui_inv.cpp:91` | neutral: the sub-object |
 | 1 | `Unknown_496AE0` | `app/client/ui_inv.cpp:119` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/ui_inv.cpp:119` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/ui_inv.cpp:119` | untagged neutral name |
+| 1 | `Unknown_AC` | `app/client/ui_inv.cpp:120` | untagged neutral name |
+| 1 | `Unknown_AC` | `app/client/ui_inv.cpp:120` | untagged neutral name |
 | 1 | `Unknown_AC` | `app/client/ui_inv.cpp:120` | untagged neutral name |
 | 1 | `UnknownC8` | `app/client/ui_inv.cpp:132` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/ui_inv.cpp:132` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/ui_inv.cpp:132` | untagged neutral name |
+| 1 | `Unknown_BE67BC` | `app/client/ui_inv.cpp:176` | untagged neutral name |
+| 1 | `Unknown_BE67BC` | `app/client/ui_inv.cpp:176` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_inv.cpp:176` | untagged neutral name |
 | 1 | `UnknownB0` | `app/client/ui_inv.cpp:180` | untagged neutral name |
+| 1 | `UnknownB0` | `app/client/ui_inv.cpp:180` | untagged neutral name |
+| 1 | `UnknownB0` | `app/client/ui_inv.cpp:180` | untagged neutral name |
+| 1 | `UnknownB8_3` | `app/client/ui_inv.cpp:246` | untagged neutral name |
+| 1 | `UnknownB8_3` | `app/client/ui_inv.cpp:246` | untagged neutral name |
 | 1 | `UnknownB8_3` | `app/client/ui_inv.cpp:246` | untagged neutral name |
 | 1 | `Unknown_6908C0` | `app/client/ui_inv.cpp:319` | untagged neutral name |
+| 1 | `Unknown_6908C0` | `app/client/ui_inv.cpp:319` | untagged neutral name |
+| 1 | `Unknown_6908C0` | `app/client/ui_inv.cpp:319` | untagged neutral name |
+| 1 | `Unknown_88` | `app/client/ui_inv.cpp:327` | untagged neutral name |
+| 1 | `Unknown_88` | `app/client/ui_inv.cpp:327` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_inv.cpp:327` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_9C` | `app/client/ui_inv.cpp:333` | neutral |
+| 1 | `InventoryInterface::Unknown_9C` | `app/client/ui_inv.cpp:333` | neutral |
+| 1 | `InventoryInterface::Unknown_9C` | `app/client/ui_inv.cpp:333` | neutral |
+| 1 | `Unknown_10` | `app/client/ui_inv.cpp:335` | untagged neutral name |
+| 1 | `Unknown_10` | `app/client/ui_inv.cpp:335` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_inv.cpp:335` | untagged neutral name |
 | 1 | `Unknown_688830` | `app/client/ui_inv.cpp:336` | untagged neutral name |
+| 1 | `Unknown_688830` | `app/client/ui_inv.cpp:336` | untagged neutral name |
+| 1 | `Unknown_688830` | `app/client/ui_inv.cpp:336` | untagged neutral name |
+| 1 | `InventoryInterface::Unknown_A4` | `app/client/ui_inv.cpp:344` | neutral |
+| 1 | `InventoryInterface::Unknown_A4` | `app/client/ui_inv.cpp:344` | neutral |
 | 1 | `InventoryInterface::Unknown_A4` | `app/client/ui_inv.cpp:344` | neutral |
 | 1 | `InventoryInterface::Change_View` | `app/client/ui_inv.cpp:380` | neutral |
+| 1 | `InventoryInterface::Change_View` | `app/client/ui_inv.cpp:380` | neutral |
+| 1 | `InventoryInterface::Change_View` | `app/client/ui_inv.cpp:380` | neutral |
+| 1 | `Unknown_6908E0` | `app/client/ui_inv.cpp:384` | untagged neutral name |
+| 1 | `Unknown_6908E0` | `app/client/ui_inv.cpp:384` | untagged neutral name |
 | 1 | `Unknown_6908E0` | `app/client/ui_inv.cpp:384` | untagged neutral name |
 | 1 | `Unknown_690FA0` | `app/client/ui_inv.cpp:390` | untagged neutral name |
+| 1 | `Unknown_690FA0` | `app/client/ui_inv.cpp:390` | untagged neutral name |
+| 1 | `Unknown_690FA0` | `app/client/ui_inv.cpp:390` | untagged neutral name |
+| 1 | `Unknown_690D20` | `app/client/ui_inv.cpp:399` | untagged neutral name |
+| 1 | `Unknown_690D20` | `app/client/ui_inv.cpp:399` | untagged neutral name |
 | 1 | `Unknown_690D20` | `app/client/ui_inv.cpp:399` | untagged neutral name |
 | 1 | `Unknown_59FE10` | `app/client/ui_inv.cpp:407` | untagged neutral name |
+| 1 | `Unknown_59FE10` | `app/client/ui_inv.cpp:407` | untagged neutral name |
+| 1 | `Unknown_59FE10` | `app/client/ui_inv.cpp:407` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_98` | `app/client/ui_inv.cpp:471` | neutral |
-| 1 | `down` | `app/client/ui_inv.cpp:473` | neutral: bit 12 of the event's Flags (kernel.h calls the bit Up) |
-| 1 | `Unknown1C` | `app/client/ui_inv.cpp:477` | untagged neutral name |
-| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:496` | untagged neutral name |
-| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:500` | untagged neutral name |
+| 1 | `InventoryInterface::Unknown_98` | `app/client/ui_inv.cpp:471` | neutral |
+| 1 | `InventoryInterface::Unknown_98` | `app/client/ui_inv.cpp:471` | neutral |
+| 1 | `Unknown1C` | `app/client/ui_inv.cpp:478` | untagged neutral name |
+| 1 | `Unknown1C` | `app/client/ui_inv.cpp:478` | untagged neutral name |
+| 1 | `Unknown1C` | `app/client/ui_inv.cpp:478` | untagged neutral name |
+| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:497` | untagged neutral name |
+| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:497` | untagged neutral name |
+| 1 | `Unknown_74D990` | `app/client/ui_inv.cpp:497` | untagged neutral name |
+| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:501` | untagged neutral name |
+| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:501` | untagged neutral name |
+| 1 | `Unknown_690AA0` | `app/client/ui_inv.cpp:501` | untagged neutral name |
+| 1 | `InventoryInterface::Unknown_5A00C0` | `app/client/ui_inv.cpp:541` | neutral |
+| 1 | `InventoryInterface::Unknown_5A00C0` | `app/client/ui_inv.cpp:541` | neutral |
 | 1 | `InventoryInterface::Unknown_5A00C0` | `app/client/ui_inv.cpp:541` | neutral |
 | 1 | `InventoryInterface::Unknown_5A03B0` | `app/client/ui_inv.cpp:600` | neutral |
+| 1 | `InventoryInterface::Unknown_5A03B0` | `app/client/ui_inv.cpp:600` | neutral |
+| 1 | `InventoryInterface::Unknown_5A03B0` | `app/client/ui_inv.cpp:600` | neutral |
+| 1 | `InventoryInterface::Unknown_5A0450` | `app/client/ui_inv.cpp:627` | neutral |
+| 1 | `InventoryInterface::Unknown_5A0450` | `app/client/ui_inv.cpp:627` | neutral |
 | 1 | `InventoryInterface::Unknown_5A0450` | `app/client/ui_inv.cpp:627` | neutral |
 | 1 | `Unknown_688850` | `app/client/ui_inv.cpp:641` | untagged neutral name |
+| 1 | `Unknown_688850` | `app/client/ui_inv.cpp:641` | untagged neutral name |
+| 1 | `Unknown_688850` | `app/client/ui_inv.cpp:641` | untagged neutral name |
+| 1 | `InventoryInterface::Unknown_5A05B0` | `app/client/ui_inv.cpp:651` | neutral |
+| 1 | `InventoryInterface::Unknown_5A05B0` | `app/client/ui_inv.cpp:651` | neutral |
 | 1 | `InventoryInterface::Unknown_5A05B0` | `app/client/ui_inv.cpp:651` | neutral |
 | 1 | `Unknown_44` | `app/client/ui_inv.cpp:653` | untagged neutral name |
+| 1 | `Unknown_44` | `app/client/ui_inv.cpp:653` | untagged neutral name |
+| 1 | `Unknown_44` | `app/client/ui_inv.cpp:653` | untagged neutral name |
 | 1 | `Unknown_685500` | `app/client/ui_inv.cpp:670` | untagged neutral name |
+| 1 | `Unknown_685500` | `app/client/ui_inv.cpp:670` | untagged neutral name |
+| 1 | `Unknown_685500` | `app/client/ui_inv.cpp:670` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/ui_inv.cpp:679` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/ui_inv.cpp:679` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/ui_inv.cpp:679` | untagged neutral name |
+| 1 | `Unknown20` | `app/client/ui_inv.cpp:762` | untagged neutral name |
+| 1 | `Unknown20` | `app/client/ui_inv.cpp:762` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/ui_inv.cpp:762` | untagged neutral name |
 | 1 | `Unknown1298` | `app/client/ui_inv.cpp:810` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/ui_inv.cpp:810` | untagged neutral name |
+| 1 | `Unknown1298` | `app/client/ui_inv.cpp:810` | untagged neutral name |
+| 1 | `Unknown_64EEA0` | `app/client/ui_inv.cpp:810` | untagged neutral name |
+| 1 | `Unknown1298` | `app/client/ui_inv.cpp:810` | untagged neutral name |
+| 1 | `Unknown_64EEA0` | `app/client/ui_inv.cpp:810` | untagged neutral name |
 | 1 | `Unknown_65F5F0` | `app/client/ui_inv.cpp:832` | untagged neutral name |
+| 1 | `Unknown_65F5F0` | `app/client/ui_inv.cpp:832` | untagged neutral name |
+| 1 | `Unknown_65F5F0` | `app/client/ui_inv.cpp:832` | untagged neutral name |
+| 1 | `Unknown_670950` | `app/client/ui_inv.cpp:841` | untagged neutral name |
+| 1 | `Unknown_670950` | `app/client/ui_inv.cpp:841` | untagged neutral name |
 | 1 | `Unknown_670950` | `app/client/ui_inv.cpp:841` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/ui_inv.cpp:846` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/ui_inv.cpp:846` | untagged neutral name |
+| 1 | `Unknown_1C` | `app/client/ui_inv.cpp:846` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/ui_inv.cpp:846` | untagged neutral name |
+| 1 | `Unknown_1C` | `app/client/ui_inv.cpp:846` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/ui_inv.cpp:846` | untagged neutral name |
 | 1 | `InventoryInterface::Unknown_5A0D00` | `app/client/ui_inv.cpp:940` | neutral |
+| 1 | `InventoryInterface::Unknown_5A0D00` | `app/client/ui_inv.cpp:940` | neutral |
+| 1 | `InventoryInterface::Unknown_5A0D00` | `app/client/ui_inv.cpp:940` | neutral |
+| 1 | `InventoryInterface::Unknown_5A0EB0` | `app/client/ui_inv.cpp:978` | neutral |
+| 1 | `InventoryInterface::Unknown_5A0EB0` | `app/client/ui_inv.cpp:978` | neutral |
 | 1 | `InventoryInterface::Unknown_5A0EB0` | `app/client/ui_inv.cpp:978` | neutral |
 | 1 | `ui_inv.h` | `app/client/ui_inv.h:4` | provisional header name for ui_inv.cpp |
 | 1 | `view` | `app/client/ui_inv.h:56` | neutral: parameter of Change_View |
@@ -13317,8 +13405,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42EC60` | `app/input/input.h:179` | neutral: parameter of key |
 | 1 | `unknown2` | `app/input/input.h:179` | neutral: parameter of key |
 | 1 | `InputUnknownAE71D0Class` | `app/input/unknown_42f360.cpp:5` | untagged neutral name |
+| 1 | `InputUnknownAE71D0Class` | `app/input/unknown_42f360.cpp:5` | untagged neutral name |
+| 1 | `InputUnknownAE71D0Class` | `app/input/unknown_42f360.cpp:5` | untagged neutral name |
 | 1 | `Unknown04` | `app/input/unknown_42f360.cpp:28` | untagged neutral name |
 | 1 | `Unknown08` | `app/input/unknown_42f360.cpp:28` | untagged neutral name |
+| 1 | `Unknown04` | `app/input/unknown_42f360.cpp:28` | untagged neutral name |
+| 1 | `Unknown08` | `app/input/unknown_42f360.cpp:28` | untagged neutral name |
+| 1 | `Unknown04` | `app/input/unknown_42f360.cpp:28` | untagged neutral name |
+| 1 | `Unknown08` | `app/input/unknown_42f360.cpp:28` | untagged neutral name |
+| 1 | `Unknown0C` | `app/input/unknown_42f360.cpp:33` | untagged neutral name |
+| 1 | `Unknown0C` | `app/input/unknown_42f360.cpp:33` | untagged neutral name |
 | 1 | `Unknown0C` | `app/input/unknown_42f360.cpp:33` | untagged neutral name |
 | 1 | `unknown_42f360.h` | `app/input/unknown_42f360.h:6` | neutral (D137) |
 | 1 | `InputUnknownAE71D0Class` | `app/input/unknown_42f360.h:14` | neutral (D10) |
@@ -15131,7 +15227,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownD8` | `app/shared/orbitalmanager.h:71` | untagged neutral name |
 | 1 | `Unknown114` | `app/shared/orbitalmanager.h:72` | untagged neutral name |
 | 1 | `Unknown2C` | `app/shared/proj_man.cpp:188` | untagged neutral name |
-| 1 | `Unknown08` | `app/shared/proj_man.cpp:581` | untagged neutral name |
+| 1 | `Unknown08` | `app/shared/proj_man.cpp:580` | untagged neutral name |
 | 1 | `Unknown09` | `app/shared/proj_man.cpp:637` | untagged neutral name |
 | 1 | `Unknown140` | `app/shared/proj_man.cpp:791` | untagged neutral name |
 | 1 | `Unknown08` | `app/shared/proj_man.h:58` | neutral (D10) |
@@ -16089,6 +16185,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Component` | `app/audio/musictheme.h:18` | what it does |
 | 2 | `LevelAvailable` | `app/audio/musictheme.h:24` | the ini's LevelAvailable |
 | 2 | `Race` | `app/audio/musictheme.h:25` | the ini's Race (TERRAN, JENQUAI, PROGEN, OTHER) |
+| 2 | `section_name` | `app/audio/sectorsound.cpp:79` | builder |
 | 2 | `sectorsound.h` | `app/audio/sectorsound.h:5` | sectorsound.cpp is the client's; header name assumed |
 | 2 | `SectorSoundClass` | `app/audio/sectorsound.h:15` | d24: class-from-file (D24) for audio/sectorsound.cpp |
 | 2 | `Reset` | `app/audio/sectorsound.h:28` | as BridgeSoundManagerClass's |
@@ -20582,8 +20679,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Land` | `app/client/sclient_views.h:628` | builder: the FAIL_IF's name |
 | 2 | `Orbitals` | `app/client/sclient_views.h:629` | its class's (OrbitalManager::Update) |
 | 2 | `Lighting` | `app/client/sclient_views.h:635` | what it holds |
-| 2 | `SeaFogNear` | `app/client/sclient_views.h:636` | its ini key |
-| 2 | `SeaFogFar` | `app/client/sclient_views.h:637` | its ini key |
+| 2 | `SeaFogRange` | `app/client/sclient_views.h:636` | builder: 0x5137F0 reads SEAFOGNEAR and SEAFOGFAR into X and Y for Set_Fog_Range |
 | 2 | `SeaColor` | `app/client/sclient_views.h:638` | its ini keys |
 | 2 | `Wind` | `app/client/sclient_views.h:639` | its ini keys |
 | 2 | `Cpit` | `app/client/sclient_views.h:642` | d24: its file's (ui_cpit.cpp) |
@@ -21154,8 +21250,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientTaskClass` | `app/client/tasks/tsk_game.h:29` | d24: the client's 'ClientTask' (its profile label) in LoginTaskClass's form (D24) |
 | 2 | `username` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
 | 2 | `password` | `app/client/tasks/tsk_game.h:39` | LoginTaskClass's 0x7697A0 / 0x7697E0 get them back |
-| 2 | `kernel` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
-| 2 | `ticket` | `app/client/tasks/tsk_game.h:50` | builder: parameter of Init |
+| 2 | `kernel` | `app/client/tasks/tsk_game.h:49` | builder: parameter of Init |
+| 2 | `ticket` | `app/client/tasks/tsk_game.h:49` | builder: parameter of Init |
+| 2 | `Get_Client` | `app/client/tasks/tsk_game.h:50` | builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47) |
 | 2 | `port` | `app/client/tasks/tsk_game.h:54` | builder: parameter of it |
 | 2 | `Ticket` | `app/client/tasks/tsk_game.h:60` | builder |
 | 2 | `LoginTaskClass::Process_Input` | `app/client/tasks/tsk_login.cpp:221` | builder |
@@ -22218,34 +22315,104 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
 | 2 | `format` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
 | 2 | `kind` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 2 | `count` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 2 | `format` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 2 | `kind` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 2 | `count` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 2 | `format` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
+| 2 | `kind` | `app/client/ui_inv.cpp:72` | builder: parameter of MeshInventoryInterface::MeshInventoryInterface |
 | 2 | `for` | `app/client/ui_inv.cpp:75` | builder |
+| 2 | `for` | `app/client/ui_inv.cpp:75` | builder |
+| 2 | `for` | `app/client/ui_inv.cpp:75` | builder |
+| 2 | `name` | `app/client/ui_inv.cpp:76` | builder: the sub-object's |
+| 2 | `name` | `app/client/ui_inv.cpp:76` | builder: the sub-object's |
 | 2 | `name` | `app/client/ui_inv.cpp:76` | builder: the sub-object's |
 | 2 | `count` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
 | 2 | `format` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
 | 2 | `kind` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 2 | `count` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 2 | `format` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 2 | `kind` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 2 | `count` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 2 | `format` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 2 | `kind` | `app/client/ui_inv.cpp:85` | builder: parameter of RObjInventoryInterface::RObjInventoryInterface |
+| 2 | `for` | `app/client/ui_inv.cpp:88` | builder |
+| 2 | `for` | `app/client/ui_inv.cpp:88` | builder |
 | 2 | `for` | `app/client/ui_inv.cpp:88` | builder |
 | 2 | `name` | `app/client/ui_inv.cpp:89` | builder: the sub-object's |
+| 2 | `name` | `app/client/ui_inv.cpp:89` | builder: the sub-object's |
+| 2 | `name` | `app/client/ui_inv.cpp:89` | builder: the sub-object's |
+| 2 | `kind` | `app/client/ui_inv.cpp:127` | builder: parameter of InventoryInterface::InventoryInterface |
+| 2 | `kind` | `app/client/ui_inv.cpp:127` | builder: parameter of InventoryInterface::InventoryInterface |
 | 2 | `kind` | `app/client/ui_inv.cpp:127` | builder: parameter of InventoryInterface::InventoryInterface |
 | 2 | `item` | `app/client/ui_inv.cpp:336` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:336` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:336` | builder: the slot's item template |
 | 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
-| 2 | `button` | `app/client/ui_inv.cpp:474` | builder: a right-button event (any RIGHT* flag) |
-| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries |
-| 2 | `inventory` | `app/client/ui_inv.cpp:488` | builder: the ship's game ID (Client->ShipID) and the inventory type (InvType) the use packet carries |
+| 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
+| 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
+| 2 | `flags` | `app/client/ui_inv.cpp:473` | builder: the event flags at +0x02 |
+| 2 | `flags` | `app/client/ui_inv.cpp:473` | builder: the event flags at +0x02 |
+| 2 | `flags` | `app/client/ui_inv.cpp:473` | builder: the event flags at +0x02 |
+| 2 | `up` | `app/client/ui_inv.cpp:474` | builder: bit 12, KernelEventClass::Up |
+| 2 | `up` | `app/client/ui_inv.cpp:474` | builder: bit 12, KernelEventClass::Up |
+| 2 | `up` | `app/client/ui_inv.cpp:474` | builder: bit 12, KernelEventClass::Up |
+| 2 | `button` | `app/client/ui_inv.cpp:475` | builder: a right-button event (any RIGHT* flag) |
+| 2 | `button` | `app/client/ui_inv.cpp:475` | builder: a right-button event (any RIGHT* flag) |
+| 2 | `button` | `app/client/ui_inv.cpp:475` | builder: a right-button event (any RIGHT* flag) |
+| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship ID for the use packet |
+| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship ID for the use packet |
+| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: the ship ID for the use packet |
+| 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
 | 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
+| 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
+| 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
+| 2 | `mouse` | `app/client/ui_inv.cpp:679` | builder: the view's software mouse |
+| 2 | `mouse` | `app/client/ui_inv.cpp:679` | builder: the view's software mouse |
+| 2 | `mouse` | `app/client/ui_inv.cpp:679` | builder: the view's software mouse |
+| 2 | `InventoryInterface::Handle_Drop` | `app/client/ui_inv.cpp:741` | builder |
+| 2 | `slot_gadget` | `app/client/ui_inv.cpp:741` | builder: parameter of InventoryInterface::Handle_Drop |
+| 2 | `InventoryInterface::Handle_Drop` | `app/client/ui_inv.cpp:741` | builder |
+| 2 | `slot_gadget` | `app/client/ui_inv.cpp:741` | builder: parameter of InventoryInterface::Handle_Drop |
 | 2 | `InventoryInterface::Handle_Drop` | `app/client/ui_inv.cpp:741` | builder |
 | 2 | `slot_gadget` | `app/client/ui_inv.cpp:741` | builder: parameter of InventoryInterface::Handle_Drop |
 | 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
+| 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
+| 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
+| 2 | `gadget` | `app/client/ui_inv.cpp:752` | builder: as 0x59FE30's 'gadget' (its FAIL_IF) |
+| 2 | `gadget` | `app/client/ui_inv.cpp:752` | builder: as 0x59FE30's 'gadget' (its FAIL_IF) |
 | 2 | `gadget` | `app/client/ui_inv.cpp:752` | builder: as 0x59FE30's 'gadget' (its FAIL_IF) |
 | 2 | `game_id` | `app/client/ui_inv.cpp:759` | builder: the ship's game ID the use packet carries |
+| 2 | `game_id` | `app/client/ui_inv.cpp:759` | builder: the ship's game ID the use packet carries |
+| 2 | `game_id` | `app/client/ui_inv.cpp:759` | builder: the ship's game ID the use packet carries |
+| 2 | `item` | `app/client/ui_inv.cpp:783` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:783` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:783` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:795` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:795` | builder: the slot's item template |
+| 2 | `item` | `app/client/ui_inv.cpp:795` | builder: the slot's item template |
+| 2 | `target` | `app/client/ui_inv.cpp:832` | builder |
+| 2 | `target` | `app/client/ui_inv.cpp:832` | builder |
 | 2 | `target` | `app/client/ui_inv.cpp:832` | builder |
 | 2 | `inv_gadget` | `app/client/ui_inv.cpp:840` | builder |
+| 2 | `inv_gadget` | `app/client/ui_inv.cpp:840` | builder |
+| 2 | `inv_gadget` | `app/client/ui_inv.cpp:840` | builder |
+| 2 | `invalid` | `app/client/ui_inv.cpp:946` | builder |
+| 2 | `invalid` | `app/client/ui_inv.cpp:946` | builder |
 | 2 | `invalid` | `app/client/ui_inv.cpp:946` | builder |
 | 2 | `pending` | `app/client/ui_inv.cpp:949` | builder |
+| 2 | `pending` | `app/client/ui_inv.cpp:949` | builder |
+| 2 | `pending` | `app/client/ui_inv.cpp:949` | builder |
 | 2 | `to` | `app/client/ui_inv.cpp:952` | builder: the inventory the item goes to |
+| 2 | `to` | `app/client/ui_inv.cpp:952` | builder: the inventory the item goes to |
+| 2 | `to` | `app/client/ui_inv.cpp:952` | builder: the inventory the item goes to |
+| 2 | `to_inventory` | `app/client/ui_inv.cpp:974` | builder: the inventory type of the inventory the item goes to |
+| 2 | `to_inventory` | `app/client/ui_inv.cpp:974` | builder: the inventory type of the inventory the item goes to |
 | 2 | `to_inventory` | `app/client/ui_inv.cpp:974` | builder: the inventory type of the inventory the item goes to |
 | 2 | `KIND_SHIP_CARGO` | `app/client/ui_inv.h:28` | builder: the kind's Name 'SHIP_CARGO' |
 | 2 | `KIND_SHIP_EQUIP` | `app/client/ui_inv.h:29` | builder: the kind's Name 'SHIP_EQUIP' |
@@ -25245,8 +25412,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InputQueueClass::Add` | `app/input/input.h:124` | builder |
 | 2 | `event` | `app/input/input.h:124` | builder: parameter of InputQueueClass::Add |
 | 2 | `next` | `app/input/input.h:126` | builder |
-| 2 | `KeyboardHandlerClass::Queue` | `app/input/unknown_42f360.cpp:140` | builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name |
-| 2 | `MouseHandlerClass::Queue` | `app/input/unknown_42f360.cpp:141` | builder: the mouse handler's event queue; client 0xBDAAC8 |
+| 2 | `KeyboardHandlerClass::Queue` | `app/input/unknown_42f360.cpp:139` | builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name |
+| 2 | `KeyboardHandlerClass::Queue` | `app/input/unknown_42f360.cpp:139` | builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name |
+| 2 | `KeyboardHandlerClass::Queue` | `app/input/unknown_42f360.cpp:139` | builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name |
+| 2 | `MouseHandlerClass::Queue` | `app/input/unknown_42f360.cpp:140` | builder: the mouse handler's event queue; client 0xBDAAC8 |
+| 2 | `MouseHandlerClass::Queue` | `app/input/unknown_42f360.cpp:140` | builder: the mouse handler's event queue; client 0xBDAAC8 |
+| 2 | `MouseHandlerClass::Queue` | `app/input/unknown_42f360.cpp:140` | builder: the mouse handler's event queue; client 0xBDAAC8 |
 | 2 | `button` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `threshold` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `click_time` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
@@ -29108,6 +29279,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ShadowTextures` | `app/shared/proj_man.cpp:56` | builder: Renegade's member |
 | 2 | `StaticShadowTexMgrClass::ShadowTexClass::operator` | `app/shared/proj_man.cpp:62` | builder: the copy |
 | 2 | `that` | `app/shared/proj_man.cpp:62` | builder: parameter of StaticShadowTexMgrClass::ShadowTexClass::operator |
+| 2 | `cast_shadow` | `app/shared/proj_man.cpp:580` | builder |
 | 2 | `texmgr` | `app/shared/proj_man.cpp:591` | builder |
 | 2 | `texmgr` | `app/shared/proj_man.cpp:653` | builder |
 | 2 | `ProjectionDefClass` | `app/shared/proj_man.h:49` | the asserts' ProjectionDef |
@@ -33739,6 +33911,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SkillBar` | `app/client/ui_interrupt.h:44` | agree qwen+sonnet; was Unknown20 |
 | 3 | `SkillProgress` | `app/client/ui_interrupt.h:49` | agree qwen+sonnet; was Unknown3C |
 | 3 | `MeshInventoryInterface::MeshInventoryInterface` | `app/client/ui_inv.cpp:72` | agree qwen+sonnet |
+| 3 | `MeshInventoryInterface::MeshInventoryInterface` | `app/client/ui_inv.cpp:72` | agree qwen+sonnet |
+| 3 | `MeshInventoryInterface::MeshInventoryInterface` | `app/client/ui_inv.cpp:72` | agree qwen+sonnet |
+| 3 | `RObjInventoryInterface::RObjInventoryInterface` | `app/client/ui_inv.cpp:85` | agree qwen+sonnet |
+| 3 | `RObjInventoryInterface::RObjInventoryInterface` | `app/client/ui_inv.cpp:85` | agree qwen+sonnet |
 | 3 | `RObjInventoryInterface::RObjInventoryInterface` | `app/client/ui_inv.cpp:85` | agree qwen+sonnet |
 | 3 | `Buy_Item` | `app/client/ui_inv.h:65` | agree qwen+sonnet; was Unknown_5A02E0: neutral |
 | 3 | `Handle_Drop` | `app/client/ui_inv.h:70` | agree qwen+sonnet; was Unknown_5A0740: neutral |
@@ -36796,7 +36972,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 426 |
+| assert | 428 |
 | kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |
@@ -36804,7 +36980,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2820 |
+| thunk confirmed | 2822 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed agree qwen+sonnet | 1 |
