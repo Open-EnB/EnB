@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -232,7 +232,7 @@ void OBBoxClass::Init_From_Box_Points(Vector3 * points,int num)
 	axis1 = Normalize(dp[2]);
 	Vector3::Cross_Product(axis0,axis1,&axis2);
 
-	Basis = Matrix3(axis0,axis1,axis2);
+	Basis = Matrix3x3(axis0,axis1,axis2);
 
 	/*
 	** Center is the average of all of the points
@@ -782,3 +782,8 @@ bool Oriented_Box_Intersects_Tri(const OBBoxClass & box,const TriClass & tri)
 
 	return true;
 }
+
+// Earth & Beyond client (reconstruction): changes to Renegade's obbox.cpp
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)
