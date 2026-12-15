@@ -13,7 +13,7 @@
 #include "..\..\wwlib\argv.h"
 #include <mmsystem.h>
 #include <string>	// the client object ends with <string>'s guard 0x43BFA0 (CRT entry 8)
-
+#include <iterator>
 
 
 
@@ -135,13 +135,13 @@ MusicManagerClass::~MusicManagerClass()
 
 
 // @0x43A1F0
-// Budget devices (no bytes, D272; measured 2026-11-21): the two dead if (0) Is_Loaded calls before the push_back and the dead size() after it send push_back's _Ucopy / _Ufill / _Destroy (0x43BF20, 0x43BF60, 0x43BC60) and its last size() (0x43BC30) out of line as the client (residue 188 -> 6). The registers of this and the section name at the theme block's top (edi / ebp, 0x43A464) follow the spelling of Type_From_Name below, which is inlined here: its last test as an if with a default return (measured 2026-11-25: a conditional expression in that return exchanged the two, 6 rows)
+// The last test in Type_From_Name decides the register pair for this and the section name at 0x43A464 (edi, ebp).
 void MusicManagerClass::Load_Themes(int race)
 {
 	G_ASSERT(MusicINI);
 	G_ASSERT(MusicINI->Is_Loaded());
 	for (int type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
-		Themes[type].clear();
+		Themes[type].erase(Themes[type].begin(), Themes[type].end());
 		FadeIn[type] = 6000;
 		FadeOutTime[type] = 2000;
 	}
@@ -157,19 +157,19 @@ void MusicManagerClass::Load_Themes(int race)
 		SilenceMin = (int)(MusicINI->Get_Float(section, "SilenceMin", 0.0f) * 1000.0f);
 		SilenceMax = (int)(MusicINI->Get_Float(section, "SilenceMax", 0.0f) * 1000.0f);
 	}
-	for (INISection *ini_section = MusicINI->Get_Section_List().First_Valid(); ini_section != NULL; ini_section = ini_section->Next_Valid()) {
-		const char *name = ini_section->Section;
+	INISection *ini_section = MusicINI->Get_Section_List().First_Valid();	// NAME 2 builder
+	while (ini_section != NULL) {
+		const char *name = ini_section->Section;	// NAME 2 builder: the current INI section name
 		if (strncmp(name, "MusicTheme", 10) == 0) {
-			char temp[32];
+			char temp[32];	// NAME 2 builder: scratch buffer for the race, type and component name
 			MusicINI->Get_String(name, "Race", "Other", temp, sizeof(temp));
 			strupr(temp);
-			int theme_race = Race_From_Name(temp);
+			int theme_race = Race_From_Name(temp);	// NAME 2 builder
 			MusicINI->Get_String(name, "Type", "Wander", temp, sizeof(temp));
 			strupr(temp);
-			int theme_type = Type_From_Name(temp);
+			int theme_type = Type_From_Name(temp);	// NAME 2 builder
 			if (theme_race == race || theme_race == 8 || theme_type == MUSIC_TYPE_STARBASE) {
-				MusicThemeClass *theme = new MusicThemeClass;
-
+				MusicThemeClass *theme = new MusicThemeClass;	// NAME 2 builder
 
 
 
@@ -208,9 +208,10 @@ void MusicManagerClass::Load_Themes(int race)
 					float fade_out = MusicINI->Get_Float(name, entry, 0.0f);
 					theme->Add_Component(temp, fade_in, fade_out);
 				}
-				if (0) { MusicINI->Is_Loaded(); } if (0) { MusicINI->Is_Loaded(); } Themes[theme_type].push_back(theme); Themes[theme_type].size();	// device (D302): dead-read x1, holds 0x43A1F0 0x43BC30 (DV2 2026-12-09: without the size() res 227; without all three res 188, the push_back through a vector reference the same)	// device (D302): dead-call x2, holds 0x43A1F0 (the two if (0) calls budgetdev does not scan, item 0b (c): without them res 54, one of them alone the same)
+				Themes[theme_type].push_back(theme);
 			}
 		}
+		ini_section = ini_section->Next_Valid();
 	}
 	IsLoaded = true;
 	for (type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
@@ -242,7 +243,6 @@ void MusicManagerClass::Stop()
 		MusicLists[type].Reset();
 	}
 	Stop_Music_Sound();
-
 
 
 
@@ -334,7 +334,7 @@ const char *MusicManagerClass::Get_Current_Name()
 }
 
 // @0x43B1C0
-// the dead themes.size() after the first erase (D272) sends its _Destroy 0x43BC60 out of line as the client's; the second erase inlines it
+// The first erase calls _Destroy at 0x43B2EB. The second takes its iterator from the vector after Queue_Random_Component (0x43B340).
 void MusicManagerClass::Queue_Themes(int type, int race)
 {
 	int count = Themes[type].size();
@@ -350,7 +350,7 @@ void MusicManagerClass::Queue_Themes(int type, int race)
 		if (themes.size() > 1) {
 			for (std::vector<MusicThemeClass *>::iterator itor = themes.begin(); itor != themes.end(); itor++) {
 				if (MusicLists[type].LastTheme == *itor) {
-					themes.erase(itor); themes.size();	// device (D302): dead-read, holds 0x43B1C0 (the register's measure)
+					themes.erase(itor);
 					break;
 				}
 			}
@@ -359,7 +359,9 @@ void MusicManagerClass::Queue_Themes(int type, int race)
 			int pick = GlobalRandom(0, themes.size() - 1);  // NAME 2 builder
 			theme = themes[pick];
 			MusicLists[type].Queue_Random_Component(theme);
-			themes.erase(&themes[pick]);
+			std::vector<MusicThemeClass *>::iterator selected = themes.begin();	// NAME 2 builder
+			std::advance(selected, pick);
+			themes.erase(selected);
 		}
 		MusicLists[type].LastTheme = theme;
 		if (type == MUSIC_TYPE_COMBAT) {
@@ -406,8 +408,6 @@ void MusicManagerClass::Set_Sector(unsigned sector)
 {
 	Sector = sector;
 	Stop_Music_Sound();
-
-
 
 
 }
@@ -705,9 +705,9 @@ musicmanager.cpp holds MusicManagerClass: the themes of music.ini by kind of mus
 the kind playing now. The object is 0x439E40-0x43BFD0 (after musiclist.cpp's deque instances, before
 musictheme.cpp's 0x43C010). Update 0x43AE30 stands last in
 the file, after the functions it calls (Queue_Sector_Themes 0x43B7D0 is inline in the client's), so no __LINE__
-above it moves. Load_INI 0x43A1F0 is exact (inline budget:
-the client keeps push_back's helpers out of line: two dead if (0) Is_Loaded calls before the push_back and one dead
-size() after it reach the client's 720 rows; this and the section name stay in edi / ebp swapped). Get_Current_Name 0x43B190 is a plain tail call of MusicListClass's 0x438800
+above it moves. Load_Themes 0x43A1F0 erases each vector range at 0x43A267 and advances to the next valid
+section at 0x43AA3D. With that traversal the vector insertion calls size() at 0x43A995.
+Get_Current_Name 0x43B190 is a plain tail call of MusicListClass's 0x438800
 (no assert of its own: the musiclist.cpp lines 364 / 365 are 0x438800's). Stop_Music_Sound 0x43BBA0 has no caller:
 the destructor, Stop, Update, Set_Sector and Play_Music call it and hold it inline (UD: calls kept exact).
 */
