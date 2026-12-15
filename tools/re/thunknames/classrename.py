@@ -50,7 +50,7 @@ TOOL_FILES = ['tools/re/objmatch.py', 'tools/re/test_objmatch.py', 'tools/re/aux
               'tools/re/pkclasses.py', 'tools/re/pkdecode.py', 'tools/re/pkemit.py', 'tools/re/pklayout.py',
               'tools/re/crtseq.py', 'tools/re/symbols.py', 'tools/re/behaudit_known.tsv', 'tools/re/test_behaudit.py',
               'tools/re/test_trybatch.py', 'tools/test_linkgate.py', 'tools/test_standins.py',
-              'tools/harness/clienttest.py', 'tools/harness/msglisten.py', 'tools/harness/udpreplay.py']
+              'tools/tests/clienttest.py', 'tools/tests/udpreplay.py']
 TAG = '// NAME 5 thunk %s: binary.md 5.11'      # % the row's confidence (A, B or C)
 IDENT = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 NAME_TAG = re.compile(r'//\s*NAME\s+\d\b')      # either form of the tag

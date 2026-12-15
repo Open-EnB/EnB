@@ -1,4 +1,4 @@
-"""clienttest's generated sources (tools/harness/clienttest.py build runs it into the stage).
+"""clienttest's generated sources (tools/tests/clienttest.py build runs it into the stage).
 
     python tests/clienttest/gen_stubs.py OUTDIR
     python tests/clienttest/gen_stubs.py --link LINK.LOG OUTDIR    (link_stubs.cpp, below)

@@ -109,7 +109,7 @@ editing includes file by file: a builder leaves include spellings as they are un
 §3.4, §3.6, §3.8. A Westwood library: §3.1.1 up front (§3.1.2 by symptom), §3.4-§3.6, §3.8 (§3.2 if
 template-heavy). A harness or program: §3.5, §3.7, §3.8. §3.9 is looked up by file or library name (grep its
 `####` headings for the files you touch), never read whole. Tool usage is in tools/re/README.md,
-tools/vc6/README.md and tools/harness/README.md.
+tools/vc6/README.md and EnB-TestBench/tools/harness/README.md.
 
 ### 3.0 Everyone
 
@@ -2532,11 +2532,11 @@ Builds and links (every program: clienttest, udpreplay, kerneltest, VIDTEST, the
 
 Stand-ins and gen_stubs (clienttest, udpreplay, kerneltest, the POC):
 
-* **e2e.py (D237, tools/harness/README.md):** every client check builds `--lib binkmovie` before the link, else a stale
+* **e2e.py (D237, EnB-TestBench/tools/harness/README.md):** every client check builds `--lib binkmovie` before the link, else a stale
   binkmovie lib leaves `Play` unresolved (the stand-in builds made it a generated stand-in and the start-up movie ran
   to its end); `build.py` has no `--lock-wait`; a trigger file
   must be renamed into place; input is tagged 0x5043 and `D3D8SHOT_INPUT_TAG=1` drops untagged input. Counting asserts in messages.log (stubs.log's copy is appended to it): count timestamped lines only and normalise by frames; retail fires effect_description.cpp's asserts 266 / 318 / 348 in the same 4:3:3 ratio, so a flood there is the client's own (F1, 2026-11-14). A recording that starts docked logs no 'Render: Frame Rate' on either
-  client (tools/harness/README.md); a ~5700 s session (/play 7's session 5) grew messages.log to 2 GB and e2e.py's in-memory
+  client (EnB-TestBench/tools/harness/README.md); a ~5700 s session (/play 7's session 5) grew messages.log to 2 GB and e2e.py's in-memory
   Events list until the host ran low on memory (E2, 2026-11-15; progress.md §4 Tools).
   Live runs (2026-11-16, checker, LV): the login screen swallows the first click on the username field (the remembered
   name stays): `_login_live.scn` clicks twice with wait-quiet 0.5, then End + 14 Backspace before each `text`. `e2e.py`
@@ -2621,7 +2621,7 @@ Stand-ins and gen_stubs (clienttest, udpreplay, kerneltest, the POC):
   clienttest.py strips udpreplay's staged stub of a function that became real. A constant the client's link takes from an
   app file clienttest does not link needs its twin in clienttest's stand-ins.
 
-clienttest (`python tools/harness/clienttest.py build|run`):
+clienttest (`python tools/tests/clienttest.py build|run`):
 
 * **clienttest's failure layers.** LNK2001 / LNK2005 first; then a missing DLL (0xC0000135 at load, no trace
   file: copy MSS32.DLL or stand in the import, e.g. `_imp__AuthLoginLib_GetComponentFactory`); then a pre-main
@@ -2669,7 +2669,7 @@ udpreplay:
   them). loop0 can differ once (the 90 s give-up reads time(0)): rerun first. Harness counters live outside
   the client's classes (D176: `tests/udpreplay/cord_counters.h`, `CORD_HARNESS_COUNT`). udpreplay compiles its
   app files as one translation unit: a header's macro gate is defined at the top of app_sources.cpp (written
-  by tools/harness/udpreplay.py).
+  by tools/tests/udpreplay.py).
   The include guards are seen across files in that one TU: a file-local `#define` before an include
   (pkclientchat.h's `__CHATGADG_MEMBERS`) must also go into the TU's preamble, or an earlier include hides the
   declaration (2026-11-16, QB); and no app member may be named like a windows.h macro (`RGB`: `RGB(rgb)`
@@ -2704,13 +2704,13 @@ The client (the one client build; instances and your own build: builders.md §2 
   of up to 64 shots around its time, picked by time / pixel stats (`.work/cs12/pick.py DIR`) before opening
   one image. An image that "stays on top" can be a stale back buffer (space mode clears no colour). 29
   `combo_ffactory.cpp(101)` FAIL_IF lines are retail behaviour (duplicate data rows), not a regression.
-* **Draw dumps.** `D3D8SHOT_DUMP=N`, compared with `tools/harness/dumpcmp.py A B [--frame N]`; a dump run is
+* **Draw dumps.** `D3D8SHOT_DUMP=N`, compared with `EnB-TestBench/tools/harness/dumpcmp.py A B [--frame N]`; a dump run is
   slower (~2,200 fps against ~3,500): pick the frame from a run with the dump set. The main tree's
   build/d3d8shot/d3d8.dll may predate d3d8shot.c (no `draw N: material` lines): rebuild before diffing.
   d3d8shot.log logs every CreateFileA. A black model with AMBIENT=0 in a dump is a missing light, not a
   texture (`drawdump.py`).
 * **Retail reference runs.** `clientrun.py replay --retail` needs the d3d8shot proxy rebuilt with the input
-  hooks (`python tools/harness/run_reference.py build --pool 1`, copy build/d3d8shot into a worktree; `wt.py new` copies a build/d3d8shot that can predate the dialog / CRASH hooks, so rebuild it before the first run of a new client); the
+  hooks (`python EnB-TestBench/tools/harness/run_reference.py build --pool 1`, copy build/d3d8shot into a worktree; `wt.py new` copies a build/d3d8shot that can predate the dialog / CRASH hooks, so rebuild it before the first run of a new client); the
   retail exe is `<install>\release\client.exe`. `find_window` takes the terms dialog (#32770) as the input
   window; with `--retail` the kill ends antprox before it logs "Client exited", so the exit line says "still
   running when killed". Retail character select presents only a few thousand frames in ~50 s: shots at 300 /
@@ -2723,15 +2723,15 @@ Programs and tests (VIDTEST, kerneltest, drawcheck):
   tree refuse a cwd in another tree: run them by absolute path from a worktree.
 * **Programs:** `WW3DAssetManager` before `WW3D::Init` (else `ShatterSystem::Init` crashes); an HLOD's LOD 0
   can be empty (`Get_LOD_Count()-1`, recursively); `SortingRendererClass::Flush()` before a shot taken before
-  `End_Render`. Custom render objects: tools/harness/README.md.
+  `End_Render`. Custom render objects: EnB-TestBench/tools/harness/README.md.
 * **Kernel tests set `Quit` directly:** the pump (0x443E90, in Process_Messages) tests WM_QUIT only after
   GetMessage returns nonzero, so a posted quit doesn't stop the kernel.
-* **Capturing originals, VIDTEST frames, d3d8 proxies:** tools/harness/README.md.
+* **Capturing originals, VIDTEST frames, d3d8 proxies:** EnB-TestBench/tools/harness/README.md.
 * **Any program that constructs LandClass reaches RegistryClass(create=true) through 0x468120** (D69): call
   `RegistryClass::Set_Read_Only(true)` first. LandClass writes the .pld beside the art it reads whenever
   loading it fails: always pass `-art` / `--art` with a copy of EBCONFIG made with `cp -rp` (without -p the
   .pld's date changes and Save_PLD rewrites it). drawcheck, vidtest_sbs and run_vidtest default to `build/art`
-  when it exists (D120, `tools/harness/artdir.py`) and warn when it doesn't.
+  when it exists (D120, `tools/tests/artdir.py`) and warn when it doesn't.
 * **The client's login host is `Data\client\ini\auth.ini`'s `AAIUrl`** (and `rg_regdata.ini`'s `regserverurl`), not
   network.ini (2026-11-20). An unelevated client reads the VirtualStore copies
   (`%LOCALAPPDATA%\VirtualStore\Program Files (x86)\EA GAMES\Earth & Beyond\Data\...`, set to localhost), an elevated
@@ -2765,7 +2765,7 @@ Programs and tests (VIDTEST, kerneltest, drawcheck):
 * **A full-screen tint can be retail's own (2026-12-14):** WW3D's ParticleBufferClass draws a group's quads at the
   lowest LOD without computing their size and colour (B-41), so now and then one quad of 1e21-1e29 covers the screen
   (`_play3`'s play3_s2_p120: ours and the exact image 6 / 15, retail 0 / 11 without a dump, 1 / 4 with one). Before
-  calling a tint ours, run `tools/harness/dumpquads.py` on a `shot dump_*` of retail's.
+  calling a tint ours, run `EnB-TestBench/tools/harness/dumpquads.py` on a `shot dump_*` of retail's.
 * **e2e: `expected-fail` covers stand-in failures only (2026-12-14):** a crash is always FAIL. Narrator line files
   mix `se` and `Se` (wait-event patterns: `[sS]e`). Character select's Delete writes an empty `Avatar4.dat` into the
   Creator folder.
@@ -2885,7 +2885,7 @@ Edit scripts:
   checks job's freshness step fails. Resolve, `git add` the files by name, then regenerate.
 * **`wt.py bring-over` cherry-picks,** so `git merge-base --is-ancestor <builder commit>` stays false after a landing: compare the file's content instead. `commit_mine` edits names-review.md by row, so its "Score 5" totals line stays stale: restore the working copy after committing.
 * **A partly adopted stashed seed:** diff it hunk by hunk against the client, not file against file (camctrl_dock / camctrl_land / avatar seeds).
-* **A store whose files are hashed needs `* -text` in `.gitattributes`:** with `core.autocrlf=true` git rewrote the CRLF logs and every manifest hash failed on a fresh clone (the baselines store, 2026-11-24). `python -m unittest discover -s tools -p "test_*.py"` does not descend into `tools/harness` (no package): tests live in `tools/`. Git Bash rewrites `/SWITCH` arguments as paths (`MSYS_NO_PATHCONV=1`) and its heredocs eat `\r`, `\a`, `\\`: scripts go through a file.
+* **A store whose files are hashed needs `* -text` in `.gitattributes`:** with `core.autocrlf=true` git rewrote the CRLF logs and every manifest hash failed on a fresh clone (the baselines store, 2026-11-24). `python -m unittest discover -s tools -p "test_*.py"` does not descend into subfolders (no package): tests live in `tools/`. Git Bash rewrites `/SWITCH` arguments as paths (`MSYS_NO_PATHCONV=1`) and its heredocs eat `\r`, `\a`, `\\`: scripts go through a file.
 
 * **A job started with `&` inside a tool call loses its log:** use `run_in_background` with a log file.
 

@@ -165,7 +165,7 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
   (the signature pass on current names: wrong access, const, parameter types and calling conventions show as slots
   that land only in a changed form). Its proven and probable rows are one Sonnet applier's item (read the code first,
   D290); a row the verify or the code contradicts is refused and listed, never forced.
-- Then: `python tools/vc6/pool.py stop-idle --minutes 0`, `python tools/harness/clientrun.py clean --all` (client
+- Then: `python tools/vc6/pool.py stop-idle --minutes 0`, `python tools/tests/testbench.py clientrun.py clean --all` (client
   instances; a running client's is kept), `git status` clean except `.claude/settings.json`,
   HEAD's ledger parses, `python tools/vc6/wt.py list --unlanded` is empty, or each one is named in the log with
   why (the heartbeat's `unlanded` line counts them; `wt.py remove` refuses such a branch without `--force`), delete

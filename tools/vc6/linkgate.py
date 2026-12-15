@@ -133,11 +133,11 @@ def steps(tree, libs):
     build = [py, 'tools/vc6/build.py', 'build', '--allow-dirty'] + [x for lib in ['app', *libs] for x in ('--lib', lib)]
     return [('build', build),
             ('client', [py, 'tools/vc6/build.py', 'link', '--program', 'client', '--no-deploy']),
-            ('clienttest', [py, 'tools/harness/clienttest.py', 'build']),
-            ('udpreplay', [py, 'tools/harness/udpreplay.py', 'build']),
+            ('clienttest', [py, 'tools/tests/clienttest.py', 'build']),
+            ('udpreplay', [py, 'tools/tests/udpreplay.py', 'build']),
             ('vidtest', [py, 'tools/vc6/build.py', 'link', '--program', 'vidtest']),
-            ('kerneltest', [py, 'tools/harness/kerneltest.py', 'build']),
-            ('movietest', [py, 'tools/harness/movietest.py', 'build'])]
+            ('kerneltest', [py, 'tools/tests/kerneltest.py', 'build']),
+            ('movietest', [py, 'tools/tests/movietest.py', 'build'])]
 
 
 def run(tree, libs=(), pool=1, log=None, runner=None):

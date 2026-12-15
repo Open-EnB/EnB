@@ -17,19 +17,19 @@ python tools/vc6/build.py build --lib app --allow-dirty --pool 1 >> "$L" 2>&1
 echo "== link $(date +%T)" >> "$L"
 python tools/vc6/build.py link --program client --pool 1 >> "$L" 2>&1
 echo "== run $(date +%T)" >> "$L"
-python tools/harness/clientrun.py --seconds 40 --shots 60000,120000 run >> "$L" 2>&1
+python tools/tests/testbench.py clientrun.py --seconds 40 --shots 60000,120000 run >> "$L" 2>&1
 echo "== client exit $? $(date +%T)" >> "$L"
 if [ "$CHECK_HARNESS" = 1 ]; then
   # lease first: clienttest's build needs a host too (without one it ssh'es to a stale IP, 2026-11-07)
   python tools/vc6/pool.py lease --agent $N > .work/lease.txt 2>&1
   IP=$(grep -o '[0-9]*\.[0-9]*\.[0-9]*\.[0-9]*' .work/lease.txt | head -1)
   echo "== clienttest $(date +%T)" >> "$L"
-  ENB_VC6_HOST=Daniel@$IP ENB_VC6_HOSTS=Daniel@$IP python tools/harness/clienttest.py build >> "$L" 2>&1
-  python tools/harness/clienttest.py run >> "$L" 2>&1; echo "clienttest exit $?" >> "$L"
+  ENB_VC6_HOST=Daniel@$IP ENB_VC6_HOSTS=Daniel@$IP python tools/tests/clienttest.py build >> "$L" 2>&1
+  python tools/tests/clienttest.py run >> "$L" 2>&1; echo "clienttest exit $?" >> "$L"
   echo "== udpreplay $(date +%T)" >> "$L"
-  ENB_VC6_HOSTS=Daniel@$IP python tools/harness/udpreplay.py build >> "$L" 2>&1
-  python tools/harness/udpreplay.py run alex3 >> "$L" 2>&1; echo "udpreplay alex3 exit $?" >> "$L"
-  python tools/harness/udpreplay.py handshake >> "$L" 2>&1; echo "handshake exit $?" >> "$L"
+  ENB_VC6_HOSTS=Daniel@$IP python tools/tests/udpreplay.py build >> "$L" 2>&1
+  python tools/tests/udpreplay.py run alex3 >> "$L" 2>&1; echo "udpreplay alex3 exit $?" >> "$L"
+  python tools/tests/udpreplay.py handshake >> "$L" 2>&1; echo "handshake exit $?" >> "$L"
   python tools/vc6/pool.py release --agent $N >> "$L" 2>&1
 fi
 echo "== done $(date +%T)" >> "$L"

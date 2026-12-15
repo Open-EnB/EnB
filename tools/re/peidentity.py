@@ -1,6 +1,6 @@
 """The executable's identity against retail client.exe: imports, resources and the section set (IMG-04).
 
-Harness builder, 2026-12-14 (docs/test-plan.md IMG-04). Three parts of a PE image are compared with retail's
+Harness builder, 2026-12-14 (EnB-TestBench's docs/test-plan.md IMG-04). Three parts of a PE image are compared with retail's
 (clientimage.IMAGE_CLIENT, either retail image: they share imports, resources and sections, D287):
 
   sections   the section table's names in order, with their characteristics (RVAs and sizes are not compared:
@@ -44,7 +44,7 @@ CLIENT_INTENDED = {
     # The one client build's import table is its own link's: DLL order, name order and IAT RVAs are not retail's.
     'import_order_and_iat': True,
     # Imports retail has and the one client build lacks: their only callers are functions the library-only link
-    # never pulls in or /OPT:REF discards (LNK4089 for DDRAW.dll), the code docs/test-plan.md §4 lists as out of
+    # never pulls in or /OPT:REF discards (LNK4089 for DDRAW.dll), the code EnB-TestBench's docs/test-plan.md §4 lists as out of
     # reach in retail among them (AVI capture, DirectDraw, AIL_open_3D_listener, the GDI HTML viewer).
     'imports_missing': {
         'ADVAPI32.DLL': ['RegDeleteKeyA', 'RegDeleteValueA', 'RegEnumKeyExA', 'RegEnumValueA', 'RegQueryInfoKeyA',

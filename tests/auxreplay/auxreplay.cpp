@@ -2,9 +2,9 @@
 // M1.3's harness (milestones.md 2.1 gates (b) and (c)): every AUX_DATA of a trace goes through the
 // client's decode path into the root its object's CREATE made (the generated roots,
 // app/shared/auxdata/aux_roots.h), is re-encoded from what the decode touched, and compared byte for byte;
-// the touched fields are printed for tools/harness/auxreplay.py to compare with the reference decoder's aux-log.
+// the touched fields are printed for tools/tests/auxreplay.py to compare with the reference decoder's aux-log.
 //
-//     auxreplay IN.txt OUT.txt        (IN: tools/harness/auxreplay.py's message file)
+//     auxreplay IN.txt OUT.txt        (IN: tools/tests/auxreplay.py's message file)
 //
 // IN lines:  C chan gameid type      a CREATE (a repeated id replaces the object, as the reference decoder's census)
 //            A n chan hex            the n-th AUX_DATA (0x1B) the client received, its payload in hex

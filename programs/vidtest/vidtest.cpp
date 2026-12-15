@@ -28,7 +28,7 @@
 **	                 (default N: the -frames count, else 60)
 **	  -shot2 FILE    a second screenshot, of frame -shot2frame N (default: half of -shotframe)
 **	  -shots LIST    save frames N,N,... as DIR\frame_NNNNN.bmp (-shotdir DIR, default "shots"), the
-**	                 numbering of tools/harness/run_reference.py (one per Present, from 1)
+**	                 numbering of EnB-TestBench/tools/harness/run_reference.py (one per Present, from 1)
 **	  -log FILE      init results (default vidtest.log)
 **	  -noondemand    leave WW3D_Load_On_Demand off (VIDTEST turns it on: Build_Scenes)
 **	  -sunangle A    fix the sun's angle at A degrees (0..180; VIDTEST's turns with GetTickCount)
@@ -144,7 +144,7 @@ static LoggingFileFactoryClass	ArtFiles;
 ** A crash report for unattended runs (ours, not VIDTEST's): the exception, the registers and the
 ** stack words that point into this image's code (return-address candidates; the libraries are
 ** built without frame pointers), to be named with the map file
-** (tools/harness/symbolize.py).
+** (EnB-TestBench/tools/harness/symbolize.py).
 */
 static LONG WINAPI Crash_Filter(EXCEPTION_POINTERS *ep)
 {

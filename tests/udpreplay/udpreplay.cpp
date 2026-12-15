@@ -7,7 +7,7 @@
 // CordCon::write) and that side pumps (CordCon::pumpInternal): its datagrams are compared, ack
 // list and blocks, with the next datagram the capture has in that direction.
 //
-//     udpreplay IN.txt OUT.txt [MS [WINDOW]]   (IN: tools/harness/udpreplay.py's datagram file)
+//     udpreplay IN.txt OUT.txt [MS [WINDOW]]   (IN: tools/tests/udpreplay.py's datagram file)
 //
 // MS: the clock (wtime_replay.cpp) advances MS milliseconds before each datagram (default 0: the
 // dumps have no times, and a frozen clock fires no resend timer). WINDOW: the send window limit

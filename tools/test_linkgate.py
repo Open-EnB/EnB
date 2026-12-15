@@ -153,7 +153,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual([c[0] for c in self.calls], ['build', 'client', 'clienttest', 'udpreplay', 'vidtest', 'kerneltest',
                                                           'movietest'])
-        self.assertEqual(self.calls[3][1], ['tools/harness/udpreplay.py', 'build'])
+        self.assertEqual(self.calls[3][1], ['tools/tests/udpreplay.py', 'build'])
         self.assertIn('--no-deploy', self.calls[1][1])
         self.assertEqual(self.calls[1][1][:4], ['tools/vc6/build.py', 'link', '--program', 'client'])
         self.assertEqual(self.calls[0][1][-4:], ['--lib', 'app', '--lib', 'ww3d2'])

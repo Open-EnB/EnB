@@ -5,7 +5,7 @@ What was already known about the client before this project, and where it lives 
 Much of it comes from the maintainer's earlier, unpublished protocol research. That research used the same
 client.exe (SHA-256 `249f8524…51c4`), so its addresses apply here unchanged. Everything the rebuild still needs
 from it is in this repository: its findings in the docs and tools below, its readings as frozen data (the
-reference traces and the reference decoder's readings, fetched by `tools/harness/fetch_reference.py`, D154), and
+reference traces and the reference decoder's readings, fetched by `tools/tests/fetch_reference.py`, D154), and
 its opcode and class names, which are final (D153).
 
 ## 1. Client reverse engineering
@@ -23,10 +23,10 @@ its opcode and class names, which are final (D153).
 
 | Finding | Where it is here |
 |---|---|
-| Westwood crypto: `RC4Class`, `PKey`, the XMP big-number routines, the client's session key exchange | WWLib (`rc4.cpp`, `pk.cpp`, `xmp.cpp`), imported; the server key is `tools/harness/westwood_keys.py` |
+| Westwood crypto: `RC4Class`, `PKey`, the XMP big-number routines, the client's session key exchange | WWLib (`rc4.cpp`, `pk.cpp`, `xmp.cpp`), imported; the server key is `tools/tests/westwood_keys.py` |
 | Game protocol: framing `{short size, short opcode, payload}`, every opcode (the Net-7 opcode table) | `tools/re/pkfactory.py`, [packet-flow.md](packet-flow.md) |
 | Transport: the Westwood TCP transport (unencrypted fast key exchange, then one RC4 stream per direction), EA-UDP | `app\common\tcpconn.cpp`, `app\wwudp` (CordCon), `tests/udpreplay` |
-| Traces: the EA captures as datagram files and the reference readings, to test rebuilt packet code against real traffic | `tools/harness/convert.py`, `fetch_reference.py`, `tests/udpreplay`, `tests/auxreplay` |
+| Traces: the EA captures as datagram files and the reference readings, to test rebuilt packet code against real traffic | `tools/tests/convert.py`, `fetch_reference.py`, `tests/udpreplay`, `tests/auxreplay` |
 
 ## 3. Captures
 

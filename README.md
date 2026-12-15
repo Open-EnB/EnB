@@ -93,7 +93,7 @@ stubs/ programs/    stand-ins for what is not reconstructed yet; test programs (
 tests/              test programs
 tools/re/           reverse-engineering tools (Python)
 tools/vc6/          the VC6 build and byte-matching loop
-tools/harness/      capture and test harness
+tools/tests/      runners of the tree's test programs (the harness: Open-EnB/EnB-TestBench)
 docs/               documentation; generated data in docs/data/
 ```
 
