@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5116 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14875 | 2910 |
+| 2 | one namer's description of what it is or does | 14880 | 2910 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4102 |
 
 ## For review (score 3 and below)
@@ -7296,11 +7296,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_564400` | `app/client/ui_chat_panel.cpp:715` | untagged neutral name |
 | 1 | `ChatChannelStruct` | `app/client/ui_chat_panel.cpp:762` | neutral (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_chat_panel.cpp:786` | untagged neutral name |
-| 1 | `Unknown_74D990` | `app/client/ui_chat_panel.cpp:842` | untagged neutral name |
-| 1 | `Unknown_565BC0` | `app/client/ui_chat_panel.cpp:850` | untagged neutral name |
-| 1 | `Unknown_564F50` | `app/client/ui_chat_panel.cpp:919` | untagged neutral name |
-| 1 | `Unknown_565100` | `app/client/ui_chat_panel.cpp:926` | untagged neutral name |
-| 1 | `Unknown_565120` | `app/client/ui_chat_panel.cpp:932` | untagged neutral name |
+| 1 | `Unknown_74D990` | `app/client/ui_chat_panel.cpp:839` | untagged neutral name |
+| 1 | `Unknown_565BC0` | `app/client/ui_chat_panel.cpp:848` | untagged neutral name |
+| 1 | `Unknown_564F50` | `app/client/ui_chat_panel.cpp:917` | untagged neutral name |
+| 1 | `Unknown_565100` | `app/client/ui_chat_panel.cpp:924` | untagged neutral name |
+| 1 | `Unknown_565120` | `app/client/ui_chat_panel.cpp:930` | untagged neutral name |
 | 1 | `Unknown_5658B0` | `app/client/ui_chat_panel.cpp:1014` | untagged neutral name |
 | 1 | `Unknown_565BA0` | `app/client/ui_chat_panel.cpp:1032` | untagged neutral name |
 | 1 | `Unknown_565C00` | `app/client/ui_chat_panel.cpp:1045` | untagged neutral name |
@@ -7317,8 +7317,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_567970` | `app/client/ui_chat_panel.cpp:1279` | untagged neutral name |
 | 1 | `Unknown_5679A0` | `app/client/ui_chat_panel.cpp:1287` | untagged neutral name |
 | 1 | `Unknown_5680B0` | `app/client/ui_chat_panel.cpp:1291` | untagged neutral name |
-| 1 | `Unknown_568440` | `app/client/ui_chat_panel.cpp:1363` | untagged neutral name |
-| 1 | `Unknown_56C7B0` | `app/client/ui_chat_panel.cpp:1374` | untagged neutral name |
+| 1 | `Unknown_568440` | `app/client/ui_chat_panel.cpp:1364` | untagged neutral name |
+| 1 | `Unknown_56C7B0` | `app/client/ui_chat_panel.cpp:1375` | untagged neutral name |
 | 1 | `Unknown_568690` | `app/client/ui_chat_panel.cpp:1390` | untagged neutral name |
 | 1 | `Unknown_BA8C20` | `app/client/ui_chat_panel.cpp:1398` | untagged neutral name |
 | 1 | `ChatPanelInterface::Unknown_5688E0` | `app/client/ui_chat_panel.cpp:1400` | neutral: the header's |
@@ -21836,7 +21836,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Name` | `app/client/ui_chat_panel.cpp:764` | what it holds |
 | 2 | `Number` | `app/client/ui_chat_panel.cpp:766` | what 0x565390 passes to atoi |
 | 2 | `ChatChannelTable` | `app/client/ui_chat_panel.cpp:768` | builder: what it holds (tagged 3 at its definition, line 1398) |
-| 2 | `size` | `app/client/ui_chat_panel.cpp:1005` | builder: the Channel_Label string option |
+| 2 | `sclient` | `app/client/ui_chat_panel.cpp:832` | builder: the space client returned at 0x5646B2 |
+| 2 | `reply_name` | `app/client/ui_chat_panel.cpp:843` | builder: 0x56475E reloads the reply name for "To %s:" |
+| 2 | `chat` | `app/client/ui_chat_panel.cpp:987` | builder: 0x565592 reloads the chat window after _snprintf |
+| 2 | `chat` | `app/client/ui_chat_panel.cpp:991` | builder: the same reload at 0x5655FE |
+| 2 | `label` | `app/client/ui_chat_panel.cpp:1005` | builder: the Channel_Label string option |
 | 2 | `sclient` | `app/client/ui_chat_panel.cpp:1228` | builder |
 | 2 | `index` | `app/client/ui_chat_panel.cpp:1240` | builder |
 | 2 | `option` | `app/client/ui_chat_panel.cpp:1274` | builder |
@@ -21847,6 +21851,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1513` | builder: the list's count |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1525` | builder: the list's count |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1537` | builder: the list's count |
+| 2 | `combo` | `app/client/ui_chat_panel.cpp:1548` | builder: the emote combo at +0xD0, reloaded in both loops (0x569531, 0x569555) |
 | 2 | `sclient` | `app/client/ui_chat_panel.cpp:1991` | builder: sclient the space client (As_Space_Client), id the client's AvatarID |
 | 2 | `id` | `app/client/ui_chat_panel.cpp:1991` | builder: sclient the space client (As_Space_Client), id the client's AvatarID |
 | 2 | `label` | `app/client/ui_chat_panel.cpp:2129` | builder |

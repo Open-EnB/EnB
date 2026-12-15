@@ -423,7 +423,7 @@ ChatPanelInterface::~ChatPanelInterface()
 
 
 
-// The loop runs i = 1..6 over the tables at [i - 1] (the client's three induction variables); the lag light reset through the client's 0x56BA40 (its body, inlined) and one dead Unknown1F4.size() read send string::assign 0x562D8E out of line (device D302)
+// The loop runs i = 1..6 over the tables at [i] (the client's three induction variables). Set_Lag_Flag (0x56BA40) and InterfaceMemberClass::One_Time (0x515690, slot +0x10 at 0x562E19) inline here.
 // @0x5629E0
 // 0x5629E0
 void ChatPanelInterface::One_Time()
@@ -475,7 +475,7 @@ void ChatPanelInterface::One_Time()
 	Unknown_5689D0(3);
 	Unknown_5689D0(4);
 	ActiveCombo = NULL;
-	Initialize(); Unknown1F4.size();	// device (D302): dead-read, holds 0x5629E0 (with 0x56BA40 inlined one read is left of two)
+	InterfaceMemberClass::One_Time();
 }
 
 // 0x562F50
@@ -825,16 +825,13 @@ void ChatPanelInterface::Unknown_564400(bool on)
 
 
 
-
-
-// A device without bytes, not known to be the client's text (measured 2026-11-25, attempts.py show 0x5646A0): cases 2 and 3 share one ChatInt->Unknown_B4(ChatPrompts[Unknown148]) statement (goto show); with a copy in each of cases 0-3, which VC6 merges into the same single call, case 3's inlined "Group" _Eos stored [ecx+eax] where the client has [eax+ecx] (VC6 counts the copies before it merges them)
 // @0x5646A0
 // 0x5646A0: talk on channel 'channel' (0..5 channels, 6..8 +0x158 names, 9 reply); false on chat if unavailable (Guild/Group keeps channel)
 bool ChatPanelInterface::Set_Channel(int channel)
 {
-	SpaceClientClass *sclient = Client->As_Space_Client();
+	SpaceClientClass *const &sclient = Client->As_Space_Client();	// NAME 2 builder: the space client returned at 0x5646B2
 	int old = Unknown148;
-	Unknown148 = channel; CurrentChannelName.size(); CurrentChannelName.size(); CurrentChannelName.size();	// device (D302): dead-read, holds 0x5646A0 (case 3's and case 4's assigns inline _Eos, case 5 keeps its own Unknown_B4 call: 3 or 4 with the shared label call; 1 without it)
+	Unknown148 = channel;
 	if (!ChatInt) return(true);
 	if (channel == 9) {
 		Unknown248 = Unknown1D8;
@@ -843,7 +840,8 @@ bool ChatPanelInterface::Set_Channel(int channel)
 			return(false);
 		}
 		char buffer[64];
-		_snprintf(buffer, sizeof(buffer), "To %s:", Unknown1D8.c_str());
+		const char *const &reply_name = Unknown1D8.c_str();	// NAME 2 builder: 0x56475E reloads the reply name for "To %s:"
+		_snprintf(buffer, sizeof(buffer), "To %s:", reply_name);
 		ChatInt->Set_Destination_Text(buffer);
 		CurrentChannelName = Unknown1D8;
 	} else if (channel >= 6) {
@@ -876,7 +874,8 @@ bool ChatPanelInterface::Set_Channel(int channel)
 					return(false);
 				}
 				CurrentChannelName = "Guild";
-				goto show;	// one label call for cases 2 and 3: the device described above the function
+				ChatInt->Set_Destination_Text(ChatPrompts[Unknown148]);
+				break;
 			case 3:
 				if (!sclient->Is_In_Group()) {
 					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a group.", 0);
@@ -884,7 +883,6 @@ bool ChatPanelInterface::Set_Channel(int channel)
 					return(false);
 				}
 				CurrentChannelName = "Group";
-show:
 				ChatInt->Set_Destination_Text(ChatPrompts[Unknown148]);
 				break;
 			case 5: {
@@ -945,7 +943,7 @@ void ChatPanelInterface::Unknown_565120()
 	if (PrivateChannelName.length()) ChannelList.push_back(PrivateChannelName);
 }
 
-// (index is zeroed before the count test; the channel loop is a while over the first loop's i, stepped at the end of its body, its name a named local: the client stores the stepped counter before the name's destructor and destroys the name after the Unknown148 store; Chat_Default_Channel through the uncalled 0x567930; three dead CurrentChannelName.size() before the label copy give its _Grow the inlined first _Tidy(), as the client: a D302 device, as 0x5646A0's)
+// The client zeroes index before testing count. The second loop reuses i and destroys text after incrementing i or storing Unknown148. Set_Default_Channel (0x567930) inlines here.
 // 0x565390
 void ChatPanelInterface::Cycle_Channel(bool back)
 {
@@ -986,10 +984,12 @@ found:
 			if (Unknown148 == 5) {
 				Unknown204 = CurrentChannelName;
 				_snprintf(buffer, sizeof(buffer), "%s:", CurrentChannelName.c_str());
-				ChatInt->Set_Destination_Text(buffer);
+				ChatWindowInterface *const &chat = ChatInt.Peek();	// NAME 2 builder: 0x565592 reloads the chat window after _snprintf
+				chat->Set_Destination_Text(buffer);
 			} else if (Unknown148 == 4) {
 				_snprintf(buffer, sizeof(buffer), "Private %s:", CurrentChannelName.c_str());
-				ChatInt->Set_Destination_Text(buffer);
+				ChatWindowInterface *const &chat = ChatInt.Peek();	// NAME 2 builder: the same reload at 0x5655FE
+				chat->Set_Destination_Text(buffer);
 			} else {
 				ChatInt->Set_Destination_Text(ChatPrompts[Unknown148]);
 			}
@@ -1002,8 +1002,8 @@ found:
 			} else {
 				Unknown1F4 = CurrentChannelName;
 			}
-			CurrentChannelName.size(); CurrentChannelName.size(); OptionStringClass *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390 (1: residue 8, with Get_Instance() too); NAME 2 builder: the Channel_Label string option
-			if (label) label->Value = Unknown1F4.c_str();
+			OptionStringClass *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder: the Channel_Label string option
+			if (label) label->Set_Value(Unknown1F4.c_str());
 			Unknown_5689D0(0);
 		}
 	}
@@ -1317,31 +1317,32 @@ void ChatPanelInterface::Unknown_5679A0(int event, const std::string &channel, c
 	}
 }
 
-// (the stores through the client's setter Set_Window 0x565F60, inlined, and two dead ChannelList.size() after case 2's call take that site's nested budget: case 2 calls the temporary's _Eos and 0x5680B0's compare(const string &) out of line, case 10 the string("") assign, as the client; a D302 device)
-// 0x567DF0
+// 0x567DF0: VC6 merges the cases' sound calls at 0x567FD2 and their pending flag resets at 0x567FE1.
 void ChatPanelInterface::On_Chat_Error(int code)
 {
 	switch (code) {
 		case 12:
 			Set_Window(6);
 			Set_Request_Pending(false);
-			return;
+			break;
 		case 13:
 			Set_Window(7);
+			SoundLibrary::Play_2D_Sound("cost.wav", 2);
+			Set_Request_Pending(false);
 			break;
 		case 2:
 			Set_Window(4);
-			Unknown_5680B0(std::string("")); ChannelList.size();	// device (D302): dead-read, holds 0x567DF0 (one of three left with Set_Window and Set_Request_Pending)
+			Unknown_5680B0(std::string(""));
+			SoundLibrary::Play_2D_Sound("cost.wav", 2);
+			Set_Request_Pending(false);
 			break;
 		case 10:
 			Set_Window(3);
 			Unknown_5680B0(std::string(""));
+			SoundLibrary::Play_2D_Sound("cost.wav", 2);
+			Set_Request_Pending(false);
 			break;
-		default:
-			return;
 	}
-	SoundLibrary::Play_2D_Sound("cost.wav", 2);
-	Set_Request_Pending(false);
 }
 
 // 0x5680B0
@@ -1385,7 +1386,6 @@ void ChatPanelInterface::Unknown_5685C0()
 	}
 }
 
-
 // 0x568690
 void ChatPanelInterface::Unknown_568690()
 {
@@ -1420,7 +1420,7 @@ void ChatPanelInterface::Unknown_568950()
 	Unknown_5689D0(4);
 	ActiveCombo = NULL;
 }
-// (Chat_Default_Channel through the uncalled 0x567930; the emote combo arms in the client's order; three dead Get_View() after the first Channel_Label copy send its string::assign(const char *, n) out of line, as the client (a D302 device); the channel table walked by an int index (the client's signed jl); the avatar id read into its own local, as 0x569A00)
+// The channel table uses a signed index (jl at the loop end). The avatar id has its own local as in 0x569A00. Set_Default_Channel (0x567930) inlines in all three branches.
 // 0x5689D0
 void ChatPanelInterface::Unknown_5689D0(int index)
 {
@@ -1494,7 +1494,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 
 				}
 				OptionStringClass *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
-				if (label) label->Set_Value(Unknown1F4.c_str()); Get_View();	// device (D302): dead-read, holds 0x5689D0 (one of three left with Get_Instance() and Set_Value() here and in Set_Default_Channel)
+				if (label) label->Set_Value(Unknown1F4.c_str());
 			} else if (chosen && !strcmp(Unknown1F4.c_str(), "")) {
 				_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
 				sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
@@ -1545,35 +1545,35 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			}
 			break;
 		case 4: {
-			if (Combos[4]) {
-				Combos[4]->Close_Drop_Down();
-				Combos[4]->Deactivate();
-				Combos[4]->Clear_Items();
+			RefCountPtr<ComboboxInterface> &combo = Combos[4];	// NAME 2 builder: the emote combo at +0xD0, reloaded in both loops (0x569531, 0x569555)
+			if (combo) {
+				combo->Close_Drop_Down();
+				combo->Deactivate();
+				combo->Clear_Items();
 			} else {
-				Combos[4] = Create_NEW(new ComboboxInterface(this, sclient, InterfaceMesh.Peek(), "b04", 15, 12, 18, 33, "Combo01"));
-				Combos[4]->Set_Parent(this);
-				Combos[4]->One_Time();
+				combo = Create_NEW(new ComboboxInterface(this, sclient, InterfaceMesh.Peek(), "b04", 15, 12, 18, 33, "Combo01"));
+				combo->Set_Parent(this);
+				combo->One_Time();
 			}
 			int count;
 			if (sclient->Is_In_Space()) {
 				count = 33;
 				for (int i = 0; i < 33; i++) {
-					if (AvatarEmoteTable[i][gender]) Combos[4]->Add_Item(AvatarEmoteTable[i][gender]);
+					if (AvatarEmoteTable[i][gender]) combo->Add_Item(AvatarEmoteTable[i][gender]);
 				}
 			} else {
 				count = 7;
 				for (int i = 0; i < 7; i++) {
-					if (ShipEmoteTable[i][0]) Combos[4]->Add_Item(ShipEmoteTable[i][0]);
+					if (ShipEmoteTable[i][0]) combo->Add_Item(ShipEmoteTable[i][0]);
 				}
 			}
-			Combos[4]->Set_Hover_Only(0, count);
-			Combos[4]->Hide_Arrow(true);
-			Combos[4]->Set_Label("Emote");
+			combo->Set_Hover_Only(0, count);
+			combo->Hide_Arrow(true);
+			combo->Set_Label("Emote");
 			break;
 		}
 	}
 }
-
 
 
 
