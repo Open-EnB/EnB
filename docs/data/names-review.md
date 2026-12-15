@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5120 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14880 | 2910 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4102 |
+| 2 | one namer's description of what it is or does | 14888 | 2914 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15989 | 4102 |
 
 ## For review (score 3 and below)
 
@@ -835,16 +835,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown98` | `app/client/chat_window.h:89` | neutral (D10) |
 | 1 | `Unknown9D` | `app/client/chat_window.h:91` | neutral (D10) |
 | 1 | `UnknownA8` | `app/client/chat_window.h:95` | neutral (D10) |
-| 1 | `unknown` | `app/client/chat_window_history.cpp:5` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/chat_window_history.cpp:7` | untagged neutral name |
-| 1 | `Unknown54` | `app/client/chat_window_history.cpp:11` | untagged neutral name |
-| 1 | `Unknown58` | `app/client/chat_window_history.cpp:12` | untagged neutral name |
-| 1 | `Unknown_681DB0` | `app/client/chat_window_history.cpp:32` | untagged neutral name |
-| 1 | `Unknown_6818C0` | `app/client/chat_window_history.cpp:33` | untagged neutral name |
-| 1 | `Unknown_04` | `app/client/chat_window_history.cpp:36` | untagged neutral name |
-| 1 | `Unknown29` | `app/client/chat_window_history.cpp:91` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/chat_window_history.cpp:159` | untagged neutral name |
-| 1 | `Unknown_682730` | `app/client/chat_window_history.cpp:177` | untagged neutral name |
+| 1 | `unknown` | `app/client/chat_window_history.cpp:6` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/chat_window_history.cpp:8` | untagged neutral name |
+| 1 | `Unknown54` | `app/client/chat_window_history.cpp:12` | untagged neutral name |
+| 1 | `Unknown58` | `app/client/chat_window_history.cpp:13` | untagged neutral name |
+| 1 | `Unknown_681DB0` | `app/client/chat_window_history.cpp:33` | untagged neutral name |
+| 1 | `Unknown_6818C0` | `app/client/chat_window_history.cpp:34` | untagged neutral name |
+| 1 | `Unknown_04` | `app/client/chat_window_history.cpp:37` | untagged neutral name |
+| 1 | `Unknown29` | `app/client/chat_window_history.cpp:92` | untagged neutral name |
+| 1 | `Unknown_0C` | `app/client/chat_window_history.cpp:160` | untagged neutral name |
+| 1 | `Unknown_682730` | `app/client/chat_window_history.cpp:178` | untagged neutral name |
 | 1 | `Unknown_682770` | `app/client/chat_window_history.cpp:217` | untagged neutral name |
 | 1 | `Unknown_682840` | `app/client/chat_window_history.cpp:429` | untagged neutral name |
 | 1 | `Unknown_682880` | `app/client/chat_window_history.cpp:434` | untagged neutral name |
@@ -11638,7 +11638,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64D3E0` | `app/client/ui_talkt.cpp:530` | untagged neutral name |
 | 1 | `Unknown00` | `app/client/ui_talkt.cpp:609` | untagged neutral name |
 | 1 | `id` | `app/client/ui_talkt.cpp:626` | neutral (D10) |
-| 1 | `Unknown_64E7A0` | `app/client/ui_talkt.cpp:637` | untagged neutral name |
+| 1 | `Unknown_64E7A0` | `app/client/ui_talkt.cpp:638` | untagged neutral name |
 | 1 | `Unknown_64DD50` | `app/client/ui_talkt.cpp:713` | untagged neutral name |
 | 1 | `TalkTreeInterface::Unknown_64E370` | `app/client/ui_talkt.cpp:801` | neutral |
 | 1 | `Unknown51C800Class` | `app/client/ui_talkt.cpp:899` | untagged neutral name |
@@ -11717,7 +11717,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5A00C0` | `app/client/ui_trade.cpp:741` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_trade.cpp:745` | untagged neutral name |
 | 1 | `Unknown_695630` | `app/client/ui_trade.cpp:785` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_trade.cpp:815` | untagged neutral name |
 | 1 | `Unknown_652EB0` | `app/client/ui_trade.cpp:823` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_trade.cpp:850` | untagged neutral name |
 | 1 | `Unknown_5A03B0` | `app/client/ui_trade.cpp:859` | untagged neutral name |
@@ -16774,6 +16773,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Fonts` | `app/client/chat_window.h:85` | builder: the asserts' font_ptr |
 | 2 | `Font` | `app/client/chat_window.h:86` | its class |
 | 2 | `Name` | `app/client/chat_window.h:96` | what it holds |
+| 2 | `it` | `app/client/chat_window_history.cpp:212` | the history entry at index |
+| 2 | `it` | `app/client/chat_window_history.cpp:212` | builder: parameter of it |
 | 2 | `id` | `app/client/chat_window_history.h:24` | what they fill |
 | 2 | `text` | `app/client/chat_window_history.h:24` | what they fill |
 | 2 | `color` | `app/client/chat_window_history.h:24` | what they fill |
@@ -18636,7 +18637,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `second_element` | `app/client/gd_buffgadg.cpp:111` | builder: parameter of second_element |
 | 2 | `entity_order` | `app/client/gd_buffgadg.cpp:122` | builder |
 | 2 | `now` | `app/client/gd_buffgadg.cpp:193` | builder |
-| 2 | `later` | `app/client/gd_buffgadg.cpp:235` | what they hold |
+| 2 | `old_removal` | `app/client/gd_buffgadg.cpp:234` | the time at +0xA0 before Info is replaced |
+| 2 | `old_removal` | `app/client/gd_buffgadg.cpp:234` | builder: parameter of old_removal |
+| 2 | `later` | `app/client/gd_buffgadg.cpp:235` | the new time exceeds both |
 | 2 | `later` | `app/client/gd_buffgadg.cpp:235` | builder: parameter of later |
 | 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:28` | builder: one element of a buff and its expiry |
 | 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:30` | builder: values from the auxiliary element |
@@ -18837,11 +18840,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `slider` | `app/client/gd_text_editor.cpp:119` | builder: parameter of TextEditorGadget::TextEditorGadget |
 | 2 | `robj` | `app/client/gd_text_editor.cpp:165` | builder: parameter of TextEditorGadget::Change_Render_Obj |
 | 2 | `first` | `app/client/gd_text_editor.cpp:179` | builder: the first text line |
-| 2 | `TextEditorGadget::Action` | `app/client/gd_text_editor.cpp:222` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/gd_text_editor.cpp:222` | builder: parameter of TextEditorGadget::Action |
-| 2 | `mask` | `app/client/gd_text_editor.cpp:222` | builder: parameter of TextEditorGadget::Action |
-| 2 | `x` | `app/client/gd_text_editor.cpp:222` | builder: parameter of TextEditorGadget::Action |
-| 2 | `y` | `app/client/gd_text_editor.cpp:222` | builder: parameter of TextEditorGadget::Action |
+| 2 | `rows` | `app/client/gd_text_editor.cpp:190` | visible rows from box height and line height at 0x671E3E |
+| 2 | `rows` | `app/client/gd_text_editor.cpp:190` | builder: parameter of rows |
+| 2 | `TextEditorGadget::Action` | `app/client/gd_text_editor.cpp:220` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/gd_text_editor.cpp:220` | builder: parameter of TextEditorGadget::Action |
+| 2 | `mask` | `app/client/gd_text_editor.cpp:220` | builder: parameter of TextEditorGadget::Action |
+| 2 | `x` | `app/client/gd_text_editor.cpp:220` | builder: parameter of TextEditorGadget::Action |
+| 2 | `y` | `app/client/gd_text_editor.cpp:220` | builder: parameter of TextEditorGadget::Action |
 | 2 | `move` | `app/client/gd_text_editor.cpp:444` | builder: the cursor move |
 | 2 | `Offset_From_First_Line` | `app/client/gd_text_editor.cpp:567` | builder: what it returns |
 | 2 | `editor` | `app/client/gd_text_editor.cpp:567` | builder: parameter of Offset_From_First_Line |
@@ -23563,6 +23568,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `npc_line` | `app/client/ui_talkt.cpp:203` | builder |
 | 2 | `player_line` | `app/client/ui_talkt.cpp:229` | builder |
 | 2 | `sclient` | `app/client/ui_talkt.cpp:336` | builder |
+| 2 | `name` | `app/client/ui_talkt.cpp:632` | Play_Dialog's file name at +0x11C |
+| 2 | `name` | `app/client/ui_talkt.cpp:632` | builder: parameter of name |
 | 2 | `split` | `app/client/ui_talkt.cpp:780` | builder |
 | 2 | `response` | `app/client/ui_talkt.cpp:887` | builder |
 | 2 | `split` | `app/client/ui_talkt.cpp:887` | builder: parameter of response |

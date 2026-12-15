@@ -444,7 +444,6 @@ bool TradeInterface::Process_Input(int key)
 		case 17:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			Toggle_Sort();
-			ShownSlots.size();	// device (D302): dead-read, holds 0x651830 (0x653A80 called out of line, as the client)
 			Close_Box();
 			return(true);
 		case 18:
@@ -459,6 +458,7 @@ bool TradeInterface::Process_Input(int key)
 				SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 				return(true);
 			} else if (key >= 20 && key <= 24) {
+
 
 
 
@@ -812,11 +812,11 @@ void TradeInterface::Ask_Sell_Stack_Confirmation()
 // @0x652E70
 void TradeInterface::Close_Box()
 {
-	if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION");
+	if (Get_View() && Get_View()->Get_Unknown34()) {
+		Get_View()->Get_Unknown34()->Unknown_5896C0("BUY_CONFIRMATION");
+	}
 	Unknown174 = 0;
 }
-
-
 
 
 // @0x652EB0

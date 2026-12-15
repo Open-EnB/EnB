@@ -187,8 +187,8 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		LineHeight = height;
 		FirstLineWidth = width;
 		const AABoxClass &box = object->Get_Bounding_Box();
-		int rows = box.Extent.Y * 2 / height;
-		Width = box.Extent.X * 2;
+		int rows = box.Extent[1] * 2 / height;	// NAME 2 [rows 2]: visible rows from box height and line height at 0x671E3E
+		Width = box.Extent[0] * 2;
 		height /= 480.0f;
 		float y = 0;
 		first->Set_Offset(0, 0);
@@ -199,8 +199,6 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 			first->Set_Offset(0, y * 480.0f);
 		}
 		Update_Lines(true);
-		// two dead reads (D272, not the client's; a third was free, NX7): spend the inline budget that sends the first push_back's insert(P, X) out of line
-		first.Peek(); first.Peek();	// device (D302): dead-read x2, holds 0x671CB0 0x6736A0 0x6738A0 0x673970 0x673D30 0x673D80 0x673DC0 0x673E10 (Peek_Render_Obj() for RObj does not stand for them, D10)
 	}
 }
 // @0x6720A0
@@ -265,10 +263,13 @@ bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigne
 		}
 		if (mask & (LEFTPRESS | LEFTRELEASE)) {
 			GadgetClass::Action(event, x, y, mask);
-			if (!RenderObjGadgetClass::Is_Over(x, y) || Unknown_6735A0(x, y)) {
+			if (!RenderObjGadgetClass::Is_Over(x, y)) {
+				Drop_Focus();
+			} else if (Unknown_6735A0(x, y)) {
 				Drop_Focus();
 			} else if (mask & LEFTPRESS) {
 				Unknown_6732F0(x, y);
+				return true;
 			}
 		}
 		return true;
@@ -277,7 +278,6 @@ bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigne
 		GadgetClass::Action(event, x, y, mask);
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		Unknown_6732F0(x, y);
-		Lines.size();		// device (D302): dead-read x1, holds 0x672120 (Activate's inlined 0x672A60 out of line as in the client; Has_Focus() for the focus tests or Set_First_Text(false) in Activate do not stand for it, D10)
 		Activate();
 		return true;
 	}
