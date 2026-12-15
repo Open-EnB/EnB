@@ -32,6 +32,53 @@ def index():
     return claims.Index(os.path.join(d, 'f.json'), os.path.join(d, 'i.json'))
 
 
+def device_index():
+    funcs = [{'address': '0x1000', 'file': 'app\\a.cpp'}, {'address': '0x1010', 'file': 'app\\a.cpp'},
+             {'address': '0x1020', 'file': 'app\\a.cpp'}]
+    imports = {'app': {'files': {'a': {'in_tree': ['0x1000', '0x1010'], 'ambiguous': []}}}}
+    devices = {'rows': [{'address': '0x1000', 'file': 'app/a.cpp', 'kind': 'dead-read'},
+                        {'address': '0x1000', 'file': 'app/a.cpp', 'kind': 'auto-inline'},
+                        {'address': '0x1010', 'file': 'app/a.cpp', 'kind': 'dead-read'},
+                        {'address': None, 'file': 'app/a.cpp', 'kind': 'inline-helper'}]}
+    pad = {'pairs': [{'lib': 'app', 'file': 'a', 'address': '0x1020', 'exact_shifts': [3]}]}
+    d = tempfile.mkdtemp()
+    for name, data in (('f.json', {'functions': funcs}), ('i.json', imports), ('d.json', devices), ('p.json', pad)):
+        with open(os.path.join(d, name), 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(data, f)
+    return claims.Index(*(os.path.join(d, n) for n in ('f.json', 'i.json', 'd.json', 'p.json')))
+
+
+class DeviceUnits(unittest.TestCase):
+    def test_a_device_unit_covers_exact_functions_of_the_register(self):
+        ix = device_index()
+        self.assertEqual(ix.resolve('claim: device 0x1000'), ('device 0x1000', [0x1000]))
+        self.assertEqual(ix.resolve('device 0x1000-0x1020'), ('device 0x1000-0x1020', [0x1000, 0x1010]))
+        self.assertEqual(ix.resolve('Device app\\a.cpp'), ('device app/a.cpp', [0x1000, 0x1010]))
+        self.assertTrue(claims.is_device('device 0x1000'))
+        self.assertFalse(claims.is_device('app\\a.cpp'))
+
+    def test_a_device_unit_outside_the_register_is_refused(self):
+        ix = device_index()
+        for unit in ('device 0x1020', 'device 0x2000-0x3000', 'device app/b.cpp', 'device nonsense'):
+            with self.assertRaises(ValueError):
+                ix.resolve(unit)
+        with self.assertRaises(ValueError):
+            ix.resolve('device 0x1000-0x1020', cap=1)
+
+    def test_a_pad_held_address_gets_a_note_and_no_other(self):
+        ix = device_index()
+        unit, funcs = ix.resolve('app\\a.cpp')
+        self.assertEqual(funcs, [0x1020])
+        self.assertIn('0x1020', ix.pad_held_note(funcs))
+        self.assertIn('final pass', ix.pad_held_note(funcs))
+        self.assertEqual(ix.pad_held_note([0x1000]), '')
+
+    def test_the_answer_names_what_a_device_claim_holds(self):
+        st = claims.new_state({'user': {'login': 'alice'}}, 'device 0x1000', [0x1000], T0)
+        self.assertIn('held by a budget device', claims.render(st, 'Granted.'))
+        self.assertIn('not yet exact', claims.render(granted(), 'Granted.'))
+
+
 def granted(**kw):
     st = claims.new_state({'user': {'login': 'alice'}}, 'app\\a.cpp', [0x1000, 0x1020], T0)
     st.update(kw)
