@@ -1470,10 +1470,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 			continue;
 		}
 		if (Unknown314 + i == 0) {
-			none = TheFontManager->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
-			if (none != NULL && !none->SoundEnabled) {
-				none->Set_Hidden(0);
-			}
+			Unknown_61AD30("NONE_buy_ship03", true);
 			Unknown_495FD0(sub, Unknown240.Peek(), 0);
 		} else {
 			RefCountPtr<TextureClass> texture = DecalLibrary->Get_Texture(Unknown314 + i - 1);
@@ -1483,8 +1480,11 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 			}
 		}
 		sub->Release_Ref();
-	} Gadgets.size();	// device (D302): dead-read, holds 0x61DBF0 (measured 2026-12-06: removing loses 0x61DBF0; calling Unknown_61AD30 hits register tie edi=0 vs ebx=&Gadgets and editing Unknown_61AD30 loses 0x61D260 r60)
+	}
 }
+
+
+
 
 
 

@@ -1652,18 +1652,18 @@ int ShipCustomizeInterface::Unknown_625930(short group)
 // @0x6259C0
 void ShipCustomizeInterface::Unknown_6259C0(short group)
 {
-	bool found = false;	// NAME 2 builder: device (D302): dead-store, holds 0x6257A0; set, never read (D130): its weight keeps 0x6257A0, which inlines this loop, calling _Inc out of line as the client does
 	std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
-		if (it->second.Group == group) {
+		const short &gadget_group = it->second.Group;	// NAME 2 builder: the group at [esi+0x22] compared at 0x6259DB
+		if (gadget_group == group) {
 			it->second.Gadget->Set_Selected(false);
 			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
-			found = true;
 		}
 		it++;
 	}
 }
+
 
 
 // @0x625A60
