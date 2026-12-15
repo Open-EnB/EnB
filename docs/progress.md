@@ -1120,8 +1120,10 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      any DIFF; then X's default set (3 / 26 SAME against O's 19), X's play1 `expect-ink` on the nameplate (116 against
      250, 6 packets: the playback race?), O's sb_jobs_accept (MISSION_FORFEIT not seen) and sb_manufacture_make
      (MANUFACTURE_ITEM_CATAGORY not seen), sp_dock / sp_land's draw counts on both (264 / 275 against 318 / 301).
-   * B-01 / B-02 (test-plan.md), the camctrl_pland / camctrl_takeoff fixes, never exercised: a server that sends
-     CAMERA_CONTROL 1 at a landing (state 7), and a planet where the cockpit's warp button is live in view mode 1.
+   * B-01 (test-plan.md), the camctrl_pland fix, never exercised: Net-7 changed locally to send CAMERA_CONTROL 1 at a
+     landing's arrival (`landing_camera=1` in Net7Config.cfg, off by default; build Net7\bin_local_b01, sources backed up
+     as `*.orig-20261214`; swap with `.work/b01/swap_server.py in|out|status`); run `sp_land_cam7` on R, X and O.
+     B-02 is not reachable in normal play (test-plan.md).
    * Character creation: errors 9 (NameWithNumbers, Net-7 never checks characters) and 13 (NameRestricted: a
      `forbidden_names` row through `ui_charname`'s `db-sql` header would bring it) are not driven; the new scenarios
      (`ui_charname`, `ui_charcreator`, `ui_chardecal_swatch` / `_secret`) have no stored retail runs yet.
