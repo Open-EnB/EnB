@@ -7,7 +7,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5116 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5120 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
 | 2 | one namer's description of what it is or does | 14875 | 2910 |
@@ -19350,12 +19350,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ItemFieldNames` | `app/client/inv_data_peek.cpp:7` | describes what it does |
 | 2 | `lookup` | `app/client/inv_data_peek.cpp:92` | builder |
 | 2 | `InvDataPeekClass::Get_Price` | `app/client/inv_data_peek.cpp:136` | builder |
-| 2 | `encoded_info_delta_string` | `app/client/inv_data_peek.cpp:159` | builder |
-| 2 | `encoded_effect_values_string` | `app/client/inv_data_peek.cpp:167` | builder |
-| 2 | `encoded_effect_values_string` | `app/client/inv_data_peek.cpp:175` | builder |
+| 2 | `item_field` | `app/client/inv_data_peek.cpp:158` | builder |
+| 2 | `item_field` | `app/client/inv_data_peek.cpp:166` | builder |
+| 2 | `item_field` | `app/client/inv_data_peek.cpp:174` | builder |
 | 2 | `InvDataPeekClass::Get_Item_State` | `app/client/inv_data_peek.cpp:257` | builder: as the header |
 | 2 | `slot` | `app/client/inv_data_peek.cpp:257` | builder: parameter of InvDataPeekClass::Get_Item_State |
-| 2 | `encoded_info_delta_string` | `app/client/inv_data_peek.cpp:265` | builder |
+| 2 | `item_field` | `app/client/inv_data_peek.cpp:264` | builder |
 | 2 | `InvDataPeekClass::Get_Item` | `app/client/inv_data_peek.cpp:282` | builder: what it returns; flag lets the Null Item (-1) through |
 | 2 | `slot` | `app/client/inv_data_peek.cpp:282` | builder: parameter of InvDataPeekClass::Get_Item |
 | 2 | `item` | `app/client/inv_data_peek.cpp:288` | builder |
@@ -36850,7 +36850,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 428 |
+| assert | 432 |
 | kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |
