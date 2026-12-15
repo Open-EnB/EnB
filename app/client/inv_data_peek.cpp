@@ -152,28 +152,28 @@ float InvDataPeekClass::Get_Quality(int slot) { return(Get_Field_Value(slot, 8, 
 
 
 
-// D302 device: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A090
 std::string InvDataPeekClass::Get_Instance_Info(int slot)
 {
-	DeltaString *encoded_info_delta_string = safe_cast<DeltaString>(Get_Field(slot, 9));	// NAME 2 builder
-	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A090 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
+	DeltaItem *const &item_field = Get_Field(slot, 9);	// NAME 2 builder
+	DeltaString *const &encoded_info_delta_string = safe_cast<DeltaString>(item_field);	// NAME 5 assert: FAIL_IF at 0xB90038
+	FAIL_IF(!encoded_info_delta_string) return(NULL);
 	return(encoded_info_delta_string->Get());
 }
-// D302 device: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A270
 std::string InvDataPeekClass::Get_Activated_Effect_Info(int slot)
 {
-	DeltaString *encoded_effect_values_string = safe_cast<DeltaString>(Get_Field(slot, 10));	// NAME 2 builder
-	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A270 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
+	DeltaItem *const &item_field = Get_Field(slot, 10);	// NAME 2 builder
+	DeltaString *const &encoded_effect_values_string = safe_cast<DeltaString>(item_field);	// NAME 5 assert: FAIL_IF at 0xB90058
+	FAIL_IF(!encoded_effect_values_string) return(NULL);
 	return(encoded_effect_values_string->Get());
 }
-// D302 device: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A450
 std::string InvDataPeekClass::Get_Equip_Effect_Info(int slot)
 {
-	DeltaString *encoded_effect_values_string = safe_cast<DeltaString>(Get_Field(slot, 11));	// NAME 2 builder
-	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A450 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
+	DeltaItem *const &item_field = Get_Field(slot, 11);	// NAME 2 builder
+	DeltaString *const &encoded_effect_values_string = safe_cast<DeltaString>(item_field);	// NAME 5 assert: FAIL_IF at 0xB90058
+	FAIL_IF(!encoded_effect_values_string) return(NULL);
 	return(encoded_effect_values_string->Get());
 }
 
@@ -258,12 +258,12 @@ ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Valu
 
 
 
-// D302 device: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A8C0
 std::string InvDataPeekClass::Get_Builder_Name(int slot)
 {
-	DeltaString *encoded_info_delta_string = safe_cast<DeltaString>(Get_Field(slot, 12));	// NAME 2 builder
-	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A8C0 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
+	DeltaItem *const &item_field = Get_Field(slot, 12);	// NAME 2 builder
+	DeltaString *const &encoded_info_delta_string = safe_cast<DeltaString>(item_field);	// NAME 5 assert: FAIL_IF at 0xB90038
+	FAIL_IF(!encoded_info_delta_string) return(NULL);
 	return(encoded_info_delta_string->Get());
 }
 
