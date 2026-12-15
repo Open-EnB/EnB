@@ -7,7 +7,7 @@
 ** second, and once more at exit, to callcount-<pid>.tsv beside the exe (written to a .tmp, then renamed over),
 ** so a client the harness kills loses at most the last second. callcount.py report names the addresses with
 ** the link map. This file is compiled without /Gh. The file calls are the wide ones (CreateFileW, MoveFileExW):
-** tools/harness/d3d8shot.c logs the client's CreateFileA, and a write every second would keep e2e's `wait-quiet
+** EnB-TestBench/tools/harness/d3d8shot.c logs the client's CreateFileA, and a write every second would keep e2e's `wait-quiet
 ** proxy` from ever seeing quiet.
 */
 #include <windows.h>

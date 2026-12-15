@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction)
 // The task kernel's test (docs/kernel-map.md 6, step 1): app\kernel\kernel.cpp with scripted tasks
-// on a clock this program sets. Prints one line per event; tools/harness/kerneltest.py checks them.
+// on a clock this program sets. Prints one line per event; tools/tests/kerneltest.py checks them.
 //
 //     kerneltest OUT.txt
 //
@@ -22,7 +22,7 @@ static int Asserts = 0;
 
 // ------------------------------------------------------------------------- what kernel.cpp calls
 
-unsigned int Get_Milliseconds() { return Clock; }	// the scripted clock: overrides app.lib(auxdata.obj)'s 0x4A3B40 (link: /FORCE:MULTIPLE, tools/harness/kerneltest.py)
+unsigned int Get_Milliseconds() { return Clock; }	// the scripted clock: overrides app.lib(auxdata.obj)'s 0x4A3B40 (link: /FORCE:MULTIPLE, tools/tests/kerneltest.py)
 int Unknown_9179D0() { return 0; }
 KernelEventClass Pending;
 bool Has_Pending = false;

@@ -2,7 +2,7 @@
 // clienttest (D94(c), P-T7-1, P-T8-1): the client base (app\client\client.cpp), SpaceClientClass (sclient.cpp) and
 // the packets' client-side handlers (cpacket.cpp) over a memory connection, with logging stand-ins for
 // what they call outside the rebuilt files (client_stubs.cpp). Writes one line per event to OUT;
-// tools/harness/clienttest.py compares the trace with tests/clienttest/expected.txt.
+// tools/tests/clienttest.py compares the trace with tests/clienttest/expected.txt.
 //
 //     clienttest OUT.txt [MESSAGES.txt]
 //

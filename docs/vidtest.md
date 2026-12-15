@@ -23,7 +23,7 @@ similarity to a client function. Names in *italics* are names I gave from the ev
 binary has no symbols.
 
 **Corrections from running the original (M2.1, 2026-10-24).** A d3d8.dll proxy in a copy of
-EBCONFIG (`tools/harness/run_reference.py`, `d3d8shot.c`) logged the original's frames and file
+EBCONFIG (`EnB-TestBench/tools/harness/run_reference.py`, `d3d8shot.c`) logged the original's frames and file
 opens. Where this document says otherwise, these win:
 * O1 settled: `Build_Scenes`' first store, `mov byte [TheInstance+0x4074],1` at 0x423F44, is
   `Set_WW3D_Load_On_Demand(true)` (not the asset manager's +0x101D). mu02, MU02A, about 50 sub-files

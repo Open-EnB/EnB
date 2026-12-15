@@ -136,7 +136,7 @@ def sizes():
     app = common + sum(sz[k] for k in ('3.1', '3.2', '3.3', '3.4', '3.6')) + sz['3.9'] // 2 + \
         section('docs/conventions.md', '## 1.', 2) + 2500
     lib = common + sum(sz[k] for k in ('3.1', '3.2', '3.4', '3.5', '3.6')) + sz['3.9'] // 2 + 3000
-    har = common + sum(sz[k] for k in ('3.5', '3.7', '3.8')) + len(read('tools/harness/README.md'))
+    har = common + sum(sz[k] for k in ('3.5', '3.7', '3.8')) + len(read('tools/tests/README.md'))
     print('startup bytes: app %d, library %d, harness %d' % (app, lib, har))
 
 
