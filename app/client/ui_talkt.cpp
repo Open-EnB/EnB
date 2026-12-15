@@ -615,7 +615,7 @@ bool TalkTreeInterface::Process_Input(int event_id)
 	return(true);
 }
 
-// 0x64D770; D272: the two dead NpcSoundFileName.max_size() reads before the erase are not the client's: a budget device, with them the erase's nested _Grow calls max_size out of line as the client does (one read changes nothing, four send more out)
+// 0x64D770
 void TalkTreeInterface::Update_Render()
 {
 	MeshInterfaceClass::Update_Render();
@@ -629,9 +629,10 @@ void TalkTreeInterface::Update_Render()
 		Deactivate();
 	}
 	if (!NpcSoundFileName.empty() && !NPCSpeechHandle) {
-		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(NpcSoundFileName.c_str(), 1));
+		const std::string &name = NpcSoundFileName;	// NAME 2 [name 2]: Play_Dialog's file name at +0x11C
+		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(&name[0], 1));
 		if (!NPCSpeechHandle) {
-			NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.erase();	// device (D302): dead-read x2, holds 0x64D770; two dead reads (D272)
+			NpcSoundFileName.erase();
 		}
 	}
 	Unknown_64E7A0();
@@ -663,7 +664,6 @@ void TalkTreeInterface::Unknown_64DB20(bool restart)
 {
 	if (restart) {
 		NextLine = 0;
-
 
 
 
