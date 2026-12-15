@@ -63,6 +63,9 @@ public:
 		int NextTime;				// +0x20  // NAME 2: as RandomSoundsStruct's
 	};
 
+	typedef std::vector<RandomSoundsStruct *> RandomSoundsType;	// NAME 2 builder: RandomSounds and its iterators
+	typedef std::vector<RandomSound3DStruct *> RandomSounds3DType;	// NAME 2 builder: RandomSounds3D and its iterators
+
 	AmbientSoundManagerClass(int num_channels);	// 0x433D00 (0: Initialize is called later)
 	~AmbientSoundManagerClass();					// 0x4342E0
 	void Initialize(int num_channels);		// 0x433D90 (FAIL_IF 'num_channels <= 0', l.86): the four channel arrays allocated
@@ -80,9 +83,9 @@ public:
 
 	std::vector<AudibleSoundClass *> PlayingSounds;				// +0x00: a reference held to each  // NAME 3 agree qwen+sonnet: what it holds
 	std::vector<std::string> *LoopingSounds;					// +0x10: new[NumChannels]; names of 2-D looping sounds
-	std::vector<RandomSoundsStruct *> *RandomSounds;				// +0x14: new[NumChannels]  // NAME 2 builder
+	RandomSoundsType *RandomSounds;								// +0x14: new[NumChannels]  // NAME 2 builder
 	std::vector<LoopingSound3DStruct *> *LoopingSounds3D;		// +0x18: new[NumChannels]  // NAME 2: as LoopingSounds, attached to a model
-	std::vector<RandomSound3DStruct *> *RandomSounds3D;			// +0x1C: new[NumChannels]  // NAME 2: as RandomSounds, attached to a model
+	RandomSounds3DType *RandomSounds3D;							// +0x1C: new[NumChannels]  // NAME 2 builder: as RandomSounds, attached to a model
 	int NumChannels;											// +0x20
 	int CurrentChannel;											// +0x24: -1 none
 	bool ChannelPending;										// +0x28: CurrentChannel waits for the playing sounds to end  // NAME 2: what it does

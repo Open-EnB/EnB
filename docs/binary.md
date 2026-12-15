@@ -999,7 +999,7 @@ contribution of S bytes takes S + S//5, aligned 4):
 
 | Copy | Object | Evidence |
 |---|---|---|
-| 0xB93A94 | co | after co's `"2184"` 0xB93A90; ends at co's `Unknown_B93ACC` 0xB93ACC |
+| 0xB93A94 | co | after co's `"2184"` 0xB93A90; ends at co's `DamagePoolSizes` 0xB93ACC |
 | 0xB952D0 | cpacket | after its `"2184"` 0xB952CC; then two floats 0.01f (0xB95308, 0xB9530C, no code reference), .data 68 + 16 -> 0xB95320, its first literal |
 | 0xB9804C | sclient | after its `"2184"` 0xB98048; then 1 at 0xB98084 (sclient.cpp's `static bool first` l.1089, read 0x74374D), the chat tables 0xB98088 |
 | 0xB9E548 | camera_manager | after its `"2184"` 0xB9E544; .data 60 + 12 -> 0xB9E58C, its first anchor |

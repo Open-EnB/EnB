@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5114 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5116 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14824 | 2913 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4102 |
+| 2 | one namer's description of what it is or does | 14875 | 2910 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4102 |
 
 ## For review (score 3 and below)
 
@@ -981,8 +981,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `LegoKnobClass` | `app/client/client_lego_impl.h:146` | neutral: a constructor, as its class |
 | 1 | `LegoKnobClass` | `app/client/client_lego_impl.h:147` | neutral: a destructor, as its class |
 | 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:156` | neutral (D10), the client's 'BoneMap' member |
-| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:159` | neutral: a constructor, as its class |
-| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:160` | neutral: a destructor, as its class |
+| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:161` | neutral: a constructor, as its class |
+| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:162` | neutral: a destructor, as its class |
 | 1 | `Unknown_731FA0` | `app/client/client_lego_root.cpp:22` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/client_lego_root.cpp:68` | untagged neutral name |
 | 1 | `Unknown_6FCB70` | `app/client/client_lego_root.cpp:91` | untagged neutral name |
@@ -994,7 +994,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_732690` | `app/client/client_lego_root.h:33` | neutral (D10) |
 | 1 | `client_object_events.h` | `app/client/client_object_events.h:3` | neutral header name (D10) |
 | 1 | `Value` | `app/client/client_object_events.h:29` | neutral |
-| 1 | `Unknown_B93ACC` | `app/client/co.cpp:35` | untagged neutral name |
 | 1 | `Unknown_B93AD8` | `app/client/co.cpp:36` | untagged neutral name |
 | 1 | `Unknown_B93ADC` | `app/client/co.cpp:37` | untagged neutral name |
 | 1 | `Unknown_B93AE0` | `app/client/co.cpp:38` | untagged neutral name |
@@ -3248,19 +3247,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `y2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1876` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:14` | element of the view's +0x14 list |
-| 1 | `unknown` | `app/client/html/htmlview.h:38` | untagged neutral name |
-| 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:46` | untagged neutral name |
-| 1 | `Get_Unknown138` | `app/client/html/htmlview.h:47` | untagged neutral name |
-| 1 | `x1` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `y1` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `x2` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `y2` | `app/client/html/htmlview.h:51` | neutral: parameter of x7777C0 |
-| 1 | `x1` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `y1` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `x2` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `y2` | `app/client/html/htmlview.h:53` | neutral: parameter of x777EC0 |
-| 1 | `Unknown138` | `app/client/html/htmlview.h:65` | untagged neutral name |
-| 1 | `Unknown13C` | `app/client/html/htmlview.h:66` | untagged neutral name |
+| 1 | `unknown` | `app/client/html/htmlview.h:43` | untagged neutral name |
+| 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:51` | untagged neutral name |
+| 1 | `Get_Unknown138` | `app/client/html/htmlview.h:52` | untagged neutral name |
+| 1 | `x1` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `y1` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `x2` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `y2` | `app/client/html/htmlview.h:56` | neutral: parameter of x7777C0 |
+| 1 | `x1` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `y1` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `x2` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `y2` | `app/client/html/htmlview.h:58` | neutral: parameter of x777EC0 |
+| 1 | `Unknown138` | `app/client/html/htmlview.h:71` | untagged neutral name |
+| 1 | `Unknown13C` | `app/client/html/htmlview.h:72` | untagged neutral name |
 | 1 | `ret` | `app/client/html/image/gifload.cpp:19` | reconstructed decoder word accumulator; zero initialization preserves retail BSS ordering |
 | 1 | `Unknown124` | `app/client/html/image/gifload.cpp:530` | untagged neutral name |
 | 1 | `Unknown128` | `app/client/html/image/gifload.cpp:531` | untagged neutral name |
@@ -14488,9 +14487,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/shared/auxdata/aux_roots_send.h:21` | neutral: parameter of HullPreviewAuxDataClass::HullPreviewAuxDataClass |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_roots_send.h:22` | untagged neutral name |
 | 1 | `aux_roots_ship.h` | `app/shared/auxdata/aux_roots_ship.h:12` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `Unknown2390` | `app/shared/auxdata/aux_roots_ship.h:166` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2394` | `app/shared/auxdata/aux_roots_ship.h:167` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2398` | `app/shared/auxdata/aux_roots_ship.h:168` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2390` | `app/shared/auxdata/aux_roots_ship.h:173` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2394` | `app/shared/auxdata/aux_roots_ship.h:174` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2398` | `app/shared/auxdata/aux_roots_ship.h:175` | neutral (D10): a member, not a field of the tree |
 | 1 | `aux_roots_skill.h` | `app/shared/auxdata/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_types.h` | `app/shared/auxdata/aux_roots_types.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `Unknown_Hex_String` | `app/shared/auxdata/aux_roots_types.h:30` | untagged neutral name |
@@ -15981,17 +15980,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown18` | `app/wwudp/cordcon.cpp:159` | untagged neutral name |
 | 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:164` | untagged neutral name |
-| 1 | `MODE_2` | `app/wwudp/cordcon.h:148` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
-| 1 | `Unknown28` | `app/wwudp/cordcon.h:202` | neutral: only cleared and freed |
-| 1 | `unknown0c` | `app/wwudp/cordcon.h:223` | untagged neutral name |
-| 1 | `idle` | `app/wwudp/cordcon.h:273` | neutral: after openc / read |
-| 1 | `closec` | `app/wwudp/cordcon.h:275` | after openc |
-| 1 | `Unknown_850200` | `app/wwudp/cordcon.h:278` | neutral |
-| 1 | `Unknown0C` | `app/wwudp/cordcon.h:283` | untagged neutral name |
-| 1 | `Unknown14` | `app/wwudp/cordcon.h:285` | untagged neutral name |
-| 1 | `Unknown18` | `app/wwudp/cordcon.h:286` | untagged neutral name |
-| 1 | `Unknown1C` | `app/wwudp/cordcon.h:287` | untagged neutral name |
-| 1 | `Unknown98` | `app/wwudp/cordcon.h:308` | untagged neutral name |
+| 1 | `MODE_2` | `app/wwudp/cordcon.h:150` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
+| 1 | `Unknown28` | `app/wwudp/cordcon.h:204` | neutral: only cleared and freed |
+| 1 | `unknown0c` | `app/wwudp/cordcon.h:225` | untagged neutral name |
+| 1 | `idle` | `app/wwudp/cordcon.h:275` | neutral: after openc / read |
+| 1 | `closec` | `app/wwudp/cordcon.h:277` | after openc |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.h:280` | neutral |
+| 1 | `Unknown0C` | `app/wwudp/cordcon.h:285` | untagged neutral name |
+| 1 | `Unknown14` | `app/wwudp/cordcon.h:287` | untagged neutral name |
+| 1 | `Unknown18` | `app/wwudp/cordcon.h:288` | untagged neutral name |
+| 1 | `Unknown1C` | `app/wwudp/cordcon.h:289` | untagged neutral name |
+| 1 | `Unknown98` | `app/wwudp/cordcon.h:310` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordmgr.cpp:37` | untagged neutral name |
 | 1 | `Unknown04` | `app/wwudp/cordmgr.cpp:59` | untagged neutral name |
 | 1 | `Unknown08` | `app/wwudp/cordmgr.cpp:140` | untagged neutral name |
@@ -16009,11 +16008,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/wwudp/cordmgr.h:161` | neutral: parameter of Process_ACK2_Packet |
 | 1 | `unknown` | `app/wwudp/cordmgr.h:172` | neutral: parameter of Process_Go_Away_Packet |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:114` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:134` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:273` | builder |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:372` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:373` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:376` | builder |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:408` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:409` | builder |
+| 2 | `for` | `app/audio/ambientsoundmanager.cpp:429` | builder |
 | 2 | `for` | `app/audio/ambientsoundmanager.cpp:454` | builder |
 | 2 | `sound` | `app/audio/ambientsoundmanager.cpp:455` | builder |
 | 2 | `ambientsoundmanager.h` | `app/audio/ambientsoundmanager.h:5` | ambientsoundmanager.cpp is the client's; header name assumed |
@@ -16032,20 +16034,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MinDelay` | `app/audio/ambientsoundmanager.h:61` | as RandomSoundsStruct's |
 | 2 | `MaxDelay` | `app/audio/ambientsoundmanager.h:62` | as RandomSoundsStruct's |
 | 2 | `NextTime` | `app/audio/ambientsoundmanager.h:63` | as RandomSoundsStruct's |
-| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:70` | what it does |
-| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:71` | what it does |
-| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:72` | what it does |
-| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:73` | what it does |
-| 2 | `time` | `app/audio/ambientsoundmanager.h:75` | builder: parameter of Update |
-| 2 | `tm` | `app/audio/ambientsoundmanager.h:75` | builder: parameter of Update |
-| 2 | `Update` | `app/audio/ambientsoundmanager.h:76` | what it does |
-| 2 | `Update_Playing_Sounds` | `app/audio/ambientsoundmanager.h:77` | what it does |
-| 2 | `Set_Pending_Channel` | `app/audio/ambientsoundmanager.h:78` | what it does |
-| 2 | `Stop_Sounds` | `app/audio/ambientsoundmanager.h:79` | what it does |
-| 2 | `RandomSounds` | `app/audio/ambientsoundmanager.h:83` | builder |
-| 2 | `LoopingSounds3D` | `app/audio/ambientsoundmanager.h:84` | as LoopingSounds, attached to a model |
-| 2 | `RandomSounds3D` | `app/audio/ambientsoundmanager.h:85` | as RandomSounds, attached to a model |
-| 2 | `ChannelPending` | `app/audio/ambientsoundmanager.h:88` | what it does |
+| 2 | `RandomSoundsType` | `app/audio/ambientsoundmanager.h:66` | builder: RandomSounds and its iterators |
+| 2 | `RandomSounds3DType` | `app/audio/ambientsoundmanager.h:67` | builder: RandomSounds3D and its iterators |
+| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:73` | what it does |
+| 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:74` | what it does |
+| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:75` | what it does |
+| 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:76` | what it does |
+| 2 | `time` | `app/audio/ambientsoundmanager.h:78` | builder: parameter of Update |
+| 2 | `tm` | `app/audio/ambientsoundmanager.h:78` | builder: parameter of Update |
+| 2 | `Update` | `app/audio/ambientsoundmanager.h:79` | what it does |
+| 2 | `Update_Playing_Sounds` | `app/audio/ambientsoundmanager.h:80` | what it does |
+| 2 | `Set_Pending_Channel` | `app/audio/ambientsoundmanager.h:81` | what it does |
+| 2 | `Stop_Sounds` | `app/audio/ambientsoundmanager.h:82` | what it does |
+| 2 | `RandomSounds` | `app/audio/ambientsoundmanager.h:86` | builder |
+| 2 | `LoopingSounds3D` | `app/audio/ambientsoundmanager.h:87` | as LoopingSounds, attached to a model |
+| 2 | `RandomSounds3D` | `app/audio/ambientsoundmanager.h:88` | builder: as RandomSounds, attached to a model |
+| 2 | `ChannelPending` | `app/audio/ambientsoundmanager.h:91` | what it does |
 | 2 | `bridgesounds.h` | `app/audio/bridgesounds.h:5` | bridgesounds.cpp is the client's; header name assumed |
 | 2 | `BridgeSoundManagerClass` | `app/audio/bridgesounds.h:12` | d24: class-from-file (D24) for audio/bridgesounds.cpp (P-L18-2) |
 | 2 | `Play_Sounds` | `app/audio/bridgesounds.h:18` | function name assumed |
@@ -16922,6 +16926,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bone` | `app/client/client_lego_impl.cpp:717` | builder |
 | 2 | `child_object` | `app/client/client_lego_impl.cpp:720` | builder |
 | 2 | `bone_index` | `app/client/client_lego_impl.cpp:748` | builder |
+| 2 | `it` | `app/client/client_lego_impl.cpp:824` | builder: entry for the given bone |
 | 2 | `client_lego_impl.h` | `app/client/client_lego_impl.h:21` | d24: header name assumed from the client's client_lego_impl.cpp |
 | 2 | `Get_Scale` | `app/client/client_lego_impl.h:45` | what it returns |
 | 2 | `Set_Scale` | `app/client/client_lego_impl.h:46` | what it does |
@@ -16956,9 +16961,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bone_name` | `app/client/client_lego_impl.h:146` | builder: parameter of LegoKnobClass |
 | 2 | `bone_index` | `app/client/client_lego_impl.h:146` | builder: parameter of LegoKnobClass |
 | 2 | `Get_Bone_Index` | `app/client/client_lego_impl.h:149` | builder: what it returns |
-| 2 | `asset_id` | `app/client/client_lego_impl.h:159` | builder: parameter of LegoBoneMapClass |
-| 2 | `bone_name` | `app/client/client_lego_impl.h:161` | builder: parameter of x72DDA0 |
-| 2 | `Radius` | `app/client/client_lego_impl.h:164` | what it holds |
+| 2 | `KnobMapType` | `app/client/client_lego_impl.h:159` | builder: Knobs and the iterator in Find_Knob |
+| 2 | `asset_id` | `app/client/client_lego_impl.h:161` | builder: parameter of LegoBoneMapClass |
+| 2 | `bone_name` | `app/client/client_lego_impl.h:163` | builder: parameter of x72DDA0 |
+| 2 | `Radius` | `app/client/client_lego_impl.h:166` | what it holds |
 | 2 | `legos` | `app/client/client_lego_root.cpp:70` | builder: holds detached legos |
 | 2 | `attachment` | `app/client/client_lego_root.cpp:109` | builder |
 | 2 | `old_id` | `app/client/client_lego_root.cpp:132` | builder |
@@ -16972,6 +16978,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
+| 2 | `DAMAGE_POOL_SPOT` | `app/client/co.cpp:23` | builder: DamageSpot at index 0 in 0x6FD310 |
+| 2 | `DAMAGE_POOL_LINE` | `app/client/co.cpp:24` | builder: DamageLine at index 1 |
+| 2 | `DAMAGE_POOL_BLOTCH` | `app/client/co.cpp:25` | builder: DamageBlotch at index 2 |
+| 2 | `DamagePoolSizes` | `app/client/co.cpp:33` | builder; was Unknown_B93ACC: the three sizes at 0xB93ACC |
 | 2 | `Attach_To_Bone` | `app/client/co.cpp:208` | builder: hangs the object on the model's named bone |
 | 2 | `model` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
 | 2 | `object` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
@@ -17006,8 +17016,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/co.cpp:1622` | builder |
 | 2 | `aux` | `app/client/co.cpp:1683` | builder: a light's aux root (CREATE type 8) |
 | 2 | `light` | `app/client/co.cpp:1684` | builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart) |
-| 2 | `co.cpp` | `app/client/co.cpp:1732` | builder: the FAIL_IF's name |
 | 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
+| 2 | `spot_changed` | `app/client/co.cpp:1797` | builder: one flag per decal slot |
+| 2 | `line_changed` | `app/client/co.cpp:1798` | builder: one flag per decal slot |
+| 2 | `blotch_changed` | `app/client/co.cpp:1799` | builder: one flag per decal slot |
 | 2 | `arrays` | `app/client/co.cpp:1800` | builder |
 | 2 | `for` | `app/client/co.cpp:1807` | builder |
 | 2 | `for` | `app/client/co.cpp:1817` | builder |
@@ -17019,6 +17031,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `points` | `app/client/co.cpp:2148` | builder: parameter of points |
 | 2 | `max` | `app/client/co.cpp:2150` | builder: the maximum hit points field |
 | 2 | `max` | `app/client/co.cpp:2150` | builder: parameter of max |
+| 2 | `quadrant` | `app/client/co.cpp:2157` | builder: damage fraction in each quadrant |
+| 2 | `i` | `app/client/co.cpp:2163` | builder: quadrant |
+| 2 | `i` | `app/client/co.cpp:2167` | builder: quadrant |
+| 2 | `level` | `app/client/co.cpp:2173` | builder: damage level in each quadrant |
+| 2 | `i` | `app/client/co.cpp:2174` | builder: quadrant |
+| 2 | `j` | `app/client/co.cpp:2202` | builder: quadrant |
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: the four quadrants' damage levels |
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: parameter of levels |
 | 2 | `for` | `app/client/co.cpp:2217` | builder |
@@ -18953,6 +18971,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Colorref` | `app/client/html/htmlview.cpp:463` | builder |
 | 2 | `str` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
 | 2 | `endp` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
+| 2 | `rowcells` | `app/client/html/htmlview.cpp:477` | builder: the blocks in one table row |
 | 2 | `tableattrs` | `app/client/html/htmlview.cpp:480` | builder |
 | 2 | `rowattrs` | `app/client/html/htmlview.cpp:481` | builder |
 | 2 | `end` | `app/client/html/htmlview.cpp:555` | builder |
@@ -18990,32 +19009,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Data` | `app/client/html/htmlview.h:16` | Add_Data appends to it and keeps it NUL-terminated |
 | 2 | `Name` | `app/client/html/htmlview.h:17` | 0x770860 compares it with its first argument |
 | 2 | `HtmlLinkStruct` | `app/client/html/htmlview.h:19` | builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data |
-| 2 | `Clear` | `app/client/html/htmlview.h:28` | Links and Blocks emptied (the blocks deleted) |
-| 2 | `Open` | `app/client/html/htmlview.h:29` | Clear, url kept, handed to the loader |
-| 2 | `Add_Data` | `app/client/html/htmlview.h:35` | appends to the link named name (made with mimetype if missing; 0x76E9D0 passes Get_Mime_Type's result); render: Layout and Render |
-| 2 | `Parse` | `app/client/html/htmlview.h:37` | lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>) |
-| 2 | `Render` | `app/client/html/htmlview.h:39` | draws every block clipped to the rectangle |
-| 2 | `Click` | `app/client/html/htmlview.h:42` | opens the 'Anchor.HREF' of the item under x, y |
-| 2 | `name` | `app/client/html/htmlview.h:44` | builder: parameter of x777420 |
-| 2 | `link` | `app/client/html/htmlview.h:44` | builder: parameter of x777420 |
-| 2 | `Find_Image` | `app/client/html/htmlview.h:45` | builder: 0x7774F0 |
-| 2 | `name` | `app/client/html/htmlview.h:45` | builder: parameter of Find_Image |
-| 2 | `image` | `app/client/html/htmlview.h:45` | builder: parameter of Find_Image |
-| 2 | `clipx` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `clipy` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `clipw` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `cliph` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `color` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `alpha` | `app/client/html/htmlview.h:51` | builder: parameter of x7777C0 |
-| 2 | `clipx` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `clipy` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `clipw` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `cliph` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `color` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `alpha` | `app/client/html/htmlview.h:53` | builder: parameter of x777EC0 |
-| 2 | `Surf` | `app/client/html/htmlview.h:56` | Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass) |
-| 2 | `Dirty` | `app/client/html/htmlview.h:61` | Update returns and clears it (a byte tested, not a bool) |
-| 2 | `Url` | `app/client/html/htmlview.h:62` | Open's strcpy; 259 bytes up to +0x130 |
+| 2 | `HitType` | `app/client/html/htmlview.h:25` | builder: values written through Hit_Test's type argument |
+| 2 | `HIT_NORMAL` | `app/client/html/htmlview.h:26` | builder: no link at the point (0x77736F and 0x7773B7) |
+| 2 | `HIT_LINK` | `app/client/html/htmlview.h:27` | builder: Anchor.HREF found (0x7773A3) |
+| 2 | `Clear` | `app/client/html/htmlview.h:33` | Links and Blocks emptied (the blocks deleted) |
+| 2 | `Open` | `app/client/html/htmlview.h:34` | Clear, url kept, handed to the loader |
+| 2 | `Add_Data` | `app/client/html/htmlview.h:40` | appends to the link named name (made with mimetype if missing; 0x76E9D0 passes Get_Mime_Type's result); render: Layout and Render |
+| 2 | `Parse` | `app/client/html/htmlview.h:42` | lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>) |
+| 2 | `Render` | `app/client/html/htmlview.h:44` | draws every block clipped to the rectangle |
+| 2 | `Click` | `app/client/html/htmlview.h:47` | opens the 'Anchor.HREF' of the item under x, y |
+| 2 | `name` | `app/client/html/htmlview.h:49` | builder: parameter of x777420 |
+| 2 | `link` | `app/client/html/htmlview.h:49` | builder: parameter of x777420 |
+| 2 | `Find_Image` | `app/client/html/htmlview.h:50` | builder: 0x7774F0 |
+| 2 | `name` | `app/client/html/htmlview.h:50` | builder: parameter of Find_Image |
+| 2 | `image` | `app/client/html/htmlview.h:50` | builder: parameter of Find_Image |
+| 2 | `clipx` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `clipy` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `clipw` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `cliph` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `color` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `alpha` | `app/client/html/htmlview.h:56` | builder: parameter of x7777C0 |
+| 2 | `clipx` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `clipy` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `clipw` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `cliph` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `color` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `alpha` | `app/client/html/htmlview.h:58` | builder: parameter of x777EC0 |
+| 2 | `Surf` | `app/client/html/htmlview.h:61` | Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass) |
+| 2 | `BlockList` | `app/client/html/htmlview.h:63` | builder: Blocks and Parse's rowcells |
+| 2 | `Dirty` | `app/client/html/htmlview.h:67` | Update returns and clears it (a byte tested, not a bool) |
+| 2 | `Url` | `app/client/html/htmlview.h:68` | Open's strcpy; 259 bytes up to +0x130 |
 | 2 | `Build_Colors` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
 | 2 | `image` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
 | 2 | `i` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
@@ -19064,22 +19087,33 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Loaded` | `app/client/html/image/image.h:50` | set by Open, cleared by Update |
 | 2 | `Path` | `app/client/html/image/image.h:51` | the directory sprintf puts before the url (size not settled: nothing after it) |
 | 2 | `Face` | `app/client/html/image/image.h:57` | compared with Get_Font's face |
+| 2 | `HtmlFontFlags` | `app/client/html/image/image.h:64` | builder: bits passed to Get_Font by Add_Text and Draw_Item |
+| 2 | `HTML_FONT_BOLD` | `app/client/html/image/image.h:65` | builder: lfWeight 700 |
+| 2 | `HTML_FONT_ITALIC` | `app/client/html/image/image.h:66` | builder: lfItalic |
+| 2 | `HTML_FONT_UNDERLINE` | `app/client/html/image/image.h:67` | builder: lfUnderline, set for Anchor.HREF in Draw_Item |
+| 2 | `HTML_FONT_STRIKEOUT` | `app/client/html/image/image.h:68` | builder: lfStrikeOut in 0x76EB70 |
 | 2 | `TagSet::Add_All` | `app/client/html/tagset.cpp:24` | builder |
 | 2 | `other` | `app/client/html/tagset.cpp:24` | builder: parameter of TagSet::Add_All |
+| 2 | `value` | `app/client/html/tagset.cpp:29` | builder: the current stack |
 | 2 | `TagSet::Set` | `app/client/html/tagset.cpp:35` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
 | 2 | `value` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
 | 2 | `length` | `app/client/html/tagset.cpp:35` | builder: parameter of TagSet::Set |
+| 2 | `list` | `app/client/html/tagset.cpp:47` | builder: new stack for key |
 | 2 | `TagSet::Get` | `app/client/html/tagset.cpp:52` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:52` | builder: parameter of TagSet::Get |
+| 2 | `list` | `app/client/html/tagset.cpp:57` | builder: stack for key |
 | 2 | `TagSet::Push` | `app/client/html/tagset.cpp:66` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
 | 2 | `value` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
 | 2 | `length` | `app/client/html/tagset.cpp:66` | builder: parameter of TagSet::Push |
+| 2 | `list` | `app/client/html/tagset.cpp:77` | builder: stack for key |
+| 2 | `empty` | `app/client/html/tagset.cpp:79` | builder: initial stack for a new key |
 | 2 | `TagSet::Pop` | `app/client/html/tagset.cpp:86` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
 | 2 | `value` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
 | 2 | `length` | `app/client/html/tagset.cpp:86` | builder: parameter of TagSet::Pop |
+| 2 | `list` | `app/client/html/tagset.cpp:99` | builder: stack for key |
 | 2 | `TagSet::Remove` | `app/client/html/tagset.cpp:123` | builder |
 | 2 | `key` | `app/client/html/tagset.cpp:123` | builder: parameter of TagSet::Remove |
 | 2 | `tagset.h` | `app/client/html/tagset.h:2` | d24: TagSet's (thunk probable), the last of client\html in retail's object order, after htmlview (D289); was unknown_htmlattrib |
@@ -19089,6 +19123,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get` | `app/client/html/tagset.h:20` | the top of the key's stack, or NULL |
 | 2 | `Push` | `app/client/html/tagset.h:21` | value added on top of the key's stack |
 | 2 | `Pop` | `app/client/html/tagset.h:22` | removes the top (or the topmost equal to value) |
+| 2 | `ValueList` | `app/client/html/tagset.h:27` | builder: the stack of values for each tag |
 | 2 | `HtmlBlockClass::HtmlBlockClass` | `app/client/html/unknown_htmlblock.cpp:7` | builder |
 | 2 | `owner` | `app/client/html/unknown_htmlblock.cpp:7` | builder: parameter of HtmlBlockClass::HtmlBlockClass |
 | 2 | `width` | `app/client/html/unknown_htmlblock.cpp:7` | builder: parameter of HtmlBlockClass::HtmlBlockClass |
@@ -27498,14 +27533,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/aux_item.h:64` | builder: parameter of DeltaEquipItemClass::DeltaEquipItemClass |
 | 2 | `DeltaLegoClass::DeltaLegoClass` | `app/shared/auxdata/aux_lego.h:23` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
 | 2 | `name` | `app/shared/auxdata/aux_lego.h:23` | builder: parameter of DeltaLegoClass::DeltaLegoClass |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:28` | builder: parameter of ItemSubcategoryData |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:49` | builder: parameter of ItemCategoryData |
-| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:66` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
-| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:70` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:70` | builder: parameter of DeltaPrimaryCategoryClass |
-| 2 | `name` | `app/shared/auxdata/aux_manu.h:81` | builder: parameter of KnownFormulaData |
-| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:93` | builder: parameter of ManufacturingLabAuxData |
-| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:145` | builder: parameter of ManufacturingLabAuxData::ManufacturingLabAuxData |
+| 2 | `NUM_MFG_CATEGORY_CHILDREN` | `app/shared/auxdata/aux_manu.h:23` | builder: Categories and Subcategories each have five entries |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:30` | builder: parameter of ItemSubcategoryData |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:51` | builder: parameter of ItemCategoryData |
+| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:68` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
+| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:72` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:72` | builder: parameter of DeltaPrimaryCategoryClass |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:83` | builder: parameter of KnownFormulaData |
+| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:95` | builder: parameter of ManufacturingLabAuxData |
+| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:147` | builder: parameter of ManufacturingLabAuxData::ManufacturingLabAuxData |
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:24` | builder: parameter of DeltaMissionStage::DeltaMissionStage |
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:35` | builder: parameter of DeltaMission::DeltaMission |
 | 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/shared/auxdata/aux_player.h:29` | d24: the class's (its declaration's tag) |
@@ -27550,13 +27586,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/aux_roots_mission.h:33` | builder: parameter of DeltaMission |
 | 2 | `HullPreviewAuxDataClass::HullPreviewAuxDataClass` | `app/shared/auxdata/aux_roots_send.h:21` | d24: the class's (its declaration's tag) |
 | 2 | `name` | `app/shared/auxdata/aux_roots_ship.h:50` | builder: parameter of DeltaStatsContainer |
-| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:114` | builder: parameter of ShipAuxDataClass |
-| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:115` | builder |
-| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:115` | builder: parameter of Add_Child |
-| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:116` | builder |
-| 2 | `narrow` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: parameter of Add_Child |
-| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: parameter of Add_Child |
-| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:188` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
+| 2 | `NUM_DAMAGE_QUADRANTS` | `app/shared/auxdata/aux_roots_ship.h:115` | builder: VisibleQuadrantDamagePercent in Ship and Hulk |
+| 2 | `NUM_DAMAGE_SPOTS` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: DamageSpot and the first decal pool |
+| 2 | `NUM_DAMAGE_LINES` | `app/shared/auxdata/aux_roots_ship.h:117` | builder: DamageLine and the second pool |
+| 2 | `NUM_DAMAGE_BLOTCHES` | `app/shared/auxdata/aux_roots_ship.h:118` | builder: DamageBlotch and the third pool |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:121` | builder: parameter of ShipAuxDataClass |
+| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:122` | builder |
+| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:122` | builder: parameter of Add_Child |
+| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:123` | builder |
+| 2 | `narrow` | `app/shared/auxdata/aux_roots_ship.h:123` | builder: parameter of Add_Child |
+| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:123` | builder: parameter of Add_Child |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:195` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:72` | builder: the pairs' type-name overload |
@@ -27568,8 +27608,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaShakeContainer::DeltaShakeContainer` | `app/shared/auxdata/aux_shake.h:36` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
 | 2 | `name` | `app/shared/auxdata/aux_shake.h:36` | builder: parameter of DeltaShakeContainer::DeltaShakeContainer |
 | 2 | `DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:21` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
-| 2 | `DeltaShipInvClass::DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:40` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/shared/auxdata/aux_shipinv.h:40` | builder: parameter of DeltaShipInvClass::DeltaShipInvClass |
+| 2 | `NUM_CARGO_SLOTS` | `app/shared/auxdata/aux_shipinv.h:26` | builder: Cargo in Ship.Inventory and Hulk |
+| 2 | `NUM_EQUIPMENT_SLOTS` | `app/shared/auxdata/aux_shipinv.h:27` | builder: Equipped in both, also Ammo, Mounts and MountBoneNames |
+| 2 | `DeltaShipInvClass::DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:45` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_shipinv.h:45` | builder: parameter of DeltaShipInvClass::DeltaShipInvClass |
 | 2 | `name` | `app/shared/auxdata/aux_skill.h:24` | builder: parameter of DeltaSkill::DeltaSkill |
 | 2 | `name` | `app/shared/auxdata/aux_skill.h:45` | builder: parameter of DeltaSkillAbility::DeltaSkillAbility |
 | 2 | `DeltaRPGContainer::DeltaRPGContainer` | `app/shared/auxdata/aux_skill.h:66` | net7: the class's (its declaration's tag) |
@@ -28219,7 +28261,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/definition_auto_ptr.h:58` | builder: parameter of Set |
 | 2 | `DefinitionRefCount` | `app/shared/definition_manager.h:31` | builder: from the client's 'drc->RefCount' |
 | 2 | `Definition` | `app/shared/definition_manager.h:35` | what it holds |
-| 2 | `name` | `app/shared/definition_manager.h:49` | builder: parameter of Create_Definition |
+| 2 | `DefinitionIterator` | `app/shared/definition_manager.h:46` | builder: the iterator passed to Remove_Definition |
+| 2 | `name` | `app/shared/definition_manager.h:50` | builder: parameter of Create_Definition |
 | 2 | `Delete_Definition` | `app/shared/definition_manager.h:103` | what it does |
 | 2 | `definition` | `app/shared/definition_manager.h:103` | builder: parameter of Delete_Definition |
 | 2 | `DefinitionManagerClass` | `app/shared/definition_manager.h:107` | builder |
@@ -28280,40 +28323,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/shared/enbassetmgr.cpp:644` | builder: parameter of ENBAssetManager::Remove_Textures |
 | 2 | `count` | `app/shared/enbassetmgr.cpp:692` | builder |
 | 2 | `proto` | `app/shared/enbassetmgr.cpp:694` | builder |
-| 2 | `name` | `app/shared/enbassetmgr.h:25` | builder: parameter of Create_Render_Obj |
-| 2 | `scale` | `app/shared/enbassetmgr.h:25` | builder: parameter of Create_Render_Obj |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:25` | builder: parameter of Create_Render_Obj |
-| 2 | `vmat` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
-| 2 | `color` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
-| 2 | `count` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
-| 2 | `texture` | `app/shared/enbassetmgr.h:34` | builder: parameter of Recolor_Texture_One_Time |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:34` | builder: parameter of Recolor_Texture_One_Time |
-| 2 | `Get_Texture` | `app/shared/enbassetmgr.h:35` | builder: what it does; the thunk order misses with this signature (Recolor_Texture / Get_Texture, with and without mip): the name or the last parameter is not the client's |
-| 2 | `name` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
-| 2 | `mip` | `app/shared/enbassetmgr.h:35` | builder: parameter of Get_Texture |
-| 2 | `name` | `app/shared/enbassetmgr.h:36` | builder: parameter of NULL |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:36` | builder: parameter of NULL |
-| 2 | `Recolor_Texture` | `app/shared/enbassetmgr.h:37` | builder; was Unknown_48CAF0: EA's WW3DAssetManager member with this job; the thunk order: in the slot's wide window only |
-| 2 | `texture` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Texture |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Texture |
-| 2 | `robj` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_Mesh |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_Mesh |
-| 2 | `robj` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_HLOD |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_HLOD |
-| 2 | `robj` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_ParticleEmitter |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_ParticleEmitter |
-| 2 | `robj` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Sphere |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Sphere |
-| 2 | `robj` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Ring |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Ring |
-| 2 | `robj` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:43` | builder: parameter of Recolor_Asset |
-| 2 | `textures` | `app/shared/enbassetmgr.h:44` | builder: parameter of public: |
-| 2 | `count` | `app/shared/enbassetmgr.h:44` | builder: parameter of public: |
-| 2 | `AssetManager` | `app/shared/enbassetmgr.h:46` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
+| 2 | `name` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
+| 2 | `scale` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
+| 2 | `vmat` | `app/shared/enbassetmgr.h:31` | builder: parameter of Recolor_Vertex_Material |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:31` | builder: parameter of Recolor_Vertex_Material |
+| 2 | `color` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertices |
+| 2 | `count` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertices |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertices |
+| 2 | `texture` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Texture_One_Time |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Texture_One_Time |
+| 2 | `Get_Texture` | `app/shared/enbassetmgr.h:34` | builder: what it does; the thunk order misses with this signature (Recolor_Texture / Get_Texture, with and without mip): the name or the last parameter is not the client's |
+| 2 | `name` | `app/shared/enbassetmgr.h:34` | builder: parameter of Get_Texture |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:34` | builder: parameter of Get_Texture |
+| 2 | `mip` | `app/shared/enbassetmgr.h:34` | builder: parameter of Get_Texture |
+| 2 | `name` | `app/shared/enbassetmgr.h:35` | builder: parameter of NULL |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:35` | builder: parameter of NULL |
+| 2 | `Recolor_Texture` | `app/shared/enbassetmgr.h:36` | builder; was Unknown_48CAF0: EA's WW3DAssetManager member with this job; the thunk order: in the slot's wide window only |
+| 2 | `texture` | `app/shared/enbassetmgr.h:36` | builder: parameter of Recolor_Texture |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:36` | builder: parameter of Recolor_Texture |
+| 2 | `robj` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Mesh |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:37` | builder: parameter of Recolor_Mesh |
+| 2 | `robj` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_HLOD |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:38` | builder: parameter of Recolor_HLOD |
+| 2 | `robj` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_ParticleEmitter |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:39` | builder: parameter of Recolor_ParticleEmitter |
+| 2 | `robj` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_Sphere |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:40` | builder: parameter of Recolor_Sphere |
+| 2 | `robj` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Ring |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:41` | builder: parameter of Recolor_Ring |
+| 2 | `robj` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Asset |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.h:42` | builder: parameter of Recolor_Asset |
+| 2 | `textures` | `app/shared/enbassetmgr.h:43` | builder: parameter of public: |
+| 2 | `count` | `app/shared/enbassetmgr.h:43` | builder: parameter of public: |
+| 2 | `AssetManager` | `app/shared/enbassetmgr.h:45` | builder: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `Subjects` | `app/shared/event.cpp:9` | builder |
 | 2 | `Listeners` | `app/shared/event.cpp:14` | builder |
 | 2 | `EventListenerClass::EventListenerClass` | `app/shared/event.cpp:22` | builder |
@@ -28392,14 +28435,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `prefix` | `app/shared/expr/expr_math_parser_factory.cpp:34` | builder: the prefix operators, one group at level 0 |
 | 2 | `expr_math_parser_factory.h` | `app/shared/expr/expr_math_parser_factory.h:14` | d24: header name assumed from the client's expr_math_parser_factory.cpp |
 | 2 | `Add_Operators` | `app/shared/expr/expr_math_parser_factory.h:28` | builder: 'parser' from the assert |
+| 2 | `it` | `app/shared/expr/expr_math_parser_impl.cpp:41` | builder: group at this precedence level |
+| 2 | `list` | `app/shared/expr/expr_math_parser_impl.cpp:43` | builder: operators in this group |
+| 2 | `op` | `app/shared/expr/expr_math_parser_impl.cpp:44` | builder: position of similar |
 | 2 | `tree` | `app/shared/expr/expr_math_parser_impl.cpp:96` | builder: the parenthesised subtree |
+| 2 | `ops` | `app/shared/expr/expr_math_parser_impl.cpp:180` | builder: operators at this level |
 | 2 | `expr_math_parser_impl.h` | `app/shared/expr/expr_math_parser_impl.h:17` | d24: header name assumed from the client's expr_math_parser_impl.cpp |
 | 2 | `GroupType` | `app/shared/expr/expr_math_parser_impl.h:28` | builder: the values of OperatorGroupStruct::Type; the enum is ours |
 | 2 | `GROUP_PREFIX` | `app/shared/expr/expr_math_parser_impl.h:30` | builder: Parse_Level (0x4D10E0) hands the level to Parse_Unary |
 | 2 | `GROUP_BINARY` | `app/shared/expr/expr_math_parser_impl.h:31` | builder: to Parse_Binary; the factory (0x4D0560) adds no other value |
-| 2 | `Type` | `app/shared/expr/expr_math_parser_impl.h:36` | builder: a GroupType |
-| 2 | `Ops` | `app/shared/expr/expr_math_parser_impl.h:37` | builder: from the argument 'ops' |
-| 2 | `Peek` | `app/shared/expr/expr_math_parser_impl.h:51` | builder: skips type-0 tokens |
+| 2 | `OperatorVector` | `app/shared/expr/expr_math_parser_impl.h:34` | builder: operators at one precedence level (0x4D0DF0, 0x4D19E0) |
+| 2 | `Type` | `app/shared/expr/expr_math_parser_impl.h:38` | builder: a GroupType |
+| 2 | `Ops` | `app/shared/expr/expr_math_parser_impl.h:39` | builder: from the argument 'ops' |
+| 2 | `OperatorGroupVector` | `app/shared/expr/expr_math_parser_impl.h:42` | builder: the groups walked by 0x4D0DF0 |
+| 2 | `Peek` | `app/shared/expr/expr_math_parser_impl.h:55` | builder: skips type-0 tokens |
+| 2 | `m_groups` | `app/shared/expr/expr_math_parser_impl.h:57` | builder: the operator groups in precedence order |
 | 2 | `expr_math_tree.h` | `app/shared/expr/expr_math_tree.h:17` | d24: header name assumed from the client's expr_math_tree.cpp |
 | 2 | `fp_ita.h` | `app/shared/fp_ita.h:15` | d24: the header of fp_ita.cpp |
 | 2 | `delta` | `app/shared/fp_tt.cpp:60` | builder: displacement from current position to target |
@@ -30586,104 +30636,104 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `missing` | `app/wwudp/cordcon.cpp:2161` | builder: a resend request's sequence number |
 | 2 | `at` | `app/wwudp/cordcon.cpp:2179` | builder: the write position after the header |
 | 2 | `cordcon.h` | `app/wwudp/cordcon.h:41` | d24: header name assumed from the client's cordcon.cpp |
-| 2 | `CORD_FRAGMENT_SIZE` | `app/wwudp/cordcon.h:54` | the fragment size in write 0x850C70 / examinePacket |
-| 2 | `CordHeader` | `app/wwudp/cordcon.h:59` | what it is (the client has no name) |
-| 2 | `Type` | `app/wwudp/cordcon.h:61` | 4 from the server, 5 from the client |
-| 2 | `Session` | `app/wwudp/cordcon.h:62` | the session id |
-| 2 | `Counter` | `app/wwudp/cordcon.h:63` | the sender's datagram counter |
-| 2 | `CRC` | `app/wwudp/cordcon.h:64` | CRC-32 of the datagram with this field 0 |
-| 2 | `Flags` | `app/wwudp/cordcon.h:65` | FLAGS |
-| 2 | `FLAGS` | `app/wwudp/cordcon.h:66` | what it is (the client has no name) |
-| 2 | `FLAG_ACKS` | `app/wwudp/cordcon.h:68` | an ack list follows |
-| 2 | `FLAG_CLOSING` | `app/wwudp/cordcon.h:69` | the sender is closing |
-| 2 | `CORD_PACKET_TYPE` | `app/wwudp/cordcon.h:76` | what it is (the client has no name) |
-| 2 | `CORD_FROM_SERVER` | `app/wwudp/cordcon.h:82` | a connection's datagram from the server (Process_CORD_Packet) |
-| 2 | `CORD_FROM_CLIENT` | `app/wwudp/cordcon.h:83` | a connection's datagram from the client (Process_CORD_Packet) |
-| 2 | `CordGoAwayPacket` | `app/wwudp/cordcon.h:90` | what it is |
-| 2 | `Type` | `app/wwudp/cordcon.h:92` | CORD_GO_AWAY |
-| 2 | `Ip` | `app/wwudp/cordcon.h:93` | the address it is about |
-| 2 | `Port` | `app/wwudp/cordcon.h:94` | the port it is about |
-| 2 | `Answers` | `app/wwudp/cordcon.h:95` | the packet type it answers |
-| 2 | `Session` | `app/wwudp/cordcon.h:96` | the session it is about |
-| 2 | `CORD_MAX_PACKET` | `app/wwudp/cordcon.h:100` | pumpInternal's datagram limit (examinePacket: < 0x1F5) |
-| 2 | `FLAGS` | `app/wwudp/cordcon.h:112` | what it is (the client has no name) |
-| 2 | `FRAGMENTED` | `app/wwudp/cordcon.h:114` | one of several 200-byte records |
-| 2 | `FIRST` | `app/wwudp/cordcon.h:115` | the channel's first message (the receiver starts its sequence there) |
-| 2 | `Length` | `app/wwudp/cordcon.h:120` | +0x0C this record's bytes (a fragment's) |
-| 2 | `TotalLength` | `app/wwudp/cordcon.h:121` | +0x10 the whole message's |
-| 2 | `Priority` | `app/wwudp/cordcon.h:122` | +0x14 |
-| 2 | `Seq` | `app/wwudp/cordcon.h:123` | +0x18 |
-| 2 | `Data` | `app/wwudp/cordcon.h:124` | +0x1C |
-| 2 | `Fragments` | `app/wwudp/cordcon.h:125` | +0x20 received: one flag per fragment |
-| 2 | `Time` | `app/wwudp/cordcon.h:126` | +0x24 received: when complete (0 = not yet) |
-| 2 | `MODE` | `app/wwudp/cordcon.h:144` | what it is (the client has no name) |
-| 2 | `MODE_UNUSED` | `app/wwudp/cordcon.h:146` | a free channel |
-| 2 | `MODE_UNRELIABLE` | `app/wwudp/cordcon.h:147` | never resent; pumpInternal drops it after 6 round trips |
-| 2 | `MODE_RELIABLE_ORDERED` | `app/wwudp/cordcon.h:149` | resent until acked, delivered in sequence |
-| 2 | `MODE_SEQUENCED` | `app/wwudp/cordcon.h:150` | older ones dropped |
-| 2 | `MODE_CONTROL` | `app/wwudp/cordcon.h:151` | channel 0: the empty message carrying acks, the keep-alive, "CLOSE" |
-| 2 | `Mode` | `app/wwudp/cordcon.h:154` | +0x00 MODE |
-| 2 | `LastWrite` | `app/wwudp/cordcon.h:155` | +0x04 |
-| 2 | `NextSeq` | `app/wwudp/cordcon.h:156` | +0x08 the next sequence number to send |
-| 2 | `Priority` | `app/wwudp/cordcon.h:157` | +0x0C |
-| 2 | `Queue` | `app/wwudp/cordcon.h:158` | +0x10 written, not sent |
-| 2 | `Sent` | `app/wwudp/cordcon.h:159` | +0x20 sent, waiting for an ack |
-| 2 | `Delivered` | `app/wwudp/cordcon.h:161` | +0x34 mode 3: the next sequence number read() delivers |
-| 2 | `Expected` | `app/wwudp/cordcon.h:162` | +0x38 mode 3: the first sequence number not received in order |
-| 2 | `NextSequenced` | `app/wwudp/cordcon.h:163` | +0x3C mode 4: older ones are dropped |
-| 2 | `ToAck` | `app/wwudp/cordcon.h:166` | +0x58 |
-| 2 | `Index` | `app/wwudp/cordcon.h:168` | +0x70 |
-| 2 | `CordStatsClass` | `app/wwudp/cordcon.h:177` | describes what it holds (the client's name not found) |
-| 2 | `Window` | `app/wwudp/cordcon.h:193` | +0x00 200 at first |
-| 2 | `PeerWindow` | `app/wwudp/cordcon.h:194` | +0x04 0xFFFFFFF |
-| 2 | `Threshold` | `app/wwudp/cordcon.h:195` | +0x08 0x7FFFFFFF: slow start below it |
-| 2 | `MaxWindow` | `app/wwudp/cordcon.h:196` | +0x0C the constructor's argument |
-| 2 | `RateLimit` | `app/wwudp/cordcon.h:198` | +0x14 bytes per second (0xFFFFFFF) |
-| 2 | `RoundStart` | `app/wwudp/cordcon.h:199` | +0x18 |
-| 2 | `Round` | `app/wwudp/cordcon.h:200` | +0x20 |
-| 2 | `RoundTrip` | `app/wwudp/cordcon.h:201` | +0x24 ms, 300 at first |
-| 2 | `LastPeak` | `app/wwudp/cordcon.h:203` | +0x34 the last round's BytesInFlight peak |
-| 2 | `Peak` | `app/wwudp/cordcon.h:204` | +0x38 |
-| 2 | `LastSecondBytes` | `app/wwudp/cordcon.h:206` | +0x44 |
-| 2 | `SecondBytes` | `app/wwudp/cordcon.h:207` | +0x48 bytes sent this second |
-| 2 | `ACK_KIND` | `app/wwudp/cordcon.h:216` | what it is (the client has no name) |
-| 2 | `ACK` | `app/wwudp/cordcon.h:218` | that sequence number arrived |
-| 2 | `RESEND` | `app/wwudp/cordcon.h:219` | send that sequence number again |
-| 2 | `ACK_THROUGH` | `app/wwudp/cordcon.h:220` | everything up to that sequence number arrived |
-| 2 | `data` | `app/wwudp/cordcon.h:234` | builder: parameter of public: |
-| 2 | `datalen` | `app/wwudp/cordcon.h:234` | builder: parameter of public: |
-| 2 | `Go_Away` | `app/wwudp/cordcon.h:240` | what it does (called from CordMgr::Process_Go_Away_Packet) |
-| 2 | `now` | `app/wwudp/cordcon.h:244` | builder: parameter of public: |
-| 2 | `now` | `app/wwudp/cordcon.h:247` | builder: parameter of public: |
-| 2 | `channel` | `app/wwudp/cordcon.h:249` | builder: parameter of public: |
-| 2 | `index` | `app/wwudp/cordcon.h:249` | builder: parameter of public: |
-| 2 | `threshold` | `app/wwudp/cordcon.h:249` | builder: parameter of public: |
-| 2 | `msg` | `app/wwudp/cordcon.h:249` | builder: parameter of public: |
+| 2 | `CORD_FRAGMENT_SIZE` | `app/wwudp/cordcon.h:55` | builder: bytes per fragment, write and both receive loops |
+| 2 | `CORD_MAX_PACKET` | `app/wwudp/cordcon.h:56` | builder: examinePacket and Get_Max_Packet_Size |
+| 2 | `CordHeader` | `app/wwudp/cordcon.h:63` | what it is (the client has no name) |
+| 2 | `Type` | `app/wwudp/cordcon.h:65` | 4 from the server, 5 from the client |
+| 2 | `Session` | `app/wwudp/cordcon.h:66` | the session id |
+| 2 | `Counter` | `app/wwudp/cordcon.h:67` | the sender's datagram counter |
+| 2 | `CRC` | `app/wwudp/cordcon.h:68` | CRC-32 of the datagram with this field 0 |
+| 2 | `Flags` | `app/wwudp/cordcon.h:69` | FLAGS |
+| 2 | `FLAGS` | `app/wwudp/cordcon.h:70` | what it is (the client has no name) |
+| 2 | `FLAG_ACKS` | `app/wwudp/cordcon.h:72` | an ack list follows |
+| 2 | `FLAG_CLOSING` | `app/wwudp/cordcon.h:73` | the sender is closing |
+| 2 | `CORD_PACKET_TYPE` | `app/wwudp/cordcon.h:80` | what it is (the client has no name) |
+| 2 | `CORD_FROM_SERVER` | `app/wwudp/cordcon.h:86` | a connection's datagram from the server (Process_CORD_Packet) |
+| 2 | `CORD_FROM_CLIENT` | `app/wwudp/cordcon.h:87` | a connection's datagram from the client (Process_CORD_Packet) |
+| 2 | `CordGoAwayPacket` | `app/wwudp/cordcon.h:94` | what it is |
+| 2 | `Type` | `app/wwudp/cordcon.h:96` | CORD_GO_AWAY |
+| 2 | `Ip` | `app/wwudp/cordcon.h:97` | the address it is about |
+| 2 | `Port` | `app/wwudp/cordcon.h:98` | the port it is about |
+| 2 | `Answers` | `app/wwudp/cordcon.h:99` | the packet type it answers |
+| 2 | `Session` | `app/wwudp/cordcon.h:100` | the session it is about |
+| 2 | `FLAGS` | `app/wwudp/cordcon.h:114` | what it is (the client has no name) |
+| 2 | `FRAGMENTED` | `app/wwudp/cordcon.h:116` | one of several 200-byte records |
+| 2 | `FIRST` | `app/wwudp/cordcon.h:117` | the channel's first message (the receiver starts its sequence there) |
+| 2 | `Length` | `app/wwudp/cordcon.h:122` | +0x0C this record's bytes (a fragment's) |
+| 2 | `TotalLength` | `app/wwudp/cordcon.h:123` | +0x10 the whole message's |
+| 2 | `Priority` | `app/wwudp/cordcon.h:124` | +0x14 |
+| 2 | `Seq` | `app/wwudp/cordcon.h:125` | +0x18 |
+| 2 | `Data` | `app/wwudp/cordcon.h:126` | +0x1C |
+| 2 | `Fragments` | `app/wwudp/cordcon.h:127` | +0x20 received: one flag per fragment |
+| 2 | `Time` | `app/wwudp/cordcon.h:128` | +0x24 received: when complete (0 = not yet) |
+| 2 | `MODE` | `app/wwudp/cordcon.h:146` | what it is (the client has no name) |
+| 2 | `MODE_UNUSED` | `app/wwudp/cordcon.h:148` | a free channel |
+| 2 | `MODE_UNRELIABLE` | `app/wwudp/cordcon.h:149` | never resent; pumpInternal drops it after 6 round trips |
+| 2 | `MODE_RELIABLE_ORDERED` | `app/wwudp/cordcon.h:151` | resent until acked, delivered in sequence |
+| 2 | `MODE_SEQUENCED` | `app/wwudp/cordcon.h:152` | older ones dropped |
+| 2 | `MODE_CONTROL` | `app/wwudp/cordcon.h:153` | channel 0: the empty message carrying acks, the keep-alive, "CLOSE" |
+| 2 | `Mode` | `app/wwudp/cordcon.h:156` | +0x00 MODE |
+| 2 | `LastWrite` | `app/wwudp/cordcon.h:157` | +0x04 |
+| 2 | `NextSeq` | `app/wwudp/cordcon.h:158` | +0x08 the next sequence number to send |
+| 2 | `Priority` | `app/wwudp/cordcon.h:159` | +0x0C |
+| 2 | `Queue` | `app/wwudp/cordcon.h:160` | +0x10 written, not sent |
+| 2 | `Sent` | `app/wwudp/cordcon.h:161` | +0x20 sent, waiting for an ack |
+| 2 | `Delivered` | `app/wwudp/cordcon.h:163` | +0x34 mode 3: the next sequence number read() delivers |
+| 2 | `Expected` | `app/wwudp/cordcon.h:164` | +0x38 mode 3: the first sequence number not received in order |
+| 2 | `NextSequenced` | `app/wwudp/cordcon.h:165` | +0x3C mode 4: older ones are dropped |
+| 2 | `ToAck` | `app/wwudp/cordcon.h:168` | +0x58 |
+| 2 | `Index` | `app/wwudp/cordcon.h:170` | +0x70 |
+| 2 | `CordStatsClass` | `app/wwudp/cordcon.h:179` | describes what it holds (the client's name not found) |
+| 2 | `Window` | `app/wwudp/cordcon.h:195` | +0x00 200 at first |
+| 2 | `PeerWindow` | `app/wwudp/cordcon.h:196` | +0x04 0xFFFFFFF |
+| 2 | `Threshold` | `app/wwudp/cordcon.h:197` | +0x08 0x7FFFFFFF: slow start below it |
+| 2 | `MaxWindow` | `app/wwudp/cordcon.h:198` | +0x0C the constructor's argument |
+| 2 | `RateLimit` | `app/wwudp/cordcon.h:200` | +0x14 bytes per second (0xFFFFFFF) |
+| 2 | `RoundStart` | `app/wwudp/cordcon.h:201` | +0x18 |
+| 2 | `Round` | `app/wwudp/cordcon.h:202` | +0x20 |
+| 2 | `RoundTrip` | `app/wwudp/cordcon.h:203` | +0x24 ms, 300 at first |
+| 2 | `LastPeak` | `app/wwudp/cordcon.h:205` | +0x34 the last round's BytesInFlight peak |
+| 2 | `Peak` | `app/wwudp/cordcon.h:206` | +0x38 |
+| 2 | `LastSecondBytes` | `app/wwudp/cordcon.h:208` | +0x44 |
+| 2 | `SecondBytes` | `app/wwudp/cordcon.h:209` | +0x48 bytes sent this second |
+| 2 | `ACK_KIND` | `app/wwudp/cordcon.h:218` | what it is (the client has no name) |
+| 2 | `ACK` | `app/wwudp/cordcon.h:220` | that sequence number arrived |
+| 2 | `RESEND` | `app/wwudp/cordcon.h:221` | send that sequence number again |
+| 2 | `ACK_THROUGH` | `app/wwudp/cordcon.h:222` | everything up to that sequence number arrived |
+| 2 | `data` | `app/wwudp/cordcon.h:236` | builder: parameter of public: |
+| 2 | `datalen` | `app/wwudp/cordcon.h:236` | builder: parameter of public: |
+| 2 | `Go_Away` | `app/wwudp/cordcon.h:242` | what it does (called from CordMgr::Process_Go_Away_Packet) |
+| 2 | `now` | `app/wwudp/cordcon.h:246` | builder: parameter of public: |
 | 2 | `now` | `app/wwudp/cordcon.h:249` | builder: parameter of public: |
-| 2 | `data` | `app/wwudp/cordcon.h:256` | builder: parameter of examinePacket |
-| 2 | `datalen` | `app/wwudp/cordcon.h:256` | builder: parameter of examinePacket |
-| 2 | `Cord_Put` | `app/wwudp/cordcon.h:263` | builder: placeholder (the definition's note) |
-| 2 | `Cord_Put` | `app/wwudp/cordcon.h:264` | builder: placeholder (the definition's note) |
-| 2 | `Cord_Get` | `app/wwudp/cordcon.h:265` | builder: placeholder (the definition's note) |
-| 2 | `Cord_Get` | `app/wwudp/cordcon.h:266` | builder: placeholder (the definition's note) |
-| 2 | `Cord_Put` | `app/wwudp/cordcon.h:267` | builder: placeholder (the definition's note) (inline, cordcon.cpp) |
-| 2 | `Pending_Messages` | `app/wwudp/cordcon.h:270` | what it counts |
-| 2 | `Ip_` | `app/wwudp/cordcon.h:280` | +0x00 (host order) |
-| 2 | `Session_` | `app/wwudp/cordcon.h:282` | +0x08 |
-| 2 | `Key_` | `app/wwudp/cordcon.h:288` | +0x20 the RC4 session key (Encrypt_Data tests it as one 64-bit value) |
-| 2 | `Channels_` | `app/wwudp/cordcon.h:290` | +0x2C |
-| 2 | `Active_` | `app/wwudp/cordcon.h:291` | +0x3C channels in use, in first-use order |
-| 2 | `Ready_` | `app/wwudp/cordcon.h:292` | +0x4C channels with received messages, in arrival order |
-| 2 | `ResendsPending_` | `app/wwudp/cordcon.h:295` | +0x64 |
-| 2 | `Quality_` | `app/wwudp/cordcon.h:306` | +0x90 sent as the header byte: the running percentage of reliable sends that were resends (pumpInternal) |
-| 2 | `HeaderIn_` | `app/wwudp/cordcon.h:307` | +0x94 the peer's header byte |
-| 2 | `ExpireCountdown_` | `app/wwudp/cordcon.h:309` | +0x9C pumpInternal drops expired unreliable records every 8 calls |
-| 2 | `LastReceive_` | `app/wwudp/cordcon.h:311` | +0xA4 time_t (pump: the idle close after 90 s) |
-| 2 | `GoneAway_` | `app/wwudp/cordcon.h:313` | +0xAC set by Go_Away: pump sends nothing |
-| 2 | `CLOSE_STATE` | `app/wwudp/cordcon.h:314` | State's values |
-| 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:317` | close() called |
-| 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:318` | "CLOSE" sent, waiting for its ack |
-| 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:319` | the peer's datagram had CordHeader::FLAG_CLOSING |
+| 2 | `channel` | `app/wwudp/cordcon.h:251` | builder: parameter of public: |
+| 2 | `index` | `app/wwudp/cordcon.h:251` | builder: parameter of public: |
+| 2 | `threshold` | `app/wwudp/cordcon.h:251` | builder: parameter of public: |
+| 2 | `msg` | `app/wwudp/cordcon.h:251` | builder: parameter of public: |
+| 2 | `now` | `app/wwudp/cordcon.h:251` | builder: parameter of public: |
+| 2 | `data` | `app/wwudp/cordcon.h:258` | builder: parameter of examinePacket |
+| 2 | `datalen` | `app/wwudp/cordcon.h:258` | builder: parameter of examinePacket |
+| 2 | `Cord_Put` | `app/wwudp/cordcon.h:265` | builder: placeholder (the definition's note) |
+| 2 | `Cord_Put` | `app/wwudp/cordcon.h:266` | builder: placeholder (the definition's note) |
+| 2 | `Cord_Get` | `app/wwudp/cordcon.h:267` | builder: placeholder (the definition's note) |
+| 2 | `Cord_Get` | `app/wwudp/cordcon.h:268` | builder: placeholder (the definition's note) |
+| 2 | `Cord_Put` | `app/wwudp/cordcon.h:269` | builder: placeholder (the definition's note) (inline, cordcon.cpp) |
+| 2 | `Pending_Messages` | `app/wwudp/cordcon.h:272` | what it counts |
+| 2 | `Ip_` | `app/wwudp/cordcon.h:282` | +0x00 (host order) |
+| 2 | `Session_` | `app/wwudp/cordcon.h:284` | +0x08 |
+| 2 | `Key_` | `app/wwudp/cordcon.h:290` | +0x20 the RC4 session key (Encrypt_Data tests it as one 64-bit value) |
+| 2 | `Channels_` | `app/wwudp/cordcon.h:292` | +0x2C |
+| 2 | `Active_` | `app/wwudp/cordcon.h:293` | +0x3C channels in use, in first-use order |
+| 2 | `Ready_` | `app/wwudp/cordcon.h:294` | +0x4C channels with received messages, in arrival order |
+| 2 | `ResendsPending_` | `app/wwudp/cordcon.h:297` | +0x64 |
+| 2 | `Quality_` | `app/wwudp/cordcon.h:308` | +0x90 sent as the header byte: the running percentage of reliable sends that were resends (pumpInternal) |
+| 2 | `HeaderIn_` | `app/wwudp/cordcon.h:309` | +0x94 the peer's header byte |
+| 2 | `ExpireCountdown_` | `app/wwudp/cordcon.h:311` | +0x9C pumpInternal drops expired unreliable records every 8 calls |
+| 2 | `LastReceive_` | `app/wwudp/cordcon.h:313` | +0xA4 time_t (pump: the idle close after 90 s) |
+| 2 | `GoneAway_` | `app/wwudp/cordcon.h:315` | +0xAC set by Go_Away: pump sends nothing |
+| 2 | `CLOSE_STATE` | `app/wwudp/cordcon.h:316` | State's values |
+| 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:319` | close() called |
+| 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:320` | "CLOSE" sent, waiting for its ack |
+| 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:321` | the peer's datagram had CordHeader::FLAG_CLOSING |
 | 2 | `Cord_Put_Short` | `app/wwudp/cordmgr.cpp:32` | builder: what it does |
 | 2 | `p` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
 | 2 | `value` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
@@ -30834,7 +30884,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RoundTripRound` | `app/wwudp/unknown_85bf30.cpp:112` | builder: 0xBB1DB8 |
 | 3 | `MinPan` | `app/audio/ambientsoundmanager.h:35` | agree qwen+sonnet: the ini's MinPan%d |
 | 3 | `MaxPan` | `app/audio/ambientsoundmanager.h:36` | agree qwen+sonnet: the ini's MaxPan%d |
-| 3 | `PlayingSounds` | `app/audio/ambientsoundmanager.h:81` | agree qwen+sonnet: what it holds |
+| 3 | `PlayingSounds` | `app/audio/ambientsoundmanager.h:84` | agree qwen+sonnet: what it holds |
 | 3 | `Load_Section` | `app/audio/bridgesounds.h:22` | agree qwen+sonnet: function name assumed |
 | 3 | `m_FadeOutTime` | `app/audio/bridgesounds.h:24` | agree qwen+sonnet; was m_fade_out: from bridgesounds.ini "FadeOut" |
 | 3 | `m_DefaultMinDelay` | `app/audio/bridgesounds.h:25` | agree qwen+sonnet; was m_min_delay: from bridgesounds.ini "DefaultMinDelay" |
@@ -31242,7 +31292,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Scale` | `app/client/client_lego_impl.h:132` | agree qwen+sonnet: what Set_Scale sets |
 | 3 | `BoneName` | `app/client/client_lego_impl.h:151` | agree qwen+sonnet: what it holds |
 | 3 | `BoneIndex` | `app/client/client_lego_impl.h:152` | agree qwen+sonnet: what it holds |
-| 3 | `Knobs` | `app/client/client_lego_impl.h:163` | agree qwen+sonnet: what it holds |
+| 3 | `Knobs` | `app/client/client_lego_impl.h:165` | agree qwen+sonnet: what it holds |
 | 3 | `ClientLegoRootClass` | `app/client/client_lego_root.h:24` | agree qwen+sonnet: by convention (D24) from the client's client_lego_root.cpp |
 | 3 | `x731FA0` | `app/client/client_lego_root.h:27` | agree qwen+sonnet |
 | 3 | `Update_Attachment` | `app/client/client_lego_root.h:35` | agree qwen+sonnet: what it does |
@@ -32055,19 +32105,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Alpha16` | `app/client/html/htmlview.cpp:1695` | agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF |
 | 3 | `InvAlpha16` | `app/client/html/htmlview.cpp:1696` | agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first) |
 | 3 | `MimeType` | `app/client/html/htmlview.h:18` | agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte) |
-| 3 | `Update` | `app/client/html/htmlview.h:31` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
-| 3 | `Set_Surface` | `app/client/html/htmlview.h:32` | agree qwen+sonnet: Surf = surface, then Layout |
-| 3 | `Layout` | `app/client/html/htmlview.h:36` | agree qwen+sonnet: one block the surface's size for Url's link, then Parse |
-| 3 | `Add_Text` | `app/client/html/htmlview.h:38` | agree qwen+sonnet: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in') |
-| 3 | `Draw_Block` | `app/client/html/htmlview.h:40` | agree qwen+sonnet: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items |
-| 3 | `Draw_Item` | `app/client/html/htmlview.h:41` | agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image |
-| 3 | `Hit_Test` | `app/client/html/htmlview.h:43` | agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1) |
-| 3 | `Get_Title` | `app/client/html/htmlview.h:48` | agree qwen+sonnet: the first block's 'Title' attribute, else "" |
-| 3 | `Loader` | `app/client/html/htmlview.h:57` | agree qwen+sonnet: Set_Loader |
-| 3 | `Blocks` | `app/client/html/htmlview.h:58` | agree qwen+sonnet: owned (Clear deletes them) |
-| 3 | `Images` | `app/client/html/htmlview.h:60` | agree qwen+sonnet: Find_Image |
-| 3 | `ScrollX` | `app/client/html/htmlview.h:63` | agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear |
-| 3 | `ScrollY` | `app/client/html/htmlview.h:64` | agree qwen+sonnet: Render's second argument; zeroed by Clear |
+| 3 | `Update` | `app/client/html/htmlview.h:36` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
+| 3 | `Set_Surface` | `app/client/html/htmlview.h:37` | agree qwen+sonnet: Surf = surface, then Layout |
+| 3 | `Layout` | `app/client/html/htmlview.h:41` | agree qwen+sonnet: one block the surface's size for Url's link, then Parse |
+| 3 | `Add_Text` | `app/client/html/htmlview.h:43` | agree qwen+sonnet: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in') |
+| 3 | `Draw_Block` | `app/client/html/htmlview.h:45` | agree qwen+sonnet: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items |
+| 3 | `Draw_Item` | `app/client/html/htmlview.h:46` | agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image |
+| 3 | `Hit_Test` | `app/client/html/htmlview.h:48` | agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1) |
+| 3 | `Get_Title` | `app/client/html/htmlview.h:53` | agree qwen+sonnet: the first block's 'Title' attribute, else "" |
+| 3 | `Loader` | `app/client/html/htmlview.h:62` | agree qwen+sonnet: Set_Loader |
+| 3 | `Blocks` | `app/client/html/htmlview.h:64` | agree qwen+sonnet: owned (Clear deletes them) |
+| 3 | `Images` | `app/client/html/htmlview.h:66` | agree qwen+sonnet: Find_Image |
+| 3 | `ScrollX` | `app/client/html/htmlview.h:69` | agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear |
+| 3 | `ScrollY` | `app/client/html/htmlview.h:70` | agree qwen+sonnet: Render's second argument; zeroed by Clear |
 | 3 | `HtmlGifImageClass::HtmlGifImageClass` | `app/client/html/image/gifload.cpp:32` | agree qwen+sonnet |
 | 3 | `Height` | `app/client/html/image/gifload.cpp:63` | agree qwen+sonnet; was palette_bits: global color-table size exponent from the GIF descriptor |
 | 3 | `Build_Pixel` | `app/client/html/image/gifload.h:7` | agree qwen+sonnet: a pixel of surface's format (Build_Hicolor_Pixel with the surface's own shifts for 2 bytes per pixel, 0x00RRGGBB for 3 / 4); Set_Data's palette |
@@ -32098,11 +32148,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `HtmlFileLoaderClass` | `app/client/html/image/image.h:40` | agree qwen+sonnet: sprintf('%s\\%s', Path, url) and fopen 'rb' |
 | 3 | `HtmlFileLoaderClass` | `app/client/html/image/image.h:43` | agree qwen+sonnet |
 | 3 | `HtmlFontStruct` | `app/client/html/image/image.h:55` | agree qwen+sonnet: Get_Font's cache entry |
-| 3 | `Get_Font` | `app/client/html/image/image.h:64` | agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout |
+| 3 | `Get_Font` | `app/client/html/image/image.h:71` | agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout |
 | 3 | `Remove` | `app/client/html/tagset.h:23` | agree qwen+sonnet: the key and its whole stack |
 | 3 | `Clear` | `app/client/html/tagset.h:24` | agree qwen+sonnet: Dictionary::clear |
-| 3 | `Attributes` | `app/client/html/tagset.h:27` | agree qwen+sonnet; was Values: the stacks by key |
-| 3 | `Get_Mime_Type` | `app/client/html/tagset.h:30` | agree qwen+sonnet: 'image/gif' for a .gif, else 'text/html' |
+| 3 | `Attributes` | `app/client/html/tagset.h:28` | agree qwen+sonnet; was Values: the stacks by key |
+| 3 | `Get_Mime_Type` | `app/client/html/tagset.h:31` | agree qwen+sonnet: 'image/gif' for a .gif, else 'text/html' |
 | 3 | `Width` | `app/client/html/unknown_htmlblock.h:15` | agree qwen+sonnet: summed over a line for its alignment |
 | 3 | `Height` | `app/client/html/unknown_htmlblock.h:16` | agree qwen+sonnet: the line's tallest sets its height |
 | 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:18` | agree qwen+sonnet: read by Get_Font_Height in place of the block's styles |
@@ -36136,7 +36186,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `callback` | `app/shared/dynamic_obj.h:77` | agree qwen+sonnet: as PxWrapper's |
 | 3 | `value` | `app/shared/dynamic_obj.h:83` | agree qwen+sonnet: as PxWrapper's |
 | 3 | `Remove_Plt_Meshes` | `app/shared/enbassetmgr.cpp:30` | agree qwen+sonnet; was Unknown_48E620: neutral (D10) |
-| 3 | `robj` | `app/shared/enbassetmgr.h:28` | agree qwen+sonnet: its profile string |
+| 3 | `robj` | `app/shared/enbassetmgr.h:27` | agree qwen+sonnet: its profile string |
 | 3 | `EventListenerData` | `app/shared/event.cpp:7` | agree qwen+sonnet; was ListenerData: the heap block behind EventListenerClass::Data (assert "Data->Subjects.size() != 0") |
 | 3 | `EventSubjectData` | `app/shared/event.cpp:12` | agree qwen+sonnet; was SubjectData: the heap block behind EventSubjectClass::Data (assert "find_result == Data->Listeners.end()") |
 | 3 | `EventListenerClass::Remove_Subject` | `app/shared/event.cpp:75` | agree qwen+sonnet |
@@ -36181,7 +36231,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `lex` | `app/shared/expr/expr_math_parser_factory.cpp:13` | parser override |
 | 3 | `ExprMathParserFactoryClass` | `app/shared/expr/expr_math_parser_factory.h:20` | agree qwen+sonnet: class-from-file (D24) |
 | 3 | `ExprMathParserImplClass` | `app/shared/expr/expr_math_parser_impl.h:25` | agree qwen+sonnet: from the file name |
-| 3 | `OperatorGroupStruct` | `app/shared/expr/expr_math_parser_impl.h:34` | agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level |
+| 3 | `OperatorGroupStruct` | `app/shared/expr/expr_math_parser_impl.h:36` | agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level |
 | 3 | `m_token` | `app/shared/expr/expr_math_tree.h:36` | agree qwen+sonnet: m_ as the asserts' m_left / m_child |
 | 3 | `ExprMathTreeBinary` | `app/shared/expr/expr_math_tree.h:40` | agree: parameter of ExprMathTreeBinary |
 | 3 | `ExprMathTreeUnary` | `app/shared/expr/expr_math_tree.h:57` | agree: parameter of ExprMathTreeUnary |
@@ -36752,38 +36802,38 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BandwidthAccountingClass::LastOutPort` | `app/wwudp/bandwidthaccounting.cpp:122` | agree qwen+sonnet |
 | 3 | `BandwidthAccountingClass::LastInIndex` | `app/wwudp/bandwidthaccounting.cpp:126` | agree qwen+sonnet |
 | 3 | `BandwidthAccountingClass::LastOutIndex` | `app/wwudp/bandwidthaccounting.cpp:127` | agree qwen+sonnet |
-| 3 | `SendTime` | `app/wwudp/cordcon.h:118` | agree qwen+sonnet; was SentTime: +0x00 the last send (day 0 = never, or a resend asked for) |
-| 3 | `SendCount` | `app/wwudp/cordcon.h:119` | agree qwen+sonnet: +0x08 0 = never sent |
-| 3 | `FragmentIndex` | `app/wwudp/cordcon.h:127` | agree qwen+sonnet; was FragIndex: +0x28 sent |
-| 3 | `Flags` | `app/wwudp/cordcon.h:128` | agree qwen+sonnet: +0x2C FLAGS (block flags 0x10 / 0x20) |
-| 3 | `MessageCount` | `app/wwudp/cordcon.h:160` | agree qwen+sonnet; was Written: +0x30 |
-| 3 | `LastReceivedSeq` | `app/wwudp/cordcon.h:164` | agree qwen+sonnet; was LastSeq: +0x40 |
-| 3 | `ReceiveList` | `app/wwudp/cordcon.h:165` | agree qwen+sonnet; was Incoming: +0x44 received, not read |
-| 3 | `ResendRequests` | `app/wwudp/cordcon.h:167` | agree qwen+sonnet; was Missing: +0x64 resend requests to send |
-| 3 | `BytesInFlight` | `app/wwudp/cordcon.h:197` | agree qwen+sonnet; was InFlight: +0x10 bytes sent, not acked |
-| 3 | `RateWindowStart` | `app/wwudp/cordcon.h:205` | agree qwen+sonnet; was SecondStart: +0x3C |
-| 3 | `Get_Max_Packet_Size` | `app/wwudp/cordcon.h:255` | agree qwen+sonnet; was Unknown_84FA80 |
-| 3 | `idle` | `app/wwudp/cordcon.h:273` | agree: parameter of idle |
-| 3 | `Is_Closed` | `app/wwudp/cordcon.h:277` | agree qwen+sonnet: what it returns |
-| 3 | `Port_` | `app/wwudp/cordcon.h:281` | agree qwen+sonnet: +0x04 |
-| 3 | `OpenChannelCount` | `app/wwudp/cordcon.h:289` | agree qwen+sonnet; was OpenChannels_: +0x28 |
-| 3 | `QueuedMessageCount` | `app/wwudp/cordcon.h:293` | agree qwen+sonnet; was Queued_: +0x5C |
-| 3 | `PendingAcks` | `app/wwudp/cordcon.h:294` | agree qwen+sonnet; was AcksPending_: +0x60 |
-| 3 | `Stats_` | `app/wwudp/cordcon.h:296` | agree qwen+sonnet: +0x68 (constructor 0x85BF30) |
-| 3 | `BytesSent_` | `app/wwudp/cordcon.h:297` | agree qwen+sonnet: +0x6C |
-| 3 | `BytesResent_` | `app/wwudp/cordcon.h:298` | agree qwen+sonnet: +0x70 |
-| 3 | `BytesRead_` | `app/wwudp/cordcon.h:299` | agree qwen+sonnet: +0x74 |
-| 3 | `BytesAcked_` | `app/wwudp/cordcon.h:300` | agree qwen+sonnet: +0x78 |
-| 3 | `Resends_` | `app/wwudp/cordcon.h:301` | agree qwen+sonnet: +0x7C |
-| 3 | `DupAcks_` | `app/wwudp/cordcon.h:302` | agree qwen+sonnet: +0x80 |
-| 3 | `MessagesSent_` | `app/wwudp/cordcon.h:303` | agree qwen+sonnet: +0x84 |
-| 3 | `PacketsIn_` | `app/wwudp/cordcon.h:304` | agree qwen+sonnet: +0x88 |
-| 3 | `DatagramCounter` | `app/wwudp/cordcon.h:305` | agree qwen+sonnet; was PacketsOut_: +0x8C the datagram counter (the wire's bytes 3-4) |
-| 3 | `LastSendTime` | `app/wwudp/cordcon.h:310` | agree qwen+sonnet; was LastSend_: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s) |
-| 3 | `LastPumpTime` | `app/wwudp/cordcon.h:312` | agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_) |
-| 3 | `State` | `app/wwudp/cordcon.h:322` | agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE |
-| 3 | `CloseSeq_` | `app/wwudp/cordcon.h:323` | agree qwen+sonnet: +0xB4 |
-| 3 | `IsServer_` | `app/wwudp/cordcon.h:324` | agree qwen+sonnet: +0xB8 |
+| 3 | `SendTime` | `app/wwudp/cordcon.h:120` | agree qwen+sonnet; was SentTime: +0x00 the last send (day 0 = never, or a resend asked for) |
+| 3 | `SendCount` | `app/wwudp/cordcon.h:121` | agree qwen+sonnet: +0x08 0 = never sent |
+| 3 | `FragmentIndex` | `app/wwudp/cordcon.h:129` | agree qwen+sonnet; was FragIndex: +0x28 sent |
+| 3 | `Flags` | `app/wwudp/cordcon.h:130` | agree qwen+sonnet: +0x2C FLAGS (block flags 0x10 / 0x20) |
+| 3 | `MessageCount` | `app/wwudp/cordcon.h:162` | agree qwen+sonnet; was Written: +0x30 |
+| 3 | `LastReceivedSeq` | `app/wwudp/cordcon.h:166` | agree qwen+sonnet; was LastSeq: +0x40 |
+| 3 | `ReceiveList` | `app/wwudp/cordcon.h:167` | agree qwen+sonnet; was Incoming: +0x44 received, not read |
+| 3 | `ResendRequests` | `app/wwudp/cordcon.h:169` | agree qwen+sonnet; was Missing: +0x64 resend requests to send |
+| 3 | `BytesInFlight` | `app/wwudp/cordcon.h:199` | agree qwen+sonnet; was InFlight: +0x10 bytes sent, not acked |
+| 3 | `RateWindowStart` | `app/wwudp/cordcon.h:207` | agree qwen+sonnet; was SecondStart: +0x3C |
+| 3 | `Get_Max_Packet_Size` | `app/wwudp/cordcon.h:257` | agree qwen+sonnet; was Unknown_84FA80 |
+| 3 | `idle` | `app/wwudp/cordcon.h:275` | agree: parameter of idle |
+| 3 | `Is_Closed` | `app/wwudp/cordcon.h:279` | agree qwen+sonnet: what it returns |
+| 3 | `Port_` | `app/wwudp/cordcon.h:283` | agree qwen+sonnet: +0x04 |
+| 3 | `OpenChannelCount` | `app/wwudp/cordcon.h:291` | agree qwen+sonnet; was OpenChannels_: +0x28 |
+| 3 | `QueuedMessageCount` | `app/wwudp/cordcon.h:295` | agree qwen+sonnet; was Queued_: +0x5C |
+| 3 | `PendingAcks` | `app/wwudp/cordcon.h:296` | agree qwen+sonnet; was AcksPending_: +0x60 |
+| 3 | `Stats_` | `app/wwudp/cordcon.h:298` | agree qwen+sonnet: +0x68 (constructor 0x85BF30) |
+| 3 | `BytesSent_` | `app/wwudp/cordcon.h:299` | agree qwen+sonnet: +0x6C |
+| 3 | `BytesResent_` | `app/wwudp/cordcon.h:300` | agree qwen+sonnet: +0x70 |
+| 3 | `BytesRead_` | `app/wwudp/cordcon.h:301` | agree qwen+sonnet: +0x74 |
+| 3 | `BytesAcked_` | `app/wwudp/cordcon.h:302` | agree qwen+sonnet: +0x78 |
+| 3 | `Resends_` | `app/wwudp/cordcon.h:303` | agree qwen+sonnet: +0x7C |
+| 3 | `DupAcks_` | `app/wwudp/cordcon.h:304` | agree qwen+sonnet: +0x80 |
+| 3 | `MessagesSent_` | `app/wwudp/cordcon.h:305` | agree qwen+sonnet: +0x84 |
+| 3 | `PacketsIn_` | `app/wwudp/cordcon.h:306` | agree qwen+sonnet: +0x88 |
+| 3 | `DatagramCounter` | `app/wwudp/cordcon.h:307` | agree qwen+sonnet; was PacketsOut_: +0x8C the datagram counter (the wire's bytes 3-4) |
+| 3 | `LastSendTime` | `app/wwudp/cordcon.h:312` | agree qwen+sonnet; was LastSend_: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s) |
+| 3 | `LastPumpTime` | `app/wwudp/cordcon.h:314` | agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_) |
+| 3 | `State` | `app/wwudp/cordcon.h:324` | agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE |
+| 3 | `CloseSeq_` | `app/wwudp/cordcon.h:325` | agree qwen+sonnet: +0xB4 |
+| 3 | `IsServer_` | `app/wwudp/cordcon.h:326` | agree qwen+sonnet: +0xB8 |
 | 3 | `Cord_SHA` | `app/wwudp/cordmgr.h:40` | agree qwen+sonnet: placeholder |
 | 3 | `Send_Go_Away` | `app/wwudp/cordmgr.h:176` | agree qwen+sonnet: what it sends |
 | 3 | `Release` | `app/wwudp/cordmgr.h:181` | agree qwen+sonnet: after Pump_Releases |
@@ -36800,7 +36850,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 426 |
+| assert | 428 |
 | kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |
@@ -37053,11 +37103,11 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create` | `app/common/memconn.h:63` |
 | probable | `Create` | `app/shared/lookup_table.cpp:318` |
 | probable | `Create` | `app/shared/lookup_table.h:58` |
-| probable | `Create_Definition` | `app/shared/definition_manager.h:49` |
+| probable | `Create_Definition` | `app/shared/definition_manager.h:50` |
 | probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
 | probable | `Create_Narrator` | `app/client/charview.h:134` |
-| probable | `Create_Render_Obj` | `app/shared/enbassetmgr.h:25` |
+| probable | `Create_Render_Obj` | `app/shared/enbassetmgr.h:24` |
 | probable | `Create_Shortcut_Gadget` | `app/client/ui_scut_gadgets.h:45` |
 | probable | `Create_Windows` | `app/client/ui_chat_window.h:56` |
 | probable | `Deactivate_Render_State` | `app/shared/rs_track.h:291` |
@@ -37400,7 +37450,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `MenuInterfaceClass` | `app/client/unknown_5b7ab0.h:19` |
 | probable | `MenuInterfaceClass::MenuInterfaceClass` | `app/client/unknown_5b7ab0.cpp:10` |
 | probable | `NLPClass::Init` | `app/client/nlp.cpp:204` |
-| probable | `NULL` | `app/shared/enbassetmgr.h:36` |
+| probable | `NULL` | `app/shared/enbassetmgr.h:35` |
 | probable | `NavigationListClass::Encode` | `app/common/unknown_navlist.cpp:53` |
 | probable | `Next` | `app/common/chartemplate.h:41` |
 | probable | `Next_Target` | `app/client/targeting.h:29` |
@@ -37491,15 +37541,15 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Read_At` | `app/shared/auxdata/linearbu.h:29` |
 | probable | `Read_Data` | `app/common/galaxy_map.h:293` |
 | probable | `Receive_Packet` | `app/common/connect.h:175` |
-| probable | `Recolor_Asset` | `app/shared/enbassetmgr.h:43` |
-| probable | `Recolor_HLOD` | `app/shared/enbassetmgr.h:39` |
-| probable | `Recolor_Mesh` | `app/shared/enbassetmgr.h:38` |
-| probable | `Recolor_ParticleEmitter` | `app/shared/enbassetmgr.h:40` |
-| probable | `Recolor_Ring` | `app/shared/enbassetmgr.h:42` |
-| probable | `Recolor_Sphere` | `app/shared/enbassetmgr.h:41` |
-| probable | `Recolor_Texture_One_Time` | `app/shared/enbassetmgr.h:34` |
-| probable | `Recolor_Vertex_Material` | `app/shared/enbassetmgr.h:32` |
-| probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:33` |
+| probable | `Recolor_Asset` | `app/shared/enbassetmgr.h:42` |
+| probable | `Recolor_HLOD` | `app/shared/enbassetmgr.h:38` |
+| probable | `Recolor_Mesh` | `app/shared/enbassetmgr.h:37` |
+| probable | `Recolor_ParticleEmitter` | `app/shared/enbassetmgr.h:39` |
+| probable | `Recolor_Ring` | `app/shared/enbassetmgr.h:41` |
+| probable | `Recolor_Sphere` | `app/shared/enbassetmgr.h:40` |
+| probable | `Recolor_Texture_One_Time` | `app/shared/enbassetmgr.h:33` |
+| probable | `Recolor_Vertex_Material` | `app/shared/enbassetmgr.h:31` |
+| probable | `Recolor_Vertices` | `app/shared/enbassetmgr.h:32` |
 | probable | `Refresh` | `app/client/gd_slider.h:40` |
 | probable | `RegistrationInterface::Strip_Dashes` | `app/client/ui_registration.cpp:2565` |
 | probable | `Remove` | `app/client/dynamic_window_class.h:47` |
@@ -37725,7 +37775,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Turn_Right` | `app/client/avatar.h:180` |
 | probable | `TutorialManagerClass::Set_Tutorial` | `app/client/tutorial_manager.cpp:186` |
 | probable | `UDPConnectionClass::Send` | `app/common/udpconn.cpp:360` |
-| probable | `Update` | `app/audio/ambientsoundmanager.h:75` |
+| probable | `Update` | `app/audio/ambientsoundmanager.h:78` |
 | probable | `Update` | `app/client/postate.h:58` |
 | probable | `Update` | `app/client/postate.h:103` |
 | probable | `Update` | `app/client/postate.h:164` |
@@ -37862,17 +37912,17 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `public:` | `app/client/ui_registration.h:216` |
 | probable | `public:` | `app/client/ui_registration.h:229` |
 | probable | `public:` | `app/common/udpconn.h:72` |
-| probable | `public:` | `app/shared/enbassetmgr.h:44` |
+| probable | `public:` | `app/shared/enbassetmgr.h:43` |
 | probable | `public:` | `app/shared/landdmap.h:33` |
 | probable | `public:` | `app/shared/referral.h:25` |
 | probable | `public:` | `app/shared/safe_ptr.h:18` |
 | probable | `public:` | `app/shared/safe_ptr.h:19` |
 | probable | `public:` | `app/shared/spln_db.h:111` |
-| probable | `public:` | `app/wwudp/cordcon.h:249` |
+| probable | `public:` | `app/wwudp/cordcon.h:251` |
 | probable | `public:` | `app/wwudp/cordmgr.h:148` |
 | probable | `recursive` | `app/client/dynamic_window_class.h:32` |
 | probable | `released` | `app/audio/musiclist.h:30` |
-| probable | `reset` | `app/wwudp/cordcon.h:141` |
+| probable | `reset` | `app/wwudp/cordcon.h:143` |
 | probable | `s` | `app/client/slot_data_render.h:58` |
 | probable | `s` | `app/kernel/kernel.h:107` |
 | probable | `s` | `app/shared/auxdata/name.h:36` |
@@ -37938,10 +37988,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
 | probable | `x71A300` | `app/client/control_keys_manager.h:135` |
 | probable | `x71A3F0` | `app/client/control_keys_manager.h:148` |
-| probable | `x72DDA0` | `app/client/client_lego_impl.h:161` |
-| probable | `x777420` | `app/client/html/htmlview.h:44` |
-| probable | `x7777C0` | `app/client/html/htmlview.h:51` |
-| probable | `x777EC0` | `app/client/html/htmlview.h:53` |
+| probable | `x72DDA0` | `app/client/client_lego_impl.h:163` |
+| probable | `x777420` | `app/client/html/htmlview.h:49` |
+| probable | `x7777C0` | `app/client/html/htmlview.h:56` |
+| probable | `x777EC0` | `app/client/html/htmlview.h:58` |
 | probable | `x783B50` | `app/client/avatar.h:166` |
 | probable | `x7B50D0` | `app/client/gutter_data.h:51` |
 | probable | `x7B5BF0` | `app/client/gutter_data.h:43` |

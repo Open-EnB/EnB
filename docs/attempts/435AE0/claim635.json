@@ -1,0 +1,77 @@
+{
+ "claim": 635,
+ "function": "AmbientSoundManagerClass::Update",
+ "address": "0x435AE0",
+ "file": "app/audio/ambientsoundmanager.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "At 0x433D90 the channel arrays store the same vector types traversed in Update. 0x435C99 reloads the iterator before its element on the PlayingSounds insertion path. ThemeType in musiclist.h is a sibling collection alias. The first channel alias alone changes an existing sbaseview match.",
+ "results": [
+  {
+   "file": "app/audio/ambientsoundmanager.cpp",
+   "baseline": {
+    "code_bytes": 697,
+    "padded_bytes": 704,
+    "code_section_sha256": "59c1ba1da447a559f5f2c2df496340bd71888c2d7c8797c6ed44c8ec5c531e2f",
+    "masked_sha256": "2fe8a4c8cdce973a32e75bce91b5eebe5cd233c22c71666603b45bc60a8dcc67",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 697,
+    "padded_bytes": 704,
+    "code_section_sha256": "102e87c5f665f0bf16fc5e1e8381b90c8f7a913ded5b262b8d593088e973b869",
+    "masked_sha256": "488483d2579f2b4419c5843ca5c615ad37de1100eb4eb0c1692b1186d77ed40b",
+    "masked_different_bytes": 0,
+    "REL32": 15,
+    "DIR32": 6,
+    "indirect_calls": 1,
+    "cleanup_states": 0
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 12,
+    "compiler_errors": 0,
+    "distinct_code_sections": 2,
+    "distinct_masked_bodies": 2
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "examples": [
+  {
+   "input": "audio-iterator",
+   "from_input": "master",
+   "note": "Declare the iterator separately as in Update_Playing_Sounds.",
+   "sources_sha256": "87957bcb26439cc542d356414c7c615d42558309400956c2cb3210a0069bd636",
+   "masked_different_bytes": {
+    "ambientsoundmanager": {
+     "0x435AE0": 4
+    }
+   },
+   "code_bytes": 697,
+   "code_section_sha256": "59c1ba1da447a559f5f2c2df496340bd71888c2d7c8797c6ed44c8ec5c531e2f",
+   "masked_sha256": "2fe8a4c8cdce973a32e75bce91b5eebe5cd233c22c71666603b45bc60a8dcc67",
+   "patch": "--- a/app/audio/ambientsoundmanager.cpp\n+++ b/app/audio/ambientsoundmanager.cpp\n@@ -452,4 +452,4 @@\n \tif (ChannelPending) return;\n-\n-\tfor (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n+\tstd::vector<RandomSoundsStruct *>::iterator random;\n+\tfor (random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n \t\tRandomSoundsStruct *sound = *random;  // NAME 2 builder\n"
+  },
+  {
+   "input": "audio-random-vector",
+   "from_input": "master",
+   "note": "Only the first channel vector. This also lost sbaseview 0x6A1180.",
+   "sources_sha256": "1b111ab441b1cab81db218233c29fcc1a1d944c890c06762bcb1598fcdd6c4c3",
+   "masked_different_bytes": {
+    "ambientsoundmanager": {
+     "0x435AE0": 0
+    },
+    "sclient": {
+     "0x701D70": 4,
+     "0x702240": 4,
+     "0x74D990": 3,
+     "0x758210": 0
+    },
+    "sbaseview": {
+     "0x6A1180": 37
+    }
+   },
+   "patch": "--- a/app/audio/ambientsoundmanager.cpp\n+++ b/app/audio/ambientsoundmanager.cpp\n@@ -88,3 +88,3 @@\n \tLoopingSounds = new std::vector<std::string>[num_channels];\n-\tRandomSounds = new std::vector<RandomSoundsStruct *>[num_channels];\n+\tRandomSounds = new RandomSoundsType[num_channels];\n \tLoopingSounds3D = new std::vector<LoopingSound3DStruct *>[num_channels];\n@@ -113,3 +113,3 @@\n \t\tfor (channel = 0; channel < NumChannels; channel++) {\n-\t\t\tfor (std::vector<RandomSoundsStruct *>::iterator itor = RandomSounds[channel].begin(); itor != RandomSounds[channel].end(); itor++) {  // NAME 2 builder\n+\t\t\tfor (RandomSoundsType::iterator itor = RandomSounds[channel].begin(); itor != RandomSounds[channel].end(); itor++) {  // NAME 2 builder\n \t\t\t\tdelete *itor;\n@@ -371,3 +371,3 @@\n \t}\n-\tfor (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n+\tfor (RandomSoundsType::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n \t\tRandomSoundsStruct *sound = *random;  // NAME 2 builder\n@@ -407,3 +407,3 @@\n \n-\tfor (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n+\tfor (RandomSoundsType::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n \t\tRandomSoundsStruct *sound = *random;  // NAME 2 builder\n@@ -453,3 +453,3 @@\n \n-\tfor (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n+\tfor (RandomSoundsType::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder\n \t\tRandomSoundsStruct *sound = *random;  // NAME 2 builder\n--- a/app/audio/ambientsoundmanager.h\n+++ b/app/audio/ambientsoundmanager.h\n@@ -65,2 +65,4 @@\n \n+\ttypedef std::vector<RandomSoundsStruct *> RandomSoundsType;\t// NAME 2 builder: RandomSounds and its iterators\n+\n \tAmbientSoundManagerClass(int num_channels);\t// 0x433D00 (0: Initialize is called later)\n@@ -82,3 +84,3 @@\n \tstd::vector<std::string> *LoopingSounds;\t\t\t\t\t// +0x10: new[NumChannels]; names of 2-D looping sounds\n-\tstd::vector<RandomSoundsStruct *> *RandomSounds;\t\t\t\t// +0x14: new[NumChannels]  // NAME 2 builder\n+\tRandomSoundsType *RandomSounds;\t\t\t\t// +0x14: new[NumChannels]  // NAME 2 builder\n \tstd::vector<LoopingSound3DStruct *> *LoopingSounds3D;\t\t// +0x18: new[NumChannels]  // NAME 2: as LoopingSounds, attached to a model\n"
+  }
+ ]
+}

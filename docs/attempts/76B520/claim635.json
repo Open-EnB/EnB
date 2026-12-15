@@ -1,0 +1,71 @@
+{
+ "claim": 635,
+ "function": "GlobalAvatarListPacketClass::Process_Packet",
+ "address": "0x76B520",
+ "file": "app/client/tasks/tsk_login.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "The only complete use of GlobalAvatarListPacketClass here is the opcode 112 handler. The list copy at packet offset 0x14 restores ESI before EDI. The implementation already includes tsk_game.h by Start_Game. All reporting lines stay fixed.",
+ "results": [
+  {
+   "file": "app/client/tasks/tsk_login.cpp",
+   "baseline": {
+    "code_bytes": 410,
+    "padded_bytes": 416,
+    "code_section_sha256": "720b6b0ea958200449634e15b569d6e800883642ced8675e6ed0a798eeb6c6d9",
+    "masked_sha256": "3ca68b8f77e9ca9bcd331da7ef6c764323c6617fee76f6ac3898bab7e08c90d7",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 410,
+    "padded_bytes": 416,
+    "code_section_sha256": "c40e352993439678cfca86c078492ddd225326c9b04544a2dd56d760e774a93a",
+    "masked_sha256": "addf0ae1a42e3cebcef5b6f398007fc1c8e8382fba2cb603dc644a6559f93231",
+    "masked_different_bytes": 0,
+    "REL32": 7,
+    "DIR32": 4,
+    "indirect_calls": 0,
+    "cleanup_states": 0
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 23,
+    "compiler_errors": 0,
+    "distinct_code_sections": 2,
+    "distinct_masked_bodies": 2
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "examples": [
+  {
+   "input": "login-reference",
+   "from_input": "master",
+   "note": "Use a reference for the copied list.",
+   "sources_sha256": "2a6d2496f7c0e4e856011396d06fe36e8e3c0d4e9e7f9ca8dfdb964d058d8cd1",
+   "masked_different_bytes": {
+    "tsk_login": {
+     "0x76B520": 4
+    }
+   },
+   "code_bytes": 410,
+   "code_section_sha256": "720b6b0ea958200449634e15b569d6e800883642ced8675e6ed0a798eeb6c6d9",
+   "masked_sha256": "3ca68b8f77e9ca9bcd331da7ef6c764323c6617fee76f6ac3898bab7e08c90d7",
+   "patch": "--- a/app/client/tasks/tsk_login.cpp\n+++ b/app/client/tasks/tsk_login.cpp\n@@ -1313,3 +1313,4 @@\n \tUnknown_Log(\"LOGIN:INF\", \"Got the avatar list packet.\");\n-\ttask->Set_Galaxies(Galaxies);\n+\tconst std::list<GalaxyInfoClass> &galaxies = Galaxies;\n+\ttask->Set_Galaxies(galaxies);\n \ttask->Unknown_768CB0(Characters, Avatars);\n@@ -1317,3 +1318,2 @@\n }\n-\n \n"
+  },
+  {
+   "input": "login-handler-order",
+   "from_input": "master",
+   "note": "Keep the avatar packet with the other packet headers.",
+   "sources_sha256": "3300b1d37b81dc3a67e8b9d1b022a9d1b54f6a772ec8df7db0898a1005e9425b",
+   "masked_different_bytes": {
+    "tsk_login": {
+     "0x76B520": 4
+    }
+   },
+   "code_bytes": 410,
+   "code_section_sha256": "720b6b0ea958200449634e15b569d6e800883642ced8675e6ed0a798eeb6c6d9",
+   "masked_sha256": "3ca68b8f77e9ca9bcd331da7ef6c764323c6617fee76f6ac3898bab7e08c90d7",
+   "patch": "--- a/app/client/tasks/tsk_login.cpp\n+++ b/app/client/tasks/tsk_login.cpp\n@@ -42,2 +42,3 @@\n // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (Accept_Focus clears it)\n+#include \"..\\..\\packets\\pkglobalavatarlist.h\"\t// opcode 112 (GlobalAvatarListPacketClass; Process_Packet 0x76B520 is this file's)\n #include \"..\\..\\packets\\pkglobalerror.h\"\t// opcode 117 (GlobalErrorPacketClass, rebuilt there; this file's view before)\n@@ -46,3 +47,2 @@\n // opcode 119 (GlobalSetReferrerPacketClass): pkglobalsetreferrer.h, included above\n-#include \"..\\..\\packets\\pkglobalavatarlist.h\"\t// opcode 112 (GlobalAvatarListPacketClass; Process_Packet 0x76B520 is this file's)\n #include \"..\\unknown_log.h\"\t// Unknown_7E5F70: once, by the first LoginTaskClass(mode)\n"
+  }
+ ]
+}

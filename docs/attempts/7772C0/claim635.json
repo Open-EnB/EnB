@@ -1,0 +1,131 @@
+{
+ "claim": 635,
+ "function": "HTMLViewer::Hit_Test",
+ "address": "0x7772C0",
+ "file": "app/client/html/htmlview.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "Hit_Test writes type 1 at 0x77736F and 0x7773B7, or 2 for a link at 0x7773A3. Blocks and Parse rowcells are the same pointer list. TagSet stores a list per key and uses that type in five methods. Hit_Test and Draw_Item query Anchor.HREF at 0x77738A and 0x776867 via 0x779B70. Draw_Item selects 4 at 0x776898. Both Add_Text and Draw_Item set bits 1 and 2 and call Get_Font at 0x76EB70, which maps bits 1, 2, 4 and 8 to weight 700, italic, underline and strikeout. Hit_Test reads no font flags. Each omission below reverses its two loads.",
+ "results": [
+  {
+   "file": "app/client/html/htmlview.cpp",
+   "baseline": {
+    "code_bytes": 262,
+    "padded_bytes": 272,
+    "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+    "masked_sha256": "e5be8ad23ef8f531bf9597c6139dc1cca883f65d459227b4474f47dc8fc91f07",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 262,
+    "padded_bytes": 272,
+    "code_section_sha256": "f0d67f901a786774615b840e6ea31003114559db41c12b2e61284f6eafd9ede8",
+    "masked_sha256": "c02433f008a4b6aa32690ccc3a3aa278fd9f0ec8342aefd95ad7eb2297732b48",
+    "masked_different_bytes": 0,
+    "REL32": 4,
+    "DIR32": 1,
+    "indirect_calls": 0,
+    "cleanup_states": 0
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 49,
+    "compiler_errors": 0,
+    "distinct_code_sections": 8,
+    "distinct_masked_bodies": 8
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "examples": [
+  {
+   "input": "ht-access-index",
+   "from_input": "master",
+   "note": "Use the ArrayList index type directly.",
+   "sources_sha256": "361632fd5b0831d4386cb3d4d0abdd04daf7181d117288bb0bd5c8eecb3556c2",
+   "masked_different_bytes": {
+    "htmlview": {
+     "0x7772C0": 4
+    }
+   },
+   "code_bytes": 262,
+   "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+   "masked_sha256": "e5be8ad23ef8f531bf9597c6139dc1cca883f65d459227b4474f47dc8fc91f07",
+   "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -1492,3 +1492,3 @@\n {\n-\tfor (int i = Blocks.length() - 1; i >= 0; i--) {\n+\tfor (sint32 i = Blocks.length() - 1; i >= 0; i--) {\n \t\tHtmlBlockClass *block = NULL;\n"
+  },
+  {
+   "input": "ht-links-render",
+   "from_input": "master",
+   "note": "Before final naming comments. Control for each omission below.",
+   "sources_sha256": "6d6fdeaed01e2b9aef48bc04169e8d0007162672cad5dcec9fea241efb57211f",
+   "masked_different_bytes": {
+    "htmlview": {
+     "0x7772C0": 0
+    }
+   },
+   "code_bytes": 262,
+   "code_section_sha256": "f0d67f901a786774615b840e6ea31003114559db41c12b2e61284f6eafd9ede8",
+   "masked_sha256": "c02433f008a4b6aa32690ccc3a3aa278fd9f0ec8342aefd95ad7eb2297732b48",
+   "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -476,3 +476,3 @@\n \tint consumed = 0;\n-\tArrayList<HtmlBlockClass *> rowcells;\n+\tBlockList rowcells;\n \tArrayList<int> colwidths;\n@@ -1159,5 +1159,5 @@\n \tif (block->Get_Style(\"Font.Bold\") != NULL)\n-\t\tflags = 1;\n+\t\tflags = HTML_FONT_BOLD;\n \tif (block->Get_Style(\"Font.Italic\") != NULL)\n-\t\tflags |= 2;\n+\t\tflags |= HTML_FONT_ITALIC;\n \tchar *face = block->Get_Style(\"Font.Face\");\n@@ -1354,3 +1354,3 @@\n \t\t\t\tcolor = atol(link);\n-\t\t\tflags = 4;\n+\t\t\tflags = HTML_FONT_UNDERLINE;\n \t\t}\n@@ -1359,5 +1359,5 @@\n \t\tif (item->Attributes.Get(\"Font.Bold\") != NULL)\n-\t\t\tflags |= 1;\n+\t\t\tflags |= HTML_FONT_BOLD;\n \t\tif (item->Attributes.Get(\"Font.Italic\") != NULL)\n-\t\t\tflags |= 2;\n+\t\t\tflags |= HTML_FONT_ITALIC;\n \t\tint height = block->Get_Font_Height(item);\n@@ -1503,6 +1503,6 @@\n \t\t\t\tif (value != NULL) {\n-\t\t\t\t\t*type = 2;\n+\t\t\t\t\t*type = HIT_LINK;\n \t\t\t\t\treturn value;\n \t\t\t\t}\n-\t\t\t\t*type = 1;\n+\t\t\t\t*type = HIT_NORMAL;\n \t\t\t\treturn NULL;\n@@ -1511,3 +1511,3 @@\n \t}\n-\t*type = 1;\n+\t*type = HIT_NORMAL;\n \t*index = -1;\n--- a/app/client/html/htmlview.h\n+++ b/app/client/html/htmlview.h\n@@ -24,2 +24,4 @@\n public:\n+\tenum HitType { HIT_NORMAL = 1, HIT_LINK = 2 };\t// NAME 2 builder: the two results of Hit_Test\n+\n \tHTMLViewer(void);  // 0x76FFD0\n@@ -57,3 +59,4 @@\n \tHtmlLoaderClass *Loader;  // +0x004  // NAME 3 agree qwen+sonnet: Set_Loader\n-\tArrayList<HtmlBlockClass *> Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)\n+\ttypedef ArrayList<HtmlBlockClass *> BlockList;\t// NAME 2 builder: all blocks in the viewer and each row in Parse\n+\tBlockList Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)\n \tArrayList<HtmlLinkStruct> Links;  // +0x014  // NAME 1\n--- a/app/client/html/image/image.cpp\n+++ b/app/client/html/image/image.cpp\n@@ -188,6 +188,6 @@\n \t\tlf.lfOrientation = 0;\n-\t\tlf.lfWeight = (flags & 1) ? 700 : 0;\n-\t\tlf.lfItalic = (flags & 2) ? 1 : 0;\n-\t\tlf.lfUnderline = (flags & 4) ? 1 : 0;\n-\t\tlf.lfStrikeOut = (flags & 8) ? 1 : 0;\n+\t\tlf.lfWeight = (flags & HTML_FONT_BOLD) ? 700 : 0;\n+\t\tlf.lfItalic = (flags & HTML_FONT_ITALIC) ? 1 : 0;\n+\t\tlf.lfUnderline = (flags & HTML_FONT_UNDERLINE) ? 1 : 0;\n+\t\tlf.lfStrikeOut = (flags & HTML_FONT_STRIKEOUT) ? 1 : 0;\n \t\tlf.lfCharSet = 0;\n--- a/app/client/html/image/image.h\n+++ b/app/client/html/image/image.h\n@@ -63,2 +63,4 @@\n \n+enum HtmlFontFlags { HTML_FONT_BOLD = 1, HTML_FONT_ITALIC = 2, HTML_FONT_UNDERLINE = 4, HTML_FONT_STRIKEOUT = 8 };\t// NAME 2 builder: the LOGFONT fields in 0x76EB70\n+\n HFONT Get_Font(HDC hdc, char *face, int width, int height, int flags);  // 0x76EB70  // NAME 3 agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout\n--- a/app/client/html/tagset.cpp\n+++ b/app/client/html/tagset.cpp\n@@ -28,3 +28,3 @@\n \tWstring key;\n-\tArrayList<Wstring> value;\n+\tValueList value;\n \n@@ -46,3 +46,3 @@\n \tAttributes.remove(k);\n-\tArrayList<Wstring> list;\n+\tValueList list;\n \tlist.addTail(v);\n@@ -56,3 +56,3 @@\n \n-\tArrayList<Wstring> *list;\n+\tValueList *list;\n \tif (Attributes.getPointer(k, &list)) {\n@@ -76,5 +76,5 @@\n \n-\tArrayList<Wstring> *list = NULL;\n+\tValueList *list = NULL;\n \tif (!Attributes.getPointer(k, &list)) {\n-\t\tArrayList<Wstring> empty;\n+\t\tValueList empty;\n \t\tAttributes.add(k, empty);\n@@ -98,3 +98,3 @@\n \n-\tArrayList<Wstring> *list;\n+\tValueList *list;\n \tif (!Attributes.getPointer(k, &list))\n--- a/app/client/html/tagset.h\n+++ b/app/client/html/tagset.h\n@@ -26,3 +26,4 @@\n private:\n-\tDictionary<Wstring, ArrayList<Wstring> > Attributes;  // +0x00  // NAME 3 agree qwen+sonnet; was Values: the stacks by key\n+\ttypedef ArrayList<Wstring> ValueList;\t// NAME 2 builder: the stack of values for each tag\n+\tDictionary<Wstring, ValueList> Attributes;  // +0x00  // NAME 3 agree qwen+sonnet; was Values: the stacks by key\n };\n"
+  },
+  {
+   "input": "ht-links-outcomes",
+   "from_input": "ht-links-render",
+   "note": "Omit the shared font bits.",
+   "sources_sha256": "1d4e3f1c067812dde94c7483c6308b6440931bc8eb7c8f548a74b27f9155e7d5",
+   "masked_different_bytes": {
+    "htmlview": {
+     "0x7772C0": 4
+    }
+   },
+   "code_bytes": 262,
+   "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+   "masked_sha256": "e5be8ad23ef8f531bf9597c6139dc1cca883f65d459227b4474f47dc8fc91f07",
+   "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -1159,5 +1159,5 @@\n \tif (block->Get_Style(\"Font.Bold\") != NULL)\n-\t\tflags = HTML_FONT_BOLD;\n+\t\tflags = 1;\n \tif (block->Get_Style(\"Font.Italic\") != NULL)\n-\t\tflags |= HTML_FONT_ITALIC;\n+\t\tflags |= 2;\n \tchar *face = block->Get_Style(\"Font.Face\");\n@@ -1354,3 +1354,3 @@\n \t\t\t\tcolor = atol(link);\n-\t\t\tflags = HTML_FONT_UNDERLINE;\n+\t\t\tflags = 4;\n \t\t}\n@@ -1359,5 +1359,5 @@\n \t\tif (item->Attributes.Get(\"Font.Bold\") != NULL)\n-\t\t\tflags |= HTML_FONT_BOLD;\n+\t\t\tflags |= 1;\n \t\tif (item->Attributes.Get(\"Font.Italic\") != NULL)\n-\t\t\tflags |= HTML_FONT_ITALIC;\n+\t\t\tflags |= 2;\n \t\tint height = block->Get_Font_Height(item);\n--- a/app/client/html/image/image.cpp\n+++ b/app/client/html/image/image.cpp\n@@ -188,6 +188,6 @@\n \t\tlf.lfOrientation = 0;\n-\t\tlf.lfWeight = (flags & HTML_FONT_BOLD) ? 700 : 0;\n-\t\tlf.lfItalic = (flags & HTML_FONT_ITALIC) ? 1 : 0;\n-\t\tlf.lfUnderline = (flags & HTML_FONT_UNDERLINE) ? 1 : 0;\n-\t\tlf.lfStrikeOut = (flags & HTML_FONT_STRIKEOUT) ? 1 : 0;\n+\t\tlf.lfWeight = (flags & 1) ? 700 : 0;\n+\t\tlf.lfItalic = (flags & 2) ? 1 : 0;\n+\t\tlf.lfUnderline = (flags & 4) ? 1 : 0;\n+\t\tlf.lfStrikeOut = (flags & 8) ? 1 : 0;\n \t\tlf.lfCharSet = 0;\n--- a/app/client/html/image/image.h\n+++ b/app/client/html/image/image.h\n@@ -63,4 +63,2 @@\n \n-enum HtmlFontFlags { HTML_FONT_BOLD = 1, HTML_FONT_ITALIC = 2, HTML_FONT_UNDERLINE = 4, HTML_FONT_STRIKEOUT = 8 };\t// NAME 2 builder: the LOGFONT fields in 0x76EB70\n-\n HFONT Get_Font(HDC hdc, char *face, int width, int height, int flags);  // 0x76EB70  // NAME 3 agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout\n"
+  },
+  {
+   "input": "ht-links-render-minus-type",
+   "from_input": "ht-links-render",
+   "note": "Omit the two hit outcomes.",
+   "sources_sha256": "f446d17f8c608bc5e958e460a0e7ac932e3a8906d4cdad33bad0df67c9581b3c",
+   "masked_different_bytes": {
+    "htmlview": {
+     "0x7772C0": 4
+    }
+   },
+   "code_bytes": 262,
+   "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+   "masked_sha256": "e5be8ad23ef8f531bf9597c6139dc1cca883f65d459227b4474f47dc8fc91f07",
+   "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -1503,6 +1503,6 @@\n \t\t\t\tif (value != NULL) {\n-\t\t\t\t\t*type = HIT_LINK;\n+\t\t\t\t\t*type = 2;\n \t\t\t\t\treturn value;\n \t\t\t\t}\n-\t\t\t\t*type = HIT_NORMAL;\n+\t\t\t\t*type = 1;\n \t\t\t\treturn NULL;\n@@ -1511,3 +1511,3 @@\n \t}\n-\t*type = HIT_NORMAL;\n+\t*type = 1;\n \t*index = -1;\n--- a/app/client/html/htmlview.h\n+++ b/app/client/html/htmlview.h\n@@ -24,4 +24,2 @@\n public:\n-\tenum HitType { HIT_NORMAL = 1, HIT_LINK = 2 };\t// NAME 2 builder: the two results of Hit_Test\n-\n \tHTMLViewer(void);  // 0x76FFD0\n"
+  },
+  {
+   "input": "ht-links-render-minus-blocks",
+   "from_input": "ht-links-render",
+   "note": "Omit the block list type.",
+   "sources_sha256": "f06b4f336695e3ac8b0597863721c2e93e5480e6d34276504b88585421ebd23b",
+   "masked_different_bytes": {
+    "htmlview": {
+     "0x7772C0": 4
+    }
+   },
+   "code_bytes": 262,
+   "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+   "masked_sha256": "e5be8ad23ef8f531bf9597c6139dc1cca883f65d459227b4474f47dc8fc91f07",
+   "patch": "--- a/app/client/html/htmlview.cpp\n+++ b/app/client/html/htmlview.cpp\n@@ -476,3 +476,3 @@\n \tint consumed = 0;\n-\tBlockList rowcells;\n+\tArrayList<HtmlBlockClass *> rowcells;\n \tArrayList<int> colwidths;\n--- a/app/client/html/htmlview.h\n+++ b/app/client/html/htmlview.h\n@@ -59,4 +59,3 @@\n \tHtmlLoaderClass *Loader;  // +0x004  // NAME 3 agree qwen+sonnet: Set_Loader\n-\ttypedef ArrayList<HtmlBlockClass *> BlockList;\t// NAME 2 builder: all blocks in the viewer and each row in Parse\n-\tBlockList Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)\n+\tArrayList<HtmlBlockClass *> Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)\n \tArrayList<HtmlLinkStruct> Links;  // +0x014  // NAME 1\n"
+  },
+  {
+   "input": "ht-links-render-minus-values",
+   "from_input": "ht-links-render",
+   "note": "Omit the tag value list type.",
+   "sources_sha256": "98c32ae0507578d2369ce807f8c2820fa379da07cdde269434f1a1887838e11a",
+   "masked_different_bytes": {
+    "htmlview": {
+     "0x7772C0": 4
+    }
+   },
+   "code_bytes": 262,
+   "code_section_sha256": "85e625af8e1aadd246a5a300b308d63bcbe3e694f16f210ad44d259161b0bd40",
+   "masked_sha256": "e5be8ad23ef8f531bf9597c6139dc1cca883f65d459227b4474f47dc8fc91f07",
+   "patch": "--- a/app/client/html/tagset.cpp\n+++ b/app/client/html/tagset.cpp\n@@ -28,3 +28,3 @@\n \tWstring key;\n-\tValueList value;\n+\tArrayList<Wstring> value;\n \n@@ -46,3 +46,3 @@\n \tAttributes.remove(k);\n-\tValueList list;\n+\tArrayList<Wstring> list;\n \tlist.addTail(v);\n@@ -56,3 +56,3 @@\n \n-\tValueList *list;\n+\tArrayList<Wstring> *list;\n \tif (Attributes.getPointer(k, &list)) {\n@@ -76,5 +76,5 @@\n \n-\tValueList *list = NULL;\n+\tArrayList<Wstring> *list = NULL;\n \tif (!Attributes.getPointer(k, &list)) {\n-\t\tValueList empty;\n+\t\tArrayList<Wstring> empty;\n \t\tAttributes.add(k, empty);\n@@ -98,3 +98,3 @@\n \n-\tValueList *list;\n+\tArrayList<Wstring> *list;\n \tif (!Attributes.getPointer(k, &list))\n--- a/app/client/html/tagset.h\n+++ b/app/client/html/tagset.h\n@@ -26,4 +26,3 @@\n private:\n-\ttypedef ArrayList<Wstring> ValueList;\t// NAME 2 builder: the stack of values for each tag\n-\tDictionary<Wstring, ValueList> Attributes;  // +0x00  // NAME 3 agree qwen+sonnet; was Values: the stacks by key\n+\tDictionary<Wstring, ArrayList<Wstring> > Attributes;  // +0x00  // NAME 3 agree qwen+sonnet; was Values: the stacks by key\n };\n"
+  }
+ ]
+}

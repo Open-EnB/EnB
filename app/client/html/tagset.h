@@ -24,7 +24,8 @@ public:
 	void Clear(void);  // 0x77A5B0  // NAME 3 agree qwen+sonnet: Dictionary::clear
 
 private:
-	Dictionary<Wstring, ArrayList<Wstring> > Attributes;  // +0x00  // NAME 3 agree qwen+sonnet; was Values: the stacks by key
+	typedef ArrayList<Wstring> ValueList;	// NAME 2 builder: the stack of values for each tag
+	Dictionary<Wstring, ValueList> Attributes;  // +0x00  // NAME 3 agree qwen+sonnet; was Values: the stacks by key
 };
 
 char *Get_Mime_Type(char *filename);  // 0x7791F0  // NAME 3 agree qwen+sonnet: 'image/gif' for a .gif, else 'text/html'

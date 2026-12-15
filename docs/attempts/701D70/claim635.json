@@ -1,0 +1,68 @@
+{
+ "claim": 635,
+ "function": "DeltaItemVector<DeltaItemContainer>::DeltaItemVector",
+ "address": "0x701D70",
+ "file": "app/client/co.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "DeltaItemContainer is used by Ship.Inventory for Ammo and Cargo and by Hulk for Equipped and Cargo. The two copies need the identical 846-byte body and 15 cleanup states. Both pass with the same shared declarations as 0x6FD310.",
+ "results": [
+  {
+   "file": "app/client/co.cpp",
+   "baseline": {
+    "code_bytes": 846,
+    "padded_bytes": 848,
+    "code_section_sha256": "9f3d3561379999db1a016b9ec1b0a53849a3f10e714b96f44d3f4af50b8bbcb1",
+    "masked_sha256": "2b7879578f829c4fdd95f70f74f7111cd12342fa775a4104dd50151ee4ae1764",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 846,
+    "padded_bytes": 848,
+    "code_section_sha256": "f0c30e829af15ceab689af480325ab076893d99ad9528e147f9e7b2c1529f686",
+    "masked_sha256": "b2af2c3e06343189c4347ed23ccc4223f46a358283cd096a1c828d5382be9e7d",
+    "masked_different_bytes": 0,
+    "REL32": 43,
+    "DIR32": 47,
+    "indirect_calls": 0,
+    "cleanup_states": 15
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 63,
+    "compiler_errors": 1,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  },
+  {
+   "file": "app/client/sclient.cpp",
+   "baseline": {
+    "code_bytes": 846,
+    "padded_bytes": 848,
+    "code_section_sha256": "9f3d3561379999db1a016b9ec1b0a53849a3f10e714b96f44d3f4af50b8bbcb1",
+    "masked_sha256": "2b7879578f829c4fdd95f70f74f7111cd12342fa775a4104dd50151ee4ae1764",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 846,
+    "padded_bytes": 848,
+    "code_section_sha256": "f0c30e829af15ceab689af480325ab076893d99ad9528e147f9e7b2c1529f686",
+    "masked_sha256": "b2af2c3e06343189c4347ed23ccc4223f46a358283cd096a1c828d5382be9e7d",
+    "masked_different_bytes": 0,
+    "REL32": 43,
+    "DIR32": 47,
+    "indirect_calls": 0,
+    "cleanup_states": 15
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 54,
+    "compiler_errors": 1,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "shared_examples": "docs/attempts/6FD310/claim635.json"
+}

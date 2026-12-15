@@ -684,6 +684,12 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
+],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -2988,6 +2994,9 @@
 "data:?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A": [
 "0xC00660"
 ],
+"data:?DamagePoolSizes@@3PAKA": [
+"0xB93ACC"
+],
 "data:?DebugLibSemaphore@@3VCritSec@@A": [
 "0xBF5258"
 ],
@@ -3592,9 +3601,6 @@
 ],
 "data:?Unknown_B90C60@@3PAHA": [
 "0xB90C60"
-],
-"data:?Unknown_B93ACC@@3PAHA": [
-"0xB93ACC"
 ],
 "data:?Unknown_B93AD8@@3MA": [
 "0xB93AD8"
