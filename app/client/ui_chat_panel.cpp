@@ -436,7 +436,7 @@ void ChatPanelInterface::One_Time()
 	}
 	Unknown114 = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("cockpit"));
 	Unknown114->Set_Hidden(1);
-	LagLight = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("connect_break"));
+	LagLight = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("connect_break"));
 	if (LagLight) {
 		InterfaceMesh->Add_Sub_Object_To_Bone(LagLight.Peek(), "frame_detail");
 	}
