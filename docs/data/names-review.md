@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5120 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14880 | 2910 |
+| 2 | one namer's description of what it is or does | 14896 | 2910 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4102 |
 
 ## For review (score 3 and below)
@@ -16070,7 +16070,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Current_Name` | `app/audio/musiclist.h:34` | what it returns |
 | 2 | `Themes` | `app/audio/musiclist.h:36` | what it holds |
 | 2 | `Looping` | `app/audio/musiclist.h:42` | what it does |
+| 2 | `ini_section` | `app/audio/musicmanager.cpp:160` | builder |
+| 2 | `name` | `app/audio/musicmanager.cpp:162` | builder: the current INI section name |
+| 2 | `temp` | `app/audio/musicmanager.cpp:164` | builder: scratch buffer for the race, type and component name |
+| 2 | `theme_race` | `app/audio/musicmanager.cpp:167` | builder |
+| 2 | `theme_type` | `app/audio/musicmanager.cpp:170` | builder |
+| 2 | `theme` | `app/audio/musicmanager.cpp:172` | builder |
 | 2 | `pick` | `app/audio/musicmanager.cpp:359` | builder |
+| 2 | `selected` | `app/audio/musicmanager.cpp:362` | builder |
 | 2 | `musicmanager.h` | `app/audio/musicmanager.h:5` | musicmanager.cpp is the client's; header name assumed |
 | 2 | `type` | `app/audio/musicmanager.h:35` | builder: parameter of in |
 | 2 | `Stop` | `app/audio/musicmanager.h:36` | what it does |
@@ -16107,10 +16114,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sound_ini.h` | `app/audio/sound_ini.h:4` | builder: named after its class, the sound code's INI file |
 | 2 | `file` | `app/audio/sound_ini.h:14` | builder: INIClass's |
 | 2 | `VectorINIClass` | `app/audio/sound_ini.h:14` | builder: parameter of file |
-| 2 | `ini` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
-| 2 | `section` | `app/audio/soundlib.cpp:158` | builder: parameter of SoundDefinition::SoundDefinition |
-| 2 | `name` | `app/audio/soundlib.cpp:179` | builder: the section name, upper-cased |
-| 2 | `filename` | `app/audio/soundlib.cpp:241` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `ini` | `app/audio/soundlib.cpp:157` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `section` | `app/audio/soundlib.cpp:157` | builder: parameter of SoundDefinition::SoundDefinition |
+| 2 | `name` | `app/audio/soundlib.cpp:178` | builder: the section name, upper-cased |
+| 2 | `max_name_length` | `app/audio/soundlib.cpp:179` | builder |
+| 2 | `filename_size` | `app/audio/soundlib.cpp:184` | builder: buffer size passed at 0x43D541 |
+| 2 | `filename` | `app/audio/soundlib.cpp:185` | builder |
+| 2 | `weight` | `app/audio/soundlib.cpp:199` | builder |
+| 2 | `seconds` | `app/audio/soundlib.cpp:237` | builder |
+| 2 | `milliseconds` | `app/audio/soundlib.cpp:238` | builder |
+| 2 | `filename` | `app/audio/soundlib.cpp:243` | builder: parameter of SoundDefinition::SoundDefinition |
 | 2 | `pick` | `app/audio/soundlib.cpp:283` | builder |
 | 2 | `SoundDefinition::Create_Sound` | `app/audio/soundlib.cpp:302` | builder |
 | 2 | `mode` | `app/audio/soundlib.cpp:302` | builder: parameter of SoundDefinition::Create_Sound |
@@ -16188,8 +16201,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AmbientSoundClass::Play` | `app/audio/unknown_431e30.cpp:76` | builder |
 | 2 | `track` | `app/audio/unknown_431e30.cpp:76` | builder: parameter of AmbientSoundClass::Play |
 | 2 | `loop` | `app/audio/unknown_431e30.cpp:76` | builder: parameter of AmbientSoundClass::Play |
-| 2 | `AmbientSoundClass::Get_Default_Music` | `app/audio/unknown_431e30.cpp:167` | builder |
-| 2 | `flag` | `app/audio/unknown_431e30.cpp:167` | builder: parameter of AmbientSoundClass::Get_Default_Music |
+| 2 | `volume` | `app/audio/unknown_431e30.cpp:131` | builder |
+| 2 | `track` | `app/audio/unknown_431e30.cpp:141` | builder |
+| 2 | `target` | `app/audio/unknown_431e30.cpp:150` | builder |
+| 2 | `AmbientSoundClass::Get_Default_Music` | `app/audio/unknown_431e30.cpp:171` | builder |
+| 2 | `flag` | `app/audio/unknown_431e30.cpp:171` | builder: parameter of AmbientSoundClass::Get_Default_Music |
 | 2 | `MUSIC_SECTOR` | `app/audio/unknown_431e30.h:21` | State 4 plays the sector's DefaultMusic (Update 0x4328B0) |
 | 2 | `MUSIC_PAUSED` | `app/audio/unknown_431e30.h:22` | CurrentTrack once the fade-out of a pause ends |
 | 2 | `AmbientSoundClass` | `app/audio/unknown_431e30.h:25` | builder |
@@ -36855,7 +36871,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 432 |
+| assert | 434 |
 | kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |
@@ -36933,9 +36949,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | C | `SoundDefinition` | `app/audio/soundlib.h:81` |
 | C | `SoundDefinition` | `app/audio/soundlib.h:82` |
 | C | `SoundDefinition` | `app/audio/soundlib.h:83` |
-| C | `SoundDefinition::SoundDefinition` | `app/audio/soundlib.cpp:158` |
-| C | `SoundDefinition::SoundDefinition` | `app/audio/soundlib.cpp:241` |
-| C | `SoundDefinition::~SoundDefinition` | `app/audio/soundlib.cpp:266` |
+| C | `SoundDefinition::SoundDefinition` | `app/audio/soundlib.cpp:157` |
+| C | `SoundDefinition::SoundDefinition` | `app/audio/soundlib.cpp:243` |
+| C | `SoundDefinition::~SoundDefinition` | `app/audio/soundlib.cpp:268` |
 | C | `VaultInterface` | `app/client/ui_vault.h:19` |
 | C | `VaultInterface` | `app/client/ui_vault.h:24` |
 | C | `VaultInterface::~VaultInterface` | `app/client/ui_vault.cpp:80` |

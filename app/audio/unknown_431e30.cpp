@@ -125,41 +125,45 @@ int AmbientSoundClass::Is_Playing()
 }
 
 // @0x4328B0
-// The lookup's const_iterator: the client converts end() through __hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; ours calls it out of line only with the three dead size() reads after the Get_Default_Music call (D302 devices: the client's real form for that budget not found)
+// The jump at 0x4328C8 takes the unpaused path. Its sector lookup converts end() out of line at 0x4329F8.
 void AmbientSoundClass::Update(bool flag)
 {
-	float volume = WWAudioClass::Get_Instance()->Get_Music_Volume();
-	if (Paused) {
-		if (volume > 0.05) {
-			WWAudioClass::Get_Instance()->Set_Music_Volume(volume - 0.04);
-			return;
-		}
-		if (Sound != NULL) {
-			Stop();
-			CurrentTrack = MUSIC_PAUSED;
-		}
-		return;
-	}
-	if (State != CurrentTrack) {
-		if (volume > 0.05) {
-			WWAudioClass::Get_Instance()->Set_Music_Volume(volume - 0.02);
-			return;
-		}
-		Stop();
-		if (State != 0) {
-			int track = State;
-			if (State == MUSIC_SECTOR) {
-				track = Get_Default_Music(flag);  if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); }	// device (D302): dead-read x2, holds 0x4328B0 0x432C00
+	float volume = WWAudioClass::Get_Instance()->Get_Music_Volume();	// NAME 2 builder
+	switch (Paused) {
+		case false:
+			if (State != CurrentTrack) {
+				if (volume > 0.05) {
+					WWAudioClass::Get_Instance()->Set_Music_Volume(volume - 0.02);
+					return;
+				}
+				Stop();
+				if (State != 0) {
+					int track = State;	// NAME 2 builder
+					if (State == MUSIC_SECTOR) {
+						track = Get_Default_Music(flag);
+					}
+					Play(track, true);
+				}
+				CurrentTrack = State;
+			} else {
+				volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
+				float target = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") * 0.01F;	// NAME 2 builder
+				if (volume != target) {
+					WWAudioClass::Get_Instance()->Set_Music_Volume(target);
+				}
 			}
-			Play(track, true);
-		}
-		CurrentTrack = State;
-		return;
-	}
-	volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
-	float target = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01F;
-	if (volume != target) {
-		WWAudioClass::Get_Instance()->Set_Music_Volume(target);
+			break;
+
+		default:
+			if (volume > 0.05) {
+				WWAudioClass::Get_Instance()->Set_Music_Volume(volume - 0.04);
+				return;
+			}
+			if (Sound != NULL) {
+				Stop();
+				CurrentTrack = MUSIC_PAUSED;
+			}
+			break;
 	}
 }
 
