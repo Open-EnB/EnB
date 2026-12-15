@@ -87,7 +87,7 @@ void SlotDataShortcutInterface::Set_UI(const RefCountPtr<ShortcutInterface> &ui)
 // @0x6309D0
 void SlotDataShortcutInterface::Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data) { Update(slot_data); }
 
-// (exact with three dead Slots.size() reads after Save_Current, D272; attempts.py show 0x6309F0)
+
 // @0x6309F0
 void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 {
@@ -149,9 +149,9 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 		std::set_difference(slots.begin(), slots.end(), Slots.begin(), Slots.end(), std::inserter(added, added.begin()));
 		if (added.size()) {
 			std::set<int> unused;
-			for (std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin(); it != ShortcutGadgets.end(); ++it) {
+			std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin();	// NAME 1 neutral
+			if (it != ShortcutGadgets.end()) do {
 				SlotDataGadget *sdata_gadg = (*it)->As_SlotDataGadget();	// NAME 2 builder
-
 
 
 
@@ -187,20 +187,20 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 						if (!added.size()) break;
 					}
 				}
-			}
-			for (std::set<int>::iterator it2 = added.begin(); it2 != added.end(); ++it2) {
+			} while (++it != ShortcutGadgets.end());
+			std::set<int>::iterator it2 = added.begin();	// NAME 1 neutral
+			if (it2 != added.end()) do {
 				int slot = *it2;
 				Create_Shortcut(slot, NULL);
-			}
-			Save_Current(); Slots.size(); Slots.size(); Slots.size();	// (dead reads: the budget that inlines the last ~_Tree's begin() as the client)	// device (D302): dead-read x3, holds 0x6309F0 (DV2 2026-12-09: without them res 8; empty() in the two added-set tests does not stand for them)
+				++it2;
+			} while (it2 != added.end());
+			Save_Current();
 		}
 	}
 	Slots.swap(slots);
-	int dead = slots.size();	// (a budget lever: it keeps the set_difference and the destructors as the client has them)	// device (D302): budget-other, holds 0x6309F0 (DV2 2026-12-09: without the local res 60; with the three reads also gone res 23)  // NAME 1 neutral: a filler name (the local is never read)
-	for (std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin(); it != ShortcutGadgets.end(); ++it) {
+	std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin();	// NAME 1 neutral
+	if (it != ShortcutGadgets.end()) do {
 		SlotDataGadget *sdata_gadg = (*it)->As_SlotDataGadget();	// NAME 2 builder
-
-
 
 
 
@@ -225,7 +225,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 
 		FAIL_IF(!sdata_gadg) continue;
 		sdata_gadg->Update_Render(0);
-	}
+	} while (++it != ShortcutGadgets.end());
 }
 
 // @0x631000
