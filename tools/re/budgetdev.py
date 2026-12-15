@@ -1337,11 +1337,13 @@ def follow_renamed_holders(old_rows, new_rows):
                 r['function'] = same[0]
 
 
-def cmd_check(a):
-    """Exit 1 when app/ gained a dead-code device (CHECK_FAIL kinds) between --since and --to (default: the
-    repo's working tree); CHECK_NOTE kinds are printed as notes. Each changed file is scanned at both revisions."""
-    repo = os.path.abspath(a.repo or ROOT)
-    rng = [a.since] + ([a.to] if a.to else [])
+def device_changes(repo, since, to=None):
+    """The code devices app/ gained and lost between SINCE and TO (default: the repo's working tree), each changed
+    file scanned at both revisions: {'files': n, 'fails': the CHECK_FAIL kinds added (D302), 'evident': those in a
+    function of the EVIDENCE table, 'notes': the CHECK_NOTE kinds added, 'removed': devices of either set gone}.
+    Each device is added_devices' tuple; a device moved to another function is in both an added list and removed."""
+    repo = os.path.abspath(repo)
+    rng = [since] + ([to] if to else [])
     out, _ = git(repo, 'diff', '--name-status', '-M', '--diff-filter=AMR', *rng, '--', 'app')
     was = {}           # a file renamed between the revisions (D289's file renames) is read at its old path: no new device
     files = []
@@ -1352,13 +1354,13 @@ def cmd_check(a):
         if f[-1].lower().endswith(('.cpp', '.h', '.inl')):
             files.append(f[-1])
     known, sizes, _, _, _ = context(classes=False)
-    fails, notes, evident = [], [], []
-    renames = dict(MEMBER_RENAMES, **class_renames(repo, a.to))
+    fails, notes, evident, removed = [], [], [], []
+    renames = dict(MEMBER_RENAMES, **class_renames(repo, to))
     for rel in files:
-        old, rc = git(repo, 'show', f'{a.since}:{was.get(rel, rel)}', ok=(0, 128))
+        old, rc = git(repo, 'show', f'{since}:{was.get(rel, rel)}', ok=(0, 128))
         old = old if rc == 0 else ''
-        if a.to:
-            new, _ = git(repo, 'show', f'{a.to}:{rel}')
+        if to:
+            new, _ = git(repo, 'show', f'{to}:{rel}')
         else:
             with open(os.path.join(repo, rel), encoding='latin-1', newline='') as fh:
                 new = fh.read()
@@ -1372,20 +1374,32 @@ def cmd_check(a):
         for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
             (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
         notes += added_devices(o, n, CHECK_NOTE)
+        removed += added_devices(n, o, CHECK_FAIL + CHECK_NOTE)
+    return {'files': len(files), 'fails': fails, 'evident': evident, 'notes': notes, 'removed': removed}
 
-    def line(d):
-        kind, rel, holder, item, cnt, rows = d
-        ln = sorted({x for r in rows for x in r['lines']})[:6]
-        return f'{kind} {rel}:{",".join(map(str, ln))} {holder}: {item[:110]}' + (f' (x{cnt})' if cnt > 1 else '')
 
+def device_line(d):
+    """One device of device_changes as text: kind, file and lines, the holding function, the statement."""
+    kind, rel, holder, item, cnt, rows = d
+    ln = sorted({x for r in rows for x in r['lines']})[:6]
+    return f'{kind} {rel}:{",".join(map(str, ln))} {holder}: {item[:110]}' + (f' (x{cnt})' if cnt > 1 else '')
+
+
+def cmd_check(a):
+    """Exit 1 when app/ gained a dead-code device (CHECK_FAIL kinds) between --since and --to (default: the
+    repo's working tree); CHECK_NOTE kinds are printed as notes, removed devices are counted."""
+    ch = device_changes(a.repo or ROOT, a.since, a.to)
+    fails, notes, evident, line = ch['fails'], ch['notes'], ch['evident'], device_line
     for d in evident:
         print('client evidence (EVIDENCE table, not a device): ' + line(d))
     for d in notes:
         print('note (may be the client\'s source; D302 if it holds a budget): ' + line(d))
     for d in fails:
         print('ADDED (D302: no new dead-code budget device): ' + line(d))
-    print(f'check {a.since}..{a.to or "working tree"}: {len(files)} app files changed, {len(fails)} dead-code devices '
-          f'added, {len(notes)} notes')
+    for d in ch['removed']:
+        print('removed: ' + line(d))
+    print(f'check {a.since}..{a.to or "working tree"}: {ch["files"]} app files changed, {len(fails)} dead-code devices '
+          f'added, {len(notes)} notes, {len(ch["removed"])} removed')
     return 1 if fails else 0
 
 

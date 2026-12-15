@@ -122,6 +122,20 @@ def not_exact_count(rev):
     return sum(int(l.rsplit(':', 1)[1]) for l in r.stdout.decode(errors='replace').splitlines() if ':' in l)
 
 
+def device_changes(old, merge):
+    """(removed, added, error): the budget devices (tools/re/budgetdev.py, D302) the merge takes out of app/ and
+    the dead-code ones it adds, as text lines. Device work gains no pair, so this is its score in the comment.
+    A failure of the scan is a note, never the verdict."""
+    try:
+        sys.path.insert(0, os.path.join(SELF, 'tools', 're'))
+        import budgetdev
+        ch = budgetdev.device_changes(ROOT, old, merge)
+        return ([budgetdev.device_line(d) for d in ch['removed']],
+                [budgetdev.device_line(d) for d in ch['fails']], None)
+    except (Exception, SystemExit) as e:        # noqa: BLE001 (the scan is a report, not a gate)
+        return [], [], f'{type(e).__name__}: {e}'
+
+
 def conflict_split(conflicted):
     """(generated, beyond): a merge's conflicted paths, those in GENERATED and the rest."""
     conflicted = sorted({p.strip().replace('\\', '/') for p in conflicted if p.strip()})
@@ -239,6 +253,13 @@ def report(pr, res):
         if rows:
             lines += ['', f'<details><summary>{title}: {len(rows)}</summary>', '', '```']
             lines += [f'{lib} {f} {a}' for lib, f, a in rows[:400]]
+            lines += ['```', '</details>']
+    for key, title in (('devices_removed', 'Budget devices removed (docs/data/budget-devices.md)'),
+                       ('devices_added', 'Dead-code budget devices added (D302)')):
+        rows = res.get(key) or []
+        if rows:
+            lines += ['', f'<details><summary>{title}: {len(rows)}</summary>', '', '```']
+            lines += rows[:200]
             lines += ['```', '</details>']
     if res.get('corrected'):
         lines += ['', 'Accepted corrections (docs/data/accepted-corrections.json; not losses):']
@@ -432,6 +453,13 @@ def main():
         res.update(gained=gained, lost=lost, moves=moves, outright=outright, pad_held=pad_held,
                    corrected=[(lib, f, a, e['moved_to'], e['decision']) for e, (lib, f, a) in corrected])
         ne_before, ne_after = not_exact_count(old), not_exact_count(merge)
+        dev_removed, dev_added, dev_error = device_changes(old, merge)
+        res.update(devices_removed=dev_removed, devices_added=dev_added)
+        if dev_error:
+            res.setdefault('notes', []).append(f'the budget-device scan failed ({dev_error[:200]}); devices not counted')
+        if dev_added:
+            res.setdefault('notes', []).append(
+                f'{len(dev_added)} dead-code budget device(s) added (D302: none in new work); a maintainer reads them')
         if lost and not outright:
             if a.accept_d66:
                 res['accepted'] = {'by': gh('api', 'user', '-q', '.login').strip(), 'sha': head[:9]}
@@ -466,6 +494,8 @@ def main():
                    + (f', {len(corrected)} corrected (accepted: '
                       f'{", ".join(sorted({e["decision"] for e, _ in corrected}))})' if corrected else '')
                    + f', NOT EXACT {ne_before} -> {ne_after}'
+                   + (f', budget devices -{len(dev_removed)}' + (f' +{len(dev_added)}' if dev_added else '')
+                      if dev_removed or dev_added else '')
                    + (f'; libraries {", ".join(libs)}' if libs else '; no library touched'))
         finish('failure' if res['reasons'] else 'success', summary)
     finally:
