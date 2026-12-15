@@ -28,8 +28,8 @@ public:
 		Unknown29(false)
 	{
 		Dirty = true;
-		First = first;
-		Last = last;
+		First = first ? 1 : 0;
+		Last = last ? 1 : 0;
 		Bit3 = false;
 		Null = false;
 	}

@@ -1,5 +1,6 @@
 #include "chat_window_history.h"
 #include "..\shared\g_assert.h"
+#include <iterator>
 #include <string.h>
 
 ChatWindowHistory::ChatWindowHistory(int unknown) :
@@ -169,14 +170,13 @@ int ChatWindowHistory::Add_Text(const Vector3 &color, const std::string &text)
 	}
 	Splitter.Set_Trim_Last(false);
 	Splitter.Set_Escaped_New_Lines(false);
-	Splitter.Split_String(text.c_str(), (float)Unknown54, 0);
+	Splitter.Split_String(&text[0], (float)Unknown54, 0);
 	int count = Splitter.Count();
 	if (count == 1) {
 		RefCountPtr<ChatLineData> line = Create_NEW(new ChatLineData(Unknown58++, text, color, true, true));
 		History.push_back(line);
 		Unknown_682730(History.size() - MaxLines - 1)->Set_Bit_3();
 	} else {
-		History.size(); History.size();	// device (D302): dead-read x2, holds 0x6821F0 (DV2 2026-12-09: either pair of reads alone leaves res 1, the RefCountPtr ??_G 0x683160 inlined in erase's _Destroy; without both res 24, one read kept at each site res 24; std::_cpp_max for keep worse)
 		for (int i = 0; i < count; i++) {
 			RefCountPtr<ChatLineData> line = Create_NEW(new ChatLineData(Unknown58++, Splitter.Get(i), color, i == 0, i + 1 == count));
 			History.push_back(line);
@@ -194,7 +194,6 @@ int ChatWindowHistory::Add_Text(const Vector3 &color, const std::string &text)
 		}
 	}
 	unsigned int keep = Unknown44 > MaxLines ? Unknown44 : MaxLines;
-	History.size(); History.size();	// device (D302): dead-read x2, holds 0x6821F0 (with the pair in the else branch above)
 	while (History.size() > keep) {
 		std::vector< RefCountPtr<ChatLineData> >::iterator it = History.begin();
 		while (!(*it)->Is_Last()) {
@@ -210,9 +209,10 @@ const RefCountPtr<ChatLineData> &ChatWindowHistory::Unknown_682730(unsigned int 
 	if (index >= History.size()) {
 		return NullLine;
 	}
-	return History[index];
+	std::vector< RefCountPtr<ChatLineData> >::const_iterator it = History.begin();	// NAME 2 [it 2]: the history entry at index
+	std::advance(it, index);
+	return *it;
 }
-
 
 const RefCountPtr<ChatLineData> &ChatWindowHistory::Unknown_682770(unsigned int index)
 {
@@ -450,8 +450,7 @@ bool ChatWindowHistory::Handle_Chat_Command(const char *command)
 **	Reconstruction notes (client.exe, the object 0x6812A0-0x6831CF; vtable 0xAFC180).
 **	The client's __FILE__ 0xB8DBA8 is used by 0x682770 (lines 412 and 418), which walks this class's vector at +8 (the assert's
 **	History) and returns its +0x40. The vtable's slots: 0x681610 (deleting), 0x6817E0, 0x6821F0, 0x6821C0, 0x682080, 0x6828D0.
-**	Slot +0x08 0x6821F0 (W2, 2026-11-08): two dead History.size() reads before the split lines' loop and two before the trim
-**	loop spend the inline budget as the client did: the loop's Unknown_682730 calls size() out of line (0x6829C0) and erase
-**	destroys through the scalar deleting destructor 0x683160 with 0. The constructor 0x6812C0 likewise: two dead reads
-**	first, and NullLine's Text is copied by string's copy constructor out of line (0x681400) as the client's.
+**	Add_Text packs Last and First at 0x682460 and 0x68246E (sete and mask with 1). The split loop calls size() at
+**	0x6824F2, then addresses History.begin() + index at 0x682503. Erase calls the scalar deleting destructor with
+**	0 at 0x6825ED. The constructor 0x6812C0 still needs two dead reads to call string's copy constructor at 0x681403.
 */

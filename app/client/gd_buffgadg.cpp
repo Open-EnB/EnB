@@ -224,7 +224,6 @@ void BuffGadgetClass::On_Frame_Update()
 	}
 }
 
-// 0x6661F0 exact via provisional site-local volatile read of was_permanent pinning ecx / edx at 0x66625E
 // 0x6661F0
 bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass &now)
 {
@@ -232,7 +231,8 @@ bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass
 	unsigned int old_count = Info.Elements.size();
 	unsigned int count = info.Elements.size();
 	bool grew = count > old_count;
-	bool later = info.RemovalTime.Time > now.Time && !(*(volatile bool *)&was_permanent) && info.RemovalTime.Time > Info.RemovalTime.Time;	// device (D302): volatile-read, holds 0x6661F0 (provisional, workflow.md 3.1.2: pins now -> edx, info low -> ecx at 0x66625E)	// NAME 2 [later 2]: what they hold
+	const DurationClass &old_removal = Info.RemovalTime;	// NAME 2 [old_removal 2]: the time at +0xA0 before Info is replaced
+	bool later = info.RemovalTime > now && !was_permanent && info.RemovalTime > old_removal;	// NAME 2 [later 2]: the new time exceeds both
 	Info = info;
 	Unknown_666570();
 	if (!IsHovered) {
@@ -344,8 +344,8 @@ void BuffGadgetClass::Unknown_666570()
 **	(0x666EE0 / 0x666E90 / 0x666F20 / 0x6670A0 / 0x561BD0), BuffElementStruct::operator= 0x667300, std::sort's _Sort_0 /
 **	_Sort / _Unguarded_insert 0x667540 / 0x667B60 / 0x667D20 and the order BuffElementSortClass 0x667950.
 **
-**	Forms the client needs: the order's expiry test on Time ('>', duration.h has no operator>); 0x6661F0 computes 'grew'
-**	before the expiry test and compares the old and new BuffRemovalTime after the assignment (as the client does).
+**	The order compares MillisecondsClass::Time. At 0x6661F0 the client computes 'grew' before comparing the new
+**	RemovalTime with now and the previous time. It tests Info.RemovalTime against info.RemovalTime again after assignment.
 **	RenderObjGadgetClass::Set_Opacity takes a float (0x665F20 passes the pulse 0..1; ro_funcs.cpp's 0x496240 'opacity').
 **	0x666570 appends '+' or ' ' through an if / else (the client's two pushes before one call: the tails merged; a ?:
 **	gives neg / sbb). Not matching, the same residue each time: the element's copies 0x665940, its implicit copy
