@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
 | 2 | one namer's description of what it is or does | 14880 | 2910 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4102 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15992 | 4102 |
 
 ## For review (score 3 and below)
 
@@ -11187,7 +11187,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A7990` | `app/client/ui_slot_scut.cpp:99` | untagged neutral name |
 | 1 | `Unknown_6A7A00` | `app/client/ui_slot_scut.cpp:142` | untagged neutral name |
 | 1 | `Unknown_9C` | `app/client/ui_slot_scut.cpp:143` | untagged neutral name |
-| 1 | `dead` | `app/client/ui_slot_scut.cpp:199` | neutral: a filler name (the local is never read) |
+| 1 | `it` | `app/client/ui_slot_scut.cpp:152` | neutral |
+| 1 | `it2` | `app/client/ui_slot_scut.cpp:191` | neutral |
+| 1 | `it` | `app/client/ui_slot_scut.cpp:201` | neutral |
 | 1 | `Unknown_6A90A0` | `app/client/ui_slot_scut.cpp:253` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/ui_slot_scut.cpp:258` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_slot_scut.cpp:258` | untagged neutral name |
@@ -23317,7 +23319,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `index` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Set_Decal |
 | 2 | `hidden` | `app/client/ui_shipcust.cpp:1279` | builder: desired hidden state (!on) |
 | 2 | `button` | `app/client/ui_shipcust.cpp:1291` | builder |
-| 2 | `found` | `app/client/ui_shipcust.cpp:1655` | builder: device (D302): dead-store, holds 0x6257A0; set, never read (D130): its weight keeps 0x6257A0, which inlines this loop, calling _Inc out of line as the client does |
+| 2 | `gadget_group` | `app/client/ui_shipcust.cpp:1657` | builder: the group at [esi+0x22] compared at 0x6259DB |
 | 2 | `metal_or_paint` | `app/client/ui_shipcust.cpp:1931` | builder |
 | 2 | `matte` | `app/client/ui_shipcust.cpp:1932` | builder |
 | 2 | `metal` | `app/client/ui_shipcust.cpp:1933` | builder |
@@ -23389,8 +23391,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Peek_Slot_Data` | `app/client/ui_slot_info.h:29` | d24: override of the NAME 5 virtual |
 | 2 | `_ActiveInterface` | `app/client/ui_slot_info.h:35` | builder: the asserts' |
 | 2 | `restored` | `app/client/ui_slot_scut.cpp:104` | builder |
-| 2 | `sdata_gadg` | `app/client/ui_slot_scut.cpp:153` | builder |
-| 2 | `sdata_gadg` | `app/client/ui_slot_scut.cpp:201` | builder |
+| 2 | `sdata_gadg` | `app/client/ui_slot_scut.cpp:154` | builder |
+| 2 | `sdata_gadg` | `app/client/ui_slot_scut.cpp:203` | builder |
 | 2 | `slot_render` | `app/client/ui_slot_scut.cpp:253` | builder |
 | 2 | `key` | `app/client/ui_slot_scut.cpp:263` | builder: parameter of SlotDataShortcutInterface::Create_Gadget_From_Key |
 | 2 | `slot_render` | `app/client/ui_slot_scut.cpp:274` | builder |
