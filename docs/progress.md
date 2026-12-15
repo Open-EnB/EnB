@@ -1116,13 +1116,18 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
      difference a landing's effect. Check live whether ours stalls over 5 s at a starbase where retail does not (the
      question `_play7`, retired by D324, carried).
-   * The batteries against the retail runs of 2026-12-14 (log entry): run `battery.py retail` as the control before reading
-     any DIFF; then X's default set (3 / 26 SAME against O's 19), X's play1 `expect-ink` on the nameplate (116 against
+   * The batteries against the retail runs of 2026-12-14 (log entry; five runs a scenario since 2026-12-15, store
+     5e28a20): the compare is not yet sound: retail's own control (`ctl-r-1214`) reads 1 / 26 SAME in the default set
+     with five runs (4 / 26 with three), the exact image 0 / 26, ours 22 / 26 (O's shots are BMP, R's and X's PNG:
+     check that first). Fix `baseline.py verify` until retail against retail reads SAME, then read the DIFFs below; then X's default set (3 / 26 SAME against O's 19), X's play1 `expect-ink` on the nameplate (116 against
      250, 6 packets: the playback race?), O's sb_jobs_accept (MISSION_FORFEIT not seen) and sb_manufacture_make
      (MANUFACTURE_ITEM_CATAGORY not seen), sp_dock / sp_land's draw counts on both (264 / 275 against 318 / 301).
    * B-01 (test-plan.md), the camctrl_pland fix, never exercised: Net-7 changed locally to send CAMERA_CONTROL 1 at a
      landing's arrival (`landing_camera=1` in Net7Config.cfg, off by default; build Net7\bin_local_b01, sources backed up
      as `*.orig-20261214`; swap with `.work/b01/swap_server.py in|out|status`); run `sp_land_cam7` on R, X and O.
+     First run (2026-12-15): R, X and O all FAIL alike at line 44: the arrival's 0x0092 carries 0, not 1, so
+     `m_LandingArrival` (set in PlayerConnection.cpp's land hand-off, about line 3686) is not set on the path the
+     scenario takes: find the path Net-7 takes at that landing and set the flag there.
      B-02 is not reachable in normal play (test-plan.md).
    * Character creation: errors 9 (NameWithNumbers, Net-7 never checks characters) and 13 (NameRestricted: a
      `forbidden_names` row through `ui_charname`'s `db-sql` header would bring it) are not driven; the new scenarios
