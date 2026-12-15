@@ -22,6 +22,11 @@ struct HtmlLinkStruct  // NAME 1: element of the view's +0x14 list
 class HTMLViewer  // NAME 5 thunk confirmed
 {
 public:
+	enum HitType {	// NAME 2 builder: values written through Hit_Test's type argument
+		HIT_NORMAL = 1,	// NAME 2 builder: no link at the point (0x77736F and 0x7773B7)
+		HIT_LINK = 2	// NAME 2 builder: Anchor.HREF found (0x7773A3)
+	};
+
 	HTMLViewer(void);  // 0x76FFD0
 	~HTMLViewer(void);  // 0x7701D0
 
@@ -55,7 +60,8 @@ public:
 
 	DSurface *Surf;  // +0x000  // NAME 2: Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass)
 	HtmlLoaderClass *Loader;  // +0x004  // NAME 3 agree qwen+sonnet: Set_Loader
-	ArrayList<HtmlBlockClass *> Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)
+	typedef ArrayList<HtmlBlockClass *> BlockList;	// NAME 2 builder: Blocks and Parse's rowcells
+	BlockList Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)
 	ArrayList<HtmlLinkStruct> Links;  // +0x014  // NAME 1
 	ArrayList<ImageLoader *> Images;  // +0x020  // NAME 3 agree qwen+sonnet: Find_Image
 	bit8 Dirty;  // +0x02C  // NAME 2: Update returns and clears it (a byte tested, not a bool)

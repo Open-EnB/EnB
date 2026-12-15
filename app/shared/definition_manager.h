@@ -43,11 +43,11 @@ class DefinitionManagerClass : public RefCountClass  // NAME 3 agree qwen+sonnet
 {
 public:
 	typedef std::hash_map<std::string, DefinitionRefCount<T> *> DefinitionMap;
+	typedef DefinitionMap::iterator DefinitionIterator;	// NAME 2 builder: the iterator passed to Remove_Definition
 
 	DefinitionManagerClass() : Unknown08(0) {}
 
 	virtual T *Create_Definition(const std::string &name) = 0;	// NAME 5 thunk probable [name 2]; was Create: override of the slot the rows name (0x410F91)
-
 
 
 
@@ -108,7 +108,7 @@ public:
 	T *Acquire(const std::string &name);							// NAME 2 [name 2]: what it does
 	void Release(const std::string &name);							// NAME 2 [name 2]: what it does
 	void Free_Unused();														// NAME 2: what it does
-	void Remove_Definition(DefinitionMap::iterator &it);							// NAME 3 agree qwen+sonnet [it 2]; was Remove: what it does
+	void Remove_Definition(DefinitionIterator &it);								// NAME 3 agree qwen+sonnet [it 2]; was Remove: what it does
 	int Unknown08;								// +0x08: 1 destroys a definition as soon as it is unused  // NAME 1: neutral placeholder (D10)
 	DefinitionMap Definitions;					// +0x0C  // NAME 5 assert
 };
@@ -121,14 +121,14 @@ template <class T> DefinitionManagerClass<T>::~DefinitionManagerClass()  // NAME
 
 template <class T> T *DefinitionManagerClass<T>::Acquire(const std::string &name)  // NAME 2 builder [name 2]
 {
-	DefinitionMap::iterator find = Definitions.find(name);  // NAME 2 builder
+	DefinitionIterator find = Definitions.find(name);  // NAME 2 builder
 	if (find == Definitions.end()) {
 		T *definition = Create_Definition(name);  // NAME 2 builder
 		if (definition == 0) {
 			return 0;
 		}
 		DefinitionRefCount<T> *drc = new DefinitionRefCount<T>(definition);  // NAME 5 assert
-		std::pair<DefinitionMap::iterator, bool> p;  // NAME 5 assert
+		std::pair<DefinitionIterator, bool> p;  // NAME 5 assert
 		p = Definitions.insert(DefinitionMap::value_type(name, drc));
 		G_ASSERT(p.second);
 		find = p.first;
@@ -142,7 +142,7 @@ template <class T> T *DefinitionManagerClass<T>::Acquire(const std::string &name
 
 template <class T> void DefinitionManagerClass<T>::Release(const std::string &name)  // NAME 2 builder [name 2]
 {
-	DefinitionMap::iterator ref_it = Definitions.find(name);  // NAME 5 assert
+	DefinitionIterator ref_it = Definitions.find(name);  // NAME 5 assert
 	FAIL_IF(ref_it == Definitions.end()) return;
 	DefinitionRefCount<T> *drc = (*ref_it).second;  // NAME 5 assert
 	drc->RefCount--;
@@ -153,9 +153,9 @@ template <class T> void DefinitionManagerClass<T>::Release(const std::string &na
 
 template <class T> void DefinitionManagerClass<T>::Free_Unused()  // NAME 2 builder
 {
-	for (DefinitionMap::iterator it = Definitions.begin(); it != Definitions.end(); ) {  // NAME 2 builder
+	for (DefinitionIterator it = Definitions.begin(); it != Definitions.end(); ) {  // NAME 2 builder
 		DefinitionRefCount<T> *drc = (*it).second; if (drc->RefCount == 0) {  // NAME 5 assert
-			DefinitionMap::iterator remove = it++;  // NAME 2 builder
+			DefinitionIterator remove = it++;  // NAME 2 builder
 			Remove_Definition(remove);
 		} else {
 			++it;
@@ -206,7 +206,7 @@ template <class T> void DefinitionManagerClass<T>::Free_Unused()  // NAME 2 buil
 
 
 
-template <class T> void DefinitionManagerClass<T>::Remove_Definition(DefinitionMap::iterator &it)  // NAME 3 agree qwen+sonnet [it 2]
+template <class T> void DefinitionManagerClass<T>::Remove_Definition(DefinitionIterator &it)  // NAME 3 agree qwen+sonnet [it 2]
 {
 	DefinitionRefCount<T> *drc = (*it).second;  // NAME 5 assert
 	FAIL_IF(drc->RefCount) return;

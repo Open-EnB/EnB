@@ -1,6 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\slot_data_render.cpp, what draws a slot's item
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\slot_data_render.cpp' at 0xB91684). Notes at the end.
-#include "assetmgr.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,6 +8,7 @@
 #include "slot_data.h"	// SlotDataClass (0x6A7420): its RefCountClass sits at +0x18 (0x6A7C00: `inc [edi+0x1C]`, `lea ecx,[eax+0x18]`)
 #include "slot_data_render.h"
 #include "skill_render.h"
+#include "assetmgr.h"
 #include "rendobj.h"
 #include "texture.h"
 #include "vector3.h"
@@ -137,7 +137,7 @@ bool SlotDataRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 	Mask = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("inv_blank01"));
 	if (Mask) {
 		Unknown_496AE0(Mask.Peek(), 0);
-		RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture("icon_mask.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));	// NAME 3 agree qwen+sonnet
+		RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_mask.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));	// NAME 3 agree qwen+sonnet
 		if (texture) Unknown_495FD0(Mask.Peek(), texture.Peek(), 0);
 	}
 
@@ -546,9 +546,8 @@ const char *Unknown_6A9660(const char *serial_string, std::string &string)
 **	The client's destructor calls 0x6A8A40 out of line and inlines 0x6A8C40. Six dead reads at the top of 0x6A8A40 still
 **	inline it (433 bytes against the client's 425), seven do not; accessors instead of the reads kept it inlined or moved 0x6A7C00's
 **	registers. The client's form is not known; the reads emit nothing.
-**	0x6A7C00 is a tie: the two reloads at 0x6A7CD3 (edi from robj's slot, then ebx from loaded's) swap with no change to
-**	the function. What is included decides it: verify's include list (the DirectX SDK's folder) gives ebx first, appfile.py's
-**	automatic list edi first; assetmgr.h first gives the client's order under verify's. Also right there: adding ww3d.h, mesh.h, dx8wrapper.h, d3d8.h, gadget.h,
-**	camera.h, light.h or list.h after vector3.h; not 20 other headers tried. So a changed include in this file can bring it back.
+**	0x6A7C00 reloads robj into edi, then loaded into ebx at 0x6A7CD3. VC6 can reverse those loads when
+**	the included declarations change. Like skill_render.cpp, include the slot headers before assetmgr.h.
+**	The mask texture uses Create_Get (0x6A7EE0 calls 0x40DF3A, the thunk to 0x47D010).
 **	0x6A7420-0x6A7B20 before it is a separate object.
 */

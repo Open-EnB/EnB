@@ -821,7 +821,7 @@ LegoBoneMapClass::~LegoBoneMapClass(void)
 
 RefCountPtr<LegoKnobClass> LegoBoneMapClass::Find_Knob(const std::string &bone_name)
 {
-	std::hash_map<std::string, RefCountPtr<LegoKnobClass> >::iterator it = Knobs.find(bone_name);
+	KnobMapType::iterator it = Knobs.find(bone_name);	// NAME 2 builder: entry for the given bone
 	if (it == Knobs.end()) {
 		return NULL;
 	}

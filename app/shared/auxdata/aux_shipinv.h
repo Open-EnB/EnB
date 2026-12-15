@@ -22,6 +22,11 @@
 class DeltaShipInvClass : public DeltaContainer
 {
 public:
+	enum {
+		NUM_CARGO_SLOTS = 40,		// NAME 2 builder: Cargo in Ship.Inventory and Hulk
+		NUM_EQUIPMENT_SLOTS = 20	// NAME 2 builder: Equipped in both, also Ammo, Mounts and MountBoneNames
+	};
+
 	DeltaShipInvClass(const char *name);
 
 	DeltaTemplate<int> CargoSpace;	// +0x9C  // NAME 5 string: the aux tree's field name
@@ -41,13 +46,13 @@ inline DeltaShipInvClass::DeltaShipInvClass(const char *name) :	// NAME 2 net7 [
 	DeltaContainer(name),
 	CargoSpace("CargoSpace"),
 	EquipMountModel("EquipMountModel", ""),
-	Mounts("Mounts", 20),
-	MountBoneNames("MountBoneNames", 20),
+	Mounts("Mounts", NUM_EQUIPMENT_SLOTS),
+	MountBoneNames("MountBoneNames", NUM_EQUIPMENT_SLOTS),
 	FutureWeapons("FutureWeapons"),
 	FutureDevices("FutureDevices"),
-	Cargo("Cargo", 40),
-	Equipped("Equipped", 20),
-	Ammo("Ammo", 20),
+	Cargo("Cargo", NUM_CARGO_SLOTS),
+	Equipped("Equipped", NUM_EQUIPMENT_SLOTS),
+	Ammo("Ammo", NUM_EQUIPMENT_SLOTS),
 	Hull("Hull", 1),
 	PlayerTrade("PlayerTrade", 6)
 {

@@ -1,0 +1,40 @@
+{
+ "claim": 635,
+ "function": "DeltaItemVector<DeltaAttachmentClass>::DeltaItemVector",
+ "address": "0x7014B0",
+ "file": "app/client/co.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "The vector constructor family has the same pair of reloads after the final 0x408EF4 call. Here EDI precedes EBP. This is a consequence of the co.cpp declarations, with no change to the template. MeshClass in enbassetmgr.h became unused in 75624fe07.",
+ "results": [
+  {
+   "file": "app/client/co.cpp",
+   "baseline": {
+    "code_bytes": 578,
+    "padded_bytes": 592,
+    "code_section_sha256": "026b2edbb467bebaa23ce44495ee49915afb116a2c497982243e427b042322f7",
+    "masked_sha256": "e23339637749c81d719c60f6bf6c47e309b07ff5e857a03a62155033753a80c8",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 578,
+    "padded_bytes": 592,
+    "code_section_sha256": "6b4bedd1e5eb6d7245594dc409f03ebc82cbbd66f55122f6428576b883d9912b",
+    "masked_sha256": "0948ca5f3b35202790c145f37ffba8347f97a30f40275fd289f7f8cfb80160e3",
+    "masked_different_bytes": 0,
+    "REL32": 22,
+    "DIR32": 33,
+    "indirect_calls": 0,
+    "cleanup_states": 7
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 63,
+    "compiler_errors": 1,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "shared_examples": "docs/attempts/6FD310/claim635.json"
+}

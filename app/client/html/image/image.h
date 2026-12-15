@@ -61,6 +61,13 @@ struct HtmlFontStruct  // NAME 3 agree qwen+sonnet: Get_Font's cache entry
 	HFONT Font;  // +0x8C
 };
 
+enum HtmlFontFlags {	// NAME 2 builder: bits passed to Get_Font by Add_Text and Draw_Item
+	HTML_FONT_BOLD = 1,		// NAME 2 builder: lfWeight 700
+	HTML_FONT_ITALIC = 2,		// NAME 2 builder: lfItalic
+	HTML_FONT_UNDERLINE = 4,	// NAME 2 builder: lfUnderline, set for Anchor.HREF in Draw_Item
+	HTML_FONT_STRIKEOUT = 8		// NAME 2 builder: lfStrikeOut in 0x76EB70
+};
+
 HFONT Get_Font(HDC hdc, char *face, int width, int height, int flags);  // 0x76EB70  // NAME 3 agree qwen+sonnet: Petzold's EzCreateFont (SaveDC, GM_ADVANCED, DPtoLP, the tmAveCharWidth width) with a cache; flags 1 bold, 2 italic, 4 underline, 8 strikeout
 
 #endif

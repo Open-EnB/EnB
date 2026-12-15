@@ -1,0 +1,86 @@
+{
+ "claim": 635,
+ "function": "SlotDataRenderClass::Init",
+ "address": "0x6A7C00",
+ "file": "app/client/slot_data_render.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "0x6A7CD3 restores EDI before EBX. skill_render.cpp groups assetmgr.h with rendobj.h after the slot types. The texture acquisition calls 0x40DF3A to 0x47D010, while the render objects call Create_NEW at 0x47D2E0. The two preexisting Update_Render calls at 0x6A8809 and 0x6A884E still differ under the mask. Correcting both as well loses the 0x51A6F0 copy in this unit.",
+ "results": [
+  {
+   "file": "app/client/slot_data_render.cpp",
+   "baseline": {
+    "code_bytes": 972,
+    "padded_bytes": 976,
+    "code_section_sha256": "36296e306bf319dbcc4f4078a750349844cbd50fd6778509da7ecd824de01488",
+    "masked_sha256": "7019887e9e70b1b7792c081b409ba9f7c3a70fc51f1b8c3652bcfa6aa6b6fc00",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 972,
+    "padded_bytes": 976,
+    "code_section_sha256": "c10d7f1478d4689d4ed5bdb6aa93e558c25a68f488999cbe7c5192564c279e25",
+    "masked_sha256": "9a92b4991275e8e870e8f57fe78aed367ff418839e84acd5fbdeea9a2136cfdf",
+    "masked_different_bytes": 0,
+    "REL32": 16,
+    "DIR32": 28,
+    "indirect_calls": 25,
+    "cleanup_states": 3
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 18,
+    "compiler_errors": 0,
+    "distinct_code_sections": 4,
+    "distinct_masked_bodies": 4
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "examples": [
+  {
+   "input": "slot-get",
+   "from_input": "master",
+   "note": "Correct just the texture factory.",
+   "sources_sha256": "c816121ebdfec6581d3e28e16b9525828f46829c7943eb536c47236500fea982",
+   "masked_different_bytes": {
+    "slot_data_render": {
+     "0x6A7C00": 4
+    }
+   },
+   "code_bytes": 972,
+   "code_section_sha256": "36296e306bf319dbcc4f4078a750349844cbd50fd6778509da7ecd824de01488",
+   "masked_sha256": "7019887e9e70b1b7792c081b409ba9f7c3a70fc51f1b8c3652bcfa6aa6b6fc00",
+   "patch": "--- a/app/client/slot_data_render.cpp\n+++ b/app/client/slot_data_render.cpp\n@@ -139,3 +139,3 @@\n \t\tUnknown_496AE0(Mask.Peek(), 0);\n-\t\tRefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(\"icon_mask.tga\", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));\t// NAME 3 agree qwen+sonnet\n+\t\tRefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(\"icon_mask.tga\", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));\t// NAME 3 agree qwen+sonnet\n \t\tif (texture) Unknown_495FD0(Mask.Peek(), texture.Peek(), 0);\n"
+  },
+  {
+   "input": "slot-render-alone",
+   "from_input": "master",
+   "note": "Diagnostic only. The include change alone gives a masked match but targets 0x51A6F0.",
+   "sources_sha256": "de73ef073caa206125d21da66adf8c9abadc6adb945ec57a56cd31e29ea14f8e",
+   "masked_different_bytes": {
+    "slot_data_render": {
+     "0x6A7C00": 0
+    }
+   },
+   "code_bytes": 972,
+   "code_section_sha256": "c10d7f1478d4689d4ed5bdb6aa93e558c25a68f488999cbe7c5192564c279e25",
+   "masked_sha256": "9a92b4991275e8e870e8f57fe78aed367ff418839e84acd5fbdeea9a2136cfdf",
+   "patch": "--- a/app/client/slot_data_render.cpp\n+++ b/app/client/slot_data_render.cpp\n@@ -2,3 +2,2 @@\n // (the client's file per its asserts, 'e:\\build\\beta\\G\\app\\Client\\slot_data_render.cpp' at 0xB91684). Notes at the end.\n-#include \"assetmgr.h\"\n #include <stdio.h>\n@@ -11,2 +10,3 @@\n #include \"skill_render.h\"\n+#include \"assetmgr.h\"\n #include \"rendobj.h\"\n"
+  },
+  {
+   "input": "slot-get-all",
+   "from_input": "slot-get",
+   "note": "Diagnostic only. Changing the two other texture acquisitions removes the local 0x51A6F0 copy.",
+   "sources_sha256": "f48f0811cb719a7bb2e92d9c6ff9a14d170d466203f6bb8ad93d2240303c3d44",
+   "masked_different_bytes": {
+    "slot_data_render": {
+     "0x6A7C00": 0
+    }
+   },
+   "code_bytes": 972,
+   "code_section_sha256": "c10d7f1478d4689d4ed5bdb6aa93e558c25a68f488999cbe7c5192564c279e25",
+   "masked_sha256": "9a92b4991275e8e870e8f57fe78aed367ff418839e84acd5fbdeea9a2136cfdf",
+   "patch": "--- a/app/client/slot_data_render.cpp\n+++ b/app/client/slot_data_render.cpp\n@@ -2,3 +2,2 @@\n // (the client's file per its asserts, 'e:\\build\\beta\\G\\app\\Client\\slot_data_render.cpp' at 0xB91684). Notes at the end.\n-#include \"assetmgr.h\"\n #include <stdio.h>\n@@ -11,2 +10,3 @@\n #include \"skill_render.h\"\n+#include \"assetmgr.h\"\n #include \"rendobj.h\"\n@@ -231,5 +231,5 @@\n \t\tconst char *name = Unknown_4C();\n-\t\tif (name && *name) texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));\n-\t} else {\n-\t\ttexture = Create_NEW(Unknown_34());\n+\t\tif (name && *name) texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));\n+\t} else {\n+\t\ttexture = Create_Get(Unknown_34());\n \t\tVector3 color;\t// NAME 3 agree qwen+sonnet\n"
+  }
+ ]
+}

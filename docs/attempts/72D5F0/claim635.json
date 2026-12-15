@@ -1,0 +1,71 @@
+{
+ "claim": 635,
+ "function": "LegoBoneMapClass::LegoBoneMapClass",
+ "address": "0x72D5F0",
+ "file": "app/client/client_lego_impl.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "The constructor inserts into Knobs and restores EDI then ESI on the loop back edge. Find_Knob iterates the same map. The map and iterator declarations follow interface_static_sort_list.h. Removing the obsolete MeshClass forward in enbassetmgr.h preserves the co.cpp vector results when KnobMapType is in scope.",
+ "results": [
+  {
+   "file": "app/client/client_lego_impl.cpp",
+   "baseline": {
+    "code_bytes": 1033,
+    "padded_bytes": 1040,
+    "code_section_sha256": "aeff42198dc55881babb50c19884f9e6d378a6be8c9c6da798f07e72e61af1ff",
+    "masked_sha256": "658c90b93a1cfb473738385fcd6a7e81b77348f450e6b59e44a59f932ab5d9c1",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 1033,
+    "padded_bytes": 1040,
+    "code_section_sha256": "5956bd25443a82bdaf7721a75da074d76a31284d7094b4bf3adc015aebbf920a",
+    "masked_sha256": "12b70d382dd81621975b5db21ef759d70b05577f311253e376d0a150f7739c7c",
+    "masked_different_bytes": 0,
+    "REL32": 43,
+    "DIR32": 35,
+    "indirect_calls": 2,
+    "cleanup_states": 10
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 15,
+    "compiler_errors": 0,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "examples": [
+  {
+   "input": "lego-index",
+   "from_input": "master",
+   "note": "Widen the scope of the mount index.",
+   "sources_sha256": "165067e16ae08db983648544b58c2a8aaa11c989811df38396e7e5d71d656e51",
+   "masked_different_bytes": {
+    "client_lego_impl": {
+     "0x72D5F0": 4
+    }
+   },
+   "code_bytes": 1033,
+   "code_section_sha256": "aeff42198dc55881babb50c19884f9e6d378a6be8c9c6da798f07e72e61af1ff",
+   "masked_sha256": "658c90b93a1cfb473738385fcd6a7e81b77348f450e6b59e44a59f932ab5d9c1",
+   "patch": "--- a/app/client/client_lego_impl.cpp\n+++ b/app/client/client_lego_impl.cpp\n@@ -793,4 +793,4 @@\n \t\twhile (ini->Section_Present(section)) {\n-\t\t\tStringClass bone_name_string;\n-\t\t\tini->Get_String(bone_name_string, section, \"BoneName\");\n+\t\t\tint bone_index;\n+\t\t\tStringClass bone_name_string;\t\t\tini->Get_String(bone_name_string, section, \"BoneName\");\n \n@@ -803,3 +803,3 @@\n \t\t\tstd::string bone_name = bone_name_string.Peek_Buffer();\n-\t\t\tint bone_index = ini->Get_Int(section, \"BoneIndex\", -1);\n+\t\t\tbone_index = ini->Get_Int(section, \"BoneIndex\", -1);\n \n"
+  },
+  {
+   "input": "lego-knob-map",
+   "from_input": "master",
+   "note": "Map and iterator only, before integrating the shared changes.",
+   "sources_sha256": "2db5085ad9122ab7abfa22272eb02489ec5613e457cc54221f523fb2f0df9c4f",
+   "masked_different_bytes": {
+    "client_lego_impl": {
+     "0x72D5F0": 0
+    }
+   },
+   "code_bytes": 1033,
+   "code_section_sha256": "5956bd25443a82bdaf7721a75da074d76a31284d7094b4bf3adc015aebbf920a",
+   "masked_sha256": "12b70d382dd81621975b5db21ef759d70b05577f311253e376d0a150f7739c7c",
+   "patch": "--- a/app/client/client_lego_impl.cpp\n+++ b/app/client/client_lego_impl.cpp\n@@ -823,3 +823,3 @@\n {\n-\tstd::hash_map<std::string, RefCountPtr<LegoKnobClass> >::iterator it = Knobs.find(bone_name);\n+\tKnobMapType::iterator it = Knobs.find(bone_name);\n \tif (it == Knobs.end()) {\n--- a/app/client/client_lego_impl.h\n+++ b/app/client/client_lego_impl.h\n@@ -158,2 +158,4 @@\n public:\n+\ttypedef std::hash_map<std::string, RefCountPtr<LegoKnobClass> > KnobMapType;\t// NAME 2 builder: Knobs and the iterator in Find_Knob\n+\n \tLegoBoneMapClass(int asset_id);\t\t\t\t\t\t\t\t\t// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections  // NAME 1 neutral [asset_id 2]: a constructor, as its class\n@@ -162,3 +164,3 @@\n \n-\tstd::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;\t// +0x08  // NAME 3 agree qwen+sonnet: what it holds\n+\tKnobMapType Knobs;\t// +0x08  // NAME 3 agree qwen+sonnet: what it holds\n \tfloat Radius;\t\t\t\t\t\t\t\t\t\t\t\t\t// +0x20: the asset's own radius  // NAME 2: what it holds\n"
+  }
+ ]
+}

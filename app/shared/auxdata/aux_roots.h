@@ -59,15 +59,15 @@ public:
 		AuxDataClass(unknown, "Hulk"),
 		Name("Name", ""),
 		Owner("Owner", ""),
-		VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", 4, 1.0f),
-		DamageSpot("DamageSpot", 15),
-		DamageLine("DamageLine", 10),
-		DamageBlotch("DamageBlotch", 5),
+		VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", ShipAuxDataClass::NUM_DAMAGE_QUADRANTS, 1.0f),
+		DamageSpot("DamageSpot", ShipAuxDataClass::NUM_DAMAGE_SPOTS),
+		DamageLine("DamageLine", ShipAuxDataClass::NUM_DAMAGE_LINES),
+		DamageBlotch("DamageBlotch", ShipAuxDataClass::NUM_DAMAGE_BLOTCHES),
 		Unknown420(0),
 		Unknown424(0),
 		Unknown428(0),
-		Equipped("Equipped", 20),
-		Cargo("Cargo", 40)
+		Equipped("Equipped", DeltaShipInvClass::NUM_EQUIPMENT_SLOTS),
+		Cargo("Cargo", DeltaShipInvClass::NUM_CARGO_SLOTS)
 	{
 		Add_Child(&Name);
 		Add_Child(&Owner);

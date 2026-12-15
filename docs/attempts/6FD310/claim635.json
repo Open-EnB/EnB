@@ -1,0 +1,216 @@
+{
+ "claim": 635,
+ "function": "ClientObjectClass::Unknown_6FD310",
+ "address": "0x6FD310",
+ "file": "app/client/co.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "0x6FD654 restores EDI before ESI. The three arrays, change masks and loop bounds agree with 0xB93ACC and the two aux trees. 0xB941E8 names NUM_DAMAGE_POOLS. The 0x6F2820 constructor passes the uint32 table directly. 0x6FE1E0 reads four quadrant levels and handles the hull separately. The same shared declarations affect the vector constructors. MeshClass in enbassetmgr.h has had no use there since 75624fe07.",
+ "results": [
+  {
+   "file": "app/client/co.cpp",
+   "baseline": {
+    "code_bytes": 920,
+    "padded_bytes": 928,
+    "code_section_sha256": "464241ddedce7c6ea770db1df520a120cc05651cd92d152c8fb247edac18f5c7",
+    "masked_sha256": "cf0fe7894eed91942034d55c4ceca07f168e5821318c8c0c60d10384d6058557",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 920,
+    "padded_bytes": 928,
+    "code_section_sha256": "6c3c17bab4a7b38bc487bc6cd72dc8c92f7fcae4e5508952c8a3fc7d9d66ac75",
+    "masked_sha256": "0ffc197a344028ae3b84677219a1c23f8ae12968d17cd789b966a67c0ea637d6",
+    "masked_different_bytes": 0,
+    "REL32": 20,
+    "DIR32": 16,
+    "indirect_calls": 3,
+    "cleanup_states": 0
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 63,
+    "compiler_errors": 1,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  }
+ ],
+ "replay": "Each example starts at master or at the named earlier input. Apply its decoded patch with patch -p1 --fuzz=0. The proposed input uses all files in proposed_sources_sha256 from this change over master. Build the listed app units with verifier VC6 SP4 at e:\\build\\beta\\G\\app\\client.",
+ "measurements": "SHA-256 of code includes trailing alignment. Masked hashes exclude alignment and zero relocation operands. Example source hashes cover the sorted, compact JSON path-to-SHA256 map of files changed from master. The byte comparison uses corresponding offsets, so layout changes can shift many bytes. Forms count distinct code sections beyond baseline for the first listed unit. Proposed operand counts include exception handling. Header order affects these results. Aliases and source spellings are inferred.",
+ "proposed_sources_sha256": {
+  "app/audio/ambientsoundmanager.cpp": "258cf04ae71c6bc078e9fba570c07e741b15801f60fc2c5aff71927007dbab1f",
+  "app/audio/ambientsoundmanager.h": "70fa54ceb46f568c5c2093e80ebff57f44460e6055c1a5fba0c77117532d86c8",
+  "app/client/client_lego_impl.cpp": "53229d18f36a2f04f6ac774a61070582aae8c6cce52218075fe2541a0dfc0453",
+  "app/client/client_lego_impl.h": "937d0102613ce8de321cedc40b6044dedeb21feccb79ba0c147a02c0ce452518",
+  "app/client/co.cpp": "2feefa1671b37fcf2aa2c313d389bd3669a9b1f90f979ecfc5df8f3391aad554",
+  "app/client/html/htmlview.cpp": "3dab02d22f9290b29a264fcf753ab2f1abc9847c38ef16949976d448dd52e08d",
+  "app/client/html/htmlview.h": "8860f1fc38f5846580946c2aae31617fc4b90c1a595a680848b4c4d18e8caf4d",
+  "app/client/html/image/image.cpp": "4168694d6d24265b6d1ff6d319e5d31bb98defe7c27713c4311ff71f6cd93172",
+  "app/client/html/image/image.h": "b044fa37780b0509c09ba68ffc6cb8dc7a6f6ea62c679f54f0d3737655ae6b87",
+  "app/client/html/tagset.cpp": "07df8cd22cfb694765e1574a91b8c8dd6dc244d7f10869cad9a7a0be247e2ac0",
+  "app/client/html/tagset.h": "58069511a04d9da477df1043278991d6145e960d3d3f6ae9453bad4c1946aa5e",
+  "app/client/slot_data_render.cpp": "d1d7bfefbb511512674bb8ecc3e9cd614ab55ced8172a803a30cbc758efc4a0e",
+  "app/client/tasks/tsk_login.cpp": "08d2152a8bef8159c0ac811c524516e784b4aa6f71a63e15594a31bd5122f4be",
+  "app/shared/auxdata/aux_manu.h": "2c5047fe8c4c3d111315e23cb58a00cc00f37fed04f00bf578d99d07b9d7d4cf",
+  "app/shared/auxdata/aux_roots.h": "4b0872079c296c95a30b3621393113b2b5f1bc7d893c7d7318ee600323b1b1c9",
+  "app/shared/auxdata/aux_roots_ship.h": "0372777f79824f2751165cf3465480d9ebfa6c9be3ed0505a04902fabfbcc7de",
+  "app/shared/auxdata/aux_shipinv.h": "7a43856622d6d72497d14bc316eac03edb3890da5d9eca70f95ceed9d2afcd64",
+  "app/shared/definition_manager.h": "280318de2822c565f8bfe9ceb5ccb329b5ab908f95b2804ceb10796258de4e65",
+  "app/shared/enbassetmgr.h": "2f762dff4c6ed64cbb41ec51a24439bc3453f64e58990e4e118c7b101dd569c7",
+  "app/shared/expr/expr_math_parser_impl.cpp": "d8635a334f101002955d7469275a76f809ec9691c74048b544ba10d9ee5ce7ca",
+  "app/shared/expr/expr_math_parser_impl.h": "75b559c95e2b95f5a8315f0de02d732a63b169236502aa1240bebfa22aa08012",
+  "app/wwudp/cordcon.cpp": "905cd4d3a721b19e50234a252af60b2b1363396ecb8c424e2b94e70614ccbc93",
+  "app/wwudp/cordcon.h": "d26033f101e47def46240bec503f16a3e73421a251fa155163f5a3f870625420"
+ },
+ "examples": [
+  {
+   "input": "dam-branch-anonymous",
+   "from_input": "master",
+   "note": "Early unscoped bounds for the six removal tests. Only co was compiled for this variant.",
+   "sources_sha256": "3e3c488e619d9c4427dfb1d662a38e0da50e3cffc1b71556f08368c463c37b3f",
+   "masked_different_bytes": {
+    "co": {
+     "0x6FB1E0": 0,
+     "0x6FD310": 0,
+     "0x7014B0": 0,
+     "0x701D70": 0,
+     "0x702240": 0,
+     "0x7045F0": 0
+    }
+   },
+   "code_bytes": 920,
+   "code_section_sha256": "6c3c17bab4a7b38bc487bc6cd72dc8c92f7fcae4e5508952c8a3fc7d9d66ac75",
+   "masked_sha256": "0ffc197a344028ae3b84677219a1c23f8ae12968d17cd789b966a67c0ea637d6",
+   "patch": "--- a/app/client/co.cpp\n+++ b/app/client/co.cpp\n@@ -26,3 +26,3 @@\n \n-\n+enum { DAMAGE_POOL_SPOT, DAMAGE_POOL_LINE, DAMAGE_POOL_BLOTCH, NUM_DAMAGE_POOLS };\t// NAME 2 builder: the 0x6FD310 array indices; NUM_DAMAGE_POOLS from its FAIL_IF\n \n@@ -34,3 +34,3 @@\n // MultiFixedPoolDecalSystemClass, then four factors the size functions multiply\n-int Unknown_B93ACC[3] = { 15, 10, 5 };\t// 0xB93ACC\n+uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = { NUM_DAMAGE_SPOTS, NUM_DAMAGE_LINES, NUM_DAMAGE_BLOTCHES };\t// NAME 2 builder: 0xB93ACC passed to the decal system at 0x6F2820; was Unknown_B93ACC\t// 0xB93ACC\n float Unknown_B93AD8 = 0.1f;\t\t\t// 0xB93AD8\n@@ -45,3 +45,3 @@\n \tClientLegoClass(this),\n-\tMultiFixedPoolDecalSystemClass(3, (const uint32 *)Unknown_B93ACC),\n+\tMultiFixedPoolDecalSystemClass(NUM_DAMAGE_POOLS, DamagePoolSizes),\n \tClient(client),\n@@ -1731,3 +1731,3 @@\n // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))\n-#define NUM_DAMAGE_POOLS 3\t// NAME 2 builder: the FAIL_IF's name\n+\n #include \"proj_decal_manager.h\"\n@@ -1796,5 +1796,5 @@\n \tFAIL_IF(!proj_decal_manager) {return;}\n-\tbool spot_changed[15];\n-\tbool line_changed[10];\n-\tbool blotch_changed[5];\n+\tbool spot_changed[NUM_DAMAGE_SPOTS];\n+\tbool line_changed[NUM_DAMAGE_LINES];\n+\tbool blotch_changed[NUM_DAMAGE_BLOTCHES];\n \tconst DeltaArray<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];  // NAME 2 builder\n@@ -1804,5 +1804,5 @@\n \n-\t\tarrays[0] = t;\n+\t\tarrays[DAMAGE_POOL_SPOT] = t;\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < 15; i++) spot_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n+\t\t\tfor (int i = 0; i < NUM_DAMAGE_SPOTS; i++) spot_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n \t\t} else {\n@@ -1814,5 +1814,5 @@\n \n-\t\tarrays[1] = t;\n+\t\tarrays[DAMAGE_POOL_LINE] = t;\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < 10; i++) line_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n+\t\t\tfor (int i = 0; i < NUM_DAMAGE_LINES; i++) line_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n \t\t} else {\n@@ -1826,5 +1826,5 @@\n \n-\t\tarrays[2] = t;\n+\t\tarrays[DAMAGE_POOL_BLOTCH] = t;\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < 5; i++) blotch_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n+\t\t\tfor (int i = 0; i < NUM_DAMAGE_BLOTCHES; i++) blotch_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n \t\t} else {\n@@ -1833,3 +1833,3 @@\n \t}\n-\tif (arrays[0] || arrays[1] || arrays[2]) {\n+\tif (arrays[DAMAGE_POOL_SPOT] || arrays[DAMAGE_POOL_LINE] || arrays[DAMAGE_POOL_BLOTCH]) {\n \t\tbool *changed[NUM_DAMAGE_POOLS] = { spot_changed, line_changed, blotch_changed };\n@@ -2156,3 +2156,3 @@\n \t}\n-\tfloat quadrant[4];\n+\tfloat quadrant[NUM_DAMAGE_QUADRANTS];\n \t{\n@@ -2162,3 +2162,3 @@\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < 4; i++) {\n+\t\t\tfor (int i = 0; i < NUM_DAMAGE_QUADRANTS; i++) {\n \t\t\t\tquadrant[i] = 1.0f - WWMath::Clamp(t->Get_Value(i), 0.0f, 1.0f);\n@@ -2166,10 +2166,10 @@\n \t\t} else {\n-\t\t\tfor (int i = 0; i < 4; i++) quadrant[i] = 0.0f;\n-\n-\n-\n-\t\t}\n-\t}\n-\tint level[4];\n-\tfor (int i = 0; i < 4; i++) {\n+\t\t\tfor (int i = 0; i < NUM_DAMAGE_QUADRANTS; i++) quadrant[i] = 0.0f;\n+\n+\n+\n+\t\t}\n+\t}\n+\tint level[NUM_DAMAGE_QUADRANTS];\n+\tfor (int i = 0; i < NUM_DAMAGE_QUADRANTS; i++) {\n \t\tlevel[i] = Unknown_Damage_Level(quadrant[i]);\n--- a/app/shared/auxdata/aux_manu.h\n+++ b/app/shared/auxdata/aux_manu.h\n@@ -21,2 +21,4 @@\n #include \"aux_roots_item.h\"\n+\n+enum { NUM_MFG_CATEGORY_CHILDREN = 5 };\t// NAME 2 builder: the two five-entry lists under each PrimaryCategories item\n \n@@ -52,3 +54,3 @@\n \t\tID(\"ID\", -1),\n-\t\tSubcategories(\"Subcategories\", 5)\n+\t\tSubcategories(\"Subcategories\", NUM_MFG_CATEGORY_CHILDREN)\n \t{\n@@ -124,3 +126,3 @@\n \tName(\"Name\", \"\"),\n-\tCategories(\"Categories\", 5)\n+\tCategories(\"Categories\", NUM_MFG_CATEGORY_CHILDREN)\n {\n--- a/app/shared/auxdata/aux_roots.h\n+++ b/app/shared/auxdata/aux_roots.h\n@@ -61,6 +61,6 @@\n \t\tOwner(\"Owner\", \"\"),\n-\t\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", 4, 1.0f),\n-\t\tDamageSpot(\"DamageSpot\", 15),\n-\t\tDamageLine(\"DamageLine\", 10),\n-\t\tDamageBlotch(\"DamageBlotch\", 5),\n+\t\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", NUM_DAMAGE_QUADRANTS, 1.0f),\n+\t\tDamageSpot(\"DamageSpot\", NUM_DAMAGE_SPOTS),\n+\t\tDamageLine(\"DamageLine\", NUM_DAMAGE_LINES),\n+\t\tDamageBlotch(\"DamageBlotch\", NUM_DAMAGE_BLOTCHES),\n \t\tUnknown420(0),\n@@ -68,4 +68,4 @@\n \t\tUnknown428(0),\n-\t\tEquipped(\"Equipped\", 20),\n-\t\tCargo(\"Cargo\", 40)\n+\t\tEquipped(\"Equipped\", NUM_EQUIPMENT_SLOTS),\n+\t\tCargo(\"Cargo\", NUM_CARGO_SLOTS)\n \t{\n--- a/app/shared/auxdata/aux_roots_ship.h\n+++ b/app/shared/auxdata/aux_roots_ship.h\n@@ -107,2 +107,4 @@\n #include \"aux_roots_buff.h\"\n+\n+enum { NUM_DAMAGE_QUADRANTS = 4, NUM_DAMAGE_SPOTS = 15, NUM_DAMAGE_LINES = 10, NUM_DAMAGE_BLOTCHES = 5 };\t// NAME 2 builder: 0xB93ACC and Ship's DamageSpot, DamageLine, DamageBlotch lengths\n \n@@ -227,6 +229,6 @@\n \tTradeMoney(\"TradeMoney\", MoneyType(0)),\n-\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", 4, 1.0f),\n-\tDamageSpot(\"DamageSpot\", 15),\n-\tDamageLine(\"DamageLine\", 10),\n-\tDamageBlotch(\"DamageBlotch\", 5),\n+\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", NUM_DAMAGE_QUADRANTS, 1.0f),\n+\tDamageSpot(\"DamageSpot\", NUM_DAMAGE_SPOTS),\n+\tDamageLine(\"DamageLine\", NUM_DAMAGE_LINES),\n+\tDamageBlotch(\"DamageBlotch\", NUM_DAMAGE_BLOTCHES),\n \tUnknown2390(0),\n--- a/app/shared/auxdata/aux_shipinv.h\n+++ b/app/shared/auxdata/aux_shipinv.h\n@@ -18,2 +18,4 @@\n #include \"aux_roots_item.h\"\n+\n+enum { NUM_CARGO_SLOTS = 40, NUM_EQUIPMENT_SLOTS = 20 };\t// NAME 2 builder: Ship.Inventory and Hulk construct the same Cargo and Equipped arrays\n \n@@ -43,9 +45,9 @@\n \tEquipMountModel(\"EquipMountModel\", \"\"),\n-\tMounts(\"Mounts\", 20),\n-\tMountBoneNames(\"MountBoneNames\", 20),\n+\tMounts(\"Mounts\", NUM_EQUIPMENT_SLOTS),\n+\tMountBoneNames(\"MountBoneNames\", NUM_EQUIPMENT_SLOTS),\n \tFutureWeapons(\"FutureWeapons\"),\n \tFutureDevices(\"FutureDevices\"),\n-\tCargo(\"Cargo\", 40),\n-\tEquipped(\"Equipped\", 20),\n-\tAmmo(\"Ammo\", 20),\n+\tCargo(\"Cargo\", NUM_CARGO_SLOTS),\n+\tEquipped(\"Equipped\", NUM_EQUIPMENT_SLOTS),\n+\tAmmo(\"Ammo\", NUM_EQUIPMENT_SLOTS),\n \tHull(\"Hull\", 1),\n"
+  },
+  {
+   "input": "dam-less-table",
+   "from_input": "dam-branch-anonymous",
+   "note": "Use the original signed table and cast.",
+   "sources_sha256": "ab2fa38f7b49f86f8498b0a938234a6da68f345fd10b1c94962ed92bb53237ba",
+   "masked_different_bytes": {
+    "co": {
+     "0x6FB1E0": 0,
+     "0x6FD310": 0,
+     "0x7014B0": 4,
+     "0x701D70": 4,
+     "0x702240": 4,
+     "0x7045F0": 4
+    }
+   },
+   "code_bytes": 920,
+   "code_section_sha256": "6c3c17bab4a7b38bc487bc6cd72dc8c92f7fcae4e5508952c8a3fc7d9d66ac75",
+   "masked_sha256": "0ffc197a344028ae3b84677219a1c23f8ae12968d17cd789b966a67c0ea637d6",
+   "patch": "--- a/app/client/co.cpp\n+++ b/app/client/co.cpp\n@@ -34,3 +34,3 @@\n // MultiFixedPoolDecalSystemClass, then four factors the size functions multiply\n-uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = { NUM_DAMAGE_SPOTS, NUM_DAMAGE_LINES, NUM_DAMAGE_BLOTCHES };\t// NAME 2 builder: 0xB93ACC passed to the decal system at 0x6F2820; was Unknown_B93ACC\t// 0xB93ACC\n+int Unknown_B93ACC[NUM_DAMAGE_POOLS] = { NUM_DAMAGE_SPOTS, NUM_DAMAGE_LINES, NUM_DAMAGE_BLOTCHES };\t// 0xB93ACC\n float Unknown_B93AD8 = 0.1f;\t\t\t// 0xB93AD8\n@@ -45,3 +45,3 @@\n \tClientLegoClass(this),\n-\tMultiFixedPoolDecalSystemClass(NUM_DAMAGE_POOLS, DamagePoolSizes),\n+\tMultiFixedPoolDecalSystemClass(NUM_DAMAGE_POOLS, (const uint32 *)Unknown_B93ACC),\n \tClient(client),\n"
+  },
+  {
+   "input": "dam-less-index",
+   "from_input": "dam-branch-anonymous",
+   "note": "Use literal array indices.",
+   "sources_sha256": "ec8949b352e822541b9fede54a1e252a993df12738d5c8e708ca447854977366",
+   "masked_different_bytes": {
+    "co": {
+     "0x6FB1E0": 4,
+     "0x6FD310": 0,
+     "0x7014B0": 4,
+     "0x701D70": 4,
+     "0x702240": 4,
+     "0x7045F0": 4
+    }
+   },
+   "code_bytes": 920,
+   "code_section_sha256": "6c3c17bab4a7b38bc487bc6cd72dc8c92f7fcae4e5508952c8a3fc7d9d66ac75",
+   "masked_sha256": "0ffc197a344028ae3b84677219a1c23f8ae12968d17cd789b966a67c0ea637d6",
+   "patch": "--- a/app/client/co.cpp\n+++ b/app/client/co.cpp\n@@ -26,3 +26,3 @@\n \n-enum { DAMAGE_POOL_SPOT, DAMAGE_POOL_LINE, DAMAGE_POOL_BLOTCH, NUM_DAMAGE_POOLS };\t// NAME 2 builder: the 0x6FD310 array indices; NUM_DAMAGE_POOLS from its FAIL_IF\n+#define NUM_DAMAGE_POOLS 3\t// NAME 2 builder: the FAIL_IF's name\n \n@@ -1804,3 +1804,3 @@\n \n-\t\tarrays[DAMAGE_POOL_SPOT] = t;\n+\t\tarrays[0] = t;\n \t\tif (t) {\n@@ -1814,3 +1814,3 @@\n \n-\t\tarrays[DAMAGE_POOL_LINE] = t;\n+\t\tarrays[1] = t;\n \t\tif (t) {\n@@ -1826,3 +1826,3 @@\n \n-\t\tarrays[DAMAGE_POOL_BLOTCH] = t;\n+\t\tarrays[2] = t;\n \t\tif (t) {\n@@ -1833,3 +1833,3 @@\n \t}\n-\tif (arrays[DAMAGE_POOL_SPOT] || arrays[DAMAGE_POOL_LINE] || arrays[DAMAGE_POOL_BLOTCH]) {\n+\tif (arrays[0] || arrays[1] || arrays[2]) {\n \t\tbool *changed[NUM_DAMAGE_POOLS] = { spot_changed, line_changed, blotch_changed };\n"
+  },
+  {
+   "input": "dam-less-capacity",
+   "from_input": "dam-branch-anonymous",
+   "note": "Drop the common inventory limits.",
+   "sources_sha256": "f5bfc3c4c7c12b87fda19cba35950259a1861aef96e9513c5a632132585cbe52",
+   "masked_different_bytes": {
+    "co": {
+     "0x6FB1E0": 4,
+     "0x6FD310": 0,
+     "0x7014B0": 0,
+     "0x701D70": 0,
+     "0x702240": 4,
+     "0x7045F0": 0
+    },
+    "sclient": {
+     "0x701D70": 0,
+     "0x702240": 4,
+     "0x74D990": 3,
+     "0x758210": 0
+    }
+   },
+   "patch": "--- a/app/shared/auxdata/aux_roots.h\n+++ b/app/shared/auxdata/aux_roots.h\n@@ -68,4 +68,4 @@\n \t\tUnknown428(0),\n-\t\tEquipped(\"Equipped\", NUM_EQUIPMENT_SLOTS),\n-\t\tCargo(\"Cargo\", NUM_CARGO_SLOTS)\n+\t\tEquipped(\"Equipped\", 20),\n+\t\tCargo(\"Cargo\", 40)\n \t{\n--- a/app/shared/auxdata/aux_shipinv.h\n+++ b/app/shared/auxdata/aux_shipinv.h\n@@ -18,4 +18,2 @@\n #include \"aux_roots_item.h\"\n-\n-enum { NUM_CARGO_SLOTS = 40, NUM_EQUIPMENT_SLOTS = 20 };\t// NAME 2 builder: Ship.Inventory and Hulk construct the same Cargo and Equipped arrays\n \n@@ -45,9 +43,9 @@\n \tEquipMountModel(\"EquipMountModel\", \"\"),\n-\tMounts(\"Mounts\", NUM_EQUIPMENT_SLOTS),\n-\tMountBoneNames(\"MountBoneNames\", NUM_EQUIPMENT_SLOTS),\n+\tMounts(\"Mounts\", 20),\n+\tMountBoneNames(\"MountBoneNames\", 20),\n \tFutureWeapons(\"FutureWeapons\"),\n \tFutureDevices(\"FutureDevices\"),\n-\tCargo(\"Cargo\", NUM_CARGO_SLOTS),\n-\tEquipped(\"Equipped\", NUM_EQUIPMENT_SLOTS),\n-\tAmmo(\"Ammo\", NUM_EQUIPMENT_SLOTS),\n+\tCargo(\"Cargo\", 40),\n+\tEquipped(\"Equipped\", 20),\n+\tAmmo(\"Ammo\", 20),\n \tHull(\"Hull\", 1),\n"
+  },
+  {
+   "input": "dam-less-quadrant",
+   "from_input": "dam-branch-anonymous",
+   "note": "Drop the quadrant count.",
+   "sources_sha256": "aac1afd08d58f1ef299411aea8b110709dbb000042d0da623dfbc8bf75c947fe",
+   "masked_different_bytes": {
+    "co": {
+     "0x6FB1E0": 4,
+     "0x6FD310": 0,
+     "0x7014B0": 0,
+     "0x701D70": 0,
+     "0x702240": 0,
+     "0x7045F0": 0
+    },
+    "sclient": {
+     "0x701D70": 0,
+     "0x702240": 4,
+     "0x74D990": 3,
+     "0x758210": 0
+    }
+   },
+   "patch": "--- a/app/client/co.cpp\n+++ b/app/client/co.cpp\n@@ -2156,3 +2156,3 @@\n \t}\n-\tfloat quadrant[NUM_DAMAGE_QUADRANTS];\n+\tfloat quadrant[4];\n \t{\n@@ -2162,3 +2162,3 @@\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < NUM_DAMAGE_QUADRANTS; i++) {\n+\t\t\tfor (int i = 0; i < 4; i++) {\n \t\t\t\tquadrant[i] = 1.0f - WWMath::Clamp(t->Get_Value(i), 0.0f, 1.0f);\n@@ -2166,10 +2166,10 @@\n \t\t} else {\n-\t\t\tfor (int i = 0; i < NUM_DAMAGE_QUADRANTS; i++) quadrant[i] = 0.0f;\n-\n-\n-\n-\t\t}\n-\t}\n-\tint level[NUM_DAMAGE_QUADRANTS];\n-\tfor (int i = 0; i < NUM_DAMAGE_QUADRANTS; i++) {\n+\t\t\tfor (int i = 0; i < 4; i++) quadrant[i] = 0.0f;\n+\n+\n+\n+\t\t}\n+\t}\n+\tint level[4];\n+\tfor (int i = 0; i < 4; i++) {\n \t\tlevel[i] = Unknown_Damage_Level(quadrant[i]);\n--- a/app/shared/auxdata/aux_roots.h\n+++ b/app/shared/auxdata/aux_roots.h\n@@ -61,3 +61,3 @@\n \t\tOwner(\"Owner\", \"\"),\n-\t\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", NUM_DAMAGE_QUADRANTS, 1.0f),\n+\t\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", 4, 1.0f),\n \t\tDamageSpot(\"DamageSpot\", NUM_DAMAGE_SPOTS),\n--- a/app/shared/auxdata/aux_roots_ship.h\n+++ b/app/shared/auxdata/aux_roots_ship.h\n@@ -108,3 +108,3 @@\n \n-enum { NUM_DAMAGE_QUADRANTS = 4, NUM_DAMAGE_SPOTS = 15, NUM_DAMAGE_LINES = 10, NUM_DAMAGE_BLOTCHES = 5 };\t// NAME 2 builder: 0xB93ACC and Ship's DamageSpot, DamageLine, DamageBlotch lengths\n+enum { NUM_DAMAGE_SPOTS = 15, NUM_DAMAGE_LINES = 10, NUM_DAMAGE_BLOTCHES = 5 };\t// NAME 2 builder: 0xB93ACC and Ship's DamageSpot, DamageLine, DamageBlotch lengths\n \n@@ -229,3 +229,3 @@\n \tTradeMoney(\"TradeMoney\", MoneyType(0)),\n-\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", NUM_DAMAGE_QUADRANTS, 1.0f),\n+\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", 4, 1.0f),\n \tDamageSpot(\"DamageSpot\", NUM_DAMAGE_SPOTS),\n"
+  },
+  {
+   "input": "dam-less-category",
+   "from_input": "dam-branch-anonymous",
+   "note": "Drop the common manufacturing bound.",
+   "sources_sha256": "735cd35989e0f42d85c86d9fd02f7a9625732fb82829e34cdff3634d8fd7628f",
+   "masked_different_bytes": {
+    "co": {
+     "0x6FB1E0": 4,
+     "0x6FD310": 0,
+     "0x7014B0": 0,
+     "0x701D70": 0,
+     "0x702240": 0,
+     "0x7045F0": 0
+    }
+   },
+   "code_bytes": 920,
+   "code_section_sha256": "6c3c17bab4a7b38bc487bc6cd72dc8c92f7fcae4e5508952c8a3fc7d9d66ac75",
+   "masked_sha256": "0ffc197a344028ae3b84677219a1c23f8ae12968d17cd789b966a67c0ea637d6",
+   "patch": "--- a/app/shared/auxdata/aux_manu.h\n+++ b/app/shared/auxdata/aux_manu.h\n@@ -21,4 +21,2 @@\n #include \"aux_roots_item.h\"\n-\n-enum { NUM_MFG_CATEGORY_CHILDREN = 5 };\t// NAME 2 builder: the two five-entry lists under each PrimaryCategories item\n \n@@ -54,3 +52,3 @@\n \t\tID(\"ID\", -1),\n-\t\tSubcategories(\"Subcategories\", NUM_MFG_CATEGORY_CHILDREN)\n+\t\tSubcategories(\"Subcategories\", 5)\n \t{\n@@ -126,3 +124,3 @@\n \tName(\"Name\", \"\"),\n-\tCategories(\"Categories\", NUM_MFG_CATEGORY_CHILDREN)\n+\tCategories(\"Categories\", 5)\n {\n"
+  },
+  {
+   "input": "dam-less-damagedims",
+   "from_input": "dam-branch-anonymous",
+   "note": "Drop the spot, line and blotch limits.",
+   "sources_sha256": "faa285574fa960e172272dd4ae68073dad702586843c23db51d95b869242b533",
+   "masked_different_bytes": {
+    "co": {
+     "0x6FB1E0": 4,
+     "0x6FD310": 0,
+     "0x7014B0": 0,
+     "0x701D70": 0,
+     "0x702240": 0,
+     "0x7045F0": 0
+    },
+    "sclient": {
+     "0x701D70": 0,
+     "0x702240": 4,
+     "0x74D990": 3,
+     "0x758210": 0
+    }
+   },
+   "patch": "--- a/app/client/co.cpp\n+++ b/app/client/co.cpp\n@@ -34,3 +34,3 @@\n // MultiFixedPoolDecalSystemClass, then four factors the size functions multiply\n-uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = { NUM_DAMAGE_SPOTS, NUM_DAMAGE_LINES, NUM_DAMAGE_BLOTCHES };\t// NAME 2 builder: 0xB93ACC passed to the decal system at 0x6F2820; was Unknown_B93ACC\t// 0xB93ACC\n+uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = { 15, 10, 5 };\t// NAME 2 builder: 0xB93ACC passed to the decal system at 0x6F2820; was Unknown_B93ACC\t// 0xB93ACC\n float Unknown_B93AD8 = 0.1f;\t\t\t// 0xB93AD8\n@@ -1796,5 +1796,5 @@\n \tFAIL_IF(!proj_decal_manager) {return;}\n-\tbool spot_changed[NUM_DAMAGE_SPOTS];\n-\tbool line_changed[NUM_DAMAGE_LINES];\n-\tbool blotch_changed[NUM_DAMAGE_BLOTCHES];\n+\tbool spot_changed[15];\n+\tbool line_changed[10];\n+\tbool blotch_changed[5];\n \tconst DeltaArray<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];  // NAME 2 builder\n@@ -1806,3 +1806,3 @@\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < NUM_DAMAGE_SPOTS; i++) spot_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n+\t\t\tfor (int i = 0; i < 15; i++) spot_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n \t\t} else {\n@@ -1816,3 +1816,3 @@\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < NUM_DAMAGE_LINES; i++) line_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n+\t\t\tfor (int i = 0; i < 10; i++) line_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n \t\t} else {\n@@ -1828,3 +1828,3 @@\n \t\tif (t) {\n-\t\t\tfor (int i = 0; i < NUM_DAMAGE_BLOTCHES; i++) blotch_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n+\t\t\tfor (int i = 0; i < 5; i++) blotch_changed[i] = t->Get_Item(i)->Is_Changed();\t// NAME 2 builder [i 1]\n \t\t} else {\n--- a/app/shared/auxdata/aux_roots.h\n+++ b/app/shared/auxdata/aux_roots.h\n@@ -62,5 +62,5 @@\n \t\tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", NUM_DAMAGE_QUADRANTS, 1.0f),\n-\t\tDamageSpot(\"DamageSpot\", NUM_DAMAGE_SPOTS),\n-\t\tDamageLine(\"DamageLine\", NUM_DAMAGE_LINES),\n-\t\tDamageBlotch(\"DamageBlotch\", NUM_DAMAGE_BLOTCHES),\n+\t\tDamageSpot(\"DamageSpot\", 15),\n+\t\tDamageLine(\"DamageLine\", 10),\n+\t\tDamageBlotch(\"DamageBlotch\", 5),\n \t\tUnknown420(0),\n--- a/app/shared/auxdata/aux_roots_ship.h\n+++ b/app/shared/auxdata/aux_roots_ship.h\n@@ -108,3 +108,3 @@\n \n-enum { NUM_DAMAGE_QUADRANTS = 4, NUM_DAMAGE_SPOTS = 15, NUM_DAMAGE_LINES = 10, NUM_DAMAGE_BLOTCHES = 5 };\t// NAME 2 builder: 0xB93ACC and Ship's DamageSpot, DamageLine, DamageBlotch lengths\n+enum { NUM_DAMAGE_QUADRANTS = 4 };\t// NAME 2 builder: 0xB93ACC and Ship's DamageSpot, DamageLine, DamageBlotch lengths\n \n@@ -230,5 +230,5 @@\n \tVisibleQuadrantDamagePercent(\"VisibleQuadrantDamagePercent\", NUM_DAMAGE_QUADRANTS, 1.0f),\n-\tDamageSpot(\"DamageSpot\", NUM_DAMAGE_SPOTS),\n-\tDamageLine(\"DamageLine\", NUM_DAMAGE_LINES),\n-\tDamageBlotch(\"DamageBlotch\", NUM_DAMAGE_BLOTCHES),\n+\tDamageSpot(\"DamageSpot\", 15),\n+\tDamageLine(\"DamageLine\", 10),\n+\tDamageBlotch(\"DamageBlotch\", 5),\n \tUnknown2390(0),\n"
+  }
+ ]
+}
