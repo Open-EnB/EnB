@@ -68,7 +68,7 @@ std::string Unknown_7E9CB0(int category)
 // 0x7EA190
 std::string Unknown_7EA190(int id)
 {
-	std::char_traits<char>::length; switch (id) {	// device (D302): dead-read, holds 0x7EA190 (the named char_traits::length, no code, puts the assign at the client's sites)
+	switch (id) {
 		case -1: return "im_default.tga";
 		case 100: return "im_000.tga";
 		case 101: return "im_001.tga";
@@ -111,12 +111,12 @@ std::string Unknown_7EA190(int id)
 		case 209: return "im_03.tga";
 		case 210: return "im_03.tga";
 		case 211: return "im_03.tga";
-		default:
+		default: {
 			G_ASSERT(0);
 			return "im_default.tga";
+		}
 	}
 }
-
 
 
 
@@ -159,10 +159,10 @@ std::string Unknown_7EAFE0(int category)
 
 
 
-// 0x7EB4D0: as 0x7EA190 (the named char_traits::length before the switch, D272)
+// 0x7EB4D0
 std::string Get_Item_Type_Name(int type)
 {
-	std::char_traits<char>::length; switch (type) {	// device (D302): dead-read, holds 0x7EB4D0 0x42B320 0x7EC3B0
+	switch (type) {
 		case -1: return "";
 		case 100: return "Beam Weapon";
 		case 101: return "Projectile Weapon";
@@ -205,9 +205,10 @@ std::string Get_Item_Type_Name(int type)
 		case 209: return "Gemstone";
 		case 210: return "Gas";
 		case 211: return "Core Metal";
-		default:
+		default: {
 			G_ASSERT(0);
 			return "";
+		}
 	}
 }
 
