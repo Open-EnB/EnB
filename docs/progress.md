@@ -4,6 +4,43 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-14 (17:30 PST, day; interactive coordinator session on harness/2026-12-14, the user at hand): section 4 F worked through (the harness items), the test plan reviewed and the retail baselines captured again through antprox-rs after P-AP1 / P-AP2's answers (D322); no reconstruction change (#631 merged in: _play3's tint 6 / 15 -> 1 / 16)
+
+- **Landed** (31 commits; builders on the main tree, Opus; one Sonnet runner): D322 (antprox-rs places every build's inputs
+  from the wire, `/DUMP:`); antprox-rs as the replay proxy too (the store's tools/antprox, store commit 8f6be53, local);
+  `e2e.py --retail --exe PATH` (the two-stage exact image run as retail); `battery.py` (every stored set on one client, then
+  `baseline.py verify`); scenarios for recordings 3-6 (`play6` in the default set, now 26; `_play3`, `_play4`, `_play5`;
+  `_wip_play2`: recording 2 crashes retail too); the draws-stable event behind `wait-quiet proxy`; the gadget lookup (C7:
+  `d3d8shot_ui.c`, `uilookup.py`, `gadgetkeys.py`; 111 of 111 default-set clicks resolved on R, X and O); `expect-ink` on the
+  vendor and job lists and the space nameplate; ui_skill_info / ui_symbolchat in play1_windows, the interrupt display in
+  `_play4`; four creation scenarios (`ui_charname`: Net-7's refusals 8, 10, 11, 12 alike on R, X, O; `ui_charcreator`,
+  `ui_chardecal_swatch` / `_secret`); clienttest on the real chat_defs.obj, BASE-1091's Width= section and opcode 96's
+  time_t (106 checks); pklayout compiling again (263 sizes, 814 offsets); udpreplay `cord` (connect timeout,
+  Cancel_Connect, 5 / 5); `tools/re/peidentity.py` (IMG-04: X equal to retail, O's 92 differences listed); `dumpquads.py`.
+- **Found:** B-41 (WW3D particle quads of stale size tint `_play3`'s p120 shot; retail too) and B-42 (decal 1000 crashes
+  every client, retail included); the GDI HTML viewer, AVI capture, DirectDraw and AIL_open_3D_listener are dead in retail;
+  ui_pterm is never built (B-10 not exercisable); UI-02's code_back: X matches retail, O turns the narrator's head
+  otherwise (open); the exact image's .bss differs from retail's (KernelClass::Instance 0xBDADB8 against 0xBDADBC).
+- **Test plan:** R / X / O named per run; IMG-04, ST-03, RD-06, AUTH-01-04 added (from gaps another thread passed along
+  on the user's behalf); the second SP-06 renamed SP-13; B-32 exercised.
+- **Retail captured again** (2026-12-14 / 15, 54 runs, 3 of each stored set plus ui_charname, ui_charcreator,
+  ui_chardecal_swatch; the superseded runs moved to the store's ignored `.staging/superseded-20261214/`; the store's
+  working tree, uncommitted: the user commits). Batteries at 91115a204 + #631 (O 18c304bf8ffb, X fb07a3f7160a): default O
+  19 / 26 SAME, X 3 / 26 SAME (1-4 cell shots against a noise max of 0, matrices outside three runs' spread); every live set
+  DIFF on both. Three retail runs are too thin a floor: a `battery.py retail` control comes before any verdict.
+- **Elsewhere:** PR #638 (tools/device-claims, merged df08dd76e, recorded at another session's request): contributors
+  are steered to the device register (`docs/data/budget-devices.md`) first; declarations tuned for pad-held addresses
+  (D279) wait for one final pass, since replacing devices changes headers and moves the symbol keys (declarations the client
+  evidences are welcome any time); `tools/claims.py` takes device units (`device 0xADDR`, `device 0xSTART-0xEND`,
+  `device app/client/FILE.cpp`) and notes, not refuses, pad-held addresses in a function unit; `budgetdev.py check` lists
+  removed devices; `verify_pr.py` reports devices removed and added (never the verdict); CONTRIBUTING.md, AGENTS.md, the
+  claim form and github-plan 4.5.2 updated (D323). Not yet exercised: a real verify with the new `verify_pr.py`, the
+  claims Action answering a device claim. PR #636 (vessellaj) made 14 pad-held addresses exact by declarations and include
+  order, mostly inferred: some may flip as headers change; pad-held.json unchanged (the handoff's residue.py decides).
+- **Calls** (D246): `_play3` / `_play4` stop before the sessions retail crashes in; the account screens run with
+  /NOPATCHES in battery.py; no app/ fix for B-41 / B-42 (retail's behaviour); a shared harness repo
+  (`Open-EnB/EnB-TestBench`, the EnB-Next thread's proposal) is extracted only after this branch reaches master.
+
 ### 2026-12-13 (21:30 PST, day; coordinator session on run/2026-12-13, PR #607, corrections PR #614, the user at hand; a second machine, the Mac, worked section 4 item A on names/2026-12-13): the user's P-TH1 answer (D318: a figure without the thunk table here, the names by search on the Mac) and section 4's items B, C, E and G worked in order, A on the Mac; two-stage exact image 95.54 % -> 95.82 % masked (8,256,447 -> 8,280,969), no-thunk 98.62 % -> 98.93 %, raw unequal 386,677 -> 354,395; exact functions 26,808 -> 26,829; 0 lost outright
 - **Session** Opus coordinator (T3 Code, delegate_task) on the workstation; the Mac a linked T3 environment running one Opus (high) lane coordinator for item A (names/2026-12-13, pushed by it, landed here through the Windows verify). Builders: T1 (Sonnet), IM1-IM6, E1, G1-G3 (Opus medium; IM4 high). Briefs `.work/run-2026-12-13-day/brief-im-common.md`, `brief-src-common.md`; plan log `.work/run-2026-12-13-day/plan.md` (calls C1-C37). Start: `run_branch.py cleanup` (run/2026-12-12, wt/I2B, the IM4 worktree), the unpushed afternoon commit rebased onto master's #598 / #599 / #600.
 - **Landed** T1 (imagediff's no-thunk figure without lane A, D318 (a); a silent full stage-2 link told by the link stamps; progress.py refuses such a row); G1 (budget register's open rows 40 -> 12, budgetdev's overload / goto / member-rename reads); G2 / G2B (40 placements marked; 33 files renamed into retail's object order, pkmsg* among them on the user's word that abbreviations are allowed; version.cpp, camctrl_warp, camera_controller_null); G3 (field names, DbgStepDeque as std::stack, FilterDelay a SecondsClass, stale text); E1 (Unknown_671300Class and ThrustButtonClass as objects of their own: an object's plain .rdata precedes its vtables); IM1 (.bss gap fills as D137 placements, optdlg absorbs unknown_847d20, `bssorder.py`: VC6 orders an object's .bss by identifier); IM2 (OLDNAMES searched after LIBCMT in the exact link: COMSUPP's 7 bytes; eight emission-order fixes); IM3 / IM3B (the -48 .bss root was stage 1's ui_registration placeholder lengths: LINK sizes the .data group by them; `stage1data.py plan --short`, `datatail`; order-fit .bss names); IM4 / IM4B (unique_design_id_lookup by `<strstream>`, rs_list / rs_proj_sup / harvestable include orders; `lagmodel.py reorder`'s per-move report); IM4C / IM4D (the .idata order: LINK sorts the IAT with msvcrt's unstable qsort, VC6-era msvcrt gives the client's; the exact link uses a byte-checked LINK copy importing a shim with VC6's qsort, D320: .idata all equal, +3,331); IM5 / IM6 (Matrix4 -> Matrix4x4 and Matrix3 -> Matrix3x3, Zero Hour's dated change, the thunk order and the .bss order); the Mac's 18 commits (the name state synced, 9,373 -> 10,536 slots on the order; class / template names, access fixes by friend declarations, PacketTaskInfo, PlayerVarAuxData's VectorClass, FontManager with its stage-1 branch, `statesearch.py`: LINK's hash step inverted and a meet-in-the-middle word search).
@@ -856,6 +893,7 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D320 | 2026-12-13 | coordinator (D246, C30): **the exact link (`build.py link --program client-exact`, both stages) runs a private byte-checked copy of LINK.EXE whose MSVCRT.dll import reads ENBCRT.dll**, a shim with VC6-era msvcrt's middle-pivot qsort that forwards everything else (`tools/vc6/mkenbcrt.py`, `enbcrt.c`). LINK sorts the IAT with msvcrt's unstable qsort, so the linking machine's msvcrt set retail's order; the VC6 media's msvcrt reproduces all 17 DLLs. The one client build, verify, the harness and the VMs keep the installed LINK (D286) | the client's .idata; LINK.EXE 0x40F580 |
 | D321 | 2026-12-13 | coordinator (D246, C26): **stage 1's stand-ins are regenerated with `stage1data.py plan --short 40`**: LINK sizes the .data group by its line objects' contributions, so the ui_registration placeholders' lengths (not only their slots) set where .bss starts; `datatail` checks the predicted tail (binary.md §5.15) | retail's .bss start 0xBDA908 |
 | D322 | 2026-12-14 | the user (P-AP1, P-AP2): **antprox places every client's inputs from the wire alone, retail's and ours alike (AntaresProxy-Rust RS25: no read of the client's memory on any build), and dumps chosen opcodes' payloads with the hidden `/DUMP:<hex>,<hex>` (RS27, both directions, verbose or not)**. Live retail-against-ours position comparisons need no diagnostic proxy; `tools/harness/antprox_frames_patch.py` is retired | B-31: retail jumped 3 / 32 at a warp's start, ours 15 / 33, only because the proxy read retail's frames; the warp press's three local steps (BR-POS-031) now copied too |
+| D323 | 2026-12-14 | the user (PR #638): **a change that removes a budget device (D302) and loses no pair is kept with no pair gained**, when the replacement is the client's own form with its evidence named (a device traded for another unevidenced form does not count); `vc6-verify` scores it as `budget devices -N` | devices are open work contributors can claim (`claims.py device ...`) |
 
 ## 3. Open decisions
 
@@ -1072,14 +1110,17 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
    * The e2e harness: (a) recording 2 (alex7) crashes retail and ours at its first starbase (StarbaseInterface::One_Time
      0x634140: the recorded starbase sends no avatar with the logged-in client's AvatarID; `_wip_play2`): antreplay would
      have to map an EA recording's avatar to the client's (an AntaresProxy change, the user's); (b) the gadget
-     lookup (C7): 19 gadgets.txt entries keep no key (11 clicked by no scenario; create.next / create.previous land on
-     another gadget on the name page, select.slot1 on the avatar's body, class.privateer / scout / seeker on none:
-     re-place those points); `rdrag gadget` still takes the table point; (e) ui_avatar_dialog needs
+     lookup (C7): `rdrag gadget` still takes the table point; drop ui_charcreate's three no-op class clicks (privateer /
+     scout / seeker have no button in the client) at the next capture; (e) ui_avatar_dialog needs
      packet 0x90 (Net-7 answers 0x8D with a talk tree; no recording holds it); ui_pterm is never built (0x5DDCA0 has no
      caller); (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
      difference a landing's effect. `_play7` is no handoff check (long idle); the user offers a recording without idle
      periods to replace it; check whether it still shows ours-only starbase stalls over 5 s.
+   * The batteries against the retail runs of 2026-12-14 (log entry): run `battery.py retail` as the control before reading
+     any DIFF; then X's default set (3 / 26 SAME against O's 19), X's play1 `expect-ink` on the nameplate (116 against
+     250, 6 packets: the playback race?), O's sb_jobs_accept (MISSION_FORFEIT not seen) and sb_manufacture_make
+     (MANUFACTURE_ITEM_CATAGORY not seen), sp_dock / sp_land's draw counts on both (264 / 275 against 318 / 301).
    * B-01 / B-02 (test-plan.md), the camctrl_pland / camctrl_takeoff fixes, never exercised: a server that sends
      CAMERA_CONTROL 1 at a landing (state 7), and a planet where the cockpit's warp button is live in view mode 1.
    * Character creation: errors 9 (NameWithNumbers, Net-7 never checks characters) and 13 (NameRestricted: a
