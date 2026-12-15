@@ -894,6 +894,7 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D321 | 2026-12-13 | coordinator (D246, C26): **stage 1's stand-ins are regenerated with `stage1data.py plan --short 40`**: LINK sizes the .data group by its line objects' contributions, so the ui_registration placeholders' lengths (not only their slots) set where .bss starts; `datatail` checks the predicted tail (binary.md §5.15) | retail's .bss start 0xBDA908 |
 | D322 | 2026-12-14 | the user (P-AP1, P-AP2): **antprox places every client's inputs from the wire alone, retail's and ours alike (AntaresProxy-Rust RS25: no read of the client's memory on any build), and dumps chosen opcodes' payloads with the hidden `/DUMP:<hex>,<hex>` (RS27, both directions, verbose or not)**. Live retail-against-ours position comparisons need no diagnostic proxy; `tools/harness/antprox_frames_patch.py` is retired | B-31: retail jumped 3 / 32 at a warp's start, ours 15 / 33, only because the proxy read retail's frames; the warp press's three local steps (BR-POS-031) now copied too |
 | D323 | 2026-12-14 | the user (PR #638): **a change that removes a budget device (D302) and loses no pair is kept with no pair gained**, when the replacement is the client's own form with its evidence named (a device traded for another unevidenced form does not count); `vc6-verify` scores it as `budget devices -N` | devices are open work contributors can claim (`claims.py device ...`) |
+| D324 | 2026-12-14 | the user: **replays stay the cheap, portable smoke check and the carrier of EA's own server content (the default set, about 5 minutes; `_play4` / `_play5` occasional, no handoff check); everything a server must answer is tested live on the local Net-7. No further replay-side antprox / antreplay work** (no request-gated replay, no `/DUMP:` under `/REPLAY`, no avatar mapping for recording 2, no `/spawn` in the replay); `_play7` retired with no replacement recording | the local Net-7 server and database now cover what the recordings stood in for; the replay set's unique value is EA content (other players, a group, a named ship's interrupt) and its cost and portability |
 
 ## 3. Open decisions
 
@@ -1107,16 +1108,14 @@ E. **Data, imports, relocations (lane D).**
      they are.
 
 F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
-   * The e2e harness: (a) recording 2 (alex7) crashes retail and ours at its first starbase (StarbaseInterface::One_Time
-     0x634140: the recorded starbase sends no avatar with the logged-in client's AvatarID; `_wip_play2`): antreplay would
-     have to map an EA recording's avatar to the client's (an AntaresProxy change, the user's); (b) the gadget
+   * The e2e harness: (b) the gadget
      lookup (C7): `rdrag gadget` still takes the table point; drop ui_charcreate's three no-op class clicks (privateer /
      scout / seeker have no button in the client) at the next capture; (e) ui_avatar_dialog needs
      packet 0x90 (Net-7 answers 0x8D with a talk tree; no recording holds it); ui_pterm is never built (0x5DDCA0 has no
      caller); (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
-     difference a landing's effect. `_play7` is no handoff check (long idle); the user offers a recording without idle
-     periods to replace it; check whether it still shows ours-only starbase stalls over 5 s.
+     difference a landing's effect. Check live whether ours stalls over 5 s at a starbase where retail does not (the
+     question `_play7`, retired by D324, carried).
    * The batteries against the retail runs of 2026-12-14 (log entry): run `battery.py retail` as the control before reading
      any DIFF; then X's default set (3 / 26 SAME against O's 19), X's play1 `expect-ink` on the nameplate (116 against
      250, 6 packets: the playback race?), O's sb_jobs_accept (MISSION_FORFEIT not seen) and sb_manufacture_make
@@ -1130,11 +1129,10 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      retail / exact-image runs and 0 / 0 / -6 on the one client build, every function on the path byte-exact: the one
      client build draws GlobalRandom in another order (unproven); have the proxy read the seed 0xBDBB84 and the
      narrator's +0x250..+0x270 at each shot, ours against the exact image.
-   * antprox (AntaresProxy-Rust): its replay never answers CLIENT_CHAT_REQUEST 0x00A3 (antreplay: "needs no answer",
-     2026-12-14), and `/DUMP:` is a Net-7-profile switch antprox-rs refuses under `/REPLAY`; a request-gated replay; its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's URL
-     edits: correct the label, add 82663b2f if EA's exe should be recognised).
+   * antprox (AntaresProxy-Rust): its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's
+     URL edits: correct the label, add 82663b2f if EA's exe should be recognised). Replay-side work is dropped (D324).
    * Server-side aux data (D308): a send side for the factory's roots (wt/IN-server; it moves co's keys by 48 at
-     auxdata.h, so it is decided on the final tree); the same spawn through a `/spawn` command in antprox's replay.
+     auxdata.h, so it is decided on the final tree).
 
 G. **Source faithfulness without image bytes** (at each file's next edit; none blocks completion).
    * Dead-code budget devices (D302): scan and measure the register at every handoff (`budgetdev.py measure`; a removal
