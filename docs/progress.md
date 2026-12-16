@@ -4,6 +4,15 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-16 (14:30 PST, day; coordinator session on run/2026-12-16, from origin/master ee1ea3866, the user at hand, standing by for the deterministic test bed thread): the test bed's client-exact findings worked (LOGIN byte 128, GLOBAL_CREATE_CHARACTER's tail, play1's texture offsets and LOD split), the behaviour audits brought up to date (one real row fixed, B-43), and on the user's word every object's .bss toward the client's; bssorder accuracy about 140 -> 175 of 216 objects (app 54 -> 97 of 136); 0 lost outright
+
+- **The garbage bytes (EnB-TestBench test-server.md section 9):** neither is a missing zero: retail sends bytes it never wrote in both places. LOGIN byte 128 is `LoginPacketClass::Name`'s unwritten tail holding a stale stack copy of udpconn's message buffer pointer (UDPConnectionClass::Send pushes it at 0x82D5E4): client 0xBE96B8, exact image 0xBE9660 at the start, 0xBE9688 now; a .bss layout difference, worked below and still open (section 4 B / F). GLOBAL_CREATE_CHARACTER is 539 bytes allocated, 512 written: the last 27 are heap leftovers in both clients (retail's 512-527 nonzero and stable); 528-538 zero in every retail run, garbage in 1 of 3 of ours: low priority. The test bed masks the clients' own leftovers by field (TestBench pktmask.py, PR #5) and keeps these two as differences.
+- **.bss (lane B), on the user's word for every object:** udpbss (udpconn.obj in the client's order: Lock, MessageBuffer, $S40, TheCordMgr, Mgr, Task), bssdrift, bssdrift2, bsslib, bssapp; 0 lost outright in every landing. Levers measured: explicit zero initialisers keep definition order after the hash-ordered group (D329); VC6's `$S` counter spends 1 per static data member declared in any class, 3 / 5 per dynamic initialiser, 1 per guard (bsslib dropped Renegade's WW3D::Min/MaxStaticSortLevel, which Zero Hour's ww3d.h lacks: five guard objects placed); struct-typed variables get 8-aligned sections; library members get no S/5 padding. bssorder.py keys function / template statics by full symbol and places static-only library objects. wlib's unknown_8b3e70.cpp split into a CRC-64 object unknown_8b4020.cpp (the client's two padding slots; 3 D66 moves 0x8B4020, 0x8B40A0, 0x8B41C0). hdrmembers: the client's initializer table agrees with ours in every app object (no missing initialiser), no header member has evidence; the rest is parked (section 4 B).
+- **Behaviour audits (audit builder):** behaudit all over app and, for the first time, the libraries, args with /FAs, tables, relocaudit, callgraph.py, uncalled.py: one real row, fixed (B-43: wwlib JPEGWriterClass::Write 0x9E3870 used _TheWritingFileFactory where the client reads _TheFileFactory 0xBC77DC; not exercised), 69 codegen rows into behaudit_known.tsv; test_behaudit's stale fixtures fixed. Rule D328.
+- **play1 (test bed):** the texture-scroll offsets in play1_p52 (uvscroll: every mapper matches retail; LinearOffset accumulates per Apply), from an LOD split at 3345 (lodpick: all 26,194 named functions and every reached constant equal by value; EA retail equals Net-7 retail), from six empty particle buffers ours drops at 3276 (lodhook's Optimize_LODs trace), from WWAudio's delayed-release thread waking on a real-time WaitForSingleObject (partlife with Frida: retail drops them too when its pass falls there): the test bed's, not the client's; TestBench builder wwrelease puts that thread on the virtual clock.
+- **Calls** (D246): D328, D329; the three udpbss / bssdrift2 / bssapp landings kept though the LOGIN pointer moved away (cancelling errors); permstr's `= 0` kept although it was on the parked list (the whole object matches); no placeholder header members (hdrmembers); main.obj / main.cpp left for the stage-1 branch; the main tree's libraries rebuilt after bsslib's ww3d2 rename broke bssapp's link check (a trap now).
+- **For the user:** run/2026-12-16 pushed and its PR opened (not merged); `/accept-d66` for the wlib split's three moves; Frida 17 and cdb are installed for runtime questions (TestBench README, Debuggers).
+
 ### 2026-12-16 (06:15 PST, overnight; coordinator run in EnB-TestBench on det/lockstep, not pushed, the user away): the deterministic test bed (test-plan section 11): a virtual clock in the client, input and shots by frame, and a test server of our own on the same clock; retail against retail equal on the login and character screens, the default set 1 / 26 -> 11 / 26 SAME (ours against retail 22 / 26); no reconstruction change
 
 - **Why:** retail measured against retail failed (the 2026-12-14 control 1 / 26 SAME): the shots differed in what the
@@ -972,6 +981,8 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D325 | 2026-12-15 | the user: **the harness lives only in Open-EnB/EnB-TestBench** (public). The shared tools (e2e and its scenarios, clientrun, baseline / battery, machine.py, the d3d8shot and mss32log proxies, the checks over their logs, their tests) and the test plan left EnB; the runners of EnB's own test programs (clienttest, udpreplay, kerneltest, movietest, auxreplay, auxdata_smoke, auxspawn, convert, fetch_reference, the vidtest group) moved to `tools/tests/` and import the harness through `tools/tests/testbench.py` (ENB_TESTBENCH, else a clone beside the tree), which also runs a harness script against this tree: `python tools/tests/testbench.py e2e.py run ...`. The harness finds this tree through machine.py's `enb_root` | user |
 | D326 | 2026-12-15 | the user: **the clients under test are retail (EA or Net-7: the baselines), the two-stage exact image (`build/programs/client-exact`, EnB's deliverable: "ours"), EnB-Next's transitional build (only to prove a transition step) and its portable build.** The one-stage link (`build.py link --program client`) is no test target (EA never built the game that way): it stays the link check (unresolved symbols, linkgate). EnB-TestBench's clientrun / e2e / battery run the exact image by default, as retail is; the handoff's image figure is the exact image's (D286's one-stage figure no longer required) | user |
 | D327 | 2026-12-16 | the user: **the tests run against a test server of our own in EnB-TestBench (`tools/testserver/`, C++ sharing EnB-Next's code, single-threaded on the client's virtual clock, the client's own protocol with no proxy, scriptable per test), not against the local Net-7 server and antprox**; the C# antreplay is not kept (its playback lives in the test server); recordings are the server's conformance data and the default set's playback, driven scenarios the method. Net-7 is under git (local, `svn-r2935` first) and takes no change for the tests | only a server on the client's clock makes runs repeat exactly; a proxy and Net-7's threads and wall clock cannot be made deterministic cheaply, and Net-7 is a dead end for the long term |
+| D328 | 2026-12-16 | coordinator (D246): **the behaviour audit at each handoff covers the Westwood libraries too** (`behaudit.py all` over app and every library object, not app alone). | The 2026-12-16 audit's one real row was in wwlib (0x9E3870 JPEGWriterClass::Write's file factory, B-43); app had none. |
+| D329 | 2026-12-16 | coordinator (D246): **.bss order by definition form before names.** Plain-data statics out of the client's order are fixed by explicit zero initialisers (`= 0` / `= NULL` / `= {0}`) with definitions in the client's order, which VC6 places after the hash-ordered group in definition order; a rename is used only where that cannot apply, and an order fit by rename over 2-3 variables is tagged NAME 2 as weak. A gap the client reserves that no code reaches may be one `Unknown_<client address>` global of exactly its size, only in the object the link's slot rule pins and only if every following object's address then equals the client's; otherwise no padding. Header static members are added or dropped only on client or EA-header evidence, scored by `bssorder.py accuracy` over app and every library. | Behaviour is unchanged and no name is guessed; a reserved gap is a real definition, not padding; placeholder members fixed 2 objects and broke 9 (2026-12-16). |
 
 ## 3. Open decisions
 
@@ -1092,15 +1103,21 @@ A. **The thunk table: names (lane A, 71 %).** The table is LINK's hash order of 
 
 B. **The `.bss` layout (lane B).** Absolute operands in code point at `.bss` objects placed elsewhere; every later operand
    waits on the first difference. Left:
-   * Globals that wait on the publics count (item A's split pointer): Mouse 0xBDAACC, cordchannel's 40 bytes at 0xBF40F0,
-     the 616 bytes at 0xBF4174 (after pkpointeffect.obj).
+   * State 2026-12-16 (7cfb93ba6): `bssorder.py` accuracy 175 of 216 objects (app 97 of 136; the libraries all but linegrp and
+     unknown_distortion, whose placeholder function names enter the keys).
+   * Guard objects with no client evidence: co and ui_refinery both fit +2 in any of seven shared headers
+     (control_keys_manager.h, soundlib.h, texture.h, permstr.h, name.h, delta.h, aux_manu.h); landdmap +2..+4;
+     unknown_4f7ef0; time_string_format, bandwidthaccounting and skillnam are not counter cases.
+   * Objects that need real function names: co_player_relationship, linegrp, unknown_distortion.
+   * sclient, gadget's head and ui_registration (renames across 9-17 entries).
+   * settings_store and main.obj (ATL `_Module` / COMDATs before their own `.bss`; main.obj and main.cpp are stand-ins on
+     build/2004-02-05, plus InException -> ExceptionInProgress there); version.obj's three unnamed variables (their order is
+     lost: a name chosen only to sort is refused, C29).
+   * Unreferenced gaps not pinned to one object: 616 bytes at 0xBF4174 among about 60 packet objects (pkeffect..pkverbrequest),
+     8 after encode, 8 after unknown_7cef30, 0x28 after cordchannel (0xBF40F0); the client's `.data` + `.bss` is 0x2E0 longer
+     than ours (unreferenced globals); three unpaired client `.bss` addresses 0xBE39F4, 0xBE8194, 0xC0BADC not traced.
+   * A two-sided shift probe tool is proposed (`.work/hdrmembers/shifts.py`, `solve.py`).
    * htmlview's four Alpha commons 0xC4153C-0xC41557 (no source form).
-   * The first nonzero level is now unknown_42f360 (-8): a 1-byte `_PermStringInit` from permstr.h would fit; no evidence.
-   * The `$S` guard-number objects (referral, unknown_474530, unknown_4f7ef0, intrface, encode, time_string_format): the
-     counter shift fits several values and no client evidence names the missing statics (the shift table is in
-     `.work/log/guardtable.log`).
-   * main.obj's ATL COMDAT order; version.obj's three unnamed variables (their order is lost: a name chosen only to
-     sort is refused, C29).
    * The Delta templates' UnknownGlobal commons (91; item A) and dx8wrapper's statics (Matrix4x4; item A).
    * The library / commons operands at about -752 wait on the app `.bss` total.
 
@@ -1199,9 +1216,12 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      own garbage bytes, the store captured again under `--det`, the live scenarios moved to the test server. Until then
      the older battery notes stand: X's play1 `expect-ink`, O's sb_jobs_accept and sb_manufacture_make, sp_dock /
      sp_land's draw counts.
-   * Check whether ours leaves a field uninitialized where retail writes it: LOGIN byte 128 differs from retail's in
-     every run (0x60 against 0xB8), and GLOBAL_CREATE_CHARACTER bytes 528-538 carry garbage in one of three runs of
-     ours where retail sends zeros (EnB-TestBench `docs/test-server.md` section 9).
+   * LOGIN byte 128 is a stale stack copy of udpconn's message buffer pointer (client 0xBE96B8, the exact image 0xBE9688 at
+     7cfb93ba6): a `.bss` layout difference (item B), not an uninitialised field. GLOBAL_CREATE_CHARACTER bytes 528-538 are
+     heap leftovers in the 27 bytes the client allocates but never writes (retail too), garbage in 1 of 3 runs of ours:
+     low priority, unexplained (EnB-TestBench `docs/test-server.md` section 9).
+   * B-43 (wwlib JPEGWriterClass::Write 0x9E3870 used `_TheWritingFileFactory`; the client's is `_TheFileFactory` 0xBC77DC):
+     fixed 2026-12-16, not exercised; it lives in EnB-TestBench test-plan section 5.
    * B-01 (test-plan.md), the camctrl_pland fix, never exercised: Net-7 changed locally to send CAMERA_CONTROL 1 at a
      landing's arrival (`landing_camera=1` in Net7Config.cfg, off by default; build Net7\bin_local_b01, sources backed up
      as `*.orig-20261214`; swap with `.work/b01/swap_server.py in|out|status`); run `sp_land_cam7` on R, X and O.
@@ -1251,7 +1271,7 @@ H. **Tools that serve A-E or the landings** (candidates for GitHub issues).
      nothing; pool.py `release VM --agent X` frees every lease of X; `lease` takes about 37 s per VM to start one;
      agy_report.py (`.work/coord/`) writes UTF-8; a per-job TMP for parallel cl on the host (the C1001 guess), only with an
      object-equality check.
-   * Crediting and audits: the tied identical COMDATs no client evidence places yet; relocaudit's check inside verify; a
+   * Crediting and audits: the tied identical COMDATs no client evidence places yet; behaudit / relocaudit should compare strings against EA's image (IMAGE_CLIENT) or filter RETAIL_DIFFERENCES; relocaudit's check inside verify; a
      short function alone in its own object between two exact ranges (timer_manager 0x4A0F90); D240's match audit
      (docs/data/match-audit.md is of 2026-11-19: `matchaudit.py workaround`, `budget`, `history`, `table`, its pad class
      reading pad-held.json); builder accuracy (clientimage's `crt_registered_starts` misses atexit registrations through
