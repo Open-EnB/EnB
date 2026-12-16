@@ -7,6 +7,7 @@
 #include "..\shared\unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include <algorithm>
+#include "rect.h"
 
 UIItemExaminationOptionsClass::UIItemExaminationOptionsClass(GadgetCollectionInterface *listener) :
 	VerticalDynamicWindow(0x82),
@@ -61,10 +62,12 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	Listener(listener),
 	Gadget(NULL)
 {
-	static Vector2 min_size(24.0f, 0.0f);
-	static Vector2 icon_size(16.0f, 16.0f);  // NAME 2 builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak)
+	const RectClass minimum(0, 0, 24.0f, 0.0f);	// NAME 2 builder: minimum width with no height requirement
+	static Vector2 min_size = minimum.Lower_Right() - minimum.Upper_Left();	// NAME 2 builder: 0x535CB0 passes this to Set_Desired_Size
+	const RectClass button(0, 0, 16.0f, 16.0f);	// NAME 2 builder: bounds of the toggle passed to Create
+	static Vector2 icon_size = button.Lower_Right() - button.Upper_Left();	// NAME 2 builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak)
 	std::vector<std::string> textures;
-	textures.size(); textures.size(); textures.size(); textures.size();	// device (D302): dead-read x4, holds 0x535CB0 0x536F40 (MemberCallback's constructor 0x536F40 out of line)
+
 	textures.push_back("if_check_off.tga");
 	textures.push_back("if_check_on.tga");
 	Toggle = ToggleButtonDynamicWindow::Create(textures, icon_size, listener, 0);
@@ -93,9 +96,6 @@ ItemOptionObject::~ItemOptionObject()
 	}
 	Remove_All(true);
 }
-
-
-
 
 
 

@@ -416,8 +416,8 @@ bool BridgeInterface::Set_View(int view)
 		FAIL_IF(!anim.AnimName) return(false);
 		std::string name = std::string(BridgeName) + "." + BridgeName + anim.AnimName;
 		Mesh->Unknown70 |= 1;
-		Mesh->Queue_Animation(0, view, name.c_str(), false, 1, anim.Reverse, 0, -1);
-		name.size();	// device (D302): dead-read, holds 0x53C670 (N36 2026-12-06: without it residue 97, as with the name direct-initialised, the transition through a pointer or a const reference, or the c_str() in a local; the name built by appends 164) (D130: the client's register allocation keeps &anim in ebx)
+		const std::pair<int, int> channel(0, view);	// NAME 2 builder: slot and process ID stored together at +0x18 and +0x1C by Queue_Animation (0x5B8EE0)
+		Mesh->Queue_Animation(channel.first, channel.second, name.c_str(), false, 1, anim.Reverse, 0, -1);
 	} else {
 		View = view;
 		ViewReached = view;

@@ -171,12 +171,12 @@ bool ChatWindowInterface::Load_Interface_Mesh(const char *name, const char *ini)
 void ChatWindowInterface::Create_Windows(unsigned int count)
 {
 	int window; FAIL_IF(!ChatWindows.empty()) return;
-	ChatWindows.reserve(count); ChatWindows.size();	// (dead, D130; not the client's: it sends reserve's size() out of line as the client's 0x571B70)	// device (D302): dead-read, holds 0x56FD30 0x571B70 0x571BD0 0x571E40 0x571E80
+	ChatWindows.reserve(count);
 	for (unsigned int i = 0; i < count; i++) {
 		GadgetSlider *slider = Add_Slider(i + 8, 0);
 		slider->Attach(InterfaceMesh, false, i);
 		ChatWinStruct *chat_win = new ChatWinStruct(slider, (i < 1) ? i : 1);
-		ChatWindows.push_back(chat_win); ChatWindows.size(); ChatWindows.size(); ChatWindows.size();	// (dead, D272: insert(P, X) 0x571BD0 out of line as the client, 0x56FEC5)
+		ChatWindows.push_back(chat_win);
 		char name[32];
 		sprintf(name, "vp%d_tl", i);
 		chat_win->TLBone = InterfaceMesh->Get_Bone_Index(name);
@@ -206,12 +206,12 @@ void ChatWindowInterface::Create_Windows(unsigned int count)
 		const Unknown67D430EntryStruct &entry = ChatHistory->Unknown_67D980(index++, &window);
 		if (entry.Text.length() == 0) break;
 		if (window < 0) continue;
-		ChatWindowClass *chat_win = Unknown_571810(window);
-
-
-
-
-
+		// VC6 vector iterators are pointers. The client guards the subtraction at 0x56FFC7
+		// and reads ChatWindows again at 0x56FFDA for the indexed window.
+		const std::vector<ChatWinStruct *> &windows = ChatWindows;	// NAME 2 builder: range for the history lookup
+		ChatWindowClass *chat_win = windows.begin() != NULL &&	// NAME 2 builder: the destination of this history entry
+			(unsigned int)window < (unsigned int)std::distance(windows.begin(), windows.end())
+			? ChatWindows[window]->ChatWindow : NULL;
 
 
 

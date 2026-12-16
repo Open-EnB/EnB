@@ -366,7 +366,7 @@ void DynamicWindowInterface::Add_Text(DynamicWindowClass *window, const char *fo
 }
 
 
-// (the dead element.Peek() after the Create spends the inline budget: both strings' _Eos called out of line, as the client's; D272)
+
 // 0x58B160
 void DynamicWindowInterface::Add_Text(const char *font_name, int row_index, unsigned int flags, const char *format, ...)
 {
@@ -379,7 +379,8 @@ void DynamicWindowInterface::Add_Text(const char *font_name, int row_index, unsi
 		_vsnprintf(text, 511, format, args);
 		va_end(args);
 	}
-	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(font_name, text, flags | 6); element.Peek();	// device (D302): dead-read, holds 0x58B160 (N36 2026-12-06: without it residue 7, the conversion written out 7, this class's own Add_Element 19, a base-typed local 80)  // NAME 2 builder: the text element created
+	unsigned int layout = 2;	// NAME 2 builder: FillX and FillY use 2 and 4 in HorizontalDynamicWindow::On_Child_Modified
+	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(font_name, text, flags | Or_Flags(layout, 4));  // NAME 2 builder: the text element created
 	MainWindow->Add_Element(element, row_index);
 }
 
