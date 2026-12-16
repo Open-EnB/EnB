@@ -127,7 +127,7 @@ void NavListLineDrawClass::Clear()
 
 
 
-// four dead sums after count grow the function's inline budget to the client's: the !data exit's inlined 0x7B9CD0 then expands clear() and shares the !co exit's tail
+
 // @0x7B9DC0
 void NavListLineDrawClass::Update(int index)
 {
@@ -136,7 +136,7 @@ void NavListLineDrawClass::Update(int index)
 	}
 	FAIL_IF(!Client) return;
 	std::vector<int> &object_list = List->List;  // NAME 5 assert: 'object_list.size() == 1'
-	int count = object_list.size(); (void)(count + 0); (void)(count + 1); (void)(count + 2); (void)(count + 3);	// device (D302): dead-read x4, holds 0x7B9DC0 0x42B320 0x7BA860 (only dead non-constant statements grow the budget; live rewrites, temporaries and unused locals do not, DC)  // NAME 2 builder: the path's object count
+	int count = object_list.size();  // NAME 2 builder: the path's object count
 	if (!count || (unsigned)index >= (unsigned)count) {
 		Clear();
 		return;
@@ -211,13 +211,17 @@ void NavListLineDrawClass::Update(int index)
 			}
 			start.Z = NAV_LINE_Z;
 			(*line)->Reset(start, end);
-			if (!(*line)->Unknown_In_Scene()) {
-				(*line)->Add(Scene.Peek());
+			Unknown_466920Class *segment = line->Peek();	// NAME 2 builder: the line reloaded after Reset at 0x7BA017
+			if (!segment->Unknown_In_Scene()) {
+				segment->Add(Scene.Peek());
 			}
 			start = end;
 			lines_drawn++;
-		} else if ((*line)->Unknown_In_Scene()) {
-			(*line)->Remove();
+		} else {
+			Unknown_466920Class *segment = line->Peek();	// NAME 2 builder: the line tested and removed at 0x7BA049
+			if (segment->Unknown_In_Scene()) {
+				segment->Remove();
+			}
 		}
 	}
 }
