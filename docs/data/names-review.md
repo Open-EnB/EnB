@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14942 | 2918 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4100 |
+| 2 | one namer's description of what it is or does | 14945 | 2918 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15989 | 4099 |
 
 ## For review (score 3 and below)
 
@@ -10008,7 +10008,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1A8` | `app/client/ui_refinery.cpp:535` | untagged neutral name |
 | 1 | `Unknown_5EDA10` | `app/client/ui_refinery.cpp:585` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_refinery.cpp:593` | untagged neutral name |
-| 1 | `index` | `app/client/ui_refinery.cpp:625` | neutral (D10)	// device (D302): dead-store, holds 0x5EDCC0 (DV3 2026-12-09: plain 0 / 3 or a read local index: residue 18, the inlined Set_Text's loads around 0x6D25D0) |
 | 1 | `Unknown_74D990` | `app/client/ui_refinery.cpp:649` | untagged neutral name |
 | 1 | `Unknown_5EE7F0` | `app/client/ui_refinery.cpp:708` | neutral (D10) |
 | 1 | `validity` | `app/client/ui_refinery.cpp:708` | the 'Validity' value |
@@ -23112,6 +23111,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `components` | `app/client/ui_refinery.cpp:252` | builder |
 | 2 | `validity` | `app/client/ui_refinery.cpp:264` | builder |
 | 2 | `value` | `app/client/ui_refinery.cpp:265` | builder |
+| 2 | `i` | `app/client/ui_refinery.cpp:387` | builder: style index, as in 0x5B1AF0 and 0x544C50 |
+| 2 | `name` | `app/client/ui_refinery.cpp:388` | builder: style name loaded before the mesh at 0x5EDD5A and 0x5EDE75 |
+| 2 | `font` | `app/client/ui_refinery.cpp:389` | builder: font returned by Get_Style |
 | 2 | `validity` | `app/client/ui_refinery.cpp:441` | builder |
 | 2 | `iterations` | `app/client/ui_refinery.cpp:443` | builder |
 | 2 | `list` | `app/client/ui_refinery.cpp:533` | builder: the target's KnownFormula list, when set |

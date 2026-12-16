@@ -381,12 +381,12 @@ bool RefineryInterface::Process_Input(int key)
 
 
 
-
-
 // @0x5ECBB0
 void RefineryInterface::Set_Text(int index, bool show, const char *text)
 {
-	const char *name = Unknown_B85C48[index]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	int i = index;	// NAME 2 builder: style index, as in 0x5B1AF0 and 0x544C50
+	const char *name = Unknown_B85C48[i];	// NAME 2 builder: style name loaded before the mesh at 0x5EDD5A and 0x5EDE75
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// NAME 2 builder: font returned by Get_Style
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!show);
@@ -622,13 +622,13 @@ void RefineryInterface::Unknown_5EDCC0()
 	if (money) {
 		credits = money->Get_Value();
 	}
-	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)	// device (D302): dead-store, holds 0x5EDCC0 (DV3 2026-12-09: plain 0 / 3 or a read local index: residue 18, the inlined Set_Text's loads around 0x6D25D0)
+	Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	MoneyType cost;	// NAME 2 builder
 	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 	}
-	Set_Text(index = 3, true, cost.Amount_As_Text(false).c_str());
+	Set_Text(3, true, cost.Amount_As_Text(false).c_str());
 }
 
 static std::string Unknown_5EE7F0(int validity);
