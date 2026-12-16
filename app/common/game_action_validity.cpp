@@ -19,17 +19,25 @@ GameActionValidity::GameActionValidity(unsigned int flags, const std::string &re
 {
 }
 
+// The bits' or (an inline layer the client spends budget on, as item_effect.cpp's)
+inline GameActionValidityBitFlag &operator|=(GameActionValidityBitFlag &value, unsigned int bits)	// NAME 2 builder [value 2, bits 2]: flag combination at 0x83CB8E and 0x83D3A0
+{
+	value = (GameActionValidityBitFlag)(value | bits);
+	return(value);
+}
+
 // @0x83CA30
-// (the dead other.Is_Valid() after the second assign spends the inline budget: its _Tidy and erase(0, 0) out of line, as the client's; D272)
 const GameActionValidity &GameActionValidity::operator|=(const GameActionValidity &other)  // NAME 2 builder [other 2]
 {
 	bool valid = Is_Valid();
 	if (valid && !other.Is_Valid()) {
 		Reason = other.Reason;
 	} else if (!valid && !other.Is_Valid() && Reason.empty()) {
-		Reason = other.Reason; other.Is_Valid();	// device (D302): dead-read, holds 0x83CA30 0x4B5740 (DV3 2026-12-09: without it residue 63, assign's erase / _Tidy inlined; assign(x) / assign(x, 0, npos) 63-65, Is_Valid() for the local 84)
+		Reason = other.Reason;
 	}
-	Flags |= other.Flags;
+	GameActionValidityBitFlag flags = (GameActionValidityBitFlag)Flags;	// NAME 2 builder: the validity bits combined at 0x83CB8E
+	flags |= other.Flags;
+	Flags = flags;
 	return(*this);
 }
 
@@ -79,13 +87,6 @@ static GameActionValidityNameStruct GameActionValidityNames[12] = {	// NAME 1: w
 	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_ERROR, "error"),
 	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_RESIST, "resist"),
 };
-
-// The bits' or (an inline layer the client spends budget on, as item_effect.cpp's)
-inline GameActionValidityBitFlag &operator|=(GameActionValidityBitFlag &value, unsigned int bits)
-{
-	value = (GameActionValidityBitFlag)(value | bits);
-	return(value);
-}
 
 // @0x83D270
 const char *Type_Name(GameActionValidityBitFlag)

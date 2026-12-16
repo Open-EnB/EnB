@@ -441,18 +441,18 @@ char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value) {
 				text += std::string("|");
 			}
 			text += name;
-			text.size();	// device (D302): dead-read, holds 0x845D40 0x4407B0 (DV2 2026-12-09: without it res 38; empty() / size() in the two length tests do not stand for it; text += name as a std::string or the separator as a literal are worse)
 		}
 	}
-	char *result;
 	if (text.length() == 0) {
-		result = Value_To_String(buf, size, MODE_NONE);
-	} else {
-		Safe_Strncpy(buf, size, text.c_str());
-		result = buf;
+		return(Value_To_String(buf, size, MODE_NONE));
 	}
-	return(result);
+	Safe_Strncpy(buf, size, text.c_str());
+	return(buf);
 }
+
+
+
+
 
 // 0x846040
 bool String_To_Value(const char *text, ManufacturingValidityEnum *value)	// NAME 2 builder

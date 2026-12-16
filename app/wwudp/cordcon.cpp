@@ -625,7 +625,7 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 
 
 
-// 0x850FD0: m through wlib's getPointer; two dead BytesRead_ sums at the end (D302 devices) keep both Ready_.erase expansions whole.
+// 0x850FD0: m through wlib's getPointer. Check the remaining list length before each Ready_ erase.
 bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 {
 	WWPROFILE("CordCon::read");
@@ -639,13 +639,14 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 		for (int k = 0; k < n; k++) {
 			c->ReceiveList.getPointer(&m, i);
 			if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED) {
-				if (m->Seq < c->Delivered) {
+				unsigned int seq = m->Seq;	// NAME 2 builder: the sequence number compared at 0x851139
+				if (seq < c->Delivered) {
 					m->Free();
 					c->ReceiveList.remove(i);
 					removed = true;
 					continue;
 				}
-				if (m->Seq != c->Delivered) {
+				if (seq != c->Delivered) {
 					i++;
 					continue;
 				}
@@ -670,7 +671,8 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 					c->ReceiveList.remove(i);
 				}
 				BytesRead_ += *len;
-				if (c->ReceiveList.length() == 0) {
+				int remaining = c->ReceiveList.length();	// NAME 2 builder: the count at 0x85137A
+				if (remaining == 0) {
 					Ready_.erase(Ready_.begin() + r);
 				}
 				return true;
@@ -681,16 +683,19 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 				c->Delivered++;
 			}
 		}
-		if (removed && c->ReceiveList.length() == 0) {
-			Ready_.erase(Ready_.begin() + r);
-			r--;
-			count--;
+		if (removed) {
+			int remaining = c->ReceiveList.length();	// NAME 2 builder: the count at 0x851242
+			if (remaining == 0) {
+				Ready_.erase(Ready_.begin() + r);
+				r--;
+				count--;
+			}
 		}
 	}
 	if (State == PEER_CLOSING) {
 		State = CLOSED;
 	}
-	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;	// device (D302): dead-read x2, holds 0x850FD0
+	return false;
 }
 
 // CordCon::Cord_Get(const unsigned char *in, unsigned short *value): declared in cordcon.h
@@ -758,7 +763,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 			return false;
 		}
 	}
-	int total = 0;	// device (D302): dead-store, holds 0x8514D0 (the client's frame has its slot: without it frame 0x20 against 0x24, residue 0 -> 93, file -1; N9 2026-12-05)  // NAME 2 builder: the blocks' payload bytes summed
+	int total = 0;	// device (D302): dead-store, holds 0x8514D0 (client clears [esp+0x20] at 0x851736 and adds len in esi at 0x8518DF-0x8518E7)  // NAME 2 builder: the blocks' payload bytes summed
 	unsigned char frag;
 	while (pos < datalen) {
 		unsigned short size;
@@ -819,11 +824,6 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 #ifndef CORD_HARNESS_COUNT
 #define CORD_HARNESS_COUNT(con, counter)
 #endif
-
-
-
-
-
 
 
 
