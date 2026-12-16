@@ -98,13 +98,13 @@ static const char *ClassSelectSkillNames[9][2] = {	// NAME 2 builder: what it ho
 	{ "skill07", "skill07_fe_class00" }
 };
 
-struct ClassSelectTitleStruct {	// NAME 1: neutral (D10): the class select title and subtitle (0x5779D0)
-	const char *Title;		// +0x00 (0x82F3C0's name for the class)  // NAME 3 agree qwen+sonnet: what 0x5779D0 shows it in
-	const char *Subtitle;	// +0x04 ('Terran Warrior' ...)  // NAME 3 agree qwen+sonnet: what 0x5779D0 shows it in
-};
+// ClassTitles: per class [0] the title (0x82F3C0's name for the class) and [1] the subtitle ('Terran Warrior' ...),
+// both shown by 0x5779D0. A pointer array, not an array of a two-pointer struct: VC6 puts a struct-typed variable
+// in an 8-aligned .bss section, and the client's table is at 0xBE5B6C, right after ui_chat_panel.obj's slot
+// (until 2026-12-16 ClassSelectTitleStruct { Title; Subtitle; }).
 
 // 0xBE5B6C (the dynamic initialiser 0x5745B0 fills it: 0x82F3C0(0, 2, 1, 8, 7, 6, 3, 4, 5) in ClassSelectClasses's order)
-static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE5B6C
+static const char *ClassTitles[9][2] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE5B6C
 	{ Unknown_82F3C0(0), "Terran Warrior" },
 	{ Unknown_82F3C0(2), "Terran Explorer" },
 	{ Unknown_82F3C0(1), "Terran Tradesman" },
@@ -499,11 +499,11 @@ void ClassSelectInterface::Unknown_5761D0()
 {
 	FontSys *title = TheFontManager->Get_Style("title_fe_class00", CharacterView->Peek_Model());
 	if (title) {
-		title->Change_Text(ClassTitles[CurrentClassIndex].Title, 0);
+		title->Change_Text(ClassTitles[CurrentClassIndex][0], 0);
 	}
 	FontSys *subtitle = TheFontManager->Get_Style("subtitle_fe_class00", CharacterView->Peek_Model());
 	if (subtitle) {
-		subtitle->Change_Text(ClassTitles[CurrentClassIndex].Subtitle, 0);
+		subtitle->Change_Text(ClassTitles[CurrentClassIndex][1], 0);
 	}
 }
 
@@ -547,7 +547,7 @@ void ClassSelectInterface::Update_Skill_Info()
 			if (!text.Is_Empty()) {
 				std::string name = (const char *)text;
 				Descriptions.push_back(name);
-				std::string key = name + " " + ClassTitles[CurrentClassIndex].Title;	// NAME 3 agree qwen+sonnet
+				std::string key = name + " " + ClassTitles[CurrentClassIndex][0];	// NAME 3 agree qwen+sonnet
 				if (INI.Find_Entry("SKILL_TOOL_TIPS", key.c_str()) != NULL) {
 					INI.Get_String(tip, "SKILL_TOOL_TIPS", key.c_str(), " ");
 				} else {
