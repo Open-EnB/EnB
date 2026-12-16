@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5124 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5954 | 25 |
-| 2 | one namer's description of what it is or does | 14999 | 2915 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15965 | 4092 |
+| 2 | one namer's description of what it is or does | 15002 | 2915 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15962 | 4089 |
 
 ## For review (score 3 and below)
 
@@ -1414,9 +1414,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10CC` | `app/client/cpacket.cpp:382` | untagged neutral name |
 | 1 | `Unknown_728180` | `app/client/cpacket.cpp:384` | untagged neutral name |
 | 1 | `Positional_State` | `app/client/cpacket.cpp:402` | neutral: (D10) a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads	// device (D302): inline-helper, holds 0x734130 (DV2 2026-12-09: without both layers res 5, one fewer Is_Valid_Float call out of line in the FAIL_IF chain; either one alone the same; != NULL tests and a nested test do not stand for it; the client's asserts read ->PositionalState directly, no accessor to try) |
-| 1 | `requests` | `app/client/cpacket.cpp:419` | what it counts |
 | 1 | `Unknown_717290` | `app/client/cpacket.cpp:425` | untagged neutral name |
-| 1 | `requests` | `app/client/cpacket.cpp:467` | what it counts |
 | 1 | `Unknown_717400` | `app/client/cpacket.cpp:473` | untagged neutral name |
 | 1 | `Unknown_716220` | `app/client/cpacket.cpp:488` | untagged neutral name |
 | 1 | `Unknown_718080` | `app/client/cpacket.cpp:590` | untagged neutral name |
@@ -1611,7 +1609,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Converter` | `app/client/deffont.cpp:399` | 0xBE64A4, ConvertClass(Palette, Default_Palette, ...) |
 | 1 | `RemapSizes` | `app/client/deffont.cpp:400` | 0xBE6438, each Remaps row's byte count |
 | 1 | `Remaps` | `app/client/deffont.cpp:401` | 0xBE63CC, fontpal.pcx's rows (byte 0 = 0) |
-| 1 | `Palette` | `app/client/deffont.cpp:403` | 0xBE60B8, fontpal.pcx's palette |
 | 1 | `Unknown_6832C0` | `app/client/deffont.cpp:460` | untagged neutral name |
 | 1 | `Unknown_683940` | `app/client/deffont.cpp:509` | untagged neutral name |
 | 1 | `Unknown_683AC0` | `app/client/deffont.cpp:605` | untagged neutral name |
@@ -17265,6 +17262,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/client/cpacket.cpp:372` | builder: parameter of Lag_Add |
 | 2 | `state` | `app/client/cpacket.cpp:394` | builder |
 | 2 | `state` | `app/client/cpacket.cpp:402` | builder: parameter of Positional_State |
+| 2 | `time_request_clock` | `app/client/cpacket.cpp:419` | builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests |
 | 2 | `motion` | `app/client/cpacket.cpp:425` | builder: the object's avatar state |
 | 2 | `state` | `app/client/cpacket.cpp:427` | builder: the state under a client-side one |
 | 2 | `ship` | `app/client/cpacket.cpp:440` | builder: the object's ship state |
@@ -17274,6 +17272,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/cpacket.cpp:462` | builder |
 | 2 | `object` | `app/client/cpacket.cpp:463` | builder |
 | 2 | `id` | `app/client/cpacket.cpp:465` | builder |
+| 2 | `time_request_clock` | `app/client/cpacket.cpp:467` | builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests |
 | 2 | `state` | `app/client/cpacket.cpp:475` | builder: the state under a client-side one |
 | 2 | `state` | `app/client/cpacket.cpp:490` | builder: the state under a client-side one |
 | 2 | `position` | `app/client/cpacket.cpp:718` | builder |
@@ -17467,6 +17466,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `i` | `app/client/decal.h:39` | builder: parameter of Get_Decal_Material |
 | 2 | `mat_desc` | `app/client/decal.h:39` | builder: parameter of Get_Decal_Material |
 | 2 | `FontNames` | `app/client/deffont.cpp:391` | FontData's file names |
+| 2 | `RemapPalette` | `app/client/deffont.cpp:403` | builder: order-fit (bssorder, 6 variables), fontpal.pcx's palette, the one its Remaps rows index; was Palette: 0xBE60B8 |
 | 2 | `DefaultFont` | `app/client/deffont.cpp:404` | 0xBE6098 over DefaultFontData |
 | 2 | `Load_Alloc_Data` | `app/client/deffont.h:27` | Westwood's name for the whole-file load (wwlib's Load_Alloc_Data(FileClass &)) |
 | 2 | `distance_calc_client.h` | `app/client/distance_calc_client.h:15` | d24: header name assumed from the client's distance_calc_client.cpp |
