@@ -16,7 +16,7 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwmath\vector2.h"
 
-static DurationClass PulseTime(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 3 agree qwen+sonnet: what 0x665F20 does with it
+static DurationClass Pulse_Time(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 2 builder: order-fit (bssorder: the client puts it before Get_Element's guard 0xBE5FA8, 3 variables; a weak tiebreak), was PulseTime (NAME 3): what 0x665F20 does with it
 static float PulseSpeedMax = 15.0f;	// 0xB8CEC4  // NAME 1: what 0x665F20 clamps with it
 static float PulseSpeedMin = 3.0f;	// 0xB8CEC8  // NAME 1: what 0x665F20 clamps with it
 // 0x665180
@@ -92,8 +92,8 @@ int BuffDataClass::Get_Active_Count() const
 const BuffElementStruct &BuffDataClass::Get_Element(unsigned int index) const
 {
 	FAIL_IF(index >= Elements.size()) {
-		static BuffElementStruct empty("", "", 0, 0, false);
-		return empty;
+		static BuffElementStruct empty_element("", "", 0, 0, false);  // NAME 2 builder: order-fit (bssorder: the client puts it and Pulse_Time before its guard, 3 variables; a weak tiebreak); was empty
+		return empty_element;
 	}
 	return Elements[index];
 }
@@ -204,8 +204,8 @@ void BuffGadgetClass::On_Frame_Update()
 		} else {
 			Set_Opacity(Unknown_BC / Unknown_B8);
 		}
-	} else if (!Info.IsPermanent && left < DurationClass(PulseTime.Time * 1000)) {
-		float speed = (DurationClass(PulseTime.Time * 1000) - left).Get() * 0.0005f;
+	} else if (!Info.IsPermanent && left < DurationClass(Pulse_Time.Time * 1000)) {
+		float speed = (DurationClass(Pulse_Time.Time * 1000) - left).Get() * 0.0005f;
 		if (speed < PulseSpeedMin) {
 			speed = PulseSpeedMin;
 		} else if (speed > PulseSpeedMax) {
@@ -334,7 +334,7 @@ void BuffGadgetClass::Unknown_666570()
 **
 **	The client's object 0x665150-0x666441 and on (gd_buffgadg.obj: its __FILE__ 'e:\build\beta\G\app\Client\gd_buffgadg.cpp'
 **	at 0xB8CEF0; FAIL_IF 'index >= Elements.size()' on line 94, G_ASSERT 'BuffCount' / 'robj' on 166 / 167, 'robj' on
-**	182), linked after gd_attrb_skills.cpp (whose static's initialiser is 0x665120). First PulseTime's initialiser
+**	182), linked after gd_attrb_skills.cpp (whose static's initialiser is 0x665120). First Pulse_Time's initialiser
 **	0x665150 (too short to count), then BuffDataClass's members 0x665180-0x665A10 (the element constructor 0x665940
 **	between them, inlined into 0x6656A0's static), the gadget's constructor 0x665A40, its deleting destructor 0x665D30
 **	and destructor 0x665D60, slot +0xAC 0x665F20, 0x6661F0, 0x666440, 0x666470 (the buff is over), 0x6664E0 (the
