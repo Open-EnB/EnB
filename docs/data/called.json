@@ -3015,11 +3015,11 @@
 "data:?Default_Palette@@3PADA": [
 "0xB8F870"
 ],
+"data:?DeltaItemID@@3HA": [
+"0xBE3A78"
+],
 "data:?DeltaTypeCounter@@3HA": [
 "0xBE3B44"
-],
-"data:?DeltaUnknownGlobal@@3HA": [
-"0xBE3A78"
 ],
 "data:?DisplacementMapLand@@3PAVDisplacementMapLandClass@@A": [
 "0xBDC0D8"
@@ -3195,6 +3195,9 @@
 "data:?Mono@@3VMonoClass@@A": [
 "0xC1ECC0"
 ],
+"data:?Mouse@@3PAVWin32MouseHandlerClass@@A": [
+"0xBDAACC"
+],
 "data:?MungeSortOnLoad@WW3D@@0_NA": [
 "0xBFAE51"
 ],
@@ -3297,7 +3300,7 @@
 "data:?SectorTypeNames@@3PAPADA": [
 "0xBB0AC0"
 ],
-"data:?Servers@MemoryServerRegistryClass@@2V?$map@GPAVMemoryServerClass@@U?$less@G@std@@V?$allocator@PAVMemoryServerClass@@@3@@std@@A": [
+"data:?ServerMap@MemoryServerRegistryClass@@2V?$map@GPAVMemoryServerClass@@U?$less@G@std@@V?$allocator@PAVMemoryServerClass@@@3@@std@@A": [
 "0xBE9160"
 ],
 "data:?ShaderDirty@ShaderClass@@1_NA": [
@@ -3315,7 +3318,7 @@
 "data:?StartupTickCount@@3KA": [
 "0xBDBE4C"
 ],
-"data:?State_Blend_Time@@3IA": [
+"data:?State_Blend_Duration@@3IA": [
 "0xBE71D4"
 ],
 "data:?Steps@DbgStepLog@@2V?$stack@UDbgStepStruct@@V?$deque@UDbgStepStruct@@V?$allocator@UDbgStepStruct@@@std@@@std@@@std@@A": [
@@ -3396,163 +3399,163 @@
 "data:?TreeCodec@@3PAVTreeCodecClass@@A": [
 "0xBE3B00"
 ],
-"data:?UnknownB829E0@@3PAUUnknownB829E0Struct@@A": [
-"0xB829E0"
-],
-"data:?UnknownGlobal@?$DeltaArray@M@@2HA": [
+"data:?TypeID@?$DeltaArray@M@@2HA": [
 "0xC415DC"
 ],
-"data:?UnknownGlobal@?$DeltaArray@UInvSlotStruct@@@@2HA": [
+"data:?TypeID@?$DeltaArray@UInvSlotStruct@@@@2HA": [
 "0xC415D8"
 ],
-"data:?UnknownGlobal@?$DeltaArray@UProjectedDecalClass@@@@2HA": [
+"data:?TypeID@?$DeltaArray@UProjectedDecalClass@@@@2HA": [
 "0xC41584"
 ],
-"data:?UnknownGlobal@?$DeltaDerivedItemArrayClass@VDeltaBuffContainer@@@@2HA": [
+"data:?TypeID@?$DeltaDerivedItemArrayClass@VDeltaBuffContainer@@@@2HA": [
 "0xC41600"
 ],
-"data:?UnknownGlobal@?$DeltaDerivedItemArrayClass@VDeltaBuffElementContainer@@@@2HA": [
+"data:?TypeID@?$DeltaDerivedItemArrayClass@VDeltaBuffElementContainer@@@@2HA": [
 "0xC416A4"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaAttachmentClass@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaAttachmentClass@@@@2HA": [
 "0xC41580"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaBuffContainer@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaBuffContainer@@@@2HA": [
 "0xC41570"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaBuffElementContainer@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaBuffElementContainer@@@@2HA": [
 "0xC41694"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaEquipItemClass@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaEquipItemClass@@@@2HA": [
 "0xC415A4"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaFaction@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaFaction@@@@2HA": [
 "0xC415F8"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaGroupMember@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaGroupMember@@@@2HA": [
 "0xC41644"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaItemContainer@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaItemContainer@@@@2HA": [
 "0xC41624"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaMission@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaMission@@@@2HA": [
 "0xC415FC"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaMissionStage@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaMissionStage@@@@2HA": [
 "0xC415E8"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaPrimaryCategoryClass@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaPrimaryCategoryClass@@@@2HA": [
 "0xC4162C"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaSkill@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaSkill@@@@2HA": [
 "0xC41658"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaSkillAbility@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaSkillAbility@@@@2HA": [
 "0xC41668"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VDeltaString@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VDeltaString@@@@2HA": [
 "0xC415C8"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VItemCategoryData@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VItemCategoryData@@@@2HA": [
 "0xC41620"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VItemSubcategoryData@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VItemSubcategoryData@@@@2HA": [
 "0xC4160C"
 ],
-"data:?UnknownGlobal@?$DeltaItemVector@VKnownFormulaData@@@@2HA": [
+"data:?TypeID@?$DeltaItemVector@VKnownFormulaData@@@@2HA": [
 "0xC41628"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@H@@2HA": [
+"data:?TypeID@?$DeltaTemplate@H@@2HA": [
 "0xC416A8"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@I@@2HA": [
+"data:?TypeID@?$DeltaTemplate@I@@2HA": [
 "0xC4163C"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@M@@2HA": [
+"data:?TypeID@?$DeltaTemplate@M@@2HA": [
 "0xC4166C",
 "0xC416AC",
 "0xC416F0"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@UInvSlotStruct@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@UInvSlotStruct@@@@2HA": [
 "0xC41594"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@UProjectedDecalClass@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@UProjectedDecalClass@@@@2HA": [
 "0xC41588"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@2HA": [
 "0xC4166C",
 "0xC41670"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@VDurationClass@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@VDurationClass@@@@2HA": [
 "0xBE3AA4"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@VVector3@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@VVector3@@@@2HA": [
 "0xC41590"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@2HA": [
 "0xC41678",
 "0xC416AC"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4FormationState@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4FormationState@@@@2HA": [
 "0xC41654"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@2HA": [
 "0xC41688",
 "0xC4168C"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4GuildRankType@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4GuildRankType@@@@2HA": [
 "0xC4158C"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4HullPreviewStatusEnum@@@@2HA": [
 "0xBDA90C"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4InterruptStateType@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4InterruptStateType@@@@2HA": [
 "0xC415A8"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4ItemStateEnum@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4ItemStateEnum@@@@2HA": [
 "0xC4168C",
 "0xC41690"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@2HA": [
 "0xC41638"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4ManufacturingModeEnum@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4ManufacturingModeEnum@@@@2HA": [
 "0xC41634"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4ManufacturingValidityEnum@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4ManufacturingValidityEnum@@@@2HA": [
 "0xC41640"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4MfgSubCategoryEnum@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4MfgSubCategoryEnum@@@@2HA": [
 "0xC41630"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4ProfessionType@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4ProfessionType@@@@2HA": [
 "0xC41674",
 "0xC41690"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4RaceType@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4RaceType@@@@2HA": [
 "0xC41670",
 "0xC416F0"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@2HA": [
 "0xC41678",
 "0xC41688"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@2HA": [
+"data:?TypeID@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@2HA": [
 "0xC41564"
 ],
-"data:?UnknownGlobal@?$DeltaTemplate@_N@@2HA": [
+"data:?TypeID@?$DeltaTemplate@_N@@2HA": [
 "0xC41674",
 "0xC416AC",
 "0xC416F0"
 ],
-"data:?UnknownGlobal@DeltaContainer@@2HA": [
+"data:?TypeID@DeltaContainer@@2HA": [
 "0xBE3A74"
 ],
-"data:?UnknownGlobal@DeltaMoney@@2HA": [
+"data:?TypeID@DeltaMoney@@2HA": [
 "0xBE3A94"
 ],
-"data:?UnknownGlobal@DeltaString@@2HA": [
+"data:?TypeID@DeltaString@@2HA": [
 "0xBE3A9C"
+],
+"data:?UnknownB829E0@@3PAUUnknownB829E0Struct@@A": [
+"0xB829E0"
 ],
 "data:?Unknown_AECC44@@3QBHB": [
 "0xAECC44"
