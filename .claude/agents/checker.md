@@ -23,8 +23,9 @@ described here, and `docs/workflow.md` §3.7 by symptom when a run fails in a wa
    `udpreplay.py build`, `run alex3`, `handshake` (54 of 54). Each to `.work/log/check-<name>.log`, `tail -20`.
 3. **`client`** (briefs may still say `poc`): `python tools/vc6/build.py link --program client` to a log (the link
    check: no stand-in; an unresolved symbol fails the link, report its names), then `python tools/vc6/build.py link
-   --program client-exact --stage1 C:\EnBDevelopment\EnB\.work\wt\S1` to a log (the two-stage exact image: ours,
-   the build every run uses, D326; S1 is the stage-1 tree, `build/2004-02-05`), then `python
+   --program client-exact` to a log (the two-stage exact image: ours, the build every run uses, D326; stage 1's
+   stand-ins come from `build/2004-02-05` by themselves; a stop naming a stale stand-in is a result to report, never
+   `--allow-stale`), then `python
    tools/tests/testbench.py clientrun.py replay --input FILE --seconds N` (or `run --seconds N`), with `--instance check`
    when another client may be running and `--shots F` only when the brief names a frame. Read the digest the
    tool prints (`_except.txt`'s first lines, the exit), not the logs themselves.
