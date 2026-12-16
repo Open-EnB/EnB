@@ -9,31 +9,31 @@
 // The memory listeners by port (0xBE9160). Its atexit stub 0x8275A0 is guarded (0xBE9170 bit 1), which VC6 gives a class
 // static member, not a file static; the class is probably MemoryConnectionFactoryClass (its members are the users),
 // held here by a local class. PLACEMENT: provisional (D137): a static data member has no thunk or string, so no byte names its class; the owner's name would place it
-struct MemoryServerRegistryClass { static std::map<unsigned short, MemoryServerClass *> Servers; }; std::map<unsigned short, MemoryServerClass *> MemoryServerRegistryClass::Servers;	// NAME 2: what it holds; the holder's name provisional
+struct MemoryServerRegistryClass { static std::map<unsigned short, MemoryServerClass *> ServerMap; }; std::map<unsigned short, MemoryServerClass *> MemoryServerRegistryClass::ServerMap;	// NAME 2 builder: order-fit (bssorder: the client puts it before its guard, 2 variables; a weak tiebreak), was Servers; the holder's name provisional
 
 bool MemoryConnectionFactoryClass::Register(unsigned short port, MemoryServerClass *server)
 {
 	if (Is_Listening(port)) {
 		return(false);
 	}
-	MemoryServerRegistryClass::Servers[port] = server;
+	MemoryServerRegistryClass::ServerMap[port] = server;
 	return(true);
 }
 
 bool MemoryConnectionFactoryClass::Is_Listening(unsigned short port)
 {
-	return(MemoryServerRegistryClass::Servers.find(port) != MemoryServerRegistryClass::Servers.end());
+	return(MemoryServerRegistryClass::ServerMap.find(port) != MemoryServerRegistryClass::ServerMap.end());
 }
 
 bool MemoryConnectionFactoryClass::Unregister(unsigned short port)
 {
-	MemoryServerRegistryClass::Servers.erase(port);
+	MemoryServerRegistryClass::ServerMap.erase(port);
 	return(true);
 }
 
 bool MemoryConnectionFactoryClass::Unregister_All()
 {
-	MemoryServerRegistryClass::Servers.clear();
+	MemoryServerRegistryClass::ServerMap.clear();
 	return(true);
 }
 
@@ -42,5 +42,5 @@ ConnectionClass *MemoryConnectionFactoryClass::Connect(unsigned short port)
 	if (!Is_Listening(port)) {
 		return(0);
 	}
-	return(MemoryServerRegistryClass::Servers[port]->Connect());
+	return(MemoryServerRegistryClass::ServerMap[port]->Connect());
 }
