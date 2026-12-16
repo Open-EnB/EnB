@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14904 | 2914 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4102 |
+| 2 | one namer's description of what it is or does | 14922 | 2914 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15992 | 4103 |
 
 ## For review (score 3 and below)
 
@@ -4141,15 +4141,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0D` | `app/client/navigation_data.h:31` | untagged neutral name |
 | 1 | `Unknown15` | `app/client/navigation_data.h:34` | untagged neutral name |
 | 1 | `Unknown_78E190` | `app/client/nlp.cpp:20` | neutral (D10) |
-| 1 | `Unknown_78E2C0` | `app/client/nlp.cpp:40` | neutral (D10) |
-| 1 | `Unknown_78E2F0` | `app/client/nlp.cpp:46` | untagged neutral name |
-| 1 | `Unknown_78E870` | `app/client/nlp.cpp:56` | neutral (D10) |
-| 1 | `Unknown_NLPPhraseStruct` | `app/client/nlp.cpp:88` | untagged neutral name |
-| 1 | `Unknown_78E8F0` | `app/client/nlp.cpp:136` | untagged neutral name |
-| 1 | `Unknown08` | `app/client/nlp.cpp:192` | untagged neutral name |
-| 1 | `personality` | `app/client/nlp.cpp:204` | neutral: parameter of NLPClass::Init |
-| 1 | `nlp` | `app/client/nlp.cpp:204` | neutral: parameter of NLPClass::Init |
-| 1 | `Unknown_78ED30` | `app/client/nlp.cpp:226` | untagged neutral name |
+| 1 | `Unknown_78E2C0` | `app/client/nlp.cpp:47` | neutral (D10) |
+| 1 | `Unknown_78E2F0` | `app/client/nlp.cpp:53` | untagged neutral name |
+| 1 | `Unknown_78E870` | `app/client/nlp.cpp:63` | neutral (D10) |
+| 1 | `Unknown_NLPPhraseStruct` | `app/client/nlp.cpp:95` | untagged neutral name |
+| 1 | `Unknown_78E8F0` | `app/client/nlp.cpp:143` | untagged neutral name |
+| 1 | `Unknown08` | `app/client/nlp.cpp:199` | untagged neutral name |
+| 1 | `personality` | `app/client/nlp.cpp:211` | neutral: parameter of NLPClass::Init |
+| 1 | `nlp` | `app/client/nlp.cpp:211` | neutral: parameter of NLPClass::Init |
+| 1 | `Unknown_78ED30` | `app/client/nlp.cpp:233` | untagged neutral name |
 | 1 | `Unknown_78EE00` | `app/client/nlp.cpp:392` | untagged neutral name |
 | 1 | `Unknown_78EEF0` | `app/client/nlp.cpp:428` | untagged neutral name |
 | 1 | `n` | `app/client/nlp.cpp:482` | neutral: filler, the command name length copied (cmdlen - 1, at most 0x3F) |
@@ -5145,8 +5145,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_49F300` | `app/client/sclient.cpp:5371` | untagged neutral name |
 | 1 | `Unknown_7517E0` | `app/client/sclient.cpp:5427` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_751850` | `app/client/sclient.cpp:5438` | neutral: the placeholder kept (IM8 renamed only its type) |
-| 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5488` | neutral (D10) |
-| 1 | `Unknown_0C` | `app/client/sclient.cpp:5492` | untagged neutral name |
+| 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5491` | neutral (D10) |
+| 1 | `Unknown_0C` | `app/client/sclient.cpp:5495` | untagged neutral name |
 | 1 | `Unknown764FD0Class` | `app/client/sclient.h:28` | neutral (D10) |
 | 1 | `index` | `app/client/sclient.h:33` | neutral |
 | 1 | `Unknown_765DF0` | `app/client/sclient.h:33` | untagged neutral name |
@@ -6611,6 +6611,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown7C` | `app/client/tasks/tsk_game.h:67` | untagged neutral name |
 | 1 | `UnknownA4` | `app/client/tasks/tsk_game.h:71` | untagged neutral name |
 | 1 | `BrowserType and its values` | `app/client/tasks/tsk_game.h:83` | after the browsers' names in 0x7C97B0 |
+| 1 | `tsk_game.inl` | `app/client/tasks/tsk_game.inl:1` | placement unknown |
 | 1 | `AUTH_PRODUCT` | `app/client/tasks/tsk_login.cpp:30` | their texts |
 | 1 | `AUTH_INI` | `app/client/tasks/tsk_login.cpp:30` | their texts |
 | 1 | `Unknown_BE82D4` | `app/client/tasks/tsk_login.cpp:51` | neutral (D10): set once Unknown_7E5F70 ran |
@@ -16922,10 +16923,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `split` | `app/client/client_lego_impl.cpp:366` | builder |
 | 2 | `child_find` | `app/client/client_lego_impl.cpp:368` | builder: the child's map entry |
 | 2 | `record` | `app/client/client_lego_impl.cpp:371` | builder: the child record found |
-| 2 | `child` | `app/client/client_lego_impl.cpp:387` | builder: the child record |
-| 2 | `orphan_find` | `app/client/client_lego_impl.cpp:397` | builder: the orphans' map entry |
-| 2 | `end` | `app/client/client_lego_impl.cpp:444` | builder: the orphans' map entry	// device (D302): dead-read, holds 0x72B7F0 0x72E160 0x72E460 (without them: data's destructors called, Orphans[] inlined) |
-| 2 | `data` | `app/client/client_lego_impl.cpp:445` | builder: the knob's orphan data |
+| 2 | `it` | `app/client/client_lego_impl.cpp:382` | builder: the detached entries stepped at 0x72B950 |
+| 2 | `child` | `app/client/client_lego_impl.cpp:388` | builder: the child record |
+| 2 | `orphan_find` | `app/client/client_lego_impl.cpp:398` | builder: the orphans' map entry |
+| 2 | `last` | `app/client/client_lego_impl.cpp:399` | builder: the end test after find at 0x72BB0A |
+| 2 | `it` | `app/client/client_lego_impl.cpp:434` | builder: the orphan entries stepped at 0x72BC03 |
+| 2 | `orphan_find` | `app/client/client_lego_impl.cpp:445` | builder: the orphans' map entry |
+| 2 | `data` | `app/client/client_lego_impl.cpp:446` | builder: the knob's orphan data |
+| 2 | `last` | `app/client/client_lego_impl.cpp:447` | builder: the end test at 0x72BD13 |
 | 2 | `ClientLegoImplClass::Remove` | `app/client/client_lego_impl.cpp:478` | builder |
 | 2 | `child_find` | `app/client/client_lego_impl.cpp:482` | builder: the child's map entry |
 | 2 | `record` | `app/client/client_lego_impl.cpp:487` | builder: the child record found |
@@ -17931,7 +17936,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `b` | `app/client/enbdazzle.cpp:84` | builder |
 | 2 | `orbitals` | `app/client/enbdazzle.cpp:94` | builder |
 | 2 | `occluders` | `app/client/enbdazzle.cpp:118` | builder |
-| 2 | `occ` | `app/client/enbdazzle.cpp:147` | builder |
+| 2 | `occ` | `app/client/enbdazzle.cpp:148` | builder |
 | 2 | `for` | `app/client/enbdazzle.cpp:168` | builder |
 | 2 | `Compute_Dazzle_Visibility` | `app/client/enbdazzle.h:24` | builder: the base's |
 | 2 | `robj` | `app/client/enbscene.cpp:53` | builder |
@@ -19812,9 +19817,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `start` | `app/client/nav_list_line_draw.cpp:153` | builder |
 | 2 | `for` | `app/client/nav_list_line_draw.cpp:156` | builder |
 | 2 | `end` | `app/client/nav_list_line_draw.cpp:191` | builder |
+| 2 | `segment` | `app/client/nav_list_line_draw.cpp:214` | builder: the line reloaded after Reset at 0x7BA017 |
+| 2 | `segment` | `app/client/nav_list_line_draw.cpp:221` | builder: the line tested and removed at 0x7BA049 |
 | 2 | `nav_list_line_draw.h` | `app/client/nav_list_line_draw.h:17` | d24: header name assumed from the client's nav_list_line_draw.cpp |
 | 2 | `List` | `app/client/nav_list_line_draw.h:43` | what it holds |
 | 2 | `navigation_data.h` | `app/client/navigation_data.h:14` | d24: header name assumed from the client's navigation_data.cpp |
+| 2 | `len` | `app/client/nlp.cpp:25` | builder: directory length at 0x78E1BC |
+| 2 | `last` | `app/client/nlp.cpp:26` | builder: trailing character at 0x78E1BD |
+| 2 | `needs_sep` | `app/client/nlp.cpp:27` | builder: the separator test at 0x78E1C2 |
+| 2 | `found` | `app/client/nlp.cpp:34` | builder: the match returned at 0x78E222 |
+| 2 | `has_dir` | `app/client/nlp.cpp:35` | builder: the test at 0x78E22A before omitting the directory |
 | 2 | `NLPClass::Unknown_78F050` | `app/client/nlp.cpp:461` | builder |
 | 2 | `text` | `app/client/nlp.cpp:461` | builder: parameter of NLPClass::Unknown_78F050 |
 | 2 | `len` | `app/client/nlp.cpp:461` | builder: parameter of NLPClass::Unknown_78F050 |
@@ -20441,6 +20453,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `desc` | `app/client/sclient.cpp:4180` | builder: what it holds |
 | 2 | `level` | `app/client/sclient.cpp:4184` | builder: the three levels summed |
 | 2 | `music` | `app/client/sclient.cpp:4188` | builder |
+| 2 | `it` | `app/client/sclient.cpp:4305` | builder: the read-only lookup by GameID inlined at 0x74C8FE |
 | 2 | `TestEffectStruct` | `app/client/sclient.cpp:4363` | testeffects.ini's record |
 | 2 | `group` | `app/client/sclient.cpp:4479` | builder: the set GroupInfo field |
 | 2 | `name` | `app/client/sclient.cpp:4482` | builder |
@@ -20499,8 +20512,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `dialog` | `app/client/sclient.cpp:5411` | builder: parameter of dialog |
 | 2 | `panel` | `app/client/sclient.cpp:5430` | builder |
 | 2 | `panel` | `app/client/sclient.cpp:5441` | builder |
-| 2 | `player` | `app/client/sclient.cpp:5501` | builder |
-| 2 | `hull` | `app/client/sclient.cpp:5504` | builder |
+| 2 | `for` | `app/client/sclient.cpp:5481` | builder: 0x7518A0's matching loop uses lp in the assert at line 5466 |
+| 2 | `data` | `app/client/sclient.cpp:5483` | builder: the root created at line 5467 and deleted at 0x7555DE |
+| 2 | `player` | `app/client/sclient.cpp:5504` | builder |
+| 2 | `hull` | `app/client/sclient.cpp:5507` | builder |
 | 2 | `sclient.h` | `app/client/sclient.h:21` | d24: header name assumed from the class |
 | 2 | `Load_INIs` | `app/client/sclient.h:65` | what it does |
 | 2 | `Unload_INIs` | `app/client/sclient.h:66` | what it does |
@@ -21217,6 +21232,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Client` | `app/client/tasks/tsk_game.h:50` | builder: the task's Client at +0x78 (0x50B5B6, 0x65B842, 0x766F47) |
 | 2 | `port` | `app/client/tasks/tsk_game.h:54` | builder: parameter of it |
 | 2 | `Ticket` | `app/client/tasks/tsk_game.h:60` | builder |
+| 2 | `ClientTaskClass::Get_Client` | `app/client/tasks/tsk_game.inl:2` | builder: ClientTaskClass::Client at +0x78 (0x50B5B6, 0x76649E) |
 | 2 | `LoginTaskClass::Process_Input` | `app/client/tasks/tsk_login.cpp:221` | builder |
 | 2 | `packet` | `app/client/tasks/tsk_login.cpp:448` | builder |
 | 2 | `galaxy` | `app/client/tasks/tsk_login.cpp:478` | builder: parameter of LoginTaskClass::Unknown_48 |
@@ -23972,14 +23988,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camera_position` | `app/client/unknown_75b7b0.h:9` | builder: parameter of Update_Planet_Phase_From_Sun |
 | 2 | `LightSceneClass::Add_Light_Environment` | `app/client/unknown_761c80.cpp:50` | builder |
 | 2 | `obj` | `app/client/unknown_761c80.cpp:50` | builder: parameter of LightSceneClass::Add_Light_Environment |
-| 2 | `LightSceneClass::Get_Light_Environment` | `app/client/unknown_761c80.cpp:117` | builder |
-| 2 | `obj` | `app/client/unknown_761c80.cpp:117` | builder: parameter of LightSceneClass::Get_Light_Environment |
-| 2 | `LightSceneClass::Remove_Light_Environment` | `app/client/unknown_761c80.cpp:127` | builder |
-| 2 | `obj` | `app/client/unknown_761c80.cpp:127` | builder: parameter of LightSceneClass::Remove_Light_Environment |
-| 2 | `LightSceneClass::Set_Fill_Intensity` | `app/client/unknown_761c80.cpp:137` | builder |
-| 2 | `intensity` | `app/client/unknown_761c80.cpp:137` | builder: parameter of LightSceneClass::Set_Fill_Intensity |
-| 2 | `LightSceneClass::Set_Ambient_Color` | `app/client/unknown_761c80.cpp:143` | builder |
-| 2 | `color` | `app/client/unknown_761c80.cpp:143` | builder: parameter of LightSceneClass::Set_Ambient_Color |
+| 2 | `LightSceneClass::Get_Light_Environment` | `app/client/unknown_761c80.cpp:115` | builder |
+| 2 | `obj` | `app/client/unknown_761c80.cpp:115` | builder: parameter of LightSceneClass::Get_Light_Environment |
+| 2 | `it` | `app/client/unknown_761c80.cpp:117` | builder: the find result converted at 0x7625C7 |
+| 2 | `last` | `app/client/unknown_761c80.cpp:118` | builder: the end iterator converted at 0x7625E1 |
+| 2 | `LightSceneClass::Remove_Light_Environment` | `app/client/unknown_761c80.cpp:126` | builder |
+| 2 | `obj` | `app/client/unknown_761c80.cpp:126` | builder: parameter of LightSceneClass::Remove_Light_Environment |
+| 2 | `LightSceneClass::Set_Fill_Intensity` | `app/client/unknown_761c80.cpp:136` | builder |
+| 2 | `intensity` | `app/client/unknown_761c80.cpp:136` | builder: parameter of LightSceneClass::Set_Fill_Intensity |
+| 2 | `LightSceneClass::Set_Ambient_Color` | `app/client/unknown_761c80.cpp:142` | builder |
+| 2 | `color` | `app/client/unknown_761c80.cpp:142` | builder: parameter of LightSceneClass::Set_Ambient_Color |
 | 2 | `Add_Render_Object` | `app/client/unknown_761c80.h:30` | builder |
 | 2 | `obj` | `app/client/unknown_761c80.h:30` | builder: parameter of Add_Render_Object |
 | 2 | `Remove_Render_Object` | `app/client/unknown_761c80.h:31` | builder |
@@ -28256,17 +28274,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Value_Map` | `app/shared/data_binder.h:72` | what it does |
 | 2 | `Has` | `app/shared/data_binder.h:84` | what it does |
 | 2 | `value_map` | `app/shared/data_binder.h:86` | builder |
-| 2 | `it` | `app/shared/data_binder.h:90` | builder |
+| 2 | `it` | `app/shared/data_binder.h:88` | builder |
+| 2 | `last` | `app/shared/data_binder.h:89` | builder: end iterator converted separately at 0x79E3DE |
 | 2 | `Get` | `app/shared/data_binder.h:95` | what it does |
 | 2 | `Bind` | `app/shared/data_binder.h:108` | what it does |
 | 2 | `value_map` | `app/shared/data_binder.h:110` | builder |
-| 2 | `Make_Value_Map` | `app/shared/data_binder.h:120` | what it does |
-| 2 | `found` | `app/shared/data_binder.h:123` | builder |
-| 2 | `value_map` | `app/shared/data_binder.h:124` | builder |
-| 2 | `Remove` | `app/shared/data_binder.h:136` | what it does |
-| 2 | `value_map` | `app/shared/data_binder.h:138` | builder |
-| 2 | `Get_Value_Map` | `app/shared/data_binder.h:149` | what it does |
-| 2 | `Types` | `app/shared/data_binder.h:160` | what it holds |
+| 2 | `Make_Value_Map` | `app/shared/data_binder.h:119` | what it does |
+| 2 | `found` | `app/shared/data_binder.h:122` | builder |
+| 2 | `value_map` | `app/shared/data_binder.h:123` | builder |
+| 2 | `Remove` | `app/shared/data_binder.h:135` | what it does |
+| 2 | `value_map` | `app/shared/data_binder.h:137` | builder |
+| 2 | `Get_Value_Map` | `app/shared/data_binder.h:148` | what it does |
+| 2 | `Types` | `app/shared/data_binder.h:159` | what it holds |
 | 2 | `Display` | `app/shared/debug_view_statistic.h:16` | what it does |
 | 2 | `Reset` | `app/shared/debug_view_statistic.h:17` | what it does |
 | 2 | `Display_All` | `app/shared/debug_view_statistic.h:19` | what it does |
@@ -37479,7 +37498,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `MemoryConnectionClass::Set_Send_Latency` | `app/common/memconn.cpp:159` |
 | probable | `MenuInterfaceClass` | `app/client/unknown_5b7ab0.h:19` |
 | probable | `MenuInterfaceClass::MenuInterfaceClass` | `app/client/unknown_5b7ab0.cpp:10` |
-| probable | `NLPClass::Init` | `app/client/nlp.cpp:204` |
+| probable | `NLPClass::Init` | `app/client/nlp.cpp:211` |
 | probable | `NULL` | `app/shared/enbassetmgr.h:35` |
 | probable | `NavigationListClass::Encode` | `app/common/unknown_navlist.cpp:53` |
 | probable | `Next` | `app/common/chartemplate.h:41` |

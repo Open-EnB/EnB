@@ -52,10 +52,10 @@ template<class T>
 class ClientObjectDataAccessClass  // NAME 3 agree qwen+sonnet: neutral (D10), the per-type access
 {
 public:
-	// 0x79E300 (radar) and its four twins: the binder's Has, Get and Bind inline (Bind's Make_Value_Map too). The dead
-	// Get_Game_ID read is not the client's: with the one in the binder's Bind it gives the client's inlining (the type map's
-	// (n, hash, equal) constructor 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140
-	// called); no form tried without them does (docs/attempts/0x79E300)
+	// 0x79E300 (radar) and its four twins inline Has, Get, Bind and Make_Value_Map. Has compares two
+	// const_iterators (calls to 0x7A0920 at 0x79E3C8 and 0x79E3DE), keeping the pair constructor call
+	// to 0x7A0A80 at 0x79E5DB. The Get_Game_ID read is not the client's. Without it the type map's
+	// constructor at 0x79E6E0 inlines and Make_Value_Map stays out of line (docs/attempts/0x79E300).
 	static T *Get(ClientObjectClass *co, bool create);  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	static bool Remove(ClientObjectClass *co);  // NAME 3 agree qwen+sonnet [co 2 builder]: what it does
 };

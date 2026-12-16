@@ -446,7 +446,7 @@ void SpaceClientClass::Init()
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
 	Unknown129C->One_Time();
 	Unknown129C->Change_View(MainView, 0);
-	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// device (D302): dead-read x4, holds 0x741180 (the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B; the getters Peek_Environment_Map_Manager() and Get_Player_Chase_Camera_Module() above spend the rest, was nine reads)
+	Set_Current_Talk_Tree(Unknown129C);
 
 
 
@@ -459,10 +459,10 @@ void SpaceClientClass::Init()
 	camera->Release_Ref();
 
 	CameraManager = new CameraManagerClass(this);
-	CameraModuleClass::Get_Signal_Map().connect((CameraModuleClass *)CameraManager->Get_Player_Chase_Camera_Module(), this, &SpaceClientClass::Unknown_744E50);	// the typed connect: the client takes the sender (ebx) and the member pointer (edi:ebp) before calling Get_Signal_Map
+	CameraModuleClass::Get_Signal_Map().Add((CameraModuleClass *)CameraManager->Get_Player_Chase_Camera_Module(), this, &SpaceClientClass::Unknown_744E50, CameraModuleSignal(false));	// The matching Remove in Shutdown passes CameraModuleSignal(false).
 
 
-	if (OptionManagerClass::Instance->Get_Bool("Bridge_Mode")) {
+	if (OptionManagerClass::Get_Instance()->Get_Bool("Bridge_Mode")) {
 		Set_Camera_Mode(0);
 	} else {
 		Unknown_75A5D0();
@@ -487,7 +487,7 @@ void SpaceClientClass::Init()
 	} else {
 		MainView->Unknown_5141A0();
 	}
-	Unknown1374 = 3;
+	Unknown_74CA70();
 
 	Font = Create_NEW(new Font3DInstanceClass("font_med10.tga"));
 	Text = new Render2DTextClass(Font.Peek());
@@ -509,7 +509,7 @@ void SpaceClientClass::Unload_INIs()
 	}
 }
 
-// the twelve dead member sums at the end grow the pool (D272, the 0x522860 lever): with them the +0x133C vector loop inlines its element destructor as the client
+
 // 0x741BB0
 void SpaceClientClass::Shutdown()
 {
@@ -533,16 +533,16 @@ void SpaceClientClass::Shutdown()
 	camera->Release_Ref();
 
 	MusicManager->Stop();
-	delete MusicManager;
+	if (MusicManager) delete MusicManager;
 	MusicManager = NULL;
-	delete SectorSound;
+	if (SectorSound) delete SectorSound;
 	SectorSound = NULL;
 
 	CameraModuleClass::Get_Signal_Map().Remove((CameraModuleClass *)CameraManager->ChaseModule, this, &SpaceClientClass::Unknown_744E50, CameraModuleSignal(false));
 
 
 
-	delete CameraManager;
+	if (CameraManager) delete CameraManager;
 	CameraManager = NULL;
 
 	if (MainView) {
@@ -565,27 +565,27 @@ void SpaceClientClass::Shutdown()
 	}
 	REF_PTR_RELEASE(LineDisplay);
 	REF_PTR_RELEASE(PDAWindow);
-	delete GalaxyMap;
+	if (GalaxyMap) delete GalaxyMap;
 	GalaxyMap = NULL;
-	delete Targeting;
+	if (Targeting) delete Targeting;
 	Targeting = NULL;
-	delete Bridge;
+	if (Bridge) delete Bridge;
 	Bridge = NULL;
 	REF_PTR_RELEASE(HotKeys);
 	ChatPanel = NULL;
-	delete MainView;
+	if (MainView) delete MainView;
 	MainView = NULL;
-	delete Unknown1358;
+	if (Unknown1358) delete Unknown1358;
 	Unknown1358 = NULL;
-	delete StarbaseView;
+	if (StarbaseView) delete StarbaseView;
 	StarbaseView = NULL;
-	delete Movie3DView;
+	if (Movie3DView) delete Movie3DView;
 	Movie3DView = NULL;
-	delete ScriptedMovieView;
+	if (ScriptedMovieView) delete ScriptedMovieView;
 	ScriptedMovieView = NULL;
-	delete Mouse;
+	if (Mouse) delete Mouse;
 	Mouse = NULL;
-	delete LoadingView;
+	if (LoadingView) delete LoadingView;
 	LoadingView = NULL;
 	if (RSLRegistry) {
 		RSLRegistry->Shutdown();
@@ -621,7 +621,7 @@ void SpaceClientClass::Shutdown()
 	Font = NULL;
 	delete Text;
 	Text = NULL;
-	PxProcessList::Pop(); (void)(Unknown1374 + 100); (void)(Unknown1374 + 101); (void)(Unknown1374 + 102); (void)(Unknown1374 + 103); (void)(Unknown1374 + 104); (void)(Unknown1374 + 105); (void)(Unknown1374 + 106); (void)(Unknown1374 + 107); (void)(Unknown1374 + 108); (void)(Unknown1374 + 109); (void)(Unknown1374 + 110); (void)(Unknown1374 + 111);	// device (D302): dead-read x12, holds 0x741BB0 (dead sums: they grow the pool so the +0x133C loop inlines its element destructor; the getters Get_Galaxy_Map / Get_Player_Chase_Camera_Module change nothing, Peek_Environment_Map_Manager costs rows)
+	PxProcessList::Pop();
 }
 
 // 0x742530
@@ -4302,22 +4302,22 @@ AvatarClass *SpaceClientClass::Get_Avatar_Object(unsigned id)
 // 0x74C840
 AvatarClass *SpaceClientClass::Unknown_74C840(unsigned id)
 {
-	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
+	std::hash_map<unsigned, AvatarClass *>::const_iterator it = Unknown1394.find(id);	// NAME 2 builder: the read-only lookup by GameID inlined at 0x74C8FE
 	if (it != Unknown1394.end() && (*it).second) {
 		AvatarClass *object = (*it).second->Ensure_Loaded();	// NAME 1 neutral
-		object->Apply_Appearance_Colors(EnvironmentMapManager);
+		object->Apply_Appearance_Colors(Peek_Environment_Map_Manager());
 		return(object);
 	}
 	return(NULL);
 }
 
-// Exact with one dead read after the last return (D130, not the client's): it spends the budget that sends 0x74C840's nested hash_map::find out of line (0x756820, the key in the argument slot) as the client has it
+
 // 0x74C8D0 (0x74C840 for the named object's GameID)
 AvatarClass *SpaceClientClass::Unknown_74C8D0(const char *name) {
 	ClientObjectClass *object = Find_Object(name);
-	if (object) return(Unknown_74C840(object->GameID));
-	return(NULL); Unknown1394.size(); }	// device (D302): dead-read, holds 0x74C8D0 (Get_Game_ID() and 0x74C840's maps through Peek_Environment_Map_Manager() do not stand for it)
-
+	if (object) return(Unknown_74C840(object->Get_Game_ID()));
+	return(NULL);
+}
 // 0x74C960
 int *SpaceClientClass::Unknown_74C960(unsigned id)
 {
@@ -5472,18 +5472,21 @@ void SpaceClientClass::Unknown_7518A0()
 		}
 	}
 }
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x741BB0 (the client calls 0x7555B0 from Shutdown)
+
 // 0x7555B0 (Shutdown): deletes the roots 0x7518A0 made
 void SpaceClientClass::Unknown_7555B0()
 {
-	delete AuxData;
+	if (AuxData != NULL) delete AuxData;
 	AuxData = NULL;
-	if (PlayerVarAuxData[0]) {
-		delete (HullPreviewAuxDataClass *)PlayerVarAuxData[0];
-		PlayerVarAuxData[0] = NULL;
+	for (int lp = 0; lp < 1; ++lp) {	// NAME 2 builder: 0x7518A0's matching loop uses lp in the assert at line 5466
+		if (PlayerVarAuxData[lp] != NULL) {
+			HullPreviewAuxDataClass *data = (HullPreviewAuxDataClass *)PlayerVarAuxData[lp];	// NAME 2 builder: the root created at line 5467 and deleted at 0x7555DE
+			delete data;
+			PlayerVarAuxData[lp] = NULL;
+		}
 	}
 }
-#pragma auto_inline(on)
+
 // the root to's state set from from's encoding (0x755600's two roots)
 template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutral (D10)
 {
@@ -5505,9 +5508,6 @@ void SpaceClientClass::Unknown_755600()
 	Unknown_Copy_Root((HullPreviewAuxDataClass *)PlayerVarAuxData[0], hull);
 	delete hull;
 }
-
-
-
 
 
 
