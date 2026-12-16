@@ -75,6 +75,65 @@ class Stage1BySource(unittest.TestCase):
                 build.exact_objects, build.REPO, build.I.dest = saved
 
 
+class AutoStage1(unittest.TestCase):
+    """The automatic stage-1 tree's plan, contents, staleness and sync (a scratch repository; no compiler)."""
+    def git(self, d, *args):
+        import subprocess
+        subprocess.run(['git', '-C', d, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false']
+                       + list(args), check=True, capture_output=True)
+
+    def write(self, d, rel, text):
+        p = os.path.join(d, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, 'w', newline='\n').write(text)
+
+    def test_plan_stale_sync(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo, tree = os.path.join(d, 'r'), os.path.join(d, 's1')
+            os.makedirs(repo)
+            self.git(repo, 'init', '-q', '-b', 'main')
+            self.git(repo, 'config', 'core.autocrlf', 'false')
+            libdefs = ''.join(f'line {i}\n' for i in range(20))
+            for rel, text in (('app/a.cpp', 'a\n'), ('app/b.cpp', 'b\n'), ('app/c.h', 'c\n'), ('tools/libdefs.py', libdefs)):
+                self.write(repo, rel, text)
+            self.git(repo, 'add', '.')
+            self.git(repo, 'commit', '-q', '-m', 'base')
+            self.git(repo, 'checkout', '-q', '-b', 'standins')
+            self.write(repo, 'app/a.cpp', 'a stand-in\n')
+            self.write(repo, 'tools/libdefs.py', libdefs.replace('line 10\n', 'line 10\nstage-1 line\n'))
+            self.git(repo, 'commit', '-q', '-am', 'stand-ins')
+            self.git(repo, 'checkout', '-q', 'main')
+            self.write(repo, 'app/c.h', 'c changed\n')                       # a header change: ours, never stale
+            self.write(repo, 'tools/libdefs.py', libdefs.replace('line 1\n', 'line one\n'))   # far from the hunk
+            self.git(repo, 'commit', '-q', '-am', 'master moves')
+            saved = build.REPO, build.STAGE1_REF
+            build.REPO, build.STAGE1_REF = repo, 'standins'
+            try:
+                base, plan = build.stage1_plan()
+                self.assertEqual(plan, [('app/a.cpp', 'file'), ('tools/libdefs.py', 'patch')])
+                own, stale = build.stage1_contents(base, plan)
+                self.assertEqual(stale, [])
+                self.assertEqual(own['app/a.cpp'], b'a stand-in\n')
+                self.assertIn(b'line one\n', own['tools/libdefs.py'])
+                self.assertIn(b'line 10\nstage-1 line\n', own['tools/libdefs.py'])
+                self.write(repo, 'app/b.cpp', 'b uncommitted\n')
+                self.write(tree, 'app/gone.cpp', 'x\n')
+                self.write(tree, 'build/app/obj/kept.obj', 'o')
+                build.stage1_sync(tree, own)
+                self.assertEqual(open(os.path.join(tree, 'app', 'a.cpp')).read(), 'a stand-in\n')
+                self.assertEqual(open(os.path.join(tree, 'app', 'b.cpp')).read(), 'b uncommitted\n')
+                self.assertEqual(open(os.path.join(tree, 'app', 'c.h')).read(), 'c changed\n')
+                self.assertFalse(os.path.exists(os.path.join(tree, 'app', 'gone.cpp')))
+                self.assertTrue(os.path.exists(os.path.join(tree, 'build', 'app', 'obj', 'kept.obj')))
+                self.assertEqual(build.stage1_sync(tree, own), 0)               # nothing to write the second time
+                # our tree edits a stand-in file, and the lines the patch touches: both stale
+                self.write(repo, 'app/a.cpp', 'a edited\n')
+                self.write(repo, 'tools/libdefs.py', libdefs.replace('line 11\n', 'line eleven\n'))
+                self.assertEqual(build.stage1_contents(base, plan)[1], ['app/a.cpp', 'tools/libdefs.py'])
+            finally:
+                build.REPO, build.STAGE1_REF = saved
+
+
 class SlotRule(unittest.TestCase):
     def test_slot_of(self):
         # LINK 6.00's full incremental link, measured (binary.md 5.15 step 1): literal and plain .data slots

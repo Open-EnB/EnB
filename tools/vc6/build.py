@@ -32,7 +32,13 @@ vfw32, comsupp, ddraw: D50), into DIR/programs/<name>/ (exe, map, cl.log, link.l
 program sources, no stubs.lib, no stand-ins; WinMain is app/main/main_client.cpp's), into
 DIR/programs/client/client.exe and client.map; any unresolved symbol fails the link (exit 1). Needs
 mkauthlogin.py's authlogin.lib and mkmss32.py's mss32.lib; build every library first, wlib / wnet / binkmovie
-included.
+included. `link --program client-exact` is the exact image (D326): two stages, stage 1 with build/2004-02-05's
+stand-ins compiled in the automatic stage-1 tree .work/s1dir (auto_stage1; --stage1 TREE an override,
+--one-link the one-stage link check, --allow-stale past a stale stand-in).
+
+    python tools/vc6/build.py compile FILE... --lib X [--out DIR]
+
+`compile` compiles only FILE... of one library into DIR/<lib>/obj/ (compile_only; the stage-1 tree's stand-ins).
 
 Checked build (M2 gate (d)): ENB_CHECKED=1 python tools/vc6/build.py --out build/chk, then link
 with the same variable and --out, compiles everything with tools/vc6/checked/enb_checked.h forced
@@ -52,6 +58,7 @@ import re
 import subprocess
 import sys
 import tarfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -248,6 +255,109 @@ def _build_full(lib, out, listings, paths, setup, groups, work, jobs):
         cl_lines.append(f'cl @"{rsp}" >> "{work}\\cl.log" 2>&1')
     p = vc6.run_bat(list(setup) + cl_lines + _lib_lines(lib, work))
     return _fetch_lib(lib, out, work, paths, p.stdout + p.stderr)
+
+
+# ---------------------------------------------------------------------------- compile (some sources only)
+
+COMPILE_STAMP = 'compile.json'
+
+
+def compile_only(lib, out, rels):
+    """`build.py compile`: only RELS (repository-relative sources of LIB) into out/<lib>/obj/, the other objects
+    there kept, no library made. A /YX source compiles after the sources before it in its chunk of the full build
+    (inc_chunks; their objects dropped), so it meets the precompiled header the full build gives it, in the full
+    build's folder (build_<lib>). Not compiled again: a source whose key (its command, its chunk's sources up to it,
+    the headers, the tools) is the stamp's (out/<lib>/compile.json) and whose object is there. The automatic
+    stage-1 tree's stand-ins (auto_stage1). Exit 1 on a compile error or a missing object."""
+    with vc6.vm_lock():
+        return _compile_only(lib, out, rels)
+
+
+def _compile_only(lib, out, rels):
+    import hashlib
+    import shutil
+    import tempfile
+    paths = sources(lib)
+    by_rel = {vc6.under_root(p)[1]: p for p in paths}
+    want = {os.path.normcase(os.path.abspath(os.path.join(REPO, r))): r for r in rels}
+    known = {os.path.normcase(p) for p in paths}
+    if set(want) - known:
+        raise SystemExit(f'compile: not sources of {lib}: {", ".join(want[p] for p in set(want) - known)}')
+    dirs, setup, groups = compile_lines(lib, paths)
+    jobs = vc6.LOCAL_JOBS if vc6.LOCAL else 1
+    chunks = inc_chunks(groups, jobs)
+    dst = os.path.join(out, lib)
+    stamp_path = os.path.join(dst, COMPILE_STAMP)
+    try:
+        prev = json.load(open(stamp_path, encoding='utf-8'))
+    except (OSError, ValueError):
+        prev = {}
+    vc_inc = [vc6.vc98(*p) for p in (('ATL', 'INCLUDE'), ('INCLUDE',), ('MFC', 'INCLUDE'))]
+    scan_dirs = list(dirs) + vc_inc + vc6.alias_include_dirs(REPO)
+    scanned = incbuild.scan(scan_dirs, skip=[os.path.join(REPO, 'build')], prev=prev.get('scanned'))
+    common = json.dumps([sorted(incbuild.header_inputs(scanned).items()), incbuild.tool_hash(INC_TOOLS),
+                         list(setup), vc6.vc_env_lines(), vc6.VC6_ROOT, vc6.WORK])
+    keys, runs = {}, []
+    for n, (cmd, srcs, pch, yx) in enumerate(chunks):
+        mine = [i for i, (_, rel) in enumerate(srcs) if os.path.normcase(by_rel[rel]) in want]
+        todo = []
+        for i in mine:
+            h = hashlib.sha1((common + '\n'.join(cmd) + str(pch if yx else '')).encode())
+            for name, rel in (srcs[:i + 1] if yx else [srcs[i]]):
+                e = scanned.get(incbuild.norm(by_rel[rel])) or incbuild.entry(by_rel[rel])
+                h.update(f'\n{name}\t{e[2]}'.encode())
+            r = want[os.path.normcase(by_rel[srcs[i][1]])]
+            keys[r] = h.hexdigest()
+            if prev.get('keys', {}).get(r) != keys[r] or \
+                    not os.path.exists(os.path.join(dst, 'obj', incbuild.obj_name(r))):
+                todo.append(i)
+        if todo:
+            part = srcs[:max(todo) + 1] if yx else [srcs[i] for i in todo]
+            runs.append((cmd, part, pch, [want[os.path.normcase(by_rel[srcs[i][1]])] for i in todo]))
+    compiled = [r for _, _, _, rs in runs for r in rs]
+    for r in rels:
+        print(f'{r}: {"compiled" if r in compiled else "kept (unchanged)"}')
+    os.makedirs(os.path.join(dst, 'obj'), exist_ok=True)
+    if runs:
+        vc6.sync(dirs)
+        work = f'{vc6.WORK}\\build_{lib}'          # the full build's folder: the /YX header's path is its own
+        vc6.run_bat([f'if exist "{work}" rmdir /s /q "{work}"', f'mkdir "{work}\\obj"'])
+        lines = list(setup)
+        for k, (cmd, part, pch, _) in enumerate(runs):
+            local = os.path.join(os.environ.get('TEMP', '.'), f'enb_compile_{lib}_{k}_{vc6._tag()}.rsp')
+            open(local, 'w', newline='').write(rsp_text_of(cmd, work, part, pch=pch))
+            vc6.scp(local, vc6.remote(f'{work}\\cl{k}.rsp'))
+            os.remove(local)
+            lines.append(f'cl @"{work}\\cl{k}.rsp" >> "{work}\\cl.log" 2>&1')
+        lines += [f'cd /d "{work}"', f'tar -cf ..\\compile_{lib}.tar cl.log obj']
+        vc6.run_bat(lines)
+        with tempfile.TemporaryDirectory() as t:
+            tar = os.path.join(t, 'compile.tar')
+            vc6.scp(vc6.remote(f'{vc6.WORK}\\compile_{lib}.tar'), tar)
+            vc6.ssh(f'cmd /c rmdir /s /q "{work}" & del "{vc6.WORK}\\compile_{lib}.tar"', check=False)
+            with tarfile.open(tar) as f:
+                f.extractall(t)
+            log = open(os.path.join(t, 'cl.log'), encoding='latin1').read()
+            shutil.copyfile(os.path.join(t, 'cl.log'), os.path.join(dst, 'compile.log'))
+            names = {os.path.basename(r).lower() for r in compiled}
+            errors = [l.strip() for l in log.splitlines() if ' error ' in l
+                      and os.path.basename(l.split('(')[0]).lower() in names]
+            missing = [r for r in compiled if not os.path.exists(os.path.join(t, 'obj', incbuild.obj_name(r)))]
+            for r in compiled:
+                p = os.path.join(dst, 'obj', incbuild.obj_name(r))
+                if os.path.exists(p):
+                    os.remove(p)
+                if r not in missing:
+                    shutil.copy2(os.path.join(t, 'obj', incbuild.obj_name(r)), p)
+        if errors or missing:
+            for e in errors[:20]:
+                print('  cl:', e[:200])
+            keys = {r: k for r, k in keys.items() if r not in missing}
+            json.dump({'keys': keys, 'scanned': scanned}, open(stamp_path, 'w', encoding='utf-8', newline='\n'))
+            raise SystemExit(f'compile: {len(missing)} object(s) not written ({", ".join(missing) or "none"}), '
+                             f'{len(errors)} error line(s) ({os.path.join(dst, "compile.log")})')
+    json.dump({'keys': keys, 'scanned': scanned}, open(stamp_path, 'w', encoding='utf-8', newline='\n'))
+    return compiled
 
 
 # ---------------------------------------------------------------------------- incremental (incbuild.py)
@@ -954,6 +1064,227 @@ def stage1_objects(out, stage1):
     return pairs
 
 
+# The automatic stage-1 tree (the user's design, 2026-12-15): client-exact links in two stages by itself. The branch
+# build/2004-02-05 is the stand-ins' home (D314), read only: its own changes since its merge base with our HEAD
+# (`git diff --name-only`, derived at every link) are whole-file stand-ins (the app sources) and patches (tools/:
+# libdefs.py's /YX for main.cpp, applied to our file with git apply). STAGE1_DIR (.work/s1dir of the main tree) is a
+# plain directory: our working tree's tracked files (uncommitted edits included) with the stand-ins written in and the
+# patches applied, synced at every link and kept; only the stand-ins compile there (`build.py compile`, its stamp
+# compile.json: a stand-in compiles again when it, a header, a tool or an earlier source of its /YX chunk changes).
+# The headers are ours by construction. Its path is as long as the hand-kept tree's (.work\wt\S1): an object's bytes
+# follow the length of its source path (D311), and so the stand-in objects equal the ones that tree gave. A stand-in
+# file our tree changed since the merge base (or a patch that no longer applies to ours) stops the link: the stand-in
+# on build/2004-02-05 needs updating; --allow-stale links anyway (diagnosis only).
+STAGE1_BRANCH = 'build/2004-02-05'
+STAGE1_REF = 'origin/' + STAGE1_BRANCH
+STAGE1_DIR = 's1dir'
+STAGE1_PATCHED = ('tools/',)          # a branch change under these is a patch on our file, any other a whole file
+
+
+def _git_run(*args, check=True, data=None, cwd=None):
+    r = subprocess.run(['git', '-c', 'core.quotepath=off'] + list(args), cwd=cwd or REPO, capture_output=True,
+                       input=data)
+    if check and r.returncode:
+        raise SystemExit(f'client-exact: git {" ".join(args)}: {r.stderr.decode(errors="replace").strip()}')
+    return r
+
+
+def stage1_dir():
+    """The automatic stage-1 tree: .work/s1dir of the main tree (a worktree's link uses the same one)."""
+    common = _git_run('rev-parse', '--git-common-dir').stdout.decode().strip()
+    common = os.path.normpath(common if os.path.isabs(common) else os.path.join(REPO, common))
+    return os.path.join(os.path.dirname(common), '.work', STAGE1_DIR)
+
+
+def stage1_plan():
+    """(merge base, [(path, 'file' | 'patch')]): build/2004-02-05's own changes against its merge base with HEAD
+    (origin's branch, fetched when missing; never pushed)."""
+    if _git_run('rev-parse', '--verify', '-q', STAGE1_REF + '^{commit}', check=False).returncode:
+        print(f'client-exact: fetching {STAGE1_REF}', flush=True)
+        _git_run('fetch', 'origin', f'+refs/heads/{STAGE1_BRANCH}:refs/remotes/{STAGE1_REF}')
+    base = _git_run('merge-base', 'HEAD', STAGE1_REF).stdout.decode().strip()
+    names = _git_run('diff', '--name-only', '--no-renames', base, STAGE1_REF).stdout.decode('utf-8').splitlines()
+    return base, [(n, 'patch' if n.startswith(STAGE1_PATCHED) else 'file') for n in names if n]
+
+
+def _blob(spec):
+    """A blob's bytes as a checkout writes them (git cat-file --filters), or None when the revision lacks it."""
+    r = _git_run('cat-file', '--filters', spec, check=False)
+    return r.stdout if r.returncode == 0 else None
+
+
+def stage1_contents(base, plan):
+    """({path: bytes} of the stage-1 tree's own files, [stale paths]): a whole file is the branch's; a patch is the
+    branch's diff applied to our working file (git apply in a scratch folder, its context must match). Stale: a
+    whole file whose working copy differs from the merge base's, a patch that does not apply."""
+    import shutil
+    import tempfile
+    out, stale = {}, []
+    for path, kind in plan:
+        here = os.path.join(REPO, path.replace('/', os.sep))
+        if kind == 'file':
+            mine = _git_run('hash-object', '--path=' + path, here).stdout.decode().strip() \
+                if os.path.isfile(here) else None
+            r = _git_run('rev-parse', '-q', '--verify', f'{base}:{path}', check=False)
+            was = r.stdout.decode().strip() if r.returncode == 0 else None
+            if mine != was:
+                stale.append(path)
+            out[path] = _blob(f'{STAGE1_REF}:{path}')       # None: the branch deleted it
+            continue
+        patch = _git_run('diff', '--no-renames', '--binary', base, STAGE1_REF, '--', path).stdout
+        with tempfile.TemporaryDirectory() as d:          # outside any repository: git apply works as patch(1)
+            dst = os.path.join(d, path.replace('/', os.sep))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.isfile(here):
+                shutil.copyfile(here, dst)
+            r = _git_run('-c', 'core.autocrlf=false', 'apply', '-', data=patch, check=False, cwd=d)
+            if r.returncode:
+                stale.append(path)
+                out[path] = open(here, 'rb').read() if os.path.isfile(here) else None
+            else:
+                out[path] = open(dst, 'rb').read() if os.path.isfile(dst) else None
+    return out, stale
+
+
+def stage1_sync(tree, own):
+    """Make TREE our working tree's tracked files (copied when size or time differ, times kept) with OWN's files
+    written in (when their bytes differ); files of TREE not in it are removed (TREE/build kept). Returns the count
+    of files written."""
+    import shutil
+    listed = _git_run('ls-files', '-z').stdout.decode('utf-8').split('\0')
+    keep, n = set(), 0
+    own_n = {p.replace('/', os.sep): b for p, b in own.items()}
+    for rel in [r.replace('/', os.sep) for r in listed if r] + [p for p in own_n if own_n[p] is not None]:
+        dst = os.path.join(tree, rel)
+        if rel in own_n:
+            if own_n[rel] is None or os.path.normcase(rel) in keep:
+                continue
+            keep.add(os.path.normcase(rel))
+            try:
+                same = open(dst, 'rb').read() == own_n[rel]
+            except OSError:
+                same = False
+            if not same:
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                with open(dst, 'wb') as f:
+                    f.write(own_n[rel])
+                n += 1
+            continue
+        src = os.path.join(REPO, rel)
+        if not os.path.isfile(src):
+            continue                                       # deleted in the working tree
+        keep.add(os.path.normcase(rel))
+        s = os.stat(src)
+        try:
+            d = os.stat(dst)
+            same = (d.st_size, d.st_mtime_ns) == (s.st_size, s.st_mtime_ns)
+        except OSError:
+            same = False
+        if not same:
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            n += 1
+    for d, sub, files in os.walk(tree):
+        if os.path.normcase(d) == os.path.normcase(tree):
+            sub[:] = [x for x in sub if x.lower() != 'build']
+        sub[:] = [x for x in sub if x != '__pycache__']
+        for f in files:
+            rel = os.path.relpath(os.path.join(d, f), tree)
+            if os.path.normcase(rel) not in keep:
+                os.remove(os.path.join(d, f))
+    return n
+
+
+class Stage1Lock:
+    """The stage-1 tree's own lock (STAGE1_DIR + '.lock', a byte lock): two trees' client-exact links take turns from
+    the sync to the end of the link, so neither links the other's stand-in objects. Not the machine lock, which the
+    compile and the link take inside it."""
+    def __init__(self, tree):
+        self.path = tree + '.lock'
+
+    def __enter__(self):
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        self.f = open(self.path, 'a+b')
+        try:
+            import msvcrt
+        except ImportError:
+            return self
+        start, said = time.time(), False
+        while True:
+            try:
+                self.f.seek(0)
+                msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
+                return self
+            except OSError:
+                if time.time() - start > vc6.VM_LOCK_WAIT:
+                    raise SystemExit(f'client-exact: {self.path} held for {vc6.VM_LOCK_WAIT} s')
+                if not said:
+                    print(f'client-exact: waiting for the stage-1 tree ({self.path})', flush=True)
+                    said = True
+                time.sleep(2)
+
+    def __exit__(self, *exc):
+        try:
+            import msvcrt
+            self.f.seek(0)
+            msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
+        except (ImportError, OSError):
+            pass
+        self.f.close()
+
+
+def auto_stage1(out, allow_stale=False):
+    """client-exact's stage 1 without a hand-kept tree (see above): the stage-1 tree synced, its stand-ins compiled
+    there, and [(stage-1 object, ours)] for _link_one."""
+    tree = stage1_dir()
+    base, plan = stage1_plan()
+    if not plan:
+        raise SystemExit(f'client-exact: {STAGE1_REF} has no change of its own against {base[:9]}')
+    own, stale = stage1_contents(base, plan)
+    if stale:
+        msg = (f'client-exact: our tree changed {len(stale)} stand-in file(s) since the merge base {base[:9]} with '
+               f'{STAGE1_REF}: {", ".join(stale)}; the stand-in on {STAGE1_BRANCH} needs updating (the change '
+               f'carried into it)')
+        if not allow_stale:
+            raise SystemExit(msg + '; --allow-stale links with the stale stand-in (diagnosis only)')
+        print(msg + ' -- linked anyway (--allow-stale)', flush=True)
+    os.makedirs(tree, exist_ok=True)
+    n = stage1_sync(tree, own)
+    ours = {}
+    for f in exact_objects(out):
+        ours[(os.path.basename(os.path.dirname(os.path.dirname(f))), os.path.splitext(os.path.basename(f))[0].lower())] = f
+    by_lib = collections.OrderedDict()
+    for path, kind in plan:
+        if kind == 'file' and own[path] is not None and path.lower().endswith(('.cpp', '.c')):
+            by_lib.setdefault(I.lib_of(os.path.join(REPO, path)), []).append(path)
+    pairs = []
+    for lib, rels in by_lib.items():
+        log = os.path.join(tree, 'build', lib, 'compile.log.txt')
+        os.makedirs(os.path.dirname(log), exist_ok=True)
+        cmd = [sys.executable, os.path.join(tree, 'tools', 'vc6', 'build.py'), 'compile'] + rels + \
+              ['--lib', lib, '--out', os.path.join(tree, 'build'), '--root', rootguard.tree_of(tree)]
+        with open(log, 'w') as f:
+            rc = subprocess.run(cmd, cwd=tree, stdout=f, stderr=subprocess.STDOUT).returncode
+        text = open(log, encoding='latin1').read().strip()
+        print('\n'.join('  ' + l for l in text.splitlines()[-12:]), flush=True)
+        if rc and 'compile: ' not in text:
+            raise SystemExit(f'client-exact: the stage-1 compile failed ({rc}): {log}')
+        if rc:
+            raise SystemExit(f'client-exact: the stand-in(s) of {STAGE1_REF} in {lib} did not compile against '
+                             f'today\'s tree ({", ".join(rels)}): the stand-in on {STAGE1_BRANCH} needs updating '
+                             f'({log})')
+        for rel in rels:
+            key = (lib, os.path.splitext(os.path.basename(rel))[0].lower())
+            if key not in ours:
+                raise SystemExit(f'client-exact: stand-in {rel} has no object of ours in the exact order')
+            pairs.append((os.path.join(tree, 'build', lib, 'obj', os.path.basename(ours[key])), ours[key]))
+    if not pairs:
+        raise SystemExit(f'client-exact: {STAGE1_REF} holds no stand-in source')
+    print(f'client-exact: stage-1 tree {tree} ({base[:9]} + {STAGE1_REF}: {len(plan)} file(s), {n} written)',
+          flush=True)
+    return tree, pairs
+
+
 STUBS_DIR = 'stubs'
 LINK_LIBS = ['app', 'wwshade', 'ww3d2', 'wwaudio', 'wwsaveload', 'wwmath', 'wwlib', 'wwdebug']
 LINK_SYS = ['LIBCMT.LIB', 'LIBCPMT.LIB', 'OLDNAMES.LIB', 'KERNEL32.LIB', 'USER32.LIB', 'GDI32.LIB',
@@ -987,14 +1318,24 @@ def read_objs(path, out):
     return objs
 
 
-def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=(), stage1=None):
+def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=(), stage1=None, one_link=False,
+                 allow_stale=False):
     """link_one; for a strict program (client) a compile error, an unresolved symbol or no exe fails (exit 1);
     the harness programs (clienttest, udpreplay, ...) get the summary back and run their own gen_stubs pass.
     deploy is kept for the callers' signature: no program deploys anywhere. objs: object files put on the link
-    line, in order, before the libraries (a trial link only: --objs needs --tag)."""
+    line, in order, before the libraries (a trial link only: --objs needs --tag). client-exact links in two stages:
+    stage 1 from STAGE1 (a tree, --stage1) or else the automatic stage-1 tree (auto_stage1); ONE_LINK: the one-stage
+    exact link instead (D326's link check)."""
     if objs and not tag:
         raise SystemExit('--objs is for a trial link: give --tag')
-    summary = link_one(name, out, extra_link=extra_link, trial=tag, extra_objs=objs, stage1=stage1)
+    if PROGRAMS[name].get('exact') and not one_link and not stage1:
+        with Stage1Lock(stage1_dir()):
+            stage1, pairs = auto_stage1(out, allow_stale)
+            summary = link_one(name, out, extra_link=extra_link, trial=tag, extra_objs=objs, stage1=stage1,
+                               pairs=pairs)
+    else:
+        summary = link_one(name, out, extra_link=extra_link, trial=tag, extra_objs=objs,
+                           stage1=None if one_link else stage1)
     if not PROGRAMS[name].get('strict'):
         return summary
     dst = os.path.join(out, 'programs', name + ('-' + tag if tag else ''))
@@ -1005,25 +1346,27 @@ def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=(), stage
     return summary
 
 
-def link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None):
+def link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None,
+             pairs=None):
     """Under the VM's lock (vc6.vm_lock, TL3): the VM folder link_<name>, its .tar and the exact link's subst E:
     are one per VM, so two processes on one VM must not share them. _link_one says what it does."""
     with vc6.vm_lock():
-        return _link_one(name, out, extra_srcs, force, extra_objs, extra_link, trial, stage1)
+        return _link_one(name, out, extra_srcs, force, extra_objs, extra_link, trial, stage1, pairs)
 
 
-def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None):
+def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None,
+              pairs=None):
     """Compile a program and the stubs in the VM and link them against out/<lib>/<lib>.lib,
     out/mss32/mss32.lib and the system libraries. Writes out/programs/<name>/: <name>.exe,
     <name>.map, cl.log, link.log, summary.json (unresolved symbols, stubs linked). extra_link: linker
     options added after ours (a later /incremental or /opt wins); trial: write to out/programs/<name>-<trial>/
     instead, so a trial link (tools/re/imagediff.py) leaves the one client build alone. stage1: client-exact's
-    two-stage link (stage1_objects)."""
+    two-stage link (stage1_objects; PAIRS: auto_stage1's, already chosen)."""
     prog = PROGRAMS[name]
     exact = prog.get('exact')
     if stage1 and not exact:
         raise SystemExit('--stage1 is for client-exact only')
-    pairs = stage1_objects(out, stage1) if stage1 else []
+    pairs = pairs if pairs is not None else stage1_objects(out, stage1) if stage1 else []
     link_sys = [EXACT_SYS_REPLACE.get(n, n) for n in LINK_SYS] if exact else LINK_SYS
     if exact:
         extra_objs = list(extra_objs) or exact_objects(out)
@@ -1210,7 +1553,8 @@ def link_summary(name, dst, stubs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('command', nargs='?', default='build', choices=['build', 'unresolved', 'link'])
+    ap.add_argument('command', nargs='?', default='build', choices=['build', 'unresolved', 'link', 'compile'])
+    ap.add_argument('files', nargs='*', help='compile: repository-relative sources of --lib (one library)')
     ap.add_argument('--program', action='append', choices=list(PROGRAMS), help='link: the programs (default all)')
     ap.add_argument('--lib', action='append', choices=ORDER, help='build only these libraries')
     ap.add_argument('--out', default=os.path.join(REPO, 'build'))
@@ -1222,10 +1566,15 @@ def main():
     ap.add_argument('--objs', metavar='LIST', help='link: a file listing object files (relative to --out, e.g. app/obj/x.obj) put on the link line in its order before the libraries; with --tag (a trial link)')
     ap.add_argument('--tag', help='link: write to programs/<name>-TAG/ (a trial link; the one client build stays)')
     ap.add_argument('--stage1', metavar='TREE',
-                    help='link client-exact in two stages (binary.md 5.15): stage 1 with the objects whose sources differ '
-                         'in DIR, a built checkout of build/2004-02-05 (DIR/build/<lib>/obj/), /incremental:yes; '
-                         'stage 2 ours over its .ilk, as retail\'s 2004-03-17 update (a DIR without sources: the '
-                         'objects DIR/<lib>/obj/ holds in another form)')
+                    help='client-exact: stage 1 from TREE instead of the automatic stage-1 tree (an override, e.g. a '
+                         'stand-in edit in progress): the objects whose sources differ in TREE, a built checkout of '
+                         'build/2004-02-05 (TREE/build/<lib>/obj/); a TREE without sources: the objects TREE/<lib>/obj/ '
+                         'holds in another form')
+    ap.add_argument('--one-link', action='store_true',
+                    help='client-exact: the one-stage link (D326: the link check, not the image)')
+    ap.add_argument('--allow-stale', action='store_true',
+                    help='client-exact: link even when our tree changed a stand-in file since the merge base with '
+                         'build/2004-02-05 (diagnosis only)')
     ap.add_argument('--no-deploy', action='store_true', help='link: no effect (no program deploys); kept for old callers')
     ap.add_argument('--allow-dirty', action='store_true',
                     help='build even if a library has uncommitted changes')
@@ -1247,16 +1596,23 @@ def main():
     if a.command == 'unresolved':
         unresolved(a.out, a.report)
         return
+    if a.command == 'compile':
+        if not a.lib or len(a.lib) != 1 or not a.files:
+            raise SystemExit('compile: give one --lib and its sources')
+        compile_only(a.lib[0], a.out, [f.replace(BS, '/') for f in a.files])
+        return
+    if a.stage1 and a.one_link:
+        raise SystemExit('--stage1 and --one-link exclude each other')
     if a.command == 'link':
         progs = a.program or [p for p in PROGRAMS if not PROGRAMS[p].get('exact')]   # client-exact only by name
         objs = read_objs(a.objs, a.out) if a.objs else []
         if a.pool:
             with I.pool_lease(a.pool, a.holder_pid):
                 for p in progs:
-                    link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs, a.stage1)
+                    link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs, a.stage1, a.one_link, a.allow_stale)
         else:
             for p in progs:
-                link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs, a.stage1)
+                link_program(p, a.out, not a.no_deploy, a.link_flag, a.tag, objs, a.stage1, a.one_link, a.allow_stale)
         return
     libs = a.lib or ORDER
     changed = dirty(libs)
