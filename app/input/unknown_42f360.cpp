@@ -138,3 +138,5 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 */
 KeyQueueClass *KeyboardHandlerClass::Queue;  // NAME 2 builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name
 KeyQueueClass *MouseHandlerClass::Queue;  // NAME 2 builder: the mouse handler's event queue; client 0xBDAAC8
+class Win32MouseHandlerClass;
+Win32MouseHandlerClass *Mouse;  // NAME 5 assert: w32mouse.cpp's 'Mouse == NULL'; client 0xBDAACC, the third variable of this object's .bss slot (0xBDAAC4-0xBDAAD8): a global defined here, not w32mouse's static (w32mouse's slot 0xBDAC2C-0xBDAC38 holds only CursorVisible and MouseWheelDelta)
