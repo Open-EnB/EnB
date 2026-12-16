@@ -14,7 +14,7 @@ public:
 	float Current;	// +0x00  // NAME 3 agree qwen+sonnet; was Value: what it holds
 	float Target;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 	float Rate;		// +0x08  // NAME 2: what it holds
-	int Unknown0C;	// +0x0C (the objects are 0x10 apart)
+	// 0xC bytes: the objects are 0x10 apart only as a class-typed variable's 8-aligned slot (Renderer follows the last at +0xC)
 };
 
 void ScreenFadeValueClass::Set(float target, float time)
@@ -46,7 +46,7 @@ static ScreenFadeValueClass Green;		// 0xBE8B50  // NAME 3 agree qwen+sonnet: Se
 static ScreenFadeValueClass Blue;		// 0xBE8B70  // NAME 2: Set_Screen_Fade_Color's third
 static ScreenFadeValueClass UnknownBE8BA0;	// 0xBE8BA0 (no reader)
 static ScreenFadeValueClass UnknownBE8B40;	// 0xBE8B40 (no reader)
-static Render2DClass *Renderer;		// 0xBE8BAC  // NAME 3 agree qwen+sonnet: what it holds
+static Render2DClass *Renderer = NULL;	// 0xBE8BAC  // NAME 3 agree qwen+sonnet: what it holds
 static const float LetterboxBarHeight = 0.125f;	// 0xB07BC8, the object's one constant (read at 0x7FF6A8; 0.125f's COMDAT is 0xAE9AB8)  // NAME 2 builder
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
