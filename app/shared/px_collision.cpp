@@ -228,7 +228,7 @@ bool PxCollision::Unknown_453F10(const Vector3 &apos, const Vector3 &bpos)
 
 
 // 0x454730
-// (the dead copies on line 239 set the first inlined OBBoxClass::Transform's product order: VC6 orders it by its count of definitions; attempts.py show 0x454730)
+
 bool PxCollision::Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryClass *bobj_coll_rep)
 {
 	FAIL_IF(!(aobj_coll_rep || bobj_coll_rep)) return(false);
@@ -236,7 +236,7 @@ bool PxCollision::Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryC
 		Matrix3D atm = A->Unknown_Dyn3C();
 		AABoxClass abox = A->Unknown_Dyn7C();
 		OBBoxClass aobox(abox.Center, abox.Extent);
-		OBBoxClass awbox; Vector3 center = abox.Center; float cx = abox.Center.X;	// device (D302): dead-store, holds 0x454730 (DEV 2026-12-09: without both or cx alone it is lost): the client multiplies the next Transform's centre first only with these (any four dead definitions in the function do it)  // NAME 2 builder [awbox 2, center 2, cx 2]
+		OBBoxClass awbox;	// NAME 2 builder: A's box in world coordinates
 		OBBoxClass::Transform(atm, aobox, &awbox);
 		OBBoxIntersectionTestClass atest(awbox, COLLISION_TYPE_ALL);
 		Matrix3D btm = B->Unknown_Dyn3C();
@@ -249,13 +249,15 @@ bool PxCollision::Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryC
 		Matrix3D ainv;
 		atm.Get_Orthogonal_Inverse(ainv);
 		OBBoxIntersectionTestClass blocal(btest, ainv);
-		if (!aobj_coll_rep->Intersect_OBBox(blocal)) {
+		bool b_intersects = aobj_coll_rep->Intersect_OBBox(blocal);	// NAME 2: B against A at 0x454BD3
+		if (!b_intersects) {
 			return(false);
 		}
 		Matrix3D binv;
 		btm.Get_Orthogonal_Inverse(binv);
 		OBBoxIntersectionTestClass alocal(atest, binv);
-		if (bobj_coll_rep->Intersect_OBBox(alocal)) {
+		bool a_intersects = bobj_coll_rep->Intersect_OBBox(alocal);	// NAME 2: A against B at 0x454C50
+		if (a_intersects) {
 			return(true);
 		}
 		return(false);
@@ -272,7 +274,8 @@ bool PxCollision::Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryC
 		Matrix3D ainv;
 		atm.Get_Orthogonal_Inverse(ainv);
 		OBBoxCollisionTestClass blocal(btest, ainv);
-		if (aobj_coll_rep->Cast_OBBox(blocal)) {
+		bool hit = aobj_coll_rep->Cast_OBBox(blocal);	// NAME 2: cast result at 0x454E73
+		if (hit) {
 			Matrix3D::Rotate_Vector(atm, result.Normal, &Unknown08);
 			Unknown20 = false;
 			return(true);
@@ -290,7 +293,8 @@ bool PxCollision::Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryC
 	Matrix3D binv;
 	btm.Get_Orthogonal_Inverse(binv);
 	OBBoxCollisionTestClass alocal(atest, binv);
-	if (bobj_coll_rep->Cast_OBBox(alocal)) {
+	bool hit = bobj_coll_rep->Cast_OBBox(alocal);	// NAME 2: cast result at 0x4551B8
+	if (hit) {
 		Matrix3D::Rotate_Vector(btm, result.Normal, &Unknown08);
 		Unknown08 = -Unknown08;
 		Unknown20 = false;
@@ -328,7 +332,7 @@ PxObject::~PxObject()
 ** '!(aobj_coll_rep || bobj_coll_rep)' on line 234 (asserts.txt files it under px_callback_type.cpp). Process, its
 ** first test and the response 0x453C20 are rebuilt (PX3: each object with slot +0x88 set gets an impulse along
 ** Unknown08 through slot +0xA0; with both, the closing speed, clamped at -0.25 and halved when negative, times the
-** reduced mass and the mean of slot +0x94 plus one). 0x454730 (PX4; exact with B1's dead copies, 2026-11-25) tests the objects' world OBBoxes
+** reduced mass and the mean of slot +0x94 plus one). 0x454730 tests the objects' world OBBoxes
 ** (each DynamicObjectClass's slot +0x7C box turned by its slot +0x3C transform) against the meshes: with both meshes an
 ** OBBoxIntersectionTestClass each way (Unknown08 set to (1, 0, 0)); with one, the other object's box swept by its
 ** slot +0x40 velocity (OBBoxCollisionTestClass) cast in the mesh's space, the hit normal turned back into
