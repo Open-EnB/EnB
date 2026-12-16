@@ -615,18 +615,18 @@ void ChatPanelInterface::Change_View(UIViewClass *view, bool arg)
 void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
 {
 	if (text.length()) {
-		static RawFileClass log;
+		static RawFileClass the_log;  // NAME 2 builder: order-fit (bssorder: the client puts its guard before it, 3 variables; a weak tiebreak); was log
 		static int first = 1;
 		time_t now;
 		time(&now);
 		struct tm *local = localtime(&now);
 		if (first) {
 			first = 0;
-			log.Open("chat.log", 3);
-			log.Seek(0, 2);
-			log.Printf("\r\n\r\nLog Started at: %s\r\n", asctime(local));
+			the_log.Open("chat.log", 3);
+			the_log.Seek(0, 2);
+			the_log.Printf("\r\n\r\nLog Started at: %s\r\n", asctime(local));
 		}
-		log.Printf("%s(%d):%2d:%2d:%2d  %s\r\n", Active ? "  " : "**", type, local->tm_hour, local->tm_min, local->tm_sec, text.c_str());
+		the_log.Printf("%s(%d):%2d:%2d:%2d  %s\r\n", Active ? "  " : "**", type, local->tm_hour, local->tm_min, local->tm_sec, text.c_str());
 		ChatHistory->Unknown_67D780(type, text);
 		if (ChatInt) ChatInt->Unknown_B0();
 	}
