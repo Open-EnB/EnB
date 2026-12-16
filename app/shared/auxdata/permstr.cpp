@@ -19,7 +19,7 @@ public:
 	PermStringEntryClass *Next;		// +0x08  // NAME 2: describes what it does
 };
 
-static PermStringEntryClass **s_Table = NULL;		// 0xBE3B30 (the asserts' name)
+static PermStringEntryClass **s_Table = NULL;		// 0xBE3B30 (the asserts' name)  // NAME 5 assert
 static int s_Table_Size = 0;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
 static int s_Init_Count = 0;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; was s_Count: after the asserts' s_Table
 

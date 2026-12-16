@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5126 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5127 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5954 | 25 |
-| 2 | one namer's description of what it is or does | 15008 | 2915 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15961 | 4089 |
+| 3 | two models agree, and the name follows the conventions | 5951 | 25 |
+| 2 | one namer's description of what it is or does | 15022 | 2915 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15960 | 4088 |
 
 ## For review (score 3 and below)
 
@@ -2314,10 +2314,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Reset_Statistics` | `app/client/frameint.cpp:256` | untagged neutral name |
 | 1 | `view` | `app/client/frameint.h:21` | what 0x50C690 passes |
 | 1 | `scene` | `app/client/frameint.h:21` | what 0x50C690 passes |
-| 1 | `Unknown_BE5F30` | `app/client/gadget.cpp:22` | neutral (D10) |
-| 1 | `Unknown_BE5F34` | `app/client/gadget.cpp:23` | neutral (D10) |
-| 1 | `Unknown_BE5F38` | `app/client/gadget.cpp:25` | neutral (D10) |
-| 1 | `Unknown_B8C9E0` | `app/client/gadget.cpp:27` | neutral (D10) |
+| 1 | `Unknown_BE5F20` | `app/client/gadget.cpp:19` | neutral (D10) |
+| 1 | `Unknown_BE5F30` | `app/client/gadget.cpp:23` | neutral (D10) |
+| 1 | `Unknown_BE5F34` | `app/client/gadget.cpp:24` | neutral (D10) |
+| 1 | `Unknown_BE5F38` | `app/client/gadget.cpp:26` | neutral (D10) |
+| 1 | `Unknown_B8C9E0` | `app/client/gadget.cpp:28` | neutral (D10) |
 | 1 | `Unknown_BE5EB0` | `app/client/gadget.cpp:48` | neutral (D10) |
 | 1 | `Unknown08` | `app/client/gadget.cpp:77` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/gadget.cpp:78` | untagged neutral name |
@@ -5052,7 +5053,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_567540` | `app/client/sclient.cpp:3326` | untagged neutral name |
 | 1 | `Unknown_749ED0` | `app/client/sclient.cpp:3339` | untagged neutral name |
 | 1 | `Unknown_5682C0` | `app/client/sclient.cpp:3388` | untagged neutral name |
-| 1 | `Unknown_BE5F20` | `app/client/sclient.cpp:3428` | neutral (D10) |
+| 1 | `Unknown_BE5F20` | `app/client/sclient.cpp:3428` | neutral: set to the client by /art name, cleared on the second; no reader shown |
 | 1 | `Unknown05` | `app/client/sclient.cpp:3469` | untagged neutral name |
 | 1 | `Unknown_640150` | `app/client/sclient.cpp:3511` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_74B5E0` | `app/client/sclient.cpp:3580` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
@@ -7593,7 +7594,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_574220` | `app/client/ui_cinfo.h:29` | untagged neutral name |
 | 1 | `Unknown_5742B0` | `app/client/ui_cinfo.h:30` | untagged neutral name |
 | 1 | `UnknownC0` | `app/client/ui_cinfo.h:38` | untagged neutral name |
-| 1 | `ClassSelectTitleStruct` | `app/client/ui_class.cpp:101` | neutral (D10): the class select title and subtitle (0x5779D0) |
 | 1 | `Unknown_82F3C0` | `app/client/ui_class.cpp:108` | untagged neutral name |
 | 1 | `Unknown_B7DC8C` | `app/client/ui_class.cpp:119` | untagged neutral name |
 | 1 | `Unknown_B7DC98` | `app/client/ui_class.cpp:120` | untagged neutral name |
@@ -12528,7 +12528,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `i` | `app/client/unknown_phoneme.cpp:208` | neutral: group counter |
 | 1 | `next` | `app/client/unknown_phoneme.cpp:397` | neutral |
 | 1 | `unknown_robj_hash.h` | `app/client/unknown_robj_hash.h:4` | ours (D137 interim): no client file holds it alone |
-| 1 | `Unknown0C` | `app/client/unknown_screenfade.cpp:17` | untagged neutral name |
 | 1 | `UnknownBE8BA0` | `app/client/unknown_screenfade.cpp:47` | untagged neutral name |
 | 1 | `UnknownBE8B40` | `app/client/unknown_screenfade.cpp:48` | untagged neutral name |
 | 1 | `Unknown_7FF230` | `app/client/unknown_screenfade.cpp:55` | untagged neutral name |
@@ -13044,8 +13043,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `index` | `app/common/unknown_831cf0.cpp:6` | neutral: parameter of Validate_Decal_Index |
 | 1 | `special` | `app/common/unknown_831cf0.cpp:6` | neutral: parameter of Validate_Decal_Index |
 | 1 | `textures` | `app/common/unknown_831cf0.cpp:9` | neutral (D10) |
-| 1 | `swatches` | `app/common/unknown_831cf0.cpp:10` | neutral (D10) |
-| 1 | `secret` | `app/common/unknown_831cf0.cpp:11` | neutral (D10) |
+| 1 | `secret` | `app/common/unknown_831cf0.cpp:10` | neutral (D10) |
+| 1 | `swatches` | `app/common/unknown_831cf0.cpp:11` | neutral (D10) |
 | 1 | `UsageSeparator` | `app/common/unknown_835040.cpp:12` | what it is |
 | 1 | `EffectGeneratorUsageNameStruct` | `app/common/unknown_835040.cpp:15` | what it is |
 | 1 | `EffectGeneratorUsageNames` | `app/common/unknown_835040.cpp:23` | what it is |
@@ -17527,7 +17526,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DynamicWindowClass::Remove_All_Objects` | `app/client/dynamic_window_class.cpp:20` | builder |
 | 2 | `WINDOW_MARGIN` | `app/client/dynamic_window_class.cpp:126` | builder |
 | 2 | `size` | `app/client/dynamic_window_class.cpp:133` | builder |
-| 2 | `left` | `app/client/dynamic_window_class.cpp:139` | builder |
+| 2 | `scr_size` | `app/client/dynamic_window_class.cpp:138` | builder; was screen_size: an order fit (bssorder: Set_Center's six .bss entries in the client's order 0xBE5A10-0xBE5A2C with left_edge; 8 of 324 name pairs fit, a weak tiebreak) |
+| 2 | `left_edge` | `app/client/dynamic_window_class.cpp:139` | builder; was left: an order fit with scr_size (as scr_size's) |
 | 2 | `right` | `app/client/dynamic_window_class.cpp:140` | builder |
 | 2 | `top` | `app/client/dynamic_window_class.cpp:141` | builder |
 | 2 | `bottom` | `app/client/dynamic_window_class.cpp:142` | builder |
@@ -18104,7 +18104,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Offset` | `app/client/extrap.h:296` | the packet's Offset |
 | 2 | `orig_x0` | `app/client/font32bit.cpp:132` | builder: cell's left edge before FindBB (restored on empty cells) |
 | 2 | `dest` | `app/client/font32bit.cpp:436` | builder: parameter of Font32Bit::Print_String |
-| 2 | `_origin` | `app/client/font32bit.cpp:509` | builder; was _point: order-fit (bssorder: the client puts it before its guard, 2 variables; a weak tiebreak) |
+| 2 | `_loc` | `app/client/font32bit.cpp:509` | builder; was _origin (and before it _point): an order fit (bssorder: the client puts it before its guard $S49, 0xBE67A8 / 0xBE67B0; 1 of 29 names fit at the counter since ww3d.h lost Renegade's two sort-level statics; 2 variables, a weak tiebreak) |
 | 2 | `Get_Line_Spacing` | `app/client/font32bit.h:28` | the height plus YSpacing |
 | 2 | `Get_Text_Width` | `app/client/font32bit.h:29` | String_Pixel_Width scaled to the screen width |
 | 2 | `Get_Char_Height` | `app/client/font32bit.h:31` | Get_Height scaled to the screen height (not Get_Height: VC6 groups the overload next to it) |
@@ -18429,8 +18429,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/frameint.h:27` | builder: parameter of Build_Memory_Statistics |
 | 2 | `Process_Input` | `app/client/frameint.h:28` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `FrameRate` | `app/client/frameint.h:30` | 'Frame Rate = %4.0f' |
-| 2 | `LeftStuckOn` | `app/client/gadget.cpp:19` | builder (RA's StuckOn); was Unknown_BE5F24 |
-| 2 | `RightStuckOn` | `app/client/gadget.cpp:20` | builder (RA's StuckOn); was Unknown_BE5F28 |
+| 2 | `LeftStuckOn` | `app/client/gadget.cpp:20` | builder (RA's StuckOn); was Unknown_BE5F24 |
+| 2 | `RightStuckOn` | `app/client/gadget.cpp:21` | builder (RA's StuckOn); was Unknown_BE5F28 |
 | 2 | `text` | `app/client/gadget.cpp:261` | builder: parameter of GadgetClass::Set_ToolTip |
 | 2 | `GadgetClass::Action` | `app/client/gadget.cpp:300` | builder |
 | 2 | `event` | `app/client/gadget.cpp:300` | builder: parameter of GadgetClass::Action |
@@ -24297,6 +24297,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CHAT_TYPE_WARNING` | `app/common/color_common.h:44` | builder: 'Warning' of 0xBA928C |
 | 2 | `CHAT_TYPE_ATTENTION` | `app/common/color_common.h:45` | builder: 'Attention' of 0xBA928C |
 | 2 | `CHAT_TYPE_DEBUG` | `app/common/color_common.h:46` | builder: 'Debug' of 0xBA928C |
+| 2 | `Receive_Header` | `app/common/connect.cpp:9` | builder; was Header: an order fit (bssorder: connect.obj's five .bss entries in the client's order, Receive_Header 0xBE8EA0 first, with the two buffers zero-initialised; 7 of 24 names fit, a weak tiebreak) |
 | 2 | `Local_IP` | `app/common/connect.cpp:30` | what it holds |
 | 2 | `Get_Local_IP` | `app/common/connect.cpp:241` | what it does |
 | 2 | `packet` | `app/common/connect.cpp:415` | builder |
@@ -24316,6 +24317,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `connection` | `app/common/connect.cpp:724` | builder: parameter of ConnectionManagerClass::Detach_Connection |
 | 2 | `connection` | `app/common/connect.cpp:759` | builder: parameter of ConnectionManagerClass::Close_Connection |
 | 2 | `for` | `app/common/connect.cpp:812` | builder |
+| 2 | `got` | `app/common/connect.cpp:1087` | builder |
+| 2 | `readbytes` | `app/common/connect.cpp:1092` | builder |
+| 2 | `buffer` | `app/common/connect.cpp:1101` | builder |
+| 2 | `bytes` | `app/common/connect.cpp:1103` | builder |
 | 2 | `packet` | `app/common/connect.cpp:1105` | builder |
 | 2 | `len` | `app/common/connect.cpp:1131` | builder |
 | 2 | `packet` | `app/common/connect.h:35` | builder: parameter of Send_Packet |
@@ -24433,6 +24438,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `raw` | `app/common/effect_description.cpp:85` | builder: parameter of EffectDescription::Read |
 | 2 | `EffectDescription::Set_Name` | `app/common/effect_description.cpp:120` | builder |
 | 2 | `name` | `app/common/effect_description.cpp:120` | builder: parameter of EffectDescription::Set_Name |
+| 2 | `Percent_Tag` | `app/common/effect_description.cpp:137` | builder; was ValueTag (NAME 3, a vote): an order fit (bssorder: the client puts it between Replace_Value's guard 0xBF32A4 and Find_Value_Tag's 0xBF32B8, 7 entries; 2 of 176 names fit) |
+| 2 | `match_start` | `app/common/effect_description.cpp:178` | builder |
+| 2 | `tag_length` | `app/common/effect_description.cpp:185` | builder |
+| 2 | `tag_length` | `app/common/effect_description.cpp:223` | builder |
+| 2 | `match_start` | `app/common/effect_description.cpp:226` | builder |
 | 2 | `text` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
 | 2 | `values` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
 | 2 | `EffectDescription::Set_Summary` | `app/common/effect_description.cpp:332` | builder |
@@ -24758,6 +24768,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ITEM_STATE_OUT_OF_RANGE` | `app/common/item_state.h:23` | builder: item_state_out_of_range.wav |
 | 2 | `ITEM_STATE_OUT_OF_FIRING_ARC` | `app/common/item_state.h:24` | builder: item_state_out_of_firing_arc.wav |
 | 2 | `ITEM_STATE_AUTOFIRE` | `app/common/item_state.h:25` | builder: 'Autofire Enabled' |
+| 2 | `asset_ini` | `app/common/item_template.cpp:41` | builder; was ini: an order fit (bssorder: the client's guard 0xBF3270, _PermStringInit 0xBF3271, then this 0xBF3278; 5 of 19 names fit, a weak tiebreak) |
+| 2 | `file` | `app/common/item_template.cpp:44` | builder |
 | 2 | `item_template_id` | `app/common/item_template.cpp:81` | builder: parameter of Find_Item_Template |
 | 2 | `item_template.h` | `app/common/item_template.h:4` | builder: named after item_template.cpp, the file that defines these |
 | 2 | `item_template_id` | `app/common/item_template.h:11` | builder: parameter of Find_Item_Template |
@@ -27931,14 +27943,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `visitor` | `app/shared/auxdata/delta_time.cpp:109` | builder: parameter of Add_Pairs |
 | 2 | `Make_Accessor` | `app/shared/auxdata/delta_time.cpp:114` | builder: what it does |
 | 2 | `duration` | `app/shared/auxdata/delta_time.cpp:114` | builder: parameter of Make_Accessor |
-| 2 | `Visit_Breadth_First` | `app/shared/auxdata/delta_visitor.cpp:9` | what it does |
-| 2 | `Queue` | `app/shared/auxdata/delta_visitor.cpp:11` | what it holds |
-| 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:17` | builder |
-| 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:19` | builder |
-| 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:23` | builder |
-| 2 | `delta` | `app/shared/auxdata/delta_visitor.cpp:30` | builder: parameter of DeltaVisitorClass::Visit_Children |
-| 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:32` | builder |
-| 2 | `for` | `app/shared/auxdata/delta_visitor.cpp:33` | builder |
+| 2 | `DeltaTypeCounter` | `app/shared/auxdata/delta_visitor.cpp:5` | builder: the counter the Delta classes' type numbers come from |
+| 2 | `Visit_Breadth_First` | `app/shared/auxdata/delta_visitor.cpp:11` | what it does |
+| 2 | `Queue` | `app/shared/auxdata/delta_visitor.cpp:13` | what it holds |
+| 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:19` | builder |
+| 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:21` | builder |
+| 2 | `child` | `app/shared/auxdata/delta_visitor.cpp:25` | builder |
+| 2 | `delta` | `app/shared/auxdata/delta_visitor.cpp:32` | builder: parameter of DeltaVisitorClass::Visit_Children |
+| 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:34` | builder |
+| 2 | `for` | `app/shared/auxdata/delta_visitor.cpp:35` | builder |
 | 2 | `action` | `app/shared/auxdata/encode.cpp:68` | builder: policy action for delta |
 | 2 | `id` | `app/shared/auxdata/encode.cpp:69` | builder: delta field index |
 | 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder |
@@ -31871,8 +31884,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `key` | `app/client/frameint.h:28` | agree: parameter of Process_Input |
 | 3 | `MinFrameRate` | `app/client/frameint.h:31` | agree qwen+sonnet: what it keeps |
 | 3 | `MaxFrameRate` | `app/client/frameint.h:32` | agree qwen+sonnet: what it keeps |
-| 3 | `LastEventGadget` | `app/client/gadget.cpp:21` | agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10) |
-| 3 | `LastTooltipName` | `app/client/gadget.cpp:24` | agree qwen+sonnet; was Unknown_BE5EC4: neutral (D10) |
+| 3 | `LastEventGadget` | `app/client/gadget.cpp:22` | agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10) |
+| 3 | `LastTooltipName` | `app/client/gadget.cpp:25` | agree qwen+sonnet; was Unknown_BE5EC4: neutral (D10) |
 | 3 | `event` | `app/client/gadget.cpp:442` | agree qwen+sonnet |
 | 3 | `mask` | `app/client/gadget.cpp:463` | agree qwen+sonnet |
 | 3 | `Model` | `app/client/gadget.h:53` | agree qwen+sonnet: neutral (D10) |
@@ -33571,8 +33584,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MissionTab` | `app/client/ui_cinfo.h:36` | agree qwen+sonnet; was UnknownB8 |
 | 3 | `FactionTab` | `app/client/ui_cinfo.h:37` | agree qwen+sonnet; was UnknownBC |
 | 3 | `Buttons` | `app/client/ui_cinfo.h:39` | agree qwen+sonnet; was UnknownC4 |
-| 3 | `Title` | `app/client/ui_class.cpp:102` | agree qwen+sonnet: what 0x5779D0 shows it in |
-| 3 | `Subtitle` | `app/client/ui_class.cpp:103` | agree qwen+sonnet: what 0x5779D0 shows it in |
 | 3 | `ClassTitles` | `app/client/ui_class.cpp:107` | agree qwen+sonnet; was Unknown_BE5B6C |
 | 3 | `key` | `app/client/ui_class.cpp:550` | agree qwen+sonnet |
 | 3 | `t` | `app/client/ui_class.cpp:671` | agree qwen+sonnet |
@@ -34345,7 +34356,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SortedNames` | `app/client/ui_playeropt.h:54` | agree qwen+sonnet; was Unknown0B0 |
 | 3 | `ButtonGadgets` | `app/client/ui_playeropt.h:56` | agree qwen+sonnet; was Unknown0CC |
 | 3 | `ExitButtonName` | `app/client/ui_popup_browser.cpp:62` | agree qwen+sonnet; was Unknown_B8463C: neutral (D10) |
-| 3 | `ExitButtonText` | `app/client/ui_popup_browser.cpp:63` | agree qwen+sonnet; was Unknown_BE5D70: neutral (D10) |
+| 3 | `ExitButtonText` | `app/client/ui_popup_browser.cpp:63` | agree qwen+sonnet; was Unknown_BE5D70: neutral (D10); two entries as ExitButtonName: the client's .bss gives it an 8-10 byte slot (0xBE5D70-0xBE5D7C) |
 | 3 | `ExitButton` | `app/client/ui_popup_browser.h:23` | agree qwen+sonnet: its model's name |
 | 3 | `Url` | `app/client/ui_popup_browser.h:25` | agree qwen+sonnet: neutral |
 | 3 | `Title` | `app/client/ui_popup_browser.h:26` | agree qwen+sonnet: neutral |
@@ -35246,7 +35257,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Text` | `app/common/effect_description.cpp:111` | agree qwen+sonnet: what it holds |
 | 3 | `Values` | `app/common/effect_description.cpp:112` | agree qwen+sonnet: what it holds |
 | 3 | `Replace_Tag` | `app/common/effect_description.cpp:127` | agree qwen+sonnet: what it does |
-| 3 | `ValueTag` | `app/common/effect_description.cpp:137` | agree qwen+sonnet: what it is |
 | 3 | `Replace_Value` | `app/common/effect_description.cpp:176` | agree qwen+sonnet: what it does |
 | 3 | `format_end` | `app/common/effect_description.cpp:187` | agree qwen+sonnet |
 | 3 | `replaced` | `app/common/effect_description.cpp:192` | agree qwen+sonnet: what it holds |
@@ -36103,8 +36113,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Owner` | `app/shared/auxdata/delta_template.h:126` | agree qwen+sonnet: describes what it does |
 | 3 | `Duration` | `app/shared/auxdata/delta_time.cpp:103` | agree qwen+sonnet: describes what it does |
 | 3 | `Result` | `app/shared/auxdata/delta_time.cpp:104` | agree qwen+sonnet; was Seconds: describes what it does |
-| 3 | `DeltaQueueVisitorClass` | `app/shared/auxdata/delta_visitor.cpp:6` | agree qwen+sonnet: neutral, what it does (D10) |
-| 3 | `DeltaVisitorClass::Visit_Children` | `app/shared/auxdata/delta_visitor.cpp:30` | agree qwen+sonnet: as delta.h |
+| 3 | `DeltaQueueVisitorClass` | `app/shared/auxdata/delta_visitor.cpp:8` | agree qwen+sonnet: neutral, what it does (D10) |
+| 3 | `DeltaVisitorClass::Visit_Children` | `app/shared/auxdata/delta_visitor.cpp:32` | agree qwen+sonnet: as delta.h |
 | 3 | `TreeCodecHolderClass::Holder` | `app/shared/auxdata/encode.cpp:469` | agree qwen+sonnet |
 | 3 | `Write` | `app/shared/auxdata/encode.h:52` | agree qwen+sonnet: describes what it does |
 | 3 | `Lists` | `app/shared/auxdata/encode.h:54` | agree qwen+sonnet: describes what it does |
@@ -36949,7 +36959,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 438 |
+| assert | 439 |
 | kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |

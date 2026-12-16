@@ -1084,12 +1084,12 @@ VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 	if (Ring.Get_Free_Space() > 0x80) {
 		Fill();
 	}
-	int got = Ring.Read(&Receive_Header, sizeof(Receive_Header));
+	int got = Ring.Read(&Receive_Header, sizeof(Receive_Header));	// NAME 2 builder
 	if (got != sizeof(Receive_Header)) {
 		Ring.Unread(got);
 		return(0);
 	}
-	int readbytes = Receive_Header.Size - 4;
+	int readbytes = Receive_Header.Size - 4;	// NAME 2 builder
 	if (readbytes < 0) {
 		Close();
 		return(0);
@@ -1098,9 +1098,9 @@ VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 		Ring.Unread(sizeof(Receive_Header));
 		return(0);
 	}
-	char *buffer = new char[Receive_Header.Size];
+	char *buffer = new char[Receive_Header.Size];	// NAME 2 builder
 	*(PacketHeaderClass *)buffer = Receive_Header;
-	int bytes = Ring.Read(buffer + sizeof(Receive_Header), readbytes);
+	int bytes = Ring.Read(buffer + sizeof(Receive_Header), readbytes);	// NAME 2 builder
 	G_ASSERT(readbytes == bytes);
 	VirtualPacketClass *packet = Unknown_Create_Packet(buffer);  // NAME 2 builder
 	delete buffer;
