@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The Delta templates' per-class globals, numbered at start-up from DeltaTypeCounter (0xBE3B44):
+**	The Delta templates' per-class globals, numbered at start-up from Delta_Type_Counter (0xBE3B44):
 **	DeltaTemplate<T>, DeltaArray<T>, DeltaItemVector<T> (float: 0xC416F0, float array: 0xC415DC,
 **	the item array: 0xC41624). Only the objects that include this header define (and number) them, as the
 **	client's do: mainview, ui_mount, cameraeffects ... look fields up through safe_cast<T>, which
@@ -22,9 +22,9 @@
 #include "delta_array.h"
 #include "delta_item_array.h"
 
-template<class T> int DeltaTemplate<T>::TypeID = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
-template<class T> int DeltaArray<T>::TypeID = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
-template<class T> int DeltaItemVector<T>::TypeID = DeltaTypeCounter++;  // NAME 1 neutral: the per-class number from DeltaTypeCounter, its use not shown
-template<class T> int DeltaDerivedItemArrayClass<T>::TypeID = DeltaTypeCounter++;  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
+template<class T> int DeltaTemplate<T>::TypeID = Delta_Type_Counter++;  // NAME 1 neutral: the class's type number from Delta_Type_Counter
+template<class T> int DeltaArray<T>::TypeID = Delta_Type_Counter++;  // NAME 1 neutral: the class's type number from Delta_Type_Counter
+template<class T> int DeltaItemVector<T>::TypeID = Delta_Type_Counter++;  // NAME 1 neutral: the per-class number from Delta_Type_Counter, its use not shown
+template<class T> int DeltaDerivedItemArrayClass<T>::TypeID = Delta_Type_Counter++;  // NAME 2 builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h)
 
 #endif //__DELTA_NUMBERING_H
