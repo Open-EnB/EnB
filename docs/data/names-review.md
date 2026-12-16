@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5954 | 25 |
 | 2 | one namer's description of what it is or does | 15008 | 2915 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15962 | 4089 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15961 | 4089 |
 
 ## For review (score 3 and below)
 
@@ -5579,7 +5579,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FF230` | `app/client/scriptedmovie.cpp:216` | untagged neutral name |
 | 1 | `Unknown_00` | `app/client/scriptedmovie.cpp:217` | untagged neutral name |
 | 1 | `Unknown1334` | `app/client/scriptedmovie.cpp:233` | untagged neutral name |
-| 1 | `_UnknownInvalidationTime` | `app/client/scriptedmovie.cpp:241` | untagged neutral name |
 | 1 | `Unknown_8099B0` | `app/client/scriptedmovie.cpp:242` | untagged neutral name |
 | 1 | `Unknown_7FFBE0` | `app/client/scriptedmovie.cpp:245` | untagged neutral name |
 | 1 | `Unknown160` | `app/client/scriptedmovie.cpp:247` | untagged neutral name |
