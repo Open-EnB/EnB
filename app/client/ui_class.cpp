@@ -119,23 +119,27 @@ static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; wa
 static unsigned char Unknown_B7DC8C[9] = { 0, 0, 1, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x577B80 hides Scout, Seeker, Privateer (0x82F3C0's order)
 static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x575660's arrows skip the same three (ClassSelectClasses's order)
 
-#pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660	// device (D302): auto-inline, holds 0x575660
-// the backward step through a local (prev): `index--` reuses dec's flags (jns), the client tests (test / jge)
+// The arrows in Process_Input (0x575660) take one step each and call 0x5746C0 only to skip a hidden class.
+// VC6 inlines the first step and turns the tail calls in the helper into jumps back to the direction test.
 // @0x5746C0
-int Unknown_5746C0(int index, bool forward)  // NAME 1 [Unknown_5746C0, index, forward]: helper
+int Unknown_5746C0(int index, bool forward)  // NAME 1 neutral [index 2, forward 2]: next selectable class in the requested direction, original name unknown
 {
-	while (true) {
-		if (forward) {
-			index = (index + 1) % 9;
-			if (Unknown_B7DC98[index] == 0) return(index);
-		} else {
-			int prev = index - 1;
-			index = (prev < 0) ? 8 : prev;
-			if (Unknown_B7DC98[index] == 0) return(index);
+	if (forward) {
+		index = (index + 1) % 9;
+		if (Unknown_B7DC98[index]) {
+			return(Unknown_5746C0(index, forward));
 		}
+		return(index);
+	} else {
+		int prev = index - 1;	// NAME 2 builder: previous class before wrapping to the last
+		index = (prev < 0) ? 8 : prev;
+		if (Unknown_B7DC98[index]) {
+			return(Unknown_5746C0(index, forward));
+		}
+		return(index);
 	}
 }
-#pragma auto_inline(on)
+
 // The camera read through CharacterViewClass::Peek_Camera (an inline layer)
 inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }	// device (D302): inline-helper, holds 0x574710 (Queue_Speech called at the four sites loses it, DV1)
 // The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
@@ -309,17 +313,13 @@ bool ClassSelectInterface::Process_Input(int key)
 			return(true);
 		case 3: {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			int next = CurrentClassIndex - 1;
-			if (next < 0) next = 8;
-			if (Unknown_B7DC98[next]) next = Unknown_5746C0(next, false);
-			CurrentClassIndex = next;
+			CurrentClassIndex = Unknown_5746C0(CurrentClassIndex, false);
 			Unknown_5779D0();
 			return(true);
 		}
 		case 4: {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			int next = (CurrentClassIndex + 1) % 9;
-			CurrentClassIndex = Unknown_B7DC98[next] ? Unknown_5746C0(next, true) : next;
+			CurrentClassIndex = Unknown_5746C0(CurrentClassIndex, true);
 			Unknown_5779D0();
 			return(true);
 		}
