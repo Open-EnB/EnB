@@ -121,7 +121,7 @@ bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 char *Value_To_String(char *buf, int size, TargetGeneratorSummaryBF value)
 {
 	std::string text;
-	for (const TargetGeneratorFlagEntryStruct *entry = The_Flag_Names; entry < The_Flag_Names + 7; entry++) {
+	for (const TargetGeneratorFlagEntryStruct *entry = The_Flag_Names; entry < The_Flag_Names + 7; entry++) {  // NAME 2 builder: the flag entry
 		if (entry->Flag != 0 && (value & entry->Flag) == entry->Flag) {
 			text += entry->Name + The_Flag_Separator;
 		}
