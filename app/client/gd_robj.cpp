@@ -230,8 +230,8 @@ const Matrix3D &RenderObjGadgetClass::Get_Transform() const
 	if (RObj) {
 		return(RObj->Get_Transform());
 	}
-	static Matrix3D identity(true);
-	return(identity);
+	static Matrix3D identity_matrix(true);  // NAME 2 builder: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak); was identity
+	return(identity_matrix);
 }
 
 
