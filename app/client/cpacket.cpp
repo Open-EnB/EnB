@@ -1340,7 +1340,7 @@ bool DeactivateRenderStatePacketClass::Process_Packet(void *instance)
 
 // (the debug flag is a named bool read after the zero stores: the form that gives the client its registers, edi for rtt and sclient, ebp:ebx for the correction; attempts.py show 0x737960)
 // 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves)
-#include "postate.h"	// State_Blend_Time (postate.cpp)
+#include "postate.h"	// State_Blend_Duration (postate.cpp)
 bool SetClientTimePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetClientTimePacketClass::Process_Packet()");
@@ -1351,7 +1351,7 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 	__int64 server_sent = ServerSent;
 	__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received;
 	__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;
-	State_Blend_Time = rtt.Get();
+	State_Blend_Duration = rtt.Get();
 	sclient->ServerTimeOffset = correction;
 	sclient->Unknown10D0 = 0;
 	sclient->LagAccumulator = 0;

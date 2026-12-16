@@ -2717,7 +2717,7 @@ bool SpaceClientClass::Unknown_7472A0(const char *text)
 			return(false);
 		}
 		if (sscanf(text, "/latency set waggle = %u", &value) == 1) {
-			State_Blend_Time = value;
+			State_Blend_Duration = value;
 			Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
 			return(true);
 		}

@@ -163,7 +163,7 @@ static void Check(bool ok, const char *what)
 
 // ------------------------------------------------------------------------- what the app files call, functional
 
-extern unsigned int State_Blend_Time;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
+extern unsigned int State_Blend_Duration;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
 static unsigned int Test_Ticks = 0;
 #include "..\..\..\app\shared\auxdata\auxdata.h"	// Get_Milliseconds: auxdata.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real
 static unsigned int Test_Get_Ticks() { return Test_Ticks; }		// the aux-data clock (dbgconn.cpp's rate wrapper; SpaceClientClass::Do_Frame's clock): 0 but in (4)
@@ -883,7 +883,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
 			set_times++;
 			Trace("state CLIENT_SET_TIME correction %d rtt %d", (int)correction, (int)rtt);
-			if (client->ServerTimeOffset.Time == correction && client->LagAccumulator == 0 && client->Unknown10D0 == 0 && State_Blend_Time == DurationClass(rtt).Get()) {
+			if (client->ServerTimeOffset.Time == correction && client->LagAccumulator == 0 && client->Unknown10D0 == 0 && State_Blend_Duration == DurationClass(rtt).Get()) {
 				set_timed++;
 			}
 		}
