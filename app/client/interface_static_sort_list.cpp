@@ -283,7 +283,7 @@ void InterfaceStaticSortListClass::Render(const RefCountPtr<SimpleSceneClass> &s
 void InterfaceStaticSortListClass::Add_Interface(InterfaceMemberClass *ui)  // NAME 2 builder [ui 2]
 {
 	FAIL_IF(!ui) return;
-	InterfaceVector.size();  // dead read: spends the inline budget, so erase(it) stays out of line as in the client	// device (D302): dead-read, holds 0x6DB380 (DV3 2026-12-09: without it residue 61; erase(end() - 1) / erase(&back()) 102, the index from ui_render 89, map insert 93)
+
 
 	G_ASSERT((*InterfaceVector.rbegin()) == FrontInterface);
 	InterfaceVector.pop_back();
@@ -292,12 +292,12 @@ void InterfaceStaticSortListClass::Add_Interface(InterfaceMemberClass *ui)  // N
 	FAIL_IF(InterfaceMap.find(ui) != InterfaceMap.end()) return;
 
 	RefCountPtr<InterfaceRenderClass> ui_render = Create_NEW(new InterfaceRenderClass(ui, InterfaceVector.size()));
-	InterfaceVector.push_back(ui_render);
+	std::back_insert_iterator<std::vector<RefCountPtr<InterfaceRenderClass> > > out(InterfaceVector);	// NAME 2 builder [out 2]: appends ui_render and FrontInterface at 0x6DB510 and 0x6DB539
+	out = ui_render;
 	FrontInterface->Index = InterfaceVector.size();
-	InterfaceVector.push_back(FrontInterface);
+	out = FrontInterface;
 	InterfaceMap[ui] = ui_render;
 }
-
 
 
 

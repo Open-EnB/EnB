@@ -138,7 +138,8 @@ void FontGroup::Unknown_6D0550(const char *name)  // NAME 3 agree qwen+sonnet [n
 
 void FontGroup::Set_State(int value)  // NAME 5 thunk probable [value 1]; was Unknown_Set_Styles
 {
-	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
+	for (std::hash_map<std::string, FontSys *>::iterator it = Styles.begin(); it != Styles.end(); ++it) {	// NAME 2 builder [it 2]: walks Styles
+		std::hash_map<std::string, FontSys *>::const_iterator style = it;	// NAME 2 builder [style 2]: reads the current style at 0x6D2901
 		style->second->Unknown250 = value;
 	}
 }
@@ -190,14 +191,13 @@ void FontGroup::Unknown_6D0A70(const char *name, const char *text)  // NAME 3 ag
 	Create_Wrapped_Styles(&def, Id);
 }
 
-#pragma inline_depth(0)	// device (D302): inline-depth, holds 0x6D1010 (re-measured N4 2026-12-05, std::string(name) / a key local do not stand for it; exact so: the client calls std::string(const char *, allocator) out of line; the colour stored field by field, its copy read back through a pointer)
+// 0x6D1010: Get_Style takes a string by value (constructor at 0x6D1027).
+// Change_Color copies the new RGB and the existing alpha to TargetColor.
 void FontGroup::Set_Style_Color(const char *name, Vector3 color)  // NAME 3 agree qwen+sonnet [name 2, color 2]
 {
-	FontSys *style = Get_Style(name);
-	style->CurrentColor.Color.X = color.X; style->CurrentColor.Color.Y = color.Y; style->CurrentColor.Color.Z = color.Z;
-	FontStyleColorStruct *c = &style->CurrentColor; style->TargetColor.Color.X = c->Color.X; style->TargetColor.Color.Y = c->Color.Y; style->TargetColor.Color.Z = c->Color.Z; style->TargetColor.Alpha = c->Alpha;	// NAME 2 builder [c 2]: the style's current colour, read back through a pointer
+	Get_Style(name)->Change_Color(color);
 }
-#pragma inline_depth()
+
 // 0x6D10B0 (exact with the colour typed as floats: the client copies the three dwords)
 void FontGroup::Change_Color(const char *name, Vector3 color)  // NAME 5 thunk probable [name 2, color 2]; was Unknown_6D10B0
 {
@@ -551,10 +551,10 @@ RefCountPtr<FontSys> FontManager::Unknown_6D2700(const char *name, const RefCoun
 	return DebugFont;
 }
 
-// (one dead Fonts.end() after the call spends the inline budget: the styles table's begin and bucket helpers called out of line, as the client's; D272)
+// 0x6D28C0
 void FontManager::Unknown_6D28C0(int value, RenderObjClass *object)  // NAME 2 builder [value 2, object 2]
 {
-	Peek_Font(object)->Set_State(value); Fonts.end();	// device (D302): dead-read x1, holds 0x6D28C0 (a font local / this-> do not stand for it, D10; re-measured N4 2026-12-05: -1)
+	Peek_Font(object)->Set_State(value);
 }
 
 void FontManager::Add(FontGroup *font)  // NAME 3 agree qwen+sonnet [font 2]

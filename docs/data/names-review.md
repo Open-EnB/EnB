@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14904 | 2914 |
+| 2 | one namer's description of what it is or does | 14912 | 2914 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4102 |
 
 ## For review (score 3 and below)
@@ -2130,11 +2130,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown470` | `app/client/fontmanager.cpp:86` | untagged neutral name |
 | 1 | `Unknown454` | `app/client/fontmanager.cpp:87` | untagged neutral name |
 | 1 | `value` | `app/client/fontmanager.cpp:139` | neutral: parameter of FontGroup::Set_State |
-| 1 | `Unknown250` | `app/client/fontmanager.cpp:142` | untagged neutral name |
-| 1 | `unknown` | `app/client/fontmanager.cpp:146` | neutral: parameter of FontGroup::Unknown_6D07D0 |
-| 1 | `Unknown_6CE7D0` | `app/client/fontmanager.cpp:149` | untagged neutral name |
-| 1 | `Unknown_6D0890` | `app/client/fontmanager.cpp:153` | untagged neutral name |
-| 1 | `unknown` | `app/client/fontmanager.cpp:167` | neutral: parameter of FontGroup::Change_Style_Text |
+| 1 | `Unknown250` | `app/client/fontmanager.cpp:143` | untagged neutral name |
+| 1 | `unknown` | `app/client/fontmanager.cpp:147` | neutral: parameter of FontGroup::Unknown_6D07D0 |
+| 1 | `Unknown_6CE7D0` | `app/client/fontmanager.cpp:150` | untagged neutral name |
+| 1 | `Unknown_6D0890` | `app/client/fontmanager.cpp:154` | untagged neutral name |
+| 1 | `unknown` | `app/client/fontmanager.cpp:168` | neutral: parameter of FontGroup::Change_Style_Text |
 | 1 | `for` | `app/client/fontmanager.cpp:414` | neutral |
 | 1 | `for` | `app/client/fontmanager.cpp:422` | neutral |
 | 1 | `object` | `app/client/fontmanager.cpp:428` | neutral: parameter of FontManager::Add |
@@ -18161,6 +18161,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `it` | `app/client/fontdatabase.cpp:1178` | builder |
 | 2 | `file` | `app/client/fontdatabase.cpp:1180` | builder |
 | 2 | `option` | `app/client/fontdatabase.cpp:1237` | builder |
+| 2 | `separator` | `app/client/fontdatabase.cpp:1248` | builder: escaped line break at 0xB926D4 |
 | 2 | `option` | `app/client/fontdatabase.cpp:1280` | builder |
 | 2 | `fontdatabase.h` | `app/client/fontdatabase.h:19` | d24: header name assumed from the client's fontdatabase.cpp |
 | 2 | `FontInitStruct` | `app/client/fontdatabase.h:36` | one INIT-n section of fontsys.ini (a screen resolution's fonts) |
@@ -18203,16 +18204,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/fontmanager.cpp:94` | builder: parameter of FontGroup::Set_Sort_Level |
 | 2 | `name` | `app/client/fontmanager.cpp:109` | builder: parameter of FontGroup::Unknown_6D0390 |
 | 2 | `name` | `app/client/fontmanager.cpp:124` | builder: parameter of FontGroup::Unknown_6D0550 |
-| 2 | `index` | `app/client/fontmanager.cpp:160` | builder: parameter of FontGroup::Trigger_Effects |
-| 2 | `time` | `app/client/fontmanager.cpp:160` | builder: parameter of FontGroup::Trigger_Effects |
-| 2 | `name` | `app/client/fontmanager.cpp:167` | builder: parameter of FontGroup::Change_Style_Text |
-| 2 | `text` | `app/client/fontmanager.cpp:167` | builder: parameter of FontGroup::Change_Style_Text |
-| 2 | `name` | `app/client/fontmanager.cpp:173` | builder: parameter of FontGroup::Unknown_6D0A70 |
-| 2 | `text` | `app/client/fontmanager.cpp:173` | builder: parameter of FontGroup::Unknown_6D0A70 |
-| 2 | `name` | `app/client/fontmanager.cpp:194` | builder: parameter of FontGroup::Set_Style_Color |
-| 2 | `color` | `app/client/fontmanager.cpp:194` | builder: parameter of FontGroup::Set_Style_Color |
-| 2 | `c` | `app/client/fontmanager.cpp:198` | builder: the style's current colour, read back through a pointer |
-| 2 | `c` | `app/client/fontmanager.cpp:198` | builder: parameter of c |
+| 2 | `for` | `app/client/fontmanager.cpp:141` | builder: walks Styles |
+| 2 | `it` | `app/client/fontmanager.cpp:141` | builder: parameter of for |
+| 2 | `style` | `app/client/fontmanager.cpp:142` | builder: reads the current style at 0x6D2901 |
+| 2 | `style` | `app/client/fontmanager.cpp:142` | builder: parameter of style |
+| 2 | `index` | `app/client/fontmanager.cpp:161` | builder: parameter of FontGroup::Trigger_Effects |
+| 2 | `time` | `app/client/fontmanager.cpp:161` | builder: parameter of FontGroup::Trigger_Effects |
+| 2 | `name` | `app/client/fontmanager.cpp:168` | builder: parameter of FontGroup::Change_Style_Text |
+| 2 | `text` | `app/client/fontmanager.cpp:168` | builder: parameter of FontGroup::Change_Style_Text |
+| 2 | `name` | `app/client/fontmanager.cpp:174` | builder: parameter of FontGroup::Unknown_6D0A70 |
+| 2 | `text` | `app/client/fontmanager.cpp:174` | builder: parameter of FontGroup::Unknown_6D0A70 |
+| 2 | `name` | `app/client/fontmanager.cpp:196` | builder: parameter of FontGroup::Set_Style_Color |
+| 2 | `color` | `app/client/fontmanager.cpp:196` | builder: parameter of FontGroup::Set_Style_Color |
 | 2 | `name` | `app/client/fontmanager.cpp:202` | builder: parameter of FontGroup::Change_Color |
 | 2 | `color` | `app/client/fontmanager.cpp:202` | builder: parameter of FontGroup::Change_Color |
 | 2 | `style` | `app/client/fontmanager.cpp:345` | builder: parameter of FontGroup::Add_Style |
@@ -18330,6 +18333,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `second` | `app/client/fontsys.cpp:431` | builder: parameter of second |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: parameter of pos |
+| 2 | `at` | `app/client/fontsys.cpp:448` | builder: position used for the transform and clipping |
+| 2 | `at` | `app/client/fontsys.cpp:448` | builder: parameter of at |
 | 2 | `height` | `app/client/fontsys.cpp:530` | builder: height in pixels of each stacked strip |
 | 2 | `strips` | `app/client/fontsys.cpp:533` | builder: horizontal strips covering TextWidth |
 | 2 | `shader` | `app/client/fontsys.cpp:567` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
@@ -18369,6 +18374,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `size2` | `app/client/fontsys.cpp:683` | builder: parameter of cell |
 | 2 | `line` | `app/client/fontsys.cpp:689` | builder: the underline's texture, read into a local before the call (0x6D768B: in eax, loaded as Get_Height's result is stored) |
 | 2 | `line` | `app/client/fontsys.cpp:689` | builder: parameter of line |
+| 2 | `uv` | `app/client/fontsys.cpp:702` | builder: the last underline vertex has U from u_b and zero V (0x6D7A50) |
 | 2 | `translation` | `app/client/fontsys.cpp:923` | builder: the text's place, scaled up by +0x4DC / +0x4E0 |
 | 2 | `translation` | `app/client/fontsys.cpp:923` | builder: parameter of translation |
 | 2 | `pixel` | `app/client/fontsys.cpp:928` | builder: the place in screen pixels, snapped to a pixel's centre and scaled back (defined after sx: the client's fld X; fmul sx at 0x6D8415) |
@@ -19214,6 +19220,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SSL` | `app/client/interface_scene.h:51` | the asserts' |
 | 2 | `InterfaceStaticSortListClass::Add_Interface` | `app/client/interface_static_sort_list.cpp:283` | builder |
 | 2 | `ui` | `app/client/interface_static_sort_list.cpp:283` | builder: parameter of InterfaceStaticSortListClass::Add_Interface |
+| 2 | `out` | `app/client/interface_static_sort_list.cpp:295` | builder: appends ui_render and FrontInterface at 0x6DB510 and 0x6DB539 |
+| 2 | `out` | `app/client/interface_static_sort_list.cpp:295` | builder: parameter of out |
 | 2 | `InterfaceStaticSortListClass::Remove_Interface` | `app/client/interface_static_sort_list.cpp:318` | builder |
 | 2 | `ui` | `app/client/interface_static_sort_list.cpp:318` | builder: parameter of InterfaceStaticSortListClass::Remove_Interface |
 | 2 | `InterfaceStaticSortListClass::Interface_To_Front` | `app/client/interface_static_sort_list.cpp:377` | builder |
@@ -31698,10 +31706,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `FontGroup::Create_Wrapped_Styles` | `app/client/fontmanager.cpp:44` | agree qwen+sonnet |
 | 3 | `FontGroup::Unknown_6D0390` | `app/client/fontmanager.cpp:109` | agree qwen+sonnet |
 | 3 | `FontGroup::Unknown_6D0550` | `app/client/fontmanager.cpp:124` | agree qwen+sonnet |
-| 3 | `FontGroup::Unknown_6D07D0` | `app/client/fontmanager.cpp:146` | agree qwen+sonnet |
-| 3 | `FontGroup::Change_Style_Text` | `app/client/fontmanager.cpp:167` | agree qwen+sonnet |
-| 3 | `FontGroup::Unknown_6D0A70` | `app/client/fontmanager.cpp:173` | agree qwen+sonnet |
-| 3 | `FontGroup::Set_Style_Color` | `app/client/fontmanager.cpp:194` | agree qwen+sonnet |
+| 3 | `FontGroup::Unknown_6D07D0` | `app/client/fontmanager.cpp:147` | agree qwen+sonnet |
+| 3 | `FontGroup::Change_Style_Text` | `app/client/fontmanager.cpp:168` | agree qwen+sonnet |
+| 3 | `FontGroup::Unknown_6D0A70` | `app/client/fontmanager.cpp:174` | agree qwen+sonnet |
+| 3 | `FontGroup::Set_Style_Color` | `app/client/fontmanager.cpp:196` | agree qwen+sonnet |
 | 3 | `FontGroup::Add_Style` | `app/client/fontmanager.cpp:345` | agree qwen+sonnet |
 | 3 | `FontGroup::Unknown_6D1480` | `app/client/fontmanager.cpp:368` | agree qwen+sonnet |
 | 3 | `FontGroup::Get_Style` | `app/client/fontmanager.cpp:378` | agree qwen+sonnet |
@@ -37191,7 +37199,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `FontGroup::Change_Color` | `app/client/fontmanager.cpp:202` |
 | probable | `FontGroup::Set_Sort_Level` | `app/client/fontmanager.cpp:94` |
 | probable | `FontGroup::Set_State` | `app/client/fontmanager.cpp:139` |
-| probable | `FontGroup::Trigger_Effects` | `app/client/fontmanager.cpp:160` |
+| probable | `FontGroup::Trigger_Effects` | `app/client/fontmanager.cpp:161` |
 | probable | `FontManager` | `app/client/fontmanager.h:62` |
 | probable | `FontManager` | `app/client/fontmanager.h:66` |
 | probable | `FontManager::~FontManager` | `app/client/fontmanager.cpp:406` |
