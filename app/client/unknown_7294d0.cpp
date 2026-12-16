@@ -49,7 +49,7 @@ RefCountPtr<LegoClass> Unknown_7294D0(const LegoBoneNameClass &id, int kind, int
 // a static {-1, NULL} when there is none
 LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale)
 {
-	static LegoModelInfoStruct empty;  // NAME 2 builder: order-fit (bssorder: the client puts it before its guard and _PermStringInit, 3 variables; a weak tiebreak); was _null
+	static LegoModelInfoStruct empty;  // NAME 2 builder; was _null: order-fit (bssorder: the client puts it before its guard and _PermStringInit, 3 variables; a weak tiebreak)
 	if (base_asset <= 0) {
 		return(empty);
 	}

@@ -62,7 +62,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	Gadget(NULL)
 {
 	static Vector2 min_size(24.0f, 0.0f);
-	static Vector2 icon_size(16.0f, 16.0f);  // NAME 2 builder: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak); was button_size
+	static Vector2 icon_size(16.0f, 16.0f);  // NAME 2 builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak)
 	std::vector<std::string> textures;
 	textures.size(); textures.size(); textures.size(); textures.size();	// device (D302): dead-read x4, holds 0x535CB0 0x536F40 (MemberCallback's constructor 0x536F40 out of line)
 	textures.push_back("if_check_off.tga");

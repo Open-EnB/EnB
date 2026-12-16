@@ -13,7 +13,7 @@
 #include "bridge_int.h"	// the bridge's On_Hit (0x6E2CC0)
 #include "..\shared\auth_product.h"
 // The file's own generator (0x6E2BA0 constructs it at 0xBE67E8, seeded with rand(); only this file's effects call it)
-static Random2Class ShakeRandom(rand());	// NAME 2 builder: the shake's random source (Owner->Unknown18's jitter), order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak); was CameraEffectsRandom
+static Random2Class ShakeRandom(rand());	// NAME 2 builder; was CameraEffectsRandom: the shake's random source (Owner->Unknown18's jitter), order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak)
 #include "shared/auxdata/aux_shake.h"	// the shake's fields: T<float> numbered after ShakeRandom (CRT entry 533)
 // The effects' base (table 0xAFFE6C, one slot: _purecall 0x9CCD10, wwlib's Except.cpp); each effect
 // registers itself with the camera effects object it gets (that object's slot +0x10)

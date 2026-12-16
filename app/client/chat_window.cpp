@@ -578,7 +578,7 @@ void ChatWindowClass::Update_Slider()
 
 const RefCountPtr<ChatWindowFont> &ChatWindowClass::Get_Font(unsigned int index)
 {
-	static RefCountPtr<ChatWindowFont> no_font;  // NAME 2 builder: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak); was null_font
+	static RefCountPtr<ChatWindowFont> no_font;  // NAME 2 builder; was null_font: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak)
 	unsigned int size = Fonts.size();
 
 

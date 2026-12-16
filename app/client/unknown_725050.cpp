@@ -40,7 +40,7 @@ void ClientLegoClass::Unknown_08()  // NAME 1 neutral
 // 0x7251C0 (the fallback element's fields set again after its constructor, the matrix last: the client's store order)
 void ClientLegoClass::Unknown_04(int base_asset)  // NAME 1 neutral
 {
-	static INIClass the_ini;  // NAME 2 builder: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak); was ini
+	static INIClass the_ini;  // NAME 2 builder; was ini: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak)
 	if (!the_ini.Is_Loaded()) {
 		the_ini.Load("cbasset.ini");
 	}

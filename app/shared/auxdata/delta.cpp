@@ -2,7 +2,7 @@
 #include "..\kv_encoder.h"	// delta.h and KVEncoderClass
 #include "lookup.h"
 #include "..\g_assert.h"
-int DeltaItemID = DeltaTypeCounter++; int DeltaContainer::TypeID = DeltaTypeCounter++;
+int DeltaItemID = DeltaTypeCounter++; int DeltaContainer::TypeID = DeltaTypeCounter++;  // NAME 2 builder [DeltaItemID 2, TypeID 2]; was DeltaUnknownGlobal, UnknownGlobal: type numbers (delta.h)
 DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 	Name(name),
 	FullName(name),

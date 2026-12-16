@@ -91,7 +91,7 @@ public:
 	bool HigherIsBetter[NUM_SHIP_DISPLAY_FIELDS];		// NAME 3 agree qwen+sonnet: what it holds (false for 'Visibility' only)
 };
 
-static SSDC ShipStatsFields;	// NAME 2 builder: order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak); was ShipDisplayFields (NAME 3)
+static SSDC ShipStatsFields;	// NAME 2 builder; was ShipDisplayFields: order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak); (NAME 3)
 
 
 
@@ -113,7 +113,7 @@ ShipStatsDisplayClass::ShipStatsDisplayClass(SpaceClientClass *client, const Ref
 	FAIL_IF(!Display) return;
 	G_ASSERT(Client);
 	for (int lp = 0; lp < SSDC::NUM_SHIP_DISPLAY_FIELDS; lp++) {
-		const char *name = ShipStatsFields.Get_String(lp);
+		const char *name = ShipStatsFields.Get_String(lp);  // NAME 2 builder
 		if (*name) {
 			Fonts[lp] = TheFontManager->Unknown_6D2700(name, Display);
 		}
@@ -179,7 +179,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 	}
 	std::string name;
 	for (int lp = 1; lp < SSDC::NUM_SHIP_DISPLAY_FIELDS; lp++) {
-		const char *field = ShipStatsFields.Get_String(lp);
+		const char *field = ShipStatsFields.Get_String(lp);  // NAME 2 builder
 		if (!field || !*field) continue;
 		name = "BaseStats.";
 		name += field;

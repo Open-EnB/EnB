@@ -37,7 +37,7 @@ RewardManager::~RewardManager()  // NAME 2 builder
 
 RewardManager *Unknown_49F200()  // NAME 1 neutral
 {
-	static RewardManager the_manager;	// NAME 2 builder: order-fit (bssorder: the client puts its guard 0xBE3510 before it, 0xBE3518; 2 variables, a weak tiebreak); was rewards
+	static RewardManager the_manager;	// NAME 2 builder; was rewards: order-fit (bssorder: the client puts its guard 0xBE3510 before it, 0xBE3518; 2 variables, a weak tiebreak)
 	return &the_manager;
 }
 

@@ -615,7 +615,7 @@ void ChatPanelInterface::Change_View(UIViewClass *view, bool arg)
 void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
 {
 	if (text.length()) {
-		static RawFileClass the_log;  // NAME 2 builder: order-fit (bssorder: the client puts its guard before it, 3 variables; a weak tiebreak); was log
+		static RawFileClass the_log;  // NAME 2 builder; was log: order-fit (bssorder: the client puts its guard before it, 3 variables; a weak tiebreak)
 		static int first = 1;
 		time_t now;
 		time(&now);

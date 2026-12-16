@@ -9,7 +9,7 @@
 // The memory listeners by port (0xBE9160). Its atexit stub 0x8275A0 is guarded (0xBE9170 bit 1), which VC6 gives a class
 // static member, not a file static; the class is probably MemoryConnectionFactoryClass (its members are the users),
 // held here by a local class. PLACEMENT: provisional (D137): a static data member has no thunk or string, so no byte names its class; the owner's name would place it
-struct MemoryServerRegistryClass { static std::map<unsigned short, MemoryServerClass *> ServerMap; }; std::map<unsigned short, MemoryServerClass *> MemoryServerRegistryClass::ServerMap;	// NAME 2 builder: order-fit (bssorder: the client puts it before its guard, 2 variables; a weak tiebreak), was Servers; the holder's name provisional
+struct MemoryServerRegistryClass { static std::map<unsigned short, MemoryServerClass *> ServerMap; }; std::map<unsigned short, MemoryServerClass *> MemoryServerRegistryClass::ServerMap;	// NAME 2 builder [ServerMap 2]; was Servers: order-fit (bssorder: the client puts it before its guard, 2 variables; a weak tiebreak); the holder's name provisional
 
 bool MemoryConnectionFactoryClass::Register(unsigned short port, MemoryServerClass *server)
 {

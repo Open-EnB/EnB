@@ -15,7 +15,7 @@
 
 
 
-int DeltaString::TypeID = DeltaTypeCounter++;
+int DeltaString::TypeID = DeltaTypeCounter++;  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 DeltaString::DeltaString(const char *name, const char *string) :
 	DeltaItem(name),
 	String(0)

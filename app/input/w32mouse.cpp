@@ -14,9 +14,9 @@
 
 #include "..\dbgmgr\dbgmgr.h"
 
-extern Win32MouseHandlerClass *Mouse;		// 0xBDAACC (the client's assert 'Mouse == NULL'); defined in unknown_42f360.cpp, whose .bss slot holds it
+extern Win32MouseHandlerClass *Mouse;		// 0xBDAACC (the client's assert 'Mouse == NULL'); defined in unknown_42f360.cpp, whose .bss slot holds it  // NAME 5 assert: 'Mouse == NULL'
 static bool CursorVisible;				// the cursor is shown  // NAME 3 agree qwen+sonnet; was Unknown_BDAC2C: neutral (D10)
-static int MouseWheelDelta;					// the wheel's delta not yet sent  // NAME 2 builder: order-fit (bssorder: the client puts CursorVisible 0xBDAC2C before it, 0xBDAC30; 2 variables, a weak tiebreak); was WheelDelta (NAME 3), Unknown_BDAC30
+static int MouseWheelDelta;					// the wheel's delta not yet sent  // NAME 2 builder; was WheelDelta: order-fit (bssorder: the client puts CursorVisible 0xBDAC2C before it, 0xBDAC30; 2 variables, a weak tiebreak); (NAME 3), Unknown_BDAC30
 
 int Unknown_4312C0(int message, int wparam);	// NAME 1 [Unknown_4312C0, message, wparam]: neutral (D10)
 int On_Move(int message, int wparam);	// NAME 3 agree qwen+sonnet [message 1 neutral, wparam 1 neutral]; was Unknown_431470: neutral (D10)
