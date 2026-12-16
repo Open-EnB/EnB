@@ -882,11 +882,11 @@ void ManufacturingInterface::Clear_List()
 		Unknown98C[i] = true;
 	}
 	ListCount = 0;
-	ListSlider->Set_Range(0, 10.0f, true);
-	Update_List_Slider();
+	Setup_List_Slider(0);
 }
 
-// The set find out of line as the client (0x5467F0); the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
+// 0x5B2BD0
+// The client inlines Clear_List through Set_Range (0x5B2C73), then calls Update_List_Slider (0x5B2C7A).
 void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [force 2]
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
@@ -902,7 +902,7 @@ void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [forc
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Category_Empty(tree, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); break;	// device (D302): dead-read, holds 0x5B2BD0 (case 1's four were free)
+					break;
 				case 1: { int a = Unknown0B80[0];
 					count = tree->Unknown084[a]->Unknown1A8.size();
 					for (i = 0; i < count; i++) {

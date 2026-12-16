@@ -273,29 +273,29 @@ void ShipEquipPipClass::Rotate_Ship(const Vector2 &point, bool on)
 
 
 
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x542250
+
 
 // 0x542EE0 (out of line in all three callers, 0x542250's included)
 void ShipEquipPipClass::Zoom_Camera(float zoom)
 {
 	CameraClass *camera = Camera.Peek();
 	FAIL_IF(!camera) return;
-	Matrix3D transform = camera->Get_Transform(); Matrix3D &tm = transform;
-	float unit = CameraManagerClass::Unknown_79B6B0();
-	float &current_distance = Distance; float distance = WWMath::Clamp(unit * zoom + current_distance, unit * 0.5f, unit * 2);
+	Matrix3D transform = camera->Get_Transform();	// NAME 2 builder: local copy of the camera transform
+	Matrix3D &tm = transform;	// NAME 2 builder: transform translated along its Z axis
+	float unit = CameraManagerClass::Unknown_79B6B0();	// NAME 2 builder: zoom scale and reference distance
+	float &current_distance = Distance;	// NAME 2 builder: camera distance before the zoom
+	float max_distance = unit * 2.0f;	// NAME 2 builder: upper zoom limit
+	float min_distance = unit * 0.5f;	// NAME 2 builder: lower zoom limit
+	float distance = unit * zoom + current_distance;	// NAME 2 builder: requested camera distance
+	if (distance < min_distance) {
+		distance = min_distance;
+	} else if (distance > max_distance) {
+		distance = max_distance;
+	}
 	tm.Translate_Z(distance - current_distance);
 	current_distance = distance;
 	Set_Camera_Transform(tm);
 }
-
-#pragma auto_inline(on)
-
-
-
-
-
-
-
 
 
 
@@ -354,8 +354,8 @@ void ShipEquipPipClass::Set_Camera_Transform(const Matrix3D &tm)
 **	(InterfaceMemberClass's deleting destructor), then the class from the constructor 0x541DE0 to Set_Camera_Transform 0x543270,
 **	RefCountPtr<ProxyRenderObjClass>'s Create_NEW 0x543520 and its Clear 0x543550 (also in the unwinds of 0xAD34A0); the next
 **	object opens with permstr.h's PermStringInit static 0x543580. No <string> static: this file includes none.
-**	Zoom_Camera is out of line in its three callers (0x542250 here, gd_ship_equip_pip.cpp's two): auto_inline(off)
-**	at its definition keeps 0x542250 from inlining it. Set_Camera_Transform has no callers: 0x542250 (twice), 0x542A10 and
+**	Zoom_Camera is out of line in its three callers (0x542250 here, gd_ship_equip_pip.cpp's two). The upper distance
+**	limit is stored before the lower one. Set_Camera_Transform has no callers: 0x542250 (twice), 0x542A10 and
 **	0x542EE0 inline it. Unknown_543200 takes the point by value (the client copies it onto the stack).
 **	0x542250 is exact (FB6, 2026-11-26): its target and unit are one SphereClass (the radius at [ebp-0x40] behind the
 **	centre, stored in branch 1 and never read: the store of an address-taken aggregate's member) built from a named
