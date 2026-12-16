@@ -292,7 +292,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 	Vector3 step_y = view.Rotate_Vector(Vector3(0.0f, Spacing, 0.0f));
 	Vector3 step_z = view.Rotate_Vector(Vector3(0.0f, 0.0f, Spacing));
 
-	static Vector3 offsets[8] = {
+	static Vector3 corner_offsets[8] = {  // NAME 2 builder: order-fit (bssorder: the client puts its guard 0xBE66F0 first, then it, then the identity matrix; 3 variables; a weak tiebreak); was offsets
 		Vector3(0.4f, 0.57f, 0.56f),
 		Vector3(0.58f, 0.57f, 0.41f),
 		Vector3(0.28f, 0.25f, 0.27f),
@@ -304,7 +304,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 	};
 	Vector3 jitter[8];
 	for (int i = 0; i < 8; i++) {
-		jitter[i] = view.Rotate_Vector(Spacing * offsets[i]);
+		jitter[i] = view.Rotate_Vector(Spacing * corner_offsets[i]);
 	}
 
 	float alpha_ramp[512];
@@ -598,13 +598,13 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 		}
 	}
 
-	static Matrix3D identity(true);
+	static Matrix3D _identity(true);  // NAME 2 builder: order-fit (bssorder: after the guard and corner_offsets in the client; 3 variables; a weak tiebreak); was identity
 	if (PointGroup) {
 		PointGroup->Set_Arrays(UnknownCC, UnknownD0, NULL, NULL, Frames, Frames, UnknownD4);
-		PointGroup->Render(rinfo, identity);
+		PointGroup->Render(rinfo, _identity);
 	} else if (LineGroup) {
 		LineGroup->Set_Arrays(UnknownCC, LineEnds, UnknownD0, UnknownE0, NULL, NULL, UnknownE4, UnknownD4);
-		LineGroup->Render(rinfo, identity);
+		LineGroup->Render(rinfo, _identity);
 	}
 	if (camera) {
 		camera->Release_Ref();
