@@ -13,9 +13,9 @@ ChatWindowHistory::ChatWindowHistory(int unknown) :
 	Unknown58(0),
 	PageMode(false)
 {
-	History.size(); History.size();	// device (D302): dead-read x2, holds 0x6812C0 (DV2 2026-12-09: without them 0x6812C0 is lost, ChatLineData's constructor inlined differently; 0x42CAB0 and 0x42D120 gained as shared copies)
+	// 0x6814B5 reads +0x28, sets bit 4 (Is_Null) and writes the flags back at 0x6814BB.
 	NullLine = Create_NEW(new ChatLineData(-1, "", Vector3(0.0f, 0.0f, 0.0f), true, true));
-	NullLine->Null = true;
+	NullLine->Flags = NullLine->Flags | 0x10;
 	Splitter.Set_Trim_Lines(false);
 	Splitter.Set_Escaped_New_Lines(false);
 }

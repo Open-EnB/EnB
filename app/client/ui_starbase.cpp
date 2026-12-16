@@ -1849,7 +1849,7 @@ void StarbaseInterface::Unknown_6390A0()
 			if (npc->Booth >= StarbaseNPCClass::NO_BOOTH && npc->Booth <= StarbaseNPCClass::BOOTH_BLACKMKT) {
 				UnknownB0->Unknown_69F8F0(11, npc->Unknown04);
 				if (UnknownB0->Unknown190) {
-					UnknownB0->Unknown190->Set_NPC_Name(npc->Desc.Get_Full_Name().c_str()); UnknownC0.D->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x6390A0 (N21 2026-12-05: cut, 0x6390A0 0 -> 42; the client destroys the name string through _Tidy(true) out of line; a named name string or an explicit std::string temporary do not, D3)
+					UnknownB0->Unknown190->Set_NPC_Name(&static_cast<const std::string &>(npc->Desc.Get_Full_Name())[0]);	// 0x639377 reads the buffer or _Nullstr(), with no mutable _Freeze.
 				}
 			}
 		} else if (UnknownC0.A >= 0) {
@@ -1857,7 +1857,7 @@ void StarbaseInterface::Unknown_6390A0()
 		}
 	}
 	if (Unknown201 && UnknownC0.D->Avatar->Unknown318.empty()) {
-		if (InterfaceMesh->Unknown_5BA320(0, false)) {
+		if (Get_Interface_Mesh()->Unknown_5BA320(0, false)) {
 			UnknownB0->Unknown170 = true;
 			Unknown201 = false;
 		}
