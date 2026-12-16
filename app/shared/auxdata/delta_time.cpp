@@ -12,13 +12,13 @@
 // The per-class global (0xBE3AA4) and the constructor (0x4A8150): members of delta_template.h's whole-class
 // specialisation DeltaTemplate<DurationClass> (out of line here: the interpolator's constructor 0x4A6110
 // calls it)
-int DeltaTemplate<DurationClass>::UnknownGlobal = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
+int DeltaTemplate<DurationClass>::TypeID = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
 
 DeltaTemplate<DurationClass>::DeltaTemplate(const char *name, const DurationClass &value) :  // NAME 5 thunk A [name 2, value 2]
 	DeltaItem(name),
 	Value(value)
 {
-	Unknown04 = UnknownGlobal;
+	Unknown04 = TypeID;
 }
 
 
