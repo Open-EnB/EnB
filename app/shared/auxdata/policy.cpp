@@ -3,7 +3,7 @@
 #include "policy.h"
 #include "delta.h"
 #include "lookup.h"
-int Delta_Type_Counter;	// 0xBE3B44  // NAME 2 builder: order-fit (bssorder, 2 variables: after _PermStringInit 0xBE3B40), the counter the Delta classes' type numbers come from; was DeltaTypeCounter
+int DeltaTypeCounter;
 
 
 
@@ -547,7 +547,7 @@ void PolicyStateClass::Add(const RefCountPtr<PolicyConditionClass> &condition)
 **	DESCEND, with the smallest value), the sets' rules in one list per field ordered by action.
 **	Get_Action gives the first enabled rule's action and value (EXCLUDE when none).
 **
-**	Delta_Type_Counter (0xBE3B44, delta.h), the counter the Delta classes' per-class globals are numbered from:
+**	DeltaTypeCounter (0xBE3B44, delta.h), the counter the Delta classes' per-class globals are numbered from:
 **	placed here by .bss order (PROVISIONAL, D137): after this object's _PermStringInit 0xBE3B40, before
 **	delta_visitor.cpp's 0xBE3B48; no string names it.
 */

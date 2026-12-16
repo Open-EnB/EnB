@@ -2,7 +2,7 @@
 #include "..\kv_encoder.h"	// delta.h and KVEncoderClass
 #include "lookup.h"
 #include "..\g_assert.h"
-int DeltaItemID = Delta_Type_Counter++; int DeltaContainer::TypeID = Delta_Type_Counter++;  // NAME 2 builder [DeltaItemID 2, TypeID 2]; was DeltaUnknownGlobal, UnknownGlobal: type numbers (delta.h)
+int DeltaItemID = DeltaTypeCounter++; int DeltaContainer::TypeID = DeltaTypeCounter++;  // NAME 2 builder [DeltaItemID 2, TypeID 2]; was DeltaUnknownGlobal, UnknownGlobal: type numbers (delta.h)
 DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 	Name(name),
 	FullName(name),
@@ -269,7 +269,7 @@ void DeltaContainer::Add_Child(DeltaItem *child)  // NAME 2 builder [child]
 **	insert is called out of line (0x4A58C0) as in the client; without it VC6 inlines that one too
 **	(D40; `Items.capacity();` or a dead `if` on size() do the same, `end()`/`begin()` don't).
 **
-**	The per-class globals are numbered at start-up from the counter Delta_Type_Counter (0xBE3B44): the
+**	The per-class globals are numbered at start-up from the counter DeltaTypeCounter (0xBE3B44): the
 **	client's CRT table lists this object's initialisers 0x4A4CE0 (DeltaItemID 0xBE3A78) and 0x4A4D10
 **	(DeltaContainer::TypeID 0xBE3A74), `mov eax,[0xBE3B44]; mov [g],eax; inc eax; mov [0xBE3B44],eax`,
 **	after the header's _PermStringInit pair and before the constructor 0x4A4D40. delta_money.cpp (0x4A7050),

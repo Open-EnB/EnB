@@ -21,7 +21,7 @@
 // The per-class global (0xBE3A94), the constructor (0x4A7080, delta_template.h's body) and the
 // destructor (0x4A7100): delta_money.h's specialisation declares every member out of line, so the
 // roots call the constructor and destructor as the client does (EH state before the destructor)
-int DeltaMoney::TypeID = Delta_Type_Counter++;	// NAME 1 neutral
+int DeltaMoney::TypeID = DeltaTypeCounter++;	// NAME 1 neutral
 
 DeltaMoney::DeltaMoney(const char *name, const MoneyType &value) :	// NAME 2 builder [name 2, value 2]
 	DeltaItem(name),

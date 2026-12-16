@@ -46,7 +46,7 @@ protected: virtual bool Write(LinearBuffer *buf) const; public:				// +0x30 (flo
 	const T &Get_Value() const { return(Value); }	// (inline; the time field's copy is out of line: 0x60ECD0, from ui_scan.cpp 0x60E6A0)  // NAME 2 builder: what it returns, as the time field's
 	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyType)  // NAME 3 agree qwen+sonnet: describes what it does
 
-	static int TypeID;	// the per-class global at +0x04 (float: 0xC416F0, time: 0xBE3AA4)  // NAME 2 builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h)
+	static int TypeID;	// the per-class global at +0x04 (float: 0xC416F0, time: 0xBE3AA4)  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 };
 
 // TypeID is defined (and numbered at start-up) in delta_numbering.h, by the objects that include it
@@ -73,7 +73,7 @@ protected: virtual bool Write(LinearBuffer *buf) const; public:				// +0x30 0x4A
 	const DurationClass &Get_Value() const;	// out of line in ui_scan.cpp 0x60E6A0 (0x60ECD0)  // NAME 3 agree qwen+sonnet: describes what it does
 	DurationClass Value;	// +0x88 (8-aligned)  // NAME 3 agree qwen+sonnet: describes what it does
 
-	static int TypeID;	// 0xBE3AA4  // NAME 2 builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h)
+	static int TypeID;	// 0xBE3AA4  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 };
 
 // (the lines down to Write hold code of the client's header not rebuilt yet: its asserts are on
