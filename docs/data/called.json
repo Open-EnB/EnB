@@ -3198,6 +3198,9 @@
 "data:?Mouse@@3PAVWin32MouseHandlerClass@@A": [
 "0xBDAACC"
 ],
+"data:?MouseCursors@@3PAPAUMouseCursorEntry@@A": [
+"0xBE7C70"
+],
 "data:?MungeSortOnLoad@WW3D@@0_NA": [
 "0xBFAE51"
 ],
@@ -3227,9 +3230,6 @@
 ],
 "data:?Pair_Value_Buffer@@3PADA": [
 "0xBE3B60"
-],
-"data:?Palette@@3VPaletteClass@@A": [
-"0xBE60B8"
 ],
 "data:?PeakBwIn@BandwidthAccountingClass@@2HA": [
 "0xBF408C"
@@ -3272,6 +3272,9 @@
 ],
 "data:?RaceNames@@3PAPADA": [
 "0xBB06E0"
+],
+"data:?RemapPalette@@3VPaletteClass@@A": [
+"0xBE60B8"
 ],
 "data:?RemapSizes@@3PAHA": [
 "0xBE6438"
@@ -3689,9 +3692,6 @@
 "data:?Unknown_BE67D8@Unknown_6D8B90Class@@2HA": [
 "0xBE67D8"
 ],
-"data:?Unknown_BE7C70@@3PAPAUMouseCursorEntry@@A": [
-"0xBE7C70"
-],
 "data:?Unknown_BE8AD4@@3PAVRegistrationCallbackClass@@A": [
 "0xBE8AD4"
 ],
@@ -4004,6 +4004,9 @@
 "data:?_Stz@?$fpos@H@std@@0HA": [
 "0xC416C8"
 ],
+"data:?_TextureInvalidationTime@TextureLoader@@2IA": [
+"0xC01290"
+],
 "data:?_TheFileFactory@@3PAVFileFactoryClass@@A": [
 "0xBC77DC"
 ],
@@ -4012,9 +4015,6 @@
 ],
 "data:?_TheWritingFileFactory@@3PAVFileFactoryClass@@A": [
 "0xBC77E4"
-],
-"data:?_UnknownInvalidationTime@TextureLoader@@2IA": [
-"0xC01290"
 ],
 "data:?_entries@?1??_GetEntries@GameDispatch@@SGPBU_ATL_INTMAP_ENTRY@ATL@@XZ@4QBU34@B": [
 "0xB07380"
@@ -6751,6 +6751,9 @@
 "data:?_SphereLoader@@3VSphereLoaderClass@@A": [
 "0xBFA954"
 ],
+"data:?_TextureInvalidationTime@TextureLoader@@2IA": [
+"0xC01290"
+],
 "data:?_TheFileFactory@@3PAVFileFactoryClass@@A": [
 "0xBC77DC"
 ],
@@ -6762,9 +6765,6 @@
 ],
 "data:?_TriVertexUVFrameTable@PointGroupClass@@0PAPAVVector2@@A": [
 "0xC069BC"
-],
-"data:?_UnknownInvalidationTime@TextureLoader@@2IA": [
-"0xC01290"
 ],
 "data:?_dazzle_rendering_enabled@DazzleRenderObjClass@@0_NA": [
 "0xBBB34C"
