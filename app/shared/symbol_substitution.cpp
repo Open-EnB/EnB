@@ -20,12 +20,16 @@ void SymbolTableClass::Add_Symbol(const std::string &name, const std::string &va
 
 const std::string &SymbolTableClass::Get_Value(const std::string &name) const  // NAME 5 thunk probable [name 2]
 {
-	std::hash_map<std::string, std::string>::const_iterator it = Symbols.find(name);
-	if (it == Symbols.end()) {
+	std::hash_map<std::string, std::string>::const_iterator it = Symbols.find(name);  // NAME 1 neutral [it, last]: map iterators
+	std::hash_map<std::string, std::string>::const_iterator last = Symbols.end();
+	const std::string *result;  // NAME 2 builder [result]: the value or the empty string returned
+	if (it == last) {
 		static std::string empty("");
-		return empty;
+		result = &empty;
+	} else {
+		result = &it->second;
 	}
-	return it->second;
+	return *result;
 }
 
 void SymbolTableClass::Clear_Table()
@@ -63,40 +67,36 @@ void SymbolTableClass::Clear_Table()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 static size_t Find_Unescaped_Dollar(const std::string &str, size_t pos)	// NAME 3 agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches)
 {
-	size_t index = str.find('$', pos);
-	while (index != std::string::npos && index != 0 && str.at(index - 1) == '\\') {
-		index = str.find('$', index + 1);
+	char escape = '\\';  // NAME 2 builder [escape, marker]: the two characters tested by both searches
+	char marker = '$';
+	size_t index = str.find(marker, pos);  // NAME 1 neutral [index]: a string position
+	for (;;) {
+		bool escaped;  // NAME 2 builder [escaped]: the marker follows a backslash
+		if (index == std::string::npos) {
+			break;
+		} else {
+			if (index == 0) {
+				escaped = false;
+			} else {
+				const char prefix = str.at(index - 1);  // NAME 2 builder [prefix]: the character before the marker
+				if (prefix == escape) {
+					size_t next = index + 1;  // NAME 2 builder [next]: the next search starts past the escaped marker
+					index = str.find(marker, next);
+					escaped = true;
+				} else {
+					escaped = false;
+				}
+			}
+		}
+		if (escaped == false) {
+			break;
+		}
 	}
 	return index;
-} static inline std::string::iterator Erase_Char(std::string &s, std::string::iterator it) { return(s.erase(it)); }	// device (D302): inline-helper, holds 0x4FD3B0 0x42D050 0x4E2A00 (written out: residue 13; DV5)	// NAME 2 builder [Erase_Char 2, s 2, it 2]: describes what it does (not in the client: a one-line layer, D272)
-// 0x4FD3B0: erase(iterator) 0x4E2A00 out of line through Erase_Char, the original's final _Tidy out of line by the two dead size() reads after the return (D272)
+}
+// 0x4FD3B0
 bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
 {
 	std::string original(str);
@@ -127,10 +127,10 @@ bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
 
 	for (std::string::iterator it = str.begin(); it != str.end(); ++it) {
 		if (*it == '\\' && it + 1 != str.end() && it[1] == '$') {
-			it = Erase_Char(str, it);
+			it = str.erase(it);
 		}
 	}
-	return true; str.size(); str.size();	// device (D302): dead-read x2, holds 0x4FD3B0 0x42D050 0x4E2A00 (the final _Tidy out of line; only reads after the return do it: an inlined Unescape_Symbols, the return inside the search loop, the finds written out do not, DC)
+	return true;
 }
 
 void Escape_Symbols(std::string &str)
@@ -154,5 +154,5 @@ void Escape_Symbols(std::string &str)
 **	(cpacket.cpp): a local table, two Add_Symbol calls, then Substitute_Symbols on the message.
 **	Find_Unescaped_Dollar is not in the client: it is how the two searches compile (const string::at 0x4FD950
 **	out of line, the same temporaries for the '$' in both). Substitute_Symbols calls string::erase(iterator)
-**	0x4E2A00 out of line as the client through the one-line layer Erase_Char (W5e, 2026-11-29).
+**	0x4E2A00 at 0x4FD69B and _Tidy for the original string at 0x4FD6B3.
 */

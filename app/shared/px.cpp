@@ -597,146 +597,159 @@ void PxList::Set_Test_Mask(PxBox *box, int test, int mask)
 static bool Overlap(const Vector3 &alow, const Vector3 &ahigh, const Vector3 &blow, const Vector3 &bhigh)  // NAME 2: Overlap(a, b) over corners
 {
 	for (int i = 0; i < 3; i++) {
-		if (bhigh[i] < alow[i] || ahigh[i] < blow[i]) {
-			return(false);
+		bool overlaps;  // NAME 2 builder [overlaps]: the intervals intersect on this axis
+		const bool before = bhigh[i] < alow[i];  // NAME 2 builder [before]: the second interval ends before the first
+		if (before != false) {
+			overlaps = false;
+		} else {
+			const bool after = ahigh[i] < blow[i];  // NAME 2 builder [after]: the second interval starts after the first
+			if (after != false) {
+				overlaps = false;
+			} else {
+				overlaps = true;
+			}
+		}
+		if (overlaps) {
+			continue;
+		} else {
+			return false;
 		}
 	}
 	return(true);
 }
 
-static void Move(PxEnd *e, PxEnd *next, int i)  // NAME 2: unlinks e on axis i and links it before next
+static void Move(PxEnd *&corner, PxEnd *next, int i, const float &value)  // NAME 2 builder [Move 2, corner 2, next 2, i 2, value 2]: relink the moving end before next and set its coordinate
 {
+	PxEnd *const e = corner;  // NAME 2 builder [e]: the end being unlinked
 	e->Prev[i]->Next[i] = e->Next[i];
 	e->Next[i]->Prev[i] = e->Prev[i];
 	e->Prev[i] = next->Prev[i];
 	e->Next[i] = next;
 	next->Prev[i]->Next[i] = e;
 	next->Prev[i] = e;
+	corner->Pos[i] = value;
 }
 
 inline void PxBoxAccess::Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 3 agree qwen+sonnet [box 2, other 2, box_wants 2, other_wants 2]: the On_Enter pair
 {
-	if (box_wants) box->On_Enter(other);
-	if (other_wants) other->On_Enter(box);
+	if (box_wants != false) {
+		box->On_Enter(other);
+	}
+	if (other_wants == false) {
+		return;
+	} else {
+		other->On_Enter(box);
+	}
 }
 
 inline void PxBoxAccess::Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 2 builder [box 2, other 2, box_wants 2, other_wants 2]: the On_Exit pair
 {
-	if (box_wants) box->On_Exit(other);
-	if (other_wants) other->On_Exit(box);
+	if (box_wants != false) {
+		box->On_Exit(other);
+	}
+	if (other_wants == false) {
+		return;
+	} else {
+		other->On_Exit(box);
+	}
 }
 
 static struct NotifiedList : public std::vector<PxBox *> {} Notified;  // NAME 3 agree qwen+sonnet; was PxBoxVector: the boxes a corner change has already reported; the wrapper's name too (notes)
 
 static bool Notify_Once(PxBox *b)  // NAME 2: what it does (the five lower_bound + insert sites)
 {
-	std::vector<PxBox *>::iterator it = std::lower_bound(Notified.begin(), Notified.end(), b);
-	if (it == Notified.end() || *it != b) {
-		Notified.insert(it, b);
-		return(true);
+	const std::vector<PxBox *>::iterator first = Notified.begin();  // NAME 2 builder [first]: start of the sorted range
+	const std::vector<PxBox *>::iterator it = std::lower_bound(first, Notified.end(), b);  // NAME 2 builder [it]: first position at which b can appear
+	bool insert;  // NAME 2 builder [insert]: not yet reported
+	const std::vector<PxBox *>::iterator last = Notified.end();  // NAME 2 builder [last]: the end tested after lower_bound
+	if (it == last) {
+		insert = true;
+	} else {
+		if (*it == b) {
+			insert = false;
+		} else {
+			insert = true;
+		}
 	}
-	return(false);
+	if (insert != false) {
+		Notified.insert(it, b);
+		return true;
+	} else {
+		return false;
+	}
 }
 
 // 0x44C900
-// The client's inline state and register order: 98 dead Notified.size() reads (spend) and 25 dead sums (grow the budget) on one line (D272; the fewest along reads - sums = 72..73; W6d, attempts.py show 0x44C900)
 void PxList::Set_Corners(PxBox *box, const Vector3 &low, const Vector3 &high)
 {
 	WWPROFILE("PxList::Set_Corners");
 	Updating = true;
 	Vector3 old_low = box->Low->Pos;
 	Vector3 old_high = box->High->Pos;
-	Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); Notified.size(); (void)(box->Self + 1); (void)(box->Self + 2); (void)(box->Self + 3); (void)(box->Self + 4); (void)(box->Self + 5); (void)(box->Self + 6); (void)(box->Self + 7); (void)(box->Self + 8); (void)(box->Self + 9); (void)(box->Self + 10); (void)(box->Self + 11); (void)(box->Self + 12); (void)(box->Self + 13); (void)(box->Self + 14); (void)(box->Self + 15); (void)(box->Self + 16); (void)(box->Self + 17); (void)(box->Self + 18); (void)(box->Self + 19); (void)(box->Self + 20); (void)(box->Self + 21); (void)(box->Self + 22); (void)(box->Self + 23); (void)(box->Self + 24); (void)(box->Self + 25);	// device (D302): dead-read x123, holds 0x44C900 0x44D580 0x44D5F0 0x44D620 0x44D660 (without it 0x44C900 res 18, with a precompiled header too, run 2026-12-09 YX; not the client's form: its size() 0x44D5F0 stands in the second template wave behind clear 0x44D580 / _Destroy 0x44D5D0, these reads put it in the first)
 	Notify_Once(box);
 
 	for (int i = 0; i < 3; i++) {
 		PxEnd *end;
 		if (low[i] < old_low[i]) {
-			if (!(box->Low->Prev[i] == this || box->Low->Prev[i]->Pos[i] < low[i])) {
+			PxEnd *neighbor = box->Low->Prev[i];  // NAME 2 builder [neighbor]: the adjacent end for the crossing test
+			if (!(neighbor == this || neighbor->Pos[i] < low[i])) {
 				for (end = box->Low->Prev[i]; end != this && end->Pos[i] >= low[i]; end = end->Prev[i]) {
-					if (end->Type == HIGH) {
-						PxBox *other = end->Box;
-						bool other_wants = other->Wants(box);
-						bool box_wants = box->Wants(other);
-						if (other_wants || box_wants) {
-							if (Overlap(other->Low->Pos, other->High->Pos, low, high)) {
-								if (Notify_Once(other)) {
-									PxBoxAccess::Enter(box, other, box_wants, other_wants);
-								}
-							}
-						}
-					}
+					if (end->Type != HIGH) continue;
+					PxBox *other = end->Box;  // NAME 2 builder [other]: owner of the crossed end
+					bool other_wants = other->Wants(box);  // NAME 2 builder [other_wants]: its mask test
+					bool box_wants = box->Wants(other);  // NAME 2 builder [box_wants]: moving box mask test
+					if ((other_wants || box_wants) && Overlap(other->Low->Pos, other->High->Pos, low, high) && Notify_Once(other))
+						PxBoxAccess::Enter(box, other, box_wants, other_wants);
 				}
-				Move(box->Low, end->Next[i], i);
+				Move(box->Low, end->Next[i], i, low[i]);
+			} else
 				box->Low->Pos[i] = low[i];
-			} else {
-				box->Low->Pos[i] = low[i];
-			}
 		} else {
-			if (!(box->Low->Next[i] == this || box->Low->Next[i]->Pos[i] >= low[i])) {
-				float value = low[i];
+			PxEnd *neighbor = box->Low->Next[i];  // NAME 2 builder [neighbor]: the adjacent end for the crossing test
+			if (!(neighbor == this || neighbor->Pos[i] >= low[i])) {
+				float value = low[i];  // NAME 2 builder [value]: position held during the walk
 				for (end = box->Low->Next[i]; end != this && end->Pos[i] < value; end = end->Next[i]) {
-					if (end->Type == HIGH) {
-						PxBox *other = end->Box;
-						bool other_wants = other->Wants(box);
-						bool box_wants = box->Wants(other);
-						if (other_wants || box_wants) {
-							if (Overlap(old_low, old_high, other->Low->Pos, other->High->Pos)) {
-								if (Notify_Once(other)) {
-									PxBoxAccess::Exit(box, other, box_wants, other_wants);
-								}
-							}
-						}
-					}
+					if (end->Type != HIGH) continue;
+					PxBox *other = end->Box;  // NAME 2 builder [other]: owner of the crossed end
+					bool other_wants = other->Wants(box);  // NAME 2 builder [other_wants]: its mask test
+					bool box_wants = box->Wants(other);  // NAME 2 builder [box_wants]: moving box mask test
+					if ((other_wants || box_wants) && Overlap(old_low, old_high, other->Low->Pos, other->High->Pos) && Notify_Once(other))
+						PxBoxAccess::Exit(box, other, box_wants, other_wants);
 				}
-				Move(box->Low, end, i);
-				box->Low->Pos[i] = value;
-			} else {
+				Move(box->Low, end, i, value);
+			} else
 				box->Low->Pos[i] = low[i];
-			}
 		}
 		if (high[i] < old_high[i]) {
-			if (box->High->Prev[i] == this || box->High->Prev[i]->Pos[i] <= high[i]) {
+			PxEnd *neighbor = box->High->Prev[i];  // NAME 2 builder [neighbor]: the adjacent end for the crossing test
+			if (neighbor == this || neighbor->Pos[i] <= high[i])
 				box->High->Pos[i] = high[i];
-			} else {
-				float value = high[i];
+			else {
+				float value = high[i];  // NAME 2 builder [value]: position held during the walk
 				for (end = box->High->Prev[i]; end != this && end->Pos[i] > value; end = end->Prev[i]) {
-					if (end->Type == LOW) {
-						PxBox *other = end->Box;
-						bool other_wants = other->Wants(box);
-						bool box_wants = box->Wants(other);
-						if (other_wants || box_wants) {
-							if (Overlap(old_low, old_high, other->Low->Pos, other->High->Pos)) {
-								if (Notify_Once(other)) {
-									PxBoxAccess::Exit(box, other, box_wants, other_wants);
-								}
-							}
-						}
-					}
+					if (end->Type != LOW) continue;
+					PxBox *other = end->Box;  // NAME 2 builder [other]: owner of the crossed end
+					bool other_wants = other->Wants(box);  // NAME 2 builder [other_wants]: its mask test
+					bool box_wants = box->Wants(other);  // NAME 2 builder [box_wants]: moving box mask test
+					if ((other_wants || box_wants) && Overlap(old_low, old_high, other->Low->Pos, other->High->Pos) && Notify_Once(other))
+						PxBoxAccess::Exit(box, other, box_wants, other_wants);
 				}
-				Move(box->High, end->Next[i], i);
-				box->High->Pos[i] = value;
+				Move(box->High, end->Next[i], i, value);
 			}
 		} else {
-			if (box->High->Next[i] == this || box->High->Next[i]->Pos[i] > high[i]) {
+			PxEnd *neighbor = box->High->Next[i];  // NAME 2 builder [neighbor]: the adjacent end for the crossing test
+			if (neighbor == this || neighbor->Pos[i] > high[i])
 				box->High->Pos[i] = high[i];
-			} else {
+			else {
 				for (end = box->High->Next[i]; end != this && end->Pos[i] <= high[i]; end = end->Next[i]) {
-					if (end->Type == LOW) {
-						PxBox *other = end->Box;
-						bool other_wants = other->Wants(box);
-						bool box_wants = box->Wants(other);
-						if (other_wants || box_wants) {
-							if (Overlap(other->Low->Pos, other->High->Pos, low, high)) {
-								if (Notify_Once(other)) {
-									PxBoxAccess::Enter(box, other, box_wants, other_wants);
-								}
-							}
-						}
-					}
+					if (end->Type != LOW) continue;
+					PxBox *other = end->Box;  // NAME 2 builder [other]: owner of the crossed end
+					bool other_wants = other->Wants(box);  // NAME 2 builder [other_wants]: its mask test
+					bool box_wants = box->Wants(other);  // NAME 2 builder [box_wants]: moving box mask test
+					if ((other_wants || box_wants) && Overlap(other->Low->Pos, other->High->Pos, low, high) && Notify_Once(other))
+						PxBoxAccess::Enter(box, other, box_wants, other_wants);
 				}
-				Move(box->High, end, i);
-				box->High->Pos[i] = high[i];
+				Move(box->High, end, i, high[i]);
 			}
 		}
 	}

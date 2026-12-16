@@ -62,7 +62,7 @@ public:
 	void Set_Corners(const Vector3 &low, const Vector3 &high);	// 0x44BC90 (FAIL_IFs l.244 / 245 / 252)  // NAME 2 builder: PxList::Set_Corners
 
 	void *Get_Owner() const { return(Owner); }				// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional, at its eight readers; 0x44E470 needs it)  // NAME 2 builder: the member
-	bool Wants(const PxBox *b) const { return((b->Self & Mask) == Test); }	// NAME 2: the filter every notification tests
+	bool Wants(const PxBox *b) const { return((b->Self & Mask) == Test ? true : false); }	// NAME 2 builder [Wants 2, b 2]: the mask test at both ends of the notification
 
 	PxList *List;											// +0x04 (the client's name, the FAIL_IFs 'box->List' / '!List')
 	void *Owner;											// +0x08  // NAME 2: the constructor's argument

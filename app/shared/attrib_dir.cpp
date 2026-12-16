@@ -474,16 +474,6 @@ AttributeInfo *AttributeDirectory::Find_Info(const char *name)
 
 
 
-
-
-
-
-
-
-
-
-
-
 AttributeInfo *AttributeDirectory::Find_Info(const char *name) const
 {
 	std::string key = Make_Key(name);
@@ -514,12 +504,22 @@ AttributeInfo::~AttributeInfo()
 	ActiveCallbackIterators.Invalidate();
 }
 
-// Exact with one dead size() read (D130, marked): it sends push_front's nested _Construct 0x4D9FB0 out of line as the client has it; attempts.py show 0x4D6820
+// 0x4D6820 and its inline copy in 0x4D4810 select the upper limit by reference before copying the result.
 bool AttributeInfo::Attach_Mod(AttribModClass *mod)
 {
-	Mods.push_front(mod); Mods.size();	// dead size() (D130; not the client's): an inline call after push_front spends its nested budget	// device (D302): dead-read, holds 0x4D6820 0x4D8F00 (the register's measure; attempts.py show 0x4D6820: 13 forms tried)
+	Mods.push_front(mod);
 	Apply_Mod(mod);
-	Update_Value();
+	const float old_value = Value;  // NAME 2 builder [old_value, value, adjustment]: as in Update_Value and Compute_Value
+	float value = Get_Base();
+	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;
+	value += adjustment;
+	value = std::_cpp_max(Sums.Min, value);
+	const float &bound = value < Sums.Max ? value : Sums.Max;  // NAME 2 builder [bound]: the selected upper bound
+	value = bound;
+	if (old_value != value) {
+		Value = value;
+		Notify();
+	}
 	return true;
 }
 
@@ -1129,7 +1129,8 @@ bool Attrib_Mod_Type_From_String(const char *text, int *type)				// NAME 2: what
 **	0x4D4BD0 (231); after Unlock, the mod types' name table 0xB74958 and its two lookups 0x4D8870 /
 **	0x4D88E0 (no callers; the String_To_Value shape recurs at 0x835D10 and 0x84C560). Unlock pops with pop_back, Notify with erase(end() - 1) (the client's two forms).
 **	Forms: -FLT_MAX / FLT_MAX are named consts (the client loads them from 0xAEC1A0 / 0xAEC1A4); min and
-**	max are VC6's reference-returning std::_cpp_min / _cpp_max with the bound first; the value is
+**	max use VC6's reference-returning std::_cpp_min / _cpp_max with the bound first (the upper test is
+**	written out in AttributeInfo::Attach_Mod). The value is
 **	value + (value * Percent * 0.01f + Add) (other spellings fold to value * (Percent * 0.01f + 1));
 **	Update_Value keeps the old value before calculating (the client loads it first); Make_Key is a
 **	member (the client passes this) and Find_Info keeps the key in a named local; the iterator lists'

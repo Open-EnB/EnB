@@ -81,17 +81,22 @@ inline void KVArrayAccessorClass::Set(const char *value)	// NAME 2 builder [valu
 
 
 
-
-
-// 0x4C32D0 (D130: the three dead Text.size() reads after the first append put its _Eos out of line, as the client's)
+// 0x4C32D0
 inline const char *KVArrayAccessorClass::Get() const
 {
 	Text = "";
-	for (unsigned int i = 0; i < Capacity; i++) {
-		char buffer[128];
-		Text += Value_To_String(buffer, sizeof(buffer), Array[i]); Text.size(); Text.size(); Text.size();	// device (D302): dead-read, holds 0x4C32D0 (DV3 2026-12-09, app verify: without the three 0x4C32D0 lost outright)
-		G_ASSERT(strchr(buffer, Separator) == 0);
-		Text += Separator;
+	unsigned long i = 0;  // NAME 2 builder [i]: the array index
+	if (Capacity > 0) {
+		for (;;) {
+			char buffer[128];  // NAME 5 [buffer]: the strchr assert
+			Text += Value_To_String(buffer, sizeof(buffer), Array[i]);
+			G_ASSERT(strchr(buffer, Separator) == 0);
+			char sep;  // NAME 2 builder [sep]: the byte copied before growing Text
+			std::char_traits<char>::assign(sep, Separator);
+			Text += sep;
+			const std::pair<size_t, size_t> progress = std::make_pair(++i, Capacity);  // NAME 2 builder [progress]: next index and array length after the append
+			if (progress.first >= progress.second) break;
+		}
 	}
 	return Text.c_str();
 }
