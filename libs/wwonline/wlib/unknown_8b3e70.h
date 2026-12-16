@@ -1,7 +1,8 @@
 // Earth & Beyond client (reconstruction): libs\wwonline\wlib\unknown_8b3e70.h
 /*
-**	PLACEMENT: provisional (D137): one object 0x8B3E70-0x8B42F0 between wlib's configfile.cpp and critsec.cpp
-**	in the client's link order (combining queue rows 515 and 454); no __FILE__ string in client.exe.
+**	PLACEMENT: provisional (D137): the header of two objects, unknown_8b3e70.cpp (CRC-32, 0x8B3E70-0x8B4020) and
+**	unknown_8b4020.cpp (CRC-64, 0x8B4020-0x8B42F0), between wlib's configfile.cpp and critsec.cpp in the client's
+**	link order (combining queue rows 515 and 454); no __FILE__ string in client.exe.
 **	Contains CRC-32 (polynomial 0xEDB88320) and CRC-64 (polynomial 0xC2DC3A07BB09D9FF) table builders
 **	and buffer / C-string update routines, including 0x8B3EC0 (Cord_CRC).
 */
