@@ -9,7 +9,7 @@ std::string SubsInterfaceClass::Url;
 std::string SubsInterfaceClass::Page;
 std::string SubsInterfaceClass::Version;
 RegistrationCallbackClass *Unknown_BE8AD4 = NULL;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument)
-Sub14CClass *Unknown_BE8AD8 = NULL;
+Sub14CClass *Unknown_BE8AD8 = NULL;	// 0xBE8AD8  // NAME 1 neutral: the Sub14C object, use not named
 
 void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback)
 {
