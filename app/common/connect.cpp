@@ -6,7 +6,7 @@
 #include "..\..\wwlib\nstrdup.h"
 
 // The header Receive_Packet reads (0xBE8EA0).
-static PacketHeaderClass Header;
+static PacketHeaderClass Receive_Header;	// NAME 2 builder; was Header: an order fit (bssorder: connect.obj's five .bss entries in the client's order, Receive_Header 0xBE8EA0 first, with the two buffers zero-initialised; 7 of 24 names fit, a weak tiebreak)
 
 // (spacing kept throughout: the asserts are on the client's lines, D25)
 
@@ -25,8 +25,8 @@ static PacketHeaderClass Header;
 
 
 INIClass NetworkINIClass::Network_INI;	// 0xBE8EA8: network.ini (S: the assert l.395)
-static char Host_Name_Buffer[256];				// 0xBE8EBC: gethostname's  // NAME 3 agree qwen+sonnet; was Host_Name: what it holds
-static char Local_Address_Text[16];			// 0xBE8FBC: the local address as text  // NAME 3 agree qwen+sonnet; was Local_Address: what it holds
+static char Host_Name_Buffer[256] = {0};				// 0xBE8EBC: gethostname's  // NAME 3 agree qwen+sonnet; was Host_Name: what it holds
+static char Local_Address_Text[16] = {0};			// 0xBE8FBC: the local address as text  // NAME 3 agree qwen+sonnet; was Local_Address: what it holds
 static unsigned long Local_IP = 0xFFFFFFFF;	// 0xBA82A8 (host order; 0 when the host name doesn't resolve)  // NAME 2: what it holds
 
 
@@ -1084,23 +1084,23 @@ VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 	if (Ring.Get_Free_Space() > 0x80) {
 		Fill();
 	}
-	int got = Ring.Read(&Header, sizeof(Header));
-	if (got != sizeof(Header)) {
+	int got = Ring.Read(&Receive_Header, sizeof(Receive_Header));
+	if (got != sizeof(Receive_Header)) {
 		Ring.Unread(got);
 		return(0);
 	}
-	int readbytes = Header.Size - 4;
+	int readbytes = Receive_Header.Size - 4;
 	if (readbytes < 0) {
 		Close();
 		return(0);
 	}
 	if (readbytes > Ring.Get_Bytes_Used()) {
-		Ring.Unread(sizeof(Header));
+		Ring.Unread(sizeof(Receive_Header));
 		return(0);
 	}
-	char *buffer = new char[Header.Size];
-	*(PacketHeaderClass *)buffer = Header;
-	int bytes = Ring.Read(buffer + sizeof(Header), readbytes);
+	char *buffer = new char[Receive_Header.Size];
+	*(PacketHeaderClass *)buffer = Receive_Header;
+	int bytes = Ring.Read(buffer + sizeof(Receive_Header), readbytes);
 	G_ASSERT(readbytes == bytes);
 	VirtualPacketClass *packet = Unknown_Create_Packet(buffer);  // NAME 2 builder
 	delete buffer;
