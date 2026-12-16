@@ -22,8 +22,8 @@
 
 
 
-MouseCursorEntry *Unknown_BE7C70[MCURSOR_MAX];			// 0xBE7C70: the table, by cursor number  // NAME 1 [Unknown_BE7C70]: neutral (D10)
-static int Unknown_BE7CD4;									// 0xBE7CD4: how many loads are open  // NAME 1 [Unknown_BE7CD4]: neutral (D10)
+MouseCursorEntry *MouseCursors[MCURSOR_MAX];			// 0xBE7C70: the table, by cursor number  // NAME 2 builder: order-fit (bssorder, 2 variables), the cursors by number; was Unknown_BE7C70
+static int Cursor_Users;									// 0xBE7CD4: how many loads are open  // NAME 2 builder: order-fit (bssorder, 2 variables), the users of the cursor table (the first load makes it, the last release deletes it); was Unknown_BE7CD4
 
 // 0x722770
 MouseCursorEntry::MouseCursorEntry(int idx, const char *name, float hot_x, float hot_y)
@@ -35,7 +35,7 @@ MouseCursorEntry::MouseCursorEntry(int idx, const char *name, float hot_x, float
 	Texture = mgr->Get_Texture(name, MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
 	HotX = hot_x;
 	HotY = hot_y;
-	Unknown_BE7C70[idx] = this;
+	MouseCursors[idx] = this;
 }
 
 
@@ -75,7 +75,7 @@ MouseCursorEntry::MouseCursorEntry(int idx, RenderObjClass *robj, float hot_x, f
 	info->Release_Ref();
 	HotX = hot_x;
 	HotY = hot_y;
-	Unknown_BE7C70[idx] = this;
+	MouseCursors[idx] = this;
 }
 
 // 0x722890
@@ -89,7 +89,7 @@ MouseCursorEntry::~MouseCursorEntry()
 // 0x7228C0
 void Unknown_7228C0()
 {
-	if (Unknown_BE7CD4 == 0) {
+	if (Cursor_Users == 0) {
 		new MouseCursorEntry(0, "arrow_blank.tga", 0, 0);
 		new MouseCursorEntry(1, "arrow.tga", 0, 0);
 		new MouseCursorEntry(2, "cursor_w.tga", 0, 0);
@@ -116,17 +116,17 @@ void Unknown_7228C0()
 		new MouseCursorEntry(20, "arr_r4.tga", 0, 16);
 		new MouseCursorEntry(21, "arr_br4.tga", 0, 32);
 	}
-	Unknown_BE7CD4++;
+	Cursor_Users++;
 }
 
 // 0x723150
 void Unknown_723150()
 {
-	if (--Unknown_BE7CD4 == 0) {
+	if (--Cursor_Users == 0) {
 		for (int i = 0; i < MCURSOR_MAX; i++) {
-			if (Unknown_BE7C70[i] != NULL) {
-				delete Unknown_BE7C70[i];
-				Unknown_BE7C70[i] = NULL;
+			if (MouseCursors[i] != NULL) {
+				delete MouseCursors[i];
+				MouseCursors[i] = NULL;
 			}
 		}
 	}
