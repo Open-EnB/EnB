@@ -13,8 +13,8 @@
 #include "bridge_int.h"	// the bridge's On_Hit (0x6E2CC0)
 #include "..\shared\auth_product.h"
 // The file's own generator (0x6E2BA0 constructs it at 0xBE67E8, seeded with rand(); only this file's effects call it)
-static Random2Class CameraEffectsRandom(rand());	// NAME 1: neutral (D10)
-#include "shared/auxdata/aux_shake.h"	// the shake's fields: T<float> numbered after CameraEffectsRandom (CRT entry 533)
+static Random2Class ShakeRandom(rand());	// NAME 2 builder: the shake's random source (Owner->Unknown18's jitter), order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak); was CameraEffectsRandom
+#include "shared/auxdata/aux_shake.h"	// the shake's fields: T<float> numbered after ShakeRandom (CRT entry 533)
 // The effects' base (table 0xAFFE6C, one slot: _purecall 0x9CCD10, wwlib's Except.cpp); each effect
 // registers itself with the camera effects object it gets (that object's slot +0x10)
 class CameraEffectsBase  // NAME 5 thunk confirmed: contained-type search (IM8 ccs.py), 14 of 16 slots (dictionary, 1.8e6 names), 2e-39 expected false; was CameraEffectClass
@@ -354,9 +354,9 @@ bool UnknownAFFE84Class::Unknown_00()
 		return(false);
 	}
 	float amount = value * Unknown08;
-	Owner->Unknown18.X += CameraEffectsRandom(0, 100) * amount;
-	Owner->Unknown18.Y += CameraEffectsRandom(0, 100) * amount;
-	Owner->Unknown18.Z += CameraEffectsRandom(0, 100) * amount;
+	Owner->Unknown18.X += ShakeRandom(0, 100) * amount;
+	Owner->Unknown18.Y += ShakeRandom(0, 100) * amount;
+	Owner->Unknown18.Z += ShakeRandom(0, 100) * amount;
 	Owner->Unknown24 = true;
 	return(true);
 }
@@ -381,8 +381,8 @@ bool UnknownAFFE70Class::Unknown_00()
 		value = 1.0 - (value - 0.33f) * 1.4925374f;
 	}
 	float amount = value * Unknown08;
-	Owner->Unknown18.X += CameraEffectsRandom(0, 25) * amount;
-	Owner->Unknown18.Y += CameraEffectsRandom(0, 25) * amount;
+	Owner->Unknown18.X += ShakeRandom(0, 25) * amount;
+	Owner->Unknown18.Y += ShakeRandom(0, 25) * amount;
 	Owner->Unknown24 = true;
 	return(true);
 }
@@ -400,8 +400,8 @@ bool TimedShakeEffectClass::Unknown_00()
 	if (Get_Milliseconds() >= Unknown0C) {
 		return(false);
 	}
-	Owner->Unknown18.X += CameraEffectsRandom(-100, 100) * Unknown08;
-	Owner->Unknown18.Y += CameraEffectsRandom(-100, 100) * Unknown08;
+	Owner->Unknown18.X += ShakeRandom(-100, 100) * Unknown08;
+	Owner->Unknown18.Y += ShakeRandom(-100, 100) * Unknown08;
 	Owner->Unknown24 = true;
 	return(true);
 }
