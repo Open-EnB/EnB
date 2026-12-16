@@ -19,8 +19,8 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "..\shared\g_assert.h"
 
-static CRITICAL_SECTION *Loader_Lock;			// 0xBDC094: the render states' lock  // NAME 3 agree qwen+sonnet; was Unknown_BDC094: neutral (D10)
-static HANDLE Loader_Event;						// 0xBDC098: the loader thread's event  // NAME 3 agree qwen+sonnet; was Unknown_BDC098: neutral (D10)
+static CRITICAL_SECTION *Loader_Lock = NULL;			// 0xBDC094: the render states' lock  // NAME 3 agree qwen+sonnet; was Unknown_BDC094: neutral (D10)
+static HANDLE Loader_Event = NULL;						// 0xBDC098: the loader thread's event  // NAME 3 agree qwen+sonnet; was Unknown_BDC098: neutral (D10)
 
 void Loader_Thread(void *arg);				// NAME 2 builder [arg 2]; was Unknown_458150
 
