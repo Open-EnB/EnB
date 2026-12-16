@@ -194,8 +194,8 @@ void PDAInterface::Update_Render()
 		}
 	}
 }
+
 // the chat panel's window (0x694AA0) put away when a PDA window opens (inlined in each of 0x693E70's cases)
-static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr<InterfaceMemberClass> window = pda->Unknown_6956C0(index); if (window) { return(window->Is_Active()); } return(false); }	// 0x695C50's body inline (cases 7 / 9: the release inline on the found path, out of line on the other)  // device (D302): inline-helper, holds 0x693E70 (N27: 0x695C50 calls there instead: 18 -> 414, ~RefCountPtr<ChatPanelUIBase> 0x56CCE0 lost)  // NAME 1 neutral [pda 2, index 2, window 2]: neutral (D10)
 // the window closed through the raw pointer of a temporary: the client keeps it in esi and the temporary alive until
 // the close returns (EH state set around Unknown_5C), each expansion in its own stack slots
 
@@ -205,7 +205,7 @@ static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr
 
 
 
-// 0x693E70
+// 0x693E70 (0x695D70 inlines in cases 1, 2 and 3 / 8. Cases 7 and 9 inline 0x695C50 itself.)
 bool PDAInterface::Process_Input(int key)
 {
 	if (!UnknownBC) {
@@ -216,28 +216,28 @@ bool PDAInterface::Process_Input(int key)
 	bool open_sound = false;	// NAME 2 builder: true when opening a PDA window (plays 40.wav instead of 42.wav)
 	switch (key) {
 	case 1:
-		if (Unknown_695C50(4)) {
-			Unknown_695A00(4, true);
-			break;
+		open_sound = Unknown_695D70(4);
+		if (open_sound) {
+			PDA_Close_Chat_Window(chat);
 		}
-		Open_Window(4);
-		PDA_Close_Chat_Window(chat);
-		open_sound = true;
 		break;
 
 	case 2:
-		if (Unknown_695C50(2)) {
-			Unknown_695A00(2, true);
-			break;
+		open_sound = Unknown_695D70(2);
+		if (open_sound) {
+			PDA_Close_Chat_Window(chat);
 		}
-		Open_Window(2);
-		PDA_Close_Chat_Window(chat);
-		open_sound = true; break;
+		break;
+
 	case 10:
 		if (Character->Is_Active()) {
 			if (Character->Unknown_574220(0)) Unknown_695A00(2, true);
 			else {
 				Character->Unknown_5742B0(0);
+
+
+
+
 
 
 
@@ -289,11 +289,11 @@ bool PDAInterface::Process_Input(int key)
 		PDA_Close_Chat_Window(chat);
 		break;
 	case 7:
-			if (PDA_Window_Active(this, 1)) {
-				Unknown_695A00(0, true);
-				Unknown_695A00(1, true);
-				break;
-			}
+		if (Unknown_695C50(1)) {
+			Unknown_695A00(0, true);
+			Unknown_695A00(1, true);
+			break;
+		}
 		if (Open_Window(0)) {
 			OpenedCargoInterface = Equipment;
 		} else {
@@ -305,11 +305,11 @@ bool PDAInterface::Process_Input(int key)
 		if (!client->Is_In_Space()) {
 			return(true);
 		}
-			if (PDA_Window_Active(this, 3)) {
-				Unknown_695A00(0, true);
-				Unknown_695A00(3, true);
-				break;
-			}
+		if (Unknown_695C50(3)) {
+			Unknown_695A00(0, true);
+			Unknown_695A00(3, true);
+			break;
+		}
 		if (Open_Window(0)) {
 			OpenedCargoInterface = Vault;
 		} else {
@@ -319,15 +319,15 @@ bool PDAInterface::Process_Input(int key)
 		break;
 	case 3:
 	case 8:
-		if (Unknown_695C50(0)) {
-			Unknown_695A00(0, true);
+		open_sound = Unknown_695D70(0);
+		if (open_sound) {
+			PDA_Close_Chat_Window(chat);
+		} else {
 			Unknown_695A00(1, true);
 			Unknown_695A00(3, true);
-			break;
 		}
-		Open_Window(0);
-		PDA_Close_Chat_Window(chat);
-		open_sound = true; break;
+		break;
+
 	case 4:
 		if (chat) {
 			if (chat->Get_Options_Window()) {
@@ -637,7 +637,7 @@ bool PDAInterface::Unknown_695A00(int index, bool arg)
 	return(true);
 }
 
-#pragma auto_inline(off)	// 0x695C50 (0x693E70 and 0x695D70 call it out of line)  // device (D302): auto-inline, holds 0x693E70 0x56CCE0 (N27, 2026-12-05: without it 0x693E70 18 -> 187, ~RefCountPtr<ChatPanelUIBase> lost; 0x695D70 stays exact; no body form of 0x695C50 (reference-bound, condition-declared, ternary, Peek-and) nor the chat close as an inline / __forceinline / static function replaces it)
+// 0x695C50
 bool PDAInterface::Unknown_695C50(int index)
 {
 	RefCountPtr<InterfaceMemberClass> window = Unknown_6956C0(index);  // NAME 2 builder
@@ -646,7 +646,7 @@ bool PDAInterface::Unknown_695C50(int index)
 	}
 	return(false);
 }
-#pragma auto_inline(on)
+
 // 0x695CE0
 bool PDAInterface::Unknown_695CE0()
 {

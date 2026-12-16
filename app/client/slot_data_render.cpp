@@ -270,14 +270,14 @@ void SlotDataRenderClass::Set_Texture(TextureClass *texture)
 // 0x6A8A40
 void SlotDataRenderClass::Delete_Texture(TextureClass *texture)  // NAME 5 thunk confirmed [texture 2]
 {
-	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	Get_Slot();	// device (D302): dead-read x7, holds 0x6A80D0 (see the notes: seven dead reads keep this out of line in the destructor)
-	if (Unknown10) {
-		Container->Remove_Sub_Object(Unknown10.Peek());
-		if (texture && Mesh) {
-			Unknown_495FD0(Unknown10.Peek(), texture, 0);
-			Container->Add_Sub_Object_To_Bone(Unknown10.Peek(), BoneIndex);
-		}
-	}
+	const bool has_icon = Unknown10.Peek() != NULL; if (!has_icon) return;	// NAME 2 builder: 0x6A8A43 tests +0x10
+	RenderObjClass *container = Container; RenderObjClass *icon = Unknown10.Peek();	// NAME 2 builder [container, icon]: 0x6A8A4A and 0x6A8A4D
+	container->Remove_Sub_Object(icon);
+	const bool has_texture = texture != NULL; if (!has_texture) return;	// NAME 2 builder: 0x6A8A53 tests the argument
+	const bool has_mesh = Mesh != NULL; if (!has_mesh) return;	// NAME 2 builder: 0x6A8A5B tests +0x0C
+	icon = Unknown10.Peek(); Unknown_495FD0(icon, texture, 0);
+	container = Container; int bone = BoneIndex;	// NAME 2 builder: 0x6A8A6E reloads the bone at +0x1C
+	icon = Unknown10.Peek(); container->Add_Sub_Object_To_Bone(icon, bone);
 }
 
 // 0x6A8AB0
@@ -543,9 +543,9 @@ const char *Unknown_6A9660(const char *serial_string, std::string &string)
 **	Object 0x6A7B60-0x6A9B50: <string>'s initialisers 0x6A7B20 and 0x6A9B30 bound it; asserts on lines 89-531 push the
 **	__FILE__ 0xB91684. 0x6A7BB0 (+0x34), 0x6A7BD0 (the deleting destructor) follow the constructor, which references the
 **	table; 0x6A9920 is std::string::resize, called from the inlined 0x6A9660 in 0x6A8430.
-**	The client's destructor calls 0x6A8A40 out of line and inlines 0x6A8C40. Six dead reads at the top of 0x6A8A40 still
-**	inline it (433 bytes against the client's 425), seven do not; accessors instead of the reads kept it inlined or moved 0x6A7C00's
-**	registers. The client's form is not known; the reads emit nothing.
+**	0x6A8185 calls Delete_Texture(0) out of line before removing the icon again at 0x6A8197. In Delete_Texture
+**	the three guards share the return at 0x6A8A84. The virtual removal and 0x495FD0 can each change the icon,
+**	so its +0x10 pointer is read again at 0x6A8A65 and 0x6A8A7A. 0x6A8A71 also reloads the container.
 **	0x6A7C00 reloads robj into edi, then loaded into ebx at 0x6A7CD3. VC6 can reverse those loads when
 **	the included declarations change. Like skill_render.cpp, include the slot headers before assetmgr.h.
 **	The mask texture uses Create_Get (0x6A7EE0 calls 0x40DF3A, the thunk to 0x47D010).

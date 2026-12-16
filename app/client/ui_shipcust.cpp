@@ -42,7 +42,7 @@
 #include "..\shared\auth_product.h"
 // The control keys (0x10 bytes) and InterfaceMemberClass +0x4C's list, as ui_login.cpp declares them
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
-
+#include "control_keys_manager.h"
 
 
 
@@ -528,7 +528,7 @@ void Unknown620D20Class::Release_Models()
 }
 
 // (the view's environment maps +0x3A4 through the inline CharacterViewClass::Peek_Environment_Map_Manager, as ui_avsel.cpp reads them)
-// the three models' init-list stores, Selected_Decal through a ShipCustomizationDesc pointer (ui_ship_cust.cpp's form), the +0x3A4 accessor and View read directly at the calls: the client's registers
+// 0x62274C addresses the key list at +0x4C. The Escape binding leaves its modifiers and the three other event fields zero.
 // @0x622180
 ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2) :
 	InterfaceMemberClass(view, layer->Peek_Scene()),
@@ -553,41 +553,45 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	Unknown264(0),
 	DecalLibrary(NULL)
 {
-
-
-
-	CharacterView = Get_View()->Unknown_28();
+	CharacterView = View->Unknown_28();
 	LoginTask = CharacterView->Get_Unknown14()->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
-	Desc = CharacterView->ShipDesc; ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
+	ShipCustomizationDesc &d = Desc;	// NAME 2 builder: 0x6225EC reads the assigned description at +0x44
+	d = CharacterView->ShipDesc;
 	if (unknown == 0) {
 		if (!unknown2) {
-			Desc.Set_Race(CharacterView->Unknown088.Race);
-			Desc.Reset_Parts();
-			Desc.Set_Profession(CharacterView->Unknown088.Profession);
+			d.Set_Race(CharacterView->Unknown088.Race);
+			d.Reset_Parts();
+			d.Set_Profession(CharacterView->Unknown088.Profession);
 		}
 		CharacterView->Stop_Speech();
 		if (!TutorialManagerClass::Get_Instance()->Is_Completed("ShipCreationGeometry")) {
 			CharacterView->Queue_Speech(std::string("1492_00_300se.mp3"));
 			CharacterView->Queue_Speech(std::string("1492_00_301se.mp3"));
-			CharacterView->Queue_Speech(std::string("1492_00_302se.mp3")); CharacterView->Queue_Speech(std::string("1492_00_303se.mp3"));
-			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();	// device (D302): dead-read, holds 0x622180 0x619320 (AC1 2026-12-09: three are enough, the fourth was free; measured 2026-12-06: removing loses 0x622180 0x619320; Unknown_624D70/DF0/E20 replaces L588's 6 size() reads for 0x61FB60 but 0x619320 still inlines at L562)
+			CharacterView->Queue_Speech(std::string("1492_00_302se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_303se.mp3"));
+			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry");
 		}
 	}
 	CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(100005, true);
-	Unknown264 = (d->Selected_Decal == 0x7FFFFFF) ? 0 : d->Selected_Decal + 1;
+	Unknown264 = (d.Selected_Decal == 0x7FFFFFF) ? 0 : d.Selected_Decal + 1;
 	ShipPreview = new ShipPIPClass(0);
 	ShipPreview->Unknown_80C220((ViewClass *)CharacterView);
 	ShipPreview->Unknown_74(0);
 	ShipPreview->Unknown_65FFC0(1, NULL);
-
-
-	ShipPreview->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
+	{
+		Vector3 pos;	// NAME 2 builder: 0x62266C-0x62267C, the preview origin
+		pos[2] = pos[1] = pos[0] = 0.0f;
+		Vector2 size;	// NAME 2 builder: 0x622684 and 0x62268C, the preview dimensions
+		size[0] = 640.0f;
+		size[1] = 480.0f;
+		ShipPreview->Unknown_80C540(size, pos, 0x1C);
+	}
 	Unknown64.Unknown_6870E0(ShipPreview, 0x34, View, 1, 0);
 	CharacterView->Unknown_67A8D0(true);
-	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x622180 0x61FB60 0x619320 (measured 2026-12-06: removing loses 0x622180 0x61FB60 0x619320; Unknown_624D70/DF0/E20 keeps 0x61FB60 out of line at 0 size() reads but 0x619320 at L562 still inlines)
+	DecalLibrary = new DecalLibraryClass;
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
-	KeyList.Add(KernelEventClass(0x1B), (void *)0x1C);
+	KeyList.Add(ControlKeyStruct(0x1B), (void *)0x1C);
 	Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
 	if (ShipPreview->Unknown054.Peek() == NULL) {
 		ShipPreview->Unknown_7C(HullModel);
@@ -596,15 +600,11 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	}
 	Set_Page(Page);
 	Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
-	Unknown_621390(Unknown264, DecalLibrary);
+	Apply_Insignia();
 	Update_Name_Color();
 	TheDX8MeshRenderer.Invalidate();
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900);
+	GadgetClass::Get_Signal_Map().Add((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));	// The same event type as disconnect below and BridgeInterface::Set_Scene.
 }
-
-
-
-
 
 // @0x622B90
 ShipCustomizeInterface::~ShipCustomizeInterface()
