@@ -72,7 +72,7 @@ struct TargetGeneratorFlagEntryStruct	// NAME 3 agree qwen+sonnet; was TargetGen
 };
 
 // 0xBF3F90 (the client gives 'enemy' 8, as 'pointblank', where 0x84B360 reads 0x20)
-static TargetGeneratorFlagEntryStruct Unknown_BF3F90[7] = {	// NAME 1: neutral (D10)
+static TargetGeneratorFlagEntryStruct The_Flag_Names[7] = {	// NAME 2 builder: order-fit (bssorder, 2 variables), the flag bits' names; was Unknown_BF3F90
 	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_NONE, "none"),
 	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_SELF, "self"),
 	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_GROUP, "group"),
@@ -100,8 +100,8 @@ bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 		do {
 			bool matched = false;	// NAME 2 builder: this token names a flag, including "none"
 			unsigned int flag;	// NAME 2 builder: the matched entry's bits
-			for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {	// NAME 1 neutral [i]: flag table index
-				const TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];	// NAME 2 builder: the flag being checked
+			for (unsigned int i = 0; i < sizeof(The_Flag_Names) / sizeof(The_Flag_Names[0]); i++) {	// NAME 1 neutral [i]: flag table index
+				const TargetGeneratorFlagEntryStruct &entry = The_Flag_Names[i];	// NAME 2 builder: the flag being checked
 				if (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {
 					flag = entry.Flag;
 					matched = true;
@@ -121,7 +121,7 @@ bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 char *Value_To_String(char *buf, int size, TargetGeneratorSummaryBF value)
 {
 	std::string text;
-	for (const TargetGeneratorFlagEntryStruct *entry = Unknown_BF3F90; entry < Unknown_BF3F90 + 7; entry++) {
+	for (const TargetGeneratorFlagEntryStruct *entry = The_Flag_Names; entry < The_Flag_Names + 7; entry++) {
 		if (entry->Flag != 0 && (value & entry->Flag) == entry->Flag) {
 			text += entry->Name + The_Flag_Separator;
 		}
