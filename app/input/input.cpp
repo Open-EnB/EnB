@@ -5,14 +5,14 @@
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\ini.h"
 
-InputQueueClass *Unknown_BDA968;
-unsigned char Unknown_BDA96C[INPUT_KEY_COUNT];
-KeyboardHandlerClass *Unknown_BDAA70;
-MouseHandlerClass *Unknown_BDAA74;
-InputUnknownBDAA78Class *Unknown_BDAA78;
-HWND Main_Window;
-int TrackMouseCounter;
-int KeyRepeatCount;
+InputQueueClass *Unknown_BDA968 = 0;
+unsigned char Unknown_BDA96C[INPUT_KEY_COUNT] = {0};
+KeyboardHandlerClass *Unknown_BDAA70 = 0;
+MouseHandlerClass *Unknown_BDAA74 = 0;
+InputUnknownBDAA78Class *Unknown_BDAA78 = 0;
+HWND Main_Window = 0;
+int TrackMouseCounter = 0;
+int KeyRepeatCount = 0;
 // KeyboardHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 // MouseHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 
