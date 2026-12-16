@@ -265,7 +265,7 @@ public:
 class UIManuCategoriesClass : public DeltaItemVector<DeltaPrimaryCategoryClass>	// NAME 1: neutral (D10): 'PrimaryCategories' (the tree UIManuNodeClass reads)
 {
 public:
-	// UnknownGlobal: the base's (0xC4162C)
+	// TypeID: the base's (0xC4162C)
 };
 
 

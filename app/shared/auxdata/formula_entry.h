@@ -23,21 +23,21 @@ public:
 class UIManuListClass : public DeltaItemVector<KnownFormulaData>	// NAME 1: neutral (D10)
 {
 public:
-	// UnknownGlobal: the base's (0xC41628, numbered by 0x5B71A0, stored by 0x6FA6F0)
+	// TypeID: the base's (0xC41628, numbered by 0x5B71A0, stored by 0x6FA6F0)
 };
 
 // 'ManufactureComponents', 'ManufactureTarget' (its global is the item arrays', 0xC41624)
 class UIManuComponentsClass : public DeltaItemVector<DeltaItemContainer>	// NAME 1: neutral (D10)
 {
 public:
-	// UnknownGlobal: the base's (0xC41624)
+	// TypeID: the base's (0xC41624)
 };
 
 // 'TechLevelFilterBitfield' (bit n - 1 set: tech level n shown); ui_refinery.cpp reads 'AdditionalIterations' through it
 class UIManuTechLevelFilterClass : public DeltaTemplate<unsigned int>	// NAME 1: neutral (D10)
 {
 public:
-	// UnknownGlobal: the base's (0xC4163C, numbered by 0x5B6FD0, stored by 0x6FA6F0); Value: the base's (+0x84)
+	// TypeID: the base's (0xC4163C, numbered by 0x5B6FD0, stored by 0x6FA6F0); Value: the base's (+0x84)
 
 };
 

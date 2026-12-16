@@ -125,7 +125,7 @@ DurationClass SkillDataPeekClass::Get_Last_Activation(int skill)
 {
 	DeltaItem *d = Get_Field(skill, 2);  // NAME 1 neutral [d]
 	if (d) {
-		if (d->Unknown04 == DeltaTemplate<DurationClass>::UnknownGlobal)
+		if (d->Unknown04 == DeltaTemplate<DurationClass>::TypeID)
 			return(((DeltaTemplate<DurationClass> *)d)->Value);
 		G_ASSERT(false);
 	}
@@ -139,7 +139,7 @@ SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
 	static UnknownEmptyAvailability empty;
 	DeltaItem *d = Get_Field(skill, 3);  // NAME 1 neutral [d]
 	if (d) {
-		if (d->Unknown04 == DeltaTemplate<SkillLevelAvailabilityStruct>::UnknownGlobal)
+		if (d->Unknown04 == DeltaTemplate<SkillLevelAvailabilityStruct>::TypeID)
 			return(((DeltaTemplate<SkillLevelAvailabilityStruct> *)d)->Value);
 		G_ASSERT(false);
 	}
@@ -151,7 +151,7 @@ SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
 std::string SkillDataPeekClass::Get_Affiliations(int skill)
 {
 	if (DeltaItem *const &affiliations = Get_Field(skill, 4)) {	// NAME 2 builder [affiliations]; was d
-		if (affiliations->Unknown04 == DeltaString::UnknownGlobal)
+		if (affiliations->Unknown04 == DeltaString::TypeID)
 			return(std::string(((DeltaString *)affiliations)->Get()));
 		G_ASSERT(false);
 	}

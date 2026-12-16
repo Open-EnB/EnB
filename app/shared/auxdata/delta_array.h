@@ -32,10 +32,10 @@ public:
 	const T &Get_Value(unsigned int index) const;	// (inline: inv_data_peek.cpp 0x68AB80)  // NAME 2 builder [index 2]: describes what it does
 	// the field itself, unchecked (inline, for its Is_Changed(): co.cpp 0x6FD310, inv_data_peek.cpp 0x68AB80): 0x6FD310 reaches the field's class through it, where co's object has DeltaTemplate<ProjectedDecalClass>'s members 0x7054C0-0x705710
 	const DeltaTemplate<T> *Get_Item(unsigned int index) const { return((DeltaTemplate<T> *)Items[index]); }	// NAME 2 builder [index 2]: describes what it does
-	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC415DC)
+	static int TypeID;	// the per-class global at +0x04 (float: 0xC415DC)
 };
 
-// UnknownGlobal: defined in delta_numbering.h
+// TypeID: defined in delta_numbering.h
 
 // (the lines down to the constructor's assert hold code of the client's header not rebuilt yet:
 // the assert is on line 71)
@@ -60,7 +60,7 @@ template<class T> DeltaArray<T>::~DeltaArray()  // NAME 5 thunk A
 template<class T> DeltaArray<T>::DeltaArray(const char *name, int count, const T &value) :	// NAME 5 thunk A [name 2, count 2, value 2]
 	DeltaContainer(name)
 {
-	Unknown04 = UnknownGlobal;
+	Unknown04 = TypeID;
 	char item_name[256];
 	int i = 0;
 	if (count > 0) {

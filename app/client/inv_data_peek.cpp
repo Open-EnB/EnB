@@ -242,7 +242,7 @@ DurationClass InvDataPeekClass::Get_Ready_Time(int slot)
 {
 	DeltaItem *d = Get_Field(slot, 5);  // NAME 1 neutral [d]
 	if (d) {
-		if (d->Unknown04 == DeltaTemplate<DurationClass>::UnknownGlobal)
+		if (d->Unknown04 == DeltaTemplate<DurationClass>::TypeID)
 			return(((DeltaTemplate<DurationClass> *)d)->Value);
 		G_ASSERT(false);
 	}
