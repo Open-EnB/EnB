@@ -506,8 +506,8 @@ int Font32Bit::Char_Pixel_Width(char c) const
 // The static's guard and its atexit destructor (0x6BCCC0) as the client's
 Point2D Font32Bit::Print(char const *, ::Surface &, Rect const &, Point2D const &, ConvertClass const &, unsigned char const *) const
 {
-	static Point2D _origin;  // NAME 2 builder; was _point: order-fit (bssorder: the client puts it before its guard, 2 variables; a weak tiebreak)
-	return(_origin);
+	static Point2D _loc;  // NAME 2 builder; was _origin (and before it _point): an order fit (bssorder: the client puts it before its guard $S49, 0xBE67A8 / 0xBE67B0; 1 of 29 names fit at the counter since ww3d.h lost Renegade's two sort-level statics; 2 variables, a weak tiebreak)
+	return(_loc);
 }
 
 
