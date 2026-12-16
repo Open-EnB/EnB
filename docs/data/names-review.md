@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14912 | 2914 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15991 | 4102 |
+| 2 | one namer's description of what it is or does | 14923 | 2914 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15989 | 4099 |
 
 ## For review (score 3 and below)
 
@@ -7610,43 +7610,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82F3C0` | `app/client/ui_class.cpp:108` | untagged neutral name |
 | 1 | `Unknown_B7DC8C` | `app/client/ui_class.cpp:119` | untagged neutral name |
 | 1 | `Unknown_B7DC98` | `app/client/ui_class.cpp:120` | untagged neutral name |
-| 1 | `Unknown_5746C0` | `app/client/ui_class.cpp:125` | helper |
-| 1 | `index` | `app/client/ui_class.cpp:125` | helper |
-| 1 | `forward` | `app/client/ui_class.cpp:125` | helper |
-| 1 | `Unknown_Dialog` | `app/client/ui_class.cpp:140` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/ui_class.cpp:168` | untagged neutral name |
-| 1 | `Get_Unknown14` | `app/client/ui_class.cpp:169` | untagged neutral name |
-| 1 | `Unknown_67A250` | `app/client/ui_class.cpp:170` | untagged neutral name |
-| 1 | `Unknown_67ACE0` | `app/client/ui_class.cpp:171` | untagged neutral name |
-| 1 | `Unknown_67AB20` | `app/client/ui_class.cpp:173` | untagged neutral name |
-| 1 | `Unknown_67A290` | `app/client/ui_class.cpp:178` | untagged neutral name |
-| 1 | `Unknown_67B7A0` | `app/client/ui_class.cpp:179` | untagged neutral name |
-| 1 | `Unknown_577B80` | `app/client/ui_class.cpp:180` | untagged neutral name |
-| 1 | `Unknown_67B4F0` | `app/client/ui_class.cpp:186` | untagged neutral name |
-| 1 | `Unknown_BE67BC` | `app/client/ui_class.cpp:188` | untagged neutral name |
-| 1 | `Unknown_496AE0` | `app/client/ui_class.cpp:194` | untagged neutral name |
-| 1 | `slot` | `app/client/ui_class.cpp:195` | neutral |
-| 1 | `Unknown64` | `app/client/ui_class.cpp:196` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/ui_class.cpp:196` | untagged neutral name |
-| 1 | `Unknown088` | `app/client/ui_class.cpp:222` | untagged neutral name |
-| 1 | `Unknown_67C440` | `app/client/ui_class.cpp:230` | untagged neutral name |
-| 1 | `Unknown_5779D0` | `app/client/ui_class.cpp:231` | untagged neutral name |
-| 1 | `Unknown_576A80` | `app/client/ui_class.cpp:232` | untagged neutral name |
-| 1 | `Unknown_760770` | `app/client/ui_class.cpp:233` | untagged neutral name |
-| 1 | `Unknown_577DA0` | `app/client/ui_class.cpp:247` | untagged neutral name |
-| 1 | `Unknown_576A60` | `app/client/ui_class.cpp:257` | untagged neutral name |
-| 1 | `Unknown_67A9B0` | `app/client/ui_class.cpp:263` | untagged neutral name |
-| 1 | `Unknown_577D30` | `app/client/ui_class.cpp:275` | untagged neutral name |
-| 1 | `Unknown_577F20` | `app/client/ui_class.cpp:277` | untagged neutral name |
-| 1 | `Unknown_575CD0` | `app/client/ui_class.cpp:278` | untagged neutral name |
-| 1 | `Unknown13C` | `app/client/ui_class.cpp:285` | untagged neutral name |
-| 1 | `Unknown13D` | `app/client/ui_class.cpp:285` | untagged neutral name |
-| 1 | `Unknown13E` | `app/client/ui_class.cpp:285` | untagged neutral name |
-| 1 | `Unknown13F` | `app/client/ui_class.cpp:285` | untagged neutral name |
-| 1 | `Unknown140` | `app/client/ui_class.cpp:285` | untagged neutral name |
-| 1 | `Unknown141` | `app/client/ui_class.cpp:285` | untagged neutral name |
-| 1 | `Unknown1CC` | `app/client/ui_class.cpp:292` | untagged neutral name |
-| 1 | `Unknown_575D50` | `app/client/ui_class.cpp:293` | untagged neutral name |
+| 1 | `Unknown_5746C0` | `app/client/ui_class.cpp:125` | neutral: next selectable class in the requested direction, original name unknown |
+| 1 | `Unknown_Dialog` | `app/client/ui_class.cpp:144` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/ui_class.cpp:172` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/client/ui_class.cpp:173` | untagged neutral name |
+| 1 | `Unknown_67A250` | `app/client/ui_class.cpp:174` | untagged neutral name |
+| 1 | `Unknown_67ACE0` | `app/client/ui_class.cpp:175` | untagged neutral name |
+| 1 | `Unknown_67AB20` | `app/client/ui_class.cpp:177` | untagged neutral name |
+| 1 | `Unknown_67A290` | `app/client/ui_class.cpp:182` | untagged neutral name |
+| 1 | `Unknown_67B7A0` | `app/client/ui_class.cpp:183` | untagged neutral name |
+| 1 | `Unknown_577B80` | `app/client/ui_class.cpp:184` | untagged neutral name |
+| 1 | `Unknown_67B4F0` | `app/client/ui_class.cpp:190` | untagged neutral name |
+| 1 | `Unknown_BE67BC` | `app/client/ui_class.cpp:192` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/ui_class.cpp:198` | untagged neutral name |
+| 1 | `slot` | `app/client/ui_class.cpp:199` | neutral |
+| 1 | `Unknown64` | `app/client/ui_class.cpp:200` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/ui_class.cpp:200` | untagged neutral name |
+| 1 | `Unknown088` | `app/client/ui_class.cpp:226` | untagged neutral name |
+| 1 | `Unknown_67C440` | `app/client/ui_class.cpp:234` | untagged neutral name |
+| 1 | `Unknown_5779D0` | `app/client/ui_class.cpp:235` | untagged neutral name |
+| 1 | `Unknown_576A80` | `app/client/ui_class.cpp:236` | untagged neutral name |
+| 1 | `Unknown_760770` | `app/client/ui_class.cpp:237` | untagged neutral name |
+| 1 | `Unknown_577DA0` | `app/client/ui_class.cpp:251` | untagged neutral name |
+| 1 | `Unknown_576A60` | `app/client/ui_class.cpp:261` | untagged neutral name |
+| 1 | `Unknown_67A9B0` | `app/client/ui_class.cpp:267` | untagged neutral name |
+| 1 | `Unknown_577D30` | `app/client/ui_class.cpp:279` | untagged neutral name |
+| 1 | `Unknown_577F20` | `app/client/ui_class.cpp:281` | untagged neutral name |
+| 1 | `Unknown_575CD0` | `app/client/ui_class.cpp:282` | untagged neutral name |
+| 1 | `Unknown13C` | `app/client/ui_class.cpp:289` | untagged neutral name |
+| 1 | `Unknown13D` | `app/client/ui_class.cpp:289` | untagged neutral name |
+| 1 | `Unknown13E` | `app/client/ui_class.cpp:289` | untagged neutral name |
+| 1 | `Unknown13F` | `app/client/ui_class.cpp:289` | untagged neutral name |
+| 1 | `Unknown140` | `app/client/ui_class.cpp:289` | untagged neutral name |
+| 1 | `Unknown141` | `app/client/ui_class.cpp:289` | untagged neutral name |
+| 1 | `Unknown1CC` | `app/client/ui_class.cpp:296` | untagged neutral name |
+| 1 | `Unknown_575D50` | `app/client/ui_class.cpp:297` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_class.cpp:330` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/ui_class.cpp:442` | untagged neutral name |
 | 1 | `Unknown_67B2B0` | `app/client/ui_class.cpp:451` | untagged neutral name |
@@ -8787,7 +8785,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ManufacturingInterface::Unknown_5B2A80` | `app/client/ui_manu.cpp:865` | neutral |
 | 1 | `ManufacturingInterface::Unknown_5B2BD0` | `app/client/ui_manu.cpp:890` | neutral |
 | 1 | `Unknown084` | `app/client/ui_manu.cpp:901` | untagged neutral name |
-| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:905` | untagged neutral name |
+| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:907` | untagged neutral name |
 | 1 | `Unknown230` | `app/client/ui_manu.cpp:913` | untagged neutral name |
 | 1 | `Unknown_5B2F20` | `app/client/ui_manu.cpp:928` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
@@ -12533,9 +12531,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7CAD00` | `app/client/unknown_msgbox.cpp:274` | untagged neutral name |
 | 1 | `Unknown_7CA570` | `app/client/unknown_msgbox.cpp:276` | untagged neutral name |
 | 1 | `DialogBoxInterface::Unknown_588A70` | `app/client/unknown_msgbox.cpp:298` | neutral |
-| 1 | `DialogBoxInterface::Unknown_5890B0` | `app/client/unknown_msgbox.cpp:374` | neutral |
-| 1 | `DialogBoxInterface::Unknown_5896C0` | `app/client/unknown_msgbox.cpp:419` | neutral |
-| 1 | `DialogBoxInterface::Unknown_5898F0` | `app/client/unknown_msgbox.cpp:446` | neutral |
+| 1 | `DialogBoxInterface::Unknown_5890B0` | `app/client/unknown_msgbox.cpp:371` | neutral |
+| 1 | `DialogBoxInterface::Unknown_5896C0` | `app/client/unknown_msgbox.cpp:416` | neutral |
+| 1 | `DialogBoxInterface::Unknown_5898F0` | `app/client/unknown_msgbox.cpp:443` | neutral |
 | 1 | `unknown_msgbox.h` | `app/client/unknown_msgbox.h:3` | named after unknown_msgbox.cpp, whose name is provisional |
 | 1 | `Unknown_790940` | `app/client/unknown_personality_manager.cpp:31` | untagged neutral name |
 | 1 | `Unknown_BE8570` | `app/client/unknown_phoneme.cpp:57` | neutral: provisional (D10) |
@@ -20755,6 +20753,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Script_Line_Order` | `app/client/scriptedmovieline.h:23` | builder: std::sort's order (0x8099B0); was Unknown_7FFEA0 |
 | 2 | `first` | `app/client/scriptedmovieline.h:23` | builder: parameter of Script_Line_Order |
 | 2 | `second` | `app/client/scriptedmovieline.h:23` | builder: parameter of Script_Line_Order |
+| 2 | `transform` | `app/client/ship_equip_pip.cpp:283` | builder: local copy of the camera transform |
+| 2 | `tm` | `app/client/ship_equip_pip.cpp:284` | builder: transform translated along its Z axis |
+| 2 | `unit` | `app/client/ship_equip_pip.cpp:285` | builder: zoom scale and reference distance |
+| 2 | `current_distance` | `app/client/ship_equip_pip.cpp:286` | builder: camera distance before the zoom |
+| 2 | `max_distance` | `app/client/ship_equip_pip.cpp:287` | builder: upper zoom limit |
+| 2 | `min_distance` | `app/client/ship_equip_pip.cpp:288` | builder: lower zoom limit |
+| 2 | `distance` | `app/client/ship_equip_pip.cpp:289` | builder: requested camera distance |
 | 2 | `clamped` | `app/client/ship_pip.cpp:339` | builder: the distance clamped to the range |
 | 2 | `q` | `app/client/ship_pip.cpp:386` | builder |
 | 2 | `inverse` | `app/client/ship_pip.cpp:387` | builder |
@@ -21953,11 +21958,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClassSelectClasses` | `app/client/ui_class.cpp:56` | builder: what it holds; was Unknown_B7DB60 |
 | 2 | `ClassSelectButtonNames` | `app/client/ui_class.cpp:73` | builder: what it holds; was Unknown_B7DBCC |
 | 2 | `ClassSelectSkillNames` | `app/client/ui_class.cpp:90` | builder: what it holds; was Unknown_B7DC44 |
-| 2 | `view` | `app/client/ui_class.cpp:143` | builder: parameter of ClassSelectInterface::ClassSelectInterface |
-| 2 | `layer` | `app/client/ui_class.cpp:143` | builder: parameter of ClassSelectInterface::ClassSelectInterface |
-| 2 | `sub` | `app/client/ui_class.cpp:193` | builder |
-| 2 | `sub` | `app/client/ui_class.cpp:202` | builder |
-| 2 | `style` | `app/client/ui_class.cpp:207` | builder |
+| 2 | `index` | `app/client/ui_class.cpp:125` | builder: parameter of Unknown_5746C0 |
+| 2 | `forward` | `app/client/ui_class.cpp:125` | builder: parameter of Unknown_5746C0 |
+| 2 | `prev` | `app/client/ui_class.cpp:134` | builder: previous class before wrapping to the last |
+| 2 | `view` | `app/client/ui_class.cpp:147` | builder: parameter of ClassSelectInterface::ClassSelectInterface |
+| 2 | `layer` | `app/client/ui_class.cpp:147` | builder: parameter of ClassSelectInterface::ClassSelectInterface |
+| 2 | `sub` | `app/client/ui_class.cpp:197` | builder |
+| 2 | `sub` | `app/client/ui_class.cpp:206` | builder |
+| 2 | `style` | `app/client/ui_class.cpp:211` | builder |
 | 2 | `font` | `app/client/ui_class.cpp:480` | builder |
 | 2 | `model` | `app/client/ui_class.cpp:620` | builder: the render object it peeks |
 | 2 | `angle` | `app/client/ui_class.cpp:700` | builder |
@@ -24102,15 +24110,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Play` | `app/client/unknown_fontsound.h:33` | builder: parameter of entry |
 | 2 | `message` | `app/client/unknown_msgbox.cpp:248` | builder: the next queued box |
 | 2 | `message` | `app/client/unknown_msgbox.cpp:248` | builder: parameter of message |
-| 2 | `first` | `app/client/unknown_msgbox.cpp:346` | builder |
-| 2 | `split` | `app/client/unknown_msgbox.cpp:348` | builder |
-| 2 | `line` | `app/client/unknown_msgbox.cpp:354` | builder |
-| 2 | `DialogBoxInterface::Queue_Message` | `app/client/unknown_msgbox.cpp:385` | builder |
-| 2 | `type` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
-| 2 | `follow_mouse` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
-| 2 | `text` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
-| 2 | `width` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
-| 2 | `hide_on_key` | `app/client/unknown_msgbox.cpp:385` | builder: parameter of DialogBoxInterface::Queue_Message |
+| 2 | `first` | `app/client/unknown_msgbox.cpp:343` | builder |
+| 2 | `split` | `app/client/unknown_msgbox.cpp:345` | builder |
+| 2 | `line` | `app/client/unknown_msgbox.cpp:351` | builder |
+| 2 | `DialogBoxInterface::Queue_Message` | `app/client/unknown_msgbox.cpp:382` | builder |
+| 2 | `type` | `app/client/unknown_msgbox.cpp:382` | builder: parameter of DialogBoxInterface::Queue_Message |
+| 2 | `follow_mouse` | `app/client/unknown_msgbox.cpp:382` | builder: parameter of DialogBoxInterface::Queue_Message |
+| 2 | `text` | `app/client/unknown_msgbox.cpp:382` | builder: parameter of DialogBoxInterface::Queue_Message |
+| 2 | `width` | `app/client/unknown_msgbox.cpp:382` | builder: parameter of DialogBoxInterface::Queue_Message |
+| 2 | `hide_on_key` | `app/client/unknown_msgbox.cpp:382` | builder: parameter of DialogBoxInterface::Queue_Message |
 | 2 | `Ref_Cast` | `app/client/unknown_msgbox.h:10` | builder: what it does; was Unknown_589CA0 |
 | 2 | `rhs` | `app/client/unknown_msgbox.h:10` | builder: parameter of Ref_Cast |
 | 2 | `for` | `app/client/unknown_personality_manager.cpp:55` | builder |
@@ -27526,6 +27534,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MaxValueFunctionClass::~MaxValueFunctionClass` | `app/shared/attrib_dir_collective.cpp:147` | builder |
 | 2 | `AttribFunctionModClass::Get_Type` | `app/shared/attrib_dir_collective.cpp:203` | builder: the base's |
 | 2 | `AttribFunctionModClass::Get_Owner` | `app/shared/attrib_dir_collective.cpp:210` | builder: the base's |
+| 2 | `find` | `app/shared/attrib_dir_collective.cpp:298` | builder: read-only membership lookup for the duplicate check |
 | 2 | `info` | `app/shared/attrib_dir_collective.cpp:301` | builder: the new member's record |
 | 2 | `attrib_dir_collective.h` | `app/shared/attrib_dir_collective.h:19` | d24: header name assumed from the client's attrib_dir_collective.cpp |
 | 2 | `AttribValueFunctionClass` | `app/shared/attrib_dir_collective.h:28` | what it is |

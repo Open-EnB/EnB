@@ -295,10 +295,10 @@ void AttribDirCollective::Add_Destination(const std::string &source, const std::
 
 void AttribDirCollective::Add_Member(AttributeDirectory *member)
 {
-	{ MemberMap::iterator find = Members.find((unsigned int)member);
+	{ MemberMap::const_iterator find = Members.find((unsigned int)member);	// NAME 2 builder: read-only membership lookup for the duplicate check
 	FAIL_IF(find != Members.end()) return; }
 	MemberCallbackClass *callback = new MemberCallbackClass(*this, member);
-	MemberStruct *info = new MemberStruct; Members.size(); Members.size();	// device (D302): dead-read, holds 0x4DC720 0x4DD240 (DV3 2026-12-09: without them residue 35; the callback straight into info 69, attached from the local 41, the value stored in one statement 37)	// NAME 2 builder: the new member's record
+	MemberStruct *info = new MemberStruct;	// NAME 2 builder: the new member's record
 	info->Callback = callback;
 	Members[(unsigned int)member] = info;
 	for (DestinationMap::iterator it = DestinationAttributes.begin(); it != DestinationAttributes.end(); ++it) {
@@ -429,8 +429,8 @@ AttribDirCollective::DestinationStruct::~DestinationStruct()
 **	(299), Remove_Member (332), Link, Detach_Owned_Mods, the member callback (0xAEC344, 390-401) and
 **	the tables' instances. Members are keyed by the member AttributeDirectory's address as an unsigned int (the
 **	client converts it into a temporary for every find); the loops keep references to the key and the
-**	destination (Add_Member: the destination pointer by value; its two dead Members.size() reads send
-**	MemberStruct's constructor 0x4DD240 out of line, a D272 device). Link_Attribute 0x4DFBF0 (links a member's bound to Dir) and Detach_Owner_Mods 0x4E0700 are the
+**	destination (Add_Member takes the destination pointer by value). Add_Member calls the hash_map
+**	constructor at 0x4DD240. Link_Attribute 0x4DFBF0 (links a member's bound to Dir) and Detach_Owner_Mods 0x4E0700 are the
 **	next two objects': unknown_4dfbf0.cpp and unknown_4e0700.cpp. DestinationStruct's constructor and
 **	destructor are defined here, last (0x4DCFF0 / 0x4DD110, after the member callback): the client emits
 **	them out of line with no caller, so they are the file's own functions, not inline ones.
