@@ -1012,7 +1012,7 @@
 "0x926E60"
 ],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
-"0x945990"
+"0x945970"
 ],
 "?Get_Int@INIClass@@QBEHPBD0H@Z": [
 "0x9CA1C0"
@@ -1158,7 +1158,7 @@
 "0x92C680"
 ],
 "?Get_Vertical_FOV@CameraClass@@QBEMXZ": [
-"0x945970"
+"0x945990"
 ],
 "?Get_View_Matrix@CameraClass@@QAEABVMatrix3D@@XZ": [
 "0x945BF0"

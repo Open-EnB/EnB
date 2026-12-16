@@ -446,9 +446,9 @@ void MainViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	FAIL_IF(!znear) {return;}
 	FAIL_IF(!zfar) {return;}
-	float v = tan(Camera->Get_Vertical_FOV() * 0.5f);
 	float h = tan(Camera->Get_Horizontal_FOV() * 0.5f);
-	float scale = 1.0f / WWMath::Sqrt(h * h + v * v + 1.0f); *znear = scale * Orbitals->Get_Unknown50();
+	float v = tan(Camera->Get_Vertical_FOV() * 0.5f);
+	float scale = 1.0f / WWMath::Sqrt(v * v + h * h + 1.0f); *znear = scale * Orbitals->Get_Unknown50();
 	float far_value = Orbitals->Unknown54; *zfar = far_value;
 }
 
