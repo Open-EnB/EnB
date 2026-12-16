@@ -2,7 +2,7 @@
 #include "delta.h"
 #include <queue>
 
-int DeltaTypeCounter;	// 0xBE3B44 (delta.h)
+int DeltaTypeCounter;	// 0xBE3B44 (delta.h)  // NAME 2 builder: the counter the Delta classes' type numbers come from
 
 // PLACEMENT: provisional (D137): no vtable, caller or string names it; a client string or a caller would place it.
 class DeltaQueueVisitorClass : public DeltaVisitorClass	// NAME 3 agree qwen+sonnet: neutral, what it does (D10)

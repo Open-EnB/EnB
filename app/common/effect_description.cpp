@@ -175,14 +175,14 @@ static std::string Percent_Tag("%value");	// 0xBF32A8 (a value's tag: '%value', 
 // 0x8331E0: the first value tag of text replaced by value, false when text has none (no caller in the client)
 bool Replace_Value(std::string &text, float value)  // NAME 3 agree qwen+sonnet: what it does
 {
-	int match_start = text.find(Percent_Tag);
+	int match_start = text.find(Percent_Tag);	// NAME 2 builder
 	FAIL_IF(match_start == std::string::npos) return(false);
 
 
 
 	int match_end = text.find('%', match_start + 1);
 	FAIL_IF(match_end == std::string::npos) return(false);
-	static int tag_length = Percent_Tag.length();
+	static int tag_length = Percent_Tag.length();	// NAME 2 builder
 	std::string tag = text.substr(match_start, match_end - match_start + 1);
 	std::string format_end = tag.substr(tag_length);	// NAME 3 agree qwen+sonnet
 	std::string format = std::string("%") + format_end.substr(0, format_end.length() - 1);
@@ -220,10 +220,10 @@ bool Replace_Value(std::string &text, float value)  // NAME 3 agree qwen+sonnet:
 // static, so the client emits it after Fill_Values, its caller
 static std::pair<std::string, std::string> Find_Value_Tag(const std::string &text)  // NAME 3 agree qwen+sonnet: what it does
 {
-	static int tag_length = Percent_Tag.length();
+	static int tag_length = Percent_Tag.length();	// NAME 2 builder
 	std::pair<std::string, std::string> match;	// NAME 3 agree qwen+sonnet: the tag and its format
 
-	int match_start = text.find(Percent_Tag);
+	int match_start = text.find(Percent_Tag);	// NAME 2 builder
 	if (match_start == std::string::npos) {
 		return(match);
 	}

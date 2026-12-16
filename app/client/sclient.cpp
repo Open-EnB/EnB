@@ -3425,7 +3425,7 @@ invalid:
 
 #include "..\packets\pkincapacitancerequest.h"
 
-extern SpaceClientClass *Unknown_BE5F20;	// gadget.cpp's (0xBE5F20)
+extern SpaceClientClass *Unknown_BE5F20;	// gadget.cpp's (0xBE5F20)  // NAME 1 neutral: set to the client by /art name, cleared on the second; no reader shown
 
 // 0x74ABC0 (slot +0x34: the chat line's '/' commands; true when the line was a command)
 bool SpaceClientClass::Handle_Command(const char *text)
