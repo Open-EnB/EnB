@@ -166,7 +166,7 @@ static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionS
 		char section[256];
 		sprintf(section, "Metal-%02d", metal);
 		float r = _MetalRGBDatabase.Get_Float(section, "R", 1.0f);	// floats, not straight into color: the client reads B into color.Z before it stores R and G (filling color by member loses 0x80F470)  // NAME 2 builder
-		float g = _MetalRGBDatabase.Get_Float(section, "G", 1.0f);
+		float g = _MetalRGBDatabase.Get_Float(section, "G", 1.0f);  // NAME 2 builder
 		color.Z = _MetalRGBDatabase.Get_Float(section, "B", 1.0f);
 		color.X = r;
 		color.Y = g;

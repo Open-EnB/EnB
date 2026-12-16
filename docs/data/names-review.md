@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5124 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5954 | 25 |
-| 2 | one namer's description of what it is or does | 15002 | 2915 |
+| 2 | one namer's description of what it is or does | 15007 | 2915 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15962 | 4089 |
 
 ## For review (score 3 and below)
@@ -17468,6 +17468,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FontNames` | `app/client/deffont.cpp:391` | FontData's file names |
 | 2 | `RemapPalette` | `app/client/deffont.cpp:403` | builder: order-fit (bssorder, 6 variables), fontpal.pcx's palette, the one its Remaps rows index; was Palette: 0xBE60B8 |
 | 2 | `DefaultFont` | `app/client/deffont.cpp:404` | 0xBE6098 over DefaultFontData |
+| 2 | `surface` | `app/client/deffont.cpp:471` | builder: fontpal.pcx read as a surface |
+| 2 | `pal` | `app/client/deffont.cpp:472` | builder: the palette's bytes |
+| 2 | `RemapPalette` | `app/client/deffont.h:21` | builder: order-fit (bssorder, 6 variables), fontpal.pcx's palette; was Palette |
 | 2 | `Load_Alloc_Data` | `app/client/deffont.h:27` | Westwood's name for the whole-file load (wwlib's Load_Alloc_Data(FileClass &)) |
 | 2 | `distance_calc_client.h` | `app/client/distance_calc_client.h:15` | d24: header name assumed from the client's distance_calc_client.cpp |
 | 2 | `obj_a` | `app/client/distance_calc_client.h:20` | builder: its FAIL_IFs |
@@ -20815,6 +20818,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `current_region` | `app/client/shiputils.cpp:155` | builder: the FAIL_IF |
 | 2 | `color` | `app/client/shiputils.cpp:164` | builder |
 | 2 | `r` | `app/client/shiputils.cpp:168` | builder |
+| 2 | `g` | `app/client/shiputils.cpp:169` | builder |
 | 2 | `weapon` | `app/client/shiputils.cpp:242` | the '~weap' bones set it; A mesh under a '~weap' bone takes 0x80F470 with the region (a bone '~NN' above it sets it), anything else recurses over its bones' objects, or over its sub-objects (outside any '~weap') when it has no bones |
 | 2 | `regions` | `app/client/shiputils.cpp:300` | builder: parameter of Unknown_80FD10 |
 | 2 | `axis` | `app/client/shiputils.cpp:300` | builder: parameter of Unknown_80FD10 |
@@ -25129,6 +25133,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `matched` | `app/common/target_generator_summary.cpp:101` | builder: this token names a flag, including "none" |
 | 2 | `flag` | `app/common/target_generator_summary.cpp:102` | builder: the matched entry's bits |
 | 2 | `entry` | `app/common/target_generator_summary.cpp:104` | builder: the flag being checked |
+| 2 | `for` | `app/common/target_generator_summary.cpp:124` | builder: the flag entry |
 | 2 | `TARGET_SUMMARY_NONE` | `app/common/target_generator_summary.h:10` | builder: 'none' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_SELF` | `app/common/target_generator_summary.h:11` | builder: 'self' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_GROUP` | `app/common/target_generator_summary.h:12` | builder: 'group' of 0xBF3F90 |

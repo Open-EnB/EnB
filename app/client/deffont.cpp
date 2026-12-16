@@ -468,8 +468,8 @@ void Unknown_6832C0(void)
 	}
 
 	file_auto_ptr file(_TheFileFactory, "fontpal.pcx");
-	Surface * surface = Read_PCX_File(*file, &RemapPalette);
-	unsigned char * pal = RemapPalette;
+	Surface * surface = Read_PCX_File(*file, &RemapPalette);  // NAME 2 builder: fontpal.pcx read as a surface
+	unsigned char * pal = RemapPalette;  // NAME 2 builder: the palette's bytes
 	for (int index = 0; index < 768; index++) {
 		*pal++ >>= 2;
 	}
