@@ -16,19 +16,19 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\shared\g_assert.h"
+SpaceClientClass *Unknown_BE5F20 = NULL;	// 0xBE5F20 (sclient.cpp's /art name sets it; inside this object's .bss in the client)  // NAME 1: neutral (D10)
 GadgetClass *LeftStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F24
 GadgetClass *RightStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F28
 GadgetClass *LastEventGadget = NULL;		// 0xBE5F2C (slot +0x2C: the last gadget an event went to)  // NAME 3 agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10)
 GadgetClass *Unknown_BE5F30 = NULL;		// 0xBE5F30 (0x65F780: the gadget under the pointer)  // NAME 1: neutral (D10)
 unsigned int Unknown_BE5F34 = 0;		// 0xBE5F34 (slot +0x2C: its mask)  // NAME 1: neutral (D10)
 static char LastTooltipName[32];			// 0xBE5EC4 (0x65F340: the last tooltip name)  // NAME 3 agree qwen+sonnet; was Unknown_BE5EC4: neutral (D10)
-static int Unknown_BE5F38;				// 0xBE5F38 (0x65F340: its count)  // NAME 1: neutral (D10)
+static int Unknown_BE5F38 = 0;			// 0xBE5F38 (0x65F340: its count)  // NAME 1: neutral (D10)
 #include "..\shared\auth_product.h"
 static int Unknown_B8C9E0 = 0x8000;		// 0xB8C9E0 (the gadgets' ids, from 0x8000 as the client's .data: above every key code the key lists match)  // NAME 1: neutral (D10)
 #include "..\dbgmgr\dbgmgr.h"
 
 #include "user_click_indicator.h"	// UserClickIndicatorClass (0x6B3A90-0x6B4470)
-
 
 
 
