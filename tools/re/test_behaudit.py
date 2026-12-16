@@ -64,7 +64,9 @@ FIXTURE_RENAMES = {'UITalkTreeSpaceClass': 'SpaceTalkTreeInterface', 'UITalkTree
                    'Create_Get@@YA?AV?$RefCountPtr@VRenderObjClass': 'Create_NEW@@YA?AV?$RefCountPtr@VRenderObjClass',
                    'UIAnalyzeClass': 'AnalyzeDismantleInterface',
                    'Unknown_545190@UIAnalyzeClass': 'Update_Changed_Texts@AnalyzeDismantleInterface',
-                   'Get_Value_String': 'Get_Value'}                             # KVTemplatePairClass (n5, 2026-12-08)
+                   'Get_Value_String': 'Get_Value',                             # KVTemplatePairClass (n5, 2026-12-08)
+                   # 0x557290, named and made protected by the thunk order (symbols.json, 2026-12-16 audit)
+                   'Unknown_557290@AvatarCreationInterface@@QAEXXZ': 'Randomize_Avatar@AvatarCreationInterface@@IAEXXZ'}
 
 
 def rename_coff(data, renames):
@@ -75,13 +77,14 @@ def rename_coff(data, renames):
     symptr, nsyms = struct.unpack_from('<II', data, 8)
     optsz, = struct.unpack_from('<H', data, 16)
     strtab = symptr + 18 * nsyms
-    pat = re.compile(rb'(?<![A-Za-z0-9_])([VU]?)(%s)@' % b'|'.join(re.escape(k.encode()) for k in renames))
+    # a key ends at an '@' or at the name's end (a whole mangled tail, e.g. an access change QAE -> IAE)
+    pat = re.compile(rb'(?<![A-Za-z0-9_])([VU]?)(%s)(?=@|$)' % b'|'.join(re.escape(k.encode()) for k in renames))
     cache, out = {}, bytearray(4)
 
     def new_off(off):
         if off not in cache:
             end = data.index(b'\0', strtab + off)
-            name = pat.sub(lambda m: m.group(1) + renames[m.group(2).decode()].encode() + b'@', data[strtab + off:end])
+            name = pat.sub(lambda m: m.group(1) + renames[m.group(2).decode()].encode(), data[strtab + off:end])
             cache[off] = len(out)
             out.extend(name + b'\0')
         return cache[off]
@@ -333,7 +336,12 @@ class LedgerPlacement(unittest.TestCase):
         got = {(f.name, f.addr) for f in placed}
         # a linker fold the ledger lists (symbols.json names the other instance): 0x756070 is vector<unsigned>::size,
         # the fixture's vector<DeltaClass *>::size the same body (run 2026-12-03)
-        folds = {('?size@?$vector@PAVDeltaClass@@V?$allocator@PAVDeltaClass@@@std@@@std@@QBEIXZ', 0x756070)}
+        folds = {('?size@?$vector@PAVDeltaClass@@V?$allocator@PAVDeltaClass@@@std@@@std@@QBEIXZ', 0x756070),
+                 # symbols.json names the other instance since the thunk-order names (2026-12-16 audit): VectorClass<Vector3>
+                 # at 0x47E8A0 / 0x757640, HashNodeClass<ClientObjectClass *> at 0x728450
+                 ('?Clear@?$VectorClass@PAVSClientUnknown12C4Class@@@@UAEXXZ', 0x47E8A0),
+                 ('??1?$VectorClass@PAVSClientUnknown12C4Class@@@@UAE@XZ', 0x757640),
+                 ('?Next_Valid@?$HashNodeClass@PAVEffectObjectClass@@VHashDefaultUserClass@@@@QAEPAV1@XZ', 0x728450)}
         self.assertTrue(got - folds <= gone, got - folds - gone)
         self.assertGreater(len(got), len(gone) // 3, (len(got), len(gone)))   # short or twin copies stay out
         self.assertTrue(all(f.exact and f.ledger for f in placed))
