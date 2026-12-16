@@ -21,14 +21,14 @@ uint32 Channel_Hash(const UDPChannelKeyClass &key)  // NAME 2 builder [Channel_H
 // The lock around every CordMgr / CordCon call (0xBE96A0) and the message buffer Receive_Packet reads
 // into and the sends copy into (0xBE96B8: the header, then the payload).
 CritSec UDPConnectionClass::Lock;
-static char Buffer[UDP_DATABUFFER_SIZE];
-
-CordMgrTask *CordMgrTask::Task = 0;
-CordMgr *CordMgrTask::Mgr = 0;
-
+static char MessageBuffer[UDP_DATABUFFER_SIZE];	// NAME 2 builder; was Buffer: the message buffer (bssorder: puts it after Lock as the client has, 4 of 22 candidate names do)
 
 // The process's CordMgr as the connections and the manager keep it (0xBF16BC)
-static CordMgr *TheCordMgr;	// NAME 3 agree qwen+sonnet; was TheMgr: what it holds
+static CordMgr *TheCordMgr = 0;	// NAME 3 agree qwen+sonnet; was TheMgr: what it holds
+CordMgr *CordMgrTask::Mgr = 0;
+CordMgrTask *CordMgrTask::Task = 0;
+// (= 0: VC6 keeps these three in definition order after the other .bss, the client's 0xBF16BC / C0 / C4)
+
 
 // The pump task and the CordMgr, once (0x82C660; inlined in the constructors)
 void Init_CordMgr()	// NAME 3 agree qwen+sonnet; was Init_Mgr: what it does
@@ -398,7 +398,7 @@ bool UDPConnectionClass::Send(int len, int channel, int priority, bool reliable,
 		chan.Channel = Fixed[-channel - 1];
 	}
 	if (key.Reliable || rand() % 101 >= 0) {
-		Con->write(chan.Channel, len, Buffer, priority);
+		Con->write(chan.Channel, len, MessageBuffer, priority);
 	}
 	if (close && channel >= 0) {
 		key.Reliable = false;
@@ -487,8 +487,8 @@ bool UDPConnectionClass::Is_Fixed_Channel(unsigned int channel)
 bool UDPConnectionClass::Send_Packet(PacketClass *packet)
 {
 	FAIL_IF(packet->Header.Size > UDP_DATABUFFER_SIZE) return(false);
-	*(PacketHeaderClass *)Buffer = packet->Header;
-	memcpy(Buffer + sizeof(PacketHeaderClass), packet->Data.Buffer, packet->Header.Size - sizeof(PacketHeaderClass));
+	*(PacketHeaderClass *)MessageBuffer = packet->Header;
+	memcpy(MessageBuffer + sizeof(PacketHeaderClass), packet->Data.Buffer, packet->Header.Size - sizeof(PacketHeaderClass));
 	return(Send(packet->Header.Size, packet->Channel, packet->Priority, packet->Reliable, packet->Close_Channel));
 }
 
@@ -515,8 +515,8 @@ bool UDPConnectionClass::Send_Packet(VirtualPacketClass *source)
 		delete packet;
 		return(false);
 	}
-	*(PacketHeaderClass *)Buffer = packet->Header;
-	memcpy(Buffer + sizeof(PacketHeaderClass), packet->Data.Buffer, packet->Header.Size - sizeof(PacketHeaderClass));
+	*(PacketHeaderClass *)MessageBuffer = packet->Header;
+	memcpy(MessageBuffer + sizeof(PacketHeaderClass), packet->Data.Buffer, packet->Header.Size - sizeof(PacketHeaderClass));
 	bool ok = Send(packet->Header.Size, source->Get_Channel(), source->Get_Priority(), source->Is_Reliable(),  // NAME 1 neutral
 		source->Is_Final());
 	delete packet;
@@ -547,12 +547,12 @@ VirtualPacketClass *UDPConnectionClass::Receive_Packet()
 	OutRate.Add(bytes_sent - LastOut);
 	LastOut = bytes_sent;
 	LastIn = bytes_read;
-	bool got = Con->read(&channel, &len, Buffer, false);
+	bool got = Con->read(&channel, &len, MessageBuffer, false);	// NAME 2 builder
 	Lock.unlock();
 	if (!got) {
 		return(0);
 	}
-	VirtualPacketClass *packet = Unknown_Create_Packet(Buffer);  // NAME 2 builder
+	VirtualPacketClass *packet = Unknown_Create_Packet(MessageBuffer);  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}
