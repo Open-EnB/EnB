@@ -4,6 +4,28 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-15 (night; interactive coordinator session on harness/d326-exact-is-ours, PR #663, the user at hand): client-exact links its two stages by itself (#670); the hand-kept stage-1 tree retired
+
+- **Done:** #670 (e2773131b, builder S1AUTO, Opus medium, ~193k tokens): `build.py link --program client-exact` makes
+  the two-stage exact image with no hand-kept tree. The stand-in list is build/2004-02-05's own changes since its merge
+  base, read by `git cat-file`. Stage 1 is `.work/s1dir` (our tree with the stand-ins in place, libdefs.py's /YX
+  change as a patch; the same path length as the old `.work\wt\S1`, D311). Only the stand-ins compile there. An edit to
+  a stand-in stops the link (`--allow-stale` for diagnosis). `--stage1 TREE` stays as an override; `--one-link` is
+  D326's link check; imageloop.py uses the automatic path. #663 (c0d425c10) points checker.md and builders.md at the
+  plain command. `.work/wt/S1`, branch wt/S1 and `.work/coord/s1_sync*.sh` are gone; their stand-ins were equal to
+  origin/build/2004-02-05's. A stand-in change is now a commit on build/2004-02-05 (measure it first with `--stage1 TREE`).
+- **Verified:** at 949324b8f the old way (the branch merged into a scratch tree, `--stage1`) and the new way give images
+  that differ only in the three link time stamps (6 bytes): masked 8,284,161 of 8,641,881 (95.86 %) both. The stand-in
+  objects equal the old tree's except for the COFF time stamp. A second link compiles nothing (7 s). test_stage1.py:
+  7 pass. **Not run:** the new path on a pool VM (host VC6 only, ENB_VC6_LOCAL=1).
+- **The user's decisions:** build/2004-02-05 stays the stand-ins' home (D314 unchanged); a fixed stage-1 path rather
+  than a worktree per build; no CI job that rebases the branch when master moves (the stale stand-in stop gives the
+  same signal at build time).
+- **Calls** (coordinator, D246): libdefs.py's branch change is applied as a patch and counts as stale when it no
+  longer applies; any header change recompiles all five stand-ins (about 10 s) rather than tracking each one's includes.
+- **Next:** #663 waits for review and merge (instructions now use the plain command); one `client-exact` link on a
+  pool VM when convenient.
+
 ### 2026-12-15 (evening; interactive session on harness/2026-12-15, the user at hand): the harness moved to EnB-TestBench (D325), the comparison's self-match fixed there; the retail control diagnosed
 
 - **D325:** EnB-TestBench owns the harness. EnB keeps `tools/tests/` (its own test programs' runners, with their
