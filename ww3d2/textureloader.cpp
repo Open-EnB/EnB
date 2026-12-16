@@ -42,7 +42,7 @@
 #include "wwprofile.h"
 
 bool TextureLoader::TextureLoadSuspended;
-unsigned TextureLoader::_UnknownInvalidationTime;
+unsigned TextureLoader::_TextureInvalidationTime;
 
 #define USE_MANAGED_TEXTURES
 
@@ -302,7 +302,7 @@ void TextureLoader::Init()
 	_TextureLoadThread.Execute();
 	_TextureLoadThread.Set_Priority(-4);
 
-	_UnknownInvalidationTime = 0;
+	_TextureInvalidationTime = 0;
 }
 
 
@@ -823,7 +823,7 @@ void TextureLoader::Update(void (*network_callback)(void))
 		}
 	}
 
-	TextureClass::Invalidate_Old_Unused_Textures(_UnknownInvalidationTime);
+	TextureClass::Invalidate_Old_Unused_Textures(_TextureInvalidationTime);
 }
 
 void TextureLoader::Suspend_Texture_Load()
@@ -1694,3 +1694,6 @@ unsigned int TextureLoadTaskClass::Get_Locked_Surface_Pitch(unsigned int level) 
 //       Load_Uncompressed_Mipmap applies the task's HSV shift once (Zero Hour's hsv_shift local, cleared after the
 //       first copy; not its Reduction pre-loop): 0x94ACC0 copies HSVShift (+0x28..+0x30) into a local, passes it to
 //       Copy_Image and zeroes it afterwards
+// EnB: TextureLoader::_TextureInvalidationTime (line 45 on 2026-12-16; was _UnknownInvalidationTime, E&B's, no EA name):
+//       the name puts textureloader.obj's .bss in the client's order (it sorts last, 0xC01290, after _BackgroundQueue
+//       0xC01280)

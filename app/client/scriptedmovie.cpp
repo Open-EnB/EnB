@@ -150,7 +150,7 @@ static const float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 
 
 #include "ww3d.h"	// 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
-#include "textureloader.h"	// 0xC01290 is TextureLoader::_UnknownInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
+#include "textureloader.h"	// 0xC01290 is TextureLoader::_TextureInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
 
 // (sclient.h names SpaceClientClass's +0x1338 as the asserts do: EnvironmentMapManager, the constructor's l.231)
 
@@ -238,7 +238,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 		DecalMaterialManager->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
-	TextureLoader::_UnknownInvalidationTime = 300000;
+	TextureLoader::_TextureInvalidationTime = 300000;
 	Unknown_8099B0(filename);
 	if (Unknown16C != 0) {
 		Set_Fade_Color(0.0f, 0.0f, 0.0f, 0.0f);
@@ -381,7 +381,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 	}
 	Unknown_802D30();
 	WW3D::Set_Thumbnail_Enabled(true);
-	TextureLoader::_UnknownInvalidationTime = 0;
+	TextureLoader::_TextureInvalidationTime = 0;
 	SoundLibrary::_PlayUndefined = false;
 }
 
