@@ -169,7 +169,7 @@ bool TCPConnectionClass::Connect_Nonblocking()
 // bytes each) in, the 64-bit session key (Encrypt; else 0) keys both RC4 streams and goes back
 // RSA-encrypted in the clear ({u32 length, the number}). Waits only with wait (pumping the listeners).
 // error: 0, -1 (closed), -2 (a bad key: closed). False: no key yet.
-// Exact: the loop steps with it._Inc() (++it leaves _Inc out of line: inline budget); nbytes = ebytes = 0 picks the lea operand order; the closed block after the loop is dead but kept (removing it changes the layout).	// device (D302): dead-read, holds 0x829180 (G1 2026-12-13: without the closed: block res 39 and 8 pairs of the file; ++it / it++ for it._Inc() res 29)
+// The listener walk inlines _Inc. The non-waiting path leaves the loop for the false return at 0x829776.
 bool TCPConnectionClass::Key_Exchange(bool wait, int *error)
 {
 	if (error != 0) {
@@ -204,7 +204,7 @@ bool TCPConnectionClass::Key_Exchange(bool wait, int *error)
 
 		}
 		if (!wait) {
-			return(false);
+			break;
 		}
 		Sleep(10);
 		for (std::set<TCPListenerClass *>::iterator it = TCPListenerClass::Listeners.begin(); it != TCPListenerClass::Listeners.end(); it._Inc()) {  // NAME 2 builder: the loop iterator
@@ -212,11 +212,11 @@ bool TCPConnectionClass::Key_Exchange(bool wait, int *error)
 		}
 	}
 
-closed:
-	if (error != 0) {
-		*error = -1;
-	}
-	return(true);
+	return(false);
+
+
+
+
 
 received:
 	{

@@ -12,31 +12,11 @@
 // with blocks of 4 + 1024 x 0x78 bytes).
 DEFINE_AUTO_POOL(CordChannel, 1024)
 
-// reset's body, inlined into the constructor as the client does (reset itself is kept out of line below, where
-// the CordCon constructor and openc call it; the destructor inlines reset() itself).
-static inline void Reset_Channel(CordChannel *c)	// device (D302): inline-helper, holds 0x84DFC0 (written out 81, as reset() 100: VC6 then folds the new vectors' clear(); the pointer parameter hides that; attempts.py show 0x84DFC0)  // NAME 2 builder [c 2]: reset's body
-{
-	c->Mode = CordChannel::MODE_UNUSED;
-	c->IsClosed = true;
-	c->LastWrite = (unsigned int)time(0);
-	c->Priority = 0;
-	c->MessageCount = 0;
-	c->Delivered = 0;
-	c->Expected = 0;
-	c->NextSequenced = 0;
-	c->LastReceivedSeq = 0;
-	c->Queue.clear();
-	c->ReceiveList.clear();
-	c->Sent.clear();
-	c->ToAck.clear();
-	c->ResendRequests.clear();
-}
-
 CordChannel::CordChannel()	// 0x84DFC0
 {
 	NextSeq = 0;
 	Index = -1;
-	Reset_Channel(this);
+	reset();
 }
 
 // 0x84E170: the members' constructors, then the copy.
@@ -97,8 +77,7 @@ CordChannel::~CordChannel()
 }
 
 
-// 0x84E770: out of line in CordCon's constructor and openc, as the client calls it (CordChannel's
-// constructor inlines Reset_Channel, the destructor reset).
+// 0x84E770: inlined in CordChannel's constructor and destructor. CordCon's constructor and openc call it.
 
 void CordChannel::reset()
 {
@@ -107,10 +86,7 @@ void CordChannel::reset()
 	LastWrite = (unsigned int)time(0);
 	Priority = 0;
 	MessageCount = 0;
-	Delivered = 0;
-	Expected = 0;
-	NextSequenced = 0;
-	LastReceivedSeq = 0;
+	LastReceivedSeq = NextSequenced = Expected = Delivered = 0;
 	Queue.clear();
 	ReceiveList.clear();
 	Sent.clear();

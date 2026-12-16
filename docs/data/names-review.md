@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14945 | 2918 |
+| 2 | one namer's description of what it is or does | 14952 | 2918 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15989 | 4099 |
 
 ## For review (score 3 and below)
@@ -12812,17 +12812,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `map` | `app/common/galaxy_map.h:361` | neutral: parameter of GalaxyMapStarbaseIteratorClass |
 | 1 | `It` | `app/common/galaxy_map.h:367` | the position |
 | 1 | `Current` | `app/common/galaxy_map.h:368` | the entry at It, NULL at the end |
-| 1 | `result` | `app/common/game_action_validity.cpp:45` | neutral |
-| 1 | `GameActionValiditySeparator` | `app/common/game_action_validity.cpp:55` | what it is |
-| 1 | `GameActionValidityNameStruct` | `app/common/game_action_validity.cpp:58` | what it is |
-| 1 | `GameActionValidityNames` | `app/common/game_action_validity.cpp:68` | what it is |
-| 1 | `list` | `app/common/game_action_validity.cpp:100` | neutral |
-| 1 | `found` | `app/common/game_action_validity.cpp:100` | neutral |
-| 1 | `it` | `app/common/game_action_validity.cpp:100` | neutral |
-| 1 | `i` | `app/common/game_action_validity.cpp:100` | neutral |
-| 1 | `entry` | `app/common/game_action_validity.cpp:100` | neutral |
-| 1 | `text` | `app/common/game_action_validity.cpp:119` | neutral |
-| 1 | `entry` | `app/common/game_action_validity.cpp:119` | neutral |
+| 1 | `result` | `app/common/game_action_validity.cpp:53` | neutral |
+| 1 | `GameActionValiditySeparator` | `app/common/game_action_validity.cpp:63` | what it is |
+| 1 | `GameActionValidityNameStruct` | `app/common/game_action_validity.cpp:66` | what it is |
+| 1 | `GameActionValidityNames` | `app/common/game_action_validity.cpp:76` | what it is |
+| 1 | `list` | `app/common/game_action_validity.cpp:101` | neutral |
+| 1 | `found` | `app/common/game_action_validity.cpp:101` | neutral |
+| 1 | `it` | `app/common/game_action_validity.cpp:101` | neutral |
+| 1 | `i` | `app/common/game_action_validity.cpp:101` | neutral |
+| 1 | `entry` | `app/common/game_action_validity.cpp:101` | neutral |
+| 1 | `text` | `app/common/game_action_validity.cpp:120` | neutral |
+| 1 | `entry` | `app/common/game_action_validity.cpp:120` | neutral |
 | 1 | `value` | `app/common/game_action_validity.h:24` | neutral: parameter of Type_Name |
 | 1 | `value` | `app/common/game_action_validity.h:25` | neutral: parameter of String_To_Value |
 | 1 | `value` | `app/common/game_action_validity.h:26` | neutral: parameter of Value_To_String |
@@ -20670,6 +20670,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LoadingViewClass` | `app/client/sclient_views.h:653` | d24: class-from-file (D24) for loadingview.cpp |
 | 2 | `ctask` | `app/client/sclient_views.h:656` | the assert's |
 | 2 | `sclient` | `app/client/scriptedmovie.cpp:217` | builder: holds ClientInterface->Unknown_00()->As_Space_Client() |
+| 2 | `itor4` | `app/client/scriptedmovie.cpp:353` | builder: camera iterator tested at 0x800C3F and 0x800C77 |
 | 2 | `sclient` | `app/client/scriptedmovie.cpp:431` | builder: the space client (As_Space_Client) |
 | 2 | `znear` | `app/client/scriptedmovie.cpp:622` | builder: parameter of ScriptedMovieViewClass::Render_Orbitals |
 | 2 | `zfar` | `app/client/scriptedmovie.cpp:622` | builder: parameter of ScriptedMovieViewClass::Render_Orbitals |
@@ -20915,6 +20916,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SkillAbilityNamesDatabase::_AbilityIndex` | `app/client/skill_ability_names.cpp:25` | describes what it does |
 | 2 | `SkillAbilityNamesDatabase::_NumActivated` | `app/client/skill_ability_names.cpp:26` | describes what it does |
 | 2 | `Compare_Abilities` | `app/client/skill_ability_names.cpp:42` | describes what it does |
+| 2 | `line` | `app/client/skill_ability_names.cpp:246` | builder: the split line returned at 0x8158F2 |
 | 2 | `Name` | `app/client/skill_ability_names.h:43` | 0x6A6A80 writes it as the ability's name |
 | 2 | `Abilities` | `app/client/skill_ability_names.h:56` | builder: skill_render.cpp's FAIL_IF |
 | 2 | `NumActivatable` | `app/client/skill_ability_names.h:57` | builder: skill_render.cpp's FAIL_IF |
@@ -24612,13 +24614,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `First` | `app/common/galaxy_map.h:363` | what it does |
 | 2 | `Reset` | `app/common/galaxy_map.h:364` | what it does |
 | 2 | `Map` | `app/common/galaxy_map.h:366` | what it walks |
-| 2 | `other` | `app/common/game_action_validity.cpp:24` | builder |
-| 2 | `other` | `app/common/game_action_validity.cpp:24` | builder: parameter of other |
-| 2 | `b` | `app/common/game_action_validity.cpp:37` | builder |
-| 2 | `flag` | `app/common/game_action_validity.cpp:61` | what they hold |
-| 2 | `name` | `app/common/game_action_validity.cpp:61` | what they hold |
-| 2 | `Flag` | `app/common/game_action_validity.cpp:63` | what it holds |
-| 2 | `Name` | `app/common/game_action_validity.cpp:64` | what it holds |
+| 2 | `bits` | `app/common/game_action_validity.cpp:23` | builder: flag combination at 0x83CB8E and 0x83D3A0 |
+| 2 | `value` | `app/common/game_action_validity.cpp:23` | builder: parameter of bits |
+| 2 | `bits` | `app/common/game_action_validity.cpp:23` | builder: parameter of bits |
+| 2 | `other` | `app/common/game_action_validity.cpp:30` | builder |
+| 2 | `other` | `app/common/game_action_validity.cpp:30` | builder: parameter of other |
+| 2 | `flags` | `app/common/game_action_validity.cpp:38` | builder: the validity bits combined at 0x83CB8E |
+| 2 | `b` | `app/common/game_action_validity.cpp:45` | builder |
+| 2 | `flag` | `app/common/game_action_validity.cpp:69` | what they hold |
+| 2 | `name` | `app/common/game_action_validity.cpp:69` | what they hold |
+| 2 | `Flag` | `app/common/game_action_validity.cpp:71` | what it holds |
+| 2 | `Name` | `app/common/game_action_validity.cpp:72` | what it holds |
 | 2 | `GAME_ACTION_VALIDITY_OK` | `app/common/game_action_validity.h:11` | builder: 'ok' of 0xBF3390 |
 | 2 | `GAME_ACTION_VALIDITY_RANGE` | `app/common/game_action_validity.h:12` | builder: 'range' of 0xBF3390 |
 | 2 | `GAME_ACTION_VALIDITY_ENERGY` | `app/common/game_action_validity.h:13` | builder: 'energy' of 0xBF3390 |
@@ -30646,21 +30652,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:561` | builder: parameter of BandwidthAccountingClass::BandwidthStatsStruct::operator |
 | 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:567` | builder |
 | 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:567` | builder: parameter of other |
-| 2 | `Reset_Channel` | `app/wwudp/cordchannel.cpp:17` | builder: reset's body |
-| 2 | `c` | `app/wwudp/cordchannel.cpp:17` | builder: parameter of Reset_Channel |
-| 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: the node read and its position |
-| 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
-| 2 | `j` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
+| 2 | `p` | `app/wwudp/cordchannel.cpp:56` | builder: the node read and its position |
+| 2 | `p` | `app/wwudp/cordchannel.cpp:56` | builder: parameter of p |
+| 2 | `j` | `app/wwudp/cordchannel.cpp:56` | builder: parameter of p |
 | 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
 | 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
 | 2 | `start` | `app/wwudp/cordcon.cpp:274` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `part` | `app/wwudp/cordcon.cpp:550` | builder: bytes in this record |
 | 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
-| 2 | `incomplete` | `app/wwudp/cordcon.cpp:653` | builder: a fragmented message still missing a fragment |
-| 2 | `seq` | `app/wwudp/cordcon.cpp:749` | builder: the entry's sequence number |
-| 2 | `total` | `app/wwudp/cordcon.cpp:761` | builder: the blocks' payload bytes summed |
-| 2 | `seq` | `app/wwudp/cordcon.cpp:768` | builder: the block's sequence number |
-| 2 | `isfrag` | `app/wwudp/cordcon.cpp:784` | builder: the block is one fragment of a message (handlePacket's isfrag) |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:642` | builder: the sequence number compared at 0x851139 |
+| 2 | `incomplete` | `app/wwudp/cordcon.cpp:654` | builder: a fragmented message still missing a fragment |
+| 2 | `remaining` | `app/wwudp/cordcon.cpp:674` | builder: the count at 0x85137A |
+| 2 | `remaining` | `app/wwudp/cordcon.cpp:687` | builder: the count at 0x851242 |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:754` | builder: the entry's sequence number |
+| 2 | `total` | `app/wwudp/cordcon.cpp:766` | builder: the blocks' payload bytes summed |
+| 2 | `seq` | `app/wwudp/cordcon.cpp:773` | builder: the block's sequence number |
+| 2 | `isfrag` | `app/wwudp/cordcon.cpp:789` | builder: the block is one fragment of a message (handlePacket's isfrag) |
 | 2 | `CordCon::Cord_Put` | `app/wwudp/cordcon.cpp:967` | builder: placeholder, the writer of buildHeader 0x8551F0's quality byte |
 | 2 | `out` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
 | 2 | `value` | `app/wwudp/cordcon.cpp:967` | builder: parameter of CordCon::Cord_Put |
@@ -37257,7 +37264,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GalaxyMapPIPClass::Activate` | `app/client/galaxy_map_pip.cpp:108` |
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:30` |
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:35` |
-| probable | `GameActionValidity::~GameActionValidity` | `app/common/game_action_validity.cpp:51` |
+| probable | `GameActionValidity::~GameActionValidity` | `app/common/game_action_validity.cpp:59` |
 | probable | `Get_Avatar_Height` | `app/client/avatar.h:119` |
 | probable | `Get_Avatar_Object` | `app/client/sclient.h:120` |
 | probable | `Get_Body_Morph_Target` | `app/shared/avatar_desc.h:94` |
