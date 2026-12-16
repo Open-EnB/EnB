@@ -506,8 +506,8 @@ int Font32Bit::Char_Pixel_Width(char c) const
 // The static's guard and its atexit destructor (0x6BCCC0) as the client's
 Point2D Font32Bit::Print(char const *, ::Surface &, Rect const &, Point2D const &, ConvertClass const &, unsigned char const *) const
 {
-	static Point2D _point;
-	return(_point);
+	static Point2D _origin;  // NAME 2 builder: order-fit (bssorder: the client puts it before its guard, 2 variables; a weak tiebreak); was _point
+	return(_origin);
 }
 
 
