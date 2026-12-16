@@ -15,26 +15,33 @@
 
 // 0xB9D668: the talk animations' levels (the first one above the value; 5 past the last)
 static char Talk_Anim_Levels[5] = { 7, 15, 30, 45, 60 };	// NAME 3 agree qwen+sonnet; was Unknown_B9D668: neutral (D10)
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x78E330
+
 // 0x78E190: the path of fname in dir, unless fname already holds dir
 void Unknown_78E190(char *path, const char *dir, const char *fname, const char *ext)	// NAME 1: neutral (D10)
 {
 	const char *d = dir;
 	if (dir != NULL) {
 		char buffer[256];
-		if (dir[strlen(dir) - 1] != '\\') {
+		size_t len = strlen(dir);	// NAME 2 builder: directory length at 0x78E1BC
+		char last = dir[len - 1];	// NAME 2 builder: trailing character at 0x78E1BD
+		bool needs_sep = last != '\\';	// NAME 2 builder: the separator test at 0x78E1C2
+		if (needs_sep) {
 			strcpy(buffer, dir);
 			strcat(buffer, "\\");
 			d = buffer;
 		}
-		if (fname != NULL && strstr(fname, d) != NULL) {
-			_makepath(path, NULL, NULL, fname, ext);
-			return;
+		if (fname != NULL) {
+			const char *found = strstr(fname, d);	// NAME 2 builder: the match returned at 0x78E222
+			bool has_dir = found != NULL;	// NAME 2 builder: the test at 0x78E22A before omitting the directory
+			if (has_dir) {
+				_makepath(path, NULL, NULL, fname, ext);
+				return;
+			}
 		}
 	}
 	_makepath(path, NULL, dir, fname, ext);
 }
-#pragma auto_inline(on)
+
 
 // 0x78E2C0
 void Unknown_78E2C0(char *path, const char *fname)	// NAME 1: neutral (D10)
@@ -59,7 +66,7 @@ static int __cdecl Unknown_78E870(const void *a, const void *b)	// NAME 1: neutr
 }
 
 // 0x78E330
-// (0x78E190 out of line through auto_inline(off), its only caller; the index loop is the constructor's own, &Count in ecx, 0x78E6F1, where 0x78E8F0 indexes through the entry; Find_Entry called directly, 0x78E3EA; the counting loop's entry and the filling loop's section at function scope: their own slots, frame 0x2E4)
+// (The index loop is the constructor's own, &Count in ecx, 0x78E6F1, where 0x78E8F0 indexes through the entry; Find_Entry called directly, 0x78E3EA; the counting loop's entry and the filling loop's section at function scope: their own slots, frame 0x2E4)
 NLPLexiconClass::NLPLexiconClass(const char *filename)
 {
 	Initialized = false;
@@ -257,13 +264,6 @@ const char *NLPClass::Unknown_78ED30(const char *text, const char *end)
 	}
 	return(NULL);
 }
-
-
-
-
-
-
-
 
 
 
