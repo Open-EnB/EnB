@@ -2158,7 +2158,7 @@ USE_CR2_XCU_KNOWN = True
 # where its bytes fullmatch, unclaimed, inside the object's stretch (xcu_in_stretch), where a static of the same
 # object it references sits at the one address the object's own exact functions' DIR32 fields give (and none of its
 # statics elsewhere); then the `_$E` functions it reaches (its atexit stub) as xcu_position's walk. shiputils.obj's
-# `_MetalDatabase` initialiser 0x80E870 (CRT entry 722: the object's exact 0x80E8C0 reads the INI at 0xBE8D30), its
+# `_MetalRGBDatabase` initialiser 0x80E870 (CRT entry 722: the object's exact 0x80E8C0 reads the INI at 0xBE8D30), its
 # stub 0x80E8A0; ours emits the initialiser after 0x80F020 in object order, so xcu_position's window misses it.
 # USE_SI_XCU_LINKED: an object's `_$E` initialiser exact at a CRT table entry reaches its short atexit stub (the
 # walk above; xcu_position walks only the objects whose sub-run it places): g_assert.obj's $E6 0x4E9490 (entry
