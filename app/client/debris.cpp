@@ -249,7 +249,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 	float zfar;
 	camera->Get_Clip_Planes(znear, zfar);
 	float size = Size;
-	float min_dist = znear / cos(camera->Get_Horizontal_FOV() * 0.5f) + size;
+	float min_dist = znear / cos(camera->Get_Horizontal_FOV() * 0.5f) + size;	// NAME 2 builder: the near plane at the edge, plus a particle
 	if (MinDist < min_dist) {
 		MinDist = min_dist;
 		if (MaxDist <= min_dist) {

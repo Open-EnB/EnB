@@ -446,9 +446,9 @@ void MainViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	FAIL_IF(!znear) {return;}
 	FAIL_IF(!zfar) {return;}
-	float h = tan(Camera->Get_Horizontal_FOV() * 0.5f);
-	float v = tan(Camera->Get_Vertical_FOV() * 0.5f);
-	float scale = 1.0f / WWMath::Sqrt(v * v + h * h + 1.0f); *znear = scale * Orbitals->Get_Unknown50();
+	float half_width = tan(Camera->Get_Horizontal_FOV() * 0.5f);	// NAME 2 builder: the view plane's half width at distance 1
+	float half_height = tan(Camera->Get_Vertical_FOV() * 0.5f);	// NAME 2 builder: its half height
+	float scale = 1.0f / WWMath::Sqrt(half_height * half_height + half_width * half_width + 1.0f); *znear = scale * Orbitals->Get_Unknown50();	// NAME 2 builder: 1 / the corner ray's length
 	float far_value = Orbitals->Unknown54; *zfar = far_value;
 }
 

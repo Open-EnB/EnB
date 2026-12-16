@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5127 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5951 | 25 |
-| 2 | one namer's description of what it is or does | 15022 | 2915 |
+| 2 | one namer's description of what it is or does | 15032 | 2915 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15960 | 4088 |
 
 ## For review (score 3 and below)
@@ -17400,6 +17400,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x` | `app/client/ctrngadg.h:29` | builder: parameter of Action |
 | 2 | `y` | `app/client/ctrngadg.h:29` | builder: parameter of Action |
 | 2 | `Is_Over` | `app/client/ctrngadg.h:30` | d24: override of the NAME 5 virtual |
+| 2 | `min_dist` | `app/client/debris.cpp:252` | builder: the near plane at the edge, plus a particle |
 | 2 | `corner_offsets` | `app/client/debris.cpp:295` | builder; was offsets: order-fit (bssorder: the client puts its guard 0xBE66F0 first, then it, then the identity matrix; 3 variables; a weak tiebreak) |
 | 2 | `_identity` | `app/client/debris.cpp:601` | builder; was identity: order-fit (bssorder: after the guard and corner_offsets in the client; 3 variables; a weak tiebreak) |
 | 2 | `debris.h` | `app/client/debris.h:16` | d24: the header of debris.cpp |
@@ -18539,6 +18540,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `aux` | `app/client/galaxy_map_pip.cpp:412` | builder: the space client's AuxData |
 | 2 | `sector` | `app/client/galaxy_map_pip.cpp:414` | builder |
 | 2 | `v` | `app/client/galaxy_map_pip.cpp:419` | builder: the home bounds |
+| 2 | `hfov` | `app/client/galaxy_map_pip.cpp:434` | builder |
+| 2 | `vfov` | `app/client/galaxy_map_pip.cpp:435` | builder |
+| 2 | `fov` | `app/client/galaxy_map_pip.cpp:436` | builder: the narrower one |
 | 2 | `galaxy_map_pip.h` | `app/client/galaxy_map_pip.h:16` | d24: header name assumed from the client's galaxy_map_pip.cpp |
 | 2 | `modified` | `app/client/galaxy_map_pip.h:53` | builder: parameter of Unknown_1C |
 | 2 | `modified` | `app/client/galaxy_map_pip.h:54` | builder: parameter of Unknown_20 |
@@ -19651,6 +19655,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `BackdropNear` | `app/client/mainview.cpp:412` | builder; was Unknown114Far / Unknown114Near: the +0x114 backdrop scene's clip planes (0xAECF3C / 0xAECF40) |
 | 2 | `BridgeFar` | `app/client/mainview.cpp:413` | builder: the bridge scene's clip planes (0xAECF44 / 0xAECF48) |
 | 2 | `BridgeNear` | `app/client/mainview.cpp:413` | builder: the bridge scene's clip planes (0xAECF44 / 0xAECF48) |
+| 2 | `half_width` | `app/client/mainview.cpp:449` | builder: the view plane's half width at distance 1 |
+| 2 | `half_height` | `app/client/mainview.cpp:450` | builder: its half height |
+| 2 | `scale` | `app/client/mainview.cpp:451` | builder: 1 / the corner ray's length |
 | 2 | `Uses_Space_Backdrop` | `app/client/mainview.cpp:487` | builder; was Unknown_50D060_Helper: what it tests (space mode, or planet mode with the swapped backdrop) |
 | 2 | `client` | `app/client/mainview.cpp:487` | builder: parameter of Uses_Space_Backdrop |
 | 2 | `sclient` | `app/client/mainview.cpp:552` | builder: the space client (As_Space_Client) |
@@ -20666,6 +20673,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/scriptedmovie.cpp:431` | builder: the space client (As_Space_Client) |
 | 2 | `znear` | `app/client/scriptedmovie.cpp:622` | builder: parameter of ScriptedMovieViewClass::Render_Orbitals |
 | 2 | `zfar` | `app/client/scriptedmovie.cpp:622` | builder: parameter of ScriptedMovieViewClass::Render_Orbitals |
+| 2 | `half_width` | `app/client/scriptedmovie.cpp:704` | builder: the view plane's half width at distance 1 |
+| 2 | `half_height` | `app/client/scriptedmovie.cpp:705` | builder: its half height |
+| 2 | `scale` | `app/client/scriptedmovie.cpp:706` | builder: 1 / the corner ray's length |
 | 2 | `time` | `app/client/scriptedmovie.cpp:830` | builder: parameter of ScriptedMovieViewClass::Update_Ambient_Light |
 | 2 | `time` | `app/client/scriptedmovie.cpp:853` | builder: parameter of ScriptedMovieViewClass::Update_Fog |
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: the sky box's model |

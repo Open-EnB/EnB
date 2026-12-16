@@ -701,9 +701,9 @@ void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	G_ASSERT(ScriptedCamera);
 	G_ASSERT(OrbitalManager);
-	float h = tan(ScriptedCamera->Get_Horizontal_FOV() * 0.5f);
-	float v = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);
-	float scale = 1.0f / WWMath::Sqrt(v * v + h * h + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();
+	float half_width = tan(ScriptedCamera->Get_Horizontal_FOV() * 0.5f);	// NAME 2 builder: the view plane's half width at distance 1
+	float half_height = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);	// NAME 2 builder: its half height
+	float scale = 1.0f / WWMath::Sqrt(half_height * half_height + half_width * half_width + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();	// NAME 2 builder: 1 / the corner ray's length
 	float far_value = OrbitalManager->Unknown54; *zfar = far_value;
 }
 
