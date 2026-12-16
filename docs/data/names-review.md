@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5127 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5129 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5951 | 25 |
-| 2 | one namer's description of what it is or does | 15032 | 2915 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15960 | 4088 |
+| 2 | one namer's description of what it is or does | 15119 | 2913 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15959 | 4085 |
 
 ## For review (score 3 and below)
 
@@ -3706,11 +3706,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `effects2` | `app/client/item/client_item_property_builder.cpp:819` | neutral |
 | 1 | `delta2` | `app/client/item/client_item_property_builder.cpp:819` | neutral |
 | 1 | `Unknown_528460` | `app/client/item/client_item_property_builder.cpp:824` | untagged neutral name |
-| 1 | `count` | `app/client/item/client_item_property_builder.cpp:835` | neutral |
-| 1 | `it` | `app/client/item/client_item_property_builder.cpp:836` | neutral |
-| 1 | `special` | `app/client/item/client_item_property_builder.cpp:836` | neutral |
-| 1 | `flags` | `app/client/item/client_item_property_builder.cpp:845` | neutral |
-| 1 | `special` | `app/client/item/client_item_property_builder.cpp:845` | neutral |
+| 1 | `flags` | `app/client/item/client_item_property_builder.cpp:847` | neutral |
+| 1 | `special` | `app/client/item/client_item_property_builder.cpp:847` | neutral |
 | 1 | `client_item_property_builder.h` | `app/client/item/client_item_property_builder.h:4` | header name assumed from the client's client_item_property_builder.cpp |
 | 1 | `ItemFlagsStruct` | `app/client/item/client_item_property_builder.h:43` | neutral (D10) |
 | 1 | `Unknown5` | `app/client/item/client_item_property_builder.h:50` | neutral |
@@ -14569,7 +14566,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, auxdata.cpp's stem and the clock it declares |
 | 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:20` | neutral: a description in unknown_4be9d0.h, no client name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:69` | untagged neutral name |
-| 1 | `i` | `app/shared/avatar_desc.cpp:199` | neutral: a loop index |
 | 1 | `Unknown_PacketDataClass` | `app/shared/avatar_desc.h:70` | untagged neutral name |
 | 1 | `convert` | `app/shared/avatar_desc.h:92` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:109` | untagged neutral name |
@@ -15699,6 +15695,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `value` | `app/shared/strconv_lib.h:60` | neutral: parameter of Value_To_String |
 | 1 | `value` | `app/shared/strconv_lib.h:61` | neutral: parameter of String_To_Value |
 | 1 | `string_value.h` | `app/shared/string_value.h:11` | neutral, what it declares (D10) |
+| 1 | `it` | `app/shared/symbol_substitution.cpp:23` | neutral: map iterators |
+| 1 | `last` | `app/shared/symbol_substitution.cpp:23` | neutral: map iterators |
+| 1 | `index` | `app/shared/symbol_substitution.cpp:74` | neutral: a string position |
 | 1 | `value` | `app/shared/symbol_substitution.cpp:119` | neutral |
 | 1 | `Unknown_BE39F4` | `app/shared/timer_manager.cpp:6` | neutral (D10) |
 | 1 | `Unknown_4A0F90` | `app/shared/timer_manager.cpp:79` | neutral (D10) |
@@ -16107,7 +16106,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SoundLibrary::Find` | `app/audio/soundlib.cpp:469` | builder |
 | 2 | `name` | `app/audio/soundlib.cpp:469` | builder: parameter of SoundLibrary::Find |
 | 2 | `it` | `app/audio/soundlib.cpp:475` | builder |
-| 2 | `def` | `app/audio/soundlib.cpp:484` | builder |
+| 2 | `def` | `app/audio/soundlib.cpp:483` | builder |
+| 2 | `request` | `app/audio/soundlib.cpp:484` | builder: the sound name and playback mode for dispatch |
 | 2 | `def` | `app/audio/soundlib.cpp:501` | builder |
 | 2 | `SoundLibrary::Play_Dialog` | `app/audio/soundlib.cpp:519` | builder |
 | 2 | `def` | `app/audio/soundlib.cpp:519` | builder: parameter of SoundLibrary::Play_Dialog |
@@ -19553,10 +19553,45 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tech_level` | `app/client/item/client_item_property_builder.cpp:37` | builder: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them |
 | 2 | `subcategory` | `app/client/item/client_item_property_builder.cpp:39` | builder: the fields they read; was id, type |
 | 2 | `tech_level` | `app/client/item/client_item_property_builder.cpp:39` | builder: the fields they read; was id, type |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:176` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:182` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:190` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:211` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:233` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:250` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:267` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:301` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:324` | builder: Route argument |
 | 2 | `tech_level` | `app/client/item/client_item_property_builder.cpp:330` | builder: the field it reads; was unknown |
 | 2 | `property` | `app/client/item/client_item_property_builder.cpp:332` | builder |
-| 2 | `race_restrictions` | `app/client/item/client_item_property_builder.cpp:413` | builder; was unknown |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:347` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:363` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:385` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:408` | builder: Route argument |
+| 2 | `race_restrictions` | `app/client/item/client_item_property_builder.cpp:413` | builder: the two race fields below |
+| 2 | `race` | `app/client/item/client_item_property_builder.cpp:413` | builder: the two race fields below |
+| 2 | `requirement` | `app/client/item/client_item_property_builder.cpp:416` | builder: the two inputs to the race requirement |
 | 2 | `property` | `app/client/item/client_item_property_builder.cpp:418` | builder |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:436` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:453` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:470` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:487` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:534` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:557` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:580` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:597` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:606` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:641` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:668` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:681` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:703` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:726` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:745` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:780` | builder: Route argument |
+| 2 | `property` | `app/client/item/client_item_property_builder.cpp:803` | builder: Route argument |
+| 2 | `items` | `app/client/item/client_item_property_builder.cpp:837` | builder: the effects being routed |
+| 2 | `it` | `app/client/item/client_item_property_builder.cpp:838` | builder: base points to the current effect |
+| 2 | `special` | `app/client/item/client_item_property_builder.cpp:839` | builder: special property for this effect |
 | 2 | `NotTradable` | `app/client/item/client_item_property_builder.h:45` | its label |
 | 2 | `Temporary` | `app/client/item/client_item_property_builder.h:46` | its label |
 | 2 | `Unique` | `app/client/item/client_item_property_builder.h:47` | its label |
@@ -22402,6 +22437,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CloseButton` | `app/client/ui_item_examination.h:45` | builder: the assert's |
 | 2 | `ui_item_examination_attributes.h` | `app/client/ui_item_examination_attributes.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_ATTRIBUTES' (interim, D137) |
 | 2 | `UIItemExaminationAttributeClass` | `app/client/ui_item_examination_attributes.h:31` | from 'ATTRIBUTE00_IEI00', as ItemOptionObject |
+| 2 | `flags` | `app/client/ui_item_examination_description.cpp:7` | builder: fill both axes, then add the text alignment |
 | 2 | `icon_size` | `app/client/ui_item_examination_options.cpp:65` | builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak) |
 | 2 | `ui_item_examination_options.h` | `app/client/ui_item_examination_options.h:16` | d24: header name assumed from the client's ui_item_examination_options.cpp |
 | 2 | `event` | `app/client/ui_item_examination_options.h:57` | builder: the FAIL_IF's |
@@ -27470,6 +27506,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `active` | `app/shared/active_iterators.h:66` | builder |
 | 2 | `Invalidate` | `app/shared/active_iterators.h:75` | builder |
 | 2 | `active` | `app/shared/active_iterators.h:77` | builder |
+| 2 | `old_value` | `app/shared/attrib_dir.cpp:512` | builder: as in Update_Value and Compute_Value |
+| 2 | `value` | `app/shared/attrib_dir.cpp:512` | builder: as in Update_Value and Compute_Value |
+| 2 | `adjustment` | `app/shared/attrib_dir.cpp:512` | builder: as in Update_Value and Compute_Value |
+| 2 | `bound` | `app/shared/attrib_dir.cpp:517` | builder: the selected upper bound |
 | 2 | `Get_Clamped_Base` | `app/shared/attrib_dir.cpp:640` | builder |
 | 2 | `info` | `app/shared/attrib_dir.cpp:640` | builder: parameter of Get_Clamped_Base |
 | 2 | `base` | `app/shared/attrib_dir.cpp:642` | builder: attribute base after lower bound |
@@ -27982,6 +28022,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:566` | builder |
 | 2 | `parent` | `app/shared/auxdata/encode.cpp:588` | builder |
 | 2 | `bit` | `app/shared/auxdata/encode.cpp:588` | builder |
+| 2 | `parent_index` | `app/shared/auxdata/encode.cpp:590` | builder: parent record index |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:731` | builder |
 | 2 | `encode.h` | `app/shared/auxdata/encode.h:19` | encode.cpp is the client's; header name assumed (D57) |
 | 2 | `DeltaListClass` | `app/shared/auxdata/encode.h:35` | describes what it does |
@@ -28205,9 +28246,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `length` | `app/shared/avatar_desc.cpp:24` | builder |
 | 2 | `for` | `app/shared/avatar_desc.cpp:25` | builder |
 | 2 | `result` | `app/shared/avatar_desc.cpp:33` | builder |
-| 2 | `object` | `app/shared/avatar_desc.cpp:319` | builder: parameter of AvatarDescriptionClass::Add_Pairs |
-| 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:432` | what it holds |
-| 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:433` | what it holds |
+| 2 | `weights` | `app/shared/avatar_desc.cpp:200` | builder: count remaining and next weight to read |
+| 2 | `object` | `app/shared/avatar_desc.cpp:323` | builder: parameter of AvatarDescriptionClass::Add_Pairs |
+| 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:436` | what it holds |
+| 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:437` | what it holds |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:796` | builder: parameter of AvatarDescriptionClass::Get_Body_Morph_Target |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:820` | builder: parameter of AvatarDescriptionClass::Get_Head_Morph_Target |
 | 2 | `avatar_desc.h` | `app/shared/avatar_desc.h:18` | d24: header name assumed from the client's avatar_desc.cpp |
@@ -28320,6 +28362,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Chat_Filter_Word_Less` | `app/shared/chat_filter.cpp:8` | the longer first, then by text |
 | 2 | `ChatFilter::Filter` | `app/shared/chat_filter.cpp:11` | builder |
 | 2 | `text` | `app/shared/chat_filter.cpp:11` | builder: parameter of ChatFilter::Filter |
+| 2 | `found` | `app/shared/chat_filter.cpp:156` | builder: the node at the matching key |
+| 2 | `entry` | `app/shared/chat_filter.cpp:177` | builder: the key and its new node |
 | 2 | `Filter` | `app/shared/chat_filter.h:24` | calls slot 1 |
 | 2 | `ChatFilterSymbolsClass` | `app/shared/chat_filter.h:28` | what it holds |
 | 2 | `Next` | `app/shared/chat_filter.h:36` | the next symbol handed out |
@@ -28743,6 +28787,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `KVArrayAccessorClass::Set` | `app/shared/kv_acc_array.h:55` | builder: as declared |
 | 2 | `value` | `app/shared/kv_acc_array.h:55` | builder: parameter of KVArrayAccessorClass::Set |
 | 2 | `item` | `app/shared/kv_acc_array.h:68` | builder: the converted token |
+| 2 | `i` | `app/shared/kv_acc_array.h:88` | builder: the array index |
+| 2 | `sep` | `app/shared/kv_acc_array.h:94` | builder: the byte copied before growing Text |
+| 2 | `progress` | `app/shared/kv_acc_array.h:97` | builder: next index and array length after the append |
 | 2 | `KVBufferAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:11` | builder |
 | 2 | `KVNewStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:27` | builder |
 | 2 | `KVDupStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:40` | builder |
@@ -29328,6 +29375,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `track` | `app/shared/projscen.cpp:316` | builder |
 | 2 | `receiver` | `app/shared/projscen.cpp:326` | builder |
 | 2 | `camera` | `app/shared/projscen.cpp:352` | builder: parameter of ProjectionSceneClass::Apply_Projectors |
+| 2 | `obj` | `app/shared/projscen.cpp:359` | builder: collected cullable |
+| 2 | `receiver` | `app/shared/projscen.cpp:361` | builder: +0x2C at 0x495A13 |
+| 2 | `obj` | `app/shared/projscen.cpp:374` | builder: collected cullable |
+| 2 | `receiver` | `app/shared/projscen.cpp:376` | builder: +0x2C at 0x495AAC |
 | 2 | `ReceiverAABTreeCullSystemClass` | `app/shared/projscen.h:25` | proj_man.h typedef |
 | 2 | `ReceiverGridCullSystemClass` | `app/shared/projscen.h:26` | proj_man.h typedef |
 | 2 | `camera` | `app/shared/projscen.h:38` | builder: parameter of Apply_Projectors |
@@ -29343,17 +29394,48 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mask` | `app/shared/px.cpp:222` | builder: parameter of PxBox::Set_Interest |
 | 2 | `Overlap` | `app/shared/px.cpp:267` | what it tests |
 | 2 | `Overlap` | `app/shared/px.cpp:597` | Overlap(a, b) over corners |
-| 2 | `Move` | `app/shared/px.cpp:607` | unlinks e on axis i and links it before next |
-| 2 | `box` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
-| 2 | `other` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
-| 2 | `box_wants` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
-| 2 | `other_wants` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
-| 2 | `PxBoxAccess::Exit` | `app/shared/px.cpp:623` | builder: the On_Exit pair |
-| 2 | `box` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
-| 2 | `other` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
-| 2 | `box_wants` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
-| 2 | `other_wants` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
-| 2 | `Notify_Once` | `app/shared/px.cpp:631` | what it does (the five lower_bound + insert sites) |
+| 2 | `overlaps` | `app/shared/px.cpp:600` | builder: the intervals intersect on this axis |
+| 2 | `before` | `app/shared/px.cpp:601` | builder: the second interval ends before the first |
+| 2 | `after` | `app/shared/px.cpp:605` | builder: the second interval starts after the first |
+| 2 | `Move` | `app/shared/px.cpp:621` | builder: relink the moving end before next and set its coordinate |
+| 2 | `Move` | `app/shared/px.cpp:621` | builder: parameter of Move |
+| 2 | `corner` | `app/shared/px.cpp:621` | builder: parameter of Move |
+| 2 | `next` | `app/shared/px.cpp:621` | builder: parameter of Move |
+| 2 | `i` | `app/shared/px.cpp:621` | builder: parameter of Move |
+| 2 | `value` | `app/shared/px.cpp:621` | builder: parameter of Move |
+| 2 | `e` | `app/shared/px.cpp:623` | builder: the end being unlinked |
+| 2 | `box` | `app/shared/px.cpp:633` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `other` | `app/shared/px.cpp:633` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `box_wants` | `app/shared/px.cpp:633` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `other_wants` | `app/shared/px.cpp:633` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `PxBoxAccess::Exit` | `app/shared/px.cpp:645` | builder: the On_Exit pair |
+| 2 | `box` | `app/shared/px.cpp:645` | builder: parameter of PxBoxAccess::Exit |
+| 2 | `other` | `app/shared/px.cpp:645` | builder: parameter of PxBoxAccess::Exit |
+| 2 | `box_wants` | `app/shared/px.cpp:645` | builder: parameter of PxBoxAccess::Exit |
+| 2 | `other_wants` | `app/shared/px.cpp:645` | builder: parameter of PxBoxAccess::Exit |
+| 2 | `Notify_Once` | `app/shared/px.cpp:659` | what it does (the five lower_bound + insert sites) |
+| 2 | `first` | `app/shared/px.cpp:661` | builder: start of the sorted range |
+| 2 | `it` | `app/shared/px.cpp:662` | builder: first position at which b can appear |
+| 2 | `insert` | `app/shared/px.cpp:663` | builder: not yet reported |
+| 2 | `last` | `app/shared/px.cpp:664` | builder: the end tested after lower_bound |
+| 2 | `neighbor` | `app/shared/px.cpp:694` | builder: the adjacent end for the crossing test |
+| 2 | `other` | `app/shared/px.cpp:698` | builder: owner of the crossed end |
+| 2 | `other_wants` | `app/shared/px.cpp:699` | builder: its mask test |
+| 2 | `box_wants` | `app/shared/px.cpp:700` | builder: moving box mask test |
+| 2 | `neighbor` | `app/shared/px.cpp:708` | builder: the adjacent end for the crossing test |
+| 2 | `value` | `app/shared/px.cpp:710` | builder: position held during the walk |
+| 2 | `other` | `app/shared/px.cpp:713` | builder: owner of the crossed end |
+| 2 | `other_wants` | `app/shared/px.cpp:714` | builder: its mask test |
+| 2 | `box_wants` | `app/shared/px.cpp:715` | builder: moving box mask test |
+| 2 | `neighbor` | `app/shared/px.cpp:724` | builder: the adjacent end for the crossing test |
+| 2 | `value` | `app/shared/px.cpp:728` | builder: position held during the walk |
+| 2 | `other` | `app/shared/px.cpp:731` | builder: owner of the crossed end |
+| 2 | `other_wants` | `app/shared/px.cpp:732` | builder: its mask test |
+| 2 | `box_wants` | `app/shared/px.cpp:733` | builder: moving box mask test |
+| 2 | `neighbor` | `app/shared/px.cpp:740` | builder: the adjacent end for the crossing test |
+| 2 | `other` | `app/shared/px.cpp:746` | builder: owner of the crossed end |
+| 2 | `other_wants` | `app/shared/px.cpp:747` | builder: its mask test |
+| 2 | `box_wants` | `app/shared/px.cpp:748` | builder: moving box mask test |
 | 2 | `px.h` | `app/shared/px.h:14` | provisional header name (px.cpp's) |
 | 2 | `PxEnd` | `app/shared/px.h:25` | a box's low or high end in the sorted lists |
 | 2 | `LOW` | `app/shared/px.h:29` | builder: as above |
@@ -29377,7 +29459,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Test_Mask` | `app/shared/px.h:61` | builder: as above |
 | 2 | `Set_Corners` | `app/shared/px.h:62` | builder: PxList::Set_Corners |
 | 2 | `Get_Owner` | `app/shared/px.h:64` | builder: the member |
-| 2 | `Wants` | `app/shared/px.h:65` | the filter every notification tests |
+| 2 | `Wants` | `app/shared/px.h:65` | builder: the mask test at both ends of the notification |
+| 2 | `Wants` | `app/shared/px.h:65` | builder: parameter of Wants |
+| 2 | `b` | `app/shared/px.h:65` | builder: parameter of Wants |
 | 2 | `Owner` | `app/shared/px.h:68` | the constructor's argument |
 | 2 | `High` | `app/shared/px.h:69` | 'new_high' |
 | 2 | `Low` | `app/shared/px.h:70` | 'new_low' |
@@ -30253,10 +30337,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get` | `app/shared/string_value.h:20` | describes what it does |
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `name` | `app/shared/symbol_substitution.cpp:21` | builder: parameter of SymbolTableClass::Get_Value |
-| 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | builder: describes what it does (not in the client: a one-line layer, D272) |
-| 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | builder: parameter of Erase_Char |
-| 2 | `s` | `app/shared/symbol_substitution.cpp:98` | builder: parameter of Erase_Char |
-| 2 | `it` | `app/shared/symbol_substitution.cpp:98` | builder: parameter of Erase_Char |
+| 2 | `result` | `app/shared/symbol_substitution.cpp:25` | builder: the value or the empty string returned |
+| 2 | `escape` | `app/shared/symbol_substitution.cpp:72` | builder: the two characters tested by both searches |
+| 2 | `marker` | `app/shared/symbol_substitution.cpp:72` | builder: the two characters tested by both searches |
+| 2 | `escaped` | `app/shared/symbol_substitution.cpp:76` | builder: the marker follows a backslash |
+| 2 | `prefix` | `app/shared/symbol_substitution.cpp:83` | builder: the character before the marker |
+| 2 | `next` | `app/shared/symbol_substitution.cpp:85` | builder: the next search starts past the escaped marker |
 | 2 | `symbol_substitution.h` | `app/shared/symbol_substitution.h:18` | d24: header name assumed from the client's symbol_substitution.cpp |
 | 2 | `Add_Symbol` | `app/shared/symbol_substitution.h:30` | describes what it does |
 | 2 | `name` | `app/shared/symbol_substitution.h:31` | builder: parameter of Get_Value |
@@ -36198,8 +36284,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:74` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Clear_Sent` | `app/shared/auxdata/unknown_changes.h:75` | agree qwen+sonnet; was Set_Unsent: describes what it does |
 | 3 | `Entries` | `app/shared/auxdata/unknown_changes.h:85` | agree qwen+sonnet: describes what it does |
-| 3 | `GenderNames` | `app/shared/avatar_desc.cpp:431` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
-| 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:434` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
+| 3 | `GenderNames` | `app/shared/avatar_desc.cpp:435` | agree qwen+sonnet; was AvatarGenderNames: what it holds |
+| 3 | `AvatarSpecialNames` | `app/shared/avatar_desc.cpp:438` | agree qwen+sonnet; was AvatarOtherNames: what it holds |
 | 3 | `profession` | `app/shared/avatar_desc.h:75` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
 | 3 | `gender` | `app/shared/avatar_desc.h:75` | agree qwen+sonnet; was unknown, unknown2: neutral (D10) |
 | 3 | `Is_Valid` | `app/shared/avatar_desc.h:87` | agree qwen+sonnet: what it does |
@@ -36589,8 +36675,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Delete_Dynamic_Culling_System` | `app/shared/projscen.h:48` | agree qwen+sonnet: what it does |
 | 3 | `ProjectionManager` | `app/shared/projscen.h:50` | agree qwen+sonnet; was ProjectorManager: what it holds |
 | 3 | `ProjectionDef` | `app/shared/projscen.h:51` | agree qwen+sonnet: as ProjectionSourceClass's |
-| 3 | `PxBoxAccess::Enter` | `app/shared/px.cpp:617` | agree qwen+sonnet: the On_Enter pair |
-| 3 | `NotifiedList` | `app/shared/px.cpp:629` | agree qwen+sonnet; was PxBoxVector: the boxes a corner change has already reported; the wrapper's name too (notes) |
+| 3 | `PxBoxAccess::Enter` | `app/shared/px.cpp:633` | agree qwen+sonnet: the On_Enter pair |
+| 3 | `NotifiedList` | `app/shared/px.cpp:657` | agree qwen+sonnet; was PxBoxVector: the boxes a corner change has already reported; the wrapper's name too (notes) |
 | 3 | `PxCallback` | `app/shared/px.h:19` | agree qwen+sonnet |
 | 3 | `EndType` | `app/shared/px.h:28` | agree qwen+sonnet: PxList's dump prints "LOW" / "HIGH" for it |
 | 3 | `Set_Test` | `app/shared/px.h:59` | agree qwen+sonnet: the dump's "Test" |
@@ -36829,7 +36915,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Layers` | `app/shared/stars.h:65` | agree qwen+sonnet |
 | 3 | `PointGroup` | `app/shared/stars.h:85` | agree qwen+sonnet |
 | 3 | `Clone` | `app/shared/string_value.h:22` | agree qwen+sonnet: describes what it does |
-| 3 | `Find_Unescaped_Dollar` | `app/shared/symbol_substitution.cpp:91` | agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches) |
+| 3 | `Find_Unescaped_Dollar` | `app/shared/symbol_substitution.cpp:70` | agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches) |
 | 3 | `Symbols` | `app/shared/symbol_substitution.h:35` | agree qwen+sonnet: describes what it holds |
 | 3 | `Substitute_Symbols` | `app/shared/symbol_substitution.h:38` | agree qwen+sonnet: describes what it does |
 | 3 | `TimeStringFormatClass` | `app/shared/time_string_format.h:11` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file time_string_format.cpp (D37) |
@@ -36969,8 +37055,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 439 |
-| kind not stated (old form) | 204 |
+| assert | 440 |
+| kind not stated (old form) | 205 |
 | rtti | 6 |
 | string | 333 |
 | thunk | 37 |
@@ -37148,7 +37234,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `AuxDataName::Match` | `app/shared/auxdata/name.cpp:88` |
 | probable | `AvatarClass` | `app/client/avatar.h:100` |
 | probable | `AvatarClass::Get_Avatar_Height` | `app/client/avatar.cpp:358` |
-| probable | `AvatarDescriptionClass::Add_Pairs` | `app/shared/avatar_desc.cpp:319` |
+| probable | `AvatarDescriptionClass::Add_Pairs` | `app/shared/avatar_desc.cpp:323` |
 | probable | `AvatarDescriptionClass::Get_Body_Morph_Target` | `app/shared/avatar_desc.cpp:796` |
 | probable | `AvatarDescriptionClass::Get_Head_Morph_Target` | `app/shared/avatar_desc.cpp:820` |
 | probable | `AvatarSelectionInterface` | `app/client/ui_avsel.h:64` |

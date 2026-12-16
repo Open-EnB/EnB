@@ -353,30 +353,33 @@ void ProjectionSceneClass::Apply_Projectors(CameraClass & camera)  // NAME 5 thu
 {
 	if (ProjectionManager == NULL) return;
 	ProjectorReceiverListClass dynamic_receivers;
-	dynamic_receivers.Is_Empty();	// device (D302): dead-read, holds 0x495990 0x494E10 0x494E50 (the client calls this list's constructor out of line)
 	if (DynamicCullingSystem != NULL) {
 		DynamicCullingSystem->Reset_Collection();
 		DynamicCullingSystem->Collect_Objects(camera.Get_Frustum());
-		for (ProjectorReceiverCullClass * obj = DynamicCullingSystem->Get_First_Collected_Object();
-			obj != NULL;
-			obj = DynamicCullingSystem->Get_Next_Collected_Object(obj)) {
-			ProjectionTargetClass * receiver = obj->Receiver;
-			if (receiver != NULL) {
-				dynamic_receivers.Add(receiver);
+		ProjectorReceiverCullClass * obj = DynamicCullingSystem->Get_First_Collected_Object();	// NAME 2 builder [obj]: collected cullable
+		while (obj != NULL) {
+			ProjectionTargetClass * receiver = obj->Receiver;	// NAME 2 builder [receiver]: +0x2C at 0x495A13
+			if (receiver == NULL) {
+				obj = DynamicCullingSystem->Get_Next_Collected_Object(obj);
+				continue;
 			}
+			dynamic_receivers.Add(receiver);
+			obj = DynamicCullingSystem->Get_Next_Collected_Object(obj);
 		}
 	}
 	ProjectorReceiverListClass static_receivers;
 	if (StaticCullingSystem != NULL) {
 		StaticCullingSystem->Reset_Collection();
 		StaticCullingSystem->Collect_Objects(camera.Get_Frustum());
-		for (ProjectorReceiverCullClass * obj = StaticCullingSystem->Get_First_Collected_Object();
-			obj != NULL;
-			obj = StaticCullingSystem->Get_Next_Collected_Object(obj)) {
-			ProjectionTargetClass * receiver = obj->Receiver;
-			if (receiver != NULL) {
-				static_receivers.Add(receiver);
+		ProjectorReceiverCullClass * obj = StaticCullingSystem->Get_First_Collected_Object();	// NAME 2 builder [obj]: collected cullable
+		while (obj != NULL) {
+			ProjectionTargetClass * receiver = obj->Receiver;	// NAME 2 builder [receiver]: +0x2C at 0x495AAC
+			if (receiver == NULL) {
+				obj = StaticCullingSystem->Get_Next_Collected_Object(obj);
+				continue;
 			}
+			static_receivers.Add(receiver);
+			obj = StaticCullingSystem->Get_Next_Collected_Object(obj);
 		}
 	}
 	ProjectionManager->Apply_Projectors(camera, dynamic_receivers, static_receivers, StaticCullingSystem, DynamicCullingSystem);

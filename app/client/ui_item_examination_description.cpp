@@ -1,12 +1,11 @@
 #include "ui_item_examination_description.h"
 
-// (the dead Text.Peek() on the assignment's left spends the inline budget: with the named Vector2 local, the client's
-// frame, the string's _Eos called and its destructor inline; D272, attempts.csv 0x534CA0)
 UIItemExaminationDescriptionClass::UIItemExaminationDescriptionClass() :
 	BackgroundDynamicWindow("ITEM_EXAMINATION_DESCRIPTION", 0x16)
 {
 	Vector2 size(150.0f, 60.0f);
-	(Text.Peek(), Text) = DynamicWindowMultiLineTextClass::Create("DETAILS00_IEI00", size, 0x56);	// device (D302): dead-read, holds 0x534CA0 (DV3 2026-12-09: without it residue 21; Set_Contents through an explicit RefCountPtr 21, Create_Peek 21)
+	unsigned int flags = 0x06;  // NAME 2 builder [flags]: fill both axes, then add the text alignment
+	Text = DynamicWindowMultiLineTextClass::Create("DETAILS00_IEI00", size, Or_Flags(flags, 0x50));
 	Set_Contents(Text);
 }
 
