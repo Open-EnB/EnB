@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5124 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5954 | 25 |
-| 2 | one namer's description of what it is or does | 14995 | 2916 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15970 | 4096 |
+| 2 | one namer's description of what it is or does | 14999 | 2915 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15965 | 4092 |
 
 ## For review (score 3 and below)
 
@@ -4050,8 +4050,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ms` | `app/client/meshsnd.h:64` | neutral: parameter of Update |
 | 1 | `Started` | `app/client/meshsnd.h:67` | what sets it |
 | 1 | `Sounds` | `app/client/meshsnd.h:68` | what it holds |
-| 1 | `Unknown_BE7C70` | `app/client/mousetbl.cpp:25` | neutral (D10) |
-| 1 | `Unknown_BE7CD4` | `app/client/mousetbl.cpp:26` | neutral (D10) |
 | 1 | `Unknown_7228C0` | `app/client/mousetbl.cpp:90` | untagged neutral name |
 | 1 | `Unknown_723150` | `app/client/mousetbl.cpp:123` | untagged neutral name |
 | 1 | `name` | `app/client/mousetbl.h:17` | what it does with them |
@@ -4060,7 +4058,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `robj` | `app/client/mousetbl.h:18` | as above |
 | 1 | `hot_x` | `app/client/mousetbl.h:18` | as above |
 | 1 | `hot_y` | `app/client/mousetbl.h:18` | as above |
-| 1 | `Unknown_BE7C70` | `app/client/mousetbl.h:26` | neutral (D10) |
 | 1 | `Unknown_7228C0` | `app/client/mousetbl.h:28` | neutral (D10) |
 | 1 | `Unknown_723150` | `app/client/mousetbl.h:29` | neutral (D10) |
 | 1 | `Unknown_7EE690` | `app/client/mv3dsnd.cpp:180` | untagged neutral name |
@@ -6158,7 +6155,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/smouse.cpp:45` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/smouse.cpp:48` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/smouse.cpp:49` | untagged neutral name |
-| 1 | `Unknown_BE7C70` | `app/client/smouse.cpp:69` | untagged neutral name |
 | 1 | `Unknown_5153B0` | `app/client/smouse.cpp:121` | untagged neutral name |
 | 1 | `Unknown_515400` | `app/client/smouse.cpp:131` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/smouse.cpp:145` | untagged neutral name |
@@ -13024,7 +13020,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/common/target_generator_summary.cpp:13` | untagged neutral name |
 | 1 | `flags` | `app/common/target_generator_summary.cpp:17` | neutral |
 | 1 | `radius` | `app/common/target_generator_summary.cpp:17` | neutral |
-| 1 | `Unknown_BF3F90` | `app/common/target_generator_summary.cpp:75` | neutral (D10) |
 | 1 | `i` | `app/common/target_generator_summary.cpp:103` | neutral: flag table index |
 | 1 | `target_generator_summary.h` | `app/common/target_generator_summary.h:4` | named after target_generator_summary.cpp |
 | 1 | `value` | `app/common/target_generator_summary.h:18` | neutral: parameter of Type_Name |
@@ -19764,6 +19759,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Self` | `app/client/mouse_targeting.h:38` | 0x7B7880 records its priority apart |
 | 2 | `Mouse` | `app/client/mouse_targeting.h:41` | what it holds |
 | 2 | `TargetPriority` | `app/client/mouse_targeting.h:43` | what it holds |
+| 2 | `MouseCursors` | `app/client/mousetbl.cpp:25` | builder: order-fit (bssorder, 2 variables), the cursors by number; was Unknown_BE7C70 |
+| 2 | `Cursor_Users` | `app/client/mousetbl.cpp:26` | builder: order-fit (bssorder, 2 variables), the users of the cursor table (the first load makes it, the last release deletes it); was Unknown_BE7CD4 |
+| 2 | `MouseCursors` | `app/client/mousetbl.h:26` | builder: order-fit (bssorder, 2 variables), the cursors by number; was Unknown_BE7C70 |
 | 2 | `entry_section` | `app/client/mv3dsnd.cpp:110` | builder: the section name built as section "\\" entry; 248 bytes from the client frame (slots 0x4C / 0x144) |
 | 2 | `anims` | `app/client/mv3dsnd.cpp:128` | builder: the "Anim" key's list of animation ids |
 | 2 | `for` | `app/client/mv3dsnd.cpp:130` | builder |
@@ -20812,7 +20810,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `axis` | `app/client/shiputils.cpp:27` | builder: parameter of Unknown_80FD10 |
 | 2 | `skin` | `app/client/shiputils.cpp:27` | builder: parameter of Unknown_80FD10 |
 | 2 | `shiputils.cpp` | `app/client/shiputils.cpp:32` | builder: the FAIL_IF's 'slot_id >= MAX_NUM_DECAL_SLOTS' |
-| 2 | `_MetalDatabase` | `app/client/shiputils.cpp:153` | metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase |
+| 2 | `_MetalRGBDatabase` | `app/client/shiputils.cpp:153` | builder: order-fit (bssorder, 2 variables), metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase; was _MetalDatabase |
 | 2 | `reg_mat_defs` | `app/client/shiputils.cpp:155` | builder: the FAIL_IF |
 | 2 | `current_region` | `app/client/shiputils.cpp:155` | builder: the FAIL_IF |
 | 2 | `color` | `app/client/shiputils.cpp:164` | builder |
@@ -25126,6 +25124,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/common/target_generator_summary.cpp:68` | what they hold |
 | 2 | `Flag` | `app/common/target_generator_summary.cpp:70` | what it holds |
 | 2 | `Name` | `app/common/target_generator_summary.cpp:71` | what it holds |
+| 2 | `The_Flag_Names` | `app/common/target_generator_summary.cpp:75` | builder: order-fit (bssorder, 2 variables), the flag bits' names; was Unknown_BF3F90 |
 | 2 | `it` | `app/common/target_generator_summary.cpp:98` | builder: the current token |
 | 2 | `matched` | `app/common/target_generator_summary.cpp:101` | builder: this token names a flag, including "none" |
 | 2 | `flag` | `app/common/target_generator_summary.cpp:102` | builder: the matched entry's bits |
@@ -30979,7 +30978,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NextSession_` | `app/wwudp/cordmgr.h:211` | builder: +0x08 the next session id (+0x1337 each time) |
 | 2 | `Releases_` | `app/wwudp/cordmgr.h:214` | +0x1C connections to free (Release, Pump_Releases) |
 | 2 | `cordmsg.cpp` | `app/wwudp/cordmsg.cpp:12` | PROVISIONAL file name (no assert or __FILE__ names the object); after cordmgr in retail's object order; was unknown_cordmsg.cpp |
-| 2 | `AckGrowth` | `app/wwudp/unknown_85bf30.cpp:84` | builder: 0xBF411C the window growth this round, all connections |
+| 2 | `WindowGrowth` | `app/wwudp/unknown_85bf30.cpp:84` | builder: order-fit (bssorder, 2 variables), 0xBF411C the window growth this round, all connections; was AckGrowth |
 | 2 | `grow` | `app/wwudp/unknown_85bf30.cpp:93` | builder: congestion-avoidance window increment |
 | 2 | `RoundTripRound` | `app/wwudp/unknown_85bf30.cpp:112` | builder: 0xBB1DB8 |
 | 3 | `MinPan` | `app/audio/ambientsoundmanager.h:35` | agree qwen+sonnet: the ini's MinPan%d |
