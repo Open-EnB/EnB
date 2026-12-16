@@ -478,21 +478,21 @@ SoundDefinition *SoundLibrary::Find(const std::string &name)  // NAME 2 builder 
 }
 
 
-// The dialog test reads Type through the inline Get_Type: its budget leaves the name's assign out of line as the client's (HL2, 2026-10-29)	// device (D302): budget-other, holds 0x43ED30 (G1 2026-12-13: def->Type read directly res 80)
 AudibleSoundClass *SoundLibrary::Play_2D_Sound(const char *name, int mode)
 {
 	SoundDefinition *def = Find(std::string(name));  // NAME 2 builder
-	if (def != NULL && def->Get_Type() == AudibleSoundClass::TYPE_DIALOG) {
-		return Play_Dialog(def, mode, name);
+	const std::pair<const char *, int> request(name, mode);  // NAME 2 builder [request]: the sound name and playback mode for dispatch
+	if (def != NULL && def->Type == AudibleSoundClass::TYPE_DIALOG) {
+		return Play_Dialog(def, request.second, request.first);
 	}
 	if (def == NULL) {
 		if (_PlayUndefined) {
-			SoundDefinition temp(name);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
-			return temp.Create_Sound(mode);
+			SoundDefinition temp(request.first);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+			return temp.Create_Sound(request.second);
 		}
 		return NULL;
 	}
-	return def->Create_Sound(mode);
+	return def->Create_Sound(request.second);
 }
 
 

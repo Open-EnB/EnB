@@ -196,15 +196,19 @@ bool AvatarDescriptionClass::Read(LinearBuffer *buffer) {
 	char *text = buffer->Read_String();
 	Skeleton = text;
 	delete text;
-	Skeleton.c_str(); int i;	// device (D302): dead-read, holds 0x4BF550 (budgetdev measure; with the size() reads below)  // NAME 1 neutral [i]: a loop index
-	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
-		buffer->Read(&Body_Weight[i], 4);
+
+	std::pair<int, float *> weights(NUM_MORPH_WEIGHTS, Body_Weight);  // NAME 2 builder [weights]: count remaining and next weight to read
+	for (; weights.first > 0; --weights.first) {
+		buffer->Read(weights.second, sizeof(float));
+		std::advance(weights.second, 1);
 	}
-	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
-		buffer->Read(&Head_Weight[i], 4);
-	} return(true);
-	Skeleton.size();
-	Skeleton.size();
+	weights.first = NUM_MORPH_WEIGHTS;
+	weights.second = Head_Weight;
+	for (; weights.first > 0; --weights.first) {
+		buffer->Read(weights.second, sizeof(float));
+		std::advance(weights.second, 1);
+	}
+	return(true);
 }
 
 // 0x4BF910
@@ -432,10 +436,6 @@ static const char *GenderNames[] = { "male_", "female_" };	// 0xB73CC8  // NAME 
 static const char *AvatarRaceNames[] = { "terran_", "jenquai_", "progen_" };	// 0xB73CD0  // NAME 2: what it holds
 static const char *AvatarProfessionNames[] = { "warrior", "tradesman", "explorer", "default" };	// 0xB73CDC  // NAME 2: what it holds
 static const char *AvatarSpecialNames[] = { "narrator", "npc" };	// 0xB73CEC  // NAME 3 agree qwen+sonnet; was AvatarOtherNames: what it holds
-
-
-
-
 
 
 
