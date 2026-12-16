@@ -701,9 +701,9 @@ void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	G_ASSERT(ScriptedCamera);
 	G_ASSERT(OrbitalManager);
-	float v = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);
 	float h = tan(ScriptedCamera->Get_Horizontal_FOV() * 0.5f);
-	float scale = 1.0f / WWMath::Sqrt(h * h + v * v + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();
+	float v = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);
+	float scale = 1.0f / WWMath::Sqrt(v * v + h * h + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();
 	float far_value = OrbitalManager->Unknown54; *zfar = far_value;
 }
 

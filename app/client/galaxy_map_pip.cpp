@@ -431,9 +431,9 @@ void GalaxyMapPIPClass::Unknown_5406A0(const SphereClass &sphere, float angle)
 	Matrix3D tm(sphere.Center);
 	tm.Rotate_X(angle);
 	CameraClass *camera = Camera.Peek();
-	float vfov = camera->Get_Vertical_FOV();
 	float hfov = camera->Get_Horizontal_FOV();
-	float fov = (hfov > vfov) ? Camera->Get_Vertical_FOV() : Camera->Get_Horizontal_FOV();
+	float vfov = camera->Get_Vertical_FOV();
+	float fov = (vfov > hfov) ? Camera->Get_Horizontal_FOV() : Camera->Get_Vertical_FOV();
 	Target.Unknown_7A57A0(tm, sphere.Radius / (float)tan(fov * 0.5f));
 	Start = FocalPoint;
 	Ease = 0.0f;
