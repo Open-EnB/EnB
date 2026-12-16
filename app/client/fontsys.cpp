@@ -445,7 +445,7 @@ void FontSys::Update_Text(int unknown)
 		if (CurrentLine > 0) {
 			Unknown4C5 = false;
 		}
-		Vector3 at = Unknown_6D8650();
+		const Vector3 &at = Unknown_6D8650();	// NAME 2 builder [at 2]: position used for the transform and clipping
 
 
 
@@ -697,9 +697,11 @@ void FontSys::Update_Text(int unknown)
 					End_Vertex();
 					Location(x, y_high - drop, 0.0f);
 					UV(u_a, 0.0f);
-					End_Vertex(); Peek_Model(); Peek_Model();	// device (D302): dead-read x2, holds 0x6D8080 0x6D80A0 (the client's Vector2() through ??_H at underline sites 5-7, inline at 8)
+					End_Vertex();
 					Location(x + w, y_high - drop, 0.0f);
-					UV(u_b, 0.0f);
+					Vector2 uv;	// NAME 2 builder: the last underline vertex has U from u_b and zero V (0x6D7A50)
+					uv.Set(u_b, 0.0f);
+					UV(uv);
 					End_Vertex();
 					End_Tri_Strip();
 				} }
@@ -708,8 +710,6 @@ void FontSys::Update_Text(int unknown)
 		}
 	}
 }
-
-
 
 
 
@@ -1041,8 +1041,8 @@ void FontSys::Unknown_6D8A80(bool on)
 **	~FontSys 0x67F230), Class_ID 0x67EF00, Get_Name 0x67EF20, Render 0x6D8270, Set_Container 0x6D5920,
 **	Set_Transform 0x6D87F0, Set_Position 0x6D88C0, the bounding volumes 0x6D5B90 / 0x6D5C10, Set_Hidden 0x67EF40,
 **	Is_Complete 0x67EEE0.
-**	Functional (D64) for the POC client: FontSysEditGadget's constructor needs a real object with a table. Not yet
-**	rebuilt: Update_Text 0x6D64C0, 0x6D8C50, 0x6D8DC0 (fonttexture.cpp).
+**	Update_Text 0x6D64C0 constructs the last underline vertex differently from the other three. Its
+**	UV buffer has the Vector2 array construction inline at 0x6D7A18.
 **	The small setters 0x6D5EF0 (ui_registration.cpp's 0x5F8DB0), 0x6D8780 (cpacket.cpp's CLIENT_DAMAGE 100),
 **	0x6D8940, 0x6D8970, 0x6D89C0 (ui_line_display.cpp) and 0x6D8A80 (gutter_data.cpp, ui_starbase.cpp) sit in the
 **	client's address order. Compiler-made, not written: 0x6D8080 (`mov eax, ecx`: the out-of-line Vector2()
