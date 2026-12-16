@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5124 | 204 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5126 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5954 | 25 |
-| 2 | one namer's description of what it is or does | 15007 | 2915 |
+| 2 | one namer's description of what it is or does | 15008 | 2915 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15962 | 4089 |
 
 ## For review (score 3 and below)
@@ -2302,9 +2302,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_685AB0` | `app/client/fontsys_cursor.h:35` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontsys_cursor.h:42` | neutral: parameter of Unknown_685680 |
 | 1 | `Unknown_BE67C8` | `app/client/fonttexture.cpp:12` | neutral (D10) |
-| 1 | `Unknown_BE67D0` | `app/client/fonttexture.cpp:13` | neutral (D10) |
-| 1 | `Unknown_BE67D4` | `app/client/fonttexture.cpp:14` | neutral (D10) |
-| 1 | `Unknown_6D8B90Class` | `app/client/fonttexture.cpp:16` | untagged neutral name |
+| 1 | `Unknown_6D8B90Class` | `app/client/fonttexture.cpp:13` | untagged neutral name |
+| 1 | `Unknown_BE67D0` | `app/client/fonttexture.cpp:14` | neutral (D10) |
+| 1 | `Unknown_BE67D4` | `app/client/fonttexture.cpp:15` | neutral (D10) |
 | 1 | `Unknown_BE67D8` | `app/client/fonttexture.cpp:17` | untagged neutral name |
 | 1 | `Unknown_6D8DC0` | `app/client/fonttexture.cpp:90` | untagged neutral name |
 | 1 | `unknown` | `app/client/fonttexture.cpp:90` | untagged neutral name |
@@ -12230,7 +12230,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown38` | `app/client/unknown_79c4a0.cpp:11` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/unknown_79c8e0.cpp:35` | untagged neutral name |
 | 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.cpp:11` | neutral: the callback (0x7CEF30 stores its last argument) |
-| 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.cpp:12` | untagged neutral name |
+| 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.cpp:12` | neutral: the Sub14C object, use not named |
 | 1 | `Unknown_7CF190` | `app/client/unknown_7cef30.cpp:23` | untagged neutral name |
 | 1 | `RegistrationUnknown3C4Struct` | `app/client/unknown_7cef30.cpp:31` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/unknown_7cef30.cpp:37` | untagged neutral name |
@@ -13192,12 +13192,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42B7E0` | `app/input/inpkeys.h:27` | neutral (D10) |
 | 1 | `Unknown_42BAE0` | `app/input/inpkeys.h:28` | neutral (D10) |
 | 1 | `Unknown_42BC90` | `app/input/inpkeys.h:29` | neutral (D10) |
-| 1 | `Unknown_BDA968` | `app/input/input.cpp:8` | untagged neutral name |
+| 1 | `Unknown_BDA968` | `app/input/input.cpp:8` | neutral: the event queue (a KeyQueueClass), use not named |
 | 1 | `Unknown_BDA96C` | `app/input/input.cpp:9` | untagged neutral name |
-| 1 | `Unknown_BDAA70` | `app/input/input.cpp:10` | untagged neutral name |
-| 1 | `Unknown_BDAA74` | `app/input/input.cpp:11` | untagged neutral name |
+| 1 | `Unknown_BDAA70` | `app/input/input.cpp:10` | neutral: the keyboard handler |
+| 1 | `Unknown_BDAA74` | `app/input/input.cpp:11` | neutral: the mouse handler |
+| 1 | `Unknown_BDAA78` | `app/input/input.cpp:12` | neutral: its class unnamed |
 | 1 | `InputUnknownBDAA78Class` | `app/input/input.cpp:12` | untagged neutral name |
-| 1 | `Unknown_BDAA78` | `app/input/input.cpp:12` | untagged neutral name |
 | 1 | `Unknown_42E390` | `app/input/input.cpp:19` | untagged neutral name |
 | 1 | `unknown1` | `app/input/input.cpp:19` | untagged neutral name |
 | 1 | `Unknown_42E3B0` | `app/input/input.cpp:25` | untagged neutral name |
@@ -25340,6 +25340,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Stacks` | `app/input/inpdsp.h:64` | what it holds |
 | 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:8` | what it holds |
 | 2 | `inpkeys.h` | `app/input/inpkeys.h:19` | provisional: the object has no __FILE__ (it sits between inpdsp.cpp and input.cpp) |
+| 2 | `Main_Window` | `app/input/input.cpp:13` | builder: the window Init was given |
 | 2 | `Queue` | `app/input/input.h:39` | what it holds |
 | 2 | `Queue` | `app/input/input.h:67` | what it holds |
 | 2 | `Get_Pixel_Pos` | `app/input/input.h:77` | builder: 0x42F0D0 |
@@ -36949,7 +36950,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 436 |
+| assert | 438 |
 | kind not stated (old form) | 204 |
 | rtti | 6 |
 | string | 333 |
