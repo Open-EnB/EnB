@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14952 | 2918 |
+| 2 | one namer's description of what it is or does | 14954 | 2918 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15989 | 4099 |
 
 ## For review (score 3 and below)
@@ -25169,6 +25169,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Listeners` | `app/common/tcpconn.h:87` | what it holds |
 | 2 | `Channel_Hash` | `app/common/udpconn.cpp:16` | builder: channel hash |
 | 2 | `key` | `app/common/udpconn.cpp:16` | builder: channel hash |
+| 2 | `MessageBuffer` | `app/common/udpconn.cpp:24` | builder; was Buffer: the message buffer (bssorder: puts it after Lock as the client has, 4 of 22 candidate names do) |
 | 2 | `con` | `app/common/udpconn.cpp:126` | builder: parameter of Unknown_Ip |
 | 2 | `con` | `app/common/udpconn.cpp:126` | builder: parameter of Unknown_Ip |
 | 2 | `len` | `app/common/udpconn.cpp:360` | builder: parameter of UDPConnectionClass::Send |
@@ -25176,6 +25177,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `priority` | `app/common/udpconn.cpp:360` | builder: parameter of UDPConnectionClass::Send |
 | 2 | `reliable` | `app/common/udpconn.cpp:360` | builder: parameter of UDPConnectionClass::Send |
 | 2 | `close` | `app/common/udpconn.cpp:360` | builder: parameter of UDPConnectionClass::Send |
+| 2 | `got` | `app/common/udpconn.cpp:550` | builder |
 | 2 | `packet` | `app/common/udpconn.cpp:555` | builder |
 | 2 | `udpconn.h` | `app/common/udpconn.h:19` | d24: header name assumed from the client's udpconn.cpp |
 | 2 | `Channel` | `app/common/udpconn.h:37` | what it holds |
@@ -35404,7 +35406,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Encrypt` | `app/common/tcpconn.h:57` | agree qwen+sonnet: what it holds |
 | 3 | `Get_Completed_Connection` | `app/common/tcpconn.h:79` | agree qwen+sonnet; was Pump_Pending: what it does |
 | 3 | `PendingConnections` | `app/common/tcpconn.h:85` | agree qwen+sonnet; was Pending: what it holds |
-| 3 | `TheCordMgr` | `app/common/udpconn.cpp:31` | agree qwen+sonnet; was TheMgr: what it holds |
+| 3 | `TheCordMgr` | `app/common/udpconn.cpp:27` | agree qwen+sonnet; was TheMgr: what it holds |
 | 3 | `Init_CordMgr` | `app/common/udpconn.cpp:34` | agree qwen+sonnet; was Init_Mgr: what it does |
 | 3 | `Get_Channel_Pointer` | `app/common/udpconn.cpp:352` | agree qwen+sonnet; was Find_Ptr: getPointer through one more inline layer (Send's last lookup: inline budget)	// device (D302): inline-helper, holds 0x82D420 (DV2 2026-12-09: Channels.getPointer in place: Send res 30) |
 | 3 | `Reliable` | `app/common/udpconn.h:38` | agree qwen+sonnet: 3 reliable, 4 sequenced |
