@@ -66,6 +66,18 @@ class Keys(unittest.TestCase):
                          B.keys([self.RENDER, '?Table@@3HA']))
 
 
+class FitBase(unittest.TestCase):
+    def test_static_only_object(self):
+        # linegrp's offsets (0, 0x40, 0x50, 0x60, 0x6C, 0x6D) land on code-reached addresses at one base only once
+        # the bases overlapping objects placed by their publics are excluded
+        offs = [0, 0x40, 0x50, 0x60, 0x6C, 0x6D]
+        pr = {0x1000 + o: 1 for o in offs}
+        pr.update({0x5000 + o: 1 for o in offs})          # a second fit, inside a placed object
+        self.assertEqual(B.fit_base(offs, 0x6E, pr, [(0x4F00, 0x5100)]), 0x1000)
+        self.assertIsNone(B.fit_base(offs, 0x6E, pr, []))  # two equal fits: none chosen
+        self.assertIsNone(B.fit_base(offs, 0x6E, {0x1000: 1}, []))
+
+
 class Rules(unittest.TestCase):
     def test_slot(self):
         # binary.md 5.15's measured slots

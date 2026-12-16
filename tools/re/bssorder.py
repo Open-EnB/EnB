@@ -19,7 +19,7 @@ the text, and compares the object's .bss order with the client's.
     python tools/re/bssorder.py check SRC [--rename OLD=NEW]...  compile SRC (repo-relative .cpp) with the renames,
                                                          print the predicted order and MATCH / DIFFER against the client
     python tools/re/bssorder.py client OBJ --full         the same with full symbols and each slot's size
-    python tools/re/bssorder.py guards SRC [--at REGEX] [--max N]   the $S counter probe: for k = 0..N, k guarded
+    python tools/re/bssorder.py guards SRC [--at REGEX] [--max N] [--rename OLD=NEW]...   the $S counter probe: for k = 0..N, k guarded
                                                          function statics inserted before the first line of the
                                                          faithful text matching REGEX (default: the top) shift every
                                                          later $S number by k; prints the guards and MATCH / DIFFER,
@@ -195,7 +195,7 @@ def pairs(exe=EXE):
     return {ot: v.most_common(1)[0][0] for ot, v in votes.items()}
 
 
-def placed_objects(exe=EXE):
+def placed_objects(exe=EXE, pr=None):
     """[(lib, stem, object path, our .bss base VA, [(offset, symbol)])]: app objects by the slot rule from the map's
     .bss start, library members by a public the map lists."""
     import build
@@ -224,6 +224,7 @@ def placed_objects(exe=EXE):
                 out.append((lib, stem, path, at, [(v, n) for v, n, _ in sy]))
             at += slot(s)
     done = {(l, s) for l, s, *_ in out}
+    unplaced = []
     for lib in ('ww3d2', 'wwlib', 'wwmath', 'wwaudio', 'wwshade', 'wwsaveload', 'wwdebug', 'binkmovie'):
         d = os.path.join(REPO, 'build', lib, 'obj')
         if not os.path.isdir(d):
@@ -237,7 +238,33 @@ def placed_objects(exe=EXE):
                 base = next((pub[n] - v for v, n, c in sy if c == 2 and n in pub), None)
                 if base is not None:
                     out.append((lib, f[:-4], os.path.join(d, f), base, [(v, n) for v, n, _ in sy]))
+                elif pr is not None:
+                    unplaced.append((lib, f[:-4], os.path.join(d, f), s, [(v, n) for v, n, _ in sy]))
+    if unplaced:
+        taken = [(e[3], e[3] + max([v for v, _ in e[4]] + [0]) + 1) for e in out]
+        for lib, stem, path, size, sy in unplaced:
+            base = fit_base([v for v, _ in sy], size, pr, taken)
+            if base is not None:
+                out.append((lib, stem, path, base, sy))
     return out
+
+
+def fit_base(offsets, size, pr, taken):
+    """Our base VA of a library object with no public (statics only, e.g. linegrp): the one base at which two or
+    more of its offsets, more than at any other base, land on addresses code reaches in both images (PR's keys),
+    its SIZE bytes overlapping no object placed by a public (TAKEN: [(lo, hi)])."""
+    votes = collections.Counter()
+    offs = sorted(set(offsets))
+    for o in offs:
+        for k in pr:
+            votes[k - o] += 1
+    free = [(b, n) for b, n in votes.items()
+            if n >= 2 and n * 2 > len(offs) and not any(b < hi and lo < b + size for lo, hi in taken)]
+    if not free:
+        return None
+    top = max(n for _, n in free)
+    best = [b for b, n in free if n == top]
+    return best[0] if len(best) == 1 else None
 
 
 def object_view(entry, pr):
@@ -290,8 +317,8 @@ def compile_unit(rel, renames, work):
 
 # ---------------------------------------------------------------- commands
 
-def find_entry(stem, exe=EXE):
-    for e in placed_objects(exe):
+def find_entry(stem, exe=EXE, pr=None):
+    for e in placed_objects(exe, pr):
         if e[1].lower() == stem.lower():
             return e
     raise SystemExit(f'bssorder: no placed object {stem}')
@@ -299,7 +326,7 @@ def find_entry(stem, exe=EXE):
 
 def cmd_client(a):
     pr = pairs(a.exe)
-    e = find_entry(a.obj, a.exe)
+    e = find_entry(a.obj, a.exe, pr)
     ours, client = object_view(e, pr)
     syms = sorted(e[4])
     for i, ((off, sym), k) in enumerate(zip(syms, ours)):
@@ -318,7 +345,7 @@ def cmd_accuracy(a):
     pr = pairs(a.exe)
     per = collections.defaultdict(lambda: [0, 0])
     rows = []
-    for e in placed_objects(a.exe):
+    for e in placed_objects(a.exe, pr):
         if a.lib and e[0] not in a.lib:
             continue
         ours, client = object_view(e, pr)
@@ -344,7 +371,7 @@ def cmd_check(a):
     work = os.path.join(OUT, stem)
     got = compile_unit(a.src, renames, work)
     pr = pairs(a.exe)
-    _, client = object_view(find_entry(stem, a.exe), pr)
+    _, client = object_view(find_entry(stem, a.exe, pr), pr)
     back = {v: k for k, v in renames.items()}
     ours = keys([s for _, s in got], back)
     print('predicted:', show(keys([s for _, s in got])))
@@ -367,7 +394,7 @@ def cmd_audit(a):
     pr = pairs(a.exe)
     same = n = agree = 0
     rows = []
-    for e in placed_objects(a.exe):
+    for e in placed_objects(a.exe, pr):
         if e[0] != 'app':
             continue
         ours, client = object_view(e, pr)
@@ -400,7 +427,7 @@ def random_name(rng):
 def cmd_false_accept(a):
     stem = os.path.splitext(os.path.basename(a.src))[0]
     pr = pairs(a.exe)
-    e = find_entry(stem, a.exe)
+    e = find_entry(stem, a.exe, pr)
     _, client = object_view(e, pr)
     names = sorted({identifier(n) for n in client if not identifier(n).startswith('$')})
     rng = random.Random(a.seed)
@@ -421,20 +448,26 @@ def cmd_guards(a):
     """The $S counter probe: k guarded function statics (one number each) before the anchor line."""
     stem = os.path.splitext(os.path.basename(a.src))[0]
     work = os.path.join(OUT, stem)
-    lines = faithful_text(a.src, work).split('\n')
+    text = faithful_text(a.src, work)
+    for r in a.rename:
+        old, new = r.split('=', 1)
+        text = re.sub(r'(?<![A-Za-z0-9_$])' + re.escape(old) + r'(?![A-Za-z0-9_$])', new, text)
+    back = {r.split('=', 1)[1]: r.split('=', 1)[0] for r in a.rename}
+    lines = text.split('\n')
     at = 0
     if a.at:
         pat = re.compile(a.at)
         at = next((i for i, l in enumerate(lines) if pat.search(l)), None)
         if at is None:
             raise SystemExit(f'bssorder: nothing in {a.src}\'s faithful text matches {a.at}')
-    _, client = object_view(find_entry(stem, a.exe), pairs(a.exe))
+    pr = pairs(a.exe)
+    _, client = object_view(find_entry(stem, a.exe, pr), pr)
     print('client:', show(client_order(client)))
     for k in range(a.max + 1):
         text = '\n'.join(lines[:at] + [''.join(PROBE.format(k=j) for j in range(k))] + lines[at:])
         got = [s for _, s in compile_text(a.src, text, work) if '__bssorder_probe' not in s]
         g = [identifier(s) for s in got if identifier(s).startswith('$S')]
-        print(f'  +{k:<3d} {" ".join(g):40s} {"MATCH" if order_matches(keys(got), client) else "differ"}')
+        print(f'  +{k:<3d} {" ".join(g):40s} {"MATCH" if order_matches(keys(got, back), client) else "differ"}')
 
 
 def main(argv=None):
@@ -451,6 +484,7 @@ def main(argv=None):
     p = sub.add_parser('false-accept'); p.add_argument('src'); p.add_argument('--trials', type=int, default=20)
     p.add_argument('--seed', type=int, default=1); p.set_defaults(fn=cmd_false_accept)
     p = sub.add_parser('guards'); p.add_argument('src'); p.add_argument('--at')
+    p.add_argument('--rename', action='append', default=[])
     p.add_argument('--max', type=int, default=12); p.set_defaults(fn=cmd_guards)
     a = ap.parse_args(argv)
     a.fn(a)
