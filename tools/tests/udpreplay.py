@@ -125,7 +125,7 @@ def build(out):
             f.write('#include "' + os.path.relpath(os.path.join(REPO, p), stage) + '"\n')
             if p.endswith('udpconn.cpp'):
                 # D95(a): conn_replay.cpp sends RECORDED's messages as received, from Receive's buffer
-                f.write('char *Conn_Receive_Buffer() { return(Buffer); }\n')
+                f.write('char *Conn_Receive_Buffer() { return(MessageBuffer); }\n')
     B.PROGRAMS['udpreplay'] = {'dir': os.path.relpath(stage, REPO), 'flags': B.I.LIB_FLAGS['ww3d2'] + ' /GX',
                                'subsystem': 'console', 'runtime': []}
     # E&B's INFMSG (wlib's wdebug.h, in cordcon.cpp) writes to the old iostream's ostream, as the client
