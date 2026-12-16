@@ -60,7 +60,7 @@ PopupBrowserInterface::~PopupBrowserInterface()
 
 // Unknown_54's button: its model's name (0xB8463C) and its text (0xBE5D70: zero, nothing writes it)
 static const char *ExitButtonName[2] = { "exit_button", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B8463C: neutral (D10)
-const char *ExitButtonText[1];	// NAME 3 agree qwen+sonnet; was Unknown_BE5D70: neutral (D10)
+const char *ExitButtonText[2];	// NAME 3 agree qwen+sonnet; was Unknown_BE5D70: neutral (D10); two entries as ExitButtonName: the client's .bss gives it an 8-10 byte slot (0xBE5D70-0xBE5D7C)
 
 
 
