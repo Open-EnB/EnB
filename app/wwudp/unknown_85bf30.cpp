@@ -81,9 +81,9 @@ bool CordStatsClass::Add_In_Flight(int bytes)
 bool CordStatsClass::On_Ack(int bytes)
 {
 	static int LastAckRound = -1;		// NAME 3 agree qwen+sonnet; was AckRound: 0xBB1DB4
-	static int AckGrowth;			// NAME 2 builder: 0xBF411C the window growth this round, all connections
+	static int WindowGrowth;			// NAME 2 builder: order-fit (bssorder, 2 variables), 0xBF411C the window growth this round, all connections; was AckGrowth
 	if (LastAckRound != Round) {
-		AckGrowth = 0;
+		WindowGrowth = 0;
 		LastAckRound = Round;
 	}
 	BytesInFlight -= bytes;
@@ -94,11 +94,11 @@ bool CordStatsClass::On_Ack(int bytes)
 		if (grow <= 1) {
 			grow = 1;
 		}
-		if (AckGrowth + grow > CORD_FRAGMENT_SIZE) {
-			grow = CORD_FRAGMENT_SIZE - AckGrowth;
+		if (WindowGrowth + grow > CORD_FRAGMENT_SIZE) {
+			grow = CORD_FRAGMENT_SIZE - WindowGrowth;
 		}
 		Window += grow;
-		AckGrowth += grow;
+		WindowGrowth += grow;
 	}
 	if (Window > MaxWindow) {
 		Window = MaxWindow;
