@@ -271,8 +271,7 @@ bool ChatFilterTreeClass::Remove_Word(const std::string &word, bool bad) {
 	if (node != NULL) {
 		while (it != word.end()) {
 			node = node->Find_Child(tolower(*it));
-			word.end();	// device (D302): dead-read, holds 0x4E2910 0x4E4290
-			++it;
+			std::advance(it, 1);
 			if (node == NULL) {
 				return(false);
 			}
