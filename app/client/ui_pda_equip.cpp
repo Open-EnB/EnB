@@ -27,7 +27,7 @@
 #include "..\shared\ro_funcs.h"	// the render-object helpers (ro_funcs.cpp)
 
 #include "vector2i.h"
-static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it  // NAME 1: neutral (D10)
+static Vector2i LargeTextureSize(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it  // NAME 2 builder: order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak), the value starmap_data.cpp's LargeTextureSize holds; was Unknown_BE5D28
 
 
 
