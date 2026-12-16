@@ -384,8 +384,8 @@ private:
 	// levels are for specialised uses.
 	static StaticSortListClass * DefaultStaticSortLists;
 	static StaticSortListClass * CurrentStaticSortLists;
-	static unsigned int MinStaticSortLevel;
-	static unsigned int MaxStaticSortLevel;
+
+
 
 	// Memory allocation statistics
 	static int							LastFrameMemoryAllocations;
@@ -480,3 +480,9 @@ struct RenderStatistics
 //       2, Override_Current_Static_Sort_Lists 0x919070 takes one pointer and ignores NULL; Renegade's
 //       MinStaticSortLevel/MaxStaticSortLevel stay declared (unused, not defined): dropping them shifts
 //       meshmatdesc.cpp's symbol-count noise (loses 0x946EB0, 0x947490)
+// EnB: class WW3D (lines 387-388 on 2026-12-16): Renegade's MinStaticSortLevel / MaxStaticSortLevel declarations
+//       removed (their lines left blank), as Zero Hour's WW3D has them: VC6 spends one $S number per static data
+//       member declared, and without these two the function-static guards of boxrobj, pointgr, metalmap,
+//       shd8bumpdiff and shd8bumpspec take the client's .bss places (bssorder guards: each fits at shift 0 only
+//       with them gone). Neither was defined or used. The 2026-11 note above (meshmatdesc's 0x946EB0, 0x947490)
+//       no longer holds: verify loses nothing
