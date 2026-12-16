@@ -21,17 +21,19 @@ described here, and `docs/workflow.md` §3.7 by symptom when a run fails in a wa
    `python tools/vc6/wt.py remove hc` when you finish (never plain `git worktree remove`).
 2. **`harness`:** `clienttest.py build`, then `run` (103 checks, exit 0, the trace equal to expected.txt);
    `udpreplay.py build`, `run alex3`, `handshake` (54 of 54). Each to `.work/log/check-<name>.log`, `tail -20`.
-3. **`client`** (briefs may still say `poc`): `python tools/vc6/build.py link --program client` to a log (the one
-   client build: no stand-in; an unresolved symbol fails the link, report its names), then `python
+3. **`client`** (briefs may still say `poc`): `python tools/vc6/build.py link --program client` to a log (the link
+   check: no stand-in; an unresolved symbol fails the link, report its names), then `python tools/vc6/build.py link
+   --program client-exact --stage1 C:\EnBDevelopment\EnB\.work\wt\S1` to a log (the two-stage exact image: ours,
+   the build every run uses, D326; S1 is the stage-1 tree, `build/2004-02-05`), then `python
    tools/tests/testbench.py clientrun.py replay --input FILE --seconds N` (or `run --seconds N`), with `--instance check`
    when another client may be running and `--shots F` only when the brief names a frame. Read the digest the
    tool prints (`_except.txt`'s first lines, the exit), not the logs themselves.
-3b. **`e2e`:** after the link (app and `--lib binkmovie` built first), `python tools/tests/testbench.py e2e.py run --exe
-   <tree>/build/programs/client/client.exe --instance check > .work/log/check-e2e.log 2>&1`, then `tail -8`.
+3b. **`e2e`:** after the links (app and `--lib binkmovie` built first), `python tools/tests/testbench.py e2e.py run --exe
+   <tree>/build/programs/client-exact/client-exact.exe --instance check > .work/log/check-e2e.log 2>&1`, then `tail -8`.
    Report the scenario lines as printed and the count line. It cleans its own instance. Required of every landing
    that changes the client's behaviour (D237).
-3c. **`retail`:** after the same link, `python tools/tests/testbench.py e2e.py retail --exe
-   <tree>/build/programs/client/client.exe --instance check > .work/log/check-retail.log 2>&1`, then `grep -v
+3c. **`retail`:** after the same links, `python tools/tests/testbench.py e2e.py retail --exe
+   <tree>/build/programs/client-exact/client-exact.exe --instance check > .work/log/check-retail.log 2>&1`, then `grep -v
    '^        '` of it (one line per scenario: SAME / DIFF: what, then the count line). It runs our build and the retail
    client at once (instances check-ours, check-retail: about 5 minutes) and cleans both. Report the DIFF lines and the
    count line; a DIFF the coordinator's brief lists as known is reported as known.
