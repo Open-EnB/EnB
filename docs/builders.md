@@ -89,8 +89,8 @@ LIMIT REACHED, its second round includes a tryv2 sweep of loop forms in the inli
 `verify.py --pool K`); release everything you leased before you finish. Never use the
 base image. VMs are addressed by IP (clones share a computer name).
 
-**Client instances.** Every test runs the two-stage exact image (D326): `build.py link --program client-exact --stage1
-C:\EnBDevelopment\EnB\.work\wt\S1` (the stage-1 tree, `build/2004-02-05`) in your worktree writes `build\programs\client-exact\client-exact.exe`, run as retail is (the terms box clicked).
+**Client instances.** Every test runs the two-stage exact image (D326): `build.py link --program client-exact` (stage 1's
+stand-ins come from `build/2004-02-05` by themselves, in `.work\s1dir`) in your worktree writes `build\programs\client-exact\client-exact.exe`, run as retail is (the terms box clicked).
 `build.py link --program client` (every library, no stand-in: an unresolved symbol fails the link) is the link
 check, not a client to test. Run the exact image only through `clientrun.py run|replay --instance NAME` (your builder id) or `e2e.py`
 (`--instance NAME`), never by copying builds into `C:\EnBDevelopment\ClientPOC` (the client's runtime data,
