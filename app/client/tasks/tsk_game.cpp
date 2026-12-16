@@ -50,7 +50,7 @@ ClientTaskClass::~ClientTaskClass()
 #include "..\..\common\udpconn.h"	// Unknown_82E1D0 (Run)
 #include "..\ui_registration.h"	// Unknown_5FADE0
 
-
+#include "tsk_game.inl"
 
 // 0x766350
 bool ClientTaskClass::Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address)  // NAME 2 builder [kernel 2, ticket 2]
@@ -61,14 +61,14 @@ bool ClientTaskClass::Init(KernelClass *kernel, CharacterTicketClass *ticket, co
 	}
 	Login_Key = login_key;
 	Client = new SpaceClientClass(this);
-	Ticket = Client->Ticket = *ticket;
+	Ticket = Get_Client()->Ticket = *ticket;
 	OptionManagerClass::Get_Instance()->Load_Options(ticket->Character_ID, Client);
 	fontDatabase->Load_Saved_Fonts();
 	SoundLibrary::Apply_Volumes();
 	Client->Kernel = kernel;
 	Client->Init();
 	Address = address;
-	Set_Mode(MODE_JOIN); Login_Key.size();	// device (D302): dead-read, holds 0x766350 (one of two left with Get_Instance(); string::erase called out of line as the client's)
+	Set_Mode(MODE_JOIN);
 	return true;
 }
 

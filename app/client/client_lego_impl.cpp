@@ -360,7 +360,7 @@ Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoBoneNameClass &id) co
 
 
 
-// Exact with two dead iterator comparisons (D130, marked): own code the client's source had that emits nothing; without them the last branch calls data's operator= and destructor; attempts.py show 0x72B7F0
+// 0x72B7F0
 void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 {
 	LegoSplitStruct split(Identifier, lego->Get_Bone_Name());  // NAME 2 builder
@@ -379,9 +379,10 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 				Attach_Child(lego, RenderObject, record.Knob);
 				Update_Radius();
 			}
-			for (std::vector<RefCountPtr<LegoClass> >::iterator it = legos.begin(); it != legos.end(); ++it) {
+			std::vector<RefCountPtr<LegoClass> >::iterator it = legos.begin();  // NAME 2 builder: the detached entries stepped at 0x72B950
+			if (it != legos.end()) do {
 				lego->Add(*it);
-			}
+			} while (++it != legos.end());
 			return;
 		}
 		ChildData child;  // NAME 2 builder: the child record
@@ -394,8 +395,9 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 			Attach_Child(lego, RenderObject, child.Knob);
 			Update_Radius();
 		}
-		std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan_find = Orphans.find(split.Name);  // NAME 2 builder: the orphans' map entry
-		if (orphan_find == Orphans.end()) {
+		const std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator &orphan_find = Orphans.find(split.Name);  // NAME 2 builder: the orphans' map entry
+		const std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator &last = Orphans.end();  // NAME 2 builder: the end test after find at 0x72BB0A
+		if (orphan_find == last) {
 			return;
 		}
 		RefCountPtr<ChildOrphanData> child_orphan_data = (*orphan_find).second;  // NAME 5 assert: the client's '!child_orphan_data'
@@ -427,13 +429,12 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 
 
 
-
-
 		FAIL_IF(!child_orphan_data) return;
 		Orphans.erase(orphan_find);
-		for (std::vector<RefCountPtr<LegoClass> >::iterator it = child_orphan_data->Legos.begin(); it != child_orphan_data->Legos.end(); ++it) {
+		std::vector<RefCountPtr<LegoClass> >::iterator it = child_orphan_data->Legos.begin();  // NAME 2 builder: the orphan entries stepped at 0x72BC03
+		if (it != child_orphan_data->Legos.end()) do {
 			lego->Add(*it);
-		}
+		} while (++it != child_orphan_data->Legos.end());
 		return;
 	}
 	if (child_find != Children.end()) {
@@ -441,9 +442,10 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 		child->Add(lego);
 		return;
 	}
-	(void)(Orphans.end() == Orphans.end()); (void)(Orphans.end() == Orphans.end());	std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan_find = Orphans.find(split.Name);	// dead comparisons (D130; not the client's): they raise VC6's inline budget for Add (each needed: one leaves data's destructors called, three inline Orphans[])  // NAME 2 builder: the orphans' map entry	// device (D302): dead-read, holds 0x72B7F0 0x72E160 0x72E460 (without them: data's destructors called, Orphans[] inlined)
+	const std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator &orphan_find = Orphans.find(split.Name);  // NAME 2 builder: the orphans' map entry
 	RefCountPtr<ChildOrphanData> data;  // NAME 2 builder: the knob's orphan data
-	if (orphan_find != Orphans.end()) {
+	const std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator &last = Orphans.end();  // NAME 2 builder: the end test at 0x72BD13
+	if (orphan_find != last) {
 		data = (*orphan_find).second;
 	} else {
 		data = Create_NEW(new ChildOrphanData);
@@ -451,8 +453,6 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 	}
 	data->Legos.push_back(lego);
 }
-
-
 
 
 

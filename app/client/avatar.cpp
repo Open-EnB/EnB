@@ -1666,7 +1666,7 @@ void AvatarClass::Play_Idle()
 
 
 // 0x782200
-// the clears are 0x785480 (uncalled: inlined here); the dead size() after 0x781B50's site leaves its ??_G 0x781C10 out of line (D272)
+// The clears are 0x785480. At 0x78252F the client checks the queue again after the removal.
 void AvatarClass::Update_Gesture_State()
 {
 	std::string name;
@@ -1716,10 +1716,10 @@ void AvatarClass::Update_Gesture_State()
 			}
 			Apply_Head_Morph_Anim();
 		}
-		Remove_Queued_Animation(entry); Unknown2A0.size();	// device (D302): dead-read x1, holds 0x782200 (1-2 statement-level units after 0x781B50's site leave ??_G 0x781C10 out of line; the entry re-read, empty() / front() in 0x781B20 do not stand for it; a Set_Unknown208() setter would, unevidenced, DC)
+		Remove_Queued_Animation(entry);
 	}
-	if (Peek_Queued_Animation() == NULL && Unknown248 == 0) {
-		AnimState = 0;
+	if (!(Unknown2A0.size() > 0 && Unknown2A0[0]) && Unknown248 == 0) {
+		AnimState = ANIM_STATE_IDLE;
 	}
 	}
 }

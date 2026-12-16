@@ -152,7 +152,7 @@ inline unsigned MainViewOrbitalCallbackClass::Get_Sector() { return(View->Sector
 
 
 
-inline SpaceClientClass *ClientTaskClass::Get_Client() { return(Client); }
+#include "tasks\tsk_game.inl"
 
 // 0x50B360
 MainViewClass::MainViewClass(ClientTaskClass *ctask) :
