@@ -5,12 +5,12 @@
 #include <time.h>
 
 // Types 0 and 1 share their counts (0xBE8E80-0xBE8E94) and periods (0xBA82A0 / 0xBA829C, 1 s)
-static int Bytes1;				// 0xBE8E80  // NAME 2: what it holds
-static int Bytes0;				// 0xBE8E84  // NAME 2: what it holds
-static int Rate1;				// 0xBE8E88  // NAME 2: what it holds
-static int Rate0;				// 0xBE8E8C  // NAME 2: what it holds
-static int Start1;				// 0xBE8E90  // NAME 2: what it holds
-static int Start0;				// 0xBE8E94  // NAME 2: what it holds
+static int Bytes1 = 0;				// 0xBE8E80  // NAME 2: what it holds
+static int Bytes0 = 0;				// 0xBE8E84  // NAME 2: what it holds
+static int Rate1 = 0;				// 0xBE8E88  // NAME 2: what it holds
+static int Rate0 = 0;				// 0xBE8E8C  // NAME 2: what it holds
+static int Start1 = 0;				// 0xBE8E90  // NAME 2: what it holds
+static int Start0 = 0;				// 0xBE8E94  // NAME 2: what it holds
 static int Period1 = 1;			// 0xBA829C (also every other object's first period)  // NAME 2: what it holds
 static int Period0 = 1;			// 0xBA82A0  // NAME 2: what it holds
 
