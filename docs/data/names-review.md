@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14952 | 2918 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15989 | 4099 |
+| 2 | one namer's description of what it is or does | 14968 | 2918 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15983 | 4099 |
 
 ## For review (score 3 and below)
 
@@ -4191,21 +4191,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_686DD0` | `app/client/pdaint.cpp:107` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/pdaint.cpp:150` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/pdaint.cpp:152` | untagged neutral name |
-| 1 | `PDA_Window_Active` | `app/client/pdaint.cpp:198` | neutral: neutral (D10) |
 | 1 | `pdaint.cpp` | `app/client/pdaint.cpp:204` | neutral (D10) |
-| 1 | `Unknown_695C50` | `app/client/pdaint.cpp:219` | untagged neutral name |
-| 1 | `Unknown_695A00` | `app/client/pdaint.cpp:220` | untagged neutral name |
-| 1 | `Unknown_574220` | `app/client/pdaint.cpp:238` | untagged neutral name |
-| 1 | `Unknown_5742B0` | `app/client/pdaint.cpp:240` | untagged neutral name |
+| 1 | `Unknown_695D70` | `app/client/pdaint.cpp:219` | untagged neutral name |
+| 1 | `Unknown_574220` | `app/client/pdaint.cpp:234` | untagged neutral name |
+| 1 | `Unknown_695A00` | `app/client/pdaint.cpp:234` | untagged neutral name |
+| 1 | `Unknown_5742B0` | `app/client/pdaint.cpp:236` | untagged neutral name |
 | 1 | `Unknown_7C8BA0` | `app/client/pdaint.cpp:269` | untagged neutral name |
 | 1 | `Unknown_7C8C20` | `app/client/pdaint.cpp:273` | untagged neutral name |
+| 1 | `Unknown_695C50` | `app/client/pdaint.cpp:292` | untagged neutral name |
 | 1 | `Unknown_565F30` | `app/client/pdaint.cpp:338` | untagged neutral name |
 | 1 | `Unknown_695630` | `app/client/pdaint.cpp:485` | untagged neutral name |
 | 1 | `Unknown_695680` | `app/client/pdaint.cpp:494` | untagged neutral name |
 | 1 | `PDAInterface::Unknown_6956C0` | `app/client/pdaint.cpp:516` | neutral |
 | 1 | `Unknown_744560` | `app/client/pdaint.cpp:551` | untagged neutral name |
 | 1 | `Unknown_695CE0` | `app/client/pdaint.cpp:651` | untagged neutral name |
-| 1 | `Unknown_695D70` | `app/client/pdaint.cpp:672` | untagged neutral name |
 | 1 | `Unknown_695DC0` | `app/client/pdaint.cpp:683` | untagged neutral name |
 | 1 | `Unknown_5D0A20` | `app/client/pdaint.cpp:685` | untagged neutral name |
 | 1 | `Unknown_695E10` | `app/client/pdaint.cpp:708` | untagged neutral name |
@@ -10662,11 +10661,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown54` | `app/client/ui_shard.cpp:364` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_shard.cpp:400` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ui_shard.cpp:500` | untagged neutral name |
-| 1 | `for` | `app/client/ui_shard.cpp:517` | neutral |
-| 1 | `galaxy` | `app/client/ui_shard.cpp:518` | neutral |
-| 1 | `at` | `app/client/ui_shard.cpp:519` | neutral |
-| 1 | `entry` | `app/client/ui_shard.cpp:523` | neutral |
-| 1 | `Unknown5C` | `app/client/ui_shard.cpp:524` | untagged neutral name |
+| 1 | `Unknown5C` | `app/client/ui_shard.cpp:525` | untagged neutral name |
 | 1 | `ui_shard.h` | `app/client/ui_shard.h:4` | provisional header name for ui_shard.cpp |
 | 1 | `Unknown_616A10` | `app/client/ui_shard.h:29` | untagged neutral name |
 | 1 | `Unknown_616DA0` | `app/client/ui_shard.h:30` | untagged neutral name |
@@ -10868,22 +10863,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24C` | `app/client/ui_shipcust.cpp:548` | untagged neutral name |
 | 1 | `Unknown260` | `app/client/ui_shipcust.cpp:552` | untagged neutral name |
 | 1 | `Unknown264` | `app/client/ui_shipcust.cpp:553` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/ui_shipcust.cpp:559` | untagged neutral name |
-| 1 | `Get_Unknown14` | `app/client/ui_shipcust.cpp:560` | untagged neutral name |
-| 1 | `Desc` | `app/client/ui_shipcust.cpp:562` | neutral |
-| 1 | `Unknown088` | `app/client/ui_shipcust.cpp:565` | untagged neutral name |
-| 1 | `Unknown_760770` | `app/client/ui_shipcust.cpp:577` | untagged neutral name |
-| 1 | `Unknown_80C220` | `app/client/ui_shipcust.cpp:580` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_shipcust.cpp:581` | untagged neutral name |
-| 1 | `Unknown_65FFC0` | `app/client/ui_shipcust.cpp:582` | untagged neutral name |
-| 1 | `Unknown_80C540` | `app/client/ui_shipcust.cpp:585` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_shipcust.cpp:586` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/ui_shipcust.cpp:586` | untagged neutral name |
-| 1 | `Unknown_67A8D0` | `app/client/ui_shipcust.cpp:587` | untagged neutral name |
-| 1 | `Unknown054` | `app/client/ui_shipcust.cpp:592` | untagged neutral name |
-| 1 | `Unknown_7C` | `app/client/ui_shipcust.cpp:593` | untagged neutral name |
-| 1 | `Unknown_84` | `app/client/ui_shipcust.cpp:595` | untagged neutral name |
-| 1 | `Unknown_628900` | `app/client/ui_shipcust.cpp:602` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/ui_shipcust.cpp:556` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/client/ui_shipcust.cpp:557` | untagged neutral name |
+| 1 | `Unknown088` | `app/client/ui_shipcust.cpp:563` | untagged neutral name |
+| 1 | `Unknown_760770` | `app/client/ui_shipcust.cpp:576` | untagged neutral name |
+| 1 | `Unknown_80C220` | `app/client/ui_shipcust.cpp:579` | untagged neutral name |
+| 1 | `Unknown_74` | `app/client/ui_shipcust.cpp:580` | untagged neutral name |
+| 1 | `Unknown_65FFC0` | `app/client/ui_shipcust.cpp:581` | untagged neutral name |
+| 1 | `Unknown_80C540` | `app/client/ui_shipcust.cpp:588` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/ui_shipcust.cpp:590` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/ui_shipcust.cpp:590` | untagged neutral name |
+| 1 | `Unknown_67A8D0` | `app/client/ui_shipcust.cpp:591` | untagged neutral name |
+| 1 | `Unknown054` | `app/client/ui_shipcust.cpp:596` | untagged neutral name |
+| 1 | `Unknown_7C` | `app/client/ui_shipcust.cpp:597` | untagged neutral name |
+| 1 | `Unknown_84` | `app/client/ui_shipcust.cpp:599` | untagged neutral name |
+| 1 | `Unknown_628900` | `app/client/ui_shipcust.cpp:606` | untagged neutral name |
 | 1 | `Unknown_80` | `app/client/ui_shipcust.cpp:614` | untagged neutral name |
 | 1 | `Unknown_80C180` | `app/client/ui_shipcust.cpp:615` | untagged neutral name |
 | 1 | `Unknown_624D00` | `app/client/ui_shipcust.cpp:621` | untagged neutral name |
@@ -19978,9 +19972,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/option.h:109` | builder: parameter of Find_String |
 | 2 | `Instance` | `app/client/option.h:123` | what it holds |
 | 2 | `Ints` | `app/client/option.h:127` | what it holds |
-| 2 | `pda` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
-| 2 | `index` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
-| 2 | `window` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
 | 2 | `open_sound` | `app/client/pdaint.cpp:216` | builder: true when opening a PDA window (plays 40.wav instead of 42.wav) |
 | 2 | `sound` | `app/client/pdaint.cpp:352` | builder: the wav played |
 | 2 | `window` | `app/client/pdaint.cpp:606` | builder |
@@ -21000,6 +20991,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ShownIndices` | `app/client/slot_data.h:61` | builder; was Unknown30: each slot's index among the shown slots, -1 not shown (0x688B90) |
 | 2 | `ShownSlots` | `app/client/slot_data.h:62` | builder; was Unknown40: the shown slots, in order (0x688B90) |
 | 2 | `texture` | `app/client/slot_data_render.cpp:271` | builder: parameter of SlotDataRenderClass::Delete_Texture |
+| 2 | `has_icon` | `app/client/slot_data_render.cpp:273` | builder: 0x6A8A43 tests +0x10 |
+| 2 | `container` | `app/client/slot_data_render.cpp:274` | builder: 0x6A8A4A and 0x6A8A4D |
+| 2 | `icon` | `app/client/slot_data_render.cpp:274` | builder: 0x6A8A4A and 0x6A8A4D |
+| 2 | `has_texture` | `app/client/slot_data_render.cpp:276` | builder: 0x6A8A53 tests the argument |
+| 2 | `has_mesh` | `app/client/slot_data_render.cpp:277` | builder: 0x6A8A5B tests +0x0C |
+| 2 | `container` | `app/client/slot_data_render.cpp:279` | builder: 0x6A8A6E reloads the bone at +0x1C |
 | 2 | `kind` | `app/client/slot_data_render.cpp:445` | builder: parameter of Unknown_6A90A0 |
 | 2 | `iface` | `app/client/slot_data_render.cpp:445` | builder: parameter of Unknown_6A90A0 |
 | 2 | `item` | `app/client/slot_data_render.cpp:450` | builder: the inventory window (slot +0x90) |
@@ -23177,6 +23174,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `font` | `app/client/ui_registration.cpp:2487` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:2501` | builder |
 | 2 | `text` | `app/client/ui_registration.cpp:2543` | builder |
+| 2 | `last` | `app/client/ui_registration.cpp:2557` | builder: 0x5FB22E takes end - 1 |
 | 2 | `email` | `app/client/ui_registration.cpp:3038` | builder |
 | 2 | `username` | `app/client/ui_registration.cpp:3069` | builder |
 | 2 | `username` | `app/client/ui_registration.cpp:3100` | builder |
@@ -23340,7 +23338,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/ui_shard.cpp:61` | builder: parameter of ShardInterface::ShardInterface |
 | 2 | `layer` | `app/client/ui_shard.cpp:61` | builder: parameter of ShardInterface::ShardInterface |
 | 2 | `task` | `app/client/ui_shard.cpp:268` | builder: parameter of Clear_Result |
-| 2 | `galaxies` | `app/client/ui_shard.cpp:516` | builder |
+| 2 | `galaxies` | `app/client/ui_shard.cpp:512` | builder: 0x617736 takes a snapshot of +0xF6C |
+| 2 | `it` | `app/client/ui_shard.cpp:514` | builder: ebp at 0x617781 |
+| 2 | `galaxy` | `app/client/ui_shard.cpp:517` | builder: the first copy at 0x61778B |
+| 2 | `GalaxyIterator` | `app/client/ui_shard.cpp:518` | builder: 0x6177F7 advances by 0x60 |
+| 2 | `first` | `app/client/ui_shard.cpp:519` | builder: 0x6177E2 loads +0xDC first |
+| 2 | `range` | `app/client/ui_shard.cpp:520` | builder: eax and ecx at 0x6177EE |
+| 2 | `entry` | `app/client/ui_shard.cpp:524` | builder: 0x617805 addresses the second copy |
 | 2 | `view` | `app/client/ui_shard.h:24` | builder: parameter of ShardInterface |
 | 2 | `layer` | `app/client/ui_shard.h:24` | builder: parameter of ShardInterface |
 | 2 | `Process_Input` | `app/client/ui_shard.h:27` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
@@ -23372,6 +23376,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Mesh` | `app/client/ui_shipcust.cpp:125` | builder: parameter of ini |
 | 2 | `Strings` | `app/client/ui_shipcust.cpp:125` | builder: parameter of ini |
 | 2 | `index` | `app/client/ui_shipcust.cpp:238` | builder: the decal number made zero-based (0 becomes 0x7FFFFFF) |
+| 2 | `d` | `app/client/ui_shipcust.cpp:559` | builder: 0x6225EC reads the assigned description at +0x44 |
+| 2 | `pos` | `app/client/ui_shipcust.cpp:583` | builder: 0x62266C-0x62267C, the preview origin |
+| 2 | `size` | `app/client/ui_shipcust.cpp:585` | builder: 0x622684 and 0x62268C, the preview dimensions |
 | 2 | `text` | `app/client/ui_shipcust.cpp:841` | builder |
 | 2 | `index` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Set_Decal |
 | 2 | `hidden` | `app/client/ui_shipcust.cpp:1279` | builder: desired hidden state (!on) |
@@ -23622,6 +23629,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `npc_line` | `app/client/ui_talkt.cpp:203` | builder |
 | 2 | `player_line` | `app/client/ui_talkt.cpp:229` | builder |
 | 2 | `sclient` | `app/client/ui_talkt.cpp:336` | builder |
+| 2 | `select_sound` | `app/client/ui_talkt.cpp:538` | builder: 0x64D422 and 0x64D48B pass the sound name and mode |
+| 2 | `click` | `app/client/ui_talkt.cpp:550` | builder: 0x64D45F passes the sound name and mode |
+| 2 | `click` | `app/client/ui_talkt.cpp:612` | builder: 0x64D683 passes the sound name and mode |
 | 2 | `name` | `app/client/ui_talkt.cpp:632` | Play_Dialog's file name at +0x11C |
 | 2 | `name` | `app/client/ui_talkt.cpp:632` | builder: parameter of name |
 | 2 | `split` | `app/client/ui_talkt.cpp:780` | builder |

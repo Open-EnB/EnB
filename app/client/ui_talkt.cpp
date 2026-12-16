@@ -23,7 +23,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "ui_talkt.h"
-
+#include <utility>
 
 
 
@@ -532,35 +532,35 @@ bool TalkTreeInterface::Unknown_64D3E0()
 	return(Quit_Talk_Tree(QuitAction));
 }
 
-// 0x64D400; D130: the dead Responses.size() read after the second append is not the client's: it sends that append's _Grow out of line as in the client
+// 0x64D400
 bool TalkTreeInterface::Process_Input(int event_id)
 {
+	const std::pair<const char *, int> select_sound("Roll_Select02b.wav", 2);	// NAME 2 builder: 0x64D422 and 0x64D48B pass the sound name and mode
 	switch (event_id) {
 		case 6:
 		case 11:
-			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
+			SoundLibrary::Play_2D_Sound(select_sound.first, select_sound.second);
 			SelectedResponse = TALK_TREE_QUIT;
 			Unknown150 = true;
 			return(true);
-		case 7:
+		case 7: {
 			if (!Buttons[BTTN_MORE]->Is_Enabled()) {
 				return(true);
 			}
-			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
+			const std::pair<const char *, int> click("fontclick.wav", 2);	// NAME 2 builder: 0x64D45F passes the sound name and mode
+			SoundLibrary::Play_2D_Sound(click.first, click.second);
 			Buttons[BTTN_MORE]->Enable(false);
 			Unknown_64DB20(false);
 			return(true);
+		}
 		case 9:
-			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
+			SoundLibrary::Play_2D_Sound(select_sound.first, select_sound.second);
 			Unknown_64E430(false);
 			return(true);
 		case 12:
 			return(true);
 	}
 	event_id--;
-
-
-
 
 
 
@@ -608,9 +608,9 @@ bool TalkTreeInterface::Process_Input(int event_id)
 	FAIL_IF(event_id >= (int)Responses.size()) return(true);
 	SelectedResponse = Responses[event_id].Unknown00;
 	Unknown_64D100();
-	PlayerReplyText += Responses[event_id].Text;
-	PlayerReplyText += " "; Responses.size();	// device (D302): dead-read x1, holds 0x64D400; dead read (D130)
-	SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
+	PlayerReplyText += Responses[event_id].Text; PlayerReplyText += " ";
+	const std::pair<const char *, int> click("fontclick.wav", 2);	// NAME 2 builder: 0x64D683 passes the sound name and mode
+	SoundLibrary::Play_2D_Sound(click.first, click.second);
 	Unknown150 = true;
 	return(true);
 }

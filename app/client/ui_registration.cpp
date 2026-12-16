@@ -2006,7 +2006,7 @@ void RegistrationInterface::Unknown_5F8DB0(bool arg)
 	}
 	button->Release_Ref();
 }
-#pragma auto_inline(off)  // device (D302): auto-inline, holds 0x5F9460 (the client calls 0x5F8EA0 out of line from it and 0x5FBD30; with line 2034)
+
 // @0x5F8EA0
 bool RegistrationInterface::Unknown_5F8EA0(int month, int day, int year)
 {
@@ -2024,14 +2024,14 @@ bool RegistrationInterface::Unknown_5F8EA0(int month, int day, int year)
 		valid = false;
 	}
 	if (valid) {
-		if (day < 1 || day > days) {
+		if (day < 1) {
+			valid = false;
+		} else if (day > days) {
 			valid = false;
 		}
 	}
 	return(valid);
 }
-
-#pragma auto_inline(on)  // device (D302): auto-inline, the end of line 2009's
 // @0x5F8F60
 bool RegistrationInterface::Unknown_5F8F60(const char *text)
 {
@@ -2526,7 +2526,7 @@ void RegistrationInterface::Unknown_5FB030()
 	label->Release_Ref();
 }
 
-// (the dead number.size() reads after the end() test and the erase spend the inline budget: append, _Freeze and erase(pos, 1) called out of line as the client's; D272)
+// 0x5FB1EA checks the last character. 0x5FB22E takes its address from the new end for erase at 0x5FB245.
 // @0x5FB0C0
 void RegistrationInterface::Unknown_5FB0C0()
 {
@@ -2553,8 +2553,8 @@ void RegistrationInterface::Unknown_5FB0C0()
 			}
 		}
 		delete text;
-		if (number.length() != 0 && *(number.end() - 1) == '-') { number.size(); number.size();  // device (D302): dead-read x3 (two here, one on the next line), holds 0x5FB0C0
-			number.erase(number.end() - 1); number.size();  // device (D302): dead-read, line 2556's third
+		if (number.length() != 0 && number.rbegin()[0] == '-') {
+			std::string::reverse_iterator last(number.end()); number.erase(&last[0]);  // NAME 2 builder: 0x5FB22E takes end - 1
 		}
 		gadget->Set_String(number.c_str(), false);
 	}
@@ -4421,7 +4421,7 @@ void RegistrationInterface::Unknown_603B20()
 **	  constructor out of line, as the client has them. The status table ends at 0xB86048, where the payment type
 **	  names and descriptions follow (two 7-entry tables).
 **	- 0x5F9460 (byte-exact): the day box refilled for the month (DaysInMonth 0xAF6F58; 29 when 0x5F8EA0 accepts
-**	  29 February of the year box's year; the year through an inline layer plus one dead size(): the budget). 0x5FB0C0 (functional): the card number field (map +0xF8, id 0x2B)
+**	  29 February of the year box's year; the year through an inline layer plus one dead size(): the budget). 0x5FB0C0 (byte-exact): the card number field (map +0xF8, id 0x2B)
 **	  regrouped in fours with '-', at most 19 characters, in states 0x11 / 0x14.
 **
 **	Builder reg2, 2026-11-04:
