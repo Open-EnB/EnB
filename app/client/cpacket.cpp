@@ -416,10 +416,10 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (!object) return(true); { unsigned id = sclient->AvatarID;
 		if (GameID == id) {
-			static int requests;	// 0xBE7D6C  // NAME 1: what it counts
-			if (++requests > 32) {
+			static int time_request_clock;	// 0xBE7D6C  // NAME 2 builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests
+			if (++time_request_clock > 32) {
 				sclient->Send_Packet(&RequestTimePacketClass());
-				requests = 0;
+				time_request_clock = 0;
 			}
 			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == PositionalStateClass::AVATAR) {
 				AvatarPositionalStateClass *motion = (AvatarPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);	// NAME 2 builder: the object's avatar state
@@ -464,10 +464,10 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)  // NA
 	if (object) {
 		unsigned id = sclient->AvatarID;  // NAME 2 builder
 		if (GameID == id) {
-			static int requests;	// 0xBE7D70  // NAME 1: what it counts
-			if (++requests > 32) {
+			static int time_request_clock;	// 0xBE7D70  // NAME 2 builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests
+			if (++time_request_clock > 32) {
 				sclient->Send_Packet(&RequestTimePacketClass());
-				requests = 0;
+				time_request_clock = 0;
 			}
 			if (object->PositionalState && object->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
 				((AvatarPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
