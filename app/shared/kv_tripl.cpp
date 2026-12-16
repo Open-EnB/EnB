@@ -58,9 +58,9 @@ KVTripleListClass::KVTripleListClass(const KVTripleListClass &src)
 {
 	*this = src;
 }
-// 0x4B8DC0: the dead V.size() after the members' construction sends the bucket vector's constructor 0x4BA530 out of line (D272)
+// 0x4B8DC0
 KVTripleListClass::KVTripleListClass(const KVTripleListClass &src, const char *prefix)
-{ V.size();	// device (D302): dead-read, holds 0x4B8DC0 0x4BA530 (DV2 2026-12-09: without it res 81; Get_Count() / Get(i) in the loop, an int index or a count local do not stand for it)
+{
 	char *match = new char[strlen(prefix) + 2];
 	strcpy(match, prefix);
 	strcat(match, ".");
@@ -68,8 +68,8 @@ KVTripleListClass::KVTripleListClass(const KVTripleListClass &src, const char *p
 	for (unsigned int i = 0; i < src.V.size(); i++) {
 		KVTripleClass *triple = src.V[i];
 		G_ASSERT(triple);
-		if (strncmp(match, triple->Key, len) == 0) {
-			Add(new KVTripleClass(triple->Key + len, triple->Value, 0));
+		if (strncmp(match, triple->Get_Key(), len) == 0) {
+			Add(new KVTripleClass(triple->Get_Key() + len, triple->Value, 0));
 		}
 	}
 	delete [] match;

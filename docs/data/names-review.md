@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5122 | 204 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5959 | 25 |
-| 2 | one namer's description of what it is or does | 14941 | 2914 |
+| 2 | one namer's description of what it is or does | 14942 | 2918 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15990 | 4100 |
 
 ## For review (score 3 and below)
@@ -29424,10 +29424,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `string` | `app/shared/px_callback_type.h:33` | what it does |
 | 2 | `event` | `app/shared/px_callback_type.h:33` | what it does |
 | 2 | `size` | `app/shared/px_callback_type.h:34` | what it does |
-| 2 | `awbox` | `app/shared/px_collision.cpp:239` | builder |
-| 2 | `awbox` | `app/shared/px_collision.cpp:239` | builder: parameter of awbox |
-| 2 | `center` | `app/shared/px_collision.cpp:239` | builder: parameter of awbox |
-| 2 | `cx` | `app/shared/px_collision.cpp:239` | builder: parameter of awbox |
+| 2 | `awbox` | `app/shared/px_collision.cpp:239` | builder: A's box in world coordinates |
+| 2 | `b_intersects` | `app/shared/px_collision.cpp:252` | B against A at 0x454BD3 |
+| 2 | `a_intersects` | `app/shared/px_collision.cpp:259` | A against B at 0x454C50 |
+| 2 | `hit` | `app/shared/px_collision.cpp:277` | cast result at 0x454E73 |
+| 2 | `hit` | `app/shared/px_collision.cpp:296` | cast result at 0x4551B8 |
 | 2 | `PxObject` | `app/shared/px_collision.h:25` | the boxes' owner (PxBox::Owner) |
 | 2 | `owner` | `app/shared/px_collision.h:28` | stored at +0x00 |
 | 2 | `owner` | `app/shared/px_collision.h:29` | as PxBox's |
