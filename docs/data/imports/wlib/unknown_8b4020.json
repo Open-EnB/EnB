@@ -1,0 +1,16 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "Build_CRC64_Table..Unknown_8B41C0 (client 0x8B4020-0x8B42F0, between wlib's unknown_8b3e70.cpp and critsec.cpp; provisional name, D137): CRC-64 table builder and buffer / C-string updaters, split from unknown_8b3e70.cpp by the client's .bss (crc64_table 0xBF48B8 follows the CRC-32 object's padded .bss, up4(0x401 + 0x401/5) from 0xBF43E4, aligned 8)",
+ "expected": {
+  "Z": 0
+ },
+ "headers_from": null,
+ "in_tree": [
+  "0x8B4020",
+  "0x8B40A0",
+  "0x8B41C0"
+ ],
+ "merged": [],
+ "name": "unknown_8b4020.cpp"
+}
