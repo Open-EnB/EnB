@@ -1285,7 +1285,7 @@ class names at NAME 2 / 3), so no candidate can hit until those are the client's
 
 **Reopened for `.data` (D313).** The three steps below are measured with `tools/vc6/inclink.py` (step 1, a synthetic program
 on the workstation's VC6 with the app's flags and the exact build's link options), `tools/re/stage1data.py` (step 2)
-and `build.py link --program client-exact --stage1 TREE` (step 3).
+and `build.py link --program client-exact` (step 3).
 
 **Step 1: LINK 6.00's incremental update of `.data`.** Measured on a synthetic program (six objects; one, `a.cpp`,
 recompiled in a changed form and linked again over the `.ilk`):
@@ -1362,11 +1362,17 @@ each, at 0xB6EA28 and 0xB70A60, placed by best fit): the stand-in keeps them in 
 (#83, #82); left out, stage 1 gives them to the later objects and `.data` moves on by 8 at chat_window and 16 more at
 client.obj.
 
-**Step 3: the two-stage exact build.** `build.py link --program client-exact --stage1 TREE` (TREE: a checkout of
-build/2004-02-05 with app built there) links stage 1 with TREE's objects of the sources that differ from ours, then
-stage 2 with ours over the `.ilk` (`imageloop.py --stage1 TREE` runs it). By source, not by object bytes: a checkout at
-another path length compiled 93 of app's objects differently (D311), and its ui_registration.obj, unequal to ours,
-gave the same image. The stand-in for ui_registration is `stage1data.py standin`'s output: today's source with 190 literals
+**Step 3: the two-stage exact build.** `build.py link --program client-exact` (and `imageloop.py`) links stage 1
+with the stand-in objects, then stage 2 with ours over the `.ilk`. Since 2026-12-15 (the user's design) the stage-1
+tree is automatic: build/2004-02-05's own changes against its merge base with HEAD (derived from git at each link,
+read with `git show`, never checked out) are written over a copy of our working tree in `.work/s1dir` (whole-file
+stand-ins; tools/ changes such as libdefs.py's main.cpp /YX as a patch on ours), and only the stand-ins compile there
+(a /YX one after the earlier sources of its chunk, as the full build). The path is as long as the old hand-kept
+`.work\wt\S1` (a tree at another path length compiled 93 of app's objects differently, D311): the five stand-in
+objects equal that layout's but for the COFF stamp, and the image equals the hand-kept way's but for the three link
+stamps (8,284,161 masked, 2026-12-15). A stand-in file our tree changed since the merge base stops the link
+(`--allow-stale` for diagnosis); `--stage1 TREE` stays as an override, `--one-link` is the one-stage link check
+(D326). The stand-in for ui_registration is `stage1data.py standin`'s output: today's source with 190 literals
 given placeholders of their old lengths (three assert macros written out so their `#expr` text can change, `__FILE__`
 through `#line`), and the plain `.data` 8 bytes shorter (`Unknown_B85ED8` read as `Unknown_B85EDC`: its 4 bytes and
 `RegistrationPages`' alignment pad; its `"-"` is inpkeys.obj's; which 8 bytes the old object lacked is not evidenced).
@@ -1473,8 +1479,9 @@ destructor defined after C { A a; B b; } gives `~B`, `~A`; defined before C, in-
 **The thunk table fixes the first app slot (stage 1).** The first app slot is align16(thunk table end + 0xFFFD): the
 client's stage 1 has 19,976 thunks and puts it at 0x429630; ours may hold 19,975-19,977 thunks, and removing one thunk
 drops all `.text` by 0x10, so a thunk removal is paired with a genuine client thunk we lack. A `static` function gets no
-incremental thunk (the client thunked four such functions: make them external or inline). The stage-1 tree must carry
-every source edit (or stage 2 places the object by position); an order-only fix needs its stage-1 mirror.
+incremental thunk (the client thunked four such functions: make them external or inline). The stage-1 tree carries
+every source edit by itself (our tree with only the stand-ins replaced, step 3); an edit to a stand-in file itself
+needs its stand-in updated on build/2004-02-05 (the link stops until then).
 **The `.data` tail and the `.bss` start (the -48 root; image builder IM3, 2026-12-13).** The client's `.bss` started 48
 bytes after ours (0xBDA908, 1,286 references, against 0xBDA8D8) with every initialised `.data` byte in place and the zero
 tail after LIBCIMT's `_ios.obj` (0xBD3398) unreferenced. LINK 6.00's full incremental link (synthetic links with the
