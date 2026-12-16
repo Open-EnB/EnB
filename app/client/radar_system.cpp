@@ -243,7 +243,7 @@ void RadarSystem::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *star
 	}
 	if (ShowObjectNames) {
 		ClientObjectClass *target = mouse_target.Get_Target();
-		static ClientObjectClass *last_selected;  // NAME 2 builder: order-fit (bssorder: the client puts _PermStringInit before it, 2 variables; a weak tiebreak); was last
+		static ClientObjectClass *last_selected;  // NAME 2 builder; was last: order-fit (bssorder: the client puts _PermStringInit before it, 2 variables; a weak tiebreak)
 		if (target && last_selected != target) {
 			last_selected = target;
 			std::string text;

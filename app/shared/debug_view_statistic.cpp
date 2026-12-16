@@ -43,7 +43,7 @@ void DebugViewStatistic::Unregister(DebugViewStatistic *stat)
 // 0x4E7620 (the list's guarded atexit destructor 0x4E7690)
 std::vector<DebugViewStatistic *> &DebugViewStatistic::Get_List()
 {
-	static std::vector<DebugViewStatistic *> statistics;  // NAME 2 builder: order-fit (bssorder: the client puts the vector 0xBE55F8 before its guard 0xBE5600, 2 variables; a weak tiebreak); was list
+	static std::vector<DebugViewStatistic *> statistics;  // NAME 2 builder; was list: order-fit (bssorder: the client puts the vector 0xBE55F8 before its guard 0xBE5600, 2 variables; a weak tiebreak)
 	return(statistics);
 }
 

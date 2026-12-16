@@ -687,7 +687,7 @@ void RefineryInterface::Unknown_5EDFD0()
 // 0x5EE460
 static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5EE460: neutral (D10) / the FAIL_IFs'
 {
-	static std::string unknown_name("Unknown Item");	// NAME 2 builder: order-fit (bssorder: the client puts it after _PermStringInit, 3 variables; a weak tiebreak); was unknown_item
+	static std::string unknown_name("Unknown Item");	// NAME 2 builder; was unknown_item: order-fit (bssorder: the client puts it after _PermStringInit, 3 variables; a weak tiebreak)
 	FAIL_IF(!auxdata) return(unknown_name);
 	FAIL_IF(!client) return(unknown_name);
 

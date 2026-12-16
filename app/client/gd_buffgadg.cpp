@@ -16,7 +16,7 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwmath\vector2.h"
 
-static DurationClass Pulse_Time(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 2 builder: order-fit (bssorder: the client puts it before Get_Element's guard 0xBE5FA8, 3 variables; a weak tiebreak), was PulseTime (NAME 3): what 0x665F20 does with it
+static DurationClass Pulse_Time(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 2 builder; was PulseTime: order-fit (bssorder: the client puts it before Get_Element's guard 0xBE5FA8, 3 variables; a weak tiebreak); (NAME 3): what 0x665F20 does with it
 static float PulseSpeedMax = 15.0f;	// 0xB8CEC4  // NAME 1: what 0x665F20 clamps with it
 static float PulseSpeedMin = 3.0f;	// 0xB8CEC8  // NAME 1: what 0x665F20 clamps with it
 // 0x665180
@@ -92,7 +92,7 @@ int BuffDataClass::Get_Active_Count() const
 const BuffElementStruct &BuffDataClass::Get_Element(unsigned int index) const
 {
 	FAIL_IF(index >= Elements.size()) {
-		static BuffElementStruct empty_element("", "", 0, 0, false);  // NAME 2 builder: order-fit (bssorder: the client puts it and Pulse_Time before its guard, 3 variables; a weak tiebreak); was empty
+		static BuffElementStruct empty_element("", "", 0, 0, false);  // NAME 2 builder; was empty: order-fit (bssorder: the client puts it and Pulse_Time before its guard, 3 variables; a weak tiebreak)
 		return empty_element;
 	}
 	return Elements[index];
@@ -205,7 +205,7 @@ void BuffGadgetClass::On_Frame_Update()
 			Set_Opacity(Unknown_BC / Unknown_B8);
 		}
 	} else if (!Info.IsPermanent && left < DurationClass(Pulse_Time.Time * 1000)) {
-		float speed = (DurationClass(Pulse_Time.Time * 1000) - left).Get() * 0.0005f;
+		float speed = (DurationClass(Pulse_Time.Time * 1000) - left).Get() * 0.0005f;  // NAME 2 builder
 		if (speed < PulseSpeedMin) {
 			speed = PulseSpeedMin;
 		} else if (speed > PulseSpeedMax) {
