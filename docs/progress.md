@@ -4,6 +4,40 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-16 (06:15 PST, overnight; coordinator run in EnB-TestBench on det/lockstep, not pushed, the user away): the deterministic test bed (test-plan section 11): a virtual clock in the client, input and shots by frame, and a test server of our own on the same clock; retail against retail equal on the login and character screens, the default set 1 / 26 -> 11 / 26 SAME (ours against retail 22 / 26); no reconstruction change
+
+- **Why:** retail measured against retail failed (the 2026-12-14 control 1 / 26 SAME): the shots differed in what the
+  harness does not control (the clock: the planet in draw 7, the bars' sparkle; antreplay's real-time pace; the
+  capture's frame pacing; random picks), not in noise a tolerance can learn. The plan removes the variation instead
+  (EnB-TestBench `docs/test-plan.md` section 11, the plan of record, with the table of where client.exe reads time,
+  randomness and threads).
+- **The user's decisions (D327):** a test server of our own in EnB-TestBench replaces the local Net-7 server and
+  antprox for the tests; the C# antreplay is not kept. Net-7 came under git (`C:\EnBDevelopment\Net7`, local only:
+  tag `svn-r2935` = SVN trunk r2935 as checked out, then the local changes as one commit; Net7Proxy is its own repo).
+- **Built (EnB-TestBench `det/lockstep`, 0d621bf + the status commit; eleven builders, Opus / Sonnet / agy Gemini):**
+  the clock layer `detclock.c` in the d3d8 proxy (census, virtual clock with a fixed epoch, the texture loader's
+  barrier, Get_Milliseconds' origin rebased, lock-spin waits kept out of the clock, TZ=UTC0, the key seed's inputs
+  fixed; `docs/determinism-census.md`), input and shots at scheduled frames, Miles' position answers on the virtual
+  clock, pristine instance files per session, the exact checker (`baseline.py verify --exact`, `compare-runs`),
+  `e2e.py --det` / `detrun.py`, and the test server (`tools/testserver/`, C++ on EnB-Next as a submodule; login,
+  character select and create, master and sector over EA-UDP, recorded playback with handoffs, the client pointed at
+  it by its ini reads served in-process, the network gate; `docs/test-server.md`). The whole default set passes on it,
+  retail and ours, with no antprox.
+- **Measured (exact):** the movie and login page equal retail / retail and ours / retail; ts_charselect and
+  ts_charcreate equal in every shot, draw log, pixel and server message (key exchanges included), retail three times,
+  ours three times, ours against retail; ts_account equal within one path of the slot click (runs split 5 / 9);
+  the default set on the test server under the gate: retail / retail 11 / 26 SAME (one UI sound a frame late in one
+  run shifts the rest of its session), ours / retail 22 / 26.
+- **Found for the reconstruction:** ours sends a different LOGIN byte 128 and, in one run of three, garbage in
+  GLOBAL_CREATE_CHARACTER 528-538 where retail sends zeros (section 4 F).
+- **Calls** (coordinator, D246): builders on TestBench worktrees under a host-wide client lock
+  (`.work/coord/clientlock.py`), one game client on the screen at a time; the gate syncs at the client's first network
+  read after the clock moves, not at Present (the sector load presents nothing); the server's time stamps are the
+  shared virtual clock + K; a SAME over nothing compared is refused.
+- **For the user:** `det/lockstep` is local (TestBench), ready for review; push and PR when you have looked (it sits on
+  `d326-exact-is-ours`, not yet in TestBench main). The Net7 repository has no remote. test-plan section 11's status
+  lists what is open (the 1-frame jitter, play1's flight under the virtual clock, the client's garbage bytes).
+
 ### 2026-12-15 (night; interactive coordinator session on harness/d326-exact-is-ours, PR #663, the user at hand): client-exact links its two stages by itself (#670); the hand-kept stage-1 tree retired
 
 - **Done:** #670 (e2773131b, builder S1AUTO, Opus medium, ~193k tokens): `build.py link --program client-exact` makes
@@ -937,6 +971,7 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D324 | 2026-12-14 | the user: **replays stay the cheap, portable smoke check and the carrier of EA's own server content (the default set, about 5 minutes; `_play4` / `_play5` occasional, no handoff check); everything a server must answer is tested live on the local Net-7. No further replay-side antprox / antreplay work** (no request-gated replay, no `/DUMP:` under `/REPLAY`, no avatar mapping for recording 2, no `/spawn` in the replay); `_play7` retired with no replacement recording | the local Net-7 server and database now cover what the recordings stood in for; the replay set's unique value is EA content (other players, a group, a named ship's interrupt) and its cost and portability |
 | D325 | 2026-12-15 | the user: **the harness lives only in Open-EnB/EnB-TestBench** (public). The shared tools (e2e and its scenarios, clientrun, baseline / battery, machine.py, the d3d8shot and mss32log proxies, the checks over their logs, their tests) and the test plan left EnB; the runners of EnB's own test programs (clienttest, udpreplay, kerneltest, movietest, auxreplay, auxdata_smoke, auxspawn, convert, fetch_reference, the vidtest group) moved to `tools/tests/` and import the harness through `tools/tests/testbench.py` (ENB_TESTBENCH, else a clone beside the tree), which also runs a harness script against this tree: `python tools/tests/testbench.py e2e.py run ...`. The harness finds this tree through machine.py's `enb_root` | user |
 | D326 | 2026-12-15 | the user: **the clients under test are retail (EA or Net-7: the baselines), the two-stage exact image (`build/programs/client-exact`, EnB's deliverable: "ours"), EnB-Next's transitional build (only to prove a transition step) and its portable build.** The one-stage link (`build.py link --program client`) is no test target (EA never built the game that way): it stays the link check (unresolved symbols, linkgate). EnB-TestBench's clientrun / e2e / battery run the exact image by default, as retail is; the handoff's image figure is the exact image's (D286's one-stage figure no longer required) | user |
+| D327 | 2026-12-16 | the user: **the tests run against a test server of our own in EnB-TestBench (`tools/testserver/`, C++ sharing EnB-Next's code, single-threaded on the client's virtual clock, the client's own protocol with no proxy, scriptable per test), not against the local Net-7 server and antprox**; the C# antreplay is not kept (its playback lives in the test server); recordings are the server's conformance data and the default set's playback, driven scenarios the method. Net-7 is under git (local, `svn-r2935` first) and takes no change for the tests | only a server on the client's clock makes runs repeat exactly; a proxy and Net-7's threads and wall clock cannot be made deterministic cheaply, and Net-7 is a dead end for the long term |
 
 ## 3. Open decisions
 
@@ -1158,12 +1193,15 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
      difference a landing's effect. Check live whether ours stalls over 5 s at a starbase where retail does not (the
      question `_play7`, retired by D324, carried).
-   * The batteries against the retail runs of 2026-12-14 (log entry; five runs a scenario since 2026-12-15, store
-     5e28a20): the compare is not yet sound: retail's own control (`ctl-r-1214`) reads 1 / 26 SAME in the default set
-     with five runs (4 / 26 with three), the exact image 0 / 26, ours 22 / 26 (O's shots are BMP, R's and X's PNG:
-     check that first). Fix `baseline.py verify` until retail against retail reads SAME, then read the DIFFs below; then X's default set (3 / 26 SAME against O's 19), X's play1 `expect-ink` on the nameplate (116 against
-     250, 6 packets: the playback race?), O's sb_jobs_accept (MISSION_FORFEIT not seen) and sb_manufacture_make
-     (MANUFACTURE_ITEM_CATAGORY not seen), sp_dock / sp_land's draw counts on both (264 / 275 against 318 / 301).
+   * The deterministic test bed (EnB-TestBench `det/lockstep`, test-plan section 11 and its status): review and land
+     it; then the 1-frame jitter (a UI sound one frame late in one of two retail runs; ts_account's slot-click split),
+     play1's flight under the virtual clock (its warp target is never reached), masks by message field for the client's
+     own garbage bytes, the store captured again under `--det`, the live scenarios moved to the test server. Until then
+     the older battery notes stand: X's play1 `expect-ink`, O's sb_jobs_accept and sb_manufacture_make, sp_dock /
+     sp_land's draw counts.
+   * Check whether ours leaves a field uninitialized where retail writes it: LOGIN byte 128 differs from retail's in
+     every run (0x60 against 0xB8), and GLOBAL_CREATE_CHARACTER bytes 528-538 carry garbage in one of three runs of
+     ours where retail sends zeros (EnB-TestBench `docs/test-server.md` section 9).
    * B-01 (test-plan.md), the camctrl_pland fix, never exercised: Net-7 changed locally to send CAMERA_CONTROL 1 at a
      landing's arrival (`landing_camera=1` in Net7Config.cfg, off by default; build Net7\bin_local_b01, sources backed up
      as `*.orig-20261214`; swap with `.work/b01/swap_server.py in|out|status`); run `sp_land_cam7` on R, X and O.
