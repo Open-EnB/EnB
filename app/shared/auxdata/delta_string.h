@@ -39,7 +39,7 @@ protected: virtual bool Write(LinearBuffer *buf) const; public:									// +0x30
 
 	char *String;						// +0x84 (the asserts' name)
 
-	static int TypeID;		// the per-class global at +0x04 (0xBE3A9C)  // NAME 2 builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h)
+	static int TypeID;		// the per-class global at +0x04 (0xBE3A9C)  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 };
 
 #endif //__DELTA_STRING_H

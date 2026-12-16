@@ -58,7 +58,7 @@ public:
 
 // Per-class globals stored at +0x04 (E&B's own type information, rtti.h?): DeltaItem 0xBE3A78,
 // DeltaContainer 0xBE3A74 (its static TypeID: rtti.h's cast 0x598D80 compares it).
-extern int DeltaItemID; extern int Delta_Type_Counter;  // NAME 2 builder [DeltaItemID 2, Delta_Type_Counter 2]; was DeltaUnknownGlobal, DeltaUnknownCounter (then DeltaTypeCounter: order-fit, policy.obj's .bss has it after _PermStringInit, 0xBE3B44): DeltaItem's type number, order-fit (bssorder: delta.obj's 3 variables in the client's order 0xBE3A74 / 0xBE3A78 / 0xBE3A7C, a weak tiebreak); the counter (0xBE3B44) numbers them
+extern int DeltaItemID; extern int DeltaTypeCounter;  // NAME 2 builder [DeltaItemID 2, DeltaTypeCounter 3 agree]; was DeltaUnknownGlobal, DeltaUnknownCounter: DeltaItem's type number, order-fit (bssorder: delta.obj's 3 variables in the client's order 0xBE3A74 / 0xBE3A78 / 0xBE3A7C, a weak tiebreak); the counter (0xBE3B44) numbers them
 
 // A field's ChangeState (+0x70), a change state, not a version (the user's call, 2026-12-01): the frame step resets it
 // to DELTA_APPLIED every frame and Invalidate to DELTA_UNSET (the client's assert text !AuxData->Is_Valid() tests it);
@@ -120,7 +120,7 @@ public:
 	{
 		Unknown04 = TypeID;
 	}
-	static int TypeID;	// the per-class global at +0x04 (0xBE3A74)  // NAME 2 builder; was UnknownGlobal: each class's type number from Delta_Type_Counter (rtti.h's cast compares it), order-fit (bssorder: delta.obj and delta_money.obj take the client's .bss order with it; 2-3 variables, a weak tiebreak)
+	static int TypeID;	// the per-class global at +0x04 (0xBE3A74)  // NAME 2 builder; was UnknownGlobal: each class's type number from DeltaTypeCounter (rtti.h's cast compares it), order-fit (bssorder: delta.obj and delta_money.obj take the client's .bss order with it; 2-3 variables, a weak tiebreak)
 	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 0x4A55D0  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual ~DeltaContainer();													// +0x04 0x4A5070
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A5650

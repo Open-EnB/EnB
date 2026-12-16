@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5124 | 204 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5953 | 25 |
-| 2 | one namer's description of what it is or does | 15009 | 2915 |
+| 3 | two models agree, and the name follows the conventions | 5954 | 25 |
+| 2 | one namer's description of what it is or does | 15007 | 2915 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15962 | 4089 |
 
 ## For review (score 3 and below)
@@ -2302,9 +2302,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_685AB0` | `app/client/fontsys_cursor.h:35` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontsys_cursor.h:42` | neutral: parameter of Unknown_685680 |
 | 1 | `Unknown_BE67C8` | `app/client/fonttexture.cpp:12` | neutral (D10) |
-| 1 | `Unknown_6D8B90Class` | `app/client/fonttexture.cpp:13` | untagged neutral name |
-| 1 | `Unknown_BE67D0` | `app/client/fonttexture.cpp:14` | neutral (D10) |
-| 1 | `Unknown_BE67D4` | `app/client/fonttexture.cpp:15` | neutral (D10) |
+| 1 | `Unknown_BE67D0` | `app/client/fonttexture.cpp:13` | neutral (D10) |
+| 1 | `Unknown_BE67D4` | `app/client/fonttexture.cpp:14` | neutral (D10) |
+| 1 | `Unknown_6D8B90Class` | `app/client/fonttexture.cpp:16` | untagged neutral name |
 | 1 | `Unknown_BE67D8` | `app/client/fonttexture.cpp:17` | untagged neutral name |
 | 1 | `Unknown_6D8DC0` | `app/client/fonttexture.cpp:90` | untagged neutral name |
 | 1 | `unknown` | `app/client/fonttexture.cpp:90` | untagged neutral name |
@@ -14519,12 +14519,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/shared/auxdata/delta_money.cpp:30` | untagged neutral name |
 | 1 | `delta_money.h` | `app/shared/auxdata/delta_money.h:5` | provisional file name (the specialisation's members are delta_money.cpp's) |
 | 1 | `delta_numbering.h` | `app/shared/auxdata/delta_numbering.h:11` | provisional file name (no client string names the header) |
-| 1 | `TypeID` | `app/shared/auxdata/delta_numbering.h:25` | neutral: the class's type number from Delta_Type_Counter |
-| 1 | `TypeID` | `app/shared/auxdata/delta_numbering.h:26` | neutral: the class's type number from Delta_Type_Counter |
-| 1 | `TypeID` | `app/shared/auxdata/delta_numbering.h:27` | neutral: the per-class number from Delta_Type_Counter, its use not shown |
+| 1 | `TypeID` | `app/shared/auxdata/delta_numbering.h:25` | neutral: the class's type number from DeltaTypeCounter |
+| 1 | `TypeID` | `app/shared/auxdata/delta_numbering.h:26` | neutral: the class's type number from DeltaTypeCounter |
+| 1 | `TypeID` | `app/shared/auxdata/delta_numbering.h:27` | neutral: the per-class number from DeltaTypeCounter, its use not shown |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_string.cpp:23` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_template.h:32` | untagged neutral name |
-| 1 | `TypeID` | `app/shared/auxdata/delta_time.cpp:15` | neutral: the class's type number from Delta_Type_Counter |
+| 1 | `TypeID` | `app/shared/auxdata/delta_time.cpp:15` | neutral: the class's type number from DeltaTypeCounter |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_time.cpp:21` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/encode.cpp:131` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/shared/auxdata/encode.cpp:239` | untagged neutral name |
@@ -27772,9 +27772,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta.h` | `app/shared/auxdata/delta.h:19` | d24: header name assumed from the client's delta.cpp |
 | 2 | `DeltaVisitorClass` | `app/shared/auxdata/delta.h:38` | describes what it does |
 | 2 | `delta` | `app/shared/auxdata/delta.h:42` | builder: parameter of Visit |
-| 2 | `DeltaItemID` | `app/shared/auxdata/delta.h:61` | builder; was DeltaUnknownGlobal, DeltaUnknownCounter (then DeltaTypeCounter: order-fit, policy.obj's .bss has it after _PermStringInit, 0xBE3B44): DeltaItem's type number, order-fit (bssorder: delta.obj's 3 variables in the client's order 0xBE3A74 / 0xBE3A78 / 0xBE3A7C, a weak tiebreak); the counter (0xBE3B44) numbers them |
+| 2 | `DeltaItemID` | `app/shared/auxdata/delta.h:61` | builder; was DeltaUnknownGlobal, DeltaUnknownCounter: DeltaItem's type number, order-fit (bssorder: delta.obj's 3 variables in the client's order 0xBE3A74 / 0xBE3A78 / 0xBE3A7C, a weak tiebreak); the counter (0xBE3B44) numbers them |
 | 2 | `DeltaItemID` | `app/shared/auxdata/delta.h:61` | builder: parameter of DeltaItemID |
-| 2 | `Delta_Type_Counter` | `app/shared/auxdata/delta.h:61` | builder: parameter of DeltaItemID |
 | 2 | `DeltaChangeStateType` | `app/shared/auxdata/delta.h:67` | builder: the user's names (no client string names them); reset every frame, not monotonic |
 | 2 | `DELTA_UNSET` | `app/shared/auxdata/delta.h:69` | builder: the user's name; set by the constructor and Invalidate |
 | 2 | `DELTA_APPLIED` | `app/shared/auxdata/delta.h:70` | builder: the user's name; set by the per-frame step |
@@ -27801,7 +27800,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `EncoderMask` | `app/shared/auxdata/delta.h:112` | builder; was Unknown80 |
 | 2 | `DeltaContainer` | `app/shared/auxdata/delta.h:119` | builder |
 | 2 | `name` | `app/shared/auxdata/delta.h:119` | builder: parameter of DeltaContainer |
-| 2 | `TypeID` | `app/shared/auxdata/delta.h:123` | builder; was UnknownGlobal: each class's type number from Delta_Type_Counter (rtti.h's cast compares it), order-fit (bssorder: delta.obj and delta_money.obj take the client's .bss order with it; 2-3 variables, a weak tiebreak) |
+| 2 | `TypeID` | `app/shared/auxdata/delta.h:123` | builder; was UnknownGlobal: each class's type number from DeltaTypeCounter (rtti.h's cast compares it), order-fit (bssorder: delta.obj and delta_money.obj take the client's .bss order with it; 2-3 variables, a weak tiebreak) |
 | 2 | `visitor` | `app/shared/auxdata/delta.h:124` | builder: parameter of Add_Pairs |
 | 2 | `buf` | `app/shared/auxdata/delta.h:128` | builder: parameter of DeltaItem |
 | 2 | `base` | `app/shared/auxdata/delta.h:128` | builder: parameter of DeltaItem |
@@ -27818,7 +27817,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `index` | `app/shared/auxdata/delta_array.h:32` | builder: parameter of Get_Value |
 | 2 | `Get_Item` | `app/shared/auxdata/delta_array.h:34` | builder: describes what it does |
 | 2 | `index` | `app/shared/auxdata/delta_array.h:34` | builder: parameter of Get_Item |
-| 2 | `TypeID` | `app/shared/auxdata/delta_array.h:35` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
+| 2 | `TypeID` | `app/shared/auxdata/delta_array.h:35` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
 | 2 | `name` | `app/shared/auxdata/delta_array.h:60` | builder: parameter of DeltaArray |
 | 2 | `count` | `app/shared/auxdata/delta_array.h:60` | builder: parameter of DeltaArray |
 | 2 | `value` | `app/shared/auxdata/delta_array.h:60` | builder: parameter of DeltaArray |
@@ -27841,10 +27840,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/shared/auxdata/delta_item_array.h:28` | builder: parameter of DeltaItemVector |
 | 2 | `Get_Item` | `app/shared/auxdata/delta_item_array.h:30` | builder: what it returns |
 | 2 | `index` | `app/shared/auxdata/delta_item_array.h:30` | builder: parameter of Get_Item |
-| 2 | `TypeID` | `app/shared/auxdata/delta_item_array.h:32` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
+| 2 | `TypeID` | `app/shared/auxdata/delta_item_array.h:32` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
 | 2 | `name` | `app/shared/auxdata/delta_item_array.h:49` | builder: parameter of DeltaItemVector |
 | 2 | `count` | `app/shared/auxdata/delta_item_array.h:49` | builder: parameter of DeltaItemVector |
-| 2 | `TypeID` | `app/shared/auxdata/delta_item_array.h:78` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
+| 2 | `TypeID` | `app/shared/auxdata/delta_item_array.h:78` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
 | 2 | `DeltaMoney::DeltaMoney` | `app/shared/auxdata/delta_money.cpp:26` | builder |
 | 2 | `name` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
 | 2 | `value` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
@@ -27877,8 +27876,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `that` | `app/shared/auxdata/delta_money.h:36` | builder: parameter of caller |
 | 2 | `Get_Value` | `app/shared/auxdata/delta_money.h:37` | builder: what it returns |
 | 2 | `Value` | `app/shared/auxdata/delta_money.h:38` | describes what it does |
-| 2 | `TypeID` | `app/shared/auxdata/delta_numbering.h:28` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
-| 2 | `DeltaString::TypeID` | `app/shared/auxdata/delta_string.cpp:18` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
+| 2 | `TypeID` | `app/shared/auxdata/delta_numbering.h:28` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
+| 2 | `DeltaString::TypeID` | `app/shared/auxdata/delta_string.cpp:18` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
 | 2 | `buf` | `app/shared/auxdata/delta_string.cpp:82` | builder: parameter of DeltaString::Write |
 | 2 | `DeltaString::operator` | `app/shared/auxdata/delta_string.cpp:142` | builder: the copy |
 | 2 | `that` | `app/shared/auxdata/delta_string.cpp:142` | builder: parameter of DeltaString::operator |
@@ -27895,17 +27894,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Assign` | `app/shared/auxdata/delta_string.h:35` | describes what it does |
 | 2 | `Set` | `app/shared/auxdata/delta_string.h:36` | describes what it does |
 | 2 | `Get` | `app/shared/auxdata/delta_string.h:38` | describes what it does |
-| 2 | `TypeID` | `app/shared/auxdata/delta_string.h:42` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
+| 2 | `TypeID` | `app/shared/auxdata/delta_string.h:42` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
 | 2 | `DeltaTemplate` | `app/shared/auxdata/delta_template.h:32` | builder |
 | 2 | `name` | `app/shared/auxdata/delta_template.h:32` | builder: parameter of DeltaTemplate |
 | 2 | `value` | `app/shared/auxdata/delta_template.h:32` | builder: parameter of DeltaTemplate |
 | 2 | `visitor` | `app/shared/auxdata/delta_template.h:34` | builder: parameter of Add_Pairs |
 | 2 | `buf` | `app/shared/auxdata/delta_template.h:36` | builder: parameter of x4A6E60 |
 | 2 | `Get_Value` | `app/shared/auxdata/delta_template.h:46` | builder: what it returns, as the time field's |
-| 2 | `TypeID` | `app/shared/auxdata/delta_template.h:49` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
+| 2 | `TypeID` | `app/shared/auxdata/delta_template.h:49` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
 | 2 | `visitor` | `app/shared/auxdata/delta_template.h:61` | builder: parameter of Add_Pairs |
 | 2 | `buf` | `app/shared/auxdata/delta_template.h:63` | builder: parameter of x4A8270 |
-| 2 | `TypeID` | `app/shared/auxdata/delta_template.h:76` | builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h) |
+| 2 | `TypeID` | `app/shared/auxdata/delta_template.h:76` | builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h) |
 | 2 | `buf` | `app/shared/auxdata/delta_template.h:88` | builder: parameter of Write |
 | 2 | `Read` | `app/shared/auxdata/delta_template.h:106` | builder: DeltaItem's Read (thunk order not testable) |
 | 2 | `KVDeltaAccessorClass` | `app/shared/auxdata/delta_template.h:121` | builder |
@@ -28073,7 +28072,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find` | `app/shared/auxdata/permstr.h:36` | describes what it does |
 | 2 | `Print_Statistics` | `app/shared/auxdata/permstr.h:37` | describes what it does |
 | 2 | `_PermStringInit` | `app/shared/auxdata/permstr.h:50` | describes what it does (the class took the name PermStringInit: thunk order) |
-| 2 | `Delta_Type_Counter` | `app/shared/auxdata/policy.cpp:6` | builder: order-fit (bssorder, 2 variables: after _PermStringInit 0xBE3B40), the counter the Delta classes' type numbers come from; was DeltaTypeCounter |
 | 2 | `lookup` | `app/shared/auxdata/policy.cpp:222` | builder |
 | 2 | `delta` | `app/shared/auxdata/policy.cpp:224` | builder |
 | 2 | `policy.h` | `app/shared/auxdata/policy.h:17` | d24: header name assumed from the client's policy.cpp |
@@ -36083,6 +36081,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Visit` | `app/shared/auxdata/delta.h:41` | agree qwen+sonnet: describes what it does |
 | 3 | `Visit` | `app/shared/auxdata/delta.h:42` | agree qwen+sonnet |
 | 3 | `Visit_Children` | `app/shared/auxdata/delta.h:46` | agree qwen+sonnet: describes what it does |
+| 3 | `DeltaTypeCounter` | `app/shared/auxdata/delta.h:61` | agree: parameter of DeltaItemID |
 | 3 | `FullName` | `app/shared/auxdata/delta.h:107` | agree qwen+sonnet: describes what it does |
 | 3 | `Parent` | `app/shared/auxdata/delta.h:109` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Lookup` | `app/shared/auxdata/delta.h:137` | agree qwen+sonnet: after the asserts' Lookup |

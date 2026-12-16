@@ -29,7 +29,7 @@ public:
 	~DeltaItemVector();  // NAME 5 thunk confirmed
 	T *Get_Item(int index) const { return((T *)Items[index]); }	// (inline) the index-th item, typed; measured, not attested (an inline-only member has no thunk slot): GroupInterface 0x596770 reads the group's five members through one inline level over the element read (in place: six inline decisions wrong, res 174; an int index, unsigned res 113); identical code at the 12 exact functions measured through it, ui_faction 0x58DC20 154 -> 68  // device (D302): inline-helper, holds 0x596770 0x598920  // NAME 2 builder [index 2]: what it returns
 
-	static int TypeID;	// the per-class global at +0x04 (0xB00F54's: 0xC41624)  // NAME 2 builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h)
+	static int TypeID;	// the per-class global at +0x04 (0xB00F54's: 0xC41624)  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 };
 
 // TypeID: defined in delta_numbering.h
@@ -75,7 +75,7 @@ public:
 	DeltaDerivedItemArrayClass(const char *name, unsigned int count);
 	~DeltaDerivedItemArrayClass();	// user-declared: Ship's destructor stores 0xB00B0C first (0x6F8EA9)  // NAME 1: the class's (neutral)
 
-	static int TypeID;	// the per-class global at +0x04 (delta_numbering.h)  // NAME 2 builder; was UnknownGlobal: the class's type number from Delta_Type_Counter (delta.h)
+	static int TypeID;	// the per-class global at +0x04 (delta_numbering.h)  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 };
 
 template<class T> DeltaDerivedItemArrayClass<T>::DeltaDerivedItemArrayClass(const char *name, unsigned int count) :
