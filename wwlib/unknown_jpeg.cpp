@@ -227,7 +227,7 @@ bool JPEGWriterClass::Write(const char * filename, const unsigned char * pixels,
 	width = width / 8 * 8;
 	height = height / 8 * 8;
 
-	File = _TheWritingFileFactory->Get_File(filename);
+	File = _TheFileFactory->Get_File(filename);
 	if (File != NULL) {
 		File->Open(FileClass::WRITE);
 
@@ -258,7 +258,7 @@ bool JPEGWriterClass::Write(const char * filename, const unsigned char * pixels,
 
 		Write_Marker(0xFFD9);
 		File->Close();
-		_TheWritingFileFactory->Return_File(File);
+		_TheFileFactory->Return_File(File);
 		File = NULL;
 		return true;
 	}
