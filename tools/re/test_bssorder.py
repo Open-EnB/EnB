@@ -38,6 +38,34 @@ class Identifier(unittest.TestCase):
         self.assertEqual(B.identifier('_$S216'), '$S216')
 
 
+class Keys(unittest.TestCase):
+    RENDER = '_?verts@?6??render_box@BoxRenderObjClass@@IAEXAAVRenderInfoClass@@ABVVector3@@1@Z@4PAV4@A'
+    VIS = '_?verts@?3??vis_render_box@BoxRenderObjClass@@IAEXAAVSpecialRenderInfoClass@@ABVVector3@@1@Z@4PAV4@A'
+    GUARD = '_?$S219@?6??render_box@BoxRenderObjClass@@IAEXAAVRenderInfoClass@@ABVVector3@@1@Z@4EA'
+    POOL_A = '?Allocator@?$AutoPoolClass@VAABTreeLinkClass@@$0BAA@@@0V?$ObjectPoolClass@VAABTreeLinkClass@@$0BAA@@@A'
+    POOL_B = '?Allocator@?$AutoPoolClass@VAABTreeNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VAABTreeNodeClass@@$0BAA@@@A'
+
+    def test_repeated_identifiers_stay_apart(self):
+        # two functions' `verts` and two templates' `Allocator` (boxrobj, aabtreecull, 2026-12-16)
+        ks = B.keys([self.RENDER, self.VIS, self.POOL_A, self.POOL_B, '?IsInitted@BoxRenderObjClass@@1_NA'])
+        self.assertEqual(len(set(ks)), 5)
+        self.assertEqual(ks[4], 'IsInitted')
+        self.assertEqual(B.label(ks[0]), 'verts@render_box')
+        self.assertEqual(B.label(ks[2]), 'Allocator')
+
+    def test_guards(self):
+        # a function's guard keys without its number (the counter moves it); unscoped ones by rank
+        self.assertEqual(B.key(self.GUARD), B.key(self.GUARD.replace('$S219', '$S223')))
+        self.assertEqual(B.label(B.key(self.GUARD)), '$S@render_box')
+        self.assertEqual(B.keys(['_$S227', '_$S221', '_$S233', '_Pixel_Shader']), ['$S#1', '$S#0', '$S#2', 'Pixel_Shader'])
+
+    def test_renames_undone(self):
+        # check's renames hit every token of the text: the keys come back to the old names
+        back = {'pts': 'verts', 'Map': 'Table'}
+        self.assertEqual(B.keys([self.RENDER.replace('verts', 'pts'), '?Map@@3HA'], back),
+                         B.keys([self.RENDER, '?Table@@3HA']))
+
+
 class Rules(unittest.TestCase):
     def test_slot(self):
         # binary.md 5.15's measured slots

@@ -18,6 +18,12 @@ the text, and compares the object's .bss order with the client's.
                                                          order equal the client's (hits / total, per library)
     python tools/re/bssorder.py check SRC [--rename OLD=NEW]...  compile SRC (repo-relative .cpp) with the renames,
                                                          print the predicted order and MATCH / DIFFER against the client
+    python tools/re/bssorder.py client OBJ --full         the same with full symbols and each slot's size
+    python tools/re/bssorder.py guards SRC [--at REGEX] [--max N]   the $S counter probe: for k = 0..N, k guarded
+                                                         function statics inserted before the first line of the
+                                                         faithful text matching REGEX (default: the top) shift every
+                                                         later $S number by k; prints the guards and MATCH / DIFFER,
+                                                         i.e. which counter shift the client's guards fit
     python tools/re/bssorder.py audit [--limit N]          the oracle's fidelity: every app object compiled unchanged
                                                          must reproduce the built object's order
     python tools/re/bssorder.py false-accept SRC [--trials N]    the same with each variable renamed at random: how
@@ -28,6 +34,16 @@ whose fixup both images have, at the same address, pairs our target with the cli
 has no client address and is left out of the comparison (the order of the others still counts). App objects are
 placed by the link's slot rule (exact_order, up4(S + S/5), section alignment, a COMDAT at its first object; checked
 against the map's publics); a library member by one of its publics. Tests: test_bssorder.py.
+
+Variables are compared by key (`keys`): a global or a class's static by its identifier; a function's local static
+(guards included) and a template class's static by their full symbol, since their identifiers repeat in one object
+(two functions' `verts`, AutoPoolClass<A>'s and <B>'s `Allocator`), with a guard's number removed; an unscoped
+`$S<n>` (a class static's destructor guard) by its rank among the object's unscoped guards in number order.
+
+VC6's $S counter (measured 2026-12-16, bsslib): one number per static data member *declared* in any class body
+(defined or not, used or not), 3 per global with a dynamic initialiser (5 with a destructor), 1 per function-static
+guard; unused inline functions' statics cost nothing. A guard's number, and so its .bss place, therefore depends on
+every header's static members in front of it: `guards` measures the shift the client's TU had.
 """
 import argparse
 import bisect
@@ -88,6 +104,43 @@ def identifier(symbol):
     return s[1:] if s.startswith('_') else s
 
 
+def _scoped(sym):
+    """A function's local static (_?name@?N??func@...) or a template class's static (?name@?$Class@...)."""
+    return (sym.startswith('_?') and '@?' in sym) or sym.lstrip('_').startswith('?') and '@?$' in sym
+
+
+def key(sym):
+    """The comparison key of one .bss symbol (see the module's docstring); unscoped $S<n> keep their identifier here,
+    `keys` ranks them."""
+    if _scoped(sym):
+        return re.sub(r'\$S\d+', '$S', sym)
+    return identifier(sym)
+
+
+def keys(symbols, back=None):
+    """key() of each symbol, unscoped $S<n> as $S#<rank> in number order; BACK ({new: old}) undoes check's renames
+    inside full symbols (every @-delimited token, as the renames hit every token of the text)."""
+    back = back or {}
+
+    def one(sym):
+        if _scoped(sym):
+            return key(re.sub(r'(?<=[?@])([A-Za-z_][A-Za-z0-9_]*)(?=@)',
+                              lambda m: back.get(m.group(1), m.group(1)), sym))
+        return back.get(identifier(sym), identifier(sym))
+    un = sorted((int(identifier(x)[2:]), x) for x in symbols
+                if not _scoped(x) and re.fullmatch(r'\$S\d+', identifier(x)))
+    rank = {x: '$S#%d' % i for i, (_, x) in enumerate(un)}
+    return [rank.get(x) or one(x) for x in symbols]
+
+
+def label(k):
+    """A key for printing: identifier, with the function for a function's static."""
+    if k.startswith('$S#') or not (k.startswith('_?') or k.startswith('?')):
+        return k
+    m = re.search(r'@\?[0-9A-Z]*@?\?\?([^@]+)@', k)
+    return identifier(k) + ('@' + m.group(1) if m and k.startswith('_?') else '')
+
+
 def slot(size):
     """A full incremental link's slot for a .data / .bss contribution of SIZE bytes (binary.md 5.15)."""
     return (size + size // 5 + 3) & ~3
@@ -107,6 +160,10 @@ def order_matches(ours, client):
 
 def client_order(client):
     return [n for n, _ in sorted(client.items(), key=lambda kv: kv[1])]
+
+
+def show(order):
+    return ' '.join(label(k) for k in order)
 
 
 # ---------------------------------------------------------------- the images
@@ -184,41 +241,51 @@ def placed_objects(exe=EXE):
 
 
 def object_view(entry, pr):
-    """(ours: identifiers in our order, client: {identifier: client VA}) of one placed object."""
+    """(ours: keys in our order, client: {key: client VA}) of one placed object."""
     _, _, _, base, syms = entry
-    ours, client = [], {}
-    for off, sym in sorted(syms):
-        ident = identifier(sym)
-        ours.append(ident)
+    syms = sorted(syms)
+    ours, client = keys([s for _, s in syms]), {}
+    for (off, _), k in zip(syms, ours):
         if base + off in pr:
-            client[ident] = pr[base + off]
+            client[k] = pr[base + off]
     return ours, client
 
 
 # ---------------------------------------------------------------- compiling a unit (VC6 as the key function)
 
-def compile_unit(rel, renames, work):
-    """keyshift.py's faithful text of REL with RENAMES ({old: new}, whole identifiers) applied, compiled: the
-    object's .bss symbols in order [(offset, symbol)]. Each rename must occur in the text."""
+def faithful_text(rel, work):
+    """keyshift.py's faithful text of REL, cached in WORK/faithful.i (delete it after editing the source)."""
     import keyshift
     os.makedirs(work, exist_ok=True)
     cache = os.path.join(work, 'faithful.i')
     if os.path.exists(cache):
-        text = open(cache, encoding='latin1').read()
-    else:
-        lines, _, _ = keyshift.faithful(keyshift.preprocess(rel, work))
-        text = '\n'.join(lines)
-        open(cache, 'w', encoding='latin1', newline='\n').write(text)
-    for old, new in renames.items():
-        pat = re.compile(r'(?<![A-Za-z0-9_$])' + re.escape(old) + r'(?![A-Za-z0-9_$])')
-        if not pat.search(text):
-            raise SystemExit(f'bssorder: {old} does not occur in {rel}')
-        text = pat.sub(new, text)
+        return open(cache, encoding='latin1').read()
+    lines, _, _ = keyshift.faithful(keyshift.preprocess(rel, work))
+    text = '\n'.join(lines)
+    open(cache, 'w', encoding='latin1', newline='\n').write(text)
+    return text
+
+
+def compile_text(rel, text, work):
+    """[(offset, symbol)] of the .bss of TEXT compiled REL's way."""
+    import keyshift
     objs, out = keyshift.compile_texts(rel, {'unit': text}, work)
     if 'unit' not in objs:
         raise SystemExit(f'bssorder: {rel} did not compile:\n' + out[-1500:])
     secs = [s for s in coff_bss(open(objs['unit'], 'rb').read()) if not s[2] & 0x1000]
     return [(v, n) for _, _, _, sy in secs for v, n, _ in sy]
+
+
+def compile_unit(rel, renames, work):
+    """keyshift.py's faithful text of REL with RENAMES ({old: new}, whole identifiers) applied, compiled: the
+    object's .bss symbols in order [(offset, symbol)]. Each rename must occur in the text."""
+    text = faithful_text(rel, work)
+    for old, new in renames.items():
+        pat = re.compile(r'(?<![A-Za-z0-9_$])' + re.escape(old) + r'(?![A-Za-z0-9_$])')
+        if not pat.search(text):
+            raise SystemExit(f'bssorder: {old} does not occur in {rel}')
+        text = pat.sub(new, text)
+    return compile_text(rel, text, work)
 
 
 # ---------------------------------------------------------------- commands
@@ -234,12 +301,17 @@ def cmd_client(a):
     pr = pairs(a.exe)
     e = find_entry(a.obj, a.exe)
     ours, client = object_view(e, pr)
-    for off, sym in sorted(e[4]):
-        ident = identifier(sym)
-        ca = client.get(ident)
-        print(f'  +0x{off:04X} {ident:40s} client {"0x%08X" % ca if ca else "(no code reaches it)"}')
+    syms = sorted(e[4])
+    for i, ((off, sym), k) in enumerate(zip(syms, ours)):
+        ca = client.get(k)
+        where = '0x%08X' % ca if ca else '(no code reaches it)'
+        if a.full:
+            size = hex(syms[i + 1][0] - off) if i + 1 < len(syms) else ''
+            print(f'  +0x{off:04X} {where:22s} {size:>6s}  {sym[:120]}')
+        else:
+            print(f'  +0x{off:04X} {label(k):40s} client {where}')
     print('our order equals the client\'s' if order_matches(ours, client) else 'DIFFERS from the client\'s order: '
-          + ' '.join(client_order(client)))
+          + show(client_order(client)))
 
 
 def cmd_accuracy(a):
@@ -274,9 +346,10 @@ def cmd_check(a):
     pr = pairs(a.exe)
     _, client = object_view(find_entry(stem, a.exe), pr)
     back = {v: k for k, v in renames.items()}
-    ours = [back.get(identifier(s), identifier(s)) for _, s in got]
-    print('predicted:', ' '.join(identifier(s) for _, s in got))
-    print('client:   ', ' '.join(renames.get(n, n) for n in client_order(client)))
+    ours = keys([s for _, s in got], back)
+    print('predicted:', show(keys([s for _, s in got])))
+    print('client:   ', ' '.join(re.sub(r'^[^@]+', lambda m: renames.get(m.group(0), m.group(0)), label(n))
+                                    for n in client_order(client)))
     print('MATCH' if order_matches(ours, client) else 'DIFFER')
     return order_matches(ours, client)
 
@@ -304,7 +377,7 @@ def cmd_audit(a):
         if not rel or (a.limit and n >= a.limit):
             continue
         try:
-            got = [identifier(s) for _, s in compile_unit(rel, {}, os.path.join(OUT, e[1]))]
+            got = keys([s for _, s in compile_unit(rel, {}, os.path.join(OUT, e[1]))])
         except SystemExit as x:
             rows.append((e[1], 'error', str(x)[:80]))
             continue
@@ -312,7 +385,7 @@ def cmd_audit(a):
         same += got == ours
         agree += order_matches(got, client) == order_matches(ours, client)
         if got != ours:
-            rows.append((e[1], 'differs from the build', ' '.join(got)))
+            rows.append((e[1], 'differs from the build', show(got)))
     print(f'audit: {n} app objects compiled; predicted order = the built object\'s in {same}; '
           f'MATCH / DIFFER as the build in {agree}')
     for r in rows:
@@ -329,24 +402,47 @@ def cmd_false_accept(a):
     pr = pairs(a.exe)
     e = find_entry(stem, a.exe)
     _, client = object_view(e, pr)
-    names = [n for n in client if not n.startswith('$')]
+    names = sorted({identifier(n) for n in client if not identifier(n).startswith('$')})
     rng = random.Random(a.seed)
     hits = 0
     for t in range(a.trials):
         ren = {n: random_name(rng) for n in names}
         got = compile_unit(a.src, ren, os.path.join(OUT, stem))
-        back = {v: k for k, v in ren.items()}
-        ours = [back.get(identifier(s), identifier(s)) for _, s in got]
+        ours = keys([s for _, s in got], {v: k for k, v in ren.items()})
         ok = order_matches(ours, client)
         hits += ok
     print(f'{stem}: {hits} of {a.trials} random name sets give the client\'s order ({len(client)} placed variables)')
+
+
+PROBE = 'static int __bssorder_probe{k}(){{ static int v = __bssorder_probe{k}(); return v; }}\n'
+
+
+def cmd_guards(a):
+    """The $S counter probe: k guarded function statics (one number each) before the anchor line."""
+    stem = os.path.splitext(os.path.basename(a.src))[0]
+    work = os.path.join(OUT, stem)
+    lines = faithful_text(a.src, work).split('\n')
+    at = 0
+    if a.at:
+        pat = re.compile(a.at)
+        at = next((i for i, l in enumerate(lines) if pat.search(l)), None)
+        if at is None:
+            raise SystemExit(f'bssorder: nothing in {a.src}\'s faithful text matches {a.at}')
+    _, client = object_view(find_entry(stem, a.exe), pairs(a.exe))
+    print('client:', show(client_order(client)))
+    for k in range(a.max + 1):
+        text = '\n'.join(lines[:at] + [''.join(PROBE.format(k=j) for j in range(k))] + lines[at:])
+        got = [s for _, s in compile_text(a.src, text, work) if '__bssorder_probe' not in s]
+        g = [identifier(s) for s in got if identifier(s).startswith('$S')]
+        print(f'  +{k:<3d} {" ".join(g):40s} {"MATCH" if order_matches(keys(got), client) else "differ"}')
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--exe', default=EXE)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('client'); p.add_argument('obj'); p.set_defaults(fn=cmd_client)
+    p = sub.add_parser('client'); p.add_argument('obj'); p.add_argument('--full', action='store_true')
+    p.set_defaults(fn=cmd_client)
     p = sub.add_parser('accuracy'); p.add_argument('--lib', action='append'); p.add_argument('--list', action='store_true')
     p.set_defaults(fn=cmd_accuracy)
     p = sub.add_parser('check'); p.add_argument('src'); p.add_argument('--rename', action='append', default=[])
@@ -354,6 +450,8 @@ def main(argv=None):
     p = sub.add_parser('audit'); p.add_argument('--limit', type=int, default=0); p.set_defaults(fn=cmd_audit)
     p = sub.add_parser('false-accept'); p.add_argument('src'); p.add_argument('--trials', type=int, default=20)
     p.add_argument('--seed', type=int, default=1); p.set_defaults(fn=cmd_false_accept)
+    p = sub.add_parser('guards'); p.add_argument('src'); p.add_argument('--at')
+    p.add_argument('--max', type=int, default=12); p.set_defaults(fn=cmd_guards)
     a = ap.parse_args(argv)
     a.fn(a)
 
