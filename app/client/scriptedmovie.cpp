@@ -278,7 +278,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 
 
 
-// D302 device: the dead BoneClientObjectList.size() read after its clear() is not the client's: they send clear()'s copy 0x80AF50 out of line as in the client; the bone loop reuses the lights loop's i (the assert 0xBA250C)
+// The bone loop reuses the lights loop's i (assert 0xBA250C). The camera loop tests its iterator at 0x800C3F and 0x800C77.
 // 0x8008B0: the objects, lights, lines, sounds, bones' objects and cameras freed; SpaceClientClass's managers kept
 ScriptedMovieViewClass::~ScriptedMovieViewClass()
 {
@@ -349,17 +349,17 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 		G_ASSERT(BoneClientObjectList[i].RenderObject);
 		BoneClientObjectList[i].RenderObject->Release_Ref();
 	}
-	BoneClientObjectList.clear(); BoneClientObjectList.size();	// device (D302): dead-read, holds 0x8008B0 0x80AE80 0x80AF50
-	for (std::vector<ScriptedMovieCameraStruct>::iterator itor4 = CameraList.begin(); itor4 != CameraList.end(); itor4++) {
+	BoneClientObjectList.clear();
+	std::vector<ScriptedMovieCameraStruct>::iterator itor4 = CameraList.begin();	// NAME 2 builder: camera iterator tested at 0x800C3F and 0x800C77
+	if (itor4 != CameraList.end()) {
+		do {
 
-
-
-		G_ASSERT((*itor4).RenderObject);
-		(*itor4).RenderObject->Release_Ref();
+			G_ASSERT((*itor4).RenderObject);
+			(*itor4).RenderObject->Release_Ref();
+		} while (++itor4 != CameraList.end());
 	}
 	CameraList.clear();
 	Effects.clear();
-
 
 
 
