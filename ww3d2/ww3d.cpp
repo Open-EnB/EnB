@@ -225,7 +225,7 @@ static bool												_LargeTextureExtraReductionEnabled = false;
 int														WW3D::LastFrameMemoryAllocations;
 int														WW3D::LastFrameMemoryFrees;
 
-int														WW3D::TextureFilter;
+int														WW3D::TextureFilter = 0;
 
 bool														WW3D::Lite = false;
 
@@ -2100,3 +2100,6 @@ void WW3D::Set_Gamma(float gamma,float bright,float contrast,bool calibrate)
 //       Set_Gamma(float gamma,float bright,float contrast,bool calibrate=true): 0x919090 (?Set_Gamma@WW3D@@SAXMMM_N@Z,
 //       after Render_And_Clear_Static_Sort_Lists 0x919020) pushes 1 for DX8Wrapper::Set_Gamma's uselimit and calls
 //       0x926E80; Renegade's ww3d.cpp has no Set_Gamma (callers 0x5146D0, 0x442AC0)
+// EnB: WW3D::TextureFilter (line 228 on 2026-12-16): defined "= 0" as in Zero Hour's copy: the client's .bss puts it
+//       among the zero-initialised definitions in definition order (0xBFAE88, after _LargeTextureExtraReductionEnabled
+//       0xBFAE84, before Lite 0xBFAE8C), not in the hashed group
