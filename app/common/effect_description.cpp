@@ -261,7 +261,7 @@ std::string Fill_Values(const std::string &text, const std::vector<float> &value
 	std::string result = text;
 	std::vector<float>::const_iterator value_iterator = values.begin();
 	for (; true;) {
-		std::pair<std::string, std::string> match = Find_Value_Tag(result);	// NAME 3 agree qwen+sonnet
+		const std::pair<std::string, std::string> match = Find_Value_Tag(result);	// NAME 3 agree qwen+sonnet
 		if (match.first.empty()) {
 			G_ASSERT(value_iterator == values.end());
 			return(result);
@@ -269,9 +269,9 @@ std::string Fill_Values(const std::string &text, const std::vector<float> &value
 
 		char buffer[32];	// NAME 2 builder: sprintf's output at 0x83369B
 		G_ASSERT(value_iterator != values.end());
-		const std::pair<const char *, float> format_value(match.second.c_str(),	// NAME 2 builder: sprintf's format and value at 0x83368B and 0x83367E
-			(value_iterator != values.end()) ? *value_iterator++ : 0.0f);	// device (D302): inline-layer, holds 0x8335D0 0x8342A0 0x8348B0 (the client keeps the value in st(0) from 0x83367E to the fstp at 0x83369F, as a plain sprintf argument would; that form and a float local lose all three, 2026-12-16)
-		sprintf(buffer, format_value.first, format_value.second);
+		// The format pointer at 0x83368B falls back to _Nullstr, as in VC6's const operator[].
+		sprintf(buffer, &match.second[0],
+			(value_iterator != values.end()) ? *value_iterator++ : 0.0f);
 		std::string value_text = buffer;
 		Replace_Tag(result, match.first, value_text);
 	}
