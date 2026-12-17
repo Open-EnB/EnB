@@ -1926,6 +1926,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it"),
     ('app/client/ui_playeropt.cpp', 'PlayerOptionsInterface::Unknown_5DA0D0', 'dead-store'): ('client bytes',
         "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it"),
+    ('app/wwudp/cordcon.cpp', 'CordCon::examinePacket', 'dead-store'): ('client bytes',
+        "the client's own payload total: frame slot [esp+0x20] zeroed at 0x851736, the clipped len (esi) added at "
+        "0x8518DF-0x8518E7, no other reference; removing it loses 0x8514D0 (PR #728, 2026-12-16)"),
     ('app/client/gd_buffgadg.cpp', 'BuffGadgetClass::Update_Info', 'dead-store'): ('client bytes',
         "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away"),
     ('app/shared/unknown_login_data.h', 'operator='): ('client bytes',

@@ -270,7 +270,7 @@ std::string Fill_Values(const std::string &text, const std::vector<float> &value
 		char buffer[32];	// NAME 2 builder: sprintf's output at 0x83369B
 		G_ASSERT(value_iterator != values.end());
 		const std::pair<const char *, float> format_value(match.second.c_str(),	// NAME 2 builder: sprintf's format and value at 0x83368B and 0x83367E
-			(value_iterator != values.end()) ? *value_iterator++ : 0.0f);
+			(value_iterator != values.end()) ? *value_iterator++ : 0.0f);	// device (D302): inline-layer, holds 0x8335D0 0x8342A0 0x8348B0 (the client keeps the value in st(0) from 0x83367E to the fstp at 0x83369F, as a plain sprintf argument would; that form and a float local lose all three, 2026-12-16)
 		sprintf(buffer, format_value.first, format_value.second);
 		std::string value_text = buffer;
 		Replace_Tag(result, match.first, value_text);

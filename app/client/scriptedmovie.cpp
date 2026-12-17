@@ -1420,7 +1420,7 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 // The client switches the two animation flags independently. Mask 1 changes at 0x53C7DE and
 // 0x53B60B, mask 2 at 0x805292 and 0x805142. Movie3DView also sets both at 0x7EFF77.
 // PLACEMENT: provisional (D137): keep the setter local until its header is known.
-static inline void Set_Animation_Flag(UIMeshClass *mesh, unsigned flag, bool on)	// NAME 2 builder [mesh 2, flag 2, on 2]: animation flags at +0x70
+static inline void Set_Animation_Flag(UIMeshClass *mesh, unsigned flag, bool on)	// device (D302): inline-helper, holds 0x804290 (no client address; `|= 3`, `|= 1; |= 2` or one call lose it, 2026-12-16)  // NAME 2 builder [mesh 2, flag 2, on 2]: animation flags at +0x70
 {
 	const int flags = mesh->Unknown70;	// NAME 2 builder: flag word read at 0x8043C1
 	mesh->Unknown70 = on ? (flags | flag) : (flags & ~flag);

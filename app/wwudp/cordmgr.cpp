@@ -29,8 +29,8 @@
 // 0x8B3EC0 (Cord_CRC) moved to its client object libs\wwonline\wlib\unknown_8b3e70.cpp (D25: blank lines keep log lines).
 
 // 0x856970: the members zeroed (+0x04 left to Init), then Init inlined.
-static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder [p 2, value 2]: what it does
-static inline void Cord_Put_Long(unsigned char *p, unsigned long value) { *(unsigned long *)p = htonl(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder [p 2, value 2]: what it does
+static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }	// device (D302): inline-helper, holds 0x85A220 0x858A60 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6; Pump_Connections' direct htons / htonl stores lose 0x858A60, 2026-12-16 PR #728)  // NAME 2 builder [p 2, value 2]: what it does
+static inline void Cord_Put_Long(unsigned char *p, unsigned long value) { *(unsigned long *)p = htonl(value); }	// device (D302): inline-helper, holds 0x85A220 0x858A60 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6; Pump_Connections' direct htons / htonl stores lose 0x858A60, 2026-12-16 PR #728)  // NAME 2 builder [p 2, value 2]: what it does
 CordMgr::CordMgr() :
 	Protocol_(0x14),
 	NextSession_(0),
