@@ -18,10 +18,6 @@ class EnvironmentMapManagerClass;
 class NLPClass;
 class MeshClass;
 
-// 0x784700's Value reads: inline (no client copy); with 0x784700's case members the inline budget it	// device (D302): budget-other, holds 0x784700 (G1 2026-12-13: block->Value at the six reads res 63)
-// spends is what leaves the inlined 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line there
-inline unsigned char Unknown_Block_Value(const Unknown_ChatBlockStruct *block) { return block->Value; }	// NAME 1 [block]: neutral (D10)
-
 // an entry of the avatar's animation queue (+0x2A0; 0xC bytes, 0x781880 makes them, 0x781C10 deletes them)
 struct Unknown_AvatarQueueStruct	// NAME 1: neutral (D10)
 {
@@ -123,6 +119,10 @@ public:
 	void Play_Chat_Command(const char *name, bool a, bool b);	// 0x784A50 ('/walk_on' 1, 1; '/walk_off' 1, 0: the text parsed by the NLP into +0xE8, then 0x784700)  // NAME 2 builder [name 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_784A50
 	void Play_Chat_Stream(char *data, int size, bool flag);	// 0x784B80 (a chat stream's bytes into +0xE8, then 0x784700; CLIENT_CHAT_EVENT 165, MESSAGE_CHATSTREAM 95)  // NAME 2 builder [data 2, size 2, flag 2]; was Unknown_784B80
 	void Process_Chat_Stream();							// 0x784700 (+0xE8's blocks into the queue +0x2A0 and the states +0x208 / +0x20C / +0x210)  // NAME 2 builder; was Unknown_784700
+	bool Can_Play_Gesture() const	// NAME 2 builder: the common guard at 0x78477E, 0x7847BD, 0x7847F1 and 0x784922
+	{
+		return(PostureState != POSTURE_SITTING_DOWN && PostureState != POSTURE_STANDING_UP && WalkState == WALK_STATE_STOPPED);
+	}
 	void Remove_Accessory_Meshes(const char *part);		// 0x789FE0 (the head prototype's '<part>0'..'<part>4' removed and released; 0x77F000 / 0x77F960 inline it)  // NAME 2 builder [part 2]; was Unknown_789FE0
 	void Say_Text(const char *text);					// 0x781760 (with an NLP: +0xE8 emptied, text parsed into it with Desc.Mood_Type, the end block; the UI's 0x569A00 calls it, 0x784A50 / 0x7860C0 inline it)  // NAME 2 builder [text 2]; was Unknown_781760
 	ChatEditStream *Get_Chat_Stream();			// 0x7817E0 (+0xE8; chatgadg.cpp, cpacket.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_7817E0: neutral

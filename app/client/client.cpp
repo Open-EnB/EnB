@@ -9,14 +9,17 @@
 #include "..\shared\spln_db.h"
 #include "..\shared\g_assert.h"
 #include "wwaudio.h"
-#include "rendobj.h"
-// (rendobj.h: co.h no longer brings it; scene.h needs the class)
+#include "rendobj.h"	// scene.h needs the class now that co.h no longer includes it
+#include "rect.h"
 #include "scene.h"
 #include <stdlib.h>
 #include "..\shared\px.h"
 #include "..\dbgmgr\dbgmgr.h"
 #include "..\packets\pkitemba.h"
-// Exact with Vector2 members at +0x10D4 / +0x10DC / +0x10E4 / +0x1110 (the member stores' order) and eight dead reads at the 'Null Item' statement (D272: five inside the full expression, three after it; they give the client's inline state: the 'Null Item' string's assign and _Tidy and the node's constructor out of line, the two "" strings inline)
+#include <limits>
+
+static const int SectorLimit = 1000000;	// NAME 2 [SectorLimit]: magnitude of the initial X and Y limits at +0x10DC through +0x10E8
+
 // 0x726100
 ClientClass::ClientClass() :
 	Px(NULL),
@@ -24,17 +27,14 @@ ClientClass::ClientClass() :
 	DebugMode(false),
 	Unknown11(false),
 	Kernel(NULL),
-	CurrentTime(0),
-	ServerTimeOffset(0),
-	LagAccumulator(0),
+	CurrentTime(MillisecondsClass(0).Get()),
+	ServerTimeOffset(MillisecondsClass(0).Get()),
+	LagAccumulator((float)MillisecondsClass(0).Get()),
 	Unknown10CC(32),
 	Unknown10D0(0),
 	ZBand(-2500.0f, 2500.0f),
-
-	MinBounds(-1000000.0f, -1000000.0f),
-
-	MaxBounds(1000000.0f, 1000000.0f),
-
+	MinBounds(RectClass(-SectorLimit, -SectorLimit, SectorLimit, SectorLimit).Upper_Left()),
+	MaxBounds(RectClass(-SectorLimit, -SectorLimit, SectorLimit, SectorLimit).Lower_Right()),
 	FogNear(0),
 	FogFar(0),
 	DebrisMode(0),
@@ -47,7 +47,6 @@ ClientClass::ClientClass() :
 	AutoLevel(true),
 	ImpulseRate(0),
 	DecayRates(1.0f, 1.0f),
-
 	Unknown1128(0),
 	AvatarID(0),
 	ShipID(0),
@@ -66,7 +65,8 @@ ClientClass::ClientClass() :
 	PxProcess = new PxProcessList;
 	SplineDatabase = new SplineDatabaseClass(NULL);
 	SplineDatabase->Open_Database("splines.wsd");
-	ItemTemplateList.Add(new ItemTemplateClass(-1, -1, -1, RefCountPtr<ItemInfoClass>(), -1, -1, -1, 0, 0, 1, 0, 0, "Null Item", "", ""), -1), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records();	// device (D302): dead-read x8, holds 0x726100 0x42D050 0x729260 (without them 0x726100 res 53)
+	ItemTemplateList.Add(new ItemTemplateClass((int)std::numeric_limits<unsigned>::max(), -1, -1, RefCountPtr<ItemInfoClass>(),
+		-1, -1, -1, 0, 0, 1, 0, 0, "Null Item", "", ""), std::numeric_limits<unsigned>::max());
 }
 
 // 0x726C60
@@ -455,6 +455,12 @@ bool ClientClass::Get_Objects_Changed()
 /*
 **	Reconstruction notes (client.cpp, 0x726100-0x728450; kernel-map-step9.md 2.1)
 **
+**	* The three times in 0x726100 start at zero milliseconds. The packet handlers at 0x733DC0 and
+**	  0x734130 use that unit for the clock and accumulated lag. The X and Y limits are the two
+**	  corners of a square centered on the origin. As in ITEM_BASE 37 (0x7371B0), the item ID and
+**	  hash key are the same. For 'Null Item' both are all ones. With these forms VC6 inlines
+**	  assign(ptr, n) and the destructor's _Tidy(true) for both empty strings and calls them
+**	  for 'Null Item', as the client does.
 **	* The lists are wwlib's HashListClass (hashlist.h, 257 values) as Renegade has it: the client's
 **	  code is its inlined Find / Add / Remove, the node flags (FirstInTable 1, LastInTable 2, KeySet
 **	  0x40, InList and NewInList 0x18, ListCreated 0x20). The objects carry their own node (co.cpp's at
