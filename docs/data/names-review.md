@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5951 | 25 |
-| 2 | one namer's description of what it is or does | 15165 | 2913 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15953 | 4085 |
+| 2 | one namer's description of what it is or does | 15168 | 2913 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15950 | 4085 |
 
 ## For review (score 3 and below)
 
@@ -558,12 +558,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `time` | `app/client/cameraeffects.cpp:63` | neutral |
 | 1 | `Unknown15` | `app/client/cameraeffects.cpp:76` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/cameraeffects.cpp:77` | untagged neutral name |
-| 1 | `Unknown_Wrap` | `app/client/cameraeffects.cpp:83` | neutral: 0x6E2CC0's two loops per axis (inline there)	// device (D302): inline-layer, holds 0x6E2CC0 (DV3 2026-12-09: the loops written out residue 22, one loop over the axes 112) |
-| 1 | `v` | `app/client/cameraeffects.cpp:83` | neutral: parameter of Unknown_Wrap |
-| 1 | `Unknown_34` | `app/client/cameraeffects.cpp:89` | untagged neutral name |
-| 1 | `Unknown_40` | `app/client/cameraeffects.cpp:92` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/cameraeffects.cpp:122` | untagged neutral name |
-| 1 | `Unknown_54` | `app/client/cameraeffects.cpp:134` | untagged neutral name |
+| 1 | `Unknown_34` | `app/client/cameraeffects.cpp:86` | untagged neutral name |
+| 1 | `Unknown_40` | `app/client/cameraeffects.cpp:89` | untagged neutral name |
+| 1 | `Unknown18` | `app/client/cameraeffects.cpp:119` | untagged neutral name |
+| 1 | `Unknown_54` | `app/client/cameraeffects.cpp:131` | untagged neutral name |
 | 1 | `Unknown_491550` | `app/client/cameraeffects.cpp:139` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/cameraeffects.cpp:260` | untagged neutral name |
 | 1 | `UnknownAFFE64Class::UnknownAFFE64Class` | `app/client/cameraeffects.cpp:275` | neutral: the placeholder kept (IM8 renamed only its type) |
@@ -1035,10 +1033,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6FD2C0` | `app/client/co.cpp:404` | untagged neutral name |
 | 1 | `Unknown_6FBEF0` | `app/client/co.cpp:407` | untagged neutral name |
 | 1 | `Unknown_6FF1D0` | `app/client/co.cpp:410` | untagged neutral name |
-| 1 | `Unknown_6F3ED0` | `app/client/co.cpp:435` | untagged neutral name |
-| 1 | `v` | `app/client/co.cpp:437` | neutral |
-| 1 | `Unknown_6F5A40` | `app/client/co.cpp:440` | untagged neutral name |
-| 1 | `Unknown_6F4290` | `app/client/co.cpp:443` | untagged neutral name |
+| 1 | `Unknown_6F3ED0` | `app/client/co.cpp:425` | untagged neutral name |
+| 1 | `Unknown_6F5A40` | `app/client/co.cpp:430` | untagged neutral name |
+| 1 | `Unknown_6F4290` | `app/client/co.cpp:433` | untagged neutral name |
 | 1 | `Unknown_6F3FA0` | `app/client/co.cpp:453` | untagged neutral name |
 | 1 | `Unknown_6F45E0` | `app/client/co.cpp:466` | untagged neutral name |
 | 1 | `Unknown_6F4550` | `app/client/co.cpp:522` | untagged neutral name |
@@ -2140,7 +2137,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `it` | `app/client/fontmanager.cpp:461` | neutral |
 | 1 | `unknown` | `app/client/fontmanager.cpp:478` | neutral: parameter of FontManager::Set_Text |
 | 1 | `object` | `app/client/fontmanager.cpp:568` | neutral: parameter of FontManager::Find |
-| 1 | `object` | `app/client/fontmanager.cpp:575` | neutral: parameter of FontManager::Unknown_6D2AE0 |
+| 1 | `object` | `app/client/fontmanager.cpp:580` | neutral: parameter of FontManager::Unknown_6D2AE0 |
 | 1 | `object` | `app/client/fontmanager.h:39` | neutral: parameter of Create_Wrapped_Styles |
 | 1 | `Unknown_6D07D0` | `app/client/fontmanager.h:43` | neutral (D10) |
 | 1 | `unknown` | `app/client/fontmanager.h:43` | untagged neutral name |
@@ -14460,9 +14457,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown` | `app/shared/auxdata/aux_roots_send.h:21` | neutral: parameter of HullPreviewAuxDataClass::HullPreviewAuxDataClass |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_roots_send.h:22` | untagged neutral name |
 | 1 | `aux_roots_ship.h` | `app/shared/auxdata/aux_roots_ship.h:12` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `Unknown2390` | `app/shared/auxdata/aux_roots_ship.h:173` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2394` | `app/shared/auxdata/aux_roots_ship.h:174` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2398` | `app/shared/auxdata/aux_roots_ship.h:175` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2390` | `app/shared/auxdata/aux_roots_ship.h:174` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2394` | `app/shared/auxdata/aux_roots_ship.h:175` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2398` | `app/shared/auxdata/aux_roots_ship.h:176` | neutral (D10): a member, not a field of the tree |
 | 1 | `aux_roots_skill.h` | `app/shared/auxdata/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_types.h` | `app/shared/auxdata/aux_roots_types.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `Unknown_Hex_String` | `app/shared/auxdata/aux_roots_types.h:30` | untagged neutral name |
@@ -16656,12 +16653,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Accel_Value` | `app/client/cameraeffects.cpp:69` | builder; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float) |
 | 2 | `accel` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `time` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
-| 2 | `client` | `app/client/cameraeffects.cpp:95` | builder: the space client (As_Space_Client) |
-| 2 | `aux` | `app/client/cameraeffects.cpp:97` | builder |
-| 2 | `field` | `app/client/cameraeffects.cpp:99` | builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal) |
-| 2 | `node` | `app/client/cameraeffects.cpp:120` | builder |
-| 2 | `done` | `app/client/cameraeffects.cpp:127` | builder |
-| 2 | `camera` | `app/client/cameraeffects.cpp:134` | builder: the view's camera (slot +0x54) |
+| 2 | `client` | `app/client/cameraeffects.cpp:92` | builder: the space client (As_Space_Client) |
+| 2 | `aux` | `app/client/cameraeffects.cpp:94` | builder |
+| 2 | `field` | `app/client/cameraeffects.cpp:96` | builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal) |
+| 2 | `node` | `app/client/cameraeffects.cpp:117` | builder |
+| 2 | `done` | `app/client/cameraeffects.cpp:124` | builder |
+| 2 | `camera` | `app/client/cameraeffects.cpp:131` | builder: the view's camera (slot +0x54) |
 | 2 | `self` | `app/client/cameraeffects.cpp:258` | builder: the space client (As_Space_Client) |
 | 2 | `CameraEffectsBase::CameraEffectsBase` | `app/client/cameraeffects.cpp:269` | builder |
 | 2 | `CameraEffectsBase::~CameraEffectsBase` | `app/client/cameraeffects.cpp:273` | builder: the class's name |
@@ -16974,6 +16971,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
 | 2 | `object` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
 | 2 | `bone_name` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
+| 2 | `rotation` | `app/client/co.cpp:427` | builder; was v: angular velocity from slot +0x14 |
+| 2 | `tilt` | `app/client/co.cpp:428` | builder; was x: the scaled Z component |
+| 2 | `scale` | `app/client/co.cpp:429` | builder; was k: the multiplier for the object's type |
+| 2 | `turn` | `app/client/co.cpp:433` | builder: remaining turn toward the heading |
+| 2 | `limit` | `app/client/co.cpp:440` | builder: 36 degrees in radians |
 | 2 | `facing` | `app/client/co.cpp:491` | builder |
 | 2 | `rotation` | `app/client/co.cpp:494` | builder: the rotation rate |
 | 2 | `axis` | `app/client/co.cpp:497` | builder: the transform's X axis |
@@ -18224,9 +18226,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/fontmanager.cpp:484` | builder: parameter of FontManager::Set_Style_Color |
 | 2 | `color` | `app/client/fontmanager.cpp:484` | builder: parameter of FontManager::Set_Style_Color |
 | 2 | `object` | `app/client/fontmanager.cpp:484` | builder: parameter of FontManager::Set_Style_Color |
-| 2 | `FontManager::Peek_Font` | `app/client/fontmanager.cpp:489` | builder: Find's body inline; object the render object the fonts are keyed by |
-| 2 | `object` | `app/client/fontmanager.cpp:489` | builder: parameter of FontManager::Peek_Font |
-| 2 | `it` | `app/client/fontmanager.cpp:491` | builder |
 | 2 | `FontManager::Get_Style` | `app/client/fontmanager.cpp:520` | builder |
 | 2 | `name` | `app/client/fontmanager.cpp:520` | builder: parameter of FontManager::Get_Style |
 | 2 | `object` | `app/client/fontmanager.cpp:520` | builder: parameter of FontManager::Get_Style |
@@ -18234,12 +18233,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FontManager::Unknown_6D2700` | `app/client/fontmanager.cpp:539` | builder |
 | 2 | `name` | `app/client/fontmanager.cpp:539` | builder: parameter of FontManager::Unknown_6D2700 |
 | 2 | `object` | `app/client/fontmanager.cpp:539` | builder: parameter of FontManager::Unknown_6D2700 |
+| 2 | `style` | `app/client/fontmanager.cpp:541` | builder: the requested style or an empty reference |
 | 2 | `font` | `app/client/fontmanager.cpp:543` | builder |
 | 2 | `FontManager::Unknown_6D28C0` | `app/client/fontmanager.cpp:555` | builder |
 | 2 | `value` | `app/client/fontmanager.cpp:555` | builder: parameter of FontManager::Unknown_6D28C0 |
 | 2 | `object` | `app/client/fontmanager.cpp:555` | builder: parameter of FontManager::Unknown_6D28C0 |
 | 2 | `font` | `app/client/fontmanager.cpp:560` | builder: parameter of FontManager::Add |
-| 2 | `it` | `app/client/fontmanager.cpp:570` | builder |
+| 2 | `it` | `app/client/fontmanager.cpp:570` | builder: font table entry for the render object |
+| 2 | `font` | `app/client/fontmanager.cpp:571` | builder: the group found for the object, or NULL |
 | 2 | `fontmanager.h` | `app/client/fontmanager.h:17` | d24: header name assumed from the client's fontmanager.cpp |
 | 2 | `FontGroup` | `app/client/fontmanager.h:37` | builder: 0x6CE990: the render object's styles from the font database |
 | 2 | `object` | `app/client/fontmanager.h:38` | the render object Create_Wrapped_Styles gets |
@@ -27775,12 +27776,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NUM_DAMAGE_LINES` | `app/shared/auxdata/aux_roots_ship.h:117` | builder: DamageLine and the second pool |
 | 2 | `NUM_DAMAGE_BLOTCHES` | `app/shared/auxdata/aux_roots_ship.h:118` | builder: DamageBlotch and the third pool |
 | 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:121` | builder: parameter of ShipAuxDataClass |
-| 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:122` | builder |
-| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:122` | builder: parameter of Add_Child |
 | 2 | `Add_Child` | `app/shared/auxdata/aux_roots_ship.h:123` | builder |
 | 2 | `narrow` | `app/shared/auxdata/aux_roots_ship.h:123` | builder: parameter of Add_Child |
 | 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:123` | builder: parameter of Add_Child |
-| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:195` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
+| 2 | `mask` | `app/shared/auxdata/aux_roots_ship.h:126` | builder: the encoder mask written at +0x80 only for narrow children |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:196` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:72` | builder: the pairs' type-name overload |
@@ -31933,8 +31933,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `FontManager::Create` | `app/client/fontmanager.cpp:442` | agree qwen+sonnet |
 | 3 | `FontManager::Add` | `app/client/fontmanager.cpp:560` | agree qwen+sonnet |
 | 3 | `FontManager::Find` | `app/client/fontmanager.cpp:568` | agree qwen+sonnet |
-| 3 | `FontManager::Unknown_6D2AE0` | `app/client/fontmanager.cpp:575` | agree qwen+sonnet |
-| 3 | `TheFontManager` | `app/client/fontmanager.cpp:611` | agree qwen+sonnet; was Unknown_BE67C4: neutral (D10) |
+| 3 | `FontManager::Unknown_6D2AE0` | `app/client/fontmanager.cpp:580` | agree qwen+sonnet |
+| 3 | `TheFontManager` | `app/client/fontmanager.cpp:613` | agree qwen+sonnet; was Unknown_BE67C4: neutral (D10) |
 | 3 | `Create_Wrapped_Styles` | `app/client/fontmanager.h:39` | agree qwen+sonnet; was Unknown_6CF930: neutral (D10) |
 | 3 | `Add_Style` | `app/client/fontmanager.h:46` | agree qwen+sonnet; was Unknown_6D1220: neutral (D10) |
 | 3 | `Get_Style` | `app/client/fontmanager.h:48` | agree qwen+sonnet; was Unknown_6D1600: neutral (D10) |

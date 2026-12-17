@@ -78,11 +78,8 @@ CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *cl
 {
 }
 
-// a shake field of the ship's aux data (0x6E2CC0's four finds, one AuxDataName slot)
-
-static inline void Unknown_Wrap(float &v) { while (v > 12.0f) v -= 12.0f; while (v < -12.0f) v += 12.0f; }	// NAME 1 neutral [v 1]: 0x6E2CC0's two loops per axis (inline there)	// device (D302): inline-layer, holds 0x6E2CC0 (DV3 2026-12-09: the loops written out residue 22, one loop over the axes 112)
-
-// (0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is Unknown_Wrap above, which keeps the four finds out of line)	// device (D302): inline-layer, holds 0x6E2CC0
+// The camera move copies the transform and adjusts its translation by +0x18 with Z cleared.
+// Both X loops use the pointer passed to the pixel snap. Y and Z use the member offsets.
 // 0x6E2CC0: the ship's 'Shake.Force*' and 'Shake.Damage' fields start a shake and a jitter; every effect adds to
 // +0x18 (the finished ones deleted), the camera moved by it (each axis wrapped into +-12, X / Y snapped to pixels)
 // and the bridge told of the hit
@@ -133,9 +130,12 @@ void CameraEffectsClass::Unknown_34()
 		} while (node);
 		CameraClass *camera = View->Unknown_54();	// NAME 2 builder: the view's camera (slot +0x54)
 		if (Unknown24) {
-			Unknown_Wrap(Unknown18.X);
-			Unknown_Wrap(Unknown18.Y);
-			Unknown_Wrap(Unknown18.Z);
+			while (*move > 12.0f) *move -= 12.0f;
+			while (*move < -12.0f) *move += 12.0f;
+			while (Unknown18.Y > 12.0f) Unknown18.Y -= 12.0f;
+			while (Unknown18.Y < -12.0f) Unknown18.Y += 12.0f;
+			while (Unknown18.Z > 12.0f) Unknown18.Z -= 12.0f;
+			while (Unknown18.Z < -12.0f) Unknown18.Z += 12.0f;
 			Unknown_491550(move, move + 1);
 			Matrix3D tm = camera->Get_Transform();
 			Vector3 d = Unknown18;
@@ -424,7 +424,7 @@ bool TimedShakeEffectClass::Unknown_00()
 **	and 0x6E34F0, a free function no client code calls: the client's current view's CameraEffects. Then: CameraEffectsClass is an SList<CameraEffectsBase> (its table
 **	0xAFFDDC: SList's slots 0x6E4000-0x6E46C0 in this object, slot +0x34 0x6E2CC0); the effects' base adds itself
 **	with Add_Tail and its inline destructor (out of line 0x6E3560) takes itself off with Remove. The constructor
-**	0x6E2BD0, SList's destructor 0x6E2C40 and the implicit deleting copy 0x6E2C10 exact; 0x6E2CC0 (the shake fields,
-**	the effects run, the camera moved, the bridge's On_Hit) not exact: two dead finds keep its four finds out of
-**	line (D130, as 0x6E37F0).
+**	0x6E2BD0, SList's destructor 0x6E2C40 and the implicit deleting copy 0x6E2C10 are exact.
+**	0x6E2CC0 keeps the four shake lookups out of line. EBX holds the X address for the two wrap loops,
+**	the pixel snap and the transform adjustment.
 */

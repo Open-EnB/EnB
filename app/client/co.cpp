@@ -421,34 +421,34 @@ void ClientObjectClass::Unknown_20()
 
 
 
-
-
-
-
-
-
-
-
-
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6F3FA0
-// 0x6F3ED0
+// 0x6F3ED0 computes the target tilt from the current Z rotation rate.
 float ClientObjectClass::Unknown_6F3ED0()
 {
-	Vector3 v = PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 1 neutral
-	float x = v.Z * -500.0f;
-	float k;
+	Vector3 rotation = PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 2 builder; was v: angular velocity from slot +0x14
+	float tilt = rotation.Z * -500.0f;	// NAME 2 builder; was x: the scaled Z component
+	float scale;	// NAME 2 builder; was k: the multiplier for the object's type
 	if (Unknown_6F5A40()) {
-		k = Unknown_B93AE8;
+		scale = Unknown_B93AE8;
 	} else {
-		if (Unknown_6F4290() < 0.174532935f) {
+		float turn = Unknown_6F4290();	// NAME 2 builder: remaining turn toward the heading
+		if (turn < 0.174532935f) {
 			return(0.0f);
+		} else {
+			scale = Unknown_B93AEC;
 		}
-		k = Unknown_B93AEC;
 	}
-	return(WWMath::Clamp(k * x, -0.628318548f, 0.628318548f));
+	const float limit = 0.628318548f;	// NAME 2 builder: 36 degrees in radians
+	tilt = scale * tilt;
+	if (tilt < -limit) {
+		return(-limit);
+	} else if (tilt > limit) {
+		return(limit);
+	} else {
+		return(tilt);
+	}
 }
-#pragma auto_inline(on)
-// 0x6F3ED0 is out of line through auto_inline(off) at its definition, as the client; one Set_Desired call per branch (the client pushes each argument and loads &Unknown134 per path), Current read through AccelClass::Get_Current (rate stored at once, the turn +0x140 first, 0x6F45E0 out of line in the inlined 0x6F4590 as the client) and Rotate_X on tm itself (the x87 operand order follows Is_Organic's Get_Value(), its one inline call)
+
+// Each branch loads &Unknown134 and pushes its own argument for Set_Desired. Get_Current preserves the rate store and Rotate_X uses tm directly.
 // 0x6F3FA0 (slot +0x28's tilt: the turn +0x144 steered toward 0x6F3ED0's angle through +0x134, then the roll)
 void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 {
@@ -2679,7 +2679,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 **	type 1 go through the inline one-case switch 0x6F5A40 (movsx, dec, jne) where the client has that
 **	form, and a plain 'Type == 1' where it compares the byte. Float copies the client makes through the
 **	FPU need an inline getter or setter (LightClass's setters in 0x6FC9A0, SphereClass::Init).
-**	0x6FFFF0 under D165's FAIL_IF (the && form): exact with no dead read since run 2026-12-02 (KD). The
-**	dead-code devices still in this file carry a 'device (D302)' mark on their line (D16, 2026-12-03:
-**	0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with the member Is_String_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve).
+**	0x6FFFF0 under D165's FAIL_IF (the && form) has no dead read. The call at 0x6F3FF9 stays out of line
+**	with the turn and tilt named in 0x6F3ED0 and explicit returns at both limits.
+**	0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with the member Is_String_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve.
 */
