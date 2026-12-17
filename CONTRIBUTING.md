@@ -65,7 +65,7 @@ Issues and pull requests carry the labels `no-vc6` or `needs-vc6`.
 Before rebuilding functions, claim them (`python tools/claims.py claim UNIT`, at most 30 functions
 not yet exact; [AGENTS.md](AGENTS.md) has the steps and the time limits), so two people or agents
 do not rebuild the same code. Before replacing budget devices, claim their functions the same way
-with a device unit (`claim device 0xADDR`, a range, or `device app/client/FILE.cpp`). Then work on a branch of your fork and open a pull request against
+with a device unit (`claim device 0xADDR`, a range, or `device app/client/FILE.cpp`; a row with no address is claimed through the functions it holds). Then work on a branch of your fork and open a pull request against
 `master` that says `Claims #N`; nobody pushes to `master`, maintainers included (D148).
 
 * One pull request per claim; commit inside it as you like. It reaches `master` as one commit with
