@@ -119,13 +119,14 @@ public:
 	};
 
 	ShipAuxDataClass(int unknown);  // NAME 5 thunk A [unknown 2]
-	void Add_Child(DeltaItem *child) { DeltaContainer::Add_Child(child); }  // NAME 2 builder [child 2]
+
 	void Add_Child(int narrow, DeltaItem *child)	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
 	{
-		DeltaContainer::Add_Child(child); child->DeltaItem::As_Item();	// device (D302): dead-read x1, holds 0x6F66E0 (Ship inlines four narrow Adds, Name-Rank, and calls the rest, D272)
-		if (narrow == 1) {
-			child->EncoderMask = 0xCF;
-		}
+		DeltaContainer::Add_Child(child);
+		int mask;	// NAME 2 builder: the encoder mask written at +0x80 only for narrow children
+		if (narrow == 1) mask = 0xCF;
+		else return;
+		child->EncoderMask = mask;
 	}
 
 	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name

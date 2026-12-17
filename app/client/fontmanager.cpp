@@ -467,31 +467,25 @@ void FontManager::Remove_Fonts(const RefCountPtr<RenderObjClass> &object)  // NA
 
 void FontManager::Show_Font(RenderObjClass *object)  // NAME 2 builder [object 2]
 {
-	Peek_Font(object)->Unknown_6D0390(NULL);
+	Find(object)->Unknown_6D0390(NULL);
 }
 
 void FontManager::Hide_Font(RenderObjClass *object)  // NAME 2 builder [object 2]
 {
-	Peek_Font(object)->Unknown_6D0550(NULL);
+	Find(object)->Unknown_6D0550(NULL);
 }
 
 void FontManager::Set_Text(const char *name, const char *text, RenderObjClass *object, int unknown)  // NAME 2 builder [name 2, text 2, object 2, unknown 1]
 {
-	Peek_Font(object)->Change_Style_Text(name, text, unknown);
+	Find(object)->Change_Style_Text(name, text, unknown);
 }
 
-// Find 0x6D2A70 out of line here and in 0x6D2700 (auto_inline off); Peek_Font is its inlined twin elsewhere (H19)
+// 0x6D2580 calls Find directly. Show_Font, Hide_Font and Set_Text inline it.
 void FontManager::Set_Style_Color(const char *name, Vector3 color, RenderObjClass *object)  // NAME 2 builder [name 2, color 2, object 2]
 {
 	Find(object)->Set_Style_Color(name, color);
 }
 
-inline FontGroup *FontManager::Peek_Font(RenderObjClass *object)	// device (D302): inline-helper, holds 0x6D2700 0x546510 with Find's pragma (N4 2026-12-05: Find alone, no pragma, inlines Find in 0x6D2700 (-2: 0x6D2700, 0x546510 tied); 19 0x6D2700 / Find body forms, regain none)  // NAME 2 builder [object 2]: Find's body inline; object the render object the fonts are keyed by
-{
-	std::hash_map<RenderObjClass *, FontGroup *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
-	if (it == Fonts.end()) return NULL;
-	return it->second;
-}
 
 
 
@@ -516,10 +510,16 @@ inline FontGroup *FontManager::Peek_Font(RenderObjClass *object)	// device (D302
 
 
 
-// 0x6D25D0 (exact once Find's inline twin reads a const_iterator: with an iterator the inlined std::string(name) stored its terminator through [eax+ebx], the client's [ebx+eax]; N4 2026-12-05)
+
+
+
+
+
+
+// 0x6D25D0 inlines Find with a const_iterator. The string terminator uses [ebx+eax].
 FontSys *FontManager::Get_Style(const char *name, RenderObjClass *object)  // NAME 2 builder [name 2, object 2]
 {
-	FontGroup *font = Peek_Font(object);  // NAME 2 builder
+	FontGroup *font = Find(object);  // NAME 2 builder
 	if (!font) {
 		G_ASSERT(0);
 		return DebugFont.Peek();
@@ -535,12 +535,12 @@ FontSys *FontManager::Get_Style(const char *name, RenderObjClass *object)  // NA
 	}
 	return style;
 }
-// The style test after the if (font) block (the font-less path skips it); the key copy keeps ecx = this for Find (H21)
+// 0x6D2700 inlines the reference lookup at 0x6D2AE0. The style test also covers a missing font.
 RefCountPtr<FontSys> FontManager::Unknown_6D2700(const char *name, const RefCountPtr<RenderObjClass> &object)  // NAME 2 builder [name 2, object 2]
 {
-	RefCountPtr<FontSys> style;
-	RenderObjClass *key = object.Peek();
-	FontGroup *font = Find(key);  // NAME 2 builder
+	RefCountPtr<FontSys> style;	// NAME 2 builder: the requested style or an empty reference
+
+	FontGroup *font = Unknown_6D2AE0(object);  // NAME 2 builder
 	if (font) {
 		style = Create_Peek(font->Get_Style(name));
 	}
@@ -554,7 +554,7 @@ RefCountPtr<FontSys> FontManager::Unknown_6D2700(const char *name, const RefCoun
 // 0x6D28C0
 void FontManager::Unknown_6D28C0(int value, RenderObjClass *object)  // NAME 2 builder [value 2, object 2]
 {
-	Peek_Font(object)->Set_State(value);
+	Find(object)->Set_State(value);
 }
 
 void FontManager::Add(FontGroup *font)  // NAME 3 agree qwen+sonnet [font 2]
@@ -564,17 +564,22 @@ void FontManager::Add(FontGroup *font)  // NAME 3 agree qwen+sonnet [font 2]
 	}
 }
 
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6D2700 0x546510 (with Peek_Font, re-measured N4 2026-12-05; one Find without the pragma loses only these two, D10)
+// 0x6D2A70
 FontGroup *FontManager::Find(RenderObjClass *object)  // NAME 3 agree qwen+sonnet [object 1]
 {
-	std::hash_map<RenderObjClass *, FontGroup *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
-	if (it == Fonts.end()) return NULL;
-	return it->second;
+	std::hash_map<RenderObjClass *, FontGroup *>::const_iterator it = Fonts.find(object);	// NAME 2 builder: font table entry for the render object
+	FontGroup *font;	// NAME 2 builder: the group found for the object, or NULL
+	if (it == Fonts.end()) {
+		font = NULL;
+	} else {
+		font = it->second;
+	}
+	return font;
 }
-#pragma auto_inline(on)
+
 FontGroup *FontManager::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &object)  // NAME 3 agree qwen+sonnet [object 1]
 {
-	return Peek_Font(object.Peek());
+	return Find(object.Peek());
 }
 
 /*
@@ -599,12 +604,9 @@ FontGroup *FontManager::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &object
 **	difference into the loop's preheader; a precomputed total or a ternary leave fisub / fcom forms).
 **	The depth lever (workflow.md 3.1) made the destructor and 0x6D1C10 exact: the client calls the
 **	nested table helpers out of line when they sit one inline level deeper.
-**	Find 0x6D2A70 is never inlined (#pragma auto_inline(off)): the client calls it out of line in
-**	0x6D2580 and 0x6D2700 and inlines the same body in the trio, Get_Style and 0x6D28C0, written as
-**	the inline twin Peek_Font (builder H19: 0x6D2580 exact; no budget form inside 0x6D2580 sent
-**	Find out of line: dead reads, a depth wrapper, a constructed color, a RefCountPtr local).
-**	0x6D2AE0 (no caller in the client) is Find's body over a reference key, read once: Peek_Font(id); the
-**	table's find on the reference reads the key twice.
+**	Find 0x6D2A70 is called by 0x6D2580 and at 0x6D273B. The reference lookup 0x6D2AE0 reads the key
+**	once, then uses Find. In 0x6D2700 that read is inline and the call to Create_Peek is at 0x6D27B4.
+**	The raw pointer lookups in Show_Font, Hide_Font, Set_Text, Get_Style and 0x6D28C0 inline Find.
 */
 
 // The font manager WinMain makes (.bss 0xBE67C4, before fonttexture.cpp's 0xBE67C8)
