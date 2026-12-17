@@ -1008,7 +1008,7 @@ void LoginTaskClass::Start_Game()
 
 
 
-// Exact with three dead size() reads (D130, marked): the inline budget the client spent invisibly (assign and the name's ~string out of line); attempts.py show 0x76A370
+// VC6 const string indexing selects the null string on a null buffer (0x76A5C4), without a third _Freeze.
 // 0x76A370
 void LoginTaskClass::Unknown_76A370()
 {
@@ -1031,13 +1031,14 @@ void LoginTaskClass::Unknown_76A370()
 					ShipCustomizationDesc look;	// NAME 2 builder
 					std::string name("Fast");
 					name += Username;
-					for (std::string::iterator it = name.begin(); it != name.end(); it++) {
+					for (std::string::iterator it = name.begin(); it != name.end(); std::advance(it, 1)) {	// NAME 2 [it 2]: iterator over the proposed first name at 0x76A585
 						if (!isalpha(*it)) {
-							*it = 'X';
+							std::fill_n(it, 1, 'X');
 						}
 					}
-					info.Set_First_Name(name.c_str(), 1);
-					Unknown_48(&info, &look, -1, 1); name.size();	// dead size() (D130; not the client's): spends VC6's inline budget with the two after the switch	// device (D302): dead-read, holds 0x76A370 0x42D050 (with the two Galaxies.size() after the switch)
+					const std::string &first = name;	// NAME 2: the first name passed to Set_First_Name at 0x76A5D8
+					info.Set_First_Name(&first[0], 1);
+					Unknown_48(&info, &look, -1, 1);
 				} else {
 					Unknown_5C();
 				}
@@ -1052,16 +1053,15 @@ void LoginTaskClass::Unknown_76A370()
 				Unknown_5C();
 			} else if (Unknown0020 == 2) {
 				Unknown_Debug_Print("LoginTask: Error creating temporary character.");
-				Show_Message("Couldn't create character for fast start.");
+				if (CharacterView) {
+					CharacterView->Get_Message_Box()->Deactivate();
+					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Couldn't create character for fast start.", 320, 0, 0);
+				}
+				Step = 15;
 			}
 			break;
-	} Galaxies.size(); Galaxies.size();	// dead size()s (D130; not the client's): with case 2's they put std::string's assign and ~string's _Tidy out of line as the client (each of the three needed)	// device (D302): dead-read, holds 0x76A370 0x42D050
+	}
 }
-
-
-
-
-
 
 
 
