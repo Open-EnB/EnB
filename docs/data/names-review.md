@@ -266,7 +266,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `HitScale` | `app/client/bridge_int.cpp:47` | what it is |
 | 1 | `Unknown79` | `app/client/bridge_int.cpp:68` | untagged neutral name |
 | 1 | `Unknown_00` | `app/client/bridge_int.cpp:91` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/bridge_int.cpp:102` | untagged neutral name |
 | 1 | `Unknown215` | `app/client/bridge_int.cpp:235` | untagged neutral name |
 | 1 | `Unknown_1C4` | `app/client/bridge_int.cpp:236` | untagged neutral name |
 | 1 | `Unknown_5B9290` | `app/client/bridge_int.cpp:279` | untagged neutral name |
@@ -8982,6 +8981,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5E26D0` | `app/client/ui_mesh.h:73` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/ui_mesh.h:81` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/ui_mesh.h:83` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/ui_mesh_flags.h:13` | untagged neutral name |
 | 1 | `MeshInterfaceClass::Change_View` | `app/client/ui_mesh_interface.cpp:30` | neutral |
 | 1 | `Unknown_50` | `app/client/ui_mesh_interface.cpp:33` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_mesh_interface.cpp:34` | untagged neutral name |
@@ -16534,7 +16534,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scene` | `app/client/bridge_int.cpp:264` | builder: parameter of BridgeInterface::Set_Scene |
 | 2 | `pship` | `app/client/bridge_int.cpp:331` | builder: the player's ship |
 | 2 | `turn` | `app/client/bridge_int.cpp:353` | builder: the rotation rate now |
-| 2 | `channel` | `app/client/bridge_int.cpp:419` | builder: slot and process ID stored together at +0x18 and +0x1C by Queue_Animation (0x5B8EE0) |
 | 2 | `numbered` | `app/client/bridge_int.cpp:541` | builder: true for the 1..4 numbered animation variants |
 | 2 | `client` | `app/client/bridge_int.h:35` | builder: parameter of BridgeInterface |
 | 2 | `scene` | `app/client/bridge_int.h:39` | builder: parameter of Set_Scene |
@@ -20743,11 +20742,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scale` | `app/client/scriptedmovie.cpp:706` | builder: 1 / the corner ray's length |
 | 2 | `time` | `app/client/scriptedmovie.cpp:830` | builder: parameter of ScriptedMovieViewClass::Update_Ambient_Light |
 | 2 | `time` | `app/client/scriptedmovie.cpp:853` | builder: parameter of ScriptedMovieViewClass::Update_Fog |
-| 2 | `Set_Animation_Flag` | `app/client/scriptedmovie.cpp:1423` | builder: animation flags at +0x70 |
-| 2 | `mesh` | `app/client/scriptedmovie.cpp:1423` | builder: parameter of Set_Animation_Flag |
-| 2 | `flag` | `app/client/scriptedmovie.cpp:1423` | builder: parameter of Set_Animation_Flag |
-| 2 | `on` | `app/client/scriptedmovie.cpp:1423` | builder: parameter of Set_Animation_Flag |
-| 2 | `flags` | `app/client/scriptedmovie.cpp:1425` | builder: flag word read at 0x8043C1 |
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: the sky box's model |
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: parameter of model |
 | 2 | `Get_Orbital_Scene` | `app/client/scriptedmovie.cpp:1619` | builder; was Unknown_00 |
@@ -22777,6 +22771,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bone_name` | `app/client/ui_mesh.h:43` | builder: parameter of Attach_Object |
 | 2 | `bone_name` | `app/client/ui_mesh.h:44` | the asserts' / FAIL_IF's |
 | 2 | `child` | `app/client/ui_mesh.h:44` | the asserts' / FAIL_IF's |
+| 2 | `ui_mesh_flags.h` | `app/client/ui_mesh_flags.h:3` | builder: animation flags on UIMeshClass |
+| 2 | `Set_Animation_Flag` | `app/client/ui_mesh_flags.h:11` | builder: animation flags at +0x70 |
+| 2 | `mesh` | `app/client/ui_mesh_flags.h:11` | builder: parameter of Set_Animation_Flag |
+| 2 | `flag` | `app/client/ui_mesh_flags.h:11` | builder: parameter of Set_Animation_Flag |
+| 2 | `on` | `app/client/ui_mesh_flags.h:11` | builder: parameter of Set_Animation_Flag |
+| 2 | `flags` | `app/client/ui_mesh_flags.h:13` | builder: flag word read at 0x53C7DB and 0x8043C1 |
 | 2 | `ui_mesh_interface.h` | `app/client/ui_mesh_interface.h:4` | builder; was unknown_5bb250.h: by convention from its class MeshInterfaceClass (thunk order) and its place in retail's object order (between ui_mesh and ui_mfd) |
 | 2 | `mesh` | `app/client/ui_mesh_interface.h:24` | builder: parameter of MeshInterfaceClass |
 | 2 | `client` | `app/client/ui_mesh_interface.h:24` | builder: parameter of MeshInterfaceClass |
