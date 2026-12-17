@@ -254,7 +254,7 @@ static std::pair<std::string, std::string> Find_Value_Tag(const std::string &tex
 
 
 
-// 0x8335D0 (top-tested loop as the client; find out of line through the dead read below)
+// 0x8335D0 (top-tested loop)
 // Text with each value tag replaced by the next of values
 std::string Fill_Values(const std::string &text, const std::vector<float> &values)  // NAME 3 agree qwen+sonnet [text 2, values 2]: what it does
 {
@@ -267,13 +267,13 @@ std::string Fill_Values(const std::string &text, const std::vector<float> &value
 			return(result);
 		}
 
-
+		char buffer[32];	// NAME 2 builder: sprintf's output at 0x83369B
 		G_ASSERT(value_iterator != values.end());
-		float value = (value_iterator != values.end()) ? *value_iterator++ : 0.0f;
-		char buffer[32];
-		sprintf(buffer, match.second.c_str(), value);
+		const std::pair<const char *, float> format_value(match.second.c_str(),	// NAME 2 builder: sprintf's format and value at 0x83368B and 0x83367E
+			(value_iterator != values.end()) ? *value_iterator++ : 0.0f);	// device (D302): inline-layer, holds 0x8335D0 0x8342A0 0x8348B0 (the client keeps the value in st(0) from 0x83367E to the fstp at 0x83369F, as a plain sprintf argument would; that form and a float local lose all three, 2026-12-16)
+		sprintf(buffer, format_value.first, format_value.second);
 		std::string value_text = buffer;
-		Replace_Tag(result, match.first, value_text); result.length();	// (dead, D272: keeps find 0x8348B0 out of line inside the inlined Replace_Tag, 0x8336EB)	// device (D302): dead-read, holds 0x8335D0 0x8348B0 (DV2 2026-12-09: without it res 18; Replace_Tag's result tested res 6, empty() / size() in the tag test the same as without)
+		Replace_Tag(result, match.first, value_text);
 	}
 }
 
