@@ -836,6 +836,10 @@ int SpaceClientClass::Do_Frame(bool focused)
 		WW3D::Sync(CurrentTime);
 		if (!LoadingView || !LoadingView->IsLoading) {
 			KernelEventClass event;
+			// The gadget fallback takes the event by value, the queue handler takes its address.
+			// The two calls are direct in the client. Grouping the handlers here is inferred.
+			const std::pair<void (SpaceClientClass::*)(KernelEventClass), void (SpaceClientClass::*)(KernelEventClass *)>
+				handlers(&SpaceClientClass::Unknown_744240, &SpaceClientClass::Unknown_743380);  // NAME 2 [handlers 2]: 0x742EDC and 0x742F1C
 			Unknown_42EDB0();
 			if (GadgetList) {
 				int i = 0;
@@ -845,7 +849,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 						if (ScriptedMovieView) {
 							ScriptedMovieView->Unknown_802960(event);
 						} else if (!Unknown_7436A0(event)) {
-							Unknown_744240(event);
+							(this->*handlers.first)(event);
 						}
 					}
 				} while ((Unknown_BE5F34 & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
@@ -853,7 +857,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 				if (Unknown_42EA80(&event)) {
 					Unknown_42E8A0(&event);
 				}
-				Unknown_743380(&event);
+				(this->*handlers.second)(&event);
 			}
 		}
 	}
@@ -900,10 +904,6 @@ int SpaceClientClass::Do_Frame(bool focused)
 	PxProcessList::Pop();
 	return(Unknown12D4);
 }
-
-
-
-
 
 
 
@@ -1046,7 +1046,7 @@ void SpaceClientClass::Set_Debug_Mode(bool on)	// NAME 2 builder [on 2]: ClientC
 
 
 
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60 (the client calls 0x743380 from Do_Frame)
+
 // 0x743380 (Do_Frame without the +0x1278 gadget source: the input queue's event to the dispatchers, then the
 // scripted movie view or the key handler 0x7436A0)
 void SpaceClientClass::Unknown_743380(KernelEventClass *event)
@@ -1059,7 +1059,7 @@ void SpaceClientClass::Unknown_743380(KernelEventClass *event)
 		}
 	}
 }
-#pragma auto_inline(on)
+
 // 0x743440 (no caller in the client: dead code kept): Do_Frame's input block as a function; 0x7436A0's answer unused
 void SpaceClientClass::Unknown_743440() {
 	if (LoadingView && LoadingView->IsLoading) return;
@@ -1174,13 +1174,13 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 	return(false);
 }
 
-// @0x744240 (ret 0x10: the event by value, nothing done; after 0x7436A0, the client's order). Do_Frame calls it:
-// auto_inline(off), as the client keeps the call (defined in this file it is inlined away, Do_Frame loses its match)
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60
+
+
+// 0x744240 (Do_Frame at 0x742EDC, after 0x7436A0 returns false, ret 0x10 for the event by value)
 void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 }
-#pragma auto_inline(on)
+
 
 // (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined; the third list's Remove 0x7572E0 is then called out of line, as the client's)
 // 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)

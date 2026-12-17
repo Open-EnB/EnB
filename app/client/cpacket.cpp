@@ -2842,29 +2842,53 @@ const std::string &ClientChatEventPacketClass::Get_Unknown64()
 
 
 
-// The cases and the default reach the one exit (0x73D01A) by goto, only the FAIL_IF and !panel returns are returns (their own tails as the client's); the 8 size() reads are dead: VC6's inline budget (the client calls _Ucopy out of line in each case's vector copy)
+// Successful dispatch and the default share 0x73D01A. Only the two initial guards have their own profile exits.
 // 0x73CC90
 bool ClientChatListPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ClientChatListPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)instance;
+	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder
 	FAIL_IF(!sclient) return(true);
-	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
-	if (!panel) return(true); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size();	// device (D302): dead-read x8, holds 0x73CC90 (DV2 2026-12-09: without them res 43, frame 0xC against 8, vector copy constructor 0x73F950 / _Ucopy 0x47E480 inlined at other cases than the client's; empty() in the names test and a by-value names copy do not stand for them)
+	ChatPanelInterface *panel = sclient->ChatPanel.Peek();  // NAME 2 builder
+	if (!panel) return(true);
 	switch (Unknown0C) {
 		case 0: {
-			FriendsInterface *friends = panel->UnknownDC; if (friends) { friends->Unknown_5913E0(Unknown20, Unknown30); goto done; } }  // NAME 2 builder
-			break;
+			FriendsInterface *friends = panel->UnknownDC;  // NAME 2 builder
+			if (friends) {
+				friends->Unknown_5913E0(Unknown20, Unknown30);
+				goto done;
+			}
+		}
+		break;
 		case 1: {
-			PlayerOptionsInterface *d8 = panel->UnknownD8; if (d8) { d8->Unknown_5DA600(Unknown20); goto done; } }
-			break;
+			PlayerOptionsInterface *options = panel->UnknownD8;  // NAME 2 builder; was d8
+			if (options) {
+				options->Unknown_5DA600(Unknown20);
+				goto done;
+			}
+		}
+		break;
 		case 3: {
-			RadioListInterface *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Set_Channel_List(0, Unknown20); goto done; } }  // NAME 2 builder
-			break;
+			RadioListInterface *radio_list = panel->UnknownE4;  // NAME 2 builder; was e4
+			if (radio_list && !radio_list->State) {
+				radio_list->Set_Channel_List(0, Unknown20);
+				goto done;
+			}
+		}
+		break;
 		case 2: {
-			RadioListInterface *e4 = panel->UnknownE4; RadioAdminInterface *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Set_Channel_List(1, Unknown20); goto done; }  // NAME 2 builder [e8 2]
-			if (e8) { e8->Set_Member_List(Unknown20); goto done; } }
-			break;
+			RadioListInterface *radio_list = sclient->ChatPanel->UnknownE4;  // NAME 2 builder; was e4
+			RadioAdminInterface *radio_admin = sclient->ChatPanel->UnknownE8;  // NAME 2 builder; was e8
+			if (radio_list && radio_list->State == 1) {
+				radio_list->Set_Channel_List(1, Unknown20);
+				goto done;
+			}
+			if (radio_admin) {
+				radio_admin->Set_Member_List(Unknown20);
+				goto done;
+			}
+		}
+		break;
 		default:
 			goto done;
 	}
@@ -2875,45 +2899,21 @@ bool ClientChatListPacketClass::Process_Packet(void *instance)
 		case 3: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Active channels:", 0); break;
 		case 4: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Current channels:", 0); break;
 	}
-	{ std::vector<std::string> &names = Unknown20; if (names.size() != 0) {
-		for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); it++) {
-			sclient->Unknown_74D990(CHAT_TYPE_DEBUG, (char *)it->c_str(), 0);
+	{
+		std::vector<std::string> &names = Unknown20;  // NAME 2 builder
+		if (names.size()) {
+			std::vector<std::string>::iterator it = names.begin();  // NAME 2 builder
+			if (it != names.end())
+				do {
+					sclient->Unknown_74D990(CHAT_TYPE_DEBUG, (char *)it->c_str(), 0);
+				} while (++it != names.end());
+		} else {
+			sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "<none>", 0);
 		}
-	} else {
-		sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "<none>", 0);
-	} }
-done:	return(true);
+	}
+done:
+	return(true);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

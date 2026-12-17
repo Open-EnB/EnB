@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5951 | 25 |
-| 2 | one namer's description of what it is or does | 15165 | 2913 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15953 | 4085 |
+| 3 | two models agree, and the name follows the conventions | 5947 | 25 |
+| 2 | one namer's description of what it is or does | 15209 | 2934 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15949 | 4084 |
 
 ## For review (score 3 and below)
 
@@ -127,7 +127,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown318` | `app/client/avatar.cpp:2417` | untagged neutral name |
 | 1 | `Unknown_ChatBlockStruct` | `app/client/avatar.cpp:2580` | untagged neutral name |
 | 1 | `Unknown_00` | `app/client/avatar.cpp:2580` | untagged neutral name |
-| 1 | `Unknown_Block_Value` | `app/client/avatar.cpp:2595` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/avatar.cpp:3015` | untagged neutral name |
 | 1 | `Unknown_7860A0` | `app/client/avatar.cpp:3116` | untagged neutral name |
 | 1 | `Unknown324` | `app/client/avatar.cpp:3484` | untagged neutral name |
@@ -135,20 +134,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown374` | `app/client/avatar.cpp:3642` | untagged neutral name |
 | 1 | `Unknown_78A080` | `app/client/avatar.cpp:4000` | untagged neutral name |
 | 1 | `Unknown_78A200` | `app/client/avatar.cpp:4020` | untagged neutral name |
-| 1 | `block` | `app/client/avatar.h:23` | neutral (D10) |
-| 1 | `Unknown_Block_Value` | `app/client/avatar.h:23` | untagged neutral name |
-| 1 | `Unknown_ChatBlockStruct` | `app/client/avatar.h:23` | untagged neutral name |
-| 1 | `Unknown_AvatarQueueStruct` | `app/client/avatar.h:26` | neutral (D10) |
-| 1 | `Anim` | `app/client/avatar.h:37` | neutral (D10) |
-| 1 | `Text` | `app/client/avatar.h:38` | neutral (D10) |
-| 1 | `Mood` | `app/client/avatar.h:39` | neutral (D10) |
-| 1 | `a` | `app/client/avatar.h:100` | neutral: parameter of AvatarClass |
-| 1 | `b` | `app/client/avatar.h:100` | neutral: parameter of AvatarClass |
-| 1 | `Unknown_1C4` | `app/client/avatar.h:113` | neutral |
-| 1 | `a` | `app/client/avatar.h:119` | neutral: parameter of Get_Avatar_Height |
-| 1 | `name` | `app/client/avatar.h:123` | neutral: parameter of Play_Chat_Command |
-| 1 | `a` | `app/client/avatar.h:123` | neutral: parameter of Play_Chat_Command |
-| 1 | `b` | `app/client/avatar.h:123` | neutral: parameter of Play_Chat_Command |
+| 1 | `Unknown_AvatarQueueStruct` | `app/client/avatar.h:22` | neutral (D10) |
+| 1 | `Anim` | `app/client/avatar.h:33` | neutral (D10) |
+| 1 | `Text` | `app/client/avatar.h:34` | neutral (D10) |
+| 1 | `Mood` | `app/client/avatar.h:35` | neutral (D10) |
+| 1 | `a` | `app/client/avatar.h:96` | neutral: parameter of AvatarClass |
+| 1 | `b` | `app/client/avatar.h:96` | neutral: parameter of AvatarClass |
+| 1 | `Unknown_1C4` | `app/client/avatar.h:109` | neutral |
+| 1 | `a` | `app/client/avatar.h:115` | neutral: parameter of Get_Avatar_Height |
+| 1 | `name` | `app/client/avatar.h:119` | neutral: parameter of Play_Chat_Command |
+| 1 | `a` | `app/client/avatar.h:119` | neutral: parameter of Play_Chat_Command |
+| 1 | `b` | `app/client/avatar.h:119` | neutral: parameter of Play_Chat_Command |
 | 1 | `name` | `app/client/avatar.h:132` | neutral: parameter of Set_Last_Name |
 | 1 | `a` | `app/client/avatar.h:134` | neutral |
 | 1 | `Unknown_77E350` | `app/client/avatar.h:134` | untagged neutral name |
@@ -902,11 +898,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `insert` | `app/client/chatgadg.h:44` | what 0x571470 does with them |
 | 1 | `Unknown_65EBF0` | `app/client/chatgadg.h:44` | untagged neutral name |
 | 1 | `Unknown7C` | `app/client/chatgadg.h:51` | untagged neutral name |
-| 1 | `Unknown11` | `app/client/client.cpp:25` | untagged neutral name |
-| 1 | `Unknown10CC` | `app/client/client.cpp:30` | untagged neutral name |
-| 1 | `Unknown10D0` | `app/client/client.cpp:31` | untagged neutral name |
+| 1 | `Unknown11` | `app/client/client.cpp:28` | untagged neutral name |
+| 1 | `Unknown10CC` | `app/client/client.cpp:33` | untagged neutral name |
+| 1 | `Unknown10D0` | `app/client/client.cpp:34` | untagged neutral name |
 | 1 | `Unknown10F9` | `app/client/client.cpp:42` | untagged neutral name |
-| 1 | `Unknown1128` | `app/client/client.cpp:51` | untagged neutral name |
+| 1 | `Unknown1128` | `app/client/client.cpp:50` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/client.cpp:79` | untagged neutral name |
 | 1 | `ClientClass::Find_Unknown86C` | `app/client/client.cpp:202` | neutral: the placeholder kept (IM8 renamed only its type) |
 | 1 | `ClientClass::Add_Unknown86C` | `app/client/client.cpp:273` | neutral: the placeholder kept (IM8 renamed only its type) |
@@ -1523,10 +1519,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get_Unknown54` | `app/client/cpacket.cpp:2630` | untagged neutral name |
 | 1 | `Get_Unknown64` | `app/client/cpacket.cpp:2642` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/cpacket.cpp:2772` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/cpacket.cpp:2853` | untagged neutral name |
-| 1 | `Unknown_5913E0` | `app/client/cpacket.cpp:2856` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/cpacket.cpp:2856` | untagged neutral name |
-| 1 | `Unknown_5DA600` | `app/client/cpacket.cpp:2859` | untagged neutral name |
+| 1 | `Unknown_5913E0` | `app/client/cpacket.cpp:2858` | untagged neutral name |
+| 1 | `Unknown20` | `app/client/cpacket.cpp:2858` | untagged neutral name |
+| 1 | `Unknown30` | `app/client/cpacket.cpp:2858` | untagged neutral name |
+| 1 | `Unknown_5DA600` | `app/client/cpacket.cpp:2866` | untagged neutral name |
 | 1 | `Unknown13C0` | `app/client/cpacket.cpp:3141` | untagged neutral name |
 | 1 | `Unknown_5981B0` | `app/client/cpacket.cpp:3143` | untagged neutral name |
 | 1 | `Unknown_598200` | `app/client/cpacket.cpp:3149` | untagged neutral name |
@@ -3272,10 +3268,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.cpp:206` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/html/unknown_htmlblock.h:10` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/html/unknown_htmlblock.h:17` | untagged neutral name |
-| 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.h:48` | neutral: unknown (no caller, no vtable) |
-| 1 | `Unknown98` | `app/client/html/unknown_htmlblock.h:70` | untagged neutral name |
-| 1 | `Unknown99` | `app/client/html/unknown_htmlblock.h:71` | untagged neutral name |
-| 1 | `Unknown9C` | `app/client/html/unknown_htmlblock.h:72` | untagged neutral name |
+| 1 | `Unknown_76FCC0` | `app/client/html/unknown_htmlblock.h:55` | neutral: unknown (no caller, no vtable) |
+| 1 | `Unknown98` | `app/client/html/unknown_htmlblock.h:77` | untagged neutral name |
+| 1 | `Unknown99` | `app/client/html/unknown_htmlblock.h:78` | untagged neutral name |
+| 1 | `Unknown9C` | `app/client/html/unknown_htmlblock.h:79` | untagged neutral name |
 | 1 | `Id` | `app/client/icon.h:25` | 0x6766E0 passes the section's number |
 | 1 | `UnknownObjectInfluenceClass` | `app/client/influence.cpp:42` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/influence.cpp:67` | untagged neutral name |
@@ -4950,21 +4946,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/sclient.cpp:801` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/sclient.cpp:806` | untagged neutral name |
 | 1 | `Unknown1128` | `app/client/sclient.cpp:830` | untagged neutral name |
-| 1 | `Unknown_42EDB0` | `app/client/sclient.cpp:839` | untagged neutral name |
-| 1 | `Get_Unknown04` | `app/client/sclient.cpp:844` | untagged neutral name |
-| 1 | `Unknown_802960` | `app/client/sclient.cpp:846` | untagged neutral name |
-| 1 | `Unknown_7436A0` | `app/client/sclient.cpp:847` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/sclient.cpp:851` | untagged neutral name |
-| 1 | `Unknown_42EA80` | `app/client/sclient.cpp:853` | untagged neutral name |
-| 1 | `Unknown_42E8A0` | `app/client/sclient.cpp:854` | untagged neutral name |
-| 1 | `Unknown_743380` | `app/client/sclient.cpp:856` | untagged neutral name |
-| 1 | `Unknown_75B320` | `app/client/sclient.cpp:862` | untagged neutral name |
-| 1 | `Unknown_7C` | `app/client/sclient.cpp:867` | untagged neutral name |
-| 1 | `Unknown_04` | `app/client/sclient.cpp:872` | untagged neutral name |
-| 1 | `Unknown_74EDB0` | `app/client/sclient.cpp:877` | untagged neutral name |
-| 1 | `Unknown_751660` | `app/client/sclient.cpp:878` | untagged neutral name |
-| 1 | `Unknown_74F5C0` | `app/client/sclient.cpp:879` | untagged neutral name |
-| 1 | `Unknown_802930` | `app/client/sclient.cpp:886` | untagged neutral name |
+| 1 | `Unknown_743380` | `app/client/sclient.cpp:842` | untagged neutral name |
+| 1 | `Unknown_42EDB0` | `app/client/sclient.cpp:843` | untagged neutral name |
+| 1 | `Get_Unknown04` | `app/client/sclient.cpp:848` | untagged neutral name |
+| 1 | `Unknown_802960` | `app/client/sclient.cpp:850` | untagged neutral name |
+| 1 | `Unknown_7436A0` | `app/client/sclient.cpp:851` | untagged neutral name |
+| 1 | `Unknown_BE5F34` | `app/client/sclient.cpp:855` | untagged neutral name |
+| 1 | `Unknown_42EA80` | `app/client/sclient.cpp:857` | untagged neutral name |
+| 1 | `Unknown_42E8A0` | `app/client/sclient.cpp:858` | untagged neutral name |
+| 1 | `Unknown_75B320` | `app/client/sclient.cpp:866` | untagged neutral name |
+| 1 | `Unknown_7C` | `app/client/sclient.cpp:871` | untagged neutral name |
+| 1 | `Unknown_04` | `app/client/sclient.cpp:876` | untagged neutral name |
+| 1 | `Unknown_74EDB0` | `app/client/sclient.cpp:881` | untagged neutral name |
+| 1 | `Unknown_751660` | `app/client/sclient.cpp:882` | untagged neutral name |
+| 1 | `Unknown_74F5C0` | `app/client/sclient.cpp:883` | untagged neutral name |
+| 1 | `Unknown_802930` | `app/client/sclient.cpp:890` | untagged neutral name |
 | 1 | `Unknown_743290` | `app/client/sclient.cpp:932` | untagged neutral name |
 | 1 | `Unknown_743440` | `app/client/sclient.cpp:1064` | untagged neutral name |
 | 1 | `if` | `app/client/sclient.cpp:1067` | neutral: the loop's counter |
@@ -16212,60 +16208,61 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rise` | `app/client/avatar.cpp:3375` | builder: the height from skel_reference to K_HEAD, plus 0.2 |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
 | 2 | `name` | `app/client/avatar.cpp:3902` | builder |
-| 2 | `AvatarAnimState` | `app/client/avatar.h:42` | builder |
-| 2 | `ANIM_STATE_IDLE` | `app/client/avatar.h:44` | builder |
-| 2 | `ANIM_STATE_GESTURE` | `app/client/avatar.h:45` | builder |
-| 2 | `ANIM_STATE_WALK` | `app/client/avatar.h:46` | builder |
-| 2 | `ANIM_STATE_POSTURE` | `app/client/avatar.h:47` | builder |
-| 2 | `AvatarWalkState` | `app/client/avatar.h:49` | builder |
-| 2 | `WALK_STATE_STARTING` | `app/client/avatar.h:51` | builder |
-| 2 | `WALK_STATE_WALKING` | `app/client/avatar.h:52` | builder |
-| 2 | `WALK_STATE_STOPPED` | `app/client/avatar.h:53` | builder |
-| 2 | `AvatarPostureState` | `app/client/avatar.h:55` | builder |
-| 2 | `POSTURE_STANDING` | `app/client/avatar.h:57` | builder |
-| 2 | `POSTURE_SITTING_DOWN` | `app/client/avatar.h:58` | builder |
-| 2 | `POSTURE_STANDING_UP` | `app/client/avatar.h:59` | builder |
-| 2 | `POSTURE_SITTING` | `app/client/avatar.h:60` | builder |
-| 2 | `AvatarMoveFlag` | `app/client/avatar.h:62` | builder |
-| 2 | `AVATAR_MOVE_FORWARD` | `app/client/avatar.h:64` | builder |
-| 2 | `AVATAR_MOVE_BACKWARD` | `app/client/avatar.h:65` | builder |
-| 2 | `AVATAR_MOVE_TURN_LEFT` | `app/client/avatar.h:66` | builder |
-| 2 | `AVATAR_MOVE_TURN_RIGHT` | `app/client/avatar.h:67` | builder |
-| 2 | `AVATAR_MOVE_TILT_UP` | `app/client/avatar.h:68` | builder |
-| 2 | `AVATAR_MOVE_TILT_DOWN` | `app/client/avatar.h:69` | builder |
-| 2 | `AVATAR_MOVE_ORBIT_LEFT` | `app/client/avatar.h:70` | builder |
-| 2 | `AVATAR_MOVE_ORBIT_RIGHT` | `app/client/avatar.h:71` | builder |
-| 2 | `AVATAR_MOVE_CLEAR_FORWARD_BACK` | `app/client/avatar.h:72` | builder: 16-bit clear mask |
-| 2 | `AVATAR_MOVE_CLEAR_TURN` | `app/client/avatar.h:73` | builder: 16-bit clear mask |
-| 2 | `AVATAR_MOVE_CLEAR_TILT` | `app/client/avatar.h:74` | builder: 16-bit clear mask |
-| 2 | `AVATAR_MOVE_CLEAR_ORBIT` | `app/client/avatar.h:75` | builder: 16-bit clear mask |
-| 2 | `AvatarTeleportMode` | `app/client/avatar.h:77` | builder |
-| 2 | `TELEPORT_NONE` | `app/client/avatar.h:79` | builder |
-| 2 | `TELEPORT_BEAM_OUT` | `app/client/avatar.h:80` | builder: av_tele01 |
-| 2 | `TELEPORT_BEAM_IN` | `app/client/avatar.h:81` | builder: av_tele03 |
-| 2 | `TELEPORT_DISAPPEAR` | `app/client/avatar.h:82` | builder: av_tele02 |
-| 2 | `TELEPORT_APPEAR` | `app/client/avatar.h:83` | builder: av_tele04 |
-| 2 | `AvatarHeadMorphChannel` | `app/client/avatar.h:85` | builder |
-| 2 | `HEAD_MORPH_MOUTH` | `app/client/avatar.h:87` | builder |
-| 2 | `HEAD_MORPH_BROWS` | `app/client/avatar.h:88` | builder |
-| 2 | `HEAD_MORPH_EYELIDS` | `app/client/avatar.h:89` | builder |
-| 2 | `NUM_LOD_MESHES` | `app/client/avatar.h:93` | builder |
-| 2 | `desc` | `app/client/avatar.h:100` | builder: parameter of AvatarClass |
-| 2 | `env_maps` | `app/client/avatar.h:100` | builder: parameter of AvatarClass |
-| 2 | `Get_Num_Sub_Objects` | `app/client/avatar.h:112` | builder: RenderObjClass's |
-| 2 | `Release_Creation_Sources` | `app/client/avatar.h:115` | builder; was Unknown_77D4A0 |
-| 2 | `Init_Appearance` | `app/client/avatar.h:116` | builder; was Unknown_77D7F0 |
-| 2 | `Build_Models` | `app/client/avatar.h:117` | builder; was Unknown_77DA20 |
-| 2 | `Ensure_Loaded_Add_Ref` | `app/client/avatar.h:120` | builder; was Unknown_77E3F0 |
-| 2 | `Ensure_Loaded` | `app/client/avatar.h:121` | builder; was Unknown_77E610 |
-| 2 | `Set_Update_Mode` | `app/client/avatar.h:122` | builder; was Unknown_77E3D0 |
-| 2 | `mode` | `app/client/avatar.h:122` | builder: parameter of Set_Update_Mode |
-| 2 | `Play_Chat_Command` | `app/client/avatar.h:123` | builder; was Unknown_784A50 |
-| 2 | `Play_Chat_Stream` | `app/client/avatar.h:124` | builder; was Unknown_784B80 |
-| 2 | `data` | `app/client/avatar.h:124` | builder: parameter of Play_Chat_Stream |
-| 2 | `size` | `app/client/avatar.h:124` | builder: parameter of Play_Chat_Stream |
-| 2 | `flag` | `app/client/avatar.h:124` | builder: parameter of Play_Chat_Stream |
-| 2 | `Process_Chat_Stream` | `app/client/avatar.h:125` | builder; was Unknown_784700 |
+| 2 | `AvatarAnimState` | `app/client/avatar.h:38` | builder |
+| 2 | `ANIM_STATE_IDLE` | `app/client/avatar.h:40` | builder |
+| 2 | `ANIM_STATE_GESTURE` | `app/client/avatar.h:41` | builder |
+| 2 | `ANIM_STATE_WALK` | `app/client/avatar.h:42` | builder |
+| 2 | `ANIM_STATE_POSTURE` | `app/client/avatar.h:43` | builder |
+| 2 | `AvatarWalkState` | `app/client/avatar.h:45` | builder |
+| 2 | `WALK_STATE_STARTING` | `app/client/avatar.h:47` | builder |
+| 2 | `WALK_STATE_WALKING` | `app/client/avatar.h:48` | builder |
+| 2 | `WALK_STATE_STOPPED` | `app/client/avatar.h:49` | builder |
+| 2 | `AvatarPostureState` | `app/client/avatar.h:51` | builder |
+| 2 | `POSTURE_STANDING` | `app/client/avatar.h:53` | builder |
+| 2 | `POSTURE_SITTING_DOWN` | `app/client/avatar.h:54` | builder |
+| 2 | `POSTURE_STANDING_UP` | `app/client/avatar.h:55` | builder |
+| 2 | `POSTURE_SITTING` | `app/client/avatar.h:56` | builder |
+| 2 | `AvatarMoveFlag` | `app/client/avatar.h:58` | builder |
+| 2 | `AVATAR_MOVE_FORWARD` | `app/client/avatar.h:60` | builder |
+| 2 | `AVATAR_MOVE_BACKWARD` | `app/client/avatar.h:61` | builder |
+| 2 | `AVATAR_MOVE_TURN_LEFT` | `app/client/avatar.h:62` | builder |
+| 2 | `AVATAR_MOVE_TURN_RIGHT` | `app/client/avatar.h:63` | builder |
+| 2 | `AVATAR_MOVE_TILT_UP` | `app/client/avatar.h:64` | builder |
+| 2 | `AVATAR_MOVE_TILT_DOWN` | `app/client/avatar.h:65` | builder |
+| 2 | `AVATAR_MOVE_ORBIT_LEFT` | `app/client/avatar.h:66` | builder |
+| 2 | `AVATAR_MOVE_ORBIT_RIGHT` | `app/client/avatar.h:67` | builder |
+| 2 | `AVATAR_MOVE_CLEAR_FORWARD_BACK` | `app/client/avatar.h:68` | builder: 16-bit clear mask |
+| 2 | `AVATAR_MOVE_CLEAR_TURN` | `app/client/avatar.h:69` | builder: 16-bit clear mask |
+| 2 | `AVATAR_MOVE_CLEAR_TILT` | `app/client/avatar.h:70` | builder: 16-bit clear mask |
+| 2 | `AVATAR_MOVE_CLEAR_ORBIT` | `app/client/avatar.h:71` | builder: 16-bit clear mask |
+| 2 | `AvatarTeleportMode` | `app/client/avatar.h:73` | builder |
+| 2 | `TELEPORT_NONE` | `app/client/avatar.h:75` | builder |
+| 2 | `TELEPORT_BEAM_OUT` | `app/client/avatar.h:76` | builder: av_tele01 |
+| 2 | `TELEPORT_BEAM_IN` | `app/client/avatar.h:77` | builder: av_tele03 |
+| 2 | `TELEPORT_DISAPPEAR` | `app/client/avatar.h:78` | builder: av_tele02 |
+| 2 | `TELEPORT_APPEAR` | `app/client/avatar.h:79` | builder: av_tele04 |
+| 2 | `AvatarHeadMorphChannel` | `app/client/avatar.h:81` | builder |
+| 2 | `HEAD_MORPH_MOUTH` | `app/client/avatar.h:83` | builder |
+| 2 | `HEAD_MORPH_BROWS` | `app/client/avatar.h:84` | builder |
+| 2 | `HEAD_MORPH_EYELIDS` | `app/client/avatar.h:85` | builder |
+| 2 | `NUM_LOD_MESHES` | `app/client/avatar.h:89` | builder |
+| 2 | `desc` | `app/client/avatar.h:96` | builder: parameter of AvatarClass |
+| 2 | `env_maps` | `app/client/avatar.h:96` | builder: parameter of AvatarClass |
+| 2 | `Get_Num_Sub_Objects` | `app/client/avatar.h:108` | builder: RenderObjClass's |
+| 2 | `Release_Creation_Sources` | `app/client/avatar.h:111` | builder; was Unknown_77D4A0 |
+| 2 | `Init_Appearance` | `app/client/avatar.h:112` | builder; was Unknown_77D7F0 |
+| 2 | `Build_Models` | `app/client/avatar.h:113` | builder; was Unknown_77DA20 |
+| 2 | `Ensure_Loaded_Add_Ref` | `app/client/avatar.h:116` | builder; was Unknown_77E3F0 |
+| 2 | `Ensure_Loaded` | `app/client/avatar.h:117` | builder; was Unknown_77E610 |
+| 2 | `Set_Update_Mode` | `app/client/avatar.h:118` | builder; was Unknown_77E3D0 |
+| 2 | `mode` | `app/client/avatar.h:118` | builder: parameter of Set_Update_Mode |
+| 2 | `Play_Chat_Command` | `app/client/avatar.h:119` | builder; was Unknown_784A50 |
+| 2 | `Play_Chat_Stream` | `app/client/avatar.h:120` | builder; was Unknown_784B80 |
+| 2 | `data` | `app/client/avatar.h:120` | builder: parameter of Play_Chat_Stream |
+| 2 | `size` | `app/client/avatar.h:120` | builder: parameter of Play_Chat_Stream |
+| 2 | `flag` | `app/client/avatar.h:120` | builder: parameter of Play_Chat_Stream |
+| 2 | `Process_Chat_Stream` | `app/client/avatar.h:121` | builder; was Unknown_784700 |
+| 2 | `Can_Play_Gesture` | `app/client/avatar.h:122` | builder: the common guard at 0x78477E, 0x7847BD, 0x7847F1 and 0x784922 |
 | 2 | `Remove_Accessory_Meshes` | `app/client/avatar.h:126` | builder; was Unknown_789FE0 |
 | 2 | `part` | `app/client/avatar.h:126` | builder: parameter of Remove_Accessory_Meshes |
 | 2 | `Say_Text` | `app/client/avatar.h:127` | builder; was Unknown_781760 |
@@ -16641,7 +16638,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start` | `app/client/camctrl_warp.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_warp.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `cam` | `app/client/camera_manager.cpp:189` | builder |
-| 2 | `target` | `app/client/camera_manager.cpp:361` | builder: the tractor target |
+| 2 | `id` | `app/client/camera_manager.cpp:361` | builder: the tractor target, as in camctrl_tractor.cpp |
+| 2 | `id` | `app/client/camera_manager.cpp:361` | builder: parameter of id |
+| 2 | `target` | `app/client/camera_manager.cpp:361` | builder: parameter of id |
 | 2 | `cam` | `app/client/camera_manager.cpp:534` | builder |
 | 2 | `request` | `app/client/camera_manager.cpp:613` | builder: parameter of CameraManagerClass::Set_Bit |
 | 2 | `result` | `app/client/camera_manager.cpp:656` | builder |
@@ -16802,6 +16801,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `y` | `app/client/chatgadg.h:34` | builder: parameter of Action |
 | 2 | `mask` | `app/client/chatgadg.h:34` | builder: parameter of Action |
 | 2 | `HistoryNext` | `app/client/chatgadg.h:48` | what it holds |
+| 2 | `SectorLimit` | `app/client/client.cpp:21` | magnitude of the initial X and Y limits at +0x10DC through +0x10E8 |
 | 2 | `record` | `app/client/client.cpp:82` | builder |
 | 2 | `next` | `app/client/client.cpp:84` | builder |
 | 2 | `id` | `app/client/client.cpp:202` | builder: parameter of ClientClass::Find_Unknown86C |
@@ -17369,10 +17369,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `guild` | `app/client/cpacket.cpp:2612` | builder |
 | 2 | `guild` | `app/client/cpacket.cpp:2624` | builder |
 | 2 | `line` | `app/client/cpacket.cpp:2717` | builder |
+| 2 | `sclient` | `app/client/cpacket.cpp:2850` | builder |
+| 2 | `panel` | `app/client/cpacket.cpp:2852` | builder |
 | 2 | `friends` | `app/client/cpacket.cpp:2856` | builder |
-| 2 | `e4` | `app/client/cpacket.cpp:2862` | builder |
-| 2 | `e4` | `app/client/cpacket.cpp:2865` | builder |
-| 2 | `e8` | `app/client/cpacket.cpp:2865` | builder: parameter of e4 |
+| 2 | `options` | `app/client/cpacket.cpp:2864` | builder; was d8 |
+| 2 | `radio_list` | `app/client/cpacket.cpp:2872` | builder; was e4 |
+| 2 | `radio_list` | `app/client/cpacket.cpp:2880` | builder; was e4 |
+| 2 | `radio_admin` | `app/client/cpacket.cpp:2881` | builder; was e8 |
+| 2 | `names` | `app/client/cpacket.cpp:2903` | builder |
+| 2 | `it` | `app/client/cpacket.cpp:2905` | builder |
 | 2 | `ui` | `app/client/cpacket.cpp:3374` | builder |
 | 2 | `ui` | `app/client/cpacket.cpp:3374` | builder: parameter of ui |
 | 2 | `ui` | `app/client/cpacket.cpp:3394` | builder |
@@ -18987,21 +18992,42 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Colorref` | `app/client/html/htmlview.cpp:463` | builder |
 | 2 | `str` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
 | 2 | `endp` | `app/client/html/htmlview.cpp:463` | builder: parameter of Get_Colorref |
+| 2 | `Compare_Token` | `app/client/html/htmlview.cpp:466` | get + strcmp at 0x771353, 0x7714A3, 0x774246 |
+| 2 | `Compare_Token` | `app/client/html/htmlview.cpp:466` | builder: parameter of Compare_Token |
+| 2 | `token` | `app/client/html/htmlview.cpp:466` | builder: parameter of Compare_Token |
+| 2 | `text` | `app/client/html/htmlview.cpp:466` | builder: parameter of Compare_Token |
 | 2 | `rowcells` | `app/client/html/htmlview.cpp:477` | builder: the blocks in one table row |
 | 2 | `tableattrs` | `app/client/html/htmlview.cpp:480` | builder |
 | 2 | `rowattrs` | `app/client/html/htmlview.cpp:481` | builder |
-| 2 | `end` | `app/client/html/htmlview.cpp:555` | builder |
-| 2 | `avail` | `app/client/html/htmlview.cpp:646` | builder |
-| 2 | `half` | `app/client/html/htmlview.cpp:674` | builder |
-| 2 | `cellattrs` | `app/client/html/htmlview.cpp:760` | builder |
-| 2 | `attributes` | `app/client/html/htmlview.cpp:799` | builder |
-| 2 | `inset` | `app/client/html/htmlview.cpp:829` | builder |
-| 2 | `image` | `app/client/html/htmlview.cpp:893` | builder |
-| 2 | `image` | `app/client/html/htmlview.cpp:971` | builder |
-| 2 | `bytes` | `app/client/html/htmlview.cpp:979` | builder: first byte of the image data |
-| 2 | `for` | `app/client/html/htmlview.cpp:1034` | builder |
-| 2 | `item` | `app/client/html/htmlview.cpp:1035` | builder |
-| 2 | `pad` | `app/client/html/htmlview.cpp:1040` | builder |
+| 2 | `y` | `app/client/html/htmlview.cpp:522` | current Y for item placement and table height (0x7724D2, 0x77275C) |
+| 2 | `end` | `app/client/html/htmlview.cpp:554` | builder |
+| 2 | `avail` | `app/client/html/htmlview.cpp:641` | builder |
+| 2 | `x` | `app/client/html/htmlview.cpp:657` | table X at 0x7724C3 |
+| 2 | `x` | `app/client/html/htmlview.cpp:657` | builder: parameter of x |
+| 2 | `half` | `app/client/html/htmlview.cpp:671` | builder |
+| 2 | `cellattrs` | `app/client/html/htmlview.cpp:758` | builder |
+| 2 | `attributes` | `app/client/html/htmlview.cpp:797` | builder |
+| 2 | `x` | `app/client/html/htmlview.cpp:827` | parent X at 0x7730CA, refreshed after Parse at 0x77324B |
+| 2 | `x` | `app/client/html/htmlview.cpp:827` | builder: parameter of x |
+| 2 | `inset` | `app/client/html/htmlview.cpp:828` | cell inset at 0x7730DF |
+| 2 | `image` | `app/client/html/htmlview.cpp:882` | builder |
+| 2 | `x` | `app/client/html/htmlview.cpp:932` | rule X at 0x773D8F |
+| 2 | `x` | `app/client/html/htmlview.cpp:932` | builder: parameter of x |
+| 2 | `width` | `app/client/html/htmlview.cpp:936` | HR width before subtracting X at 0x773DB7 |
+| 2 | `width` | `app/client/html/htmlview.cpp:936` | builder: parameter of width |
+| 2 | `line_start` | `app/client/html/htmlview.cpp:945` | read after Advance_X at 0x773F30 |
+| 2 | `line_start` | `app/client/html/htmlview.cpp:949` | indent before removing a level at 0x773F8F |
+| 2 | `x` | `app/client/html/htmlview.cpp:952` | list cursor at 0x773FA5 |
+| 2 | `x` | `app/client/html/htmlview.cpp:952` | builder: parameter of x |
+| 2 | `x` | `app/client/html/htmlview.cpp:962` | bullet position from 0x774084 |
+| 2 | `x` | `app/client/html/htmlview.cpp:962` | builder: parameter of x |
+| 2 | `image` | `app/client/html/htmlview.cpp:976` | builder |
+| 2 | `bytes` | `app/client/html/htmlview.cpp:984` | builder: first byte of the image data |
+| 2 | `x` | `app/client/html/htmlview.cpp:1005` | image position from 0x774688 |
+| 2 | `x` | `app/client/html/htmlview.cpp:1005` | builder: parameter of x |
+| 2 | `for` | `app/client/html/htmlview.cpp:1041` | builder |
+| 2 | `item` | `app/client/html/htmlview.cpp:1042` | builder |
+| 2 | `pad` | `app/client/html/htmlview.cpp:1047` | builder |
 | 2 | `image` | `app/client/html/htmlview.cpp:1288` | builder |
 | 2 | `top` | `app/client/html/htmlview.cpp:1374` | builder |
 | 2 | `line` | `app/client/html/htmlview.cpp:1377` | builder |
@@ -19022,6 +19048,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `cliph` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
 | 2 | `color` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
 | 2 | `alpha` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
+| 2 | `draw` | `app/client/html/htmlview.cpp:1584` | the three depth-specific line renderers |
+| 2 | `depth` | `app/client/html/htmlview.cpp:1587` | bytes per pixel from surface slot +0x40 |
 | 2 | `Data` | `app/client/html/htmlview.h:16` | Add_Data appends to it and keeps it NUL-terminated |
 | 2 | `Name` | `app/client/html/htmlview.h:17` | 0x770860 compares it with its first argument |
 | 2 | `HtmlLinkStruct` | `app/client/html/htmlview.h:19` | builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data |
@@ -19160,29 +19188,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Advance_Y` | `app/client/html/unknown_htmlblock.h:29` | ends the cursor's line (alignment, baseline) and moves down |
 | 2 | `Add_Child` | `app/client/html/unknown_htmlblock.h:30` | Children.addTail, child->Parent = this |
 | 2 | `Get_Content_Height` | `app/client/html/unknown_htmlblock.h:36` | builder: inline getter matching Get_Height (Parse 0x7710D0 stores Parse's return before reading ContentHeight in <td>) |
-| 2 | `Get_Abs_X` | `app/client/html/unknown_htmlblock.h:41` | AbsX plus the parents' |
-| 2 | `Get_Abs_Y` | `app/client/html/unknown_htmlblock.h:42` | AbsY plus the parents' |
-| 2 | `Set_X` | `app/client/html/unknown_htmlblock.h:43` | moves the children's AbsX by the difference |
-| 2 | `Set_Y` | `app/client/html/unknown_htmlblock.h:44` | moves the children's AbsY by the difference |
-| 2 | `Get_Item` | `app/client/html/unknown_htmlblock.h:45` | Items[index] or NULL |
-| 2 | `Get_Align` | `app/client/html/unknown_htmlblock.h:46` | 'Align' style: 0 center, 1 right, -1 otherwise |
-| 2 | `Get_Font_Height` | `app/client/html/unknown_htmlblock.h:47` | 'Font.HSize' 1-4 -> 38/30/26/22, else ('Font.BaseSize' + 1) * 6, else 18 |
-| 2 | `Set_Style` | `app/client/html/unknown_htmlblock.h:51` | Styles.Set |
-| 2 | `Set_Attribute` | `app/client/html/unknown_htmlblock.h:52` | Attributes.Set |
-| 2 | `Push_Style` | `app/client/html/unknown_htmlblock.h:53` | Styles.Push |
-| 2 | `Push_Attribute` | `app/client/html/unknown_htmlblock.h:54` | Attributes.Push |
-| 2 | `Remove_Style` | `app/client/html/unknown_htmlblock.h:55` | Styles.Remove |
-| 2 | `Remove_Attribute` | `app/client/html/unknown_htmlblock.h:56` | Attributes.Remove |
-| 2 | `Pop_Style` | `app/client/html/unknown_htmlblock.h:57` | Styles.Pop |
-| 2 | `Pop_Attribute` | `app/client/html/unknown_htmlblock.h:58` | Attributes.Pop |
-| 2 | `Get_Style` | `app/client/html/unknown_htmlblock.h:59` | Styles.Get |
-| 2 | `Get_Attribute` | `app/client/html/unknown_htmlblock.h:60` | Attributes.Get |
-| 2 | `X` | `app/client/html/unknown_htmlblock.h:73` | Set_X |
-| 2 | `Y` | `app/client/html/unknown_htmlblock.h:74` | Set_Y |
-| 2 | `AbsX` | `app/client/html/unknown_htmlblock.h:75` | summed up the parents by Get_Abs_X |
-| 2 | `AbsY` | `app/client/html/unknown_htmlblock.h:76` | summed up the parents by Get_Abs_Y |
-| 2 | `ContentWidth` | `app/client/html/unknown_htmlblock.h:82` | Parse sets it to the rightmost item plus the horizontal padding |
-| 2 | `ContentHeight` | `app/client/html/unknown_htmlblock.h:83` | Parse sets it to the lowest item plus the vertical padding and 2; a table row takes its cells' largest |
+| 2 | `Begin_Heading` | `app/client/html/unknown_htmlblock.h:38` | h1 through h4 in Parse (0x773422, 0x77349A, 0x773512, 0x77358A) |
+| 2 | `Begin_Heading` | `app/client/html/unknown_htmlblock.h:38` | builder: parameter of Begin_Heading |
+| 2 | `size` | `app/client/html/unknown_htmlblock.h:38` | builder: parameter of Begin_Heading |
+| 2 | `x` | `app/client/html/unknown_htmlblock.h:40` | compared with the line start before each heading |
+| 2 | `New_Line` | `app/client/html/unknown_htmlblock.h:47` | ten relative breaks in Parse reset X before Advance_Y (0x77139B, 0x771955, 0x773610) |
+| 2 | `New_Line` | `app/client/html/unknown_htmlblock.h:47` | builder: parameter of New_Line |
+| 2 | `height` | `app/client/html/unknown_htmlblock.h:47` | builder: parameter of New_Line |
+| 2 | `Get_Abs_X` | `app/client/html/unknown_htmlblock.h:48` | AbsX plus the parents' |
+| 2 | `Get_Abs_Y` | `app/client/html/unknown_htmlblock.h:49` | AbsY plus the parents' |
+| 2 | `Set_X` | `app/client/html/unknown_htmlblock.h:50` | moves the children's AbsX by the difference |
+| 2 | `Set_Y` | `app/client/html/unknown_htmlblock.h:51` | moves the children's AbsY by the difference |
+| 2 | `Get_Item` | `app/client/html/unknown_htmlblock.h:52` | Items[index] or NULL |
+| 2 | `Get_Align` | `app/client/html/unknown_htmlblock.h:53` | 'Align' style: 0 center, 1 right, -1 otherwise |
+| 2 | `Get_Font_Height` | `app/client/html/unknown_htmlblock.h:54` | 'Font.HSize' 1-4 -> 38/30/26/22, else ('Font.BaseSize' + 1) * 6, else 18 |
+| 2 | `Set_Style` | `app/client/html/unknown_htmlblock.h:58` | Styles.Set |
+| 2 | `Set_Attribute` | `app/client/html/unknown_htmlblock.h:59` | Attributes.Set |
+| 2 | `Push_Style` | `app/client/html/unknown_htmlblock.h:60` | Styles.Push |
+| 2 | `Push_Attribute` | `app/client/html/unknown_htmlblock.h:61` | Attributes.Push |
+| 2 | `Remove_Style` | `app/client/html/unknown_htmlblock.h:62` | Styles.Remove |
+| 2 | `Remove_Attribute` | `app/client/html/unknown_htmlblock.h:63` | Attributes.Remove |
+| 2 | `Pop_Style` | `app/client/html/unknown_htmlblock.h:64` | Styles.Pop |
+| 2 | `Pop_Attribute` | `app/client/html/unknown_htmlblock.h:65` | Attributes.Pop |
+| 2 | `Get_Style` | `app/client/html/unknown_htmlblock.h:66` | Styles.Get |
+| 2 | `Get_Attribute` | `app/client/html/unknown_htmlblock.h:67` | Attributes.Get |
+| 2 | `X` | `app/client/html/unknown_htmlblock.h:80` | Set_X |
+| 2 | `Y` | `app/client/html/unknown_htmlblock.h:81` | Set_Y |
+| 2 | `AbsX` | `app/client/html/unknown_htmlblock.h:82` | summed up the parents by Get_Abs_X |
+| 2 | `AbsY` | `app/client/html/unknown_htmlblock.h:83` | summed up the parents by Get_Abs_Y |
+| 2 | `ContentWidth` | `app/client/html/unknown_htmlblock.h:89` | Parse sets it to the rightmost item plus the horizontal padding |
+| 2 | `ContentHeight` | `app/client/html/unknown_htmlblock.h:90` | Parse sets it to the lowest item plus the vertical padding and 2; a table row takes its cells' largest |
 | 2 | `icon.h` | `app/client/icon.h:5` | builder; was unknown_685e80.h: by convention from its class IconClass (thunk order) and its place in retail's object order (between fontsys_cursor and intrlist) |
 | 2 | `id` | `app/client/icon.h:16` | builder: parameter of IconClass |
 | 2 | `ini` | `app/client/icon.h:16` | builder: parameter of IconClass |
@@ -20398,7 +20433,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `packet` | `app/client/sclient.cpp:673` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:753` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:753` | builder: parameter of dialog |
-| 2 | `view` | `app/client/sclient.cpp:892` | builder: what it holds |
+| 2 | `handlers` | `app/client/sclient.cpp:842` | 0x742EDC and 0x742F1C |
+| 2 | `handlers` | `app/client/sclient.cpp:842` | builder: parameter of handlers |
+| 2 | `view` | `app/client/sclient.cpp:896` | builder: what it holds |
 | 2 | `SpaceClientClass::Set_Debug_Mode` | `app/client/sclient.cpp:962` | builder: ClientClass's slot +0x3C |
 | 2 | `on` | `app/client/sclient.cpp:962` | builder: parameter of SpaceClientClass::Set_Debug_Mode |
 | 2 | `key` | `app/client/sclient.cpp:1100` | builder |
@@ -21292,6 +21329,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `characters` | `app/client/tasks/tsk_login.cpp:522` | builder: parameter of LoginTaskClass::Unknown_768CB0 |
 | 2 | `name` | `app/client/tasks/tsk_login.cpp:795` | builder: parameter of LoginTaskClass::Set_Login_Name |
 | 2 | `look` | `app/client/tasks/tsk_login.cpp:1031` | builder |
+| 2 | `for` | `app/client/tasks/tsk_login.cpp:1034` | iterator over the proposed first name at 0x76A585 |
+| 2 | `it` | `app/client/tasks/tsk_login.cpp:1034` | builder: parameter of for |
+| 2 | `first` | `app/client/tasks/tsk_login.cpp:1039` | the first name passed to Set_First_Name at 0x76A5D8 |
 | 2 | `tsk_login.h` | `app/client/tasks/tsk_login.h:17` | d24: header name assumed from the client's tsk_login.cpp |
 | 2 | `Process_Input` | `app/client/tasks/tsk_login.h:100` | builder: +0x38 0x767DA0 |
 | 2 | `galaxy` | `app/client/tasks/tsk_login.h:103` | builder: parameter of Unknown_48 |
@@ -32352,8 +32392,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RowDepth` | `app/client/html/htmlview.cpp:457` | agree qwen+sonnet: 0xBE83F4, the same for <tr> |
 | 3 | `CellDepth` | `app/client/html/htmlview.cpp:458` | agree qwen+sonnet: 0xBE83F8, the same for <td> |
 | 3 | `Get_Value` | `app/client/html/htmlview.cpp:460` | agree qwen+sonnet |
-| 3 | `Alpha32` | `app/client/html/htmlview.cpp:1594` | agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products) |
-| 3 | `InvAlpha32` | `app/client/html/htmlview.cpp:1595` | agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first) |
+| 3 | `Alpha32` | `app/client/html/htmlview.cpp:1598` | agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products) |
+| 3 | `InvAlpha32` | `app/client/html/htmlview.cpp:1599` | agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first) |
 | 3 | `Alpha16` | `app/client/html/htmlview.cpp:1695` | agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF |
 | 3 | `InvAlpha16` | `app/client/html/htmlview.cpp:1696` | agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first) |
 | 3 | `MimeType` | `app/client/html/htmlview.h:18` | agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte) |
@@ -32413,24 +32453,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Y` | `app/client/html/unknown_htmlblock.h:33` | agree qwen+sonnet: inline |
 | 3 | `Get_Width` | `app/client/html/unknown_htmlblock.h:34` | agree qwen+sonnet: inline |
 | 3 | `Get_Height` | `app/client/html/unknown_htmlblock.h:35` | agree qwen+sonnet: inline |
-| 3 | `Get_Line_Start_X` | `app/client/html/unknown_htmlblock.h:37` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Cursor_X` | `app/client/html/unknown_htmlblock.h:38` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Cursor_Y` | `app/client/html/unknown_htmlblock.h:39` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `New_Line` | `app/client/html/unknown_htmlblock.h:40` | agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0) |
-| 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:49` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
-| 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:62` | agree qwen+sonnet: 'Horizontal_Padding' |
-| 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:63` | agree qwen+sonnet: 'Vertical_Padding' |
-| 3 | `Owner` | `app/client/html/unknown_htmlblock.h:64` | agree qwen+sonnet: the constructor's first argument, not read here |
-| 3 | `Items` | `app/client/html/unknown_htmlblock.h:65` | agree qwen+sonnet: owned (the destructor deletes them) |
-| 3 | `Children` | `app/client/html/unknown_htmlblock.h:66` | agree qwen+sonnet: Add_Child; not deleted here |
-| 3 | `Parent` | `app/client/html/unknown_htmlblock.h:67` | agree qwen+sonnet: set by the parent's Add_Child |
-| 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:68` | agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings |
-| 3 | `Styles` | `app/client/html/unknown_htmlblock.h:69` | agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*' |
-| 3 | `Width` | `app/client/html/unknown_htmlblock.h:77` | agree qwen+sonnet: the constructor's 2nd argument; Advance_Y aligns within it |
-| 3 | `Height` | `app/client/html/unknown_htmlblock.h:78` | agree qwen+sonnet: the constructor's 3rd argument |
-| 3 | `CursorX` | `app/client/html/unknown_htmlblock.h:79` | agree qwen+sonnet: Advance_X; starts at the horizontal padding |
-| 3 | `CursorY` | `app/client/html/unknown_htmlblock.h:80` | agree qwen+sonnet: Advance_Y; starts at the vertical padding |
-| 3 | `LineStartX` | `app/client/html/unknown_htmlblock.h:81` | agree qwen+sonnet: starts at the horizontal padding; Parse resets CursorX to it at each line break and shifts it for aligned tables and cells |
+| 3 | `Get_Item_Attribute` | `app/client/html/unknown_htmlblock.h:56` | agree qwen+sonnet; was Find_Style: the item's value, else the block's (inline: Get_Font_Height pushes the key before choosing the stack) |
+| 3 | `HPadding` | `app/client/html/unknown_htmlblock.h:69` | agree qwen+sonnet: 'Horizontal_Padding' |
+| 3 | `VPadding` | `app/client/html/unknown_htmlblock.h:70` | agree qwen+sonnet: 'Vertical_Padding' |
+| 3 | `Owner` | `app/client/html/unknown_htmlblock.h:71` | agree qwen+sonnet: the constructor's first argument, not read here |
+| 3 | `Items` | `app/client/html/unknown_htmlblock.h:72` | agree qwen+sonnet: owned (the destructor deletes them) |
+| 3 | `Children` | `app/client/html/unknown_htmlblock.h:73` | agree qwen+sonnet: Add_Child; not deleted here |
+| 3 | `Parent` | `app/client/html/unknown_htmlblock.h:74` | agree qwen+sonnet: set by the parent's Add_Child |
+| 3 | `Attributes` | `app/client/html/unknown_htmlblock.h:75` | agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings |
+| 3 | `Styles` | `app/client/html/unknown_htmlblock.h:76` | agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*' |
+| 3 | `Width` | `app/client/html/unknown_htmlblock.h:84` | agree qwen+sonnet: the constructor's 2nd argument; Advance_Y aligns within it |
+| 3 | `Height` | `app/client/html/unknown_htmlblock.h:85` | agree qwen+sonnet: the constructor's 3rd argument |
+| 3 | `CursorX` | `app/client/html/unknown_htmlblock.h:86` | agree qwen+sonnet: Advance_X; starts at the horizontal padding |
+| 3 | `CursorY` | `app/client/html/unknown_htmlblock.h:87` | agree qwen+sonnet: Advance_Y; starts at the vertical padding |
+| 3 | `LineStartX` | `app/client/html/unknown_htmlblock.h:88` | agree qwen+sonnet: starts at the horizontal padding; Parse resets CursorX to it at each line break and shifts it for aligned tables and cells |
 | 3 | `ToolTip` | `app/client/icon.h:22` | agree qwen+sonnet: the INI entry |
 | 3 | `UserData` | `app/client/icon.h:23` | agree qwen+sonnet: the INI entry |
 | 3 | `Texture` | `app/client/icon.h:24` | agree qwen+sonnet: the INI entry |
@@ -37272,7 +37308,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Attach_Object` | `app/client/ui_mesh.h:43` |
 | probable | `AuxDataName::Contains` | `app/shared/auxdata/name.cpp:60` |
 | probable | `AuxDataName::Match` | `app/shared/auxdata/name.cpp:88` |
-| probable | `AvatarClass` | `app/client/avatar.h:100` |
+| probable | `AvatarClass` | `app/client/avatar.h:96` |
 | probable | `AvatarClass::Get_Avatar_Height` | `app/client/avatar.cpp:358` |
 | probable | `AvatarDescriptionClass::Add_Pairs` | `app/shared/avatar_desc.cpp:323` |
 | probable | `AvatarDescriptionClass::Get_Body_Morph_Target` | `app/shared/avatar_desc.cpp:796` |
@@ -37434,7 +37470,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:30` |
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:35` |
 | probable | `GameActionValidity::~GameActionValidity` | `app/common/game_action_validity.cpp:59` |
-| probable | `Get_Avatar_Height` | `app/client/avatar.h:119` |
+| probable | `Get_Avatar_Height` | `app/client/avatar.h:115` |
 | probable | `Get_Avatar_Object` | `app/client/sclient.h:120` |
 | probable | `Get_Body_Morph_Target` | `app/shared/avatar_desc.h:94` |
 | probable | `Get_Bone_Name` | `app/client/client_lego_impl.h:44` |
@@ -37583,7 +37619,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Init` | `app/client/nlp.h:54` |
 | probable | `Init` | `app/client/skillnam.h:30` |
 | probable | `Init` | `app/common/pal_mgr.h:27` |
-| probable | `Init_NLP` | `app/client/avatar.h:118` |
+| probable | `Init_NLP` | `app/client/avatar.h:114` |
 | probable | `Initialize` | `app/client/client_lego_impl.h:80` |
 | probable | `Initialize` | `app/client/tasks/tsk_smovie.h:40` |
 | probable | `Initialize` | `app/shared/auxdata/delta.h:134` |
