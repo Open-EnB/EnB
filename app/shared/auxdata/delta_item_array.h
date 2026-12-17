@@ -27,7 +27,7 @@ template<class T> class DeltaItemVector : public DeltaContainer  // NAME 5 thunk
 public:
 	DeltaItemVector(const char *name, unsigned int count);  // NAME 5 thunk confirmed [name 2, count 2]
 	~DeltaItemVector();  // NAME 5 thunk confirmed
-	T *Get_Item(int index) const { return((T *)Items[index]); }	// (inline) the index-th item, typed; measured, not attested (an inline-only member has no thunk slot): GroupInterface 0x596770 reads the group's five members through one inline level over the element read (in place: six inline decisions wrong, res 174; an int index, unsigned res 113); identical code at the 12 exact functions measured through it, ui_faction 0x58DC20 154 -> 68  // device (D302): inline-helper, holds 0x596770 0x598920  // NAME 2 builder [index 2]: what it returns
+	T *Get_Item(int index) const { return((T *)Items[index]); }	// Used by ui_group.cpp and starmap_pip.cpp for a typed slot.  // NAME 2 builder [index 2]: what it returns
 
 	static int TypeID;	// the per-class global at +0x04 (0xB00F54's: 0xC41624)  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 };

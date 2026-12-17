@@ -627,32 +627,30 @@ bool RegistrationInterface::Process_Input(int key)
 
 
 
-// @0x5F2280 (0x5F2950 out of line, 0x5F1660 inlined twice; the first two combo loops are 0x5F2A80 inlined, the last one written out with ++)
+// @0x5F2280 inlines the prefix search at 0x6039E0 but calls its comparison out of line at 0x5F2324.
+// 0x5F1660 inlines twice. The first two combo loops inline 0x5F2A80.
 void RegistrationInterface::Unknown_5F2280()
 {
 	Unknown_5FB0C0();
-	if (UnknownD4 == 0xC || UnknownD4 == 0xD) {
+	const bool card_page = UnknownD4 == 0xC || UnknownD4 == 0xD;  // NAME 2 builder: states checking the card number
+	if (card_page) {
 		TextGadgetClass *gadget = UnknownF8[0x23].Gadget;
 		bool changed = gadget->Dirty;
 		gadget->Dirty = false;
 		if (changed) {
 			if (gadget->Active) {
 				char *text = gadget->Get_String();  // NAME 2 builder
-				std::vector<RegistrationCardPrefixStruct>::iterator end = Unknown88.end(); std::vector<RegistrationCardPrefixStruct>::iterator prefix = Unknown88.begin();
-				for (; prefix != end; prefix++) {
-					if ((*prefix).Is_Prefix_Of(text)) {
-						break;
-					}
-				}
-				if (prefix != Unknown88.end() && (*prefix).Id != 0) {
+				int id = Unknown_6039E0(text);  // NAME 2 builder: ID of the matching card prefix
+				if (id != 0) {
 					std::vector<RegistrationUnknown5A8Struct>::iterator entry = Unknown5A8.begin();
 					for (; entry != Unknown5A8.end(); entry++) {
-						if ((*entry).Unknown00 == (*prefix).Id) {
+						if ((*entry).Unknown00 == id) {
 							break;
 						}
 					}
 					if (entry != Unknown5A8.end()) {
-						Unknown108[0x22].Combo->Select(entry - Unknown5A8.begin());
+						int index = entry - Unknown5A8.begin();  // NAME 2 builder: selected list index
+						Unknown108[0x22].Combo->Select(index);
 					}
 				}
 				delete[] text;
@@ -717,8 +715,9 @@ void RegistrationInterface::Unknown_5F2280()
 		Flags.UnknownC5 = false;
 		Enable_Buttons(true);
 		for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); ++combo) {
-			if ((*combo).second.Combo) {
-				(*combo).second.Combo->Enable(1);
+			ComboboxInterface *box = (*combo).second.Combo;  // NAME 2 builder: combo to enable
+			if (box) {
+				box->Enable(1);
 			}
 		}
 	}
@@ -732,14 +731,15 @@ void RegistrationInterface::Unknown_5F2280()
 
 
 
-
-#pragma auto_inline(off)  // device (D302): auto-inline, holds 0x5F2280 (the client calls 0x5F2950 out of line from it; with line 742)
 // @0x5F2950
 bool RegistrationCardPrefixStruct::Is_Prefix_Of(const char *text) const
 {
-	return strncmp(text, Prefix.c_str(), Prefix.size()) == 0 ? true : false;
+	size_t length = Prefix.size();  // NAME 2 builder: comparison length
+	const char *prefix = Prefix.c_str();  // NAME 2 builder: prefix bytes
+	int result = strncmp(text, prefix, length);  // NAME 2 builder: comparison result
+	return result == 0 ? true : false;
 }
-#pragma auto_inline(on)  // device (D302): auto-inline, the end of line 736's
+
 // @0x5F2990
 void RegistrationInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_5F2990
 {
@@ -4347,7 +4347,7 @@ int RegistrationInterface::Unknown_6039E0(const char *number)
 {
 	std::vector<RegistrationCardPrefixStruct>::iterator last = Unknown88.end();
 	std::vector<RegistrationCardPrefixStruct>::iterator prefix = Unknown88.begin();
-	while (prefix != last && strncmp(number, (*prefix).Prefix.c_str(), (*prefix).Prefix.length()) != 0) {
+	while (prefix != last && !prefix->Is_Prefix_Of(number)) {
 		prefix++;
 	}
 	if (prefix != Unknown88.end()) {
