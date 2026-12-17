@@ -183,13 +183,15 @@ void UIMFDPIPItemClass::Unknown_08()
 	}
 	((UIViewClass *)Owner->View)->Add_PIP_Scene(Scene, Camera, poly, level);
 	Vector3 pos = PIPVP->Get_Position();
-	Vector2 p(pos.X - Size.X * 0.5f, pos.Y + Size.Y * 0.5f);
+	const float half_width = Size.X * 0.5f;  // NAME 2 builder: half the viewport width
+	const float half_height = Size.Y * 0.5f;  // NAME 2 builder: half the viewport height
+	Vector2 p(pos.X - half_width, pos.Y + half_height);  // NAME 2 builder: corner before screen conversion
 	p.X = p.X + 320.0f;
 	p.Y = 240.0f - p.Y;
 	Camera->Set_Viewport(Vector2(p.X * (1.0f / 640.0f), p.Y * (1.0f / 480.0f)), Vector2((p.X + Size.X) * (1.0f / 640.0f), (p.Y + Size.Y) * (1.0f / 480.0f)));
-	float a = 0.5 / Size.Y * Size.X;
+	float a = (float)(0.5 / Size.Y * Size.X);  // NAME 2 builder: view plane half-width
 	Camera->Set_View_Plane(Vector2(-a, -0.5f), Vector2(a, 0.5f));
-	MainViewClass *view = *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView;	// device (D302): volatile-read, holds 0x5C25C0 (provisional, workflow.md 3.1.2: pins pop ebx after test ecx, ecx as the client's 0x5C27C8)	// NAME 2 builder: holds *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView
+	MainViewClass *view = Owner->Client->As_Space_Client()->MainView;  // NAME 2 builder: main view at +0x1354 (0x5C27BA)
 	OrbitalManagerClass *orbitals = view->Orbitals;  // NAME 2 builder
 	if (orbitals != NULL) {
 		Vector4 color = orbitals->Get_Light_Color(0);
@@ -271,8 +273,6 @@ void Unknown5C2CD0Class::Unknown_04(ClientObjectClass *object)
 {
 	if (object != NULL) {
 		RenderObjClass *targ_robj = object->RenderObject;
-
-
 
 
 

@@ -18,7 +18,7 @@
 
 
 #include "gd_key_press.h"
-
+#include <utility>
 
 
 
@@ -599,7 +599,7 @@ bool OptionControlKeysInterface::Show_Dialog_Box(const char *dialog_name, const 
 	return(true);
 }
 
-// Exact with three dead c_str() reads (D130, marked): two leave the copy constructor's _Tidy inlined (attempts.py show 0x5CC030)
+
 // 0x5CC030
 void OptionControlKeysInterface::Set_Key_Text(GadgetClass *bttn, const std::string &text)  // NAME 2 builder
 {
@@ -621,18 +621,18 @@ void OptionControlKeysInterface::Set_Key_Text(GadgetClass *bttn, const std::stri
 			if (!sub_object) {
 				G_ASSERT(sub_object);
 			} else {
-				Button_Width = (int)(sub_object->Get_Bounding_Box().Extent.X * 2.0f);
+				const AABoxClass box = sub_object->Get_Bounding_Box();	// NAME 2 builder: the sub-object bounds at 0x5CC11A
+				Button_Width = (int)(box.Extent.X * 2.0f);
 			}
 		}
 	}
 
 	std::string str(text);
-	str.c_str();  // (dead, D130: spends the copy's nested budget, so its _Tidy is called as the client's)	// device (D302): dead-read, holds 0x5CC030 (the three together)
-	str.c_str();  // (dead, D130)
-	str.c_str();  // (dead, D130)
-	Font32Bit *f32 = font->Font.Peek();
+	// NAME 2 builder [style]: the font style and its Font32Bit at +0x24C (0x5CC158)
+	const std::pair<FontSys *, const Font32Bit *> style = std::make_pair(font, font->Font.Peek());
+	const Font32Bit *f32 = style.second;	// NAME 5 assert: f32 at line 634
 	G_ASSERT(f32);
-	font->Change_Text(str.c_str(), 0);
+	style.first->Change_Text(str.c_str(), 0);
 }
 
 /*

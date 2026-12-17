@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5129 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5951 | 25 |
-| 2 | one namer's description of what it is or does | 15135 | 2913 |
+| 2 | one namer's description of what it is or does | 15165 | 2913 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15953 | 4085 |
 
 ## For review (score 3 and below)
@@ -7479,13 +7479,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_A4` | `app/client/ui_chat_window.cpp:202` | untagged neutral name |
 | 1 | `Unknown67D430EntryStruct` | `app/client/ui_chat_window.cpp:206` | untagged neutral name |
 | 1 | `Unknown_67D980` | `app/client/ui_chat_window.cpp:206` | untagged neutral name |
-| 1 | `Unknown_571810` | `app/client/ui_chat_window.cpp:209` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/ui_chat_window.cpp:221` | untagged neutral name |
 | 1 | `Unknown_CC` | `app/client/ui_chat_window.cpp:223` | untagged neutral name |
 | 1 | `Unknown_571470` | `app/client/ui_chat_window.cpp:232` | untagged neutral name |
 | 1 | `chat_win` | `app/client/ui_chat_window.cpp:251` | neutral: neutral (D10) |
 | 1 | `scene` | `app/client/ui_chat_window.cpp:251` | neutral: neutral (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_chat_window.cpp:311` | untagged neutral name |
+| 1 | `Unknown_571810` | `app/client/ui_chat_window.cpp:316` | untagged neutral name |
 | 1 | `Unknown_680670` | `app/client/ui_chat_window.cpp:318` | untagged neutral name |
 | 1 | `Unknown_571A70` | `app/client/ui_chat_window.cpp:354` | untagged neutral name |
 | 1 | `Unknown_680700` | `app/client/ui_chat_window.cpp:368` | untagged neutral name |
@@ -7817,8 +7817,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: the IsAutoFollowing field, a filler |
 | 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: parameter of t |
 | 1 | `Unknown_6740E0` | `app/client/ui_cpit.cpp:1793` | untagged neutral name |
-| 1 | `Unknown_583DA0` | `app/client/ui_cpit.cpp:1861` | untagged neutral name |
-| 1 | `Unknown_583DC0` | `app/client/ui_cpit.cpp:1867` | untagged neutral name |
+| 1 | `Unknown_583DA0` | `app/client/ui_cpit.cpp:1860` | untagged neutral name |
+| 1 | `Unknown_583DC0` | `app/client/ui_cpit.cpp:1866` | untagged neutral name |
 | 1 | `Unknown_75B0D0` | `app/client/ui_cpit.cpp:1885` | untagged neutral name |
 | 1 | `t` | `app/client/ui_cpit.cpp:1925` | neutral: the field the aux lookup found (named by its type) |
 | 1 | `Unknown4C5` | `app/client/ui_cpit.cpp:2015` | untagged neutral name |
@@ -8161,7 +8161,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_597820` | `app/client/ui_group.cpp:1177` | untagged neutral name |
 | 1 | `next` | `app/client/ui_group.cpp:1201` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_597D10` | `app/client/ui_group.cpp:1204` | untagged neutral name |
-| 1 | `Unknown_597B70` | `app/client/ui_group.cpp:1299` | untagged neutral name |
+| 1 | `Unknown_597B70` | `app/client/ui_group.cpp:1304` | untagged neutral name |
 | 1 | `Unknown_596E20` | `app/client/ui_group.cpp:1367` | untagged neutral name |
 | 1 | `Unknown_597000` | `app/client/ui_group.cpp:1421` | untagged neutral name |
 | 1 | `Unknown_597080` | `app/client/ui_group.cpp:1433` | untagged neutral name |
@@ -8475,9 +8475,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ui_item_examination_description.h` | `app/client/ui_item_examination_description.h:5` | assumed from 'ITEM_EXAMINATION_DESCRIPTION' (interim, D137) |
 | 1 | `Set_Description` | `app/client/ui_item_examination_description.h:19` | what it does |
 | 1 | `text` | `app/client/ui_item_examination_description.h:19` | what it does |
-| 1 | `Unknown_14` | `app/client/ui_item_examination_options.cpp:72` | untagged neutral name |
-| 1 | `Unknown_4F7EF0` | `app/client/ui_item_examination_options.cpp:73` | untagged neutral name |
-| 1 | `Unknown84_0C` | `app/client/ui_item_examination_options.cpp:90` | untagged neutral name |
+| 1 | `Unknown_14` | `app/client/ui_item_examination_options.cpp:75` | untagged neutral name |
+| 1 | `Unknown_4F7EF0` | `app/client/ui_item_examination_options.cpp:76` | untagged neutral name |
+| 1 | `Unknown84_0C` | `app/client/ui_item_examination_options.cpp:93` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/ui_item_examination_options.cpp:177` | untagged neutral name |
 | 1 | `Add_Option` | `app/client/ui_item_examination_options.h:39` | appends to Options |
 | 1 | `option` | `app/client/ui_item_examination_options.h:39` | appends to Options |
@@ -8755,13 +8755,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B8DF0` | `app/client/ui_manu.cpp:501` | untagged neutral name |
 | 1 | `Unknown_5B7880` | `app/client/ui_manu.cpp:534` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_manu.cpp:555` | untagged neutral name |
+| 1 | `Unknown_5B3850` | `app/client/ui_manu.cpp:577` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B1AF0` | `app/client/ui_manu.cpp:648` | neutral |
 | 1 | `ManufacturingInterface::Unknown_5B1C20` | `app/client/ui_manu.cpp:657` | neutral |
 | 1 | `Unknown4E4` | `app/client/ui_manu.cpp:674` | untagged neutral name |
 | 1 | `Unknown_5B3260` | `app/client/ui_manu.cpp:686` | untagged neutral name |
 | 1 | `Unknown_5B4850` | `app/client/ui_manu.cpp:689` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B1ED0` | `app/client/ui_manu.cpp:705` | neutral |
-| 1 | `Unknown_5B3850` | `app/client/ui_manu.cpp:709` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B2060` | `app/client/ui_manu.cpp:720` | neutral |
 | 1 | `Unknown_5B2FE0` | `app/client/ui_manu.cpp:731` | untagged neutral name |
 | 1 | `Unknown_5B7570` | `app/client/ui_manu.cpp:777` | untagged neutral name |
@@ -8773,12 +8773,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B2F20` | `app/client/ui_manu.cpp:928` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
 | 1 | `for` | `app/client/ui_manu.cpp:1018` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B39B0` | `app/client/ui_manu.cpp:1042` | neutral |
-| 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1066` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B3D70` | `app/client/ui_manu.cpp:1101` | neutral |
-| 1 | `a` | `app/client/ui_manu.cpp:1130` | neutral: existing primary-category scan index |
-| 1 | `b` | `app/client/ui_manu.cpp:1156` | neutral: existing category scan index |
-| 1 | `c` | `app/client/ui_manu.cpp:1180` | neutral: existing subcategory scan index |
+| 1 | `ManufacturingInterface::Unknown_5B39B0` | `app/client/ui_manu.cpp:1048` | neutral |
+| 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1072` | untagged neutral name |
+| 1 | `ManufacturingInterface::Unknown_5B3D70` | `app/client/ui_manu.cpp:1107` | neutral |
+| 1 | `a` | `app/client/ui_manu.cpp:1136` | neutral: existing primary-category scan index |
+| 1 | `b` | `app/client/ui_manu.cpp:1162` | neutral: existing category scan index |
+| 1 | `c` | `app/client/ui_manu.cpp:1186` | neutral: existing subcategory scan index |
 | 1 | `ManufacturingInterface::Unknown_5B4B10` | `app/client/ui_manu.cpp:1452` | neutral |
 | 1 | `unknown_item` | `app/client/ui_manu.cpp:1516` | untagged neutral name |
 | 1 | `validity` | `app/client/ui_manu.cpp:1534` | neutral: parameter of Get_Validity_Message |
@@ -9105,11 +9105,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_14` | `app/client/ui_mfdm.cpp:41` | untagged neutral name |
 | 1 | `UnknownBool` | `app/client/ui_mfdm.cpp:50` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_mfdm.cpp:157` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/ui_mfdm.cpp:202` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/ui_mfdm.cpp:214` | untagged neutral name |
-| 1 | `Unknown_496E90` | `app/client/ui_mfdm.cpp:225` | untagged neutral name |
-| 1 | `Unknown5C2CD0Class` | `app/client/ui_mfdm.cpp:249` | untagged neutral name |
-| 1 | `Unknown_04` | `app/client/ui_mfdm.cpp:270` | untagged neutral name |
+| 1 | `Unknown_0C` | `app/client/ui_mfdm.cpp:204` | untagged neutral name |
+| 1 | `Unknown_10` | `app/client/ui_mfdm.cpp:216` | untagged neutral name |
+| 1 | `Unknown_496E90` | `app/client/ui_mfdm.cpp:227` | untagged neutral name |
+| 1 | `Unknown5C2CD0Class` | `app/client/ui_mfdm.cpp:251` | untagged neutral name |
+| 1 | `Unknown_04` | `app/client/ui_mfdm.cpp:272` | untagged neutral name |
 | 1 | `Unknown_5BD520` | `app/client/ui_mfdm.cpp:337` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_mfdm.cpp:343` | untagged neutral name |
 | 1 | `Unknown_5BD500` | `app/client/ui_mfdm.cpp:344` | untagged neutral name |
@@ -10144,16 +10144,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown270` | `app/client/ui_registration.cpp:552` | untagged neutral name |
 | 1 | `Unknown578` | `app/client/ui_registration.cpp:552` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_registration.cpp:553` | untagged neutral name |
-| 1 | `Unknown_5FB0C0` | `app/client/ui_registration.cpp:633` | untagged neutral name |
-| 1 | `Unknown88` | `app/client/ui_registration.cpp:641` | untagged neutral name |
-| 1 | `RegistrationUnknown5A8Struct` | `app/client/ui_registration.cpp:648` | untagged neutral name |
-| 1 | `Unknown5A8` | `app/client/ui_registration.cpp:648` | untagged neutral name |
-| 1 | `Unknown00` | `app/client/ui_registration.cpp:650` | untagged neutral name |
-| 1 | `Get_Unknown198` | `app/client/ui_registration.cpp:663` | untagged neutral name |
-| 1 | `UnknownCA` | `app/client/ui_registration.cpp:669` | untagged neutral name |
-| 1 | `Unknown_5890B0` | `app/client/ui_registration.cpp:677` | untagged neutral name |
-| 1 | `Unknown_7CA2D0` | `app/client/ui_registration.cpp:702` | untagged neutral name |
-| 1 | `Unknown_7CB2E0` | `app/client/ui_registration.cpp:702` | untagged neutral name |
+| 1 | `Unknown_5FB0C0` | `app/client/ui_registration.cpp:634` | untagged neutral name |
+| 1 | `Unknown_6039E0` | `app/client/ui_registration.cpp:643` | untagged neutral name |
+| 1 | `RegistrationUnknown5A8Struct` | `app/client/ui_registration.cpp:645` | untagged neutral name |
+| 1 | `Unknown5A8` | `app/client/ui_registration.cpp:645` | untagged neutral name |
+| 1 | `Unknown00` | `app/client/ui_registration.cpp:647` | untagged neutral name |
+| 1 | `Get_Unknown198` | `app/client/ui_registration.cpp:661` | untagged neutral name |
+| 1 | `UnknownCA` | `app/client/ui_registration.cpp:667` | untagged neutral name |
+| 1 | `Unknown_5890B0` | `app/client/ui_registration.cpp:675` | untagged neutral name |
+| 1 | `Unknown_7CA2D0` | `app/client/ui_registration.cpp:700` | untagged neutral name |
+| 1 | `Unknown_7CB2E0` | `app/client/ui_registration.cpp:700` | untagged neutral name |
 | 1 | `UnknownE8` | `app/client/ui_registration.cpp:746` | untagged neutral name |
 | 1 | `RegistrationInterface::Unknown_5F2A80` | `app/client/ui_registration.cpp:761` | neutral |
 | 1 | `Unknown_5F2B20` | `app/client/ui_registration.cpp:889` | untagged neutral name |
@@ -10204,6 +10204,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5F8EA0` | `app/client/ui_registration.cpp:2011` | untagged neutral name |
 | 1 | `Unknown_5F8F60` | `app/client/ui_registration.cpp:2036` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/ui_registration.cpp:2063` | untagged neutral name |
+| 1 | `Unknown88` | `app/client/ui_registration.cpp:2066` | untagged neutral name |
 | 1 | `RegistrationUnknown578Struct` | `app/client/ui_registration.cpp:2131` | untagged neutral name |
 | 1 | `for` | `app/client/ui_registration.cpp:2340` | neutral |
 | 1 | `Unknown_5FA0B0` | `app/client/ui_registration.cpp:2349` | untagged neutral name |
@@ -10244,7 +10245,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7D4530` | `app/client/ui_registration.cpp:3910` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/ui_registration.cpp:3926` | untagged neutral name |
 | 1 | `RegistrationUnknown3C4Struct` | `app/client/ui_registration.cpp:4008` | untagged neutral name |
-| 1 | `Unknown_6039E0` | `app/client/ui_registration.cpp:4346` | untagged neutral name |
 | 1 | `Unknown_5FAD50` | `app/client/ui_registration.h:20` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/ui_registration.h:23` | untagged neutral name |
 | 1 | `Unknown_5FAE70` | `app/client/ui_registration.h:26` | untagged neutral name |
@@ -16540,6 +16540,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scene` | `app/client/bridge_int.cpp:264` | builder: parameter of BridgeInterface::Set_Scene |
 | 2 | `pship` | `app/client/bridge_int.cpp:331` | builder: the player's ship |
 | 2 | `turn` | `app/client/bridge_int.cpp:353` | builder: the rotation rate now |
+| 2 | `channel` | `app/client/bridge_int.cpp:419` | builder: slot and process ID stored together at +0x18 and +0x1C by Queue_Animation (0x5B8EE0) |
 | 2 | `numbered` | `app/client/bridge_int.cpp:541` | builder: true for the 1..4 numbered animation variants |
 | 2 | `client` | `app/client/bridge_int.h:35` | builder: parameter of BridgeInterface |
 | 2 | `scene` | `app/client/bridge_int.h:39` | builder: parameter of Set_Scene |
@@ -21990,6 +21991,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ChatWindowInterface::ChatWindowInterface` | `app/client/ui_chat_window.cpp:58` | builder |
 | 2 | `client` | `app/client/ui_chat_window.cpp:58` | builder: parameter of ChatWindowInterface::ChatWindowInterface |
 | 2 | `edit` | `app/client/ui_chat_window.cpp:58` | builder: parameter of ChatWindowInterface::ChatWindowInterface |
+| 2 | `windows` | `app/client/ui_chat_window.cpp:211` | builder: range for the history lookup |
+| 2 | `chat_win` | `app/client/ui_chat_window.cpp:212` | builder: the destination of this history entry |
 | 2 | `chat_win` | `app/client/ui_chat_window.cpp:433` | builder |
 | 2 | `Set` | `app/client/ui_chat_window.cpp:611` | builder |
 | 2 | `TLBone` | `app/client/ui_chat_window.h:28` | builder: the assert's 'chat_win->TLBone' |
@@ -22109,6 +22112,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/ui_cpit.cpp:1419` | builder: the main view (its camera effects) |
 | 2 | `client` | `app/client/ui_cpit.cpp:1420` | builder: the space client (As_Space_Client) |
 | 2 | `radar` | `app/client/ui_cpit.cpp:1613` | builder |
+| 2 | `sound` | `app/client/ui_cpit.cpp:1884` | builder: sound to play and its channel |
 | 2 | `it` | `app/client/ui_cpit.cpp:1903` | builder |
 | 2 | `ok` | `app/client/ui_cpit.cpp:1926` | builder: the engine has a non-zero MaxSpeed |
 | 2 | `sclient` | `app/client/ui_cpit.cpp:2024` | builder: the space client (As_Space_Client) |
@@ -22141,7 +22145,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `arg2` | `app/client/ui_dynamicwindow.cpp:302` | builder: parameter of DynamicWindowInterface::Add_Gadget |
 | 2 | `DynamicWindowInterface::Unknown84_0C` | `app/client/ui_dynamicwindow.cpp:313` | builder |
 | 2 | `gadget` | `app/client/ui_dynamicwindow.cpp:313` | builder: parameter of DynamicWindowInterface::Unknown84_0C |
-| 2 | `element` | `app/client/ui_dynamicwindow.cpp:382` | builder: the text element created |
+| 2 | `layout` | `app/client/ui_dynamicwindow.cpp:382` | builder: FillX and FillY use 2 and 4 in HorizontalDynamicWindow::On_Child_Modified |
+| 2 | `element` | `app/client/ui_dynamicwindow.cpp:383` | builder: the text element created |
 | 2 | `DynamicWindowInterface` | `app/client/ui_dynamicwindow.h:27` | builder: client and name what it passes on; level Set_Level's |
 | 2 | `level` | `app/client/ui_dynamicwindow.h:27` | builder: parameter of DynamicWindowInterface |
 | 2 | `Activate` | `app/client/ui_dynamicwindow.h:29` | d24: override of the NAME 5 virtual |
@@ -22251,12 +22256,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/ui_group.cpp:1261` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/ui_group.cpp:1264` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1267` | builder |
-| 2 | `old_count` | `app/client/ui_group.cpp:1276` | builder: the members before the update |
-| 2 | `it` | `app/client/ui_group.cpp:1277` | builder |
-| 2 | `name` | `app/client/ui_group.cpp:1294` | builder: the field it reads |
-| 2 | `position` | `app/client/ui_group.cpp:1295` | builder: the field it reads |
-| 2 | `formation` | `app/client/ui_group.cpp:1296` | builder: the field it reads |
-| 2 | `count` | `app/client/ui_group.cpp:1308` | builder: the member count after the update (old_count before it) |
+| 2 | `items` | `app/client/ui_group.cpp:1276` | builder: group slots at +0x674 |
+| 2 | `old_count` | `app/client/ui_group.cpp:1277` | builder: the members before the update |
+| 2 | `it` | `app/client/ui_group.cpp:1278` | builder |
+| 2 | `item` | `app/client/ui_group.cpp:1282` | builder: group slot for the name check |
+| 2 | `identity` | `app/client/ui_group.cpp:1295` | builder: the ID source at 0x5969B2 |
+| 2 | `member` | `app/client/ui_group.cpp:1297` | builder: name and position at 0x5969BF |
+| 2 | `name` | `app/client/ui_group.cpp:1298` | builder: the field it reads |
+| 2 | `position` | `app/client/ui_group.cpp:1299` | builder: the field it reads |
+| 2 | `formation_member` | `app/client/ui_group.cpp:1300` | builder: formation source at 0x5969C2 |
+| 2 | `formation` | `app/client/ui_group.cpp:1301` | builder: the field it reads |
+| 2 | `count` | `app/client/ui_group.cpp:1313` | builder: the member count after the update (old_count before it) |
 | 2 | `avatar` | `app/client/ui_group.cpp:1387` | builder: holds Client->Get_Avatar() |
 | 2 | `d_name` | `app/client/ui_group.cpp:1390` | builder: the set Owner field |
 | 2 | `for` | `app/client/ui_group.cpp:1423` | builder |
@@ -22435,7 +22445,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui_item_examination_attributes.h` | `app/client/ui_item_examination_attributes.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_ATTRIBUTES' (interim, D137) |
 | 2 | `UIItemExaminationAttributeClass` | `app/client/ui_item_examination_attributes.h:31` | from 'ATTRIBUTE00_IEI00', as ItemOptionObject |
 | 2 | `flags` | `app/client/ui_item_examination_description.cpp:7` | builder: fill both axes, then add the text alignment |
-| 2 | `icon_size` | `app/client/ui_item_examination_options.cpp:65` | builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak) |
+| 2 | `minimum` | `app/client/ui_item_examination_options.cpp:65` | builder: minimum width with no height requirement |
+| 2 | `min_size` | `app/client/ui_item_examination_options.cpp:66` | builder: 0x535CB0 passes this to Set_Desired_Size |
+| 2 | `button` | `app/client/ui_item_examination_options.cpp:67` | builder: bounds of the toggle passed to Create |
+| 2 | `icon_size` | `app/client/ui_item_examination_options.cpp:68` | builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak) |
 | 2 | `ui_item_examination_options.h` | `app/client/ui_item_examination_options.h:16` | d24: header name assumed from the client's ui_item_examination_options.cpp |
 | 2 | `event` | `app/client/ui_item_examination_options.h:57` | builder: the FAIL_IF's |
 | 2 | `On_Toggle_State` | `app/client/ui_item_examination_options.h:57` | builder: the FAIL_IF's |
@@ -22619,6 +22632,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `validity` | `app/client/ui_manu.cpp:510` | builder |
 | 2 | `value` | `app/client/ui_manu.cpp:511` | builder: the Validity field's enum value |
 | 2 | `now` | `app/client/ui_manu.cpp:536` | builder: current client time |
+| 2 | `row` | `app/client/ui_manu.cpp:574` | builder: the level 3 row, keys 8 through 17 at 0x5B1754 |
 | 2 | `list` | `app/client/ui_manu.cpp:677` | builder: the target's 'KnownFormula' list, when set |
 | 2 | `validity` | `app/client/ui_manu.cpp:801` | builder: the 'Validity' field, when set |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder |
@@ -22630,19 +22644,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/ui_manu.cpp:949` | builder: selected manufacturing subcategory identifier |
 | 2 | `entry` | `app/client/ui_manu.cpp:966` | builder |
 | 2 | `list` | `app/client/ui_manu.cpp:997` | builder: the 'PreviousAttempts' list, when set |
-| 2 | `list` | `app/client/ui_manu.cpp:1034` | builder: the list shown, when set |
-| 2 | `level1` | `app/client/ui_manu.cpp:1074` | builder: selected primary category |
-| 2 | `count` | `app/client/ui_manu.cpp:1075` | builder: child category count |
-| 2 | `level2` | `app/client/ui_manu.cpp:1089` | builder: selected category |
-| 2 | `count` | `app/client/ui_manu.cpp:1090` | builder: child subcategory count |
-| 2 | `count3` | `app/client/ui_manu.cpp:1104` | builder: selected subcategory child count |
-| 2 | `categories` | `app/client/ui_manu.cpp:1119` | builder: the 'PrimaryCategories' field, when set |
-| 2 | `count` | `app/client/ui_manu.cpp:1126` | builder: number of entries at the current category level |
-| 2 | `pick` | `app/client/ui_manu.cpp:1128` | builder: the selected index at this level |
-| 2 | `pick` | `app/client/ui_manu.cpp:1152` | builder: the selected index at this level |
-| 2 | `pick` | `app/client/ui_manu.cpp:1174` | builder: the selected index at this level |
-| 2 | `current` | `app/client/ui_manu.cpp:1255` | builder: the 'CurrentItemCategory' field, when set |
-| 2 | `categories` | `app/client/ui_manu.cpp:1257` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `pick` | `app/client/ui_manu.cpp:1032` | builder: the level 3 index at +0xB8C, negative for none |
+| 2 | `selection` | `app/client/ui_manu.cpp:1035` | builder: the checked vector index and the previous-attempts flag at +0xBAD (0x5B3857, 0x5B3865) |
+| 2 | `list` | `app/client/ui_manu.cpp:1037` | builder: the list shown, when set |
+| 2 | `level1` | `app/client/ui_manu.cpp:1080` | builder: selected primary category |
+| 2 | `count` | `app/client/ui_manu.cpp:1081` | builder: child category count |
+| 2 | `level2` | `app/client/ui_manu.cpp:1095` | builder: selected category |
+| 2 | `count` | `app/client/ui_manu.cpp:1096` | builder: child subcategory count |
+| 2 | `count3` | `app/client/ui_manu.cpp:1110` | builder: selected subcategory child count |
+| 2 | `categories` | `app/client/ui_manu.cpp:1125` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `count` | `app/client/ui_manu.cpp:1132` | builder: number of entries at the current category level |
+| 2 | `pick` | `app/client/ui_manu.cpp:1134` | builder: the selected index at this level |
+| 2 | `pick` | `app/client/ui_manu.cpp:1158` | builder: the selected index at this level |
+| 2 | `pick` | `app/client/ui_manu.cpp:1180` | builder: the selected index at this level |
+| 2 | `current` | `app/client/ui_manu.cpp:1261` | builder: the 'CurrentItemCategory' field, when set |
+| 2 | `categories` | `app/client/ui_manu.cpp:1263` | builder: the 'PrimaryCategories' field, when set |
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
 | 2 | `negotiated` | `app/client/ui_manu.cpp:1455` | builder |
 | 2 | `min` | `app/client/ui_manu.cpp:1461` | builder |
@@ -22826,8 +22842,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Line_Changed` | `app/client/ui_mfd_extended_context_strings.h:22` | what it returns |
 | 2 | `Create_Fonts` | `app/client/ui_mfd_extended_context_strings.h:25` | what it does |
 | 2 | `Set_Texts` | `app/client/ui_mfd_extended_context_strings.h:26` | what it does |
-| 2 | `view` | `app/client/ui_mfdm.cpp:192` | builder: holds *(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->MainView |
-| 2 | `orbitals` | `app/client/ui_mfdm.cpp:193` | builder |
+| 2 | `half_width` | `app/client/ui_mfdm.cpp:186` | builder: half the viewport width |
+| 2 | `half_height` | `app/client/ui_mfdm.cpp:187` | builder: half the viewport height |
+| 2 | `p` | `app/client/ui_mfdm.cpp:188` | builder: corner before screen conversion |
+| 2 | `a` | `app/client/ui_mfdm.cpp:192` | builder: view plane half-width |
+| 2 | `view` | `app/client/ui_mfdm.cpp:194` | builder: main view at +0x1354 (0x5C27BA) |
+| 2 | `orbitals` | `app/client/ui_mfdm.cpp:195` | builder |
 | 2 | `heading` | `app/client/ui_mfdm.cpp:715` | builder: the object's heading in degrees |
 | 2 | `Get_RObj` | `app/client/ui_mfdm.h:32` | what it returns |
 | 2 | `Size` | `app/client/ui_mfdm.h:39` | what it holds |
@@ -22904,6 +22924,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `OptionControlKeysInterface::Set_Key_Text` | `app/client/ui_option_control_keys.cpp:604` | builder |
 | 2 | `font` | `app/client/ui_option_control_keys.cpp:608` | builder: the button's text |
 | 2 | `font` | `app/client/ui_option_control_keys.cpp:608` | builder: parameter of font |
+| 2 | `box` | `app/client/ui_option_control_keys.cpp:624` | builder: the sub-object bounds at 0x5CC11A |
+| 2 | `style` | `app/client/ui_option_control_keys.cpp:631` | builder: the font style and its Font32Bit at +0x24C (0x5CC158) |
 | 2 | `Activate` | `app/client/ui_option_control_keys.h:27` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_option_control_keys.h:30` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `dialog_name` | `app/client/ui_option_control_keys.h:36` | builder: the FAIL_IF's |
@@ -22961,11 +22983,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `future_weapons` | `app/client/ui_pda_equip.cpp:361` | builder |
 | 2 | `future_devices` | `app/client/ui_pda_equip.cpp:366` | builder |
 | 2 | `ship` | `app/client/ui_pda_equip.cpp:431` | builder |
-| 2 | `ship` | `app/client/ui_pda_equip.cpp:452` | builder |
+| 2 | `ship` | `app/client/ui_pda_equip.cpp:452` | builder: the ship returned by the client's +0x30 slot at 0x5D2CD9 |
 | 2 | `aux` | `app/client/ui_pda_equip.cpp:454` | builder |
 | 2 | `mounts` | `app/client/ui_pda_equip.cpp:456` | builder |
 | 2 | `count` | `app/client/ui_pda_equip.cpp:458` | builder |
 | 2 | `value` | `app/client/ui_pda_equip.cpp:460` | builder |
+| 2 | `it` | `app/client/ui_pda_equip.cpp:474` | builder: 0x5D2C7A, the current mount |
 | 2 | `Type` | `app/client/ui_pda_equip.h:29` | what 0x5D2210 tests |
 | 2 | `Index` | `app/client/ui_pda_equip.h:32` | what it holds |
 | 2 | `ENGINE_SLOT` | `app/client/ui_pda_equip.h:43` | builder: the asserts' (the last three: 0x5D2850's names) |
@@ -23196,7 +23219,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/ui_registration.cpp:417` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder: parameter of open |
-| 2 | `text` | `app/client/ui_registration.cpp:640` | builder |
+| 2 | `card_page` | `app/client/ui_registration.cpp:635` | builder: states checking the card number |
+| 2 | `text` | `app/client/ui_registration.cpp:642` | builder |
+| 2 | `id` | `app/client/ui_registration.cpp:643` | builder: ID of the matching card prefix |
+| 2 | `index` | `app/client/ui_registration.cpp:652` | builder: selected list index |
+| 2 | `box` | `app/client/ui_registration.cpp:718` | builder: combo to enable |
+| 2 | `length` | `app/client/ui_registration.cpp:737` | builder: comparison length |
+| 2 | `prefix` | `app/client/ui_registration.cpp:738` | builder: prefix bytes |
+| 2 | `result` | `app/client/ui_registration.cpp:739` | builder: comparison result |
 | 2 | `gadget` | `app/client/ui_registration.cpp:894` | builder |
 | 2 | `gadget` | `app/client/ui_registration.cpp:923` | builder |
 | 2 | `gadget` | `app/client/ui_registration.cpp:923` | builder: parameter of gadget |
@@ -33869,7 +33899,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `object` | `app/client/ui_group.cpp:1086` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1199` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_group.cpp:1259` | agree qwen+sonnet |
-| 3 | `id` | `app/client/ui_group.cpp:1293` | agree qwen+sonnet |
+| 3 | `id` | `app/client/ui_group.cpp:1296` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1399` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_group.cpp:1593` | agree qwen+sonnet |
 | 3 | `object` | `app/client/ui_group.cpp:1595` | agree qwen+sonnet |
@@ -37065,7 +37095,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 440 |
+| assert | 441 |
 | kind not stated (old form) | 205 |
 | rtti | 6 |
 | string | 333 |

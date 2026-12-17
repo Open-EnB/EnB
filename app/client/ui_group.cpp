@@ -1253,7 +1253,7 @@ void GroupInterface::Unknown_5966A0()
 
 // (GM, 2026-12-04: the file-local Get_Group_Member layer went: the item array's own inline Get_Item, delta_item_array.h)
 // 0x596770
-// exact: auxdata.h's set / changed find with the literal, the fields through Get() / Get_Value(), the client through Get_Client() and both counts const; both loops read the group's i-th member through the item array's inline Get_Item (delta_item_array.h; the first loop's compare and the second loop's head are the client's). The function's own weight decides the two std::string temporaries' inline cut (Add_Member's assign inline, Remove_Member's size called): exact from 2 to 6 nodes above the plain accessor form, here Get_Client() 1 + const old_count 1 (F1 g7 / g8); attempts.py show 0x596770
+// 0x5969B2, 0x5969BF and 0x5969C2 read the same slot three times. Name and position share the middle load.
 void GroupInterface::Unknown_596770(bool arg)
 {
 	ClientClass *client = Get_Client();	// NAME 3 agree qwen+sonnet
@@ -1273,12 +1273,14 @@ void GroupInterface::Unknown_596770(bool arg)
 
 	}
 	if (group) {
+		const std::vector<DeltaItem *> &items = group->Members.Items;	// NAME 2 builder: group slots at +0x674
 		const int old_count = Members.size();	// NAME 2 builder: the members before the update
 		std::vector<GroupMemberInfoClass *>::iterator it = Members.begin();  // NAME 2 builder
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
-				if ((*it)->Name == group->Members.Get_Item(i)->Name.Get()) {
+				const DeltaGroupMember *item = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: group slot for the name check
+				if ((*it)->Name == item->Name.Get()) {
 					found = true;
 					break;
 				}
@@ -1290,10 +1292,13 @@ void GroupInterface::Unknown_596770(bool arg)
 			}
 		}
 		for (int i = 0; i < 5; i++) {
-			int id = group->Members.Get_Item(i)->GameID.Get_Value();	// NAME 3 agree qwen+sonnet
-			const char *name = group->Members.Get_Item(i)->Name.Get();	// NAME 2 builder: the field it reads
-			int position = group->Members.Get_Item(i)->Position.Get_Value();	// NAME 2 builder: the field it reads
-			int formation = group->Members.Get_Item(i)->Formation.Get_Value();	// NAME 2 builder: the field it reads
+			const DeltaGroupMember *identity = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: the ID source at 0x5969B2
+			int id = identity->GameID.Get_Value();	// NAME 3 agree qwen+sonnet
+			const DeltaGroupMember *member = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: name and position at 0x5969BF
+			const char *name = member->Name.Get();	// NAME 2 builder: the field it reads
+			int position = member->Position.Get_Value();	// NAME 2 builder: the field it reads
+			const DeltaGroupMember *formation_member = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: formation source at 0x5969C2
+			int formation = formation_member->Formation.Get_Value();	// NAME 2 builder: the field it reads
 			if (!name || !*name) break;
 			if (!position && formation) {
 				Unknown_597B70(true);
@@ -1307,15 +1312,10 @@ void GroupInterface::Unknown_596770(bool arg)
 		}
 		const int count = Members.size();	// NAME 2 builder: the member count after the update (old_count before it)
 		if (old_count != count) {
-			if (count == MAX_VISIBLE_GROUP_MEMBERS) {
-				SoundLibrary::Play_2D_Sound("Group_Max", 2);
-			} else if (count == 0) {
-				SoundLibrary::Play_2D_Sound("Group_Empty", 2);
-			} else if (old_count > count) {
-				SoundLibrary::Play_2D_Sound("Group_Decrease", 2);
-			} else {
+			count == MAX_VISIBLE_GROUP_MEMBERS ? SoundLibrary::Play_2D_Sound("Group_Max", 2) :
+				!count ? SoundLibrary::Play_2D_Sound("Group_Empty", 2) :
+				old_count > count ? SoundLibrary::Play_2D_Sound("Group_Decrease", 2) :
 				SoundLibrary::Play_2D_Sound("Group_Increase", 2);
-			}
 		}
 		Unknown_595530();
 		if (count > 0) {

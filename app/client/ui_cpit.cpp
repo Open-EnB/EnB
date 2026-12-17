@@ -262,8 +262,8 @@ CockpitInterface::CockpitInterface(MainViewClass *view, LayerClass &layer) :
 
 
 
+
 // 0x57DD20: the cockpit's gutter opacity, gadgets, windows and lights
-// (the view read through intrface.h's inline Get_View() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; NX7: it stands for the dead Unknown0B0.Peek() that held it, D272)
 void CockpitInterface::One_Time()
 {
 	Unknown13C = OptionManagerClass::Instance->Get_Bool("Cpit_ThrottleClickLocks");
@@ -281,7 +281,7 @@ void CockpitInterface::One_Time()
 			}
 		}
 	}
-	UIViewClass *view = Get_View()->As_Main_View();	// device (D302): inline-layer (intrface.h's Get_View() accessor where the function reads View elsewhere), holds 0x47D370 0x57DD20  // NAME 2 builder: the cockpit's main view
+	UIViewClass *view = View->As_Main_View();	// NAME 2 builder: the cockpit's main view
 
 
 
@@ -1856,7 +1856,6 @@ void CockpitInterface::Update_Throttle_Buttons()
 
 
 
-
 // 0x583DA0
 void CockpitInterface::Unknown_583DA0(int arg)
 {
@@ -1882,7 +1881,8 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 		}
 		DamageEffects.push_back(header);
 		if (inflicted == 3) {
-			SoundManagerClass::Get_Instance()->Unknown_75B0D0(Unknown_BE5BD0.c_str(), 1);
+			const std::pair<const char *, int> sound(Unknown_BE5BD0.c_str(), 1);	// NAME 2 builder: sound to play and its channel
+			TheSoundManager->Unknown_75B0D0(sound.first, sound.second);
 		}
 	}
 }
