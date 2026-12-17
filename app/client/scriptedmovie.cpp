@@ -1417,17 +1417,17 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 	return(false);
 }
 
-
-
-
-
-
-
+// The client switches the two animation flags independently. Mask 1 changes at 0x53C7DE and
+// 0x53B60B, mask 2 at 0x805292 and 0x805142. Movie3DView also sets both at 0x7EFF77.
+// PLACEMENT: provisional (D137): keep the setter local until its header is known.
+static inline void Set_Animation_Flag(UIMeshClass *mesh, unsigned flag, bool on)	// NAME 2 builder [mesh 2, flag 2, on 2]: animation flags at +0x70
+{
+	const int flags = mesh->Unknown70;	// NAME 2 builder: flag word read at 0x8043C1
+	mesh->Unknown70 = on ? (flags | flag) : (flags & ~flag);
+}
 
 
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): Create_Object's mesh loads overbright
-
-// D302 device: the three dead Objects.size() reads below are not the client's; they spend the inline budget so push_back's first _Ucopy stays out of line as in the client (2 reads: 0.63)
 // 0x804290: an object of a slot: ui_mesh.cpp's mesh of that name (a ship's with the client) in the scene, shown at its lowest LOD
 bool ScriptedMovieViewClass::Create_Object(ScriptedMovieLineClass *params, bool ship)
 {
@@ -1451,10 +1451,10 @@ bool ScriptedMovieViewClass::Create_Object(ScriptedMovieLineClass *params, bool 
 	}
 	WW3D::Enable_Overbright_Modify_On_Load(false);
 	mesh->Unknown_5B9290(ScriptedScene);
-	mesh->Unknown70 |= 3;
-	Objects.size();	// device (D302): dead-read, holds 0x804290
-	Objects.size();	// device (D302): dead-read, holds 0x804290
-	Objects.size();	// device (D302): dead-read, holds 0x804290
+	// UIAnimProcessClass tests pause and single-step independently at 0x5DD475 and 0x5DD485.
+	Set_Animation_Flag(mesh, 1, true);
+	Set_Animation_Flag(mesh, 2, true);
+
 
 
 

@@ -142,16 +142,12 @@
 // 0x84F640: 64 channels; channel 0 is the connection's own (mode 5: the empty message that carries
 // acks when nothing else is queued, the keep-alive, the close). The statistics object (0x4C bytes,
 // constructor 0x85BF30) gets stats_arg, the window limit ACK2 carries. Unknown1C and Unknown98 stay
-// unset, as in the client. The tail ends in a branch on Unknown_850200 (0x850200: false, no caller, inlined
-// and folded, as in pumpInternal). The unwind map's sixth, NULL-action state (5 -> 2) is the same test after Stats_ = new: the body is
-// unknown and the optimiser drops it; the string is a stand-in whose inlining keeps insert 0x855E40 out of line.
+// unset, as in the client. The unwind map has a sixth, NULL-action state (5 -> 2) after Stats_ = new.
+// The reset loop reads the bounds through the vector (edi at 0x84F7E9), then reloads the indexed
+// channel from this at 0x84F7FC. It exits directly to the control channel setup at 0x84F80A.
 CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned short unknown0c, bool is_server,
 	UDP *udp, int stats_arg, __int64 key)
 {
-
-
-
-
 
 	Add_Channels(0x40);
 	Key_ = key;
@@ -186,12 +182,16 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	ExpireCountdown_ = 0;
 	State = OPEN;
 	CloseSeq_ = 0;
-	for (unsigned int i = 0; i < Channels_.size(); i++) {
+
+	const std::vector<CordChannel *> &channels = Channels_;	// NAME 2 builder: bounds at [edi+4] and [edi+8]
+	for (unsigned int i = 0; ; i++) {	// NAME 2 builder: channel index in ebp, 0x84F7E7
+		if (i >= (channels.begin() ? (unsigned int)(channels.end() - channels.begin()) : 0)) {
+			Channels_[0]->Mode = CordChannel::MODE_CONTROL;
+			Active_.push_back(Channels_[0]);
+			return;
+		}
 		Channels_[i]->reset();
 	}
-	Channels_[0]->Mode = CordChannel::MODE_CONTROL;
-	Active_.push_back(Channels_[0]);
-	if (Unknown_850200()) { std::string s; }	// device (D302): budget-other, holds 0x84F640 0x855E40	// NAME 2: s: a stand-in for the folded body's object
 }
 
 // 0x84F8C0: the channels back to their pool; Active_ and Ready_ emptied with resize(0) (the

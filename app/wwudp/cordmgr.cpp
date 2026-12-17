@@ -749,7 +749,7 @@ void CordMgr::Process_Zero_Read(sockaddr_in *from)
 }
 
 // 0x858A60: resend handshake packets once per second; timeouts become closed connections.
-// The connection pointer ends its scope before removing the pending record.
+// The timeout path uses the same connection scope before deletion as ACK2 at 0x85ABB0.
 bit8 CordMgr::Pump_Connections()
 {
 	WWPROFILE("CordMgr::Pump_Connections");
@@ -766,18 +766,23 @@ bit8 CordMgr::Pump_Connections()
 	for (int k = 0; k < count; k++) {
 		Pending_.get(c, i);
 		if (c->Created < timeout) {
-			Add_Connection(c, i);
-
+			{
+				CordCon *con = new CordCon(c->Ip, c->Port, c->Session, 0, false, NULL, 0, c->Key);	// NAME 2 builder: timeout connection at 0x858B75
+				AllConnections_.addTail(con);
+				Connections_.addTail(con);
+			}
+			delete c;
+			Pending_.remove(i);
 			i--;
 		}
+
+		// SYN1 and SYN2 both store the session in network order at offset 2 (0x858C6A, 0x858CCB).
 		if (c->State == CordConnectingClass::STATE_SEND_SYN1) {
 			if (resend > c->LastSend) {
 				CordSyn1Packet *syn1 = (CordSyn1Packet *)buf;	// NAME 2 builder
 				syn1->Type = CORD_SYN1;
 				syn1->Protocol = Protocol_;
-				uint16 session = (uint16)c->Session;	// NAME 2 builder
-				session = htons(session);
-				syn1->Session = session;
+				Cord_Put_Short((uint8 *)&syn1->Session, (uint16)c->Session);
 				uint16 port = c->Port;	// NAME 2 builder
 				c->Socket->Write(buf, sizeof(CordSyn1Packet), c->Ip, port);
 				c->LastSend = now;
@@ -787,19 +792,14 @@ bit8 CordMgr::Pump_Connections()
 			syn2->Type = CORD_SYN2;
 			uint8 protocol = Protocol_;	// NAME 2 builder
 			syn2->Protocol = protocol;
-			uint16 session = (uint16)c->Session;	// NAME 2 builder
-			session = htons(session);
-			syn2->Session = session;
-			uint32 word = c->Ack1Word1;	// NAME 2 builder
-			word = htonl(word);
-			syn2->Cookie1 = word;
-			word = c->Ack1Word2;
-			word = htonl(word);
-			syn2->Cookie2 = word;
-			syn2->MaxWindow = htonl(0x4000);
+			Cord_Put_Short((uint8 *)&syn2->Session, (uint16)c->Session);
+			// SYN2 echoes the two cookie words at 0x858CD9 and 0x858CEB.
+			Cord_Put_Long((uint8 *)&syn2->Cookie1, c->Ack1Word1);
+			Cord_Put_Long((uint8 *)&syn2->Cookie2, c->Ack1Word2);
+			Cord_Put_Long((uint8 *)&syn2->MaxWindow, 0x4000);
 			const digit *encrypted = c->EncryptedKey;	// NAME 2 builder
 			unsigned int n = XMP_Encode(key, encrypted, 0x40);	// NAME 2 builder
-			syn2->KeyLen = htonl(n);
+			Cord_Put_Long((uint8 *)&syn2->KeyLen, n);
 			memcpy(buf + sizeof(CordSyn2Header), key, n);
 			c->Socket->Write(buf, n + sizeof(CordSyn2Header), c->Ip, c->Port);
 			c->LastSend = now;

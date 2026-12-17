@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5951 | 25 |
-| 2 | one namer's description of what it is or does | 15165 | 2913 |
+| 2 | one namer's description of what it is or does | 15167 | 2912 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15953 | 4085 |
 
 ## For review (score 3 and below)
@@ -15939,10 +15939,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ExtraBwIn` | `app/wwudp/bandwidthaccounting.cpp:50` | +0x20 |
 | 1 | `ExtraBwOut` | `app/wwudp/bandwidthaccounting.cpp:51` | +0x24 |
 | 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
-| 1 | `Unknown14` | `app/wwudp/cordcon.cpp:158` | untagged neutral name |
-| 1 | `Unknown18` | `app/wwudp/cordcon.cpp:159` | untagged neutral name |
-| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
-| 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:164` | untagged neutral name |
+| 1 | `Unknown14` | `app/wwudp/cordcon.cpp:154` | untagged neutral name |
+| 1 | `Unknown18` | `app/wwudp/cordcon.cpp:155` | untagged neutral name |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:156` | untagged neutral name |
+| 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
 | 1 | `MODE_2` | `app/wwudp/cordcon.h:150` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
 | 1 | `Unknown28` | `app/wwudp/cordcon.h:204` | neutral: only cleared and freed |
 | 1 | `unknown0c` | `app/wwudp/cordcon.h:225` | untagged neutral name |
@@ -20705,6 +20705,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scale` | `app/client/scriptedmovie.cpp:706` | builder: 1 / the corner ray's length |
 | 2 | `time` | `app/client/scriptedmovie.cpp:830` | builder: parameter of ScriptedMovieViewClass::Update_Ambient_Light |
 | 2 | `time` | `app/client/scriptedmovie.cpp:853` | builder: parameter of ScriptedMovieViewClass::Update_Fog |
+| 2 | `Set_Animation_Flag` | `app/client/scriptedmovie.cpp:1423` | builder: animation flags at +0x70 |
+| 2 | `mesh` | `app/client/scriptedmovie.cpp:1423` | builder: parameter of Set_Animation_Flag |
+| 2 | `flag` | `app/client/scriptedmovie.cpp:1423` | builder: parameter of Set_Animation_Flag |
+| 2 | `on` | `app/client/scriptedmovie.cpp:1423` | builder: parameter of Set_Animation_Flag |
+| 2 | `flags` | `app/client/scriptedmovie.cpp:1425` | builder: flag word read at 0x8043C1 |
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: the sky box's model |
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: parameter of model |
 | 2 | `Get_Orbital_Scene` | `app/client/scriptedmovie.cpp:1619` | builder; was Unknown_00 |
@@ -24531,6 +24536,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `match_start` | `app/common/effect_description.cpp:226` | builder |
 | 2 | `text` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
 | 2 | `values` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
+| 2 | `buffer` | `app/common/effect_description.cpp:270` | builder: sprintf's output at 0x83369B |
+| 2 | `format_value` | `app/common/effect_description.cpp:272` | builder: sprintf's format and value at 0x83368B and 0x83367E |
 | 2 | `EffectDescription::Set_Summary` | `app/common/effect_description.cpp:332` | builder |
 | 2 | `summary` | `app/common/effect_description.cpp:332` | builder: parameter of EffectDescription::Set_Summary |
 | 2 | `unknown` | `app/common/effect_description.h:35` | builder: parameter of EffectDescription |
@@ -30832,8 +30839,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `p` | `app/wwudp/cordchannel.cpp:56` | builder: the node read and its position |
 | 2 | `p` | `app/wwudp/cordchannel.cpp:56` | builder: parameter of p |
 | 2 | `j` | `app/wwudp/cordchannel.cpp:56` | builder: parameter of p |
-| 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
-| 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
+| 2 | `Stats_` | `app/wwudp/cordcon.cpp:156` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
+| 2 | `channels` | `app/wwudp/cordcon.cpp:186` | builder: bounds at [edi+4] and [edi+8] |
+| 2 | `for` | `app/wwudp/cordcon.cpp:187` | builder: channel index in ebp, 0x84F7E7 |
 | 2 | `start` | `app/wwudp/cordcon.cpp:274` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `part` | `app/wwudp/cordcon.cpp:550` | builder: bytes in this record |
 | 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
@@ -31014,13 +31022,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `con` | `app/wwudp/cordmgr.cpp:687` | builder: the connection being checked |
 | 2 | `sender` | `app/wwudp/cordmgr.cpp:695` | builder: the sender's address in host order |
 | 2 | `csession` | `app/wwudp/cordmgr.cpp:699` | builder: the connection's session id |
-| 2 | `syn1` | `app/wwudp/cordmgr.cpp:775` | builder |
-| 2 | `session` | `app/wwudp/cordmgr.cpp:778` | builder |
-| 2 | `port` | `app/wwudp/cordmgr.cpp:781` | builder |
-| 2 | `syn2` | `app/wwudp/cordmgr.cpp:786` | builder |
-| 2 | `protocol` | `app/wwudp/cordmgr.cpp:788` | builder |
-| 2 | `session` | `app/wwudp/cordmgr.cpp:790` | builder |
-| 2 | `word` | `app/wwudp/cordmgr.cpp:793` | builder |
+| 2 | `con` | `app/wwudp/cordmgr.cpp:770` | builder: timeout connection at 0x858B75 |
+| 2 | `syn1` | `app/wwudp/cordmgr.cpp:782` | builder |
+| 2 | `port` | `app/wwudp/cordmgr.cpp:786` | builder |
+| 2 | `syn2` | `app/wwudp/cordmgr.cpp:791` | builder |
+| 2 | `protocol` | `app/wwudp/cordmgr.cpp:793` | builder |
 | 2 | `encrypted` | `app/wwudp/cordmgr.cpp:800` | builder |
 | 2 | `n` | `app/wwudp/cordmgr.cpp:801` | builder |
 | 2 | `address` | `app/wwudp/cordmgr.cpp:1197` | builder |
@@ -31123,14 +31129,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Unlisten` | `app/wwudp/cordmgr.h:192` | what it does |
 | 2 | `Set_Buffers` | `app/wwudp/cordmgr.h:195` | what it does |
 | 2 | `Cancel_Connect` | `app/wwudp/cordmgr.h:198` | what it does |
-| 2 | `Add_Connection` | `app/wwudp/cordmgr.h:204` | builder: what it does |
-| 2 | `c` | `app/wwudp/cordmgr.h:204` | builder: parameter of Add_Connection |
-| 2 | `i` | `app/wwudp/cordmgr.h:204` | builder: parameter of Add_Connection |
-| 2 | `con` | `app/wwudp/cordmgr.h:204` | builder: parameter of Add_Connection |
-| 2 | `port3` | `app/wwudp/cordmgr.h:207` | the parameters (the name is the client's profile string) |
-| 2 | `Protocol_` | `app/wwudp/cordmgr.h:209` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
-| 2 | `NextSession_` | `app/wwudp/cordmgr.h:211` | builder: +0x08 the next session id (+0x1337 each time) |
-| 2 | `Releases_` | `app/wwudp/cordmgr.h:214` | +0x1C connections to free (Release, Pump_Releases) |
+| 2 | `port3` | `app/wwudp/cordmgr.h:204` | the parameters (the name is the client's profile string) |
+| 2 | `Protocol_` | `app/wwudp/cordmgr.h:206` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
+| 2 | `NextSession_` | `app/wwudp/cordmgr.h:208` | builder: +0x08 the next session id (+0x1337 each time) |
+| 2 | `Releases_` | `app/wwudp/cordmgr.h:211` | +0x1C connections to free (Release, Pump_Releases) |
 | 2 | `cordmsg.cpp` | `app/wwudp/cordmsg.cpp:12` | PROVISIONAL file name (no assert or __FILE__ names the object); after cordmgr in retail's object order; was unknown_cordmsg.cpp |
 | 2 | `WindowGrowth` | `app/wwudp/unknown_85bf30.cpp:84` | builder: order-fit (bssorder, 2 variables), 0xBF411C the window growth this round, all connections; was AckGrowth |
 | 2 | `grow` | `app/wwudp/unknown_85bf30.cpp:93` | builder: congestion-avoidance window increment |
@@ -37082,7 +37084,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Cord_SHA` | `app/wwudp/cordmgr.h:40` | agree qwen+sonnet: placeholder |
 | 3 | `Send_Go_Away` | `app/wwudp/cordmgr.h:176` | agree qwen+sonnet: what it sends |
 | 3 | `Release` | `app/wwudp/cordmgr.h:181` | agree qwen+sonnet: after Pump_Releases |
-| 3 | `ServerKey` | `app/wwudp/cordmgr.h:221` | agree qwen+sonnet; was KeyPair: what it holds |
+| 3 | `ServerKey` | `app/wwudp/cordmgr.h:218` | agree qwen+sonnet; was KeyPair: what it holds |
 | 3 | `LastAckRound` | `app/wwudp/unknown_85bf30.cpp:83` | agree qwen+sonnet; was AckRound: 0xBB1DB4 |
 | 3 | `LastLossRound` | `app/wwudp/unknown_85bf30.cpp:134` | agree qwen+sonnet; was LossRound: 0xBB1DBC |
 | 3 | `LastRateLimitTime` | `app/wwudp/unknown_85bf30.cpp:160` | agree qwen+sonnet; was LimitedAt: 0xBF4120 when the rate limit last held a send back |
