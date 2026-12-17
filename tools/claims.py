@@ -114,12 +114,19 @@ class Index:
                 self.by_file.setdefault(f['file'].lower(), []).append(int(f['address'], 16))
         for v in self.by_file.values():
             v.sort()
-        self.devices = {}          # {function address: source file} of the budget-device register's rows
+        self.devices = {}          # {function address: {source files}} of the budget-device register's rows
         if devices and os.path.exists(devices):
             with open(devices, encoding='utf-8') as fh:
                 for row in json.load(fh).get('rows', []):
+                    src = (row.get('file') or '').replace('\\', '/').lower()
                     if row.get('address'):
-                        self.devices[int(row['address'], 16)] = (row.get('file') or '').replace('\\', '/').lower()
+                        addrs = [row['address']]
+                    elif str(row.get('status') or '').startswith('client-evidenced'):
+                        addrs = []         # the client's own form: no open work to claim
+                    else:                  # an inline helper has no address of its own: claimed through what it holds (#737)
+                        addrs = (row.get('marked') or {}).get('holds') or []
+                    for a in addrs:
+                        self.devices.setdefault(int(a, 16), set()).add(src)
         self.pad_held = set()
         if pad_held and os.path.exists(pad_held):
             with open(pad_held, encoding='utf-8') as fh:
@@ -200,7 +207,7 @@ class Index:
             sel, norm = [x for x in self.devices if lo <= x < hi], f'device 0x{lo:X}-0x{hi:X}'
         elif re.search(r'\.(cpp|h|inl)$', text, re.I):
             src = text.replace('\\', '/').lower()
-            sel, norm = [x for x, f in self.devices.items() if f == src], 'device ' + text.replace('\\', '/')
+            sel, norm = [x for x, f in self.devices.items() if src in f], 'device ' + text.replace('\\', '/')
         else:
             raise ValueError(f'not a device unit: {text!r} (device 0xADDR, device 0xSTART-0xEND, or device and a '
                              'source file as docs/data/budget-devices.md names it, e.g. app/client/fontsys.cpp)')
@@ -469,13 +476,19 @@ def run_claims(pulls, index):
         if p.get('state') != 'open' or p.get('author_association') not in MAINTAINER:
             continue
         for unit, builder, model in run_lines(p.get('body')):
+            unresolved = None
             try:
                 norm, funcs = index.resolve(unit, cap=None)
-            except ValueError:
+            except ValueError as e:
                 norm, funcs = unit, []
-            out.append({'kind': 'pr', 'pr': p['number'], 'holder': p['user']['login'], 'unit': norm,
-                        'builder': builder, 'model': model, 'funcs': [f'0x{a:X}' for a in funcs],
-                        'updated_at': p.get('updated_at')})
+                if 'nothing left to rebuild' not in str(e):
+                    unresolved = str(e)     # holds nothing: said, not silent (#737)
+            c = {'kind': 'pr', 'pr': p['number'], 'holder': p['user']['login'], 'unit': norm,
+                 'builder': builder, 'model': model, 'funcs': [f'0x{a:X}' for a in funcs],
+                 'updated_at': p.get('updated_at')}
+            if unresolved:
+                c['unresolved'] = unresolved
+            out.append(c)
     return out
 
 
@@ -532,7 +545,8 @@ def reconcile(dry_run=False, now=None, index=None):
     prs = linked_prs(r, pulls)
     runs = run_claims(pulls, index)             # maintainer runs' claims: held before any issue is granted
     live = []                                   # the state file's entries
-    log = []
+    log = [f'PR #{c["pr"]}: run claim `{c["unit"]}` holds nothing: {c["unresolved"]}'
+           for c in runs if c.get('unresolved')]
 
     def act(desc, fn):
         log.append(desc)

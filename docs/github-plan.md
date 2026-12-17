@@ -302,7 +302,7 @@ recorded in progress.md 2026-10-30.
 Since 2026-12-14 a second kind of unit exists, the device unit (`device 0xADDR`, `device 0xSTART-0xEND`,
 `device app/client/FILE.cpp`): the functions of the budget-device register (`docs/data/budget-devices.json`) it
 names, exact already, claimed to replace their devices with the client's forms. The cap, the clock and the overlap
-test are the same. The verify comment counts the devices a pull request removes (4.5.5), and `claims.py` names any
+test are the same. A register row with no address of its own (an inline helper) is claimed through the functions it holds (its `marked.holds`): `device 0xADDR` of any of them, or its file (#737). A run PR's device line that resolves to nothing is named in the reconcile log instead of holding nothing in silence. The verify comment counts the devices a pull request removes (4.5.5), and `claims.py` names any
 pad-held address (D279) a function unit holds, since those are left for the final pass (CONTRIBUTING.md,
 "Where the work is now").
 
