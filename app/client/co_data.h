@@ -54,16 +54,16 @@ class ClientObjectDataAccessClass  // NAME 3 agree qwen+sonnet: neutral (D10), t
 public:
 	// 0x79E300 (radar) and its four twins inline Has, Get, Bind and Make_Value_Map. Has compares two
 	// const_iterators (calls to 0x7A0920 at 0x79E3C8 and 0x79E3DE), keeping the pair constructor call
-	// to 0x7A0A80 at 0x79E5DB. The Get_Game_ID read is not the client's. Without it the type map's
-	// constructor at 0x79E6E0 inlines and Make_Value_Map stays out of line (docs/attempts/0x79E300).
+	// to 0x7A0A80 at 0x79E5DB. All five versions test create after the lookup misses. In the radar
+	// version 0x79E4D1 compares the byte with zero and jumps to allocation at 0x79E4EB if set.
 	static T *Get(ClientObjectClass *co, bool create);  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	static bool Remove(ClientObjectClass *co);  // NAME 3 agree qwen+sonnet [co 2 builder]: what it does
 };
 template<class T> T *ClientObjectDataAccessClass<T>::Get(ClientObjectClass *co, bool create) {  // 0x79E300 (radar), 0x79E8B0 (gutter), 0x79EC90 (starmap), 0x79F070 (navigation), 0x79F450 (emote)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
 	if (binder.Has(co, DataBinderType<T>())) return(binder.Get(co, DataBinderType<T>()));
-	co->Get_Game_ID();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: 194 rows of 233, four EH states of six)
-	if (!create) {
+	// The negative test is inline. A bare !create lets VC6 expand the type map constructor instead.
+	if (std::logical_not<bool>()(create)) {
 		return(0);
 	}
 	T *data = new T(co);  // NAME 2 builder
