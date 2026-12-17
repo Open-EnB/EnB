@@ -13,7 +13,8 @@ Newest first within each section. Dates are when the entry was written.
 - **The real client bug behind play1 (emitcount, 301cf16d9):** with the release thread held to the frame (TestBench #14) one particle batch still cost +69 in ours: CameraClass's FOV getters had their names swapped (0x945970 reads ViewPlane Max.X - Min.X, Get_Horizontal_FOV, EA's first; 0x945990 Max.Y - Min.Y), so 9 app calls in 5 places got the other angle and DebrisFieldClass's MinDist came from 73.7 instead of 90 degrees (frame 976). Fixed; play1 frames 3340-4440 now equal retail in every draw, offset and LOD call (drawtrace / lodtrace diff empty); the x87 control word is 0x27F in both. ww3d2 + app 0 gained / 0 lost, image +4.
 - **The test bed's rerun after the fix (TestBench main 4e54e1b, `--det --testserver replay`, client-exact 9b102ff9 at 65dfe63d1):** the default set retail / retail 26 / 26 SAME, ours / retail 23 / 26; the three DIFFs (play1, play1_windows, play6) are LOGIN byte 128 alone, every shot, draw log and audio item equal. The one client-exact difference left on the default set is that .bss pointer (section 4 B).
 - **Calls** (D246): D328, D329; the three udpbss / bssdrift2 / bssapp landings kept though the LOGIN pointer moved away (cancelling errors); permstr's `= 0` kept although it was on the parked list (the whole object matches); no placeholder header members (hdrmembers); main.obj / main.cpp left for the stage-1 branch; the main tree's libraries rebuilt after bsslib's ww3d2 rename broke bssapp's link check (a trap now).
-- **For the user:** run/2026-12-16 pushed and its PR opened (not merged); `/accept-d66` for the wlib split's three moves; Frida 17 and cdb are installed for runtime questions (TestBench README, Debuggers).
+- **After the PR (evening):** PR #693 merged 23:24 UTC with the maintainer's `/accept-d66`; it closes #639, a contributor's report of the same FOV getter swap filed 2026-12-15, which nobody checked before the trace (thanked on the issue): look at open `client-exact` / `behaviour` issues before chasing a runtime difference. The test bed's bug ledger moved to GitHub issues in Open-EnB/EnB (labels `behaviour`, `client-exact`, `faithful`, `needs-case`; LOGIN byte 128 is #703, B-43 #702): cite them in commits and PRs. #703 also holds `Vector3Randomizer::Randomizer` (client 0xC40B10, exact image 0xC40840): the same .bss tail, whose 0x2E0 shortfall (.data virtual size 0xD6C34 against 0xD6F14) is unreferenced globals not yet placed. #705 (GLOBAL_CREATE_CHARACTER 528-538) closed: retail's own varying padding (5 of 10 retail runs nonzero), masked for every client. Builder worktrees removed.
+- **For the user:** nothing open from this session; Frida 17 and cdb are installed for runtime questions (TestBench README, Debuggers).
 
 ### 2026-12-16 (06:15 PST, overnight; coordinator run in EnB-TestBench on det/lockstep, not pushed, the user away): the deterministic test bed (test-plan section 11): a virtual clock in the client, input and shots by frame, and a test server of our own on the same clock; retail against retail equal on the login and character screens, the default set 1 / 26 -> 11 / 26 SAME (ours against retail 22 / 26); no reconstruction change
 
@@ -1218,10 +1219,9 @@ F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
      own garbage bytes, the store captured again under `--det`, the live scenarios moved to the test server. Until then
      the older battery notes stand: X's play1 `expect-ink`, O's sb_jobs_accept and sb_manufacture_make, sp_dock /
      sp_land's draw counts.
-   * LOGIN byte 128 is a stale stack copy of udpconn's message buffer pointer (client 0xBE96B8, the exact image 0xBE9688 at
-     7cfb93ba6): a `.bss` layout difference (item B), not an uninitialised field. GLOBAL_CREATE_CHARACTER bytes 528-538 are
-     heap leftovers in the 27 bytes the client allocates but never writes (retail too), garbage in 1 of 3 runs of ours:
-     low priority, unexplained (EnB-TestBench `docs/test-server.md` section 9).
+   * #703: LOGIN byte 128 is a stale stack copy of udpconn's message buffer pointer (client 0xBE96B8, the exact image
+     0xBE9688 at 7cfb93ba6), and `Vector3Randomizer::Randomizer` sits at 0xC40840 against 0xC40B10: the `.bss` layout
+     (item B), not an uninitialised field. The one client-exact difference left on the test bed's default set.
    * B-43 (wwlib JPEGWriterClass::Write 0x9E3870 used `_TheWritingFileFactory`; the client's is `_TheFileFactory` 0xBC77DC):
      fixed 2026-12-16, not exercised; it lives in EnB-TestBench test-plan section 5.
    * B-01 (test-plan.md), the camctrl_pland fix, never exercised: Net-7 changed locally to send CAMERA_CONTROL 1 at a
