@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5947 | 25 |
-| 2 | one namer's description of what it is or does | 15214 | 2933 |
+| 2 | one namer's description of what it is or does | 15213 | 2933 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15946 | 4084 |
 
 ## For review (score 3 and below)
@@ -24578,7 +24578,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
 | 2 | `values` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
 | 2 | `buffer` | `app/common/effect_description.cpp:270` | builder: sprintf's output at 0x83369B |
-| 2 | `format_value` | `app/common/effect_description.cpp:272` | builder: sprintf's format and value at 0x83368B and 0x83367E |
 | 2 | `EffectDescription::Set_Summary` | `app/common/effect_description.cpp:332` | builder |
 | 2 | `summary` | `app/common/effect_description.cpp:332` | builder: parameter of EffectDescription::Set_Summary |
 | 2 | `unknown` | `app/common/effect_description.h:35` | builder: parameter of EffectDescription |

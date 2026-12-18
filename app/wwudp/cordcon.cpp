@@ -184,7 +184,7 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	CloseSeq_ = 0;
 
 	const std::vector<CordChannel *> &channels = Channels_;	// NAME 2 builder: bounds at [edi+4] and [edi+8]
-	for (unsigned int i = 0; ; i++) {	// device (D302): statement-order, holds 0x850260 0x850C70 0x850FD0 0x851AE0 0x853A30 (the tail inside the loop; after it they are lost, 2026-12-16)  // NAME 2 builder: channel index in ebp, 0x84F7E7
+	for (unsigned int i = 0; ; i++) {	// device (D302): statement-order, holds 0x84F640 (moving setup after the loop inlines insert at 0x84F822 with later line numbers fixed, 2026-12-17)  // NAME 2 builder: channel index in ebp, 0x84F7E7
 		if (i >= (channels.begin() ? (unsigned int)(channels.end() - channels.begin()) : 0)) {	// device (D302): direct-read, holds 0x84F640 (vector::size() spelled out; channels.size() loses it, 2026-12-16)
 			Channels_[0]->Mode = CordChannel::MODE_CONTROL;
 			Active_.push_back(Channels_[0]);
