@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5947 | 25 |
-| 2 | one namer's description of what it is or does | 15213 | 2933 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15945 | 4084 |
+| 2 | one namer's description of what it is or does | 15215 | 2933 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15943 | 4083 |
 
 ## For review (score 3 and below)
 
@@ -9071,12 +9071,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BF730` | `app/client/ui_mfd_extended_context_harvestable.cpp:20` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_mfd_extended_context_harvestable.cpp:22` | untagged neutral name |
 | 1 | `Unknown_5BF760` | `app/client/ui_mfd_extended_context_harvestable.cpp:26` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/ui_mfd_extended_context_harvestable.cpp:93` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/ui_mfd_extended_context_harvestable.cpp:92` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_mfd_extended_context_harvestable.cpp:115` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/ui_mfd_extended_context_harvestable.cpp:121` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_mfd_extended_context_harvestable.cpp:127` | untagged neutral name |
-| 1 | `Unknown_Clear` | `app/client/ui_mfd_extended_context_harvestable.cpp:240` | neutral (D10): keeps std::copy out of line, as the client has it |
-| 1 | `v` | `app/client/ui_mfd_extended_context_harvestable.cpp:240` | neutral: parameter of Unknown_Clear |
 | 1 | `to` | `app/client/ui_mfd_extended_context_harvestable.cpp:250` | neutral |
 | 1 | `for` | `app/client/ui_mfd_extended_context_harvestable.cpp:255` | neutral |
 | 1 | `ui_mfd_extended_context_harvestable.h` | `app/client/ui_mfd_extended_context_harvestable.h:3` | provisional header name |
@@ -22873,9 +22871,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `skills` | `app/client/ui_mfd_extended_context_harvestable.cpp:60` | builder |
 | 2 | `skill` | `app/client/ui_mfd_extended_context_harvestable.cpp:65` | builder |
 | 2 | `harvestable_aux_data` | `app/client/ui_mfd_extended_context_harvestable.cpp:74` | builder |
-| 2 | `Unknown_Clear` | `app/client/ui_mfd_extended_context_harvestable.cpp:87` | builder: what it does |
+| 2 | `slots` | `app/client/ui_mfd_extended_context_harvestable.cpp:96` | builder: edi holds &Slots across clear and insert (0x5BFBCE, 0x5BFC6E) |
 | 2 | `item` | `app/client/ui_mfd_extended_context_harvestable.cpp:206` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_mfd_extended_context_harvestable.cpp:232` | builder: the slot's item template |
+| 2 | `slot_count` | `app/client/ui_mfd_extended_context_harvestable.cpp:246` | builder: edx supplies the comparison and offset (0x5C087F, 0x5C08B6) |
+| 2 | `skip` | `app/client/ui_mfd_extended_context_harvestable.cpp:251` | builder |
 | 2 | `self` | `app/client/ui_mfd_extended_context_harvestable.h:19` | builder: parameter of Create |
 | 2 | `owner` | `app/client/ui_mfd_extended_context_harvestable.h:19` | builder: parameter of Create |
 | 2 | `Has_Contents` | `app/client/ui_mfd_extended_context_harvestable.h:28` | what it returns |
