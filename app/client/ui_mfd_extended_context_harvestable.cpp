@@ -84,7 +84,6 @@ RefCountPtr<UIMFDExtendedContextClass> UIMFDExtendedContextHarvestableClass::Cre
 	return(UIMFDExtendedContextWatchClass<UIMFDExtendedContextHarvestableClass>::Create(harvestable_aux_data, self, co, owner));
 }
 
-static inline void Unknown_Clear(std::list<int> &v) { v.clear(); }	// device (D302): inline-helper, holds 0x5BFB00 0x5C0D10 (written out as Slots.clear(): residue 49 in 0x5BFB00; DV5)	// NAME 2 builder: what it does
 // (the constructor reads the object's client through the inline ClientObjectClass::Get_Client)
 // 0x5BFB00
 UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner) :
@@ -94,11 +93,12 @@ UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(Clien
 {
 	Peek.Attach(co->AuxData);
 	Create_Fonts();
-	Unknown_Clear(Slots);
+	std::list<int> &slots = Slots;	// NAME 2 builder: edi holds &Slots across clear and insert (0x5BFBCE, 0x5BFC6E)
+	slots.clear();
 	unsigned int count = Peek.SlotCount;
 	for (unsigned int slot = 0; slot < count; slot++) {
 		if (Has_Contents(slot)) {
-			Slots.push_back(slot);
+			slots.insert(slots.end(), 1, slot);
 		}
 	}
 	Update_Index_Map();
@@ -237,18 +237,18 @@ bool UIMFDExtendedContextHarvestableClass::Has_Contents(unsigned int slot)
 	return(Peek.Get_Stack_Count(slot) > 0);
 }
 
-static inline void Unknown_Clear(std::vector<int> &v) { v.erase(v.begin(), v.end()); }	// device (D302): inline-helper, holds 0x5C07E0 0x4A0B70 0x5C0F90 0x4A0880 (written out as erase(begin, end): residue 18; as clear(): 62; DV5)	// NAME 1 [v 1] : neutral (D10): keeps std::copy out of line, as the client has it
 // 0x5C07E0
 void UIMFDExtendedContextHarvestableClass::Update_Index_Map()
 {
-	Unknown_Clear(CurrentIndexMap);
+	CurrentIndexMap.clear();
 	unsigned int lines = Get_Line_Count();
 	CurrentIndexMap.resize(lines, -1);
-	if (Slots.size() >= lines) {
+	unsigned int slot_count = Slots.size();	// NAME 2 builder: edx supplies the comparison and offset (0x5C087F, 0x5C08B6)
+	if (slot_count >= lines) {
 		std::copy(CurrentIndexMap.begin(), CurrentIndexMap.end(), Slots.begin());
 	} else {
 		std::vector<int>::iterator to = CurrentIndexMap.begin();  // NAME 1 neutral
-		int skip = (int)(lines - Slots.size()) / 2;
+		int skip = (int)(lines - slot_count) / 2;	// NAME 2 builder
 		while (skip--) {
 			to++;
 		}
