@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5947 | 25 |
-| 2 | one namer's description of what it is or does | 15213 | 2933 |
+| 2 | one namer's description of what it is or does | 15218 | 2933 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15945 | 4084 |
 
 ## For review (score 3 and below)
@@ -24178,8 +24178,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `dot` | `app/client/unknown_79c8e0.cpp:44` | builder: alignment of up and dir |
 | 2 | `right` | `app/client/unknown_79c8e0.cpp:54` | builder: camera right axis (dir x up) |
 | 2 | `cam` | `app/client/unknown_79c8e0.cpp:59` | builder: camera transform matrix |
-| 2 | `Instance` | `app/client/unknown_79d250.cpp:32` | builder |
-| 2 | `binder` | `app/client/unknown_79d250.cpp:34` | builder |
+| 2 | `Instance` | `app/client/unknown_79d250.cpp:13` | builder |
+| 2 | `binder` | `app/client/unknown_79d250.cpp:15` | builder |
+| 2 | `removed` | `app/client/unknown_79d250.cpp:38` | builder |
+| 2 | `removed` | `app/client/unknown_79d250.cpp:54` | builder |
+| 2 | `removed` | `app/client/unknown_79d250.cpp:70` | builder |
+| 2 | `removed` | `app/client/unknown_79d250.cpp:86` | builder |
+| 2 | `removed` | `app/client/unknown_79d250.cpp:102` | builder |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:356` | builder: parameter of SubsInterfaceClass::Unknown_7D47F0 |
 | 2 | `request` | `app/client/unknown_7cef30.cpp:361` | builder |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:373` | builder: parameter of SubsInterfaceClass::Unknown_7D4E30 |
