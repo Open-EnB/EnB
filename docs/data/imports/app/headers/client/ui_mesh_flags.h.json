@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "Provisional header for UIMeshClass animation flags at +0x70. The shared setter is inferred from VC6 inline budgets in BridgeInterface::Set_View (0x53C670) and ScriptedMovieViewClass::Create_Object (0x804290)."
+}

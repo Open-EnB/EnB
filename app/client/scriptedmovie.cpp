@@ -20,7 +20,7 @@
 #include "..\shared\enbassetmgr.h"
 #include "meshsnd.h"	// MeshSoundClass (meshsnd.cpp): the sounds on +0xF0
 #include "..\shared\auth_product.h"
-
+#include "ui_mesh_flags.h"
 // (enbassetmgr.h declares the global as the asserts name it: AssetManager, 0x802D30)
 
 // the screen fade and the letterbox (unknown_screenfade.cpp, 0x7FF010-0x7FFC4F, before scriptedmovieline.cpp's object)
@@ -1417,14 +1417,14 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 	return(false);
 }
 
-// The client switches the two animation flags independently. Mask 1 changes at 0x53C7DE and
-// 0x53B60B, mask 2 at 0x805292 and 0x805142. Movie3DView also sets both at 0x7EFF77.
-// PLACEMENT: provisional (D137): keep the setter local until its header is known.
-static inline void Set_Animation_Flag(UIMeshClass *mesh, unsigned flag, bool on)	// device (D302): inline-helper, holds 0x804290 (no client address; `|= 3`, `|= 1; |= 2` or one call lose it, 2026-12-16)  // NAME 2 builder [mesh 2, flag 2, on 2]: animation flags at +0x70
-{
-	const int flags = mesh->Unknown70;	// NAME 2 builder: flag word read at 0x8043C1
-	mesh->Unknown70 = on ? (flags | flag) : (flags & ~flag);
-}
+
+
+
+
+
+
+
+
 
 
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): Create_Object's mesh loads overbright
@@ -1696,9 +1696,9 @@ bool ScriptedMovieViewClass::Play_Animation(ScriptedMovieLineClass *params)
 				last = atoi(param);
 			}
 			(*itor).Mesh->Unknown_5B9550(0);
-			(*itor).Mesh->Unknown70 &= ~1;
+			Set_Animation_Flag((*itor).Mesh, 1, false);
 			(*itor).Mesh->Unknown_5B8DF0(0, anim_name, loop, 0, 0, first, last);
-			(*itor).Mesh->Unknown70 &= ~2;
+			Set_Animation_Flag((*itor).Mesh, 2, false);
 			return(true);
 		}
 	}
@@ -1739,9 +1739,9 @@ bool ScriptedMovieViewClass::Unknown_8051B0(ScriptedMovieLineClass *params)
 
 			FAIL_IF((anim_name == NULL) && "User error: Play_Animation: Need animation name") {return(false);}
 			(*itor).Mesh->Unknown_5B9550(0);
-			(*itor).Mesh->Unknown70 &= ~1;
+			Set_Animation_Flag((*itor).Mesh, 1, false);
 			(*itor).Mesh->Unknown_5B8DF0(0, anim_name, false, 0, 0, 0, -1);
-			(*itor).Mesh->Unknown70 |= 2;
+			Set_Animation_Flag((*itor).Mesh, 2, true);
 			return(true);
 		}
 	}

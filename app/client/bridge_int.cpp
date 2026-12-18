@@ -5,7 +5,7 @@
 #include <string>
 #include "bridge_int.h"
 #include "sclient.h"
-#include "ui_mesh.h"
+#include "ui_mesh_flags.h"
 #include "avatar.h"
 #include "co.h"
 #include "gadget.h"
@@ -99,7 +99,7 @@ void BridgeInterface::Unknown_00(ObserverSubjectClass *subject, void *event)
 		ViewReached = View;
 		Update_Camera_Bone();
 	} else {
-		Mesh->Unknown70 &= ~1;
+		Set_Animation_Flag(Mesh, 1, false);
 	}
 }
 
@@ -415,9 +415,9 @@ bool BridgeInterface::Set_View(int view)
 		BridgeTransitionStruct &anim = Transitions[View + view * NUM_VIEWS];
 		FAIL_IF(!anim.AnimName) return(false);
 		std::string name = std::string(BridgeName) + "." + BridgeName + anim.AnimName;
-		Mesh->Unknown70 |= 1;
-		const std::pair<int, int> channel(0, view);	// NAME 2 builder: slot and process ID stored together at +0x18 and +0x1C by Queue_Animation (0x5B8EE0)
-		Mesh->Queue_Animation(channel.first, channel.second, name.c_str(), false, 1, anim.Reverse, 0, -1);
+		Set_Animation_Flag(Mesh, 1, true);
+		Mesh->Queue_Animation(0, view, name.c_str(), false, 1, anim.Reverse, 0, -1);
+
 	} else {
 		View = view;
 		ViewReached = view;
