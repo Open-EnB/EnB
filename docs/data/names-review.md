@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5947 | 25 |
 | 2 | one namer's description of what it is or does | 15213 | 2933 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15946 | 4084 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15945 | 4084 |
 
 ## For review (score 3 and below)
 
@@ -4072,7 +4072,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/mv3dview.cpp:155` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/mv3dview.cpp:156` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/mv3dview.cpp:156` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/mv3dview.cpp:164` | untagged neutral name |
 | 1 | `arg` | `app/client/mv3dview.cpp:172` | neutral: parameter of Movie3DViewClass::On_Focus |
 | 1 | `Unknown_74C370` | `app/client/mv3dview.cpp:176` | untagged neutral name |
 | 1 | `Unknown_7F06C0` | `app/client/mv3dview.cpp:191` | untagged neutral name |
@@ -8981,7 +8980,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5E26D0` | `app/client/ui_mesh.h:73` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/ui_mesh.h:81` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/ui_mesh.h:83` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/ui_mesh_flags.h:13` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/ui_mesh_flags.h:18` | untagged neutral name |
 | 1 | `MeshInterfaceClass::Change_View` | `app/client/ui_mesh_interface.cpp:30` | neutral |
 | 1 | `Unknown_50` | `app/client/ui_mesh_interface.cpp:33` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_mesh_interface.cpp:34` | untagged neutral name |
@@ -22772,11 +22771,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bone_name` | `app/client/ui_mesh.h:44` | the asserts' / FAIL_IF's |
 | 2 | `child` | `app/client/ui_mesh.h:44` | the asserts' / FAIL_IF's |
 | 2 | `ui_mesh_flags.h` | `app/client/ui_mesh_flags.h:3` | builder: animation flags on UIMeshClass |
-| 2 | `Set_Animation_Flag` | `app/client/ui_mesh_flags.h:11` | builder: animation flags at +0x70 |
-| 2 | `mesh` | `app/client/ui_mesh_flags.h:11` | builder: parameter of Set_Animation_Flag |
-| 2 | `flag` | `app/client/ui_mesh_flags.h:11` | builder: parameter of Set_Animation_Flag |
-| 2 | `on` | `app/client/ui_mesh_flags.h:11` | builder: parameter of Set_Animation_Flag |
-| 2 | `flags` | `app/client/ui_mesh_flags.h:13` | builder: flag word read at 0x53C7DB and 0x8043C1 |
+| 2 | `Set_Animation_Flag` | `app/client/ui_mesh_flags.h:16` | builder: animation flags at +0x70 |
+| 2 | `mesh` | `app/client/ui_mesh_flags.h:16` | builder: parameter of Set_Animation_Flag |
+| 2 | `flag` | `app/client/ui_mesh_flags.h:16` | builder: parameter of Set_Animation_Flag |
+| 2 | `on` | `app/client/ui_mesh_flags.h:16` | builder: parameter of Set_Animation_Flag |
+| 2 | `flags` | `app/client/ui_mesh_flags.h:18` | builder: flag word read at 0x53C7DB and 0x8043C1 |
 | 2 | `ui_mesh_interface.h` | `app/client/ui_mesh_interface.h:4` | builder; was unknown_5bb250.h: by convention from its class MeshInterfaceClass (thunk order) and its place in retail's object order (between ui_mesh and ui_mfd) |
 | 2 | `mesh` | `app/client/ui_mesh_interface.h:24` | builder: parameter of MeshInterfaceClass |
 | 2 | `client` | `app/client/ui_mesh_interface.h:24` | builder: parameter of MeshInterfaceClass |

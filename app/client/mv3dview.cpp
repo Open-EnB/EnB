@@ -9,7 +9,7 @@
 #include "ui_proc.h"
 #include "sclient.h"
 #include "mv3dview.h"
-#include "ui_mesh.h"
+#include "ui_mesh_flags.h"
 #include "co.h"
 #include "..\shared\unknown_490900.h"
 #include "random.h"
@@ -161,7 +161,7 @@ int Movie3DViewClass::Render(bool on)
 	if (Frames++ == 4) {
 		int i = Meshes.Count();
 		while (i--) {
-			Meshes[i]->Unknown70 &= ~1;
+			Set_Animation_Flag(Meshes[i], 1, false);
 		}
 	}
 	Sounds->Update_Sounds(WW3D::Get_Frame_Time());
@@ -535,7 +535,7 @@ void Movie3DViewClass::Start_Movie()
 	if (Loaded && !Started) {
 		int i = Meshes.Count();
 		while (i--) {
-			Meshes[i]->Unknown70 &= ~2;
+			Set_Animation_Flag(Meshes[i], 2, false);
 		}
 		Started = true;
 	}
