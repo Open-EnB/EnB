@@ -1,0 +1,80 @@
+{
+ "claims": [
+  {
+   "funcs": [
+    "0x82CBF0",
+    "0x82D420",
+    "0x82DF40"
+   ],
+   "granted": "2026-12-19T07:40:22Z",
+   "head": "649b364edc7731719384333c9c41fd9ae413620f",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2026-12-19T14:09:50Z",
+   "nopr_used": 771.0,
+   "number": 758,
+   "pr": 761,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 771.0,
+   "unit": "device app/common/udpconn.cpp",
+   "updated_at": "2026-12-19T08:56:19Z",
+   "v": 1
+  },
+  {
+   "funcs": [
+    "0x47CE60",
+    "0x6333E0",
+    "0x6366A0",
+    "0x63CA50",
+    "0x63CF30",
+    "0x63DFE0",
+    "0x63E770",
+    "0x640810",
+    "0x642740",
+    "0x6444A0"
+   ],
+   "granted": "2026-12-19T07:40:22Z",
+   "head": "a0480b41bddf464edf980d723e01c13582b312dd",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2026-12-19T14:09:50Z",
+   "nopr_used": 4470.0,
+   "number": 759,
+   "pr": 762,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 4470.0,
+   "unit": "device app/client/ui_starbase.cpp",
+   "updated_at": "2026-12-19T08:56:22Z",
+   "v": 1
+  },
+  {
+   "funcs": [
+    "0x49A430"
+   ],
+   "granted": "2026-12-19T07:41:04Z",
+   "head": "532961d4d8a56a87e01f7b99188c9af29f8d1084",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2026-12-19T14:09:50Z",
+   "nopr_used": 4474.0,
+   "number": 760,
+   "pr": 763,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 4474.0,
+   "unit": "device app/shared/boolpars.cpp",
+   "updated_at": "2026-12-19T08:56:24Z",
+   "v": 1
+  }
+ ],
+ "generated": "2026-12-19T14:09:50Z",
+ "v": 1
+}
