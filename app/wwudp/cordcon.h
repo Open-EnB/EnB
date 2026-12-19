@@ -32,8 +32,6 @@
 **	LNode<CordMessage> and ArrayList<uint32>).
 */
 
-
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -268,6 +266,8 @@ public:
 	int Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder: placeholder (the definition's note)
 	static int __stdcall Cord_Put(unsigned char *out, unsigned char value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
 
+	inline unsigned int getIP();	// NAME 2 builder; was Unknown_Ip: address in host order, defined in cordmgr.h
+	inline unsigned short getPort();	// NAME 2 builder; was Unknown_Port: port in host order, defined in cordmgr.h
 	// The messages the active channels hold (queued or awaiting an ack). 0x84FED0
 	int Pending_Messages();	// NAME 2: what it counts
 	// The counts the game's connection reads (UDPConnectionClass::Receive / Get_Stats). 0x84FDE0

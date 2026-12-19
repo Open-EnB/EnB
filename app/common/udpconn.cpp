@@ -123,7 +123,7 @@ UDPConnectionClass::UDPConnectionClass(unsigned int ip, unsigned short port, boo
 }
 
 
-static inline unsigned int Unknown_Ip(CordCon *con) { return(con->Ip_); } static inline unsigned short Unknown_Port(CordCon *con) { return(con->Port_); }	// (the accepted connection's address and port go through inline accessors, stand-ins for CordCon's: read plainly, their registers and the openc tail's differ; Encrypt stays unset)  // NAME 1 neutral [Unknown_Ip 1 neutral, con 2 builder, Unknown_Port 1 neutral, con 2 builder]: stand-ins for inline accessors of CordCon, no client address	// device (D302): inline-helper, holds 0x82CBF0 (DV2 2026-12-09: con->Ip_ / con->Port_ read in place lose the constructor 0x82CBF0; one site each)
+// The accepted connection supplies its address and port in host order. Encrypt stays unset.
 UDPConnectionClass::UDPConnectionClass(CordCon *con, CordMgr *mgr) :
 	Channels(Channel_Hash), InRate(2), OutRate(2),
 	LastOut(0), LastIn(0),
@@ -132,8 +132,8 @@ UDPConnectionClass::UDPConnectionClass(CordCon *con, CordMgr *mgr) :
 	Pending(0),
 	Default((unsigned int)-1),
 	Name(0),
-	Address(htonl(Unknown_Ip(con))),
-	Port(htons(Unknown_Port(con)))
+	Address(htonl(con->getIP())),
+	Port(htons(con->getPort()))
 {
 	ntohs(Port);	// a compiled-out message's argument: the client keeps the call
 	for (int i = 0; i < 16; i++) {
@@ -202,7 +202,7 @@ bool UDPConnectionClass::Get_Stats(float *out_rate, float *in_rate, float *round
 unsigned long UDPConnectionClass::Get_Remote_IP()  // NAME 5 thunk probable (TCP slot 0x8299D0: UAEKXZ); was unsigned int
 {
 	if (Con) {
-		return(Con->Ip_);
+		return(Con->getIP());
 	}
 	return(0);
 }
@@ -349,14 +349,14 @@ bool UDPConnectionClass::Close()
 
 
 
-static inline bool Get_Channel_Pointer(Dictionary<UDPChannelKeyClass, UDPChannelClass> &d, UDPChannelKeyClass &k, UDPChannelClass **p)	// NAME 3 agree qwen+sonnet [d 1, k 1, p 1] ; was Find_Ptr: getPointer through one more inline layer (Send's last lookup: inline budget)	// device (D302): inline-helper, holds 0x82D420 (DV2 2026-12-09: Channels.getPointer in place: Send res 30)
-{
-	return(d.getPointer(k, p));
-}
 
 
-// Exact: the last lookup goes through Get_Channel_Pointer (getValue there leaves keyHash out of line, getPointer direct
-// inlines operator == too: inline budget); CordCon::write takes (channel, len, data, priority) in the client	// device (D302): budget-other, holds 0x82D420 (the Get_Channel_Pointer layer, marked at its definition)
+
+
+
+
+
+// CordCon::write takes (channel, len, data, priority) in the client.
 bool UDPConnectionClass::Send(int len, int channel, int priority, bool reliable, bool close)  // NAME 5 thunk probable [len 2, channel 2, priority 2, reliable 2, close 2]
 {
 	if (Con == 0) {
@@ -402,17 +402,19 @@ bool UDPConnectionClass::Send(int len, int channel, int priority, bool reliable,
 	}
 	if (close && channel >= 0) {
 		key.Reliable = false;
-		if (Channels.getValue(key, chan)) {
-			if (!Is_Fixed_Channel(chan.Channel)) {
+		bool found = Channels.getValue(key, chan);	// NAME 2 builder
+		if (found) {
+			bool fixed = Is_Fixed_Channel(chan.Channel);	// NAME 2 builder
+			if (!fixed) {
 				Con->closec(chan.Channel);
 			}
 			Channels.remove(key);
 		}
 		key.Reliable = true;
-		UDPChannelClass *found = 0;
-		if (Get_Channel_Pointer(Channels, key, &found)) {
-			if (found) chan = *found;
-			if (!Is_Fixed_Channel(chan.Channel)) {
+		found = Channels.getValue(key, chan);
+		if (found) {
+			bool fixed = Is_Fixed_Channel(chan.Channel);	// NAME 2 builder
+			if (!fixed) {
 				Con->closec(chan.Channel);
 			}
 			Channels.remove(key);
@@ -462,8 +464,6 @@ bool UDPConnectionClass::Is_Fixed_Channel(unsigned int channel)
 }
 
 // (spacing kept: the next assert is on the client's line 489)
-
-
 
 
 
@@ -813,14 +813,14 @@ ConnectionClass *UDPListenerClass::Accept()
 **	  UDPConnectionManager's and the listener's constructors; the destructor (Close through
 **	  the base class), Get_Stats (its locals declared at the top: declared in the block they take
 **	  the dead parameters' slots) and Connect_Nonblocking (CordMgr::Connect returns the session id).
-**	  The constructor over a CordCon is exact with inline accessors (FX3). Send is exact (UDP, 2026-11-02:
-**	  its last lookup through the one-layer Get_Channel_Pointer; CordCon::write's argument order, see below).
+**	  The accepted connection uses CordCon::getIP and getPort. Send uses getValue at all
+**	  three lookups. The two close branches name the lookup result and the fixed-channel test.
 **	* Send (NW1, 2026-11-01): one UDPChannelClass for the channel (getValue fills it, add copies
 **	  it), `channel >= 0` tested first, key.Reliable read for the open mode (an if, not ?:) and the
-**	  drop test, the two close lookups written out (no loop): getPointer goes out of line (0x82E800,
-**	  exact) at the first two. The client calls CordCon::write 0x850C70 as (channel, len, data,
-**	  priority): its body compares the second argument with 0xC800; cordcon.h declares (channel,
-**	  data, len, priority). Forms in docs/data/attempts.csv (0x82D420).
+**	  drop test, the two close lookups written out (no loop). The first two getValue calls reach
+**	  getPointer (0x82E800) at 0x82D4CB and 0x82D623. The last inlines getPointer and keyHash,
+**	  and calls the key's operator == at 0x82D71F. CordCon::write (0x850C70) compares its second
+**	  argument with 0xC800. Forms in docs/data/attempts.csv (0x82D420).
 **	* The checks of the CordCon's state compare with true (`cmp bl, 1`): `closed == true`, except in
 **	  Send and Receive_Packet.
 **	* Pending (+0x7C) holds the session id CordMgr::Connect started (the client's 0x859440 and
