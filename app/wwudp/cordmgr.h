@@ -19,21 +19,21 @@
 **	Pump: 'We must have dropped an ack2 packet to the client!'), +0x34 Connections_, +0x40
 **	DataSockets_ (16-byte records), +0x4C ListenSockets_ (12-byte records).
 */
-
-
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
-
 #ifndef CORDMGR_H  // NAME 2 d24 [cordmgr.h]: header name assumed from the client's cordmgr.cpp
 #define CORDMGR_H
-
 #include "cordcon.h"
 #include "udp.h"
 #include "..\common\unknown_rsakey.h"
 #include "ffactory.h"		// file_auto_ptr (Init's key file)
 #include <time.h>
+
+// PLACEMENT: provisional (D137). The member signatures and placement are inferred from the reads
+// in udpconn.cpp (0x82CCE2, 0x82CCF5) and cordmgr.cpp (0x8589A4, 0x8589B7).
+inline unsigned int CordCon::getIP() { return(Ip_); }
+inline unsigned short CordCon::getPort() { return(Port_); }
 
 // 0x8B4A90 (WWOnline's library, cdecl; libs\wwonline\wlib\unknown_8b45b0.cpp): SHA-1 of len bytes into
 // digest[5]; returns true. A program that links CordMgr without wlib defines it (tests/udpreplay does).
