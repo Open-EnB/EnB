@@ -665,7 +665,7 @@ void CordMgr::Send_Go_Away(UDP *udp, unsigned int ip, unsigned short port, unsig
 
 
 
-// 0x8586D0: 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Each field is read, then swapped in place (Kettler's idiom, ip too: its value is not used), and each of the connection's three values is read into a local before its compare, as Process_Zero_Read does.
+// 0x8586D0: 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Each field is read, then swapped in place (Kettler's idiom, ip too: its value is not used), and each of the connection's three values is read into a local before its compare, with the same load order as Process_Zero_Read.
 bit8 CordMgr::Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_Go_Away_Packet");
@@ -691,10 +691,10 @@ bit8 CordMgr::Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UD
 				unsigned short lport = 0;
 				con->Udp_->getLocalAddr(lip, lport);
 				if (lport == port) {
-					unsigned int cip = con->Ip_;
+					unsigned int cip = con->getIP();	// NAME 2 builder: peer address in host order
 					unsigned int sender = ntohl(from.sin_addr.s_addr);	// NAME 2 builder: the sender's address in host order
 					if (sender == cip) {
-						unsigned short cport = con->Port_;
+						unsigned short cport = con->getPort();	// NAME 2 builder: peer port in host order
 						if (ntohs(from.sin_port) == cport) {
 							int csession = con->Session_;	// NAME 2 builder: the connection's session id
 							if (csession == session) {
@@ -731,14 +731,14 @@ void CordMgr::Process_Zero_Read(sockaddr_in *from)
 	CordCon *con = NULL;
 	for (int i = 0; i < Connections_.length(); i++) {
 		Connections_.get(con, i);
-		unsigned int ip = con->Ip_;
-		if (ip == ntohl(from->sin_addr.s_addr)) {
-			unsigned short port = con->Port_;
-			if (port == ntohs(from->sin_port)) {
+		if (con->getIP() == ntohl(from->sin_addr.s_addr)) {
+			if (con->getPort() == ntohs(from->sin_port)) {
 				con->Go_Away();
 			}
 		}
 	}
+
+	// The pending record reads its fields after conversion (0x858A02 and 0x858A10).
 	CordConnectingClass *c;
 	for (int p = 0; p < Pending_.length(); p++) {
 		Pending_.get(c, p);
@@ -1191,7 +1191,7 @@ bit8 CordMgr::Process_CORD_Packet(uint8 *data, int len, sockaddr_in &from, UDP *
 	}
 	for (int i = 0; i < Connections_.length(); i++) {
 		Connections_.get(con, i);
-		unsigned long ip = con->Ip_;
+		unsigned long ip = con->getIP();	// NAME 2 builder: peer address in host order
 		int session = con->Session_;
 		id = ntohs(((CordHeader *)data)->Session);
 		unsigned long address = from.sin_addr.s_addr;	// NAME 2 builder
