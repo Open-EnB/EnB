@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5946 | 25 |
-| 2 | one namer's description of what it is or does | 15222 | 2933 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15943 | 4083 |
+| 2 | one namer's description of what it is or does | 15231 | 2933 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15939 | 4083 |
 
 ## For review (score 3 and below)
 
@@ -4644,7 +4644,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6437A0` | `app/client/sbaseview.h:169` | untagged neutral name |
 | 1 | `state` | `app/client/sbaseview.h:170` | neutral |
 | 1 | `Unknown_640110` | `app/client/sbaseview.h:170` | untagged neutral name |
-| 1 | `Unknown_Kind` | `app/client/sbaseview.h:171` | neutral: the third light key as 0x640810 inlines it (inline in ui_starbase.cpp, its D302 mark is there; 0x640D80 has its own setne form; it reads the room, sbase_info.h's) |
 | 1 | `Unknown_640810` | `app/client/sbaseview.h:172` | untagged neutral name |
 | 1 | `Unknown_640CC0` | `app/client/sbaseview.h:173` | untagged neutral name |
 | 1 | `a` | `app/client/sbaseview.h:174` | neutral |
@@ -11183,15 +11182,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/ui_starbase.cpp:127` | untagged neutral name |
 | 1 | `Unknown_6D8A80` | `app/client/ui_starbase.cpp:132` | untagged neutral name |
 | 1 | `UIStarbaseUnknownCCClass::Unknown_6330E0` | `app/client/ui_starbase.cpp:138` | neutral (D10) |
-| 1 | `c` | `app/client/ui_starbase.cpp:148` | neutral: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown |
-| 1 | `Unknown_Kind` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
-| 1 | `Unknown0B` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
-| 1 | `Unknown0A` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
-| 1 | `UnknownB0` | `app/client/ui_starbase.cpp:149` | untagged neutral name |
 | 1 | `UIStarbaseUnknownCCClass::Unknown_633180` | `app/client/ui_starbase.cpp:366` | neutral |
 | 1 | `Unknown_6CE7D0` | `app/client/ui_starbase.cpp:378` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_starbase.cpp:380` | untagged neutral name |
 | 1 | `StarbaseInterface::StarbaseInterface` | `app/client/ui_starbase.cpp:391` | neutral |
+| 1 | `UnknownB0` | `app/client/ui_starbase.cpp:394` | untagged neutral name |
 | 1 | `UnknownB8` | `app/client/ui_starbase.cpp:396` | untagged neutral name |
 | 1 | `UnknownD4` | `app/client/ui_starbase.cpp:398` | untagged neutral name |
 | 1 | `Unknown180` | `app/client/ui_starbase.cpp:399` | untagged neutral name |
@@ -11234,7 +11229,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown138` | `app/client/ui_starbase.cpp:440` | untagged neutral name |
 | 1 | `Unknown13C` | `app/client/ui_starbase.cpp:443` | untagged neutral name |
 | 1 | `Unknown_30` | `app/client/ui_starbase.cpp:445` | untagged neutral name |
-| 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:460` | untagged neutral name |
+| 1 | `Unknown0B` | `app/client/ui_starbase.cpp:453` | untagged neutral name |
+| 1 | `Unknown0A` | `app/client/ui_starbase.cpp:455` | untagged neutral name |
+| 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:462` | untagged neutral name |
 | 1 | `StarbaseInterface::~StarbaseInterface` | `app/client/ui_starbase.cpp:467` | neutral |
 | 1 | `i` | `app/client/ui_starbase.cpp:469` | neutral |
 | 1 | `Unknown_5B9930` | `app/client/ui_starbase.cpp:478` | untagged neutral name |
@@ -11254,34 +11251,34 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8AB3C` | `app/client/ui_starbase.cpp:664` | neutral (D10): the room each door leads to (0x63FCB0) |
 | 1 | `Unknown_B8AB7C` | `app/client/ui_starbase.cpp:665` | neutral (D10): the doors' arrival camera bones by room and column (0x6366A0) |
 | 1 | `Unknown_B8ABBC` | `app/client/ui_starbase.cpp:667` | neutral (D10) |
-| 1 | `Unknown_496DB0` | `app/client/ui_starbase.cpp:676` | neutral: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here |
-| 1 | `robj` | `app/client/ui_starbase.cpp:676` | neutral: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here |
-| 1 | `UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass` | `app/client/ui_starbase.cpp:677` | neutral: the placeholder class's constructor |
-| 1 | `Unknown00` | `app/client/ui_starbase.cpp:677` | untagged neutral name |
-| 1 | `Unknown1C` | `app/client/ui_starbase.cpp:677` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_starbase.cpp:677` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_starbase.cpp:692` | untagged neutral name |
-| 1 | `Unknown_6870E0` | `app/client/ui_starbase.cpp:692` | untagged neutral name |
-| 1 | `Unknown_5BB4F0` | `app/client/ui_starbase.cpp:693` | untagged neutral name |
-| 1 | `Unknown_6A1880` | `app/client/ui_starbase.cpp:699` | untagged neutral name |
-| 1 | `id` | `app/client/ui_starbase.cpp:700` | neutral: the client's AvatarID, a bare id |
-| 1 | `Unknown_6FFFF0` | `app/client/ui_starbase.cpp:707` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/ui_starbase.cpp:709` | untagged neutral name |
-| 1 | `i` | `app/client/ui_starbase.cpp:721` | neutral: the loops' slot counter |
-| 1 | `Get_Unknown80` | `app/client/ui_starbase.cpp:729` | untagged neutral name |
-| 1 | `Unknown2C_0A` | `app/client/ui_starbase.cpp:730` | untagged neutral name |
-| 1 | `Unknown_496AE0` | `app/client/ui_starbase.cpp:740` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/ui_starbase.cpp:749` | untagged neutral name |
+| 1 | `Unknown_496DB0` | `app/client/ui_starbase.cpp:674` | neutral: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here |
+| 1 | `robj` | `app/client/ui_starbase.cpp:674` | neutral: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here |
+| 1 | `UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass` | `app/client/ui_starbase.cpp:678` | neutral: the avatar entry at +0xCC, +0x13C or in the +0xD4 map |
+| 1 | `Unknown00` | `app/client/ui_starbase.cpp:679` | untagged neutral name |
+| 1 | `Unknown1C` | `app/client/ui_starbase.cpp:680` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/ui_starbase.cpp:680` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/ui_starbase.cpp:695` | untagged neutral name |
+| 1 | `Unknown_6870E0` | `app/client/ui_starbase.cpp:695` | untagged neutral name |
+| 1 | `Unknown_5BB4F0` | `app/client/ui_starbase.cpp:696` | untagged neutral name |
+| 1 | `Unknown_6A1880` | `app/client/ui_starbase.cpp:702` | untagged neutral name |
+| 1 | `id` | `app/client/ui_starbase.cpp:703` | neutral: the client's AvatarID, a bare id |
+| 1 | `Unknown_6FFFF0` | `app/client/ui_starbase.cpp:710` | untagged neutral name |
+| 1 | `Unknown_700670` | `app/client/ui_starbase.cpp:712` | untagged neutral name |
+| 1 | `i` | `app/client/ui_starbase.cpp:724` | neutral: the loops' slot counter |
+| 1 | `Get_Unknown80` | `app/client/ui_starbase.cpp:731` | untagged neutral name |
+| 1 | `Unknown2C_0A` | `app/client/ui_starbase.cpp:732` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/ui_starbase.cpp:741` | untagged neutral name |
+| 1 | `Unknown330` | `app/client/ui_starbase.cpp:750` | untagged neutral name |
 | 1 | `Unknown_6A24C0` | `app/client/ui_starbase.cpp:900` | untagged neutral name |
 | 1 | `Unknown_6A2500` | `app/client/ui_starbase.cpp:910` | untagged neutral name |
-| 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:939` | untagged neutral name |
-| 1 | `Unknown_69DBA0` | `app/client/ui_starbase.cpp:940` | untagged neutral name |
-| 1 | `i` | `app/client/ui_starbase.cpp:948` | neutral (D10) |
-| 1 | `Unknown58` | `app/client/ui_starbase.cpp:949` | untagged neutral name |
-| 1 | `Unknown_69E260` | `app/client/ui_starbase.cpp:950` | untagged neutral name |
-| 1 | `Unknown_63C080` | `app/client/ui_starbase.cpp:956` | untagged neutral name |
-| 1 | `Unknown_69E510` | `app/client/ui_starbase.cpp:957` | untagged neutral name |
-| 1 | `Unknown_63C4B0` | `app/client/ui_starbase.cpp:968` | untagged neutral name |
+| 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:940` | untagged neutral name |
+| 1 | `Unknown_69DBA0` | `app/client/ui_starbase.cpp:941` | untagged neutral name |
+| 1 | `i` | `app/client/ui_starbase.cpp:949` | neutral (D10) |
+| 1 | `Unknown58` | `app/client/ui_starbase.cpp:950` | untagged neutral name |
+| 1 | `Unknown_69E260` | `app/client/ui_starbase.cpp:951` | untagged neutral name |
+| 1 | `Unknown_63C080` | `app/client/ui_starbase.cpp:957` | untagged neutral name |
+| 1 | `Unknown_69E510` | `app/client/ui_starbase.cpp:958` | untagged neutral name |
+| 1 | `Unknown_63C4B0` | `app/client/ui_starbase.cpp:969` | untagged neutral name |
 | 1 | `Unknown_69F540` | `app/client/ui_starbase.cpp:977` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_starbase.cpp:997` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/ui_starbase.cpp:1001` | untagged neutral name |
@@ -11394,19 +11391,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1E0` | `app/client/ui_starbase.cpp:3302` | untagged neutral name |
 | 1 | `Unknown_640110` | `app/client/ui_starbase.cpp:3338` | untagged neutral name |
 | 1 | `Unknown_640150` | `app/client/ui_starbase.cpp:3347` | untagged neutral name |
-| 1 | `name` | `app/client/ui_starbase.cpp:3523` | neutral |
-| 1 | `Unknown_764EA0` | `app/client/ui_starbase.cpp:3538` | untagged neutral name |
-| 1 | `Unknown_640D80` | `app/client/ui_starbase.cpp:3571` | untagged neutral name |
-| 1 | `Unknown_640DF0` | `app/client/ui_starbase.cpp:3583` | untagged neutral name |
-| 1 | `Unknown_640E90` | `app/client/ui_starbase.cpp:3589` | untagged neutral name |
-| 1 | `Unknown_640EC0` | `app/client/ui_starbase.cpp:3595` | untagged neutral name |
-| 1 | `Unknown_640EF0` | `app/client/ui_starbase.cpp:3601` | untagged neutral name |
-| 1 | `Unknown_640F10` | `app/client/ui_starbase.cpp:3606` | untagged neutral name |
-| 1 | `Unknown_640F30` | `app/client/ui_starbase.cpp:3611` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/ui_starbase.cpp:3639` | untagged neutral name |
-| 1 | `Unknown13C1` | `app/client/ui_starbase.cpp:3653` | untagged neutral name |
-| 1 | `Unknown_6417D0` | `app/client/ui_starbase.cpp:3659` | untagged neutral name |
-| 1 | `Unknown_Env_Maps` | `app/client/ui_starbase.cpp:3677` | neutral: neutral (D10) |
+| 1 | `name` | `app/client/ui_starbase.cpp:3529` | neutral |
+| 1 | `Unknown_640E90` | `app/client/ui_starbase.cpp:3543` | untagged neutral name |
+| 1 | `Unknown_764EA0` | `app/client/ui_starbase.cpp:3544` | untagged neutral name |
+| 1 | `Unknown_640EC0` | `app/client/ui_starbase.cpp:3545` | untagged neutral name |
+| 1 | `Unknown_640D80` | `app/client/ui_starbase.cpp:3577` | untagged neutral name |
+| 1 | `Unknown_640DF0` | `app/client/ui_starbase.cpp:3589` | untagged neutral name |
+| 1 | `Unknown_640EF0` | `app/client/ui_starbase.cpp:3607` | untagged neutral name |
+| 1 | `Unknown_640F10` | `app/client/ui_starbase.cpp:3612` | untagged neutral name |
+| 1 | `Unknown_640F30` | `app/client/ui_starbase.cpp:3617` | untagged neutral name |
+| 1 | `Unknown23C` | `app/client/ui_starbase.cpp:3645` | untagged neutral name |
+| 1 | `Unknown13C1` | `app/client/ui_starbase.cpp:3659` | untagged neutral name |
+| 1 | `Unknown_6417D0` | `app/client/ui_starbase.cpp:3665` | untagged neutral name |
 | 1 | `Unknown_6418F0` | `app/client/ui_starbase.cpp:3818` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/ui_starbase.cpp:3820` | untagged neutral name |
 | 1 | `view` | `app/client/ui_starbase.cpp:3826` | neutral: restates StarbaseViewClass |
@@ -11418,12 +11414,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `for` | `app/client/ui_starbase.cpp:3918` | neutral |
 | 1 | `Unknown_6425D0` | `app/client/ui_starbase.cpp:4009` | untagged neutral name |
 | 1 | `StarbaseInterface::Unknown_642740` | `app/client/ui_starbase.cpp:4030` | neutral |
-| 1 | `Unknown_78B530` | `app/client/ui_starbase.cpp:4057` | untagged neutral name |
-| 1 | `Unknown_78B010` | `app/client/ui_starbase.cpp:4072` | untagged neutral name |
-| 1 | `Unknown_78B290` | `app/client/ui_starbase.cpp:4076` | untagged neutral name |
-| 1 | `Unknown_78AD20` | `app/client/ui_starbase.cpp:4103` | untagged neutral name |
-| 1 | `Unknown_6435E0` | `app/client/ui_starbase.cpp:4116` | untagged neutral name |
-| 1 | `id` | `app/client/ui_starbase.cpp:4121` | neutral: the client's AvatarID, a bare id |
+| 1 | `Unknown_78B530` | `app/client/ui_starbase.cpp:4059` | untagged neutral name |
+| 1 | `Unknown_78B010` | `app/client/ui_starbase.cpp:4074` | untagged neutral name |
+| 1 | `Unknown_78B290` | `app/client/ui_starbase.cpp:4078` | untagged neutral name |
+| 1 | `Unknown_78AD20` | `app/client/ui_starbase.cpp:4105` | untagged neutral name |
+| 1 | `Unknown_6435E0` | `app/client/ui_starbase.cpp:4118` | untagged neutral name |
+| 1 | `id` | `app/client/ui_starbase.cpp:4123` | neutral: the client's AvatarID, a bare id |
 | 1 | `Unknown_6437A0` | `app/client/ui_starbase.cpp:4177` | untagged neutral name |
 | 1 | `unknown` | `app/client/ui_starbase.cpp:4177` | untagged neutral name |
 | 1 | `Unknown_74C530` | `app/client/ui_starbase.cpp:4181` | untagged neutral name |
@@ -20389,7 +20385,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/sbaseview.h:130` | builder: parameter of Deactivate |
 | 2 | `manager` | `app/client/sbaseview.h:131` | builder: parameter of Process_Input |
 | 2 | `manager` | `app/client/sbaseview.h:131` | builder: parameter of Process_Input |
-| 2 | `Get_Info` | `app/client/sbaseview.h:136` | builder: what it returns |
 | 2 | `Room` | `app/client/sbaseview.h:138` | what the handler compares with the packet's Room |
 | 2 | `RoomInfo` | `app/client/sbaseview.h:140` | what it holds |
 | 2 | `ExtraBones` | `app/client/sbaseview.h:142` | builder: 0x634140's G_ASSERT 'ExtraBones' (l.862) |
@@ -23602,16 +23597,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `color` | `app/client/ui_starbase.cpp:138` | builder: parameter of UIStarbaseUnknownCCClass::Unknown_6330E0 |
 | 2 | `tag` | `app/client/ui_starbase.cpp:142` | NameTag |
 | 2 | `name` | `app/client/ui_starbase.cpp:370` | builder |
-| 2 | `column` | `app/client/ui_starbase.cpp:449` | builder |
-| 2 | `model` | `app/client/ui_starbase.cpp:450` | builder |
+| 2 | `info_list` | `app/client/ui_starbase.cpp:448` | builder |
+| 2 | `column` | `app/client/ui_starbase.cpp:451` | builder |
+| 2 | `model` | `app/client/ui_starbase.cpp:452` | builder |
 | 2 | `robj` | `app/client/ui_starbase.cpp:509` | builder |
 | 2 | `robj` | `app/client/ui_starbase.cpp:515` | builder |
-| 2 | `npc` | `app/client/ui_starbase.cpp:724` | builder |
-| 2 | `desc` | `app/client/ui_starbase.cpp:746` | builder |
-| 2 | `tm` | `app/client/ui_starbase.cpp:749` | builder |
+| 2 | `info_list` | `app/client/ui_starbase.cpp:688` | builder |
+| 2 | `column` | `app/client/ui_starbase.cpp:689` | builder |
+| 2 | `npc` | `app/client/ui_starbase.cpp:727` | builder |
+| 2 | `desc` | `app/client/ui_starbase.cpp:747` | builder |
+| 2 | `tm` | `app/client/ui_starbase.cpp:750` | builder |
 | 2 | `icon` | `app/client/ui_starbase.cpp:795` | builder |
 | 2 | `if` | `app/client/ui_starbase.cpp:853` | builder: holds Client->Get_Ship() |
-| 2 | `leads_to` | `app/client/ui_starbase.cpp:955` | builder: the room door i leads to (the room the avatar came from) |
+| 2 | `info_list` | `app/client/ui_starbase.cpp:938` | builder |
+| 2 | `column` | `app/client/ui_starbase.cpp:939` | builder |
+| 2 | `leads_to` | `app/client/ui_starbase.cpp:956` | builder: the room door i leads to (the room the avatar came from) |
 | 2 | `effect` | `app/client/ui_starbase.cpp:1043` | builder: holds Client->Get_Effect(Unknown220) |
 | 2 | `StarbaseInterface::Install_Control_Keys` | `app/client/ui_starbase.cpp:1304` | builder |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:1453` | builder |
@@ -23665,18 +23665,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tag` | `app/client/ui_starbase.cpp:3251` | builder: the avatar's name tag |
 | 2 | `text` | `app/client/ui_starbase.cpp:3253` | builder: the second name text (+0x10) |
 | 2 | `ship_object` | `app/client/ui_starbase.cpp:3484` | builder: holds Client->Get_Ship() |
-| 2 | `light` | `app/client/ui_starbase.cpp:3529` | builder |
-| 2 | `color` | `app/client/ui_starbase.cpp:3536` | builder |
-| 2 | `fill` | `app/client/ui_starbase.cpp:3538` | builder |
-| 2 | `client` | `app/client/ui_starbase.cpp:3645` | builder |
-| 2 | `client` | `app/client/ui_starbase.cpp:3677` | builder: parameter of Unknown_Env_Maps |
+| 2 | `info_list` | `app/client/ui_starbase.cpp:3518` | builder |
+| 2 | `style` | `app/client/ui_starbase.cpp:3519` | builder; was a |
+| 2 | `room` | `app/client/ui_starbase.cpp:3520` | builder |
+| 2 | `variant` | `app/client/ui_starbase.cpp:3521` | builder; was c: the room model suffix, also used by 0x640D80 |
+| 2 | `light` | `app/client/ui_starbase.cpp:3535` | builder |
+| 2 | `color` | `app/client/ui_starbase.cpp:3542` | builder |
+| 2 | `fill` | `app/client/ui_starbase.cpp:3544` | builder |
+| 2 | `client` | `app/client/ui_starbase.cpp:3651` | builder |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
 | 2 | `group` | `app/client/ui_starbase.cpp:3916` | builder: the set GroupInfo field |
 | 2 | `it` | `app/client/ui_starbase.cpp:3992` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3994` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:4011` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:4013` | builder |
-| 2 | `avatar` | `app/client/ui_starbase.cpp:4055` | builder |
+| 2 | `info_list` | `app/client/ui_starbase.cpp:4036` | builder |
+| 2 | `style` | `app/client/ui_starbase.cpp:4037` | builder |
+| 2 | `avatar` | `app/client/ui_starbase.cpp:4057` | builder |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:4179` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:4183` | builder |
 | 2 | `avatar` | `app/client/ui_starbase.cpp:4185` | builder |
