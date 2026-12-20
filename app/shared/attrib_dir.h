@@ -140,7 +140,7 @@ public:
 	private: float Compute_Value(); public:																// 0x4D6FC0  // NAME 5 thunk probable; was Calculate
 	int Recalculate();																// 0x4D7060  // NAME 2: as AttributeDirectory's
 	void Notify();																		// 0x4D71D0  // NAME 2: what it does
-	int Update_Value();																// inline: Compute_Value, Notify when it changed  // NAME 2: what it does
+
 
 	std::string Name;																	// +0x00  // NAME 2: what it holds
 	AttribModValuesStruct Sums;													// +0x10  // NAME 3 agree qwen+sonnet; was Values: what it holds

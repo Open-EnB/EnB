@@ -23,9 +23,6 @@ private:
 	bool Add_Unit(const MillisecondsClass &portion, int count, const std::string &name, bool plural);  // NAME 2: what it does
 	std::string Unit_String(int count, const std::string &name, bool plural);  // NAME 2: what it does
 
-	// device (D302): inline-layer, holds 0x4FE890 0x4FF940; Format's state reset: an inline layer of its own (0x4FE890 stores Started as an immediate and calls
-	// all four unit conversions out of line only with it)
-	void Start(const MillisecondsClass &time) { Result = ""; RemainingTime = time; Started = false; }  // NAME 2: what it does
 	void Append(const std::string &text) { if (Result.length() == 0) goto first; Result += ", "; Result += text; return; first: Result = text; }  // NAME 2 builder [text 2]: appends formatted unit text to Result (0x4FEF0E temp lifetime + assign/append)
 
 	// one unit's part: its count, and the same span in milliseconds (the converting constructors
