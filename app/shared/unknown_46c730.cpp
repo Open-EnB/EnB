@@ -718,18 +718,12 @@ unsigned char LandClass::Quantize_Normal(const Vector3 &n)  // NAME 5 thunk prob
 static inline void Land_Normalize(Vector3 &v, const Vector3 &s)
 {
 	v = s;
-	float len2 = s.X * s.X + s.Y * s.Y + s.Z * s.Z;
+	float len2 = v.X * v.X + v.Y * v.Y + v.Z * v.Z;	// NAME 2 builder: squared length of the copied normal
 	if (len2 != 0.0f) {
 		float oolen = WWMath::Inv_Sqrt(len2);
-		float x = s.X;
-		v.Set(x * oolen, s.Y * oolen, s.Z * oolen);
+		float x = v.X;	// NAME 2 builder: the X component before normalization
+		v.Set(x * oolen, v.Y * oolen, v.Z * oolen);
 	}
-}
-
-// NAME 2: 0x46F167 stores X from a by-value spacing vector for the terrain normal builder.
-static inline Vector3 Land_Copy_Spacing(const HeightMapClass &field)	// device (D302): inline-helper, holds 0x46F120 (G1 2026-12-13: Vector3(Field->Get_Spacing_Vector_Ref()).X res 0 but 0x46F120 lost, .X by reference res 10)  // NAME 2 builder [field 2]: copies the field's spacing vector by value
-{
-	return field.Get_Spacing_Vector_Ref();
 }
 
 void LandClass::Unknown_46F120(void)
@@ -738,14 +732,16 @@ void LandClass::Unknown_46F120(void)
 	Vector3 n;
 	float sample;
 	for (i = 0; i < 256; i++) {
-		NormalTable[i].Set(LandNormalTable[i][0], LandNormalTable[i][1], LandNormalTable[i][2]);
+		const float *src = LandNormalTable[i];	// NAME 2 builder: three components of the table normal
+		NormalTable[i].Set(src[0], src[1], src[2]);
 	}
 
 	// Per height-field vertex: the normal of the triangles around it (vectors to its neighbours, cross products of neighbour pairs
 	// around it, the client's -1 / +1 neighbours wrap through Get_Height_2's mask), matched against NormalTable and written to NormalIndices.
 	// Only even grid vertices (0 .. Size) are visited: the four corners get all eight triangles, the edge vertices one normal per
 	// half (left / right, top / bottom) and the interior ones one per quadrant, written to the 1 or 2 x 2 bytes beside them.
-	float spacing = Land_Copy_Spacing(*Field).X;
+	// 0x46F167 stores X from the copied spacing vector.
+	float spacing = Vector3(Field->Get_Spacing_Vector_Ref()).X;	// NAME 2 builder: distance between adjacent grid points
 	int size = Field->Get_Size();
 	int index = 0; int x, y;
 	float h00, h10, h20, h01, h, h21, h02, h12, h22;
