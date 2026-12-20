@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5130 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5131 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5945 | 25 |
-| 2 | one namer's description of what it is or does | 15237 | 2933 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15933 | 4083 |
+| 3 | two models agree, and the name follows the conventions | 5944 | 25 |
+| 2 | one namer's description of what it is or does | 15242 | 2932 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15931 | 4083 |
 
 ## For review (score 3 and below)
 
@@ -14544,8 +14544,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `convert` | `app/shared/avatar_desc.h:92` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:109` | untagged neutral name |
 | 1 | `BoolContext` | `app/shared/boolpars.cpp:7` | 0xBE34D8, set only around BoolExpressionClass::Evaluate |
-| 1 | `p` | `app/shared/boolpars.cpp:309` | neutral: parameter of BoolParserClass::Parse_And_Unrolled |
-| 1 | `p` | `app/shared/boolpars.cpp:310` | neutral: parameter of BoolParserClass::Parse_Or_Unrolled |
 | 1 | `callback_manager.h` | `app/shared/callback_manager.h:4` | the .cpp's name (D137) |
 | 1 | `CallbackClass` | `app/shared/callback_manager.h:13` | neutral (D10) |
 | 1 | `CallbackList` | `app/shared/callback_manager.h:33` | neutral (D10) |
@@ -28394,16 +28392,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `BooleanOperatorClass::Evaluate` | `app/shared/boolpars.cpp:230` | builder |
 | 2 | `left` | `app/shared/boolpars.cpp:230` | builder: parameter of BooleanOperatorClass::Evaluate |
 | 2 | `right` | `app/shared/boolpars.cpp:230` | builder: parameter of BooleanOperatorClass::Evaluate |
-| 2 | `Skip_White` | `app/shared/boolpars.cpp:292` | builder: skips blanks (SKIP_WHITE) |
-| 2 | `p` | `app/shared/boolpars.cpp:292` | builder: parameter of Skip_White |
-| 2 | `Is_End` | `app/shared/boolpars.cpp:293` | builder: the end of the text (a newline or the terminator) |
-| 2 | `p` | `app/shared/boolpars.cpp:293` | builder: parameter of Is_End |
-| 2 | `BoolParserClass::Parse_And_Unrolled` | `app/shared/boolpars.cpp:309` | builder |
-| 2 | `left` | `app/shared/boolpars.cpp:309` | builder: parameter of BoolParserClass::Parse_And_Unrolled |
-| 2 | `right` | `app/shared/boolpars.cpp:309` | builder: parameter of BoolParserClass::Parse_And_Unrolled |
-| 2 | `BoolParserClass::Parse_Or_Unrolled` | `app/shared/boolpars.cpp:310` | builder |
-| 2 | `left` | `app/shared/boolpars.cpp:310` | builder: parameter of BoolParserClass::Parse_Or_Unrolled |
-| 2 | `right` | `app/shared/boolpars.cpp:310` | builder: parameter of BoolParserClass::Parse_Or_Unrolled |
+| 2 | `cursor` | `app/shared/boolpars.cpp:308` | builder |
+| 2 | `root` | `app/shared/boolpars.cpp:309` | builder |
+| 2 | `left` | `app/shared/boolpars.cpp:325` | builder |
+| 2 | `has_left` | `app/shared/boolpars.cpp:326` | builder |
+| 2 | `operator_length` | `app/shared/boolpars.cpp:337` | builder |
+| 2 | `is_or` | `app/shared/boolpars.cpp:338` | builder |
+| 2 | `right` | `app/shared/boolpars.cpp:343` | builder |
+| 2 | `has_right` | `app/shared/boolpars.cpp:344` | builder |
+| 2 | `node` | `app/shared/boolpars.cpp:348` | builder |
+| 2 | `left` | `app/shared/boolpars.cpp:357` | builder |
+| 2 | `has_left` | `app/shared/boolpars.cpp:358` | builder |
+| 2 | `operator_length` | `app/shared/boolpars.cpp:369` | builder |
+| 2 | `is_and` | `app/shared/boolpars.cpp:370` | builder |
+| 2 | `right` | `app/shared/boolpars.cpp:375` | builder |
+| 2 | `has_right` | `app/shared/boolpars.cpp:376` | builder |
+| 2 | `node` | `app/shared/boolpars.cpp:380` | builder |
 | 2 | `boolpars.h` | `app/shared/boolpars.h:20` | d24: header name assumed from the client's boolpars.cpp |
 | 2 | `BoolValueStruct` | `app/shared/boolpars.h:29` | describes what it holds |
 | 2 | `?` | `app/shared/boolpars.h:31` | describes what they select |
@@ -28435,7 +28439,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Parse_Factor` | `app/shared/boolpars.h:177` | describes what it does |
 | 2 | `Parse_Function` | `app/shared/boolpars.h:178` | describes what it does |
 | 2 | `Create_Constant` | `app/shared/boolpars.h:182` | describes what it does |
-| 2 | `Parse_Or_Unrolled` | `app/shared/boolpars.h:185` | describes what it does |
 | 2 | `owner` | `app/shared/callback_manager.h:27` | builder: parameter of CallInfo |
 | 2 | `time` | `app/shared/callback_manager.h:27` | builder: parameter of CallInfo |
 | 2 | `callback` | `app/shared/callback_manager.h:27` | builder: parameter of CallInfo |
@@ -36382,7 +36385,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Shirt_Secondary_Offset` | `app/shared/avatar_desc.h:101` | agree qwen+sonnet: its key |
 | 3 | `Get_Pants_Primary_Offset` | `app/shared/avatar_desc.h:102` | agree qwen+sonnet: its key |
 | 3 | `Get_Pants_Secondary_Offset` | `app/shared/avatar_desc.h:103` | agree qwen+sonnet: its key |
-| 3 | `Duplicate_String` | `app/shared/boolpars.cpp:300` | agree qwen+sonnet; was Duplicate_Text: describes what it does (not in the client: inlined into Parse) |
 | 3 | `Get_Bool` | `app/shared/boolpars.h:46` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Int` | `app/shared/boolpars.h:47` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Float` | `app/shared/boolpars.h:48` | agree qwen+sonnet: describes what it does |
@@ -37141,7 +37143,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 441 |
+| assert | 442 |
 | kind not stated (old form) | 205 |
 | rtti | 6 |
 | string | 333 |
