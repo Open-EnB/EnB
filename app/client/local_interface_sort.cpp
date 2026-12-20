@@ -55,9 +55,9 @@ enum { SCENE_ID_INTERFACE = SceneClass::SCENE_ID_LAST + 1 };	// InterfaceSceneCl
 
 
 // 0x6E0E80
-static void Peek_Back(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSortListClass *list) { dest = Create_Peek(list->Set_Current_Back()); }  // NAME 2 builder [dest 2, list 2]
-static void Peek_End(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSortListClass *list, bool front) {  // device (D302): inline-helper, holds 0x6E0E80 0x6B55D0 (written out in its two cases: residue 69; DV5)	// NAME 3 agree qwen+sonnet [front 2, dest 2, list 2]
-	if (front) { dest = Create_Peek(list->Set_Current_Front()); } else { Peek_Back(dest, list); } } LocalInterfaceSort::LocalInterfaceSort(InterfaceMemberClass *ui) : SortList(NULL) {  // NAME 2 builder
+LocalInterfaceSort::LocalInterfaceSort(InterfaceMemberClass *ui) :
+	SortList(NULL)
+{
 	FAIL_IF(!ui) return;
 	ui = ui->Unknown78;
 	FAIL_IF(!ui) return;
@@ -74,10 +74,10 @@ static void Peek_End(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSor
 			Previous = Create_Peek(SortList->Set_Current_Interface(ui));
 			break;
 		case 1:
-			Peek_End(Previous, SortList, true);
+			Change_Current_Position(true);
 			break;
 		case 2:
-			Peek_End(Previous, SortList, false);
+			Change_Current_Position(false);
 			break;
 	}
 }
@@ -89,9 +89,9 @@ LocalInterfaceSort::LocalInterfaceSort(InterfaceStaticSortListClass *sort_list, 
 	SortList(sort_list)
 {
 	FAIL_IF(!SortList) return;
-	if (front) Previous = Create_Peek(SortList->Set_Current_Front());
-	else Previous = Create_Peek(SortList->Set_Current_Back());
+	Change_Current_Position(front);
 }
+
 
 // 0x6E1200
 LocalInterfaceSort::LocalInterfaceSort(InterfaceSceneClass *ui_scene, bool front) :
@@ -101,9 +101,9 @@ LocalInterfaceSort::LocalInterfaceSort(InterfaceSceneClass *ui_scene, bool front
 	SortList = ui_scene->SSL;
 
 	FAIL_IF(!SortList) return;
-	if (front) Previous = Create_Peek(SortList->Set_Current_Front());
-	else Previous = Create_Peek(SortList->Set_Current_Back());
+	Change_Current_Position(front);
 }
+
 
 // 0x6E1390
 LocalInterfaceSort::LocalInterfaceSort(SceneClass *castable_ui_scene, bool front) :
@@ -117,9 +117,9 @@ LocalInterfaceSort::LocalInterfaceSort(SceneClass *castable_ui_scene, bool front
 	SortList = ui_scene->SSL;
 
 	FAIL_IF(!SortList) return;
-	if (front) Previous = Create_Peek(SortList->Set_Current_Front());
-	else Previous = Create_Peek(SortList->Set_Current_Back());
+	Change_Current_Position(front);
 }
+
 
 // 0x6E1560
 LocalInterfaceSort::LocalInterfaceSort(UIViewClass *uiview, bool front) :
@@ -134,9 +134,9 @@ LocalInterfaceSort::LocalInterfaceSort(UIViewClass *uiview, bool front) :
 	SortList = ui_scene->SSL;
 
 	FAIL_IF(!SortList) return;
-	if (front) Previous = Create_Peek(SortList->Set_Current_Front());
-	else Previous = Create_Peek(SortList->Set_Current_Back());
+	Change_Current_Position(front);
 }
+
 
 // 0x6E1730
 LocalInterfaceSort::LocalInterfaceSort(RefCountPtr<RenderObjClass> &robj) :
@@ -166,8 +166,11 @@ LocalInterfaceSort::~LocalInterfaceSort()
 // 0x6E1940 (exact in verify; appfile match says PREFIX: the client's size 0x160 counts the int3 padding to 0x6E1AA0)
 void LocalInterfaceSort::Change_Current_Position(bool front)
 {
-	if (front) Previous = Create_Peek(SortList->Set_Current_Front());
-	else Previous = Create_Peek(SortList->Set_Current_Back());
+	if (front) {
+		Previous = Create_Peek(SortList->Set_Current_Front());
+	} else {
+		Previous = Create_Peek(SortList->Set_Current_Back());
+	}
 }
 
 /*
@@ -177,10 +180,10 @@ void LocalInterfaceSort::Change_Current_Position(bool front)
 **	(0x6E0E80: its top interface's (+0x78) sort mode +0x74 picks the current interface, the front or the back
 **	list), 0x6E1090 ('!SortList' 91), 0x6E1200 ('!ui_scene' 100), 0x6E1390 ('!castable_ui_scene' 113),
 **	0x6E1560 ('!uiview' 130) and over a render object 0x6E1730 ('!scene' 147), the destructor 0x6E18B0 and
-**	0x6E1940-0x6E2280. Rebuilt here: the six constructors and 0x6E18B0 (the windows' scope, 0x541980, is
-**	intrface.cpp's); 0x6E1940-0x6E2280 are not yet. SCENE_ID_INTERFACE is InterfaceSceneClass's scene id
+**	0x6E1940-0x6E2280. Rebuilt here: the six constructors, 0x6E18B0 and Change_Current_Position (0x6E1940).
+**	The windows' scope, 0x541980, is in intrface.cpp. SCENE_ID_INTERFACE is InterfaceSceneClass's scene id
 **	(0x10000, SceneClass::SCENE_ID_LAST + 1), named from the FAIL_IFs' text.
 **
-**	0x6E0E80: the client's case 2 calls RefCountPtr<InterfaceMemberClass>'s assignment out of line (0x6B55D0) where
-**	cases 0 and 1 inline it.
+**	0x6E0E80: with Change_Current_Position inlined in cases 1 and 2, case 2 calls the RefCountPtr assignment
+**	and destructor at 0x6E0FA8 and 0x6E0FB5. Cases 0 and 1 inline both.
 */
