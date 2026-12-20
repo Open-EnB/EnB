@@ -236,25 +236,25 @@ bool ShortcutGadgetsInterface::Delete_Shortcut(int scut)
 	RenderObjGadgetClass *scut_gadg = ShortcutGadgets[scut];
 
 	FAIL_IF(!scut_gadg) return(false);
-	ShortcutGadgets.erase(ShortcutGadgets.begin() + scut);
+	std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin();	// NAME 2 builder: the shortcut to erase
+	std::advance(it, scut);
+	ShortcutGadgets.erase(it);
 	GadgetClass::Destroy(scut_gadg);
 	return(true);
 }
 
-inline void ShortcutGadgetsInterface::Delete_Gadgets()	// device (D302): inline-helper, holds 0x613BA0 0x613D70 0x6157F0 (written out in 0x614730 (still exact): Set_UI / Clear_UI residue 43 / 39, std::copy lost; DV5)
-{
-	int lp = ShortcutGadgets.size();
-	while (lp--) {
-		Delete_Shortcut(lp);
-	}
-}
+
+
 
 // @0x614730
 void ShortcutGadgetsInterface::Delete_Shortcuts()
 {
 	Build(SavedShortcuts);
 	Save(SavedShortcuts);
-	Delete_Gadgets();
+	int lp = ShortcutGadgets.size();	// NAME 2 builder: next index in reverse order
+	while (lp--) {
+		Delete_Shortcut(lp);
+	}
 }
 
 // @0x614840
@@ -450,6 +450,6 @@ void ShortcutGadgetsInterface::Init_Name(ClientClass *client)
 **	Client 0x6136D0-0x6153B0, plus the instances: RefCountPtr's destructor 0x6154F0, the vector's 0x615530 / size 0x615570 / _Destroy
 **	0x615620, the list's destructor 0x6155A0, erase range 0x615640, _Buynode 0x6156C0, erase 0x615700, iterator++ 0x615750, the
 **	vector's _Ucopy 0x615770, _Ufill 0x6157B0, std::copy 0x6157F0, std::_Construct 0x615830 (ShortcutDataStruct) and 0x6159F0 (a pointer).
-**	Delete_Gadgets is an inline layer with no code of its own: without it 0x613BA0 inlines Delete_Shortcut where the client calls it, and
-**	0x613D70 inlines std::copy; a layer around Build / Save instead (Store) gives the same 16 exact, so which one the source had is open.
+**	Set_UI calls Delete_Shortcut at 0x614660. Clear_UI inlines that loop body and calls std::copy at 0x6157F0.
+**	Both inline Delete_Shortcuts, whose own body at 0x614730 also inlines the copy.
 */

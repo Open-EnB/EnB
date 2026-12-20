@@ -128,16 +128,16 @@ SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
 }
 
 static inline int Get_Button_Count(SlotDataInterface *window) { return(window->Buttons.size()); }	// NAME 3 agree qwen+sonnet; was Unknown_Button_Count: what it returns (the layer that leaves size() 0x62F7E0 out of line in 0x62E320)
-static inline void Unknown_Destroy_Buttons(SlotDataInterface *window)	// device (D302): inline-helper, holds 0x62E320 0x62FB00 0x62F7E0	// NAME 1 [window 2]: what it does (inline in 0x62E320; copy 0x62FB00 / _Destroy 0x62F840 out of line under it)
-{
-	int count = Get_Button_Count(window);
-	for (int i = 0; i < count; i++) {
-		window->Unknown64.Remove_Gadget((GadgetClass *)window->Buttons[i]);
-		GadgetClass::Destroy((GadgetClass *)window->Buttons[i]);
-		window->Buttons[i] = NULL;
-	}
-	window->Buttons.clear();
-}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -191,7 +191,7 @@ SlotDataInterface::~SlotDataInterface()
 		delete SlotDrag;
 	}
 	SlotDrag = NULL;
-	Unknown_Destroy_Buttons(this);
+	SlotDataInterface::Remove_Buttons();
 
 
 
@@ -660,13 +660,13 @@ void SlotDataInterface::Set_Buttons_Enabled(bool arg)
 // 0x62EEA0
 void SlotDataInterface::Remove_Buttons()
 {
-	int count = Buttons.size();
+	int count = Get_Button_Count(this);	// NAME 2 builder: number of buttons before removal
 	for (int i = 0; i < count; i++) {
 		Unknown64.Remove_Gadget((GadgetClass *)Buttons[i]);
 		GadgetClass::Destroy((GadgetClass *)Buttons[i]);
 		Buttons[i] = NULL;
 	}
-	Buttons.erase(Buttons.begin(), Buttons.end());
+	Buttons.clear();
 }
 
 
@@ -858,8 +858,8 @@ void SlotDataInterface::Set_Filter(const char *name)
 **	the client's RTTI (MemberCallback<SlotDataClass, SlotDataInterface, ...>), as ui_slot_scut.h's declaration has it.
 **	MessageCount from the pseudocode, the asserts on the client's lines; the functions so marked (D64) are
 **	functional only. 0x62DD20 (a second constructor, over InterfaceMemberClass's (view, unknown)) has no caller found.
-**	2026-11-17 (U1): the destructor 0x62E320 exact: the buttons' loop and clear() in a file-local inline
-**	(Unknown_Destroy_Buttons) with size() through one more layer (Get_Button_Count), and the callback taken off
-**	through SignalMap::Remove (as ui_avatar_cust.cpp's 0x54BAB0): the client's out-of-line size 0x62F7E0, copy 0x62FB00,
-**	_Destroy 0x62F840 and CallbackImpl<SlotDataEventDataChange>'s constructor 0x62FCD0 come with it.
+**	The destructor inlines Remove_Buttons (0x62EEA0, virtual slot +0xBC). The count at 0x62E3BB and the
+**	clear at 0x62E405 / 0x62E416 call size 0x62F7E0, copy 0x62FB00 and _Destroy 0x62F840 respectively.
+**	The standalone Remove_Buttons inlines all three. Both versions reload Buttons[i] for each operation.
+**	SignalMap::Remove keeps the callback constructor at 0x62FCD0 out of line.
 */

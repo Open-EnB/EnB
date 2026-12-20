@@ -134,7 +134,7 @@ public:
 	virtual void Unknown_8C();	// +0x8C (0x69CDE0 calls it when the view's interfaces go)
 	// +0x84 the base's InterfaceMesh (both handlers test +0x7C Active; the starbase view's 0x69C8F0 hands +0x84 to its +0x1F4's 0x441A90)
 
-	RenderObjClass *Unknown_Model() { return(InterfaceMesh->InterfaceMesh); }	// device (D302): inline-layer, holds 0x63BC30 0x63F0D0 0x640F50 (InterfaceMesh->InterfaceMesh at its 11 ui_starbase.cpp sites loses those three, DV1)	// the mesh's model  // NAME 1 neutral: the interface mesh's render object (D10)
+	RenderObjClass *Unknown_Model() { return(InterfaceMesh->InterfaceMesh); }	// Unused. Removing this declaration changes 0x6A1180 in sbaseview.cpp.  // NAME 1 neutral: the interface mesh model (D10)
 	int Room;	// +0xAC (158 moves an avatar only in this room; the constructor's index)  // NAME 2: what the handler compares with the packet's Room
 	StarbaseViewClass *UnknownB0;	// +0xB0 (the starbase view: 0x640D80 reads its +0x1B4's +0x18, 0x640E90 / 0x640EC0 call its +0x70 scene)
 	StarbaseRoomClass *RoomInfo;	// +0xB4 (0x640D80: its bytes +0x0A / +0x0B; the constructor's 0x698730 of the room's key)  // NAME 2: what it holds
