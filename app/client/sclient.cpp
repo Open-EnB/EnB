@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "eff_o.h"
 #include "sclient.h"
+#include "chat_debug.h"
 #include "..\common\connect.h"
 #include "..\packets\pk.h"
 #include "ini.h"
@@ -34,7 +35,6 @@
 #include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
 #include "scriptedmovie.h"						// ScriptedMovieViewClass: view mode 6
 #include "skill_ability_names.h"				// SkillAbilityNamesDatabase: 0x814620, Unload 0x814430
-
 void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'
 #include "inisup.h"								// INISection, before co_player_relationship.h's "class INISection;" (VC6 takes the first key: Section private)
 #include "co_player_relationship.h"				// Unknown_70A7E0 (gutter_color.ini), Unknown_70AD70, Unknown_70BAC0
@@ -1075,8 +1075,8 @@ void SpaceClientClass::Unknown_743440() {
 
 #include "option.h"
 #include "..\packets\pkmove.h"
-static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysRegistry::Register_Key(module, name, id); }	// device (D302): inline-helper x2, holds 0x7436A0 (Unknown_Module, Unknown_Register_Key: each written at its site loses it; the FOV read is camera_manager.h's Get_FOV)	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Register_Key, module, name, id]: neutral (D10)
-// 0x7436A0: exact via Unknown_Module, Unknown_Get_FOV, Get_Avatar_ID, Get_Current_Camera_Mode, named m in case 3, wrapped if/else in case 5/6
+
+
 // 0x7436A0 (Do_Frame: an event no dispatcher took; the module 'sclient' keys, registered on the first call)
 bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 {
@@ -1085,14 +1085,14 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			ChatPanel->Unknown_565F30(2);
 			return(true);
 		}
-		std::string &module = Unknown_Module();
+		static std::string module("sclient");  // NAME 2 builder: the key module registered on first use
 		static bool first = true;
 		if (first) {
 			first = false;
-			Unknown_Register_Key(module, "Screenshot", 0);
-			Unknown_Register_Key(module, "Toggle Auto Level", 1);
-			Unknown_Register_Key(module, "Restore Camera", 2);
-			Unknown_Register_Key(module, "First Person", 3);
+			ControlKeysRegistry::Register_Key(module, "Screenshot", 0);
+			ControlKeysRegistry::Register_Key(module, "Toggle Auto Level", 1);
+			ControlKeysRegistry::Register_Key(module, "Restore Camera", 2);
+			ControlKeysRegistry::Register_Key(module, "First Person", 3);
 			ControlKeysRegistry::Register_Key(module, "Save Camera", 4);
 			ControlKeysRegistry::Register_Key(module, "Next Camera", 5);
 			ControlKeysRegistry::Register_Key(module, "Prev Camera", 6);
@@ -1102,9 +1102,9 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			case -1:
 				break;
 			case 0:
-				Unknown_74D990(CHAT_TYPE_DEBUG, "Taking Screenshot...", 0);
+				Print_Debug(this, "Taking Screenshot...");
 				WW3D::Make_Screen_Shot("ScreenShot", 1.3f, 2);
-				Unknown_74D990(CHAT_TYPE_DEBUG, "*SNAP* Done!", 0);
+				Print_Debug(this, "*SNAP* Done!");
 				return(true);
 			case 1:
 				Connection->Send_Packet(&MovementPacketClass(Get_Avatar_ID(), MOVE_TYPE_AUTOLEVEL_TOGGLE));
@@ -1114,13 +1114,13 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				return(true);
 			case 3:
 				if (!Is_In_Space()) {
-					OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");  // NAME 2 builder
-					if (CurrentCameraMode == 0) {
-						unsigned m = Unknown_75A5D0(); Print(0x17, "Camera set to 3rd person mode %i,", m);
+					OptionBoolClass *option = OptionManagerClass::Get_Instance()->Find_Bool("Bridge_Mode");  // NAME 2 builder
+					if (!CurrentCameraMode) {
+						unsigned m = Unknown_75A5D0(); Print(CHAT_TYPE_DEBUG, "Camera set to 3rd person mode %i,", m);  // NAME 2 builder [m]: the camera mode reported by 0x75A5D0
 						if (option) option->Set_Value(false);
 					} else {
 						Set_Camera_Mode(0);
-						Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode.", 0);
+						Print_Debug(this, "Camera set to 1st person mode.");
 						if (option) option->Set_Value(true);
 					}
 					Select_Self();
@@ -1128,9 +1128,9 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				return(true);
 			case 4:
 				if (Is_In_Space()) {
-					Unknown_74D990(CHAT_TYPE_DEBUG, "Cannot save camera in starbase.", 0);
-				} else if (CurrentCameraMode == 0) {
-					Unknown_74D990(CHAT_TYPE_DEBUG, "Cannot save camera in first person mode.", 0);
+					Print_Debug(this, "Cannot save camera in starbase.");
+				} else if (!CurrentCameraMode) {
+					Print_Debug(this, "Cannot save camera in first person mode.");
 				} else {
 					CameraModeStruct &mode = Get_Current_Camera_Mode();
 					mode.Tilt = CameraManager->Get_Tilt();
@@ -1139,22 +1139,22 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 					mode.ElevationOffset = CameraManager->Get_Elevation_Offset();
 					mode.FOV = CameraManager->Get_FOV();
 					if (Unknown_745490()) {
-						Print(0x17, "Camera Slot %i Saved: H%.2f, T:%.2f, D:%.2f FOV:%.2f EO:%.2f", CurrentCameraMode, mode.Heading, mode.Tilt, mode.Distance, mode.FOV, mode.ElevationOffset);
+						Print(CHAT_TYPE_DEBUG, "Camera Slot %i Saved: H%.2f, T:%.2f, D:%.2f FOV:%.2f EO:%.2f", CurrentCameraMode, mode.Heading, mode.Tilt, mode.Distance, mode.FOV, mode.ElevationOffset);
 						return(true);
 					}
-					Print(0x17, "Failed to save Camera Slot %i!", CurrentCameraMode);
+					Print(CHAT_TYPE_DEBUG, "Failed to save Camera Slot %i!", CurrentCameraMode);
 					return(true);
 				}
 				break;
 			case 5:
 			case 6:
 				if (!Is_In_Space()) {
-					if (CurrentCameraMode == 0) {
+					if (!CurrentCameraMode) {
 						bool &bridge = Unknown28; bridge = !bridge;	// NAME 2 builder [bridge 2]: the bridge flag toggled through a reference: VC6 rereads CurrentCameraMode and Unknown28 at the test as the client (DV7 2026-12-09; was two volatile casts, D302)
-						if (CurrentCameraMode == 0 && Unknown28) {
-							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode with bridge.", 0);
+						if (!CurrentCameraMode && Unknown28) {
+							Print_Debug(this, "Camera set to 1st person mode with bridge.");
 						} else {
-							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode without bridge.", 0);
+							Print_Debug(this, "Camera set to 1st person mode without bridge.");
 						}
 						Select_Self();
 					} else {
@@ -1163,7 +1163,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 							case 6: Unknown_75A5A0(); break;
 						}
 						Select_Self();
-						Print(0x17, "Camera set to 3rd person mode %i", CurrentCameraMode);
+						Print(CHAT_TYPE_DEBUG, "Camera set to 3rd person mode %i", CurrentCameraMode);
 					} return(true); }
 				break;
 			default:
@@ -2692,33 +2692,33 @@ bool SpaceClientClass::Unknown_7472A0(const char *text)
 			if (!Connection->Unknown_30(0, (int *)&value)) return(false);
 			char buffer[256];
 			sprintf(buffer, "Send latency = %u", value);
-			Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
+			Print_Debug(this, buffer);
 			return(true);
 		}
 		if (strcmp(text, "/latency get recv") == 0) {
 			if (!Connection->Unknown_30(1, (int *)&value)) return(false);
 			char buffer[256];
 			sprintf(buffer, "Receive latency = %u", value);
-			Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
+			Print_Debug(this, buffer);
 			return(true);
 		}
 		if (sscanf(text, "/latency set send = %u", &value) == 1) {
 			if (Connection->Unknown_30(2, (int *)&value)) {
-				Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
+				Print_Debug(this, "ok");
 				return(true);
 			}
 			return(false);
 		}
 		if (sscanf(text, "/latency set recv = %u", &value) == 1) {
 			if (Connection->Unknown_30(3, (int *)&value)) {
-				Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
+				Print_Debug(this, "ok");
 				return(true);
 			}
 			return(false);
 		}
 		if (sscanf(text, "/latency set waggle = %u", &value) == 1) {
 			State_Blend_Duration = value;
-			Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
+			Print_Debug(this, "ok");
 			return(true);
 		}
 	}
