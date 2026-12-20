@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5134 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5935 | 25 |
-| 2 | one namer's description of what it is or does | 15231 | 2926 |
+| 2 | one namer's description of what it is or does | 15229 | 2926 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15897 | 4066 |
 
 ## For review (score 3 and below)
@@ -23220,13 +23220,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder: parameter of box |
 | 2 | `gadget` | `app/client/ui_registration.cpp:1012` | builder |
 | 2 | `font` | `app/client/ui_registration.cpp:1862` | builder |
-| 2 | `Selected_Number` | `app/client/ui_registration.cpp:2080` | builder: what it returns: the selected item read as a number (the day and year combos); was Selected_Year |
-| 2 | `box` | `app/client/ui_registration.cpp:2080` | builder: parameter of Selected_Number |
-| 2 | `month` | `app/client/ui_registration.cpp:2084` | builder: the month combo's selected index (0-based, DaysInMonth's) |
-| 2 | `day` | `app/client/ui_registration.cpp:2085` | builder: the day combo's selected index |
-| 2 | `years` | `app/client/ui_registration.cpp:2087` | builder |
-| 2 | `years` | `app/client/ui_registration.cpp:2087` | builder: parameter of years |
-| 2 | `year` | `app/client/ui_registration.cpp:2088` | builder: the selected year (Selected_Number) |
+| 2 | `Selected_Number` | `app/client/ui_registration.cpp:2081` | builder; was Selected_Year |
+| 2 | `box` | `app/client/ui_registration.cpp:2081` | builder: parameter of Selected_Number |
+| 2 | `month` | `app/client/ui_registration.cpp:2085` | builder: the month combo's selected index (0-based, DaysInMonth's) |
+| 2 | `day` | `app/client/ui_registration.cpp:2086` | builder: the day combo's selected index |
+| 2 | `year` | `app/client/ui_registration.cpp:2088` | builder: the selected year |
 | 2 | `days_box` | `app/client/ui_registration.cpp:2092` | builder |
 | 2 | `days_box` | `app/client/ui_registration.cpp:2092` | builder: parameter of days_box |
 | 2 | `for` | `app/client/ui_registration.cpp:2365` | builder |
