@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5134 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5937 | 25 |
-| 2 | one namer's description of what it is or does | 15221 | 2926 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15898 | 4066 |
+| 3 | two models agree, and the name follows the conventions | 5935 | 25 |
+| 2 | one namer's description of what it is or does | 15231 | 2926 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15897 | 4066 |
 
 ## For review (score 3 and below)
 
@@ -12635,7 +12635,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ConnectionManager` | `app/common/connect.h:169` | the client's log string |
 | 1 | `Set_Unknown05` | `app/common/connect.h:185` | untagged neutral name |
 | 1 | `Unknown1C` | `app/common/connect.h:197` | untagged neutral name |
-| 1 | `Open_Log` | `app/common/dbgconn.cpp:17` | neutral: what it does (no client copy: inlined at its one call) |
 | 1 | `Unknown2A` | `app/common/dbgconn.cpp:93` | untagged neutral name |
 | 1 | `Unknown_831E90` | `app/common/distance_calc.cpp:7` | untagged neutral name |
 | 1 | `distance` | `app/common/distance_calc.cpp:10` | neutral (D10) |
@@ -15884,9 +15883,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ExtraBwIn` | `app/wwudp/bandwidthaccounting.cpp:50` | +0x20 |
 | 1 | `ExtraBwOut` | `app/wwudp/bandwidthaccounting.cpp:51` | +0x24 |
 | 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
-| 1 | `Unknown14` | `app/wwudp/cordcon.cpp:154` | untagged neutral name |
-| 1 | `Unknown18` | `app/wwudp/cordcon.cpp:155` | untagged neutral name |
-| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:156` | untagged neutral name |
+| 1 | `Unknown14` | `app/wwudp/cordcon.cpp:153` | untagged neutral name |
+| 1 | `Unknown18` | `app/wwudp/cordcon.cpp:154` | untagged neutral name |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:155` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
 | 1 | `MODE_2` | `app/wwudp/cordcon.h:148` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
 | 1 | `Unknown28` | `app/wwudp/cordcon.h:202` | neutral: only cleared and freed |
@@ -21111,12 +21110,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pip` | `app/client/starmap_pip.cpp:1228` | builder: parameter of Delete_Labels |
 | 2 | `co` | `app/client/starmap_pip.cpp:1248` | builder: the object of the label's id |
 | 2 | `co` | `app/client/starmap_pip.cpp:1248` | builder: parameter of co |
-| 2 | `aux` | `app/client/starmap_pip.cpp:1273` | builder: parameter of Get_Group_Info |
 | 2 | `aux` | `app/client/starmap_pip.cpp:1278` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/starmap_pip.cpp:1280` | builder |
-| 2 | `id` | `app/client/starmap_pip.cpp:1282` | builder: the object's game id, the member slot |
-| 2 | `i` | `app/client/starmap_pip.cpp:1282` | builder: the object's game id, the member slot |
-| 2 | `member` | `app/client/starmap_pip.cpp:1283` | builder: the group member in slot i |
+| 2 | `id` | `app/client/starmap_pip.cpp:1282` | builder: game ID at 0x7C27E2 |
+| 2 | `for` | `app/client/starmap_pip.cpp:1283` | builder: group member index at 0x7C27FE |
 | 2 | `label` | `app/client/starmap_pip.cpp:1305` | builder: the label, its object id, that object |
 | 2 | `label` | `app/client/starmap_pip.cpp:1305` | builder: parameter of label |
 | 2 | `id` | `app/client/starmap_pip.cpp:1305` | builder: parameter of label |
@@ -24468,8 +24465,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Local_IP` | `app/common/connect.h:211` | builder: what it does |
 | 2 | `Is_Local` | `app/common/connect.h:213` | builder: what it does |
 | 2 | `name` | `app/common/connect.h:213` | builder: parameter of Is_Local |
-| 2 | `name` | `app/common/dbgconn.cpp:17` | builder: parameter of Open_Log |
-| 2 | `_stat` | `app/common/dbgconn.cpp:21` | builder: the probed log file's status |
+| 2 | `directory` | `app/common/dbgconn.cpp:27` | builder: directory argument to sprintf |
+| 2 | `path` | `app/common/dbgconn.cpp:29` | builder: path passed to _stat and fopen |
+| 2 | `_stat` | `app/common/dbgconn.cpp:30` | builder: the probed log file's status |
+| 2 | `i` | `app/common/dbgconn.cpp:31` | builder: three-digit file suffix |
 | 2 | `packet` | `app/common/dbgconn.cpp:76` | builder |
 | 2 | `now` | `app/common/dbgconn.cpp:121` | builder |
 | 2 | `len` | `app/common/dbgconn.cpp:122` | builder |
@@ -24753,7 +24752,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GroupAccessType` | `app/common/group_common.h:18` | what its names describe |
 | 2 | `Value_To_String` | `app/common/group_common.h:25` | as strconv_lib's |
 | 2 | `String_To_Value` | `app/common/group_common.h:26` | as strconv_lib's |
-| 2 | `v` | `app/common/guild_defs.cpp:18` | builder: parameter of Is_Valid_Guild_Rank |
+| 2 | `valid` | `app/common/guild_defs.cpp:28` | builder: signed bounds at 0x83D816 and 0x83D81B |
 | 2 | `guild_defs.h` | `app/common/guild_defs.h:17` | d24: header name assumed from the client's guild_defs.cpp |
 | 2 | `Text` | `app/common/guild_strings.cpp:10` | what it holds |
 | 2 | `guild_strings.h` | `app/common/guild_strings.h:16` | d24: header name assumed from the client's guild_strings.cpp |
@@ -30833,9 +30832,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `p` | `app/wwudp/cordchannel.cpp:56` | builder: the node read and its position |
 | 2 | `p` | `app/wwudp/cordchannel.cpp:56` | builder: parameter of p |
 | 2 | `j` | `app/wwudp/cordchannel.cpp:56` | builder: parameter of p |
-| 2 | `Stats_` | `app/wwudp/cordcon.cpp:156` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
-| 2 | `channels` | `app/wwudp/cordcon.cpp:186` | builder: bounds at [edi+4] and [edi+8] |
-| 2 | `for` | `app/wwudp/cordcon.cpp:187` | builder: channel index in ebp, 0x84F7E7 |
+| 2 | `Stats_` | `app/wwudp/cordcon.cpp:155` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
+| 2 | `peer` | `app/wwudp/cordcon.cpp:156` | builder: host address and port at 0x84F747 and 0x84F74E |
+| 2 | `for` | `app/wwudp/cordcon.cpp:185` | builder: channel index in ebp, 0x84F7E7 |
+| 2 | `it` | `app/wwudp/cordcon.cpp:191` | builder: indexed channel at 0x84F7FF |
 | 2 | `start` | `app/wwudp/cordcon.cpp:274` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `part` | `app/wwudp/cordcon.cpp:550` | builder: bytes in this record |
 | 2 | `n` | `app/wwudp/cordcon.cpp:638` | builder: the receive list's count |
@@ -30991,12 +30991,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:319` | close() called |
 | 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:320` | "CLOSE" sent, waiting for its ack |
 | 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:321` | the peer's datagram had CordHeader::FLAG_CLOSING |
-| 2 | `Cord_Put_Short` | `app/wwudp/cordmgr.cpp:32` | builder: what it does |
-| 2 | `p` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
-| 2 | `value` | `app/wwudp/cordmgr.cpp:32` | builder: parameter of Cord_Put_Short |
-| 2 | `Cord_Put_Long` | `app/wwudp/cordmgr.cpp:33` | builder: what it does |
-| 2 | `p` | `app/wwudp/cordmgr.cpp:33` | builder: parameter of Cord_Put_Long |
-| 2 | `value` | `app/wwudp/cordmgr.cpp:33` | builder: parameter of Cord_Put_Long |
 | 2 | `CordMgr` | `app/wwudp/cordmgr.cpp:44` | builder: listening ctor |
 | 2 | `ip` | `app/wwudp/cordmgr.cpp:44` | builder: listening ctor |
 | 2 | `port` | `app/wwudp/cordmgr.cpp:44` | builder: listening ctor |
@@ -31020,15 +31014,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sender` | `app/wwudp/cordmgr.cpp:695` | builder: the sender's address in host order |
 | 2 | `cport` | `app/wwudp/cordmgr.cpp:697` | builder: peer port in host order |
 | 2 | `csession` | `app/wwudp/cordmgr.cpp:699` | builder: the connection's session id |
-| 2 | `con` | `app/wwudp/cordmgr.cpp:770` | builder: timeout connection at 0x858B75 |
-| 2 | `syn1` | `app/wwudp/cordmgr.cpp:782` | builder |
-| 2 | `port` | `app/wwudp/cordmgr.cpp:786` | builder |
-| 2 | `syn2` | `app/wwudp/cordmgr.cpp:791` | builder |
-| 2 | `protocol` | `app/wwudp/cordmgr.cpp:793` | builder |
-| 2 | `encrypted` | `app/wwudp/cordmgr.cpp:800` | builder |
-| 2 | `n` | `app/wwudp/cordmgr.cpp:801` | builder |
+| 2 | `buf` | `app/wwudp/cordmgr.cpp:756` | builder: outgoing packet and encoded key |
+| 2 | `buf` | `app/wwudp/cordmgr.cpp:756` | builder: parameter of buf |
+| 2 | `key` | `app/wwudp/cordmgr.cpp:756` | builder: parameter of buf |
+| 2 | `timeout` | `app/wwudp/cordmgr.cpp:757` | builder: send time and retry and timeout cutoffs |
+| 2 | `now` | `app/wwudp/cordmgr.cpp:757` | builder: parameter of timeout |
+| 2 | `resend` | `app/wwudp/cordmgr.cpp:757` | builder: parameter of timeout |
+| 2 | `timeout` | `app/wwudp/cordmgr.cpp:757` | builder: parameter of timeout |
+| 2 | `con` | `app/wwudp/cordmgr.cpp:767` | builder: timeout connection at 0x858B75 |
+| 2 | `syn1` | `app/wwudp/cordmgr.cpp:777` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:780` | builder: session low word at 0x858C60 |
+| 2 | `port` | `app/wwudp/cordmgr.cpp:782` | builder |
+| 2 | `packet` | `app/wwudp/cordmgr.cpp:783` | builder: count and buffer at 0x858C7F and 0x858C81 |
+| 2 | `syn2` | `app/wwudp/cordmgr.cpp:788` | builder |
+| 2 | `protocol` | `app/wwudp/cordmgr.cpp:790` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:792` | builder: session low word at 0x858CC1 |
+| 2 | `cookie1` | `app/wwudp/cordmgr.cpp:794` | builder: SYN2 cookie at 0x858CD9 |
+| 2 | `cookie2` | `app/wwudp/cordmgr.cpp:796` | builder: SYN2 cookie at 0x858CEB |
+| 2 | `encrypted` | `app/wwudp/cordmgr.cpp:799` | builder |
+| 2 | `n` | `app/wwudp/cordmgr.cpp:800` | builder |
+| 2 | `packet` | `app/wwudp/cordmgr.cpp:803` | builder: count and buffer at 0x858D48 and 0x858D49 |
 | 2 | `ip` | `app/wwudp/cordmgr.cpp:1194` | builder: peer address in host order |
 | 2 | `address` | `app/wwudp/cordmgr.cpp:1197` | builder |
+| 2 | `word` | `app/wwudp/cordmgr.cpp:1295` | builder: manager word loaded at 0x85A2E1 |
+| 2 | `for` | `app/wwudp/cordmgr.cpp:1301` | builder: word index |
 | 2 | `reply` | `app/wwudp/cordmgr.cpp:1316` | builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset) |
 | 2 | `syn1` | `app/wwudp/cordmgr.cpp:1321` | builder |
 | 2 | `hdr` | `app/wwudp/cordmgr.cpp:1341` | builder |
@@ -33315,7 +33324,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LastSize` | `app/client/starmap_data.h:44` | agree qwen+sonnet; was MeshSize: what it holds |
 | 3 | `IsUnknownIcon` | `app/client/starmap_data.h:45` | agree qwen+sonnet; was Unknown38 |
 | 3 | `Create_Mesh` | `app/client/starmap_data.h:48` | agree qwen+sonnet: what it does |
-| 3 | `Get_Group_Info` | `app/client/starmap_pip.cpp:1273` | agree qwen+sonnet; was Find_Group: describes what it does |
 | 3 | `Set_Name` | `app/client/starmap_pip.h:55` | agree qwen+sonnet: what it does |
 | 3 | `Set_Object` | `app/client/starmap_pip.h:56` | agree qwen+sonnet; was Unknown_7C3830: the client's usual name |
 | 3 | `ObjectID` | `app/client/starmap_pip.h:58` | agree qwen+sonnet: what it holds |
@@ -35423,7 +35431,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GROUP_ACCESS_GROUP` | `app/common/group_common.h:20` | agree qwen+sonnet: its string |
 | 3 | `GROUP_ACCESS_RESTRICTED` | `app/common/group_common.h:21` | agree qwen+sonnet: its string |
 | 3 | `GROUP_ACCESS_PUBLIC` | `app/common/group_common.h:22` | agree qwen+sonnet: its string |
-| 3 | `Is_Valid_Guild_Rank` | `app/common/guild_defs.cpp:18` | agree qwen+sonnet: what it does |
 | 3 | `NUM_GUILD_RANKS` | `app/common/guild_defs.h:25` | agree qwen+sonnet: String_To_Value's bound; no client string names it |
 | 3 | `GuildStringStruct` | `app/common/guild_strings.cpp:8` | agree qwen+sonnet: what it holds (no client string names it) |
 | 3 | `Sound` | `app/common/guild_strings.cpp:9` | agree qwen+sonnet: what it holds |
