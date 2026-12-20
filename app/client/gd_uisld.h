@@ -38,6 +38,15 @@ public:
 	virtual int Unknown_AC() { return(Unknown0AC); }	// +0xAC 0x675480
 	virtual int Unknown_B0() { return(Unknown0B0); }	// +0xB0 0x6754A0
 	void Set_Range(int count, int a, int b);		// 0x675CF0 (+0xAC, +0xB0, then slot +0xA4)  // NAME 3 agree qwen+sonnet [count 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_675CF0: neutral
+	// Inferred inline setter. Five UI files compare the count at +0xAC before the same Set_Range call.
+	// Writing out the guard twice exceeds the inline limit for ui_string_list.cpp's Update_Scroll_Bar.
+	// No standalone copy or client name found.
+	void Set_Bottom(int count)	// NAME 2 builder [count 2]: change the scroll limit when it differs (0x5DF475, 0x5E04D5, 0x5E1655, 0x649119, 0x656386)
+	{
+		if (count != Unknown0AC) {
+			Set_Range(count, Unknown0B0, Unknown0B4);
+		}
+	}
 
 	void Initialize(const char *pull, const char *bar, bool horizontal, float extra);	// 0x6755E0 (the constructors': the pull's bone captured, the track's length)  // NAME 3 agree qwen+sonnet [pull 1 neutral, bar 1 neutral, horizontal 1 neutral, extra 1 neutral]; was Unknown_6755E0: as the constructors'
 	void Unknown_675F00(Vector2 point);					// 0x675F00 (the row under a screen point)  // NAME 3 agree qwen+sonnet [point]: neutral
