@@ -6,7 +6,7 @@
 #include "co.h"
 
 #include <math.h>
-
+#include <functional>
 #include "..\dbgmgr\dbgmgr.h"
 
 
@@ -770,15 +770,15 @@ StateNode *ShipNode::Unknown_710260()
 	return(node);
 }
 
-static inline void Set_Target_Speed(ShipState *motion, float speed) { motion->Unknown3C = speed; }	// device (D302): inline-helper, holds 0x710530 0x7102B0 (written out: exact in a trybatch overlay, both lost in the verify (key count); DV5)	// NAME 2 builder [motion 2, speed 2]: what it stores
-// Set_Motion and 0x710530: the target speed through an inlined setter (the client's fst Unknown3C before the flag's byte store);
-// the negated acceleration in a local keeps the client's fchs and the two branches' merged fmul (-a * 10000 folds into one constant)
+
+// The float casts keep the target stores at 0x7102F0 and 0x7105E9 ahead of the flag writes.
+// A negated acceleration local keeps the sign change before the shared multiply.
 void ShipNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
 {
 	ShipState *motion = (ShipState *)Current;	// NAME 2 builder: Current as the ship's state
 	motion->Update(time - (time - motion->Time) % 100);
 	if (speed && acceleration) {
-		Set_Target_Speed(motion, *speed * 100.0f);
+		motion->Unknown3C = (float)(*speed * 100.0f);
 		float diff = motion->Unknown3C - motion->Speed;
 		motion->Unknown40 = true;
 		if (fabs(diff) < 0.0001f) {
@@ -831,7 +831,7 @@ ShipState::ShipState(AdvancedPositionalUpdatePacketClass *packet)
 	Transform = Build_Matrix3D(packet->Orientation);
 	Transform.Set_Translation(packet->Position);
 	Speed = packet->CurrentSpeed * 100.0f;
-	Set_Target_Speed(this, packet->SetSpeed * 100.0f);
+	Unknown3C = (float)(packet->SetSpeed * 100.0f);
 	float diff = Unknown3C - Speed;
 	Unknown40 = true;
 	if (fabs(diff) < 0.0001f) {
@@ -1855,7 +1855,7 @@ SimState *ComponentState::Clone()
 }
 
 
-static inline float Negate_Float(float x) { return(-x); }	// device (D302): inline-helper, holds 0x7140E0	// NAME 2 [x 1]: 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas)
+// At 0x714143 the sign changes immediately after the tractor speed load, before the vector addresses.
 bool ComponentState::Get_Tractor_Pull(Vector3 *result)
 {
 	if (TractorID) {
@@ -1865,7 +1865,7 @@ bool ComponentState::Get_Tractor_Pull(Vector3 *result)
 			if (state) {
 				Matrix3D look;
 				PositionalStateClass *const &s = state; look.Look_At(Transform.Get_Translation(), s->Predict_Position(Time), 0.0f);	// the slot reference: the client's translation stores below the roll push and the Time / vtable loads  // NAME 1 neutral
-				*result = look.Rotate_Vector(Vector3(0.0f, 0.0f, Negate_Float(TractorSpeed)));
+				*result = look.Rotate_Vector(Vector3(0.0f, 0.0f, std::negate<float>()(TractorSpeed)));
 				return(true);
 			}
 		}

@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "Provisional header for unformatted debug chat on channel 23. The shared inline call to 0x74D990 is inferred from VC6 inline budgets in the chat list handler (0x73CC90) and the camera key handler (0x7436A0)."
+}
