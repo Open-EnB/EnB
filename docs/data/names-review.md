@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5131 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5940 | 25 |
-| 2 | one namer's description of what it is or does | 15241 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15903 | 4070 |
+| 2 | one namer's description of what it is or does | 15236 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15899 | 4066 |
 
 ## For review (score 3 and below)
 
@@ -13136,42 +13136,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42B7E0` | `app/input/inpkeys.h:27` | neutral (D10) |
 | 1 | `Unknown_42BAE0` | `app/input/inpkeys.h:28` | neutral (D10) |
 | 1 | `Unknown_42BC90` | `app/input/inpkeys.h:29` | neutral (D10) |
-| 1 | `Unknown_BDA968` | `app/input/input.cpp:8` | neutral: the event queue (a KeyQueueClass), use not named |
-| 1 | `Unknown_BDA96C` | `app/input/input.cpp:9` | untagged neutral name |
-| 1 | `Unknown_BDAA70` | `app/input/input.cpp:10` | neutral: the keyboard handler |
-| 1 | `Unknown_BDAA74` | `app/input/input.cpp:11` | neutral: the mouse handler |
-| 1 | `Unknown_BDAA78` | `app/input/input.cpp:12` | neutral: its class unnamed |
-| 1 | `InputUnknownBDAA78Class` | `app/input/input.cpp:12` | untagged neutral name |
-| 1 | `Unknown_42E390` | `app/input/input.cpp:19` | untagged neutral name |
-| 1 | `unknown1` | `app/input/input.cpp:19` | untagged neutral name |
-| 1 | `Unknown_42E3B0` | `app/input/input.cpp:25` | untagged neutral name |
-| 1 | `New_Key_Queue_Raw` | `app/input/input.cpp:45` | no code of its own (D185 variant: two inline layers keep the element constructor 0x42ED50 out of line) |
-| 1 | `New_Key_Queue` | `app/input/input.cpp:50` | as New_Key_Queue_Raw |
-| 1 | `Unknown_42E4A0` | `app/input/input.cpp:55` | untagged neutral name |
-| 1 | `Unknown_42F940` | `app/input/input.cpp:79` | untagged neutral name |
-| 1 | `Unknown_42E7B0` | `app/input/input.cpp:84` | untagged neutral name |
-| 1 | `Unknown_42E820` | `app/input/input.cpp:101` | neutral (D10) |
-| 1 | `Unknown_04` | `app/input/input.cpp:101` | untagged neutral name |
-| 1 | `Unknown_42E840` | `app/input/input.cpp:102` | neutral (D10) |
-| 1 | `Unknown_08` | `app/input/input.cpp:102` | untagged neutral name |
-| 1 | `Unknown_42E860` | `app/input/input.cpp:103` | neutral (D10) |
-| 1 | `Unknown_42E880` | `app/input/input.cpp:104` | neutral (D10) |
-| 1 | `Unknown_42E8A0` | `app/input/input.cpp:106` | untagged neutral name |
-| 1 | `Unknown04` | `app/input/input.cpp:115` | untagged neutral name |
-| 1 | `Unknown08` | `app/input/input.cpp:115` | untagged neutral name |
-| 1 | `Unknown0C` | `app/input/input.cpp:116` | untagged neutral name |
-| 1 | `Unknown_42EA80` | `app/input/input.cpp:119` | untagged neutral name |
-| 1 | `Unknown_42EB80` | `app/input/input.cpp:146` | untagged neutral name |
-| 1 | `unknown2` | `app/input/input.cpp:178` | neutral: parameter of key |
-| 1 | `Unknown_42EC60` | `app/input/input.cpp:178` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/input/input.cpp:180` | untagged neutral name |
-| 1 | `Unknown_42EC90` | `app/input/input.cpp:183` | untagged neutral name |
-| 1 | `Unknown_42ECC0` | `app/input/input.cpp:191` | untagged neutral name |
-| 1 | `Unknown_42ECF0` | `app/input/input.cpp:199` | untagged neutral name |
-| 1 | `Unknown_42ED20` | `app/input/input.cpp:204` | untagged neutral name |
-| 1 | `Unknown_42ED80` | `app/input/input.cpp:209` | untagged neutral name |
-| 1 | `Unknown_42EDB0` | `app/input/input.cpp:214` | untagged neutral name |
-| 1 | `Unknown_42EE00` | `app/input/input.cpp:289` | untagged neutral name |
+| 1 | `Unknown_BDA968` | `app/input/input.cpp:9` | neutral: the event queue (a KeyQueueClass), use not named |
+| 1 | `Unknown_BDA96C` | `app/input/input.cpp:10` | untagged neutral name |
+| 1 | `Unknown_BDAA70` | `app/input/input.cpp:11` | neutral: the keyboard handler |
+| 1 | `Unknown_BDAA74` | `app/input/input.cpp:12` | neutral: the mouse handler |
+| 1 | `Unknown_BDAA78` | `app/input/input.cpp:13` | neutral: its class unnamed |
+| 1 | `InputUnknownBDAA78Class` | `app/input/input.cpp:13` | untagged neutral name |
+| 1 | `Unknown_42E390` | `app/input/input.cpp:20` | untagged neutral name |
+| 1 | `unknown1` | `app/input/input.cpp:20` | untagged neutral name |
+| 1 | `Unknown_42E3B0` | `app/input/input.cpp:26` | untagged neutral name |
+| 1 | `Unknown_42E4A0` | `app/input/input.cpp:46` | untagged neutral name |
+| 1 | `Unknown_42F940` | `app/input/input.cpp:70` | untagged neutral name |
+| 1 | `Unknown_42EE00` | `app/input/input.cpp:72` | untagged neutral name |
+| 1 | `Unknown_42E7B0` | `app/input/input.cpp:75` | untagged neutral name |
+| 1 | `Unknown_42E820` | `app/input/input.cpp:92` | neutral (D10) |
+| 1 | `Unknown_04` | `app/input/input.cpp:92` | untagged neutral name |
+| 1 | `Unknown_42E840` | `app/input/input.cpp:93` | neutral (D10) |
+| 1 | `Unknown_08` | `app/input/input.cpp:93` | untagged neutral name |
+| 1 | `Unknown_42E860` | `app/input/input.cpp:94` | neutral (D10) |
+| 1 | `Unknown_42E880` | `app/input/input.cpp:95` | neutral (D10) |
+| 1 | `Unknown_42E8A0` | `app/input/input.cpp:97` | untagged neutral name |
+| 1 | `Unknown04` | `app/input/input.cpp:106` | untagged neutral name |
+| 1 | `Unknown08` | `app/input/input.cpp:106` | untagged neutral name |
+| 1 | `Unknown0C` | `app/input/input.cpp:107` | untagged neutral name |
+| 1 | `Unknown_42EA80` | `app/input/input.cpp:110` | untagged neutral name |
+| 1 | `Unknown_42EB80` | `app/input/input.cpp:137` | untagged neutral name |
+| 1 | `unknown2` | `app/input/input.cpp:169` | neutral: parameter of key |
+| 1 | `Unknown_42EC60` | `app/input/input.cpp:169` | untagged neutral name |
+| 1 | `Unknown_0C` | `app/input/input.cpp:171` | untagged neutral name |
+| 1 | `Unknown_42EC90` | `app/input/input.cpp:174` | untagged neutral name |
+| 1 | `Unknown_42ECC0` | `app/input/input.cpp:182` | untagged neutral name |
+| 1 | `Unknown_42ECF0` | `app/input/input.cpp:190` | untagged neutral name |
+| 1 | `Unknown_42ED20` | `app/input/input.cpp:195` | untagged neutral name |
+| 1 | `Unknown_42ED80` | `app/input/input.cpp:200` | untagged neutral name |
+| 1 | `Unknown_42EDB0` | `app/input/input.cpp:205` | untagged neutral name |
 | 1 | `Unknown_42EE90` | `app/input/input.cpp:303` | untagged neutral name |
 | 1 | `INPUT_KEY_COUNT` | `app/input/input.h:25` | neutral (D10): the key tables' size (input.cpp, w32kbd.cpp) |
 | 1 | `KeyboardHandlerClass` | `app/input/input.h:29` | neutral: parameter of KeyboardHandlerClass |
@@ -15344,8 +15342,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_45DFC0` | `app/shared/rs_proj_sup.h:46` | untagged neutral name |
 | 1 | `rinfo` | `app/shared/rs_proj_sup.h:47` | the Render argument |
 | 1 | `Unknown_45E030` | `app/shared/rs_proj_sup.h:47` | untagged neutral name |
-| 1 | `Unknown_Duration` | `app/shared/rs_robj.cpp:29` | neutral (D10) |
-| 1 | `state` | `app/shared/rs_robj.cpp:29` | neutral (D10) |
 | 1 | `Unknown_45E550` | `app/shared/rs_robj.cpp:32` | neutral (D10) |
 | 1 | `robj` | `app/shared/rs_robj.cpp:32` | neutral (D10) |
 | 1 | `Unknown_1C4` | `app/shared/rs_robj.cpp:95` | untagged neutral name |
@@ -15756,9 +15752,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `s` | `app/shared/unknown_46c730.cpp:695` | neutral |
 | 1 | `for` | `app/shared/unknown_46c730.cpp:697` | neutral |
 | 1 | `n` | `app/shared/unknown_46c730.cpp:704` | neutral: parameter of LandClass::Quantize_Normal |
-| 1 | `i` | `app/shared/unknown_46c730.cpp:1279` | neutral |
-| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1334` | untagged neutral name |
-| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1336` | untagged neutral name |
+| 1 | `i` | `app/shared/unknown_46c730.cpp:1275` | neutral |
+| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1330` | untagged neutral name |
+| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1332` | untagged neutral name |
 | 1 | `?` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:52` | neutral: unknown; draws triangles of the land under a projector (its vector by value) |
 | 1 | `x` | `app/shared/unknown_474530.cpp:146` | neutral: parameter of LandPatchClass::Init |
@@ -25464,7 +25460,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Stacks` | `app/input/inpdsp.h:64` | what it holds |
 | 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:8` | what it holds |
 | 2 | `inpkeys.h` | `app/input/inpkeys.h:19` | provisional: the object has no __FILE__ (it sits between inpdsp.cpp and input.cpp) |
-| 2 | `Main_Window` | `app/input/input.cpp:13` | builder: the window Init was given |
+| 2 | `Main_Window` | `app/input/input.cpp:14` | builder: the window Init was given |
 | 2 | `Queue` | `app/input/input.h:39` | what it holds |
 | 2 | `Queue` | `app/input/input.h:67` | what it holds |
 | 2 | `Get_Pixel_Pos` | `app/input/input.h:77` | builder: 0x42F0D0 |
@@ -28732,12 +28728,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `graphics_settings.h` | `app/shared/graphics_settings.h:18` | builder: the client's header path |
 | 2 | `value` | `app/shared/heightfield.cpp:171` | builder |
 | 2 | `value` | `app/shared/heightfield.cpp:180` | builder |
-| 2 | `Corner_Height` | `app/shared/heightfield.cpp:201` | builder: what it returns |
-| 2 | `map` | `app/shared/heightfield.cpp:201` | builder: parameter of Corner_Height |
-| 2 | `i` | `app/shared/heightfield.cpp:201` | builder: parameter of Corner_Height |
-| 2 | `j` | `app/shared/heightfield.cpp:201` | builder: parameter of Corner_Height |
-| 2 | `One_Minus` | `app/shared/heightfield.cpp:202` | builder: what it returns (case 2's cell fractions) |
-| 2 | `fraction` | `app/shared/heightfield.cpp:202` | builder: parameter of One_Minus |
 | 2 | `fx` | `app/shared/heightfield.cpp:205` | builder: the grid x |
 | 2 | `fy` | `app/shared/heightfield.cpp:206` | builder: the grid y |
 | 2 | `h10` | `app/shared/heightfield.cpp:213` | builder: the height at (i + 1, j) |
@@ -30526,58 +30516,59 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `one_over_two_pi` | `app/shared/unknown_46c730.cpp:693` | builder |
 | 2 | `angle` | `app/shared/unknown_46c730.cpp:694` | builder |
 | 2 | `area` | `app/shared/unknown_46c730.cpp:696` | builder |
-| 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:729` | 0x46F167 stores X from a by-value spacing vector for the terrain normal builder. |
-| 2 | `Land_Copy_Spacing` | `app/shared/unknown_46c730.cpp:730` | builder: copies the field's spacing vector by value |
-| 2 | `field` | `app/shared/unknown_46c730.cpp:730` | builder: parameter of Land_Copy_Spacing |
-| 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:947` | builder |
-| 2 | `Corner_Horizon_Scale` | `app/shared/unknown_46c730.cpp:956` | builder |
-| 2 | `scale` | `app/shared/unknown_46c730.cpp:958` | builder |
-| 2 | `Edge_Horizon_Scale` | `app/shared/unknown_46c730.cpp:962` | builder |
-| 2 | `scale` | `app/shared/unknown_46c730.cpp:964` | builder |
-| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:973` | builder |
-| 2 | `size` | `app/shared/unknown_46c730.cpp:984` | builder |
-| 2 | `last` | `app/shared/unknown_46c730.cpp:985` | builder |
-| 2 | `mask` | `app/shared/unknown_46c730.cpp:986` | builder |
-| 2 | `last_row` | `app/shared/unknown_46c730.cpp:987` | builder |
-| 2 | `log_size` | `app/shared/unknown_46c730.cpp:988` | builder |
-| 2 | `wrapped_row` | `app/shared/unknown_46c730.cpp:989` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1009` | builder |
-| 2 | `top_end` | `app/shared/unknown_46c730.cpp:1030` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1037` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1069` | builder |
-| 2 | `row_end` | `app/shared/unknown_46c730.cpp:1087` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1100` | builder |
-| 2 | `middle_end` | `app/shared/unknown_46c730.cpp:1118` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1120` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1146` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1182` | builder |
-| 2 | `bottom_end` | `app/shared/unknown_46c730.cpp:1202` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1209` | builder |
-| 2 | `angle` | `app/shared/unknown_46c730.cpp:1241` | builder |
-| 2 | `scales` | `app/shared/unknown_46c730.cpp:1264` | builder |
-| 2 | `n` | `app/shared/unknown_46c730.cpp:1265` | builder |
-| 2 | `nx` | `app/shared/unknown_46c730.cpp:1266` | builder |
-| 2 | `dirs` | `app/shared/unknown_46c730.cpp:1269` | builder |
-| 2 | `direction` | `app/shared/unknown_46c730.cpp:1281` | builder |
-| 2 | `cross` | `app/shared/unknown_46c730.cpp:1282` | builder |
-| 2 | `vertical` | `app/shared/unknown_46c730.cpp:1283` | builder |
-| 2 | `dir` | `app/shared/unknown_46c730.cpp:1284` | builder |
-| 2 | `rise` | `app/shared/unknown_46c730.cpp:1288` | builder |
-| 2 | `run` | `app/shared/unknown_46c730.cpp:1289` | builder |
-| 2 | `slope` | `app/shared/unknown_46c730.cpp:1290` | builder |
-| 2 | `code` | `app/shared/unknown_46c730.cpp:1291` | builder |
-| 2 | `sum` | `app/shared/unknown_46c730.cpp:1296` | builder |
-| 2 | `horizon` | `app/shared/unknown_46c730.cpp:1298` | builder |
-| 2 | `sky` | `app/shared/unknown_46c730.cpp:1301` | builder |
-| 2 | `r` | `app/shared/unknown_46c730.cpp:1305` | builder |
-| 2 | `g` | `app/shared/unknown_46c730.cpp:1306` | builder |
-| 2 | `b` | `app/shared/unknown_46c730.cpp:1307` | builder |
-| 2 | `clamped_r` | `app/shared/unknown_46c730.cpp:1309` | builder |
-| 2 | `clamped_g` | `app/shared/unknown_46c730.cpp:1310` | builder |
-| 2 | `clamped_b` | `app/shared/unknown_46c730.cpp:1311` | builder |
-| 2 | `packed_r` | `app/shared/unknown_46c730.cpp:1312` | builder |
-| 2 | `packed_g` | `app/shared/unknown_46c730.cpp:1313` | builder |
-| 2 | `packed_b` | `app/shared/unknown_46c730.cpp:1314` | builder |
+| 2 | `len2` | `app/shared/unknown_46c730.cpp:721` | builder: squared length of the copied normal |
+| 2 | `x` | `app/shared/unknown_46c730.cpp:724` | builder: the X component before normalization |
+| 2 | `src` | `app/shared/unknown_46c730.cpp:735` | builder: three components of the table normal |
+| 2 | `spacing` | `app/shared/unknown_46c730.cpp:744` | builder: distance between adjacent grid points |
+| 2 | `OneOver255` | `app/shared/unknown_46c730.cpp:943` | builder |
+| 2 | `Corner_Horizon_Scale` | `app/shared/unknown_46c730.cpp:952` | builder |
+| 2 | `scale` | `app/shared/unknown_46c730.cpp:954` | builder |
+| 2 | `Edge_Horizon_Scale` | `app/shared/unknown_46c730.cpp:958` | builder |
+| 2 | `scale` | `app/shared/unknown_46c730.cpp:960` | builder |
+| 2 | `HORIZON_SCALE_1` | `app/shared/unknown_46c730.cpp:969` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:980` | builder |
+| 2 | `last` | `app/shared/unknown_46c730.cpp:981` | builder |
+| 2 | `mask` | `app/shared/unknown_46c730.cpp:982` | builder |
+| 2 | `last_row` | `app/shared/unknown_46c730.cpp:983` | builder |
+| 2 | `log_size` | `app/shared/unknown_46c730.cpp:984` | builder |
+| 2 | `wrapped_row` | `app/shared/unknown_46c730.cpp:985` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1005` | builder |
+| 2 | `top_end` | `app/shared/unknown_46c730.cpp:1026` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1033` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1065` | builder |
+| 2 | `row_end` | `app/shared/unknown_46c730.cpp:1083` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1096` | builder |
+| 2 | `middle_end` | `app/shared/unknown_46c730.cpp:1114` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1116` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1142` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1178` | builder |
+| 2 | `bottom_end` | `app/shared/unknown_46c730.cpp:1198` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1205` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:1237` | builder |
+| 2 | `scales` | `app/shared/unknown_46c730.cpp:1260` | builder |
+| 2 | `n` | `app/shared/unknown_46c730.cpp:1261` | builder |
+| 2 | `nx` | `app/shared/unknown_46c730.cpp:1262` | builder |
+| 2 | `dirs` | `app/shared/unknown_46c730.cpp:1265` | builder |
+| 2 | `direction` | `app/shared/unknown_46c730.cpp:1277` | builder |
+| 2 | `cross` | `app/shared/unknown_46c730.cpp:1278` | builder |
+| 2 | `vertical` | `app/shared/unknown_46c730.cpp:1279` | builder |
+| 2 | `dir` | `app/shared/unknown_46c730.cpp:1280` | builder |
+| 2 | `rise` | `app/shared/unknown_46c730.cpp:1284` | builder |
+| 2 | `run` | `app/shared/unknown_46c730.cpp:1285` | builder |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:1286` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:1287` | builder |
+| 2 | `sum` | `app/shared/unknown_46c730.cpp:1292` | builder |
+| 2 | `horizon` | `app/shared/unknown_46c730.cpp:1294` | builder |
+| 2 | `sky` | `app/shared/unknown_46c730.cpp:1297` | builder |
+| 2 | `r` | `app/shared/unknown_46c730.cpp:1301` | builder |
+| 2 | `g` | `app/shared/unknown_46c730.cpp:1302` | builder |
+| 2 | `b` | `app/shared/unknown_46c730.cpp:1303` | builder |
+| 2 | `clamped_r` | `app/shared/unknown_46c730.cpp:1305` | builder |
+| 2 | `clamped_g` | `app/shared/unknown_46c730.cpp:1306` | builder |
+| 2 | `clamped_b` | `app/shared/unknown_46c730.cpp:1307` | builder |
+| 2 | `packed_r` | `app/shared/unknown_46c730.cpp:1308` | builder |
+| 2 | `packed_g` | `app/shared/unknown_46c730.cpp:1309` | builder |
+| 2 | `packed_b` | `app/shared/unknown_46c730.cpp:1310` | builder |
 | 2 | `verts` | `app/shared/unknown_474530.cpp:52` | builder: parameter of Unknown_477E20 |
 | 2 | `vertex_count` | `app/shared/unknown_474530.cpp:54` | builder: vertices drawn (at most 30000) |
 | 2 | `polygon_count` | `app/shared/unknown_474530.cpp:55` | builder: triangles drawn |
@@ -35664,7 +35655,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Is_Ctrl` | `app/input/inpdsp.h:80` | agree qwen+sonnet; was Is_09: neutral (D10) |
 | 3 | `KeyNameToCodeMap` | `app/input/inpkeys.cpp:6` | agree qwen+sonnet; was NameToKey: what it holds |
 | 3 | `KeyCodeToNameMap` | `app/input/inpkeys.cpp:7` | agree qwen+sonnet; was KeyToName: what it holds |
-| 3 | `key` | `app/input/input.cpp:178` | agree qwen+sonnet: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1 |
+| 3 | `key` | `app/input/input.cpp:169` | agree qwen+sonnet: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1 |
 | 3 | `NullKeyboardHandlerClass` | `app/input/input.h:43` | agree qwen+sonnet; was InputUnknownAE7160Class: neutral (D10) |
 | 3 | `NullMouseHandlerClass` | `app/input/input.h:71` | agree qwen+sonnet; was InputUnknownAE7134Class: neutral (D10) |
 | 3 | `Peek` | `app/input/input.h:92` | agree qwen+sonnet: what it does |
