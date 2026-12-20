@@ -22,13 +22,21 @@ int Build_Pixel(DSurface *surface, int red, int green, int blue)
 {
 	int pixel = 0;
 	if (surface->Bytes_Per_Pixel() == 4 || surface->Bytes_Per_Pixel() == 3) {
-		pixel = (((red << 8) | green) << 8) | blue;
+		pixel = (red << 8) | green;
+		pixel = (pixel << 8) | blue;
 	} else if (surface->Bytes_Per_Pixel() == 2) {
-		pixel = ((green >> surface->ThisGreenLeft) << surface->ThisGreenRight) | ((blue >> surface->ThisBlueLeft) << surface->ThisBlueRight) | ((red >> surface->ThisRedLeft) << surface->ThisRedRight);
+		int r = red, g = green, b = blue;  // NAME 2 [r, g, b]: the surface's three color channels
+		r >>= surface->ThisRedLeft;
+		g >>= surface->ThisGreenLeft;
+		b >>= surface->ThisBlueLeft;
+		r <<= surface->ThisRedRight;
+		g <<= surface->ThisGreenRight;
+		b <<= surface->ThisBlueRight;
+		pixel = r | g | b;
 	}
 	return(pixel);
 }
-static inline void Build_Colors(HtmlGifImageClass *image) { for (int i = 0; i < 256; i++) image->Colors[i] = Build_Pixel(image->Surf, image->Palette[i * 3], image->Palette[i * 3 + 1], image->Palette[i * 3 + 2]); } // device (D302): inline-helper, holds 0x76D4A0 (written out: residue 73; DV5)	// NAME 2 [Build_Colors, image, i]: palette conversion loop; reload the current surface for each pixel
+
 HtmlGifImageClass::HtmlGifImageClass(char *name, int bits) : ImageLoader(name, bits)  // NAME 3 agree qwen+sonnet [name 2, bits 2]
 {
 }
@@ -71,9 +79,9 @@ int HtmlGifImageClass::Set_Data(char *data, int length)
 						return(-1);
 					Palette[i] = (unsigned char)c;
 				}
-				Build_Colors(this);
-
-
+				for (i = 0; i < 256; i++) {
+					Colors[i] = Build_Pixel(Surf, Palette[i * 3], Palette[i * 3 + 1], Palette[i * 3 + 2]);
+				}
 				while (true) {
 					if (Position >= DataLength) goto block_error;
 					c = (unsigned char)Data[Position++];
@@ -139,14 +147,6 @@ int HtmlGifImageClass::Set_Data(char *data, int length)
 	}
 	return(-1);
 }
-
-
-
-
-
-
-
-
 
 
 

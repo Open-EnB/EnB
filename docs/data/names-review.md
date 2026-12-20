@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5131 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5940 | 25 |
-| 2 | one namer's description of what it is or does | 15239 | 2929 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15912 | 4078 |
+| 2 | one namer's description of what it is or does | 15241 | 2928 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15903 | 4070 |
 
 ## For review (score 3 and below)
 
@@ -779,6 +779,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown4A0` | `app/client/charview.h:189` | untagged neutral name |
 | 1 | `Unknown4B0` | `app/client/charview.h:190` | untagged neutral name |
 | 1 | `Unknown4C8` | `app/client/charview.h:191` | untagged neutral name |
+| 1 | `Unknown_74D990` | `app/client/chat_debug.h:15` | untagged neutral name |
 | 1 | `unknown` | `app/client/chat_window.cpp:7` | untagged neutral name |
 | 1 | `Unknown90` | `app/client/chat_window.cpp:12` | untagged neutral name |
 | 1 | `Unknown94` | `app/client/chat_window.cpp:13` | untagged neutral name |
@@ -1385,14 +1386,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ControlKeyValueStruct` | `app/client/control_keys_manager.h:77` | neutral (D10): the 4-byte key value 0x5CB000's options screen copies |
 | 1 | `KeyMappingStruct` | `app/client/control_keys_manager.h:89` | neutral (D10): one key definition's mapping (0xC bytes): its DefPtr and keys |
 | 1 | `KeyIdStruct` | `app/client/control_keys_manager.h:97` | neutral (D10): the value of _KeyIds (0x14 bytes) |
-| 1 | `Unknown_BE7D58` | `app/client/cpacket.cpp:74` | neutral (D10). rs_track.cpp's render object (Class_ID 0x10001): the render states the packets switch |
-| 1 | `Unknown_B95308` | `app/client/cpacket.cpp:81` | neutral (D10)  // placement provisional (D137): a file static after the tables, no header of cpacket's alone |
-| 1 | `Unknown_B9530C` | `app/client/cpacket.cpp:82` | neutral (D10) |
+| 1 | `Unknown_BE7D58` | `app/client/cpacket.cpp:76` | neutral (D10). rs_track.cpp's render object (Class_ID 0x10001): the render states the packets switch |
+| 1 | `Unknown_B95308` | `app/client/cpacket.cpp:83` | neutral (D10)  // placement provisional (D137): a file static after the tables, no header of cpacket's alone |
+| 1 | `Unknown_B9530C` | `app/client/cpacket.cpp:84` | neutral (D10) |
 | 1 | `Unknown_743290` | `app/client/cpacket.cpp:134` | untagged neutral name |
 | 1 | `Unknown_745160` | `app/client/cpacket.cpp:144` | untagged neutral name |
-| 1 | `Unknown_Set_Colorization` | `app/client/cpacket.cpp:164` | sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one) |
-| 1 | `object` | `app/client/cpacket.cpp:164` | sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one) |
-| 1 | `regions` | `app/client/cpacket.cpp:164` | sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one) |
 | 1 | `Unknown_6F5140` | `app/client/cpacket.cpp:221` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/cpacket.cpp:230` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/cpacket.cpp:234` | untagged neutral name |
@@ -1405,10 +1403,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10D0` | `app/client/cpacket.cpp:382` | untagged neutral name |
 | 1 | `Unknown10CC` | `app/client/cpacket.cpp:382` | untagged neutral name |
 | 1 | `Unknown_728180` | `app/client/cpacket.cpp:384` | untagged neutral name |
-| 1 | `Positional_State` | `app/client/cpacket.cpp:402` | neutral: (D10) a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads	// device (D302): inline-helper, holds 0x734130 (DV2 2026-12-09: without both layers res 5, one fewer Is_Valid_Float call out of line in the FAIL_IF chain; either one alone the same; != NULL tests and a nested test do not stand for it; the client's asserts read ->PositionalState directly, no accessor to try) |
-| 1 | `Unknown_717290` | `app/client/cpacket.cpp:425` | untagged neutral name |
-| 1 | `Unknown_717400` | `app/client/cpacket.cpp:473` | untagged neutral name |
-| 1 | `Unknown_716220` | `app/client/cpacket.cpp:488` | untagged neutral name |
+| 1 | `Unknown_717290` | `app/client/cpacket.cpp:428` | untagged neutral name |
+| 1 | `Unknown_717400` | `app/client/cpacket.cpp:479` | untagged neutral name |
+| 1 | `Unknown_716220` | `app/client/cpacket.cpp:494` | untagged neutral name |
 | 1 | `Unknown_718080` | `app/client/cpacket.cpp:590` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/cpacket.cpp:614` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/cpacket.cpp:625` | untagged neutral name |
@@ -2010,7 +2007,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/extrap.cpp:288` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/extrap.cpp:289` | untagged neutral name |
 | 1 | `Unknown_710260` | `app/client/extrap.cpp:766` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/extrap.cpp:773` | untagged neutral name |
+| 1 | `Unknown3C` | `app/client/extrap.cpp:781` | untagged neutral name |
 | 1 | `Unknown40` | `app/client/extrap.cpp:783` | untagged neutral name |
 | 1 | `Unknown44` | `app/client/extrap.cpp:785` | untagged neutral name |
 | 1 | `Unknown50` | `app/client/extrap.cpp:794` | untagged neutral name |
@@ -2040,7 +2037,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_712170` | `app/client/extrap.cpp:1292` | untagged neutral name |
 | 1 | `Unknown_7132F0` | `app/client/extrap.cpp:1556` | untagged neutral name |
 | 1 | `unknown` | `app/client/extrap.cpp:1668` | untagged neutral name |
-| 1 | `x` | `app/client/extrap.cpp:1858` | neutral: parameter of Negate_Float |
 | 1 | `s` | `app/client/extrap.cpp:1867` | neutral |
 | 1 | `Unknown18` | `app/client/extrap.cpp:1911` | untagged neutral name |
 | 1 | `packet` | `app/client/extrap.h:55` | neutral: parameter of LinearNode |
@@ -4955,11 +4951,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_743290` | `app/client/sclient.cpp:932` | untagged neutral name |
 | 1 | `Unknown_743440` | `app/client/sclient.cpp:1064` | untagged neutral name |
 | 1 | `if` | `app/client/sclient.cpp:1067` | neutral: the loop's counter |
-| 1 | `Unknown_Module` | `app/client/sclient.cpp:1078` | neutral (D10) |
-| 1 | `Unknown_Register_Key` | `app/client/sclient.cpp:1078` | neutral (D10) |
-| 1 | `module` | `app/client/sclient.cpp:1078` | neutral (D10) |
-| 1 | `name` | `app/client/sclient.cpp:1078` | neutral (D10) |
-| 1 | `id` | `app/client/sclient.cpp:1078` | neutral (D10) |
 | 1 | `Unknown_565F30` | `app/client/sclient.cpp:1085` | untagged neutral name |
 | 1 | `Unknown_745490` | `app/client/sclient.cpp:1141` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/sclient.cpp:1153` | untagged neutral name |
@@ -16682,6 +16673,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NarratorRObj` | `app/client/charview.h:163` | builder: the assert's |
 | 2 | `Mode` | `app/client/charview.h:169` | the FAIL_IF's |
 | 2 | `ViewRObjs` | `app/client/charview.h:172` | builder: the assert's |
+| 2 | `chat_debug.h` | `app/client/chat_debug.h:3` | builder: debug text on chat channel 23 |
+| 2 | `Print_Debug` | `app/client/chat_debug.h:13` | builder: the unformatted debug lines |
+| 2 | `client` | `app/client/chat_debug.h:13` | builder: parameter of Print_Debug |
+| 2 | `text` | `app/client/chat_debug.h:13` | builder: parameter of Print_Debug |
 | 2 | `for` | `app/client/chat_window.cpp:39` | builder |
 | 2 | `font_ptr` | `app/client/chat_window.cpp:40` | builder |
 | 2 | `line_ptr` | `app/client/chat_window.cpp:195` | builder |
@@ -17213,7 +17208,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/control_keys_manager.h:180` | builder: parameter of Get_Key_Id |
 | 2 | `Register_Key` | `app/client/control_keys_manager.h:181` | builder: describes what it does |
 | 2 | `module_name` | `app/client/control_keys_manager.h:181` | builder: parameter of Register_Key |
-| 2 | `cpacket.cpp` | `app/client/cpacket.cpp:76` | the class id the handlers test |
+| 2 | `cpacket.cpp` | `app/client/cpacket.cpp:78` | the class id the handlers test |
 | 2 | `instance` | `app/client/cpacket.cpp:130` | builder: parameter of LogoffConfirmationPacketClass::Process_Packet |
 | 2 | `sclient` | `app/client/cpacket.cpp:133` | builder: client cast |
 | 2 | `avg` | `app/client/cpacket.cpp:372` | builder: parameter of Lag_Add |
@@ -17221,20 +17216,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `window` | `app/client/cpacket.cpp:372` | builder: parameter of Lag_Add |
 | 2 | `delta` | `app/client/cpacket.cpp:372` | builder: parameter of Lag_Add |
 | 2 | `state` | `app/client/cpacket.cpp:394` | builder |
-| 2 | `state` | `app/client/cpacket.cpp:402` | builder: parameter of Positional_State |
-| 2 | `time_request_clock` | `app/client/cpacket.cpp:419` | builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests |
-| 2 | `motion` | `app/client/cpacket.cpp:425` | builder: the object's avatar state |
-| 2 | `state` | `app/client/cpacket.cpp:427` | builder: the state under a client-side one |
-| 2 | `ship` | `app/client/cpacket.cpp:440` | builder: the object's ship state |
-| 2 | `state` | `app/client/cpacket.cpp:442` | builder: the state under a client-side one |
-| 2 | `FormationPositionalUpdatePacketClass::Process_Packet` | `app/client/cpacket.cpp:460` | builder: the other packets' slot |
-| 2 | `instance` | `app/client/cpacket.cpp:460` | builder: parameter of FormationPositionalUpdatePacketClass::Process_Packet |
-| 2 | `sclient` | `app/client/cpacket.cpp:462` | builder |
-| 2 | `object` | `app/client/cpacket.cpp:463` | builder |
-| 2 | `id` | `app/client/cpacket.cpp:465` | builder |
-| 2 | `time_request_clock` | `app/client/cpacket.cpp:467` | builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests |
-| 2 | `state` | `app/client/cpacket.cpp:475` | builder: the state under a client-side one |
-| 2 | `state` | `app/client/cpacket.cpp:490` | builder: the state under a client-side one |
+| 2 | `id` | `app/client/cpacket.cpp:419` | builder |
+| 2 | `time_request_clock` | `app/client/cpacket.cpp:421` | builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests |
+| 2 | `motion` | `app/client/cpacket.cpp:427` | builder: the object's avatar state |
+| 2 | `state` | `app/client/cpacket.cpp:432` | builder: the state under a client-side one |
+| 2 | `ship` | `app/client/cpacket.cpp:446` | builder: the object's ship state |
+| 2 | `state` | `app/client/cpacket.cpp:448` | builder: the state under a client-side one |
+| 2 | `FormationPositionalUpdatePacketClass::Process_Packet` | `app/client/cpacket.cpp:466` | builder: the other packets' slot |
+| 2 | `instance` | `app/client/cpacket.cpp:466` | builder: parameter of FormationPositionalUpdatePacketClass::Process_Packet |
+| 2 | `sclient` | `app/client/cpacket.cpp:468` | builder |
+| 2 | `object` | `app/client/cpacket.cpp:469` | builder |
+| 2 | `id` | `app/client/cpacket.cpp:471` | builder |
+| 2 | `time_request_clock` | `app/client/cpacket.cpp:473` | builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests |
+| 2 | `state` | `app/client/cpacket.cpp:481` | builder: the state under a client-side one |
+| 2 | `state` | `app/client/cpacket.cpp:496` | builder: the state under a client-side one |
 | 2 | `position` | `app/client/cpacket.cpp:718` | builder |
 | 2 | `instance` | `app/client/cpacket.cpp:866` | builder: parameter of NameDecalPacketClass::Process_Packet |
 | 2 | `sclient` | `app/client/cpacket.cpp:869` | builder |
@@ -17307,12 +17302,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pos` | `app/client/cpacket.cpp:2424` | builder |
 | 2 | `Is_Chat_Event_Flag_Set` | `app/client/cpacket.cpp:2484` | builder: the +0x10 flag passed to the chat panel |
 | 2 | `event` | `app/client/cpacket.cpp:2484` | builder: parameter of Is_Chat_Event_Flag_Set |
-| 2 | `Group_Status` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `sclient` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `message` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `index` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `end` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `name` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
+| 2 | `Group_Status` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
+| 2 | `sclient` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
+| 2 | `message` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
+| 2 | `index` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
+| 2 | `end` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
+| 2 | `name` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
 | 2 | `sclient` | `app/client/cpacket.cpp:2493` | builder |
 | 2 | `event_type` | `app/client/cpacket.cpp:2496` | builder |
 | 2 | `panel` | `app/client/cpacket.cpp:2500` | builder |
@@ -17918,9 +17913,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `end_vector` | `app/client/extrap.cpp:429` | builder |
 | 2 | `motion` | `app/client/extrap.cpp:440` | builder: the state asked |
 | 2 | `node` | `app/client/extrap.cpp:768` | builder: the new node |
-| 2 | `Set_Target_Speed` | `app/client/extrap.cpp:773` | builder: what it stores |
-| 2 | `motion` | `app/client/extrap.cpp:773` | builder: parameter of Set_Target_Speed |
-| 2 | `speed` | `app/client/extrap.cpp:773` | builder: parameter of Set_Target_Speed |
 | 2 | `motion` | `app/client/extrap.cpp:778` | builder: Current as the ship's state |
 | 2 | `motion` | `app/client/extrap.cpp:808` | builder: Current as the ship's state |
 | 2 | `imparted` | `app/client/extrap.cpp:846` | what it holds |
@@ -17933,7 +17925,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tangent` | `app/client/extrap.cpp:1716` | builder; was v |
 | 2 | `speed` | `app/client/extrap.cpp:1826` | builder: tractor speed before scaling to one tick |
 | 2 | `decay` | `app/client/extrap.cpp:1829` | builder: imparted decay before scaling to one tick |
-| 2 | `Negate_Float` | `app/client/extrap.cpp:1858` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `transform` | `app/client/extrap.cpp:1940` | builder: the leader's transform |
 | 2 | `move` | `app/client/extrap.cpp:1961` | builder: the leader's velocity |
 | 2 | `time` | `app/client/extrap.cpp:1975` | builder: parameter of FormationNode::Set_Motion |
@@ -19049,12 +19040,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `BlockList` | `app/client/html/htmlview.h:63` | builder: Blocks and Parse's rowcells |
 | 2 | `Dirty` | `app/client/html/htmlview.h:67` | Update returns and clears it (a byte tested, not a bool) |
 | 2 | `Url` | `app/client/html/htmlview.h:68` | Open's strcpy; 259 bytes up to +0x130 |
-| 2 | `Build_Colors` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
-| 2 | `image` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
-| 2 | `i` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
-| 2 | `name` | `app/client/html/image/gifload.cpp:32` | builder: parameter of HtmlGifImageClass::HtmlGifImageClass |
-| 2 | `bits` | `app/client/html/image/gifload.cpp:32` | builder: parameter of HtmlGifImageClass::HtmlGifImageClass |
-| 2 | `block_error` | `app/client/html/image/gifload.cpp:108` | shared block-read and terminator failure path |
+| 2 | `r` | `app/client/html/image/gifload.cpp:28` | the surface's three color channels |
+| 2 | `g` | `app/client/html/image/gifload.cpp:28` | the surface's three color channels |
+| 2 | `b` | `app/client/html/image/gifload.cpp:28` | the surface's three color channels |
+| 2 | `name` | `app/client/html/image/gifload.cpp:40` | builder: parameter of HtmlGifImageClass::HtmlGifImageClass |
+| 2 | `bits` | `app/client/html/image/gifload.cpp:40` | builder: parameter of HtmlGifImageClass::HtmlGifImageClass |
+| 2 | `block_error` | `app/client/html/image/gifload.cpp:116` | shared block-read and terminator failure path |
 | 2 | `Set_Data` | `app/client/html/image/gifload.h:19` | the header, the palette (Colors through 0x76D340), the extensions and each image's Decode |
 | 2 | `Get_Next_Code` | `app/client/html/image/gifload.h:22` | Bennett's get_next_code |
 | 2 | `Get_Byte` | `app/client/html/image/gifload.h:24` | Bennett's get_byte, from Data (inlined everywhere; the copy has no caller) |
@@ -20405,8 +20396,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/sclient.cpp:896` | builder: what it holds |
 | 2 | `SpaceClientClass::Set_Debug_Mode` | `app/client/sclient.cpp:962` | builder: ClientClass's slot +0x3C |
 | 2 | `on` | `app/client/sclient.cpp:962` | builder: parameter of SpaceClientClass::Set_Debug_Mode |
+| 2 | `module` | `app/client/sclient.cpp:1088` | builder: the key module registered on first use |
 | 2 | `key` | `app/client/sclient.cpp:1100` | builder |
 | 2 | `option` | `app/client/sclient.cpp:1117` | builder |
+| 2 | `m` | `app/client/sclient.cpp:1119` | builder: the camera mode reported by 0x75A5D0 |
 | 2 | `bridge` | `app/client/sclient.cpp:1153` | builder: the bridge flag toggled through a reference: VC6 rereads CurrentCameraMode and Unknown28 at the test as the client (DV7 2026-12-09; was two volatile casts, D302) |
 | 2 | `bridge` | `app/client/sclient.cpp:1153` | builder: parameter of bridge |
 | 2 | `node` | `app/client/sclient.cpp:1192` | builder |
@@ -32403,8 +32396,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Images` | `app/client/html/htmlview.h:66` | agree qwen+sonnet: Find_Image |
 | 3 | `ScrollX` | `app/client/html/htmlview.h:69` | agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear |
 | 3 | `ScrollY` | `app/client/html/htmlview.h:70` | agree qwen+sonnet: Render's second argument; zeroed by Clear |
-| 3 | `HtmlGifImageClass::HtmlGifImageClass` | `app/client/html/image/gifload.cpp:32` | agree qwen+sonnet |
-| 3 | `Height` | `app/client/html/image/gifload.cpp:63` | agree qwen+sonnet; was palette_bits: global color-table size exponent from the GIF descriptor |
+| 3 | `HtmlGifImageClass::HtmlGifImageClass` | `app/client/html/image/gifload.cpp:40` | agree qwen+sonnet |
+| 3 | `Height` | `app/client/html/image/gifload.cpp:71` | agree qwen+sonnet; was palette_bits: global color-table size exponent from the GIF descriptor |
 | 3 | `Build_Pixel` | `app/client/html/image/gifload.h:7` | agree qwen+sonnet: a pixel of surface's format (Build_Hicolor_Pixel with the surface's own shifts for 2 bytes per pixel, 0x00RRGGBB for 3 / 4); Set_Data's palette |
 | 3 | `HtmlGifImageClass` | `app/client/html/image/gifload.h:13` | agree qwen+sonnet: gifload.cpp's image ('GIF87a'; 'image/gif' links) |
 | 3 | `HtmlGifImageClass` | `app/client/html/image/gifload.h:16` | agree qwen+sonnet: the src and the surface's bits per pixel |
