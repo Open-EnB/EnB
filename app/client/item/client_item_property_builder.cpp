@@ -22,7 +22,7 @@ void ClientItemPropertyBuilderClass::Build(UIItemExaminationPropertyRouterBaseCl
 	Build_Flag_Properties(router);
 }
 
-static inline int Get_Item_Subcategory(const ItemTemplateClass *item) { return(item->Subcategory); }	// device (D302): inline-helper, holds 0x521C10 (Item->Subcategory at its site loses it)  // NAME 2 builder [item 1 neutral]; was Unknown_Item_Unknown08: neutral (D10)
+
 // 0x521C10
 void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
@@ -30,7 +30,8 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 	std::string name = Item->Name;
 	std::string maker2 = Item->Manufacturer;
 	router.Route(ClientItemPropertyNameClass::Create(name));
-	router.Route(ClientItemPropertyCategoryClass::Create(Get_Item_Subcategory(Item)));
+	int category = Item->Subcategory;	// NAME 2 builder: the category property takes Subcategory at +0x08
+	router.Route(ClientItemPropertyCategoryClass::Create(category));
 	router.Route(ClientItemPropertyIconClass::Create(Create_Get(Item->Get_Icon_Texture())));
 	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert [template_info, value 1]: the FAIL_IF '!template_info' (l.818)
 	if (template_info->Get_Int(ITEM_INFO_DAMAGE_TYPE, &value)) {
@@ -77,7 +78,6 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialMakerClass::Create(maker2, ClientItemPropertySpecialMakerClass::MAKER_CORPORATION); router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
 }
-
 
 // 0x522860: each level comparison is inside its Has_Field test. The Mode separator still calls char_traits::assign at 0x526757.
 void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminationPropertyRouterBaseClass &router)

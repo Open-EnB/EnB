@@ -36,9 +36,9 @@ KVStringPairClass::~KVStringPairClass()
 	delete Accessor;
 	free(Unknown10);
 }
-// the client passes the two flags through byte temporaries (stored, then pushed as dwords)
-static inline bool KV_Flag(bool value) { return value; }	// device (D302): inline-helper, holds 0x4B8170 0x4B8250 (written out (the members, or Get_Even / Get_Odd): the copy constructor residue 13, Clone lost; DV5)	// NAME 2 builder [value 2]: what it does
-KVStringPairClass::KVStringPairClass(const KVStringPairClass &that) : KVPairClass(that.Key.Get_String(), KV_Flag(that.Unknown08), KV_Flag(that.Unknown09)), Accessor(NULL), Unknown10(NULL)
+
+KVStringPairClass::KVStringPairClass(const KVStringPairClass &that) :
+	KVPairClass(that.Key.Get_String(), that.Get_Even(), that.Get_Odd()), Accessor(NULL), Unknown10(NULL)
 {
 	Accessor = that.Accessor->Clone();
 	G_ASSERT(Accessor);
