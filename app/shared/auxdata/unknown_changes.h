@@ -70,7 +70,7 @@ public:
 	void Unsent_Parents(ChangeEntryClass *entry);						// 0x4AB5F0 (inlined in its callers)  // NAME 2: describes what it does
 	void Mark_Sent(int id, unsigned int stamp);							// 0x4AB660  // NAME 3 agree qwen+sonnet; was Set_Sent: describes what it does
 	void Mark_Sent(DeltaItem *delta);										// 0x4AB6F0 (the field and the fields below)  // NAME 3 agree qwen+sonnet [delta 2]; was Set_Sent: describes what it does
-	ChangeEntryClass *Set_Entry_Sent(int id, unsigned int stamp);		// (inline) the field as sent now  // NAME 2: describes what it does
+
 	void Clear_Sent(int id);													// 0x4AB840  // NAME 3 agree qwen+sonnet; was Set_Unsent: describes what it does
 	void Clear_Sent(ChangeEntryClass *entry);							// 0x4AB8C0  // NAME 3 agree qwen+sonnet; was Set_Unsent: describes what it does
 	void Scan();																	// 0x4ABB40 (fields whose ChangeState moved count as changed)  // NAME 2: describes what it does

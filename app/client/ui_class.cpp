@@ -140,9 +140,9 @@ int Unknown_5746C0(int index, bool forward)  // NAME 1 neutral [index 2, forward
 	}
 }
 
-// The camera read through CharacterViewClass::Peek_Camera (an inline layer)
-inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }	// device (D302): inline-helper, holds 0x574710 (Queue_Speech called at the four sites loses it, DV1)
-// The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
+// The Buttons array is cleared as in ui_avsel.cpp, followed by loops over the other tables.
+// The four speech strings call _Grow out of line.
+
 // @0x574710
 ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
 	InterfaceMemberClass(view, layer.Peek_Scene()),
@@ -159,10 +159,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 
 {
 	InterfaceSortScopeClass sort(this);
+	memset(Buttons, 0, sizeof(Buttons));
 	int i;
-	for (i = 0; i < 14; i++) {
-		Buttons[i] = NULL;
-	}
 	for (i = 0; i < 8; i++) {
 		SkillGadgets[i] = NULL;
 	}
@@ -238,21 +236,23 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	CharacterView->Stop_Speech();
 
 	if (!TutorialManagerClass::TheTutorialManager->Is_Completed("ClassSelectionIntro")) {
-		Unknown_Dialog("1492_00_328se.mp3");
+		CharacterView->Queue_Speech("1492_00_328se.mp3");
 		TutorialManagerClass::TheTutorialManager->Set_Completed("ClassSelectionIntro");
 	}
 
-	bool back = LoginTask->Previous_Step == 4; if (!back && CurrentClassIndex == 0) {
-		Unknown_Dialog("1492_00_344se.mp3");
-		Unknown_Dialog("1492_00_345se.mp3");
-		Unknown_Dialog("1492_00_346se.mp3");
+	bool back = LoginTask->Previous_Step == 4;  // NAME 2 builder: the login task came from step 4
+	if (!back && CurrentClassIndex == 0) {
+		CharacterView->Queue_Speech("1492_00_344se.mp3");
+		CharacterView->Queue_Speech("1492_00_345se.mp3");
+		CharacterView->Queue_Speech("1492_00_346se.mp3");
 	}
 
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0);
+	// The same FlashingGadgetEvent as the destructor disconnects and BridgeInterface registers.
+	GadgetClass::Get_Signal_Map().Add((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
 
+	CharacterViewClass *cv = CharacterView;  // NAME 2 builder: the character view with the tooltip
+	cv->ToolTip->NoDelayScale = true;
 
-
-	CharacterViewClass *cv = CharacterView; cv->ToolTip->NoDelayScale = true;
 }
 
 // @0x575220
@@ -523,7 +523,7 @@ void ClassSelectInterface::Unknown_576270()
 		}
 	}
 }
-static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// device (D302): inline-helper, holds 0x576AC0 (N36 2026-12-06: written out at the site residue 19, with the reads gone too 67)  // NAME 1 neutral [c 1]: (D10)
+
 // 0xBDA908 (the description's "") is the pooled empty string literal
 // @0x576360
 void ClassSelectInterface::Update_Skill_Info()
@@ -613,16 +613,15 @@ void ClassSelectInterface::Unknown_576A80()
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
-
-
 	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
-	Matrix3D tm(true);
-	RefCountPtr<RenderObjClass> model = Create_Peek(Planet_Of(this));	// NAME 2 builder: the render object it peeks
+	Matrix3D tm;  // NAME 2 builder: the planet bone transform
+	tm.Make_Identity();
+	RenderObjClass *planet = CharacterView->ViewRObjs[1];  // NAME 2 builder: the object with the planet bone
+	RefCountPtr<RenderObjClass> model = Create_Peek(planet);	// NAME 2 builder: the render object it peeks
 	int bone = model->Get_Bone_Index("planet");
 	Enable_Buttons(true); float angle;
 	if (PlanetTurnTimeLeft > 0.0f) {
 		Enable_Buttons(false);
-
 		PlanetTurnTimeLeft -= frame;
 		if (PlanetTurnTimeLeft < 0.0f) {
 			CurrentPlanetAngle = TargetPlanetAngle;
@@ -681,7 +680,8 @@ void ClassSelectInterface::Update_Planet_Rotation()
 	model->Control_Bone(bone, tm, false);
 	MoonAngle += frame * 0.33f;
 	for (int i = 0; i < 9; i++) {
-		Matrix3D moon(true);
+		Matrix3D moon;  // NAME 2 builder: the moon bone transform
+		moon.Make_Identity();
 		int moon_bone = model->Get_Bone_Index(Unknown_82F3C0(i));
 		moon.Rotate_Z(MoonAngle);
 		model->Capture_Bone(moon_bone);

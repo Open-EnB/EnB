@@ -509,7 +509,7 @@ bool AttributeInfo::Attach_Mod(AttribModClass *mod)
 {
 	Mods.push_front(mod);
 	Apply_Mod(mod);
-	const float old_value = Value;  // NAME 2 builder [old_value, value, adjustment]: as in Update_Value and Compute_Value
+	const float old_value = Value;  // NAME 2 builder [old_value, value, adjustment]: as in Recalculate and Compute_Value
 	float value = Get_Base();
 	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;
 	value += adjustment;
@@ -636,18 +636,18 @@ void AttributeInfo::Apply_Mod(AttribModClass *mod)
 
 
 
-// device (D302): inline layer, holds 0x4D4810; ordinary inline outlines the base clamp in Notify (0x4D71D0).
-static WWINLINE float Get_Clamped_Base(const AttributeInfo *info)  // NAME 2 builder [info 2]
+float AttributeInfo::Get_Base()
 {
-	float base = 0.0f; base = std::_cpp_max(info->Sums.BaseMin, base);  // NAME 2 builder: attribute base after lower bound
-	base = std::_cpp_min(info->Sums.BaseMax, base);
+	float base = 0.0f;  // NAME 2 builder: attribute base before modifiers
+	base = std::_cpp_max(Sums.BaseMin, base);
+	base = std::_cpp_min(Sums.BaseMax, base);
 	return base;
 }
 
-float AttributeInfo::Get_Base()
-{
-	return Get_Clamped_Base(this);
-}
+
+
+
+
 
 
 
@@ -672,13 +672,8 @@ int AttributeInfo::Recalculate()
 	for (ModList::iterator it = Mods.begin(); it != Mods.end(); ++it) {
 		Apply_Mod(*it);
 	}
-	return Update_Value();
-}
-
-inline int AttributeInfo::Update_Value()
-{
-	float old_value = Value;
-	float value = Compute_Value();  // NAME 1 neutral
+	float old_value = Value;  // NAME 2 builder: value before recomputing
+	float value = Compute_Value();  // NAME 2 builder: value after all modifiers
 	if (old_value != value) {
 		Value = value;
 		Notify();
@@ -686,6 +681,11 @@ inline int AttributeInfo::Update_Value()
 	}
 	return false;
 }
+
+
+
+
+
 
 // 0x4D71D0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (its one apparent reference is a call operand whose bytes equal Value_Changed's thunk).
 void AttributeInfo::Notify()
@@ -1132,7 +1132,7 @@ bool Attrib_Mod_Type_From_String(const char *text, int *type)				// NAME 2: what
 **	max use VC6's reference-returning std::_cpp_min / _cpp_max with the bound first (the upper test is
 **	written out in AttributeInfo::Attach_Mod). The value is
 **	value + (value * Percent * 0.01f + Add) (other spellings fold to value * (Percent * 0.01f + 1));
-**	Update_Value keeps the old value before calculating (the client loads it first); Make_Key is a
+**	Recalculate saves the old value before calculating (the client loads it first); Make_Key is a
 **	member (the client passes this) and Find_Info keeps the key in a named local; the iterator lists'
 **	Pop erases end() - 1 (VC6's pop_back has no copy loop); Recalculate returns int.
 **	libs/sgistl's insert_unique_noresize needs the explicit specialization at the top (C2899).

@@ -123,7 +123,7 @@ public:
 	void Unknown_5981B0();								// 0x5981B0 (cpacket.cpp: CTA_RESPONSE 189's request type 14, when the player doesn't lead the group)
 	void Unknown_598200(bool on);						// 0x598200 (CTA_RESPONSE 189's type 15 passes true)  // NAME 3 agree qwen+sonnet [on]: what the handler passes
 	void Unknown_5982A0(int avatar_id);					// 0x5982A0 (CTA_RESPONSE 189's type 17)  // NAME 3 agree qwen+sonnet [avatar_id]: the packet's AvatarID
-	const DeltaGroupContainer *Get_Group_Info();						// (inline, ui_group.cpp: the space client's set GroupInfo field, the last three of 0x597E40's four lookups; the first is Is_In_Formation() itself. Measured, not attested: with the predicates at those three sites too the find's inline cut lands on other sites, res 20-55; three more inline calls between the second and third test: res 13)  // device (D302): inline-helper, holds 0x597E40  // NAME 2 builder: what it returns
+	const DeltaGroupContainer *Get_Group_Info();						// unused. Removing this declaration changes 0x6A1180 in sbaseview.cpp  // NAME 2 builder: the set GroupInfo field
 	RefCountPtr<SymbolChatInterface> SymbolChatUI;			// +0xAC (FAIL_IF '!SymbolChatUI'; 0x594040 makes it, 0xAC bytes, 0x64A480)  // NAME 5 assert: ui_group.cpp l.1714
 	std::vector<GroupMemberInfoClass *> Members;			// +0xB0 (constructed with a count of 0)  // NAME 2 builder [Members]: the asserts'
 	UIMeshBttnClass *FormationButtons[9];							// +0xC0 the formation buttons (0x594040)	// NAME 3 agree qwen+sonnet; was Unknown0C0
