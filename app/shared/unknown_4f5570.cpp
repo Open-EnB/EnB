@@ -31,13 +31,13 @@ static ValidityRequirementNameStruct ValidityRequirementNames[3] = {	// NAME 3 a
 	ValidityRequirementNameStruct(0, "irrelevant"),
 };
 
-// The bits' or (an inline layer the client spends budget on, as game_action_validity.cpp's)
-inline ValidityRequirementBitFlag &operator|=(ValidityRequirementBitFlag &value, unsigned int bits)	// device (D302): inline-helper, holds 0x4F58A0 0x4F5AA0 (written out as casts: residue 8 in 0x4F58A0; the same operator as manufacturing_defs.cpp's; DV5)	// NAME 2 builder: what it does
+// The 390 bytes at 0x4F58A0, 0x835390 and 0x83D290 agree outside relocations, including the flag OR at +0x110.
+// The reverse conversion accumulates seen flags at 0x4F5B35, just after the temporary string is destroyed.
+inline ValidityRequirementBitFlag &operator|=(ValidityRequirementBitFlag &value, unsigned int bits)  // NAME 2 builder [value 2, bits 2]: enum flag accumulation at 0x4F59B0 and 0x4F5B35
 {
 	value = (ValidityRequirementBitFlag)(value | bits);
 	return(value);
 }
-
 // @0x4F5880
 const char *Type_Name(ValidityRequirementBitFlag)
 {

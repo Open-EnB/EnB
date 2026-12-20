@@ -896,7 +896,7 @@ bool GroupInterface::Process_Input(int key)
 			if (!Is_In_Formation() && Is_Formation_Available()) {
 				Set_Formation_Buttons_Visible(false);
 
-				ClientClass *c = Client; Client->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));	// NAME 2 builder: the client
+				Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 7));
 			} else if (Is_In_Formation()) {
 
 				Set_Formation_Buttons_Visible(false);
@@ -1611,7 +1611,7 @@ bool GroupInterface::Is_Formation_Available()
 	if (aux) {
 		const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
-			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
+			if (stricmp(group->FormationName.Get(), "")) return(true); else return(false);
 		}
 	}
 	return(false);
@@ -1629,12 +1629,12 @@ bool GroupInterface::Is_In_Formation()
 	if (aux) {
 		const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
-			if (group->Formation.Value) return(true); else return(false);
+			FormationState formation = group->Formation.Get_Value();  // NAME 2 builder: GroupInfo.Formation at +0x560
+			if (formation != FORMATION_STATE_NOT_FORMING) return(true); else return(false);
 		}
 	}
 	return(false);
 }
-
 
 
 
@@ -1735,14 +1735,14 @@ void GroupInterface::Unknown_597D10()
 
 
 
-// the space client's GroupInfo field when it is set, else NULL: 0x597E40 walks Client, the space client, its AuxData and
-// the set find three times over (the first of the four group tests is 0x597A60 itself; inline: with it the first two sites call the find out of line, the last two the cast, as the client)
-inline const DeltaGroupContainer *GroupInterface::Get_Group_Info()
-{
-	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
-	if (!aux) return(NULL);
-	return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo"));
-}
+
+
+
+
+
+
+
+
 
 
 // 0x597E40
@@ -1766,7 +1766,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		if (Is_In_Formation()) return;	// the file's own predicate, inlined as at 0x5946D0 (it has no caller in the client): identical code to the Get_Group_Info form here (GM m11)
+		if (Is_In_Formation()) return;
 
 		FormationButtons[5]->Enable(false);
 		return;
@@ -1775,17 +1775,17 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[6]->Enable(false);
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
-	const DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
-	if (!group || !group->Formation.Get_Value()) {
+	if (!Is_In_Formation()) {
 		FormationButtons[4]->Enable(false);
 	}
-	group = Get_Group_Info();
-	if (group && group->Formation.Get_Value()) goto set;
-	group = Get_Group_Info();
-	if (group && stricmp(group->FormationName.Get(), "")) return;
-set:
-	FormationButtons[3]->Enable(false);
+	if (Is_In_Formation() || !Is_Formation_Available()) {
+		FormationButtons[3]->Enable(false);
+	}
 }
+
+
+
+
 
 
 

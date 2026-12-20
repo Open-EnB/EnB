@@ -22,12 +22,17 @@ std::string TimeStringFormatClass::Format(const MillisecondsClass &time)
 	if (time < Minimum) {
 		return Format(Minimum);
 	}
-	Start(time);
+	Result = "";
+	RemainingTime = time;
+	Started = false;
 	if (Add(DaysClass(RemainingTime), " day", true)
 		&& Add(HoursClass(RemainingTime), " hour", true)
 		&& Add(MinutesClass(RemainingTime), " minute", true)
 		&& Add(SecondsClass(RemainingTime), " second", true)) {
-		std::string name("ms"); MillisecondsClass portion(RemainingTime); Add_Unit(portion, portion.Get(), name, false);
+		std::string name("ms");  // NAME 2 builder: the unit name "ms"
+		MillisecondsClass portion;  // NAME 2 builder: remaining milliseconds passed to Add_Unit
+		portion = RemainingTime;
+		Add_Unit(portion, portion.Get(), name, false);
 	}
 	return Result;
 }
@@ -41,11 +46,6 @@ bool TimeStringFormatClass::Add_Unit(const MillisecondsClass &portion, int count
 		return true;
 	}
 	RemainingTime -= portion;
-
-
-
-
-
 
 
 

@@ -176,11 +176,11 @@ void FriendsInterface::Deactivate()
 	}
 }
 
-static bool Has_Player_Target(SpaceClientClass *space)	// device (D302): inline-helper, holds 0x58FF00 and 0x592090 (UK 2026-12-11: Unknown_592090 with the test written out stays out of line in Update_Render, res 50; the keyword drops its uncalled copy)  // NAME 2 builder [space 2]: the main view has a player target (in a station)
-{
-	ClientObjectClass *target;	// NAME 2 builder
-	return(!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40());
-}
+
+
+
+
+
 
 // 0x58FF00
 void FriendsInterface::Update_Render()
@@ -733,8 +733,8 @@ void FriendsInterface::Chat_With_Selected()
 void FriendsInterface::Unknown_592090()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	SpaceClientClass *space = Client->As_Space_Client();
-	if (Has_Player_Target(space)) {
+
+	if (Get_Target_Player()) {
 		Buttons[3]->Enable(true);
 	} else {
 		Buttons[3]->Enable(false);
