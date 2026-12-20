@@ -459,7 +459,7 @@ StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int i
 	}
 	ExtraBones = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 	if (ExtraBones) {
-		Unknown_Model()->Add_Sub_Object(ExtraBones.Peek());
+		InterfaceMesh->Peek_Mesh_Object()->Add_Sub_Object(ExtraBones.Peek());
 	}
 }
 
@@ -694,7 +694,7 @@ void StarbaseInterface::One_Time()
 		UnknownB8->Set_Sort_Order(1000);
 		Unknown64.Unknown_6870E0(UnknownB8, 0x2D, View, true, false);
 		Unknown_5BB4F0(UnknownB8);
-		Unknown_Model()->Set_Ignore_LOD_Cost(true);
+		InterfaceMesh->Peek_Mesh_Object()->Set_Ignore_LOD_Cost(true);
 		Unknown1F8 = Create_NEW(new StarbaseActionInterface(Get_Client()->As_Space_Client()));
 		Unknown1F8->One_Time();
 		WW3D::Enable_Overbright_Modify_On_Load(true);
@@ -893,7 +893,7 @@ void StarbaseInterface::One_Time()
 		}
 
 		const char *mesh_name = NULL;
-		RenderObjClass *mesh = Unknown_Model();
+		RenderObjClass *mesh = InterfaceMesh->Peek_Mesh_Object();	// NAME 2 builder: mesh queried for its name
 		if (mesh) {
 			mesh_name = mesh->Get_Name();
 		}
@@ -2482,7 +2482,7 @@ void StarbaseInterface::Unknown_63BC30(RefCountPtr<AvatarClass> &avatar) {
 			break;
 		}
 		tries++;
-		if (!avatar->Slide_Along_Collision(Unknown_Model())) {
+		if (!avatar->Slide_Along_Collision(InterfaceMesh->Peek_Mesh_Object())) {
 			break;
 		} }
 	if (tries >= 10) {
@@ -3155,12 +3155,12 @@ Matrix3D StarbaseInterface::Unknown_63E930(const Matrix3D &tm)
 	OBBoxClass world;
 	OBBoxClass::Transform(start, box, &world);
 	OBBoxCollisionTestClass test(world, move, &result, COLLISION_TYPE_0);
-	Matrix3D model_tm = Unknown_Model()->Get_Transform();
+	Matrix3D model_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Transform();	// NAME 2 builder: model transform inverted for the local box test
 	Matrix3D inv;
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
 	Matrix3D out = tm;
-	if (Unknown_Model()->Cast_OBBox(local_test)) {
+	if (InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test)) {
 		move *= result.Fraction; out.Set_Translation(start.Get_Translation()); out.Adjust_Translation(move);
 		out.Set_Translation((out.Get_Translation() + Unknown1BC.Get_Translation()) * 0.5f);
 	}
@@ -3180,11 +3180,11 @@ bool StarbaseInterface::Unknown_63F0D0(const Vector3 &from, const Vector3 &to)
 	OBBoxClass world;
 	OBBoxClass::Transform(start, box, &world);
 	OBBoxCollisionTestClass test(world, move, &result, COLLISION_TYPE_0);
-	Matrix3D model_tm = Unknown_Model()->Get_Transform();
+	Matrix3D model_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Transform();	// NAME 2 builder: model transform inverted for the local box test
 	Matrix3D inv;
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
-	return(Unknown_Model()->Cast_OBBox(local_test) ? true : false);
+	return(InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test) ? true : false);
 }
 #include "unknown_585920.h"	// Unknown_585FD0: a point to the screen (cdecl)
 // (0.0f stored to [2][3] in both branches of screen.Z < 0.0f so VC6 keeps 0.0f on x87; WWMath::Min(2.0f, 25.0f/distance))
@@ -3284,7 +3284,7 @@ void StarbaseInterface::Unknown_63FCB0()
 			char name[32];
 			_snprintf(name, sizeof(name), "%s", Unknown_B8AA7C[Room * 4 + i]);
 			if (strcmp(name, "") != 0) {
-				Matrix3D door_tm = Unknown_Model()->Get_Bone_Transform(name);
+				Matrix3D door_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Bone_Transform(name);	// NAME 2 builder: transform of the named door bone
 				Matrix3D tm = UnknownC0.D->Avatar->Get_Transform();
 				Vector3 door = door_tm.Get_Translation();
 				Vector3 pos = tm.Get_Translation();
@@ -3633,11 +3633,11 @@ void StarbaseInterface::Unknown_640F50(AvatarClass *avatar)
 	OBBoxClass world;
 	OBBoxClass::Transform(tm, box, &world);
 	OBBoxCollisionTestClass test(world, move, &result, COLLISION_TYPE_1);
-	Matrix3D model_tm = Unknown_Model()->Get_Transform();
+	Matrix3D model_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Transform();	// NAME 2 builder: model transform inverted for the local box test
 	Matrix3D inv;
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
-	if (Unknown_Model()->Cast_OBBox(local_test)) {
+	if (InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test)) {
 		move *= result.Fraction; Matrix3D m = avatar->Unknown330;
 		m.Set_Translation(tm.Get_Translation()); m.Adjust_Translation(move);
 		avatar->Unknown330 = m;

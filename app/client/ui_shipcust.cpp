@@ -1143,67 +1143,67 @@ static const float Unknown_AF7950 = 1.0f;	// NAME 1 [Unknown_AF7950]: neutral (D
 static const float Unknown_AF7954 = 1.0f;	// NAME 1 [Unknown_AF7954]: neutral (D10)
 
 
-static void Set_Decal(ShipCustomizationDesc &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 neutral [Set_Decal 1, d 1, index 2]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // @0x624270
 void ShipCustomizeInterface::Unknown_624270()
 {
-	GadgetClass *gadget;
-	gadget = Gadgets[0x0F].Gadget;
-	if (gadget->Is_Held()) {
+	if (Gadgets[0x0F].Gadget->Is_Held()) {
 		ShipPreview->Set_Turn_Speed_X(Unknown_AF794C);
+	} else if (Gadgets[0x0E].Gadget->Is_Held()) {
+		ShipPreview->Set_Turn_Speed_X(-Unknown_AF794C);
+	} else if (Gadgets[0x0C].Gadget->Is_Held()) {
+		ShipPreview->Set_Turn_Speed_Y(Unknown_AF794C);
+	} else if (Gadgets[0x0D].Gadget->Is_Held()) {
+		ShipPreview->Set_Turn_Speed_Y(-Unknown_AF794C);
 	} else {
-		gadget = Gadgets[0x0E].Gadget;
-		if (gadget->Is_Held()) {
-			ShipPreview->Set_Turn_Speed_X(-Unknown_AF794C);
-		} else {
-			gadget = Gadgets[0x0C].Gadget;
-			if (gadget->Is_Held()) {
-				ShipPreview->Set_Turn_Speed_Y(Unknown_AF794C);
-			} else {
-				gadget = Gadgets[0x0D].Gadget;
-				if (gadget->Is_Held()) {
-					ShipPreview->Set_Turn_Speed_Y(-Unknown_AF794C);
-				} else {
-					ShipPreview->Set_Turn_Speed_X(0.0f);
-					ShipPreview->Set_Turn_Speed_Y(0.0f);
-				}
-			}
-		}
+		ShipPreview->Set_Turn_Speed_X(0.0f);
+		ShipPreview->Set_Turn_Speed_Y(0.0f);
 	}
-	gadget = Gadgets[0x2C].Gadget;
-	if (gadget->Is_Held()) {
+
+	if (Gadgets[0x2C].Gadget->Is_Held()) {
 		ShipPreview->Set_Pan_Speed_X(-Unknown_AF7950);
+	} else if (Gadgets[0x2B].Gadget->Is_Held()) {
+		ShipPreview->Set_Pan_Speed_X(Unknown_AF7950);
+	} else if (Gadgets[0x2D].Gadget->Is_Held()) {
+		ShipPreview->Set_Pan_Speed_Y(-Unknown_AF7950);
+	} else if (Gadgets[0x2E].Gadget->Is_Held()) {
+		ShipPreview->Set_Pan_Speed_Y(Unknown_AF7950);
 	} else {
-		gadget = Gadgets[0x2B].Gadget;
-		if (gadget->Is_Held()) {
-			ShipPreview->Set_Pan_Speed_X(Unknown_AF7950);
-		} else {
-			gadget = Gadgets[0x2D].Gadget;
-			if (gadget->Is_Held()) {
-				ShipPreview->Set_Pan_Speed_Y(-Unknown_AF7950);
-			} else {
-				gadget = Gadgets[0x2E].Gadget;
-				if (gadget->Is_Held()) {
-					ShipPreview->Set_Pan_Speed_Y(Unknown_AF7950);
-				} else {
-					ShipPreview->Set_Pan_Speed_X(0.0f);
-					ShipPreview->Set_Pan_Speed_Y(0.0f);
-				}
-			}
-		}
+		ShipPreview->Set_Pan_Speed_X(0.0f);
+		ShipPreview->Set_Pan_Speed_Y(0.0f);
 	}
-	gadget = Gadgets[0x2F].Gadget;
-	if (gadget->Is_Held()) {
+
+	if (Gadgets[0x2F].Gadget->Is_Held()) {
 		ShipPreview->Set_Zoom_Speed(-Unknown_AF7954);
+	} else if (Gadgets[0x30].Gadget->Is_Held()) {
+		ShipPreview->Set_Zoom_Speed(Unknown_AF7954);
 	} else {
-		gadget = Gadgets[0x30].Gadget;
-		if (gadget->Is_Held()) {
-			ShipPreview->Set_Zoom_Speed(Unknown_AF7954);
-		} else {
-			ShipPreview->Set_Zoom_Speed(0.0f);
-		}
+		ShipPreview->Set_Zoom_Speed(0.0f);
 	}
+
 	if (Unknown213) {
 		Unknown213 = false;
 		switch (Unknown_625930(0)) {
@@ -1226,7 +1226,8 @@ void ShipCustomizeInterface::Unknown_624270()
 	}
 	if (Unknown215) {
 		if (Unknown218 == 5) {
-			Set_Decal(Desc, Unknown264);
+			int &decal = Desc.Selected_Decal;	// NAME 2 builder: field at +0xC8 stored before the view load at 0x624786
+			decal = (Unknown264 == 0) ? 0x7FFFFFF : Unknown264 - 1;
 			CharacterView->Set_Ship_Desc(Desc);
 			LoginTask->Go_Next_Step();
 		} else {
@@ -1247,7 +1248,6 @@ void ShipCustomizeInterface::Unknown_624270()
 		Enable_Buttons(true);
 		Unknown_6277A0();
 	}
-
 
 }
 

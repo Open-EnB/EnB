@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5131 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5944 | 25 |
-| 2 | one namer's description of what it is or does | 15242 | 2932 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15931 | 4083 |
+| 3 | two models agree, and the name follows the conventions | 5941 | 25 |
+| 2 | one namer's description of what it is or does | 15246 | 2932 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15922 | 4080 |
 
 ## For review (score 3 and below)
 
@@ -3181,14 +3181,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `count` | `app/client/gd_uisld.h:40` | neutral: parameter of Set_Range |
 | 1 | `a` | `app/client/gd_uisld.h:40` | neutral: parameter of Set_Range |
 | 1 | `b` | `app/client/gd_uisld.h:40` | neutral: parameter of Set_Range |
-| 1 | `pull` | `app/client/gd_uisld.h:42` | neutral: parameter of Initialize |
-| 1 | `bar` | `app/client/gd_uisld.h:42` | neutral: parameter of Initialize |
-| 1 | `horizontal` | `app/client/gd_uisld.h:42` | neutral: parameter of Initialize |
-| 1 | `extra` | `app/client/gd_uisld.h:42` | neutral: parameter of Initialize |
-| 1 | `Unknown_675F00` | `app/client/gd_uisld.h:43` | untagged neutral name |
-| 1 | `Unknown0BC` | `app/client/gd_uisld.h:56` | untagged neutral name |
-| 1 | `Unknown0C0` | `app/client/gd_uisld.h:57` | untagged neutral name |
-| 1 | `Unknown0C8` | `app/client/gd_uisld.h:58` | untagged neutral name |
+| 1 | `pull` | `app/client/gd_uisld.h:51` | neutral: parameter of Initialize |
+| 1 | `bar` | `app/client/gd_uisld.h:51` | neutral: parameter of Initialize |
+| 1 | `horizontal` | `app/client/gd_uisld.h:51` | neutral: parameter of Initialize |
+| 1 | `extra` | `app/client/gd_uisld.h:51` | neutral: parameter of Initialize |
+| 1 | `Unknown_675F00` | `app/client/gd_uisld.h:52` | untagged neutral name |
+| 1 | `Unknown0BC` | `app/client/gd_uisld.h:65` | untagged neutral name |
+| 1 | `Unknown0C0` | `app/client/gd_uisld.h:66` | untagged neutral name |
+| 1 | `Unknown0C8` | `app/client/gd_uisld.h:67` | untagged neutral name |
 | 1 | `Unknown_671300Class` | `app/client/gd_warp.cpp:11` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/gd_warp.cpp:19` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/gd_warp.cpp:36` | untagged neutral name |
@@ -3469,7 +3469,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_68EB10` | `app/client/inv_render.cpp:226` | untagged neutral name |
 | 1 | `Unknown_34` | `app/client/inv_render.cpp:233` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/inv_render.cpp:235` | untagged neutral name |
-| 1 | `Unknown_Has_Value` | `app/client/inv_render.cpp:257` | neutral (D10) |
 | 1 | `buffer` | `app/client/inv_render.cpp:270` | neutral |
 | 1 | `structure` | `app/client/inv_render.cpp:270` | neutral |
 | 1 | `quality` | `app/client/inv_render.cpp:270` | neutral |
@@ -3589,11 +3588,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `sclient` | `app/client/inv_transaction.cpp:57` | neutral |
 | 1 | `layer` | `app/client/inv_transaction.cpp:57` | neutral |
 | 1 | `Get_Unknown34` | `app/client/inv_transaction.cpp:60` | untagged neutral name |
-| 1 | `Unknown_Busy` | `app/client/inv_transaction.cpp:117` | neutral: neutral (D10) |
-| 1 | `Unknown_6910C0` | `app/client/inv_transaction.cpp:117` | untagged neutral name |
 | 1 | `to_inv` | `app/client/inv_transaction.cpp:120` | Unknown_690D20's packet |
 | 1 | `to_slot` | `app/client/inv_transaction.cpp:120` | Unknown_690D20's packet |
 | 1 | `Unknown_690AA0` | `app/client/inv_transaction.cpp:120` | untagged neutral name |
+| 1 | `Unknown_6910C0` | `app/client/inv_transaction.cpp:127` | untagged neutral name |
 | 1 | `one` | `app/client/inv_transaction.cpp:136` | neutral |
 | 1 | `Unknown2C` | `app/client/inv_transaction.cpp:143` | untagged neutral name |
 | 1 | `Unknown_690D20` | `app/client/inv_transaction.cpp:148` | untagged neutral name |
@@ -4587,7 +4585,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `arg` | `app/client/sbaseview.h:132` | neutral: parameter of Change_View |
 | 1 | `Unknown_88` | `app/client/sbaseview.h:133` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/sbaseview.h:134` | untagged neutral name |
-| 1 | `Unknown_Model` | `app/client/sbaseview.h:137` | neutral: the interface mesh's render object (D10) |
+| 1 | `Unknown_Model` | `app/client/sbaseview.h:137` | neutral: the interface mesh model (D10) |
 | 1 | `UnknownB0` | `app/client/sbaseview.h:139` | untagged neutral name |
 | 1 | `UnknownB8` | `app/client/sbaseview.h:141` | untagged neutral name |
 | 1 | `UnknownC0Struct` | `app/client/sbaseview.h:143` | neutral (D10) |
@@ -9707,7 +9705,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D0A70` | `app/client/ui_ptmis.cpp:196` | untagged neutral name |
 | 1 | `Unknown0B0` | `app/client/ui_ptmis.cpp:206` | untagged neutral name |
 | 1 | `Unknown0AC` | `app/client/ui_ptmis.cpp:207` | untagged neutral name |
-| 1 | `Unknown696320RecordStruct` | `app/client/ui_ptmis.cpp:230` | untagged neutral name |
+| 1 | `Unknown696320RecordStruct` | `app/client/ui_ptmis.cpp:228` | untagged neutral name |
 | 1 | `ui_ptmis.h` | `app/client/ui_ptmis.h:14` | provisional header name for ui_ptmis.cpp |
 | 1 | `Unknown696320Class` | `app/client/ui_ptmis.h:25` | untagged neutral name |
 | 1 | `UIPTMisRowStruct` | `app/client/ui_ptmis.h:28` | neutral (D10) |
@@ -10623,8 +10621,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67AE60` | `app/client/ui_shard.cpp:246` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_shard.cpp:256` | untagged neutral name |
 | 1 | `Unknown_617AA0` | `app/client/ui_shard.cpp:261` | untagged neutral name |
-| 1 | `Unknown_67AEA0` | `app/client/ui_shard.cpp:273` | untagged neutral name |
-| 1 | `Unknown001D` | `app/client/ui_shard.cpp:316` | untagged neutral name |
+| 1 | `Unknown_67AEA0` | `app/client/ui_shard.cpp:271` | untagged neutral name |
+| 1 | `Unknown001D` | `app/client/ui_shard.cpp:315` | untagged neutral name |
 | 1 | `Unknown_67B2B0` | `app/client/ui_shard.cpp:322` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_shard.cpp:325` | untagged neutral name |
 | 1 | `Unknown_616DA0` | `app/client/ui_shard.cpp:337` | untagged neutral name |
@@ -10871,11 +10869,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AF794C` | `app/client/ui_shipcust.cpp:1141` | neutral (D10); three .rdata 1.0f 0xAF794C / 0xAF7950 / 0xAF7954 read only by 0x624270 (fld, fchs for the negatives): named statics, one per axis, as ui_ship_cust.cpp's 0x61A4D0 |
 | 1 | `Unknown_AF7950` | `app/client/ui_shipcust.cpp:1142` | neutral (D10) |
 | 1 | `Unknown_AF7954` | `app/client/ui_shipcust.cpp:1143` | neutral (D10) |
-| 1 | `Set_Decal` | `app/client/ui_shipcust.cpp:1146` | neutral: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0 |
-| 1 | `Set_Decal` | `app/client/ui_shipcust.cpp:1146` | neutral: parameter of Set_Decal |
-| 1 | `d` | `app/client/ui_shipcust.cpp:1146` | neutral: parameter of Set_Decal |
 | 1 | `Unknown_625930` | `app/client/ui_shipcust.cpp:1209` | untagged neutral name |
-| 1 | `Unknown_67B2B0` | `app/client/ui_shipcust.cpp:1236` | untagged neutral name |
+| 1 | `Unknown_67B2B0` | `app/client/ui_shipcust.cpp:1237` | untagged neutral name |
 | 1 | `Unknown_624B50` | `app/client/ui_shipcust.cpp:1287` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_shipcust.cpp:1290` | untagged neutral name |
 | 1 | `Unknown65` | `app/client/ui_shipcust.cpp:1359` | untagged neutral name |
@@ -11049,8 +11044,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownA8` | `app/client/ui_slot_data.cpp:92` | untagged neutral name |
 | 1 | `UnknownB0` | `app/client/ui_slot_data.cpp:94` | untagged neutral name |
 | 1 | `UnknownB8_3` | `app/client/ui_slot_data.cpp:100` | untagged neutral name |
-| 1 | `Unknown_Destroy_Buttons` | `app/client/ui_slot_data.cpp:131` | what it does (inline in 0x62E320; copy 0x62FB00 / _Destroy 0x62F840 out of line under it) |
-| 1 | `Unknown64` | `app/client/ui_slot_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_slot_data.cpp:150` | untagged neutral name |
 | 1 | `Unknown_6A90A0` | `app/client/ui_slot_data.cpp:151` | untagged neutral name |
 | 1 | `Unknown_A8` | `app/client/ui_slot_data.cpp:174` | untagged neutral name |
@@ -11069,6 +11062,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8C` | `app/client/ui_slot_data.cpp:568` | untagged neutral name |
 | 1 | `Unknown_A4` | `app/client/ui_slot_data.cpp:578` | untagged neutral name |
 | 1 | `Unknown_6A7A00` | `app/client/ui_slot_data.cpp:587` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/ui_slot_data.cpp:665` | untagged neutral name |
 | 1 | `Unknown_AC` | `app/client/ui_slot_data.cpp:699` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_slot_data.cpp:714` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_slot_data.cpp:762` | untagged neutral name |
@@ -11231,7 +11225,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_30` | `app/client/ui_starbase.cpp:445` | untagged neutral name |
 | 1 | `Unknown0B` | `app/client/ui_starbase.cpp:453` | untagged neutral name |
 | 1 | `Unknown0A` | `app/client/ui_starbase.cpp:455` | untagged neutral name |
-| 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:462` | untagged neutral name |
 | 1 | `StarbaseInterface::~StarbaseInterface` | `app/client/ui_starbase.cpp:467` | neutral |
 | 1 | `i` | `app/client/ui_starbase.cpp:469` | neutral |
 | 1 | `Unknown_5B9930` | `app/client/ui_starbase.cpp:478` | untagged neutral name |
@@ -11505,9 +11498,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C8` | `app/client/ui_string_list.cpp:42` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_string_list.cpp:67` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_string_list.cpp:67` | untagged neutral name |
-| 1 | `Unknown0AC` | `app/client/ui_string_list.cpp:249` | untagged neutral name |
-| 1 | `Unknown0B0` | `app/client/ui_string_list.cpp:250` | untagged neutral name |
-| 1 | `Unknown0B4` | `app/client/ui_string_list.cpp:250` | untagged neutral name |
+| 1 | `Unknown0B0` | `app/client/ui_string_list.cpp:257` | untagged neutral name |
+| 1 | `Unknown0AC` | `app/client/ui_string_list.cpp:258` | untagged neutral name |
+| 1 | `Unknown0B4` | `app/client/ui_string_list.cpp:258` | untagged neutral name |
 | 1 | `ui_string_list.h` | `app/client/ui_string_list.h:14` | provisional header name for ui_string_list.cpp |
 | 1 | `UIStringListItemStruct` | `app/client/ui_string_list.h:27` | neutral (D10) |
 | 1 | `UIStringListLineStruct` | `app/client/ui_string_list.h:35` | neutral (D10) |
@@ -11573,13 +11566,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `text` | `app/client/ui_symbolchat.h:44` | neutral: parameter of Get_Selected_Symbol |
 | 1 | `leader` | `app/client/ui_symbolchat.h:44` | neutral: parameter of Get_Selected_Symbol |
 | 1 | `Unknown84` | `app/client/ui_symbolchat.h:45` | untagged neutral name |
-| 1 | `Unknown_Empty` | `app/client/ui_talkt.cpp:62` | neutral: neutral (D10): a codeless layer |
 | 1 | `Unknown150` | `app/client/ui_talkt.cpp:77` | untagged neutral name |
 | 1 | `Unknown164` | `app/client/ui_talkt.cpp:80` | untagged neutral name |
 | 1 | `Unknown174` | `app/client/ui_talkt.cpp:81` | untagged neutral name |
 | 1 | `Unknown178` | `app/client/ui_talkt.cpp:82` | untagged neutral name |
 | 1 | `Unknown16C` | `app/client/ui_talkt.cpp:84` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_talkt.cpp:94` | untagged neutral name |
+| 1 | `Unknown_64CFF0` | `app/client/ui_talkt.cpp:97` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_talkt.cpp:177` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_talkt.cpp:177` | untagged neutral name |
 | 1 | `Unknown168` | `app/client/ui_talkt.cpp:246` | untagged neutral name |
@@ -11594,7 +11587,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64DB20` | `app/client/ui_talkt.cpp:404` | untagged neutral name |
 | 1 | `Unknown_64CF90` | `app/client/ui_talkt.cpp:408` | untagged neutral name |
 | 1 | `Unknown_64CFC0` | `app/client/ui_talkt.cpp:417` | untagged neutral name |
-| 1 | `Unknown_64CFF0` | `app/client/ui_talkt.cpp:426` | untagged neutral name |
 | 1 | `Unknown_64E430` | `app/client/ui_talkt.cpp:485` | untagged neutral name |
 | 1 | `Unknown_64D360` | `app/client/ui_talkt.cpp:505` | untagged neutral name |
 | 1 | `Unknown_64D3E0` | `app/client/ui_talkt.cpp:530` | untagged neutral name |
@@ -11747,7 +11739,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get_Unknown64` | `app/client/ui_verb.cpp:405` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_verb.cpp:405` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/ui_verb.cpp:406` | untagged neutral name |
-| 1 | `Verb_Count` | `app/client/ui_verb.cpp:440` | neutral (D10): one inline layer over size(), so Set_Client_Object's first Clear_Buttons copy calls size() (0x659BF0) as the client does |
 | 1 | `Unknown64` | `app/client/ui_verb.cpp:446` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/ui_verb.cpp:451` | untagged neutral name |
 | 1 | `Unknown_5B9830` | `app/client/ui_verb.cpp:452` | untagged neutral name |
@@ -18909,9 +18900,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x` | `app/client/gd_uisld.cpp:236` | builder: parameter of UISliderGadget::Action |
 | 2 | `y` | `app/client/gd_uisld.cpp:236` | builder: parameter of UISliderGadget::Action |
 | 2 | `mask` | `app/client/gd_uisld.cpp:236` | builder: parameter of UISliderGadget::Action |
-| 2 | `Half_Track_Length` | `app/client/gd_uisld.cpp:354` | builder: what it returns |
-| 2 | `slider` | `app/client/gd_uisld.cpp:354` | builder: parameter of Half_Track_Length |
-| 2 | `half` | `app/client/gd_uisld.cpp:358` | builder: what it holds |
+| 2 | `half` | `app/client/gd_uisld.cpp:358` | builder: half the track length |
 | 2 | `GD_UISLD_H` | `app/client/gd_uisld.h:12` | d24: header name from gd_uisld.cpp's __FILE__ (D24) |
 | 2 | `Action` | `app/client/gd_uisld.h:32` | builder; was Unknown_2C |
 | 2 | `event` | `app/client/gd_uisld.h:32` | builder: parameter of Action |
@@ -18920,8 +18909,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mask` | `app/client/gd_uisld.h:32` | builder: parameter of Action |
 | 2 | `Is_Over` | `app/client/gd_uisld.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `Enable` | `app/client/gd_uisld.h:34` | d24: override of the NAME 5 virtual |
-| 2 | `Pull` | `app/client/gd_uisld.h:45` | the sub-object's name |
-| 2 | `PullTransform` | `app/client/gd_uisld.h:48` | as Pull |
+| 2 | `Set_Bottom` | `app/client/gd_uisld.h:44` | builder: change the scroll limit when it differs (0x5DF475, 0x5E04D5, 0x5E1655, 0x649119, 0x656386) |
+| 2 | `count` | `app/client/gd_uisld.h:44` | builder: parameter of Set_Bottom |
+| 2 | `Pull` | `app/client/gd_uisld.h:54` | the sub-object's name |
+| 2 | `PullTransform` | `app/client/gd_uisld.h:57` | as Pull |
 | 2 | `WarpGadgetClass::WarpGadgetClass` | `app/client/gd_warp.cpp:10` | builder |
 | 2 | `now` | `app/client/gd_warp.cpp:32` | builder |
 | 2 | `time` | `app/client/gd_warp.cpp:57` | builder |
@@ -19471,9 +19462,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `now` | `app/client/inv_render.cpp:213` | builder |
 | 2 | `inv_data` | `app/client/inv_render.cpp:215` | builder: the inventory data, held for the usable test |
 | 2 | `data` | `app/client/inv_render.cpp:237` | builder: what it holds |
-| 2 | `value` | `app/client/inv_render.cpp:257` | builder: parameter of Unknown_Has_Value |
 | 2 | `data` | `app/client/inv_render.cpp:264` | builder: what it holds |
-| 2 | `price` | `app/client/inv_render.cpp:281` | builder |
+| 2 | `show_structure` | `app/client/inv_render.cpp:272` | builder: structure line present |
+| 2 | `show_quality` | `app/client/inv_render.cpp:278` | builder: the client tests structure here too |
+| 2 | `price` | `app/client/inv_render.cpp:283` | builder |
 | 2 | `data` | `app/client/inv_render.cpp:395` | builder: what it holds |
 | 2 | `data` | `app/client/inv_render.cpp:448` | builder: what it holds |
 | 2 | `InvEquipRenderClass::InvEquipRenderClass` | `app/client/inv_render.cpp:471` | builder |
@@ -19517,11 +19509,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InvTradeRenderClass` | `app/client/inv_trade_render.h:22` | d24: class-from-file (D24) for app\Client\inv_trade_render.cpp |
 | 2 | `force` | `app/client/inv_trade_render.h:28` | builder: parameter of Update_Render |
 | 2 | `view` | `app/client/inv_transaction.cpp:42` | builder: parameter of InvTransactionClass::Unknown_6908E0 |
-| 2 | `t` | `app/client/inv_transaction.cpp:117` | builder: parameter of Unknown_Busy |
 | 2 | `from_inv` | `app/client/inv_transaction.cpp:120` | builder: the FAIL_IFs |
 | 2 | `from_slot` | `app/client/inv_transaction.cpp:120` | builder: the FAIL_IFs |
 | 2 | `num` | `app/client/inv_transaction.cpp:120` | builder: the FAIL_IFs |
 | 2 | `all` | `app/client/inv_transaction.cpp:120` | builder: the FAIL_IFs |
+| 2 | `busy` | `app/client/inv_transaction.cpp:127` | builder: transaction or drop query already active |
 | 2 | `choice` | `app/client/inv_transaction.cpp:190` | builder: the assert's |
 | 2 | `InvTypeEnum` | `app/client/inv_transaction.h:24` | builder: what it lists |
 | 2 | `INV_SHIP_CARGO` | `app/client/inv_transaction.h:27` | builder: 'Inventory.Cargo' in 0x689100 |
@@ -21050,7 +21042,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/skillnam.h:39` | builder: parameter of Get_Index |
 | 2 | `_SkillIndex` | `app/client/skillnam.h:46` | describes what it does |
 | 2 | `client` | `app/client/slot_data.h:37` | builder: the assert's Get_Client() |
-| 2 | `Signal` | `app/client/slot_data.h:52` | builder: what it returns |
 | 2 | `Peek_Aux_Data` | `app/client/slot_data.h:56` | builder: skill_data.cpp's FAIL_IF |
 | 2 | `AuxData` | `app/client/slot_data.h:59` | builder: Peek_Aux_Data() |
 | 2 | `ShownIndices` | `app/client/slot_data.h:61` | builder; was Unknown30: each slot's index among the shown slots, -1 not shown (0x688B90) |
@@ -23411,6 +23402,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bttn_idx` | `app/client/ui_scut.h:89` | builder: parameter of Find_Shortcut |
 | 2 | `Bars` | `app/client/ui_scut.h:92` | what it holds |
 | 2 | `gadget` | `app/client/ui_scut_gadgets.cpp:146` | builder |
+| 2 | `it` | `app/client/ui_scut_gadgets.cpp:239` | builder: the shortcut to erase |
+| 2 | `lp` | `app/client/ui_scut_gadgets.cpp:254` | builder: next index in reverse order |
 | 2 | `ShortcutDataStruct` | `app/client/ui_scut_gadgets.h:20` | what it holds |
 | 2 | `key` | `app/client/ui_scut_gadgets.h:22` | the entries' |
 | 2 | `bar` | `app/client/ui_scut_gadgets.h:22` | the entries' |
@@ -23447,7 +23440,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ShortcutBeenCreated` | `app/client/ui_scut_gadgets.h:69` | the entry's |
 | 2 | `view` | `app/client/ui_shard.cpp:61` | builder: parameter of ShardInterface::ShardInterface |
 | 2 | `layer` | `app/client/ui_shard.cpp:61` | builder: parameter of ShardInterface::ShardInterface |
-| 2 | `task` | `app/client/ui_shard.cpp:268` | builder: parameter of Clear_Result |
+| 2 | `task` | `app/client/ui_shard.cpp:312` | builder: both stores use the same task |
+| 2 | `task` | `app/client/ui_shard.cpp:316` | builder: both stores use the same task |
 | 2 | `galaxies` | `app/client/ui_shard.cpp:512` | builder: 0x617736 takes a snapshot of +0xF6C |
 | 2 | `it` | `app/client/ui_shard.cpp:514` | builder: ebp at 0x617781 |
 | 2 | `galaxy` | `app/client/ui_shard.cpp:517` | builder: the first copy at 0x61778B |
@@ -23490,7 +23484,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pos` | `app/client/ui_shipcust.cpp:583` | builder: 0x62266C-0x62267C, the preview origin |
 | 2 | `size` | `app/client/ui_shipcust.cpp:585` | builder: 0x622684 and 0x62268C, the preview dimensions |
 | 2 | `text` | `app/client/ui_shipcust.cpp:841` | builder |
-| 2 | `index` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Set_Decal |
+| 2 | `decal` | `app/client/ui_shipcust.cpp:1229` | builder: field at +0xC8 stored before the view load at 0x624786 |
 | 2 | `hidden` | `app/client/ui_shipcust.cpp:1279` | builder: desired hidden state (!on) |
 | 2 | `button` | `app/client/ui_shipcust.cpp:1291` | builder |
 | 2 | `gadget_group` | `app/client/ui_shipcust.cpp:1657` | builder: the group at [esi+0x22] compared at 0x6259DB |
@@ -23538,9 +23532,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `level` | `app/client/ui_skills.cpp:292` | builder |
 | 2 | `client` | `app/client/ui_skills.h:17` | builder: parameter of SkillsInterface |
 | 2 | `scene` | `app/client/ui_slot_data.cpp:84` | builder: parameter of SlotDataInterface::SlotDataInterface |
-| 2 | `window` | `app/client/ui_slot_data.cpp:131` | builder: parameter of Unknown_Destroy_Buttons |
 | 2 | `render` | `app/client/ui_slot_data.cpp:151` | builder |
 | 2 | `right` | `app/client/ui_slot_data.cpp:314` | builder: a right-button event (any RIGHT* flag) |
+| 2 | `count` | `app/client/ui_slot_data.cpp:663` | builder: number of buttons before removal |
 | 2 | `slot_render` | `app/client/ui_slot_data.cpp:702` | builder |
 | 2 | `scene` | `app/client/ui_slot_data.h:33` | builder: parameter of SlotDataInterface |
 | 2 | `Activate` | `app/client/ui_slot_data.h:36` | d24: override of the NAME 5 virtual |
@@ -23601,6 +23595,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tm` | `app/client/ui_starbase.cpp:750` | builder |
 | 2 | `icon` | `app/client/ui_starbase.cpp:795` | builder |
 | 2 | `if` | `app/client/ui_starbase.cpp:853` | builder: holds Client->Get_Ship() |
+| 2 | `mesh` | `app/client/ui_starbase.cpp:896` | builder: mesh queried for its name |
 | 2 | `info_list` | `app/client/ui_starbase.cpp:938` | builder |
 | 2 | `column` | `app/client/ui_starbase.cpp:939` | builder |
 | 2 | `leads_to` | `app/client/ui_starbase.cpp:956` | builder: the room door i leads to (the room the avatar came from) |
@@ -23654,8 +23649,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time` | `app/client/ui_starbase.cpp:3109` | builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx) |
 | 2 | `entry` | `app/client/ui_starbase.cpp:3113` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3115` | builder |
+| 2 | `model_tm` | `app/client/ui_starbase.cpp:3158` | builder: model transform inverted for the local box test |
+| 2 | `model_tm` | `app/client/ui_starbase.cpp:3183` | builder: model transform inverted for the local box test |
 | 2 | `tag` | `app/client/ui_starbase.cpp:3251` | builder: the avatar's name tag |
 | 2 | `text` | `app/client/ui_starbase.cpp:3253` | builder: the second name text (+0x10) |
+| 2 | `door_tm` | `app/client/ui_starbase.cpp:3287` | builder: transform of the named door bone |
 | 2 | `ship_object` | `app/client/ui_starbase.cpp:3484` | builder: holds Client->Get_Ship() |
 | 2 | `info_list` | `app/client/ui_starbase.cpp:3518` | builder |
 | 2 | `style` | `app/client/ui_starbase.cpp:3519` | builder; was a |
@@ -23664,6 +23662,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `light` | `app/client/ui_starbase.cpp:3535` | builder |
 | 2 | `color` | `app/client/ui_starbase.cpp:3542` | builder |
 | 2 | `fill` | `app/client/ui_starbase.cpp:3544` | builder |
+| 2 | `model_tm` | `app/client/ui_starbase.cpp:3636` | builder: model transform inverted for the local box test |
 | 2 | `client` | `app/client/ui_starbase.cpp:3651` | builder |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
 | 2 | `group` | `app/client/ui_starbase.cpp:3916` | builder: the set GroupInfo field |
@@ -23722,9 +23721,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/ui_string_list.cpp:163` | builder: parameter of StringListInterfaceClass::Process_Input |
 | 2 | `StringListInterfaceClass::Find` | `app/client/ui_string_list.cpp:234` | builder |
 | 2 | `id` | `app/client/ui_string_list.cpp:234` | builder: parameter of StringListInterfaceClass::Find |
-| 2 | `Set_Bottom` | `app/client/ui_string_list.cpp:247` | builder: moves the slider's range to count when it differs |
-| 2 | `bar` | `app/client/ui_string_list.cpp:247` | builder: parameter of Set_Bottom |
-| 2 | `count` | `app/client/ui_string_list.cpp:247` | builder: parameter of Set_Bottom |
 | 2 | `Activate` | `app/client/ui_string_list.h:48` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_string_list.h:51` | d24: override of the NAME 5 virtual |
 | 2 | `client` | `app/client/ui_stringentry.h:13` | builder: parameter of StringEntryInterface |
@@ -23894,7 +23890,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/ui_verb.cpp:329` | builder: the walk over the set |
 | 2 | `for` | `app/client/ui_verb.cpp:336` | builder: the walk over the set |
 | 2 | `verb` | `app/client/ui_verb.cpp:417` | builder: parameter of VerbInterface::Refresh_Verb |
-| 2 | `buttons` | `app/client/ui_verb.cpp:440` | builder: parameter of Verb_Count |
 | 2 | `ui_verb.h` | `app/client/ui_verb.h:7` | d24: the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C) |
 | 2 | `verb` | `app/client/ui_verb.h:26` | builder: parameter of UIVerbButtonClass |
 | 2 | `Start_Flash` | `app/client/ui_verb.h:30` | what it does |
@@ -32385,14 +32380,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `top` | `app/client/gd_uisld.h:36` | agree qwen+sonnet: what it sets |
 | 3 | `Get_Value` | `app/client/gd_uisld.h:37` | agree qwen+sonnet; was Unknown_A8 |
 | 3 | `Set_Range` | `app/client/gd_uisld.h:40` | agree qwen+sonnet; was Unknown_675CF0: neutral |
-| 3 | `Initialize` | `app/client/gd_uisld.h:42` | agree qwen+sonnet; was Unknown_6755E0: as the constructors' |
-| 3 | `point` | `app/client/gd_uisld.h:43` | agree qwen+sonnet: neutral |
-| 3 | `PullBoneIndex` | `app/client/gd_uisld.h:46` | agree qwen+sonnet; was PullBone: as Pull |
-| 3 | `PullOffset` | `app/client/gd_uisld.h:47` | agree qwen+sonnet; was Unknown068 |
-| 3 | `Screen` | `app/client/gd_uisld.h:49` | agree qwen+sonnet: what the pages pass |
-| 3 | `IsHorizontal` | `app/client/gd_uisld.h:50` | agree qwen+sonnet: which axis the pull moves on (GadgetSlider's IsHorizontal) |
-| 3 | `IsPressed` | `app/client/gd_uisld.h:51` | agree qwen+sonnet; was Unknown0A9 |
-| 3 | `TrackLength` | `app/client/gd_uisld.h:55` | agree qwen+sonnet; was Length: what 0x6755E0 computes |
+| 3 | `Initialize` | `app/client/gd_uisld.h:51` | agree qwen+sonnet; was Unknown_6755E0: as the constructors' |
+| 3 | `point` | `app/client/gd_uisld.h:52` | agree qwen+sonnet: neutral |
+| 3 | `PullBoneIndex` | `app/client/gd_uisld.h:55` | agree qwen+sonnet; was PullBone: as Pull |
+| 3 | `PullOffset` | `app/client/gd_uisld.h:56` | agree qwen+sonnet; was Unknown068 |
+| 3 | `Screen` | `app/client/gd_uisld.h:58` | agree qwen+sonnet: what the pages pass |
+| 3 | `IsHorizontal` | `app/client/gd_uisld.h:59` | agree qwen+sonnet: which axis the pull moves on (GadgetSlider's IsHorizontal) |
+| 3 | `IsPressed` | `app/client/gd_uisld.h:60` | agree qwen+sonnet; was Unknown0A9 |
+| 3 | `TrackLength` | `app/client/gd_uisld.h:64` | agree qwen+sonnet; was Length: what 0x6755E0 computes |
 | 3 | `On_Frame_Update` | `app/client/gd_warp.h:14` | agree qwen+sonnet; was Unknown_AC |
 | 3 | `State` | `app/client/gd_warp.h:19` | agree qwen+sonnet: what Set_State stores |
 | 3 | `Duration` | `app/client/gd_warp.h:20` | agree qwen+sonnet: what Set_State stores |
@@ -34591,7 +34586,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Buttons` | `app/client/ui_pterm.h:46` | agree qwen+sonnet; was Unknown0BC |
 | 3 | `OpenAnimation` | `app/client/ui_pterm.h:47` | agree qwen+sonnet; was Unknown0D0 |
 | 3 | `ExitPressed` | `app/client/ui_pterm.h:48` | agree qwen+sonnet; was Unknown0D4 |
-| 3 | `index` | `app/client/ui_ptmis.cpp:214` | agree qwen+sonnet |
+| 3 | `index` | `app/client/ui_ptmis.cpp:212` | agree qwen+sonnet |
 | 3 | `Mission` | `app/client/ui_ptmis.h:30` | agree qwen+sonnet: the style's name |
 | 3 | `Request` | `app/client/ui_ptmis.h:31` | agree qwen+sonnet: the style's name |
 | 3 | `Payout` | `app/client/ui_ptmis.h:32` | agree qwen+sonnet: the style's name |
@@ -34605,7 +34600,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SelectedMission` | `app/client/ui_ptmis.h:55` | agree qwen+sonnet; was Unknown0C8 |
 | 3 | `SelectedRow` | `app/client/ui_ptmis.h:56` | agree qwen+sonnet; was Unknown0CC |
 | 3 | `ButtonsMade` | `app/client/ui_ptmis.h:57` | agree qwen+sonnet; was Unknown0D0 |
-| 3 | `index` | `app/client/ui_ptnew.cpp:235` | agree qwen+sonnet |
+| 3 | `index` | `app/client/ui_ptnew.cpp:233` | agree qwen+sonnet |
 | 3 | `Date` | `app/client/ui_ptnew.h:30` | agree qwen+sonnet: the style's name |
 | 3 | `Location` | `app/client/ui_ptnew.h:31` | agree qwen+sonnet: the style's name |
 | 3 | `Title` | `app/client/ui_ptnew.h:32` | agree qwen+sonnet: the style's name |
@@ -34618,7 +34613,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SelectedItem` | `app/client/ui_ptnew.h:55` | agree qwen+sonnet; was Unknown0C8 |
 | 3 | `SelectedRow` | `app/client/ui_ptnew.h:56` | agree qwen+sonnet; was Unknown0CC |
 | 3 | `ButtonsMade` | `app/client/ui_ptnew.h:57` | agree qwen+sonnet; was Unknown0D0 |
-| 3 | `index` | `app/client/ui_ptppl.cpp:243` | agree qwen+sonnet |
+| 3 | `index` | `app/client/ui_ptppl.cpp:241` | agree qwen+sonnet |
 | 3 | `Name` | `app/client/ui_ptppl.h:32` | agree qwen+sonnet: the style's name |
 | 3 | `Prof` | `app/client/ui_ptppl.h:33` | agree qwen+sonnet: the style's name |
 | 3 | `Loc` | `app/client/ui_ptppl.h:34` | agree qwen+sonnet: the style's name |
@@ -34778,11 +34773,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Button` | `app/client/ui_scut_gadgets.h:27` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `STATE_RESTORED` | `app/client/ui_scut_gadgets.h:38` | agree qwen+sonnet: Get_State's other return |
 | 3 | `Create_Shortcut` | `app/client/ui_scut_gadgets.h:53` | agree qwen+sonnet: what it does / ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()' (0x62DA30), the Slots of 0x6309F0, 0x685610's in 0x5A0740 / the gadget under the pointer, or NULL for the first free one (its Set_Shortcut 0x66CB20) |
-| 3 | `Delete_Gadgets` | `app/client/ui_scut_gadgets.h:56` | agree qwen+sonnet: neutral |
 | 3 | `SavedShortcuts` | `app/client/ui_scut_gadgets.h:68` | agree qwen+sonnet; was Saved: what it holds |
 | 3 | `Arrow_Names` | `app/client/ui_shard.cpp:51` | agree qwen+sonnet; was Unknown_B89090: neutral (D10) |
 | 3 | `Default_Name_Text` | `app/client/ui_shard.cpp:52` | agree qwen+sonnet; was Unknown_B8909C: neutral (D10) |
-| 3 | `Clear_Result` | `app/client/ui_shard.cpp:268` | agree qwen+sonnet: neutral (D10): the client loads the task once for both stores |
 | 3 | `row` | `app/client/ui_shard.cpp:342` | agree qwen+sonnet |
 | 3 | `key` | `app/client/ui_shard.h:27` | agree: parameter of Process_Input |
 | 3 | `named` | `app/client/ui_shard.h:36` | agree qwen+sonnet: what it selects |
@@ -35007,7 +35000,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `the others 1 neutral` | `app/client/ui_talkt.cpp:57` | agree qwen+sonnet: the FAIL_IF's / neutral |
 | 3 | `Mesh_Names` | `app/client/ui_talkt.cpp:59` | agree qwen+sonnet; was Unknown_B8BBC4: neutral (D10) |
 | 3 | `action` | `app/client/ui_talkt.cpp:61` | agree: parameter of Quit_Talk_Tree |
-| 3 | `text` | `app/client/ui_talkt.cpp:62` | agree: parameter of Unknown_Empty |
 | 3 | `text` | `app/client/ui_talkt.cpp:781` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_talkt.h:21` | agree qwen+sonnet: neutral / indexes the meshes 'TLI00A' / 'TLI02A' |
 | 3 | `packet` | `app/client/ui_talkt.h:30` | agree: parameter of Process_Packet |
