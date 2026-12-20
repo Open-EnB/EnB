@@ -7,8 +7,8 @@
 #include "..\..\wwmath\matrix3d.h"
 #include "..\..\wwmath\wwmath.h"
 #include "..\shared\g_assert.h"
-static inline void Rotate_Bar(Matrix3D &tm, float angle) { tm.Rotate_Z(angle); }	// device (D302): inline-helper, holds 0x6B6900 (DEV 2026-12-09: tm.Rotate_Z written out at both sites loses it, res 28)  // NAME 2 builder [tm 2, angle 2]: describes what it does (not in the client: notes at the end)
-// 0x6B6900 (cases 2 and 3 turn through Rotate_Bar: the client calls Rotate_Z 0x577940 there and inlines it in case 1; notes at the end)
+
+// 0x6B6900
 Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vector4 &color2, const Vector4 &color3,
 	float height, float width, float x, float y, float percent, float rate, int orientation) :
 	DynamicMeshClass(4, 8),
@@ -20,7 +20,7 @@ Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vecto
 {
 	Bits |= IS_FORCE_VISIBLE;
 
-	if (percent < 0) percent = 0; else if (percent > 1) percent = 1;
+	percent = WWMath::Clamp(percent);
 	if (x < 0) x = 0; else if (x > 1) x = 1;
 	if (y < 0) y = 0; else if (y > 1) y = 1;
 	if (height < 0) height = 0;
@@ -74,17 +74,17 @@ Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vecto
 			x += Width;
 			break;
 		case 2:
-			Rotate_Bar(tm, WWMATH_PI / 2);
+			tm.Rotate_Z(WWMATH_PI / 2);
 			y -= Width;
 			break;
 		case 3:
-			Rotate_Bar(tm, WWMATH_PI * 1.5f);
+			tm.Rotate_Z(WWMATH_PI * 1.5f);
 			x += Height;
 			break;
 	}
 	tm.Set_Translation(Vector3(x, y, 0));
 	Set_Transform(tm);
-	Set_Dirty_Bounds(); Set_Dirty_Planes(); Set_Dirty_Vertex_Normals();
+	Set_Dirty();
 }
 
 
@@ -383,7 +383,7 @@ void Bar2DClass::Set_Colors(const Vector4 &color0, const Vector4 &color1, const 
 **	DynamicMeshClass::UV (0x6B71E0) and Switch_To_Multi_Vertex_Color (0x6B7230) out of line before it;
 **	0x6B7DC0 / 0x6B7DD0 are the compiler's adjustor thunks for the second and third tables. Nothing in the
 **	client constructs one (no callers of 0x6B6900).
-**	Rotate_Bar is a one-line layer over Matrix3D::Rotate_Z (an inline-budget device, not the client's name; run
-**	2026-11-28 night, W4a): through it cases 2 and 3 call Rotate_Z out of line as the client (0x577940), case 1
-**	inlines it, and the three dirty flags (Set_Dirty_* calls) inline as the client's Set_Flag triple.
+**	The constructor clamps percent as Set_Percent and Set_Percent_Now do. With DynamicMeshClass::Set_Dirty,
+**	case 1 inlines Rotate_Z and cases 2 and 3 call it (0x6B6F78 and 0x6B6EF5). The last vertex calls UV
+**	(0x6B6E65) and the three dirty flags are set in order after Set_Transform (0x6B6F27).
 */
