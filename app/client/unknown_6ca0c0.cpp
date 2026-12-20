@@ -987,7 +987,7 @@ void FontSys::Unknown_6CDAB0(EffectsInfo *effect)	// NAME 1 neutral [effect 2]: 
 
 
 
-static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b) { c->Color.Set(r, g, b); c->Alpha = 1.0f; }	// device (D302): inline-helper, holds 0x6CDBC0 (DEV 2026-12-09: written out at both sites, res 4)	// NAME 3 agree qwen+sonnet [c 2, r 2, g 2, b 2]: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias)
+
 // 0x6CDBC0: the client's profile label 'FontSys::Change_Text'. The new text (NULL or empty is " ") into +0x2F0 and Info.Text,
 // rendered into +0x2D0's texture when it changed, the text rectangle from the font. With unknown set the effects
 // start over (1: every effect state reset first; else, with EffectOff effects, the style only goes to state 2: the
@@ -1036,8 +1036,18 @@ void FontSys::Change_Text(const char *text, int unknown)	// NAME 2 builder [text
 				Unknown488[1] = 0;
 				Unknown488[2] = 0;
 				if (Colors[0] != NULL) {
-					Set_Opaque_Color(&CurrentColor, (float)Colors[0]->RGB.X * 0.00392156f, (float)Colors[0]->RGB.Y * 0.00392156f, (float)Colors[0]->RGB.Z * 0.00392156f);
-					Set_Opaque_Color(&SecondColor, (float)Colors[1]->RGB.X * 0.00392156f, (float)Colors[1]->RGB.Y * 0.00392156f, (float)Colors[1]->RGB.Z * 0.00392156f);
+					FontStyleColorStruct *color = &CurrentColor;	// NAME 2 builder: the style colour restored from the font definition
+					color->Color.Set(
+						(float)Colors[0]->RGB.X * 0.00392156f,
+						(float)Colors[0]->RGB.Y * 0.00392156f,
+						(float)Colors[0]->RGB.Z * 0.00392156f);
+					color->Alpha = 1.0f;
+					color = &SecondColor;
+					color->Color.Set(
+						(float)Colors[1]->RGB.X * 0.00392156f,
+						(float)Colors[1]->RGB.Y * 0.00392156f,
+						(float)Colors[1]->RGB.Z * 0.00392156f);
+					color->Alpha = 1.0f;
 					TargetColor = CurrentColor;
 				}
 				for (int j = 0; j < 0xFF; j++) {	// NAME 2 builder
@@ -1070,16 +1080,6 @@ void FontSys::Change_Text(const char *text, int unknown)	// NAME 2 builder [text
 		IsBlank = false;
 	}
 }
-
-
-
-
-
-
-
-
-
-
 
 
 

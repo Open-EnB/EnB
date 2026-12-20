@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5131 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5134 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5940 | 25 |
-| 2 | one namer's description of what it is or does | 15241 | 2928 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15903 | 4070 |
+| 3 | two models agree, and the name follows the conventions | 5937 | 25 |
+| 2 | one namer's description of what it is or does | 15226 | 2927 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15902 | 4070 |
 
 ## For review (score 3 and below)
 
@@ -2193,9 +2193,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown4C4` | `app/client/fontsys.cpp:395` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontsys.cpp:426` | untagged neutral name |
 | 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:448` | untagged neutral name |
-| 1 | `Unknown_6CD6F0` | `app/client/fontsys.cpp:486` | untagged neutral name |
-| 1 | `Unknown_6CCE60` | `app/client/fontsys.cpp:522` | untagged neutral name |
-| 1 | `v` | `app/client/fontsys.cpp:611` | neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits |
+| 1 | `Unknown_6CD6F0` | `app/client/fontsys.cpp:480` | untagged neutral name |
+| 1 | `Unknown_6CCE60` | `app/client/fontsys.cpp:516` | untagged neutral name |
 | 1 | `Unknown464` | `app/client/fontsys.cpp:948` | untagged neutral name |
 | 1 | `Unknown_6D8780` | `app/client/fontsys.cpp:955` | untagged neutral name |
 | 1 | `Unknown_6D87D0` | `app/client/fontsys.cpp:962` | untagged neutral name |
@@ -4393,7 +4392,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B` | `app/client/sbase_info.cpp:49` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/sbase_info.cpp:50` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/sbase_info.cpp:53` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/sbase_info.cpp:352` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/sbase_info.cpp:355` | untagged neutral name |
 | 1 | `Unknown_B90C60` | `app/client/sbase_info.h:33` | neutral: by Facility::Type, passed to 0x69F8F0, meaning not shown |
 | 1 | `UNKNOWN_8` | `app/client/sbase_info.h:51` | neutral (D10): no LOUNGE_NPC number gives it |
 | 1 | `UNKNOWN_9` | `app/client/sbase_info.h:52` | neutral (D10): LOUNGE_NPC's 9 (an ico_encyclo icon) |
@@ -6732,11 +6731,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_20` | `app/client/tooltip.cpp:222` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/tooltip.cpp:237` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/tooltip.cpp:237` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/tooltip.cpp:239` | untagged neutral name |
-| 1 | `Unknown_42EC60` | `app/client/tooltip.cpp:254` | untagged neutral name |
+| 1 | `Unknown_42EC60` | `app/client/tooltip.cpp:255` | untagged neutral name |
 | 1 | `Unknown2C_08` | `app/client/tooltip.cpp:276` | untagged neutral name |
 | 1 | `Unknown51C800Class` | `app/client/tooltip.cpp:345` | untagged neutral name |
 | 1 | `Unknown_65B650` | `app/client/tooltip.cpp:362` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/tooltip.cpp:362` | untagged neutral name |
 | 1 | `view` | `app/client/tooltip.h:34` | what Init passes |
 | 1 | `event` | `app/client/tooltip.h:40` | neutral: parameter of On_Destroy_Gadget |
 | 1 | `Unknown0C` | `app/client/tooltip.h:49` | untagged neutral name |
@@ -12012,7 +12011,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42EC60` | `app/client/unknown_6ca0c0.cpp:879` | untagged neutral name |
 | 1 | `FontSys::Unknown_6CDAB0` | `app/client/unknown_6ca0c0.cpp:943` | neutral: fontsys.h names the function |
 | 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:995` | neutral: parameter of FontSys::Change_Text |
-| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:1046` | untagged neutral name |
+| 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:1056` | untagged neutral name |
 | 1 | `FontSys::Unknown_6CE7D0` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: fontsys.h names the function |
 | 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: parameter of FontSys::Unknown_6CE7D0 |
 | 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.h:47` | neutral: the client's name for this part of FontSys is unknown |
@@ -16433,9 +16432,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/backint.h:20` | builder: parameter of BackgroundInt |
 | 2 | `scene` | `app/client/backint.h:20` | builder: parameter of BackgroundInt |
 | 2 | `Activate` | `app/client/backint.h:23` | d24: override of the NAME 5 virtual |
-| 2 | `Rotate_Bar` | `app/client/bar2d.cpp:10` | builder: describes what it does (not in the client: notes at the end) |
-| 2 | `tm` | `app/client/bar2d.cpp:10` | builder: parameter of Rotate_Bar |
-| 2 | `angle` | `app/client/bar2d.cpp:10` | builder: parameter of Rotate_Bar |
 | 2 | `Bar2DClass::operator` | `app/client/bar2d.cpp:204` | builder: the copy (asserts) |
 | 2 | `that` | `app/client/bar2d.cpp:204` | builder: parameter of Bar2DClass::operator |
 | 2 | `bar2d.h` | `app/client/bar2d.h:17` | d24: the header of bar2d.cpp |
@@ -18261,42 +18257,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x` | `app/client/fontsys.cpp:249` | builder: the half width |
 | 2 | `y` | `app/client/fontsys.cpp:250` | builder: the half height |
 | 2 | `text` | `app/client/fontsys.cpp:393` | builder |
-| 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | builder: inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
-| 2 | `f` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
-| 2 | `r` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
-| 2 | `g` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
-| 2 | `b` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
-| 2 | `a` | `app/client/fontsys.cpp:411` | builder: parameter of Pass_Vertex_Color |
 | 2 | `color` | `app/client/fontsys.cpp:429` | builder |
 | 2 | `color` | `app/client/fontsys.cpp:429` | builder: parameter of color |
 | 2 | `target` | `app/client/fontsys.cpp:430` | builder |
 | 2 | `target` | `app/client/fontsys.cpp:430` | builder: parameter of target |
-| 2 | `second` | `app/client/fontsys.cpp:431` | builder |
-| 2 | `second` | `app/client/fontsys.cpp:431` | builder: parameter of second |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: parameter of pos |
-| 2 | `at` | `app/client/fontsys.cpp:448` | builder: position used for the transform and clipping |
-| 2 | `at` | `app/client/fontsys.cpp:448` | builder: parameter of at |
-| 2 | `height` | `app/client/fontsys.cpp:530` | builder: height in pixels of each stacked strip |
-| 2 | `strips` | `app/client/fontsys.cpp:533` | builder: horizontal strips covering TextWidth |
-| 2 | `shader` | `app/client/fontsys.cpp:567` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
-| 2 | `shader` | `app/client/fontsys.cpp:567` | builder: parameter of shader |
-| 2 | `blue` | `app/client/fontsys.cpp:570` | builder: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text |
-| 2 | `blue` | `app/client/fontsys.cpp:570` | builder: parameter of blue |
-| 2 | `pass` | `app/client/fontsys.cpp:570` | builder: parameter of blue |
-| 2 | `strip_w` | `app/client/fontsys.cpp:579` | builder: the strip's width in texels; always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns |
-| 2 | `strip_w` | `app/client/fontsys.cpp:579` | builder: parameter of strip_w |
-| 2 | `screen` | `app/client/fontsys.cpp:580` | builder: screen position, horizontal and vertical pixel limits |
-| 2 | `screen` | `app/client/fontsys.cpp:580` | builder: parameter of screen |
-| 2 | `limit` | `app/client/fontsys.cpp:580` | builder: parameter of screen |
-| 2 | `span` | `app/client/fontsys.cpp:580` | builder: parameter of screen |
-| 2 | `clip_x` | `app/client/fontsys.cpp:581` | builder: scaled clip and text bounds on each axis |
-| 2 | `clip_x` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
-| 2 | `clip_y` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
-| 2 | `rect_x` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
-| 2 | `rect_y` | `app/client/fontsys.cpp:581` | builder: parameter of clip_x |
-| 2 | `px` | `app/client/fontsys.cpp:586` | builder: horizontal strip position before scaling to screen pixels |
-| 2 | `screen_y` | `app/client/fontsys.cpp:597` | builder: the projected y coordinate before conversion to pixels |
+| 2 | `height` | `app/client/fontsys.cpp:524` | builder: height in pixels of each stacked strip |
+| 2 | `strips` | `app/client/fontsys.cpp:527` | builder: horizontal strips covering TextWidth |
+| 2 | `shader` | `app/client/fontsys.cpp:561` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
+| 2 | `shader` | `app/client/fontsys.cpp:561` | builder: parameter of shader |
+| 2 | `blue` | `app/client/fontsys.cpp:564` | builder: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text |
+| 2 | `blue` | `app/client/fontsys.cpp:564` | builder: parameter of blue |
+| 2 | `pass` | `app/client/fontsys.cpp:564` | builder: parameter of blue |
+| 2 | `pass_color` | `app/client/fontsys.cpp:567` | builder: second layer RGB at 0x6D6D24 with the text's capped alpha |
+| 2 | `pass_color` | `app/client/fontsys.cpp:567` | builder: parameter of pass_color |
+| 2 | `pass_color` | `app/client/fontsys.cpp:572` | builder: text RGB at 0x6D6DF3 with the same capped alpha |
+| 2 | `pass_color` | `app/client/fontsys.cpp:572` | builder: parameter of pass_color |
+| 2 | `strip_w` | `app/client/fontsys.cpp:582` | builder: the strip's width in texels; always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns |
+| 2 | `strip_w` | `app/client/fontsys.cpp:582` | builder: parameter of strip_w |
+| 2 | `screen` | `app/client/fontsys.cpp:583` | builder: screen position, horizontal and vertical pixel limits |
+| 2 | `screen` | `app/client/fontsys.cpp:583` | builder: parameter of screen |
+| 2 | `limit` | `app/client/fontsys.cpp:583` | builder: parameter of screen |
+| 2 | `span` | `app/client/fontsys.cpp:583` | builder: parameter of screen |
+| 2 | `clip_x` | `app/client/fontsys.cpp:584` | builder: scaled clip and text bounds on each axis |
+| 2 | `clip_x` | `app/client/fontsys.cpp:584` | builder: parameter of clip_x |
+| 2 | `clip_y` | `app/client/fontsys.cpp:584` | builder: parameter of clip_x |
+| 2 | `rect_x` | `app/client/fontsys.cpp:584` | builder: parameter of clip_x |
+| 2 | `rect_y` | `app/client/fontsys.cpp:584` | builder: parameter of clip_x |
+| 2 | `px` | `app/client/fontsys.cpp:589` | builder: horizontal strip position before scaling to screen pixels |
+| 2 | `screen_y` | `app/client/fontsys.cpp:600` | builder: the projected y coordinate before conversion to pixels |
 | 2 | `qw` | `app/client/fontsys.cpp:623` | builder: the quad's width in texels; qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there |
 | 2 | `qw` | `app/client/fontsys.cpp:623` | builder: parameter of qw |
 | 2 | `qx` | `app/client/fontsys.cpp:624` | builder |
@@ -19655,13 +19645,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Class_ID` | `app/client/linebox.h:37` | E&B's class id |
 | 2 | `view` | `app/client/loadingview.cpp:78` | builder: parameter of Release_Screen |
 | 2 | `x10000` | `app/client/local_interface_sort.cpp:11` | the FAIL_IFs' |
-| 2 | `Peek_Back` | `app/client/local_interface_sort.cpp:58` | builder |
-| 2 | `dest` | `app/client/local_interface_sort.cpp:58` | builder: parameter of Peek_Back |
-| 2 | `list` | `app/client/local_interface_sort.cpp:58` | builder: parameter of Peek_Back |
-| 2 | `front` | `app/client/local_interface_sort.cpp:59` | builder: parameter of Peek_End |
-| 2 | `dest` | `app/client/local_interface_sort.cpp:59` | builder: parameter of Peek_End |
-| 2 | `list` | `app/client/local_interface_sort.cpp:59` | builder: parameter of Peek_End |
-| 2 | `if` | `app/client/local_interface_sort.cpp:60` | builder |
 | 2 | `local_interface_sort.h` | `app/client/local_interface_sort.h:17` | d24: header name assumed from the client's local_interface_sort.cpp |
 | 2 | `LocalInterfaceSort` | `app/client/local_interface_sort.h:32` | builder: the FAIL_IF's |
 | 2 | `ui` | `app/client/local_interface_sort.h:32` | builder: parameter of LocalInterfaceSort |
@@ -20292,9 +20275,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/sbase_info.cpp:17` | builder: the optional NPC text at 0x69759D |
 | 2 | `room_type` | `app/client/sbase_info.cpp:257` | builder: the three room translations in 0x6987A0 |
 | 2 | `type` | `app/client/sbase_info.cpp:270` | builder: parameter of Convert_Facility_Type |
-| 2 | `booth` | `app/client/sbase_info.cpp:287` | builder: parameter of Convert_Booth_Type |
-| 2 | `room` | `app/client/sbase_info.cpp:304` | builder: parameter of Set_Room_Flags |
-| 2 | `flags` | `app/client/sbase_info.cpp:304` | builder: parameter of Set_Room_Flags |
+| 2 | `booth` | `app/client/sbase_info.cpp:296` | builder: parameter of Convert_Booth_Type |
+| 2 | `Apply_Room_Flag` | `app/client/sbase_info.cpp:323` | builder: set one room attribute if present in the packet |
+| 2 | `flags` | `app/client/sbase_info.cpp:323` | builder: parameter of Apply_Room_Flag |
+| 2 | `bit` | `app/client/sbase_info.cpp:323` | builder: parameter of Apply_Room_Flag |
+| 2 | `flag` | `app/client/sbase_info.cpp:323` | builder: parameter of Apply_Room_Flag |
+| 2 | `mask` | `app/client/sbase_info.cpp:325` | builder: the tested bit |
+| 2 | `room` | `app/client/sbase_info.cpp:346` | builder: the room for this packet entry |
+| 2 | `flags` | `app/client/sbase_info.cpp:347` | builder: the one room flag word at 0x69885C |
 | 2 | `booth` | `app/client/sbase_info.cpp:370` | builder: 0x642A0D passes the latter to AvatarAmbientClass; was unknown1c |
 | 2 | `ambient_type` | `app/client/sbase_info.cpp:370` | builder: 0x642A0D passes the latter to AvatarAmbientClass; was unknown1c |
 | 2 | `sbase_info.h` | `app/client/sbase_info.h:20` | d24: header name assumed from the client's sbase_info.cpp |
@@ -21360,12 +21348,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Time` | `app/client/time_mgr.h:27` | describes what it does |
 | 2 | `In_Date_Range` | `app/client/time_mgr.h:28` | describes what it does |
 | 2 | `Time` | `app/client/time_mgr.h:32` | 0x8191E0's gmtime |
-| 2 | `Remove_Destroy_Callback` | `app/client/tooltip.cpp:215` | one inline layer over the template Remove (its named callback): the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea |
-| 2 | `Remove_Destroy_Callback` | `app/client/tooltip.cpp:215` | builder: parameter of Remove_Destroy_Callback |
-| 2 | `gadget` | `app/client/tooltip.cpp:215` | builder: parameter of Remove_Destroy_Callback |
-| 2 | `view` | `app/client/tooltip.cpp:215` | builder: parameter of Remove_Destroy_Callback |
+| 2 | `view` | `app/client/tooltip.cpp:222` | builder: the client view, if available |
 | 2 | `client` | `app/client/tooltip.cpp:224` | builder |
 | 2 | `mouse` | `app/client/tooltip.cpp:237` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
+| 2 | `pos` | `app/client/tooltip.cpp:239` | builder: mouse position when the gadget changes |
+| 2 | `view` | `app/client/tooltip.cpp:257` | builder: the client view, if available |
 | 2 | `split` | `app/client/tooltip.cpp:313` | builder |
 | 2 | `mouse` | `app/client/tooltip.cpp:359` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
 | 2 | `tooltip.h` | `app/client/tooltip.h:17` | d24: header name assumed from the client's tooltip.cpp |
@@ -24054,16 +24041,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:907` | builder |
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:943` | builder: parameter of FontSys::Unknown_6CDAB0 |
 | 2 | `for` | `app/client/unknown_6ca0c0.cpp:968` | builder |
-| 2 | `c` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
-| 2 | `r` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
-| 2 | `g` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
-| 2 | `b` | `app/client/unknown_6ca0c0.cpp:990` | builder: parameter of Set_Opaque_Color |
 | 2 | `FontSys::Change_Text` | `app/client/unknown_6ca0c0.cpp:995` | builder: the client's profile label |
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:995` | builder: parameter of FontSys::Change_Text |
-| 2 | `for` | `app/client/unknown_6ca0c0.cpp:1043` | builder |
-| 2 | `font` | `app/client/unknown_6ca0c0.cpp:1051` | builder: the font it prints with |
-| 2 | `font` | `app/client/unknown_6ca0c0.cpp:1051` | builder: parameter of font |
-| 2 | `for` | `app/client/unknown_6ca0c0.cpp:1055` | builder |
+| 2 | `color` | `app/client/unknown_6ca0c0.cpp:1039` | builder: the style colour restored from the font definition |
+| 2 | `for` | `app/client/unknown_6ca0c0.cpp:1053` | builder |
+| 2 | `font` | `app/client/unknown_6ca0c0.cpp:1061` | builder: the font it prints with |
+| 2 | `font` | `app/client/unknown_6ca0c0.cpp:1061` | builder: parameter of font |
+| 2 | `for` | `app/client/unknown_6ca0c0.cpp:1065` | builder |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:1108` | builder |
 | 2 | `args` | `app/client/unknown_6ca0c0.cpp:1110` | builder |
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:1137` | builder |
@@ -32756,7 +32740,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MinSize` | `app/client/linebox.h:59` | agree qwen+sonnet: what Render does with it |
 | 3 | `Release_Screen` | `app/client/loadingview.cpp:78` | agree qwen+sonnet: what it does |
 | 3 | `dot_count` | `app/client/loadingview.cpp:228` | agree qwen+sonnet; was dots: what it holds |
-| 3 | `Peek_End` | `app/client/local_interface_sort.cpp:59` | agree qwen+sonnet |
 | 3 | `front` | `app/client/local_interface_sort.h:33` | agree qwen+sonnet: neutral |
 | 3 | `front` | `app/client/local_interface_sort.h:34` | agree qwen+sonnet: the FAIL_IF's / neutral |
 | 3 | `front` | `app/client/local_interface_sort.h:35` | agree qwen+sonnet: the FAIL_IF's / neutral |
@@ -33067,8 +33050,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `On_Error` | `app/client/registration_callback.h:16` | agree qwen+sonnet; was Unknown_5F0100 |
 | 3 | `Convert_Room_Type` | `app/client/sbase_info.cpp:255` | agree qwen+sonnet: what it does |
 | 3 | `Convert_Facility_Type` | `app/client/sbase_info.cpp:270` | agree qwen+sonnet: what it does |
-| 3 | `Convert_Booth_Type` | `app/client/sbase_info.cpp:287` | agree qwen+sonnet; was Convert_Booth: what it does |
-| 3 | `Set_Room_Flags` | `app/client/sbase_info.cpp:304` | agree qwen+sonnet: what it does |
+| 3 | `Convert_Booth_Type` | `app/client/sbase_info.cpp:296` | agree qwen+sonnet; was Convert_Booth: what it does |
 | 3 | `REFINERY` | `app/client/sbase_info.h:43` | agree qwen+sonnet: the icon model's name |
 | 3 | `BROWSER` | `app/client/sbase_info.h:47` | agree qwen+sonnet: the icon model's name |
 | 3 | `Terminal` | `app/client/sbase_info.h:57` | agree qwen+sonnet: what it holds |
@@ -35151,7 +35133,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Add_Pass` | `app/client/unknown_6bb7e0.h:30` | agree qwen+sonnet; was Unknown_6BB8E0: what Unknown_18 passes |
 | 3 | `Remove_Pass` | `app/client/unknown_6bb7e0.h:31` | agree qwen+sonnet; was Unknown_6BBA20: what Unknown_20 passes |
 | 3 | `PassList` | `app/client/unknown_6bb7e0.h:33` | agree qwen+sonnet; was Passes: what it holds |
-| 3 | `Set_Opaque_Color` | `app/client/unknown_6ca0c0.cpp:990` | agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias) |
 | 3 | `Rectangle2DClass::Set_Screen_Position` | `app/client/unknown_6e1ab0.cpp:48` | agree qwen+sonnet |
 | 3 | `Rectangle2DClass::Set_Size` | `app/client/unknown_6e1ab0.cpp:57` | agree qwen+sonnet |
 | 3 | `Rectangle2DClass::Set_Color` | `app/client/unknown_6e1ab0.cpp:67` | agree qwen+sonnet |
@@ -37110,7 +37091,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 442 |
+| assert | 445 |
 | kind not stated (old form) | 205 |
 | rtti | 6 |
 | string | 333 |
