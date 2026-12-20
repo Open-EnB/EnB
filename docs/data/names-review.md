@@ -18517,17 +18517,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: the far sector's colour |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
 | 2 | `to_color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
-| 2 | `Line_Side` | `app/client/galaxy_map_render.cpp:1839` | builder; was Unknown_7ADF80 |
-| 2 | `p` | `app/client/galaxy_map_render.cpp:1839` | builder: parameter of Line_Side |
-| 2 | `a` | `app/client/galaxy_map_render.cpp:1839` | builder: parameter of Line_Side |
-| 2 | `b` | `app/client/galaxy_map_render.cpp:1839` | builder: parameter of Line_Side |
-| 2 | `p` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
-| 2 | `a` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
-| 2 | `b` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
-| 2 | `side` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
-| 2 | `dummy` | `app/client/galaxy_map_render.cpp:1843` | builder: *side's stand-in when the caller passes none |
-| 2 | `ab` | `app/client/galaxy_map_render.cpp:1845` | builder |
-| 2 | `len` | `app/client/galaxy_map_render.cpp:1845` | builder |
+| 2 | `Line_Side` | `app/client/galaxy_map_render.cpp:1741` | builder; was Unknown_7ADF80 |
+| 2 | `p` | `app/client/galaxy_map_render.cpp:1741` | builder: parameter of Line_Side |
+| 2 | `a` | `app/client/galaxy_map_render.cpp:1741` | builder: parameter of Line_Side |
+| 2 | `b` | `app/client/galaxy_map_render.cpp:1741` | builder: parameter of Line_Side |
+| 2 | `p` | `app/client/galaxy_map_render.cpp:1744` | builder: parameter of Distance_To_Line |
+| 2 | `a` | `app/client/galaxy_map_render.cpp:1744` | builder: parameter of Distance_To_Line |
+| 2 | `b` | `app/client/galaxy_map_render.cpp:1744` | builder: parameter of Distance_To_Line |
+| 2 | `side` | `app/client/galaxy_map_render.cpp:1744` | builder: parameter of Distance_To_Line |
+| 2 | `dummy` | `app/client/galaxy_map_render.cpp:1746` | builder: receives the cross product when the caller supplies no output |
+| 2 | `ab` | `app/client/galaxy_map_render.cpp:1748` | builder: difference between the endpoints |
+| 2 | `len` | `app/client/galaxy_map_render.cpp:1749` | builder: length of the line segment |
 | 2 | `Line_Side` | `app/client/galaxy_map_render.cpp:1930` | builder; was Unknown_7ADF80: what it computes |
 | 2 | `p` | `app/client/galaxy_map_render.cpp:1930` | builder: parameter of Line_Side |
 | 2 | `a` | `app/client/galaxy_map_render.cpp:1930` | builder: parameter of Line_Side |
@@ -32132,7 +32132,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `robj` | `app/client/galaxy_map_render.cpp:1405` | agree qwen+sonnet |
 | 3 | `robj` | `app/client/galaxy_map_render.cpp:1482` | agree qwen+sonnet |
 | 3 | `robj` | `app/client/galaxy_map_render.cpp:1512` | agree qwen+sonnet |
-| 3 | `Distance_To_Line` | `app/client/galaxy_map_render.cpp:1841` | agree qwen+sonnet; was Unknown_Distance: what it computes |
+| 3 | `Distance_To_Line` | `app/client/galaxy_map_render.cpp:1744` | agree qwen+sonnet; was Unknown_Distance: what it computes |
 | 3 | `GalaxyMapRendererClass` | `app/client/galaxy_map_render.h:44` | agree qwen+sonnet; was GalaxyMapRenderClass: (2 d24) / class-from-file (D24) for app\Client\galaxy_map_render.cpp |
 | 3 | `Clear` | `app/client/galaxy_map_render.h:50` | agree qwen+sonnet; was Unknown_7A6750 |
 | 3 | `Has_Pick` | `app/client/galaxy_map_render.h:52` | agree qwen+sonnet; was Unknown_7A6A70 |
