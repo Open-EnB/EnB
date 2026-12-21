@@ -292,41 +292,41 @@ static inline int Convert_Facility_Type(int type)	// device (D302): inline-helpe
 	return(StarbaseFacilityClass::INVALID);
 }
 
-// LOUNGE_NPC's booth types as StarbaseNPCClass's (two higher; anything else is no booth)
-static inline int Convert_Booth_Type(int booth)	// device (D302): inline-helper, holds 0x6987A0 0x699090 0x47CE60 0x699330 (written out as a switch at its one site)	// NAME 3 agree qwen+sonnet [booth 2]; was Convert_Booth: what it does
-{
-	switch (booth) {
-		case 0:
-			return(StarbaseNPCClass::BOOTH_WEAPON);
-		case 1:
-			return(StarbaseNPCClass::BOOTH_SYSTEM);
-		case 2:
-			return(StarbaseNPCClass::BOOTH_CORE);
-		case 3:
-			return(StarbaseNPCClass::BOOTH_CONSUMABLE);
-		case 4:
-			return(StarbaseNPCClass::BOOTH_JUNK);
-		case 5:
-			return(StarbaseNPCClass::BOOTH_COMPONENT);
-		case 6:
-			return(StarbaseNPCClass::BOOTH_RESOURCE);
-		case 7:
-			return(StarbaseNPCClass::BOOTH_BLACKMKT);
-	}
-	return(StarbaseNPCClass::NO_BOOTH);
-}
-
 // A word at 0x69885C supplies nine bit tests. Each skips a single true store
 // at room offsets +4 through +0x0C (0x698864-0x6988A9). Like pkflag.cpp's
 // Is_Flag_Set, a bit number counts from the low end of the word.
+// The two branches give VC6 the immediate 1 in every store. A comparison assigned
+// directly to enabled produces shifts and stores from CL and AL.
 // Bit 8 enables the fog at 0x636B2A. The values are copied in either case.
 static inline void Apply_Room_Flag(unsigned int flags, int bit, bool &flag)	// NAME 2 builder [flags 2, bit 2, flag 2]: set one room attribute if present in the packet
 {
 	const unsigned int mask = 1U << bit;	// NAME 2 builder: the tested bit
+	bool enabled;	// NAME 2 builder: the packet's value for this bit
 	if ((flags & mask) != 0) {
-		flag = true;
+		enabled = true;
+	} else {
+		enabled = false;
+	}
+	if (enabled) {
+		flag = enabled;
 	}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -367,14 +367,14 @@ StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *p
 		room->Add_Facility(new StarbaseFacilityClass(facility_entry->Index, facility_type, 0));
 	}
 	for (std::vector<LoungeNPCNPCStruct>::iterator npc_entry = packet->NPCs.begin(); npc_entry != packet->NPCs.end(); ++npc_entry) {
-		int booth = Convert_Booth_Type(npc_entry->Booth), ambient_type;	// NAME 2 builder [booth, ambient_type]: 0x642A0D passes the latter to AvatarAmbientClass; was unknown1c
-		switch (npc_entry->Unknown10) {
-			case 0:	ambient_type = 0; break;
-			case 1:	ambient_type = 1; break;
-			case 2:	ambient_type = 2; break;
-			case 3:	ambient_type = 3; break;
-			default:	ambient_type = 0; break;
-		}
+		int booth, ambient_type;	// NAME 2 builder [booth, ambient_type]: booth table at 0x698E74, 0x642A0D passes the latter to AvatarAmbientClass (was unknown1c)
+		switch (npc_entry->Booth) { case 0: booth = StarbaseNPCClass::BOOTH_WEAPON; break;
+			case 1: booth = StarbaseNPCClass::BOOTH_SYSTEM; break;       case 2: booth = StarbaseNPCClass::BOOTH_CORE; break;
+			case 3: booth = StarbaseNPCClass::BOOTH_CONSUMABLE; break;   case 4: booth = StarbaseNPCClass::BOOTH_JUNK; break;
+			case 5: booth = StarbaseNPCClass::BOOTH_COMPONENT; break;    case 6: booth = StarbaseNPCClass::BOOTH_RESOURCE; break;
+			case 7: booth = StarbaseNPCClass::BOOTH_BLACKMKT; break;     default: booth = StarbaseNPCClass::NO_BOOTH; break; }
+		switch (npc_entry->Unknown10) { case 0: ambient_type = 0; break; case 1: ambient_type = 1; break;
+			case 2: ambient_type = 2; break; case 3: ambient_type = 3; break; default: ambient_type = 0; break; }
 		unsigned int room_type = Convert_Room_Type(npc_entry->RoomType);	// NAME 5 assert: room_type at 0xB90EF8
 		FAIL_IF(room_type == StarbaseRoomClass::NOT_ACTIVE) continue;
 
@@ -399,4 +399,6 @@ StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *p
 // - Both destructors declare the iterator before the loop: VC6 then keeps it in registers, as the client does (a
 //   declaration in the for statement builds begin()'s result in place, in memory).
 // - The lookups test 'not found' first (the client's block order).
+// - The booth switch at 0x698ABA maps 0..7 to 2..9, the reverse of Get_Booth_Index. Other values select NO_BOOTH.
+//   The two switches share the gap between the room checks at lines 366 and 379.
 // - The ambient type switch at 0x698B03 has four table entries. Case 0 and default both reach 0x698B28.
