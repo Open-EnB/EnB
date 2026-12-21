@@ -2077,15 +2077,15 @@ void RegistrationInterface::Unknown_5F8FD0()
 	}
 }
 
-static inline int Selected_Number(ComboboxInterface *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// device (D302): inline-layer, holds 0x5F9460 (no client address; used by 0x5FBD30 too; written out at the site, even through the client's Get_Selected(), 0x5F9460 loses: residue 63-121)  // NAME 2 builder [box 2]: what it returns: the selected item read as a number (the day and year combos); was Selected_Year
+// Inferred from five registration reads. An out-of-range index returns zero. A valid empty item still goes through atoi.
+static inline int Selected_Number(ComboboxInterface *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// NAME 2 builder [box 2]; was Selected_Year
 // @0x5F9460
 void RegistrationInterface::Unknown_5F9460()
 {
 	int month = Unknown108[0x14].Combo->Get_Selected();	// NAME 2 builder: the month combo's selected index (0-based, DaysInMonth's)
 	int day = Unknown108[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
 	int days = DaysInMonth[month];
-	ComboboxInterface *years = Unknown108[0x16].Combo;  // NAME 2 builder [years 2]
-	int year = Selected_Number(years);	// (NX6: with the month / day read through Get_Selected(), the extra item-count read that left the first two operator[]'s pair ctor out of line went)  // NAME 2 builder: the selected year (Selected_Number)
+	int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the selected year
 	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
 		days = 29;
 	}
@@ -4421,7 +4421,7 @@ void RegistrationInterface::Unknown_603B20()
 **	  constructor out of line, as the client has them. The status table ends at 0xB86048, where the payment type
 **	  names and descriptions follow (two 7-entry tables).
 **	- 0x5F9460 (byte-exact): the day box refilled for the month (DaysInMonth 0xAF6F58; 29 when 0x5F8EA0 accepts
-**	  29 February of the year box's year; the year through an inline layer plus one dead size(): the budget). 0x5FB0C0 (byte-exact): the card number field (map +0xF8, id 0x2B)
+**	  29 February for the selected year). 0x5FB0C0 (byte-exact): the card number field (map +0xF8, id 0x2B)
 **	  regrouped in fours with '-', at most 19 characters, in states 0x11 / 0x14.
 **
 **	Builder reg2, 2026-11-04:
