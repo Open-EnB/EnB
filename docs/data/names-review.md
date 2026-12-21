@@ -9,7 +9,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5134 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5935 | 25 |
+| 3 | two models agree, and the name follows the conventions | 5933 | 25 |
 | 2 | one namer's description of what it is or does | 15231 | 2926 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15897 | 4066 |
 
@@ -3842,16 +3842,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5C` | `app/client/loadingview.cpp:72` | untagged neutral name |
 | 1 | `Unknown60` | `app/client/loadingview.cpp:73` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/loadingview.cpp:74` | untagged neutral name |
-| 1 | `Unknown_BE67BC` | `app/client/loadingview.cpp:86` | untagged neutral name |
-| 1 | `Unknown_691830` | `app/client/loadingview.cpp:99` | untagged neutral name |
-| 1 | `m_Unknown19A5` | `app/client/loadingview.cpp:104` | untagged neutral name |
-| 1 | `Unknown_50` | `app/client/loadingview.cpp:108` | untagged neutral name |
-| 1 | `Unknown_7B3F00` | `app/client/loadingview.cpp:188` | untagged neutral name |
-| 1 | `last` | `app/client/loadingview.cpp:227` | what it holds |
-| 1 | `Unknown_AFCF50` | `app/client/loadingview.cpp:267` | neutral: never read |
-| 1 | `Unknown_AFCF54` | `app/client/loadingview.cpp:268` | neutral: never read |
-| 1 | `Unknown_AFCF58` | `app/client/loadingview.cpp:269` | neutral: never read |
-| 1 | `Unknown_AFCF5C` | `app/client/loadingview.cpp:270` | neutral: never read |
+| 1 | `Unknown_691830` | `app/client/loadingview.cpp:81` | untagged neutral name |
+| 1 | `m_Unknown19A5` | `app/client/loadingview.cpp:84` | untagged neutral name |
+| 1 | `Unknown_50` | `app/client/loadingview.cpp:88` | untagged neutral name |
+| 1 | `Unknown_BE67BC` | `app/client/loadingview.cpp:102` | untagged neutral name |
+| 1 | `Unknown_7B3F00` | `app/client/loadingview.cpp:168` | untagged neutral name |
+| 1 | `last` | `app/client/loadingview.cpp:206` | what it holds |
+| 1 | `Unknown_AFCF50` | `app/client/loadingview.cpp:232` | neutral: never read |
+| 1 | `Unknown_AFCF54` | `app/client/loadingview.cpp:233` | neutral: never read |
+| 1 | `Unknown_AFCF58` | `app/client/loadingview.cpp:234` | neutral: never read |
+| 1 | `Unknown_AFCF5C` | `app/client/loadingview.cpp:235` | neutral: never read |
 | 1 | `Unknown78` | `app/client/local_interface_sort.cpp:62` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/local_interface_sort.cpp:131` | untagged neutral name |
 | 1 | `sort_list` | `app/client/local_interface_sort.h:33` | neutral: parameter of front |
@@ -19638,7 +19638,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `p7` | `app/client/linebox.cpp:116` | builder: box corners |
 | 2 | `linebox.h` | `app/client/linebox.h:19` | d24: the header of linebox.cpp |
 | 2 | `Class_ID` | `app/client/linebox.h:37` | E&B's class id |
-| 2 | `view` | `app/client/loadingview.cpp:78` | builder: parameter of Release_Screen |
+| 2 | `if` | `app/client/loadingview.cpp:187` | builder: the SectorLoadLine between the two systems |
 | 2 | `x10000` | `app/client/local_interface_sort.cpp:11` | the FAIL_IFs' |
 | 2 | `local_interface_sort.h` | `app/client/local_interface_sort.h:17` | d24: header name assumed from the client's local_interface_sort.cpp |
 | 2 | `LocalInterfaceSort` | `app/client/local_interface_sort.h:32` | builder: the FAIL_IF's |
@@ -20270,16 +20270,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/sbase_info.cpp:17` | builder: the optional NPC text at 0x69759D |
 | 2 | `room_type` | `app/client/sbase_info.cpp:257` | builder: the three room translations in 0x6987A0 |
 | 2 | `type` | `app/client/sbase_info.cpp:270` | builder: parameter of Convert_Facility_Type |
-| 2 | `booth` | `app/client/sbase_info.cpp:296` | builder: parameter of Convert_Booth_Type |
-| 2 | `Apply_Room_Flag` | `app/client/sbase_info.cpp:323` | builder: set one room attribute if present in the packet |
-| 2 | `flags` | `app/client/sbase_info.cpp:323` | builder: parameter of Apply_Room_Flag |
-| 2 | `bit` | `app/client/sbase_info.cpp:323` | builder: parameter of Apply_Room_Flag |
-| 2 | `flag` | `app/client/sbase_info.cpp:323` | builder: parameter of Apply_Room_Flag |
-| 2 | `mask` | `app/client/sbase_info.cpp:325` | builder: the tested bit |
+| 2 | `Apply_Room_Flag` | `app/client/sbase_info.cpp:301` | builder: set one room attribute if present in the packet |
+| 2 | `flags` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
+| 2 | `bit` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
+| 2 | `flag` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
+| 2 | `mask` | `app/client/sbase_info.cpp:303` | builder: the tested bit |
+| 2 | `enabled` | `app/client/sbase_info.cpp:304` | builder: the packet's value for this bit |
 | 2 | `room` | `app/client/sbase_info.cpp:346` | builder: the room for this packet entry |
 | 2 | `flags` | `app/client/sbase_info.cpp:347` | builder: the one room flag word at 0x69885C |
-| 2 | `booth` | `app/client/sbase_info.cpp:370` | builder: 0x642A0D passes the latter to AvatarAmbientClass; was unknown1c |
-| 2 | `ambient_type` | `app/client/sbase_info.cpp:370` | builder: 0x642A0D passes the latter to AvatarAmbientClass; was unknown1c |
+| 2 | `booth` | `app/client/sbase_info.cpp:370` | builder: booth table at 0x698E74, 0x642A0D passes the latter to AvatarAmbientClass (was unknown1c) |
+| 2 | `ambient_type` | `app/client/sbase_info.cpp:370` | builder: booth table at 0x698E74, 0x642A0D passes the latter to AvatarAmbientClass (was unknown1c) |
 | 2 | `sbase_info.h` | `app/client/sbase_info.h:20` | d24: header name assumed from the client's sbase_info.cpp |
 | 2 | `FacilityNames` | `app/client/sbase_info.h:31` | builder: by Facility::Type, shown as text; was Unknown_B90BF8 |
 | 2 | `FacilityIcons` | `app/client/sbase_info.h:32` | builder: by Terminal::Type, the icon's render object; was Unknown_B90C2C |
@@ -32738,8 +32738,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `NumLines` | `app/client/linebox.h:57` | agree qwen+sonnet: the assert 'index < NumLines' |
 | 3 | `Width` | `app/client/linebox.h:58` | agree qwen+sonnet: what Render does with it |
 | 3 | `MinSize` | `app/client/linebox.h:59` | agree qwen+sonnet: what Render does with it |
-| 3 | `Release_Screen` | `app/client/loadingview.cpp:78` | agree qwen+sonnet: what it does |
-| 3 | `dot_count` | `app/client/loadingview.cpp:228` | agree qwen+sonnet; was dots: what it holds |
+| 3 | `dot_count` | `app/client/loadingview.cpp:207` | agree qwen+sonnet; was dots: what it holds |
 | 3 | `front` | `app/client/local_interface_sort.h:33` | agree qwen+sonnet: neutral |
 | 3 | `front` | `app/client/local_interface_sort.h:34` | agree qwen+sonnet: the FAIL_IF's / neutral |
 | 3 | `front` | `app/client/local_interface_sort.h:35` | agree qwen+sonnet: the FAIL_IF's / neutral |
@@ -33050,7 +33049,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `On_Error` | `app/client/registration_callback.h:16` | agree qwen+sonnet; was Unknown_5F0100 |
 | 3 | `Convert_Room_Type` | `app/client/sbase_info.cpp:255` | agree qwen+sonnet: what it does |
 | 3 | `Convert_Facility_Type` | `app/client/sbase_info.cpp:270` | agree qwen+sonnet: what it does |
-| 3 | `Convert_Booth_Type` | `app/client/sbase_info.cpp:296` | agree qwen+sonnet; was Convert_Booth: what it does |
 | 3 | `REFINERY` | `app/client/sbase_info.h:43` | agree qwen+sonnet: the icon model's name |
 | 3 | `BROWSER` | `app/client/sbase_info.h:47` | agree qwen+sonnet: the icon model's name |
 | 3 | `Terminal` | `app/client/sbase_info.h:57` | agree qwen+sonnet: what it holds |
