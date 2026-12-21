@@ -1739,7 +1739,7 @@ float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra,
 
 
 float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b);	// external: 0x7ADBC2 calls it through the thunk 0x414F51	// NAME 2 builder [p 2, a 2, b 2]; was Unknown_7ADF80
-// Distance_To_Point (0x7AD705) needs only the distance. The name placement at 0x7ADB29 also needs
+// Distance_To_Point 0x7AD5B0 (its inlined copy at 0x7AD705) needs only the distance. The name placement at 0x7ADB29 also needs
 // the cross product. It tests the output pointer at 0x7ADACF and selects a local at 0x7ADB4B if null.
 static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// NAME 3 agree qwen+sonnet [p 2, a 2, b 2, side 2]; was Unknown_Distance: what it computes
 {
