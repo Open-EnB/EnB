@@ -916,6 +916,10 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
         for wkind, holds in marks_of(l, known, f'{rel}:{n}'):
             mk = mark_kind(wkind)
             f = func_at(n) or func_below(n)
+            if not func_at(n) and f and f['address'] and holds and f'0x{f["address"]:06X}' not in holds:
+                # a mark in a comment block above a client function it does not hold names a device of the function
+                # it holds (camera_manager.cpp's 0x799E40 layer, credited to 0x799DA0 below it 2026-12-03..16)
+                f = next((g for g in funcs if g['address'] and f'0x{g["address"]:06X}' in holds), f)
             fname = f['name'] if f else None
             same = [r for r in rows if r['file'] == rel and n in r['lines']]
             # the rows of the mark's kind on its line (a layer mark takes the helpers): `xN` covers the first N of
