@@ -183,6 +183,7 @@ public:
 // vtable 0xAEAC9C. The send root includes every field.
 class IncludeRuleSet : public PolicyConditionalSetClass  // NAME 5 thunk confirmed 0x4A4420 and 0x4A4480; was IncludeAllRuleSetClass
 {
+public:
 	// vtable 0xAEACC0. The deleting destructor and destructor name this nested class.
 	class Context : public StatelessRuleContextClass  // NAME 5 thunk confirmed 0x4A4450 and 0x4A4500; was AlwaysTrueConditionClass
 	{
@@ -190,7 +191,6 @@ class IncludeRuleSet : public PolicyConditionalSetClass  // NAME 5 thunk confirm
 		virtual bool Evaluate(int, int) { return true; }					// 0x4A4400  // NAME 2 builder: the base's slot name
 	};
 
-public:
 	IncludeRuleSet() : PolicyConditionalSetClass(Create_NEW(new Context))	// NAME 2 builder: the class's name
 	{
 		AuxDataName name("*");	// NAME 2 builder

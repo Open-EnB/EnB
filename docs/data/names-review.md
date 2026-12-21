@@ -28230,7 +28230,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:177` | builder |
 | 2 | `condition` | `app/shared/auxdata/policy.h:177` | builder: parameter of PolicyConditionalSetClass |
 | 2 | `Get_Condition` | `app/shared/auxdata/policy.h:178` | builder: the base's slot name (policy.h) |
-| 2 | `Evaluate` | `app/shared/auxdata/policy.h:190` | builder: the base's slot name |
+| 2 | `Evaluate` | `app/shared/auxdata/policy.h:191` | builder: the base's slot name |
 | 2 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:194` | builder: the class's name |
 | 2 | `name` | `app/shared/auxdata/policy.h:196` | builder |
 | 2 | `b` | `app/shared/auxdata/rtti.h:30` | builder: parameter of safe_cast |
@@ -37178,7 +37178,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | confirmed (permstr.h) | `PermStringInit::PermStringInit` | `app/shared/auxdata/permstr.cpp:222` |
 | confirmed (permstr.h) | `PermStringInit::~PermStringInit` | `app/shared/auxdata/permstr.cpp:227` |
 | confirmed 0x4A4420 and 0x4A4480 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:184` |
-| confirmed 0x4A4450 and 0x4A4500 | `Context` | `app/shared/auxdata/policy.h:187` |
+| confirmed 0x4A4450 and 0x4A4500 | `Context` | `app/shared/auxdata/policy.h:188` |
 | confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | `AuxDataRuleContext` | `app/shared/auxdata/policy.h:43` |
 | confirmed agree qwen+sonnet | `end` | `app/client/ui_group.h:106` |
 | confirmed builder | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` |
