@@ -1836,6 +1836,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/galaxy_map_render.cpp', 'Find_Nearest'): ('out of line', "the client's own copy 0x7B1270, called from 0x7A7560 and 0x7AAE10"),
     ('app/client/galaxy_map_render.cpp', 'Find_Nearest_Second'): ('out of line', "the client calls 0x7B1270 out of line from 0x7A7560 (0x7A7876); "
         "written out there, 28 pairs of the file are lost"),
+    ('app/client/galaxy_map_render.cpp', 'Distance_To_Line'): ('shape at 2 sites',
+        "0x7AD850 tests its stack address for NULL (lea ecx,[ebp+8]; test ecx,ecx at 0x7ADACF), the optional output's "
+        "test left by inlining; the same length / fallback / cross-product shape in 0x7AD5B0 (exact) (PR #799)"),
     ('app/client/galaxy_map_render.cpp', 'Add_Items'): ('shape at 3 sites', "FAIL_IF '!scene' at line 194 three times in 0x7A6AB0 (0x7A6B5A, 0x7A6BF7, 0x7A6C94)"),
     ('app/client/galaxy_map_render.cpp', 'Remove_Items'): ('shape at 3 sites', "three container loops (+0x20 Remove_From_Scene) in 0x7A6DD0 (exact)"),
     ('app/client/galaxy_map_render.cpp', 'Remove_Stale_Items'): ('shape at 3 sites', "three container loops in 0x7A8B70 (exact)"),
