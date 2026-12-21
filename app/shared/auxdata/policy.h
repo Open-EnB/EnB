@@ -40,16 +40,16 @@ enum
 
 // What switches a rule set on (vtable 0xAEACD4; WWLib's RefCountClass): Evaluate gives the state,
 // Attach the policy state that keeps it (index: its rule set's)
-class PolicyConditionClass : public RefCountClass  // NAME 2: describes what it does
+class AuxDataRuleContext : public RefCountClass  // NAME 5 thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr; was PolicyConditionClass
 {
 public:
-	PolicyConditionClass();																// 0x4A4520 (inline, at the end of the header: emitted after the helper classes' destructors)  // NAME 2: the class's name
+	AuxDataRuleContext();																// 0x4A4520  // NAME 5 thunk confirmed
 	virtual bool Evaluate(int a, int b) = 0;										// +0x08  // NAME 2: describes what it does
 	virtual void Attach(PolicyStateClass *state, int index) = 0;				// +0x0C  // NAME 2: describes what it does
 };
 
 // A condition set from outside (vtable 0xAEB324): Set pushes the value into the state it is attached to
-class PolicySwitchClass : public PolicyConditionClass  // NAME 2: describes what it does
+class PolicySwitchClass : public AuxDataRuleContext  // NAME 2 builder: describes what it does
 {
 public:
 	PolicySwitchClass();																// 0x4AF550
@@ -64,17 +64,16 @@ public:
 	bool Value;								// +0x10  // NAME 2: describes what it does
 };
 
-// The helper classes of the send root's policy (auxdata.cpp's Initialize 0x4A40B0 makes them; in EA's 2002 build they
-// are COMDATs of sclient.obj, 0x6EA310-0x6EA550 there: header classes). Their definition order is auxdata.obj's
-// COMDAT order after Initialize: Attach 0x4A42D0 before ??_GPolicyRuleSetClass 0x4A42F0 (this class before the rule
-// set), Get_Condition and the conditional set's destructors, Evaluate 0x4A4400, the include-all set's and this
-// class's destructors, then PolicyConditionClass's constructor 0x4A4520 (the end of this header).
-// vtable 0xAEACC0: a condition that is always true
-class AlwaysTrueConditionClass : public PolicyConditionClass  // NAME 3 agree qwen+sonnet; was PolicyAlwaysClass: describes what it does
+// IncludeRuleSet::Context inherits the no-op Attach. Both slots in AuxDataRuleContext's
+// vtable (0xAEACD4) are pure. In auxdata.obj, Attach (0x4A42D0) precedes the rule set's
+// deleting destructor (0x4A42F0), while Evaluate (0x4A4400) follows the conditional set.
+// A nested class of IncludeRuleSet cannot be defined before its enclosing class's bases.
+// The same split occurs in the 2002 sclient.obj (0x6EA310 and 0x6EA410).
+// No separate vtable identifies the intermediate base by name.
+class StatelessRuleContextClass : public AuxDataRuleContext  // NAME 2 builder: inferred base for contexts that keep no policy state
 {
 public:
-	virtual void Attach(PolicyStateClass *, int) {}					// 0x4A42D0  // NAME 2 builder: the base's slot name
-	virtual bool Evaluate(int, int);					// 0x4A4400  // NAME 2 builder: the base's slot name (policy.h)
+	virtual void Attach(PolicyStateClass *, int) {}							// 0x4A42D0  // NAME 2 builder: the base's slot name
 };
 
 // One rule (0x44 bytes, made by PolicyRuleSetClass::Add_Rule 0x4AE490): a field path pattern, the
@@ -116,9 +115,9 @@ public:
 	~PolicyStateClass();																					// 0x4AF890  // NAME 2 builder: the class name
 	void Evaluate(int a, int b);																		// 0x4AF960 every condition's value  // NAME 2 [a 1, b 1]: describes what it does
 	void Set(int index, bool value);																	// 0x4AF9B0 one condition's value  // NAME 2 [index 2, value 2]: describes what it does
-	void Add(const RefCountPtr<PolicyConditionClass> &condition);								// 0x4AF9F0 a condition, attached at its index  // NAME 2 [condition 2]: describes what it does
+	void Add(const RefCountPtr<AuxDataRuleContext> &condition);								// 0x4AF9F0 a condition, attached at its index  // NAME 2 builder [condition 2]: describes what it does
 
-	std::vector<std::pair<RefCountPtr<PolicyConditionClass>, bool> > Conditions;	// +0x00  // NAME 3 agree qwen+sonnet; was Entries: describes what it does
+	std::vector<std::pair<RefCountPtr<AuxDataRuleContext>, bool> > Conditions;	// +0x00  // NAME 3 agree qwen+sonnet; was Entries: describes what it does
 	bool Dirty;																							// +0x10  // NAME 2: describes what it does
 };
 
@@ -128,7 +127,7 @@ class PolicyRuleSetClass  // NAME 2 builder: after the assert's RuleSet (policy.
 public:
 	PolicyRuleSetClass() : Enabled(true) {}
 	virtual ~PolicyRuleSetClass();																	// 0x4AE400
-	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int a, int b) = 0;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+	virtual RefCountPtr<AuxDataRuleContext> Get_Condition(int a, int b) = 0;		// +0x04  // NAME 3 agree qwen+sonnet [a 1, b 1]: describes what it does
 	void Add_Rule(const AuxDataName &pattern, int action, int value);						// 0x4AE490 (lines 32, 45)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	bool Enabled;									// +0x04  // NAME 2: describes what it does
@@ -170,28 +169,29 @@ public:
 	CompiledPolicyClass *Compiled;				// +0x14 the bound root's (the assert's name)
 };
 
-// The send root's policy (Unknown_48): a rule set enabled always, with one rule, "*" INCLUDE.
+// The send root's policy (Initialize): a rule set enabled always, with one rule, "*" INCLUDE.
 // vtable 0xAEACA8: a rule set with a condition of its own
 class PolicyConditionalSetClass : public PolicyRuleSetClass  // NAME 2: describes what it does
 {
 public:
-	PolicyConditionalSetClass(const RefCountPtr<PolicyConditionClass> &condition) : Condition(condition) {}	// NAME 2 builder [condition 2]
-	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int, int) { return Condition; }	// 0x4A4320  // NAME 2 builder: the base's slot name (policy.h)
+	PolicyConditionalSetClass(const RefCountPtr<AuxDataRuleContext> &condition) : Condition(condition) {}	// NAME 2 builder [condition 2]
+	virtual RefCountPtr<AuxDataRuleContext> Get_Condition(int, int) { return Condition; }	// 0x4A4320  // NAME 2 builder: the base's slot name (policy.h)
 
-	RefCountPtr<PolicyConditionClass> Condition;		// +0x18  // NAME 3 agree qwen+sonnet: describes what it does
+	RefCountPtr<AuxDataRuleContext> Condition;		// +0x18  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-// (out of class: the client emits it after the conditional set's functions, Attach before the rule set's)
-inline bool AlwaysTrueConditionClass::Evaluate(int, int) { return true; }
-
-// vtable 0xAEAC9C: every field INCLUDE, always
-class IncludeAllRuleSetClass : public PolicyConditionalSetClass  // NAME 3 agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does
+// vtable 0xAEAC9C. The send root includes every field.
+class IncludeRuleSet : public PolicyConditionalSetClass  // NAME 5 thunk confirmed 0x4A4420 and 0x4A4480; was IncludeAllRuleSetClass
 {
+	// vtable 0xAEACC0. The deleting destructor and destructor name this nested class.
+	class Context : public StatelessRuleContextClass  // NAME 5 thunk confirmed 0x4A4450 and 0x4A4500; was AlwaysTrueConditionClass
+	{
+	public:
+		virtual bool Evaluate(int, int) { return true; }					// 0x4A4400  // NAME 2 builder: the base's slot name
+	};
+
 public:
-	// The always-true condition, made through one inline layer: Unknown_48 calls PolicyConditionClass's // device (D302): inline-layer, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0
-	// constructor 0x4A4520 out of line (the budget drops that deepest expansion), as the client does
-	static PolicyConditionClass *Create_Always_True_Condition() { return new AlwaysTrueConditionClass; }  // device (D302): inline-helper, holds 0x4A4520 0x4A4540 0x4A4570 0x4A40B0	// NAME 3 agree qwen+sonnet; was New_Always: describes what it does
-	IncludeAllRuleSetClass() : PolicyConditionalSetClass(Create_NEW(Create_Always_True_Condition()))	// NAME 2 builder: the class's name
+	IncludeRuleSet() : PolicyConditionalSetClass(Create_NEW(new Context))	// NAME 2 builder: the class's name
 	{
 		AuxDataName name("*");	// NAME 2 builder
 		Add_Rule(name, INCLUDE, -1);
@@ -199,6 +199,6 @@ public:
 };
 
 // 0x4A4520 (auxdata.obj's copy, called out of line by Initialize 0x4A40B0)
-inline PolicyConditionClass::PolicyConditionClass() {}
+inline AuxDataRuleContext::AuxDataRuleContext() {}
 
 #endif //__POLICY_H

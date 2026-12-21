@@ -494,14 +494,14 @@ PolicyStateClass::PolicyStateClass(int count) : Dirty(true)
 
 PolicyStateClass::~PolicyStateClass()
 {
-	for (std::pair<RefCountPtr<PolicyConditionClass>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {
+	for (std::pair<RefCountPtr<AuxDataRuleContext>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {	// NAME 2 builder
 		entry->first->Attach(0, 0);
 	}
 }
 
 void PolicyStateClass::Evaluate(int a, int b)
 {
-	for (std::pair<RefCountPtr<PolicyConditionClass>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {
+	for (std::pair<RefCountPtr<AuxDataRuleContext>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {	// NAME 2 builder
 		bool value = entry->first->Evaluate(a, b);
 		if (value != entry->second) {
 			entry->second = value;
@@ -512,17 +512,17 @@ void PolicyStateClass::Evaluate(int a, int b)
 
 void PolicyStateClass::Set(int index, bool value)
 {
-	std::pair<RefCountPtr<PolicyConditionClass>, bool> &entry = Conditions[index];
+	std::pair<RefCountPtr<AuxDataRuleContext>, bool> &entry = Conditions[index];	// NAME 2 builder
 	if (entry.second != value) {
 		entry.second = value;
 		Dirty = true;
 	}
 }
 
-void PolicyStateClass::Add(const RefCountPtr<PolicyConditionClass> &condition)
+void PolicyStateClass::Add(const RefCountPtr<AuxDataRuleContext> &condition)
 {
 	int index = Conditions.size();
-	Conditions.push_back(std::pair<RefCountPtr<PolicyConditionClass>, bool>(condition, false));
+	Conditions.push_back(std::pair<RefCountPtr<AuxDataRuleContext>, bool>(condition, false));
 	condition->Attach(this, index);
 }
 
@@ -537,7 +537,7 @@ void PolicyStateClass::Add(const RefCountPtr<PolicyConditionClass> &condition)
 **	0x4AF190, Bind 0x4AF3A0, Get_Action 0x4AF490 line 444), PolicySwitchClass (vtable 0xAEB324:
 **	0x4AF550-0x4AF6E0, line 466) and PolicyStateClass (constructor 0x4AF720, destructor 0x4AF890,
 **	Evaluate 0x4AF960, Set 0x4AF9B0, Add 0x4AF9F0: out of line, unreferenced, inlined by Create_State and
-**	PolicySwitchClass::Update_State). Left: RefCountPtr<PolicyConditionClass>'s destructor 0x4AFAD0 (identical
+**	PolicySwitchClass::Update_State). Left: RefCountPtr<AuxDataRuleContext>'s destructor 0x4AFAD0 (identical
 **	copies; EH funclets call it, P-TK3-1).
 **	How a policy works: each rule set holds rules (a field path pattern, an action, a value) and is
 **	enabled while its condition evaluates true; Create_State records each set's condition and value,
