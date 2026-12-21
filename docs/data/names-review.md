@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5134 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5135 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5933 | 25 |
-| 2 | one namer's description of what it is or does | 15229 | 2926 |
+| 3 | two models agree, and the name follows the conventions | 5932 | 25 |
+| 2 | one namer's description of what it is or does | 15228 | 2926 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15897 | 4066 |
 
 ## For review (score 3 and below)
@@ -4392,7 +4392,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B` | `app/client/sbase_info.cpp:49` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/sbase_info.cpp:50` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/sbase_info.cpp:53` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/sbase_info.cpp:355` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/sbase_info.cpp:351` | untagged neutral name |
 | 1 | `Unknown_B90C60` | `app/client/sbase_info.h:33` | neutral: by Facility::Type, passed to 0x69F8F0, meaning not shown |
 | 1 | `UNKNOWN_8` | `app/client/sbase_info.h:51` | neutral (D10): no LOUNGE_NPC number gives it |
 | 1 | `UNKNOWN_9` | `app/client/sbase_info.h:52` | neutral (D10): LOUNGE_NPC's 9 (an ico_encyclo icon) |
@@ -20269,13 +20269,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FacilityNames` | `app/client/sbase_info.cpp:7` | builder: tags per name in sbase_info.h |
 | 2 | `text` | `app/client/sbase_info.cpp:17` | builder: the optional NPC text at 0x69759D |
 | 2 | `room_type` | `app/client/sbase_info.cpp:257` | builder: the three room translations in 0x6987A0 |
-| 2 | `type` | `app/client/sbase_info.cpp:270` | builder: parameter of Convert_Facility_Type |
 | 2 | `Apply_Room_Flag` | `app/client/sbase_info.cpp:301` | builder: set one room attribute if present in the packet |
 | 2 | `flags` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
 | 2 | `bit` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
 | 2 | `flag` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
 | 2 | `mask` | `app/client/sbase_info.cpp:303` | builder: the tested bit |
-| 2 | `enabled` | `app/client/sbase_info.cpp:304` | builder: the packet's value for this bit |
+| 2 | `enabled` | `app/client/sbase_info.cpp:305` | builder: the packet's value for this bit |
 | 2 | `room` | `app/client/sbase_info.cpp:346` | builder: the room for this packet entry |
 | 2 | `flags` | `app/client/sbase_info.cpp:347` | builder: the one room flag word at 0x69885C |
 | 2 | `booth` | `app/client/sbase_info.cpp:370` | builder: booth table at 0x698E74, 0x642A0D passes the latter to AvatarAmbientClass (was unknown1c) |
@@ -33046,7 +33045,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `On_Complete` | `app/client/registration_callback.h:14` | agree qwen+sonnet; was Unknown_5F00C0 |
 | 3 | `On_Error` | `app/client/registration_callback.h:16` | agree qwen+sonnet; was Unknown_5F0100 |
 | 3 | `Convert_Room_Type` | `app/client/sbase_info.cpp:255` | agree qwen+sonnet: what it does |
-| 3 | `Convert_Facility_Type` | `app/client/sbase_info.cpp:270` | agree qwen+sonnet: what it does |
 | 3 | `REFINERY` | `app/client/sbase_info.h:43` | agree qwen+sonnet: the icon model's name |
 | 3 | `BROWSER` | `app/client/sbase_info.h:47` | agree qwen+sonnet: the icon model's name |
 | 3 | `Terminal` | `app/client/sbase_info.h:57` | agree qwen+sonnet: what it holds |
@@ -37085,7 +37083,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 445 |
+| assert | 446 |
 | kind not stated (old form) | 205 |
 | rtti | 6 |
 | string | 333 |

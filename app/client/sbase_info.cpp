@@ -162,11 +162,11 @@ void StarbaseRoomClass::Add_Facility(StarbaseFacilityClass *facility)
 {
 	FAIL_IF(!facility) return;
 
-	if (Find_Facility(facility->Terminal)) {
+	if (Find_Facility(facility->Terminal) != NULL) {
 		Message_Info("", "Starbase Info", __FILE__, __LINE__, "Duplicate facility type definition encountered");
-		return;
+	} else {
+		Facilities[facility->Terminal] = facility;
 	}
-	Facilities[facility->Terminal] = facility;
 }
 
 // @0x00697F70
@@ -174,11 +174,11 @@ void StarbaseRoomClass::Add_NPC(StarbaseNPCClass *npc)
 {
 	FAIL_IF(!npc) return;
 
-	if (Find_NPC(npc->Slot)) {
+	if (Find_NPC(npc->Slot) != NULL) {
 		Message_Info("", "Starbase Info", __FILE__, __LINE__, "Duplicate npc slot definition encountered");
-		return;
+	} else {
+		NPCs[npc->Slot] = npc;
 	}
-	NPCs[npc->Slot] = npc;
 }
 
 // @0x006980E0
@@ -234,11 +234,11 @@ void StarbaseInfoClass::Add_Room(StarbaseRoomClass *room)
 {
 	FAIL_IF(!room) return;
 
-	if (Find_Room(room->Type)) {
+	if (Find_Room(room->Type) != NULL) {
 		Message_Info("", "Starbase Info", __FILE__, __LINE__, "Duplicate room type definition encountered");
-		return;
+	} else {
+		Rooms[room->Type] = room;
 	}
-	Rooms[room->Type] = room;
 }
 
 // @0x00698730
@@ -256,41 +256,41 @@ static inline int Convert_Room_Type(int type)	// NAME 3 agree qwen+sonnet: what 
 {
 	int room_type;	// NAME 2 builder: the three room translations in 0x6987A0
 	switch (type) {
-		case 0:	room_type = StarbaseRoomClass::HANGAR; break;
-		case 1:	room_type = StarbaseRoomClass::MAIN_DECK; break;
-		case 2:	room_type = StarbaseRoomClass::MERCHANTS; break;
-		case 3:	room_type = StarbaseRoomClass::NPC_LOUNGE; break;
-		case 4:	room_type = StarbaseRoomClass::LOUNGE; break;
-		default:	room_type = StarbaseRoomClass::NOT_ACTIVE; break;
+		case 0: {
+			room_type = StarbaseRoomClass::HANGAR;
+			break;
+		}
+		case 1: {
+			room_type = StarbaseRoomClass::MAIN_DECK;
+			break;
+		}
+		case 2: {
+			room_type = StarbaseRoomClass::MERCHANTS;
+			break;
+		}
+		case 3: {
+			room_type = StarbaseRoomClass::NPC_LOUNGE;
+			break;
+		}
+		case 4: {
+			room_type = StarbaseRoomClass::LOUNGE;
+			break;
+		}
+		default: {
+			room_type = StarbaseRoomClass::NOT_ACTIVE;
+			break;
+		}
 	}
 	return(room_type);
 }
 
-// LOUNGE_NPC's facility types as StarbaseFacilityClass's (the same numbers)
-static inline int Convert_Facility_Type(int type)	// device (D302): inline-helper, holds 0x6987A0 0x699090 0x47CE60 (written out as a switch at its one site)	// NAME 3 agree qwen+sonnet [type 2]: what it does
-{
-	switch (type) {
-		case 0:
-			return(StarbaseFacilityClass::REFINERY);
-		case 1:
-			return(StarbaseFacilityClass::ANALYZE);
-		case 2:
-			return(StarbaseFacilityClass::MANUFACTURE);
-		case 3:
-			return(StarbaseFacilityClass::JOBS);
-		case 4:
-			return(StarbaseFacilityClass::BROWSER);
-		case 5:
-			return(StarbaseFacilityClass::SHIP_CUSTOMIZE);
-		case 6:
-			return(StarbaseFacilityClass::AVATAR_CUSTOMIZE);
-		case 7:
-			return(StarbaseFacilityClass::ENCYCLOPEDIA);
-		case 9:
-			return(StarbaseFacilityClass::UNKNOWN_9);
-	}
-	return(StarbaseFacilityClass::INVALID);
-}
+
+
+
+
+
+
+
 
 // A word at 0x69885C supplies nine bit tests. Each skips a single true store
 // at room offsets +4 through +0x0C (0x698864-0x6988A9). Like pkflag.cpp's
@@ -298,24 +298,24 @@ static inline int Convert_Facility_Type(int type)	// device (D302): inline-helpe
 // The two branches give VC6 the immediate 1 in every store. A comparison assigned
 // directly to enabled produces shifts and stores from CL and AL.
 // Bit 8 enables the fog at 0x636B2A. The values are copied in either case.
-static inline void Apply_Room_Flag(unsigned int flags, int bit, bool &flag)	// NAME 2 builder [flags 2, bit 2, flag 2]: set one room attribute if present in the packet
+static inline void Apply_Room_Flag(const unsigned int &flags, int bit, bool &flag)	// NAME 2 builder [flags 2, bit 2, flag 2]: set one room attribute if present in the packet
 {
-	const unsigned int mask = 1U << bit;	// NAME 2 builder: the tested bit
+	unsigned int mask = 1U;	// NAME 2 builder: the tested bit
+	mask = mask << bit;
 	bool enabled;	// NAME 2 builder: the packet's value for this bit
+
 	if ((flags & mask) != 0) {
 		enabled = true;
 	} else {
 		enabled = false;
 	}
-	if (enabled) {
+
+	if (enabled == false) {
+		return;
+	} else {
 		flag = enabled;
 	}
 }
-
-
-
-
-
 
 
 
@@ -344,19 +344,19 @@ StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *p
 		unsigned int room_type = Convert_Room_Type(room_entry->RoomType);	// NAME 5 assert: room_type at 0xB90EF8
 		FAIL_IF(room_type == StarbaseRoomClass::NOT_ACTIVE) continue;
 		StarbaseRoomClass *room = new StarbaseRoomClass(room_type);	// NAME 2 builder: the room for this packet entry
-		unsigned int flags = room_entry->Flags;	// NAME 2 builder: the one room flag word at 0x69885C
-		Apply_Room_Flag(flags, 0, room->Unknown04);	Apply_Room_Flag(flags, 1, room->Unknown05);
-		Apply_Room_Flag(flags, 2, room->HasBar);	Apply_Room_Flag(flags, 3, room->HasTables);
-		Apply_Room_Flag(flags, 4, room->Unknown08);	Apply_Room_Flag(flags, 5, room->Unknown09);
-		Apply_Room_Flag(flags, 6, room->Unknown0A);	Apply_Room_Flag(flags, 7, room->Unknown0B);
-		Apply_Room_Flag(flags, 8, room->Unknown0C);
-		room->FogStart = room_entry->FogStart;
-		room->FogEnd = room_entry->FogEnd;
-		room->Unknown18 = room_entry->Unknown10;
-		rooms[room_type] = room;
-	}
+		const unsigned int flags = room_entry->Flags;	// NAME 2 builder: the one room flag word at 0x69885C
+		Apply_Room_Flag(flags, 0, room->Unknown04);	Apply_Room_Flag(flags, 1, room->Unknown05);	Apply_Room_Flag(flags, 2, room->HasBar);
+		Apply_Room_Flag(flags, 3, room->HasTables);	Apply_Room_Flag(flags, 4, room->Unknown08);	Apply_Room_Flag(flags, 5, room->Unknown09);
+		Apply_Room_Flag(flags, 6, room->Unknown0A);	Apply_Room_Flag(flags, 7, room->Unknown0B);	Apply_Room_Flag(flags, 8, room->Unknown0C);
+		room->FogStart = room_entry->FogStart; room->FogEnd = room_entry->FogEnd; room->Unknown18 = room_entry->Unknown10;
+		rooms[room_type] = room; }
 	for (std::vector<LoungeNPCFacilityStruct>::iterator facility_entry = packet->Facilities.begin(); facility_entry != packet->Facilities.end(); ++facility_entry) {
-		int facility_type = Convert_Facility_Type(facility_entry->FacilityType);
+		int facility_type; switch (facility_entry->FacilityType) {	// NAME 5 assert: facility_type at 0xB90EBC
+			case 0: facility_type = StarbaseFacilityClass::REFINERY; break;         case 1: facility_type = StarbaseFacilityClass::ANALYZE; break;
+			case 2: facility_type = StarbaseFacilityClass::MANUFACTURE; break;      case 3: facility_type = StarbaseFacilityClass::JOBS; break;
+			case 4: facility_type = StarbaseFacilityClass::BROWSER; break;          case 5: facility_type = StarbaseFacilityClass::SHIP_CUSTOMIZE; break;
+			case 6: facility_type = StarbaseFacilityClass::AVATAR_CUSTOMIZE; break; case 7: facility_type = StarbaseFacilityClass::ENCYCLOPEDIA; break;
+			case 9: facility_type = StarbaseFacilityClass::UNKNOWN_9; break;        default: facility_type = StarbaseFacilityClass::INVALID; break; }
 		FAIL_IF(facility_type == StarbaseFacilityClass::INVALID) continue;
 
 		unsigned int room_type = Convert_Room_Type(facility_entry->RoomType);	// NAME 5 assert: room_type at 0xB90EF8
@@ -399,6 +399,9 @@ StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *p
 // - Both destructors declare the iterator before the loop: VC6 then keeps it in registers, as the client does (a
 //   declaration in the for statement builds begin()'s result in place, in memory).
 // - The lookups test 'not found' first (the client's block order).
+// - The facility switch at 0x698916 passes 0..7 and 9 through. Slot 8 jumps to the same FAIL_IF
+//   as the out-of-range guard (0x69896E). Two cases per line fit the switch between the room
+//   check at line 345 and the facility check at line 360.
 // - The booth switch at 0x698ABA maps 0..7 to 2..9, the reverse of Get_Booth_Index. Other values select NO_BOOTH.
 //   The two switches share the gap between the room checks at lines 366 and 379.
 // - The ambient type switch at 0x698B03 has four table entries. Case 0 and default both reach 0x698B28.
