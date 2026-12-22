@@ -408,7 +408,7 @@ void GuildInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_81AE
 		GuildMemberInfo *info = *node;  // NAME 2 builder
 		std::vector<GuildMemberInfo *>::iterator pos;  // NAME 2 builder
 		for (pos = SortedMembers.begin(); pos != SortedMembers.end(); pos++) {
-			GuildMemberInfo *other = *pos;  // NAME 1 neutral: the use does not say what it is
+			GuildMemberInfo *other = *pos;  // NAME 1 neutral
 			bool offline = strstr(info->Location.c_str(), "(offline)") != NULL;
 			bool other_offline = strstr(other->Location.c_str(), "(offline)") != NULL;
 			if (offline == false && other_offline == true) {

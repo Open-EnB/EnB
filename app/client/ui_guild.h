@@ -60,7 +60,7 @@ public:
 	RefCountPtr<StringEntryInterface> ShortEntry;		// +0xC4 the short one (1, 0x14: a member's name, the tag)	// NAME 3 agree qwen+sonnet; was Unknown0C4
 	int Unknown0C8;										// +0xC8 the key the entries answer (2, 7, 8, 13, 24)
 	std::vector<GuildMemberInfo *> SortedMembers;		// +0xCC the members, sorted	// NAME 3 agree qwen+sonnet; was Unknown0CC
-	std::list<GuildMemberInfo *> Unknown0DC;			// +0xDC the members as received  // NAME 1 neutral: the use does not say what it is
+	std::list<GuildMemberInfo *> Unknown0DC;			// +0xDC the members as received  // NAME 1 neutral
 	GadgetClass *Buttons[13];						// +0xE8 the buttons	// NAME 3 agree qwen+sonnet; was Unknown0E8
 	GadgetClass *Unknown11C[7];							// +0x11C the rows
 	RefCountPtr<FontSys> NameFonts[7];					// +0x138 the rows' names ('name%02d_TSI35a')	// NAME 3 agree qwen+sonnet; was Unknown138

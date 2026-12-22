@@ -420,7 +420,7 @@ static void Unknown_810130(RenderObjClass *robj, TextureClass *texture, const Ve
 
 
 // @0x80E8C0
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalPacketClass::DecalStruct> &decals, DecalLibraryClass *decal_ini)  // NAME 1 neutral: the use does not say what it is
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalPacketClass::DecalStruct> &decals, DecalLibraryClass *decal_ini)  // NAME 1 neutral
 {
 	DecalPacketClass::DecalStruct slots[MAX_NUM_DECAL_SLOTS];  // NAME 2 builder
 	int i;
