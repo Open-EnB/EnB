@@ -28,7 +28,7 @@ class VertexMaterialClass;
 class GalaxyMapSystemRObj : public DynamicMeshClass  // NAME 5 thunk confirmed
 {
 public:
-	GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapSystemClass> &system);	// 0x7B2B30  // NAME 2 [system]: 0x7AA420 passes its data
+	GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapClass::SystemData> &system);	// 0x7B2B30  // NAME 2 [system]: 0x7AA420 passes its data
 	virtual ~GalaxyMapSystemRObj();										// 0x7B3100
 
 	virtual void Render(RenderInfoClass &rinfo);						// +0x24 0x7B32E0
