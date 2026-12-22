@@ -98,8 +98,10 @@ def identifier(symbol):
 
 
 def _scoped(sym):
-    """A function's local static (_?name@?N??func@...) or a template class's static (?name@?$Class@...)."""
-    return (sym.startswith('_?') and '@?' in sym) or sym.lstrip('_').startswith('?') and '@?$' in sym
+    """A function's local static (_?name@?N??func@...), a template class's static (?name@?$Class@...) or a class's
+    (?name@Class@@2...: two classes of one object may each have a `Queue`)."""
+    return bool((sym.startswith('_?') and '@?' in sym) or sym.lstrip('_').startswith('?') and '@?$' in sym
+                or re.match(r'\?[\w$]+@[A-Za-z_]', sym))
 
 
 def key(sym):

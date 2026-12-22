@@ -1,0 +1,27 @@
+name	tried	result	who	date
+KernelEventClass	every 1-3 word name of the confirmed classes' words	miss	IM9 search	2026-12-13
+DurationClass	every 1-3 word name of the confirmed classes' words; 2-word names of 6,700 words; Name@Owner over 930 owners; DurationTemplateClass<UNIT> for 3,000 UNITs	miss	IM9 search	2026-12-13
+ScriptedMovieLineClass	ScriptCommandClass	FOUND 8/55	coordinator	2026-12-21
+GalaxyMapGateClass	GateData@GalaxyMapClass	FOUND 3/33	coordinator	2026-12-21
+GalaxyMapStarbaseClass	StarbaseData@GalaxyMapClass	FOUND 3/33	coordinator	2026-12-21
+CallbackClass	Callback	FOUND 7/63	coordinator	2026-12-21
+PIPSceneStruct	PIPSceneClass@InterfaceStaticSortListClass	FOUND 7/22	coordinator	2026-12-21
+KeyMappingStruct	KeyMappingClass@ControlKeysManager	FOUND 8/23	coordinator	2026-12-21
+ExprMathEvalClass	ExprMathEval	FOUND 14/50	coordinator	2026-12-21
+AttribModClass	Mod@AttributeDirectory	FOUND 9/25	coordinator	2026-12-21
+ExprLexerMatchNodeStruct	Node@ExprLexerMatchList	FOUND 11/18	coordinator	2026-12-21
+BuffElementStruct	ElementDataStruct@BuffDataClass	FOUND 6/22	coordinator	2026-12-21
+UIVerbButtonClass	ButtonClass@VerbInterface	FOUND 6/14	coordinator	2026-12-21
+AttribCallbackClass	Callback@AttributeDirectory	FOUND 8/13	coordinator	2026-12-21
+UIGuildMemberClass	GuildMemberInfo	FOUND 10/10	coordinator	2026-12-21
+UIPetitionPlayerNameClass	NameInterface@PetitionPlayerEntryInterface	FOUND 7/10	coordinator	2026-12-21
+GalaxyMapSectorClass	SectorData@GalaxyMapClass	FOUND 5/36	coordinator	2026-12-21
+GalaxyMapSystemClass	SystemData@GalaxyMapClass	FOUND 5/35	coordinator	2026-12-21
+AttribModIterator	ModIterator@AttributeDirectory	FOUND 4/13	coordinator	2026-12-21
+ItemFieldStruct	FieldStruct@ItemInfoClass	FOUND 4/13	coordinator	2026-12-21
+DecalStruct	DecalStruct@DecalPacketClass	FOUND 4/11	coordinator	2026-12-21
+LineDisplayLineStruct	LineStruct@LineDisplayInterface	FOUND 4/10	coordinator	2026-12-21
+ShipRecustomizationCostClass	ShipRecustomizationCost	LEAD 3/11	coordinator	2026-12-21
+NLPClass	NLP	LEAD 3/10	coordinator	2026-12-21
+UIPTPplClass	combosearch hit ThousandsMercenaryEraInterface	miss (chance hit)	coordinator	2026-12-21
+UISliderGadget	UIMeshSliderClass	FOUND 6/17	combosearch, coordinator	2026-12-21
