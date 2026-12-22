@@ -19,9 +19,9 @@ public:
 	PermStringEntryClass *Next;		// +0x08  // NAME 2: describes what it does
 };
 
-static PermStringEntryClass **s_Table = NULL;		// 0xBE3B30 (the asserts' name)  // NAME 5 assert
-static int s_Table_Size = 0;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
-static int s_Init_Count = 0;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; was s_Count: after the asserts' s_Table
+static PermStringEntryClass **s_Table;		// 0xBE3B30 (the asserts' name)  // NAME 5 assert
+static int s_Table_Size;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
+static int s_Count;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; the .bss order wants key 680..750 after s_Table_Size, before the header's byte (750): of 64 names tried only s_Count (748) fits; was s_Init_Count (57)
 
 
 
@@ -59,7 +59,7 @@ static int s_Init_Count = 0;							// 0xBE3B38 the PermStringInit objects alive 
 
 static void Create_Table()	// NAME 2 builder: makes the table on the first PermStringInit (the asserts on lines 63 / 76); inlined, no thunk
 {
-	if (s_Init_Count++ == 0) {
+	if (s_Count++ == 0) {
 		G_ASSERT(s_Table == 0);
 		if (s_Table == 0) {
 			int size = 1500;
@@ -81,7 +81,7 @@ static void Create_Table()	// NAME 2 builder: makes the table on the first PermS
 
 static void Destroy_Table()	// NAME 2 builder: frees the table on the last PermStringInit (the assert on line 85); inlined, no thunk
 {
-	if (--s_Init_Count == 0) {
+	if (--s_Count == 0) {
 		G_ASSERT(s_Table != 0);
 		if (s_Table != 0) {
 			for (int i = 0; i < s_Table_Size; i++) {
