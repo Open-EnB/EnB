@@ -41,7 +41,7 @@ public:
 	virtual void *Unknown_1C() { return(0); }								// +0x1C 0x68C0F0
 	virtual SkillRenderClass *Unknown_20() { return(0); }					// +0x20 0x68B450 (SkillRenderClass: itself)
 	virtual void *Unknown_24() { return(0); }								// +0x24 0x68B470
-	virtual const char *Unknown_28(std::string *string);					// +0x28 0x6A8610  // NAME 1 [string]: neutral
+	virtual const char *Get_Tooltip_String(std::string *string);					// +0x28 0x6A8610  // NAME 5 thunk confirmed [string 2]; was Unknown_28: all five slots land
 	virtual void Update_Render(bool force);									// +0x2C 0x6A87A0  // NAME 5 thunk [force 3 agree]: neutral / thunk order confirmed, binary.md 5.11
 	virtual int Set_Sort_Level(int level);										// +0x30 0x6A89A0 (the sort level, one below)	// NAME 5 thunk confirmed [level 3 agree]; was Unknown_30
 	virtual TextureClass *Unknown_34() { return(0); }						// +0x34 0x6A7BB0 (the slot's texture)

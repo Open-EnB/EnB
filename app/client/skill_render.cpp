@@ -377,11 +377,11 @@ void SkillRenderClass::Set_Slot(int slot)
 
 
 // 0x6A7150
-const char *SkillRenderClass::Unknown_28(std::string *string)
+const char *SkillRenderClass::Get_Tooltip_String(std::string *string)
 {
 	FAIL_IF(!string) return(0);
 
-	SlotDataRenderClass::Unknown_28(string);
+	SlotDataRenderClass::Get_Tooltip_String(string);
 	if (SlotType == 1) {
 		return("LOC_SHORTCUT_OPEN");
 	}
