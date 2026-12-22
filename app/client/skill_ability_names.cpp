@@ -23,7 +23,7 @@
 std::vector<Unknown815320Struct *> SkillAbilityNamesDatabase::_AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
 std::vector<SkillAbilitiesStruct> SkillAbilityNamesDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
 std::hash_map<std::string, unsigned int> SkillAbilityNamesDatabase::_AbilityIndex;			// 0xBE8DC8  // NAME 2: describes what it does
-int SkillAbilityNamesDatabase::_NumActivated;															// 0xBE8DF8  // NAME 2: describes what it does
+int SkillAbilityNamesDatabase::_NumActivated = 0;															// 0xBE8DF8  // NAME 2: describes what it does
 
 
 // 0x814430

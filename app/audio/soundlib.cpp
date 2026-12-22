@@ -404,11 +404,11 @@ public:
 };
 static SoundLibBridgeClass TheSoundLibraryBridge;		// 0xBDAC40  // NAME 3 agree qwen+sonnet; was _Bridge: what it holds
 
-WWAudioClass *SoundLibrary::AudioInstance;
-AudibleSoundClass *SoundLibrary::_CurrentDialog;
-SoundDefinition *SoundLibrary::_NextDialogDef;  // NAME 2 builder
-char *SoundLibrary::_NextDialogName;
-bool SoundLibrary::_PlayUndefined;
+WWAudioClass *SoundLibrary::AudioInstance = NULL;
+AudibleSoundClass *SoundLibrary::_CurrentDialog = NULL;
+SoundDefinition *SoundLibrary::_NextDialogDef = NULL;  // NAME 2 builder
+char *SoundLibrary::_NextDialogName = NULL;
+bool SoundLibrary::_PlayUndefined = false;
 
 
 void SoundLibrary::Init()
