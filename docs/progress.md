@@ -8,7 +8,7 @@ Newest first within each section. Dates are when the entry was written.
 
 - **#703, still open:** the LOGIN buffer and `_ActiveUI` were 0x48 and 0x40 off, `Vector3Randomizer::Randomizer` 0x2E0; now 0x8, 0x8 and 0x20.
   `.bss` slides in seven places instead of about 30 (`bsskey.py steps`, new). Each is one named object: see §4 item 1.
-- **Image** (`no-thunk`, strict two-stage link): 7,972,936 -> 7,997,507 of 8,053,720 equal. Pairs: 0 lost, 2 gained.
+- **Image** (`no-thunk`, strict two-stage link): 7,972,936 -> 7,997,507 of 8,053,720 equal. Pairs: 0 lost, 1 gained.
 - **177 -> 204 of 216 objects have the client's order**, by seven builders. Most of the names are order-fit (NAME 2, provisional: they describe, they are
   not proven). version and unknown_screenfade stay out of order: names that only sort were refused (D319).
 - **Unreferenced `.bss`**, in the form htmlview and ui_mfd already had: gadget 8, sclient 4, dbgmgr 4, encode 4, name 2, unknown_7cef30 6,
