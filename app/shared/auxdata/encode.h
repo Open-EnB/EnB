@@ -2,7 +2,7 @@
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\auxdata\encode.h (name assumed from encode.cpp:
-**	the root's codec select 0x4A3FA0, in another object, uses TheRecordCodec and Get_Tree_Codec, so
+**	the root's codec select 0x4A3FA0, in another object, uses RecordCodec and Get_Tree_Codec, so
 **	the client declared them in a header)
 **
 **	The aux-data encoders and decoders of encode.cpp: the two codecs (record form, tree form), the
@@ -29,7 +29,7 @@ class DurationClass;
 // ------------------------------------------------------------------------- the field lists
 
 // One entry of a field list (8 bytes, pooled: 0xBE3AE8, blocks of 256)
-class DeltaListNodeClass;
+class ItemListNodeClass;
 
 // A singly linked list of fields (0xC bytes), appended at the tail
 class DeltaListClass  // NAME 2: describes what it does
@@ -39,8 +39,8 @@ public:
 	~DeltaListClass();													// 0x4AA710 (out of line)
 	void Add(DeltaItem * const &delta);							// 0x4AA750  // NAME 2 builder [delta 2]: describes what it does
 
-	DeltaListNodeClass *Head;			// +0x00  // NAME 2: describes what it does
-	DeltaListNodeClass **Tail;			// +0x04 the last node's Next (or Head)  // NAME 2: describes what it does
+	ItemListNodeClass *Head;			// +0x00  // NAME 2: describes what it does
+	ItemListNodeClass **Tail;			// +0x04 the last node's Next (or Head)  // NAME 2: describes what it does
 	int Count;								// +0x08  // NAME 2: describes what it does
 };
 
@@ -91,10 +91,10 @@ public:
 };
 
 // A leaf's record (vtable 0xAEB2C4, 0xC bytes, pooled: 0xBE3AD0, blocks of 128)
-class LeafRecordClass : public RecordClass, public AutoPoolClass<LeafRecordClass, 128>  // NAME 3 agree qwen+sonnet: describes what it does
+class DeltaItemRecordClass : public RecordClass, public AutoPoolClass<DeltaItemRecordClass, 128>  // NAME 2 builder; was LeafRecordClass: order-fit (D319); a DeltaItem's record; encode.cpp's note
 {
 public:
-	LeafRecordClass(DeltaItem *delta, bool updated) : Delta(delta), Updated(updated) {}  // NAME 2 builder [delta 2, updated 2]
+	DeltaItemRecordClass(DeltaItem *delta, bool updated) : Delta(delta), Updated(updated) {}  // NAME 2 builder [delta 2, updated 2]
 	virtual int Unknown_04() { return 0; }										// 0x4AA0F0
 	virtual bool Unknown_08(LinearBuffer *buf) { if (Updated) { return Delta->Unknown_0C(*buf); } return true; }	// 0x4AA110  // NAME 1 neutral [buf 2]: writes the tree form
 
@@ -104,10 +104,10 @@ public:
 
 // A compound's record (vtable 0xAEB2D4, 0x30 bytes, pooled: 0xBE3AB8, blocks of 128): a bit per
 // child for each state, or the whole compound in one state
-class CompoundRecordClass : public RecordClass, public AutoPoolClass<CompoundRecordClass, 128>  // NAME 3 agree qwen+sonnet: describes what it does
+class DeltaContainerRecordClass : public RecordClass, public AutoPoolClass<DeltaContainerRecordClass, 128>  // NAME 2 builder; was CompoundRecordClass: order-fit (D319); a DeltaContainer's record; encode.cpp's note
 {
 public:
-	CompoundRecordClass(DeltaContainer *compound, bool whole) :
+	DeltaContainerRecordClass(DeltaContainer *compound, bool whole) :  // NAME 2 builder [compound 2, whole 2]
 		Compound(compound),
 		Updated(compound->Get_Size()),		// 0x4A9C30 calls this one size() out of line in its first record: one layer deeper than the other two
 		Defaulted(compound->Items.size()),
@@ -137,17 +137,17 @@ public:
 	bool Whole;								// +0x2C the compound itself is in a list  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-class DeltaListNodeClass : public AutoPoolClass<DeltaListNodeClass, 256>  // NAME 2: describes what it does
+class ItemListNodeClass : public AutoPoolClass<ItemListNodeClass, 256>  // NAME 2 builder; was DeltaListNodeClass: order-fit (D319); a DeltaListClass node: one DeltaItem; encode.cpp's note
 {
 public:
-	DeltaListNodeClass(DeltaItem *delta)  // NAME 2 builder [delta 2]
+	ItemListNodeClass(DeltaItem *delta)  // NAME 2 builder [delta 2]
 		: Delta(delta), Next(0)
 	{
 	}
 
 
 	DeltaItem *Delta;					// +0x00  // NAME 2: describes what it does
-	DeltaListNodeClass *Next;			// +0x04  // NAME 2: describes what it does
+	ItemListNodeClass *Next;			// +0x04  // NAME 2: describes what it does
 };
 
 // The records of a tree's fields, indexed by their ids (DeltaItem::Unknown7C); size 8
@@ -167,7 +167,7 @@ public:
 // ------------------------------------------------------------------------- the codecs
 
 // The decoders of an aux-data update. The root's decode (DeltaContainer::Decode, 0x4A3FA0)
-// reads one byte and picks one: 0 the record form (TheRecordCodec), else the tree form
+// reads one byte and picks one: 0 the record form (RecordCodec), else the tree form
 // (Get_Tree_Codec()). Neither codec's constructor stores a vtable for the common base, so it is
 // declared novtable.
 class __declspec(novtable) DeltaCodecClass  // NAME 2 [DeltaCodecClass]: describes what it does
@@ -207,12 +207,12 @@ class TreeCodecHolderClass  // NAME 3 agree qwen+sonnet: describes what it does
 public:
 	TreeCodecHolderClass(TreeCodecClass *&codec);		// 0x4A99E0	// NAME 3 agree qwen+sonnet
 	~TreeCodecHolderClass();									// 0x4A9A50
-	static TreeCodecHolderClass Holder;						// 0xBE3AB0 (initialiser 0x4A9970; atexit 0x4A99A0 guarded, bit 4 of 0xBE3AFD after the pools': a static member)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	static TreeCodecHolderClass TheInstance;						// 0xBE3AB0 (initialiser 0x4A9970; atexit 0x4A99A0 guarded, bit 4 of 0xBE3AFD after the pools': a static member)  // NAME 2 builder; was Holder: order-fit (D319); the one object of the class; encode.cpp's note
 
 	TreeCodecClass *Codec;  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-extern RecordCodecClass TheRecordCodec;		// 0xBE3AB4  // NAME 3 agree qwen+sonnet; was RecordCodec: describes what it does
+extern RecordCodecClass RecordCodec;		// 0xBE3AB4  // NAME 2 builder; was TheRecordCodec: order-fit (D319); the one RecordCodecClass; encode.cpp's note
 DeltaCodecClass *Get_Tree_Codec();			// 0x4A9B80  // NAME 3 agree qwen+sonnet: describes what it does
 
 #endif //__ENCODE_H
