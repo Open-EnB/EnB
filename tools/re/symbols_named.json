@@ -16825,25 +16825,25 @@
  },
  {
   "address": "0x67D780",
-  "symbol": "?Unknown_67D780@ChatHistoryManager@@QAEAAUUnknown67D430EntryStruct@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "symbol": "?Unknown_67D780@ChatHistoryManager@@QAEAAVChatHistoryClass@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown67D430Class::Unknown_67D780; thunk order (FS, run 2026-12-04): class ChatHistoryManager (was ChatHistoryClass) lands in 2 of 3 slots, chance 8.2e-05 (probable)",
   "replaces": "?Unknown_67D780@ChatHistoryClass@@QAEAAUUnknown67D430EntryStruct@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
  },
  {
   "address": "0x67D980",
-  "symbol": "?Unknown_67D980@ChatHistoryManager@@QAEABUUnknown67D430EntryStruct@@IPAH@Z",
+  "symbol": "?Get_Oldest_Line@ChatHistoryManager@@QBEABVChatHistoryClass@@IPAH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown67D430Class::Unknown_67D980; thunk order (FS, run 2026-12-04): class ChatHistoryManager (was ChatHistoryClass) lands in 2 of 3 slots, chance 8.2e-05 (probable)",
   "replaces": "?Unknown_67D980@ChatHistoryClass@@QAEABUUnknown67D430EntryStruct@@IPAH@Z"
  },
  {
   "address": "0x67DA60",
-  "symbol": "?Unknown_67DA60@ChatHistoryManager@@QAEABUUnknown67D430EntryStruct@@IPAH@Z",
+  "symbol": "?Get_Newest_Line@ChatHistoryManager@@QBEABVChatHistoryClass@@IPAH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown67D430Class::Unknown_67DA60; thunk order (FS, run 2026-12-04): class ChatHistoryManager (was ChatHistoryClass) lands in 2 of 3 slots, chance 8.2e-05 (probable)",
   "replaces": "?Unknown_67DA60@ChatHistoryClass@@QAEABUUnknown67D430EntryStruct@@IPAH@Z"
  },
  {
   "address": "0x67DB40",
-  "symbol": "?Unknown_67DB40@ChatHistoryManager@@QAEHH@Z",
+  "symbol": "?Unknown_67DB40@ChatHistoryManager@@QBEHH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown67D430Class::Unknown_67DB40; thunk order (FS, run 2026-12-04): class ChatHistoryManager (was ChatHistoryClass) lands in 2 of 3 slots, chance 8.2e-05 (probable)",
   "replaces": "?Unknown_67DB40@ChatHistoryClass@@QAEHH@Z"
  },
