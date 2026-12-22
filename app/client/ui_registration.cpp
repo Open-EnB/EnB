@@ -42,23 +42,23 @@
 
 
 
-static const int Unknown_BE5DC8 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08CB4;  // NAME 1 [Unknown_BE5DC8]: 0xBE5DC8
-static const int Unknown_BE5DC4 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DC4]: 0xBE5DC4
-static const int Unknown_BE5DE4 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DE4]: 0xBE5DE4
-static const int Unknown_BE5DCC = Unknown_B08CB0 | Unknown_B08C98;  // NAME 1 [Unknown_BE5DCC]: 0xBE5DCC
-static const int Unknown_BE5DA8 = Unknown_B08CB0 | TextGadgetFlags | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DA8]: 0xBE5DA8
-static const int Unknown_BE5DB4 = Unknown_B08CB0 | TextGadgetFlags | Unknown_B08C90;  // NAME 1 [Unknown_BE5DB4]: 0xBE5DB4
-static const int Unknown_BE5DA4 = Unknown_B08CB0 | TextGadgetFlags;  // NAME 1 [Unknown_BE5DA4]: 0xBE5DA4
-static const int Unknown_BE5DBC = Unknown_B08CB0 | Unknown_B08C98 | Unknown_B08CB8 | Unknown_B08C90;  // NAME 1 [Unknown_BE5DBC]: 0xBE5DBC
-static const int Unknown_BE5DD4 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08C90;  // NAME 1 [Unknown_BE5DD4]: 0xBE5DD4
-static const int Unknown_BE5DD8 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DD8]: 0xBE5DD8
-static const int Unknown_BE5DB8 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08C90;  // NAME 1 [Unknown_BE5DB8]: 0xBE5DB8
-static const int Unknown_BE5DAC = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08C94 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DAC]: 0xBE5DAC
-static const int Unknown_BE5DD0 = Unknown_B08CB0 | Unknown_B08C98;  // NAME 1 [Unknown_BE5DD0]: 0xBE5DD0
-static const int Unknown_BE5DC0 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08C90;  // NAME 1 [Unknown_BE5DC0]: 0xBE5DC0
-static const int Unknown_BE5DB0 = Unknown_B08CB0 | Unknown_B08C98;  // NAME 1 [Unknown_BE5DB0]: 0xBE5DB0
-static const int Unknown_BE5DE0 = Unknown_BE5DC8;  // NAME 1 [Unknown_BE5DE0]: 0xBE5DE0
-static const int Unknown_BE5DDC = (Unknown_BE5DAC & ~Unknown_B08CB0) | Unknown_B08CAC;  // NAME 1 [Unknown_BE5DDC]: 0xBE5DDC
+static const int UsernameFieldFlags = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08CB4;  // NAME 2 builder: order-fit, provisional: the username entry; was Unknown_BE5DC8
+static const int PasswordFlags = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8;  // NAME 2 builder: order-fit, provisional: the password and retype entries; was Unknown_BE5DC4
+static const int AddressEntryFlags = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 2 builder: order-fit, provisional: the two address line entries; was Unknown_BE5DE4
+static const int PhoneEntryFlags = Unknown_B08CB0 | Unknown_B08C98;  // NAME 2 builder: order-fit, provisional: the phone entry; was Unknown_BE5DCC
+static const int FullNameEditFlags = Unknown_B08CB0 | TextGadgetFlags | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 2 builder: order-fit, provisional: the first and last name entries; was Unknown_BE5DA8
+static const int StateCodeFlags = Unknown_B08CB0 | TextGadgetFlags | Unknown_B08C90;  // NAME 2 builder: order-fit, provisional: the two-letter state entry; was Unknown_BE5DB4
+static const int ProvinceFlags = Unknown_B08CB0 | TextGadgetFlags;  // NAME 2 builder: order-fit, provisional: the second address form state entry (ENTRY_STATE_RG_D4, 20 characters); was Unknown_BE5DA4
+static const int ZipCodeEntryFlags = Unknown_B08CB0 | Unknown_B08C98 | Unknown_B08CB8 | Unknown_B08C90;  // NAME 2 builder: order-fit, provisional: the zip code entry; was Unknown_BE5DBC
+static const int PostalCodeFieldFlags = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08C90;  // NAME 2 builder: order-fit, provisional: the second address form postal code entry; was Unknown_BE5DD4
+static const int CityEditFlags = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 2 builder: order-fit, provisional: the city entry; was Unknown_BE5DD8
+static const int SerialCodeFlags = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08C90;  // NAME 2 builder: order-fit, provisional: the registration code entries (RG_E1, RG_K1); was Unknown_BE5DB8
+static const int EmailFlags = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08C94 | Unknown_B08CB8;  // NAME 2 builder: order-fit, provisional: the account and parental e-mail entries; was Unknown_BE5DAC
+static const int CardNumberFlags = Unknown_B08CB0 | Unknown_B08C98;  // NAME 2 builder: order-fit, provisional: the card number entry; was Unknown_BE5DD0
+static const int IssueNumberInputFlags = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08C90;  // NAME 2 builder: order-fit, provisional: the card issuer number entry; was Unknown_BE5DC0
+static const int ExpiryDateFlags = Unknown_B08CB0 | Unknown_B08C98;  // NAME 2 builder: order-fit, provisional: the card month and year entries; was Unknown_BE5DB0
+static const int ForgotUsernameFlags = UsernameFieldFlags;  // NAME 2 builder: order-fit, provisional: the username entry of RG_A9; was Unknown_BE5DE0
+static const int RecoveryEmailFlags = (EmailFlags & ~Unknown_B08CB0) | Unknown_B08CAC;  // NAME 2 builder: order-fit, provisional: the e-mail entry of RG_A8, after RADIO_FORGOT; was Unknown_BE5DDC
 static const char *Unknown_B85ECC = "()-";  // NAME 1 [Unknown_B85ECC]: client .data 0xB85ECC
 static const char *Unknown_B85ED0 = "@.-_";  // NAME 1 [Unknown_B85ED0]: client .data 0xB85ED0
 static const char *Unknown_B85ED4 = "#.-";  // NAME 1 [Unknown_B85ED4]: client .data 0xB85ED4
@@ -1305,21 +1305,21 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A10",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A10",0,0,0);
 			break;
 		case 7:
-			Unknown_5F2D30(0x13,"ENTRY_EMAIL","ENTRY_EMAIL_RG_A8",0x28,Unknown258.c_str(),0,0,Unknown_BE5DDC, Unknown_B85ED0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A8",0,0,0);
+			Unknown_5F2D30(0x13,"ENTRY_EMAIL","ENTRY_EMAIL_RG_A8",0x28,Unknown258.c_str(),0,0,RecoveryEmailFlags, Unknown_B85ED0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A8",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A8",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A8",0,0,0);
 			if (Unknown258.empty()) {
 				Unknown_5F8CD0(0x13, true);
 			}
 			break;
 		case 8:
-			Unknown_5F2D30(10,"ENTRY_USERNAME","ENTRY_NAME_RG_A9",0x10,Unknown248.c_str(),0,0,Unknown_BE5DE0, 0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A9",0,0,0);
+			Unknown_5F2D30(10,"ENTRY_USERNAME","ENTRY_NAME_RG_A9",0x10,Unknown248.c_str(),0,0,ForgotUsernameFlags, 0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A9",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A9",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A9",0,0,0);
 			if (Unknown248.empty()) {
 				Unknown_5F8CD0(10, true);
 			}
 			break;
 		case 1:
-			Unknown_5F2D30(10,"Entry_Username","Entry_Username_RG_A2",0x10,Unknown1D8.c_str(),0xb,0, Unknown_BE5DC8,0); Unknown_5F2D30(0xb,"Entry_Password","Entry_Password_RG_A2",0x10,Unknown1E8.c_str(),10,1, Unknown_BE5DC4,Unknown_B85EDC);
+			Unknown_5F2D30(10,"Entry_Username","Entry_Username_RG_A2",0x10,Unknown1D8.c_str(),0xb,0, UsernameFieldFlags,0); Unknown_5F2D30(0xb,"Entry_Password","Entry_Password_RG_A2",0x10,Unknown1E8.c_str(),10,1, PasswordFlags,Unknown_B85EDC);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A2",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A2",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A2",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG2")) {
@@ -1330,8 +1330,8 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 3:
-			Unknown_5F2D30(10,"Entry_Username","Entry_Username_RG_A5",0x10,Unknown1D8.c_str(),0xb,0, Unknown_BE5DC8,0); Unknown_5F2D30(0xb,"Entry_Password","Entry_Password_RG_A5",0x10,Unknown1E8.c_str(),0xc,1, Unknown_BE5DC4,0);
-			Unknown_5F2D30(0xc,"Entry_Retype","Entry_Retype_RG_A5",0x10,Unknown1F8.c_str(),10,1, Unknown_BE5DC4,0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A5",0,0,0);
+			Unknown_5F2D30(10,"Entry_Username","Entry_Username_RG_A5",0x10,Unknown1D8.c_str(),0xb,0, UsernameFieldFlags,0); Unknown_5F2D30(0xb,"Entry_Password","Entry_Password_RG_A5",0x10,Unknown1E8.c_str(),0xc,1, PasswordFlags,0);
+			Unknown_5F2D30(0xc,"Entry_Retype","Entry_Retype_RG_A5",0x10,Unknown1F8.c_str(),10,1, PasswordFlags,0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A5",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A5",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A5",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG3")) {
 				UnknownBC->Get_Unknown198()->Start_Tutorial("REG3", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG3");
@@ -1349,7 +1349,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 4:
-			Unknown_5F2D30(10,"Entry_Username","ENTRY_USERNAME_RG_A6",0x10,Unknown1D8.c_str(),0xb,0, Unknown_BE5DC8,0); Unknown_5F2D30(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A6",0x10,Unknown208.c_str(),10,1, Unknown_BE5DC4,0);
+			Unknown_5F2D30(10,"Entry_Username","ENTRY_USERNAME_RG_A6",0x10,Unknown1D8.c_str(),0xb,0, UsernameFieldFlags,0); Unknown_5F2D30(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A6",0x10,Unknown208.c_str(),10,1, PasswordFlags,0);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A6",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A6",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A6",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG5")) {
@@ -1360,7 +1360,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 5:
-			Unknown_5F2D30(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A7",0x10,Unknown1E8.c_str(),0xc,1, Unknown_BE5DC4,0); Unknown_5F2D30(0xc,"Entry_Retype","ENTRY_RETYPE_RG_A7",0x10,Unknown1F8.c_str(),0xb,1, Unknown_BE5DC4,0);
+			Unknown_5F2D30(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A7",0x10,Unknown1E8.c_str(),0xc,1, PasswordFlags,0); Unknown_5F2D30(0xc,"Entry_Retype","ENTRY_RETYPE_RG_A7",0x10,Unknown1F8.c_str(),0xb,1, PasswordFlags,0);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A7",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A7",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A7",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG6")) {
@@ -1384,7 +1384,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			break;
 		case 10:
 			{
-				Unknown_5F2D30(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, Unknown3C4.Email.c_str(), 0, 0, Unknown_BE5DAC, Unknown_B85ED0);
+				Unknown_5F2D30(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, Unknown3C4.Email.c_str(), 0, 0, EmailFlags, Unknown_B85ED0);
 				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5); Fill_Year_Combo(1900, Unknown124.tm_year + 1900);
 				if (Unknown3C4.BirthYear > 0) { char buffer[6];
 					_snprintf(buffer, 5, "%d", (int)Unknown3C4.BirthYear); Unknown108[0x16].Combo->Select_By_Text(buffer);
@@ -1433,7 +1433,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 16:
-			Unknown_5F2D30(0x13,"ENTRY_PARENT","ENTRY_PARENT_RG_C3",0x28,Unknown3C4.ParentalEmail.c_str(),0,0, Unknown_BE5DAC,Unknown_B85ED0);
+			Unknown_5F2D30(0x13,"ENTRY_PARENT","ENTRY_PARENT_RG_C3",0x28,Unknown3C4.ParentalEmail.c_str(),0,0, EmailFlags,Unknown_B85ED0);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C3",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C3",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C3",0,0,0);
@@ -1446,7 +1446,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 0x11:
-			Unknown_5F2D30(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_E1", 0x13, Unknown228.c_str(), 0x2B, 0, Unknown_BE5DB8, 0);
+			Unknown_5F2D30(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_E1", 0x13, Unknown228.c_str(), 0x2B, 0, SerialCodeFlags, 0);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_E1",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_E1",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_E1",0,0,0);
@@ -1460,7 +1460,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 0x14:
-			Unknown_5F2D30(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_K1", 0x13, Unknown238.c_str(), 0x2B, 0, Unknown_BE5DB8, 0);
+			Unknown_5F2D30(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_K1", 0x13, Unknown238.c_str(), 0x2B, 0, SerialCodeFlags, 0);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_K1",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_K1",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_K1",0,0,0);
@@ -1475,15 +1475,15 @@ void RegistrationInterface::Unknown_5F3770(int state)
 		case 0xC:
 			{
 
-				Unknown_5F2D30(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D3",0x32,Unknown478.Unknown04.c_str(),0x1b,0, Unknown_BE5DA8,0);
-				Unknown_5F2D30(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D3",0x32,Unknown478.Unknown14.c_str(),0x1c,0, Unknown_BE5DA8,0);
-				Unknown_5F2D30(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D3",0x32,Unknown478.Unknown24.c_str(),0x1d,0, Unknown_BE5DE4,Unknown_B85ED4);
-				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D3",0x32,Unknown478.Unknown34.c_str(),0x1e,0, Unknown_BE5DE4,Unknown_B85ED4);
-				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D3",0x32,Unknown478.Unknown44.c_str(),0x1f,0, Unknown_BE5DD8,0);
-				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D3",2,Unknown478.Unknown54.c_str(),0x20,0,Unknown_BE5DB4, 0);
-				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D3",10,Unknown478.PostalCode.c_str(),0x21,0,Unknown_BE5DBC, Unknown_B85ED8);
-				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,Unknown478.Phone.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
-				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D3",0x10,Unknown478.UnknownA8.c_str(),0,0, Unknown_BE5DD0,0);
+				Unknown_5F2D30(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D3",0x32,Unknown478.Unknown04.c_str(),0x1b,0, FullNameEditFlags,0);
+				Unknown_5F2D30(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D3",0x32,Unknown478.Unknown14.c_str(),0x1c,0, FullNameEditFlags,0);
+				Unknown_5F2D30(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D3",0x32,Unknown478.Unknown24.c_str(),0x1d,0, AddressEntryFlags,Unknown_B85ED4);
+				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D3",0x32,Unknown478.Unknown34.c_str(),0x1e,0, AddressEntryFlags,Unknown_B85ED4);
+				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D3",0x32,Unknown478.Unknown44.c_str(),0x1f,0, CityEditFlags,0);
+				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D3",2,Unknown478.Unknown54.c_str(),0x20,0,StateCodeFlags, 0);
+				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D3",10,Unknown478.PostalCode.c_str(),0x21,0,ZipCodeEntryFlags, Unknown_B85ED8);
+				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,Unknown478.Phone.c_str(),0x23,0, PhoneEntryFlags,Unknown_B85ECC);
+				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D3",0x10,Unknown478.UnknownA8.c_str(),0,0, CardNumberFlags,0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
 				if (!Unknown478.Country.empty()) {
@@ -1674,18 +1674,18 @@ void RegistrationInterface::Unknown_5F3770(int state)
 		case 0xD:
 			{
 
-				Unknown_5F2D30(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D4",0x32,Unknown478.Unknown04.c_str(),0x1b,0, Unknown_BE5DA8,0);
-				Unknown_5F2D30(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D4",0x32,Unknown478.Unknown14.c_str(),0x1c,0, Unknown_BE5DA8,0);
-				Unknown_5F2D30(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D4",0x32,Unknown478.Unknown24.c_str(),0x1d,0, Unknown_BE5DE4,Unknown_B85ED4);
-				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D4",0x32,Unknown478.Unknown34.c_str(),0x1e,0, Unknown_BE5DE4,Unknown_B85ED4);
-				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D4",0x32,Unknown478.Unknown44.c_str(),0x1f,0, Unknown_BE5DD8,0);
-				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D4",0x14,Unknown478.Unknown54.c_str(),0x20,0, Unknown_BE5DA4,0);
-				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D4",10,Unknown478.PostalCode.c_str(),0x21,0,Unknown_BE5DD4, Unknown_B85ED8);
-				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D4",0xf,Unknown478.Phone.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
-				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D4",0x14,Unknown478.UnknownA8.c_str(),0x25,0, Unknown_BE5DD0,0);
-				Unknown_5F2D30(0x25,"ENTRY_MONTH","ENTRY_MONTH_RG_D4",2,Unknown478.StartMonth.c_str(),0x26,0,Unknown_BE5DB0, 0);
-				Unknown_5F2D30(0x26,"ENTRY_YEAR","ENTRY_YEAR_RG_D4",4,Unknown478.StartYear.c_str(),0x24,0,Unknown_BE5DB0,0);
-				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.Issuer.c_str(),0,0,Unknown_BE5DC0, 0);
+				Unknown_5F2D30(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D4",0x32,Unknown478.Unknown04.c_str(),0x1b,0, FullNameEditFlags,0);
+				Unknown_5F2D30(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D4",0x32,Unknown478.Unknown14.c_str(),0x1c,0, FullNameEditFlags,0);
+				Unknown_5F2D30(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D4",0x32,Unknown478.Unknown24.c_str(),0x1d,0, AddressEntryFlags,Unknown_B85ED4);
+				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D4",0x32,Unknown478.Unknown34.c_str(),0x1e,0, AddressEntryFlags,Unknown_B85ED4);
+				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D4",0x32,Unknown478.Unknown44.c_str(),0x1f,0, CityEditFlags,0);
+				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D4",0x14,Unknown478.Unknown54.c_str(),0x20,0, ProvinceFlags,0);
+				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D4",10,Unknown478.PostalCode.c_str(),0x21,0,PostalCodeFieldFlags, Unknown_B85ED8);
+				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D4",0xf,Unknown478.Phone.c_str(),0x23,0, PhoneEntryFlags,Unknown_B85ECC);
+				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D4",0x14,Unknown478.UnknownA8.c_str(),0x25,0, CardNumberFlags,0);
+				Unknown_5F2D30(0x25,"ENTRY_MONTH","ENTRY_MONTH_RG_D4",2,Unknown478.StartMonth.c_str(),0x26,0,ExpiryDateFlags, 0);
+				Unknown_5F2D30(0x26,"ENTRY_YEAR","ENTRY_YEAR_RG_D4",4,Unknown478.StartYear.c_str(),0x24,0,ExpiryDateFlags,0);
+				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.Issuer.c_str(),0,0,IssueNumberInputFlags, 0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
 				if (!Unknown478.Country.empty()) { Unknown108[0x19].Combo->Select_By_Text(Unknown478.Country.c_str()); Unknown108[0x19].Combo->Enable(0); }
@@ -4446,7 +4446,7 @@ void RegistrationInterface::Unknown_603B20()
 **	  +0x90 / +0x91, two more strings).
 **
 **	Builder RG1, 2026-11-06:
-**	- The object opens at 0x5EED20: 17 dynamic initializers of the text fields' flags (Unknown_BE5DC8 .. Unknown_BE5DDC,
+**	- The object opens at 0x5EED20: 17 dynamic initializers of the text fields' flags (UsernameFieldFlags .. RecoveryEmailFlags,
 **	  written in their order at the top of the file; 0xB08C90-0xB08CB8 are textgadg.h's flags), then the constructor
 **	  0x5EF0B0, and runs at least to the out-of-line vector helpers 0x60B760-0x60C350.
 **	- The classes moved to ui_registration.h under __UI_REGISTRATION_MEMBERS (provisional, D137): they filled the lines
