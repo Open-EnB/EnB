@@ -2058,7 +2058,7 @@ Base copy: reconstructed. Headers: 729 from reconstructed.
 | client/skill_data_peek.cpp | reconstructed | 29 | 0 | - | - | - |  |
 | common/skill_level_availability.cpp | reconstructed | 4 | 0 | - | - | - |  |
 | client/skill_render.cpp | reconstructed | 36 | 0 | - | - | - |  |
-| client/skillnam.cpp | reconstructed | 70 | 0 | - | - | - |  |
+| client/skillnam.cpp | reconstructed | 71 | 0 | - | - | - |  |
 | client/slot_data.cpp | reconstructed | 31 | 0 | - | - | - |  |
 | client/slot_data_render.cpp | reconstructed | 58 | 0 | - | - | - |  |
 | client/smouse.cpp | reconstructed | 16 | 0 | - | - | - |  |
