@@ -1197,7 +1197,7 @@ void AvatarClass::Set_Part_Metal(int index, int metal)
 void AvatarClass::Apply_Appearance_Colors(EnvironmentMapManagerClass *env_maps)
 {
 	if (env_maps) {
-		std::vector<ColorizationRegionStruct> regions;
+		std::vector<RegionMaterialDefStruct> regions;
 
 		ColorizationHalfStruct primary;
 		ColorizationHalfStruct secondary;
@@ -1216,7 +1216,7 @@ void AvatarClass::Apply_Appearance_Colors(EnvironmentMapManagerClass *env_maps)
 
 
 
-		regions.push_back(ColorizationRegionStruct(primary, secondary));
+		regions.push_back(RegionMaterialDefStruct(primary, secondary));
 		primary.Unknown00 = Desc.Pants_Primary_Metal;
 		if (primary.Unknown00 >= 0) {
 			primary.Unknown04.Set(1.0f, 1.0f, 1.0f);
@@ -1232,7 +1232,7 @@ void AvatarClass::Apply_Appearance_Colors(EnvironmentMapManagerClass *env_maps)
 
 
 
-		regions.push_back(ColorizationRegionStruct(primary, secondary));
+		regions.push_back(RegionMaterialDefStruct(primary, secondary));
 		Unknown_80FCE0(BodyObj.Peek(), regions, env_maps, &Desc.Skin_Color);
 		Unknown_80FCE0(HeadObj.Peek(), regions, env_maps, &Desc.Skin_Color);
 	}
