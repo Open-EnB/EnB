@@ -2,10 +2,10 @@
 #include "pkeffect.h"
 #include <stdio.h>
 
-const float DefaultScale = 1.0f;	// 0xB0A394: the effects' default Scale  // NAME 3 agree qwen+sonnet: what it holds
-static Vector3 DefaultHSVShift(0.0f, 0.0f, 0.0f);	// 0xBF4150 (its initialiser 0x8826B0 opens the object)  // NAME 3 agree qwen+sonnet: what it holds
-static Vector3 DefaultTargetOffset(0.0f, 0.0f, 0.0f);	// 0xBF4160 (its initialiser 0x8826E0)  // NAME 3 agree qwen+sonnet: what it holds
-const float DefaultSpeedup = 1.0f;	// 0xB0A398: the effects' default Speedup  // NAME 3 agree qwen+sonnet: what it holds
+const float Default_Scale = 1.0f;	// 0xB0A394: the effects' default Scale  // NAME 2 builder: what it holds; was DefaultScale (the family's style, camctrl_dock's Default_Speed)
+static Vector3 Default_HSV_Shift(0.0f, 0.0f, 0.0f);	// 0xBF4150 (its initialiser 0x8826B0 opens the object)  // NAME 2 builder: order-fit (bssorder), what it holds; was DefaultHSVShift (key 887: the client puts it before Default_Target_Offset, 161). One style tried first (Default_ words, as camctrl_dock.cpp): key 431 < 669; about 20 styles looked at, 14 fit: a coin flip, no evidence beyond the order
+static Vector3 Default_Target_Offset(0.0f, 0.0f, 0.0f);	// 0xBF4160 (its initialiser 0x8826E0)  // NAME 2 builder: order-fit (bssorder), what it holds; was DefaultTargetOffset (161)
+const float Default_Speedup = 1.0f;	// 0xB0A398: the effects' default Speedup  // NAME 2 builder: what it holds; was DefaultSpeedup
 
 
 ObjectEffectPacketClass::ObjectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int game_id, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift) :
@@ -29,8 +29,8 @@ ObjectEffectPacketClass::ObjectEffectPacketClass(PacketClass *raw) :
 	GameID(0),
 	Duration(0),
 	EffectDescID(0),
-	Scale(DefaultScale),
-	HSVShift(DefaultHSVShift)
+	Scale(Default_Scale),
+	HSVShift(Default_HSV_Shift)
 {
 	unsigned int flags = 0;
 	Read_Flags(raw, &flags);
@@ -82,10 +82,10 @@ unsigned int ObjectEffectPacketClass::Get_Flags()
 	Set_Flag(&flags, 0, EffectID != 0);
 	Set_Flag(&flags, 1, TimeStamp != 0);
 	Set_Flag(&flags, 2, Duration != 0);
-	Set_Flag(&flags, 3, Scale != DefaultScale);
-	Set_Flag(&flags, 4, HSVShift.X != DefaultHSVShift.X);
-	Set_Flag(&flags, 5, HSVShift.Y != DefaultHSVShift.Y);
-	Set_Flag(&flags, 5, HSVShift.Z != DefaultHSVShift.Z);
+	Set_Flag(&flags, 3, Scale != Default_Scale);
+	Set_Flag(&flags, 4, HSVShift.X != Default_HSV_Shift.X);
+	Set_Flag(&flags, 5, HSVShift.Y != Default_HSV_Shift.Y);
+	Set_Flag(&flags, 5, HSVShift.Z != Default_HSV_Shift.Z);
 	return(flags);
 }
 
@@ -183,10 +183,10 @@ ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass(PacketClass *ra
 	Unknown34(0),
 	Unknown36(0),
 	OutsideTargetRadius(false),
-	TargetOffset(DefaultTargetOffset),
-	Scale(DefaultScale),
-	HSVShift(DefaultHSVShift),
-	Speedup(DefaultSpeedup)
+	TargetOffset(Default_Target_Offset),
+	Scale(Default_Scale),
+	HSVShift(Default_HSV_Shift),
+	Speedup(Default_Speedup)
 {
 	unsigned int flags = 0;
 	Read_Flags(raw, &flags);
@@ -267,14 +267,14 @@ unsigned int ObjectToObjectEffectPacketClass::Get_Flags()
 	Set_Flag(&flags, 0, EffectID != 0);
 	Set_Flag(&flags, 1, TimeStamp != 0);
 	Set_Flag(&flags, 2, Duration != 0);
-	Set_Flag(&flags, 6, TargetOffset != DefaultTargetOffset);
+	Set_Flag(&flags, 6, TargetOffset != Default_Target_Offset);
 	Set_Flag(&flags, 3, Unknown34 != 0);
 	Set_Flag(&flags, 4, Unknown36 != 0);
-	Set_Flag(&flags, 7, Scale != DefaultScale);
-	Set_Flag(&flags, 8, HSVShift.X != DefaultHSVShift.X);
-	Set_Flag(&flags, 9, HSVShift.Y != DefaultHSVShift.Y);
-	Set_Flag(&flags, 10, HSVShift.Z != DefaultHSVShift.Z);
-	Set_Flag(&flags, 11, Speedup != DefaultSpeedup);
+	Set_Flag(&flags, 7, Scale != Default_Scale);
+	Set_Flag(&flags, 8, HSVShift.X != Default_HSV_Shift.X);
+	Set_Flag(&flags, 9, HSVShift.Y != Default_HSV_Shift.Y);
+	Set_Flag(&flags, 10, HSVShift.Z != Default_HSV_Shift.Z);
+	Set_Flag(&flags, 11, Speedup != Default_Speedup);
 	Set_Flag(&flags, 5, OutsideTargetRadius);
 	return(flags);
 }
