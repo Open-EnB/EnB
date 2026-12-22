@@ -1,30 +1,71 @@
 // Earth & Beyond client (reconstruction): app\Shared\enbassetmgr.cpp (__FILE__ in the assert at 0xB721AC). Notes at the end of the file.
 
-#include "assetmgr.h"
-#include "proto.h"
+#include "always.h"
 #include "enbassetmgr.h"
+#include "proto.h"
+#include "rendobj.h"
+#include "vector3.h"
+#include "mesh.h"
+#include "hlod.h"
+#include "matinfo.h"
+#include "meshmdl.h"
+#include "part_emt.h"
+#include "vertmaterial.h"
+#include "dx8wrapper.h"
+#include "texture.h"
+#include "surfaceclass.h"
+#include "textureloader.h"
+#include "ww3dformat.h"
+#include "colorspace.h"
+#include <stdio.h>
 #include "wwprofile.h"
 #include "g_assert.h"
-#include <string.h>
-#include <stdio.h>
+#include "dx8caps.h"
+#include "..\..\wwlib\nstrdup.h"
+#include "sphereobj.h"
 #pragma warning(disable: 4786)
 #include <vector>
-#include "rendobj.h"
-#include "dx8caps.h"
-#include "mesh.h"
-#include "meshmdl.h"
-#include "dx8wrapper.h"
-#include "coltype.h"
-#include "matinfo.h"
-#include "vertmaterial.h"
-#include "colorspace.h"
-#include "texture.h"
-#include "vector3.h"
-#include "wwmath.h"
-#include "..\..\wwlib\nstrdup.h"
-#include "part_emt.h"
-#include "sphereobj.h"
 #include "ringobj.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 static void Unknown_48E9D0(RenderObjClass *robj);	// 0x48E9D0: Post_Process' walk of a model (recursive)  // NAME 1 [Unknown_48E9D0, robj]: neutral (D10)
 static bool Remove_Plt_Meshes(RenderObjClass *robj);	// 0x48E620: Post_Process' step for the 'plt' models (recursive)  // NAME 3 agree qwen+sonnet [robj 1 neutral]; was Unknown_48E620: neutral (D10)
@@ -106,6 +147,22 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name)
 	return(robj);
 }
 
+static inline void Munge_Render_Obj_Name(char *newname, const char *oldname, float scale, const Vector3 &hsv_shift)	// NAME 2 builder [newname 2, oldname 2, scale 2, hsv_shift 2]: EA's W3DAssetManager.cpp (Zero Hour)
+{
+	char lower_case_name[255];	// NAME 2 builder: as above
+	strcpy(lower_case_name, oldname);
+	_strlwr(lower_case_name);
+	sprintf(newname, "#%s!%gH%gS%gV%g", lower_case_name, scale, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
+}
+
+static inline void Munge_Texture_Name(char *newname, const char *oldname, const Vector3 &hsv_shift)	// NAME 2 builder [newname 2, oldname 2, hsv_shift 2]: EA's W3DAssetManager.cpp (Zero Hour)
+{
+	char lower_case_name[255];	// NAME 2 builder: as above
+	strcpy(lower_case_name, oldname);
+	_strlwr(lower_case_name);
+	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
+}
+
 // @0x48B220
 RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale, const Vector3 &HSV_shift)
 {
@@ -118,12 +175,8 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale
 		return WW3DAssetManager::Create_Render_Obj(name);
 	}
 
-	char lower_case_name[256];
-	strcpy(lower_case_name, name);
-	_strlwr(lower_case_name);
-
-	char newname[512];
-	sprintf(newname, "#%s!%gH%gS%gV%g", lower_case_name, Scale, HSV_shift.X, HSV_shift.Y, HSV_shift.Z);
+	char newname[512];	// NAME 2 builder
+	Munge_Render_Obj_Name(newname, name, Scale, HSV_shift);
 
 	RenderObjClass *rendobj = WW3DAssetManager::Create_Render_Obj(newname);
 	if (rendobj != NULL) {
@@ -143,23 +196,7 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale
 	}
 
 	if (hsv_shift) {
-		switch (rendobj->Class_ID()) {
-			case RenderObjClass::CLASSID_MESH:
-				Recolor_Mesh(rendobj, HSV_shift);
-				break;
-			case RenderObjClass::CLASSID_HLOD:
-				Recolor_HLOD(rendobj, HSV_shift);
-				break;
-			case RenderObjClass::CLASSID_PARTICLEEMITTER:
-				Recolor_ParticleEmitter(rendobj, HSV_shift);
-				break;
-			case RenderObjClass::CLASSID_SPHERE:
-				Recolor_Sphere(rendobj, HSV_shift);
-				break;
-			case RenderObjClass::CLASSID_RING:
-				Recolor_Ring(rendobj, HSV_shift);
-				break;
-		}
+		Recolor_Asset(rendobj, HSV_shift);
 	}
 
 	Post_Process(rendobj);
@@ -226,20 +263,11 @@ void ENBAssetManager::Make_Mesh_Unique(RenderObjClass *robj, bool geometry, bool
 // @0x48BDC0
 void ENBAssetManager::Make_HLOD_Unique(RenderObjClass *robj, bool geometry, bool colors)	// NAME 5: EA hueshift enbassetmgr.h
 {
-	int count = robj->Get_Num_Sub_Objects();
-	for (int i = 0; i < count; ++i) {
-		RenderObjClass *sub = robj->Get_Sub_Object(i);
-		switch (sub->Class_ID()) {
-			case RenderObjClass::CLASSID_MESH:
-				Make_Mesh_Unique(sub, geometry, colors);
-				break;
-			case RenderObjClass::CLASSID_HLOD:
-				Make_HLOD_Unique(sub, geometry, colors);
-				break;
-		}
-		if (sub != NULL) {
-			sub->Release_Ref();
-		}
+	int num_sub = robj->Get_Num_Sub_Objects();	// NAME 2 builder
+	for (int i = 0; i < num_sub; i++) {	// NAME 2 builder
+		RenderObjClass *sub_obj = robj->Get_Sub_Object(i);	// NAME 2 builder
+		Make_Unique(sub_obj, geometry, colors);
+		REF_PTR_RELEASE(sub_obj);
 	}
 }
 
@@ -251,17 +279,8 @@ void ENBAssetManager::Make_Unique(RenderObjClass *robj, bool geometry, bool colo
 			Make_Mesh_Unique(robj, geometry, colors);
 			break;
 		case RenderObjClass::CLASSID_HLOD:
-		{
-			int count = robj->Get_Num_Sub_Objects();
-			for (int i = 0; i < count; ++i) {
-				RenderObjClass *sub = robj->Get_Sub_Object(i);
-				Make_Unique(sub, geometry, colors);
-				if (sub != NULL) {
-					sub->Release_Ref();
-				}
-			}
+			Make_HLOD_Unique(robj, geometry, colors);
 			break;
-		}
 	}
 }
 
@@ -321,11 +340,8 @@ TextureClass *ENBAssetManager::Recolor_Texture_One_Time(TextureClass *texture, c
 	const char *name = texture->Get_Texture_Name();
 	if (name && name[0] == '!') return(NULL);
 
-	char lower_case_name[256];
-	char newname[512];
-	strcpy(lower_case_name, name);
-	_strlwr(lower_case_name);
-	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
+	char newname[512];	// NAME 2 builder
+	Munge_Texture_Name(newname, name, hsv_shift);
 
 	// a new texture under the same file, shifted when it loads
 	TextureClass *newtex = W3DNEW TextureClass(name, NULL, texture->MipLevelCount,
@@ -345,11 +361,8 @@ TextureClass *ENBAssetManager::Recolor_Texture_One_Time(TextureClass *texture, c
 // @0x48CF90
 TextureClass *ENBAssetManager::Find_Texture(const char *name, const Vector3 &hsv_shift)
 {
-	char lower_case_name[256];	// NAME 2 builder
 	char newname[512];	// NAME 2 builder
-	strcpy(lower_case_name, name);
-	_strlwr(lower_case_name);
-	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
+	Munge_Texture_Name(newname, name, hsv_shift);
 	TextureClass *newtex = TextureHash.Get(newname);	// NAME 2 builder
 	if (newtex) newtex->Add_Ref();
 	return(newtex);
@@ -386,7 +399,7 @@ void ENBAssetManager::Recolor_Mesh(RenderObjClass *robj, const Vector3 &hsv_shif
 			if (newtex) {
 				model->Replace_Texture(oldtex, newtex);
 				material->Replace_Texture(i, newtex);
-				newtex->Release_Ref();
+				REF_PTR_RELEASE(newtex);
 			}
 		}
 	}
@@ -398,29 +411,11 @@ void ENBAssetManager::Recolor_Mesh(RenderObjClass *robj, const Vector3 &hsv_shif
 // @0x48D710
 void ENBAssetManager::Recolor_HLOD(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
-	int count = robj->Get_Num_Sub_Objects();
-	for (int i = 0; i < count; ++i) {
-		RenderObjClass *sub = robj->Get_Sub_Object(i);
-		switch (sub->Class_ID()) {
-			case RenderObjClass::CLASSID_MESH:
-				Recolor_Mesh(sub, hsv_shift);
-				break;
-			case RenderObjClass::CLASSID_HLOD:
-				Recolor_HLOD(sub, hsv_shift);
-				break;
-			case RenderObjClass::CLASSID_PARTICLEEMITTER:
-				Recolor_ParticleEmitter(sub, hsv_shift);
-				break;
-			case RenderObjClass::CLASSID_SPHERE:
-				Recolor_Sphere(sub, hsv_shift);
-				break;
-			case RenderObjClass::CLASSID_RING:
-				Recolor_Ring(sub, hsv_shift);
-				break;
-		}
-		if (sub != NULL) {
-			sub->Release_Ref();
-		}
+	int num_sub = robj->Get_Num_Sub_Objects();	// NAME 2 builder
+	for (int i = 0; i < num_sub; i++) {	// NAME 2 builder
+		RenderObjClass *sub_obj = robj->Get_Sub_Object(i);	// NAME 2 builder
+		Recolor_Asset(sub_obj, hsv_shift);
+		REF_PTR_RELEASE(sub_obj);
 	}
 }
 
@@ -451,9 +446,9 @@ void ENBAssetManager::Recolor_ParticleEmitter(RenderObjClass *robj, const Vector
 		TextureClass *newtex = Recolor_Texture(tex, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 		if (newtex != NULL) {
 			emit->Set_Texture(newtex);
-			newtex->Release_Ref();
+			REF_PTR_RELEASE(newtex);
 		}
-		tex->Release_Ref();
+		REF_PTR_RELEASE(tex);
 	}
 }
 
@@ -480,7 +475,7 @@ void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, const Vector3 &hsv_sh
 		TextureClass *newtex = Recolor_Texture(tex, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 		if (newtex != NULL) {
 			sphere->Set_Texture(newtex);
-			newtex->Release_Ref();
+			REF_PTR_RELEASE(newtex);
 		}
 	}
 }
@@ -508,7 +503,7 @@ void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, const Vector3 &hsv_shif
 		TextureClass *newtex = Recolor_Texture(tex, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 		if (newtex != NULL) {
 			ring->Set_Texture(newtex);
-			newtex->Release_Ref();
+			REF_PTR_RELEASE(newtex);
 		}
 	}
 }
@@ -521,17 +516,8 @@ void ENBAssetManager::Recolor_Asset(RenderObjClass *robj, const Vector3 &hsv_shi
 			Recolor_Mesh(robj, hsv_shift);
 			break;
 		case RenderObjClass::CLASSID_HLOD:
-		{
-			int count = robj->Get_Num_Sub_Objects();
-			for (int i = 0; i < count; ++i) {
-				RenderObjClass *sub = robj->Get_Sub_Object(i);
-				Recolor_Asset(sub, hsv_shift);
-				if (sub != NULL) {
-					sub->Release_Ref();
-				}
-			}
+			Recolor_HLOD(robj, hsv_shift);
 			break;
-		}
 		case RenderObjClass::CLASSID_PARTICLEEMITTER:
 			Recolor_ParticleEmitter(robj, hsv_shift);
 			break;
@@ -600,6 +586,22 @@ static bool Remove_Plt_Meshes(RenderObjClass *robj)	// NAME 2 builder [robj 1 ne
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // @0x48E9D0
 static void Unknown_48E9D0(RenderObjClass *robj)	// NAME 1 neutral [robj 1 neutral]: Post_Process' recursive walk (D10)
 {
@@ -621,9 +623,7 @@ static void Unknown_48E9D0(RenderObjClass *robj)	// NAME 1 neutral [robj 1 neutr
 			WWPROFILE("Post_Process_Sub");
 			RenderObjClass *sub = robj->Get_Sub_Object(i);
 			Unknown_48E9D0(sub);
-			if (sub != NULL) {
-				sub->Release_Ref();
-			}
+			REF_PTR_RELEASE(sub);
 		}
 	}
 }
@@ -646,12 +646,8 @@ void ENBAssetManager::Remove_Textures(TextureClass **textures, unsigned count)  
 	for (unsigned i = 0; i < count; ++i) {
 		TextureClass *tex = textures[i];
 		const char *name = tex->Get_Texture_Name();
-		char lower[256];
-		strcpy(lower, name);
-		_strlwr(lower);
-		char hsv_name[256];
-		const Vector3 &hsv = tex->Get_HSV_Shift();
-		sprintf(hsv_name, "#%s!H%gS%gV%g", lower, hsv.X, hsv.Y, hsv.Z);
+		char hsv_name[256];	// NAME 2 builder
+		Munge_Texture_Name(hsv_name, name, tex->Get_HSV_Shift());
 		if (TextureHash.Get(hsv_name)) {
 			TextureHash.Remove(hsv_name);
 		} else {
@@ -721,13 +717,12 @@ void ENBAssetManager::Release_Unused_Assets(void)	// NAME 5: EA hueshift enbasse
 **	single return(found) is what keeps found in memory for the container path.
 **	ENBPrototypeClass (0x48AED0 ctor, 0x48AF50/0x48AF80 dtors, 0x48B010 Get_Name, 0x48B030 Get_Class_ID, 0x48B050 Create)
 **	and +0x78 Create_Render_Obj(name, scale, hsv) 0x48B220 reconstructed (EAM4): the prototype class exact (table 0xAEA5A0);
-**	Create_Render_Obj calls Post_Process on cached or created objects, calls Make_Unique (VC6 inlines it one level and
-**	keeps its recursive call out of line; a hand-copied switch there inlined it twice: 40 calls for 35), scales, recolors
-**	via Recolor_Mesh / Recolor_HLOD / Recolor_ParticleEmitter / Recolor_Sphere / Recolor_Ring, Post_Processes, creates the
-**	prototype, releases the object reference and returns proto->Create().
+**	Create_Render_Obj calls Post_Process on cached or created objects, calls Make_Unique, scales, calls Recolor_Asset (VC6
+**	inlines both one level), Post_Processes, creates the prototype, releases the object reference and returns proto->Create().
 **	Its helpers Make_Mesh_Unique 0x48BCF0 / Make_HLOD_Unique 0x48BDC0 / Make_Unique 0x48BE60 are: make a mesh's
-**	geometry and / or colours (vertex materials, both colour arrays) unique, for a mesh or recursively for an HLOD's meshes;
-**	a switch on Class_ID is what puts the HLOD test first.
+**	geometry and / or colours (vertex materials, both colour arrays) unique, for a mesh or recursively for an HLOD's meshes.
+**	The HLOD and the one-object functions call each other, as in EA's file, and VC6 inlines each into the other once: that
+**	is the loop in 0x48BE60 / 0x48E4E0 and the switch in 0x48BDC0 / 0x48D710.
 **	0x48D710 (an HLOD's sub-objects) and 0x48E4E0 (one object, recursing into HLODs) hand the HSV shift to the per-class
 **	helpers 0x48D1F0 (mesh), 0x48D850 (particle emitter), 0x48DD00 (sphere), 0x48E0F0 (ring); 0x48D1F0 is written (EAM3).
 **	The mesh helper is Renegade's ww3d2/hueshift/enbassetmgr.cpp Recolor_Mesh (EA's published code: Recolor_Vertex_Material
@@ -738,6 +733,11 @@ void ENBAssetManager::Release_Unused_Assets(void)	// NAME 5: EA hueshift enbasse
 **	(its uncalled out-of-line copy, after a NULL test; inlined into the Recolor_ helpers) with two returns: that single
 **	merge is what lets the client drop REF_PTR_SET's null test. 0x48CF90 must be defined
 **	before 0x48CB40 in this file, or it loses its EH frame.
+**	hdrs (2026-12-22): the forms are EA's: Renegade's ww3d2/hueshift/enbassetmgr.cpp and the Vector3 hsv_shift half of Zero
+**	Hour's W3DAssetManager.cpp, which has E&B's "Get_Texture with HSV shift" profile and the two Munge_ helpers. Hand-expanded
+**	copies of the inlined calls gave the same bytes but more IL ahead of the unit's header inlines (the file creates its own
+**	.pch): with EA's calls, its REF_PTR_RELEASE and its include list (hlod.h is the one that counts) all 57 functions
+**	stand in the client's order (tools/vc6/emitorder.py), wherever the free blank lines go.
 **	U3 (2026-11-17): 0x48B7B0, the named texture with an HSV shift (its profile 'ENBAssetManager::Get_Texture with HSV
 **	shift'; the header keeps the name Recolor_Texture): no shift, Get_Texture (slot +0x30); else 0x48CF90 inlined (its
 **	HashTemplateClass Get out of line: 0x48F8D0), then the plain texture under its lower-case name (an explicit
