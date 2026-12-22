@@ -355,19 +355,19 @@ void SimulationNode::Get_State(unsigned int time, Vector3 *position, Quaternion 
 			G_ASSERT(orientation->Is_Valid());
 		}
 		if (velocity) {
-			*velocity = motion->Get_Velocity() * 0.01f;
+			*velocity = motion->Get_Velocity() / 100.0f;
 
 
 			G_ASSERT(velocity->Is_Valid());
 		}
 		if (speed) {
-			*speed = motion->Get_Speed() * 0.01f;
+			*speed = motion->Get_Speed() / 100.0f;
 
 
 			G_ASSERT(WWMath::Is_Valid_Float(*speed));
 		}
 		if (rotrate) {
-			*rotrate = motion->Get_Rotation_Rate() * 0.01f;
+			*rotrate = motion->Get_Rotation_Rate() / 100.0f;
 
 			G_ASSERT(rotrate->Is_Valid());
 		}
@@ -383,7 +383,7 @@ void SimulationNode::Get_State(unsigned int time, Vector3 *position, Quaternion 
 		*next = motion->Clone();
 		(*next)->Update(after);
 	}
-	float t = remainder * 0.01f;
+	float t = remainder / 100.0f;	// NAME 2 builder
 	if (position) {
 		Vector3 start_vector = motion->Get_Matrix().Get_Translation();	// NAME 2 builder
 		Vector3 end_vector = (*next)->Get_Matrix().Get_Translation();	// NAME 2 builder

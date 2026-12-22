@@ -1935,8 +1935,8 @@ void ShipCustomizeInterface::Randomize()
 
 				Vector3 color;	// NAME 3 agree qwen+sonnet
 				if (metal_or_paint == 0) {
-					uv.X = (float)GlobalRandom(0, 100) * 0.01f;
-					uv.Y = (float)GlobalRandom(0, 100) * 0.01f;
+					uv.X = (float)GlobalRandom(0, 100) / 100.0f;
+					uv.Y = (float)GlobalRandom(0, 100) / 100.0f;
 					RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, &color);	// NAME 2 builder
 				}
 				for (int p = 0; p < 4; p++) {
@@ -1978,7 +1978,7 @@ void ShipCustomizeInterface::Randomize()
 		case 3:
 		{
 			Vector2 *position = &Desc.Unknown3C;
-			position->X = (float)GlobalRandom(0, 100) * 0.01f; position->Y = (float)GlobalRandom(0, 100) * 0.01f;
+			position->X = (float)GlobalRandom(0, 100) / 100.0f; position->Y = (float)GlobalRandom(0, 100) / 100.0f;
 			Vector3 color;	// NAME 3 agree qwen+sonnet
 			RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);	// NAME 2 builder
 			Set_Current_Color(color);

@@ -300,7 +300,7 @@ void AvatarPIPClass::Set_Model(const RefCountPtr<RenderObjClass> &model) {
 		if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
 			polys = (int)((float)Client->As_Space_Client()->PolyBudget * 0.1f);
 		} else {
-			int space = (int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f));
+			int space = (int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") / 100.0f) * (40000.0f - 8000.0f));	// NAME 2 builder
 			polys = (int)((float)space * 0.1f); }
 		PIPView->Add_PIP_Scene(Scene, Camera, polys, Viewport->Get_Sort_Level() + 1);
 		Light->Add(Scene.Peek()); }

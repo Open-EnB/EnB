@@ -747,7 +747,7 @@ void SoundLibrary::Flush_Playlist()
 void SoundLibrary::On_Frame_Update()
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
-	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;	// NAME 2 builder
+	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") * 0.01f;	// NAME 2 builder
 	if (volume != target) {
 		float new_volume = target;
 		if (target > volume) {
@@ -759,7 +759,7 @@ void SoundLibrary::On_Frame_Update()
 	}
 
 	volume = WWAudioClass::Get_Instance()->Get_Music_Volume();
-	target = OptionManagerClass::Instance->Get_Float("Sound_Music") / 100.0F;
+	target = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01f;
 	if (volume != target) {
 		float new_volume = target;
 		if (target > volume) {
@@ -771,7 +771,7 @@ void SoundLibrary::On_Frame_Update()
 	}
 
 	volume = WWAudioClass::Get_Instance()->Get_Dialog_Volume();
-	target = OptionManagerClass::Instance->Get_Float("Sound_Dialog") / 100.0F;
+	target = OptionManagerClass::Instance->Get_Float("Sound_Dialog") * 0.01f;
 	if (volume != target) {
 		float new_volume = target;
 		if (target > volume) {
@@ -789,11 +789,11 @@ void SoundLibrary::On_Frame_Update()
 
 void SoundLibrary::Apply_Volumes()
 {
-	float volume = OptionManagerClass::Instance->Get_Float("Sound_SFX") / 100.0F;	// NAME 2 builder
+	float volume = OptionManagerClass::Instance->Get_Float("Sound_SFX") * 0.01f;	// NAME 2 builder
 	WWAudioClass::Get_Instance()->Set_Sound_Effects_Volume(volume);
-	volume = OptionManagerClass::Instance->Get_Float("Sound_Music") / 100.0F;
+	volume = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01f;
 	WWAudioClass::Get_Instance()->Set_Music_Volume(volume);
-	volume = OptionManagerClass::Instance->Get_Float("Sound_Dialog") / 100.0F;
+	volume = OptionManagerClass::Instance->Get_Float("Sound_Dialog") * 0.01f;
 	WWAudioClass::Get_Instance()->Set_Dialog_Volume(volume);
 }
 

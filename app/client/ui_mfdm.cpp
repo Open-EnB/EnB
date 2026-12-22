@@ -179,7 +179,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
 		poly = (int)((float)((Owner->Client)->As_Space_Client())->PolyBudget * 0.1f);
 	} else {
-		poly = (int)((float)(int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f)) * 0.1f);
+		poly = (int)((float)(int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") / 100.0f) * (40000.0f - 8000.0f)) * 0.1f);
 	}
 	((UIViewClass *)Owner->View)->Add_PIP_Scene(Scene, Camera, poly, level);
 	Vector3 pos = PIPVP->Get_Position();

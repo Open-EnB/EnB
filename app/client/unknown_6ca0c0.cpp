@@ -341,7 +341,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		style->IsComplete = false;
 		int amount;
 		if (effect->EffectType == FONT_EFFECT_WIPE) {
-			int value = (int)((float)style->Unknown270 * effect->Speed * 0.01f);
+			int value = (int)((float)style->Unknown270 * effect->Speed / 100.0f);	// NAME 2 builder
 			amount = max(1, value);
 		} else {
 			int length = style->Info.Text.Get_Length();
@@ -504,7 +504,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		// toward the second color
 		style->Unknown4C5 = false;
 		const ColorInfo *second = style->Colors[1];	// NAME 2 builder
-		float step = (float)delta * effect->Speed * 0.01f;
+		float step = (float)delta * effect->Speed / 100.0f;	// NAME 2 builder
 		style->TargetColor.Color.X = Approach(style->TargetColor.Color.X, (float)second->RGB.X * 0.00392156f, step);
 		style->TargetColor.Color.Y = Approach(style->TargetColor.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
 		style->TargetColor.Color.Z = Approach(style->TargetColor.Color.Z, (float)second->RGB.Z * 0.00392156f, step);

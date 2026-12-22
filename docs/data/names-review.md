@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5264 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16144 | 2887 |
+| 2 | one namer's description of what it is or does | 16151 | 2887 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
@@ -16036,6 +16036,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AmbientSoundClass::Play` | `app/audio/unknown_431e30.cpp:76` | builder |
 | 2 | `track` | `app/audio/unknown_431e30.cpp:76` | builder: parameter of AmbientSoundClass::Play |
 | 2 | `loop` | `app/audio/unknown_431e30.cpp:76` | builder: parameter of AmbientSoundClass::Play |
+| 2 | `volume` | `app/audio/unknown_431e30.cpp:82` | builder |
 | 2 | `volume` | `app/audio/unknown_431e30.cpp:131` | builder |
 | 2 | `track` | `app/audio/unknown_431e30.cpp:141` | builder |
 | 2 | `target` | `app/audio/unknown_431e30.cpp:150` | builder |
@@ -16348,6 +16349,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/client/avatar_pip.cpp:262` | builder: from the target to the camera, its length |
 | 2 | `delta` | `app/client/avatar_pip.cpp:262` | builder: parameter of delta |
 | 2 | `dist` | `app/client/avatar_pip.cpp:262` | builder: parameter of delta |
+| 2 | `space` | `app/client/avatar_pip.cpp:303` | builder |
 | 2 | `avatar_pip.h` | `app/client/avatar_pip.h:18` | d24: header name assumed from the client's avatar_pip.cpp |
 | 2 | `AvatarPIPClass` | `app/client/avatar_pip.h:39` | builder: 0x7E3410 |
 | 2 | `sclient` | `app/client/avatar_pip.h:42` | builder: parameter of Init |
@@ -18081,6 +18083,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `INI` | `app/client/env_map_manager.h:50` | what it is |
 | 2 | `motion` | `app/client/extrap.cpp:316` | builder: the state stepped |
 | 2 | `next` | `app/client/extrap.cpp:378` | builder: the cached next step |
+| 2 | `t` | `app/client/extrap.cpp:386` | builder |
 | 2 | `start_vector` | `app/client/extrap.cpp:388` | builder |
 | 2 | `end_vector` | `app/client/extrap.cpp:389` | builder |
 | 2 | `start` | `app/client/extrap.cpp:402` | builder |
@@ -24438,6 +24441,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `approach_target` | `app/client/unknown_6ca0c0.cpp:310` | builder: a negative initial scale selects Approach |
 | 2 | `growing` | `app/client/unknown_6ca0c0.cpp:314` | builder: initial scale is below the target |
 | 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:328` | builder: current scale has reached the target |
+| 2 | `value` | `app/client/unknown_6ca0c0.cpp:344` | builder |
 | 2 | `shown` | `app/client/unknown_6ca0c0.cpp:349` | builder: revealed character count |
 | 2 | `old` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
 | 2 | `val` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
@@ -24455,6 +24459,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `current` | `app/client/unknown_6ca0c0.cpp:492` | builder |
 | 2 | `mid` | `app/client/unknown_6ca0c0.cpp:495` | builder: midpoint RGB between second and current color |
 | 2 | `second` | `app/client/unknown_6ca0c0.cpp:506` | builder |
+| 2 | `step` | `app/client/unknown_6ca0c0.cpp:507` | builder |
 | 2 | `step` | `app/client/unknown_6ca0c0.cpp:529` | builder |
 | 2 | `restore_scale` | `app/client/unknown_6ca0c0.cpp:530` | builder: undriven scale returns to 1 |
 | 2 | `restore_alpha` | `app/client/unknown_6ca0c0.cpp:535` | builder: undriven alpha returns to 1 |
@@ -29104,6 +29109,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `combo_ffactory.h` | `app/shared/combo_ffactory.h:19` | d24: header name assumed from the client's combo_ffactory.cpp |
 | 2 | `Simple` | `app/shared/combo_ffactory.h:41` | describes what it holds |
 | 2 | `Mixes` | `app/shared/combo_ffactory.h:43` | describes what it holds |
+| 2 | `volatility_multiplier` | `app/shared/damtype.cpp:193` | builder |
 | 2 | `Get_Volatility_Multiplier` | `app/shared/damtype.h:48` | 'volatility_multiplier' (FAIL_IF, line 194) |
 | 2 | `pointer` | `app/shared/data_binder.h:32` | builder: inlined everywhere, no slot |
 | 2 | `pointer` | `app/shared/data_binder.h:32` | builder: parameter of pointer |
@@ -31185,6 +31191,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Identifier` | `app/shared/unique_design_id_lookup.h:34` | describes what it does |
 | 2 | `lookahead` | `app/shared/unknown_445740.cpp:100` | builder |
 | 2 | `avoid` | `app/shared/unknown_445740.cpp:102` | builder: nearest obstacle's front edge and lateral offset |
+| 2 | `strength` | `app/shared/unknown_445740.cpp:204` | builder |
 | 2 | `dist` | `app/shared/unknown_445740.cpp:253` | builder: what it holds |
 | 2 | `result` | `app/shared/unknown_445740.cpp:350` | builder: steering accumulator |
 | 2 | `result` | `app/shared/unknown_445740.cpp:358` | builder: steering accumulator |
