@@ -452,7 +452,7 @@ void RegistrationInterface::Unknown_5F1940()
 	if (UnknownD4 == 0x16) {
 		float frames = (float)Unknown1C0->Get_Num_Frames();
 		float frame = Unknown1BC->Get_Frame(0);
-		float seconds = WW3D::Get_Frame_Time() * 0.001f;
+		float seconds = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 		frame = seconds * 30.0f + frame;
 		if (frame > frames) {
 			frame = 0.0f;

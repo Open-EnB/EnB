@@ -177,7 +177,7 @@ void UIGroupUnknownE8Class::Update_Highlight()
 {
 	int index = Unknown2C;
 	if (index >= 0 && index < 6 && ShipModels[index] != NULL && Unknown30 > 0.0f) {
-		Unknown30 -= (WW3D::Get_Frame_Time()) * 0.001f;
+		Unknown30 -= (WW3D::Get_Frame_Time()) / 1000.0f;
 		float fraction = Unknown30 - (int)Unknown30;
 		if (Unknown30 < 0.0f) {
 			if (Unknown2C == 0) {
@@ -449,7 +449,7 @@ void GroupMemberInfoClass::Unknown_5935C0()  // NAME 1 neutral: placeholder or f
 	if (Unknown2C) {
 		Unknown2C->Unknown_10();
 	}
-	float elapsed = (WW3D::Get_Frame_Time()) * 0.001f;
+	float elapsed = (WW3D::Get_Frame_Time()) / 1000.0f;	// NAME 2 builder
 	if (Unknown24 > 0.0f) {
 		Unknown24 -= elapsed;
 		if (Unknown24 < 0.0f) {
@@ -695,7 +695,7 @@ void GroupInterface::Update_Render()
 	Process_Symbol_Chat();
 	Unknown_597650();
 	if (Unknown0EC > 0.0f) {
-		Unknown0EC -= (WW3D::Get_Frame_Time()) * 0.001f;
+		Unknown0EC -= (WW3D::Get_Frame_Time()) / 1000.0f;
 		if (Unknown0EC < 0.0f) {
 			Unknown0EC = 0;
 			UIMeshBttnClass **buttons = FormationButtons;  // NAME 2 builder

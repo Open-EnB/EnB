@@ -463,7 +463,7 @@ bool ItemInfoClass::Field_To_String(const ItemInfoClass::FieldStruct *field, std
 		if (field->ItemInfo != 19) {
 			sprintf(buffer, "%.2f", field->Float);
 		} else {
-			sprintf(buffer, "%.2fk", field->Float * 0.001f);
+			sprintf(buffer, "%.2fk", field->Float / 1000.0f);
 		}
 		val = buffer;
 	} else if (_ItemField.Is_String(field->ItemInfo)) {

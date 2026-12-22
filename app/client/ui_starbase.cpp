@@ -125,7 +125,7 @@ bool UIStarbaseUnknownCCClass::Unknown_633010()	// NAME 1: neutral (D10)
 void UIStarbaseUnknownCCClass::Unknown_633040()	// NAME 1: neutral (D10)
 {
 	if (Unknown20 > 0.0f) {
-		Unknown20 -= WW3D::Get_Frame_Time() * 0.001f;
+		Unknown20 -= WW3D::Get_Frame_Time() / 1000.0f;
 		if (Unknown20 < 0.0f) {
 			Unknown20 = 0;
 			NameTag->Change_Text(Avatar->Desc.First_Name, 0);
@@ -3107,7 +3107,7 @@ void StarbaseInterface::Unknown_63E5C0(int avatar_id, float orient, Vector3 *pos
 void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
 {
 	float time = WW3D::Get_Frame_Time();	// NAME 2 builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx)
-	time *= 0.001f;
+	time /= 1000.0f;
 	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();	// NAME 1 neutral
 	while (it != UnknownEC.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder
@@ -3309,7 +3309,7 @@ void StarbaseInterface::Unknown_63FCB0()
 // 0x63FF80
 void StarbaseInterface::Unknown_63FF80()
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;
+	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	if (Unknown1B8 > 0.0f && (Unknown1B8 -= time) < 0.0f) {
 		Unknown1B8 = 0.5f;
 		Unknown_641FA0();

@@ -526,7 +526,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_REVERT: {
 		// the scale, alpha and rotation back to 1, 1, -1 unless another effect drives them; the position back
-		float step = (float)delta * effect->Speed * 0.001f;
+		float step = (float)delta * effect->Speed / 1000.0f;	// NAME 2 builder
 		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
 			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);
@@ -564,7 +564,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_SCROLL_REVERT: {
 		// as REVERT, the vertical position only
-		float step = (float)delta * effect->Speed * 0.001f;
+		float step = (float)delta * effect->Speed / 1000.0f;	// NAME 2 builder
 		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
 			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);

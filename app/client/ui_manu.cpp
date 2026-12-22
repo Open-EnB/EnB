@@ -480,7 +480,7 @@ void ManufacturingInterface::Update_Render()
 {
 	Unknown_5B5320();
 	if (Unknown0BA8 != 0.0f) {
-		Unknown0BA8 -= (float)(__int64)(WW3D::Get_Frame_Time()) * 0.001f;
+		Unknown0BA8 -= (float)(__int64)(WW3D::Get_Frame_Time()) / 1000.0f;
 		if (Unknown0BA8 >= 0.0f) {
 			goto slider;
 		}

@@ -18,7 +18,7 @@ bool ThrustButtonClass::Action(KernelEventClass *event, float x, float y, unsign
 		}
 		if (mask & (LEFTHELD | RIGHTHELD)) {
 			UIMeshBttnClass::Action(event, x, y, mask);
-			if (Unknown80 == 1) Unknown84 += WW3D::Get_Frame_Time() * 0.001f;
+			if (Unknown80 == 1) Unknown84 += WW3D::Get_Frame_Time() / 1000.0f;
 			return(true);
 		}
 		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {

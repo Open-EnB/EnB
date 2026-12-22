@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5264 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16116 | 2887 |
+| 2 | one namer's description of what it is or does | 16144 | 2887 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
@@ -16078,6 +16078,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hold` | `app/client/avatar.cpp:1890` | builder |
 | 2 | `key` | `app/client/avatar.cpp:1891` | builder |
 | 2 | `anims` | `app/client/avatar.cpp:1922` | builder |
+| 2 | `time` | `app/client/avatar.cpp:2396` | builder |
 | 2 | `ANIMATION_BLEND_TIME` | `app/client/avatar.cpp:2575` | builder |
 | 2 | `block` | `app/client/avatar.cpp:2580` | builder |
 | 2 | `line` | `app/client/avatar.cpp:3125` | builder |
@@ -16570,6 +16571,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UseCount` | `app/client/cfaction_database.h:40` | describes what it does |
 | 2 | `task` | `app/client/charview.cpp:299` | builder: the login task (KernelTaskClass slot +0x08) |
 | 2 | `tm` | `app/client/charview.cpp:368` | builder: the camera's transform |
+| 2 | `time` | `app/client/charview.cpp:374` | builder |
 | 2 | `MAX_OFFSET` | `app/client/charview.cpp:1269` | builder: the FAIL_IFs' |
 | 2 | `color` | `app/client/charview.cpp:1345` | builder: the platform light's diffuse colour, the glow lifted toward 0.5 |
 | 2 | `charview.h` | `app/client/charview.h:17` | d24: the header of charview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\charview.cpp') |
@@ -18445,6 +18447,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `target` | `app/client/fontsys.cpp:430` | builder: parameter of target |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: parameter of pos |
+| 2 | `alpha` | `app/client/fontsys.cpp:495` | builder |
 | 2 | `height` | `app/client/fontsys.cpp:524` | builder: height in pixels of each stacked strip |
 | 2 | `strips` | `app/client/fontsys.cpp:527` | builder: horizontal strips covering TextWidth |
 | 2 | `shader` | `app/client/fontsys.cpp:561` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
@@ -18572,6 +18575,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `_gadgets_under_pointer` | `app/client/gadget.cpp:515` | builder; was _under: order-fit, 12 names tried; swapped into the manager's GadgetsUnderPointer |
 | 2 | `iface` | `app/client/gadget.cpp:738` | builder: parameter of GadgetClass::Unknown_54 |
 | 2 | `sort` | `app/client/gadget.cpp:868` | builder: the sort it holds for the scope |
+| 2 | `t` | `app/client/gadget.cpp:1052` | builder |
 | 2 | `Gadget2DClass::Gadget2DClass` | `app/client/gadget.cpp:1083` | builder |
 | 2 | `gadget.h` | `app/client/gadget.h:20` | d24: header name assumed from the client's gadget.cpp |
 | 2 | `FlagEnum` | `app/client/gadget.h:64` | builder: RA's |
@@ -19455,6 +19459,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Peek_Texture` | `app/client/icon.h:20` | WW3D's Get_ / Peek_ convention for what it does |
 | 2 | `InfluenceRegionClass::InfluenceRegionClass` | `app/client/influence.cpp:18` | builder |
 | 2 | `fog_range` | `app/client/influence.cpp:291` | builder |
+| 2 | `sky_color` | `app/client/influence.cpp:298` | builder |
 | 2 | `view` | `app/client/influence.cpp:395` | builder: the space client's MainView |
 | 2 | `influence.h` | `app/client/influence.h:19` | d24: header name assumed from the client's influence.cpp |
 | 2 | `RoomClass` | `app/client/influence.h:50` | influence.cpp's assert 'TempRoomPtrs[bidx]->BoundaryMesh == NULL' and 'Room%02d' |
@@ -20629,6 +20634,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NPCs` | `app/client/sbase_info.h:127` | the assert's 'npc' |
 | 2 | `client` | `app/client/sbaseview.cpp:407` | builder: the space client (As_Space_Client) |
 | 2 | `model` | `app/client/sbaseview.cpp:490` | builder: the model taken out of its scene |
+| 2 | `angle` | `app/client/sbaseview.cpp:908` | builder |
+| 2 | `time` | `app/client/sbaseview.cpp:989` | builder |
 | 2 | `client` | `app/client/sbaseview.cpp:1075` | builder: the space client (As_Space_Client) |
 | 2 | `client` | `app/client/sbaseview.cpp:1101` | builder: the space client (As_Space_Client) |
 | 2 | `client` | `app/client/sbaseview.cpp:1105` | builder: the space client (As_Space_Client) |
@@ -21002,6 +21009,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `half_width` | `app/client/scriptedmovie.cpp:704` | builder: the view plane's half width at distance 1 |
 | 2 | `half_height` | `app/client/scriptedmovie.cpp:705` | builder: its half height |
 | 2 | `scale` | `app/client/scriptedmovie.cpp:706` | builder: 1 / the corner ray's length |
+| 2 | `time` | `app/client/scriptedmovie.cpp:763` | builder |
 | 2 | `regions` | `app/client/scriptedmovie.cpp:802` | builder |
 | 2 | `time` | `app/client/scriptedmovie.cpp:830` | builder: parameter of ScriptedMovieViewClass::Update_Ambient_Light |
 | 2 | `time` | `app/client/scriptedmovie.cpp:853` | builder: parameter of ScriptedMovieViewClass::Update_Fog |
@@ -21120,6 +21128,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `s_AvatarView_Light_AmbientByRace` | `app/client/ship_pip.cpp:152` | builder; was Unknown_BE8BC8: order-fit (D319) |
 | 2 | `s_AvatarView_SecondLight_ColorByRace` | `app/client/ship_pip.cpp:153` | builder; was Unknown_BE8C70: order-fit (D319) |
 | 2 | `clamped` | `app/client/ship_pip.cpp:339` | builder: the distance clamped to the range |
+| 2 | `time` | `app/client/ship_pip.cpp:385` | builder |
 | 2 | `q` | `app/client/ship_pip.cpp:386` | builder |
 | 2 | `inverse` | `app/client/ship_pip.cpp:387` | builder |
 | 2 | `ShipPIPClass::Action` | `app/client/ship_pip.cpp:460` | builder; was Unknown_2C |
@@ -21127,6 +21136,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mask` | `app/client/ship_pip.cpp:460` | builder: parameter of ShipPIPClass::Action |
 | 2 | `x` | `app/client/ship_pip.cpp:460` | builder: parameter of ShipPIPClass::Action |
 | 2 | `y` | `app/client/ship_pip.cpp:460` | builder: parameter of ShipPIPClass::Action |
+| 2 | `y1` | `app/client/ship_pip.cpp:495` | builder |
+| 2 | `y1` | `app/client/ship_pip.cpp:495` | builder: parameter of y1 |
+| 2 | `time` | `app/client/ship_pip.cpp:495` | builder: parameter of y1 |
 | 2 | `ship_pip.h` | `app/client/ship_pip.h:17` | d24: header name assumed from the client's ship_pip.cpp |
 | 2 | `Action` | `app/client/ship_pip.h:41` | builder; was Unknown_2C |
 | 2 | `event` | `app/client/ship_pip.h:41` | builder: parameter of Action |
@@ -21866,6 +21878,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bone` | `app/client/ui_avatar_cust.cpp:1226` | builder: the pull's bone in the model |
 | 2 | `tm` | `app/client/ui_avatar_cust.cpp:1228` | builder: the pull's transform |
 | 2 | `step` | `app/client/ui_avatar_cust.cpp:1304` | builder |
+| 2 | `time` | `app/client/ui_avatar_cust.cpp:1417` | builder |
 | 2 | `model` | `app/client/ui_avatar_cust.cpp:1420` | builder: the render object it peeks |
 | 2 | `bone` | `app/client/ui_avatar_cust.cpp:1428` | builder |
 | 2 | `newtm` | `app/client/ui_avatar_cust.cpp:1431` | builder |
@@ -22049,6 +22062,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `desc` | `app/client/ui_avatr.cpp:1705` | builder |
 | 2 | `step` | `app/client/ui_avatr.cpp:1738` | builder |
 | 2 | `desc` | `app/client/ui_avatr.cpp:1779` | builder |
+| 2 | `time` | `app/client/ui_avatr.cpp:1797` | builder |
 | 2 | `model` | `app/client/ui_avatr.cpp:1800` | builder: the metal button's render object |
 | 2 | `desc` | `app/client/ui_avatr.cpp:1918` | builder |
 | 2 | `model` | `app/client/ui_avatr.cpp:1919` | builder: the render object it peeks |
@@ -22201,6 +22215,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GoggleChooser` | `app/client/ui_avatr.h:164` | builder; was Unknown2F0 |
 | 2 | `EarChooser` | `app/client/ui_avatr.h:165` | builder; was Unknown2F4 |
 | 2 | `gadget` | `app/client/ui_avsel.cpp:332` | builder |
+| 2 | `elapsed` | `app/client/ui_avsel.cpp:404` | builder |
 | 2 | `text` | `app/client/ui_avsel.cpp:548` | builder |
 | 2 | `chars` | `app/client/ui_avsel.cpp:780` | builder |
 | 2 | `chars` | `app/client/ui_avsel.cpp:1042` | builder |
@@ -22384,6 +22399,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `back` | `app/client/ui_class.cpp:243` | builder: the login task came from step 4 |
 | 2 | `cv` | `app/client/ui_class.cpp:253` | builder: the character view with the tooltip |
 | 2 | `font` | `app/client/ui_class.cpp:480` | builder |
+| 2 | `frame` | `app/client/ui_class.cpp:616` | builder |
 | 2 | `tm` | `app/client/ui_class.cpp:617` | builder: the planet bone transform |
 | 2 | `planet` | `app/client/ui_class.cpp:619` | builder: the object with the planet bone |
 | 2 | `model` | `app/client/ui_class.cpp:620` | builder: the render object it peeks |
@@ -22403,6 +22419,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:155` | builder |
 | 2 | `drop` | `app/client/ui_combobox.cpp:234` | builder |
 | 2 | `row` | `app/client/ui_combobox.cpp:248` | builder |
+| 2 | `seconds` | `app/client/ui_combobox.cpp:355` | builder |
 | 2 | `drop` | `app/client/ui_combobox.cpp:357` | builder |
 | 2 | `ui_combobox.h` | `app/client/ui_combobox.h:5` | d24: header name by convention (D24) from the client's ui_combobox.cpp |
 | 2 | `Is_Over` | `app/client/ui_combobox.h:31` | d24: override of the NAME 5 virtual |
@@ -22598,6 +22615,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `member` | `app/client/ui_group.cpp:271` | builder: group member |
 | 2 | `color` | `app/client/ui_group.cpp:276` | builder: ship highlight RGB |
 | 2 | `color` | `app/client/ui_group.cpp:279` | builder: ship highlight RGB |
+| 2 | `elapsed` | `app/client/ui_group.cpp:452` | builder |
 | 2 | `for` | `app/client/ui_group.cpp:627` | builder |
 | 2 | `buttons` | `app/client/ui_group.cpp:701` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:734` | builder: the space client (As_Space_Client) |
@@ -23435,6 +23453,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Selection` | `app/client/ui_playeropt.h:52` | builder: the assert's |
 | 2 | `Process_Input` | `app/client/ui_popup_browser.h:21` | d24: override of the NAME 5 virtual |
 | 2 | `ui_popupmsg.cpp` | `app/client/ui_popupmsg.cpp:61` | builder: the G_ASSERT's |
+| 2 | `elapsed` | `app/client/ui_popupmsg.cpp:146` | builder |
 | 2 | `Process_Input` | `app/client/ui_popupmsg.h:35` | d24: override of the NAME 5 virtual |
 | 2 | `view` | `app/client/ui_popupmsg.h:36` | builder: parameter of Change_View |
 | 2 | `mesh` | `app/client/ui_power.cpp:23` | builder: parameter of PowerGaugeClass |
@@ -23618,6 +23637,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RegistrationGameId` | `app/client/ui_registration.cpp:70` | builder: 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids) |
 | 2 | `ProductTrial` | `app/client/ui_registration.cpp:71` | builder: 0xB85EF4 (0x5FA0B0) |
 | 2 | `for` | `app/client/ui_registration.cpp:417` | builder |
+| 2 | `seconds` | `app/client/ui_registration.cpp:455` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder: parameter of open |
 | 2 | `card_page` | `app/client/ui_registration.cpp:635` | builder: states checking the card number |
@@ -23837,6 +23857,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `was_hidden` | `app/client/ui_ship_cust.cpp:769` | builder |
 | 2 | `button` | `app/client/ui_ship_cust.cpp:781` | builder |
 | 2 | `style` | `app/client/ui_ship_cust.cpp:1330` | builder |
+| 2 | `time` | `app/client/ui_ship_cust.cpp:1959` | builder |
 | 2 | `for` | `app/client/ui_ship_cust.cpp:2022` | builder |
 | 2 | `client` | `app/client/ui_ship_cust.cpp:2046` | builder: the starbase view's client |
 | 2 | `aux` | `app/client/ui_ship_cust.cpp:2056` | builder |
@@ -23870,6 +23891,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `metal` | `app/client/ui_shipcust.cpp:1933` | builder |
 | 2 | `gadget` | `app/client/ui_shipcust.cpp:1940` | builder |
 | 2 | `gadget` | `app/client/ui_shipcust.cpp:1983` | builder |
+| 2 | `time` | `app/client/ui_shipcust.cpp:2134` | builder |
 | 2 | `for` | `app/client/ui_shipcust.cpp:2536` | builder |
 | 2 | `environmentmapmanager` | `app/client/ui_shipcust.h:34` | builder: parameter of Unknown_6211D0 |
 | 2 | `decalmaterialmanager` | `app/client/ui_shipcust.h:35` | builder: the assert's |
@@ -24031,6 +24053,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tag` | `app/client/ui_starbase.cpp:3251` | builder: the avatar's name tag |
 | 2 | `text` | `app/client/ui_starbase.cpp:3253` | builder: the second name text (+0x10) |
 | 2 | `door_tm` | `app/client/ui_starbase.cpp:3287` | builder: transform of the named door bone |
+| 2 | `time` | `app/client/ui_starbase.cpp:3312` | builder |
 | 2 | `ship_object` | `app/client/ui_starbase.cpp:3484` | builder: holds Client->Get_Ship() |
 | 2 | `info_list` | `app/client/ui_starbase.cpp:3518` | builder |
 | 2 | `style` | `app/client/ui_starbase.cpp:3519` | builder; was a |
@@ -24432,12 +24455,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `current` | `app/client/unknown_6ca0c0.cpp:492` | builder |
 | 2 | `mid` | `app/client/unknown_6ca0c0.cpp:495` | builder: midpoint RGB between second and current color |
 | 2 | `second` | `app/client/unknown_6ca0c0.cpp:506` | builder |
+| 2 | `step` | `app/client/unknown_6ca0c0.cpp:529` | builder |
 | 2 | `restore_scale` | `app/client/unknown_6ca0c0.cpp:530` | builder: undriven scale returns to 1 |
 | 2 | `restore_alpha` | `app/client/unknown_6ca0c0.cpp:535` | builder: undriven alpha returns to 1 |
 | 2 | `restore_rotation` | `app/client/unknown_6ca0c0.cpp:540` | builder: undriven rotation returns to -1 |
 | 2 | `restore_line_y` | `app/client/unknown_6ca0c0.cpp:545` | builder: the current line returns to its original Y |
 | 2 | `restore_line_x` | `app/client/unknown_6ca0c0.cpp:550` | builder: the text returns to its original X |
 | 2 | `restore_font` | `app/client/unknown_6ca0c0.cpp:556` | builder: the first font is restored |
+| 2 | `step` | `app/client/unknown_6ca0c0.cpp:567` | builder |
 | 2 | `restore_scale` | `app/client/unknown_6ca0c0.cpp:568` | builder: undriven scale returns to 1 |
 | 2 | `restore_alpha` | `app/client/unknown_6ca0c0.cpp:573` | builder: undriven alpha returns to 1 |
 | 2 | `restore_rotation` | `app/client/unknown_6ca0c0.cpp:578` | builder: undriven rotation returns to -1 |
@@ -24501,6 +24526,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InfoCount` | `app/client/unknown_7196c0.h:21` | builder: mainview.cpp's G_ASSERT |
 | 2 | `Turn` | `app/client/unknown_723210.cpp:25` | TurnPacketClass's sign |
 | 2 | `Tilt` | `app/client/unknown_723210.cpp:34` | TiltPacketClass's sign |
+| 2 | `intensity` | `app/client/unknown_723210.cpp:201` | builder |
+| 2 | `intensity` | `app/client/unknown_723210.cpp:219` | builder |
 | 2 | `client` | `app/client/unknown_723210.h:44` | what the actions get |
 | 2 | `ClientLegoClass::~ClientLegoClass` | `app/client/unknown_725050.cpp:11` | builder |
 | 2 | `child` | `app/client/unknown_725050.cpp:28` | builder |
@@ -24692,6 +24719,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GreenController` | `app/client/unknown_screenfade.cpp:45` | builder; was Green: order-fit (D319); Set_Screen_Fade_Color's second |
 | 2 | `BlueController` | `app/client/unknown_screenfade.cpp:46` | builder; was Blue: order-fit (D319); Set_Screen_Fade_Color's third |
 | 2 | `LetterboxBarHeight` | `app/client/unknown_screenfade.cpp:50` | builder |
+| 2 | `seconds` | `app/client/unknown_screenfade.cpp:78` | builder |
 | 2 | `color` | `app/client/unknown_screenfade.cpp:87` | builder |
 | 2 | `height` | `app/client/unknown_screenfade.cpp:94` | builder |
 | 2 | `Set_Fade_Color` | `app/client/unknown_screenfade.cpp:120` | builder; was Unknown_7FFA30 |

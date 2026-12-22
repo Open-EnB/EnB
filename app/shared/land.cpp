@@ -555,7 +555,7 @@ Vector3 LandClass::Get_Color(const Vector2 &pos)
 	float i, j;
 	Field->World_To_Grid(pos, &i, &j);
 	unsigned char *color = &Colors[((int)j * Field->Get_Size() + (int)i) * 3];
-	return Vector3(color[2] * (1.0f / 255.0f), color[1] * (1.0f / 255.0f), color[0] * (1.0f / 255.0f));
+	return Vector3(color[2] / 255.0f, color[1] / 255.0f, color[0] / 255.0f);
 }
 
 void LandClass::Set_Color(const Vector2 &pos, const Vector3 &color)

@@ -1794,7 +1794,7 @@ void AvatarCreationInterface::Rotate_Metal_Buttons()
 	if (CurrentTab != 2) {
 		return;
 	}
-	float time = WW3D::Get_Frame_Time() * 0.001f;
+	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	float slow = time * 0.3f;
 	float fast = time + time;
 	RefCountPtr<RenderObjClass> model = Create_Peek(Buttons[47]->Peek_Render_Obj());	// NAME 2 builder: the metal button's render object

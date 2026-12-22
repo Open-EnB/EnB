@@ -1414,7 +1414,7 @@ void StarbaseAvatarCreationInterface::Rotate_Metal_Buttons()
 	if (CurrentMode != 2) {
 		return;
 	}
-	float time = WW3D::Get_Frame_Time() * 0.001f;
+	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	float slow = time * 0.3f;
 	float fast = time + time;
 	RefCountPtr<RenderObjClass> model = Create_Peek(Buttons[37]->Peek_Render_Obj());	// NAME 2 builder: the render object it peeks

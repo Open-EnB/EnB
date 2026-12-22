@@ -760,7 +760,7 @@ void ScriptedMovieViewClass::Process()
 	CameraEffects->Unknown_34();
 	Unknown_802AD0(frame_time);
 	Unknown_7FF3D0();
-	float time = frame_time * 0.001f;
+	float time = frame_time / 1000.0f;	// NAME 2 builder
 	Update_Ambient_Light(time);
 	Update_Fog(time);
 	if (OrbitalManager) {

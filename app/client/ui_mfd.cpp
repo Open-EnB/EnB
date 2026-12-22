@@ -502,7 +502,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 		if (!force && *(float *)line.Text == value.Float) {
 			return;
 		}
-		sprintf(text, "%.2fk", value.Float * 0.001f);
+		sprintf(text, "%.2fk", value.Float / 1000.0f);
 		*(float *)line.Text = value.Float;
 	} else if (flags & 0x20) {
 		if (!force && *(int *)line.Text == value.Int) {

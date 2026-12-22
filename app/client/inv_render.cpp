@@ -1020,7 +1020,7 @@ const char *InvEquipRenderClass::Get_Tooltip_String(std::string *string)
 	InventoryRenderClass::Get_Tooltip_String(string);
 	char buffer[256];	// NAME 1 [buffer, seconds, whole, ms, hours, rest, minutes, s, m, h]: neutral
 	if (Distance > 0.0f) {
-		sprintf(buffer, "Range: %.2fk / %.2fk\n", Distance * 0.001f, Unknown70 * 0.001f);
+		sprintf(buffer, "Range: %.2fk / %.2fk\n", Distance / 1000.0f, Unknown70 / 1000.0f);
 		*string += buffer;
 	}
 	if (ReadyTime != zero) {
