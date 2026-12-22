@@ -57,6 +57,9 @@ a row of `docs/data/budget-devices.md` names), `device 0xSTART-0xEND`, or `devic
 unit that `docs/data/pad-held.json` lists: leave those for the final pass, tuning declarations to
 reach them does not hold.
 
+The two puzzle boards are claimed by entry: `name GalaxyMapGateClass` (docs/data/name-bounties.md) and `bss co`
+(docs/data/bss-order.md). Guessing a name needs no claim; landing one does.
+
 A claim says which functions you rebuild, not which files you may touch: others may edit the
 same file for renames or header changes, and you rebase. Work outside your claim that runs into
 someone else's: stop and leave it to them.
@@ -72,7 +75,7 @@ someone else's: stop and leave it to them.
   check within minutes (while the maintainer's machine is on). Nothing of your pull request runs
   on that machine: a pull request that changes Python, scripts or workflows waits until a
   maintainer has read it.
-* **You need not commit `docs/data/imports.json`** if you have no VC6: the verified record goes
+* **You need not commit the ledger (`docs/data/imports/`)** if you have no VC6: the verified record goes
   into the landing commit for you. If you do have VC6, commit what `importer.py verify` writes.
 * **Landing:** a pull request that gains pairs and loses none, passes the hosted `checks` and
   changes only C/C++ sources, headers and `docs/data` lands by itself; anything else lands when a
