@@ -2165,6 +2165,7 @@ are in 3.0.
 
 ### 3.6 RE tools, Ghidra and REA
 
+* **Renaming a class into its owner (`Owner::X`, 2026-12-22):** inside the body of `class Owner::X`, name it `X` (VC6 gives C2027 for the qualified form); a header that only forward-declared the class must include the owner's header. Short functions lose their pair until their rows in `symbols.json` / `symbols_named.json` carry the new name; when pairing old and new symbols by position, check that the method names agree (two MFD deleting-destructor thunks crossed). After the landing, give the new names to the thunk state (`gapguess.py test`, `loop.py --write`), then `bounty.py write`.
 * `.work/pseudo/`: never delete it, and remove a worktree only with `wt.py remove` (CLAUDE.md, RE tools step 3).
   A zip copy sits in `.work/pseudo-backup/`.
 * **appfile.py markers:** `--diff` shows only the marked functions. A `// @0xADDR` marker attaches to the first line within the next 5 that is neither

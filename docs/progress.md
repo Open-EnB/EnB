@@ -4,6 +4,18 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-22 (coordinator session with the user): the 22 proven class names in the source, 258 more thunk slots confirmed
+
+- **Names** (a Sonnet 5.6 builder, wt/names1221; checked by the coordinator on a clean master in the same directory): pairs 0
+  gained, 0 lost; exact image 347,972 -> 346,135 unequal bytes, no function worse. The thunk state took the new names: 260
+  slots hit where 1 was expected by chance; confirmed 9,852 -> 10,110.
+- `CallbackClass` was two classes: the one nested in SignalBaseClass is `Callback`; callback_manager.h's keeps our name.
+- Tags on the changed lines were scored from the names by script; 21 of them claimed a use had been looked at, and lost that
+  claim. Their NAME 2 scores are the builder's, not reviewed one by one.
+- **vc6-verify's `NOT EXACT 31`** counted saved drafts in docs/attempts and one stale comment; the count is 0 (#814).
+- **Open:** UIMeshSliderClass's constructor with a layer (0x675370) misses, so a parameter type of ours is wrong. 0x4A0F90
+  in its own file is the client's order but costs its pair: try it again under D332.
+
 ### 2026-12-21 (evening; coordinator session with the user, the user at hand): governance audited and rewritten; VC6's `.bss` key read out of C1XX.DLL; 21 class names proven; the stage-1 stand-in repaired
 
 - **Audit:** no NOT EXACT function is left, and no address of §4 D had a differing code byte, yet the rules still described
@@ -209,7 +221,7 @@ Open work only. Figures come from the tools named; re-run them, do not copy them
 replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 
 **The finish line** (D330; exact image at tools/bsskey, 2026-12-21, `imagediff.py --exact`, `imageresidue.py`): 7,973,687 of
-8,053,720 bytes equal outside the thunk table, 99.01 %. Beside it (D331): 9,852 of 19,983 thunk slots confirmed, 49.3 %.
+8,053,720 bytes equal outside the thunk table, 99.01 %. Beside it (D331): 10,110 of 19,983 thunk slots confirmed, 50.6 % (2026-12-22).
 
 | What differs, outside thunk references | Bytes | Work |
 |---|---|---|
