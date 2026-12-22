@@ -92,6 +92,11 @@ Rerun `python .claude/skills/coordinator-pacing/scripts/burnrate.py` from the re
 - **The GitHub API budget** (the maintainer's 5,000 calls an hour; a 19-builder run hit the limit on 2026-10-31):
   `claims.py`/`run_branch.py` stop below 500 remaining calls and print the reset time. If they do, launch nothing
   that needs a claim until then, and do not retry in a loop. `claims.py list`/`check` answer from a 5-minute cache.
+- **Every brief of a parallel run says `--pool 1`, and none sets `ENB_VC6_LOCAL=1`** (tools/vc6/README.md, "When to use it"):
+  verify, the exact image (`build.py build` + `build.py link --program client-exact`) and the lander's `wt.py bring-over` all
+  run on VMs. The workstation takes one compile job at a time for everybody; keep it for the coordinator's own quick loop.
+  One VM per running builder plus one for the lander, as the heartbeat's memory allowance permits. A tool log full of
+  "in use by another process ... waiting" means the run is on the wrong side: move the builders to the pool.
 - Give every brief a hard stop time and a report time, both earlier than the handoff by the time you need to
   log the result and file its traps (about 15 minutes per report).
 - Model by item (D333): the table in docs/builders.md §4. A short, bounded item (one trial, one batch, three functions) is

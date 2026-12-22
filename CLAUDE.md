@@ -28,7 +28,7 @@ called them. Work is judged by the linked image, not by the number of functions 
 **Keeping a change** (D332).
 - Compare pair sets before and after (`pairs_cmp.py`), never totals: no unexplained loss. D66 lists what is not a loss.
   A form the client itself evidences may land with its losses, each entered in `accepted-corrections.json` (D240).
-- For a layout change, link the exact image (`imageloop.py`, under a minute on the workstation) and compare per function
+- For a layout change, link the exact image (`build.py`, see Tools; `imageloop.py` wraps it for a quick local loop) and compare per function
   (`imageresidue.py --tsv`). Pairs mask relocations and order, so "0 gained, 0 lost" says nothing about layout.
 - A change to a file that has a stage-1 stand-in (`build/2004-02-05`) is finished when the exact image links again without
   `--allow-stale`. The coordinator carries it over; a contributor never has to.
@@ -60,8 +60,10 @@ called them. Work is judged by the linked image, not by the number of functions 
 
 ## Tools, in this order
 `docs/data/*` and `symbols.json`; then `tools/re/client.py dis|name|refs|callers` and the other `tools/re` scripts; then
-`pseudocode.py --show ADDR` (never delete `.work/pseudo/`); REA last (about 5 minutes to start). VC6 runs on the
-workstation with `ENB_VC6_LOCAL=1`, or on pool VMs (`pool.py lease`, release what you lease) for parallel builders.
+`pseudocode.py --show ADDR` (never delete `.work/pseudo/`); REA last (about 5 minutes to start). VC6: the standard
+commands are `verify.py`, `build.py build` and `build.py link --program client-exact` (the two-stage exact image), each with
+`--pool K` on build VMs. **Two or more builders at once: every one of them uses `--pool 1`, never `ENB_VC6_LOCAL=1`**: the
+workstation compiles one job at a time, so local builders only queue. Local is for a single session's quick loop.
 
 ## Context
 Send output of unknown size to `.work/log/` and read the summary. Never read progress.md, workflow.md or conventions.md
