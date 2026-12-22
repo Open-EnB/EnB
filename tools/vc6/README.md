@@ -16,6 +16,17 @@ A job takes its VMs from `ENB_VC6_HOSTS=<user>@<ip>[,...]` (printed by `pool.py 
 
 The VC6 tools also run on the host itself, without a VM, with the same objects and images as the VMs give.
 
+**When to use it:** one session compiling alone. The host takes one job at a time from every tree (Serialised, below), so
+parallel builders and landings each take `--pool 1` instead: `verify.py`, `build.py build`, `build.py link --program
+client-exact` and `wt.py bring-over` all do. Run 2026-12-22 set the switch for five builders and a lander: a landing took 17
+minutes and a 90-second image step 8, with the pool idle. `imageloop.py` is a wrapper for the local loop, not the way to
+build the exact image.
+
+**One difference** (measured 2026-12-22, same objects, `build.py link --program client-exact` on both, about 25 s on a VM): the
+VM's link orders the imports inside the import table differently (392 entries, 3,342 bytes; no function or variable moves); the
+local link has the client's order. So compare image figures only with figures from the same side, and take the figure for a
+log entry locally. Cause not looked for. Two ww3d2 objects also differ, only in the compiler's path in their `.file` records.
+
 - **Install** (once, no setup program: SHA-1-checked file copy of 2,098 files, the two VC6 ISOs of
   `C:\EnBDevelopment\Tools\Media` mounted): `tools/vc6/setup/guest/Install-VC6.ps1 -Manifest tools\vc6\setup\vc6-files.tsv
   -Target C:\EnBDevelopment\Tools\VC6`. Another folder: `vc6_root` in `.work/vc6_config.json` or `ENB_VC6_ROOT`
