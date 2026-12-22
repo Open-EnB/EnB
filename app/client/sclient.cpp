@@ -4377,7 +4377,7 @@ void Unknown_74CA90(const char *filename)
 {
 	INIClass ini;
 	ini.Load(filename);
-	INIClass *effects = Get_Effect_INI();
+	INIClass *effects = Get_Effect_INI();	// NAME 2 builder: effect.ini
 	for (INISection *section = ini.Get_Section_List().First_Valid(); section != NULL; section = section->Next_Valid()) {
 		TestEffectStruct record;
 		if (strncmp(section->Section, "Defaults", 8) == 0) {
