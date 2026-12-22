@@ -31,10 +31,10 @@
 #include "shared/auxdata/permstr.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\unknown_4914c0.h"	// Unknown_491550
-static Vector3 CoordsColor(0.0f, 0.5f, 1.0f);		// 0xBE87A0 (0x7BF870): the avatar's or the map's position  // NAME 1: what 0x7C1C50 shows in it
-static Vector3 PointerCoordsColor(0.1f, 1.0f, 0.1f);	// 0xBE87B0 (0x7BF8A0): the pointer's  // NAME 1: what 0x7C1C50 shows in it
-static Vector3 TargetCoordsColor(1.0f, 0.1f, 0.1f);	// 0xBE8790 (0x7BF8D0): the target's  // NAME 1: what 0x7C1C50 shows in it
-static Vector3 HoverCoordsColor(1.0f, 1.0f, 0.0f);	// 0xBE87C0 (0x7BF900): the hovered object's  // NAME 1: what 0x7C1C50 shows in it
+static Vector3 DefaultPositionColor(0.0f, 0.5f, 1.0f);		// 0xBE87A0 (0x7BF870): the avatar's or the map's position  // NAME 2 builder: order-fit (D319); what 0x7C1C50 shows in it; the colours' note at the end
+static Vector3 CursorPositionColor(0.1f, 1.0f, 0.1f);	// 0xBE87B0 (0x7BF8A0): the pointer's  // NAME 2 builder: order-fit (D319); what 0x7C1C50 shows in it; the colours' note at the end
+static Vector3 TargetPositionColor(1.0f, 0.1f, 0.1f);	// 0xBE8790 (0x7BF8D0): the target's  // NAME 2 builder: order-fit (D319); what 0x7C1C50 shows in it; the colours' note at the end
+static Vector3 HoverObjectPositionColor(1.0f, 1.0f, 0.0f);	// 0xBE87C0 (0x7BF900): the hovered object's  // NAME 2 builder: order-fit (D319); what 0x7C1C50 shows in it; the colours' note at the end
 
 // @0x7BF930
 StarmapPIPClass::StarmapPIPClass(SpaceClientClass *client) :
@@ -1139,16 +1139,16 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 	bool show = true;
 	if (inside && hover) {
 		pos = hover->Unknown_24();
-		color = &HoverCoordsColor;
+		color = &HoverObjectPositionColor;
 	} else if (inside && target && MouseTarget && MouseTarget->Get_Self_Priority()) {
 		pos = target->Unknown_24();
-		color = &TargetCoordsColor;
+		color = &TargetPositionColor;
 	} else if (inside && ShowCoords == 2) {
 		Vector2 p = Screen_To_Map(ViewportGadget->Position);
 		pos.X = p.X;
 		pos.Y = p.Y;
 		pos.Z = 0.0f;
-		color = &PointerCoordsColor;
+		color = &CursorPositionColor;
 	} else {
 		ClientObjectClass *co;
 		if (Unknown60 && (co = Client->Find_Object(Unknown60)) != NULL) {
@@ -1161,7 +1161,7 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 		} else {
 			show = false;
 		}
-		color = &CoordsColor;
+		color = &DefaultPositionColor;
 	}
 	if (show) {
 		XPos->Set_Text(0, "X: %5.2f", pos.X * 0.001f);
@@ -1369,7 +1369,9 @@ void StarmapPIPClass::Clear_Paths()
 **	+0x84 is a Vector2: as two ints the constructor's 'or ecx,-1' moved one store earlier.
 **
 **	The object starts at 0x7BF820: permstr.h's PermStringInit static (0xBE87BC), then the four colours of
-**	0x7C1C50's coordinates (0x7BF870-0x7BF900, in their definition order). 0x7C1C50 calls 0x7C1200 inline and keeps
+**	0x7C1C50's coordinates (0x7BF870-0x7BF900, in their definition order). Their names are order-fit (D319): one pattern
+**	for the four, <what>PositionColor, gives the client's .bss order (about 36,000 sets tried, 1.5 % fit; Default before
+**	Target share the key 337, and equal keys stand in reverse definition order). 0x7C1C50 calls 0x7C1200 inline and keeps
 **	the tail after the fallback only in the if (show) {} else {} form.
 **
 **	Exact: 0x7BF870, 0x7BF8A0, 0x7BF8D0, 0x7BF900, 0x7BF930, 0x7BFF20, 0x7C01C0, 0x7C0240, 0x7C0330, 0x7C0620, 0x7C0910,
