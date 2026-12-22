@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5264 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5268 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
 | 2 | one namer's description of what it is or does | 16152 | 2887 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4020 |
 
 ## For review (score 3 and below)
 
@@ -2283,8 +2283,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Get_Textures_Applied_Last_Frame` | `app/client/frameint.cpp:226` | untagged neutral name |
 | 1 | `Unknown14EC` | `app/client/frameint.cpp:251` | untagged neutral name |
 | 1 | `Unknown_Reset_Statistics` | `app/client/frameint.cpp:256` | untagged neutral name |
-| 1 | `view` | `app/client/frameint.h:21` | what 0x50C690 passes |
-| 1 | `scene` | `app/client/frameint.h:21` | what 0x50C690 passes |
+| 1 | `view` | `app/client/frameint.h:21` | neutral: parameter of FrameTimerInt |
+| 1 | `scene` | `app/client/frameint.h:21` | neutral: parameter of FrameTimerInt |
 | 1 | `Unknown_BE5F20` | `app/client/gadget.cpp:19` | neutral (D10) |
 | 1 | `Unknown_BE5F30` | `app/client/gadget.cpp:23` | neutral (D10) |
 | 1 | `Unknown_BE5F34` | `app/client/gadget.cpp:24` | neutral (D10) |
@@ -18559,7 +18559,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `memory` | `app/client/frameint.cpp:233` | builder: the category's bytes |
 | 2 | `line` | `app/client/frameint.cpp:235` | builder: the category's line |
 | 2 | `text` | `app/client/frameint.cpp:252` | builder: the page |
-| 2 | `FrameInterfaceClass` | `app/client/frameint.h:18` | d24: class-from-file (D24) for frameint.cpp, as backint.cpp's BackgroundInt |
 | 2 | `Activate` | `app/client/frameint.h:24` | d24: override of the NAME 5 virtual |
 | 2 | `Build_Memory_Statistics` | `app/client/frameint.h:27` | builder: what it builds (the 'Total: %3.3fMb' memory page) |
 | 2 | `text` | `app/client/frameint.h:27` | builder: parameter of Build_Memory_Statistics |
@@ -19961,6 +19960,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui` | `app/client/local_interface_sort.h:52` | builder: parameter of InterfaceSortScopeClass |
 | 2 | `MainViewOrbitalCallbackClass::Get_Orbital_Scene` | `app/client/mainview.cpp:51` | builder; was Unknown_00 |
 | 2 | `MainViewOrbitalCallbackClass::Get_Sector` | `app/client/mainview.cpp:52` | builder; was Unknown_04 |
+| 2 | `object` | `app/client/mainview.cpp:308` | builder |
 | 2 | `BackdropFar` | `app/client/mainview.cpp:412` | builder; was Unknown114Far / Unknown114Near: the +0x114 backdrop scene's clip planes (0xAECF3C / 0xAECF40) |
 | 2 | `BackdropNear` | `app/client/mainview.cpp:412` | builder; was Unknown114Far / Unknown114Near: the +0x114 backdrop scene's clip planes (0xAECF3C / 0xAECF40) |
 | 2 | `BridgeFar` | `app/client/mainview.cpp:413` | builder: the bridge scene's clip planes (0xAECF44 / 0xAECF48) |
@@ -37887,7 +37887,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1064 |
+| thunk probable | 1068 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -38192,6 +38192,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `FontManager::~FontManager` | `app/client/fontmanager.cpp:406` |
 | probable | `FormationNode` | `app/client/extrap.h:289` |
 | probable | `FormationNode::Set_Motion` | `app/client/extrap.cpp:1975` |
+| probable | `FrameTimerInt` | `app/client/frameint.h:18` |
+| probable | `FrameTimerInt` | `app/client/frameint.h:21` |
+| probable | `FrameTimerInt` | `app/client/frameint.h:22` |
+| probable | `FrameTimerInt::~FrameTimerInt` | `app/client/frameint.cpp:31` |
 | probable | `GMDestroyItemRequestPacketClass` | `app/packets/pkgmdestroyitem.h:24` |
 | probable | `GMEditInvInterfaceClass::Remove_All` | `app/client/ui_gm_edit_inv.cpp:296` |
 | probable | `GMEditInvInterfaceClass::Remove_Item` | `app/client/ui_gm_edit_inv.cpp:284` |
