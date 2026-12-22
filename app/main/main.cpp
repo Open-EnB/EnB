@@ -14,8 +14,8 @@
 
 #include "..\dbgmgr\dbgmgr.h"
 unsigned long StartupTickCount;	// 0xBDBE4C: WinMain's GetTickCount at start-up (main.obj's .bss: between _Ios_init 0xBDBE49 and 0xBDBE50)  // NAME 2 builder: provisional, WinMain's GetTickCount at start-up (C28: main.obj's .bss in the client); was Unknown_BDBE4C (in version.cpp)
-static bool InException;								// 0xBDBE50  // NAME 2 builder: provisional, order-fit (bssorder): set once by Application_Exception_Callback; was Unknown_BDBE50
-
+static bool InException = false;								// 0xBDBE50  // NAME 2 builder: provisional, order-fit (bssorder): set once by Application_Exception_Callback; was Unknown_BDBE50
+static int Unknown_BDBE54[5] = {0};  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBDBE54 in main.obj's .bss slot 0xBDBE48-0xBDBE70 (S 28-34). PLACEMENT: provisional (D137): main or an object without .bss of ours before version could own it
 // 0x445330
 int Unknown_445330(EXCEPTION_POINTERS *info)
 {
