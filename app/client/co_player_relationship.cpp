@@ -40,7 +40,7 @@ void Unknown_70A7E0(const std::string &ini);	// NAME 1 [Unknown_70A7E0]: sclient
 
 
 
-std::hash_map<std::string, RelationshipColorData> GutterColorMap;	// 0xBE70E8 (constructor 0x70CE50, destructor 0x709F40) by ini section  // NAME 3 agree qwen+sonnet; was GutterColors: what it holds
+std::hash_map<std::string, RelationshipColorData> GutterColors;	// 0xBE70E8 (constructor 0x70CE50, destructor 0x709F40) by ini section  // NAME 2 builder; was GutterColorMap: order-fit, 34 names tried; what it holds
 
 RelationshipColorData::RelationshipColorData(const INISection &section)
 {
@@ -55,8 +55,8 @@ void RelationshipColorData::Read_Color(const INISection &section, const std::str
 {
 	std::string color_1_name = name + "1";
 	std::string color_2_name = name + "2";
-	INIEntry *color_1_entry = section.Find_Entry(color_1_name.c_str());
-	INIEntry *color_2_entry = section.Find_Entry(color_2_name.c_str());
+	INIEntry *color_1_entry = section.Find_Entry(color_1_name.c_str());	// NAME 2 builder
+	INIEntry *color_2_entry = section.Find_Entry(color_2_name.c_str());	// NAME 2 builder
 	if (color_2_entry == NULL) {
 		color_2_entry = color_1_entry;
 	}
@@ -75,10 +75,10 @@ void RelationshipColorData::Read_Color(const INISection &section, const std::str
 	color = GutterColorStruct(color_1, color_2);
 }
 
-RelationshipColorData Unknown_70A540()	// NAME 1 [Unknown_70A540]: the default colours by value
+RelationshipColorData RelationshipColorData::Get_Default_Color()
 {
-	static RelationshipColorData default_colors;	// 0xBE6D10 (guard 0xBE7100)  // NAME 3 agree qwen+sonnet; was defaults: what it holds
-	return(default_colors);
+	static RelationshipColorData relationship_color;	// 0xBE6D10 (guard 0xBE7100)  // NAME 2 builder; was default_colors: order-fit, 33 names tried; the colour set a failed lookup gets
+	return(relationship_color);
 }
 
 RelationshipColorData::RelationshipColorData() : Target(Vector3(0.66f, 0.66f, 0.66f), Vector3(0.66f, 0.66f, 0.66f)), Mouse(Vector3(0.66f, 0.66f, 0.66f), Vector3(0.66f, 0.66f, 0.66f)),
@@ -99,43 +99,43 @@ void Unknown_70A7E0(const std::string &filename)
 	}
 
 	for (INISection *section = ini.Get_Section_List().First_Valid(); section != 0; section = section->Next_Valid()) {
-		RelationshipColorData colors(*section);
+		RelationshipColorData colors(*section);	// NAME 2 builder
 		std::string name = section->Section;
-		GutterColorMap[name] = colors;
+		GutterColors[name] = colors;
 	}
 }
 
 
 void Unknown_70AD70()	// NAME 1 [Unknown_70AD70]: sclient.cpp's name (it empties the table)
 {
-	GutterColorMap.clear();
+	GutterColors.clear();
 }
-RelationshipColorData Unknown_70ADF0(const std::string &name)	// NAME 1 [Unknown_70ADF0]: the colours of an ini section (no direct caller; inlined by the relationship lookups)
+RelationshipColorData Unknown_70ADF0(const std::string &name)	// NAME 2 builder [Unknown_70ADF0 1 neutral, name 2]: the colours of an ini section (no direct caller; inlined by the relationship lookups)
 {
-	std::hash_map<std::string, RelationshipColorData>::iterator it = GutterColorMap.find(name);
-	if (it == GutterColorMap.end()) {
+	std::hash_map<std::string, RelationshipColorData>::iterator it = GutterColors.find(name);	// NAME 2 builder
+	if (it == GutterColors.end()) {
 		Message_Error("", "Relationship", __FILE__, __LINE__, "Failed to lookup gutter color %s", name.c_str());
-		return(Unknown_70A540());
+		return(RelationshipColorData::Get_Default_Color());
 	} return((*it).second);
 }
 
 
-bool Unknown_70B450(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
-bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
-bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// 0x70BC30 'Group'  // NAME 1 [Unknown_70BC30]: neutral
-bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
-bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
-void Unknown_70C5D0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// 0x70C5D0 by reaction: 'KOS', 'Shun', 'Friendly', 'Adore' (not rebuilt)  // NAME 1 [Unknown_70C5D0]: neutral
+bool Pick_Neutral_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// NAME 2 builder [client 2, object 2, colors 2]; was Unknown_70B450: order-fit
+bool Pick_Attacking_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// NAME 2 builder [client 2, object 2, colors 2]; was Unknown_70B790: order-fit
+bool Pick_Group_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// 0x70BC30 'Group'  // NAME 2 builder [client 2, object 2, colors 2]; was Unknown_70BC30: order-fit
+bool Pick_PVP_Enemy_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// NAME 2 builder [client 2, object 2, colors 2]; was Unknown_70BF90: order-fit
+bool Pick_Player_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// NAME 2 builder [client 2, object 2, colors 2]; was Unknown_70C2A0: order-fit
+void Pick_By_Reaction(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// 0x70C5D0 by reaction: 'KOS', 'Shun', 'Friendly', 'Adore'  // NAME 2 builder [client 2, object 2, colors 2]; was Unknown_70C5D0: order-fit
 
 RelationshipColorData Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70B0A0]: the gutter colours of an object (radar_data.cpp's callers)
 {
-	RelationshipColorData colors;
-	if (Unknown_70B450(client, object, colors)) return(colors);
-	if (Unknown_70B790(client, object, colors)) return(colors);
-	if (Unknown_70BC30(client, object, colors)) return(colors);
-	if (Unknown_70BF90(client, object, colors)) return(colors);
-	if (Unknown_70C2A0(client, object, colors)) return(colors);
-	Unknown_70C5D0(client, object, colors);
+	RelationshipColorData colors;	// NAME 2 builder
+	if (Pick_Neutral_Relationship_Data(client, object, colors)) return(colors);
+	if (Pick_Attacking_Relationship_Data(client, object, colors)) return(colors);
+	if (Pick_Group_Relationship_Data(client, object, colors)) return(colors);
+	if (Pick_PVP_Enemy_Relationship_Data(client, object, colors)) return(colors);
+	if (Pick_Player_Relationship_Data(client, object, colors)) return(colors);
+	Pick_By_Reaction(client, object, colors);
 	return(colors);
 }
 
@@ -147,22 +147,22 @@ bool Unknown_70B3D0(ClientObjectClass *object)	// NAME 1 [Unknown_70B3D0]: false
 }
 
 // 0x70B450 (the client calls the name string's assign out of line and copies the colours inline: 0x70B3D0's switch, inlined, spends before it)
-bool Unknown_70B450(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70B450]: 'Neutral' unless the object's type is one of seven
+bool Pick_Neutral_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 2 builder: order-fit, about 60,000 verb and noun patterns over the six checks; 'Neutral' unless the object's type is one of seven
 {
-	if (!Unknown_70B3D0(object)) {
-		return(false);
-	}
+	if (!Unknown_70B3D0(object)) return(false);
 
-	static RelationshipColorData neutral = Unknown_70ADF0(std::string("Neutral"));	// 0xBE6E30 (guard 0xBE7101)  // NAME 2: what it holds
+
+
+	static RelationshipColorData neutral = Unknown_70ADF0(std::string("Neutral"));	// 0xBE6E30 (guard 0xBE7101)  // NAME 2 builder: order-fit, 11 names tried; what it holds
 	colors = neutral;
 	return(true);
 }
 
-bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70B790]: 'Attacking' while the relationship says so
+bool Pick_Attacking_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 2 builder: order-fit, about 60,000 verb and noun patterns over the six checks; 'Attacking' while the relationship says so
 {
 	if (!object->Relationship.IsAttacking) return(false);
-	static RelationshipColorData attacking = Unknown_70ADF0(std::string("Attacking"));	// NAME 3 agree qwen+sonnet: what it holds
-	colors = attacking;
+	static RelationshipColorData attacking_gutter_colors = Unknown_70ADF0(std::string("Attacking"));	// NAME 2 builder; was attacking: order-fit, 11 names tried; what it holds
+	colors = attacking_gutter_colors;
 	return(true);
 }
 
@@ -215,7 +215,7 @@ bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME
 	}
 	return(false);
 }
-bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70BC30]: 'Group' for a member of the client's group
+bool Pick_Group_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 2 builder: order-fit, about 60,000 verb and noun patterns over the six checks; 'Group' for a member of the client's group
 {
 	if (Unknown_70BAC0(client, object)) {
 		static RelationshipColorData group = Unknown_70ADF0(std::string("Group"));	// NAME 3 agree qwen+sonnet: what it holds
@@ -228,20 +228,20 @@ bool Unknown_70BF60(SpaceClientClass *client, ClientObjectClass *object)	// NAME
 	if (object->Type != OBJECT_TYPE_PC) return(false);
 	return(client->Is_PVP_Attackable(object));
 }
-bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70BF90]: 'PVPAttackable' when 0x70BF60 says so
+bool Pick_PVP_Enemy_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 2 builder: order-fit, about 60,000 verb and noun patterns over the six checks; 'PVPAttackable' when 0x70BF60 says so
 {
 	if (Unknown_70BF60(client, object)) {
-		static RelationshipColorData pvp_attackable = Unknown_70ADF0(std::string("PVPAttackable"));	// NAME 3 agree qwen+sonnet: what it holds
-		colors = pvp_attackable;
+		static RelationshipColorData pvp_relationship_data = Unknown_70ADF0(std::string("PVPAttackable"));	// NAME 2 builder; was pvp_attackable: order-fit, 11 names tried; what it holds
+		colors = pvp_relationship_data;
 		return(true);
 	} return(false);
 }
 
-bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70C2A0]: 'Player' for type 1
+bool Pick_Player_Relationship_Data(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 2 builder: order-fit, about 60,000 verb and noun patterns over the six checks; 'Player' for type 1
 {
-	if (object->Type != OBJECT_TYPE_PC) return(false);
-	static RelationshipColorData player = Unknown_70ADF0(std::string("Player"));	// NAME 3 agree qwen+sonnet; was player_colors: what it holds
-	colors = player;
+	if (object->Type != OBJECT_TYPE_PC) { return(false); }
+	static RelationshipColorData player_colors = Unknown_70ADF0(std::string("Player"));	// NAME 2 builder; was player: order-fit, 11 names tried; what it holds
+	colors = player_colors;
 	return(true);
 }
 
@@ -281,26 +281,26 @@ bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, Relatio
 
 
 
-void Unknown_70C5D0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)
+void Pick_By_Reaction(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 2 builder: order-fit, 22 names tried; the colours of the object's reaction
 {
 	static RelationshipColorData kos = Unknown_70ADF0(std::string("KOS"));	// 0xBE7018  // NAME 2: what it holds
-	static RelationshipColorData shun = Unknown_70ADF0(std::string("Shun"));	// 0xBE6DD0  // NAME 2: what it holds
-	static RelationshipColorData friendly = Unknown_70ADF0(std::string("Friendly"));	// 0xBE6D70  // NAME 3 agree qwen+sonnet: what it holds
-	static RelationshipColorData adore = Unknown_70ADF0(std::string("Adore"));	// 0xBE6E90  // NAME 3 agree qwen+sonnet: what it holds
+	static RelationshipColorData shun_color_data = Unknown_70ADF0(std::string("Shun"));	// 0xBE6DD0  // NAME 2 builder; was shun: order-fit, 11 names tried; what it holds
+	static RelationshipColorData friendly_color_data = Unknown_70ADF0(std::string("Friendly"));	// 0xBE6D70  // NAME 2 builder; was friendly: order-fit, 11 names tried; what it holds
+	static RelationshipColorData adore_color = Unknown_70ADF0(std::string("Adore"));	// 0xBE6E90  // NAME 2 builder; was adore: order-fit, 11 names tried; what it holds
 	switch (object->Relationship.Reaction) {
 		case 0:
 			colors = kos;
 			break;
 		case 2:
-			colors = friendly;
+			colors = friendly_color_data;
 			break;
 		case 3:
-			colors = adore;
+			colors = adore_color;
 			break;
 		default:
 			G_ASSERT(0);
 		case 1:
-			colors = shun;
+			colors = shun_color_data;
 			break;
 	}
 }
@@ -346,7 +346,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **
 **	The object 0x709EA0-0x70DC00 (asserts' __FILE__ 'e:\build\beta\G\app\Client\co_player_relationship.cpp'):
 **	the static initialisers 0x709EA0 (permstr.h's PermStringInit at 0xBE7078, through auxdata.h's name.h)
-**	and 0x709EF0 (GutterColorMap, constructor 0x70CE50, destructor 0x709F40); gutter_color.ini's colour sets
+**	and 0x709EF0 (GutterColors, constructor 0x70CE50, destructor 0x709F40); gutter_color.ini's colour sets
 **	(0x70A010 / 0x70A2E0, the loader 0x70A7E0 sclient.cpp calls, the lookup 0x70ADF0); the dispatcher 0x70B0A0
 **	(radar_data.cpp's callers) over the checks Neutral (0x70B450), Attacking 0x70B790, Group 0x70BC30
 **	(through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData
@@ -355,14 +355,14 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **	the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) and the table's out-of-line
 **	helpers (0x70CDF0-0x70DBC0); Neutral's type test 0x70B3D0 out of line (0x7C4940 calls it). Not counted: RelationshipColorData's operator= 0x70CAF0 (the client's window
 **	runs on over the four statics' empty atexit destructors 0x70CBC0-0x70CC20), the copies 0x70AC60 / 0x70ACA0
-**	and 0x70B390 (ambiguous: GutterColorStruct's copy, identical to 0x70AC60); the static initialisers (`_$E`, D94); GutterColorMap' destructor
+**	and 0x70B390 (ambiguous: GutterColorStruct's copy, identical to 0x70AC60); the static initialisers (`_$E`, D94); GutterColors' destructor
 **	0x709F40 and the finds 0x70D030 / 0x70D150 (exact, but 25 / 36 copies D80 can't tell apart); its constructor
 **	0x70CE50 (the client inlines vector::size() in the buckets' reserve: inline budget, attempts.py show 0x70CE50).
-**	Forms that mattered: GutterColorMap is a global (a file static's [8] reference was not matched); the set has
+**	Forms that mattered: GutterColors is a global (a file static's [8] reference was not matched); the set has
 **	no destructor (a declared one gave the loader's local an EH state); the lookup tests the miss first with a
 **	plain iterator and no dead read; PVPAttackable shares its `return false` tail. The handlers and checks read
 **	the object's relationship at +0x12C / +0x130 (co.h's Relationship) through a cast, as co.cpp's 0x6FEEE0 does.
-**	RelationshipColorData's default constructor 0x70A790 is defined after Unknown_70A540, where the client has it (PS, run
+**	RelationshipColorData's default constructor 0x70A790 is defined after Get_Default_Color, where the client has it (PS, run
 **	2026-11-18): defined first it led the object order, so permstr.h's static 0x709EA0 (CRT entry 550) had no exact
 **	neighbour before the hash_map initialiser 0x709EF0, which it also fullmatches, and the CRT credit stayed open.
 */
