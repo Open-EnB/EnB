@@ -75,7 +75,7 @@ CONN = [r'app\common\circbuff.cpp', r'app\common\connect.cpp', r'app\common\udpc
         r'app\common\item_info.cpp',        # ITEM_BASE 37's item info
         r'app\common\item_effect_description.cpp',   # its two effect descriptions
         r'app\common\effect_description.cpp',        # their effects' texts and values
-        r'app\common\item_effect.cpp',               # their effects (ItemEffectClass)
+        r'app\common\item_effect.cpp',               # their effects (EffectGeneratorSummary)
         r'app\common\unknown_835040.cpp',            # the usage names' converters, split out of item_effect.cpp (SG)
         r'app\common\recustomization_cost.cpp',      # RECUSTOMIZE_AVATAR_START 131 / _SHIP_START 129's costs
         r'libs\wwonline\wlib\unknown_8b4560.cpp']    # Unknown_8B44E0 / 8B4510 / 8B4560 (wlib.lib is not linked)

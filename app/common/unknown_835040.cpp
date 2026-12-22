@@ -127,7 +127,7 @@ UnknownBitField64Struct operator|(const UnknownBitField64Struct &a, const Unknow
 **
 **	Client 0x835040-0x835850, an object of its own by the CRT initialiser table (SG, run 2026-11-18): the usage names'
 **	separator and table (initialisers 0x835040 / 0x835170, entries 762-763), EffectGeneratorUsageBF's converters and
-**	the 8-byte bit field, then <string>'s guard 0x835830 (entry 764). item_effect.cpp's object (ItemEffectClass's
+**	the 8-byte bit field, then <string>'s guard 0x835830 (entry 764). item_effect.cpp's object (EffectGeneratorSummary's
 **	members) ends with its own guard 0x835010 (entry 761). item_effect.cpp's notes describe them. No assert or
 **	string names the file: PROVISIONAL (D137).
 */

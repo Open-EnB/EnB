@@ -577,7 +577,7 @@ void ItemInfoClass::Apply_Delta(const std::string &delta)
 /*
 **	Reconstruction notes
 **
-**	The object: std::vector<ItemEffectClass>'s and std::vector<ItemInfoClass::FieldStruct>'s instances (0x83E7C0-0x83F2B0 and
+**	The object: std::vector<EffectGeneratorSummary>'s and std::vector<ItemInfoClass::FieldStruct>'s instances (0x83E7C0-0x83F2B0 and
 **	0x841C50-0x8428D0), <string>'s guarded static 0x83F2F0, _ItemField's static initialiser 0x83F320 (its G_ASSERT on
 **	line 103), then ItemInfoClass in source order 0x83F490-0x8417B0. The names Fields, EnumMapping, ItemInfo,
 **	_ItemField, FieldTypes, FT_NONE, lp, iteminfo, val, field, field_separator, item_info, ITEM_INFO_NONE and
