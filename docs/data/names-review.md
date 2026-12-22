@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5190 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5914 | 25 |
-| 2 | one namer's description of what it is or does | 15598 | 2897 |
+| 2 | one namer's description of what it is or does | 15599 | 2897 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15883 | 4053 |
 
 ## For review (score 3 and below)
@@ -21335,7 +21335,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ExitParams` | `app/client/tasks/settings_store.cpp:20` | builder: order-fit, provisional: ShellExecuteEx's parameters for the exit URL; was Unknown_BE8A08 (key 119; must sort between driver and the guards: 549..664) |
 | 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.cpp:48` | builder: constructor; T the derived ATL class |
 | 2 | `T` | `app/client/tasks/settings_store.cpp:48` | builder: parameter of GameDispatchBaseClass |
-| 2 | `Get_Settings_Instance` | `app/client/tasks/settings_store.cpp:91` | builder |
+| 2 | `Settings_Accessor` | `app/client/tasks/settings_store.cpp:91` | builder |
+| 2 | `Settings` | `app/client/tasks/settings_store.cpp:93` | builder: order-fit, provisional; was store (key 606 with the old function name; must sort 470..532) |
 | 2 | `driver` | `app/client/tasks/settings_store.cpp:224` | builder: order-fit, provisional: the 3D driver's name; was name (key 951; must sort 532..614) |
 | 2 | `settings_store.h` | `app/client/tasks/settings_store.h:7` | builder: header guard for settings_store.cpp |
 | 2 | `_Module` | `app/client/tasks/settings_store.h:13` | builder: ATL module instance |
@@ -21346,7 +21347,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x10` | `app/client/tasks/settings_store.h:53` | builder: destructor |
 | 2 | `GameDispatch` | `app/client/tasks/settings_store.h:63` | builder: constructor |
 | 2 | `BEGIN_COM_MAP` | `app/client/tasks/settings_store.h:64` | builder: ATL COM map |
-| 2 | `Get_Settings_Instance` | `app/client/tasks/settings_store.h:113` | builder: order-fit, provisional: returns the function-static instance; was Unknown_7CA2D0 (bsskey: its guard $S88, key 109, must sort after ExitParams and below $S90: 614..828; 25 names x 10 variable names tried, 6 fit; the class name SettingsStoreClass is itself open (bounty)) |
+| 2 | `Settings_Accessor` | `app/client/tasks/settings_store.h:113` | builder: order-fit, provisional: returns the function-static instance; was Unknown_7CA2D0 (bsskey: its guard $S88, key 109, must sort after ExitParams and below $S90: 614..828; about 40 names x 11 variable names tried, 6 fit, no Get_ one: the budget scan reads Get_* calls as dead reads; the class name SettingsStoreClass is itself open (bounty)) |
 | 2 | `ClientTaskClass::Init` | `app/client/tasks/tsk_game.cpp:56` | builder |
 | 2 | `kernel` | `app/client/tasks/tsk_game.cpp:56` | builder: parameter of ClientTaskClass::Init |
 | 2 | `ticket` | `app/client/tasks/tsk_game.cpp:56` | builder: parameter of ClientTaskClass::Init |

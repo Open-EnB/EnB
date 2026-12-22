@@ -75,8 +75,8 @@ void WebInterface::Activate()
 // @0x65A4E0
 void WebInterface::Deactivate()
 {
-	if (Get_Settings_Instance()->Unknown_7CA570(BROWSER_PIT)) {
-		Get_Settings_Instance()->Unknown_7CB240(BROWSER_PIT);
+	if (Settings_Accessor()->Unknown_7CA570(BROWSER_PIT)) {
+		Settings_Accessor()->Unknown_7CB240(BROWSER_PIT);
 	}
 	MeshInterfaceClass::Deactivate();
 	Client->As_Space_Client()->Mouse->Unknown_515400();
@@ -87,7 +87,7 @@ void WebInterface::Update_Render()
 {
 	if (Unknown0B4 && --Unknown0B4 == 0) {
 		RefCountPtr<RenderObjClass> browser = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("BROWSER"));
-		Get_Settings_Instance()->Open_Browser(BROWSER_PIT, browser.Peek(), NULL);
+		Settings_Accessor()->Open_Browser(BROWSER_PIT, browser.Peek(), NULL);
 	}
 	MeshInterfaceClass::Update_Render();
 }

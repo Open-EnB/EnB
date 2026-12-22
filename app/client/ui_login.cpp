@@ -311,7 +311,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 		AccountButtons[j] = NULL;
 	}
 
-	SettingsStoreClass *settings = Get_Settings_Instance(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
+	SettingsStoreClass *settings = Settings_Accessor(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = View->Unknown_28();
 	Task = Get_Character_View()->Unknown14->As_Login_Task();
 	Get_Task()->Disconnect_Global();
@@ -591,7 +591,7 @@ void LoginInterface::Unknown_5ADA50()
 		}
 		if (!CharacterView->Get_Message_Box()->Active) {
 			Get_Task()->Unknown001D = false;
-			Get_Settings_Instance()->Set_String("lkey", Get_Task()->Ticket_Info.Login_Key.c_str());
+			Settings_Accessor()->Set_String("lkey", Get_Task()->Ticket_Info.Login_Key.c_str());
 			if (Unknown_5AE120()) {
 				AccountMenuStep = 10;
 			} else {
@@ -626,7 +626,7 @@ void LoginInterface::Unknown_5ADA50()
 		if (button) {
 			if (button == 1) {
 				CharacterView->Get_Message_Box()->Deactivate();
-				Get_Settings_Instance()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
+				Settings_Accessor()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				Unknown0D8 = false;
 				Get_Task()->Quit();
 				return;

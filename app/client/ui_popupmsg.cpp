@@ -184,7 +184,7 @@ void Unknown5DB670InterfaceClass::Open_Site(int site)
 {
 	StringClass url = Get_Site_URL(site);
 	if (!url.Is_Empty()) {
-		Get_Settings_Instance()->Unknown_7CB2E0(url, 0);
+		Settings_Accessor()->Unknown_7CB2E0(url, 0);
 	}
 }
 
