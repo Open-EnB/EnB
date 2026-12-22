@@ -46,7 +46,7 @@ struct RegionMaterialDefStruct  // NAME 5 thunk confirmed: 7 of 11 slots; was Co
 class ColorizationPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	ColorizationPacketClass(int game_id, const std::vector<RegionMaterialDefStruct> &regions);	// 0x87F320
+	ColorizationPacketClass(int game_id, const std::vector<RegionMaterialDefStruct> &regions);	// 0x87F320	// NAME 1 neutral: neutral (D10); NAME 2 builder [game_id, regions]
 	ColorizationPacketClass(PacketClass *raw);	// 0x87F510
 	virtual PacketClass *Encode();	// +0x04 0x87F730  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x735ED0 (cpacket.cpp)

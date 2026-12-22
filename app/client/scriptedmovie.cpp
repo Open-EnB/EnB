@@ -799,7 +799,7 @@ void ScriptedMovieViewClass::Process()
 // 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0)
 void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Vector3 b, int metal)
 {
-	std::vector<RegionMaterialDefStruct> regions;
+	std::vector<RegionMaterialDefStruct> regions;	// NAME 2 builder [regions]
 	ColorizationHalfStruct second;
 	second.Unknown00 = metal;
 	second.Unknown04 = b;

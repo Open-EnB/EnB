@@ -36,7 +36,7 @@ public:
 // One entry of a key's stack (0x10 bytes, allocated by 0x429AF0)
 struct InputActionRecord  // NAME 5 thunk confirmed: 8 of 13 slots; was InputRecordStruct
 {
-	InputActionRecord(void *owner, int data, InputActionClass *action) : Owner(owner), Data(data), Action(action), Next(NULL) { action->Add_Ref(); }	// NAME 1 neutral: constructor of InputActionRecord
+	InputActionRecord(void *owner, int data, InputActionClass *action) : Owner(owner), Data(data), Action(action), Next(NULL) { action->Add_Ref(); }	// NAME 1 neutral [owner 1 neutral, data 1 neutral, action 1 neutral]: constructor of InputActionRecord
 	~InputActionRecord() { REF_PTR_RELEASE(Action); Next = NULL; }	// NAME 1 neutral: destructor of InputActionRecord
 
 	void *Owner;						// +0x00: who pushed it (0x429D90 / 0x429E50 remove by it)  // NAME 3 agree qwen+sonnet: what it holds
@@ -55,11 +55,11 @@ public:
 	bool Unknown_429AF0(KernelEventClass *event, InputActionClass *action, int data, void *owner);	// 0x429AF0: pushes a record (false: the owner has one)  // NAME 1 [Unknown_429AF0]: neutral (D10)
 	bool Unknown_429D90(KernelEventClass *event, void *owner);							// 0x429D90: removes the owner's record of a key  // NAME 1 [Unknown_429D90]: neutral (D10)
 	int Unknown_429E50(void *owner);													// 0x429E50: removes the owner's records of every key  // NAME 1 [Unknown_429E50]: neutral (D10)
-	bool Unknown_429F60(InputActionRecord *stack, unsigned int key, void *owner);		// 0x429F60: removes the owner's record from a stack  // NAME 1 [Unknown_429F60]: neutral (D10)
+	bool Unknown_429F60(InputActionRecord *stack, unsigned int key, void *owner);		// 0x429F60: removes the owner's record from a stack  // NAME 1 [Unknown_429F60, stack, key, owner]: neutral (D10)
 
 	unsigned int Get_Key(KernelEventClass *event) const;							// 0x42A170: the key of an event, (Flags << 16) | Key (inlined at every client call)  // NAME 3 agree qwen+sonnet; was Unknown_42A170: neutral (D10)
 
-	void Set_Stack(unsigned int key, InputActionRecord *stack) { Stacks[key] = stack; }	// inline only: 0x429AF0's push onto a stack  // NAME 3 agree qwen+sonnet: describes what it does
+	void Set_Stack(unsigned int key, InputActionRecord *stack) { Stacks[key] = stack; }	// inline only: 0x429AF0's push onto a stack  // NAME 3 agree qwen+sonnet [key 2, stack 2]: describes what it does
 
 	std::hash_map<unsigned int, InputActionRecord *> Stacks;							// +0x00: 100 buckets  // NAME 2: what it holds
 };

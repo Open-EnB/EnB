@@ -25,7 +25,7 @@
 // 0x812390 is a tie-break pair: the order of
 // its multi-material loop's two hoisted mapper loads (0x812F02 / 0x812F06) moves with the count of declarations above it
 static void Unknown_80FD10(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &regions, int axis, const Vector3 *skin);	// NAME 1 neutral [robj 1, regions 2, axis 2, skin 2]: a SHIRT / ARM / HEAD / PANT mesh takes its region
-void Unknown_812390(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &reg_mat_defs, unsigned current_region, int axis,
+void Unknown_812390(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &reg_mat_defs, unsigned current_region, int axis,	// NAME 1 neutral: neutral (D10); NAME 2 builder [robj, axis]
 	const Vector3 *skin);
 
 // The decals by slot (0x18 bytes each, 16 slots: DecalPacketClass::DecalStruct's layout, the slot in +0x00, 0x7FFFFFF in +0x04 for none)
@@ -104,7 +104,7 @@ static void (Unknown_80EAF0)(RenderObjClass *robj, DecalPacketClass::DecalStruct
 // A mesh takes 0x812390 with the region (the bone '~NN' above it
 // sets it), anything else recurses over its bones' objects, or over its sub-objects when it has no bones
 // @0x80F020
-static void Unknown_80F020(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &regions, int region, int axis)	// NAME 1 [Unknown_80F020]: neutral (D10); NAME 1 [all]: as 0x80FD10's
+static void Unknown_80F020(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &regions, int region, int axis)	// NAME 1 [Unknown_80F020, robj, regions, region, axis]: neutral (D10); NAME 1 [all]: as 0x80FD10's
 {
 	FAIL_IF(!robj) {	/*@L109*/
 		return;
@@ -152,7 +152,7 @@ static void Unknown_80F020(RenderObjClass *robj, std::vector<RegionMaterialDefSt
 
 static INIClass _MetalRGBDatabase;	// 0xBE8D30  // NAME 2 builder: order-fit (bssorder, 2 variables), metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase; was _MetalDatabase
 // @0x80F470
-static void Unknown_80F470(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &reg_mat_defs, unsigned current_region)	// NAME 2 builder [reg_mat_defs, current_region]: the FAIL_IF; NAME 1 [Unknown_80F470]: neutral (D10); The region's first colour (a metal's from metal_equivalent_rgbs.ini) onto the '~s1' vertex materials once they differ
+static void Unknown_80F470(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &reg_mat_defs, unsigned current_region)	// NAME 2 builder [reg_mat_defs, current_region, robj]: the FAIL_IF; NAME 1 [Unknown_80F470]: neutral (D10); The region's first colour (a metal's from metal_equivalent_rgbs.ini) onto the '~s1' vertex materials once they differ
 {
 	FAIL_IF(current_region >= reg_mat_defs.size()) {
 		return;
@@ -239,7 +239,7 @@ static void Unknown_80F470(RenderObjClass *robj, std::vector<RegionMaterialDefSt
 	}
 }
 // @0x80F250
-static void Unknown_80F250(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &regions, int region, bool weapon)	// NAME 1 [Unknown_80F250]: neutral (D10); NAME 2 [weapon]: the '~weap' bones set it; A mesh under a '~weap' bone takes 0x80F470 with the region (a bone '~NN' above it sets it), anything else recurses over its bones' objects, or over its sub-objects (outside any '~weap') when it has no bones
+static void Unknown_80F250(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &regions, int region, bool weapon)	// NAME 1 [Unknown_80F250, robj, regions, region]: neutral (D10); NAME 2 [weapon]: the '~weap' bones set it; A mesh under a '~weap' bone takes 0x80F470 with the region (a bone '~NN' above it sets it), anything else recurses over its bones' objects, or over its sub-objects (outside any '~weap') when it has no bones
 {
 
 
@@ -932,7 +932,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 // '~S1' / '~S2' vertex materials (colour, stage 1 mapper, the shaders' post-detail colour function) and the skin colour
 // onto '~SK'. The work after the first loop is nested in the 'present' test, as 0x80F470 nests its own in 'if (differs)'
 // @0x812390
-void Unknown_812390(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &reg_mat_defs, unsigned current_region,	// NAME 2 builder [reg_mat_defs, current_region]: the FAIL_IF
+void Unknown_812390(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &reg_mat_defs, unsigned current_region,	// NAME 2 builder [reg_mat_defs, current_region, robj]: the FAIL_IF; NAME 1 [Unknown_812390]: neutral (D10)
 	int axis, const Vector3 *skin)
 {
 	FAIL_IF(current_region >= reg_mat_defs.size()) {
