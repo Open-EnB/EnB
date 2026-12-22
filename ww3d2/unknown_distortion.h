@@ -21,7 +21,7 @@
 
 class CameraClass;
 class Vector2;
-class UnknownDistortionClass;
+class ScreenDistortionClass;
 
 
 /*
@@ -33,7 +33,7 @@ public:
 	UnknownRippleClass(void);
 	UnknownRippleClass(float decay, float speed, float amplitude);
 
-	virtual void			Unknown_Distort(Vector2 & uv, UnknownDistortionClass * owner);
+	virtual void			Unknown_Distort(Vector2 & uv, ScreenDistortionClass * owner);
 
 protected:
 	float						Unknown08;	// decay with the squared distance from the centre (20)
@@ -45,12 +45,12 @@ protected:
 /*
 ** The distortion render object: a sphere of radius Unknown90 around its position.
 */
-class UnknownDistortionClass : public RenderObjClass
+class ScreenDistortionClass : public RenderObjClass	// NAME 2 order-fit, provisional; was UnknownDistortionClass: with Apply_Distortion its seven .bss variables take the client's order (0xC0BA68-0xC0BAD8)
 {
 public:
-	UnknownDistortionClass(void);
-	UnknownDistortionClass(const UnknownDistortionClass & src);
-	virtual ~UnknownDistortionClass(void);
+	ScreenDistortionClass(void);
+	ScreenDistortionClass(const ScreenDistortionClass & src);
+	virtual ~ScreenDistortionClass(void);
 
 	virtual RenderObjClass *	Clone(void) const;
 	virtual void					Render(RenderInfoClass & rinfo);
@@ -58,10 +58,10 @@ public:
 	virtual void					Get_Obj_Space_Bounding_Box(AABoxClass & box) const;
 
 	// Draws the distortion (0x9961E0; called once a frame through the list)
-	virtual void					Unknown_Render_Distortion(CameraClass & camera);
+	virtual void					Apply_Distortion(CameraClass & camera);	// NAME 2 order-fit, provisional; was Unknown_Render_Distortion
 
 	// The objects to draw this frame (0xC0BAA8)
-	static DynamicVectorClass<UnknownDistortionClass *>	DistortionList;	// PLACEMENT: provisional (D137): a class static by its guarded atexit 0x995D60; which class is not shown (library code, no thunk)
+	static DynamicVectorClass<ScreenDistortionClass *>	DistortionList;	// PLACEMENT: provisional (D137): a class static by its guarded atexit 0x995D60; which class is not shown (library code, no thunk)
 
 protected:
 	RefCountPtr<UnknownRippleClass>	Unknown8C;	// the distortion function: a smart pointer (the destructor
@@ -72,7 +72,7 @@ protected:
 
 // The per-frame list (0x995DC0, 0x995E20, 0x995E80)
 void Unknown_Reset_Distortion_List(void);
-void Unknown_Add_To_Distortion_List(UnknownDistortionClass * obj);
+void Unknown_Add_To_Distortion_List(ScreenDistortionClass * obj);
 void Unknown_Render_Distortion_List(CameraClass & camera);
 
 #endif // UNKNOWN_DISTORTION_H

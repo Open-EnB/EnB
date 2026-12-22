@@ -6265,7 +6265,7 @@
 "data:?DisplayMask@BoxRenderObjClass@@1HA": [
 "0xC0BCBC"
 ],
-"data:?DistortionList@UnknownDistortionClass@@2V?$DynamicVectorClass@PAVUnknownDistortionClass@@@@A": [
+"data:?DistortionList@ScreenDistortionClass@@2V?$DynamicVectorClass@PAVScreenDistortionClass@@@@A": [
 "0xC0BAA8"
 ],
 "data:?DuplicateLocationHash@@3V?$HashTemplateClass@VVector3@@I@@A": [
