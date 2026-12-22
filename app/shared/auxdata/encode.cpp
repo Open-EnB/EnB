@@ -772,5 +772,6 @@ void DeltaListClass::Add(DeltaItem * const &delta)  // NAME 2 builder [delta]
 **	  the fields they hold, DeltaItem and DeltaContainer (the client's). Tried: 342 and 360 names for them, 154 for the
 **	  node, 28 for the codec, 96 for the static member. The thunk slots of the classes confirm none of them.
 **	  The size is then 0x54 where the client's spacing shows 0x58..0x5A: 4 to 6 bytes behind TreeCodec (from 0xBE3B04)
-**	  that no fixup of the client reaches. They are not declared here: nothing shows what they are.
+**	  that no fixup of the client reaches: Unknown_BE3B04 below, nothing shows what it is.
 */
+static int Unknown_BE3B04 = 0;  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE3B04 in encode.obj's .bss slot 0xBE3AB0-0xBE3B1C (S 88-90). PLACEMENT: provisional (D137): encode or an object without .bss of ours before unknown_changes could own it
