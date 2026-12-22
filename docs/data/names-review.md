@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5268 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16152 | 2887 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4020 |
+| 2 | one namer's description of what it is or does | 16169 | 2887 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15807 | 4003 |
 
 ## For review (score 3 and below)
 
@@ -9919,31 +9919,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0AFC` | `app/client/ui_refinery.h:65` | untagged neutral name |
 | 1 | `Unknown0B04` | `app/client/ui_refinery.h:68` | untagged neutral name |
 | 1 | `Unknown0B05` | `app/client/ui_refinery.h:69` | untagged neutral name |
-| 1 | `Unknown_BE5DC8` | `app/client/ui_registration.cpp:45` | 0xBE5DC8 |
 | 1 | `Unknown_B08CAC` | `app/client/ui_registration.cpp:45` | untagged neutral name |
 | 1 | `Unknown_B08CA0` | `app/client/ui_registration.cpp:45` | untagged neutral name |
 | 1 | `Unknown_B08CB8` | `app/client/ui_registration.cpp:45` | untagged neutral name |
 | 1 | `Unknown_B08CB4` | `app/client/ui_registration.cpp:45` | untagged neutral name |
-| 1 | `Unknown_BE5DC4` | `app/client/ui_registration.cpp:46` | 0xBE5DC4 |
-| 1 | `Unknown_BE5DE4` | `app/client/ui_registration.cpp:47` | 0xBE5DE4 |
 | 1 | `Unknown_B08CB0` | `app/client/ui_registration.cpp:47` | untagged neutral name |
-| 1 | `Unknown_BE5DCC` | `app/client/ui_registration.cpp:48` | 0xBE5DCC |
 | 1 | `Unknown_B08C98` | `app/client/ui_registration.cpp:48` | untagged neutral name |
-| 1 | `Unknown_BE5DA8` | `app/client/ui_registration.cpp:49` | 0xBE5DA8 |
-| 1 | `Unknown_BE5DB4` | `app/client/ui_registration.cpp:50` | 0xBE5DB4 |
 | 1 | `Unknown_B08C90` | `app/client/ui_registration.cpp:50` | untagged neutral name |
-| 1 | `Unknown_BE5DA4` | `app/client/ui_registration.cpp:51` | 0xBE5DA4 |
-| 1 | `Unknown_BE5DBC` | `app/client/ui_registration.cpp:52` | 0xBE5DBC |
-| 1 | `Unknown_BE5DD4` | `app/client/ui_registration.cpp:53` | 0xBE5DD4 |
-| 1 | `Unknown_BE5DD8` | `app/client/ui_registration.cpp:54` | 0xBE5DD8 |
-| 1 | `Unknown_BE5DB8` | `app/client/ui_registration.cpp:55` | 0xBE5DB8 |
-| 1 | `Unknown_BE5DAC` | `app/client/ui_registration.cpp:56` | 0xBE5DAC |
 | 1 | `Unknown_B08C94` | `app/client/ui_registration.cpp:56` | untagged neutral name |
-| 1 | `Unknown_BE5DD0` | `app/client/ui_registration.cpp:57` | 0xBE5DD0 |
-| 1 | `Unknown_BE5DC0` | `app/client/ui_registration.cpp:58` | 0xBE5DC0 |
-| 1 | `Unknown_BE5DB0` | `app/client/ui_registration.cpp:59` | 0xBE5DB0 |
-| 1 | `Unknown_BE5DE0` | `app/client/ui_registration.cpp:60` | 0xBE5DE0 |
-| 1 | `Unknown_BE5DDC` | `app/client/ui_registration.cpp:61` | 0xBE5DDC |
 | 1 | `Unknown_B85ECC` | `app/client/ui_registration.cpp:62` | client .data 0xB85ECC |
 | 1 | `Unknown_B85ED0` | `app/client/ui_registration.cpp:63` | client .data 0xB85ED0 |
 | 1 | `Unknown_B85ED4` | `app/client/ui_registration.cpp:64` | client .data 0xB85ED4 |
@@ -23635,6 +23618,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `layer` | `app/client/ui_refinery.h:23` | builder: parameter of RefineryInterface |
 | 2 | `Activate` | `app/client/ui_refinery.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_refinery.h:29` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `UsernameFieldFlags` | `app/client/ui_registration.cpp:45` | builder: order-fit, provisional: the username entry; was Unknown_BE5DC8 |
+| 2 | `PasswordFlags` | `app/client/ui_registration.cpp:46` | builder: order-fit, provisional: the password and retype entries; was Unknown_BE5DC4 |
+| 2 | `AddressEntryFlags` | `app/client/ui_registration.cpp:47` | builder: order-fit, provisional: the two address line entries; was Unknown_BE5DE4 |
+| 2 | `PhoneEntryFlags` | `app/client/ui_registration.cpp:48` | builder: order-fit, provisional: the phone entry; was Unknown_BE5DCC |
+| 2 | `FullNameEditFlags` | `app/client/ui_registration.cpp:49` | builder: order-fit, provisional: the first and last name entries; was Unknown_BE5DA8 |
+| 2 | `StateCodeFlags` | `app/client/ui_registration.cpp:50` | builder: order-fit, provisional: the two-letter state entry; was Unknown_BE5DB4 |
+| 2 | `ProvinceFlags` | `app/client/ui_registration.cpp:51` | builder: order-fit, provisional: the second address form state entry (ENTRY_STATE_RG_D4, 20 characters); was Unknown_BE5DA4 |
+| 2 | `ZipCodeEntryFlags` | `app/client/ui_registration.cpp:52` | builder: order-fit, provisional: the zip code entry; was Unknown_BE5DBC |
+| 2 | `PostalCodeFieldFlags` | `app/client/ui_registration.cpp:53` | builder: order-fit, provisional: the second address form postal code entry; was Unknown_BE5DD4 |
+| 2 | `CityEditFlags` | `app/client/ui_registration.cpp:54` | builder: order-fit, provisional: the city entry; was Unknown_BE5DD8 |
+| 2 | `SerialCodeFlags` | `app/client/ui_registration.cpp:55` | builder: order-fit, provisional: the registration code entries (RG_E1, RG_K1); was Unknown_BE5DB8 |
+| 2 | `EmailFlags` | `app/client/ui_registration.cpp:56` | builder: order-fit, provisional: the account and parental e-mail entries; was Unknown_BE5DAC |
+| 2 | `CardNumberFlags` | `app/client/ui_registration.cpp:57` | builder: order-fit, provisional: the card number entry; was Unknown_BE5DD0 |
+| 2 | `IssueNumberInputFlags` | `app/client/ui_registration.cpp:58` | builder: order-fit, provisional: the card issuer number entry; was Unknown_BE5DC0 |
+| 2 | `ExpiryDateFlags` | `app/client/ui_registration.cpp:59` | builder: order-fit, provisional: the card month and year entries; was Unknown_BE5DB0 |
+| 2 | `ForgotUsernameFlags` | `app/client/ui_registration.cpp:60` | builder: order-fit, provisional: the username entry of RG_A9; was Unknown_BE5DE0 |
+| 2 | `RecoveryEmailFlags` | `app/client/ui_registration.cpp:61` | builder: order-fit, provisional: the e-mail entry of RG_A8, after RADIO_FORGOT; was Unknown_BE5DDC |
 | 2 | `ProductEB` | `app/client/ui_registration.cpp:68` | builder: client .data 0xB85EE0 (0x5FA0B0 compares +0x10 with it) |
 | 2 | `ProductBeta` | `app/client/ui_registration.cpp:69` | builder: 0xB85EE4 (0x600000 compares the bundle ids with it) |
 | 2 | `ProductMonthly` | `app/client/ui_registration.cpp:70` | builder: client .data 0xB85EE8 (unread) |
