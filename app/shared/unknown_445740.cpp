@@ -17,8 +17,7 @@ static bool FollowPredictArrival = true;
 static bool UseTerrainAvoid = true;
 static bool FollowUsesPursue;
 
-// 0x445740
-Vector3 SteeringClass::Seek(const SteeringVehicleStruct &vehicle, const Vector3 &target)
+Vector3 SteeringClass::Seek(const SteeringVehicleStruct &vehicle, const Vector3 &target)	// 0x445740
 {
 	Vector3 desired = target - vehicle.Position;
 	desired.Normalize();
@@ -26,8 +25,7 @@ Vector3 SteeringClass::Seek(const SteeringVehicleStruct &vehicle, const Vector3 
 	return desired - vehicle.Velocity;
 }
 
-// 0x445860
-Vector3 SteeringClass::Flee(const SteeringVehicleStruct &vehicle, const Vector3 &target)
+Vector3 SteeringClass::Flee(const SteeringVehicleStruct &vehicle, const Vector3 &target)	// 0x445860  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	Vector3 desired = vehicle.Position - target;
 	desired.Normalize();
@@ -35,47 +33,36 @@ Vector3 SteeringClass::Flee(const SteeringVehicleStruct &vehicle, const Vector3 
 	return desired - vehicle.Velocity;
 }
 
-// 0x445980
-Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target)
+Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target)	// 0x445980  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	Vector3 offset = target - vehicle.Position;
 	float distance = offset.Length();
 	float speed = (distance / SlowDist) * MaxSpeed;
-	if (speed >= MaxSpeed) {
-		speed = MaxSpeed;
-	}
+	if (speed >= MaxSpeed) speed = MaxSpeed;
 	return offset * (speed / distance) - vehicle.Velocity;
 }
 
-// 0x445A50
-Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, float distance)
+Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, float distance)	// 0x445A50  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	Vector3 offset = target - vehicle.Position;
 	distance = offset.Length() - distance;
-	if (distance < 0.0f) {
-		distance = 0.0f;
-	}
+	if (distance < 0.0f) distance = 0.0f;
 	float speed = (distance / SlowDist) * MaxSpeed;
-	if (speed >= MaxSpeed) {
-		speed = MaxSpeed;
-	}
+	if (speed >= MaxSpeed) speed = MaxSpeed;
 	return offset * (speed / distance) - vehicle.Velocity;
 }
 
-// 0x445B30
-Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)
+Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)	// 0x445B30  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	return Seek(vehicle, Predict(vehicle, target));
 }
 
-// 0x445C60
-Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)
+Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)	// 0x445C60  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	return Flee(vehicle, Predict(vehicle, target));
 }
 
-// 0x445D90
-Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, float distance)
+Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, float distance)	// 0x445D90  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	Vector3 predicted = Predict(vehicle, target);
 	Vector3 away = vehicle.Position - predicted;
@@ -87,29 +74,21 @@ Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const Steerin
 	return Seek(vehicle, predicted);
 }
 
-
-// 0x446000 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-Vector3 SteeringClass::Avoid_Obstacles(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)
+Vector3 SteeringClass::Avoid_Obstacles(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)	// 0x446000 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.  // NAME 2 builder [vehicle 2, proxim 2]: the header's
 {
 	std::vector<DynamicObjectClass *> &list = proxim->Unknown_4568E0();
 	int count = list.size();
-	if (count == 0) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
-
+	if (!count) return Vector3(0.0f, 0.0f, 0.0f);
 	float lookahead = vehicle.Velocity.Length() * ObstacleTicks;	// NAME 2 builder
 	bool found = false;
 	Vector3 avoid(lookahead + lookahead, 0.0f, 0.0f);	// NAME 2 builder: nearest obstacle's front edge and lateral offset
-
 	for (int i = 0; i < count; i++) {
 		DynamicObjectClass *obj = list[i];
 		if (obj->Unknown_Dyn54().Length2() <= 0.0001f) {
 			Vector3 local;
 			Matrix3D::Inverse_Rotate_Vector(vehicle.Transform, obj->Get_Position() - vehicle.Position, &local);
-
 			if (local.X >= 0.0f && local.X <= lookahead) {
-				Vector2 lateral(local.Y, local.Z);
-				if (lateral.Length() <= (proxim->Owner->Unknown04 + obj->Unknown04) * ObstacleComfort) {
+				if (Vector2(local.Y, local.Z).Length() <= (proxim->Owner->Unknown04 + obj->Unknown04) * ObstacleComfort) {
 					float radius = obj->Unknown04;
 					found = true;
 					if (local.X - radius < avoid.X) {
@@ -120,32 +99,21 @@ Vector3 SteeringClass::Avoid_Obstacles(const SteeringVehicleStruct &vehicle, PxW
 			}
 		}
 	}
-
-	if (!found) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
-
+	if (!found) return Vector3(0.0f, 0.0f, 0.0f);
 	avoid.X = 0.0f;
-	if (avoid.Length2() < 0.0001f) {
-		avoid.Set(0.0f, 1.0f, 0.0f);
-	} else {
-		avoid.Normalize();
-	}
-
+	if (avoid.Length2() < 0.0001f) avoid.Set(0.0f, 1.0f, 0.0f);
+	else avoid.Normalize();
 	avoid *= -MaxSpeed;
 	Vector3 result;
 	Matrix3D::Rotate_Vector(vehicle.Transform, avoid, &result);
 	return result;
 }
 
-// 0x4463B0
-Vector3 SteeringClass::Avoid_Collisions(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)
+Vector3 SteeringClass::Avoid_Collisions(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)	// 0x4463B0  // NAME 2 builder [vehicle 2, proxim 2]: the header's
 {
 	std::vector<DynamicObjectClass *> &list = proxim->Unknown_4568E0();
 	int count = list.size();
-	if (count == 0) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
+	if (!count) return Vector3(0.0f, 0.0f, 0.0f);
 	Vector3 nearest_point(0.0f, 0.0f, 0.0f);
 	float nearest_time = 480.0f;
 	DynamicObjectClass *nearest = NULL;
@@ -159,11 +127,8 @@ Vector3 SteeringClass::Avoid_Collisions(const SteeringVehicleStruct &vehicle, Px
 			float dv2 = dv.Length2();
 			if (dv2 >= 0.0001f) {
 				float time = -Vector3::Dot_Product(dv, dp) / dv2;
-				if (time < 0.0f) {
-					time = 0.0f;
-				} else if (time > CollisionTicks) {
-					time = CollisionTicks;
-				}
+				if (time < 0.0f) time = 0.0f;
+				else if (time > CollisionTicks) time = CollisionTicks;
 				Vector3 future = vehicle.Velocity * time + vehicle.Position;
 				Vector3 other_future = velocity * time + position;
 				float miss = (future - other_future).Length();
@@ -179,20 +144,14 @@ Vector3 SteeringClass::Avoid_Collisions(const SteeringVehicleStruct &vehicle, Px
 			}
 		}
 	}
-	if (nearest == NULL) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
+	if (!nearest) return Vector3(0.0f, 0.0f, 0.0f);
 	return Flee(vehicle, nearest_point);
 }
 
-
-// 0x446810
-Vector3 SteeringClass::Separation(const SteeringVehicleStruct &vehicle, PxWrapper *proxim) {
+Vector3 SteeringClass::Separation(const SteeringVehicleStruct &vehicle, PxWrapper *proxim) {	// 0x446810  // NAME 2 builder [vehicle 2, proxim 2]: the header's
 	std::vector<DynamicObjectClass *> &list = proxim->Unknown_4568E0();
 	int count = list.size();
-	if (count == 0) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
+	if (!count) return Vector3(0.0f, 0.0f, 0.0f);
 	Vector3 sum(0.0f, 0.0f, 0.0f);
 	for (int i = 0; i < count; i++) {
 		DynamicObjectClass *obj = list[i];
@@ -209,14 +168,10 @@ Vector3 SteeringClass::Separation(const SteeringVehicleStruct &vehicle, PxWrappe
 	return sum;
 }
 
-
-// 0x4469A0
-Vector3 SteeringClass::Cohesion(const SteeringVehicleStruct &vehicle, PxWrapper *proxim) {
+Vector3 SteeringClass::Cohesion(const SteeringVehicleStruct &vehicle, PxWrapper *proxim) {	// 0x4469A0  // NAME 2 builder [vehicle 2, proxim 2]: the header's
 	std::vector<DynamicObjectClass *> &list = proxim->Unknown_4568E0();
 	int count = list.size();
-	if (count == 0) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
+	if (!count) return Vector3(0.0f, 0.0f, 0.0f);
 	int n = 0;
 	Vector3 sum(0.0f, 0.0f, 0.0f);
 	for (int i = 0; i < count; i++) {
@@ -227,24 +182,20 @@ Vector3 SteeringClass::Cohesion(const SteeringVehicleStruct &vehicle, PxWrapper 
 		if (dist <= 300.0f) {
 			sum += local;
 			n++;
-		} }
-	if (n == 0) {
-		return Vector3(0.0f, 0.0f, 0.0f);
+		}
 	}
+	if (!n) return Vector3(0.0f, 0.0f, 0.0f);
 	sum /= (float)n;
 	Vector3 center;
 	Matrix3D::Transform_Vector(vehicle.Transform, sum, &center);
 	return Seek(vehicle, center);
 }
 
-// 0x446CB0
-Vector3 SteeringClass::Alignment(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)
+Vector3 SteeringClass::Alignment(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)	// 0x446CB0  // NAME 2 builder [vehicle 2, proxim 2]: the header's
 {
 	std::vector<DynamicObjectClass *> &list = proxim->Unknown_4568E0();
 	int count = list.size();
-	if (count == 0) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
+	if (!count) return Vector3(0.0f, 0.0f, 0.0f);
 	int n = 0;
 	Vector3 sum(0.0f, 0.0f, 0.0f);
 	for (int i = 0; i < count; i++) {
@@ -256,16 +207,12 @@ Vector3 SteeringClass::Alignment(const SteeringVehicleStruct &vehicle, PxWrapper
 			sum += obj->Unknown_Dyn54();
 		}
 	}
-	if (n == 0) {
-		return Vector3(0.0f, 0.0f, 0.0f);
-	}
+	if (!n) return Vector3(0.0f, 0.0f, 0.0f);
 	sum /= (float)n;
 	return sum - vehicle.Velocity;
 }
 
-
-// 0x446E60
-Vector3 SteeringClass::Predict(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)
+Vector3 SteeringClass::Predict(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)	// 0x446E60  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	if (target.Velocity.Length2() < 0.0001f) {
 		return target.Position;
@@ -280,9 +227,7 @@ Vector3 SteeringClass::Predict(const SteeringVehicleStruct &vehicle, const Steer
 	return predicted;
 }
 
-
-// 0x447070
-float SteeringClass::Closing_Speed(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)
+float SteeringClass::Closing_Speed(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target)	// 0x447070  // NAME 2 builder [vehicle 2, target 2]: the header's
 {
 	Vector3 dir = target.Position - vehicle.Position;
 	dir.Normalize();
@@ -290,70 +235,49 @@ float SteeringClass::Closing_Speed(const SteeringVehicleStruct &vehicle, const S
 }
 
 // result default-constructed, then assigned (Vector3's user operator=): the client keeps the copy's Y on the FPU for Length2
-// 0x447180
-Vector3 SteeringClass::Follow(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+Vector3 SteeringClass::Follow(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)	// 0x447180  // NAME 2 builder [vehicle 2, target 2, proxim 2]: the header's
 {
 	Vector3 result;
 	result = Avoid_Obstacles(vehicle, proxim);
-	if (result.Length2() > 0.0001f) {
-		return result;
-	}
+	if (result.Length2() > 0.0001f) return result;
 	result = Avoid_Collisions(vehicle, proxim);
-	if (result.Length2() > 0.0001f) {
-		return result;
-	}
-	if (FollowUsesPursue) {
-		result = Pursue(vehicle, target);
-	} else if (FollowPredictArrival) {
-		result = Arrive(vehicle, Predict(vehicle, target));
-	} else {
-		result = Arrive(vehicle, target.Position);
-	}
+	if (result.Length2() > 0.0001f) return result;
+	if (FollowUsesPursue) result = Pursue(vehicle, target);
+	else if (FollowPredictArrival) result = Arrive(vehicle, Predict(vehicle, target));
+	else result = Arrive(vehicle, target.Position);
 	return result;
 }
 
-// 0x447480 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-Vector3 SteeringClass::Seek(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim)
+Vector3 SteeringClass::Seek(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim)	// 0x447480 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.  // NAME 2 builder [proxim 2]: the header's
 {
 	Vector3 result;
 	result = Avoid_Obstacles(vehicle, proxim);
-	if (result.Length2() > 0.0001f) {
-		return result;
-	}
+	if (result.Length2() > 0.0001f) return result;
 	result = Avoid_Collisions(vehicle, proxim);
-	if (result.Length2() > 0.0001f) {
-		return result;
-	}
+	if (result.Length2() > 0.0001f) return result;
 	result = Seek(vehicle, target);
 	return result;
 }
 
-// 0x447690
-Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)	// 0x447690  // NAME 2 builder [vehicle 2, target 2, proxim 2]: the header's
 {
 	Vector3 result;
 	result = Avoid_Obstacles(vehicle, proxim);
-	if (result.Length2() > 0.0001f) {
-		return result;
-	}
+	if (result.Length2() > 0.0001f) return result;
 	result = Avoid_Collisions(vehicle, proxim);
-	if (result.Length2() > 0.0001f) {
-		return result;
-	}
+	if (result.Length2() > 0.0001f) return result;
 	result = Evade(vehicle, target, 500.0f);
 	return result;
 }
 
-// 0x4479F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)	// 0x4479F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.  // NAME 2 builder [vehicle 2, target 2, proxim 2]: the header's
 {
 	Vector3 result(0.0f, 0.0f, 0.0f);	// NAME 2 builder: steering accumulator
 	result += Pursue(vehicle, target);
 	return result;
 }
 
-// 0x447B30 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim, float distance)
+Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim, float distance)	// 0x447B30 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.  // NAME 2 builder [vehicle 2, target 2, proxim 2]: the header's
 {
 	Vector3 result(0.0f, 0.0f, 0.0f);	// NAME 2 builder: steering accumulator
 	Vector3 arrive = Arrive(vehicle, target, distance);	// NAME 2 builder: arrive steering force
@@ -361,8 +285,7 @@ Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector
 	return result;
 }
 
-// 0x447CC0
-void SteeringClass::Encode(KVEncoderBaseClass *encoder)
+void SteeringClass::Encode(KVEncoderBaseClass *encoder)	// 0x447CC0
 {
 	encoder->Add_Pointer(0x3FF, "ObstacleTicks", &ObstacleTicks);
 	encoder->Add_Pointer(0x3FF, "ObstacleComfort", &ObstacleComfort);
@@ -386,9 +309,7 @@ SteeringTurnClass::SteeringTurnClass(float yaw, float pitch, float level) :
 {
 }
 
-
-// 0x447E20
-SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const SteeringVehicleStruct &vehicle)
+SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const SteeringVehicleStruct &vehicle)	// 0x447E20  // NAME 2 builder [vehicle 2]: the header's
 {
 	Vector3 local;
 	Matrix3D::Inverse_Rotate_Vector(vehicle.Transform, vehicle.Velocity + desired, &local);
@@ -398,33 +319,25 @@ SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const S
 		Vector2 flat(local.X, local.Y);
 		flat.Normalize();
 		yaw = flat.X;
-		if (yaw < CosYaw) {
-			yaw = MaxYaw;
-		} else {
+		if (yaw < CosYaw) yaw = MaxYaw;
+		else {
 			yaw = WWMath::Clamp(yaw, -1.0f, 1.0f);
 			yaw = WWMath::Acos(yaw);
 		}
-		if (flat.Y < 0.0f) {
-			yaw = -yaw;
-		}
+		if (flat.Y < 0.0f) yaw = -yaw;
 	}
 	float pitch = 0.0f;
 	if (fabs(desired.Z) > 0.0001f) {
 		Vector2 flat(local.X, local.Z);
 		flat.Normalize();
 		pitch = flat.X;
-		if (pitch < CosPitch) {
-			pitch = MaxPitch;
-		} else {
+		if (pitch < CosPitch) pitch = MaxPitch;
+		else {
 			pitch = WWMath::Clamp(pitch, -1.0f, 1.0f);
 			pitch = WWMath::Acos(pitch);
 		}
-		if (desired.Z > 0.0f) {
-			pitch = -pitch;
-		}
-		if (vehicle.Transform[2][2] < CosLevel && pitch * vehicle.Transform[2][0] < 0.0f) {
-			pitch = 0.0f;
-		}
+		if (desired.Z > 0.0f) pitch = -pitch;
+		if (vehicle.Transform[2][2] < CosLevel && pitch * vehicle.Transform[2][0] < 0.0f) pitch = 0.0f;
 	}
 	SteeringTurnOutputStruct result;
 	result.Pitch = pitch;
@@ -452,6 +365,11 @@ SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const S
 **	  through a hidden pointer; Predict, Avoid_Obstacles and Avoid_Collisions are always called, never inlined
 **	  (client.py callers: 7, 3 and 3 calls), and VC6 keeps them out of line as they are; the rest inline the earlier
 **	  behaviours (Pursue = Seek(Predict), 0x445D90 inlined with 500 into 0x447690).
+**	* One statement under an if stands on its line without braces, and nothing but blank lines stands between the functions
+**	  (hdrs, 2026-12-22): order-fit, the bytes are the same either way. The file creates its own .pch, and braces and lines
+**	  from 128 on cost IL: with them WWMath::Inv_Sqrt (wwmath.h) was parsed 524 bytes too early to come between
+**	  0x447B30 and Encode as it does in the client (0x447C40; tools/vc6/emitorder.py). Predict's two braced returns are
+**	  proven: without the braces it is cheap enough to inline, and the client calls it.
 **	* Encode 0x447CC0 names the settings: their initial values are the client's data (SlowDist 100,
 **	  ObstacleTicks 180, ObstacleComfort 1.4, CollisionTicks 120, CollisionComfort 1.4, SeparationRadius 100,
 **	  FollowPredictArrival and UseTerrainAvoid true, FollowUsesPursue false); UseTerrainAvoid is read nowhere.
