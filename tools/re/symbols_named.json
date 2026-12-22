@@ -13734,7 +13734,7 @@
  },
  {
   "address": "0x70A540",
-  "symbol": "?Unknown_70A540@@YA?AVRelationshipColorData@@XZ",
+  "symbol": "?Get_Default_Color@RelationshipColorData@@SA?AV1@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_70A540",
   "replaces": "?Unknown_70A540@@YA?AUGutterColorSetStruct@@XZ"
  },
@@ -13764,31 +13764,31 @@
  },
  {
   "address": "0x70B790",
-  "symbol": "?Unknown_70B790@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
+  "symbol": "?Pick_Attacking_Relationship_Data@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_70B790",
   "replaces": "?Unknown_70B790@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorSetStruct@@@Z"
  },
  {
   "address": "0x70BC30",
-  "symbol": "?Unknown_70BC30@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
+  "symbol": "?Pick_Group_Relationship_Data@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_70BC30",
   "replaces": "?Unknown_70BC30@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorSetStruct@@@Z"
  },
  {
   "address": "0x70BF90",
-  "symbol": "?Unknown_70BF90@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
+  "symbol": "?Pick_PVP_Enemy_Relationship_Data@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_70BF90",
   "replaces": "?Unknown_70BF90@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorSetStruct@@@Z"
  },
  {
   "address": "0x70C2A0",
-  "symbol": "?Unknown_70C2A0@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
+  "symbol": "?Pick_Player_Relationship_Data@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_70C2A0",
   "replaces": "?Unknown_70C2A0@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorSetStruct@@@Z"
  },
  {
   "address": "0x70C5D0",
-  "symbol": "?Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
+  "symbol": "?Pick_By_Reaction@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAVRelationshipColorData@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_70C5D0",
   "replaces": "?Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorSetStruct@@@Z"
  },
