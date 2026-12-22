@@ -427,7 +427,7 @@ void ProjectionManagerClass::Apply_Projectors
 				if ((static_objs != NULL) && static_projector->Is_Affect_Static_Objects_Enabled()) {
 					static_objs->Reset_Collection();
 					static_objs->Collect_Objects(static_projector->Get_Bounding_Volume());
-					for (	CullableProjectionTargetClass * obj = static_objs->Get_First_Collected_Object();
+					for (	CullableProjectionTargetClass * obj = static_objs->Get_First_Collected_Object();	// NAME 2 builder [obj]
 							obj != NULL;
 							obj = static_objs->Get_Next_Collected_Object(obj))
 					{
@@ -449,7 +449,7 @@ void ProjectionManagerClass::Apply_Projectors
 				if ((dynamic_objs != NULL) && static_projector->Is_Affect_Dynamic_Objects_Enabled()) {
 					dynamic_objs->Reset_Collection();
 					dynamic_objs->Collect_Objects(static_projector->Get_Bounding_Volume());
-					for (	CullableProjectionTargetClass * obj = dynamic_objs->Get_First_Collected_Object();
+					for (	CullableProjectionTargetClass * obj = dynamic_objs->Get_First_Collected_Object();	// NAME 2 builder [obj]
 							obj != NULL;
 							obj = dynamic_objs->Get_Next_Collected_Object(obj))
 					{
@@ -487,7 +487,7 @@ void ProjectionManagerClass::Apply_Projectors
 				if ((static_objs != NULL) && dynamic_projector->Is_Affect_Static_Objects_Enabled()) {
 					static_objs->Reset_Collection();
 					static_objs->Collect_Objects(dynamic_projector->Get_Bounding_Volume());
-					for (	CullableProjectionTargetClass * obj = static_objs->Get_First_Collected_Object();
+					for (	CullableProjectionTargetClass * obj = static_objs->Get_First_Collected_Object();	// NAME 2 builder [obj]
 							obj != NULL;
 							obj = static_objs->Get_Next_Collected_Object(obj))
 					{
@@ -509,7 +509,7 @@ void ProjectionManagerClass::Apply_Projectors
 				if ((dynamic_objs != NULL) && dynamic_projector->Is_Affect_Dynamic_Objects_Enabled()) {
 					dynamic_objs->Reset_Collection();
 					dynamic_objs->Collect_Objects(dynamic_projector->Get_Bounding_Volume());
-					for (	CullableProjectionTargetClass * obj = dynamic_objs->Get_First_Collected_Object();
+					for (	CullableProjectionTargetClass * obj = dynamic_objs->Get_First_Collected_Object();	// NAME 2 builder [obj]
 							obj != NULL;
 							obj = dynamic_objs->Get_Next_Collected_Object(obj))
 					{

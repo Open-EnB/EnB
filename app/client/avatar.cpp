@@ -1197,7 +1197,7 @@ void AvatarClass::Set_Part_Metal(int index, int metal)
 void AvatarClass::Apply_Appearance_Colors(EnvironmentMapManagerClass *env_maps)
 {
 	if (env_maps) {
-		std::vector<RegionMaterialDefStruct> regions;
+		std::vector<RegionMaterialDefStruct> regions;	// NAME 2 builder [regions]
 
 		ColorizationHalfStruct primary;
 		ColorizationHalfStruct secondary;

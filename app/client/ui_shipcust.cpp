@@ -170,7 +170,7 @@ Unknown620D20Class::~Unknown620D20Class()
 // @0x6211D0
 void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager)
 {
-	std::vector<RegionMaterialDefStruct> regions;
+	std::vector<RegionMaterialDefStruct> regions;	// NAME 2 builder [regions]
 	G_ASSERT(environmentmapmanager != NULL);/*@L174*/
 	for (int i = 0; i < 4; i++) {
 		ShipCustSettingsClass &first = Desc.Parts[i].Settings[0];
