@@ -333,7 +333,7 @@ void OptionControlKeysInterface::Update_Render()
 				break;
 			default:
 				if (key_event.Flags == 0x400) {
-					const char *name = Unknown_42B6A0(key_event.Key).c_str();	// NAME 1: neutral (D10)
+					const char *name = Get_Keyboard_Key_Name(key_event.Key).c_str();	// NAME 1: neutral (D10)
 					if (name != NULL && name[0] != '\0' && name[1] == '\0') {
 						if (name[0] >= 'A' && name[0] <= 'Z') allowed = false;
 						if (name[0] >= '0' && name[0] <= '9') allowed = false;
