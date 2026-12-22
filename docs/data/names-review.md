@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5231 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5904 | 25 |
-| 2 | one namer's description of what it is or does | 15701 | 2895 |
+| 3 | two models agree, and the name follows the conventions | 5909 | 25 |
+| 2 | one namer's description of what it is or does | 15682 | 2896 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15853 | 4040 |
 
 ## For review (score 3 and below)
@@ -14409,10 +14409,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/shared/auxdata/delta_time.cpp:21` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/encode.cpp:131` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/shared/auxdata/encode.cpp:239` | untagged neutral name |
+| 1 | `Unknown_04` | `app/shared/auxdata/encode.cpp:540` | untagged neutral name |
+| 1 | `Unknown_08` | `app/shared/auxdata/encode.cpp:549` | untagged neutral name |
 | 1 | `RecordTableClass::Add` | `app/shared/auxdata/encode.cpp:563` | which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id |
 | 1 | `Unknown78` | `app/shared/auxdata/encode.cpp:588` | untagged neutral name |
-| 1 | `DeltaContainerRecordClass::Unknown_04` | `app/shared/auxdata/encode.cpp:617` | neutral |
-| 1 | `DeltaContainerRecordClass::Unknown_08` | `app/shared/auxdata/encode.cpp:646` | neutral |
 | 1 | `Unknown_04` | `app/shared/auxdata/encode.h:89` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/auxdata/encode.h:99` | neutral: writes the tree form |
 | 1 | `Unknown_0C` | `app/shared/auxdata/encode.h:99` | untagged neutral name |
@@ -28343,7 +28343,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/auxdata/delta_visitor.cpp:32` | builder: parameter of DeltaVisitorClass::Visit_Children |
 | 2 | `count` | `app/shared/auxdata/delta_visitor.cpp:34` | builder |
 | 2 | `for` | `app/shared/auxdata/delta_visitor.cpp:35` | builder |
-| 2 | `DEFINE_AUTO_POOL` | `app/shared/auxdata/encode.cpp:12` | builder: the pool of the class |
 | 2 | `action` | `app/shared/auxdata/encode.cpp:68` | builder: policy action for delta |
 | 2 | `id` | `app/shared/auxdata/encode.cpp:69` | builder: delta field index |
 | 2 | `changed` | `app/shared/auxdata/encode.cpp:82` | builder |
@@ -28355,28 +28354,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sent` | `app/shared/auxdata/encode.cpp:146` | builder |
 | 2 | `changed` | `app/shared/auxdata/encode.cpp:147` | builder |
 | 2 | `lookup` | `app/shared/auxdata/encode.cpp:177` | builder |
-| 2 | `RecordCodec` | `app/shared/auxdata/encode.cpp:216` | builder |
-| 2 | `for` | `app/shared/auxdata/encode.cpp:233` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:234` | builder |
 | 2 | `TreeCodecClass::Visit` | `app/shared/auxdata/encode.cpp:275` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:275` | builder: parameter of TreeCodecClass::Visit |
 | 2 | `count` | `app/shared/auxdata/encode.cpp:384` | builder |
 | 2 | `pos` | `app/shared/auxdata/encode.cpp:449` | builder |
-| 2 | `DEFINE_AUTO_POOL` | `app/shared/auxdata/encode.cpp:465` | builder: the pool of the class |
 | 2 | `TreeCodec` | `app/shared/auxdata/encode.cpp:468` | describes what it does |
-| 2 | `TreeCodecHolderClass::TheInstance` | `app/shared/auxdata/encode.cpp:469` | builder; was Holder: order-fit (D319) |
-| 2 | `for` | `app/shared/auxdata/encode.cpp:565` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:566` | builder |
-| 2 | `record` | `app/shared/auxdata/encode.cpp:570` | builder |
 | 2 | `parent` | `app/shared/auxdata/encode.cpp:588` | builder |
 | 2 | `bit` | `app/shared/auxdata/encode.cpp:588` | builder |
 | 2 | `parent_index` | `app/shared/auxdata/encode.cpp:590` | builder: parent record index |
-| 2 | `record` | `app/shared/auxdata/encode.cpp:591` | builder |
-| 2 | `buf` | `app/shared/auxdata/encode.cpp:646` | builder: parameter of DeltaContainerRecordClass::Unknown_08 |
-| 2 | `node` | `app/shared/auxdata/encode.cpp:721` | builder |
-| 2 | `next` | `app/shared/auxdata/encode.cpp:723` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:731` | builder |
-| 2 | `node` | `app/shared/auxdata/encode.cpp:733` | builder |
 | 2 | `encode.h` | `app/shared/auxdata/encode.h:19` | encode.cpp is the client's; header name assumed (D57) |
 | 2 | `DeltaListClass` | `app/shared/auxdata/encode.h:35` | describes what it does |
 | 2 | `Add` | `app/shared/auxdata/encode.h:40` | builder: describes what it does |
@@ -28392,23 +28380,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Cleared` | `app/shared/auxdata/encode.h:77` | describes what it does |
 | 2 | `Changes` | `app/shared/auxdata/encode.h:79` | describes what it does |
 | 2 | `RecordClass` | `app/shared/auxdata/encode.h:85` | builder: after the asserts' Records (encode.cpp) |
-| 2 | `DeltaItemRecordClass` | `app/shared/auxdata/encode.h:94` | builder; was LeafRecordClass: order-fit (D319); a DeltaItem's record; encode.cpp's note |
-| 2 | `DeltaItemRecordClass` | `app/shared/auxdata/encode.h:97` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:97` | builder: parameter of DeltaItemRecordClass |
-| 2 | `updated` | `app/shared/auxdata/encode.h:97` | builder: parameter of DeltaItemRecordClass |
+| 2 | `LeafRecordClass` | `app/shared/auxdata/encode.h:97` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:97` | builder: parameter of LeafRecordClass |
+| 2 | `updated` | `app/shared/auxdata/encode.h:97` | builder: parameter of LeafRecordClass |
 | 2 | `buf` | `app/shared/auxdata/encode.h:99` | builder: parameter of Unknown_08 |
 | 2 | `Delta` | `app/shared/auxdata/encode.h:101` | describes what it does |
 | 2 | `Updated` | `app/shared/auxdata/encode.h:102` | describes what it does |
-| 2 | `DeltaContainerRecordClass` | `app/shared/auxdata/encode.h:107` | builder; was CompoundRecordClass: order-fit (D319); a DeltaContainer's record; encode.cpp's note |
-| 2 | `DeltaContainerRecordClass` | `app/shared/auxdata/encode.h:110` | builder |
-| 2 | `compound` | `app/shared/auxdata/encode.h:110` | builder: parameter of DeltaContainerRecordClass |
-| 2 | `whole` | `app/shared/auxdata/encode.h:110` | builder: parameter of DeltaContainerRecordClass |
 | 2 | `Updated` | `app/shared/auxdata/encode.h:134` | describes what it does |
 | 2 | `Defaulted` | `app/shared/auxdata/encode.h:135` | describes what it does |
 | 2 | `Cleared` | `app/shared/auxdata/encode.h:136` | describes what it does |
-| 2 | `ItemListNodeClass` | `app/shared/auxdata/encode.h:140` | builder; was DeltaListNodeClass: order-fit (D319); a DeltaListClass node: one DeltaItem; encode.cpp's note |
-| 2 | `ItemListNodeClass` | `app/shared/auxdata/encode.h:143` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:143` | builder: parameter of ItemListNodeClass |
+| 2 | `DeltaListNodeClass` | `app/shared/auxdata/encode.h:140` | describes what it does |
+| 2 | `DeltaListNodeClass` | `app/shared/auxdata/encode.h:143` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:143` | builder: parameter of DeltaListNodeClass |
 | 2 | `Delta` | `app/shared/auxdata/encode.h:149` | describes what it does |
 | 2 | `Next` | `app/shared/auxdata/encode.h:150` | describes what it does |
 | 2 | `Add` | `app/shared/auxdata/encode.h:161` | describes what it does |
@@ -28422,8 +28405,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/auxdata/encode.h:196` | builder: parameter of Visit |
 | 2 | `Base` | `app/shared/auxdata/encode.h:199` | describes what it does |
 | 2 | `Mode` | `app/shared/auxdata/encode.h:201` | describes what it does |
-| 2 | `TheInstance` | `app/shared/auxdata/encode.h:210` | builder; was Holder: order-fit (D319); the one object of the class; encode.cpp's note |
-| 2 | `RecordCodec` | `app/shared/auxdata/encode.h:215` | builder; was TheRecordCodec: order-fit (D319); the one RecordCodecClass; encode.cpp's note |
 | 2 | `formula_entry.h` | `app/shared/auxdata/formula_entry.h:5` | builder: named after its first class, the plan's canonical name |
 | 2 | `pos` | `app/shared/auxdata/linearbu.cpp:94` | builder: parameter of LinearBuffer::Read_At |
 | 2 | `len` | `app/shared/auxdata/linearbu.cpp:94` | builder: parameter of LinearBuffer::Read_At |
@@ -36667,10 +36648,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Result` | `app/shared/auxdata/delta_time.cpp:104` | agree qwen+sonnet; was Seconds: describes what it does |
 | 3 | `DeltaQueueVisitorClass` | `app/shared/auxdata/delta_visitor.cpp:8` | agree qwen+sonnet: neutral, what it does (D10) |
 | 3 | `DeltaVisitorClass::Visit_Children` | `app/shared/auxdata/delta_visitor.cpp:32` | agree qwen+sonnet: as delta.h |
+| 3 | `TreeCodecHolderClass::Holder` | `app/shared/auxdata/encode.cpp:469` | agree qwen+sonnet |
 | 3 | `Write` | `app/shared/auxdata/encode.h:52` | agree qwen+sonnet: describes what it does |
 | 3 | `Lists` | `app/shared/auxdata/encode.h:54` | agree qwen+sonnet: describes what it does |
 | 3 | `UpdateCollectorClass` | `app/shared/auxdata/encode.h:67` | agree qwen+sonnet; was DeltaCollectorClass: describes what it does |
 | 3 | `Policy` | `app/shared/auxdata/encode.h:78` | agree qwen+sonnet: describes what it does |
+| 3 | `LeafRecordClass` | `app/shared/auxdata/encode.h:94` | agree qwen+sonnet: describes what it does |
+| 3 | `CompoundRecordClass` | `app/shared/auxdata/encode.h:107` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Bits` | `app/shared/auxdata/encode.h:122` | agree qwen+sonnet: describes what it does |
 | 3 | `Compound` | `app/shared/auxdata/encode.h:133` | agree qwen+sonnet: describes what it does |
 | 3 | `Whole` | `app/shared/auxdata/encode.h:137` | agree qwen+sonnet: describes what it does |
@@ -36682,7 +36666,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Failed` | `app/shared/auxdata/encode.h:200` | agree qwen+sonnet; was Error: describes what it does |
 | 3 | `TreeCodecHolderClass` | `app/shared/auxdata/encode.h:205` | agree qwen+sonnet: describes what it does |
 | 3 | `TreeCodecHolderClass` | `app/shared/auxdata/encode.h:208` | agree qwen+sonnet |
+| 3 | `Holder` | `app/shared/auxdata/encode.h:210` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Codec` | `app/shared/auxdata/encode.h:212` | agree qwen+sonnet: describes what it does |
+| 3 | `TheRecordCodec` | `app/shared/auxdata/encode.h:215` | agree qwen+sonnet; was RecordCodec: describes what it does |
 | 3 | `Get_Tree_Codec` | `app/shared/auxdata/encode.h:216` | agree qwen+sonnet: describes what it does |
 | 3 | `FormulaEntryClass` | `app/shared/auxdata/formula_entry.h:11` | agree qwen+sonnet; was UIManuEntryClass: neutral (D10) |
 | 3 | `Read_String` | `app/shared/auxdata/linearbu.h:30` | agree qwen+sonnet: describes what it does |
