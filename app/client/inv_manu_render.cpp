@@ -115,11 +115,11 @@ TextureClass *InventoryManuRenderClass::Unknown_34()
 
 
 // 0x68B980
-const char *InventoryManuRenderClass::Unknown_28(std::string *string)
+const char *InventoryManuRenderClass::Get_Tooltip_String(std::string *string)
 {
 	char buffer[32];	// NAME 1 [buffer, data, item, quality]: neutral
 	FAIL_IF(!string) return(0);
-	SlotDataRenderClass::Unknown_28(string);
+	SlotDataRenderClass::Get_Tooltip_String(string);
 	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();	// NAME 2 builder
 	int slot = Unknown20;
 	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder

@@ -32,7 +32,7 @@ public:
 	virtual ~InventoryRenderClass();												// +0x04 0x68C190 (deleting 0x68C160)
 	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5 thunk confirmed [sd 1, robj 2]
 	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
-	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68CCC0
+	virtual const char *Get_Tooltip_String(std::string *string);					// +0x28 0x68CCC0  // NAME 5 thunk confirmed [string 2]; was Unknown_28: all five slots land
 	virtual void Update_Render(bool force);									// +0x2C 0x68C6B0  // NAME 5 thunk confirmed [force 2]
 	virtual int Set_Sort_Level(int level);										// +0x30 0x68D690	// NAME 5 thunk confirmed; was Unknown_30
 	virtual TextureClass *Unknown_34();										// +0x34 0x68CBA0
@@ -75,7 +75,7 @@ public:
 	protected: InvEquipRenderClass(); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); public:  // NAME 5 thunk confirmed: 0x68DC20, protected constructor with factory 0x6A90A0 a friend
 	virtual ~InvEquipRenderClass();  // NAME 2 builder: +0x04 0x68E120 (deleting 0x68DC90)
 	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj); public:		// +0x08 0x68DCC0  // NAME 5 thunk probable; was Unknown_08
-	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510
+	virtual const char *Get_Tooltip_String(std::string *string);					// +0x28 0x68F510  // NAME 5 thunk confirmed [string 2]; was Unknown_28: all five slots land
 	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_3C();												// +0x3C 0x68E340  // NAME 1 neutral: sets FirstUpdate
 
