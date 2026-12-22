@@ -21,9 +21,9 @@ class ProjectionManagerClass;
 class ProjectionDefClass;
 template<class T> class TypedAABTreeCullSystemClass;
 template<class T> class TypedGridCullSystemClass;
-class ProjectorReceiverCullClass;
-typedef TypedAABTreeCullSystemClass<ProjectorReceiverCullClass> ReceiverAABTreeCullSystemClass;  // NAME 2: proj_man.h typedef
-typedef TypedGridCullSystemClass<ProjectorReceiverCullClass> ReceiverGridCullSystemClass;  // NAME 2: proj_man.h typedef
+class CullableProjectionTargetClass;
+typedef TypedAABTreeCullSystemClass<CullableProjectionTargetClass> ReceiverAABTreeCullSystemClass;  // NAME 2: proj_man.h typedef
+typedef TypedGridCullSystemClass<CullableProjectionTargetClass> ReceiverGridCullSystemClass;  // NAME 2: proj_man.h typedef
 
 class ProjectionSceneClass : public SimpleSceneClass  // NAME 5 thunk confirmed
 {

@@ -87,11 +87,11 @@ void ProjectionSceneClass::Add_Render_Object(RenderObjClass * obj)
 			}
 			if ((track->Flags & 0x10) == 0x10) {
 				if (StaticCullingSystem != NULL) {
-					StaticCullingSystem->Add_Object((ProjectorReceiverCullClass *)cull);
+					StaticCullingSystem->Add_Object((CullableProjectionTargetClass *)cull);
 				}
 			} else {
 				if (DynamicCullingSystem != NULL) {
-					DynamicCullingSystem->Add_Object((ProjectorReceiverCullClass *)cull);
+					DynamicCullingSystem->Add_Object((CullableProjectionTargetClass *)cull);
 				}
 			}
 		}
@@ -109,11 +109,11 @@ void ProjectionSceneClass::Remove_Render_Object(RenderObjClass * obj)
 		if (cull != NULL) {
 			if ((track->Flags & 0x10) == 0x10) {
 				if (StaticCullingSystem != NULL) {
-					StaticCullingSystem->Remove_Object((ProjectorReceiverCullClass *)cull);
+					StaticCullingSystem->Remove_Object((CullableProjectionTargetClass *)cull);
 				}
 			} else {
 				if (DynamicCullingSystem != NULL) {
-					DynamicCullingSystem->Remove_Object((ProjectorReceiverCullClass *)cull);
+					DynamicCullingSystem->Remove_Object((CullableProjectionTargetClass *)cull);
 				}
 			}
 		}
@@ -304,7 +304,7 @@ void ProjectionSceneClass::Add_Static_Receiver(RenderObjClass * obj)
 
 				G_ASSERT(cull);
 			}
-			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; StaticCullingSystem->Add_Object(receiver);	// NAME 2 builder
+			CullableProjectionTargetClass * receiver = (CullableProjectionTargetClass *)cull; StaticCullingSystem->Add_Object(receiver);	// NAME 2 builder
 		}
 	}
 }
@@ -323,7 +323,7 @@ void ProjectionSceneClass::Add_Dynamic_Receiver(RenderObjClass * obj)
 
 				G_ASSERT(cull);
 			}
-			ProjectorReceiverCullClass * receiver = (ProjectorReceiverCullClass *)cull; DynamicCullingSystem->Add_Object(receiver);	// NAME 2 builder
+			CullableProjectionTargetClass * receiver = (CullableProjectionTargetClass *)cull; DynamicCullingSystem->Add_Object(receiver);	// NAME 2 builder
 		}
 	}
 }
@@ -356,7 +356,7 @@ void ProjectionSceneClass::Apply_Projectors(CameraClass & camera)  // NAME 5 thu
 	if (DynamicCullingSystem != NULL) {
 		DynamicCullingSystem->Reset_Collection();
 		DynamicCullingSystem->Collect_Objects(camera.Get_Frustum());
-		ProjectorReceiverCullClass * obj = DynamicCullingSystem->Get_First_Collected_Object();	// NAME 2 builder [obj]: collected cullable
+		CullableProjectionTargetClass * obj = DynamicCullingSystem->Get_First_Collected_Object();	// NAME 2 builder [obj]: collected cullable
 		while (obj != NULL) {
 			ProjectionTargetClass * receiver = obj->Receiver;	// NAME 2 builder [receiver]: +0x2C at 0x495A13
 			if (receiver == NULL) {
@@ -371,7 +371,7 @@ void ProjectionSceneClass::Apply_Projectors(CameraClass & camera)  // NAME 5 thu
 	if (StaticCullingSystem != NULL) {
 		StaticCullingSystem->Reset_Collection();
 		StaticCullingSystem->Collect_Objects(camera.Get_Frustum());
-		ProjectorReceiverCullClass * obj = StaticCullingSystem->Get_First_Collected_Object();	// NAME 2 builder [obj]: collected cullable
+		CullableProjectionTargetClass * obj = StaticCullingSystem->Get_First_Collected_Object();	// NAME 2 builder [obj]: collected cullable
 		while (obj != NULL) {
 			ProjectionTargetClass * receiver = obj->Receiver;	// NAME 2 builder [receiver]: +0x2C at 0x495AAC
 			if (receiver == NULL) {
