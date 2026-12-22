@@ -5,7 +5,7 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\inisup.h"
 
-std::hash_map<std::string, FactionDatabaseClass::FactionTextData> FactionDatabaseClass::_Factions;
+std::hash_map<std::string, FactionDatabaseClass::FactionTextData> FactionDatabaseClass::_Factions;	// NAME 2 builder
 int FactionDatabaseClass::UseCount = 0;
 // 0x7E4BE0
 void FactionDatabaseClass::Init()
@@ -18,7 +18,7 @@ void FactionDatabaseClass::Init()
 				INISection *section = next;
 				char *section_name = section->Section;
 				next = section->Next_Valid();
-				FactionTextData &faction = _Factions[std::string(section_name)];
+				FactionTextData &faction = _Factions[std::string(section_name)];	// NAME 2 builder [faction]
 				char *name = ini.Get_Alloc_String(section_name, "Name", section_name);
 				faction.Name = name;
 				free(name);
@@ -43,7 +43,7 @@ static std::string Empty;  // NAME 2: what Get_Name and Get_Description return f
 
 const std::string &FactionDatabaseClass::Get_Name(const std::string &faction)
 {
-	std::hash_map<std::string, FactionTextData>::iterator it = _Factions.find(faction);
+	std::hash_map<std::string, FactionTextData>::iterator it = _Factions.find(faction);	// NAME 2 builder [it]
 	if (it == _Factions.end()) return Empty;
 	return (*it).second.Name;
 }
@@ -94,7 +94,7 @@ const std::string &FactionDatabaseClass::Get_Name(const std::string &faction)
 
 const std::string &FactionDatabaseClass::Get_Description(const std::string &faction)
 {
-	std::hash_map<std::string, FactionTextData>::iterator it = _Factions.find(faction);
+	std::hash_map<std::string, FactionTextData>::iterator it = _Factions.find(faction);	// NAME 2 builder [it]
 	FAIL_IF(it == _Factions.end()) return Empty;
 	return (*it).second.Description;
 }

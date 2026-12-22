@@ -120,7 +120,7 @@ void DockCameraControllerClass::Stop()
 
 
 // @0x792750
-void DockCameraControllerClass::Prepare_Path()
+void DockCameraControllerClass::Prepare_Path()	// NAME 2 builder
 {
 	int id = Client->DockTargetID;
 	ClientObjectClass *target = Client->Find_Object(id);
