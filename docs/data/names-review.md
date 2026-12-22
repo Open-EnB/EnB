@@ -28798,9 +28798,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Instance` | `app/shared/data_binder.h:48` | what it does |
 | 2 | `Get_Value_Map` | `app/shared/data_binder.h:72` | what it does |
 | 2 | `Has` | `app/shared/data_binder.h:84` | what it does |
-| 2 | `value_map` | `app/shared/data_binder.h:86` | builder |
-| 2 | `it` | `app/shared/data_binder.h:88` | builder |
-| 2 | `last` | `app/shared/data_binder.h:89` | builder: end iterator converted separately at 0x79E3DE |
+| 2 | `last` | `app/shared/data_binder.h:86` | builder: end iterator converted separately at 0x79E3DE |
+| 2 | `value_map` | `app/shared/data_binder.h:87` | builder |
+| 2 | `it` | `app/shared/data_binder.h:89` | builder |
 | 2 | `Get` | `app/shared/data_binder.h:95` | what it does |
 | 2 | `Bind` | `app/shared/data_binder.h:108` | what it does |
 | 2 | `value_map` | `app/shared/data_binder.h:110` | builder |
