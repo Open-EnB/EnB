@@ -25417,17 +25417,17 @@
  },
  {
   "address": "0x51A820",
-  "symbol": "?Create@DynamicWindowMoveTargetClass@@SA?AV?$RefCountPtr@VDynamicWindowMoveTargetClass@@@@PAVDynamicWindowInterface@@@Z",
+  "symbol": "?Create@MovableDynamicWindowInterface@@SA?AV?$RefCountPtr@VMovableDynamicWindowInterface@@@@PAVDynamicWindowInterface@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowInterface (was DynamicWindowInterfaceClass) lands in 10 of 24 slots, chance 1.2e-19 (proven)",
   "kind": "function",
-  "replaces": "?Create@DynamicWindowMoveTargetClass@@SA?AV?$RefCountPtr@VDynamicWindowMoveTargetClass@@@@PAVDynamicWindowInterfaceClass@@@Z"
+  "replaces": "?Create@MovableDynamicWindowInterface@@SA?AV?$RefCountPtr@VMovableDynamicWindowInterface@@@@PAVDynamicWindowInterfaceClass@@@Z"
  },
  {
   "address": "0x51A8C0",
-  "symbol": "??0DynamicWindowMoveTargetClass@@QAE@PAVDynamicWindowInterface@@@Z",
+  "symbol": "??0MovableDynamicWindowInterface@@QAE@PAVDynamicWindowInterface@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class DynamicWindowInterface (was DynamicWindowInterfaceClass) lands in 10 of 24 slots, chance 1.2e-19 (proven)",
   "kind": "function",
-  "replaces": "??0DynamicWindowMoveTargetClass@@QAE@PAVDynamicWindowInterfaceClass@@@Z"
+  "replaces": "??0MovableDynamicWindowInterface@@QAE@PAVDynamicWindowInterfaceClass@@@Z"
  },
  {
   "address": "0x51A9C0",
