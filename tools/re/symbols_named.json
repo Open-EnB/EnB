@@ -2351,7 +2351,7 @@
  },
  {
   "address": "0x5A57D0",
-  "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAULineDisplayFont@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAULineDisplayFont@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLineDisplayFont@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVLineDisplayFont@@@2@@std@@QAE@XZ",
   "evidence": "UILineDisplayClass::UILineDisplayClass 0x5A5410 (also 0x5A58A0) (ui_line_display.cpp): unwind funclet 0xAB3FD8 'mov ecx, dword ptr [ebp - 0x14]; add ecx, 0xd4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x5A57D0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {

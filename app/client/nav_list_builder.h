@@ -27,11 +27,11 @@ public:
 	virtual void Clear();									// +0x04 0x7B81E0
 	bool Unknown_7B7C80(ClientObjectClass *from, ClientObjectClass *to);	// 0x7B7C80  // NAME 1 [from, to]: FAIL_IF '!from'
 	bool Build_Path(float range, ClientObjectClass *co_from, ClientObjectClass *to);	// 0x7B7EF0: the path by the search  // NAME 5 thunk probable [range 1, to 1, co_from 2]: neutral; co_from: the FAIL_IF
-	void Build_Nodes(std::vector<NavNodeStruct *> &nav_points, ClientObjectClass *from, float range, ClientObjectClass *dest);	// 0x7B8210  // NAME 2 [Build_Nodes, range]: what it does; the rest the FAIL_IFs'
+	private: void Build_Nodes(std::vector<NavNodeStruct *> &nav_points, ClientObjectClass *from, float range, ClientObjectClass *dest); public:	// 0x7B8210  // NAME 5 thunk probable [nav_points 5, from 5, dest 5, range 2]: private; the FAIL_IFs'
 	void Link_Nodes(std::vector<NavNodeStruct *> &nav_points, float range1, float range2);	// 0x7B8510 (ecx unused)  // NAME 2 [Link_Nodes, range1, range2]: what it does
 	bool Find_Path(std::vector<NavNodeStruct *> &nav_points, std::vector<NavNodeStruct *> &result);	// 0x7B8880 (ecx unused)  // NAME 3 agree qwen+sonnet: what it does
 	void Add_Path(std::vector<NavNodeStruct *> &path);	// 0x7B8BF0 (inlined in 0x7B7EF0; no caller)  // NAME 2 [Add_Path, path]: what it does
-	void Delete_Nodes(std::vector<NavNodeStruct *> &nav_points);	// 0x7B8E40 (inlined in 0x7B7EF0; no caller)  // NAME 2 [Delete_Nodes]: what it does
+	private: void Delete_Nodes(std::vector<NavNodeStruct *> &nav_points); public:	// 0x7B8E40 (inlined in 0x7B7EF0; no caller)  // NAME 5 thunk probable [nav_points 5]: private; the FAIL_IFs'
 
 	SpaceClientClass *Client;										// +0x18  // NAME 5 assert: nav_list_builder.cpp l.276
 	int Unknown1C;											// +0x1C (0x7B81E0 counts in it)

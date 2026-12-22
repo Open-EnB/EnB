@@ -39,6 +39,18 @@ def flip(name, typ):
     return re.sub(r'(?<=[A-Z0-9@?$])([VU])(?=' + re.escape(typ) + '@)', lambda m: OTHER[m.group(1)], name)
 
 
+def flips(name, typ):
+    """The flipped spellings of NAME: a back-reference (PAV3@) shows the key again but only a digit for the type, so where
+    one with the old key is left, the name with those turned over as well."""
+    out = [flip(name, typ)]
+    for key in 'VU':
+        if re.search(r'(?<=[A-Z0-9@?$])' + key + '(?:' + re.escape(typ) + '@)', name):
+            more = re.sub(r'(?<=[A-Z])' + key + r'(?=\d@)', OTHER[key], out[0])
+            if more != out[0]:
+                out.append(more)
+    return out
+
+
 def forms(name):
     """NAME, and for a non-virtual, non-static member its other access levels and constness."""
     out = [name]
@@ -70,7 +82,7 @@ def tests(slots, typ):
     """[(slot index, the flipped forms' buckets, near_lo, near_hi, chance)]."""
     out = []
     for i, name, lo, hi in slots:
-        fs = forms(flip(name, typ))
+        fs = [f for n in flips(name, typ) for f in forms(n)]
         out.append((i, [gapguess.bk(f) for f in fs], lo, hi, min(1.0, len(fs) * gapguess.prob(lo, hi)), fs))
     return out
 

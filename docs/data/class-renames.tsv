@@ -107,7 +107,7 @@ ExprLexerMatchClass	ExprLexerMatch	3	3	1	0.00033	t1c	A	0	2	4	8e-06	keep
 ExprLexerMatchListClass	ExprLexerMatchList	8	8	1	0.00012	r1	A	0	8	291000	3.4e-21	keep
 ExprLexerNameMatchClass	ExprLexerMatchName	5	4	1	0.0002	r3	A	0	4	34	3.3e-10	keep
 ExprLexerNumberMatchClass	ExprLexerMatchNumber	5	4	1	0.00027	r3	A	0	4	30	6.5e-11	keep
-ExprLexerSpaceMatchClass	ExprLexerMatchSpace	4	4	1	0.0002	r3	A	0	4	20	9.1e-11	keep
+ExprLexerSpaceMatchClass	ExprLexerMatchSpace	4	4	1	0.0002	r3	A	0	4	20	7.6e-11	keep
 ExprMathBinaryClass	ExprMathTreeBinary	9	8	1	0.00013	r3	A	0	8	30	3.8e-22	keep
 ExprMathLexerClass	ExprLexer	3	3	1	0.00013	r3	A	0	3	20	4.9e-08	keep
 ExprMathParserClass	ExprMathParser	3	3	1	0.00013	t1c	A	0	3	4	3.9e-09	keep
@@ -192,8 +192,8 @@ LandDecorationStruct	DecorationInfoStruct	6	6	1	0.00018	n6c4	A	0	6	142	1.9e-20	k
 LandPatchRecordClass	DecorationStruct	3	3	1	0.00027	r1	A	0	3	291000	0.00017	weak
 LandUnknown466BE0Class	DisplacementMapLandClass	19	5	1	0.00024	n2c6	A	0	5	306	3.4e-09	keep
 LegoClass	ClientLegoInterface	1	1	1	0.00037	t1222	C	1	1	741	0.27	weak
-LegoIdentifierClass	LegoBoneNameClass	14	9	1	0.00012	n5c3	A	0	9	403	1.9e-21	keep
-LineDisplayStringStruct	LineDisplayFont	4	1	0	0.0011	t1222	C	0	1	247	1	weak
+LegoIdentifierClass	LegoBoneNameClass	14	9	1	0.00012	n5c3	A	0	9	403	9.7e-22	keep
+LineDisplayStringStruct	LineDisplayFont	4	1	0	0.0011	t1222	C	0	1	247	0.9	weak
 LinearBufferClass	LinearBuffer	20	16	1	0.0002	t1c	A	0	16	4	4e-43	keep
 LogConnectionClass	DebugConnection	5	5	1		prop	A	1	5	1	3.6e-15	keep
 LoginCharacterClass	CharacterInfoClass	8	6	1	0.00024	contained0	A	0	6	433	2.2e-14	keep
@@ -219,7 +219,7 @@ MovePacketClass	MovementPacketClass	10	10	1	0.00013	t2s	A	0	10	15	2.8e-29	keep
 MsgServer	MessageServerClass	10	9	1	0.00013	r1	A	0	9	291000	1.3e-20	keep
 NLPLexiconClass	NLPLexicon	3	1	1	0.0004	t1c	C	0	1	4	0.011	weak
 NameClass	AuxDataName	11	9	0	0.00012	n2c2	A	0	9	172	2.7e-24	keep
-NavListBuilderClass	NavigationListBuilder	12	6	1	0.00024	t2fix	A	0	6	15	7.2e-15	keep
+NavListBuilderClass	NavigationListBuilder	12	8	1	6.1e-05	t2fix	A	0	8	15	3.1e-21	keep
 OptionClass	OptionManagerClass	20	5	1	0.00024	t2fix	A	0	5	15	2.9e-10	keep
 OrbitalManager	OrbitalManagerClass	3	3	1		prop	A	0	3	228	2.2e-08	keep
 OrbitalObject	OrbitalObjectClass	3	2	1	0.0002	cs2fix3	C	0	2	60	0.00018	weak
@@ -463,7 +463,7 @@ Unknown67D430Class	ChatHistoryManager	7	4	1	0.00037	t1222	A	0	4	297	1.5e-09	keep
 Unknown67D430EntryStruct	ChatHistoryClass	3	3	1	0.00037	t1222	A	0	3	858	4.2e-07	keep
 Unknown68D870Class	InvItemRenderClass	8	7	1	0.00013	r3	A	0	7	20	2.7e-19	keep
 Unknown68DC20Class	InvEquipRenderClass	8	7	1	0.00012	n5c3	A	0	7	410	2.6e-19	keep
-Unknown6B2460Class	GMViewMissionsInterfaceClass	19	19	1		prop	A	0	19	1	5.5e-57	keep
+Unknown6B2460Class	GMViewMissionsInterfaceClass	19	19	1		prop	A	0	19	1	4.1e-57	keep
 Unknown70DBC0Class	ClientProximityObjectClass	29	11	1	0.00024	r1	A	0	11	291000	1.4e-21	keep
 Unknown70E2E0Class	ClientSurfaceObjectClass	12	6	1	0.00018	n5c3	A	0	6	562	5.2e-14	keep
 Unknown70E5A0Class	ClientTurretClass	9	7	1	0.00018	n5c5	A	0	6	683	5.5e-14	keep
