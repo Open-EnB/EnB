@@ -16,7 +16,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\common\chartemplate.h"	// Unknown_82F3C0
-
+#include "fontmanager.h"	// PLACEMENT: provisional (D137): the client's guard number (100 or more), .bss size (0x30) and function order (vector<std::string> complete before SkillNameClass) need a header here; of 98 that give the number only this one and two that include it give the order
 
 
 
