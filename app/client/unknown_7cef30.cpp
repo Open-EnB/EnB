@@ -10,6 +10,7 @@ std::string SubsInterfaceClass::Page;
 std::string SubsInterfaceClass::Version;
 RegistrationCallbackClass *Unknown_BE8AD4 = NULL;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument)
 Sub14CClass *Unknown_BE8AD8 = NULL;	// 0xBE8AD8  // NAME 1 neutral: the Sub14C object, use not named
+static char Unknown_BE8ADC[6] = {0};  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE8ADC in unknown_7cef30.obj's .bss slot 0xBE8AA0-0xBE8AF0 (S 65-67). PLACEMENT: provisional (D137): unknown_7cef30 or an object without .bss of ours before avatar_pip could own it
 
 void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback)
 {
