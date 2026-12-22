@@ -887,7 +887,7 @@ void StarbaseViewClass::Unknown_69EB20(Matrix3D tm, int seconds, bool restart)
 void StarbaseViewClass::Unknown_69ED80()
 {
 	if (UnknownE4 != 0.0f) {
-		UnknownE8 += WW3D::Get_Frame_Time() * 0.001f;
+		UnknownE8 += WW3D::Get_Frame_Time() / 1000.0f;
 		if (UnknownE8 > UnknownE4) {
 			Unknown84 = UnknownB4;
 			UnknownE4 = 0;
@@ -905,7 +905,7 @@ void StarbaseViewClass::Unknown_69ED80()
 // 0.25), kept as +0x84 (the time's product in the client's order: parenthesised)
 void StarbaseViewClass::Unknown_69EF00(int mode, float speed)
 {
-	float angle = (((float)WW3D::Get_Frame_Time() * 0.001f) * speed) * 3.0f;
+	float angle = (((float)WW3D::Get_Frame_Time() / 1000.0f) * speed) * 3.0f;	// NAME 2 builder
 	Matrix3D tm = Unknown6C->Get_Transform();
 	switch (mode) {
 		case 0:
@@ -986,7 +986,7 @@ void StarbaseViewClass::Unknown_69F540(const RefCountPtr<RenderObjClass> &model,
 // Frame stores after the Mode store / push)
 void StarbaseViewClass::Unknown_69F710()
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;
+	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	for (int i = 0; i < 6; i++) {
 		if (Channels[i].Mode && Channels[i].Anim && Channels[i].Model) {
 			float frames = Channels[i].Anim->Get_Num_Frames();

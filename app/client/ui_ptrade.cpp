@@ -227,7 +227,7 @@ void PlayerTradeInterface::Update_Render()
 	OtherPIP->Update_Avatar(0, Client->Get_Trade_Partner_ID(), 0);
 	MeshInterfaceClass::Update_Render();
 	if (CloseTimer > 0.0f) {
-		CloseTimer -= WW3D::Get_Frame_Time() * 0.001f;
+		CloseTimer -= WW3D::Get_Frame_Time() / 1000.0f;
 		if (CloseTimer < 0.0f) {
 			CloseTimer = 0.0f;
 			Deactivate();

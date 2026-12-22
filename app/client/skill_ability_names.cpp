@@ -239,7 +239,7 @@ void SkillAbilityNamesDatabase::Unknown_815720(std::string *string, int ability_
 		strcpy(cost, "Variable");
 	}
 	char buffer[128];
-	_snprintf(buffer, sizeof(buffer), "\n\nEnergy cost: %s\nRange: %0.2fk units\n\n", cost, range * 0.001f);
+	_snprintf(buffer, sizeof(buffer), "\n\nEnergy cost: %s\nRange: %0.2fk units\n\n", cost, range / 1000.0f);
 	*string += ability->Name + buffer;
 	SplitStringClass split(ability->Description.c_str(), 40.0f, 0);
 	for (unsigned int i = 0; i < split.Count(); i++) {

@@ -143,7 +143,7 @@ void Unknown5DB670InterfaceClass::Change_View(UIViewClass *view, bool arg)
 // 0x5DBB70
 void Unknown5DB670InterfaceClass::Update_Render()
 {
-	float elapsed = WW3D::Get_Frame_Time() * 0.001f;
+	float elapsed = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	if (Unknown0B4 < 0.0f) {
 		Unknown0B4 = 0.0f;
 	} else {

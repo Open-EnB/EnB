@@ -244,7 +244,7 @@ class ParticleEmitterClass : public RenderObjClass
 		float						Get_Particle_Size (void) const	{ return Buffer->Get_Particle_Size(); }
 		Vector3					Get_Acceleration (void) const		{ return Buffer->Get_Acceleration (); }
 		float						Get_Lifetime (void) const			{ return Buffer->Get_Lifetime (); }
-		float						Get_Future_Start_Time (void) const { return FutureStartTime / 1000.0f; }
+		float						Get_Future_Start_Time (void) const { return FutureStartTime * 0.001f; }
 		Vector3					Get_End_Color (void) const			{ return Buffer->Get_End_Color (); }
 		float						Get_End_Opacity (void) const		{ return Buffer->Get_End_Opacity (); }
 		TextureClass *			Get_Texture (void) const			{ return Buffer->Get_Texture (); }

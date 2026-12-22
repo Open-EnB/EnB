@@ -152,7 +152,7 @@ void PingInterface::Deactivate()
 void PingInterface::Update_Render()
 {
 	if (Active) {
-		Timer += WW3D::Get_Frame_Time() * 0.001f;
+		Timer += WW3D::Get_Frame_Time() / 1000.0f;
 		if (Timer > 1.0f) {
 			Unknown_5D85B0();
 		}

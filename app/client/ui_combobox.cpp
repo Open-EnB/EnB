@@ -352,7 +352,7 @@ void ComboboxInterface::Update_Drop_Down()
 	if (State == 3 || State == 0) {
 		return;
 	}
-	float seconds = WW3D::Get_Frame_Time() * 0.001f;
+	float seconds = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	float step = seconds * 50.0f;
 	RenderObjClass *drop = Mesh->Get_Sub_Object("DROP_DOWN00");  // NAME 2 builder
 	switch (State) {

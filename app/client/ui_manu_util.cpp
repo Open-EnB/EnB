@@ -159,7 +159,7 @@ void CategoryColumnClass::Unknown_5B7570(bool *disabled, int primary, int catego
 void CategoryColumnClass::Unknown_5B7880()
 {
 	if (FadeDirection != 0) {
-		FadeTimer += (float)WW3D::Get_Frame_Time() * 0.001f;
+		FadeTimer += (float)WW3D::Get_Frame_Time() / 1000.0f;
 		if (FadeTimer >= 0.1f) {
 			FadeTimer -= 0.1f;
 			if (FadeDirection == 1) {

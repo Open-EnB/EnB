@@ -56,7 +56,7 @@ float Unknown_77B760(int first, int last)	// NAME 1 [Unknown_77B760, first, last
 {
 	int i = first;
 	while (true) {
-		if ((float)GlobalRandom(0, 1000) * 0.001f < 0.7f) {
+		if ((float)GlobalRandom(0, 1000) / 1000.0f < 0.7f) {
 			return((float)i);
 		}
 		if (++i == last) {
@@ -2393,7 +2393,7 @@ void AvatarClass::Unknown_1C4()
 	}
 	Update_Path_Movement();
 	Update_Teleport_Effect();
-	float time = (float)WW3D::Get_Frame_Time() * 0.001f;
+	float time = (float)WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	bool clamped = false;
 	if (time > 0.25f) {
 		time = 0.25f;
@@ -3754,7 +3754,7 @@ void AvatarClass::Update_Teleport_Effect()
 		return;
 	}
 	if (Unknown370 != NULL && Unknown374 != NULL) {
-		Unknown37C -= (float)WW3D::Get_Frame_Time() * 0.001f;
+		Unknown37C -= (float)WW3D::Get_Frame_Time() / 1000.0f;
 		if (Unknown37C <= Unknown378) {
 			Unknown378 = -100.0f;
 			if (TeleportMode == TELEPORT_BEAM_IN || TeleportMode == TELEPORT_APPEAR) {

@@ -514,7 +514,7 @@ void ChatPanelInterface::Update_Render()
 		ChatRequestsSent = true;
 	}
 	if (LagFlag) {
-		Unknown260 += (float)(WW3D::Get_Frame_Time()) * 0.001f;
+		Unknown260 += (float)(WW3D::Get_Frame_Time()) / 1000.0f;
 		if (Unknown260 > 0.5f) {
 			Unknown260 -= 0.5f;
 			if (LagLight) LagLight->Set_Hidden(!LagLight->Is_Hidden());

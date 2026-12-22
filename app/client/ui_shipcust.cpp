@@ -2131,7 +2131,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 // @0x628420
 void ShipCustomizeInterface::Unknown_628420()
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;
+	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	float slow = time * 0.3f;
 	float fast = time + time;
 	if (MetalChromeModel != NULL) {

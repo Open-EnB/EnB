@@ -119,7 +119,7 @@ void RadarDataClass::Update_Color()
 			break;
 	}
 	if (pulse) {
-		float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) * 0.001f - 0.5f) * 2.0f;	// NAME 2 builder
+		float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) / 1000.0f - 0.5f) * 2.0f;	// NAME 2 builder
 		Color.X = (color.second.X - color.first.X) * t + color.first.X;
 		Color.Y = (color.second.Y - color.first.Y) * t + color.first.Y;
 		Color.Z = (color.second.Z - color.first.Z) * t + color.first.Z;

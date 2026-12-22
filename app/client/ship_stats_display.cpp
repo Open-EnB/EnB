@@ -226,7 +226,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			}
 		}
 		if (lp == 6 || lp == 7) {
-			font->Set_Text(0, "%.1fk", value * 0.001f);
+			font->Set_Text(0, "%.1fk", value / 1000.0f);
 		} else {
 			font->Set_Text(0, "%d", value);
 		}

@@ -382,7 +382,7 @@ void ShipPIPClass::Unknown_78()
 	if (!Unknown0E8) {
 		return;
 	}
-	float time = WW3D::Get_Frame_Time() * 0.001f;
+	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	Quaternion q;  // NAME 2 builder
 	Matrix3D inverse;  // NAME 2 builder
 	float x = 0.0f;
@@ -492,7 +492,7 @@ bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned in
 			float x0 = (Unknown09C - half_w) / half_w;
 			float y0 = (half_h - Unknown0A0) / half_h;
 			float x1 = (PointerX - half_w) / half_w;
-			float y1 = (half_h - PointerY) / half_h; float time = dt * 0.001f;
+			float y1 = (half_h - PointerY) / half_h; float time = dt / 1000.0f;	// NAME 2 builder [y1 2, time 2]
 			if (time > 0.0f) {
 				float dx = x1 - x0; float dy = y1 - y0;
 				if (dx != 0.0f) {

@@ -287,7 +287,7 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 	int red = ini.Get_Int("Room", "FogColorR", 0);
 	int green = ini.Get_Int("Room", "FogColorG", 0);
 	int blue = ini.Get_Int("Room", "FogColorB", 0);
-	RoomFogColor.X = (float)(red * (1.0f / 255.0f)); RoomFogColor.Y = (float)(green * (1.0f / 255.0f)); RoomFogColor.Z = (float)(blue * (1.0f / 255.0f));
+	RoomFogColor.X = (float)(red / 255.0f); RoomFogColor.Y = (float)(green / 255.0f); RoomFogColor.Z = (float)(blue / 255.0f);
 	double fog_range = ini.Get_Float("Room", "FogNearRange", 0.0f);	// NAME 2 builder
 	RoomFogNearRange = (float)fog_range;
 	fog_range = ini.Get_Float("Room", "FogFarRange", 1.0f);
@@ -295,11 +295,11 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 	red = ini.Get_Int("Between", "SkyBoxColorR", 0);
 	green = ini.Get_Int("Between", "SkyBoxColorG", 0);
 	blue = ini.Get_Int("Between", "SkyBoxColorB", 0);
-	Vector3 sky_color(red * (1.0f / 255.0f), green * (1.0f / 255.0f), blue * (1.0f / 255.0f));
+	Vector3 sky_color(red / 255.0f, green / 255.0f, blue / 255.0f);	// NAME 2 builder
 	red = ini.Get_Int("Between", "FogColorR", 0);
 	green = ini.Get_Int("Between", "FogColorG", 0);
 	blue = ini.Get_Int("Between", "FogColorB", 0);
-	BetweenFogColor.Set(red * (1.0f / 255.0f), green * (1.0f / 255.0f), blue * (1.0f / 255.0f));
+	BetweenFogColor.Set(red / 255.0f, green / 255.0f, blue / 255.0f);
 	BetweenFogNearRange = ini.Get_Float("Between", "FogNearRange", 0.0f);
 	BetweenFogFarRange = ini.Get_Float("Between", "FogFarRange", 1.0f);
 	MeshClass *mesh = (MeshClass *)SkyBox->Get_Sub_Object(0);

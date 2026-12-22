@@ -1956,7 +1956,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 // @0x61DF80
 void StarbaseShipCustomizeInterface::Unknown_61DF80()
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;
+	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	float slow = time * 0.3f;
 	float fast = time * 2.0f;
 	if (Unknown2D4 != NULL) {

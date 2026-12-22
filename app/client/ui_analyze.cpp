@@ -317,7 +317,7 @@ void AnalyzeDismantleInterface::Update_Render()
 {
 	Update_Changed_Texts();
 	if (Unknown114 != 0.0f) {
-		Unknown114 -= (float)(__int64)(WW3D::Get_Frame_Time()) * 0.001f;
+		Unknown114 -= (float)(__int64)(WW3D::Get_Frame_Time()) / 1000.0f;
 		if (Unknown114 < 0.0f) {
 			Unknown114 = 0;
 			Unknown_544C50(6, true, Unknown_B7967C[10]);

@@ -75,7 +75,7 @@ void Unknown_7FF3A0()
 void Unknown_7FF3D0()
 {
 	RectClass bar;	// (declared here: the client keeps the bars' rectangle apart from the fade's)
-	float seconds = (float)(WW3D::Get_Frame_Time()) * 0.001f;
+	float seconds = (float)(WW3D::Get_Frame_Time()) / 1000.0f;	// NAME 2 builder
 	LetterboxController.Update(seconds);
 	OpacityController.Update(seconds);
 	RedController.Update(seconds);
