@@ -1600,9 +1600,9 @@
  },
  {
   "address": "0x6F2E30",
-  "symbol": "?Get_Type@UnknownB006B8Class@@UAEHXZ",
+  "symbol": "?Get_Type@IdentityPositionalStateClass@@UAEHXZ",
   "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_04@UnknownB006B8Class@@UAEHXZ"
+  "replaces": "?Unknown_04@IdentityPositionalStateClass@@UAEHXZ"
  },
  {
   "address": "0x714870",
@@ -2213,7 +2213,7 @@
  },
  {
   "address": "0x80A7F0",
-  "symbol": "??1?$vector@PAVScriptedMovieLineClass@@V?$allocator@PAVScriptedMovieLineClass@@@std@@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAVScriptCommandClass@@V?$allocator@PAVScriptCommandClass@@@std@@@std@@QAE@XZ",
   "evidence": "ScriptedMovieViewClass::ScriptedMovieViewClass 0x8000C0 (scriptedmovie.cpp): unwind funclet 0xAD4F2E 'mov ecx, dword ptr [ebp - 0x1c]; add ecx, 0xe0; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x80A7F0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -16181,9 +16181,9 @@
  },
  {
   "address": "0x7FFCB0",
-  "symbol": "?Set_Text@ScriptedMovieLineClass@@QAEXPBD@Z",
+  "symbol": "?Set_Text@ScriptCommandClass@@QAEXPBD@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ScriptedMovieLineClass::Unknown_7FFCB0",
-  "replaces": "?Unknown_7FFCB0@ScriptedMovieLineClass@@QAEXPBD@Z"
+  "replaces": "?Unknown_7FFCB0@ScriptCommandClass@@QAEXPBD@Z"
  },
  {
   "address": "0xB026EC",
@@ -22753,27 +22753,27 @@
  },
  {
   "address": "0x6F2E50",
-  "symbol": "?Get_Current_Transform@UnknownB006B8Class@@UAE?AVMatrix3D@@I@Z",
+  "symbol": "?Get_Current_Transform@IdentityPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_08@UnknownB006B8Class@@UAE?AVMatrix3D@@H@Z"
+  "replaces": "?Unknown_08@IdentityPositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x6F2EA0",
-  "symbol": "?Get_Current_Position@UnknownB006B8Class@@UAE?AVVector3@@I@Z",
+  "symbol": "?Get_Current_Position@IdentityPositionalStateClass@@UAE?AVVector3@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_0C@UnknownB006B8Class@@UAE?AVVector3@@H@Z"
+  "replaces": "?Unknown_0C@IdentityPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x6F2ED0",
-  "symbol": "?Get_Current_Velocity@UnknownB006B8Class@@UAE?AVVector3@@I@Z",
+  "symbol": "?Get_Current_Velocity@IdentityPositionalStateClass@@UAE?AVVector3@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_10@UnknownB006B8Class@@UAE?AVVector3@@H@Z"
+  "replaces": "?Unknown_10@IdentityPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x6F2F00",
-  "symbol": "?Get_Current_Rotation_Rate@UnknownB006B8Class@@UAE?AVVector3@@I@Z",
+  "symbol": "?Get_Current_Rotation_Rate@IdentityPositionalStateClass@@UAE?AVVector3@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
-  "replaces": "?Unknown_14@UnknownB006B8Class@@UAE?AVVector3@@H@Z"
+  "replaces": "?Unknown_14@IdentityPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x714C00",

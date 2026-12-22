@@ -3,7 +3,7 @@
 #include "scriptedmovieline.h"
 
 // 0x7FFC50
-ScriptedMovieLineClass::ScriptedMovieLineClass()
+ScriptCommandClass::ScriptCommandClass()
 {
 	Frame = 0;
 	Text = NULL;
@@ -11,7 +11,7 @@ ScriptedMovieLineClass::ScriptedMovieLineClass()
 }
 
 // 0x7FFC70
-ScriptedMovieLineClass::~ScriptedMovieLineClass()
+ScriptCommandClass::~ScriptCommandClass()
 {
 	if (Text != NULL) {
 		delete [] Text;
@@ -21,7 +21,7 @@ ScriptedMovieLineClass::~ScriptedMovieLineClass()
 }
 
 // 0x7FFCB0
-void ScriptedMovieLineClass::Set_Text(const char *text)
+void ScriptCommandClass::Set_Text(const char *text)
 {
 	Text = new char[strlen(text) + 1];
 	strcpy(Text, text);
@@ -30,7 +30,7 @@ void ScriptedMovieLineClass::Set_Text(const char *text)
 }
 
 // 0x7FFD30: the line starts with name (any case): the cursor past it and its comma
-bool ScriptedMovieLineClass::Unknown_7FFD30(const char *name)
+bool ScriptCommandClass::Unknown_7FFD30(const char *name)
 {
 	int len = strlen(name);
 	if (strnicmp(Cursor, name, len) == 0) {
@@ -47,7 +47,7 @@ bool ScriptedMovieLineClass::Unknown_7FFD30(const char *name)
 }
 
 // 0x7FFDC0: the next parameter (up to a comma; leading blanks skipped, a quoted one unquoted, trailing blanks cut)
-char *ScriptedMovieLineClass::Unknown_7FFDC0()
+char *ScriptCommandClass::Unknown_7FFDC0()
 {
 	if (Cursor == NULL || *Cursor == 0) {
 		return(NULL);
@@ -81,7 +81,7 @@ char *ScriptedMovieLineClass::Unknown_7FFDC0()
 }
 
 // 0x7FFEA0: by frame; within a frame the objects and lights are made first
-bool Script_Line_Order(ScriptedMovieLineClass *first, ScriptedMovieLineClass *second)	// NAME 2 builder [first 2, second 2]: std::sort's order (0x8099B0); was Unknown_7FFEA0
+bool Script_Line_Order(ScriptCommandClass *first, ScriptCommandClass *second)	// NAME 2 builder [first 2, second 2]: std::sort's order (0x8099B0); was Unknown_7FFEA0
 {
 	if (first->Frame < second->Frame) {
 		return(true);

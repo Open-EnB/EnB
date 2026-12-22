@@ -63,7 +63,7 @@
 
 
 
-// (0x7FFC50-0x7FFDC0, the script line ScriptedMovieLineClass, are the object before this one: scriptedmovieline.cpp;
+// (0x7FFC50-0x7FFDC0, the script line ScriptCommandClass, are the object before this one: scriptedmovieline.cpp;
 //  the blank lines below keep the asserts on the client's lines, D25)
 
 
@@ -315,7 +315,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 	G_ASSERT(ViewerSettings);
 	delete ViewerSettings;
 	ViewerSettings = NULL;
-	for (std::vector<ScriptedMovieLineClass *>::iterator itor2 = Lines.begin(); itor2 != Lines.end(); itor2++) {
+	for (std::vector<ScriptCommandClass *>::iterator itor2 = Lines.begin(); itor2 != Lines.end(); itor2++) {
 
 
 
@@ -1137,7 +1137,7 @@ void ScriptedMovieViewClass::Unknown_802B20()
 {
 	unsigned int time = Unknown80 += WW3D::Get_Frame_Time();
 	Unknown_807520(time);
-	std::vector<ScriptedMovieLineClass *>::iterator itor = Lines.begin();
+	std::vector<ScriptCommandClass *>::iterator itor = Lines.begin();
 	while (itor != Lines.end()) {
 		G_ASSERT(*itor);
 		if ((*itor)->Frame > time) {
@@ -1339,9 +1339,9 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 
 // 0x803310: one script line run: its command (the line's first field, any case) to the member that takes the rest
-bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
+bool ScriptedMovieViewClass::Unknown_803310(ScriptCommandClass *line)
 {
-	ScriptedMovieLineClass *params = line;
+	ScriptCommandClass *params = line;
 	if (params->Unknown_7FFD30("CREATE_OBJECT")) return(Create_Object(params, false));
 	if (params->Unknown_7FFD30("CREATE_SHIP_OBJECT")) return(Create_Object(params, true));
 	if (params->Unknown_7FFD30("CREATE_SFX_ON_OBJECT")) return(Create_Special_Effect_On_Object(params));
@@ -1429,7 +1429,7 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): Create_Object's mesh loads overbright
 // 0x804290: an object of a slot: ui_mesh.cpp's mesh of that name (a ship's with the client) in the scene, shown at its lowest LOD
-bool ScriptedMovieViewClass::Create_Object(ScriptedMovieLineClass *params, bool ship)
+bool ScriptedMovieViewClass::Create_Object(ScriptCommandClass *params, bool ship)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -1488,7 +1488,7 @@ bool ScriptedMovieViewClass::Create_Object(ScriptedMovieLineClass *params, bool 
 
 
 // 0x8046E0: the slot's object deleted and taken off the list
-bool ScriptedMovieViewClass::Destroy_Object(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Destroy_Object(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Destroy_Object: Need slot number") {return(false);}
@@ -1530,7 +1530,7 @@ bool ScriptedMovieViewClass::Destroy_Object(ScriptedMovieLineClass *params)
 
 
 // 0x804800: the skybox: the background scene, its interface and the base asset's model (CREATE_SKYBOX; 0x135 by default)
-bool ScriptedMovieViewClass::Create_Skybox(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Create_Skybox(ScriptCommandClass *params)
 {
 	int skybox = 0x135;
 	const char *param = params->Unknown_7FFDC0();
@@ -1583,7 +1583,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptedMovieLineClass *params)
 
 
 // 0x804A70: the star field in a scene of its own (the system's stars.ini, StarFieldClass's size argument)
-bool ScriptedMovieViewClass::Unknown_804A70(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Unknown_804A70(ScriptCommandClass *params)
 {
 	int system = 800;
 	const char *param = params->Unknown_7FFDC0();
@@ -1623,7 +1623,7 @@ public:
 
 
 // 0x804CA0: the orbitals: their manager and scene, the asset's orbital%04d.ini, the background dazzle layer (CREATE_ORBITAL)
-bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Create_Orbital(ScriptCommandClass *params)
 {
 
 	G_ASSERT(OrbitalManager == NULL);
@@ -1667,7 +1667,7 @@ bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 
 
 // 0x805000: the slot's animation: its name, then loop (non-zero), and two numbers (0 and -1 by default)
-bool ScriptedMovieViewClass::Play_Animation(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Play_Animation(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Play_Animation: Need slot number") {return(false);}
@@ -1725,7 +1725,7 @@ bool ScriptedMovieViewClass::Play_Animation(ScriptedMovieLineClass *params)
 
 
 // 0x8051B0: the slot's animation, held (its flag bit 1 set)
-bool ScriptedMovieViewClass::Unknown_8051B0(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Unknown_8051B0(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Play_Animation: Need slot number") {return(false);}
@@ -1774,7 +1774,7 @@ bool ScriptedMovieViewClass::Unknown_8051B0(ScriptedMovieLineClass *params)
 
 
 // 0x8052E0: the camera onto a bone of the slot's mesh (out of its container first)
-bool ScriptedMovieViewClass::Attach_Camera(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Attach_Camera(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Attach_Camera: Need slot number") {return(false);}
@@ -1818,7 +1818,7 @@ bool ScriptedMovieViewClass::Attach_Camera(ScriptedMovieLineClass *params)
 
 
 // 0x805420: a camera on a bone of the slot's model, last in CameraList (optionally its view plane, in degrees)
-bool ScriptedMovieViewClass::Add_Camera(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Add_Camera(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -1875,7 +1875,7 @@ bool ScriptedMovieViewClass::Add_Camera(ScriptedMovieLineClass *params)
 
 
 // 0x805810: the object slot's mesh onto a bone of the host slot's
-bool ScriptedMovieViewClass::Attach_To_Bone(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Attach_To_Bone(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Attach_To_Bone: Need object slot") {return(false);}
@@ -1917,7 +1917,7 @@ bool ScriptedMovieViewClass::Attach_To_Bone(ScriptedMovieLineClass *params)
 // 0x8059A0: the light slot's light onto a bone of the host slot's mesh
 // (the found test is its own statement after the slot test: the exhausted loop then reaches the parent
 // assert's report with no second test, and the found exit skips it, as in the client)
-bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Attach_Light_To_Bone: Need light slot") {return(false);}
@@ -1971,7 +1971,7 @@ bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params
 
 // 0x805B60: a light into slot lightslot: a directional one (its direction given, or a bone's Z axis) or a point one
 // (onto a bone of an object); one already there is removed first
-bool ScriptedMovieViewClass::Create_Light(ScriptedMovieLineClass *params, int type, bool from_bone)
+bool ScriptedMovieViewClass::Create_Light(ScriptCommandClass *params, int type, bool from_bone)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -2090,7 +2090,7 @@ bool ScriptedMovieViewClass::Create_Light(ScriptedMovieLineClass *params, int ty
 
 
 // 0x806100: Lights[slot]'s intensity
-bool ScriptedMovieViewClass::Set_Light_Intensity(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Light_Intensity(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Need light slot") {return(false);}
@@ -2124,7 +2124,7 @@ bool ScriptedMovieViewClass::Set_Light_Intensity(ScriptedMovieLineClass *params)
 
 
 // 0x806280: Lights[slot]'s far attenuation (the end defaults to the start)
-bool ScriptedMovieViewClass::Set_Light_Far_Attenuation(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Light_Far_Attenuation(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Light_Far_Attenuation: Need light slot") {return(false);}
@@ -2164,7 +2164,7 @@ bool ScriptedMovieViewClass::Set_Light_Far_Attenuation(ScriptedMovieLineClass *p
 
 
 // 0x806440: Lights[slot]'s ambient color
-bool ScriptedMovieViewClass::Set_Light_Ambient_Color(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Light_Ambient_Color(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Light_Ambient_Color: Need light slot") {return(false);}
@@ -2206,7 +2206,7 @@ bool ScriptedMovieViewClass::Set_Light_Ambient_Color(ScriptedMovieLineClass *par
 
 
 // 0x806670: Lights[slot]'s specular color
-bool ScriptedMovieViewClass::Set_Light_Specular_Color(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Light_Specular_Color(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Light_Specular_Color: Need light slot") {return(false);}
@@ -2248,7 +2248,7 @@ bool ScriptedMovieViewClass::Set_Light_Specular_Color(ScriptedMovieLineClass *pa
 
 
 // 0x8068A0: Lights[slot]'s diffuse color
-bool ScriptedMovieViewClass::Set_Light_Diffuse_Color(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Light_Diffuse_Color(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Light_Diffuse_Color: Need light slot") {return(false);}
@@ -2312,7 +2312,7 @@ bool ScriptedMovieViewClass::End_Movie()
 
 
 // 0x806AF0
-bool ScriptedMovieViewClass::Set_Camera_Viewplane(ScriptedMovieLineClass *params)  // NAME 5 thunk probable [params 2]
+bool ScriptedMovieViewClass::Set_Camera_Viewplane(ScriptCommandClass *params)  // NAME 5 thunk probable [params 2]
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Camera_View_Plane: Need x view plane value") {return(false);}
@@ -2339,7 +2339,7 @@ bool ScriptedMovieViewClass::Set_Camera_Viewplane(ScriptedMovieLineClass *params
 #include "..\..\wwaudio\AudibleSound.h"
 
 // 0x806BD0: a sound: 2D at once, or (with a slot and a bone) mv3dsnd.cpp's sound on the slot's model, kept on +0xF0
-bool ScriptedMovieViewClass::Play_Audio(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Play_Audio(ScriptCommandClass *params)
 {
 
 
@@ -2429,7 +2429,7 @@ bool ScriptedMovieViewClass::Play_Audio(ScriptedMovieLineClass *params)
 
 
 // 0x807020: the sound of that name stopped
-bool ScriptedMovieViewClass::Stop_Audio(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Stop_Audio(ScriptCommandClass *params)
 {
 	const char *audio_name = params->Unknown_7FFDC0();
 	FAIL_IF((audio_name == NULL) && "User error: Stop_Audio: Need audio name") {return(false);}
@@ -2461,7 +2461,7 @@ bool ScriptedMovieViewClass::Stop_Audio(ScriptedMovieLineClass *params)
 
 
 // 0x8070C0: the effect of a line's id, duration (seconds), scale and hsv shift (eff_o.cpp's factory 0x6E9490), timed through
-EffectClass *ScriptedMovieViewClass::Unknown_8070C0(ClientClass *client, ScriptedMovieLineClass *params)
+EffectClass *ScriptedMovieViewClass::Unknown_8070C0(ClientClass *client, ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -2570,7 +2570,7 @@ void ScriptedMovieViewClass::Unknown_807520(unsigned int time)
 
 
 // 0x807600: a special effect from the source slot's object to the target slot's (CREATE_SFX_BETWEEN_OBJECTS)
-bool ScriptedMovieViewClass::Create_Special_Effect_Between_Objects(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Create_Special_Effect_Between_Objects(ScriptCommandClass *params)
 {
 	ClientClass *client = Get_Client();
 
@@ -2646,7 +2646,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Objects(ScriptedMovie
 
 
 // 0x8078D0: a special effect from a bone of the source slot's object to one of the target slot's (CREATE_SFX_BETWEEN_BONES)
-bool ScriptedMovieViewClass::Create_Special_Effect_Between_Bones(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Create_Special_Effect_Between_Bones(ScriptCommandClass *params)
 {
 	ClientClass *client = Get_Client();
 
@@ -2721,7 +2721,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Bones(ScriptedMovieLi
 
 
 // 0x807BE0: a special effect from the source slot's object to a bone of the target slot's (CREATE_SFX_BETWEEN_OBJECT_AND_BONE)
-bool ScriptedMovieViewClass::Create_Special_Effect_Between_Object_And_Bone(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Create_Special_Effect_Between_Object_And_Bone(ScriptCommandClass *params)
 {
 	ClientClass *client = Get_Client();
 
@@ -2792,7 +2792,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Object_And_Bone(Scrip
 
 
 // 0x807EB0: a special effect on a bone of the source slot's object (CREATE_SFX_ON_BONE)
-bool ScriptedMovieViewClass::Create_Special_Effect_On_Bone(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Create_Special_Effect_On_Bone(ScriptCommandClass *params)
 {
 	ClientClass *client = Get_Client();
 
@@ -2844,7 +2844,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Bone(ScriptedMovieLineClas
 
 
 // 0x808090: a special effect on the source slot's object (CREATE_SFX_ON_OBJECT)
-bool ScriptedMovieViewClass::Create_Special_Effect_On_Object(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Create_Special_Effect_On_Object(ScriptCommandClass *params)
 {
 	ClientClass *client = Get_Client();
 
@@ -2899,7 +2899,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Object(ScriptedMovieLineCl
 
 
 // 0x808220: the camera shaken by an amount over a time
-bool ScriptedMovieViewClass::Shake_Camera(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Shake_Camera(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Shake_Camera: Need amount") {return(false);}
@@ -2930,7 +2930,7 @@ bool ScriptedMovieViewClass::Shake_Camera(ScriptedMovieLineClass *params)
 
 
 // 0x808330: the scene's ambient light, at once or (with a time) faded from the current one
-bool ScriptedMovieViewClass::Set_Ambient_Light(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Ambient_Light(ScriptCommandClass *params)
 {
 	FAIL_IF(ScriptedScene == NULL) {return(false);}
 	const char *param = params->Unknown_7FFDC0();
@@ -2982,7 +2982,7 @@ bool ScriptedMovieViewClass::Set_Ambient_Light(ScriptedMovieLineClass *params)
 
 
 // 0x808590: the scene's fog on, its colour (faded over a time, else at once) and range
-bool ScriptedMovieViewClass::Set_Fog(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Fog(ScriptCommandClass *params)
 {
 
 	FAIL_IF(ScriptedScene == NULL) {return(false);}
@@ -3063,7 +3063,7 @@ bool ScriptedMovieViewClass::Turn_Off_Fog()
 
 
 // 0x808880: the screen fade's colour over a time
-bool ScriptedMovieViewClass::Set_Screen_Fade_Color(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Screen_Fade_Color(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Screen_Fade_Color: Need red") {return(false);}
@@ -3101,7 +3101,7 @@ bool ScriptedMovieViewClass::Set_Screen_Fade_Color(ScriptedMovieLineClass *param
 
 
 // 0x808A00: the screen fade's opacity over a time
-bool ScriptedMovieViewClass::Set_Screen_Fade_Opacity(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Screen_Fade_Opacity(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Screen_Fade_Opacity: Need opacity") {return(false);}
@@ -3131,7 +3131,7 @@ bool ScriptedMovieViewClass::Set_Screen_Fade_Opacity(ScriptedMovieLineClass *par
 
 
 // 0x808AD0
-bool ScriptedMovieViewClass::Set_Clip_Plane(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Set_Clip_Plane(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Clip_Plane: Need near plane") {return(false);}
@@ -3161,7 +3161,7 @@ bool ScriptedMovieViewClass::Set_Clip_Plane(ScriptedMovieLineClass *params)
 
 
 // 0x808BB0: the letterbox in or out over a time
-bool ScriptedMovieViewClass::Enable_Letterbox(ScriptedMovieLineClass *params, bool on)
+bool ScriptedMovieViewClass::Enable_Letterbox(ScriptCommandClass *params, bool on)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Enable_Letterbox: Need time") {return(false);}
@@ -3184,7 +3184,7 @@ bool ScriptedMovieViewClass::Enable_Letterbox(ScriptedMovieLineClass *params, bo
 
 
 // 0x808C30: the slot's ship in two colours (0x8020B0, no metal)
-bool ScriptedMovieViewClass::Change_Ship_Color(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Change_Ship_Color(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -3246,7 +3246,7 @@ bool ScriptedMovieViewClass::Change_Ship_Color(ScriptedMovieLineClass *params)
 
 
 // 0x808F00: the slot's engine trails on or off
-bool ScriptedMovieViewClass::Toggle_Engine_Trails(ScriptedMovieLineClass *params, bool on)
+bool ScriptedMovieViewClass::Toggle_Engine_Trails(ScriptCommandClass *params, bool on)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Toggle_Engine_Trails: Need slot number") {return(false);}
@@ -3278,7 +3278,7 @@ bool ScriptedMovieViewClass::Toggle_Engine_Trails(ScriptedMovieLineClass *params
 // the damage levels Turn_On_Damage_Particles takes (its FAIL_IF names the ends; shiputils.cpp's 0x810CF0 gets them)
 enum { DAMAGE_PARTICLES_NO_CHANGE = 0, DAMAGE_PARTICLES_3 = 4 };	// NAME 2 builder [DAMAGE_PARTICLES_NO_CHANGE, DAMAGE_PARTICLES_3]: the FAIL_IF's text (0x808FD0); values from its tests
 // 0x808FD0: the slot's damage particles, every hull section or one
-bool ScriptedMovieViewClass::Turn_On_Damage_Particles(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Turn_On_Damage_Particles(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -3344,7 +3344,7 @@ bool ScriptedMovieViewClass::Turn_On_Damage_Particles(ScriptedMovieLineClass *pa
 
 
 // 0x8091B0: a name decal on the slot's ship, in a colour
-bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Add_Name_Decal(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -3396,7 +3396,7 @@ bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
 
 
 // 0x8093D0: decal number on the slot's ship, in both of its places (1 and 2), white
-bool ScriptedMovieViewClass::Add_Decal_To_Ship(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Add_Decal_To_Ship(ScriptCommandClass *params)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -3444,7 +3444,7 @@ bool ScriptedMovieViewClass::Add_Decal_To_Ship(ScriptedMovieLineClass *params)
 
 
 // 0x809600: the slot's ship in a metal (MAKE_SHIP_CHROME 0, MAKE_SHIP_BRONZE 1, MAKE_SHIP_COPPER 2)
-bool ScriptedMovieViewClass::Unknown_809600(ScriptedMovieLineClass *params, int metal)
+bool ScriptedMovieViewClass::Unknown_809600(ScriptCommandClass *params, int metal)
 {
 	const char *param = params->Unknown_7FFDC0();
 
@@ -3524,7 +3524,7 @@ bool ScriptedMovieViewClass::Unknown_809730()
 
 
 // 0x809750: +0x6F, and while it is set an angle in degrees into +0x78
-bool ScriptedMovieViewClass::Unknown_809750(bool value, ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Unknown_809750(bool value, ScriptCommandClass *params)
 {
 	Unknown6F = value;
 	if (params != NULL) {
@@ -3560,7 +3560,7 @@ bool ScriptedMovieViewClass::Unknown_809750(bool value, ScriptedMovieLineClass *
 
 
 // 0x8097D0
-bool ScriptedMovieViewClass::Skip_Frames(ScriptedMovieLineClass *params)
+bool ScriptedMovieViewClass::Skip_Frames(ScriptCommandClass *params)
 {
 	if (Unknown171 && ClientInterface->Unknown_00()->Unknown_1C()) {
 		const char *param = params->Unknown_7FFDC0();
@@ -3589,7 +3589,7 @@ bool ScriptedMovieViewClass::Skip_Frames(ScriptedMovieLineClass *params)
 
 
 // 0x809890: the slot's model hidden or shown, its engine trails the other way
-bool ScriptedMovieViewClass::Hide_Object(ScriptedMovieLineClass *params, bool hide)
+bool ScriptedMovieViewClass::Hide_Object(ScriptCommandClass *params, bool hide)
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Hide_Object: Need slot number") {return(false);}
@@ -3682,7 +3682,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 			continue;
 		}
 		if (strnicmp(p, "SOUNDTRACK", 10) == 0) {
-			ScriptedMovieLineClass *soundtrack = new ScriptedMovieLineClass;
+			ScriptCommandClass *soundtrack = new ScriptCommandClass;
 			soundtrack->Set_Text(p);
 			soundtrack->Unknown_7FFDC0();
 			Unknown174 = nstrdup(soundtrack->Unknown_7FFDC0());
@@ -3692,9 +3692,9 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		if (*p == 0) {
 			continue;
 		}
-		ScriptedMovieLineClass *temp = NULL;
+		ScriptCommandClass *temp = NULL;
 		if (strnicmp(p, "CREATE_SFX", 10) == 0) {
-			temp = new ScriptedMovieLineClass;
+			temp = new ScriptCommandClass;
 			temp->Frame = 0;
 			temp->Set_Text(p);
 			if (temp->Unknown_7FFD30("CREATE_SFX_ON_OBJECT")) {
@@ -3722,7 +3722,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 			delete temp;
 			temp = NULL;
 		}
-		temp = new ScriptedMovieLineClass;
+		temp = new ScriptCommandClass;
 
 
 

@@ -23,7 +23,7 @@ class LayerClass;
 class FontSys;
 class TextureClass;
 class UIMeshBttnClass;
-class UISliderGadget;
+class UIMeshSliderClass;
 
 
 // The tree (0xF8 bytes, tables 0xAF9110 / 0xAF9104 / 0xAF90F8)
@@ -84,7 +84,7 @@ public:
 	bool Unknown0D5;									// +0xD5 (set by the constructor, cleared by Refresh)
 	bool Dirty;											// +0xD6  // NAME 3 agree qwen+sonnet: neutral
 	int Unknown0D8;										// +0xD8
-	UISliderGadget *ScrollBar;				// +0xDC ('pull_cargo01', 'bar_cargo01')  // NAME 3 agree qwen+sonnet: neutral
+	UIMeshSliderClass *ScrollBar;				// +0xDC ('pull_cargo01', 'bar_cargo01')  // NAME 3 agree qwen+sonnet: neutral
 	unsigned int ClickTime;								// +0xE0 (a text's first click, for the double click)  // NAME 3 agree qwen+sonnet: neutral
 	int ClickIndex;										// +0xE4  // NAME 3 agree qwen+sonnet: neutral
 	ItemStruct *Selected;						// +0xE8  // NAME 3 agree qwen+sonnet: neutral

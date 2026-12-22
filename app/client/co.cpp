@@ -76,7 +76,7 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	Unknown184(true)
 {
 	AuxData = Unknown_Create_Aux_Root(type, id);
-	PositionalState = new UnknownB006B8Class;
+	PositionalState = new IdentityPositionalStateClass;
 	Node.Set(this);
 	UnknownB4 = Unknown_731FA0(this);
 	Unknown134.Set(0, 0, Unknown_6F4590());

@@ -23,7 +23,7 @@ class RenderObjClass;
 class RefCountClass;
 class TextureClass;
 class FontSys;
-class UISliderGadget;
+class UIMeshSliderClass;
 class PeopleListClass;
 
 // One row of the people list (0x10 bytes): its four text styles
@@ -54,7 +54,7 @@ public:
 	RenderObjClass *DescScreen;							// +0xAC ('TLI09A')  // NAME 5 assert: ui_ptppl.cpp l.76
 	PeopleListClass *PeopleList;						// +0xB0 (pt_data.cpp's people list)	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	std::vector<UIPTPplRowStruct *> Rows;			// +0xB4 (the rows)	// NAME 3 agree qwen+sonnet; was Unknown0B4
-	UISliderGadget *ScrollBar;				// +0xC4 (the list's scroll bar)	// NAME 3 agree qwen+sonnet; was Unknown0C4
+	UIMeshSliderClass *ScrollBar;				// +0xC4 (the list's scroll bar)	// NAME 3 agree qwen+sonnet; was Unknown0C4
 	RefCountClass *Unknown0C8;							// +0xC8 (released on close; nothing here sets it)
 	int Unknown0CC;										// +0xCC
 	TextureClass *TerrainTexture;							// +0xD0 ('IF_TERR.TGA')	// NAME 3 agree qwen+sonnet; was Unknown0D0

@@ -21,7 +21,7 @@
 class UIViewClass;
 class RenderObjClass;
 class FontSys;
-class UISliderGadget;
+class UIMeshSliderClass;
 class Unknown696320Class;
 
 // One row of the missions list (0x0C bytes): its three text styles
@@ -49,7 +49,7 @@ public:
 	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
 	RenderObjClass *ListScreen;							// +0xA8 ('TLI03A')  // NAME 5 assert: ui_ptmis.cpp l.71
 	RenderObjClass *DescScreen;							// +0xAC ('TLI06A')  // NAME 5 assert: ui_ptmis.cpp l.72
-	UISliderGadget *ScrollBar;				// +0xB0 (the list's scroll bar)	// NAME 3 agree qwen+sonnet; was Unknown0B0
+	UIMeshSliderClass *ScrollBar;				// +0xB0 (the list's scroll bar)	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	Unknown696320Class *Unknown0B4;						// +0xB4 (pt_data.cpp's missions list)
 	std::vector<UIPTMisRowStruct *> Rows;			// +0xB8 (the rows)	// NAME 3 agree qwen+sonnet; was Unknown0B8
 	int SelectedMission;										// +0xC8 (the selected mission, -1 none)	// NAME 3 agree qwen+sonnet; was Unknown0C8

@@ -74,7 +74,7 @@ UIPTPplClass::UIPTPplClass(UIViewClass *view, LayerClass *layer) :
 {
 	ListScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI08A"); G_ASSERT(ListScreen);
 	DescScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI09A"); G_ASSERT(DescScreen);
-	ScrollBar = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
+	ScrollBar = new UIMeshSliderClass(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
 	Unknown64.Unknown_6870E0(ScrollBar, 1, View, 1, 1);
 	TerrainTexture = WW3DAssetManager::Get_Instance()->Get_Texture("IF_TERR.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
 	CircleTexture = WW3DAssetManager::Get_Instance()->Get_Texture("IF_CIR20.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
@@ -285,6 +285,6 @@ void UIPTPplClass::Unknown_5E15F0()
 **	(nothing in the file sets it) and a profile ('Combat: %d', 'Trade: %d', 'Explore: %d') under the list.
 **
 **	pt_data.cpp's people list (0x696CD0) comes from pt_data.h (included where its local declaration stood); the
-**	scroll bar 0x675370 is gd_uisld.h's UISliderGadget (its local declaration's lines left blank). The class is
+**	scroll bar 0x675370 is gd_uisld.h's UIMeshSliderClass (its local declaration's lines left blank). The class is
 **	declared in ui_ptppl.h (PROVISIONAL name, D137).
 */
