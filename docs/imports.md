@@ -2091,7 +2091,7 @@ Base copy: reconstructed. Headers: 729 from reconstructed.
 | client/textgadg.cpp | reconstructed | 49 | 0 | - | - | - |  |
 | client/time_mgr.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | shared/time_string_format.cpp | reconstructed | 36 | 0 | - | - | - |  |
-| shared/timer_manager.cpp | reconstructed | 14 | 0 | - | - | - |  |
+| shared/timer_manager.cpp | reconstructed | 13 | 0 | - | - | - |  |
 | client/tooltip.cpp | reconstructed | 26 | 0 | - | - | - |  |
 | client/tasks/tsk_game.cpp | reconstructed | 44 | 0 | - | - | - |  |
 | client/tasks/tsk_login.cpp | reconstructed | 103 | 0 | - | - | - |  |
@@ -2319,7 +2319,7 @@ Base copy: reconstructed. Headers: 729 from reconstructed.
 | shared/unknown_strconv.cpp | reconstructed | 26 | 0 | - | - | - |  |
 | common/unknown_verb.cpp | reconstructed | 3 | 0 | - | - | - |  |
 | client/user_click_indicator.cpp | reconstructed | 11 | 0 | - | - | - |  |
-| shared/uvcontrl.cpp | reconstructed | 14 | 0 | - | - | - |  |
+| shared/uvcontrl.cpp | reconstructed | 15 | 0 | - | - | - |  |
 | common/vendor_defs.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | client/verbmanager.cpp | reconstructed | 37 | 0 | - | - | - |  |
 | main/version.cpp | reconstructed | 16 | 0 | - | - | - |  |
