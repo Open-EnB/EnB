@@ -33,3 +33,6 @@ NullMouseHandlerClass	DirectMouseHandlerClass	FOUND 4/11	coordinator	2026-12-22
 RelativePositionalStateClass	CRelativePositionalState	FOUND 7/10	coordinator	2026-12-22
 DynamicWindowMultiLineTextClass	MultiLineTextDynamicWindow	FOUND 17/37	nm	2026-12-22
 DynamicWindowMoveTargetClass	MoveTargetDynamicWindow	miss 0/9	nm	2026-12-22
+ItemEffectClass	EffectGeneratorSummary	FOUND 14/22	coordinator	2026-12-22
+LineDisplayStringStruct	LineDisplayFont	FOUND 11/18	coordinator	2026-12-22
+MeshSoundListClass	MeshSoundAnimClass	FOUND 9/15	coordinator	2026-12-22
