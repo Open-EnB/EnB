@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Shared\segline_create.h (no string names it; beside
-// segline_create.cpp, whose __FILE__ the client has). The holder of a segmented line that co.cpp's Unknown_6F51D0
+// segline_create.cpp, whose __FILE__ the client has). The holder of a segmented line that co.cpp's Make_Render_Obj
 // and galaxy_map_robj.cpp's Unknown_7B3F00 fill from an INI section.
 #ifndef SEGLINE_CREATE_H
 #define SEGLINE_CREATE_H

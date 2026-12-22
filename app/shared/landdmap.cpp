@@ -148,9 +148,9 @@ void DisplacementMapLandClass::Unknown_466F40(CameraClass &camera, int lod, cons
 
 void DisplacementMapLandClass::Render(RenderInfoClass &rinfo)
 {
-	if (!Unknown11) {
+	if (!Unknown11)
 		return;
-	}
+
 
 	float size = (float)(unsigned int)HeightMap->Get_Size();
 	D3DXMATRIX scale;
@@ -203,8 +203,8 @@ void DisplacementMapLandClass::Render(RenderInfoClass &rinfo)
 	DX8Wrapper::_Get_D3D_Device8()->GetRenderState(D3DRS_FOGEND, (DWORD *)&FogEnd);
 	FogRange = FogEnd - FogStart;
 	DX8Wrapper::_Get_D3D_Device8()->SetVertexShaderConstant(10, &FogStart, 1);
-	static LandDMapConstantStruct consts(0.0f, 1.0f, 0.5f, 2.0f);
-	DX8Wrapper::_Get_D3D_Device8()->SetVertexShaderConstant(11, &consts, 1);
+	static LandDMapConstantStruct vs_consts(0.0f, 1.0f, 0.5f, 2.0f);	// NAME 2 order-fit, provisional: vertex shader constant 11; with the unbraced return above (scope ?3?) the client's .bss order
+	DX8Wrapper::_Get_D3D_Device8()->SetVertexShaderConstant(11, &vs_consts, 1);
 
 	if (Unknown0C) {
 		Unknown_468240(rinfo.Camera, scale);

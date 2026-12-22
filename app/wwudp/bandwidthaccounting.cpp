@@ -73,7 +73,7 @@ public:
 	static void Record_Out(unsigned int ip, unsigned short port, int extra, unsigned int bytes);	// 0x84D510  // NAME 2: what it does
 	static void Compute_Rates(unsigned int msec);														// 0x84D730  // NAME 2: what it does
 
-	static DynamicVectorClass<BandwidthStatsStruct> Entries;	// NAME 2: 0xBF4048
+	private: static DynamicVectorClass<BandwidthStatsStruct> BandwidthList; public:	// NAME 2 order-fit, provisional; was Entries: 0xBF4048, private as its Sort_Stats / Reset_Stats
 	static unsigned int BytesOut;			// NAME 3 agree qwen+sonnet: 0xBF4060
 	static unsigned int BytesIn;			// NAME 3 agree qwen+sonnet: 0xBF4064
 	static unsigned int PacketsOut;			// NAME 3 agree qwen+sonnet: 0xBF4068
@@ -100,7 +100,7 @@ public:
 	static int LastOutIndex;				// NAME 3 agree qwen+sonnet: 0xBB13F4
 };
 
-DynamicVectorClass<BandwidthAccountingClass::BandwidthStatsStruct> BandwidthAccountingClass::Entries;
+DynamicVectorClass<BandwidthAccountingClass::BandwidthStatsStruct> BandwidthAccountingClass::BandwidthList;
 unsigned int BandwidthAccountingClass::BytesOut = 0;	// NAME 3 agree qwen+sonnet
 unsigned int BandwidthAccountingClass::BytesIn = 0;	// NAME 3 agree qwen+sonnet
 unsigned int BandwidthAccountingClass::PacketsOut = 0;	// NAME 3 agree qwen+sonnet
@@ -196,10 +196,10 @@ void BandwidthAccountingClass::Run()
 	Sizes[2] = 0;
 	Sizes[3] = 0;
 	Sizes[4] = 0;
-	for (int i = Entries.Count() - 1; i >= 0; i--) {
-		Entries[i].Idle++;
-		if (Entries[i].Idle > 10) {
-			Entries.Delete(i);
+	for (int i = BandwidthList.Count() - 1; i >= 0; i--) {
+		BandwidthList[i].Idle++;
+		if (BandwidthList[i].Idle > 10) {
+			BandwidthList.Delete(i);
 			InCacheInvalid = true;
 			OutCacheInvalid = true;
 		}
@@ -272,12 +272,12 @@ void BandwidthAccountingClass::Run()
 void BandwidthAccountingClass::Print_Address(int index, int row)
 {
 	in_addr ip;
-	ip.s_addr = htonl(Entries[index].Ip);
-	int port = Entries[index].Port;
-	unsigned int bw_out = Entries[index].BwOut;
-	unsigned int bw_in = Entries[index].BwIn;
-	unsigned int pps_out = Entries[index].PpsOut;
-	unsigned int pps_in = Entries[index].PpsIn;
+	ip.s_addr = htonl(BandwidthList[index].Ip);
+	int port = BandwidthList[index].Port;
+	unsigned int bw_out = BandwidthList[index].BwOut;
+	unsigned int bw_in = BandwidthList[index].BwIn;
+	unsigned int pps_out = BandwidthList[index].PpsOut;
+	unsigned int pps_in = BandwidthList[index].PpsIn;
 	Message_Stat(WINDOW_IP, "", __FILE__, __LINE__, 0, row, "%s : %d      ", inet_ntoa(ip), port);
 	Message_Stat(WINDOW_IP, "", __FILE__, __LINE__, 26, row, "%05d     %05d    %03d        %03d", bw_out, bw_in, pps_out, pps_in);
 }
@@ -322,7 +322,7 @@ void BandwidthAccountingClass::Print()
 	Message_Stat(WINDOW, "", __FILE__, __LINE__, 30, 4, "Peak Out Per Addr : %d bps      ", PeakOutPerAddr);
 	Message_Stat(WINDOW, "", __FILE__, __LINE__, 30, 5, " Peak In Per Addr : %d bps      ", PeakInPerAddr);
 
-	Message_Stat(WINDOW, "", __FILE__, __LINE__, 0, 6, "Total UDP addresses tracked : %d     ", Entries.Count());
+	Message_Stat(WINDOW, "", __FILE__, __LINE__, 0, 6, "Total UDP addresses tracked : %d     ", BandwidthList.Count());
 	if (PacketsOut != 0) {
 
 
@@ -337,9 +337,9 @@ void BandwidthAccountingClass::Print()
 		SortCountdown = 3;
 	}
 	int rows = 8;
-	if (Entries.Count() < 16) {
-		rows = Entries.Count() / 2;
-		if (Entries.Count() == 1) {
+	if (BandwidthList.Count() < 16) {
+		rows = BandwidthList.Count() / 2;
+		if (BandwidthList.Count() == 1) {
 			rows = 1;
 		}
 	}
@@ -365,7 +365,7 @@ void BandwidthAccountingClass::Print()
 	}
 	if (rows > 1) {
 		for (i = 0; i < rows; i++) {
-			Print_Address(Entries.Count() - i - 1, rows + 8 + i);
+			Print_Address(BandwidthList.Count() - i - 1, rows + 8 + i);
 		}
 	}
 }
@@ -384,8 +384,8 @@ int BandwidthAccountingClass::Compare(void const *a, void const *b)
 // 0x84D180
 void BandwidthAccountingClass::Sort_Stats()
 {
-	if (Entries.Count() > 1) {
-		qsort(&Entries[0], Entries.Count(), sizeof(BandwidthStatsStruct), Compare);
+	if (BandwidthList.Count() > 1) {
+		qsort(&BandwidthList[0], BandwidthList.Count(), sizeof(BandwidthStatsStruct), Compare);
 		InCacheInvalid = true;
 		OutCacheInvalid = true;
 	}
@@ -394,9 +394,9 @@ void BandwidthAccountingClass::Sort_Stats()
 // 0x84D1C0
 void BandwidthAccountingClass::Reset_Stats()
 {
-	int size = Entries.Length();
-	((VectorClass<BandwidthStatsStruct> &)Entries).Clear();		// virtual calls in the client
-	((VectorClass<BandwidthStatsStruct> &)Entries).Resize(size);
+	int size = BandwidthList.Length();
+	((VectorClass<BandwidthStatsStruct> &)BandwidthList).Clear();		// virtual calls in the client
+	((VectorClass<BandwidthStatsStruct> &)BandwidthList).Resize(size);
 	InCacheInvalid = true;
 	OutCacheInvalid = true;
 	LastRunTime = Get_Milliseconds();
@@ -409,8 +409,8 @@ void BandwidthAccountingClass::Reset_Stats()
 // 0x84D240: the address's index; with add, a new entry when it has none (-1 without).
 int BandwidthAccountingClass::Find(unsigned int ip, unsigned short port, bool add)
 {
-	for (int i = 0; i < Entries.Count(); i++) {
-		if (ip == Entries[i].Ip && port == Entries[i].Port) {
+	for (int i = 0; i < BandwidthList.Count(); i++) {
+		if (ip == BandwidthList[i].Ip && port == BandwidthList[i].Port) {
 			return i;
 		}
 	}
@@ -431,8 +431,8 @@ int BandwidthAccountingClass::Find(unsigned int ip, unsigned short port, bool ad
 		e.PpsIn = 0;
 		e.PpsOut = 0;
 		e.Idle = 0;
-		Entries.Add(e);
-		return Entries.Count() - 1;
+		BandwidthList.Add(e);
+		return BandwidthList.Count() - 1;
 	}
 	return -1;
 }
@@ -445,19 +445,19 @@ void BandwidthAccountingClass::Record_In(unsigned int ip, unsigned short port, i
 		LastInPort = 0;
 		LastInIndex = -1;
 		InCacheInvalid = false;
-	} else if (LastInIndex != -1 && LastInIp == ip && LastInPort == port && Entries.Count() != 0) {
-		Entries[LastInIndex].BytesIn += bytes;
-		Entries[LastInIndex].ExtraIn += extra;
-		Entries[LastInIndex].Idle = 0;
-		Entries[LastInIndex].PacketsIn++;
+	} else if (LastInIndex != -1 && LastInIp == ip && LastInPort == port && BandwidthList.Count() != 0) {
+		BandwidthList[LastInIndex].BytesIn += bytes;
+		BandwidthList[LastInIndex].ExtraIn += extra;
+		BandwidthList[LastInIndex].Idle = 0;
+		BandwidthList[LastInIndex].PacketsIn++;
 		return;
 	}
 	int i = Find(ip, port, true);
 	if (i != -1) {
-		Entries[i].BytesIn += bytes;
-		Entries[i].ExtraIn += extra;
-		Entries[i].Idle = 0;
-		Entries[i].PacketsIn++;
+		BandwidthList[i].BytesIn += bytes;
+		BandwidthList[i].ExtraIn += extra;
+		BandwidthList[i].Idle = 0;
+		BandwidthList[i].PacketsIn++;
 		LastInIndex = i;
 		LastInIp = ip;
 		LastInPort = port;
@@ -472,20 +472,20 @@ void BandwidthAccountingClass::Record_Out(unsigned int ip, unsigned short port, 
 		LastOutPort = 0;
 		LastOutIndex = -1;
 		OutCacheInvalid = false;
-	} else if (LastOutIndex != -1 && LastOutIp == ip && LastOutPort == port && Entries.Count() != 0) {
-		Entries[LastOutIndex].BytesOut += bytes;
-		Entries[LastOutIndex].ExtraOut += extra;
-		Entries[LastOutIndex].Idle = 0;
-		Entries[LastOutIndex].PacketsOut++;
+	} else if (LastOutIndex != -1 && LastOutIp == ip && LastOutPort == port && BandwidthList.Count() != 0) {
+		BandwidthList[LastOutIndex].BytesOut += bytes;
+		BandwidthList[LastOutIndex].ExtraOut += extra;
+		BandwidthList[LastOutIndex].Idle = 0;
+		BandwidthList[LastOutIndex].PacketsOut++;
 		goto sizes;
 	}
 	{
 		int i = Find(ip, port, true);
 		if (i != -1) {
-			Entries[i].BytesOut += bytes;
-			Entries[i].ExtraOut += extra;
-			Entries[i].Idle = 0;
-			Entries[i].PacketsOut++;
+			BandwidthList[i].BytesOut += bytes;
+			BandwidthList[i].ExtraOut += extra;
+			BandwidthList[i].Idle = 0;
+			BandwidthList[i].PacketsOut++;
 			LastOutIndex = i;
 			LastOutIp = ip;
 			LastOutPort = port;
@@ -509,8 +509,8 @@ sizes:
 void BandwidthAccountingClass::Compute_Rates(unsigned int msec)
 {
 	if (msec != 0) {
-		for (int i = 0; i < Entries.Count(); i++) {
-			BandwidthStatsStruct &e = Entries[i];	// NAME 2 builder
+		for (int i = 0; i < BandwidthList.Count(); i++) {
+			BandwidthStatsStruct &e = BandwidthList[i];	// NAME 2 builder
 			if (e.ExtraOut != 0) {
 				e.ExtraBwOut = (unsigned int)((float)(e.ExtraOut * 8000) / (float)msec);
 			} else {
