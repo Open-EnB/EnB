@@ -12,7 +12,7 @@
 //	+0x0C	GameID (-1 when the raw constructor starts)
 //	+0x10	Channel: VirtualPacketClass::Get_Object_Channel of the game id for a packet made here, -1 for a
 //			received one (Get_Channel returns it)
-//	+0x14	SubParts, a std::vector<SubPartStruct> (0x14 bytes each: a std::string and an int)
+//	+0x14	SubParts, a std::vector<SubPart> (0x14 bytes each: a std::string and an int)
 //
 // The raw constructor adds each received part through Add (inlined there). Get returns an empty
 // part (a function-local static, 0xBF4130) for an index out of range.
@@ -48,7 +48,7 @@ SubPartsPacket::SubPartsPacket(PacketClass *raw) :
 
 void SubPartsPacket::Add_Sub_Part(const std::string &name, int value)  // NAME 5 thunk probable [name 2, value 1]
 {
-	SubPartStruct part;
+	SubPart part;  // NAME 2 builder: the part added
 	part.Name = name;
 	part.Value = value;
 	SubParts.push_back(part);
@@ -59,10 +59,10 @@ int SubPartsPacket::Get_Count()
 	return(SubParts.size());
 }
 
-const SubPartStruct &SubPartsPacket::Get(unsigned int index)
+const SubPart &SubPartsPacket::Get(unsigned int index)  // NAME 2 builder [index 2]: the client's assert 'index >= SubParts.size()' names it
 {
 	FAIL_IF(index >= SubParts.size()) {
-		static SubPartStruct empty;
+		static SubPart empty;  // NAME 2 builder: what Get returns for a bad index
 		return(empty);
 	}
 	return(SubParts[index]);
@@ -74,7 +74,7 @@ PacketClass *SubPartsPacket::Encode()
 	raw->Add_Data(GameID);
 	int count = SubParts.size();
 	raw->Add_Data(count);
-	for (std::vector<SubPartStruct>::iterator it = SubParts.begin(); it != SubParts.end(); ++it) {
+	for (std::vector<SubPart>::iterator it = SubParts.begin(); it != SubParts.end(); ++it) {  // NAME 2 builder: the part visited
 		raw->Add_String(it->Name.c_str());
 		raw->Add_Data(it->Value);
 	}
@@ -84,7 +84,7 @@ PacketClass *SubPartsPacket::Encode()
 int SubPartsPacket::Get_Data_Size()
 {
 	int size = sizeof(GameID) + sizeof(int);
-	for (std::vector<SubPartStruct>::iterator it = SubParts.begin(); it != SubParts.end(); ++it) {
+	for (std::vector<SubPart>::iterator it = SubParts.begin(); it != SubParts.end(); ++it) {  // NAME 2 builder: the part visited
 		size += sizeof(it->Value) + PacketClass::Get_Size(it->Name.c_str());
 	}
 	return(size);

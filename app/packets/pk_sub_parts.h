@@ -21,9 +21,9 @@
 #include <vector>
 
 // One sub part: a name and a value (0x14 bytes)
-struct SubPartStruct  // NAME 2: what it holds (the assert's 'SubParts')
+struct SubPart  // NAME 2 builder: what it holds (the assert's 'SubParts'); was SubPartStruct, which the thunk order refutes (ctor 0x4131DD and Get 0x404737 both off); order-fit (bssorder): empty's key 348 before its guard's 708 as the client; 28 names tried, 11 fit
 {
-	SubPartStruct() {}
+	SubPart() {}  // NAME 2 builder: the constructor
 
 	std::string Name;	// +0x00 (sent as a string)  // NAME 2: what it holds
 	int Value;			// +0x10 (network order)  // NAME 3 agree qwen+sonnet: what it holds
@@ -43,11 +43,11 @@ public:
 
 	void Add_Sub_Part(const std::string &name, int value);	// 0x875910  // NAME 5 thunk probable [name 2, value 1] ; was Add
 	int Get_Count();	// 0x875A40  // NAME 2: what it returns
-	const SubPartStruct &Get(unsigned int index);	// 0x875A80 (an empty one out of range)  // NAME 2: what it returns
+	const SubPart &Get(unsigned int index);	// 0x875A80 (an empty one out of range)  // NAME 2 builder [index 2]: what it returns
 
 	int GameID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Channel;	// +0x10 (VirtualPacketClass::Get_Object_Channel of the game id; -1 when received)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
-	std::vector<SubPartStruct> SubParts;	// +0x14  // NAME 5: the client's assert 'index >= SubParts.size()'
+	std::vector<SubPart> SubParts;	// +0x14  // NAME 5: the client's assert 'index >= SubParts.size()'
 };
 
 #endif
