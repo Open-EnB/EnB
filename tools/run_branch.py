@@ -155,6 +155,8 @@ def split_units(ix, text, split):
     if not split:
         return [ix.resolve(text)[0]]
     unit, funcs = ix.resolve(text, cap=None)
+    if C.is_device(unit):       # a device unit is claimed whole: its functions are the register's, not a window's
+        return [ix.resolve(text)[0]]
     path = unit.split(' ')[0] if '.' in unit.split(' ')[0] else ''
     chunks = [funcs[i:i + C.CAP] for i in range(0, len(funcs), C.CAP)]
     units = []

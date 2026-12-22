@@ -38,8 +38,8 @@
 // (the signal map: unknown_signalbase.h's SignalMap, its Add / Remove)
 SignalMap &InterfaceMemberClass::Get_Signal_Map()	// 0x540A20: the interfaces' own signal map, the function-local static 0xBE5AF0 (ui_chat_panel.cpp, ui_chat_window.cpp, ui_option_font.cpp)
 {
-	static SignalMap _map;
-	return(_map);
+	static SignalMap signal_map;  // NAME 2 builder; was _map: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak)
+	return(signal_map);
 }
 
 

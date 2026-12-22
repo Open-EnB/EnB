@@ -2,7 +2,7 @@
 #include "..\kv_encoder.h"	// delta.h and KVEncoderClass
 #include "lookup.h"
 #include "..\g_assert.h"
-int DeltaUnknownGlobal = DeltaTypeCounter++; int DeltaContainer::UnknownGlobal = DeltaTypeCounter++;
+int DeltaItemID = DeltaTypeCounter++; int DeltaContainer::TypeID = DeltaTypeCounter++;  // NAME 2 builder [DeltaItemID 2, TypeID 2]; was DeltaUnknownGlobal, UnknownGlobal: type numbers (delta.h)
 DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 	Name(name),
 	FullName(name),
@@ -12,7 +12,7 @@ DeltaItem::DeltaItem(const char *name) :  // NAME 2 builder [name 2]
 	Unknown7C(0),
 	EncoderMask(0x3FF)
 {
-	Unknown04 = DeltaUnknownGlobal;
+	Unknown04 = DeltaItemID;
 }
 
 
@@ -270,8 +270,8 @@ void DeltaContainer::Add_Child(DeltaItem *child)  // NAME 2 builder [child]
 **	(D40; `Items.capacity();` or a dead `if` on size() do the same, `end()`/`begin()` don't).
 **
 **	The per-class globals are numbered at start-up from the counter DeltaTypeCounter (0xBE3B44): the
-**	client's CRT table lists this object's initialisers 0x4A4CE0 (DeltaUnknownGlobal 0xBE3A78) and 0x4A4D10
-**	(DeltaContainer::UnknownGlobal 0xBE3A74), `mov eax,[0xBE3B44]; mov [g],eax; inc eax; mov [0xBE3B44],eax`,
+**	client's CRT table lists this object's initialisers 0x4A4CE0 (DeltaItemID 0xBE3A78) and 0x4A4D10
+**	(DeltaContainer::TypeID 0xBE3A74), `mov eax,[0xBE3B44]; mov [g],eax; inc eax; mov [0xBE3B44],eax`,
 **	after the header's _PermStringInit pair and before the constructor 0x4A4D40. delta_money.cpp (0x4A7050),
 **	delta_string.cpp (0x4A78C0) and delta_time.cpp (0x4A8120) number theirs the same way. The template
 **	classes' globals (DeltaTemplate<T>, DeltaArray<T>, DeltaItemVector<T>) are numbered the same

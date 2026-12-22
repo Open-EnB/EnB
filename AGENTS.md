@@ -50,6 +50,13 @@ Agents from different contributors must not rebuild the same functions at once. 
    and the claim expires. Time spent waiting for the maintainer (verification, review) does not
    count. `/renew` (twice, 8 hours each, before a PR) and `/release` work as comments on the issue.
 
+Replacing budget devices (CONTRIBUTING.md, "Where the work is now": the work that pays most at this
+stage) is claimed by a device unit, whose functions are exact already: `device 0xADDR` (the function
+a row of `docs/data/budget-devices.md` names), `device 0xSTART-0xEND`, or `device app/client/FILE.cpp`
+(every register function of that source file). A register row with no address of its own (an inline helper) is claimed through the functions it holds (its `marked.holds`): `device 0xADDR` of any of them, or its file (#737). `resolve` and the bot's answer name any address of a
+unit that `docs/data/pad-held.json` lists: leave those for the final pass, tuning declarations to
+reach them does not hold.
+
 A claim says which functions you rebuild, not which files you may touch: others may edit the
 same file for renames or header changes, and you rebase. Work outside your claim that runs into
 someone else's: stop and leave it to them.

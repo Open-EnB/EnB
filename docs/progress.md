@@ -4,6 +4,137 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-16 (14:30 PST, day; coordinator session on run/2026-12-16, from origin/master ee1ea3866, the user at hand, standing by for the deterministic test bed thread): the test bed's client-exact findings worked (LOGIN byte 128, GLOBAL_CREATE_CHARACTER's tail, play1's texture offsets and LOD split), the behaviour audits brought up to date (one real row fixed, B-43), and on the user's word every object's .bss toward the client's; bssorder accuracy about 140 -> 175 of 216 objects (app 54 -> 97 of 136); 0 lost outright
+
+- **The garbage bytes (EnB-TestBench test-server.md section 9):** neither is a missing zero: retail sends bytes it never wrote in both places. LOGIN byte 128 is `LoginPacketClass::Name`'s unwritten tail holding a stale stack copy of udpconn's message buffer pointer (UDPConnectionClass::Send pushes it at 0x82D5E4): client 0xBE96B8, exact image 0xBE9660 at the start, 0xBE9688 now; a .bss layout difference, worked below and still open (section 4 B / F). GLOBAL_CREATE_CHARACTER is 539 bytes allocated, 512 written: the last 27 are heap leftovers in both clients (retail's 512-527 nonzero and stable); 528-538 zero in every retail run, garbage in 1 of 3 of ours: low priority. The test bed masks the clients' own leftovers by field (TestBench pktmask.py, PR #5) and keeps these two as differences.
+- **.bss (lane B), on the user's word for every object:** udpbss (udpconn.obj in the client's order: Lock, MessageBuffer, $S40, TheCordMgr, Mgr, Task), bssdrift, bssdrift2, bsslib, bssapp; 0 lost outright in every landing. Levers measured: explicit zero initialisers keep definition order after the hash-ordered group (D329); VC6's `$S` counter spends 1 per static data member declared in any class, 3 / 5 per dynamic initialiser, 1 per guard (bsslib dropped Renegade's WW3D::Min/MaxStaticSortLevel, which Zero Hour's ww3d.h lacks: five guard objects placed); struct-typed variables get 8-aligned sections; library members get no S/5 padding. bssorder.py keys function / template statics by full symbol and places static-only library objects. wlib's unknown_8b3e70.cpp split into a CRC-64 object unknown_8b4020.cpp (the client's two padding slots; 3 D66 moves 0x8B4020, 0x8B40A0, 0x8B41C0). hdrmembers: the client's initializer table agrees with ours in every app object (no missing initialiser), no header member has evidence; the rest is parked (section 4 B).
+- **Behaviour audits (audit builder):** behaudit all over app and, for the first time, the libraries, args with /FAs, tables, relocaudit, callgraph.py, uncalled.py: one real row, fixed (B-43: wwlib JPEGWriterClass::Write 0x9E3870 used _TheWritingFileFactory where the client reads _TheFileFactory 0xBC77DC; not exercised), 69 codegen rows into behaudit_known.tsv; test_behaudit's stale fixtures fixed. Rule D328.
+- **play1 (test bed):** the texture-scroll offsets in play1_p52 (uvscroll: every mapper matches retail; LinearOffset accumulates per Apply), from an LOD split at 3345 (lodpick: all 26,194 named functions and every reached constant equal by value; EA retail equals Net-7 retail), from six empty particle buffers ours drops at 3276 (lodhook's Optimize_LODs trace), from WWAudio's delayed-release thread waking on a real-time WaitForSingleObject (partlife with Frida: retail drops them too when its pass falls there): the test bed's, not the client's; TestBench builder wwrelease puts that thread on the virtual clock.
+- **The real client bug behind play1 (emitcount, 301cf16d9):** with the release thread held to the frame (TestBench #14) one particle batch still cost +69 in ours: CameraClass's FOV getters had their names swapped (0x945970 reads ViewPlane Max.X - Min.X, Get_Horizontal_FOV, EA's first; 0x945990 Max.Y - Min.Y), so 9 app calls in 5 places got the other angle and DebrisFieldClass's MinDist came from 73.7 instead of 90 degrees (frame 976). Fixed; play1 frames 3340-4440 now equal retail in every draw, offset and LOD call (drawtrace / lodtrace diff empty); the x87 control word is 0x27F in both. ww3d2 + app 0 gained / 0 lost, image +4.
+- **The test bed's rerun after the fix (TestBench main 4e54e1b, `--det --testserver replay`, client-exact 9b102ff9 at 65dfe63d1):** the default set retail / retail 26 / 26 SAME, ours / retail 23 / 26; the three DIFFs (play1, play1_windows, play6) are LOGIN byte 128 alone, every shot, draw log and audio item equal. The one client-exact difference left on the default set is that .bss pointer (section 4 B).
+- **Calls** (D246): D328, D329; the three udpbss / bssdrift2 / bssapp landings kept though the LOGIN pointer moved away (cancelling errors); permstr's `= 0` kept although it was on the parked list (the whole object matches); no placeholder header members (hdrmembers); main.obj / main.cpp left for the stage-1 branch; the main tree's libraries rebuilt after bsslib's ww3d2 rename broke bssapp's link check (a trap now).
+- **After the PR (evening):** PR #693 merged 23:24 UTC with the maintainer's `/accept-d66`; it closes #639, a contributor's report of the same FOV getter swap filed 2026-12-15, which nobody checked before the trace (thanked on the issue): look at open `client-exact` / `behaviour` issues before chasing a runtime difference. The test bed's bug ledger moved to GitHub issues in Open-EnB/EnB (labels `behaviour`, `client-exact`, `faithful`, `needs-case`; LOGIN byte 128 is #703, B-43 #702): cite them in commits and PRs. #703 also holds `Vector3Randomizer::Randomizer` (client 0xC40B10, exact image 0xC40840): the same .bss tail, whose 0x2E0 shortfall (.data virtual size 0xD6C34 against 0xD6F14) is unreferenced globals not yet placed. #705 (GLOBAL_CREATE_CHARACTER 528-538) closed: retail's own varying padding (5 of 10 retail runs nonzero), masked for every client. Builder worktrees removed.
+- **For the user:** nothing open from this session; Frida 17 and cdb are installed for runtime questions (TestBench README, Debuggers).
+
+### 2026-12-16 (06:15 PST, overnight; coordinator run in EnB-TestBench on det/lockstep, not pushed, the user away): the deterministic test bed (test-plan section 11): a virtual clock in the client, input and shots by frame, and a test server of our own on the same clock; retail against retail equal on the login and character screens, the default set 1 / 26 -> 11 / 26 SAME (ours against retail 22 / 26); no reconstruction change
+
+- **Why:** retail measured against retail failed (the 2026-12-14 control 1 / 26 SAME): the shots differed in what the
+  harness does not control (the clock: the planet in draw 7, the bars' sparkle; antreplay's real-time pace; the
+  capture's frame pacing; random picks), not in noise a tolerance can learn. The plan removes the variation instead
+  (EnB-TestBench `docs/test-plan.md` section 11, the plan of record, with the table of where client.exe reads time,
+  randomness and threads).
+- **The user's decisions (D327):** a test server of our own in EnB-TestBench replaces the local Net-7 server and
+  antprox for the tests; the C# antreplay is not kept. Net-7 came under git (`C:\EnBDevelopment\Net7`, local only:
+  tag `svn-r2935` = SVN trunk r2935 as checked out, then the local changes as one commit; Net7Proxy is its own repo).
+- **Built (EnB-TestBench `det/lockstep`, 0d621bf + the status commit; eleven builders, Opus / Sonnet / agy Gemini):**
+  the clock layer `detclock.c` in the d3d8 proxy (census, virtual clock with a fixed epoch, the texture loader's
+  barrier, Get_Milliseconds' origin rebased, lock-spin waits kept out of the clock, TZ=UTC0, the key seed's inputs
+  fixed; `docs/determinism-census.md`), input and shots at scheduled frames, Miles' position answers on the virtual
+  clock, pristine instance files per session, the exact checker (`baseline.py verify --exact`, `compare-runs`),
+  `e2e.py --det` / `detrun.py`, and the test server (`tools/testserver/`, C++ on EnB-Next as a submodule; login,
+  character select and create, master and sector over EA-UDP, recorded playback with handoffs, the client pointed at
+  it by its ini reads served in-process, the network gate; `docs/test-server.md`). The whole default set passes on it,
+  retail and ours, with no antprox.
+- **Measured (exact):** the movie and login page equal retail / retail and ours / retail; ts_charselect and
+  ts_charcreate equal in every shot, draw log, pixel and server message (key exchanges included), retail three times,
+  ours three times, ours against retail; ts_account equal within one path of the slot click (runs split 5 / 9);
+  the default set on the test server under the gate: retail / retail 11 / 26 SAME (one UI sound a frame late in one
+  run shifts the rest of its session), ours / retail 22 / 26.
+- **Found for the reconstruction:** ours sends a different LOGIN byte 128 and, in one run of three, garbage in
+  GLOBAL_CREATE_CHARACTER 528-538 where retail sends zeros (section 4 F).
+- **Calls** (coordinator, D246): builders on TestBench worktrees under a host-wide client lock
+  (`.work/coord/clientlock.py`), one game client on the screen at a time; the gate syncs at the client's first network
+  read after the clock moves, not at Present (the sector load presents nothing); the server's time stamps are the
+  shared virtual clock + K; a SAME over nothing compared is refused.
+- **For the user:** `det/lockstep` is local (TestBench), ready for review; push and PR when you have looked (it sits on
+  `d326-exact-is-ours`, not yet in TestBench main). The Net7 repository has no remote. test-plan section 11's status
+  lists what is open (the 1-frame jitter, play1's flight under the virtual clock, the client's garbage bytes).
+
+### 2026-12-15 (night; interactive coordinator session on harness/d326-exact-is-ours, PR #663, the user at hand): client-exact links its two stages by itself (#670); the hand-kept stage-1 tree retired
+
+- **Done:** #670 (e2773131b, builder S1AUTO, Opus medium, ~193k tokens): `build.py link --program client-exact` makes
+  the two-stage exact image with no hand-kept tree. The stand-in list is build/2004-02-05's own changes since its merge
+  base, read by `git cat-file`. Stage 1 is `.work/s1dir` (our tree with the stand-ins in place, libdefs.py's /YX
+  change as a patch; the same path length as the old `.work\wt\S1`, D311). Only the stand-ins compile there. An edit to
+  a stand-in stops the link (`--allow-stale` for diagnosis). `--stage1 TREE` stays as an override; `--one-link` is
+  D326's link check; imageloop.py uses the automatic path. #663 (c0d425c10) points checker.md and builders.md at the
+  plain command. `.work/wt/S1`, branch wt/S1 and `.work/coord/s1_sync*.sh` are gone; their stand-ins were equal to
+  origin/build/2004-02-05's. A stand-in change is now a commit on build/2004-02-05 (measure it first with `--stage1 TREE`).
+- **Verified:** at 949324b8f the old way (the branch merged into a scratch tree, `--stage1`) and the new way give images
+  that differ only in the three link time stamps (6 bytes): masked 8,284,161 of 8,641,881 (95.86 %) both. The stand-in
+  objects equal the old tree's except for the COFF time stamp. A second link compiles nothing (7 s). test_stage1.py:
+  7 pass. **Not run:** the new path on a pool VM (host VC6 only, ENB_VC6_LOCAL=1).
+- **The user's decisions:** build/2004-02-05 stays the stand-ins' home (D314 unchanged); a fixed stage-1 path rather
+  than a worktree per build; no CI job that rebases the branch when master moves (the stale stand-in stop gives the
+  same signal at build time).
+- **Calls** (coordinator, D246): libdefs.py's branch change is applied as a patch and counts as stale when it no
+  longer applies; any header change recompiles all five stand-ins (about 10 s) rather than tracking each one's includes.
+- **Next:** #663 waits for review and merge (instructions now use the plain command); one `client-exact` link on a
+  pool VM when convenient.
+
+### 2026-12-15 (evening; interactive session on harness/2026-12-15, the user at hand): the harness moved to EnB-TestBench (D325), the comparison's self-match fixed there; the retail control diagnosed
+
+- **D325:** EnB-TestBench owns the harness. EnB keeps `tools/tests/` (its own test programs' runners, with their
+  README split from the old harness README) and the wrapper `tools/tests/testbench.py`; `tools/harness/`, the four
+  harness tests in `tools/` and `docs/test-plan.md` left the tree (TestBench branch `enb-harness-move`: `enb_root` in
+  machine.py, run manifests record `enb` and `testbench`; sb_jobs_fixed.scn).
+- **The comparison:** `baseline.py verify --run` left a stored run among the runs it was compared with and in the
+  noise it was measured against (every stored run read 26 / 26 SAME). EnB-Next's calibration patch (leave the run
+  out, its noise over the others) landed in TestBench: each stored run against the other four reads 19-21 / 26, 102 /
+  130 in all, the ceiling of the present compare. The retail control's 1 / 26 is pacing (60 fps login against the
+  store's uncapped runs, shots 1-19 s late) and clock-driven draws (draw 7), not the fix.
+- **Live sets:** 0 SAME on the control and on ours: random foley / ambient samples, clock-driven draws (login_typed,
+  draw 7, idle poses) that `shot_mask` (pixels only) does not reach, and runs that never finish (sb_manufacture_make on
+  ours: the walk stopped 1.5 units short facing -129 degrees and the fixed-pixel terminal click missed). Net-7
+  (another session): `/testjobs`, `/testmanu`, B-01's landing camera (sp_land_cam7 PASS on ours and retail).
+- **Calls** (D246): EnB-only runners in `tools/tests/` (not beside each program); TestBench's README split by section
+  (the shared quirks there); the proxies still build through the EnB tree's tools/vc6.
+
+### 2026-12-14 (17:30 PST, day; interactive coordinator session on harness/2026-12-14, the user at hand): section 4 F worked through (the harness items), the test plan reviewed and the retail baselines captured again through antprox-rs after P-AP1 / P-AP2's answers (D322); no reconstruction change (#631 merged in: _play3's tint 6 / 15 -> 1 / 16)
+
+- **Landed** (31 commits; builders on the main tree, Opus; one Sonnet runner): D322 (antprox-rs places every build's inputs
+  from the wire, `/DUMP:`); antprox-rs as the replay proxy too (the store's tools/antprox, store commit 8f6be53, local);
+  `e2e.py --retail --exe PATH` (the two-stage exact image run as retail); `battery.py` (every stored set on one client, then
+  `baseline.py verify`); scenarios for recordings 3-6 (`play6` in the default set, now 26; `_play3`, `_play4`, `_play5`;
+  `_wip_play2`: recording 2 crashes retail too); the draws-stable event behind `wait-quiet proxy`; the gadget lookup (C7:
+  `d3d8shot_ui.c`, `uilookup.py`, `gadgetkeys.py`; 111 of 111 default-set clicks resolved on R, X and O); `expect-ink` on the
+  vendor and job lists and the space nameplate; ui_skill_info / ui_symbolchat in play1_windows, the interrupt display in
+  `_play4`; four creation scenarios (`ui_charname`: Net-7's refusals 8, 10, 11, 12 alike on R, X, O; `ui_charcreator`,
+  `ui_chardecal_swatch` / `_secret`); clienttest on the real chat_defs.obj, BASE-1091's Width= section and opcode 96's
+  time_t (106 checks); pklayout compiling again (263 sizes, 814 offsets); udpreplay `cord` (connect timeout,
+  Cancel_Connect, 5 / 5); `tools/re/peidentity.py` (IMG-04: X equal to retail, O's 92 differences listed); `dumpquads.py`.
+- **Found:** B-41 (WW3D particle quads of stale size tint `_play3`'s p120 shot; retail too) and B-42 (decal 1000 crashes
+  every client, retail included); the GDI HTML viewer, AVI capture, DirectDraw and AIL_open_3D_listener are dead in retail;
+  ui_pterm is never built (B-10 not exercisable); UI-02's code_back: X matches retail, O turns the narrator's head
+  otherwise (open); the exact image's .bss differs from retail's (KernelClass::Instance 0xBDADB8 against 0xBDADBC).
+- **Test plan:** R / X / O named per run; IMG-04, ST-03, RD-06, AUTH-01-04 added (from gaps another thread passed along
+  on the user's behalf); the second SP-06 renamed SP-13; B-32 exercised.
+- **Retail captured again** (2026-12-14 / 15, 54 runs, 3 of each stored set plus ui_charname, ui_charcreator,
+  ui_chardecal_swatch; the superseded runs moved to the store's ignored `.staging/superseded-20261214/`; the store's
+  working tree, uncommitted: the user commits). Batteries at 91115a204 + #631 (O 18c304bf8ffb, X fb07a3f7160a): default O
+  19 / 26 SAME, X 3 / 26 SAME (1-4 cell shots against a noise max of 0, matrices outside three runs' spread); every live set
+  DIFF on both. Three retail runs are too thin a floor: a `battery.py retail` control comes before any verdict.
+- **Elsewhere:** PR #638 (tools/device-claims, merged df08dd76e, recorded at another session's request): contributors
+  are steered to the device register (`docs/data/budget-devices.md`) first; declarations tuned for pad-held addresses
+  (D279) wait for one final pass, since replacing devices changes headers and moves the symbol keys (declarations the client
+  evidences are welcome any time); `tools/claims.py` takes device units (`device 0xADDR`, `device 0xSTART-0xEND`,
+  `device app/client/FILE.cpp`) and notes, not refuses, pad-held addresses in a function unit; `budgetdev.py check` lists
+  removed devices; `verify_pr.py` reports devices removed and added (never the verdict); CONTRIBUTING.md, AGENTS.md, the
+  claim form and github-plan 4.5.2 updated (D323). Not yet exercised: a real verify with the new `verify_pr.py`, the
+  claims Action answering a device claim. PR #636 (vessellaj) made 14 pad-held addresses exact by declarations and include
+  order, mostly inferred: some may flip as headers change; pad-held.json unchanged (the handoff's residue.py decides).
+- **Calls** (D246): `_play3` / `_play4` stop before the sessions retail crashes in; the account screens run with
+  /NOPATCHES in battery.py; no app/ fix for B-41 / B-42 (retail's behaviour); a shared harness repo
+  (`Open-EnB/EnB-TestBench`, the EnB-Next thread's proposal) is extracted only after this branch reaches master.
+
+### 2026-12-13 (21:30 PST, day; coordinator session on run/2026-12-13, PR #607, corrections PR #614, the user at hand; a second machine, the Mac, worked section 4 item A on names/2026-12-13): the user's P-TH1 answer (D318: a figure without the thunk table here, the names by search on the Mac) and section 4's items B, C, E and G worked in order, A on the Mac; two-stage exact image 95.54 % -> 95.82 % masked (8,256,447 -> 8,280,969), no-thunk 98.62 % -> 98.93 %, raw unequal 386,677 -> 354,395; exact functions 26,808 -> 26,829; 0 lost outright
+- **Session** Opus coordinator (T3 Code, delegate_task) on the workstation; the Mac a linked T3 environment running one Opus (high) lane coordinator for item A (names/2026-12-13, pushed by it, landed here through the Windows verify). Builders: T1 (Sonnet), IM1-IM6, E1, G1-G3 (Opus medium; IM4 high). Briefs `.work/run-2026-12-13-day/brief-im-common.md`, `brief-src-common.md`; plan log `.work/run-2026-12-13-day/plan.md` (calls C1-C37). Start: `run_branch.py cleanup` (run/2026-12-12, wt/I2B, the IM4 worktree), the unpushed afternoon commit rebased onto master's #598 / #599 / #600.
+- **Landed** T1 (imagediff's no-thunk figure without lane A, D318 (a); a silent full stage-2 link told by the link stamps; progress.py refuses such a row); G1 (budget register's open rows 40 -> 12, budgetdev's overload / goto / member-rename reads); G2 / G2B (40 placements marked; 33 files renamed into retail's object order, pkmsg* among them on the user's word that abbreviations are allowed; version.cpp, camctrl_warp, camera_controller_null); G3 (field names, DbgStepDeque as std::stack, FilterDelay a SecondsClass, stale text); E1 (Unknown_671300Class and ThrustButtonClass as objects of their own: an object's plain .rdata precedes its vtables); IM1 (.bss gap fills as D137 placements, optdlg absorbs unknown_847d20, `bssorder.py`: VC6 orders an object's .bss by identifier); IM2 (OLDNAMES searched after LIBCMT in the exact link: COMSUPP's 7 bytes; eight emission-order fixes); IM3 / IM3B (the -48 .bss root was stage 1's ui_registration placeholder lengths: LINK sizes the .data group by them; `stage1data.py plan --short`, `datatail`; order-fit .bss names); IM4 / IM4B (unique_design_id_lookup by `<strstream>`, rs_list / rs_proj_sup / harvestable include orders; `lagmodel.py reorder`'s per-move report); IM4C / IM4D (the .idata order: LINK sorts the IAT with msvcrt's unstable qsort, VC6-era msvcrt gives the client's; the exact link uses a byte-checked LINK copy importing a shim with VC6's qsort, D320: .idata all equal, +3,331); IM5 / IM6 (Matrix4 -> Matrix4x4 and Matrix3 -> Matrix3x3, Zero Hour's dated change, the thunk order and the .bss order); the Mac's 18 commits (the name state synced, 9,373 -> 10,536 slots on the order; class / template names, access fixes by friend declarations, PacketTaskInfo, PlayerVarAuxData's VectorClass, FontManager with its stage-1 branch, `statesearch.py`: LINK's hash step inverted and a meet-in-the-middle word search).
+- **Image** (`imagediff.py`, EA's client, two-stage with `build/2004-02-05` at 2083c0ed7, stage 2 incremental): masked 8,256,447 -> **8,280,969 (95.82 %)**, no-thunk 7,942,172 -> **7,967,873 (98.93 %)**; .text 6,921,495, .rdata 500,242, .data 454,494, .idata 14,553 (all), .rsrc all, .reloc 378,989. Lanes (imageresidue): A 273,889 -> 275,068, B 50,833 -> 41,972, C 30,746 -> 19,718, D 23,670 -> 914 (+ about 16,700 code-region bytes outside named functions). The peak was 8,284,758 before the two matrix renames (-1,815 and -535: downstream .bss and library-pull levels set by identifier counts, both explained; C35, C37). One-link exact build 22.57 %, one client build 1.37 % (D286). strwalk +0 9,093 of 9,097.
+- **Checks** at cb176ba98: clienttest 102 / 102, udpreplay alex3 as before (7 of 8 sets, unchanged since the morning), handshake 54 / 54; linkgate passes all six programs. Pad-held re-measured (D294): 33 pairs (+cordcon 0x853A30, -intrface 0x541B50).
+- **Calls** (D246; plan log C1-C37): C7 a renamed registered device is no new device; C13 OLDNAMES order; C15 optdlg merge; C24 the unused `<strstream>` include stays (the client's emission order); C26 stage 1's placeholders at their shortest length (D321); **C29: a name chosen to fit an order oracle must describe what it names; pure fillers are D318 (d), refused (D319)**; **C30: the exact link's LINK copy and qsort shim (D320)**; C34 / C36 the matrix renames; C35 / C37 they land though masked fell; C31 friend declarations for access-blocked names; C33 PlayerVarAuxData. Refused: pkctype / pklngnpc-style names backed only by a window; the -48 fill variables as anything but placeholders.
+- **For the user:** (1) PR #614 (corrections, D268) before PR #607; `/accept-d66` on #607 for the file renames' moves (G2 240, G2B 261 + 10, E1 17, IM1 3) and their shared holders; (2) the Mac's combination search runs in the background there (59 classes, depth 3; its log in the Mac's private folder); a later Mac session lands only names the thunk order confirms; (3) unlanded branches kept: AX-parked, EX-parked, IN-server (parked), S1 (`build/2004-02-05`), and the stage-1 branches already merged into it (E1-stage1, G2B-stage1, IM1-stage1, IM3B-stage1: removable).
+
 ### 2026-12-13 (afternoon; interactive session on run/2026-12-13, the user at hand): the night's two outside inputs answered (Bink's import library from the game's DLL, D317; COMSUPP needs none) and section 4 rewritten around completion: the exact image's residue measured by lane (`tools/re/imageresidue.py`); two-stage masked 8,248,901 -> 8,248,908 (+7, the Bink hints); no source change
 - **Bink (P-IM13-2, D317):** a 2006 Bink 1.8r SDK the user found does not fit (7 of the 9 hints further off; its DLL lacks BinkSetVolume). `tools/vc6/mkbinkw32.py` makes binkw32.lib from the game's binkw32.dll (82 exports) as mkmss32.py does Miles, then `lib /convert`: all 9 hints are retail's (15 17 20 33 34 35 49 52 53). The short import format first cost 267 header bytes (its members carry no @comp.id: Rich prodid 1 +9, prodid 4 -9, e_lfanew 0x138); the long format keeps retail's Rich counts. build.py (`need`), dsp.py, msdev.py, build_client.py and callcount.py take build/binkw32/binkw32.lib; copied into the S1 and verifier worktrees' build/.
 - **COMSUPP (P-IM13-1, closed in D317):** VC6 RTM's COMSUPP.LIB (1998-06-17) has build-8168 members and a 0x4A9-byte `_com_invoke_helper` (retail 0x4E5, SP4's); retail's Rich header counts exactly 3 objects of 12.00.8798, SP4's COMSUPP.LIB's three: retail linked our library. The 7 int3 bytes before 0xA401F0 have another cause (section 4 C).
@@ -708,7 +839,7 @@ Newest first within each section. Dates are when the entry was written.
 
 - **Session** Fable 5.2 with the user, 2026-11-24 evening to 02:00; Opus and Sonnet builders did the tool work and the captures. The night run (session 0) took the main checkout at 22:30 and kept this session's uncommitted work as 45aea77ad on `tools/2026-11-24`; the work went on in the worktree `.work/wt/TP` (plain `git worktree add`, no junctions). Nothing of `tools/2026-11-24` is pushed.
 - **Decided by the user:** the store is the private repository `Open-EnB/baselines`, not encrypted; replay captures, record tracks and database snapshots go in it; all three runs' frames are kept; tools, scenarios and the plan stay in the public tree; tools and store usable on any device from the start. antprox is ported to Rust (AntaresProxy-Rust): the harness's live proxy is the Rust build 1.2, changes to antprox go there; replay runs use the C# antprox 1.1.0 with antreplay 1.1.0 until the Rust proxy replays. No duplicated accounts or baselines (2026-11-25): supporting accounts only later, for player groups, formation flying and the proxy's authoritative-positioning case, the baseline always from the admin account.
-- **The plan:** [test-plan.md](test-plan.md) draft 5: two repositories, logs cross devices and frames stay per capture environment, §7's order with its status cells, §10's decisions. No retail baseline of the default set, `_play7-10` or sp_* existed on this machine before tonight (checked).
+- **The plan:** [test-plan.md](https://github.com/Open-EnB/EnB-TestBench/blob/main/docs/test-plan.md) draft 5: two repositories, logs cross devices and frames stay per capture environment, §7's order with its status cells, §10's decisions. No retail baseline of the default set, `_play7-10` or sp_* existed on this machine before tonight (checked).
 - **Per-machine config:** `tools/harness/machine.py` (environment, then `ENB_MACHINE` / `~/.enb/machine.json`, then defaults beside the main checkout; `machine.example.json`). `clientrun.py` and `e2e.py` hold no paths. Keys: the POC folders, the install, `antprox` (Rust, live), `antprox_replay` / `antreplay` (C#, temporary), the Net-7 folder and control port, the store, captures, recordings.
 - **`tools/harness/baseline.py`** `capture|verify|list|inputs|tools`: runs under `runs/<client>/<env>/<scenario or set>/<UTC run>/` with `manifest.json` (file hashes, client, data, settings, GPU, driver, OS, proxies, scenario commit, the server's restore mode) and `noise.json` (16 x 16 cell differences per shot between runs, packet and verdict stability, draw-log identity, per-draw matrix spread, audio stability). `capture --set SET NAMES` is one e2e session a run; `SESSION_OWN` scenarios (sb_emote_dock, sb_manufacture_make) run alone; `--restart` (default for sp_*) restarts Net7.exe with the database state. `verify` needs neither retail nor Windows; `verify --run` on our exe refuses a stale build (`STALE BUILD`, `--allow-stale`). `inputs` and `tools` fetch the run inputs and the proxy binaries from the store.
 - **C3, draw and camera log per shot:** d3d8shot writes `shot_NAME_<frame>.json` (`D3D8SHOT_DRAWLOG`): every draw with its matrices, textures named by their creation parameters and an FNV-1a 64 of level 0. Matrix tolerance is the stored spread x 1.5 + 1e-4.
@@ -728,7 +859,7 @@ Newest first within each section. Dates are when the entry was written.
 - **Decided by the user (D284):** unattended from tonight 22:30 to Saturday 08:30; the week's allowance spent to 100 % by Friday 06:30, the user's reset about 07:00, then 100 % again by Tuesday 2026-12-01 11:59; Opus only while partial or functional work is open, then on parked work Opus max, agy Neon, Fable high in that order; D261's merging renewed to Saturday 12:00; first priority the behaviour order of 2026-11-24; the baseline store a private repository of its own (no encryption while private); the local Net-7 database may be snapshotted and restored around UI-01 / UI-02; recording 10 holds a stargate jump, a planet landing and a takeoff, and no scripted movie shipped live.
 - **The whole-image diff:** `python tools/re/imagediff.py` compares the linked client with retail: every header field, each section byte for byte at the same RVA, the differing ranges with who holds them in each image, and a layout table pairing symbols.json's names with our map's (in place, runs of one displacement, steps in the client's order); summary on stdout, the rest in `.work/imagediff/` (summary.json, ranges.tsv, layout.tsv, headers.tsv). The one client build: **119,039 of 8,642,625 bytes in place (1.38 %)**, 4.83 MB against 8.64 MB, three sections against six, no name in place. `build.py link` gained `--tag T --link-flag=-opt` for trial links that leave the one client build alone (write `-` for `/` in Git Bash).
 - **What the image shows:** retail is an incremental `/debug` link (the thunk table, `.idata` / `.rsrc` / `.reloc`, a 65-byte NB10 record after the last section naming main.pdb). A trial link `/debug /incremental:yes /fixed:no` gives 7.86 MB, five of the six sections (no `.rsrc`), 19,572 names paired (9,387 before: the `j_` thunks appear), 2.64 % in place. Retail's NB10 says age 2 with signature 0x4021A831 (2004-02-05), the debug directory entry carries the same stamp, and the file header's stamp is 0x4057AE00 (2004-03-17 00:28 UTC); our clean incremental link says age 1. So retail's PDB is older than its image: whether the layout is a full link's or was updated by later incremental links is the image builder's first question (week plan §2 D). Either way the code bytes come from the final sources only: no older source state is needed, the cost is in reproducing placement. binary.md gives the PE stamp as 0x40575E00: the header reads 0x4057AE00 (to correct when the image builder edits binary.md).
-- **The test plan:** [test-plan.md](test-plan.md) is the tracked working copy of the published page (draft 4): five layers of evidence (bytes, static audits, trace programs, replay, live), build-identity cases IMG-01..03, the bug ledger (B-01..B-06: run 2026-11-24's six behaviour fixes, all "fixed, not exercised" with the case that will reach each), this week's order and status (§7), the freeze criteria (§9), the user's three answers (§10). Page generator scripts: `.work/testplan/edit4.py`, `html2md.py`.
+- **The test plan:** [test-plan.md](https://github.com/Open-EnB/EnB-TestBench/blob/main/docs/test-plan.md) is the tracked working copy of the published page (draft 4): five layers of evidence (bytes, static audits, trace programs, replay, live), build-identity cases IMG-01..03, the bug ledger (B-01..B-06: run 2026-11-24's six behaviour fixes, all "fixed, not exercised" with the case that will reach each), this week's order and status (§7), the freeze criteria (§9), the user's three answers (§10). Page generator scripts: `.work/testplan/edit4.py`, `html2md.py`.
 - **The week's plan:** [week-plan-2026-11-24.md](archive/week-plan-2026-11-24.md): sessions 0-6 (tonight 22:30 to Saturday 08:30), floors 24 / 42 / 60 / 78 / 99 then 13 / 29 of the second allowance (1.55 points an hour for the first: nine to ten Opus builders, those beyond memory's seven without VMs), kinds A (behaviour) to D (the image builder), a tools branch so run PRs can pass by themselves, the reset check of session 5. The old plan is [archive/week-plan-2026-11-17.md](archive/week-plan-2026-11-17.md). Launcher and tasks, untracked: `.work/week-2026-11-24/launcher/`.
 - **Calls (D246):** imagediff counts a byte only at the same RVA and masks nothing (the time stamp and checksum count until set); ranges closer than 16 equal bytes read as one; a static name that occurs twice in our map pairs with nothing; the image builder runs trial links only this week (the user asked what reproducing the link implies before giving it more).
 - **Verified vs not:** imagediff ran on the one client build of 2026-11-21 and on the trial link; `python -m unittest` over tools/ as in the commit; the scheduled tasks registered and listed. Not run: a fresh link of today's HEAD (the figures are the 2026-11-21 build's), any session of the plan. Meter 9 % at 17:20.
@@ -844,6 +975,17 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D316 | 2026-12-12 | coordinator (D246, run C7): **ww3d2 compiles with /Z7.** The client keeps aabtree's unread `sign[2]` at 0xB14328, which VC6 keeps only with debug info; Zero Hour's and Renegade's ww3d2.dsp build /Zi (a shared pdb fails parallel cl, so /Z7). A project option, as wwshade's /YX. |
 | D317 | 2026-12-13 | The user (P-IM13-2): **the client links an import library made from the game's own binkw32.dll**, not the SDK's: `tools/vc6/mkbinkw32.py` (as mkmss32.py: a stub DLL's import library, converted to the long format). The SDK's binkw32.lib was made from a DLL without `_BinkDX8SurfaceType@4`, so 7 of the 9 hints were one low; the game's DLL (8a7afe9b, 82 exports) gives all 9 of retail's, and the long format keeps the Rich header's LIB 8447 count (96). Two-stage image +7 masked bytes (8,248,901 -> 8,248,908). Bink 1.8r (a 2006 SDK the user found) does not fit. P-IM13-1 closed with it: retail's Rich header counts 3 objects of compiler 12.00.8798, exactly SP4's COMSUPP.LIB members (VC6 RTM's are 8168, and their `_com_invoke_helper` is 0x4A9 bytes against retail's 0x4E5), so retail linked the library we use; the 7 bytes of int3 before `_com_issue_error` 0xA401F0 have another cause (section 4) | the hints are the DLL's export-table indexes; the Rich header names the compiler build of every linked object |
 | D318 | 2026-12-13 | The user (P-TH1, the thunk table): **(a) and (c)**. (a) `imagediff.py` reports a second masked figure without the thunk table and the references into it (a measure, no code change), and the Windows lane works the rest of section 4 (B, C, E, G; D is the contributors' unless it blocks); (c) the real names by search is the main line for lane A, worked on the Mac (more memory and cores for `combosearch.py` at scale) through section 4 item A until only the combination search is left. (b) (a count pad) and (d) (hash-matched placeholder names) are not taken | lane A is 71 % of the unequal bytes and moves only with the client's names |
+| D319 | 2026-12-13 | coordinator (D246, C29): **a name chosen because it fits an order oracle** (the thunk order, `bssorder.py`'s .bss order) **must describe what it names**; it lands at NAME 2 with "order-fit" in its tag. A pure filler that only hashes or sorts into place is D318's option (d), which the user did not take: refused, and the object keeps its placeholder even where that costs the order | D318 |
+| D320 | 2026-12-13 | coordinator (D246, C30): **the exact link (`build.py link --program client-exact`, both stages) runs a private byte-checked copy of LINK.EXE whose MSVCRT.dll import reads ENBCRT.dll**, a shim with VC6-era msvcrt's middle-pivot qsort that forwards everything else (`tools/vc6/mkenbcrt.py`, `enbcrt.c`). LINK sorts the IAT with msvcrt's unstable qsort, so the linking machine's msvcrt set retail's order; the VC6 media's msvcrt reproduces all 17 DLLs. The one client build, verify, the harness and the VMs keep the installed LINK (D286) | the client's .idata; LINK.EXE 0x40F580 |
+| D321 | 2026-12-13 | coordinator (D246, C26): **stage 1's stand-ins are regenerated with `stage1data.py plan --short 40`**: LINK sizes the .data group by its line objects' contributions, so the ui_registration placeholders' lengths (not only their slots) set where .bss starts; `datatail` checks the predicted tail (binary.md §5.15) | retail's .bss start 0xBDA908 |
+| D322 | 2026-12-14 | the user (P-AP1, P-AP2): **antprox places every client's inputs from the wire alone, retail's and ours alike (AntaresProxy-Rust RS25: no read of the client's memory on any build), and dumps chosen opcodes' payloads with the hidden `/DUMP:<hex>,<hex>` (RS27, both directions, verbose or not)**. Live retail-against-ours position comparisons need no diagnostic proxy; `tools/harness/antprox_frames_patch.py` is retired | B-31: retail jumped 3 / 32 at a warp's start, ours 15 / 33, only because the proxy read retail's frames; the warp press's three local steps (BR-POS-031) now copied too |
+| D323 | 2026-12-14 | the user (PR #638): **a change that removes a budget device (D302) and loses no pair is kept with no pair gained**, when the replacement is the client's own form with its evidence named (a device traded for another unevidenced form does not count); `vc6-verify` scores it as `budget devices -N` | devices are open work contributors can claim (`claims.py device ...`) |
+| D324 | 2026-12-14 | the user: **replays stay the cheap, portable smoke check and the carrier of EA's own server content (the default set, about 5 minutes; `_play4` / `_play5` occasional, no handoff check); everything a server must answer is tested live on the local Net-7. No further replay-side antprox / antreplay work** (no request-gated replay, no `/DUMP:` under `/REPLAY`, no avatar mapping for recording 2, no `/spawn` in the replay); `_play7` retired with no replacement recording | the local Net-7 server and database now cover what the recordings stood in for; the replay set's unique value is EA content (other players, a group, a named ship's interrupt) and its cost and portability |
+| D325 | 2026-12-15 | the user: **the harness lives only in Open-EnB/EnB-TestBench** (public). The shared tools (e2e and its scenarios, clientrun, baseline / battery, machine.py, the d3d8shot and mss32log proxies, the checks over their logs, their tests) and the test plan left EnB; the runners of EnB's own test programs (clienttest, udpreplay, kerneltest, movietest, auxreplay, auxdata_smoke, auxspawn, convert, fetch_reference, the vidtest group) moved to `tools/tests/` and import the harness through `tools/tests/testbench.py` (ENB_TESTBENCH, else a clone beside the tree), which also runs a harness script against this tree: `python tools/tests/testbench.py e2e.py run ...`. The harness finds this tree through machine.py's `enb_root` | user |
+| D326 | 2026-12-15 | the user: **the clients under test are retail (EA or Net-7: the baselines), the two-stage exact image (`build/programs/client-exact`, EnB's deliverable: "ours"), EnB-Next's transitional build (only to prove a transition step) and its portable build.** The one-stage link (`build.py link --program client`) is no test target (EA never built the game that way): it stays the link check (unresolved symbols, linkgate). EnB-TestBench's clientrun / e2e / battery run the exact image by default, as retail is; the handoff's image figure is the exact image's (D286's one-stage figure no longer required) | user |
+| D327 | 2026-12-16 | the user: **the tests run against a test server of our own in EnB-TestBench (`tools/testserver/`, C++ sharing EnB-Next's code, single-threaded on the client's virtual clock, the client's own protocol with no proxy, scriptable per test), not against the local Net-7 server and antprox**; the C# antreplay is not kept (its playback lives in the test server); recordings are the server's conformance data and the default set's playback, driven scenarios the method. Net-7 is under git (local, `svn-r2935` first) and takes no change for the tests | only a server on the client's clock makes runs repeat exactly; a proxy and Net-7's threads and wall clock cannot be made deterministic cheaply, and Net-7 is a dead end for the long term |
+| D328 | 2026-12-16 | coordinator (D246): **the behaviour audit at each handoff covers the Westwood libraries too** (`behaudit.py all` over app and every library object, not app alone). | The 2026-12-16 audit's one real row was in wwlib (0x9E3870 JPEGWriterClass::Write's file factory, B-43); app had none. |
+| D329 | 2026-12-16 | coordinator (D246): **.bss order by definition form before names.** Plain-data statics out of the client's order are fixed by explicit zero initialisers (`= 0` / `= NULL` / `= {0}`) with definitions in the client's order, which VC6 places after the hash-ordered group in definition order; a rename is used only where that cannot apply, and an order fit by rename over 2-3 variables is tagged NAME 2 as weak. A gap the client reserves that no code reaches may be one `Unknown_<client address>` global of exactly its size, only in the object the link's slot rule pins and only if every following object's address then equals the client's; otherwise no padding. Header static members are added or dropped only on client or EA-header evidence, scored by `bssorder.py accuracy` over app and every library. | Behaviour is unchanged and no name is guessed; a reserved gap is a real definition, not padding; placeholder members fixed 2 objects and broke 9 (2026-12-16). |
 
 ## 3. Open decisions
 
@@ -851,9 +993,6 @@ Only what D246 (d) leaves to the user: a new input from outside the app tree, sa
 a branch the loss valve stopped. Anything else a builder proposes is the coordinator's to settle and record
 (D246 (e)); only the coordinator adds an item here. The old rule's twenty items were settled by run 2026-11-12's coordinator (section 4 item 1). P-IM14-1 (the one client build's link recipe) and P-EA1-1 (`ClientPOC_EA` as the POC's default) were answered by the user in PR #329 (2026-11-27): both builds stay, the exact build beside the unchanged one client build (D286, P-IM14-1's (c)); both client.exe images are retail and the Net-7-era install's stays the tools' default copy (D287).
 
-
-- **P-AP1** (AntaresProxy-Rust, the user's project): antprox's RS21 input placement reads the client's frame tick and MovementID only for a build it knows (retail); our builds get "the wire's estimate", which made ours jump at a warp's start in 15 / 33 runs against retail's 3 / 32 (B-31; placed alike by a diagnostic clone, ours 0 / 11). Proposal: give our builds RS21 placement, e.g. by reading our client.map at start (tools/harness/antprox_frames_patch.py has the nine addresses for one build). Until then live retail-against-ours comparisons that depend on the ship's position need the diagnostic build (test plan SP-06).
-- **P-AP2** (AntaresProxy-Rust): a payload-dump switch (the live antprox logs opcodes only; tools/harness/antprox_dump_patch.py patches a local clone to append the bytes of chosen opcodes).
 
 ## 4. Next steps
 
@@ -865,18 +1004,17 @@ and LIMIT REACHED: `python tools/re/attempts.py list|show` (a parked row waits f
 [workflow.md](workflow.md) §2.1.
 
 **Where completion stands** (`python tools/re/imageresidue.py --tsv FILE`, raw bytes of the two-stage exact image against
-EA's client at the same address, 2026-12-13 after the Bink library; re-measure at every handoff): **386,677 unequal bytes**
-of 8,642,625 (masked figure 8,248,908 equal, 95.45 %).
+EA's client at the same address, 2026-12-13 evening at cb176ba98; re-measure at every handoff): **354,395 unequal bytes**
+of 8,642,625 (masked figure 8,280,969 equal, 95.82 %; without lane A, D318 (a): 7,967,873 of 8,053,720, 98.93 %).
 
 | Lane | Unequal bytes | What fixes it |
 |---|---|---|
-| A. The thunk table and every reference into it (rel32 calls, vtables, EH data) | 275,013 (71 %) | the client's decorated names (item A) |
-| B. Absolute operands in code that point at data placed elsewhere, nearly all `.bss` (27,811 dwords) | 51,242 | the `.bss` layout (item B) |
-| C. Code bytes of function bodies (5,329 functions; 187 with 30+ bytes hold 29,822, most of them displaced whole by an order difference earlier in their object) | 31,765 | emission orders and the last bodies (items C, D) |
-| D. `.rdata` 3,180, `.idata` 1,210, `.reloc` 1,588, `.data` 241, the rest of `.text` (fill, tail) | ~25,000 | item E |
+| A. The thunk table and every reference into it (rel32 calls, vtables, EH data) | 275,068 (78 %) | the client's decorated names (item A) |
+| B. Absolute operands in code that point at data placed elsewhere, nearly all `.bss` | 41,972 | the `.bss` layout (item B) |
+| C. Code bytes of function bodies (4,472 functions) | 19,718 | emission orders and the last bodies (items C, D) |
+| D. `.rdata` 49, `.data` 160, `.reloc` 705, `.idata` 0; plus about 16,700 code-region bytes outside named functions (fill, tail) | ~17,600 | items C, E |
 
-Function state (`tools/progress.py --print`): 26,808 exact, 27 NOT EXACT located (29,168 bytes), 3 unplaced, 12 pad-held;
-own code 99.43 % byte-exact. **Task order:** A and B first (one cause, most bytes each), then C's largest displaced runs,
+Function state (`tools/progress.py --print`): 26,829 exact, 8 NOT EXACT located, 2 unplaced, 11 pad-held; own code 99.74 % byte-exact (with pad-held). **Task order:** A and B first (one cause, most bytes each), then C's largest displaced runs,
 then D's bodies; the user's earlier order inside D stands (field-offset NOT EXACT entries first, then the other functional
 ones, D271 applies).
 
@@ -968,15 +1106,21 @@ A. **The thunk table: names (lane A, 71 %).** The table is LINK's hash order of 
 
 B. **The `.bss` layout (lane B).** Absolute operands in code point at `.bss` objects placed elsewhere; every later operand
    waits on the first difference. Left:
-   * Globals that wait on the publics count (item A's split pointer): Mouse 0xBDAACC, cordchannel's 40 bytes at 0xBF40F0,
-     the 616 bytes at 0xBF4174 (after pkpointeffect.obj).
+   * State 2026-12-16 (7cfb93ba6): `bssorder.py` accuracy 175 of 216 objects (app 97 of 136; the libraries all but linegrp and
+     unknown_distortion, whose placeholder function names enter the keys).
+   * Guard objects with no client evidence: co and ui_refinery both fit +2 in any of seven shared headers
+     (control_keys_manager.h, soundlib.h, texture.h, permstr.h, name.h, delta.h, aux_manu.h); landdmap +2..+4;
+     unknown_4f7ef0; time_string_format, bandwidthaccounting and skillnam are not counter cases.
+   * Objects that need real function names: co_player_relationship, linegrp, unknown_distortion.
+   * sclient, gadget's head and ui_registration (renames across 9-17 entries).
+   * settings_store and main.obj (ATL `_Module` / COMDATs before their own `.bss`; main.obj and main.cpp are stand-ins on
+     build/2004-02-05, plus InException -> ExceptionInProgress there); version.obj's three unnamed variables (their order is
+     lost: a name chosen only to sort is refused, C29).
+   * Unreferenced gaps not pinned to one object: 616 bytes at 0xBF4174 among about 60 packet objects (pkeffect..pkverbrequest),
+     8 after encode, 8 after unknown_7cef30, 0x28 after cordchannel (0xBF40F0); the client's `.data` + `.bss` is 0x2E0 longer
+     than ours (unreferenced globals); three unpaired client `.bss` addresses 0xBE39F4, 0xBE8194, 0xC0BADC not traced.
+   * A two-sided shift probe tool is proposed (`.work/hdrmembers/shifts.py`, `solve.py`).
    * htmlview's four Alpha commons 0xC4153C-0xC41557 (no source form).
-   * The first nonzero level is now unknown_42f360 (-8): a 1-byte `_PermStringInit` from permstr.h would fit; no evidence.
-   * The `$S` guard-number objects (referral, unknown_474530, unknown_4f7ef0, intrface, encode, time_string_format): the
-     counter shift fits several values and no client evidence names the missing statics (the shift table is in
-     `.work/log/guardtable.log`).
-   * main.obj's ATL COMDAT order; version.obj's three unnamed variables (their order is lost: a name chosen only to
-     sort is refused, C29).
    * The Delta templates' UnknownGlobal commons (91; item A) and dx8wrapper's statics (Matrix4x4; item A).
    * The library / commons operands at about -752 wait on the app `.bss` total.
 
@@ -1061,28 +1205,43 @@ E. **Data, imports, relocations (lane D).**
      they are.
 
 F. **Behaviour and the harness** (no bytes; keeps the rebuilt client correct).
-   * The e2e harness: (a) recordings 2 to 6 (`/list`) have no scenario: one `playN.scn` each, retail first; (b) gadget
-     positions from a hand-kept table (tools/harness/e2e/gadgets.txt): a proxy-side lookup; (c) the in-world `wait-quiet
-     proxy` steps pass on their minimum when a window opens no file: a draw-count-stable event from the proxy; (d)
-     `expect-ink` for the vendor and jobs lists; (e) windows no scenario names: ui_pterm / ptmis / ptnew / ptppl,
-     ui_manu_util, ui_avatar_dialog, ui_interrupt, ui_symbolchat, ui_skill_info; (f) the target's nameplate in space in
-     play1 / play1_windows; (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
+   * The e2e harness: (b) the gadget
+     lookup (C7): `rdrag gadget` still takes the table point; drop ui_charcreate's three no-op class clicks (privateer /
+     scout / seeker have no button in the client) at the next capture; (e) ui_avatar_dialog needs
+     packet 0x90 (Net-7 answers 0x8D with a talk tree; no recording holds it); ui_pterm is never built (0x5DDCA0 has no
+     caller); (g) UI-02 (ui_account): code_back's draw log differs from retail's (test-plan.md §7).
      play1, play1_windows and world_entry vary run to run: run the default set three times at one head before calling a
-     difference a landing's effect. `_play7` is no handoff check (long idle); the user offers a recording without idle
-     periods to replace it; check whether it still shows ours-only starbase stalls over 5 s. `_play9.scn` says the client
-     sends STARBASE_AVATAR_CHANGE in sector 10701: check it in a run's log.
-   * B-01 / B-02 (test-plan.md), the camctrl_pland / camctrl_takeoff fixes, never exercised: a server that sends
-     CAMERA_CONTROL 1 at a landing (state 7), and a planet where the cockpit's warp button is live in view mode 1.
-   * Character creation not covered by `ui_charcreate`: the negative swatch, the secret decals, the server's error answers
-     to GLOBAL_CREATE_CHARACTER (LoginTask +0x1090, errors 8-13).
-   * antprox (AntaresProxy-Rust): its replay does not echo CLIENT_CHAT_REQUEST 0x00A3 (check it still holds); a
-     request-gated replay; its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's URL
-     edits: correct the label, add 82663b2f if EA's exe should be recognised).
+     difference a landing's effect. Check live whether ours stalls over 5 s at a starbase where retail does not (the
+     question `_play7`, retired by D324, carried).
+   * The deterministic test bed (EnB-TestBench `det/lockstep`, test-plan section 11 and its status): review and land
+     it; then the 1-frame jitter (a UI sound one frame late in one of two retail runs; ts_account's slot-click split),
+     play1's flight under the virtual clock (its warp target is never reached), masks by message field for the client's
+     own garbage bytes, the store captured again under `--det`, the live scenarios moved to the test server. Until then
+     the older battery notes stand: X's play1 `expect-ink`, O's sb_jobs_accept and sb_manufacture_make, sp_dock /
+     sp_land's draw counts.
+   * #703: LOGIN byte 128 is a stale stack copy of udpconn's message buffer pointer (client 0xBE96B8, the exact image
+     0xBE9688 at 7cfb93ba6), and `Vector3Randomizer::Randomizer` sits at 0xC40840 against 0xC40B10: the `.bss` layout
+     (item B), not an uninitialised field. The one client-exact difference left on the test bed's default set.
+   * B-43 (wwlib JPEGWriterClass::Write 0x9E3870 used `_TheWritingFileFactory`; the client's is `_TheFileFactory` 0xBC77DC):
+     fixed 2026-12-16, not exercised; it lives in EnB-TestBench test-plan section 5.
+   * B-01 (test-plan.md), the camctrl_pland fix, never exercised: Net-7 changed locally to send CAMERA_CONTROL 1 at a
+     landing's arrival (`landing_camera=1` in Net7Config.cfg, off by default; build Net7\bin_local_b01, sources backed up
+     as `*.orig-20261214`; swap with `.work/b01/swap_server.py in|out|status`); run `sp_land_cam7` on R, X and O.
+     First run (2026-12-15): R, X and O all FAIL alike at line 44: the arrival's 0x0092 carries 0, not 1, so
+     `m_LandingArrival` (set in PlayerConnection.cpp's land hand-off, about line 3686) is not set on the path the
+     scenario takes: find the path Net-7 takes at that landing and set the flag there.
+     B-02 is not reachable in normal play (test-plan.md).
+   * Character creation: errors 9 (NameWithNumbers, Net-7 never checks characters) and 13 (NameRestricted: a
+     `forbidden_names` row through `ui_charname`'s `db-sql` header would bring it) are not driven; the new scenarios
+     (`ui_charname`, `ui_charcreator`, `ui_chardecal_swatch` / `_secret`) have no stored retail runs yet.
+   * UI-02's code_back: the narrator's head look (0x7854B0, GlobalRandom up to +-10 degrees) turns -10 degrees in all 5
+     retail / exact-image runs and 0 / 0 / -6 on the one client build, every function on the path byte-exact: the one
+     client build draws GlobalRandom in another order (unproven); have the proxy read the seed 0xBDBB84 and the
+     narrator's +0x250..+0x270 at each shot, ours against the exact image.
+   * antprox (AntaresProxy-Rust): its build table labels 249f8524 "the last EA client" (it is EA's 82663b2f plus Net-7's
+     URL edits: correct the label, add 82663b2f if EA's exe should be recognised). Replay-side work is dropped (D324).
    * Server-side aux data (D308): a send side for the factory's roots (wt/IN-server; it moves co's keys by 48 at
-     auxdata.h, so it is decided on the final tree); the same spawn through a `/spawn` command in antprox's replay.
-   * clienttest on the real chat_defs.obj (drop the Value_To_String stand-in and the test's copy of Unknown_BA8C20, set
-     the real is_gagged code, regenerate expected.txt); clienttest could use basset.ini BASE-1091's Width= line;
-     tests/pklayout does not compile (`tools/re/pklayout.py gen`, then `build`).
+     auxdata.h, so it is decided on the final tree).
 
 G. **Source faithfulness without image bytes** (at each file's next edit; none blocks completion).
    * Dead-code budget devices (D302): scan and measure the register at every handoff (`budgetdev.py measure`; a removal
@@ -1109,12 +1268,12 @@ H. **Tools that serve A-E or the landings** (candidates for GitHub issues).
      commit before landing is refused for good; the link check is skipped on library-only branches although ww3d2 /
      wwshade changes reach the client link; notexact.py: cross-check the NOT EXACT markers against the ledger.
    * Health: `vc6.py`'s `current_host()` raises IndexError on an empty host list (say "lease a VM"); a bring-over verify
-     reporting 0 client functions fails loudly; `ledger.py describe` strips a leading `headers/`; clienttest.py /
-     udpreplay.py / flagsweep.py `build` take `--pool` as build.py does; clienttest.py refuses `#define` renames that match
+     reporting 0 client functions fails loudly; `ledger.py describe` strips a leading `headers/`; udpreplay.py /
+     flagsweep.py `build` take `--pool` as build.py and clienttest.py do; clienttest.py refuses `#define` renames that match
      nothing; pool.py `release VM --agent X` frees every lease of X; `lease` takes about 37 s per VM to start one;
      agy_report.py (`.work/coord/`) writes UTF-8; a per-job TMP for parallel cl on the host (the C1001 guess), only with an
      object-equality check.
-   * Crediting and audits: the tied identical COMDATs no client evidence places yet; relocaudit's check inside verify; a
+   * Crediting and audits: the tied identical COMDATs no client evidence places yet; behaudit / relocaudit should compare strings against EA's image (IMAGE_CLIENT) or filter RETAIL_DIFFERENCES; relocaudit's check inside verify; a
      short function alone in its own object between two exact ranges (timer_manager 0x4A0F90); D240's match audit
      (docs/data/match-audit.md is of 2026-11-19: `matchaudit.py workaround`, `budget`, `history`, `table`, its pad class
      reading pad-held.json); builder accuracy (clientimage's `crt_registered_starts` misses atexit registrations through

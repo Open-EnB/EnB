@@ -64,7 +64,7 @@ extern "C" void Stub_Log_First_Call(const char *name, int *seen)
 
 // A marker line in the stub log; every stub's first-call flag starts over, so the stubs called after the marker
 // are logged again. Exported by name: a test harness inside the process finds it with GetProcAddress
-// (tools/harness/d3d8shot.c's 'mark NAME' trigger; tools/harness/e2e.py marks each scenario of a session).
+// (EnB-TestBench/tools/harness/d3d8shot.c's 'mark NAME' trigger; EnB-TestBench/tools/harness/e2e.py marks each scenario of a session).
 extern "C" __declspec(dllexport) void Stub_Log_Mark(const char *name)
 {
 	for (int i = 0; i < Seen_Count; i++) {

@@ -39,11 +39,11 @@ RObjEffectClass::RObjEffectClass(ClientClass *client, int id, unsigned start_tim
 {
 	RObj = robj; FAIL_IF(!RObj) return;
 	RObj->Add_Ref();
-	RObj->Set_Transform(Matrix3D(1));
+	RObj->Set_Transform(Matrix3D(1, 0, 0, 0,
+								0, 1, 0, 0,
+								0, 0, 1, 0));
 	Set_Flag(0x80, true);
-	SourceTransform.Get_Translation();	// dead read (D130; not the client's): it spends VC6's inline budget, so 0x6EF4C0 calls this constructor as the client does	// device (D302): dead-read, holds 0x6EF4C0
 }
-
 // 0x6EF040
 RObjEffectClass::~RObjEffectClass()
 {
@@ -305,6 +305,6 @@ void RObjLookAtEffectClass::Unknown_1C()
 **	its FAIL_IF, which tests the member it has just stored: the store is in the body, on the FAIL_IF's line)
 **	and the destructors release it in their bodies (REF_PTR_RELEASE). The implicit destructors 0x6EF580
 **	and 0x6EFDE0 repeat the bases' bodies (line 208 twice). The screen effect's constructor calls
-**	RObjEffectClass's where RObjLookAtEffectClass's inlines its base's: the unary constructor is one
-**	budget unit short of the client's source (the dead read), which is not found.
+**	RObjEffectClass's at 0x6EF4E3. The identity matrix at 0x6EEF26 is built on the stack, with the
+**	first two stores interleaved with Add_Ref. Matrix3D's twelve-value constructor preserves both.
 */

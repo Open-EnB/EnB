@@ -213,7 +213,6 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffContainer *buff)	// NAM
 
 // 0x561030: the ship's BuffArray to the slots (a new buff made, a changed one updated, an emptied one taken off), then
 // each gadget's state, and the mesh's 'frame' hidden without buffs (slot +0x60)
-static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffContainer *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Add_Buff(type, info, slot); }	// device (D302): inline-helper, holds 0x561030 (written out in the else branch: res 104, the second ~vector inline and the first loop's registers off; F3 d4)  // NAME 1 neutral [ui 2, buff 2, type 2, slot 2, info 2]: neutral (D10)
 void BuffInterface::Update_Buffs()
 {
 	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
@@ -222,51 +221,52 @@ void BuffInterface::Update_Buffs()
 		Unknown_42ECF0(&x, &y);
 		const DeltaBuffsClass *buffs = avatar->Find_Changed_Field((const DeltaBuffsClass *)NULL, "BuffArray");	// NAME 2 builder: the ship's 'BuffArray', when changed
 
-
-
 		bool shown = false;
 		if (buffs) {
 			for (int slot = 0; slot < MAX_BUFFS; slot++) {
-				DeltaBuffContainer *buff = (DeltaBuffContainer *)buffs->Items[slot];	// NAME 2 builder
+				BuffGadgetClass *current;  // NAME 2 builder: gadget currently occupying this slot
+				DeltaBuffContainer *buff = buffs->Get_Item(slot);  // NAME 2 builder: changed slot in BuffArray
 				if (buff->Is_Changed()) {
 					const char *type = buff->BuffType.Get();
 					if (strcmp(type, "") == 0) {
 						Remove_Buff(slot);
-					} else if (BuffTable[slot] && BuffTable[slot]->BuffInfo && strcmp(BuffTable[slot]->BuffInfo->Get_Type(), type) == 0) {
+					} else if ((current = BuffTable[slot]) && current->BuffInfo && strcmp(current->BuffInfo->Get_Type(), type) == 0) {
 						BuffDataClass info;
 						Unknown_5615C0(info, buff);
 						Unknown_560BC0(info, slot);
 					} else {
 						Remove_Buff(slot);
-						Add_New_Buff(this, buff, type, slot);
-
-
+						BuffDataClass info;  // NAME 2 builder: data for Add_Buff
+						Unknown_5615C0(info, buff);
+						Add_Buff(type, info, slot);
 					}
 				}
 			}
 		}
 		for (int i = 0; i < MAX_BUFFS; i++) {
-			if (BuffTable[i]) {
-				if (BuffTable[i]->Unknown_666470()) {
+			BuffGadgetClass *&gadget = BuffTable[i];  // NAME 2 builder: slot reloaded after Remove_Buff
+			if (gadget) {
+				if (gadget->Unknown_666470()) {
 					Remove_Buff(i);
-				} else if (!BuffTable[i]->IsHovered && BuffTable[i]->Unknown64) {
+				} else if (!gadget->IsHovered && gadget->Is_Left_Held()) {
 					View->ToolTip->Play_Hover_Sound();
-					BuffTable[i]->Unknown_6664E0(true);
-				} else if (BuffTable[i]->IsHovered && !BuffTable[i]->Is_Over(x, y)) {
-					BuffTable[i]->Unknown_6664E0(false);
+					gadget->Unknown_6664E0(true);
+				} else if (gadget->IsHovered && !gadget->Is_Over(x, y)) {
+					gadget->Unknown_6664E0(false);
 				}
-				if (BuffTable[i]) {
-					BuffTable[i]->On_Frame_Update();
-					BuffTable[i]->Clear_Button_Flags();
+				if (gadget) {
+					gadget->On_Frame_Update();
+					gadget->Clear_Button_Flags();
 				}
 				shown = true;
 			}
 		}
-		RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("frame"));
+		RefCountPtr<RenderObjClass> frame = Create_Get(Get_Interface_Mesh()->Peek_Object()->Get_Sub_Object_By_Name("frame"));  // NAME 2 builder: the mesh sub-object named "frame"
 		if (frame) {
 			frame->Set_Hidden(!shown);
 		}
 	}
+
 }
 
 // 0x561B40

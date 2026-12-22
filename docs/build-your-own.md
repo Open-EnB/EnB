@@ -130,8 +130,8 @@ own tests also replay recorded sessions with a proxy that is not published yet.
 2. Start the server or the replay, then start `client.exe` from that folder.
 
 The client has no stand-in and no test hooks in the exe (D248): the project's tests
-(`tools\harness\clientrun.py`, `e2e.py`) drive the client through a `d3d8.dll` proxy
-(`tools\harness\d3d8shot.c`), and that proxy also drives the retail client.
+(`EnB-TestBench\tools\harness\clientrun.py`, `e2e.py`) drive the client through a `d3d8.dll` proxy
+(`EnB-TestBench\tools\harness\d3d8shot.c`), and that proxy also drives the retail client.
 
 ## Building by hand
 

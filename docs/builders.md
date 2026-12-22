@@ -19,7 +19,7 @@ everyone); the newest log entry of `docs/progress.md`; your item's own section i
 |---|---|---|
 | **App code** (E&B's own files under `app/`) | workflow.md §2.1 (adding an app file), §3.1.1 (VC6: read first), §3.2 templates, §3.3.1 (app code: read first), §3.4 verify and pairs, §3.6 RE tools; conventions.md §1 | ~57 KB |
 | **Westwood library** (`ww3d2`, `wwlib`, ...) | workflow.md §3.1.1, §3.2 when templates are involved, §3.4, §3.5 build VMs, §3.6; `docs/library-matching.md` §3.6.1 (your library's rows) | ~45 KB |
-| **Harness, test or program** (`tests/`, `programs/`, `tools/harness/`) | workflow.md §3.5, §3.7 programs and unattended runs, §3.8 hygiene; in `tools/harness/README.md` the rows and quirks of the tools you use (its protocol notes only when you touch the wire format) | ~31 KB of workflow.md |
+| **Harness, test or program** (`tests/`, `programs/`, `tools/tests/`; the shared harness is EnB-TestBench) | workflow.md §3.5, §3.7 programs and unattended runs, §3.8 hygiene; in `tools/tests/README.md` (or EnB-TestBench's `tools/harness/README.md`) the rows and quirks of the tools you use (its protocol notes only when you touch the wire format) | ~31 KB of workflow.md |
 
 Looked up, never read whole: workflow.md §3.1.2 (the symptom -> lever table and the lookup bullets under
 `explain.py`'s classes: `grep -n` the class or the symptom between `#### 3.1.2` and `### 3.2`), §3.3.2 (app-code
@@ -89,13 +89,14 @@ LIMIT REACHED, its second round includes a tryv2 sweep of loop forms in the inli
 `verify.py --pool K`); release everything you leased before you finish. Never use the
 base image. VMs are addressed by IP (clones share a computer name).
 
-**Client instances.** There is one client build, used for all testing: `build.py link --program client` in your
-worktree writes `build\programs\client\client.exe` and `client.map` (every library, no stand-in: an unresolved
-symbol fails the link). Run it only through `clientrun.py run|replay --instance NAME` (your builder id) or `e2e.py`
+**Client instances.** Every test runs the two-stage exact image (D326): `build.py link --program client-exact` (stage 1's
+stand-ins come from `build/2004-02-05` by themselves, in `.work\s1dir`) in your worktree writes `build\programs\client-exact\client-exact.exe`, run as retail is (the terms box clicked).
+`build.py link --program client` (every library, no stand-in: an unresolved symbol fails the link) is the link
+check, not a client to test. Run the exact image only through `clientrun.py run|replay --instance NAME` (your builder id) or `e2e.py`
 (`--instance NAME`), never by copying builds into `C:\EnBDevelopment\ClientPOC` (the client's runtime data,
-CLIENT_DATA_ROOT) yourself. Run from your worktree, both take that tree's `build\programs\client\client.exe` by
+CLIENT_DATA_ROOT) yourself. Run from your worktree through `tools/tests/testbench.py`, both take that tree's exact image by
 default (`--exe PATH` another). Before you report, delete yours:
-`python tools/harness/clientrun.py clean --instance NAME` (your shots stay in .work/poc/shots).
+`python tools/tests/testbench.py clientrun.py clean --instance NAME` (your shots stay in .work/poc/shots).
 
 **Git.** Never push (the coordinator pushes the run branch, D148); never `git reset --hard`, `git checkout -- .`
 or `git clean` on anything you didn't create. `git add` only your files, by name (never `-A` or
@@ -120,7 +121,7 @@ harness gives you (D71).
 §3.0). Docs stay UTF-8. Don't
 edit `docs/progress.md` (the coordinator writes the log); in `docs/milestones.md` touch only your
 own item's section. New traps go in your report, not in workflow.md. Where things go: `tests/`
-for test programs, `programs/` for VIDTEST, `tools/harness/` for the Python side (D45, D67).
+for test programs, `programs/` for VIDTEST, `tools/tests/` for their Python runners (the shared harness: EnB-TestBench) (D45, D67).
 
 **Deadline.** Check it with `date`. When it passes, stop at the next clean point, revert
 uncommitted unverified work you made, and report.

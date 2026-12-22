@@ -1,0 +1,508 @@
+{
+ "base": "40abb1fb95416dc4e4e5edae4d0887b89ceeb608",
+ "file": "wwlib/unknown_jpeg.cpp",
+ "base_sha256": "ffd479c3471ecf4cd2a0f575b9a8752f85fad9b5eb106a4b50482f2ea80b1bcc",
+ "address": "0x9E3BD0",
+ "symbol": "JPEGWriterClass::Encode_Component",
+ "counts": {
+  "baseline": 1,
+  "repeat": 4,
+  "changed": 172,
+  "launches": 177,
+  "compiled": 177,
+  "code_groups": 35,
+  "raw_groups": 35,
+  "masked_groups": 34,
+  "observer_repeats": 10,
+  "observer_equal": 10,
+  "guard_stops_before_launch": 1
+ },
+ "method": "Selected controls from the VC6 SP4 wwlib release builds. Counts cover the full search. Each changed form is a distinct compiled C++ token sequence. Apply each patch independently to base as UTF-8 with LF. For [i, j, replacement] in reverse order, replace lines[i:j] in splitlines(True) with replacement. Check SHA256 of the full file (input_sha) and unrelocated function without trailing int3 or nop padding (code_sha). Raw and masked count explain.py instruction differences before and after masking stack offsets.",
+ "findings": [
+  "The old Write_DC used last_dc both as the predictor and as an unsigned code output. Separating the code from last_dc changes the stack allocation of the two pointer induction variables. With a short block count this reduces the difference to movsx and dec. With an int count VC6 produces lea eax,[esi-1] at 0x9E3C36. The row and column pointers use esp+0x28 and esp+0x2C.",
+  "The earlier inline Write_DC is redundant. Calling Encode_DC (0x9E4110) instead and advancing last_dc in the caller gives the same object when Encode_DC calls Get_DC_Code (0x9E4360) for separate length and code outputs. The emitted Encode_DC still matches its own address. Direct table access misses in the caller. Removing Write_DC and its declaration keeps the match.",
+  "The final object agrees with the separate-code Write_DC diagnostic except for its COFF timestamp. The 24 previous matches keep their code and relocations. The fresh final control repeats the 738-byte match."
+ ],
+ "controls": [
+  {
+   "id": 3,
+   "name": "stock",
+   "kind": "control",
+   "status": "ok",
+   "input_sha": "ffd479c3471ecf4cd2a0f575b9a8752f85fad9b5eb106a4b50482f2ea80b1bcc",
+   "code_sha": "c460fe7f977e3505cd55e081bd0e9471f5078ac376f0ab3809128000a58fe5cc",
+   "size": 739,
+   "raw": 13,
+   "masked": 2,
+   "patch": []
+  },
+  {
+   "id": 4,
+   "name": "int-height-count",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "534f9fd564c9232a79f6b1ee2a2d2a0955e8115b47f5eca2238aadf664e7d1e1",
+   "code_sha": "1a17023bc33eb7d9bdd9a9048a267bd256dc7e6f8767e8d2846874c04c7f6e73",
+   "size": 736,
+   "raw": 16,
+   "masked": 5,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ]
+   ]
+  },
+  {
+   "id": 30,
+   "name": "rev",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "c1cad2f783f490fff7ac1d5fc3036d257b300cf2bf096c5f9e509118a77d9194",
+   "code_sha": "74cc9d0767c011e8f5b04e09452a2a0bbfa404cae126207280b23b5a8282e0b4",
+   "size": 752,
+   "raw": 55,
+   "masked": 40,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     295,
+     296,
+     "\tfor (int by = blocks_y - 1; by > 0; by--) {\n"
+    ],
+    [
+     302,
+     303,
+     "\t\t\tconst unsigned char * src = pixels + (blocks_y - 1 - by) * 8 * pitch + bx * 8 * 3;\n"
+    ]
+   ]
+  },
+  {
+   "id": 47,
+   "name": "col-after-inner",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "68371b972490ee0915e9dd3a61a1cfb379cc9f82a727a6c865ad13766acef822",
+   "code_sha": "80ccc71b6ca93af1ff92d694d458c3daf7ab1633899d756771ac38145ec4ea73",
+   "size": 736,
+   "raw": 20,
+   "masked": 10,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     296,
+     296,
+     "\t\tconst unsigned char * column = pixels + by * 8 * pitch;\n"
+    ],
+    [
+     302,
+     303,
+     "\t\t\tconst unsigned char * src = column;\n"
+    ],
+    [
+     316,
+     316,
+     "\t\t\tcolumn += 8 * 3;\n"
+    ]
+   ]
+  },
+  {
+   "id": 72,
+   "name": "row-after-init-none",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "56ca1cd3133f7880801ce661e07c08881e785a6bcb1eb6fd00a8b4f4bae955f7",
+   "code_sha": "2c26600733105f20f9a9065af5e37e9c480e587655f48fd3218de480daa666bc",
+   "size": 734,
+   "raw": 63,
+   "masked": 38,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     295,
+     295,
+     "\tconst unsigned char * scan = pixels;\n"
+    ],
+    [
+     302,
+     303,
+     "\t\t\tconst unsigned char * src = scan + bx * 8 * 3;\n"
+    ],
+    [
+     317,
+     317,
+     "\t\tscan += 8 * pitch;\n"
+    ]
+   ]
+  },
+  {
+   "id": 148,
+   "name": "row-offset",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "6541f154fc3c53e86d9e7b269fb87bc72b9153183cd6056acf46fd7fcaad0df7",
+   "code_sha": "dc6f5f74c6a3035fd7d8339075fda2710719b060815c728a1a6af76f137f79d7",
+   "size": 735,
+   "raw": 75,
+   "masked": 57,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     302,
+     303,
+     ""
+    ],
+    [
+     304,
+     306,
+     "\t\t\t\tmemcpy(&rgb[row * 8 * 3], pixels + (by * 8 + row) * pitch + bx * 8 * 3, 8 * 3);\n"
+    ]
+   ]
+  },
+  {
+   "id": 165,
+   "name": "int-copy",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "b9f22d465edb156dc81a3c76f3432a3930551c479c26f87d2069d49d1bf92366",
+   "code_sha": "f146a3c99c58b902079b543f04e2933641378b1f56a9368b48f04f44621817d8",
+   "size": 742,
+   "raw": 89,
+   "masked": 7,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     313,
+     314,
+     "\t\t\tshort dc = last_dc;\n\t\t\tWrite_DC(component, zigzag, dc, bits);\n\t\t\tlast_dc = dc;\n"
+    ]
+   ]
+  },
+  {
+   "id": 166,
+   "name": "int-copyzig",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "481de7c61883db6d70e1161d0c574c97cf9bbeda3213ae18ccf33592c12b3a1b",
+   "code_sha": "f146a3c99c58b902079b543f04e2933641378b1f56a9368b48f04f44621817d8",
+   "size": 742,
+   "raw": 89,
+   "masked": 7,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     313,
+     314,
+     "\t\t\tshort dc = last_dc;\n\t\t\tWrite_DC(component, zigzag, dc, bits);\n\t\t\tlast_dc = zigzag[0];\n"
+    ]
+   ]
+  },
+  {
+   "id": 167,
+   "name": "int-adapt",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "d196d4ee0abba0e85f87910f18be44f518602ebcee5893e8f8dbfdf0a043394e",
+   "code_sha": "1a17023bc33eb7d9bdd9a9048a267bd256dc7e6f8767e8d2846874c04c7f6e73",
+   "size": 736,
+   "raw": 16,
+   "masked": 5,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     314,
+     314,
+     "\t\t\tlast_dc = zigzag[0];\n"
+    ]
+   ]
+  },
+  {
+   "id": 168,
+   "name": "int-split",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "a706853b17073a920bf049a5c0dd8f26d98dd72ca756bec38fd4221d592f364a",
+   "code_sha": "2be88744b887d66659e6223fb698aabd2d87a7cb7d8c00752d0031d1d6f096be",
+   "size": 738,
+   "raw": 0,
+   "masked": 0,
+   "patch": [
+    [
+     275,
+     278,
+     "\tunsigned short code = 0;\n\tGet_DC_Code(component, size, &length, &code);\n\tbits.Write_Bits(code, length);\n"
+    ],
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ]
+   ]
+  },
+  {
+   "id": 169,
+   "name": "short-split",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "154fdc64d6e44df00d57a70fb3e65cbfe85e75f1940ca06f0d2c526f2017e6c8",
+   "code_sha": "c4e0dd2aae0643fb81764717b1f30253d20541ccb71342873be23154887343b1",
+   "size": 739,
+   "raw": 2,
+   "masked": 2,
+   "patch": [
+    [
+     275,
+     278,
+     "\tunsigned short code = 0;\n\tGet_DC_Code(component, size, &length, &code);\n\tbits.Write_Bits(code, length);\n"
+    ]
+   ]
+  },
+  {
+   "id": 170,
+   "name": "direct-in-caller",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "d457470108b7de0493f7f75554ff224d281a79554a9ab61eac25c9e0e160b029",
+   "code_sha": "0275050ff5434cd344ec8d26e00414d4a416df108e2218d00f0bbc171eb67f89",
+   "size": 718,
+   "raw": 88,
+   "masked": 27,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     313,
+     314,
+     "\t\t\tshort diff = zigzag[0] - last_dc;\n\t\t\tunsigned char size = (unsigned char)(Bit_Count((short)abs(diff)) + 1);\n\t\t\tunsigned char length = 0;\n\t\t\tunsigned short code = 0;\n\t\t\tGet_DC_Code(component, size, &length, &code);\n\t\t\tbits.Write_Bits(code, length);\n\t\t\tint value = diff;\n\t\t\tif (diff < 0) {\n\t\t\t\tvalue += (1 << size) - 1;\n\t\t\t}\n\t\t\tbits.Write_Bits(value, size);\n\t\t\tlast_dc = zigzag[0];\n"
+    ]
+   ]
+  },
+  {
+   "id": 171,
+   "name": "encode-dc-direct-table",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "4b5919f915339f1c8e50d2769aa35f639598188ffb89dcfd8243347ef7f844d2",
+   "code_sha": "0275050ff5434cd344ec8d26e00414d4a416df108e2218d00f0bbc171eb67f89",
+   "size": 718,
+   "raw": 88,
+   "masked": 27,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     313,
+     314,
+     "\t\t\tEncode_DC(component, last_dc, zigzag, &bits);\n\t\t\tlast_dc = zigzag[0];\n"
+    ]
+   ]
+  },
+  {
+   "id": 172,
+   "name": "encode-dc-split",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "6eb6b41e71c58e0de1fb9d5c0dd27d18bef5826574513e795d51538a233f9e95",
+   "code_sha": "2be88744b887d66659e6223fb698aabd2d87a7cb7d8c00752d0031d1d6f096be",
+   "size": 738,
+   "raw": 0,
+   "masked": 0,
+   "patch": [
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     313,
+     314,
+     "\t\t\tEncode_DC(component, last_dc, zigzag, &bits);\n\t\t\tlast_dc = zigzag[0];\n"
+    ],
+    [
+     386,
+     387,
+     "\tunsigned char length = 0;\n\tunsigned short code = 0;\n\tGet_DC_Code(component, size, &length, &code);\n\tbits->Write_Bits(code, length);\n"
+    ]
+   ]
+  },
+  {
+   "id": 173,
+   "name": "fresh-control",
+   "kind": "control",
+   "status": "ok",
+   "input_sha": "ffd479c3471ecf4cd2a0f575b9a8752f85fad9b5eb106a4b50482f2ea80b1bcc",
+   "code_sha": "c460fe7f977e3505cd55e081bd0e9471f5078ac376f0ab3809128000a58fe5cc",
+   "size": 739,
+   "raw": 13,
+   "masked": 2,
+   "patch": []
+  },
+  {
+   "id": 174,
+   "name": "real-helper-short",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "baa3a6f80927f0cee9958da684fc5ec1abcccf351b68a37e4c17416b99f1574e",
+   "code_sha": "c4e0dd2aae0643fb81764717b1f30253d20541ccb71342873be23154887343b1",
+   "size": 739,
+   "raw": 2,
+   "masked": 2,
+   "patch": [
+    [
+     268,
+     288,
+     ""
+    ],
+    [
+     312,
+     315,
+     "\t\t\tEncode_DC(component, last_dc, zigzag, &bits);\n\t\t\tlast_dc = zigzag[0];\n"
+    ],
+    [
+     386,
+     387,
+     "\tunsigned char length = 0;\n\tunsigned short code = 0;\n\tGet_DC_Code(component, size, &length, &code);\n\tbits->Write_Bits(code, length);\n"
+    ]
+   ],
+   "header": "remove Write_DC"
+  },
+  {
+   "id": 175,
+   "name": "real-helper-table",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "bd1d2336f1bb427b0374eadd63649644421e3c5ac72918d3296bb64733e4ab21",
+   "code_sha": "0275050ff5434cd344ec8d26e00414d4a416df108e2218d00f0bbc171eb67f89",
+   "size": 718,
+   "raw": 88,
+   "masked": 27,
+   "patch": [
+    [
+     268,
+     288,
+     ""
+    ],
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     312,
+     315,
+     "\t\t\tEncode_DC(component, last_dc, zigzag, &bits);\n\t\t\tlast_dc = zigzag[0];\n"
+    ]
+   ],
+   "header": "remove Write_DC"
+  },
+  {
+   "id": 176,
+   "name": "final",
+   "kind": "changed",
+   "status": "ok",
+   "input_sha": "61a094233dc9824f554205ed97e710d6c7ed8ba8d721451a0574d169c1cde000",
+   "code_sha": "2be88744b887d66659e6223fb698aabd2d87a7cb7d8c00752d0031d1d6f096be",
+   "size": 738,
+   "raw": 0,
+   "masked": 0,
+   "patch": [
+    [
+     268,
+     288,
+     ""
+    ],
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     312,
+     315,
+     "\t\t\tEncode_DC(component, last_dc, zigzag, &bits);\n\t\t\tlast_dc = zigzag[0];\n"
+    ],
+    [
+     386,
+     387,
+     "\tunsigned char length = 0;\n\tunsigned short code = 0;\n\tGet_DC_Code(component, size, &length, &code);\n\tbits->Write_Bits(code, length);\n"
+    ]
+   ],
+   "header": "remove Write_DC"
+  },
+  {
+   "id": 177,
+   "name": "fresh-final",
+   "kind": "final control",
+   "status": "ok",
+   "input_sha": "61a094233dc9824f554205ed97e710d6c7ed8ba8d721451a0574d169c1cde000",
+   "code_sha": "2be88744b887d66659e6223fb698aabd2d87a7cb7d8c00752d0031d1d6f096be",
+   "size": 738,
+   "raw": 0,
+   "masked": 0,
+   "patch": [
+    [
+     268,
+     288,
+     ""
+    ],
+    [
+     291,
+     292,
+     "\tint blocks_y = height / 8 + 1;\n"
+    ],
+    [
+     312,
+     315,
+     "\t\t\tEncode_DC(component, last_dc, zigzag, &bits);\n\t\t\tlast_dc = zigzag[0];\n"
+    ],
+    [
+     386,
+     387,
+     "\tunsigned char length = 0;\n\tunsigned short code = 0;\n\tGet_DC_Code(component, size, &length, &code);\n\tbits->Write_Bits(code, length);\n"
+    ]
+   ],
+   "header": "remove Write_DC"
+  }
+ ],
+ "header": {
+  "file": "wwlib/unknown_jpeg.h",
+  "base_sha256": "2f4035e84966b8c9195ae0cdc8645729e56c19c0193aa115d446c98132712115",
+  "remove Write_DC": "For controls marked remove Write_DC only, remove the single declaration line containing Write_DC( at base, including its LF.",
+  "after_sha256": "a4f5e4dbf0c257129aa8ab2d6011f8d37ac786485c5ad1ddfe1a611b75b7d695"
+ }
+}

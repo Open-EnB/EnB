@@ -381,12 +381,12 @@ bool RefineryInterface::Process_Input(int key)
 
 
 
-
-
 // @0x5ECBB0
 void RefineryInterface::Set_Text(int index, bool show, const char *text)
 {
-	const char *name = Unknown_B85C48[index]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	int i = index;	// NAME 2 builder: style index, as in 0x5B1AF0 and 0x544C50
+	const char *name = Unknown_B85C48[i];	// NAME 2 builder: style name loaded before the mesh at 0x5EDD5A and 0x5EDE75
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// NAME 2 builder: font returned by Get_Style
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!show);
@@ -622,13 +622,13 @@ void RefineryInterface::Unknown_5EDCC0()
 	if (money) {
 		credits = money->Get_Value();
 	}
-	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)	// device (D302): dead-store, holds 0x5EDCC0 (DV3 2026-12-09: plain 0 / 3 or a read local index: residue 18, the inlined Set_Text's loads around 0x6D25D0)
+	Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	MoneyType cost;	// NAME 2 builder
 	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 	}
-	Set_Text(index = 3, true, cost.Amount_As_Text(false).c_str());
+	Set_Text(3, true, cost.Amount_As_Text(false).c_str());
 }
 
 static std::string Unknown_5EE7F0(int validity);
@@ -687,20 +687,20 @@ void RefineryInterface::Unknown_5EDFD0()
 // 0x5EE460
 static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5EE460: neutral (D10) / the FAIL_IFs'
 {
-	static std::string unknown_item("Unknown Item");	// NAME 3 agree qwen+sonnet
-	FAIL_IF(!auxdata) return(unknown_item);
-	FAIL_IF(!client) return(unknown_item);
+	static std::string unknown_name("Unknown Item");	// NAME 2 builder; was unknown_item: order-fit (bssorder: the client puts it after _PermStringInit, 3 variables; a weak tiebreak)
+	FAIL_IF(!auxdata) return(unknown_name);
+	FAIL_IF(!client) return(unknown_name);
 
 	const UIManuComponentsClass *target_item_auxdata_set = Find_Valid<UIManuComponentsClass>(auxdata, "ManufactureTarget");	// NAME 2 builder: the target's ManufactureTarget component set, when set
-	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
+	FAIL_IF(!target_item_auxdata_set) return(unknown_name);
 
 
 
 	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Items[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
-	FAIL_IF(item_template_id == -1) return(unknown_item);
+	FAIL_IF(item_template_id == -1) return(unknown_name);
 
 	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);	// NAME 2 builder: holds Find_Item_Template(item_template_id, client)
-	FAIL_IF(!item_template) return(unknown_item);
+	FAIL_IF(!item_template) return(unknown_name);
 	return(item_template->Get_Name());
 }
 

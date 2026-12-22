@@ -10,10 +10,10 @@
 #include <string.h>
 
 static SurfaceClass *Unknown_BE67C8 = NULL;	// 0xBE67C8: the surface every text is printed to first (freed with the last holder; file static: its release codegen, 0x6D8C50 / 0x6D8DC0)  // NAME 1 [Unknown_BE67C8]: neutral (D10)
+int Unknown_6D8B90Class::Count = 0;			// 0xBE67CC
 int Unknown_BE67D0 = 0;					// 0xBE67D0: counts the surface's re-creations  // NAME 1 [Unknown_BE67D0]: neutral (D10)
 int Unknown_BE67D4 = 0;					// 0xBE67D4: counts the textures 0x6D8DC0 re-creates  // NAME 1 [Unknown_BE67D4]: neutral (D10)
 
-int Unknown_6D8B90Class::Count = 0;			// 0xBE67CC
 int Unknown_6D8B90Class::Unknown_BE67D8 = 0;	// 0xBE67D8
 
 

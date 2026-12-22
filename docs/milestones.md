@@ -24,8 +24,8 @@ the builders' rules are in [builders.md](builders.md).
 
 ## 1. What exists (2026-10-25)
 
-* M1 is met on gates (a)-(d); the harness is the programs under `tests/` (udpreplay, auxreplay, auxdata_smoke; D155) with `tools/harness/`.
-* M2 is complete: the one-time supervised E&BConfig run (D63) passed 2026-10-25 (progress.md log); the repeatable check of gate (c) stays `tools/harness/vidtest_e2e.py`.
+* M1 is met on gates (a)-(d); the harness is the programs under `tests/` (udpreplay, auxreplay, auxdata_smoke; D155) with `tools/tests/`.
+* M2 is complete: the one-time supervised E&BConfig run (D63) passed 2026-10-25 (progress.md log); the repeatable check of gate (c) stays `tools/tests/vidtest_e2e.py`.
 * The app library is at 458 byte-exact pairs, 54 ambiguous. Auxdata, the root schemas, wwudp, the kernel, the connection layer and the packet factory are rebuilt (newest entry of progress.md).
 * The link step works: `tools/vc6/build.py` builds the eight libraries, `build.py link --program vidtest` links vidtest.exe (§3).
 * The decode path's reference table is [decode-path.md](decode-path.md). VIDTEST's spec is [vidtest.md](vidtest.md).
@@ -74,7 +74,7 @@ wwlib. It reads a capture and runs two layers:
 * **(d) Net-7 recordings.** Their AuxData messages give the same results, apart from the three
   known Net-7 differences, which the harness reports and counts instead of treating as failures.
 
-The comparison scripts are Python (`tools/harness/`) and read the reference decoder's JSON output. The
+The comparison scripts are Python (`tools/tests/`) and read the reference decoder's JSON output. The
 C++ harness itself stays small.
 ### 2.2 Work items
 
@@ -82,10 +82,10 @@ Each item has a status line (results in [library-matching.md](library-matching.m
 
 ### M1.0 Inputs
 
-* **What:** **Mostly done already** in the reference decoder: the message-level inputs are the `ea\*.trace.jsonl` imports above, and the checks exist (a round trip; a census: all 43,978 decode, re-encode and match the typed model; a first-change log: every field value and change, the reference for (c)). Left: (1) a datagram-level file for gate (a): `tools/harness/convert.py` reads the Alex dumps (`session: <id> rc4 key: <8 bytes>`, then `C->S`/`S->C seq <n> len <hex>` and the decrypted datagram, checksum first), the same parse as the reference importer, which keeps only the messages; (2) save the census and first-change log per capture under `.work/harness/ref/`; (3) the harness skeleton reads trace.jsonl and the datagram file and counts messages
+* **What:** **Mostly done already** in the reference decoder: the message-level inputs are the `ea\*.trace.jsonl` imports above, and the checks exist (a round trip; a census: all 43,978 decode, re-encode and match the typed model; a first-change log: every field value and change, the reference for (c)). Left: (1) a datagram-level file for gate (a): `tools/tests/convert.py` reads the Alex dumps (`session: <id> rc4 key: <8 bytes>`, then `C->S`/`S->C seq <n> len <hex>` and the decrypted datagram, checksum first), the same parse as the reference importer, which keeps only the messages; (2) save the census and first-change log per capture under `.work/harness/ref/`; (3) the harness skeleton reads trace.jsonl and the datagram file and counts messages
 * **Done when:** counts equal the reference decoder's
 * **Size:** small
-* **Status:** Done 2026-10-24 (tools/harness/README.md); results in library-matching.md §3.8.
+* **Status:** Done 2026-10-24 (tools/tests/README.md); results in library-matching.md §3.8.
 
 ### M1.1 Decode path
 
@@ -99,7 +99,7 @@ Each item has a status line (results in [library-matching.md](library-matching.m
 * **What:** The functions from M1.1, byte-exact where possible and functional where not (P1). This includes the remaining items in progress.md §4 step 2: the time field, the encoder `Add` functions, kv_pair_string, kv_list, the encode.cpp and policy.cpp rules
 * **Done when:** harness (b) passes on a hand-built root
 * **Size:** large
-* **Status:** Decode path and encoder side done 2026-10-24 (library-matching.md §3.8); the hand-built root passes (`tools/harness/auxdata_smoke.py`).
+* **Status:** Decode path and encoder side done 2026-10-24 (library-matching.md §3.8); the hand-built root passes (`tools/tests/auxdata_smoke.py`).
 * Open: the items the earlier note listed (packet entry 0x7364C0, root class 0x4A3B40-0x4A4780, update collector 0x4A8990-0x4A8FC0, change table 0x4AB660-0x4ABCD0) were rebuilt under M1.3 except the packet entry (the packet classes, progress.md §4).
 
 ### M1.3 Root schemas
@@ -153,7 +153,7 @@ Run on a leased VM after `build.py` and `mkmss32.py lib`:
 
 ```
 python tools/vc6/build.py link --program vidtest          # -> build/programs/vidtest/
-python tools/harness/run_vidtest.py --frames 120          # or --mode close, or -- -depth 16
+python tools/tests/run_vidtest.py --frames 120          # or --mode close, or -- -depth 16
 ```
 
 The link line `build.py link` writes (`link.rsp`, in the VM):
@@ -188,8 +188,8 @@ doesn't reach it). d3d8.dll is loaded at run time by `DX8Wrapper::Init`, as in R
 
 ### 4.1 The test
 
-Regression check (D78): after any change to a library or to vidtest, run `python tools/harness/drawcheck.py run`
-(frame 900's draw-call groups, original vs ours, against `drawcheck_baseline.json`; tools/harness/README.md, drawcheck.py);
+Regression check (D78): after any change to a library or to vidtest, run `python tools/tests/drawcheck.py run`
+(frame 900's draw-call groups, original vs ours, against `drawcheck_baseline.json`; tools/tests/README.md, drawcheck.py);
 it must print PASS.
 
 `vidtest.exe` (our build) does what VIDTEST.EXE does:
@@ -221,7 +221,7 @@ and layout must be visible.
   folder, runs our vidtest.exe instead of the original and reads its `results.ini`.
 * **(d) Errors.** No asserts during the run. Every stub that is called is listed and justified.
 
-**Status 2026-10-25.** M2 is met on all four gates: (a), (b), (d), and (c) both by its repeatable check, `tools/harness/vidtest_e2e.py`, and by the one-time supervised E&BConfig run of D63 (passed 2026-10-25, evening: the original E&BConfig displayed every value our vidtest wrote; registry unchanged). Per-gate figures: library-matching.md §3.8 "M2 gate status".
+**Status 2026-10-25.** M2 is met on all four gates: (a), (b), (d), and (c) both by its repeatable check, `tools/tests/vidtest_e2e.py`, and by the one-time supervised E&BConfig run of D63 (passed 2026-10-25, evening: the original E&BConfig displayed every value our vidtest wrote; registry unchanged). Per-gate figures: library-matching.md §3.8 "M2 gate status".
 
 ### 4.2 Work items
 
@@ -265,7 +265,7 @@ and layout must be visible.
 * 2026-10-27 (builder L6): exact: the horizon scanner 0x4733C0, the companion object in new app/shared/landdmap.cpp (ctor 0x466BE0, dtor 0x466DE0 / 0x466D40, 0x466E70, 0x466F10, the DMap registry reader 0x468120, 0x467910; it is the Matrox displacement-mapped land, off on other hardware); functional, NOT EXACT: the horizon steps 0x46E120, 0x46F120, 0x470F80 / 0x472F80, the scanners 0x473780 / 0x473BC0 (frame), the companion's Matrox-only draw 0x466F60 and helpers (app +10 pairs). A trial in a worktree (not committed) linked VIDTEST on LandClass: Render 0x474B30 draws the land (the land group now has the original's A8R8G8B8 lightmap key; 170 draws / 97,580 prims against the original's 212 / 32,780), but without the decorations: drawcheck FAILs on the tree group and the land frames 600-900 differ 11-15% (trees missing; frames 1-550 0.9-4.0%).
 * 2026-10-28 (builder LD1, D101): the four undefined land symbols placed (P-L6-2): ~LandPatchClass 0x474560, ~LandPatchRecordClass 0x4749D0 (both kept out of line by `#pragma auto_inline(off)`) and 0x477E20 exact, 0x93D6C0 is WW3D2's TexProjectClass::Peek_Material_Pass (the +0x1218 vector holds TexProjectClass; land +3 pairs). VIDTEST draws its land with LandClass (P-L6-1): vidland.* deleted, the trees in programs/vidtest/viddeco.* (VIDTEST's own code, a render object drawn after the land, by the land's patch records' visibility and level). The LOD table 0xB7188C has eight entries (VIDTEST's Land LOD 7 read past our six: every patch at level 0). drawcheck frame 900: ours 2,191 draws / 83,028 prims / 173,408 verts, the prims and verts the original's (the land group 212 / 32,780 exactly; the trees 1,344 draws of the original's 23,695 prims where it draws 340); sbs mean 2.6-2.8% (vidland 1.9-2.4%), frames 600-900 2.8-3.0% (vidland 1.5-2.4%); results.ini LandPolyBudget 28000, LandLOD 7 as before.
 * 2026-10-28 (builder LD2): the lighting difference was VIDTEST's sun: Update_Lighting 0x4250B0 takes acos(sun.z) (0x5286A0 is the CRT's acos), so the record's SunAngle is the elevation; with asin LandClass shadowed 6,720 texels the original lights. The lightmap at frame 900 now equals the original's (824ff99). The trees come from the client's code: Create_Decorations 0x479D00 and Build_Decorations 0x47A2F0 (functional) fill the patch records Render draws; viddeco.* deleted. drawcheck frame 900: ours 1,187 / 83,028 / 173,408 in 50 groups, every group the original's (baseline updated); sbs mean 2.0-2.1%, frames 600-900 1.4-2.0%. The .dcb reader 0x4795D0, Load_Prototype_Names 0x478970 and Sample 0x463BF0 exact (Get_Height takes a Vector3); the .dcb writer 0x479A50 NOT EXACT (frame).
-* 2026-10-28 (builder LD3): D120 (drawcheck, vidtest_sbs, run_vidtest default to `-art build/art`, tools/harness/artdir.py); D119's Land_Set_Ref back to the client's Create_Get / Create_NEW (0x474080 ambiguous, D66 (vi)); the ini writer 0x4791D0 (NOT EXACT frame: stack slots only); new app/client/mainview.cpp with the zone loader 0x5137F0 and the wind loader 0x513B90 byte-exact (app +4 pairs with two template copies). drawcheck PASS, sbs mean 1.2 %. The stars / orbital loader 0x513700 is exact but blocked by clienttest's fake main view (attempts.csv). Build_Decorations' RefCountPtr form tried (no gain: the client calls vector<RefCountPtr<MeshClass>>::insert(it, n, x) 0x47D690 out of line).
+* 2026-10-28 (builder LD3): D120 (drawcheck, vidtest_sbs, run_vidtest default to `-art build/art`, tools/tests/artdir.py); D119's Land_Set_Ref back to the client's Create_Get / Create_NEW (0x474080 ambiguous, D66 (vi)); the ini writer 0x4791D0 (NOT EXACT frame: stack slots only); new app/client/mainview.cpp with the zone loader 0x5137F0 and the wind loader 0x513B90 byte-exact (app +4 pairs with two template copies). drawcheck PASS, sbs mean 1.2 %. The stars / orbital loader 0x513700 is exact but blocked by clienttest's fake main view (attempts.csv). Build_Decorations' RefCountPtr form tried (no gain: the client calls vector<RefCountPtr<MeshClass>>::insert(it, n, x) 0x47D690 out of line).
 * Open: Build_Decorations / Create_Decorations byte-exact, 0x513700 (clienttest), the ini reader 0x478B50 / writer 0x4791D0 exact.
 
 ## 5. Proposals

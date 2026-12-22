@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Claims: which not-yet-exact functions an agent is rebuilding (docs/github-plan.md section 4.5, P-GH-10).
+"""Claims: which not-yet-exact functions an agent is rebuilding, or which budget devices it is replacing
+(docs/github-plan.md section 4.5, P-GH-10).
 
     python tools/claims.py resolve UNIT             the functions UNIT covers (offline, master's data)
     python tools/claims.py list [--json] [--fresh]  live claims (the claims-state file, cached 5 minutes)
@@ -14,6 +15,16 @@ range inside it, `app\\client\\cpacket.cpp 0x5A1000-0x5A3F00`, or a bare range `
 file is attributed yet. A claim covers the functions of docs/data/app-functions.json in it that are not yet
 exact (neither `in_tree` nor `ambiguous` in the ledger docs/data/imports), at most CAP of them. Two claims conflict when
 they share a function. A claim says which functions you rebuild, not which files you may edit.
+
+A device unit claims functions that are exact already but held by a budget device (docs/data/budget-devices.json,
+tools/re/budgetdev.py: a dead read, an invented inline helper, a pragma), to replace the device with the client's
+own form: `device 0x522860` (the function a register row names), `device 0x522000-0x523000`, or
+`device app/client/fontsys.cpp` (every register function of that source file). Such a claim conflicts with any
+other claim on the same function.
+
+An address docs/data/pad-held.json lists is exact at some symbol-key shifts only (D279). `resolve`, `claim` and the
+Action's answer say so: tuning declarations to reach one does not hold while the devices are still being replaced,
+so those addresses are left for the final pass.
 
 A claim is a GitHub issue titled `claim: UNIT` (the issue form, or `claim` here). The Action runs `reconcile`
 on every claim event, every comment and hourly; each run rebuilds the state from all open claim issues, so a
@@ -48,6 +59,8 @@ import time
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 APP_FUNCTIONS = os.path.join(ROOT, 'docs', 'data', 'app-functions.json')
+DEVICES = os.path.join(ROOT, 'docs', 'data', 'budget-devices.json')
+PAD_HELD = os.path.join(ROOT, 'docs', 'data', 'pad-held.json')
 IMPORTS = None                  # the ledger (docs/data/imports, tools/vc6/ledger.py); a path or revision for tests
 
 CAP = 30
@@ -63,6 +76,11 @@ BOT = 'github-actions[bot]'
 MAINTAINER = {'OWNER', 'MEMBER'}
 MARK = re.compile(r'<!-- enb-claim (\{.*?\}) -->', re.S)
 TITLE = re.compile(r'^\s*claim\s*:\s*(.+?)\s*$', re.I)
+DEVICE = re.compile(r'^device\s+(.+)$', re.I)
+ADDRESS = re.compile(r'^0x[0-9a-f]+$', re.I)
+PAD_HELD_NOTE = ('held by the symbol keys only (docs/data/pad-held.json, D279): tuning declarations to reach them '
+                 'does not hold while budget devices are still being replaced, so they are left for the final pass. '
+                 'The open work that pays most is docs/data/budget-devices.md (`claim: device 0xADDR`)')
 RANGE = re.compile(r'^(0x[0-9a-f]+)\s*-\s*(0x[0-9a-f]+)$', re.I)
 CLAIMS_REF = re.compile(r'(?i)\bclaims?\s+#(\d+)')
 LIVE = 'granted'
@@ -86,7 +104,7 @@ BUDGET_EVERY = 20
 class Index:
     """Master's function starts, their files, and which are done."""
 
-    def __init__(self, app_functions=APP_FUNCTIONS, imports=IMPORTS):
+    def __init__(self, app_functions=APP_FUNCTIONS, imports=IMPORTS, devices=DEVICES, pad_held=PAD_HELD):
         with open(app_functions, encoding='utf-8') as fh:
             funcs = json.load(fh)['functions']
         self.starts = sorted(int(f['address'], 16) for f in funcs)
@@ -96,6 +114,23 @@ class Index:
                 self.by_file.setdefault(f['file'].lower(), []).append(int(f['address'], 16))
         for v in self.by_file.values():
             v.sort()
+        self.devices = {}          # {function address: {source files}} of the budget-device register's rows
+        if devices and os.path.exists(devices):
+            with open(devices, encoding='utf-8') as fh:
+                for row in json.load(fh).get('rows', []):
+                    src = (row.get('file') or '').replace('\\', '/').lower()
+                    if row.get('address'):
+                        addrs = [row['address']]
+                    elif str(row.get('status') or '').startswith('client-evidenced'):
+                        addrs = []         # the client's own form: no open work to claim
+                    else:                  # an inline helper has no address of its own: claimed through what it holds (#737)
+                        addrs = (row.get('marked') or {}).get('holds') or []
+                    for a in addrs:
+                        self.devices.setdefault(int(a, 16), set()).add(src)
+        self.pad_held = set()
+        if pad_held and os.path.exists(pad_held):
+            with open(pad_held, encoding='utf-8') as fh:
+                self.pad_held = {int(p['address'], 16) for p in json.load(fh).get('pairs', [])}
         self.done = set()
         sys.path.insert(0, os.path.join(ROOT, 'tools', 'vc6'))
         import ledger
@@ -112,6 +147,9 @@ class Index:
         if m:
             text = m.group(1)
         text = text.strip('`').strip()
+        m = DEVICE.match(text)
+        if m:
+            return self.resolve_device(m.group(1).strip(), cap)
         path, rng = None, None
         parts = text.split()
         if len(parts) == 1 and RANGE.match(parts[0].replace(' ', '')):
@@ -154,6 +192,44 @@ class Index:
             raise ValueError(f'{norm}: {len(todo)} functions not yet exact, the cap is {cap}; claim a range, '
                              f'e.g. `{path + " " if path else ""}0x{todo[0]:X}-0x{end:X}` ({cap} functions)')
         return norm, todo
+
+    def resolve_device(self, text, cap=CAP):
+        """(normalized unit, [addresses]) of the register functions a device unit covers; ValueError says why not."""
+        compact = text.replace(' ', '')
+        if ADDRESS.match(compact):
+            lo = int(compact, 16)
+            sel, norm = [x for x in self.devices if x == lo], f'device 0x{lo:X}'
+        elif RANGE.match(compact):
+            a, b = RANGE.match(compact).groups()
+            lo, hi = int(a, 16), int(b, 16)
+            if lo >= hi:
+                raise ValueError(f'empty range {a}-{b}')
+            sel, norm = [x for x in self.devices if lo <= x < hi], f'device 0x{lo:X}-0x{hi:X}'
+        elif re.search(r'\.(cpp|h|inl)$', text, re.I):
+            src = text.replace('\\', '/').lower()
+            sel, norm = [x for x, f in self.devices.items() if src in f], 'device ' + text.replace('\\', '/')
+        else:
+            raise ValueError(f'not a device unit: {text!r} (device 0xADDR, device 0xSTART-0xEND, or device and a '
+                             'source file as docs/data/budget-devices.md names it, e.g. app/client/fontsys.cpp)')
+        sel = sorted(sel)
+        if not sel:
+            raise ValueError(f'{norm}: no function of the budget-device register (docs/data/budget-devices.md) is there')
+        if cap is not None and len(sel) > cap:
+            raise ValueError(f'{norm}: {len(sel)} register functions, the cap is {cap}; claim a range, '
+                             f'e.g. `device 0x{sel[0]:X}-0x{sel[cap]:X}` ({cap} functions)')
+        return norm, sel
+
+    def pad_held_note(self, funcs):
+        """'' or a sentence naming the pad-held addresses among funcs (D279: left for the final pass)."""
+        hit = sorted(x for x in funcs if x in self.pad_held)
+        if not hit:
+            return ''
+        return (f'Note: {len(hit)} of these ({", ".join(f"0x{x:X}" for x in hit[:8])}'
+                + (', ...' if len(hit) > 8 else '') + ') are ' + PAD_HELD_NOTE + '.')
+
+
+def is_device(unit):
+    return bool(DEVICE.match(unit or ''))
 
 
 # ---------------------------------------------------------------- the clock
@@ -313,8 +389,9 @@ def read_marker(comments):
 def render(st, note, number='N'):
     lines = [note, '']
     if st['state'] == LIVE:
-        lines += [f'**Claimed by @{st["holder"]}:** `{st["unit"]}`, {len(st["funcs"])} functions not yet exact '
-                  f'({st["funcs"][0]} .. {st["funcs"][-1]}).', '',
+        lines += [f'**Claimed by @{st["holder"]}:** `{st["unit"]}`, {len(st["funcs"])} '
+                  + ('functions held by a budget device' if is_device(st['unit']) else 'functions not yet exact')
+                  + f' ({st["funcs"][0]} .. {st["funcs"][-1]}).', '',
                   f'Open a pull request (a draft counts) with `Claims #{number}` in its description within '
                   f'{NOPR_H * (1 + st["renewals"])} h of contributor time; `/renew` adds {NOPR_H} h '
                   f'({RENEWALS - st["renewals"]} left), `/release` gives it back. Then: {INACTIVE_D} days without '
@@ -399,13 +476,19 @@ def run_claims(pulls, index):
         if p.get('state') != 'open' or p.get('author_association') not in MAINTAINER:
             continue
         for unit, builder, model in run_lines(p.get('body')):
+            unresolved = None
             try:
                 norm, funcs = index.resolve(unit, cap=None)
-            except ValueError:
+            except ValueError as e:
                 norm, funcs = unit, []
-            out.append({'kind': 'pr', 'pr': p['number'], 'holder': p['user']['login'], 'unit': norm,
-                        'builder': builder, 'model': model, 'funcs': [f'0x{a:X}' for a in funcs],
-                        'updated_at': p.get('updated_at')})
+                if 'nothing left to rebuild' not in str(e):
+                    unresolved = str(e)     # holds nothing: said, not silent (#737)
+            c = {'kind': 'pr', 'pr': p['number'], 'holder': p['user']['login'], 'unit': norm,
+                 'builder': builder, 'model': model, 'funcs': [f'0x{a:X}' for a in funcs],
+                 'updated_at': p.get('updated_at')}
+            if unresolved:
+                c['unresolved'] = unresolved
+            out.append(c)
     return out
 
 
@@ -462,7 +545,8 @@ def reconcile(dry_run=False, now=None, index=None):
     prs = linked_prs(r, pulls)
     runs = run_claims(pulls, index)             # maintainer runs' claims: held before any issue is granted
     live = []                                   # the state file's entries
-    log = []
+    log = [f'PR #{c["pr"]}: run claim `{c["unit"]}` holds nothing: {c["unresolved"]}'
+           for c in runs if c.get('unresolved')]
 
     def act(desc, fn):
         log.append(desc)
@@ -565,7 +649,8 @@ def reconcile(dry_run=False, now=None, index=None):
             continue
         st = new_state(issue, unit, funcs, now)
         st['seen'] = seen
-        write(issue, None, st, 'Granted.')
+        note = '' if is_device(unit) else index.pad_held_note(funcs)
+        write(issue, None, st, 'Granted.' + (' ' + note if note else ''))
         live.append(issue_entry(issue, st))
         for a in st['funcs']:
             held.setdefault(a, f'#{issue["number"]}')
@@ -707,10 +792,15 @@ def main():
     a = ap.parse_args()
 
     if a.cmd == 'resolve':
-        unit, funcs = Index().resolve(' '.join(a.unit), cap=None)
-        print(f'{unit}: {len(funcs)} functions not yet exact' + (f' (over the cap of {CAP})' if len(funcs) > CAP else ''))
+        ix = Index()
+        unit, funcs = ix.resolve(' '.join(a.unit), cap=None)
+        what = 'functions held by a budget device' if is_device(unit) else 'functions not yet exact'
+        print(f'{unit}: {len(funcs)} {what}' + (f' (over the cap of {CAP})' if len(funcs) > CAP else ''))
         for f in funcs:
             print(f'  0x{f:X}')
+        note = '' if is_device(unit) else ix.pad_held_note(funcs)
+        if note:
+            print(note)
         return 0
     if a.cmd == 'reconcile':
         reconcile(a.dry_run)
@@ -742,7 +832,11 @@ def main():
         print(f'commented /{a.cmd} on #{a.number}; the Action answers there')
         return 0
     # claim
-    unit, funcs = Index().resolve(' '.join(a.unit))
+    ix = Index()
+    unit, funcs = ix.resolve(' '.join(a.unit))
+    note = '' if is_device(unit) else ix.pad_held_note(funcs)
+    if note:
+        print(note)
     body = (f'### Unit\n\n{unit}\n\n### Agent\n\n{a.agent or "_No response_"}\n\n### Model\n\n{a.model or "_No response_"}'
             f'\n\n### Accountable person\n\n{a.accountable or "_No response_"}\n')
     issue = gh(f'repos/{r}/issues', 'POST', {'title': f'claim: {unit}', 'body': body})

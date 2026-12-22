@@ -225,7 +225,7 @@ static bool												_LargeTextureExtraReductionEnabled = false;
 int														WW3D::LastFrameMemoryAllocations;
 int														WW3D::LastFrameMemoryFrees;
 
-int														WW3D::TextureFilter;
+int														WW3D::TextureFilter = 0;
 
 bool														WW3D::Lite = false;
 
@@ -1329,12 +1329,12 @@ void WW3D::Make_Screen_Shot( const char * filename_base, float gamma, int format
 
 	RECT bounds;
 	GetWindowRect(_Hwnd,&bounds);
-	int w=bounds.right-bounds.left;
-	int h=bounds.bottom-bounds.top;
+	int offset=bounds.left;
 	bounds.left=0;
+	bounds.right-=offset;
+	offset=bounds.top;
 	bounds.top=0;
-	bounds.right=w;
-	bounds.bottom=h;
+	bounds.bottom-=offset;
 
 	D3DLOCKED_RECT lrect;
 
@@ -1684,12 +1684,12 @@ void WW3D::Update_Movie_Capture( void )
 
 	RECT bounds;
 	GetWindowRect(_Hwnd,&bounds);
-	int w=bounds.right-bounds.left;
-	int h=bounds.bottom-bounds.top;
+	int offset=bounds.left;
 	bounds.left=0;
+	bounds.right-=offset;
+	offset=bounds.top;
 	bounds.top=0;
-	bounds.right=w;
-	bounds.bottom=h;
+	bounds.bottom-=offset;
 
 	D3DLOCKED_RECT lrect;
 
@@ -2077,11 +2077,10 @@ void WW3D::Set_Gamma(float gamma,float bright,float contrast,bool calibrate)
 //       0x9183A7, the TGA and BMP writers) with E&B's third format: 'jpg' (0x9182DB) and a JPG case that saves through a
 //       stack JPEGWriterClass (0x918543: ctor 0x9E3850, Write 0x9E3870, dtor 0x9E3860), plus the window rectangle moved to
 //       the origin before LockRect (0x918403). ZH's ScreenShotFormatEnum is not declared: the cases are 0, 1, 2.
-//       NOT EXACT 0x9182C0 (register-only: the rectangle block's load order and registers, 5 masked rows; attempts.py show 0x9182C0)
-// EnB: WW3D::Update_Movie_Capture (line 1570 at the freeze): E&B moves the window rectangle to the origin after
-//       GetWindowRect, as in its Make_Screen_Shot (0x918B68: the size into right / bottom, left and top zeroed before
-//       LockRect, then width / height from the moved rectangle). NOT EXACT 0x918B20 (register-only: the same 5-row block as
-//       Make_Screen_Shot's 0x918403; attempts.py show 0x918B20)
+//       One offset for both axes follows the client's reuse of eax for left and top at 0x918403 and 0x918411.
+// EnB: WW3D::Update_Movie_Capture (line 1570 at the freeze): E&B (0x918B20) moves the window rectangle to the
+//       origin after GetWindowRect and reads its width and height again after LockRect. As in Make_Screen_Shot,
+//       one offset for both axes follows the client's reuse of eax for left and top at 0x918B68 and 0x918B76.
 // EnB: Line 119 at the freeze: #include "unknown_jpeg.h" (JPEGWriterClass, Make_Screen_Shot's JPG case), on a blank line
 // EnB: Line 1688 at the freeze: Zero Hour's (0x918DA0 with _Invalidate_Textures inlined, 0x918E60), placed as the
 //       client orders them
@@ -2101,3 +2100,6 @@ void WW3D::Set_Gamma(float gamma,float bright,float contrast,bool calibrate)
 //       Set_Gamma(float gamma,float bright,float contrast,bool calibrate=true): 0x919090 (?Set_Gamma@WW3D@@SAXMMM_N@Z,
 //       after Render_And_Clear_Static_Sort_Lists 0x919020) pushes 1 for DX8Wrapper::Set_Gamma's uselimit and calls
 //       0x926E80; Renegade's ww3d.cpp has no Set_Gamma (callers 0x5146D0, 0x442AC0)
+// EnB: WW3D::TextureFilter (line 228 on 2026-12-16): defined "= 0" as in Zero Hour's copy: the client's .bss puts it
+//       among the zero-initialised definitions in definition order (0xBFAE88, after _LargeTextureExtraReductionEnabled
+//       0xBFAE84, before Lite 0xBFAE8C), not in the hashed group

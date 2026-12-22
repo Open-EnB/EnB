@@ -19,19 +19,19 @@ public:
 	PermStringEntryClass *Next;		// +0x08  // NAME 2: describes what it does
 };
 
-static PermStringEntryClass **s_Table;		// 0xBE3B30 (the asserts' name)
-static int s_Table_Size;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
-static int s_Init_Count;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; was s_Count: after the asserts' s_Table
+static PermStringEntryClass **s_Table = NULL;		// 0xBE3B30 (the asserts' name)  // NAME 5 assert
+static int s_Table_Size = 0;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
+static int s_Init_Count = 0;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; was s_Count: after the asserts' s_Table
 
-static bool Is_Prime(int number)  // device (D302): inline-helper, holds 0x4ADC50 0x4ADD40 (written out with a flag local 0x4AE1E0 stays exact but the unit's two $E initialisers are lost in the verify; with a break and test 0x4AE1E0 residue 2; DV5)  // NAME 3 agree qwen+sonnet [number 2]: describes what it does
-{
-	for (int i = 2; i < number; i++) {
-		if (number % i == 0) {
-			return false;
-		}
-	}
-	return true;
-}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -63,16 +63,16 @@ static void Create_Table()	// NAME 2 builder: makes the table on the first PermS
 		G_ASSERT(s_Table == 0);
 		if (s_Table == 0) {
 			int size = 1500;
-			while (!Is_Prime(size)) {
+			for (;;) {
+				bool prime = true;	// NAME 2 builder: no divisor found so far
+				for (int divisor = 2; divisor < size; ++divisor) {	// NAME 2 builder
+					if (size % divisor == 0) { prime = false; break; }
+				}
+				if (prime) break;
 				size++;
 			}
 			s_Table_Size = size;
 			s_Table = new PermStringEntryClass *[s_Table_Size];
-
-
-
-
-
 			G_ASSERT(s_Table);
 			memset(s_Table, 0, s_Table_Size * sizeof(PermStringEntryClass *));
 		}
@@ -237,7 +237,7 @@ PermStringInit::~PermStringInit()	// NAME 5 thunk confirmed (permstr.h)
 **
 **	client.exe 0x4ADC50-0x4AE371: PermString's table (Jenkins' one-at-a-time hash without the
 **	final mix, chained slots). Rebuilt: PermStringInit's constructor 0x4AE1E0 (asserts on the
-**	client's lines 63 and 76; the prime search is an inlined helper, Is_Prime here) and destructor
+**	client's lines 63 and 76; the divisor search starts at 2 for each size) and destructor
 **	0x4AE2D0 (line 85), Find 0x4ADE20 (line 128; the entry's constructor, line 213, inlined),
 **	Print_Statistics 0x4ADFF0, operator+= 0x4AE070, PermStringEntryClass's constructor 0x4AE140 and
 **	destructor 0x4AE1B0. The table code (asserts on lines 63, 76, 85) is in two file-static helpers that

@@ -18,7 +18,7 @@ extern void * FontData[STYLE_COUNT];
 extern unsigned char * Remaps[REMAP_COUNT];
 extern int RemapSizes[REMAP_COUNT];
 extern ConvertClass * Converter;
-extern PaletteClass Palette;
+extern PaletteClass RemapPalette;	// NAME 2 builder: order-fit (bssorder, 6 variables), fontpal.pcx's palette; was Palette
 extern WWFontClass DefaultFont;
 extern char Default_Palette[768];	// NAME 3 agree qwen+sonnet; was Unknown_B8F870
 

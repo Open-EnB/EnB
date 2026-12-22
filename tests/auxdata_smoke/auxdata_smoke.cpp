@@ -2,7 +2,7 @@
 // M1.2's check (milestones.md 2.2: harness (b) on a hand-built root): a hand-built root goes through the rebuilt
 // encoder side (DeltaListClass, RecordTableClass, the records, DeltaListSetClass::Write) and back
 // through DeltaContainer::Decode (both codecs, the lookup build), and the decoded tree
-// re-encodes to the same bytes. Built and run by tools/harness/auxdata_smoke.py.
+// re-encodes to the same bytes. Built and run by tools/tests/auxdata_smoke.py.
 #include <stdio.h>
 #include <string.h>
 #include "delta.h"

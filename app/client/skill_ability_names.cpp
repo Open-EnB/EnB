@@ -243,10 +243,10 @@ void SkillAbilityNamesDatabase::Unknown_815720(std::string *string, int ability_
 	*string += ability->Name + buffer;
 	SplitStringClass split(ability->Description.c_str(), 40.0f, 0);
 	for (unsigned int i = 0; i < split.Count(); i++) {
-		*string += split.Get(i);
+		const char *line = split.Get(i);	// NAME 2 builder: the split line returned at 0x8158F2
+		string->append(line, std::char_traits<char>::length(line));
 		*string += "\n";
 	}
-	string->size();	// device (D302): dead-read, holds 0x815720; no code: spends the inline budget the client spends here (its _Eos, _Tidy out of line, the last append's _Grow inline)
 	if (below) {
 		_snprintf(buffer, sizeof(buffer), "\nRequires Level %d Skill Upgrade", ability->Unknown18);
 		string->append(buffer);

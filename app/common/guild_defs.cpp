@@ -15,7 +15,7 @@
 
 
 
-static inline bool Is_Valid_Guild_Rank(int v) { return(v >= GUILD_RANK_NONE && v < NUM_GUILD_RANKS); }	// inlined into String_To_Value (its compare order)  // device (D302): inline-helper, holds 0x83D7D0 (written out: residue 10; DV5)	// NAME 3 agree qwen+sonnet [v 2]: what it does
+
 
 // 0x83D7D0
 bool String_To_Value(const char *buf, GuildRankType *value)
@@ -25,14 +25,14 @@ bool String_To_Value(const char *buf, GuildRankType *value)
 	if (sscanf(buf, "%d", &v) < 1) {
 		return(false);
 	}
-	if (!Is_Valid_Guild_Rank(v)) {
+	bool valid = v >= GUILD_RANK_NONE && v < NUM_GUILD_RANKS;	// NAME 2 builder: signed bounds at 0x83D816 and 0x83D81B
+	if (!valid) {
 		*value = GUILD_RANK_NONE;
 	} else {
 		*value = (GuildRankType)v;
 	}
 	return(true);
 }
-
 
 
 
@@ -59,6 +59,6 @@ const char *Type_Name(GuildRankType value)
 **	The object runs from 0x83D7D0 (after unknown_83d740's 0x83D740) to its guarded <string> initialiser
 **	0x83D8D0; its data starts with the __FILE__ string 0xBA9AB8 and 'GuildRankType' (0xBA9AEC), and
 **	guild_strings.cpp's table (0xBA9B00) follows. The FAIL_IFs pin lines 23 and 45. String_To_Value keeps
-**	a number in -1..9 and stores -1 for any other; the range test is an inline helper (written out, the
-**	compiler places the in-range store first).
+**	a number in -1..9 and stores -1 for any other. The client stores the fallback at 0x83D826
+**	and the parsed rank at 0x83D831. Naming the range test preserves that branch order.
 */

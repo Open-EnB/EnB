@@ -5,8 +5,8 @@
 // 0x8190D0
 TimeManagerClass *TimeManagerClass::Get_Instance()
 {
-	static TimeManagerClass _instance;	// 0xBE8E68  // NAME 2: describes what it does
-	return(&_instance);
+	static TimeManagerClass _manager;	// 0xBE8E68  // NAME 2 builder; was _instance: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak)
+	return(&_manager);
 }
 
 // 0x819190

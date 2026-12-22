@@ -23,7 +23,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "ui_talkt.h"
-
+#include <utility>
 
 
 
@@ -59,7 +59,7 @@ enum { NPC_LINE_COUNT = 6, ANSWER_COUNT = 5, BTTN_EXIT = 6, BTTN_MORE = 7, BTTN_
 static const char *Mesh_Names[] = { "TLI00A", "TLI02A" };	// 0xB8BBC4: the meshes by Mode; 0x64E7A0 reads [2], the pad zero at 0xB8BBCC (S+S/5)  // NAME 3 agree qwen+sonnet; was Unknown_B8BBC4: neutral (D10)
 
 inline bool Quit_Talk_Tree(int action) { return(action < 0); }	// NAME 2 builder [action 3 agree]: the FAIL_IF's
-inline void Unknown_Empty(std::string &text) { text.erase(); }	// device (D302): inline-helper, holds 0x64B940 (erase(), = "" or erase(begin, end) at the site: res 87 / 31 / 163, DV1)	// NAME 1 neutral [text 3 agree]: neutral (D10): a codeless layer
+
 
 
 
@@ -94,7 +94,7 @@ TalkTreeInterface::~TalkTreeInterface()
 	Unknown_BE67BC->Unload(IniFileName);
 	delete [] IniFileName;
 	IniFileName = NULL;
-	Unknown_Empty(NPCText);
+	Unknown_64CFF0();
 	if (ActiveUI) {
 		ActiveUI = NULL;
 	}
@@ -532,35 +532,35 @@ bool TalkTreeInterface::Unknown_64D3E0()
 	return(Quit_Talk_Tree(QuitAction));
 }
 
-// 0x64D400; D130: the dead Responses.size() read after the second append is not the client's: it sends that append's _Grow out of line as in the client
+// 0x64D400
 bool TalkTreeInterface::Process_Input(int event_id)
 {
+	const std::pair<const char *, int> select_sound("Roll_Select02b.wav", 2);	// NAME 2 builder: 0x64D422 and 0x64D48B pass the sound name and mode
 	switch (event_id) {
 		case 6:
 		case 11:
-			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
+			SoundLibrary::Play_2D_Sound(select_sound.first, select_sound.second);
 			SelectedResponse = TALK_TREE_QUIT;
 			Unknown150 = true;
 			return(true);
-		case 7:
+		case 7: {
 			if (!Buttons[BTTN_MORE]->Is_Enabled()) {
 				return(true);
 			}
-			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
+			const std::pair<const char *, int> click("fontclick.wav", 2);	// NAME 2 builder: 0x64D45F passes the sound name and mode
+			SoundLibrary::Play_2D_Sound(click.first, click.second);
 			Buttons[BTTN_MORE]->Enable(false);
 			Unknown_64DB20(false);
 			return(true);
+		}
 		case 9:
-			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
+			SoundLibrary::Play_2D_Sound(select_sound.first, select_sound.second);
 			Unknown_64E430(false);
 			return(true);
 		case 12:
 			return(true);
 	}
 	event_id--;
-
-
-
 
 
 
@@ -608,14 +608,14 @@ bool TalkTreeInterface::Process_Input(int event_id)
 	FAIL_IF(event_id >= (int)Responses.size()) return(true);
 	SelectedResponse = Responses[event_id].Unknown00;
 	Unknown_64D100();
-	PlayerReplyText += Responses[event_id].Text;
-	PlayerReplyText += " "; Responses.size();	// device (D302): dead-read x1, holds 0x64D400; dead read (D130)
-	SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
+	PlayerReplyText += Responses[event_id].Text; PlayerReplyText += " ";
+	const std::pair<const char *, int> click("fontclick.wav", 2);	// NAME 2 builder: 0x64D683 passes the sound name and mode
+	SoundLibrary::Play_2D_Sound(click.first, click.second);
 	Unknown150 = true;
 	return(true);
 }
 
-// 0x64D770; D272: the two dead NpcSoundFileName.max_size() reads before the erase are not the client's: a budget device, with them the erase's nested _Grow calls max_size out of line as the client does (one read changes nothing, four send more out)
+// 0x64D770
 void TalkTreeInterface::Update_Render()
 {
 	MeshInterfaceClass::Update_Render();
@@ -629,9 +629,10 @@ void TalkTreeInterface::Update_Render()
 		Deactivate();
 	}
 	if (!NpcSoundFileName.empty() && !NPCSpeechHandle) {
-		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(NpcSoundFileName.c_str(), 1));
+		const std::string &name = NpcSoundFileName;	// NAME 2 [name 2]: Play_Dialog's file name at +0x11C
+		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(&name[0], 1));
 		if (!NPCSpeechHandle) {
-			NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.erase();	// device (D302): dead-read x2, holds 0x64D770; two dead reads (D272)
+			NpcSoundFileName.erase();
 		}
 	}
 	Unknown_64E7A0();
@@ -663,7 +664,6 @@ void TalkTreeInterface::Unknown_64DB20(bool restart)
 {
 	if (restart) {
 		NextLine = 0;
-
 
 
 

@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -124,11 +124,11 @@ inline float NormalCone::Get_Coplanar_Normals(const Vector3 & Input, Vector3 & O
 	// Make a matrix3 which uses it as an axis of rotation and
 	// rotate this about that axis twice, once +Angle, once -Angle.
 	float radians = (1.0f - Angle) * WWMATH_PI * 0.5f;
-	Matrix3 m1(cross, radians);
-	Matrix3 m2(cross, -radians);
+	Matrix3x3 m1(cross, radians);
+	Matrix3x3 m2(cross, -radians);
 
-	Matrix3::Rotate_Vector(m1, *this, & Output1);
-	Matrix3::Rotate_Vector(m2, *this, & Output2);
+	Matrix3x3::Rotate_Vector(m1, *this, & Output1);
+	Matrix3x3::Rotate_Vector(m2, *this, & Output2);
 
 	return length;
 }
@@ -241,3 +241,8 @@ inline float NormalCone::Smallest_Dot_Product(const Vector3 & Input)
 }
 
 #endif
+
+// Earth & Beyond client (reconstruction): changes to Renegade's normalcone.h
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

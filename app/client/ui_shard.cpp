@@ -27,7 +27,7 @@
 #include "fontmanager.h"
 #include "fontdatabase.h"
 #include "..\shared\ro_funcs.h"
-
+#include <utility>
 #include "..\shared\auth_product.h"
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_class.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
@@ -265,8 +265,6 @@ bool ShardInterface::Process_Input(int key)
 }
 
 
-static inline void Clear_Result(LoginTaskClass *task) { task->Unknown0020 = 0; task->Error = 0; }	// device (D302): inline-helper, holds 0x616A10 (written out at both sites: residue 8; DV5)	// NAME 3 agree qwen+sonnet [task 2]: neutral (D10): the client loads the task once for both stores
-
 // @0x616A10
 void ShardInterface::Unknown_616A10()
 {
@@ -311,12 +309,14 @@ void ShardInterface::Unknown_616A10()
 				case 12: CharacterView->NarratorRObj->Start_Tutorial("NameRepeatCharacters", true); break;
 				case 13: CharacterView->NarratorRObj->Start_Tutorial("NameRestricted", true); break;
 			}
-			Clear_Result(LoginTask);
-		} else {
-			if (LoginTask->Unknown001D) {
-				Clear_Result(LoginTask);
-				CharacterView->NarratorRObj->Start_Tutorial("AllGood", true);
-			}
+			LoginTaskClass *task = LoginTask;	// NAME 2 builder: both stores use the same task
+			task->Unknown0020 = 0;
+			task->Error = 0;
+		} else if (LoginTask->Unknown001D) {
+			LoginTaskClass *task = LoginTask;	// NAME 2 builder: both stores use the same task
+			task->Unknown0020 = 0;
+			task->Error = 0;
+			CharacterView->NarratorRObj->Start_Tutorial("AllGood", true);
 		}
 	}
 	if (CharacterView->Unknown_67B2B0()) {
@@ -503,32 +503,32 @@ void ShardInterface::Unknown_617660(bool named)
 }
 
 
-// The one-element insert(at, x) spends two units of VC6's inline budget, two dead size() reads the other two (the final
-// ~list's it++ and erase(it) out of line as the client; 0 or 1 read: 17; any place in the function, NI 2026-12-04).
+// 0x6177F5 skips keys equal to the current population. The insertion at 0x617887 can invalidate both iterators.
+// 0x61788C advances the list after the two stack copies. The list destructor calls postincrement at 0x6178D9.
 // @0x6176F0
 void ShardInterface::Unknown_6176F0()
 {
 	SortedGalaxies.clear();
-	SortedGalaxies.size(); SortedGalaxies.size();	// device (D302): dead-read x2, holds 0x6176F0 0x5601B0 (N36 2026-12-06 measure; erase(begin, end), resize(0), an empty() / size() test and a pop_back loop for the clear all worse: residue 42-76)
-
-
-
-	std::list<GalaxyInfoClass> galaxies(LoginTask->Galaxies);	// NAME 2 builder
-	for (std::list<GalaxyInfoClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {	// NAME 1 neutral
-		GalaxyInfoClass galaxy = *it;	// NAME 1 neutral
-		std::vector<GalaxyInfoClass>::iterator at = SortedGalaxies.begin();	// NAME 1 neutral
-		while (at != SortedGalaxies.end() && (unsigned int)at->Unknown54 <= (unsigned int)galaxy.Unknown54) {
-			at++;
-		}
-		GalaxyInfoClass entry(galaxy);	// NAME 1 neutral
-		if (entry.Unknown5C != 0) {
-			SortedGalaxies.insert(at, entry);
-		}
+	std::list<GalaxyInfoClass> galaxies(LoginTask->Galaxies);	// NAME 2 builder: 0x617736 takes a snapshot of +0xF6C
+	if (galaxies.begin() != galaxies.end()) {
+		std::list<GalaxyInfoClass>::iterator it = galaxies.begin();	// NAME 2 builder: ebp at 0x617781
+		do {
+			{
+				GalaxyInfoClass galaxy = *it;	// NAME 2 builder: the first copy at 0x61778B
+				typedef std::vector<GalaxyInfoClass>::iterator GalaxyIterator;	// NAME 2 builder: 0x6177F7 advances by 0x60
+				GalaxyIterator first = SortedGalaxies.begin();	// NAME 2 builder: 0x6177E2 loads +0xDC first
+				std::pair<GalaxyIterator, GalaxyIterator> range(first, SortedGalaxies.end());	// NAME 2 builder: eax and ecx at 0x6177EE
+				while (range.first != range.second && (unsigned int)range.first->Unknown54 <= (unsigned int)galaxy.Unknown54) {
+					range.first++;
+				}
+				GalaxyInfoClass entry(galaxy);	// NAME 2 builder: 0x617805 addresses the second copy
+				if (entry.Unknown5C != 0) SortedGalaxies.insert(range.first, entry);
+			}
+			it++;
+		} while (it != galaxies.end());
 	}
 	Unknown_616DA0();
 }
-
-
 // @0x6179D0
 void ShardInterface::Unknown_6179D0(int row)
 {

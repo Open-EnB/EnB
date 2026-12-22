@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "shared\duration.h"
 #include "sclient.h"
+#include "chat_debug.h"
 #include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950); PLACEMENT: provisional (D137): by emission order alone, the client's include list would settle it
 #include "fontmanager.h"	// FontSys: ui_line_display.h's text objects
 #include "co_data.h"
@@ -71,6 +72,7 @@
 #include <time.h>
 #include <string>
 #include <vector>
+#include <functional>
 static std::string Unknown_BE7D58("critical_hit_1.wav");	// 0xBE7D58 (initialiser 0x733280, atexit 0x733340): ui_cpit.cpp's EMP sound text, nothing here reads it  // NAME 1: neutral (D10). rs_track.cpp's render object (Class_ID 0x10001): the render states the packets switch
 #include "..\shared\rs_track.h"
 #define RSTRACK_CLASSID	0x10001	// NAME 2: the class id the handlers test
@@ -80,8 +82,6 @@ static std::string Unknown_BE7D58("critical_hit_1.wav");	// 0xBE7D58 (initialise
 #include "..\packets\pklogoff.h"
 static float Unknown_B95308 = 0.01f;	// 0xB95308: no code reads it (.data after the emote tables, no other copy in the client)  // NAME 1: neutral (D10)  // placement provisional (D137): a file static after the tables, no header of cpacket's alone
 static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: neutral (D10)
-
-
 #include "sound_manager.h"	// SoundManagerClass (the global 0xBE82A4): the sound packets' 0x75AE30 / 0x75B0D0 / 0x75B170 / 0x75B2B0
 
 
@@ -118,7 +118,7 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 
 
 // co.h's +0xC8 Colorization: the object's colorization regions, which COLORIZATION 17 assigns
-// (0x73F770, their vector's operator=)
+// The client calls vector operator= at 0x735F33 (0x73F770). The VC6 adapter spelling is inferred.
 
 
 // eff_o.cpp's effects, their factory (cdecl) and the ends the packets fill: eff_o.h, included first
@@ -161,7 +161,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 
 
 
-inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }  // NAME 1 [Unknown_Set_Colorization, object, regions]: sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one)
+
 
 
 
@@ -399,8 +399,8 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 }
 
 
-static inline PositionalStateClass *Positional_State(PositionalStateClass *state) { return(state); }	// NAME 1 neutral [state 2]: (D10) a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads	// device (D302): inline-helper, holds 0x734130 (DV2 2026-12-09: without both layers res 5, one fewer Is_Valid_Float call out of line in the FAIL_IF chain; either one alone the same; != NULL tests and a nested test do not stand for it; the client's asserts read ->PositionalState directly, no accessor to try)
-// 0x734130 exact: locals for the leaf calls' state (ebp), one return after the avatar chain, the null object returning early (its jump shares the avatar return copy) and two Positional_State layers (the Is_Valid chain's cut set)
+
+// The direct avatar update and missing object return through the same profile exit at 0x7344AE.
 // 0x734130
 bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 {
@@ -414,16 +414,21 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 		sclient->Unknown_728180();
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
-	if (!object) return(true); { unsigned id = sclient->AvatarID;
+	if (!object) return(true);
+	{
+		unsigned id = sclient->Get_Avatar_ID();  // NAME 2 builder
 		if (GameID == id) {
-			static int requests;	// 0xBE7D6C  // NAME 1: what it counts
-			if (++requests > 32) {
+			static int time_request_clock;	// 0xBE7D6C  // NAME 2 builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests
+			if (++time_request_clock > 32) {
 				sclient->Send_Packet(&RequestTimePacketClass());
-				requests = 0;
+				time_request_clock = 0;
 			}
-			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == PositionalStateClass::AVATAR) {
-				AvatarPositionalStateClass *motion = (AvatarPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);	// NAME 2 builder: the object's avatar state
-			} else if (object->PositionalState && Positional_State(object->PositionalState)->Is_Client_Side()) {
+			if (object->PositionalState && object->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
+				AvatarPositionalStateClass *motion = (AvatarPositionalStateClass *)object->PositionalState;  // NAME 2 builder: the object's avatar state
+				motion->Unknown_717290(this, sclient->CurrentTime);
+				return(true);
+			}
+			if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == PositionalStateClass::AVATAR) {
 					((AvatarPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
@@ -434,7 +439,8 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 			} else {
 				delete object->PositionalState;
 				object->PositionalState = new AvatarPositionalStateClass(sclient->CurrentTime, this);
-			} return(true);
+			}
+			return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == PositionalStateClass::SHIP) {
 				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Update(sclient->CurrentTime, this);	// NAME 2 builder: the object's ship state
@@ -464,10 +470,10 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)  // NA
 	if (object) {
 		unsigned id = sclient->AvatarID;  // NAME 2 builder
 		if (GameID == id) {
-			static int requests;	// 0xBE7D70  // NAME 1: what it counts
-			if (++requests > 32) {
+			static int time_request_clock;	// 0xBE7D70  // NAME 2 builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests
+			if (++time_request_clock > 32) {
 				sclient->Send_Packet(&RequestTimePacketClass());
-				requests = 0;
+				time_request_clock = 0;
 			}
 			if (object->PositionalState && object->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
 				((AvatarPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
@@ -523,12 +529,6 @@ bool PlanetPositionalUpdatePacketClass::Process_Packet(void *instance)
 	}
 	return(true);
 }
-
-
-
-
-
-
 
 
 
@@ -852,7 +852,7 @@ bool ColorizationPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		Unknown_Set_Colorization(object, Regions);
+		std::mem_fun1_ref(&std::vector<ColorizationRegionStruct>::operator=)(object->Colorization, Regions);
 		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80EFF0(model, Regions, sclient->EnvironmentMapManager);
@@ -1340,7 +1340,7 @@ bool DeactivateRenderStatePacketClass::Process_Packet(void *instance)
 
 // (the debug flag is a named bool read after the zero stores: the form that gives the client its registers, edi for rtt and sclient, ebp:ebx for the correction; attempts.py show 0x737960)
 // 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves)
-#include "postate.h"	// State_Blend_Time (postate.cpp)
+#include "postate.h"	// State_Blend_Duration (postate.cpp)
 bool SetClientTimePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetClientTimePacketClass::Process_Packet()");
@@ -1351,7 +1351,7 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 	__int64 server_sent = ServerSent;
 	__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received;
 	__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;
-	State_Blend_Time = rtt.Get();
+	State_Blend_Duration = rtt.Get();
 	sclient->ServerTimeOffset = correction;
 	sclient->Unknown10D0 = 0;
 	sclient->LagAccumulator = 0;
@@ -1359,7 +1359,7 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 	if (debug) {
 		char buffer[256];
 		sprintf(buffer, "rtt = %u  correction = %d", rtt.Get(), sclient->ServerTimeOffset.Get());
-		sclient->Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
+		Print_Debug(sclient, buffer);
 	}
 	return(true);
 }
@@ -2482,8 +2482,8 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 
 // All five panel events turn +0x10 into a bool (0x73B8DA, 0x73BAAB, 0x73C03C, 0x73C172, 0x73C2D2).
 static inline bool Is_Chat_Event_Flag_Set(const ClientChatEventPacketClass *event) { return(event->Unknown10 != 0); }  // NAME 2 builder [event 2]: the +0x10 flag passed to the chat panel
-// A group member's status line ('<S>' then the member index 0 / 1, the name up to '`', the status after it) handed to the group window; true when the message was one (the client calls the name's range constructor 0x73F680 out of line: this layer, written in place, inlines it)
-static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy)
+// The '<S>' group symbol message carries the CONTEXT flag (0x64AD73, 0x64B33B, 0x596F1D), the name up to '`', then the symbol. 0x597164 stores the flag after lookup by name.
+static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy)
 
 
 // 0x73B150
@@ -2842,78 +2842,78 @@ const std::string &ClientChatEventPacketClass::Get_Unknown64()
 
 
 
-// The cases and the default reach the one exit (0x73D01A) by goto, only the FAIL_IF and !panel returns are returns (their own tails as the client's); the 8 size() reads are dead: VC6's inline budget (the client calls _Ucopy out of line in each case's vector copy)
+// Successful dispatch and the default share 0x73D01A. Only the two initial guards have their own profile exits.
 // 0x73CC90
 bool ClientChatListPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ClientChatListPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)instance;
+	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder
 	FAIL_IF(!sclient) return(true);
-	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
-	if (!panel) return(true); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size();	// device (D302): dead-read x8, holds 0x73CC90 (DV2 2026-12-09: without them res 43, frame 0xC against 8, vector copy constructor 0x73F950 / _Ucopy 0x47E480 inlined at other cases than the client's; empty() in the names test and a by-value names copy do not stand for them)
+	ChatPanelInterface *panel = sclient->ChatPanel.Peek();  // NAME 2 builder
+	if (!panel) return(true);
 	switch (Unknown0C) {
 		case 0: {
-			FriendsInterface *friends = panel->UnknownDC; if (friends) { friends->Unknown_5913E0(Unknown20, Unknown30); goto done; } }  // NAME 2 builder
-			break;
+			FriendsInterface *friends = panel->UnknownDC;  // NAME 2 builder
+			if (friends) {
+				friends->Unknown_5913E0(Unknown20, Unknown30);
+				goto done;
+			}
+		}
+		break;
 		case 1: {
-			PlayerOptionsInterface *d8 = panel->UnknownD8; if (d8) { d8->Unknown_5DA600(Unknown20); goto done; } }
-			break;
+			PlayerOptionsInterface *options = panel->UnknownD8;  // NAME 2 builder; was d8
+			if (options) {
+				options->Unknown_5DA600(Unknown20);
+				goto done;
+			}
+		}
+		break;
 		case 3: {
-			RadioListInterface *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Set_Channel_List(0, Unknown20); goto done; } }  // NAME 2 builder
-			break;
+			RadioListInterface *radio_list = panel->UnknownE4;  // NAME 2 builder; was e4
+			if (radio_list && !radio_list->State) {
+				radio_list->Set_Channel_List(0, Unknown20);
+				goto done;
+			}
+		}
+		break;
 		case 2: {
-			RadioListInterface *e4 = panel->UnknownE4; RadioAdminInterface *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Set_Channel_List(1, Unknown20); goto done; }  // NAME 2 builder [e8 2]
-			if (e8) { e8->Set_Member_List(Unknown20); goto done; } }
-			break;
+			RadioListInterface *radio_list = panel->UnknownE4;  // NAME 2 builder; was e4
+			RadioAdminInterface *radio_admin = panel->UnknownE8;  // NAME 2 builder; was e8
+			if (radio_list && radio_list->State == 1) {
+				radio_list->Set_Channel_List(1, Unknown20);
+				goto done;
+			}
+			if (radio_admin) {
+				radio_admin->Set_Member_List(Unknown20);
+				goto done;
+			}
+		}
+		break;
 		default:
 			goto done;
 	}
 	switch (Unknown0C) {
-		case 0: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Friends:", 0); break;
-		case 1: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Ignored:", 0); break;
+		case 0: Print_Debug(sclient, "Friends:"); break;
+		case 1: Print_Debug(sclient, "Ignored:"); break;
 		case 2: sclient->Print(0x17, "Members of channel %s:", Unknown10.c_str()); break;
-		case 3: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Active channels:", 0); break;
-		case 4: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Current channels:", 0); break;
+		case 3: Print_Debug(sclient, "Active channels:"); break;
+		case 4: Print_Debug(sclient, "Current channels:"); break;
 	}
-	{ std::vector<std::string> &names = Unknown20; if (names.size() != 0) {
-		for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); it++) {
-			sclient->Unknown_74D990(CHAT_TYPE_DEBUG, (char *)it->c_str(), 0);
+	{
+		std::vector<std::string> &names = Unknown20;  // NAME 2 builder
+		if (names.size()) {
+			std::vector<std::string>::iterator it = names.begin();  // NAME 2 builder
+			if (it != names.end())
+				do {
+					Print_Debug(sclient, (char *)it->c_str());
+				} while (++it != names.end());
+		} else {
+			Print_Debug(sclient, "<none>");
 		}
-	} else {
-		sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "<none>", 0);
-	} }
-done:	return(true);
+	}
+done:
+	return(true);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -82,7 +82,14 @@ void DeltaChangeTableClass::Mark_Sent(DeltaItem *delta)  // NAME 2 builder [delt
 
 void MarkSentVisitorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 {
-	Table->Set_Entry_Sent(delta->Unknown7C, delta->ChangeState);
+	DeltaChangeTableClass *table = Table;	// NAME 2 builder: table visited by Mark_Sent
+	unsigned int stamp = delta->ChangeState;	// NAME 2 builder: state at the time of sending
+	ChangeEntryClass *entry = &table->Entries[delta->Unknown7C];	// NAME 2 builder: field indexed by its id
+	entry->Changed = 0;
+	entry->Sent = entry->Size;
+	entry->First = table->Time;
+	entry->Last = table->Time;
+	entry->Stamp = stamp;
 }
 
 void MarkSentVisitorClass::Visit(DeltaContainer *delta)
@@ -99,16 +106,9 @@ void MarkSentVisitorClass::Visit(DeltaContainer *delta)
 	Visit_Children(delta);
 }
 
-inline ChangeEntryClass *DeltaChangeTableClass::Set_Entry_Sent(int id, unsigned int stamp)	// device (D302): inline-helper, holds 0x4AB780 (written out in the visitor: 0x4AB780 lost; DV5)	// NAME 2 builder [id 2, stamp 2]: what it does
-{
-	ChangeEntryClass *entry = &Entries[id];
-	entry->Changed = 0;
-	entry->Sent = entry->Size;
-	entry->First = Time;
-	entry->Last = Time;
-	entry->Stamp = stamp;
-	return entry;
-}
+
+
+
 
 void DeltaChangeTableClass::Clear_Sent(int id)
 {

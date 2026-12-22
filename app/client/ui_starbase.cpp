@@ -145,8 +145,8 @@ void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)	// NAME 1 [c
 	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
 }
 
-inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0B) { c = 3; } else if (RoomInfo->Unknown0A) { c = 2; } return(c); }	// device (D302): inline-helper, holds 0x640810 0x6444A0 (N21 2026-12-05: read in place 0x640810 0 -> 206 and 0x6444A0 lost; 0x640D80's ternary in place 112)  // NAME 1 neutral [c]: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown
-inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }	// device (D302): inline-helper, holds 0x6333E0 0x6366A0 0x640810 0x642740 (N21 2026-12-05: UnknownB0->Info in place 9 / 4 / 12 / 102; as an inline StarbaseViewClass::Get_Info accessor all exact but 0x642740, 86)
+
+
 
 
 
@@ -445,8 +445,10 @@ StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int i
 	UnknownB0 = View->Unknown_30();
 	KeyList.Add(KernelEventClass(2, 0), (void *)0x2B);
 	KeyList.Add(KernelEventClass(2, 0x1000), (void *)0x2C);
-	RoomInfo = Get_Info()->Find_Room(Unknown_B8A870[Room]);
-	int column = Get_Info()->Style;	// NAME 2 builder
+	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	RoomInfo = info_list->Find_Room(Unknown_B8A870[Room]);
+	info_list = UnknownB0->Info;	// 0x6337FE reloads the view after Find_Room.
+	int column = info_list->Style;	// NAME 2 builder
 	char model[32];	// NAME 2 builder
 	if (RoomInfo->Unknown0B) {
 		_snprintf(model, sizeof(model), "%sextra_%s_3", Unknown_B8A950[column], Unknown_B8A880[Room]);
@@ -457,11 +459,9 @@ StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int i
 	}
 	ExtraBones = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 	if (ExtraBones) {
-		Unknown_Model()->Add_Sub_Object(ExtraBones.Peek());
+		InterfaceMesh->Peek_Mesh_Object()->Add_Sub_Object(ExtraBones.Peek());
 	}
 }
-
-
 
 // @0x00633B50
 StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
@@ -671,11 +671,13 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 	{ "tbar01", "jbar01", "pbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01" },
 };
 
-
-
 void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; StarbaseViewClass::Get_Unknown80 / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
-inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}	// device (D302): inline-helper, holds 0x63CA50 0x47CE60 (the class's constructor, inlined at the client's only new; out of line it loses both, D3; N21 2026-12-05: in the class body in sbaseview.h the code is identical, but every other unit including the header then fails, RefCountPtr<AvatarClass> / <AvatarAmbientClass> incomplete there)  // NAME 1 neutral: the placeholder class's constructor
 
+// Each 0x38-byte allocation (0x6342D4, 0x63459D, 0x634751, 0x63CA8F) clears +0x00 through +0x20,
+// constructs the empty string at +0x24 and stores -1 at +0x34.
+inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass()	// NAME 1 neutral: the avatar entry at +0xCC, +0x13C or in the +0xD4 map
+	: Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL),
+	  Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}
 
 // 0x634140 tests each of the fourteen slots before fetching its NPC again. The two kinds of NPC share
 // the loop increment. Only the ordinary avatar path needs a bone on the interface mesh.
@@ -683,7 +685,8 @@ inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avat
 void StarbaseInterface::One_Time()
 {
 	RefCountPtr<RenderObjClass> robj;
-	int column = Get_Info()->Style;
+	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	int column = info_list->Style;	// NAME 2 builder
 	{
 		InterfaceSortScopeClass scope(this);
 		UnknownB8 = new StarbaseViewButton(0, 0, 640, 480, UnknownB0);
@@ -691,14 +694,14 @@ void StarbaseInterface::One_Time()
 		UnknownB8->Set_Sort_Order(1000);
 		Unknown64.Unknown_6870E0(UnknownB8, 0x2D, View, true, false);
 		Unknown_5BB4F0(UnknownB8);
-		Unknown_Model()->Set_Ignore_LOD_Cost(true);
-		Unknown1F8 = Create_NEW(new StarbaseActionInterface(Client->As_Space_Client()));
+		InterfaceMesh->Peek_Mesh_Object()->Set_Ignore_LOD_Cost(true);
+		Unknown1F8 = Create_NEW(new StarbaseActionInterface(Get_Client()->As_Space_Client()));
 		Unknown1F8->One_Time();
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 		UnknownC0.D = new UIStarbaseUnknownCCClass;
 		UnknownB0->Unknown_6A1880(UnknownC0.D->NameTag, 0);
 		unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
-		UnknownC0.D->Avatar = Create_Get((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
+		UnknownC0.D->Avatar = Create_Get((AvatarClass *)Get_Client()->As_Space_Client()->Get_Avatar_Object(id));
 		UnknownC0.D->NameTag->Change_Text(UnknownC0.D->Avatar->Desc.First_Name, 0);
 		UnknownC0.D->NameTag->Change_Color(Vector3(0.33f, 0.33f, 0.99f));
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
@@ -722,7 +725,6 @@ void StarbaseInterface::One_Time()
 		for (i = 0; i < 14; i++) {
 			if (RoomInfo->Find_NPC(i)) {
 				StarbaseNPCClass *npc = RoomInfo->Find_NPC(i);	// NAME 2 builder
-
 				if (npc->Unknown1C) {
 					Unknown13C[i] = new UIStarbaseUnknownCCClass;
 					Unknown13C[i]->AmbientAvatar = Create_NEW(Unknown_642740(npc));
@@ -734,7 +736,6 @@ void StarbaseInterface::One_Time()
 					_snprintf(name, sizeof(name), "avatar%02d", i);
 					if (InterfaceMesh->Peek_Object()->Get_Bone_Index(name)) {
 						Unknown13C[i] = new UIStarbaseUnknownCCClass;
-
 						if (npc->Booth == 9) {
 							robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
 							Unknown_496AE0(robj.Peek(), false);
@@ -744,7 +745,7 @@ void StarbaseInterface::One_Time()
 							Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, false);
 						} else {
 							AvatarDescriptionClass desc(npc->Desc);	// NAME 2 builder
-							Unknown13C[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Client->As_Space_Client()->Peek_Environment_Map_Manager()));
+							Unknown13C[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Get_Client()->As_Space_Client()->Peek_Environment_Map_Manager()));
 							if (Unknown13C[i]->Avatar) {
 								Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); Unknown13C[i]->Avatar->Unknown330 = tm;	// NAME 2 builder
 								Unknown13C[i]->Avatar->Set_Update_Mode(1);
@@ -781,7 +782,6 @@ void StarbaseInterface::One_Time()
 				found = InterfaceMesh->Peek_Object()->Get_Bone_Index(name);
 			}
 			if (found) {
-
 			
 			StarbaseFacilityClass *terminal = RoomInfo->Find_Facility(i);
 			if (terminal) {
@@ -806,7 +806,7 @@ void StarbaseInterface::One_Time()
 			if (Unknown_B8AA3C[Room * 4 + i] == NULL) {
 				continue;
 			}
-			if (Unknown_B8AABC[Room * 4 + i] >= 0 && Get_Info()->Find_Room(Unknown_B8AABC[Room * 4 + i]) != NULL) {
+			if (Unknown_B8AABC[Room * 4 + i] >= 0 && UnknownB0->Info->Find_Room(Unknown_B8AABC[Room * 4 + i]) != NULL) {
 				_snprintf(model, sizeof(model), "%sbar06", Unknown_B8A950[column]);
 				Unknown128[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 				if (Unknown128[i]) {
@@ -819,7 +819,7 @@ void StarbaseInterface::One_Time()
 					Unknown64.Unknown_6870E0(Unknown118[i], i + 0x16, View, true, false);
 					int key = Unknown_B8AABC[Room * 4 + i];
 					std::string sign("");
-					if (Get_Info()->Find_Room(key)->Unknown0B) {
+					if (UnknownB0->Info->Find_Room(key)->Unknown0B) {
 						switch (column) {
 							case 0: sign = Unknown_B8A9B8[key]; break;
 							case 1: sign = Unknown_B8A9D0[key]; break;
@@ -893,7 +893,7 @@ void StarbaseInterface::One_Time()
 		}
 
 		const char *mesh_name = NULL;
-		RenderObjClass *mesh = Unknown_Model();
+		RenderObjClass *mesh = InterfaceMesh->Peek_Mesh_Object();	// NAME 2 builder: mesh queried for its name
 		if (mesh) {
 			mesh_name = mesh->Get_Name();
 		}
@@ -927,7 +927,7 @@ void StarbaseInterface::One_Time()
 	}
 }
 
-// 0x6366A0 forms: the ship block as a call to 0x63C4B0 (no caller in the client: its body is inlined in 0x6366A0, 0x640360 and 0x6415B0; it replaced the file helper Unknown_Show_Ship, FX1 2026-12-11) gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
+// 0x6366A0 forms: the ship block as a call to 0x63C4B0 (no caller in the client: its body is inlined in 0x6366A0, 0x640360 and 0x6415B0; it replaced the file helper Unknown_Show_Ship, FX1 2026-12-11) gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); the column through info_list, Peek_Environment_Map_Manager(), Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
 // 0x6366A0 (slot +0x58, the interface opened: the room's model in the view, the camera at the door the avatar came
 // through (or 'camera_3rd' on arrival), the ship and its animation in the hangar, the NPC slots, the parts, the fog)
 void StarbaseInterface::Activate()
@@ -935,7 +935,8 @@ void StarbaseInterface::Activate()
 	InterfaceSortScopeClass scope(this);
 	MeshInterfaceClass::Activate();
 	Unknown1F8->Change_View(Get_View(), false);
-	int column = Get_Info()->Style;
+	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	int column = info_list->Style;	// NAME 2 builder
 	Client->As_Space_Client()->Peek_Environment_Map_Manager()->Unknown_760770(100000, true);	// (the client loads +0x1338 into eax first, 0x6366FC: the accessor)
 	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));
 	Unknown21C = false;
@@ -966,7 +967,6 @@ void StarbaseInterface::Activate()
 		RenderObjClass *ship = Unknown184.Peek();
 		if (ship && !Unknown1AC) {
 			Unknown_63C4B0(ship, "ship");
-
 		}
 		char anim[32];
 		if (RoomInfo->Unknown0A) {
@@ -1849,7 +1849,7 @@ void StarbaseInterface::Unknown_6390A0()
 			if (npc->Booth >= StarbaseNPCClass::NO_BOOTH && npc->Booth <= StarbaseNPCClass::BOOTH_BLACKMKT) {
 				UnknownB0->Unknown_69F8F0(11, npc->Unknown04);
 				if (UnknownB0->Unknown190) {
-					UnknownB0->Unknown190->Set_NPC_Name(npc->Desc.Get_Full_Name().c_str()); UnknownC0.D->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x6390A0 (N21 2026-12-05: cut, 0x6390A0 0 -> 42; the client destroys the name string through _Tidy(true) out of line; a named name string or an explicit std::string temporary do not, D3)
+					UnknownB0->Unknown190->Set_NPC_Name(&static_cast<const std::string &>(npc->Desc.Get_Full_Name())[0]);	// 0x639377 reads the buffer or _Nullstr(), with no mutable _Freeze.
 				}
 			}
 		} else if (UnknownC0.A >= 0) {
@@ -1857,7 +1857,7 @@ void StarbaseInterface::Unknown_6390A0()
 		}
 	}
 	if (Unknown201 && UnknownC0.D->Avatar->Unknown318.empty()) {
-		if (InterfaceMesh->Unknown_5BA320(0, false)) {
+		if (Get_Interface_Mesh()->Unknown_5BA320(0, false)) {
 			UnknownB0->Unknown170 = true;
 			Unknown201 = false;
 		}
@@ -2482,7 +2482,7 @@ void StarbaseInterface::Unknown_63BC30(RefCountPtr<AvatarClass> &avatar) {
 			break;
 		}
 		tries++;
-		if (!avatar->Slide_Along_Collision(Unknown_Model())) {
+		if (!avatar->Slide_Along_Collision(InterfaceMesh->Peek_Mesh_Object())) {
 			break;
 		} }
 	if (tries >= 10) {
@@ -3155,12 +3155,12 @@ Matrix3D StarbaseInterface::Unknown_63E930(const Matrix3D &tm)
 	OBBoxClass world;
 	OBBoxClass::Transform(start, box, &world);
 	OBBoxCollisionTestClass test(world, move, &result, COLLISION_TYPE_0);
-	Matrix3D model_tm = Unknown_Model()->Get_Transform();
+	Matrix3D model_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Transform();	// NAME 2 builder: model transform inverted for the local box test
 	Matrix3D inv;
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
 	Matrix3D out = tm;
-	if (Unknown_Model()->Cast_OBBox(local_test)) {
+	if (InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test)) {
 		move *= result.Fraction; out.Set_Translation(start.Get_Translation()); out.Adjust_Translation(move);
 		out.Set_Translation((out.Get_Translation() + Unknown1BC.Get_Translation()) * 0.5f);
 	}
@@ -3180,11 +3180,11 @@ bool StarbaseInterface::Unknown_63F0D0(const Vector3 &from, const Vector3 &to)
 	OBBoxClass world;
 	OBBoxClass::Transform(start, box, &world);
 	OBBoxCollisionTestClass test(world, move, &result, COLLISION_TYPE_0);
-	Matrix3D model_tm = Unknown_Model()->Get_Transform();
+	Matrix3D model_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Transform();	// NAME 2 builder: model transform inverted for the local box test
 	Matrix3D inv;
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
-	return(Unknown_Model()->Cast_OBBox(local_test) ? true : false);
+	return(InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test) ? true : false);
 }
 #include "unknown_585920.h"	// Unknown_585FD0: a point to the screen (cdecl)
 // (0.0f stored to [2][3] in both branches of screen.Z < 0.0f so VC6 keeps 0.0f on x87; WWMath::Min(2.0f, 25.0f/distance))
@@ -3284,7 +3284,7 @@ void StarbaseInterface::Unknown_63FCB0()
 			char name[32];
 			_snprintf(name, sizeof(name), "%s", Unknown_B8AA7C[Room * 4 + i]);
 			if (strcmp(name, "") != 0) {
-				Matrix3D door_tm = Unknown_Model()->Get_Bone_Transform(name);
+				Matrix3D door_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Bone_Transform(name);	// NAME 2 builder: transform of the named door bone
 				Matrix3D tm = UnknownC0.D->Avatar->Get_Transform();
 				Vector3 door = door_tm.Get_Translation();
 				Vector3 pos = tm.Get_Translation();
@@ -3515,9 +3515,15 @@ void StarbaseInterface::Unknown_640360()
 void StarbaseInterface::Unknown_640810()
 {
 	int i = 0;
-	int a = Get_Info()->Style;
-	int room = Room;
-	int c = Unknown_Kind();
+	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	int style = info_list->Style;	// NAME 2 builder; was a
+	int room = Room;	// NAME 2 builder
+	int variant = 1;	// NAME 2 builder; was c: the room model suffix, also used by 0x640D80
+	if (RoomInfo->Unknown0B) {
+		variant = 3;
+	} else if (RoomInfo->Unknown0A) {
+		variant = 2;
+	}
 	Unknown_640CC0();
 	while (true) {
 		char name[64];  // NAME 1: neutral
@@ -3526,17 +3532,17 @@ void StarbaseInterface::Unknown_640810()
 			break;
 		}
 		Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name);
-		LightClass *light = StarbaseLightsManagerClass::Get_Instance()->Create_Light(a, room, c, i);	// NAME 2 builder
+		LightClass *light = StarbaseLightsManagerClass::Get_Instance()->Create_Light(style, room, variant, i);	// NAME 2 builder
 		light->Set_Transform(tm);
 		((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(light);
 		Lights.push_back(light);
 		i++;
 	}
 	if (i) {
-		Vector3 color = StarbaseLightsManagerClass::Get_Instance()->Get_Ambient_Color(a, room, c);	// NAME 2 builder
-		UnknownB0->Unknown70.Peek()->Set_Ambient_Color(color);
-		float fill = StarbaseLightsManagerClass::Get_Instance()->Unknown_764EA0(a, room, c);	// NAME 2 builder
-		UnknownB0->Unknown70.Peek()->Set_Fill_Intensity(fill);
+		Vector3 color = StarbaseLightsManagerClass::Get_Instance()->Get_Ambient_Color(style, room, variant);	// NAME 2 builder
+		Unknown_640E90(color);
+		float fill = StarbaseLightsManagerClass::Get_Instance()->Unknown_764EA0(style, room, variant);	// NAME 2 builder
+		Unknown_640EC0(fill);
 	} else {
 		Matrix3D tm(true);
 		tm.Set_Translation(Vector3(100.0f, 50.0f, 10.0f));
@@ -3551,7 +3557,7 @@ void StarbaseInterface::Unknown_640810()
 		((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(light);
 		light->Add_Ref();
 		Lights.push_back(light);
-		UnknownB0->Unknown70.Peek()->Set_Fill_Intensity(0.7f);
+		Unknown_640EC0(0.7f);
 	}
 }
 
@@ -3627,11 +3633,11 @@ void StarbaseInterface::Unknown_640F50(AvatarClass *avatar)
 	OBBoxClass world;
 	OBBoxClass::Transform(tm, box, &world);
 	OBBoxCollisionTestClass test(world, move, &result, COLLISION_TYPE_1);
-	Matrix3D model_tm = Unknown_Model()->Get_Transform();
+	Matrix3D model_tm = InterfaceMesh->Peek_Mesh_Object()->Get_Transform();	// NAME 2 builder: model transform inverted for the local box test
 	Matrix3D inv;
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
-	if (Unknown_Model()->Cast_OBBox(local_test)) {
+	if (InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test)) {
 		move *= result.Fraction; Matrix3D m = avatar->Unknown330;
 		m.Set_Translation(tm.Get_Translation()); m.Adjust_Translation(move);
 		avatar->Unknown330 = m;
@@ -3673,12 +3679,6 @@ void StarbaseInterface::Unknown_6415B0()
 }
 
 // The file's later functions, at their asserts' lines (FAIL_IF '!savatar' l.3995)
-
-static inline EnvironmentMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
-
-
-
-
 
 
 
@@ -4033,7 +4033,9 @@ AvatarAmbientClass *StarbaseInterface::Unknown_642740(StarbaseNPCClass *npc)  //
 		return(NULL);
 	}
 	char file_name[64];
-	int style = Get_Info()->Style; _snprintf(file_name, sizeof(file_name), "%sstarbase_ambient.ini", Unknown_B8A950[style]);
+	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	int style = info_list->Style;	// NAME 2 builder
+	_snprintf(file_name, sizeof(file_name), "%sstarbase_ambient.ini", Unknown_B8A950[style]);
 	INIClass ini(file_name);
 	if (!ini.Is_Loaded()) {
 		return(NULL);
@@ -4052,7 +4054,7 @@ AvatarAmbientClass *StarbaseInterface::Unknown_642740(StarbaseNPCClass *npc)  //
 	if (!str.Is_Empty()) {
 		dest_bone = str;
 	}
-	AvatarAmbientClass *avatar = new AvatarAmbientClass(npc->Unknown1C, &npc->Desc, Unknown_Env_Maps(Client));	// NAME 2 builder
+	AvatarAmbientClass *avatar = new AvatarAmbientClass(npc->Unknown1C, &npc->Desc, Get_Client()->As_Space_Client()->Peek_Environment_Map_Manager());	// NAME 2 builder
 	bool sequential = false; if (ini.Find_Entry(section, "Sequential")) sequential = ini.Get_Bool(section, "Sequential", false); avatar->Sequential = sequential;
 	int min_wait = ini.Get_Int(section, "MinWait", 5); int max_wait = ini.Get_Int(section, "MaxWait", 15); int relocate = ini.Get_Int(section, "RelocateChance", 33); int action = ini.Get_Int(section, "ActionChance", 67); avatar->Unknown_78B530(min_wait, max_wait, relocate, action);
 	Matrix3D tm(true);
@@ -4122,8 +4124,6 @@ void StarbaseInterface::Unknown_6435E0()
 	UnknownC0.D->Avatar = Create_Get((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
 	Unknown_63BDB0(tm);
 }
-
-
 
 
 

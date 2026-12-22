@@ -3,7 +3,7 @@
     python tools/re/imageblockers.py [OURS.exe OURS.map] [--out .work/imageblockers.tsv] [--md FILE] [--n 40] [--all]
 
 OURS.exe / OURS.map default to build/programs/client-exact/client-exact.{exe,map} of the tree (the two-stage link:
-`build.py build`, then `imageloop.py --no-build --stage1 TREE`; binary.md 5.15). `--client` another client.exe.
+`build.py build`, then `imageloop.py --no-build`; binary.md 5.15). `--client` another client.exe.
 
 The app region's contributions on both sides (textwalk.py's extents: start to the next start, the body without its
 int3) are paired by name (textwalk.pair_by_name), then the unpaired ones behind the same pair by size and by place (the

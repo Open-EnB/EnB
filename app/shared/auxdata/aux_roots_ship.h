@@ -111,14 +111,22 @@ inline DeltaStatsContainer::DeltaStatsContainer(const char *name) :
 class ShipAuxDataClass : public AuxDataClass
 {
 public:
+	enum {
+		NUM_DAMAGE_QUADRANTS = 4,	// NAME 2 builder: VisibleQuadrantDamagePercent in Ship and Hulk
+		NUM_DAMAGE_SPOTS = 15,		// NAME 2 builder: DamageSpot and the first decal pool
+		NUM_DAMAGE_LINES = 10,		// NAME 2 builder: DamageLine and the second pool
+		NUM_DAMAGE_BLOTCHES = 5		// NAME 2 builder: DamageBlotch and the third pool
+	};
+
 	ShipAuxDataClass(int unknown);  // NAME 5 thunk A [unknown 2]
-	void Add_Child(DeltaItem *child) { DeltaContainer::Add_Child(child); }  // NAME 2 builder [child 2]
+
 	void Add_Child(int narrow, DeltaItem *child)	// 0x6F8C70: narrow sets the mask to 0xCF  // NAME 2 builder [narrow 2, child 2]
 	{
-		DeltaContainer::Add_Child(child); child->DeltaItem::As_Item();	// device (D302): dead-read x1, holds 0x6F66E0 (Ship inlines four narrow Adds, Name-Rank, and calls the rest, D272)
-		if (narrow == 1) {
-			child->EncoderMask = 0xCF;
-		}
+		DeltaContainer::Add_Child(child);
+		int mask;	// NAME 2 builder: the encoder mask written at +0x80 only for narrow children
+		if (narrow == 1) mask = 0xCF;
+		else return;
+		child->EncoderMask = mask;
 	}
 
 	DeltaString Name;	// +0xA0  // NAME 5 string: the aux tree's field name
@@ -225,10 +233,10 @@ inline ShipAuxDataClass::ShipAuxDataClass(int unknown) :  // NAME 5 thunk A [unk
 	Shake("Shake"),
 	Inventory("Inventory"),
 	TradeMoney("TradeMoney", MoneyType(0)),
-	VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", 4, 1.0f),
-	DamageSpot("DamageSpot", 15),
-	DamageLine("DamageLine", 10),
-	DamageBlotch("DamageBlotch", 5),
+	VisibleQuadrantDamagePercent("VisibleQuadrantDamagePercent", NUM_DAMAGE_QUADRANTS, 1.0f),
+	DamageSpot("DamageSpot", NUM_DAMAGE_SPOTS),
+	DamageLine("DamageLine", NUM_DAMAGE_LINES),
+	DamageBlotch("DamageBlotch", NUM_DAMAGE_BLOTCHES),
 	Unknown2390(0),
 	Unknown2394(0),
 	Unknown2398(0),

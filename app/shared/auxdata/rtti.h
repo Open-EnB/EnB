@@ -31,7 +31,7 @@ template<class T> inline T *safe_cast(DeltaItem *b)  // NAME 5 thunk [b 2]: T1's
 {
 	G_ASSERT(b);
 	if (!b) return(NULL);
-	if (b->Unknown04 != T::UnknownGlobal) return(NULL);
+	if (b->Unknown04 != T::TypeID) return(NULL);
 	return((T *)b);
 }
 

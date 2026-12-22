@@ -84,11 +84,11 @@ public:
 	bool Has(const KEY &key, const DataBinderType<T> &type) const  // NAME 2: what it does
 	{
 		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);  // NAME 2 builder
-		if (value_map == 0) {
-			return(false);
-		}
+		if (value_map == 0) return(false);
 		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);  // NAME 2 builder
-		return(it != value_map->end());
+		std::hash_map<KEY, T *, pointer_hash>::const_iterator last;  // NAME 2 builder: end iterator converted separately at 0x79E3DE
+		last = value_map->end();
+		return(it != last);
 	}
 
 	template<class T>
@@ -102,14 +102,13 @@ public:
 		return((*it).second);
 	}
 
-	// Binds data to key. The dead size() read is not the client's: it keeps the value map's pair
-	// constructor 0x7A0A80 out of line in co_data.h's Get, as the client has it
+	// Binds data to key. In co_data.h's Get the pair constructor at 0x7A0A80
+	// stays out of line after the two const_iterator conversions in Has.
 	template<class T>
 	void Bind(const KEY &key, T *data)  // NAME 2: what it does
 	{
 		std::hash_map<KEY, T *, pointer_hash> *value_map = Make_Value_Map(DataBinderType<T>());  // NAME 2 builder
 		(*value_map)[key] = data;
-		Types.size();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: frame 0x4C, the Has part's first const_iterator conversion inlines)
 	}
 
 	// The type's map, made when the type has none (inline in co_data.h's Get: the client takes the name once).

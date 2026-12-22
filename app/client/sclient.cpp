@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "eff_o.h"
 #include "sclient.h"
+#include "chat_debug.h"
 #include "..\common\connect.h"
 #include "..\packets\pk.h"
 #include "ini.h"
@@ -34,7 +35,6 @@
 #include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
 #include "scriptedmovie.h"						// ScriptedMovieViewClass: view mode 6
 #include "skill_ability_names.h"				// SkillAbilityNamesDatabase: 0x814620, Unload 0x814430
-
 void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'
 #include "inisup.h"								// INISection, before co_player_relationship.h's "class INISection;" (VC6 takes the first key: Section private)
 #include "co_player_relationship.h"				// Unknown_70A7E0 (gutter_color.ini), Unknown_70AD70, Unknown_70BAC0
@@ -446,7 +446,7 @@ void SpaceClientClass::Init()
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
 	Unknown129C->One_Time();
 	Unknown129C->Change_View(MainView, 0);
-	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// device (D302): dead-read x4, holds 0x741180 (the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B; the getters Peek_Environment_Map_Manager() and Get_Player_Chase_Camera_Module() above spend the rest, was nine reads)
+	Set_Current_Talk_Tree(Unknown129C);
 
 
 
@@ -459,10 +459,10 @@ void SpaceClientClass::Init()
 	camera->Release_Ref();
 
 	CameraManager = new CameraManagerClass(this);
-	CameraModuleClass::Get_Signal_Map().connect((CameraModuleClass *)CameraManager->Get_Player_Chase_Camera_Module(), this, &SpaceClientClass::Unknown_744E50);	// the typed connect: the client takes the sender (ebx) and the member pointer (edi:ebp) before calling Get_Signal_Map
+	CameraModuleClass::Get_Signal_Map().Add((CameraModuleClass *)CameraManager->Get_Player_Chase_Camera_Module(), this, &SpaceClientClass::Unknown_744E50, CameraModuleSignal(false));	// The matching Remove in Shutdown passes CameraModuleSignal(false).
 
 
-	if (OptionManagerClass::Instance->Get_Bool("Bridge_Mode")) {
+	if (OptionManagerClass::Get_Instance()->Get_Bool("Bridge_Mode")) {
 		Set_Camera_Mode(0);
 	} else {
 		Unknown_75A5D0();
@@ -487,7 +487,7 @@ void SpaceClientClass::Init()
 	} else {
 		MainView->Unknown_5141A0();
 	}
-	Unknown1374 = 3;
+	Unknown_74CA70();
 
 	Font = Create_NEW(new Font3DInstanceClass("font_med10.tga"));
 	Text = new Render2DTextClass(Font.Peek());
@@ -509,7 +509,7 @@ void SpaceClientClass::Unload_INIs()
 	}
 }
 
-// the twelve dead member sums at the end grow the pool (D272, the 0x522860 lever): with them the +0x133C vector loop inlines its element destructor as the client
+
 // 0x741BB0
 void SpaceClientClass::Shutdown()
 {
@@ -533,16 +533,16 @@ void SpaceClientClass::Shutdown()
 	camera->Release_Ref();
 
 	MusicManager->Stop();
-	delete MusicManager;
+	if (MusicManager) delete MusicManager;
 	MusicManager = NULL;
-	delete SectorSound;
+	if (SectorSound) delete SectorSound;
 	SectorSound = NULL;
 
 	CameraModuleClass::Get_Signal_Map().Remove((CameraModuleClass *)CameraManager->ChaseModule, this, &SpaceClientClass::Unknown_744E50, CameraModuleSignal(false));
 
 
 
-	delete CameraManager;
+	if (CameraManager) delete CameraManager;
 	CameraManager = NULL;
 
 	if (MainView) {
@@ -565,27 +565,27 @@ void SpaceClientClass::Shutdown()
 	}
 	REF_PTR_RELEASE(LineDisplay);
 	REF_PTR_RELEASE(PDAWindow);
-	delete GalaxyMap;
+	if (GalaxyMap) delete GalaxyMap;
 	GalaxyMap = NULL;
-	delete Targeting;
+	if (Targeting) delete Targeting;
 	Targeting = NULL;
-	delete Bridge;
+	if (Bridge) delete Bridge;
 	Bridge = NULL;
 	REF_PTR_RELEASE(HotKeys);
 	ChatPanel = NULL;
-	delete MainView;
+	if (MainView) delete MainView;
 	MainView = NULL;
-	delete Unknown1358;
+	if (Unknown1358) delete Unknown1358;
 	Unknown1358 = NULL;
-	delete StarbaseView;
+	if (StarbaseView) delete StarbaseView;
 	StarbaseView = NULL;
-	delete Movie3DView;
+	if (Movie3DView) delete Movie3DView;
 	Movie3DView = NULL;
-	delete ScriptedMovieView;
+	if (ScriptedMovieView) delete ScriptedMovieView;
 	ScriptedMovieView = NULL;
-	delete Mouse;
+	if (Mouse) delete Mouse;
 	Mouse = NULL;
-	delete LoadingView;
+	if (LoadingView) delete LoadingView;
 	LoadingView = NULL;
 	if (RSLRegistry) {
 		RSLRegistry->Shutdown();
@@ -621,7 +621,7 @@ void SpaceClientClass::Shutdown()
 	Font = NULL;
 	delete Text;
 	Text = NULL;
-	PxProcessList::Pop(); (void)(Unknown1374 + 100); (void)(Unknown1374 + 101); (void)(Unknown1374 + 102); (void)(Unknown1374 + 103); (void)(Unknown1374 + 104); (void)(Unknown1374 + 105); (void)(Unknown1374 + 106); (void)(Unknown1374 + 107); (void)(Unknown1374 + 108); (void)(Unknown1374 + 109); (void)(Unknown1374 + 110); (void)(Unknown1374 + 111);	// device (D302): dead-read x12, holds 0x741BB0 (dead sums: they grow the pool so the +0x133C loop inlines its element destructor; the getters Get_Galaxy_Map / Get_Player_Chase_Camera_Module change nothing, Peek_Environment_Map_Manager costs rows)
+	PxProcessList::Pop();
 }
 
 // 0x742530
@@ -836,6 +836,10 @@ int SpaceClientClass::Do_Frame(bool focused)
 		WW3D::Sync(CurrentTime);
 		if (!LoadingView || !LoadingView->IsLoading) {
 			KernelEventClass event;
+			// The gadget fallback takes the event by value, the queue handler takes its address.
+			// The two calls are direct in the client. Grouping the handlers here is inferred.
+			const std::pair<void (SpaceClientClass::*)(KernelEventClass), void (SpaceClientClass::*)(KernelEventClass *)>
+				handlers(&SpaceClientClass::Unknown_744240, &SpaceClientClass::Unknown_743380);  // NAME 2 [handlers 2]: 0x742EDC and 0x742F1C
 			Unknown_42EDB0();
 			if (GadgetList) {
 				int i = 0;
@@ -845,7 +849,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 						if (ScriptedMovieView) {
 							ScriptedMovieView->Unknown_802960(event);
 						} else if (!Unknown_7436A0(event)) {
-							Unknown_744240(event);
+							(this->*handlers.first)(event);
 						}
 					}
 				} while ((Unknown_BE5F34 & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
@@ -853,7 +857,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 				if (Unknown_42EA80(&event)) {
 					Unknown_42E8A0(&event);
 				}
-				Unknown_743380(&event);
+				(this->*handlers.second)(&event);
 			}
 		}
 	}
@@ -900,10 +904,6 @@ int SpaceClientClass::Do_Frame(bool focused)
 	PxProcessList::Pop();
 	return(Unknown12D4);
 }
-
-
-
-
 
 
 
@@ -1046,7 +1046,7 @@ void SpaceClientClass::Set_Debug_Mode(bool on)	// NAME 2 builder [on 2]: ClientC
 
 
 
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60 (the client calls 0x743380 from Do_Frame)
+
 // 0x743380 (Do_Frame without the +0x1278 gadget source: the input queue's event to the dispatchers, then the
 // scripted movie view or the key handler 0x7436A0)
 void SpaceClientClass::Unknown_743380(KernelEventClass *event)
@@ -1059,7 +1059,7 @@ void SpaceClientClass::Unknown_743380(KernelEventClass *event)
 		}
 	}
 }
-#pragma auto_inline(on)
+
 // 0x743440 (no caller in the client: dead code kept): Do_Frame's input block as a function; 0x7436A0's answer unused
 void SpaceClientClass::Unknown_743440() {
 	if (LoadingView && LoadingView->IsLoading) return;
@@ -1075,8 +1075,8 @@ void SpaceClientClass::Unknown_743440() {
 
 #include "option.h"
 #include "..\packets\pkmove.h"
-static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysRegistry::Register_Key(module, name, id); }	// device (D302): inline-helper x2, holds 0x7436A0 (Unknown_Module, Unknown_Register_Key: each written at its site loses it; the FOV read is camera_manager.h's Get_FOV)	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Register_Key, module, name, id]: neutral (D10)
-// 0x7436A0: exact via Unknown_Module, Unknown_Get_FOV, Get_Avatar_ID, Get_Current_Camera_Mode, named m in case 3, wrapped if/else in case 5/6
+
+
 // 0x7436A0 (Do_Frame: an event no dispatcher took; the module 'sclient' keys, registered on the first call)
 bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 {
@@ -1085,14 +1085,14 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			ChatPanel->Unknown_565F30(2);
 			return(true);
 		}
-		std::string &module = Unknown_Module();
+		static std::string module("sclient");  // NAME 2 builder: the key module registered on first use
 		static bool first = true;
 		if (first) {
 			first = false;
-			Unknown_Register_Key(module, "Screenshot", 0);
-			Unknown_Register_Key(module, "Toggle Auto Level", 1);
-			Unknown_Register_Key(module, "Restore Camera", 2);
-			Unknown_Register_Key(module, "First Person", 3);
+			ControlKeysRegistry::Register_Key(module, "Screenshot", 0);
+			ControlKeysRegistry::Register_Key(module, "Toggle Auto Level", 1);
+			ControlKeysRegistry::Register_Key(module, "Restore Camera", 2);
+			ControlKeysRegistry::Register_Key(module, "First Person", 3);
 			ControlKeysRegistry::Register_Key(module, "Save Camera", 4);
 			ControlKeysRegistry::Register_Key(module, "Next Camera", 5);
 			ControlKeysRegistry::Register_Key(module, "Prev Camera", 6);
@@ -1102,9 +1102,9 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			case -1:
 				break;
 			case 0:
-				Unknown_74D990(CHAT_TYPE_DEBUG, "Taking Screenshot...", 0);
+				Print_Debug(this, "Taking Screenshot...");
 				WW3D::Make_Screen_Shot("ScreenShot", 1.3f, 2);
-				Unknown_74D990(CHAT_TYPE_DEBUG, "*SNAP* Done!", 0);
+				Print_Debug(this, "*SNAP* Done!");
 				return(true);
 			case 1:
 				Connection->Send_Packet(&MovementPacketClass(Get_Avatar_ID(), MOVE_TYPE_AUTOLEVEL_TOGGLE));
@@ -1114,13 +1114,13 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				return(true);
 			case 3:
 				if (!Is_In_Space()) {
-					OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");  // NAME 2 builder
-					if (CurrentCameraMode == 0) {
-						unsigned m = Unknown_75A5D0(); Print(0x17, "Camera set to 3rd person mode %i,", m);
+					OptionBoolClass *option = OptionManagerClass::Get_Instance()->Find_Bool("Bridge_Mode");  // NAME 2 builder
+					if (!CurrentCameraMode) {
+						unsigned m = Unknown_75A5D0(); Print(CHAT_TYPE_DEBUG, "Camera set to 3rd person mode %i,", m);  // NAME 2 builder [m]: the camera mode reported by 0x75A5D0
 						if (option) option->Set_Value(false);
 					} else {
 						Set_Camera_Mode(0);
-						Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode.", 0);
+						Print_Debug(this, "Camera set to 1st person mode.");
 						if (option) option->Set_Value(true);
 					}
 					Select_Self();
@@ -1128,9 +1128,9 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				return(true);
 			case 4:
 				if (Is_In_Space()) {
-					Unknown_74D990(CHAT_TYPE_DEBUG, "Cannot save camera in starbase.", 0);
-				} else if (CurrentCameraMode == 0) {
-					Unknown_74D990(CHAT_TYPE_DEBUG, "Cannot save camera in first person mode.", 0);
+					Print_Debug(this, "Cannot save camera in starbase.");
+				} else if (!CurrentCameraMode) {
+					Print_Debug(this, "Cannot save camera in first person mode.");
 				} else {
 					CameraModeStruct &mode = Get_Current_Camera_Mode();
 					mode.Tilt = CameraManager->Get_Tilt();
@@ -1139,22 +1139,22 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 					mode.ElevationOffset = CameraManager->Get_Elevation_Offset();
 					mode.FOV = CameraManager->Get_FOV();
 					if (Unknown_745490()) {
-						Print(0x17, "Camera Slot %i Saved: H%.2f, T:%.2f, D:%.2f FOV:%.2f EO:%.2f", CurrentCameraMode, mode.Heading, mode.Tilt, mode.Distance, mode.FOV, mode.ElevationOffset);
+						Print(CHAT_TYPE_DEBUG, "Camera Slot %i Saved: H%.2f, T:%.2f, D:%.2f FOV:%.2f EO:%.2f", CurrentCameraMode, mode.Heading, mode.Tilt, mode.Distance, mode.FOV, mode.ElevationOffset);
 						return(true);
 					}
-					Print(0x17, "Failed to save Camera Slot %i!", CurrentCameraMode);
+					Print(CHAT_TYPE_DEBUG, "Failed to save Camera Slot %i!", CurrentCameraMode);
 					return(true);
 				}
 				break;
 			case 5:
 			case 6:
 				if (!Is_In_Space()) {
-					if (CurrentCameraMode == 0) {
+					if (!CurrentCameraMode) {
 						bool &bridge = Unknown28; bridge = !bridge;	// NAME 2 builder [bridge 2]: the bridge flag toggled through a reference: VC6 rereads CurrentCameraMode and Unknown28 at the test as the client (DV7 2026-12-09; was two volatile casts, D302)
-						if (CurrentCameraMode == 0 && Unknown28) {
-							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode with bridge.", 0);
+						if (!CurrentCameraMode && Unknown28) {
+							Print_Debug(this, "Camera set to 1st person mode with bridge.");
 						} else {
-							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode without bridge.", 0);
+							Print_Debug(this, "Camera set to 1st person mode without bridge.");
 						}
 						Select_Self();
 					} else {
@@ -1163,7 +1163,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 							case 6: Unknown_75A5A0(); break;
 						}
 						Select_Self();
-						Print(0x17, "Camera set to 3rd person mode %i", CurrentCameraMode);
+						Print(CHAT_TYPE_DEBUG, "Camera set to 3rd person mode %i", CurrentCameraMode);
 					} return(true); }
 				break;
 			default:
@@ -1174,13 +1174,13 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 	return(false);
 }
 
-// @0x744240 (ret 0x10: the event by value, nothing done; after 0x7436A0, the client's order). Do_Frame calls it:
-// auto_inline(off), as the client keeps the call (defined in this file it is inlined away, Do_Frame loses its match)
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x742B60
+
+
+// 0x744240 (Do_Frame at 0x742EDC, after 0x7436A0 returns false, ret 0x10 for the event by value)
 void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 }
-#pragma auto_inline(on)
+
 
 // (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined; the third list's Remove 0x7572E0 is then called out of line, as the client's)
 // 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)
@@ -2692,33 +2692,33 @@ bool SpaceClientClass::Unknown_7472A0(const char *text)
 			if (!Connection->Unknown_30(0, (int *)&value)) return(false);
 			char buffer[256];
 			sprintf(buffer, "Send latency = %u", value);
-			Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
+			Print_Debug(this, buffer);
 			return(true);
 		}
 		if (strcmp(text, "/latency get recv") == 0) {
 			if (!Connection->Unknown_30(1, (int *)&value)) return(false);
 			char buffer[256];
 			sprintf(buffer, "Receive latency = %u", value);
-			Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
+			Print_Debug(this, buffer);
 			return(true);
 		}
 		if (sscanf(text, "/latency set send = %u", &value) == 1) {
 			if (Connection->Unknown_30(2, (int *)&value)) {
-				Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
+				Print_Debug(this, "ok");
 				return(true);
 			}
 			return(false);
 		}
 		if (sscanf(text, "/latency set recv = %u", &value) == 1) {
 			if (Connection->Unknown_30(3, (int *)&value)) {
-				Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
+				Print_Debug(this, "ok");
 				return(true);
 			}
 			return(false);
 		}
 		if (sscanf(text, "/latency set waggle = %u", &value) == 1) {
-			State_Blend_Time = value;
-			Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
+			State_Blend_Duration = value;
+			Print_Debug(this, "ok");
 			return(true);
 		}
 	}
@@ -3425,7 +3425,7 @@ invalid:
 
 #include "..\packets\pkincapacitancerequest.h"
 
-SpaceClientClass *Unknown_BE5F20;	// NAME 1: neutral (D10)
+extern SpaceClientClass *Unknown_BE5F20;	// gadget.cpp's (0xBE5F20)  // NAME 1 neutral: set to the client by /art name, cleared on the second; no reader shown
 
 // 0x74ABC0 (slot +0x34: the chat line's '/' commands; true when the line was a command)
 bool SpaceClientClass::Handle_Command(const char *text)
@@ -4302,22 +4302,22 @@ AvatarClass *SpaceClientClass::Get_Avatar_Object(unsigned id)
 // 0x74C840
 AvatarClass *SpaceClientClass::Unknown_74C840(unsigned id)
 {
-	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
+	std::hash_map<unsigned, AvatarClass *>::const_iterator it = Unknown1394.find(id);	// NAME 2 builder: the read-only lookup by GameID inlined at 0x74C8FE
 	if (it != Unknown1394.end() && (*it).second) {
 		AvatarClass *object = (*it).second->Ensure_Loaded();	// NAME 1 neutral
-		object->Apply_Appearance_Colors(EnvironmentMapManager);
+		object->Apply_Appearance_Colors(Peek_Environment_Map_Manager());
 		return(object);
 	}
 	return(NULL);
 }
 
-// Exact with one dead read after the last return (D130, not the client's): it spends the budget that sends 0x74C840's nested hash_map::find out of line (0x756820, the key in the argument slot) as the client has it
+
 // 0x74C8D0 (0x74C840 for the named object's GameID)
 AvatarClass *SpaceClientClass::Unknown_74C8D0(const char *name) {
 	ClientObjectClass *object = Find_Object(name);
-	if (object) return(Unknown_74C840(object->GameID));
-	return(NULL); Unknown1394.size(); }	// device (D302): dead-read, holds 0x74C8D0 (Get_Game_ID() and 0x74C840's maps through Peek_Environment_Map_Manager() do not stand for it)
-
+	if (object) return(Unknown_74C840(object->Get_Game_ID()));
+	return(NULL);
+}
 // 0x74C960
 int *SpaceClientClass::Unknown_74C960(unsigned id)
 {
@@ -5472,18 +5472,21 @@ void SpaceClientClass::Unknown_7518A0()
 		}
 	}
 }
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x741BB0 (the client calls 0x7555B0 from Shutdown)
+
 // 0x7555B0 (Shutdown): deletes the roots 0x7518A0 made
 void SpaceClientClass::Unknown_7555B0()
 {
-	delete AuxData;
+	if (AuxData != NULL) delete AuxData;
 	AuxData = NULL;
-	if (PlayerVarAuxData[0]) {
-		delete (HullPreviewAuxDataClass *)PlayerVarAuxData[0];
-		PlayerVarAuxData[0] = NULL;
+	for (int lp = 0; lp < 1; ++lp) {	// NAME 2 builder: 0x7518A0's matching loop uses lp in the assert at line 5466
+		if (PlayerVarAuxData[lp] != NULL) {
+			HullPreviewAuxDataClass *data = (HullPreviewAuxDataClass *)PlayerVarAuxData[lp];	// NAME 2 builder: the root created at line 5467 and deleted at 0x7555DE
+			delete data;
+			PlayerVarAuxData[lp] = NULL;
+		}
 	}
 }
-#pragma auto_inline(on)
+
 // the root to's state set from from's encoding (0x755600's two roots)
 template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutral (D10)
 {
@@ -5505,9 +5508,6 @@ void SpaceClientClass::Unknown_755600()
 	Unknown_Copy_Root((HullPreviewAuxDataClass *)PlayerVarAuxData[0], hull);
 	delete hull;
 }
-
-
-
 
 
 

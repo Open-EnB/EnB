@@ -32,8 +32,6 @@
 **	LNode<CordMessage> and ArrayList<uint32>).
 */
 
-
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -50,8 +48,12 @@
 
 class UDP;
 
-#define PACKET_ENCRYPTION_OFFSET	5		// the client's assert 'datalen < PACKET_ENCRYPTION_OFFSET'
-#define CORD_FRAGMENT_SIZE			200	// NAME 2 [CORD_FRAGMENT_SIZE]: the fragment size in write 0x850C70 / examinePacket
+enum {
+	PACKET_ENCRYPTION_OFFSET = 5,	// NAME 5 assert: datalen < PACKET_ENCRYPTION_OFFSET
+	CORD_FRAGMENT_SIZE = 200,	// NAME 2 builder: bytes per fragment, write and both receive loops
+	CORD_MAX_PACKET = 500		// NAME 2 builder: examinePacket and Get_Max_Packet_Size
+};
+
 // The datagram header (10 bytes, big-endian; the layout above), read and written through a packed
 // struct as Westwood's wire headers are (Generals' TransportMessageHeader): handlePacket 0x851AE0's
 // counter read through it gives the client's registers, where the cast offset does not.
@@ -96,8 +98,6 @@ struct CordGoAwayPacket	// NAME 2 [CordGoAwayPacket]: what it is
 	uint16	Session;	// NAME 2: the session it is about
 };
 #pragma pack(pop)
-
-#define CORD_MAX_PACKET				500	// NAME 2 [CORD_MAX_PACKET]: pumpInternal's datagram limit (examinePacket: < 0x1F5)
 
 // One message, sent or received (0x30 bytes in the client: the records of a channel's send queue
 // and sent list, and the nodes of its receive list; write 0x850C70, handlePacket 0x851AE0).
@@ -266,6 +266,8 @@ public:
 	int Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder: placeholder (the definition's note)
 	static int __stdcall Cord_Put(unsigned char *out, unsigned char value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
 
+	inline unsigned int getIP();	// NAME 2 builder; was Unknown_Ip: address in host order, defined in cordmgr.h
+	inline unsigned short getPort();	// NAME 2 builder; was Unknown_Port: port in host order, defined in cordmgr.h
 	// The messages the active channels hold (queued or awaiting an ack). 0x84FED0
 	int Pending_Messages();	// NAME 2: what it counts
 	// The counts the game's connection reads (UDPConnectionClass::Receive / Get_Stats). 0x84FDE0

@@ -501,9 +501,7 @@ void TreeMenuInterface::Update_Scroll_Bar()
 		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
 	int count = TopCount - 1;
-	if (count != ScrollBar->Unknown0AC) {
-		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
-	}
+	ScrollBar->Set_Bottom(count);
 }
 
 /*

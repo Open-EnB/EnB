@@ -299,6 +299,13 @@ recorded in progress.md 2026-10-30.
 
 #### 4.5.2 The unit, and how much a claim can block
 
+Since 2026-12-14 a second kind of unit exists, the device unit (`device 0xADDR`, `device 0xSTART-0xEND`,
+`device app/client/FILE.cpp`): the functions of the budget-device register (`docs/data/budget-devices.json`) it
+names, exact already, claimed to replace their devices with the client's forms. The cap, the clock and the overlap
+test are the same. A register row with no address of its own (an inline helper) is claimed through the functions it holds (its `marked.holds`): `device 0xADDR` of any of them, or its file (#737). A run PR's device line that resolves to nothing is named in the reconcile log instead of holding nothing in silence. The verify comment counts the devices a pull request removes (4.5.5), and `claims.py` names any
+pad-held address (D279) a function unit holds, since those are left for the final pass (CONTRIBUTING.md,
+"Where the work is now").
+
 A file-level claim is too coarse. In the three days 2026-10-27..30 the maintainer's runs changed 94 of the 241 app
 files (452 file changes in 367 commits), and three files took 40 or more each (`sclient.cpp` 47, `cpacket.cpp` 46, `co.cpp` 43):
 one contributor holding `cpacket.cpp` for 72 hours, or for weeks behind an active PR, would stop the work where

@@ -62,7 +62,7 @@ session; the Opus-coordinator trial is a later session (user, D93).
 > docs/workflow.md (§1-§2, §2.1 adding an app file, §3.0, §3.1 in full, §3.2, §3.3, §3.4, §3.6, §3.8, and the
 > packets bullets in §3.9); the newest entry of docs/progress.md; progress.md §2 rows D10, D20, D56, D64, D66,
 > D87, D89; tools/re/README.md's rows for explain.py, attempts.py, client.py, pseudocode.py, appfile.py,
-> vtables.py [task A: pkdecode.py, pkemit.py, pkclasses.py and tools/harness/README.md's udpreplay rows; task B:
+> vtables.py [task A: pkdecode.py, pkemit.py, pkclasses.py and tools/tests/README.md's udpreplay rows; task B:
 > `git log --format='%h %s' -12 -- app/shared/lookup_table.cpp app/shared/boolpars.cpp app/client/buff_database.cpp`
 > and those files, the SGI table's earlier users].
 >

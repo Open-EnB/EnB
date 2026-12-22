@@ -25,8 +25,8 @@
 
 
 
-// the copy constructor's read of the source's time (its fld / fstp)
-static inline float Unknown_Duration(const RenderStateRenderObjClass &state) { return(state.Duration); }	// device (D302): inline-helper, holds 0x45E9F0 (written out: exact in a trybatch overlay, lost in the verify (key count); DV5)	// NAME 1 [Unknown_Duration, state]: neutral (D10)
+
+
 
 // 0x45E550: marks the meshes of a model and its sub-objects
 void Unknown_45E550(RenderObjClass *robj)	// NAME 1 [Unknown_45E550, robj]: neutral (D10)
@@ -175,7 +175,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 	RenderStateClass(list, source),
 	RenderObjName(NULL),
 	RenderObj(NULL),
-	Duration(Unknown_Duration(source)),
+	Duration((source.Duration)),
 	ActiveTime(0),
 	NextID(source.NextID),
 	NextRenderState(NULL)
@@ -424,8 +424,8 @@ void RenderStateRenderObjClass::Unknown_40(float scale, const Vector3 &hsv)
 **
 **	client.exe 0x45E550-0x45F343, appfile.py match 15 of 15 exact (and the deleting destructor 0x45E850):
 **	the mesh marker 0x45E550 (inlined once into 0x45E5F0 / 0x45EF80, the rest recursive), the constructors
-**	by name 0x45E5F0 / by render object 0x45E880 / copy 0x45E9F0 (its time read through a file-static
-**	inline accessor for the client's fld / fstp), the clone 0x45EB70, the destructor 0x45EC00 and the
+**	by name 0x45E5F0 / by render object 0x45E880 / copy 0x45E9F0 (the parentheses give VC6
+**	the fld / fstp at 0x45EA26), the clone 0x45EB70, the destructor 0x45EC00 and the
 **	vtable 0xAE8138's own slots +0x0C 0x45EF10, +0x10 0x45EF80, +0x14 0x45EE50, +0x18 0x45EED0, +0x20
 **	0x45EDC0, +0x24 0x45EC90, +0x30 0x45ECD0, +0x40 0x45F280; 0x45ED70 (no caller) is inlined into 0x45ECD0.
 **	0x45E880 asserts RenderObj != 0 right after its member list zeroes it: the client's call is unconditional.

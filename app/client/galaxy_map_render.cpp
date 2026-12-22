@@ -1738,6 +1738,23 @@ float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra,
 }
 
 
+float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b);	// external: 0x7ADBC2 calls it through the thunk 0x414F51	// NAME 2 builder [p 2, a 2, b 2]; was Unknown_7ADF80
+// Distance_To_Point 0x7AD5B0 (its inlined copy at 0x7AD705) needs only the distance. The name placement at 0x7ADB29 also needs
+// the cross product. It tests the output pointer at 0x7ADACF and selects a local at 0x7ADB4B if null.
+static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// NAME 3 agree qwen+sonnet [p 2, a 2, b 2, side 2]; was Unknown_Distance: what it computes
+{
+	float dummy;	// NAME 2 builder: receives the cross product when the caller supplies no output
+	if (side == NULL) { side = &dummy; }
+	Vector2 ab(a.X - b.X, a.Y - b.Y);	// NAME 2 builder: difference between the endpoints
+	float len = ab.Length();	// NAME 2 builder: length of the line segment
+	if (len < WWMATH_EPSILON) {
+		*side = 0.0f;
+		return(Vector2(p.X - a.X, p.Y - a.Y).Length());
+	}
+	*side = Line_Side(p, a, b);
+	return(fabs(*side / len));
+}
+
 float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
 {
 	Vector3 a;
@@ -1748,15 +1765,7 @@ float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
 	if (Unknown_B9E93C + point.X < WWMath::Min(a.X, b.X)) { return(-1.0f); }
 	if (point.Y - Unknown_B9E93C > WWMath::Max(a.Y, b.Y)) { return(-1.0f); }
 	if (Unknown_B9E93C + point.Y < WWMath::Min(a.Y, b.Y)) { return(-1.0f); }
-	Vector2 b2(b.X, b.Y);
-	Vector2 a2(a.X, a.Y);
-	Vector2 p(point.X, point.Y);
-	float dx = a2.X - b2.X; float dy = a2.Y - b2.Y;
-	float len = Vector2::Distance(a2, b2);
-	if (len < WWMATH_EPSILON) {
-		return((p - a2).Length());
-	}
-	return(fabs(((p.X - b2.X) * dy - (p.Y - b2.Y) * dx) / len));
+	return(Distance_To_Line(Vector2(point.X, point.Y), Vector2(a.X, a.Y), Vector2(b.X, b.Y), NULL));
 }
 
 
@@ -1836,20 +1845,11 @@ float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
 
 
 
-float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b);	// external: 0x7ADBC2 calls it through the thunk 0x414F51	// NAME 2 builder [p 2, a 2, b 2]; was Unknown_7ADF80
-// The distance of p from the line a-b (the 2D cross product's side in *side), or from a when a == b
-static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const Vector2 &b, float *side)	// device (D302): inline-helper, holds 0x7AD850 0x7ADF80 0x577940 (written out at its one site, DV1)	// NAME 3 agree qwen+sonnet [p 2, a 2, b 2, side 2]; was Unknown_Distance: what it computes
-{
-	float dummy;	// the two lengths through Vector2s built from components: the client's inline state for 0x7AD850 (the (a - b) / (p - a) operator forms leave all inline)	// NAME 2 builder: *side's stand-in when the caller passes none
-	if (side == NULL) { side = &dummy; }
-	Vector2 ab(a.X - b.X, a.Y - b.Y); float len = ab.Length();	// NAME 2 builder [ab, len]
-	if (len < 0.0001f) {
-		*side = 0.0f;
-		return(Vector2(p.X - a.X, p.Y - a.Y).Length());
-	}
-	*side = Line_Side(p, a, b);
-	return(fabs(*side / len));
-}
+
+
+
+
+
 
 // line is Get_Line()'s reference (0x7AD070, inlined here; the FAIL_IF's '!line'): the client reads [esi+8] again at each use (0x7AD8FE, 0x7ADD8E, 0x7ADDC1). The side test is side <= 0.0f first, its second compare dead (0x7ADBE1)
 void GalaxyMapRenderGateClass::Unknown_7AD850(const Vector3 &point)

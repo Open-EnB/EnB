@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -440,7 +440,7 @@ public:
 /*
 ** Prototype for Sphere objects
 */
-class SpherePrototypeClass : public W3DMPO, public PrototypeClass
+class SpherePrototypeClass : public PrototypeClass
 {
 	W3DMPO_GLUE(SpherePrototypeClass)
 public:
@@ -481,3 +481,5 @@ extern SphereLoaderClass			_SphereLoader;
 // Earth & Beyond client (reconstruction): changes to Zero Hour's sphereobj.h (frozen 2026-11-07 from importer.py)
 // EnB: class SpherePrototypeClass (line 453 at the freeze): no DeleteSelf (Zero Hour's addition; Renegade's has none):
 //       the client's vtable 0xB106C8 has 4 slots (deleting destructor 0x90D9F0, Get_Name 0x90E210, Get_Class_ID 0x90E220, Create 0x90E230); the next slot, 0x90E560 at 0xB106D8, is SphereLoaderClass's Chunk_Type (mov eax, 0x741)
+// EnB: SpherePrototypeClass. Use Renegade's base declaration without W3DMPO (D9).
+//       The four slots at 0xB106C8 match Renegade. See also always.h and 0x947310.

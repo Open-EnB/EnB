@@ -4,15 +4,16 @@
 #include "w32mouse.h"
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\ini.h"
+#include <algorithm>
 
-InputQueueClass *Unknown_BDA968;
-unsigned char Unknown_BDA96C[INPUT_KEY_COUNT];
-KeyboardHandlerClass *Unknown_BDAA70;
-MouseHandlerClass *Unknown_BDAA74;
-InputUnknownBDAA78Class *Unknown_BDAA78;
-HWND Main_Window;
-int TrackMouseCounter;
-int KeyRepeatCount;
+InputQueueClass *Unknown_BDA968 = 0;	// 0xBDA968  // NAME 1 neutral: the event queue (a KeyQueueClass), use not named
+unsigned char Unknown_BDA96C[INPUT_KEY_COUNT] = {0};
+KeyboardHandlerClass *Unknown_BDAA70 = 0;	// 0xBDAA70  // NAME 1 neutral: the keyboard handler
+MouseHandlerClass *Unknown_BDAA74 = 0;	// 0xBDAA74  // NAME 1 neutral: the mouse handler
+InputUnknownBDAA78Class *Unknown_BDAA78 = 0;	// 0xBDAA78  // NAME 1 neutral: its class unnamed
+HWND Main_Window = 0;	// 0xBDAA7C  // NAME 2 builder: the window Init was given
+int TrackMouseCounter = 0;	// 0xBDAA80  // NAME 5 assert: input.h's TrackMouseCounter check
+int KeyRepeatCount = 0;	// 0xBDAA84  // NAME 5 assert: 'KeyRepeatCount'
 // KeyboardHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 // MouseHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 
@@ -42,16 +43,6 @@ int Unknown_42E3B0(int unknown1, int unknown2)
 	}
 }
 
-static inline KeyQueueClass *New_Key_Queue_Raw()	// device (D302): inline-helper, holds 0x42ED50 0x42E4A0	// NAME 1 [New_Key_Queue_Raw]: no code of its own (D185 variant: two inline layers keep the element constructor 0x42ED50 out of line)
-{
-	return new KeyQueueClass;
-}
-
-static inline KeyQueueClass *New_Key_Queue()	// device (D302): inline-helper, holds 0x42ED50 0x42E4A0 (the second of the two layers New_Key_Queue_Raw names)  // NAME 1 [New_Key_Queue]: as New_Key_Queue_Raw
-{
-	return New_Key_Queue_Raw();
-}
-
 void Unknown_42E4A0(HWND window)
 {
 	INIClass ini;
@@ -59,7 +50,7 @@ void Unknown_42E4A0(HWND window)
 	char section[MAX_PATH];
 	ini.Get_String("INPUT", "SETTINGS", "", section, sizeof(section));
 	Main_Window = window;
-	Unknown_BDA968 = New_Key_Queue();
+	Unknown_BDA968 = new KeyQueueClass;
 	if (ini.Get_Bool(section, "DIRECTX_KEYBOARD", false)) {
 		Unknown_BDAA70 = new NullKeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	} else {
@@ -75,10 +66,10 @@ void Unknown_42E4A0(HWND window)
 	} else {
 		Unknown_BDAA78 = new InputUnknownBDAA78Class;
 	}
-	memset(Unknown_BDA96C, 0, sizeof(Unknown_BDA96C));
+	std::fill_n(Unknown_BDA96C, INPUT_KEY_COUNT, 0);
 	Unknown_42F940(WM_DESTROY, Unknown_42E390);
-	KeyRepeatCount = 1;
-	Unknown_BDAA70->Set_Key_Repeat(true);
+	KeyRepeatCount = 0;
+	Unknown_42EE00(true);
 }
 
 void Unknown_42E7B0()
@@ -286,6 +277,15 @@ void Unknown_42EDB0()
 
 
 
+
+
+
+
+
+
+
+
+
 bool Unknown_42EE00(bool enable)
 {
 	if (enable) {
@@ -331,13 +331,11 @@ bool KeyQueueClass::Add(KernelEventClass &event)
 **	queue's 0x42F1C0 / 0x42F2F0 and the compiler's vector constructor iterator 0x42F250.
 **	0x42E3B0 (the window to the top or the bottom) has no caller and no reference in the client.
 **	0x42ED50, between 0x42ED20 and 0x42ED80, is the queue element's constructor (KernelEventClass's
-**	zeroing): the client calls it from Init's new[] loop. Init (0x42E4A0) is exact with the queue's
-**	new behind two no-code inline layers (D185's variant, 2026-11-02): the extra depth spends the
-**	inline budget so the element constructor stays out of line and 0x42ED50 is emitted. One layer,
-**	#pragma inline_depth, a template queue and extra inline calls before it did not move it.
+**	zeroing): the client calls it from Init's new[] loop. At 0x42E6AA it clears the 0x103 key bytes,
+**	then at 0x42E6D3 sets KeyRepeatCount to 1 and calls the keyboard's slot +0x10 with true.
+**	Unknown_42EE00(true) inlines that increment and call after the reset.
 **	0x42EC60 (the button-down query: the keyboard's slot +0x0C) is FontSys 0x6CD6F0's and
-**	the gadgets' click test. It and the variant's helpers took their lines from the blank padding before
-**	0x42EE00, whose FAIL_IF stays on line 298.
+**	the gadgets' click test.
 **	The key table's bound is sizeof (0x40C bytes) where the table has 0x103 dwords: the client's.
 **	Forms that matched: 0x42E3B0 with a WINDOWPLACEMENT per branch (one shared local hoists the
 **	length store above the test); 0x42E7B0 with `if (p) delete p;` (the joystick's plain delete

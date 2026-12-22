@@ -6,9 +6,9 @@
 int Validate_Decal_Index(int index, bool special)	// NAME 3 agree qwen+sonnet [index 1, special 1]; was Unknown_831CF0
 {
 	static bool first = true;		// 0xBA9410  // NAME 3 agree qwen+sonnet: neutral (D10)
-	static int textures;			// 0xBF328C: decal_textures.ini's sections  // NAME 1: neutral (D10)
-	static int swatches;			// 0xBF3294: decal_swatches.ini's sections  // NAME 1: neutral (D10)
-	static int secret;				// 0xBF3290: secret_decal_textures.ini's sections  // NAME 1: neutral (D10)
+	static int textures = 0;			// 0xBF328C: decal_textures.ini's sections  // NAME 1: neutral (D10)
+	static int secret = 0;				// 0xBF3290: secret_decal_textures.ini's sections  // NAME 1: neutral (D10)
+	static int swatches = 0;			// 0xBF3294: decal_swatches.ini's sections  // NAME 1: neutral (D10)
 	if (first) {
 		INIClass textures_ini("decal_textures.ini");		// NAME 3 agree qwen+sonnet: neutral (D10)
 		INIClass swatches_ini("decal_swatches.ini");		// NAME 3 agree qwen+sonnet: neutral (D10)

@@ -62,7 +62,7 @@ SlotDataShortcutInterface::SlotDataShortcutInterface(SlotDataInterface *slot_int
 	SlotDataClass *slotdata = SlotIFace->Get_Slot_Data();
 
 	FAIL_IF(!slotdata) return;
-	SlotDataClass::Signal().connect(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed);
+	SlotDataClass::Get_Signal_Map().Add(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed, SlotDataEventDataChange(0));
 }
 
 // @0x6307B0
@@ -70,7 +70,7 @@ SlotDataShortcutInterface::~SlotDataShortcutInterface()
 {
 	SlotDataClass *slotdata = SlotIFace->Get_Slot_Data();
 	FAIL_IF(!slotdata) return;
-	SlotDataClass::Signal().disconnect(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed, SlotDataEventDataChange(0));
+	SlotDataClass::Get_Signal_Map().Remove(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed, SlotDataEventDataChange(0));
 }
 
 // @0x630980
@@ -87,7 +87,7 @@ void SlotDataShortcutInterface::Set_UI(const RefCountPtr<ShortcutInterface> &ui)
 // @0x6309D0
 void SlotDataShortcutInterface::Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data) { Update(slot_data); }
 
-// (exact with three dead Slots.size() reads after Save_Current, D272; attempts.py show 0x6309F0)
+
 // @0x6309F0
 void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 {
@@ -149,9 +149,9 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 		std::set_difference(slots.begin(), slots.end(), Slots.begin(), Slots.end(), std::inserter(added, added.begin()));
 		if (added.size()) {
 			std::set<int> unused;
-			for (std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin(); it != ShortcutGadgets.end(); ++it) {
+			std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin();	// NAME 1 neutral
+			if (it != ShortcutGadgets.end()) do {
 				SlotDataGadget *sdata_gadg = (*it)->As_SlotDataGadget();	// NAME 2 builder
-
 
 
 
@@ -187,20 +187,20 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 						if (!added.size()) break;
 					}
 				}
-			}
-			for (std::set<int>::iterator it2 = added.begin(); it2 != added.end(); ++it2) {
+			} while (++it != ShortcutGadgets.end());
+			std::set<int>::iterator it2 = added.begin();	// NAME 1 neutral
+			if (it2 != added.end()) do {
 				int slot = *it2;
 				Create_Shortcut(slot, NULL);
-			}
-			Save_Current(); Slots.size(); Slots.size(); Slots.size();	// (dead reads: the budget that inlines the last ~_Tree's begin() as the client)	// device (D302): dead-read x3, holds 0x6309F0 (DV2 2026-12-09: without them res 8; empty() in the two added-set tests does not stand for them)
+				++it2;
+			} while (it2 != added.end());
+			Save_Current();
 		}
 	}
 	Slots.swap(slots);
-	int dead = slots.size();	// (a budget lever: it keeps the set_difference and the destructors as the client has them)	// device (D302): budget-other, holds 0x6309F0 (DV2 2026-12-09: without the local res 60; with the three reads also gone res 23)  // NAME 1 neutral: a filler name (the local is never read)
-	for (std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin(); it != ShortcutGadgets.end(); ++it) {
+	std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin();	// NAME 1 neutral
+	if (it != ShortcutGadgets.end()) do {
 		SlotDataGadget *sdata_gadg = (*it)->As_SlotDataGadget();	// NAME 2 builder
-
-
 
 
 
@@ -225,7 +225,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 
 		FAIL_IF(!sdata_gadg) continue;
 		sdata_gadg->Update_Render(0);
-	}
+	} while (++it != ShortcutGadgets.end());
 }
 
 // @0x631000
@@ -316,6 +316,6 @@ int SlotDataShortcutInterface::Unknown_18()
 **	_Tree 0x630680, 0x631600, 0x631780-0x632AA0 (0xBE5E64 / 0xBE5E68 its _Nilrefs / _Nil), RefCountPtr's destructor 0x631750, Create_NEW
 **	0x631720, the callback 0x632740, 0x6328D0-0x632980 (Get_Event_Type 0x62FBA0 folded with ui_slot_data.cpp's).
 **	The class's name and the event's are the client's RTTI (0xB8A7C0, 0xB8A690). The set 'unused' in Update has no use the code shows: the
-**	client builds and destroys a third set around the loop (0x631780, 0x631600). Get_Slot_Data and Signal are inline layers with no code of
-**	their own: both are needed for the constructor to call _Buynode 0x632690 out of line as the client does (budget levers, not evidence).
+**	client builds and destroys a third set around the loop (0x631780, 0x631600). The typed signal registration
+**	keeps both calls to _Buynode (0x632690) in the constructor at 0x6304E9 and 0x630541.
 */

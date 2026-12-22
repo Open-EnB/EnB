@@ -156,11 +156,13 @@ public:
 class LegoBoneMapClass : public RefCountClass  // NAME 1 [LegoBoneMapClass]: neutral (D10), the client's 'BoneMap' member
 {
 public:
+	typedef std::hash_map<std::string, RefCountPtr<LegoKnobClass> > KnobMapType;	// NAME 2 builder: Knobs and the iterator in Find_Knob
+
 	LegoBoneMapClass(int asset_id);									// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections  // NAME 1 neutral [asset_id 2]: a constructor, as its class
 	virtual ~LegoBoneMapClass(void);								// 0x72DC10  // NAME 1 neutral: a destructor, as its class
 	protected: RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name); friend class ClientLegoImplClass; public:	// 0x72DDA0  // NAME 5 thunk probable [bone_name 2 builder]; was Get_Knob: protected (IAE), the client lego impl a friend
 
-	std::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
+	KnobMapType Knobs;											// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	float Radius;													// +0x20: the asset's own radius  // NAME 2: what it holds
 };
 

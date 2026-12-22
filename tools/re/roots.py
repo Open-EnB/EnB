@@ -28,7 +28,7 @@ SGI_STL = os.path.join(SDK_ROOT, 'stl-3.3')
 SGI_STL30 = os.path.join(SDK_ROOT, 'stl-candidates', 'sgi-3.0-YanShenChun', 'src')
 
 # The EA captures' frozen reference data (D154): ea\NAME.trace.jsonl and ref\NAME.*.txt, unpacked by
-# tools/harness/fetch_reference.py from the project's release archive
+# tools/tests/fetch_reference.py from the project's release archive
 EA_REFERENCE = _env('ENB_EA_REFERENCE', os.path.join(DEV_ROOT, 'Tools', 'Media', 'ea-reference'))
 EA_TRACES = os.path.join(EA_REFERENCE, 'ea')
 EA_REF = os.path.join(EA_REFERENCE, 'ref')

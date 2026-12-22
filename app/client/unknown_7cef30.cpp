@@ -8,8 +8,8 @@
 std::string SubsInterfaceClass::Url;
 std::string SubsInterfaceClass::Page;
 std::string SubsInterfaceClass::Version;
-RegistrationCallbackClass *Unknown_BE8AD4;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument)
-Sub14CClass *Unknown_BE8AD8;
+RegistrationCallbackClass *Unknown_BE8AD4 = NULL;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument)
+Sub14CClass *Unknown_BE8AD8 = NULL;	// 0xBE8AD8  // NAME 1 neutral: the Sub14C object, use not named
 
 void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback)
 {
@@ -598,7 +598,7 @@ bool SubsInterfaceClass::Apply_Pricing_Selection(const char *a, const char *b, c
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
 	request.Add_Param("reg-pricing-selection-id", c);
-	request.Add_Param("payment-type", payment_type); request.Query.max_size();	// device (D302): dead-read, holds 0x7D9790 (the dead read spends the top-level budget that sends the gt-pricing Add_Param out of line, as the client)
+	request.Add_Param("payment-type", payment_type);
 	if (code != NULL && strlen(code) != 0) {
 		request.Add_Param("reg-validation-code", code);
 	}
@@ -735,7 +735,7 @@ void SubsRequestClass::Add_Param(const char *name, const char *value)
 	}
 	Query += name;
 	Query += "=";
-	Query += value;
+	Query.append(value, strlen(value));
 }
 
 void SubsRequestClass::Add_Param(const char *name, int value)
@@ -773,7 +773,7 @@ void SubsRequestClass::Add_Param(const char *name, bool value)
 **   std::string constructor 0x7DC0B0, expanded), Add_Param per key ('skin' 'eb' last but in getBillingInfo), then the reader's slot
 **   0x34 (request, callback). Optional keys: 'if (p != NULL && strlen(p) != 0)', plain NULL tests in
 **   getCreditCardTypeList. The destructor's out-of-line copies are 0x7D4D60 / 0x7D4E00. The functions with six or more
-**   parameters call 0x7D4D60 where the smaller ones inline it: the destructor's dead reads give that (D272). The record's strings go
+**   parameters call 0x7D4D60 where the smaller ones inline it. The record's strings go
 **   through Add_Param's std::string overload (an inline layer: the client calls Add_Param(const char *) out of line under it).
 ** - 0x7DBDA0 / 0x7DC0B0: SubsRequestClass's constructors (no callers; 0x7DC0B0 is defined at its client
 **   position, after the request functions, which expand it: defined before them its out-of-line copy emits the

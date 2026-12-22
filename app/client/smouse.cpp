@@ -66,7 +66,7 @@ LoginUnknown18Class::~LoginUnknown18Class()
 
 RenderObjClass *LoginUnknown18Class::Create_Cursor_Model(int cursor)
 {
-	return(new Bitmap2DObjClass(Unknown_BE7C70[CursorIndex]->Texture, 0.0f, 0.0f, false, false, false, false));
+	return(new Bitmap2DObjClass(MouseCursors[CursorIndex]->Texture, 0.0f, 0.0f, false, false, false, false));
 }
 
 int LoginUnknown18Class::Set_Cursor(int cursor)
@@ -81,8 +81,8 @@ int LoginUnknown18Class::Set_Cursor(int cursor)
 			CursorModel = NULL;
 		}
 		CursorIndex = cursor;
-		HotSpotX = (float)Unknown_BE7C70[cursor]->HotX * -0.0015625f;
-		Unknown20 = (float)Unknown_BE7C70[cursor]->HotY * -0.0020833334f;
+		HotSpotX = (float)MouseCursors[cursor]->HotX * -0.0015625f;
+		Unknown20 = (float)MouseCursors[cursor]->HotY * -0.0020833334f;
 		CursorModel = Create_Cursor_Model(cursor);
 		if (CursorModel != NULL) {
 			CursorModel->Set_Transform(tm);

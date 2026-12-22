@@ -150,24 +150,24 @@ static void Unknown_80F020(RenderObjClass *robj, std::vector<ColorizationRegionS
 #include "..\..\wwlib\ini.h"
 #include "..\..\ww3d2\part_emt.h"
 
-static INIClass _MetalDatabase;	// 0xBE8D30  // NAME 2: metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase
+static INIClass _MetalRGBDatabase;	// 0xBE8D30  // NAME 2 builder: order-fit (bssorder, 2 variables), metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase; was _MetalDatabase
 // @0x80F470
 static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region)	// NAME 2 builder [reg_mat_defs, current_region]: the FAIL_IF; NAME 1 [Unknown_80F470]: neutral (D10); The region's first colour (a metal's from metal_equivalent_rgbs.ini) onto the '~s1' vertex materials once they differ
 {
 	FAIL_IF(current_region >= reg_mat_defs.size()) {
 		return;
 	}
-	if (!_MetalDatabase.Is_Loaded()) {
-		_MetalDatabase.Load("metal_equivalent_rgbs.ini");
+	if (!_MetalRGBDatabase.Is_Loaded()) {
+		_MetalRGBDatabase.Load("metal_equivalent_rgbs.ini");
 	}
 	int metal = reg_mat_defs[current_region].Primary.Unknown00;	// NAME 3 agree qwen+sonnet: metal_equivalent_rgbs.ini's 'Metal-%02d'
 	Vector3 color = reg_mat_defs[current_region].Primary.Unknown04;	// NAME 2 builder
 	if (metal >= 0) {
 		char section[256];
 		sprintf(section, "Metal-%02d", metal);
-		float r = _MetalDatabase.Get_Float(section, "R", 1.0f);	// floats, not straight into color: the client reads B into color.Z before it stores R and G (filling color by member loses 0x80F470)  // NAME 2 builder
-		float g = _MetalDatabase.Get_Float(section, "G", 1.0f);
-		color.Z = _MetalDatabase.Get_Float(section, "B", 1.0f);
+		float r = _MetalRGBDatabase.Get_Float(section, "R", 1.0f);	// floats, not straight into color: the client reads B into color.Z before it stores R and G (filling color by member loses 0x80F470)  // NAME 2 builder
+		float g = _MetalRGBDatabase.Get_Float(section, "G", 1.0f);  // NAME 2 builder
+		color.Z = _MetalRGBDatabase.Get_Float(section, "B", 1.0f);
 		color.X = r;
 		color.Y = g;
 	}

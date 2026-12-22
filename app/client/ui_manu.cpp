@@ -14,7 +14,7 @@
 #include "textureloader.h"
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"	// FontSys, FontManager (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
-
+#include <utility>
 
 
 
@@ -265,7 +265,7 @@ public:
 class UIManuCategoriesClass : public DeltaItemVector<DeltaPrimaryCategoryClass>	// NAME 1: neutral (D10): 'PrimaryCategories' (the tree UIManuNodeClass reads)
 {
 public:
-	// UnknownGlobal: the base's (0xC4162C)
+	// TypeID: the base's (0xC4162C)
 };
 
 
@@ -569,10 +569,17 @@ bool ManufacturingInterface::Process_Input(int key)
 		case 14:
 		case 15:
 		case 16:
-		case 17:
+		case 17: {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_5B1ED0(key - 8);
+			const int row = key - 8;	// NAME 2 builder: the level 3 row, keys 8 through 17 at 0x5B1754
+			if (ListCount != 0 && row < ListCount && CurrentLevel == 3) {
+				Unknown0B80[CurrentLevel] = FirstRow + row;
+				Unknown_5B3850();
+				Update_Slots();
+				Update_Buttons();
+			}
 			return(true);
+		}
 		case 18:
 		case 19:
 		case 20:
@@ -611,13 +618,6 @@ bool ManufacturingInterface::Process_Input(int key)
 	}
 	return(MeshInterfaceClass::Process_Input(key));
 }
-
-
-
-
-
-
-
 
 
 
@@ -882,11 +882,11 @@ void ManufacturingInterface::Clear_List()
 		Unknown98C[i] = true;
 	}
 	ListCount = 0;
-	ListSlider->Set_Range(0, 10.0f, true);
-	Update_List_Slider();
+	Setup_List_Slider(0);
 }
 
-// The set find out of line as the client (0x5467F0); the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
+// 0x5B2BD0
+// The client inlines Clear_List through Set_Range (0x5B2C73), then calls Update_List_Slider (0x5B2C7A).
 void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [force 2]
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
@@ -902,7 +902,7 @@ void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [forc
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Category_Empty(tree, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); break;	// device (D302): dead-read, holds 0x5B2BD0 (case 1's four were free)
+					break;
 				case 1: { int a = Unknown0B80[0];
 					count = tree->Unknown084[a]->Unknown1A8.size();
 					for (i = 0; i < count; i++) {
@@ -993,12 +993,13 @@ void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 // 0x5B3580
 void ManufacturingInterface::Redraw_Previous_Attempts(bool force)
 {
-	if (Unknown0BAD) {
-		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
-		if (list) {
-			if (force) { Unknown_5B3260(list); }
-			else if (list->Is_Changed()) { Unknown_5B3260(list); }
-		}
+	if (!Unknown0BAD) return;
+	const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
+	if (!list) return;
+	if (force) {
+		Unknown_5B3260(list);
+	} else if (list->Is_Changed()) {
+		Unknown_5B3260(list);
 	}
 }
 
@@ -1010,7 +1011,6 @@ void ManufacturingInterface::Show_Previous_Attempts(bool all)
 	}
 	Unknown0BAD = true;
 	Redraw_Previous_Attempts(true);
-
 
 
 	Enable_Filter_Buttons();
@@ -1029,13 +1029,19 @@ void ManufacturingInterface::Show_Previous_Attempts(bool all)
 // 0x5B3850
 void ManufacturingInterface::Unknown_5B3850()
 {
-	int pick = Unknown0B80[3];
-	if (pick >= 0) {
-		const UIManuListClass *list; if (Unknown0BAD) { list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts"); } else { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "KnownFormula"); }	// NAME 2 builder: the list shown, when set
-		if (list) {
-			Unknown_5B39B0(((KnownFormulaData *)list->Items[pick])->ItemID.Get_Value());
-		}
+	int pick;	// NAME 2 builder: the level 3 index at +0xB8C, negative for none
+	if ((pick = Unknown0B80[3]) < 0) return;
+
+	// NAME 2 builder [selection]: the checked vector index and the previous-attempts flag at +0xBAD (0x5B3857, 0x5B3865)
+	std::pair<unsigned int, bool> selection = std::make_pair(pick, Unknown0BAD);
+	const UIManuListClass *list;	// NAME 2 builder: the list shown, when set
+	if (selection.second) {
+		list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");
+	} else {
+		list = Find_Valid<UIManuListClass>(TargetAuxData, "KnownFormula");
 	}
+	if (!list) return;
+	Unknown_5B39B0(((KnownFormulaData *)list->Items[selection.first])->ItemID.Get_Value());
 }
 
 // 0x5B39B0
@@ -1291,12 +1297,6 @@ void ManufacturingInterface::Unknown_5B4850()
 	Unknown_5B1AF0(2, true, "");
 	Unknown_5B1AF0(3, true, "");
 }
-
-
-
-
-
-
 
 
 

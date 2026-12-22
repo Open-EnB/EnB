@@ -15,7 +15,7 @@ engineered** from the executable and rebuilt until its functions match.
 ## Status
 
 <!-- progress:start -->
-As of 2026-12-13, **99.52%** of client.exe's `.text` is rebuilt: 83.32% byte for byte from source, 16.20% runtime libraries and linker output. Of E&B's own code (`.text` less runtime and linker output), **99.43%** is byte-exact (26,808 functions) and **99.91%** written in C++. Of 75,169 declarations in E&B's code, **9.2%** score 5 on the name-certainty scale (37.3% carry no tag yet).
+As of 2026-12-13, **99.86%** of client.exe's `.text` is rebuilt: 83.66% byte for byte from source, 16.20% runtime libraries and linker output. Of E&B's own code (`.text` less runtime and linker output), **99.83%** is byte-exact (26,834 functions) and **99.89%** written in C++. Of 75,177 declarations in E&B's code, **9.3%** score 5 on the name-certainty scale (36.9% carry no tag yet).
 
 ![Rebuild progress](docs/progress.svg)
 
@@ -93,7 +93,7 @@ stubs/ programs/    stand-ins for what is not reconstructed yet; test programs (
 tests/              test programs
 tools/re/           reverse-engineering tools (Python)
 tools/vc6/          the VC6 build and byte-matching loop
-tools/harness/      capture and test harness
+tools/tests/      runners of the tree's test programs (the harness: Open-EnB/EnB-TestBench)
 docs/               documentation; generated data in docs/data/
 ```
 

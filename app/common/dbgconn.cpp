@@ -12,21 +12,7 @@
 
 
 PacketStatsMap PacketStatsConnection::Packet_Stats;	// 0xBE9008 (a class static: its atexit stub 0x823E70 tests the guard 0xBE9020)
-static char Log_Directory[256];	// 0xBE9024  // NAME 3 agree qwen+sonnet: what it holds
-
-static FILE *Open_Log(const char *name)	// device (D302): inline-helper, holds 0x824540 (written out in the constructor: TimedLogConnectionClass 0x824540 residue 68; DV5)	// NAME 1 neutral [name 2]: what it does (no client copy: inlined at its one call)
-{
-	const char *directory = Get_Log_Directory();
-	char path[256];
-	struct _stat info;	// NAME 2 builder: the probed log file's status
-	for (int i = 0; i < 1000; i++) {
-		sprintf(path, "%s\\%s-%03d.%s", directory, name, i, "log");
-		if (_stat(path, &info) == -1) {
-			break;
-		}
-	}
-	return(fopen(path, "w"));
-}
+static char Log_Directory[256] = {0};	// 0xBE9024  // NAME 3 agree qwen+sonnet: what it holds
 
 // DebugConnection (vtable 0xB086C4)
 DebugConnection::DebugConnection(ConnectionClass *connection, const char *name) :
@@ -35,11 +21,25 @@ DebugConnection::DebugConnection(ConnectionClass *connection, const char *name) 
 	Buffer(0)
 {
 	Buffer = new char[0x800];
-	if (name == 0) {
-		name = "netlog";
-	}
-	File = Open_Log(name);
+	name || (name = "netlog");	// 0x823FFD skips the fallback when the caller supplied a name.
+
+	// The directory is created on first use, before the suffix search.
+	const char *directory = Get_Log_Directory();	// NAME 2 builder: directory argument to sprintf
+
+	char path[256];	// NAME 2 builder: path passed to _stat and fopen
+	struct _stat info;	// NAME 2 builder: the probed log file's status
+	int i = 0;	// NAME 2 builder: three-digit file suffix
+	do {
+		sprintf(path, "%s\\%s-%03d.%s", directory, name, i, "log");
+	} while (_stat(path, &info) != -1 && ++i < 1000);
+	File = fopen(path, "w");
 }
+
+
+
+
+
+
 
 DebugConnection::~DebugConnection()
 {
@@ -384,11 +384,11 @@ void Record_Sent(const char *name, int bytes)
 **	  initializer 0x823E40 and destructor 0x823EA0, the table's instances 0x8257D0-0x826470, the
 **	  string hash 0x42DB00). PacketStatsStruct's zeroing constructor is what makes the client's
 **	  operator[] temporary zero-filled.
-**	* The log file is opened through a static helper (Open_Log, inlined, no client copy): VC6 /Ob2
-**	  auto-inlines the constructor into TimedLogConnectionClass's 0x824540 only when its own source
-**	  holds no sprintf / stat calls (2026-11-21 trybatch diagnostics: a loop without calls, or the
-**	  calls moved into a helper, inline; a call-only loop, straight-line sprintf + stat, 8 extra caller
-**	  statements, smaller locals, while / goto loops do not), and 0x823F70 keeps its bytes.
+**	* The base constructor (0x823F70) and its inlined copy (0x824540) each initialize the directory
+**	  once before probing file names. At 0x8240CD and 0x82469F the client tests _stat against -1,
+**	  then increments the suffix and compares it to 1000. If every file exists, the final fopen
+**	  uses the last name tried. Writing the name fallback with if keeps the base constructor's
+**	  bytes alone. The short-circuit assignment also keeps the timed constructor's inlined copy.
 **	* Forms: Get_Log_Directory's success leaves through a goto to the one return; Format_Time
 **	  takes `ms %= 60000` after the minutes; the timed Describe adds the text's length to len
 **	  before the last sprintf; the raw one reads Header.Size first.

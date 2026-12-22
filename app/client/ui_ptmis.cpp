@@ -208,9 +208,7 @@ void UIPTMisClass::Unknown_5DF410()
 	}
 	int count = Unknown0B4->Count() < 0 ? 0 : Unknown0B4->Count();
 
-	if (count != ScrollBar->Unknown0AC) {
-		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
-	}
+	ScrollBar->Set_Bottom(count);
 	int index = ScrollBar->Get_Value();	// NAME 3 agree qwen+sonnet
 	int old = SelectedRow;
 	int row = 0;

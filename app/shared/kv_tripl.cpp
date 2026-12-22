@@ -19,12 +19,12 @@ KVTripleClass::KVTripleClass(const char *key, const char *value, const char *typ
 	Copy_Member(Value, sizeof(Value), value);
 	Copy_Member(Type, sizeof(Type), type);
 }
-static inline void Copy_Field(KVTripleClass *t, char *m, unsigned int n, const char *v) { t->Copy_Member(m, n, v); }	// NAME 2 builder [t 2, m 2, n 2, v 2]: describes what it does (not in the client: a one-line layer, D272)	// device (D302): inline-helper, holds 0x4B8A20 (DV2 2026-12-09: Copy_Member called in place keeps 0x4B85F0 exact but loses the list's copy constructor 0x4B8A20, which inlines this constructor through operator=)
+
 KVTripleClass::KVTripleClass(const KVTripleClass &src)	// NAME 2 builder [src 2]
 {
-	Copy_Field(this, Key, sizeof(Key), src.Key);
-	Copy_Field(this, Value, sizeof(Value), src.Value);
-	Copy_Field(this, Type, sizeof(Type), src.Type);
+	Copy_Member(Key, sizeof(Key), src.Key);
+	Copy_Member(Value, sizeof(Value), src.Value);
+	Copy_Member(Type, sizeof(Type), src.Type);
 }
 
 
@@ -53,14 +53,14 @@ void KVTripleClass::Copy_Member(char *member, unsigned int member_size, const ch
 
 
 KVTripleListClass::KVTripleListClass() {}
-// 0x4B8A20: the triple's copy constructor inlined here with Copy_Member out of line, through the Copy_Field layer (D272)
+// 0x4B8A20: the list copy inlines the triple's copy constructor, with three calls to Copy_Member.
 KVTripleListClass::KVTripleListClass(const KVTripleListClass &src)
 {
 	*this = src;
 }
-// 0x4B8DC0: the dead V.size() after the members' construction sends the bucket vector's constructor 0x4BA530 out of line (D272)
+// 0x4B8DC0
 KVTripleListClass::KVTripleListClass(const KVTripleListClass &src, const char *prefix)
-{ V.size();	// device (D302): dead-read, holds 0x4B8DC0 0x4BA530 (DV2 2026-12-09: without it res 81; Get_Count() / Get(i) in the loop, an int index or a count local do not stand for it)
+{
 	char *match = new char[strlen(prefix) + 2];
 	strcpy(match, prefix);
 	strcat(match, ".");
@@ -68,8 +68,8 @@ KVTripleListClass::KVTripleListClass(const KVTripleListClass &src, const char *p
 	for (unsigned int i = 0; i < src.V.size(); i++) {
 		KVTripleClass *triple = src.V[i];
 		G_ASSERT(triple);
-		if (strncmp(match, triple->Key, len) == 0) {
-			Add(new KVTripleClass(triple->Key + len, triple->Value, 0));
+		if (strncmp(match, triple->Get_Key(), len) == 0) {
+			Add(new KVTripleClass(triple->Get_Key() + len, triple->Value, 0));
 		}
 	}
 	delete [] match;
@@ -92,7 +92,7 @@ KVTripleListClass &KVTripleListClass::operator=(const KVTripleListClass &src)	//
 	Clear();
 	for (unsigned int i = 0; i < src.V.size(); i++) {
 		KVTripleClass *entry = src.Get(i);
-		FAIL_IF(!entry) return *this;
+		FAIL_IF(!entry) break;
 		Add(new KVTripleClass(*entry));
 	}
 	return *this;

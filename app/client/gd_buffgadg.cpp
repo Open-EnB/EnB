@@ -16,7 +16,7 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwmath\vector2.h"
 
-static DurationClass PulseTime(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 3 agree qwen+sonnet: what 0x665F20 does with it
+static DurationClass Pulse_Time(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 2 builder; was PulseTime: order-fit (bssorder: the client puts it before Get_Element's guard 0xBE5FA8, 3 variables; a weak tiebreak); (NAME 3): what 0x665F20 does with it
 static float PulseSpeedMax = 15.0f;	// 0xB8CEC4  // NAME 1: what 0x665F20 clamps with it
 static float PulseSpeedMin = 3.0f;	// 0xB8CEC8  // NAME 1: what 0x665F20 clamps with it
 // 0x665180
@@ -92,8 +92,8 @@ int BuffDataClass::Get_Active_Count() const
 const BuffElementStruct &BuffDataClass::Get_Element(unsigned int index) const
 {
 	FAIL_IF(index >= Elements.size()) {
-		static BuffElementStruct empty("", "", 0, 0, false);
-		return empty;
+		static BuffElementStruct empty_element("", "", 0, 0, false);  // NAME 2 builder; was empty: order-fit (bssorder: the client puts it and Pulse_Time before its guard, 3 variables; a weak tiebreak)
+		return empty_element;
 	}
 	return Elements[index];
 }
@@ -204,8 +204,8 @@ void BuffGadgetClass::On_Frame_Update()
 		} else {
 			Set_Opacity(Unknown_BC / Unknown_B8);
 		}
-	} else if (!Info.IsPermanent && left < DurationClass(PulseTime.Time * 1000)) {
-		float speed = (DurationClass(PulseTime.Time * 1000) - left).Get() * 0.0005f;
+	} else if (!Info.IsPermanent && left < DurationClass(Pulse_Time.Time * 1000)) {
+		float speed = (DurationClass(Pulse_Time.Time * 1000) - left).Get() * 0.0005f;  // NAME 2 builder
 		if (speed < PulseSpeedMin) {
 			speed = PulseSpeedMin;
 		} else if (speed > PulseSpeedMax) {
@@ -224,7 +224,6 @@ void BuffGadgetClass::On_Frame_Update()
 	}
 }
 
-// 0x6661F0 exact via provisional site-local volatile read of was_permanent pinning ecx / edx at 0x66625E
 // 0x6661F0
 bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass &now)
 {
@@ -232,7 +231,8 @@ bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass
 	unsigned int old_count = Info.Elements.size();
 	unsigned int count = info.Elements.size();
 	bool grew = count > old_count;
-	bool later = info.RemovalTime.Time > now.Time && !(*(volatile bool *)&was_permanent) && info.RemovalTime.Time > Info.RemovalTime.Time;	// device (D302): volatile-read, holds 0x6661F0 (provisional, workflow.md 3.1.2: pins now -> edx, info low -> ecx at 0x66625E)	// NAME 2 [later 2]: what they hold
+	const DurationClass &old_removal = Info.RemovalTime;	// NAME 2 [old_removal 2]: the time at +0xA0 before Info is replaced
+	bool later = info.RemovalTime > now && !was_permanent && info.RemovalTime > old_removal;	// NAME 2 [later 2]: the new time exceeds both
 	Info = info;
 	Unknown_666570();
 	if (!IsHovered) {
@@ -334,7 +334,7 @@ void BuffGadgetClass::Unknown_666570()
 **
 **	The client's object 0x665150-0x666441 and on (gd_buffgadg.obj: its __FILE__ 'e:\build\beta\G\app\Client\gd_buffgadg.cpp'
 **	at 0xB8CEF0; FAIL_IF 'index >= Elements.size()' on line 94, G_ASSERT 'BuffCount' / 'robj' on 166 / 167, 'robj' on
-**	182), linked after gd_attrb_skills.cpp (whose static's initialiser is 0x665120). First PulseTime's initialiser
+**	182), linked after gd_attrb_skills.cpp (whose static's initialiser is 0x665120). First Pulse_Time's initialiser
 **	0x665150 (too short to count), then BuffDataClass's members 0x665180-0x665A10 (the element constructor 0x665940
 **	between them, inlined into 0x6656A0's static), the gadget's constructor 0x665A40, its deleting destructor 0x665D30
 **	and destructor 0x665D60, slot +0xAC 0x665F20, 0x6661F0, 0x666440, 0x666470 (the buff is over), 0x6664E0 (the
@@ -344,8 +344,8 @@ void BuffGadgetClass::Unknown_666570()
 **	(0x666EE0 / 0x666E90 / 0x666F20 / 0x6670A0 / 0x561BD0), BuffElementStruct::operator= 0x667300, std::sort's _Sort_0 /
 **	_Sort / _Unguarded_insert 0x667540 / 0x667B60 / 0x667D20 and the order BuffElementSortClass 0x667950.
 **
-**	Forms the client needs: the order's expiry test on Time ('>', duration.h has no operator>); 0x6661F0 computes 'grew'
-**	before the expiry test and compares the old and new BuffRemovalTime after the assignment (as the client does).
+**	The order compares MillisecondsClass::Time. At 0x6661F0 the client computes 'grew' before comparing the new
+**	RemovalTime with now and the previous time. It tests Info.RemovalTime against info.RemovalTime again after assignment.
 **	RenderObjGadgetClass::Set_Opacity takes a float (0x665F20 passes the pulse 0..1; ro_funcs.cpp's 0x496240 'opacity').
 **	0x666570 appends '+' or ' ' through an if / else (the client's two pushes before one call: the tails merged; a ?:
 **	gives neg / sbb). Not matching, the same residue each time: the element's copies 0x665940, its implicit copy

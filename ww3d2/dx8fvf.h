@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -250,7 +250,7 @@ struct VertexFormatXYZNDCUBEMAP
 // FVF info class can be created for any legal FVF. It constructs information
 // of offsets to various elements in the vertex buffer.
 
-class FVFInfoClass : public W3DMPO
+class FVFInfoClass
 {
 	W3DMPO_GLUE(FVFInfoClass)
 
@@ -288,3 +288,7 @@ public:
 
 
 #endif
+
+// Earth & Beyond client (reconstruction): changes to Zero Hour's dx8fvf.h
+// EnB: FVFInfoClass. Use Renegade's declaration without W3DMPO (D9).
+//       0x9BA5D0 stores FVF at offset zero. See also always.h and 0x947310.

@@ -9,6 +9,7 @@
   "0x43C560",
   "0x43C630",
   "0x43C660",
+  "0x43C780",
   "0x43CB70",
   "0x43CE40",
   "0x43CE80",
@@ -19,9 +20,11 @@
  "merged": [],
  "name": "audio/sectorsound.cpp",
  "shared": [
-  "0x42B320"
+  "0x42B320",
+  "0x43CE80"
  ],
  "short_known": [
-  "0x42B320"
+  "0x42B320",
+  "0x43CE80"
  ]
 }

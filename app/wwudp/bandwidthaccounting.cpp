@@ -101,25 +101,25 @@ public:
 };
 
 DynamicVectorClass<BandwidthAccountingClass::BandwidthStatsStruct> BandwidthAccountingClass::Entries;
-unsigned int BandwidthAccountingClass::BytesOut;	// NAME 3 agree qwen+sonnet
-unsigned int BandwidthAccountingClass::BytesIn;	// NAME 3 agree qwen+sonnet
-unsigned int BandwidthAccountingClass::PacketsOut;	// NAME 3 agree qwen+sonnet
-unsigned int BandwidthAccountingClass::PacketsIn;	// NAME 3 agree qwen+sonnet
-unsigned int BandwidthAccountingClass::BwOut;	// NAME 3 agree qwen+sonnet
-unsigned int BandwidthAccountingClass::BwIn;
-unsigned int BandwidthAccountingClass::PpsOut;
-unsigned int BandwidthAccountingClass::PpsIn;
-unsigned int BandwidthAccountingClass::LastRunTime;
-int BandwidthAccountingClass::PeakBwOut;
-unsigned int BandwidthAccountingClass::PeakOutPerAddr;	// NAME 3 agree qwen+sonnet
-int BandwidthAccountingClass::PeakBwIn;
-unsigned int BandwidthAccountingClass::PeakInPerAddr;	// NAME 3 agree qwen+sonnet
-int BandwidthAccountingClass::Sizes[5];
-bool BandwidthAccountingClass::Enabled;	// NAME 3 agree qwen+sonnet
-unsigned int BandwidthAccountingClass::LastInIp;	// NAME 3 agree qwen+sonnet
-unsigned short BandwidthAccountingClass::LastInPort;	// NAME 3 agree qwen+sonnet
-unsigned int BandwidthAccountingClass::LastOutIp;	// NAME 3 agree qwen+sonnet
-unsigned short BandwidthAccountingClass::LastOutPort;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::BytesOut = 0;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::BytesIn = 0;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::PacketsOut = 0;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::PacketsIn = 0;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::BwOut = 0;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::BwIn = 0;
+unsigned int BandwidthAccountingClass::PpsOut = 0;
+unsigned int BandwidthAccountingClass::PpsIn = 0;
+unsigned int BandwidthAccountingClass::LastRunTime = 0;
+int BandwidthAccountingClass::PeakBwOut = 0;
+unsigned int BandwidthAccountingClass::PeakOutPerAddr = 0;	// NAME 3 agree qwen+sonnet
+int BandwidthAccountingClass::PeakBwIn = 0;
+unsigned int BandwidthAccountingClass::PeakInPerAddr = 0;	// NAME 3 agree qwen+sonnet
+int BandwidthAccountingClass::Sizes[5] = {0};
+bool BandwidthAccountingClass::Enabled = false;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::LastInIp = 0;	// NAME 3 agree qwen+sonnet
+unsigned short BandwidthAccountingClass::LastInPort = 0;	// NAME 3 agree qwen+sonnet
+unsigned int BandwidthAccountingClass::LastOutIp = 0;	// NAME 3 agree qwen+sonnet
+unsigned short BandwidthAccountingClass::LastOutPort = 0;	// NAME 3 agree qwen+sonnet
 bool BandwidthAccountingClass::InCacheInvalid = true;
 bool BandwidthAccountingClass::OutCacheInvalid = true;
 int BandwidthAccountingClass::SortCountdown = 15;

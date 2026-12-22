@@ -153,7 +153,8 @@ ChatFilterNodeClass *ChatFilterNodeClass::Find_Child(char c)
 {
 	std::map<char, ChatFilterNodeClass *>::iterator it = Children.find(c);
 	if (it != Children.end()) {
-		return((*it).second);
+		ChatFilterNodeClass *found = (*it).second;  // NAME 2 builder [found]: the node at the matching key
+		return(found);
 	}
 	return(NULL);
 }
@@ -173,20 +174,21 @@ ChatFilterNodeClass *ChatFilterNodeClass::Get_Child(char c, bool bad, bool good)
 {
 	ChatFilterNodeClass *child = Find_Child(c);
 	if (child == NULL) {
-		child = new ChatFilterNodeClass;
-		Children.size(); Children.begin(); Children[c] = child;	// (dead reads, D272: they spend the constructor 0x4E2040's nested budget, which calls map's constructor 0x4E2B20 out of line for this node)	// device (D302): dead-read, holds 0x4E1F20 0x4E2040 0x4E2B20 0x4E4290
+		std::map<char, ChatFilterNodeClass *>::value_type entry(c, new ChatFilterNodeClass);  // NAME 2 builder [entry]: the key and its new node
+		child = entry.second;
+		Children[entry.first] = child;
 	}
-	if (bad) {
+	if (bad != false) {
 		child->Bad = bad;
 	}
-	if (good) {
+	if (good != false) {
 		child->Good = good;
 	}
 	return(child);
 }
 
 // 0x4E2040
-// Get_Child inlined: the first node's map inline, the second's map constructor 0x4E2B20 and _Tree::insert 0x4E2D60 out of line
+// Get_Child inlined: the first node's map inline, the second's map constructor 0x4E2B20 and map::insert 0x4E2D60 out of line
 ChatFilterTreeClass::ChatFilterTreeClass() :
 	Root(NULL)
 {
@@ -271,8 +273,7 @@ bool ChatFilterTreeClass::Remove_Word(const std::string &word, bool bad) {
 	if (node != NULL) {
 		while (it != word.end()) {
 			node = node->Find_Child(tolower(*it));
-			word.end();	// device (D302): dead-read, holds 0x4E2910 0x4E4290
-			++it;
+			std::advance(it, 1);
 			if (node == NULL) {
 				return(false);
 			}

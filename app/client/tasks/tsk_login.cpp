@@ -44,7 +44,7 @@ static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+so
 #include "..\..\packets\pkglobalticket.h"	// opcode 111 (GLOBAL_TICKET)
 // opcode 118 (GlobalLoginPacketClass): pkgloballogin.h, included by tsk_login.h
 // opcode 119 (GlobalSetReferrerPacketClass): pkglobalsetreferrer.h, included above
-#include "..\..\packets\pkglobalavatarlist.h"	// opcode 112 (GlobalAvatarListPacketClass; Process_Packet 0x76B520 is this file's)
+
 #include "..\unknown_log.h"	// Unknown_7E5F70: once, by the first LoginTaskClass(mode)
 // Unknown_7228C0: mousetbl.h, included above
 #include "..\..\audio\soundlib.h"
@@ -1008,7 +1008,7 @@ void LoginTaskClass::Start_Game()
 
 
 
-// Exact with three dead size() reads (D130, marked): the inline budget the client spent invisibly (assign and the name's ~string out of line); attempts.py show 0x76A370
+// VC6 const string indexing selects the null string on a null buffer (0x76A5C4), without a third _Freeze.
 // 0x76A370
 void LoginTaskClass::Unknown_76A370()
 {
@@ -1031,13 +1031,14 @@ void LoginTaskClass::Unknown_76A370()
 					ShipCustomizationDesc look;	// NAME 2 builder
 					std::string name("Fast");
 					name += Username;
-					for (std::string::iterator it = name.begin(); it != name.end(); it++) {
+					for (std::string::iterator it = name.begin(); it != name.end(); std::advance(it, 1)) {	// NAME 2 [it 2]: iterator over the proposed first name at 0x76A585
 						if (!isalpha(*it)) {
-							*it = 'X';
+							std::fill_n(it, 1, 'X');
 						}
 					}
-					info.Set_First_Name(name.c_str(), 1);
-					Unknown_48(&info, &look, -1, 1); name.size();	// dead size() (D130; not the client's): spends VC6's inline budget with the two after the switch	// device (D302): dead-read, holds 0x76A370 0x42D050 (with the two Galaxies.size() after the switch)
+					const std::string &first = name;	// NAME 2: the first name passed to Set_First_Name at 0x76A5D8
+					info.Set_First_Name(&first[0], 1);
+					Unknown_48(&info, &look, -1, 1);
 				} else {
 					Unknown_5C();
 				}
@@ -1052,16 +1053,15 @@ void LoginTaskClass::Unknown_76A370()
 				Unknown_5C();
 			} else if (Unknown0020 == 2) {
 				Unknown_Debug_Print("LoginTask: Error creating temporary character.");
-				Show_Message("Couldn't create character for fast start.");
+				if (CharacterView) {
+					CharacterView->Get_Message_Box()->Deactivate();
+					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Couldn't create character for fast start.", 320, 0, 0);
+				}
+				Step = 15;
 			}
 			break;
-	} Galaxies.size(); Galaxies.size();	// dead size()s (D130; not the client's): with case 2's they put std::string's assign and ~string's _Tidy out of line as the client (each of the three needed)	// device (D302): dead-read, holds 0x76A370 0x42D050
+	}
 }
-
-
-
-
-
 
 
 
@@ -1303,7 +1303,7 @@ bool GlobalErrorPacketClass::Process_Packet(void *client)
 
 
 
-
+#include "..\..\packets\pkglobalavatarlist.h"	// opcode 112, GlobalAvatarListPacketClass
 // 0x76B520
 bool GlobalAvatarListPacketClass::Process_Packet(void *client)
 {
@@ -1413,8 +1413,8 @@ bool GlobalSetReferrerResponsePacketClass::Process_Packet(void *client)
 **	Not rebuilt yet: the two constructors 0x767240 / 0x7675D0 (they inline Create_Character_View,
 **	line 947) and so the vtable's inline slots, Process_Input 0x767DA0, 0x7683F0, 0x768CB0, 0x769110 (the
 **	galaxy list's operator=), step 16 0x769E70 (Start_Game: a register-only near miss, stashed in
-**	docs/attempts/769E70), 0x76A370, the EA.Com ticket 0x76A7B0 (kcom's authFactory / iauth), 0x76AC60,
-**	and the avatar list's handler 0x76B520. Near misses in the tree: attempts.py list --lib app.
+**	docs/attempts/769E70), 0x76A370, the EA.Com ticket 0x76A7B0 (kcom's authFactory / iauth) and 0x76AC60.
+**	Near misses in the tree: attempts.py list --lib app.
 **	Go_Next_Step / Go_Back_Step store the step per case and the refresh flag after the switch, Unknown_5C
 **	inlines Show_Message(text, button), GlobalSetReferrerResponsePacketClass::Process_Packet Handle_Referrer_Response,
 **	GlobalLoginPacketClass::Process_Packet Handle_Global_Login. The packet classes declared at the top

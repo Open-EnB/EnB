@@ -916,6 +916,10 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
         for wkind, holds in marks_of(l, known, f'{rel}:{n}'):
             mk = mark_kind(wkind)
             f = func_at(n) or func_below(n)
+            if not func_at(n) and f and f['address'] and holds and f'0x{f["address"]:06X}' not in holds:
+                # a mark in a comment block above a client function it does not hold names a device of the function
+                # it holds (camera_manager.cpp's 0x799E40 layer, credited to 0x799DA0 below it 2026-12-03..16)
+                f = next((g for g in funcs if g['address'] and f'0x{g["address"]:06X}' in holds), f)
             fname = f['name'] if f else None
             same = [r for r in rows if r['file'] == rel and n in r['lines']]
             # the rows of the mark's kind on its line (a layer mark takes the helpers): `xN` covers the first N of
@@ -1337,11 +1341,13 @@ def follow_renamed_holders(old_rows, new_rows):
                 r['function'] = same[0]
 
 
-def cmd_check(a):
-    """Exit 1 when app/ gained a dead-code device (CHECK_FAIL kinds) between --since and --to (default: the
-    repo's working tree); CHECK_NOTE kinds are printed as notes. Each changed file is scanned at both revisions."""
-    repo = os.path.abspath(a.repo or ROOT)
-    rng = [a.since] + ([a.to] if a.to else [])
+def device_changes(repo, since, to=None):
+    """The code devices app/ gained and lost between SINCE and TO (default: the repo's working tree), each changed
+    file scanned at both revisions: {'files': n, 'fails': the CHECK_FAIL kinds added (D302), 'evident': those in a
+    function of the EVIDENCE table, 'notes': the CHECK_NOTE kinds added, 'removed': devices of either set gone}.
+    Each device is added_devices' tuple; a device moved to another function is in both an added list and removed."""
+    repo = os.path.abspath(repo)
+    rng = [since] + ([to] if to else [])
     out, _ = git(repo, 'diff', '--name-status', '-M', '--diff-filter=AMR', *rng, '--', 'app')
     was = {}           # a file renamed between the revisions (D289's file renames) is read at its old path: no new device
     files = []
@@ -1352,13 +1358,13 @@ def cmd_check(a):
         if f[-1].lower().endswith(('.cpp', '.h', '.inl')):
             files.append(f[-1])
     known, sizes, _, _, _ = context(classes=False)
-    fails, notes, evident = [], [], []
-    renames = dict(MEMBER_RENAMES, **class_renames(repo, a.to))
+    fails, notes, evident, removed = [], [], [], []
+    renames = dict(MEMBER_RENAMES, **class_renames(repo, to))
     for rel in files:
-        old, rc = git(repo, 'show', f'{a.since}:{was.get(rel, rel)}', ok=(0, 128))
+        old, rc = git(repo, 'show', f'{since}:{was.get(rel, rel)}', ok=(0, 128))
         old = old if rc == 0 else ''
-        if a.to:
-            new, _ = git(repo, 'show', f'{a.to}:{rel}')
+        if to:
+            new, _ = git(repo, 'show', f'{to}:{rel}')
         else:
             with open(os.path.join(repo, rel), encoding='latin-1', newline='') as fh:
                 new = fh.read()
@@ -1372,20 +1378,32 @@ def cmd_check(a):
         for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
             (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
         notes += added_devices(o, n, CHECK_NOTE)
+        removed += added_devices(n, o, CHECK_FAIL + CHECK_NOTE)
+    return {'files': len(files), 'fails': fails, 'evident': evident, 'notes': notes, 'removed': removed}
 
-    def line(d):
-        kind, rel, holder, item, cnt, rows = d
-        ln = sorted({x for r in rows for x in r['lines']})[:6]
-        return f'{kind} {rel}:{",".join(map(str, ln))} {holder}: {item[:110]}' + (f' (x{cnt})' if cnt > 1 else '')
 
+def device_line(d):
+    """One device of device_changes as text: kind, file and lines, the holding function, the statement."""
+    kind, rel, holder, item, cnt, rows = d
+    ln = sorted({x for r in rows for x in r['lines']})[:6]
+    return f'{kind} {rel}:{",".join(map(str, ln))} {holder}: {item[:110]}' + (f' (x{cnt})' if cnt > 1 else '')
+
+
+def cmd_check(a):
+    """Exit 1 when app/ gained a dead-code device (CHECK_FAIL kinds) between --since and --to (default: the
+    repo's working tree); CHECK_NOTE kinds are printed as notes, removed devices are counted."""
+    ch = device_changes(a.repo or ROOT, a.since, a.to)
+    fails, notes, evident, line = ch['fails'], ch['notes'], ch['evident'], device_line
     for d in evident:
         print('client evidence (EVIDENCE table, not a device): ' + line(d))
     for d in notes:
         print('note (may be the client\'s source; D302 if it holds a budget): ' + line(d))
     for d in fails:
         print('ADDED (D302: no new dead-code budget device): ' + line(d))
-    print(f'check {a.since}..{a.to or "working tree"}: {len(files)} app files changed, {len(fails)} dead-code devices '
-          f'added, {len(notes)} notes')
+    for d in ch['removed']:
+        print('removed: ' + line(d))
+    print(f'check {a.since}..{a.to or "working tree"}: {ch["files"]} app files changed, {len(fails)} dead-code devices '
+          f'added, {len(notes)} notes, {len(ch["removed"])} removed')
     return 1 if fails else 0
 
 
@@ -1822,6 +1840,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/galaxy_map_render.cpp', 'Find_Nearest'): ('out of line', "the client's own copy 0x7B1270, called from 0x7A7560 and 0x7AAE10"),
     ('app/client/galaxy_map_render.cpp', 'Find_Nearest_Second'): ('out of line', "the client calls 0x7B1270 out of line from 0x7A7560 (0x7A7876); "
         "written out there, 28 pairs of the file are lost"),
+    ('app/client/galaxy_map_render.cpp', 'Distance_To_Line'): ('shape at 2 sites',
+        "0x7AD850 tests its stack address for NULL (lea ecx,[ebp+8]; test ecx,ecx at 0x7ADACF), the optional output's "
+        "test left by inlining; the same length / fallback / cross-product shape in 0x7AD5B0 (exact) (PR #799)"),
     ('app/client/galaxy_map_render.cpp', 'Add_Items'): ('shape at 3 sites', "FAIL_IF '!scene' at line 194 three times in 0x7A6AB0 (0x7A6B5A, 0x7A6BF7, 0x7A6C94)"),
     ('app/client/galaxy_map_render.cpp', 'Remove_Items'): ('shape at 3 sites', "three container loops (+0x20 Remove_From_Scene) in 0x7A6DD0 (exact)"),
     ('app/client/galaxy_map_render.cpp', 'Remove_Stale_Items'): ('shape at 3 sites', "three container loops in 0x7A8B70 (exact)"),
@@ -1912,6 +1933,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it"),
     ('app/client/ui_playeropt.cpp', 'PlayerOptionsInterface::Unknown_5DA0D0', 'dead-store'): ('client bytes',
         "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it"),
+    ('app/wwudp/cordcon.cpp', 'CordCon::examinePacket', 'dead-store'): ('client bytes',
+        "the client's own payload total: frame slot [esp+0x20] zeroed at 0x851736, the clipped len (esi) added at "
+        "0x8518DF-0x8518E7, no other reference; removing it loses 0x8514D0 (PR #728, 2026-12-16)"),
     ('app/client/gd_buffgadg.cpp', 'BuffGadgetClass::Update_Info', 'dead-store'): ('client bytes',
         "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away"),
     ('app/shared/unknown_login_data.h', 'operator='): ('client bytes',

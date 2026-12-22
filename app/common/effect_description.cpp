@@ -134,7 +134,7 @@ inline bool Replace_Tag(std::string &text, const std::string &tag, const std::st
 	return(true);
 }
 
-static std::string ValueTag("%value");	// 0xBF32A8 (a value's tag: '%value', its printf format, '%')  // NAME 3 agree qwen+sonnet: what it is
+static std::string Percent_Tag("%value");	// 0xBF32A8 (a value's tag: '%value', its printf format, '%')  // NAME 2 builder; was ValueTag (NAME 3, a vote): an order fit (bssorder: the client puts it between Replace_Value's guard 0xBF32A4 and Find_Value_Tag's 0xBF32B8, 7 entries; 2 of 176 names fit)
 
 
 
@@ -175,14 +175,14 @@ static std::string ValueTag("%value");	// 0xBF32A8 (a value's tag: '%value', its
 // 0x8331E0: the first value tag of text replaced by value, false when text has none (no caller in the client)
 bool Replace_Value(std::string &text, float value)  // NAME 3 agree qwen+sonnet: what it does
 {
-	int match_start = text.find(ValueTag);
+	int match_start = text.find(Percent_Tag);	// NAME 2 builder
 	FAIL_IF(match_start == std::string::npos) return(false);
 
 
 
 	int match_end = text.find('%', match_start + 1);
 	FAIL_IF(match_end == std::string::npos) return(false);
-	static int tag_length = ValueTag.length();
+	static int tag_length = Percent_Tag.length();	// NAME 2 builder
 	std::string tag = text.substr(match_start, match_end - match_start + 1);
 	std::string format_end = tag.substr(tag_length);	// NAME 3 agree qwen+sonnet
 	std::string format = std::string("%") + format_end.substr(0, format_end.length() - 1);
@@ -220,10 +220,10 @@ bool Replace_Value(std::string &text, float value)  // NAME 3 agree qwen+sonnet:
 // static, so the client emits it after Fill_Values, its caller
 static std::pair<std::string, std::string> Find_Value_Tag(const std::string &text)  // NAME 3 agree qwen+sonnet: what it does
 {
-	static int tag_length = ValueTag.length();
+	static int tag_length = Percent_Tag.length();	// NAME 2 builder
 	std::pair<std::string, std::string> match;	// NAME 3 agree qwen+sonnet: the tag and its format
 
-	int match_start = text.find(ValueTag);
+	int match_start = text.find(Percent_Tag);	// NAME 2 builder
 	if (match_start == std::string::npos) {
 		return(match);
 	}
@@ -254,26 +254,26 @@ static std::pair<std::string, std::string> Find_Value_Tag(const std::string &tex
 
 
 
-// 0x8335D0 (top-tested loop as the client; find out of line through the dead read below)
+// 0x8335D0 (top-tested loop)
 // Text with each value tag replaced by the next of values
 std::string Fill_Values(const std::string &text, const std::vector<float> &values)  // NAME 3 agree qwen+sonnet [text 2, values 2]: what it does
 {
 	std::string result = text;
 	std::vector<float>::const_iterator value_iterator = values.begin();
 	for (; true;) {
-		std::pair<std::string, std::string> match = Find_Value_Tag(result);	// NAME 3 agree qwen+sonnet
+		const std::pair<std::string, std::string> match = Find_Value_Tag(result);	// NAME 3 agree qwen+sonnet
 		if (match.first.empty()) {
 			G_ASSERT(value_iterator == values.end());
 			return(result);
 		}
 
-
+		char buffer[32];	// NAME 2 builder: sprintf's output at 0x83369B
 		G_ASSERT(value_iterator != values.end());
-		float value = (value_iterator != values.end()) ? *value_iterator++ : 0.0f;
-		char buffer[32];
-		sprintf(buffer, match.second.c_str(), value);
+		// The format pointer at 0x83368B falls back to _Nullstr, as in VC6's const operator[].
+		sprintf(buffer, &match.second[0],
+			(value_iterator != values.end()) ? *value_iterator++ : 0.0f);
 		std::string value_text = buffer;
-		Replace_Tag(result, match.first, value_text); result.length();	// (dead, D272: keeps find 0x8348B0 out of line inside the inlined Replace_Tag, 0x8336EB)	// device (D302): dead-read, holds 0x8335D0 0x8348B0 (DV2 2026-12-09: without it res 18; Replace_Tag's result tested res 6, empty() / size() in the tag test the same as without)
+		Replace_Tag(result, match.first, value_text);
 	}
 }
 

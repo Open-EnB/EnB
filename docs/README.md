@@ -4,7 +4,7 @@
 |---|---|
 | [progress.md](progress.md) | Log, decisions made, decisions open, next steps |
 | [prior-work.md](prior-work.md) | What earlier protocol research by the maintainer already found |
-| [test-plan.md](test-plan.md) | The E&B test plan (draft 4): the five layers of evidence, what exists, capture tools to build, the cases by risk, the bug ledger, this week's order and status, the freeze criteria, decisions. The working copy of the published page |
+| [EnB-TestBench docs/test-plan.md](https://github.com/Open-EnB/EnB-TestBench/blob/main/docs/test-plan.md) | The E&B test plan (draft 4; moved to EnB-TestBench with the harness, 2026-12-15): the five layers of evidence, what exists, capture tools to build, the cases by risk, the bug ledger, this week's order and status, the freeze criteria, decisions. The working copy of the published page |
 | [binary.md](binary.md) | client.exe: hash, toolchain, sections, code regions, imports |
 | [source-tree.md](source-tree.md) | The original source tree, recovered from the client, and how this repository mirrors it |
 | [conventions.md](conventions.md) | Coding conventions for the rebuild |
@@ -65,7 +65,7 @@ Near misses: `tools/re/explain.py` classifies one (the classes and their levers:
 symptom -> lever table; the triage order and the two-attempt stop rule are §3.1.1), `tools/vc6/flagsweep.py` rules compiler switches
 out, `tools/vc6/tryv2.py` / `tryvariants.py` try source forms.
 
-Tool documentation: [tools/re/README.md](../tools/re/README.md), [tools/vc6/README.md](../tools/vc6/README.md), [tools/harness/README.md](../tools/harness/README.md), [tools/agy/README.md](../tools/agy/README.md) (agy builders, D187).
+Tool documentation: [tools/re/README.md](../tools/re/README.md), [tools/vc6/README.md](../tools/vc6/README.md), [tools/tests/README.md](../tools/tests/README.md) (the shared harness and the test plan: [Open-EnB/EnB-TestBench](https://github.com/Open-EnB/EnB-TestBench)), [tools/agy/README.md](../tools/agy/README.md) (agy builders, D187).
 
 Publishing: [../README.md](../README.md) (what the project is), [../CONTRIBUTING.md](../CONTRIBUTING.md), [../AGENTS.md](../AGENTS.md) (rules for contributors' agents), [../SECURITY.md](../SECURITY.md), [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), [../LICENSE](../LICENSE) (GPL v3 with EA's additional terms). `tools/progress.py` builds the progress card, `tools/docs_check.py` and `tools/prepush_check.py` guard the documentation and what may be pushed; CI is in [../.github/workflows/](../.github/workflows/) ([tools/re/README.md](../tools/re/README.md) lists the tools).
 

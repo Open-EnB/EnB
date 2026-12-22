@@ -50,7 +50,7 @@ protected:
 	{
 		DeltaItem *d = ((SkillAbilityDataPeekClass *)this)->Get_Field(ability, field);  // NAME 1 neutral [d]
 		if (d) {
-			if (d->Unknown04 == DeltaTemplate<T>::UnknownGlobal) {
+			if (d->Unknown04 == DeltaTemplate<T>::TypeID) {
 				return(((DeltaTemplate<T> *)d)->Value);
 			}
 

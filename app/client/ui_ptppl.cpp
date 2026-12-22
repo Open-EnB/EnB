@@ -237,9 +237,7 @@ void UIPTPplClass::Unknown_5E15F0()
 	}
 	int count = PeopleList->Count() < 0 ? 0 : PeopleList->Count();
 
-	if (count != ScrollBar->Unknown0AC) {
-		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
-	}
+	ScrollBar->Set_Bottom(count);
 	int index = ScrollBar->Get_Value();	// NAME 3 agree qwen+sonnet
 	int old = SelectedRow;
 	int row = 0;

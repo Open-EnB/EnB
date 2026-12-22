@@ -437,10 +437,10 @@ void VerbInterface::Refresh_Verb(VerbEnum verb)  // NAME 5 thunk probable [verb 
 	GadgetClass::Set_Tooltip(vb, "UI_VERB", "STRING", text);
 }
 
-static inline unsigned int Verb_Count(const std::vector<UIVerbButtonClass *> &buttons) { return(buttons.size()); }	// device (D302): inline-layer, holds 0x658C90 0x659BF0	// NAME 1 [buttons 2]: neutral (D10): one inline layer over size(), so Set_Client_Object's first Clear_Buttons copy calls size() (0x659BF0) as the client does
+
 void VerbInterface::Clear_Buttons()
 {
-	if (Verb_Count(Buttons) != 0) {
+	if (!Buttons.empty()) {
 		for (std::vector<UIVerbButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
 			Mesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
 			Unknown64.Remove_Gadget(*it);
@@ -508,8 +508,8 @@ void UIVerbButtonClass::Stop_Flash()
 **	Clear_Buttons, Find_Button and Refresh_Verb have no callers: the client inlines them everywhere, and they stay
 **	non-inline definitions. Clear_Buttons sits at VC6's auto-inline limit: Buttons.clear() keeps it inlinable,
 **	erase(begin, end) or one more call stops it. char text[129] with a size of 128 gives the frame's 0x84.
-**	2026-11-28 (E5): Clear_Buttons tests Verb_Count (a one-line layer over size()): Set_Client_Object's first copy then
-**	calls size() out of line, as the client does (its COMDAT 0x659BF0 exact). 2026-11-30 (NX2B): with the release
-**	branch's id read as old->GameID (one inline layer less after that copy) its erase inlines copy() as the client does,
-**	and the dead Buttons.size() read at the top is no longer needed: 0x658C90 exact.
+**	Set_Client_Object asserts Buttons.empty() at line 292. Its first inlined Clear_Buttons tests
+**	!Buttons.empty() with the call to size() at 0x659BF0. The second copy inlines size() as well.
+**	Both inline copy() in erase.
+**
 */

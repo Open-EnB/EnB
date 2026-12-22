@@ -14,9 +14,9 @@
 
 #include "..\dbgmgr\dbgmgr.h"
 
-static Win32MouseHandlerClass *Mouse;		// 0xBDAACC (the client's assert 'Mouse == NULL')
+extern Win32MouseHandlerClass *Mouse;		// 0xBDAACC (the client's assert 'Mouse == NULL'); defined in unknown_42f360.cpp, whose .bss slot holds it  // NAME 5 assert: 'Mouse == NULL'
 static bool CursorVisible;				// the cursor is shown  // NAME 3 agree qwen+sonnet; was Unknown_BDAC2C: neutral (D10)
-static int WheelDelta;					// the wheel's delta not yet sent  // NAME 3 agree qwen+sonnet; was Unknown_BDAC30: neutral (D10)
+static int MouseWheelDelta;					// the wheel's delta not yet sent  // NAME 2 builder; was WheelDelta: order-fit (bssorder: the client puts CursorVisible 0xBDAC2C before it, 0xBDAC30; 2 variables, a weak tiebreak); (NAME 3), Unknown_BDAC30
 
 int Unknown_4312C0(int message, int wparam);	// NAME 1 [Unknown_4312C0, message, wparam]: neutral (D10)
 int On_Move(int message, int wparam);	// NAME 3 agree qwen+sonnet [message 1 neutral, wparam 1 neutral]; was Unknown_431470: neutral (D10)
@@ -241,20 +241,20 @@ int Unknown_4316A0(unsigned int message, int wparam)
 			result = Unknown_4314C0(4, true);
 			break;
 		case WM_MOUSEWHEEL:
-			WheelDelta += wparam >> 16;
-			while (WheelDelta >= WHEEL_DELTA) {
-				WheelDelta -= WHEEL_DELTA;
+			MouseWheelDelta += wparam >> 16;
+			while (MouseWheelDelta >= WHEEL_DELTA) {
+				MouseWheelDelta -= WHEEL_DELTA;
 				Unknown_4314C0(0x101, false);
 			}
-			while (WheelDelta <= -WHEEL_DELTA) {
-				WheelDelta += WHEEL_DELTA;
+			while (MouseWheelDelta <= -WHEEL_DELTA) {
+				MouseWheelDelta += WHEEL_DELTA;
 				Unknown_4314C0(0x102, false);
 			}
 			return 0;
 		default:
 			break;
 	}
-	WheelDelta = 0;
+	MouseWheelDelta = 0;
 	return result;
 }
 

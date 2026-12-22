@@ -189,7 +189,7 @@ protected:
 	{
 		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
-			if (d->Unknown04 == DeltaTemplate<T>::UnknownGlobal) {
+			if (d->Unknown04 == DeltaTemplate<T>::TypeID) {
 				return(((DeltaTemplate<T> *)d)->Value);
 			}
 			G_ASSERT(false);
@@ -202,7 +202,7 @@ protected:
 	{
 		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
-			if (d->Unknown04 == DeltaMoney::UnknownGlobal) {
+			if (d->Unknown04 == DeltaMoney::TypeID) {
 				return(((DeltaMoney *)d)->Value);
 			}
 			const bool find = false;  // NAME 1: neutral (D10): the assert's text

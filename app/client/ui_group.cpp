@@ -896,7 +896,7 @@ bool GroupInterface::Process_Input(int key)
 			if (!Is_In_Formation() && Is_Formation_Available()) {
 				Set_Formation_Buttons_Visible(false);
 
-				ClientClass *c = Client; Client->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));	// NAME 2 builder: the client
+				Client->Send_Packet(&CTARequestPacketClass(Client->Get_Avatar_ID(), 0, 7));
 			} else if (Is_In_Formation()) {
 
 				Set_Formation_Buttons_Visible(false);
@@ -1253,7 +1253,7 @@ void GroupInterface::Unknown_5966A0()
 
 // (GM, 2026-12-04: the file-local Get_Group_Member layer went: the item array's own inline Get_Item, delta_item_array.h)
 // 0x596770
-// exact: auxdata.h's set / changed find with the literal, the fields through Get() / Get_Value(), the client through Get_Client() and both counts const; both loops read the group's i-th member through the item array's inline Get_Item (delta_item_array.h; the first loop's compare and the second loop's head are the client's). The function's own weight decides the two std::string temporaries' inline cut (Add_Member's assign inline, Remove_Member's size called): exact from 2 to 6 nodes above the plain accessor form, here Get_Client() 1 + const old_count 1 (F1 g7 / g8); attempts.py show 0x596770
+// 0x5969B2, 0x5969BF and 0x5969C2 read the same slot three times. Name and position share the middle load.
 void GroupInterface::Unknown_596770(bool arg)
 {
 	ClientClass *client = Get_Client();	// NAME 3 agree qwen+sonnet
@@ -1273,12 +1273,14 @@ void GroupInterface::Unknown_596770(bool arg)
 
 	}
 	if (group) {
+		const std::vector<DeltaItem *> &items = group->Members.Items;	// NAME 2 builder: group slots at +0x674
 		const int old_count = Members.size();	// NAME 2 builder: the members before the update
 		std::vector<GroupMemberInfoClass *>::iterator it = Members.begin();  // NAME 2 builder
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
-				if ((*it)->Name == group->Members.Get_Item(i)->Name.Get()) {
+				const DeltaGroupMember *item = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: group slot for the name check
+				if ((*it)->Name == item->Name.Get()) {
 					found = true;
 					break;
 				}
@@ -1290,10 +1292,13 @@ void GroupInterface::Unknown_596770(bool arg)
 			}
 		}
 		for (int i = 0; i < 5; i++) {
-			int id = group->Members.Get_Item(i)->GameID.Get_Value();	// NAME 3 agree qwen+sonnet
-			const char *name = group->Members.Get_Item(i)->Name.Get();	// NAME 2 builder: the field it reads
-			int position = group->Members.Get_Item(i)->Position.Get_Value();	// NAME 2 builder: the field it reads
-			int formation = group->Members.Get_Item(i)->Formation.Get_Value();	// NAME 2 builder: the field it reads
+			const DeltaGroupMember *identity = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: the ID source at 0x5969B2
+			int id = identity->GameID.Get_Value();	// NAME 3 agree qwen+sonnet
+			const DeltaGroupMember *member = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: name and position at 0x5969BF
+			const char *name = member->Name.Get();	// NAME 2 builder: the field it reads
+			int position = member->Position.Get_Value();	// NAME 2 builder: the field it reads
+			const DeltaGroupMember *formation_member = static_cast<const DeltaGroupMember *>(items[i]);	// NAME 2 builder: formation source at 0x5969C2
+			int formation = formation_member->Formation.Get_Value();	// NAME 2 builder: the field it reads
 			if (!name || !*name) break;
 			if (!position && formation) {
 				Unknown_597B70(true);
@@ -1307,15 +1312,10 @@ void GroupInterface::Unknown_596770(bool arg)
 		}
 		const int count = Members.size();	// NAME 2 builder: the member count after the update (old_count before it)
 		if (old_count != count) {
-			if (count == MAX_VISIBLE_GROUP_MEMBERS) {
-				SoundLibrary::Play_2D_Sound("Group_Max", 2);
-			} else if (count == 0) {
-				SoundLibrary::Play_2D_Sound("Group_Empty", 2);
-			} else if (old_count > count) {
-				SoundLibrary::Play_2D_Sound("Group_Decrease", 2);
-			} else {
+			count == MAX_VISIBLE_GROUP_MEMBERS ? SoundLibrary::Play_2D_Sound("Group_Max", 2) :
+				!count ? SoundLibrary::Play_2D_Sound("Group_Empty", 2) :
+				old_count > count ? SoundLibrary::Play_2D_Sound("Group_Decrease", 2) :
 				SoundLibrary::Play_2D_Sound("Group_Increase", 2);
-			}
 		}
 		Unknown_595530();
 		if (count > 0) {
@@ -1611,7 +1611,7 @@ bool GroupInterface::Is_Formation_Available()
 	if (aux) {
 		const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
-			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
+			if (stricmp(group->FormationName.Get(), "")) return(true); else return(false);
 		}
 	}
 	return(false);
@@ -1629,12 +1629,12 @@ bool GroupInterface::Is_In_Formation()
 	if (aux) {
 		const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
-			if (group->Formation.Value) return(true); else return(false);
+			FormationState formation = group->Formation.Get_Value();  // NAME 2 builder: GroupInfo.Formation at +0x560
+			if (formation != FORMATION_STATE_NOT_FORMING) return(true); else return(false);
 		}
 	}
 	return(false);
 }
-
 
 
 
@@ -1735,14 +1735,14 @@ void GroupInterface::Unknown_597D10()
 
 
 
-// the space client's GroupInfo field when it is set, else NULL: 0x597E40 walks Client, the space client, its AuxData and
-// the set find three times over (the first of the four group tests is 0x597A60 itself; inline: with it the first two sites call the find out of line, the last two the cast, as the client)
-inline const DeltaGroupContainer *GroupInterface::Get_Group_Info()
-{
-	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
-	if (!aux) return(NULL);
-	return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo"));
-}
+
+
+
+
+
+
+
+
 
 
 // 0x597E40
@@ -1766,7 +1766,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		if (Is_In_Formation()) return;	// the file's own predicate, inlined as at 0x5946D0 (it has no caller in the client): identical code to the Get_Group_Info form here (GM m11)
+		if (Is_In_Formation()) return;
 
 		FormationButtons[5]->Enable(false);
 		return;
@@ -1775,17 +1775,17 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[6]->Enable(false);
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
-	const DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
-	if (!group || !group->Formation.Get_Value()) {
+	if (!Is_In_Formation()) {
 		FormationButtons[4]->Enable(false);
 	}
-	group = Get_Group_Info();
-	if (group && group->Formation.Get_Value()) goto set;
-	group = Get_Group_Info();
-	if (group && stricmp(group->FormationName.Get(), "")) return;
-set:
-	FormationButtons[3]->Enable(false);
+	if (Is_In_Formation() || !Is_Formation_Available()) {
+		FormationButtons[3]->Enable(false);
+	}
 }
+
+
+
+
 
 
 

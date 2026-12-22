@@ -94,7 +94,7 @@
 #endif
 
 
-class Matrix3;
+class Matrix3x3;
 class Matrix4x4;
 class Quaternion;
 
@@ -160,7 +160,7 @@ public:
 	);
 
 	WWINLINE explicit Matrix3D(
-		const Matrix3 & rotation,
+		const Matrix3x3 & rotation,
 		const Vector3 & position
 	);
 
@@ -198,7 +198,7 @@ public:
 
 	WWINLINE void Set(const Vector3 & axis,float sine,float cosine);
 
-	void Set(const Matrix3 & rotation,const Vector3 & position);
+	void Set(const Matrix3x3 & rotation,const Vector3 & position);
 
 	void Set(const Quaternion & rotation,const Vector3 & position);
 
@@ -213,7 +213,7 @@ public:
 	WWINLINE void Get_Translation(Vector3 * set) const { set->X = Row[0][3]; set->Y = Row[1][3]; set->Z = Row[2][3]; }
 	WWINLINE void Set_Translation(const Vector3 & t)  { Row[0][3] = t[0]; Row[1][3] = t[1];Row[2][3] = t[2]; }
 
-	void Set_Rotation(const Matrix3 & m);
+	void Set_Rotation(const Matrix3x3 & m);
 	void Set_Rotation(const Quaternion & q);
 
 	WWINLINE float Get_X_Translation(void) const { return Row[0][3]; };
@@ -444,7 +444,7 @@ WWINLINE Matrix3D::Matrix3D(const Vector3 & axis,float sine,float cosine)
 	Set(axis,sine,cosine);
 }
 
-WWINLINE Matrix3D::Matrix3D(const Matrix3 & rot,const Vector3 & pos)
+WWINLINE Matrix3D::Matrix3D(const Matrix3x3 & rot,const Vector3 & pos)
 {
 	Set(rot,pos);
 }
@@ -1797,3 +1797,6 @@ WWINLINE void Matrix3D::mulVector3Array(Vector3* inout, int count) const
 // EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
 //       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
 //       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

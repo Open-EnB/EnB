@@ -34,10 +34,17 @@ public:
 	int Get_Width(void) { return Width; }  // NAME 3 agree qwen+sonnet: inline
 	int Get_Height(void) { return Height; }  // NAME 3 agree qwen+sonnet: inline
 	int Get_Content_Height(void) { return ContentHeight; }  // NAME 2 builder: inline getter matching Get_Height (Parse 0x7710D0 stores Parse's return before reading ContentHeight in <td>)
-	int Get_Line_Start_X(void) { return LineStartX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
-	int Get_Cursor_X(void) { return CursorX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
-	int Get_Cursor_Y(void) { return CursorY; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
-	void New_Line(void) { CursorX = LineStartX; }  // device (D302): inline-layer, holds 0x778CF0  // NAME 3 agree qwen+sonnet: inline; Parse's cursor accessors (the members read directly lose 0x778CF0)
+
+	void Begin_Heading(char *size)  // NAME 2 [Begin_Heading 2, size 2]: h1 through h4 in Parse (0x773422, 0x77349A, 0x773512, 0x77358A)
+	{
+		int x = CursorX;  // NAME 2: compared with the line start before each heading
+		if (x != LineStartX)
+			Advance_Y(0, false);
+		CursorX = LineStartX;
+		Push_Style("Font.HSize", size);
+	}
+
+	void New_Line(int height) { CursorX = LineStartX; Advance_Y(height, false); }  // NAME 2 [New_Line 2, height 2]: ten relative breaks in Parse reset X before Advance_Y (0x77139B, 0x771955, 0x773610)
 	int Get_Abs_X(void);  // 0x76F8F0  // NAME 2: AbsX plus the parents'
 	int Get_Abs_Y(void);  // 0x76F920  // NAME 2: AbsY plus the parents'
 	void Set_X(int x);  // 0x76F950  // NAME 2: moves the children's AbsX by the difference

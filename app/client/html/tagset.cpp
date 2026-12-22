@@ -26,7 +26,7 @@ void TagSet::Add_All(TagSet &other)  // NAME 2 builder [other 2]
 	int index = 0;
 	int offset = 0;
 	Wstring key;
-	ArrayList<Wstring> value;
+	ValueList value;  // NAME 2 builder: the current stack
 
 	while (other.Attributes.iterate(index, offset, key, value))
 		Attributes.add(key, value);
@@ -44,7 +44,7 @@ void TagSet::Set(char *key, char *value, int length)  // NAME 2 builder [key 2, 
 		v.set(length, value);
 
 	Attributes.remove(k);
-	ArrayList<Wstring> list;
+	ValueList list;  // NAME 2 builder: new stack for key
 	list.addTail(v);
 	Attributes.add(k, list);
 }
@@ -54,7 +54,7 @@ char *TagSet::Get(char *key)  // NAME 2 builder [key 2]
 	Wstring k;
 	k.set(key);
 
-	ArrayList<Wstring> *list;
+	ValueList *list;  // NAME 2 builder: stack for key
 	if (Attributes.getPointer(k, &list)) {
 		Wstring *s;
 		list->getPointer(&s, list->length() - 1);
@@ -74,9 +74,9 @@ void TagSet::Push(char *key, char *value, int length)  // NAME 2 builder [key 2,
 	else
 		v.set(length, value);
 
-	ArrayList<Wstring> *list = NULL;
+	ValueList *list = NULL;  // NAME 2 builder: stack for key
 	if (!Attributes.getPointer(k, &list)) {
-		ArrayList<Wstring> empty;
+		ValueList empty;  // NAME 2 builder: initial stack for a new key
 		Attributes.add(k, empty);
 		Attributes.getPointer(k, &list);
 	}
@@ -96,7 +96,7 @@ bit8 TagSet::Pop(char *key, char *value, int length)  // NAME 2 builder [key 2, 
 			v.set(length, value);
 	}
 
-	ArrayList<Wstring> *list;
+	ValueList *list;  // NAME 2 builder: stack for key
 	if (!Attributes.getPointer(k, &list))
 		return(FALSE);
 

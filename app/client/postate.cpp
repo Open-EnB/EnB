@@ -16,7 +16,7 @@ bool Unknown_B9489E = true;		// (the type 4 and 8 updates test it)  // NAME 1: n
 bool Unknown_B9489F = true;		// (the update period's lag: 0x716F70)  // NAME 1: neutral (D10)
 bool Unknown_B948A0 = true;		// (0x7179A0: continue from Unknown24)  // NAME 1: neutral (D10)
 bool Unknown_B948A1 = true;		// (0x7179A0: 0x712DB0 rather than 0x7125F0)  // NAME 1: neutral (D10)
-unsigned int State_Blend_Time;	// 0xBE71D4 (this object's .bss, right after its PermStringInit 0xBE71D0; CLIENT_SET_TIME 52 stores the round trip time in it)  // NAME 3 agree qwen+sonnet; was Unknown_BE71D4: neutral (D10)
+unsigned int State_Blend_Duration;	// 0xBE71D4 (this object's .bss, right after its PermStringInit 0xBE71D0; CLIENT_SET_TIME 52 stores the round trip time in it)  // NAME 2 builder; was State_Blend_Time: order-fit (bssorder: the client puts _PermStringInit 0xBE71D0 before it, 2 variables; a weak tiebreak); (NAME 3), Unknown_BE71D4
 extern const float Unknown_B026CC = 150.0f;	// 0xB026CC, before 0xB026D0 in the object's .rdata; nothing in the client reads it  // NAME 1 neutral: never read
 const float Unknown_B026D0 = 150.0f;	// (0x716400 squares it)  // NAME 1: neutral (D10)
 
@@ -995,11 +995,11 @@ void AvatarPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *au
 	}
 	if (Unknown_B948A0 && Unknown24) {
 		StateNode *next = ((ShipNode *)Unknown24)->Unknown_710260();	// NAME 2 builder: the node continued from
-		next->Set_Motion(time + (State_Blend_Time >> 1), speed, acceleration, turn_rate, tilt_rate);
+		next->Set_Motion(time + (State_Blend_Duration >> 1), speed, acceleration, turn_rate, tilt_rate);
 		if (Unknown_B948A1) {
-			Extrap = new StaticLerpNode(Extrap, next, time, time + State_Blend_Time);
+			Extrap = new StaticLerpNode(Extrap, next, time, time + State_Blend_Duration);
 		} else {
-			Extrap = new LerpNode(Extrap, next, time, time + State_Blend_Time);
+			Extrap = new LerpNode(Extrap, next, time, time + State_Blend_Duration);
 		}
 		Unknown24 = next;
 	} else {
@@ -1028,15 +1028,15 @@ void AvatarPositionalStateClass::Unknown_7179A0(Vector2 *zband, AuxDataClass *au
 	if (Unknown_B948A0 && Unknown24) {
 		StateNode *next = ((ShipNode *)Unknown24)->Unknown_710260();	// NAME 2 builder: the node continued from
 		if (level) {
-			next->Set_Motion(time + (State_Blend_Time >> 1), 0, 0, &zero, 0);
+			next->Set_Motion(time + (State_Blend_Duration >> 1), 0, 0, &zero, 0);
 		}
 		if (auto_level) {
-			next->End_Tilt(time + (State_Blend_Time >> 1), tilt_rate);
+			next->End_Tilt(time + (State_Blend_Duration >> 1), tilt_rate);
 		}
 		if (Unknown_B948A1) {
-			Extrap = new StaticLerpNode(Extrap, next, time, time + State_Blend_Time);
+			Extrap = new StaticLerpNode(Extrap, next, time, time + State_Blend_Duration);
 		} else {
-			Extrap = new LerpNode(Extrap, next, time, time + State_Blend_Time);
+			Extrap = new LerpNode(Extrap, next, time, time + State_Blend_Duration);
 		}
 		Unknown24 = next;
 	} else {

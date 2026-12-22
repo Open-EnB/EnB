@@ -408,7 +408,7 @@ void FontSys::Unknown_6D6390()
 
 
 
-static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }	// device (D302): inline-layer, holds 0x6D80A0 (written out: Set_Vertex_Color(Vector4(...)) at both sites, named or not, inlines Convert_Color_Clamp; D20)	// NAME 2 builder [f 2, r 2, g 2, b 2, a 2]: inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp)
+
 
 
 
@@ -428,7 +428,7 @@ void FontSys::Update_Text(int unknown)
 	WWPROFILE("FontSys::Update_Text");
 	float *color = &CurrentColor.Color.X;		// r, g, b, a now (through float pointers: the client reloads each channel as VC6 does only so; members, references or Vector3::operator[] keep them in registers, 2026-12-05)  // NAME 2 builder [color 2]
 	float *target = &TargetColor.Color.X;		// r, g, b, a it moves to  // NAME 2 builder [target 2]
-	float *second = &SecondColor.Color.X;		// the second pass's r, g, b  // NAME 2 builder [second 2]
+
 	Vector3 pos(0.0f, 0.0f, 0.0f);	// NAME 2 builder [pos 2]: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E)
 
 	int i;
@@ -445,23 +445,17 @@ void FontSys::Update_Text(int unknown)
 		if (CurrentLine > 0) {
 			Unknown4C5 = false;
 		}
-		Vector3 at = Unknown_6D8650();
+		pos = Unknown_6D8650();
+		Transform.Set_Translation(pos);
 
-
-
-		pos = at;
-
-		Transform[0][3] = at.X;
-		Transform[1][3] = at.Y;
-		Transform[2][3] = at.Z;
 		int line_height = (int)((Scale * 480.0f) * TextHeight / Height);	// parenthesised: the client's (Scale * 480) * TextHeight order (0x6D664D); unparenthesised VC6 reassociates it to (TextHeight * Scale) * 480
-		if (CurrentLine > 0 && (float)Unknown430[3] < at.Y) {
+		if (CurrentLine > 0 && (float)Unknown430[3] < pos.Y) {
 			float limit = (float)(Unknown430[3] + line_height);
 			bool refresh = false;
-			if (at.Y < limit && CurrentLine != LineCount && !Unknown406) {
+			if (pos.Y < limit && CurrentLine != LineCount && !Unknown406) {
 				Unknown406 = true;
 				refresh = true;
-			} else if (at.Y > limit && CurrentLine != LineCount && Unknown406) {
+			} else if (pos.Y > limit && CurrentLine != LineCount && Unknown406) {
 				Unknown406 = false;
 				refresh = true;
 			}
@@ -569,8 +563,17 @@ void FontSys::Update_Text(int unknown)
 	color[1] = Approach(color[1], target[1], 1.0f);
 	float blue = Approach(color[2], target[2], 1.0f); int pass = Unknown444; color[2] = blue;	// NAME 2 builder [blue 2, pass 2]: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text
 	for (; pass >= 0; pass--) {
-		if (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], ScaleRotationAlpha[2]));
-		else Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], ScaleRotationAlpha[2]));
+		if (pass) {
+			// NAME 2 builder [pass_color 2]: second layer RGB at 0x6D6D24 with the text's capped alpha
+			Vector4 pass_color(SecondColor.Color.X, SecondColor.Color.Y, SecondColor.Color.Z,
+				WWMath::Min(CurrentColor.Alpha, ScaleRotationAlpha[2]));
+			Set_Vertex_Color(pass_color);
+		} else {
+			// NAME 2 builder [pass_color 2]: text RGB at 0x6D6DF3 with the same capped alpha
+			Vector4 pass_color(CurrentColor.Color.X, CurrentColor.Color.Y, CurrentColor.Color.Z,
+				WWMath::Min(CurrentColor.Alpha, ScaleRotationAlpha[2]));
+			Set_Vertex_Color(pass_color);
+		}
 		int done = 0;
 		for (int k = 0; k < strips; k++) {
 			float fheight = (float)height;
@@ -608,14 +611,11 @@ void FontSys::Update_Text(int unknown)
 			rect_y[0] = (int)(TextRect[2] * Scale);
 			rect_y[1] = (int)(TextRect[3] * Scale);
 			int c = (int)(done * Scale);
-			int v = c - screen[0] + clip_x[0];	// NAME 1 neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits
-			limit[0] = (int)((float)max(rect_x[0], v) / Scale);	// left
-			v = c - screen[0] + clip_x[1];
-			limit[1] = (int)((float)min(rect_x[1], v) / Scale);	// right
-			v = screen[1] - clip_y[0];
-			span[0] = (int)((float)max(rect_y[0], v) / Scale);	// top
-			v = screen[1] - clip_y[1];
-			span[1] = (int)((float)min(rect_y[1], v) / Scale);	// bottom
+			limit[0] = (int)((float)max(rect_x[0], c - screen[0] + clip_x[0]) / Scale);	// left
+			limit[1] = (int)((float)min(rect_x[1], c - screen[0] + clip_x[1]) / Scale);	// right
+			span[0] = (int)((float)max(rect_y[0], screen[1] - clip_y[0]) / Scale);	// top
+			span[1] = (int)((float)min(rect_y[1], screen[1] - clip_y[1]) / Scale);	// bottom
+
 			limit[1] = max(limit[1], limit[0] + 1);	// the clip limits and this through always.h's by-value max / min (0x6D7078-0x6D7138: the first argument stored to a temporary, the second over it), the swap through swap.h: the 7 inline units after the shader's constructor with which the client calls ShaderClass::Reset 0x46C620 (5 or 6 keep it inline, 10 lose a Convert_Color_Clamp call)
 
 
@@ -697,9 +697,11 @@ void FontSys::Update_Text(int unknown)
 					End_Vertex();
 					Location(x, y_high - drop, 0.0f);
 					UV(u_a, 0.0f);
-					End_Vertex(); Peek_Model(); Peek_Model();	// device (D302): dead-read x2, holds 0x6D8080 0x6D80A0 (the client's Vector2() through ??_H at underline sites 5-7, inline at 8)
+					End_Vertex();
 					Location(x + w, y_high - drop, 0.0f);
-					UV(u_b, 0.0f);
+					Vector2 uv;	// NAME 2 builder: the last underline vertex has U from u_b and zero V (0x6D7A50)
+					uv.Set(u_b, 0.0f);
+					UV(uv);
 					End_Vertex();
 					End_Tri_Strip();
 				} }
@@ -708,8 +710,6 @@ void FontSys::Update_Text(int unknown)
 		}
 	}
 }
-
-
 
 
 
@@ -1041,8 +1041,8 @@ void FontSys::Unknown_6D8A80(bool on)
 **	~FontSys 0x67F230), Class_ID 0x67EF00, Get_Name 0x67EF20, Render 0x6D8270, Set_Container 0x6D5920,
 **	Set_Transform 0x6D87F0, Set_Position 0x6D88C0, the bounding volumes 0x6D5B90 / 0x6D5C10, Set_Hidden 0x67EF40,
 **	Is_Complete 0x67EEE0.
-**	Functional (D64) for the POC client: FontSysEditGadget's constructor needs a real object with a table. Not yet
-**	rebuilt: Update_Text 0x6D64C0, 0x6D8C50, 0x6D8DC0 (fonttexture.cpp).
+**	Update_Text 0x6D64C0 constructs the last underline vertex differently from the other three. Its
+**	UV buffer has the Vector2 array construction inline at 0x6D7A18.
 **	The small setters 0x6D5EF0 (ui_registration.cpp's 0x5F8DB0), 0x6D8780 (cpacket.cpp's CLIENT_DAMAGE 100),
 **	0x6D8940, 0x6D8970, 0x6D89C0 (ui_line_display.cpp) and 0x6D8A80 (gutter_data.cpp, ui_starbase.cpp) sit in the
 **	client's address order. Compiler-made, not written: 0x6D8080 (`mov eax, ecx`: the out-of-line Vector2()

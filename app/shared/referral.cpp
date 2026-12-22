@@ -37,8 +37,8 @@ RewardManager::~RewardManager()  // NAME 2 builder
 
 RewardManager *Unknown_49F200()  // NAME 1 neutral
 {
-	static RewardManager rewards;	// NAME 1 [rewards]: neutral
-	return &rewards;
+	static RewardManager the_manager;	// NAME 2 builder; was rewards: order-fit (bssorder: the client puts its guard 0xBE3510 before it, 0xBE3518; 2 variables, a weak tiebreak)
+	return &the_manager;
 }
 
 const BuddyRewardStruct &RewardManager::Get_Reward_For_Level(int level)

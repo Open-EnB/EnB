@@ -474,16 +474,6 @@ AttributeInfo *AttributeDirectory::Find_Info(const char *name)
 
 
 
-
-
-
-
-
-
-
-
-
-
 AttributeInfo *AttributeDirectory::Find_Info(const char *name) const
 {
 	std::string key = Make_Key(name);
@@ -514,12 +504,22 @@ AttributeInfo::~AttributeInfo()
 	ActiveCallbackIterators.Invalidate();
 }
 
-// Exact with one dead size() read (D130, marked): it sends push_front's nested _Construct 0x4D9FB0 out of line as the client has it; attempts.py show 0x4D6820
+// 0x4D6820 and its inline copy in 0x4D4810 select the upper limit by reference before copying the result.
 bool AttributeInfo::Attach_Mod(AttribModClass *mod)
 {
-	Mods.push_front(mod); Mods.size();	// dead size() (D130; not the client's): an inline call after push_front spends its nested budget	// device (D302): dead-read, holds 0x4D6820 0x4D8F00 (the register's measure; attempts.py show 0x4D6820: 13 forms tried)
+	Mods.push_front(mod);
 	Apply_Mod(mod);
-	Update_Value();
+	const float old_value = Value;  // NAME 2 builder [old_value, value, adjustment]: as in Recalculate and Compute_Value
+	float value = Get_Base();
+	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;
+	value += adjustment;
+	value = std::_cpp_max(Sums.Min, value);
+	const float &bound = value < Sums.Max ? value : Sums.Max;  // NAME 2 builder [bound]: the selected upper bound
+	value = bound;
+	if (old_value != value) {
+		Value = value;
+		Notify();
+	}
 	return true;
 }
 
@@ -636,18 +636,18 @@ void AttributeInfo::Apply_Mod(AttribModClass *mod)
 
 
 
-// device (D302): inline layer, holds 0x4D4810; ordinary inline outlines the base clamp in Notify (0x4D71D0).
-static WWINLINE float Get_Clamped_Base(const AttributeInfo *info)  // NAME 2 builder [info 2]
+float AttributeInfo::Get_Base()
 {
-	float base = 0.0f; base = std::_cpp_max(info->Sums.BaseMin, base);  // NAME 2 builder: attribute base after lower bound
-	base = std::_cpp_min(info->Sums.BaseMax, base);
+	float base = 0.0f;  // NAME 2 builder: attribute base before modifiers
+	base = std::_cpp_max(Sums.BaseMin, base);
+	base = std::_cpp_min(Sums.BaseMax, base);
 	return base;
 }
 
-float AttributeInfo::Get_Base()
-{
-	return Get_Clamped_Base(this);
-}
+
+
+
+
 
 
 
@@ -672,13 +672,8 @@ int AttributeInfo::Recalculate()
 	for (ModList::iterator it = Mods.begin(); it != Mods.end(); ++it) {
 		Apply_Mod(*it);
 	}
-	return Update_Value();
-}
-
-inline int AttributeInfo::Update_Value()
-{
-	float old_value = Value;
-	float value = Compute_Value();  // NAME 1 neutral
+	float old_value = Value;  // NAME 2 builder: value before recomputing
+	float value = Compute_Value();  // NAME 2 builder: value after all modifiers
 	if (old_value != value) {
 		Value = value;
 		Notify();
@@ -686,6 +681,11 @@ inline int AttributeInfo::Update_Value()
 	}
 	return false;
 }
+
+
+
+
+
 
 // 0x4D71D0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (its one apparent reference is a call operand whose bytes equal Value_Changed's thunk).
 void AttributeInfo::Notify()
@@ -1129,9 +1129,10 @@ bool Attrib_Mod_Type_From_String(const char *text, int *type)				// NAME 2: what
 **	0x4D4BD0 (231); after Unlock, the mod types' name table 0xB74958 and its two lookups 0x4D8870 /
 **	0x4D88E0 (no callers; the String_To_Value shape recurs at 0x835D10 and 0x84C560). Unlock pops with pop_back, Notify with erase(end() - 1) (the client's two forms).
 **	Forms: -FLT_MAX / FLT_MAX are named consts (the client loads them from 0xAEC1A0 / 0xAEC1A4); min and
-**	max are VC6's reference-returning std::_cpp_min / _cpp_max with the bound first; the value is
+**	max use VC6's reference-returning std::_cpp_min / _cpp_max with the bound first (the upper test is
+**	written out in AttributeInfo::Attach_Mod). The value is
 **	value + (value * Percent * 0.01f + Add) (other spellings fold to value * (Percent * 0.01f + 1));
-**	Update_Value keeps the old value before calculating (the client loads it first); Make_Key is a
+**	Recalculate saves the old value before calculating (the client loads it first); Make_Key is a
 **	member (the client passes this) and Find_Info keeps the key in a named local; the iterator lists'
 **	Pop erases end() - 1 (VC6's pop_back has no copy loop); Recalculate returns int.
 **	libs/sgistl's insert_unique_noresize needs the explicit specialization at the top (C2899).

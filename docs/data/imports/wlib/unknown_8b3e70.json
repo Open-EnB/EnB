@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "Unknown_8B3E70..Unknown_8B41C0 (client 0x8B3E70-0x8B42F0, between wlib's configfile.cpp and critsec.cpp; provisional name, D137; moved from app/client/unknown_8b3e70.cpp): CRC-32 and CRC-64 lookup table builders and string/buffer updaters (all 5 claimed functions byte-exact)",
+ "description": "Build_CRC32_Table..Unknown_8B3F60 (client 0x8B3E70-0x8B4020, between wlib's configfile.cpp and unknown_8b4020.cpp; provisional name, D137; moved from app/client/unknown_8b3e70.cpp): CRC-32 lookup table builder and buffer / C-string updaters; the CRC-64 half is unknown_8b4020.cpp (the client's .bss pads the two as separate objects)",
  "expected": {
   "Z": 0
  },
@@ -9,10 +9,7 @@
  "in_tree": [
   "0x8B3E70",
   "0x8B3EC0",
-  "0x8B3F60",
-  "0x8B4020",
-  "0x8B40A0",
-  "0x8B41C0"
+  "0x8B3F60"
  ],
  "merged": [],
  "name": "unknown_8b3e70.cpp"

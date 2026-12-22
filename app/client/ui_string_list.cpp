@@ -244,12 +244,12 @@ int StringListInterfaceClass::Find(int id)  // NAME 2 builder [id 2]
 }
 
 
-static void Set_Bottom(UISliderGadget *bar, int count)	// device (D302): inline-helper, holds 0x648AA0 and 0x648C50 (UK 2026-12-11: Update_Scroll_Bar with the two tests written out stays out of line in Add / Activate, res 56; the keyword drops its uncalled copy 0x649090)  // NAME 2 builder [bar 2, count 2]: moves the slider's range to count when it differs
-{
-	if (count != bar->Unknown0AC) {
-		bar->Set_Range(count, bar->Unknown0B0, bar->Unknown0B4);
-	}
-}
+
+
+
+
+
+
 
 // 0x649090
 void StringListInterfaceClass::Update_Scroll_Bar()
@@ -260,9 +260,9 @@ void StringListInterfaceClass::Update_Scroll_Bar()
 	unsigned int lines = Lines.size();
 	unsigned int items = Items.size();
 	if (lines >= items) {
-		Set_Bottom(ScrollBar, 0);
+		ScrollBar->Set_Bottom(0);
 	} else {
-		Set_Bottom(ScrollBar, items - lines);
+		ScrollBar->Set_Bottom(items - lines);
 	}
 }
 

@@ -19,21 +19,21 @@
 **	Pump: 'We must have dropped an ack2 packet to the client!'), +0x34 Connections_, +0x40
 **	DataSockets_ (16-byte records), +0x4C ListenSockets_ (12-byte records).
 */
-
-
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
-
 #ifndef CORDMGR_H  // NAME 2 d24 [cordmgr.h]: header name assumed from the client's cordmgr.cpp
 #define CORDMGR_H
-
 #include "cordcon.h"
 #include "udp.h"
 #include "..\common\unknown_rsakey.h"
 #include "ffactory.h"		// file_auto_ptr (Init's key file)
 #include <time.h>
+
+// PLACEMENT: provisional (D137). The member signatures and placement are inferred from the reads
+// in udpconn.cpp (0x82CCE2, 0x82CCF5) and cordmgr.cpp (0x8589A4, 0x8589B7).
+inline unsigned int CordCon::getIP() { return(Ip_); }
+inline unsigned short CordCon::getPort() { return(Port_); }
 
 // 0x8B4A90 (WWOnline's library, cdecl; libs\wwonline\wlib\unknown_8b45b0.cpp): SHA-1 of len bytes into
 // digest[5]; returns true. A program that links CordMgr without wlib defines it (tests/udpreplay does).
@@ -199,9 +199,6 @@ public:
 private:
 	bit8 Pump_Releases();	// NAME 5 thunk probable: frees the released connections whose time has come, 0x859940; ?Pump_Releases@CordMgr@@AAEDXZ, bucket 741 in the slot's window 736-741 (public bool 8276, public bit8 757: off the order)
 public:
-	// A timed-out handshake becomes a closed CordCon in both lists, then its record is removed.
-	// Keep the connection pointer's scope before deletion (same lifetime as ACK2, 0x85ABB0).
-	void Add_Connection(CordConnectingClass *c, int i) { { CordCon *con = new CordCon(c->Ip, c->Port, c->Session, 0, false, NULL, 0, c->Key); AllConnections_.addTail(con); Connections_.addTail(con); } delete c; Pending_.remove(i); }	// device (D302): inline-member, holds 0x858A60 (unevidenced: no thunk, no string; written out in Pump_Connections the function goes to res 221, Neon b3)  // NAME 2 builder [c 2, i 2, con 2]: what it does
 	// A hash of the six values and Unknown04 (WWOnline's SHA-1, the digest's words xored). 0x85A220 (no caller)
 	unsigned int Compute_Ticks(unsigned short port1, unsigned int ip1, unsigned int ip2, unsigned short port2,
 		unsigned int ip3, unsigned short port3);	// NAME 2: the parameters (the name is the client's profile string)

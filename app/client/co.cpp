@@ -19,20 +19,20 @@
 #include "..\shared\auth_product.h"
 #include "emote_data.h"
 
-
-
-
-
-
-
-
+enum {
+	DAMAGE_POOL_SPOT,	// NAME 2 builder: DamageSpot at index 0 in 0x6FD310
+	DAMAGE_POOL_LINE,	// NAME 2 builder: DamageLine at index 1
+	DAMAGE_POOL_BLOTCH,	// NAME 2 builder: DamageBlotch at index 2
+	NUM_DAMAGE_POOLS	// NAME 5 assert: num_pools != NUM_DAMAGE_POOLS (0xB941E8)
+};
 
 // The SignalMap the relationship event goes to: a function-static instance (0xBE57C0), not rebuilt
 #include "..\shared\unknown_signalbase.h"	// Unknown_4F7EF0
 
-// The data next to the object's code (.data 0xB93ACC-0xB93AE7): the pool sizes the constructor hands
-// MultiFixedPoolDecalSystemClass, then four factors the size functions multiply
-int Unknown_B93ACC[3] = { 15, 10, 5 };	// 0xB93ACC
+// 0x6F2820 passes these sizes to MultiFixedPoolDecalSystemClass. The four size factors follow at 0xB93AD8.
+uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = {	// NAME 2 builder; was Unknown_B93ACC: the three sizes at 0xB93ACC
+	ShipAuxDataClass::NUM_DAMAGE_SPOTS, ShipAuxDataClass::NUM_DAMAGE_LINES, ShipAuxDataClass::NUM_DAMAGE_BLOTCHES
+};
 float Unknown_B93AD8 = 0.1f;			// 0xB93AD8
 float Unknown_B93ADC = 0.0125f;			// 0xB93ADC
 float Unknown_B93AE0 = 0.02f;			// 0xB93AE0
@@ -43,7 +43,7 @@ float Unknown_B93AEC = 1.5f;			// 0xB93AEC
 // 0x6F2820
 ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	ClientLegoClass(this),
-	MultiFixedPoolDecalSystemClass(3, (const uint32 *)Unknown_B93ACC),
+	MultiFixedPoolDecalSystemClass(NUM_DAMAGE_POOLS, DamagePoolSizes),
 	Client(client),
 	Unknown8C(0),
 	GameID(id),
@@ -421,34 +421,34 @@ void ClientObjectClass::Unknown_20()
 
 
 
-
-
-
-
-
-
-
-
-
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6F3FA0
-// 0x6F3ED0
+// 0x6F3ED0 computes the target tilt from the current Z rotation rate.
 float ClientObjectClass::Unknown_6F3ED0()
 {
-	Vector3 v = PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 1 neutral
-	float x = v.Z * -500.0f;
-	float k;
+	Vector3 rotation = PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 2 builder; was v: angular velocity from slot +0x14
+	float tilt = rotation.Z * -500.0f;	// NAME 2 builder; was x: the scaled Z component
+	float scale;	// NAME 2 builder; was k: the multiplier for the object's type
 	if (Unknown_6F5A40()) {
-		k = Unknown_B93AE8;
+		scale = Unknown_B93AE8;
 	} else {
-		if (Unknown_6F4290() < 0.174532935f) {
+		float turn = Unknown_6F4290();	// NAME 2 builder: remaining turn toward the heading
+		if (turn < 0.174532935f) {
 			return(0.0f);
+		} else {
+			scale = Unknown_B93AEC;
 		}
-		k = Unknown_B93AEC;
 	}
-	return(WWMath::Clamp(k * x, -0.628318548f, 0.628318548f));
+	const float limit = 0.628318548f;	// NAME 2 builder: 36 degrees in radians
+	tilt = scale * tilt;
+	if (tilt < -limit) {
+		return(-limit);
+	} else if (tilt > limit) {
+		return(limit);
+	} else {
+		return(tilt);
+	}
 }
-#pragma auto_inline(on)
-// 0x6F3ED0 is out of line through auto_inline(off) at its definition, as the client; one Set_Desired call per branch (the client pushes each argument and loads &Unknown134 per path), Current read through AccelClass::Get_Current (rate stored at once, the turn +0x140 first, 0x6F45E0 out of line in the inlined 0x6F4590 as the client) and Rotate_X on tm itself (the x87 operand order follows Is_Organic's Get_Value(), its one inline call)
+
+// Each branch loads &Unknown134 and pushes its own argument for Set_Desired. Get_Current preserves the rate store and Rotate_X uses tm directly.
 // 0x6F3FA0 (slot +0x28's tilt: the turn +0x144 steered toward 0x6F3ED0's angle through +0x134, then the roll)
 void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 {
@@ -1728,8 +1728,8 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 // (0x6FD310 and 0x6FE1E0 read the decal and damage arrays through delta_array.h's Get_Value: its G_ASSERT on
 // that header's line 93, the client's string 0xB80078, inline in 0x6FD310 as in inv_data_peek's 0x68AB80)
 
-// the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
-#define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
+
+
 #include "proj_decal_manager.h"
 
 
@@ -1794,17 +1794,17 @@ void ClientObjectClass::Unknown_6FD310()
 
 
 	FAIL_IF(!proj_decal_manager) {return;}
-	bool spot_changed[15];
-	bool line_changed[10];
-	bool blotch_changed[5];
+	bool spot_changed[ShipAuxDataClass::NUM_DAMAGE_SPOTS];	// NAME 2 builder: one flag per decal slot
+	bool line_changed[ShipAuxDataClass::NUM_DAMAGE_LINES];	// NAME 2 builder: one flag per decal slot
+	bool blotch_changed[ShipAuxDataClass::NUM_DAMAGE_BLOTCHES];	// NAME 2 builder: one flag per decal slot
 	const DeltaArray<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];  // NAME 2 builder
 	{
 		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >(AuxData, "DamageSpot");	// NAME 1 neutral [t 1]: the changed array, if any
 
 
-		arrays[0] = t;
+		arrays[DAMAGE_POOL_SPOT] = t;
 		if (t) {
-			for (int i = 0; i < 15; i++) spot_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < ShipAuxDataClass::NUM_DAMAGE_SPOTS; i++) spot_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(spot_changed, 0, sizeof(spot_changed));
 		}
@@ -1812,9 +1812,9 @@ void ClientObjectClass::Unknown_6FD310()
 	{
 		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >(AuxData, "DamageLine");	// NAME 1 neutral [t 1]: the changed array, if any
 
-		arrays[1] = t;
+		arrays[DAMAGE_POOL_LINE] = t;
 		if (t) {
-			for (int i = 0; i < 10; i++) line_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < ShipAuxDataClass::NUM_DAMAGE_LINES; i++) line_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(line_changed, 0, sizeof(line_changed));
 		}
@@ -1824,14 +1824,14 @@ void ClientObjectClass::Unknown_6FD310()
 		const DeltaArray<ProjectedDecalClass> *t = Find_Changed<DeltaArray<ProjectedDecalClass> >(AuxData, "DamageBlotch");	// NAME 1 neutral [t 1]: the changed array, if any
 
 
-		arrays[2] = t;
+		arrays[DAMAGE_POOL_BLOTCH] = t;
 		if (t) {
-			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < ShipAuxDataClass::NUM_DAMAGE_BLOTCHES; i++) blotch_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(blotch_changed, 0, sizeof(blotch_changed));
 		}
 	}
-	if (arrays[0] || arrays[1] || arrays[2]) {
+	if (arrays[DAMAGE_POOL_SPOT] || arrays[DAMAGE_POOL_LINE] || arrays[DAMAGE_POOL_BLOTCH]) {
 		bool *changed[NUM_DAMAGE_POOLS] = { spot_changed, line_changed, blotch_changed };
 		int num_pools = PoolCount;
 
@@ -2154,24 +2154,24 @@ void ClientObjectClass::Unknown_6FE1E0()
 			hull = 1.0f - WWMath::Clamp(points->Value / max->Value, 0.0f, 1.0f);
 		}
 	}
-	float quadrant[4];
+	float quadrant[ShipAuxDataClass::NUM_DAMAGE_QUADRANTS];	// NAME 2 builder: damage fraction in each quadrant
 	{
 		const DeltaArray<float> *t = Find_Valid<DeltaArray<float> >(AuxData, "VisibleQuadrantDamagePercent");	// NAME 1 neutral [t 1]: the found field
 
 
 		if (t) {
-			for (int i = 0; i < 4; i++) {
+			for (int i = 0; i < ShipAuxDataClass::NUM_DAMAGE_QUADRANTS; i++) {	// NAME 2 builder [i]: quadrant
 				quadrant[i] = 1.0f - WWMath::Clamp(t->Get_Value(i), 0.0f, 1.0f);
 			}
 		} else {
-			for (int i = 0; i < 4; i++) quadrant[i] = 0.0f;
+			for (int i = 0; i < ShipAuxDataClass::NUM_DAMAGE_QUADRANTS; i++) quadrant[i] = 0.0f;	// NAME 2 builder [i]: quadrant
 
 
 
 		}
 	}
-	int level[4];
-	for (int i = 0; i < 4; i++) {
+	int level[ShipAuxDataClass::NUM_DAMAGE_QUADRANTS];	// NAME 2 builder: damage level in each quadrant
+	for (int i = 0; i < ShipAuxDataClass::NUM_DAMAGE_QUADRANTS; i++) {	// NAME 2 builder [i]: quadrant
 		level[i] = Unknown_Damage_Level(quadrant[i]);
 		if (level[i] == Unknown104[i]) level[i] = 0;
 	}
@@ -2199,7 +2199,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		bool is_organic = Is_Organic();
 		Unknown150 = Update_Blood_Particles(RenderObject, hull_level, BaseAsset, GameID, is_organic, view, Client, Unknown150);
 	}
-	for (int j = 0; j < 4; j++) {
+	for (int j = 0; j < ShipAuxDataClass::NUM_DAMAGE_QUADRANTS; j++) {	// NAME 2 builder [j]: quadrant
 		if (level[j]) Unknown104[j] = level[j];
 	}
 	if (hull_level) Unknown104[4] = hull_level;
@@ -2679,7 +2679,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 **	type 1 go through the inline one-case switch 0x6F5A40 (movsx, dec, jne) where the client has that
 **	form, and a plain 'Type == 1' where it compares the byte. Float copies the client makes through the
 **	FPU need an inline getter or setter (LightClass's setters in 0x6FC9A0, SphereClass::Init).
-**	0x6FFFF0 under D165's FAIL_IF (the && form): exact with no dead read since run 2026-12-02 (KD). The
-**	dead-code devices still in this file carry a 'device (D302)' mark on their line (D16, 2026-12-03:
-**	0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with the member Is_String_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve).
+**	0x6FFFF0 under D165's FAIL_IF (the && form) has no dead read. The call at 0x6F3FF9 stays out of line
+**	with the turn and tilt named in 0x6F3ED0 and explicit returns at both limits.
+**	0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with the member Is_String_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve.
 */

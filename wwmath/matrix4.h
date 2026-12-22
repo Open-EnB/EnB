@@ -79,7 +79,7 @@ public:
 
 	WWINLINE explicit Matrix4x4(bool identity);
 	WWINLINE explicit Matrix4x4(const Matrix3D & m);
-	WWINLINE explicit Matrix4x4(const Matrix3 & m);
+	WWINLINE explicit Matrix4x4(const Matrix3x3 & m);
 	WWINLINE explicit Matrix4x4(const Vector4 & v0, const Vector4 & v1, const Vector4 & v2, const Vector4 & v3);
 	WWINLINE explicit Matrix4x4(	float m11,float m12,float m13,float m14,
 										float m21,float m22,float m23,float m24,
@@ -88,7 +88,7 @@ public:
 	
 	WWINLINE void		Make_Identity(void);
 	WWINLINE void		Init(const Matrix3D & m);
-	WWINLINE void		Init(const Matrix3 & m);
+	WWINLINE void		Init(const Matrix3x3 & m);
 	WWINLINE void		Init(const Vector4 & v0, const Vector4 & v1, const Vector4 & v2, const Vector4 & v3);
 	WWINLINE void		Init(	float m11,float m12,float m13,float m14,
 									float m21,float m22,float m23,float m24,
@@ -857,3 +857,6 @@ WWINLINE void	Matrix4x4::Transform_Vector(const Matrix4x4 & A,const Vector4 & in
 // EnB: class Matrix4 is Matrix4x4 throughout (Zero Hour's WWMath name, "06/26/02 KM Matrix name change"):
 //       the client's thunk order has DX8Wrapper::Set_Transform(_D3DTRANSFORMSTATETYPE, const Matrix4x4 &),
 //       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

@@ -9,25 +9,6 @@
 
 #include "..\shared\g_assert.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 template<>
 DataBinderClass<const ClientObjectClass *> &DataBinderClass<const ClientObjectClass *>::Instance()  // NAME 2 builder
 {
@@ -35,8 +16,9 @@ DataBinderClass<const ClientObjectClass *> &DataBinderClass<const ClientObjectCl
 	return(binder);
 }
 
-// the five removals are the functions below, inlined (each copies co once, as the client does); the dead
-// Get_Game_ID read, not the client's, keeps Has, Get and Remove out of line here as the client has them (D130)
+// 0x79D390 inlines all five wrappers. On a hit they return true even for null data
+// (0x79D7DF -> 0x79D7EC). Only a miss returns false (0x79D7F3). The braced assignments
+// keep the client's Has calls at 0x79D550 and 0x79D5CC. A direct return inlines both.
 void ClientObjectDataClass::Remove_All(ClientObjectClass *co)
 {
 	Remove_Radar_Data(co);
@@ -44,7 +26,6 @@ void ClientObjectDataClass::Remove_All(ClientObjectClass *co)
 	Remove_Starmap_Data(co);
 	Remove_Navigation_Data(co);
 	Remove_Emote_Data(co);
-	co->Get_Game_ID();	// device (D302): dead-read, holds 0x79D390 0x7A0250 0x7A05A0 (budgetdev measure)
 }
 
 RadarDataClass *Get_Radar_Data(ClientObjectClass *co, bool create)
@@ -54,7 +35,13 @@ RadarDataClass *Get_Radar_Data(ClientObjectClass *co, bool create)
 
 bool Remove_Radar_Data(ClientObjectClass *co)
 {
-	return(ClientObjectDataAccessClass<RadarDataClass>::Remove(co));
+	bool removed;  // NAME 2 builder
+	if (ClientObjectDataAccessClass<RadarDataClass>::Remove(co)) {
+		removed = true;
+	} else {
+		removed = false;
+	}
+	return(removed);
 }
 
 GutterDataClass *Get_Gutter_Data(ClientObjectClass *co, bool create)
@@ -64,7 +51,13 @@ GutterDataClass *Get_Gutter_Data(ClientObjectClass *co, bool create)
 
 bool Remove_Gutter_Data(ClientObjectClass *co)
 {
-	return(ClientObjectDataAccessClass<GutterDataClass>::Remove(co));
+	bool removed;  // NAME 2 builder
+	if (ClientObjectDataAccessClass<GutterDataClass>::Remove(co)) {
+		removed = true;
+	} else {
+		removed = false;
+	}
+	return(removed);
 }
 
 StarmapDataClass *Get_Starmap_Data(ClientObjectClass *co, bool create)
@@ -74,7 +67,13 @@ StarmapDataClass *Get_Starmap_Data(ClientObjectClass *co, bool create)
 
 bool Remove_Starmap_Data(ClientObjectClass *co)
 {
-	return(ClientObjectDataAccessClass<StarmapDataClass>::Remove(co));
+	bool removed;  // NAME 2 builder
+	if (ClientObjectDataAccessClass<StarmapDataClass>::Remove(co)) {
+		removed = true;
+	} else {
+		removed = false;
+	}
+	return(removed);
 }
 
 NavigationDataClass *Get_Navigation_Data(ClientObjectClass *co, bool create)
@@ -84,7 +83,13 @@ NavigationDataClass *Get_Navigation_Data(ClientObjectClass *co, bool create)
 
 bool Remove_Navigation_Data(ClientObjectClass *co)
 {
-	return(ClientObjectDataAccessClass<NavigationDataClass>::Remove(co));
+	bool removed;  // NAME 2 builder
+	if (ClientObjectDataAccessClass<NavigationDataClass>::Remove(co)) {
+		removed = true;
+	} else {
+		removed = false;
+	}
+	return(removed);
 }
 
 EmoteDataClass *Get_Emote_Data(ClientObjectClass *co, bool create)
@@ -94,7 +99,13 @@ EmoteDataClass *Get_Emote_Data(ClientObjectClass *co, bool create)
 
 bool Remove_Emote_Data(ClientObjectClass *co)
 {
-	return(ClientObjectDataAccessClass<EmoteDataClass>::Remove(co));
+	bool removed;  // NAME 2 builder
+	if (ClientObjectDataAccessClass<EmoteDataClass>::Remove(co)) {
+		removed = true;
+	} else {
+		removed = false;
+	}
+	return(removed);
 }
 
 /*

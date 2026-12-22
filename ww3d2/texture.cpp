@@ -73,7 +73,7 @@ static unsigned unused_texture_id;
 // This throttles submissions to the background texture loading queue.
 static unsigned TexturesAppliedPerFrame;
 // E&B (name not known): last frame's TexturesAppliedPerFrame (0xC01294)
-static unsigned UnknownTexturesAppliedLastFrame;
+static unsigned TexturesAppliedLastFrame;	// NAME 2 builder; was UnknownTexturesAppliedLastFrame: last frame's TexturesAppliedPerFrame; order fit (bssorder, 1 of 6 variables moved: a weak tiebreak)
 const unsigned MAX_TEXTURES_APPLIED_PER_FRAME=2;
 
 extern unsigned _MinTextureFilters[MAX_TEXTURE_STAGES][TextureClass::FILTER_TYPE_COUNT];
@@ -410,7 +410,7 @@ TextureClass::TextureClass(IDirect3DBaseTexture8* d3d_texture)
 void TextureBaseClass::Invalidate_Old_Unused_Textures(unsigned invalidation_time_override)
 {
 	// E&B: keep last frame's count, then zero it, whether thumbnails are enabled or not
-	UnknownTexturesAppliedLastFrame=TexturesAppliedPerFrame;
+	TexturesAppliedLastFrame=TexturesAppliedPerFrame;
 	// Zero the texture apply count in this function because this is called every frame...(this wasn't in E&B main branch KJM)
 	TexturesAppliedPerFrame=0;
 
@@ -456,7 +456,7 @@ void TextureBaseClass::Invalidate_Old_Unused_Textures(unsigned invalidation_time
 // E&B (name not known): last frame's count of textures applied (0x94B910)
 unsigned TextureBaseClass::Unknown_Get_Textures_Applied_Last_Frame()
 {
-	return UnknownTexturesAppliedLastFrame;
+	return TexturesAppliedLastFrame;
 }
 
 
@@ -1692,3 +1692,5 @@ void ZTextureClass::Apply_New_Surface
 //       TextureBaseClass::Get_D3D_Surface_Level (0x94BBB0, line 691, see texture.h), which
 //       DX8Wrapper::Set_Render_Target_With_Z (0x926A20) calls for both of its textures; texture.obj has no
 //       room for a ZTextureClass copy (Apply_New_Surface 0x94D1F0 is followed directly by PixelSize 0x94D2B0)
+// EnB: TexturesAppliedLastFrame (line 76 on 2026-12-16; was UnknownTexturesAppliedLastFrame, E&B's, no EA name): the
+//       name puts texture.obj's .bss in the client's order (it sorts first, 0xC01294, before _MipMapFilters 0xC01298)

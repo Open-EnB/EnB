@@ -62,12 +62,10 @@ void LightSceneClass::Add_Render_Object(RenderObjClass *obj)
 }
 
 // @0x762410
-
-
-void LightSceneClass::Remove_Render_Object(RenderObjClass *obj) {
+void LightSceneClass::Remove_Render_Object(RenderObjClass *obj)
+{
 	SimpleSceneClass::Remove_Render_Object(obj);
-	LightEnvironmentClass *env = Get_Light_Environment(obj); if (env != NULL) { delete env;
-		LightEnvironmentMap.erase(obj); LightEnvironmentMap.size(); }	// device (D302): dead-read, holds 0x762410
+	Remove_Light_Environment(obj);
 }
 
 // @0x762520
@@ -116,8 +114,9 @@ void LightSceneClass::Customized_Render(RenderInfoClass &rinfo)
 // @0x762790
 LightEnvironmentClass *LightSceneClass::Get_Light_Environment(RenderObjClass *obj)  // NAME 2 builder [obj 2]
 {
-	std::hash_map<RenderObjClass *, LightEnvironmentClass *>::const_iterator it = LightEnvironmentMap.find(obj);
-	if (it == LightEnvironmentMap.end()) {
+	const std::hash_map<RenderObjClass *, LightEnvironmentClass *>::const_iterator &it = LightEnvironmentMap.find(obj);  // NAME 2 builder: the find result converted at 0x7625C7
+	const std::hash_map<RenderObjClass *, LightEnvironmentClass *>::const_iterator &last = LightEnvironmentMap.end();  // NAME 2 builder: the end iterator converted at 0x7625E1
+	if (it == last) {
 		return(NULL);
 	}
 	return((*it).second);
@@ -159,5 +158,5 @@ void LightSceneClass::Set_Ambient_Color(const Vector3 &color)  // NAME 2 builder
 //   its position and AmbientColor, FillIntensity, every light of LightList; the others get
 //   DefaultLightEnvironment. The destructor's loop iterator is declared before the loop (the client's form).
 // * ui_starbase.cpp calls Add_Light_Environment for its avatars and ships, Set_Fill_Intensity and
-//   Set_Ambient_Color from the starbase's lights (0x640E90 / 0x640EC0); Peek_ and Remove_Light_Environment
+//   Set_Ambient_Color from the starbase's lights (0x640E90 / 0x640EC0); Get_ and Remove_Light_Environment
 //   have no caller in the client (Remove_Render_Object inlines the latter).

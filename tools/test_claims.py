@@ -32,6 +32,71 @@ def index():
     return claims.Index(os.path.join(d, 'f.json'), os.path.join(d, 'i.json'))
 
 
+def device_index():
+    funcs = [{'address': '0x1000', 'file': 'app\\a.cpp'}, {'address': '0x1010', 'file': 'app\\a.cpp'},
+             {'address': '0x1020', 'file': 'app\\a.cpp'}]
+    imports = {'app': {'files': {'a': {'in_tree': ['0x1000', '0x1010'], 'ambiguous': []}}}}
+    devices = {'rows': [{'address': '0x1000', 'file': 'app/a.cpp', 'kind': 'dead-read'},
+                        {'address': '0x1000', 'file': 'app/a.cpp', 'kind': 'auto-inline'},
+                        {'address': '0x1010', 'file': 'app/a.cpp', 'kind': 'dead-read'},
+                        {'address': None, 'file': 'app/a.cpp', 'kind': 'inline-helper'},
+                        {'address': None, 'file': 'app/b.cpp', 'kind': 'dead-read', 'status': 'budget-held',
+                         'marked': {'holds': ['0x1010', '0x2000']}},
+                        {'address': None, 'file': 'app/c.cpp', 'kind': 'dead-read',
+                         'status': 'client-evidenced: the client reads it', 'marked': {'holds': ['0x3000']}}]}
+    pad = {'pairs': [{'lib': 'app', 'file': 'a', 'address': '0x1020', 'exact_shifts': [3]}]}
+    d = tempfile.mkdtemp()
+    for name, data in (('f.json', {'functions': funcs}), ('i.json', imports), ('d.json', devices), ('p.json', pad)):
+        with open(os.path.join(d, name), 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(data, f)
+    return claims.Index(*(os.path.join(d, n) for n in ('f.json', 'i.json', 'd.json', 'p.json')))
+
+
+class DeviceUnits(unittest.TestCase):
+    def test_a_device_unit_covers_exact_functions_of_the_register(self):
+        ix = device_index()
+        self.assertEqual(ix.resolve('claim: device 0x1000'), ('device 0x1000', [0x1000]))
+        self.assertEqual(ix.resolve('device 0x1000-0x1020'), ('device 0x1000-0x1020', [0x1000, 0x1010]))
+        self.assertEqual(ix.resolve('Device app\\a.cpp'), ('device app/a.cpp', [0x1000, 0x1010]))
+        self.assertTrue(claims.is_device('device 0x1000'))
+        self.assertFalse(claims.is_device('app\\a.cpp'))
+
+    def test_a_device_unit_outside_the_register_is_refused(self):
+        ix = device_index()
+        for unit in ('device 0x1020', 'device 0x3000', 'device 0x4000-0x5000', 'device app/c.cpp', 'device nonsense'):
+            with self.assertRaises(ValueError):
+                ix.resolve(unit)
+        with self.assertRaises(ValueError):
+            ix.resolve('device 0x1000-0x1020', cap=1)
+
+    def test_an_addressless_row_is_claimed_through_what_it_holds(self):
+        ix = device_index()                     # #737: Remove_All's row has no address, holds 0x79D390 ...
+        self.assertEqual(ix.resolve('device app/b.cpp'), ('device app/b.cpp', [0x1010, 0x2000]))
+        self.assertEqual(ix.resolve('device 0x2000'), ('device 0x2000', [0x2000]))
+        self.assertEqual(ix.resolve('device 0x1000-0x3000')[1], [0x1000, 0x1010, 0x2000])
+        self.assertEqual(ix.resolve('device app/a.cpp')[1], [0x1000, 0x1010])   # 0x1010 is in both files' rows
+
+    def test_a_run_claim_that_resolves_to_nothing_says_so(self):
+        body = claims.set_run_lines('', [('device app/c.cpp', 'TK1', ''), ('device app/b.cpp', 'TK2', '')])
+        got = claims.run_claims([pull(78, body)], device_index())
+        self.assertIn('no function of the budget-device register', got[0]['unresolved'])
+        self.assertEqual(got[1]['funcs'], ['0x1010', '0x2000'])
+        self.assertNotIn('unresolved', got[1])
+
+    def test_a_pad_held_address_gets_a_note_and_no_other(self):
+        ix = device_index()
+        unit, funcs = ix.resolve('app\\a.cpp')
+        self.assertEqual(funcs, [0x1020])
+        self.assertIn('0x1020', ix.pad_held_note(funcs))
+        self.assertIn('final pass', ix.pad_held_note(funcs))
+        self.assertEqual(ix.pad_held_note([0x1000]), '')
+
+    def test_the_answer_names_what_a_device_claim_holds(self):
+        st = claims.new_state({'user': {'login': 'alice'}}, 'device 0x1000', [0x1000], T0)
+        self.assertIn('held by a budget device', claims.render(st, 'Granted.'))
+        self.assertIn('not yet exact', claims.render(granted(), 'Granted.'))
+
+
 def granted(**kw):
     st = claims.new_state({'user': {'login': 'alice'}}, 'app\\a.cpp', [0x1000, 0x1020], T0)
     st.update(kw)

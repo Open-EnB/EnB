@@ -154,7 +154,6 @@ static RawFileFactoryClass _RawFileFactory;	// 0xBDAC60, never referenced: its i
 
 
 
-// Budget devices (no bytes, D272; measured 2026-11-21): the two dead if (0) INI calls raise the budget so reserve inlines _Destroy and files_section's ~string as the client
 SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 5 thunk C [ini 2, section 2]: binary.md 5.11
 	TotalWeight(0),
 	LoopCount(1),
@@ -176,27 +175,28 @@ SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 
 	NextCallTime(0)
 {
 	if (*section != 0) {
-		char name[64]; if (0) { ini.Get_Int(section, "x", 0); } if (0) { ini.Get_Int(section, "x", 0); }	// device (D302): dead-read x2, holds 0x43D3E0 0x4406E0 (G1 2026-12-13: budgetdev measure; attempts.csv 0x43D3E0)  // NAME 2 builder [name]: the section name, upper-cased
-		strncpy(name, section, sizeof(name) - 1);
-		name[sizeof(name) - 1] = 0;
+		char name[64];	// NAME 2 builder: the section name, upper-cased
+		size_t max_name_length = sizeof(name) - 1;	// NAME 2 builder
+		strncpy(name, section, max_name_length);
+		name[max_name_length] = 0;
 		strupr(name);
 		Name = name;
-
-		char filename[80];
-		ini.Get_String(section, "SoundFilename", "", filename, sizeof(filename));
+		const int filename_size = 80;	// NAME 2 builder: buffer size passed at 0x43D541
+		char filename[filename_size];	// NAME 2 builder
+		ini.Get_String(section, "SoundFilename", "", filename, filename_size);
 		if (filename[0] != 0) {
 			Files.push_back(std::pair<std::string, int>(std::string(filename), 0));
 			TotalWeight = 0;
 		} else {
 			std::string files_section = section;
 			files_section += "\\Files";
-			int num_files = ini.Entry_Count(files_section.c_str());
+			const int num_files = ini.Entry_Count(files_section.c_str());	// NAME 5 assert: line 212
 			if (num_files != 0) {
 				Files.reserve(num_files);
 				for (int index = 0; index < num_files; index++) {
-					const char *entry = ini.Get_Entry(files_section.c_str(), index);
+					const char *const entry = ini.Get_Entry(files_section.c_str(), index);	// NAME 5 assert: line 198
 					FAIL_IF(!entry) continue;
-					int weight = ini.Get_Int(files_section.c_str(), entry, 0);
+					const int weight = ini.Get_Int(files_section.c_str(), entry, 0);	// NAME 2 builder
 					if (weight > 0) {
 						if (strcmp(entry, "NULL") == 0) {
 							Files.push_back(std::pair<std::string, int>(std::string(""), weight));
@@ -234,7 +234,9 @@ SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 
 	Type = ini.Get_Int(section, "SoundType", AudibleSoundClass::TYPE_SOUND_EFFECT);
 	MaxInstances = ini.Get_Int(section, "SoundMaxInstances", MaxInstances);
 	Pitch = ini.Get_Float(section, "SoundPitch", Pitch);
-	SecsBetweenCalls = ini.Get_Float(section, "SoundSecsBetweenCalls", SecsBetweenCalls) * 1000.0f;
+	const float seconds = ini.Get_Float(section, "SoundSecsBetweenCalls", SecsBetweenCalls);	// NAME 2 builder
+	const unsigned int milliseconds = (unsigned int)(seconds * 1000.0f);	// NAME 2 builder
+	SecsBetweenCalls = milliseconds;
 }
 
 
@@ -266,8 +268,6 @@ SoundDefinition::SoundDefinition(const char *filename) :  // NAME 5 thunk C [fil
 SoundDefinition::~SoundDefinition()  // NAME 5 thunk C: binary.md 5.11
 {
 }
-
-
 
 
 
@@ -478,21 +478,21 @@ SoundDefinition *SoundLibrary::Find(const std::string &name)  // NAME 2 builder 
 }
 
 
-// The dialog test reads Type through the inline Get_Type: its budget leaves the name's assign out of line as the client's (HL2, 2026-10-29)	// device (D302): budget-other, holds 0x43ED30 (G1 2026-12-13: def->Type read directly res 80)
 AudibleSoundClass *SoundLibrary::Play_2D_Sound(const char *name, int mode)
 {
 	SoundDefinition *def = Find(std::string(name));  // NAME 2 builder
-	if (def != NULL && def->Get_Type() == AudibleSoundClass::TYPE_DIALOG) {
-		return Play_Dialog(def, mode, name);
+	const std::pair<const char *, int> request(name, mode);  // NAME 2 builder [request]: the sound name and playback mode for dispatch
+	if (def != NULL && def->Type == AudibleSoundClass::TYPE_DIALOG) {
+		return Play_Dialog(def, request.second, request.first);
 	}
 	if (def == NULL) {
 		if (_PlayUndefined) {
-			SoundDefinition temp(name);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
-			return temp.Create_Sound(mode);
+			SoundDefinition temp(request.first);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+			return temp.Create_Sound(request.second);
 		}
 		return NULL;
 	}
-	return def->Create_Sound(mode);
+	return def->Create_Sound(request.second);
 }
 
 

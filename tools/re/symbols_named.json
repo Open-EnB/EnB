@@ -42757,5 +42757,17 @@
   "evidence": "IM2 (run 2026-12-13): Sound3D.obj's adjustor thunk (sub ecx, 8; jmp Sound3DClass's ??_G 0x9F7C50), before ??_ESound3DClass@@WBA 0x9F9370, byte-equal in the exact image; FilteredSoundClass's thunk was an identical-bytes name",
   "kind": "function",
   "replaces": "??_EFilteredSoundClass@@W7AEPAXI@Z"
+ },
+ {
+  "address": "0x945970",
+  "symbol": "?Get_Horizontal_FOV@CameraClass@@QBEMXZ",
+  "evidence": "client 0x945970 is fld [ecx+0xA8]; fsub [ecx+0xA0] (ViewPlane.Max.X - Min.X, the width: EA's Get_Horizontal_FOV body) and 0x945990 fld [ecx+0xAC]; fsub [ecx+0xA4] (Max.Y - Min.Y, Get_Vertical_FOV); EA's camera.cpp (Renegade, Generals, Zero Hour) defines Horizontal first, as the client; objmatch masks the disp32 so both bodies matched either address and the names had been swapped (emitcount 2026-12-16: retail's DebrisFieldClass MinDist 9.818614 = 6 / cos(45 deg) + 1.3333, ours 8.833333 from the 73.7 deg height)",
+  "replaces": "?Get_Vertical_FOV@CameraClass@@QBEMXZ"
+ },
+ {
+  "address": "0x945990",
+  "symbol": "?Get_Vertical_FOV@CameraClass@@QBEMXZ",
+  "evidence": "client 0x945970 is fld [ecx+0xA8]; fsub [ecx+0xA0] (ViewPlane.Max.X - Min.X, the width: EA's Get_Horizontal_FOV body) and 0x945990 fld [ecx+0xAC]; fsub [ecx+0xA4] (Max.Y - Min.Y, Get_Vertical_FOV); EA's camera.cpp (Renegade, Generals, Zero Hour) defines Horizontal first, as the client; objmatch masks the disp32 so both bodies matched either address and the names had been swapped (emitcount 2026-12-16: retail's DebrisFieldClass MinDist 9.818614 = 6 / cos(45 deg) + 1.3333, ours 8.833333 from the 73.7 deg height)",
+  "replaces": "?Get_Horizontal_FOV@CameraClass@@QBEMXZ"
  }
 ]

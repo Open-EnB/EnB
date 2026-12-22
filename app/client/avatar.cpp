@@ -1666,7 +1666,7 @@ void AvatarClass::Play_Idle()
 
 
 // 0x782200
-// the clears are 0x785480 (uncalled: inlined here); the dead size() after 0x781B50's site leaves its ??_G 0x781C10 out of line (D272)
+// The clears are 0x785480. At 0x78252F the client checks the queue again after the removal.
 void AvatarClass::Update_Gesture_State()
 {
 	std::string name;
@@ -1716,10 +1716,10 @@ void AvatarClass::Update_Gesture_State()
 			}
 			Apply_Head_Morph_Anim();
 		}
-		Remove_Queued_Animation(entry); Unknown2A0.size();	// device (D302): dead-read x1, holds 0x782200 (1-2 statement-level units after 0x781B50's site leave ??_G 0x781C10 out of line; the entry re-read, empty() / front() in 0x781B20 do not stand for it; a Set_Unknown208() setter would, unevidenced, DC)
+		Remove_Queued_Animation(entry);
 	}
-	if (Peek_Queued_Animation() == NULL && Unknown248 == 0) {
-		AnimState = 0;
+	if (!(Unknown2A0.size() > 0 && Unknown2A0[0]) && Unknown248 == 0) {
+		AnimState = ANIM_STATE_IDLE;
 	}
 	}
 }
@@ -2574,7 +2574,7 @@ void AvatarClass::Unknown_1C4()
 }
 extern const float ANIMATION_BLEND_TIME = 0.5f;	// 0xB04494, after 0x783B50's five  // NAME 2 builder
 // 0x784700
-// (the queue emptied by 0x781C50, cases 4-7 by 0x784FF0 / 0x785040 / 0x784ED0 / 0x784F20 and the Value reads through an inline helper: the budget they spend leaves 0x781C50's ??_G 0x781C10 and clear 0x78A510 out of line, as the client calls them)	// device (D302): inline-layer, holds 0x784700 (G1 2026-12-13: avatar.h's Unknown_Block_Value; block->Value res 63)
+// The same posture and walk tests gate chat blocks 0, 1, 2 and 8 (0x78477E, 0x7847BD, 0x7847F1, 0x784922).
 void AvatarClass::Process_Chat_Stream()
 {
 	const Unknown_ChatBlockStruct *block = (const Unknown_ChatBlockStruct *)Stream.Unknown_00();	// NAME 2 builder
@@ -2591,26 +2591,26 @@ void AvatarClass::Process_Chat_Stream()
 	for (;;) {
 		switch (block->Type) {
 			case 0:
-				if (PostureState != 1 && PostureState != 2 && WalkState == 2) {
-					mood = (char)Unknown_Block_Value(block);
+				if (Can_Play_Gesture()) {
+					mood = (char)block->Value;
 				}
 				break;
 			case 1:
-				if (Unknown_Block_Value(block) && PostureState != 1 && PostureState != 2 && WalkState == 2) {
-					Enqueue_Animation(Unknown_Block_Value(block), (const char *)(block + 1), mood);
+				if (block->Value && Can_Play_Gesture()) {
+					Enqueue_Animation(block->Value, (const char *)(block + 1), mood);
 					AnimState = 1;
 					mood = -1;
 				}
 				break;
 			case 2:
-				if (Unknown_Block_Value(block) && PostureState != 1 && PostureState != 2 && WalkState == 2) {
-					Enqueue_Animation(Unknown_Block_Value(block), "", mood);
+				if (block->Value && Can_Play_Gesture()) {
+					Enqueue_Animation(block->Value, "", mood);
 					AnimState = 1;
 					mood = -1;
 				}
 				break;
 			case 3:
-				Desc.Mood_Type = (char)Unknown_Block_Value(block);
+				Get_Desc()->Mood_Type = (char)block->Value;
 				break;
 			case 4:
 				Sit();
@@ -2625,13 +2625,13 @@ void AvatarClass::Process_Chat_Stream()
 				Stop_Walk();
 				break;
 			case 8:
-				if (PostureState == 1 || PostureState == 2 || WalkState != 2) {
+				if (!Can_Play_Gesture()) {
 					return;
 				}
 				if (UpdateMode == 1 && mood < 0) {
 					return;
 				}
-				Enqueue_Animation((char)PlayerNLP->Unknown_78F640("breathe1"), "", mood);
+				Enqueue_Animation((char)Get_NLP()->Unknown_78F640("breathe1"), "", mood);
 				Unknown314 = 1;
 				AnimState = 1;
 				return;

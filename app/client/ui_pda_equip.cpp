@@ -27,7 +27,7 @@
 #include "..\shared\ro_funcs.h"	// the render-object helpers (ro_funcs.cpp)
 
 #include "vector2i.h"
-static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it  // NAME 1: neutral (D10)
+static Vector2i LargeTextureSize(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it  // NAME 2 builder; was Unknown_BE5D28: order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak), the value starmap_data.cpp's LargeTextureSize holds
 
 
 
@@ -443,13 +443,13 @@ void PDAEquipInterface::Unknown_5D2B90()  // NAME 1 neutral
 void PDAEquipInterface::Load_Mounts()
 {
 	if (Mounts.size()) {
-		Clear_Mounts(); Mounts.size();	// (the size() read dead, D272: it spends 0x5D2C50's nested budget; measured site (AR): only after the loop's push_back, so erase 0x5D2F90 is called out of line under the inlined clear)	// device (D302): dead-read, holds 0x5D2C50 0x5D2F90 (DV2 2026-12-09: without it res 36; empty() or != 0 in the size test the same; Get_Client() at the Client read res 196)
+		Clear_Mounts();
 	}
 
 
 
 	FAIL_IF(!Get_Client()) return;
-	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
+	ClientObjectClass *ship = Get_Client()->Get_Ship();	// NAME 2 builder: the ship returned by the client's +0x30 slot at 0x5D2CD9
 	if (!ship || !ship->RenderObject) return;
 	AuxDataClass *aux = ship->AuxData;	// NAME 2 builder
 	if (!aux) return;
@@ -471,10 +471,14 @@ void PDAEquipInterface::Load_Mounts()
 // @0x5D2EB0
 void PDAEquipInterface::Clear_Mounts()
 {
-	for (std::vector<UnknownMountSlotStruct *>::iterator it = Mounts.begin(); it != Mounts.end(); it++) {
-		delete *it;
+	std::vector<UnknownMountSlotStruct *>::iterator it = Mounts.begin();	// NAME 2 builder: 0x5D2C7A, the current mount
+	if (it != Mounts.end()) {
+		do {
+			delete *it;
+			++it;
+		} while (it != Mounts.end());
 	}
-	Mounts.clear();	// (a plain clear(): 0x5D1A00 inlines it with erase's copy loop inline and _Destroy 0x5D2FE0 out of line; 0x5D2C50 spends its own budget beside its call)
+	Mounts.clear();	// 0x5D2C50 calls erase at 0x5D2CAC. The 0x5D1A00 copy calls _Destroy at 0x5D2FE0.
 }
 
 /*

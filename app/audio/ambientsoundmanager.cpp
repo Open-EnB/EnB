@@ -86,9 +86,9 @@ void AmbientSoundManagerClass::Initialize(int num_channels)
 	FAIL_IF(num_channels <= 0) return;
 	NumChannels = num_channels;
 	LoopingSounds = new std::vector<std::string>[num_channels];
-	RandomSounds = new std::vector<RandomSoundsStruct *>[num_channels];
+	RandomSounds = new RandomSoundsType[num_channels];
 	LoopingSounds3D = new std::vector<LoopingSound3DStruct *>[num_channels];
-	RandomSounds3D = new std::vector<RandomSound3DStruct *>[num_channels];
+	RandomSounds3D = new RandomSounds3DType[num_channels];
 }
 
 // @0x4342E0
@@ -111,7 +111,7 @@ void AmbientSoundManagerClass::Reset()
 	}
 	if (RandomSounds != NULL) {
 		for (channel = 0; channel < NumChannels; channel++) {
-			for (std::vector<RandomSoundsStruct *>::iterator itor = RandomSounds[channel].begin(); itor != RandomSounds[channel].end(); itor++) {  // NAME 2 builder
+			for (RandomSoundsType::iterator itor = RandomSounds[channel].begin(); itor != RandomSounds[channel].end(); itor++) {  // NAME 2 builder
 				delete *itor;
 			}
 			RandomSounds[channel].clear();
@@ -131,7 +131,7 @@ void AmbientSoundManagerClass::Reset()
 	}
 	if (RandomSounds3D != NULL) {
 		for (channel = 0; channel < NumChannels; channel++) {
-			for (std::vector<RandomSound3DStruct *>::iterator itor = RandomSounds3D[channel].begin(); itor != RandomSounds3D[channel].end(); itor++) {
+			for (RandomSounds3DType::iterator itor = RandomSounds3D[channel].begin(); itor != RandomSounds3D[channel].end(); itor++) {  // NAME 2 builder
 				delete *itor;
 			}
 			RandomSounds3D[channel].clear();
@@ -369,11 +369,11 @@ void AmbientSoundManagerClass::Play_Ambient_Sounds(int channel, int fade_out, in
 			sound->Sound = playing;
 		}
 	}
-	for (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
+	for (RandomSoundsType::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
 		RandomSoundsStruct *sound = *random;  // NAME 2 builder
 		sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 	}
-	for (std::vector<RandomSound3DStruct *>::iterator random3d = RandomSounds3D[CurrentChannel].begin(); random3d != RandomSounds3D[CurrentChannel].end(); random3d++) {
+	for (RandomSounds3DType::iterator random3d = RandomSounds3D[CurrentChannel].begin(); random3d != RandomSounds3D[CurrentChannel].end(); random3d++) {  // NAME 2 builder
 		RandomSound3DStruct *sound = *random3d;
 		sound->NextTime = GlobalRandom(sound->MinDelay, sound->MaxDelay) + time;
 	}
@@ -405,7 +405,7 @@ void AmbientSoundManagerClass::Update(unsigned time, const Matrix3D &tm)
 	Update_Playing_Sounds(time);
 	if (ChannelPending) return;
 
-	for (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
+	for (RandomSoundsType::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
 		RandomSoundsStruct *sound = *random;  // NAME 2 builder
 
 
@@ -426,7 +426,7 @@ void AmbientSoundManagerClass::Update(unsigned time, const Matrix3D &tm)
 		}
 	}
 
-	for (std::vector<RandomSound3DStruct *>::iterator random3d = RandomSounds3D[CurrentChannel].begin(); random3d != RandomSounds3D[CurrentChannel].end(); random3d++) {
+	for (RandomSounds3DType::iterator random3d = RandomSounds3D[CurrentChannel].begin(); random3d != RandomSounds3D[CurrentChannel].end(); random3d++) {  // NAME 2 builder
 		RandomSound3DStruct *sound = *random3d;
 
 
@@ -451,7 +451,7 @@ void AmbientSoundManagerClass::Update(int time)
 	Update_Playing_Sounds(time);
 	if (ChannelPending) return;
 
-	for (std::vector<RandomSoundsStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
+	for (RandomSoundsType::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {  // NAME 2 builder
 		RandomSoundsStruct *sound = *random;  // NAME 2 builder
 
 

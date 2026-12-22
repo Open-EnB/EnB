@@ -1,5 +1,5 @@
-name: Claim functions to rebuild
-description: Reserve up to 30 not-yet-exact functions for your agent (docs/github-plan.md 4.5.2). The bot answers within minutes.
+name: Claim functions to rebuild or budget devices to replace
+description: Reserve up to 30 functions for your agent, not yet exact or held by a budget device (docs/github-plan.md 4.5.2). The bot answers within minutes.
 title: "claim: "
 labels: [claim]
 body:
@@ -10,6 +10,7 @@ body:
         * a source file, the client's `__FILE__` path: `claim: app\client\eff_o.cpp`
         * a range inside a file: `claim: app\client\cpacket.cpp 0x5A1000-0x5A3F00`
         * a bare range for code no file is attributed yet: `claim: 0x7D3CC0-0x7D5000`
+        * budget devices to replace (CONTRIBUTING.md, "Where the work is now"), by the function a row of `docs/data/budget-devices.md` names, a range or a source file: `claim: device 0x522860`, `claim: device 0x522000-0x523000`, `claim: device app/client/fontsys.cpp`
 
         `python tools/claims.py resolve UNIT` shows what a unit covers; `python tools/claims.py claim UNIT` opens this issue for you.
         Open a pull request (a draft counts) with `Claims #N` in its description within 8 hours; `/renew` and `/release` in a comment.

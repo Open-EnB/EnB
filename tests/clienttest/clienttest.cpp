@@ -2,7 +2,7 @@
 // clienttest (D94(c), P-T7-1, P-T8-1): the client base (app\client\client.cpp), SpaceClientClass (sclient.cpp) and
 // the packets' client-side handlers (cpacket.cpp) over a memory connection, with logging stand-ins for
 // what they call outside the rebuilt files (client_stubs.cpp). Writes one line per event to OUT;
-// tools/harness/clienttest.py compares the trace with tests/clienttest/expected.txt.
+// tools/tests/clienttest.py compares the trace with tests/clienttest/expected.txt.
 //
 //     clienttest OUT.txt [MESSAGES.txt]
 //
@@ -37,7 +37,8 @@
 //     MESSAGE_CHATSTREAM 95 (no avatar for the ship) and FIND_MEMBER 83 (the chat panel's group-find interface); (4k):
 //     synthetic GUILD_RECRUIT_CONFIRM_SECTOR 200, GUILD_MESSAGE_SECTOR 208 and 216 (the guild confirmations and messages);
 //     (4l): synthetic CLIENT_CHAT_LIST 164 (the chat panel's lists, or the printed list), CLIENT_CHAT_ERROR 166 (the error
-//     and success lines) and GUILD_SIMPLE_SECTOR_CLIENT 204 (the guild questions).
+//     and success lines) and GUILD_SIMPLE_SECTOR_CLIENT 204 (the guild questions); (4m): synthetic MESSAGE_TIME 96
+//     (the colour byte, then a 4-byte time_t: seconds since 1970 UTC, printed by ctime as two chat lines).
 //
 // Never: a modal dialog (asserts and FAIL_IF go to the trace), the registry (SpaceClientOptionsClass's
 // constructor is a stand-in), the network (the memory connection), the game's install folder.
@@ -88,13 +89,13 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 #include "..\..\..\app\packets\pkfindmember.h"
 #include "..\..\..\app\packets\pkchat.h"
 #include "..\..\..\app\packets\pkguild.h"
+#include "..\..\..\app\packets\pkmsgtime.h"
 #include "..\..\..\app\shared\auxdata\aux_roots_types.h"
 #include "..\..\..\app\client\co_subtypes.h"
 #include "..\..\..\app\client\postate.h"
 #include "..\..\..\app\client\extrap.h"
 #include "..\..\..\app\shared\px_wrapper.h"
 #include "rendobj.h"
-#include "segline.h"
 #include "..\..\..\app\shared\stars.h"
 
 static FILE *Out;
@@ -162,7 +163,7 @@ static void Check(bool ok, const char *what)
 
 // ------------------------------------------------------------------------- what the app files call, functional
 
-extern unsigned int State_Blend_Time;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
+extern unsigned int State_Blend_Duration;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
 static unsigned int Test_Ticks = 0;
 #include "..\..\..\app\shared\auxdata\auxdata.h"	// Get_Milliseconds: auxdata.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real
 static unsigned int Test_Get_Ticks() { return Test_Ticks; }		// the aux-data clock (dbgconn.cpp's rate wrapper; SpaceClientClass::Do_Frame's clock): 0 but in (4)
@@ -463,11 +464,6 @@ public:
 	{
 		std::string file = std::string(name) + ".w3d";
 		for (size_t i = 0; i < Files.size(); i++) {
-			if (stricmp(Files[i].c_str(), file.c_str()) == 0 && strncmp(name, "eff_segline", 11) == 0) {
-				SegmentedLineClass *line = new SegmentedLineClass;	// ww3d2's (a line effect's base asset: 0x6EAC50 wants CLASSID_SEGLINE)
-				Trace("asset manager +0x78 '%s' scale %g -> a segmented line", name, scale);
-				return(line);
-			}
 			if (stricmp(Files[i].c_str(), file.c_str()) == 0) {
 				FakeModelClass *model = new FakeModelClass(name);
 				Trace("asset manager +0x78 '%s' scale %g hsv (%g %g %g) -> model %d", name, scale, hsv.X, hsv.Y, hsv.Z, model->Number);
@@ -475,6 +471,13 @@ public:
 			}
 		}
 		Trace("asset manager +0x78 '%s': not loaded", name);
+		return(0);
+	}
+	// a Width= section's Texture= (segline_create.cpp's Load_From_INI through ENBAssetManager::Recolor_Texture 0x48B7B0):
+	// traced, no texture (no D3D device here)
+	virtual TextureClass *Get_Texture(const char *filename, MipCountType mip, WW3DFormat format, bool compression)
+	{
+		Trace("asset manager Get_Texture '%s'", filename);
 		return(0);
 	}
 	std::vector<std::string> Files;
@@ -880,7 +883,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
 			set_times++;
 			Trace("state CLIENT_SET_TIME correction %d rtt %d", (int)correction, (int)rtt);
-			if (client->ServerTimeOffset.Time == correction && client->LagAccumulator == 0 && client->Unknown10D0 == 0 && State_Blend_Time == DurationClass(rtt).Get()) {
+			if (client->ServerTimeOffset.Time == correction && client->LagAccumulator == 0 && client->Unknown10D0 == 0 && State_Blend_Duration == DurationClass(rtt).Get()) {
 				set_timed++;
 			}
 		}
@@ -1928,7 +1931,7 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 // 164: with no chat panel nothing; the list type picks the panel member that takes the names (0 the friends +0xDC
 // with both lists, 1 the ignore list +0xD8, 3 / 2 the +0xE4 channel list when its +0xA0 is 0 / 1, else 2 the +0xE8);
 // without that member the list is printed in colour 0x17 under its heading ('<none>' when empty). 166: an error code
-// (Unknown0C) gets chat_defs.cpp's text (Value_To_String 0x830AA0, written here) and a line per request type (Unknown10), the success
+// (Unknown0C) gets chat_defs.cpp's text (Value_To_String 0x830AA0, the real one) and a line per request type (Unknown10), the success
 // case (code 0) a line for types 3 / 5 / 20 / 21 / 22, both in colour 0x13. 204: a question per Type to 0x74E580.
 static FakeMainViewClass *Test_Main_View = 0;
 class Clienttest_UIPlayerOptClass { public: void Unknown_5DA600(std::vector<std::string> names); void Unknown_5DA780(std::string name); void Remove_Player(std::string name); };
@@ -1947,9 +1950,7 @@ void Clienttest_UIRadioListClass::Unknown_5E8FF0(int state, std::string name) { 
 void Clienttest_UIRadioListClass::Unknown_5E9160(int state, std::string name) { Trace("stub Clienttest_UIRadioListClass::Unknown_5E9160 %d '%s'", state, name.c_str()); }
 void Clienttest_UIRadioAdminClass::Unknown_5E5EF0(std::string name) { Trace("stub Clienttest_UIRadioAdminClass::Unknown_5E5EF0 '%s'", name.c_str()); }
 void Clienttest_UIRadioAdminClass::Unknown_5E6030(std::string name) { Trace("stub Clienttest_UIRadioAdminClass::Unknown_5E6030 '%s'", name.c_str()); }
-#include "..\..\..\app\common\chat_defs.h"	// chat_defs.cpp is not linked here: its error text stands in (cpacket.cpp calls it as Value_To_String)
-char *Value_To_String(char *buffer, int size, ChatErrorType code) { _snprintf(buffer, size, code == 99 ? "is_gagged" : "error %d", code); return(buffer); }
-char *Unknown_BA8C20[20] = { "General", "Out of Context", "Market", "New Players", "Terran", "Jenquai", "Progen", "Explorers", "Warriors", "Tradesmen", "Sentinels", "Defenders", "Enforcers" };	// chat_defs.cpp's channel names (0xBA8C20; ui_chat_panel.obj and ui_option_channel.obj read them): a copy here keeps chat_defs.obj out of the link, as its error text above
+#include "..\..\..\app\common\chat_defs.h"	// chat_defs.obj is linked (app.lib): the real error text 0x830AA0 and the channel names 0xBA8C20
 static void Test_Chat_Lists(SpaceClientClass *client)
 {
 	Trace("== (4l) CLIENT_CHAT_LIST 164, CLIENT_CHAT_ERROR 166, GUILD_SIMPLE_SECTOR_CLIENT 204");
@@ -1997,8 +1998,15 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 		error.Unknown10 = requests[r];
 		error.Process_Packet(client);
 	}
-	error.Unknown0C = 99;	// 'is_gagged'
+	// code 9 is the table's 'is gagged' (a space); cpacket.cpp's GM-gag lines compare with 'is_gagged' (both strings are
+	// the client's), so no error code reaches them: code 9 prints the request's ordinary line
+	char gagged[32];
+	Check(strcmp(Value_To_String(gagged, sizeof(gagged), (ChatErrorType)9), "is gagged") == 0,
+		"chat_defs.cpp's error 9 is 'is gagged' (not cpacket.cpp's 'is_gagged')");
+	error.Unknown0C = 9;
 	error.Unknown10 = 0;
+	error.Process_Packet(client);
+	error.Unknown10 = 2;
 	error.Process_Packet(client);
 	error.Unknown0C = 0;	// the success lines
 	int successes[] = { 3, 5, 20, 21, 22, 4 };
@@ -2028,6 +2036,49 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 	Check(asked == 11, "GUILD_SIMPLE_SECTOR_CLIENT 204: each of the eleven types asks its question (+0x119C = the name)");
 	((char *)Fake_Dialog_Storage)[0x7C] = 0;
 	client->CurrentView = view;
+	Memory->Received = 0;
+}
+
+// (4m) MESSAGE_TIME 96 (MessageTimePacketClass, raw constructor 0x89E6A0, handler 0x736800). The wire form is the colour
+// byte, then the 4-byte time field as it is: VC6's 32-bit time_t, seconds since 1970-01-01 UTC (the handler prints it
+// with ctime: 'Server Time: ...', then 'Local Time: ' with time(), both chat lines of that colour through 0x74D990).
+// ctime is local time: TZ=UTC0 makes the trace the same on every host; the local-time line is masked (client_stubs.cpp).
+// 0xFFFFFFFF is -1: VC6's localtime refuses a negative time, ctime gives NULL and sprintf prints '(null)'.
+static void Test_Message_Time(SpaceClientClass *client)
+{
+	Trace("== (4m) MESSAGE_TIME 96");
+	if (Memory == 0) {
+		Check(false, "the memory connection");
+		return;
+	}
+	_putenv("TZ=UTC0");
+	_tzset();
+	time_t when = 1079481600;	// 2004-03-17 00:00:00 UTC
+	Check(strcmp(ctime(&when), "Wed Mar 17 00:00:00 2004\n") == 0, "TZ=UTC0: ctime prints UTC");
+	unsigned char color = CHAT_TYPE_CONTEXT;
+	PacketClass *raw = new PacketClass(96, 1 + 4);
+	raw->Add_Data(&color, 1);
+	raw->Add_Data(&when, 4);
+	std::vector<unsigned char> bytes = Raw_Bytes(raw);
+	MessageTimePacketClass encoded(color, when);
+	std::vector<unsigned char> mine = Raw_Bytes(encoded.Encode());
+	Check(bytes.size() == 9 && mine == bytes, "MESSAGE_TIME 96: 9 bytes, the colour byte then the 4-byte time (Encode 0x89E760 agrees)");
+	unsigned int times[3] = { 1079481600, 0, 0xFFFFFFFF };
+	int traced[3];
+	for (int t = 0; t < 3; t++) {
+		raw = new PacketClass(96, 1 + 4);
+		raw->Add_Data(&color, 1);
+		raw->Add_Data(&times[t], 4);
+		Memory->Incoming.push_back(Raw_Bytes(raw));
+		int before = Lines;
+		client->Process_Packets();
+		traced[t] = Lines - before;
+	}
+	// the trace above: 'COMPUTER: Server Time: Wed Mar 17 00:00:00 2004', 'COMPUTER: Server Time: Thu Jan 01 00:00:00 1970',
+	// 'COMPUTER: Server Time: (null)', each followed by 'COMPUTER: Local Time: (now)'
+	Check(traced[0] == 3 && traced[1] == 3 && traced[2] == 3, "MESSAGE_TIME 96: through the factory to the handler, the server's time and the local time as two chat lines a packet");
+	_putenv("TZ=");
+	_tzset();
 	Memory->Received = 0;
 }
 
@@ -2199,6 +2250,7 @@ int main(int argc, char **argv)
 	Test_Guild(client, &main_view);
 	Test_Main_View = &main_view;
 	Test_Chat_Lists(client);
+	Test_Message_Time(client);
 	// the client isn't deleted: its destructor reaches control_keys_manager.cpp and WWAudio
 	Trace("== done: %d checks failed", Failures);
 	fclose(Out);

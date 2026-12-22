@@ -22,9 +22,9 @@
 #include "delta_array.h"
 #include "delta_item_array.h"
 
-template<class T> int DeltaTemplate<T>::UnknownGlobal = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
-template<class T> int DeltaArray<T>::UnknownGlobal = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
-template<class T> int DeltaItemVector<T>::UnknownGlobal = DeltaTypeCounter++;  // NAME 1 neutral: the per-class number from DeltaTypeCounter, its use not shown
-template<class T> int DeltaDerivedItemArrayClass<T>::UnknownGlobal = DeltaTypeCounter++;
+template<class T> int DeltaTemplate<T>::TypeID = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
+template<class T> int DeltaArray<T>::TypeID = DeltaTypeCounter++;  // NAME 1 neutral: the class's type number from DeltaTypeCounter
+template<class T> int DeltaItemVector<T>::TypeID = DeltaTypeCounter++;  // NAME 1 neutral: the per-class number from DeltaTypeCounter, its use not shown
+template<class T> int DeltaDerivedItemArrayClass<T>::TypeID = DeltaTypeCounter++;  // NAME 2 builder; was UnknownGlobal: the class's type number from DeltaTypeCounter (delta.h)
 
 #endif //__DELTA_NUMBERING_H

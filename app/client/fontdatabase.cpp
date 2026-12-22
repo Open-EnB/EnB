@@ -1245,8 +1245,8 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 			text += Font[i];
 			text += ':';
 			text += buffer;
-			text += "\\n";
-			text.size();	// device (D302): dead-read, holds 0x6C57B0
+			const char *separator = "\\n";	// NAME 2 builder: escaped line break at 0xB926D4
+			text += separator;
 			for (unsigned int j = 0; j < file.Count(); j++) {
 				char *str = (char *)file.Get(j);
 
@@ -1260,8 +1260,8 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 
 				FAIL_IF(!str) continue;
 				if (strncmp(str, Name.c_str(), length) != 0) {
-					text += str;
-					text += "\\n";
+					text.append(str);
+					text.append(separator, std::char_traits<char>::length(separator));
 				}
 			}
 			option->Value = text.c_str();

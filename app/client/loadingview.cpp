@@ -74,33 +74,13 @@ void LoadingViewClass::Shutdown()
 	Unknown64 = NULL;
 }
 
-// START's teardown as 0x691830 inlines it: the inline layer leaves its RefCountPtr clears out of line (0x5988A0, 0x6926B0) // device (D302): inline-layer, holds 0x691830 0x5988A0 0x6926B0
-static inline void Release_Screen(LoadingViewClass *view)	// device (D302): inline-helper, holds 0x691830 0x5988A0 0x6926B0	// NAME 3 agree qwen+sonnet [view 2]: what it does
-{
-	if (view->IsLoading) {
-		if (view->Unknown64) {
-			view->Unknown64->Remove();
-		}
-		view->Unknown58->Remove();
-		TheFontManager->Remove_Fonts(view->Unknown58);
-		Unknown_BE67BC->Unload("fc_map_load00.ini");
-		view->Unknown58 = NULL;
-		view->Unknown5C = NULL;
-		view->Unknown60 = NULL;
-		view->Unknown64 = NULL;
-		view->IsLoading = false;
-	}
-}
-
 // 0x691830: SERVER_HANDOFF's loading screen: START's teardown of the previous one, Miles' mixing up for the load,
 // the asset manager's 'map_load00' with its fonts (fc_map_load00.INI); with no names its two text lines hidden,
 // else 'map_select' on the destination system's bone, 'map_from' on the source system's, the three texts and,
 // between two systems, galaxy_map_c.ini's 'SectorLoadLine' from one to the other
 void LoadingViewClass::Unknown_691830(const std::string &source_sector, const std::string &source_system, const std::string &name, const std::string &system)
 {
-	Release_Screen(this);
-	AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 8);
-	AIL_serve();
+	Stop_Loading();
 	WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
 	AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 16);
 	AIL_serve();
@@ -204,9 +184,8 @@ void LoadingViewClass::Start_Loading()
 void LoadingViewClass::Stop_Loading()
 {
 	if (IsLoading) {
-		if (Unknown64) {
-			Unknown64->Remove();
-		}
+		if (GalaxyMapLineRObj *line = Unknown64.Peek())	// NAME 2 builder: the SectorLoadLine between the two systems
+			line->Remove();
 		Unknown58->Remove();
 		TheFontManager->Remove_Fonts(Unknown58);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
@@ -244,21 +223,7 @@ int LoadingViewClass::Render(bool on)
 	int result = UIViewClass::Render(on);
 	Client->As_Space_Client()->Text->Reset();
 	if (Client->As_Space_Client()->Is_Incapacitated()) {
-		if (IsLoading) {
-			if (Unknown64) {
-				Unknown64->Remove();
-			}
-			Unknown58->Remove();
-			TheFontManager->Remove_Fonts(Unknown58);
-			Unknown_BE67BC->Unload("fc_map_load00.ini");
-			Unknown58 = NULL;
-			Unknown5C = NULL;
-			Unknown60 = NULL;
-			Unknown64 = NULL;
-			IsLoading = false;
-		}
-		AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 8);
-		AIL_serve();
+		Stop_Loading();
 	}
 	return(result);
 }
@@ -284,7 +249,7 @@ extern const int Unknown_AFCF5C = 450;	// NAME 1 neutral: never read
 **	SERVER_HANDOFF's 0x691830 rebuilt exact (L1, 2026-11-14): +0x64 is a GalaxyMapLineRObj (0x691830 news
 **	one, constructor 0x7B3E30, and calls its 0x7B3F00 with galaxy_map_c.ini's 'SectorLoadLine'); the file's
 **	member is RefCountPtr<GalaxyMapLineRObj> in sclient.h, galaxy_map_render.cpp's Line's type (the
-**	instances 0x692680 Create_NEW, 0x6926B0 operator=(NULL) are this object's). Its first block is START's
-**	teardown through one inline layer (Release_Screen): the layer leaves the four RefCountPtr clears out of
-**	line, as the client calls them.
+**	instances 0x692680 Create_NEW, 0x6926B0 operator=(NULL) are this object's). Both 0x691830 and Render
+**	inline Stop_Loading through the Miles calls. In 0x691830 the four NULL assignments call 0x5988A0
+**	and 0x6926B0. In Render and Stop_Loading itself they expand in place.
 */

@@ -12,7 +12,7 @@ InputUnknownAE71D0Class::InputUnknownAE71D0Class(unsigned short button, float th
 }
 
 // @0x42F3A0
-// NOT EXACT (attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+
 bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 {
 	bool mine = (event->Key == Button);
@@ -34,10 +34,9 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 				PressPosition = pos;
 				Track_Mouse(1);
 				On_Press(pos);
-				Active = true;
-				return mine;
+			} else {
+				State = 3;
 			}
-			State = 3;
 			Active = true;
 			break;
 
@@ -137,5 +136,7 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 **	The event: Key against Button, Flags non-zero for the release, Unknown04 / Unknown08 the position and
 **	Unknown0C the time (unsigned arithmetic against ClickTime: jbe / jae).
 */
-KeyQueueClass *KeyboardHandlerClass::Queue;  // NAME 2 builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name
-KeyQueueClass *MouseHandlerClass::Queue;  // NAME 2 builder: the mouse handler's event queue; client 0xBDAAC8
+KeyQueueClass *KeyboardHandlerClass::Queue = NULL;  // NAME 2 builder: the keyboard handler's event queue; client 0xBDAAC4, this object's .bss slot (0xBDAAC4-0xBDAAD8, before winmsg's); PLACEMENT: provisional (D137): the slot names the object, not the file's name
+KeyQueueClass *MouseHandlerClass::Queue = NULL;  // NAME 2 builder: the mouse handler's event queue; client 0xBDAAC8
+class Win32MouseHandlerClass;
+Win32MouseHandlerClass *Mouse = NULL;  // NAME 5 assert: w32mouse.cpp's 'Mouse == NULL'; client 0xBDAACC, the third variable of this object's .bss slot (0xBDAAC4-0xBDAAD8): a global defined here, not w32mouse's static (w32mouse's slot 0xBDAC2C-0xBDAC38 holds only CursorVisible and MouseWheelDelta)

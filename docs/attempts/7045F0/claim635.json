@@ -1,0 +1,40 @@
+{
+ "claim": 635,
+ "function": "DeltaItemVector<ItemSubcategoryData>::DeltaItemVector",
+ "address": "0x7045F0",
+ "file": "app/client/co.cpp",
+ "master": "c886eec7ea1fc24e85a56c7ff05558aec5692a2f",
+ "evidence": "0x6FB1E0 constructs Categories, and 0x7045F0 constructs the nested Subcategories vector. The tree has two primary branches and five children at each of the next two levels. See the three-index traversal in ui_manu.cpp. The separate primary bound stays unchanged.",
+ "results": [
+  {
+   "file": "app/client/co.cpp",
+   "baseline": {
+    "code_bytes": 539,
+    "padded_bytes": 544,
+    "code_section_sha256": "18dd1bfb83cd59a2eebc9ec0e8bb14ad524b303e0ecba24fd08911a1c26e8d94",
+    "masked_sha256": "c01f53333f8fbf00301d16c2c3890f3f54914def515b25c6371174444545bd9e",
+    "residue_rows": 2,
+    "masked_different_bytes": 4
+   },
+   "proposed": {
+    "code_bytes": 539,
+    "padded_bytes": 544,
+    "code_section_sha256": "8e287891944684cee2672f2db4fe90ef5972ec9c8d2b493caac24b740dca4134",
+    "masked_sha256": "6ec1d13d678e2516b6616b588cb5e7b93480ff86ec63088845016e8569ebbbe2",
+    "masked_different_bytes": 0,
+    "REL32": 19,
+    "DIR32": 30,
+    "indirect_calls": 0,
+    "cleanup_states": 6
+   },
+   "tests_including_baseline_and_diagnostics": {
+    "invocations": 63,
+    "compiler_errors": 1,
+    "distinct_code_sections": 3,
+    "distinct_masked_bodies": 3
+   }
+  }
+ ],
+ "replay": "See docs/attempts/6FD310/claim635.json for the complete source hashes, build and measurement conventions.",
+ "shared_examples": "docs/attempts/6FD310/claim635.json"
+}

@@ -400,7 +400,7 @@ ConvertClass * Converter = NULL;													// NAME 1 [Converter]: 0xBE64A4, Co
 int RemapSizes[REMAP_COUNT];														// NAME 1 [RemapSizes]: 0xBE6438, each Remaps row's byte count
 unsigned char * Remaps[REMAP_COUNT];												// NAME 1 [Remaps]: 0xBE63CC, fontpal.pcx's rows (byte 0 = 0)
 void * FontData[STYLE_COUNT];														// the client's assert '!FontData[style]' (0xBE63B8)
-PaletteClass Palette;																// NAME 1 [Palette]: 0xBE60B8, fontpal.pcx's palette
+PaletteClass RemapPalette;																// NAME 2 builder: order-fit (bssorder, 6 variables), fontpal.pcx's palette, the one its Remaps rows index; was Palette: 0xBE60B8
 WWFontClass DefaultFont(DefaultFontData);											// NAME 2 [DefaultFont]: 0xBE6098 over DefaultFontData
 
 
@@ -455,7 +455,7 @@ WWFontClass DefaultFont(DefaultFontData);											// NAME 2 [DefaultFont]: 0xB
 
 /*
 **	Start-up (0x6832C0, called by 0x526DE0): the font files into FontData, fontpal.pcx's palette into Palette and
-**	its rows into Remaps, the converter from Palette to Default_Palette.
+**	its rows into Remaps, the converter from RemapPalette to Default_Palette.
 */
 void Unknown_6832C0(void)
 {
@@ -468,8 +468,8 @@ void Unknown_6832C0(void)
 	}
 
 	file_auto_ptr file(_TheFileFactory, "fontpal.pcx");
-	Surface * surface = Read_PCX_File(*file, &Palette);
-	unsigned char * pal = Palette;
+	Surface * surface = Read_PCX_File(*file, &RemapPalette);  // NAME 2 builder: fontpal.pcx read as a surface
+	unsigned char * pal = RemapPalette;  // NAME 2 builder: the palette's bytes
 	for (int index = 0; index < 768; index++) {
 		*pal++ >>= 2;
 	}
@@ -498,7 +498,7 @@ void Unknown_6832C0(void)
 	surface->Unlock();
 	delete surface;
 
-	Converter = new ConvertClass(Palette, (PaletteClass const &)Default_Palette, BSurface(16, 16, 1));
+	Converter = new ConvertClass(RemapPalette, (PaletteClass const &)Default_Palette, BSurface(16, 16, 1));
 	DefaultFont.Set_XSpacing(-1);
 }
 
@@ -633,7 +633,7 @@ unsigned char * Unknown_683AC0(float val_norm, int type, unsigned char * remap)
 /*
 **	Reconstruction notes (deffont.cpp)
 **
-**	The client's object: the static initialisers 0x6831E0 (Palette) / 0x683210 (DefaultFont, its atexit 0x683250)
+**	The client's object: the static initialisers 0x6831E0 (RemapPalette) / 0x683210 (DefaultFont, its atexit 0x683250)
 **	after the previous object's <string> guard 0x6831B0, the start-up 0x6832C0, wwlib's Surface / XSurface /
 **	BSurface inline members 0x683680-0x6838D0 (BSurface's temporary in the start-up), the shut-down 0x683940,
 **	Load_Alloc_Data 0x6839E0, 0x683AC0; then wwlib's RawFileClass (0x683BE0-0x684DD0, rawfile.cpp's code in
@@ -642,6 +642,6 @@ unsigned char * Unknown_683AC0(float val_norm, int type, unsigned char * remap)
 **	too), 607-609 / 627 (0x683AC0).
 **	Data: DefaultFontData 0xB8DBF8, FontNames 0xB8F2EC ("" first: the loop reads FontNames[style] from 0xB8F2F0),
 **	0x49C zero bytes at 0xB8F300 (the contribution's padding), the literals. BSS: 0xBE6098
-**	DefaultFont, 0xBE60B8 Palette, 0xBE63B8 FontData[5], 0xBE63CC Remaps[27], 0xBE6438 RemapSizes[27], 0xBE64A4
+**	DefaultFont, 0xBE60B8 RemapPalette, 0xBE63B8 FontData[5], 0xBE63CC Remaps[27], 0xBE6438 RemapSizes[27], 0xBE64A4
 **	Converter.
 */

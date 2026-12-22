@@ -98,13 +98,13 @@ static const char *ClassSelectSkillNames[9][2] = {	// NAME 2 builder: what it ho
 	{ "skill07", "skill07_fe_class00" }
 };
 
-struct ClassSelectTitleStruct {	// NAME 1: neutral (D10): the class select title and subtitle (0x5779D0)
-	const char *Title;		// +0x00 (0x82F3C0's name for the class)  // NAME 3 agree qwen+sonnet: what 0x5779D0 shows it in
-	const char *Subtitle;	// +0x04 ('Terran Warrior' ...)  // NAME 3 agree qwen+sonnet: what 0x5779D0 shows it in
-};
+// ClassTitles: per class [0] the title (0x82F3C0's name for the class) and [1] the subtitle ('Terran Warrior' ...),
+// both shown by 0x5779D0. A pointer array, not an array of a two-pointer struct: VC6 puts a struct-typed variable
+// in an 8-aligned .bss section, and the client's table is at 0xBE5B6C, right after ui_chat_panel.obj's slot
+// (until 2026-12-16 ClassSelectTitleStruct { Title; Subtitle; }).
 
 // 0xBE5B6C (the dynamic initialiser 0x5745B0 fills it: 0x82F3C0(0, 2, 1, 8, 7, 6, 3, 4, 5) in ClassSelectClasses's order)
-static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE5B6C
+static const char *ClassTitles[9][2] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE5B6C
 	{ Unknown_82F3C0(0), "Terran Warrior" },
 	{ Unknown_82F3C0(2), "Terran Explorer" },
 	{ Unknown_82F3C0(1), "Terran Tradesman" },
@@ -119,26 +119,30 @@ static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; wa
 static unsigned char Unknown_B7DC8C[9] = { 0, 0, 1, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x577B80 hides Scout, Seeker, Privateer (0x82F3C0's order)
 static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x575660's arrows skip the same three (ClassSelectClasses's order)
 
-#pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660	// device (D302): auto-inline, holds 0x575660
-// the backward step through a local (prev): `index--` reuses dec's flags (jns), the client tests (test / jge)
+// The arrows in Process_Input (0x575660) take one step each and call 0x5746C0 only to skip a hidden class.
+// VC6 inlines the first step and turns the tail calls in the helper into jumps back to the direction test.
 // @0x5746C0
-int Unknown_5746C0(int index, bool forward)  // NAME 1 [Unknown_5746C0, index, forward]: helper
+int Unknown_5746C0(int index, bool forward)  // NAME 1 neutral [index 2, forward 2]: next selectable class in the requested direction, original name unknown
 {
-	while (true) {
-		if (forward) {
-			index = (index + 1) % 9;
-			if (Unknown_B7DC98[index] == 0) return(index);
-		} else {
-			int prev = index - 1;
-			index = (prev < 0) ? 8 : prev;
-			if (Unknown_B7DC98[index] == 0) return(index);
+	if (forward) {
+		index = (index + 1) % 9;
+		if (Unknown_B7DC98[index]) {
+			return(Unknown_5746C0(index, forward));
 		}
+		return(index);
+	} else {
+		int prev = index - 1;	// NAME 2 builder: previous class before wrapping to the last
+		index = (prev < 0) ? 8 : prev;
+		if (Unknown_B7DC98[index]) {
+			return(Unknown_5746C0(index, forward));
+		}
+		return(index);
 	}
 }
-#pragma auto_inline(on)
-// The camera read through CharacterViewClass::Peek_Camera (an inline layer)
-inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }	// device (D302): inline-helper, holds 0x574710 (Queue_Speech called at the four sites loses it, DV1)
-// The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
+
+// The Buttons array is cleared as in ui_avsel.cpp, followed by loops over the other tables.
+// The four speech strings call _Grow out of line.
+
 // @0x574710
 ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
 	InterfaceMemberClass(view, layer.Peek_Scene()),
@@ -155,10 +159,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 
 {
 	InterfaceSortScopeClass sort(this);
+	memset(Buttons, 0, sizeof(Buttons));
 	int i;
-	for (i = 0; i < 14; i++) {
-		Buttons[i] = NULL;
-	}
 	for (i = 0; i < 8; i++) {
 		SkillGadgets[i] = NULL;
 	}
@@ -234,21 +236,23 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	CharacterView->Stop_Speech();
 
 	if (!TutorialManagerClass::TheTutorialManager->Is_Completed("ClassSelectionIntro")) {
-		Unknown_Dialog("1492_00_328se.mp3");
+		CharacterView->Queue_Speech("1492_00_328se.mp3");
 		TutorialManagerClass::TheTutorialManager->Set_Completed("ClassSelectionIntro");
 	}
 
-	bool back = LoginTask->Previous_Step == 4; if (!back && CurrentClassIndex == 0) {
-		Unknown_Dialog("1492_00_344se.mp3");
-		Unknown_Dialog("1492_00_345se.mp3");
-		Unknown_Dialog("1492_00_346se.mp3");
+	bool back = LoginTask->Previous_Step == 4;  // NAME 2 builder: the login task came from step 4
+	if (!back && CurrentClassIndex == 0) {
+		CharacterView->Queue_Speech("1492_00_344se.mp3");
+		CharacterView->Queue_Speech("1492_00_345se.mp3");
+		CharacterView->Queue_Speech("1492_00_346se.mp3");
 	}
 
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0);
+	// The same FlashingGadgetEvent as the destructor disconnects and BridgeInterface registers.
+	GadgetClass::Get_Signal_Map().Add((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
 
+	CharacterViewClass *cv = CharacterView;  // NAME 2 builder: the character view with the tooltip
+	cv->ToolTip->NoDelayScale = true;
 
-
-	CharacterViewClass *cv = CharacterView; cv->ToolTip->NoDelayScale = true;
 }
 
 // @0x575220
@@ -309,17 +313,13 @@ bool ClassSelectInterface::Process_Input(int key)
 			return(true);
 		case 3: {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			int next = CurrentClassIndex - 1;
-			if (next < 0) next = 8;
-			if (Unknown_B7DC98[next]) next = Unknown_5746C0(next, false);
-			CurrentClassIndex = next;
+			CurrentClassIndex = Unknown_5746C0(CurrentClassIndex, false);
 			Unknown_5779D0();
 			return(true);
 		}
 		case 4: {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			int next = (CurrentClassIndex + 1) % 9;
-			CurrentClassIndex = Unknown_B7DC98[next] ? Unknown_5746C0(next, true) : next;
+			CurrentClassIndex = Unknown_5746C0(CurrentClassIndex, true);
 			Unknown_5779D0();
 			return(true);
 		}
@@ -499,11 +499,11 @@ void ClassSelectInterface::Unknown_5761D0()
 {
 	FontSys *title = TheFontManager->Get_Style("title_fe_class00", CharacterView->Peek_Model());
 	if (title) {
-		title->Change_Text(ClassTitles[CurrentClassIndex].Title, 0);
+		title->Change_Text(ClassTitles[CurrentClassIndex][0], 0);
 	}
 	FontSys *subtitle = TheFontManager->Get_Style("subtitle_fe_class00", CharacterView->Peek_Model());
 	if (subtitle) {
-		subtitle->Change_Text(ClassTitles[CurrentClassIndex].Subtitle, 0);
+		subtitle->Change_Text(ClassTitles[CurrentClassIndex][1], 0);
 	}
 }
 
@@ -523,7 +523,7 @@ void ClassSelectInterface::Unknown_576270()
 		}
 	}
 }
-static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// device (D302): inline-helper, holds 0x576AC0 (N36 2026-12-06: written out at the site residue 19, with the reads gone too 67)  // NAME 1 neutral [c 1]: (D10)
+
 // 0xBDA908 (the description's "") is the pooled empty string literal
 // @0x576360
 void ClassSelectInterface::Update_Skill_Info()
@@ -547,7 +547,7 @@ void ClassSelectInterface::Update_Skill_Info()
 			if (!text.Is_Empty()) {
 				std::string name = (const char *)text;
 				Descriptions.push_back(name);
-				std::string key = name + " " + ClassTitles[CurrentClassIndex].Title;	// NAME 3 agree qwen+sonnet
+				std::string key = name + " " + ClassTitles[CurrentClassIndex][0];	// NAME 3 agree qwen+sonnet
 				if (INI.Find_Entry("SKILL_TOOL_TIPS", key.c_str()) != NULL) {
 					INI.Get_String(tip, "SKILL_TOOL_TIPS", key.c_str(), " ");
 				} else {
@@ -613,16 +613,15 @@ void ClassSelectInterface::Unknown_576A80()
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
-
-
 	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
-	Matrix3D tm(true);
-	RefCountPtr<RenderObjClass> model = Create_Peek(Planet_Of(this));	// NAME 2 builder: the render object it peeks
+	Matrix3D tm;  // NAME 2 builder: the planet bone transform
+	tm.Make_Identity();
+	RenderObjClass *planet = CharacterView->ViewRObjs[1];  // NAME 2 builder: the object with the planet bone
+	RefCountPtr<RenderObjClass> model = Create_Peek(planet);	// NAME 2 builder: the render object it peeks
 	int bone = model->Get_Bone_Index("planet");
 	Enable_Buttons(true); float angle;
 	if (PlanetTurnTimeLeft > 0.0f) {
 		Enable_Buttons(false);
-
 		PlanetTurnTimeLeft -= frame;
 		if (PlanetTurnTimeLeft < 0.0f) {
 			CurrentPlanetAngle = TargetPlanetAngle;
@@ -681,7 +680,8 @@ void ClassSelectInterface::Update_Planet_Rotation()
 	model->Control_Bone(bone, tm, false);
 	MoonAngle += frame * 0.33f;
 	for (int i = 0; i < 9; i++) {
-		Matrix3D moon(true);
+		Matrix3D moon;  // NAME 2 builder: the moon bone transform
+		moon.Make_Identity();
 		int moon_bone = model->Get_Bone_Index(Unknown_82F3C0(i));
 		moon.Rotate_Z(MoonAngle);
 		model->Capture_Bone(moon_bone);

@@ -2,6 +2,8 @@
 #include "delta.h"
 #include <queue>
 
+int DeltaTypeCounter;	// 0xBE3B44 (delta.h)  // NAME 2 builder: the counter the Delta classes' type numbers come from
+
 // PLACEMENT: provisional (D137): no vtable, caller or string names it; a client string or a caller would place it.
 class DeltaQueueVisitorClass : public DeltaVisitorClass	// NAME 3 agree qwen+sonnet: neutral, what it does (D10)
 {
@@ -46,4 +48,10 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)  // NAME 3 agree q
 **	  its extra inline layer is what leaves two of push_back's three _Construct calls out of line (0x4A6040).
 **	* DeltaVisitorClass::Visit_Children 0x4B0860 (delta.h declares it), between the walk and the queue's instance.
 **	* deque<DeltaItem *>::_Buyback 0x4B08D0, the queue's instance.
+**
+**	DeltaTypeCounter (0xBE3B44, delta.h), the counter the Delta classes' per-class globals are numbered from, is
+**	this object's: the client's .bss has policy.obj's _PermStringInit at 0xBE3B40 (its initialiser 0x4AE3B0 opens
+**	policy's code), this object's at 0xBE3B48 (0x4B0630 opens this code) and kv_encoder.obj's at 0xBE3B4C. By
+**	the link's slot rule policy.obj holding both variables would take 0xC bytes, so 0xBE3B44 is here: the
+**	counter first, then _PermStringInit, 5 bytes in an 8-byte slot (until 2026-12-16 it was defined in policy.cpp).
 */

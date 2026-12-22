@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Renegade(tm)
 **	Copyright 2025 Electronic Arts Inc.
-**
+**	Modified for the Earth & Beyond client reconstruction: each change is recorded at the end of this file.
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
 **	the Free Software Foundation, either version 3 of the License, or
@@ -64,7 +64,7 @@ ProjectorClass::ProjectorClass(void) :
 	Transform(1),
 	Projection(1),
 	LocalBoundingVolume(Vector3(0,0,0),Vector3(1,1,1)),
-	WorldBoundingVolume(Vector3(0,0,0),Vector3(1,1,1),Matrix3(1))
+	WorldBoundingVolume(Vector3(0,0,0),Vector3(1,1,1),Matrix3x3(1))
 {
 	Mapper=NEW_REF(MatrixMapperClass,(0));
 }
@@ -229,7 +229,12 @@ void ProjectorClass::Update_WS_Bounding_Volume(void)
 	/*
 	** Recompute our world-space bounding volume
 	*/
-	OBBoxClass localbox(LocalBoundingVolume.Center,LocalBoundingVolume.Extent,Matrix3(1));
+	OBBoxClass localbox(LocalBoundingVolume.Center,LocalBoundingVolume.Extent,Matrix3x3(1));
 	OBBoxClass::Transform(Transform,localbox,&WorldBoundingVolume);	
 }
 
+
+// Earth & Beyond client (reconstruction): changes to Renegade's projector.cpp
+// EnB: class Matrix3 is Matrix3x3 throughout (Zero Hour's WWMath name, the same "06/26/02 KM Matrix name
+//       change" as Matrix4x4): with the Matrix3x3 scope, matrix3.obj's ten class statics (Identity,
+//       RotateX90 ... RotateZ270) take the client's .bss order (0xBF94B0-0xBF9618)

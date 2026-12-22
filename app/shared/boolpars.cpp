@@ -287,45 +287,32 @@ BoolParserClass::~BoolParserClass()
 
 
 
-
-
-static inline void Skip_White(const char **p) { SKIP_WHITE(p); }	// device (D302): inline-helper, holds 0x49A430 (with Is_End: written out, residue 73; one of them 0.58-0.74, W4a)	// NAME 2 builder [p 2]: skips blanks (SKIP_WHITE)
-static inline bool Is_End(const char *p) { return *p == '\n' || *p == '\0'; }	// device (D302): inline-helper, holds 0x49A430	// NAME 2 builder [p 2]: the end of the text (a newline or the terminator)
-
 void BoolParserClass::Set_Callbacks(BoolEvaluatorMap *callbacks)
 {
 	EvaluatorCallbacks = callbacks;
 }
 
-static char *Duplicate_String(const char *text)	// NAME 3 agree qwen+sonnet; was Duplicate_Text: describes what it does (not in the client: inlined into Parse)
-{
-	char *p = new char[strlen(text) + 1];
-	G_ASSERT((p != NULL));
-	if (p != NULL) {
-		strcpy(p, text);
-	}
-	return p;
-}
-inline BoolNodeClass *BoolParserClass::Parse_And_Unrolled(const char **p) { BoolNodeClass *left = Parse_Factor(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "&&", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_Factor(p); if (right == NULL) { return NULL; } return Parse_And_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_AND, left, right)); }	// device (D302): inline-layer, holds 0x49A430  // NAME 2 builder [p 1, left 2, right 2]
-inline BoolNodeClass *BoolParserClass::Parse_Or_Unrolled(const char **p) { BoolNodeClass *left = Parse_And_Unrolled(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "||", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_And(p); if (right == NULL) { return NULL; } return Parse_Or_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_OR, left, right)); }	// device (D302): inline-layer, holds 0x49A430  // NAME 2 builder [p 1, left 2, right 2]
-// 0x49A430 (through Parse_Or_Unrolled: the client calls the second Parse_And 0x49A900 out of line; notes at the end)
+
+// 0x49A430
 BoolExpressionClass *BoolParserClass::Parse(const char *text)
 {
 	if (text == NULL) {
 		return NULL;
 	}
-	char *p = Duplicate_String(text);
+	char *p = new char[strlen(text) + 1];	// NAME 5 assert: (p != NULL)
+	G_ASSERT((p != NULL));
 	if (p == NULL) {
 		return NULL;
 	}
-	const char *cursor = p;
-	BoolNodeClass *root = Parse_Or_Unrolled(&cursor);
+	strcpy(p, text);
+	const char *cursor = p;	// NAME 2 builder
+	BoolNodeClass *root = Parse_Expression(&cursor);	// NAME 2 builder
 	if (root == NULL) {
 		delete [] p;
 		return NULL;
 	}
-	Skip_White(&cursor);
-	if (!Is_End(cursor)) {
+	SKIP_WHITE(&cursor);
+	if (*cursor != '\n' && *cursor != '\0') {
 		return NULL;
 	}
 	delete [] p;
@@ -333,54 +320,67 @@ BoolExpressionClass *BoolParserClass::Parse(const char *text)
 	return new BoolExpressionClass(root);
 }
 
-
 BoolNodeClass *BoolParserClass::Parse_Expression(const char **p)
 {
-	BoolNodeClass *left = Parse_And(p);
-	if (left == NULL) {
+	BoolNodeClass *left = Parse_And(p);	// NAME 2 builder
+	const bool has_left = left != NULL;	// NAME 2 builder
+	if (!has_left) {
 		return NULL;
+	} else {
+		return Parse_Or_Rest(p, left);
 	}
-	return Parse_Or_Rest(p, left);
 }
-
 
 BoolNodeClass *BoolParserClass::Parse_Or_Rest(const char **p, BoolNodeClass *left)
 {
 	SKIP_WHITE(p);
-	if (strncmp(*p, "||", 2) != 0) {
+	const int operator_length = 2;	// NAME 2 builder
+	const bool is_or = strncmp(*p, "||", operator_length) == 0;	// NAME 2 builder
+	if (!is_or) {
 		return left;
+	} else {
+		*p += operator_length;
+		BoolNodeClass *right = Parse_And(p);	// NAME 2 builder
+		const bool has_right = right != NULL;	// NAME 2 builder
+		if (!has_right) {
+			return NULL;
+		} else {
+			BoolNodeClass *node = Create_Logic_Node(BooleanOperatorClass::OP_OR, left, right);	// NAME 2 builder
+			return Parse_Or_Rest(p, node);
+		}
 	}
-	*p += 2;
-	BoolNodeClass *right = Parse_And(p);
-	if (right == NULL) {
-		return NULL;
-	}
-	return Parse_Or_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_OR, left, right));
 }
 
 
 BoolNodeClass *BoolParserClass::Parse_And(const char **p)
 {
-	BoolNodeClass *left = Parse_Factor(p);
-	if (left == NULL) {
+	BoolNodeClass *left = Parse_Factor(p);	// NAME 2 builder
+	const bool has_left = left != NULL;	// NAME 2 builder
+	if (!has_left) {
 		return NULL;
+	} else {
+		return Parse_And_Rest(p, left);
 	}
-	return Parse_And_Rest(p, left);
 }
-
 
 BoolNodeClass *BoolParserClass::Parse_And_Rest(const char **p, BoolNodeClass *left)
 {
 	SKIP_WHITE(p);
-	if (strncmp(*p, "&&", 2) != 0) {
+	const int operator_length = 2;	// NAME 2 builder
+	const bool is_and = strncmp(*p, "&&", operator_length) == 0;	// NAME 2 builder
+	if (!is_and) {
 		return left;
+	} else {
+		*p += operator_length;
+		BoolNodeClass *right = Parse_Factor(p);	// NAME 2 builder
+		const bool has_right = right != NULL;	// NAME 2 builder
+		if (!has_right) {
+			return NULL;
+		} else {
+			BoolNodeClass *node = Create_Logic_Node(BooleanOperatorClass::OP_AND, left, right);	// NAME 2 builder
+			return Parse_And_Rest(p, node);
+		}
 	}
-	*p += 2;
-	BoolNodeClass *right = Parse_Factor(p);
-	if (right == NULL) {
-		return NULL;
-	}
-	return Parse_And_Rest(p, Create_Logic_Node(BooleanOperatorClass::OP_AND, left, right));
 }
 
 
@@ -647,15 +647,15 @@ BoolEvaluatorClass *BoolParserClass::Find_Evaluator(char *name)
 **	(a member object at +4 of the logic node, its own vtable 0xAEA958); the parser's constructor
 **	0x49A390, destructors 0x49A3C0 / 0x49A3F0, Set_Callbacks 0x49A410, Parse 0x49A430 (line 303), the
 **	recursive descent 0x49A650-0x49AF10 (lines 492 / 578), the node factories 0x49B170 / 0x49B3C0 /
-**	0x49B590 and Get_Callback 0x49B5E0 (line 630; the name lower-cased, then looked up in
+**	0x49B590 and Find_Evaluator 0x49B5E0 (line 630, the name lower-cased, then looked up in
 **	EvaluatorCallbacks, an SGI hash_map keyed by std::string, libs/sgistl, D87). Nothing in the client
-**	calls the parser (no caller of the constructor, Parse or Evaluate). The '_Rest' functions are tail
-**	recursive (VC6 turns them into loops and inlines them one level into Parse_And / Parse_Expression, as the
-**	client shows); whitespace is skipped by a macro (every copy inlined). Duplicate_String is not in the
-**	client: it is what keeps the parse's inline budget near the client's. Parse 0x49A430 reaches the
-**	descent through Parse_Or_Unrolled / Parse_And_Unrolled (Parse_Expression / Parse_And with one level of
-**	their '_Rest' spelled out, as VC6 inlines it) and the Skip_White / Is_End helpers: with them the
-**	second Parse_And goes out of line as in the client (0x49A900) while the first Parse_And_Rest
-**	level stays inline (inline-budget devices, not the client's names; run 2026-11-28 night, W4a).
-**	every function in boolpars.cpp is byte-exact (Parse_Param_List 0x49AE30 breaks out of while (true) to return count).
+**	calls the parser (no caller of the constructor, Parse or Evaluate).
+**
+**	Parse copies the input after the allocation check at line 303. Its call to Parse_Expression
+**	inlines the first Parse_And and one level of each tail-recursive '_Rest'. The next Parse_And
+**	stays a call at 0x49A54F. Both operators use the same two-byte length for strncmp and the
+**	cursor advance. The client tests each operand before combining the nodes at 0x49A4FE and
+**	0x49A55E. A null root frees the copy at 0x49A577. For unexpected trailing text the branch
+**	at 0x49A5A6 skips deletion. Parse_Param_List at 0x49AE30 breaks out of its
+**	loop to return the count.
 */

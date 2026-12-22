@@ -22,7 +22,7 @@ void ClientItemPropertyBuilderClass::Build(UIItemExaminationPropertyRouterBaseCl
 	Build_Flag_Properties(router);
 }
 
-static inline int Get_Item_Subcategory(const ItemTemplateClass *item) { return(item->Subcategory); }	// device (D302): inline-helper, holds 0x521C10 (Item->Subcategory at its site loses it)  // NAME 2 builder [item 1 neutral]; was Unknown_Item_Unknown08: neutral (D10)
+
 // 0x521C10
 void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
@@ -30,7 +30,8 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 	std::string name = Item->Name;
 	std::string maker2 = Item->Manufacturer;
 	router.Route(ClientItemPropertyNameClass::Create(name));
-	router.Route(ClientItemPropertyCategoryClass::Create(Get_Item_Subcategory(Item)));
+	int category = Item->Subcategory;	// NAME 2 builder: the category property takes Subcategory at +0x08
+	router.Route(ClientItemPropertyCategoryClass::Create(category));
 	router.Route(ClientItemPropertyIconClass::Create(Create_Get(Item->Get_Icon_Texture())));
 	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert [template_info, value 1]: the FAIL_IF '!template_info' (l.818)
 	if (template_info->Get_Int(ITEM_INFO_DAMAGE_TYPE, &value)) {
@@ -78,37 +79,36 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 	}
 }
 
-
-// 0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientItemPropertyClass> local at the Mode Route (the client re-reads it from its slot); each level compare sits inside its Has_Field block (the client jumps past it when the field is absent)
+// 0x522860: each level comparison is inside its Has_Field test. The Mode separator still calls char_traits::assign at 0x526757.
 void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	Data->Unknown_688830()->Get_Quality(Slot);
 	const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert: the FAIL_IF '!template_info' (l.155)  // NAME 1 [info, count, i, ok, base, actual, level and the cases' locals]: neutral
-	Data.Peek();	// device (D302): dead-read x7, holds 0x522860 0x4D2270
-	Data.Peek();
-	Data.Peek();
-	Data.Peek();
-	Data.Peek();
-	Data.Peek();
-	Data.Peek();
-	(void)(Slot + 100);	// device (D302): dead-sum x18, holds 0x522860 0x4D2270
-	(void)(Slot + 101);
-	(void)(Slot + 102);
-	(void)(Slot + 103);
-	(void)(Slot + 104);
-	(void)(Slot + 105);
-	(void)(Slot + 106);
-	(void)(Slot + 107);
-	(void)(Slot + 108);
-	(void)(Slot + 109);
-	(void)(Slot + 110);
-	(void)(Slot + 111);
-	(void)(Slot + 112);
-	(void)(Slot + 113);
-	(void)(Slot + 114);
-	(void)(Slot + 115);
-	(void)(Slot + 116);
-	(void)(Slot + 117);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -173,13 +173,13 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			G_ASSERT(ok);
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeStringClass::Create(10, "Ammo", "", "Ammunition required for this weapon", 0, ammo);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeStringClass::Create(10, "Ammo", "", "Ammunition required for this weapon", 0, ammo));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
 		case ITEM_INFO_AUTO_FIRE:
 			if (Data->InvType == 2) {
-				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyOptionAutoFireClass::Create(SpaceClient, Data, Slot);
+				RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyOptionAutoFireClass::Create(SpaceClient, Data, Slot));  // NAME 2 builder: Route argument
 				router.Route(property);
 			}
 			break;
@@ -187,7 +187,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			int profession = 0;
 			template_info->Get_Int(ITEM_INFO_PROFESSION_RESTRICTIONS, &profession);
 			if (profession != 0) {
-				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialProfessionRequirementClass::Create(SpaceClient, profession);
+				RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialProfessionRequirementClass::Create(SpaceClient, profession));  // NAME 2 builder: Route argument
 				router.Route(property);
 			}
 			break;
@@ -208,7 +208,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(combat_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 0, combat_level_required);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 0, combat_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -220,7 +220,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_DAMAGE)) {
+			if (info->Has_Field(ITEM_INFO_DAMAGE) != false) {
 				ok = info->Get_Int(ITEM_INFO_DAMAGE, &actual);
 
 				G_ASSERT(ok);
@@ -230,7 +230,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeIntegerClass::Create(5, "Damage", "units", "Base damage inflicted by weapon", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeIntegerClass::Create(5, "Damage", "units", "Base damage inflicted by weapon", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -239,15 +239,15 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Int(ITEM_INFO_EFFECT_RANGE, &base);
 			int level = 1;
 			int actual = base;
-			if (info->Has_Field(ITEM_INFO_EFFECT_RANGE)) {
+			if (info->Has_Field(ITEM_INFO_EFFECT_RANGE) != false) {
 				info->Get_Int(ITEM_INFO_EFFECT_RANGE, &actual);
-				level = (actual < base) ? 0 : 2;
-
-
-
-
+				if (actual < base) {
+					level = 0;
+				} else {
+					level = 2;
+				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeDistanceClass::Create(10, "Effect Range", "Range of effect.", 1, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeDistanceClass::Create(10, "Effect Range", "Range of effect.", 1, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -256,15 +256,15 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Int(ITEM_INFO_EFFECT_RADIUS, &base);
 			int level = 1;
 			int actual = base;
-			if (info->Has_Field(ITEM_INFO_EFFECT_RADIUS)) {
+			if (info->Has_Field(ITEM_INFO_EFFECT_RADIUS) != false) {
 				info->Get_Int(ITEM_INFO_EFFECT_RADIUS, &actual);
-				level = (actual < base) ? 0 : 2;
-
-
-
-
+				if (actual < base) {
+					level = 0;
+				} else {
+					level = 2;
+				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeDistanceClass::Create(10, "Effect Radius", "Radius of effect.", 1, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeDistanceClass::Create(10, "Effect Radius", "Radius of effect.", 1, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -288,7 +288,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int level = 1;
 			float actual = base;
-			if (info->Has_Field(ITEM_INFO_ENERGY_USE)) {
+			if (info->Has_Field(ITEM_INFO_ENERGY_USE) != false) {
 				ok = info->Get_Float(ITEM_INFO_ENERGY_USE, &actual);
 
 				G_ASSERT(ok);
@@ -298,7 +298,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Energy Use", "units", "Energy required to activate item", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Energy Use", "units", "Energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -311,7 +311,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			float actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_ENERGY_DRAIN)) {
+			if (info->Has_Field(ITEM_INFO_ENERGY_DRAIN) != false) {
 				ok = info->Get_Float(ITEM_INFO_ENERGY_DRAIN, &actual);
 
 				G_ASSERT(ok);
@@ -321,7 +321,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Energy Drain", "units/sec", "Energy required to activate item", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Energy Drain", "units/sec", "Energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -329,7 +329,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			std::string skill;
 			int tech_level = Item->TechLevel;	// NAME 2 builder: the field it reads; was unknown
 			template_info->Get_String(ITEM_INFO_EQUIP_SKILL, skill);
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, tech_level, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_EQUIP);	// NAME 2 builder
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, tech_level, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_EQUIP));	// NAME 2 builder
 			router.Route(property);
 			break;
 		}
@@ -344,7 +344,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(explore_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 1, explore_level_required);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 1, explore_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -360,7 +360,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(total_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 3, total_level_required);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 3, total_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -372,7 +372,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_MANEUVERABILITY)) {
+			if (info->Has_Field(ITEM_INFO_MANEUVERABILITY) != false) {
 				ok = info->Get_Int(ITEM_INFO_MANEUVERABILITY, &actual);
 
 				G_ASSERT(ok);
@@ -382,7 +382,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Maneuverability", "units", "Ability to defeat anti-missile systems", 0, (float)base, (float)actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Maneuverability", "units", "Ability to defeat anti-missile systems", 0, (float)base, (float)actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -395,7 +395,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_MAX_POWER)) {
+			if (info->Has_Field(ITEM_INFO_MAX_POWER) != false) {
 				ok = info->Get_Int(ITEM_INFO_MAX_POWER, &actual);
 
 				G_ASSERT(ok);
@@ -405,17 +405,17 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Max Power", "units", "Maximum amount of power this reactor can hold", 0, (float)base, (float)actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Max Power", "units", "Maximum amount of power this reactor can hold", 0, (float)base, (float)actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
 		case ITEM_INFO_RACE_RESTRICTIONS: {
-			int race_restrictions = 0;	// NAME 2 builder; was unknown
-			int race = 0;
+			int race_restrictions = 0, race = 0;  // NAME 2 builder [race_restrictions, race]: the two race fields below
 			template_info->Get_Int(ITEM_INFO_RACE_RESTRICTIONS, &race_restrictions);
 			template_info->Get_Int(ITEM_INFO_RACE, &race);
-			if (race != 0 || race_restrictions != 0) {
-				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialRaceRequirementClass::Create(SpaceClient, race_restrictions, race);  // NAME 2 builder
+			const std::pair<int, int> requirement = std::make_pair(race_restrictions, race);  // NAME 2 builder: the two inputs to the race requirement
+			if (requirement.second != 0 || requirement.first != 0) {
+				RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialRaceRequirementClass::Create(SpaceClient, requirement.first, requirement.second));  // NAME 2 builder
 				router.Route(property);
 			}
 			break;
@@ -425,15 +425,15 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Int(ITEM_INFO_RANGE, &base);
 			int level = 1;
 			int actual = base;
-			if (info->Has_Field(ITEM_INFO_RANGE)) {
+			if (info->Has_Field(ITEM_INFO_RANGE) != false) {
 				info->Get_Int(ITEM_INFO_RANGE, &actual);
-				level = (actual < base) ? 0 : 2;
-
-
-
-
+				if (actual < base) {
+					level = 0;
+				} else {
+					level = 2;
+				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeDistanceClass::Create(6, "Range", "The maximum targeting range of the item.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeDistanceClass::Create(6, "Range", "The maximum targeting range of the item.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -442,15 +442,15 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Float(ITEM_INFO_RECHARGE, &base);
 			int level = 1;
 			float actual = base;
-			if (info->Has_Field(ITEM_INFO_RECHARGE)) {
+			if (info->Has_Field(ITEM_INFO_RECHARGE) != false) {
 				info->Get_Float(ITEM_INFO_RECHARGE, &actual);
-				level = (actual < base) ? 0 : 2;
-
-
-
-
+				if (actual < base) {
+					level = 0;
+				} else {
+					level = 2;
+				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Recharge", "units/sec", "The amount of energy regenerated per second.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Recharge", "units/sec", "The amount of energy regenerated per second.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -459,15 +459,15 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Float(ITEM_INFO_RELOAD_TIME, &base);
 			float actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_RELOAD_TIME)) {
+			if (info->Has_Field(ITEM_INFO_RELOAD_TIME) != false) {
 				info->Get_Float(ITEM_INFO_RELOAD_TIME, &actual);
-				level = (actual < base) ? 0 : 2;
-
-
-
-
+				if (actual < base) {
+					level = 0;
+				} else {
+					level = 2;
+				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeSecondsClass::Create(6, "Reload Time", "The number of seconds that must elapse between activations.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeSecondsClass::Create(6, "Reload Time", "The number of seconds that must elapse between activations.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -476,15 +476,15 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Int(ITEM_INFO_ROUNDS_FIRED, &base);
 			int level = 1;
 			int actual = base;
-			if (info->Has_Field(ITEM_INFO_ROUNDS_FIRED)) {
+			if (info->Has_Field(ITEM_INFO_ROUNDS_FIRED) != false) {
 				info->Get_Int(ITEM_INFO_ROUNDS_FIRED, &actual);
-				level = (actual < base) ? 0 : 2;
-
-
-
-
+				if (actual < base) {
+					level = 0;
+				} else {
+					level = 2;
+				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeIntegerClass::Create(6, "Rounds Fired", "rounds", "The number of rounds fired per burst.", 1, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeIntegerClass::Create(6, "Rounds Fired", "rounds", "The number of rounds fired per burst.", 1, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -521,7 +521,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			float actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_SHIELD_USE)) {
+			if (info->Has_Field(ITEM_INFO_SHIELD_USE) != false) {
 				ok = info->Get_Float(ITEM_INFO_SHIELD_USE, &actual);
 
 				G_ASSERT(ok);
@@ -531,7 +531,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Shield Use", "units", "Shield energy required to activate item", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Shield Use", "units", "Shield energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -544,7 +544,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int level = 1;
 			int actual = base;
-			if (info->Has_Field(ITEM_INFO_CAPACITY)) {
+			if (info->Has_Field(ITEM_INFO_CAPACITY) != false) {
 				ok = info->Get_Int(ITEM_INFO_CAPACITY, &actual);
 
 				G_ASSERT(ok);
@@ -554,7 +554,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeIntegerClass::Create(6, "Capacity", "units", "Maximum amount of damage this shield can absorb when fully charged.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeIntegerClass::Create(6, "Capacity", "units", "Maximum amount of damage this shield can absorb when fully charged.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -567,7 +567,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			float actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_SHIELD_DRAIN)) {
+			if (info->Has_Field(ITEM_INFO_SHIELD_DRAIN) != false) {
 				ok = info->Get_Float(ITEM_INFO_SHIELD_DRAIN, &actual);
 
 				G_ASSERT(ok);
@@ -577,7 +577,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Shield Drain", "units/sec", "Shield energy required to activate item", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Shield Drain", "units/sec", "Shield energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -586,15 +586,15 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Float(ITEM_INFO_SHIELD_RECHARGE, &base);
 			int level = 1;
 			float actual = base;
-			if (info->Has_Field(ITEM_INFO_SHIELD_RECHARGE)) {
+			if (info->Has_Field(ITEM_INFO_SHIELD_RECHARGE) != false) {
 				info->Get_Float(ITEM_INFO_SHIELD_RECHARGE, &actual);
-				level = (actual < base) ? 0 : 2;
-
-
-
-
+				if (actual < base) {
+					level = 0;
+				} else {
+					level = 2;
+				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Recharge", "units/sec", "The amount of shield energy regenerated per second.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Recharge", "units/sec", "The amount of shield energy regenerated per second.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -603,7 +603,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			int unknown = 1;
 			template_info->Get_String(ITEM_INFO_ACTIVATE_SKILL, skill);
 			template_info->Get_Int(ITEM_INFO_ACTIVATE_SKILL_LEVEL, &unknown);
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, unknown, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_ACTIVATE);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, unknown, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_ACTIVATE));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -628,7 +628,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_SIGNATURE)) {
+			if (info->Has_Field(ITEM_INFO_SIGNATURE) != false) {
 				ok = info->Get_Int(ITEM_INFO_SIGNATURE, &actual);
 
 				G_ASSERT(ok);
@@ -638,7 +638,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeDistanceClass::Create(6, "Signature", "Specifies an increased distance that an NPC will notice the player when engine is equipped.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeDistanceClass::Create(6, "Signature", "Specifies an increased distance that an NPC will notice the player when engine is equipped.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -655,7 +655,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_THRUST)) {
+			if (info->Has_Field(ITEM_INFO_THRUST) != false) {
 				ok = info->Get_Int(ITEM_INFO_THRUST, &actual);
 
 				G_ASSERT(ok);
@@ -665,7 +665,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeIntegerClass::Create(6, "Thrust", "units", "Higher thrust values will increase the ship's maximum speed.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeIntegerClass::Create(6, "Thrust", "units", "Higher thrust values will increase the ship's maximum speed.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -678,7 +678,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(trade_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 2, trade_level_required);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 2, trade_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -690,7 +690,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_WARP)) {
+			if (info->Has_Field(ITEM_INFO_WARP) != false) {
 				ok = info->Get_Int(ITEM_INFO_WARP, &actual);
 
 				G_ASSERT(ok);
@@ -700,7 +700,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeIntegerClass::Create(6, "Warp", "", "Shows how fast the ship will travel while warping with this engine equipped.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeIntegerClass::Create(6, "Warp", "", "Shows how fast the ship will travel while warping with this engine equipped.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -713,7 +713,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int level = 1;
 			float actual = base;
-			if (info->Has_Field(ITEM_INFO_WARP_DRAIN)) {
+			if (info->Has_Field(ITEM_INFO_WARP_DRAIN) != false) {
 				ok = info->Get_Float(ITEM_INFO_WARP_DRAIN, &actual);
 
 				G_ASSERT(ok);
@@ -723,7 +723,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(6, "Warp Drain", "units/sec", "How fast engine will drain reactor when in free warp (warping with no target.)", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Warp Drain", "units/sec", "How fast engine will drain reactor when in free warp (warping with no target.)", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -742,7 +742,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 				if (mode_flags & MODE_DISMANTLE_BF) modes.push_back("Dismantle");
 				if (mode_flags & MODE_REFINING_BF) modes.push_back("Refining");
 				std::string text = String_Join(modes, ", ");
-				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeStringClass::Create(6, "Mode", "", "Which activities this Override item benefits", 0, text);
+				RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeStringClass::Create(6, "Mode", "", "Which activities this Override item benefits", 0, text));  // NAME 2 builder: Route argument
 				RefCountPtr<const ClientItemPropertyClass> route = property; router.Route(route);
 			}
 			break;
@@ -767,7 +767,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			float actual = base;
 			int level = 1;
-			if (info->Has_Field(ITEM_INFO_BUILD_VALUE)) {
+			if (info->Has_Field(ITEM_INFO_BUILD_VALUE) != false) {
 				ok = info->Get_Float(ITEM_INFO_BUILD_VALUE, &actual);
 
 				G_ASSERT(ok);
@@ -777,7 +777,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeFloatClass::Create(7, "Build Value", "levels", "Improvement in Build/Refine ability when used.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(7, "Build Value", "levels", "Improvement in Build/Refine ability when used.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -790,7 +790,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(ok);
 			int level = 1;
 			float actual = base;
-			if (info->Has_Field(ITEM_INFO_CRITICAL)) {
+			if (info->Has_Field(ITEM_INFO_CRITICAL) != false) {
 				ok = info->Get_Float(ITEM_INFO_CRITICAL, &actual);
 
 				G_ASSERT(ok);
@@ -800,7 +800,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributePercentClass::Create(8, "Critical", "Improvement in chances for a Critical Success when used.", 0, base, actual, level);
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributePercentClass::Create(8, "Critical", "Improvement in chances for a Critical Success when used.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -832,9 +832,11 @@ void ClientItemPropertyBuilderClass::Build_Effect_Properties(UIItemExaminationPr
 
 void ClientItemPropertyBuilderClass::Unknown_528460(UIItemExaminationPropertyRouterBaseClass &router, const ItemEffectDescriptionClass &effects)
 {
-	unsigned int count = effects.Get_Effects().size();	// device (D302): dead-read, holds 0x527F40 0x529350 (0x527F40 calls the RefCountPtr copies and both strings' _Tidy out of line)  // NAME 1 [count]: neutral
-	for (std::vector<ItemEffectClass>::const_iterator it = effects.Get_Effects().begin(); it != effects.Get_Effects().end(); ++it) {	// NAME 1 [it, special]: neutral
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialEffectClass::Create(*it);
+	// 0x528460 and both loops in 0x527F40 move the base pointer forward by 0x58 and reload the end.
+	// VC6's reverse iterator postfix decrement keeps the conversions at 0x52803A and 0x528142 out of line.
+	const std::vector<ItemEffectClass> &items = effects.Get_Effects();  // NAME 2 builder: the effects being routed
+	for (std::vector<ItemEffectClass>::const_reverse_iterator it = items.rend(); it != items.rbegin(); it--) {  // NAME 2 builder [it]: base points to the current effect
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialEffectClass::Create(*it.base());  // NAME 2 builder: special property for this effect
 		router.Route(special);
 	}
 }
@@ -892,7 +894,8 @@ void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationProp
 **	(the client's unwind table 0xAABB20-0xAAC133: 32 funclets jmp 0x529130, 32 jmp 0x529040; the Creates' results
 **	convert into it through 0x529290 / 0x5292F0 / 0x529320, and each Route temporary from it through 0x5292C0), so
 **	Route takes another instantiation: const RefCountPtr<const ClientItemPropertyClass> & (router.h). With that type
-**	the dead reads give the client's level-1 cut and case 26's nested assigns together; without it they cannot.
+**	the earlier version used dead reads for the inlining of the nested assigns. The live race requirement pair,
+**	direct property constructors and explicit level branches now preserve those calls together.
 **	0x528460's effect local is the same type (0x527F40 calls 0x5292C0 / 0x529040 / 0x529130 too): with it the object
 **	emits the client's RefCountPtr copies again (0x529160 / 0x529190 / 0x5291C0 credited).
 **	CB, run 2026-11-20-night: 0x5285A0's and 0x521C10's property locals are the same RefCountPtr<ClientItemPropertyClass>

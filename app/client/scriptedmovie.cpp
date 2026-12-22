@@ -20,7 +20,7 @@
 #include "..\shared\enbassetmgr.h"
 #include "meshsnd.h"	// MeshSoundClass (meshsnd.cpp): the sounds on +0xF0
 #include "..\shared\auth_product.h"
-
+#include "ui_mesh_flags.h"
 // (enbassetmgr.h declares the global as the asserts name it: AssetManager, 0x802D30)
 
 // the screen fade and the letterbox (unknown_screenfade.cpp, 0x7FF010-0x7FFC4F, before scriptedmovieline.cpp's object)
@@ -150,7 +150,7 @@ static const float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 
 
 #include "ww3d.h"	// 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
-#include "textureloader.h"	// 0xC01290 is TextureLoader::_UnknownInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
+#include "textureloader.h"	// 0xC01290 is TextureLoader::_TextureInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
 
 // (sclient.h names SpaceClientClass's +0x1338 as the asserts do: EnvironmentMapManager, the constructor's l.231)
 
@@ -238,7 +238,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 		DecalMaterialManager->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
-	TextureLoader::_UnknownInvalidationTime = 300000;
+	TextureLoader::_TextureInvalidationTime = 300000;
 	Unknown_8099B0(filename);
 	if (Unknown16C != 0) {
 		Set_Fade_Color(0.0f, 0.0f, 0.0f, 0.0f);
@@ -278,7 +278,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 
 
 
-// D302 device: the dead BoneClientObjectList.size() read after its clear() is not the client's: they send clear()'s copy 0x80AF50 out of line as in the client; the bone loop reuses the lights loop's i (the assert 0xBA250C)
+// The bone loop reuses the lights loop's i (assert 0xBA250C). The camera loop tests its iterator at 0x800C3F and 0x800C77.
 // 0x8008B0: the objects, lights, lines, sounds, bones' objects and cameras freed; SpaceClientClass's managers kept
 ScriptedMovieViewClass::~ScriptedMovieViewClass()
 {
@@ -349,17 +349,17 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 		G_ASSERT(BoneClientObjectList[i].RenderObject);
 		BoneClientObjectList[i].RenderObject->Release_Ref();
 	}
-	BoneClientObjectList.clear(); BoneClientObjectList.size();	// device (D302): dead-read, holds 0x8008B0 0x80AE80 0x80AF50
-	for (std::vector<ScriptedMovieCameraStruct>::iterator itor4 = CameraList.begin(); itor4 != CameraList.end(); itor4++) {
+	BoneClientObjectList.clear();
+	std::vector<ScriptedMovieCameraStruct>::iterator itor4 = CameraList.begin();	// NAME 2 builder: camera iterator tested at 0x800C3F and 0x800C77
+	if (itor4 != CameraList.end()) {
+		do {
 
-
-
-		G_ASSERT((*itor4).RenderObject);
-		(*itor4).RenderObject->Release_Ref();
+			G_ASSERT((*itor4).RenderObject);
+			(*itor4).RenderObject->Release_Ref();
+		} while (++itor4 != CameraList.end());
 	}
 	CameraList.clear();
 	Effects.clear();
-
 
 
 
@@ -381,7 +381,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 	}
 	Unknown_802D30();
 	WW3D::Set_Thumbnail_Enabled(true);
-	TextureLoader::_UnknownInvalidationTime = 0;
+	TextureLoader::_TextureInvalidationTime = 0;
 	SoundLibrary::_PlayUndefined = false;
 }
 
@@ -701,9 +701,9 @@ void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	G_ASSERT(ScriptedCamera);
 	G_ASSERT(OrbitalManager);
-	float v = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);
-	float h = tan(ScriptedCamera->Get_Horizontal_FOV() * 0.5f);
-	float scale = 1.0f / WWMath::Sqrt(h * h + v * v + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();
+	float half_width = tan(ScriptedCamera->Get_Horizontal_FOV() * 0.5f);	// NAME 2 builder: the view plane's half width at distance 1
+	float half_height = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);	// NAME 2 builder: its half height
+	float scale = 1.0f / WWMath::Sqrt(half_height * half_height + half_width * half_width + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();	// NAME 2 builder: 1 / the corner ray's length
 	float far_value = OrbitalManager->Unknown54; *zfar = far_value;
 }
 
@@ -1425,9 +1425,9 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 
 
 
-// 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): Create_Object's mesh loads overbright
 
-// D302 device: the three dead Objects.size() reads below are not the client's; they spend the inline budget so push_back's first _Ucopy stays out of line as in the client (2 reads: 0.63)
+
+// 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): Create_Object's mesh loads overbright
 // 0x804290: an object of a slot: ui_mesh.cpp's mesh of that name (a ship's with the client) in the scene, shown at its lowest LOD
 bool ScriptedMovieViewClass::Create_Object(ScriptedMovieLineClass *params, bool ship)
 {
@@ -1451,10 +1451,10 @@ bool ScriptedMovieViewClass::Create_Object(ScriptedMovieLineClass *params, bool 
 	}
 	WW3D::Enable_Overbright_Modify_On_Load(false);
 	mesh->Unknown_5B9290(ScriptedScene);
-	mesh->Unknown70 |= 3;
-	Objects.size();	// device (D302): dead-read, holds 0x804290
-	Objects.size();	// device (D302): dead-read, holds 0x804290
-	Objects.size();	// device (D302): dead-read, holds 0x804290
+	// UIAnimProcessClass tests pause and single-step independently at 0x5DD475 and 0x5DD485.
+	Set_Animation_Flag(mesh, 1, true);
+	Set_Animation_Flag(mesh, 2, true);
+
 
 
 
@@ -1696,9 +1696,9 @@ bool ScriptedMovieViewClass::Play_Animation(ScriptedMovieLineClass *params)
 				last = atoi(param);
 			}
 			(*itor).Mesh->Unknown_5B9550(0);
-			(*itor).Mesh->Unknown70 &= ~1;
+			Set_Animation_Flag((*itor).Mesh, 1, false);
 			(*itor).Mesh->Unknown_5B8DF0(0, anim_name, loop, 0, 0, first, last);
-			(*itor).Mesh->Unknown70 &= ~2;
+			Set_Animation_Flag((*itor).Mesh, 2, false);
 			return(true);
 		}
 	}
@@ -1739,9 +1739,9 @@ bool ScriptedMovieViewClass::Unknown_8051B0(ScriptedMovieLineClass *params)
 
 			FAIL_IF((anim_name == NULL) && "User error: Play_Animation: Need animation name") {return(false);}
 			(*itor).Mesh->Unknown_5B9550(0);
-			(*itor).Mesh->Unknown70 &= ~1;
+			Set_Animation_Flag((*itor).Mesh, 1, false);
 			(*itor).Mesh->Unknown_5B8DF0(0, anim_name, false, 0, 0, 0, -1);
-			(*itor).Mesh->Unknown70 |= 2;
+			Set_Animation_Flag((*itor).Mesh, 2, true);
 			return(true);
 		}
 	}

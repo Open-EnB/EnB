@@ -86,7 +86,7 @@ TutorialActionClass *TutorialInfoClass::Get_Line(int index)	// NAME 2 builder [i
 
 
 
-// 0x6AC600: the not-found report returns at once (the client destroys the ini there); one dead Completed.size() before the store spends the inline budget the client spends (_Buynode 0x6AE690 out of line, the key string's destructor inline)
+// 0x6AC600: the not-found report returns at once (the client destroys the ini there)
 TutorialManagerClass::TutorialManagerClass() : Steps(100), CurrentStep(0), CurrentLine(0), LastFinished(0)
 {
 	INIClass ini("tutorialdef.ini");
@@ -103,7 +103,7 @@ TutorialManagerClass::TutorialManagerClass() : Steps(100), CurrentStep(0), Curre
 			{
 				char section[64];
 				sprintf(section, "TUTORIAL-%d", index);
-				if (ini.Find_Section(section) == 0) {
+				if (!ini.Section_Present(section)) {
 					break;
 				}
 				StringClass name;
@@ -131,7 +131,7 @@ TutorialManagerClass::TutorialManagerClass() : Steps(100), CurrentStep(0), Curre
 						}
 						line++;
 					}
-					Completed.size(); Steps[std::string(step->Name)] = step;	// device (D302): dead-read, holds 0x6AC600 (DV3 2026-12-09: without it residue 45; Steps[step->Name], a named key 45, insert(value_type) 64)
+					Steps[std::string(step->Name)] = step;
 				}
 			}
 			index++;

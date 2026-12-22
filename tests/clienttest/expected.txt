@@ -1509,9 +1509,7 @@ model 1001 Set_Transform (0, 0, 0)
 mainview 7C
 mainview 64
 msg 763 OBJECT_TO_OBJECT_EFFECT (11) size 25: cpacket.cpp's handler
-asset manager +0x78 'eff_segline_1091': not loaded
-asset manager Load_3D_Assets 'eff_segline_1091.w3d'
-asset manager +0x78 'eff_segline_1091' scale 1 -> a segmented line
+asset manager Get_Texture 'shld_reg03.tga'
 mainview 7C
 mainview 64
 msg 764 AUX_DATA (27) size 100: cpacket.cpp's handler
@@ -2182,18 +2180,20 @@ stub ChatPanelInterface::Unknown_563760 0x17 'Alex'
 stub ChatPanelInterface::Unknown_563760 0x17 'Bea'
 list calls: 5DA600(2) 5E8E30-0(2) 5E8E30-1(2) 5E5D70(2) 
 check CLIENT_CHAT_LIST 164: friends, ignore, channel lists to the panel's members (type 3 with +0xA0 1 printed instead): ok
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not speak on Sector 1. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not broadcast to Alex. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not speak locally. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not broadcast to all. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not add Alex to your friend list. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not invite Alex to Sector 1. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not ban Bea from Sector 1. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not gag Alex on Sector 1. (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not set access on channel Sector 1. (error 5)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not speak on Sector 1. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not broadcast to Alex. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not speak locally. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not broadcast to all. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not add Alex to your friend list. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not invite Alex to Sector 1. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not ban Bea from Sector 1. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not gag Alex on Sector 1. (duplicate name)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not set access on channel Sector 1. (duplicate name)'
 stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: You do not have permission to GM Gag'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: ERROR: error handling unknown request 25 (error 5)'
-stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Chat disabled. You have been gagged by a GM'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: ERROR: error handling unknown request 25 (duplicate name)'
+check chat_defs.cpp's error 9 is 'is gagged' (not cpacket.cpp's 'is_gagged'): ok
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not speak on Sector 1. (is gagged)'
+stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Could not speak locally. (is gagged)'
 stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Message sent to all users.'
 stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Removed channel Sector 1.'
 stub ChatPanelInterface::Unknown_563760 0x13 'SYSTEM: Kicked Alex from channel Sector 1.'
@@ -2212,4 +2212,17 @@ msg 9 GUILD_SIMPLE_SECTOR_CLIENT (204) size 14: cpacket.cpp's handler
 msg 10 GUILD_SIMPLE_SECTOR_CLIENT (204) size 14: cpacket.cpp's handler
 msg 11 GUILD_SIMPLE_SECTOR_CLIENT (204) size 14: cpacket.cpp's handler
 check GUILD_SIMPLE_SECTOR_CLIENT 204: each of the eleven types asks its question (+0x119C = the name): ok
+== (4m) MESSAGE_TIME 96
+check TZ=UTC0: ctime prints UTC: ok
+check MESSAGE_TIME 96: 9 bytes, the colour byte then the 4-byte time (Encode 0x89E760 agrees): ok
+msg 1 ? (96) size 9: cpacket.cpp's handler
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Server Time: Wed Mar 17 00:00:00 2004'
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Local Time: (now)'
+msg 2 ? (96) size 9: cpacket.cpp's handler
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Server Time: Thu Jan 01 00:00:00 1970'
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Local Time: (now)'
+msg 3 ? (96) size 9: cpacket.cpp's handler
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Server Time: (null)'
+stub ChatPanelInterface::Unknown_563760 0x0 'COMPUTER: Local Time: (now)'
+check MESSAGE_TIME 96: through the factory to the handler, the server's time and the local time as two chat lines a packet: ok
 == done: 0 checks failed

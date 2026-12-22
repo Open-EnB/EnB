@@ -1,0 +1,1093 @@
+{
+ "base": "40abb1fb95416dc4e4e5edae4d0887b89ceeb608",
+ "base_sha256": "2deafdde63277c2d149d7fb6c639d9aa02217c93fe1dd10fc96169954456ea25",
+ "file": "ww3d2/ww3d.cpp",
+ "address": "0x918B20",
+ "symbol": "WW3D::Update_Movie_Capture",
+ "method": "VC6 SP4, ww3d2 release flags (/O2 /Ob2 /Z7). Hashes are SHA256. Raw code excludes terminal padding, masked code also clears relocated fields. Row counts use explain.py normalization. Full byte comparison masks relocations only.",
+ "replay": "Read this file at base as Latin1 with LF. Each standalone patch contains [i, j, replacement] edits applied last to first to the list of lines with endings, 0-based, j exclusive. Verify the joined source hash before compilation. For each lab input, start with the unchanged base file followed by preamble. Append one free-function copy per [name, block ID, optional code ID] in order, from the original Update_Movie_Capture definition including LF after its closing brace. Replace original with the indicated text, verify body_sha256 and change signature once to \"void Trial000(\" (0-based decimal, 3 digits). These diagnostic copies are a ranking tool. The isolated and combined builds use the true member functions.",
+ "inputs": {
+  "serial": {
+   "source_sha256": "2deafdde63277c2d149d7fb6c639d9aa02217c93fe1dd10fc96169954456ea25",
+   "object_sha256": "df8f81d80c8e920c10306890bb88ec8859843f5f5ec6c62b61e3fc934e4c6978",
+   "member_group": "g00",
+   "kind": "unchanged control",
+   "patch": []
+  },
+  "parallel": {
+   "source_sha256": "2deafdde63277c2d149d7fb6c639d9aa02217c93fe1dd10fc96169954456ea25",
+   "object_sha256": "27032de8ab71e93e1670e1f589bb9fb4a94d3829258c357c0ee743ecb04fe1fe",
+   "member_group": "g00",
+   "kind": "repeat control",
+   "patch": []
+  },
+  "probe": {
+   "source_sha256": "f2d5df588417205aef3feb9a16bd4978e0acd1907575d518a13c85cfc22ad12b",
+   "kind": "invalid lab",
+   "failure": "C2371. edge, both and mixed reuse x and y from the pixel loop.",
+   "lab": [
+    [
+     "control",
+     "b00"
+    ],
+    [
+     "first",
+     "b01"
+    ],
+    [
+     "second",
+     "b02"
+    ],
+    [
+     "rhs",
+     "b03"
+    ],
+    [
+     "direct",
+     "b04"
+    ],
+    [
+     "reverse",
+     "b05"
+    ],
+    [
+     "edge",
+     "b06"
+    ],
+    [
+     "both",
+     "b07"
+    ],
+    [
+     "mixed",
+     "b08"
+    ],
+    [
+     "order",
+     "b09"
+    ],
+    [
+     "size",
+     "b10"
+    ],
+    [
+     "chain",
+     "b11"
+    ]
+   ]
+  },
+  "probe2": {
+   "source_sha256": "cd5864a76f7cb6e9130b08a343d85a86f2136afa6700d46d44db0870cb7347d0",
+   "object_sha256": "242d0a97a36565749418fc0c102d7157df216ddc2a89ffa44a73a383a8fca010",
+   "member_group": "g00",
+   "kind": "lab",
+   "lab": [
+    [
+     "control",
+     "b00",
+     "g00"
+    ],
+    [
+     "first",
+     "b01",
+     "g01"
+    ],
+    [
+     "second",
+     "b02",
+     "g02"
+    ],
+    [
+     "rhs",
+     "b03",
+     "g01"
+    ],
+    [
+     "direct",
+     "b04",
+     "g03"
+    ],
+    [
+     "reverse",
+     "b05",
+     "g04"
+    ],
+    [
+     "edge",
+     "b12",
+     "g03"
+    ],
+    [
+     "both",
+     "b13",
+     "g02"
+    ],
+    [
+     "mixed",
+     "b14",
+     "g05"
+    ],
+    [
+     "order",
+     "b09",
+     "g01"
+    ],
+    [
+     "size",
+     "b10",
+     "g06"
+    ],
+    [
+     "chain",
+     "b11",
+     "g07"
+    ]
+   ]
+  },
+  "edges": {
+   "source_sha256": "5f1e50d0d86d894cc2179303f82013544e132b068ae4551ec328c707e175e538",
+   "kind": "invalid lab",
+   "failure": "C2374. LrBTbLt declares x0 twice.",
+   "lab": [
+    [
+     "control",
+     "b00"
+    ],
+    [
+     "rblt",
+     "b04"
+    ],
+    [
+     "rlbt",
+     "b15"
+    ],
+    [
+     "brlt",
+     "b05"
+    ],
+    [
+     "btrl",
+     "b16"
+    ],
+    [
+     "Wbltw",
+     "b17"
+    ],
+    [
+     "Wblwt",
+     "b18"
+    ],
+    [
+     "Wlbwt",
+     "b19"
+    ],
+    [
+     "Wlbtw",
+     "b20"
+    ],
+    [
+     "Wwbtl",
+     "b21"
+    ],
+    [
+     "Hrlth",
+     "b02"
+    ],
+    [
+     "Hrlht",
+     "b22"
+    ],
+    [
+     "Htrhl",
+     "b23"
+    ],
+    [
+     "Htrlh",
+     "b24"
+    ],
+    [
+     "Hhrlt",
+     "b25"
+    ],
+    [
+     "LrlTb",
+     "b26"
+    ],
+    [
+     "LrBTbLt",
+     "b27"
+    ],
+    [
+     "LlTrtb",
+     "b28"
+    ],
+    [
+     "LrlBTHth",
+     "b29"
+    ],
+    [
+     "LTltbr",
+     "b30"
+    ],
+    [
+     "LlTtrb",
+     "b31"
+    ],
+    [
+     "LrTtlb",
+     "b32"
+    ],
+    [
+     "Tbrlt",
+     "b33"
+    ],
+    [
+     "BTrblt",
+     "b34"
+    ],
+    [
+     "LrBTlbt",
+     "b35"
+    ],
+    [
+     "LTBRltbr",
+     "b36"
+    ],
+    [
+     "BTLRltrb",
+     "b37"
+    ],
+    [
+     "LRBTrltb",
+     "b38"
+    ],
+    [
+     "WlHwth",
+     "b39"
+    ],
+    [
+     "WlHtwh",
+     "b40"
+    ],
+    [
+     "WHwlth",
+     "b41"
+    ],
+    [
+     "WHlwth",
+     "b42"
+    ],
+    [
+     "WHltwh",
+     "b00"
+    ],
+    [
+     "WHhtlw",
+     "b43"
+    ],
+    [
+     "shared",
+     "b44"
+    ],
+    [
+     "shared2",
+     "b45"
+    ],
+    [
+     "shared3",
+     "b46"
+    ],
+    [
+     "shared4",
+     "b47"
+    ]
+   ]
+  },
+  "edges2": {
+   "source_sha256": "560dd097fff78402670deca9d86541ff1520d999378fae29ac927ec16a754840",
+   "object_sha256": "61281503ba255d16660620b902fcc27b7f3138bb1b7f3507d2a1b4fcf889b16b",
+   "member_group": "g00",
+   "kind": "lab",
+   "lab": [
+    [
+     "control",
+     "b00",
+     "g00"
+    ],
+    [
+     "rblt",
+     "b04",
+     "g03"
+    ],
+    [
+     "rlbt",
+     "b15",
+     "g08"
+    ],
+    [
+     "brlt",
+     "b05",
+     "g04"
+    ],
+    [
+     "btrl",
+     "b16",
+     "g09"
+    ],
+    [
+     "Wbltw",
+     "b17",
+     "g10"
+    ],
+    [
+     "Wblwt",
+     "b18",
+     "g10"
+    ],
+    [
+     "Wlbwt",
+     "b19",
+     "g11"
+    ],
+    [
+     "Wlbtw",
+     "b20",
+     "g11"
+    ],
+    [
+     "Wwbtl",
+     "b21",
+     "g12"
+    ],
+    [
+     "Hrlth",
+     "b02",
+     "g02"
+    ],
+    [
+     "Hrlht",
+     "b22",
+     "g08"
+    ],
+    [
+     "Htrhl",
+     "b23",
+     "g13"
+    ],
+    [
+     "Htrlh",
+     "b24",
+     "g13"
+    ],
+    [
+     "Hhrlt",
+     "b25",
+     "g04"
+    ],
+    [
+     "LrlTbt",
+     "b48",
+     "g08"
+    ],
+    [
+     "LrBTblt",
+     "b49",
+     "g03"
+    ],
+    [
+     "LlTrtb",
+     "b28",
+     "g14"
+    ],
+    [
+     "LrlBTHth",
+     "b29",
+     "g01"
+    ],
+    [
+     "LTltbr",
+     "b30",
+     "g15"
+    ],
+    [
+     "LlTtrb",
+     "b31",
+     "g05"
+    ],
+    [
+     "LrTtlb",
+     "b32",
+     "g16"
+    ],
+    [
+     "Tbrlt",
+     "b33",
+     "g04"
+    ],
+    [
+     "BTrblt",
+     "b34",
+     "g03"
+    ],
+    [
+     "LrBTlbt",
+     "b35",
+     "g08"
+    ],
+    [
+     "LTBRltbr",
+     "b36",
+     "g15"
+    ],
+    [
+     "BTLRltrb",
+     "b37",
+     "g17"
+    ],
+    [
+     "LRBTrltb",
+     "b38",
+     "g18"
+    ],
+    [
+     "WlHwth",
+     "b39",
+     "g00"
+    ],
+    [
+     "WlHtwh",
+     "b40",
+     "g00"
+    ],
+    [
+     "WHwlth",
+     "b41",
+     "g02"
+    ],
+    [
+     "WHlwth",
+     "b42",
+     "g00"
+    ],
+    [
+     "WHltwh",
+     "b00",
+     "g00"
+    ],
+    [
+     "WHhtlw",
+     "b43",
+     "g19"
+    ],
+    [
+     "shared",
+     "b44",
+     "g03"
+    ],
+    [
+     "shared2",
+     "b45",
+     "g20"
+    ],
+    [
+     "shared3",
+     "b46",
+     "g08"
+    ],
+    [
+     "shared4",
+     "b47",
+     "g21"
+    ]
+   ]
+  },
+  "both": {
+   "source_sha256": "0bccde94c9983fe6af5a2da7478d4169a366934f861a0b1a282183ff98953e8e",
+   "object_sha256": "606e3de353e681c641c03f6f7e21d2e930e9f077999cf1f2e09b1fd52ed45a2a",
+   "member_group": "g20",
+   "kind": "combined",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ]
+   ]
+  },
+  "shot": {
+   "source_sha256": "f49f426e8f8aef1ef15049a53e58b12a6100ab90023054aa368f830abd4f00df",
+   "object_sha256": "0918d6534cf9e919968c9731ea907692f83836d5257e82f89a8f392b530ba692",
+   "member_group": "g00",
+   "kind": "isolated screenshot",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ]
+   ]
+  },
+  "movie": {
+   "source_sha256": "423faa2ace91414d0c19f855e30c16653f345d1d7153405b62f7f7497152a65b",
+   "object_sha256": "18651e23161f67fcd993a4e98f4682eb72a2fd0dd65378d181de5b392ad56f64",
+   "member_group": "g20",
+   "kind": "isolated movie",
+   "patch": [
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ]
+   ]
+  },
+  "final": {
+   "source_sha256": "66d487f367e281feac3c8c1c3b024123a05d07ae8198b4fffa6d0255e120c7c3",
+   "object_sha256": "d92a409056fdf8eb9d6927c1d78c6a690b2b6f0d26492bfc122bc437a1c1b9b7",
+   "member_group": "g20",
+   "kind": "combined with first notes",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     2079,
+     2080,
+     "//       One offset for both axes follows the client's reuse of eax for left and top at 0x918403 and 0x918411.\n"
+    ],
+    [
+     2082,
+     2084,
+     "//       LockRect, then width / height from the moved rectangle). At 0x918B68 and 0x918B76 the client reuses eax\n//       for left and top, as in Make_Screen_Shot. Both use the same offset local for the two axes.\n"
+    ]
+   ]
+  },
+  "candidate": {
+   "source_sha256": "75a4ffc644d08636809b7a91a3e97c071fbc9c5d9813b8b78fd9212f650be9c9",
+   "object_sha256": "a64116348593aebb92240888893adedf38071bd814f7543a6a8e97c947890812",
+   "member_group": "g20",
+   "kind": "combined with final notes",
+   "patch": [
+    [
+     1331,
+     1333,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1334,
+     1334,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1335,
+     1337,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     1686,
+     1688,
+     "\tint offset=bounds.left;\n"
+    ],
+    [
+     1689,
+     1689,
+     "\tbounds.right-=offset;\n\toffset=bounds.top;\n"
+    ],
+    [
+     1690,
+     1692,
+     "\tbounds.bottom-=offset;\n"
+    ],
+    [
+     2079,
+     2084,
+     "//       One offset for both axes follows the client's reuse of eax for left and top at 0x918403 and 0x918411.\n// EnB: WW3D::Update_Movie_Capture (line 1570 at the freeze): E&B (0x918B20) moves the window rectangle to the\n//       origin after GetWindowRect and reads its width and height again after LockRect. As in Make_Screen_Shot,\n//       one offset for both axes follows the client's reuse of eax for left and top at 0x918B68 and 0x918B76.\n"
+    ]
+   ]
+  }
+ },
+ "code_groups": {
+  "g00": {
+   "raw_sha256": "27c2edca1a534649bab2bb08c199156f6c90565ddad79e6ebe7404959bdfba7c",
+   "masked_sha256": "27c2edca1a534649bab2bb08c199156f6c90565ddad79e6ebe7404959bdfba7c",
+   "bytes": 366,
+   "masked_rows": 5,
+   "raw_rows": 6,
+   "exact": false
+  },
+  "g01": {
+   "raw_sha256": "a1234ad1caa6941c89666dcc0e6f40401015adb10f9b401ccc9645e4ec3e3753",
+   "masked_sha256": "a1234ad1caa6941c89666dcc0e6f40401015adb10f9b401ccc9645e4ec3e3753",
+   "bytes": 366,
+   "masked_rows": 18,
+   "raw_rows": 15,
+   "exact": false
+  },
+  "g02": {
+   "raw_sha256": "335aac5afd1bd73e63199c6bc742b1fbc99f28f00eeb050db9fef9ad85b4fa13",
+   "masked_sha256": "335aac5afd1bd73e63199c6bc742b1fbc99f28f00eeb050db9fef9ad85b4fa13",
+   "bytes": 366,
+   "masked_rows": 17,
+   "raw_rows": 16,
+   "exact": false
+  },
+  "g03": {
+   "raw_sha256": "685201b0be6839c14e9f2d5110fa19707cb7977e391c2e67d719dad0e8cf6bda",
+   "masked_sha256": "685201b0be6839c14e9f2d5110fa19707cb7977e391c2e67d719dad0e8cf6bda",
+   "bytes": 365,
+   "masked_rows": 24,
+   "raw_rows": 25,
+   "exact": false
+  },
+  "g04": {
+   "raw_sha256": "bc037cc8e8b04d64ce30095c9eec5e430cdc6a4f466ac5284f065e0b6169b6a5",
+   "masked_sha256": "bc037cc8e8b04d64ce30095c9eec5e430cdc6a4f466ac5284f065e0b6169b6a5",
+   "bytes": 365,
+   "masked_rows": 24,
+   "raw_rows": 25,
+   "exact": false
+  },
+  "g05": {
+   "raw_sha256": "b297566ba284c681a8961fb2026fd414448f18f306e6b8f7b17e7d72042d7a27",
+   "masked_sha256": "b297566ba284c681a8961fb2026fd414448f18f306e6b8f7b17e7d72042d7a27",
+   "bytes": 366,
+   "masked_rows": 8,
+   "raw_rows": 10,
+   "exact": false
+  },
+  "g06": {
+   "raw_sha256": "fdf71152da101589d151b72c2ed2998a1da1d2d96b639518b072bdf4191d362e",
+   "masked_sha256": "fdf71152da101589d151b72c2ed2998a1da1d2d96b639518b072bdf4191d362e",
+   "bytes": 366,
+   "masked_rows": 5,
+   "raw_rows": 9,
+   "exact": false
+  },
+  "g07": {
+   "raw_sha256": "d937f89c24a50a71a66dc7316923f25954cc393eb827c5196cd5f81e11a722a3",
+   "masked_sha256": "d937f89c24a50a71a66dc7316923f25954cc393eb827c5196cd5f81e11a722a3",
+   "bytes": 366,
+   "masked_rows": 17,
+   "raw_rows": 16,
+   "exact": false
+  },
+  "g08": {
+   "raw_sha256": "be52946cbac87246985d92084006da9e94be34ae46f0abee120140aa5b0d1f61",
+   "masked_sha256": "be52946cbac87246985d92084006da9e94be34ae46f0abee120140aa5b0d1f61",
+   "bytes": 365,
+   "masked_rows": 25,
+   "raw_rows": 25,
+   "exact": false
+  },
+  "g09": {
+   "raw_sha256": "d6a68d283ba07ce1399ffd22e4827229dbbe8a89053e8d31987b5c9fdea77c1c",
+   "masked_sha256": "d6a68d283ba07ce1399ffd22e4827229dbbe8a89053e8d31987b5c9fdea77c1c",
+   "bytes": 365,
+   "masked_rows": 25,
+   "raw_rows": 26,
+   "exact": false
+  },
+  "g10": {
+   "raw_sha256": "de13921aa3826378365cdc9fc4e6754a7510d0131064643fbd8bb83e6d0e69a2",
+   "masked_sha256": "de13921aa3826378365cdc9fc4e6754a7510d0131064643fbd8bb83e6d0e69a2",
+   "bytes": 366,
+   "masked_rows": 17,
+   "raw_rows": 16,
+   "exact": false
+  },
+  "g11": {
+   "raw_sha256": "c0924efd9f29244317e91dd763a32761e8a92f83b4eab2fb177daa342186a05b",
+   "masked_sha256": "c0924efd9f29244317e91dd763a32761e8a92f83b4eab2fb177daa342186a05b",
+   "bytes": 366,
+   "masked_rows": 16,
+   "raw_rows": 15,
+   "exact": false
+  },
+  "g12": {
+   "raw_sha256": "9836318814f6e5f0fcf805d1a5f736107a455067befa8efcf7ef68618f2f326e",
+   "masked_sha256": "9836318814f6e5f0fcf805d1a5f736107a455067befa8efcf7ef68618f2f326e",
+   "bytes": 365,
+   "masked_rows": 24,
+   "raw_rows": 26,
+   "exact": false
+  },
+  "g13": {
+   "raw_sha256": "404a6309f0c469366732f90bf28278c7751c8db823804caacc3d2aa81c3304d6",
+   "masked_sha256": "404a6309f0c469366732f90bf28278c7751c8db823804caacc3d2aa81c3304d6",
+   "bytes": 366,
+   "masked_rows": 16,
+   "raw_rows": 15,
+   "exact": false
+  },
+  "g14": {
+   "raw_sha256": "b6949ff3d2dbd8cfe0048d866a13012f9738704096a6988d75dd2602dcee6963",
+   "masked_sha256": "b6949ff3d2dbd8cfe0048d866a13012f9738704096a6988d75dd2602dcee6963",
+   "bytes": 366,
+   "masked_rows": 9,
+   "raw_rows": 11,
+   "exact": false
+  },
+  "g15": {
+   "raw_sha256": "e6a9ac6f55f8c5df119a7be5b27fc7e6763001c2be970738ebe445de3caa666f",
+   "masked_sha256": "e6a9ac6f55f8c5df119a7be5b27fc7e6763001c2be970738ebe445de3caa666f",
+   "bytes": 366,
+   "masked_rows": 5,
+   "raw_rows": 8,
+   "exact": false
+  },
+  "g16": {
+   "raw_sha256": "c4e69e2cc3174d4b4d680ae061cab671d67918988aa29acef9ce9376fbb1f249",
+   "masked_sha256": "c4e69e2cc3174d4b4d680ae061cab671d67918988aa29acef9ce9376fbb1f249",
+   "bytes": 366,
+   "masked_rows": 18,
+   "raw_rows": 15,
+   "exact": false
+  },
+  "g17": {
+   "raw_sha256": "8cfa625ed51474c0770286bd79fcaf678ac13361a5665bdeff94e16755949e8f",
+   "masked_sha256": "8cfa625ed51474c0770286bd79fcaf678ac13361a5665bdeff94e16755949e8f",
+   "bytes": 366,
+   "masked_rows": 5,
+   "raw_rows": 5,
+   "exact": false
+  },
+  "g18": {
+   "raw_sha256": "3a950ac41418dd74ecebfc73f6f2b57beb79fe6955474f2571ff6f4d76ac8c87",
+   "masked_sha256": "3a950ac41418dd74ecebfc73f6f2b57beb79fe6955474f2571ff6f4d76ac8c87",
+   "bytes": 366,
+   "masked_rows": 15,
+   "raw_rows": 18,
+   "exact": false
+  },
+  "g19": {
+   "raw_sha256": "dc04bbd5ae3878cf4c1757ebde1e2d7df554198cdfd35514699d67b05d696c66",
+   "masked_sha256": "dc04bbd5ae3878cf4c1757ebde1e2d7df554198cdfd35514699d67b05d696c66",
+   "bytes": 366,
+   "masked_rows": 17,
+   "raw_rows": 16,
+   "exact": false
+  },
+  "g20": {
+   "raw_sha256": "23c4e35cb5e3bab46210ae68065e9e3c50041cc806d56eb1560b72eff11fa79e",
+   "masked_sha256": "23c4e35cb5e3bab46210ae68065e9e3c50041cc806d56eb1560b72eff11fa79e",
+   "bytes": 366,
+   "masked_rows": 0,
+   "raw_rows": 0,
+   "exact": true
+  },
+  "g21": {
+   "raw_sha256": "143fb3d89d9372d00af6d0450affa18fb5db41b2697db2a4f90219d1489a25a9",
+   "masked_sha256": "143fb3d89d9372d00af6d0450affa18fb5db41b2697db2a4f90219d1489a25a9",
+   "bytes": 366,
+   "masked_rows": 18,
+   "raw_rows": 14,
+   "exact": false
+  }
+ },
+ "lab": {
+  "original": "\tint w=bounds.right-bounds.left;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.right=w;\n\tbounds.bottom=h;\n",
+  "preamble": "\nextern FrameGrabClass *Movie;\n",
+  "signature": "void WW3D::Update_Movie_Capture(",
+  "blocks": {
+   "b00": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.right=w;\n\tbounds.bottom=h;\n",
+    "body_sha256": "8e6b85a951cc7aa557619afbe5db55911904e817642c6027754604de85711126"
+   },
+   "b01": {
+    "text": "\tbounds.right-=bounds.left;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "769e2b380cfbbd276cecd7576ed98d3c6c2ee7f9c56169370b9a696c0563ed8a"
+   },
+   "b02": {
+    "text": "\tint h=bounds.bottom-bounds.top;\n\tbounds.right-=bounds.left;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "3a97f2f6c6f6677efcc32d5044908d20294ee8aa07712e4a5194bb22257dacf4"
+   },
+   "b03": {
+    "text": "\tint l=bounds.left;\n\tbounds.right-=l;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "3dd474dbdb35416c2c81c287ccdf8d613925a1b6d0f501b6b3bda2e9bb9386bf"
+   },
+   "b04": {
+    "text": "\tbounds.right-=bounds.left;\n\tbounds.bottom-=bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "d9801dfb96434adbcb7d6abd7da4985de13e356f383426d8207908118999b907"
+   },
+   "b05": {
+    "text": "\tbounds.bottom-=bounds.top;\n\tbounds.right-=bounds.left;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "64f5a393b807470328a5c4753fd80c49333a8b04533f561ce40430c62692fd6f"
+   },
+   "b06": {
+    "text": "\tint x=bounds.left;\n\tint y=bounds.top;\n\tbounds.right-=x;\n\tbounds.bottom-=y;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "4f88b2803ad4f0de0c4254b6b1fe018efdeb6d7ce07d93821a87f8de4a274bbd"
+   },
+   "b07": {
+    "text": "\tint x=bounds.left;\n\tint w=bounds.right-x;\n\tint y=bounds.top;\n\tint h=bounds.bottom-y;\n\tbounds.right=w;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "308166ab3f56dff4b126325e90aebea9dbde1cdcbc3906c959961beaa380dabd"
+   },
+   "b08": {
+    "text": "\tint x=bounds.left;\n\tint y=bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.right-=x;\n\tbounds.bottom-=y;\n",
+    "body_sha256": "36bffed6dd147885c6659901c2fded712f5782fedcd811209ba1c7e4ea574a23"
+   },
+   "b09": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.right=w;\n\tbounds.left=0;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "fb74bcb9e3b3297dc248815c548b59c0c9305b9545482a5c8c66daf7dbf0e43d"
+   },
+   "b10": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.left=0;\n\tbounds.right=w;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "beb3c2658e5bba1401ced94f0e1e91b333f1ad6967127af44680f4af3526afca"
+   },
+   "b11": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.right=w;\n\tbounds.left=bounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "7ae571d68f0b68d9e3e72d197adbdecd9dc7e409bc3a71c2d013a8088f776a03"
+   },
+   "b12": {
+    "text": "\tint x0=bounds.left;\n\tint y0=bounds.top;\n\tbounds.right-=x0;\n\tbounds.bottom-=y0;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "125478ea2d2afc619e7bbecc4b189ce69e8b0bded4775510671a29b850a7a381"
+   },
+   "b13": {
+    "text": "\tint x0=bounds.left;\n\tint w=bounds.right-x0;\n\tint y0=bounds.top;\n\tint h=bounds.bottom-y0;\n\tbounds.right=w;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "1244cc11139b40f4d08eab4ae73939e561dd96ab49a6e60bed65e29a8092f52a"
+   },
+   "b14": {
+    "text": "\tint x0=bounds.left;\n\tint y0=bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.right-=x0;\n\tbounds.bottom-=y0;\n",
+    "body_sha256": "40bcd743437bdfdaabe81cf80f4247ee4255ad0ae5f0d8158e25eb9e676ed395"
+   },
+   "b15": {
+    "text": "\tbounds.right-=bounds.left;\n\tbounds.left=0;\n\tbounds.bottom-=bounds.top;\n\tbounds.top=0;\n",
+    "body_sha256": "0846315880769e110f36a3af62583aeb6abc988c21f3ee9bd86f3c756cd280eb"
+   },
+   "b16": {
+    "text": "\tbounds.bottom-=bounds.top;\n\tbounds.top=0;\n\tbounds.right-=bounds.left;\n\tbounds.left=0;\n",
+    "body_sha256": "795f71637eadd19af6cf2dd73a72d8cd46b67d3919a5663e00621694e2f974dd"
+   },
+   "b17": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.bottom-=bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.right=w;\n",
+    "body_sha256": "828cc17ce88167bc5e4c576dbb16e872afba88daf67e777a66faedf034c0fce8"
+   },
+   "b18": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.bottom-=bounds.top;\n\tbounds.left=0;\n\tbounds.right=w;\n\tbounds.top=0;\n",
+    "body_sha256": "377d803483f4f69cd2235e0fdfdde1901d2a46af1c155aa7c2721a5a60b25fa1"
+   },
+   "b19": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.left=0;\n\tbounds.bottom-=bounds.top;\n\tbounds.right=w;\n\tbounds.top=0;\n",
+    "body_sha256": "070a46d21d332bf9098b5631ee52f1810fde8d782cf9ae049888a95e240d50de"
+   },
+   "b20": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.left=0;\n\tbounds.bottom-=bounds.top;\n\tbounds.top=0;\n\tbounds.right=w;\n",
+    "body_sha256": "de102d12e526de66b29ae7a62cb7e5c1c15294c80331aaedb9c26c3581c8b308"
+   },
+   "b21": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.right=w;\n\tbounds.bottom-=bounds.top;\n\tbounds.top=0;\n\tbounds.left=0;\n",
+    "body_sha256": "6b6a1c8d6d48ffda240bfbb8f4d6eb9dcd944578a83a3e2b100c9dc3214de3b6"
+   },
+   "b22": {
+    "text": "\tint h=bounds.bottom-bounds.top;\n\tbounds.right-=bounds.left;\n\tbounds.left=0;\n\tbounds.bottom=h;\n\tbounds.top=0;\n",
+    "body_sha256": "b7e9ec9885da6bbb7977ce6d6e7b47142244942b40727dd01c2c05187818e1ee"
+   },
+   "b23": {
+    "text": "\tint h=bounds.bottom-bounds.top;\n\tbounds.top=0;\n\tbounds.right-=bounds.left;\n\tbounds.bottom=h;\n\tbounds.left=0;\n",
+    "body_sha256": "8928efc75ac8dcf6e9cf5a00d3ed8837328347e5f3d07fd42cafa1aa721a6435"
+   },
+   "b24": {
+    "text": "\tint h=bounds.bottom-bounds.top;\n\tbounds.top=0;\n\tbounds.right-=bounds.left;\n\tbounds.left=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "eb61efcea59f9925ae675421f748a9dac6c50a4ce7a76117d1a8918e91cbae5e"
+   },
+   "b25": {
+    "text": "\tint h=bounds.bottom-bounds.top;\n\tbounds.bottom=h;\n\tbounds.right-=bounds.left;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "960345998a7b9d63c922868666c290b0d12618d00daf91fbdfe3c5ea9f5e4d6a"
+   },
+   "b26": {
+    "text": "\tint x0=bounds.left;\n\tbounds.right-=x0;\n\tbounds.left=0;\n\tint y0=bounds.top;\n\tbounds.bottom-=y0;\n",
+    "body_sha256": "c7df2d0324244c75bbd57cfdb4fa443d1a4125f82b66635c03af96a9a305c317"
+   },
+   "b27": {
+    "text": "\tint x0=bounds.left;\n\tbounds.right-=x0;\n\tint y1=bounds.bottom;\n\tint y0=bounds.top;\n\tbounds.bottom=y1-y0;\n\tint x0=bounds.left;\n\tbounds.top=0;\n",
+    "body_sha256": "dcf0e5e499ef0d319017baafd48f08d6a7a948d21b5a4d0d71af52dfa7aaf2ee"
+   },
+   "b28": {
+    "text": "\tint x0=bounds.left;\n\tbounds.left=0;\n\tint y0=bounds.top;\n\tbounds.right-=x0;\n\tbounds.top=0;\n\tbounds.bottom-=y0;\n",
+    "body_sha256": "93cfff27c0d259367219108fa6d541a9804b177c4e3536e912a594fd69547a25"
+   },
+   "b29": {
+    "text": "\tint x0=bounds.left;\n\tbounds.right-=x0;\n\tbounds.left=0;\n\tint y1=bounds.bottom;\n\tint y0=bounds.top;\n\tint h=y1-y0;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "a5e9ce192b7e784cf1b4e4ed3b4ed39b8e589e934e334f301b3f0ca38347b584"
+   },
+   "b30": {
+    "text": "\tint x0=bounds.left;\n\tint y0=bounds.top;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom-=y0;\n\tbounds.right-=x0;\n",
+    "body_sha256": "5c46e158eafa8fee1f6c6d3d03cf99af4571302fd11d0ea1cc7aa4f14e2e3c45"
+   },
+   "b31": {
+    "text": "\tint x0=bounds.left;\n\tbounds.left=0;\n\tint y0=bounds.top;\n\tbounds.top=0;\n\tbounds.right-=x0;\n\tbounds.bottom-=y0;\n",
+    "body_sha256": "8674c893f01f5e6faff4e1800899e03dd271ecda47bf31cb59af4fcc7dc9a8fa"
+   },
+   "b32": {
+    "text": "\tint x0=bounds.left;\n\tbounds.right-=x0;\n\tint y0=bounds.top;\n\tbounds.top=0;\n\tbounds.left=0;\n\tbounds.bottom-=y0;\n",
+    "body_sha256": "cfc07cfc15f514b5f0045e6bdb46f15b104c4c37822b909fa896654ac26bb945"
+   },
+   "b33": {
+    "text": "\tint y0=bounds.top;\n\tbounds.bottom-=y0;\n\tbounds.right-=bounds.left;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "b1c4541883d9f6616a4cc3388f53a8c6415af6780dd9fef5e07f57b57e5097cd"
+   },
+   "b34": {
+    "text": "\tint y1=bounds.bottom;\n\tint y0=bounds.top;\n\tbounds.right-=bounds.left;\n\tbounds.bottom=y1-y0;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "0a3fa54ca0a9eb2627647377ee0e21f38446b57167d25df90db1b45582e143fd"
+   },
+   "b35": {
+    "text": "\tint x0=bounds.left;\n\tbounds.right-=x0;\n\tint y1=bounds.bottom;\n\tint y0=bounds.top;\n\tbounds.left=0;\n\tbounds.bottom=y1-y0;\n\tbounds.top=0;\n",
+    "body_sha256": "a0bd07998905e422c96f8a27e0f4230dd1adf6d638bfb6cf3b211c23291ac7bc"
+   },
+   "b36": {
+    "text": "\tint x0=bounds.left;\n\tint y0=bounds.top;\n\tint y1=bounds.bottom;\n\tint x1=bounds.right;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=y1-y0;\n\tbounds.right=x1-x0;\n",
+    "body_sha256": "bae4d1e669fed96c809ffb08ed53ac143a1e73c712fb0f9fc5cac07b83d33439"
+   },
+   "b37": {
+    "text": "\tint y1=bounds.bottom;\n\tint y0=bounds.top;\n\tint x0=bounds.left;\n\tint x1=bounds.right;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.right=x1-x0;\n\tbounds.bottom=y1-y0;\n",
+    "body_sha256": "f3f17fa068bcbd8f23104b693e647448b0ffbaadabbde6267e34f81d20aca130"
+   },
+   "b38": {
+    "text": "\tint x0=bounds.left;\n\tint x1=bounds.right;\n\tint y1=bounds.bottom;\n\tint y0=bounds.top;\n\tbounds.right=x1-x0;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=y1-y0;\n",
+    "body_sha256": "766916931121e5a388e0ac58f28535ccb52e6ed88184e682b2cab8e5fb2abec6"
+   },
+   "b39": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.left=0;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.right=w;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "769d782a1711ad336a733cef13cb487a2a36821a384bb1a642e551ba2ea7ecb0"
+   },
+   "b40": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tbounds.left=0;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.top=0;\n\tbounds.right=w;\n\tbounds.bottom=h;\n",
+    "body_sha256": "6ea959bf86f36788e341ed448e8820e05fa2db4e81ae65cd6694f619e7bbb9d7"
+   },
+   "b41": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.right=w;\n\tbounds.left=0;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "d35615c30455a1ed6daff054a2d5440f3c8b6dd4db9d88059a5605e13c541c92"
+   },
+   "b42": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.left=0;\n\tbounds.right=w;\n\tbounds.top=0;\n\tbounds.bottom=h;\n",
+    "body_sha256": "cb96e935a94b90df4959bab7ed64000c591a8b8940ded2a0f7c13b1bbfdaf6c6"
+   },
+   "b43": {
+    "text": "\tint w=bounds.right-bounds.left;\n\tint h=bounds.bottom-bounds.top;\n\tbounds.bottom=h;\n\tbounds.top=0;\n\tbounds.left=0;\n\tbounds.right=w;\n",
+    "body_sha256": "ac7d6fbb39f1b6e5bc2f8dc973e5ad6dc18ec483d6f85fe4c8de172e74aa6d47"
+   },
+   "b44": {
+    "text": "\tint offset=bounds.left;\n\tbounds.right-=offset;\n\toffset=bounds.top;\n\tbounds.bottom-=offset;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "5bc2ddc51f6c8769c1b0ec7f7ebd1aa46d97d2b62cbf98b42316ce2ddaebcb0b"
+   },
+   "b45": {
+    "text": "\tint offset=bounds.left;\n\tbounds.left=0;\n\tbounds.right-=offset;\n\toffset=bounds.top;\n\tbounds.top=0;\n\tbounds.bottom-=offset;\n",
+    "body_sha256": "6656c78a2a9d06a72694fcf7219520feb057bfccec3cb1bfa6959d07352026e0"
+   },
+   "b46": {
+    "text": "\tint offset=bounds.left;\n\tbounds.right-=offset;\n\tbounds.left=0;\n\toffset=bounds.top;\n\tbounds.bottom-=offset;\n\tbounds.top=0;\n",
+    "body_sha256": "9f1b7c8a918d9ff6d68f3420b82b7b7db7a9d19b2c010b1bbfe88f24df5b02dc"
+   },
+   "b47": {
+    "text": "\tint offset=bounds.left;\n\tbounds.right-=offset;\n\tbounds.left=0;\n\toffset=bounds.top;\n\tbounds.top=0;\n\tbounds.bottom-=offset;\n",
+    "body_sha256": "29e4f697fc5a1e407e09fa428e3b2c5c08b3ffa4c770b0137dcfe7b661f6770e"
+   },
+   "b48": {
+    "text": "\tint x0=bounds.left;\n\tbounds.right-=x0;\n\tbounds.left=0;\n\tint y0=bounds.top;\n\tbounds.bottom-=y0;\n\tbounds.top=0;\n",
+    "body_sha256": "7535731ccc25345c918c15a7c05a17aac5f18231ea86f0269376363a0990578a"
+   },
+   "b49": {
+    "text": "\tint x0=bounds.left;\n\tbounds.right-=x0;\n\tint y1=bounds.bottom;\n\tint y0=bounds.top;\n\tbounds.bottom=y1-y0;\n\tbounds.left=0;\n\tbounds.top=0;\n",
+    "body_sha256": "8f2783caa346b1e3fd990d651fcb8018ed10e34568dc59d2017719cb046c3e1e"
+   }
+  }
+ },
+ "counts": {
+  "standalone": 7,
+  "standalone_successful": 7,
+  "standalone_distinct_sources": 6,
+  "unchanged_controls_including_repeat": 2,
+  "isolated_other_function_control": 1,
+  "isolated_target": 1,
+  "combined": 1,
+  "combined_notes_only": 2,
+  "distinct_changed_member_bodies": 1,
+  "raw_groups": 22,
+  "masked_groups": 22,
+  "guard_failures": 0,
+  "launch_failures": 0,
+  "untested_proposals": 0,
+  "lab_compiled_batches": 2,
+  "lab_invalid_batches": 2,
+  "lab_no_object_slots": 50,
+  "lab_compiled_slots": 50,
+  "lab_named_controls": 2,
+  "lab_named_changed_slots": 48,
+  "lab_identical_to_control": 1,
+  "lab_unique_changed_bodies": 44,
+  "lab_duplicate_changed_bodies": 3,
+  "lab_exact": 1,
+  "lab_code_groups": 22
+ },
+ "result": "The shared2 lab body matches the 366-byte function and the standalone builds confirm it. Save each coordinate, zero it, then subtract from the opposite edge. A single offset local serves both axes. Both axis order and the position of the zero stores matter."
+}

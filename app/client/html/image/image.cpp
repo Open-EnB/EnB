@@ -186,10 +186,10 @@ HFONT Get_Font(HDC hdc, char *face, int width, int height, int flags)
 		lf.lfWidth = 0;
 		lf.lfEscapement = 0;
 		lf.lfOrientation = 0;
-		lf.lfWeight = (flags & 1) ? 700 : 0;
-		lf.lfItalic = (flags & 2) ? 1 : 0;
-		lf.lfUnderline = (flags & 4) ? 1 : 0;
-		lf.lfStrikeOut = (flags & 8) ? 1 : 0;
+		lf.lfWeight = (flags & HTML_FONT_BOLD) ? 700 : 0;
+		lf.lfItalic = (flags & HTML_FONT_ITALIC) ? 1 : 0;
+		lf.lfUnderline = (flags & HTML_FONT_UNDERLINE) ? 1 : 0;
+		lf.lfStrikeOut = (flags & HTML_FONT_STRIKEOUT) ? 1 : 0;
 		lf.lfCharSet = 0;
 		lf.lfOutPrecision = 0;
 		lf.lfClipPrecision = 0;

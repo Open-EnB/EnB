@@ -557,20 +557,20 @@ LinearBuffer *RecordTableClass::Write_All(LinearBuffer *buf)
 
 
 
-// 0x4A9C30: the first record's first count through DeltaContainer::Get_Size() (encode.h) and two dead
-// Items.size() reads (D272) send that one size() (0x4A58C0) out of line as the client; the walk's
-// parent is loaded before its bit
+
+
+// 0x4A9C30
 void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id
 {
 	for (DeltaListNodeClass *node = list->Head; node != 0; node = node->Next) {
 		DeltaItem *delta = node->Delta;  // NAME 2 builder [delta]
-		int id = delta->Unknown7C;
+		int id = delta->Get_ID();	// NAME 5 assert: Records[id] == 0
 		G_ASSERT(Records[id] == 0);
 		if (delta->As_Container() != 0) {
 			CompoundRecordClass *record = new CompoundRecordClass(delta->As_Container(), true);
 			switch (kind) {
 				case 0:
-					record->Updated.Set_All();
+					record->Get_Bits(kind)->Set_All();
 					break;
 				case 1:
 					record->Defaulted.Set_All();
@@ -579,7 +579,7 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 					record->Cleared.Set_All();
 					break;
 			}
-			Records[id] = record; record->Compound->Items.size(); record->Compound->Items.size();	// device (D302): dead-read x2, holds 0x4A58C0 0x4A9C30 (budgetdev measure)
+			Records[id] = record;
 		} else {
 			Records[id] = new LeafRecordClass(delta, kind == 0);
 		}
@@ -587,7 +587,7 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 		G_ASSERT(Records[id]);
 		DeltaItem *parent = delta->Parent; int bit = delta->Unknown78;  // NAME 2 builder [parent, bit]
 		for (; parent != 0; parent = parent->Parent) {
-			int parent_index = parent->Unknown7C;
+			int parent_index = parent->Get_ID();	// NAME 2 builder [parent_index]: parent record index
 			CompoundRecordClass *record = (CompoundRecordClass *)Records[parent_index];
 			if (record == 0) {
 				record = new CompoundRecordClass((DeltaContainer *)parent, false);

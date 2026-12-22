@@ -135,14 +135,14 @@ void DynamicWindowClass::Set_Center(Vector2 &center)
 	position.X -= size.X * 0.5f;
 	position.Y += size.Y * 0.5f;
 
-	static Vector2 screen_size(640.0f, 480.0f);
-	static float left = WINDOW_MARGIN - screen_size.X * 0.5f;	// NAME 2 builder
-	static float right = screen_size.X * 0.5f - WINDOW_MARGIN;	// NAME 2 builder
-	static float top = screen_size.Y * 0.5f - WINDOW_MARGIN;	// NAME 2 builder
-	static float bottom = WINDOW_MARGIN - screen_size.Y * 0.5f;	// NAME 2 builder
+	static Vector2 scr_size(640.0f, 480.0f);	// NAME 2 builder; was screen_size: an order fit (bssorder: Set_Center's six .bss entries in the client's order 0xBE5A10-0xBE5A2C with left_edge; 8 of 324 name pairs fit, a weak tiebreak)
+	static float left_edge = WINDOW_MARGIN - scr_size.X * 0.5f;	// NAME 2 builder; was left: an order fit with scr_size (as scr_size's)
+	static float right = scr_size.X * 0.5f - WINDOW_MARGIN;	// NAME 2 builder
+	static float top = scr_size.Y * 0.5f - WINDOW_MARGIN;	// NAME 2 builder
+	static float bottom = WINDOW_MARGIN - scr_size.Y * 0.5f;	// NAME 2 builder
 
-	if (position.X < left) {
-		position.X = left;
+	if (position.X < left_edge) {
+		position.X = left_edge;
 	} else if (position.X + size.X > right) {
 		position.X = right - size.X;
 	}

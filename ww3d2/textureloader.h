@@ -35,7 +35,7 @@ class TextureLoader
 public:
 	// E&B (name not known): the time after which unused textures are invalidated, passed to
 	// TextureClass::Invalidate_Old_Unused_Textures by Update; set by the application
-	static unsigned _UnknownInvalidationTime;
+	static unsigned _TextureInvalidationTime;	// NAME 2 builder; was _UnknownInvalidationTime: the unused-texture invalidation time Update passes on; order fit (bssorder, 1 of 8 variables moved: a weak tiebreak)
 
 	static void Init(void);
 	static void Deinit(void);
@@ -261,3 +261,5 @@ class TextureLoadTaskClass : public TextureLoadTaskListNodeClass
 //       Hour's (TextureBaseClass has HSVShift at +0x20, and Load_Thumbnail takes it)
 // EnB: class TextureLoadTaskClass (line 236 at the freeze): MipCountType and MIP_LEVELS_* are global in Zero Hour's
 //       texture API (ww3dformat.h), as in Zero Hour's copy of this file
+// EnB: class TextureLoader (line 38 on 2026-12-16): _UnknownInvalidationTime renamed _TextureInvalidationTime: the
+//       client's .bss order of textureloader.obj (see textureloader.cpp)
