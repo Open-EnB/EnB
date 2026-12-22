@@ -40,9 +40,9 @@ void Unknown_70A7E0(const std::string &ini);	// NAME 1 [Unknown_70A7E0]: sclient
 
 
 
-std::hash_map<std::string, GutterColorsClass> GutterColorMap;	// 0xBE70E8 (constructor 0x70CE50, destructor 0x709F40) by ini section  // NAME 3 agree qwen+sonnet; was GutterColors: what it holds
+std::hash_map<std::string, RelationshipColorData> GutterColorMap;	// 0xBE70E8 (constructor 0x70CE50, destructor 0x709F40) by ini section  // NAME 3 agree qwen+sonnet; was GutterColors: what it holds
 
-GutterColorsClass::GutterColorsClass(INISection *section)
+RelationshipColorData::RelationshipColorData(const INISection &section)
 {
 	Read_Color(section, std::string("Target"), Target);
 	Read_Color(section, std::string("Mouse"), Mouse);
@@ -51,12 +51,12 @@ GutterColorsClass::GutterColorsClass(INISection *section)
 }
 
 
-void GutterColorsClass::Read_Color(INISection *section, const std::string &name, GutterColorStruct &color)
+void RelationshipColorData::Read_Color(const INISection &section, const std::string &name, GutterColorStruct &color)
 {
 	std::string color_1_name = name + "1";
 	std::string color_2_name = name + "2";
-	INIEntry *color_1_entry = section->Find_Entry(color_1_name.c_str());
-	INIEntry *color_2_entry = section->Find_Entry(color_2_name.c_str());
+	INIEntry *color_1_entry = section.Find_Entry(color_1_name.c_str());
+	INIEntry *color_2_entry = section.Find_Entry(color_2_name.c_str());
 	if (color_2_entry == NULL) {
 		color_2_entry = color_1_entry;
 	}
@@ -75,13 +75,13 @@ void GutterColorsClass::Read_Color(INISection *section, const std::string &name,
 	color = GutterColorStruct(color_1, color_2);
 }
 
-GutterColorsClass Unknown_70A540()	// NAME 1 [Unknown_70A540]: the default colours by value
+RelationshipColorData Unknown_70A540()	// NAME 1 [Unknown_70A540]: the default colours by value
 {
-	static GutterColorsClass default_colors;	// 0xBE6D10 (guard 0xBE7100)  // NAME 3 agree qwen+sonnet; was defaults: what it holds
+	static RelationshipColorData default_colors;	// 0xBE6D10 (guard 0xBE7100)  // NAME 3 agree qwen+sonnet; was defaults: what it holds
 	return(default_colors);
 }
 
-GutterColorsClass::GutterColorsClass() : Target(Vector3(0.66f, 0.66f, 0.66f), Vector3(0.66f, 0.66f, 0.66f)), Mouse(Vector3(0.66f, 0.66f, 0.66f), Vector3(0.66f, 0.66f, 0.66f)),
+RelationshipColorData::RelationshipColorData() : Target(Vector3(0.66f, 0.66f, 0.66f), Vector3(0.66f, 0.66f, 0.66f)), Mouse(Vector3(0.66f, 0.66f, 0.66f), Vector3(0.66f, 0.66f, 0.66f)),
 	NotTarget(Vector3(0.66f, 0.66f, 0.66f), Vector3(0.66f, 0.66f, 0.66f)) {}
 
 
@@ -99,7 +99,7 @@ void Unknown_70A7E0(const std::string &filename)
 	}
 
 	for (INISection *section = ini.Get_Section_List().First_Valid(); section != 0; section = section->Next_Valid()) {
-		GutterColorsClass colors(section);
+		RelationshipColorData colors(*section);
 		std::string name = section->Section;
 		GutterColorMap[name] = colors;
 	}
@@ -110,9 +110,9 @@ void Unknown_70AD70()	// NAME 1 [Unknown_70AD70]: sclient.cpp's name (it empties
 {
 	GutterColorMap.clear();
 }
-GutterColorsClass Unknown_70ADF0(const std::string &name)	// NAME 1 [Unknown_70ADF0]: the colours of an ini section (no direct caller; inlined by the relationship lookups)
+RelationshipColorData Unknown_70ADF0(const std::string &name)	// NAME 1 [Unknown_70ADF0]: the colours of an ini section (no direct caller; inlined by the relationship lookups)
 {
-	std::hash_map<std::string, GutterColorsClass>::iterator it = GutterColorMap.find(name);
+	std::hash_map<std::string, RelationshipColorData>::iterator it = GutterColorMap.find(name);
 	if (it == GutterColorMap.end()) {
 		Message_Error("", "Relationship", __FILE__, __LINE__, "Failed to lookup gutter color %s", name.c_str());
 		return(Unknown_70A540());
@@ -120,16 +120,16 @@ GutterColorsClass Unknown_70ADF0(const std::string &name)	// NAME 1 [Unknown_70A
 }
 
 
-bool Unknown_70B450(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors);
-bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors);
-bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors);	// 0x70BC30 'Group'  // NAME 1 [Unknown_70BC30]: neutral
-bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors);
-bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors);
-void Unknown_70C5D0(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors);	// 0x70C5D0 by reaction: 'KOS', 'Shun', 'Friendly', 'Adore' (not rebuilt)  // NAME 1 [Unknown_70C5D0]: neutral
+bool Unknown_70B450(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
+bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
+bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// 0x70BC30 'Group'  // NAME 1 [Unknown_70BC30]: neutral
+bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
+bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);
+void Unknown_70C5D0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors);	// 0x70C5D0 by reaction: 'KOS', 'Shun', 'Friendly', 'Adore' (not rebuilt)  // NAME 1 [Unknown_70C5D0]: neutral
 
-GutterColorsClass Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70B0A0]: the gutter colours of an object (radar_data.cpp's callers)
+RelationshipColorData Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70B0A0]: the gutter colours of an object (radar_data.cpp's callers)
 {
-	GutterColorsClass colors;
+	RelationshipColorData colors;
 	if (Unknown_70B450(client, object, colors)) return(colors);
 	if (Unknown_70B790(client, object, colors)) return(colors);
 	if (Unknown_70BC30(client, object, colors)) return(colors);
@@ -147,21 +147,21 @@ bool Unknown_70B3D0(ClientObjectClass *object)	// NAME 1 [Unknown_70B3D0]: false
 }
 
 // 0x70B450 (the client calls the name string's assign out of line and copies the colours inline: 0x70B3D0's switch, inlined, spends before it)
-bool Unknown_70B450(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70B450]: 'Neutral' unless the object's type is one of seven
+bool Unknown_70B450(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70B450]: 'Neutral' unless the object's type is one of seven
 {
 	if (!Unknown_70B3D0(object)) {
 		return(false);
 	}
 
-	static GutterColorsClass neutral = Unknown_70ADF0(std::string("Neutral"));	// 0xBE6E30 (guard 0xBE7101)  // NAME 2: what it holds
+	static RelationshipColorData neutral = Unknown_70ADF0(std::string("Neutral"));	// 0xBE6E30 (guard 0xBE7101)  // NAME 2: what it holds
 	colors = neutral;
 	return(true);
 }
 
-bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70B790]: 'Attacking' while the relationship says so
+bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70B790]: 'Attacking' while the relationship says so
 {
 	if (!object->Relationship.IsAttacking) return(false);
-	static GutterColorsClass attacking = Unknown_70ADF0(std::string("Attacking"));	// NAME 3 agree qwen+sonnet: what it holds
+	static RelationshipColorData attacking = Unknown_70ADF0(std::string("Attacking"));	// NAME 3 agree qwen+sonnet: what it holds
 	colors = attacking;
 	return(true);
 }
@@ -215,10 +215,10 @@ bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME
 	}
 	return(false);
 }
-bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70BC30]: 'Group' for a member of the client's group
+bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70BC30]: 'Group' for a member of the client's group
 {
 	if (Unknown_70BAC0(client, object)) {
-		static GutterColorsClass group = Unknown_70ADF0(std::string("Group"));	// NAME 3 agree qwen+sonnet: what it holds
+		static RelationshipColorData group = Unknown_70ADF0(std::string("Group"));	// NAME 3 agree qwen+sonnet: what it holds
 		colors = group;
 		return(true);
 	} return(false);
@@ -228,19 +228,19 @@ bool Unknown_70BF60(SpaceClientClass *client, ClientObjectClass *object)	// NAME
 	if (object->Type != OBJECT_TYPE_PC) return(false);
 	return(client->Is_PVP_Attackable(object));
 }
-bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70BF90]: 'PVPAttackable' when 0x70BF60 says so
+bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70BF90]: 'PVPAttackable' when 0x70BF60 says so
 {
 	if (Unknown_70BF60(client, object)) {
-		static GutterColorsClass pvp_attackable = Unknown_70ADF0(std::string("PVPAttackable"));	// NAME 3 agree qwen+sonnet: what it holds
+		static RelationshipColorData pvp_attackable = Unknown_70ADF0(std::string("PVPAttackable"));	// NAME 3 agree qwen+sonnet: what it holds
 		colors = pvp_attackable;
 		return(true);
 	} return(false);
 }
 
-bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70C2A0]: 'Player' for type 1
+bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)	// NAME 1 [Unknown_70C2A0]: 'Player' for type 1
 {
 	if (object->Type != OBJECT_TYPE_PC) return(false);
-	static GutterColorsClass player = Unknown_70ADF0(std::string("Player"));	// NAME 3 agree qwen+sonnet; was player_colors: what it holds
+	static RelationshipColorData player = Unknown_70ADF0(std::string("Player"));	// NAME 3 agree qwen+sonnet; was player_colors: what it holds
 	colors = player;
 	return(true);
 }
@@ -281,12 +281,12 @@ bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, GutterC
 
 
 
-void Unknown_70C5D0(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)
+void Unknown_70C5D0(SpaceClientClass *client, ClientObjectClass *object, RelationshipColorData &colors)
 {
-	static GutterColorsClass kos = Unknown_70ADF0(std::string("KOS"));	// 0xBE7018  // NAME 2: what it holds
-	static GutterColorsClass shun = Unknown_70ADF0(std::string("Shun"));	// 0xBE6DD0  // NAME 2: what it holds
-	static GutterColorsClass friendly = Unknown_70ADF0(std::string("Friendly"));	// 0xBE6D70  // NAME 3 agree qwen+sonnet: what it holds
-	static GutterColorsClass adore = Unknown_70ADF0(std::string("Adore"));	// 0xBE6E90  // NAME 3 agree qwen+sonnet: what it holds
+	static RelationshipColorData kos = Unknown_70ADF0(std::string("KOS"));	// 0xBE7018  // NAME 2: what it holds
+	static RelationshipColorData shun = Unknown_70ADF0(std::string("Shun"));	// 0xBE6DD0  // NAME 2: what it holds
+	static RelationshipColorData friendly = Unknown_70ADF0(std::string("Friendly"));	// 0xBE6D70  // NAME 3 agree qwen+sonnet: what it holds
+	static RelationshipColorData adore = Unknown_70ADF0(std::string("Adore"));	// 0xBE6E90  // NAME 3 agree qwen+sonnet: what it holds
 	switch (object->Relationship.Reaction) {
 		case 0:
 			colors = kos;
@@ -353,7 +353,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **	+0x12C0; rtti.h's DeltaGroupContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60),
 **	Player 0x70C2A0 and the reaction colours 0x70C5D0;
 **	the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) and the table's out-of-line
-**	helpers (0x70CDF0-0x70DBC0); Neutral's type test 0x70B3D0 out of line (0x7C4940 calls it). Not counted: GutterColorsClass's operator= 0x70CAF0 (the client's window
+**	helpers (0x70CDF0-0x70DBC0); Neutral's type test 0x70B3D0 out of line (0x7C4940 calls it). Not counted: RelationshipColorData's operator= 0x70CAF0 (the client's window
 **	runs on over the four statics' empty atexit destructors 0x70CBC0-0x70CC20), the copies 0x70AC60 / 0x70ACA0
 **	and 0x70B390 (ambiguous: GutterColorStruct's copy, identical to 0x70AC60); the static initialisers (`_$E`, D94); GutterColorMap' destructor
 **	0x709F40 and the finds 0x70D030 / 0x70D150 (exact, but 25 / 36 copies D80 can't tell apart); its constructor
@@ -362,7 +362,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **	no destructor (a declared one gave the loader's local an EH state); the lookup tests the miss first with a
 **	plain iterator and no dead read; PVPAttackable shares its `return false` tail. The handlers and checks read
 **	the object's relationship at +0x12C / +0x130 (co.h's Relationship) through a cast, as co.cpp's 0x6FEEE0 does.
-**	GutterColorsClass's default constructor 0x70A790 is defined after Unknown_70A540, where the client has it (PS, run
+**	RelationshipColorData's default constructor 0x70A790 is defined after Unknown_70A540, where the client has it (PS, run
 **	2026-11-18): defined first it led the object order, so permstr.h's static 0x709EA0 (CRT entry 550) had no exact
 **	neighbour before the hash_map initialiser 0x709EF0, which it also fullmatches, and the CRT credit stayed open.
 */

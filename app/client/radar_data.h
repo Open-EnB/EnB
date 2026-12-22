@@ -42,7 +42,7 @@ public:
 
 	int State;						// +0x08 (gutter_data.cpp's 0x7B63C0: 1 and 2 show the labels; 0x7c bytes: co_data.cpp's new)  // NAME 3 agree qwen+sonnet; was Unknown08: neutral (D10)
 	Vector3 Color;						// +0x0C (target_reticle.cpp 0x7C5690 colours the corners with it)  // NAME 2: what it does
-	GutterColorsClass Colors;		// +0x18  // NAME 2: what it holds
+	RelationshipColorData Colors;		// +0x18  // NAME 2: what it holds
 	bool GroupMember;					// +0x78 (0x7C4940 tests it; 0x70BAC0's result)  // NAME 2 builder; was Unknown78: the object is a player in the client's group (0x70BAC0)
 	char Unknown79[0x7C - 0x79];		// +0x79
 };

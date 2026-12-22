@@ -721,7 +721,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
-	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
+	RelationshipColorData colors = Unknown_70B0A0(sclient, object);
 	GutterColorStruct color = colors.Target;
 	ConFont->Change_Color(color.first);
 }
