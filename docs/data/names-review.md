@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5270 | 209 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16114 | 2884 |
+| 2 | one namer's description of what it is or does | 16124 | 2884 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
@@ -13098,32 +13098,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42EDB0` | `app/input/input.cpp:205` | untagged neutral name |
 | 1 | `Unknown_42EE90` | `app/input/input.cpp:303` | untagged neutral name |
 | 1 | `INPUT_KEY_COUNT` | `app/input/input.h:25` | neutral (D10): the key tables' size (input.cpp, w32kbd.cpp) |
-| 1 | `KeyboardHandlerClass` | `app/input/input.h:29` | neutral: parameter of KeyboardHandlerClass |
+| 1 | `MouseHandlerClass` | `app/input/input.h:29` | neutral: parameter of MouseHandlerClass |
 | 1 | `Unknown_04` | `app/input/input.h:34` | neutral (D10) |
 | 1 | `Unknown_08` | `app/input/input.h:35` | neutral (D10) |
-| 1 | `Unknown_0C` | `app/input/input.h:36` | neutral (D10) |
-| 1 | `unknown1` | `app/input/input.h:36` | neutral (D10) |
-| 1 | `unknown2` | `app/input/input.h:36` | neutral (D10) |
-| 1 | `enable` | `app/input/input.h:37` | neutral: parameter of Set_Key_Repeat |
-| 1 | `unknown1` | `app/input/input.h:49` | neutral (D10) |
-| 1 | `unknown2` | `app/input/input.h:49` | neutral (D10) |
-| 1 | `enable` | `app/input/input.h:50` | neutral: parameter of Set_Key_Repeat |
-| 1 | `MouseHandlerClass` | `app/input/input.h:54` | neutral: parameter of MouseHandlerClass |
-| 1 | `Unknown_04` | `app/input/input.h:59` | neutral (D10) |
-| 1 | `Unknown_08` | `app/input/input.h:60` | neutral (D10) |
-| 1 | `Get_Pixel_Pos` | `app/input/input.h:61` | what 0x431900 does |
-| 1 | `x` | `app/input/input.h:61` | what 0x431900 does |
-| 1 | `y` | `app/input/input.h:61` | what 0x431900 does |
-| 1 | `Get_Position` | `app/input/input.h:62` | what 0x42ECF0's callers do with it |
-| 1 | `x` | `app/input/input.h:62` | what 0x42ECF0's callers do with it |
-| 1 | `y` | `app/input/input.h:62` | what 0x42ECF0's callers do with it |
-| 1 | `Set_Pixel_Position` | `app/input/input.h:63` | what 0x431C30 does |
-| 1 | `x` | `app/input/input.h:63` | what 0x431C30 does |
-| 1 | `y` | `app/input/input.h:63` | what 0x431C30 does |
-| 1 | `Set_Pos` | `app/input/input.h:64` | what 0x42ED80 does with it |
-| 1 | `x` | `app/input/input.h:64` | what 0x42ED80 does with it |
-| 1 | `y` | `app/input/input.h:64` | what 0x42ED80 does with it |
-| 1 | `Confine_Mouse` | `app/input/input.h:65` | what its callers do with it |
+| 1 | `Get_Pixel_Pos` | `app/input/input.h:36` | what 0x431900 does |
+| 1 | `x` | `app/input/input.h:36` | what 0x431900 does |
+| 1 | `y` | `app/input/input.h:36` | what 0x431900 does |
+| 1 | `Get_Position` | `app/input/input.h:37` | what 0x42ECF0's callers do with it |
+| 1 | `x` | `app/input/input.h:37` | what 0x42ECF0's callers do with it |
+| 1 | `y` | `app/input/input.h:37` | what 0x42ECF0's callers do with it |
+| 1 | `Set_Pixel_Position` | `app/input/input.h:38` | what 0x431C30 does |
+| 1 | `x` | `app/input/input.h:38` | what 0x431C30 does |
+| 1 | `y` | `app/input/input.h:38` | what 0x431C30 does |
+| 1 | `Set_Pos` | `app/input/input.h:39` | what 0x42ED80 does with it |
+| 1 | `x` | `app/input/input.h:39` | what 0x42ED80 does with it |
+| 1 | `y` | `app/input/input.h:39` | what 0x42ED80 does with it |
+| 1 | `Confine_Mouse` | `app/input/input.h:40` | what its callers do with it |
+| 1 | `KeyboardHandlerClass` | `app/input/input.h:46` | neutral: parameter of KeyboardHandlerClass |
+| 1 | `Unknown_04` | `app/input/input.h:51` | neutral (D10) |
+| 1 | `Unknown_08` | `app/input/input.h:52` | neutral (D10) |
+| 1 | `Unknown_0C` | `app/input/input.h:53` | neutral (D10) |
+| 1 | `unknown1` | `app/input/input.h:53` | neutral (D10) |
+| 1 | `unknown2` | `app/input/input.h:53` | neutral (D10) |
+| 1 | `enable` | `app/input/input.h:54` | neutral: parameter of Set_Key_Repeat |
+| 1 | `unknown1` | `app/input/input.h:66` | neutral (D10) |
+| 1 | `unknown2` | `app/input/input.h:66` | neutral (D10) |
+| 1 | `enable` | `app/input/input.h:67` | neutral: parameter of Set_Key_Repeat |
 | 1 | `x` | `app/input/input.h:77` | neutral: parameter of Get_Pixel_Pos |
 | 1 | `y` | `app/input/input.h:77` | neutral: parameter of Get_Pixel_Pos |
 | 1 | `x` | `app/input/input.h:80` | neutral: parameter of Set_Pos |
@@ -26017,8 +26017,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Keyboard_Key_Name` | `app/input/inpkeys.h:26` | builder; was Unknown_42B6A0: order-fit (D319); with inpkeys.cpp's note; the thunk slot does not confirm it |
 | 2 | `key` | `app/input/inpkeys.h:26` | builder: parameter of Get_Keyboard_Key_Name |
 | 2 | `Main_Window` | `app/input/input.cpp:14` | builder: the window Init was given |
-| 2 | `Queue` | `app/input/input.h:39` | what it holds |
-| 2 | `Queue` | `app/input/input.h:67` | what it holds |
+| 2 | `MouseHandlerClass` | `app/input/input.h:32` | builder: what it stores |
+| 2 | `queue` | `app/input/input.h:32` | builder: parameter of MouseHandlerClass |
+| 2 | `MouseHandlerClass` | `app/input/input.h:33` | builder: the class's |
+| 2 | `Queue` | `app/input/input.h:42` | what it holds |
+| 2 | `Queue` | `app/input/input.h:56` | what it holds |
 | 2 | `DirectMouseHandlerClass` | `app/input/input.h:74` | builder |
 | 2 | `queue` | `app/input/input.h:74` | builder: parameter of DirectMouseHandlerClass |
 | 2 | `Get_Pixel_Pos` | `app/input/input.h:77` | builder: 0x42F0D0 |
@@ -30157,9 +30160,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Static_Receiver` | `app/shared/projscen.h:45` | what it does |
 | 2 | `Add_Dynamic_Receiver` | `app/shared/projscen.h:46` | what it does |
 | 2 | `Delete_Static_Culling_System` | `app/shared/projscen.h:47` | what it does |
-| 2 | `PxEnd::PxEnd` | `app/shared/px.cpp:12` | builder: the header's |
-| 2 | `box` | `app/shared/px.cpp:12` | builder: parameter of PxEnd::PxEnd |
-| 2 | `type` | `app/shared/px.cpp:12` | builder: parameter of PxEnd::PxEnd |
+| 2 | `PxEnd::PxEnd` | `app/shared/px.cpp:126` | builder: the header's |
+| 2 | `box` | `app/shared/px.cpp:126` | builder: parameter of PxEnd::PxEnd |
+| 2 | `type` | `app/shared/px.cpp:126` | builder: parameter of PxEnd::PxEnd |
+| 2 | `PxEnd::~PxEnd` | `app/shared/px.cpp:136` | builder: the class's |
+| 2 | `PxBox::PxBox` | `app/shared/px.cpp:141` | builder: the header's |
+| 2 | `owner` | `app/shared/px.cpp:141` | builder: parameter of PxBox::PxBox |
+| 2 | `PxBox::PxBox` | `app/shared/px.cpp:155` | builder: the header's |
+| 2 | `owner` | `app/shared/px.cpp:155` | builder: parameter of PxBox::PxBox |
+| 2 | `src` | `app/shared/px.cpp:155` | builder: parameter of PxBox::PxBox |
+| 2 | `PxBox::~PxBox` | `app/shared/px.cpp:169` | builder: the class's |
 | 2 | `mask` | `app/shared/px.cpp:222` | builder: parameter of PxBox::Set_Interest |
 | 2 | `Overlap` | `app/shared/px.cpp:267` | what it tests |
 | 2 | `Overlap` | `app/shared/px.cpp:597` | Overlap(a, b) over corners |
@@ -36404,7 +36414,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `InputFlagsStruct` | `app/input/inpdsp.h:71` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Is_Ctrl` | `app/input/inpdsp.h:80` | agree qwen+sonnet; was Is_09: neutral (D10) |
 | 3 | `key` | `app/input/input.cpp:169` | agree qwen+sonnet: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1 |
-| 3 | `NullKeyboardHandlerClass` | `app/input/input.h:43` | agree qwen+sonnet; was InputUnknownAE7160Class: neutral (D10) |
+| 3 | `NullKeyboardHandlerClass` | `app/input/input.h:60` | agree qwen+sonnet; was InputUnknownAE7160Class: neutral (D10) |
 | 3 | `Peek` | `app/input/input.h:92` | agree qwen+sonnet: what it does |
 | 3 | `Get` | `app/input/input.h:100` | agree qwen+sonnet: what it does |
 | 3 | `Main_Window` | `app/input/input.h:144` | agree qwen+sonnet; was Unknown_BDAA7C: neutral (D10) |
@@ -38643,8 +38653,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Highlight` | `app/client/galaxy_map_robj.h:40` |
 | probable | `Set_Icon_Position` | `app/client/starmap_data.h:37` |
 | probable | `Set_Indicator` | `app/client/inv_render.h:45` |
-| probable | `Set_Key_Repeat` | `app/input/input.h:37` |
-| probable | `Set_Key_Repeat` | `app/input/input.h:50` |
+| probable | `Set_Key_Repeat` | `app/input/input.h:54` |
+| probable | `Set_Key_Repeat` | `app/input/input.h:67` |
 | probable | `Set_Key_Repeat` | `app/input/w32kbd.h:31` |
 | probable | `Set_Last_Name` | `app/client/avatar.h:132` |
 | probable | `Set_Last_Name` | `app/shared/avatar_desc.h:93` |
