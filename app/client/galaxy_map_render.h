@@ -222,7 +222,7 @@ class GalaxyMapRenderSectorClass;
 class GalaxyMapRenderSystemClass : public GalaxyMapRenderMeshClass  // NAME 1: what it holds
 {
 public:
-	GalaxyMapRenderSystemClass(const RefCountPtr<GalaxyMapSystemClass> &data);	// 0x7AA420
+	GalaxyMapRenderSystemClass(const RefCountPtr<GalaxyMapClass::SystemData> &data);	// 0x7AA420
 	virtual ~GalaxyMapRenderSystemClass();					// 0x7AA660 (deleting 0x7AA630)
 	virtual void Release_Item();							// +0x08 0x7AA7E0
 	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() { return(Data); }	// +0x10 0x7AA600
@@ -235,7 +235,7 @@ public:
 	void Clear_Highlight();									// 0x7AAE90	// NAME 3 agree qwen+sonnet; was Unknown_7AAE90
 	void Unknown_7AAED0(bool on);							// 0x7AAED0  // NAME 1 [on]: neutral
 
-	RefCountPtr<GalaxyMapSystemClass> Data;					// +0x18  // NAME 2: what it holds
+	RefCountPtr<GalaxyMapClass::SystemData> Data;					// +0x18  // NAME 2: what it holds
 	std::vector<RefCountPtr<GalaxyMapRenderSectorClass> > Sectors;	// +0x1C  // NAME 2: what it holds
 	bool Position;											// +0x2C	// NAME 3 agree qwen+sonnet; was Unknown2C
 };
@@ -246,7 +246,7 @@ class GalaxyMapRenderGateClass;
 class GalaxyMapRenderSectorClass : public GalaxyMapRenderMeshClass  // NAME 1: what it holds
 {
 public:
-	GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyMapSectorClass> &data);	// 0x7AAF20
+	GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyMapClass::SectorData> &data);	// 0x7AAF20
 	virtual ~GalaxyMapRenderSectorClass();					// 0x7AB3A0 (deleting 0x7AB370)
 	virtual void Release_Item();							// +0x08 0x7AB5B0
 	virtual bool Needs_Update() { return(IsPlanet); }			// +0x14 0x7AB320
@@ -264,7 +264,7 @@ public:
 	void Unknown_7AC130(bool visible, bool show_inter, bool show_intra, bool place_name);	// 0x7AC130 (FAIL_IF '!robj')  // NAME 1 [visible, place_name]: what it does with them; show_inter / show_intra are 0x7AD090's flags (the client passes its 2nd and 3rd arguments)
 	const RefCountPtr<GalaxyMapRenderGateClass> &Find_Gate_To(const RefCountPtr<GalaxyMapRenderSectorClass> &to);	// 0x7AC7B0  // NAME 3 agree qwen+sonnet [to 1 neutral]; was Unknown_7AC7B0: what it compares
 
-	RefCountPtr<GalaxyMapSectorClass> Data;					// +0x18  // NAME 2: what it holds
+	RefCountPtr<GalaxyMapClass::SectorData> Data;					// +0x18  // NAME 2: what it holds
 	std::vector<RefCountPtr<GalaxyMapRenderGateClass> > Gates;	// +0x1C  // NAME 2: what it holds
 	RefCountPtr<GalaxyMapRenderSystemClass> System;			// +0x2C  // NAME 1: 0x7AB6D0 looks it up by the sector's Unknown10
 	RefCountPtr<FontSys> Name;								// +0x30 (GALAXY_MAP_SECTOR_NAME)  // NAME 2: the string template
@@ -290,7 +290,7 @@ public:
 class GalaxyMapRenderGateClass : public GalaxyMapRenderLineClass  // NAME 1: what it holds
 {
 public:
-	GalaxyMapRenderGateClass(const RefCountPtr<GalaxyMapGateClass> &data);	// 0x7AC870
+	GalaxyMapRenderGateClass(const RefCountPtr<GalaxyMapClass::GateData> &data);	// 0x7AC870
 	virtual ~GalaxyMapRenderGateClass() {}					// 0x7ACA00 (deleting 0x7AC9D0)
 	virtual void Release_Item();							// +0x08 0x7ACB20
 	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() { return(Data); }	// +0x10 0x7AC9A0
@@ -303,7 +303,7 @@ public:
 	void Update_Flip(const Vector3 &a, const Vector3 &b);	// 0x7ADFC0  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral]; was Unknown_7ADFC0: neutral
 	const RefCountPtr<GalaxyMapRenderSectorClass> &Get_Near_Sector();	// 0x7AE220 (no caller: a .cpp function)	// NAME 3 agree qwen+sonnet; was Unknown_7AE220
 
-	RefCountPtr<GalaxyMapGateClass> Data;					// +0x0C  // NAME 2: what it holds
+	RefCountPtr<GalaxyMapClass::GateData> Data;					// +0x0C  // NAME 2: what it holds
 	RefCountPtr<GalaxyMapRenderSectorClass> From;			// +0x10  // NAME 5 assert: galaxy_map_render.cpp l.1683
 	RefCountPtr<GalaxyMapRenderSectorClass> To;				// +0x14  // NAME 2 builder: the FAIL_IF's
 	bool Intra;												// +0x18 (both sectors in one system)  // NAME 2: 'IntraGateLine'

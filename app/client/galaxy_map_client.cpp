@@ -132,7 +132,7 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *client, LinearBuffer &buf
 // 0x7A4FC0
 void GalaxyMapClient::Add_System(LinearBuffer &buffer)
 {
-	RefCountPtr<GalaxyMapSystemClass> system = GalaxyMapSystemClass::Create();
+	RefCountPtr<GalaxyMapClass::SystemData> system = GalaxyMapClass::SystemData::Create();
 	system->Read(&buffer);
 	GalaxyMapClass::Add_System(system);
 
@@ -142,7 +142,7 @@ void GalaxyMapClient::Add_System(LinearBuffer &buffer)
 // 0x7A50A0
 void GalaxyMapClient::Add_Sector(LinearBuffer &buffer)
 {
-	RefCountPtr<GalaxyMapSectorClass> sector = GalaxyMapSectorClass::Create();	// NAME 3 agree qwen+sonnet
+	RefCountPtr<GalaxyMapClass::SectorData> sector = GalaxyMapClass::SectorData::Create();	// NAME 3 agree qwen+sonnet
 	sector->Read(&buffer);
 	GalaxyMapClass::Add_Sector(sector);
 
@@ -152,7 +152,7 @@ void GalaxyMapClient::Add_Sector(LinearBuffer &buffer)
 // 0x7A5180
 void GalaxyMapClient::Add_Gate(LinearBuffer &buffer)
 {
-	RefCountPtr<GalaxyMapGateClass> gate = GalaxyMapGateClass::Create();
+	RefCountPtr<GalaxyMapClass::GateData> gate = GalaxyMapClass::GateData::Create();
 	gate->Read(&buffer);
 	GalaxyMapClass::Add_Gate(gate);
 
@@ -191,7 +191,7 @@ void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 }
 
 // 0x7A5400
-bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapSectorClass> &sector)
+bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapClass::SectorData> &sector)
 {
 
 

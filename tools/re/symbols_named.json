@@ -1944,22 +1944,22 @@
  },
  {
   "address": "0x83A370",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSystemClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSystemClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x835FD0, 0x836240, 0x83BED0) (galaxy_map.cpp): unwind funclet 0xAD70DB 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A370 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A490",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x8360A0, 0x836240, 0x83C0A0) (galaxy_map.cpp): unwind funclet 0xAD70F1 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A490 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A5B0",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapGateClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapGateClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGateData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGateData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x836170, 0x836240, 0x83C270) (galaxy_map.cpp): unwind funclet 0xAD7107 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A5B0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A6D0",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x836240, 0x8364C0, 0x83C470) (galaxy_map.cpp): unwind funclet 0xAD711D 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A6D0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2558,17 +2558,17 @@
  },
  {
   "address": "0x7A5670",
-  "symbol": "??1?$RefCountPtr@VGalaxyMapSystemClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VSystemData@GalaxyMapClass@@@@QAE@XZ",
   "evidence": "GalaxyMapClass::Add_System 0x836F30 (also 0x839140, 0x7A4FC0, 0x7AA420) (galaxy_map.cpp): unwind funclet 0xAD72C8 'lea ecx, [ebp - 0x18]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7A5670 (9 callers, not all funclets: the caller tie-break leaves it tied); FD 2026-11-15"
  },
  {
   "address": "0x7A56A0",
-  "symbol": "??1?$RefCountPtr@VGalaxyMapSectorClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VSectorData@GalaxyMapClass@@@@QAE@XZ",
   "evidence": "GalaxyMapClass::Add_Sector 0x837190 (also 0x8393D0, 0x7A50A0, 0x7AAF20, 0x7AB3A0) (galaxy_map.cpp): unwind funclet 0xAD72F8 'lea ecx, [ebp - 0x18]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7A56A0 (9 callers, not all funclets: the caller tie-break leaves it tied); FD 2026-11-15"
  },
  {
   "address": "0x7A56D0",
-  "symbol": "??1?$RefCountPtr@VGalaxyMapGateClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VGateData@GalaxyMapClass@@@@QAE@XZ",
   "evidence": "GalaxyMapClass::Add_Gate 0x8373F0 (also 0x839660, 0x7A5180, 0x7ACA00) (galaxy_map.cpp): unwind funclet 0xAD7328 'lea ecx, [ebp - 0x18]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7A56D0 (8 callers, not all funclets: the caller tie-break leaves it tied); FD 2026-11-15"
  },
  {
