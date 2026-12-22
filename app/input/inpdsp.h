@@ -36,8 +36,8 @@ public:
 // One entry of a key's stack (0x10 bytes, allocated by 0x429AF0)
 struct InputActionRecord  // NAME 5 thunk confirmed: 8 of 13 slots; was InputRecordStruct
 {
-	InputActionRecord(void *owner, int data, InputActionClass *action) : Owner(owner), Data(data), Action(action), Next(NULL) { action->Add_Ref(); }
-	~InputActionRecord() { REF_PTR_RELEASE(Action); Next = NULL; }
+	InputActionRecord(void *owner, int data, InputActionClass *action) : Owner(owner), Data(data), Action(action), Next(NULL) { action->Add_Ref(); }	// NAME 1 neutral: constructor of InputActionRecord
+	~InputActionRecord() { REF_PTR_RELEASE(Action); Next = NULL; }	// NAME 1 neutral: destructor of InputActionRecord
 
 	void *Owner;						// +0x00: who pushed it (0x429D90 / 0x429E50 remove by it)  // NAME 3 agree qwen+sonnet: what it holds
 	int Data;							// +0x04: passed to the action  // NAME 2: what it holds
