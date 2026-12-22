@@ -1,6 +1,6 @@
 # D93: the model evaluation (2026-10-27)
 
-**Done 2026-10-27:** results, the merges and the D96 revision are in [progress.md](progress.md) (the 2026-10-27
+**Done 2026-10-27:** results, the merges and the D96 revision are in [progress.md](../progress.md) (the 2026-10-27
 evening entry). The coordinator ran on Opus 5.5, not Fable (the user's change, noted in D93's row).
 
 The user's decision (D93, progress.md §2): run the same reconstruction brief with Opus 5.5, Sonnet 5.5 and

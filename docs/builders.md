@@ -152,14 +152,17 @@ before placing (`docs/data/triage.md`).
    you touched or removed, and any other device added (layer, pragma, kept direct read): function, file:line, kind, what it
    holds; each kept or added one carries `// device (D302): ...` in the source.
 
-## 4. Which model runs what (D333, replacing D72's ladder and D315)
+## 4. Which model runs what (D333)
 
-| Work | Who | Why |
-|---|---|---|
-| Coordinate; find a mechanism (why a class of places differs), write the rule or tool that settles it | the strongest model the user has allowed (Opus 5.6 today) | one mechanism settles many rows; this is where reasoning pays |
-| Apply a settled rule over the tree: proven renames, zero initialisers, device removals with a known form | Sonnet at its default effort, one item per worktree | the tools check every step |
-| Landings, client checks, filing reports (`.claude/agents/`) | Sonnet | the tools decide |
-| Searches of logs and code | Haiku or an Explore agent | never edits the tree |
+**The ladder:** an item starts at **Sonnet 5.6, medium**; when a round makes no progress it goes to **Opus 5.6, medium**, then
+**Opus 5.6, extra high**; after that it is parked with its attempts row until there is new evidence (a fact, not another
+model). A round that cuts the mismatched bytes counts as progress and stays on its step.
 
-An item two serious attempts do not move is parked with its attempts row until there is new evidence: a fact, not another
-model. Codex and agy builders are used when the user asks for them. A child's report says which model wrote what (D71).
+| Work | Who |
+|---|---|
+| Coordinate; find a mechanism (why a class of places differs) and write the rule or tool that settles it | Opus 5.6 |
+| Builders, settled rules applied over the tree included | the ladder, from its first step |
+| Landings, client checks, filing reports (`.claude/agents/`), log and code searches | Sonnet |
+| Bounded items through agy, when the user asks | Gemini 4 Neon, medium (`gemini-4-neon-medium`, `tools/agy/README.md`) |
+
+A child's report says which model and effort wrote what (D71).

@@ -332,7 +332,7 @@ class TablesVerdict(unittest.TestCase):
                          'same bodies')
 
 
-def arow(date, score, evidence='', model='opus'):
+def arow(date, score, evidence='', model='m'):
     return {'date': date, 'address': '0x401000', 'status': 'partial', 'score': score, 'evidence': evidence,
             'model': model}
 
@@ -340,15 +340,16 @@ def arow(date, score, evidence='', model='opus'):
 class Progress(unittest.TestCase):
     def test_residue_beats_score(self):
         # the score stays at 0.98 while the residue drops: progress, not a stalled round
-        rows = [arow('2026-11-19 08:00', '0.98', 'trybatch a: best x residue 315 regs 3', 'opus-medium'),
-                arow('2026-11-20 08:00', '0.98', 'trybatch b: best y residue 309 regs 3', 'opus-high'),
-                arow('2026-11-21 08:00', '0.98', 'trybatch c: best z residue 309; base residue 400', 'opus-high')]
+        rows = [arow('2026-11-19 08:00', '0.98', 'trybatch a: best x residue 315 regs 3', 'medium'),
+                arow('2026-11-20 08:00', '0.98', 'trybatch b: best y residue 309 regs 3', 'high'),
+                arow('2026-11-21 08:00', '0.98', 'trybatch c: best z residue 309; base residue 400', 'high')]
         self.assertEqual(attempts.limit_reached(rows), '')
-        rows.append(arow('2026-11-22 08:00', '0.99', 'trybatch d: best z residue 310', 'opus-high'))
+        for day in ('22', '23'):
+            rows.append(arow(f'2026-11-{day} 08:00', '0.99', 'trybatch d: best z residue 310', 'high'))
         self.assertIn('LIMIT REACHED', attempts.limit_reached(rows))   # a higher score but no fewer rows
 
     def test_score_without_residue(self):
-        rows = [arow('2026-11-19 08:00', '0.50'), arow('2026-11-20 08:00', '0.50'), arow('2026-11-21 08:00', '0.50')]
+        rows = [arow(f'2026-11-{day} 08:00', '0.50') for day in (19, 20, 21, 22)]
         self.assertIn('LIMIT REACHED', attempts.limit_reached(rows))
         self.assertEqual(attempts.residue_of(arow('x', '', 'best f residue 12 regs 3; base residue 40')), 12)
         self.assertIsNone(attempts.residue_of(arow('x', '', 'no figures')))

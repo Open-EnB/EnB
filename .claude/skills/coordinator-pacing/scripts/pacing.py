@@ -13,7 +13,7 @@
 first line) and the number of builders that may be
 launched now, and appends one line to the plan's log (unless --no-log). The projection has two parts, as
 burnrate.py's fit over the runs' heartbeat lines does: the coordinator's own burn per hour plus each builder's
-(weekly: 0.6 % + 0.1 % per Opus builder; the session window: --session-ratio times that, an assumption, not a
+(weekly: 0.6 % + 0.1 % per builder; the session window: --session-ratio times that, an assumption, not a
 measurement). When the plan holds a previous heartbeat line, both parts are scaled so that their sum for the
 builders running equals the burn observed since then. (Before 2026-11-10 all burn was charged to the builders,
 0.5 % each or the observed burn divided by their number: it said "allowance 0" in four of five runs.)
@@ -301,7 +301,7 @@ def main():
     hb.add_argument('--coordinator-rate', type=float, default=0.6,
                     help="%% of the week per hour for the coordinator alone (burnrate.py's fit)")
     hb.add_argument('--weekly-rate', type=float, default=0.1,
-                    help="%% of the week per hour per Opus builder, the coordinator not included (burnrate.py's fit)")
+                    help="%% of the week per hour per builder, the coordinator not included (burnrate.py's fit)")
     hb.add_argument('--session-ratio', type=float, default=8.0,
                     help='%% of the session window per %% of the week (assumed; the observed burn corrects it)')
     hb.add_argument('--floor-gb', type=float, default=3.0)

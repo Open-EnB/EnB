@@ -57,11 +57,11 @@ The rules behind the allowance (defaults in the script, all overridable):
 
 - **Memory:** one more builder per 2 GB free above a 3 GB floor. A stopped clone starts on lease and takes its
   startup memory, so count it before it exists.
-- **Usage:** the coordinator costs about 0.6 % of the week per hour by itself and each Opus builder about 0.1 %
-  more (Sonnet about a fifth of that, Haiku a twentieth; the fit measured below; `--coordinator-rate`,
+- **Usage:** the coordinator costs about 0.6 % of the week per hour by itself and each builder about 0.1 %
+  more (measured on Opus; Sonnet costs less; `--coordinator-rate`,
   `--weekly-rate`); the session window is taken as eight times those (`--session-ratio`: assumed, not measured).
   With a previous heartbeat line in the plan, both parts are scaled to the burn observed since. Launch only while
-  the projection at the handoff stays under the cap (92 %). Never launch under 5 % of the week. Seven Opus
+  the projection at the handoff stays under the cap (92 %). Never launch under 5 % of the week. Seven
   builders burned about 1 % of the session window per minute at their heaviest. An "allowance 0" from usage now
   means the coordinator's own hours to the handoff do not fit: shorten the run, do not override it.
 - **Health:** no launch while HEAD's ledger does not parse or an address is lost outright. Fix first
@@ -80,9 +80,6 @@ coordinator included** (runs 0.34-0.63 %). A fit splitting the two gives the coo
 ~0.1 %/h, loosely (whole-percent readings, coordinator and builders always overlap): extra builders cost less than
 the all-in rate. The single 2026-10-27 run's 1.3-2.5 % was the old default and overstated it about fourfold.
 Rerun `python .claude/skills/coordinator-pacing/scripts/burnrate.py` from the repo root to refresh the figure.
-Measured on the night of 2026-11-10: Fable builders cost about 2.5-3 % of the week per million builder tokens with the
-coordinator in (4 % -> 15 % in 3.3 h with two to six running), five times the assumed 1.2 + 0.3 per builder; Opus builders
-on known-pattern files moved the meter about 1 point an hour with two to four running.
 
 ## Launching
 
@@ -97,7 +94,7 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
   that needs a claim until then, and do not retry in a loop. `claims.py list`/`check` answer from a 5-minute cache.
 - Give every brief a hard stop time and a report time, both earlier than the handoff by the time you need to
   log the result and file its traps (about 15 minutes per report).
-- Model by item (D72 as revised by D96): the table in docs/builders.md §4. A short, bounded item (one trial, one batch, three functions) is
+- Model by item (D333): the table in docs/builders.md §4. A short, bounded item (one trial, one batch, three functions) is
   worth 30 to 60 minutes; a file is worth 2 to 2.5 hours.
 - Log the launch: time, builder id, item, stop time, how many builders are now running.
 - Push only at a heartbeat that found builders' work brought into the run branch since the last push: `python

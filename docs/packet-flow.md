@@ -614,4 +614,4 @@ the 2000-tick blend the model follows the second packet. Not exact yet: 0x6F4610
    update 0x6E6AD0 and 12 of the factory's 13 helpers; left: the factory itself (lines 950-1210), the pass
    helper 0x6EB9B0, and 0x6E7AA0 / 0x6E82A0 (they need co.h's 0x725AD0 declared).
 6. Then the small ones: START 5 0x733440 (0x110), CLIENT_SET_TIME 52 0x737960 (frame, partial row),
-   SUBPARTS' 0x6FEF70, and the Fable queue's FORMATION 0x734740 / DAMAGE 0x738970.
+   SUBPARTS' 0x6FEF70, and FORMATION 0x734740 / DAMAGE 0x738970.

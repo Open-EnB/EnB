@@ -450,7 +450,7 @@ def main():
     sub.add_parser('push')
     rd = sub.add_parser('ready')
     rd.add_argument('--summary', required=True)
-    rd.add_argument('--co-author', help="the card commit's Co-Authored-By value (D71), e.g. 'Claude Opus 5.5 <noreply@anthropic.com>'")
+    rd.add_argument('--co-author', help="the card commit's Co-Authored-By value (D71), e.g. 'Claude Opus 5.6 <noreply@anthropic.com>'")
     co = sub.add_parser('corrections')
     co.add_argument('--co-author', help="the commit's Co-Authored-By value (D71)")
     sub.add_parser('status')
