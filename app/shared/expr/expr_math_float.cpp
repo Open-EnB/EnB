@@ -9,7 +9,7 @@
 extern const int Unknown_AEBBDC = -1;	// 0xAEBBDC: the object's plain .rdata, before the factory's vtable; the client never reads it  // NAME 1 neutral: never read
 template void ExprMathBuildVisitorClass<float>::Visit_Binary(ExprMathTreeBinary *);  // 0x4CB260  // NAME 2 builder: binary visitor
 // @0x4C7BA0
-RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const char *s)
+RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s)
 {
 	return Expr_Math_Float(flags, s, NULL);
 }
@@ -20,7 +20,7 @@ RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const
 
 
 // @0x4C7BE0
-RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const char *s, std::vector<std::string> *names)
+RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s, std::vector<std::string> *names)
 {
 	FAIL_IF(!s) return NULL;
 
@@ -28,7 +28,7 @@ RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const
 	ExprMathParser *parser = ExprMathParserFactoryClass::Create(flags);
 	ExprMathFloatFactoryClass factory(flags);
 	ExprMathBuilderClass<float> builder(lexer, parser, &factory);
-	RefCountPtr<ExprMathEvalClass<float> > result = builder.Build(s, names);
+	RefCountPtr<ExprMathEval<float> > result = builder.Build(s, names);
 	delete lexer;
 	delete parser;
 	return result;
@@ -39,7 +39,7 @@ RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const
 class ExprMathFloatPowerClass : public ExprMathEvalBinaryClass<float>	// NAME 3 [ExprMathFloatPowerClass]
 {
 public:
-	ExprMathFloatPowerClass(const RefCountPtr<ExprMathEvalClass<float> > &left, const RefCountPtr<ExprMathEvalClass<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}
+	ExprMathFloatPowerClass(const RefCountPtr<ExprMathEval<float> > &left, const RefCountPtr<ExprMathEval<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}
 	virtual float Evaluate(ExprMathContextClass<float> *context) { return pow(m_left->Evaluate(context), m_right->Evaluate(context)); }
 };
 
@@ -47,7 +47,7 @@ public:
 class ExprMathFloatModuloClass : public ExprMathEvalBinaryClass<float>	// NAME 3 [ExprMathFloatModuloClass]
 {
 public:
-	ExprMathFloatModuloClass(const RefCountPtr<ExprMathEvalClass<float> > &left, const RefCountPtr<ExprMathEvalClass<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}
+	ExprMathFloatModuloClass(const RefCountPtr<ExprMathEval<float> > &left, const RefCountPtr<ExprMathEval<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}
 	virtual float Evaluate(ExprMathContextClass<float> *context) { return fmod(m_left->Evaluate(context), m_right->Evaluate(context)); }
 };
 
@@ -63,10 +63,10 @@ ExprMathFloatFactoryClass::ExprMathFloatFactoryClass(unsigned int flags) :
 ExprMathFloatFactoryClass::PtrType ExprMathFloatFactoryClass::Create_Binary(const std::string &name, const PtrType &left, const PtrType &right)
 {
 	if (name == "^") {
-		return Create_NEW((ExprMathEvalClass<float> *)new ExprMathFloatPowerClass(left, right));
+		return Create_NEW((ExprMathEval<float> *)new ExprMathFloatPowerClass(left, right));
 	}
 	if (name == "%") {
-		return Create_NEW((ExprMathEvalClass<float> *)new ExprMathFloatModuloClass(left, right));
+		return Create_NEW((ExprMathEval<float> *)new ExprMathFloatModuloClass(left, right));
 	}
 	PtrType result;
 	if ((m_flags & 1) && (result = ExprMathArithmeticOpsClass<float>::Create_Binary(name, left, right))) {
@@ -120,14 +120,14 @@ ExprMathFloatFactoryClass::PtrType ExprMathFloatFactoryClass::Create_Unary(const
 // @0x4C8690
 ExprMathFloatFactoryClass::PtrType ExprMathFloatFactoryClass::Create_Constant(const std::string &text)
 {
-	return Create_NEW((ExprMathEvalClass<float> *)new ExprMathConstantClass<float>((float)atof(text.c_str())));
+	return Create_NEW((ExprMathEval<float> *)new ExprMathConstantClass<float>((float)atof(text.c_str())));
 }
 
 
 // @0x4C8710
 ExprMathFloatFactoryClass::PtrType ExprMathFloatFactoryClass::Create_Variable(const std::string &name)
 {
-	return Create_NEW((ExprMathEvalClass<float> *)new ExprMathVariableClass<float>(name.c_str()));
+	return Create_NEW((ExprMathEval<float> *)new ExprMathVariableClass<float>(name.c_str()));
 }
 
 
