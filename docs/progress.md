@@ -22,6 +22,17 @@ Newest first within each section. Dates are when the entry was written.
   name, so "guard numbers first" was the wrong plan for the rest: their key hashes a name we made up.
 - **Refused:** one shared header short of static members as the cause of all (best score 15.8, shuffled objects reach 16.6 in
   5 %). No `$E` initialiser has a thunk, so the thunk table does not tell the counter.
+- **Lead for a contributor:** #810's `ControlKeysManager::KeyDefinitionClass`, as a nested class, puts `_KeyDefinitions` at key
+  372, inside its window 211..422 (our type: 889). One wrong name in five would pass, but it is independent of the 12 of 38
+  thunk slots. The rename is offered to vessellaj; not done here.
+- **State:** all of it is on #816; the progress cards were regenerated (last done 12-13). #809 passed `vc6-verify` and waits
+  for its landing; #810 is on the user's hold. Verified: build, pairs, strict two-stage link, tools/re tests. Not run: the
+  client with these changes. The prepush check does not regenerate names-review.md: run `tools/re/names.py` after any edit
+  that moves tagged lines (#816's first `checks` run failed on it).
+- **Next:** the header that skillnam and bandwidthaccounting include and ours do not. Start: `python tools/re/bsskey.py
+  classes`, then `diagnose skillnam`. sclient.h alone brings skillnam to about 99, one short, as it does
+  control_keys_manager: look for what that header (or one with it) lacks. Scratch, not in git: `.work/wt/bss2/.work/bss`
+  (`hdr.json` / `hdrlib.json`: the counter cost of 756 app and 403 library headers; `gaps.py`: every size step).
 
 ### 2026-12-22 (coordinator session with the user): the 22 proven class names in the source, 258 more thunk slots confirmed
 
@@ -239,14 +250,14 @@ a branch the loss valve stopped. Anything else a builder proposes is the coordin
 Open work only. Figures come from the tools named; re-run them, do not copy them forward. The leads of the list this
 replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 
-**The finish line** (D330; exact image at tools/bsskey, 2026-12-21, `imagediff.py --exact`, `imageresidue.py`): 7,973,687 of
-8,053,720 bytes equal outside the thunk table, 99.01 %. Beside it (D331): 10,110 of 19,983 thunk slots confirmed, 50.6 % (2026-12-22).
+**The finish line** (D330; exact image at wt/bss2, 2026-12-21, `imagediff.py --exact`, `imageresidue.py`): 7,972,911 of
+8,053,720 bytes equal outside the thunk table, 99.00 %. Beside it (D331): 10,110 of 19,983 thunk slots confirmed, 50.6 % (2026-12-22).
 
 | What differs, outside thunk references | Bytes | Work |
 |---|---|---|
-| Address operands in functions, nearly all `.bss` | 40,577 | 1 |
-| Code bytes of functions, all in displaced bodies | 18,356 | 2 |
-| Everything else (fill, tail, `.reloc`, `.rdata`, `.data`) | about 14,800 | 3 |
+| Address operands in functions, nearly all `.bss` | 40,852 | 1 |
+| Code bytes of functions, all in displaced bodies | 18,782 | 2 |
+| Everything else (fill, tail, `.reloc`, `.rdata`, `.data`) | about 14,900 | 3 |
 
 1. **`.bss` order** ([data/bss-order.md](data/bss-order.md), 39 of 216 objects). It is also behaviour: #703. Work it in address order: a region is right only
    once every size step before it is (`bsskey.py sizes`). First the plain guards of the wrong class (`bsskey.py classes`:
