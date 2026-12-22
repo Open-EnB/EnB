@@ -6,7 +6,7 @@
 #include "..\..\wwlib\inisup.h"
 
 std::hash_map<std::string, FactionDatabaseClass::FactionStruct> FactionDatabaseClass::_Factions;
-int FactionDatabaseClass::UseCount;
+int FactionDatabaseClass::UseCount = 0;
 // 0x7E4BE0
 void FactionDatabaseClass::Init()
 {

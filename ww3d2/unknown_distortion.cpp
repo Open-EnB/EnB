@@ -32,7 +32,7 @@
 ** As a file static, VC6 loads the inlined Add's vtable before the growth sum (0x995E20, 0x996180 differ).
 */
 DynamicVectorClass<UnknownDistortionClass *>			UnknownDistortionClass::DistortionList;
-static bool														DistortionEnabled;
+static bool														DistortionEnabled = false;
 
 
 // Called when a render device is set (0x995DC0): the back buffer must fit in a texture

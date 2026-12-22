@@ -14,7 +14,7 @@
 
 static std::string _Empty;  // NAME 2: 0xBE7B80, what the accessors return without a definition
 std::hash_map<unsigned int, ControlKeysManager> ControlKeysRegistry::_Instances;  // 0xBE7BE0: hash_map() 0x71D2F0 and its destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)  // NAME 5 assert
-unsigned int ControlKeysManager::_NumKeyDefs;
+unsigned int ControlKeysManager::_NumKeyDefs = 0;
 std::vector<KeyMappingStruct> ControlKeysManager::_DefaultPSW;
 std::vector<KeyMappingStruct> ControlKeysManager::_DefaultSIM;
 std::vector<KeyMappingStruct> ControlKeysManager::DefaultUserKeys;

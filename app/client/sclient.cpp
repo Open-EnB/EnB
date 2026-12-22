@@ -296,7 +296,7 @@ void Unknown_740050(const char *text, const char *delimiters, unsigned max, std:
 
 
 static std::string Unknown_BE81B0("megan_wlc.wav");	// 0xBE81B0: not used (its initialiser 0x740400 and atexit destructor 0x7404C0 sit between 0x740050 and the constructor)  // NAME 1 [Unknown_BE81B0]: neutral (D10)
-static int INIUsers;									// 0xBE81C0: Load_INIs / Unload_INIs  // NAME 2: what it counts
+static int INIUsers = 0;								// 0xBE81C0: Load_INIs / Unload_INIs  // NAME 2: what it counts
 struct TestEffectStruct; static std::vector<TestEffectStruct> Unknown_BE7D80;	// 0xBE7D80: testeffects.ini's records (0x74CA90; initialiser 0x740530, atexit 0x740570)  // NAME 1: neutral (D10)
 // 0x7405E0
 SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
