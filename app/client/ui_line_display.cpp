@@ -178,7 +178,7 @@ LineDisplayInterface::~LineDisplayInterface()
 {
 	Unknown_BE67BC->Unload("fc_line_display.ini");
 	Clear();
-	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
+	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {  // NAME 2 builder
 		delete *line;
 	}
 	Queue.clear();
@@ -485,14 +485,14 @@ void LineDisplayInterface::Add_Line(const char *text, int display_time, const ch
 		if (!count) {
 			return;
 		}
-		std::vector<LineDisplayInterface::LineStruct *>::iterator pos = Queue.begin();
+		std::vector<LineDisplayInterface::LineStruct *>::iterator pos = Queue.begin();  // NAME 2 builder
 		while (pos != Queue.end() && (*pos)->Priority <= priority) {
 			pos++;
 		}
 		for (int index = count - 1; index >= 0; index--) {
 			const char *line_text = wrap->Get(index);
 			if (line_text) {
-				LineDisplayInterface::LineStruct *line = new LineDisplayInterface::LineStruct;
+				LineDisplayInterface::LineStruct *line = new LineDisplayInterface::LineStruct;  // NAME 2 builder
 				line->Font = font;
 				line->Text = Format_Line(line_text, count, index);
 				line->DisplayTimeMS = display_time;
@@ -531,7 +531,7 @@ void LineDisplayInterface::Show_Ephemeral(const char *type)
 
 void LineDisplayInterface::Flush_Lines()
 {
-	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
+	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {  // NAME 2 builder
 		History.push_back(*line);
 	}
 	Queue.clear();

@@ -39,7 +39,7 @@ protected:
 // The token tree's node: 0x1C bytes, a flag and the children by character (an SGI hash_map of 100 buckets).
 struct ExprLexerMatchList::Node	// NAME 5 thunk confirmed; was ExprLexerMatchNodeStruct
 {
-	Node() :
+	Node() :  // NAME 5 thunk confirmed
 		Terminal(false)
 	{
 	}
@@ -47,7 +47,7 @@ struct ExprLexerMatchList::Node	// NAME 5 thunk confirmed; was ExprLexerMatchNod
 	~Node();		// 0x4C65D0  // NAME 3 [~Node, Node]: dtor
 
 	bool Terminal;														// +0  // NAME 2 builder [Terminal]: a listed token ends here
-	std::hash_map<char, ExprLexerMatchList::Node *> Children;			// +4  // NAME 3 [Children]
+	std::hash_map<char, ExprLexerMatchList::Node *> Children;			// +4  // NAME 2 builder [Children 2]
 };
 
 #endif

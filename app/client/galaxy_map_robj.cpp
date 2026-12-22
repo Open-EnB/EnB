@@ -51,7 +51,7 @@ static float _max_tile = 0.0f;		// 0xBE8720: the line's tile factor at 256  // N
 
 
 // @0x7B2B30
-GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapClass::SystemData> &system) :
+GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapClass::SystemData> &system) :  // NAME 2 builder
 	DynamicMeshClass(_max_polys, _max_verts), UVFlags(system->HashID),
 	Color(system->Color),
 	NameOffset(0, 0),

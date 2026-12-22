@@ -181,11 +181,11 @@ void ControlKeysManager::Initialize(SpaceClientClass *sclient)  // NAME 5 thunk 
 
 
 
-void ControlKeysManager::Find_Mappings(std::vector<ControlKeysManager::KeyMappingClass *> *vector, int context)
+void ControlKeysManager::Find_Mappings(std::vector<ControlKeysManager::KeyMappingClass *> *vector, int context)  // NAME 2 builder [vector 2]
 {
 	FAIL_IF(!vector) return;
 	vector->clear();
-	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {  // NAME 2 builder
 		if (it->Get_Context() == context) vector->push_back(&*it);
 	}
 }
@@ -194,7 +194,7 @@ void ControlKeysManager::Find_Mappings(std::vector<ControlKeysManager::KeyMappin
 
 
 
-ControlKeysManager::KeyMappingClass *ControlKeysManager::Set_Key(ControlKeysManager::KeyMappingClass *entry, int set, const ControlKeyStruct &key, bool force)
+ControlKeysManager::KeyMappingClass *ControlKeysManager::Set_Key(ControlKeysManager::KeyMappingClass *entry, int set, const ControlKeyStruct &key, bool force)  // NAME 2 builder [entry 2, set 2, key 2, force 2]
 {
 	FAIL_IF((unsigned int)set > NUM_MAPPING_SETS) return NULL;
 	if (!key.Key) {
@@ -202,7 +202,7 @@ ControlKeysManager::KeyMappingClass *ControlKeysManager::Set_Key(ControlKeysMana
 		entry->Keys[set].Modifiers = 0;
 		return NULL;
 	}
-	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {  // NAME 2 builder
 		for (int i = 0; i < NUM_MAPPING_SETS; i++) {
 			ControlKeyStruct &k = it->Keys[i];
 			if (k.Key == key.Key && k.Modifiers == key.Modifiers) {
@@ -217,7 +217,7 @@ ControlKeysManager::KeyMappingClass *ControlKeysManager::Set_Key(ControlKeysMana
 }
 
 // 0x71A940 (no caller in the client: Add_Keys_To_List / Remove_Keys_From_List inline it)
-ControlKeyStruct &ControlKeysManager::Get_Key(ControlKeysManager::KeyMappingClass *entry, int set)
+ControlKeyStruct &ControlKeysManager::Get_Key(ControlKeysManager::KeyMappingClass *entry, int set)  // NAME 2 builder [entry 2, set 2]
 {
 	return entry->Keys[set];
 }
@@ -247,7 +247,7 @@ int ControlKeysManager::Add_Keys_To_List(ControlKeyListClass *keylist, const std
 	FAIL_IF(def->Get_Index() >= UserKeys.size()) return -1;
 
 	int count = 0;
-	ControlKeysManager::KeyMappingClass &mapping = UserKeys[def->Get_Index()];
+	ControlKeysManager::KeyMappingClass &mapping = UserKeys[def->Get_Index()];  // NAME 2 builder
 	for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 		KernelEventClass combo = Get_Key(&mapping, set);
 
@@ -276,7 +276,7 @@ int ControlKeysManager::Remove_Keys_From_List(ControlKeyListClass *keylist, cons
 	FAIL_IF(def->Get_Index() >= RestoreKeys.size()) return -1;
 
 	int count = 0;
-	ControlKeysManager::KeyMappingClass &mapping = RestoreKeys[def->Get_Index()];
+	ControlKeysManager::KeyMappingClass &mapping = RestoreKeys[def->Get_Index()];  // NAME 2 builder
 	for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 		KernelEventClass combo = Get_Key(&mapping, set);
 
@@ -347,7 +347,7 @@ const std::string &ControlKeysManager::Get_Key_Name(const ControlKeyValueStruct 
 void ControlKeysManager::Build_User_Keys_Map()
 {
 	UserKeysMap.clear();
-	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {  // NAME 2 builder
 		for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 			unsigned int event = (it->Keys[set].Modifiers << 16) | it->Keys[set].Key;
 			if (event) {
@@ -462,7 +462,7 @@ void ControlKeysManager::Load_Key_Definitions()
 
 
 
-void ControlKeysManager::Load_Keys(std::vector<ControlKeysManager::KeyMappingClass> *keys, const char *section)
+void ControlKeysManager::Load_Keys(std::vector<ControlKeysManager::KeyMappingClass> *keys, const char *section)  // NAME 2 builder [keys 2, section 2]
 {
 	FAIL_IF(!keys) return;
 
@@ -522,7 +522,7 @@ void ControlKeysManager::Load_Keys(std::vector<ControlKeysManager::KeyMappingCla
 }
 
 
-void ControlKeysManager::Save_Keys_To_Ini(std::vector<ControlKeysManager::KeyMappingClass> *keys, const char *section)
+void ControlKeysManager::Save_Keys_To_Ini(std::vector<ControlKeysManager::KeyMappingClass> *keys, const char *section)  // NAME 2 builder [keys 2, section 2]
 {
 	FAIL_IF(!keys) return;
 	FAIL_IF(!section) return;
@@ -530,7 +530,7 @@ void ControlKeysManager::Save_Keys_To_Ini(std::vector<ControlKeysManager::KeyMap
 	INIClass ini("keymap.ini");
 	ini.Clear(section);
 	ini.Put_String("Default", "User", section);
-	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = keys->begin(); it != keys->end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = keys->begin(); it != keys->end(); ++it) {  // NAME 2 builder
 		for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 			char buffer[32];
 			sprintf(buffer, "%d_", set + 1);
@@ -549,7 +549,7 @@ void ControlKeysManager::Save_Keys_To_Ini(std::vector<ControlKeysManager::KeyMap
 
 
 
-void ControlKeysManager::Copy_Keys(std::vector<ControlKeysManager::KeyMappingClass> *to, const std::vector<ControlKeysManager::KeyMappingClass> &from)
+void ControlKeysManager::Copy_Keys(std::vector<ControlKeysManager::KeyMappingClass> *to, const std::vector<ControlKeysManager::KeyMappingClass> &from)  // NAME 2 builder [to 2, from 2]
 {
 	FAIL_IF(!to) return;
 	FAIL_IF(from.size() != _NumKeyDefs) return;
@@ -558,8 +558,8 @@ void ControlKeysManager::Copy_Keys(std::vector<ControlKeysManager::KeyMappingCla
 		G_ASSERT(to->empty());
 		to->resize(_NumKeyDefs);
 	}
-	std::vector<ControlKeysManager::KeyMappingClass>::iterator d = to->begin();
-	std::vector<ControlKeysManager::KeyMappingClass>::const_iterator s = from.begin();
+	std::vector<ControlKeysManager::KeyMappingClass>::iterator d = to->begin();  // NAME 1 neutral: the use does not say what it is
+	std::vector<ControlKeysManager::KeyMappingClass>::const_iterator s = from.begin();  // NAME 1 neutral: the use does not say what it is
 	for (unsigned int i = 0; i < _NumKeyDefs; i++) *d++ = *s++;
 }
 
@@ -568,7 +568,7 @@ void ControlKeysManager::Copy_Keys(std::vector<ControlKeysManager::KeyMappingCla
 
 
 // 0x71C710: exact with the definitions loop inside the resize branch, clear() (its erase 0x71E850 out of line) and the keys cleared per set from an empty key
-void ControlKeysManager::Reset_Keys(std::vector<ControlKeysManager::KeyMappingClass> *keys)
+void ControlKeysManager::Reset_Keys(std::vector<ControlKeysManager::KeyMappingClass> *keys)  // NAME 2 builder [keys 2]
 {
 	FAIL_IF(!_NumKeyDefs) return;
 
@@ -587,7 +587,7 @@ void ControlKeysManager::Reset_Keys(std::vector<ControlKeysManager::KeyMappingCl
 		}
 	} else {
 		ControlKeyStruct empty;
-		for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = keys->begin(); it != keys->end(); ++it) { for (int set = 0; set < NUM_MAPPING_SETS; set++) it->Keys[set] = empty; }
+		for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = keys->begin(); it != keys->end(); ++it) { for (int set = 0; set < NUM_MAPPING_SETS; set++) it->Keys[set] = empty; }  // NAME 2 builder [set 2]
 	}
 }
 
@@ -637,7 +637,7 @@ ControlKeyValueStruct::ControlKeyValueStruct(unsigned int value)
 
 
 // 0x71CAB0: exact once 0x42B7E0 takes inpkeys.h's KernelEventClass (FU1)
-std::string &ControlKeysManager::KeyMappingClass::Get_Key_Text(int set, std::string &out)
+std::string &ControlKeysManager::KeyMappingClass::Get_Key_Text(int set, std::string &out)  // NAME 2 builder [set 2, out 2]
 {
 	FAIL_IF((unsigned int)set > NUM_MAPPING_SETS) {
 		out.erase();

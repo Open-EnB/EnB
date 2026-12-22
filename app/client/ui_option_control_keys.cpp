@@ -287,7 +287,7 @@ bool OptionControlKeysInterface::Process_Input(int key)
 
 
 
-	std::vector<ControlKeysManager::KeyMappingClass *>::iterator keys_it = CurrentKeys.begin();
+	std::vector<ControlKeysManager::KeyMappingClass *>::iterator keys_it = CurrentKeys.begin();  // NAME 2 builder
 	int count = (int)(Slider->Get_Value() + lp);		// NAME 1: neutral (D10)
 	while (count--) {
 		FAIL_IF(keys_it == CurrentKeys.end()) break;
@@ -503,7 +503,7 @@ void OptionControlKeysInterface::Set_Context(int context)
 // 0x5CB9D0
 void OptionControlKeysInterface::Refresh()
 {
-	std::vector<ControlKeysManager::KeyMappingClass *>::iterator keys_it = CurrentKeys.begin();
+	std::vector<ControlKeysManager::KeyMappingClass *>::iterator keys_it = CurrentKeys.begin();  // NAME 2 builder
 	TopRow = (int)Slider->Get_Value();
 	if (TopRow > 0) {
 		keys_it += TopRow;

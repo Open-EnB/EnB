@@ -36,7 +36,7 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 // tinted by its colour): the mesh made unique, its passes, two texture stages, shader and vertex material replaced and
 // its material info rebuilt; anything else recurses over its sub-objects
 // @0x80EAF0
-static void (Unknown_80EAF0)(RenderObjClass *robj, DecalPacketClass::DecalStruct *slots, DecalLibraryClass *decal_ini)	// NAME 1 [all]: what 0x80E8C0 passes (the name in parentheses: clienttest.py stands the calls in by a macro)
+static void (Unknown_80EAF0)(RenderObjClass *robj, DecalPacketClass::DecalStruct *slots, DecalLibraryClass *decal_ini)	// NAME 1 neutral [all 1]: what 0x80E8C0 passes (the name in parentheses: clienttest.py stands the calls in by a macro)
 {
 	FAIL_IF(!robj) return;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -420,9 +420,9 @@ static void Unknown_810130(RenderObjClass *robj, TextureClass *texture, const Ve
 
 
 // @0x80E8C0
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalPacketClass::DecalStruct> &decals, DecalLibraryClass *decal_ini)
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalPacketClass::DecalStruct> &decals, DecalLibraryClass *decal_ini)  // NAME 1 neutral: the use does not say what it is
 {
-	DecalPacketClass::DecalStruct slots[MAX_NUM_DECAL_SLOTS];
+	DecalPacketClass::DecalStruct slots[MAX_NUM_DECAL_SLOTS];  // NAME 2 builder
 	int i;
 	for (i = 0; i < MAX_NUM_DECAL_SLOTS; i++) {
 		slots[i].Unknown04 = 0x7FFFFFF;

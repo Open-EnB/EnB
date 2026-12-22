@@ -8,7 +8,7 @@
 
 template void ExprMathBuildVisitorClass<int>::Visit_Binary(ExprMathTreeBinary *);  // 0x4CFB00  // NAME 2 builder: binary visitor
 // @0x4CBAF0
-RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s)
+RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s)  // NAME 2 builder
 {
 	return Expr_Math_Int(flags, s, NULL);
 }
@@ -17,7 +17,7 @@ RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s)
 
 
 // @0x4CBB30
-RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s, std::vector<std::string> *names)
+RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s, std::vector<std::string> *names)  // NAME 2 builder
 {
 	FAIL_IF(!s) return NULL;
 
@@ -25,7 +25,7 @@ RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s,
 	ExprMathParser *parser = ExprMathParserFactoryClass::Create(flags);
 	ExprMathIntFactoryClass factory(flags);
 	ExprMathBuilderClass<int> builder(lexer, parser, &factory);
-	RefCountPtr<ExprMathEval<int> > result = builder.Build(s, names);
+	RefCountPtr<ExprMathEval<int> > result = builder.Build(s, names);  // NAME 2 builder
 	delete lexer;
 	delete parser;
 	return result;
@@ -39,7 +39,7 @@ template <class T>
 class ExprMathIntModuloClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathIntModuloClass]
 {
 public:
-	ExprMathIntModuloClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathIntModuloClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_left->Evaluate(context) % m_right->Evaluate(context); }
 };
 

@@ -74,7 +74,7 @@ public:
 class AttributeDirectory::Mod  // NAME 5 thunk confirmed; was AttribModClass
 {
 public:
-	virtual ~Mod() {}												// 0x4D7680
+	virtual ~Mod() {}												// 0x4D7680  // NAME 5 thunk confirmed
 	virtual int Get_Type() = 0;													// slot 1: 0-5, AttributeInfo::Apply_Mod  // NAME 2: what it returns
 	virtual float Get_Value() = 0;												// slot 2  // NAME 2: what it returns
 	virtual void *Get_Owner() { return 0; }									// slot 3, 0x4D76A0  // NAME 2: what it returns
@@ -132,13 +132,13 @@ public:
 	AttributeInfo(const char *name);												// 0x4D6360
 	~AttributeInfo();																	// 0x4D6620
 
-	bool Attach_Mod(AttributeDirectory::Mod *mod);										// 0x4D6820  // NAME 2: as AttributeDirectory's
-	bool Detach_Mod(AttributeDirectory::Mod *mod);										// 0x4D6960  // NAME 2: as AttributeDirectory's
-	bool Attach_Callback(AttributeDirectory::Callback *cb);							// 0x4D6B30  // NAME 2: as AttributeDirectory's
-	bool Detach_Callback(AttributeDirectory::Callback *cb);							// 0x4D6BA0  // NAME 2: as AttributeDirectory's
+	bool Attach_Mod(AttributeDirectory::Mod *mod);										// 0x4D6820  // NAME 2 builder [mod 2]: as AttributeDirectory's
+	bool Detach_Mod(AttributeDirectory::Mod *mod);										// 0x4D6960  // NAME 2 builder [mod 2]: as AttributeDirectory's
+	bool Attach_Callback(AttributeDirectory::Callback *cb);							// 0x4D6B30  // NAME 2 builder [cb 2]: as AttributeDirectory's
+	bool Detach_Callback(AttributeDirectory::Callback *cb);							// 0x4D6BA0  // NAME 2 builder [cb 2]: as AttributeDirectory's
 	bool Attach_Update(AttributeInfo *dst);									// 0x4D6C40  // NAME 2: as AttributeDirectory's
 	bool Detach_Update(AttributeInfo *dst);									// 0x4D6D10  // NAME 2: as AttributeDirectory's
-	void Apply_Mod(AttributeDirectory::Mod *mod);										// 0x4D6DF0
+	void Apply_Mod(AttributeDirectory::Mod *mod);										// 0x4D6DF0  // NAME 2 builder [mod 2]
 	float Get_Base();																	// 0x4D6F70  // NAME 2: as AttributeDirectory's
 	private: float Compute_Value(); public:																// 0x4D6FC0  // NAME 5 thunk probable; was Calculate
 	int Recalculate();																// 0x4D7060  // NAME 2: as AttributeDirectory's
@@ -186,7 +186,7 @@ class AttribInfoModIteratorClass : public AttribModIteratorClass  // NAME 2: wha
 {
 public:
 	AttribInfoModIteratorClass(AttributeInfo *info);										// 0x4D7E20 (no caller: Get_Mods inlines it)
-	virtual AttributeDirectory::Mod *Get_Mod() { return *Cur; }							// 0x4D7BB0
+	virtual AttributeDirectory::Mod *Get_Mod() { return *Cur; }							// 0x4D7BB0  // NAME 2 builder
 	virtual const char *Get_Name() { return Info->Name.c_str(); }				// 0x4D7BD0
 	virtual bool Is_Done() { return Cur == End; }									// 0x4D7BF0
 	virtual AttribModIteratorClass *Clone() { return new AttribInfoModIteratorClass(*this); }	// 0x4D7C20
@@ -204,7 +204,7 @@ class AttribDirModIteratorClass : public AttribModIteratorClass  // NAME 2: what
 {
 public:
 	AttribDirModIteratorClass(AttributeDirectory *dir);										// 0x4D8120
-	virtual AttributeDirectory::Mod *Get_Mod() { return *ModCur; }						// 0x4D7930
+	virtual AttributeDirectory::Mod *Get_Mod() { return *ModCur; }						// 0x4D7930  // NAME 2 builder
 	virtual const char *Get_Name() { return (*MapCur).first.c_str(); }		// 0x4D7950
 	virtual bool Is_Done() { return ModCur == ModEnd && MapCur == MapEnd; }	// 0x4D7980
 	virtual AttribModIteratorClass *Clone() { return new AttribDirModIteratorClass(*this); }	// 0x4D79B0
@@ -224,10 +224,10 @@ public:
 class AttributeDirectory::ModIterator  // NAME 5 thunk confirmed; was AttribModIterator
 {
 public:
-	ModIterator();																	// 0x4D7C90
-	ModIterator(AttribModIteratorClass *iterator);						// 0x4D7CB0
-	ModIterator(const AttributeDirectory::ModIterator &src);								// 0x4D7CD0
-	~ModIterator();																// 0x4D7D20
+	ModIterator();																	// 0x4D7C90  // NAME 5 thunk confirmed
+	ModIterator(AttribModIteratorClass *iterator);						// 0x4D7CB0  // NAME 5 thunk confirmed [iterator 2]
+	ModIterator(const AttributeDirectory::ModIterator &src);								// 0x4D7CD0  // NAME 5 thunk confirmed [src 2]
+	~ModIterator();																// 0x4D7D20  // NAME 5 thunk confirmed
 	AttributeDirectory::ModIterator &operator=(const AttributeDirectory::ModIterator &src);				// 0x4D7D50
 
 	AttributeDirectory::Mod *Get_Mod();															// 0x4D7DA0  // NAME 2: as the iterator's

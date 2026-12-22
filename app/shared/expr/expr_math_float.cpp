@@ -9,7 +9,7 @@
 extern const int Unknown_AEBBDC = -1;	// 0xAEBBDC: the object's plain .rdata, before the factory's vtable; the client never reads it  // NAME 1 neutral: never read
 template void ExprMathBuildVisitorClass<float>::Visit_Binary(ExprMathTreeBinary *);  // 0x4CB260  // NAME 2 builder: binary visitor
 // @0x4C7BA0
-RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s)
+RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s)  // NAME 2 builder
 {
 	return Expr_Math_Float(flags, s, NULL);
 }
@@ -20,7 +20,7 @@ RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char
 
 
 // @0x4C7BE0
-RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s, std::vector<std::string> *names)
+RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s, std::vector<std::string> *names)  // NAME 2 builder
 {
 	FAIL_IF(!s) return NULL;
 
@@ -28,7 +28,7 @@ RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char
 	ExprMathParser *parser = ExprMathParserFactoryClass::Create(flags);
 	ExprMathFloatFactoryClass factory(flags);
 	ExprMathBuilderClass<float> builder(lexer, parser, &factory);
-	RefCountPtr<ExprMathEval<float> > result = builder.Build(s, names);
+	RefCountPtr<ExprMathEval<float> > result = builder.Build(s, names);  // NAME 2 builder
 	delete lexer;
 	delete parser;
 	return result;
@@ -39,7 +39,7 @@ RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char
 class ExprMathFloatPowerClass : public ExprMathEvalBinaryClass<float>	// NAME 3 [ExprMathFloatPowerClass]
 {
 public:
-	ExprMathFloatPowerClass(const RefCountPtr<ExprMathEval<float> > &left, const RefCountPtr<ExprMathEval<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}
+	ExprMathFloatPowerClass(const RefCountPtr<ExprMathEval<float> > &left, const RefCountPtr<ExprMathEval<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual float Evaluate(ExprMathContextClass<float> *context) { return pow(m_left->Evaluate(context), m_right->Evaluate(context)); }
 };
 
@@ -47,7 +47,7 @@ public:
 class ExprMathFloatModuloClass : public ExprMathEvalBinaryClass<float>	// NAME 3 [ExprMathFloatModuloClass]
 {
 public:
-	ExprMathFloatModuloClass(const RefCountPtr<ExprMathEval<float> > &left, const RefCountPtr<ExprMathEval<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}
+	ExprMathFloatModuloClass(const RefCountPtr<ExprMathEval<float> > &left, const RefCountPtr<ExprMathEval<float> > &right) : ExprMathEvalBinaryClass<float>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual float Evaluate(ExprMathContextClass<float> *context) { return fmod(m_left->Evaluate(context), m_right->Evaluate(context)); }
 };
 

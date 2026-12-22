@@ -37,7 +37,7 @@ class PetitionPlayerEntryInterface::NameInterface : public ChatPanelUIBase	// NA
 {
 public:
 	NameInterface(SpaceClientClass *client);			// 0x5D6AA0 (deleting 0x5D6AF0; inlined in 0x5D61E0)  // NAME 1 [client]: ChatPanelUIBase's
-	virtual ~NameInterface();				// 0x5D6B20
+	virtual ~NameInterface();				// 0x5D6B20  // NAME 5 thunk confirmed
 	virtual void One_Time();							// +0x54 0x5D6BC0 ('hsi03a': 'exit_Import', 'Entry_Field01', the name box)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Update_Render();							// +0x60 0x5D6DC0 (FAIL_IF '!NameEditor': the name box's text through 0x4BE9D0 while it has the focus)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5D6EE0 (FAIL_IF '!NameEditor', '!sclient': 1 the target's name imported, 2 the focus)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual

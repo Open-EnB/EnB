@@ -3,7 +3,7 @@
 #include "..\shared\unknown_4a1590.h"
 #include <stdio.h>
 
-DecalPacketClass::DecalPacketClass(int game_id, const std::vector<DecalPacketClass::DecalStruct> &decals) :
+DecalPacketClass::DecalPacketClass(int game_id, const std::vector<DecalPacketClass::DecalStruct> &decals) :  // NAME 5 thunk confirmed [game_id 2, decals 2]
 	GameID(game_id),
 	Decals(decals)
 {
@@ -17,7 +17,7 @@ DecalPacketClass::DecalPacketClass(PacketClass *raw)
 	raw->Get_Data(&count, sizeof(count));
 	Decals.reserve(count);
 	for (int i = 0; i < count; i++) {
-		DecalPacketClass::DecalStruct decal;
+		DecalPacketClass::DecalStruct decal;  // NAME 2 builder
 		raw->Get_Data(&decal.Unknown00, sizeof(decal.Unknown00));
 		raw->Get_Data(&decal.Unknown04, sizeof(decal.Unknown04));
 		raw->Get_Data(&decal.Unknown08, sizeof(decal.Unknown08));
@@ -31,7 +31,7 @@ PacketClass *DecalPacketClass::Encode()
 	raw->Add_Data(&GameID, sizeof(GameID));
 	int count = Decals.size();
 	raw->Add_Data(&count, sizeof(short));
-	for (std::vector<DecalPacketClass::DecalStruct>::iterator it = Decals.begin(); it != Decals.end(); ++it) {
+	for (std::vector<DecalPacketClass::DecalStruct>::iterator it = Decals.begin(); it != Decals.end(); ++it) {  // NAME 2 builder
 		raw->Add_Data(&it->Unknown00, sizeof(it->Unknown00));
 		raw->Add_Data(&it->Unknown04, sizeof(it->Unknown04));
 		raw->Add_Data(&it->Unknown08, sizeof(it->Unknown08));

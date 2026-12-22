@@ -28,7 +28,7 @@ template <class T>
 class ExprMathEvalFactoryClass	// NAME 3 [ExprMathEvalFactoryClass]
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 	virtual PtrType Create_Binary(const std::string &name, const PtrType &left, const PtrType &right) = 0;	// NAME 3 [Create_Binary]
 	virtual PtrType Create_Unary(const std::string &name, const PtrType &child) = 0;						// NAME 3 [Create_Unary]
 	virtual PtrType Create_Constant(const std::string &text) = 0;											// NAME 3 [Create_Constant]
@@ -40,7 +40,7 @@ template <class T>
 class ExprMathBuildVisitorClass : public ExprMathTreeVisitorClass	// NAME 3 [ExprMathBuildVisitorClass]
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 
 	ExprMathBuildVisitorClass(ExprMathEvalFactoryClass<T> *factory) : m_factory(factory)
 	{
@@ -118,7 +118,7 @@ template <class T>
 class ExprMathBuilderClass	// NAME 3 [ExprMathBuilderClass]
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 
 	ExprMathBuilderClass(ExprLexer *lexer, ExprMathParser *parser, ExprMathEvalFactoryClass<T> *factory) :
 		m_lexer(lexer), m_parser(parser), m_factory(factory) {}

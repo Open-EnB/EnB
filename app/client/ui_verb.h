@@ -36,7 +36,7 @@ public: class ButtonClass;
 	void Set_Verbs(const std::set<VerbEnum> &verbs);	// 0x658F40 (for each verb Add_Verb)  // NAME 5 thunk probable [verbs 3]; was Unknown_658F40 taking a pointer: the const reference hashes into the slot (chance 0.0024)
 	void Update_Verbs(const std::set<VerbEnum> &adds, const std::set<VerbEnum> &drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 5 thunk probable [adds 2, drops 2]; was Unknown_659010 taking pointers: VERB_UPDATE's fields, both const references (chance 0.021)
 	ClientObjectClass *Get_Object() { return(Object); }	// NAME 2 builder; was Get_Target: GClass's slot +0x48 is Get_Target (thunk order), which this would override with another return type
-	ButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 3 agree qwen+sonnet: what it does
+	ButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 3 agree qwen+sonnet [verb 2]: what it does
 	protected: void Add_Verb_Button(VerbEnum verb); public:						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable [verb 2] ; was Add_Verb
 	private: void Refresh_Verb(VerbEnum verb); public:					// 0x659710 (G_ASSERT 'vb')  // NAME 5 thunk probable [verb 2] ; was Update_Verb
 	void Clear_Buttons();								// 0x659870  // NAME 3 agree qwen+sonnet: what it does
@@ -55,8 +55,8 @@ class VerbInterface::ButtonClass : public UIMeshBttnClass	// NAME 5 thunk confir
 {
 public:
 	ButtonClass(VerbEnum verb, RenderObjClass *robj, LayerClass &layer);	// NAME 1 neutral [verb 2, robj 1, layer 1]: 0x659980
-	virtual ~ButtonClass();						// +0x00 0x659AA0 (deleting 0x659A70)
-	void Set_Verb(VerbEnum verb);						// 0x659AC0  // NAME 3 agree qwen+sonnet: what it does
+	virtual ~ButtonClass();						// +0x00 0x659AA0 (deleting 0x659A70)  // NAME 5 thunk confirmed
+	void Set_Verb(VerbEnum verb);						// 0x659AC0  // NAME 3 agree qwen+sonnet [verb 2]: what it does
 	VerbEnum Get_Verb();								// 0x659B30 (no callers)  // NAME 3 agree qwen+sonnet: what it does
 	void Start_Flash();									// 0x659B50 (Loot only, once)  // NAME 2: what it does
 	void Stop_Flash();									// 0x659B90 (no callers)  // NAME 2: what it does

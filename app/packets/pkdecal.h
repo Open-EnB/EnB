@@ -43,9 +43,9 @@ public: struct DecalStruct;
 // decal member by member (Vector4's copy constructor), not as a block (rep movsd)
 struct DecalPacketClass::DecalStruct	// NAME 5 thunk confirmed: the packet's 'NumDecals'
 {
-	int Unknown00;	// +0x00
-	int Unknown04;	// +0x04
-	Vector4 Unknown08;	// +0x08 (the inline copies in 0x8805C0 / 0x8807B0 copy it as Vector4's copy constructor does)
+	int Unknown00;	// +0x00  // NAME 1 neutral: the use does not say what it is
+	int Unknown04;	// +0x04  // NAME 1 neutral: the use does not say what it is
+	Vector4 Unknown08;	// +0x08 (the inline copies in 0x8805C0 / 0x8807B0 copy it as Vector4's copy constructor does)  // NAME 1 neutral: the use does not say what it is
 };
 
 // opcode 178 (0x00B2, NAME_DECAL): vtable 0xB0A230, constructor 0x880EE0, 0x40 bytes

@@ -1433,7 +1433,7 @@ Vector3 &GalaxyMapRenderSectorClass::Get_Color(Vector3 &color, bool invert)
 {
 	color.Set(0.35f, 0.35f, 0.35f);
 	if (Explored && System) {
-		GalaxyMapClass::SystemData *sys_data = System->Data.Peek();
+		GalaxyMapClass::SystemData *sys_data = System->Data.Peek();  // NAME 2 builder
 
 
 

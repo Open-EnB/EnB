@@ -91,7 +91,7 @@ public: struct LineStruct;
 	RefCountPtr<LineDisplayTextClass> Find_Text(const char *name);							// 0x5A8C70  // NAME 2: describes what it does
 
 private:
-	LineStruct *Current;															// +0x84 (the assert's name)
+	LineStruct *Current;															// +0x84 (the assert's name)  // NAME 2 builder
 	std::vector<LineStruct *> Queue;												// +0x88: queued, by priority  // NAME 3 agree qwen+sonnet; was Lines: describes what it holds
 	std::vector<LineStruct *> History;											// +0x98: shown  // NAME 3 agree qwen+sonnet: describes what it holds
 	int HistoryIndex;																		// +0xA8: -1 when not browsing  // NAME 3 agree qwen+sonnet: describes what it holds
@@ -111,7 +111,7 @@ struct LineDisplayInterface::LineStruct	// NAME 5 thunk confirmed; was LineDispl
 {
 	std::string Text;																		// +0x00  // NAME 2: describes what it holds
 	std::string Font;																		// +0x10  // NAME 2: describes what it holds
-	unsigned int DisplayTimeMS;																		// +0x20 (the assert's name)
+	unsigned int DisplayTimeMS;																		// +0x20 (the assert's name)  // NAME 2 builder
 	unsigned int Priority;																			// +0x24  // NAME 3 agree qwen+sonnet: describes what it holds
 };
 

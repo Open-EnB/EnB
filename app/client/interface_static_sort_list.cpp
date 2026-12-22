@@ -546,7 +546,7 @@ void InterfaceStaticSortListClass::Remove_Render_Object(RenderObjClass *robj)
 bool InterfaceStaticSortListClass::Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level)
 {
 	FAIL_IF(!CurrentInterface) return false;
-	InterfaceStaticSortListClass::PIPSceneClass *ps = new InterfaceStaticSortListClass::PIPSceneClass(CurrentInterface, scene, camera, poly_budget, sort_level);
+	InterfaceStaticSortListClass::PIPSceneClass *ps = new InterfaceStaticSortListClass::PIPSceneClass(CurrentInterface, scene, camera, poly_budget, sort_level);  // NAME 2 builder
 	PIPScenes[scene.Peek()] = ps;
 	CurrentInterface->Add_PIP(ps);
 	PIPPolyBudget += poly_budget;
@@ -578,7 +578,7 @@ bool InterfaceStaticSortListClass::Remove_PIP_Scene(const RefCountPtr<SimpleScen
 	PIPSceneMapType::iterator pip_it = PIPScenes.find(scene.Peek());
 	FAIL_IF(pip_it == PIPScenes.end()) return false;
 
-	InterfaceStaticSortListClass::PIPSceneClass *pip_scene = (*pip_it).second;
+	InterfaceStaticSortListClass::PIPSceneClass *pip_scene = (*pip_it).second;  // NAME 2 builder
 	PIPScenes.erase(pip_it);
 
 
@@ -685,8 +685,8 @@ void InterfaceStaticSortListClass::InterfaceRenderClass::Render(const RefCountPt
 {
 	if (!PIPScenes.empty()) {
 		int max_sort = MaxSortLevel;
-		std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator it = PIPScenes.begin();
-		InterfaceStaticSortListClass::PIPSceneClass *ps = *it;
+		std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator it = PIPScenes.begin();  // NAME 2 builder
+		InterfaceStaticSortListClass::PIPSceneClass *ps = *it;  // NAME 2 builder
 		int min_sort = ps->SortLevel;
 		for (;;) {
 			if (max_sort > min_sort) {
@@ -788,7 +788,7 @@ void InterfaceStaticSortListClass::InterfaceRenderClass::Render(const RefCountPt
 void InterfaceStaticSortListClass::InterfaceRenderClass::Add_PIP(InterfaceStaticSortListClass::PIPSceneClass *ps)
 {
 	FAIL_IF(!ps) return;
-	for (std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator it = PIPScenes.begin(); it != PIPScenes.end(); ++it) {
+	for (std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator it = PIPScenes.begin(); it != PIPScenes.end(); ++it) {  // NAME 2 builder
 		if (ps->SortLevel >= (*it)->SortLevel) {
 			PIPScenes.insert(it, ps);
 			return;
@@ -802,7 +802,7 @@ void InterfaceStaticSortListClass::InterfaceRenderClass::Add_PIP(InterfaceStatic
 void InterfaceStaticSortListClass::InterfaceRenderClass::Remove_PIP(InterfaceStaticSortListClass::PIPSceneClass *ps)
 {
 	FAIL_IF(!ps) return;
-	std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator find = std::find(PIPScenes.begin(), PIPScenes.end(), ps);
+	std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator find = std::find(PIPScenes.begin(), PIPScenes.end(), ps);  // NAME 2 builder
 
 	FAIL_IF(find == PIPScenes.end()) return;
 	PIPScenes.erase(find);

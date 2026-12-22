@@ -66,10 +66,10 @@ void ExprLexerMatchList::Add_Token(const char *token)
 {
 	FAIL_IF(!token) return;
 
-	ExprLexerMatchList::Node *node = Begin;
+	ExprLexerMatchList::Node *node = Begin;  // NAME 2 builder
 	for (char c = *token; c != '\0'; c = *++token) {
 		if (node->Children[c] == NULL) {
-			ExprLexerMatchList::Node *child = new ExprLexerMatchList::Node;
+			ExprLexerMatchList::Node *child = new ExprLexerMatchList::Node;  // NAME 2 builder
 			node->Children[c] = child;
 			node = child;
 		} else {
@@ -95,12 +95,12 @@ int ExprLexerMatchList::Match(const char *text) const
 {
 	int best = 0;
 	int len = 0;
-	ExprLexerMatchList::Node *node = Begin;
+	ExprLexerMatchList::Node *node = Begin;  // NAME 2 builder
 	for (;;) {
 		if (node->Terminal) {
 			best = len;
 		}
-		std::hash_map<char, ExprLexerMatchList::Node *>::iterator it = node->Children.find(*text);
+		std::hash_map<char, ExprLexerMatchList::Node *>::iterator it = node->Children.find(*text);  // NAME 2 builder
 		if (it == node->Children.end()) {
 			return best;
 		}

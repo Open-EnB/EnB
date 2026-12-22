@@ -34,7 +34,7 @@ inline VerbEnum Verb_Type(VerbEnum verb) { return((VerbEnum)(verb & 0xFFFF0000))
 struct UIVerbButtonMatchStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	UIVerbButtonMatchStruct(VerbEnum type) : Type(type) {}		// NAME 2 [type]: Verb_Type's
-	bool operator () (VerbInterface::ButtonClass *vb) { return(Verb_Type(vb->Get_Verb()) == Type); }
+	bool operator () (VerbInterface::ButtonClass *vb) { return(Verb_Type(vb->Get_Verb()) == Type); }  // NAME 2 builder [vb 2]
 	VerbEnum Type;												// NAME 2: what it holds
 };
 
@@ -137,7 +137,7 @@ bool VerbInterface::Process_Input(int event)
 {
 	SpaceClientClass *client = View->Unknown_20()->Get_Client()->As_Space_Client();	// NAME 2 builder: what it holds
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
-	VerbInterface::ButtonClass *vb = Find_Button((VerbEnum)event);
+	VerbInterface::ButtonClass *vb = Find_Button((VerbEnum)event);  // NAME 2 builder
 
 
 
@@ -342,9 +342,9 @@ void VerbInterface::Update_Verbs(const std::set<VerbEnum> &adds, const std::set<
 }
 
 
-VerbInterface::ButtonClass *VerbInterface::Find_Button(VerbEnum verb)
+VerbInterface::ButtonClass *VerbInterface::Find_Button(VerbEnum verb)  // NAME 2 builder [verb 2]
 {
-	std::vector<VerbInterface::ButtonClass *>::iterator it = std::find_if(Buttons.begin(), Buttons.end(), UIVerbButtonMatchStruct(Verb_Type(verb)));
+	std::vector<VerbInterface::ButtonClass *>::iterator it = std::find_if(Buttons.begin(), Buttons.end(), UIVerbButtonMatchStruct(Verb_Type(verb)));  // NAME 2 builder
 	if (it == Buttons.end()) {
 		return(NULL);
 	}
@@ -372,7 +372,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 
 
 	G_ASSERT(!Is_Active());
-	VerbInterface::ButtonClass *vb = Find_Button(verb);
+	VerbInterface::ButtonClass *vb = Find_Button(verb);  // NAME 2 builder
 	if (vb == NULL) {
 		char name[128];
 		char text[64];
@@ -416,7 +416,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 
 void VerbInterface::Refresh_Verb(VerbEnum verb)  // NAME 5 thunk probable [verb 2]
 {
-	VerbInterface::ButtonClass *vb = Find_Button(verb);
+	VerbInterface::ButtonClass *vb = Find_Button(verb);  // NAME 2 builder
 
 
 
@@ -441,7 +441,7 @@ void VerbInterface::Refresh_Verb(VerbEnum verb)  // NAME 5 thunk probable [verb 
 void VerbInterface::Clear_Buttons()
 {
 	if (!Buttons.empty()) {
-		for (std::vector<VerbInterface::ButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
+		for (std::vector<VerbInterface::ButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {  // NAME 2 builder
 			Mesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
 			Unknown64.Remove_Gadget(*it);
 			GadgetClass::Destroy(*it);
@@ -467,7 +467,7 @@ VerbInterface::ButtonClass::~ButtonClass()
 }
 
 
-void VerbInterface::ButtonClass::Set_Verb(VerbEnum verb)
+void VerbInterface::ButtonClass::Set_Verb(VerbEnum verb)  // NAME 2 builder [verb 2]
 {
 	Verb = verb;
 	if ((verb & 0xFFFF) == 0) {

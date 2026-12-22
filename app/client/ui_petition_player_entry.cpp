@@ -259,7 +259,7 @@ bool PetitionPlayerEntryInterface::Has_Text(bool warn)
 
 
 // 0x5D6AA0
-PetitionPlayerEntryInterface::NameInterface::NameInterface(SpaceClientClass *client) :
+PetitionPlayerEntryInterface::NameInterface::NameInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	NameEditor(NULL)
 {

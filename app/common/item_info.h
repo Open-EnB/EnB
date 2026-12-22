@@ -102,16 +102,16 @@ public: struct FieldStruct;
 	bool Get_Float(ItemInfoEnum iteminfo, float *val);															// 0x840AC0  // NAME 2: what it does
 	void Set_Activated_Effects(const ItemEffectDescriptionClass &effects);								// 0x840B60  // NAME 2: what it does; NAME 1 [effects]
 	void Set_Equip_Effects(const ItemEffectDescriptionClass &effects);									// 0x840DB0  // NAME 2: what it does
-	FieldStruct *Add_Field(ItemInfoEnum iteminfo);															// 0x841000 (the field, added empty when missing)  // NAME 2: what it does
-	FieldStruct *Find_Field(ItemInfoEnum iteminfo);															// 0x8410D0 (NULL: none)  // NAME 2: what it does
-	bool Field_To_String(const FieldStruct *field, std::string &val);								// 0x841100 (does not use the info: its callers leave ecx as it is)  // NAME 2: what it does
+	FieldStruct *Add_Field(ItemInfoEnum iteminfo);															// 0x841000 (the field, added empty when missing)  // NAME 2 builder [iteminfo 2]: what it does
+	FieldStruct *Find_Field(ItemInfoEnum iteminfo);															// 0x8410D0 (NULL: none)  // NAME 2 builder [iteminfo 2]: what it does
+	bool Field_To_String(const FieldStruct *field, std::string &val);								// 0x841100 (does not use the info: its callers leave ecx as it is)  // NAME 2 builder [field 2, val 2]: what it does
 	std::string Get_Delta();																			// 0x841410 ('id:value' per field, the text Apply_Delta reads)  // NAME 2: what it returns
 	void Apply_Delta(const std::string &delta);															// 0x8417B0 (applies an encoded delta)  // NAME 2: what it does; NAME 1 [delta]
 
 	const ItemEffectDescriptionClass &Get_Activated_Effects() const { return(ActivatedEffects); }	// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x527F40 reads it)  // NAME 3 agree qwen+sonnet: its member
 	const ItemEffectDescriptionClass &Get_Equip_Effects() const { return(EquipEffects); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x527F40 reads it)  // NAME 2: its member
 
-	std::vector<FieldStruct> Fields;																// +0x08 (the client's 'Fields.size()')
+	std::vector<FieldStruct> Fields;																// +0x08 (the client's 'Fields.size()')  // NAME 2 builder
 	unsigned char EnumMapping[NUM_ITEM_INFO];															// +0x18 (the client's 'EnumMapping[iteminfo]': the field's index in Fields, 0xFF: none)
 	ItemEffectDescriptionClass ActivatedEffects;														// +0x40  // NAME 3 agree qwen+sonnet: the instance's Get_Activated_Effect_Info delta is applied to it
 	ItemEffectDescriptionClass EquipEffects;															// +0x68  // NAME 2: the instance's Get_Equip_Effect_Info delta is applied to it
