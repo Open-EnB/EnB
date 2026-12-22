@@ -569,7 +569,7 @@ bool ChatPanelInterface::Process_Input(int key)
 			Chat_With_Target();
 			return(true);
 		case 16:
-			if (!Unknown_7CA2D0()->Get_Unknown34()) {
+			if (!Get_Settings_Instance()->Get_Unknown34()) {
 				Unknown_5685C0();
 				UnknownF8 = Create_NEW((ChatPanelUIBase *)new PopupBrowserInterface(Client->As_Space_Client(), 6, "Online Manual", 0));
 				UnknownF8->One_Time();
@@ -1141,7 +1141,7 @@ void ChatPanelInterface::Unknown_565F80()
 			OptionsWindow = Create_NEW((ChatPanelUIBase *)new OptionAccountInterface(Client->As_Space_Client(), 1));
 			break;
 		case 11:
-			if (!Unknown_7CA2D0()->Get_Unknown34()) {
+			if (!Get_Settings_Instance()->Get_Unknown34()) {
 				OptionsWindow = Create_NEW((ChatPanelUIBase *)new PopupBrowserInterface(Client->As_Space_Client(), 5, "Credits", 0));
 				UnknownEC = OptionsWindow.Peek();
 			}
@@ -2086,7 +2086,7 @@ void ChatPanelInterface::Unknown_569A00()
 		Unknown_56C7E0();
 		return;
 	} else if (!strcmp(text.c_str(), "Credits")) {
-		if (!Unknown_7CA2D0()->Get_Unknown34()) {
+		if (!Get_Settings_Instance()->Get_Unknown34()) {
 			Unknown_5685C0();
 			UnknownF8 = Create_NEW((ChatPanelUIBase *)new PopupBrowserInterface(Client->As_Space_Client(), 5, "Credits", 0));
 			UnknownF8->One_Time();
@@ -2095,7 +2095,7 @@ void ChatPanelInterface::Unknown_569A00()
 		}
 		return;
 	} else if (!strcmp(text.c_str(), "Self Help")) {
-		if (!Unknown_7CA2D0()->Get_Unknown34()) {
+		if (!Get_Settings_Instance()->Get_Unknown34()) {
 			Unknown_5685C0();
 			UnknownF8 = Create_NEW((ChatPanelUIBase *)new PopupBrowserInterface(Client->As_Space_Client(), 0, "Knowledgebase", 0));
 			UnknownF8->One_Time();

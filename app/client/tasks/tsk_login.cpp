@@ -412,7 +412,7 @@ void LoginTaskClass::Run()
 	if (Mouse) {
 		Mouse->Update();
 	}
-	Unknown_7CA2D0()->Unknown_7CB6F0(0);
+	Get_Settings_Instance()->Unknown_7CB6F0(0);
 	Process_Packets();
 }
 
@@ -592,7 +592,7 @@ void LoginTaskClass::Unknown_7692A0()
 // 0x769360
 void LoginTaskClass::Quit()
 {
-	if (CharacterView && Unknown_7CA2D0()->Unknown24.length() == 0 && Unknown_5FADE0()) {
+	if (CharacterView && Get_Settings_Instance()->Unknown24.length() == 0 && Unknown_5FADE0()) {
 		CharacterView->Unknown1CC[1] = true;
 		CharacterView->Unknown1CC[2] = true;
 		CharacterView->Unknown1CC[3] = true;
@@ -1114,7 +1114,7 @@ bool LoginTaskClass::Fetch_EA_Ticket()
 	ini.Get_String(base, "General", "AAIBase", "AuthLogin");
 	ini.Get_String(url, "General", "AAIUrl", "auth.east.ea.com,auth.west.ea.com,www.ea.com");
 	ini.Get_String(lkey_url, "General", "LKeyUrl", "");
-	Unknown_7CA2D0()->Set_LKey_URL(lkey_url);
+	Get_Settings_Instance()->Set_LKey_URL(lkey_url);
 	AuthLoginResponseClass response(iauth->Login(Username, Password, AUTH_PRODUCT, base, url, 5));
 	bool ok = true;
 	if (!response.Success) {
