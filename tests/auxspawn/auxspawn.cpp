@@ -539,7 +539,7 @@ static void Spawn_And_Damage()
 class OtherShipRuleSetClass : public PolicyConditionalSetClass
 {
 public:
-	OtherShipRuleSetClass() : PolicyConditionalSetClass(Create_NEW((PolicyConditionClass *)new AlwaysTrueConditionClass))
+	OtherShipRuleSetClass() : PolicyConditionalSetClass(Create_NEW((AuxDataRuleContext *)new IncludeRuleSet::Context))
 	{
 		static const char *const FIELDS[] = {
 			"*.Name", "*.Owner", "*.Title", "*.Rank", "*.HullPoints", "*.MaxHullPoints", "*.IsCloaked", "*.IsCountermeasureActive",
@@ -557,7 +557,7 @@ public:
 class TargetedShipRuleSetClass : public PolicyConditionalSetClass
 {
 public:
-	TargetedShipRuleSetClass(PolicySwitchClass *targeted) : PolicyConditionalSetClass(Create_NEW((PolicyConditionClass *)targeted))
+	TargetedShipRuleSetClass(PolicySwitchClass *targeted) : PolicyConditionalSetClass(Create_NEW((AuxDataRuleContext *)targeted))
 	{
 		static const char *const FIELDS[] = {
 			"*.ShieldPercent", "*.MaxShieldPower", "*.InterruptibleAbilityName", "*.InterruptState", "*.InterruptibleActivationTime",
