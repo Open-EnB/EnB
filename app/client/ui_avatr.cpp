@@ -270,7 +270,7 @@ class AABoxClass;
 
 // The gadget events' callbacks (SignalBaseClass's, unknown_signalbase.h: vtable 0xAEDB58) and what 0x65ECE0 returns
 #include "..\shared\unknown_signalbase.h"
-typedef SignalBaseClass::CallbackClass UIAvatrCallbackBaseClass;	// NAME 1 [UIAvatrCallbackBaseClass]: neutral (D10)
+typedef SignalBaseClass::Callback UIAvatrCallbackBaseClass;	// NAME 1 [UIAvatrCallbackBaseClass]: neutral (D10)
 // (FlashingGadgetEvent: gadget.h's; +0x00 the gadget, 0x55C280)
 
 
