@@ -84,34 +84,34 @@ TimeStringFormatClass::~TimeStringFormatClass() {}
 
 // days and hours, at least one day
 // @0x4FF390
-std::string Time_String(const DaysClass &time)
+std::string Simple_Time_To_Text(const DaysClass &time)  // NAME 2 builder
 {
-	static TimeStringFormatClass format(0, 86400000, 86400000);
-	return format.Format(time);
+	static TimeStringFormatClass day_string_format(0, 86400000, 86400000);  // NAME 2 builder: order-fit (D319); the limits for a time in days
+	return day_string_format.Format(time);
 }
 
 // days and hours, at least one hour
 // @0x4FF490
-std::string Time_String(const HoursClass &time)
+std::string Simple_Time_To_Text(const HoursClass &time)  // NAME 2 builder
 {
-	static TimeStringFormatClass format(0, 86400000, 3600000);
-	return format.Format(time);
+	static TimeStringFormatClass hour_string_format(0, 86400000, 3600000);  // NAME 2 builder: order-fit (D319); the limits for a time in hours
+	return hour_string_format.Format(time);
 }
 
 // hours and minutes, at least one minute
 // @0x4FF590
-std::string Time_String(const MinutesClass &time)
+std::string Simple_Time_To_Text(const MinutesClass &time)  // NAME 2 builder
 {
-	static TimeStringFormatClass format(86400000, 3600000, 60000);
-	return format.Format(time);
+	static TimeStringFormatClass minute_string_format(86400000, 3600000, 60000);  // NAME 2 builder: order-fit (D319); the limits for a time in minutes
+	return minute_string_format.Format(time);
 }
 
 // minutes and seconds, at least one second
 // @0x4FF6A0
-std::string Time_String(const SecondsClass &time)
+std::string Simple_Time_To_Text(const SecondsClass &time)  // NAME 2 builder
 {
-	static TimeStringFormatClass format(3600000, 60000, 1000);
-	return format.Format(time);
+	static TimeStringFormatClass second_string_format(3600000, 60000, 1000);  // NAME 2 builder: order-fit (D319); the limits for a time in seconds
+	return second_string_format.Format(time);
 }
 
 // "250ms"
@@ -130,4 +130,9 @@ std::string Time_String(const MillisecondsClass &time)
 **	renamed from Get_Int for it. Nothing in client.exe calls these
 **	functions (only their incremental-link thunks reach them), so the parameter types are by the
 **	unit each formatter's limits use. The limits are milliseconds (86400000 a day).
+**
+**	Simple_Time_To_Text and its statics are order-fit names (D319): as overloads of Time_String with a static 'format'
+**	each, the hours' guard has the .bss key 308 where the client's order needs 488 or more. Of about 280,000 pairs of
+**	a descriptive function name and a descriptive static name, 5 put all eight variables in the client's order (chance
+**	alone gives about that many); this pair is the plainest. None of the four thunk slots confirms the name.
 */
