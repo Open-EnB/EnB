@@ -14,7 +14,7 @@ class UIMeshBttnClass;		// gd_uimesh.h's
 class ChatWindowClass;			// chat_window.h's
 class ChatHistoryManager;		// unknown_67d430.h's: the chat panel's ring of chat lines (+0x13C)
 class ChatGadgetClass;		// chatgadg.cpp's text entry (0x80 bytes, constructor 0x65BFD0): the chat panel's +0x140
-struct Unknown67D430EntryStruct;
+class ChatHistoryClass;
 
 // What the chat window's events carry, as far as 0x56C730 reads it
 class ChatWindowInterfaceEvent { public: ChatWindowInterfaceEvent() : Unknown00(0) {} ChatWindowInterfaceEvent(int type) : Unknown00(type) {} int Unknown00; };	// NAME 5: the client's RTTI (.?AVChatWindowInterfaceEvent@@ 0xB7D4B0, the Event_Type of the callback table 0xAEFFF8): +0x00 1 is a click (0x56C6A0 passes a zeroed one to name the handler; 0x570390 emits 1)  // NAME 1 [type]: neutral
@@ -72,7 +72,7 @@ public:
 	void Unknown_5715F0(bool on, bool force);			// 0x5715F0: the entry line shown or hidden  // NAME 3 agree qwen+sonnet [force, on 1 neutral]: neutral
 	ChatWindowClass *Unknown_571810(unsigned int index);	// 0x571810 (out of line, uncalled: the file's callers inline it)  // NAME 1 [index]: neutral
 
-	Vector3 &Get_Line_Color(Vector3 &color, const Unknown67D430EntryStruct &entry);	// 0x5719A0 (FAIL_IFs '!client', '!sclient' ll.612 / 615: the line type's colour, written into the caller's slot: (1, 1, 1) before the tests)  // NAME 3 agree qwen+sonnet [color 1 neutral, entry 1 neutral]; was Unknown_5719A0: neutral
+	Vector3 &Get_Line_Color(Vector3 &color, const ChatHistoryClass &entry);	// 0x5719A0 (FAIL_IFs '!client', '!sclient' ll.612 / 615: the line type's colour, written into the caller's slot: (1, 1, 1) before the tests)  // NAME 3 agree qwen+sonnet [color 1 neutral, entry 1 neutral]; was Unknown_5719A0: neutral
 
 
 

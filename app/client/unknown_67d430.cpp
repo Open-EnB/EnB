@@ -9,7 +9,7 @@ ChatHistoryManager::ChatHistoryManager(unsigned int capacity)
 	Count = 0;
 	Entries = NULL;
 	memset(Colors, -1, sizeof(Colors));
-	Entries = new Unknown67D430EntryStruct[capacity];
+	Entries = new ChatHistoryClass[capacity];
 }
 
 ChatHistoryManager::~ChatHistoryManager()
@@ -48,47 +48,47 @@ void ChatHistoryManager::Set_Level(int level)
 	Colors[23] = max > 3 ? 3 : max;
 }
 
-Unknown67D430EntryStruct &ChatHistoryManager::Unknown_67D780(int type, const std::string &text)
+ChatHistoryClass &ChatHistoryManager::Unknown_67D780(int type, const std::string &text)
 {
 	unsigned int index = Count++ % Capacity;
-	Unknown67D430EntryStruct &entry = Entries[index];
+	ChatHistoryClass &entry = Entries[index];
 	entry.Type = type;
 	entry.Text = text;
 	return Entries[index];
 }
 
-const Unknown67D430EntryStruct &ChatHistoryManager::Unknown_67D980(unsigned int index, int *color)
+const ChatHistoryClass &ChatHistoryManager::Get_Oldest_Line(unsigned int index, int *color) const
 {
-	static Unknown67D430EntryStruct null_entry;
+	static ChatHistoryClass empty;	// NAME 2 order-fit (45 names tried; both functions' .bss keys fit with it): the line of an index past the end; was null_entry
 	int &out = color ? *color : *(int *)&color;
 	unsigned int count = Capacity < Count ? Capacity : Count;
 	if (index >= count) {
 		out = -1;
-		return null_entry;
+		return empty;
 	}
 	if (Count >= Capacity) {
 		index += Count - Capacity;
 	}
-	const Unknown67D430EntryStruct *entry = &Entries[index % Capacity];
+	const ChatHistoryClass *entry = &Entries[index % Capacity];
 	out = Unknown_67DB40(entry->Get_Type());
 	return *entry;
 }
 
-const Unknown67D430EntryStruct &ChatHistoryManager::Unknown_67DA60(unsigned int index, int *color)
+const ChatHistoryClass &ChatHistoryManager::Get_Newest_Line(unsigned int index, int *color) const
 {
-	static Unknown67D430EntryStruct null_entry;
+	static ChatHistoryClass empty;	// NAME 2 order-fit (45 names tried; both functions' .bss keys fit with it): the line of an index past the end; was null_entry
 	int &out = color ? *color : *(int *)&color;
 	unsigned int count = Capacity < Count ? Capacity : Count;
 	if (index >= count) {
 		out = -1;
-		return null_entry;
+		return empty;
 	}
-	const Unknown67D430EntryStruct *entry = &Entries[(Count - index - 1) % Capacity];
+	const ChatHistoryClass *entry = &Entries[(Count - index - 1) % Capacity];
 	out = Unknown_67DB40(entry->Get_Type());
 	return *entry;
 }
 
-int ChatHistoryManager::Unknown_67DB40(int type)
+int ChatHistoryManager::Unknown_67DB40(int type) const
 {
 	switch (type) {
 		case 2:		if (!OptionManagerClass::Instance->Get_Bool("Channel_Broadcast")) return -1;	break;
