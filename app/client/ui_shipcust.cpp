@@ -4,7 +4,7 @@
 #include <vector>
 #include <map>
 #include <string>
-#include "..\packets\pkdecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalPacketClass::DecalStruct>, the gadget map and vector<ColorizationRegionStruct> (0x628A30, 0x628A70, 0x628EC0)
+#include "..\packets\pkdecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalPacketClass::DecalStruct>, the gadget map and vector<RegionMaterialDefStruct> (0x628A30, 0x628A70, 0x628EC0)
 #include "ui_shipcust.h"
 #include "sclient.h"
 #include "tasks\tsk_login.h"
@@ -170,7 +170,7 @@ Unknown620D20Class::~Unknown620D20Class()
 // @0x6211D0
 void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager)
 {
-	std::vector<ColorizationRegionStruct> regions;
+	std::vector<RegionMaterialDefStruct> regions;
 	G_ASSERT(environmentmapmanager != NULL);/*@L174*/
 	for (int i = 0; i < 4; i++) {
 		ShipCustSettingsClass &first = Desc.Parts[i].Settings[0];
@@ -187,7 +187,7 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 		} else {
 			half1.Unknown00 = second.Is_Matte ? -2 : -1; half1.Unknown04 = second.Color;
 		}
-		ColorizationRegionStruct region(half0, half1);  // NAME 1: region entry
+		RegionMaterialDefStruct region(half0, half1);  // NAME 1: region entry
 		regions.push_back(region);
 
 
