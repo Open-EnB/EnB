@@ -632,7 +632,7 @@ void RefineryInterface::Unknown_5EDCC0()
 }
 
 static std::string Unknown_5EE7F0(int validity);
-static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *client);	// NAME 3 agree qwen+sonnet; was Unknown_5EE460
+static std::string Get_Selected_Item_Name(AuxDataClass *auxdata, ClientClass *client);	// NAME 2 builder; was Unknown_5EE460: order-fit (D319); see the definition
 
 
 void RefineryInterface::Unknown_5EDFD0()
@@ -644,7 +644,7 @@ void RefineryInterface::Unknown_5EDFD0()
 			if (Unknown0B05) {
 				SelectedRow = -1;
 			} else {
-				ClientClass *client = Client; std::string item = Get_Target_Item_Name(TargetAuxData, client);	// NAME 2 builder [client, item]
+				ClientClass *client = Client; std::string item = Get_Selected_Item_Name(TargetAuxData, client);	// NAME 2 builder [client, item]
 				std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 			}
@@ -685,22 +685,22 @@ void RefineryInterface::Unknown_5EDFD0()
 
 
 // 0x5EE460
-static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5EE460: neutral (D10) / the FAIL_IFs'
+static std::string Get_Selected_Item_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 2 builder [auxdata 2, client 2]; was Unknown_5EE460: order-fit (D319); the name of the item selected for refining, as ui_manu's copy
 {
-	static std::string unknown_name("Unknown Item");	// NAME 2 builder; was unknown_item: order-fit (bssorder: the client puts it after _PermStringInit, 3 variables; a weak tiebreak)
-	FAIL_IF(!auxdata) return(unknown_name);
-	FAIL_IF(!client) return(unknown_name);
+	static std::string unknown_item("Unknown Item");	// NAME 2 builder: order-fit (D319); as in ui_manu
+	FAIL_IF(!auxdata) return(unknown_item);
+	FAIL_IF(!client) return(unknown_item);
 
 	const UIManuComponentsClass *target_item_auxdata_set = Find_Valid<UIManuComponentsClass>(auxdata, "ManufactureTarget");	// NAME 2 builder: the target's ManufactureTarget component set, when set
-	FAIL_IF(!target_item_auxdata_set) return(unknown_name);
+	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
 
 
 
 	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Items[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
-	FAIL_IF(item_template_id == -1) return(unknown_name);
+	FAIL_IF(item_template_id == -1) return(unknown_item);
 
 	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, client);	// NAME 2 builder: holds Find_Item_Template(item_template_id, client)
-	FAIL_IF(!item_template) return(unknown_name);
+	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }
 
