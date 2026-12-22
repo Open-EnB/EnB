@@ -24,7 +24,7 @@
 class TextureClass;
 class GadgetClass;
 
-// What the toggle emits when its state changes (on Unknown_4F7EF0's signal map, the toggle as sender)
+// What the toggle emits when its state changes (on Get_Signal_Map_Instance's signal map, the toggle as sender)
 class ToggleButtonStateEvent  // NAME 5: the client's RTTI .?AVToggleButtonStateEvent@@
 {
 public:

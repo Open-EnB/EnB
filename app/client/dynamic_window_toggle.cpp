@@ -86,7 +86,7 @@ ToggleButtonDynamicWindow::ToggleButtonDynamicWindow(const std::vector< RefCount
 	GadgetId = collection->Get_Next_Gadget_Id();
 	Gadget = new DynamicWindowElementGadgetClass(*this);
 	Collection->Add_Gadget(Get_Gadget(), GadgetId, -2);
-	Unknown_4F7EF0().connect(collection, this, &ToggleButtonDynamicWindow::On_Gadget_Event);
+	Get_Signal_Map_Instance().connect(collection, this, &ToggleButtonDynamicWindow::On_Gadget_Event);
 }
 
 ToggleButtonDynamicWindow::~ToggleButtonDynamicWindow()
@@ -94,7 +94,7 @@ ToggleButtonDynamicWindow::~ToggleButtonDynamicWindow()
 	Collection->Unknown84_0C(Gadget);
 	GadgetClass::Destroy(Gadget);
 	Gadget = NULL;
-	Unknown_4F7EF0().disconnect(Collection, this, &ToggleButtonDynamicWindow::On_Gadget_Event, GadgetEvent());
+	Get_Signal_Map_Instance().disconnect(Collection, this, &ToggleButtonDynamicWindow::On_Gadget_Event, GadgetEvent());
 }
 
 
@@ -155,7 +155,7 @@ void ToggleButtonDynamicWindow::On_Gadget_Event(GadgetEvent *gadget_event, Gadge
 			State = 0;
 		}
 		Replace_Render_Object(StateRenderObjects[State]);
-		Unknown_4F7EF0().emit(this, ToggleButtonStateEvent(State));
+		Get_Signal_Map_Instance().emit(this, ToggleButtonStateEvent(State));
 	}
 }
 
