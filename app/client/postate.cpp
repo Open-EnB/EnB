@@ -159,7 +159,7 @@ Vector3 Unknown714E10Struct::Unknown_7151D0(unsigned int time)
 	return(Position + Velocity * elapsed);
 }
 
-RelativePositionalStateClass::RelativePositionalStateClass(ClientClass *client, int game_id, const Vector3 &offset, const Quaternion &orientation) :
+CRelativePositionalState::CRelativePositionalState(ClientClass *client, int game_id, const Vector3 &offset, const Quaternion &orientation) :  // NAME 2 builder
 	Client(client),
 	GameID(game_id),
 	Offset(offset),
@@ -168,7 +168,7 @@ RelativePositionalStateClass::RelativePositionalStateClass(ClientClass *client, 
 {
 }
 
-PositionalStateClass *RelativePositionalStateClass::Unknown_715360()
+PositionalStateClass *CRelativePositionalState::Unknown_715360()  // NAME 2 builder
 {
 	ClientObjectClass *object = Client->Find_Object(GameID);
 	if (!object) {
@@ -177,7 +177,7 @@ PositionalStateClass *RelativePositionalStateClass::Unknown_715360()
 	return(object->PositionalState);
 }
 
-Vector3 RelativePositionalStateClass::Get_Current_Position(unsigned int time)
+Vector3 CRelativePositionalState::Get_Current_Position(unsigned int time)
 {
 	PositionalStateClass *state = Unknown_715360();
 	if (!state) {
@@ -187,14 +187,14 @@ Vector3 RelativePositionalStateClass::Get_Current_Position(unsigned int time)
 	return(Position + Offset);
 }
 
-Matrix3D RelativePositionalStateClass::Get_Current_Transform(unsigned int time)
+Matrix3D CRelativePositionalState::Get_Current_Transform(unsigned int time)
 {
 	Matrix3D transform = Build_Matrix3D(Orientation);
 	transform.Set_Translation(Get_Current_Position(time));
 	return(transform);
 }
 
-Vector3 RelativePositionalStateClass::Get_Current_Velocity(unsigned int time)
+Vector3 CRelativePositionalState::Get_Current_Velocity(unsigned int time)
 {
 	PositionalStateClass *state = Unknown_715360();
 	if (!state) {
@@ -203,7 +203,7 @@ Vector3 RelativePositionalStateClass::Get_Current_Velocity(unsigned int time)
 	return(state->Get_Current_Velocity(time));
 }
 
-Vector3 RelativePositionalStateClass::Predict_Position(unsigned int time)
+Vector3 CRelativePositionalState::Predict_Position(unsigned int time)
 {
 	PositionalStateClass *state = Unknown_715360();
 	if (!state) {
