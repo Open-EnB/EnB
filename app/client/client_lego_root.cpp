@@ -50,7 +50,7 @@ ClientLegoRootClass::ClientLegoRootClass(ClientObjectClass &client_object) :
 ClientLegoRootClass::~ClientLegoRootClass(void)
 {
 	{
-		std::vector<RefCountPtr<LegoClass> > legos;
+		std::vector<RefCountPtr<ClientLegoInterface> > legos;  // NAME 2 builder [legos 2]
 		Detach_All(legos);
 	}
 	AuxData = NULL;
@@ -67,7 +67,7 @@ void ClientLegoRootClass::Process(void)
 // 0x732690 (co.cpp's destructor): every lego off the root
 void ClientLegoRootClass::Unknown_732690()
 {
-	std::vector<RefCountPtr<LegoClass> > legos;  // NAME 2 builder: holds detached legos
+	std::vector<RefCountPtr<ClientLegoInterface> > legos;  // NAME 2 builder: holds detached legos
 	ClientLegoImplClass::Detach_All(legos);
 }
 
@@ -108,7 +108,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 	bool data_changed = false;
 	DeltaAttachmentClass *attachment = (DeltaAttachmentClass *)AuxData->Attachments.Items[aux_data_index];	// NAME 2 builder
 	LegoBoneNameClass &id = AttachmentIDs[aux_data_index];  // NAME 1 neutral
-	RefCountPtr<LegoClass> lego;
+	RefCountPtr<ClientLegoInterface> lego;  // NAME 2 builder [lego 2]
 
 
 

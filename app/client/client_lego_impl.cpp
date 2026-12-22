@@ -60,7 +60,7 @@ static INIClass *_CBASSET_INI = NULL;  // 0xBE7D44: the client's asserts
 
 
 // 0x729BD0
-LegoClass::~LegoClass(void)  // NAME 5 rtti: a destructor, its class LegoClass
+ClientLegoInterface::~ClientLegoInterface(void)  // NAME 5 rtti: a destructor, its class ClientLegoInterface
 {
 }
 
@@ -84,11 +84,11 @@ void ClientLegoImplClass::Shutdown_Bone_Maps(void)
 	_CBASSET_INI = NULL;
 }
 
-RefCountPtr<LegoClass> ClientLegoImplClass::Create(const LegoBoneNameClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object)  // NAME 3 agree qwen+sonnet [id 1, unknown 1, asset_id 2, render_object 2]
+RefCountPtr<ClientLegoInterface> ClientLegoImplClass::Create(const LegoBoneNameClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object)  // NAME 3 agree qwen+sonnet [id 1, unknown 1, asset_id 2, render_object 2]
 {
 	FAIL_IF(asset_id < 0) return NULL;
 
-	RefCountPtr<LegoClass> lego = Create_NEW((LegoClass *)new ClientLegoImplClass(id, unknown));
+	RefCountPtr<ClientLegoInterface> lego = Create_NEW((ClientLegoInterface *)new ClientLegoImplClass(id, unknown));  // NAME 2 builder [lego 2]
 	FAIL_IF(!lego) {
 		return NULL;
 	}
@@ -120,7 +120,7 @@ ClientLegoImplClass::ClientLegoImplClass(const LegoBoneNameClass &id, int unknow
 ClientLegoImplClass::~ClientLegoImplClass(void)
 {
 	G_ASSERT(Children.empty() && Orphans.empty());
-	std::vector<RefCountPtr<LegoClass> > legos;
+	std::vector<RefCountPtr<ClientLegoInterface> > legos;  // NAME 2 builder [legos 2]
 	Detach_All(legos);
 	Parent = NULL;
 }
@@ -249,7 +249,7 @@ RefCountPtr<RenderObjClass> ClientLegoImplClass::Peek_Render_Object(void) const
 
 
 
-RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoBoneNameClass &id) const  // NAME 2 builder [id 1]
+RefCountPtr<ClientLegoInterface> ClientLegoImplClass::Find(const LegoBoneNameClass &id) const  // NAME 2 builder [id 1]
 {
 	if (id.Is_Empty()) {
 		return NULL;
@@ -270,8 +270,8 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoBoneNameClass &id) co
 	if (orphan_find == Orphans.end()) {
 		return NULL;
 	}
-	const std::vector<RefCountPtr<LegoClass> > &legos = (*orphan_find).second->Legos;
-	for (std::vector<RefCountPtr<LegoClass> >::const_iterator lego = legos.begin(); lego != legos.end(); ++lego) {
+	const std::vector<RefCountPtr<ClientLegoInterface> > &legos = (*orphan_find).second->Legos;  // NAME 2 builder [legos 2]
+	for (std::vector<RefCountPtr<ClientLegoInterface> >::const_iterator lego = legos.begin(); lego != legos.end(); ++lego) {  // NAME 2 builder [lego 2]
 		const LegoBoneNameClass &lego_id = (*lego)->Get_Bone_Name();  // NAME 2 builder
 		if (lego_id == id) {
 			return *lego;
@@ -361,7 +361,7 @@ Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoBoneNameClass &id) co
 
 
 // 0x72B7F0
-void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
+void ClientLegoImplClass::Add(const RefCountPtr<ClientLegoInterface> &lego)  // NAME 2 builder [lego 2]
 {
 	LegoSplitStruct split(Identifier, lego->Get_Bone_Name());  // NAME 2 builder
 	FAIL_IF(split.Is_Invalid()) return;
@@ -369,7 +369,7 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 	if (split.State == 0) {
 		if (child_find != Children.end()) {
 			ChildData &record = (*child_find).second;  // NAME 2 builder: the child record found
-			std::vector<RefCountPtr<LegoClass> > legos;
+			std::vector<RefCountPtr<ClientLegoInterface> > legos;  // NAME 2 builder [legos 2]
 			record.Child->Detach_All(legos);
 			if (record.Knob) {
 				Detach_Child(record.Child, RenderObject, record.Knob);
@@ -379,7 +379,7 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 				Attach_Child(lego, RenderObject, record.Knob);
 				Update_Radius();
 			}
-			std::vector<RefCountPtr<LegoClass> >::iterator it = legos.begin();  // NAME 2 builder: the detached entries stepped at 0x72B950
+			std::vector<RefCountPtr<ClientLegoInterface> >::iterator it = legos.begin();  // NAME 2 builder: the detached entries stepped at 0x72B950
 			if (it != legos.end()) do {
 				lego->Add(*it);
 			} while (++it != legos.end());
@@ -431,14 +431,14 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 
 		FAIL_IF(!child_orphan_data) return;
 		Orphans.erase(orphan_find);
-		std::vector<RefCountPtr<LegoClass> >::iterator it = child_orphan_data->Legos.begin();  // NAME 2 builder: the orphan entries stepped at 0x72BC03
+		std::vector<RefCountPtr<ClientLegoInterface> >::iterator it = child_orphan_data->Legos.begin();  // NAME 2 builder: the orphan entries stepped at 0x72BC03
 		if (it != child_orphan_data->Legos.end()) do {
 			lego->Add(*it);
 		} while (++it != child_orphan_data->Legos.end());
 		return;
 	}
 	if (child_find != Children.end()) {
-		RefCountPtr<LegoClass> child = (*child_find).second.Child;
+		RefCountPtr<ClientLegoInterface> child = (*child_find).second.Child;  // NAME 2 builder [child 2]
 		child->Add(lego);
 		return;
 	}
@@ -475,7 +475,7 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 
 
 
-RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id)  // NAME 2 builder [id 1]
+RefCountPtr<ClientLegoInterface> ClientLegoImplClass::Remove(const LegoBoneNameClass &id)  // NAME 2 builder [id 1]
 {
 	LegoSplitStruct split(Identifier, id);
 	FAIL_IF(split.Is_Invalid()) return NULL;
@@ -485,10 +485,10 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id) 
 			return NULL;
 		}
 		ChildData &record = (*child_find).second;  // NAME 2 builder: the child record found
-		RefCountPtr<LegoClass> child = record.Child;
+		RefCountPtr<ClientLegoInterface> child = record.Child;  // NAME 2 builder [child 2]
 		RefCountPtr<LegoKnobClass> knob = record.Knob;
 		RefCountPtr<ChildOrphanData> orphan_data = Create_NEW(new ChildOrphanData);  // NAME 2 builder: the new orphan data
-		std::vector<RefCountPtr<LegoClass> > &legos = orphan_data->Legos;
+		std::vector<RefCountPtr<ClientLegoInterface> > &legos = orphan_data->Legos;  // NAME 2 builder [legos 2]
 		child->Detach_All(legos);
 		if (!legos.empty()) {
 			Orphans[split.Name] = orphan_data;
@@ -508,9 +508,9 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id) 
 		return NULL;
 	}
 	RefCountPtr<ChildOrphanData> data = (*orphan_find).second;  // NAME 2 builder: the knob's orphan data
-	std::vector<RefCountPtr<LegoClass> > &legos = data->Legos;
-	for (std::vector<RefCountPtr<LegoClass> >::iterator it = legos.begin(); it != legos.end(); ++it) {
-		RefCountPtr<LegoClass> lego = *it; const LegoBoneNameClass &lego_id = lego->Get_Bone_Name();  // NAME 2 builder [lego 2, lego_id 2]
+	std::vector<RefCountPtr<ClientLegoInterface> > &legos = data->Legos;  // NAME 2 builder [legos 2]
+	for (std::vector<RefCountPtr<ClientLegoInterface> >::iterator it = legos.begin(); it != legos.end(); ++it) {  // NAME 2 builder [it 1]
+		RefCountPtr<ClientLegoInterface> lego = *it; const LegoBoneNameClass &lego_id = lego->Get_Bone_Name();  // NAME 2 builder [lego 2, lego_id 2]
 		if (lego_id == id) {
 			legos.erase(it);
 			if (legos.empty()) Orphans.erase(orphan_find);
@@ -519,7 +519,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id) 
 	}
 	return NULL;
 }
-void ClientLegoImplClass::Detach_All(std::vector<RefCountPtr<LegoClass> > &legos)
+void ClientLegoImplClass::Detach_All(std::vector<RefCountPtr<ClientLegoInterface> > &legos)  // NAME 2 builder [legos 2]
 {
 	for (std::hash_map<std::string, ChildData>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: iterates the children
 		ChildData &child = (*it).second;  // NAME 2 builder: the child record
@@ -531,8 +531,8 @@ void ClientLegoImplClass::Detach_All(std::vector<RefCountPtr<LegoClass> > &legos
 	}
 	Children.clear();
 	for (std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan = Orphans.begin(); orphan != Orphans.end(); ++orphan) {  // NAME 2 builder: iterates the orphans
-		std::vector<RefCountPtr<LegoClass> > &orphan_legos = (*orphan).second->Legos;
-		for (std::vector<RefCountPtr<LegoClass> >::iterator lego = orphan_legos.begin(); lego != orphan_legos.end(); ++lego) {
+		std::vector<RefCountPtr<ClientLegoInterface> > &orphan_legos = (*orphan).second->Legos;  // NAME 2 builder [orphan_legos 2]
+		for (std::vector<RefCountPtr<ClientLegoInterface> >::iterator lego = orphan_legos.begin(); lego != orphan_legos.end(); ++lego) {  // NAME 2 builder [lego 2]
 			legos.push_back(*lego);
 		}
 	}
@@ -686,7 +686,7 @@ void ClientLegoImplClass::On_Child_Transform_Changed(const LegoBoneNameClass &id
 	FAIL_IF(child_find == Children.end()) return;
 
 	ChildData &entry = (*child_find).second;  // NAME 2 builder: the child record found
-	const RefCountPtr<LegoClass> &child = entry.Child;
+	const RefCountPtr<ClientLegoInterface> &child = entry.Child;  // NAME 2 builder [child 2]
 
 	FAIL_IF(!child) return;
 
@@ -708,7 +708,7 @@ void ClientLegoImplClass::On_Child_Radius_Changed(const LegoBoneNameClass &)  //
 
 
 // 0x72D0E0
-void ClientLegoImplClass::Attach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)
+void ClientLegoImplClass::Attach_Child(const RefCountPtr<ClientLegoInterface> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)  // NAME 2 builder [child 2, render_object 2, knob 2]
 {
 	FAIL_IF(!child) return;
 	FAIL_IF(!knob) return;
@@ -740,7 +740,7 @@ void ClientLegoImplClass::Attach_Child(const RefCountPtr<LegoClass> &child, cons
 
 
 // 0x72D2A0
-void ClientLegoImplClass::Detach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)
+void ClientLegoImplClass::Detach_Child(const RefCountPtr<ClientLegoInterface> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)  // NAME 2 builder [child 2, render_object 2, knob 2]
 {
 	FAIL_IF(!child) return;
 	FAIL_IF(!knob) return;
