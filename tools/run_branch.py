@@ -415,6 +415,9 @@ def cmd_cleanup(a):
             kept.append(f'{b} ({len(own)} commit(s) of its own)')
             continue
         if b in trees and os.path.normcase(os.path.abspath(trees[b])) != os.path.normcase(ROOT):
+            if not os.path.normcase(os.path.abspath(trees[b])).startswith(os.path.normcase(ROOT) + os.sep):
+                kept.append(f'{b} (its worktree {trees[b]} is outside this repository: another program\'s)')
+                continue
             if git('-C', trees[b], 'status', '--porcelain', check=False).stdout.strip():
                 kept.append(f'{b} (its worktree {trees[b]} has uncommitted changes)')
                 continue
