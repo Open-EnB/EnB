@@ -7,9 +7,8 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-2 entries in 2 files.
+0 entries in 0 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
-| `app/client/co_player_relationship.cpp:351` | `Unknown_70CD50` | mention | NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30 (through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData +0x12C0; rtti.h's DeltaGroupContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60), Player 0x70C2A0 and the reaction colours 0x70C5D0; the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) ... |
-| `app/shared/timer_manager.cpp:78` | `Unknown_4A0F90` | marker | NOT EXACT 0x4A0F90: unproven, a D99 short the matcher cannot prove (after the template and inline copies, before uvcontrl.cpp's object 0x4A0FB0) |
+| | (none) | | |
