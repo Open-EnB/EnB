@@ -2036,7 +2036,7 @@ Base copy: reconstructed. Headers: 729 from reconstructed.
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 67 | 0 | - | - | - |  |
 | client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
-| client/sclient.cpp | reconstructed | 627 | 0 | - | - | - |  |
+| client/sclient.cpp | reconstructed | 628 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 175 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | common/sector_types.cpp | reconstructed | 7 | 0 | - | - | - |  |
