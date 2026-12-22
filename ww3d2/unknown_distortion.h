@@ -45,7 +45,7 @@ protected:
 /*
 ** The distortion render object: a sphere of radius Unknown90 around its position.
 */
-class ScreenDistortionClass : public RenderObjClass	// NAME 2 order-fit, provisional; was UnknownDistortionClass: with Apply_Distortion its seven .bss variables take the client's order (0xC0BA68-0xC0BAD8)
+class ScreenDistortionClass : public RenderObjClass	// NAME 2 builder: order-fit, provisional; was UnknownDistortionClass: with Apply_Distortion its seven .bss variables take the client's order (0xC0BA68-0xC0BAD8)
 {
 public:
 	ScreenDistortionClass(void);
@@ -58,7 +58,7 @@ public:
 	virtual void					Get_Obj_Space_Bounding_Box(AABoxClass & box) const;
 
 	// Draws the distortion (0x9961E0; called once a frame through the list)
-	virtual void					Apply_Distortion(CameraClass & camera);	// NAME 2 order-fit, provisional; was Unknown_Render_Distortion
+	virtual void					Apply_Distortion(CameraClass & camera);	// NAME 2 builder: order-fit, provisional; was Unknown_Render_Distortion
 
 	// The objects to draw this frame (0xC0BAA8)
 	static DynamicVectorClass<ScreenDistortionClass *>	DistortionList;	// PLACEMENT: provisional (D137): a class static by its guarded atexit 0x995D60; which class is not shown (library code, no thunk)

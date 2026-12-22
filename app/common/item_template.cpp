@@ -37,7 +37,7 @@ CItemTemplateClass::CItemTemplateClass(int a, int b, int c, const RefCountPtr<It
 	if (!Info)
 		Info = Create_NEW(new ItemInfoClass);
 	if (f != -1) {
-		static INIClass base_asset_ini("basset.ini");	// NAME 2 order-fit, provisional: basset.ini's BASE-n sections; with the unbraced if above (scope ?6?) the client's .bss order
+		static INIClass base_asset_ini("basset.ini");	// NAME 2 builder: order-fit, provisional: basset.ini's BASE-n sections; with the unbraced if above (scope ?6?) the client's .bss order
 		char section[256];
 		sprintf(section, "BASE-%d", f);
 		char *file = base_asset_ini.Get_Alloc_String(section, "Icon", 0);	// NAME 2 builder
