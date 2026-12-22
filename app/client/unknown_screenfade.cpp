@@ -44,8 +44,8 @@ static ScreenFadeValueClass OpacityController;	// 0xBE8B60  // NAME 2 builder; w
 static ScreenFadeValueClass RedController;		// 0xBE8B80  // NAME 2 builder; was Red: order-fit (D319); Set_Screen_Fade_Color's first (0x7FFA30)
 static ScreenFadeValueClass GreenController;		// 0xBE8B50  // NAME 2 builder; was Green: order-fit (D319); Set_Screen_Fade_Color's second
 static ScreenFadeValueClass BlueController;		// 0xBE8B70  // NAME 2 builder; was Blue: order-fit (D319); Set_Screen_Fade_Color's third
-static ScreenFadeValueClass UnusedOneController;	// 0xBE8BA0 (no reader)  // NAME 2 builder; was UnknownBE8BA0: order-fit (D319); only its initialiser touches it
-static ScreenFadeValueClass UnusedTwoController;	// 0xBE8B40 (no reader)  // NAME 2 builder; was UnknownBE8B40: order-fit (D319); only its initialiser touches it
+static ScreenFadeValueClass UnknownBE8BA0;	// 0xBE8BA0 (no reader)  // NAME 1 neutral: only its initialiser touches it
+static ScreenFadeValueClass UnknownBE8B40;	// 0xBE8B40 (no reader)  // NAME 1 neutral: only its initialiser touches it
 static Render2DClass *Renderer = NULL;	// 0xBE8BAC  // NAME 3 agree qwen+sonnet: what it holds
 static const float LetterboxBarHeight = 0.125f;	// 0xB07BC8, the object's one constant (read at 0x7FF6A8; 0.125f's COMDAT is 0xAE9AB8)  // NAME 2 builder
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
@@ -139,6 +139,7 @@ void Unknown_7FFBE0(float opacity, float time)
 // - Init zeroes four of the five faded values (not Green, 0xBE8B50), as the client does.
 // - Set's store order (Value, then Rate) is the inlined copies' (0x7FF830 / 0x7FF8A0 / 0x7FFA30); the out-of-line one
 //   comes out the same.
-// - The seven controllers' names are order-fit (D319): one pattern for all of them, <what>Controller, puts the seven in
+// - The five controllers' names are order-fit (D319): one pattern for all of them, <what>Controller, puts the five in
 //   the client's .bss order (49 patterns over 5 spellings of the colours tried, with 8 names for the opacity and 14 for
-//   the letterbox: 27,440 sets, about 1 % fit; the two unread ones: 720 pairs, 38 fit).
+//   the letterbox: 27,440 sets, about 1 % fit). The two unread values keep
+//   their placeholders, whose keys (688, 381) leave the object out of the client's order.
