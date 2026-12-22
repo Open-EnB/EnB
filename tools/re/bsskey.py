@@ -25,6 +25,9 @@ asks VC6 the same question by compiling; use it to confirm a form, this to find 
     python tools/re/bsskey.py sizes [--all] [--exe E]     how large the client's .bss of each object was: LINK gives a
                                                           contribution of S bytes a slot of S + S/5, so the spacing of
                                                           the client's objects tells S to about 4 bytes, names aside
+    python tools/re/bsskey.py steps [--exe E]             where the section slides: each stretch between two objects whose
+                                                          client start is known and that takes another length in the
+                                                          client, with the running displacement, and #703's three addresses
     python tools/re/bsskey.py write [--exe E]             docs/data/bss-order.md and .json: diagnose as a work board
     python tools/re/bsskey.py names LO HI WORD...         which candidate names have a key in LO..HI
 
@@ -346,6 +349,42 @@ def cmd_sizes(a):
     print(f'{good} of {len(rows)} readable objects have the client\'s .bss size')
 
 
+def step_rows(starts):
+    """[(client start, [objects], step, running)] from STARTS, [(name, our start, client start or None)] in link order:
+    STEP is how much longer the client's stretch from one known start to the next is than ours."""
+    out, run, held = [], None, []
+    last = None
+    for name, ours, client in starts:
+        if client is None:
+            held.append(name)
+            continue
+        d = client - ours
+        if last is not None and d != run:
+            out.append((last[1], [last[0]] + held, d - run, d))
+        last, run, held = (name, client), d, []
+    return out
+
+
+# the addresses issue #703 names, in the client: the LOGIN buffer, the interface's active view, the particles' randomizer
+WATCHED = (('LOGIN buffer (udpconn)', 0xBE96B8), ('_ActiveUI', 0xBE66C0), ('Vector3Randomizer::Randomizer', 0xC40B10))
+
+
+def cmd_steps(a):
+    import bssorder
+    pr, starts = bssorder.pairs(a.exe), []
+    for lib, stem, _, base, syms in bssorder.placed_objects(a.exe, pr):
+        at = [pr.get(base + o) for o, _ in syms]
+        whole = at and None not in at and max(at) - min(at) < 0x8000
+        starts.append((stem, base, min(at) if whole else None))
+    for va, names, step, run in step_rows(starts):
+        print(f'0x{va:X} {" ".join(names[:6])}{" ..." if len(names) > 6 else ""}: {step:+#x}, from there {run:+#x}')
+    back = {}
+    for ours, client in pr.items():
+        back.setdefault(client, ours)
+    for name, va in WATCHED:
+        print(f'{name}: client 0x{va:X}, ours ' + (f'0x{back[va]:X} ({va - back[va]:+#x})' if va in back else 'not paired'))
+
+
 def cmd_write(a):
     import json
     import bssorder
@@ -475,6 +514,8 @@ def main():
     p.add_argument('--exe', default=exe)
     p = sub.add_parser('sizes')
     p.add_argument('--all', action='store_true')
+    p.add_argument('--exe', default=exe)
+    p = sub.add_parser('steps')
     p.add_argument('--exe', default=exe)
     p = sub.add_parser('classes')
     p.add_argument('--all', action='store_true')
