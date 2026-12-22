@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5190 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5918 | 25 |
-| 2 | one namer's description of what it is or does | 15569 | 2899 |
+| 2 | one namer's description of what it is or does | 15578 | 2897 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15900 | 4055 |
 
 ## For review (score 3 and below)
@@ -16985,6 +16985,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: parameter of levels |
 | 2 | `for` | `app/client/co.cpp:2217` | builder |
 | 2 | `client` | `app/client/co.cpp:2283` | builder: the object's client |
+| 2 | `part` | `app/client/co.cpp:2287` | builder: the sub part read |
 | 2 | `name` | `app/client/co.cpp:2370` | builder: the picked Name / Owner text |
 | 2 | `title` | `app/client/co.cpp:2374` | builder: the title text |
 | 2 | `title` | `app/client/co.cpp:2374` | builder: parameter of title |
@@ -25972,15 +25973,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Attackers` | `app/packets/pk_player_object_relationship.h:106` | what it holds |
 | 2 | `Priority` | `app/packets/pk_player_object_relationship.h:107` | Get_Priority returns it |
 | 2 | `name` | `app/packets/pk_sub_parts.cpp:49` | builder: parameter of SubPartsPacket::Add_Sub_Part |
+| 2 | `part` | `app/packets/pk_sub_parts.cpp:51` | builder: the part added |
+| 2 | `SubPartsPacket::Get` | `app/packets/pk_sub_parts.cpp:62` | builder: the client's assert 'index >= SubParts.size()' names it |
+| 2 | `index` | `app/packets/pk_sub_parts.cpp:62` | builder: parameter of SubPartsPacket::Get |
+| 2 | `empty` | `app/packets/pk_sub_parts.cpp:65` | builder: what Get returns for a bad index |
+| 2 | `for` | `app/packets/pk_sub_parts.cpp:77` | builder: the part visited |
+| 2 | `for` | `app/packets/pk_sub_parts.cpp:87` | builder: the part visited |
 | 2 | `buffer` | `app/packets/pk_sub_parts.cpp:93` | builder: parameter of SubPartsPacket::Get_Debug_String |
 | 2 | `pk_sub_parts.h` | `app/packets/pk_sub_parts.h:16` | d24: by convention from the client's pk_sub_parts.cpp (D24) |
-| 2 | `SubPartStruct` | `app/packets/pk_sub_parts.h:24` | what it holds (the assert's 'SubParts') |
+| 2 | `SubPart` | `app/packets/pk_sub_parts.h:24` | builder: what it holds (the assert's 'SubParts'); was SubPartStruct, which the thunk order refutes (ctor 0x4131DD and Get 0x404737 both off); order-fit (bssorder): empty's key 348 before its guard's 708 as the client; 28 names tried, 11 fit |
+| 2 | `SubPart` | `app/packets/pk_sub_parts.h:26` | builder: the constructor |
 | 2 | `Name` | `app/packets/pk_sub_parts.h:28` | what it holds |
 | 2 | `buffer` | `app/packets/pk_sub_parts.h:41` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pk_sub_parts.h:41` | builder: parameter of Get_Debug_String |
 | 2 | `name` | `app/packets/pk_sub_parts.h:44` | builder: parameter of Add_Sub_Part |
 | 2 | `Get_Count` | `app/packets/pk_sub_parts.h:45` | what it returns |
-| 2 | `Get` | `app/packets/pk_sub_parts.h:46` | what it returns |
+| 2 | `Get` | `app/packets/pk_sub_parts.h:46` | builder: what it returns |
+| 2 | `index` | `app/packets/pk_sub_parts.h:46` | builder: parameter of Get |
 | 2 | `buffer` | `app/packets/pkaction.cpp:36` | builder: parameter of ActionPacketClass::Get_Debug_String |
 | 2 | `ActionStringPacketClass::ActionStringPacketClass` | `app/packets/pkaction.cpp:41` | builder |
 | 2 | `game_id` | `app/packets/pkaction.cpp:41` | builder: parameter of ActionStringPacketClass::ActionStringPacketClass |
