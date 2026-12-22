@@ -2913,14 +2913,14 @@
 "data:?ActiveIterators@CallbackManager@@2V?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@A": [
 "0xBE34E0"
 ],
-"data:?Allocator@?$AutoPoolClass@VCompoundRecordClass@@$0IA@@@0V?$ObjectPoolClass@VCompoundRecordClass@@$0IA@@@A": [
-"0xBE3AB8"
-],
 "data:?Allocator@?$AutoPoolClass@VCordChannel@@$0EAA@@@0V?$ObjectPoolClass@VCordChannel@@$0EAA@@@A": [
 "0xBF40D8"
 ],
-"data:?Allocator@?$AutoPoolClass@VDeltaListNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VDeltaListNodeClass@@$0BAA@@@A": [
-"0xBE3AE8"
+"data:?Allocator@?$AutoPoolClass@VDeltaContainerRecordClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaContainerRecordClass@@$0IA@@@A": [
+"0xBE3AB8"
+],
+"data:?Allocator@?$AutoPoolClass@VDeltaItemRecordClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaItemRecordClass@@$0IA@@@A": [
+"0xBE3AD0"
 ],
 "data:?Allocator@?$AutoPoolClass@VGenericSLNode@@$0BAA@@@0V?$ObjectPoolClass@VGenericSLNode@@$0BAA@@@A": [
 "0xC1CD60"
@@ -2928,8 +2928,8 @@
 "data:?Allocator@?$AutoPoolClass@VHAnimComboDataClass@@$0BAA@@@0V?$ObjectPoolClass@VHAnimComboDataClass@@$0BAA@@@A": [
 "0xC00708"
 ],
-"data:?Allocator@?$AutoPoolClass@VLeafRecordClass@@$0IA@@@0V?$ObjectPoolClass@VLeafRecordClass@@$0IA@@@A": [
-"0xBE3AD0"
+"data:?Allocator@?$AutoPoolClass@VItemListNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VItemListNodeClass@@$0BAA@@@A": [
+"0xBE3AE8"
 ],
 "data:?Allocator@?$AutoPoolClass@VNavNodeStruct@@$0BA@@@0V?$ObjectPoolClass@VNavNodeStruct@@$0BA@@@A": [
 "0xBE8738"
@@ -3095,9 +3095,6 @@
 ],
 "data:?HasCMOVSupport@CPUDetectClass@@0_NA": [
 "0xC1EC94"
-],
-"data:?Holder@TreeCodecHolderClass@@2V1@A": [
-"0xBE3AB0"
 ],
 "data:?Identity@Matrix3D@@2V1@B": [
 "0xBF9330"
@@ -3276,6 +3273,9 @@
 "data:?RaceNames@@3PAPADA": [
 "0xBB06E0"
 ],
+"data:?RecordCodec@@3VRecordCodecClass@@A": [
+"0xBE3AB4"
+],
 "data:?RemapPalette@@3VPaletteClass@@A": [
 "0xBE60B8"
 ],
@@ -3357,6 +3357,9 @@
 "data:?TheFontSoundManager@@3PAVUnknown_6BCFB0Class@@A": [
 "0xBE67B4"
 ],
+"data:?TheInstance@TreeCodecHolderClass@@2V1@A": [
+"0xBE3AB0"
+],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
 ],
@@ -3365,9 +3368,6 @@
 ],
 "data:?ThePersonalityManager@@3PAVPersonalityManagerClass@@A": [
 "0xBE856C"
-],
-"data:?TheRecordCodec@@3VRecordCodecClass@@A": [
-"0xBE3AB4"
 ],
 "data:?TheRenderStateFactory@@3VUnknown45C430Class@@A": [
 "0xBDC0A0"

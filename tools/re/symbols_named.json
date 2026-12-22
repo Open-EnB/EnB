@@ -1944,22 +1944,22 @@
  },
  {
   "address": "0x83A370",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x835FD0, 0x836240, 0x83BED0) (galaxy_map.cpp): unwind funclet 0xAD70DB 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A370 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A490",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x8360A0, 0x836240, 0x83C0A0) (galaxy_map.cpp): unwind funclet 0xAD70F1 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A490 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A5B0",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGateData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGateData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VGateData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VGateData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x836170, 0x836240, 0x83C270) (galaxy_map.cpp): unwind funclet 0xAD7107 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A5B0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x83A6D0",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
   "evidence": "GalaxyMapClass::GalaxyMapClass 0x835DD0 (also 0x836240, 0x8364C0, 0x83C470) (galaxy_map.cpp): unwind funclet 0xAD711D 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x83A6D0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -1974,17 +1974,17 @@
  },
  {
   "address": "0x7AE510",
-  "symbol": "??1?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@QAE@XZ",
+  "symbol": "??1?$vector@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@@std@@@std@@QAE@XZ",
   "evidence": "GalaxyMapRenderClass::GalaxyMapRenderClass 0x7A6020 (also 0x7A64F0) (galaxy_map_render.cpp): unwind funclet 0xACFEE2 'mov ecx, dword ptr [ebp - 0x20]; add ecx, 0x74; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7AE510 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x7AE590",
-  "symbol": "??1?$vector@V?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@std@@@std@@QAE@XZ",
+  "symbol": "??1?$vector@V?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@@std@@@std@@QAE@XZ",
   "evidence": "GalaxyMapRenderSystemClass::GalaxyMapRenderSystemClass 0x7AA420 (galaxy_map_render.cpp): unwind funclet 0xAD0343 'mov ecx, dword ptr [ebp - 0x14]; add ecx, 0x1c; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7AE590 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x7AE6D0",
-  "symbol": "??1?$vector@V?$RefCountPtr@VGalaxyMapRenderGateClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@std@@@std@@QAE@XZ",
+  "symbol": "??1?$vector@V?$RefCountPtr@VGateRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VGateRender@GalaxyMapRender@@@@@std@@@std@@QAE@XZ",
   "evidence": "GalaxyMapRenderSectorClass::GalaxyMapRenderSectorClass 0x7AAF20 (also 0x7AB3A0) (galaxy_map_render.cpp): unwind funclet 0xAD0413 'mov ecx, dword ptr [ebp - 0x1c]; add ecx, 0x1c; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7AE6D0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2573,7 +2573,7 @@
  },
  {
   "address": "0x7AE6A0",
-  "symbol": "??1?$RefCountPtr@VGalaxyMapDataClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VBaseData@GalaxyMapClass@@@@QAE@XZ",
   "evidence": "GalaxyMapClass::Read 0x8365C0 (also 0x836960, 0x836B70, 0x836F30, 0x837190, 0x8373F0, 0x837650, 0x7B1090) (galaxy_map.cpp): unwind funclet 0xAD7260 'lea ecx, [ebp + 4]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x7AE6A0 (17 callers, not all funclets: the caller tie-break leaves it tied); FD 2026-11-15"
  },
  {
@@ -3949,25 +3949,25 @@
  },
  {
   "address": "0x7AD070",
-  "symbol": "?Get_Line@GalaxyMapRenderLineClass@@QAEAAV?$RefCountPtr@VGalaxyMapLineRObj@@@@XZ",
+  "symbol": "?Get_Line@LineRender@GalaxyMapRender@@QAEAAV?$RefCountPtr@VGalaxyMapLineRObj@@@@XZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?Get_Line@GalaxyMapRenderLineClass@@QAEAAV?$RefCountPtr@VSegmentedLineClass@@@@XZ"
  },
  {
   "address": "0x7B1540",
-  "symbol": "?fill@std@@YAXPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@0ABV2@@Z",
+  "symbol": "?fill@std@@YAXPAV?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@0ABV2@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?fill@std@@YAXPAUGalaxyMapRenderUpdateStruct@@0ABU2@@Z"
  },
  {
   "address": "0x7B1590",
-  "symbol": "?copy_backward@std@@YAPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@PAV2@00@Z",
+  "symbol": "?copy_backward@std@@YAPAV?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@PAV2@00@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?copy_backward@std@@YAPAUGalaxyMapRenderUpdateStruct@@PAU2@00@Z"
  },
  {
   "address": "0x7B17E0",
-  "symbol": "?_Construct@std@@YAXPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@ABV2@@Z",
+  "symbol": "?_Construct@std@@YAXPAV?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@ABV2@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?_Construct@std@@YAXPAUGalaxyMapRenderUpdateStruct@@ABU2@@Z"
  },
@@ -4441,25 +4441,25 @@
  },
  {
   "address": "0x7AF200",
-  "symbol": "?insert@?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@QAEPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@PAV3@ABV3@@Z",
+  "symbol": "?insert@?$vector@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@@std@@@std@@QAEPAV?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@PAV3@ABV3@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?insert@?$vector@UGalaxyMapRenderUpdateStruct@@V?$allocator@UGalaxyMapRenderUpdateStruct@@@std@@@std@@QAEPAUGalaxyMapRenderUpdateStruct@@PAU3@ABU3@@Z"
  },
  {
   "address": "0x7B0410",
-  "symbol": "?size@?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@QBEIXZ",
+  "symbol": "?size@?$vector@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@@std@@@std@@QBEIXZ",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?size@?$vector@UGalaxyMapRenderUpdateStruct@@V?$allocator@UGalaxyMapRenderUpdateStruct@@@std@@@std@@QBEIXZ"
  },
  {
   "address": "0x7B0440",
-  "symbol": "?_Ucopy@?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@IAEPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@PBV3@0PAV3@@Z",
+  "symbol": "?_Ucopy@?$vector@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@@std@@@std@@IAEPAV?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@PBV3@0PAV3@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?_Ucopy@?$vector@UGalaxyMapRenderUpdateStruct@@V?$allocator@UGalaxyMapRenderUpdateStruct@@@std@@@std@@IAEPAUGalaxyMapRenderUpdateStruct@@PBU3@0PAU3@@Z"
  },
  {
   "address": "0x7B0490",
-  "symbol": "?_Ufill@?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@IABV3@@Z",
+  "symbol": "?_Ufill@?$vector@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@IABV3@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "?_Ufill@?$vector@UGalaxyMapRenderUpdateStruct@@V?$allocator@UGalaxyMapRenderUpdateStruct@@@std@@@std@@IAEXPAUGalaxyMapRenderUpdateStruct@@IABU3@@Z"
  },
@@ -4723,7 +4723,7 @@
  },
  {
   "address": "0x7B18A0",
-  "symbol": "??_G?$RefCountPtr@VGalaxyMapRenderItemClass@@@@QAEPAXI@Z",
+  "symbol": "??_G?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@QAEPAXI@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
   "replaces": "??_G?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@QAEPAXI@Z"
  },
@@ -15095,145 +15095,145 @@
  },
  {
   "address": "0x7A6020",
-  "symbol": "??0GalaxyMapRendererClass@@QAE@PAVGalaxyMapClient@@@Z",
+  "symbol": "??0GalaxyMapRender@@QAE@PAVGalaxyMapClient@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::GalaxyMapRenderClass",
   "replaces": "??0GalaxyMapRenderClass@@QAE@PAVGalaxyMapClient@@@Z"
  },
  {
   "address": "0x7A64F0",
-  "symbol": "??1GalaxyMapRendererClass@@QAE@XZ",
+  "symbol": "??1GalaxyMapRender@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::~GalaxyMapRenderClass",
   "replaces": "??1GalaxyMapRenderClass@@QAE@XZ"
  },
  {
   "address": "0x7A6750",
-  "symbol": "?Clear@GalaxyMapRendererClass@@QAEXXZ",
+  "symbol": "?Clear@GalaxyMapRender@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A6750",
   "replaces": "?Unknown_7A6750@GalaxyMapRenderClass@@QAEXXZ"
  },
  {
   "address": "0x7A69D0",
-  "symbol": "?Load_Ini@GalaxyMapRendererClass@@QAEXXZ",
+  "symbol": "?Load_Ini@GalaxyMapRender@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Load_Ini",
   "replaces": "?Load_Ini@GalaxyMapRenderClass@@QAEXXZ"
  },
  {
   "address": "0x7A6A70",
-  "symbol": "?Has_Pick@GalaxyMapRendererClass@@QAE_NXZ",
+  "symbol": "?Has_Pick@GalaxyMapRender@@QAE_NXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A6A70",
   "replaces": "?Unknown_7A6A70@GalaxyMapRenderClass@@QAE_NXZ"
  },
  {
   "address": "0x7A6AB0",
-  "symbol": "?Unknown_7A6AB0@GalaxyMapRendererClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "symbol": "?Unknown_7A6AB0@GalaxyMapRender@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A6AB0",
   "replaces": "?Unknown_7A6AB0@GalaxyMapRenderClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
  },
  {
   "address": "0x7A7070",
-  "symbol": "?Unknown_7A7070@GalaxyMapRendererClass@@QAE_N_N@Z",
+  "symbol": "?Unknown_7A7070@GalaxyMapRender@@QAE_N_N@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A7070",
   "replaces": "?Unknown_7A7070@GalaxyMapRenderClass@@QAE_N_N@Z"
  },
  {
   "address": "0x7A7450",
-  "symbol": "?Unknown_7A7450@GalaxyMapRendererClass@@QAEXXZ",
+  "symbol": "?Unknown_7A7450@GalaxyMapRender@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A7450",
   "replaces": "?Unknown_7A7450@GalaxyMapRenderClass@@QAEXXZ"
  },
  {
   "address": "0x7A8770",
-  "symbol": "?Set_Home_Sector@GalaxyMapRendererClass@@QAE_NH@Z",
+  "symbol": "?Set_Home_Sector@GalaxyMapRender@@QAE_NH@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A8770",
   "replaces": "?Unknown_7A8770@GalaxyMapRenderClass@@QAE_NH@Z"
  },
  {
   "address": "0x7A89A0",
-  "symbol": "?Get_Home_Bounds@GalaxyMapRendererClass@@QAE_NAAVSphereClass@@@Z",
+  "symbol": "?Get_Home_Bounds@GalaxyMapRender@@QAE_NAAVSphereClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A89A0",
   "replaces": "?Unknown_7A89A0@GalaxyMapRenderClass@@QAE_NAAVSphereClass@@@Z"
  },
  {
   "address": "0x7A9500",
-  "symbol": "?Unknown_7A9500@GalaxyMapRendererClass@@QAEXXZ",
+  "symbol": "?Unknown_7A9500@GalaxyMapRender@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A9500",
   "replaces": "?Unknown_7A9500@GalaxyMapRenderClass@@QAEXXZ"
  },
  {
   "address": "0x7A97A0",
-  "symbol": "?Unknown_7A97A0@GalaxyMapRendererClass@@QAEXABVSphereClass@@@Z",
+  "symbol": "?Unknown_7A97A0@GalaxyMapRender@@QAEXABVSphereClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A97A0",
   "replaces": "?Unknown_7A97A0@GalaxyMapRenderClass@@QAEXABVSphereClass@@@Z"
  },
  {
   "address": "0x7A9840",
-  "symbol": "?Unknown_7A9840@GalaxyMapRendererClass@@QAE_NXZ",
+  "symbol": "?Unknown_7A9840@GalaxyMapRender@@QAE_NXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderClass::Unknown_7A9840",
   "replaces": "?Unknown_7A9840@GalaxyMapRenderClass@@QAE_NXZ"
  },
  {
   "address": "0x7AA950",
-  "symbol": "?Add_Sector@GalaxyMapRenderSystemClass@@QAEXABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@Z",
+  "symbol": "?Add_Sector@SystemRender@GalaxyMapRender@@QAEXABV?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSystemClass::Unknown_7AA950",
   "replaces": "?Unknown_7AA950@GalaxyMapRenderSystemClass@@QAEXABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@Z"
  },
  {
   "address": "0x7AADA0",
-  "symbol": "?Show_Sectors@GalaxyMapRenderSystemClass@@QAEXXZ",
+  "symbol": "?Show_Sectors@SystemRender@GalaxyMapRender@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSystemClass::Unknown_7AADA0",
   "replaces": "?Unknown_7AADA0@GalaxyMapRenderSystemClass@@QAEXXZ"
  },
  {
   "address": "0x7AAE10",
-  "symbol": "?Find_Nearest_Sector@GalaxyMapRenderSystemClass@@QAEXAAV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@ABVLineSegClass@@ABVVector3@@@Z",
+  "symbol": "?Find_Nearest_Sector@SystemRender@GalaxyMapRender@@QAEXAAV?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@ABVLineSegClass@@ABVVector3@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSystemClass::Unknown_7AAE10",
   "replaces": "?Unknown_7AAE10@GalaxyMapRenderSystemClass@@QAEXAAV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@ABVLineSegClass@@ABVVector3@@@Z"
  },
  {
   "address": "0x7AAE90",
-  "symbol": "?Clear_Highlight@GalaxyMapRenderSystemClass@@QAEXXZ",
+  "symbol": "?Clear_Highlight@SystemRender@GalaxyMapRender@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSystemClass::Unknown_7AAE90",
   "replaces": "?Unknown_7AAE90@GalaxyMapRenderSystemClass@@QAEXXZ"
  },
  {
   "address": "0x7AB8B0",
-  "symbol": "?Update_Position@GalaxyMapRenderSectorClass@@QAEXPAVGalaxyMapClient@@ABVVector3@@PAV3@@Z",
+  "symbol": "?Update_Position@SectorRender@GalaxyMapRender@@QAEXPAVGalaxyMapClient@@ABVVector3@@PAV4@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSectorClass::Unknown_7AB8B0",
   "replaces": "?Unknown_7AB8B0@GalaxyMapRenderSectorClass@@QAEXPAVGalaxyMapClient@@ABVVector3@@PAV3@@Z"
  },
  {
   "address": "0x7ABA70",
-  "symbol": "?Get_Color@GalaxyMapRenderSectorClass@@QAEAAVVector3@@AAV2@_N@Z",
+  "symbol": "?Get_Color@SectorRender@GalaxyMapRender@@QAEAAVVector3@@AAV3@_N@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSectorClass::Unknown_7ABA70",
   "replaces": "?Unknown_7ABA70@GalaxyMapRenderSectorClass@@QAEAAVVector3@@AAV2@_N@Z"
  },
  {
   "address": "0x7ABDD0",
-  "symbol": "?Add_Gate@GalaxyMapRenderSectorClass@@QAEXABV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@Z",
+  "symbol": "?Add_Gate@SectorRender@GalaxyMapRender@@QAEXABV?$RefCountPtr@VGateRender@GalaxyMapRender@@@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSectorClass::Unknown_7ABDD0",
   "replaces": "?Unknown_7ABDD0@GalaxyMapRenderSectorClass@@QAEXABV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@Z"
  },
  {
   "address": "0x7AC070",
-  "symbol": "?Update_Color@GalaxyMapRenderSectorClass@@QAEX_N@Z",
+  "symbol": "?Update_Color@SectorRender@GalaxyMapRender@@QAEX_N@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSectorClass::Unknown_7AC070",
   "replaces": "?Unknown_7AC070@GalaxyMapRenderSectorClass@@QAEX_N@Z"
  },
  {
   "address": "0x7AC7B0",
-  "symbol": "?Find_Gate_To@GalaxyMapRenderSectorClass@@QAEABV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@ABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@Z",
+  "symbol": "?Get_Gate@SectorRender@GalaxyMapRender@@QBEABV?$RefCountPtr@VGateRender@GalaxyMapRender@@@@ABV?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderSectorClass::Unknown_7AC7B0",
   "replaces": "?Unknown_7AC7B0@GalaxyMapRenderSectorClass@@QAEABV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@ABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@Z"
  },
  {
   "address": "0x7ACBB0",
-  "symbol": "?Link_Sectors@GalaxyMapRenderGateClass@@QAE_NAAV?$hash_map@HV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@U?$hash@H@std@@U?$equal_to@H@3@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@3@@std@@@Z",
+  "symbol": "?Link_Sectors@GateRender@GalaxyMapRender@@QAE_NAAV?$hash_map@IV?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@V?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@@3@@std@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderGateClass::Unknown_7ACBB0",
   "replaces": "?Unknown_7ACBB0@GalaxyMapRenderGateClass@@QAE_NAAV?$hash_map@HV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@U?$hash@H@std@@U?$equal_to@H@3@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@3@@std@@@Z"
  },
  {
   "address": "0x7AE220",
-  "symbol": "?Get_Near_Sector@GalaxyMapRenderGateClass@@QAEABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@XZ",
+  "symbol": "?Get_Near_Sector@GateRender@GalaxyMapRender@@QAEABV?$RefCountPtr@VSectorRender@GalaxyMapRender@@@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GalaxyMapRenderGateClass::Unknown_7AE220",
   "replaces": "?Unknown_7AE220@GalaxyMapRenderGateClass@@QAEABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@XZ"
  },
