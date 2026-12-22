@@ -46,6 +46,11 @@ class Fit(unittest.TestCase):
         n, keep = bsskey.fit(syms, [bsskey.symbol_key(s) for s in syms])
         self.assertEqual((n, keep), (2, [0, 1]))
 
+    def test_step_rows(self):
+        # b starts 8 late, so a is 8 longer in the client; c has no known start, and d is back at +4: b and c lost 4
+        rows = bsskey.step_rows([('a', 0, 0), ('b', 16, 24), ('c', 32, None), ('d', 48, 52), ('e', 64, 68)])
+        self.assertEqual(rows, [(0, ['a'], 8, 8), (24, ['b', 'c'], -4, 4)])
+
     def test_guard_fits(self):
         # a guard between two plain statics: every shift named must land in the window, and 0 stands for "right already"
         lo, hi = '_?a@?1??fn@@YAHH@Z@4HA', '_?b@?1??fn@@YAHH@Z@4HA'
