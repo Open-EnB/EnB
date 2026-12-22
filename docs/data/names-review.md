@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5264 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5270 | 209 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16116 | 2887 |
+| 2 | one namer's description of what it is or does | 16114 | 2884 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
@@ -20110,14 +20110,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `nav_list_builder.h` | `app/client/nav_list_builder.h:12` | d24: header name assumed from the client's nav_list_builder.cpp |
 | 2 | `client` | `app/client/nav_list_builder.h:25` | what it stores |
 | 2 | `co_from` | `app/client/nav_list_builder.h:29` | builder: parameter of Build_Path |
-| 2 | `Build_Nodes` | `app/client/nav_list_builder.h:30` | what it does; the rest the FAIL_IFs' |
-| 2 | `range` | `app/client/nav_list_builder.h:30` | what it does; the rest the FAIL_IFs' |
+| 2 | `range` | `app/client/nav_list_builder.h:30` | builder: parameter of x7B8210 |
 | 2 | `Link_Nodes` | `app/client/nav_list_builder.h:31` | what it does |
 | 2 | `range1` | `app/client/nav_list_builder.h:31` | what it does |
 | 2 | `range2` | `app/client/nav_list_builder.h:31` | what it does |
 | 2 | `Add_Path` | `app/client/nav_list_builder.h:33` | what it does |
 | 2 | `path` | `app/client/nav_list_builder.h:33` | what it does |
-| 2 | `Delete_Nodes` | `app/client/nav_list_builder.h:34` | what it does |
 | 2 | `NavLineClass` | `app/client/nav_list_line_draw.cpp:39` | builder: 0x7B9B44 passes both points to the base, 0x7B9B5D stores Sort |
 | 2 | `sort` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
 | 2 | `start` | `app/client/nav_list_line_draw.cpp:39` | builder: parameter of NavLineClass |
@@ -37836,7 +37834,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 449 |
-| kind not stated (old form) | 205 |
+| kind not stated (old form) | 209 |
 | rtti | 5 |
 | string | 336 |
 | thunk | 37 |
@@ -37851,7 +37849,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1064 |
+| thunk probable | 1066 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -38813,6 +38811,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `avatar` | `app/client/ui_ship_cust.h:83` |
 | probable | `box` | `app/client/tooltip.h:44` |
 | probable | `bytes` | `app/packets/pkflag.h:29` |
+| probable | `caller` | `app/client/nav_list_builder.h:34` |
 | probable | `caller` | `app/common/circbuff.h:33` |
 | probable | `changed` | `app/client/radar_data.h:37` |
 | probable | `changed` | `app/client/ui_scan.h:65` |
@@ -38990,6 +38989,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x783B50` | `app/client/avatar.h:166` |
 | probable | `x7B50D0` | `app/client/gutter_data.h:51` |
 | probable | `x7B5BF0` | `app/client/gutter_data.h:43` |
+| probable | `x7B8210` | `app/client/nav_list_builder.h:30` |
 | probable | `x826CB0` | `app/common/memconn.h:61` |
 | probable | `x83CA30` | `app/common/game_action_validity.h:39` |
 | probable | `x83F7E0` | `app/common/item_info.h:82` |
@@ -39023,3 +39023,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable agree qwen+sonnet | `line` | `app/client/ui_attrb.h:35` |
 | probable agree qwen+sonnet | `state` | `app/client/ui_radio_list.h:36` |
 | probable agree qwen+sonnet | `twice` | `app/client/ui_manu.h:102` |
+
+## Malformed tags
+
+* `app/client/nav_list_builder.h:30: entry dest: score 5 needs one of thunk / rtti / assert / file / string`
+* `app/client/nav_list_builder.h:34: entry nav_points: score 5 needs one of thunk / rtti / assert / file / string`
