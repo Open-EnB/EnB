@@ -84,7 +84,7 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	Title = Create_NEW(new UIItemExaminationTitleClass());
 	Add_Element(Title, 0);
 
-	CloseButton = DynamicWindowIconClass::Create("if_x.tga", CloseButtonSize, 0x60);
+	CloseButton = IconDynamicWindow::Create("if_x.tga", CloseButtonSize, 0x60);
 
 
 	G_ASSERT(CloseButton);

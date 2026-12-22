@@ -2295,7 +2295,7 @@
  },
  {
   "address": "0x51A6C0",
-  "symbol": "??1?$RefCountPtr@VDynamicWindowIconClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VIconDynamicWindow@@@@QAE@XZ",
   "evidence": "UIItemExaminationClass::UIItemExaminationClass 0x531660 (also 0x531660, 0x5321C0, 0x539980, 0x539980, 0x539E80) (ui_item_examination.cpp): unwind funclet 0xAACDF2 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xc8; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x51A6C0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
