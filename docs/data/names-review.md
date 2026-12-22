@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5134 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5138 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5933 | 25 |
-| 2 | one namer's description of what it is or does | 15229 | 2926 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15897 | 4066 |
+| 3 | two models agree, and the name follows the conventions | 5930 | 25 |
+| 2 | one namer's description of what it is or does | 15232 | 2922 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15899 | 4066 |
 
 ## For review (score 3 and below)
 
@@ -14499,8 +14499,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Debug_Printf` | `app/shared/auxdata/permstr.cpp:171` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/policy.cpp:187` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/policy.cpp:227` | untagged neutral name |
-| 1 | `a` | `app/shared/auxdata/policy.h:117` | neutral: parameter of Evaluate |
-| 1 | `b` | `app/shared/auxdata/policy.h:117` | neutral: parameter of Evaluate |
+| 1 | `a` | `app/shared/auxdata/policy.h:116` | neutral: parameter of Evaluate |
+| 1 | `b` | `app/shared/auxdata/policy.h:116` | neutral: parameter of Evaluate |
+| 1 | `a` | `app/shared/auxdata/policy.h:130` | neutral: parameter of Get_Condition |
+| 1 | `b` | `app/shared/auxdata/policy.h:130` | neutral: parameter of Get_Condition |
 | 1 | `Unknown04` | `app/shared/auxdata/rtti.h:34` | untagged neutral name |
 | 1 | `unknown_aeadc8.h` | `app/shared/auxdata/unknown_aeadc8.h:16` | neutral file name (D10) |
 | 1 | `unknown_changes.cpp` | `app/shared/auxdata/unknown_changes.cpp:3` | provisional file name: the object 0x4AB580-0x4AC250 has no assert and no __FILE__ |
@@ -27808,6 +27810,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AuxDataClass::Encode` | `app/shared/auxdata/auxdata.cpp:36` | builder |
 | 2 | `policy` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
 | 2 | `changes` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
+| 2 | `rule_set` | `app/shared/auxdata/auxdata.cpp:89` | builder |
 | 2 | `game_id` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `Find_Field` | `app/shared/auxdata/auxdata.h:40` | builder: what it does |
@@ -28181,52 +28184,54 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `_PermStringInit` | `app/shared/auxdata/permstr.h:50` | describes what it does (the class took the name PermStringInit: thunk order) |
 | 2 | `lookup` | `app/shared/auxdata/policy.cpp:222` | builder |
 | 2 | `delta` | `app/shared/auxdata/policy.cpp:224` | builder |
+| 2 | `for` | `app/shared/auxdata/policy.cpp:497` | builder |
+| 2 | `for` | `app/shared/auxdata/policy.cpp:504` | builder |
+| 2 | `entry` | `app/shared/auxdata/policy.cpp:515` | builder |
 | 2 | `policy.h` | `app/shared/auxdata/policy.h:17` | d24: header name assumed from the client's policy.cpp |
 | 2 | `DESCEND` | `app/shared/auxdata/policy.h:36` | describes what it does |
-| 2 | `PolicyConditionClass` | `app/shared/auxdata/policy.h:43` | describes what it does |
-| 2 | `PolicyConditionClass` | `app/shared/auxdata/policy.h:46` | the class's name |
 | 2 | `Evaluate` | `app/shared/auxdata/policy.h:47` | describes what it does |
 | 2 | `Attach` | `app/shared/auxdata/policy.h:48` | describes what it does |
-| 2 | `PolicySwitchClass` | `app/shared/auxdata/policy.h:52` | describes what it does |
+| 2 | `PolicySwitchClass` | `app/shared/auxdata/policy.h:52` | builder: describes what it does |
 | 2 | `Set` | `app/shared/auxdata/policy.h:59` | describes what it does |
 | 2 | `Value` | `app/shared/auxdata/policy.h:64` | describes what it does |
+| 2 | `StatelessRuleContextClass` | `app/shared/auxdata/policy.h:73` | builder: inferred base for contexts that keep no policy state |
 | 2 | `Attach` | `app/shared/auxdata/policy.h:76` | builder: the base's slot name |
-| 2 | `Evaluate` | `app/shared/auxdata/policy.h:77` | builder: the base's slot name (policy.h) |
-| 2 | `PolicyRuleClass` | `app/shared/auxdata/policy.h:82` | describes what it does |
-| 2 | `Value` | `app/shared/auxdata/policy.h:96` | describes what it does |
-| 2 | `Enabled` | `app/shared/auxdata/policy.h:97` | describes what it does |
-| 2 | `PolicyNodeClass` | `app/shared/auxdata/policy.h:101` | describes what it does |
-| 2 | `Rule` | `app/shared/auxdata/policy.h:106` | describes what it does |
-| 2 | `Next` | `app/shared/auxdata/policy.h:107` | describes what it does |
-| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:112` | describes what it does |
+| 2 | `PolicyRuleClass` | `app/shared/auxdata/policy.h:81` | describes what it does |
+| 2 | `Value` | `app/shared/auxdata/policy.h:95` | describes what it does |
+| 2 | `Enabled` | `app/shared/auxdata/policy.h:96` | describes what it does |
+| 2 | `PolicyNodeClass` | `app/shared/auxdata/policy.h:100` | describes what it does |
+| 2 | `Rule` | `app/shared/auxdata/policy.h:105` | describes what it does |
+| 2 | `Next` | `app/shared/auxdata/policy.h:106` | describes what it does |
+| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:111` | describes what it does |
+| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:114` | builder: the class name |
+| 2 | `count` | `app/shared/auxdata/policy.h:114` | builder: parameter of PolicyStateClass |
 | 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:115` | builder: the class name |
-| 2 | `count` | `app/shared/auxdata/policy.h:115` | builder: parameter of PolicyStateClass |
-| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:116` | builder: the class name |
-| 2 | `Evaluate` | `app/shared/auxdata/policy.h:117` | describes what it does |
-| 2 | `Set` | `app/shared/auxdata/policy.h:118` | describes what it does |
-| 2 | `index` | `app/shared/auxdata/policy.h:118` | builder: parameter of Set |
-| 2 | `value` | `app/shared/auxdata/policy.h:118` | builder: parameter of Set |
-| 2 | `Add` | `app/shared/auxdata/policy.h:119` | describes what it does |
-| 2 | `condition` | `app/shared/auxdata/policy.h:119` | builder: parameter of Add |
-| 2 | `Dirty` | `app/shared/auxdata/policy.h:122` | describes what it does |
-| 2 | `PolicyRuleSetClass` | `app/shared/auxdata/policy.h:126` | builder: after the assert's RuleSet (policy.cpp) |
-| 2 | `Enabled` | `app/shared/auxdata/policy.h:134` | describes what it does |
-| 2 | `CompiledPolicyClass` | `app/shared/auxdata/policy.h:139` | after the asserts' Compiled |
-| 2 | `Insert` | `app/shared/auxdata/policy.h:148` | describes what it does |
-| 2 | `Get_Action` | `app/shared/auxdata/policy.h:149` | describes what it does |
-| 2 | `Root` | `app/shared/auxdata/policy.h:151` | describes what it does |
-| 2 | `Next` | `app/shared/auxdata/policy.h:152` | describes what it does |
-| 2 | `Table` | `app/shared/auxdata/policy.h:154` | describes what it does |
-| 2 | `PolicyClass` | `app/shared/auxdata/policy.h:158` | d24: by convention (D24) from the client's file policy.cpp |
-| 2 | `Add` | `app/shared/auxdata/policy.h:163` | describes what it does |
-| 2 | `Bind` | `app/shared/auxdata/policy.h:165` | describes what it does |
-| 2 | `Get_Action` | `app/shared/auxdata/policy.h:166` | describes what it does |
-| 2 | `Sets` | `app/shared/auxdata/policy.h:168` | describes what it does |
-| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:175` | describes what it does |
-| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:178` | builder |
-| 2 | `condition` | `app/shared/auxdata/policy.h:178` | builder: parameter of PolicyConditionalSetClass |
-| 2 | `Get_Condition` | `app/shared/auxdata/policy.h:179` | builder: the base's slot name (policy.h) |
-| 2 | `IncludeAllRuleSetClass` | `app/shared/auxdata/policy.h:194` | builder: the class's name |
+| 2 | `Evaluate` | `app/shared/auxdata/policy.h:116` | describes what it does |
+| 2 | `Set` | `app/shared/auxdata/policy.h:117` | describes what it does |
+| 2 | `index` | `app/shared/auxdata/policy.h:117` | builder: parameter of Set |
+| 2 | `value` | `app/shared/auxdata/policy.h:117` | builder: parameter of Set |
+| 2 | `Add` | `app/shared/auxdata/policy.h:118` | builder: describes what it does |
+| 2 | `condition` | `app/shared/auxdata/policy.h:118` | builder: parameter of Add |
+| 2 | `Dirty` | `app/shared/auxdata/policy.h:121` | describes what it does |
+| 2 | `PolicyRuleSetClass` | `app/shared/auxdata/policy.h:125` | builder: after the assert's RuleSet (policy.cpp) |
+| 2 | `Enabled` | `app/shared/auxdata/policy.h:133` | describes what it does |
+| 2 | `CompiledPolicyClass` | `app/shared/auxdata/policy.h:138` | after the asserts' Compiled |
+| 2 | `Insert` | `app/shared/auxdata/policy.h:147` | describes what it does |
+| 2 | `Get_Action` | `app/shared/auxdata/policy.h:148` | describes what it does |
+| 2 | `Root` | `app/shared/auxdata/policy.h:150` | describes what it does |
+| 2 | `Next` | `app/shared/auxdata/policy.h:151` | describes what it does |
+| 2 | `Table` | `app/shared/auxdata/policy.h:153` | describes what it does |
+| 2 | `PolicyClass` | `app/shared/auxdata/policy.h:157` | d24: by convention (D24) from the client's file policy.cpp |
+| 2 | `Add` | `app/shared/auxdata/policy.h:162` | describes what it does |
+| 2 | `Bind` | `app/shared/auxdata/policy.h:164` | describes what it does |
+| 2 | `Get_Action` | `app/shared/auxdata/policy.h:165` | describes what it does |
+| 2 | `Sets` | `app/shared/auxdata/policy.h:167` | describes what it does |
+| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:174` | describes what it does |
+| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:177` | builder |
+| 2 | `condition` | `app/shared/auxdata/policy.h:177` | builder: parameter of PolicyConditionalSetClass |
+| 2 | `Get_Condition` | `app/shared/auxdata/policy.h:178` | builder: the base's slot name (policy.h) |
+| 2 | `Evaluate` | `app/shared/auxdata/policy.h:191` | builder: the base's slot name |
+| 2 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:194` | builder: the class's name |
 | 2 | `name` | `app/shared/auxdata/policy.h:196` | builder |
 | 2 | `b` | `app/shared/auxdata/rtti.h:30` | builder: parameter of safe_cast |
 | 2 | `DeltaInterfaceClass` | `app/shared/auxdata/unknown_aeadc8.h:22` | describes what it does |
@@ -36286,20 +36291,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `String` | `app/shared/auxdata/permstr.h:39` | agree qwen+sonnet: describes what it does |
 | 3 | `Update_State` | `app/shared/auxdata/policy.h:60` | agree qwen+sonnet; was Update: describes what it does |
 | 3 | `Index` | `app/shared/auxdata/policy.h:63` | agree qwen+sonnet: describes what it does |
-| 3 | `AlwaysTrueConditionClass` | `app/shared/auxdata/policy.h:73` | agree qwen+sonnet; was PolicyAlwaysClass: describes what it does |
-| 3 | `Pattern` | `app/shared/auxdata/policy.h:94` | agree qwen+sonnet: describes what it does |
-| 3 | `Action` | `app/shared/auxdata/policy.h:95` | agree qwen+sonnet: after the assert's parameter action (policy.cpp) |
-| 3 | `Conditions` | `app/shared/auxdata/policy.h:121` | agree qwen+sonnet; was Entries: describes what it does |
-| 3 | `Get_Condition` | `app/shared/auxdata/policy.h:131` | agree qwen+sonnet: describes what it does |
-| 3 | `Add_Rule` | `app/shared/auxdata/policy.h:132` | agree qwen+sonnet: describes what it does |
-| 3 | `Rules` | `app/shared/auxdata/policy.h:135` | agree qwen+sonnet: describes what it does |
-| 3 | `Compile_Rules` | `app/shared/auxdata/policy.h:145` | agree qwen+sonnet: describes what it does |
-| 3 | `Find_Rule` | `app/shared/auxdata/policy.h:146` | agree qwen+sonnet: describes what it does |
-| 3 | `Merge_Rules` | `app/shared/auxdata/policy.h:147` | agree qwen+sonnet: describes what it does |
-| 3 | `Create_State` | `app/shared/auxdata/policy.h:164` | agree qwen+sonnet; was Make_State: describes what it does |
-| 3 | `Condition` | `app/shared/auxdata/policy.h:181` | agree qwen+sonnet: describes what it does |
-| 3 | `IncludeAllRuleSetClass` | `app/shared/auxdata/policy.h:188` | agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does |
-| 3 | `Create_Always_True_Condition` | `app/shared/auxdata/policy.h:193` | agree qwen+sonnet; was New_Always: describes what it does |
+| 3 | `Pattern` | `app/shared/auxdata/policy.h:93` | agree qwen+sonnet: describes what it does |
+| 3 | `Action` | `app/shared/auxdata/policy.h:94` | agree qwen+sonnet: after the assert's parameter action (policy.cpp) |
+| 3 | `Conditions` | `app/shared/auxdata/policy.h:120` | agree qwen+sonnet; was Entries: describes what it does |
+| 3 | `Get_Condition` | `app/shared/auxdata/policy.h:130` | agree qwen+sonnet: describes what it does |
+| 3 | `Add_Rule` | `app/shared/auxdata/policy.h:131` | agree qwen+sonnet: describes what it does |
+| 3 | `Rules` | `app/shared/auxdata/policy.h:134` | agree qwen+sonnet: describes what it does |
+| 3 | `Compile_Rules` | `app/shared/auxdata/policy.h:144` | agree qwen+sonnet: describes what it does |
+| 3 | `Find_Rule` | `app/shared/auxdata/policy.h:145` | agree qwen+sonnet: describes what it does |
+| 3 | `Merge_Rules` | `app/shared/auxdata/policy.h:146` | agree qwen+sonnet: describes what it does |
+| 3 | `Create_State` | `app/shared/auxdata/policy.h:163` | agree qwen+sonnet; was Make_State: describes what it does |
+| 3 | `Condition` | `app/shared/auxdata/policy.h:180` | agree qwen+sonnet: describes what it does |
 | 3 | `MarkSentVisitorClass` | `app/shared/auxdata/unknown_changes.cpp:10` | agree qwen+sonnet; was ChangeSentVisitorClass: describes what it does |
 | 3 | `Table` | `app/shared/auxdata/unknown_changes.cpp:17` | agree qwen+sonnet: describes what it does |
 | 3 | `Parent` | `app/shared/auxdata/unknown_changes.cpp:28` | agree qwen+sonnet: describes what it does |
@@ -37093,9 +37095,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2820 |
+| thunk confirmed | 2821 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
+| thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
+| thunk confirmed 0x4A4450 and 0x4A4500 | 1 |
+| thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1060 |
@@ -37172,6 +37177,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | confirmed (its functions 0x491680-0x491830) | `ShadowTexClass` | `app/shared/proj_man.cpp:39` |
 | confirmed (permstr.h) | `PermStringInit::PermStringInit` | `app/shared/auxdata/permstr.cpp:222` |
 | confirmed (permstr.h) | `PermStringInit::~PermStringInit` | `app/shared/auxdata/permstr.cpp:227` |
+| confirmed 0x4A4420 and 0x4A4480 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:184` |
+| confirmed 0x4A4450 and 0x4A4500 | `Context` | `app/shared/auxdata/policy.h:188` |
+| confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | `AuxDataRuleContext` | `app/shared/auxdata/policy.h:43` |
 | confirmed agree qwen+sonnet | `end` | `app/client/ui_group.h:106` |
 | confirmed builder | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` |
 | confirmed builder | `LineDisplayInterface` | `app/client/ui_line_display.h:79` |

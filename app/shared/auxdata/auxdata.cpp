@@ -80,13 +80,13 @@ UnknownSendRootClass::UnknownSendRootClass(int unknown, const char *) : AuxDataC
 {
 }
 
-// The send root's policy helper classes (PolicyConditionalSetClass, AlwaysTrueConditionClass,
-// IncludeAllRuleSetClass) are policy.h's: the order of their COMDATs after Initialize is that header's order.
+// The send root uses IncludeRuleSet and its nested Context from policy.h.
+// Their deleting destructors are at 0x4A4420 and 0x4A4450.
 
 void UnknownSendRootClass::Initialize()
 {
 	DeltaContainer::Initialize();
-	IncludeAllRuleSetClass *rule_set = new IncludeAllRuleSetClass;
+	IncludeRuleSet *rule_set = new IncludeRuleSet;	// NAME 2 builder
 	Policy = new PolicyClass;
 	Policy->Add(rule_set);
 	PolicyState = Policy->Create_State(0, 0);
@@ -126,10 +126,10 @@ LinearBuffer *UnknownSendRootClass::Encode_Changes(unsigned int time)
 **	  form (encode.cpp). The packet entry 0x7364C0 calls it on the root.
 **	The same object also has DeltaItem's inline virtuals 0x4A3C50-0x4A3CB0 and DeltaContainer's
 **	vtable 0xAEABE4 and deleting destructor 0x4A3CD0 (emitted here first: compiler-generated).
-**	* UnknownSendRootClass::Initialize 0x4A40B0: the always-true condition comes through one inline
-**	  layer (Create_Always_True_Condition), so its PolicyConditionClass constructor 0x4A4520 stays out of line as in the
-**	  client (and with it the class's deleting destructor 0x4A4540); the rule's name is a named local
-**	  (the client builds it before pushing Add_Rule's other arguments).
+**	* UnknownSendRootClass::Initialize 0x4A40B0 calls AuxDataRuleContext's constructor 0x4A4520
+**	  at 0x4A410C and installs IncludeRuleSet::Context's vtable at 0x4A4111. The client
+**	  builds the wildcard before pushing Add_Rule's other arguments, as a named local
+**	  in IncludeRuleSet's constructor.
 **
 **	Not rebuilt:
 **	* (0x4A3990-0x4A3B10, the Matrix3D and __int64 conversions, are strconv_lib.cpp's, which

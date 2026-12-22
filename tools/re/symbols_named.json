@@ -2640,7 +2640,7 @@
  },
  {
   "address": "0x4A4570",
-  "symbol": "??1PolicyConditionClass@@UAE@XZ",
+  "symbol": "??1AuxDataRuleContext@@UAE@XZ",
   "evidence": "PolicySwitchClass::~PolicySwitchClass 0x4AF5D0 (policy.cpp): unwind funclet 0xAA5D00 'mov ecx, dword ptr [ebp - 0x10]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4A4570 (2 callers, not all funclets: the caller tie-break leaves it tied; short: no pair until D188 takes funclet evidence); FD 2026-11-15"
  },
  {
@@ -18090,38 +18090,38 @@
  },
  {
   "address": "0x4A42D0",
-  "symbol": "?Attach@AlwaysTrueConditionClass@@UAEXPAVPolicyStateClass@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PolicyAlwaysClass::Attach",
+  "symbol": "?Attach@StatelessRuleContextClass@@UAEXPAVPolicyStateClass@@H@Z",
+  "evidence": "The 0xAEACC0 vtable inherits the no-op at 0x4A42D0. It precedes the rule set in both clients, while Evaluate follows it. The intermediate class and method names are inferred.",
   "replaces": "?Attach@PolicyAlwaysClass@@UAEXPAVPolicyStateClass@@H@Z"
  },
  {
   "address": "0x4A4400",
-  "symbol": "?Evaluate@AlwaysTrueConditionClass@@UAE_NHH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PolicyAlwaysClass::Evaluate",
+  "symbol": "?Evaluate@Context@IncludeRuleSet@@UAE_NHH@Z",
+  "evidence": "The always-true slot of the 0xAEACC0 vtable. The Context owner follows from destructor slots 0x401D57, 0x40AE89 and 0x412EE5. Evaluate is descriptive.",
   "replaces": "?Evaluate@PolicyAlwaysClass@@UAE_NHH@Z"
  },
  {
   "address": "0x4A4420",
-  "symbol": "??_GIncludeAllRuleSetClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PolicyIncludeAllClass::scalar deleting dtor",
+  "symbol": "??_GIncludeRuleSet@@UAEPAXI@Z",
+  "evidence": "IncludeRuleSet deleting destructor slots 0x4089C7 and 0x40A349 and the destructor at slot 0x401816 agree in thunk order.",
   "replaces": "??_GPolicyIncludeAllClass@@UAEPAXI@Z"
  },
  {
   "address": "0x4A4450",
-  "symbol": "??_GAlwaysTrueConditionClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PolicyAlwaysClass::scalar deleting dtor",
+  "symbol": "??_GContext@IncludeRuleSet@@UAEPAXI@Z",
+  "evidence": "IncludeRuleSet::Context deleting destructor slots 0x401D57 and 0x40AE89 and the destructor at slot 0x412EE5 agree in thunk order.",
   "replaces": "??_GPolicyAlwaysClass@@UAEPAXI@Z"
  },
  {
   "address": "0x4A4480",
-  "symbol": "??1IncludeAllRuleSetClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PolicyIncludeAllClass::~PolicyIncludeAllClass",
+  "symbol": "??1IncludeRuleSet@@UAE@XZ",
+  "evidence": "Destructor slot 0x401816 and both deleting destructor slots identify IncludeRuleSet.",
   "replaces": "??1PolicyIncludeAllClass@@UAE@XZ"
  },
  {
   "address": "0x4A4500",
-  "symbol": "??1AlwaysTrueConditionClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PolicyAlwaysClass::~PolicyAlwaysClass",
+  "symbol": "??1Context@IncludeRuleSet@@UAE@XZ",
+  "evidence": "Destructor slot 0x412EE5 and both deleting destructor slots identify IncludeRuleSet::Context.",
   "replaces": "??1PolicyAlwaysClass@@UAE@XZ"
  },
  {
@@ -19320,15 +19320,15 @@
  },
  {
   "address": "0xAEAC9C",
-  "symbol": "??_7IncludeAllRuleSetClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7PolicyIncludeAllClass@@6B@",
+  "symbol": "??_7IncludeRuleSet@@6B@",
+  "evidence": "The IncludeRuleSet vtable has the deleting destructor at 0x4A4420, identified by slots 0x4089C7 and 0x40A349.",
   "replaces": "??_7PolicyIncludeAllClass@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xAEACC0",
-  "symbol": "??_7AlwaysTrueConditionClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7PolicyAlwaysClass@@6B@",
+  "symbol": "??_7Context@IncludeRuleSet@@6B@",
+  "evidence": "Initialize installs this vtable at 0x4A4111. The deleting destructor at 0x4A4450 belongs to IncludeRuleSet::Context by slots 0x401D57 and 0x40AE89.",
   "replaces": "??_7PolicyAlwaysClass@@6B@",
   "kind": "vtable"
  },
