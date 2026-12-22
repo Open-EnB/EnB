@@ -194,7 +194,7 @@ AttributeDirectory::~AttributeDirectory()
 
 
 // DEAD in retail: no linked caller reaches this function (callcount, 2026-12-05).
-bool AttributeDirectory::Attach_Mod(const char *name, AttribModClass *mod)
+bool AttributeDirectory::Attach_Mod(const char *name, AttributeDirectory::Mod *mod)
 {
 	WWPROFILE("AttribDir::Attach_Mod");
 	FAIL_IF(!name || !mod) return false;
@@ -207,7 +207,7 @@ bool AttributeDirectory::Attach_Mod(const char *name, AttribModClass *mod)
 
 
 
-bool AttributeDirectory::Detach_Mod(const char *name, AttribModClass *mod)
+bool AttributeDirectory::Detach_Mod(const char *name, AttributeDirectory::Mod *mod)
 {
 	WWPROFILE("AttribDir::Detach_Mod");
 	FAIL_IF(!name || !mod) return false;
@@ -225,7 +225,7 @@ bool AttributeDirectory::Detach_Mod(const char *name, AttribModClass *mod)
 
 
 // Exact with AttributeInfo::Detach_Mod inlined (its find, Advance, erase and Recalculate called) and the handle's Lock_Next (the inline budget: the FAIL_IF's copy calls operator=; TK2)
-AttribModIterator AttributeDirectory::Detach_Mod(AttribModIterator &iter)
+AttributeDirectory::ModIterator AttributeDirectory::Detach_Mod(AttributeDirectory::ModIterator &iter)
 {
 	WWPROFILE("AttribDir::Detach_Mod");
 	FAIL_IF(iter.Is_Done()) return iter;
@@ -233,8 +233,8 @@ AttribModIterator AttributeDirectory::Detach_Mod(AttribModIterator &iter)
 	if (info == 0) {
 		return iter;
 	}
-	AttribModClass *mod = iter.Get_Mod();
-	AttribModIterator next(iter);
+	AttributeDirectory::Mod *mod = iter.Get_Mod();
+	AttributeDirectory::ModIterator next(iter);
 	next.Lock_Next();
 	info->Detach_Mod(mod);
 	next.Iterator->Unlock();
@@ -260,7 +260,7 @@ AttribModIterator AttributeDirectory::Detach_Mod(AttribModIterator &iter)
 
 
 
-bool AttributeDirectory::Attach_Callback(const char *name, AttribCallbackClass *cb)
+bool AttributeDirectory::Attach_Callback(const char *name, AttributeDirectory::Callback *cb)
 {
 	WWPROFILE("AttribDir::Attach_Callback");
 	FAIL_IF(!name || !cb) return false;
@@ -271,7 +271,7 @@ bool AttributeDirectory::Attach_Callback(const char *name, AttribCallbackClass *
 
 
 // The inlined Advance is the client's with its loop written as a while (active_iterators.h; HL1, 2026-10-29)
-bool AttributeDirectory::Detach_Callback(const char *name, AttribCallbackClass *cb)
+bool AttributeDirectory::Detach_Callback(const char *name, AttributeDirectory::Callback *cb)
 {
 	WWPROFILE("AttribDir::Detach_Callback");
 	FAIL_IF(!name || !cb) return false;
@@ -505,7 +505,7 @@ AttributeInfo::~AttributeInfo()
 }
 
 // 0x4D6820 and its inline copy in 0x4D4810 select the upper limit by reference before copying the result.
-bool AttributeInfo::Attach_Mod(AttribModClass *mod)
+bool AttributeInfo::Attach_Mod(AttributeDirectory::Mod *mod)
 {
 	Mods.push_front(mod);
 	Apply_Mod(mod);
@@ -523,7 +523,7 @@ bool AttributeInfo::Attach_Mod(AttribModClass *mod)
 	return true;
 }
 
-bool AttributeInfo::Detach_Mod(AttribModClass *mod)
+bool AttributeInfo::Detach_Mod(AttributeDirectory::Mod *mod)
 {
 	ModList::iterator it = std::find(Mods.begin(), Mods.end(), mod);
 	if (it == Mods.end()) {
@@ -535,13 +535,13 @@ bool AttributeInfo::Detach_Mod(AttribModClass *mod)
 	return true;
 }
 
-bool AttributeInfo::Attach_Callback(AttribCallbackClass *cb)
+bool AttributeInfo::Attach_Callback(AttributeDirectory::Callback *cb)
 {
 	Callbacks.push_front(cb);
 	return true;
 }
 
-bool AttributeInfo::Detach_Callback(AttribCallbackClass *cb)
+bool AttributeInfo::Detach_Callback(AttributeDirectory::Callback *cb)
 {
 	CallbackList::iterator it = std::find(Callbacks.begin(), Callbacks.end(), cb);
 	if (it == Callbacks.end()) {
@@ -578,7 +578,7 @@ bool AttributeInfo::Detach_Update(AttributeInfo *dst)
 
 
 
-void AttributeInfo::Apply_Mod(AttribModClass *mod)
+void AttributeInfo::Apply_Mod(AttributeDirectory::Mod *mod)
 {
 	switch (mod->Get_Type()) {
 		case 0:
@@ -692,7 +692,7 @@ void AttributeInfo::Notify()
 {
 	float value = Value;
 	for (CallbackList::iterator it = Callbacks.begin(); it != Callbacks.end(); ) {
-		AttribCallbackClass *cb = *it;
+		AttributeDirectory::Callback *cb = *it;
 		++it;
 		ActiveCallbackIterators.Push(&it);
 		cb->Value_Changed(Name.c_str(), value);
@@ -815,9 +815,9 @@ float AttribIterator::Get_Value()
 
 
 
-AttribModIterator AttributeDirectory::Get_All_Mods()
+AttributeDirectory::ModIterator AttributeDirectory::Get_All_Mods()
 {
-	return AttribModIterator(new AttribDirModIteratorClass(this));
+	return AttributeDirectory::ModIterator(new AttribDirModIteratorClass(this));
 }
 
 
@@ -877,14 +877,14 @@ AttribModIterator AttributeDirectory::Get_All_Mods()
 
 
 
-AttribModIterator AttributeDirectory::Get_Mods(const char *name)
+AttributeDirectory::ModIterator AttributeDirectory::Get_Mods(const char *name)
 {
-	FAIL_IF(!name) return AttribModIterator();
+	FAIL_IF(!name) return AttributeDirectory::ModIterator();
 	AttributeInfo *info = Find_Info(name);
 	if (info == 0) {
-		return AttribModIterator();
+		return AttributeDirectory::ModIterator();
 	}
-	return AttribModIterator(new AttribInfoModIteratorClass(info));
+	return AttributeDirectory::ModIterator(new AttribInfoModIteratorClass(info));
 }
 
 
@@ -909,7 +909,7 @@ AttribModIterator AttributeDirectory::Get_Mods(const char *name)
 
 
 
-AttribModIterator::AttribModIterator() : Iterator(0)
+AttributeDirectory::ModIterator::ModIterator() : Iterator(0)
 {
 }
 
@@ -930,22 +930,22 @@ AttribModIterator::AttribModIterator() : Iterator(0)
 
 
 
-AttribModIterator::AttribModIterator(AttribModIteratorClass *iterator) : Iterator(iterator)
+AttributeDirectory::ModIterator::ModIterator(AttribModIteratorClass *iterator) : Iterator(iterator)
 {
 }
 
-AttribModIterator::AttribModIterator(const AttribModIterator &src) : Iterator(0)
+AttributeDirectory::ModIterator::ModIterator(const AttributeDirectory::ModIterator &src) : Iterator(0)
 {
 	*this = src;
 }
 
-AttribModIterator::~AttribModIterator()
+AttributeDirectory::ModIterator::~ModIterator()
 {
 	delete Iterator;
 	Iterator = 0;
 }
 
-AttribModIterator &AttribModIterator::operator=(const AttribModIterator &src)	// 0x4D7D50 (the client's own, out of line)  // NAME 2 builder [src 2]
+AttributeDirectory::ModIterator &AttributeDirectory::ModIterator::operator=(const AttributeDirectory::ModIterator &src)	// 0x4D7D50 (the client's own, out of line)  // NAME 2 builder [src 2]
 {
 	if (&src != this) {
 		delete Iterator;
@@ -954,22 +954,22 @@ AttribModIterator &AttribModIterator::operator=(const AttribModIterator &src)	//
 	return *this;
 }
 
-AttribModClass *AttribModIterator::Get_Mod()
+AttributeDirectory::Mod *AttributeDirectory::ModIterator::Get_Mod()
 {
 	return Iterator ? Iterator->Get_Mod() : 0;
 }
 
-const char *AttribModIterator::Get_Name()
+const char *AttributeDirectory::ModIterator::Get_Name()
 {
 	return Iterator ? Iterator->Get_Name() : 0;
 }
 
-bool AttribModIterator::Is_Done()
+bool AttributeDirectory::ModIterator::Is_Done()
 {
 	return Iterator ? Iterator->Is_Done() : true;
 }
 
-void AttribModIterator::Next()
+void AttributeDirectory::ModIterator::Next()
 {
 	if (Iterator) {
 		Iterator->Next();
@@ -1073,7 +1073,7 @@ void AttribDirModIteratorClass::Unlock()
 
 #include <string.h>
 
-// The mod types' names (0xB74958: AttribModClass::Get_Type's 0-5, AttributeInfo::Apply_Mod)
+// The mod types' names (0xB74958: AttributeDirectory::Mod::Get_Type's 0-5, AttributeInfo::Apply_Mod)
 static struct {
 	int Type;																			// NAME 2: what it holds
 	const char *Name;																	// NAME 2: what it holds
@@ -1124,7 +1124,7 @@ bool Attrib_Mod_Type_From_String(const char *text, int *type)				// NAME 2: what
 **	hashtable instances; the out-of-line constructors 0x4D74D0 / 0x4D7510 / 0x4D7530 / 0x4D7620 (no
 **	caller: defined in this file); the mod iterators: the interface (vtable 0xAEC20C, every slot pure),
 **	one attribute's (0xAEC230, Unlock's G_ASSERT(ok) on 990), the directory's (0xAEC1E8, the FAIL_IFs
-**	'MapCur == MapEnd' on 1044 / 1061 and G_ASSERT(ok) on 1066), the handle AttribModIterator
+**	'MapCur == MapEnd' on 1044 / 1061 and G_ASSERT(ok) on 1066), the handle AttributeDirectory::ModIterator
 **	(0x4D7C90-0x4D7E00), Get_All_Mods 0x4D77D0, Get_Mods 0x4D7A20 (882) and Detach_Mod by iterator
 **	0x4D4BD0 (231); after Unlock, the mod types' name table 0xB74958 and its two lookups 0x4D8870 /
 **	0x4D88E0 (no callers; the String_To_Value shape recurs at 0x835D10 and 0x84C560). Unlock pops with pop_back, Notify with erase(end() - 1) (the client's two forms).

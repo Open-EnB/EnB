@@ -23,7 +23,7 @@
 #include "attrib_dir.h"
 
 // A mod whose value is another directory's attribute, recalculated when that one changes (vtables 0xAEC3D4 / 0xAEC3D0, 0x3C bytes)
-class AttribLinkModClass : public AttribModClass, public AttribCallbackClass  // NAME 2: what it is
+class AttribLinkModClass : public AttributeDirectory::Mod, public AttributeDirectory::Callback  // NAME 2: what it is
 {
 public:
 	AttribLinkModClass(AttributeDirectory *src, const std::string &src_name, AttributeDirectory *dst, const std::string &dst_name, int type, void *owner);	// 0x4DFCD0
@@ -43,7 +43,7 @@ public:
 };
 
 // A mod of Name whose value comes from two attributes A and B of the same directory (vtable 0xAEC3EC, 0x48 bytes)
-class AttribBinaryModClass : public AttribModClass  // NAME 2: what it is
+class AttribBinaryModClass : public AttributeDirectory::Mod  // NAME 2: what it is
 {
 public:
 	AttribBinaryModClass(int type, void *owner, AttributeDirectory *dir, const std::string &name, const std::string &a, const std::string &b);	// 0x4E00A0

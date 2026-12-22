@@ -29,23 +29,59 @@
 #include <hash_map.h>
 
 class AttributeInfo;
-class AttributeDirectory;
 class AttribShadowClass;
-class AttribModIterator;
 class AttribIterator;
 
-// A mod of an attribute's value (vtable 0xAEC1D4)
-class AttribModClass  // NAME 2: what it is
+// The directory (0x18 bytes)
+class AttributeDirectory  // NAME 5 thunk confirmed
 {
 public:
-	virtual ~AttribModClass() {}												// 0x4D7680
+	// Defined below (the thunk order: nested in the directory)
+	class Mod;			// NAME 5 thunk confirmed; was AttribModClass
+	class Callback;		// NAME 5 thunk confirmed; was AttribCallbackClass
+	class ModIterator;	// NAME 5 thunk confirmed; was AttribModIterator
+
+	typedef std::hash_map<std::string, AttributeInfo *> AttributeMap;  // NAME 2 builder
+
+	AttributeDirectory();																		// 0x4D42C0  // NAME 5 thunk confirmed
+	~AttributeDirectory();																		// 0x4D4490  // NAME 5 thunk confirmed
+
+	bool Attach_Mod(const char *name, Mod *mod);				// 0x4D4810  // NAME 2 builder [name 2, mod 2]
+	bool Detach_Mod(const char *name, Mod *mod);				// 0x4D4A10  // NAME 2 builder [name 2, mod 2]
+	bool Attach_Callback(const char *name, Callback *cb);		// 0x4D4EA0  // NAME 2 builder [name 2, cb 2]
+	bool Detach_Callback(const char *name, Callback *cb);		// 0x4D5000  // NAME 2 builder [name 2, cb 2]
+	bool Attach_Update(const char *src, const char *dst);					// 0x4D51D0  // NAME 5 thunk confirmed [src 2, dst 2]
+	bool Detach_Update(const char *src, const char *dst);					// 0x4D5380  // NAME 5 thunk confirmed [src 2, dst 2]
+	bool Recalculate(const char *name);											// 0x4D55D0  // NAME 5 thunk confirmed [name 2]
+	float Get_Value(const char *name) const;									// 0x4D57E0  // NAME 5 thunk confirmed [name 2]
+	float Get_Base(const char *name) const;									// 0x4D5950  // NAME 5 thunk confirmed [name 2]
+	AttribShadowClass Get_Shadow(const char *name);							// 0x4D5B00  // NAME 2 builder [name 2]
+	AttribIterator Get_Attributes();										// 0x4D5BE0 (no caller)  // NAME 2: what it returns
+
+	ModIterator Detach_Mod(ModIterator &iter);				// 0x4D4BD0: returns the next  // NAME 2 [iter 2]: as the other Detach_Mod
+	ModIterator Get_All_Mods();												// 0x4D77D0  // NAME 2: what it returns
+	ModIterator Get_Mods(const char *name);								// 0x4D7A20  // NAME 2 [name 2]: what it returns
+
+	private: AttributeInfo *Get_Info(const char *name); public:								// 0x4D5C50: made when missing  // NAME 5 thunk confirmed [name 2]
+	private: AttributeInfo *Find_Info(const char *name); public:								// 0x4D5F10  // NAME 5 thunk probable [name 2]: what it does
+	AttributeInfo *Find_Info(const char *name) const;						// 0x4D6070  // NAME 3 agree qwen+sonnet: what it does
+	std::string Make_Key(const char *name) const;							// 0x4D61D0: upper case  // NAME 2 [name 2]: what it does
+
+	AttributeMap Attributes;														// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+};
+
+// A mod of an attribute's value (vtable 0xAEC1D4)
+class AttributeDirectory::Mod  // NAME 5 thunk confirmed; was AttribModClass
+{
+public:
+	virtual ~Mod() {}												// 0x4D7680
 	virtual int Get_Type() = 0;													// slot 1: 0-5, AttributeInfo::Apply_Mod  // NAME 2: what it returns
 	virtual float Get_Value() = 0;												// slot 2  // NAME 2: what it returns
 	virtual void *Get_Owner() { return 0; }									// slot 3, 0x4D76A0  // NAME 2: what it returns
 };
 
 // A mod with its values (vtable 0xAEC1C0, 0x10 bytes)
-class AttribModValueClass : public AttribModClass  // NAME 2: what it is
+class AttribModValueClass : public AttributeDirectory::Mod  // NAME 2: what it is
 {
 public:
 	AttribModValueClass(int type, float value, void *owner);										// 0x4D7620
@@ -59,7 +95,7 @@ public:
 };
 
 // Told when an attribute's value changes
-class AttribCallbackClass  // NAME 2: what it is
+class AttributeDirectory::Callback  // NAME 5 thunk confirmed; was AttribCallbackClass
 {
 public:
 	virtual void Value_Changed(const char *name, float value) = 0;		// slot 0  // NAME 2: what it is told
@@ -81,39 +117,6 @@ struct AttribModValuesStruct  // NAME 2: what it holds
 	float Max;																			// +0x14 type 5: the smallest  // NAME 2: what it holds
 };
 
-// The directory (0x18 bytes)
-class AttributeDirectory  // NAME 5 thunk confirmed
-{
-public:
-	typedef std::hash_map<std::string, AttributeInfo *> AttributeMap;  // NAME 2 builder
-
-	AttributeDirectory();																		// 0x4D42C0  // NAME 5 thunk confirmed
-	~AttributeDirectory();																		// 0x4D4490  // NAME 5 thunk confirmed
-
-	bool Attach_Mod(const char *name, AttribModClass *mod);				// 0x4D4810  // NAME 2 builder [name 2, mod 2]
-	bool Detach_Mod(const char *name, AttribModClass *mod);				// 0x4D4A10  // NAME 2 builder [name 2, mod 2]
-	bool Attach_Callback(const char *name, AttribCallbackClass *cb);		// 0x4D4EA0  // NAME 2 builder [name 2, cb 2]
-	bool Detach_Callback(const char *name, AttribCallbackClass *cb);		// 0x4D5000  // NAME 2 builder [name 2, cb 2]
-	bool Attach_Update(const char *src, const char *dst);					// 0x4D51D0  // NAME 5 thunk confirmed [src 2, dst 2]
-	bool Detach_Update(const char *src, const char *dst);					// 0x4D5380  // NAME 5 thunk confirmed [src 2, dst 2]
-	bool Recalculate(const char *name);											// 0x4D55D0  // NAME 5 thunk confirmed [name 2]
-	float Get_Value(const char *name) const;									// 0x4D57E0  // NAME 5 thunk confirmed [name 2]
-	float Get_Base(const char *name) const;									// 0x4D5950  // NAME 5 thunk confirmed [name 2]
-	AttribShadowClass Get_Shadow(const char *name);							// 0x4D5B00  // NAME 2 builder [name 2]
-	AttribIterator Get_Attributes();										// 0x4D5BE0 (no caller)  // NAME 2: what it returns
-
-	AttribModIterator Detach_Mod(AttribModIterator &iter);				// 0x4D4BD0: returns the next  // NAME 2 [iter 2]: as the other Detach_Mod
-	AttribModIterator Get_All_Mods();												// 0x4D77D0  // NAME 2: what it returns
-	AttribModIterator Get_Mods(const char *name);								// 0x4D7A20  // NAME 2 [name 2]: what it returns
-
-	private: AttributeInfo *Get_Info(const char *name); public:								// 0x4D5C50: made when missing  // NAME 5 thunk confirmed [name 2]
-	private: AttributeInfo *Find_Info(const char *name); public:								// 0x4D5F10  // NAME 5 thunk probable [name 2]: what it does
-	AttributeInfo *Find_Info(const char *name) const;						// 0x4D6070  // NAME 3 agree qwen+sonnet: what it does
-	std::string Make_Key(const char *name) const;							// 0x4D61D0: upper case  // NAME 2 [name 2]: what it does
-
-	AttributeMap Attributes;														// +0x00  // NAME 3 agree qwen+sonnet: what it holds
-};
-
 struct AttributeInfoHash  // NAME 2: what it does
 {
 	size_t operator()(AttributeInfo *info) const { return (size_t)info; }
@@ -123,19 +126,19 @@ struct AttributeInfoHash  // NAME 2: what it does
 class AttributeInfo
 {
 public:
-	typedef std::list<AttribModClass *> ModList;	typedef ModList::iterator ModIterator;	// NAME 2 builder [ModList, ModIterator]: the mods and a position in them
-	typedef std::list<AttribCallbackClass *> CallbackList;	typedef CallbackList::iterator CallbackIterator;	// NAME 2 builder [CallbackList, CallbackIterator]: the callbacks and a position in them
+	typedef std::list<AttributeDirectory::Mod *> ModList;	typedef ModList::iterator ModIterator;	// NAME 2 builder [ModList, ModIterator]: the mods and a position in them
+	typedef std::list<AttributeDirectory::Callback *> CallbackList;	typedef CallbackList::iterator CallbackIterator;	// NAME 2 builder [CallbackList, CallbackIterator]: the callbacks and a position in them
 
 	AttributeInfo(const char *name);												// 0x4D6360
 	~AttributeInfo();																	// 0x4D6620
 
-	bool Attach_Mod(AttribModClass *mod);										// 0x4D6820  // NAME 2: as AttributeDirectory's
-	bool Detach_Mod(AttribModClass *mod);										// 0x4D6960  // NAME 2: as AttributeDirectory's
-	bool Attach_Callback(AttribCallbackClass *cb);							// 0x4D6B30  // NAME 2: as AttributeDirectory's
-	bool Detach_Callback(AttribCallbackClass *cb);							// 0x4D6BA0  // NAME 2: as AttributeDirectory's
+	bool Attach_Mod(AttributeDirectory::Mod *mod);										// 0x4D6820  // NAME 2: as AttributeDirectory's
+	bool Detach_Mod(AttributeDirectory::Mod *mod);										// 0x4D6960  // NAME 2: as AttributeDirectory's
+	bool Attach_Callback(AttributeDirectory::Callback *cb);							// 0x4D6B30  // NAME 2: as AttributeDirectory's
+	bool Detach_Callback(AttributeDirectory::Callback *cb);							// 0x4D6BA0  // NAME 2: as AttributeDirectory's
 	bool Attach_Update(AttributeInfo *dst);									// 0x4D6C40  // NAME 2: as AttributeDirectory's
 	bool Detach_Update(AttributeInfo *dst);									// 0x4D6D10  // NAME 2: as AttributeDirectory's
-	void Apply_Mod(AttribModClass *mod);										// 0x4D6DF0
+	void Apply_Mod(AttributeDirectory::Mod *mod);										// 0x4D6DF0
 	float Get_Base();																	// 0x4D6F70  // NAME 2: as AttributeDirectory's
 	private: float Compute_Value(); public:																// 0x4D6FC0  // NAME 5 thunk probable; was Calculate
 	int Recalculate();																// 0x4D7060  // NAME 2: as AttributeDirectory's
@@ -169,7 +172,7 @@ public:
 class AttribModIteratorClass  // NAME 2: what it does
 {
 public:
-	virtual AttribModClass *Get_Mod() = 0;											// slot 0  // NAME 2: what it returns
+	virtual AttributeDirectory::Mod *Get_Mod() = 0;											// slot 0  // NAME 2: what it returns
 	virtual const char *Get_Name() = 0;												// slot 1: the mod's attribute  // NAME 2: what it returns
 	virtual bool Is_Done() = 0;														// slot 2  // NAME 2: what it returns
 	virtual AttribModIteratorClass *Clone() = 0;									// slot 3  // NAME 2: what it does
@@ -183,7 +186,7 @@ class AttribInfoModIteratorClass : public AttribModIteratorClass  // NAME 2: wha
 {
 public:
 	AttribInfoModIteratorClass(AttributeInfo *info);										// 0x4D7E20 (no caller: Get_Mods inlines it)
-	virtual AttribModClass *Get_Mod() { return *Cur; }							// 0x4D7BB0
+	virtual AttributeDirectory::Mod *Get_Mod() { return *Cur; }							// 0x4D7BB0
 	virtual const char *Get_Name() { return Info->Name.c_str(); }				// 0x4D7BD0
 	virtual bool Is_Done() { return Cur == End; }									// 0x4D7BF0
 	virtual AttribModIteratorClass *Clone() { return new AttribInfoModIteratorClass(*this); }	// 0x4D7C20
@@ -201,7 +204,7 @@ class AttribDirModIteratorClass : public AttribModIteratorClass  // NAME 2: what
 {
 public:
 	AttribDirModIteratorClass(AttributeDirectory *dir);										// 0x4D8120
-	virtual AttribModClass *Get_Mod() { return *ModCur; }						// 0x4D7930
+	virtual AttributeDirectory::Mod *Get_Mod() { return *ModCur; }						// 0x4D7930
 	virtual const char *Get_Name() { return (*MapCur).first.c_str(); }		// 0x4D7950
 	virtual bool Is_Done() { return ModCur == ModEnd && MapCur == MapEnd; }	// 0x4D7980
 	virtual AttribModIteratorClass *Clone() { return new AttribDirModIteratorClass(*this); }	// 0x4D79B0
@@ -218,16 +221,16 @@ public:
 };
 
 // What AttributeDirectory's mod walks return: owns an iterator (4 bytes)
-class AttribModIterator  // NAME 2: what it is
+class AttributeDirectory::ModIterator  // NAME 5 thunk confirmed; was AttribModIterator
 {
 public:
-	AttribModIterator();																	// 0x4D7C90
-	AttribModIterator(AttribModIteratorClass *iterator);						// 0x4D7CB0
-	AttribModIterator(const AttribModIterator &src);								// 0x4D7CD0
-	~AttribModIterator();																// 0x4D7D20
-	AttribModIterator &operator=(const AttribModIterator &src);				// 0x4D7D50
+	ModIterator();																	// 0x4D7C90
+	ModIterator(AttribModIteratorClass *iterator);						// 0x4D7CB0
+	ModIterator(const AttributeDirectory::ModIterator &src);								// 0x4D7CD0
+	~ModIterator();																// 0x4D7D20
+	AttributeDirectory::ModIterator &operator=(const AttributeDirectory::ModIterator &src);				// 0x4D7D50
 
-	AttribModClass *Get_Mod();															// 0x4D7DA0  // NAME 2: as the iterator's
+	AttributeDirectory::Mod *Get_Mod();															// 0x4D7DA0  // NAME 2: as the iterator's
 	const char *Get_Name();																// 0x4D7DC0  // NAME 2: as the iterator's
 	bool Is_Done();																		// 0x4D7DE0 (the FAIL_IF's 'iter.Is_Done()')
 	void Next();																			// 0x4D7E00  // NAME 2: as the iterator's
@@ -241,7 +244,7 @@ class AttribIterator  // NAME 2: what it does
 {
 public:
 	AttribIterator(std::hash_map<std::string, AttributeInfo *>::iterator cur, std::hash_map<std::string, AttributeInfo *>::iterator end);	// 0x4D7750
-	const char *Get_Name();															// 0x4D7780: the attribute's  // NAME 2: as AttribModIterator's
+	const char *Get_Name();															// 0x4D7780: the attribute's  // NAME 2: as AttributeDirectory::ModIterator's
 	float Get_Value();																// 0x4D77B0  // NAME 2: as AttributeDirectory's
 
 	std::hash_map<std::string, AttributeInfo *>::iterator Cur;			// +0x00  // NAME 2: as AttribDirModIteratorClass's MapCur

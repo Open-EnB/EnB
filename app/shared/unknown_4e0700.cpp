@@ -1,11 +1,11 @@
 // Earth & Beyond client (reconstruction): app\shared\unknown_4e0700.cpp. Notes at the end of the file.
 #include "unknown_4e0700.h"
 
-int Detach_Owner_Mods(AttributeDirectory *dir, AttribModIterator mods, void *owner, int keep)
+int Detach_Owner_Mods(AttributeDirectory *dir, AttributeDirectory::ModIterator mods, void *owner, int keep)
 {
 	int count = 0;
 	while (!mods.Is_Done()) {
-		AttribModClass *mod = mods.Get_Mod();
+		AttributeDirectory::Mod *mod = mods.Get_Mod();
 		if (mod->Get_Owner() == owner) {
 			count++;
 			mods = dir->Detach_Mod(mods);
