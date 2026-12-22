@@ -1339,7 +1339,7 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 
 // 0x803310: one script line run: its command (the line's first field, any case) to the member that takes the rest
-bool ScriptedMovieViewClass::Unknown_803310(ScriptCommandClass *line)  // NAME 1 neutral: the use does not say what it is
+bool ScriptedMovieViewClass::Unknown_803310(ScriptCommandClass *line)  // NAME 1 neutral
 {
 	ScriptCommandClass *params = line;  // NAME 2 builder
 	if (params->Unknown_7FFD30("CREATE_OBJECT")) return(Create_Object(params, false));
@@ -1583,7 +1583,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptCommandClass *params)
 
 
 // 0x804A70: the star field in a scene of its own (the system's stars.ini, StarFieldClass's size argument)
-bool ScriptedMovieViewClass::Unknown_804A70(ScriptCommandClass *params)  // NAME 1 neutral: the use does not say what it is
+bool ScriptedMovieViewClass::Unknown_804A70(ScriptCommandClass *params)  // NAME 1 neutral
 {
 	int system = 800;
 	const char *param = params->Unknown_7FFDC0();
@@ -1725,7 +1725,7 @@ bool ScriptedMovieViewClass::Play_Animation(ScriptCommandClass *params)
 
 
 // 0x8051B0: the slot's animation, held (its flag bit 1 set)
-bool ScriptedMovieViewClass::Unknown_8051B0(ScriptCommandClass *params)  // NAME 1 neutral: the use does not say what it is
+bool ScriptedMovieViewClass::Unknown_8051B0(ScriptCommandClass *params)  // NAME 1 neutral
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Play_Animation: Need slot number") {return(false);}
@@ -3692,7 +3692,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		if (*p == 0) {
 			continue;
 		}
-		ScriptCommandClass *temp = NULL;  // NAME 1 neutral: the use does not say what it is
+		ScriptCommandClass *temp = NULL;  // NAME 1 neutral
 		if (strnicmp(p, "CREATE_SFX", 10) == 0) {
 			temp = new ScriptCommandClass;
 			temp->Frame = 0;

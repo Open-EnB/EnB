@@ -287,7 +287,7 @@ bool UIMeshSliderClass::Action(KernelEventClass *event, float x, float y, unsign
 
 
 
-RenderObjClass *UIMeshSliderClass::Unknown_24(Vector3 *position, float *frame, bool indicator)  // NAME 1 neutral [position 2, frame 2, indicator 2]: the use does not say what it is
+RenderObjClass *UIMeshSliderClass::Unknown_24(Vector3 *position, float *frame, bool indicator)  // NAME 1 neutral [position 2, frame 2, indicator 2]
 {
 	RenderObjClass *retval = Unknown0BC ? Pull : RObj;
 	FAIL_IF(!retval) return(NULL);
@@ -295,7 +295,7 @@ RenderObjClass *UIMeshSliderClass::Unknown_24(Vector3 *position, float *frame, b
 	return(retval);
 }
 
-void UIMeshSliderClass::Unknown_8C(bool on)  // NAME 1 neutral [on 2]: the use does not say what it is
+void UIMeshSliderClass::Unknown_8C(bool on)  // NAME 1 neutral [on 2]
 {
 	RenderObjGadgetClass::Unknown_8C(on);
 	if (Pull != NULL) {
@@ -311,7 +311,7 @@ void UIMeshSliderClass::Set_Range(int count, int a, int b)
 	Unknown_A4(b);
 }
 
-void UIMeshSliderClass::Unknown_A4(int top)  // NAME 1 neutral: the use does not say what it is
+void UIMeshSliderClass::Unknown_A4(int top)  // NAME 1 neutral
 {
 	if (Unknown0B4 != top) {
 		SoundLibrary::Play_2D_Sound("SR_rollover14b.wav", 2);
@@ -352,7 +352,7 @@ void UIMeshSliderClass::Unknown_A4(int top)  // NAME 1 neutral: the use does not
 	}
 }
 
-void UIMeshSliderClass::Unknown_675F00(Vector2 point)  // NAME 1 neutral: the use does not say what it is
+void UIMeshSliderClass::Unknown_675F00(Vector2 point)  // NAME 1 neutral
 {
 	Vector3 pos = RObj->Get_Position();
 	float half = TrackLength * 0.5f;	// NAME 2 builder: half the track length

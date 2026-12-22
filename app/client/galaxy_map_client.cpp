@@ -191,7 +191,7 @@ void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 }
 
 // 0x7A5400
-bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapClass::SectorData> &sector)  // NAME 1 neutral: the use does not say what it is
+bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapClass::SectorData> &sector)  // NAME 1 neutral
 {
 
 

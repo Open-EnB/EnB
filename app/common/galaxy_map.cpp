@@ -413,7 +413,7 @@ GalaxyMapClass::StarbaseData::StarbaseData() :
 GalaxyMapClass::StarbaseData::~StarbaseData() {}
 
 // 0x838E50
-void GalaxyMapClass::StarbaseData::Set(int hash_id, int unknown10, const char *name, int unknown24)  // NAME 1 neutral [unknown10 1, unknown24 1]: the use does not say what it is
+void GalaxyMapClass::StarbaseData::Set(int hash_id, int unknown10, const char *name, int unknown24)  // NAME 1 neutral [unknown10 1, unknown24 1]
 {
 	HashID = hash_id;
 	Name = name;

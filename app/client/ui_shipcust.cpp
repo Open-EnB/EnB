@@ -240,7 +240,7 @@ void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmater
 	} else if (decal >= 0) {
 		index = 0x7FFFFFF;
 	}
-	DecalPacketClass::DecalStruct one;  // NAME 1 neutral: the use does not say what it is
+	DecalPacketClass::DecalStruct one;  // NAME 1 neutral
 	one.Unknown00 = 1;
 	one.Unknown04 = index;
 	one.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);

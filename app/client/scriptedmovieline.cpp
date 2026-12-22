@@ -30,7 +30,7 @@ void ScriptCommandClass::Set_Text(const char *text)
 }
 
 // 0x7FFD30: the line starts with name (any case): the cursor past it and its comma
-bool ScriptCommandClass::Unknown_7FFD30(const char *name)  // NAME 1 neutral: the use does not say what it is
+bool ScriptCommandClass::Unknown_7FFD30(const char *name)  // NAME 1 neutral
 {
 	int len = strlen(name);
 	if (strnicmp(Cursor, name, len) == 0) {
@@ -47,7 +47,7 @@ bool ScriptCommandClass::Unknown_7FFD30(const char *name)  // NAME 1 neutral: th
 }
 
 // 0x7FFDC0: the next parameter (up to a comma; leading blanks skipped, a quoted one unquoted, trailing blanks cut)
-char *ScriptCommandClass::Unknown_7FFDC0()  // NAME 1 neutral: the use does not say what it is
+char *ScriptCommandClass::Unknown_7FFDC0()  // NAME 1 neutral
 {
 	if (Cursor == NULL || *Cursor == 0) {
 		return(NULL);

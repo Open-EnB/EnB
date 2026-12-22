@@ -1371,8 +1371,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8B44E0` | `app/client/control_keys_manager.cpp:168` | untagged neutral name |
 | 1 | `Unknown_42A1A0` | `app/client/control_keys_manager.cpp:438` | untagged neutral name |
 | 1 | `Unknown_42A410` | `app/client/control_keys_manager.cpp:539` | untagged neutral name |
-| 1 | `d` | `app/client/control_keys_manager.cpp:561` | neutral: the use does not say what it is |
-| 1 | `s` | `app/client/control_keys_manager.cpp:562` | neutral: the use does not say what it is |
+| 1 | `d` | `app/client/control_keys_manager.cpp:561` | neutral |
+| 1 | `s` | `app/client/control_keys_manager.cpp:562` | neutral |
 | 1 | `Unknown_42B7E0` | `app/client/control_keys_manager.cpp:646` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/control_keys_manager.cpp:652` | untagged neutral name |
 | 1 | `Get_Unknown20` | `app/client/control_keys_manager.cpp:661` | untagged neutral name |
@@ -2427,7 +2427,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get` | `app/client/gadget_list_manager.h:69` | neutral (D10) |
 | 1 | `GalaxyMapClient::Unknown_7A4C50` | `app/client/galaxy_map_client.cpp:83` | neutral |
 | 1 | `Unknown_7A52F0` | `app/client/galaxy_map_client.cpp:177` | untagged neutral name |
-| 1 | `GalaxyMapClient::Unknown_7A5400` | `app/client/galaxy_map_client.cpp:194` | neutral: the use does not say what it is |
+| 1 | `GalaxyMapClient::Unknown_7A5400` | `app/client/galaxy_map_client.cpp:194` | neutral |
 | 1 | `Unknown_7A5470` | `app/client/galaxy_map_client.cpp:204` | untagged neutral name |
 | 1 | `Unknown_7A54F0` | `app/client/galaxy_map_client.cpp:213` | untagged neutral name |
 | 1 | `channel` | `app/client/galaxy_map_client.cpp:227` | neutral (D10) |
@@ -3149,10 +3149,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0BC` | `app/client/gd_uisld.cpp:22` | untagged neutral name |
 | 1 | `Unknown0C0` | `app/client/gd_uisld.cpp:23` | untagged neutral name |
 | 1 | `Unknown0C8` | `app/client/gd_uisld.cpp:196` | untagged neutral name |
-| 1 | `UIMeshSliderClass::Unknown_24` | `app/client/gd_uisld.cpp:290` | neutral: the use does not say what it is |
-| 1 | `UIMeshSliderClass::Unknown_8C` | `app/client/gd_uisld.cpp:298` | neutral: the use does not say what it is |
-| 1 | `UIMeshSliderClass::Unknown_A4` | `app/client/gd_uisld.cpp:314` | neutral: the use does not say what it is |
-| 1 | `UIMeshSliderClass::Unknown_675F00` | `app/client/gd_uisld.cpp:355` | neutral: the use does not say what it is |
+| 1 | `UIMeshSliderClass::Unknown_24` | `app/client/gd_uisld.cpp:290` | neutral |
+| 1 | `UIMeshSliderClass::Unknown_8C` | `app/client/gd_uisld.cpp:298` | neutral |
+| 1 | `UIMeshSliderClass::Unknown_A4` | `app/client/gd_uisld.cpp:314` | neutral |
+| 1 | `UIMeshSliderClass::Unknown_675F00` | `app/client/gd_uisld.cpp:355` | neutral |
 | 1 | `screen` | `app/client/gd_uisld.h:28` | neutral: parameter of UIMeshSliderClass |
 | 1 | `pull` | `app/client/gd_uisld.h:28` | neutral: parameter of UIMeshSliderClass |
 | 1 | `bar` | `app/client/gd_uisld.h:28` | neutral: parameter of UIMeshSliderClass |
@@ -5589,7 +5589,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_807520` | `app/client/scriptedmovie.cpp:1139` | untagged neutral name |
 | 1 | `Unknown_802D80` | `app/client/scriptedmovie.cpp:1197` | untagged neutral name |
 | 1 | `Unknown_803180` | `app/client/scriptedmovie.cpp:1216` | untagged neutral name |
-| 1 | `ScriptedMovieViewClass::Unknown_803310` | `app/client/scriptedmovie.cpp:1342` | neutral: the use does not say what it is |
+| 1 | `ScriptedMovieViewClass::Unknown_803310` | `app/client/scriptedmovie.cpp:1342` | neutral |
 | 1 | `Unknown_7FFD30` | `app/client/scriptedmovie.cpp:1345` | untagged neutral name |
 | 1 | `Unknown_809730` | `app/client/scriptedmovie.cpp:1376` | untagged neutral name |
 | 1 | `Unknown_809710` | `app/client/scriptedmovie.cpp:1377` | untagged neutral name |
@@ -5601,13 +5601,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F5140` | `app/client/scriptedmovie.cpp:1557` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/scriptedmovie.cpp:1558` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/scriptedmovie.cpp:1560` | untagged neutral name |
-| 1 | `ScriptedMovieViewClass::Unknown_804A70` | `app/client/scriptedmovie.cpp:1586` | neutral: the use does not say what it is |
+| 1 | `ScriptedMovieViewClass::Unknown_804A70` | `app/client/scriptedmovie.cpp:1586` | neutral |
 | 1 | `ScriptedMovieOrbitalCallbackClass` | `app/client/scriptedmovie.cpp:1615` | neutral (D10) |
 | 1 | `view` | `app/client/scriptedmovie.cpp:1618` | neutral |
 | 1 | `Unknown_4F3310` | `app/client/scriptedmovie.cpp:1636` | untagged neutral name |
 | 1 | `Unknown_5B9550` | `app/client/scriptedmovie.cpp:1698` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/scriptedmovie.cpp:1700` | untagged neutral name |
-| 1 | `ScriptedMovieViewClass::Unknown_8051B0` | `app/client/scriptedmovie.cpp:1728` | neutral: the use does not say what it is |
+| 1 | `ScriptedMovieViewClass::Unknown_8051B0` | `app/client/scriptedmovie.cpp:1728` | neutral |
 | 1 | `Unknown_5B9130` | `app/client/scriptedmovie.cpp:1914` | untagged neutral name |
 | 1 | `Unknown_7EDA60` | `app/client/scriptedmovie.cpp:2437` | untagged neutral name |
 | 1 | `Unknown_8070C0` | `app/client/scriptedmovie.cpp:2464` | untagged neutral name |
@@ -5618,7 +5618,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FF830` | `app/client/scriptedmovie.cpp:3169` | untagged neutral name |
 | 1 | `Unknown_5E26D0` | `app/client/scriptedmovie.cpp:3225` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/scriptedmovie.cpp:3422` | untagged neutral name |
-| 1 | `temp` | `app/client/scriptedmovie.cpp:3695` | neutral: the use does not say what it is |
+| 1 | `temp` | `app/client/scriptedmovie.cpp:3695` | neutral |
 | 1 | `ScriptedMovieEffectStruct` | `app/client/scriptedmovie.h:12` | neutral (D10) |
 | 1 | `ScriptedMovieInterfaceClass` | `app/client/scriptedmovie.h:24` | neutral (D10) |
 | 1 | `Unknown_00` | `app/client/scriptedmovie.h:27` | untagged neutral name |
@@ -5737,8 +5737,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown172` | `app/client/scriptedmovie.h:144` | untagged neutral name |
 | 1 | `Unknown173` | `app/client/scriptedmovie.h:144` | untagged neutral name |
 | 1 | `Unknown174` | `app/client/scriptedmovie.h:144` | untagged neutral name |
-| 1 | `ScriptCommandClass::Unknown_7FFD30` | `app/client/scriptedmovieline.cpp:33` | neutral: the use does not say what it is |
-| 1 | `ScriptCommandClass::Unknown_7FFDC0` | `app/client/scriptedmovieline.cpp:50` | neutral: the use does not say what it is |
+| 1 | `ScriptCommandClass::Unknown_7FFD30` | `app/client/scriptedmovieline.cpp:33` | neutral |
+| 1 | `ScriptCommandClass::Unknown_7FFDC0` | `app/client/scriptedmovieline.cpp:50` | neutral |
 | 1 | `scriptedmovieline.h` | `app/client/scriptedmovieline.h:5` | provisional header name |
 | 1 | `text` | `app/client/scriptedmovieline.h:14` | neutral: parameter of Set_Text |
 | 1 | `name` | `app/client/scriptedmovieline.h:15` | what the dispatcher 0x803310 passes |
@@ -5898,7 +5898,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `robj` | `app/client/shiputils.cpp:353` | as 0x80FF20's |
 | 1 | `texture` | `app/client/shiputils.cpp:353` | as 0x80FF20's |
 | 1 | `color` | `app/client/shiputils.cpp:353` | as 0x80FF20's |
-| 1 | `Unknown_80E8C0` | `app/client/shiputils.cpp:423` | neutral: the use does not say what it is |
+| 1 | `Unknown_80E8C0` | `app/client/shiputils.cpp:423` | neutral |
 | 1 | `Unknown_80EFF0` | `app/client/shiputils.cpp:448` | neutral: 0x80F020 from region 0 |
 | 1 | `model` | `app/client/shiputils.cpp:448` | neutral: parameter of Unknown_80EFF0 |
 | 1 | `unknown` | `app/client/shiputils.cpp:448` | neutral: parameter of Unknown_80EFF0 |
@@ -8251,7 +8251,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64A2B0` | `app/client/ui_guild.cpp:206` | untagged neutral name |
 | 1 | `Unknown_81CB90` | `app/client/ui_guild.cpp:234` | untagged neutral name |
 | 1 | `GuildInterface::Change_View` | `app/client/ui_guild.cpp:328` | neutral |
-| 1 | `other` | `app/client/ui_guild.cpp:411` | neutral: the use does not say what it is |
+| 1 | `other` | `app/client/ui_guild.cpp:411` | neutral |
 | 1 | `for` | `app/client/ui_guild.cpp:431` | neutral: loop index |
 | 1 | `Unknown_42ECF0` | `app/client/ui_guild.cpp:460` | untagged neutral name |
 | 1 | `GuildInterface::Unknown_81B610` | `app/client/ui_guild.cpp:483` | neutral |
@@ -8276,7 +8276,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown2` | `app/client/ui_guild.h:52` | untagged neutral name |
 | 1 | `unknown3` | `app/client/ui_guild.h:52` | untagged neutral name |
 | 1 | `Unknown0C8` | `app/client/ui_guild.h:61` | untagged neutral name |
-| 1 | `Unknown0DC` | `app/client/ui_guild.h:63` | neutral: the use does not say what it is |
+| 1 | `Unknown0DC` | `app/client/ui_guild.h:63` | neutral |
 | 1 | `Unknown11C` | `app/client/ui_guild.h:65` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/ui_guild_list.cpp:78` | untagged neutral name |
 | 1 | `GuildListInterface::Change_View` | `app/client/ui_guild_list.cpp:114` | neutral |
@@ -10799,7 +10799,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `region` | `app/client/ui_shipcust.cpp:190` | region entry |
 | 1 | `Unknown_80EFF0` | `app/client/ui_shipcust.cpp:195` | untagged neutral name |
 | 1 | `Unknown_621390` | `app/client/ui_shipcust.cpp:234` | untagged neutral name |
-| 1 | `one` | `app/client/ui_shipcust.cpp:243` | neutral: the use does not say what it is |
+| 1 | `one` | `app/client/ui_shipcust.cpp:243` | neutral |
 | 1 | `Unknown08` | `app/client/ui_shipcust.cpp:246` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/ui_shipcust.cpp:252` | untagged neutral name |
 | 1 | `Unknown_621610` | `app/client/ui_shipcust.cpp:307` | untagged neutral name |
@@ -12694,7 +12694,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_AECC44` | `app/common/galaxy_map.cpp:370` | untagged neutral name |
 | 1 | `unknown14` | `app/common/galaxy_map.cpp:375` | untagged neutral name |
 | 1 | `Unknown10` | `app/common/galaxy_map.cpp:410` | untagged neutral name |
-| 1 | `GalaxyMapClass::StarbaseData::Set` | `app/common/galaxy_map.cpp:416` | neutral: the use does not say what it is |
+| 1 | `GalaxyMapClass::StarbaseData::Set` | `app/common/galaxy_map.cpp:416` | neutral |
 | 1 | `unknown10` | `app/common/galaxy_map.cpp:416` | neutral: parameter of GalaxyMapClass::StarbaseData::Set |
 | 1 | `unknown24` | `app/common/galaxy_map.cpp:416` | neutral: parameter of GalaxyMapClass::StarbaseData::Set |
 | 1 | `Unknown24` | `app/common/galaxy_map.cpp:421` | untagged neutral name |
@@ -13627,9 +13627,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/packets/pkdecal.cpp:22` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pkdecal.cpp:23` | untagged neutral name |
 | 1 | `Unknown3C` | `app/packets/pkdecal.cpp:56` | untagged neutral name |
-| 1 | `Unknown00` | `app/packets/pkdecal.h:46` | neutral: the use does not say what it is |
-| 1 | `Unknown04` | `app/packets/pkdecal.h:47` | neutral: the use does not say what it is |
-| 1 | `Unknown08` | `app/packets/pkdecal.h:48` | neutral: the use does not say what it is |
+| 1 | `Unknown00` | `app/packets/pkdecal.h:46` | neutral |
+| 1 | `Unknown04` | `app/packets/pkdecal.h:47` | neutral |
+| 1 | `Unknown08` | `app/packets/pkdecal.h:48` | neutral |
 | 1 | `Unknown3C` | `app/packets/pkdecal.h:61` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkdeletecharacter.cpp:6` | untagged neutral name |

@@ -558,8 +558,8 @@ void ControlKeysManager::Copy_Keys(std::vector<ControlKeysManager::KeyMappingCla
 		G_ASSERT(to->empty());
 		to->resize(_NumKeyDefs);
 	}
-	std::vector<ControlKeysManager::KeyMappingClass>::iterator d = to->begin();  // NAME 1 neutral: the use does not say what it is
-	std::vector<ControlKeysManager::KeyMappingClass>::const_iterator s = from.begin();  // NAME 1 neutral: the use does not say what it is
+	std::vector<ControlKeysManager::KeyMappingClass>::iterator d = to->begin();  // NAME 1 neutral
+	std::vector<ControlKeysManager::KeyMappingClass>::const_iterator s = from.begin();  // NAME 1 neutral
 	for (unsigned int i = 0; i < _NumKeyDefs; i++) *d++ = *s++;
 }
 
