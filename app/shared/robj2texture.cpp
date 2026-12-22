@@ -88,7 +88,7 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 
 	float zfar = bsphere.Radius * 10.0f;
 	if (fabs(Camera->Get_Depth() - zfar) > 0.0001f) {
-		Camera->Set_Clip_Planes(bsphere.Radius * 0.01f, zfar);
+		Camera->Set_Clip_Planes(bsphere.Radius / 100.0f, zfar);
 	}
 
 	SimpleSceneClass *scene = new SimpleSceneClass;

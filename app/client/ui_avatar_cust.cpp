@@ -1108,8 +1108,8 @@ void StarbaseAvatarCreationInterface::Move_Head_Pull(int unused, bool random, fl
 	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
-		point.X = GlobalRandom(0, 100) * 0.01f;
-		point.Y = GlobalRandom(0, 100) * 0.01f;
+		point.X = GlobalRandom(0, 100) / 100.0f;
+		point.Y = GlobalRandom(0, 100) / 100.0f;
 	}
 	top = box.Center.Y - box.Extent.Y;
 	left = box.Center.X - box.Extent.X;
