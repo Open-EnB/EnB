@@ -173,9 +173,9 @@ void AttributeSkillsGadget::Unknown_A4(bool arg)
 	if (!arg && !data.Skills.Unknown_6A5470(Unknown6C)) {
 		return;
 	}
-	SkillLevelAvailabilityStruct *info = &(*SkillData).Skills.Get_Availability(Unknown6C);  // NAME 2 builder: what it holds
+	const SkillLevelAvailabilityStruct *info = &(*SkillData).Skills.Availability(Unknown6C);  // NAME 2 builder: what it holds
 	Unknown104 = data.Skills.Level(Unknown6C);
-	MaxLevels = data.Skills.Get_Max_Skill_Levels(Unknown6C);
+	MaxLevels = data.Skills.MaxSkillLevels(Unknown6C);
 	Unknown10C = info->Restrictions == 0;
 	if (info->Qualification != CLASS_QUALIFICATION_TRAINABLE) {
 		Unknown10C = false;

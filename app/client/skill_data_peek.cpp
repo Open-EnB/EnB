@@ -70,13 +70,13 @@ bool SkillDataPeekClass::Unknown_6A5470(int skill)
 }
 
 // 0x6A54B0
-int SkillDataPeekClass::Level(int skill)  // NAME 5 thunk probable [skill 2]
+int SkillDataPeekClass::Level(int skill) const  // NAME 5 thunk probable [skill 2]
 {
 	return(Peek_Value(skill, 0, (int *)0));
 }
 
 // 0x6A5520
-DurationClass SkillDataPeekClass::Get_Recycle_Time(int skill)
+DurationClass SkillDataPeekClass::RecycleTime(int skill) const
 {
 	return(Peek_Value(skill, 1, (int *)0));
 }
@@ -121,7 +121,7 @@ DurationClass SkillDataPeekClass::Get_Recycle_Time(int skill)
 
 
 // 0x6A55B0
-DurationClass SkillDataPeekClass::Get_Last_Activation(int skill)
+DurationClass SkillDataPeekClass::LastActivation(int skill) const
 {
 	DeltaItem *d = Get_Field(skill, 2);  // NAME 1 neutral [d]
 	if (d) {
@@ -134,7 +134,7 @@ DurationClass SkillDataPeekClass::Get_Last_Activation(int skill)
 }
 
 // 0x6A5640
-SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
+const SkillLevelAvailabilityStruct &SkillDataPeekClass::Availability(int skill) const
 {
 	static UnknownEmptyAvailability empty;
 	DeltaItem *d = Get_Field(skill, 3);  // NAME 1 neutral [d]
@@ -148,7 +148,7 @@ SkillLevelAvailabilityStruct &SkillDataPeekClass::Get_Availability(int skill)
 }
 
 // 0x6A5730
-std::string SkillDataPeekClass::Get_Affiliations(int skill)
+std::string SkillDataPeekClass::Affiliations(int skill) const
 {
 	if (DeltaItem *const &affiliations = Get_Field(skill, 4)) {	// NAME 2 builder [affiliations]; was d
 		if (affiliations->Unknown04 == DeltaString::TypeID)
@@ -161,20 +161,20 @@ std::string SkillDataPeekClass::Get_Affiliations(int skill)
 }
 
 // 0x6A5970
-int SkillDataPeekClass::Get_Quest_Only_Levels(int skill)
+int SkillDataPeekClass::QuestOnlyLevels(int skill) const
 {
 	return(Peek_Value(skill, 5, (int *)0));
 }
 
 // 0x6A59E0
-int SkillDataPeekClass::Get_Max_Skill_Levels(int skill)
+int SkillDataPeekClass::MaxSkillLevels(int skill) const
 {
 	return(Peek_Value(skill, 6, (int *)0));
 }
 
 
 // 0x6A5A50
-DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
+DeltaContainer *SkillDataPeekClass::Get_Skill(int skill) const
 {
 	Status = 2;
 	if (!List) return(0);
@@ -194,7 +194,7 @@ DeltaContainer *SkillDataPeekClass::Get_Skill(int skill)
 }
 
 // 0x6A5B10
-DeltaItem *SkillDataPeekClass::Get_Field(int skill, int field)  // NAME 2 builder [skill, field]
+DeltaItem *SkillDataPeekClass::Get_Field(int skill, int field) const  // NAME 2 builder [skill, field]
 {
 	Status = 2;
 	int index = Fields[field];
